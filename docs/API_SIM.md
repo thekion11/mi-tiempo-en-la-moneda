@@ -1068,6 +1068,28 @@
 - `premiar_agenda(finales: Array[Dictionary]) -> Array[Dictionary]` — §R7: cada ley de la agenda legislativa que se promulga devuelve capital político (agenda › capital_al_promulgar): sacar adelante
 - `eventos_semana() -> Array[Dictionary]` — Avisos de la semana: choque externo, recorte obligado, crisis de deuda y aviso del legado (sin decisión; con fecha, no gastan fichas).
 
+## `Expresidente` (`sim/expresidente.gd`)
+
+- `cfg() -> Dictionary` — Sección leyes.json › expresidente ({} si no existe: la etapa no se ofrece).
+- `estado() -> Dictionary` — Estado de la etapa de este periodo ({} si no empezó).
+- `disponible() -> bool` — ¿Se ofrece la etapa? Tras un gobierno cerrado (completo o caído), fuera del modo historia y con la sección en los datos.
+- `terminada() -> bool` — ¿Ya elegiste qué ser? (la etapa quedó cerrada).
+- `esqueletos() -> Array[String]` — Lo que puede abrir una investigación: caso abierto, gobierno caído, caja en rojo y un rival fuerte.
+- `iniciar() -> Dictionary` — Abre la etapa (o la retoma si ya estaba abierta). Lee el estado final: reputación = aprobación, influencia = capital político.
+- `caminos() -> Array[String]` — Caminos abiertos este trimestre (la investigación solo con esqueletos y mientras no se cierre).
+- `candidatos() -> Array[Dictionary]` — Sucesores posibles: hasta 3 ministros de tu gabinete (su lealtad contigo pesa) y alguien del partido. [{id, nombre, piso}]
+- `pide_cierre() -> String` — Camino cuya decisión de cierre espera antes del próximo trimestre («» si ninguno).
+- `azar(sal: String) -> float` — Sorteo determinista 0..1 de la semilla, el ciclo, el trimestre y `sal` (sin tocar el RNG del motor).
+- `enfocar(camino: String, sucesor: String = "") -> Dictionary` — Juega un trimestre con ese foco (`sucesor`: a quién bendices la primera vez que eliges apoyar a un sucesor).
+- `cerrar_camino(opcion: String) -> Dictionary` — Decisión de cierre del camino pendiente (sucesor: campana / silencio; memorias: todo / prudencia; investigación: colaborar / defenderse).
+- `destinos() -> Array[Dictionary]` — Qué puedes ser al dejar La Moneda, con lo que hiciste: [{id, nombre, texto, ok, falta}] en el orden de los datos.
+- `elegir_destino(id: String) -> Dictionary` — Cierra la etapa con qué ser al dejar La Moneda (solo tras los 8 trimestres y sin cierres pendientes).
+- `vuelve() -> bool` — ¿Elegiste volver a competir? (la carrera sigue desde la pantalla del epílogo).
+- `noticia(t: int) -> Dictionary` — Qué hizo el nuevo gobierno con lo tuyo en el trimestre `t`: {texto, ley, obra} (texto de leyes.json › expresidente › noticias, con
+- `epilogo() -> Dictionary` — {titulo, lineas}: qué quedó de ti (el camino que más trabajaste y cómo cerró cada uno).
+- `static entrada_carrera(e: EstadoSimulacion, previa: String) -> Dictionary` — Fila de estado.carrera al seguir la carrera (= la de MotorMandato), con el aporte de la etapa de expresidente si la jugaste.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» de la etapa.
+
 ## `FaccionesPartido` (`sim/facciones_partido.gd`)
 
 - `cfg() -> Dictionary` — Sección leyes.json › facciones ({} si no existe: el módulo queda apagado).
@@ -1880,9 +1902,9 @@
 - `fraccion_legado() -> float` — Proporción de promesas cumplidas (0 a 1). Sin promesas, legado reducido: legado.fraccion_sin_promesas (§ED, «1 reducido»).
 - `finalizar(motivo: String) -> void` — Cierra el periodo con un motivo (fin de mandato o crisis), fija el resultado y el puntaje.
 - `hitos(maximo: int = 8) -> Array[Dictionary]` — Resumen de sesión: hitos del registro de acciones (solo lectura): [{turno, texto}] en orden cronológico, los más recientes si hay muchos.
-- `sucesion() -> String` — Texto de la sucesión (solo mandato completo; umbrales en leyes.json «sucesion»). Con reforma de reelección no hay sucesión que anunciar.
+- `sucesion() -> String` — Texto de la sucesión presidencial (solo mandato completo): depende de la aprobación final; umbrales en data/leyes.json «sucesion».
 - `epilogo() -> Dictionary` — Final variado (solo texto, no toca el estado): con leyes.json › desenlaces, el de Desenlaces (varios ejes del periodo, relato y destinos,
-- `continuar_carrera() -> Dictionary` — Tras un fin de periodo (mandato completo, caída del gobierno o derrota electoral) la carrera sigue: oposición, o campaña de reelección
+- `continuar_carrera(con_fecha: bool = true) -> Dictionary` — Tras un fin de periodo (mandato completo, caída del gobierno o derrota electoral) la carrera sigue: oposición, o campaña de reelección
 - `puede_segundo_mandato() -> bool` — §EF punto 1: ¿se ofrece seguir gobernando? Mandato completo, reforma de reelección aprobada, aprobación final alta y sin pasar el tope de mandatos seguidos.
 - `continuar_segundo_mandato() -> Dictionary` — Segundo mandato en la misma partida (§EF punto 1): 208 semanas más de gobierno, sin campaña, con el mismo gabinete, partido e
 - `amanecer_oposicion() -> void` — Cada semana de oposición: el gobierno rival se mueve (camino aleatorio hacia su media) y tu aprobación converge a un ancla que sube si el rival lo hace mal.
@@ -2122,7 +2144,7 @@
 - `cerrar() -> void: LiberarMotor.liberar(self)` — Libera los ciclos de referencias al terminar con la partida (después el motor ya no se usa; no cambia el estado ni el guardado).
 - `motivos_semana() -> Array[Dictionary]` — Cambios de la semana con su causa (solo salida para la UI).
 - `resolver_eleccion_presidencial() -> Dictionary` — Vota la elección presidencial (puede dar segunda vuelta).
-- `continuar_carrera() -> Dictionary` — Tras un fin de periodo abre la oposición o la campaña de reelección.
+- `continuar_carrera(con_fecha: bool = true) -> Dictionary` — Tras un fin de periodo abre la oposición o la campaña de reelección.
 - `procesar_eventos_semana() -> Array[Dictionary]` — Atajo de MotorEventos.procesar_semana.
 - `costo_carta(carta: Dictionary, ministro_id: String = "") -> int` — Atajo de MotorCartas.costo_carta.
 - `es_unica(carta: Dictionary) -> bool` — Atajo de MotorCartas.es_unica.
@@ -2439,6 +2461,25 @@
 - `responder(i: int, resp: String) -> Dictionary` — Responde la pregunta `i` (la próxima sin responder). {ok, viral, delta, relacion, fin} o {ok: false, razon} sin cambiar nada.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «punto».
 
+## `ReformaReeleccion` (`sim/reforma_reeleccion.gd`)
+
+- `cfg() -> Dictionary` — Bloque leyes.json › reforma_reeleccion ({} si los datos no lo traen: entonces todo funciona como antes, con la versión «una»).
+- `version() -> String` — Versión elegida para la reforma («una» si nunca se eligió).
+- `ficha(v: String = "") -> Dictionary` — Datos de una versión (la elegida si v es ""): nombre, texto, mandatos_max, costo y castigos.
+- `versiones() -> Array` — Las versiones que se pueden elegir, en orden, con su id, para la hoja que se abre al presentar la carta.
+- `pide_eleccion(carta_id: String) -> bool` — ¿Hay que elegir la versión antes de presentar esta carta? Solo la reforma, con versiones en los datos y sin haberla elegido ya.
+- `elegir(v: String) -> Dictionary` — Fija la versión que va al Congreso y cobra su costo extra (aprobación, cohesión y capital: leyes.json › …versiones › costo). Se
+- `reproducir(ent: Dictionary) -> void` — Replay de la elección de versión.
+- `vigente() -> bool` — ¿Rige la reelección? La carta aprobada (queda para los gobiernos siguientes) y no derogada por la oposición.
+- `mandatos_max() -> int` — Mandatos seguidos como máximo con la versión vigente (la «una» usa segundo_mandato › mandatos_max, como antes).
+- `mandatos_seguidos() -> int` — Mandatos seguidos de la racha actual (el que termina incluido).
+- `permite_postular() -> bool` — ¿Puedes ir a la reelección al terminar este mandato? Reforma vigente y sin llegar al tope de mandatos seguidos.
+- `se_deroga() -> bool` — ¿El Congreso derogaría ahora la reelección sin límite? Desde derogacion › desde_mandato, si la aprobación queda bajo aprobacion_max.
+- `podra_postular() -> bool` — Lo que verá la pantalla de fin: ¿al cerrar este mandato vas a tu reelección? (permite_postular y sin derogación).
+- `al_continuar(previa: String) -> void` — Lo llama MotorMandato.continuar_carrera antes de abrir el periodo siguiente. Al final de un mandato con la versión «indefinida», si
+- `al_asumir() -> void` — Lo llama MotorMandato.asumir_gobierno: si ganaste tu propia reelección, la racha suma un mandato; si llegaste desde la oposición, empieza de nuevo.
+- `resumen() -> Dictionary` — Para la pantalla de fin y la ficha de la carta: versión, si rige, la racha y el tope.
+
 ## `Regiones` (`sim/regiones.gd`)
 
 - `cargar(p_regiones: Array) -> void` — Carga las regiones y calcula los pesos por población.
@@ -2593,6 +2634,17 @@
 - `frenar_crisis() -> int` — Bala «estado de excepción»: quita los ecos negativos que la sala de crisis cobra cada semana. Devuelve cuántos quitó.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo r8.
 - `amanecer() -> void` — Paso semanal: aplica comercio, vecinos y empresas antes del turno.
+
+## `SucesionCarrera` (`sim/sucesion_carrera.gd`)
+
+- `static sector_propio(m: MotorTurno) -> bool` — ¿Gobierna tu sector después de tu mandato completo? Sí sobre el umbral alto, no bajo el reñido; entre ambos decide la semilla, más
+- `static rompe(m: MotorTurno) -> bool` — ¿Seguir la carrera ahora es romper con tu sector? (mandato completo sin reelección y tu sector sigue gobernando).
+- `static al_continuar(m: MotorTurno, con_fecha: bool) -> void` — Lo llama MotorMandato.continuar_carrera antes de abrir el periodo: con la regla nueva, deja el reloj listo para saltar al cerrar la
+- `static activa(m: MotorTurno) -> bool` — ¿Esta carrera sigue con las reglas de §R22? (la entrada «continuar» llevó «fecha»; un guardado anterior no).
+- `static saltar(m: MotorTurno) -> int` — Lo llama MotorMandato.cerrar_oposicion: calcula el salto y, si lo hay, deja el aviso de los años que pasan para la primera semana de
+- `static aviso(m: MotorTurno) -> Dictionary` — Aviso de la primera semana de la campaña tras un salto: {texto, n, anio}, con texto la plantilla de leyes.json › sucesion › textos
+- `static salto(m: MotorTurno) -> int` — Días que salta el reloj al cerrar la oposición, para que la campaña parta 8 semanas antes de la primera vuelta que toca (en múltiplos de
+- `static primera_vuelta(anio: int) -> float` — Unix de la primera vuelta presidencial de ese año: el tercer domingo de noviembre (Constitución, art. 26; 16-nov-2025, 20-nov-2033).
 
 ## `TablaCongreso` (`sim/tabla_congreso.gd`)
 

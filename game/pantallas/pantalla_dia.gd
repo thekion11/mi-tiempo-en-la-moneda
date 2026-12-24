@@ -70,6 +70,9 @@ func _ready() -> void:
 		_cola_eventos = DilemaEntrada.primero(motor.ultimos_eventos)
 	_fiscal_bajo = motor.estado.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])  # el aviso fiscal solo sale al cruzar el umbral, no al armar la pantalla
 	_refrescar()
+	var sa := SucesionCarrera.aviso(motor)  # §R22: la campaña tras el salto parte contando los años que pasaron
+	if not sa.is_empty():
+		_avisar(Idioma.t(String(sa["texto"])).replace("{n}", str(sa["n"])).replace("{anio}", str(sa["anio"])))
 	PrimeraVez.callar_paneles = Tutorial.debe_mostrar() and motor.estado.etapa in ["campana", "previa"] and motor.estado.turno_actual == 1  # §R9: el primer día, una sola guía
 	if PrimeraVez.callar_paneles:
 		var tut := Tutorial.new()
@@ -206,8 +209,8 @@ func _jugar() -> void:
 	var n_reg := motor.estado.registro_acciones.size()
 	var antes := motor.estado.indicadores.duplicate()
 	var vuelo := ManoVuelo.datos(motor, _sel, _mano)  # la carta elegida (y dónde está) antes de que salga de la mano
-	_mano_tocada = false
-	var r := motor.jugar_carta(_sel, "", _region)
+	if HojaReeleccion.interceptar(motor, String(vuelo.get("carta", {}).get("id", "")), _capa, _jugar): return  # §R19: la reforma pregunta qué reelección
+	_mano_tocada = false; var r := motor.jugar_carta(_sel, "", _region)
 	if not bool(r["ok"]):
 		Feedback.sonar("error")
 		_avisar(Razones.texto(r))

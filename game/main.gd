@@ -326,6 +326,7 @@ func mostrar_fin() -> void:
 			UrbanoBase.reiniciar()
 			guardar()
 			mostrar_dia())
+	f.vida_publica.connect(func() -> void: PantallaExpresidente.abrir(self))  # §R21: «Después de La Moneda»
 	f.reintentar.connect(func() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO))
 		FlujoEscenarios.desde_partido(motor.estado.partido, datos); FlujoEscenarios.reintentar(self))  # §FD: se repite el escenario de la partida
