@@ -31,10 +31,22 @@ var _cols_rama: Dictionary = {}
 var _carriles: Dictionary = {}  # "bloque|origen" -> carril
 var _n_carriles := 0
 var _pistas: Dictionary = {}  # "franja|canal" -> {origen: pista}
+var _vecinos: Dictionary = {}  # id -> ids de su misma rama con los que se conecta, en el orden del catálogo
+var _cruces: Array[Dictionary] = [{}, {}]  # lo que responde `vecinas`: hacia afuera y hacia adentro
+var _firma := 0  # del catálogo: distingue los repartos guardados de otro
+static var _base: TrazadoTecnologias  # el último catálogo ya leído: lo que no depende del ancho se comparte (solo se lee)
+static var _repartos: Dictionary = {}  # "firma|bloques|columnas" -> reparto ya hecho: depende solo del catálogo y se pide varias veces por apertura
+static var _hecho: Dictionary = {}  # la última ubicación completa
+static var _puestos: Dictionary = {}  # n * 10 + columnas -> formas de ubicar n nodos en una fila
 
 
 static func de_catalogo(cfg: Dictionary) -> TrazadoTecnologias:
 	var t := TrazadoTecnologias.new()
+	t._firma = cfg.hash()
+	if _base != null and _base._firma == t._firma:
+		for p in ["ramas", "orden", "tecs", "prof", "_vecinos", "_cruces"]:
+			t.set(p, _base.get(p))
+		return t
 	for r in cfg.get("ramas", {}):
 		t.ramas.append(String(r))
 	for d: Dictionary in cfg.get("catalogo", []):
@@ -50,6 +62,11 @@ static func de_catalogo(cfg: Dictionary) -> TrazadoTecnologias:
 	t.ramas = t.ramas.filter(func(r: String) -> bool: return t.orden.any(func(id: String) -> bool: return t.tecs[id]["rama"] == r))
 	for id in t.orden:
 		t._profundidad(id, [])
+		t._vecinos[id] = t.orden.filter(func(o: String) -> bool:
+			return t.tecs[o]["rama"] == t.tecs[id]["rama"] and ((t.tecs[o]["req"] as Array).has(id) or (t.tecs[id]["req"] as Array).has(o)))
+		t._cruces[0][id] = t._ramas_vecinas(id, false)
+		t._cruces[1][id] = t._ramas_vecinas(id, true)
+	_base = t
 	return t
 
 
@@ -67,6 +84,10 @@ func _profundidad(id: String, pila: Array) -> int:
 
 func vecinas(id: String, llegan: bool) -> Array[String]:
 	## Otras ramas de las que `id` necesita algo (llegan) o a las que ayuda: una marca por cada una en el borde del nodo, en este orden.
+	return _cruces[int(llegan)][id]
+
+
+func _ramas_vecinas(id: String, llegan: bool) -> Array[String]:
 	var r: Array[String] = []
 	for o in orden:
 		var une: bool = (tecs[id]["req"] as Array).has(o) if llegan else (tecs[o]["req"] as Array).has(id)
@@ -84,14 +105,27 @@ func cabe(ancho: float, min_nodo: float, cols: int) -> bool:
 	## Reparte en `cols` columnas por rama y dice si cada nodo queda con al menos `min_nodo` de ancho (su palabra más larga).
 	bloques = clampi(floori((ancho + SEPARA) / maxf(350.0, min_nodo * float(cols) + 60.0)), 1, mini(BLOQUES, maxi(1, ramas.size())))
 	columnas = cols
-	_repartir()
-	_rutas()
+	_reparto()
 	return (_ancho_bloque(ancho) - margen() - AIRE) / float(cols) >= min_nodo + AIRE
 
 
 func calcular(ancho: float, cabecera: float, medir: Callable) -> void:
 	## Ubica todo con el reparto elegido por el último `cabe`. `medir`: (id, ancho) -> alto que pide el nodo.
-	_ubicar(_ancho_bloque(ancho), cabecera, medir)
+	var altos: Dictionary = {}  # id -> alto que pide
+	var w: Dictionary = {}
+	for rama in ramas:
+		w[rama] = _ancho_nodo(_ancho_bloque(ancho), rama)
+	for id in orden:
+		altos[id] = float(medir.call(id, w[tecs[id]["rama"]]))
+	var k := [_firma, bloques, columnas, ancho, cabecera, altos].hash()
+	if _hecho.get("k") != k:
+		_ubicar(_ancho_bloque(ancho), cabecera, altos)
+		_hecho = {"k": k, "rects": rects, "cajas": cajas, "aristas": aristas, "alto": alto}
+		return
+	rects = _hecho["rects"]  # al reabrir la hoja con lo mismo, lo ya ubicado (solo se lee)
+	cajas = _hecho["cajas"]
+	aristas = _hecho["aristas"]
+	alto = _hecho["alto"]
 
 
 func _ancho_bloque(ancho: float) -> float:
@@ -104,10 +138,32 @@ func margen() -> float:
 
 
 # ------------------------------------------------------------------ filas y columnas
+func _reparto() -> void:
+	## Filas, columnas y rutas para `bloques` y `columnas`: se calculan la primera vez y después se copian.
+	var k := "%d|%d|%d" % [_firma, bloques, columnas]
+	if not _repartos.has(k):
+		_repartir()
+		_rutas()
+		if _repartos.size() > 24:  # catálogos de prueba o escenarios distintos: que no crezca sin fin
+			_repartos.clear()
+		_repartos[k] = [_filas, _fila, _col, _cols_rama, _carriles, _n_carriles, _pistas, aristas].duplicate(true)
+		return
+	var r: Array = _repartos[k]
+	_filas = r[0]  # solo se leen: `_repartir` y `_rutas` arman otros
+	_fila = r[1]
+	_col = r[2]
+	_cols_rama = r[3]
+	_carriles = r[4]
+	_n_carriles = r[5]
+	_pistas = r[6]
+	aristas = (r[7] as Array[Dictionary]).duplicate(true)  # a cada una se le anotan sus puntos
+
+
 func _repartir() -> void:
-	_filas.clear()
-	_fila.clear()
-	_col.clear()
+	_filas = {}
+	_fila = {}
+	_col = {}
+	_cols_rama = {}
 	for rama in ramas:
 		var niveles: Dictionary = {}
 		for id in orden:
@@ -130,19 +186,21 @@ func _repartir() -> void:
 				_col[filas[f][c]] = c
 		for _pase in range(4):  # acerca cada nodo a sus requisitos y a lo que abre: menos cruces
 			for f in range(filas.size()):
-				_mejor_fila(rama, filas[f], mayor)
+				_mejor_fila(filas[f], mayor)
 
 
-func _mejor_fila(rama: String, ids: Array, cols: int) -> void:
+func _mejor_fila(ids: Array, cols: int) -> void:
 	var mejor: Array = []
 	var costo := INF
-	for p in _colocaciones(ids.size(), cols, []):
+	var kp := ids.size() * 10 + cols
+	if not _puestos.has(kp):
+		_puestos[kp] = _colocaciones(ids.size(), cols, [])
+	for p in _puestos[kp]:
 		var c := 0.0
 		for i in range(ids.size()):
 			c += absf(float(p[i]) - float(cols - 1) * 0.5) * 0.05  # a igualdad, al centro
-			for o in orden:
-				if tecs[o]["rama"] == rama and ((tecs[o]["req"] as Array).has(ids[i]) or (tecs[ids[i]]["req"] as Array).has(o)):
-					c += absf(float(p[i] - int(_col[o]))) / float(absi(int(_fila[o]) - int(_fila[ids[i]])))
+			for o in _vecinos[ids[i]]:
+				c += absf(float(p[i] - int(_col[o]))) / float(absi(int(_fila[o]) - int(_fila[ids[i]])))
 		if c < costo - 0.001:
 			costo = c
 			mejor = p
@@ -170,9 +228,9 @@ func _bloque(id: String) -> int:
 
 
 func _rutas() -> void:
-	aristas.clear()
-	_carriles.clear()
-	_pistas.clear()
+	aristas = []
+	_carriles = {}
+	_pistas = {}
 	_n_carriles = 0
 	var tramos: Dictionary = {}  # "bloque|origen|cruza" -> {desde, hasta, nodos}: lo que baja por el carril de la izquierda
 	for cruza in [false, true]:  # primero las de la misma rama: quedan más cerca de sus nodos
@@ -249,9 +307,9 @@ func _pista(franja: int, canal: int, origen: String) -> void:
 
 
 # ------------------------------------------------------------------ medidas finales
-func _ubicar(ancho_b: float, cabecera: float, medir: Callable) -> void:
-	rects.clear()
-	cajas.clear()
+func _ubicar(ancho_b: float, cabecera: float, altos: Dictionary) -> void:
+	rects = {}
+	cajas = {}
 	var y_canal: Dictionary = {}  # "franja|canal" -> y donde empieza
 	var y := 0.0
 	for franja in range(ceili(float(ramas.size()) / float(bloques))):
@@ -269,7 +327,7 @@ func _ubicar(ancho_b: float, cabecera: float, medir: Callable) -> void:
 			for rama in suyas:
 				if f < (_filas[rama] as Array).size():
 					for id in _filas[rama][f]:
-						alto_f = maxf(alto_f, float(medir.call(id, _ancho_nodo(ancho_b, rama))))
+						alto_f = maxf(alto_f, float(altos[id]))
 			for i in range(suyas.size()):
 				var rama: String = suyas[i]
 				if f == (_filas[rama] as Array).size():  # aquí termina este bloque
