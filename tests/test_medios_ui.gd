@@ -119,6 +119,16 @@ func _correr() -> void:
 	en.queue_free()
 	Idioma.aplicar("es")
 	MediosAccionUI.abierta = ""
+	# letra ×1,5 (Android «Máxima»): la pestaña con una nota abierta sigue cabiendo en 390 px
+	Ajustes.escala_prueba = 1.5
+	MediosAccionUI.abierta = hostil
+	var grande := PanelPrensa.crear(m)
+	root.add_child(grande)
+	var col_g := grande.find_child("PanelPrensa", true, false) as Control
+	_check(col_g.get_combined_minimum_size().x <= 360.0, "con letra ×1,5 cabe en 390 px (mínimo %d)" % roundi(col_g.get_combined_minimum_size().x))
+	grande.queue_free()
+	Ajustes.escala_prueba = 0.0
+	MediosAccionUI.abierta = ""
 	# «Reducir movimiento»: nada late
 	Movimiento.forzado = 1
 	Ajustes.reducir = true

@@ -15079,3 +15079,33 @@ msgstr "Your relationship with each reporter (your talks, your replies and state
 
 msgid "%s · %s. %s"
 msgstr "%s · %s. %s"
+
+msgid "Los medios solo responden a tus acciones durante el gobierno: vuelve cuando estés en La Moneda."
+msgstr "The media only respond to your actions while you govern: come back once you are in La Moneda."
+
+msgid "La réplica solo se pide ante un titular en contra de esta semana: espera la próxima edición."
+msgstr "You can only request a reply to a hostile headline from this week: wait for the next edition."
+
+msgid "Ya pediste réplica a este medio esta semana: vuelve la próxima."
+msgstr "You already requested a reply from this outlet this week: come back next week."
+
+msgid "Ya usaste esa acción con los medios esta semana: vuelve la próxima."
+msgstr "You already used that media action this week: come back next week."
+
+msgid "No te quedan movimientos esta semana: termina la semana y vuelve con movimientos nuevos."
+msgstr "You have no moves left this week: end the week and come back with new moves."
+
+msgid "No hay filtración por responder: sigue con tus cartas."
+msgstr "There is no leak to respond to: carry on with your cards."
+
+msgid "Elige desmentir, explicar con datos o no responder."
+msgstr "Choose to deny it, explain with data or stay silent."
+
+msgid "Ese medio no está en la edición: elige uno de la pestaña Prensa."
+msgstr "That outlet is not in this edition: choose one from the Press tab."
+
+msgid "La caja fiscal no alcanza para el avisaje: espera a que se recupere."
+msgstr "The treasury cannot cover the advertising: wait until it recovers."
+
+msgid "El avisaje está en pausa por el escrutinio: espera a que termine la pausa."
+msgstr "State advertising is paused after the scrutiny: wait until the pause ends."

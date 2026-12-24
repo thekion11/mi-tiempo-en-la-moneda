@@ -76,6 +76,7 @@ static func crear(motor: MotorTurno, t: Dictionary, texto: String, grande: bool,
 	fila.add_theme_constant_override("separation", 6)
 	var tipo := _etq(_rotulo(est), TitularDiario.fuente_cabecera(), 10, acento(est) if est != "tabloide" else Tema.TINTA)
 	tipo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tipo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	fila.add_child(tipo)
 	fila.add_child(chip(TextosPrensa.tono(String(t["tono"])), PanelPrensa.color_tono(String(t["tono"])), est in ["sobrio", "tabloide", "economico"]))
 	v.add_child(fila)
@@ -137,6 +138,7 @@ static func _mancheta(medio: String, est: String, grande: bool, semana: int) -> 
 			bloque.add_theme_stylebox_override("panel", bs)
 			var l := _etq(nombre, TitularDiario.fuente_cabecera(), tam + 2, Tema.TEXTO)
 			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # con letra grande baja de línea en vez de ensanchar la pantalla
 			bloque.add_child(l)
 			return bloque
 		"institucional":  # sello del canal y «EN VIVO»
@@ -144,6 +146,7 @@ static func _mancheta(medio: String, est: String, grande: bool, semana: int) -> 
 			h.add_theme_constant_override("separation", 8)
 			var l2 := _etq(nombre, TitularDiario.fuente_cabecera(), tam, Tema.TEXTO)
 			l2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			l2.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			h.add_child(l2)
 			var vivo := chip(Idioma.t(VIVO), Tema.ROJO, true)
 			vivo.name = "EnVivo"
@@ -158,6 +161,7 @@ static func _mancheta(medio: String, est: String, grande: bool, semana: int) -> 
 		v.add_child(_regla(2.0, tinta(est)))
 		var ed := _etq(Idioma.t("SEMANA %d · EDICIÓN DEL LUNES") % semana, TitularDiario.fuente_cabecera(), 10, Tema.ROJO if est == "sobrio" else Tema.TINTA)
 		ed.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		ed.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(ed)
 		v.add_child(_regla(1.0, tinta(est)))
 	return v

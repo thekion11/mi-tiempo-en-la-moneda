@@ -329,6 +329,16 @@ const TEXTOS := {
 	"tono_invalido": "Elige una de las respuestas que ofrece la conversación.",
 	"sin_personaje": "Esa persona ya no está en tu equipo ni en el elenco: elige a otra.",
 	"ya_hablaron": "Ya conversaste con esta persona esta semana: vuelve la próxima.",
+	"medios_inactivos": "Los medios solo responden a tus acciones durante el gobierno: vuelve cuando estés en La Moneda.",  # medios interactivos
+	"medios_sin_titular_hostil": "La réplica solo se pide ante un titular en contra de esta semana: espera la próxima edición.",  # medios interactivos
+	"medios_replica_hecha": "Ya pediste réplica a este medio esta semana: vuelve la próxima.",  # medios interactivos
+	"medios_tope_semana": "Ya usaste esa acción con los medios esta semana: vuelve la próxima.",  # medios interactivos
+	"medios_sin_movimientos": "No te quedan movimientos esta semana: termina la semana y vuelve con movimientos nuevos.",  # medios interactivos
+	"medios_sin_filtracion": "No hay filtración por responder: sigue con tus cartas.",  # medios interactivos
+	"medios_respuesta_invalida": "Elige desmentir, explicar con datos o no responder.",  # medios interactivos
+	"medios_medio_invalido": "Ese medio no está en la edición: elige uno de la pestaña Prensa.",  # medios interactivos
+	"medios_sin_caja": "La caja fiscal no alcanza para el avisaje: espera a que se recupere.",  # medios interactivos
+	"medios_avisaje_bloqueado": "El avisaje está en pausa por el escrutinio: espera a que termine la pausa.",  # medios interactivos
 }
 
 
