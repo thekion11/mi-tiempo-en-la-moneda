@@ -129,7 +129,7 @@ func _ready() -> void:
 			detalle = tr("Completaste el año del escenario «%s» con %s %% de aprobación.") % [Idioma.t(String(ModoHistoria.escenario(datos["leyes"], ModoHistoria.id_de(est)).get("nombre", ""))), Tema.dec(float(r.get("aprobacion", 0.0)))]
 		_:
 			detalle = tr("Completaste %s con %s %% de aprobación.") % [tr("tu año de gobierno (partida corta)") if motor.mandato.es_corta() else (tr("los 4 años") if motor.mandato.turnos_mandato() == 208 else tr("tu mandato")), Tema.dec(float(r.get("aprobacion", 0.0)))]
-			detalle += " " + nota_mandato(est.cartas_ejecutadas.has("reforma_reeleccion"))
+			detalle += " " + nota_mandato(motor.mod.reeleccion.vigente()) + ReeleccionTextos.nota_fin(motor)  # §R19: tope y derogación
 	if sobrio and FinLegitimidad.detalle(motor) != "":
 		detalle = FinLegitimidad.detalle(motor)
 	if not fh.is_empty():
@@ -144,7 +144,7 @@ func _ready() -> void:
 		et.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(et)
 	var lista := FilasUI.col(8)
-	var reelige := est.etapa == "fin_mandato" and est.cartas_ejecutadas.has("reforma_reeleccion")
+	var reelige := est.etapa == "fin_mandato" and motor.mod.reeleccion.podra_postular()  # §R19: no si llegaste al tope o te la derogan
 	var en_historia := ModoHistoria.id_de(est) != ""  # modo historia (ronda 13): el escenario termina con su año, sin carrera que seguir
 	var texto_principal := tr("Postularte a la reelección") if reelige else tr("Seguir tu carrera: pasar a la oposición")  # §R13: el único botón principal (el pie)
 	if en_historia:

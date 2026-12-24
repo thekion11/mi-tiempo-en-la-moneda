@@ -142,7 +142,7 @@ func sucesion() -> String:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Texto de la sucesión presidencial (solo mandato completo): depende de la aprobación final; umbrales en data/leyes.json «sucesion».
 	## Con la reforma de reelección aprobada no hay sucesión que anunciar: la decide tu campaña de reelección o tu segundo mandato.
-	if _m.estado.etapa != "fin_mandato" or _m.estado.cartas_ejecutadas.has("reforma_reeleccion"):
+	if _m.estado.etapa != "fin_mandato" or _m.mod.reeleccion.podra_postular():
 		return ""
 	var c: Dictionary = _m.catalogo_leyes["sucesion"]
 	var ap := _m.estado.ind("aprobacion")
@@ -190,7 +190,7 @@ func continuar_carrera() -> Dictionary:
 	if not (e.etapa in ["fin_mandato", "crisis", "derrota_electoral"]):
 		return {"ok": false, "razon": "periodo_en_curso"}
 	var previa := e.etapa
-	e.extra.erase("mandatos_seguidos")  # la racha de mandatos seguidos (§EF punto 1) se corta al pasar por campaña u oposición
+	var postula := previa == "fin_mandato" and (_ref.get_ref() as MotorTurno).mod.reeleccion.permite_postular(); (_ref.get_ref() as MotorTurno).mod.reeleccion.al_continuar(previa)  # §R19: racha y tope
 	e.registrar_entrada("continuar", {})
 	e.carrera.append({"ciclo": e.ciclo, "resultado": previa, "puntaje": int(e.resultado_final.get("puntaje", 0)),
 			"aprobacion": snappedf(e.ind("aprobacion"), 0.01), "turnos": e.turno_actual})
@@ -198,7 +198,7 @@ func continuar_carrera() -> Dictionary:
 		_castigo_derrota()
 	var turnos_jugados := e.turno_actual if previa == "crisis" else e.turno_actual - 1  # al caer por crisis el turno no avanzó: esa semana también se jugó
 	var dias := 0 if previa == "derrota_electoral" else turnos_jugados * e.dias_por_turno
-	_abrir_periodo("campana" if previa == "fin_mandato" and e.cartas_ejecutadas.has("reforma_reeleccion") else "oposicion", dias)
+	_abrir_periodo("campana" if postula and not bool(e.extra.get("reeleccion_derogada", false)) else "oposicion", dias)
 	return {"ok": true, "etapa": e.etapa}
 
 
@@ -220,8 +220,7 @@ func puede_segundo_mandato() -> bool:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
 	var c: Dictionary = _m.catalogo_leyes["segundo_mandato"]
-	return e.etapa == "fin_mandato" and e.cartas_ejecutadas.has("reforma_reeleccion") and e.ind("aprobacion") >= float(c["aprobacion_min"]) \
-			and int(e.extra.get("mandatos_seguidos", 1)) < int(c["mandatos_max"])
+	return e.etapa == "fin_mandato" and _m.mod.reeleccion.permite_postular() and e.ind("aprobacion") >= float(c["aprobacion_min"])  # §R19: tope de la versión elegida
 
 
 func continuar_segundo_mandato() -> Dictionary:
@@ -442,7 +441,7 @@ func asumir_gobierno() -> void:
 		e.dias_carrera += e_dias_oposicion()
 	e.etapa = "gobierno"
 	e.turno_actual = 1
-	e.dia_actual = 1; LegadoGobierno.al_asumir(_ref.get_ref() as MotorTurno)  # §R14b: deuda heredada del gobierno anterior
+	e.dia_actual = 1; LegadoGobierno.al_asumir(_ref.get_ref() as MotorTurno); (_ref.get_ref() as MotorTurno).mod.reeleccion.al_asumir()  # §R14b deuda heredada; §R19 racha
 
 
 func _dec(v) -> String:

@@ -71,6 +71,7 @@ var medidor: EscenarioMedidor  # medidor de la época: polarización, rotativa, 
 var campana_dec: CampanaDecisiones  # §R9: huella de campaña, rival, terreno con decisiones y apoyos de segunda vuelta
 var reglas: ReglasVigentes  # §R8: reglas que dejan reformas, habilidades y tecnologías
 var sistemas: SistemasR8  # §R8: preparación ante el TC, combinaciones de cartas, comercio y vecinos
+var reeleccion: ReformaReeleccion  # §R19: la reforma de reelección como carta interactiva, su versión, la racha y el tope de mandatos
 var reg_idx := IndiceRegistro.new()  # índice por tipo del registro de acciones, para los lectores semanales (no es estado)
 
 
@@ -143,6 +144,7 @@ func _init(p_motor: MotorTurno) -> void:
 	campana_dec = CampanaDecisiones.new(p_motor)
 	reglas = ReglasVigentes.new(p_motor)
 	sistemas = SistemasR8.new(p_motor)
+	reeleccion = ReformaReeleccion.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 	p_motor.obras.coop = voz.cooperacion  # la relación con el gobernador acelera o frena las obras de su región
 	reglas.enlazar()  # §R8: velocidad de obras por reformas
@@ -225,6 +227,8 @@ func reproducir(ent: Dictionary) -> void:
 		debate_lp.reproducir(ent)
 	elif String(ent["modulo"]) == "habilidad":
 		habilidad.reproducir(ent)
+	elif String(ent["modulo"]) == "reeleccion":
+		reeleccion.reproducir(ent)
 	elif String(ent["modulo"]) == "consultas":
 		consultas.reproducir(ent)
 	elif String(ent["modulo"]) == "empresas":
