@@ -51,6 +51,8 @@ static func crear(op: Dictionary, k: int, destacada: bool = false, pos: int = -1
 		marcas.append(Idioma.t("CON RIESGO"))
 	if op.has("diferido") or op.has("cadena"):
 		marcas.append(DuracionEfecto.marca_opcion(op).to_upper())  # #155: cuántas semanas tarda (antes «EFECTO A FUTURO»)
+	if op.get("ingenio", false):
+		marcas.append(Idioma.t("SALIDA INGENIOSA"))  # §DT-3: rinde más si respondes a tiempo (antes el texto empezaba con «Ingenio:»)
 	var cab := Tema.etiqueta(" · ".join(marcas), 10, Tema.ROJO if op.has("riesgo") else Tema.GRIS_CLARO, true)
 	cab.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(cab)

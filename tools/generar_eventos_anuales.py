@@ -71,7 +71,7 @@ ANUALES = [
      "Nueva York: la semana de alto nivel de Naciones Unidas espera el discurso de Chile.",
      [op("Viajar y hablar de cambio climático", capital=-1, aprobacion=0.5),
       op("Viajar y hablar de comercio y litio", capital=-1, cohesion=0.5),
-      op("Enviar a la canciller o el canciller", capital=1)]),
+      op("Enviar a la Cancillería en tu representación", capital=1)]),
     ("licenciaturas", 12, 10, "11:00", "institucion", "Licenciaturas de las escuelas matrices",
      "Las escuelas matrices de las Fuerzas Armadas y de Orden gradúan a sus nuevos oficiales.",
      [op("Presidir las licenciaturas", capital=-1, cohesion=1),
@@ -113,7 +113,7 @@ def nuevos():
         out.append(evento(c, anio, mes, d, "09:00", "externo", tit, desc, [
             op("Asistir y firmar acuerdos", capital=-1, fiscal=0.5),
             op("Asistir con un discurso de integración", capital=-1, cohesion=0.5),
-            op("Enviar a la canciller o el canciller", capital=1)]))
+            op("Enviar a la Cancillería en tu representación", capital=1)]))
     m = evento("mitad_mandato", 3, 3, 11, "11:00", "politica", "Mitad del mandato",
                "Se cumplen dos años de gobierno. Los medios hacen el balance y la coalición pide un nuevo impulso.",
                [op("Cambio de gabinete simbólico", capital=-1, cohesion=1, aprobacion=0.5),

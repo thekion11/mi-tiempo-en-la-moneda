@@ -9,23 +9,40 @@
   },
   "evt_sequia_norte": {
    "titulo": "Water shortage in the transverse valleys",
-   "descripcion": "Regional pressure for irrigation and drinking-water subsidies."
+   "descripcion": "Regional pressure for irrigation and drinking-water subsidies.",
+   "opciones.0.texto": "Water trucks and an emergency irrigation subsidy",
+   "opciones.1.texto": "Fast-track the desalination plant by urgent decree",
+   "opciones.1.diferido.texto": "The northern desalination plant starts delivering water.",
+   "opciones.2.texto": "Ask the mining companies to share their water rights"
   },
   "evt_terremoto": {
    "titulo": "Earthquake in the central zone",
-   "descripcion": "National emergency: reconstruction puts the government to the test."
+   "descripcion": "National emergency: reconstruction puts the government to the test.",
+   "opciones.0.texto": "Declare a state of catastrophe and deploy the Armed Forces to the area",
+   "opciones.1.texto": "Set up a reconstruction fund with a temporary tax",
+   "opciones.1.diferido.texto": "The reconstruction fund's emergency housing arrives on time.",
+   "opciones.2.texto": "Rebuild with the current budget and postpone other works"
   },
   "evt_paro_transporte": {
    "titulo": "Truckers' strike",
-   "descripcion": "Trucks on the highways and pressure over fuel prices."
+   "descripcion": "Trucks on the highways and pressure over fuel prices.",
+   "opciones.0.texto": "Negotiate a temporary cut in the diesel tax",
+   "opciones.1.texto": "Take legal action against those blocking the roads",
+   "opciones.2.texto": "Wait for the strike to wear itself out"
   },
   "evt_alza_cobre": {
    "titulo": "Copper prices rise",
-   "descripcion": "Extra fiscal revenue from mining."
+   "descripcion": "Extra fiscal revenue from mining.",
+   "opciones.0.texto": "Save the surplus in the sovereign fund",
+   "opciones.1.texto": "Bring forward public works in the mining regions",
+   "opciones.2.texto": "Cut the fuel tax while it lasts"
   },
   "evt_protesta_estudiantil": {
    "titulo": "Student marches",
-   "descripcion": "Demands for education funding."
+   "descripcion": "Demands for education funding.",
+   "opciones.0.texto": "Meet the student federations at La Moneda",
+   "opciones.1.texto": "Announce more scholarships in the next budget",
+   "opciones.2.texto": "Defend the current system on national TV"
   },
   "evt_cuenta_publica_a1": {
    "titulo": "State of the Nation: first year",
@@ -85,11 +102,16 @@
   },
   "evt_paro_salud": {
    "titulo": "Health workers' strike",
-   "descripcion": "Hospital care takes a hit."
+   "descripcion": "Hospital care takes a hit.",
+   "opciones.0.texto": "Working group with the unions and an end-of-strike bonus",
+   "opciones.1.texto": "Dock pay for the days not worked",
+   "opciones.2.texto": "Back up hospitals with primary-care doctors"
   },
   "evt_huelga_mineria": {
    "titulo": "Strike at a major mine",
-   "descripcion": "Copper output drops for a few weeks."
+   "descripcion": "Copper output drops for a few weeks.",
+   "opciones.0.texto": "Offer mediation by the Labor Directorate",
+   "opciones.1.texto": "Stay out of it: it's a dispute between private parties"
   },
   "evt_inflacion_baja": {
    "titulo": "Inflation surprises on the downside",
@@ -97,7 +119,9 @@
   },
   "evt_dolar_alto": {
    "titulo": "The dollar soars",
-   "descripcion": "Imports and fuel get more expensive."
+   "descripcion": "Imports and fuel get more expensive.",
+   "opciones.0.texto": "Use the fuel price stabilization fund",
+   "opciones.1.texto": "Let the Central Bank act on its own and call for calm"
   },
   "evt_inversion_privada": {
    "titulo": "Private investment announcement",
@@ -105,7 +129,9 @@
   },
   "evt_acusacion": {
    "titulo": "Constitutional accusation against a minister",
-   "descripcion": "The opposition puts pressure on the cabinet."
+   "descripcion": "The opposition puts pressure on the cabinet.",
+   "opciones.0.texto": "Back the minister and defend them in public",
+   "opciones.1.texto": "Ask for their resignation before the vote"
   },
   "evt_cumbre": {
    "titulo": "Regional summit of presidents",
@@ -169,7 +195,9 @@
   },
   "evt_vecino_arg_crisis": {
    "titulo": "Currency crisis in Argentina",
-   "descripcion": "The Argentine peso falls: trade pressure and tourism toward Chile."
+   "descripcion": "The Argentine peso falls: trade pressure and tourism toward Chile.",
+   "opciones.0.texto": "Support businesses in the border towns",
+   "opciones.1.texto": "Promote Argentine tourism in the south"
   },
   "evt_vecino_arg_acuerdo": {
    "titulo": "Energy agreement with Argentina",
@@ -177,7 +205,11 @@
   },
   "evt_vecino_bol_gas": {
    "titulo": "Tension with Bolivia over gas",
-   "descripcion": "The sea-access agenda is back on the table and diplomatic tension rises."
+   "descripcion": "The sea-access agenda is back on the table and diplomatic tension rises.",
+   "opciones.0.texto": "Reply with a firm diplomatic note",
+   "opciones.1.texto": "Propose a technical working group on gas and ports",
+   "opciones.1.diferido.texto": "The technical working group with Bolivia eases the tension.",
+   "opciones.2.texto": "Don't reply and let it pass"
   },
   "evt_vecino_per_elecciones": {
    "titulo": "Elections in Peru",
@@ -185,7 +217,11 @@
   },
   "evt_vecino_ven_migracion": {
    "titulo": "Migration wave from Venezuela",
-   "descripcion": "Arrivals through the north rise, and so does pressure on local services."
+   "descripcion": "Arrivals through the north rise, and so does pressure on local services.",
+   "opciones.0.texto": "Tighten controls on the northern border",
+   "opciones.1.texto": "Open a registry and regularize those already working here",
+   "opciones.2.texto": "Ask the United Nations and the countries of the region for support",
+   "opciones.2.diferido.texto": "International aid arrives to help migrants in the north."
   },
   "evt_vecino_bra_comercio": {
    "titulo": "Trade boom with Brazil",
@@ -1309,7 +1345,7 @@
   "evt_cri_apagon": {
    "titulo": "Blackout in the Norte Grande",
    "descripcion": "A substation failure leaves three northern regions without power; hospitals and mining sites run on generators.",
-   "opciones.0.texto": "Ingenuity: ask the mining companies to feed their backup generation into the grid",
+   "opciones.0.texto": "Ask the mining companies to feed their backup generation into the grid",
    "opciones.1.texto": "Rolling blackouts by sector during repairs",
    "opciones.2.texto": "Wait for the transmission company's report"
   },
@@ -1322,7 +1358,7 @@
   "evt_cri_ciberataque": {
    "titulo": "Cyberattack on state services",
    "descripcion": "A ransomware attack blocks online services and threatens to publish citizens' data.",
-   "opciones.0.texto": "Ingenuity: call in university cybersecurity teams",
+   "opciones.0.texto": "Call in university cybersecurity teams",
    "opciones.1.texto": "Hire a foreign incident-response firm",
    "opciones.2.texto": "Deny that any data was compromised"
   },
@@ -1335,7 +1371,7 @@
   "evt_cri_incendio": {
    "titulo": "Wildfire out of control",
    "descripcion": "The wind drives a fire toward the homes of a rural district and the brigades can't cope.",
-   "opciones.0.texto": "Ingenuity: firebreaks using the neighbors' farm machinery",
+   "opciones.0.texto": "Firebreaks using the neighbors' farm machinery",
    "opciones.1.texto": "Lease tanker planes",
    "opciones.2.texto": "Leave the emergency to the existing brigades"
   },
@@ -1438,7 +1474,7 @@
    "descripcion": "New York: the United Nations high-level week awaits Chile's speech.",
    "opciones.0.texto": "Travel and talk about climate change",
    "opciones.1.texto": "Travel and talk about trade and lithium",
-   "opciones.2.texto": "Send the Foreign minister"
+   "opciones.2.texto": "Send the Foreign Minister in your place"
   },
   "evt_licenciaturas_a2": {
    "titulo": "Graduations at the military and police academies",
@@ -1466,7 +1502,7 @@
    "descripcion": "Asia-Pacific leaders meet and Chile seeks trade agreements.",
    "opciones.0.texto": "Attend and sign agreements",
    "opciones.1.texto": "Attend with a speech on integration",
-   "opciones.2.texto": "Send the Foreign minister"
+   "opciones.2.texto": "Send the Foreign Minister in your place"
   },
   "evt_incendios_temporada_a3": {
    "titulo": "Wildfire season plan",
@@ -1526,7 +1562,7 @@
    "descripcion": "New York again: Chile comes to the General Assembly with its own agenda on climate and migration.",
    "opciones.0.texto": "Travel and talk about climate change",
    "opciones.1.texto": "Travel and talk about trade and lithium",
-   "opciones.2.texto": "Send the Foreign minister"
+   "opciones.2.texto": "Send the Foreign Minister in your place"
   },
   "evt_licenciaturas_a3": {
    "titulo": "Graduations at the military and police academies",
@@ -1554,7 +1590,7 @@
    "descripcion": "Latin America and the Caribbean meet and Chile must set out its regional stance.",
    "opciones.0.texto": "Attend and sign agreements",
    "opciones.1.texto": "Attend with a speech on integration",
-   "opciones.2.texto": "Send the Foreign minister"
+   "opciones.2.texto": "Send the Foreign Minister in your place"
   },
   "evt_incendios_temporada_a4": {
    "titulo": "Wildfire season plan",
@@ -1608,7 +1644,7 @@
    "descripcion": "Your last speech before the General Assembly: the international community expects a review of your foreign policy.",
    "opciones.0.texto": "Travel and talk about climate change",
    "opciones.1.texto": "Travel and talk about trade and lithium",
-   "opciones.2.texto": "Send the Foreign minister"
+   "opciones.2.texto": "Send the Foreign Minister in your place"
   },
   "evt_licenciaturas_a4": {
    "titulo": "Graduations at the military and police academies",
@@ -1636,7 +1672,7 @@
    "descripcion": "Chile attends Mercosur's twice-yearly summit as an associate state.",
    "opciones.0.texto": "Attend and sign agreements",
    "opciones.1.texto": "Attend with a speech on integration",
-   "opciones.2.texto": "Send the Foreign minister"
+   "opciones.2.texto": "Send the Foreign Minister in your place"
   },
   "evt_mitad_mandato_a3": {
    "titulo": "Midterm",

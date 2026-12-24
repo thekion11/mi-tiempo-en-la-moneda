@@ -6,7 +6,7 @@
   "coalicion:laborismo_austral": {
    "rol": "Leader of the {sigla}",
    "rasgo": "Health-sector union leader who rose to lead the party",
-   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Asks for ministries in its area and keeps an eye on social and health cards.",
+   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Comes to every meeting with the hospital waiting lists from the south and wants primary care to get more money than speeches.",
    "lineas.saludo.0": "The {sigla} is with you, but it wants to be heard.",
    "lineas.saludo.1": "I've come from the party leadership. I bring requests, as always.",
    "lineas.apoyo.0": "Good week: the {sigla} backs this decision.",
@@ -17,7 +17,7 @@
   "coalicion:convergencia_progresista": {
    "rol": "Leader of the {sigla}",
    "rasgo": "Caucus lawyer, master of the corridor deal",
-   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Asks for ministries in its area and keeps an eye on politics and education cards.",
+   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Counts votes before anyone else and works the corridors of Congress on political reform and changes to education.",
    "lineas.saludo.0": "The {sigla} is with you, but it wants to be heard.",
    "lineas.saludo.1": "I've come from the party leadership. I bring requests, as always.",
    "lineas.apoyo.0": "Good week: the {sigla} backs this decision.",
@@ -28,7 +28,7 @@
   "coalicion:comunidad_solidaria": {
    "rol": "Leader of the {sigla}",
    "rasgo": "Former mayor of a rural commune, friendly manner and firm vote",
-   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Asks for ministries in its area and keeps an eye on social and education cards.",
+   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Ran a rural commune and stands up for small schools and for families who live far from everything.",
    "lineas.saludo.0": "The {sigla} is with you, but it wants to be heard.",
    "lineas.saludo.1": "I've come from the party leadership. I bring requests, as always.",
    "lineas.apoyo.0": "Good week: the {sigla} backs this decision.",
@@ -39,7 +39,7 @@
   "coalicion:frente_obrero_popular": {
    "rol": "Leader of the {sigla}",
    "rasgo": "Port union leader hardened by a thousand negotiations",
-   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Asks for ministries in its area and keeps an eye on social and health cards.",
+   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Speaks for port workers and demands better wages and health care for people who work with their hands.",
    "lineas.saludo.0": "The {sigla} is with you, but it wants to be heard.",
    "lineas.saludo.1": "I've come from the party leadership. I bring requests, as always.",
    "lineas.apoyo.0": "Good week: the {sigla} backs this decision.",
@@ -50,7 +50,7 @@
   "coalicion:horizonte_comun": {
    "rol": "Leader of the {sigla}",
    "rasgo": "Former student leader, quick on social media and on the floor",
-   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Asks for ministries in its area and keeps an eye on environment and decentralisation cards.",
+   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Pushes the green agenda and more power for the regions, and posts about it before the session is over.",
    "lineas.saludo.0": "The {sigla} is with you, but it wants to be heard.",
    "lineas.saludo.1": "I've come from the party leadership. I bring requests, as always.",
    "lineas.apoyo.0": "Good week: the {sigla} backs this decision.",
@@ -61,7 +61,7 @@
   "coalicion:sociedad_abierta": {
    "rol": "Leader of the {sigla}",
    "rasgo": "Centrist economist who's at home at any table",
-   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Asks for ministries in its area and keeps an eye on economy and politics cards.",
+   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Looks for centrist deals: growth with clear rules and reforms that pass Congress with votes from both sides.",
    "lineas.saludo.0": "The {sigla} is with you, but it wants to be heard.",
    "lineas.saludo.1": "I've come from the party leadership. I bring requests, as always.",
    "lineas.apoyo.0": "Good week: the {sigla} backs this decision.",
@@ -72,7 +72,7 @@
   "coalicion:liga_laica": {
    "rol": "Leader of the {sigla}",
    "rasgo": "Philosophy teacher and champion of secular public education",
-   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Asks for ministries in its area and keeps an eye on education and politics cards.",
+   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Defends secular public education and never lets a political reform through without reading every page.",
    "lineas.saludo.0": "The {sigla} is with you, but it wants to be heard.",
    "lineas.saludo.1": "I've come from the party leadership. I bring requests, as always.",
    "lineas.apoyo.0": "Good week: the {sigla} backs this decision.",
@@ -83,7 +83,7 @@
   "coalicion:territorios_verdes": {
    "rol": "Leader of the {sigla}",
    "rasgo": "Forestry engineer who travels river basins and communities",
-   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Asks for ministries in its area and keeps an eye on decentralisation and environment cards.",
+   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Knows the river basins of the south one by one and wants decisions on water and forests made in the regions.",
    "lineas.saludo.0": "The {sigla} is with you, but it wants to be heard.",
    "lineas.saludo.1": "I've come from the party leadership. I bring requests, as always.",
    "lineas.apoyo.0": "Good week: the {sigla} backs this decision.",
@@ -94,7 +94,7 @@
   "coalicion:compromiso_civico": {
    "rol": "Leader of the {sigla}",
    "rasgo": "Former regional intendant, orderly and methodical, a woman of few words",
-   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Asks for ministries in its area and keeps an eye on economy and finance cards.",
+   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Checks every figure in the budget and backs what adds up; what doesn't, she sends back with questions.",
    "lineas.saludo.0": "The {sigla} is with you, but it wants to be heard.",
    "lineas.saludo.1": "I've come from the party leadership. I bring requests, as always.",
    "lineas.apoyo.0": "Good week: the {sigla} backs this decision.",
@@ -105,7 +105,7 @@
   "coalicion:gremio_solidario": {
    "rol": "Leader of the {sigla}",
    "rasgo": "Former retail trade-association leader, pragmatic and wary",
-   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Asks for ministries in its area and keeps an eye on security and finance cards.",
+   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Speaks for neighborhood shops: wants safer streets and taxes that don't choke small businesses.",
    "lineas.saludo.0": "The {sigla} is with you, but it wants to be heard.",
    "lineas.saludo.1": "I've come from the party leadership. I bring requests, as always.",
    "lineas.apoyo.0": "Good week: the {sigla} backs this decision.",
@@ -116,7 +116,7 @@
   "coalicion:vanguardia_civica": {
    "rol": "Leader of the {sigla}",
    "rasgo": "Tech entrepreneur who came into politics through a startup",
-   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Asks for ministries in its area and keeps an eye on economy and environment cards.",
+   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Wants an economy that innovates and clean energy that creates jobs, and judges the government by its results.",
    "lineas.saludo.0": "The {sigla} is with you, but it wants to be heard.",
    "lineas.saludo.1": "I've come from the party leadership. I bring requests, as always.",
    "lineas.apoyo.0": "Good week: the {sigla} backs this decision.",
@@ -127,7 +127,7 @@
   "coalicion:frente_tradicion": {
    "rol": "Leader of the {sigla}",
    "rasgo": "Former officer and lawyer, defender of order and tradition",
-   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Asks for ministries in its area and keeps an eye on security and finance cards.",
+   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Puts public order first and keeps watch so spending doesn't grow faster than revenue.",
    "lineas.saludo.0": "The {sigla} is with you, but it wants to be heard.",
    "lineas.saludo.1": "I've come from the party leadership. I bring requests, as always.",
    "lineas.apoyo.0": "Good week: the {sigla} backs this decision.",
@@ -138,7 +138,7 @@
   "coalicion:liga_libertad": {
    "rol": "Leader of the {sigla}",
    "rasgo": "Liberal columnist who argues everything with a calculator in hand",
-   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Asks for ministries in its area and keeps an eye on economy and finance cards.",
+   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Weighs every proposal by what it costs and defends growth with sound public finances.",
    "lineas.saludo.0": "The {sigla} is with you, but it wants to be heard.",
    "lineas.saludo.1": "I've come from the party leadership. I bring requests, as always.",
    "lineas.apoyo.0": "Good week: the {sigla} backs this decision.",
@@ -149,7 +149,7 @@
   "coalicion:plataforma_voz": {
    "rol": "Leader of the {sigla}",
    "rasgo": "Spokesperson for the citizens' assemblies, distrustful of parties",
-   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Asks for ministries in its area and keeps an eye on security and health cards.",
+   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Brings the demands of the assemblies in the north: safer neighborhoods and clinics that see people on time.",
    "lineas.saludo.0": "The {sigla} is with you, but it wants to be heard.",
    "lineas.saludo.1": "I've come from the party leadership. I bring requests, as always.",
    "lineas.apoyo.0": "Good week: the {sigla} backs this decision.",
@@ -160,7 +160,7 @@
   "coalicion:concilio_familia": {
    "rol": "Leader of the {sigla}",
    "rasgo": "Family lawyer and father of six, measured in tone",
-   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Asks for ministries in its area and keeps an eye on social and education cards.",
+   "bio": "Leads the {sigla} ({partido}), a fictional coalition party. Puts families at the center: support for raising children, for caregiving and for schools.",
    "lineas.saludo.0": "The {sigla} is with you, but it wants to be heard.",
    "lineas.saludo.1": "I've come from the party leadership. I bring requests, as always.",
    "lineas.apoyo.0": "Good week: the {sigla} backs this decision.",

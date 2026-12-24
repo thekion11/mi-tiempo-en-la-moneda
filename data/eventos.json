@@ -50,6 +50,70 @@
         "delta": -1
       }
     ],
+    "opciones": [
+      {
+        "texto": "Camiones aljibe y un subsidio de riego de emergencia",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Acelerar la planta desaladora por decreto de urgencia",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ],
+        "diferido": {
+          "semanas": 12,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 1.5
+            }
+          ],
+          "texto": "La desaladora del norte empieza a entregar agua."
+        }
+      },
+      {
+        "texto": "Pedir a las mineras que compartan sus derechos de agua",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ],
+        "riesgo": {
+          "prob": 0.4,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -1.5
+            }
+          ]
+        }
+      }
+    ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#dipres_2026",
     "familia": "naturaleza",
@@ -87,6 +151,81 @@
         "delta": 6
       }
     ],
+    "opciones": [
+      {
+        "texto": "Decretar estado de catástrofe y desplegar a las Fuerzas Armadas en la zona",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -4
+          },
+          {
+            "ind": "cohesion",
+            "delta": 3
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 5
+          }
+        ]
+      },
+      {
+        "texto": "Crear un fondo de reconstrucción con un impuesto transitorio",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -4
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          },
+          {
+            "ind": "cohesion",
+            "delta": 2
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 5
+          }
+        ],
+        "diferido": {
+          "semanas": 10,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 2
+            }
+          ],
+          "texto": "Las viviendas de emergencia del fondo de reconstrucción llegan a tiempo."
+        }
+      },
+      {
+        "texto": "Reconstruir con el presupuesto vigente y postergar otras obras",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -3
+          },
+          {
+            "ind": "fiscal",
+            "delta": -3
+          },
+          {
+            "ind": "cohesion",
+            "delta": 3
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 8
+          }
+        ]
+      }
+    ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ficticio_2026",
     "familia": "naturaleza"
@@ -108,6 +247,64 @@
       {
         "ind": "capital",
         "delta": -2
+      }
+    ],
+    "opciones": [
+      {
+        "texto": "Negociar una rebaja transitoria del impuesto al diésel",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Querellarse contra quienes bloqueen las rutas",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": -2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ],
+        "riesgo": {
+          "prob": 0.35,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -2
+            }
+          ]
+        }
+      },
+      {
+        "texto": "Esperar a que el paro se desgaste",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -3
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
       }
     ],
     "etapa": "gobierno",
@@ -140,6 +337,51 @@
         "delta": 1
       }
     ],
+    "opciones": [
+      {
+        "texto": "Ahorrar el excedente en el fondo soberano",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 4
+          }
+        ]
+      },
+      {
+        "texto": "Adelantar obras en las regiones mineras",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 1.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Bajar el impuesto a los combustibles mientras dure",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          }
+        ]
+      }
+    ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ficticio_2026",
     "familia": "economia",
@@ -168,6 +410,59 @@
       {
         "ind": "cohesion",
         "delta": -1
+      }
+    ],
+    "opciones": [
+      {
+        "texto": "Recibir a las federaciones en La Moneda",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Anunciar más becas en el próximo presupuesto",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Defender el sistema actual en cadena nacional",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -3
+          },
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
       }
     ],
     "etapa": "gobierno",
@@ -528,6 +823,68 @@
         "delta": -1
       }
     ],
+    "opciones": [
+      {
+        "texto": "Mesa de trabajo con los gremios y un bono de término",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Descontar los días no trabajados",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -2
+          },
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1.5
+          }
+        ],
+        "riesgo": {
+          "prob": 0.35,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -1.5
+            }
+          ]
+        }
+      },
+      {
+        "texto": "Reforzar los hospitales con médicos de la atención primaria",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 2
+          }
+        ]
+      }
+    ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ficticio_2026",
     "familia": "social",
@@ -556,6 +913,42 @@
       {
         "ind": "aprobacion",
         "delta": -1
+      }
+    ],
+    "opciones": [
+      {
+        "texto": "Ofrecer la mediación de la Dirección del Trabajo",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -1.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "No intervenir: es un conflicto entre privados",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -2.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ]
       }
     ],
     "etapa": "gobierno",
@@ -618,6 +1011,34 @@
         "delta": -1
       }
     ],
+    "opciones": [
+      {
+        "texto": "Usar el fondo de estabilización de los combustibles",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Dejar que el Banco Central actúe solo y pedir calma",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.5
+          }
+        ]
+      }
+    ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ficticio_2026",
     "familia": "economia",
@@ -676,6 +1097,47 @@
       {
         "ind": "cohesion",
         "delta": -1
+      }
+    ],
+    "opciones": [
+      {
+        "texto": "Respaldar al ministro y salir a defenderlo",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -2
+          },
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          }
+        ],
+        "riesgo": {
+          "prob": 0.35,
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -2
+            },
+            {
+              "ind": "aprobacion",
+              "delta": -1
+            }
+          ]
+        }
+      },
+      {
+        "texto": "Pedirle la renuncia antes de la votación",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -2
+          }
+        ]
       }
     ],
     "etapa": "gobierno",
@@ -1164,6 +1626,38 @@
         "delta": -1
       }
     ],
+    "opciones": [
+      {
+        "texto": "Apoyar al comercio de las ciudades fronterizas",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -1.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Promover el turismo argentino en el sur",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -0.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": -0.5
+          }
+        ]
+      }
+    ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ficticio_2026",
     "pais": "ARG",
@@ -1210,6 +1704,53 @@
         "delta": -1
       }
     ],
+    "opciones": [
+      {
+        "texto": "Responder con una nota diplomática firme",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -0.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Proponer una mesa técnica sobre gas y puertos",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1.5
+          }
+        ],
+        "diferido": {
+          "semanas": 10,
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": 1.5
+            }
+          ],
+          "texto": "La mesa técnica con Bolivia baja la tensión."
+        }
+      },
+      {
+        "texto": "No responder y dejar que pase",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      }
+    ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ficticio_2026",
     "pais": "BOL",
@@ -1250,6 +1791,61 @@
       {
         "ind": "aprobacion",
         "delta": -1
+      }
+    ],
+    "opciones": [
+      {
+        "texto": "Reforzar los controles en la frontera norte",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Abrir un registro y regularizar a quienes ya trabajan aquí",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1.5
+          },
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Pedir apoyo a Naciones Unidas y a los países de la región",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": -0.5
+          }
+        ],
+        "diferido": {
+          "semanas": 8,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 0.5
+            }
+          ],
+          "texto": "Llega la ayuda internacional para atender a los migrantes en el norte."
+        }
       }
     ],
     "etapa": "gobierno",
@@ -11204,7 +11800,7 @@
     "fuente": "fuentes.json#ficticio_2026",
     "opciones": [
       {
-        "texto": "Ingenio: pedir a las mineras que inyecten su generación de respaldo a la red",
+        "texto": "Pedir a las mineras que inyecten su generación de respaldo a la red",
         "ingenio": true,
         "efectos": [
           {
@@ -11315,7 +11911,7 @@
     "fuente": "fuentes.json#ficticio_2026",
     "opciones": [
       {
-        "texto": "Ingenio: convocar a equipos universitarios de seguridad informática",
+        "texto": "Convocar a equipos universitarios de seguridad informática",
         "ingenio": true,
         "efectos": [
           {
@@ -11422,7 +12018,7 @@
     "fuente": "fuentes.json#ficticio_2026",
     "opciones": [
       {
-        "texto": "Ingenio: cortafuegos con la maquinaria agrícola de los vecinos",
+        "texto": "Cortafuegos con la maquinaria agrícola de los vecinos",
         "ingenio": true,
         "efectos": [
           {
@@ -12262,7 +12858,7 @@
         ]
       },
       {
-        "texto": "Enviar a la canciller o el canciller",
+        "texto": "Enviar a la Cancillería en tu representación",
         "efectos": [
           {
             "ind": "capital",
@@ -12462,7 +13058,7 @@
         ]
       },
       {
-        "texto": "Enviar a la canciller o el canciller",
+        "texto": "Enviar a la Cancillería en tu representación",
         "efectos": [
           {
             "ind": "capital",
@@ -12911,7 +13507,7 @@
         ]
       },
       {
-        "texto": "Enviar a la canciller o el canciller",
+        "texto": "Enviar a la Cancillería en tu representación",
         "efectos": [
           {
             "ind": "capital",
@@ -13111,7 +13707,7 @@
         ]
       },
       {
-        "texto": "Enviar a la canciller o el canciller",
+        "texto": "Enviar a la Cancillería en tu representación",
         "efectos": [
           {
             "ind": "capital",
@@ -13521,7 +14117,7 @@
         ]
       },
       {
-        "texto": "Enviar a la canciller o el canciller",
+        "texto": "Enviar a la Cancillería en tu representación",
         "efectos": [
           {
             "ind": "capital",
@@ -13721,7 +14317,7 @@
         ]
       },
       {
-        "texto": "Enviar a la canciller o el canciller",
+        "texto": "Enviar a la Cancillería en tu representación",
         "efectos": [
           {
             "ind": "capital",

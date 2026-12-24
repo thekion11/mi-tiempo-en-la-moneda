@@ -19180,3 +19180,9 @@ msgstr "Micronesia"
 
 msgid "Polinesia"
 msgstr "Polynesia"
+
+msgid "Salida ingeniosa"
+msgstr "Clever fix"
+
+msgid "SALIDA INGENIOSA"
+msgstr "CLEVER FIX"
