@@ -660,6 +660,7 @@
 
 ## `EcosMemoria` (`sim/ecos_memoria.gd`)
 
+- `titulo(origen: String) -> String` — «Consecuencia: «Título de la carta o evento»» en vez del mismo título genérico 260 veces por mandato (revisión 16-dic, E14).
 - `texto(p: Dictionary) -> String` — Texto del aviso de la consecuencia diferida `p` (un pendiente de carta que vence ahora), con memoria de las veces anteriores.
 
 ## `EjecucionPresupuesto` (`sim/ejecucion_presupuesto.gd`)

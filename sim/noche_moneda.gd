@@ -253,7 +253,8 @@ func amanecer() -> void:
 	var _m: MotorTurno = _ref.get_ref()
 	var c := cfg()
 	var st := _st()
-	var sem := _m.eventos.semana_abs()
+	var e := _m.estado
+	var sem := e.dias_carrera / e.dias_por_turno + e.turno_actual  # = semana_abs()
 	if int(st["fuera"]) > 0 and sem >= int(st["fuera"]):
 		st["fuera"] = 0
 		st["conf"] = float(c["asesor"]["inicial"])
