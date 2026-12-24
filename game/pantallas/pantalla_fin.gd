@@ -6,6 +6,7 @@ extends Control
 signal otra_vez
 signal continuar  # la carrera sigue: oposición o campaña de reelección (carrera política)
 signal reintentar  # solo tras una derrota electoral: nueva partida directa
+signal vida_publica  # §R21: etapa de expresidente («Después de La Moneda»)
 
 ## Ítem 189 (MEJORAS_PRUEBA_03DIC): Art. 25 CPR, mandato de 4 años sin reelección para el periodo siguiente
 ## (fuentes.json#cpr_leychile_2026). Si el jugador aprobó la reforma de reelección del juego, se dice que es ficción.
@@ -134,7 +135,7 @@ func _ready() -> void:
 			detalle = tr("Completaste el año del escenario «%s» con %s %% de aprobación.") % [Idioma.t(String(ModoHistoria.escenario(datos["leyes"], ModoHistoria.id_de(est)).get("nombre", ""))), Tema.dec(float(r.get("aprobacion", 0.0)))]
 		_:
 			detalle = tr("Completaste %s con %s %% de aprobación.") % [tr("tu año de gobierno (partida corta)") if motor.mandato.es_corta() else (tr("los 4 años") if motor.mandato.turnos_mandato() == 208 else tr("tu mandato")), Tema.dec(float(r.get("aprobacion", 0.0)))]
-			detalle += " " + nota_mandato(est.cartas_ejecutadas.has("reforma_reeleccion"))
+			detalle += " " + nota_mandato(motor.mod.reeleccion.vigente()) + ReeleccionTextos.nota_fin(motor)  # §R19: tope y derogación
 	if sobrio and FinLegitimidad.detalle(motor) != "":
 		detalle = FinLegitimidad.detalle(motor)
 	if not fh.is_empty():
@@ -144,17 +145,22 @@ func _ready() -> void:
 		var su := Tema.etiqueta(tr("Sucesión: ") + Idioma.t(motor.mandato.sucesion()), 12, Tema.ORO)
 		su.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(su)
+		if SucesionCarrera.rompe(motor):
+			col.add_child(Tema.etiqueta(tr("Tu sector gobierna: pasar a la oposición es romper con él y le cuesta cohesión a tu partido."), 12, Tema.TEXTO_SUAVE))
 	if String(epi["texto"]) != "":
 		var et := Tema.etiqueta(Idioma.t(String(epi["texto"])), 12, Tema.TEXTO)
 		et.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(et)
 	var lista := FilasUI.col(8)
-	var reelige := est.etapa == "fin_mandato" and est.cartas_ejecutadas.has("reforma_reeleccion")
+	var reelige := est.etapa == "fin_mandato" and motor.mod.reeleccion.podra_postular()  # §R19: no si llegaste al tope o te la derogan
 	var en_historia := ModoHistoria.id_de(est) != ""  # modo historia (ronda 13): el escenario termina con su año, sin carrera que seguir
+	var retirado := motor.mod.expres.terminada() and not motor.mod.expres.vuelve()  # §R21: elegiste qué ser fuera de la política
 	var texto_principal := tr("Postularte a la reelección") if reelige else tr("Seguir tu carrera: pasar a la oposición")  # §R13: el único botón principal (el pie)
-	if en_historia:
+	if SucesionCarrera.rompe(motor):  # §R22: tu sector sigue en La Moneda: pasar a la oposición es romper con él
+		texto_principal = tr("Seguir tu carrera: romper con tu sector")
+	if en_historia or retirado:
 		texto_principal = tr("Volver al inicio")
-	if motor.mandato.puede_segundo_mandato() and not en_historia:  # §EF punto 1: reforma aprobada y aprobación alta: seguir gobernando sin campaña
+	if motor.mandato.puede_segundo_mandato() and not en_historia and motor.mod.expres.estado().is_empty():  # §EF punto 1: reforma aprobada y aprobación alta: seguir gobernando sin campaña
 		var bs := _secundario(Tema.boton("Seguir gobernando: segundo mandato", Tema.ORO, Tema.TINTA, 14, 48))
 		bs.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		bs.name = "SegundoMandato"
@@ -280,7 +286,11 @@ func _ready() -> void:
 	if b.text.length() > 28:  # texto largo (en inglés, o en 360 px de ancho): dos líneas y letra algo menor, sin cortarse
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.add_theme_font_size_override("font_size", 16)
-	b.pressed.connect(func() -> void: (otra_vez if en_historia else continuar).emit())
+	b.pressed.connect(func() -> void:
+		if not (en_historia or retirado) and HojaQueSer.aplica(motor):  # dejas La Moneda de verdad: «¿Qué quieres ser ahora?»
+			add_child(HojaQueSer.crear(motor, {"oposicion": continuar.emit, "mirar": vida_publica.emit, "inicio": otra_vez.emit}))
+		else:
+			(otra_vez if en_historia or retirado else continuar).emit())
 	add_child(b)
 	if horizontal:  # escritorio: el botón queda bajo la columna del titular y el resumen baja hasta el pie (antes, un botón de 1240 px)
 		b.anchor_right = 0.4
@@ -300,12 +310,16 @@ func _ready() -> void:
 	fila.offset_top = -157.0
 	fila.offset_bottom = -113.0
 	var pares := [[tr("Intentar de nuevo"), reintentar]] if derrota else []
-	if not en_historia:  # ahí «Volver al inicio» ya es el principal
+	if motor.mod.expres.disponible():  # §R21: la vida pública después del mandato (o volver a ella si quedó a medias)
+		pares.append([tr("Ver tu vida pública") if motor.mod.expres.terminada() else tr("Mirar desde fuera"), vida_publica])
+	if not en_historia and not retirado:  # ahí «Volver al inicio» ya es el principal
 		pares.append([tr("Volver al inicio"), otra_vez])
 	for par in pares:
 		var sec := _secundario(Tema.boton(String(par[0]), Color.TRANSPARENT, Tema.TEXTO, 13, 44))
 		sec.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var senal: Signal = par[1]
+		if senal == vida_publica:
+			sec.name = "VidaPublica"
 		sec.pressed.connect(func() -> void: senal.emit())
 		fila.add_child(sec)
 	add_child(fila)

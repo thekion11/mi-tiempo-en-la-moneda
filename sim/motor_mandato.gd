@@ -139,12 +139,13 @@ func hitos(maximo: int = 8) -> Array[Dictionary]:
 
 func sucesion() -> String:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
-	## Texto de la sucesión (solo mandato completo; umbrales en leyes.json «sucesion»). Con reforma de reelección no hay sucesión que anunciar.
-	if _m.estado.etapa != "fin_mandato" or _m.estado.cartas_ejecutadas.has("reforma_reeleccion"):
+	## Texto de la sucesión presidencial (solo mandato completo): depende de la aprobación final; umbrales en data/leyes.json «sucesion».
+	## Con la reforma de reelección aprobada no hay sucesión que anunciar: la decide tu campaña de reelección o tu segundo mandato.
+	if _m.estado.etapa != "fin_mandato" or _m.mod.reeleccion.podra_postular():
 		return ""
-	var c: Dictionary = _m.catalogo_leyes["sucesion"]
+	var c: Dictionary = _m.catalogo_leyes["sucesion"]  # §R22: en la zona reñida el resultado ya no queda abierto (SucesionCarrera)
 	var ap := _m.estado.ind("aprobacion")
-	return String(c["textos"]["gana" if ap >= float(c["umbral_gana"]) else ("renida" if ap >= float(c["umbral_renida"]) else "pierde")])
+	return String(c["textos"][("renida_" if ap >= float(c["umbral_renida"]) and ap < float(c["umbral_gana"]) else "") + ("gana" if SucesionCarrera.sector_propio(_m) else "pierde")])
 
 
 func epilogo() -> Dictionary:
@@ -181,23 +182,22 @@ func epilogo() -> Dictionary:
 	return {"id": "", "titulo": "Fin de partida", "texto": ""}
 
 
-func continuar_carrera() -> Dictionary:
+func continuar_carrera(con_fecha: bool = true) -> Dictionary:
 	## Tras un fin de periodo (mandato completo, caída del gobierno o derrota electoral) la carrera sigue: oposición, o campaña de reelección
 	## si la Constitución se reformó durante el gobierno. Se registra para el replay; el llamador inicia el turno (iniciar_turno).
 	var e := (_ref.get_ref() as MotorTurno).estado
 	if not (e.etapa in ["fin_mandato", "crisis", "derrota_electoral"]):
 		return {"ok": false, "razon": "periodo_en_curso"}
 	var previa := e.etapa
-	e.extra.erase("mandatos_seguidos")  # la racha de mandatos seguidos (§EF punto 1) se corta al pasar por campaña u oposición
-	e.registrar_entrada("continuar", {})
+	var postula := previa == "fin_mandato" and (_ref.get_ref() as MotorTurno).mod.reeleccion.permite_postular(); (_ref.get_ref() as MotorTurno).mod.reeleccion.al_continuar(previa)  # §R19: racha y tope
+	e.registrar_entrada("continuar", {"fecha": true} if con_fecha else {}); SucesionCarrera.al_continuar(_ref.get_ref(), con_fecha)  # §R22: sucesor y fecha
 	ActaLegado.guardar(_ref.get_ref() as MotorTurno)  # §R15: «El Chile que dejaste» (antes de cerrar el periodo: lee el estado final)
-	e.carrera.append({"ciclo": e.ciclo, "resultado": previa, "puntaje": int(e.resultado_final.get("puntaje", 0)),
-			"aprobacion": snappedf(e.ind("aprobacion"), 0.01), "turnos": e.turno_actual})
+	e.carrera.append(Expresidente.entrada_carrera(e, previa))  # §R21: con lo que sumó o restó la etapa de expresidente, si la jugaste
 	if previa == "derrota_electoral":
 		_castigo_derrota()
 	var turnos_jugados := e.turno_actual if previa == "crisis" else e.turno_actual - 1  # al caer por crisis el turno no avanzó: esa semana también se jugó
 	var dias := 0 if previa == "derrota_electoral" else turnos_jugados * e.dias_por_turno
-	_abrir_periodo("campana" if previa == "fin_mandato" and e.cartas_ejecutadas.has("reforma_reeleccion") else "oposicion", dias)
+	_abrir_periodo("campana" if postula and not bool(e.extra.get("reeleccion_derogada", false)) else "oposicion", dias)
 	return {"ok": true, "etapa": e.etapa}
 
 
@@ -219,8 +219,7 @@ func puede_segundo_mandato() -> bool:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
 	var c: Dictionary = _m.catalogo_leyes["segundo_mandato"]
-	return e.etapa == "fin_mandato" and e.cartas_ejecutadas.has("reforma_reeleccion") and e.ind("aprobacion") >= float(c["aprobacion_min"]) \
-			and int(e.extra.get("mandatos_seguidos", 1)) < int(c["mandatos_max"])
+	return e.etapa == "fin_mandato" and _m.mod.reeleccion.permite_postular() and e.ind("aprobacion") >= float(c["aprobacion_min"])  # §R19: tope de la versión elegida
 
 
 func continuar_segundo_mandato() -> Dictionary:
@@ -265,7 +264,7 @@ func cerrar_oposicion() -> void:
 			e.etapa = "derrota_electoral"
 			e.resultado_final = {"motivo": "derrota_electoral", "primarias": true, "voto_final": float(pr["voto"]), "puntaje": 0}
 			return
-	_abrir_periodo("campana", e_dias_oposicion())
+	_abrir_periodo("campana", e_dias_oposicion() + SucesionCarrera.saltar(_m))  # §R22: la campaña parte cuando toca la primera vuelta
 
 
 func e_dias_oposicion() -> int:
@@ -442,7 +441,7 @@ func asumir_gobierno() -> void:
 		e.dias_carrera += e_dias_oposicion()
 	e.etapa = "gobierno"
 	e.turno_actual = 1
-	e.dia_actual = 1; LegadoGobierno.al_asumir(_ref.get_ref() as MotorTurno)  # §R14b: deuda heredada del gobierno anterior
+	e.dia_actual = 1; LegadoGobierno.al_asumir(_ref.get_ref() as MotorTurno); (_ref.get_ref() as MotorTurno).mod.reeleccion.al_asumir()  # §R14b deuda heredada; §R19 racha
 
 
 func _dec(v) -> String:

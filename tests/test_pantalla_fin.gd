@@ -52,7 +52,7 @@ func _correr() -> void:
 	var datos := Datos.cargar_todo()
 	var f1 := _fin(datos, "fin_mandato", false, 0)
 	await process_frame
-	_check(_hay(f1, "Seguir tu carrera: pasar a la oposición"), "sin la reforma, el fin de mandato ofrece pasar a la oposición")
+	_check(_hay(f1, "Seguir tu carrera: romper con tu sector" if SucesionCarrera.rompe(f1.motor) else "Seguir tu carrera: pasar a la oposición"), "sin la reforma, el fin de mandato ofrece pasar a la oposición (§R22: romper con tu sector si sigue gobernando)")
 	_check(not _hay(f1, "Postularte a la reelección"), "sin la reforma no se ofrece la reelección")
 	_check(_hay(f1, "Volver al inicio") and not _hay(f1, "Intentar de nuevo"), "tras terminar el mandato el botón del pie es «Volver al inicio»")
 	f1.queue_free()
