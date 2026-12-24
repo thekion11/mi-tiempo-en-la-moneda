@@ -1866,7 +1866,7 @@
 - `hitos(maximo: int = 8) -> Array[Dictionary]` — Resumen de sesión: hitos del registro de acciones (solo lectura): [{turno, texto}] en orden cronológico, los más recientes si hay muchos.
 - `sucesion() -> String` — Texto de la sucesión presidencial (solo mandato completo): depende de la aprobación final; umbrales en data/leyes.json «sucesion».
 - `epilogo() -> Dictionary` — Final variado (solo texto, no toca el estado): con leyes.json › desenlaces, el de Desenlaces (varios ejes del periodo, relato y destinos,
-- `continuar_carrera() -> Dictionary` — Tras un fin de periodo (mandato completo, caída del gobierno o derrota electoral) la carrera sigue: oposición, o campaña de reelección
+- `continuar_carrera(con_fecha: bool = true) -> Dictionary` — Tras un fin de periodo (mandato completo, caída del gobierno o derrota electoral) la carrera sigue: oposición, o campaña de reelección
 - `puede_segundo_mandato() -> bool` — §EF punto 1: ¿se ofrece seguir gobernando? Mandato completo, reforma de reelección aprobada, aprobación final alta y sin pasar el tope de mandatos seguidos.
 - `continuar_segundo_mandato() -> Dictionary` — Segundo mandato en la misma partida (§EF punto 1): 208 semanas más de gobierno, sin campaña, con el mismo gabinete, partido e
 - `amanecer_oposicion() -> void` — Cada semana de oposición: el gobierno rival se mueve (camino aleatorio hacia su media) y tu aprobación converge a un ancla que sube si el rival lo hace mal.
@@ -2106,7 +2106,7 @@
 - `cerrar() -> void: LiberarMotor.liberar(self)` — Libera los ciclos de referencias al terminar con la partida (después el motor ya no se usa; no cambia el estado ni el guardado).
 - `motivos_semana() -> Array[Dictionary]` — Cambios de la semana con su causa (solo salida para la UI).
 - `resolver_eleccion_presidencial() -> Dictionary` — Vota la elección presidencial (puede dar segunda vuelta).
-- `continuar_carrera() -> Dictionary` — Tras un fin de periodo abre la oposición o la campaña de reelección.
+- `continuar_carrera(con_fecha: bool = true) -> Dictionary` — Tras un fin de periodo abre la oposición o la campaña de reelección.
 - `procesar_eventos_semana() -> Array[Dictionary]` — Atajo de MotorEventos.procesar_semana.
 - `costo_carta(carta: Dictionary, ministro_id: String = "") -> int` — Atajo de MotorCartas.costo_carta.
 - `es_unica(carta: Dictionary) -> bool` — Atajo de MotorCartas.es_unica.
@@ -2595,6 +2595,17 @@
 - `frenar_crisis() -> int` — Bala «estado de excepción»: quita los ecos negativos que la sala de crisis cobra cada semana. Devuelve cuántos quitó.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo r8.
 - `amanecer() -> void` — Paso semanal: aplica comercio, vecinos y empresas antes del turno.
+
+## `SucesionCarrera` (`sim/sucesion_carrera.gd`)
+
+- `static sector_propio(m: MotorTurno) -> bool` — ¿Gobierna tu sector después de tu mandato completo? Sí sobre el umbral alto, no bajo el reñido; entre ambos decide la semilla, más
+- `static rompe(m: MotorTurno) -> bool` — ¿Seguir la carrera ahora es romper con tu sector? (mandato completo sin reelección y tu sector sigue gobernando).
+- `static al_continuar(m: MotorTurno, con_fecha: bool) -> void` — Lo llama MotorMandato.continuar_carrera antes de abrir el periodo: con la regla nueva, deja el reloj listo para saltar al cerrar la
+- `static activa(m: MotorTurno) -> bool` — ¿Esta carrera sigue con las reglas de §R22? (la entrada «continuar» llevó «fecha»; un guardado anterior no).
+- `static saltar(m: MotorTurno) -> int` — Lo llama MotorMandato.cerrar_oposicion: calcula el salto y, si lo hay, deja el aviso de los años que pasan para la primera semana de
+- `static aviso(m: MotorTurno) -> Dictionary` — Aviso de la primera semana de la campaña tras un salto: {texto, n, anio}, con texto la plantilla de leyes.json › sucesion › textos
+- `static salto(m: MotorTurno) -> int` — Días que salta el reloj al cerrar la oposición, para que la campaña parta 8 semanas antes de la primera vuelta que toca (en múltiplos de
+- `static primera_vuelta(anio: int) -> float` — Unix de la primera vuelta presidencial de ese año: el tercer domingo de noviembre (Constitución, art. 26; 16-nov-2025, 20-nov-2033).
 
 ## `TablaCongreso` (`sim/tabla_congreso.gd`)
 

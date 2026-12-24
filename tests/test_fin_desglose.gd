@@ -45,7 +45,7 @@ func _correr() -> void:
 		var rojos := _rojos(f)
 		_check(rojos.size() <= 1, "un solo botón rojo (×%.1f): %s" % [escala, rojos])
 		_check(f.find_child("DesglosePuntaje", true, false) != null, "el desglose del puntaje está en la pantalla")
-		var seguir: Array = f.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "Seguir tu carrera: pasar a la oposición")
+		var seguir: Array = f.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text in ["Seguir tu carrera: pasar a la oposición", "Seguir tu carrera: romper con tu sector"])  # §R22: si tu sector sigue gobernando, el botón dice romper
 		var volver: Array = f.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "Volver al inicio")
 		var des := f.find_child("DesglosePuntaje", true, false)
 		if seguir.size() == 1 and volver.size() == 1 and des != null:
