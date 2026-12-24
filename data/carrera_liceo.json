@@ -1,0 +1,1946 @@
+{
+ "nota": "Etapa del liceo del modo «Carrera desde cero» (Mario, 23-dic-2026: «la carrera politica debe empezar incluso siendo menor de edad y que deciciones al estilo bet life te den puntajes y un pasado, poder responder preguntas, garduarte, dar la paes, cosas que el jugador sienta que primero arma una historia, por eso es un modo de juego extra al normal que vas directo»). Personas, liceos y barrios FICTICIOS; puntajes y cortes ILUSTRATIVOS; pruebas, edades y reglas electorales reales.",
+ "version": 1,
+ "edad_inicio": 14,
+ "semestres": 8,
+ "cualidades": {
+  "inicio": {
+   "estudio": 40,
+   "voz": 30,
+   "barrio": 30,
+   "caracter": 40
+  },
+  "bienestar": 70,
+  "min": 0,
+  "max": 100,
+  "suave_desde": 70,
+  "suave_factor": 0.5
+ },
+ "origenes": {
+  "bajos": {
+   "barrio": 6,
+   "caracter": 3
+  },
+  "medios": {
+   "estudio": 3,
+   "barrio": 3
+  },
+  "altos": {
+   "estudio": 6,
+   "voz": 2
+  }
+ },
+ "tipos": {
+  "ch": {
+   "paes": 0.06,
+   "ahorros": 0.0
+  },
+  "tp": {
+   "paes": 0.0,
+   "ahorros": 0.5,
+   "nota_tecnica": 0.4
+  }
+ },
+ "eventos_por_semestre": 1,
+ "clase_por_semestre": 1,
+ "clase_sin_pregunta": [
+  7
+ ],
+ "clase_max_por_area": 2,
+ "notas": {
+  "base": 4.45,
+  "centro": 40,
+  "por_estudio": 0.024,
+  "foco_estudiar": 0.5,
+  "correcta": 0.35,
+  "incorrecta": -0.1,
+  "saltar": 0.0,
+  "bienestar_bajo": -0.6,
+  "ruido": 0.8,
+  "minima": 1.0,
+  "maxima": 7.0,
+  "aprobar": 4.0
+ },
+ "reforzamiento": {
+  "bienestar": -10,
+  "estudio": 4
+ },
+ "ceal": {
+  "semestre": 4,
+  "base": 18.0,
+  "por_voz": 0.42,
+  "por_barrio": 0.3,
+  "rival": 68.0,
+  "ruido": 12.0,
+  "votos": {
+   "centro": 50.0,
+   "por_diferencia": 0.8,
+   "min": 12.0,
+   "max": 88.0
+  },
+  "propuestas": {
+   "goteras": {
+    "puntos": 2,
+    "por_barrio_sobre": [
+     45,
+     4
+    ]
+   },
+   "recreo": {
+    "puntos": 5,
+    "despues": {
+     "voz": -3
+    }
+   },
+   "cuentas": {
+    "puntos": 1,
+    "por_caracter_sobre": [
+     50,
+     5
+    ]
+   }
+  },
+  "gestos": {
+   "salas": {
+    "puntos": 4,
+    "efectos": {
+     "bienestar": -4,
+     "barrio": 2
+    }
+   },
+   "debate": {
+    "puntos_por_voz_sobre": [
+     50,
+     8
+    ],
+    "si_no": -3,
+    "efectos": {
+     "voz": 3
+    }
+   },
+   "fiesta": {
+    "puntos": 3,
+    "efectos": {
+     "ahorros": -0.05,
+     "bienestar": 3
+    }
+   }
+  },
+  "gana": {
+   "voz": 5,
+   "barrio": 4,
+   "bienestar": -3,
+   "flag": "liceo_ceal",
+   "contacto_a_los_18": "dirigente"
+  },
+  "pierde": {
+   "caracter": 5,
+   "flag": "liceo_ceal_perdio"
+  },
+  "apoya": {
+   "barrio": 4,
+   "voz": 1
+  },
+  "vota": {
+   "bienestar": 2
+  }
+ },
+ "paes": {
+  "semestre": 7,
+  "preguntas_por_prueba": 3,
+  "min": 100,
+  "max": 1000,
+  "peso_aciertos": 0.42,
+  "peso_preparacion": 0.58,
+  "suelo": 0.1,
+  "preparacion": {
+   "notas": 0.5,
+   "estudio": 0.4,
+   "preu": 0.05,
+   "preu_max": 2,
+   "tope": 1.0
+  },
+  "ruido_saltar": 0.1,
+  "postulacion": {
+   "notas": 0.4,
+   "paes": 0.6,
+   "nem_min": 458,
+   "nem_max": 1000,
+   "nota_min": 4.0
+  },
+  "minimo_universidad": 458,
+  "notas_excepcion": 6.5,
+  "vigencia_semestres": 4,
+  "cortes": {
+   "derecho": 700,
+   "ing_comercial": 670,
+   "periodismo": 630,
+   "administracion_publica": 600,
+   "pedagogia": 600,
+   "trabajo_social": 570,
+   "contabilidad": 550
+  },
+  "segunda": {
+   "foco": "preparar_paes",
+   "desde_t": 0,
+   "preparacion": 0.08,
+   "efectos": {
+    "bienestar": -6
+   }
+  }
+ },
+ "a_los_18": {
+  "reputacion": {
+   "de": "voz",
+   "centro": 50,
+   "por": 0.12,
+   "min": -2,
+   "max": 5
+  },
+  "red": {
+   "de": "barrio",
+   "centro": 50,
+   "por": 0.18,
+   "min": -2,
+   "max": 8
+  },
+  "nota_estudios": {
+   "de": "estudio",
+   "centro": 55,
+   "por": 0.01,
+   "min": -0.2,
+   "max": 0.35
+  },
+  "aguante": {
+   "de": "caracter",
+   "desde": 50,
+   "por": 0.005,
+   "max": 0.25,
+   "aplica_a": "perdidas_de_bienestar"
+  },
+  "bienestar": {
+   "min": 45,
+   "max": 85
+  },
+  "focos_factor": 0.5,
+  "juventud": {
+   "apoyo_al_afiliarse": 10
+  },
+  "marcas_a_esqueletos": false
+ },
+ "infancia": [
+  {
+   "id": "inf_6",
+   "cuando": {
+    "edad": 6
+   },
+   "titulo": "El primer día",
+   "texto": "Tienes 6 años. En el patio, un grupo juega a la pelota y alguien llora solo junto a la reja.",
+   "opciones": [
+    {
+     "texto": "Meterte al partido",
+     "efectos": {
+      "voz": 5.0
+     },
+     "cronica": "A los 6 te metiste a jugar sin conocer a nadie."
+    },
+    {
+     "texto": "Sentarte junto a la reja",
+     "efectos": {
+      "barrio": 5.0
+     },
+     "cronica": "A los 6 acompañaste a quien lloraba junto a la reja."
+    },
+    {
+     "texto": "Mirar la biblioteca",
+     "efectos": {
+      "estudio": 5.0
+     },
+     "cronica": "A los 6 encontraste la biblioteca antes que el quiosco."
+    }
+   ]
+  },
+  {
+   "id": "inf_10",
+   "cuando": {
+    "edad": 10
+   },
+   "titulo": "La plaza a oscuras",
+   "texto": "Tienes 10 años. Los focos de la plaza llevan un mes apagados y ya no te dejan salir a jugar.",
+   "opciones": [
+    {
+     "texto": "Escribir una carta a la municipalidad",
+     "efectos": {
+      "voz": 3.0,
+      "estudio": 3.0
+     },
+     "cronica": "A los 10 le escribiste una carta a la municipalidad por los focos de la plaza."
+    },
+    {
+     "texto": "Pasar casa por casa con tu mamá",
+     "efectos": {
+      "barrio": 6.0
+     },
+     "cronica": "A los 10 juntaste a los vecinos por los focos de la plaza."
+    },
+    {
+     "texto": "Inventar juegos dentro de la casa",
+     "efectos": {
+      "caracter": 5.0
+     },
+     "cronica": "A los 10 convertiste el living en una plaza."
+    }
+   ]
+  },
+  {
+   "id": "inf_13",
+   "cuando": {
+    "edad": 13
+   },
+   "titulo": "Octavo básico",
+   "texto": "Tienes 13 años. Te toca hablar por tu curso en la despedida de octavo y te tiemblan las manos.",
+   "opciones": [
+    {
+     "texto": "Leerlo todo, palabra por palabra",
+     "efectos": {
+      "estudio": 4.0,
+      "caracter": 2.0
+     },
+     "cronica": "A los 13 leíste tu primer discurso sin levantar la vista."
+    },
+    {
+     "texto": "Botar el papel e improvisar",
+     "efectos": {
+      "voz": 6.0,
+      "caracter": -1.0
+     },
+     "cronica": "A los 13 improvisaste tu primer discurso."
+    },
+    {
+     "texto": "Pedir que lo lean entre varios",
+     "efectos": {
+      "barrio": 4.0,
+      "voz": 2.0
+     },
+     "cronica": "A los 13 repartiste tu primer discurso entre todo el curso."
+    }
+   ]
+  }
+ ],
+ "focos": {
+  "estudiar": {
+   "nombre": "Estudiar",
+   "texto": "Suben tus notas y tu Estudio.",
+   "efectos": {
+    "estudio": 6.0,
+    "bienestar": -3.0
+   },
+   "rasgo": "tecnico"
+  },
+  "debate": {
+   "nombre": "Taller de debate",
+   "texto": "Aprendes a hablar y a escuchar al otro lado.",
+   "efectos": {
+    "voz": 6.0,
+    "estudio": 1.0,
+    "bienestar": -1.0
+   },
+   "rasgo": "gran_orador"
+  },
+  "deporte": {
+   "nombre": "Selección del liceo",
+   "texto": "Carácter, amigos y menos horas de estudio.",
+   "efectos": {
+    "caracter": 5.0,
+    "bienestar": 5.0,
+    "estudio": -1.0
+   },
+   "rasgo": "caudillo"
+  },
+  "barrio": {
+   "nombre": "Ayudar en el barrio",
+   "texto": "Junta de vecinos, club o capilla: te conocen.",
+   "efectos": {
+    "barrio": 6.0,
+    "voz": 1.0,
+    "bienestar": -1.0
+   },
+   "rasgo": "pragmatico"
+  },
+  "delegado": {
+   "nombre": "Ser delegado de curso",
+   "texto": "Llevas la voz de tu curso al consejo de delegados.",
+   "efectos": {
+    "voz": 3.0,
+    "barrio": 3.0,
+    "bienestar": -2.0
+   },
+   "rasgo": "caudillo"
+  },
+  "casa": {
+   "nombre": "Dar una mano en la casa",
+   "texto": "Ahorras algo y maduras antes.",
+   "efectos": {
+    "caracter": 4.0,
+    "ahorros": 0.1,
+    "barrio": 1.0,
+    "bienestar": -2.0
+   },
+   "rasgo": "austero"
+  },
+  "preu": {
+   "nombre": "Preuniversitario popular",
+   "texto": "Los sábados, para la PAES. Desde 3º medio.",
+   "efectos": {
+    "estudio": 3.0,
+    "barrio": 1.0,
+    "bienestar": -4.0
+   },
+   "rasgo": "tecnico",
+   "curso_min": 3,
+   "preu": 1
+  },
+  "amigos": {
+   "nombre": "Tus amigos y descansar",
+   "texto": "Recuperas bienestar. También cuenta.",
+   "efectos": {
+    "bienestar": 12.0,
+    "voz": 1.0
+   },
+   "rasgo": ""
+  }
+ },
+ "eventos": [
+  {
+   "id": "lic_sala_nueva",
+   "cuando": {
+    "curso_max": 1
+   },
+   "titulo": "Una sala llena de desconocidos",
+   "texto": "Primero medio. Nadie se conoce y hay un solo puesto libre en cada grupo.",
+   "opciones": [
+    {
+     "texto": "Con los que ya planean una lista",
+     "efectos": {
+      "voz": 3.0,
+      "barrio": 1.0
+     },
+     "cronica": "En primero medio te sentaste con los que querían cambiar el liceo."
+    },
+    {
+     "texto": "Con los que piden silencio",
+     "efectos": {
+      "estudio": 4.0
+     },
+     "cronica": "En primero medio elegiste la mesa de los que estudiaban."
+    },
+    {
+     "texto": "Con quien quedó sin grupo",
+     "efectos": {
+      "barrio": 3.0,
+      "caracter": 1.0
+     },
+     "cronica": "En primero medio te sentaste con quien había quedado sin grupo."
+    }
+   ]
+  },
+  {
+   "id": "lic_celular_sala",
+   "cuando": {},
+   "titulo": "El celular que sonó",
+   "texto": "Suena un celular en plena clase. Sabes de quién es, pero culpan a otra persona.",
+   "opciones": [
+    {
+     "texto": "Decir la verdad delante de todos",
+     "efectos": {
+      "caracter": 4.0,
+      "barrio": -2.0
+     },
+     "cronica": "Dijiste de quién era el celular aunque te costó amigos."
+    },
+    {
+     "texto": "Hablar a solas con el dueño",
+     "efectos": {
+      "voz": 3.0,
+      "barrio": 1.0
+     },
+     "cronica": "Convenciste al dueño del celular de dar la cara."
+    },
+    {
+     "texto": "No meterte",
+     "efectos": {
+      "bienestar": 2.0,
+      "caracter": -3.0
+     },
+     "cronica": "Dejaste que culparan a otro por un celular."
+    }
+   ]
+  },
+  {
+   "id": "lic_prueba_copia",
+   "cuando": {
+    "curso_min": 2
+   },
+   "titulo": "Las respuestas de la prueba",
+   "texto": "La noche antes de la prueba más difícil, alguien manda las respuestas al grupo del curso.",
+   "opciones": [
+    {
+     "texto": "Usarlas",
+     "efectos": {
+      "nota": 0.8,
+      "caracter": -4.0
+     },
+     "cronica": "Usaste las respuestas filtradas de una prueba.",
+     "flag": "liceo_copia"
+    },
+    {
+     "texto": "Borrar el mensaje y estudiar",
+     "efectos": {
+      "estudio": 3.0,
+      "bienestar": -3.0,
+      "caracter": 2.0
+     },
+     "cronica": "Borraste las respuestas filtradas y estudiaste hasta tarde."
+    },
+    {
+     "texto": "Pedir que cambien la prueba",
+     "efectos": {
+      "caracter": 3.0,
+      "barrio": -4.0,
+      "voz": 1.0
+     },
+     "cronica": "Pediste que cambiaran una prueba filtrada y el curso se enojó contigo."
+    }
+   ]
+  },
+  {
+   "id": "lic_video_viral",
+   "cuando": {},
+   "titulo": "El video del acto",
+   "texto": "Te enredaste al hablar en el acto del lunes y el video ya tiene mil vistas en el liceo.",
+   "opciones": [
+    {
+     "texto": "Subir tú la versión con subtítulos",
+     "efectos": {
+      "voz": 4.0,
+      "bienestar": 1.0
+     },
+     "cronica": "Te reíste de tu propio video y el liceo se rio contigo."
+    },
+    {
+     "texto": "Pedir ayuda a tu profesora jefe",
+     "efectos": {
+      "caracter": 2.0,
+      "bienestar": 3.0
+     },
+     "cronica": "Pediste ayuda cuando un video tuyo circuló por el liceo."
+    },
+    {
+     "texto": "No volver a hablar en público un tiempo",
+     "efectos": {
+      "voz": -3.0,
+      "bienestar": -3.0
+     },
+     "cronica": "Un video te quitó las ganas de hablar en público.",
+     "flag": "liceo_video"
+    }
+   ]
+  },
+  {
+   "id": "lic_recreo",
+   "cuando": {
+    "curso_max": 3
+   },
+   "titulo": "El rincón del patio",
+   "texto": "A alguien de tu curso le esconden la mochila todos los recreos. Hoy le tocó llorar.",
+   "opciones": [
+    {
+     "texto": "Ponerte al lado y devolver la mochila",
+     "efectos": {
+      "caracter": 4.0,
+      "barrio": 2.0,
+      "bienestar": -2.0
+     },
+     "cronica": "Defendiste a alguien de tu curso cuando nadie lo hacía.",
+     "flag": "liceo_defendiste"
+    },
+    {
+     "texto": "Contarle a la encargada de convivencia",
+     "efectos": {
+      "caracter": 2.0,
+      "barrio": 2.0
+     },
+     "cronica": "Avisaste a tiempo que molestaban a alguien de tu curso.",
+     "flag": "liceo_defendiste"
+    },
+    {
+     "texto": "Mirar para otro lado",
+     "efectos": {
+      "caracter": -4.0
+     },
+     "cronica": "Viste que molestaban a alguien de tu curso y no hiciste nada.",
+     "flag": "liceo_callaste"
+    }
+   ]
+  },
+  {
+   "id": "lic_plata_curso",
+   "cuando": {
+    "curso_min": 2
+   },
+   "titulo": "La plata del curso",
+   "texto": "Llevas la tesorería del curso y faltan $20.000 de la rifa. Nadie más lo sabe.",
+   "opciones": [
+    {
+     "texto": "Contarlo en el consejo de curso",
+     "efectos": {
+      "caracter": 4.0,
+      "voz": 1.0,
+      "bienestar": -2.0
+     },
+     "cronica": "Contaste que faltaba plata del curso antes de que preguntaran.",
+     "flag": "liceo_cuentas_claras"
+    },
+    {
+     "texto": "Ponerla de tus ahorros y callar",
+     "efectos": {
+      "ahorros": -0.02,
+      "caracter": 1.0
+     },
+     "cronica": "Cubriste de tu bolsillo la plata que faltaba del curso."
+    },
+    {
+     "texto": "Anotar un gasto que no existió",
+     "efectos": {
+      "caracter": -5.0
+     },
+     "cronica": "Inventaste un gasto para cuadrar la plata del curso.",
+     "flag": "liceo_cuentas_falsas"
+    }
+   ]
+  },
+  {
+   "id": "lic_toma",
+   "cuando": {
+    "curso_min": 2
+   },
+   "titulo": "Se vota la toma",
+   "texto": "Se llueve la mitad de las salas y el centro de estudiantes llama a votar una toma. Te piden hablar en la asamblea.",
+   "opciones": [
+    {
+     "texto": "Hablar a favor",
+     "efectos": {
+      "voz": 4.0,
+      "barrio": 2.0,
+      "nota": -0.3
+     },
+     "cronica": "Fuiste vocería de una toma por las goteras del liceo.",
+     "flag": "liceo_toma"
+    },
+    {
+     "texto": "Hablar en contra y proponer una mesa",
+     "efectos": {
+      "voz": 3.0,
+      "caracter": 2.0,
+      "barrio": -1.0
+     },
+     "cronica": "Propusiste una mesa de trabajo en vez de una toma.",
+     "flag": "liceo_mesa"
+    },
+    {
+     "texto": "Pedir que el voto sea secreto",
+     "efectos": {
+      "caracter": 3.0,
+      "voz": 1.0
+     },
+     "cronica": "Lograste que el liceo votara en secreto."
+    }
+   ]
+  },
+  {
+   "id": "lic_cancha",
+   "cuando": {},
+   "titulo": "La cancha del barrio",
+   "texto": "La cancha es un barrial y la municipalidad recibe proyectos hasta el viernes.",
+   "opciones": [
+    {
+     "texto": "Llenar el formulario con los vecinos",
+     "efectos": {
+      "barrio": 5.0,
+      "estudio": 1.0,
+      "bienestar": -2.0
+     },
+     "cronica": "Postulaste con tus vecinos el proyecto de la cancha.",
+     "flag": "liceo_cancha"
+    },
+    {
+     "texto": "Prometer que tú la vas a arreglar",
+     "efectos": {
+      "voz": 3.0,
+      "barrio": 2.0
+     },
+     "cronica": "Prometiste en público que ibas a arreglar la cancha.",
+     "flag": "liceo_promesa"
+    },
+    {
+     "texto": "Jugar en la calle no más",
+     "efectos": {
+      "bienestar": 4.0
+     },
+     "cronica": "Seguiste jugando en la calle con tus amigos."
+    }
+   ]
+  },
+  {
+   "id": "lic_juventud",
+   "cuando": {
+    "curso_min": 2
+   },
+   "titulo": "Te invitan a una juventud política",
+   "texto": "Una dirigenta juvenil te vio hablar y te invita a una reunión. Aún no puedes votar, pero sí participar.",
+   "opciones": [
+    {
+     "texto": "Ir y quedarte",
+     "efectos": {
+      "voz": 3.0,
+      "barrio": 2.0,
+      "bienestar": -2.0
+     },
+     "cronica": "Entraste a una juventud política antes de poder votar.",
+     "flag": "liceo_juventud"
+    },
+    {
+     "texto": "Ir a escuchar a varias",
+     "efectos": {
+      "estudio": 3.0,
+      "voz": 1.0
+     },
+     "cronica": "Fuiste a escuchar a varias juventudes políticas y tomaste apuntes."
+    },
+    {
+     "texto": "Decir que no todavía",
+     "efectos": {
+      "caracter": 2.0,
+      "bienestar": 2.0
+     },
+     "cronica": "Dijiste que la política podía esperar."
+    }
+   ]
+  },
+  {
+   "id": "lic_profe",
+   "cuando": {
+    "curso_min": 2
+   },
+   "titulo": "Quédate un minuto",
+   "texto": "Tu profesora de Historia te detiene al salir: dice que escribes como alguien que quiere convencer.",
+   "opciones": [
+    {
+     "texto": "Pedirle que te corrija un texto cada mes",
+     "efectos": {
+      "estudio": 4.0,
+      "voz": 2.0,
+      "bienestar": -2.0
+     },
+     "cronica": "Tu profesora de Historia te corrigió un texto cada mes.",
+     "flag": "liceo_profe"
+    },
+    {
+     "texto": "Pedirle libros prestados",
+     "efectos": {
+      "estudio": 5.0
+     },
+     "cronica": "Leíste media biblioteca de tu profesora de Historia.",
+     "flag": "liceo_profe"
+    },
+    {
+     "texto": "Dar las gracias y salir corriendo al bus",
+     "efectos": {
+      "bienestar": 2.0
+     },
+     "cronica": "Le diste las gracias a tu profesora y corriste al bus."
+    }
+   ]
+  },
+  {
+   "id": "lic_debate_regional",
+   "cuando": {
+    "curso_min": 2
+   },
+   "titulo": "Te toca defender lo contrario",
+   "texto": "Final regional de debate. El sorteo te obliga a defender justo lo que no crees.",
+   "opciones": [
+    {
+     "texto": "Defenderlo como si lo creyeras",
+     "efectos": {
+      "voz": 6.0,
+      "estudio": 1.0
+     },
+     "cronica": "Ganaste un debate defendiendo lo que no creías."
+    },
+    {
+     "texto": "Buscar el mejor argumento ajeno",
+     "efectos": {
+      "estudio": 3.0,
+      "caracter": 3.0
+     },
+     "cronica": "Aprendiste a entender el mejor argumento del otro lado."
+    },
+    {
+     "texto": "Retirarte",
+     "efectos": {
+      "caracter": 1.0,
+      "voz": -2.0
+     },
+     "cronica": "Preferiste no debatir en contra de lo que creías."
+    }
+   ]
+  },
+  {
+   "id": "lic_junta",
+   "cuando": {},
+   "titulo": "La reunión de la junta de vecinos",
+   "texto": "A los 14 ya puedes inscribirte en la junta de vecinos. Hoy discuten el recorrido de la micro.",
+   "opciones": [
+    {
+     "texto": "Inscribirte y pedir la palabra",
+     "efectos": {
+      "barrio": 4.0,
+      "voz": 2.0
+     },
+     "cronica": "Te inscribiste en la junta de vecinos y pediste la palabra."
+    },
+    {
+     "texto": "Hacer una encuesta en la micro",
+     "efectos": {
+      "estudio": 2.0,
+      "barrio": 3.0
+     },
+     "cronica": "Hiciste una encuesta en la micro y la llevaste a la junta."
+    },
+    {
+     "texto": "Quedarte haciendo la tarea",
+     "efectos": {
+      "estudio": 3.0
+     },
+     "cronica": "Dejaste la junta para otro día y terminaste la tarea."
+    }
+   ]
+  },
+  {
+   "id": "lic_temporal",
+   "cuando": {},
+   "titulo": "El temporal",
+   "texto": "Llueve tres días seguidos y a varias familias de tu curso se les inundó la casa.",
+   "opciones": [
+    {
+     "texto": "Organizar la colecta en el gimnasio",
+     "efectos": {
+      "barrio": 4.0,
+      "voz": 2.0,
+      "bienestar": -3.0
+     },
+     "cronica": "Organizaste una colecta en el gimnasio después de un temporal."
+    },
+    {
+     "texto": "Ir a sacar barro",
+     "efectos": {
+      "caracter": 4.0,
+      "barrio": 2.0,
+      "bienestar": -3.0
+     },
+     "cronica": "Sacaste barro de casas ajenas todo un fin de semana."
+    },
+    {
+     "texto": "Hacer la lista de quién necesita qué",
+     "efectos": {
+      "estudio": 3.0,
+      "barrio": 2.0
+     },
+     "cronica": "Ordenaste en una planilla qué necesitaba cada familia."
+    }
+   ]
+  },
+  {
+   "id": "lic_abuela",
+   "cuando": {},
+   "titulo": "Tu abuela se viene a vivir contigo",
+   "texto": "Tu abuela necesita compañía por las tardes y en tu casa todos trabajan.",
+   "opciones": [
+    {
+     "texto": "Quedarte con ella",
+     "efectos": {
+      "caracter": 4.0,
+      "bienestar": -1.0,
+      "voz": -1.0
+     },
+     "cronica": "Pasaste las tardes de un semestre con tu abuela y sus historias."
+    },
+    {
+     "texto": "Armar turnos con la familia",
+     "efectos": {
+      "barrio": 3.0,
+      "voz": 2.0
+     },
+     "cronica": "Armaste los turnos para acompañar a tu abuela."
+    },
+    {
+     "texto": "Llevarla a tus actividades",
+     "efectos": {
+      "barrio": 4.0,
+      "bienestar": 1.0
+     },
+     "cronica": "Tu abuela terminó en primera fila de todo lo que hacías."
+    }
+   ]
+  },
+  {
+   "id": "lic_mes_dificil",
+   "cuando": {},
+   "titulo": "Un mes difícil en la casa",
+   "texto": "En tu casa la plata no alcanza este mes. Nadie te lo dice, pero lo escuchas.",
+   "opciones": [
+    {
+     "texto": "Preguntar en qué puedes ayudar",
+     "efectos": {
+      "caracter": 4.0,
+      "bienestar": -1.0
+     },
+     "cronica": "Preguntaste en qué ayudar cuando la plata no alcanzaba."
+    },
+    {
+     "texto": "Averiguar qué beca hay en el liceo",
+     "efectos": {
+      "estudio": 2.0,
+      "barrio": 2.0,
+      "ahorros": 0.1
+     },
+     "cronica": "Encontraste una beca del liceo para pasar un mes difícil."
+    },
+    {
+     "texto": "Hacer como que no escuchaste",
+     "efectos": {
+      "bienestar": -3.0
+     },
+     "cronica": "Hiciste como que no sabías que en tu casa faltaba plata."
+    }
+   ]
+  },
+  {
+   "id": "lic_trabajo_grupo",
+   "cuando": {},
+   "titulo": "El nombre que falta en la portada",
+   "texto": "Alguien del grupo no hizo nada, pero te pide que igual pongas su nombre en el trabajo.",
+   "opciones": [
+    {
+     "texto": "Ponerlo si expone la última parte",
+     "efectos": {
+      "voz": 3.0,
+      "barrio": 2.0
+     },
+     "cronica": "Negociaste el nombre que faltaba en un trabajo de grupo."
+    },
+    {
+     "texto": "No ponerlo",
+     "efectos": {
+      "caracter": 3.0,
+      "barrio": -2.0
+     },
+     "cronica": "Entregaste el trabajo solo con los nombres de quienes lo hicieron."
+    },
+    {
+     "texto": "Ponerlo y ya",
+     "efectos": {
+      "barrio": 1.0,
+      "caracter": -2.0
+     },
+     "cronica": "Pusiste en la portada un nombre que no había trabajado."
+    }
+   ]
+  },
+  {
+   "id": "lic_rumor",
+   "cuando": {},
+   "titulo": "Un rumor en el grupo",
+   "texto": "Llega una captura que acusa a un profesor. Todos la reenvían y nadie sabe de dónde salió.",
+   "opciones": [
+    {
+     "texto": "Reenviarla",
+     "efectos": {
+      "barrio": 1.0,
+      "caracter": -3.0
+     },
+     "cronica": "Reenviaste un rumor sobre un profesor sin saber si era cierto.",
+     "flag": "liceo_rumor"
+    },
+    {
+     "texto": "Preguntar por la fuente",
+     "efectos": {
+      "estudio": 2.0,
+      "voz": 2.0,
+      "caracter": 1.0
+     },
+     "cronica": "Preguntaste de dónde salía un rumor y el grupo se quedó callado."
+    },
+    {
+     "texto": "Avisar a dirección para que lo investigue",
+     "efectos": {
+      "caracter": 3.0
+     },
+     "cronica": "Llevaste un rumor a dirección para que lo investigaran en serio."
+    }
+   ]
+  },
+  {
+   "id": "lic_olimpiada",
+   "cuando": {
+    "estudio_min": 50
+   },
+   "titulo": "La olimpiada",
+   "texto": "Te seleccionan para la olimpiada regional de matemática, el mismo día del paseo de curso.",
+   "opciones": [
+    {
+     "texto": "Ir a la olimpiada",
+     "efectos": {
+      "estudio": 6.0,
+      "bienestar": -3.0
+     },
+     "cronica": "Fuiste a la olimpiada regional de matemática."
+    },
+    {
+     "texto": "Ir al paseo",
+     "efectos": {
+      "bienestar": 6.0,
+      "barrio": 2.0
+     },
+     "cronica": "Elegiste el paseo de curso y no te arrepentiste."
+    },
+    {
+     "texto": "Ceder tu puesto y ayudar a preparar",
+     "efectos": {
+      "barrio": 3.0,
+      "estudio": 2.0
+     },
+     "cronica": "Preparaste a quien fue a la olimpiada en tu lugar."
+    }
+   ]
+  },
+  {
+   "id": "lic_companero_nuevo",
+   "cuando": {},
+   "titulo": "Alguien nuevo en la sala",
+   "texto": "Llega a tu curso alguien de otro país que casi no habla español.",
+   "opciones": [
+    {
+     "texto": "Sentarte al lado y traducir con señas",
+     "efectos": {
+      "barrio": 4.0,
+      "bienestar": 1.0
+     },
+     "cronica": "Le enseñaste tus primeros chilenismos a alguien recién llegado.",
+     "flag": "liceo_amistad"
+    },
+    {
+     "texto": "Proponer un taller de español",
+     "efectos": {
+      "voz": 3.0,
+      "barrio": 2.0
+     },
+     "cronica": "Propusiste un taller de español para recién llegados.",
+     "flag": "liceo_amistad"
+    },
+    {
+     "texto": "Esperar que otro lo haga",
+     "efectos": {
+      "caracter": -2.0
+     },
+     "cronica": "Esperaste que otra persona recibiera a quien llegaba."
+    }
+   ]
+  },
+  {
+   "id": "lic_vocacion",
+   "cuando": {
+    "curso_min": 4
+   },
+   "titulo": "¿Y tú qué vas a hacer?",
+   "texto": "Se acaba el liceo y en cada almuerzo te preguntan lo mismo.",
+   "opciones": [
+    {
+     "texto": "«Quiero trabajar por la gente»",
+     "efectos": {
+      "voz": 2.0,
+      "barrio": 2.0
+     },
+     "cronica": "Dijiste en la mesa que querías trabajar por la gente.",
+     "flag": "liceo_vocacion"
+    },
+    {
+     "texto": "«Quiero que en esta casa no falte nada»",
+     "efectos": {
+      "caracter": 3.0,
+      "estudio": 1.0
+     },
+     "cronica": "Dijiste en la mesa que en tu casa no iba a faltar nada."
+    },
+    {
+     "texto": "«Todavía no sé»",
+     "efectos": {
+      "bienestar": 4.0
+     },
+     "cronica": "Dijiste en la mesa que todavía no sabías, y estaba bien."
+    }
+   ]
+  },
+  {
+   "id": "lic_micro",
+   "cuando": {},
+   "titulo": "La micro que no para",
+   "texto": "Otra vez la micro pasa de largo al ver uniformes. Llegas tarde a la prueba.",
+   "opciones": [
+    {
+     "texto": "Reclamar con patente, hora y testigos",
+     "efectos": {
+      "estudio": 2.0,
+      "caracter": 2.0,
+      "voz": 1.0
+     },
+     "cronica": "Reclamaste contra la micro que no paraba, con patente y hora."
+    },
+    {
+     "texto": "Organizar el paradero",
+     "efectos": {
+      "barrio": 4.0,
+      "voz": 1.0
+     },
+     "cronica": "Organizaste a un paradero completo para que la micro parara."
+    },
+    {
+     "texto": "Salir media hora antes",
+     "efectos": {
+      "caracter": 2.0,
+      "bienestar": -2.0
+     },
+     "cronica": "Saliste media hora antes todo el semestre."
+    }
+   ]
+  },
+  {
+   "id": "lic_diario",
+   "cuando": {
+    "curso_min": 2
+   },
+   "titulo": "Tu columna en el diario mural",
+   "texto": "Escribiste que la comida del casino llega fría. La dirección te pide «suavizarla».",
+   "opciones": [
+    {
+     "texto": "Publicarla con fotos y termómetro",
+     "efectos": {
+      "voz": 3.0,
+      "estudio": 2.0,
+      "bienestar": -1.0
+     },
+     "cronica": "Publicaste una columna sobre el casino, con termómetro y todo."
+    },
+    {
+     "texto": "Sumar la respuesta del casino",
+     "efectos": {
+      "caracter": 3.0,
+      "voz": 2.0
+     },
+     "cronica": "Publicaste tu crítica junto a la respuesta del casino."
+    },
+    {
+     "texto": "Cambiarla por un poema",
+     "efectos": {
+      "bienestar": 2.0,
+      "voz": -1.0
+     },
+     "cronica": "Cambiaste tu columna por un poema sobre la lluvia."
+    }
+   ]
+  },
+  {
+   "id": "lic_uniforme",
+   "cuando": {
+    "curso_min": 2
+   },
+   "titulo": "El reglamento del uniforme",
+   "texto": "El consejo escolar revisa el reglamento y te toca llevar la opinión de los estudiantes.",
+   "opciones": [
+    {
+     "texto": "Llevar una propuesta escrita",
+     "efectos": {
+      "estudio": 2.0,
+      "voz": 3.0
+     },
+     "cronica": "Llevaste al consejo escolar una propuesta para cambiar el reglamento."
+    },
+    {
+     "texto": "Hacer una votación por curso",
+     "efectos": {
+      "barrio": 4.0,
+      "voz": 1.0
+     },
+     "cronica": "Hiciste votar a cada curso sobre el uniforme."
+    },
+    {
+     "texto": "Defender las reglas como están",
+     "efectos": {
+      "caracter": 3.0,
+      "barrio": -1.0
+     },
+     "cronica": "Defendiste el reglamento aunque no era popular."
+    }
+   ]
+  },
+  {
+   "id": "lic_acto_18",
+   "cuando": {},
+   "titulo": "La cueca del 18",
+   "texto": "Falta una pareja para la cueca del acto y te están mirando a ti.",
+   "opciones": [
+    {
+     "texto": "Salir a bailar",
+     "efectos": {
+      "voz": 2.0,
+      "bienestar": 4.0
+     },
+     "cronica": "Bailaste la cueca del 18 sin saberla del todo."
+    },
+    {
+     "texto": "Hacer de locutor",
+     "efectos": {
+      "voz": 4.0
+     },
+     "cronica": "Animaste el acto del 18 con micrófono en mano."
+    },
+    {
+     "texto": "Vender empanadas para el curso",
+     "efectos": {
+      "barrio": 3.0,
+      "ahorros": 0.02
+     },
+     "cronica": "Vendiste empanadas para el curso en el acto del 18."
+    }
+   ]
+  }
+ ],
+ "lecturas": {
+  "lec_puente": {
+   "titulo": "El puente",
+   "texto": "Cuando el río se llevó el puente, el pueblo discutió tres semanas sobre de quién era la culpa. Mientras tanto, doña Elba amarró dos tablones y cruzó a comprar pan. Al cuarto día ya había fila. Cuando por fin llegó la comisión a decidir, encontró un puente feo, torcido y lleno de gente."
+  },
+  "lec_reloj": {
+   "titulo": "El reloj de la plaza",
+   "texto": "El reloj de la plaza marcaba las 4:10 desde el terremoto. El alcalde mandó pedir un repuesto a la capital. Los relojeros respondieron que era caro. Los vecinos, en cambio, pidieron que lo dejaran así: «Un reloj que anda se mira una vez al día. Este nos recuerda algo cada vez que pasamos»."
+  },
+  "lec_datos": {
+   "titulo": "Leer en la micro",
+   "texto": "Una encuesta a 200 estudiantes de un liceo mostró que 120 leen en la micro. Un diario tituló: «La mayoría de los jóvenes del país lee en la micro». La autora del estudio escribió al diario: «Preguntamos en un solo liceo, que queda a una hora del centro. Quizás leen porque el viaje es largo»."
+  }
+ },
+ "preguntas": [
+  {
+   "id": "civ_voto",
+   "area": "ciudadania",
+   "uso": "clase",
+   "pregunta": "¿Desde qué edad se puede votar en Chile en las elecciones presidenciales?",
+   "opciones": [
+    "14 años",
+    "18 años",
+    "16 años",
+    "21 años"
+   ],
+   "correcta": 1,
+   "explica": "La Constitución fija la ciudadanía a los 18 años."
+  },
+  {
+   "id": "civ_pdte",
+   "area": "ciudadania",
+   "uso": "ambas",
+   "pregunta": "¿Qué edad mínima exige la Constitución para ser Presidente de la República?",
+   "opciones": [
+    "21 años",
+    "35 años",
+    "40 años",
+    "30 años"
+   ],
+   "correcta": 1,
+   "explica": "Son 35 años (art. 25), igual que para ser senador."
+  },
+  {
+   "id": "civ_ley",
+   "area": "ciudadania",
+   "uso": "ambas",
+   "pregunta": "¿Qué órgano discute y aprueba las leyes en Chile?",
+   "opciones": [
+    "La Contraloría",
+    "La Corte Suprema",
+    "El Banco Central",
+    "El Congreso Nacional"
+   ],
+   "correcta": 3,
+   "explica": "El Congreso las aprueba; el Presidente también participa, porque puede proponerlas, promulgarlas o vetarlas."
+  },
+  {
+   "id": "civ_contraloria",
+   "area": "ciudadania",
+   "uso": "ambas",
+   "pregunta": "¿Quién revisa que los actos de la Administración del Estado sean legales?",
+   "opciones": [
+    "El Servel",
+    "El Senado",
+    "El Banco Central",
+    "La Contraloría General de la República"
+   ],
+   "correcta": 3,
+   "explica": "La Contraloría controla la legalidad de los actos de la Administración."
+  },
+  {
+   "id": "civ_camaras",
+   "area": "ciudadania",
+   "uso": "clase",
+   "pregunta": "El Congreso Nacional tiene dos ramas. ¿Cuáles son?",
+   "opciones": [
+    "El gabinete y el Senado",
+    "La Cámara de Diputadas y Diputados y el Senado",
+    "El Senado y la Corte Suprema",
+    "La Cámara y la Contraloría"
+   ],
+   "correcta": 1,
+   "explica": "Cámara y Senado participan en la formación de las leyes."
+  },
+  {
+   "id": "civ_alcalde",
+   "area": "ciudadania",
+   "uso": "ambas",
+   "pregunta": "¿Cada cuántos años se elige a los alcaldes en Chile?",
+   "opciones": [
+    "6 años",
+    "8 años",
+    "4 años",
+    "2 años"
+   ],
+   "correcta": 2,
+   "explica": "Alcaldes y concejales duran cuatro años en el cargo."
+  },
+  {
+   "id": "civ_regiones",
+   "area": "ciudadania",
+   "uso": "clase",
+   "pregunta": "¿En cuántas regiones se divide Chile?",
+   "opciones": [
+    "12",
+    "16",
+    "13",
+    "15"
+   ],
+   "correcta": 1,
+   "explica": "Son 16 desde que nació la Región de Ñuble, en 2018."
+  },
+  {
+   "id": "his_mujer",
+   "area": "historia",
+   "uso": "ambas",
+   "pregunta": "¿En qué elección presidencial pudieron votar por primera vez las mujeres en Chile?",
+   "opciones": [
+    "1920",
+    "1938",
+    "1970",
+    "1952"
+   ],
+   "correcta": 3,
+   "explica": "La ley se promulgó en 1949 y la primera presidencial fue en 1952."
+  },
+  {
+   "id": "his_plebiscito",
+   "area": "historia",
+   "uso": "ambas",
+   "pregunta": "¿Qué se decidió en el plebiscito del 5 de octubre de 1988?",
+   "opciones": [
+    "El voto de las mujeres",
+    "La nacionalización del cobre",
+    "Si Augusto Pinochet seguía ocho años más en el poder",
+    "La primera Constitución del país"
+   ],
+   "correcta": 2,
+   "explica": "Ganó el No y al año siguiente hubo elecciones presidenciales."
+  },
+  {
+   "id": "his_cobre",
+   "area": "historia",
+   "uso": "ambas",
+   "pregunta": "¿En qué año se aprobó la reforma que nacionalizó la gran minería del cobre?",
+   "opciones": [
+    "1971",
+    "1925",
+    "1990",
+    "1952"
+   ],
+   "correcta": 0,
+   "explica": "La reforma constitucional se promulgó en julio de 1971."
+  },
+  {
+   "id": "his_indep",
+   "area": "historia",
+   "uso": "ambas",
+   "pregunta": "¿Qué se conmemora el 18 de septiembre?",
+   "opciones": [
+    "La Constitución de 1925",
+    "La Primera Junta Nacional de Gobierno, de 1810",
+    "La batalla de Maipú",
+    "El Combate Naval de Iquique"
+   ],
+   "correcta": 1,
+   "explica": "La independencia se declaró después, en 1818."
+  },
+  {
+   "id": "his_constitucion",
+   "area": "historia",
+   "uso": "ambas",
+   "pregunta": "¿Qué Constitución separó la Iglesia del Estado en Chile?",
+   "opciones": [
+    "La de 1833",
+    "La de 1828",
+    "La de 1823",
+    "La de 1925"
+   ],
+   "correcta": 3,
+   "explica": "La de 1833 tenía una religión oficial; la de 1925 terminó con eso."
+  },
+  {
+   "id": "his_mistral",
+   "area": "historia",
+   "uso": "ambas",
+   "pregunta": "¿Qué premio recibió Gabriela Mistral en 1945?",
+   "opciones": [
+    "El Nobel de Literatura",
+    "El Nobel de la Paz",
+    "El Premio Cervantes",
+    "El Pulitzer"
+   ],
+   "correcta": 0,
+   "explica": "Fue la primera persona de América Latina en ganarlo."
+  },
+  {
+   "id": "lec1a",
+   "area": "lectora",
+   "uso": "paes",
+   "pregunta": "¿Qué critica el relato?",
+   "opciones": [
+    "Discutir culpas mientras el problema sigue ahí",
+    "Que la gente compre pan",
+    "Construir puentes de madera",
+    "Que doña Elba no pidiera permiso"
+   ],
+   "correcta": 0,
+   "explica": "El pueblo discute tres semanas; quien resuelve es la que actúa.",
+   "lectura": "lec_puente"
+  },
+  {
+   "id": "lec1b",
+   "area": "lectora",
+   "uso": "paes",
+   "pregunta": "¿Qué muestra la frase «al cuarto día ya había fila»?",
+   "opciones": [
+    "Que la solución le servía a mucha gente",
+    "Que el pan se había acabado",
+    "Que la comisión había llegado",
+    "Que el puente era peligroso"
+   ],
+   "correcta": 0,
+   "explica": "La fila es la prueba de que otros empezaron a usarlo.",
+   "lectura": "lec_puente"
+  },
+  {
+   "id": "lec1c",
+   "area": "lectora",
+   "uso": "paes",
+   "pregunta": "¿Qué tono tiene el final?",
+   "opciones": [
+    "Romántico",
+    "Científico",
+    "Irónico",
+    "Trágico"
+   ],
+   "correcta": 2,
+   "explica": "La comisión llega a decidir algo que la gente ya resolvió.",
+   "lectura": "lec_puente"
+  },
+  {
+   "id": "lec2a",
+   "area": "lectora",
+   "uso": "paes",
+   "pregunta": "¿Por qué los vecinos quieren dejar el reloj detenido?",
+   "opciones": [
+    "Porque el repuesto es feo",
+    "Porque nadie sabe leer la hora",
+    "Porque el alcalde lo prohibió",
+    "Porque les ayuda a recordar"
+   ],
+   "correcta": 3,
+   "explica": "Lo dicen ellos mismos: «nos recuerda algo cada vez que pasamos».",
+   "lectura": "lec_reloj"
+  },
+  {
+   "id": "lec2b",
+   "area": "lectora",
+   "uso": "paes",
+   "pregunta": "En el texto, el reloj detenido funciona como…",
+   "opciones": [
+    "Una burla al alcalde",
+    "Una herramienta de trabajo",
+    "Un adorno sin sentido",
+    "Una memoria del terremoto"
+   ],
+   "correcta": 3,
+   "explica": "Pasa de objeto roto a símbolo compartido.",
+   "lectura": "lec_reloj"
+  },
+  {
+   "id": "lec2c",
+   "area": "lectora",
+   "uso": "paes",
+   "pregunta": "¿Qué diferencia hay entre el alcalde y los vecinos?",
+   "opciones": [
+    "Él ve algo que reparar y ellos algo que conservar",
+    "Él quiere venderlo y ellos comprarlo",
+    "Él tiene prisa y ellos sueño",
+    "Ninguna: piensan igual"
+   ],
+   "correcta": 0,
+   "explica": "El mismo objeto vale distinto para cada uno.",
+   "lectura": "lec_reloj"
+  },
+  {
+   "id": "lec3a",
+   "area": "lectora",
+   "uso": "paes",
+   "pregunta": "¿Cuál es el error del titular?",
+   "opciones": [
+    "Dice que 120 es menos que 200",
+    "Confunde leer con estudiar",
+    "Menciona la micro",
+    "Habla de todo el país con datos de un solo liceo"
+   ],
+   "correcta": 3,
+   "explica": "Una muestra de un liceo no representa a todo el país.",
+   "lectura": "lec_datos"
+  },
+  {
+   "id": "lec3b",
+   "area": "lectora",
+   "uso": "paes",
+   "pregunta": "¿Qué porcentaje de los encuestados lee en la micro?",
+   "opciones": [
+    "60 %",
+    "120 %",
+    "50 %",
+    "80 %"
+   ],
+   "correcta": 0,
+   "explica": "120 de 200 es 60 %.",
+   "lectura": "lec_datos"
+  },
+  {
+   "id": "lec3c",
+   "area": "lectora",
+   "uso": "paes",
+   "pregunta": "Cuando la autora dice «quizás», está…",
+   "opciones": [
+    "Burlándose de los estudiantes",
+    "Pidiendo plata para el estudio",
+    "Proponiendo una explicación que no ha probado",
+    "Confirmando el titular"
+   ],
+   "correcta": 2,
+   "explica": "«Quizás» marca una hipótesis, no un resultado.",
+   "lectura": "lec_datos"
+  },
+  {
+   "id": "mat_pct",
+   "area": "matematica",
+   "uso": "ambas",
+   "pregunta": "Un pasaje de $800 sube 5 %. ¿Cuánto cuesta ahora?",
+   "opciones": [
+    "$880",
+    "$840",
+    "$805",
+    "$850"
+   ],
+   "correcta": 1,
+   "explica": "5 % de 800 es 40, y 800 + 40 = 840."
+  },
+  {
+   "id": "mat_ec",
+   "area": "matematica",
+   "uso": "ambas",
+   "pregunta": "Si 3x + 7 = 28, ¿cuánto vale x?",
+   "opciones": [
+    "5",
+    "7",
+    "9",
+    "21"
+   ],
+   "correcta": 1,
+   "explica": "28 − 7 = 21, y 21 ÷ 3 = 7."
+  },
+  {
+   "id": "mat_prob",
+   "area": "matematica",
+   "uso": "ambas",
+   "pregunta": "En una urna hay 3 votos verdes y 5 azules. Sacas uno al azar. ¿Qué probabilidad hay de que sea verde?",
+   "opciones": [
+    "1/3",
+    "5/8",
+    "3/8",
+    "3/5"
+   ],
+   "correcta": 2,
+   "explica": "3 casos favorables de 8 posibles."
+  },
+  {
+   "id": "mat_prom",
+   "area": "matematica",
+   "uso": "ambas",
+   "pregunta": "Tus notas son 5,0; 6,0 y 4,0. ¿Qué nota necesitas en la cuarta para tener promedio 5,5?",
+   "opciones": [
+    "7,0",
+    "6,5",
+    "6,0",
+    "5,5"
+   ],
+   "correcta": 0,
+   "explica": "5,5 × 4 = 22, y 22 − 15 = 7."
+  },
+  {
+   "id": "mat_area",
+   "area": "matematica",
+   "uso": "ambas",
+   "pregunta": "Una cancha mide 40 m por 20 m. ¿Cuál es su superficie?",
+   "opciones": [
+    "800 m²",
+    "120 m²",
+    "60 m²",
+    "400 m²"
+   ],
+   "correcta": 0,
+   "explica": "40 × 20 = 800 m²."
+  },
+  {
+   "id": "mat_razon",
+   "area": "matematica",
+   "uso": "ambas",
+   "pregunta": "En un curso de 36 hay 2 personas a favor por cada 1 en contra. ¿Cuántas están a favor?",
+   "opciones": [
+    "30",
+    "24",
+    "18",
+    "12"
+   ],
+   "correcta": 1,
+   "explica": "36 ÷ 3 = 12, y 12 × 2 = 24."
+  },
+  {
+   "id": "mat_desc",
+   "area": "matematica",
+   "uso": "ambas",
+   "pregunta": "Una polera cuesta $12.000 con 25 % de descuento. ¿Cuál era su precio original?",
+   "opciones": [
+    "$15.000",
+    "$14.500",
+    "$18.000",
+    "$16.000"
+   ],
+   "correcta": 3,
+   "explica": "12.000 es el 75 %; 12.000 ÷ 0,75 = 16.000."
+  },
+  {
+   "id": "mat_pit",
+   "area": "matematica",
+   "uso": "ambas",
+   "pregunta": "Una escalera de 5 m se apoya en un muro con su pie a 3 m. ¿A qué altura llega?",
+   "opciones": [
+    "2 m",
+    "8 m",
+    "3 m",
+    "4 m"
+   ],
+   "correcta": 3,
+   "explica": "5² − 3² = 16, y la raíz de 16 es 4."
+  },
+  {
+   "id": "mat_func",
+   "area": "matematica",
+   "uso": "ambas",
+   "pregunta": "Si f(x) = 2x² − 1, ¿cuánto es f(3)?",
+   "opciones": [
+    "5",
+    "17",
+    "11",
+    "35"
+   ],
+   "correcta": 1,
+   "explica": "3² = 9; 2 × 9 = 18; 18 − 1 = 17."
+  },
+  {
+   "id": "mat_med",
+   "area": "matematica",
+   "uso": "ambas",
+   "pregunta": "¿Cuál es la mediana de 2, 9, 4, 7 y 4?",
+   "opciones": [
+    "4",
+    "7",
+    "5,2",
+    "9"
+   ],
+   "correcta": 0,
+   "explica": "Ordenados: 2, 4, 4, 7, 9. El del centro es 4."
+  },
+  {
+   "id": "cie_foto",
+   "area": "ciencias",
+   "uso": "ambas",
+   "pregunta": "¿Qué gas toman las plantas del aire para la fotosíntesis?",
+   "opciones": [
+    "Hidrógeno",
+    "Dióxido de carbono",
+    "Oxígeno",
+    "Nitrógeno"
+   ],
+   "correcta": 1,
+   "explica": "Con luz, agua y CO₂ producen glucosa y liberan oxígeno."
+  },
+  {
+   "id": "cie_placas",
+   "area": "ciencias",
+   "uso": "ambas",
+   "pregunta": "¿Por qué hay tantos terremotos en Chile?",
+   "opciones": [
+    "Por las mareas del Pacífico",
+    "Por los cambios de temperatura",
+    "La placa de Nazca se hunde bajo la Sudamericana",
+    "Por la altura de la cordillera"
+   ],
+   "correcta": 2,
+   "explica": "Ese hundimiento se llama subducción."
+  },
+  {
+   "id": "cie_ohm",
+   "area": "ciencias",
+   "uso": "ambas",
+   "pregunta": "Un circuito tiene 12 V y una resistencia de 4 Ω. ¿Qué corriente circula?",
+   "opciones": [
+    "3 A",
+    "48 A",
+    "8 A",
+    "16 A"
+   ],
+   "correcta": 0,
+   "explica": "I = V ÷ R = 12 ÷ 4 = 3 A."
+  },
+  {
+   "id": "cie_ph",
+   "area": "ciencias",
+   "uso": "ambas",
+   "pregunta": "El jugo de limón tiene pH 2. ¿Qué es?",
+   "opciones": [
+    "Un ácido",
+    "Una base",
+    "Neutro",
+    "Una sal"
+   ],
+   "correcta": 0,
+   "explica": "Bajo 7 es ácido; sobre 7, básico."
+  },
+  {
+   "id": "cie_vel",
+   "area": "ciencias",
+   "uso": "ambas",
+   "pregunta": "Una micro recorre 30 km en 45 minutos. ¿Cuál es su rapidez media?",
+   "opciones": [
+    "22,5 km/h",
+    "40 km/h",
+    "30 km/h",
+    "45 km/h"
+   ],
+   "correcta": 1,
+   "explica": "45 minutos son 0,75 horas; 30 ÷ 0,75 = 40."
+  },
+  {
+   "id": "cie_adn",
+   "area": "ciencias",
+   "uso": "ambas",
+   "pregunta": "¿Dónde está la mayor parte del ADN de una célula humana?",
+   "opciones": [
+    "En el núcleo",
+    "En la membrana",
+    "En los ribosomas",
+    "En el citoplasma"
+   ],
+   "correcta": 0,
+   "explica": "Las mitocondrias también tienen un poco."
+  }
+ ],
+ "textos": {
+  "inicio.titulo": "¿Desde cuándo quieres empezar?",
+  "inicio.liceo.nombre": "Desde el liceo, a los 14 años",
+  "inicio.liceo.texto": "Arma tu pasado: cuatro años de clases, amigos y decisiones, la PAES y la graduación.",
+  "inicio.adulto.nombre": "Desde los 18 años",
+  "inicio.adulto.texto": "Acabas de terminar el liceo. Vas directo a estudiar, trabajar o militar.",
+  "inicio.boton": "Empezar a los 14 años",
+  "tarjeta_modo": "Modo carrera: desde el liceo o desde los 18 años",
+  "tipo.ch.nombre": "Liceo científico-humanista",
+  "tipo.ch.texto": "Más preparación para la PAES.",
+  "tipo.tp.nombre": "Liceo técnico-profesional",
+  "tipo.tp.texto": "Aprendes un oficio: ahorras antes y te va mejor en carreras técnicas.",
+  "cualidad.estudio": "Estudio",
+  "cualidad.voz": "Voz",
+  "cualidad.barrio": "Barrio",
+  "cualidad.caracter": "Carácter",
+  "cualidad.estudio.texto": "Tus notas y tu PAES.",
+  "cualidad.voz.texto": "Convencer y hablar en público. Será tu reputación.",
+  "cualidad.barrio.texto": "La gente que te conoce. Será tu red de contactos.",
+  "cualidad.caracter.texto": "Aguantar la presión sin torcerte. Te cansas menos en política.",
+  "curso.1": "Primero medio",
+  "curso.2": "Segundo medio",
+  "curso.3": "Tercero medio",
+  "curso.4": "Cuarto medio",
+  "cabecera": "{curso} · {edad} años · {semestre}",
+  "libreta.titulo": "Tu libreta de notas",
+  "libreta.promedio": "Promedio",
+  "libreta.riesgo": "Vas bajo 4,0. En el verano tendrás reforzamiento y llegarás con menos energía al próximo curso.",
+  "clase.titulo": "Pregunta en clase",
+  "clase.bien": "¡Correcto! Sube tu nota.",
+  "clase.mal": "No era esa. La respuesta es: {correcta}.",
+  "clase.saltar": "Que responda otra persona",
+  "ceal.titulo": "Elección del centro de estudiantes",
+  "ceal.texto": "El liceo elige directiva: voto universal, secreto e informado. {rival} ya pegó sus afiches.",
+  "ceal.postular": "Encabezar una lista",
+  "ceal.apoyar": "Apoyar a otra lista",
+  "ceal.pasar": "Solo votar",
+  "ceal.propuesta": "¿Cuál es tu propuesta?",
+  "ceal.prop.goteras": "Arreglar las goteras antes del invierno",
+  "ceal.prop.goteras.texto": "Concreta y verificable. Sirve si el barrio te conoce.",
+  "ceal.prop.recreo": "Recreos más largos",
+  "ceal.prop.recreo.texto": "Muy popular y casi imposible. Tendrás que explicarlo después.",
+  "ceal.prop.cuentas": "Cuentas del centro de estudiantes a la vista",
+  "ceal.prop.cuentas.texto": "Poco aplauso, mucha confianza. Sirve si tienes carácter.",
+  "ceal.gesto": "El último día de campaña",
+  "ceal.gesto.salas": "Pasar sala por sala",
+  "ceal.gesto.debate": "Debatir con {rival} en el patio",
+  "ceal.gesto.fiesta": "Organizar una tocata",
+  "ceal.gana": "Ganaste con {votos} de los votos. {rival} te da la mano y te dice: «Nos vamos a volver a ver».",
+  "ceal.pierde": "Sacaste {votos} y ganó {rival}. En la puerta te dice: «Nos vamos a volver a ver».",
+  "ceal.cronica_gana": "Presidiste el centro de estudiantes de tu liceo.",
+  "ceal.cronica_pierde": "Perdiste tu primera elección, en el patio del liceo, contra {rival}.",
+  "ceal.cronica_vota": "Votaste por primera vez en algo: el centro de estudiantes.",
+  "ceal.cronica_apoya": "Hiciste campaña por otra persona en el liceo.",
+  "ceal.reencuentro": "{rival} otra vez. Se conocen desde el patio del liceo.",
+  "paes.titulo": "La PAES",
+  "paes.texto": "Lápiz mina, goma y carnet. Tres pruebas: Competencia Lectora, Matemática 1 y una electiva.",
+  "paes.electiva": "Elige tu electiva",
+  "paes.historia": "Historia y Ciencias Sociales",
+  "paes.ciencias": "Ciencias",
+  "paes.lectora": "Competencia Lectora",
+  "paes.m1": "Competencia Matemática 1",
+  "paes.saltar": "Resolver según tu preparación",
+  "paes.saltar.texto": "No respondes: tu puntaje sale de tus notas y tu Estudio.",
+  "paes.resultado": "Tus puntajes",
+  "paes.postulacion": "Puntaje para postular: {puntaje}",
+  "paes.alcanza": "Te alcanza",
+  "paes.no_alcanza": "Te faltan {n} puntos",
+  "paes.minimo": "Para postular a una universidad necesitas al menos 458 puntos de promedio entre Lectora y Matemática 1, o estar entre las mejores notas de tu liceo.",
+  "paes.otra_vez": "Preparar la PAES otra vez",
+  "paes.otra_vez.texto": "Un semestre de estudio y la rindes de nuevo. Te quedas con el mejor puntaje.",
+  "paes.puertas": "La PAES abre la universidad. Un instituto, un centro de formación técnica o un trabajo piden solo tu licencia de enseñanza media.",
+  "paes.cronica": "Rendiste la PAES: {puntaje} puntos para postular.",
+  "paes.nota": "Puntajes ilustrativos. La escala de 100 a 1.000 y el mínimo de 458 son reales; en el juego, notas y ranking van juntos.",
+  "grad.titulo": "La graduación",
+  "grad.texto": "Dicen tu nombre. En la tercera fila está tu familia completa y tu abuela llora antes de tiempo.",
+  "grad.op.discurso": "Tomar el micrófono",
+  "grad.op.discurso.c": "Cerraste tu graduación con un discurso.",
+  "grad.op.gracias": "Buscar a quienes te ayudaron",
+  "grad.op.gracias.c": "En tu graduación diste las gracias una por una.",
+  "grad.op.foto": "Sacarte la foto con todo el curso",
+  "grad.op.foto.c": "En la foto de graduación salió todo el curso, hasta quien nunca salía.",
+  "anuario.titulo": "Tu página del anuario",
+  "anuario.estudio": "Primera fila",
+  "anuario.voz": "La voz del curso",
+  "anuario.barrio": "Conoce a todo el mundo",
+  "anuario.caracter": "A prueba de todo",
+  "anuario.recuerdan": "Te recuerdan por:",
+  "anuario.lleva": "Lo que te llevas a los 18",
+  "anuario.boton": "Cumplir 18 años",
+  "mayor_edad": "Cumpliste 18. Ya puedes votar, y este año hay elecciones municipales.",
+  "historia.capitulo": "Antes de los 18",
+  "epilogo.expresidente": "Terminaste tu mandato y tu retrato quedó en la galería de La Moneda. Todo partió en una sala de clases: lo que viene es tu legado.",
+  "nota": "Personas, liceos y barrios ficticios. Las pruebas, las edades y las reglas electorales son reales."
+ },
+ "razones": {
+  "paes_faltante": "Para entrar a la universidad necesitas rendir la PAES: prepárala un semestre o elige un instituto o un centro técnico.",
+  "paes_minimo": "No llegas al mínimo de 458 puntos para postular a una universidad: prepara la PAES otra vez o elige otra institución.",
+  "paes_corte": "Tu puntaje no alcanza para esa carrera: elige otra o prepara la PAES otra vez.",
+  "etapa_liceo": "Todavía estás en el liceo: eso podrás hacerlo al cumplir 18.",
+  "pregunta_pendiente": "Primero responde la pregunta o déjala pasar."
+ },
+ "logros": [
+  {
+   "id": "vida_ceal",
+   "nombre": "Tu primera elección",
+   "texto": "Ganaste el centro de estudiantes de tu liceo.",
+   "requisitos": {
+    "liceo_ceal": true
+   },
+   "secreto": false
+  },
+  {
+   "id": "vida_paes",
+   "nombre": "Puntaje para enmarcar",
+   "texto": "Sacaste 850 puntos o más para postular.",
+   "requisitos": {
+    "paes_min": 850
+   },
+   "secreto": false
+  },
+  {
+   "id": "vida_segunda",
+   "nombre": "A la segunda",
+   "texto": "Mejoraste tu PAES al rendirla otra vez.",
+   "requisitos": {
+    "paes_mejorada": true
+   },
+   "secreto": false
+  },
+  {
+   "id": "vida_promesa",
+   "nombre": "La cancha tiene pasto",
+   "texto": "Cumpliste con un cargo lo que prometiste en el liceo.",
+   "requisitos": {
+    "flag": "promesa_cumplida"
+   },
+   "secreto": true
+  },
+  {
+   "id": "vida_duelo_liceo",
+   "nombre": "Desde el patio",
+   "texto": "Le ganaste una elección a quien enfrentaste en el liceo.",
+   "requisitos": {
+    "liceo_ceal_postulo": true,
+    "rival_ganados_min": 1
+   },
+   "secreto": true
+  },
+  {
+   "id": "vida_sala_moneda",
+   "nombre": "De la sala a La Moneda",
+   "texto": "Empezaste en el liceo y ganaste la presidencia.",
+   "requisitos": {
+    "desde_liceo": true,
+    "presidente": true
+   },
+   "secreto": false
+  }
+ ]
+}

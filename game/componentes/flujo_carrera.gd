@@ -14,8 +14,8 @@ static func hay(ranura: int) -> bool:
 
 
 static func huella(datos: Dictionary) -> String:
-	## Huella de data/carrera_vida.json: un guardado de carrera solo se reproduce con los mismos datos.
-	return Huella.sha(datos["carrera_vida"])
+	## Huella de data/carrera_vida.json y data/carrera_liceo.json (§R24): un guardado de carrera solo se reproduce con los mismos datos.
+	return Huella.sha({"vida": datos["carrera_vida"], "liceo": datos.get("carrera_liceo", {})})
 
 
 static func borrar(ranura: int) -> void:
@@ -48,7 +48,7 @@ static func continuar(main: Node) -> bool:
 		return true
 	var p := PantallaCarrera.new()
 	p.datos = main.datos
-	p.vida = CarreraGuardado.reproducir(main.datos["carrera_vida"], _partidos(main.datos), g)
+	p.vida = CarreraGuardado.reproducir(main.datos["carrera_vida"], _partidos(main.datos), g, main.datos.get("carrera_liceo", {}))
 	p.semilla = p.vida.semilla
 	_conectar(main, p)
 	main._cambiar(p)
