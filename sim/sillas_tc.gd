@@ -13,10 +13,12 @@ const _VACIA: Array = []
 
 
 static func cfg(m: MotorTurno) -> Dictionary:
+	## leyes.json › instituciones › tc_sillas ({} si no existe).
 	return m.catalogo_leyes["instituciones"].get("tc_sillas", _NADA)
 
 
 static func activo(m: MotorTurno, nom: Nombramientos) -> bool:
+	## ¿Corren las sillas del Tribunal? (con Congreso y desde el año de la quina)
 	return not cfg(m).is_empty() and bool(cfg(m)["activo"]) and nom.activo()
 
 
@@ -123,6 +125,7 @@ static func designar(m: MotorTurno, nom: Nombramientos, op: String) -> Dictionar
 
 
 static func verificar(m: MotorTurno, nom: Nombramientos, op: String) -> Dictionary:
+	## ¿Se puede designar ahora con esa opción? {ok} o {ok:false, razon}.
 	if pendiente(m, nom).is_empty():
 		return {"ok": false, "razon": "jefe_sin_vacante"}
 	if opcion(m, op).is_empty():
@@ -131,6 +134,7 @@ static func verificar(m: MotorTurno, nom: Nombramientos, op: String) -> Dictiona
 
 
 static func opcion(m: MotorTurno, op: String) -> Dictionary:
+	## Una de las opciones para la silla del Presidente ({} si no existe).
 	for o in cfg(m).get("opciones_presidente", _VACIA):
 		if String(o["id"]) == op:
 			return o
@@ -138,6 +142,7 @@ static func opcion(m: MotorTurno, op: String) -> Dictionary:
 
 
 static func reproducir(m: MotorTurno, nom: Nombramientos, ent: Dictionary) -> void:
+	## Replay de una entrada quina_tc.
 	if bool(verificar(m, nom, String(ent["b"]))["ok"]):
 		_hacer(m, nom, String(ent["b"]))
 

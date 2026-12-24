@@ -15,14 +15,17 @@ const _VACIA: Array = []
 
 
 static func cfg(m: MotorTurno) -> Dictionary:
+	## leyes.json › instituciones › nuevas ({} si no existe).
 	return m.catalogo_leyes["instituciones"].get("nuevas", _NADA)
 
 
 static func activo(m: MotorTurno, nom: Nombramientos) -> bool:
+	## ¿Corren los eventos de las instituciones nuevas? (con Congreso y desde el año de la quina)
 	return not cfg(m).is_empty() and bool(cfg(m)["activo"]) and nom.activo()
 
 
 static func evento_def(m: MotorTurno, tipo: String) -> Dictionary:
+	## Definición de un evento de institución nueva ({} si no existe).
 	for ev in cfg(m).get("eventos", _VACIA):
 		if String(ev["id"]) == tipo:
 			return ev
@@ -40,6 +43,7 @@ static func ventanas(m: MotorTurno) -> PackedInt32Array:
 
 
 static func pendiente(nom: Nombramientos) -> Dictionary:
+	## El evento que espera tu respuesta ({} si no hay).
 	return nom.leer().get("nue", _NADA).get("pend", _NADA)
 
 
@@ -110,6 +114,7 @@ static func _abrir(m: MotorTurno, nom: Nombramientos, ev: Dictionary, region: St
 
 
 static func verificar(nom: Nombramientos, m: MotorTurno, evento_id: String, idx: int) -> Dictionary:
+	## ¿Se puede responder ese evento con esa opción? {ok} o {ok:false, razon}.
 	var p := pendiente(nom)
 	if p.is_empty() or String(p["id"]) != evento_id:
 		return {"ok": false, "razon": "evento_sin_decision"}

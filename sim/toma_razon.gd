@@ -14,6 +14,7 @@ const _VACIA: Array = []
 
 
 static func cfg(m: MotorTurno) -> Dictionary:
+	## leyes.json › instituciones › toma_razon ({} si no existe).
 	return m.catalogo_leyes["instituciones"].get("toma_razon", _NADA)
 
 
@@ -78,6 +79,7 @@ static func _evento(m: MotorTurno, d: Dictionary) -> Dictionary:
 
 
 static func verificar(nom: Nombramientos, evento_id: String, idx: int) -> Dictionary:
+	## ¿Se puede responder el reparo con esa opción? {ok} o {ok:false, razon}.
 	var d: Dictionary = nom.leer().get("dec", _NADA)
 	if d.is_empty() or String(d["fase"]) != "pend" or String(d["id"]) != evento_id:
 		return {"ok": false, "razon": "evento_sin_decision"}

@@ -12,6 +12,7 @@ const _VACIA: Array = []
 
 
 static func gestion_def(m: MotorTurno, gid: String) -> Dictionary:
+	## Definición de una gestión antes de votar ({} si no existe).
 	for g in m.catalogo_leyes["instituciones"]["quina"]["gestiones"]:
 		if String(g["id"]) == gid:
 			return g
@@ -19,6 +20,7 @@ static func gestion_def(m: MotorTurno, gid: String) -> Dictionary:
 
 
 static func oferta_def(m: MotorTurno, oid: String) -> Dictionary:
+	## Definición de una oferta a una bancada ({} si no existe).
 	for o in gestion_def(m, "negociar_bancada").get("ofertas", _VACIA):
 		if String(o["id"]) == oid:
 			return o
