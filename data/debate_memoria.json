@@ -1,0 +1,624 @@
+{
+ "nota": "Debate que te pregunta por lo que hiciste (dueño, 23-dic-2026: «Las cinco, en orden»). Lo lee sim/debate_memoria.gd desde leyes › debate_memoria. postura: puntos de cada tono según lo que pasó de verdad; se suma la matriz del estilo del rival × peso_ataque. Marcas: {ref} título, {op} opción elegida, {n} número.",
+ "titulo": "Por lo que hiciste",
+ "rondas": {
+  "campana": 1,
+  "balotaje": 1,
+  "intermedias": 2,
+  "proyecto": 1
+ },
+ "peso_ataque": 0.5,
+ "azar_peso": 1.0,
+ "azar_tipo": 2.5,
+ "semanas_promesa": 26,
+ "promesas_muchas": 10,
+ "semanas_recientes": 52,
+ "decision_impacto": 2.0,
+ "largo_op": 70,
+ "sala_bien": 1.5,
+ "publico": {
+  "centro": 50.0,
+  "por_punto": 7.0,
+  "min": 8.0,
+  "max": 92.0
+ },
+ "racha": {
+  "desde": 2,
+  "bono": 0.4,
+  "texto": "Dos buenas respuestas seguidas: el público está contigo."
+ },
+ "remates": {
+  "bien": [
+   "Eso no era lo que esperaba escuchar.",
+   "Bonita respuesta. Veremos si la recuerda mañana.",
+   "Le reconozco el punto. Uno."
+  ],
+  "parejo": [
+   "Se lo pregunto de nuevo cuando quiera.",
+   "La gente en su casa sacará la cuenta.",
+   "Quedamos igual, entonces."
+  ],
+  "mal": [
+   "Ahí lo tienen. No hay más preguntas.",
+   "Gracias por darme la razón.",
+   "Anoten esa respuesta. Se las voy a recordar."
+  ]
+ },
+ "ataques": {
+  "promesa": {
+   "cifras": "Conté sus promesas cumplidas y sobran dedos en la mano.",
+   "emocion": "Hay gente que votó por usted solo por esa promesa. Hoy no contesta el teléfono.",
+   "golpe": "Prometer se le da fácil. Cumplir parece que no es lo suyo.",
+   "promesa": "Yo lo saco en cien días. Anótelo."
+  },
+  "veto": {
+   "cifras": "Ese proyecto tenía más votos que su gobierno.",
+   "emocion": "Hubo familias celebrando esa ley, hasta que usted la frenó.",
+   "golpe": "Vetó porque no le gusta que otros tengan buenas ideas.",
+   "promesa": "Conmigo esa ley sale igual, y mejorada."
+  },
+  "ley": {
+   "cifras": "Muestre cuánto costó y cuántos la usan. Los números no le cuadran.",
+   "emocion": "Vaya a una población y pregunte si alguien la notó.",
+   "golpe": "Se cuelga medallas por leyes que escribieron otros.",
+   "promesa": "Yo hago el doble con la mitad de la plata."
+  },
+  "rechazo": {
+   "cifras": "Le faltaron votos. Eso se llama no saber contar.",
+   "emocion": "La gente esperaba una ley y recibió una pelea.",
+   "golpe": "Ni los suyos le creyeron.",
+   "promesa": "Yo ya tengo los votos conversados."
+  },
+  "decision": {
+   "cifras": "Esa decisión tuvo un costo y usted no lo ha mostrado.",
+   "emocion": "Mientras usted decidía, había gente esperando ayuda.",
+   "golpe": "Decidió mirando las encuestas, como siempre.",
+   "promesa": "Conmigo eso se resuelve en una tarde."
+  },
+  "sala": {
+   "cifras": "Tengo aquí las horas que tardó la ayuda.",
+   "emocion": "Estuve con esas familias. A usted no lo vieron.",
+   "golpe": "La emergencia le quedó grande.",
+   "promesa": "En mi gobierno la ayuda llega el primer día, siempre."
+  },
+  "compromiso": {
+   "cifras": "Cada promesa rota sube el precio de la próxima votación.",
+   "emocion": "En esa región ya le habían puesto nombre a la obra.",
+   "golpe": "Su firma vale menos que el papel.",
+   "promesa": "Yo pago esa obra con lo que usted gasta en asesores."
+  },
+  "obra": {
+   "cifras": "Compare el presupuesto inicial con el final. Se va a sorprender.",
+   "emocion": "Los vecinos comieron polvo mientras usted cortaba cintas.",
+   "golpe": "Lo suyo es la tijera y el casco para la foto.",
+   "promesa": "Yo hago tres de esas en un año."
+  },
+  "escandalo": {
+   "cifras": "Cuente cuántos casos lleva su gobierno. Yo los tengo anotados.",
+   "emocion": "La gente hace fila por una hora médica mientras ustedes se cubren.",
+   "golpe": "Dime a quién proteges y te diré quién eres.",
+   "promesa": "Conmigo no hay un solo caso. Ni uno."
+  },
+  "coalicion": {
+   "cifras": "Saque la cuenta: ya no tiene mayoría para nada.",
+   "emocion": "Sus propios amigos se fueron tristes.",
+   "golpe": "Hasta los suyos se cansaron de usted.",
+   "promesa": "Yo sí puedo unir a todos esos partidos."
+  },
+  "silla": {
+   "cifras": "Veinte invitaciones en el año, y a la importante no llegó.",
+   "emocion": "Había gente que se quedó despierta para ver ese debate.",
+   "golpe": "La silla vacía debatió mejor que usted hoy.",
+   "promesa": "Yo vengo a todos los debates, siempre."
+  },
+  "camp_promesa": {
+   "cifras": "Sumé el costo. No alcanza ni con el doble del presupuesto.",
+   "emocion": "No juegue con la esperanza de la gente.",
+   "golpe": "Eso lo escribió su publicista, no un equipo.",
+   "promesa": "Yo ofrezco lo mismo, pero gratis y antes."
+  },
+  "camp_muchas": {
+   "cifras": "A una promesa por semana, le faltan semanas para gobernar.",
+   "emocion": "La gente ya no quiere listas. Quiere una sola cosa cumplida.",
+   "golpe": "Promete como quien reparte volantes.",
+   "promesa": "Yo prometo menos y cumplo todo."
+  },
+  "camp_region": {
+   "cifras": "Esa región pone miles de votos y cero visitas suyas.",
+   "emocion": "Me recibieron allá con lágrimas. De usted no hablaron.",
+   "golpe": "Conoce el país por el mapa.",
+   "promesa": "Yo voy a gobernar una semana al mes desde regiones."
+  },
+  "anterior": {
+   "cifras": "Su aprobación al final está en todos los archivos.",
+   "emocion": "Hay familias que todavía pagan sus errores.",
+   "golpe": "Tuvo su oportunidad. El país no es una escuela.",
+   "promesa": "Yo parto de cero, sin mochila."
+  }
+ },
+ "hechos": {
+  "promesa_rechazada": {
+   "tipo": "promesa",
+   "peso": 3.0,
+   "postura": {
+    "tecnico": 0.5,
+    "empatico": 0,
+    "combativo": 1.5,
+    "conciliador": -0.5
+   },
+   "preguntas": [
+    "En campaña prometió «{ref}». El Congreso lo rechazó y sigue sin salir. ¿Quién responde por eso?",
+    "«{ref}» era una promesa suya y se cayó en el Congreso. ¿La da por perdida?"
+   ],
+   "respuestas": {
+    "tecnico": "Está el registro de la votación: faltaron votos, no proyecto.",
+    "empatico": "Entiendo a quien esperaba esa ley. A mí también me duele.",
+    "combativo": "Yo la presenté. Quienes votaron en contra están sentados allá.",
+    "conciliador": "Quizás apuramos la votación. Conversemos una versión que pase."
+   },
+   "porque": "El rechazo del Congreso está en el acta: apuntar a los votos en contra tiene base."
+  },
+  "promesa_tramite": {
+   "tipo": "promesa",
+   "peso": 2.5,
+   "postura": {
+    "tecnico": 1.5,
+    "empatico": 0,
+    "combativo": 0,
+    "conciliador": 0.5
+   },
+   "preguntas": [
+    "Prometió «{ref}» y todavía está en trámite. ¿Cuánto más hay que esperar?",
+    "«{ref}» sigue dando vueltas en el Congreso. ¿No era urgente?"
+   ],
+   "respuestas": {
+    "tecnico": "Está ingresado, tiene urgencia y le digo en qué etapa va.",
+    "empatico": "Sé que la espera se hace larga para quien lo necesita hoy.",
+    "combativo": "Si algunos dejaran de poner trabas, ya sería ley.",
+    "conciliador": "Le pido a la oposición que lo despachemos juntos este mes."
+   },
+   "porque": "El proyecto existe y avanza: mostrar la etapa responde la pregunta."
+  },
+  "promesa_nunca": {
+   "tipo": "promesa",
+   "peso": 3.0,
+   "postura": {
+    "tecnico": -0.5,
+    "empatico": 0.5,
+    "combativo": -1.5,
+    "conciliador": 1.5
+   },
+   "preguntas": [
+    "En campaña prometió «{ref}». Van {n} semanas de gobierno y no ha partido. ¿Por qué?",
+    "Busqué «{ref}» entre lo que hizo su gobierno y no está. ¿Lo prometió para ganar votos?"
+   ],
+   "respuestas": {
+    "tecnico": "Lo estamos evaluando con los equipos técnicos.",
+    "empatico": "Tiene razón en reclamar quien me creyó. No lo he olvidado.",
+    "combativo": "La culpa es de quienes nos dejaron el país como estaba.",
+    "conciliador": "Es verdad, estoy en deuda. Me comprometo a partir este año."
+   },
+   "porque": "Nunca partió: reconocer la deuda vale más que buscar culpables."
+  },
+  "veto": {
+   "tipo": "veto",
+   "peso": 2.0,
+   "postura": {
+    "tecnico": 1.5,
+    "empatico": -0.5,
+    "combativo": 0.5,
+    "conciliador": 0
+   },
+   "preguntas": [
+    "Usted vetó «{ref}». El Congreso ya lo había aprobado. ¿Por qué lo frenó?",
+    "Con su veto a «{ref}» mandó un mensaje. ¿Cuál era?"
+   ],
+   "respuestas": {
+    "tecnico": "Tenía errores de fondo. El veto explica artículo por artículo cuáles.",
+    "empatico": "Pensé en las familias a las que esa ley iba a complicar.",
+    "combativo": "Para eso me eligieron: no firmo leyes hechas para la foto.",
+    "conciliador": "Mandemos una versión nueva y la trabajamos en comisión."
+   },
+   "porque": "Un veto se defiende con razones: el público quiere saber cuál es el error."
+  },
+  "ley_popular": {
+   "tipo": "ley",
+   "peso": 1.5,
+   "postura": {
+    "tecnico": 0.5,
+    "empatico": 1.5,
+    "combativo": 0,
+    "conciliador": 0
+   },
+   "preguntas": [
+    "Su gobierno sacó «{ref}». ¿En qué le cambió la vida a la gente?",
+    "Presenta «{ref}» como un logro. ¿Se nota en la calle?"
+   ],
+   "respuestas": {
+    "tecnico": "Le doy la cobertura y el plazo: ya está funcionando.",
+    "empatico": "Pregúntele a quien ya lo recibió. Por esa persona lo hicimos.",
+    "combativo": "Se nota tanto que hoy hasta ustedes la aplauden.",
+    "conciliador": "Salió porque hubo votos de todos lados. Lo agradezco."
+   },
+   "porque": "La medida es popular: hablar de quien la recibe conecta con la sala."
+  },
+  "ley_impopular": {
+   "tipo": "ley",
+   "peso": 2.5,
+   "postura": {
+    "tecnico": 1.0,
+    "empatico": 0.5,
+    "combativo": -1.5,
+    "conciliador": 0
+   },
+   "preguntas": [
+    "Usted empujó «{ref}» y a mucha gente no le gustó. ¿Lo volvería a hacer?",
+    "Con «{ref}» perdió apoyo. ¿Valió la pena?"
+   ],
+   "respuestas": {
+    "tecnico": "Sí. Le explico qué pasaba si no se hacía, con cifras.",
+    "empatico": "Sé a quiénes les dolió, y por eso hay medidas para acompañarlos.",
+    "combativo": "Los que se quejan son los mismos de siempre.",
+    "conciliador": "Podemos revisar los plazos con todos los sectores."
+   },
+   "porque": "La medida dolió: explicar el motivo sirve, retar a quien reclama no."
+  },
+  "ley_rechazada": {
+   "tipo": "rechazo",
+   "peso": 2.0,
+   "postura": {
+    "tecnico": 0,
+    "empatico": -0.5,
+    "combativo": 0.5,
+    "conciliador": 1.5
+   },
+   "preguntas": [
+    "El Congreso le rechazó «{ref}». ¿Perdió la capacidad de llegar a acuerdos?",
+    "Se quedó sin votos para «{ref}». ¿Qué va a hacer distinto?"
+   ],
+   "respuestas": {
+    "tecnico": "Los votos estaban contados. Falló el cálculo, no el proyecto.",
+    "empatico": "Lo lamento por la gente que esperaba esa ley.",
+    "combativo": "Votaron en contra del país con tal de votar en contra mía.",
+    "conciliador": "Conversar antes de votar. Partimos la semana próxima."
+   },
+   "porque": "La derrota fue por falta de acuerdo: ofrecer uno responde la pregunta."
+  },
+  "decision_bien": {
+   "tipo": "decision",
+   "peso": 1.2,
+   "postura": {
+    "tecnico": 1.0,
+    "empatico": 0.5,
+    "combativo": 0.5,
+    "conciliador": 0
+   },
+   "preguntas": [
+    "Cuando pasó «{ref}», su respuesta fue «{op}». ¿Volvería a decidir lo mismo?",
+    "Hablemos de «{ref}». Usted eligió «{op}». ¿Qué lo convenció?"
+   ],
+   "respuestas": {
+    "tecnico": "Sí. Teníamos los antecedentes sobre la mesa y funcionó.",
+    "empatico": "Pensé en quienes lo estaban pasando mal ese día.",
+    "combativo": "Otros habrían formado una comisión. Yo decidí.",
+    "conciliador": "Lo resolvimos escuchando a todos, también a la oposición."
+   },
+   "porque": "La decisión resultó: mostrar por qué se tomó da la razón."
+  },
+  "decision_mal": {
+   "tipo": "decision",
+   "peso": 3.0,
+   "postura": {
+    "tecnico": 0.5,
+    "empatico": 0.5,
+    "combativo": -1.5,
+    "conciliador": 1.5
+   },
+   "preguntas": [
+    "Cuando pasó «{ref}», usted eligió «{op}» y salió mal. ¿Se equivocó?",
+    "«{op}»: esa fue su respuesta ante «{ref}», y tuvo costos. ¿Quién los paga?"
+   ],
+   "respuestas": {
+    "tecnico": "Le explico qué sabíamos ese día y qué corregimos después.",
+    "empatico": "Pienso en los afectados. A ellos les debo una explicación.",
+    "combativo": "Es fácil hablar después. Ese día usted no apareció.",
+    "conciliador": "Sí, me equivoqué, y cambiamos la forma de responder."
+   },
+   "porque": "Salió mal y todos lo vieron: admitirlo desarma el ataque."
+  },
+  "sala_bien": {
+   "tipo": "sala",
+   "peso": 2.2,
+   "postura": {
+    "tecnico": 1.0,
+    "empatico": 1.5,
+    "combativo": -0.5,
+    "conciliador": 0.5
+   },
+   "preguntas": [
+    "Le tocó enfrentar {ref} y el país lo recuerda. ¿Qué aprendió?",
+    "En {ref} su gobierno respondió rápido. ¿Qué falta para la próxima?"
+   ],
+   "respuestas": {
+    "tecnico": "Que los primeros protocolos salvan horas. Ya los mejoramos.",
+    "empatico": "A no olvidar a quienes todavía no vuelven a la normalidad.",
+    "combativo": "Que en la emergencia se ve quién gobierna y quién comenta.",
+    "conciliador": "Que nadie sale solo: agradezco a los alcaldes de todos los partidos."
+   },
+   "porque": "En una emergencia bien llevada, el público premia el recuerdo de las víctimas."
+  },
+  "sala_mal": {
+   "tipo": "sala",
+   "peso": 3.5,
+   "postura": {
+    "tecnico": -0.5,
+    "empatico": 1.5,
+    "combativo": -1.5,
+    "conciliador": 1.0
+   },
+   "preguntas": [
+    "La respuesta de su gobierno a {ref} fue muy criticada. ¿Falló?",
+    "Todavía hay familias esperando desde {ref}. ¿Qué les dice hoy?"
+   ],
+   "respuestas": {
+    "tecnico": "Los tiempos de respuesta estuvieron dentro de lo previsto.",
+    "empatico": "Que tienen razón. Llegamos tarde y no se lo merecían.",
+    "combativo": "Que no se dejen usar por quienes hacen campaña con el dolor.",
+    "conciliador": "Que armemos juntos una comisión que revise todo."
+   },
+   "porque": "La respuesta fue mala: ante familias que esperan, las cifras suenan frías."
+  },
+  "compromiso_roto": {
+   "tipo": "compromiso",
+   "peso": 3.2,
+   "postura": {
+    "tecnico": 0.5,
+    "empatico": -0.5,
+    "combativo": -1.0,
+    "conciliador": 1.5
+   },
+   "preguntas": [
+    "Le prometió una obra a {ref} a cambio de sus votos y no cumplió. ¿Vale su palabra?",
+    "{ref} dice que usted les falló. ¿Con qué cara vuelve a pedir votos?"
+   ],
+   "respuestas": {
+    "tecnico": "La caja no alcanzó ese mes. Muestro el detalle si lo piden.",
+    "empatico": "Me duele por la región que esperaba esa obra.",
+    "combativo": "Los votos no se venden. No le debo nada a nadie.",
+    "conciliador": "No cumplí. La obra va en el próximo presupuesto."
+   },
+   "porque": "El compromiso existía y se rompió: negarlo empeora la desconfianza."
+  },
+  "obra_lista": {
+   "tipo": "obra",
+   "peso": 1.5,
+   "postura": {
+    "tecnico": 1.0,
+    "empatico": 1.0,
+    "combativo": 0,
+    "conciliador": 0.5
+   },
+   "preguntas": [
+    "Inauguró {ref}. ¿Es una obra suya o la heredó?",
+    "{ref} ya funciona. ¿Qué viene después?"
+   ],
+   "respuestas": {
+    "tecnico": "La terminamos en plazo. Las fechas están publicadas.",
+    "empatico": "Es de quienes la usan todos los días para llegar a su casa.",
+    "combativo": "Otros la anunciaron. Nosotros la terminamos.",
+    "conciliador": "La partieron unos y la terminamos otros: así debe ser."
+   },
+   "porque": "La obra está a la vista: los hechos y quienes la usan hablan solos."
+  },
+  "obra_atrasada": {
+   "tipo": "obra",
+   "peso": 2.2,
+   "postura": {
+    "tecnico": 1.0,
+    "empatico": 0.5,
+    "combativo": -1.0,
+    "conciliador": 0.5
+   },
+   "preguntas": [
+    "{ref} se entregó con atraso. ¿Por qué costó tanto?",
+    "Los vecinos esperaron de más por {ref}. ¿Quién responde?"
+   ],
+   "respuestas": {
+    "tecnico": "Hubo atrasos en faena. Le doy las causas y las multas cursadas.",
+    "empatico": "Les agradezco la paciencia a los vecinos. Fue mucha.",
+    "combativo": "Atrasada, sí. La de ustedes nunca existió.",
+    "conciliador": "Hay que cambiar cómo licitamos. Bienvenidas las ideas."
+   },
+   "porque": "El atraso tiene causas y se pueden mostrar."
+  },
+  "escandalo_sigue": {
+   "tipo": "escandalo",
+   "peso": 3.5,
+   "postura": {
+    "tecnico": 0,
+    "empatico": -0.5,
+    "combativo": -1.5,
+    "conciliador": 1.5
+   },
+   "preguntas": [
+    "El escándalo en {ref} sigue en la prensa y nadie dejó el cargo. ¿Lo está protegiendo?",
+    "Su equipo en {ref} quedó bajo sospecha. ¿Por qué no hizo cambios?"
+   ],
+   "respuestas": {
+    "tecnico": "Hay un sumario en curso y entregaremos los antecedentes.",
+    "empatico": "Entiendo la rabia de la gente honesta de ese ministerio.",
+    "combativo": "Es una operación política. No voy a entregar cabezas.",
+    "conciliador": "Abro las puertas: que la Contraloría y la oposición revisen todo."
+   },
+   "porque": "Nadie salió del cargo: solo abrir la información calma la duda."
+  },
+  "escandalo_salio": {
+   "tipo": "escandalo",
+   "peso": 2.5,
+   "postura": {
+    "tecnico": 1.5,
+    "empatico": 0,
+    "combativo": 0.5,
+    "conciliador": 0.5
+   },
+   "preguntas": [
+    "Hubo un escándalo en {ref} y usted cambió a la autoridad. ¿Llegó tarde?",
+    "Tras lo de {ref} hizo un cambio. ¿Con eso basta?"
+   ],
+   "respuestas": {
+    "tecnico": "Le doy las fechas: del reclamo a la salida pasaron pocos días.",
+    "empatico": "Lo siento por quienes confiaron en esa oficina.",
+    "combativo": "Yo saqué a los míos. Ustedes los premiaban.",
+    "conciliador": "No basta. Propongo una ley de probidad entre todos."
+   },
+   "porque": "Hubo un cambio de autoridad: las fechas lo demuestran."
+  },
+  "ruptura": {
+   "tipo": "coalicion",
+   "peso": 2.8,
+   "postura": {
+    "tecnico": 0,
+    "empatico": 0.5,
+    "combativo": -1.0,
+    "conciliador": 1.5
+   },
+   "preguntas": [
+    "{ref} dejó su gobierno. ¿Quién va a querer gobernar con usted?",
+    "Se le fue {ref}. ¿Quién queda a su lado?"
+   ],
+   "respuestas": {
+    "tecnico": "Los votos siguen alcanzando. Se los cuento uno por uno.",
+    "empatico": "Me apena, porque ahí hay gente que quiero.",
+    "combativo": "Mejor pocos y leales que muchos y mirando la puerta.",
+    "conciliador": "La puerta sigue abierta. Los llamé esta mañana."
+   },
+   "porque": "La salida muestra aislamiento: la respuesta es tender un puente."
+  },
+  "silla_vacia": {
+   "tipo": "silla",
+   "peso": 4.0,
+   "postura": {
+    "tecnico": 0,
+    "empatico": 0.5,
+    "combativo": -1.0,
+    "conciliador": 1.5
+   },
+   "preguntas": [
+    "La última vez que hubo debate, usted no llegó. ¿Le tiene miedo a las preguntas?",
+    "En el debate anterior quedó su silla vacía. ¿Qué le dice a quien esperaba verle?"
+   ],
+   "respuestas": {
+    "tecnico": "Ese día la agenda no lo permitió. Hoy estoy aquí.",
+    "empatico": "Que tenía derecho a escucharme. Aquí estoy.",
+    "combativo": "No pierdo el tiempo en espectáculos.",
+    "conciliador": "Fue un error no venir. Propongo un debate cada año."
+   },
+   "porque": "La silla vacía se recuerda: reconocerlo cierra el tema."
+  },
+  "camp_promesa": {
+   "tipo": "camp_promesa",
+   "peso": 2.5,
+   "postura": {
+    "tecnico": 1.5,
+    "empatico": 0.5,
+    "combativo": 0,
+    "conciliador": -0.5
+   },
+   "preguntas": [
+    "Usted promete «{ref}». ¿Con qué plata y en qué plazo?",
+    "«{ref}» suena bien en un acto. ¿Cómo se hace de verdad?"
+   ],
+   "respuestas": {
+    "tecnico": "Primer año, con esta partida del presupuesto. Está en el programa.",
+    "empatico": "Se hace pensando en quien lleva años esperando.",
+    "combativo": "Se hace gobernando, no buscando excusas como ustedes.",
+    "conciliador": "Lo conversaremos con todos los sectores."
+   },
+   "porque": "La pregunta es por plata y plazo: hay que dar los dos."
+  },
+  "camp_muchas": {
+   "tipo": "camp_muchas",
+   "peso": 2.0,
+   "postura": {
+    "tecnico": 1.0,
+    "empatico": 0,
+    "combativo": -0.5,
+    "conciliador": 1.5
+   },
+   "preguntas": [
+    "Lleva {n} promesas en esta campaña. ¿Las va a cumplir todas?",
+    "{n} promesas y un solo presupuesto. ¿Cuál deja fuera?"
+   ],
+   "respuestas": {
+    "tecnico": "Están ordenadas por año y costo. Las primeras tres salen altiro.",
+    "empatico": "Cada una tiene detrás a alguien que me la pidió.",
+    "combativo": "Prefiero prometer mucho que resignarme como usted.",
+    "conciliador": "No todas el primer año. Prefiero decirlo ahora que fallar después."
+   },
+   "porque": "Son muchas y se nota: la franqueza suma más que otra promesa."
+  },
+  "camp_region": {
+   "tipo": "camp_region",
+   "peso": 1.8,
+   "postura": {
+    "tecnico": 0,
+    "empatico": 1.5,
+    "combativo": -1.0,
+    "conciliador": 0.5
+   },
+   "preguntas": [
+    "En toda la campaña no ha pisado {ref}. ¿Esa región no le importa?",
+    "En {ref} preguntan por qué no ha ido. ¿Qué les contesta?"
+   ],
+   "respuestas": {
+    "tecnico": "El programa trae medidas para esa región. Se las leo.",
+    "empatico": "Que tienen razón en reclamar. Parto mañana para allá.",
+    "combativo": "Mejor no ir que ir solo a sacarse la foto.",
+    "conciliador": "Les pido a los alcaldes de la zona que me reciban."
+   },
+   "porque": "La región se siente olvidada: hay que darle la razón e ir."
+  },
+  "gobierno_caido": {
+   "tipo": "anterior",
+   "peso": 3.5,
+   "postura": {
+    "tecnico": 0,
+    "empatico": 0.5,
+    "combativo": -1.5,
+    "conciliador": 1.5
+   },
+   "preguntas": [
+    "Usted ya gobernó y no terminó su mandato. ¿Por qué sería distinto ahora?",
+    "Su gobierno anterior cayó antes de tiempo. ¿Qué cambió?"
+   ],
+   "respuestas": {
+    "tecnico": "Le doy tres cambios concretos en cómo voy a gobernar.",
+    "empatico": "Cargo con eso todos los días. Aprendí a escuchar.",
+    "combativo": "Me botaron los mismos que hoy piden su voto.",
+    "conciliador": "Me equivoqué y perdí el apoyo. Esta vez gobierno con acuerdos."
+   },
+   "porque": "Todos recuerdan esa caída: reconocerla es el único punto de partida."
+  },
+  "gobierno_cumplido": {
+   "tipo": "anterior",
+   "peso": 2.0,
+   "postura": {
+    "tecnico": 1.5,
+    "empatico": 0.5,
+    "combativo": 0.5,
+    "conciliador": 0
+   },
+   "preguntas": [
+    "Usted ya gobernó un periodo completo. ¿Para qué quiere volver?",
+    "Dejó La Moneda hace un tiempo. ¿Qué quedó pendiente?"
+   ],
+   "respuestas": {
+    "tecnico": "Las cifras de mi gobierno están publicadas. Compárelas.",
+    "empatico": "Por la gente que todavía me para en la calle a pedir ayuda.",
+    "combativo": "Para arreglar lo que ustedes desarmaron.",
+    "conciliador": "Para terminar lo que empezamos entre todos."
+   },
+   "porque": "Hay un gobierno completo que mostrar: las cifras pesan más que las frases."
+  }
+ }
+}

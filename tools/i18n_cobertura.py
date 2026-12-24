@@ -126,6 +126,7 @@ FUENTES = {
                             "organismos.*.nombre", "organismos.*.que_hace"]),
     "acuerdos.json": ("lista", "id", ["nombre", "tipo"]),
     # §R13: mazo de eventos de campaña con sorteo
+    "debate_memoria.json": ("", "", ["titulo", "racha.texto", "remates.*.*", "ataques.*.*", "hechos.*.preguntas.*", "hechos.*.respuestas.*", "hechos.*.porque"]),
     "campana_mazo.json": ("eventos", "id", ["titulo", "descripcion", "opciones.*.texto"]),
 }
 # §R9 (22-dic-2026): épocas históricas (data/epocas/, fuera de la huella). Antes la herramienta no las medía y marcaba 100 % con los

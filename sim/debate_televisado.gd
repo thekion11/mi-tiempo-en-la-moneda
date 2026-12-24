@@ -8,7 +8,9 @@ extends RefCounted
 ## del rival y tu baja credibilidad, y suma tu buena relación con él. El total decide: ganado, parejo o perdido (aprobación, prensa, tu
 ## partido e indicadores según el motivo). Tus tonos mueven además tu relación con el rival y con los sectores. Si dejas pasar el plazo
 ## sin presentarte, es silla vacía; rechazarlo cuesta menos.
-## Estado: estado.extra["debate"] = {pend: {id, motivo, ref, rival, temas, sem, vence, ronda, pts, tonos, etapa}, hechos: {}, ult_proy, cur}.
+## Desde el 23-dic-2026, una o dos rondas preguntan por lo que hiciste en la partida (sim/debate_memoria.gd), dos buenas respuestas seguidas
+## suman un poco más y el público se inclina según los puntos.
+## Estado: estado.extra["debate"] = {pend: {id, motivo, ref, rival, temas, sem, vence, ronda, pts, tonos, etapa[, mem, racha]}, hechos: {}, ult_proy, cur, usados}.
 ## Cada respuesta o rechazo es una entrada «ext» (módulo «debate»); el azar es propio (Huella): el replay da lo mismo.
 
 var _ref: WeakRef
@@ -115,15 +117,22 @@ func ronda_actual() -> Dictionary:
 	var t := tema(String(p["temas"][r]))
 	var es := estilo(p, r)
 	var banco: Array = t["lineas"][es]
-	var ataque := _texto(String(banco[Huella.fnv32("%d:ataque:%s:%d" % [_m.estado.semilla, p["id"], r]) % banco.size()]), p)
+	var mem: Dictionary = memoria(p, r)  # ronda sobre lo que hiciste (sim/debate_memoria.gd); {} en las de tema fijo
+	var ataque := DebateMemoria.ataque(_m, mem, es) if not mem.is_empty() else _texto(String(banco[Huella.fnv32("%d:ataque:%s:%d" % [_m.estado.semilla, p["id"], r]) % banco.size()]), p)
 	var ops: Array[Dictionary] = []
 	for to in c["tonos"]:
-		ops.append({"tono": String(to["id"]), "texto": String(to["texto"]), "respuesta": _texto(String(t["respuestas"][to["id"]]), p)})
+		ops.append({"tono": String(to["id"]), "texto": String(to["texto"]), "respuesta": DebateMemoria.respuesta(_m, mem, String(to["id"])) if not mem.is_empty() else _texto(String(t["respuestas"][to["id"]]), p)})
 	var pista := ""
 	if (_m.estado.etapa == "gobierno" and _m.mod.profundidad.relacion(String(c["asesor_pista"])) >= float(c["umbral_pista"])) or (_m.estado.etapa == "campana" and r == 0):  # §R9: en campaña, tu equipo estudió al rival para la primera ronda
 		pista = String(c["pistas"][es])
-	return {"ronda": r + 1, "rondas": int(c["rondas"]), "tema": String(t["id"]), "titulo": String(t["texto"]), "pregunta": _texto(String(t["pregunta"]), p),
+	return {"ronda": r + 1, "rondas": int(c["rondas"]), "tema": String(t["id"]), "titulo": String(t["texto"]) if mem.is_empty() else String(DebateMemoria.cfg(_m)["titulo"]),
+		"pregunta": _texto(String(t["pregunta"]), p) if mem.is_empty() else DebateMemoria.pregunta(_m, mem, String(p["id"])), "memoria": mem, "publico": DebateMemoria.publico(_m, float(p["pts"])),
 		"ataque": ataque, "estilo": es, "pista": pista, "opciones": ops}
+
+
+func memoria(p: Dictionary, r: int) -> Dictionary:
+	## Hecho de tu partida por el que pregunta la ronda `r` ({} si es de tema fijo): {h, ref, op, n}.
+	return (p.get("mem", {}) as Dictionary).get(str(r), {})
 
 
 func _puntos(p: Dictionary, r: int, tono_id: String) -> float:
@@ -131,6 +140,9 @@ func _puntos(p: Dictionary, r: int, tono_id: String) -> float:
 	var c := cfg()
 	var riv := _rival_de(String(p["rival"]))
 	var pts := float(c["matriz"][estilo(p, r)][tono_id])
+	var mem := memoria(p, r)
+	if not mem.is_empty():
+		pts = DebateMemoria.nota(_m, mem, tono_id, pts)
 	pts += (float(riv["competencia"]) - float(c["competencia_rival"]["centro"])) * float(c["competencia_rival"]["por_punto"])
 	if String(riv["id"]) != "":
 		pts += (_m.mod.profundidad.relacion(String(riv["id"])) - float(c["relacion_rival"]["centro"])) * float(c["relacion_rival"]["por_punto"])
@@ -163,11 +175,21 @@ func responder(tono_id: String) -> Dictionary:
 
 func _responder(p: Dictionary, tono_id: String) -> Dictionary:
 	var r := int(p["ronda"])
+	var _m: MotorTurno = _ref.get_ref()
 	var pts := _puntos(p, r, tono_id)
+	var ver := "bien" if pts >= 1.0 else ("mal" if pts < 0.0 else "parejo")
+	var racha: Dictionary = DebateMemoria.cfg(_m).get("racha", {})
+	p["racha"] = int(p.get("racha", 0)) + 1 if ver == "bien" else 0
+	var seguidas := not racha.is_empty() and int(p["racha"]) >= int(racha["desde"])
+	if seguidas:
+		pts += float(racha["bono"])
+	var mem := memoria(p, r)
 	p["pts"] = float(p["pts"]) + pts
 	(p["tonos"] as Array).append(tono_id)
 	p["ronda"] = r + 1
-	var res := {"ok": true, "ronda": r + 1, "puntos": pts, "veredicto": "bien" if pts >= 1.0 else ("mal" if pts < 0.0 else "parejo"), "fin": false}
+	var res := {"ok": true, "ronda": r + 1, "puntos": pts, "veredicto": ver, "fin": false, "publico": DebateMemoria.publico(_m, float(p["pts"])),
+		"porque": String(DebateMemoria.hecho(_m, String(mem["h"])).get("porque", "")) if not mem.is_empty() and ver != "parejo" else "",
+		"racha": String(racha["texto"]) if seguidas else "", "remate": DebateMemoria.remate(_m, ver, "%s:%d" % [p["id"], r])}
 	if int(p["ronda"]) >= int(cfg()["rondas"]):
 		res["fin"] = true
 		res["resultado"] = _cerrar(p, false)
@@ -285,6 +307,9 @@ func eventos_semana(ocurridos: Array) -> Array[Dictionary]:
 	var pid := "" if mot in ["campana", "balotaje"] else _rival_gobierno(_m, mot)
 	var pend := {"id": "deb_%s_%d" % [mot, sem], "motivo": mot, "ref": String(nuevo.get("ref", "")), "rival": pid, "temas": elegidos, "sem": sem,
 		"vence": sem + int(c["semanas_plazo"]) - 1, "ronda": 0, "pts": 0.0, "tonos": [], "etapa": _m.estado.etapa}
+	var mem := DebateMemoria.elegir(_m, mot, sem, st.get_or_add("usados", []))  # rondas sobre lo que hiciste
+	if not mem.is_empty():
+		pend["mem"] = mem
 	st["pend"] = pend
 	var mo: Dictionary = c["motivos"][mot]
 	res.append({"id": "debate_%d" % sem, "titulo": String(mo["titulo"]), "descripcion": _texto(String(mo["descripcion"]), pend),

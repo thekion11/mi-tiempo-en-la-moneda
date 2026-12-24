@@ -2,6 +2,7 @@ class_name Datos
 extends RefCounted
 ## Carga de los JSON de data/ (única fuente de números del juego).
 
+const EN_LEYES: Array[String] = ["debate_memoria"]  # archivos que se leen dentro de leyes[<nombre>]
 const ARCHIVOS: Array[String] = ["cartas", "eventos", "leyes", "ministros", "ideologia", "regiones", "propuestas", "fuentes", "metas", "asesores", "coalicion", "mundo", "instituciones", "empresas_estado", "subsidios", "acuerdos", "elenco_ampliado", "regiones_voz"]
 
 
@@ -40,6 +41,10 @@ static func cargar_todo(base: String = "res://data/") -> Dictionary:
 	var mazo: Variant = leer_json(base + "campana_mazo.json") if FileAccess.file_exists(base + "campana_mazo.json") else null
 	if mazo is Dictionary and d["leyes"] is Dictionary:  # §R13: mazo de eventos de campaña, dentro de leyes (y de la huella)
 		d["leyes"]["campana_mazo"] = mazo
+	for n in EN_LEYES:  # las cinco mejoras del 23-dic-2026: un archivo por mejora, dentro de leyes (y de la huella)
+		var x: Variant = leer_json(base + n + ".json") if FileAccess.file_exists(base + n + ".json") else null
+		if x is Dictionary and d["leyes"] is Dictionary:
+			d["leyes"][n] = x
 	d["grafo"] = leer_json(base + "geo/grafo_urbano.json")
 	d["sectra"] = leer_json(base + "sectra_planes.json")
 	var reglas_esc: Variant = leer_json(base + "escenarios/reglas.json") if FileAccess.file_exists(base + "escenarios/reglas.json") else null
@@ -66,7 +71,7 @@ static func huella(d: Dictionary) -> String:
 const SOLO_PRESENTACION: Array[String] = ["tutorial_progresivo", "desenlaces", "logros_carrera", "desafio_semanal", "compartir_final"]
 
 
-const EXTRAS: Array[String] = ["cartas_reales.json", "cartas_curadas.json", "juego_eventos_reales.json", "geo/grafo_urbano.json", "sectra_planes.json", "campana_mazo.json"]
+const EXTRAS: Array[String] = ["cartas_reales.json", "cartas_curadas.json", "juego_eventos_reales.json", "geo/grafo_urbano.json", "sectra_planes.json", "campana_mazo.json", "debate_memoria.json"]
 
 
 static func clave_archivos(base: String = "res://data/") -> String:

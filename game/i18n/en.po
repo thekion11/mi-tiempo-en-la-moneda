@@ -14974,3 +14974,9 @@ msgstr "That promise ambition doesn't exist in this game: choose small, medium o
 
 msgid "La ambición de tus promesas se elige durante la campaña."
 msgstr "You choose how ambitious your promises are during the campaign."
+
+msgid "Contigo %d %%"
+msgstr "With you %d%%"
+
+msgid "Con el rival %d %%"
+msgstr "With your rival %d%%"
