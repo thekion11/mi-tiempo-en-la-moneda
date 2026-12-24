@@ -203,8 +203,7 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 			titulo_baraja.text += Idioma.t(" · %d de %d candidatos") % [n_vistos, (por_cargo[s_slot] as Array).size()]
 		for b in filtros.get_children():
 			var activo := String(b.get_meta("filtro", "")) == String(estado["filtro"])
-			(b as Button).add_theme_stylebox_override("normal", Tema.caja(Tema.ORO if activo else Color("#123552"), 14, Tema.ORO if activo else Color("#2A6290"), 1))
-			(b as Button).add_theme_color_override("font_color", Tema.TINTA if activo else Tema.TEXTO)
+			Tema.colorear(b as Button, Tema.ORO if activo else Color("#123552"), Tema.TINTA if activo else Tema.TEXTO, 14, Tema.ORO if activo else Color("#2A6290"), 1)
 	for f in TableroGabinete.FILTROS:
 		var bf := Tema.boton(String(f[1]), Color("#123552"), Tema.TEXTO, 11, Tema.TACTIL)
 		bf.name = "Filtro_" + String(f[0])

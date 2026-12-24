@@ -67,6 +67,7 @@ func _ready() -> void:
 		col.add_child(av)
 	var n := Barras.boton_jugar()
 	n.text = "Nueva partida"
+	EstiloBoton.con_icono(n, "star", Tema.TEXTO)
 	n.pressed.connect(func() -> void: nueva.emit())
 	col.add_child(n)
 	if hay_guardado and not respaldo.is_empty():  # #244: en vez de «Continuar», la opción manual de restaurar el respaldo
@@ -79,12 +80,13 @@ func _ready() -> void:
 		col.add_child(rr)
 	elif hay_guardado:
 		var c := Tema.boton("Continuar partida", Tema.PANEL, Tema.CREMA, 15, 50)
-		for e in ["normal", "hover"]:
-			c.add_theme_stylebox_override(e, Tema.caja_degradada(Color("#1B4F78") if e == "normal" else Color("#22608F"), Color("#0F2F4A"), 25, Color("#4C84AE"), 2))
+		EstiloBoton.degradado(c, Color("#1B4F78"), Color("#0F2F4A"), 25, Color("#4C84AE"), 2)
+		EstiloBoton.con_icono(c, "play", Tema.CREMA)
 		c.pressed.connect(func() -> void: continuar.emit())
 		col.add_child(c)
 	var mh := Tema.boton_secundario(Idioma.t("Modo historia: un año con objetivos"), Tema.ORO)  # ronda 13 («Súmalas todas»): escenarios de un año
 	mh.name = "ModoHistoria"
+	EstiloBoton.con_icono(mh, "building", Tema.ORO)
 	mh.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	mh.pressed.connect(func() -> void:
 		var ph := PantallaHistoria.new()
@@ -94,6 +96,7 @@ func _ready() -> void:
 		add_child(ph))
 	col.add_child(mh)
 	var rp := Tema.boton_secundario(tr("Partida rápida (como la última)") if hay_ultima else tr("Partida rápida"))
+	EstiloBoton.con_icono(rp, "bolt", Tema.CREMA)
 	rp.pressed.connect(func() -> void: repetir.emit())
 	rp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var fila_rp := HBoxContainer.new()  # «Enciclopedia» (cartas, épocas, glosario y la colección de finales y logros) junto a la partida rápida: no agrega una fila
