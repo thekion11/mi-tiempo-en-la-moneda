@@ -35,7 +35,7 @@ static func gobierno(v: CarreraVida, datos: Dictionary, hacer: Callable) -> Arra
 		var l2 := Idioma.t("Postular") if ok else CarreraTextos.razon(v, String(r["razon"]))
 		if String(sv["regula"]) != "":
 			l2 += " · " + CarreraTextos.tr_f("fiscaliza: %s", [CarreraHistoria3.sector(v, String(sv["regula"])).to_lower()])
-		var b := CarreraHojas.fila([[Idioma.t(String(sv["nombre"])), 14, Tema.ORO if ok else Tema.TEXTO, true], [l2, 11, Tema.TEXTO_SUAVE]], ok, hacer.bind(func() -> Dictionary: return CarreraAdp.postular(v, String(s))), 60)
+		var b := CarreraHojas.fila([[Idioma.t(String(sv["nombre"])), 14, Tema.ORO if ok else Tema.TEXTO, true], [l2, 11, Tema.TEXTO_SUAVE]], ok, hacer.bind(func() -> Dictionary: return CarreraAdp.postular(v, String(s))), 56.0, "gestion")
 		b.name = "Concurso_%s" % s
 		adp.add_child(b)
 	out.append(FilasUI.tarjeta(CarreraHojas._margen(adp)))
@@ -77,7 +77,7 @@ static func _interna(v: CarreraVida, hacer: Callable) -> Control:
 	for cargo in k["cargos"]:
 		var r := CarreraPartido.requisitos(v, String(cargo))
 		var ok := bool(r["ok"])
-		var b := CarreraHojas.fila([[CarreraTextos.tr_f("Competir por la %s", [Idioma.t(String(k["cargos"][cargo]["nombre"])).to_lower()]), 14, Tema.ORO if ok else Tema.TEXTO, true], [Idioma.t("Votan los militantes") if ok else CarreraTextos.razon(v, String(r["razon"])), 11, Tema.TEXTO_SUAVE]], ok, hacer.bind(func() -> Dictionary: return CarreraPartido.competir(v, String(cargo))), 60)
+		var b := CarreraHojas.fila([[CarreraTextos.tr_f("Competir por la %s", [Idioma.t(String(k["cargos"][cargo]["nombre"])).to_lower()]), 14, Tema.ORO if ok else Tema.TEXTO, true], [Idioma.t("Votan los militantes") if ok else CarreraTextos.razon(v, String(r["razon"])), 11, Tema.TEXTO_SUAVE]], ok, hacer.bind(func() -> Dictionary: return CarreraPartido.competir(v, String(cargo))), 60.0, "partido")
 		b.name = "Interna_%s" % cargo
 		col.add_child(b)
 	return FilasUI.tarjeta(CarreraHojas._margen(col))
@@ -95,7 +95,7 @@ static func fundar(v: CarreraVida, hacer: Callable) -> Array[Control]:
 	out.append_array([Tema.etiqueta(Idioma.t("Nombre"), 12, Tema.TEXTO_SUAVE), nombre, Tema.etiqueta(Idioma.t("Sigla"), 12, Tema.TEXTO_SUAVE), sigla])
 	out.append(Tema.etiqueta(Idioma.t("Orientación (decide cómo vota tu bancada)"), 12, Tema.TEXTO_SUAVE))
 	for o in k["orientaciones"]:
-		var b := CarreraHojas.fila([[Idioma.t(String(k["orientaciones"][o]["nombre"])), 14, Tema.TEXTO, true]], true, hacer.bind(func() -> Dictionary: return CarreraPartido.fundar(v, nombre.text, sigla.text, String(o))), 52)
+		var b := CarreraHojas.fila([[Idioma.t(String(k["orientaciones"][o]["nombre"])), 14, Tema.TEXTO, true]], true, hacer.bind(func() -> Dictionary: return CarreraPartido.fundar(v, nombre.text, sigla.text, String(o))), 52.0, "partido")
 		b.name = "Orientacion_%s" % o
 		out.append(b)
 	out.append(FilasUI.nota(Idioma.t("Nombre y sigla son tuyos: evita los de partidos reales.")))
@@ -114,11 +114,11 @@ static func empresa(v: CarreraVida, hacer: Callable) -> Array[Control]:
 	if n + 1 < niveles.size():
 		var costo := float(niveles[n]["crecer"])
 		var ok := float(v.st["ahorros"]) >= costo
-		var b := CarreraHojas.fila([[Idioma.t("Invertir para crecer"), 14, Tema.ORO if ok else Tema.TEXTO, true], [CarreraTextos.tr_f("Cuesta %s de tus ahorros; puede salir mal.", [CarreraTextos.plata(costo)]) if ok else CarreraTextos.razon(v, "sin_ahorros"), 11, Tema.TEXTO_SUAVE]], ok, hacer.bind(func() -> Dictionary: return CarreraPrivado.empresa(v, "crecer")), 60)
+		var b := CarreraHojas.fila([[Idioma.t("Invertir para crecer"), 14, Tema.ORO if ok else Tema.TEXTO, true], [CarreraTextos.tr_f("Cuesta %s de tus ahorros; puede salir mal.", [CarreraTextos.plata(costo)]) if ok else CarreraTextos.razon(v, "sin_ahorros"), 11, Tema.TEXTO_SUAVE]], ok, hacer.bind(func() -> Dictionary: return CarreraPrivado.empresa(v, "crecer")), 60.0, "sube")
 		b.name = "Empresa_crecer"
 		col.add_child(b)
 	if n >= 1:
-		var vb := CarreraHojas.fila([[Idioma.t("Vender tu empresa"), 14, Tema.TEXTO, true], [CarreraTextos.tr_f("Recibes %s y dejas de emprender.", [CarreraTextos.plata(float(niveles[n]["valor"]))]), 11, Tema.TEXTO_SUAVE]], true, hacer.bind(func() -> Dictionary: return CarreraPrivado.empresa(v, "vender")), 60)
+		var vb := CarreraHojas.fila([[Idioma.t("Vender tu empresa"), 14, Tema.TEXTO, true], [CarreraTextos.tr_f("Recibes %s y dejas de emprender.", [CarreraTextos.plata(float(niveles[n]["valor"]))]), 11, Tema.TEXTO_SUAVE]], true, hacer.bind(func() -> Dictionary: return CarreraPrivado.empresa(v, "vender")), 60.0, "dinero")
 		vb.name = "Empresa_vender"
 		col.add_child(vb)
 	out.append(FilasUI.tarjeta(CarreraHojas._margen(col)))
@@ -134,7 +134,7 @@ static func retiro(v: CarreraVida, datos: Dictionary, hacer: Callable) -> Array[
 		col.add_child(h)
 	out.append(FilasUI.tarjeta(CarreraHojas._margen(col)))
 	var r := v.bloqueo() == "" and (v.st["candidatura"] as Dictionary).is_empty()
-	var b := CarreraHojas.fila([[Idioma.t("Retirarme de la vida pública"), 14, Tema.ORO if r else Tema.TEXTO, true], [Idioma.t("Termina tu carrera") if r else CarreraTextos.razon(v, "en_campana_o_pendiente"), 11, Tema.TEXTO_SUAVE]], r, hacer.bind(func() -> Dictionary: return CarreraEpilogo.retirarse(v)), 60)
+	var b := CarreraHojas.fila([[Idioma.t("Retirarme de la vida pública"), 14, Tema.ORO if r else Tema.TEXTO, true], [Idioma.t("Termina tu carrera") if r else CarreraTextos.razon(v, "en_campana_o_pendiente"), 11, Tema.TEXTO_SUAVE]], r, hacer.bind(func() -> Dictionary: return CarreraEpilogo.retirarse(v)), 60.0, "retiro")
 	b.name = "Retirarme"
 	out.append(b)
 	return out
@@ -148,7 +148,7 @@ static func distritos(v: CarreraVida, datos: Dictionary, region: String, hacer: 
 	var actual := int(CarreraListas.distrito(v)[0]) if misma else -1
 	for d in CarreraListas.distritos(v, region):
 		var num := int(d[0])
-		var b := CarreraHojas.fila([[CarreraTextos.tr_f("Distrito %d", [num]), 14, Tema.ORO if num == actual else Tema.TEXTO, true], [CarreraTextos.tr_f("%d diputados", [int(d[1])]) if num != actual else Idioma.t("Vives aquí"), 11, Tema.TEXTO_SUAVE]], num != actual, hacer.bind(func() -> Dictionary: return CarreraRed.mudarse(v, region, num)), 56)
+		var b := CarreraHojas.fila([[CarreraTextos.tr_f("Distrito %d", [num]), 14, Tema.ORO if num == actual else Tema.TEXTO, true], [CarreraTextos.tr_f("%d diputados", [int(d[1])]) if num != actual else Idioma.t("Vives aquí"), 11, Tema.TEXTO_SUAVE]], num != actual, hacer.bind(func() -> Dictionary: return CarreraRed.mudarse(v, region, num)), 56.0, "region", {}, num == actual)
 		b.name = "Distrito_%d" % num
 		out.append(b)
 	return out
