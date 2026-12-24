@@ -18,7 +18,7 @@ static func disponibles(motor: MotorTurno) -> Array:
 
 
 static func fila(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Control:
-	## Fila de accesos (44 px de alto) que va arriba de las pestañas de Gestión.
+	## Fila de accesos (44 px de alto) que va arriba de las pestañas de Gestión; se desliza de lado si no cabe.
 	var f := HBoxContainer.new()
 	f.name = "FilaHojasGestion"
 	f.add_theme_constant_override("separation", 4)
@@ -39,7 +39,13 @@ static func fila(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Contr
 		b.custom_minimum_size.x = 0.0
 		b.pressed.connect(func() -> void: abrir(f, String(h[0]), motor, avisar, cambio))
 		f.add_child(b)
-	return f
+	f.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var d := ScrollContainer.new()  # con «Indicadores» la fila ya no cabe a 390 px en inglés: se desliza de lado, como las pestañas
+	d.name = "DeslizaHojasGestion"
+	d.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	d.custom_minimum_size.y = 48.0
+	d.add_child(f)
+	return d
 
 
 static func montar(desde: Node, vista: Control) -> Control:

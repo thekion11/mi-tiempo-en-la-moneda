@@ -15344,8 +15344,8 @@ msgstr "Window of opportunity: %d weeks."
 msgid "Salió el informe económico del trimestre. Toca para leerlo."
 msgstr "The quarterly economic report is out. Tap to read it."
 
-msgid "%s · al empezar %s"
-msgstr "%s · at the start %s"
+msgid "al empezar %s · %s"
+msgstr "at the start %s · %s"
 
 msgid "Al empezar"
 msgstr "At the start"

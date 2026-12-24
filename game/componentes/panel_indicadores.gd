@@ -198,10 +198,10 @@ static func _fila(motor: MotorTurno, f: Dictionary) -> Control:
 	nom.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nom.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	nom.add_theme_constant_override("separation", 0)
-	var n := Tema.etiqueta_corta(Idioma.t(String(f["nombre"])), 12, Tema.TEXTO, false, 600)
-	n.clip_text = true
+	var n := Tema.etiqueta(Idioma.t(String(f["nombre"])), 12, Tema.TEXTO, false, 600)  # el nombre completo, en dos líneas si hace falta
+	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nom.add_child(n)
-	var sub := Tema.etiqueta_corta(Idioma.t("%s · al empezar %s") % [Idioma.t(String(f["unidad"])), _num(float(f["inicio"]), int(f["decimales"]))], 10, Tema.TEXTO_SUAVE)
+	var sub := Tema.etiqueta_corta(Idioma.t("al empezar %s · %s") % [_num(float(f["inicio"]), int(f["decimales"])), Idioma.t(String(f["unidad"]))], 10, Tema.TEXTO_SUAVE)
 	sub.clip_text = true
 	nom.add_child(sub)
 	h.add_child(nom)

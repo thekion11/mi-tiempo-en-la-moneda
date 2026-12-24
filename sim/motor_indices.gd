@@ -144,7 +144,7 @@ func amanecer() -> void:
 	var cada := int(_cfg()["semanas_serie"])
 	if sem % cada == 0:
 		var serie: Array = st["serie"]
-		serie.append({"s": sem, "v": _punto(m, st)})
+		serie.append({"s": sem, "v": _punto(m)})
 		if serie.size() > int(_cfg()["max_puntos_serie"]):
 			serie.pop_front()
 
@@ -174,7 +174,7 @@ func _paso(m: MotorTurno, st: Dictionary, sem: int) -> void:
 		v[id] = clampf(x0 + pa[2] * (meta + im - x0), pa[3], pa[4])
 
 
-func _punto(m: MotorTurno, st: Dictionary) -> Dictionary:
+func _punto(m: MotorTurno) -> Dictionary:
 	var p := {}
 	for id in CABECERA:
 		p[id] = m.estado.ind(id)
@@ -230,7 +230,7 @@ func foto() -> Dictionary:
 	## Todos los indicadores del apartado ahora: {sem, sem_eco, turno, ciclo, v: {id: x}} (los cuatro de arriba, la economía y los índices).
 	var m: MotorTurno = _ref.get_ref()
 	var st := _st(false)
-	var v := _punto(m, st)
+	var v := _punto(m)
 	var eco := m.economia.valores()
 	for id in eco:
 		v[id] = float(eco[id])
@@ -249,7 +249,7 @@ func al_asumir() -> void:
 		if previos.size() > int(_cfg()["max_mandatos"]):
 			previos.pop_front()
 	st["inicio"] = f
-	st["serie"] = [{"s": int(st["sem"]), "v": _punto(_ref.get_ref() as MotorTurno, st)}]
+	st["serie"] = [{"s": int(st["sem"]), "v": _punto(_ref.get_ref() as MotorTurno)}]
 
 
 func resumen_mandato(n: int = -1) -> Dictionary:
