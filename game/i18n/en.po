@@ -18144,8 +18144,8 @@ msgstr "Unlocks"
 msgid "Abre el detalle."
 msgstr "Opens the details."
 
-msgid "Al terminar, cada programa desbloquea cartas y empuja la economía. Toca una tecnología para ver su detalle."
-msgstr "When finished, each program unlocks cards and boosts the economy. Tap a technology to see its details."
+msgid "Al terminar, cada programa desbloquea cartas y empuja la economía. Toca una tecnología para ver su detalle y sus conexiones; el ícono en su borde avisa que se conecta con otra rama."
+msgstr "When finished, each program unlocks cards and boosts the economy. Tap a technology to see its details and connections; the icon on its edge means it links to another branch."
 
 msgid "Bloqueada"
 msgstr "Locked"
