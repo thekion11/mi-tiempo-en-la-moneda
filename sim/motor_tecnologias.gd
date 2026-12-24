@@ -27,9 +27,12 @@ func _cfg() -> Dictionary:
 	return _cfg_c
 
 
+const _SIN_TEC := {"activos": {}, "completas": []}  # = estado.extra.tec antes del primer programa (solo lectura)
+
+
 func _est() -> Dictionary:
 	## Estado de lectura (no crea la clave en estado.extra).
-	return (_ref.get_ref() as MotorTurno).estado.extra.get("tec", {"activos": {}, "completas": []})
+	return (_ref.get_ref() as MotorTurno).estado.extra.get("tec", _SIN_TEC)
 
 
 func _est_rw() -> Dictionary:

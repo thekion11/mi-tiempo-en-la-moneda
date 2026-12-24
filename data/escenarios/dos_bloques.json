@@ -81,5 +81,174 @@
   "bancada_propia": {
     "senadores": 24,
     "diputados": 76
-  }
+  },
+  "eventos": [
+    {
+      "id": "esc_db_dilema",
+      "tipo": "programado",
+      "etapa": "gobierno",
+      "dia_objetivo": 1,
+      "hora_etiqueta": "08:00",
+      "titulo": "Un solo voto",
+      "descripcion": "Tu primera ley está empatada. Alguien del otro bloque ofrece el voto que falta si detienes una investigación en su región.",
+      "familia": "politica",
+      "opciones": [
+        {
+          "texto": "Aceptar el voto",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": 5
+            },
+            {
+              "ind": "cohesion",
+              "delta": -2
+            }
+          ],
+          "cadena": {
+            "evento": "esc_db_secreto",
+            "semanas": 7
+          }
+        },
+        {
+          "texto": "Rechazarlo y perder la ley",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -5
+            },
+            {
+              "ind": "cohesion",
+              "delta": 4
+            }
+          ],
+          "cadena": {
+            "evento": "esc_db_honor",
+            "semanas": 6
+          }
+        },
+        {
+          "texto": "Contar la oferta en televisión",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 5
+            },
+            {
+              "ind": "capital",
+              "delta": -4
+            }
+          ],
+          "cadena": {
+            "evento": "esc_db_honor",
+            "semanas": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "esc_db_secreto",
+      "tipo": "cadena",
+      "etapa": "gobierno",
+      "hora_etiqueta": "10:00",
+      "titulo": "La investigación que se detuvo sola",
+      "descripcion": "La alcaldesa de esa región pregunta en la radio por qué nadie volvió a revisar las cuentas.",
+      "familia": "politica",
+      "opciones": [
+        {
+          "texto": "Reabrirla, aunque el voto se pierda",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 3
+            },
+            {
+              "ind": "capital",
+              "delta": -4
+            }
+          ]
+        },
+        {
+          "texto": "Pedir un informe que tarde un año",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -3
+            },
+            {
+              "ind": "capital",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "texto": "Negar que hubo un trato",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -5
+            },
+            {
+              "ind": "cohesion",
+              "delta": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "esc_db_honor",
+      "tipo": "cadena",
+      "etapa": "gobierno",
+      "hora_etiqueta": "10:00",
+      "titulo": "Un voto llega sin pedir nada",
+      "descripcion": "Una diputada del otro bloque dice que votará contigo esta vez. «Por cómo lo hizo», explica. Su bloque está furioso.",
+      "familia": "politica",
+      "opciones": [
+        {
+          "texto": "Agradecerle en privado",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": 3
+            },
+            {
+              "ind": "cohesion",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "texto": "Invitarla a escribir la próxima ley contigo",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": 2
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 2
+            },
+            {
+              "ind": "cohesion",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "texto": "Usarlo para dividir al otro bloque",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": 4
+            },
+            {
+              "ind": "aprobacion",
+              "delta": -3
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

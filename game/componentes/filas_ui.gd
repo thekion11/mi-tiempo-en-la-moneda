@@ -18,14 +18,64 @@ static func scroll(contenido: Control) -> ScrollContainer:
 
 
 static func tarjeta(hijo: Control, color: Color = Tema.PANEL, borde: Color = Color(0, 0, 0, 0)) -> PanelContainer:
+	## Sin `borde` lleva un filo fino de su propio tono: la tarjeta se separa del fondo y de las que van dentro de otra.
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", Tema.caja(color, 14, borde, 2 if borde.a > 0.0 else 0))
+	var filo := borde if borde.a > 0.0 else Color(color.lightened(0.14) if color.get_luminance() < 0.5 else color.darkened(0.12), color.a)
+	p.add_theme_stylebox_override("panel", Tema.caja(color, 14, filo, 2 if borde.a > 0.0 else 1))
 	p.add_child(hijo)
 	return p
 
 
 static func titulo(texto: String) -> Label:
-	return Tema.etiqueta(texto, 15, Tema.TEXTO, true)
+	## Título de sección: una marca dorada a la izquierda la separa de los títulos de las tarjetas.
+	var l := Tema.etiqueta(texto, 15, Tema.TEXTO, true)
+	var s := StyleBoxFlat.new()
+	s.draw_center = false
+	s.border_color = Tema.ORO
+	s.border_width_left = 3
+	s.content_margin_left = 10.0
+	l.add_theme_stylebox_override("normal", s)
+	return l
+
+
+static func separador() -> Control:
+	## Filo dorado que se apaga hacia la derecha, bajo el encabezado de una hoja.
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(0, 2)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.draw.connect(func() -> void:
+		var w := c.size.x
+		var fin := Color(Tema.ORO, 0.0)
+		c.draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(w, 0), Vector2(w, 2), Vector2(0, 2)]), PackedColorArray([Tema.ORO, fin, fin, Tema.ORO])))
+	return c
+
+
+static func medallon(icono: String, lado: float = 40.0) -> Control:
+	## Ícono dorado dentro de un círculo de panel: identifica la hoja abierta (mismos íconos que la barra y el mapa).
+	var p := Panel.new()
+	p.custom_minimum_size = Vector2(lado, lado)
+	p.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.add_theme_stylebox_override("panel", CajasCompartidas.caja(Tema.PANEL, roundi(lado * 0.5), Color("#4C84AE"), 1))
+	var ic := Icono.crear(icono, Tema.ORO, roundf(lado * 0.5))
+	ic.position = Vector2.ONE * (lado - ic.size.x) * 0.5
+	p.add_child(ic)
+	return p
+
+
+static func puntos(llenos: int, total: int, color: Color = Tema.ORO) -> Control:
+	## Cupos como puntos (●●○): cuántos quedan de un vistazo. Adorno: la cifra va escrita al lado.
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(16.0 * float(total), 14)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.draw.connect(func() -> void:
+		for i in range(total):
+			var p := Vector2(6.0 + 16.0 * float(i), c.size.y * 0.5)
+			if i < llenos:
+				c.draw_circle(p, 5.0, color, true, -1.0, true)
+			else:
+				c.draw_circle(p, 4.5, Color(Tema.TEXTO_SUAVE, 0.6), false, 1.5, true))
+	return c
 
 
 static func nota(texto: String) -> Label:
@@ -47,9 +97,8 @@ static func fila_boton(lineas: Array, fondo: Color, alto: float = 72.0) -> Butto
 	## `lineas`: [[texto, tamaño, color, título?], ...]. Botón táctil con varias líneas sin cortar.
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(Tema.TACTIL, alto)
-	for e in ["normal", "hover", "pressed", "focus"]:
-		b.add_theme_stylebox_override(e, Tema.caja(fondo if e != "hover" else fondo.lightened(0.08), 14))
-	b.add_theme_stylebox_override("disabled", Tema.caja(fondo.darkened(0.25), 14))
+	EstiloBoton.pintar(b, fondo, Tema.TEXTO, 14)  # reposo con canto, ratón, presionado y deshabilitado
+	b.add_theme_stylebox_override("focus", Tema.foco())  # antes el foco tapaba la fila con su mismo color y no se veía
 	var v := VBoxContainer.new()
 	v.set_anchors_preset(Control.PRESET_FULL_RECT)
 	v.offset_left = 12.0
@@ -71,9 +120,17 @@ static func chip_barra(valor: float, color: Color) -> ProgressBar:
 	barra.show_percentage = false
 	barra.custom_minimum_size = Vector2(0, 8)
 	barra.value = clampf(valor, 0.0, 100.0)
-	barra.add_theme_stylebox_override("background", Tema.caja(Color("#274A66"), 4))
-	barra.add_theme_stylebox_override("fill", Tema.caja(color, 4))
+	barra.add_theme_stylebox_override("background", _carril(Color("#274A66")))
+	barra.add_theme_stylebox_override("fill", _carril(color))
 	return barra
+
+
+static func _carril(color: Color) -> StyleBoxFlat:
+	## Sin márgenes: con los 12 px por lado de Tema.caja la barra medía el doble de alto y el relleno nunca bajaba de 24 px, así
+	## que un 5 % se veía como un 10 %.
+	var s := Tema.caja(color, 4)
+	s.set_content_margin_all(0.0)
+	return s
 
 
 static func capa_opaca() -> Control:

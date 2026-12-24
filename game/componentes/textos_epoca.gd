@@ -42,3 +42,14 @@ static func corto(n: String) -> String:
 	if n != "" and n.left(1) != n.left(1).to_upper():
 		return nombre(n)
 	return AgendasElenco.nombre_corto(n)
+
+
+static func fuente(f: String) -> String:
+	## Fuente de un texto de época en el idioma de la interfaz. Las de cartas, ramas, medidor y finales están enteras en la capa
+	## (data/i18n/en/epocas_*.json); la de un evento de época se arma «{institucion}: {titulo}» (sim/epoca_eventos.gd): se traduce la
+	## institución y el título del documento queda en su idioma original, como se cita.
+	var t := Idioma.t(f)
+	if t != f or not f.contains(": "):
+		return t
+	var i := f.find(": ")
+	return Idioma.t(f.left(i)) + f.substr(i)

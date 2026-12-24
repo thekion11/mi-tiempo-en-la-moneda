@@ -196,6 +196,9 @@ func amanecer() -> void:
 	## Cada turno de gobierno: la satisfacción converge a su objetivo y se aplican cohesión, votos y movimientos internos.
 	var _m: MotorTurno = _ref.get_ref()
 	var est := _m.estado
+	if est.coalicion.is_empty():  # sin aliados no hay ánimo, cargos, ultimátums ni votos que mover (= el resto con las listas vacías)
+		est.apoyo_coalicion = {"senado": 0, "camara": 0}
+		return
 	var cfg := _cfg()
 	var cohesion := 0.0
 	var todos_satisfechos := not est.coalicion.is_empty()
@@ -259,6 +262,9 @@ func _exigir_cargos(est: EstadoSimulacion, cfg: Dictionary) -> void:
 
 func _recalcular_apoyo() -> void:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	if _m.estado.coalicion.is_empty():  # nadie aporta votos: las sumas de abajo dan 0
+		_m.estado.apoyo_coalicion = {"senado": 0, "camara": 0}
+		return
 	var sen := 0.0
 	var cam := 0.0
 	var pacto: Array = _m.estado.extra["previa"].get("pacto", []) if _m.estado.extra.has("previa") and _m.mod.previa.hay_previa() else []

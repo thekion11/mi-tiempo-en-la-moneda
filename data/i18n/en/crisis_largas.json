@@ -1,0 +1,17 @@
+{
+ "archivo": "crisis_largas.json",
+ "lista": "",
+ "clave": "",
+ "textos": {
+  "crisis.terremoto.nombre": "Earthquake",
+  "crisis.cobre.nombre": "Copper slump",
+  "crisis.hospital.nombre": "Hospital crisis",
+  "crisis.decreto.nombre": "The contested decree",
+  "crisis.fiscalia.nombre": "Your coalition's case",
+  "crisis.reportaje.nombre": "The exposé",
+  "crisis.incendio.nombre": "Wildfire",
+  "crisis.ciberataque.nombre": "Cyberattack",
+  "crisis.apagon.nombre": "Northern blackout",
+  "crisis.derrame.nombre": "Oil spill"
+ }
+}

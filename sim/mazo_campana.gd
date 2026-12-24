@@ -107,3 +107,46 @@ static func evento(m: MotorTurno, p: Dictionary, rival: String) -> Dictionary:
 	if req.has("rasgo"):
 		res["insignia"] = String(m.catalogo_leyes.get("personaje", {}).get("rasgos", {}).get(String(req["rasgo"]), {}).get("nombre", req["rasgo"]))
 	return res
+
+
+static func variante(m: MotorTurno, evt: Dictionary) -> Dictionary:
+	## §R15 («Campaña más viva»): un evento fijo de la campaña puede salir como una de sus versiones alternativas
+	## (data/campana_variantes.json). Con la semilla, el ciclo y el id se elige el original (0) o una variante; la elegida queda en
+	## estado.extra.camp_var[id] para que decidir() use sus opciones. Devuelve el evento a mostrar: el original o una copia con el título,
+	## la descripción y las opciones de la variante.
+	var e := m.estado
+	if e.etapa != "campana" or not m.catalogo_leyes.has("campana_variantes"):
+		return evt
+	var lista := _variantes_de(m, String(evt["id"]))
+	if lista.is_empty():
+		return evt
+	(e.extra.get_or_add("camp_var", {}) as Dictionary).erase(String(evt["id"]))
+	var k := Huella.fnv32("%d:%d:%s:var" % [e.semilla, e.ciclo, String(evt["id"])]) % (lista.size() + 1)
+	if k == 0:
+		return evt
+	e.extra["camp_var"][String(evt["id"])] = String(lista[k - 1]["id"])
+	return con_variante(m, evt)
+
+
+static func con_variante(m: MotorTurno, evt: Dictionary) -> Dictionary:
+	## El evento con la variante elegida para él (estado.extra.camp_var), o el mismo evento si salió el original.
+	if evt.is_empty():
+		return evt
+	var vid := String((m.estado.extra.get("camp_var", {}) as Dictionary).get(String(evt["id"]), ""))
+	if vid == "":
+		return evt
+	var v := Datos.por_id(m.catalogo_leyes.get("campana_variantes", {}).get("variantes", []), vid)
+	if v.is_empty():
+		return evt
+	var res := evt.duplicate()
+	for k in ["titulo", "descripcion", "opciones"]:
+		res[k] = v[k]
+	return res
+
+
+static func _variantes_de(m: MotorTurno, id: String) -> Array:
+	var res: Array = []
+	for v: Dictionary in m.catalogo_leyes.get("campana_variantes", {}).get("variantes", []):
+		if String(v["base"]) == id:
+			res.append(v)
+	return res

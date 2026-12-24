@@ -156,7 +156,7 @@ func _pendientes(e: EstadoSimulacion) -> int:
 	if _n_pend < 0:
 		var n := 0
 		for p in e.promesas_campana:  # = promesas_pendientes().size(), sin armar el arreglo
-			if not bool(p.get("cumplida", false)):
+			if not p.get("cumplida", false):
 				n += 1
 		_n_pend = n
 	return _n_pend

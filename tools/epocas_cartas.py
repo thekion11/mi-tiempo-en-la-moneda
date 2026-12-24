@@ -99,7 +99,7 @@ def anio_evento(ev_id: str, eventos: dict, clasif_ev: dict):
 
 
 def eventos_juego() -> dict:
-    evs = leer(ROOT / "data" / "eventos.json") + leer(ROOT / "data" / "juego_eventos_reales.json")
+    evs = leer(ROOT / "data" / "eventos.json") + leer(ROOT / "data" / "juego_eventos_reales.json") + leer(ROOT / "data" / "eventos_crisis.json")
     return {e["id"]: e for e in evs}
 
 

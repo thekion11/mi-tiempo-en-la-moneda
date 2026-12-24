@@ -66,6 +66,7 @@ func _ready() -> void:
 	HojaCentrada.ubicar(tarjeta)
 	add_child(tarjeta)
 	_armar()
+	HojaCentrada.ajustar_alto(tarjeta, _col)
 
 
 func _armar() -> void:
@@ -76,6 +77,7 @@ func _armar() -> void:
 	var c := fo.cfg()
 	_col.add_child(Tema.etiqueta(Idioma.t("AGENDA DE LA SEMANA"), 10, Tema.ORO, true))
 	_col.add_child(Tema.etiqueta(Idioma.t("Foco de la semana"), 18, Tema.TEXTO, true))
+	_col.add_child(FilasUI.separador())
 	var el := fo.elegido()
 	if el == "" and not fo.ofrecido():
 		_col.add_child(Tema.etiqueta(Idioma.t("Esta semana ya tiene decisiones en pantalla: el foco se elige en las semanas sin ellas."), 12, Tema.TEXTO_SUAVE))
@@ -89,7 +91,7 @@ func _armar() -> void:
 	if desc > 0:
 		_col.add_child(Tema.etiqueta(Idioma.t("Llevas %s sin atender lo que más preocupa: a las %d, tu rival lo aprovecha.") % [Tema.cuantos(desc, "semana", "semanas"), int(c["semanas_descuido"])], 12, Tema.mal()))
 	_col.add_child(FilasUI.nota("Temas de las encuestas ficticias; cifras ilustrativas."))
-	var b := Tema.boton(Idioma.t("Cerrar"), Tema.PANEL, Tema.TEXTO, 13, 48)
+	var b := Tema.boton_secundario(Idioma.t("Cerrar"), Tema.TEXTO, 48.0)
 	b.name = "Cerrar"
 	b.pressed.connect(queue_free)
 	_col.add_child(b)
@@ -101,6 +103,10 @@ func _boton(t: Dictionary) -> Button:
 	var txt := "%s · %s%s" % [TextosPrensa.tema(id), Tema.pct(float(t["valor"])), ("  " + Idioma.t("(lo que más preocupa)")) if peor else ""]
 	var b := Tema.boton(txt, Tema.ORO if peor else Tema.PANEL.lightened(0.12), Tema.TINTA if peor else Tema.TEXTO, 13, 48)
 	b.name = "Tema_" + id
+	b.draw.connect(func() -> void:  # la aprobación del tema como barra al pie del botón: se comparan sin leer las cifras
+		var r := Rect2(18.0, b.size.y - 11.0, b.size.x - 36.0, 3.0)
+		b.draw_rect(r, Color(Tema.OCEANO, 0.35))
+		b.draw_rect(Rect2(r.position, Vector2(r.size.x * clampf(float(t["valor"]) / 100.0, 0.0, 1.0), 3.0)), Tema.OCEANO if peor else Tema.color_aprobacion(float(t["valor"]))))
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.pressed.connect(func() -> void:
 		var r := motor.mod.foco.elegir(id)

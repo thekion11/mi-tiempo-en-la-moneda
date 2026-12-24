@@ -40,24 +40,27 @@ func bono_aprobacion() -> int:
 	if not is_same(tramos, _bt_de) or tramos.size() != _bt_n:  # umbrales armados una vez (los datos no se cambian durante la partida, §EX)
 		_bt_de = tramos
 		_bt_n = tramos.size()
-		_bt_u.clear()
-		_bt_mov.clear()
+		var pares: Array = []  # [umbral, movimientos] de menor a mayor; _bt_mov guarda la suma hasta cada umbral
 		for t in tramos:
 			var u := float(t["desde"])
 			while u <= float(t["hasta"]) + 0.0001:
-				_bt_u.append(u)
-				_bt_mov.append(int(t["mov"]))
+				pares.append([u, int(t["mov"])])
 				u += float(t["paso"])
-	var total := 0
+		pares.sort_custom(func(x: Array, y: Array) -> bool: return x[0] < y[0])
+		_bt_u.clear()
+		_bt_mov.clear()
+		var suma := 0
+		for x: Array in pares:
+			suma += int(x[1])
+			_bt_u.append(x[0])
+			_bt_mov.append(suma)
 	var apr := float(_m.estado.indicadores.get("aprobacion", 0.0))
-	var us := _bt_u
-	for i in range(us.size()):
-		if apr >= us[i]:
-			total += _bt_mov[i]
+	var k := _bt_u.bsearch(apr, false)  # umbrales alcanzados (apr >= umbral)
+	var total := _bt_mov[k - 1] if k > 0 else 0
 	return mini(total, int(_m.catalogo_leyes["bono_movimientos"].get("tope", total)))  # §R7: tope del bono (antes hasta +6)
 
 
-var _bt_de: Variant = null  # caché de bono_aprobacion: tramos con que se armó, su tamaño, y cada umbral con sus movimientos
+var _bt_de: Variant = null  # caché de bono_aprobacion: tramos con que se armó, su tamaño, y cada umbral con los movimientos que suma llegar hasta él
 var _bt_n := -1
 var _bt_u := PackedFloat64Array()
 var _bt_mov := PackedInt32Array()
@@ -67,11 +70,14 @@ func fijar_movimientos() -> void:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Fin del amanecer: movimientos del turno = ahorro anterior + (base + bono por aprobación (solo gobierno) + asesores), con tope mano.tope_ahorro; y efectos de asesores.
 	var e := _m.estado
-	e.bono_mov = {"aprobacion": bono_aprobacion() if e.etapa == "gobierno" else 0, "asesores": _m.equipo.movimientos_extra() + (int(_m.mod.reglas.suma("movimientos_extra")) if e.etapa == "gobierno" else 0)}  # §R8: el equipo suma los nodos que dan un movimiento
-	var ingreso: int = e.pa_maximo + int(e.bono_mov["aprobacion"]) + int(e.bono_mov["asesores"])
+	var gob := e.etapa == "gobierno"
+	var b_apr := bono_aprobacion() if gob else 0
+	var b_ase := _m.equipo.movimientos_extra() + (int(_m.mod.reglas.suma("movimientos_extra")) if gob else 0)
+	e.bono_mov = {"aprobacion": b_apr, "asesores": b_ase}  # §R8: el equipo suma los nodos que dan un movimiento
+	var ingreso: int = e.pa_maximo + b_apr + b_ase
 	# Ahorro (BL): lo que sobró de la semana anterior se suma al ingreso, con tope; el tope nunca baja del ingreso de la semana.
 	e.pa_actual = mini(maxi(int(_m.catalogo_leyes["mano"]["tope_ahorro"]), ingreso), maxi(0, e.pa_actual) + ingreso)
-	if e.etapa == "gobierno":
+	if gob:
 		_m.equipo.efectos_amanecer()
 		_m.coalicion.amanecer()
 	else:
