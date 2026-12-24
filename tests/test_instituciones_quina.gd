@@ -80,13 +80,74 @@ func _correr() -> void:
 	_huella_fiscal(datos)
 	_externos(datos)
 	_atraso(datos)
+	_sillas(datos)
+	_toma_razon(datos)
 	_fin()
+
+
+func _sillas(datos: Dictionary) -> void:
+	## Paso 2: las diez sillas del Tribunal; designar la del Presidente cambia tc_exito por la silla (0 mientras ninguna cambia).
+	var m := AyudaV2.gobierno(datos, 8100)
+	var nom := m.mod.nom
+	var c := SillasTC.cfg(m)
+	_check(SillasTC.sillas(m, nom).size() == 10 and SillasTC.aporte(m, nom) == 0.0, "diez sillas, sin efecto al empezar")
+	var base := m.mod.sistemas.regla_legal("tc_exito")
+	var w := -1
+	for r in c["renovaciones"]:
+		if String(c["origenes"][int(r["silla"])]) == "presidente":
+			w = int(r["semana"])
+	m.estado.turno_actual = w
+	var p := SillasTC.pendiente(m, nom)
+	_check(not p.is_empty(), "en la semana %d te toca designar una silla" % w)
+	var silla := int(p.get("silla", 0))
+	var antes := bool(SillasTC.sillas(m, nom)[silla]["favorable"])
+	var r := SillasTC.designar(m, nom, "afin")
+	_check(bool(r["ok"]) and bool(SillasTC.sillas(m, nom)[silla]["favorable"]), "la silla designada queda favorable")
+	var esperado := 0.0 if antes else float(c["por_silla"])
+	_check(is_equal_approx(m.mod.sistemas.regla_legal("tc_exito") - base, esperado), "una silla favorable más suma %.2f a tc_exito" % esperado)
+	_check(not bool(SillasTC.designar(m, nom, "independiente")["ok"]), "la silla se designa una vez")
+
+
+func _toma_razon(datos: Dictionary) -> void:
+	## Paso 2: la Contraloría devuelve un decreto; con reparo constitucional no se puede insistir, solo corregir o ir al Tribunal.
+	var carta: Dictionary = {}
+	for x in datos["cartas"]:
+		if x["requisitos"]["ley"] == null and x.get("abre_propuesta_comite") == null and not x.has("obra") and float(x.get("riesgo", {}).get("prob", 0.0)) >= 0.3:
+			carta = x
+			break
+	_check(not carta.is_empty(), "hay un decreto con riesgo alto en el mazo")
+	for cons in [true, false]:
+		var m := AyudaV2.gobierno(datos, 8200)
+		var nom := m.mod.nom
+		var c := TomaRazon.cfg(m)
+		var antes := [c["prob"], c["prob_constitucional"]]
+		c["prob"] = 1.0
+		c["prob_constitucional"] = 1.0 if cons else 0.0
+		_check(TomaRazon.interceptar(m, nom, carta, 1.0, ""), "la Contraloría representa el decreto")
+		var d := TomaRazon.pendiente(nom)
+		_check((d["ops"] as Array).has("insistir") != cons and (d["ops"] as Array).has("tribunal") == cons, "con reparo constitucional no se puede insistir (const=%s: %s)" % [str(cons), str(d["ops"])])
+		m.terminar_turno()
+		var ev: Array = m.ultimos_eventos.filter(func(e: Dictionary) -> bool: return String(e["id"]) == String(d["id"]))
+		_check(ev.size() == 1 and (ev[0]["opciones"] as Array).size() == 2, "el reparo llega como evento con dos opciones")
+		var r := m.eventos.decidir(String(d["id"]), 0)
+		_check(bool(r["ok"]) and String(TomaRazon.pendiente(nom).get("fase", "")) == "corrige", "corregir deja el decreto en revisión")
+		var g := m.estado.exportar_guardado()
+		for _i in int(c["corregir"]["semanas"]) + 1:
+			m.terminar_turno()
+		_check(TomaRazon.pendiente(nom).is_empty(), "corregido, rige y el reparo se cierra")
+		c["prob"] = antes[0]
+		c["prob_constitucional"] = antes[1]
+		_check((g["entradas"] as Array).any(func(e: Dictionary) -> bool: return String(e.get("tipo", "")) == "ext" and String(e.get("accion", "")) == "quina_decidir"), "la respuesta queda en el guardado")
 
 
 func _guardado(datos: Dictionary) -> void:
 	## Una partida jugada solo con acciones (sin tocar el estado): remoción del Fiscal, quina con gestiones y votos hasta nombrar a alguien.
 	## Guardar y cargar reproduce todo igual y el nombrado sigue en la ficha.
+	var tr: Dictionary = datos["leyes"]["instituciones"]["toma_razon"]
+	var p0 := float(tr["prob"])
+	tr["prob"] = 1.0  # cada decreto con riesgo alto que juega el bot vuelve de la Contraloría (y el bot responde el evento)
 	var m := _gobierno(datos, 7400)
+	tr["prob"] = p0
 	if m == null or m.estado.etapa != "gobierno":
 		_check(false, "un bot llega al gobierno (guardado)")
 		return
@@ -106,8 +167,11 @@ func _guardado(datos: Dictionary) -> void:
 			nom.gestion("fiscal_nacional", a, "reunion_privada")
 			nom.votar("fiscal_nacional")
 		_hasta(m, LunaDeMiel.semana(m.estado) + 1)
+	_check(m.estado.registro_acciones.any(func(a: Dictionary) -> bool: return String(a["tipo"]) == "toma_razon"), "la Contraloría devolvió algún decreto del bot")
 	var h := m.estado.calcular_huella()
+	tr["prob"] = 1.0
 	var rep := Partida.reproducir(datos, m.estado.exportar_guardado())
+	tr["prob"] = p0
 	_check(rep.estado.calcular_huella() == h, "guardar y cargar reproduce la quina igual")
 	_check(not nom.cara("ministeriopublico").is_empty(), "alguien quedó nombrado en ocho intentos")
 	_check(rep.mod.nom.cara("ministeriopublico") == nom.cara("ministeriopublico"), "el Fiscal nombrado sigue en la ficha tras cargar")

@@ -103,6 +103,8 @@ static func verificar(m: MotorTurno, nom: Nombramientos, accion: String, a: Stri
 	var c := nom.cfg()
 	if m.estado.etapa != "gobierno":
 		return {"ok": false, "razon": "inst_fuera_de_etapa"}
+	if accion == "quina_decidir" and a.begins_with(TomaRazon.PREFIJO):
+		return TomaRazon.verificar(nom, a, int(b))
 	if accion == "quina_decidir":
 		var p: Dictionary = nom.leer().get("pend", _NADA)
 		if p.is_empty() or String(p["id"]) != a:
@@ -192,6 +194,9 @@ static func actuar(m: MotorTurno, nom: Nombramientos, accion: String, a: String,
 static func reproducir(m: MotorTurno, nom: Nombramientos, ent: Dictionary) -> void:
 	## Replay de una entrada quina_*.
 	var accion := String(ent["accion"])
+	if accion == "quina_tc":
+		SillasTC.reproducir(m, nom, ent)
+		return
 	var partes := String(ent["a"]).split("|")
 	var cand := partes[1] if partes.size() > 1 else ""
 	var v := verificar(m, nom, accion, partes[0], cand, String(ent["b"]))
@@ -203,6 +208,8 @@ static func _hacer(m: MotorTurno, nom: Nombramientos, accion: String, cid: Strin
 	var c := nom.cfg()
 	var e := m.estado
 	var sem := m.eventos.semana_abs()
+	if accion == "quina_decidir" and cid.begins_with(TomaRazon.PREFIJO):
+		return TomaRazon.decidir(m, nom, int(b))
 	if accion == "quina_decidir":
 		return _decidir(m, nom, int(b))
 	var v := nom.vacante(cid)

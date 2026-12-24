@@ -47,6 +47,8 @@ func regla_legal(clave: String) -> float:
 	var v := _m.mod.reglas.suma(clave)
 	if clave != "tc_exito" and clave != "tc_recurso":
 		return v
+	if clave == "tc_exito":
+		v += SillasTC.aporte(_m, _m.mod.nom)  # §IN: las diez sillas del Tribunal (0 mientras ninguna cambió)
 	var s := _st()
 	if s.is_empty():
 		return v

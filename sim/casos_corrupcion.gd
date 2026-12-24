@@ -131,7 +131,7 @@ func prob_semanal() -> float:
 	var s := 0.0
 	for id in _m.estado.gabinete:
 		s += float(_m.catalogo_ministros.get(id, _NADA).get("riesgo_escandalo", 0.0))
-	return minf(s * float(p["por_riesgo"]), float(p["tope"]))
+	return minf(s * float(p["por_riesgo"]) * TomaRazon.factor_casos(_m), float(p["tope"]))  # §IN: un Contralor cercano deja pasar más
 
 
 func _sorteo(_m: MotorTurno, c: Dictionary, sem: int) -> String:

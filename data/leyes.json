@@ -2572,6 +2572,150 @@
         }
       ]
     },
+    "tc_sillas": {
+      "nota": "§IN paso 2. Art. 92 CPR: diez ministros; tres los designa el Presidente, cuatro el Congreso (dos el Senado y dos que propone la Cámara y aprueba el Senado, por dos tercios en ejercicio) y tres la Corte Suprema; duran nueve años, sin reelección. ILUSTRATIVO: qué silla se renueva en qué semana del mandato, cuántas te son favorables al empezar (favorables_inicio = neutro: no cambia nada hasta que se renueva una), y su peso en tc_exito: cada silla favorable sobre neutro suma por_silla (bajo neutro resta), con tope. La silla del Congreso solo cambia si tu gobierno tiene los dos tercios del Senado; la de la Suprema, si nombraste a alguien cercano (favorable) o independiente (no favorable).",
+      "activo": true,
+      "origenes": [
+        "presidente",
+        "presidente",
+        "presidente",
+        "congreso",
+        "congreso",
+        "congreso",
+        "congreso",
+        "suprema",
+        "suprema",
+        "suprema"
+      ],
+      "favorables_inicio": 5,
+      "neutro": 5,
+      "por_silla": 0.03,
+      "tope": 0.12,
+      "plazo_semanas": 8,
+      "renovaciones": [
+        {
+          "semana": 60,
+          "silla": 0
+        },
+        {
+          "semana": 110,
+          "silla": 3
+        },
+        {
+          "semana": 170,
+          "silla": 7
+        }
+      ],
+      "opciones_presidente": [
+        {
+          "id": "afin",
+          "titulo": "Alguien de tu confianza",
+          "detalle": "La silla te será favorable. La oposición lo critica.",
+          "favorable": true,
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": 0.5
+            },
+            {
+              "ind": "aprobacion",
+              "delta": -0.3
+            }
+          ]
+        },
+        {
+          "id": "independiente",
+          "titulo": "Una persona independiente",
+          "detalle": "No te debe nada. Ganas credibilidad.",
+          "favorable": false,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 0.4
+            }
+          ]
+        }
+      ],
+      "textos": {
+        "origenes": {
+          "presidente": "Designa el Presidente",
+          "congreso": "Elige el Congreso",
+          "suprema": "Elige la Corte Suprema"
+        },
+        "aviso_presidente": "Te toca designar en el Tribunal Constitucional",
+        "aviso_presidente_texto": "Termina el período de una de las tres sillas que designa el Presidente. No pasa por el Senado (art. 92). Elige en la pestaña Instituciones antes de {semanas} semanas.",
+        "aviso_congreso": "El Congreso renovó una silla del Tribunal Constitucional",
+        "aviso_congreso_favorable": "Con los dos tercios del Senado, tu coalición eligió a alguien afín.",
+        "aviso_congreso_igual": "Sin los dos tercios del Senado, salió un nombre de consenso: la silla queda como estaba.",
+        "aviso_suprema": "La Corte Suprema renovó una silla del Tribunal Constitucional",
+        "aviso_suprema_texto": "Los ministros que nombraste pesaron en la elección de la Corte."
+      }
+    },
+    "toma_razon": {
+      "nota": "§IN paso 2. Toma de razón (art. 99 CPR, leído en iura.cl): si la Contraloría representa un decreto por ilegal, el Presidente puede insistir con la firma de todos sus ministros y los antecedentes van a la Cámara; no puede insistir si el decreto excede el límite de gasto o es contrario a la Constitución, y en ese caso tiene diez días para ir al Tribunal Constitucional. ILUSTRATIVO: qué cartas cuentan (decretos sin ley ni obra con riesgo desde riesgo_min), la probabilidad de que lo represente (según el perfil del Contralor que nombraste), cuánto atrasa y rinde corregirlo, el costo de insistir y la probabilidad de ganar en el Tribunal (más las reglas de tc_exito, con las sillas del Tribunal).",
+      "activo": true,
+      "riesgo_min": 0.3,
+      "prob": 0.15,
+      "factor_perfil": {
+        "independiente": 1.6,
+        "cercano": 0.4
+      },
+      "perfiles_jefaturas": {
+        "afin": "cercano",
+        "carrera": "independiente",
+        "consenso": "independiente"
+      },
+      "prob_constitucional": 0.25,
+      "plazo_semanas": 2,
+      "corregir": {
+        "semanas": 2,
+        "rinde": 0.85
+      },
+      "insistir": {
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": -1.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.4
+          },
+          {
+            "ind": "capital",
+            "delta": -0.5
+          }
+        ]
+      },
+      "tribunal": {
+        "prob_base": 0.5,
+        "efectos_pierde": [
+          {
+            "ind": "capital",
+            "delta": -1.0
+          }
+        ]
+      },
+      "casos_cercano": 1.4,
+      "evento": {
+        "titulo": "La Contraloría devuelve tu decreto",
+        "texto": "El oficio sobre «{carta}» tiene doce páginas y una sola frase subrayada: «no se ajusta a derecho».",
+        "texto_constitucional": "El oficio sobre «{carta}» dice que el decreto es contrario a la Constitución. No puedes insistir: solo corregirlo o llevarlo al Tribunal Constitucional.",
+        "opciones": {
+          "corregir": "Corregirlo y enviarlo de nuevo (atrasa dos semanas y rinde menos)",
+          "insistir": "Insistir con la firma de todos los ministros",
+          "tribunal": "Llevarlo al Tribunal Constitucional"
+        }
+      },
+      "textos": {
+        "aviso_corregido": "La Contraloría tomó razón de tu decreto corregido",
+        "aviso_corregido_texto": "«{carta}» rige desde hoy, con algunos cambios que le restan alcance.",
+        "aviso_tc_gana": "El Tribunal Constitucional te da la razón",
+        "aviso_tc_gana_texto": "«{carta}» rige desde hoy.",
+        "aviso_tc_pierde": "El Tribunal Constitucional confirma el reparo",
+        "aviso_tc_pierde_texto": "«{carta}» no se puede dictar."
+      }
+    },
     "efectos_rechazo": [
       {
         "ind": "capital",

@@ -255,6 +255,8 @@ func amanecer() -> void:
 	var _m: MotorTurno = _ref.get_ref()
 	if _m.estado.etapa != "gobierno" or not activo():
 		return
+	if not _m.estado.extra.has("nom") and not _en_ventana(_m.estado.turno_actual):
+		return  # lo común: sin nada hecho y fuera de las ventanas fijas (una comparación de números)
 	var c := cfg()
 	var sem := _m.eventos.semana_abs()
 	for cid in c["cargos"]:
@@ -279,9 +281,32 @@ func amanecer() -> void:
 			_aviso("atraso_" + String(cid), "aviso_atraso", {"cargo": nom})
 		if at == int(c["atraso"]["tope_semanas"]):
 			_aviso("suplente_" + String(cid), "aviso_suplente", {"cargo": nom})
+	SillasTC.semana(_m, self, _m.estado.turno_actual)  # §IN paso 2: renovaciones del Tribunal Constitucional
 	var s := leer()
 	if not s.is_empty():
 		NombramientosSenado.semana(_m, self, s, sem)
+		TomaRazon.semana(_m, self, s, sem)  # §IN paso 2: el decreto que devolvió la Contraloría
+
+
+var _vent: PackedInt32Array = PackedInt32Array()  # [inicio, fin) de las ventanas fijas de quina en semanas del mandato (caché de los datos)
+var _vent_de: Variant = null
+
+
+func _en_ventana(sg: int) -> bool:
+	var _m: MotorTurno = _ref.get_ref()
+	if not is_same(_vent_de, _m.catalogo_leyes):
+		_vent_de = _m.catalogo_leyes
+		_vent = PackedInt32Array()
+		var largo := int(_m.catalogo_leyes["instituciones"]["jefaturas"]["plazo_semanas"]) + int(cfg()["atraso"]["tope_semanas"])
+		for cid in cfg()["cargos"]:
+			for w in Jefaturas.cargo(_m, String(cid)).get("semanas", _VACIA):
+				_vent.append(int(w))
+				_vent.append(int(w) + largo)
+		_vent.append_array(SillasTC.ventanas(_m))
+	for i in range(0, _vent.size(), 2):
+		if sg >= _vent[i] and sg < _vent[i + 1]:
+			return true
+	return false
 
 
 func _efecto(ef: Dictionary, escala: float = 1.0) -> void:
@@ -322,6 +347,13 @@ func _aviso(id: String, clave: String, vals: Dictionary) -> void:
 func aviso(id: String, clave: String, vals: Dictionary) -> void:
 	## Lo mismo, para NombramientosSenado.
 	_aviso(id, clave, vals)
+
+
+func aviso_texto(id: String, titulo: String, descripcion: String) -> void:
+	## Aviso menor con el título y el texto ya armados (SillasTC, TomaRazon).
+	var _m: MotorTurno = _ref.get_ref()
+	_eventos.append({"id": "nom_%s_%d" % [id, _m.eventos.semana_abs()], "hora": "10:00", "votacion": null, "menor": true, "efectos": [], "titulo": titulo,
+		"descripcion": descripcion})
 
 
 func encolar(ev: Dictionary) -> void:
