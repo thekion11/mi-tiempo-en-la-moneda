@@ -18242,3 +18242,123 @@ msgstr "Window of opportunity: %d weeks."
 
 msgid "Salió el informe económico del trimestre. Toca para leerlo."
 msgstr "The quarterly economic report is out. Tap to read it."
+
+msgid "Espera tu firma «%s»: %s."
+msgstr "“%s” awaits your signature: %s."
+
+msgid "Hay noticias de un caso que cerraste."
+msgstr "There is news about a case you closed."
+
+msgid "%s, sin nada pendiente."
+msgstr "%s, nothing pending."
+
+msgid "carpeta cerrada"
+msgstr "closed file"
+
+msgid "carpetas cerradas"
+msgstr "closed files"
+
+msgid "última semana para responder"
+msgstr "last week to answer"
+
+msgid "quedan %d semanas para responder"
+msgstr "%d weeks left to answer"
+
+msgid "Justicia: %s Toca «Carpeta» en el mapa."
+msgstr "Justice: %s Tap “File” on the map."
+
+msgid "Carpeta"
+msgstr "File"
+
+msgid "Carpeta de Justicia: un indulto espera tu decisión"
+msgstr "Justice file: a pardon awaits your decision"
+
+msgid "Dejar para después"
+msgstr "Leave it for later"
+
+msgid "Abrir la carpeta"
+msgstr "Open the file"
+
+msgid "CARPETA DE JUSTICIA"
+msgstr "JUSTICE FILE"
+
+msgid "Carpeta de Justicia"
+msgstr "Justice file"
+
+msgid "VUELVE EL CASO «%s»"
+msgstr "THE CASE “%s” IS BACK"
+
+msgid "LO QUE NADIE SABE"
+msgstr "WHAT NOBODY KNOWS"
+
+msgid "¿Qué haces con la carpeta?"
+msgstr "What do you do with the file?"
+
+msgid "Condena"
+msgstr "Sentence"
+
+msgid "Cumple los requisitos: puedes firmar por la vía normal."
+msgstr "It meets the requirements: you can sign in the ordinary way."
+
+msgid "No cumple los requisitos: solo con decreto fundado, que cuesta más."
+msgstr "It doesn't meet the requirements: only by reasoned decree, which costs more."
+
+msgid "La ley no te deja indultar."
+msgstr "The law does not let you pardon."
+
+msgid "El trámite es confidencial, pero una firma puede filtrarse. Un indulto quita la pena, no la condena."
+msgstr "The process is confidential, but a signature can leak. A pardon removes the sentence, not the conviction."
+
+msgid "Lo que decidiste ya salió de tu oficina."
+msgstr "Your decision has left your office."
+
+msgid "La noticia salió antes que el decreto: alguien lo filtró. Baja un poco tu aprobación."
+msgstr "The news came out before the decree: someone leaked it. Your approval drops a little."
+
+msgid "Sabrás algo más en unas %d semanas."
+msgstr "You'll hear more in about %d weeks."
+
+msgid "Cerrar la carpeta"
+msgstr "Close the file"
+
+msgid "Carpeta cerrada: «%s»."
+msgstr "File closed: “%s”."
+
+msgid "Carpetas cerradas"
+msgstr "Closed files"
+
+msgid "Todavía no llega ninguna carpeta."
+msgstr "No file has arrived yet."
+
+msgid "Se venció el plazo sin tu respuesta: quedó «en estudio»."
+msgstr "The deadline passed without your answer: it was left “under review.”"
+
+msgid "Decidiste: %s."
+msgstr "You decided: %s."
+
+msgid "El caso volvió a tu escritorio."
+msgstr "The case came back to your desk."
+
+msgid "Todavía no se sabe nada más."
+msgstr "Nothing more is known yet."
+
+msgid "Personas y casos ficticios. Límites legales: Constitución y ley 18.050."
+msgstr "Fictional people and cases. Legal limits: Constitution and Law 18,050."
+
+msgid " Léala con calma: ahí no hay una respuesta correcta."
+msgstr " Read it slowly: there is no right answer in there."
+
+msgid "El caso, sus límites legales y tus opciones."
+msgstr "The case, its legal limits and your options."
+
+msgid "Esa carpeta ya se cerró: la próxima llega en unos meses."
+msgstr "That file is already closed: the next one comes in a few months."
+
+msgid "un indulto"
+msgstr "a pardon"
+
+msgid "Decidir"
+msgstr "Decide"
+
+msgid "Pena cumplida"
+msgstr "Served"

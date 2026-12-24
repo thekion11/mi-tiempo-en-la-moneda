@@ -244,6 +244,9 @@ static func _accesos(d: PantallaDia) -> Control:
 	var b_fo := PanelFoco.pastilla(d)  # r17: foco de la semana, solo en las semanas sin decisiones en pantalla
 	b_fo.size_flags_horizontal = Control.SIZE_SHRINK_END
 	equipo.add_child(b_fo)
+	var b_in := PanelIndulto.pastilla(d)  # §IN: carpeta de indulto, solo mientras hay algo que leer
+	b_in.size_flags_horizontal = Control.SIZE_SHRINK_END
+	equipo.add_child(b_in)
 	var r_de := _rotulado(b_de, "Equipo")  # R2-interfaz: el botón redondo con su nombre debajo
 	r_de.size_flags_horizontal = Control.SIZE_SHRINK_END
 	equipo.add_child(r_de)

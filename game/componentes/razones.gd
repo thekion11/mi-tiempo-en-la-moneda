@@ -360,6 +360,7 @@ const TEXTOS := {
 	"glosa_ya_respondida": "Ya respondiste la glosa de esa bancada este año: espera el próximo debate del presupuesto.",
 	"glosa_sin_oferta": "Esa bancada no pide glosa en este debate: elige una de la lista.",
 	"glosa_accion_invalida": "Elige aceptar o rechazar la glosa.",
+	"indulto_sin_carpeta": "Esa carpeta ya se cerró: la próxima llega en unos meses.",
 	"foco_ya_elegido": "Ya elegiste el foco de esta semana: vuelve a elegir la próxima.",
 	"foco_semana_con_decisiones": "Esta semana ya tiene decisiones en pantalla: el foco se elige en las semanas sin ellas. Vuelve la próxima.",
 	"foco_tema_invalido": "Ese tema no existe: elige uno de los temas de las encuestas.",

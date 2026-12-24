@@ -139,12 +139,12 @@ FUENTES = {
     "mundo.json": ("", "", ["paises.*.nombre", "paises.*.nombre_oficial", "paises.*.continente", "paises.*.subregion", "paises.*.grupo_onu",
                             "organismos.*.nombre", "organismos.*.que_hace"]),
     "acuerdos.json": ("lista", "id", ["nombre", "tipo"]),
-    # §R13: mazo de eventos de campaña con sorteo
     "debate_memoria.json": ("", "", ["titulo", "racha.texto", "remates.*.*", "ataques.*.*", "hechos.*.preguntas.*", "hechos.*.respuestas.*", "hechos.*.porque"]),
     "indicadores_reales.json": ("", "", ["rotulo", "indicadores.*.nombre", "indicadores.*.mide", "indicadores.*.dato"]),
     "crisis_largas.json": ("", "", ["crisis.*.nombre"]),
     "eventos_crisis.json": ("", "id", ["titulo", "descripcion", "opciones.*.texto", "opciones.*.diferido.texto"]),
     "oposicion_gobierno.json": ("", "", ["acciones.*.nombre", "acciones.*.titulo.*", "acciones.*.descripcion.*", "acciones.*.linea.*", "acciones.*.opciones.*.texto", "resultados.*.titulo", "resultados.*.descripcion", "motivos.*.texto", "areas.*", "carteras.*", "niveles.*.nombre", "replicas.*.*"]),
+    "indultos.json": ("", "", ["casos.*.titulo", "casos.*.lugar", "casos.*.ficha.quien", "casos.*.ficha.delito", "casos.*.ficha.pena", "casos.*.ficha.cumplido", "casos.*.ficha.regla", "casos.*.gancho", "casos.*.paginas.*", "casos.*.duda", "casos.*.opciones.*.texto", "casos.*.opciones.*.ahora", "casos.*.opciones.*.despues", "segundas.*.titulo", "segundas.*.gancho", "segundas.*.opciones.*.texto", "segundas.*.opciones.*.despues"]),
     "campana_mazo.json": ("eventos", "id", ["titulo", "descripcion", "opciones.*.texto"]),
 }
 # §R9 (22-dic-2026): épocas históricas (data/epocas/, fuera de la huella). Antes la herramienta no las medía y marcaba 100 % con los

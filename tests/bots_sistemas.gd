@@ -67,6 +67,13 @@ static func _fiscal(efs: Array) -> float:
 	return f
 
 
+static func indulto(motor: MotorTurno, politica: String) -> void:
+	## Responde la carpeta de indulto abierta con una opción al azar (sorteo del módulo: no gasta el del bot).
+	var a := motor.mod.indultos.abierta() if politica != "pasivo" else {}
+	if not a.is_empty():
+		motor.mod.indultos.decidir(int(motor.mod.indultos.azar("bot:%d" % motor.estado.turno_actual) * float((a["datos"]["opciones"] as Array).size())))
+
+
 static func _veto(motor: MotorTurno) -> void:
 	## Promulga lo barato o lo de su coalición; recorta (parcial) o corrige (aditivo) lo caro; veta del todo lo muy caro de la oposición.
 	var mv := motor.mod.veto
