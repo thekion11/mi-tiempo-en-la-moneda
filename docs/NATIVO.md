@@ -70,7 +70,7 @@ llenaría el historial y arriesgaría un binario desfasado (por eso además se e
 
 | Plataforma | Binario | Dónde se compila | Notas |
 |---|---|---|---|
-| Linux x86_64 | `template_debug`, `template_release` | `ci.yml › nativo` (debug) y en local | El trabajo «nativo» corre `test_nativo`, oro, determinismo, instantánea y `test_rendimiento` (bloqueante) con la extensión |
+| Linux x86_64 | `template_debug`, `template_release` | `ci.yml › nativo` (debug) y en local | El trabajo «nativo» corre `test_nativo`, oro, determinismo, instantánea, `test_rendimiento` y la comparación de velocidad con main (`tools/comparar_velocidad.py`, bloqueante) con la extensión |
 | Windows x86_64 | `template_release` (MSVC) | `windows.yml` | La DLL va al lado del `.exe`, en el instalador (`presidente.iss`) y en el portable. Verificada aquí con MinGW |
 | Android arm64 | `template_debug`, `template_release` (NDK 28.1) | `android.yml` | Va dentro del APK (`lib/arm64-v8a`) |
 | Web | — (ruta GDScript) | — | Ver abajo |
