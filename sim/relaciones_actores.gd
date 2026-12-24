@@ -46,11 +46,17 @@ func memo() -> Array[Dictionary]:
 	var _m: MotorTurno = ev._ref.get_ref()
 	var e := _m.estado
 	var dec: Dictionary = e.decisiones
-	# Al reproducir (motivos apagados) solo el motor cambia las decisiones: agregar una anota su entrada y quitarla cambia el tamaño, así que
-	# con las mismas entradas y el mismo tamaño no cambiaron y no hace falta el hash (~7 us con 130 decisiones). En vivo, el hash de siempre.
-	var sello := e.entradas.size()
-	if sello == _sello and dec.size() == _n_dec and not _m.fx.motivos_activos and is_same(dec, _dec):
-		return _lista
+	# Al reproducir (motivos apagados) solo el motor cambia las decisiones: agregar una anota su entrada y quitarla cambia el tamaño. Con el
+	# mismo tamaño y solo cartas jugadas y cierres (que no agregan decisiones) desde la última consulta no cambiaron, y sobra el hash. En vivo, siempre hash.
+	var ent := e.entradas
+	var sello := ent.size()
+	if dec.size() == _n_dec and _sello >= 0 and sello >= _sello and not _m.fx.motivos_activos and is_same(dec, _dec):
+		var i := _sello
+		while i < sello and (ent[i]["tipo"] == "jugar" or ent[i]["tipo"] == "cerrar"):
+			i += 1
+		if i == sello:
+			_sello = sello
+			return _lista
 	_sello = sello
 	_n_dec = dec.size()
 	_dec = dec

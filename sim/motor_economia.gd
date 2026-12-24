@@ -134,19 +134,20 @@ func choque_evento(evento_id: String) -> void:
 func carta_jugada(categoria: String, escala: float = 1.0, carta: Dictionary = {}) -> void:
 	## Una carta ejecutada empuja la economía según su categoría (leyes.json › economia › cartas), en proporción a lo que se ejecutó.
 	## §DT-5: si es una ley que sube la caja, una parte de ese impulso queda como recaudación permanente (ver `recaudacion_semanal`).
+	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var rq: Variant = carta.get("requisitos", null)
-	if rq != null and (rq as Dictionary).get("ley", null) != null:
+	var ley: bool = rq != null and (rq as Dictionary).get("ley", null) != null
+	if ley:
 		var suma := 0.0
 		for ef in carta.get("efectos", []):
 			suma += maxf(0.0, float(ef["delta"])) * escala if String(ef["ind"]) == "fiscal" else 0.0
 		if suma > 0.0:
 			_asegurar()
-			var _m: MotorTurno = _ref.get_ref()
 			_m.estado.economia["leyes_fiscales"] = float(_m.estado.economia.get("leyes_fiscales", 0.0)) + suma
 	var c: Dictionary = _cfg()["cartas"]
 	if c.has(categoria):
 		_empujar(c[categoria], escala)
-	_m.mod.indices.carta_jugada(categoria, escala, rq != null and (rq as Dictionary).get("ley", null) != null)  # índices sociales (docs/INDICES_SOCIALES.md)
+	_m.mod.indices.carta_jugada(categoria, escala, ley)  # índices sociales (docs/INDICES_SOCIALES.md)
 
 
 func _preparar() -> void:

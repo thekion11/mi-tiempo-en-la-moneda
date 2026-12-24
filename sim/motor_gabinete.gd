@@ -336,8 +336,6 @@ func _disp_condiciones(d: Dictionary, anio_cx: int, fiscal_cx: float, en_ctx: bo
 
 # ---------------------------------------------------------------- Identidad (Fase C)
 var _firma_ident: int = -1
-var _ident_eco: Variant = 0.0  # ejes del partido con que se calculó
-var _ident_inst: Variant = 0.0
 var _ident_suma: Dictionary = {}
 var _ident_afin: float = 0.0
 
@@ -349,13 +347,10 @@ func amanecer() -> void:
 	if _m.estado.etapa != "gobierno" or _m.estado.gabinete.is_empty():
 		return
 	var cfg: Dictionary = _cfg()["identidad"]
-	var firma := _m.estado.gabinete.hash()
-	var eco: Variant = _m.estado.partido.get("eje_eco", 0.0)
-	var inst: Variant = _m.estado.partido.get("eje_inst", 0.0)
-	if firma != _firma_ident or eco != _ident_eco or inst != _ident_inst:
+	var pt := _m.estado.partido
+	var firma := [_m.estado.gabinete.hash(), pt.get("eje_eco", 0.0), pt.get("eje_inst", 0.0)].hash()
+	if firma != _firma_ident:
 		_firma_ident = firma
-		_ident_eco = eco
-		_ident_inst = inst
 		_ident_suma = {}
 		_ident_afin = 0.0
 		for id in _m.estado.gabinete:

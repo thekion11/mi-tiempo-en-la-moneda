@@ -138,11 +138,10 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 		return {"ok": false, "razon": "ministro_no_disponible"}
 	if ministro_id != "" and not e.gabinete.has(ministro_id):
 		return {"ok": false, "razon": "ministro_fuera_del_gabinete"}  # solo el gabinete elegido da bonos y reduce costos
-	if region_id != "" and not _m.regiones.existe(region_id):
+	if region_id != "" and not _m.regiones.pesos.has(region_id):
 		return {"ok": false, "razon": "region_invalida"}
-	if delegada:
-		var v := _m.gabinete.validar_delegacion(ministro_id)
-		if not bool(v["ok"]): return v
+	if delegada and (ministro_id == "" or e.delegadas_turno >= int(_m.catalogo_leyes["delegacion"]["max_por_turno"])):
+		return _m.gabinete.validar_delegacion(ministro_id)  # la razón del rechazo (la etapa y el gabinete ya se comprobaron arriba)
 	var carta: Dictionary = e.mano[idx]
 	var costo := int(_m.catalogo_leyes["delegacion"].get("costo_mov", 0)) if delegada else costo_carta(carta, ministro_id)  # R1-equilibrio: delegar cuesta poco, no nada
 	if costo > e.pa_actual:
@@ -161,7 +160,7 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 			if not _version_viable(carta, sin_caja): return _m.legal.sin_version(sin_caja)  # F8: sin ofrecer una versión que no existe
 			escala_caja = float(sin_caja["ratio"])  # Corrector: se juega la versión que la caja alcanza a pagar
 	if gob:
-		var cap_costo := costo_capital(carta)  # revisión 16-dic (A1): con capital 0 las cartas que lo restan salían gratis
+		var cap_costo: float = f[FichasCartas.CAP]  # revisión 16-dic (A1): con capital 0 las cartas que lo restan salían gratis
 		if cap_costo > 0.0 and float(e.indicadores.get("capital", 0.0)) < cap_costo:
 			return {"ok": false, "razon": "capital_carta_insuficiente", "costo": cap_costo, "hay": float(e.indicadores.get("capital", 0.0))}
 	var fiscal_antes := float(e.indicadores.get("fiscal", 0.0))
@@ -179,7 +178,7 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 		res = _jugar_en_gobierno(carta, ministro_id, region_id, delegada, "", escala_caja, f)
 		if escala_caja < 1.0:
 			res["version_viable"] = escala_caja
-	if not bool(res.get("anulada", false)):  # una delegación anulada no hizo nada: no suma a la coalición (revisión 16-dic, D2)
+	if not e.coalicion.is_empty() and not bool(res.get("anulada", false)):  # una delegación anulada no hizo nada: no suma a la coalición (revisión 16-dic, D2)
 		_m.coalicion.carta_jugada(carta)
 	var lm: Dictionary = _m.catalogo_leyes["mano"]
 	if bool(lm["continua"]):
@@ -236,9 +235,13 @@ func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: Strin
 	if f.is_empty():
 		f = fichas.de(carta)
 	var cat: String = f[FichasCartas.CAT]
-	var corr := _m.legal.corregir(carta, _m.estado)
+	var e := _m.estado
+	var corr := _m.legal.corregir(carta, e) if carta.has("corrector") else MotorLegal._SIN_CORRECTOR
 	var res := {"escandalo": false, "fallo": false, "corrector": corr, "proyecto": null, "propuesta": null}
-	var escala := escala_caja * float(corr["ratio"]) * _m.equipo.mult_categoria(cat) * _m.coalicion.mult_carta(carta) * _m.eventos.mult_ventana(cat)  # asesores, aliados y ventanas (PR-07)
+	var escala := escala_caja * float(corr["ratio"])
+	if not (e.asesores.is_empty() and e.coalicion.is_empty()):  # sin asesores ni aliados, sus multiplicadores valen 1
+		escala = escala * _m.equipo.mult_categoria(cat) * _m.coalicion.mult_carta(carta)
+	escala *= _m.eventos.mult_ventana(cat)  # asesores, aliados y ventanas (PR-07)
 	if delegada:
 		var d := _m.gabinete.resolver_delegacion(carta, ministro_id)
 		escala *= float(d["escala"])
@@ -250,7 +253,7 @@ func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: Strin
 			_m.estado.registrar_accion("delegacion_anulada", {"carta": carta["id"], "ministro": ministro_id}, true)
 			return res
 	else:
-		var tid := ministro_id if ministro_id != "" or _m.estado.etapa != "gobierno" else _m.gabinete.titular(cat)  # ministro elegido o titular de su área (§EX)
+		var tid := ministro_id if ministro_id != "" or e.etapa != "gobierno" else _m.gabinete.titular(cat)  # ministro elegido o titular de su área (§EX)
 		if tid != "":
 			var auto := ministro_id == ""  # titular automático: el riesgo de escándalo cuenta solo en parte
 			var mi: Dictionary = _m.catalogo_ministros[tid]
@@ -274,8 +277,8 @@ func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: Strin
 	elif ley != null:
 		var t := _m.legal.tipo(String(ley))
 		var proy := {"carta_id": carta["id"], "tipo_ley": ley, "escala": escala, "region": region_id,
-				"origen": String(carta.get("camara_origen", "camara")), "dia_ingreso": _m.estado.dia_actual,
-				"dia_votacion": _m.estado.dia_actual + (0 if int(t["dias_tramitacion_base"]) <= int(_m.catalogo_leyes["congreso"]["plazo_un_cierre_dias"]) else int(t["dias_tramitacion_base"]))}  # §ED: «2 en un cierre»
+				"origen": String(carta.get("camara_origen", "camara")), "dia_ingreso": e.dia_actual,
+				"dia_votacion": e.dia_actual + (0 if int(t["dias_tramitacion_base"]) <= int(_m.catalogo_leyes["congreso"]["plazo_un_cierre_dias"]) else int(t["dias_tramitacion_base"]))}  # §ED: «2 en un cierre»
 		_m.estado.proyectos_ley.append(proy)
 		res["proyecto"] = proy
 	elif prop != null:
@@ -320,7 +323,7 @@ func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String, f: Arr
 		_programar_diferido(carta)  # la ley ya rige: su efecto a futuro empieza a contar ahora
 	var etapa := _m.estado.etapa
 	if etapa == "gobierno":
-		_m.economia.carta_jugada(f[FichasCartas.CAT], escala, carta)  # lo ejecutado empuja la economía según su categoría (§CL)
+		_m.economia.carta_jugada(f[FichasCartas.CAT], escala, carta if f[FichasCartas.LEY] != null else _VACIO)  # solo una ley mira sus efectos; lo ejecutado empuja la economía según su categoría (§CL)
 	var fx := _m.fx
 	var mult_pos := float(_m.catalogo_leyes["dinamica"].get("mult_aprobacion_positiva_cartas", 1.0))
 	var opo := _m.oposicion if etapa == "oposicion" else null  # fuera de oposición su multiplicador vale 1: no se consulta por cada efecto
@@ -347,7 +350,7 @@ func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String, f: Arr
 		_m.obras.iniciar(_m.estado, String(obra["nombre"]), int(obra["dias_totales"]), region_id, f[FichasCartas.ID], final)
 	else:
 		fx.marcar_cumplida(f[FichasCartas.ID])
-	if _m.estado.etapa == "gobierno" and String(_m.mod.empresas.prop.cfg().get("cartas_crean", _VACIO).get(carta["id"], "")) != "":  # = sector_de_carta(id) != ""
+	if etapa == "gobierno" and String(_m.mod.empresas.prop.cfg().get("cartas_crean", _VACIO).get(carta["id"], "")) != "":  # = sector_de_carta(id) != ""
 		_m.estado.registrar_accion("empresa_por_ley", {"carta": carta["id"], "texto": _m.mod.empresas.prop.crear_por_ley(String(carta["id"]))}, true)  # §FB
 
 
