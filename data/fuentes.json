@@ -1975,7 +1975,9 @@
     "fecha_corte": "2026-12-24",
     "vigencia_dias": 730,
     "es_ilustrativa": false,
-    "verificado_contra_texto": false,
+    "verificado_contra_texto": false
+  },
+  {
     "id": "mds_casen_2024_multidimensional",
     "institucion": "Ministerio de Desarrollo Social y Familia",
     "titulo": "Pobreza multidimensional en Chile, encuesta Casen 2024",
