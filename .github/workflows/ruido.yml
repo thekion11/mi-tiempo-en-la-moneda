@@ -33,13 +33,9 @@ jobs:
       - run: |
           grep -m1 "model name" /proc/cpuinfo
           godot --headless --import --path . > /dev/null 2>&1 || true
-          mkdir -p /tmp/t /tmp/p1 /tmp/p2
-          for x in A B L4 L8 L12; do cp -r . /tmp/t/$x; done
-          bash tools/lento.sh /tmp/t/L4 4000; bash tools/lento.sh /tmp/t/L8 8000; bash tools/lento.sh /tmp/t/L12 12000
-          godot --headless --path /tmp/t/A -s tests/medir_velocidad.gd -- preparar /tmp/p1 | tail -1
-          godot --headless --path /tmp/t/A -s tests/medir_velocidad.gd -- preparar /tmp/p2 200 | tail -1
-          m() { echo "R $1 $(godot --headless --path /tmp/t/$2 -s tests/medir_velocidad.gd -- medir $3 | grep VELOCIDAD)"; }
-          for r in 1 2 3 4 5 6; do
-            m A A /tmp/p1; m B B /tmp/p1; m L4 L4 /tmp/p1; m L8 L8 /tmp/p1; m L12 L12 /tmp/p1; m S A /tmp/p2
-            m S A /tmp/p2; m L12 L12 /tmp/p1; m L8 L8 /tmp/p1; m L4 L4 /tmp/p1; m B B /tmp/p1; m A A /tmp/p1
-          done
+          mkdir -p /tmp/t; cp -r . /tmp/t/main; cp -r . /tmp/t/cambio
+          n=${{ matrix.maquina }}
+          [ $n -lt 4 ] || bash tools/lento.sh /tmp/t/cambio 8000
+          rc=0; python3 tools/comparar_velocidad.py /tmp/t/main /tmp/t/cambio || rc=$?
+          if [ $n -lt 4 ]; then echo "MISMO CODIGO rc=$rc (se espera 0)"; exit $rc; fi
+          echo "FRENADO rc=$rc (se espera 1)"; [ $rc -eq 1 ]
