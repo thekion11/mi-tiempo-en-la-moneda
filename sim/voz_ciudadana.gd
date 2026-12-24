@@ -4,7 +4,6 @@ extends RefCounted
 ## sobre contingencias»; docs/DECISIONES.md §VC). Llegan cartas de vecinos con nombre y comuna (exigencias concretas, lugares sin nombre y
 ## cartas que no cuentan toda la historia) y los medios te piden opinar. Lo que respondes queda: los compromisos vencen, tus opiniones se
 ## comparan con las cartas que juegas después y todo mueve «tu palabra» (0 a 100), que multiplica la aprobación que ganas aquí.
-##
 ## No es un evento de pantalla ni gasta fichas del ritmo: espera en la pastilla «Correo» y en el Despacho. Datos: data/voz_ciudadana.json
 ## (leyes › voz_ciudadana). Decisiones: entrada «ext» (módulo «ciudadanos»). Azar propio (semilla + semana): no gasta m.rng.
 ## Estado: estado.extra["ciudadanos"] = {c: ciclo, off, pal, n: exigencias recibidas, px / pc: semana de la próxima exigencia / contingencia,
@@ -274,7 +273,6 @@ func revisar(accion: String, id: String, b: String = "") -> Dictionary:
 	if not activo():
 		return {"ok": false, "razon": "solo_en_gobierno"}
 	var r: Dictionary = cfg()["reglas"]
-	var ex: Dictionary = r["exigencias"]
 	if accion == "cambiar":
 		var o: Dictionary = (estado()["op"] as Dictionary).get(id, _NADA)
 		if o.is_empty() or bool(o["cam"]) or not _viva(o, id, (_ref.get_ref() as MotorTurno).eventos.semana_abs()):
@@ -287,11 +285,11 @@ func revisar(accion: String, id: String, b: String = "") -> Dictionary:
 	var n := (d.get("opciones", []) as Array).size()
 	match "%s/%s" % [x["t"], accion]:
 		"concretas/resolver":
-			if float((_ref.get_ref() as MotorTurno).estado.indicadores.get("fiscal", 0.0)) < -float(ex["resolver"]["efectos"]["fiscal"]):
+			if float((_ref.get_ref() as MotorTurno).estado.indicadores.get("fiscal", 0.0)) < -float(r["exigencias"]["resolver"]["efectos"]["fiscal"]):
 				return {"ok": false, "razon": "fiscal_insuficiente"}
-			return _mov(int(ex["resolver"]["costo_mov"]))
+			return _mov(int(r["exigencias"]["resolver"]["costo_mov"]))
 		"concretas/comprometer":
-			if (estado()["comp"] as Array).size() >= int(ex["comprometer"]["max_vigentes"]):
+			if (estado()["comp"] as Array).size() >= int(r["exigencias"]["comprometer"]["max_vigentes"]):
 				return {"ok": false, "razon": "ciudadanos_muchos_compromisos"}
 			return {"ok": true}
 		"concretas/derivar", "concretas/explicar":
@@ -302,11 +300,15 @@ func revisar(accion: String, id: String, b: String = "") -> Dictionary:
 			return _mov(int(r["nombres"]["votar"]["costo_mov"]))
 		"ambiguas/elegir", "nombres/nombrar":
 			if String(x["t"]) == "nombres" and b.begins_with("="):
-				return {"ok": true} if nombre_limpio(b.substr(1), int(r["nombres"]["largo_max"])) != "" else {"ok": false, "razon": "ciudadanos_nombre"}
+				return {"ok": true} if escribe_nombre() and nombre_limpio(b.substr(1), int(r["nombres"]["largo_max"])) != "" else {"ok": false, "razon": "ciudadanos_nombre"}
 			return {"ok": true} if b.is_valid_int() and int(b) >= 0 and int(b) < n else {"ok": false, "razon": "opcion_invalida"}
 		"contingencias/opinar":
 			return {"ok": true} if (d["posturas"] as Dictionary).has(b) or b == "no_corresponde" else {"ok": false, "razon": "opcion_invalida"}
 	return {"ok": false, "razon": "opcion_invalida"}
+
+
+func escribe_nombre() -> bool:  # en el desafío de la semana no: el código que se comparte no lleva texto escrito por el jugador
+	return not (_ref.get_ref() as MotorTurno).estado.partido.get("desafio") is Dictionary
 
 
 func _mov(costo: int) -> Dictionary:
@@ -314,10 +316,8 @@ func _mov(costo: int) -> Dictionary:
 
 
 func _carta(id: String) -> Dictionary:
-	for x in estado()["ab"]:
-		if String(x["id"]) == id:
-			return x
-	return _NADA
+	var i := (estado()["ab"] as Array).map(func(x: Dictionary) -> String: return String(x["id"])).find(id)
+	return _NADA if i < 0 else estado()["ab"][i]
 
 
 func actuar(accion: String, id: String, b: String = "") -> Dictionary:

@@ -175,6 +175,9 @@ func _ambiguas_y_nombres(m: MotorTurno) -> void:
 	_check(VozCiudadana.nombre_limpio("  Plaza  Doña Ñusta 2.° ", 24) == "Plaza Doña Ñusta 2.°", "se limpian los espacios")
 	_abrir(m, "nombres", "puente_nuevo")
 	_check(String(c.revisar("nombrar", "puente_nuevo", "=<x>")["razon"]) == "ciudadanos_nombre", "nombre inválido")
+	m.estado.partido["desafio"] = {}
+	_check(not bool(c.revisar("nombrar", "puente_nuevo", "=Puente de la Abuela")["ok"]) and bool(c.revisar("nombrar", "puente_nuevo", "0")["ok"]), "en el desafío no se escribe el nombre")
+	m.estado.partido.erase("desafio")
 	var r := c.actuar("nombrar", "puente_nuevo", "=Puente de la Abuela")
 	_check(String(r["r"]) == "rechazado" or String(c.estado()["nom"][-1]["nombre"]) == "Puente de la Abuela", "tu nombre queda guardado")
 	_abrir(m, "nombres", "plaza_puerto")

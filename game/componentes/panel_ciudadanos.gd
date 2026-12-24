@@ -312,7 +312,7 @@ func _lectura() -> void:
 		_texto(v, Idioma.t(String(TextosCiudadanos.DECIDE[d["decide"]])), 13, false, Tema.GRIS_CLARO)
 	for o in TextosCiudadanos.opciones(motor, _carta):
 		_opcion(v, o)
-	if t == "nombres":
+	if t == "nombres" and motor.mod.ciudadanos.escribe_nombre():
 		_propio(v)
 	var b := Tema.boton(Idioma.t("Dejar para después"), Tema.PANEL.lightened(0.12), Tema.TEXTO, 13, 48)
 	b.name = "Atras"
