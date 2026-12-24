@@ -44,7 +44,7 @@ static func _respuesta(v: CarreraVida, perfil: String, id: String, s: int) -> in
 static func _foco(v: CarreraVida, perfil: String, s: int) -> String:
 	var fv := CarreraLiceo.focos(v)
 	var sem := int(v.st["liceo"]["sem"])
-	var lista: Array = {"estudioso": ["estudiar", "estudiar", "preu", "estudiar"], "estudia_mitad": ["estudiar", "preu", "amigos", "estudiar"],
+	var lista: Array = {"estudioso": ["estudiar", "estudiar", "preu", "estudiar"], "estudia_mitad": ["estudiar", "preu", "preu", "estudiar"],
 		"politico": ["debate", "delegado", "barrio", "debate"], "todo": ["estudiar", "debate", "barrio", "amigos", "preu", "deporte"],
 		"flojo": ["amigos"], "flojo_falla": ["amigos", "deporte"]}.get(perfil, fv.keys())
 	if float(v.st["bienestar"]) < 30.0 and perfil != "azar":
@@ -64,7 +64,7 @@ static func jugar_liceo(v: CarreraVida, perfil: String, s: int) -> void:
 			"infancia", "evento":
 				var e := CarreraLiceo.escena(v)
 				var n := (e["opciones"] as Array).size()
-				var idx := {"estudioso": 2, "politico": 0, "flojo": 1, "flojo_falla": 1}.get(perfil, _h(s, String(e["id"])) % n) as int
+				var idx := {"estudioso": 2, "estudia_mitad": 2, "politico": 0, "flojo": 1, "flojo_falla": 1}.get(perfil, _h(s, String(e["id"])) % n) as int
 				CarreraLiceo.decidir(v, String(e["id"]), mini(idx, n - 1))
 			"pregunta":
 				CarreraLiceoPaes.responder(v, String(L["pregunta"]), _respuesta(v, perfil, String(L["pregunta"]), s))
@@ -195,7 +195,7 @@ func _adulto_igual(datos: Dictionary) -> void:
 
 
 func _perfiles(datos: Dictionary) -> void:
-	## (4) Siete perfiles de jugador, tres orígenes y ocho semillas: todos se gradúan con un camino; el resumen va al informe.
+	## (4) Siete perfiles de jugador, tres orígenes y cuarenta semillas: todos se gradúan con un camino; el resumen va al informe.
 	var lic: Dictionary = datos["carrera_liceo"]
 	var cortes: Dictionary = lic["paes"]["cortes"]
 	for perfil in PERFILES:
@@ -209,7 +209,7 @@ func _perfiles(datos: Dictionary) -> void:
 		var red := 0.0
 		var n := 0
 		for origen in ["bajos", "medios", "altos"]:
-			for s in range(8):
+			for s in range(40):
 				var semilla := 500 + s * 13
 				var v := _vida_liceo(datos, semilla, origen)
 				var rep0 := float(v.st["reputacion"])
@@ -240,6 +240,8 @@ func _perfiles(datos: Dictionary) -> void:
 			("%d %%" % roundi(100.0 * ceal_ganados / ceal_postulo)) if ceal_postulo > 0 else "no postula", str(snappedf(rep / n, 0.1)), str(snappedf(red / n, 0.1))])
 		if perfil == "estudioso":
 			_check(derecho * 2 > n, "estudiar y responder bien abre Derecho a la mayoría (%d de %d)" % [derecho, n])
+		if perfil == "estudia_mitad":
+			_check(derecho * 10 >= n * 6 and derecho * 20 <= n * 19, "estudiar mucho y responder la mitad abre Derecho cerca de 8 de cada 10 veces (%d de %d)" % [derecho, n])
 		if perfil == "flojo_falla":
 			_check(derecho == 0, "sin esfuerzo no se entra a Derecho")
 		if perfil == "politico":
