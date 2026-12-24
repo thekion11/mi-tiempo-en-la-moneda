@@ -41,15 +41,18 @@ static func definicion(m: MotorTurno, id: String) -> Dictionary:
 
 
 static func sembrados(m: MotorTurno) -> Dictionary:
-	## Indicadores de la economía con cifra de la época que trae el escenario ({id: true}).
+	## Indicadores de la economía con cifra de la época que trae el escenario ({id: true}). Los de `sin_empuje` (data/epocas/indice.json ›
+	## escenario.economia, §C5-7) no cuentan: el escenario los siembra en la media del juego, sin cifra de la época.
 	var esc: Variant = m.estado.partido.get("escenario")
 	if not (esc is Dictionary) or not ((esc as Dictionary).get("economia") is Dictionary):
 		return {}
 	var ind: Variant = esc["economia"].get("indicadores")
+	var sin: Array = Epoca.indice().get("escenario", {}).get("economia", {}).get("sin_empuje", [])
 	var out := {}
 	if ind is Dictionary:
 		for k in ind:
-			out[String(k)] = true
+			if not sin.has(String(k)):
+				out[String(k)] = true
 	return out
 
 

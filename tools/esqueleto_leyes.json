@@ -6667,7 +6667,6 @@
 "/economia/recaudacion/peso_consumo": "num",
 "/economia/recaudacion/peso_crecimiento": "num",
 "/economia/recaudacion/tope_semanal": "num",
-"/economia/pantalla_cada": "num",
 "/economia/semanas_informe": "num",
 "/economia/semanas_proyeccion": "num",
 "/economia/texto_ilustrativo": "texto",
