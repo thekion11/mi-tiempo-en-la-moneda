@@ -1,0 +1,45 @@
+name: ruido
+on:
+  push:
+    branches: ['prueba/ruido-velocidad']
+jobs:
+  ruido:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        maquina: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      GODOT_VERSION: "4.7.2-stable"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip
+          sudo mv "Godot_v${GODOT_VERSION}_linux.x86_64" /usr/local/bin/godot
+          rm godot.zip
+          pip install scons
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            nativo/godot-cpp
+            nativo/.sconsign*.dblite
+          key: nativo-linux-debug-${{ hashFiles('tools/nativo/obtener_godot_cpp.sh', 'nativo/SConstruct') }}
+      - run: bash tools/nativo/compilar.sh linux template_debug
+      - run: |
+          grep -m1 "model name" /proc/cpuinfo
+          godot --headless --import --path . > /dev/null 2>&1 || true
+          mkdir -p /tmp/t /tmp/p1 /tmp/p2
+          for x in A B L4 L8 L12; do cp -r . /tmp/t/$x; done
+          bash tools/lento.sh /tmp/t/L4 4000; bash tools/lento.sh /tmp/t/L8 8000; bash tools/lento.sh /tmp/t/L12 12000
+          godot --headless --path /tmp/t/A -s tests/medir_velocidad.gd -- preparar /tmp/p1 | tail -1
+          godot --headless --path /tmp/t/A -s tests/medir_velocidad.gd -- preparar /tmp/p2 200 | tail -1
+          m() { echo "R $1 $(godot --headless --path /tmp/t/$2 -s tests/medir_velocidad.gd -- medir $3 | grep VELOCIDAD)"; }
+          for r in 1 2 3 4 5 6; do
+            m A A /tmp/p1; m B B /tmp/p1; m L4 L4 /tmp/p1; m L8 L8 /tmp/p1; m L12 L12 /tmp/p1; m S A /tmp/p2
+            m S A /tmp/p2; m L12 L12 /tmp/p1; m L8 L8 /tmp/p1; m L4 L4 /tmp/p1; m B B /tmp/p1; m A A /tmp/p1
+          done
