@@ -17,6 +17,7 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 	var sc := ScrollContainer.new()
 	sc.name = "DeslizarCiencia"
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_ALWAYS  # el árbol siempre es más alto: sin esto se acomoda y se dibuja dos veces, antes y después de que salga la barra
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.follow_focus = true
 	sc.custom_minimum_size.y = 150.0
@@ -36,6 +37,9 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 	col.add_child(FilasUI.nota("Programas, plazos y costos ilustrativos."))
 	sc.add_child(col)
 	raiz.add_child(sc)
+	var dibujar := func() -> void: arbol.mostrar_hasta(float(sc.scroll_vertical) + sc.get_viewport_rect().size.y)
+	sc.get_v_scroll_bar().value_changed.connect(func(_y: float) -> void: dibujar.call())
+	sc.resized.connect(dibujar)
 	arbol.acomodado.connect(func() -> void: _al_abrir.call_deferred(sc, arbol, volver), CONNECT_ONE_SHOT)
 	return raiz
 

@@ -1242,6 +1242,41 @@
 
 - `static leer(m: MotorTurno, desde: int, cats: Dictionary) -> Array[Dictionary]` — Hechos de las acciones de gobierno del registro desde `desde`. `cats` recibe {categoría: cartas jugadas}. Los hechos sin nombre
 
+## `HojaDeRuta` (`sim/hoja_de_ruta.gd`)
+
+- `hay() -> bool` — Época histórica (escenario importado de data/epocas o con su propio calendario): la hoja de ruta se apaga.
+- `historico() -> bool` — Época histórica (escenario importado de data/epocas o con su propio calendario): la hoja de ruta se apaga.
+- `abierta() -> bool` — Gobernando y desde la semana de apertura.
+- `paso(id: String) -> Dictionary` — Ids de los caminos («camino») o de las ramas abiertas («rama»), en el orden de los datos.
+- `caminos(tipo: String) -> Array[String]` — Ids de los caminos («camino») o de las ramas abiertas («rama»), en el orden de los datos.
+- `pasos_de(camino_id: String) -> Array` — Ids del camino o rama, por nivel.
+- `camino() -> String` — Camino elegido en este gobierno ("" si aún no).
+- `activo() -> String` — Paso en curso ("" si ninguno).
+- `espera() -> int` — Semanas sin avanzar que quedan tras cambiar de camino.
+- `hechos() -> Array` — Pasos terminados en este gobierno que dan sus reglas.
+- `perdidos() -> Array` — Pasos terminados del camino que dejaste (sin reglas).
+- `avance(id: String) -> int` — Semanas avanzadas del paso.
+- `total_semanas(id: String) -> int` — Semanas que toma el paso (fijadas al empezar).
+- `semanas_restantes(id: String) -> int` — Semanas que le faltan al paso.
+- `cambios_restantes() -> int` — Cambios de camino que quedan.
+- `sin_capital() -> bool` — Caminos cuya huella sigue en este gobierno (terminados en un gobierno anterior).
+- `huellas() -> Array[String]` — Caminos cuya huella sigue en este gobierno (terminados en un gobierno anterior).
+- `distancia(camino_id: String) -> float` — Distancia entre los ejes de tu partido y los del camino (las ramas no tienen ejes: 0).
+- `afinidad(camino_id: String) -> String` — «cerca» (pasos más cortos), «lejos» (cada paso cuesta cohesión) o "".
+- `duracion(id: String) -> int` — Semanas que toma el paso para este partido (con la afinidad); el adelantado se ve en el avance inicial.
+- `estado_de(id: String) -> String` — «hecho», «perdido» (de un camino que dejaste), «en_curso», «sin_capital», «detenido» (con avance, sin correr), «disponible»,
+- `faltan(id: String) -> Array[Dictionary]` — Lo que falta para empezar el paso, para la interfaz: {tipo: "semana", valor} | {tipo: "paso", ids: [...]} | {tipo: "pide", campo, valor, actual}.
+- `adelantado(id: String) -> bool` — ¿Parte por la mitad?
+- `verificar_inicio(id: String) -> Dictionary` — ¿Se puede empezar (o retomar) el paso ahora? {ok} o {ok: false, razon[, falta]}.
+- `iniciar(id: String) -> Dictionary` — Empieza (o retoma) un paso. Si otro corría, queda detenido con su avance. El primer paso de un camino cierra los otros tres.
+- `pausar() -> Dictionary` — Detiene el paso en curso sin perder lo avanzado (deja de cobrar capital).
+- `verificar_cambio(nuevo: String) -> Dictionary` — ¿Se puede cambiar al camino `nuevo` ahora? {ok} o {ok: false, razon}.
+- `cambiar(nuevo: String) -> Dictionary` — Cambia de camino (una vez por gobierno): cuesta capital y cohesión, unas semanas sin avanzar, y los pasos del camino viejo dejan de dar sus reglas.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo ruta.
+- `amanecer() -> void` — Cada semana de gobierno: una resta y una comparación (o nada si no hay paso). Nunca recorre el catálogo ni lee el resumen.
+- `eventos_semana() -> Array[Dictionary]` — Titulares de los pasos que terminaron en el amanecer de esta semana: avisos menores (la cinta del noticiero), no pantallas.
+- `fuentes_reglas() -> Array` — Para ReglasVigentes: reglas de los pasos hechos en este gobierno y huellas de gobiernos anteriores.
+
 ## `Huella` (`sim/huella.gd`)
 
 - `static texto(v: Variant) -> String` — Representación textual estable (claves ordenadas) de cualquier valor, para hashear sin depender del orden de los diccionarios.

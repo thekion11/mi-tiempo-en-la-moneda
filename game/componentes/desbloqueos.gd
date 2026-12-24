@@ -19,6 +19,7 @@ const TEXTOS := {
 	"nombramientos": ["Nombramientos", "En Gabinete › Nombramientos eliges a los altos directivos públicos: cada uno mejora un área."],
 	"empresas": ["Empresas del Estado", "En Gabinete › Hacienda, el botón Empresas del Estado muestra cómo rinden Codelco, ENAP y las demás."],
 	"ciencia": ["Ciencia", "En Gabinete › Ciencia investigas tecnologías que dan cartas permanentes."],
+	"ruta": ["Hoja de ruta", "En Gabinete › Hoja de ruta eliges qué tipo de gobierno quieres ser: metas que toman semanas y cambian las reglas."],
 }
 const PESTANA := {"redes": "Mapa"}  # textos que no empiezan con «En <pestaña> ›» (R12: el botón Redes vive sobre el mapa)
 
