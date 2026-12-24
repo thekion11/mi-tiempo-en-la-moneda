@@ -91,7 +91,7 @@ func _revisar(raiz: Node, paso: String) -> void:
 		if t.strip_edges() == "" or _vistos.has(t) or _dentro_de_carta(c):
 			continue
 		_vistos[t] = true
-		var s := sospechosas(t, _palabras)
+		var s := sospechosas(t.replace(ProjectSettings.globalize_path("user://"), " "), _palabras)  # la carpeta de datos («…/tmp.8Y4…/Presidente de Chile/») no es texto
 		if s.size() >= 2 or (s.size() == 1 and t.split(" ", false).size() <= 3):  # dos palabras del español, o una en un rótulo corto
 			_fallos.append("[%s] %s  ← %s" % [paso, t.replace("\n", " / ").left(160), ", ".join(s)])
 

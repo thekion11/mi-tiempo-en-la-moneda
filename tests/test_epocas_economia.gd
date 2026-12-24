@@ -78,7 +78,9 @@ func _todos(datos: Dictionary) -> void:
 			_check(String(eco.get("contexto", "")).length() <= int(r["max_contexto_economia"]), "%s: contexto dentro del largo" % g["id"])
 			var serie: Variant = (g["economia"] as Dictionary).get("inflacion_anual")
 			var baja := String(g["economia"].get("inflacion_confiabilidad", "") if g["economia"].get("inflacion_confiabilidad") is String else "").begins_with("baja")
-			if eco.has("indicadores"):
+			var inds: Dictionary = eco.get("indicadores", {})
+			_check((anio < 2026) == (inds.has("desempleo") and inds["desempleo"]["inicial"] == inds["desempleo"]["media"]), "%s: antes de hoy el desempleo parte en su media, no con el dato de hoy" % g["id"])
+			if inds.has("inflacion"):
 				sembrados += 1
 				var x: Dictionary = eco["indicadores"]["inflacion"]
 				if x.has("max"):  # ronda 2: la mecánica de la época (tools/epocas_mecanicas.json) le da su propio techo (la Unidad Popular)

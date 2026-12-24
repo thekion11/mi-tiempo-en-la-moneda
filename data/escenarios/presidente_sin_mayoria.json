@@ -85,6 +85,177 @@
   },
   "eventos": [
     {
+      "id": "esc_psm_dilema",
+      "tipo": "programado",
+      "etapa": "gobierno",
+      "dia_objetivo": 1,
+      "hora_etiqueta": "08:00",
+      "titulo": "La silla del Senado",
+      "descripcion": "Hoy se elige la presidencia del Senado y tus votos no alcanzan para ganarla, pero sí para decidir quién la gana.",
+      "familia": "politica",
+      "opciones": [
+        {
+          "texto": "Dársela al centro independiente",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": 4
+            },
+            {
+              "ind": "cohesion",
+              "delta": -4
+            }
+          ],
+          "cadena": {
+            "evento": "esc_psm_centro",
+            "semanas": 7
+          }
+        },
+        {
+          "texto": "Pelearla con tu propia carta",
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": 4
+            },
+            {
+              "ind": "capital",
+              "delta": -5
+            }
+          ],
+          "cadena": {
+            "evento": "esc_psm_sola",
+            "semanas": 6
+          }
+        },
+        {
+          "texto": "Ofrecérsela a la oposición a cambio de calma",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": 2
+            },
+            {
+              "ind": "cohesion",
+              "delta": -3
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 2
+            }
+          ],
+          "cadena": {
+            "evento": "esc_psm_centro",
+            "semanas": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "esc_psm_centro",
+      "tipo": "cadena",
+      "etapa": "gobierno",
+      "hora_etiqueta": "10:00",
+      "titulo": "Desde la presidencia del Senado fijan el orden",
+      "descripcion": "Tus proyectos aparecen al final de la tabla. «Es por orden alfabético», dicen.",
+      "familia": "politica",
+      "opciones": [
+        {
+          "texto": "Cambiarle el nombre a tu ley para que empiece con A",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 3
+            },
+            {
+              "ind": "capital",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "texto": "Sentarse a ordenar la tabla en conjunto",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -3
+            },
+            {
+              "ind": "riesgo_ejecucion",
+              "delta": -2
+            },
+            {
+              "ind": "cohesion",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "texto": "Reclamar por la prensa",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 1
+            },
+            {
+              "ind": "capital",
+              "delta": -4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "esc_psm_sola",
+      "tipo": "cadena",
+      "etapa": "gobierno",
+      "hora_etiqueta": "10:00",
+      "titulo": "Perdiste por dos votos",
+      "descripcion": "Tu bancada peleó hasta el final y quedó orgullosa. Ahora nadie más te contesta el teléfono.",
+      "familia": "politica",
+      "opciones": [
+        {
+          "texto": "Ir a la oficina de cada bancada con café",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": 3
+            },
+            {
+              "ind": "cohesion",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "texto": "Hablarle directo a la gente cada semana",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 3
+            },
+            {
+              "ind": "capital",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "texto": "Esperar a que te necesiten",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -3
+            },
+            {
+              "ind": "cohesion",
+              "delta": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "esc_psm_condiciones",
       "tipo": "programado",
       "etapa": "gobierno",
