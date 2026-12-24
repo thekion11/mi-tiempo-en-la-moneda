@@ -73,7 +73,7 @@ var _sin_fuentes := false  # la caché es la de ninguna fuente activa (reformas,
 func _todas() -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()
 	var ex := _m.estado.extra
-	if _sin_fuentes and _hay_firma and not (ex.has("inst") or ex.has("tec") or ex.has("legado_activo")):  # lo común: siguen sin haber fuentes (se lee del estado, sin caché que pueda quedar vieja)
+	if _sin_fuentes and _hay_firma and not (ex.has("inst") or ex.has("tec") or ex.has("legado_activo") or ex.has(HojaDeRuta.MODULO)):  # lo común: siguen sin haber fuentes (se lee del estado, sin caché que pueda quedar vieja; §HR: la hoja de ruta es una fuente)
 		var h: Variant = ex.get("habilidad")
 		if h == null or not (h.has("temp") or h.get("nodos", _VACIA)):  # sin poderes en efecto ni nodos (un arreglo vacío es falso)
 			return _cache
