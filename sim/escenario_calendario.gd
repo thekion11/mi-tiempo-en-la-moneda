@@ -29,6 +29,11 @@ static func hay(e: Dictionary) -> bool:
 	return e.get(CAMPO) is Dictionary and not (e[CAMPO] as Dictionary).is_empty()
 
 
+static func otro_tiempo(esc: Variant) -> bool:
+	## ¿La partida empieza en otra fecha que la del juego? Los sistemas con textos de hoy (indultos §IN, cartas §VC) no aparecen ahí.
+	return esc is Dictionary and hay(esc)
+
+
 static func forma_valida(e: Dictionary) -> bool:
 	## Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
 	return not e.has(CAMPO) or e[CAMPO] is Dictionary

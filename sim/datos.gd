@@ -73,7 +73,7 @@ static func huella(d: Dictionary) -> String:
 const SOLO_PRESENTACION: Array[String] = ["tutorial_progresivo", "desenlaces", "logros_carrera", "desafio_semanal", "compartir_final", "modo_historia"]
 
 
-const EXTRAS: Array[String] = ["cartas_reales.json", "cartas_curadas.json", "juego_eventos_reales.json", "geo/grafo_urbano.json", "sectra_planes.json", "campana_mazo.json", "debate_memoria.json", "oposicion_gobierno.json", "crisis_largas.json", "eventos_crisis.json"]
+const EXTRAS: Array[String] = ["cartas_reales.json", "cartas_curadas.json", "juego_eventos_reales.json", "geo/grafo_urbano.json", "sectra_planes.json", "campana_mazo.json", "debate_memoria.json", "oposicion_gobierno.json", "crisis_largas.json", "eventos_crisis.json", "indultos.json"]
 
 
 static func clave_archivos(base: String = "res://data/") -> String:

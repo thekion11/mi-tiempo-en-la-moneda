@@ -92,7 +92,7 @@ func amanecer() -> void:
 func _nuevo(_m: MotorTurno, c: Dictionary, viejo: Dictionary, sem: int) -> Dictionary:
 	## Estado del gobierno que empieza: lo pendiente del anterior no sigue; los casos ya vistos no se repiten en la carrera.
 	var r: Dictionary = c["reglas"]
-	var s := {"c": _m.estado.ciclo, "off": not bool(r["activo"]) or EpocaModos.de_epoca(_m.estado.partido.get("escenario")),
+	var s := {"c": _m.estado.ciclo, "off": not bool(r["activo"]) or EscenarioCalendario.otro_tiempo(_m.estado.partido.get("escenario")),
 		"prox": sem + int(r["primera_semana"]) - 1 + roundi(azar("inicio:%d" % _m.estado.ciclo) * float(r["azar_semanas"])),
 		"act": {}, "esp": [], "v": viejo.get("v", {}), "h": []}
 	_m.estado.extra[MODULO] = s
