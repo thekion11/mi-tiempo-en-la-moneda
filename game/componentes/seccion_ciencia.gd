@@ -1,78 +1,156 @@
 class_name SeccionCiencia
 extends RefCounted
 ## Investigación de tecnologías en la pestaña «Ciencia» del panel Gabinete (V3-25) (docs/DISENO_SISTEMAS_V3.md §B, V3-24; autorizado por el dueño el
-## 4-dic-2026). Lista por rama con el estado de cada programa, semanas y costo semanal; iniciar o cancelar. Solo lee y llama a motor.mod.tecnologias.
+## 4-dic-2026). Arriba, siempre a la vista, los cupos y los programas en curso; debajo se desliza el árbol (ArbolTecnologias). Un toque en un nodo
+## abre su detalle (DetalleTecnologia), que es donde se investiga o se cancela. Solo lee y llama a motor.mod.tecnologias.
+
+static var _volver: Dictionary = {}  # tras investigar o cancelar el panel se rehace: por dónde iba la lista y qué nodo se tocó
 
 
 static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> Control:
 	var mt := motor.mod.tecnologias
-	var cfg: Dictionary = motor.catalogo_leyes.get("tecnologias", {})
-	var col := FilasUI.col(6)
-	col.name = "SeccionCiencia"
-	col.add_child(Tema.etiqueta("Ciencia e innovación", 15, Tema.TEXTO, true))
-	col.add_child(Tema.etiqueta(Idioma.t("Financia programas de investigación: al terminar desbloquean cartas y empujan la economía. %d a la vez; cancelar no devuelve lo gastado.") % mt.cupos(), 11, Tema.TEXTO_SUAVE))
-	var cupo := Tema.etiqueta(Idioma.t("En curso: %d de %s") % [mt.activos().size(), Tema.cuantos(mt.cupos(), "programa", "programas")], 12, Tema.ORO, true)
-	cupo.name = "CuposCiencia"
-	col.add_child(cupo)
-	var hab: Dictionary = motor.catalogo_leyes.get("puntos_habilidad", {}).get("nodos", {}).get("ges_ciencia", {})
-	if not hab.is_empty() and not motor.mod.habilidad.comprados().has("ges_ciencia"):
-		col.add_child(Tema.etiqueta(Idioma.t("El nodo «%s» del árbol de habilidades abre un segundo programa a la vez.") % Idioma.t(String(hab["nombre"])), 11, Tema.TEXTO_SUAVE))
-	var lab: Dictionary = motor.catalogo_leyes.get("puntos_habilidad", {}).get("nodos", {}).get("ges_laboratorio", {})
-	if not lab.is_empty() and not motor.mod.habilidad.comprados().has("ges_laboratorio"):  # §R14
-		col.add_child(Tema.etiqueta(Idioma.t("El nodo «%s» abre un tercer programa a la vez y la rama Frontera.") % Idioma.t(String(lab["nombre"])), 11, Tema.TEXTO_SUAVE))
-	var ramas: Dictionary = cfg["ramas"]
-	for rama in ramas:
-		col.add_child(Tema.etiqueta(String(ramas[rama]).to_upper(), 10, Tema.ORO, true))
-		for t: Dictionary in cfg["catalogo"]:
-			if String(t["rama"]) == String(rama):
-				col.add_child(_fila(motor, t, avisar, al_cambio))
+	var volver := _volver
+	_volver = {}
+	var raiz := FilasUI.col(8)
+	raiz.name = "SeccionCiencia"
+	raiz.size_flags_vertical = Control.SIZE_EXPAND_FILL  # llena el panel: solo se desliza el árbol, no los cupos
+	var sc := ScrollContainer.new()
+	sc.name = "DeslizarCiencia"
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.follow_focus = true
+	sc.custom_minimum_size.y = 150.0
+	var abrir := func(id: String) -> void: _abrir(raiz, sc, motor, id, avisar, al_cambio)
+	raiz.add_child(_arriba(motor, abrir))
+	var col := FilasUI.col(10)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var arbol := ArbolTecnologias.crear(motor, abrir)
+	col.add_child(Tema.etiqueta("Al terminar, cada programa desbloquea cartas y empuja la economía. Toca una tecnología para ver su detalle y sus conexiones; el ícono en su borde avisa que se conecta con otra rama.", 11, Tema.TEXTO_SUAVE))
+	col.add_child(_atajos(arbol, sc))
+	col.add_child(arbol)
+	var nodos: Dictionary = motor.catalogo_leyes.get("puntos_habilidad", {}).get("nodos", {})
+	if nodos.has("ges_ciencia") and not motor.mod.habilidad.comprados().has("ges_ciencia"):
+		col.add_child(Tema.etiqueta(Idioma.t("El nodo «%s» del árbol de habilidades abre un segundo programa a la vez.") % Idioma.t(String(nodos["ges_ciencia"]["nombre"])), 11, Tema.TEXTO_SUAVE))
+	if nodos.has("ges_laboratorio") and not motor.mod.habilidad.comprados().has("ges_laboratorio"):  # §R14
+		col.add_child(Tema.etiqueta(Idioma.t("El nodo «%s» abre un tercer programa a la vez y la rama Frontera.") % Idioma.t(String(nodos["ges_laboratorio"]["nombre"])), 11, Tema.TEXTO_SUAVE))
 	col.add_child(FilasUI.nota("Programas, plazos y costos ilustrativos."))
-	return FilasUI.tarjeta(col, Tema.PANEL, Color(0, 0, 0, 0))
+	sc.add_child(col)
+	raiz.add_child(sc)
+	arbol.acomodado.connect(func() -> void: _al_abrir.call_deferred(sc, arbol, volver), CONNECT_ONE_SHOT)
+	return raiz
 
 
-static func _fila(motor: MotorTurno, t: Dictionary, avisar: Callable, al_cambio: Callable) -> Control:
-	var mt := motor.mod.tecnologias
-	var id := String(t["id"])
-	var est := mt.estado_de(id)
-	var costo := Idioma.t("≈ US$%d M") % roundi(UnidadFiscal.a_musd(motor.catalogo_leyes, float(t["costo_fiscal_semanal"])))
-	var linea := ""
-	match est:
-		"completa":
-			linea = Idioma.t("Completada")
-		"activa":
-			linea = Idioma.t("En curso · faltan %s · tocar para cancelar") % Tema.cuantos(mt.semanas_restantes(id), "semana", "semanas")
-		"bloqueada":
-			linea = Idioma.t("Requiere: %s") % ", ".join(_tr(mt.faltan(id)))  # §R14: qué falta, con nombre
-		_:
-			linea = Idioma.t("%s · %s por semana") % [Tema.cuantos(int(t["semanas"]), "semana", "semanas"), costo]
-	var detalle := Idioma.t(String(t.get("texto", "")))
-	var eco: Dictionary = t.get("reglas", {}).get("economia_semanal", {})
-	if not eco.is_empty():  # §R8: efecto económico que dura mientras la tecnología esté completa
-		var nombres: Array[String] = []
-		for ind in motor.catalogo_leyes["economia"]["indicadores"]:
-			if eco.has(String(ind["id"])):
-				nombres.append(Idioma.t(String(ind["nombre"])))
-		detalle += " " + Idioma.t("Empuja cada semana: %s.") % ", ".join(nombres)
-	var abre := mt.abre(id)
-	if not abre.is_empty():  # §R14: qué abre cada tecnología
-		detalle += " " + Idioma.t("Abre: %s.") % ", ".join(_tr(abre))
-	var b := Tema.boton("%s\n%s\n%s" % [Idioma.t(String(t["nombre"])), detalle, linea], Tema.PANEL.lightened(0.08) if est == "disponible" or est == "activa" else Tema.PANEL, Tema.TEXTO if est != "bloqueada" else Tema.TEXTO_SUAVE, 12, 72)
-	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	b.name = "Tec_" + id
-	b.set_meta("tec", id)
-	b.disabled = est == "completa" or est == "bloqueada"
-	b.pressed.connect(func() -> void:
-		var r := mt.cancelar(id) if mt.estado_de(id) == "activa" else mt.iniciar(id)
-		if not bool(r.get("ok", false)):
-			avisar.call(Razones.texto(r))
-			return
-		Feedback.sonar("decision")
+static func _al_abrir(sc: ScrollContainer, arbol: ArbolTecnologias, volver: Dictionary) -> void:
+	## Con el árbol ya medido: vuelve a donde estaba, o va a lo recién completado, y recién entonces entra lo que se ve.
+	if not is_instance_valid(sc) or not sc.is_inside_tree():
+		return
+	await sc.get_tree().process_frame
+	if not is_instance_valid(sc) or not is_instance_valid(arbol):
+		return
+	var tocado: Control = arbol.nodos.get(String(volver.get("tec", "")), null)
+	if not volver.is_empty():
+		sc.scroll_vertical = int(volver["y"])
+		if tocado != null:
+			Movimiento.latido(tocado, 1.06)
+			if Disposicion.escritorio:
+				tocado.grab_focus()
+	else:
+		if not arbol.recientes.is_empty():
+			ir_a(sc, arbol.nodos[arbol.recientes[0]], false)
+		arbol.entrar()
+	arbol.celebrar()
+
+
+static func ir_a(sc: ScrollContainer, c: Control, suave: bool = true) -> void:
+	## Desliza la lista hasta dejar `c` cerca del borde de arriba.
+	var y := maxi(0, roundi(c.get_global_rect().position.y - sc.get_global_rect().position.y) + sc.scroll_vertical - 24)
+	if suave and Movimiento.intenso():
+		sc.create_tween().tween_property(sc, "scroll_vertical", y, Movimiento.BASE + 0.1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	else:
+		sc.scroll_vertical = y
+
+
+static func _abrir(raiz: Control, sc: ScrollContainer, motor: MotorTurno, id: String, avisar: Callable, al_cambio: Callable) -> void:
+	var d := DetalleTecnologia.crear(motor, id, avisar, func(tec: String) -> void:
+		if is_instance_valid(sc):
+			_volver = {"tec": tec, "y": sc.scroll_vertical}
 		al_cambio.call())
-	return b
+	d.cerrado.connect(func(_tec: String) -> void:
+		var n := raiz.find_child("Tec_" + id, true, false) as Control if is_instance_valid(raiz) else null
+		if n != null and Disposicion.escritorio:  # el foco vuelve al nodo que lo abrió
+			n.grab_focus.call_deferred())
+	var id_d := d.get_instance_id()  # por número: el detalle suele cerrarse mucho antes que la sección
+	raiz.tree_exiting.connect(func() -> void:
+		if is_instance_id_valid(id_d):
+			(instance_from_id(id_d) as Node).queue_free(), CONNECT_ONE_SHOT)
+	var panel: Control = raiz
+	while panel.get_parent() is Control and not (panel is PanelGestion):
+		panel = panel.get_parent()
+	HojasGestion.montar(raiz, d)
+	if not panel.is_ancestor_of(d):
+		d.desde(panel)
 
 
-static func _tr(lista: Array) -> PackedStringArray:
-	var res := PackedStringArray()
-	for x in lista:
-		res.append(Idioma.t(String(x)))
-	return res
+static func _arriba(motor: MotorTurno, abrir: Callable) -> Control:
+	## Cupos en uso y programas en curso: una ficha por cupo, tocable si tiene programa.
+	var mt := motor.mod.tecnologias
+	var col: BoxContainer = HBoxContainer.new() if Disposicion.activa() else VBoxContainer.new()
+	col.add_theme_constant_override("separation", 12 if col is HBoxContainer else 6)
+	var cupo := Tema.etiqueta(Idioma.t("En curso: %d de %s") % [mt.activos().size(), Tema.cuantos(mt.cupos(), "programa", "programas")], 13, Tema.ORO, true)
+	cupo.name = "CuposCiencia"
+	cupo.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	if col is HBoxContainer:
+		cupo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_child(cupo)
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 6)
+	var ids: Array = mt.activos().keys()
+	for i in range(maxi(mt.cupos(), ids.size())):
+		if i >= ids.size():
+			fila.add_child(_libre())
+			continue
+		var f := FichaPrograma.crear(mt, String(ids[i]))
+		f.pressed.connect(func() -> void: abrir.call(String(ids[i])))
+		fila.add_child(f)
+	fila.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fila.size_flags_stretch_ratio = 3.0
+	col.add_child(fila)
+	return FilasUI.tarjeta(col, FilasUI.HONDO, Tema.ORO.darkened(0.35))
+
+
+static func _libre() -> Control:
+	## Cupo sin programa: hueco punteado.
+	var l := Tema.etiqueta("Cupo libre", 11, Tema.TEXTO_SUAVE)
+	l.custom_minimum_size = Vector2(Tema.TACTIL, 48.0)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.draw.connect(func() -> void:
+		var r := Rect2(Vector2.ONE, l.size - Vector2(2, 2))
+		var q := [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]
+		for i in range(4):
+			l.draw_dashed_line(q[i], q[(i + 1) % 4], MarcaTecnologia.APAGADO, 1.5, 6.0))
+	return l
+
+
+static func _atajos(arbol: ArbolTecnologias, sc: ScrollContainer) -> Control:
+	## Un botón por rama que lleva a su bloque.
+	var fila := HBoxContainer.new()
+	fila.name = "AtajosRamas"
+	fila.add_theme_constant_override("separation", 6)
+	for rama in arbol.trazado.ramas:
+		var b := Button.new()
+		b.name = "IrRama_" + rama
+		b.custom_minimum_size = Vector2(Tema.TACTIL, Tema.TACTIL)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		for s in ["normal", "hover", "pressed"]:
+			b.add_theme_stylebox_override(s, Tema.caja(Tema.PANEL.lightened(0.12) if s == "hover" else Tema.PANEL, 12))
+		b.add_theme_stylebox_override("focus", Tema.foco())
+		b.draw.connect(func() -> void: MarcaTecnologia.icono(b, rama, b.size * 0.5, 24.0, MarcaTecnologia.color_rama(rama)))
+		var cab: Control = arbol._cabeceras[rama]
+		b.tooltip_text = Idioma.t("Ir a la rama %s") % String(cab.get_meta("nombre"))
+		b.pressed.connect(func() -> void:
+			ir_a(sc, cab)
+			Movimiento.latido(cab, 1.03))
+		fila.add_child(b)
+	return fila

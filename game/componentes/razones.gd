@@ -254,6 +254,15 @@ const TEXTOS := {
 	"capital_carta_insuficiente": "Te falta capital político para esta carta: júntalo (se recupera cada semana) o elige una que no lo gaste.",
 	"pa_insuficiente": "No te alcanzan los movimientos: termina la semana, delega la carta o elige una más barata.",
 	"ya_ejecutada": "Esa meta ya está en marcha: espera a que termine.",
+	"sin_etapa": "La vida pública después de La Moneda se abre al cerrar un gobierno: termina tu mandato primero.",
+	"etapa_completa": "Tus dos años de vida pública ya terminaron: elige qué ser al dejar La Moneda.",
+	"falta_cierre": "Primero decide cómo cierras ese camino.",
+	"camino_cerrado": "Ese camino ya se cerró: elige otro foco para este trimestre.",
+	"sin_sucesor": "Elige a quién apoyas.",
+	"sin_cierre": "No hay un camino que cerrar ahora: elige el foco del trimestre.",
+	"sin_destino": "Termina tus dos años de vida pública antes de elegir qué ser.",
+	"destino_cerrado": "Ese camino no está a tu alcance: elige otro de la lista.",
+	"version_invalida": "Esa versión de la reforma no existe: elige una sola reelección o sin límite.",
 	"region_invalida": "Esa región no sirve para esta carta: toca otra región en el mapa.",
 	"fuera_de_previa": "Las candidaturas parlamentarias se inscriben solo en la etapa previa, antes de la campaña.",
 	"inscripcion_cerrada": "La inscripción de candidaturas cerró el 18 de agosto (Servel): sigue preparando tus listas con cartas hasta la campaña.",
@@ -341,6 +350,16 @@ const TEXTOS := {
 	"tono_invalido": "Elige una de las respuestas que ofrece la conversación.",
 	"sin_personaje": "Esa persona ya no está en tu equipo ni en el elenco: elige a otra.",
 	"ya_hablaron": "Ya conversaste con esta persona esta semana: vuelve la próxima.",
+	"medios_inactivos": "Los medios solo responden a tus acciones durante el gobierno: vuelve cuando estés en La Moneda.",  # medios interactivos
+	"medios_sin_titular_hostil": "La réplica solo se pide ante un titular en contra de esta semana: espera la próxima edición.",  # medios interactivos
+	"medios_replica_hecha": "Ya pediste réplica a este medio esta semana: vuelve la próxima.",  # medios interactivos
+	"medios_tope_semana": "Ya usaste esa acción con los medios esta semana: vuelve la próxima.",  # medios interactivos
+	"medios_sin_movimientos": "No te quedan movimientos esta semana: termina la semana y vuelve con movimientos nuevos.",  # medios interactivos
+	"medios_sin_filtracion": "No hay filtración por responder: sigue con tus cartas.",  # medios interactivos
+	"medios_respuesta_invalida": "Elige desmentir, explicar con datos o no responder.",  # medios interactivos
+	"medios_medio_invalido": "Ese medio no está en la edición: elige uno de la pestaña Prensa.",  # medios interactivos
+	"medios_sin_caja": "La caja fiscal no alcanza para el avisaje: espera a que se recupere.",  # medios interactivos
+	"medios_avisaje_bloqueado": "El avisaje está en pausa por el escrutinio: espera a que termine la pausa.",  # medios interactivos
 	"gira_no_disponible": "Las giras regionales se hacen durante el gobierno: espera a su tercera semana.",
 	"gira_en_curso": "Ya estás de gira: vuelve a Santiago antes de planear otra.",
 	"gira_reciente": "Acabas de volver de una gira: los pendientes de Santiago te retienen unas semanas. Espera a que se despejen para planear otra.",
@@ -362,6 +381,11 @@ const TEXTOS := {
 	"glosa_ya_respondida": "Ya respondiste la glosa de esa bancada este año: espera el próximo debate del presupuesto.",
 	"glosa_sin_oferta": "Esa bancada no pide glosa en este debate: elige una de la lista.",
 	"glosa_accion_invalida": "Elige aceptar o rechazar la glosa.",
+	"indulto_sin_carpeta": "Esa carpeta ya se cerró: la próxima llega en unos meses.",
+	"ciudadanos_cerrada": "Esa carta ya no espera respuesta.",
+	"ciudadanos_sin_opinion": "De eso no hay una opinión tuya que cambiar: primero opina cuando te lo pregunten.",
+	"ciudadanos_muchos_compromisos": "Ya tienes tres compromisos pendientes: cumple uno antes de prometer otro.",
+	"ciudadanos_nombre": "Ese nombre no cabe en un letrero: usa hasta 24 letras, sin signos raros.",
 	"foco_ya_elegido": "Ya elegiste el foco de esta semana: vuelve a elegir la próxima.",
 	"foco_semana_con_decisiones": "Esta semana ya tiene decisiones en pantalla: el foco se elige en las semanas sin ellas. Vuelve la próxima.",
 	"foco_tema_invalido": "Ese tema no existe: elige uno de los temas de las encuestas.",

@@ -135,6 +135,173 @@
   },
   "eventos": [
     {
+      "id": "esc_cf_dilema",
+      "tipo": "programado",
+      "etapa": "gobierno",
+      "dia_objetivo": 1,
+      "hora_etiqueta": "08:00",
+      "titulo": "Diecinueve llamadas",
+      "descripcion": "Tu primera ley se vota en dos semanas y hacen falta los votos de casi todos. Hay diecinueve teléfonos en la lista y un solo día.",
+      "familia": "politica",
+      "opciones": [
+        {
+          "texto": "Un acuerdo corto con los diez más cercanos",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -4
+            },
+            {
+              "ind": "cohesion",
+              "delta": 2
+            }
+          ],
+          "cadena": {
+            "evento": "esc_cf_diez",
+            "semanas": 6
+          }
+        },
+        {
+          "texto": "Llamar a los diecinueve y ofrecer algo a cada uno",
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": -4
+            },
+            {
+              "ind": "capital",
+              "delta": 3
+            }
+          ],
+          "cadena": {
+            "evento": "esc_cf_cuenta",
+            "semanas": 8
+          }
+        },
+        {
+          "texto": "Presentar la ley igual y que se note quién falta",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 4
+            },
+            {
+              "ind": "capital",
+              "delta": -6
+            }
+          ],
+          "cadena": {
+            "evento": "esc_cf_cuenta",
+            "semanas": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "esc_cf_diez",
+      "tipo": "cadena",
+      "etapa": "gobierno",
+      "hora_etiqueta": "10:00",
+      "titulo": "Los diez piden que el acuerdo sea exclusivo",
+      "descripcion": "Quieren una firma: si buscas votos fuera del grupo, se acaba el trato.",
+      "familia": "politica",
+      "opciones": [
+        {
+          "texto": "Firmar y gobernar con ellos",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": 4
+            },
+            {
+              "ind": "cohesion",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "texto": "Proponer un acuerdo por materias",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -2
+            },
+            {
+              "ind": "riesgo_ejecucion",
+              "delta": 1
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "texto": "Romper y volver a llamar a todos",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -4
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "esc_cf_cuenta",
+      "tipo": "cadena",
+      "etapa": "gobierno",
+      "hora_etiqueta": "10:00",
+      "titulo": "Llega la cuenta de los favores",
+      "descripcion": "Una periodista sumó todo lo que ofreciste en un día. La lista ocupa dos páginas del diario.",
+      "familia": "politica",
+      "opciones": [
+        {
+          "texto": "Publicar tú la lista con sus costos",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 2
+            },
+            {
+              "ind": "capital",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "texto": "Cumplir solo lo que sirva a todos",
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": 2
+            },
+            {
+              "ind": "cohesion",
+              "delta": -3
+            }
+          ]
+        },
+        {
+          "texto": "Cumplir todo",
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": -5
+            },
+            {
+              "ind": "capital",
+              "delta": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "esc_cf_bisagra",
       "tipo": "programado",
       "etapa": "gobierno",

@@ -49,17 +49,19 @@ func amanecer() -> void:
 		st["depositos"] = float(st["depositos"]) + exc
 		e.extra["fees_excedente"] = 0.0
 	var sem := float(_m.catalogo_leyes["empresas_estado"]["semanas_por_anio"])
-	st["monto"] = float(st["monto"]) * (1.0 + float(c["rendimiento_anual"]) / sem)
+	var monto := float(st["monto"]) * (1.0 + float(c["rendimiento_anual"]) / sem)
+	st["monto"] = monto
 	st["ultimo_rescate"] = 0.0
 	var fis := e.ind("fiscal")
-	if fis < float(c["rescate_bajo"]) and float(st["monto"]) > 0.0:
-		var saca := minf(float(c["rescate_hasta"]) - fis, float(st["monto"]))
-		st["monto"] = float(st["monto"]) - saca
+	if fis < float(c["rescate_bajo"]) and monto > 0.0:
+		var saca := minf(float(c["rescate_hasta"]) - fis, monto)
+		monto -= saca
+		st["monto"] = monto
 		st["rescates"] = int(st["rescates"]) + 1
 		st["ultimo_rescate"] = saca
 		_m.fx.sumar_ind("fiscal", saca, String(c["texto_motivo"]))
-	if float(st["monto"]) > float(c["tramo_aprobacion"]):
-		var bono := minf(float(c["aprobacion_semana"]) * float(st["monto"]) / float(c["tramo_aprobacion"]), float(c["tope_aprobacion_semana"]))
+	if monto > float(c["tramo_aprobacion"]):
+		var bono := minf(float(c["aprobacion_semana"]) * monto / float(c["tramo_aprobacion"]), float(c["tope_aprobacion_semana"]))
 		_m.fx.delta_aprobacion(bono, "")
 		_m.fx.anotar("aprobacion", String(c["texto_motivo"]), bono)
 	var dc: Dictionary = c["deuda"]

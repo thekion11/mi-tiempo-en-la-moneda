@@ -14,7 +14,7 @@ static var _rutas := {}  # "carpeta/nombre" -> ruta encontrada o "" (no existe)
 ## Eventos insignia que comparten una ilustración (parte del id -> eventos/<nombre>): se busca después de la del id y antes
 ## de la familia, para no copiar la misma imagen con varios nombres (acusaciones, interpelaciones, incendios, cuentas públicas…).
 const TEMAS := [["acusacion", "acusacion"], ["interpelacion", "interpelacion"], ["terremoto", "terremoto"], ["incendio", "incendio"],
-	["cuenta_publica", "cuenta_publica"], ["evt_elecciones_", "eleccion"]]
+	["cuenta_publica", "cuenta_publica"], ["evt_elecciones_", "eleccion"], ["evt_cad_inc_", "incendio"], ["evt_cad_rec_", "terremoto"]]
 const FOCO := {"eventos/": 0.36, "pantallas/cambio_mando": 0.3, "pantallas/fin_mandato": 0.4, "pantallas/derrota": 0.4}
 
 

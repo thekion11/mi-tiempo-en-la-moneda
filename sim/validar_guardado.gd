@@ -57,8 +57,14 @@ static func partido_valido(p: Variant) -> bool:
 
 
 static func _desafio_valido(d: Variant) -> bool:
-	## Desafío de la semana (DesafioSemanal.partido): semana y modificador como texto; «economia», si está, con números finitos.
+	## Desafío de la semana (DesafioSemanal.partido): semana y modificador como texto; «economia», si está, con números finitos; «crisis»,
+	## si está, {tipo, semana} (v2), y «escenario», el id de la rotación.
 	if not (d is Dictionary) or not (d.get("semana") is String) or not (d.get("modificador") is String):
+		return false
+	var cr: Variant = d.get("crisis", {})  # v2: crisis central {tipo, semana}
+	if not (cr is Dictionary) or (not (cr as Dictionary).is_empty() and not (cr.get("tipo") is String and _numero(cr.get("semana")) and is_finite(float(cr["semana"])))):
+		return false
+	if d.has("escenario") and not (d["escenario"] is String):
 		return false
 	var eco: Variant = d.get("economia", {})
 	return eco is Dictionary and (eco as Dictionary).values().all(func(v: Variant) -> bool: return _numero(v) and is_finite(float(v)))
@@ -107,9 +113,9 @@ static func entrada_valida(e: Variant) -> bool:
 			return false
 	if not req[2]:
 		return true  # solo cuatro tipos tienen reglas propias
+	if tipo == "jugar":  # la entrada más frecuente: antes del match
+		return not e.has("delegada") or e["delegada"] is bool
 	match String(tipo):
-		"jugar":
-			return not (e.has("delegada") and not (e["delegada"] is bool))
 		"gabinete":
 			return (e["ids"] as Array).all(func(x: Variant) -> bool: return x is String)
 		"aprobar_propuesta":

@@ -16,7 +16,7 @@ var _re_hex := RegEx.new()
 func _init() -> void:
 	_re_decimal.compile("(?<![\\d.,])\\d+\\.\\d{1,2}(?![\\d.])")  # 3.5, 57.4, 0.25 (no 1.200 ni 1.234.567: son miles)
 	_re_miles_sin.compile("(?<![\\d.,/-])\\d{5,}(?![\\d])")  # 12500 (los años de 4 dígitos no cuentan)
-	_re_miles_coma.compile("\\d{1,3}(,\\d{3})+(?!\\d)")  # 12,500
+	_re_miles_coma.compile("(?<![\\d,.])[1-9]\\d{0,2}(,\\d{3})+(?!\\d)")  # 12,500 (un número con miles no empieza con 0: «0,488», el Gini, es un decimal)
 	_re_iso.compile("\\b\\d{4}-\\d{2}-\\d{2}\\b")
 	_re_ingles.compile("\\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\b")
 	_re_hex.compile("[0-9a-f]{16,}")

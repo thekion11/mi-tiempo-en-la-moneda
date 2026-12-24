@@ -19,6 +19,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		cambio.call()
 	col.add_child(Tema.etiqueta("MOVIMIENTOS INTERNOS · COALICIÓN", 10, Tema.ORO, true))
 	col.add_child(Tema.etiqueta(Idioma.t("Movimientos internos: %d de %d esta semana") % [est.internos_actual, int(cfg["por_turno"]) + int(motor.mod.reglas.suma("internos_extra"))], 15, Tema.ORO, true))
+	col.add_child(FilasUI.puntos(est.internos_actual, int(cfg["por_turno"]) + int(motor.mod.reglas.suma("internos_extra"))))
 	if motor.movimientos.costo_capital() > 0.0:  # R1-equilibrio: los internos cuestan capital político
 		col.add_child(Tema.etiqueta(Idioma.t("Cada uno cuesta además %s de capital político, el mismo que te da votos en el Congreso.") % Tema.dec(motor.movimientos.costo_capital()), 11, Tema.TEXTO_SUAVE))
 	if est.etapa != "gobierno":
@@ -81,7 +82,12 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		Ajustes.fijar_ancho(subir, 56.0)
 		h.add_child(bajar)
 		h.add_child(subir)
-		col.add_child(FilasUI.tarjeta(h))
+		var vs := FilasUI.col(4)
+		vs.add_child(h)
+		var bi := FilasUI.chip_barra(idx, Tema.color_aprobacion(idx))
+		bi.custom_minimum_size.y = 4.0
+		vs.add_child(bi)
+		col.add_child(FilasUI.tarjeta(vs))
 	# Errores
 	col.add_child(FilasUI.titulo("Errores de ejecución"))
 	var ver := FilasUI.col(4)
@@ -94,7 +100,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	# Obras
 	col.add_child(FilasUI.titulo("Acelerar proyectos"))
 	if est.obras_en_curso.is_empty():
-		col.add_child(Tema.etiqueta("No hay obras en curso.", 12, Tema.TEXTO_SUAVE))
+		col.add_child(FilasUI.vacio("No hay obras en curso.", "train"))
 	for i in range(est.obras_en_curso.size()):
 		var o: Dictionary = est.obras_en_curso[i]
 		var vo := FilasUI.col(4)

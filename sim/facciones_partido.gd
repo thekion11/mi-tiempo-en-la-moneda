@@ -142,28 +142,31 @@ func _recalcular(st: Dictionary, s: PackedInt32Array = PackedInt32Array(), sem: 
 	var u := float(c["umbral_discolos"])
 	var fmax := float(c["fraccion_max_discolos"])
 	var ftemor := float(c["acciones"]["disciplinar"]["factor_temor"])
-	var esc := [[0, 0], [0, 0], [0, 0]]  # escaños de cada facción [diputados, senadores] (= _escanos_de)
-	for k in range(2):
-		var a := roundi(float(s[k]) * float(w[0]))
-		var b := mini(s[k] - a, roundi(float(s[k]) * float(w[1])))
-		esc[0][k] = a
-		esc[1][k] = b
-		esc[2][k] = maxi(0, s[k] - a - b)
+	var w0 := float(w[0])
+	var w1 := float(w[1])
+	var sd := s[0]  # diputados y senadores propios; a y b: los de las dos primeras facciones (= _escanos_de)
+	var ss := s[1]
+	var ad := roundi(float(sd) * w0)
+	var bd := mini(sd - ad, roundi(float(sd) * w1))
+	var a_s := roundi(float(ss) * w0)
+	var bs := mini(ss - a_s, roundi(float(ss) * w1))
 	var fs: Array = st["f"]
-	var d := [0, 0]
+	var dd := 0
+	var ds := 0
 	for i in range(IDS.size()):
 		var f: Dictionary = fs[i]
-		var e: Array = esc[i]
+		var ed := ad if i == 0 else (bd if i == 1 else maxi(0, sd - ad - bd))
+		var es := a_s if i == 0 else (bs if i == 1 else maxi(0, ss - a_s - bs))
 		if int(f["q"]) > sem:
-			d[0] += int(e[0])
-			d[1] += int(e[1])
+			dd += ed
+			ds += es
 			continue
 		var frac := clampf((u - float(f["l"])) / u, 0.0, 1.0) * fmax
 		if int(f["temor"]) > sem:
 			frac *= ftemor
-		d[0] += roundi(float(e[0]) * frac)
-		d[1] += roundi(float(e[1]) * frac)
-	st["d"] = d
+		dd += roundi(float(ed) * frac)
+		ds += roundi(float(es) * frac)
+	st["d"] = [dd, ds]
 
 
 func lista() -> Array[Dictionary]:
@@ -285,55 +288,70 @@ func amanecer() -> void:
 	if s[0] + s[1] <= 0 or e.turno_actual < int(c["semana_minima"]):
 		return
 	var st := _st()
-	var sem := _m.eventos.semana_abs()
-	var delta := [0.0, 0.0, 0.0]
+	var sem := e.dias_carrera / e.dias_por_turno + e.turno_actual  # = semana_abs()
+	var d0 := 0.0  # cambio de lealtad de la doctrinaria, la pragmática y la territorial
+	var d1 := 0.0
+	var d2 := 0.0
 	var hechos := _leer(_m, st)
 	var ef: Dictionary = c["efectos"]
 	var cats: Dictionary = hechos["cats"]
 	if not cats.is_empty():
-		var cg: Dictionary = c["categorias"]
-		var gs := [cg[lado()], cg["pragmatica"], cg["territorial"]]  # = gustos(i) de cada facción
-		for i in range(IDS.size()):
-			var g: Dictionary = gs[i]
-			var gusta: Array = g["gusta"]
-			var disgusta: Array = g.get("disgusta", [])
-			for cat in cats:
-				var n := float(cats[cat])
-				if gusta.has(cat):
-					delta[i] += float(ef["carta_gusta"]) * n
-				elif disgusta.has(cat):
-					delta[i] += float(ef["carta_disgusta"]) * n
-	delta[1] += float(ef["ley_aprobada"]) * float(hechos["aprobadas"]) + float(ef["ley_rechazada"]) * float(hechos["rechazadas"])
-	delta[1] += clampf((e.ind("aprobacion") - EquilibrioAprobacion.umbral(_m.catalogo_leyes, ef["aprobacion_rel"])) * float(ef["aprobacion_por_punto"]), -float(ef["aprobacion_tope"]), float(ef["aprobacion_tope"]))
-	delta[2] += float(ef["gira_semana"]) * float(hechos["gira"]) + float(ef["obra_terminada"]) * float(hechos["obras"])
+		var cg: Dictionary = c["categorias"]  # = gustos(i) de cada facción
+		d0 = _por_cartas(cg[lado()], cats, ef)
+		d1 = _por_cartas(cg["pragmatica"], cats, ef)
+		d2 = _por_cartas(cg["territorial"], cats, ef)
+	d1 += float(ef["ley_aprobada"]) * float(hechos["aprobadas"]) + float(ef["ley_rechazada"]) * float(hechos["rechazadas"])
+	d1 += clampf((e.ind("aprobacion") - EquilibrioAprobacion.umbral(_m.catalogo_leyes, ef["aprobacion_rel"])) * float(ef["aprobacion_por_punto"]), -float(ef["aprobacion_tope"]), float(ef["aprobacion_tope"]))
+	d2 += float(ef["gira_semana"]) * float(hechos["gira"]) + float(ef["obra_terminada"]) * float(hechos["obras"])
 	var lejanos := 0
 	var cedidos := 0
+	var co := _m.coalicion
+	var lejana := float(ef["afinidad_lejana"])
 	for pid in e.coalicion:
 		var cc: Dictionary = e.coalicion[pid]
-		if bool(cc.get("propio", false)) or not _m.coalicion.partidos.has(pid):
+		if cc.get("propio", false) or not co.partidos.has(pid):
 			continue
 		cedidos += (cc["ministros"] as Array).size()
-		if _m.coalicion.afinidad(String(pid)) < float(ef["afinidad_lejana"]):
+		if co.afinidad(String(pid)) < lejana:
 			lejanos += 1
-	delta[0] += float(ef["socio_lejano"]) * float(lejanos) + float(hechos["bc_doctrina"])
-	delta[1] += float(ef["cuota_socio"]) * float(cedidos)
+	d0 += float(ef["socio_lejano"]) * float(lejanos) + float(hechos["bc_doctrina"])
+	d1 += float(ef["cuota_socio"]) * float(cedidos)
 	var tope := float(ef["tope_semana"])
 	var q: Dictionary = c["quiebre"]
 	var base := float(c["base"])
 	var rev := float(c["reversion"])
+	var umbral := float(q["umbral"])
+	var dm: Dictionary = c["demandas"]
 	var fs: Array = st["f"]
 	for i in range(IDS.size()):
 		var f: Dictionary = fs[i]
-		var d := clampf(float(delta[i]), -tope, tope) + (base - float(f["l"])) * rev
-		_lealtad(f, d + _demanda(_m, i, f, hechos, sem))
-		if int(f["q"]) > 0 and int(f["q"]) <= sem:  # el quiebre terminó: vuelve con una lealtad baja
+		var l := float(f["l"])
+		var d := clampf(d0 if i == 0 else (d1 if i == 1 else d2), -tope, tope) + (base - l) * rev
+		l = clampf(l + (d + _demanda(_m, i, f, hechos, sem, dm)), 0.0, 100.0)  # = _lealtad (la demanda no toca la lealtad: solo la devuelve)
+		var roto := int(f["q"])
+		if roto > 0 and roto <= sem:  # el quiebre terminó: vuelve con una lealtad baja
 			f["q"] = 0
-			f["l"] = float(q["lealtad_tras"])
-		if int(f["q"]) == 0:
-			f["bajo"] = int(f["bajo"]) + 1 if float(f["l"]) < float(q["umbral"]) else 0
+			roto = 0
+			l = float(q["lealtad_tras"])
+		f["l"] = l
+		if roto == 0:
+			f["bajo"] = int(f["bajo"]) + 1 if l < umbral else 0
 			if int(f["bajo"]) >= int(q["semanas_bajo"]):
 				_quebrar(_m, i, f, sem)
 	_recalcular(st, s, sem)
+
+
+static func _por_cartas(g: Dictionary, cats: Dictionary, ef: Dictionary) -> float:
+	## Lo que mueven las cartas de la semana (`cats`: categoría -> cuántas) a una facción con esos gustos.
+	var gusta: Array = g["gusta"]
+	var disgusta: Variant = g.get("disgusta")
+	var d := 0.0
+	for cat in cats:
+		if gusta.has(cat):
+			d += float(ef["carta_gusta"]) * float(cats[cat])
+		elif disgusta != null and (disgusta as Array).has(cat):
+			d += float(ef["carta_disgusta"]) * float(cats[cat])
+	return d
 
 
 func _leer(_m: MotorTurno, st: Dictionary) -> Dictionary:
@@ -344,33 +362,41 @@ func _leer(_m: MotorTurno, st: Dictionary) -> Dictionary:
 		desde = 0
 	st["cur"] = reg.size()
 	var ix := _m.mod.reg_idx.al_dia(reg)
-	var res := {"cats": {}, "aprobadas": 0, "rechazadas": 0, "gira": 0, "obras": 0, "bc_doctrina": 0.0, "regiones": 0}
+	var cats := {}
+	var si := 0
+	var no := 0
+	var gira := 0
+	var obras := 0
+	var bcd := 0.0
 	var pos: Array = ix.de("carta")
-	for k in range(IndiceRegistro.desde_pos(pos, desde), pos.size()):
-		var d: Dictionary = reg[pos[k]]["detalle"]
-		var cat := String(_m._cartas_por_id.get(String(d["id"]), _NADA).get("categoria", ""))
-		res["cats"][cat] = int(res["cats"].get(cat, 0)) + 1
+	if not pos.is_empty() and pos[-1] >= desde:  # sin nada nuevo de ese tipo (lo común) no se busca desde dónde leer
+		var cpi := _m._cartas_por_id
+		for k in range(IndiceRegistro.desde_pos(pos, desde), pos.size()):
+			var cat := String(cpi.get(String(reg[pos[k]]["detalle"]["id"]), _NADA).get("categoria", ""))
+			cats[cat] = int(cats.get(cat, 0)) + 1
 	pos = ix.de("votacion")
-	for k in range(IndiceRegistro.desde_pos(pos, desde), pos.size()):
-		res["aprobadas" if bool(reg[pos[k]]["detalle"].get("aprobada", false)) else "rechazadas"] += 1
+	if not pos.is_empty() and pos[-1] >= desde:
+		for k in range(IndiceRegistro.desde_pos(pos, desde), pos.size()):
+			if bool(reg[pos[k]]["detalle"].get("aprobada", false)): si += 1
+			else: no += 1
 	pos = ix.de("gira")
-	for k in range(IndiceRegistro.desde_pos(pos, desde), pos.size()):
-		if String(reg[pos[k]]["detalle"].get("fase", "")) == "semana":
-			res["gira"] += 1
+	if not pos.is_empty() and pos[-1] >= desde:
+		for k in range(IndiceRegistro.desde_pos(pos, desde), pos.size()):
+			if String(reg[pos[k]]["detalle"].get("fase", "")) == "semana": gira += 1
 	pos = ix.de("obra_terminada")
-	res["obras"] = pos.size() - IndiceRegistro.desde_pos(pos, desde)
+	if not pos.is_empty() and pos[-1] >= desde:
+		obras = pos.size() - IndiceRegistro.desde_pos(pos, desde)
 	pos = ix.de("banco_central")
-	var bc: Dictionary = cfg()["banco_central"]
-	for k in range(IndiceRegistro.desde_pos(pos, desde), pos.size()):
-		var acc := String(reg[pos[k]]["detalle"].get("fase", ""))
-		if bc.has(acc + "_" + lado()):
-			res["bc_doctrina"] += float(bc[acc + "_" + lado()])
-	return res
+	if not pos.is_empty() and pos[-1] >= desde:
+		var bc: Dictionary = cfg()["banco_central"]
+		for k in range(IndiceRegistro.desde_pos(pos, desde), pos.size()):
+			var acc := String(reg[pos[k]]["detalle"].get("fase", "")) + "_" + lado()
+			if bc.has(acc): bcd += float(bc[acc])
+	return {"cats": cats, "aprobadas": si, "rechazadas": no, "gira": gira, "obras": obras, "bc_doctrina": bcd}
 
 
-func _demanda(_m: MotorTurno, i: int, f: Dictionary, h: Dictionary, sem: int) -> float:
+func _demanda(_m: MotorTurno, i: int, f: Dictionary, h: Dictionary, sem: int, dm: Dictionary) -> float:
 	## Revisa la demanda abierta de la facción (cumplida o vencida) y, si le toca, abre otra. Devuelve el cambio de lealtad.
-	var dm: Dictionary = cfg()["demandas"]
 	var dem: Dictionary = f["dem"]
 	if not dem.is_empty():
 		var hecho := false
