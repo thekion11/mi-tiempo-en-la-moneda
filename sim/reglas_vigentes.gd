@@ -25,6 +25,7 @@ var _hay_firma := false
 var _f_fuentes: Array = [null, null, null]
 var _f_tam := PackedInt32Array([-1, -1, -1])
 var _f_temp: Array = []  # los poderes temporales en efecto en la última consulta (cambian sin invalidar(): se comparan siempre)
+var _f_leg: Dictionary = {}  # §R15: las reglas del legado activas en la última consulta
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -49,6 +50,9 @@ func _fuentes() -> Array:
 				res.append(nodos[id]["reglas"])
 	if ex.get("habilidad", {}).has("temp"):  # §R14: reglas de los poderes que siguen en efecto unas semanas
 		res.append_array(_m.mod.maestria.reglas_temporales())
+	var leg := LegadoGobierno.reglas_activas(_m)  # §R15: sello del legado del gobierno anterior
+	if not leg.is_empty():
+		res.append(leg)
 	var tec: Array = ex.get("tec", {}).get("completas", [])
 	if not tec.is_empty():
 		for t in _m.catalogo_leyes.get("tecnologias", {}).get("catalogo", []):
@@ -70,17 +74,19 @@ func _todas() -> Dictionary:
 	var nod: Array = hab.get("nodos", _VACIA)
 	var com: Array = (ex.get("tec", _VACIO) as Dictionary).get("completas", _VACIA)
 	var temp := hab.has("temp")
-	var vacio := vig.is_empty() and nod.is_empty() and com.is_empty() and not temp  # lo común (los bots no compran nodos ni investigan)
+	var leg := LegadoGobierno.reglas_activas(_m)  # §R15
+	var vacio := vig.is_empty() and nod.is_empty() and com.is_empty() and not temp and leg.is_empty()  # lo común (los bots no compran nodos ni investigan)
 	if vacio and _hay_firma and _sin_fuentes:
 		return _cache  # sin fuentes la suma es {} y no hace falta la firma: se pregunta ~14 veces por semana (§R12-R14 rendimiento)
 	var ft: Array = _m.mod.maestria.firma_temporales() if temp else _VACIA  # poderes en efecto (cambian con la semana: se comparan siempre)
-	if _hay_firma and not vacio and not _sin_fuentes and ft == _f_temp and is_same(vig, _f_fuentes[0]) and is_same(nod, _f_fuentes[1]) \
+	if _hay_firma and not vacio and not _sin_fuentes and ft == _f_temp and leg == _f_leg and is_same(vig, _f_fuentes[0]) and is_same(nod, _f_fuentes[1]) \
 			and is_same(com, _f_fuentes[2]) and vig.size() == _f_tam[0] and nod.size() == _f_tam[1] and com.size() == _f_tam[2]:
 		return _cache  # r14: los mismos contenedores, sin invalidar() y los mismos poderes en efecto: no cambiaron
 	_f_fuentes = [vig, nod, com]
 	_f_tam = PackedInt32Array([vig.size(), nod.size(), com.size()])
 	_f_temp = ft
-	var f := 0 if vacio else hash([vig, nod, com, ft])
+	_f_leg = leg
+	var f := 0 if vacio else hash([vig, nod, com, ft, leg])
 	if _hay_firma and not vacio and not _sin_fuentes and f == _firma:
 		return _cache
 	var suma := {}

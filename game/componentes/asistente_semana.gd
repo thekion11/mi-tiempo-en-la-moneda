@@ -81,6 +81,9 @@ static func lineas(motor: MotorTurno) -> Array:
 	var r17 := AvisosTabla.linea(motor)  # ronda 17: comisiones, glosas, urgencias y foco de la semana
 	if not r17.is_empty():
 		out.append(r17)
+	var r18 := NocheTextos.linea_asistente(motor)  # ronda 18: La Moneda de noche (secuela de hoy o quién te busca esta noche)
+	if not r18.is_empty():
+		out.append(r18)
 	var pend := Pendientes.lista(motor)
 	if not pend.is_empty():
 		var t: Array[String] = []
