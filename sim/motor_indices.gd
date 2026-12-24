@@ -196,26 +196,50 @@ func _encolar(deltas: Dictionary, f: float) -> void:
 		b[id] = float(b.get(id, 0.0)) + float(deltas[id]) * f
 
 
-func carta_jugada(categoria: String, escala: float, es_ley: bool) -> void:
+func carta_jugada(categoria: String, escala: float, es_ley: bool, area: String = "") -> void:
 	## Una carta ejecutada en el gobierno deja su impulso por categoría (las leyes pesan factor_ley), que llega con el rezago de cada índice.
+	## Una carta de deporte, ciencia o cultura (campo «area», docs/VITRINA.md) deja además lo de su área (vitrina › indices_por_area); si su
+	## área y su categoría mueven el mismo índice, cuenta solo lo del área (no se suma dos veces la participación cultural).
 	if not activo() or (_ref.get_ref() as MotorTurno).estado.etapa != "gobierno":
 		return
-	var d: Dictionary = (_cfg()["cartas"] as Dictionary).get(categoria, {})
+	var d := _deltas(categoria, area)
 	if not d.is_empty():
 		_encolar(d, escala * (float(_cfg()["factor_ley"]) if es_ley else 1.0))
 
 
-func efectos_carta(categoria: String, es_ley: bool = false) -> Array:
-	## Lo que una carta de esa categoría deja en los índices, como efectos [{"ind": id, "delta": x}] (contrato con el informe del legado:
-	## «qué decisiones los movieron»). Es el impulso total antes del rezago y del desgaste; [] si la partida no calcula índices.
+func _deltas(categoria: String, area: String) -> Dictionary:
+	var d: Dictionary = (_cfg()["cartas"] as Dictionary).get(categoria, {})
+	if area == "":
+		return d
+	var pa: Dictionary = ((_ref.get_ref() as MotorTurno).catalogo_leyes.get("vitrina", {}).get("indices_por_area", {}) as Dictionary).get(area, {})
+	if pa.is_empty():
+		return d
+	var out := d.duplicate()
+	out.merge(pa, true)
+	return out
+
+
+func efectos_carta(categoria: String, es_ley: bool = false, area: String = "") -> Array:
+	## Lo que una carta de esa categoría (y de esa área, si es de deporte, ciencia o cultura) deja en los índices, como efectos
+	## [{"ind": id, "delta": x}] (contrato con el informe del legado: «qué decisiones los movieron»). Es el impulso total antes del rezago y
+	## del desgaste; [] si la partida no calcula índices.
 	var out: Array = []
 	if not activo():
 		return out
 	var f := float(_cfg()["factor_ley"]) if es_ley else 1.0
-	var d: Dictionary = (_cfg()["cartas"] as Dictionary).get(categoria, {})
+	var d := _deltas(categoria, area)
 	for id in d:
 		out.append({"ind": String(id), "delta": float(d[id]) * f})
 	return out
+
+
+func en_camino(id: String) -> float:
+	## Impulso que ya dejaron las cartas y los eventos y todavía no llega a ese índice (por el rezago). Solo lectura.
+	var st := _st(false)
+	var t := 0.0
+	for k in st["cola"]:
+		t += float((st["cola"][k] as Dictionary).get(id, 0.0))
+	return t
 
 
 func choque_evento(evt: Dictionary) -> void:

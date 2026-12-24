@@ -1304,8 +1304,9 @@
 - `valor(id: String) -> float` — Valor actual de un índice social (su inicial si la partida no los calcula).
 - `ids() -> Array[String]` — Ids de los índices sociales, en el orden de los datos.
 - `amanecer() -> void` — Paso semanal de gobierno: llega el impulso que vence esta semana, el impulso se desgasta y cada índice avanza hacia su meta.
-- `carta_jugada(categoria: String, escala: float, es_ley: bool) -> void` — Una carta ejecutada en el gobierno deja su impulso por categoría (las leyes pesan factor_ley), que llega con el rezago de cada índice.
-- `efectos_carta(categoria: String, es_ley: bool = false) -> Array` — Lo que una carta de esa categoría deja en los índices, como efectos [{"ind": id, "delta": x}] (contrato con el informe del legado:
+- `carta_jugada(categoria: String, escala: float, es_ley: bool, area: String = "") -> void` — Una carta ejecutada en el gobierno deja su impulso por categoría (las leyes pesan factor_ley), que llega con el rezago de cada índice.
+- `efectos_carta(categoria: String, es_ley: bool = false, area: String = "") -> Array` — Lo que una carta de esa categoría (y de esa área, si es de deporte, ciencia o cultura) deja en los índices, como efectos
+- `en_camino(id: String) -> float` — Impulso que ya dejaron las cartas y los eventos y todavía no llega a ese índice (por el rezago). Solo lectura.
 - `choque_evento(evt: Dictionary) -> void` — Un evento del gobierno empuja los índices por su familia (desastres naturales) o por su id (choques del empleo y la inversión).
 - `foto() -> Dictionary` — Todos los indicadores del apartado ahora: {sem, sem_eco, turno, ciclo, v: {id: x}} (los cuatro de arriba, la economía y los índices).
 - `al_asumir() -> void` — Empieza un gobierno: guarda la foto de partida (y cierra la del gobierno anterior) y reinicia la serie del mandato.
@@ -1671,6 +1672,20 @@
 - `amanecer() -> void` — Si la moción venció sin decisión, se promulga sola (art. 75 CPR).
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo veto.
 - `decidir_sin_registro(accion: String) -> void` — Aplica la decisión sin registrar la entrada (solo para el replay).
+
+## `MotorVitrina` (`sim/motor_vitrina.gd`)
+
+- `hay() -> bool` — ¿Trae la partida la sección? (datos viejos o recortados no la tienen).
+- `areas() -> Array[String]` — Ids de las áreas, en el orden de los datos.
+- `area_def(id: String) -> Dictionary` — Datos del área ({id, nombre, ministerio, indice, logros, desfase}) o {} si no existe.
+- `nivel(area: String) -> float` — Nivel del área (su inicial si la partida aún no lo mueve).
+- `tramo(x: float) -> Dictionary` — Tramo del nivel ({desde, id, nombre}): el último cuyo «desde» no supera x.
+- `carta_jugada(carta: Dictionary, escala: float) -> void` — Una carta del área ejecutada en el gobierno sube su nivel y suma lo que costó a la caja.
+- `decision(evt: Dictionary, op: Dictionary) -> void` — Respondiste un evento del área con una opción que pone plata: sube el nivel y cuenta como inversión.
+- `semana(ocurridos: Array = []) -> Array[Dictionary]` — Paso semanal de gobierno: olvido, presupuesto extra del ministerio, obras del área inauguradas y, cuando toca, la temporada de cada
+- `es_sede() -> bool` — ¿Está el país organizando unos juegos? (ganó la sede hace menos de localia_semanas, en este gobierno).
+- `texto_hito(h: Dictionary) -> Dictionary` — Título y texto de un hito guardado (para la interfaz).
+- `vista() -> Dictionary` — Lo invertido y lo que dejó, por área, para Gestión › «Vitrina» (no escribe en la partida). {epoca, gobierno, areas: [...]}
 
 ## `MotorVoceria` (`sim/motor_voceria.gd`)
 

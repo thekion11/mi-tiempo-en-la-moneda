@@ -11,7 +11,7 @@ func _check(cond: bool, msg: String) -> void:
 		print("FALLO: ", msg)
 
 
-const ORO := "5e5265e1b6e5e80ef5723b15a5ad3ec8122f3a79e61160550272cf18159b9f99"  # índices sociales (docs/INDICES_SOCIALES.md): solo cambia el estado guardado de los índices, la partida es la misma; si el cambio es intencional, actualízala
+const ORO := "c700bcc698e0bf5d154dd0a7c00ab9afb6a9e5eb289fb957c325549b544a269f"  # índices sociales (docs/INDICES_SOCIALES.md): solo cambia el estado guardado de los índices, la partida es la misma; si el cambio es intencional, actualízala
 
 
 func _init() -> void:

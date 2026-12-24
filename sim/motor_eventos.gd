@@ -93,6 +93,7 @@ func procesar_semana() -> Array[Dictionary]:
 		urgentes.append_array(_m.mod.exterior.cumbres_semana())  # cumbres APEC, Alianza del Pacífico y Mercosur: con fecha, pero gastan ficha
 		ocurridos.append_array(urgentes)
 		ocurridos.append_array(ritmo.cupo(ocurridos, urgentes, grupo))
+		ocurridos.append_array(_m.mod.vitrina.semana(ocurridos))  # deporte, ciencia y cultura: temporadas como aviso breve, fuera del cupo (docs/VITRINA.md)
 	else:
 		ocurridos.append_array(_m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana())
 		var elegido := director.elegir_evento(grupo)
@@ -323,6 +324,7 @@ func decidir(evento_id: String, idx: int) -> Dictionary:
 		_m.estado.pendientes.append({"tipo": "evento", "semana": ahora + int(op["cadena"]["semanas"]), "origen": evento_id, "evento": String(op["cadena"]["evento"])})
 	var rapida := _bono_rapidez(evt, evento_id, idx, ahora)  # §DT-3: crisis resuelta a tiempo (y con ingenio) rinde más
 	_m.estado.decisiones[evento_id] = idx
+	_m.mod.vitrina.decision(evt, op)  # un evento de deporte, ciencia o cultura con plata sube el nivel del área (docs/VITRINA.md)
 	_m.estado.registrar_entrada("decision", {"evento": evento_id, "idx": idx})
 	_m.estado.registrar_accion("decision", {"evento": evento_id, "idx": idx, "mal": salio_mal}, true)
 	var renuncia := _m.gabinete.revisar_renuncia(String(evt["actor"]["id"])) if evt.has("actor") else {}

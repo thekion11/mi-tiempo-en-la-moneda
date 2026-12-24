@@ -10780,6 +10780,39 @@
           "calidad_vida": 0.03,
           "desempleo": -0.2
         }
+      },
+      {
+        "id": "actividad_fisica",
+        "nombre": "Adultos físicamente activos",
+        "unidad": "% de 18 años o más",
+        "decimales": 1,
+        "inicial": 44.9,
+        "min": 25.0,
+        "max": 75.0,
+        "bueno_si_sube": true,
+        "ajuste": 0.03,
+        "desgaste": 0.003,
+        "rezago": 20,
+        "sigue": {
+          "calidad_vida": 0.03,
+          "desempleo": -0.1
+        }
+      },
+      {
+        "id": "gasto_id",
+        "nombre": "Gasto en ciencia (I+D)",
+        "unidad": "% del PIB",
+        "decimales": 2,
+        "inicial": 0.38,
+        "min": 0.2,
+        "max": 1.2,
+        "bueno_si_sube": true,
+        "ajuste": 0.03,
+        "desgaste": 0.002,
+        "rezago": 26,
+        "sigue": {
+          "crecimiento": 0.003
+        }
       }
     ],
     "cartas": {
@@ -10894,7 +10927,8 @@
           "listas_espera",
           "esperanza_vida",
           "deficit_habitacional",
-          "calidad_vida"
+          "calidad_vida",
+          "actividad_fisica"
         ]
       },
       {
@@ -10905,7 +10939,8 @@
           "simce",
           "desercion",
           "cobertura_superior",
-          "participacion_cultural"
+          "participacion_cultural",
+          "gasto_id"
         ]
       },
       {
@@ -10927,5 +10962,222 @@
         ]
       }
     ]
+  },
+  "vitrina": {
+    "nota": "Que se note la inversión en deporte, ciencia y cultura (dueño, 23-dic-2026: «la inversion de deporte, ciencias y cultura debe notarse, eventos de eso, campeonatos de deportes, poder ser sede con todo lo que conlleva»; docs/VITRINA.md, sim/motor_vitrina.gd). Cada área tiene un nivel (0 a 100) que suben sus cartas, sus obras inauguradas, las decisiones que ponen plata en sus eventos y el presupuesto extra a su ministerio, y que se olvida de a poco. Cada carta del área deja además un impulso en su índice (indices_por_area), que llega con el rezago del índice. Cada cada_semanas (más un azar propio y un desfase por área) el área rinde una temporada: resultado = nivel + localía (deporte, si el país es sede) ± ruido; el tramo da aprobación y logros, y los tramos con «aviso» salen como aviso breve. Sin paso caro: unas pocas sumas por semana. En un gobierno de época no hay temporadas ni índices. Cifras de juego ILUSTRATIVAS.",
+    "fichas_por_pantalla": 1.5,
+    "areas": [
+      {
+        "id": "deporte",
+        "nombre": "Deporte",
+        "ministerio": "min_deporte",
+        "indice": "actividad_fisica",
+        "logros": "Medallas y finales",
+        "desfase": 0
+      },
+      {
+        "id": "ciencia",
+        "nombre": "Ciencia",
+        "ministerio": "min_ciencia",
+        "indice": "gasto_id",
+        "logros": "Hallazgos y patentes",
+        "desfase": 9
+      },
+      {
+        "id": "cultura",
+        "nombre": "Cultura y patrimonio",
+        "ministerio": "min_cultura",
+        "indice": "participacion_cultural",
+        "logros": "Estrenos y festivales",
+        "desfase": 17
+      }
+    ],
+    "nivel": {
+      "inicial": 50,
+      "min": 0,
+      "max": 100,
+      "olvido_semanal": 0.1,
+      "piso_olvido": 30,
+      "por_carta": 4,
+      "por_obra_inaugurada": 6,
+      "por_decision": 2,
+      "extra_ministerio_semanal": 0.6,
+      "tramos": [
+        {
+          "desde": 0,
+          "id": "olvidado",
+          "nombre": "Olvidado"
+        },
+        {
+          "desde": 35,
+          "id": "arregla",
+          "nombre": "Se las arregla"
+        },
+        {
+          "desde": 55,
+          "id": "nota",
+          "nombre": "Se nota"
+        },
+        {
+          "desde": 75,
+          "id": "orgullo",
+          "nombre": "Orgullo nacional"
+        }
+      ]
+    },
+    "indices_por_area": {
+      "deporte": {
+        "actividad_fisica": 0.35
+      },
+      "ciencia": {
+        "gasto_id": 0.008
+      },
+      "cultura": {
+        "participacion_cultural": 0.3
+      }
+    },
+    "temporadas": {
+      "cada_semanas": 26,
+      "primera": 20,
+      "azar": 12,
+      "ruido": 15,
+      "localia": 10,
+      "localia_semanas": 78,
+      "sede": "evt_vit_sede_gana",
+      "tramos": {
+        "deporte": [
+          {
+            "desde": 85,
+            "id": "campeon",
+            "aprobacion": 2.5,
+            "logros": 3,
+            "aviso": true,
+            "titulo": "Chile campeón",
+            "texto": "La selección juvenil gana la final y vuelve con tres medallas. En los clubes de barrio hay fila para inscribirse."
+          },
+          {
+            "desde": 65,
+            "id": "podio",
+            "aprobacion": 1.5,
+            "logros": 2,
+            "aviso": true,
+            "titulo": "Dos medallas en el continental",
+            "texto": "La delegación vuelve con dos medallas y una final perdida por una centésima."
+          },
+          {
+            "desde": 45,
+            "id": "digno",
+            "aprobacion": 0.4,
+            "logros": 1,
+            "aviso": false,
+            "titulo": "Una medalla y varias marcas personales",
+            "texto": "Una medalla y varias marcas personales. Nadie sale en la portada, pero se ve trabajo."
+          },
+          {
+            "desde": 0,
+            "id": "temprano",
+            "aprobacion": -0.4,
+            "logros": 0,
+            "aviso": true,
+            "titulo": "La delegación vuelve antes",
+            "texto": "Eliminados en primera ronda. Los deportistas cuentan que entrenan sin camarines."
+          }
+        ],
+        "ciencia": [
+          {
+            "desde": 85,
+            "id": "hallazgo",
+            "aprobacion": 1.5,
+            "logros": 3,
+            "aviso": true,
+            "titulo": "Un hallazgo chileno da la vuelta al mundo",
+            "texto": "Un equipo de una universidad regional publica un hallazgo que citan revistas de todo el mundo. Dos empresas ya piden la patente."
+          },
+          {
+            "desde": 65,
+            "id": "publica",
+            "aprobacion": 0.8,
+            "logros": 2,
+            "aviso": true,
+            "titulo": "Más papers y la primera patente",
+            "texto": "Los laboratorios que recibieron fondos publican más y registran su primera patente."
+          },
+          {
+            "desde": 45,
+            "id": "sigue",
+            "aprobacion": 0.2,
+            "logros": 1,
+            "aviso": false,
+            "titulo": "La ciencia sigue, sin titulares",
+            "texto": "Los equipos siguen publicando. Un concurso más y no se van."
+          },
+          {
+            "desde": 0,
+            "id": "fuga",
+            "aprobacion": -0.5,
+            "logros": 0,
+            "aviso": true,
+            "titulo": "Se van los equipos",
+            "texto": "Tres equipos se van a laboratorios de afuera. Se llevan los proyectos y los estudiantes."
+          }
+        ],
+        "cultura": [
+          {
+            "desde": 85,
+            "id": "llena",
+            "aprobacion": 1.8,
+            "logros": 3,
+            "aviso": true,
+            "titulo": "Temporada con salas llenas",
+            "texto": "Salas llenas en regiones, tres estrenos que viajan afuera y un festival que agota entradas."
+          },
+          {
+            "desde": 65,
+            "id": "buena",
+            "aprobacion": 1.0,
+            "logros": 2,
+            "aviso": true,
+            "titulo": "Buena temporada cultural",
+            "texto": "Dos estrenos de compañías de regiones recorren el país."
+          },
+          {
+            "desde": 45,
+            "id": "pareja",
+            "aprobacion": 0.2,
+            "logros": 1,
+            "aviso": false,
+            "titulo": "Temporada pareja",
+            "texto": "Un estreno y salas a medias. El público llega cuando hay algo cerca."
+          },
+          {
+            "desde": 0,
+            "id": "vacia",
+            "aprobacion": -0.4,
+            "logros": 0,
+            "aviso": true,
+            "titulo": "Salas vacías",
+            "texto": "Se suspenden funciones por falta de público y de techo. Las compañías piden una sala que no se llueva."
+          }
+        ]
+      }
+    },
+    "subida": {
+      "aviso": true,
+      "textos": {
+        "deporte": {
+          "titulo": "El deporte ya se nota",
+          "texto": "Canchas abiertas de noche y clubes con lista de espera: el deporte dejó de ser lo último del presupuesto."
+        },
+        "ciencia": {
+          "titulo": "La ciencia ya se nota",
+          "texto": "Los concursos se resuelven a tiempo y vuelven investigadores de afuera: la ciencia dejó de ser lo último del presupuesto."
+        },
+        "cultura": {
+          "titulo": "La cultura ya se nota",
+          "texto": "Hay salas en comunas que nunca tuvieron una: la cultura dejó de ser lo último del presupuesto."
+        }
+      }
+    },
+    "max_hitos": 24
   }
 }

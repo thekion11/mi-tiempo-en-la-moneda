@@ -6,15 +6,16 @@ extends RefCounted
 ## - «Hacienda»: impuestos, Ley de Presupuestos, subsidios, fondos a ministerios, Empresas del Estado y el último informe económico.
 ## - «Mundo»: países, organismos, Consejo de Seguridad y acuerdos (el mismo PanelMundo que sigue también en Nación).
 ## - «Partido»: tu partido, el legado de la carrera, «Tu personaje» (FichaPersonaje) y el árbol de habilidades (solo lectura).
+## - «Vitrina»: lo invertido en deporte, ciencia y cultura y lo que dejó (PanelVitrina, docs/VITRINA.md).
 ## - «Indicadores»: todos los indicadores de la partida agrupados, con su tendencia y el cambio en tu gobierno (PanelIndicadores).
 ## Solo presentación: cada acción llama al mismo motor que antes, sin reglas nuevas.
 
-const HOJAS := [["indicadores", "Indicadores"], ["hacienda", "Hacienda"], ["mundo", "Mundo"], ["partido", "Partido"]]
+const HOJAS := [["indicadores", "Indicadores"], ["vitrina", "Vitrina"], ["hacienda", "Hacienda"], ["mundo", "Mundo"], ["partido", "Partido"]]
 
 
 static func disponibles(motor: MotorTurno) -> Array:
 	## Las hojas que tienen contenido en esta etapa: Hacienda no existe en la oposición.
-	return HOJAS.filter(func(h: Array) -> bool: return not (h[0] == "indicadores" and not motor.mod.indices.hay()) and not (h[0] == "hacienda" and (motor.estado.etapa == "oposicion" or not Desbloqueos.visible(motor, "fondos")) or (h[0] == "mundo" and not Desbloqueos.visible(motor, "mundo"))))  # §DW, §EG
+	return HOJAS.filter(func(h: Array) -> bool: return not (h[0] == "indicadores" and not motor.mod.indices.hay()) and not (h[0] == "vitrina" and not motor.mod.vitrina.hay()) and not (h[0] == "hacienda" and (motor.estado.etapa == "oposicion" or not Desbloqueos.visible(motor, "fondos")) or (h[0] == "mundo" and not Desbloqueos.visible(motor, "mundo"))))  # §DW, §EG
 
 
 static func fila(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Control:
@@ -67,7 +68,8 @@ static func abrir(desde: Node, cual: String, motor: MotorTurno, avisar: Callable
 static func crear(cual: String, motor: MotorTurno, avisar: Callable, cambio: Callable) -> Control:
 	var titulos := {"hacienda": [[["gobierno", Idioma.t("Gobierno")], ["hacienda", Idioma.t("Hacienda")]], Idioma.t("Hacienda")], "mundo": [[["gobierno", Idioma.t("Gobierno")], ["mundo", Idioma.t("Mundo")]], Idioma.t("Mundo")],
 			"partido": [[["carrera", Idioma.t("Carrera")], ["partido", Idioma.t("Partido")]], Idioma.t("Partido y personaje")],
-			"indicadores": [[["gobierno", Idioma.t("Gobierno")], ["indicadores", Idioma.t("Indicadores")]], Idioma.t("Indicadores del país")]}
+			"indicadores": [[["gobierno", Idioma.t("Gobierno")], ["indicadores", Idioma.t("Indicadores")]], Idioma.t("Indicadores del país")],
+			"vitrina": [[["gobierno", Idioma.t("Gobierno")], ["vitrina", Idioma.t("Vitrina")]], Idioma.t("Deporte, ciencia y cultura")]}
 	var capa := ColorRect.new()
 	capa.name = "Hoja" + cual.capitalize()
 	capa.color = Tema.OCEANO
@@ -118,6 +120,8 @@ static func _armar(cuerpo: Control, cual: String, capa: Control, motor: MotorTur
 			c = _hacienda(capa, motor, avisar, tras)
 		"indicadores":
 			c = PanelIndicadores.crear(motor, capa)
+		"vitrina":
+			c = PanelVitrina.crear(motor, capa)
 		"mundo":
 			c = PanelMundo.crear(motor, func(t: String) -> void:
 				avisar.call(t)

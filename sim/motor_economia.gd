@@ -150,7 +150,8 @@ func carta_jugada(categoria: String, escala: float = 1.0, carta: Dictionary = {}
 	var c: Dictionary = _cfg()["cartas"]
 	if c.has(categoria):
 		_empujar(c[categoria], escala)
-	_m.mod.indices.carta_jugada(categoria, escala, rq != null and (rq as Dictionary).get("ley", null) != null)  # índices sociales (docs/INDICES_SOCIALES.md)
+	_m.mod.indices.carta_jugada(categoria, escala, rq != null and (rq as Dictionary).get("ley", null) != null, String(carta.get("area", "")))  # índices sociales
+	_m.mod.vitrina.carta_jugada(carta, escala)  # deporte, ciencia y cultura: el nivel del área y lo invertido (docs/VITRINA.md)
 
 
 func _preparar() -> void:

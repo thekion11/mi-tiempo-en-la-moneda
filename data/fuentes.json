@@ -2013,5 +2013,65 @@
     "vigencia_dias": 1095,
     "es_ilustrativa": false,
     "fecha_consulta": "2026-12-24"
+  },
+  {
+    "id": "enafyd_2024",
+    "institucion": "Ministerio del Deporte y Ministerio de Salud",
+    "titulo": "Encuesta Nacional de Actividad Física y Deporte 2024",
+    "url": "https://www.minsal.cl/gobierno-presenta-resultados-de-la-encuesta-nacional-de-actividad-fisica-y-deporte-2024-y-anuncia-medidas-para-promover-la-actividad-fisica/",
+    "fecha_corte": "2025-05-12",
+    "vigencia_dias": 1095,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-24"
+  },
+  {
+    "id": "ine_gasto_id_2024",
+    "institucion": "Instituto Nacional de Estadísticas (INE)",
+    "titulo": "Gasto y personal en investigación y desarrollo: gasto en I+D como porcentaje del PIB, 2024 (dato preliminar)",
+    "url": "https://www.ine.gob.cl/estadisticas/economia/ciencia-y-tecnologia/gasto-y-personal-en-investigacion-y-desarrollo",
+    "fecha_corte": "2026-12-24",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-24"
+  },
+  {
+    "id": "eclipsewise_2027",
+    "institucion": "EclipseWise",
+    "titulo": "Eclipse anular de Sol del 6 de febrero de 2027",
+    "url": "https://eclipsewise.com/solar/SEprime/2001-2100/SE2027Feb06Aprime.html",
+    "fecha_corte": "2026-12-24",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-24"
+  },
+  {
+    "id": "special_olympics_2027",
+    "institucion": "Special Olympics",
+    "titulo": "Juegos Mundiales de Olimpiadas Especiales Santiago 2027: 16 al 24 de octubre, más de 6.000 deportistas de más de 170 países",
+    "url": "https://www.specialolympics.org/about/press-releases/the-500-day-countdown-begins-for-special-olympics-world-games-santiago-2027",
+    "fecha_corte": "2026-12-24",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-24"
+  },
+  {
+    "id": "buchmesse_2027",
+    "institucion": "Frankfurter Buchmesse",
+    "titulo": "Feria del Libro de Frankfurt 2027 (6 al 10 de octubre): Chile, país invitado de honor",
+    "url": "https://buchmesse.de/en/highlights/guest-honour/preview",
+    "fecha_corte": "2026-12-24",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-24"
+  },
+  {
+    "id": "eso_elt_2029",
+    "institucion": "Observatorio Europeo Austral (ESO)",
+    "titulo": "Calendario del ELT: primeras observaciones de prueba en 2029",
+    "url": "https://elt.eso.org/about/timeline/",
+    "fecha_corte": "2026-12-24",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-24"
   }
 ]

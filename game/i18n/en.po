@@ -15394,3 +15394,66 @@ msgstr "Indicators"
 
 msgid "Indicadores del país"
 msgstr "The country's indicators"
+
+msgid "Vitrina"
+msgstr "Showcase"
+
+msgid "Deporte, ciencia y cultura"
+msgstr "Sport, science and culture"
+
+msgid "Esta partida no trae la vitrina de deporte, ciencia y cultura."
+msgstr "This game has no sport, science and culture showcase."
+
+msgid "Lo que pones en deporte, ciencia y cultura tarda en verse: el nivel de cada área sube con sus cartas, obras y decisiones, y se olvida si no lo mantienes; su índice se mueve meses después."
+msgstr "What you put into sport, science and culture takes time to show: each area's level rises with its cards, works and decisions, and fades if you don't keep it up; its index moves months later."
+
+msgid "Gobierno de época: no hay temporadas ni índices de hoy; solo se ve lo invertido y el nivel de cada área."
+msgstr "Historical government: there are no seasons or present-day indices; only what was invested and each area's level are shown."
+
+msgid "Cifras del juego. La cifra real de Chile de cada índice, con su fuente, está en Indicadores."
+msgstr "Game figures. Chile's real figure for each index, with its source, is in Indicators."
+
+msgid "Nivel %d de 100 (%s desde que asumiste)."
+msgstr "Level %d out of 100 (%s since you took office)."
+
+msgid "igual"
+msgstr "unchanged"
+
+msgid "Lo que pusiste"
+msgstr "What you put in"
+
+msgid "%s, %s y %s. Caja usada: %s."
+msgstr "%s, %s and %s. Treasury used: %s."
+
+msgid "decisión con plata"
+msgstr "decision with money"
+
+msgid "decisiones con plata"
+msgstr "decisions with money"
+
+msgid "obra inaugurada"
+msgstr "work opened"
+
+msgid "obras inauguradas"
+msgstr "works opened"
+
+msgid "Lo que dejó"
+msgstr "What it left"
+
+msgid "En este gobierno no se mide su índice."
+msgstr "Its index is not measured in this government."
+
+msgid "Viene más en camino: %s que todavía no llegan por el rezago."
+msgstr "More is on the way: %s that has not arrived yet because of the lag."
+
+msgid "Ver el índice"
+msgstr "See the index"
+
+msgid "%s en este gobierno: %d."
+msgstr "%s in this government: %d."
+
+msgid "Todavía no hay temporadas en este gobierno."
+msgstr "No seasons yet in this government."
+
+msgid "Sin temporadas en un gobierno de época."
+msgstr "No seasons in a historical government."

@@ -2,7 +2,7 @@ extends SceneTree
 ## Prueba de oro de Fase 0: misma semilla + mismas jugadas = misma huella SHA-256.
 
 
-const ORO := "a6d1b3340f180b06d9aa5c6789be648f73275ba745380a19245244b8991fd558"  # índices sociales (docs/INDICES_SOCIALES.md): solo cambia el estado guardado de los índices, la partida es la misma; si el cambio es intencional, actualízala
+const ORO := "f70db2eb363b9c7e2633533fd5e999b0081f72a52574f8479c80da259d7f5dc3"  # índices sociales (docs/INDICES_SOCIALES.md): solo cambia el estado guardado de los índices, la partida es la misma; si el cambio es intencional, actualízala
 
 
 func _init() -> void:

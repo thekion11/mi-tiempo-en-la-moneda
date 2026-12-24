@@ -77,7 +77,7 @@ func _datos_y_fuentes(datos: Dictionary) -> void:
 	_check(ids.size() >= 6 and ids.size() <= 10, "entre 6 y 10 índices (%d)" % ids.size())
 	_check(reales.values().any(func(x: Dictionary) -> bool: return String(x.get("area", "")) == "cultural"), "al menos uno cultural")
 	var esperado := {"pobreza_multi": 17.7, "gini": 0.488, "informalidad": 26.4, "deficit_habitacional": 491.804, "victimizacion": 37.7, "inseguridad": 82.9,
-			"confianza_gobierno": 17.0, "participacion_cultural": 75.4}
+			"confianza_gobierno": 17.0, "participacion_cultural": 75.4, "actividad_fisica": 44.9, "gasto_id": 0.38}  # los dos últimos: docs/VITRINA.md
 	for ind in cfg["indices"]:
 		_check(is_equal_approx(float(ind["inicial"]), float(esperado.get(String(ind["id"]), -1.0))), "%s: parte de la cifra oficial verificada" % ind["id"])
 
