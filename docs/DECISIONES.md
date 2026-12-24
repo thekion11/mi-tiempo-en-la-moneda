@@ -2392,6 +2392,34 @@ Lo que pesa en el replay fue poco (+3,9 % de instrucciones por semana sobre main
 
 **Resuelto (dueño, 23-dic-2026: «Subir a 450 ms»):** `TOPE_REPRODUCIR_MS` pasa de 400 a 450 ms. En el CI la rama midió 413 ms (main en el mismo momento 295 ms en una máquina más rápida); el turno sigue bajo su tope (1,84 ms contra 2,0). La causa es de juego: con los árboles de §R14 el bot fuerte ejecuta 3,8 cartas por semana contra 2,5 en main. Reproducir sin instantánea solo se usa si falla la instantánea, que carga en 27-37 ms.
 
+## Desafío de la semana v2 (24-dic-2026)
+Encargo del dueño: «Desafío de la semana: todos juegan el mismo país y la misma crisis, y comparten su resultado; da motivos para volver y para publicar en Reddit». Condición dura: **sin servidor, sin cuentas y sin enviar datos de los jugadores a ninguna parte**.
+
+**Qué había (idea 8, 15-dic-2026):** `sim/desafio_semanal.gd` sacaba de la semana ISO (en UTC) una semilla y condiciones de partida (partido propio, región, habilidad, dificultad y un modificador de `leyes.json › desafio_semanal`); la partida era corta, pero empezaba con etapa previa y campaña (unas 68 semanas). Al terminar, `RankingDesafio` anotaba el intento en `user://desafio_ranking.json` y el texto para compartir llevaba un «código» de 8 cifras (FNV de semana, puntaje y huella) que nadie podía comprobar: no reproducía nada. No había crisis común, ni forma de comparar con otros salvo leer comentarios.
+
+**Diseño v2:**
+1. **La semana sale de la fecha en hora de Chile.** Semana ISO (lunes a domingo) de la fecha civil en Chile continental: UTC−3 en horario de verano y UTC−4 en invierno, con la regla de tzdata (cambio el domingo desde el día 2 de abril y de septiembre; `leyes.json › desafio_semanal › hora_chile`). El desafío cambia el lunes a las 00:00 de Chile y la pantalla muestra la cuenta regresiva.
+2. **Mismo país, misma crisis, reglas fijas.** De la clave de la semana salen, iguales para todos: la semilla; el **escenario de partida**, que rota por semana entre la partida normal («Chile 2025 tal cual»), los escenarios de muestra y gobiernos de época desde 1990 (`rotacion`); la **crisis central** de la sala de crisis (tipo y semana de gobierno, `crisis_tipos` y `crisis_semanas`); el partido, bastión, habilidad, dificultad y el modificador de siempre. Todo empieza **en el gobierno** (como «Saltar al gobierno») y dura **52 semanas** (partida corta): se juega en una sesión. La crisis programada viaja en el partido (`partido.desafio.crisis`) y la abre `SalaCrisis.amanecer` en su semana; en el desafío no hay otras crisis de la sala al azar (la misma para todos). Una partida sin desafío no cambia: las huellas de oro siguen iguales.
+3. **Resultado compartible y verificable, sin servidor.** Al terminar se arma un texto corto para Reddit (puntaje, final, indicadores clave, cómo manejó la crisis, leyes y cartas) y un **código `MAM1:`** (el mismo formato del código corto de escenarios: JSON compacto, DEFLATE y base64) que lleva la semana, la versión de los datos, la huella del partido inicial, las entradas del guardado **sin los textos que escribió el jugador** y la huella final. No lleva nombres ni nada del jugador. Con el código, cualquier copia del juego **reconstruye el partido de esa semana y reproduce la partida** (el replay determinista de siempre); el resultado vale solo si la huella final y el puntaje calzan, si terminó el periodo y si no usó trucos.
+4. **Tabla local de la semana.** En la pantalla del desafío se pegan códigos de amigos (de Reddit, de un chat); cada uno se valida en el teléfono (rechaza códigos dañados, alterados, de otra semana o de otra versión del juego) y entra a la tabla de esa semana junto a tus intentos, con un apodo que escribe quien pega (solo en este dispositivo). Se guarda en `user://desafio_tabla.json`.
+5. **Motivos para volver:** cuenta regresiva a la próxima semana, **racha** de semanas seguidas jugadas (y la mejor), ficha del desafío (país y escenario, crisis, reglas) y tus semanas anteriores.
+
+**Lo que no se hace (decisión del dueño si se quiere):** una tabla mundial necesitaría un servidor o una cuenta; publicar en Reddit lo hace el jugador pegando el texto. Un código no prueba quién jugó (no hay cuentas): prueba que esa partida existe y da ese puntaje.
+
+**Sin textos del jugador en el código (24-dic-2026).** El único texto libre que guardan las entradas son los nombres de una línea de Metro y de sus estaciones (`aprobar_propuesta` › `nombres`, panel del Comité); el nombre del partido o del personaje vive en el partido, que no viaja en el código (se rearma con la semana). Se eligió sacarlos del código y no avisar: los nombres no mueven la simulación ni el puntaje, pero sí la huella del estado (la línea y la obra llevan el nombre). Por eso `DesafioVerificar.sin_textos` cambia esos `nombres` por el marcador fijo `{}` (= los nombres de siempre) al armar el código y también al validarlo, y la **huella del desafío es la de la partida sin los textos**: si el jugador escribió nombres, `carga` reproduce una vez la partida sin ellos (unos 300-450 ms, solo en ese caso) y toma de ahí huella, puntaje y final. Dos partidas que solo difieren en esos nombres dan el mismo código y el mismo puntaje validado; un código al que se le agregan nombres a mano se valida igual (no cuentan). El intento propio de la tabla guarda esa misma huella, para que pegar el propio código no lo repita. Prueba: `tests/test_desafio_textos.gd`.
+
+## Épocas en inglés (23-dic-2026)
+
+**Origen:** encargo del dueño (aprobado): traducir al inglés todos los textos de las épocas que no tenían inglés. La integración anterior dejó 769 textos de la ronda 2 sin traducir (`indice.json` en 606 de 1375) y la herramienta no contaba el medidor, las ramas, los finales históricos, la legitimidad, la cáscara, los bandos ni las fuentes.
+
+- **Medición (`tools/i18n_epocas.py`).** Lista cada texto visible de `data/epocas/` (títulos, descripciones, opciones, hechos, cargos, bandos, cartas y eventos propios, ramas, medidor, finales, legitimidad, carteras de la cáscara, figuras y fuentes) y si tiene inglés; `--verificar` falla si falta uno. `tools/i18n_cobertura.py` lo usa para las épocas (cobertura, `--verificar` y `--sellar`). Nombres de personas y títulos de documentos citados se listan aparte y no se traducen (1 312). Antes, con la medición completa: 4 466 de 7 155 (62,4 %); después: 7 155 de 7 155.
+- **Rutas estables.** La capa `data/i18n/en/epocas_*.json` iba por posición en las listas («gobiernos.3.eventos.2.titulo»): agregar o reordenar una carta, un evento o un gobierno corría las traducciones. Ahora un paso por una lista usa `@<id>` cuando el elemento tiene id propio (o el de su `carta`, `evento` o `medidor`; un id repetido suma el primer gobierno: `@frente+gob_pinto_1876`) y el índice solo donde no hay id (opciones, hechos). `IdiomaDatos.claves_lista` (GDScript) y `i18n_epocas.claves_lista` (Python) aplican la misma regla; `tests/test_epocas_ingles.gd` revisa que las 7 000 y tantas rutas se resuelvan en el juego. `_origen.json`: solo se rehicieron las claves `epocas/`.
+- **Traducción.** 2 689 textos nuevos (1 209 frases distintas más 397 fuentes). Convenciones del repo: fechas «11 September 1973», miles con coma y decimales con punto («Law 18,401», «Decree-Law 3,500», «55.99%»), ortografía estadounidense, comillas «». Instituciones chilenas en su forma oficial con glosa cuando ayuda («Vicaría de la Solidaridad (Vicariate of Solidarity)», «Tribunal Calificador (Election Qualifying Court)»); partidos reales con su nombre en español (como antes); términos de derechos humanos uniformados: «disappeared detainees», «politically executed persons», «political imprisonment and torture». Fuentes: se traduce la institución y el título del documento queda en su idioma original, como se cita (`TextosEpoca.fuente` lo hace también para la fuente que sim/ arma «{institucion}: {titulo}»).
+- **Fidelidad (`tools/i18n_epocas_fidelidad.py`, en el CI).** Compara en cada par las cifras (separadores de cada idioma, siglos en romanos, «30 mil» = «30,000», décadas), los nombres con mayúscula (con un glosario de traducciones correctas, p. ej. Juan Pablo II = John Paul II) y que una duda o negación del español («se discute», «no está documentado») siga en el inglés. Primera pasada: 886 avisos; casi todos eran traducciones correctas que la regla no reconocía; se corrigieron 7 textos (una cifra escrita en palabras, 5 con «detained-disappeared» o «Political Executions» cambiados por los términos de arriba y el nombre del Tricel) y quedó en 0 sin excepciones. Revisión a mano: los 147 textos visibles de `tools/epocas_contenido_ddhh.json` y `tools/epocas_legitimidad.json` y 40 al azar; 11 cambios más (Comité Pro Paz con su nombre oficial en 3 textos, «poblaciones» con glosa en 2, y 6 pronombres que el español no dice).
+- **Textos que no pasaban por la traducción.** «Lo que pasó» (`overlays_dia.gd`, `hoja_memoria.gd`), el dato real de una carta propia (`ficha_carta.gd`) y las fuentes (`hoja_memoria`, `lista_figuras`, `ficha_carta`, `pantalla_fin`) se armaban con el español dentro; ahora pasan por `Idioma.t`/`TextosEpoca.fuente`. Los avisos del medidor que sim/ llena con «$valor», «$rotulo» y «$estado» se traducen por plantilla (`TraduccionPlantillas`, como «{marca}»).
+- **Con `game/i18n/en.po`.** 29 textos de épocas ya tenían inglés en en.po (finales, legitimidad, carteras); la capa usa el mismo texto para no tener dos versiones, salvo 3 que se cambiaron en en.po (Comité Pro Paz y Vicaría con su nombre oficial; Balmaceda sin pronombre).
+- **Pendiente visto en las capturas:** «Equilibrado» y «Máxima eficacia» del relleno del gabinete (`data/leyes.json`, fuera de las épocas) siguen en español.
+
 ## R14-unión con main (4): después del PR #276 (24-dic-2026)
 
 Dueño, 23-dic-2026: «sigue hasta terminar y unir a main». Ajustes que pidió la unión con la revisión (rondas 12 a 14, PR #276), solo en mecánicas de r14:
@@ -2401,6 +2429,88 @@ Dueño, 23-dic-2026: «sigue hasta terminar y unir a main». Ajustes que pidió 
 - **Tabla del Congreso:** `desfavorable › recargo_max` 0,05 → 0,10 y `congelar › base` 0,20 → 0,30. Con el #276 el Congreso aprobaba 84 % (main sola: 79,8 %) y la banda de diseño de `test_congreso_banda` es 55-80 %. Ahora aprueba 77 %, contando como caído también el proyecto que la comisión archiva.
 - **Pruebas:** `test_choques_ministros` nunca fija la aprobación bajo la línea de crisis + 3 (bajo ella el gobierno cae y no hay choques). `test_congreso_banda` cuenta los archivos de la tabla (r17) como proyectos caídos.
 - **Rendimiento** (mismo resultado): `ReglasVigentes` compara siempre los poderes temporales en efecto. La tabla lee su configuración una vez por catálogo y cuenta las urgencias recientes con búsqueda binaria.
+
+## §C5 Cinco ideas de la comparación con otros juegos (23-dic-2026)
+
+**Origen:** el dueño pidió ver qué tienen Hattiland, Politiqueo, Deutschland Simulator y Seat of Power, y eligió qué sumar: «Las cinco, en orden». Las mecánicas y los textos son propios; de esos juegos se tomó la idea general, no su contenido. Rama `mejoras/cinco-ideas`. Los datos están separados del motor: otro país es cambiar los archivos de `data/`.
+
+### §C5-1 Debate que pregunta por lo que hiciste
+- Una ronda de cada debate (dos en las elecciones de mitad de mandato) sale de lo que pasó en tu partida: promesas, leyes rechazadas, decisiones, emergencias, ausencias, vetos, gabinete y resultados (`sim/debate_memoria.gd`, 23 situaciones en `data/debate_memoria.json`). El tono correcto depende del hecho: culpar al Congreso sirve si de verdad te rechazó la ley.
+- El público en pantalla se mueve con cada respuesta y el rival remata. El rival del debate sale de un solo punto: `DebateTelevisado._rival_de`.
+
+### §C5-2 Oposición que actúa cuando gobiernas
+- Seis jugadas (`sim/oposicion_gobierno.gd`, `data/oposicion_gobierno.json`): proyecto alternativo, comisión investigadora, interpelación, acusación constitucional, frente común y acuerdo. Eligen el blanco según tu partida, cada 14 a 28 semanas según su fuerza (escaños, tu aprobación, su relación contigo y su racha). Unas 8 por gobierno.
+- El frente común dura varias semanas: mientras sigue, cada proyecto nuevo parte con menos votos. Se termina con la mesa de diálogo o cuando se cumple el plazo. Los votos en juego crecen con la fuerza de la oposición. Con esto el Congreso aprueba cerca de 75 % en vez de 80 %.
+- Las facultades y los quórums son los de los arts. 52 y 53 de la Constitución. «La oposición hoy», en Congreso, muestra su fuerza y lo que viene.
+
+### §C5-3 Crisis más largas
+- Diez crisis de 4 a 5 capítulos (`data/crisis_largas.json`, `data/eventos_crisis.json`, 41 capítulos nuevos). Los capítulos cambian según lo que decidiste antes y según cómo va el gobierno; cada crisis tiene dos finales o más. Dos seguras por gobierno, que parten usando el cupo semanal opcional, con «capítulo N» en la hoja del evento. Si una época quita un capítulo, sale la crisis entera (`CrisisLargas.enteras`).
+
+### §C5-4 Dilema de entrada por escenario
+- Los seis escenarios alternativos abren el día 1 con una decisión de tres salidas, cada una con su consecuencia semanas después (evento `esc_…_dilema`). Se ve en la lista y en la hoja de inicio, con «Decidir ya», que entra directo con partido y gabinete armados. `chile_2025` queda sin dilema: es la plantilla y la partida de siempre.
+
+### §C5-5 Fuente en cada indicador
+- `data/indicadores_reales.json`: qué mide cada indicador, su última cifra real y su fuente en `data/fuentes.json` (30 indicadores, 21 fuentes nuevas consultadas el 23-dic-2026). Se ve en «¿Por qué pasó esto?», al tocar una fila del informe económico y bajo los términos subrayados. Solo presentación.
+- Nueve de esas fuentes son prensa o un centro de estudios que citan a la institución, porque la página oficial no abrió: la fuente lo dice en pantalla y en su `nota`. Las páginas se leyeron con un lector automático; no hay citas textuales.
+- La aprobación muestra cómo se mide (casos y margen de error de la encuesta CEP), no el resultado de nadie.
+- El informe económico estaba en español dentro del juego en inglés: quedó traducido.
+- El punto de partida de desempleo, inflación y pobreza se puso al día en §C5-7.
+
+### §C5-6 Espacio en la semana y arreglos de paso
+- El tope sigue en un evento de pantalla completa por semana. Para que cupieran las jugadas de la oposición y los capítulos de crisis, pasaron a aviso breve las cuatro fechas fijas del presupuesto (`"aviso": true` en `data/eventos.json`) y uno de cada dos informes económicos (`pantalla_cada`), que se abre al tocar el aviso o en Gestión. Los cupos de `cupo_compartido` se ajustaron para que ninguna familia desaparezca.
+- **Error que venía de antes:** los eventos del catálogo llegaban a la pantalla sin su familia, así que casi nunca se veían su ilustración ni su insignia de categoría. Ya se ven.
+
+### §C5-7 Las cifras con que empieza la partida y su equilibrio (24-dic-2026; dueño: «Sí a las tres»)
+- Desempleo **10,0 %** (antes 8,4), INE, trimestre agosto-octubre de 2026; inflación **4,8 %** en doce meses (antes 3,8), INE, noviembre de 2026; pobreza por ingresos **17,3 %** (antes 6,5), Casen 2024 con la metodología nueva. Fuentes en `data/fuentes.json` (`ine_empleo_2026_10`, `ine_ipc_2026_11`, `mds_casen_2024`).
+- La pobreza cambió de escala, no solo de valor: su media, su banda, su ruido, los enlaces y las reacciones que la miran se ajustaron en proporción para que un punto de gestión pese lo mismo que antes.
+- Las épocas históricas anteriores a 2026 no heredan el empuje de hoy: parten con el desempleo en la media de su tiempo (`sin_empuje`, `sin_empuje_antes_de`).
+- **Dificultad medida** (24 partidas por bot, mismas semillas): con las cifras nuevas la aprobación queda cerca de 1 punto más abajo durante el primer año y se empareja en el segundo; gana la elección el mismo 38 % de los bots con criterio y ninguno cae en crisis. No se agregó ninguna ayuda para compensarlo: es la situación real que recibe el gobierno.
+- Ritmo: `fichas_semana` 0,30 → 0,35, cuota de agendas 0,44 → 0,43 (la reserva sube a 0,22) y la oposición actúa cada 20 a 36 semanas (antes 15 a 28), para que sus jugadas y las crisis largas no dejen sin lugar a las agendas del elenco. Quedan 0,96 eventos por semana (tope 1). Las cuotas de `orden` suman 1 (la prueba de redes y exterior lo exige).
+- Holgura para lo que viene: cada capítulo de una crisis larga gasta la cuota de la reserva (también es contenido escrito) y no la de las agendas; el reajuste del ingreso mínimo, que no pide decidir nada, llega como aviso breve; con ese lugar `fichas_semana` sube a 0,37. El elenco pasa de unos 11 a unos 12 eventos por mandato con el mismo ritmo (0,97 por semana).
+- `tests/test_congreso_banda.gd`: la comparación de bancadas deja pasar 13 semanas sin gobernar y ese gobierno cae justo en la 14; ahora fija la aprobación mientras espera, porque ahí se mide el Congreso. Los mínimos no cambiaron.
+
+## Medios interactivos (24-dic-2026)
+
+**Pedido del dueño (23-dic-2026):** «medios de comunicación más interactivos», «ver qué se puede mejorar en el aspecto visual y dejar de ser tan simplistas, fijarse en los pequeños fotogramas, darle más dinamismo a los botones nuevos». Encargo: que el jugador pueda actuar con los medios y que eso tenga consecuencias, no solo leer.
+
+**Lo que ya existía y no se repite:** la edición semanal con un titular por medio y la columna (`MotorPrensa`, también en C++), las encuestadoras, el muro de redes con su interacción semanal (`MotorRedes`) y la tendencia del día, la vocería de gobierno («desmentir una crítica» genérico, `MotorVoceria`), la cadena nacional (`CadenaNacional`), el debate televisado y las entrevistas de campaña. En PR abiertos: el punto de prensa con preguntas de periodistas (#263, `sim/punto_prensa.gd`), el debate por lo que hiciste (#280) y las animaciones (#268). Por eso **no** se hacen entrevistas exclusivas (serían un punto de prensa con un solo medio) ni otra cadena nacional (la que existe ya tiene desgaste: `CadenaNacional.fatiga`).
+
+**Lo nuevo (`sim/medios_accion.gd`, `MediosAccion`, módulo `mod.medios`; números en `data/leyes.json › medios_accion`, textos en `data/medios_accion.json`):**
+1. **Relación con cada medio:** es la relación con su periodista del elenco, la misma que `MotorPrensa` ya usa para la postura (GDScript y ruta nativa). Todo lo de abajo la mueve con los hechos `agenda_a_favor` y `agenda_en_contra` de la profundidad de personajes (con el rasgo del periodista), así que cambia cómo titula ese medio las semanas siguientes sin tocar el núcleo C++.
+2. **Derecho a réplica:** ante un titular **hostil** de la edición de la semana, pides que publiquen tu versión (1 movimiento, hasta 2 por semana, una por medio). La probabilidad de que salga bien depende de la relación con el periodista y del estilo del medio (el tabloide recorta más, la televisión pública menos) y se ve antes de pedirla. Bien: aprobación +0,5 por alcance del medio y relación +4. Mal: aprobación −0,2 por alcance y relación −3.
+3. **Filtraciones:** cada 3 semanas, con probabilidad 0,4 y al menos 8 semanas entre una y otra, un medio (los de investigación y el tabloide más a menudo; el doble si su periodista es «filtrador») prepara una nota con fuente anónima sobre uno de 6 temas. Puede ser cierta o no: el jugador ve la **solidez de la fuente** (alta, media, baja), que sube si el indicador del tema anda mal (caja, cohesión, aprobación, capital). Tres respuestas, con 2 semanas de plazo: **desmentir** (gratis, rinde ya; si era cierta sale a la luz 3 semanas después con −1,2 de aprobación por alcance, −2 de capital, relación −4 y un traspié de la vocería que la prensa y las redes recogen), **explicar con datos** (1 movimiento, efecto moderado y revela si era cierta) y **no responder** (gratis; si era cierta, crece con probabilidad 0,6). Sin respuesta al vencer el plazo cuenta como no responder.
+4. **Avisaje estatal:** una vez por semana, avisos del Estado en un medio (1 movimiento y 0,3 de caja fiscal): relación +6 con su periodista. Si en las últimas 26 semanas hay 3 o más avisos y el medio se lleva el 60 % o más, hay **escrutinio**: aprobación −0,6, capital −1, los demás medios se molestan (relación −2) y el avisaje queda en pausa 13 semanas. La cuota y el riesgo se ven antes de decidir.
+
+**Reglas:** cada acción es una entrada `ext` del módulo `medios` (accion `replica`, `filtracion` o `avisaje`; el medio o la respuesta en `a`), validada como el resto de las `ext` y reproducida por `ModulosExtra.reproducir`; el azar es propio (Huella de la semilla y la semana). **No agrega eventos de pantalla** (test_ritmo está en su tope): la filtración vive en la pestaña Prensa, con aviso en el Despacho y una marca en la pestaña. Las filtraciones sin respuesta también corren para quien no toca los medios (como la prensa hostil): por eso cambian las huellas de oro.
+
+**Interfaz (`game/componentes/medios_accion_ui.gd`, `game/componentes/portada_medio.gd`):** portada con estilo propio por medio (diario de papel, medio digital, tabloide, diario económico, noticiero de televisión y radio regional, con colores de la paleta), franja «Tu relación con los medios» con una barra por medio que se llena, titulares que se abren para leer la nota y actuar (réplica y avisaje con su probabilidad, costo y riesgo), tarjeta de la filtración con sus tres respuestas, resultados que aparecen con un destello del color del resultado e historial. Botones nuevos con presión, entrada escalonada y un latido en la filtración pendiente; con «Reducir movimiento» quedan solo fundidos. Toques de 44 px o más; cabe en 390×693 y en horizontal; textos en español e inglés.
+
+**Medición (`tests/medir_medios.gd`, 40 semillas, bot «codicioso», las mismas partidas sin tocar los medios y con un uso razonable):** con los números del primer borrador (réplica +0,35/−0,3, explicar +0,15/−0,35, avisaje 0,6 de caja y relación +4) usar los medios **castigaba**: aprobación final 55,30 sin uso y 52,48 con uso, un gobierno más en crisis. Cada acción cuesta un movimiento que deja de ir a una carta, y el avisaje frecuente gastaba unos 31 puntos de caja por gobierno. Con los números de arriba (réplica +0,5/−0,2 y relación +4, explicar +0,25/−0,25, avisaje 0,3 de caja y relación +6):
+
+| uso | aprobación final | puntaje | terminan el mandato | relación media con los medios |
+|---|---|---|---|---|
+| ninguno | 55,30 | 1.219 | 38 de 39 | 29,4 |
+| solo réplica | 57,74 | 1.261 | 38 de 39 | 30,4 |
+| solo avisaje | 56,01 | 1.221 | 38 de 39 | 36,7 |
+| todo | 55,70 | 1.256 | 38 de 39 | 39,7 |
+
+Repetida tras unir #263 (mecánicas de las rondas 12, 14 y 16) a esta rama, mismas semillas:
+
+| uso | aprobación final | puntaje | terminan el mandato | relación media con los medios |
+|---|---|---|---|---|
+| ninguno | 53,41 | 1.187 | 38 de 39 | 29,4 |
+| solo réplica | 55,02 | 1.235 | 37 de 39 | 30,8 |
+| solo avisaje | 52,66 | 1.193 | 37 de 39 | 36,7 |
+| todo | 53,35 | 1.205 | 36 de 39 | 40,0 |
+
+Usar los medios con criterio rinde algo (antes de #263 hasta +2,4 de aprobación y +3 % de puntaje; después +1,6 y +4 % con la réplica) sin dominar: quién termina el mandato casi no cambia (con #263, uno o dos gobiernos de 39 menos en crisis según el uso, dentro del ruido de 40 semillas) y el que lo usa todo (unas 150 acciones por gobierno) gana menos que el que solo replica, porque el movimiento que va a los medios no va a las cartas y el avisaje frecuente cuesta caja. El avisaje solo no compensa en aprobación: compra relación (+7 de media) para las semanas en que hace falta. Filtraciones: unas 15 por gobierno.
+
+**Arreglo de paso:** la pestaña Prensa llamaba al aviso de la pantalla del día sin texto (la firma es `al_cambiar(texto)`), un error de script al actuar; ahora pasa el resultado, que la pantalla muestra como aviso mientras refresca movimientos y caja. Con «Reducir movimiento» la filtración y la marca de la pestaña ya no laten (solo el fundido). Prueba de interfaz nueva: `tests/test_medios_ui.gd`.
+
+## Épocas en inglés (#277) al día con main tras #268 (24-dic-2026)
+
+- **`test_ingles_sin_espanol`:** quita del texto la ruta de la carpeta de datos (`user://` globalizada) antes de buscar palabras en español; el nombre al azar de `mktemp` daba falsos positivos.
+- **`tools/i18n_cobertura.py`:** la cobertura de épocas pasa a `tools/i18n_epocas.py › cobertura(...)` para que el archivo quede bajo 450 líneas.
 
 ## §R15 Revisión a fondo, ronda 15: legado, «El Chile que dejaste», árbol de habilidades y campaña más viva (24-dic-2026)
 

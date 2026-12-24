@@ -44,6 +44,7 @@ var choques: ChoquesMinistros  # choques entre ministros y presión de la aproba
 var movil: Movilizaciones  # gremios que se movilizan cuando una ley los golpea: marcha, paro y paro nacional (r13, 16-dic-2026)
 var casos: CasosCorrupcion  # casos de corrupción con decisión: defender, sacar o investigar (r13, 16-dic-2026)
 var prensa: MotorPrensa  # titulares semanales de medios con línea editorial y encuestadoras (14-dic-2026)
+var medios: MediosAccion  # réplicas, filtraciones y avisaje estatal con cada medio (24-dic-2026)
 var voz: VozRegional  # gobernadores y alcaldes con voz propia (14-dic-2026)
 var cadena: CadenaNacional  # cadena nacional: tema, tono y cierre (14-dic-2026)
 var debate: DebateTelevisado  # debates televisados en campaña y gobierno (14-dic-2026)
@@ -72,6 +73,7 @@ var medidor: EscenarioMedidor  # medidor de la época: polarización, rotativa, 
 var campana_dec: CampanaDecisiones  # §R9: huella de campaña, rival, terreno con decisiones y apoyos de segunda vuelta
 var reglas: ReglasVigentes  # §R8: reglas que dejan reformas, habilidades y tecnologías
 var sistemas: SistemasR8  # §R8: preparación ante el TC, combinaciones de cartas, comercio y vecinos
+var opos_gob: OposicionGobierno  # oposición que actúa cuando gobiernas (23-dic-2026, §C5-2)
 var reg_idx := IndiceRegistro.new()  # índice por tipo del registro de acciones, para los lectores semanales (no es estado)
 
 
@@ -117,6 +119,7 @@ func _init(p_motor: MotorTurno) -> void:
 	movil = Movilizaciones.new(p_motor)
 	casos = CasosCorrupcion.new(p_motor)
 	prensa = MotorPrensa.new(p_motor)
+	medios = MediosAccion.new(p_motor)
 	voz = VozRegional.new(p_motor)
 	cadena = CadenaNacional.new(p_motor)
 	debate = DebateTelevisado.new(p_motor)
@@ -145,6 +148,7 @@ func _init(p_motor: MotorTurno) -> void:
 	campana_dec = CampanaDecisiones.new(p_motor)
 	reglas = ReglasVigentes.new(p_motor)
 	sistemas = SistemasR8.new(p_motor)
+	opos_gob = OposicionGobierno.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 	p_motor.obras.coop = voz.cooperacion  # la relación con el gobernador acelera o frena las obras de su región
 	reglas.enlazar()  # §R8: velocidad de obras por reformas
@@ -189,6 +193,7 @@ func amanecer_gobierno() -> void:
 	profundidad.amanecer()  # al final: lee las acciones de la semana anterior y las de este amanecer
 	casos.amanecer()  # después de la profundidad: no abre un caso sobre quien ya tiene abierto su arco de escándalo
 	prensa.amanecer()  # después de la profundidad: la relación con los periodistas ya está al día
+	medios.amanecer()  # después de la edición: desmentidos que salen a la luz y filtraciones
 	foco.amanecer()  # r17: el foco de la semana pasada no fue lo que más preocupa: descuido que el rival aprovecha
 	noche.amanecer()  # r18: secuelas de noches pasadas y la escena de esta noche (después de la profundidad, la crisis y los choques)
 	nemesis.amanecer()  # el rival con nombre lee la semana pasada (después de la sala de crisis, los choques y la gira)
@@ -252,6 +257,8 @@ func reproducir(ent: Dictionary) -> void:
 		casos.reproducir(ent)
 	elif String(ent["modulo"]) == "voz":
 		voz.reproducir(ent)
+	elif String(ent["modulo"]) == MediosAccion.MODULO:
+		medios.reproducir(ent)
 	elif String(ent["modulo"]) == "cadena":
 		cadena.reproducir(ent)
 	elif String(ent["modulo"]) == "debate":
@@ -296,6 +303,8 @@ func reproducir(ent: Dictionary) -> void:
 		sistemas.reproducir(ent)
 	elif String(ent["modulo"]) == LegadoGobierno.MODULO:
 		LegadoGobierno.reproducir(veto.m, ent)  # §R15: sello del legado
+	elif String(ent["modulo"]) == OposicionGobierno.MODULO:
+		opos_gob.reproducir(ent)
 
 
 func eventos_congreso() -> Array[Dictionary]:

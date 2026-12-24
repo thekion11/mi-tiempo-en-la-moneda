@@ -177,6 +177,11 @@ static func _hacienda(capa: Control, motor: MotorTurno, avisar: Callable, tras: 
 	return c
 
 
+static func abre_informe(capa: Control, motor: MotorTurno) -> Callable:
+	## Destino del aviso breve del informe (Toast): lo abre sobre la pantalla del día.
+	return func() -> void: capa.add_child(informe(motor))
+
+
 static func informe(motor: MotorTurno) -> Control:
 	## El último informe trimestral publicado, en una capa con «Volver» (Atrás también la cierra).
 	var capa := FilasUI.capa_opaca()

@@ -2379,7 +2379,7 @@ msgstr "Saved"
 
 #: game/componentes/informe_economico.gd:148
 msgid "%s · a un año %s"
-msgstr "%s · one year ahead %s"
+msgstr "%s · in 1 yr %s"
 
 #: game/componentes/informe_economico.gd:53
 msgid "TASA DE POLÍTICA"
@@ -7839,7 +7839,6 @@ msgstr "Choose a card"
 msgid "Pasa %s"
 msgstr "Moves on %s"
 
-
 #: game/pantallas/overlays_dia.gd:370
 msgid "Ir a la región"
 msgstr "Go to the region"
@@ -12258,7 +12257,7 @@ msgid "Aislamiento internacional del régimen"
 msgstr "International isolation of the regime"
 
 msgid "El Comité Pro Paz defiende a los perseguidos"
-msgstr "The Pro Peace Committee defends the persecuted"
+msgstr "The Comité Pro Paz (Committee of Cooperation for Peace) defends the persecuted"
 
 msgid "Condena de la Asamblea General de la ONU"
 msgstr "Condemnation by the UN General Assembly"
@@ -12267,7 +12266,7 @@ msgid "Recesión de 1975: el PIB se hunde"
 msgstr "1975 recession: GDP collapses"
 
 msgid "La Vicaría de la Solidaridad documenta y denuncia"
-msgstr "The Vicariate of Solidarity documents and denounces"
+msgstr "The Vicaría de la Solidaridad (Vicariate of Solidarity) documents and denounces"
 
 msgid "Embargo de armas de Estados Unidos"
 msgstr "United States arms embargo"
@@ -12282,7 +12281,7 @@ msgid "La franja del No en la televisión"
 msgstr "The No campaign's television slot"
 
 msgid "El régimen no terminó por decisión propia. En el plebiscito del 5 de octubre de 1988 ganó el No con el 55,99 por ciento de los votos válidos, y el 11 de marzo de 1990 asumió un gobierno elegido. La Comisión Rettig (1991) y la Comisión Valech (2004 y 2011) documentaron las violaciones de derechos humanos de esos años: el Estado reconoció a las víctimas y a los sobrevivientes. Fuentes: Memoria Chilena; Observatorio de DD.HH., Universidad Diego Portales."
-msgstr "The regime did not end of its own accord. In the plebiscite of 5 October 1988 the No won with 55.99 percent of the valid votes, and on 11 March 1990 an elected government took office. The Rettig Commission (1991) and the Valech Commission (2004 and 2011) documented the human rights violations of those years: the State recognized the victims and the survivors. Sources: Memoria Chilena; Human Rights Observatory, Universidad Diego Portales."
+msgstr "The regime did not end of its own accord. In the plebiscite of 5 October 1988 the No won with 55.99 percent of the valid votes, and on 11 March 1990 an elected government took office. The Rettig Commission (1991) and the Valech Commission (2004 and 2011) documented the human rights violations of those years: the State recognized the victims and the survivors. Sources: Memoria Chilena; Human Rights Observatory (Observatorio de DD.HH.), Universidad Diego Portales."
 
 msgid "Todas las épocas"
 msgstr "All eras"
@@ -14206,7 +14205,6 @@ msgstr "with your amendments accepted"
 msgid "Esperó %s por falta de cupo en la sala."
 msgstr "It waited %s for lack of room on the floor."
 
-
 msgid "Urgencia suma (capital %s)"
 msgstr "Urgent status (capital %s)"
 
@@ -14218,7 +14216,6 @@ msgstr "You accepted the amendments: the committee reports in favor."
 
 msgid "Urgencia puesta: el proyecto se vota antes."
 msgstr "Urgency set: the bill is voted sooner."
-
 
 msgid "Urgencias"
 msgstr "Urgencies"
@@ -15935,7 +15932,7 @@ msgid "Derrota en la guerra civil de 1891"
 msgstr "Defeat in the 1891 civil war"
 
 msgid "El Congreso desconoció tu gobierno, la Escuadra se sublevó en enero y el ejército constitucional desembarcó en Quintero. El 28 de agosto, en Placilla, tus tropas fueron derrotadas y entregaste el mando. En la historia real, José Manuel Balmaceda se asiló en la legación argentina y se quitó la vida el 19 de septiembre de 1891, al día siguiente del fin de su periodo."
-msgstr "Congress refused to recognize your government, the Navy rose up in January and the constitutional army landed at Quintero. On 28 August, at Placilla, your troops were defeated and you handed over power. In real history, José Manuel Balmaceda took refuge in the Argentine legation and took his own life on 19 September 1891, the day after his term ended."
+msgstr "Congress refused to recognize your government, the Navy rose up in January and the constitutional army landed at Quintero. On 28 August, at Placilla, your troops were defeated and you handed over power. In real history, José Manuel Balmaceda took refuge in the Argentine legation and died by suicide on 19 September 1891, the day after the end of the presidential term."
 
 msgid "Llegaste a Placilla con respaldo suficiente: el Congreso no logró derrotar a tu gobierno y terminaste el periodo. En la historia real, el ejército gobiernista cayó el 28 de agosto de 1891 y comenzó la república parlamentaria."
 msgstr "You reached Placilla with enough support: Congress could not defeat your government and you finished your term. In real history, the government army fell on 28 August 1891 and the parliamentary republic began."
@@ -17582,7 +17579,6 @@ msgstr "REAL DATA"
 msgid "ILUSTRATIVA"
 msgstr "ILLUSTRATIVE"
 
-
 # Ronda 18: La Moneda de noche
 msgid "Acerca a %s"
 msgstr "Brings %s closer"
@@ -18086,6 +18082,706 @@ msgstr "That promise ambition doesn't exist in this game: choose small, medium o
 msgid "La ambición de tus promesas se elige durante la campaña."
 msgstr "You choose how ambitious your promises are during the campaign."
 
+msgid "Contigo %d %%"
+msgstr "With you %d%%"
+
+msgid "Con el rival %d %%"
+msgstr "With your rival %d%%"
+
+msgid "LA OPOSICIÓN HOY"
+msgstr "THE OPPOSITION TODAY"
+
+msgid "%s · fuerza %d de 100"
+msgstr "%s · strength %d out of 100"
+
+msgid "Se debilita si subes en aprobación, la tratas mejor o sumas escaños en la Cámara."
+msgstr "It weakens if your approval rises, you treat it better or you gain seats in the lower house."
+
+msgid "Prepara algo para las próximas semanas."
+msgstr "It is preparing something for the coming weeks."
+
+msgid "Sus últimas jugadas"
+msgstr "Its latest moves"
+
+msgid "Comisión investigadora sobre %s: informe en %d sem."
+msgstr "Investigative committee on %s: report in %d wk."
+
+msgid "Prometiste una medida de %s: quedan %d sem."
+msgstr "You promised a measure on %s: %d wk. left."
+
+msgid "El Congreso vota la acusación contra %s esta semana."
+msgstr "Congress votes on the accusation against %s this week."
+
+msgid "te salió bien"
+msgstr "it went well for you"
+
+msgid "la ganó la oposición"
+msgstr "the opposition won it"
+
+msgid "quedó sin respuesta"
+msgstr "you never answered"
+
+msgid "Votos en el Congreso %s"
+msgstr "Votes in Congress %s"
+
+msgid "%s · capítulo %d"
+msgstr "%s · chapter %d"
+
+msgid "Siete partidos, seis sillas"
+msgstr "Seven parties, six chairs"
+
+msgid "Es tu primera mañana. Los siete socios esperan en la sala y hay seis ministerios políticos para repartir. Alguien se va a ir sin nada."
+msgstr "It's your first morning. The seven partners are waiting in the room, and there are six political ministries to hand out. Someone will leave with nothing."
+
+msgid "Dejar fuera al partido más chico"
+msgstr "Leave out the smallest party"
+
+msgid "Inventar un ministerio más"
+msgstr "Invent one more ministry"
+
+msgid "Sortear las sillas delante de la prensa"
+msgstr "Draw lots for the chairs in front of the press"
+
+msgid "El partido sin silla vota distinto"
+msgstr "The party with no chair votes differently"
+
+msgid "Tres votos cambiaron de lado en la primera ley. Nadie lo reconoce, pero todos saben quiénes fueron."
+msgstr "Three votes switched sides on the first bill. No one admits it, but everyone knows who they were."
+
+msgid "Ofrecerles una comisión importante"
+msgstr "Offer them an important committee"
+
+msgid "Decir en público quiénes fueron"
+msgstr "Say publicly who they were"
+
+msgid "Hacer como si no hubiera pasado"
+msgstr "Act as if nothing happened"
+
+msgid "El ministerio que nadie sabe qué hace"
+msgstr "The ministry nobody can explain"
+
+msgid "Un programa de humor le dedicó el bloque completo. Tiene chofer, logo y ninguna tarea."
+msgstr "A comedy show spent a whole segment on it. It has a driver, a logo and no duties."
+
+msgid "Darle una tarea de verdad: los trámites en línea"
+msgstr "Give it a real job: online services"
+
+msgid "Cerrarlo y pedir disculpas"
+msgstr "Close it and apologise"
+
+msgid "Reírte también"
+msgstr "Laugh along"
+
+msgid "Diecinueve llamadas"
+msgstr "Nineteen phone calls"
+
+msgid "Tu primera ley se vota en dos semanas y hacen falta los votos de casi todos. Hay diecinueve teléfonos en la lista y un solo día."
+msgstr "Your first bill is voted on in two weeks and you need almost everyone's votes. There are nineteen numbers on the list and only one day."
+
+msgid "Un acuerdo corto con los diez más cercanos"
+msgstr "A short agreement with the ten closest"
+
+msgid "Llamar a los diecinueve y ofrecer algo a cada uno"
+msgstr "Call all nineteen and offer something to each"
+
+msgid "Presentar la ley igual y que se note quién falta"
+msgstr "File the bill anyway and show who's missing"
+
+msgid "Los diez piden que el acuerdo sea exclusivo"
+msgstr "The ten want the agreement to be exclusive"
+
+msgid "Quieren una firma: si buscas votos fuera del grupo, se acaba el trato."
+msgstr "They want a signature: if you look for votes outside the group, the deal is off."
+
+msgid "Firmar y gobernar con ellos"
+msgstr "Sign and govern with them"
+
+msgid "Proponer un acuerdo por materias"
+msgstr "Propose an agreement topic by topic"
+
+msgid "Romper y volver a llamar a todos"
+msgstr "Break it off and call everyone again"
+
+msgid "Llega la cuenta de los favores"
+msgstr "The bill for the favours arrives"
+
+msgid "Una periodista sumó todo lo que ofreciste en un día. La lista ocupa dos páginas del diario."
+msgstr "A journalist added up everything you offered in one day. The list fills two newspaper pages."
+
+msgid "Publicar tú la lista con sus costos"
+msgstr "Publish the list yourself, with costs"
+
+msgid "Cumplir solo lo que sirva a todos"
+msgstr "Keep only the promises that benefit everyone"
+
+msgid "Cumplir todo"
+msgstr "Keep every promise"
+
+msgid "Un solo voto"
+msgstr "A single vote"
+
+msgid "Tu primera ley está empatada. Alguien del otro bloque ofrece el voto que falta si detienes una investigación en su región."
+msgstr "Your first bill is tied. Someone from the other bloc offers the missing vote if you stop an investigation in their region."
+
+msgid "Aceptar el voto"
+msgstr "Accept the vote"
+
+msgid "Rechazarlo y perder la ley"
+msgstr "Refuse and lose the bill"
+
+msgid "Contar la oferta en televisión"
+msgstr "Reveal the offer on television"
+
+msgid "La investigación que se detuvo sola"
+msgstr "The investigation that stopped by itself"
+
+msgid "La alcaldesa de esa región pregunta en la radio por qué nadie volvió a revisar las cuentas."
+msgstr "That region's mayor asks on the radio why nobody came back to check the accounts."
+
+msgid "Reabrirla, aunque el voto se pierda"
+msgstr "Reopen it, even if the vote is lost"
+
+msgid "Pedir un informe que tarde un año"
+msgstr "Ask for a report that takes a year"
+
+msgid "Negar que hubo un trato"
+msgstr "Deny there was a deal"
+
+msgid "Un voto llega sin pedir nada"
+msgstr "A vote arrives asking for nothing"
+
+msgid "Una diputada del otro bloque dice que votará contigo esta vez. «Por cómo lo hizo», explica. Su bloque está furioso."
+msgstr "A deputy from the other bloc says she'll vote with you this time. “Because of how you handled it,” she explains. Her bloc is furious."
+
+msgid "Agradecerle en privado"
+msgstr "Thank her in private"
+
+msgid "Invitarla a escribir la próxima ley contigo"
+msgstr "Invite her to write the next bill with you"
+
+msgid "Usarlo para dividir al otro bloque"
+msgstr "Use it to split the other bloc"
+
+msgid "La silla del Senado"
+msgstr "The Senate chair"
+
+msgid "Hoy se elige la presidencia del Senado y tus votos no alcanzan para ganarla, pero sí para decidir quién la gana."
+msgstr "Today the Senate elects its president. You don't have the votes to win, but you do have enough to decide who does."
+
+msgid "Dársela al centro independiente"
+msgstr "Give it to the independent centre"
+
+msgid "Pelearla con tu propia carta"
+msgstr "Fight for it with your own candidate"
+
+msgid "Ofrecérsela a la oposición a cambio de calma"
+msgstr "Offer it to the opposition in exchange for calm"
+
+msgid "Desde la presidencia del Senado fijan el orden"
+msgstr "The Senate president sets the agenda"
+
+msgid "Tus proyectos aparecen al final de la tabla. «Es por orden alfabético», dicen."
+msgstr "Your bills show up at the bottom of the list. “It's alphabetical order,” they say."
+
+msgid "Cambiarle el nombre a tu ley para que empiece con A"
+msgstr "Rename your bill so it starts with A"
+
+msgid "Sentarse a ordenar la tabla en conjunto"
+msgstr "Sit down and agree on the order together"
+
+msgid "Reclamar por la prensa"
+msgstr "Complain through the press"
+
+msgid "Perdiste por dos votos"
+msgstr "You lost by two votes"
+
+msgid "Tu bancada peleó hasta el final y quedó orgullosa. Ahora nadie más te contesta el teléfono."
+msgstr "Your bloc fought to the end and came out proud. Now nobody else answers your calls."
+
+msgid "Ir a la oficina de cada bancada con café"
+msgstr "Visit every bloc's office with coffee"
+
+msgid "Hablarle directo a la gente cada semana"
+msgstr "Speak straight to the public every week"
+
+msgid "Esperar a que te necesiten"
+msgstr "Wait until they need you"
+
+msgid "El puente o el metro"
+msgstr "The bridge or the metro"
+
+msgid "Hacienda dice que alcanza para una sola obra grande. El Pacto quiere el puente del sur. En Santiago prometiste una línea de metro."
+msgstr "Finance says there's money for just one big project. The Pact wants the southern bridge. In Santiago you promised a metro line."
+
+msgid "El puente"
+msgstr "The bridge"
+
+msgid "El metro"
+msgstr "The metro"
+
+msgid "Partir los dos con la mitad de la plata"
+msgstr "Start both with half the money each"
+
+msgid "El primer pilar del puente"
+msgstr "The bridge's first pillar"
+
+msgid "Llegaron de tres comunas a verlo. En Santiago, una vecina mide en cámara cuánto demora en llegar al trabajo: dos horas y diez."
+msgstr "People came from three towns to see it. In Santiago, a neighbour times her commute on camera: two hours and ten minutes."
+
+msgid "Poner más buses mientras tanto"
+msgstr "Add more buses in the meantime"
+
+msgid "Invitarla a ver el puente"
+msgstr "Invite her to see the bridge"
+
+msgid "Prometer el metro para el próximo gobierno"
+msgstr "Promise the metro for the next government"
+
+msgid "El Pacto se levanta de la mesa"
+msgstr "The Pact walks out"
+
+msgid "Los alcaldes del sur cruzan en lancha a votar en contra de tu ley y transmiten el viaje en vivo."
+msgstr "The southern mayors cross by boat to vote against your bill, and stream the journey live."
+
+msgid "Cruzar con ellos en la lancha"
+msgstr "Cross with them on the boat"
+
+msgid "Firmar una fecha para el puente"
+msgstr "Sign a date for the bridge"
+
+msgid "Buscar los votos en otra parte"
+msgstr "Look for the votes elsewhere"
+
+msgid "Dos obras paradas"
+msgstr "Two stalled projects"
+
+msgid "Hay medio puente y medio túnel. Un diario publicó las dos fotos juntas con el título «Casi»."
+msgstr "There's half a bridge and half a tunnel. A newspaper ran both photos together under the headline “Almost”."
+
+msgid "Terminar primero el puente"
+msgstr "Finish the bridge first"
+
+msgid "Terminar primero el metro"
+msgstr "Finish the metro first"
+
+msgid "Endeudarse y terminar los dos"
+msgstr "Borrow and finish both"
+
+msgid "Dos marchas en la puerta"
+msgstr "Two marches at the door"
+
+msgid "Todavía no abres el primer cajón y ya hay dos marchas frente a La Moneda, una contra la otra. Las separan ocho metros y una reja."
+msgstr "You haven't opened the first drawer yet and there are already two marches outside La Moneda, facing each other. Eight metres and a fence keep them apart."
+
+msgid "Recibir a las dos jefaturas en la misma sala"
+msgstr "Meet both leaders in the same room"
+
+msgid "Recibir solo al lado que te apoyó"
+msgstr "Meet only the side that backed you"
+
+msgid "Pedir que se vayan a sus casas"
+msgstr "Ask them to go home"
+
+msgid "La foto que nadie quería"
+msgstr "The photo nobody wanted"
+
+msgid "Las dos jefaturas salieron en la misma foto y ahora sus propias bases las tratan de traidoras. Te piden ayuda."
+msgstr "Both leaders appeared in the same photo and now their own supporters call them traitors. They're asking you for help."
+
+msgid "Darles un triunfo a cada una en la próxima ley"
+msgstr "Give each one a win in the next bill"
+
+msgid "Repetir la reunión cada mes, sin fotos"
+msgstr "Hold the meeting every month, with no photos"
+
+msgid "Publicar todo lo que se habló"
+msgstr "Publish everything that was said"
+
+msgid "Vuelven, y son el doble"
+msgstr "They're back, and twice as many"
+
+msgid "Esta vez no hay reja que alcance. Los comerciantes del centro cerraron a mediodía."
+msgstr "This time no fence is big enough. Shops in the city centre closed at noon."
+
+msgid "Salir a la plaza a conversar"
+msgstr "Walk out to the square and talk"
+
+msgid "Abrir una mesa con las dos partes, tarde pero abierta"
+msgstr "Open talks with both sides, late but open"
+
+msgid "Reforzar la seguridad y esperar"
+msgstr "Step up security and wait"
+
+msgid "Primera decisión: %s"
+msgstr "First decision: %s"
+
+msgid "TU PRIMERA DECISIÓN"
+msgstr "YOUR FIRST DECISION"
+
+msgid "Decidir ya"
+msgstr "Decide now"
+
+msgid "Entras directo a ese día, con un partido y un gabinete ya armados. Si prefieres armar los tuyos, elige abajo."
+msgstr "You go straight to that day, with a party and cabinet ready. If you'd rather build your own, choose below."
+
+msgid "Fuente: %s · dato al %s"
+msgstr "Source: %s · data as of %s"
+
+msgid "Abrir la fuente"
+msgstr "Open the source"
+
+msgid "En tu partida: %s"
+msgstr "In your game: %s"
+
+msgid "Toca un indicador para ver la cifra real de Chile y su fuente."
+msgstr "Tap an indicator to see Chile's real figure and its source."
+
+msgid "%s a %s"
+msgstr "%s to %s"
+
+msgid "A %s"
+msgstr "In %s"
+
+msgid "Cuenta regresiva: %d semanas para resolverla antes de que escale. Si la resuelves esta semana, rinde más."
+msgstr "Countdown: %d weeks to resolve it before it escalates. Resolve it this week and it pays off more."
+
+msgid "Ventana de oportunidad: %d semanas."
+msgstr "Window of opportunity: %d weeks."
+
+msgid "Salió el informe económico del trimestre. Toca para leerlo."
+msgstr "The quarterly economic report is out. Tap to read it."
+
+msgid "su periodista"
+msgstr "their reporter"
+
+msgid "No se puede ahora."
+msgstr "Not possible right now."
+
+msgid "Tu relación con los medios"
+msgstr "Your relationship with the media"
+
+msgid "FILTRACIÓN"
+msgstr "LEAK"
+
+msgid "%s prepara una nota"
+msgstr "%s is preparing a story"
+
+msgid "Plazo: %s"
+msgstr "Deadline: %s"
+
+msgid "Vence esta semana"
+msgstr "Due this week"
+
+msgid "Cerrar la nota"
+msgstr "Close the story"
+
+msgid "Leer la nota y responder"
+msgstr "Read the story and respond"
+
+msgid "Leer la nota"
+msgstr "Read the story"
+
+msgid "Relación con %s: %d/100 · %s"
+msgstr "Relationship with %s: %d/100 · %s"
+
+msgid "Réplica publicada"
+msgstr "Reply published"
+
+msgid "Réplica recortada"
+msgstr "Reply cut short"
+
+msgid "Pedir derecho a réplica"
+msgstr "Request a right of reply"
+
+msgid "%s de que la publiquen bien · %s"
+msgstr "%s chance they run it fairly · %s"
+
+msgid "Caja %s · relación +%s · cuota %s"
+msgstr "Treasury %s · relationship +%s · share %s"
+
+msgid "habrá escrutinio"
+msgstr "there will be scrutiny"
+
+msgid "Poner avisaje estatal"
+msgstr "Place state advertising"
+
+msgid "Lo último con los medios"
+msgstr "Latest with the media"
+
+msgid "EDICIÓN IMPRESA"
+msgstr "PRINT EDITION"
+
+msgid "INVESTIGACIÓN"
+msgstr "INVESTIGATION"
+
+msgid "¡EXCLUSIVO!"
+msgstr "EXCLUSIVE!"
+
+msgid "MERCADOS Y POLÍTICA"
+msgstr "MARKETS AND POLITICS"
+
+msgid "NOTICIERO CENTRAL"
+msgstr "EVENING NEWS"
+
+msgid "AL AIRE DESDE EL SUR"
+msgstr "ON AIR FROM THE SOUTH"
+
+msgid "CRECIMIENTO"
+msgstr "GROWTH"
+
+msgid "INFLACIÓN"
+msgstr "INFLATION"
+
+msgid "DESEMPLEO"
+msgstr "UNEMPLOYMENT"
+
+msgid "%s FM"
+msgstr "%s FM"
+
+msgid "%s prepara una nota con una filtración. Respóndela en la Prensa antes de que venza el plazo."
+msgstr "%s is preparing a story based on a leak. Respond in the Press tab before the deadline."
+
+msgid "Responder la filtración"
+msgstr "Respond to the leak"
+
+msgid "Desmentir, explicar con datos o no responder."
+msgstr "Deny it, explain with data or stay silent."
+
+msgid "La relación con cada periodista (sus charlas, tus réplicas y el avisaje) cambia cómo te trata su medio."
+msgstr "Your relationship with each reporter (your talks, your replies and state advertising) changes how their outlet treats you."
+
+msgid "%s · %s. %s"
+msgstr "%s · %s. %s"
+
+msgid "Los medios solo responden a tus acciones durante el gobierno: vuelve cuando estés en La Moneda."
+msgstr "The media only respond to your actions while you govern: come back once you are in La Moneda."
+
+msgid "La réplica solo se pide ante un titular en contra de esta semana: espera la próxima edición."
+msgstr "You can only request a reply to a hostile headline from this week: wait for the next edition."
+
+msgid "Ya pediste réplica a este medio esta semana: vuelve la próxima."
+msgstr "You already requested a reply from this outlet this week: come back next week."
+
+msgid "Ya usaste esa acción con los medios esta semana: vuelve la próxima."
+msgstr "You already used that media action this week: come back next week."
+
+msgid "No te quedan movimientos esta semana: termina la semana y vuelve con movimientos nuevos."
+msgstr "You have no moves left this week: end the week and come back with new moves."
+
+msgid "No hay filtración por responder: sigue con tus cartas."
+msgstr "There is no leak to respond to: carry on with your cards."
+
+msgid "Elige desmentir, explicar con datos o no responder."
+msgstr "Choose to deny it, explain with data or stay silent."
+
+msgid "Ese medio no está en la edición: elige uno de la pestaña Prensa."
+msgstr "That outlet is not in this edition: choose one from the Press tab."
+
+msgid "La caja fiscal no alcanza para el avisaje: espera a que se recupere."
+msgstr "The treasury cannot cover the advertising: wait until it recovers."
+
+msgid "El avisaje está en pausa por el escrutinio: espera a que termine la pausa."
+msgstr "State advertising is paused after the scrutiny: wait until the pause ends."
+
+# Desafío de la semana v2 (24-dic-2026)
+msgid "Ese código es el resultado de un desafío de la semana: pégalo en Desafío de la semana › Tabla de la semana."
+msgstr "That code is a weekly challenge result: paste it in Challenge of the week › This week's table."
+
+msgid "Ese resultado es de otra semana (%s): la tabla compara solo la semana que estás viendo."
+msgstr "That result is from another week (%s): the table only compares the week you are viewing."
+
+msgid "Ese resultado se jugó con otra versión del juego: no se puede comprobar aquí."
+msgstr "That result was played on another version of the game: it cannot be checked here."
+
+msgid "El código está dañado o incompleto: cópialo entero, desde MAM1: hasta el punto final."
+msgstr "The code is damaged or incomplete: copy all of it, from MAM1: to the final dot."
+
+msgid "Esa partida no llegó al final del desafío."
+msgstr "That game did not reach the end of the challenge."
+
+msgid "Esa partida usó trucos: no entra a la tabla."
+msgstr "That game used cheats: it does not go on the table."
+
+msgid "El código no calza con su partida: fue alterado."
+msgstr "The code does not match its game: it was altered."
+
+msgid "a medias"
+msgstr "half handled"
+
+msgid "bien manejada"
+msgstr "well handled"
+
+msgid "mal manejada"
+msgstr "badly handled"
+
+msgid "Mis Años en La Moneda · Desafío de la semana %s"
+msgstr "My Years in La Moneda · Challenge of the week %s"
+
+msgid "- Escenario: %s · %s"
+msgstr "- Scenario: %s · %s"
+
+msgid "- Puntaje: %s · %s en %d semanas"
+msgstr "- Score: %s · %s in %d weeks"
+
+msgid "- Aprobación %s %% · caja %s · capital %s · cohesión %s"
+msgstr "- Approval %s %% · treasury %s · capital %s · cohesion %s"
+
+msgid "- Crisis: %s, %s%s"
+msgstr "- Crisis: %s, %s%s"
+
+msgid " (la dejé correr sola)"
+msgstr " (I let it run its course)"
+
+msgid "- Leyes aprobadas: %d · cartas jugadas: %d · obras: %d"
+msgstr "- Laws passed: %d · cards played: %d · public works: %d"
+
+msgid "Código para comprobarlo en el juego (Desafío de la semana › Tabla): %s"
+msgstr "Code to check it in the game (Challenge of the week › Table): %s"
+
+msgid "No hay un código de desafío en el texto pegado (empieza con MAM1:)."
+msgstr "There is no challenge code in the pasted text (it starts with MAM1:)."
+
+msgid "Agregar el resultado de un amigo"
+msgstr "Add a friend's result"
+
+msgid "Pega su código (empieza con MAM1:) o todo el texto que publicó. El juego reproduce su partida en este teléfono para comprobarla: un código alterado, de otra semana o de otra versión no entra."
+msgstr "Paste their code (it starts with MAM1:) or the whole text they posted. The game replays their game on this phone to check it: an altered code, one from another week or from another version does not go in."
+
+msgid "Apodo (solo lo ves tú)"
+msgstr "Nickname (only you see it)"
+
+msgid "Comprobar y agregar"
+msgstr "Check and add"
+
+msgid "Pega primero el código de tu amigo."
+msgstr "Paste your friend's code first."
+
+msgid "Comprobando: el juego está reproduciendo la partida…"
+msgstr "Checking: the game is replaying the match…"
+
+msgid "Comprobado: %s, %s puntos."
+msgstr "Checked: %s, %s points."
+
+msgid "Ese resultado ya estaba en la tabla: se actualizó el apodo."
+msgstr "That result was already on the table: the nickname was updated."
+
+msgid "Desafío de la semana %s · %s"
+msgstr "Challenge of the week %s · %s"
+
+msgid "Amigo"
+msgstr "Friend"
+
+msgid "Racha: %s seguidas"
+msgstr "Streak: %s in a row"
+
+msgid "Racha: todavía ninguna"
+msgstr "Streak: none yet"
+
+msgid "Esta semana ya cuenta."
+msgstr "This week already counts."
+
+msgid "Juega antes del lunes para no cortarla."
+msgstr "Play before Monday to keep it going."
+
+msgid "Juega esta semana para empezar una."
+msgstr "Play this week to start one."
+
+msgid "Tu mejor racha: %s."
+msgstr "Your best streak: %s."
+
+msgid "LA SEMANA"
+msgstr "THIS WEEK"
+
+msgid "País"
+msgstr "Country"
+
+msgid "Escenario"
+msgstr "Scenario"
+
+msgid "%s, en la semana %d de gobierno"
+msgstr "%s, in week %d of government"
+
+msgid "Crisis"
+msgstr "Crisis"
+
+msgid "Modificador"
+msgstr "Modifier"
+
+msgid "REGLAS FIJAS"
+msgstr "FIXED RULES"
+
+msgid "Empiezas"
+msgstr "You start"
+
+msgid "En La Moneda, semana 1 de gobierno"
+msgstr "In La Moneda, week 1 of government"
+
+msgid "No: una partida con trucos no entra a la tabla"
+msgstr "No: a game with cheats does not go on the table"
+
+msgid "Trucos"
+msgstr "Cheats"
+
+msgid "Puntaje: el del legado de tu periodo (aprobación, promesas cumplidas, obras, caja y capital). La semilla es la misma para todos."
+msgstr "Score: your term's legacy (approval, kept promises, public works, treasury and capital). The seed is the same for everyone."
+
+msgid "Tabla de la semana"
+msgstr "This week's table"
+
+msgid "Vacía. Juega el desafío o pega el código de un amigo para comparar."
+msgstr "Empty. Play the challenge or paste a friend's code to compare."
+
+msgid "%d. %s · %s puntos · %s · %s %%"
+msgstr "%d. %s · %s points · %s · %s %%"
+
+msgid "crisis %s"
+msgstr "crisis %s"
+
+msgid "Agregar el código de un amigo"
+msgstr "Add a friend's code"
+
+msgid "Tus intentos de esta semana"
+msgstr "Your attempts this week"
+
+msgid "Copiar mi mejor resultado"
+msgstr "Copy my best result"
+
+msgid "Resultado copiado: pégalo en Reddit, itch.io o un chat para comparar."
+msgstr "Result copied: paste it on Reddit, itch.io or a chat to compare."
+
+msgid "Todo es local: tus intentos y la tabla se guardan solo en este dispositivo y no se envía nada a ninguna parte. Para comparar, al terminar copia tu resultado (trae un código) y pégalo en Reddit, itch.io o un chat; quien lo pegue aquí lo comprueba reproduciendo tu partida."
+msgstr "Everything is local: your attempts and the table are stored only on this device and nothing is sent anywhere. To compare, copy your result when you finish (it includes a code) and paste it on Reddit, itch.io or a chat; whoever pastes it here checks it by replaying your game."
+
+msgid "Iguales para todos, %s. Nuevo desafío en %s (lunes a las 00:00, hora de Chile)."
+msgstr "The same for everyone, %s. New challenge in %s (Monday at 00:00, Chile time)."
+
+msgid "%d d %d h"
+msgstr "%d d %d h"
+
+msgid "%d h %d min"
+msgstr "%d h %d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%s… (%s KB)"
+msgstr "%s… (%s KB)"
+
+msgid "Copiar para Reddit"
+msgstr "Copy for Reddit"
+
+msgid "Copiar solo el código"
+msgstr "Copy only the code"
+
+msgid "Código copiado: quien lo pegue en su tabla de la semana comprueba tu partida."
+msgstr "Code copied: whoever pastes it in their weekly table checks your game."
+
+msgid "Local: tu intento se guarda solo en este dispositivo y no se envía a ninguna parte. El código no lleva tu nombre ni el de tu partido."
+msgstr "Local: your attempt is stored only on this device and is not sent anywhere. The code does not carry your name or your party's."
+
+msgid "Mismo país y misma crisis para todos. Nuevo desafío en %s."
+msgstr "Same country and same crisis for everyone. New challenge in %s."
+
 msgid "%s aprobadas · %s vigentes"
 msgstr "%s passed · %s in force"
 
@@ -18167,7 +18863,6 @@ msgstr "That legacy seal doesn't exist: choose one of the three on the «The Chi
 msgid "%d de %d índices mejoraron"
 msgstr "%d of %d indicators improved"
 
-
 msgid "Cumpliste %d de %d promesas de campaña."
 msgstr "You kept %d of %d campaign promises."
 
@@ -18185,7 +18880,6 @@ msgstr "Your government's vision"
 
 msgid "Leyes de esta herencia: %d"
 msgstr "Laws in this legacy: %d"
-
 
 msgid "Volver al balance"
 msgstr "Back to the summary"

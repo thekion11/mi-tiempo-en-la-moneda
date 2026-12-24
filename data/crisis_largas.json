@@ -1,0 +1,467 @@
+{
+ "nota": "Cadenas de crisis más largas (dueño, 23-dic-2026: «Las cinco, en orden»; docs/DECISIONES.md §C5-3). sim/crisis_largas.gd suma data/eventos_crisis.json al catálogo y pone los `enlaces` (una opción de un evento de data/eventos.json que no llevaba «cadena») al cargar los datos. `ramas`: el capítulo que llega cambia si se cumple «si» (un indicador bajo o sobre un valor, o la opción que elegiste antes). `por_gobierno`: semanas del mandato en que parte una crisis larga (más un azar propio), de las que tu gobierno aún no vive. `crisis` agrupa los capítulos y da el nombre que se ve en la hoja. Todo ficticio, con efectos ilustrativos.",
+ "por_gobierno": [
+  {
+   "semana": 60,
+   "azar": 14
+  },
+  {
+   "semana": 118,
+   "azar": 16
+  }
+ ],
+ "crisis": {
+  "terremoto": {
+   "nombre": "Terremoto",
+   "inicio": "evt_ext_terremoto",
+   "eventos": [
+    "evt_ext_terremoto",
+    "evt_cad_reconstruccion",
+    "evt_cad_reclamos",
+    "evt_cad_rec_invierno",
+    "evt_cad_rec_paralizada",
+    "evt_cad_rec_ano",
+    "evt_cad_rec_ano_rabia"
+   ]
+  },
+  "cobre": {
+   "nombre": "Caída del cobre",
+   "inicio": "evt_ext_cobre",
+   "eventos": [
+    "evt_ext_cobre",
+    "evt_cad_recorte_protesta",
+    "evt_cad_cobre_mesa",
+    "evt_cad_cobre_paro",
+    "evt_cad_cobre_repunte",
+    "evt_cad_cobre_nota"
+   ]
+  },
+  "hospital": {
+   "nombre": "Crisis del hospital",
+   "inicio": "evt_min_salud",
+   "eventos": [
+    "evt_min_salud",
+    "evt_cad_salud_crisis",
+    "evt_cad_hosp_pasillo",
+    "evt_cad_hosp_equipo",
+    "evt_cad_hosp_final",
+    "evt_cad_hosp_cierre"
+   ]
+  },
+  "decreto": {
+   "nombre": "El decreto objetado",
+   "inicio": "evt_contraloria_objeta",
+   "eventos": [
+    "evt_contraloria_objeta",
+    "evt_cad_contraloria_dictamen",
+    "evt_cad_dec_tribunal",
+    "evt_cad_dec_filtran",
+    "evt_cad_dec_final",
+    "evt_cad_dec_burla"
+   ]
+  },
+  "fiscalia": {
+   "nombre": "El caso de tu coalición",
+   "inicio": "evt_fiscalia_caso",
+   "eventos": [
+    "evt_fiscalia_caso",
+    "evt_cad_fiscalia_formaliza",
+    "evt_cad_fis_testigo",
+    "evt_cad_fis_acuerdo",
+    "evt_cad_fis_fallo",
+    "evt_cad_fis_audio"
+   ]
+  },
+  "reportaje": {
+   "nombre": "El reportaje",
+   "inicio": "evt_medios_reportaje",
+   "eventos": [
+    "evt_medios_reportaje",
+    "evt_cad_reportaje_segundo",
+    "evt_cad_rep_juicio",
+    "evt_cad_rep_fuente",
+    "evt_cad_rep_final",
+    "evt_cad_rep_libro"
+   ]
+  },
+  "incendio": {
+   "nombre": "Incendio forestal",
+   "inicio": "evt_cri_incendio",
+   "eventos": [
+    "evt_cri_incendio",
+    "evt_cad_incendio_urbano",
+    "evt_cad_inc_volver",
+    "evt_cad_inc_culpa",
+    "evt_cad_inc_verano",
+    "evt_cad_inc_repite"
+   ]
+  },
+  "ciberataque": {
+   "nombre": "Ciberataque",
+   "inicio": "evt_cri_ciberataque",
+   "eventos": [
+    "evt_cri_ciberataque",
+    "evt_cad_datos_filtrados",
+    "evt_cad_cib_rescate",
+    "evt_cad_cib_interno",
+    "evt_cad_cib_final",
+    "evt_cad_cib_caida"
+   ]
+  },
+  "apagon": {
+   "nombre": "Apagón en el norte",
+   "inicio": "evt_cri_apagon",
+   "eventos": [
+    "evt_cri_apagon",
+    "evt_cad_apagon_largo",
+    "evt_cad_apa_cuenta",
+    "evt_cad_apa_linea",
+    "evt_cad_apa_final",
+    "evt_cad_apa_tribunal"
+   ]
+  },
+  "derrame": {
+   "nombre": "Derrame de petróleo",
+   "inicio": "evt_ext_derrame",
+   "eventos": [
+    "evt_ext_derrame",
+    "evt_cad_marea_negra",
+    "evt_cad_der_veda",
+    "evt_cad_der_oferta",
+    "evt_cad_der_final",
+    "evt_cad_der_cobro",
+    "evt_cad_der_emigran"
+   ]
+  }
+ },
+ "enlaces": [
+  {
+   "evento": "evt_cad_reconstruccion",
+   "opcion": 0,
+   "cadena": {
+    "evento": "evt_cad_rec_invierno",
+    "semanas": 9
+   }
+  },
+  {
+   "evento": "evt_cad_reconstruccion",
+   "opcion": 1,
+   "cadena": {
+    "evento": "evt_cad_rec_invierno",
+    "semanas": 9
+   }
+  },
+  {
+   "evento": "evt_cad_reconstruccion",
+   "opcion": 2,
+   "cadena": {
+    "evento": "evt_cad_rec_invierno",
+    "semanas": 9
+   }
+  },
+  {
+   "evento": "evt_cad_reclamos",
+   "opcion": 0,
+   "cadena": {
+    "evento": "evt_cad_rec_invierno",
+    "semanas": 8
+   }
+  },
+  {
+   "evento": "evt_cad_reclamos",
+   "opcion": 1,
+   "cadena": {
+    "evento": "evt_cad_rec_invierno",
+    "semanas": 8
+   }
+  },
+  {
+   "evento": "evt_cad_reclamos",
+   "opcion": 2,
+   "cadena": {
+    "evento": "evt_cad_rec_invierno",
+    "semanas": 8
+   }
+  },
+  {
+   "evento": "evt_ext_cobre",
+   "opcion": 0,
+   "cadena": {
+    "evento": "evt_cad_cobre_paro",
+    "semanas": 8
+   }
+  },
+  {
+   "evento": "evt_ext_cobre",
+   "opcion": 2,
+   "cadena": {
+    "evento": "evt_cad_cobre_paro",
+    "semanas": 8
+   }
+  },
+  {
+   "evento": "evt_cad_recorte_protesta",
+   "opcion": 1,
+   "cadena": {
+    "evento": "evt_cad_cobre_paro",
+    "semanas": 5
+   }
+  },
+  {
+   "evento": "evt_cad_recorte_protesta",
+   "opcion": 0,
+   "cadena": {
+    "evento": "evt_cad_cobre_mesa",
+    "semanas": 6
+   }
+  },
+  {
+   "evento": "evt_cad_recorte_protesta",
+   "opcion": 2,
+   "cadena": {
+    "evento": "evt_cad_cobre_mesa",
+    "semanas": 6
+   }
+  },
+  {
+   "evento": "evt_cad_salud_crisis",
+   "opcion": 0,
+   "cadena": {
+    "evento": "evt_cad_hosp_pasillo",
+    "semanas": 7
+   }
+  },
+  {
+   "evento": "evt_cad_salud_crisis",
+   "opcion": 1,
+   "cadena": {
+    "evento": "evt_cad_hosp_pasillo",
+    "semanas": 7
+   }
+  },
+  {
+   "evento": "evt_cad_salud_crisis",
+   "opcion": 2,
+   "cadena": {
+    "evento": "evt_cad_hosp_pasillo",
+    "semanas": 7
+   }
+  },
+  {
+   "evento": "evt_contraloria_objeta",
+   "opcion": 2,
+   "cadena": {
+    "evento": "evt_cad_dec_filtran",
+    "semanas": 6
+   }
+  },
+  {
+   "evento": "evt_cad_contraloria_dictamen",
+   "opcion": 1,
+   "cadena": {
+    "evento": "evt_cad_dec_tribunal",
+    "semanas": 7
+   }
+  },
+  {
+   "evento": "evt_cad_contraloria_dictamen",
+   "opcion": 0,
+   "cadena": {
+    "evento": "evt_cad_dec_filtran",
+    "semanas": 5
+   }
+  },
+  {
+   "evento": "evt_cad_contraloria_dictamen",
+   "opcion": 2,
+   "cadena": {
+    "evento": "evt_cad_dec_filtran",
+    "semanas": 5
+   }
+  },
+  {
+   "evento": "evt_cad_fiscalia_formaliza",
+   "opcion": 0,
+   "cadena": {
+    "evento": "evt_cad_fis_testigo",
+    "semanas": 8
+   }
+  },
+  {
+   "evento": "evt_cad_fiscalia_formaliza",
+   "opcion": 1,
+   "cadena": {
+    "evento": "evt_cad_fis_testigo",
+    "semanas": 8
+   }
+  },
+  {
+   "evento": "evt_cad_fiscalia_formaliza",
+   "opcion": 2,
+   "cadena": {
+    "evento": "evt_cad_fis_testigo",
+    "semanas": 8
+   }
+  },
+  {
+   "evento": "evt_fiscalia_caso",
+   "opcion": 2,
+   "cadena": {
+    "evento": "evt_cad_fis_testigo",
+    "semanas": 9
+   }
+  },
+  {
+   "evento": "evt_cad_reportaje_segundo",
+   "opcion": 2,
+   "cadena": {
+    "evento": "evt_cad_rep_juicio",
+    "semanas": 6
+   }
+  },
+  {
+   "evento": "evt_cad_reportaje_segundo",
+   "opcion": 0,
+   "cadena": {
+    "evento": "evt_cad_rep_fuente",
+    "semanas": 6
+   }
+  },
+  {
+   "evento": "evt_cad_reportaje_segundo",
+   "opcion": 1,
+   "cadena": {
+    "evento": "evt_cad_rep_fuente",
+    "semanas": 6
+   }
+  },
+  {
+   "evento": "evt_cri_incendio",
+   "opcion": 0,
+   "cadena": {
+    "evento": "evt_cad_inc_volver",
+    "semanas": 5
+   }
+  },
+  {
+   "evento": "evt_cri_incendio",
+   "opcion": 1,
+   "cadena": {
+    "evento": "evt_cad_inc_volver",
+    "semanas": 5
+   }
+  },
+  {
+   "evento": "evt_cad_incendio_urbano",
+   "opcion": 0,
+   "cadena": {
+    "evento": "evt_cad_inc_volver",
+    "semanas": 5
+   }
+  },
+  {
+   "evento": "evt_cad_incendio_urbano",
+   "opcion": 1,
+   "cadena": {
+    "evento": "evt_cad_inc_volver",
+    "semanas": 5
+   }
+  },
+  {
+   "evento": "evt_cri_ciberataque",
+   "opcion": 0,
+   "cadena": {
+    "evento": "evt_cad_cib_rescate",
+    "semanas": 3
+   }
+  },
+  {
+   "evento": "evt_cri_ciberataque",
+   "opcion": 1,
+   "cadena": {
+    "evento": "evt_cad_cib_rescate",
+    "semanas": 3
+   }
+  },
+  {
+   "evento": "evt_cad_datos_filtrados",
+   "opcion": 0,
+   "cadena": {
+    "evento": "evt_cad_cib_rescate",
+    "semanas": 3
+   }
+  },
+  {
+   "evento": "evt_cad_datos_filtrados",
+   "opcion": 1,
+   "cadena": {
+    "evento": "evt_cad_cib_rescate",
+    "semanas": 3
+   }
+  },
+  {
+   "evento": "evt_cri_apagon",
+   "opcion": 0,
+   "cadena": {
+    "evento": "evt_cad_apa_cuenta",
+    "semanas": 7
+   }
+  },
+  {
+   "evento": "evt_cri_apagon",
+   "opcion": 1,
+   "cadena": {
+    "evento": "evt_cad_apa_cuenta",
+    "semanas": 7
+   }
+  },
+  {
+   "evento": "evt_cad_apagon_largo",
+   "opcion": 0,
+   "cadena": {
+    "evento": "evt_cad_apa_cuenta",
+    "semanas": 7
+   }
+  },
+  {
+   "evento": "evt_cad_apagon_largo",
+   "opcion": 1,
+   "cadena": {
+    "evento": "evt_cad_apa_cuenta",
+    "semanas": 7
+   }
+  },
+  {
+   "evento": "evt_ext_derrame",
+   "opcion": 0,
+   "cadena": {
+    "evento": "evt_cad_der_veda",
+    "semanas": 5
+   }
+  },
+  {
+   "evento": "evt_ext_derrame",
+   "opcion": 1,
+   "cadena": {
+    "evento": "evt_cad_der_veda",
+    "semanas": 5
+   }
+  },
+  {
+   "evento": "evt_cad_marea_negra",
+   "opcion": 0,
+   "cadena": {
+    "evento": "evt_cad_der_veda",
+    "semanas": 5
+   }
+  },
+  {
+   "evento": "evt_cad_marea_negra",
+   "opcion": 1,
+   "cadena": {
+    "evento": "evt_cad_der_veda",
+    "semanas": 5
+   }
+  }
+ ]
+}

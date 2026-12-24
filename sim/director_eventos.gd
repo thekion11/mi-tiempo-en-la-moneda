@@ -89,6 +89,16 @@ func _preparar_cooldowns(cfg: Dictionary, ahora: int) -> void:
 	_cd_decision = ahora - ult < int(cfg["cooldown_decision"])
 
 
+func descansado(evt: Dictionary) -> bool:
+	## El evento puede salir hoy sin romper los descansos: ni él ni su familia hace poco y, si pide decidir, ninguna decisión al azar reciente.
+	var _m: MotorTurno = _ref.get_ref()
+	var cfg: Dictionary = _m.catalogo_leyes["director_eventos"]
+	var ahora := _m.eventos.semana_abs()
+	_preparar_cooldowns(cfg, ahora)
+	return not (_cd_decision and evt.has("opciones")) and ahora - int(_ult_fam.get(String(evt.get("familia", "")), -1000)) >= int(cfg["cooldown_familia"]) \
+			and ahora - int(_m.estado.eventos_ocurridos.get(evt["id"], -1000)) >= int(cfg["cooldown_evento"])
+
+
 func mes_actual() -> int:
 	## Mes del calendario (1 a 12) de la semana en curso: desde el ciclo 2 hay un solo reloj; en el ciclo 1 la campaña y el gobierno tienen su fecha base.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
@@ -141,7 +151,7 @@ func es_menor(evt: Dictionary) -> bool:
 	## Aviso breve (no pantalla completa): evento aleatorio informativo, sin votación, cuyos efectos suman a lo más `umbral_menor`.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if evt["tipo"] != "aleatorio_semilla" or evt.has("opciones") or evt["votacion"] != null:
-		return false
+		return bool(evt.get("aviso", false))  # §C5: uno del calendario marcado «aviso» (la presentación del presupuesto, que ya trae su decisión aparte)
 	var suma := 0.0
 	for ef in evt["efectos_base"]:
 		suma += absf(float(ef["delta"]))

@@ -1736,5 +1736,224 @@
   {"id": "ley_20720_insolvencia", "institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "Ley 20.720 de reorganización y liquidación de empresas y personas: procedimiento de reorganización judicial con acuerdo de acreedores y de liquidación (modo carrera, §R15 fase 3, evento de emprendimiento). Por contrastar: bcn.cl no estuvo al alcance del agente el 22-dic-2026", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1058072", "fecha_corte": "2026-12-22", "vigencia_dias": 730, "es_ilustrativa": false, "verificado_contra_texto": false},
   {"id": "ley_18695_concejo_listas", "institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "Ley 18.695 Orgánica Constitucional de Municipalidades: el concejo tiene 6, 8 o 10 concejales según los electores de la comuna y se elige por listas con cifra repartidora (D'Hondt) (modo carrera, §R15 fase 3). Por contrastar: bcn.cl no estuvo al alcance del agente el 22-dic-2026", "url": "https://www.bcn.cl/leychile/navegar?idNorma=251693", "fecha_corte": "2026-12-22", "vigencia_dias": 730, "es_ilustrativa": false, "verificado_contra_texto": false},
   {"id": "ds66_2025_catastrofe", "institucion": "Diario Oficial de la República de Chile", "titulo": "Decreto 66 (25-feb-2025, Interior y Seguridad Pública): declara estado de excepción constitucional de catástrofe de Arica y Parinacota a Los Lagos por la falla del Sistema Eléctrico Nacional", "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2025/02/25/44084-B/01/2616293.pdf", "fecha_corte": "2026-12-22", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-22"},
-  {"id": "mop_d24_2022_escasez", "institucion": "Diario Oficial de la República de Chile", "titulo": "Decreto 24 (24-feb-2022, publicado el 19-abr-2022, Obras Públicas): declara zona de escasez hídrica a la comuna de Alhué, Región Metropolitana", "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2022/04/19/43231/01/2115022.pdf", "fecha_corte": "2026-12-22", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-22"}
+  {"id": "mop_d24_2022_escasez", "institucion": "Diario Oficial de la República de Chile", "titulo": "Decreto 24 (24-feb-2022, publicado el 19-abr-2022, Obras Públicas): declara zona de escasez hídrica a la comuna de Alhué, Región Metropolitana", "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2022/04/19/43231/01/2115022.pdf", "fecha_corte": "2026-12-22", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-22"},
+  {
+    "id": "bcch_ccnn_2025",
+    "institucion": "Banco Central de Chile",
+    "titulo": "Cuentas Nacionales de Chile, Anuario 2018-2025: PIB, consumo, inversión, exportaciones y cuenta corriente de 2025",
+    "url": "https://si3.bcentral.cl/estadisticas/Principal1/informes/AnuarioCCNN/pdf/Anuario_CCNN_2025.pdf",
+    "fecha_corte": "2025-12-31",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-23"
+  },
+  {
+    "id": "bcch_ipom_2026_12",
+    "institucion": "Banco Central de Chile",
+    "titulo": "Informe de Política Monetaria, diciembre de 2026: tasa de 4,75%, inflación sin volátiles de noviembre y promedios de 2025 del cobre y del petróleo",
+    "url": "https://www.bcentral.cl/resumen-ipom/-/detalle/resumen-ipom-diciembre-2026",
+    "fecha_corte": "2026-12-15",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-23"
+  },
+  {
+    "id": "ine_ipc_2026_11",
+    "institucion": "Instituto Nacional de Estadísticas (INE)",
+    "titulo": "Boletín del Índice de Precios al Consumidor, noviembre de 2026",
+    "url": "https://www.ine.gob.cl/docs/default-source/índice-de-precios-al-consumidor/boletines/español/2026/boletin-índice-de-precios-al-consumidor-noviembre-2026.pdf",
+    "fecha_corte": "2026-11-30",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-23"
+  },
+  {
+    "id": "ine_empleo_2026_10",
+    "institucion": "Instituto Nacional de Estadísticas (INE)",
+    "titulo": "Encuesta Nacional de Empleo, trimestre móvil agosto-octubre de 2026",
+    "url": "https://www.ine.gob.cl/docs/default-source/prensa-y-comunicacion/presentacion-empleo-aso-26_v1.pdf?sfvrsn=e63f9201_2",
+    "fecha_corte": "2026-10-31",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-23"
+  },
+  {
+    "id": "sii_dolar_2026_11",
+    "institucion": "Servicio de Impuestos Internos (SII), con el valor del Banco Central",
+    "titulo": "Dólar observado 2026: promedio de noviembre",
+    "url": "https://www.sii.cl/valores_y_fechas/dolar/dolar2026.htm",
+    "fecha_corte": "2026-11-30",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-23"
+  },
+  {
+    "id": "ine_salarios_2026_09",
+    "institucion": "Instituto Nacional de Estadísticas (INE)",
+    "titulo": "Índices de remuneraciones y de costos laborales, septiembre de 2026",
+    "url": "https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2026/11/05/%C3%ADndices-nominales-de-remuneraciones-y-de-costos-laborales-registraron-aumentos-interanuales-de-7-7-y-8-4-en-septiembre-de-2026",
+    "fecha_corte": "2026-09-30",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-23"
+  },
+  {
+    "id": "df_riesgo_pais_2026_03",
+    "institucion": "Diario Financiero, con el índice de JPMorgan",
+    "titulo": "Sube la prima de riesgo de Chile desde su mínimo en siete años",
+    "url": "https://www.df.cl/economia-y-politica/macro/un-golpe-de-realidad-por-varios-frentes-sube-la-prima-de-riesgo-de-chile",
+    "fecha_corte": "2026-03-09",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-23",
+    "nota": "Prensa: la cifra de diciembre de 2026 no se encontró en una página abierta."
+  },
+  {
+    "id": "mds_casen_2024",
+    "institucion": "Ministerio de Desarrollo Social y Familia",
+    "titulo": "Pobreza por ingresos en Chile, encuesta Casen 2024",
+    "url": "https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/casen/2024/Resultados_Pobreza_Ingresos_Casen_2024.pdf",
+    "fecha_corte": "2026-01-08",
+    "vigencia_dias": 1095,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-23"
+  },
+  {
+    "id": "ine_poblacion_2026",
+    "institucion": "Instituto Nacional de Estadísticas (INE)",
+    "titulo": "Proyección de población 2026, con la esperanza de vida al nacer",
+    "url": "https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2026/01/28/el-ine-proyecta-que-en-2026-la-poblaci%C3%B3n-de-chile-alcanzar%C3%A1-las-20.150.948-personas-llegando-a-su-nivel-m%C3%A1ximo-a-mediados-de-la-pr%C3%B3xima-d%C3%A9cada",
+    "fecha_corte": "2026-01-28",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-23"
+  },
+  {
+    "id": "minsal_glosa06_2026_t3",
+    "institucion": "Ministerio de Salud (Minsal)",
+    "titulo": "Informe Glosa 06: lista de espera No GES, tercer trimestre de 2026",
+    "url": "https://www.minsal.cl/wp-content/uploads/2026/12/Glosa-06-LE-III-trimestre-2026-oficio-e-informe.pdf",
+    "fecha_corte": "2026-09-30",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-23"
+  },
+  {
+    "id": "cphdv_homicidios_2025",
+    "institucion": "Centro para la Prevención de Homicidios y Delitos Violentos",
+    "titulo": "Informe Nacional de Víctimas de Homicidios Consumados en Chile 2025",
+    "url": "https://www.fiscaliadechile.cl/sites/default/files/2026-03/Informe%20de%20vi%CC%81ctimas%20de%20homicidios%20consumados%202025_VF.pdf",
+    "fecha_corte": "2025-12-31",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-23"
+  },
+  {
+    "id": "theclinic_simce_2025",
+    "institucion": "The Clinic, con datos de la Agencia de Calidad de la Educación",
+    "titulo": "Simce 2025: resultados generales se mantienen",
+    "url": "https://www.theclinic.cl/2026/03/06/simce-2025-resultados-generales-se-mantienen-pero-4-de-cada-10-estudiantes-de-8-basico-no-estarian-alcanzando-los-objetivos-de-aprendizaje-esperados/",
+    "fecha_corte": "2026-03-06",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-23",
+    "nota": "Prensa: la página oficial no abrió."
+  },
+  {
+    "id": "uchile_desvinculacion_2024",
+    "institucion": "Radio Universidad de Chile, con datos del Ministerio de Educación",
+    "titulo": "Tasa de desvinculación escolar: de 1,7% en 2022 pasó a 1,3% en 2024",
+    "url": "https://radio.uchile.cl/2025/10/29/disminuye-tasa-de-desvinculacion-escolar-de-17-en-2022-paso-a-13-en-2024/",
+    "fecha_corte": "2025-10-29",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-23",
+    "nota": "Prensa: la página oficial no abrió."
+  },
+  {
+    "id": "theclinic_sies_2026",
+    "institucion": "The Clinic, con datos del Servicio de Información de Educación Superior",
+    "titulo": "Matrícula de educación superior 2026",
+    "url": "https://www.theclinic.cl/2026/12/02/casi-el-doble-de-matriculas-estudiantes-mayores-un-boom-de-tecnicos-y-programas-telematicos-los-cambios-de-la-educacion-superior-los-ultimos-20-anos/",
+    "fecha_corte": "2026-12-02",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-23",
+    "nota": "Prensa: cita al Servicio de Información de Educación Superior."
+  },
+  {
+    "id": "estrategia_ifp_2025_t4",
+    "institucion": "Diario Estrategia, con el informe de la Dirección de Presupuestos",
+    "titulo": "Informe de Finanzas Públicas, cuarto trimestre de 2025: deuda bruta y balance (cifras preliminares)",
+    "url": "https://www.diarioestrategia.cl/texto-diario/mostrar/5772187/direccion-presupuestos-publica-informe-finanzas-publicas-cuarto-trimestre-2025",
+    "fecha_corte": "2025-12-31",
+    "vigencia_dias": 550,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-23",
+    "nota": "Prensa: el informe oficial no se pudo leer directamente."
+  },
+  {
+    "id": "cnn_fees_2026_09",
+    "institucion": "CNN Chile, con datos de la Dirección de Presupuestos",
+    "titulo": "Deuda pública y Fondo de Estabilización Económica y Social al cierre de septiembre de 2026",
+    "url": "https://www.cnnchile.com/negocios/deuda-publica-supera-proyeccion-hacienda-se-acerca-tope-prudente-45-pib/",
+    "fecha_corte": "2026-09-30",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-23",
+    "nota": "Prensa: el informe oficial no se pudo leer directamente."
+  },
+  {
+    "id": "minvu_peh_final_2026",
+    "institucion": "Ministerio de Vivienda y Urbanismo (Minvu)",
+    "titulo": "Boletín final, acceso a la vivienda 2022-2026 (Plan de Emergencia Habitacional)",
+    "url": "https://www.minvu.gob.cl/wp-content/uploads/2026/03/Boletin-Final-Plan-de-Emergencia-Habitacional_VF.pdf",
+    "fecha_corte": "2026-02-28",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-23"
+  },
+  {
+    "id": "cnn_cep_2026_11",
+    "institucion": "CNN Chile, con la encuesta del Centro de Estudios Públicos (CEP)",
+    "titulo": "Encuesta CEP de octubre y noviembre de 2026: ficha técnica",
+    "url": "https://cnnchile.com/pais/desaprobacion-del-gobierno-de-kast-aumenta-17-puntos-en-seis-meses-y-llega-al-69-segun-encuesta-cep",
+    "fecha_corte": "2026-11-17",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-23",
+    "nota": "Solo se usa la ficha técnica (casos y margen de error), no el resultado."
+  },
+  {
+    "id": "camara_cuenta_2026",
+    "institucion": "Cámara de Diputadas y Diputados",
+    "titulo": "Cuenta Pública: Congreso despachó 77 leyes en un año",
+    "url": "https://camara.cl/cms/2026/07/15/cuenta-publica-congreso-despacho-77-leyes-en-un-ano/",
+    "fecha_corte": "2026-06-30",
+    "vigencia_dias": 550,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-23"
+  },
+  {
+    "id": "lyd_idh_2026",
+    "institucion": "Libertad y Desarrollo, con datos del PNUD",
+    "titulo": "Índice de Desarrollo Humano 2026: Chile",
+    "url": "https://lyd.org/centro-de-prensa/noticias/2026/12/idh-2026-chile-mantiene-el-puesto-39-con-avances-en-salud-e-ingreso/",
+    "fecha_corte": "2026-12-04",
+    "vigencia_dias": 550,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-23",
+    "nota": "Centro de estudios: la página del PNUD no se abrió."
+  },
+  {
+    "id": "emol_inversion_2026_10",
+    "institucion": "Emol, con datos de la Dirección de Presupuestos",
+    "titulo": "Ejecución de la inversión pública entre enero y octubre de 2026",
+    "url": "https://www.emol.com/noticias/Economia/2026/12/03/1218929/gobierno-ejecutado-inversion-publica-reactivacion.html",
+    "fecha_corte": "2026-10-31",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-23",
+    "nota": "Prensa: el informe oficial no se pudo leer directamente."
+  }
 ]

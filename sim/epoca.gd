@@ -131,6 +131,7 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 				fuera.append(String(id))
 		if esc.has("mover_eventos") and mv.is_empty():
 			esc.erase("mover_eventos")
+	CrisisLargas.enteras(datos, fuera)  # una crisis larga entra o sale completa (§C5-3)
 	if not fuera.is_empty():
 		esc["quitar_eventos"] = fuera  # bloque 3: eventos genéricos que nombran cosas posteriores al inicio del gobierno
 	var propias := EpocaPropias.cartas(cfg, g, inicio, r)  # cartas escritas para la época: van en el escenario (EscenarioCartasPropias)

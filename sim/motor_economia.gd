@@ -390,4 +390,9 @@ func evento_informe() -> Dictionary:
 	var cfg := _cfg()
 	var inf := informe(diferir_informe)
 	return {"id": "eco_informe", "titulo": String(cfg["titulo_informe"]), "descripcion": descripcion_informe(inf), "hora": String(cfg["hora_informe"]),
-			"votacion": null, "efectos": [], "menor": false, "informe": inf}
+			"votacion": null, "efectos": [], "menor": not informe_completo(), "informe": inf}
+
+
+func informe_completo() -> bool:
+	## El informe de este trimestre abre su hoja; los otros llegan como aviso breve y se leen en Gestión (§C5: el espacio es para decidir).
+	return posmod(int((_ref.get_ref() as MotorTurno).estado.economia["semana"]) / maxi(1, int(_cfg()["semanas_informe"])) - 1, int(_cfg().get("pantalla_cada", 1))) == 0

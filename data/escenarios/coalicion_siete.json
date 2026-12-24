@@ -97,6 +97,181 @@
   },
   "eventos": [
     {
+      "id": "esc_c7_dilema",
+      "tipo": "programado",
+      "etapa": "gobierno",
+      "dia_objetivo": 1,
+      "hora_etiqueta": "08:00",
+      "titulo": "Siete partidos, seis sillas",
+      "descripcion": "Es tu primera mañana. Los siete socios esperan en la sala y hay seis ministerios políticos para repartir. Alguien se va a ir sin nada.",
+      "familia": "politica",
+      "opciones": [
+        {
+          "texto": "Dejar fuera al partido más chico",
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": -5
+            },
+            {
+              "ind": "capital",
+              "delta": 3
+            }
+          ],
+          "cadena": {
+            "evento": "esc_c7_silla",
+            "semanas": 5
+          }
+        },
+        {
+          "texto": "Inventar un ministerio más",
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": -4
+            },
+            {
+              "ind": "aprobacion",
+              "delta": -3
+            },
+            {
+              "ind": "cohesion",
+              "delta": 3
+            }
+          ],
+          "cadena": {
+            "evento": "esc_c7_cargo",
+            "semanas": 7
+          }
+        },
+        {
+          "texto": "Sortear las sillas delante de la prensa",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 4
+            },
+            {
+              "ind": "cohesion",
+              "delta": -3
+            },
+            {
+              "ind": "capital",
+              "delta": -2
+            }
+          ],
+          "cadena": {
+            "evento": "esc_c7_silla",
+            "semanas": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "esc_c7_silla",
+      "tipo": "cadena",
+      "etapa": "gobierno",
+      "hora_etiqueta": "10:00",
+      "titulo": "El partido sin silla vota distinto",
+      "descripcion": "Tres votos cambiaron de lado en la primera ley. Nadie lo reconoce, pero todos saben quiénes fueron.",
+      "familia": "politica",
+      "opciones": [
+        {
+          "texto": "Ofrecerles una comisión importante",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -3
+            },
+            {
+              "ind": "cohesion",
+              "delta": 4
+            }
+          ]
+        },
+        {
+          "texto": "Decir en público quiénes fueron",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 2
+            },
+            {
+              "ind": "cohesion",
+              "delta": -5
+            }
+          ]
+        },
+        {
+          "texto": "Hacer como si no hubiera pasado",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -2
+            },
+            {
+              "ind": "riesgo_ejecucion",
+              "delta": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "esc_c7_cargo",
+      "tipo": "cadena",
+      "etapa": "gobierno",
+      "hora_etiqueta": "10:00",
+      "titulo": "El ministerio que nadie sabe qué hace",
+      "descripcion": "Un programa de humor le dedicó el bloque completo. Tiene chofer, logo y ninguna tarea.",
+      "familia": "politica",
+      "opciones": [
+        {
+          "texto": "Darle una tarea de verdad: los trámites en línea",
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": -2
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 3
+            }
+          ]
+        },
+        {
+          "texto": "Cerrarlo y pedir disculpas",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 2
+            },
+            {
+              "ind": "cohesion",
+              "delta": -4
+            },
+            {
+              "ind": "fiscal",
+              "delta": 2
+            }
+          ]
+        },
+        {
+          "texto": "Reírte también",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 1
+            },
+            {
+              "ind": "capital",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "esc_c7_subsecretarias",
       "tipo": "programado",
       "etapa": "gobierno",
