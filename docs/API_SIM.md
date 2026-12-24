@@ -854,7 +854,6 @@
 ## `EscenarioCalendario` (`sim/escenario_calendario.gd`)
 
 - `static hay(e: Dictionary) -> bool` — true si el escenario trae un calendario propio.
-- `static otro_tiempo(esc: Variant) -> bool` — ¿La partida empieza en otra fecha que la del juego? Los sistemas con textos de hoy (indultos §IN, cartas §VC) no aparecen ahí.
 - `static forma_valida(e: Dictionary) -> bool` — Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
 - `static dias(iso: String) -> int` — Días desde el 1-ene-1970 de una fecha AAAA-MM-DD (negativos antes de 1970).
 - `static iso(n: int) -> String` — Fecha AAAA-MM-DD del día `n` desde el 1-ene-1970.
@@ -1243,20 +1242,14 @@
 - `ids_con(clave_disp: String, valor: Variant, solo_no_reales: bool) -> Array[String]` — = MotorMazo.ids_con_disponibilidad: ids de las cartas ligadas a esa condición (sin las reales si `solo_no_reales`), en el orden
 - `que_abren(prop_id: String, catalogo: Array) -> Array[String]` — Ids de las cartas que abren la propuesta del Comité, en el orden del catálogo. Usa el índice si el catálogo es el indexado
 
-## `Indultos` (`sim/indultos.gd`)
+## `IndicesVista` (`sim/indices_vista.gd`)
 
-- `cfg() -> Dictionary` — data/indultos.json, dentro de leyes ({} si no existe: el módulo queda apagado).
-- `estado() -> Dictionary` — Estado del módulo (solo lectura; {} si todavía no hay).
-- `activo() -> bool` — ¿Llegan carpetas en esta partida? (en gobierno y con las leyes de hoy: no en los gobiernos de época)
-- `azar(sal: String) -> float` — Azar propio de 0 a 1 con la semilla y `sal`.
-- `ficha(id: String, segunda: bool) -> Dictionary` — Los datos de una carpeta (caso o segunda decisión).
-- `abierta() -> Dictionary` — La carpeta que espera respuesta: {id, seg, sem, vence, quedan, datos} o {} si no hay.
-- `cerradas() -> Array[Dictionary]` — Las carpetas ya respondidas, de la más nueva a la más antigua: [{id, seg, op, sem, fil, fin, datos}]. `op` -1: quedó en estudio.
-- `amanecer() -> void` — Cada semana de gobierno: vence la carpeta abierta, llegan los epílogos y, si toca, una carpeta nueva. Casi siempre son tres comparaciones.
-- `decidir(op: int) -> Dictionary` — Tu respuesta a la carpeta abierta: {ok, ahora, efectos, filtrada, semanas, sigue} o {ok: false, razon}.
-- `reproducir(ent: Dictionary) -> void` — Replay de una respuesta.
-- `leer() -> void` — La persona abrió las carpetas cerradas: los epílogos dejan de contar como nuevos. Solo presentación (no cambia la partida ni el replay).
-- `sin_leer() -> int` — Epílogos que llegaron y la persona todavía no abre.
+- `static definicion(m: MotorTurno, id: String) -> Dictionary` — {nombre, unidad, decimales, bueno_si_sube, tipo}: tipo "nucleo", "economia" o "social"; {} si el id no existe.
+- `static sembrados(m: MotorTurno) -> Dictionary` — Indicadores de la economía con cifra de la época que trae el escenario ({id: true}). Los de `sin_empuje` (data/epocas/indice.json ›
+- `static secciones(m: MotorTurno) -> Array` — Secciones del panel con sus ids visibles: [{id, nombre, texto, ids}], sin las que quedan vacías.
+- `static visibles(m: MotorTurno) -> Array` — Ids de todos los indicadores que el apartado muestra en esta partida, en el orden de sus secciones.
+- `static serie(m: MotorTurno, id: String) -> PackedVector2Array` — Puntos (semana del mandato, valor) desde el inicio del gobierno en curso hasta hoy. La economía usa su serie trimestral; los índices
+- `static resumen(m: MotorTurno, mi: MotorIndices, n: int) -> Dictionary` — Ver MotorIndices.resumen_mandato.
 
 ## `InformeEconomia` (`sim/informe_economia.gd`)
 
@@ -1768,6 +1761,22 @@
 - `maximo() -> Dictionary` — §R14: cuánto falta para el personaje maximizado: {nodos, total, puntos_faltan} (puntos que cuestan los nodos sin comprar).
 - `amanecer() -> void` — Cada semana de gobierno: anota los hitos nuevos del mandato y aplica los modificadores de los nodos sobre la dinámica semanal.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo habilidad.
+
+## `MotorIndices` (`sim/motor_indices.gd`)
+
+- `hay() -> bool` — ¿Trae la partida la sección de índices? (datos viejos o recortados no la tienen).
+- `static anio_inicio(m: MotorTurno) -> int` — Año en que empieza el mandato con el calendario de la partida (corrido por un escenario de época).
+- `epoca() -> bool` — ¿Es un gobierno de época (empieza antes de anio_base)? Entonces no hay cifras de hoy que valgan.
+- `activo() -> bool` — Los índices nuevos existen en esta partida: hay datos y el gobierno no es de época.
+- `valor(id: String) -> float` — Valor actual de un índice social (su inicial si la partida no los calcula).
+- `ids() -> Array[String]` — Ids de los índices sociales, en el orden de los datos.
+- `amanecer() -> void` — Paso semanal de gobierno: llega el impulso que vence esta semana, el impulso se desgasta y cada índice avanza hacia su meta.
+- `carta_jugada(categoria: String, escala: float, es_ley: bool) -> void` — Una carta ejecutada en el gobierno deja su impulso por categoría (las leyes pesan factor_ley), que llega con el rezago de cada índice.
+- `efectos_carta(categoria: String, es_ley: bool = false) -> Array` — Lo que una carta de esa categoría deja en los índices, como efectos [{"ind": id, "delta": x}] (contrato con el informe del legado:
+- `choque_evento(evt: Dictionary) -> void` — Un evento del gobierno empuja los índices por su familia (desastres naturales) o por su id (choques del empleo y la inversión).
+- `foto() -> Dictionary` — Todos los indicadores del apartado ahora: {sem, sem_eco, turno, ciclo, v: {id: x}} (los cuatro de arriba, la economía y los índices).
+- `al_asumir() -> void` — Empieza un gobierno: guarda la foto de partida (y cierra la del gobierno anterior) y reinicia la serie del mandato.
+- `resumen_mandato(n: int = -1) -> Dictionary` — Resumen para el apartado «Indicadores» y el informe del legado (docs/INDICES_SOCIALES.md): con n = -1, el gobierno en curso (fin = hoy);
 
 ## `MotorInstituciones` (`sim/motor_instituciones.gd`)
 
