@@ -1942,5 +1942,75 @@
     "es_ilustrativa": false,
     "fecha_consulta": "2026-12-23",
     "nota": "Prensa: el informe oficial no se pudo leer directamente."
+  },
+  {
+    "id": "mds_casen_2024_multidimensional",
+    "institucion": "Ministerio de Desarrollo Social y Familia",
+    "titulo": "Pobreza multidimensional en Chile, encuesta Casen 2024",
+    "url": "https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/casen/2024/Resultados_pobreza_multidimensional_Casen_2024.pdf",
+    "fecha_corte": "2026-01-08",
+    "vigencia_dias": 1095,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-24"
+  },
+  {
+    "id": "mds_casen_2024_ingresos",
+    "institucion": "Ministerio de Desarrollo Social y Familia",
+    "titulo": "Distribución de los ingresos, encuesta Casen 2024",
+    "url": "https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/casen/2024/Resultados_ingresos_Casen_2024.pdf",
+    "fecha_corte": "2026-01-08",
+    "vigencia_dias": 1095,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-24"
+  },
+  {
+    "id": "ine_informalidad_2026_09",
+    "institucion": "Instituto Nacional de Estadísticas (INE)",
+    "titulo": "Tasa de ocupación informal, trimestre julio-septiembre de 2026",
+    "url": "https://www.ine.gob.cl/press-room/news/2026/11/10/in-the-july-september-2026-quarter-the-national-informal-employment-rate-reached-26.4",
+    "fecha_corte": "2026-09-30",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-24"
+  },
+  {
+    "id": "minvu_deficit_censo_2024",
+    "institucion": "Ministerio de Vivienda y Urbanismo (MINVU)",
+    "titulo": "Déficit habitacional cuantitativo calculado con el Censo 2024",
+    "url": "https://www.minvu.gob.cl/noticia/minvu-deficit-habitacional-disminuye-y-llega-a-491-804-viviendas/",
+    "fecha_corte": "2025-10-03",
+    "vigencia_dias": 1460,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-24"
+  },
+  {
+    "id": "ine_enusc_2025",
+    "institucion": "Instituto Nacional de Estadísticas (INE) y Subsecretaría de Prevención del Delito",
+    "titulo": "Encuesta Nacional Urbana de Seguridad Ciudadana (ENUSC) 2025",
+    "url": "https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2026/07/10/7-9-de-los-hogares-a-nivel-nacional-fue-v%C3%ADctima-de-delitos-violentos-en-los-%C3%BAltimos-doce-meses-seg%C3%BAn-la-enusc-2025",
+    "fecha_corte": "2026-07-10",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-24"
+  },
+  {
+    "id": "cep_97_2026_11",
+    "institucion": "Centro de Estudios Públicos (CEP)",
+    "titulo": "Encuesta CEP N° 97, octubre y noviembre de 2026: confianza en las instituciones",
+    "url": "https://www.cepchile.cl/encuesta/encuesta-cep-n-97-octubre-noviembre-2026/",
+    "fecha_corte": "2026-12-01",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-24"
+  },
+  {
+    "id": "ine_enpccl_2024",
+    "institucion": "Instituto Nacional de Estadísticas (INE) y Ministerio de las Culturas, las Artes y el Patrimonio",
+    "titulo": "Encuesta Nacional de Participación Cultural y Comportamiento Lector 2024",
+    "url": "https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2025/08/18/un-75-4-de-las-personas-particip%C3%B3-en-actividades-culturales-al-menos-una-vez-durante-los-%C3%BAltimos-doce-meses",
+    "fecha_corte": "2025-08-18",
+    "vigencia_dias": 1095,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-24"
   }
 ]

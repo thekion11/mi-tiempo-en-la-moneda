@@ -58,6 +58,7 @@ var campana_dec: CampanaDecisiones  # §R9: huella de campaña, rival, terreno c
 var reglas: ReglasVigentes  # §R8: reglas que dejan reformas, habilidades y tecnologías
 var sistemas: SistemasR8  # §R8: preparación ante el TC, combinaciones de cartas, comercio y vecinos
 var opos_gob: OposicionGobierno  # oposición que actúa cuando gobiernas (23-dic-2026, §C5-2)
+var indices: MotorIndices  # índices sociales con fuente oficial y foto de los indicadores por gobierno (docs/INDICES_SOCIALES.md)
 var reg_idx := IndiceRegistro.new()  # índice por tipo del registro de acciones, para los lectores semanales (no es estado)
 
 
@@ -117,6 +118,7 @@ func _init(p_motor: MotorTurno) -> void:
 	reglas = ReglasVigentes.new(p_motor)
 	sistemas = SistemasR8.new(p_motor)
 	opos_gob = OposicionGobierno.new(p_motor)
+	indices = MotorIndices.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 	p_motor.obras.coop = voz.cooperacion  # la relación con el gobernador acelera o frena las obras de su región
 	reglas.enlazar()  # §R8: velocidad de obras por reformas
@@ -158,6 +160,7 @@ func amanecer_gobierno() -> void:
 	plebiscito.amanecer()  # campaña plebiscitaria: el «Sí» se mueve, encuestas y votación (solo si hay)
 	reglas.amanecer()  # §R8: efectos semanales de las reglas vigentes
 	sistemas.amanecer()  # §R8: combinaciones de cartas, comercio y vecinos
+	indices.amanecer()  # índices sociales: con la economía y los cuatro de arriba ya al día
 	RellenoGabinete.amanecer(veto.m)  # cuotas de capital devueltas al deshacer la «máxima eficacia»
 
 

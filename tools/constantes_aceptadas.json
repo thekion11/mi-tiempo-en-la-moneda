@@ -20,7 +20,8 @@
   "escenario_calendario.gd": "1001: primer año que acepta la seguridad de «calendario.inicio_mandato» (EscenarioCalendario.ANIO_MIN; el mismo en tools/validar_escenarios.py y en el mensaje de error). No es balance.",
   "campana_decisiones.gd": "§R9: 0.01 es el redondeo del historial de la huella (solo salida para la pantalla).",
   "motor_mandato.gd": "§R9: 10001 es el rango del hash que da un número entre 0 y 1 (igual que encuestas y VotoRegional).",
-  "primarias_partido.gd": "§R13: 10001 es el rango del hash que da un número entre 0 y 1 (igual que motor_mandato.gd); 0.1, el redondeo del voto que se muestra en la pantalla de fin."
+  "primarias_partido.gd": "§R13: 10001 es el rango del hash que da un número entre 0 y 1 (igual que motor_mandato.gd); 0.1, el redondeo del voto que se muestra en la pantalla de fin.",
+  "indices_vista.gd": "10.0: base decimal del redondeo de presentación (cambio al redondear con los decimales de cada indicador); no es balance."
  },
  "aceptadas": {
   "datos.gd": [
@@ -258,6 +259,9 @@
   ],
   "entrevistas_campana.gd": [
    "0.01"
+  ],
+  "indices_vista.gd": [
+   "10.0"
   ]
  }
 }

@@ -28,7 +28,8 @@ static func bono_ancla(estado: EstadoSimulacion, leyes: Dictionary) -> float:
 
 
 static func al_asumir(m: MotorTurno) -> void:
-	## Anota la deuda con que parte el gobierno (solo si hay un gobierno anterior en la carrera; el primero no la necesita).
+	## Anota la foto de los indicadores (siempre) y la deuda con que parte el gobierno (solo si hay un gobierno anterior en la carrera; el primero no la necesita).
+	m.mod.indices.al_asumir()  # foto de los indicadores al empezar el gobierno (docs/INDICES_SOCIALES.md)
 	var e := m.estado
 	e.extra.erase("deuda_heredada")
 	if not m.catalogo_leyes.has("legado_gobierno") or tramo_anterior(e, m.catalogo_leyes) == "" or not m.economia.tiene("deuda"):

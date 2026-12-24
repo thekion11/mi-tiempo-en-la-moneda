@@ -159,6 +159,78 @@
    "mide": "Cuánta de la plata para obras se alcanza a gastar.",
    "dato": "Entre enero y octubre de 2026 se gastó el 56,9% de lo comprometido.",
    "fuente": "fuentes.json#emol_inversion_2026_10"
+  },
+  "pobreza_multi": {
+   "nombre": "Pobreza multidimensional",
+   "unidad": "% de personas",
+   "mejor": "bajo",
+   "area": "social",
+   "mide": "Mide a la gente que vive en hogares con carencias en educación, salud, trabajo, vivienda o redes, no solo de ingresos.",
+   "dato": "Fue de 17,7% en 2024, frente a 20,0% en 2022: unas 3,5 millones de personas.",
+   "fuente": "fuentes.json#mds_casen_2024_multidimensional"
+  },
+  "gini": {
+   "nombre": "Desigualdad (Gini)",
+   "unidad": "de 0 a 1",
+   "mejor": "bajo",
+   "area": "economico",
+   "mide": "Mide qué tan repartidos están los ingresos: 0 sería que todos ganan lo mismo y 1 que uno se lleva todo.",
+   "dato": "El Gini de los ingresos que generan los hogares fue de 0,488 en 2024 (0,491 en 2022).",
+   "fuente": "fuentes.json#mds_casen_2024_ingresos"
+  },
+  "informalidad": {
+   "nombre": "Informalidad laboral",
+   "unidad": "% de ocupados",
+   "mejor": "bajo",
+   "area": "economico",
+   "mide": "Qué parte de quienes trabajan lo hace sin contrato, sin cotizar o en un negocio que no está registrado.",
+   "dato": "Fue de 26,4% entre julio y septiembre de 2026.",
+   "fuente": "fuentes.json#ine_informalidad_2026_09"
+  },
+  "deficit_habitacional": {
+   "nombre": "Déficit habitacional",
+   "unidad": "miles de viviendas",
+   "mejor": "bajo",
+   "area": "social",
+   "mide": "Cuántas viviendas nuevas faltan para que cada hogar tenga la suya, sin hacinamiento ni casas que no se pueden reparar.",
+   "dato": "Faltaban 491.804 viviendas según el Censo 2024, el 7,5% de los hogares.",
+   "fuente": "fuentes.json#minvu_deficit_censo_2024"
+  },
+  "victimizacion": {
+   "nombre": "Hogares víctimas de delitos",
+   "unidad": "% de hogares",
+   "mejor": "bajo",
+   "area": "social",
+   "mide": "Qué parte de los hogares sufrió algún delito en los últimos doce meses, lo haya denunciado o no.",
+   "dato": "Fue de 37,7% en la encuesta de 2025; el 7,9% sufrió un delito violento.",
+   "fuente": "fuentes.json#ine_enusc_2025"
+  },
+  "inseguridad": {
+   "nombre": "Percepción de inseguridad",
+   "unidad": "% que cree que la delincuencia subió",
+   "mejor": "bajo",
+   "area": "social",
+   "mide": "Qué parte de la gente cree que la delincuencia aumentó en el país, aunque no le haya pasado nada.",
+   "dato": "El 82,9% lo creía en 2025, 4,8 puntos menos que en 2024.",
+   "fuente": "fuentes.json#ine_enusc_2025"
+  },
+  "confianza_gobierno": {
+   "nombre": "Confianza en el Gobierno",
+   "unidad": "% con mucha o bastante",
+   "mejor": "alto",
+   "area": "social",
+   "mide": "Qué parte de la gente dice tener mucha o bastante confianza en el Gobierno como institución.",
+   "dato": "Fue de 17% en la encuesta de octubre y noviembre de 2026; en abril y mayo había sido 28%.",
+   "fuente": "fuentes.json#cep_97_2026_11"
+  },
+  "participacion_cultural": {
+   "nombre": "Participación cultural",
+   "unidad": "% de personas",
+   "mejor": "alto",
+   "area": "cultural",
+   "mide": "Qué parte de la gente fue al menos una vez en el año al cine, a un concierto, al teatro, a un museo u otra actividad cultural.",
+   "dato": "Fue de 75,4% en 2024 entre las personas de 15 años o más de las ciudades.",
+   "fuente": "fuentes.json#ine_enpccl_2024"
   }
  },
  "glosario": {
