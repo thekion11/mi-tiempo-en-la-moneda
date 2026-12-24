@@ -364,6 +364,8 @@ const TEXTOS := {
 	"foco_ya_elegido": "Ya elegiste el foco de esta semana: vuelve a elegir la próxima.",
 	"foco_semana_con_decisiones": "Esta semana ya tiene decisiones en pantalla: el foco se elige en las semanas sin ellas. Vuelve la próxima.",
 	"foco_tema_invalido": "Ese tema no existe: elige uno de los temas de las encuestas.",
+	"noche_sin_escena": "Esta noche nadie te busca, o ya respondiste: vuelve en unas semanas.",
+	"noche_opcion_invalida": "Esa respuesta no existe: elige una de las que muestra la escena.",
 }
 
 
