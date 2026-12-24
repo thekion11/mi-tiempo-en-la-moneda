@@ -32,6 +32,10 @@ static var _shader_imagen: Shader
 static var inset_prueba := Vector2(-1.0, -1.0)  # pruebas: zona segura simulada (arriba, abajo) en unidades lógicas; < 0 = la real
 
 
+static func _static_init() -> void:
+	EstiloBoton.barras_desplazamiento()
+
+
 static func fuente_titulo() -> Font:
 	if _fuente_titulo == null:
 		var base := load("res://game/fuentes/SpaceGrotesk.ttf") as FontFile
@@ -106,42 +110,9 @@ static func color_aprobacion(v: float) -> Color:
 	return escala[i].lerp(escala[i + 1], t - float(i))
 
 
-static var _cache_grad: Dictionary = {}
-
-
 static func caja_degradada(arriba: Color, abajo: Color, radio: int = 27, borde: Color = Color(0, 0, 0, 0), grosor: int = 0) -> StyleBoxTexture:
-	## Caja redondeada con degradado vertical suave y borde opcional (9-slice generado una sola vez por combinación).
-	var clave := "%s|%s|%d|%s|%d" % [arriba.to_html(), abajo.to_html(), radio, borde.to_html(), grosor]
-	if not _cache_grad.has(clave):
-		var n := 96
-		var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
-		for y in range(n):
-			var c := arriba.lerp(abajo, float(y) / float(n - 1))
-			for x in range(n):
-				var dx := maxf(maxf(float(radio) - float(x) - 0.5, float(x) + 0.5 - float(n - radio)), 0.0)
-				var dy := maxf(maxf(float(radio) - float(y) - 0.5, float(y) + 0.5 - float(n - radio)), 0.0)
-				var d := sqrt(dx * dx + dy * dy)
-				var a := clampf(float(radio) - d + 0.5, 0.0, 1.0)  # antialias en el borde
-				var col := c
-				if grosor > 0:
-					var entrada := float(mini(mini(x, n - 1 - x), mini(y, n - 1 - y)))
-					var en_borde := d > float(radio - grosor) or entrada < float(grosor)
-					if en_borde:
-						col = borde
-				col.a *= a
-				img.set_pixel(x, y, col)
-		_cache_grad[clave] = ImageTexture.create_from_image(img)
-	var sb := StyleBoxTexture.new()
-	sb.texture = _cache_grad[clave]
-	sb.texture_margin_left = radio
-	sb.texture_margin_right = radio
-	sb.texture_margin_top = radio
-	sb.texture_margin_bottom = radio
-	sb.content_margin_left = 12
-	sb.content_margin_right = 12
-	sb.content_margin_top = 8
-	sb.content_margin_bottom = 8
-	return sb
+	## Caja redondeada con degradado vertical suave y borde opcional (la textura se genera una vez por combinación: EstiloBoton).
+	return EstiloBoton.caja_degradada(arriba, abajo, radio, borde, grosor)
 
 
 const SHADER_IMAGEN := """
@@ -351,12 +322,7 @@ static func boton(texto: String, fondo: Color, color_texto: Color = TEXTO, tam: 
 	b.custom_minimum_size = Vector2(TACTIL, maxf(alto, TACTIL))
 	b.add_theme_font_override("font", fuente_titulo())
 	b.add_theme_font_size_override("font_size", roundi(float(tam) * Ajustes.escala_boton()))  # R1: la letra grande también llega a los botones
-	for est in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		b.add_theme_color_override(est, color_texto)
-	b.add_theme_stylebox_override("normal", caja(fondo, 18))
-	b.add_theme_stylebox_override("hover", caja(fondo.lightened(0.08), 18))
-	b.add_theme_stylebox_override("pressed", caja(fondo.darkened(0.15), 18))
-	b.add_theme_stylebox_override("disabled", caja(fondo.darkened(0.5), 18))
+	EstiloBoton.pintar(b, fondo, color_texto)
 	b.add_theme_stylebox_override("focus", foco())
 	if Ajustes.escala_boton() > 1.0:  # con letra grande el texto baja de línea (entre palabras) en vez de empujar la fila fuera de pantalla
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD
@@ -375,11 +341,7 @@ static func ancho_palabras(b: Button, texto: String, f: Font, tam: int) -> void:
 static func colorear(b: Button, fondo: Color, color_texto: Color, radio: int = 14, borde: Color = Color(0, 0, 0, 0), grosor: int = 0) -> void:
 	## Pinta un botón de selección (pestaña o ficha elegida) en todos sus estados: antes solo cambiaba «normal» y, con el
 	## puntero encima (escritorio), la ficha elegida volvía al color de las demás.
-	b.add_theme_stylebox_override("normal", caja(fondo, radio, borde, grosor))
-	b.add_theme_stylebox_override("hover", caja(fondo.lightened(0.08), radio, borde, grosor))
-	b.add_theme_stylebox_override("pressed", caja(fondo.darkened(0.15), radio, borde, grosor))
-	for est in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		b.add_theme_color_override(est, color_texto)
+	EstiloBoton.pintar(b, fondo, color_texto, radio, borde, grosor)
 
 
 static func foco() -> StyleBox:
@@ -400,19 +362,15 @@ static func boton_secundario(texto: String, color_texto: Color = CREMA, alto: fl
 	## Botón secundario de la dirección visual v4: panel translúcido con filo azul (mismo alto táctil en toda pantalla).
 	var b := boton(texto, PANEL, color_texto, 13, alto)
 	b.add_theme_font_override("font", fuente_texto(600))
-	b.add_theme_stylebox_override("normal", caja(Color(PANEL, 0.78), 14, Color("#2A6290"), 1))
+	EstiloBoton.secundario(b, color_texto)
 	if b.autowrap_mode != TextServer.AUTOWRAP_OFF:
 		ancho_palabras(b, texto, fuente_texto(600), roundi(13.0 * Ajustes.escala_boton()))
-	b.add_theme_stylebox_override("hover", caja(Color(PANEL.lightened(0.08), 0.9), 14, Color("#4C84AE"), 1))
-	b.add_theme_stylebox_override("pressed", caja(Color(PANEL.darkened(0.2), 0.95), 14, ORO, 1))
 	return b
 
 
 static func estilo_tarjeta(b: Button) -> void:
 	## Botón-tarjeta (opciones de afiliación, listas de elección): degradado de panel con filo azul y filo dorado al tocar.
-	b.add_theme_stylebox_override("normal", caja_degradada(Color("#1A4C73"), Color("#133C5C"), 16, Color("#2E6490"), 1))
-	b.add_theme_stylebox_override("hover", caja_degradada(Color("#1F5885"), Color("#164466"), 16, Color("#4C84AE"), 1))
-	b.add_theme_stylebox_override("pressed", caja_degradada(Color("#133C5C"), Color("#0F3150"), 16, ORO, 2))
+	EstiloBoton.tarjeta(b)
 
 
 static func dec(x: float, decimales: int = 1) -> String:

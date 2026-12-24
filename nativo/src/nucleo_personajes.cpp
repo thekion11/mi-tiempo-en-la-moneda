@@ -218,8 +218,26 @@ bool NucleoPersonajes::configurar(const Dictionary &cfg, const Dictionary &p_age
 	hmax = (double)dv["humor_max"];
 	mem_max = (int64_t)mc["max"];
 	mem_olvido = (int64_t)mc["olvido_semanas"];
-	agendas = p_agendas;
-	hay_agendas = !agendas.is_empty();
+	hay_agendas = !p_agendas.is_empty();
+	cod_pid = Dictionary();
+	pids.clear();
+	pos_acc.clear();
+	cod_agenda = Dictionary();
+	puntos.clear();
+	Array gk = p_agendas.keys();
+	for (int64_t i = 0; i < gk.size(); i++) {
+		Array filas = p_agendas[gk[i]];
+		std::vector<Punto> l;
+		for (int64_t j = 0; j < filas.size(); j++) {
+			Array par = filas[j];
+			Punto p;
+			p.pid = pid_de(String(par[0]));
+			p.tipo = (int64_t)par[1] > 0 ? t_agenda_a_favor : t_agenda_en_contra;
+			l.push_back(p);
+		}
+		cod_agenda[gk[i]] = (int64_t)puntos.size();
+		puntos.push_back(l);
+	}
 	mociones = cfg["mociones"];
 	titulos_mocion = p_titulos;
 	cod_accion = Dictionary();
@@ -291,7 +309,7 @@ Array NucleoPersonajes::buscar(const Dictionary &todos, const Array &elenco, con
 	String quien;
 	std::vector<std::pair<String, double>> esc_cand;
 	double esc_total = 0.0;
-	auto tiene = [](const Array &viv, const char *t) { return viv.has(String(t)); };
+	auto tiene = [](const Array &viv, const Variant &t) { return !viv.is_empty() && viv.has(t); };
 	for (int64_t i = 0; i < elenco.size(); i++) {
 		Variant id = elenco[i];
 		Variant stv = todos.get(id, Variant());
@@ -309,20 +327,20 @@ Array NucleoPersonajes::buscar(const Dictionary &todos, const Array &elenco, con
 		double amb = st[k_ambicion];
 		Variant rasgo = st[k_rasgo];
 		int k = -1;
-		if (es_min && !tiene(viv, "renuncia") && (leal <= arc.ren_leal || rel <= arc.ren_rel)) {
+		if (es_min && !tiene(viv, s_renuncia) && (leal <= arc.ren_leal || rel <= arc.ren_rel)) {
 			k = 0;
-		} else if (mejor > 1 && es_min && st.has(k_esc) && !tiene(viv, "escandalo")) {
+		} else if (mejor > 1 && es_min && st.has(k_esc) && !tiene(viv, s_escandalo)) {
 			k = 1;
-		} else if (mejor > 2 && leal <= arc.tra_leal && amb >= arc.tra_amb && !tiene(viv, "traicion") && !arc.tra_excluidos.has(grupos.get(id, s_vacio)) &&
+		} else if (mejor > 2 && leal <= arc.tra_leal && amb >= arc.tra_amb && !tiene(viv, s_traicion) && !arc.tra_excluidos.has(grupos.get(id, s_vacio)) &&
 				azar(semilla, sem, 1, id) < arc.tra_prob * (double)arc.tra_mult.get(rasgo, 1.0)) {
 			k = 2;
-		} else if (mejor > 3 && st.has(k_herida) && rel >= arc.rec_rel && leal >= arc.rec_leal && !tiene(viv, "reconciliacion")) {
+		} else if (mejor > 3 && st.has(k_herida) && rel >= arc.rec_rel && leal >= arc.rec_leal && !tiene(viv, s_reconciliacion)) {
 			k = 3;
 		} else if (mejor > 4 && es_min && (double)st[k_competencia] >= arc.asc_comp && leal >= arc.asc_leal &&
 				amb >= arc.asc_amb - (rasgo == s_ambicioso ? arc.asc_rebaja : 0.0) && (int64_t)st[k_exitos] >= arc.asc_exitos &&
-				!tiene(viv, "ascenso") && azar(semilla, sem, 2, id) < arc.asc_prob) {
+				!tiene(viv, s_ascenso) && azar(semilla, sem, 2, id) < arc.asc_prob) {
 			k = 4;
-		} else if (mejor > 5 && es_min && !tiene(viv, "escandalo")) {
+		} else if (mejor > 5 && es_min && !tiene(viv, s_escandalo)) {
 			double riesgo = ((Dictionary)ministros[id]).get(k_riesgo, 0.0);
 			double pe = (arc.esc_base + arc.esc_riesgo * riesgo) * (double)arc.esc_mult.get(rasgo, 1.0);
 			esc_cand.push_back(std::make_pair(String(id), pe));
@@ -420,12 +438,16 @@ bool NucleoPersonajes::aplicar(Dictionary &st, const std::vector<Hecho> &lista, 
 	if (!algo) {
 		return false;
 	}
-	st[k_lealtad] = clampf((double)st[k_lealtad] + le, 0.0, 100.0);
-	st[k_relacion] = clampf((double)st[k_relacion] + re, 0.0, 100.0);
-	st[k_ambicion] = clampf((double)st[k_ambicion] + am, 0.0, 100.0);
-	st[k_competencia] = clampf((double)st[k_competencia] + co, 0.0, 100.0);
+	auto mover = [&st](const Variant &k, double d, double a, double b) { // una sola búsqueda: lee y escribe en su lugar
+		Variant &v = st[k];
+		v = clampf((double)v + d, a, b);
+	};
+	mover(k_lealtad, le, 0.0, 100.0);
+	mover(k_relacion, re, 0.0, 100.0);
+	mover(k_ambicion, am, 0.0, 100.0);
+	mover(k_competencia, co, 0.0, 100.0);
 	if (hu != 0.0) {
-		st[k_humor] = clampf((double)st[k_humor] + hu, -hmax, hmax);
+		mover(k_humor, hu, -hmax, hmax);
 	}
 	if (ex != 0.0) {
 		st[k_exitos] = (int64_t)st[k_exitos] + (int64_t)std::round(ex);
@@ -445,13 +467,16 @@ bool NucleoPersonajes::es_hacienda(const Variant &id, Object *prof) {
 
 Variant NucleoPersonajes::animo_de(const Dictionary &st, const Variant &id, bool crisis, bool sin_caja, Object *prof) {
 	// = ProfundidadPersonajes.animo_de con las señales de la semana.
-	double hum = st[k_humor];
-	double rel = st[k_relacion];
-	Variant arco = String(st[k_arco]);
-	if (hum <= an_mh || rel <= an_mr || arco == s_traicion) {
+	return animo_con(st[k_humor], st[k_relacion], st, id, crisis, sin_caja, prof);
+}
+
+Variant NucleoPersonajes::animo_con(double hum, double rel, const Dictionary &st, const Variant &id, bool crisis, bool sin_caja, Object *prof) {
+	const Variant &arco = st[k_arco];
+	const bool con_arco = arco.booleanize(); // sin arco abierto (lo común) el texto está vacío y no hay nada que comparar
+	if (hum <= an_mh || rel <= an_mr || (con_arco && arco == s_traicion)) {
 		return s_molesto;
 	}
-	if (crisis || arco == s_escandalo || arco == s_renuncia || (sin_caja && es_hacienda(id, prof))) {
+	if (crisis || (con_arco && (arco == s_escandalo || arco == s_renuncia)) || (sin_caja && es_hacienda(id, prof))) {
 		return s_preocupado;
 	}
 	if (hum >= an_ch || rel >= an_cr) {
@@ -460,48 +485,61 @@ Variant NucleoPersonajes::animo_de(const Dictionary &st, const Variant &id, bool
 	return s_neutral;
 }
 
-void NucleoPersonajes::sumar(std::vector<Acum> &acc, const String &id, int tipo, const Variant &ref, bool es_carta, int64_t n) {
+int NucleoPersonajes::pid_de(const Variant &id) {
+	Variant c = cod_pid.get(id, Variant());
+	if (c.get_type() != Variant::NIL) {
+		return (int)(int64_t)c;
+	}
+	const int n = (int)pids.size();
+	cod_pid[id] = (int64_t)n;
+	pids.push_back(id);
+	pos_acc.push_back(-1);
+	return n;
+}
+
+void NucleoPersonajes::sumar(std::vector<Acum> &acc, const Variant &id, int tipo, const Variant &ref, bool es_carta, int64_t n) {
+	sumar_pid(acc, pid_de(id), tipo, ref, es_carta, n);
+}
+
+void NucleoPersonajes::sumar_pid(std::vector<Acum> &acc, int pid, int tipo, const Variant &ref, bool es_carta, int64_t n) {
 	// = HechosPersonajes._sumar
-	for (Acum &a : acc) {
-		if (a.id == id) {
-			for (Hecho &h : a.hechos) {
-				if (h.tipo == tipo) {
-					h.n += n;
-					h.ref = ref;
-					h.es_carta = es_carta;
-					return;
-				}
-			}
-			Hecho h;
-			h.tipo = tipo;
-			h.n = n;
+	if (pos_acc[pid] < 0) {
+		pos_acc[pid] = (int)acc.size();
+		acc.push_back(Acum());
+		acc.back().id = pids[pid];
+		acc.back().pid = pid;
+	}
+	std::vector<Hecho> &hechos = acc[pos_acc[pid]].hechos;
+	for (Hecho &h : hechos) {
+		if (h.tipo == tipo) {
+			h.n += n;
 			h.ref = ref;
 			h.es_carta = es_carta;
-			a.hechos.push_back(h);
 			return;
 		}
 	}
-	Acum a;
-	a.id = id;
-	Hecho h;
+	hechos.push_back(Hecho());
+	Hecho &h = hechos.back();
 	h.tipo = tipo;
 	h.n = n;
 	h.ref = ref;
 	h.es_carta = es_carta;
-	a.hechos.push_back(h);
-	acc.push_back(a);
 }
 
-String NucleoPersonajes::titular(const Dictionary &cartas, const Variant &cid, const Array &gabinete, Object *gab) {
-	// = HechosPersonajes._titular; el titular de cada área se pide a MotorGabinete.titular una vez por gabinete.
+void NucleoPersonajes::gabinete_al_dia(const Array &gabinete) {
+	// El titular de cada área vale mientras no cambie el gabinete: se compara una vez por lectura.
+	if (!(gab_tit == gabinete)) {
+		gab_tit = gabinete.duplicate();
+		tit = Dictionary();
+	}
+}
+
+String NucleoPersonajes::titular(const Dictionary &cartas, const Variant &cid, Object *gab) {
+	// = HechosPersonajes._titular; el titular de cada área se pide a MotorGabinete.titular una vez por gabinete (gabinete_al_dia).
 	const Dictionary nada;
 	Dictionary c = cartas.get(cid, nada);
 	if (c.is_empty()) {
 		return String();
-	}
-	if (!(gab_tit == gabinete)) {
-		gab_tit = gabinete.duplicate();
-		tit = Dictionary();
 	}
 	Variant cat = c[k_categoria];
 	Variant t = tit.get(cat, Variant());
@@ -530,33 +568,41 @@ String NucleoPersonajes::titulo(const Dictionary &cartas, const Variant &cid) co
 	return String(((Dictionary)cartas.get(cid, nada)).get(k_titulo, cid));
 }
 
-void NucleoPersonajes::agenda(const Dictionary &cartas, const String &cid, std::vector<Acum> &acc, int64_t n) const {
-	// = HechosPersonajes._agenda
+void NucleoPersonajes::agenda(const Dictionary &cartas, const String &cid, std::vector<Acum> &acc, int64_t n) {
+	// = HechosPersonajes._agenda: las filas de la carta y las de su categoría de quienes no tienen fila propia para la carta.
 	const Dictionary nada;
-	Array por_carta = agendas.get(cid, Array());
-	for (int64_t i = 0; i < por_carta.size(); i++) {
-		Array par = por_carta[i];
-		sumar(acc, String(par[0]), (int64_t)par[1] > 0 ? t_agenda_a_favor : t_agenda_en_contra, cid, true, n);
+	const Variant ref = cid;
+	const Variant ic = cod_agenda.get(ref, Variant());
+	const std::vector<Punto> *por_carta = nullptr;
+	if (ic.get_type() != Variant::NIL) {
+		por_carta = &puntos[(size_t)(int64_t)ic];
+		for (const Punto &p : *por_carta) {
+			sumar_pid(acc, p.pid, p.tipo, ref, true, n);
+		}
 	}
-	Variant cat = ((Dictionary)cartas.get(cid, nada)).get(k_categoria, s_vacio);
-	Array pc = agendas.get(cat, Array());
-	for (int64_t i = 0; i < pc.size(); i++) {
-		Array par = pc[i];
+	const Dictionary c = cartas.get(ref, nada);
+	const Variant ig = cod_agenda.get(c.get(k_categoria, s_vacio), Variant());
+	if (ig.get_type() == Variant::NIL) {
+		return;
+	}
+	for (const Punto &p : puntos[(size_t)(int64_t)ig]) {
 		bool ya = false;
-		for (int64_t j = 0; j < por_carta.size(); j++) {
-			ya = ya || ((Array)por_carta[j])[0] == par[0];
+		if (por_carta != nullptr) {
+			for (const Punto &q : *por_carta) {
+				ya = ya || q.pid == p.pid;
+			}
 		}
 		if (!ya) {
-			sumar(acc, String(par[0]), (int64_t)par[1] > 0 ? t_agenda_a_favor : t_agenda_en_contra, cid, true, n);
+			sumar_pid(acc, p.pid, p.tipo, ref, true, n);
 		}
 	}
 }
 
-void NucleoPersonajes::repartir(std::vector<Carta> &cartas_j, std::vector<Acum> &acc, const Dictionary &cartas, const Array &gabinete, Object *gab) {
+void NucleoPersonajes::repartir(std::vector<Carta> &cartas_j, std::vector<Acum> &acc, const Dictionary &cartas, Object *gab) {
 	// = HechosPersonajes._repartir
 	for (const Carta &x : cartas_j) {
 		String mid = x.ministro;
-		String t = mid != "" ? mid : titular(cartas, String(x.cid), gabinete, gab);
+		String t = mid != "" ? mid : titular(cartas, String(x.cid), gab);
 		if (t != "") {
 			sumar(acc, t, t_carta, x.cid, true, x.n);
 		}
@@ -579,6 +625,7 @@ void NucleoPersonajes::leer(const Dictionary &mt_c, const Array &reg, const Dict
 		desde = 0;
 	}
 	mt[k_cursor] = reg.size();
+	gabinete_al_dia(gabinete);
 	std::vector<String> fallos;
 	std::vector<Acum> acc;
 	std::vector<Carta> cartas_j;
@@ -681,7 +728,7 @@ void NucleoPersonajes::leer(const Dictionary &mt_c, const Array &reg, const Dict
 				break;
 			}
 			case A_VOTACION: {
-				String sp = titular(cartas, String(d[k_carta]), gabinete, gab);
+				String sp = titular(cartas, String(d[k_carta]), gab);
 				int tv = (bool)d[k_aprobada] ? t_ley_aprobada : t_ley_rechazada;
 				if (sp != "") {
 					sumar(acc, sp, tv, d[k_carta], true, 1);
@@ -721,11 +768,11 @@ void NucleoPersonajes::leer(const Dictionary &mt_c, const Array &reg, const Dict
 				break;
 			}
 			case A_RENUNCIA:
-				repartir(cartas_j, acc, cartas, gabinete, gab);
+				repartir(cartas_j, acc, cartas, gab);
 				prof->call(m_salida, String(d[k_ministro]), false);
 				break;
 			case A_REMOCION_MINISTRO:
-				repartir(cartas_j, acc, cartas, gabinete, gab);
+				repartir(cartas_j, acc, cartas, gab);
 				prof->call(m_salida, String(d[k_sale]), true);
 				break;
 			case A_ASESOR_DESPEDIDO:
@@ -735,9 +782,12 @@ void NucleoPersonajes::leer(const Dictionary &mt_c, const Array &reg, const Dict
 				break;
 		}
 	}
-	repartir(cartas_j, acc, cartas, gabinete, gab);
+	repartir(cartas_j, acc, cartas, gab);
 	for (const Variant &mid : marcar) {
 		arcos->call(m_marcar_escandalo, String(mid));
+	}
+	for (const Acum &e : acc) {
+		pos_acc[e.pid] = -1; // la próxima lectura parte de cero
 	}
 	Dictionary guardados = mt[k_acum]; // hechos cotidianos que esperan al pase (DerivaPersonajes.pase)
 	std::vector<Hecho> lista;
@@ -810,21 +860,26 @@ void NucleoPersonajes::pase(const Dictionary &todos_c, const Array &elenco, cons
 		st.erase(k_fuera);
 		const double kb_amb = k[4 * i], kb_comp = k[4 * i + 1], kb_obj = k[4 * i + 3];
 		const bool hac = k[4 * i + 2] != 0.0;
-		double leal = st[k_lealtad];
+		Variant &v_leal = st[k_lealtad]; // cada valor se busca una vez: se lee y se escribe en su lugar
+		double leal = v_leal;
 		leal += (kb_obj - leal) * k_leal;
-		st[k_lealtad] = leal;
-		double rel = st[k_relacion];
-		st[k_relacion] = clampf(rel + (leal - rel) * k_rel, 0.0, 100.0);
-		double amb = st[k_ambicion];
-		st[k_ambicion] = amb + (kb_amb - amb) * k_amb;
-		double comp = st[k_competencia];
-		st[k_competencia] = comp + (kb_comp - comp) * k_comp;
-		double hum = (double)st[k_humor] * decae;
+		v_leal = leal;
+		Variant &v_rel = st[k_relacion];
+		const double rel = v_rel;
+		v_rel = clampf(rel + (leal - rel) * k_rel, 0.0, 100.0);
+		Variant &v_amb = st[k_ambicion];
+		const double amb = v_amb;
+		v_amb = amb + (kb_amb - amb) * k_amb;
+		Variant &v_comp = st[k_competencia];
+		const double comp = v_comp;
+		v_comp = comp + (kb_comp - comp) * k_comp;
+		Variant &v_hum = st[k_humor];
+		double hum = (double)v_hum * decae;
 		if (hcrisis || (hcaja && hac)) {
 			double mult = humor_rasgo[rasgo_de(st[k_rasgo])];
 			hum += h_crisis * mult + (hac ? h_caja * mult : 0.0);
 		}
-		st[k_humor] = clampf(hum, -hm, hm);
+		v_hum = clampf(hum, -hm, hm);
 		Variant acv = acum.get(id, Variant());
 		if (acv.get_type() != Variant::NIL) {
 			Dictionary ac = acv;
@@ -856,8 +911,10 @@ void NucleoPersonajes::pase(const Dictionary &todos_c, const Array &elenco, cons
 			String ref = top_x[1];
 			int tt = tipo_de(top);
 			recordar_en(st, tt, top_x.size() > 2 && (bool)top_x[2] ? titulo(cartas, ref) : ref, sem);
+			st[k_animo] = animo_de(st, id, crisis, sin_caja, prof);
+			continue;
 		}
-		st[k_animo] = animo_de(st, id, crisis, sin_caja, prof);
+		st[k_animo] = animo_con(v_hum, v_rel, st, id, crisis, sin_caja, prof); // sin hechos guardados: el humor y la relación recién escritos
 	}
 }
 

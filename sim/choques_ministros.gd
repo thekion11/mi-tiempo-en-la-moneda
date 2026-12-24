@@ -120,8 +120,10 @@ func _presion(_m: MotorTurno, c: Dictionary) -> void:
 	## intervalo, sin memoria.
 	var pr: Dictionary = c["presion"]
 	var cada := int(pr["cada_semanas"])
+	if _m.estado.turno_actual < int(pr["solo_desde_semana"]) or _m.estado.turno_actual % cada != 0:
+		return
 	var bajo := minf(EquilibrioAprobacion.umbral(_m.catalogo_leyes, pr["umbral_rel"]) - _m.estado.ind("aprobacion"), float(pr["tope_puntos"]))
-	if bajo <= 0.0 or _m.estado.turno_actual < int(pr["solo_desde_semana"]) or _m.estado.turno_actual % cada != 0 or not _m.mod.profundidad.activo():
+	if bajo <= 0.0 or not _m.mod.profundidad.activo():
 		return
 	var prof := _m.mod.profundidad  # = hecho(id, "aprobacion_baja", "", false, veces) por ministro, con la configuración y las señales leídas una vez
 	if prof.cfg().is_empty():

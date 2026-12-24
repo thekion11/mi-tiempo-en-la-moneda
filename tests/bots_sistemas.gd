@@ -67,6 +67,32 @@ static func _fiscal(efs: Array) -> float:
 	return f
 
 
+static func cartas(motor: MotorTurno, politica: String) -> void:
+	## Lo que espera respuesta fuera de la mano: la carpeta de indulto y las cartas de los vecinos (gratis: sin gastar movimientos).
+	indulto(motor, politica)
+	if politica == "pasivo":
+		return
+	var c := motor.mod.ciudadanos
+	for x in c.abiertas():
+		var id := String(x["id"])
+		var s := c.azar("bot:%s:%d" % [id, motor.estado.turno_actual])
+		match String(x["t"]):
+			"concretas":
+				if not bool(c.actuar("comprometer" if s < 0.6 else "explicar", id)["ok"]):
+					c.actuar("explicar", id)
+			"contingencias":
+				c.actuar("opinar", id, ["favor", "contra", "matiz"][int(s * 3.0)])
+			_:
+				c.actuar("elegir" if String(x["t"]) == "ambiguas" else "nombrar", id, str(int(s * 3.0)))
+
+
+static func indulto(motor: MotorTurno, politica: String) -> void:
+	## Responde la carpeta de indulto abierta con una opción al azar (sorteo del módulo: no gasta el del bot).
+	var a := motor.mod.indultos.abierta() if politica != "pasivo" else {}
+	if not a.is_empty():
+		motor.mod.indultos.decidir(int(motor.mod.indultos.azar("bot:%d" % motor.estado.turno_actual) * float((a["datos"]["opciones"] as Array).size())))
+
+
 static func _veto(motor: MotorTurno) -> void:
 	## Promulga lo barato o lo de su coalición; recorta (parcial) o corrige (aditivo) lo caro; veta del todo lo muy caro de la oposición.
 	var mv := motor.mod.veto

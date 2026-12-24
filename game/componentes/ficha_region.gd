@@ -67,6 +67,11 @@ func _ready() -> void:
 		col.add_child(Tema.etiqueta(tr("En curso: %s") % String(o), 12, Tema.TEXTO))
 	for o in hechas:
 		col.add_child(Tema.etiqueta(tr("Terminada: %s") % String(o), 12, Tema.bien()))
+	var lugares := VozCiudadanaLectura.nombres(motor, region_id)  # §VC: los nombres que quedaron puestos aquí
+	if not lugares.is_empty():
+		col.add_child(Tema.etiqueta("Lugares con el nombre que propusiste", 13, Tema.TEXTO, true))
+	for x in lugares:
+		col.add_child(Tema.etiqueta(TextosCiudadanos.lugar(motor, x), 12, Tema.TEXTO))
 	var alc := AlcaldiasTexto.linea(motor, region_id)
 	if alc != "":
 		col.add_child(Tema.etiqueta(alc, 12, Tema.TEXTO_SUAVE))

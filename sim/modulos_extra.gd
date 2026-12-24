@@ -66,6 +66,7 @@ var bc: BancoCentral  # Banco Central autónomo: expectativas, tasa trimestral, 
 var tabla: TablaCongreso  # tabla de la sala con cupo, comisiones que congelan o informan, indicaciones y urgencias (r17, 22-dic-2026)
 var glosas: GlosasPresupuesto  # glosas de la Ley de Presupuestos que piden las bancadas a cambio de votos (r17, 22-dic-2026)
 var ecos: EcosMemoria  # consecuencias diferidas de las cartas que recuerdan las veces anteriores (r17, 22-dic-2026)
+var expres: Expresidente  # «Después de La Moneda»: 8 trimestres de vida pública tras el mandato y qué ser al dejarla (§R21)
 var foco: FocoSemana  # foco de la semana: el tema de la agenda en las semanas sin decisiones en pantalla (r17, 22-dic-2026)
 var noche: NocheMoneda  # La Moneda de noche: escenas cortas y opcionales con tu familia, tu jefe de gabinete o un ministro (r18, 23-dic-2026)
 var legitimidad: EscenarioLegitimidad  # legitimidad en vez de aprobación en los escenarios que la traen (R1-dictadura)
@@ -73,6 +74,9 @@ var medidor: EscenarioMedidor  # medidor de la época: polarización, rotativa, 
 var campana_dec: CampanaDecisiones  # §R9: huella de campaña, rival, terreno con decisiones y apoyos de segunda vuelta
 var reglas: ReglasVigentes  # §R8: reglas que dejan reformas, habilidades y tecnologías
 var sistemas: SistemasR8  # §R8: preparación ante el TC, combinaciones de cartas, comercio y vecinos
+var indultos: Indultos  # carpetas de indulto (24-dic-2026, §IN)
+var ciudadanos: VozCiudadana  # cartas de vecinos y contingencias (24-dic-2026, §VC)
+var reeleccion: ReformaReeleccion  # §R19: la reforma de reelección como carta interactiva, su versión, la racha y el tope de mandatos
 var opos_gob: OposicionGobierno  # oposición que actúa cuando gobiernas (23-dic-2026, §C5-2)
 var indices: MotorIndices  # índices sociales con fuente oficial y foto de los indicadores por gobierno (docs/INDICES_SOCIALES.md)
 var reg_idx := IndiceRegistro.new()  # índice por tipo del registro de acciones, para los lectores semanales (no es estado)
@@ -149,7 +153,11 @@ func _init(p_motor: MotorTurno) -> void:
 	campana_dec = CampanaDecisiones.new(p_motor)
 	reglas = ReglasVigentes.new(p_motor)
 	sistemas = SistemasR8.new(p_motor)
+	expres = Expresidente.new(p_motor)
+	reeleccion = ReformaReeleccion.new(p_motor)
 	opos_gob = OposicionGobierno.new(p_motor)
+	indultos = Indultos.new(p_motor)
+	ciudadanos = VozCiudadana.new(p_motor)
 	indices = MotorIndices.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 	p_motor.obras.coop = voz.cooperacion  # la relación con el gobernador acelera o frena las obras de su región
@@ -204,6 +212,8 @@ func amanecer_gobierno() -> void:
 	plebiscito.amanecer()  # campaña plebiscitaria: el «Sí» se mueve, encuestas y votación (solo si hay)
 	reglas.amanecer()  # §R8: efectos semanales de las reglas vigentes
 	sistemas.amanecer()  # §R8: combinaciones de cartas, comercio y vecinos
+	indultos.amanecer()  # §IN: carpetas de indulto (plazo, epílogos y la carpeta nueva)
+	ciudadanos.amanecer()  # §VC: cartas de vecinos, compromisos y opiniones
 	indices.amanecer()  # índices sociales: con la economía y los cuatro de arriba ya al día
 	LegadoGobierno.amanecer(veto.m)  # §R15: aliados y enemigos de tu gobierno anterior, sus primeras semanas
 	BitacoraLegado.amanecer(veto.m)  # informe del legado: foto de los indicadores cada pocas semanas
@@ -212,104 +222,119 @@ func amanecer_gobierno() -> void:
 
 func reproducir(ent: Dictionary) -> void:
 	## Replay de una entrada «ext» del guardado: la entrega al módulo que la registró.
-	if String(ent["modulo"]) == "mundo":
+	var mo := String(ent["modulo"])
+	if mo == "mundo":
 		mundo.reproducir(ent)
-	elif String(ent["modulo"]) == "dip":
+	elif mo == "dip":
 		diplomacia.reproducir(ent)
-	elif String(ent["modulo"]) == "inst":
+	elif mo == "inst":
 		instituciones.reproducir(ent)
-	elif String(ent["modulo"]) == "ajustes":
+	elif mo == "ajustes":
 		ajustes.reproducir(ent)
-	elif String(ent["modulo"]) == "trucos":
+	elif mo == "trucos":
 		trucos.reproducir(ent)
-	elif String(ent["modulo"]) == "voceria":
+	elif mo == "voceria":
 		voceria.reproducir(ent)
-	elif String(ent["modulo"]) == "personaje":
+	elif mo == "personaje":
 		personaje.reproducir(ent)
-	elif String(ent["modulo"]) == "relleno":
+	elif mo == "relleno":
 		RellenoGabinete.reproducir(veto.m, ent)  # costo de la «máxima eficacia» del gabinete y su devolución en cuotas
-	elif String(ent["modulo"]) == "evolucion":
+	elif mo == "evolucion":
 		evolucion.reproducir(ent)
-	elif String(ent["modulo"]) == "veto":
+	elif mo == "veto":
 		veto.reproducir(ent)
-	elif String(ent["modulo"]) == "tec":
+	elif mo == "tec":
 		tecnologias.reproducir(ent)
-	elif String(ent["modulo"]) == "lpd":
+	elif mo == "lpd":
 		debate_lp.reproducir(ent)
-	elif String(ent["modulo"]) == "habilidad":
+	elif mo == "habilidad":
 		habilidad.reproducir(ent)
-	elif String(ent["modulo"]) == "consultas":
+	elif mo == "reeleccion":
+		reeleccion.reproducir(ent)
+	elif mo == "consultas":
 		consultas.reproducir(ent)
-	elif String(ent["modulo"]) == "empresas":
+	elif mo == "empresas":
 		empresas.reproducir(ent)
-	elif String(ent["modulo"]) == "subsidios":
+	elif mo == "subsidios":
 		subsidios.reproducir(ent)
-	elif String(ent["modulo"]) == "acuerdos":
+	elif mo == "acuerdos":
 		acuerdos.reproducir(ent)
-	elif String(ent["modulo"]) == "remocion":
+	elif mo == "remocion":
 		remocion.reproducir(ent)
-	elif String(ent["modulo"]) == "personajes":
+	elif mo == "personajes":
 		profundidad.reproducir(ent)
-	elif String(ent["modulo"]) == "crisis_gab":
+	elif mo == Expresidente.MODULO:
+		expres.reproducir(ent)
+	elif mo == "crisis_gab":
 		crisis_gab.reproducir(ent)
-	elif String(ent["modulo"]) == "choques":
+	elif mo == "choques":
 		choques.reproducir(ent)
-	elif String(ent["modulo"]) == Movilizaciones.MODULO:
+	elif mo == Movilizaciones.MODULO:
 		movil.reproducir(ent)
-	elif String(ent["modulo"]) == CasosCorrupcion.MODULO:
+	elif mo == CasosCorrupcion.MODULO:
 		casos.reproducir(ent)
-	elif String(ent["modulo"]) == "voz":
+	elif mo == "voz":
 		voz.reproducir(ent)
-	elif String(ent["modulo"]) == MediosAccion.MODULO:
+	elif mo == MediosAccion.MODULO:
 		medios.reproducir(ent)
-	elif String(ent["modulo"]) == "cadena":
+	elif mo == "cadena":
 		cadena.reproducir(ent)
-	elif String(ent["modulo"]) == "debate":
+	elif mo == "debate":
 		debate.reproducir(ent)
-	elif String(ent["modulo"]) == "cuenta":
+	elif mo == "cuenta":
 		cuenta.reproducir(ent)
-	elif String(ent["modulo"]) == "punto":
+	elif mo == "punto":
 		punto.reproducir(ent)
-	elif String(ent["modulo"]) == "deleg":
+	elif mo == "deleg":
 		delegados.reproducir(ent)
-	elif String(ent["modulo"]) == "sala":
+	elif mo == "sala":
 		sala.reproducir(ent)
-	elif String(ent["modulo"]) == "tendencia":
+	elif mo == "tendencia":
 		tendencia.reproducir(ent)
-	elif String(ent["modulo"]) == "exterior":
+	elif mo == "exterior":
 		exterior.reproducir(ent)
-	elif String(ent["modulo"]) == "bancadas":
+	elif mo == "bancadas":
 		bancadas.reproducir(ent)
-	elif String(ent["modulo"]) == "coal":
+	elif mo == "coal":
 		tension.reproducir(ent)
-	elif String(ent["modulo"]) == "pleb":
+	elif mo == "pleb":
 		plebiscito.reproducir(ent)
-	elif String(ent["modulo"]) == GirasRegionales.MODULO:
+	elif mo == GirasRegionales.MODULO:
 		giras.reproducir(ent)
-	elif String(ent["modulo"]) == PartidoPersonal.MODULO:
+	elif mo == PartidoPersonal.MODULO:
 		personal.reproducir(ent)
-	elif String(ent["modulo"]) == FaccionesPartido.MODULO:
+	elif mo == FaccionesPartido.MODULO:
 		facc.reproducir(ent)
-	elif String(ent["modulo"]) == BancoCentral.MODULO:
+	elif mo == BancoCentral.MODULO:
 		bc.reproducir(ent)
-	elif String(ent["modulo"]) == TablaCongreso.MODULO:
+	elif mo == TablaCongreso.MODULO:
 		tabla.reproducir(ent)
-	elif String(ent["modulo"]) == GlosasPresupuesto.MODULO:
+	elif mo == GlosasPresupuesto.MODULO:
 		glosas.reproducir(ent)
-	elif String(ent["modulo"]) == FocoSemana.MODULO:
+	elif mo == FocoSemana.MODULO:
 		foco.reproducir(ent)
-	elif String(ent["modulo"]) == NocheMoneda.MODULO:
+	elif mo == NocheMoneda.MODULO:
 		noche.reproducir(ent)
-	elif String(ent["modulo"]) == CampanaDecisiones.MODULO:
+	elif mo == CampanaDecisiones.MODULO:
 		campana_dec.reproducir(ent)
-	elif String(ent["modulo"]) == "r8":
+	elif mo == "r8":
 		sistemas.reproducir(ent)
-	elif String(ent["modulo"]) == LegadoGobierno.MODULO:
+	elif mo == LegadoGobierno.MODULO:
 		LegadoGobierno.reproducir(veto.m, ent)  # §R15: sello del legado
-	elif String(ent["modulo"]) == OposicionGobierno.MODULO:
+	elif mo == OposicionGobierno.MODULO:
 		opos_gob.reproducir(ent)
+	elif String(ent["modulo"]) == Indultos.MODULO:
+		indultos.reproducir(ent)
+	elif String(ent["modulo"]) == VozCiudadana.MODULO:
+		ciudadanos.reproducir(ent)
 
 
 func eventos_congreso() -> Array[Dictionary]:
 	## Paso 2 (tienen fecha, no gastan fichas del ritmo): obras prometidas a las bancadas que vencieron y avisos del plebiscito.
-	return bancadas.eventos_semana() + plebiscito.eventos_semana() + medidor.eventos_semana() + campana_dec.eventos_semana() + exigencia.eventos_semana() + maestria.eventos_semana()  # medidor de la época; §R14 habilidad oculta revelada; §R9 decisiones de campaña; §R7 choques, recortes, deuda y aviso del legado
+	# medidor de la época; §R14 habilidad oculta revelada; §R9 decisiones de campaña; §R7 choques, recortes, deuda y aviso del legado
+	var r: Array[Dictionary] = []
+	for x: Array[Dictionary] in [bancadas.eventos_semana(), plebiscito.eventos_semana(), medidor.eventos_semana(), campana_dec.eventos_semana(),
+			exigencia.eventos_semana(), maestria.eventos_semana()]:
+		if not x.is_empty():  # casi siempre todas vacías: no se suman listas
+			r.append_array(x)
+	return r

@@ -28,7 +28,10 @@ static func crear(visible: String, rotulo: String, detalle: String, tam: int = 1
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.toggle_mode = true
 	b.accessibility_name = "%s: %s" % [Idioma.t(rotulo), visible]
-	b.toggled.connect(func(on: bool) -> void: d.visible = on)
+	b.toggled.connect(func(on: bool) -> void:
+		d.visible = on
+		if on:
+			Movimiento.aparecer(d))
 	fila.add_child(b)
 	v.add_child(fila)
 	v.add_child(d)
