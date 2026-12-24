@@ -118,6 +118,7 @@ func _partida(datos: Dictionary) -> void:
 	m0.elegir_gabinete(m0.estado.gabinete.duplicate())
 	var deriva := String(EscenarioLegitimidad.de(esc)["texto_deriva"])
 	var con_motivo := false
+	var total_deriva := 0.0
 	for _s in range(30):
 		m.terminar_turno()
 		m0.terminar_turno()
@@ -125,8 +126,11 @@ func _partida(datos: Dictionary) -> void:
 			con_motivo = con_motivo or String(f["causa"]) == deriva
 		for f in m.fx.motivos_de("aprobacion")["filas"]:
 			con_motivo = con_motivo or String(f["causa"]) == deriva
+			total_deriva += float(f["delta"]) if String(f["causa"]) == deriva else 0.0
 	_check(con_motivo, "la presión sale en los motivos de la semana con su texto")
-	_check(m.estado.ind("aprobacion") < m0.estado.ind("aprobacion"), "la presión baja la legitimidad (%.1f frente a %.1f sin el campo)" % [m.estado.ind("aprobacion"), m0.estado.ind("aprobacion")])
+	# Integración de las rondas 12 a 14: sin jugar, las dos partidas llegan al piso ideológico (cerca de 21-22) antes de la semana 30 y desde
+	# ahí el azar de los eventos decide cuál queda una décima arriba; la presión se mide en lo que resta cada semana, no en el final.
+	_check(total_deriva < 0.0, "la presión baja la legitimidad (%.1f en 30 semanas; final %.1f frente a %.1f sin el campo)" % [total_deriva, m.estado.ind("aprobacion"), m0.estado.ind("aprobacion")])
 	var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado("h")))
 	_check(ValidarGuardado.guardado_valido(g), "el guardado con legitimidad valida")
 	var rep := Partida.reproducir(datos, g)

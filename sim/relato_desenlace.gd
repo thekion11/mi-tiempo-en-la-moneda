@@ -15,6 +15,12 @@ static func _tx() -> Dictionary:
 	return Desenlaces.textos()
 
 
+static func _t(texto: String) -> String:
+	## Texto en el idioma de la interfaz si hay traducción registrada (en español, o en las pruebas sin idioma, queda igual). Solo
+	## presentación: el epílogo no entra en la huella ni en el guardado.
+	return String(TranslationServer.translate(texto)) if texto != "" else texto
+
+
 static func miles(n: int) -> String:
 	## Entero con punto de miles (formato chileno): 9000 -> «9.000».
 	var s := str(absi(n))
@@ -91,8 +97,9 @@ static func valores(m: MotorTurno, r: Dictionary) -> Dictionary:
 		v[k] = miles(int(r[k]))
 	v["voto"] = cifra(r["voto"])
 	v["margen_voto"] = cifra(r["margen_voto"])
-	v["region"] = String(r["region"])
-	v["region_fria"] = String(r["region_fria"])
+	v["retador"] = String(r.get("retador", ""))
+	v["region"] = _t(String(r["region"]))  # §R13: en inglés el nombre de la región y los alias también van traducidos (presentación)
+	v["region_fria"] = _t(String(r["region_fria"]))
 	v["crisis_txt"] = conteo("crisis", int(r["crisis"]))
 	v["escandalos_txt"] = conteo("escandalos", int(r["escandalos"]))
 	v["traiciones_txt"] = conteo("traiciones", int(r["traiciones"]))
@@ -107,8 +114,8 @@ static func valores(m: MotorTurno, r: Dictionary) -> Dictionary:
 		var sec := String(creadas[creadas.keys()[creadas.size() - 1]])
 		v["empresa"] = String(m.mod.empresas.prop.cfg()["sectores"].get(sec, {}).get("nombre", ""))
 	v["linea"] = String(e.lineas_jugador[e.lineas_jugador.size() - 1].get("nombre", "")) if not e.lineas_jugador.is_empty() else ""
-	v["traicion"] = _nombre(m, String(r.get("traicion_id", "")))
-	v["leal"] = _nombre(m, _leal(m, r))
+	v["traicion"] = _t(_nombre(m, String(r.get("traicion_id", ""))))
+	v["leal"] = _t(_nombre(m, _leal(m, r)))
 	return v
 
 

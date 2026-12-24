@@ -106,7 +106,11 @@ func _ofi(id: String, ronda: int, ruido: float) -> float:
 	var eps := VotoRegional.ruido(e.semilla, e.ciclo, ronda, id, ruido)
 	var nac := e.ind("aprobacion") - float(c["voto_neutro"])  # la aprobación nacional (positiva o negativa) arrastra el voto de todas las regiones
 	var ayuda := float(c["peso_aprobacion_nacional"]) * nac + (float(c["bono_aprobacion_positiva"]) if nac > 0.0 else 0.0)
-	return clampf(maxf(float(e.aprobacion_regional[id]) + ayuda + float(c["sesgo"]) + eps + _local(id), _m.regiones.piso_de(id)), 0.0, float(c["tope_voto"]))
+	# §R13: la aprobación de la región pesa con pendiente_regional (antes 1: con 70 % de aprobación salían 16 de 16 gobernadores y con
+	# 45 % uno solo); el resto del voto lo ponen el candidato local y la región. Sin la clave, la pendiente es 1 (como antes).
+	var neutro := float(c["voto_neutro"])
+	var reg := neutro + float(c.get("pendiente_regional", 1.0)) * (float(e.aprobacion_regional[id]) - neutro)
+	return clampf(maxf(reg + ayuda + float(c["sesgo"]) + eps + _local(id), _m.regiones.piso_de(id)), 0.0, float(c["tope_voto"]))
 
 
 func _local(id: String) -> float:

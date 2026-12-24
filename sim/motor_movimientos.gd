@@ -89,6 +89,11 @@ func ahorro_movimientos() -> Dictionary:
 	return {"disponibles": e.pa_actual, "ingreso": ingreso, "tope": tope, "tope_efectivo": maxi(tope, ingreso), "se_guardan": guardan, "se_pierden": e.pa_actual - guardan}
 
 
+func costo_capital_meta() -> float:
+	## §R12: capital político que cuesta cumplir una meta interna (sistemas_r8 › metas › costo_capital; 0 si no está).
+	return float(_cfg_metas().get("costo_capital", 0.0))
+
+
 func _cobrar(costo: int) -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _m.estado.etapa != "gobierno":
@@ -189,8 +194,13 @@ func buscar_meta(meta_id: String) -> Dictionary:
 	var cobro := _cobrar(int(meta["costo_mov"]))
 	if not bool(cobro["ok"]):
 		return cobro
+	var cc := costo_capital_meta()
+	if _m.estado.etapa == "gobierno" and _m.estado.ind("capital") < cc + costo_capital():
+		return {"ok": false, "razon": "meta_sin_capital", "costo": cc}  # §R12: cada meta también cuesta capital político
 	_m.estado.registrar_entrada("meta", {"meta": meta_id})
 	_pagar(int(meta["costo_mov"]))
+	if cc > 0.0:
+		_m.fx.sumar_ind("capital", -cc, String(meta["nombre"]))
 	for ef in meta["efectos"]:
 		_m.fx.aplicar_efecto(ef, 1.0, "")
 	_m.estado.metas_cumplidas[meta_id] = _m.estado.turno_actual

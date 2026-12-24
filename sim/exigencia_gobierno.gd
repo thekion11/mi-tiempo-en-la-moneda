@@ -112,9 +112,6 @@ func _choques(_m: MotorTurno, s: Dictionary, turno: int) -> void:
 					"hora": "08:30", "votacion": null, "efectos": [], "menor": false})
 
 
-var _ciclo_h: Dictionary = {}  # caché de _ciclo: "semilla:indicador" -> [_h de su periodo, _h de su fase]
-
-
 func _ciclo(_m: MotorTurno) -> void:
 	## Ciclo largo: empuja el crecimiento y el cobre con una onda de periodo y fase propios de la partida (la media del indicador no cambia:
 	## el empuje semanal desplaza su punto de equilibrio en ± amplitud / reversión).
@@ -122,18 +119,23 @@ func _ciclo(_m: MotorTurno) -> void:
 	if c.is_empty():
 		return
 	var sem := float(_m.eventos.semana_abs())
+	if _m.estado.semilla != _cic_sem or not is_same(c, _cic_cfg):  # periodo y fase dependen solo de la semilla: se calculan una vez (§R12-R14 rendimiento)
+		_cic = {}
+		for k in c["indicadores"]:
+			var d: Dictionary = c["indicadores"][k]
+			_cic[k] = [float(int(d["periodo_min"]) + _h("ciclo:" + String(k)) % (int(d["periodo_max"]) - int(d["periodo_min"]) + 1)), float(_h("fase:" + String(k)) % 10000) / 10000.0]
+		_cic_sem = _m.estado.semilla
+		_cic_cfg = c
 	var deltas := {}
 	for k in c["indicadores"]:
-		var d: Dictionary = c["indicadores"][k]
-		var hk := "%d:%s" % [_m.estado.semilla, k]  # el azar de la onda no cambia en la partida: se calcula una vez por semilla e indicador
-		var hp: Variant = _ciclo_h.get(hk)
-		if hp == null:
-			hp = PackedInt64Array([_h("ciclo:" + String(k)), _h("fase:" + String(k))])
-			_ciclo_h[hk] = hp
-		var periodo := float(int(d["periodo_min"]) + int(hp[0]) % (int(d["periodo_max"]) - int(d["periodo_min"]) + 1))
-		var fase := float(int(hp[1]) % 10000) / 10000.0
-		deltas[k] = float(d["amplitud"]) * sin(TAU * (sem / periodo + fase))
+		var pf: Array = _cic[k]
+		deltas[k] = float(c["indicadores"][k]["amplitud"]) * sin(TAU * (sem / float(pf[0]) + float(pf[1])))
 	_m.economia.ajustar(deltas)
+
+
+var _cic_sem := -1  # caché de _ciclo: semilla y sección de leyes con que se calcularon {indicador: [periodo, fase]}
+var _cic_cfg: Dictionary = {}
+var _cic := {}
 
 
 # ---------------------------------------------------------------- caja, deuda y ahorro
@@ -152,7 +154,15 @@ func _fiscal(_m: MotorTurno, s: Dictionary, turno: int) -> void:
 	var deuda := _m.economia.valor("deuda") if _m.economia.tiene("deuda") else 0.0
 	var cd: Dictionary = f["crisis_deuda"]
 	var umbral_deuda := float(regla("deuda_crisis", cd["deuda_min"]))
-	if int(s["vacia"]) >= int(f["semanas_caja_vacia"]):
+	# §R12: con la deuda alta basta una caja baja (no vacía) para que las clasificadoras bajen la nota
+	s["baja"] = int(s.get("baja", 0)) + 1 if caja <= float(cd.get("umbral_caja", f["umbral_caja"])) else 0
+	if int(s["baja"]) >= int(f["semanas_caja_vacia"]) and deuda >= umbral_deuda and turno - int(s["ult_deuda"]) >= int(cd["enfriamiento"]):
+		s["ult_deuda"] = turno
+		s["ult_recorte"] = turno
+		s["vacia"] = 0
+		s["baja"] = 0
+		_golpe(_m, cd, "crisis_deuda")
+	elif int(s["vacia"]) >= int(f["semanas_caja_vacia"]):
 		if deuda >= umbral_deuda and turno - int(s["ult_deuda"]) >= int(cd["enfriamiento"]):
 			s["ult_deuda"] = turno
 			s["ult_recorte"] = turno
@@ -179,6 +189,12 @@ func _golpe(_m: MotorTurno, d: Dictionary, tipo: String) -> void:
 		efs.append({"ind": ef["ind"], "delta": float(ef["delta"]) * (mult if float(ef["delta"]) < 0.0 else 1.0)})
 	_aplicar(_m, efs, String(d["titulo"]))
 	_m.economia.ajustar(d.get("economia", _NADA))
+	if d.has("eco"):  # §R12: la crisis de deuda deja una secuela de varias semanas (desconfianza, intereses)
+		var s := _st()
+		if not s.has("eco"):
+			s["eco"] = []
+		for ec in d["eco"]:
+			(s["eco"] as Array).append([String(ec["ind"]), float(ec["delta"]) * (mult if float(ec["delta"]) < 0.0 else 1.0), _m.estado.turno_actual + int(ec["semanas"]), String(d["titulo"])])
 	_m.estado.registrar_accion(tipo, {"fiscal": _m.estado.ind("fiscal")}, true)
 	_avisos.append({"id": "exig_%s_%d" % [tipo, _m.eventos.semana_abs()], "titulo": String(d["titulo"]), "descripcion": String(d["texto"]),
 			"hora": "09:00", "votacion": null, "efectos": efs, "menor": false})
@@ -195,18 +211,32 @@ func amanecer() -> void:
 	var turno := _m.estado.turno_actual
 	_ciclo(_m)
 	_choques(_m, s, turno)
+	_secuelas(_m, s, turno)
 	_fiscal(_m, s, turno)
 	_aviso_legado(_m, turno)
+
+
+func _secuelas(_m: MotorTurno, s: Dictionary, turno: int) -> void:
+	## §R12: ecos semanales de la crisis de deuda ([indicador, delta, hasta_turno, motivo]) hasta su último turno.
+	var eco: Array = s.get("eco", [])
+	for i in range(eco.size() - 1, -1, -1):
+		var x: Array = eco[i]
+		if turno > int(x[2]):
+			eco.remove_at(i)
+		else:
+			_m.fx.sumar_ind(String(x[0]), float(x[1]), String(x[3]))
 
 
 func _aviso_legado(_m: MotorTurno, turno: int) -> void:
 	## Aviso previo del legado: aviso_semanas antes de que empiece a cobrar, si quedan promesas pendientes.
 	var lg: Dictionary = _m.catalogo_leyes["legado"].get("gradual", _NADA)
-	if lg.is_empty() or _m.estado.promesas_pendientes().is_empty():
+	if lg.is_empty():
 		return
 	for t in _m.mandato.turnos_legado():
 		var cuotas := int(lg["cuotas"]) if int(t) < _m.mandato.turnos_mandato() else 1
 		if turno == int(t) - cuotas - int(lg["aviso_semanas"]) + 1:
+			if _m.estado.promesas_pendientes().is_empty():  # se pregunta solo la semana del aviso (antes cada semana armaba la lista; §R12-R14 rendimiento)
+				return
 			_m.estado.registrar_accion("legado_aviso", {"turno": int(t), "pendientes": _m.estado.promesas_pendientes().size()}, true)
 			# aviso breve (recordatorio sin decisión): con las rondas 7 a 11 juntas las pantallas superaban un evento por semana (test_ritmo)
 			_avisos.append({"id": "exig_legado_%d" % _m.eventos.semana_abs(), "titulo": String(lg["titulo_aviso"]), "descripcion": String(lg["texto_aviso"]),

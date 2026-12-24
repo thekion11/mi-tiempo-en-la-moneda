@@ -37,6 +37,9 @@ static func cargar_todo(base: String = "res://data/") -> Dictionary:
 	var evs: Variant = leer_json(base + "juego_eventos_reales.json")  # generado por tools/generar_eventos.py
 	if evs is Array:
 		d["eventos"] = Array(d["eventos"]) + Array(evs)
+	var mazo: Variant = leer_json(base + "campana_mazo.json") if FileAccess.file_exists(base + "campana_mazo.json") else null
+	if mazo is Dictionary and d["leyes"] is Dictionary:  # §R13: mazo de eventos de campaña, dentro de leyes (y de la huella)
+		d["leyes"]["campana_mazo"] = mazo
 	d["grafo"] = leer_json(base + "geo/grafo_urbano.json")
 	d["sectra"] = leer_json(base + "sectra_planes.json")
 	var reglas_esc: Variant = leer_json(base + "escenarios/reglas.json") if FileAccess.file_exists(base + "escenarios/reglas.json") else null
@@ -64,7 +67,7 @@ static func huella(d: Dictionary) -> String:
 const SOLO_PRESENTACION: Array[String] = ["tutorial_progresivo", "desenlaces", "logros_carrera", "desafio_semanal", "compartir_final", "modo_historia"]
 
 
-const EXTRAS: Array[String] = ["cartas_reales.json", "cartas_curadas.json", "juego_eventos_reales.json", "geo/grafo_urbano.json", "sectra_planes.json"]
+const EXTRAS: Array[String] = ["cartas_reales.json", "cartas_curadas.json", "juego_eventos_reales.json", "geo/grafo_urbano.json", "sectra_planes.json", "campana_mazo.json"]
 
 
 static func clave_archivos(base: String = "res://data/") -> String:

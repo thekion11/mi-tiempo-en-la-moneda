@@ -24,6 +24,20 @@ static func _region(datos: Dictionary, id: String) -> String:
 	return Idioma.t(String(Datos.por_id(datos.get("regiones", []), id).get("nombre", id)))
 
 
+static func heredados(propios: int, leyes: Dictionary) -> int:
+	## §R13: senadores que el partido conserva en la mitad del Senado que no se vota en la primera elección (EleccionParlamentaria: escaños
+	## propios × fracción heredada × asientos no renovados / total). Antes la ficha decía «partes con 6 escaños propios» sin decir de qué.
+	var ce: Dictionary = leyes.get("congreso_electo", {})
+	var total := int(leyes["hemiciclo"]["total_senadores"])
+	if ce.is_empty() or total <= 0:
+		return propios
+	var renovados := 0
+	for id in ce["renovacion_senado"][EleccionParlamentaria.grupo_senado(1)]:
+		renovados += int(ce["senadores_por_region"].get(String(id), 0))
+	var no_renovados := total - renovados
+	return clampi(roundi(float(propios) * float(ce["senado_heredado_fraccion"]) * float(no_renovados) / float(total)), 0, no_renovados)
+
+
 static func lineas(p: Dictionary, datos: Dictionary) -> Dictionary:
 	## Textos de la ficha: {ofrece: [..], pide: [..], ideologia, lider, rotulo}. Separado de la vista para probarlo sin pantalla.
 	var leyes: Dictionary = datos["leyes"]
@@ -34,7 +48,7 @@ static func lineas(p: Dictionary, datos: Dictionary) -> Dictionary:
 	var inst := float(ide.get("inst", 0.0))
 	var ofrece: Array[String] = []
 	var propios := GeneradorPartido.escanos_existente(p, op)
-	ofrece.append(Idioma.t("Bancada: partes con %d escaños propios (su bancada es de %d senadores y %d diputados).") % [propios, int(p.get("escanos_senado", 0)), int(p.get("escanos_camara", 0))])
+	ofrece.append(Idioma.t("Bancada: en tu primera elección conservas %d senadores de la mitad del Senado que no se vota; los diputados y la otra mitad los decide tu votación (hoy el partido tiene %d senadores y %d diputados).") % [heredados(propios, leyes), int(p.get("escanos_senado", 0)), int(p.get("escanos_camara", 0))])
 	if r9.has("maquinaria"):
 		ofrece.append(Idioma.t("Maquinaria: %s puntos de voto desde el primer día de campaña.") % Tema.dec_signo(float(r9["maquinaria"])))
 	if String(p.get("region_fuerte", "")) != "":

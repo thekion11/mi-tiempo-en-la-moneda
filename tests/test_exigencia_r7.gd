@@ -94,6 +94,7 @@ func _init() -> void:
 	_check(_accion(m, "crisis_deuda") == deu0 + 1 and m.economia.valor("riesgo") > riesgo0, "con la deuda alta, la caja vacía termina en crisis de deuda")
 	# Regla de ahorro: la caja sobre el umbral llena el FEES.
 	var ah: Dictionary = f["ahorro"]
+	e.extra["exig"]["eco"] = []  # §R12: sin la secuela de la crisis de deuda de arriba (también resta caja cada semana)
 	e.indicadores["fiscal"] = float(ah["umbral"]) + 20.0
 	var fees0 := m.mod.fondo.monto()
 	m.mod.exigencia.amanecer()

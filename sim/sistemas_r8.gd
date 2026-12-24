@@ -123,6 +123,19 @@ func _preparar(accion: String, k: Dictionary) -> Dictionary:
 	return {"ok": true, "semanas": int(c["semanas"])}
 
 
+func cae_tc() -> void:
+	## §R12: el Tribunal Constitucional derribó una ley del gobierno: cuesta capital (tc › capital_perdido_si_cae) y aprobación
+	## (tc › aprobacion_si_cae): una ley que cae en el TC es una derrota pública.
+	var _m: MotorTurno = _ref.get_ref()
+	var t: Dictionary = _m.catalogo_leyes["tc"]
+	var motivo := String(t.get("texto_motivo", "el Tribunal Constitucional derribó una ley"))
+	_m.fx.sumar_ind("capital", -float(t["capital_perdido_si_cae"]), motivo)
+	var ap := float(t.get("aprobacion_si_cae", 0.0))
+	if ap > 0.0 and _m.estado.etapa == "gobierno":
+		_m.fx.delta_aprobacion(-ap, "")
+		_m.fx.anotar("aprobacion", motivo, -ap)
+
+
 func blindar_tc() -> void:
 	## Bala «nombramiento»: el TC queda más favorable el resto del mandato.
 	_st_rw()["bli"] = (_ref.get_ref() as MotorTurno).estado.ciclo

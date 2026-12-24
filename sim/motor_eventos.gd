@@ -239,7 +239,7 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 		if not bool(voto["aprobada"]):
 			_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["congreso"]["penal_capital_rechazo"]))
 		elif bool(tc["cae"]):
-			_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["tc"]["capital_perdido_si_cae"]))
+			_m.mod.sistemas.cae_tc()  # §R12: capital y aprobación (sim/sistemas_r8.gd)
 	if v != null:
 		res["votacion"]["oficialismo"] = _m.legal.oficialismo(_m.estado)  # §FB #65: el hemiciclo marca los asientos del gobierno
 	if aplicar and opciones == null:
@@ -256,10 +256,11 @@ func relacion_exterior(iso: String, base: float) -> float:
 	## Relación con un país vecino: valor base (data/vecinos.json) + efecto de los eventos «vecino» ya ocurridos en la partida (sin estado nuevo).
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var rel := base
-	for evt in _m.catalogo_eventos:
-		if String(evt.get("pais", "")) == iso and _m.estado.eventos_ocurridos.has(String(evt["id"])):
-			rel += float(evt.get("relacion_delta", 0.0))
-	for g in gestiones_exteriores().get(iso, []):
+	var ocu := _m.estado.eventos_ocurridos
+	for ev in gest.eventos_de(_m.catalogo_eventos, iso):  # los eventos de ese país, en el orden del catálogo (GestionesExteriores)
+		if ocu.has(ev[0]):
+			rel += ev[1]
+	for g in gest.gestiones(_m).get(iso, []):
 		rel += float(g["relacion"])
 	rel += _m.mod.vecinas.delta_relacion(iso)  # elecciones vecinas ya ocurridas (§EE)
 	rel += _m.mod.exterior.delta_relacion(iso)  # tensiones, tratados y cumbres con los vecinos (15-dic-2026)
@@ -268,20 +269,12 @@ func relacion_exterior(iso: String, base: float) -> float:
 
 func gestiones_exteriores() -> Dictionary:
 	## PR-06: cartas de política exterior jugadas en la partida, por país: {iso: [{carta, titulo, relacion, turno}]}. Sirve para
-	## la relación con el vecino y para los pines del mapa del continente. Se deriva del registro de acciones (sin estado nuevo).
-	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
-	var res := {}
-	for a in _m.estado.registro_acciones:
-		if String(a["tipo"]) != "carta":
-			continue
-		var c: Dictionary = _m._cartas_por_id.get(String(a["detalle"]["id"]), {})
-		if not c.has("exterior"):
-			continue
-		var iso := String(a["detalle"].get("pais", c["exterior"]["pais"]))  # §EE: arrastrada sobre otro país del mapa
-		var lista: Array = res.get(iso, [])
-		lista.append({"carta": String(c["id"]), "titulo": String(c["titulo"]), "relacion": float(c["exterior"]["relacion"]), "turno": int(a["turno"])})
-		res[iso] = lista
-	return res
+	## la relación con el vecino y para los pines del mapa del continente. Se deriva del registro de acciones (sin estado nuevo), poniéndose
+	## al día solo con las acciones nuevas (GestionesExteriores, §R12-R14 rendimiento). Solo lectura.
+	return gest.gestiones(_ref.get_ref() as MotorTurno)
+
+
+var gest := GestionesExteriores.new()  # cachés de gestiones_exteriores y relacion_exterior (no es estado)
 
 
 func decidir(evento_id: String, idx: int) -> Dictionary:

@@ -1,23 +1,62 @@
 class_name BotsSistemas
 extends RefCounted
-## §R8: bots que usan los sistemas de la ronda 8 para medir su efecto (no entran en las huellas de oro: las políticas «experto» y
-## «completo» no los llaman). «sistemas»: veto con criterio, reformas, habilidades, tecnologías, preparación ante el TC y balas.
+## §R8: bots que usan los sistemas de la ronda 8 para medir su efecto. §R12: «completo» (huellas de oro) también los usa; «experto» no.
+## «sistemas»: veto con criterio, reformas, habilidades, tecnologías, preparación ante el TC y balas.
 ## «balas»: solo las balas de plata con criterio (cada una cuando resuelve su problema), para medirlas aparte.
 
 const REFORMAS := ["mod_gobierno_digital", "mod_compras_publicas", "mod_servicio_civil", "mod_simplificacion", "senado_asistencia", "tc_nombramientos",
 		"reforma_policial", "fiscalia_crimen_organizado", "traspaso_competencias", "contraloria_auditoria", "camara_regiones", "bc_mandato_dual"]
-const NODOS := ["ges_1", "ges_2", "ges_3", "ges_4", "com_1", "com_2", "neg_1", "neg_2", "neg_3", "neg_4", "com_3", "com_4", "hac_1", "hac_2", "hac_3"]
+const NODOS := ["ges_1", "ges_2", "ges_3", "ges_4", "com_1", "com_2", "neg_1", "neg_2", "neg_3", "neg_4", "com_3", "com_4", "hac_1", "hac_2", "hac_3",
+		"sin_neg_ges", "pj_leyenda", "ges_5", "neg_5", "ges_ciencia", "ges_laboratorio", "hac_empresario", "hac_fondo"]  # §R14: sinergia, maestría, oculta y ciencia
+
+
+static var reserva: float = 25.0  # §R12: caja que el bot prudente no gasta en cartas
+
+
+static var usar_empresas: bool = true  # solo la medición (§R12): apagar para aislar el efecto de invertir en empresas
+static var usar_visitas: bool = true  # solo la medición (§R12): apagar para aislar el efecto de las visitas de Estado
+static var usar_tc: bool = true  # solo la medición (§R12): apagar para aislar el efecto de prepararse ante el TC
 
 
 static func jugar(motor: MotorTurno, politica: String) -> void:
-	if politica == "sistemas":
+	## §R12: «completo» (el bot de las huellas de oro y de la partida de muestra) también usa estos sistemas, así las huellas y las
+	## guardias de balance los miden.
+	if politica == "sistemas" or politica == "prudente" or politica == "completo":
 		_veto(motor)
 		_habilidades(motor)
+		_poderes(motor)
 		_tecnologias(motor)
 		_reformas(motor)
-		_tc(motor)
-	if politica == "sistemas" or politica == "balas":
+		if usar_tc:
+			_tc(motor)
+		if usar_empresas:
+			_empresas(motor)
+		if usar_visitas:
+			_visitas(motor)
+	if politica == "sistemas" or politica == "balas" or politica == "prudente":
 		balas(motor)
+
+
+static func fiscal_de(efs: Array) -> float:
+	## Suma de los efectos en la caja fiscal de una lista de efectos.
+	return _fiscal(efs)
+
+
+static func sala_prudente(motor: MotorTurno, act: Dictionary, libres: Array[int]) -> int:
+	## §R12: el prudente lee el detalle de cada opción de la sala de crisis (como una persona que lee el texto): elige la de mejor calidad y,
+	## entre iguales, la de mejor efecto a la vista. No ve el costo oculto, pero lo evita porque las opciones tentadoras son de mala calidad.
+	var ops: Array = motor.mod.sala.tipo(String(act["tipo"]))["etapas"][int(act["etapa"])]["opciones"]
+	var mejor := libres[0]
+	var mejor_v := -1.0e9
+	for i in libres:
+		var o: Dictionary = ops[i]
+		var v := 10.0 * float(o.get("calidad", 0))
+		for ef in o["efectos"]:
+			v += float(Bots.PESOS.get(ef["ind"], 0.0)) * float(ef["delta"])
+		if v > mejor_v:
+			mejor_v = v
+			mejor = i
+	return mejor
 
 
 static func _fiscal(efs: Array) -> float:
@@ -35,9 +74,14 @@ static func _veto(motor: MotorTurno) -> void:
 	if p.is_empty():
 		return
 	var mo: Dictionary = p["mocion"]
-	var f := _fiscal(mo["efectos"])
+	var dif: Array = mo["diferido"]["efectos"] if mo.has("diferido") else []
+	var f := _fiscal(mo["efectos"]) + _fiscal(dif)  # §R12: también cuenta lo que la moción cobra después
+	var ad := 0.0
+	for ef in dif:
+		if String(ef["ind"]) == "aprobacion":
+			ad += float(ef["delta"])
 	var accion := "promulgar"
-	if String(mo["autor"]) != "coalicion" and f <= -2.0:
+	if String(mo["autor"]) != "coalicion" and (f <= -2.0 or ad <= -1.5):
 		accion = "vetar" if String(mo["autor"]) == "oposicion" and float(p["prob_insistencia"]) < 0.3 else "parcial"
 	elif f <= -1.0 and mv.prob_aditivo() > 0.6:
 		accion = "aditivo"
@@ -50,6 +94,15 @@ static func _habilidades(motor: MotorTurno) -> void:
 	for id in NODOS:
 		if bool(motor.mod.habilidad.verificar(id)["ok"]):
 			motor.mod.habilidad.comprar(id)
+
+
+static func _poderes(motor: MotorTurno) -> void:
+	## §R14: usa cada poder del árbol de habilidades apenas está listo, si le quedan movimientos para jugar cartas después.
+	if motor.estado.etapa != "gobierno":
+		return
+	for p in motor.mod.maestria.poderes():
+		if int(p["semanas"]) == 0 and motor.estado.pa_actual >= int(p["costo"]) + 1:
+			motor.mod.maestria.usar_poder(String(p["id"]))
 
 
 static func _tecnologias(motor: MotorTurno) -> void:
@@ -102,3 +155,38 @@ static func balas(motor: MotorTurno) -> void:
 		return
 	if bool(items.get("bala_nombramiento", {}).get("disponible", false)) and motor.gabinete.anio_gobierno() >= 2:
 		b.usar("bala_nombramiento")
+
+
+static func _empresas(motor: MotorTurno) -> void:
+	## §R12: invierte en las empresas del Estado rentables mientras la inversión alcance a pagarse en el mandato (modernizar antes del
+	## año 3, expandir antes de la mitad) y la caja lo permita.
+	var e := motor.estado
+	var me := motor.mod.empresas
+	for em in me.empresas():
+		var id := String(em["id"])
+		if me.resultado_anual(em) < 0.5:
+			continue  # invertir en una empresa que pierde agranda la pérdida: solo las rentables
+		if e.turno_actual < 130 and e.ind("fiscal") > 30.0 and bool(me.verificar("modernizar", id, "")["ok"]):
+			me.actuar("modernizar", id, "")
+			return
+		if e.turno_actual < 100 and e.ind("fiscal") > 45.0 and bool(me.verificar("expandir", id, "")["ok"]):
+			me.actuar("expandir", id, "")
+			return
+
+
+static func _visitas(motor: MotorTurno) -> void:
+	## §R12: visita de Estado con objetivo comercial al país donde más probable sea el éxito, prefiriendo uno no visitado.
+	var e := motor.estado
+	if e.pa_actual < 2 or not bool(motor.mod.mundo.verificar_visita("ARG", "comercio")["ok"]):
+		return  # en espera entre visitas (o sin movimientos): no recorre los 193 países
+	var mejor := ""
+	var mp := -1.0
+	var hist: Dictionary = e.extra.get("mundo", {}).get("hist", {})
+	for iso_v in (motor.catalogo_leyes["mundo"]["relaciones_iniciales"] as Dictionary).keys():  # socios principales (recorrer los 193 es lento)
+		var iso := String(iso_v)
+		var pr := motor.mod.mundo.prob_exito(iso, "comercio") - (0.3 if hist.has(iso) else 0.0)
+		if pr > mp:
+			mp = pr
+			mejor = iso
+	if mejor != "":
+		motor.mod.mundo.visitar(mejor, "comercio")

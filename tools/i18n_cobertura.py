@@ -40,17 +40,17 @@ FUENTES = {
     "ministros.json": ("", "id", ["alias", "cartera", "rasgo", "frase", "bio"]),
     "asesores.json": ("", "id", ["nombre", "perfil", "historia", "consejos.*", "roce.linea"]),
     "subsidios.json": ("", "id", ["nombre", "base_legal"]),
-    "ideologia.json": ("", "", ["preguntas.*.texto", "preguntas.*.opciones.*.etiqueta", "perfiles.*.nombre", "perfiles.*.descripcion"]),
+    "ideologia.json": ("", "", ["preguntas.*.texto", "preguntas.*.opciones.*.etiqueta", "banco.*.texto", "banco.*.opciones.*.etiqueta", "perfiles.*.nombre", "perfiles.*.descripcion"]),
     "propuestas.json": ("", "id", ["titulo", "variantes.*.nombre", "variantes.*.corrector_texto"]),
     "prensa.json": ("", "", ["**"]),
-    "leyes.json": ("", "", ["afiliacion.opciones.*.nombre", "afiliacion.opciones.*.descripcion", "dificultad.niveles.*.nombre",
+    "leyes.json": ("", "", ["afiliacion.opciones.*.nombre", "afiliacion.opciones.*.descripcion", "afiliacion.opciones.*.pros.*", "afiliacion.opciones.*.contras.*", "dificultad.niveles.*.nombre",
                             "dificultad.niveles.*.descripcion", "habilidades.opciones.*.nombre", "habilidades.opciones.*.descripcion",
                             "partida_corta.nombre_corta", "partida_corta.nombre_completa", "partida_corta.descripcion_corta",
                             "partida_corta.descripcion_completa", "logros.catalogo.*.nombre", "logros.catalogo.*.texto",
                             "finales.lista.*.titulo", "finales.lista.*.texto", "tipos_ley.*.nombre",
                             "balas_plata.catalogo.*.titulo", "balas_plata.catalogo.*.texto", "balas_plata.catalogo.*.requiere.*.falla",
                             "balas_plata.catalogo.*.requiere.*.alternativa", "balas_plata.catalogo.*.riesgo.texto",
-                            "puntos_habilidad.nodos.*.nombre", "puntos_habilidad.nodos.*.texto",
+                            "puntos_habilidad.nodos.*.nombre", "puntos_habilidad.nodos.*.texto", "puntos_habilidad.nodos.*.poder.nombre", "puntos_habilidad.nodos.*.poder.texto", "puntos_habilidad.oculta.pista", "puntos_habilidad.oculta.titulo_aviso", "puntos_habilidad.oculta.texto_aviso",
                             "actores.consecuencias.por_actor.*.texto_aliado", "actores.consecuencias.por_actor.*.texto_hostil",
                             "sucesion.textos.*", "veto.mociones.*.titulo", "veto.mociones.*.detalle", "veto.mociones.*.parcial.texto", "veto.mociones.*.aditivo.texto", "veto.mociones.*.diferido.texto",
                             "plebiscito.tipos.*.titulo", "plebiscito.acciones.*.titulo", "plebiscito.acciones.*.detalle", "plebiscito.texto_motivo",
@@ -81,7 +81,7 @@ FUENTES = {
                             "modo_historia.calificaciones.*.nombre", "modo_historia.caido.nombre", "modo_historia.escenarios.*.nombre",
                             "modo_historia.escenarios.*.resumen", "modo_historia.escenarios.*.contexto",
                             "modo_historia.escenarios.*.objetivos.*.texto", "modo_historia.escenarios.*.objetivos.*.pista",
-                            "legado_carrera.tramos.*.nombre", "legado_carrera.caido.nombre", "legado_carrera.niveles.*.nombre",
+                            "legado_carrera.tramos.*.nombre", "legado_carrera.caido.nombre", "legado_carrera.niveles.*.nombre", "legado_gobierno.texto_motivo",
                             "personaje.estilos.*.reaccion",
                             # §R9: campaña activa, campaña que importa y debates (antes salían en español jugando en inglés)
                             "campana_activa.spot.*.*.nombre", "campana_activa.spot.publicos.*.descripcion",
@@ -108,7 +108,9 @@ FUENTES = {
                             "exigencia.choques.lista.*.titulo", "exigencia.choques.lista.*.texto", "exigencia.fiscal.recorte.titulo",
                             "exigencia.fiscal.recorte.texto", "exigencia.fiscal.crisis_deuda.titulo", "exigencia.fiscal.crisis_deuda.texto",
                             "exigencia.fiscal.ahorro.texto_motivo", "legado.gradual.titulo_aviso", "legado.gradual.texto_aviso",
-                            "sala_crisis.resultado.texto_motivo", "ley_presupuestos.rechazo.texto_motivo", "agenda.texto_premio"]),
+                            "sala_crisis.resultado.texto_motivo", "ley_presupuestos.rechazo.texto_motivo", "agenda.texto_premio",
+                            # §R13: retadores de las primarias internas
+                            "primarias_partido.retadores.*.perfil", "promesas_ambicion.niveles.*.nombre", "promesas_ambicion.niveles.*.descripcion"]),
     # r12: identidad de las empresas del Estado (solo presentación; gerencias ficticias).
     "empresas_perfil.json": ("", "", ["empresas.*.corto", "empresas.*.que_hace", "empresas.*.dato", "sectores.*.que_hace",
                                       "perfiles.*.titulo", "perfiles.*.cv"]),
@@ -133,6 +135,8 @@ FUENTES = {
     "mundo.json": ("", "", ["paises.*.nombre", "paises.*.nombre_oficial", "paises.*.continente", "paises.*.subregion", "paises.*.grupo_onu",
                             "organismos.*.nombre", "organismos.*.que_hace"]),
     "acuerdos.json": ("lista", "id", ["nombre", "tipo"]),
+    # §R13: mazo de eventos de campaña con sorteo
+    "campana_mazo.json": ("eventos", "id", ["titulo", "descripcion", "opciones.*.texto"]),
 }
 # §R9 (22-dic-2026): épocas históricas (data/epocas/, fuera de la huella). Antes la herramienta no las medía y marcaba 100 % con los
 # 506 hechos, el plebiscito de 1988, las cartas y eventos propios de época y las figuras solo en español. Se traducen los textos que ve el

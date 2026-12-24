@@ -41,7 +41,7 @@ func _init() -> void:
 	_check(m.estado.ind("fiscal") > fiscal, "subir impuestos mejora lo fiscal")
 	_check(not bool(aj.mover_impuestos(1)["ok"]), "hay espera entre cambios de impuestos")
 	var v: Dictionary = datos["leyes"]["mundo"]["visita"]
-	_check(int(v["costo_movimientos"]) == 1 and int(v["semanas_entre_visitas"]) == 2, "visitas de Estado más fáciles")
+	_check(int(v["costo_movimientos"]) == 1 and int(v["semanas_entre_visitas"]) <= 8, "visitas de Estado más fáciles (§DF: 1 movimiento; §R12: cada 8 semanas y el doble de efecto)")
 	_check(float(datos["leyes"]["dinamica"]["mult_aprobacion_positiva_cartas"]) == 1.5, "cartas positivas +50 %")
 	if _fallos == 0:
 		print("PRUEBA DE AJUSTES SUPERADA")

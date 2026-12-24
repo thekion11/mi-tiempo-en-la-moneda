@@ -69,9 +69,11 @@ func _contexto(f: Dictionary, eventos: Array) -> void:
 	var est := _m.estado
 	var carta: Dictionary = {}
 	var ra := est.registro_acciones
+	var etapa := est.etapa
+	var desde := est.turno_actual - int(_cfg().get("ventana_carta_turnos", 0))  # leído una vez, no en cada acción (§R12-R14 rendimiento)
 	for i in range(ra.size() - 1, -1, -1):
 		var a: Dictionary = ra[i]
-		if String(a["etapa"]) != est.etapa or int(a["turno"]) < est.turno_actual - int(_cfg().get("ventana_carta_turnos", 0)):
+		if String(a["etapa"]) != etapa or int(a["turno"]) < desde:
 			break
 		if String(a["tipo"]) == "carta":
 			carta = _m._cartas_por_id.get(String(a["detalle"].get("id", "")), {})

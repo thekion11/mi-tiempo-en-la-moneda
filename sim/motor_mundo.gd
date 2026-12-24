@@ -180,6 +180,7 @@ func _destino(iso: String, id: String) -> void:
 	for i in range(reg.size() - 1, -1, -1):
 		if String(reg[i]["tipo"]) == "carta" and String(reg[i]["detalle"]["id"]) == id:
 			reg[i]["detalle"]["pais"] = iso
+			_m.eventos.gest.invalidar()  # cambió el país de una carta ya registrada: las gestiones exteriores se rehacen
 			return
 
 
