@@ -4,7 +4,7 @@ Gobiernas con siete partidos que votan unidos: si uno se enoja, todo el bloque s
 
 - Tipo: ficción
 - Empieza: en el gobierno, semana 1 (se puede elegir la campaña)
-- Dificultad: fácil (medida con bots: aprobación final de 58 % y 79 % de las leyes aprobadas)
+- Dificultad: fácil (medida con bots: aprobación final de 63 % y 78 % de las leyes aprobadas)
 - Duración: 208 semanas de gobierno (4 años); desde la campaña, 16 semanas antes
 - Partidos: 15
 - Cambiados (15): Movimiento Laborista Reformista (color, bloque); Convergencia Progresista Cívica (color, bloque); Concordia Comunitaria de Centro (color, bloque); Frente Obrero Popular (color); Movimiento Horizonte Común (color, bloque); Sociedad Abierta Ciudadana (color, bloque); Liga Laica Reformista (color, bloque); Confederación Territorial Ecosocial (color, bloque); Compromiso Cívico Austral (color); Cuerpo Gremial Solidario (color); Vanguardia Cívica Moderna (color); Frente por la Tradición y el Orden (color); Liga de la Libertad Individual (color); Plataforma Voz Directa (color); Concilio Cívico por la Familia (color)
