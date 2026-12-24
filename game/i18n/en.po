@@ -18164,6 +18164,92 @@ msgstr "There is no closed government whose legacy seal you can choose right now
 msgid "Ese sello del legado no existe: elige uno de los tres de la tarjeta «El Chile que dejaste»."
 msgstr "That legacy seal doesn't exist: choose one of the three on the «The Chile you left behind» card."
 
+msgid "%d de %d índices mejoraron"
+msgstr "%d of %d indicators improved"
+
+
+msgid "Cumpliste %d de %d promesas de campaña."
+msgstr "You kept %d of %d campaign promises."
+
+msgid "Esta partida no guardó la evolución de los índices (se jugó antes de este informe)."
+msgstr "This game did not record how the indicators changed (it was played before this report existed)."
+
+msgid "Gobierno de %s."
+msgstr "%s government."
+
+msgid "INFORME DEL LEGADO · PERIODO %d"
+msgstr "LEGACY REPORT · TERM %d"
+
+msgid "La visión de tu gobierno"
+msgstr "Your government's vision"
+
+msgid "Leyes de esta herencia: %d"
+msgstr "Laws in this legacy: %d"
+
+
+msgid "Volver al balance"
+msgstr "Back to the summary"
+
+msgid "empeoró"
+msgstr "got worse"
+
+msgid "evento"
+msgstr "event"
+
+msgid "mejoró"
+msgstr "improved"
+
+msgid "sin cambio claro"
+msgstr "no clear change"
+
+msgid "y %d más"
+msgstr "and %d more"
+
+msgid "Cierre del periodo"
+msgstr "End of the term"
+
+msgid "Cinemática del legado. Toca para saltarla."
+msgstr "Legacy cinematic. Tap to skip it."
+
+msgid "Dejas La Moneda."
+msgstr "You leave La Moneda."
+
+msgid "El periodo se cierra."
+msgstr "The term comes to a close."
+
+msgid "PERIODO %d · %s"
+msgstr "TERM %d · %s"
+
+msgid "Sigues en carrera: el país te vuelve a medir."
+msgstr "You are still in the race: the country will judge you again."
+
+msgid "Toca para seguir: el informe completo está en tu balance"
+msgstr "Tap to continue: the full report is in your summary"
+
+msgid "Tu gobierno no terminó el periodo."
+msgstr "Your government did not finish its term."
+
+msgid "Tu legado"
+msgstr "Your legacy"
+
+msgid "Leer el informe del legado"
+msgstr "Read the legacy report"
+
+msgid "Lo bajó: %s"
+msgstr "What lowered it: %s"
+
+msgid "Lo subió: %s"
+msgstr "What raised it: %s"
+
+msgid "Al asumir %s"
+msgstr "When you took office %s"
+
+msgid "al entregar %s"
+msgstr "when you handed over %s"
+
+msgid "Ninguna carta ni evento lo movió directo: cambió con la marcha del país."
+msgstr "No card or event moved it directly: it changed with the country's course."
+
 msgid "Países y organismos"
 msgstr "Countries and organizations"
 

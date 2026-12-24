@@ -1585,6 +1585,26 @@
     "legado_gobierno.sellos.lista.calle.texto": "People trust you again: your approval rises a little every week of your next government.",
     "legado_gobierno.memoria_actores.texto_motivo": "Allies and enemies from your previous government",
     "legado_gobierno.sellos.lista.calle.nombre": "A street that remembers you",
-    "legado_gobierno.sellos.lista.partido.nombre": "A party that follows you"
+    "legado_gobierno.sellos.lista.partido.nombre": "A party that follows you",
+    "legado_informe.estado.2.nombre": "Your party's cohesion",
+    "legado_informe.areas.3.nombre": "Cultural and educational legacy",
+    "legado_informe.estado.4.unidad": "homes",
+    "legado_informe.areas.3.texto": "Schools, universities and the environment: what takes a generation to show.",
+    "legado_informe.areas.1.texto": "Growth, prices, jobs, foreign trade and public finances that the next government receives.",
+    "legado_informe.estado.1.unidad": "points",
+    "legado_informe.estado.3.unidad": "points",
+    "legado_informe.areas.1.nombre": "Economic legacy",
+    "legado_informe.estado.4.nombre": "Homes per year",
+    "legado_informe.estado.3.nombre": "Treasury",
+    "legado_informe.areas.4.nombre": "Institutional legacy",
+    "legado_informe.estado.0.nombre": "Approval",
+    "legado_informe.areas.0.nombre": "Your government",
+    "legado_informe.estado.2.unidad": "points",
+    "legado_informe.areas.0.texto": "How your relationship with the country, your party and Congress ended up.",
+    "legado_informe.areas.2.nombre": "Social legacy",
+    "legado_informe.estado.0.unidad": "%",
+    "legado_informe.areas.4.texto": "State laws, regions and reforms that remain in force.",
+    "legado_informe.areas.2.texto": "Poverty, health, safety, housing and quality of life.",
+    "legado_informe.estado.1.nombre": "Political capital"
   }
 }
