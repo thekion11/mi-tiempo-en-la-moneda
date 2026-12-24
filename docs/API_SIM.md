@@ -1755,7 +1755,7 @@
 
 ## `MotorMandato` (`sim/motor_mandato.gd`)
 
-- `evaluar_legado() -> void` — En los turnos de evaluación del legado, penaliza capital y aprobación por cada promesa de campaña pendiente. §R7: con legado › gradual,
+- `evaluar_legado() -> void` — En los turnos de evaluación del legado, cobra capital y aprobación por cada promesa pendiente. §R7: con legado › gradual, el cobro
 - `turnos_legado() -> Array` — Turnos de evaluación del legado de este mandato (la partida corta lo mide en su última semana).
 - `es_corta() -> bool` — true si la partida es corta (partido.duracion = «corta»; data/leyes.json › partida_corta).
 - `turnos_mandato() -> int` — Semanas de gobierno del mandato: las de la partida corta o duracion_mandato_dias / dias_por_turno.
@@ -1765,7 +1765,7 @@
 - `fraccion_legado() -> float` — Proporción de promesas cumplidas (0 a 1). Sin promesas, legado reducido: legado.fraccion_sin_promesas (§ED, «1 reducido»).
 - `finalizar(motivo: String) -> void` — Cierra el periodo con un motivo (fin de mandato o crisis), fija el resultado y el puntaje.
 - `hitos(maximo: int = 8) -> Array[Dictionary]` — Resumen de sesión: hitos del registro de acciones (solo lectura): [{turno, texto}] en orden cronológico, los más recientes si hay muchos.
-- `sucesion() -> String` — Texto de la sucesión presidencial (solo mandato completo): depende de la aprobación final; umbrales en data/leyes.json «sucesion».
+- `sucesion() -> String` — Texto de la sucesión (solo mandato completo; umbrales en leyes.json «sucesion»). Con reforma de reelección no hay sucesión que anunciar.
 - `epilogo() -> Dictionary` — Final variado (solo texto, no toca el estado): con leyes.json › desenlaces, el de Desenlaces (varios ejes del periodo, relato y destinos,
 - `continuar_carrera() -> Dictionary` — Tras un fin de periodo (mandato completo, caída del gobierno o derrota electoral) la carrera sigue: oposición, o campaña de reelección
 - `puede_segundo_mandato() -> bool` — §EF punto 1: ¿se ofrece seguir gobernando? Mandato completo, reforma de reelección aprobada, aprobación final alta y sin pasar el tope de mandatos seguidos.
