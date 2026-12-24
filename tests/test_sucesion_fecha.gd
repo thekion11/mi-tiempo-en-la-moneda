@@ -98,6 +98,22 @@ func _init() -> void:
 			_check(int(av.get("anio", 0)) == 2033 and int(av.get("n", 0)) == 3, "la primera semana de la campaña cuenta los años que pasaron (%s)" % str(av))
 			m.terminar_turno()
 			_check(SucesionCarrera.aviso(m).is_empty(), "el aviso de los años sale solo la primera semana")
+			m.estado.etapa = "derrota_electoral"  # pierdes la elección de 2033: la oposición siguiente lleva a la de 2037
+			m.estado.resultado_final = {"motivo": "derrota_electoral", "voto_final": 40.0, "puntaje": 0}
+			_check(bool(m.continuar_carrera()["ok"]) and m.estado.etapa == "oposicion", "tras perder la elección la carrera sigue en la oposición")
+			m.iniciar_turno()
+			for _vuelta in range(3):  # si pierde las primarias del partido, la carrera sigue en otra oposición (§R13)
+				var t2 := 0
+				while m.estado.etapa == "oposicion" and t2 < 80:
+					Bots.jugar_turno(m, "codicioso", rng)
+					m.terminar_turno()
+					t2 += 1
+				if m.estado.etapa != "derrota_electoral":
+					break
+				m.continuar_carrera()
+				m.iniciar_turno()
+			var iso2 := _iso(m)
+			_check(m.estado.etapa == "campana" and iso2.substr(5, 2) == "09" and int(iso2.substr(0, 4)) % 4 == 1 and int(iso2.substr(0, 4)) >= 2037, "tras una derrota la campaña siguiente también salta a la elección que toca, en septiembre de 2037 o 2041 (%s)" % iso2)
 		else:
 			_check(iso.begins_with("2030-"), "un guardado anterior sigue con la fecha de antes (%s)" % iso)
 	# Guardado: la entrada «continuar» nueva lleva «fecha» (el replay la sigue: test_determinismo y fuzz_carrera); la de un guardado anterior no.
