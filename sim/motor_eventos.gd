@@ -112,7 +112,7 @@ func procesar_semana() -> Array[Dictionary]:
 func _programado(evt: Dictionary, ocurridos: Array[Dictionary]) -> void:
 	if (_ref.get_ref() as MotorTurno).estado.ciclo > 1 and evt.has("meta") and evt["meta"].has("fecha_real"):
 		return  # los hitos con fecha real ocurren una sola vez (primer periodo)
-	ocurridos.append(aplicar_evento(evt))
+	ocurridos.append(aplicar_evento(MazoCampana.variante(_ref.get_ref() as MotorTurno, evt)))  # §R15: el evento fijo de campaña puede salir en otra versión
 
 
 var nat: Object = null  # NucleoEventos (C++, sim/nativo.gd) o null: ruta GDScript; lo comparten RitmoEventos y AgendasElenco
@@ -288,7 +288,7 @@ func decidir(evento_id: String, idx: int) -> Dictionary:
 	if evento_id.begins_with("exg_"): return _m.mod.exterior.decidir(evento_id, idx)  # incidentes y cumbres con los vecinos (sim/motor_exterior.gd)
 	if evento_id.begins_with(CampanaDecisiones.PREFIJO): return _m.mod.campana_dec.decidir(evento_id, idx)  # decisiones de campaña (§R9)
 	_indice()
-	var evt: Dictionary = _por_id.get(evento_id, {})
+	var evt: Dictionary = MazoCampana.con_variante(_m, _por_id.get(evento_id, {})) if _m.estado.extra.has("camp_var") else _por_id.get(evento_id, {})  # §R15
 	if evt.is_empty() or not evt.has("opciones") or not _m.estado.eventos_ocurridos.has(evento_id):
 		return {"ok": false, "razon": "evento_sin_decision"}
 	if _m.estado.decisiones.has(evento_id):
