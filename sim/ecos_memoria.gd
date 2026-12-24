@@ -85,22 +85,27 @@ func _memoria(reg: Array, ix: IndiceRegistro, primera: int, ultima: int, cat: St
 	## Una referencia a lo que pasó desde la primera vez (o la última): semanas, aprobación o leyes del mismo tema. Rota entre las que aplican.
 	var _m: MotorTurno = _ref.get_ref()
 	var e := _m.estado
-	var ops: Array[String] = []
+	var ops: Array = []  # [clave de la plantilla, clave, valor] de las que aplican: solo se arma el texto de la elegida
 	var semanas := (e.dia_actual - int(reg[primera]["dia"])) / maxi(1, e.dias_por_turno)
 	if semanas > 0:
-		ops.append(String(m["hace_1" if semanas == 1 else "hace"]).format({"s": semanas}))
+		ops.append(["hace_1" if semanas == 1 else "hace", "s", semanas])
 	var cierres: Array = ix.de("cierre_turno")
 	var i := IndiceRegistro.desde_pos(cierres, primera)
 	if i < cierres.size():
-		var d := e.ind("aprobacion") - float(reg[cierres[i]]["detalle"].get("aprobacion", e.ind("aprobacion")))
+		var apr := e.ind("aprobacion")
+		var d := apr - float(reg[cierres[i]]["detalle"].get("aprobacion", apr))
 		if absf(d) >= 1.0:
-			ops.append(String(m[("sube" if d > 0.0 else "baja") + ("_1" if roundi(absf(d)) == 1 else "")]).format({"d": roundi(absf(d))}))
+			var pts := roundi(absf(d))
+			ops.append([("sube" if d > 0.0 else "baja") + ("_1" if pts == 1 else ""), "d", pts])
 	var vs: Array = ix.de("votacion")
 	var por_cat: Variant = _aprobadas(reg, vs).get(cat)  # = contar desde `ultima` las votaciones aprobadas de esa categoría, sin recorrerlas
 	var leyes := 0 if por_cat == null else (por_cat as PackedInt32Array).size() - (por_cat as PackedInt32Array).bsearch(IndiceRegistro.desde_pos(vs, ultima))
 	if leyes > 0:
-		ops.append(String(m["leyes_1" if leyes == 1 else "leyes"]).format({"k": leyes}))
-	return String(m["siempre"]) if ops.is_empty() else ops[(h >> 4) % ops.size()]
+		ops.append(["leyes_1" if leyes == 1 else "leyes", "k", leyes])
+	if ops.is_empty():
+		return String(m["siempre"])
+	var op: Array = ops[(h >> 4) % ops.size()]
+	return String(m[op[0]]).format({op[1]: op[2]})
 
 
 

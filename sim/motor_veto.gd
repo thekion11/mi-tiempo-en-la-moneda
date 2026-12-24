@@ -31,8 +31,11 @@ func _cfg() -> Dictionary:
 	return _cfg_c
 
 
+const _SIN_ST := {"res": {}}  # = estado.extra.veto antes de la primera decisión (solo lectura: _aplicar crea el propio)
+
+
 func _res() -> Dictionary:
-	return (_ref.get_ref() as MotorTurno).estado.extra.get("veto", {"res": {}})["res"]
+	return (_ref.get_ref() as MotorTurno).estado.extra.get("veto", _SIN_ST)["res"]
 
 
 func _semana_gob() -> int:
@@ -45,10 +48,8 @@ func _inicio(sem: int) -> int:
 	return -1 if desde < 0 else sem - posmod(desde, int(c["cada_semanas"]))
 
 
-func _peso(mo: Dictionary) -> int:
-	## Peso de una moción en el sorteo: las de gasto pesan más con la reforma de la iniciativa de gasto (§R8).
-	if not bool(mo.get("gasto", false)):
-		return 1
+func _peso_gasto() -> int:
+	## Peso en el sorteo de una moción de gasto (las demás pesan 1): sube con la reforma de la iniciativa de gasto (§R8).
 	return 1 + int(_cfg().get("peso_gasto", 0)) * int((_ref.get_ref() as MotorTurno).mod.reglas.suma("peso_mociones_gasto"))
 
 
@@ -57,11 +58,12 @@ func mocion_de(inicio: int) -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var lista: Array = _cfg()["mociones"]
 	var total := 0
+	var pg := _peso_gasto()  # el mismo para todas las de gasto del sorteo
 	for mo in lista:
-		total += _peso(mo)
+		total += pg if mo.get("gasto", false) else 1
 	var h := Huella.fnv32("%d:%d:%d:mocion" % [_m.estado.semilla, _m.estado.ciclo, inicio]) % total
 	for mo in lista:
-		h -= _peso(mo)
+		h -= pg if mo.get("gasto", false) else 1
 		if h < 0:
 			return mo
 	return lista[0]
