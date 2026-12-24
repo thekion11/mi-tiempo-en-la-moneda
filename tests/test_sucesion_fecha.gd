@@ -94,6 +94,10 @@ func _init() -> void:
 			var dif := (SucesionCarrera.primera_vuelta(2033) - fin) / 86400.0
 			_check(dif >= 0.0 and dif < 7.0, "la campaña termina la semana de la primera vuelta del 20-nov-2033 (%.0f días antes)" % dif)
 			_check(m.estado.dias_carrera % 7 == 0, "el salto es de semanas enteras")
+			var av := SucesionCarrera.aviso(m)
+			_check(int(av.get("anio", 0)) == 2033 and int(av.get("n", 0)) == 3, "la primera semana de la campaña cuenta los años que pasaron (%s)" % str(av))
+			m.terminar_turno()
+			_check(SucesionCarrera.aviso(m).is_empty(), "el aviso de los años sale solo la primera semana")
 		else:
 			_check(iso.begins_with("2030-"), "un guardado anterior sigue con la fecha de antes (%s)" % iso)
 	# Guardado: la entrada «continuar» nueva lleva «fecha» (el replay la sigue: test_determinismo y fuzz_carrera); la de un guardado anterior no.

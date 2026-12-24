@@ -42,11 +42,41 @@ static func al_continuar(m: MotorTurno, con_fecha: bool) -> void:
 		e.indicadores["cohesion"] = clampf(e.ind("cohesion") - float(m.catalogo_leyes["sucesion"]["romper_cohesion"]), 0.0, 100.0)
 
 
+static func activa(m: MotorTurno) -> bool:
+	## ¿Esta carrera sigue con las reglas de §R22? (la entrada «continuar» llevó «fecha»; un guardado anterior no).
+	return bool(m.estado.extra.get(CLAVE, false))
+
+
+static func saltar(m: MotorTurno) -> int:
+	## Lo llama MotorMandato.cerrar_oposicion: calcula el salto y, si lo hay, deja el aviso de los años que pasan para la primera semana de
+	## la campaña ({ciclo, anios, anio} en extra.salto_aviso). Devuelve los días del salto.
+	var d := salto(m)
+	if d > 0:
+		var e := m.estado
+		var cal: Dictionary = m.catalogo_leyes["calendario"]
+		var parte := Time.get_unix_time_from_datetime_string(String(cal["fecha_inicio_mandato"]) + "T00:00:00") + float(e.dias_carrera + m.mandato.e_dias_oposicion() + d) * _DIA
+		var dias_campana := int(m.catalogo_leyes["hemiciclo"]["semanas_campana"]) * e.dias_por_turno
+		var anio := int(Time.get_datetime_dict_from_unix_time(int(parte + float(dias_campana) * _DIA))["year"])
+		e.extra["salto_aviso"] = {"ciclo": e.ciclo + 1, "anios": maxi(1, roundi(float(d) / float(m.catalogo_leyes["sucesion"]["dias_por_anio"]))), "anio": anio}
+	return d
+
+
+static func aviso(m: MotorTurno) -> Dictionary:
+	## Aviso de la primera semana de la campaña tras un salto: {texto, n, anio}, con texto la plantilla de leyes.json › sucesion › textos
+	## («Pasaron {n} años. El país vuelve a votar en noviembre de {anio}.»); {} si no toca.
+	var e := m.estado
+	var a: Dictionary = e.extra.get("salto_aviso", {})
+	if a.is_empty() or int(a["ciclo"]) != e.ciclo or e.etapa != "campana" or e.turno_actual != 1:
+		return {}
+	var tx: Dictionary = m.catalogo_leyes["sucesion"]["textos"]
+	return {"texto": String(tx["salto_uno"] if int(a["anios"]) == 1 else tx["salto"]), "n": int(a["anios"]), "anio": int(a["anio"])}
+
+
 static func salto(m: MotorTurno) -> int:
 	## Días que salta el reloj al cerrar la oposición, para que la campaña parta 8 semanas antes de la primera vuelta que toca (en múltiplos de
 	## 7, para que la semana absoluta siga entera). 0 con un guardado anterior, en épocas y escenarios, o sin calendario.
 	var e := m.estado
-	if not bool(e.extra.get(CLAVE, false)) or e.partido.get("escenario") != null or ModoHistoria.id_de(e) != "":
+	if not activa(m) or e.partido.get("escenario") != null or ModoHistoria.id_de(e) != "":
 		return 0
 	var cal: Dictionary = m.catalogo_leyes.get("calendario", {})
 	if not cal.has("fecha_inicio_mandato") or not cal.has("fecha_primera_vuelta"):
