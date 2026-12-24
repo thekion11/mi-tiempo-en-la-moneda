@@ -27,6 +27,25 @@ func _plantillas() -> Dictionary:
 	return FichasPersonajes.lineas().get("ecos", _NADA)
 
 
+var _titulos: Dictionary = {}  # caché de titulo (no es estado): origen -> [título, largo, texto]
+
+
+func titulo(origen: String) -> String:
+	## «Consecuencia: «Título de la carta o evento»» en vez del mismo título genérico 260 veces por mandato (revisión 16-dic, E14).
+	var _m: MotorTurno = _ref.get_ref()
+	var t := String(_m._cartas_por_id.get(origen, _NADA).get("titulo", ""))
+	if t == "":
+		var ev := _m.eventos
+		ev._indice()
+		t = String(ev._por_id.get(origen, _NADA).get("titulo", ""))
+	var n := int(_m.catalogo_leyes["director_eventos"]["largo_titulo_consecuencia"])
+	var c: Variant = _titulos.get(origen)
+	if c == null or c[0] != t or c[1] != n:  # el recorte y el texto solo se arman si cambió el título (idioma) o el largo
+		c = [t, n, "Consecuencia: «%s»" % TextoEs.recortar(t, n) if t != "" else "Consecuencia de tu decisión"]  # corte por palabra (R1-contenido)
+		_titulos[origen] = c
+	return c[2]
+
+
 func texto(p: Dictionary) -> String:
 	## Texto del aviso de la consecuencia diferida `p` (un pendiente de carta que vence ahora), con memoria de las veces anteriores.
 	var _m: MotorTurno = _ref.get_ref()
