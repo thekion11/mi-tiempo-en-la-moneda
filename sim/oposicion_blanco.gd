@@ -18,6 +18,7 @@ static func elegir(og: OposicionGobierno, _m: MotorTurno, s: Dictionary, sem: in
 	var rel := SectoresCadena.relacion(_m, "oposicion")
 	var lista: Array = []
 	var total := 0.0
+	var libre: Variant = null  # el blanco sin ministerio fijado es el mismo para todas las jugadas: se busca una vez
 	for id in c["acciones"]:
 		var a: Dictionary = c["acciones"][id]
 		if f < float(a["fuerza_min"]) or f > float(a["fuerza_max"]) or rel < float(a.get("relacion_min", 0.0)):
@@ -34,7 +35,10 @@ static func elegir(og: OposicionGobierno, _m: MotorTurno, s: Dictionary, sem: in
 						x["carta"] = String(proy[Huella.fnv32("%d:proy:%d" % [_m.estado.semilla, sem]) % proy.size()]["carta_id"])
 						x["n"] = proy.size()
 				"ministerio":
-					var mo := _motivo(og, _m, sem, String(esc["slot"]) if id == "acusacion" and escala else "")
+					var fijo := String(esc["slot"]) if id == "acusacion" and escala else ""
+					if fijo == "" and libre == null:
+						libre = _motivo(og, _m, sem, "")
+					var mo: Dictionary = libre if fijo == "" else _motivo(og, _m, sem, fijo)
 					ok = ok and not mo.is_empty()
 					x.merge(mo, true)
 				"escalada":
@@ -61,6 +65,9 @@ static func _motivo(og: OposicionGobierno, _m: MotorTurno, sem: int, fijo: Strin
 	## `fijo`, ese ministerio y el motivo que le calce.
 	var lista: Array = og.cfg()["motivos"]
 	var g := _m.gabinete
+	var hay := {}  # ministerios ocupados
+	for id in _m.estado.gabinete:
+		hay[g.slot_de(String(id))] = true
 	var res: Array[Dictionary] = []
 	for i in range(lista.size()):
 		var mo: Dictionary = lista[i]
@@ -74,17 +81,17 @@ static func _motivo(og: OposicionGobierno, _m: MotorTurno, sem: int, fijo: Strin
 			"olvido":
 				if _m.estado.turno_actual >= int(mo["desde_turno"]):
 					var vistas := categorias(_m)
-					var faltan: Array = (mo["categorias"] as Dictionary).keys().filter(func(k: String) -> bool: return not vistas.has(k) and g.tiene_ministerio(String(mo["categorias"][k])))
+					var faltan: Array = (mo["categorias"] as Dictionary).keys().filter(func(k: String) -> bool: return not vistas.has(k) and hay.has(String(mo["categorias"][k])))
 					if not faltan.is_empty():
 						slot = String(mo["categorias"][_fijo_o(faltan, mo["categorias"], fijo, sem)])
 			"demora":
-				var ms: Array = (mo["ministerios"] as Array).filter(func(k: String) -> bool: return g.tiene_ministerio(k))
+				var ms: Array = (mo["ministerios"] as Array).filter(func(k: String) -> bool: return hay.has(k))
 				slot = fijo if fijo != "" else (String(ms[Huella.fnv32("%d:demora:%d" % [_m.estado.semilla, sem]) % ms.size()]) if not ms.is_empty() else "")
 			_:
 				var v := _m.estado.ind(String(mo["ind"]))
 				if (mo.has("sobre") and v > float(mo["sobre"])) or (mo.has("bajo") and v < float(mo["bajo"])):
 					slot = String(mo["ministerio"])
-		if slot != "" and g.tiene_ministerio(slot) and (fijo == "" or slot == fijo):
+		if slot != "" and hay.has(slot) and (fijo == "" or slot == fijo):
 			res.append({"slot": slot, "motivo": i})
 	if res.is_empty():
 		return {}
