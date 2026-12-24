@@ -77,7 +77,10 @@ func _correr() -> void:
 		t.queue_free()
 	await process_frame
 	await _mano()
+	await _interrumpida()
+	await _jugada_real()
 	await _eventos()
+	await _decision_guardada()
 	await _reloj()
 	Movimiento.forzado = -1
 	Ajustes.reducir = false
@@ -145,7 +148,9 @@ func _mano() -> void:
 	_todas_quietas("reducido")
 	_dia._on_carta(1)
 	_check(_cartas().all(func(k: CartaUI) -> bool: return _en_su_sitio(k)), "reducido: elegir no desplaza")
+	await process_frame
 	ManoAnimada.negar(_elegida())
+	_check(_elegida().modulate != Color.WHITE, "reducido: la negación tiñe")
 	await _esperar(0.05)
 	_check(_en_su_sitio(_elegida()), "reducido: la negación solo tiñe")
 	await _esperar(0.6)
@@ -156,6 +161,40 @@ func _mano() -> void:
 	await _esperar(0.4)
 	_check(_dia._capa.get_child_count() == antes, "reducido: la copia de la carta se libera")
 	Ajustes.reducir = false
+
+
+func _interrumpida() -> void:
+	## Lucir o negar una carta que aún viene volando boca abajo: termina de frente y en su lugar, no a medio camino.
+	Movimiento.forzado = 1
+	for caso: String in ["lucir", "negar"]:
+		_repartir()
+		await _esperar(0.06)
+		_check(_cartas().any(func(c: CartaUI) -> bool: return c.find_child("Dorso", false, false) != null), "%s: el reparto va a medio camino" % caso)
+		for c: CartaUI in _cartas():
+			if caso == "lucir":
+				ManoAnimada.lucir(c, 0)
+			else:
+				ManoAnimada.negar(c)
+		await _esperar(1.0)
+		_todas_quietas("reparto interrumpido por " + caso)
+
+
+func _jugada_real() -> void:
+	## Jugar con doble toque: una sola carta, y la que queda elegida no se niega (el rojo es solo para la jugada rechazada).
+	var est: EstadoSimulacion = _main.motor.estado
+	est.pa_actual = 5
+	_dia._refrescar()
+	await _esperar(0.6)
+	var antes := est.entradas.size()
+	_dia._mano_tocada = true
+	var c := _elegida()
+	c.tocada.emit(c)
+	_check(est.entradas.size() == antes + 1, "el doble toque juega la carta")
+	_check(not _elegida().has_meta("_tw_no") and _elegida().modulate != Color.WHITE.lerp(Tema.ROJO, 0.55), "la jugada aceptada no niega la carta siguiente")
+	c.tocada.emit(c)  # un toque más, en el mismo cuadro, sobre la carta que ya salió
+	_check(est.entradas.size() == antes + 1, "un toque de más no juega otra carta")
+	await _esperar(1.0)
+	_todas_quietas("tras jugar")
 
 
 func _eventos() -> void:
@@ -181,11 +220,35 @@ func _eventos() -> void:
 		if modo == "apagado":
 			_check(hecho == [0, "sigue"], "apagado: decide al instante y una sola vez (%s)" % [hecho])
 		else:
-			_check(hecho.is_empty(), "%s: la elegida se ve antes de resolver" % modo)
+			_check(hecho == [0] and is_instance_valid(h) and not h.is_queued_for_deletion(), "%s: se decide al tocar y la hoja sigue mientras se ve la elegida (%s)" % [modo, hecho])
 		await _esperar(0.3)
 		_check(hecho == [0, "sigue"], "%s: decide una sola vez, la primera que se tocó (%s)" % [modo, hecho])
 		_check(not is_instance_valid(h), "%s: la hoja se cierra" % modo)
 	Ajustes.reducir = false
+
+
+func _decision_guardada() -> void:
+	## La app pasa a segundo plano en el mismo cuadro del toque: la partida guardada ya trae la decisión, una sola vez.
+	Movimiento.forzado = 1
+	var est: EstadoSimulacion = _main.motor.estado
+	var ev: Dictionary = {}
+	for e: Dictionary in _main.datos["eventos"]:
+		if e.get("opciones", null) != null and not String(e["id"]).contains("franja"):
+			ev = e.duplicate(true)
+			break
+	ev["hora"] = "09:00"
+	ev["votacion"] = null
+	est.eventos_ocurridos[String(ev["id"])] = est.dia_actual
+	var antes := est.entradas.size()
+	EventoDia.abrir(_dia, ev)
+	(_dia._capa.find_child("Opcion0", true, false) as Button).pressed.emit()
+	_main.propagate_notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	_check(est.entradas.size() == antes + 1, "la decisión queda registrada al tocar (%d -> %d)" % [antes, est.entradas.size()])
+	var g: Variant = JSON.parse_string(FileAccess.get_file_as_string("user://guardado.json"))
+	_check(g is Dictionary and JSON.stringify(g).contains(String(ev["id"])), "el guardado de la pausa trae la decisión")
+	_main.propagate_notification(Node.NOTIFICATION_APPLICATION_RESUMED)
+	await _esperar(0.4)
+	_check(est.entradas.size() == antes + 1, "al volver no se decide otra vez")
 
 
 func _reloj() -> void:
@@ -200,4 +263,11 @@ func _reloj() -> void:
 	r.etapa = 3
 	_check(is_equal_approx(r._avance, 3.0), "reducido: la aguja salta a su hora")
 	Ajustes.reducir = false
+	var giro := r._giro
+	r.hide()
+	await _esperar(0.1)
+	_check(is_equal_approx(r._giro, giro), "escondido, el reloj no gasta cuadros")
+	r.show()
+	await _esperar(0.1)
+	_check(r._giro != giro, "a la vista, la aguja vuelve a oscilar")
 	r.queue_free()

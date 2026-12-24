@@ -83,6 +83,10 @@ func _catalogo() -> void:
 	_check(con.size() == 1 and cat.buscar("instituciones", "CONTRALORIA") == con, "busca con y sin tildes")
 	_check(cat.buscar("paises", "peru").size() >= 1 and cat.buscar("", "quorum").size() >= 1, "busca países y en toda la enciclopedia")
 	_check(cat.buscar("", "zzzz").is_empty(), "sin coincidencias")
+	for t in ["  CONTRALORÍA  ", "contralori\u0301a"]:  # espacios; la tilde suelta que mandan algunos teclados
+		_check(cat.buscar("instituciones", t) == con, "busca «%s»" % t)
+	for par in [["Ñuñoa", "nunoa"], ["Körner", "korner"], ["GÜIÑEZ", "guinez"], ["Çà", "ca"]]:
+		_check(EnciclopediaCatalogo.plano(par[0]) == par[1], "sin marcas: %s" % par[0])
 	# Una carta sin descubrir no revela su título ni en la búsqueda, y da pistas de época y tema
 	var p: Dictionary = cat.paginas("cartas")[0]
 	_check(not (p in cat.buscar("cartas", String(p["titulo"]))), "la búsqueda no revela una carta sin descubrir")
@@ -119,7 +123,14 @@ func _epoca_inyectada() -> void:
 	dos["id"] = "esc_c_fic_dos"
 	ind["escenario"]["propias"]["cartas"].append({"desde": 2190, "hasta": 2210, "carta": carta})  # por años
 	ind["escenario"]["propias"]["cartas"].append({"desde": 1600, "hasta": 1650, "epoca": "epoca_ficticia", "carta": dos})  # por su campo «epoca»
+	for caso in [["lejos", 2900, 2950, ""], ["sin_epoca", 2900, 2950, "epoca_que_no_existe"]]:  # sin años en común o con una época mal escrita: no se pierde
+		var otra: Dictionary = carta.duplicate(true)
+		otra["id"] = "esc_c_" + caso[0]
+		ind["escenario"]["propias"]["cartas"].append({"desde": caso[1], "hasta": caso[2], "epoca": caso[3], "carta": otra})
 	var cat := EnciclopediaCatalogo.new(_datos["cartas"], _datos["leyes"], ind)
+	_check(cat.avance("epoca_vacia") == Vector2i(0, 2), "una carta de años sin época va a la más cercana")
+	ind["escenario"]["propias"]["cartas"] = (ind["escenario"]["propias"]["cartas"] as Array).slice(0, -2)
+	cat = EnciclopediaCatalogo.new(_datos["cartas"], _datos["leyes"], ind)
 	_check(cat.avance("epoca_ficticia") == Vector2i(0, 2), "la época inyectada tiene sus 2 cartas")
 	EnciclopediaColeccion.descubrir(["esc_c_fic_uno", "esc_c_fic_dos"])
 	_check(FichaEnciclopedia.texto_avance(cat.avance("epoca_ficticia")).contains("conjunto completo"), "conjunto completo")
@@ -138,9 +149,24 @@ func _archivo() -> void:
 	_check(EnciclopediaColeccion.fecha("a1") == "2026-12-22" and not EnciclopediaColeccion.es_nueva("a1") and EnciclopediaColeccion.es_nueva("a2"), "guarda la fecha y lo que falta por leer")
 	for malo in ["", "{", "[]", "{\"cartas\": 5, \"nuevas\": [1]}", "{\"cartas\": {\"x\": 3}, \"nuevas\": {\"z\": true}}"]:
 		_escribir(malo)
-		_check((EnciclopediaColeccion.datos()["cartas"] as Dictionary).is_empty() and EnciclopediaColeccion.n_nuevas() == 0, "archivo dañado parte de cero: %s" % malo)
+		_check((EnciclopediaColeccion.datos()["cartas"] as Dictionary).is_empty() and (EnciclopediaColeccion.datos()["nuevas"] as Dictionary).is_empty(), "archivo dañado parte de cero: %s" % malo)
 	_escribir("{\"cartas\": {\"bien\": \"2026-01-01\", \"mal\": []}}")
 	_check(EnciclopediaColeccion.descubierta("bien") and not EnciclopediaColeccion.descubierta("mal"), "de un archivo a medias se conserva lo sano")
+	_escribir("{\"cartas\": {\"a\": \"ab-cd-efgh\", \"b\": \"%s\", \"c\": \"2026-13-40\"}}" % "x".repeat(50000))
+	for id in ["a", "b", "c"]:
+		_check(EnciclopediaColeccion.descubierta(id) and EnciclopediaColeccion.fecha(id) == "", "una fecha dañada no se muestra (%s)" % id)
+	# Un archivo ajeno (enorme, o con más ids que el tope) no se lee ni deja la colección llena de basura
+	var basura := {}
+	for i in range(EnciclopediaColeccion.MAX_CARTAS + 1):
+		basura["basura_%d" % i] = "2026-01-01"
+	for t in [JSON.stringify({"cartas": basura}), "{\"cartas\": {\"x\": \"2026-01-01\"}}" + " ".repeat(EnciclopediaColeccion.MAX_BYTES)]:
+		_escribir(t)
+		_check((EnciclopediaColeccion.datos()["cartas"] as Dictionary).is_empty() and EnciclopediaColeccion.descubrir(["real"]) == 1, "archivo ajeno de %d bytes: se parte de cero" % t.length())
+	# Ids que ya no existen (carta retirada o de un escenario propio): se guardan, pero no cuentan como nuevas ni como descubiertas
+	_borrar()
+	var cat := EnciclopediaCatalogo.comun(_datos)
+	EnciclopediaColeccion.descubrir(["carta_retirada", String(_datos["cartas"][0]["id"])])
+	_check(cat.nuevas() == 1 and cat.avance().x == 1 and cat.buscar("cartas", "", {"nuevas": true}).size() == 1, "un id sin carta no cuenta")
 	_borrar()
 
 
@@ -244,6 +270,9 @@ func _pantalla() -> void:
 	e.abrir_pagina(e.cat.pagina("epoca:colonia"))
 	(e._ficha.find_child("VerCartas", true, false) as Button).pressed.emit()
 	_check(e.categoria == "cartas" and e._lista.datos().size() == e.cat.avance("colonia").y, "«Ver sus cartas» filtra por la época")
+	e.atras()
+	_check(e._historia.size() == 1 and String(e._historia[0]["id"]) == "epoca:colonia", "atrás desde las cartas de una época vuelve a su página")
+	e.atras()
 	e.ir_a("cartas", {"conj": "epoca_vacia"})  # ninguna época real queda sin cartas propias
 	_check(not e._lista.visible and _textos(e._vacio).contains("próximamente"), "conjunto vacío: próximamente")
 	# Finales y logros abre la galería de siempre
@@ -267,6 +296,11 @@ func _dentro(e: Control, donde: String) -> void:
 			continue  # la fila de filtros se desliza hacia el lado
 		var r := b.get_global_rect()
 		_check(r.position.x >= -0.5 and r.end.x <= lienzo.x + 0.5, "%s: «%s» cabe a lo ancho (%s)" % [donde, b.name, r])
+	for sc: Control in e._chips.get_children():
+		_check(sc.size.y <= 56.0, "%s: la fila de filtros no crece en alto (%.0f)" % [donde, sc.size.y])
+	for m: Control in e.find_children("Cat_*", "Button", true, false):
+		var col := m.get_child(0).get_child(1) as Control
+		_check(m.size.y >= col.get_combined_minimum_size().y and (col.get_child(1) as Label).get_line_count() * 10 <= (col.get_child(1) as Control).size.y, "%s: «%s» muestra su segunda línea" % [donde, m.name])
 	for l: Label in e.find_children("*", "Label", true, false):
 		_check(l.get_theme_font_size("font_size") >= 10, "%s: texto de 10 pt o más" % donde)
 	var v := (e.find_child("VolverEnciclopedia", true, false) as Control).get_global_rect()

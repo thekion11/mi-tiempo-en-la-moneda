@@ -9,7 +9,7 @@ extends RefCounted
 ##
 ## Cartas por época, solo con datos: el conjunto «actual» son las cartas de data/cartas*.json; cada época de data/epocas/indice.json es un
 ## conjunto más y sus cartas son las de `escenario.propias.cartas`. Cada carta pertenece a un solo conjunto: el que diga su campo opcional
-## `epoca` (id de la época) o, si no lo trae, la época con la que comparte más años. Para sumar una época o cartas basta con agregarlas al índice.
+## `epoca` (id de la época) o, si no lo trae, la época con la que comparte más años (sin ninguna en común, la más cercana: no se pierde). Para sumar una época o cartas basta con agregarlas al índice.
 
 const ACTUAL := "actual"
 const CATEGORIAS := [["cartas", "Cartas", "card"], ["epocas", "Épocas de Chile", "star"], ["instituciones", "Instituciones", "capital"],
@@ -21,6 +21,10 @@ const GRUPOS := {"epocas": [["epoca", "Épocas"], ["gobierno", "Gobiernos"], ["f
 	"instituciones": PanelInstituciones.PODERES, "paises": [["organismo", "Organismos"], ["América", "América"], ["Europa", "Europa"], ["Asia", "Asia"],
 	["África", "África"], ["Oceanía", "Oceanía"]], "conceptos": [], "cartas": []}
 
+const RARAS := {"à": "a", "â": "a", "ä": "a", "ã": "a", "å": "a", "è": "e", "ê": "e", "ë": "e", "ì": "i", "î": "i", "ï": "i", "ò": "o", "ô": "o", "ö": "o",
+	"õ": "o", "ø": "o", "ù": "u", "û": "u", "ç": "c", "ý": "y", "š": "s", "ž": "z"}
+
+static var _raras: RegEx
 var indice: Dictionary = {}  # índice de épocas; las pruebas pueden inyectar otro
 var leyes: Dictionary = {}
 var vida: Array = []  # §R15c: logros de la vida del modo carrera, para la galería
@@ -55,6 +59,12 @@ static func plano(t: String) -> String:
 	var s := t.to_lower().strip_edges()
 	for par in [["á", "a"], ["é", "e"], ["í", "i"], ["ó", "o"], ["ú", "u"], ["ü", "u"], ["ñ", "n"]]:
 		s = s.replace(par[0], par[1])
+	if _raras == null:
+		_raras = RegEx.create_from_string("[%s\\x{0300}-\\x{036f}]" % "".join(RARAS.keys()))
+	if _raras.search(s) != null:  # apellidos y nombres de otros idiomas, y la tilde suelta («e» + marca) que mandan algunos teclados
+		for k: String in RARAS:
+			s = s.replace(k, RARAS[k])
+		s = _raras.sub(s, "", true)
 	return s
 
 
@@ -80,11 +90,12 @@ func conjuntos() -> Array:
 
 
 func _casa_de(p: Dictionary) -> String:
-	if String(p.get("epoca", "")) != "":
-		return String(p["epoca"])
+	## `comunes` negativo = años que la separan de la época: una carta de fechas sin época, o con una `epoca` que no existe, va a la más cercana.
 	var mejor := ""
-	var mas := 0
+	var mas := -100000
 	for e in indice.get("epocas", []):
+		if String(e["id"]) == String(p.get("epoca", "")):
+			return String(e["id"])
 		var per: Dictionary = e.get("periodo", {})
 		var comunes := mini(int(p.get("hasta", 0)), _anio(per.get("hasta"))) - maxi(int(p.get("desde", 0)), _anio(per.get("desde"))) + 1
 		if comunes > mas:
@@ -115,6 +126,17 @@ func avance(conj: String = "") -> Vector2i:
 		for k in c["cartas"]:
 			r.x += 1 if vistas.has(String(k["id"])) else 0
 	return r
+
+
+func nuevas() -> int:
+	## Cartas descubiertas y sin leer que existen en el catálogo: un id retirado de los datos, o la carta propia de un escenario, no tiene página.
+	var n := 0
+	var marcadas: Dictionary = EnciclopediaColeccion.datos()["nuevas"]
+	if not marcadas.is_empty():
+		for c in conjuntos():
+			for k in c["cartas"]:
+				n += 1 if marcadas.has(k["id"]) else 0
+	return n
 
 
 # --- Páginas ---
@@ -233,14 +255,23 @@ func buscar(cat: String, texto: String, filtro: Dictionary = {}) -> Array:
 	var cats: Array = [cat] if cat != "" else ["epocas", "instituciones", "conceptos", "paises", "cartas"]
 	var r: Array = []
 	var ocultas: Array = []
+	var vistas: Dictionary = EnciclopediaColeccion.datos()["cartas"]
+	var con_filtro := filtro.values().any(func(v: Variant) -> bool: return v is bool and v or v is String and v != "")
+	var pistas := {}  # «época · tema» -> si calza: las cartas por descubrir de un mismo grupo se buscan por el mismo texto
 	for c in cats:
 		for p: Dictionary in paginas(c):
-			if not _pasa(p, filtro):
+			if con_filtro and not _pasa(p, filtro):
 				continue
-			var tapada := oculta(p)
+			var tapada: bool = c == "cartas" and not vistas.has(p["cid"])
 			if tapada and cat == "":
 				continue  # en la búsqueda general solo sale lo que se puede leer
-			if not palabras.is_empty() and not _contiene(p, tapada, palabras):
+			if tapada:
+				var k: String = p["sub"]
+				if not pistas.has(k):
+					pistas[k] = _contiene(plano(k), palabras)
+				if not pistas[k]:
+					continue
+			elif not palabras.is_empty() and not _contiene(_plano_de(p), palabras):
 				continue
 			if tapada:
 				ocultas.append(p)
@@ -265,18 +296,14 @@ static func _pasa(p: Dictionary, f: Dictionary) -> bool:
 	return not bool(f.get("nuevas", false)) or EnciclopediaColeccion.es_nueva(String(p["cid"]))
 
 
-func _contiene(p: Dictionary, tapada: bool, palabras: PackedStringArray) -> bool:
-	var t := ""
-	if tapada:
-		var k := "%s|%s" % [p["conj"], p["tema"]]
-		if not _planos.has(k):
-			_planos[k] = plano(String(p["sub"]))
-		t = _planos[k]
-	else:
-		if not _planos.has(p["id"]):
-			var extra := String((p["dato"] as Dictionary).get("nombre_oficial", "")) if p["dato"] is Dictionary else ""
-			_planos[p["id"]] = plano("%s %s %s" % [p["titulo"], p["sub"], extra])
-		t = _planos[p["id"]]
+func _plano_de(p: Dictionary) -> String:
+	if not _planos.has(p["id"]):
+		var extra := String((p["dato"] as Dictionary).get("nombre_oficial", "")) if p["dato"] is Dictionary else ""
+		_planos[p["id"]] = plano("%s %s %s" % [p["titulo"], p["sub"], extra])
+	return _planos[p["id"]]
+
+
+static func _contiene(t: String, palabras: PackedStringArray) -> bool:
 	for w in palabras:
 		if not t.contains(w):
 			return false

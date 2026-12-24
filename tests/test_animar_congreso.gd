@@ -139,7 +139,73 @@ func _correr() -> void:
 	_check(is_equal_approx(caja.modulate.a, 1.0) and sello._onda < 0.0, "reducido: sello visible, sin onda ni chispas")
 	_check(firma_r.sello == 1.0 and is_equal_approx(firma_r.self_modulate.a, 1.0) and is_equal_approx(barra_r.modulate.a, 1.0), "reducido: firma y barra completas")
 	_etapas_quietas(fila_r, 2, "reducido")
+	for modo in [[0, false], [1, true], [1, false]]:
+		Movimiento.forzado = modo[0]
+		Ajustes.reducir = modo[1]
+		await _resultado_del_motor("apagado" if modo[0] == 0 else ("reducido" if modo[1] else "encendido"))
 	Ajustes.reducir = previo
 	Movimiento.forzado = -1
 	print("test_animar_congreso: %s" % ("OK" if _fallos == 0 else "%d fallos" % _fallos))
 	quit(1 if _fallos > 0 else 0)
+
+
+func _voto(favor: int, minimo: int, total: int) -> Dictionary:
+	var abst := mini(3, total - favor)
+	var v := {"aprobada": favor >= minimo, "ha_lugar": favor >= minimo, "culpable": favor >= minimo}
+	for c in ["camara", "senado"]:
+		v.merge({c: favor, "abst_" + c: abst, "contra_" + c: total - favor - abst, "min_" + c: minimo, "total_" + c: total})
+	return v
+
+
+func _caso(armar: Callable, x: Dictionary, c: String, ok: bool, si: String, no: String) -> Array:
+	var col := VBoxContainer.new()
+	col.size = Vector2(358, 500)
+	root.add_child(col)
+	armar.call(col)
+	return [col, col.find_children("*", "Hemiciclo", true, false)[0], int(x[c]), int(x["min_" + c]), si if ok else no, no if ok else si]
+
+
+func _resultado_del_motor(modo: String) -> void:
+	## En ningún cuadro se ve un resultado distinto al del motor: ni el sello, ni el veredicto, ni un recuento que cruce el mínimo sin
+	## haberlo logrado o que pase de los votos reales. Votaciones del motor y casos de borde (nadie, por uno, justo, todos).
+	var m := AyudaV2.gobierno(Datos.cargar_todo(), 9, [])
+	var leyes: Array = []
+	var acusaciones: Array = []
+	for f in [0, 25, 26, 27, 50]:
+		leyes.append(_voto(f, 26, 50))
+		acusaciones.append(_voto(f, 26, 50))
+	for t in ["ley_simple", "quorum_calificado", "reforma_constitucional"]:
+		var v := m.legal.votar(m.estado, t)
+		_check(int(v.get("total_senado", 0)) > 0, "el motor vota %s" % t)
+		leyes.append(v)
+	for ev in m.catalogo_eventos:
+		var q: Variant = ev.get("votacion", null)
+		if q is Dictionary and String(q.get("modo", "")) == "acusacion":
+			for recargo in [0.0, 0.6]:
+				acusaciones.append(m.legal.acusacion(m.estado, q["quorum_camara"], q["quorum_senado"], recargo))
+	_check(acusaciones.size() > 5, "hay acusaciones del motor que mostrar")
+	var casos: Array = []  # [columna, hemiciclo, votos, mínimo, texto que va, texto que nunca va]
+	for v: Dictionary in leyes:
+		var pasa := {}
+		for c: String in ["camara", "senado"]:
+			pasa[c] = int(v[c]) >= int(v["min_" + c])
+			casos.append(_caso(func(col: VBoxContainer) -> void: OverlaysDia._pagina_votacion(col, c, v, _nombres), v, c, pasa[c], "APROBADA", "RECHAZADA"))
+		_check(bool(v["aprobada"]) == (pasa["camara"] and pasa["senado"]), "el motor aprueba solo si ambas cámaras muestran APROBADA")
+	for x: Dictionary in acusaciones:
+		var v := {"voto": x, "modo": "acusacion", "oficialismo": {}}
+		var armar := func(col: VBoxContainer, c: String) -> void: VotacionAcusacion.pagina(col, c, v, _nombres, "")
+		casos.append(_caso(armar.bind("camara"), x, "camara", bool(x["ha_lugar"]), "HA LUGAR", "NO HA LUGAR"))
+		if VotacionAcusacion.sigue(v):
+			casos.append(_caso(armar.bind("senado"), x, "senado", bool(x["culpable"]), "CULPABLE", "ACUSACIÓN DESESTIMADA"))
+	for cuadro in range(1 if modo == "apagado" else 36):
+		for k: Array in casos:
+			var n: int = (k[1] as Hemiciclo)._contados()
+			_check(n <= int(k[2]) and (n < int(k[3]) or int(k[2]) >= int(k[3])), "%s: el recuento no pasa de los votos reales (%d de %d)" % [modo, n, k[2]])
+			var textos: Array = (k[0] as Node).find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+			_check(textos.has(k[4]) and not textos.has(k[5]), "%s: con %d de %d dice %s y nunca %s" % [modo, k[2], k[3], k[4], k[5]])
+		if modo != "apagado":
+			await _esperar(0.08)
+	for k: Array in casos:
+		var h: Hemiciclo = k[1]
+		_check(h.progreso == 1.0 and h._contados() == int(k[2]), "%s: el recuento termina en %d (%d)" % [modo, k[2], h._contados()])
+		(k[0] as Node).free()

@@ -67,8 +67,11 @@ func _titulo() -> void:
 
 
 func _process(delta: float) -> void:
+	if not is_visible_in_tree():
+		return
 	_giro = fmod(_giro + delta * 0.8, TAU)
-	queue_redraw()
+	if Movimiento.toca_redibujar(self, delta):  # vaivén lento: 30 dibujos por segundo bastan (batería)
+		queue_redraw()
 
 
 func _draw() -> void:

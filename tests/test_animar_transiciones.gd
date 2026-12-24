@@ -123,9 +123,135 @@ func _correr() -> void:
 	main.atras()
 	_check(dia._panel_actual == "mapa", "Atrás actúa sobre lo que queda, no sobre la hoja que se va")
 	await create_timer(0.6).timeout
+	await _repetidas()
+	await _ahorro()
+	await _gestos(dia)
+	await _pausa(main, dia)
 	Movimiento.forzado = -1
 	for r in [Tutorial.ruta, main.RUTA_GUARDADO]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(r))
 	if _fallos == 0:
 		print("ANIMAR TRANSICIONES OK")
 	quit(1 if _fallos > 0 else 0)
+
+
+func _repetidas() -> void:
+	## Dos animaciones seguidas sobre lo mismo: manda la última y nada queda a medias.
+	var c := Control.new()
+	root.add_child(c)
+	Movimiento.aparecer(c)
+	await create_timer(0.08).timeout
+	Movimiento.aparecer(c)  # cerrar y volver a abrir la ficha de un puesto antes de que termine de entrar
+	await create_timer(0.5).timeout
+	_check(is_equal_approx(c.modulate.a, 1.0) and c.scale.is_equal_approx(Vector2.ONE), "aparecer dos veces no deja el bloque translúcido (a=%.2f)" % c.modulate.a)
+	Movimiento.aparecer(c)
+	await _cuadros(2)
+	Movimiento.forzado = 0
+	Movimiento.aparecer(c)
+	_check(is_equal_approx(c.modulate.a, 1.0) and c.scale.is_equal_approx(Vector2.ONE), "sin animaciones, aparecer deja el estado final al instante")
+	Movimiento.forzado = 1
+	var l := Label.new()
+	root.add_child(l)
+	var texto := func(x: float) -> String: return str(roundi(x))
+	Movimiento.contar(l, 50.0, texto, 0.0, 0.3, 0.1)
+	Movimiento.contar(l, 80.0, texto, 80.0)  # llega otra cifra mientras la anterior cuenta
+	var b := ProgressBar.new()
+	root.add_child(b)
+	Movimiento.barra(b, 90.0, 0.0, 0.3)
+	Movimiento.forzado = 0
+	Movimiento.barra(b, 20.0)
+	Movimiento.forzado = 1
+	await create_timer(0.6).timeout
+	_check(l.text == "80", "la cuenta anterior no pisa la cifra nueva (%s)" % l.text)
+	_check(is_equal_approx(b.value, 20.0), "el llenado anterior no pisa el valor nuevo de la barra (%.0f)" % b.value)
+	# la ventana cambia de tamaño (girar, dividir pantalla, plegable): la foto del tamaño viejo no se queda encima
+	var f := TransicionVista.poner_foto(self, ImageTexture.create_from_image(Image.create_empty(39, 84, false, Image.FORMAT_RGBA8)))
+	TransicionVista.cambio_tamano()
+	await _cuadros(1)
+	_check(not is_instance_valid(f) and _foto() == null, "al cambiar el tamaño de la ventana la foto vieja se quita")
+	for n: Node in [c, l, b]:
+		n.queue_free()
+
+
+func _ahorro() -> void:
+	## Encender «Ahorro de batería» con el día abierto detiene los vaivenes sin fin que ya corrían; al apagarlo, el halo vuelve.
+	var b := Button.new()
+	root.add_child(b)
+	Movimiento.halo(b)
+	var carta := Control.new()
+	root.add_child(carta)
+	Movimiento.mecer(carta, 40.0, 3.0, 0.0)
+	Movimiento.realzar(b, true)  # el pulso rápido, para no esperar tanto
+	await _cuadros(3)
+	Ajustes.ahorro = true
+	await create_timer(3.2).timeout
+	var h := b.get_meta("_halo_panel") as Panel
+	var antes := [h.modulate.a, carta.position.y]
+	await create_timer(0.3).timeout
+	_check(h.modulate.a == antes[0] and h.modulate.a > 0.3, "con ahorro de batería el halo queda quieto y visible")
+	_check(carta.position.y == antes[1] and is_equal_approx(carta.position.y, 40.0), "con ahorro de batería la carta elegida queda quieta en su sitio (%.1f)" % carta.position.y)
+	Ajustes.ahorro = false
+	Movimiento.realzar(b, true)
+	await create_timer(0.2).timeout
+	_check(h.modulate.a != antes[0], "al apagar el ahorro el halo vuelve a respirar")
+	b.queue_free()
+	carta.queue_free()
+
+
+func _toque(d: DeslizarPestanas, dedo: int, pos: Vector2, pulsado: bool, cancelado: bool = false) -> void:
+	var ev := InputEventScreenTouch.new()
+	ev.index = dedo
+	ev.position = pos
+	ev.pressed = pulsado
+	ev.canceled = cancelado
+	d._input(ev)
+
+
+func _gestos(dia: PantallaDia) -> void:
+	## Deslizar entre pestañas: solo cuenta un dedo, y un gesto que el sistema cancela no cambia nada.
+	var d := dia.find_children("*", "DeslizarPestanas", true, false)[0] as DeslizarPestanas
+	dia._abrir_panel("mapa")
+	var p := dia._nav.get_global_rect().get_center()
+	var izq := p - Vector2(120, 0)
+	_toque(d, 0, p, true)
+	_toque(d, 0, izq, false, true)
+	_check(dia._panel_actual == "mapa", "un gesto cancelado por el sistema no cambia de pestaña")
+	_toque(d, 0, p, true)
+	_toque(d, 1, p + Vector2(120, 0), true)
+	_toque(d, 0, p, false)
+	_toque(d, 1, p + Vector2(120, 0), false)
+	_check(dia._panel_actual == "mapa", "tocar la barra con dos dedos no cambia de pestaña")
+	_toque(d, 0, p, true)
+	_toque(d, 0, izq, false)
+	_check(dia._panel_actual == "comite", "un dedo sigue cambiando de pestaña")
+	dia._abrir_panel("mapa")
+	await create_timer(0.5).timeout
+
+
+func _pausa(main: Node, dia: PantallaDia) -> void:
+	## La pausa con la ventana que se angosta y con el teclado: la hoja cabe, y Enter no actúa sobre lo que quedó tapado.
+	main._abrir_pausa(dia)
+	var pausa := dia._capa.get_child(-1) as Control
+	await _cuadros(2)
+	pausa.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	pausa.size = Vector2(1280, 720)
+	await _cuadros(1)
+	var hoja := TransicionVista.partes(pausa)[1]
+	_check(hoja.size.x >= 419.0, "con ventana ancha la hoja de la pausa mide 420 (%.0f)" % hoja.size.x)
+	pausa.size = Vector2(390, 844)
+	await _cuadros(1)
+	_check(hoja.position.x >= 0.0 and hoja.position.x + hoja.size.x <= 390.0, "al angostar la ventana la hoja de la pausa sigue cabiendo (x=%.0f, ancho %.0f)" % [hoja.position.x, hoja.size.x])
+	var avisos := pausa.find_child("PausaAvisos", true, false) as Button
+	avisos.grab_focus()
+	avisos.pressed.emit()
+	await _cuadros(2)
+	var foco := root.gui_get_focus_owner()
+	_check(foco == null or not hoja.is_ancestor_of(foco), "con los avisos encima, el teclado no sigue sobre un botón tapado")
+	main.atras()  # Atrás en plena entrada de la capa: vuelve a la pausa y al teclado
+	await _cuadros(2)
+	_check(is_instance_valid(pausa) and pausa.get_child_count() == 2, "Atrás cierra los avisos y deja la pausa")
+	avisos.grab_focus()
+	_check(avisos.has_focus(), "al volver a la pausa el teclado la recorre otra vez")
+	main.atras()
+	await _cuadros(2)
+	_check(not is_instance_valid(pausa), "otro Atrás cierra la pausa")

@@ -194,7 +194,133 @@ func _correr() -> void:
 	cab.free()
 	capa.free()
 	await _esperar(0.3)
+	await _exactas(m)
 	Movimiento.forzado = -1
 	Ajustes.reducir = reducir
 	print("OK: indicadores vivos" if _fallos == 0 else "FALLOS: %d" % _fallos)
 	quit(1 if _fallos > 0 else 0)
+
+
+func _exactas(m: MotorTurno) -> void:
+	## La cifra que queda escrita es siempre la del motor: cambios encadenados, signos, tamaños, idiomas, y ajustes que cambian a mitad de la cuenta.
+	Movimiento.forzado = 1
+	Ajustes.reducir = false
+	var formatos := {"entero": func(x: float) -> String: return str(roundi(x)), "decimal": func(x: float) -> String: return Tema.dec(x), "signo": func(x: float) -> String: return Tema.dec_signo(x, 2),
+		"miles": func(x: float) -> String: return Tema.miles(roundi(x)), "porcentaje": func(x: float) -> String: return InformeEconomico._num(x, 1) + " %"}
+	for idioma in ["es", "en"]:
+		Idioma.aplicar(idioma)
+		for cadena in [[41.4, 60.6, 12.3], [5.0, -3.25, -0.04], [-8.0, 3.0, 0.0], [1000000.0, 999000.0, 1234567.89], [1.0, 2.0, 1000000.0, 1000005.0]]:
+			var ls := {}
+			for k in formatos:
+				ls[k] = Label.new()
+				root.add_child(ls[k])
+			for v: float in cadena:
+				for k in formatos:
+					CifraViva.cifra(ls[k], v, formatos[k])
+				await _esperar(0.08)  # el siguiente cambio llega a mitad de la cuenta
+			await _esperar(0.7)
+			for k in formatos:
+				var esp: String = formatos[k].call(cadena.back())
+				_check((ls[k] as Label).text == esp, "%s, %s %s: termina en %s y quedó %s" % [idioma, k, cadena, esp, ls[k].text])
+				ls[k].free()
+	_check(InformeEconomico._num(-0.04, 1) == "0.0" and InformeEconomico._num(-0.04, 2) == "−0.04" and InformeEconomico._num(-12345.0, 0) == "−12,345", "en inglés, un negativo que se redondea a cero no lleva signo (%s)" % InformeEconomico._num(-0.04, 1))
+	_check(InformeEconomico.texto_proyeccion({"proy_min": -0.04, "proy_max": 3.7, "decimales": 1}) == "0.0 to 3.7" and InformeSecciones.texto_rango({"min": 2.0, "max": 3.0}, 1) == "2.0 to 3.0", "en inglés los rangos se leen en inglés")
+	Idioma.aplicar("es")
+	_check(InformeEconomico._num(-0.04, 1) == "0,0" and InformeEconomico._num(-0.3, 0) == "0" and InformeEconomico._num(-0.05, 2) == "−0,05" and InformeEconomico.texto_proyeccion({"proy_min": 2.1, "proy_max": 3.1, "decimales": 1}) == "2,1 a 3,1", "en español, con coma y sin «−0,0»")
+	# Una diferencia mínima que cruza un redondeo, a mitad de la cuenta.
+	var fino := Label.new()
+	root.add_child(fino)
+	for v: float in [10.0, 49.4999, 49.5001]:
+		CifraViva.cifra(fino, v, formatos["entero"])
+	await _esperar(0.7)
+	_check(fino.text == "50", "un cambio mínimo que cruza el redondeo también llega (%s)" % fino.text)
+	fino.free()
+	# Repintar a mitad de la cuenta con las animaciones apagadas o el panel cerrado: valor final al instante (el lector va en la misma condición, pero no se puede forzar).
+	for caso in ["apagado", "cerrado"]:
+		var panel := Control.new()
+		root.add_child(panel)
+		var l := Label.new()
+		panel.add_child(l)
+		var barra := Control.new()
+		panel.add_child(barra)
+		for v: float in [10.0, 90.0]:
+			CifraViva.cifra(l, v, formatos["entero"])
+			CifraViva.llenar(barra, v / 100.0)
+		await _esperar(0.05)
+		_check(l.text != "90", "%s: la cuenta iba a medias" % caso)
+		if caso == "apagado":
+			Movimiento.forzado = 0
+		else:
+			root.remove_child(panel)
+		CifraViva.cifra(l, 90.0, formatos["entero"])
+		CifraViva.llenar(barra, 0.9)
+		_check(l.text == "90", "%s: al repintar queda el valor final (%s)" % [caso, l.text])
+		_check(caso != "apagado" or is_equal_approx(float(barra.get_meta("frac")), 0.9), "%s: la barra también" % caso)
+		Movimiento.forzado = 1
+		if caso == "cerrado":
+			root.add_child(panel)
+			await _esperar(0.7)
+			_check(l.text == "90" and is_equal_approx(float(barra.get_meta("frac")), 0.9), "cerrado y reabierto: sigue en el valor final")
+		panel.free()
+	# Lo que esperaba a mostrarse respeta el ajuste del momento en que se muestra.
+	var capa := Control.new()
+	capa.size = root.get_visible_rect().size
+	capa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(capa)
+	var chip := Control.new()
+	chip.size = Vector2(60, 40)
+	root.add_child(chip)
+	var telon := Control.new()
+	telon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	capa.add_child(telon)
+	CifraViva.resaltar(chip, "aprobacion", 3.0, capa)
+	await _esperar(0.05)
+	Movimiento.forzado = 0
+	telon.queue_free()
+	await process_frame
+	await process_frame
+	_check(chip.modulate == Color.WHITE and _flotantes(chip).is_empty(), "apagadas mientras esperaba: no destella al destaparse")
+	Movimiento.forzado = 1
+	CifraViva.resaltar(chip, "aprobacion", 2.0, capa)
+	root.remove_child(chip)  # el panel se cierra antes de mostrarla
+	await _esperar(0.05)
+	root.add_child(chip)
+	CifraViva.resaltar(chip, "aprobacion", 1.5, capa)
+	await _esperar(0.05)
+	_check(_flotantes(chip).size() == 1 and (_flotantes(chip)[0] as Label).text == "+1,5", "panel cerrado y reabierto: vuelve a avisar, solo con lo nuevo")
+	chip.free()
+	capa.free()
+	var g := Control.new()
+	root.add_child(g)
+	CifraViva.trazar(g)
+	Movimiento.forzado = 0
+	(g.get_child(0) as VisibleOnScreenNotifier2D).screen_entered.emit()
+	_check(is_equal_approx(float(g.get_meta("avance")), 1.0), "apagadas antes de llegar al gráfico: aparece completo")
+	Movimiento.forzado = 1
+	g.free()
+	# Informe y estadísticas: la cifra animada termina igual que sin animaciones, aunque el panel se cierre a mitad.
+	var inf := m.economia.informe()
+	for f in inf["filas"]:
+		f["cambio"] = 1.3
+		if String(f["id"]) == "inflacion":
+			f["valor"] = -0.4
+	CifraViva._vistos.clear()
+	for vez in range(2):
+		var ui := InformeEconomico.crear(inf)
+		root.add_child(ui)
+		if vez == 0:
+			await _esperar(1.0)
+		var textos := ui.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+		for f in inf["filas"]:
+			if String(f["id"]) in ["tasa", "inflacion"]:
+				_check(textos.has("%s %%" % InformeEconomico.texto_valor(f)), "informe: titular exacto de %s, vez %d" % [f["id"], vez])
+		ui.free()
+	var pe := PanelEstadisticas.new()
+	for n in [3, 1200, 1534]:
+		var k := pe._cifra(n, "prueba")
+		root.add_child(k)
+		await _esperar(0.1 if n != 1534 else 1.0)
+		if n == 1534:
+			_check((k.find_children("*", "Label", true, false)[0] as Label).text == "1.534", "estadísticas: cifra exacta tras cerrar y reabrir a mitad")
+		k.free()
+	pe.free()

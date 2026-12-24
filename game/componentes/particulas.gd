@@ -55,6 +55,8 @@ func _nueva(inicial: bool) -> Dictionary:
 
 
 func _process(delta: float) -> void:
+	if modo == "motas" and not is_visible_in_tree():  # ambiente sin fin: escondido no gasta (el confeti sí corre, para terminar)
+		return
 	_t += delta
 	var h := maxf(size.y, Tema.ALTO)
 	var vivas: Array[Dictionary] = []
@@ -121,7 +123,7 @@ func _pieza_tricolor(t: Vector2, col: Color, estrella: bool) -> void:
 
 static func lanzar(arbol: SceneTree, p_estilo: String, p_cantidad: int, p_duracion: float) -> void:
 	## Confeti de un estilo sobre toda la pantalla (se apaga solo y respeta «Reducir movimiento»).
-	if arbol == null:
+	if arbol == null or not Movimiento.intenso():  # sin animar, la capa nunca se liberaría de la raíz
 		return
 	var conf := Particulas.new()
 	conf.modo = "confeti"

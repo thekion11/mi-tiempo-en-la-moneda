@@ -6,7 +6,8 @@ extends PanelContainer
 ## Se toca una vez para elegir. Solo presentación: quien la crea decide qué hace `pressed`. Un botón plano «Opcion<k>» cubre la carta (zona táctil,
 ## foco de teclado y lector de pantalla); la carta es un PanelContainer para que el texto y las fichas midan bien su ancho.
 
-signal pressed
+signal elegida  # al instante del toque: aquí se registra la decisión (si la app muere durante el resalte, no se pierde)
+signal pressed  # tras el resalte: aquí se cierra la hoja
 
 const RESALTE := 0.2  # segundos entre elegir y resolver: se ve qué carta elegiste
 const APAGADA := 0.3
@@ -80,15 +81,17 @@ func _ready() -> void:
 
 
 func _elegir() -> void:
-	## La elegida se enciende y las demás se apagan un instante; después se avisa (`pressed`) una sola vez: mientras tanto ningún
+	## Avisa `elegida` de inmediato; la carta se enciende y las demás se apagan un instante; después avisa `pressed`, una sola vez: mientras tanto ningún
 	## otro toque cuenta, ni sobre otra carta. Sin animaciones avisa de inmediato.
 	var grupo := get_parent()
 	if grupo == null or grupo.has_meta("_opcion_elegida"):
 		return
 	if not Movimiento.activo():
+		elegida.emit()
 		pressed.emit()
 		return
 	grupo.set_meta("_opcion_elegida", true)
+	elegida.emit()
 	add_theme_stylebox_override("panel", _caja(Tema.CREMA.lerp(Tema.ORO, 0.35), Tema.ORO, 4))
 	var tw := create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	for h in grupo.get_children():
