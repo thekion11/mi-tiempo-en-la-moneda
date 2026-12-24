@@ -15056,8 +15056,6 @@ msgstr "That legacy seal doesn't exist: choose one of the three on the «The Chi
 msgid "%d de %d índices mejoraron"
 msgstr "%d of %d indicators improved"
 
-msgid "Al asumir %s · al entregar %s %s"
-msgstr "When you took office %s · when you handed over %s %s"
 
 msgid "Cumpliste %d de %d promesas de campaña."
 msgstr "You kept %d of %d campaign promises."
@@ -15077,8 +15075,6 @@ msgstr "Your government's vision"
 msgid "Leyes de esta herencia: %d"
 msgstr "Laws in this legacy: %d"
 
-msgid "Lo movió: %s"
-msgstr "What moved it: %s"
 
 msgid "Volver al balance"
 msgstr "Back to the summary"
@@ -15127,3 +15123,18 @@ msgstr "Your legacy"
 
 msgid "Leer el informe del legado"
 msgstr "Read the legacy report"
+
+msgid "Lo bajó: %s"
+msgstr "What lowered it: %s"
+
+msgid "Lo subió: %s"
+msgstr "What raised it: %s"
+
+msgid "Al asumir %s"
+msgstr "When you took office %s"
+
+msgid "al entregar %s"
+msgstr "when you handed over %s"
+
+msgid "Ninguna carta ni evento lo movió directo: cambió con la marcha del país."
+msgstr "No card or event moved it directly: it changed with the country's course."

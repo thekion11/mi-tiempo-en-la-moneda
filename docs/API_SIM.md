@@ -90,7 +90,7 @@
 
 - `static foto(m: MotorTurno) -> Dictionary` — Valores de hoy de los indicadores del estado que el informe sigue (y de los índices sociales que estén en el estado).
 - `static amanecer(m: MotorTurno) -> void` — Cada semana de gobierno: al asumir abre la bitácora del periodo; cada `cada_semanas` anota una foto.
-- `static informe(m: MotorTurno) -> Dictionary` — {indices: [{id, nombre, unidad, area, bueno_si_sube, inicio, fin, serie, motores: [{origen, delta}]}], areas: {area: [ids de carta]},
+- `static informe(m: MotorTurno) -> Dictionary` — {indices: [{id, nombre, unidad, area, bueno_si_sube, inicio, fin, serie, suben y bajan: [{origen, delta, veces}]}], areas: {area: [ids de carta]},
 
 ## `CadenaNacional` (`sim/cadena_nacional.gd`)
 

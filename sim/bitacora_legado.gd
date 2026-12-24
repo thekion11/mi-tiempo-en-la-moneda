@@ -122,19 +122,20 @@ static func _motores(m: MotorTurno, b: Dictionary) -> Dictionary:
 	return res
 
 
-static func _top(d: Dictionary, veces: Dictionary, n: int) -> Array:
-	## Los `n` orígenes de mayor |delta|: [{origen, delta, veces}] (empate por nombre, para que sea estable). delta es la suma de los
-	## efectos declarados, no lo que de verdad movió (eso depende del resto de la semana): sirve para ordenar y para el signo.
+static func _top(d: Dictionary, veces: Dictionary, n: int, signo: float) -> Array:
+	## Los `n` orígenes de mayor |delta| con ese signo (+1 los que suben, -1 los que bajan): [{origen, delta, veces}] (empate por nombre,
+	## para que sea estable). delta es la suma de los efectos declarados, no lo que de verdad movió (eso depende del resto de la semana):
+	## sirve para ordenar y para el signo. Se dan los dos lados para que una caída no se explique solo con lo que subió.
 	var filas: Array = []
 	for k in d.keys():
-		if float(d[k]) != 0.0:
+		if float(d[k]) * signo > 0.0:
 			filas.append({"origen": String(k), "delta": float(d[k]), "veces": int(veces.get(k, 1))})
 	filas.sort_custom(func(x, y): return absf(x["delta"]) > absf(y["delta"]) or (absf(x["delta"]) == absf(y["delta"]) and x["origen"] < y["origen"]))
 	return filas.slice(0, n)
 
 
 static func informe(m: MotorTurno) -> Dictionary:
-	## {indices: [{id, nombre, unidad, area, bueno_si_sube, inicio, fin, serie, motores: [{origen, delta}]}], areas: {area: [ids de carta]},
+	## {indices: [{id, nombre, unidad, area, bueno_si_sube, inicio, fin, serie, suben y bajan: [{origen, delta, veces}]}], areas: {area: [ids de carta]},
 	##  vision: {partido, promesas, cumplidas, leyes, reformas}}. Solo lo que la partida tiene: un indicador sin serie no aparece.
 	var b: Dictionary = m.estado.extra.get("bitacora_legado", {})
 	if int(b.get("ciclo", -1)) != m.estado.ciclo:
@@ -151,7 +152,8 @@ static func informe(m: MotorTurno) -> Dictionary:
 		f["inicio"] = float(s[0])
 		f["fin"] = float(s.back())
 		f["serie"] = s
-		f["motores"] = _top(mot.get(d["id"], {}), mot["#veces"], int(cfg["max_motores"]))
+		f["suben"] = _top(mot.get(d["id"], {}), mot["#veces"], int(cfg["max_motores"]), 1.0)
+		f["bajan"] = _top(mot.get(d["id"], {}), mot["#veces"], int(cfg["max_motores"]), -1.0)
 		filas.append(f)
 	var leyes := Desenlaces.leyes_del_periodo(m)
 	var areas := {}

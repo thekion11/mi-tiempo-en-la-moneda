@@ -13,6 +13,7 @@ extends Control
 
 const DURACION_COMPLETA := 9.5
 const DURACION_CORTA := 6.0
+const SUELO_VERTICAL := 0.4  # en vertical el suelo (y la base de La Moneda) queda a este alto de la pantalla
 
 var acta: Dictionary = {}
 var sobria: bool = false
@@ -142,17 +143,23 @@ func _armar_mapa() -> void:
 
 
 func _armar_textos() -> void:
-	var col := VBoxContainer.new()
+	var cab := VBoxContainer.new()  # el periodo y el título, a todo el ancho
+	cab.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cab.add_theme_constant_override("separation", 4)
+	cab.name = "Cabecera"
+	add_child(cab)
+	var col := VBoxContainer.new()  # cifras, veredicto y cierre, junto al mapa
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	col.add_theme_constant_override("separation", 6)
+	col.add_theme_constant_override("separation", 10)
 	col.name = "Textos"
 	add_child(col)
 	var acento := Tema.CREMA if sobria else Tema.ORO
 	var periodo := Idioma.t("PERIODO %d · %s") % [int(acta["ciclo"]), fecha.to_upper()]
 	_textos["periodo"] = Tema.etiqueta(periodo, 11, acento, true)
 	_textos["titulo"] = Tema.etiqueta(Idioma.t("Tu legado") if despedida else Idioma.t("Cierre del periodo"), 30, Tema.TEXTO, true)
-	var fila := HBoxContainer.new()
-	fila.add_theme_constant_override("separation", 18)
+	var fila := BoxContainer.new()  # en vertical las cifras van una bajo otra, grandes; en horizontal, en fila
+	fila.name = "Cifras"
+	fila.add_theme_constant_override("separation", 14)
 	fila.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var media := -1.0
 	for f in (acta.get("informe", {}) as Dictionary).get("indices", []):
@@ -184,7 +191,7 @@ func _armar_textos() -> void:
 		var n: Control = _textos[k]
 		n.modulate.a = 0.0
 		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		col.add_child(n)
+		(cab if k in ["periodo", "titulo"] else col).add_child(n)
 
 
 func _notification(what: int) -> void:
@@ -193,39 +200,50 @@ func _notification(what: int) -> void:
 
 
 func _ubicar() -> void:
-	## Vertical: el mapa a la derecha, alto; los textos abajo a la izquierda. Horizontal: el mapa al centro derecho, textos a la izquierda.
+	## Vertical: el cielo y La Moneda arriba (hasta SUELO_VERTICAL), el título bajo el palacio, y abajo las cifras grandes a la izquierda y
+	## el mapa alto a la derecha. Horizontal: palacio abajo a la izquierda, textos arriba a la izquierda, mapa a la derecha.
+	var cab: Control = get_node("Cabecera")
 	var col: Control = get_node("Textos")
+	var fila: BoxContainer = col.get_node("Cifras")
 	var decor: Variant = _mapa.get("_decor")
 	if decor is Control:  # sin el recuadro de océano con cuadrícula: el mapa flota sobre el cielo
 		(decor as Control).visible = false
-	var escala := 1.5 if _horizontal() else 1.0  # en horizontal la pantalla lógica es más ancha: letra más grande
-	for par in [["periodo", 11], ["titulo", 30], ["veredicto", 24], ["cierre", 15], ["saltar", 11]]:
+	var h := _horizontal()
+	var escala := 1.5 if h else 1.0  # en horizontal la pantalla lógica es más ancha: letra más grande
+	for par in [["periodo", 11], ["titulo", 30], ["veredicto", 26], ["cierre", 16], ["saltar", 11]]:
 		(_textos[par[0]] as Label).add_theme_font_size_override("font_size", roundi(float(par[1]) * escala))
 	for c in _cifras:
-		c.add_theme_font_size_override("font_size", roundi(30.0 * escala))
-	if _horizontal():
+		c.add_theme_font_size_override("font_size", roundi((30.0 if h else 40.0) * escala))
+	fila.vertical = not h
+	fila.add_theme_constant_override("separation", 56 if h else 14)  # en fila, cada cifra con su aire
+	if h:
 		_mapa.position = Vector2(size.x * 0.62, size.y * 0.06)
 		_mapa.size = Vector2(size.x * 0.2, size.y * 0.62)
-		col.position = Vector2(size.x * 0.06, size.y * 0.1)
-		col.size = Vector2(size.x * 0.5, size.y * 0.6)
+		cab.position = Vector2(size.x * 0.06, size.y * 0.08)
+		cab.size = Vector2(size.x * 0.5, 0.0)
+		col.position = Vector2(size.x * 0.06, size.y * 0.3)
+		col.size = Vector2(size.x * 0.5, size.y * 0.4)
 	else:
-		_mapa.position = Vector2(size.x * 0.66, size.y * 0.04)
-		_mapa.size = Vector2(size.x * 0.3, size.y * 0.4)
-		col.position = Vector2(24.0, size.y * 0.53)
-		col.size = Vector2(size.x - 48.0, size.y * 0.44)
+		var suelo := size.y * SUELO_VERTICAL
+		cab.position = Vector2(22.0, suelo + 12.0)
+		cab.size = Vector2(size.x - 44.0, 0.0)
+		_mapa.position = Vector2(size.x * 0.5, suelo + 92.0)
+		_mapa.size = Vector2(size.x * 0.46, size.y - suelo - 110.0)
+		col.position = Vector2(22.0, suelo + 100.0)
+		col.size = Vector2(size.x * 0.48 - 22.0, size.y - suelo - 120.0)
 
 
 func _avanzar(t: float) -> void:
-	## La secuencia por tramos de `t`: título (0-0,15), La Moneda (0,1-0,35), el mapa se llena de norte a sur (0,3-0,6), las cifras
+	## La secuencia por tramos de `t`: título (0-0,15), La Moneda (0,1-0,35), el mapa aparece (0,14) y se llena de norte a sur (0,2-0,55), las cifras
 	## cuentan (0,55-0,75), veredicto y cierre (0,75-0,9).
 	var antes := _t
 	_t = t
 	_fondo.queue_redraw()
 	_aparecer("periodo", t, 0.02, 0.1)
 	_aparecer("titulo", t, 0.05, 0.15)
-	_mapa.modulate.a = clampf((t - 0.3) / 0.08, 0.0, 1.0)
-	if t >= 0.3:
-		_llenar_mapa(clampf((t - 0.3) / 0.3, 0.0, 1.0))
+	_mapa.modulate.a = clampf((t - 0.14) / 0.08, 0.0, 1.0)
+	if t >= 0.2:
+		_llenar_mapa(clampf((t - 0.2) / 0.35, 0.0, 1.0))
 	_aparecer("cifras", t, 0.55, 0.6)
 	for c in _cifras:
 		var hasta := float(c.get_meta("hasta"))
@@ -270,20 +288,21 @@ func _dibujar_fondo() -> void:
 	for i in range(franjas):
 		var c := arriba.lerp(abajo, float(i) / float(franjas - 1)).lerp(Tema.OCEANO, clampf(0.35 - _t, 0.0, 0.35) * 2.0)
 		_fondo.draw_rect(Rect2(0.0, h * float(i) / float(franjas), w, h / float(franjas) + 1.0), c)
-	var base := h * (0.5 if not _horizontal() else 0.78)
+	var base := h * (SUELO_VERTICAL if not _horizontal() else 0.78)
 	if not sobria:
 		var sol := Vector2(w * 0.28, base - h * 0.1 + h * 0.08 * _t)
 		_fondo.draw_circle(sol, 46.0, Color(Tema.ORO, 0.25))
 		_fondo.draw_circle(sol, 30.0, Color(Tema.ORO, 0.8))
 	var subir := clampf((_t - 0.1) / 0.25, 0.0, 1.0)
 	var ancho := minf(w * 0.96, 680.0)
-	var alto := ancho * 0.26
+	var alto := ancho * (0.26 if _horizontal() else 0.34)
 	var x0 := (w - ancho) * 0.5 if not _horizontal() else w * 0.05
 	var y0 := base - alto * subir
 	var tinta := Color(Tema.TINTA, 0.92)
 	for r in SiluetaMoneda.piezas(ancho, alto):
 		_fondo.draw_rect(Rect2(x0 + r.position.x, y0 + r.position.y, r.size.x, r.size.y), tinta)
 	_fondo.draw_rect(Rect2(0.0, base, w, h - base), Tema.TINTA)
+	_dibujar_plaza(w, h, base)
 	var asta := SiluetaMoneda.piezas(ancho, alto)[5]
 	var cima := Vector2(x0 + asta.position.x + asta.size.x, y0 + asta.position.y)
 	var bajada := clampf((_t - 0.82) / 0.12, 0.0, 1.0) * 0.5 if despedida else 0.0
@@ -300,3 +319,21 @@ func _dibujar_fondo() -> void:
 	if subir > 0.0 and not sobria:
 		for i in range(5):  # ventanas encendidas del palacio
 			_fondo.draw_rect(Rect2(x0 + ancho * (0.38 + 0.06 * float(i)), y0 + alto * 0.62, 6.0, 9.0), Color(Tema.ORO, 0.7 * subir))
+
+
+func _dibujar_plaza(w: float, h: float, base: float) -> void:
+	## La plaza frente al palacio: el reflejo del cielo en el horizonte y líneas de fuga hacia la puerta, para que el suelo no sea un bloque
+	## plano (sobre todo en vertical, donde ocupa más de la mitad de la pantalla).
+	var luz := (Color("#55606B") if sobria else Color("#E0874A")).lerp(Tema.TINTA, 0.55)
+	var bandas := 10
+	var alto := minf(h - base, 120.0)
+	for i in range(bandas):
+		var f := float(i) / float(bandas)
+		_fondo.draw_rect(Rect2(0.0, base + alto * f, w, alto / float(bandas) + 1.0), Color(luz, 0.55 * (1.0 - f) * clampf(_t * 4.0, 0.0, 1.0)))
+	_fondo.draw_line(Vector2(0.0, base), Vector2(w, base), Color(Tema.CREMA if sobria else Tema.ORO, 0.35), 2.0)
+	var fuga := Vector2(w * 0.5, base)
+	for k in range(-6, 7):
+		_fondo.draw_line(fuga, Vector2(w * 0.5 + float(k) * w * 0.32, h), Color(Tema.CREMA, 0.05), 1.0)
+	for j in range(1, 6):  # baldosas: cada fila más separada, como vistas en perspectiva
+		var y := base + (h - base) * pow(float(j) / 6.0, 1.8)
+		_fondo.draw_line(Vector2(0.0, y), Vector2(w, y), Color(Tema.CREMA, 0.04), 1.0)

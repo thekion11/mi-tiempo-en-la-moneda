@@ -11,6 +11,7 @@ extends RefCounted
 
 const FONDO := Color("#0A1C2C")
 const MAX_LEYES := 5
+const NBSP := "\u00a0"
 
 
 static func crear(motor: MotorTurno, acta: Dictionary, al_cerrar: Callable) -> Control:
@@ -123,12 +124,10 @@ static func _sentido(f: Dictionary) -> int:
 
 static func valor(x: float, unidad: String) -> String:
 	## Cifra con su unidad, en el formato del juego (miles con punto, un decimal).
-	var u := Idioma.t(unidad)
+	var u := Idioma.t(unidad).replace(" ", NBSP)  # la cifra y su unidad no se separan al cortar la línea
 	if absf(x) >= 1000.0:
-		return "%s %s" % [Tema.miles(roundi(x)), u]
-	if unidad.begins_with("%"):
-		return "%s %s" % [Tema.dec(x), u]
-	return "%s %s" % [Tema.dec(x), u]
+		return "%s%s%s" % [Tema.miles(roundi(x)), NBSP, u]
+	return "%s%s%s" % [Tema.dec(x), NBSP, u]
 
 
 static func _fila(motor: MotorTurno, f: Dictionary) -> Control:
@@ -137,16 +136,28 @@ static func _fila(motor: MotorTurno, f: Dictionary) -> Control:
 	var color := Tema.SUBE if s > 0 else (Tema.BAJA_TEXTO if s < 0 else Tema.TEXTO_SUAVE)
 	v.add_child(Tema.etiqueta(Idioma.t(String(f["nombre"])), 13, Tema.TEXTO, true))
 	var flecha := "↑" if float(f["fin"]) > float(f["inicio"]) else ("↓" if float(f["fin"]) < float(f["inicio"]) else "=")
-	var cifras := Tema.etiqueta(Idioma.t("Al asumir %s · al entregar %s %s") % [valor(float(f["inicio"]), String(f["unidad"])), valor(float(f["fin"]), String(f["unidad"])), flecha], 12, color, true)
+	# Cada mitad no se corta por dentro: si no cabe, la línea se parte en el «·» y la flecha queda junto a su cifra.
+	var desde := (Idioma.t("Al asumir %s") % valor(float(f["inicio"]), String(f["unidad"]))).replace(" ", NBSP)
+	var hasta := (Idioma.t("al entregar %s") % (valor(float(f["fin"]), String(f["unidad"])) + " " + flecha)).replace(" ", NBSP)
+	var cifras := Tema.etiqueta("%s · %s" % [desde, hasta], 12, color, true)
 	cifras.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(cifras)
 	v.add_child(GraficoSerie.crear(f["serie"], color))
-	var mot: Array = f.get("motores", [])
-	if not mot.is_empty():
+	var bajo := float(f["fin"]) < float(f["inicio"])
+	for lado: String in (["bajan", "suben"] if bajo else ["suben", "bajan"]):  # primero lo que explica hacia dónde se movió
+		var lista: Array = f.get(lado, [])
 		var partes: PackedStringArray = []
-		for m in mot:
+		for m in lista:
 			partes.append(_origen(motor, m))
-		var l := Tema.etiqueta(Idioma.t("Lo movió: %s") % ", ".join(partes), 11, Tema.TEXTO_SUAVE)
+		var texto := ", ".join(partes)
+		var principal: bool = (lado == "bajan") == bajo
+		if partes.is_empty():
+			if not principal or is_equal_approx(float(f["fin"]), float(f["inicio"])):
+				continue
+		var frase := (Idioma.t("Lo bajó: %s") if lado == "bajan" else Idioma.t("Lo subió: %s")) % texto
+		if partes.is_empty():
+			frase = Idioma.t("Ninguna carta ni evento lo movió directo: cambió con la marcha del país.")
+		var l := Tema.etiqueta(frase, 11, Tema.TEXTO_SUAVE if principal else Color(Tema.TEXTO_SUAVE, 0.75))
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(l)
 	v.accessibility_name = "%s: %s" % [Idioma.t(String(f["nombre"])), Idioma.t("mejoró") if s > 0 else (Idioma.t("empeoró") if s < 0 else Idioma.t("sin cambio claro"))]
@@ -154,17 +165,16 @@ static func _fila(motor: MotorTurno, f: Dictionary) -> Control:
 
 
 static func _origen(motor: MotorTurno, m: Dictionary) -> String:
-	## «Bono de invierno (×4, sube)» o «Huelga en la minería (evento, baja)».
+	## «Bono de invierno (×4)» o «Huelga en la minería (evento)».
 	var o := String(m["origen"])
-	var sube := Idioma.t("sube") if float(m["delta"]) > 0.0 else Idioma.t("baja")
 	if o.begins_with("carta:"):
 		var id := o.substr(6)
 		var t := Idioma.t(String(motor._cartas_por_id.get(id, {}).get("titulo", id)))
-		return "%s (×%d, %s)" % [t, int(m.get("veces", 1)), sube]
+		return "%s (×%d)" % [t, int(m.get("veces", 1))]
 	var eid := o.substr(7)
 	var tit := eid
 	for ev in motor.catalogo_eventos:
 		if String(ev["id"]) == eid:
 			tit = String(ev.get("titulo", eid))
 			break
-	return "%s (%s, %s)" % [Idioma.t(tit), Idioma.t("evento"), sube]
+	return "%s (%s)" % [Idioma.t(tit), Idioma.t("evento")]

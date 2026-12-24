@@ -55,16 +55,21 @@ func _correr() -> void:
 	_check(is_equal_approx(float(pob.get("fin", -1.0)), m.economia.valor("pobreza")), "la pobreza al entregar es la de hoy")
 	var con_motores := 0
 	for f in inf["indices"]:
-		var mot: Array = f["motores"]
-		_check(mot.size() <= int(cfg["max_motores"]), "a lo más %d motores por índice" % int(cfg["max_motores"]))
-		for i in range(1, mot.size()):
-			_check(absf(float(mot[i - 1]["delta"])) >= absf(float(mot[i]["delta"])), "los motores van de mayor a menor efecto (%s)" % f["id"])
-		for x in mot:
-			var o := String(x["origen"])
-			_check(o.begins_with("carta:") or o.begins_with("evento:"), "un motor es una carta o un evento (%s)" % o)
-			if o.begins_with("carta:"):
-				_check(m._cartas_por_id.has(o.substr(6)) and int(x["veces"]) >= 1, "la carta del motor existe y se jugó (%s)" % o)
-		con_motores += 1 if not mot.is_empty() else 0
+		for lado in ["suben", "bajan"]:
+			var mot: Array = f[lado]
+			_check(mot.size() <= int(cfg["max_motores"]), "a lo más %d motores por lado e índice" % int(cfg["max_motores"]))
+			for i in range(mot.size()):
+				_check((float(mot[i]["delta"]) > 0.0) == (lado == "suben"), "«%s» solo trae lo que %s (%s)" % [lado, "sube" if lado == "suben" else "baja", f["id"]])
+				if i > 0:
+					_check(absf(float(mot[i - 1]["delta"])) >= absf(float(mot[i]["delta"])), "los motores van de mayor a menor efecto (%s)" % f["id"])
+			for x in mot:
+				var o := String(x["origen"])
+				_check(o.begins_with("carta:") or o.begins_with("evento:"), "un motor es una carta o un evento (%s)" % o)
+				if o.begins_with("carta:"):
+					_check(m._cartas_por_id.has(o.substr(6)) and int(x["veces"]) >= 1, "la carta del motor existe y se jugó (%s)" % o)
+		con_motores += 1 if not (f["suben"] as Array).is_empty() or not (f["bajan"] as Array).is_empty() else 0
+	var cap: Dictionary = por_id.get("capital", {})
+	_check(not (cap.get("bajan", []) as Array).is_empty(), "el capital político trae también lo que lo bajó (no solo lo que lo subió)")
 	_check(con_motores >= 3, "el bot movió al menos tres índices con sus cartas (%d)" % con_motores)
 	var ids_area: Array = cfg["areas"].map(func(a: Dictionary) -> String: return String(a["id"]))
 	for a in (inf["areas"] as Dictionary).keys():
