@@ -859,6 +859,7 @@
 ## `EscenarioCalendario` (`sim/escenario_calendario.gd`)
 
 - `static hay(e: Dictionary) -> bool` — true si el escenario trae un calendario propio.
+- `static otro_tiempo(esc: Variant) -> bool` — ¿La partida empieza en otra fecha que la del juego? Los sistemas con textos de hoy (indultos §IN, cartas §VC) no aparecen ahí.
 - `static forma_valida(e: Dictionary) -> bool` — Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
 - `static dias(iso: String) -> int` — Días desde el 1-ene-1970 de una fecha AAAA-MM-DD (negativos antes de 1970).
 - `static iso(n: int) -> String` — Fecha AAAA-MM-DD del día `n` desde el 1-ene-1970.
@@ -1277,6 +1278,21 @@
 - `static visibles(m: MotorTurno) -> Array` — Ids de todos los indicadores que el apartado muestra en esta partida, en el orden de sus secciones.
 - `static serie(m: MotorTurno, id: String) -> PackedVector2Array` — Puntos (semana del mandato, valor) desde el inicio del gobierno en curso hasta hoy. La economía usa su serie trimestral; los índices
 - `static resumen(m: MotorTurno, mi: MotorIndices, n: int) -> Dictionary` — Ver MotorIndices.resumen_mandato.
+
+## `Indultos` (`sim/indultos.gd`)
+
+- `cfg() -> Dictionary` — data/indultos.json, dentro de leyes ({} si no existe: el módulo queda apagado).
+- `estado() -> Dictionary` — Estado del módulo (solo lectura; {} si todavía no hay).
+- `activo() -> bool` — ¿Llegan carpetas en esta partida? (en gobierno y con las leyes de hoy: no en los gobiernos de época)
+- `azar(sal: String) -> float` — Azar propio de 0 a 1 con la semilla y `sal`.
+- `ficha(id: String, segunda: bool) -> Dictionary` — Los datos de una carpeta (caso o segunda decisión).
+- `abierta() -> Dictionary` — La carpeta que espera respuesta: {id, seg, sem, vence, quedan, datos} o {} si no hay.
+- `cerradas() -> Array[Dictionary]` — Las carpetas ya respondidas, de la más nueva a la más antigua: [{id, seg, op, sem, fil, fin, datos}]. `op` -1: quedó en estudio.
+- `amanecer() -> void` — Cada semana de gobierno: vence la carpeta abierta, llegan los epílogos y, si toca, una carpeta nueva. Casi siempre son tres comparaciones.
+- `decidir(op: int) -> Dictionary` — Tu respuesta a la carpeta abierta: {ok, ahora, efectos, filtrada, semanas, sigue} o {ok: false, razon}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una respuesta.
+- `leer() -> void` — La persona abrió las carpetas cerradas: los epílogos dejan de contar como nuevos. Solo presentación (no cambia la partida ni el replay).
+- `sin_leer() -> int` — Epílogos que llegaron y la persona todavía no abre.
 
 ## `InformeEconomia` (`sim/informe_economia.gd`)
 

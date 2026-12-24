@@ -2504,6 +2504,15 @@ Dueño, 23-dic-2026: «sigue hasta terminar y unir a main». Ajustes que pidió 
 - Holgura para lo que viene: cada capítulo de una crisis larga gasta la cuota de la reserva (también es contenido escrito) y no la de las agendas; el reajuste del ingreso mínimo, que no pide decidir nada, llega como aviso breve; con ese lugar `fichas_semana` sube a 0,37. El elenco pasa de unos 11 a unos 12 eventos por mandato con el mismo ritmo (0,97 por semana).
 - `tests/test_congreso_banda.gd`: la comparación de bancadas deja pasar 13 semanas sin gobernar y ese gobierno cae justo en la 14; ahora fija la aprobación mientras espera, porque ahí se mide el Congreso. Los mínimos no cambiaron.
 
+## Indultos contados como novelas cortas (24-dic-2026; tarea del dueño en el canal mis-anos, «Sumar indultos contados como novelas cortas y ambiguas»; empezarla: «Sí a las tres»)
+### §IN Carpeta de Justicia
+- Ocho casos y tres segundas decisiones (`data/indultos.json`, `sim/indultos.gd`, `game/componentes/panel_indulto.gd`, `dibujo_indulto.gd`). Personas y casos inventados. Cada caso tiene portada, cuatro páginas, la ficha legal, lo que nadie sabe y tres salidas; ninguna es gratis.
+- **El juego nunca dice si acertaste.** No hay una verdad oculta ni un «correcto»: el epílogo llega entre 4 y 20 semanas después y agrega un hecho que se puede leer de dos maneras.
+- **Límites reales:** Constitución (arts. 9 y 32 N.° 14), ley 18.050 y decreto 1.542 de Justicia. La ficha dice si se puede por la vía normal, solo con decreto fundado (su costo ya está en los efectos) o si la ley no deja. En «Doce cajas de firmas» indultar no es una opción porque no hay sentencia firme. Los textos legales los leyó el hilo que escribió las historias; la página de la BCN no abrió al programarlo, por eso las dos fuentes nuevas dicen `verificado_contra_texto: false`.
+- **Sin evento de pantalla ni fichas del ritmo**, que ya está en su tope: la carpeta espera tres semanas en la pastilla «Carpeta» del mapa y en el Despacho. Si no respondes queda «en estudio» (aprobación −1). Llega una cada 26 a 32 semanas, unas siete por mandato, y ninguna se repite en la carrera.
+- Si concedes, hay 30 % de probabilidad de que se filtre (aprobación −1). Si se aprueba cualquiera de las cinco reformas reales que eliminan el indulto particular (boletines 18139, 18145, 18146, 18149 y 18160), no llegan más casos; la 17999 solo lo limita y no los corta. Esas seis cartas estaban clasificadas en «salud» y pasaron a «política». En los gobiernos de época no hay carpetas: los textos son de hoy.
+- Dos casos (`sensible`: un detenido desaparecido y un joven muerto por un policía) no suenan al decidir, no dan logros ni puntaje.
+
 ## Medios interactivos (24-dic-2026)
 
 **Pedido del dueño (23-dic-2026):** «medios de comunicación más interactivos», «ver qué se puede mejorar en el aspecto visual y dejar de ser tan simplistas, fijarse en los pequeños fotogramas, darle más dinamismo a los botones nuevos». Encargo: que el jugador pueda actuar con los medios y que eso tenga consecuencias, no solo leer.
