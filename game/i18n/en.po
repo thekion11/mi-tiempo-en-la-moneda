@@ -14974,3 +14974,202 @@ msgstr "That promise ambition doesn't exist in this game: choose small, medium o
 
 msgid "La ambición de tus promesas se elige durante la campaña."
 msgstr "You choose how ambitious your promises are during the campaign."
+
+# Desafío de la semana v2 (24-dic-2026)
+msgid "Ese código es el resultado de un desafío de la semana: pégalo en Desafío de la semana › Tabla de la semana."
+msgstr "That code is a weekly challenge result: paste it in Challenge of the week › This week's table."
+
+msgid "Ese resultado es de otra semana (%s): la tabla compara solo la semana que estás viendo."
+msgstr "That result is from another week (%s): the table only compares the week you are viewing."
+
+msgid "Ese resultado se jugó con otra versión del juego: no se puede comprobar aquí."
+msgstr "That result was played on another version of the game: it cannot be checked here."
+
+msgid "El código está dañado o incompleto: cópialo entero, desde MAM1: hasta el punto final."
+msgstr "The code is damaged or incomplete: copy all of it, from MAM1: to the final dot."
+
+msgid "Esa partida no llegó al final del desafío."
+msgstr "That game did not reach the end of the challenge."
+
+msgid "Esa partida usó trucos: no entra a la tabla."
+msgstr "That game used cheats: it does not go on the table."
+
+msgid "El código no calza con su partida: fue alterado."
+msgstr "The code does not match its game: it was altered."
+
+msgid "a medias"
+msgstr "half handled"
+
+msgid "bien manejada"
+msgstr "well handled"
+
+msgid "mal manejada"
+msgstr "badly handled"
+
+msgid "Mis Años en La Moneda · Desafío de la semana %s"
+msgstr "My Years in La Moneda · Challenge of the week %s"
+
+msgid "- Escenario: %s · %s"
+msgstr "- Scenario: %s · %s"
+
+msgid "- Puntaje: %s · %s en %d semanas"
+msgstr "- Score: %s · %s in %d weeks"
+
+msgid "- Aprobación %s %% · caja %s · capital %s · cohesión %s"
+msgstr "- Approval %s %% · treasury %s · capital %s · cohesion %s"
+
+msgid "- Crisis: %s, %s%s"
+msgstr "- Crisis: %s, %s%s"
+
+msgid " (la dejé correr sola)"
+msgstr " (I let it run its course)"
+
+msgid "- Leyes aprobadas: %d · cartas jugadas: %d · obras: %d"
+msgstr "- Laws passed: %d · cards played: %d · public works: %d"
+
+msgid "Código para comprobarlo en el juego (Desafío de la semana › Tabla): %s"
+msgstr "Code to check it in the game (Challenge of the week › Table): %s"
+
+msgid "No hay un código de desafío en el texto pegado (empieza con MAM1:)."
+msgstr "There is no challenge code in the pasted text (it starts with MAM1:)."
+
+msgid "Agregar el resultado de un amigo"
+msgstr "Add a friend's result"
+
+msgid "Pega su código (empieza con MAM1:) o todo el texto que publicó. El juego reproduce su partida en este teléfono para comprobarla: un código alterado, de otra semana o de otra versión no entra."
+msgstr "Paste their code (it starts with MAM1:) or the whole text they posted. The game replays their game on this phone to check it: an altered code, one from another week or from another version does not go in."
+
+msgid "Apodo (solo lo ves tú)"
+msgstr "Nickname (only you see it)"
+
+msgid "Comprobar y agregar"
+msgstr "Check and add"
+
+msgid "Pega primero el código de tu amigo."
+msgstr "Paste your friend's code first."
+
+msgid "Comprobando: el juego está reproduciendo la partida…"
+msgstr "Checking: the game is replaying the match…"
+
+msgid "Comprobado: %s, %s puntos."
+msgstr "Checked: %s, %s points."
+
+msgid "Ese resultado ya estaba en la tabla: se actualizó el apodo."
+msgstr "That result was already on the table: the nickname was updated."
+
+msgid "Desafío de la semana %s · %s"
+msgstr "Challenge of the week %s · %s"
+
+msgid "Amigo"
+msgstr "Friend"
+
+msgid "Racha: %s seguidas"
+msgstr "Streak: %s in a row"
+
+msgid "Racha: todavía ninguna"
+msgstr "Streak: none yet"
+
+msgid "Esta semana ya cuenta."
+msgstr "This week already counts."
+
+msgid "Juega antes del lunes para no cortarla."
+msgstr "Play before Monday to keep it going."
+
+msgid "Juega esta semana para empezar una."
+msgstr "Play this week to start one."
+
+msgid "Tu mejor racha: %s."
+msgstr "Your best streak: %s."
+
+msgid "LA SEMANA"
+msgstr "THIS WEEK"
+
+msgid "País"
+msgstr "Country"
+
+msgid "Escenario"
+msgstr "Scenario"
+
+msgid "%s, en la semana %d de gobierno"
+msgstr "%s, in week %d of government"
+
+msgid "Crisis"
+msgstr "Crisis"
+
+msgid "Modificador"
+msgstr "Modifier"
+
+msgid "REGLAS FIJAS"
+msgstr "FIXED RULES"
+
+msgid "Empiezas"
+msgstr "You start"
+
+msgid "En La Moneda, semana 1 de gobierno"
+msgstr "In La Moneda, week 1 of government"
+
+msgid "No: una partida con trucos no entra a la tabla"
+msgstr "No: a game with cheats does not go on the table"
+
+msgid "Trucos"
+msgstr "Cheats"
+
+msgid "Puntaje: el del legado de tu periodo (aprobación, promesas cumplidas, obras, caja y capital). La semilla es la misma para todos."
+msgstr "Score: your term's legacy (approval, kept promises, public works, treasury and capital). The seed is the same for everyone."
+
+msgid "Tabla de la semana"
+msgstr "This week's table"
+
+msgid "Vacía. Juega el desafío o pega el código de un amigo para comparar."
+msgstr "Empty. Play the challenge or paste a friend's code to compare."
+
+msgid "%d. %s · %s puntos · %s · %s %%"
+msgstr "%d. %s · %s points · %s · %s %%"
+
+msgid "crisis %s"
+msgstr "crisis %s"
+
+msgid "Agregar el código de un amigo"
+msgstr "Add a friend's code"
+
+msgid "Tus intentos de esta semana"
+msgstr "Your attempts this week"
+
+msgid "Copiar mi mejor resultado"
+msgstr "Copy my best result"
+
+msgid "Resultado copiado: pégalo en Reddit, itch.io o un chat para comparar."
+msgstr "Result copied: paste it on Reddit, itch.io or a chat to compare."
+
+msgid "Todo es local: tus intentos y la tabla se guardan solo en este dispositivo y no se envía nada a ninguna parte. Para comparar, al terminar copia tu resultado (trae un código) y pégalo en Reddit, itch.io o un chat; quien lo pegue aquí lo comprueba reproduciendo tu partida."
+msgstr "Everything is local: your attempts and the table are stored only on this device and nothing is sent anywhere. To compare, copy your result when you finish (it includes a code) and paste it on Reddit, itch.io or a chat; whoever pastes it here checks it by replaying your game."
+
+msgid "Iguales para todos, %s. Nuevo desafío en %s (lunes a las 00:00, hora de Chile)."
+msgstr "The same for everyone, %s. New challenge in %s (Monday at 00:00, Chile time)."
+
+msgid "%d d %d h"
+msgstr "%d d %d h"
+
+msgid "%d h %d min"
+msgstr "%d h %d min"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%s… (%s KB)"
+msgstr "%s… (%s KB)"
+
+msgid "Copiar para Reddit"
+msgstr "Copy for Reddit"
+
+msgid "Copiar solo el código"
+msgstr "Copy only the code"
+
+msgid "Código copiado: quien lo pegue en su tabla de la semana comprueba tu partida."
+msgstr "Code copied: whoever pastes it in their weekly table checks your game."
+
+msgid "Local: tu intento se guarda solo en este dispositivo y no se envía a ninguna parte. El código no lleva tu nombre ni el de tu partido."
+msgstr "Local: your attempt is stored only on this device and is not sent anywhere. The code does not carry your name or your party's."
+
+msgid "Mismo país y misma crisis para todos. Nuevo desafío en %s."
+msgstr "Same country and same crisis for everyone. New challenge in %s."

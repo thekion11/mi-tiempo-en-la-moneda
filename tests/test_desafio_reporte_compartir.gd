@@ -215,10 +215,10 @@ func _pantallas(datos: Dictionary) -> void:
 	_check(pd.size() == 1, "el botón abre la pantalla del desafío")
 	if pd.size() == 1:
 		var txt := _textos(pd[0])
-		_check(txt.any(func(x: String) -> bool: return x.begins_with("Modificador: ")) and txt.has("Jugar el desafío") and txt.has("Tu ranking de esta semana"), "la pantalla muestra modificador, botón y ranking")
-		_check(txt.any(func(x: String) -> bool: return x.contains("ranking es local")), "la pantalla dice que el ranking es local")
+		_check(txt.has("Modificador") and txt.has("Jugar el desafío") and txt.has("Tus intentos de esta semana") and txt.has("Tabla de la semana"), "la pantalla muestra modificador, botón, intentos y tabla")
+		_check(txt.any(func(x: String) -> bool: return x.contains("no se envía nada")), "la pantalla dice que todo es local")
 		(pd[0].find_child("JugarDesafio", true, false) as Button).pressed.emit()
-		var hoy := DesafioSemanal.semana_de_hoy()
+		var hoy := DesafioSemanal.semana_de_hoy(datos["leyes"]["desafio_semanal"]["hora_chile"])
 		_check(recibido.size() == 1 and int(recibido[0][1]) == DesafioSemanal.semilla(hoy["clave"]) and recibido[0][0]["desafio"]["semana"] == hoy["clave"], "«Jugar el desafío» entrega el partido y la semilla de esta semana")
 	menu.queue_free()
 	var main: Node = load("res://game/main.tscn").instantiate()

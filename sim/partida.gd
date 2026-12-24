@@ -36,6 +36,16 @@ static func leyes_motor(leyes: Dictionary, compartir: bool) -> Dictionary:
 	return c
 
 
+static func partido_nuevo(partido: Dictionary, leyes: Dictionary) -> Dictionary:
+	## Copia del partido de una partida nueva, como la empieza la interfaz: con la etapa previa (§DZ) y la semana del partido (§ER) si están
+	## activas en leyes.json (el guardado lo recuerda). La usa también el desafío de la semana para reconstruir el partido de un código.
+	var p := partido.duplicate(true)
+	var previa: Dictionary = leyes.get("etapa_previa", {})
+	p["previa"] = bool(previa.get("activo", false))
+	p["semana_partido"] = bool(p["previa"]) and bool(previa.get("semana_partido", {}).get("activo", false))
+	return p
+
+
 static func crear(datos: Dictionary, semilla: int, partido: Dictionary, compartir_leyes := false) -> MotorTurno:
 	## Crea una partida lista para jugar: motor armado, partido aplicado y primer turno iniciado (`compartir_leyes`: ver armar).
 	var esc: Variant = EstadoSimulacion.normalizar(partido.get("escenario"))  # normalizado como el partido del guardado: replay idéntico

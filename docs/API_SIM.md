@@ -274,15 +274,31 @@
 - `static dias_civiles(y: int, m: int, d: int) -> int` — Días desde el 1-ene-1970 de una fecha del calendario gregoriano (algoritmo de H. Hinnant; vale para años negativos).
 - `static fecha_civil(dias: int) -> Vector3i` — Inversa de `dias_civiles`: (año, mes, día) del día número `dias` desde el 1-ene-1970.
 - `static semana_iso(y: int, m: int, d: int) -> Dictionary` — Semana ISO 8601 de una fecha: {anio, semana, clave «2026-W51», lunes y domingo «AAAA-MM-DD»}. La semana es de lunes a
-- `static semana_de_hoy() -> Dictionary` — Semana ISO de la fecha UTC del sistema: la misma en todo el mundo durante la semana (el cambio es el lunes a las 00:00 UTC).
+- `static desfase_chile(unix: int, hora: Dictionary) -> int` — Desfase en segundos de la hora de Chile continental en el instante `unix` (UTC): verano o invierno según leyes.json ›
+- `static semana_de_unix(unix: int, hora: Dictionary) -> Dictionary` — Semana ISO de la fecha civil en Chile en el instante `unix`: cambia el lunes a las 00:00 de Chile.
+- `static semana_de_hoy(hora: Dictionary = {}) -> Dictionary` — Semana del desafío de hoy: la de la fecha en Chile (con `hora` de leyes.json) o, sin ella, la de la fecha UTC.
+- `static segundos_al_cambio(unix: int, hora: Dictionary) -> int` — Segundos que faltan para el próximo lunes a las 00:00 de Chile (el cambio de desafío).
+- `static semana_de_clave(clave: String) -> Dictionary` — La semana ISO de una clave «2026-W52» ({} si no tiene esa forma).
+- `static semana_vecina(clave: String, delta: int) -> String` — Clave de la semana `delta` semanas antes (negativo) o después de `clave` ("" si la clave no es válida).
+- `static numero_semana(clave: String) -> int` — Número correlativo de la semana (semanas desde 1970): semanas seguidas dan números seguidos (rotación y racha).
 - `static fnv32(s: String) -> int` — FNV-1a de 32 bits sobre los bytes UTF-8: igual en todas las plataformas y versiones (no depende de String.hash()).
 - `static semilla(clave: String) -> int` — Semilla de la partida del desafío de la semana `clave` (en el rango de las semillas normales: menos de 2.000.000.000).
 - `static condiciones(clave: String, leyes: Dictionary, regiones: Array, ideologia: Dictionary) -> Dictionary` — Condiciones de partida de la semana `clave`, iguales para todos: modificador, dificultad, región bastión, habilidad,
+- `static escenario(cond: Dictionary, datos: Dictionary) -> Dictionary` — Escenario de partida de la semana (entrada de la rotación): uno de data/escenarios (tipo «juego») o un gobierno de data/epocas
 - `static partido(cond: Dictionary, datos: Dictionary) -> Dictionary` — Partido inicial del desafío: el de un partido propio con las condiciones de la semana y el modificador ya aplicado a los
+- `static crisis_programada(partido_ini: Dictionary) -> Dictionary` — Crisis central de un desafío ({tipo, semana} de gobierno), leída del partido guardado; {} sin desafío o sin crisis.
 - `static aplicar_choque(motor: MotorTurno, partido_ini: Dictionary) -> void` — Empuje único a la economía de una partida de desafío (p. ej. «Cobre a la baja»), leído del partido guardado: sin desafío,
 - `static modificador(leyes: Dictionary, id: String) -> Dictionary` — Modificador `id` de leyes.json › desafio_semanal (para mostrar su nombre); {} si no existe.
 - `static verificador(clave: String, puntaje: int, huella: String) -> String` — Código corto (8 cifras hexadecimales) que une semana, puntaje y huella de la partida: un resultado copiado a mano con un
 - `static texto_rango(info: Dictionary) -> String` — «del 14 al 20 de diciembre de 2026» (o «del 28 de diciembre de 2026 al 3 de enero de 2027») para una semana de `semana_iso`.
+
+## `DesafioVerificar` (`sim/desafio_verificar.gd`)
+
+- `static huella_partido(partido: Dictionary) -> String` — Huella corta del partido inicial (con su escenario): dos copias del juego con los mismos datos y reglas del desafío la calculan igual.
+- `static partido_de_semana(clave: String, datos: Dictionary) -> Dictionary` — El partido con que empieza el desafío de la semana `clave`, tal como lo arma la interfaz al tocar «Jugar el desafío».
+- `static carga(motor: MotorTurno, datos: Dictionary, huella_datos: String) -> Dictionary` — Lo que lleva el código de una partida de desafío terminada ({} si no es un desafío).
+- `static validar(datos: Dictionary, c: Variant, huella_datos: String, semana: String = "") -> Dictionary` — {ok, razon, resumen}: razon es una de RAZONES (vacía si ok). Con `semana` exige que el resultado sea de esa semana.
+- `static resumen(motor: MotorTurno) -> Dictionary` — Lo que se cuenta de una partida de desafío terminada: semana, escenario, puntaje, final, indicadores clave, la crisis (calidad y
 
 ## `Desenlaces` (`sim/desenlaces.gd`)
 
@@ -1664,6 +1680,7 @@
 
 - `static armar(datos_juego: Dictionary, semilla: int, compartir_leyes := false, escenario: Variant = null) -> MotorTurno` — Motor con los catálogos cargados y el estado vacío (sin partido ni primer turno). Con `compartir_leyes` el motor usa data/leyes.json
 - `static leyes_motor(leyes: Dictionary, compartir: bool) -> Dictionary` — Leyes de un motor nuevo: copia completa (las pruebas ajustan las de su motor) o, con `compartir` (reproducir un guardado), copia de
+- `static partido_nuevo(partido: Dictionary, leyes: Dictionary) -> Dictionary` — Copia del partido de una partida nueva, como la empieza la interfaz: con la etapa previa (§DZ) y la semana del partido (§ER) si están
 - `static crear(datos: Dictionary, semilla: int, partido: Dictionary, compartir_leyes := false) -> MotorTurno` — Crea una partida lista para jugar: motor armado, partido aplicado y primer turno iniciado (`compartir_leyes`: ver armar).
 - `static cargar(datos: Dictionary, guardado: Dictionary, instantanea: Dictionary = {}, huella_datos: String = "", sha_guardado: String = "") -> MotorTurno` — Continúa un guardado: con una instantánea válida (ver Instantanea) restaura el estado directamente; si no, reproduce el historial.
 - `static migrar(datos: Dictionary, guardado: Dictionary) -> Dictionary` — §R9 (revisión del 22-dic-2026): continúa un guardado de OTRA versión de los datos (otra huella) en vez de descartarlo. Reproduce el

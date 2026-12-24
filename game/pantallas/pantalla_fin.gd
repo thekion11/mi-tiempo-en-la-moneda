@@ -296,20 +296,35 @@ func _compartir() -> Control:
 	var v := FilasUI.col(8)
 	if RankingDesafio.es_desafio(motor):
 		v.add_child(FilasUI.titulo(Idioma.t("Desafío de la semana")))
-		var r := RankingDesafio.registrar(motor, int(datos["leyes"]["desafio_semanal"]["ranking_max"]))
+		var r := RankingDesafio.registrar(motor, int(datos["leyes"]["desafio_semanal"]["ranking_max"]), datos)
 		if r.is_empty():
 			v.add_child(Tema.etiqueta(Idioma.t("Esta partida no entra a tu ranking (tiene trucos o no es el primer periodo)."), 12, Tema.TEXTO_SUAVE))
 		else:
 			v.add_child(Tema.etiqueta(Idioma.t("Quedó en el lugar %d de tus intentos de esta semana.") % int(r.get("lugar", 1)), 13, Tema.TEXTO))
-			var t := RankingDesafio.texto_compartir(r, datos["leyes"])
-			v.add_child(FilasUI.tarjeta(Tema.etiqueta(t, 12, Tema.CREMA)))
-			var cp := Tema.boton(Idioma.t("Copiar resultado"), Tema.PANEL, Tema.TEXTO, 14, 48)
+			var cod := String(r["codigo"])
+			var t := CodigoDesafio.texto_reddit(r, datos["leyes"], CodigoDesafio.titulo_escenario(String(r["semana"]), datos), cod)
+			var vista := t.replace(cod, Idioma.t("%s… (%s KB)") % [cod.left(24), Tema.dec(float(cod.length()) / 1024.0)])  # el código entero va al copiar
+			v.add_child(FilasUI.tarjeta(Tema.etiqueta(vista, 12, Tema.CREMA)))
+			var cp := Tema.boton(Idioma.t("Copiar para Reddit"), Tema.PANEL, Tema.TEXTO, 14, 48)
 			cp.name = "CopiarResultado"
 			cp.pressed.connect(func() -> void:
 				ReporteFallo.copiar(t)
-				_avisar(Idioma.t("Resultado copiado: pégalo en los comentarios del juego en itch.io para comparar.")))
+				_avisar(Idioma.t("Resultado copiado: pégalo en Reddit, itch.io o un chat para comparar.")))
 			v.add_child(cp)
-			v.add_child(FilasUI.nota(Idioma.t("Ranking local: se guarda solo en este dispositivo y no se envía a ninguna parte.")))
+			var cc := Tema.boton_secundario(Idioma.t("Copiar solo el código"), Tema.CREMA, 48.0)
+			cc.name = "CopiarCodigo"
+			cc.pressed.connect(func() -> void:
+				ReporteFallo.copiar(cod)
+				_avisar(Idioma.t("Código copiado: quien lo pegue en su tabla de la semana comprueba tu partida.")))
+			v.add_child(cc)
+			if CompartirEscenario.hay_nativo():
+				var cn := Tema.boton_secundario(Idioma.t("Compartir con otra app"), Tema.CREMA, 48.0)
+				cn.name = "CompartirDesafio"
+				cn.pressed.connect(func() -> void:
+					if CompartirEscenario.compartir(t, Idioma.t("Desafío de la semana")) == "copiado":
+						_avisar(Idioma.t("Resultado copiado: pégalo en Reddit, itch.io o un chat para comparar.")))
+				v.add_child(cn)
+			v.add_child(FilasUI.nota(Idioma.t("Local: tu intento se guarda solo en este dispositivo y no se envía a ninguna parte. El código no lleva tu nombre ni el de tu partido.")))
 	v.add_child(_secundario(ImagenFinal.boton(self, motor, datos, _avisar)))
 	return v
 

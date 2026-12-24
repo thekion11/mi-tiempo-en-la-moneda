@@ -90,6 +90,11 @@ func _ready() -> void:
 	col.add_child(fila_rp)
 	var ds := Tema.boton_secundario(Idioma.t("Desafío de la semana"), Tema.ORO)  # idea 8 del dueño: mismas condiciones para todos esta semana
 	ds.name = "DesafioSemana"
+	var hora_cl: Dictionary = datos.get("leyes", {}).get("desafio_semanal", {}).get("hora_chile", {}) if datos.has("leyes") else {}
+	if not hora_cl.is_empty():  # v2: cuenta regresiva y racha a la vista sin abrirlo (escritorio: al pasar el puntero; lectores de pantalla)
+		var rch := RankingDesafio.racha(String(DesafioSemanal.semana_de_hoy(hora_cl)["clave"]))
+		ds.tooltip_text = Idioma.t("Mismo país y misma crisis para todos. Nuevo desafío en %s.") % PantallaDesafio.cuenta(DesafioSemanal.segundos_al_cambio(int(Time.get_unix_time_from_system()), hora_cl)) \
+			+ ((" " + Idioma.t("Racha: %s seguidas") % Tema.cuantos(int(rch["actual"]), "semana", "semanas")) if int(rch["actual"]) > 0 else "")
 	ds.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ds.pressed.connect(func() -> void:
 		var pd := PantallaDesafio.new()

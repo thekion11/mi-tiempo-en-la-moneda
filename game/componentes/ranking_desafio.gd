@@ -2,10 +2,11 @@ class_name RankingDesafio
 extends RefCounted
 ## Ranking local del desafío de la semana (idea 8 del dueño): tus intentos, guardados solo en este dispositivo
 ## (user://desafio_ranking.json). No hay servidor ni se envía nada: para comparar, el jugador copia el texto de su resultado
-## y lo pega donde quiera (los comentarios de itch.io). Sin datos personales: semana, modificador, puntaje, resultado, aprobación,
-## huella corta y fecha UTC.
+## y lo pega donde quiera (Reddit, itch.io, un chat). Sin datos personales: semana, modificador, puntaje, resultado, aprobación,
+## huella corta, fecha UTC y (v2, 24-dic-2026) el código verificable (CodigoDesafio) y el resumen que muestra la tabla de la semana.
 
 const RESULTADOS := {"fin_mandato": "mandato completo", "crisis": "gobierno caído", "derrota_electoral": "derrota electoral"}
+const SEMANAS_CON_CODIGO := 8  # el código completo (unos 3 KB) se guarda solo en las semanas recientes; las viejas quedan con su resumen
 static var ruta := "user://desafio_ranking.json"  # las pruebas la cambian a un archivo temporal
 
 
@@ -30,38 +31,67 @@ static func es_desafio(motor: MotorTurno) -> bool:
 	return motor != null and motor.estado.partido.get("desafio") is Dictionary
 
 
-static func resultado_de(motor: MotorTurno) -> Dictionary:
-	## Intento de la partida que acaba de terminar: semana, modificador, puntaje del legado, resultado, aprobación, huella corta y código.
+static func resultado_de(motor: MotorTurno, datos: Dictionary = {}) -> Dictionary:
+	## Intento de la partida que acaba de terminar: semana, modificador, puntaje del legado, resultado, aprobación, huella corta, el
+	## resumen de DesafioVerificar (escenario, indicadores, crisis) y, con `datos`, el código verificable.
 	var est := motor.estado
 	var d: Dictionary = est.partido["desafio"]
-	var puntaje := int(est.resultado_final.get("puntaje", 0))
-	var huella := est.calcular_huella().substr(0, 16)
-	return {"semana": String(d["semana"]), "modificador": String(d["modificador"]), "puntaje": puntaje, "resultado": est.etapa,
-		"aprobacion": snappedf(est.ind("aprobacion"), 0.1), "huella": huella, "semilla": "%08X" % est.semilla,
-		"codigo": DesafioSemanal.verificador(String(d["semana"]), puntaje, huella), "fecha": Time.get_date_string_from_system(true),
-		"trucos": motor.mod.trucos.con_trucos()}
+	var r := DesafioVerificar.resumen(motor)
+	r.merge({"semana": String(d["semana"]), "modificador": String(d["modificador"]), "puntaje": int(est.resultado_final.get("puntaje", 0)),
+		"resultado": est.etapa, "aprobacion": snappedf(est.ind("aprobacion"), 0.1), "semilla": "%08X" % est.semilla,
+		"fecha": Time.get_date_string_from_system(true), "trucos": motor.mod.trucos.con_trucos()}, true)
+	r["codigo"] = CodigoDesafio.codigo(DesafioVerificar.carga(motor, datos, CodigoDesafio.huella_datos(datos))) if not datos.is_empty() else DesafioSemanal.verificador(String(r["semana"]), int(r["puntaje"]), String(r["huella"]))
+	return r
 
 
-static func registrar(motor: MotorTurno, maximo: int = 10) -> Dictionary:
+static func registrar(motor: MotorTurno, maximo: int = 10, datos: Dictionary = {}) -> Dictionary:
 	## Anota el intento de una partida de desafío que terminó su primer periodo (una vez por huella: volver a ver el final no lo
 	## repite). Las partidas con trucos no entran. Conserva los `maximo` mejores de cada semana. Devuelve el intento con su lugar
 	## en la semana («lugar»), o {} si no corresponde.
 	if not es_desafio(motor) or motor.estado.ciclo != 1 or MotorTurno.ETAPAS_JUEGO.has(motor.estado.etapa):
 		return {}
-	var r := resultado_de(motor)
+	var r := resultado_de(motor, datos)
 	if bool(r["trucos"]):
 		return {}
 	var lista := leer()
-	if not lista.any(func(x: Dictionary) -> bool: return String(x.get("huella", "")) == String(r["huella"])):
+	var ya := lista.filter(func(x: Dictionary) -> bool: return String(x.get("huella", "")) == String(r["huella"]))
+	if ya.is_empty():
 		lista.append(r)
 	var semana := lista.filter(func(x: Dictionary) -> bool: return String(x["semana"]) == String(r["semana"]))
 	semana.sort_custom(_mejor)
 	var resto := lista.filter(func(x: Dictionary) -> bool: return String(x["semana"]) != String(r["semana"]))
+	var viejas := DesafioSemanal.numero_semana(String(r["semana"])) - SEMANAS_CON_CODIGO
+	for x in resto:
+		if DesafioSemanal.numero_semana(String(x["semana"])) < viejas:
+			(x as Dictionary).erase("codigo")
 	_escribir(resto + semana.slice(0, maxi(1, maximo)))
 	for i in range(semana.size()):
 		if String(semana[i]["huella"]) == String(r["huella"]):
 			r["lugar"] = i + 1
 	return r
+
+
+static func racha(clave: String) -> Dictionary:
+	## {actual, mejor}: semanas seguidas con al menos un intento terminado. La actual cuenta hasta esta semana o, si todavía no la
+	## juegas, hasta la anterior (la racha sigue viva hasta el lunes).
+	var jugadas := {}
+	for x in leer():
+		var n := DesafioSemanal.numero_semana(String(x["semana"]))
+		if n >= 0:
+			jugadas[n] = true
+	var hoy := DesafioSemanal.numero_semana(clave)
+	var desde := hoy if jugadas.has(hoy) else hoy - 1
+	var actual := 0
+	while jugadas.has(desde - actual):
+		actual += 1
+	var nums: Array = jugadas.keys()
+	nums.sort()
+	var mejor := 0
+	var corrida := 0
+	for i in range(nums.size()):
+		corrida = corrida + 1 if i > 0 and int(nums[i]) == int(nums[i - 1]) + 1 else 1
+		mejor = maxi(mejor, corrida)
+	return {"actual": actual, "mejor": mejor, "esta_semana": jugadas.has(hoy)}
 
 
 static func _mejor(a: Dictionary, b: Dictionary) -> bool:
