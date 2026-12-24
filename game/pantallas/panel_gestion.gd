@@ -4,7 +4,7 @@ extends VBoxContainer
 ## Arriba, la fila de HojasGestion abre Hacienda (antes la pestaña «Fondos»), Mundo y Partido en menús propios.
 ## Solo llama al facade MotorTurno; cada acción queda en el guardado por eventos.
 
-const TABS := [["gabinete", "Gabinete"], ["equipo", "Equipo"], ["coalicion", "Coalición"], ["internos", "Internos"], ["ciencia", "Ciencia"], ["nombramientos", "Nombramientos"], ["remocion", "Remover"], ["cambio", "Cambio"]]
+const TABS := [["gabinete", "Gabinete"], ["equipo", "Equipo"], ["coalicion", "Coalición"], ["internos", "Internos"], ["ciencia", "Ciencia"], ["ruta", "Hoja de ruta"], ["nombramientos", "Nombramientos"], ["remocion", "Remover"], ["cambio", "Cambio"]]
 static var pestana: String = "gabinete"
 
 var motor: MotorTurno
@@ -31,13 +31,15 @@ func construir() -> void:
 		tabs = [["coalicion", tr("Coalición")]]
 		pestana = "coalicion"
 	elif motor.estado.etapa != "gobierno":  # la investigación y los nombramientos solo existen gobernando
-		tabs = TABS.filter(func(t: Array) -> bool: return not ["ciencia", "nombramientos", "remocion", "internos", "cambio"].has(t[0]))  # §EP: los internos solo gobernando
-		if ["ciencia", "nombramientos", "remocion", "internos", "cambio"].has(pestana):
+		tabs = TABS.filter(func(t: Array) -> bool: return not ["ciencia", "ruta", "nombramientos", "remocion", "internos", "cambio"].has(t[0]))  # §EP: los internos solo gobernando
+		if ["ciencia", "ruta", "nombramientos", "remocion", "internos", "cambio"].has(pestana):
 			pestana = "gabinete"
 	if not motor.catalogo_leyes.has("tecnologias"):
 		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "ciencia")
 		if pestana == "ciencia":
 			pestana = "gabinete"
+	if not motor.mod.ruta.hay():  # §HR: sin datos o en una época histórica no hay hoja de ruta
+		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "ruta")
 	if not motor.catalogo_leyes.has("adp"):
 		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "nombramientos")
 	if not motor.catalogo_leyes.has("remocion"):  # §EG
@@ -119,6 +121,8 @@ func _pintar() -> void:
 			c = PanelCambioGabinete.crear(motor, avisar, _accion)
 		"ciencia":
 			c = FilasUI.scroll(SeccionCiencia.crear(motor, avisar, _accion))
+		"ruta":
+			c = FilasUI.scroll(SeccionRuta.crear(motor, avisar, _accion))  # §HR
 		_:
 			c = _gabinete()
 	c.set_anchors_preset(Control.PRESET_FULL_RECT)

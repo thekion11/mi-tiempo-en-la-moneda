@@ -1750,6 +1750,55 @@
    "opciones.1.texto": "Close them until further notice",
    "opciones.2.texto": "Ask Metro to take charge"
   },
+  "evt_hr_estado": {
+   "titulo": "Everybody's company gets its first request",
+   "descripcion": "The board of the new company tells you that three leaders of your coalition have sent in CVs. Two are good. The third is somebody's nephew.",
+   "opciones.0.texto": "Open competition for everyone, no exceptions",
+   "opciones.1.texto": "Hire the two good ones and let the nephew wait",
+   "opciones.2.texto": "Hire all three, it is a big company"
+  },
+  "evt_hr_emprende": {
+   "titulo": "A big company wants to buy the small one",
+   "descripcion": "The company that started in a garage gets a huge offer from the largest in its field. The owners want to sell. The workers ask you not to allow it.",
+   "opciones.0.texto": "Let them sell: that is why they built it",
+   "opciones.1.texto": "Let the competition authority decide",
+   "opciones.2.texto": "A fund so the workers can buy a share"
+  },
+  "evt_hr_regiones": {
+   "titulo": "Two regions want the same head office",
+   "descripcion": "Both regions meet the requirements and both have already painted the banner. Whoever loses will remember your name.",
+   "opciones.0.texto": "The poorer one, and you explain it in person to the other",
+   "opciones.1.texto": "Split it: half in each",
+   "opciones.2.texto": "Let the neighbours vote"
+  },
+  "evt_hr_acuerdo": {
+   "titulo": "The photo of the deal",
+   "descripcion": "Everything is signed and only the photo is missing. The opposition wants the centre, so do your allies, and there is only one staircase.",
+   "opciones.0.texto": "The opposition in the centre and you to one side",
+   "opciones.1.texto": "Your allies in the centre, since they brought the votes",
+   "opciones.2.texto": "No photo: publish the text and that is all"
+  },
+  "evt_hr_tranquilos": {
+   "titulo": "The neighbours ask for a gate",
+   "descripcion": "A small street wants to close itself off with a gate. Those inside say they sleep better. Those outside say they now walk eight blocks around it.",
+   "opciones.0.texto": "Closed at night and open by day",
+   "opciones.1.texto": "No gates: more patrols instead",
+   "opciones.2.texto": "Let each municipality decide"
+  },
+  "evt_hr_vida": {
+   "titulo": "A letter from a mother",
+   "descripcion": "A mother writes to you by hand. Her son trains at night in the school gym, and the agreement ends next month. She asks for nothing, she just tells you.",
+   "opciones.0.texto": "Renew every agreement for four years",
+   "opciones.1.texto": "Renew that one and review the rest one by one",
+   "opciones.2.texto": "Hand them to the municipalities with some funding"
+  },
+  "evt_hr_mundo": {
+   "titulo": "Two countries ask you to host",
+   "descripcion": "Two governments that do not speak want to meet in Santiago, in secret and this week. If it goes well, nobody will know it was you. If it goes badly, everyone will.",
+   "opciones.0.texto": "Accept and keep the secret",
+   "opciones.1.texto": "Accept, but announce it",
+   "opciones.2.texto": "Thank them and suggest another city"
+  },
   "evt_vit_sede_carpeta": {
    "titulo": "The bid book",
    "descripcion": "Chile is bidding for the Continental Games. The committee wants to know where people will compete and what happens to the venues once the flame goes out.",

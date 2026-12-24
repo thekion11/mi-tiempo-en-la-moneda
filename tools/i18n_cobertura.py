@@ -87,7 +87,7 @@ FUENTES = {
                             "ley_presupuestos.orientaciones.*.texto", "ley_presupuestos.meta_balance.texto_motivo", "ley_presupuestos.debate.partidas.*.nombre",
                             "ley_presupuestos.debate.demandas.*.texto", "ley_presupuestos.debate.demandas.*.titular",
                             "instituciones.reformas.*.nombre", "instituciones.reformas.*.descripcion", "instituciones.reformas.*.regla_texto",
-                            "tecnologias.catalogo.*.nombre", "tecnologias.catalogo.*.texto", "sistemas_r8.combos.lista.*.nombre", "sistemas_r8.combos.texto_castigo",
+                            "tecnologias.catalogo.*.nombre", "tecnologias.catalogo.*.texto", "hoja_de_ruta.nombre", "hoja_de_ruta.texto_motivo", "hoja_de_ruta.caminos.*.nombre", "hoja_de_ruta.caminos.*.lema", "hoja_de_ruta.caminos.*.gana", "hoja_de_ruta.caminos.*.cuesta", "hoja_de_ruta.pasos.*.nombre", "hoja_de_ruta.pasos.*.texto", "hoja_de_ruta.pasos.*.titular", "sistemas_r8.combos.lista.*.nombre", "sistemas_r8.combos.texto_castigo",
                             "sistemas_r8.tc.texto_motivo", "sistemas_r8.vecinos.texto_motivo", "sistemas_r8.metas.excluyentes.*.texto", "reglas_vigentes.texto_motivo", "instituciones.jefaturas.cargos.*.cargo",
                             "instituciones.jefaturas.perfiles.*.nombre",
                             "desafio_semanal.modificadores.*.nombre", "desafio_semanal.modificadores.*.descripcion",
