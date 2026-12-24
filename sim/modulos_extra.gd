@@ -201,6 +201,7 @@ func amanecer_gobierno() -> void:
 	reglas.amanecer()  # §R8: efectos semanales de las reglas vigentes
 	sistemas.amanecer()  # §R8: combinaciones de cartas, comercio y vecinos
 	LegadoGobierno.amanecer(veto.m)  # §R15: aliados y enemigos de tu gobierno anterior, sus primeras semanas
+	BitacoraLegado.amanecer(veto.m)  # informe del legado: foto de los indicadores cada pocas semanas
 	RellenoGabinete.amanecer(veto.m)  # cuotas de capital devueltas al deshacer la «máxima eficacia»
 
 

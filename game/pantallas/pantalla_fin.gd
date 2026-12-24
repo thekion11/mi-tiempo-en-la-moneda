@@ -309,6 +309,7 @@ func _ready() -> void:
 		sec.pressed.connect(func() -> void: senal.emit())
 		fila.add_child(sec)
 	add_child(fila)
+	CinematicaLegado.una_vez(self, motor)  # dueño, 24-dic-2026: el legado se ve épico (una vez por gobierno cerrado; se salta con un toque)
 
 
 static func _secundario(b: Button) -> Button:
