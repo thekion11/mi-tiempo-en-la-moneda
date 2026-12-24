@@ -78,6 +78,7 @@ func _init() -> void:
 	# Desde el 14-dic-2026 el evento al azar comparte el cupo de la semana con las agendas y las voces regionales (sim/ritmo_eventos.gd):
 	# sale menos que antes (unos 9 por mandato, antes unos 39), así que el mínimo para medir las invariantes baja de 500 a 150.
 	# Desde la ronda 7 (15-dic) el exterior también toma parte del cupo (cuota 0,09; azar 0,19): unos 7 por mandato, mínimo 100.
-	_check(aleatorios > 100, "se observaron suficientes eventos aleatorios (%d)" % aleatorios)
+	# Desde la ronda 14 (22-dic) los conflictos (movilizaciones y casos) toman cuota del cupo (0,15; azar 0,10): unos 3 por mandato, mínimo 50.
+	_check(aleatorios > 50, "se observaron suficientes eventos aleatorios (%d)" % aleatorios)
 	print("test_director_invariantes: ", "OK (%d gobiernos, %d eventos aleatorios)" % [gobiernos, aleatorios] if _fallos == 0 else "%d fallos" % _fallos)
 	quit(1 if _fallos > 0 else 0)

@@ -52,9 +52,9 @@ static func rol_de(f: Dictionary) -> String:
 	return "ministro"
 
 
-static func nombre_arco(tipo: String) -> String:
-	## Nombre corto del arco para los motivos («el escándalo», «la renuncia»…).
-	return String(_l().get("arcos", {}).get(tipo, {}).get("nombre", tipo))
+static func nombre_arco(tipo: String, es: bool = false) -> String:
+	## Nombre corto del arco para los motivos («el escándalo», «la renuncia»…); `es`: del original en español (para el estado).
+	return String((FichasPersonajes.lineas_es() if es else _l()).get("arcos", {}).get(tipo, {}).get("nombre", tipo))
 
 
 static func texto_opcion(tipo: String, oid: String) -> String:
@@ -162,16 +162,20 @@ static func evento_arco(m: MotorTurno, tipo: String, id: String) -> Dictionary:
 	## Título y descripción del aviso de un arco, con la frase del personaje. {titulo, descripcion}.
 	var f := m.mod.profundidad.ficha(id)
 	var a: Dictionary = _l().get("arcos", {}).get(tipo, {})
+	var a_es: Dictionary = FichasPersonajes.lineas_es().get("arcos", {}).get(tipo, {})
 	var k := _clave(m, id, "arco:" + tipo)
 	var suf := "_otro" if String(f.get("tipo", "")) == "otro" and a.has("titulo_otro") else ""
 	var tit := _llenar(_elegir(a.get("titulo" + suf, []), k), f, {})
+	var tit_es := _llenar(_elegir(a_es.get("titulo" + suf, []), k), f, {})  # para el estado (MotorRedes.foto): no cambia con el idioma
 	var desc := _llenar(_elegir(a.get("descripcion" + suf, []), k + "d"), f, {})
 	var dicho := _llenar(_elegir(a.get("linea", []), k + "l"), f, {})
 	if tit == "":
 		tit = "%s: %s" % [String(f.get("nombre", id)), tipo]
+	if tit_es == "":
+		tit_es = "%s: %s" % [String(f.get("nombre", id)), tipo]
 	if dicho != "":
 		desc = "%s «%s»" % [desc, dicho]
-	return {"titulo": tit, "descripcion": desc.strip_edges()}
+	return {"titulo": tit, "titulo_es": tit_es, "descripcion": desc.strip_edges()}
 
 
 const ANIMO_TEXTO := {"neutral": "en calma", "contento": "con buen ánimo", "molesto": "con molestia", "preocupado": "con preocupación"}

@@ -1,5 +1,5 @@
 {
- "nota": "V3-03. Catálogo de empresas del Estado de Chile (control total y parcial). Nombres y control según fuentes oficiales; resultado_anual_ilustrativo en puntos fiscales (1 punto ≈ 0,1 % del PIB ≈ US$ 330 M) y dotación aproximada son CIFRAS ILUSTRATIVAS redondeadas, no datos contables. participacion_estado en % del capital (Fisco, CORFO o la matriz estatal).",
+ "nota": "V3-03. Catálogo de empresas del Estado de Chile (control total y parcial). Nombres y control según fuentes oficiales; resultado_anual_ilustrativo en puntos fiscales (1 punto ≈ 0,1 % del PIB ≈ US$ 330 M) y dotación aproximada son CIFRAS ILUSTRATIVAS redondeadas, no datos contables. participacion_estado en % del capital (Fisco, CORFO o la matriz estatal). regiones (r12, 16-dic-2026): regiones donde la empresa tiene sus operaciones principales (divisiones, refinerías, puertos, redes), según sus memorias; lista vacía = presencia nacional sin foco regional.",
  "unidad_resultado": "puntos_fiscales",
  "cifras_ilustrativas": true,
  "fecha_corte": "2024-12-31",
@@ -12,6 +12,13 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_mineria",
    "ligada_a": "cobre",
+   "regiones": [
+    "antofagasta",
+    "atacama",
+    "valparaiso",
+    "metropolitana",
+    "ohiggins"
+   ],
    "resultado_anual_ilustrativo": 5.0,
    "dotacion": 17000,
    "fuente": "codelco_memoria_2024"
@@ -24,6 +31,11 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_energia",
    "ligada_a": "petroleo",
+   "regiones": [
+    "magallanes",
+    "biobio",
+    "valparaiso"
+   ],
    "resultado_anual_ilustrativo": 0.8,
    "dotacion": 3300,
    "fuente": "enap_memoria_2024"
@@ -36,6 +48,11 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_mineria",
    "ligada_a": "cobre",
+   "regiones": [
+    "antofagasta",
+    "atacama",
+    "coquimbo"
+   ],
    "resultado_anual_ilustrativo": -0.3,
    "dotacion": 1700,
    "fuente": "enami_memoria_2024"
@@ -48,6 +65,7 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_hacienda",
    "ligada_a": null,
+   "regiones": [],
    "resultado_anual_ilustrativo": 1.8,
    "dotacion": 13000,
    "fuente": "bancoestado_memoria_2024"
@@ -60,6 +78,7 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_segegob",
    "ligada_a": null,
+   "regiones": [],
    "resultado_anual_ilustrativo": -0.05,
    "dotacion": 800,
    "fuente": "tvn_memoria_2024"
@@ -72,6 +91,11 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_defensa",
    "ligada_a": null,
+   "regiones": [
+    "valparaiso",
+    "biobio",
+    "magallanes"
+   ],
    "resultado_anual_ilustrativo": 0.05,
    "dotacion": 3500,
    "fuente": "defensa_empresas_2024"
@@ -84,6 +108,9 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_defensa",
    "ligada_a": null,
+   "regiones": [
+    "metropolitana"
+   ],
    "resultado_anual_ilustrativo": 0.0,
    "dotacion": 1000,
    "fuente": "defensa_empresas_2024"
@@ -96,6 +123,9 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_defensa",
    "ligada_a": null,
+   "regiones": [
+    "metropolitana"
+   ],
    "resultado_anual_ilustrativo": 0.0,
    "dotacion": 800,
    "fuente": "defensa_empresas_2024"
@@ -108,6 +138,7 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_transportes",
    "ligada_a": null,
+   "regiones": [],
    "resultado_anual_ilustrativo": -1.0,
    "dotacion": 1400,
    "fuente": "sep_memoria_2024"
@@ -120,6 +151,9 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_transportes",
    "ligada_a": null,
+   "regiones": [
+    "valparaiso"
+   ],
    "resultado_anual_ilustrativo": -0.1,
    "dotacion": 450,
    "fuente": "efe_memoria_2024"
@@ -132,6 +166,11 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_transportes",
    "ligada_a": null,
+   "regiones": [
+    "metropolitana",
+    "ohiggins",
+    "maule"
+   ],
    "resultado_anual_ilustrativo": -0.1,
    "dotacion": 700,
    "fuente": "efe_memoria_2024"
@@ -144,6 +183,10 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_transportes",
    "ligada_a": null,
+   "regiones": [
+    "biobio",
+    "araucania"
+   ],
    "resultado_anual_ilustrativo": -0.05,
    "dotacion": 350,
    "fuente": "efe_memoria_2024"
@@ -156,6 +199,9 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_transportes",
    "ligada_a": null,
+   "regiones": [
+    "metropolitana"
+   ],
    "resultado_anual_ilustrativo": -0.5,
    "dotacion": 4628,
    "fuente": "sep_memoria_2024"
@@ -168,6 +214,7 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_transportes",
    "ligada_a": null,
+   "regiones": [],
    "resultado_anual_ilustrativo": -0.02,
    "dotacion": 4682,
    "fuente": "sep_memoria_2024"
@@ -180,6 +227,9 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_hacienda",
    "ligada_a": null,
+   "regiones": [
+    "metropolitana"
+   ],
    "resultado_anual_ilustrativo": 0.0,
    "dotacion": 276,
    "fuente": "sep_memoria_2024"
@@ -192,6 +242,7 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_hacienda",
    "ligada_a": null,
+   "regiones": [],
    "resultado_anual_ilustrativo": 0.03,
    "dotacion": 55,
    "fuente": "sep_memoria_2024"
@@ -204,6 +255,9 @@
    "participacion_estado": 72.6,
    "ministerio_relacionado": "min_hacienda",
    "ligada_a": null,
+   "regiones": [
+    "tarapaca"
+   ],
    "resultado_anual_ilustrativo": 0.03,
    "dotacion": 300,
    "fuente": "sep_memoria_2024"
@@ -216,6 +270,7 @@
    "participacion_estado": 97.2,
    "ministerio_relacionado": "min_agricultura",
    "ligada_a": null,
+   "regiones": [],
    "resultado_anual_ilustrativo": 0.0,
    "dotacion": 10,
    "fuente": "sep_memoria_2024"
@@ -228,6 +283,7 @@
    "participacion_estado": 99.0,
    "ministerio_relacionado": "min_obras",
    "ligada_a": null,
+   "regiones": [],
    "resultado_anual_ilustrativo": 0.04,
    "dotacion": 30,
    "fuente": "sep_memoria_2024"
@@ -240,6 +296,7 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_hacienda",
    "ligada_a": null,
+   "regiones": [],
    "resultado_anual_ilustrativo": 0.0,
    "dotacion": 5,
    "fuente": "sep_memoria_2024"
@@ -252,6 +309,9 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_hacienda",
    "ligada_a": null,
+   "regiones": [
+    "valparaiso"
+   ],
    "resultado_anual_ilustrativo": -0.01,
    "dotacion": 108,
    "fuente": "sep_memoria_2024"
@@ -264,6 +324,9 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_transportes",
    "ligada_a": null,
+   "regiones": [
+    "arica"
+   ],
    "resultado_anual_ilustrativo": 0.01,
    "dotacion": 60,
    "fuente": "sep_memoria_2024"
@@ -276,6 +339,9 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_transportes",
    "ligada_a": null,
+   "regiones": [
+    "tarapaca"
+   ],
    "resultado_anual_ilustrativo": 0.02,
    "dotacion": 60,
    "fuente": "sep_memoria_2024"
@@ -288,6 +354,9 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_transportes",
    "ligada_a": null,
+   "regiones": [
+    "antofagasta"
+   ],
    "resultado_anual_ilustrativo": 0.03,
    "dotacion": 70,
    "fuente": "sep_memoria_2024"
@@ -300,6 +369,9 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_transportes",
    "ligada_a": null,
+   "regiones": [
+    "coquimbo"
+   ],
    "resultado_anual_ilustrativo": 0.0,
    "dotacion": 30,
    "fuente": "sep_memoria_2024"
@@ -312,6 +384,9 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_transportes",
    "ligada_a": null,
+   "regiones": [
+    "valparaiso"
+   ],
    "resultado_anual_ilustrativo": 0.03,
    "dotacion": 90,
    "fuente": "sep_memoria_2024"
@@ -324,6 +399,9 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_transportes",
    "ligada_a": null,
+   "regiones": [
+    "valparaiso"
+   ],
    "resultado_anual_ilustrativo": 0.08,
    "dotacion": 110,
    "fuente": "sep_memoria_2024"
@@ -336,6 +414,9 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_transportes",
    "ligada_a": null,
+   "regiones": [
+    "biobio"
+   ],
    "resultado_anual_ilustrativo": 0.01,
    "dotacion": 50,
    "fuente": "sep_memoria_2024"
@@ -348,6 +429,9 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_transportes",
    "ligada_a": null,
+   "regiones": [
+    "loslagos"
+   ],
    "resultado_anual_ilustrativo": 0.01,
    "dotacion": 30,
    "fuente": "sep_memoria_2024"
@@ -360,6 +444,9 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_transportes",
    "ligada_a": null,
+   "regiones": [
+    "aysen"
+   ],
    "resultado_anual_ilustrativo": 0.0,
    "dotacion": 25,
    "fuente": "sep_memoria_2024"
@@ -372,6 +459,9 @@
    "participacion_estado": 100,
    "ministerio_relacionado": "min_transportes",
    "ligada_a": null,
+   "regiones": [
+    "magallanes"
+   ],
    "resultado_anual_ilustrativo": 0.01,
    "dotacion": 40,
    "fuente": "sep_memoria_2024"
@@ -384,6 +474,9 @@
    "participacion_estado": 5,
    "ministerio_relacionado": "min_economia",
    "ligada_a": null,
+   "regiones": [
+    "metropolitana"
+   ],
    "resultado_anual_ilustrativo": 0.01,
    "dotacion": 2000,
    "fuente": "sep_memoria_2024"
@@ -396,6 +489,10 @@
    "participacion_estado": 5,
    "ministerio_relacionado": "min_economia",
    "ligada_a": null,
+   "regiones": [
+    "valparaiso",
+    "coquimbo"
+   ],
    "resultado_anual_ilustrativo": 0.0,
    "dotacion": 1000,
    "fuente": "sep_memoria_2024"
@@ -408,6 +505,11 @@
    "participacion_estado": 5,
    "ministerio_relacionado": "min_economia",
    "ligada_a": null,
+   "regiones": [
+    "biobio",
+    "ohiggins",
+    "nuble"
+   ],
    "resultado_anual_ilustrativo": 0.0,
    "dotacion": 1300,
    "fuente": "sep_memoria_2024"
@@ -420,6 +522,10 @@
    "participacion_estado": 5,
    "ministerio_relacionado": "min_economia",
    "ligada_a": null,
+   "regiones": [
+    "loslagos",
+    "losrios"
+   ],
    "resultado_anual_ilustrativo": 0.0,
    "dotacion": 500,
    "fuente": "sep_memoria_2024"
@@ -432,6 +538,9 @@
    "participacion_estado": 50,
    "ministerio_relacionado": "min_mineria",
    "ligada_a": "litio",
+   "regiones": [
+    "antofagasta"
+   ],
    "resultado_anual_ilustrativo": 0.0,
    "dotacion": 0,
    "fuente": "novandino_2025"

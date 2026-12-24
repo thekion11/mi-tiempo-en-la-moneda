@@ -4,7 +4,7 @@ extends Control
 signal nueva
 signal continuar
 signal repetir
-signal desafio(partido: Dictionary, semilla: int)  # desafío de la semana (idea 8 del dueño)
+signal desafio(partido: Dictionary, semilla: int)  # desafío de la semana (idea 8 del dueño) y modo historia (ronda 13): partido escrito y semilla fija
 signal gobernar  # R2-interfaz: «Saltar al gobierno», partida que empieza en la semana 1 de gobierno (InicioRapido)
 signal muestra  # Fondo Audiovisual, punto 2: partida de muestra en el año 3 (PartidaMuestra)
 
@@ -50,7 +50,8 @@ func _ready() -> void:
 	col.add_child(marca)
 	col.add_child(Tema.etiqueta_corta("Mis Años\nen La Moneda", 46, Tema.TEXTO, true))  # 46 pt: no necesita crecer con «Texto grande»
 	col.add_child(_cinta())
-	col.add_child(Tema.etiqueta("Funda tu partido, gana la elección y gobierna cuatro años, una semana por turno.", 14, Tema.TEXTO_SUAVE))
+	if not Tema.pantalla_baja():  # teléfono bajo: la fila del modo historia (ronda 13) ocupa su lugar y el aviso legal sigue a la vista
+		col.add_child(Tema.etiqueta("Funda tu partido, gana la elección y gobierna cuatro años, una semana por turno.", 14, Tema.TEXTO_SUAVE))
 	var esp := Control.new()
 	esp.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.add_child(esp)
@@ -77,6 +78,16 @@ func _ready() -> void:
 			c.add_theme_stylebox_override(e, Tema.caja_degradada(Color("#1B4F78") if e == "normal" else Color("#22608F"), Color("#0F2F4A"), 25, Color("#4C84AE"), 2))
 		c.pressed.connect(func() -> void: continuar.emit())
 		col.add_child(c)
+	var mh := Tema.boton_secundario(Idioma.t("Modo historia: un año con objetivos"), Tema.ORO)  # ronda 13 («Súmalas todas»): escenarios de un año
+	mh.name = "ModoHistoria"
+	mh.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mh.pressed.connect(func() -> void:
+		var ph := PantallaHistoria.new()
+		ph.datos = datos
+		ph.hay_guardado = hay_guardado
+		ph.jugar.connect(func(p: Dictionary, s: int) -> void: desafio.emit(p, s))  # misma vía que el desafío: partido escrito y semilla fija
+		add_child(ph))
+	col.add_child(mh)
 	var rp := Tema.boton_secundario(tr("Partida rápida (como la última vez)") if hay_ultima else tr("Partida rápida"))
 	rp.pressed.connect(func() -> void: repetir.emit())
 	rp.size_flags_horizontal = Control.SIZE_EXPAND_FILL

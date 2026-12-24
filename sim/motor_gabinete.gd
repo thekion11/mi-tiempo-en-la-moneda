@@ -62,12 +62,24 @@ func tiene_ministerio(slot: String) -> bool:
 
 
 func de_ministerio(slot: String) -> String:
-	## Id del ministro que ocupa un cargo ('' si está vacío).
+	## Id del ministro que ocupa un cargo ('' si está vacío): el primero del gabinete con ese cargo (mapa armado una vez por gabinete).
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
-	for id in _m.estado.gabinete:
-		if slot_de(id) == slot:
-			return id
-	return ""
+	var gab := _m.estado.gabinete
+	var firma := gab.hash()
+	if firma != _firma_dm or not is_same(_m.catalogo_ministros, _dm_cat):
+		_firma_dm = firma
+		_dm_cat = _m.catalogo_ministros
+		_dm = {}
+		for id in gab:
+			var s := slot_de(id)
+			if not _dm.has(s):
+				_dm[s] = id
+	return _dm.get(slot, "")
+
+
+var _firma_dm: int = -1  # r14-rendimiento: cargo -> ministro del gabinete, válido mientras no cambie el gabinete (~20 consultas por semana)
+var _dm: Dictionary = {}
+var _dm_cat: Dictionary = {}
 
 
 func afinidad(id: String) -> float:

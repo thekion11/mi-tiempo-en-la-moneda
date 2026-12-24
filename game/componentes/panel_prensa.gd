@@ -62,7 +62,12 @@ static func estilo(motor: MotorTurno, medio: String) -> String:
 
 
 static func texto_titular(motor: MotorTurno, t: Dictionary) -> String:
-	## Titular ya armado de un medio (TextosPrensa con el estilo del medio).
+	## Titular ya armado de un medio (TextosPrensa con el estilo del medio). La «ref» del estado va en español (no cambia con el
+	## idioma): se traduce aquí, antes de ponerla en la plantilla.
+	var r := String(t.get("ref", ""))
+	if r != "" and not r.begins_with("@") and Idioma.ref(r) != r:
+		t = t.duplicate()
+		t["ref"] = Idioma.ref(r)
 	return TextosPrensa.titular(t, estilo(motor, String(t["medio"])))
 
 
@@ -83,6 +88,8 @@ static func _llenar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable)
 		_llenar(col, motor, al_cambiar)
 		if aviso != "" and al_cambiar.is_valid():
 			al_cambiar.call(aviso)  # la pantalla del día refresca movimientos y caja y muestra el aviso
+	if motor.mod.nemesis.visible():  # rival con nombre (r13): su fuerza y su declaración, arriba de la portada
+		col.add_child(TarjetaRival.crear(motor))
 	var ed := motor.mod.prensa.ultima()
 	if ed.is_empty():
 		col.add_child(FilasUI.vacio(Idioma.t("La prensa publica su primera edición al empezar la semana de gobierno."), "people"))

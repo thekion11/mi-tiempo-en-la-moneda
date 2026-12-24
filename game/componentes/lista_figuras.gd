@@ -167,7 +167,7 @@ static func _detalle(c: VBoxContainer, capa: Control, esc: Dictionary, o: Dictio
 static func explorar(padre: Control, al_jugar: Callable) -> Control:
 	## «Personajes»: todas las figuras por época (EpocaFiguras.por_epoca). En la ficha, cada gobierno donde se puede jugar; al tocar uno,
 	## llama a `al_jugar(gobierno, figura)` y se cierra.
-	var par := _capa(padre, "Personajes")
+	var par := _capa(padre, "Personajes")  # i18n: no (nombre de nodo)
 	var capa: ColorRect = par[0]
 	var c: VBoxContainer = par[1]
 	var grupos := EpocaFiguras.por_epoca()
