@@ -141,7 +141,8 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 	if region_id != "" and not _m.regiones.pesos.has(region_id):
 		return {"ok": false, "razon": "region_invalida"}
 	if delegada and (ministro_id == "" or e.delegadas_turno >= int(_m.catalogo_leyes["delegacion"]["max_por_turno"])):
-		return _m.gabinete.validar_delegacion(ministro_id)  # la razón del rechazo (la etapa y el gabinete ya se comprobaron arriba)
+		var v := _m.gabinete.validar_delegacion(ministro_id)  # la razón del rechazo (la etapa y el gabinete ya se comprobaron arriba)
+		if not bool(v["ok"]): return v
 	var carta: Dictionary = e.mano[idx]
 	var costo := int(_m.catalogo_leyes["delegacion"].get("costo_mov", 0)) if delegada else costo_carta(carta, ministro_id)  # R1-equilibrio: delegar cuesta poco, no nada
 	if costo > e.pa_actual:
