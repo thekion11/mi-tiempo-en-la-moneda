@@ -74,7 +74,7 @@ static func crear(motor: MotorTurno, t: Dictionary, texto: String, grande: bool,
 	v.add_child(_mancheta(medio, est, grande, semana))
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 6)
-	var tipo := _etq(_rotulo(est), TitularDiario.fuente_cabecera(), 10, acento(est) if est != "tabloide" else Tema.TINTA)
+	var tipo := _etq(_rotulo(est), TitularDiario.fuente_cabecera(), 10, Tema.TINTA if est == "tabloide" else (Tema.ORO.darkened(0.5) if est == "economico" else acento(est)))  # oro oscuro: contraste sobre el papel
 	tipo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tipo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	fila.add_child(tipo)
