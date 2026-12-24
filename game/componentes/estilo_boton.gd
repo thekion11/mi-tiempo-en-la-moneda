@@ -100,7 +100,7 @@ static func tarjeta(b: Button) -> void:
 	## Botón-tarjeta: degradado de panel con filo azul, dorado al tocar.
 	degradado(b, Color("#1A4C73"), Color("#133C5C"), 16, Color("#2E6490"), 1)
 	if not _cajas.has("tarjeta"):
-		_cajas["tarjeta"] = _bajar(caja_degradada(Color("#133C5C"), Color("#0F3150"), 16, Tema.ORO, 2))
+		_cajas["tarjeta"] = _bajar(caja_degradada(Color("#133C5C"), FilasUI.HONDO, 16, Tema.ORO, 2))
 	b.add_theme_stylebox_override("pressed", _cajas["tarjeta"])
 
 

@@ -126,7 +126,7 @@ static func ficha(texto: String, color: Color, icono: String = "") -> PanelConta
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	h.add_theme_constant_override("separation", 4)
 	if icono != "":
-		h.add_child(CarreraIcono.crear(icono, color, 13.0))
+		h.add_child(CarreraIcono.crear(icono, color, 12.0))
 	h.add_child(Tema.etiqueta_corta(texto, Tema.tam_corta(11), color.lerp(Tema.CREMA, 0.35), false, 600))
 	p.add_child(h)
 	return p

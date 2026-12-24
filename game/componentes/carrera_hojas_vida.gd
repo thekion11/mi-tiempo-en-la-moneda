@@ -35,7 +35,8 @@ static func gobierno(v: CarreraVida, datos: Dictionary, hacer: Callable) -> Arra
 		var l2 := Idioma.t("Postular") if ok else CarreraTextos.razon(v, String(r["razon"]))
 		if String(sv["regula"]) != "":
 			l2 += " · " + CarreraTextos.tr_f("fiscaliza: %s", [CarreraHistoria3.sector(v, String(sv["regula"])).to_lower()])
-		var b := CarreraHojas.fila([[Idioma.t(String(sv["nombre"])), 14, Tema.ORO if ok else Tema.TEXTO, true], [l2, 11, Tema.TEXTO_SUAVE]], ok, hacer.bind(func() -> Dictionary: return CarreraAdp.postular(v, String(s))), 56.0, "gestion")
+		var postular := hacer.bind(func() -> Dictionary: return CarreraAdp.postular(v, String(s)))
+		var b := CarreraHojas.fila([[Idioma.t(String(sv["nombre"])), 14, Tema.ORO if ok else Tema.TEXTO, true], [l2, 11, Tema.TEXTO_SUAVE]], ok, postular, 56.0, "gestion")
 		b.name = "Concurso_%s" % s
 		adp.add_child(b)
 	out.append(FilasUI.tarjeta(CarreraHojas._margen(adp)))
