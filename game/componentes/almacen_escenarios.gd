@@ -179,6 +179,8 @@ static func importar(txt: String, datos: Dictionary) -> Dictionary:
 	var e: Variant = desde_texto(txt)
 	if not (e is Dictionary):
 		return {"ok": false, "errores": [tr_es("El texto no es un escenario: pega el texto completo, desde la primera llave, o el código corto que empieza con MAM1:.")], "escenario": {}}
+	if String((e as Dictionary).get("formato", "")) == DesafioVerificar.FORMATO:  # el código del resultado de un desafío, no un escenario
+		return {"ok": false, "errores": [tr_es("Ese código es el resultado de un desafío de la semana: pégalo en Desafío de la semana › Tabla de la semana.")], "escenario": {}}
 	var errs := Escenario.errores(e, datos)
 	if not errs.is_empty():
 		return {"ok": false, "errores": errs, "escenario": e}

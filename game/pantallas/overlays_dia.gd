@@ -304,8 +304,8 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 			cab = Idioma.t("INFORME ECONÓMICO · %s") % String(ev["hora"])
 		cuerpo.add_child(_centrada(cab, 11, Tema.ORO, true) if ev.has("escena") else CategoriaEvento.insignia(ev, String(ev["hora"])))  # R2: ícono y color por categoría
 		cuerpo.add_child(_centrada(Idioma.t(String(ev["titulo"])), 24, Tema.TEXTO, true))
-		if String(ev.get("duracion", "")) != "":  # #155: cuántas semanas dura o tarda su efecto (DuracionEfecto)
-			cuerpo.add_child(_centrada(String(ev["duracion"]), 12, Tema.ORO, false, 600))
+		for t in TextosEvento.sublineas(ev):  # §C5-3: qué crisis sigue y su capítulo; #155: cuántas semanas dura o tarda su efecto
+			cuerpo.add_child(_centrada(t, 12, Tema.ORO, false, 600))
 		var pj_v: Variant = ev.get("personaje", {})  # agenda del elenco ampliado: su cara, nombre, cargo y lo que dice
 		var pj: Dictionary = pj_v if pj_v is Dictionary else {}  # los arcos traen solo el id (su cara va en su propia tarjeta)
 		if not pj.is_empty():
@@ -319,11 +319,11 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 		if v == null:  # R2-interfaz: descripción, luego opciones y al final los efectos (antes el efecto iba primero, P11)
 			var ef: Variant = ev.get("efectos", null)
 			var decide: bool = ev.get("opciones", null) != null
-			var desc := Idioma.t(String(ev["descripcion"])).trim_prefix(String(pj.get("rol", "\n")) + ". ")  # el cargo ya va en la burbuja
+			var desc := TextosEvento.descripcion(ev).trim_prefix(String(pj.get("rol", "\n")) + ". ")  # el cargo ya va en la burbuja
 			if desc != "":  # la hoja de «lo que pasó» tras decidir trae solo la historia
 				cuerpo.add_child(_centrada(descripcion_limpia(Idioma.t(String(ev["titulo"])), desc), 13, Tema.TEXTO_SUAVE))
 			if String(ev.get("historia", "")) != "":  # hecho de una época (EscenarioEventos): lo que pasó en la realidad
-				cuerpo.add_child(_centrada(Idioma.t("Lo que pasó: %s") % String(ev["historia"]), 13, Tema.CREMA))
+				cuerpo.add_child(_centrada(Idioma.t("Lo que pasó: %s") % Idioma.t(String(ev["historia"])), 13, Tema.CREMA))
 			if ef != null and not ef.is_empty():
 				cuerpo.add_child(_fila_efectos(ef))
 			if ev.has("informe"):  # informe trimestral de la economía (§CL): tabla, meta de inflación y proyección

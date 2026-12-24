@@ -79,6 +79,12 @@ static func definicion(i: int) -> String:
 	return "%s: %s" % [Idioma.t(String(t[0])), Idioma.t(String(t[1]))]
 
 
+static func con_fuente(i: int) -> String:
+	## La definición y, si el término es de una ley o de una institución, su fuente (§C5-5).
+	var f := FuenteIndicador.de_termino(String(TERMINOS[i][0]))
+	return definicion(i) + ("\n" + f if f != "" else "")
+
+
 static func marcar(raiz: Node) -> int:
 	## Recorre las etiquetas de `raiz` y engancha el glosario en las que nombran un término. Devuelve cuántas marcó.
 	if raiz == null or not is_instance_valid(raiz):
@@ -186,8 +192,8 @@ static func mostrar(l: Control, i: int, donde: Vector2) -> CanvasLayer:
 	capa.add_child(fondo)
 	var tarjeta := PanelContainer.new()
 	tarjeta.add_theme_stylebox_override("panel", Tema.caja(Tema.CREMA, 10, Tema.ORO, 2))
-	var txt := Tema.etiqueta(definicion(i), 13, Tema.TINTA, false, 600)
-	txt.accessibility_name = definicion(i)
+	var txt := Tema.etiqueta(con_fuente(i), 13, Tema.TINTA, false, 600)
+	txt.accessibility_name = con_fuente(i)
 	tarjeta.add_child(txt)
 	var area := l.get_viewport_rect().size
 	var ancho := minf(area.x - 24.0, 420.0)

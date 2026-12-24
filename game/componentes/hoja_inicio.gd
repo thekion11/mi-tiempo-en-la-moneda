@@ -147,6 +147,12 @@ static func abrir(padre: Control, esc: Dictionary, al_elegir: Callable, modos: D
 		c.add_child(qc)
 	var antes := c.get_child_count()
 	_modos(c, capa, esc, modos, al_elegir)
+	var dil := DilemaEntrada.tarjeta(esc, func() -> void:  # §C5-4: la primera decisión del escenario, y entrar directo a ella
+		capa.queue_free()
+		FlujoEscenarios.directo = true
+		al_elegir.call(con_inicio(esc, "gobierno")))
+	if dil != null:
+		c.add_child(dil)
 	var con_modos := c.get_child_count() > antes  # en las épocas los modos van primero: el juego libre no se destaca en dorado
 	var sug := sugerido(esc)
 	var primero: Button = null
@@ -174,6 +180,8 @@ static func abrir(padre: Control, esc: Dictionary, al_elegir: Callable, modos: D
 	cerrar.name = "CancelarInicio"
 	cerrar.pressed.connect(capa.queue_free)
 	c.add_child(cerrar)
+	if dil != null:
+		primero = dil.find_child("DecidirYa", true, false) as Button
 	if Disposicion.escritorio and primero != null:  # con teclado, Enter elige la sugerencia
 		primero.grab_focus.call_deferred()
 	return capa

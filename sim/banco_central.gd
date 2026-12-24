@@ -236,7 +236,7 @@ func amanecer() -> void:
 	if not ec.tiene("tasa") or not ec.tiene("inflacion"):
 		return
 	var st := _st()
-	var sem := _m.eventos.semana_abs()
+	var sem := e.dias_carrera / e.dias_por_turno + e.turno_actual  # = semana_abs()
 	var x: Dictionary = c["expectativas"]
 	var cr: Dictionary = c["credibilidad"]
 	var gasto := _gasto(_m, st)
@@ -244,7 +244,8 @@ func amanecer() -> void:
 			+ float(x["por_inflacion"]) * (ec.valor("inflacion") - float(c["meta"])) - float(x["reversion"]) * float(st["exp"]) \
 			- float(x["por_credibilidad"]) * (float(st["cred"]) - float(cr["base"]))
 	st["exp"] = clampf(float(st["exp"]) + d, 0.0, float(x["max"]))  # = _expectativas(st, d)
-	st["cred"] = float(st["cred"]) + (float(cr["base"]) - float(st["cred"])) * float(cr["reversion"])
+	var cred := float(st["cred"])
+	st["cred"] = cred + (float(cr["base"]) - cred) * float(cr["reversion"])
 	if not (st["ancla"] as Dictionary).is_empty():
 		_ancla(_m, st, gasto, sem)
 	ec.ajustar({"inflacion": float(st["exp"]) * float(x["traspaso_inflacion"])})
@@ -252,7 +253,8 @@ func amanecer() -> void:
 	var brecha := ec.valor("tasa") - ec.media("tasa")  # (= neutral()) fuera de una banda alrededor de la neutral (dentro de ella la tasa no se siente)
 	brecha = signf(brecha) * maxf(0.0, absf(brecha) - float(ef["banda"]))
 	var causa := String(c["texto_motivo_tasa"])
-	var ap := clampf(float(ef["aprobacion_por_punto"]) * brecha, -float(ef["tope_aprobacion"]), float(ef["tope_aprobacion"]))
+	var tope := float(ef["tope_aprobacion"])
+	var ap := clampf(float(ef["aprobacion_por_punto"]) * brecha, -tope, tope)
 	if not is_zero_approx(ap):
 		_m.fx.delta_aprobacion(ap, "")
 		_m.fx.anotar("aprobacion", causa, ap)
@@ -271,10 +273,14 @@ func _gasto(_m: MotorTurno, st: Dictionary) -> float:
 	st["cur"] = reg.size()
 	var pos: Array = _m.mod.reg_idx.al_dia(reg).de("carta")
 	var g := 0.0
+	if pos.is_empty() or pos[-1] < desde:
+		return g
+	var cpi := _m._cartas_por_id
+	var legal := _m.legal
 	for k in range(IndiceRegistro.desde_pos(pos, desde), pos.size()):
-		var carta: Dictionary = _m._cartas_por_id.get(String(reg[pos[k]]["detalle"]["id"]), _NADA)
+		var carta: Dictionary = cpi.get(reg[pos[k]]["detalle"]["id"], _NADA)
 		if not carta.is_empty():
-			g += _m.legal.costo_fiscal_carta(carta)
+			g += legal.costo_fiscal_carta(carta)
 	return g
 
 
@@ -332,8 +338,9 @@ func _consejo(_m: MotorTurno, st: Dictionary, sem: int) -> void:
 			st["vac"] = {}
 			_m.estado.registrar_accion("banco_central", {"fase": "vacante_sin_nombrar"}, true)
 		return
-	for i in range((st["cons"] as Array).size()):
-		if int(st["cons"][i]["fin"]) <= sem:
+	var cons: Array = st["cons"]
+	for i in range(cons.size()):
+		if int(cons[i]["fin"]) <= sem:
 			var nombres: Array = k["candidatos"]
 			var h := Huella.fnv32("%d:%d:bc_cands" % [_m.estado.semilla, sem])
 			var cands := {}
