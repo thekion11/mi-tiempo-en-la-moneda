@@ -135,7 +135,7 @@ func _ready() -> void:
 			detalle = tr("Completaste el año del escenario «%s» con %s %% de aprobación.") % [Idioma.t(String(ModoHistoria.escenario(datos["leyes"], ModoHistoria.id_de(est)).get("nombre", ""))), Tema.dec(float(r.get("aprobacion", 0.0)))]
 		_:
 			detalle = tr("Completaste %s con %s %% de aprobación.") % [tr("tu año de gobierno (partida corta)") if motor.mandato.es_corta() else (tr("los 4 años") if motor.mandato.turnos_mandato() == 208 else tr("tu mandato")), Tema.dec(float(r.get("aprobacion", 0.0)))]
-			detalle += " " + nota_mandato(est.cartas_ejecutadas.has("reforma_reeleccion"))
+			detalle += " " + nota_mandato(motor.mod.reeleccion.vigente()) + ReeleccionTextos.nota_fin(motor)  # §R19: tope y derogación
 	if sobrio and FinLegitimidad.detalle(motor) != "":
 		detalle = FinLegitimidad.detalle(motor)
 	if not fh.is_empty():
@@ -145,15 +145,19 @@ func _ready() -> void:
 		var su := Tema.etiqueta(tr("Sucesión: ") + Idioma.t(motor.mandato.sucesion()), 12, Tema.ORO)
 		su.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(su)
+		if SucesionCarrera.rompe(motor):
+			col.add_child(Tema.etiqueta(tr("Tu sector gobierna: pasar a la oposición es romper con él y le cuesta cohesión a tu partido."), 12, Tema.TEXTO_SUAVE))
 	if String(epi["texto"]) != "":
 		var et := Tema.etiqueta(Idioma.t(String(epi["texto"])), 12, Tema.TEXTO)
 		et.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(et)
 	var lista := FilasUI.col(8)
-	var reelige := est.etapa == "fin_mandato" and est.cartas_ejecutadas.has("reforma_reeleccion")
+	var reelige := est.etapa == "fin_mandato" and motor.mod.reeleccion.podra_postular()  # §R19: no si llegaste al tope o te la derogan
 	var en_historia := ModoHistoria.id_de(est) != ""  # modo historia (ronda 13): el escenario termina con su año, sin carrera que seguir
 	var retirado := motor.mod.expres.terminada() and not motor.mod.expres.vuelve()  # §R21: elegiste qué ser fuera de la política
 	var texto_principal := tr("Postularte a la reelección") if reelige else tr("Seguir tu carrera: pasar a la oposición")  # §R13: el único botón principal (el pie)
+	if SucesionCarrera.rompe(motor):  # §R22: tu sector sigue en La Moneda: pasar a la oposición es romper con él
+		texto_principal = tr("Seguir tu carrera: romper con tu sector")
 	if en_historia or retirado:
 		texto_principal = tr("Volver al inicio")
 	if motor.mandato.puede_segundo_mandato() and not en_historia and motor.mod.expres.estado().is_empty():  # §EF punto 1: reforma aprobada y aprobación alta: seguir gobernando sin campaña
@@ -299,7 +303,7 @@ func _ready() -> void:
 	fila.offset_bottom = -113.0
 	var pares := [[tr("Intentar de nuevo"), reintentar]] if derrota else []
 	if motor.mod.expres.disponible():  # §R21: la vida pública después del mandato (o volver a ella si quedó a medias)
-		pares.append([tr("Ver tu vida pública") if motor.mod.expres.terminada() else tr("Seguir en la vida pública"), vida_publica])
+		pares.append([tr("Ver tu vida pública") if motor.mod.expres.terminada() else tr("Mirar desde fuera"), vida_publica])
 	if not en_historia and not retirado:  # ahí «Volver al inicio» ya es el principal
 		pares.append([tr("Volver al inicio"), otra_vez])
 	for par in pares:

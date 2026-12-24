@@ -5,10 +5,12 @@ extends RefCounted
 
 static func camino(k: String) -> String:
 	return {"sucesor": Idioma.t("Apoyar a un sucesor"), "memorias": Idioma.t("Escribir tus memorias"),
-			"investigacion": Idioma.t("Enfrentar la investigación")}.get(k, k)
+			"investigacion": Idioma.t("Enfrentar la investigación"), "mirar": Idioma.t("Solo mirar")}.get(k, k)
 
 
 static func descripcion(k: String, hechos: int, para_cierre: int) -> String:
+	if k == "mirar":
+		return Idioma.t("No opinas este trimestre: miras qué hace el nuevo gobierno con lo que dejaste. Pierdes algo de influencia.")
 	var base := String({"sucesor": Idioma.t("Sumas influencia acompañando a quien quieres que te suceda."),
 			"memorias": Idioma.t("Escribes un capítulo sobre tus leyes, tus obras y tus choques de gabinete."),
 			"investigacion": Idioma.t("Te reúnes con abogados y das explicaciones: baja la presión judicial.")}.get(k, ""))
@@ -51,3 +53,10 @@ static func legado(bono: float) -> String:
 	if bono > 0.0:
 		return Idioma.t("Tu paso como expresidente suma %s puntos de aprobación a tu próxima campaña.") % Tema.dec(bono)
 	return Idioma.t("Tu paso como expresidente resta %s puntos de aprobación a tu próxima campaña.") % Tema.dec(-bono)
+
+
+static func gobierno(m: MotorTurno) -> String:
+	## Quién te sucedió, en pocas palabras (tras una caída siempre gobierna el otro sector).
+	if m.estado.etapa == "crisis":
+		return Idioma.t("tu gobierno no llegó al final.")
+	return Idioma.t("tu candidato asumió con tu apoyo.") if SucesionCarrera.sector_propio(m) else Idioma.t("asumió con un programa distinto al tuyo.")

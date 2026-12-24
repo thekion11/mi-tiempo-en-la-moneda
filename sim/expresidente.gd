@@ -9,6 +9,7 @@ extends RefCounted
 
 const MODULO := "expres"
 const CAMINOS := ["sucesor", "memorias", "investigacion"]
+const MIRAR := "mirar"  # «Solo mirar»: un trimestre sin foco, mirando qué hace el nuevo gobierno con lo tuyo
 const _NADA := {}
 
 var _ref: WeakRef
@@ -69,7 +70,7 @@ func iniciar() -> Dictionary:
 	_m.estado.extra[MODULO] = {"ciclo": _m.estado.ciclo, "t": 0, "rep": snappedf(_m.estado.ind("aprobacion"), 0.01),
 			"inf": snappedf(clampf(_m.estado.ind("capital") * float(c["influencia_por_capital"]), 0.0, 100.0), 0.01),
 			"presion": float(c["investigacion"]["presion_inicial"]) * float(esq.size()) if not esq.is_empty() else 0.0,
-			"esq": esq, "foco": {"sucesor": 0, "memorias": 0, "investigacion": 0}, "cierres": {}, "pend": "", "sucesor": "", "destino": "", "log": []}
+			"esq": esq, "foco": {"sucesor": 0, "memorias": 0, "investigacion": 0, MIRAR: 0}, "cierres": {}, "pend": "", "sucesor": "", "destino": "", "log": []}
 	_m.estado.registrar_entrada("ext", {"modulo": MODULO, "accion": "iniciar", "a": "", "b": ""})
 	return {"ok": true}
 
@@ -82,6 +83,7 @@ func caminos() -> Array[String]:
 		if k == "investigacion" and ((st["esq"] as Array).is_empty() or (st["cierres"] as Dictionary).has(k)):
 			continue
 		res.append(k)
+	res.append(MIRAR)
 	return res
 
 
@@ -152,7 +154,7 @@ func _foco(camino: String, sucesor: String) -> void:
 	st["foco"][camino] = int(st["foco"][camino]) + 1
 	st["t"] = int(st["t"]) + 1
 	(st["log"] as Array).append(camino)
-	if int(st["foco"][camino]) >= int(c["focos_cierre"]) and not (st["cierres"] as Dictionary).has(camino):
+	if camino != MIRAR and int(st["foco"][camino]) >= int(c["focos_cierre"]) and not (st["cierres"] as Dictionary).has(camino):
 		st["pend"] = camino
 
 
@@ -261,6 +263,21 @@ func _buscar_destino(id: String) -> Dictionary:
 		if String(d["id"]) == id:
 			return d
 	return _NADA
+
+
+func noticia(t: int) -> Dictionary:
+	## Qué hizo el nuevo gobierno con lo tuyo en el trimestre `t`: {texto, ley} (texto de leyes.json › expresidente › noticias, con {ley}
+	## en el lugar del título de una de tus leyes del periodo; {} sin textos). Solo lectura: se sortea con la semilla y el trimestre.
+	var _m: MotorTurno = _ref.get_ref()
+	var nt: Dictionary = cfg().get("noticias", _NADA)
+	if nt.is_empty():
+		return _NADA
+	var leyes := Desenlaces.leyes_del_periodo(_m)
+	var lista: Array = (nt["propio"] if SucesionCarrera.sector_propio(_m) else nt["otro"]) if not leyes.is_empty() else []
+	lista = lista + (nt["cualquiera"] as Array)
+	var x := Huella.fnv32("%d:%d:noticia:%d" % [_m.estado.semilla, _m.estado.ciclo, t])
+	var ley := "" if leyes.is_empty() else String(_m._cartas_por_id[leyes[Huella.fnv32("%d:ley:%d" % [_m.estado.semilla, t]) % leyes.size()]]["titulo"])
+	return {"texto": String(lista[x % lista.size()]), "ley": ley}
 
 
 func epilogo() -> Dictionary:

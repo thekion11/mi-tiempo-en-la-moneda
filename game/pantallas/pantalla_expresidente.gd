@@ -59,7 +59,17 @@ func _armar() -> void:
 	var t := int(st.get("t", 0))
 	var n := int(cfg.get("trimestres", 8))
 	_lista.add_child(Tema.etiqueta(tr("Trimestre %d de %d · dos años de vida pública") % [mini(t + 1, n), n] if t < n else tr("Tus dos años de vida pública terminaron"), 13, Tema.TEXTO_SUAVE))
+	var gob := Tema.etiqueta(tr("Gobierna tu sector: %s") % ExpresidenteTextos.gobierno(motor) if SucesionCarrera.sector_propio(motor) else tr("Gobierna el otro sector: %s") % ExpresidenteTextos.gobierno(motor), 12, Tema.TEXTO)
+	gob.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_lista.add_child(gob)
 	_lista.add_child(_cifras(st))
+	if t > 0:
+		var nt := ex.noticia(t)
+		if not nt.is_empty():
+			var v := FilasUI.col(2)
+			v.add_child(Tema.etiqueta(tr("Mientras tanto"), 11, Tema.ORO))
+			v.add_child(_nota(Idioma.t(String(nt["texto"])).replace("{ley}", Idioma.t(String(nt["ley"])))))
+			_lista.add_child(FilasUI.tarjeta(v, Tema.PANEL.darkened(0.15)))
 	if ex.terminada():
 		_final(ex)
 	elif ex.pide_cierre() != "":

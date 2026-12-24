@@ -164,7 +164,7 @@ static func _aplicar_entradas(motor: MotorTurno, entradas: Array, tolerante: boo
 			"sectra":
 				motor.impulsar_proyecto(String(e["pid"]))
 			"continuar":
-				var r_c := motor.mandato.continuar_segundo_mandato() if bool(e.get("segundo", false)) else motor.continuar_carrera()  # §EF punto 1
+				var r_c := motor.mandato.continuar_segundo_mandato() if bool(e.get("segundo", false)) else motor.continuar_carrera(bool(e.get("fecha", false)))  # §EF punto 1; §R22: un guardado anterior no salta la fecha
 				if bool(r_c["ok"]):
 					motor.iniciar_turno()
 			"decision":

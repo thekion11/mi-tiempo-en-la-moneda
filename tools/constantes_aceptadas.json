@@ -34,6 +34,10 @@
     "expresidente.gd": [
       "0.01"
     ],
+    "sucesion_carrera.gd": [
+      "14",
+      "86400"
+    ],
     "desafio_semanal.gd": [
       "-3",
       "-9",

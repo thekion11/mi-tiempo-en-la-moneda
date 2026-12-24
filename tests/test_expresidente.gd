@@ -76,7 +76,10 @@ func _init() -> void:
 	_check(bool(r["ok"]) and String(r["resultado"]) in ["campana_bien", "campana_mal"], "bajar a la campaña tiene un resultado sorteado")
 	_check(not bool(ex.elegir_destino("retiro")["ok"]), "antes de los 8 trimestres no se elige qué ser")
 	ex.enfocar("investigacion" if ex.caminos().has("investigacion") else "memorias")
-	ex.enfocar("memorias")
+	var inf_antes := float(ex.estado()["inf"])
+	_check(ex.caminos().has(Expresidente.MIRAR) and bool(ex.enfocar(Expresidente.MIRAR)["ok"]), "«Solo mirar» siempre está y gasta el trimestre")
+	_check(float(ex.estado()["inf"]) <= inf_antes, "solo mirar no suma influencia")
+	_check(not ex.noticia(int(ex.estado()["t"])).is_empty() and String(ex.noticia(int(ex.estado()["t"]))["texto"]) != "", "cada trimestre trae qué hizo el nuevo gobierno con lo tuyo")
 	if ex.pide_cierre() != "":
 		ex.cerrar_camino("colaborar" if ex.pide_cierre() == "investigacion" else "prudencia")
 	_check(int(ex.estado()["t"]) == int(cfg["trimestres"]), "la etapa dura %d trimestres" % int(cfg["trimestres"]))

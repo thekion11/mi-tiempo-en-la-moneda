@@ -17951,6 +17951,44 @@ msgstr "That promise ambition doesn't exist in this game: choose small, medium o
 msgid "La ambición de tus promesas se elige durante la campaña."
 msgstr "You choose how ambitious your promises are during the campaign."
 
+msgid "Al presentarla eliges qué reforma va al Congreso."
+msgstr "When you file it, you choose which reform goes to Congress."
+
+msgid "Llegas débil al final y el Congreso deroga tu reelección sin límite: toca la oposición."
+msgstr "You reach the end weak and Congress repeals your unlimited re-election: it is time for the opposition."
+
+msgid "Llegaste al tope de %d mandatos seguidos de tu reforma: toca la oposición."
+msgstr "You reached the limit of %d consecutive terms in your reform: it is time for the opposition."
+
+msgid "Versión elegida: %s."
+msgstr "Chosen version: %s."
+
+msgid "Cuesta además %s."
+msgstr "It also costs %s."
+
+msgid "La reforma queda vigente para los gobiernos que vienen. Hoy la Constitución no permite la reelección inmediata (art. 25)."
+msgstr "The reform stays in force for the governments that follow. Today the Constitution does not allow immediate re-election (art. 25)."
+
+msgid "REFORMA CONSTITUCIONAL"
+msgstr "CONSTITUTIONAL REFORM"
+
+msgid "Sin costo extra."
+msgstr "No extra cost."
+
+msgid "de aprobación"
+msgstr "of approval"
+
+msgid "de capital"
+msgstr "of capital"
+
+msgid "de cohesión"
+msgstr "of cohesion"
+
+msgid "y"
+msgstr "and"
+
+msgid "¿Qué reelección propones?"
+msgstr "Which re-election do you propose?"
 msgid "Países y organismos"
 msgstr "Countries and organizations"
 
@@ -18306,3 +18344,35 @@ msgstr "There is no path to close right now: choose this quarter's focus."
 
 msgid "Ese camino no está a tu alcance: elige otro de la lista."
 msgstr "That path is out of your reach: choose another one from the list."
+msgid "Seguir tu carrera: romper con tu sector"
+msgstr "Continue your career: break with your side"
+
+msgid "Tu sector gobierna: pasar a la oposición es romper con él y le cuesta cohesión a tu partido."
+msgstr "Your side is in power: going into opposition means breaking with it, and it costs your party cohesion."
+
+msgid "Gobierna tu sector: %s"
+msgstr "Your side governs: %s"
+
+msgid "Gobierna el otro sector: %s"
+msgstr "The other side governs: %s"
+
+msgid "Mientras tanto"
+msgstr "Meanwhile"
+
+msgid "Solo mirar"
+msgstr "Just watch"
+
+msgid "No opinas este trimestre: miras qué hace el nuevo gobierno con lo que dejaste. Pierdes algo de influencia."
+msgstr "You stay quiet this quarter and watch what the new government does with what you left. You lose some influence."
+
+msgid "tu gobierno no llegó al final."
+msgstr "your government did not last its term."
+
+msgid "tu candidato asumió con tu apoyo."
+msgstr "your candidate took office with your support."
+
+msgid "asumió con un programa distinto al tuyo."
+msgstr "someone took office with a different programme from yours."
+
+msgid "Mirar desde fuera"
+msgstr "Watch from outside"

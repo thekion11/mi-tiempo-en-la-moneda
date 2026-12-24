@@ -190,7 +190,7 @@ func cerrar_turno() -> void:  # Pasos 7 y 8: votaciones, obras, crisis y avance 
 func cerrar() -> void: LiberarMotor.liberar(self)  # Libera los ciclos de referencias al terminar con la partida (después el motor ya no se usa; no cambia el estado ni el guardado).
 func motivos_semana() -> Array[Dictionary]: return fx.motivos_semana()  # Cambios de la semana con su causa (solo salida para la UI).
 func resolver_eleccion_presidencial() -> Dictionary: return mandato.resolver_eleccion()  # Vota la elección presidencial (puede dar segunda vuelta).
-func continuar_carrera() -> Dictionary: return mandato.continuar_carrera()  # Tras un fin de periodo abre la oposición o la campaña de reelección.
+func continuar_carrera(con_fecha: bool = true) -> Dictionary: return mandato.continuar_carrera(con_fecha)  # Tras un fin de periodo abre la oposición o la campaña de reelección.
 
 
 # ---------------------------------------------------------------- Fachada (la UI y los tests usan estos nombres)
