@@ -12,7 +12,8 @@ extends RefCounted
 ##    sello (id de legado_gobierno › sellos elegido para el gobierno siguiente, o el de defecto), obras: [{nombre, region}],
 ##    obras_en_curso: [{nombre, region, avance (0..1)}], deuda_inicio y deuda_fin (% del PIB; -1 sin economía), leyes: [ids de carta],
 ##    reformas: [ids vigentes], aliados y enemigos: [{id, nombre, relacion}] (hasta legado_gobierno › memoria_actores.max de cada uno),
-##    regiones: {id: aprobación final}}.
+##    regiones: {id: aprobación final}, informe: el informe del legado de BitacoraLegado.informe (índices con su valor al asumir y al
+##    entregar, su serie y lo que más los movió; leyes por herencia económica, social, cultural e institucional; visión del gobierno)}.
 ## Se escribe al seguir la carrera (MotorMandato.continuar_carrera y continuar_segundo_mandato), que es una entrada del guardado: el replay
 ## la vuelve a escribir igual. Solo lee el estado; no cambia nada más.
 
@@ -37,7 +38,7 @@ static func armar(m: MotorTurno) -> Dictionary:
 			"sello": LegadoGobierno.sello_de(e, e.ciclo, m.catalogo_leyes), "obras": obras, "obras_en_curso": en_curso,
 			"deuda_inicio": float(e.extra.get("deuda_al_asumir", -1.0)), "deuda_fin": m.economia.valor("deuda") if m.economia.tiene("deuda") else -1.0,
 			"leyes": Array(Desenlaces.leyes_del_periodo(m)), "reformas": (e.extra.get("inst", {}) as Dictionary).get("vigentes", {}).keys(),
-			"aliados": ac[0], "enemigos": ac[1], "regiones": e.aprobacion_regional.duplicate()}
+			"aliados": ac[0], "enemigos": ac[1], "regiones": e.aprobacion_regional.duplicate(), "informe": BitacoraLegado.informe(m)}
 
 
 static func _actores(m: MotorTurno) -> Array:

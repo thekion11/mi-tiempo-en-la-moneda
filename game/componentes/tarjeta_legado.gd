@@ -44,6 +44,14 @@ static func _llenar_fin(caja: VBoxContainer, motor: MotorTurno) -> void:
 			col.add_child(Tema.etiqueta("· " + h, 11, Tema.TEXTO_SUAVE))
 	for linea in PantallaFin.lineas_legado(motor):
 		col.add_child(Tema.etiqueta(linea, 12, Tema.ORO))
+	var bi := Tema.boton_secundario(Idioma.t("Leer el informe del legado"), Tema.ORO, 48.0)  # dueño, 24-dic-2026: índices, visión y herencias
+	bi.name = "InformeLegado"
+	bi.pressed.connect(func() -> void:
+		var raiz: Node = caja
+		while raiz.get_parent() != null and not (raiz is PantallaFin):
+			raiz = raiz.get_parent()
+		raiz.add_child(InformeLegado.crear(motor, acta, Callable())))
+	col.add_child(bi)
 	if LegadoGobierno.ciclo_para_sello(motor) >= 0:
 		_sellos(col, caja, motor)
 	caja.add_child(FilasUI.tarjeta(col, Tema.PANEL, Color(COLOR_TRAMO.get(String(acta["tramo"]), Tema.ORO)).darkened(0.3)))
@@ -92,13 +100,13 @@ static func _cabecera(titulo: String, tramo: String, motor: MotorTurno) -> Contr
 		st.content_margin_top = 4
 		st.content_margin_bottom = 4
 		chip.add_theme_stylebox_override("panel", st)
-		chip.add_child(Tema.etiqueta_corta(Idioma.t(_nombre_tramo(tramo, motor)), 12, color, true))
+		chip.add_child(Tema.etiqueta_corta(Idioma.t(nombre_tramo(tramo, motor)), 12, color, true))
 		chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		fila.add_child(chip)
 	return fila
 
 
-static func _nombre_tramo(tramo: String, motor: MotorTurno) -> String:
+static func nombre_tramo(tramo: String, motor: MotorTurno) -> String:
 	var lc: Dictionary = motor.catalogo_leyes["legado_carrera"]
 	if tramo == "caido":
 		return String(lc["caido"]["nombre"])
@@ -173,7 +181,7 @@ static func gobierno(motor: MotorTurno) -> Control:
 		col.add_child(Tema.etiqueta(Idioma.t("Faltan %s puntos para «%s».") % [Tema.miles(int(siguiente["min_puntaje"]) - puntaje), Idioma.t(String(siguiente["nombre"]))], 11, Tema.TEXTO_SUAVE))
 	var act: Dictionary = e.extra.get("legado_activo", {})
 	if not act.is_empty():
-		var linea := Idioma.t("Heredaste un «%s».") % Idioma.t(_nombre_tramo(String(act["tramo"]), motor))
+		var linea := Idioma.t("Heredaste un «%s».") % Idioma.t(nombre_tramo(String(act["tramo"]), motor))
 		if String(act["sello"]) != "":
 			linea += " " + Idioma.t("Tu sello: %s.") % Idioma.t(String(motor.catalogo_leyes["legado_gobierno"]["sellos"]["lista"][String(act["sello"])]["nombre"]))
 		col.add_child(Tema.etiqueta(linea, 11, Tema.TEXTO_SUAVE))

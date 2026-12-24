@@ -105,7 +105,9 @@ FUENTES = {
                             # §R13: retadores de las primarias internas
                             "primarias_partido.retadores.*.perfil", "promesas_ambicion.niveles.*.nombre", "promesas_ambicion.niveles.*.descripcion",
                             # §R15: sellos del legado y la memoria de aliados y enemigos
-                            "legado_gobierno.sellos.lista.*.nombre", "legado_gobierno.sellos.lista.*.texto", "legado_gobierno.memoria_actores.texto_motivo"]),
+                            "legado_gobierno.sellos.lista.*.nombre", "legado_gobierno.sellos.lista.*.texto", "legado_gobierno.memoria_actores.texto_motivo",
+                            # informe del legado (24-dic-2026)
+                            "legado_informe.estado.*.nombre", "legado_informe.estado.*.unidad", "legado_informe.areas.*.nombre", "legado_informe.areas.*.texto"]),
     # r8: voz escrita (piezas por registro; las claves del generador que buscan palabras en los datos en español no se traducen),
     # figuras con cara fuera del elenco y autoridades regionales ficticias.
     "voces_escritas.json": ("", "", ["nucleos.*.*.*.*", "tuteo.*.*.*", "contexto.*.*.*", "oficios.*.*", "humor.*.*", "estilo_animo.*.*.*",
