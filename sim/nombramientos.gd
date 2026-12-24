@@ -329,8 +329,9 @@ func encolar(ev: Dictionary) -> void:
 
 func eventos_semana() -> Array[Dictionary]:
 	## Avisos y eventos de la semana; se entregan una vez.
-	var r := _eventos.duplicate()
-	_eventos.clear()
+	var r := _eventos
+	if not r.is_empty():
+		_eventos = []
 	return r
 
 

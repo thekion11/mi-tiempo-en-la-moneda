@@ -2,7 +2,7 @@ class_name InstitucionesNuevas
 extends RefCounted
 ## Las cuatro instituciones que faltaban, con función propia (§IN paso 3; dueño, 23-dic-2026: «faltan instituciones»): Cortes de
 ## Apelaciones (una terna al año, decisión rápida, pesa en su región), Tribunales Ambientales (un reclamo contra una obra grande al
-## iniciarla: esperar el fallo, mitigar o cambiar el proyecto), Consejo Fiscal Autónomo (informe de abril y de septiembre si la caja está
+## iniciarla: esperar el fallo, mitigar o cambiar el proyecto), Consejo Fiscal Autónomo (informe sobre el Presupuesto, una vez al año, si la caja está
 ## baja: mueve las expectativas de inflación) y Tribunal de Defensa de la Libre Competencia (un fallo de colusión: no ordenas el fallo,
 ## decides qué propones después). Cada una llega como evento con decisión en semanas fijas del mandato (o al iniciar una obra), con azar
 ## propio sembrado y sin gastar fichas del ritmo de eventos. Estado: Nombramientos.st()["nue"] = {pend: {id, tipo, vence, region, carta},

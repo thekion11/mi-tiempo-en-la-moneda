@@ -5,7 +5,7 @@ extends RefCounted
 ## Contralor independiente y menos con uno cercano). La carta no rige todavía: a la semana siguiente decides corregirla (atrasa y rinde
 ## menos), insistir con la firma de todos los ministros (rige ya, cuesta cohesión y da munición a la oposición) o, si el reparo es
 ## constitucional, llevarla al Tribunal Constitucional (ahí no se puede insistir). Sin respuesta en plazo, se corrige.
-## Estado: Nombramientos.st()["dec"] = {id, carta, escala, region, const, sem, vence, fase («pend», «corrige»), ejec, ops}.
+## Estado: Nombramientos.st()["dec"] = {id, carta, escala, region, const, sem, vence, fase («pend», «corrige»), ejec, ops}; «dec_u»: semana del último reparo.
 ## Entradas «ext» del módulo «inst» (quina_decidir con un id «inst_contraloria_…»). Cifras en leyes.json › instituciones › toma_razon.
 
 const PREFIJO := "inst_contraloria_"
@@ -37,10 +37,13 @@ static func interceptar(m: MotorTurno, nom: Nombramientos, carta: Dictionary, es
 	if not (nom.leer().get("dec", _NADA) as Dictionary).is_empty():
 		return false  # un reparo a la vez
 	var sem := m.eventos.semana_abs()
+	if sem - int(nom.leer().get("dec_u", -int(c["separacion_semanas"]))) < int(c["separacion_semanas"]):
+		return false  # entre un reparo y el siguiente pasan al menos separacion_semanas (ritmo: no tapa las agendas del elenco)
 	var p := float(c["prob"]) * float(c["factor_perfil"].get(perfil_contralor(m), 1.0))
 	if nom.azar("tr:%d:%s" % [sem, String(carta["id"])]) >= p:
 		return false
 	var cons := nom.azar("trc:%d:%s" % [sem, String(carta["id"])]) < float(c["prob_constitucional"])
+	nom.st()["dec_u"] = sem
 	nom.st()["dec"] = {"id": "%s%d" % [PREFIJO, sem + 1], "carta": String(carta["id"]), "escala": escala, "region": region, "const": cons, "sem": sem + 1,
 		"vence": sem + 1 + int(c["plazo_semanas"]), "fase": "pend", "ejec": -1, "ops": ["corregir", "tribunal"] if cons else ["corregir", "insistir"], "visto": false}
 	m.estado.registrar_accion("toma_razon", {"carta": String(carta["id"]), "fase": "representa", "constitucional": cons}, true)

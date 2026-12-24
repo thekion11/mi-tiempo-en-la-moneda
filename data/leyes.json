@@ -2652,7 +2652,7 @@
       }
     },
     "toma_razon": {
-      "nota": "§IN paso 2. Toma de razón (art. 99 CPR, leído en iura.cl): si la Contraloría representa un decreto por ilegal, el Presidente puede insistir con la firma de todos sus ministros y los antecedentes van a la Cámara; no puede insistir si el decreto excede el límite de gasto o es contrario a la Constitución, y en ese caso tiene diez días para ir al Tribunal Constitucional. ILUSTRATIVO: qué cartas cuentan (decretos sin ley ni obra con riesgo desde riesgo_min), la probabilidad de que lo represente (según el perfil del Contralor que nombraste), cuánto atrasa y rinde corregirlo, el costo de insistir y la probabilidad de ganar en el Tribunal (más las reglas de tc_exito, con las sillas del Tribunal).",
+      "nota": "§IN paso 2. Toma de razón (art. 99 CPR, leído en iura.cl): si la Contraloría representa un decreto por ilegal, el Presidente puede insistir con la firma de todos sus ministros y los antecedentes van a la Cámara; no puede insistir si el decreto excede el límite de gasto o es contrario a la Constitución, y en ese caso tiene diez días para ir al Tribunal Constitucional. ILUSTRATIVO: qué cartas cuentan (decretos sin ley ni obra con riesgo desde riesgo_min), la probabilidad de que lo represente (según el perfil del Contralor que nombraste), cuánto atrasa y rinde corregirlo, el costo de insistir, la probabilidad de ganar en el Tribunal (más las reglas de tc_exito, con las sillas del Tribunal) y separacion_semanas (semanas mínimas entre un reparo y el siguiente, para no tapar el resto de los eventos).",
       "activo": true,
       "riesgo_min": 0.3,
       "prob": 0.15,
@@ -2666,6 +2666,7 @@
         "consenso": "independiente"
       },
       "prob_constitucional": 0.25,
+      "separacion_semanas": 16,
       "plazo_semanas": 2,
       "corregir": {
         "semanas": 2,
@@ -2717,7 +2718,7 @@
       }
     },
     "nuevas": {
-      "nota": "§IN paso 3 (dueño, 23-dic-2026: «faltan instituciones»). Cuatro instituciones con función propia (fichas en data/instituciones.json): Cortes de Apelaciones (una terna al año, decisión rápida, pesa en su región), Tribunales Ambientales (reclamos contra una obra grande al iniciarla: esperar, mitigar o cambiar), Consejo Fiscal Autónomo (informes de abril y septiembre si la caja está bajo caja_baja: mueve las expectativas de inflación) y Tribunal de Defensa de la Libre Competencia (un fallo de colusión: no ordenas el fallo, decides qué propones después). TODO es ILUSTRATIVO: semanas, probabilidades y efectos; no describen casos reales.",
+      "nota": "§IN paso 3 (dueño, 23-dic-2026: «faltan instituciones»). Cuatro instituciones con función propia (fichas en data/instituciones.json): Cortes de Apelaciones (una terna al año, decisión rápida, pesa en su región), Tribunales Ambientales (reclamos contra una obra grande al iniciarla: esperar, mitigar o cambiar), Consejo Fiscal Autónomo (su informe anual sobre el proyecto de Presupuestos, si la caja está bajo caja_baja: mueve las expectativas de inflación; publica dos al año, pero el de abril no sale como evento para no tapar el resto de los eventos) y Tribunal de Defensa de la Libre Competencia (un fallo de colusión: no ordenas el fallo, decides qué propones después). TODO es ILUSTRATIVO: semanas, probabilidades y efectos; no describen casos reales.",
       "activo": true,
       "plazo_semanas": 2,
       "eventos": [
@@ -2776,13 +2777,9 @@
           "id": "informe_consejo_fiscal",
           "institucion": "consejofiscal",
           "semanas": [
-            6,
             30,
-            58,
             82,
-            110,
             134,
-            162,
             186
           ],
           "caja_baja": 35.0,
