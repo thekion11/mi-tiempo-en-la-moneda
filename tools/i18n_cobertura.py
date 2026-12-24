@@ -103,8 +103,7 @@ FUENTES = {
                             "oposicion_ofensiva.ley_alternativa.temas.*.nombre", "oposicion_ofensiva.ley_alternativa.temas.*.descripcion",
                             "oposicion_ofensiva.alianza.opciones.*.nombre", "oposicion_ofensiva.alianza.opciones.*.descripcion",
                             "entrevistas_campana.medios.*.titulo", "entrevistas_campana.temas.*.pregunta", "entrevistas_campana.temas.*.opciones.*.texto",
-                            "campana_activa.terreno.*.nombre", "campana_activa.terreno.*.descripcion",
-                            "campana_r9.rivales.*.cargo", "campana_r9.rivales.*.perfil", "campana_r9.eventos.*.titulo", "campana_r9.eventos.*.descripcion",
+                            "campana_activa.terreno.*.nombre", "campana_activa.terreno.*.descripcion", "campana_r9.rivales.*.cargo", "campana_r9.rivales.*.perfil", "campana_r9.eventos.*.titulo", "campana_r9.eventos.*.descripcion",
                             "campana_r9.eventos.*.opciones.*.texto", "cadena_debates.sectores.nombres.*", "cadena_debates.cadena.texto_motivo",
                             "cadena_debates.cadena.motivos.*.titulo", "cadena_debates.cadena.motivos.*.descripcion", "cadena_debates.cadena.temas.*.texto",
                             "cadena_debates.cadena.temas.*.detalle", "cadena_debates.cadena.temas.*.ref", "cadena_debates.cadena.tonos.*.texto",
@@ -113,15 +112,14 @@ FUENTES = {
                             "cadena_debates.debate.texto_motivo", "cadena_debates.debate.tonos.*.texto", "cadena_debates.debate.resultados.*.texto",
                             "cadena_debates.debate.motivos.*.titulo", "cadena_debates.debate.motivos.*.descripcion", "cadena_debates.debate.temas.*.texto",
                             "cadena_debates.debate.temas.*.pregunta", "cadena_debates.debate.temas.*.lineas.*.*", "cadena_debates.debate.temas.*.respuestas.*",
-                            "cadena_debates.debate.reacciones.publico.*",
-                            "exigencia.choques.lista.*.titulo", "exigencia.choques.lista.*.texto", "exigencia.fiscal.recorte.titulo",
+                            "cadena_debates.debate.reacciones.publico.*", "exigencia.choques.lista.*.titulo", "exigencia.choques.lista.*.texto", "exigencia.fiscal.recorte.titulo",
                             "exigencia.fiscal.recorte.texto", "exigencia.fiscal.crisis_deuda.titulo", "exigencia.fiscal.crisis_deuda.texto",
                             "exigencia.fiscal.ahorro.texto_motivo", "legado.gradual.titulo_aviso", "legado.gradual.texto_aviso",
                             "sala_crisis.resultado.texto_motivo", "ley_presupuestos.rechazo.texto_motivo", "agenda.texto_premio",
-                            # §R13: retadores de las primarias internas
-                            "primarias_partido.retadores.*.perfil", "promesas_ambicion.niveles.*.nombre", "promesas_ambicion.niveles.*.descripcion"]),
-    # r12: identidad de las empresas del Estado (solo presentación; gerencias ficticias).
-    "empresas_perfil.json": ("", "", ["empresas.*.corto", "empresas.*.que_hace", "empresas.*.dato", "sectores.*.que_hace",
+                            "primarias_partido.retadores.*.perfil", "promesas_ambicion.niveles.*.nombre", "promesas_ambicion.niveles.*.descripcion",  # §R13: retadores de las primarias internas
+                            "legado_gobierno.sellos.lista.*.nombre", "legado_gobierno.sellos.lista.*.texto", "legado_gobierno.memoria_actores.texto_motivo",  # §R15: sellos del legado y la memoria de aliados y enemigos
+                            "legado_informe.estado.*.nombre", "legado_informe.estado.*.unidad", "legado_informe.areas.*.nombre", "legado_informe.areas.*.texto"]),  # informe del legado
+    "empresas_perfil.json": ("", "", ["empresas.*.corto", "empresas.*.que_hace", "empresas.*.dato", "sectores.*.que_hace",  # r12: identidad de las empresas del Estado (solo presentación; gerencias ficticias).
                                       "perfiles.*.titulo", "perfiles.*.cv"]),
     # r8: voz escrita (piezas por registro; las claves del generador que buscan palabras en los datos en español no se traducen),
     # figuras con cara fuera del elenco y autoridades regionales ficticias.
@@ -146,6 +144,8 @@ FUENTES = {
     "acuerdos.json": ("lista", "id", ["nombre", "tipo"]),
     # §R13: mazo de eventos de campaña con sorteo
     "campana_mazo.json": ("eventos", "id", ["titulo", "descripcion", "opciones.*.texto"]),
+    # §R15: versiones alternativas de los eventos fijos de la campaña
+    "campana_variantes.json": ("variantes", "id", ["titulo", "descripcion", "opciones.*.texto"]),
 }
 # Épocas históricas (data/epocas/): las mide tools/i18n_epocas.py con rutas estables por id (todos los textos visibles: cartas, eventos,
 # ramas, medidor, finales, legitimidad, cáscara, figuras y fuentes); aquí solo se suman al resumen y a --verificar y --sellar.

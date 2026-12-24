@@ -18086,6 +18086,170 @@ msgstr "That promise ambition doesn't exist in this game: choose small, medium o
 msgid "La ambición de tus promesas se elige durante la campaña."
 msgstr "You choose how ambitious your promises are during the campaign."
 
+msgid "%s aprobadas · %s vigentes"
+msgstr "%s passed · %s in force"
+
+msgid "%s terminadas · %s en curso"
+msgstr "%s finished · %s under way"
+
+msgid "Aliados: %s"
+msgstr "Allies: %s"
+
+msgid "Deuda: la tomaste en %s %% del PIB y la dejas en %s %%"
+msgstr "Debt: you took it at %s %% of GDP and leave it at %s %%"
+
+msgid "El Chile que dejaste"
+msgstr "The Chile you left behind"
+
+msgid "Elige el sello de tu legado"
+msgstr "Choose your legacy's seal"
+
+msgid "Enemigos: %s"
+msgstr "Enemies: %s"
+
+msgid "Faltan %s puntos para «%s»."
+msgstr "%s points to go for «%s»."
+
+msgid "Heredaste un «%s»."
+msgstr "You inherited a «%s»."
+
+msgid "Las regiones donde terminaste obras te recuerdan: parten con más aprobación."
+msgstr "The regions where you finished public works remember you: they start with higher approval."
+
+msgid "Mapa del Chile que dejaste: aprobación final de cada región y tus obras terminadas"
+msgstr "Map of the Chile you left behind: final approval in each region and your finished works"
+
+msgid "Si tu gobierno terminara hoy: %s puntos."
+msgstr "If your government ended today: %s points."
+
+msgid "Tocar para elegir"
+msgstr "Tap to choose"
+
+msgid "Tu aprobación tiende a %s%s puntos más cada semana de gobierno."
+msgstr "Your approval drifts %s%s points higher every week in office."
+
+msgid "Tu legado en curso"
+msgstr "Your legacy so far"
+
+msgid "Tu próximo gobierno hereda"
+msgstr "Your next government inherits"
+
+msgid "Tu sello: %s."
+msgstr "Your seal: %s."
+
+msgid "Tus aliados te ayudan y tus enemigos te estorban las primeras %s."
+msgstr "Your allies help you and your enemies get in your way for the first %s."
+
+msgid "Vale todo tu próximo gobierno, y más cuanto mejor fue este."
+msgstr "It lasts your whole next government, and counts for more the better this one was."
+
+msgid "reforma"
+msgstr "reform"
+
+msgid "reformas"
+msgstr "reforms"
+
+msgid "%s en la carrera"
+msgstr "%s in your career"
+
+msgid "punto para gastar"
+msgstr "point to spend"
+
+msgid "puntos para gastar"
+msgstr "points to spend"
+
+msgid "Ahora no hay un gobierno cerrado cuyo sello del legado puedas elegir (un gobierno caído no deja sello)."
+msgstr "There is no closed government whose legacy seal you can choose right now (a fallen government leaves no seal)."
+
+msgid "Ese sello del legado no existe: elige uno de los tres de la tarjeta «El Chile que dejaste»."
+msgstr "That legacy seal doesn't exist: choose one of the three on the «The Chile you left behind» card."
+
+msgid "%d de %d índices mejoraron"
+msgstr "%d of %d indicators improved"
+
+
+msgid "Cumpliste %d de %d promesas de campaña."
+msgstr "You kept %d of %d campaign promises."
+
+msgid "Esta partida no guardó la evolución de los índices (se jugó antes de este informe)."
+msgstr "This game did not record how the indicators changed (it was played before this report existed)."
+
+msgid "Gobierno de %s."
+msgstr "%s government."
+
+msgid "INFORME DEL LEGADO · PERIODO %d"
+msgstr "LEGACY REPORT · TERM %d"
+
+msgid "La visión de tu gobierno"
+msgstr "Your government's vision"
+
+msgid "Leyes de esta herencia: %d"
+msgstr "Laws in this legacy: %d"
+
+
+msgid "Volver al balance"
+msgstr "Back to the summary"
+
+msgid "empeoró"
+msgstr "got worse"
+
+msgid "evento"
+msgstr "event"
+
+msgid "mejoró"
+msgstr "improved"
+
+msgid "sin cambio claro"
+msgstr "no clear change"
+
+msgid "y %d más"
+msgstr "and %d more"
+
+msgid "Cierre del periodo"
+msgstr "End of the term"
+
+msgid "Cinemática del legado. Toca para saltarla."
+msgstr "Legacy cinematic. Tap to skip it."
+
+msgid "Dejas La Moneda."
+msgstr "You leave La Moneda."
+
+msgid "El periodo se cierra."
+msgstr "The term comes to a close."
+
+msgid "PERIODO %d · %s"
+msgstr "TERM %d · %s"
+
+msgid "Sigues en carrera: el país te vuelve a medir."
+msgstr "You are still in the race: the country will judge you again."
+
+msgid "Toca para seguir: el informe completo está en tu balance"
+msgstr "Tap to continue: the full report is in your summary"
+
+msgid "Tu gobierno no terminó el periodo."
+msgstr "Your government did not finish its term."
+
+msgid "Tu legado"
+msgstr "Your legacy"
+
+msgid "Leer el informe del legado"
+msgstr "Read the legacy report"
+
+msgid "Lo bajó: %s"
+msgstr "What lowered it: %s"
+
+msgid "Lo subió: %s"
+msgstr "What raised it: %s"
+
+msgid "Al asumir %s"
+msgstr "When you took office %s"
+
+msgid "al entregar %s"
+msgstr "when you handed over %s"
+
+msgid "Ninguna carta ni evento lo movió directo: cambió con la marcha del país."
+msgstr "No card or event moved it directly: it changed with the country's course."
+
 msgid "Países y organismos"
 msgstr "Countries and organizations"
 

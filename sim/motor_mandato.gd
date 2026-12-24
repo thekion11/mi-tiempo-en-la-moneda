@@ -12,10 +12,9 @@ func _init(p_motor: MotorTurno) -> void:
 	_ref = weakref(p_motor)
 
 func evaluar_legado() -> void:
-	## En los turnos de evaluación del legado, penaliza capital y aprobación por cada promesa de campaña pendiente. §R7: con legado › gradual,
-	## el cobro se reparte en las `cuotas` semanas que terminan en el turno de evaluación (aviso previo en ExigenciaGobierno), con tope por
-	## evaluación, y cada semana cuenta solo las promesas que siguen pendientes: cumplir una a tiempo deja de cobrar. La del último turno del
-	## mandato se cobra de una vez (como antes), porque repartida en las últimas semanas podía tumbar al gobierno al final.
+	## En los turnos de evaluación del legado, cobra capital y aprobación por cada promesa pendiente. §R7: con legado › gradual, el cobro
+	## se reparte en las `cuotas` semanas que terminan en el turno de evaluación (aviso en ExigenciaGobierno), con tope, y cada semana cuenta
+	## solo las promesas aún pendientes. La del último turno se cobra de una vez: repartida al final podía tumbar al gobierno.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var lg: Dictionary = _m.catalogo_leyes["legado"]
 	var gr: Dictionary = lg.get("gradual", {})
@@ -140,8 +139,7 @@ func hitos(maximo: int = 8) -> Array[Dictionary]:
 
 func sucesion() -> String:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
-	## Texto de la sucesión presidencial (solo mandato completo): depende de la aprobación final; umbrales en data/leyes.json «sucesion».
-	## Con la reforma de reelección aprobada no hay sucesión que anunciar: la decide tu campaña de reelección o tu segundo mandato.
+	## Texto de la sucesión (solo mandato completo; umbrales en leyes.json «sucesion»). Con reforma de reelección no hay sucesión que anunciar.
 	if _m.estado.etapa != "fin_mandato" or _m.estado.cartas_ejecutadas.has("reforma_reeleccion"):
 		return ""
 	var c: Dictionary = _m.catalogo_leyes["sucesion"]
@@ -192,6 +190,7 @@ func continuar_carrera() -> Dictionary:
 	var previa := e.etapa
 	e.extra.erase("mandatos_seguidos")  # la racha de mandatos seguidos (§EF punto 1) se corta al pasar por campaña u oposición
 	e.registrar_entrada("continuar", {})
+	ActaLegado.guardar(_ref.get_ref() as MotorTurno)  # §R15: «El Chile que dejaste» (antes de cerrar el periodo: lee el estado final)
 	e.carrera.append({"ciclo": e.ciclo, "resultado": previa, "puntaje": int(e.resultado_final.get("puntaje", 0)),
 			"aprobacion": snappedf(e.ind("aprobacion"), 0.01), "turnos": e.turno_actual})
 	if previa == "derrota_electoral":
@@ -231,6 +230,7 @@ func continuar_segundo_mandato() -> Dictionary:
 	if not puede_segundo_mandato():
 		return {"ok": false, "razon": "sin_segundo_mandato"}
 	e.registrar_entrada("continuar", {"segundo": true})
+	ActaLegado.guardar(_ref.get_ref() as MotorTurno)  # §R15
 	e.carrera.append({"ciclo": e.ciclo, "resultado": "fin_mandato", "puntaje": int(e.resultado_final.get("puntaje", 0)),
 			"aprobacion": snappedf(e.ind("aprobacion"), 0.01), "turnos": e.turno_actual})
 	e.extra["mandatos_seguidos"] = int(e.extra.get("mandatos_seguidos", 1)) + 1
