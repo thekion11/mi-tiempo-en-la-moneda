@@ -2559,3 +2559,13 @@ Cita del dueño (23-dic-2026): «el legado debe verse épico… y a detalle los 
 - Épocas: no se calculan ni se muestran antes de 2026; de la economía solo lo que el escenario siembra con cifra de su época. No se inventan cifras históricas.
 - Apartado «Indicadores» en Gestión: todos los indicadores en seis secciones, balance del gobierno, minigráfico desde el inicio del mandato, cambio en tu gobierno y ficha con la cifra real y su fuente. `MotorIndices.resumen_mandato()` da el resumen al inicio y al final del mandato.
 - Unión con el #280 al día (c24d331): las cifras de partida de §C5-7 hacen que un gobierno de época siembre el desempleo en la media del juego (`sin_empuje`). Esa cifra no es de la época, así que `IndicesVista.sembrados` deja fuera los ids de `sin_empuje` y el apartado «Indicadores» de una época sigue mostrando solo lo que tiene cifra de su tiempo. En `ModulosExtra.amanecer` los índices se calculan antes de la foto del informe del legado (`BitacoraLegado.amanecer`), para que la foto lea los de esa semana.
+
+## Índices sociales en el informe del legado (24-dic-2026)
+
+**Origen:** dueño, 24-dic-2026: el informe del legado «a detalle los indices… la vision y herencia cultural, social, economica»; los índices sociales entraron con #282 y el informe todavía leía una clave que no existe (`indices_sociales.indicadores`), así que no mostraba ninguno.
+
+**Qué cambia** (`sim/bitacora_legado.gd`): el informe lee los ocho índices de `indices_sociales.indices` con su nombre, unidad y sentido, y los pone en su área según `legado_informe.area_social` (`data/leyes.json`, tomada de las fichas de `data/indicadores_reales.json`: pobreza multidimensional, déficit habitacional, victimización, inseguridad y confianza en el gobierno en lo social; Gini e informalidad en lo económico; participación cultural en lo cultural). El valor al asumir es la foto que guarda `MotorIndices.al_asumir` (el mismo punto de partida que el apartado «Indicadores»); al entregar, el de hoy. Lo que los movió: cada carta suma lo que su categoría deja en los índices (`MotorIndices.efectos_carta`, una ley pesa más, igual que en `MotorEconomia`) y cada evento lo de su familia (desastres) o su id. En épocas históricas, sin índices sociales, no aparecen.
+
+**Efecto en el juego:** el acta del legado guarda el informe, así que cambian las huellas de oro (regeneradas); los oros, el equilibrio y la partida no cambian.
+
+**Pruebas:** `tests/test_informe_legado.gd`: los ocho entran, cada uno en el área de su ficha, al entregar con su valor de hoy y al asumir con la primera foto, al menos cuatro con lo que los movió, y con la foto de `MotorIndices` al asumir parten de ella.
