@@ -2458,3 +2458,15 @@ Dueño, 23-dic-2026: «sigue hasta terminar y unir a main». Ajustes que pidió 
 **No incluido (§7, abrir por tramos):** que el Metro del Comité se alcance a inaugurar en un gobierno (hoy toma 292 a 337 semanas y el gobierno dura 208) cambia una regla de `sim/motor_obras.gd`: queda para la decisión del dueño. El remate `primer_tramo` existe pero ninguna obra lo activa. Tampoco se hicieron los sonidos nuevos (tren que llega, campanilla, puerta de bus) ni la maqueta por fases en `pantalla_hito.gd`, que el diseño deja para después.
 
 **Pruebas:** `tests/test_inauguraciones.gd` (nueva: toda obra del catálogo en una familia existente y ninguna en la genérica, las 15 variantes del Comité según la tabla y la «M» con su base, casos cuidados, gestión y estudio sin «Cortar la cinta», marcadores reemplazados en español e inglés con y sin estaciones, nombres con llaves y «%», remates, tope de cajas y cámaras por toma, tomas sin huecos, tres obras en una semana → una cinemática, toque que salta con `al_terminar` una vez, sin animaciones y sin pantalla nada bloquea, motor y huella sin cambios). `tests/test_obras_visibles.gd`: el liceo de prueba ahora «Toca la campana» (antes toda obra decía «Cortar la cinta»). Videos y capturas: `tests/captura_inauguracion.gd`.
+
+## Metro por etapas: primer tramo dentro del gobierno (24-dic-2026)
+
+**Origen:** dueño, 24-dic-2026, canal *Mis años en la moneda*: «Sí a las dos» (abrir el Metro por etapas, §7 del diseño de inauguraciones, que había quedado fuera). Las cifras son las del diseño y quedan **a confirmar por el dueño**; este cambio no se une hasta que las vea.
+
+**Regla** (`sim/motor_obras.gd`, `data/leyes.json` › `obras.tramos`): las obras de las propuestas del Comité de la lista (`prop_metro_suroriente`, `prop_metro_norte`) abren un primer tramo al llegar a `umbral` (0,45) de sus días totales. Ese día se aplica `fraccion` (0,4) de sus efectos finales (aprobación incluida) y se anota la acción `obra_tramo`; al terminar se aplica el resto (1 − 0,4). La suma de lo prometido no cambia y el tramo se abre una sola vez (`obra.tramo`, `obra.tramo_fraccion` quedan guardados). Con 292 a 337 semanas para el Metro y 208 por gobierno, el primer tramo cae entre la semana 131 y la 152: se alcanza a inaugurar en el mismo gobierno que lo empezó.
+
+**Ceremonia** (`game/componentes/obras_vista.gd`): `inauguradas()` recoge también las acciones `obra_tramo` de la semana anterior y entrega la obra en curso con `primer_tramo: true`, que activa el remate `primer_tramo` que ya existía en `data/inauguraciones.json`.
+
+**Efecto en el juego:** cambian las huellas de oro de las semillas donde los bots aprueban el Metro (regeneradas); las pruebas de oro completas, a 30 días y a 4 semanas, el equilibrio y la dificultad quedan igual.
+
+**Pruebas:** `tests/test_metro_tramos.gd` (nueva: el Metro a 700 días con +10 de aprobación abre el tramo al llegar al umbral con 4, la ceremonia de esa semana es la del primer tramo con su remate, una obra fuera de la lista no abre por tramos, al terminar la suma es 10 y hubo tres aplicaciones en total).
