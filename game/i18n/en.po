@@ -10403,8 +10403,8 @@ msgid "Partida rápida"
 msgstr "Quick game"
 
 #: game/pantallas/pantalla_menu.gd:70
-msgid "Partida rápida (como la última vez)"
-msgstr "Quick game (like last time)"
+msgid "Partida rápida (como la última)"
+msgstr "Quick game (like the last one)"
 
 #: game/pantallas/pantalla_menu.gd:76
 msgid "Colección"
@@ -14205,7 +14205,6 @@ msgstr "with your amendments accepted"
 msgid "Esperó %s por falta de cupo en la sala."
 msgstr "It waited %s for lack of room on the floor."
 
-
 msgid "Urgencia suma (capital %s)"
 msgstr "Urgent status (capital %s)"
 
@@ -14217,7 +14216,6 @@ msgstr "You accepted the amendments: the committee reports in favor."
 
 msgid "Urgencia puesta: el proyecto se vota antes."
 msgstr "Urgency set: the bill is voted sooner."
-
 
 msgid "Urgencias"
 msgstr "Urgencies"
@@ -16219,6 +16217,84 @@ msgstr "Quarterly economic report"
 msgid "Informe"
 msgstr "Report"
 
+msgid "%d de %d alcanzados"
+msgstr "%d of %d reached"
+
+msgid "Buscar en la enciclopedia"
+msgstr "Search the encyclopedia"
+
+msgid "Carta por descubrir"
+msgstr "Card to discover"
+
+msgid "Cartas propias de esta época: próximamente."
+msgstr "This era's own cards: coming soon."
+
+msgid "El glosario: términos y siglas"
+msgstr "The glossary: terms and acronyms"
+
+msgid "Elige una página para leerla aquí."
+msgstr "Pick a page to read it here."
+
+msgid "Enciclopedia"
+msgstr "Encyclopedia"
+
+msgid "Lo informativo está abierto desde el principio; las cartas se descubren al jugar. Cifras de las cartas: ilustrativas."
+msgstr "Reference pages are open from the start; cards are discovered by playing. Card figures are illustrative."
+
+msgid "NUEVA"
+msgstr "NEW"
+
+msgid "Nada coincide. Prueba con otra palabra o quita un filtro."
+msgstr "Nothing matches. Try another word or remove a filter."
+
+msgid "Nueva"
+msgstr "New"
+
+msgid "Nuevas (%d)"
+msgstr "New (%d)"
+
+msgid "nueva"
+msgstr "new"
+
+msgid "nuevas"
+msgstr "new"
+
+msgid "Países de la ONU y dónde participa Chile"
+msgstr "UN countries and where Chile takes part"
+
+msgid "Qué hace cada una y cómo se nombra"
+msgstr "What each one does and how it is appointed"
+
+msgid "Todos los temas"
+msgstr "All topics"
+
+msgid "cartas propias: próximamente"
+msgstr "own cards: coming soon"
+
+msgid "cartas: %d de %d"
+msgstr "cards: %d of %d"
+
+msgid "página"
+msgstr "page"
+
+msgid "páginas"
+msgstr "pages"
+
+msgid "Épocas, gobiernos y figuras"
+msgstr "Eras, governments and figures"
+
+msgid "2025 en adelante"
+msgstr "2025 onwards"
+
+msgid "Conceptos"
+msgstr "Concepts"
+
+msgid "Figuras"
+msgstr "Figures"
+
+msgid "Gobiernos"
+msgstr "Governments"
+
 msgid "Instituciones"
 msgstr "Institutions"
 
@@ -17503,8 +17579,6 @@ msgstr "REAL DATA"
 msgid "ILUSTRATIVA"
 msgstr "ILLUSTRATIVE"
 
-
-
 msgid "No tienes el capital político que cuesta esta meta: recupéralo y vuelve a intentarlo."
 msgstr "You don't have the political capital this goal costs: build it back up and try again."
 
@@ -18650,3 +18724,189 @@ msgstr "Mail"
 
 msgid " Toca «Correo» en el mapa."
 msgstr " Tap “Mail” on the map."
+
+msgid "Países y organismos"
+msgstr "Countries and organizations"
+
+msgid "Épocas de Chile"
+msgstr "Eras of Chile"
+
+msgid " · conjunto completo"
+msgstr " · set complete"
+
+msgid " · consultada: %s"
+msgstr " · consulted: %s"
+
+msgid " · corte: %s"
+msgstr " · as of: %s"
+
+msgid " · ilustrativa"
+msgstr " · illustrative"
+
+msgid "%s de %s descubiertas"
+msgstr "%s of %s discovered"
+
+msgid "Artículos: %s"
+msgstr "Articles: %s"
+
+msgid "Circula en partidas históricas entre %d y %d."
+msgstr "Circulates in historical games between %d and %d."
+
+msgid "Colonia"
+msgstr "Colony"
+
+msgid "Constitución: %s"
+msgstr "Constitution: %s"
+
+msgid "Continente: %s"
+msgstr "Continent: %s"
+
+msgid "Cuándo y cómo"
+msgstr "When and how"
+
+msgid "Código ISO: %s"
+msgstr "ISO code: %s"
+
+msgid "Cómo se gobernaba"
+msgstr "How it was governed"
+
+msgid "Cómo se nombra"
+msgstr "How it is appointed"
+
+msgid "Datos"
+msgstr "Facts"
+
+msgid "Economía y crisis"
+msgstr "Economy and crises"
+
+msgid "Efectos (cifras ilustrativas)"
+msgstr "Effects (illustrative figures)"
+
+msgid "En su época"
+msgstr "In their time"
+
+msgid "Exportaciones: %s"
+msgstr "Exports: %s"
+
+msgid "Funciones"
+msgstr "Functions"
+
+msgid "Grupo de la ONU: %s"
+msgstr "UN group: %s"
+
+msgid "Inflación: %s"
+msgstr "Inflation: %s"
+
+msgid "Juntas, directorio y restauración colonial"
+msgstr "Juntas, directorate and colonial restoration"
+
+msgid "La descubriste el %s."
+msgstr "You discovered it on %s."
+
+msgid "Moneda: %s"
+msgstr "Currency: %s"
+
+msgid "Norma"
+msgstr "Legal basis"
+
+msgid "Pistas"
+msgstr "Clues"
+
+msgid "Relacionadas"
+msgstr "Related"
+
+msgid "República en formación"
+msgstr "Republic in formation"
+
+msgid "República presidencial"
+msgstr "Presidential republic"
+
+msgid "Régimen militar"
+msgstr "Military regime"
+
+msgid "Se descubre al verla en tu mano, al jugarla o al presentarla como ley. Las partidas con trucos no suman."
+msgstr "You discover it by seeing it in your hand, playing it or submitting it as a bill. Games with cheats do not count."
+
+msgid "Tema: %s"
+msgstr "Topic: %s"
+
+msgid "Todavía no has visto esta carta."
+msgstr "You have not seen this card yet."
+
+msgid "Transición"
+msgstr "Transition"
+
+msgid "Ver sus cartas"
+msgstr "See its cards"
+
+msgid "Y %d fuentes más."
+msgstr "And %d more sources."
+
+msgid "Época: %s"
+msgstr "Era: %s"
+
+msgid "Europa septentrional"
+msgstr "Northern Europe"
+
+msgid "Europa occidental"
+msgstr "Western Europe"
+
+msgid "Europa oriental"
+msgstr "Eastern Europe"
+
+msgid "Europa meridional"
+msgstr "Southern Europe"
+
+msgid "Australia y Nueva Zelandia"
+msgstr "Australia and New Zealand"
+
+msgid "El Caribe"
+msgstr "The Caribbean"
+
+msgid "América central"
+msgstr "Central America"
+
+msgid "América del Sur"
+msgstr "South America"
+
+msgid "América septentrional"
+msgstr "Northern America"
+
+msgid "Asia central"
+msgstr "Central Asia"
+
+msgid "Asia oriental"
+msgstr "Eastern Asia"
+
+msgid "Asia meridional"
+msgstr "Southern Asia"
+
+msgid "Asia sudoriental"
+msgstr "South-eastern Asia"
+
+msgid "Asia occidental"
+msgstr "Western Asia"
+
+msgid "África central"
+msgstr "Middle Africa"
+
+msgid "África occidental"
+msgstr "Western Africa"
+
+msgid "África oriental"
+msgstr "Eastern Africa"
+
+msgid "África meridional"
+msgstr "Southern Africa"
+
+msgid "África septentrional"
+msgstr "Northern Africa"
+
+msgid "Melanesia"
+msgstr "Melanesia"
+
+msgid "Micronesia"
+msgstr "Micronesia"
+
+msgid "Polinesia"
+msgstr "Polynesia"

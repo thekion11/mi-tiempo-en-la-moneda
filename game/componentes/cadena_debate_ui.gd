@@ -194,7 +194,7 @@ static func cadena(d: PantallaDia, fin: Callable) -> void:
 		ops.append({"texto": String(t["texto"]), "detalle": Idioma.t("%s Con el tono justo, aprobación %s.") % [String(t["detalle"]), _signo(float(vi["aprob"]))],
 			"accion": func() -> void: _tono(d, tid, fin)})
 	var costo := Idioma.t("Esta vez no gasta capital.") if bool(v["gratis"]) else Idioma.t("Te costará %s de capital.") % Tema.dec(float(v["costo"]), 0)
-	_paso(d, [_vocera(Idioma.t("Los canales y las radios están listos. %s ¿De qué le va a hablar al país?") % costo)], ops, fin)
+	HitosCadena.poner(_paso(d, [_vocera(Idioma.t("Los canales y las radios están listos. %s ¿De qué le va a hablar al país?") % costo)], ops, fin), 1, 3)
 
 
 static func _tono(d: PantallaDia, tema_id: String, fin: Callable) -> void:
@@ -208,7 +208,7 @@ static func _tono(d: PantallaDia, tema_id: String, fin: Callable) -> void:
 		var extra := Idioma.t(" Va con el tema.") if afines.has(tid) else ""
 		ops.append({"texto": String(to["texto"]), "detalle": Idioma.t("%s%s Aprobación %s, %d %% de riesgo. %s") % [String(to["detalle"]), extra, _signo(float(vi["aprob"])), roundi(100.0 * float(vi["riesgo"])), _sectores_texto(motor, vi["sectores"])],
 			"accion": func() -> void: _cierre(d, tema_id, tid, fin)})
-	_paso(d, [_vocera(Idioma.t("Bien. ¿Con qué tono? Cada sector lo va a escuchar distinto."))], ops, fin)
+	HitosCadena.poner(_paso(d, [_vocera(Idioma.t("Bien. ¿Con qué tono? Cada sector lo va a escuchar distinto."))], ops, fin), 2, 3)
 
 
 static func _cierre(d: PantallaDia, tema_id: String, tono_id: String, fin: Callable) -> void:
@@ -220,7 +220,7 @@ static func _cierre(d: PantallaDia, tema_id: String, tono_id: String, fin: Calla
 		var vi := motor.mod.cadena.vista(tema_id, tono_id, cid)
 		ops.append({"texto": String(ci["texto"]), "detalle": Idioma.t("%s Total: aprobación %s, %d %% de riesgo.") % [String(ci["detalle"]), _signo(float(vi["aprob"])), roundi(100.0 * float(vi["riesgo"]))],
 			"accion": func() -> void: _emitir(d, tema_id, tono_id, cid, fin)})
-	_paso(d, [_vocera(Idioma.t("¿Y cómo cierra? Lo último que diga es lo que repiten los noticieros."))], ops, fin)
+	HitosCadena.poner(_paso(d, [_vocera(Idioma.t("¿Y cómo cierra? Lo último que diga es lo que repiten los noticieros."))], ops, fin), 3, 3)
 
 
 static func _emitir(d: PantallaDia, tema_id: String, tono_id: String, cierre_id: String, fin: Callable) -> void:
@@ -237,10 +237,11 @@ static func _emitir(d: PantallaDia, tema_id: String, tono_id: String, cierre_id:
 	for re in r["reacciones"]:
 		lineas.append(_del_elenco(motor, String(re["id"]), Idioma.t(String(re["texto"])), String(re["emocion"])))
 	lineas.append(_vocera(resumen_cadena(motor, r)))
-	_paso(d, lineas, [], func() -> void:
+	var charla := _paso(d, lineas, [], func() -> void:
 		_hecho(d, resumen_cadena(motor, r))
 		if fin.is_valid():
 			fin.call())
+	HitosCadena.poner(charla, 3, 3, true, Tema.mal() if bool(r["salio_mal"]) else Tema.bien())
 
 
 static func resumen_cadena(_motor: MotorTurno, r: Dictionary) -> String:
@@ -285,6 +286,7 @@ static func debate(d: PantallaDia, fin: Callable) -> void:
 	var charla := _paso(d, lineas, ops, fin)
 	charla.cerrado.connect(escena.queue_free)
 	PublicoDebate.poner(charla, -1.0, float(r.get("publico", -1.0)))
+	HitosCadena.poner(charla, int(r["ronda"]), int(r["rondas"]))
 
 
 static func _responder(d: PantallaDia, tono_id: String, respuesta: String, fin: Callable) -> void:
@@ -302,9 +304,12 @@ static func _responder(d: PantallaDia, tono_id: String, respuesta: String, fin: 
 	if String(x.get("remate", "")) != "" and not bool(x["fin"]):
 		lineas.append(_rival_linea(motor, Idioma.t(String(x["remate"])), "molesto" if ver == "bien" else ("contento" if ver == "mal" else "neutral")))
 	var escena := _escena(d, Idioma.t("Debate televisado"), int(x["ronda"]), int(motor.catalogo_leyes["cadena_debates"]["debate"]["rondas"]))
+	var rondas := int(motor.catalogo_leyes["cadena_debates"]["debate"]["rondas"])
+	var tono := Tema.bien() if ver == "bien" else (Tema.mal() if ver == "mal" else Tema.ORO)
 	if not bool(x["fin"]):
 		var sigue := _paso(d, lineas, [{"texto": Idioma.t("Siguiente ronda"), "detalle": Idioma.t("La moderadora pasa al tema siguiente."), "accion": func() -> void: debate(d, fin)}], fin)
 		sigue.cerrado.connect(escena.queue_free)
+		HitosCadena.poner(sigue, int(x["ronda"]), rondas, true, tono)
 		PublicoDebate.poner(sigue, antes, float(x.get("publico", -1.0)))
 		return
 	var res: Dictionary = x["resultado"]
@@ -326,6 +331,7 @@ static func _responder(d: PantallaDia, tono_id: String, respuesta: String, fin: 
 		if fin.is_valid():
 			fin.call())
 	PublicoDebate.poner(ultima, antes, float(x.get("publico", -1.0)))
+	HitosCadena.poner(ultima, int(x["ronda"]), rondas, true, tono)
 
 
 static func _tras_ronda(x: Dictionary, reaccion: String) -> String:

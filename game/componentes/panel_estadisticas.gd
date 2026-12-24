@@ -8,6 +8,7 @@ extends Control
 
 var leyes: Dictionary = {}
 var _aviso: Toast
+static var _vistas: Dictionary = {}  # rótulo -> cifra que se mostró la última vez en esta sesión
 
 
 static func crear(p_leyes: Dictionary = {}) -> PanelEstadisticas:
@@ -107,6 +108,10 @@ func _cifra(n: int, texto: String) -> Control:
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var num := Tema.etiqueta_corta(Tema.miles(n), 26, Tema.ORO, true)
 	num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var previo := int(_vistas.get(texto, n))  # si jugaste desde la última vez que la abriste, la cifra cuenta desde la de entonces
+	_vistas[texto] = n
+	if previo != n:
+		Movimiento.contar(num, float(n), func(x: float) -> String: return Tema.miles(roundi(x)), float(previo), Movimiento.ENFASIS, 0.1)
 	v.add_child(num)
 	var t := Tema.etiqueta(texto, 11, Tema.TEXTO_SUAVE)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

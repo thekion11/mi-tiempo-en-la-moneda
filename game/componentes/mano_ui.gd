@@ -1,7 +1,7 @@
 class_name ManoUI
 extends Control
 ## Abanico de la mano. Solo las cartas que entran animan su llegada (mano continua, DISENO_V2 §3 y §12);
-## las que ya estaban se reacomodan. Las que traen el registro `reposicion` entran con un giro dorado.
+## las que ya estaban se reacomodan. Las que traen el registro `reposicion` entran con un giro dorado. El movimiento vive en ManoAnimada.
 
 signal tocada(indice: int)
 signal arrastrada(pos: Vector2)  # gesto de jugar la carta elegida: deslizarla hacia arriba, hacia el mapa (PR-02)
@@ -19,6 +19,7 @@ var _pendiente: Array = []  # horizontal: argumentos de la primera pintada, apla
 var _inicio: Vector2 = Vector2.ZERO
 var _activo: bool = false
 var _motor: MotorTurno
+var _por_lucir: Array[String] = []  # cartas que entraron con la mano tapada (telón, noticiero, evento): se lucen al destaparse
 var _ministro: String = ""
 var _ficha: FichaAmpliada
 var _toque: int = 0  # contador de pulsaciones: invalida el temporizador de una pulsación ya soltada
@@ -63,11 +64,22 @@ func _input(ev: InputEvent) -> void:
 		var d: Vector2 = ev.position - _inicio
 		if d.y < -70.0 and absf(d.x) < absf(d.y) * 0.8 or d.length() > 70.0 and not get_global_rect().has_point(ev.position):
 			arrastrada.emit(ev.position)
+			if ev.position.y < get_global_rect().position.y:  # soltada hacia el mapa: si la jugada pasó, la mano ya se pintó de nuevo
+				_negar_si_sigue()
+
+
+func _negar_si_sigue() -> void:
+	## Tras pedir jugar la elegida, la mano solo sigue igual si el motor la rechazó: la carta dice que no (el motivo va en el aviso).
+	for h in get_children():
+		if h is CartaUI and (h as CartaUI).elegida and not h.is_queued_for_deletion():
+			ManoAnimada.negar(h as CartaUI)
 
 
 func _notification(what: int) -> void:
 	## La app pierde el foco o pasa a segundo plano con el dedo puesto: se anula el gesto (no se abre la ficha más tarde)
 	## y se cierra la ficha si estaba abierta.
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_EXIT_TREE]:
+		EnciclopediaColeccion.volcar()
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
 		_toque += 1
 		_activo = false
@@ -159,6 +171,7 @@ func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = 
 		return
 	_motor = motor
 	_ministro = ministro
+	var foto := ManoAnimada.foto(self)
 	for h in get_children():
 		h.queue_free()
 	var est := motor.estado
@@ -183,7 +196,6 @@ func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = 
 	CartaUI.escala_mano = escala
 	var paso := 0.0 if n < 2 else minf(aw * 0.8, (zona - 20.0 - aw) / float(n - 1))
 	var x0 := (zona - (aw + paso * float(n - 1))) * 0.5 - (ANCHO - aw) * 0.5
-	var anima_sel := sel != _sel_prev
 	_sel_prev = sel
 	var orden: Array[int] = []
 	for i in range(n):
@@ -195,8 +207,10 @@ func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = 
 	_pos_prev = {}
 	var prom := ManoUI.promesas_pendientes(motor)
 	var cintas := PrimeraVez.cartas_nuevas(motor)  # #70: cinta «¡Nueva!» en las cartas que ves por primera vez
+	EnciclopediaColeccion.ver(motor)  # las cartas a la vista quedan descubiertas en la enciclopedia
 	var sugerida := SugerenciaCarta.sugerida(motor)  # #79: primera semana guiada, carta sugerida con contorno verde
 	var k := 0
+	var reparto := previas.is_empty()  # mano entera nueva: se reparte de izquierda a derecha
 	for i in orden:
 		var id := String(est.mano[i]["id"])
 		var c := CartaUI.new()
@@ -220,42 +234,56 @@ func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = 
 			destino.y = arriba - 2.0  # sube y crece sin tapar la cabecera "Tu mano"
 			rot = 0.0
 		_pos_prev[id] = destino
-		c.tocada.connect(func(_c: CartaUI) -> void: tocada.emit(i))
+		c.tocada.connect(func(_c: CartaUI) -> void:
+			var juega := _c.elegida  # segundo toque: pide jugarla
+			tocada.emit(i)
+			if juega:
+				_negar_si_sigue())
 		add_child(c)
 		if i == sugerida:
 			SugerenciaCarta.marcar(c)
-		if not Movimiento.activo():  # «Animaciones» apagado (o headless): cada carta queda en su lugar, sin vuelo ni rebote
-			c.position = destino
-			c.rotation_degrees = rot
-			c.scale = esc
+		ManoAnimada.colocar(c, destino, rot, esc)  # lugar final; con «Animaciones» apagado (o headless) queda así
+		if not Movimiento.activo():
 			continue
-		var tw := c.create_tween().set_parallel(true).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		if not previas.has(id):  # carta nueva: entra desde abajo (o con giro dorado si vino por reposición)
-			var rep := nuevas.has(id)
-			c.position = Vector2(destino.x, 260.0)
-			c.rotation_degrees = -18.0 if rep else 0.0
-			c.scale = Vector2(0.5, 0.5) if rep else Vector2.ONE
-			if rep:
-				c.modulate = Tema.ORO
-				tw.tween_property(c, "modulate", Color.WHITE, 0.7)
-			var demora := 0.07 * float(k)
+		if foto.has(id) and previas.has(id):
+			ManoAnimada.acomodar(c, foto[id])
+		else:
+			ManoAnimada.repartir(c, lugar[i] if reparto else k, Vector2(zona + 24.0, arriba + 20.0), nuevas.has(id))
 			k += 1
-			tw.tween_property(c, "position", destino, 0.42).set_delay(demora)
-			tw.tween_property(c, "rotation_degrees", rot, 0.42).set_delay(demora)
-			tw.tween_property(c, "scale", esc, 0.42).set_delay(demora)
-		elif i == sel and anima_sel:  # la elegida se levanta con rebote
-			c.position = Vector2(destino.x, destino.y + 26.0)
-			c.rotation_degrees = rot
-			c.scale = Vector2.ONE
-			tw.tween_property(c, "position", destino, 0.22)
-			tw.tween_property(c, "scale", esc, 0.22)
-		else:  # las que ya estaban se deslizan a su nuevo lugar
-			c.position = Vector2(float(previas[id].x), destino.y)
-			c.rotation_degrees = rot
-			c.scale = esc
-			tw.tween_property(c, "position", destino, 0.25)
+			if not _por_lucir.has(id):
+				_por_lucir.append(id)
 		if i == sel:
 			Movimiento.mecer(c, destino.y, 3.0, 0.8)  # la elegida se mece suave tras posarse; el resto queda quieta
+	if k > 0:
+		_revisar_tapada.call_deferred()  # al cierre del cuadro: el telón de la semana se agrega después de pintar la mano
+
+
+func _revisar_tapada() -> void:
+	## Las cartas nuevas que nadie vio llegar (la semana cambia con el telón encima) dan un salto cuando la mano queda a la vista.
+	var capa := ManoAnimada.capa_encima(self)
+	if _por_lucir.is_empty() or capa == null:
+		return
+	if not ManoAnimada.tapada(self, capa):
+		_por_lucir.clear()  # el reparto se vio
+	elif not capa.child_exiting_tree.is_connected(_al_destapar):
+		capa.child_exiting_tree.connect(_al_destapar)
+
+
+func _al_destapar(_n: Node) -> void:
+	_lucir_nuevas.call_deferred()
+
+
+func _lucir_nuevas() -> void:
+	var capa := ManoAnimada.capa_encima(self)
+	if _por_lucir.is_empty() or capa == null or ManoAnimada.tapada(self, capa):
+		return
+	capa.child_exiting_tree.disconnect(_al_destapar)
+	var k := 0
+	for h in get_children():
+		if h is CartaUI and not h.is_queued_for_deletion() and _por_lucir.has(String((h as CartaUI).carta.get("id", ""))):
+			ManoAnimada.lucir(h as CartaUI, k)
+			k += 1
+	_por_lucir.clear()
 
 
 static func valor_campana(motor: MotorTurno, carta: Dictionary) -> float:
