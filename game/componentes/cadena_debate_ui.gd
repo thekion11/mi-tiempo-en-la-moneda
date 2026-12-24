@@ -273,24 +273,26 @@ static func debate(d: PantallaDia, fin: Callable) -> void:
 		if fin.is_valid():
 			fin.call()
 		return
-	var lineas: Array = [_moderadora(motor, Idioma.t("Ronda %d de %d, %s. %s") % [int(r["ronda"]), int(r["rondas"]), Idioma.t(String(r["titulo"])).to_lower(), String(r["pregunta"])]),
-		_rival_linea(motor, String(r["ataque"]), "molesto")]
+	var lineas: Array = [_moderadora(motor, Idioma.t("Ronda %d de %d, %s. %s") % [int(r["ronda"]), int(r["rondas"]), Idioma.t(String(r["titulo"])).to_lower(), Idioma.t(String(r["pregunta"]))]),
+		_rival_linea(motor, Idioma.t(String(r["ataque"])), "molesto")]
 	if String(r["pista"]) != "":
-		lineas.append(_del_elenco(motor, String(motor.catalogo_leyes["cadena_debates"]["debate"]["asesor_pista"]), String(r["pista"]), "preocupado"))
+		lineas.append(_del_elenco(motor, String(motor.catalogo_leyes["cadena_debates"]["debate"]["asesor_pista"]), Idioma.t(String(r["pista"])), "preocupado"))
 	var ops: Array = []
 	for o in r["opciones"]:
 		var op: Dictionary = o
-		ops.append({"texto": Idioma.t(String(op["texto"])), "detalle": "«%s»" % String(op["respuesta"]), "cara": {"nombre": String(_yo(motor, "")["quien"]), "id": "jugador"},
+		ops.append({"texto": Idioma.t(String(op["texto"])), "detalle": "«%s»" % Idioma.t(String(op["respuesta"])), "cara": {"nombre": String(_yo(motor, "")["quien"]), "id": "jugador"},
 			"accion": func() -> void: _responder(d, String(op["tono"]), String(op["respuesta"]), fin)})
 	var escena := _escena(d, Idioma.t("Debate televisado"), int(r["ronda"]), int(r["rondas"]))  # antes de la charla: queda detrás del velo
 	var charla := _paso(d, lineas, ops, fin)
 	charla.cerrado.connect(escena.queue_free)
+	PublicoDebate.poner(charla, -1.0, float(r.get("publico", -1.0)))
 	HitosCadena.poner(charla, int(r["ronda"]), int(r["rondas"]))
 
 
 static func _responder(d: PantallaDia, tono_id: String, respuesta: String, fin: Callable) -> void:
 	var motor := d.motor
 	var reac: Dictionary = motor.catalogo_leyes["cadena_debates"]["debate"]["reacciones"]["publico"]
+	var antes := float(motor.mod.debate.ronda_actual().get("publico", -1.0))
 	var x := motor.mod.debate.responder(tono_id)
 	if not bool(x.get("ok", false)):
 		if fin.is_valid():
@@ -298,14 +300,17 @@ static func _responder(d: PantallaDia, tono_id: String, respuesta: String, fin: 
 		return
 	Feedback.sonar("decision")
 	var ver := String(x["veredicto"])
-	var lineas: Array = [_yo(motor, respuesta, "contento" if ver == "bien" else ("preocupado" if ver == "mal" else "neutral")), _moderadora(motor, String(reac[ver]))]
+	var lineas: Array = [_yo(motor, Idioma.t(respuesta), "contento" if ver == "bien" else ("preocupado" if ver == "mal" else "neutral")), _moderadora(motor, _tras_ronda(x, String(reac[ver])))]
+	if String(x.get("remate", "")) != "" and not bool(x["fin"]):
+		lineas.append(_rival_linea(motor, Idioma.t(String(x["remate"])), "molesto" if ver == "bien" else ("contento" if ver == "mal" else "neutral")))
 	var escena := _escena(d, Idioma.t("Debate televisado"), int(x["ronda"]), int(motor.catalogo_leyes["cadena_debates"]["debate"]["rondas"]))
 	var rondas := int(motor.catalogo_leyes["cadena_debates"]["debate"]["rondas"])
 	var tono := Tema.bien() if ver == "bien" else (Tema.mal() if ver == "mal" else Tema.ORO)
 	if not bool(x["fin"]):
-		var charla := _paso(d, lineas, [{"texto": Idioma.t("Siguiente ronda"), "detalle": Idioma.t("La moderadora pasa al tema siguiente."), "accion": func() -> void: debate(d, fin)}], fin)
-		charla.cerrado.connect(escena.queue_free)
-		HitosCadena.poner(charla, int(x["ronda"]), rondas, true, tono)
+		var sigue := _paso(d, lineas, [{"texto": Idioma.t("Siguiente ronda"), "detalle": Idioma.t("La moderadora pasa al tema siguiente."), "accion": func() -> void: debate(d, fin)}], fin)
+		sigue.cerrado.connect(escena.queue_free)
+		HitosCadena.poner(sigue, int(x["ronda"]), rondas, true, tono)
+		PublicoDebate.poner(sigue, antes, float(x.get("publico", -1.0)))
 		return
 	var res: Dictionary = x["resultado"]
 	Feedback.sonar("exito" if String(res["resultado"]) == "ganado" else ("error" if String(res["resultado"]) == "perdido" else "decision"))
@@ -325,7 +330,17 @@ static func _responder(d: PantallaDia, tono_id: String, respuesta: String, fin: 
 		_hecho(d, resumen)
 		if fin.is_valid():
 			fin.call())
+	PublicoDebate.poner(ultima, antes, float(x.get("publico", -1.0)))
 	HitosCadena.poner(ultima, int(x["ronda"]), rondas, true, tono)
+
+
+static func _tras_ronda(x: Dictionary, reaccion: String) -> String:
+	## Lo que dice la moderadora: cómo salió la ronda, por qué (si preguntó por algo que hiciste) y la racha.
+	var partes: Array[String] = [Idioma.t(reaccion)]
+	for k in ["porque", "racha"]:
+		if String(x.get(k, "")) != "":
+			partes.append(Idioma.t(String(x[k])))
+	return " ".join(partes)
 
 
 static func resumen_debate(motor: MotorTurno, res: Dictionary) -> String:

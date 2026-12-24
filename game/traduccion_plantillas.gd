@@ -13,6 +13,7 @@ var _por_prefijo: Dictionary = {}  # comienzo fijo (PREFIJO letras) -> [plantill
 var _abiertas: Array = []  # plantillas que empiezan con una marca: se prueban por su final fijo
 var _vistas: Dictionary = {}  # texto en español de la plantilla -> true (no repetir)
 var _marca := RegEx.create_from_string("\\{([a-z_0-9]+)\\}")
+var _dolar := RegEx.create_from_string("\\$([a-z]+)")
 
 
 func agregar(es: String, en: String) -> void:
@@ -25,6 +26,10 @@ func agregar(es: String, en: String) -> void:
 		es = es.left(i) + "{s%d}" % n + es.substr(i + 2)
 		en = en.left(j) + "{s%d}" % n + en.substr(j + 2)
 		n += 1
+	var medidor := es.contains("$")  # avisos del medidor de época: «$valor», «$rotulo»… (sim/escenario_medidor.gd) cuentan como marcas
+	if medidor:
+		es = _dolar.sub(es, "{$1}", true)
+		en = _dolar.sub(en, "{$1}", true)
 	var sin_marca: bool = _marca.search(es) == null
 	if en == "" or es in _vistas or sin_marca or _marca.sub(es, "", true).strip_edges().length() < 5:
 		return  # sin marcas, o casi solo marcas («{nombre}: {texto}» calzaría con cualquier cosa)
@@ -37,8 +42,10 @@ func agregar(es: String, en: String) -> void:
 		(_por_prefijo.get_or_add(fijo.left(PREFIJO), []) as Array).append(p)
 	else:
 		p["fin"] = es.substr(es.rfind("}") + 1)
-		if String(p["fin"]).length() < 4:
+		if String(p["fin"]).length() < 4 and not medidor:
 			return
+		if String(p["fin"]).length() < 4:
+			p["fin"] = ""  # «$rotulo: $valor de 100. $estado»: empieza y termina con marca; se prueba entera (son pocas)
 		_abiertas.append(p)
 	_vistas[es] = true
 

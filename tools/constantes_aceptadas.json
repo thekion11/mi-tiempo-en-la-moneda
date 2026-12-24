@@ -25,7 +25,9 @@
     "conflictos": "movilizaciones.gd y casos_corrupcion.gd (r13) y mesa_gremio.gd (r14): 0.01 es el redondeo de presentación de los costos; 21, 31, 41 y 6 son sales del sorteo determinista con Huella.mezcla32 (no son balance).",
     "campana_decisiones.gd": "§R9: 0.01 es el redondeo del historial de la huella (solo salida para la pantalla).",
     "motor_mandato.gd": "§R9: 10001 es el rango del hash que da un número entre 0 y 1 (igual que encuestas y VotoRegional).",
-    "primarias_partido.gd": "§R13: 10001 es el rango del hash que da un número entre 0 y 1 (igual que motor_mandato.gd); 0.1, el redondeo del voto que se muestra en la pantalla de fin."
+    "primarias_partido.gd": "§R13: 10001 es el rango del hash que da un número entre 0 y 1 (igual que motor_mandato.gd); 0.1, el redondeo del voto que se muestra en la pantalla de fin.",
+    "indices_vista.gd": "10.0: base decimal del redondeo de presentación (cambio al redondear con los decimales de cada indicador); no es balance.",
+    "desafio_v2": "desafio_semanal.gd: 86400, 86400.0 y 3600 (segundos por día y por hora; 7.0, días por semana, para pasar un instante UTC a fecha civil en Chile); desafio_verificar.gd: 0.1 (redondeo de los indicadores del resumen), 12 y 16 (largos de la huella de los datos y de la huella final en el código del resultado), 20000 (tope de entradas de un código: una partida corta tiene unas pocas centenas). Desafío de la semana v2, 24-dic-2026; no son balance."
   },
   "aceptadas": {
     "datos.gd": [
@@ -49,12 +51,16 @@
       "16777619",
       "2000000000",
       "2166136261",
+      "3600",
       "365",
       "36524",
       "399",
       "400",
       "6",
+      "7.0",
       "719468",
+      "86400",
+      "86400.0",
       "9"
     ],
     "director_eventos.gd": [
@@ -332,6 +338,15 @@
     "primarias_partido.gd": [
       "0.1",
       "10001"
+    ],
+    "indices_vista.gd": [
+      "10.0"
+    ],
+    "desafio_verificar.gd": [
+      "0.1",
+      "12",
+      "16",
+      "20000"
     ]
   }
 }

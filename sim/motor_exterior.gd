@@ -33,7 +33,7 @@ func cfg() -> Dictionary:
 
 func activo() -> bool:
 	## ¿Hay política exterior con los vecinos? (datos encendidos y etapa de gobierno).
-	var c := cfg()
+	var c := _cfg_c if not _cfg_c.is_empty() else cfg()
 	return not c.is_empty() and bool(c["activo"]) and (_ref.get_ref() as MotorTurno).estado.etapa == "gobierno"
 
 
@@ -115,8 +115,9 @@ func tension(iso: String) -> float:
 
 func nivel(iso: String) -> String:
 	## «calma», «roce», «tension» o «crisis».
-	var t := tension(iso)
-	for nv in cfg()["niveles"]:
+	var ext: Variant = (_ref.get_ref() as MotorTurno).estado.extra.get("exterior")
+	var t := float(ext["ten"].get(iso, 0.0)) if ext != null else tension(iso)
+	for nv in (_cfg_c if not _cfg_c.is_empty() else cfg())["niveles"]:
 		if t >= float(nv["desde"]):
 			return String(nv["id"])
 	return "calma"
@@ -321,11 +322,13 @@ func cumbres_semana() -> Array[Dictionary]:
 	if not activo():
 		return res
 	var d0 := _dia_anio()
-	var anio := (_m.eventos.semana_abs() * _m.estado.dias_por_turno + _doy0) / 365
+	var dpt := _m.estado.dias_por_turno
 	for cu in cfg()["cumbres"]:
 		var dd := posmod(int(cu["dia_anio"]) - d0, 365)
-		var clave := "%s:%d" % [String(cu["id"]), anio]
-		if dd >= _m.estado.dias_por_turno or st()["cum"].has(clave):
+		if dd >= dpt:
+			continue  # lo común: la cumbre no cae en esta semana
+		var clave := "%s:%d" % [String(cu["id"]), (_m.eventos.semana_abs() * dpt + _doy0) / 365]  # una por cumbre y año
+		if st()["cum"].has(clave):
 			continue
 		var s := st()
 		s["cum"][clave] = ""

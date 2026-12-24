@@ -22,6 +22,17 @@ const TIPOS_LEIDOS := ["escandalo_ministro", "escandalo_partido", "adp_escandalo
 var _ref: WeakRef
 
 
+const _NINGUNO: Array = []
+static var _LEE := _conjunto(TIPOS_LEIDOS)
+
+
+static func _conjunto(l: Array) -> Dictionary:
+	var d := {}
+	for x in l:
+		d[x] = true
+	return d
+
+
 func _init(p_motor: MotorTurno) -> void:
 	_ref = weakref(p_motor)
 
@@ -111,11 +122,11 @@ func amanecer() -> void:
 	## Cada semana de gobierno: lee lo nuevo del registro, ajusta la fuerza y deja una reacción si hubo algo pesado.
 	var _m: MotorTurno = _ref.get_ref()
 	var c := cfg()
-	if not bool(c.get("activo", false)) or _m.estado.etapa != "gobierno" or _m.estado.turno_actual < int(c["semana_minima"]):
-		return
-	if _m.mod.agendas.personaje(id()).is_empty():
-		return  # sin el elenco ampliado cargado no hay rival con nombre
 	var e := _m.estado
+	if not bool(c.get("activo", false)) or e.etapa != "gobierno" or e.turno_actual < int(c["semana_minima"]):
+		return
+	if _m.mod.agendas.personaje(String(c.get("id", ""))).is_empty():
+		return  # sin el elenco ampliado cargado no hay rival con nombre
 	if not e.extra.has(CLAVE):
 		e.extra[CLAVE] = {"f": float(c["inicial"]), "ciclo": e.ciclo, "cur": 0, "cumpl": 0, "serie": [], "causas": [], "reac": [], "n_reac": 0}
 	var st: Dictionary = e.extra[CLAVE]
@@ -125,22 +136,31 @@ func amanecer() -> void:
 		st["cumpl"] = 0
 		st["serie"] = []
 	var hits := _leer(_m, st, c)
-	var sem := _m.eventos.semana_abs()
+	var sem := e.dias_carrera / e.dias_por_turno + e.turno_actual  # = semana_abs()
 	var total := 0.0
-	var mayor := {}
-	for h in hits:
-		total += float(h["delta"])
-		if mayor.is_empty() or absf(float(h["delta"])) > absf(float(mayor["delta"])):
-			mayor = h
-		h["sem"] = sem
-		(st["causas"] as Array).append(h)
+	var mayor: Dictionary = _NADA
+	var peso := 0.0  # |delta| de `mayor`
+	if not hits.is_empty():
+		var causas: Array = st["causas"]
+		for h: Dictionary in hits:
+			var dh := float(h["delta"])
+			total += dh
+			if mayor.is_empty() or absf(dh) > peso:
+				mayor = h
+				peso = absf(dh)
+			h["sem"] = sem
+			causas.append(h)
+		_recortar(causas, int(c["historial"]))
+	var f := float(st["f"])
+	var ini := float(c["inicial"])
 	var tope := float(c["tope_semana"])
-	total = clampf(total, -tope, tope) + _por_aprobacion(e.ind("aprobacion"), c["aprobacion"], EquilibrioAprobacion.nivel(_m.catalogo_leyes)) + (float(c["inicial"]) - float(st["f"])) * float(c["reversion"])
-	st["f"] = clampf(float(st["f"]) + total, float(c["min"]), float(c["max"]))
-	_recortar(st["causas"], int(c["historial"]))
-	(st["serie"] as Array).append(snappedf(float(st["f"]), 0.01))
-	_recortar(st["serie"], int(c["serie_semanas"]))
-	if not mayor.is_empty() and absf(float(mayor["delta"])) >= float(c["reaccion_min"]):
+	total = clampf(total, -tope, tope) + _por_aprobacion(e.ind("aprobacion"), c["aprobacion"], EquilibrioAprobacion.nivel(_m.catalogo_leyes)) + (ini - f) * float(c["reversion"])
+	f = clampf(f + total, float(c["min"]), float(c["max"]))
+	st["f"] = f
+	var serie: Array = st["serie"]
+	serie.append(snappedf(f, 0.01))
+	_recortar(serie, int(c["serie_semanas"]))
+	if not mayor.is_empty() and peso >= float(c["reaccion_min"]):
 		st["n_reac"] = int(st["n_reac"]) + 1
 		(st["reac"] as Array).append({"sem": sem, "clave": mayor["clave"], "delta": mayor["delta"], "ref": mayor["ref"], "n": st["n_reac"]})
 		_recortar(st["reac"], int(c["historial"]))
@@ -173,28 +193,30 @@ func _leer(_m: MotorTurno, st: Dictionary, c: Dictionary) -> Array:
 		desde = 0
 	st["cur"] = reg.size()
 	var ix := _m.mod.reg_idx.al_dia(reg)
-	var hay := {}  # tipos con algo nuevo (una pasada por lo nuevo en vez de consultar los 15 tipos en el índice)
+	var hay := {}  # tipos leídos con algo nuevo (una pasada por lo nuevo en vez de consultar los 15 tipos en el índice)
 	for i in range(desde, reg.size()):
-		hay[reg[i]["tipo"]] = true
-	for tipo in TIPOS_LEIDOS:
+		var tr: String = reg[i]["tipo"]
+		if _LEE.has(tr):
+			hay[tr] = true
+	for tipo in TIPOS_LEIDOS if not hay.is_empty() else _NINGUNO:
 		if not hay.has(tipo):
 			continue  # nada nuevo de este tipo (lo común)
 		var pos: Array = ix.de(tipo)
 		for k in range(IndiceRegistro.desde_pos(pos, desde), pos.size()):
 			var a: Dictionary = reg[pos[k]]
-			if String(a["etapa"]) != "gobierno":
+			if a["etapa"] != "gobierno":
 				continue
 			var h := _hecho(_m, tipo, a["detalle"])
-			if not h.is_empty() and w.has(String(h["clave"])):
-				h["delta"] = float(w[String(h["clave"])])
+			if not h.is_empty() and w.has(h["clave"]):
+				h["delta"] = float(w[h["clave"]])
 				res.append(h)
 	var pend := _pendientes(_m)
 	var cumpl := _m.estado.promesas_campana.size() - pend
-	for i in range(maxi(0, cumpl - int(st["cumpl"]))):
+	for i in range(cumpl - int(st["cumpl"])):
 		res.append({"clave": "promesa_cumplida", "delta": float(w["promesa_cumplida"]), "ref": ""})
 	st["cumpl"] = cumpl
-	var cada := int(c["aniversario_semanas"])
-	if _m.estado.turno_actual > 1 and (_m.estado.turno_actual - 1) % cada == 0:
+	var turno := _m.estado.turno_actual
+	if turno > 1 and (turno - 1) % int(c["aniversario_semanas"]) == 0:
 		var atras := mini(pend, int(c["tope_promesas"]))
 		if atras > 0:
 			res.append({"clave": "promesas_atrasadas", "delta": float(w["promesa_atrasada"]) * float(atras), "ref": str(atras)})
