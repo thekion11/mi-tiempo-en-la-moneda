@@ -8,6 +8,7 @@ const RUTA := "res://data/prensa.json"
 const _NADA := {}
 
 static var _datos: Dictionary = {}
+static var _datos_es: Dictionary = {}  # el original en español (IdiomaDatos cambia _datos por su copia traducida)
 
 
 static func datos() -> Dictionary:
@@ -17,6 +18,15 @@ static func datos() -> Dictionary:
 		if d is Dictionary:
 			_datos = d
 	return _datos
+
+
+static func datos_es() -> Dictionary:
+	## data/prensa.json en español, sin la copia traducida: para textos que entran al estado de la partida (no cambian con el idioma).
+	if _datos_es.is_empty() and FileAccess.file_exists(RUTA):
+		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(RUTA))
+		if d is Dictionary:
+			_datos_es = d
+	return _datos_es
 
 
 static func medio(id: String) -> Dictionary:
@@ -102,3 +112,8 @@ static func tema(id: String) -> String:
 static func cadencia(n: int) -> String:
 	## «semanal», «quincenal» o «mensual».
 	return String(datos().get("cadencias", _NADA).get(str(n), "cada %d semanas" % n))
+
+
+static func tema_original(id: String) -> String:
+	## Nombre del tema en el español de data/prensa.json, aunque el juego esté en otro idioma (lo que se guarda en el estado no cambia con el idioma).
+	return String(datos_es().get("temas", _NADA).get(id, id))

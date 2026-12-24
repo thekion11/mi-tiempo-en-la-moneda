@@ -131,12 +131,20 @@ func historial() -> Array:
 
 # ---------------------------------------------------------------- rival
 func rival() -> Dictionary:
-	## Rival de esta campaña: uno de campana_r9.rivales elegido con la semilla y el ciclo ({} si no hay lista).
+	## Rival de esta campaña: uno de campana_r9.rivales elegido con la semilla y el ciclo ({} si no hay lista). §R15c: si vienes del modo
+	## carrera, tu rival de generación toma ese lugar (su nombre y competencia; cargo y estilo del sorteado), el mismo en toda la campaña.
 	var _m: MotorTurno = _ref.get_ref()
 	var lista: Array = cfg().get("rivales", [])
 	if lista.is_empty():
 		return {}
-	return lista[Huella.fnv32("%d:rival_campana:%d" % [_m.estado.semilla, _m.estado.ciclo]) % lista.size()]
+	var r: Dictionary = lista[Huella.fnv32("%d:rival_campana:%d" % [_m.estado.semilla, _m.estado.ciclo]) % lista.size()]
+	var rv: Dictionary = _m.estado.partido.get("vida", {}).get("rival", {})
+	if rv.is_empty():
+		return r
+	r = r.duplicate()
+	r["nombre"] = String(rv["nombre"])
+	r["competencia"] = float(rv["competencia"])
+	return r
 
 
 # ---------------------------------------------------------------- terreno y spot (los llama MotorCampana)
@@ -243,14 +251,15 @@ func eventos_semana() -> Array[Dictionary]:
 	var res: Array[Dictionary] = []
 	var _m: MotorTurno = _ref.get_ref()
 	var e := _m.estado
-	if not activo() or not (e.etapa == "campana" or e.etapa == "gobierno"):
+	if not (e.etapa == "campana" or e.etapa == "gobierno") or not activo():
 		return res
 	var c: Dictionary = cfg()["eventos"]
 	if e.etapa == "gobierno":  # §R9: estrategia para las elecciones de mitad de mandato (intermedias.avisar_semanas antes)
-		var px := _m.intermedias.proxima()
 		var ci := "intermedias_%d" % e.ciclo
-		if px.is_empty() or not c.has("intermedias") or (e.extra.get("campana_r9", {}) as Dictionary).get("hechos", {}).has(ci) \
-				or int(px["turno"]) - e.turno_actual != int(_m.catalogo_leyes["intermedias"]["avisar_semanas"]):
+		if not c.has("intermedias") or (e.extra.get("campana_r9", {}) as Dictionary).get("hechos", {}).has(ci):
+			return res
+		var px := _m.intermedias.proxima()  # de solo lectura: su fecha se busca solo si el aviso de este gobierno no ha salido
+		if px.is_empty() or int(px["turno"]) - e.turno_actual != int(_m.catalogo_leyes["intermedias"]["avisar_semanas"]):
 			return res
 		_st()["hechos"][ci] = true
 		_st()["pend"] = {"tipo": "intermedias", "region": "", "desde": _m.eventos.semana_abs(), "id": ""}

@@ -228,7 +228,9 @@ func _leer_golpes(_m: MotorTurno, st: Dictionary, sem: int, d: Dictionary) -> vo
 			_golpes[String(g)] = true
 	var idx := _m.mod.reg_idx.al_dia(reg)  # solo las acciones de los tipos que cuentan (IndiceRegistro); todas suman la misma semana: el orden no importa
 	for t in _golpes:
-		var pos := idx.de(String(t))
+		var pos := idx.de(t)
+		if pos.is_empty() or int(pos[-1]) < desde:
+			continue  # nada nuevo de este tipo (lo común)
 		for _j in range(IndiceRegistro.desde_pos(pos, desde), pos.size()):
 			golpes.append(sem)
 	if not _golpes.has("personaje_arco"):
@@ -272,6 +274,7 @@ func _abrir_crisis(_m: MotorTurno, st: Dictionary, sem: int, motivo: String) -> 
 	var t: Dictionary = FichasPersonajes.lineas().get("entrevista", _NADA).get("crisis", _NADA)
 	var tm: Dictionary = t.get(motivo, _NADA)
 	var ev := {"id": "crisis_gab_%d" % sem, "titulo": String(tm.get("titulo", "Crisis de gabinete")),
+		"titulo_es": String(FichasPersonajes.lineas_es().get("entrevista", _NADA).get("crisis", _NADA).get(motivo, _NADA).get("titulo", "Crisis de gabinete")),
 		"descripcion": String(tm.get("descripcion", "")).replace("{semanas}", "%d %s" % [plazo, "semana" if plazo == 1 else "semanas"]),
 		"hora": "09:30", "votacion": null, "efectos": [], "menor": false, "crisis_gabinete": motivo}
 	var pj := _vocero(_m)
@@ -300,8 +303,10 @@ func _ignorada(_m: MotorTurno, st: Dictionary, sem: int) -> void:
 	var efs: Array = []
 	for k in c["ignorada"]:
 		efs.append({"ind": String(k), "delta": float(c["ignorada"][k])})
-	_eventos.append({"id": "crisis_gab_fin_%d" % sem, "titulo": String(t.get("titulo", "Crisis de gabinete")), "descripcion": String(t.get("descripcion", "")),
-		"hora": "09:30", "votacion": null, "efectos": efs, "menor": false})
+	var t_es: Dictionary = FichasPersonajes.lineas_es().get("entrevista", _NADA).get("crisis", _NADA).get("ignorada", _NADA)
+	_eventos.append({"id": "crisis_gab_fin_%d" % sem, "titulo": String(t.get("titulo", "Crisis de gabinete")), "titulo_es": String(t_es.get("titulo", "Crisis de gabinete")),
+		"descripcion": String(t.get("descripcion", "")),
+		"hora": "09:30", "votacion": null, "efectos": efs, "menor": true})  # ritmo (ronda 14): la crisis que pasó sin cambios es un aviso breve, como el cierre de una movilización
 
 
 func cerrar_crisis(sem: int) -> void:

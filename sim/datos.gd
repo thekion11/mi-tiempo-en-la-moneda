@@ -2,8 +2,8 @@ class_name Datos
 extends RefCounted
 ## Carga de los JSON de data/ (única fuente de números del juego).
 
-const EN_LEYES: Array[String] = ["debate_memoria", "oposicion_gobierno", "crisis_largas"]  # archivos que se leen dentro de leyes[<nombre>]
-const ARCHIVOS: Array[String] = ["cartas", "eventos", "leyes", "ministros", "ideologia", "regiones", "propuestas", "fuentes", "metas", "asesores", "coalicion", "mundo", "instituciones", "empresas_estado", "subsidios", "acuerdos", "elenco_ampliado", "regiones_voz"]
+const EN_LEYES: Array[String] = ["debate_memoria", "oposicion_gobierno", "crisis_largas", "indultos", "voz_ciudadana"]  # archivos que se leen dentro de leyes[<nombre>]
+const ARCHIVOS: Array[String] = ["cartas", "eventos", "leyes", "ministros", "ideologia", "regiones", "propuestas", "fuentes", "metas", "asesores", "coalicion", "mundo", "instituciones", "empresas_estado", "subsidios", "acuerdos", "elenco_ampliado", "regiones_voz", "carrera_vida"]
 
 
 static func leer_json(ruta: String) -> Variant:
@@ -41,6 +41,9 @@ static func cargar_todo(base: String = "res://data/") -> Dictionary:
 	var mazo: Variant = leer_json(base + "campana_mazo.json") if FileAccess.file_exists(base + "campana_mazo.json") else null
 	if mazo is Dictionary and d["leyes"] is Dictionary:  # §R13: mazo de eventos de campaña, dentro de leyes (y de la huella)
 		d["leyes"]["campana_mazo"] = mazo
+	var var_camp: Variant = leer_json(base + "campana_variantes.json") if FileAccess.file_exists(base + "campana_variantes.json") else null
+	if var_camp is Dictionary and d["leyes"] is Dictionary:  # §R15: versiones alternativas de los eventos fijos de la campaña (en la huella)
+		d["leyes"]["campana_variantes"] = var_camp
 	for n in EN_LEYES:  # las cinco mejoras del 23-dic-2026: un archivo por mejora, dentro de leyes (y de la huella)
 		var x: Variant = leer_json(base + n + ".json") if FileAccess.file_exists(base + n + ".json") else null
 		if x is Dictionary and d["leyes"] is Dictionary:
@@ -68,11 +71,12 @@ static func huella(d: Dictionary) -> String:
 
 ## Claves de leyes.json que solo usa la interfaz; no entran en la huella (los guardados siguen valiendo): §DW tutorial progresivo;
 ## 14-dic-2026 finales del periodo (desenlaces) y logros para rejugar (logros_carrera), que se calculan al ver la pantalla de fin;
-## 15-dic-2026 desafío de la semana (sus condiciones quedan escritas en el partido del guardado) e imagen para compartir.
-const SOLO_PRESENTACION: Array[String] = ["tutorial_progresivo", "desenlaces", "logros_carrera", "desafio_semanal", "compartir_final"]
+## 15-dic-2026 desafío de la semana (sus condiciones quedan escritas en el partido del guardado) e imagen para compartir;
+## 16-dic-2026 modo historia (el punto de partida queda escrito en el partido; los objetivos se evalúan al mostrarlos).
+const SOLO_PRESENTACION: Array[String] = ["tutorial_progresivo", "desenlaces", "logros_carrera", "desafio_semanal", "compartir_final", "modo_historia"]
 
 
-const EXTRAS: Array[String] = ["cartas_reales.json", "cartas_curadas.json", "juego_eventos_reales.json", "geo/grafo_urbano.json", "sectra_planes.json", "campana_mazo.json", "debate_memoria.json", "oposicion_gobierno.json", "crisis_largas.json", "eventos_crisis.json"]
+const EXTRAS: Array[String] = ["cartas_reales.json", "cartas_curadas.json", "juego_eventos_reales.json", "geo/grafo_urbano.json", "sectra_planes.json", "campana_mazo.json", "campana_variantes.json", "debate_memoria.json", "oposicion_gobierno.json", "crisis_largas.json", "eventos_crisis.json", "indultos.json", "voz_ciudadana.json"]
 
 
 static func clave_archivos(base: String = "res://data/") -> String:

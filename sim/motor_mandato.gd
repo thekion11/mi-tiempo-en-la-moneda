@@ -12,16 +12,17 @@ func _init(p_motor: MotorTurno) -> void:
 	_ref = weakref(p_motor)
 
 func evaluar_legado() -> void:
-	## En los turnos de evaluación del legado, penaliza capital y aprobación por cada promesa de campaña pendiente. §R7: con legado › gradual,
-	## el cobro se reparte en las `cuotas` semanas que terminan en el turno de evaluación (aviso previo en ExigenciaGobierno), con tope por
-	## evaluación, y cada semana cuenta solo las promesas que siguen pendientes: cumplir una a tiempo deja de cobrar. La del último turno del
-	## mandato se cobra de una vez (como antes), porque repartida en las últimas semanas podía tumbar al gobierno al final.
+	## En los turnos de evaluación del legado, cobra capital y aprobación por cada promesa pendiente. §R7: con legado › gradual, el cobro
+	## se reparte en las `cuotas` semanas que terminan en el turno de evaluación (aviso en ExigenciaGobierno), con tope, y cada semana cuenta
+	## solo las promesas aún pendientes. La del último turno se cobra de una vez: repartida al final podía tumbar al gobierno.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var lg: Dictionary = _m.catalogo_leyes["legado"]
 	var gr: Dictionary = lg.get("gradual", {})
 	var turno := _m.estado.turno_actual
+	var antes := maxi(1, int(gr.get("cuotas", 1)))  # ninguna evaluación cobra más de estas semanas antes de su turno
 	for t in turnos_legado():
-		var cuotas := maxi(1, int(gr.get("cuotas", 1))) if int(t) < turnos_mandato() else 1  # la del cierre del mandato, de una vez: ya no puede tumbar al gobierno
+		if turno > int(t) or turno <= int(t) - antes: continue  # lo común: esta semana no toca (= la condición de abajo, sin calcular el largo del mandato)
+		var cuotas := antes if int(t) < turnos_mandato() else 1  # la del cierre del mandato, de una vez: ya no puede tumbar al gobierno
 		if turno <= int(t) - cuotas or turno > int(t) or _m.estado.legado_evaluado.has(int(t)):
 			continue
 		var pend := _m.estado.promesas_pendientes().size()
@@ -40,8 +41,7 @@ func evaluar_legado() -> void:
 func turnos_legado() -> Array:
 	## Turnos de evaluación del legado de este mandato (la partida corta lo mide en su última semana).
 	var _m: MotorTurno = _ref.get_ref()
-	if es_corta():
-		return [turnos_mandato()]
+	if es_corta(): return [turnos_mandato()]
 	return _m.catalogo_leyes["legado"]["turnos_evaluacion"]
 
 
@@ -55,8 +55,7 @@ func turnos_mandato() -> int:
 	## Semanas de gobierno del mandato: las de la partida corta o duracion_mandato_dias / dias_por_turno.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var normal := int(_m.catalogo_leyes["hemiciclo"]["duracion_mandato_dias"]) / _m.estado.dias_por_turno
-	if es_corta():  # un gobierno de época más corto que la partida corta dura lo suyo (calendario.fin_mandato, R2-epocas_cascara)
-		return mini(int(_m.catalogo_leyes["partida_corta"]["semanas_gobierno"]), normal)
+	if _m.estado.partido.has("duracion") and es_corta(): return mini(int(_m.catalogo_leyes["partida_corta"]["semanas_gobierno"]), normal)  # un gobierno de época más corto que la partida corta dura lo suyo (calendario.fin_mandato, R2-epocas_cascara)
 	return normal
 
 
@@ -142,11 +141,11 @@ func sucesion() -> String:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Texto de la sucesión presidencial (solo mandato completo): depende de la aprobación final; umbrales en data/leyes.json «sucesion».
 	## Con la reforma de reelección aprobada no hay sucesión que anunciar: la decide tu campaña de reelección o tu segundo mandato.
-	if _m.estado.etapa != "fin_mandato" or _m.estado.cartas_ejecutadas.has("reforma_reeleccion"):
+	if _m.estado.etapa != "fin_mandato" or _m.mod.reeleccion.podra_postular():
 		return ""
-	var c: Dictionary = _m.catalogo_leyes["sucesion"]
+	var c: Dictionary = _m.catalogo_leyes["sucesion"]  # §R22: en la zona reñida el resultado ya no queda abierto (SucesionCarrera)
 	var ap := _m.estado.ind("aprobacion")
-	return String(c["textos"]["gana" if ap >= float(c["umbral_gana"]) else ("renida" if ap >= float(c["umbral_renida"]) else "pierde")])
+	return String(c["textos"][("renida_" if ap >= float(c["umbral_renida"]) and ap < float(c["umbral_gana"]) else "") + ("gana" if SucesionCarrera.sector_propio(_m) else "pierde")])
 
 
 func epilogo() -> Dictionary:
@@ -183,22 +182,22 @@ func epilogo() -> Dictionary:
 	return {"id": "", "titulo": "Fin de partida", "texto": ""}
 
 
-func continuar_carrera() -> Dictionary:
+func continuar_carrera(con_fecha: bool = true) -> Dictionary:
 	## Tras un fin de periodo (mandato completo, caída del gobierno o derrota electoral) la carrera sigue: oposición, o campaña de reelección
 	## si la Constitución se reformó durante el gobierno. Se registra para el replay; el llamador inicia el turno (iniciar_turno).
 	var e := (_ref.get_ref() as MotorTurno).estado
 	if not (e.etapa in ["fin_mandato", "crisis", "derrota_electoral"]):
 		return {"ok": false, "razon": "periodo_en_curso"}
 	var previa := e.etapa
-	e.extra.erase("mandatos_seguidos")  # la racha de mandatos seguidos (§EF punto 1) se corta al pasar por campaña u oposición
-	e.registrar_entrada("continuar", {})
-	e.carrera.append({"ciclo": e.ciclo, "resultado": previa, "puntaje": int(e.resultado_final.get("puntaje", 0)),
-			"aprobacion": snappedf(e.ind("aprobacion"), 0.01), "turnos": e.turno_actual})
+	var postula := previa == "fin_mandato" and (_ref.get_ref() as MotorTurno).mod.reeleccion.permite_postular(); (_ref.get_ref() as MotorTurno).mod.reeleccion.al_continuar(previa)  # §R19: racha y tope
+	e.registrar_entrada("continuar", {"fecha": true} if con_fecha else {}); SucesionCarrera.al_continuar(_ref.get_ref(), con_fecha)  # §R22: sucesor y fecha
+	ActaLegado.guardar(_ref.get_ref() as MotorTurno)  # §R15: «El Chile que dejaste» (antes de cerrar el periodo: lee el estado final)
+	e.carrera.append(Expresidente.entrada_carrera(e, previa))  # §R21: con lo que sumó o restó la etapa de expresidente, si la jugaste
 	if previa == "derrota_electoral":
 		_castigo_derrota()
 	var turnos_jugados := e.turno_actual if previa == "crisis" else e.turno_actual - 1  # al caer por crisis el turno no avanzó: esa semana también se jugó
 	var dias := 0 if previa == "derrota_electoral" else turnos_jugados * e.dias_por_turno
-	_abrir_periodo("campana" if previa == "fin_mandato" and e.cartas_ejecutadas.has("reforma_reeleccion") else "oposicion", dias)
+	_abrir_periodo("campana" if postula and not bool(e.extra.get("reeleccion_derogada", false)) else "oposicion", dias)
 	return {"ok": true, "etapa": e.etapa}
 
 
@@ -220,8 +219,7 @@ func puede_segundo_mandato() -> bool:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var e := _m.estado
 	var c: Dictionary = _m.catalogo_leyes["segundo_mandato"]
-	return e.etapa == "fin_mandato" and e.cartas_ejecutadas.has("reforma_reeleccion") and e.ind("aprobacion") >= float(c["aprobacion_min"]) \
-			and int(e.extra.get("mandatos_seguidos", 1)) < int(c["mandatos_max"])
+	return e.etapa == "fin_mandato" and _m.mod.reeleccion.permite_postular() and e.ind("aprobacion") >= float(c["aprobacion_min"])  # §R19: tope de la versión elegida
 
 
 func continuar_segundo_mandato() -> Dictionary:
@@ -231,6 +229,7 @@ func continuar_segundo_mandato() -> Dictionary:
 	if not puede_segundo_mandato():
 		return {"ok": false, "razon": "sin_segundo_mandato"}
 	e.registrar_entrada("continuar", {"segundo": true})
+	ActaLegado.guardar(_ref.get_ref() as MotorTurno)  # §R15
 	e.carrera.append({"ciclo": e.ciclo, "resultado": "fin_mandato", "puntaje": int(e.resultado_final.get("puntaje", 0)),
 			"aprobacion": snappedf(e.ind("aprobacion"), 0.01), "turnos": e.turno_actual})
 	e.extra["mandatos_seguidos"] = int(e.extra.get("mandatos_seguidos", 1)) + 1
@@ -265,7 +264,7 @@ func cerrar_oposicion() -> void:
 			e.etapa = "derrota_electoral"
 			e.resultado_final = {"motivo": "derrota_electoral", "primarias": true, "voto_final": float(pr["voto"]), "puntaje": 0}
 			return
-	_abrir_periodo("campana", e_dias_oposicion())
+	_abrir_periodo("campana", e_dias_oposicion() + SucesionCarrera.saltar(_m))  # §R22: la campaña parte cuando toca la primera vuelta
 
 
 func e_dias_oposicion() -> int:
@@ -366,7 +365,8 @@ func resolver_eleccion() -> Dictionary:
 	var ruido := float(_m.catalogo_leyes["campana"]["ruido_eleccion"])
 	var camp: Dictionary = _m.catalogo_leyes["campana"]
 	var sin_prom := float(camp["penal_sin_promesas"]) if _m.estado.promesas_campana.size() < int(camp["min_promesas"]) else 0.0  # U3: sin compromisos pierdes votos
-	var efecto_rival := efecto_rival_voto()  # un rival débil te ayuda (con tope, §R9)
+	var efecto_nemesis := _m.mod.nemesis.efecto_eleccion()  # el rival con nombre que dejó tu gobierno (r14): fuerte te resta, débil te suma
+	var efecto_rival := efecto_rival_voto() + efecto_nemesis  # y el gobierno rival: débil te ayuda (con tope, §R9)
 	var lim: Dictionary = _m.catalogo_leyes["limites_indicadores"]
 	var cd := _m.mod.campana_dec  # §R9: huella de la campaña, rival de campaña y dificultad de la campaña
 	var desplaza := _m.rng.randf_range(-ruido, ruido) - sin_prom + efecto_rival + cd.ajuste_voto()  # choque nacional (una sola tirada) − penalización + rival + huella: igual en todas las regiones
@@ -386,6 +386,8 @@ func resolver_eleccion() -> Dictionary:
 	detalle["voto_blando_nacional"] = voto_final - float(detalle["voto_duro_nacional"])
 	detalle["umbral"] = umbral
 	detalle["ronda"] = ronda
+	if _m.mod.nemesis.rival_eleccion() != "":
+		detalle["rival_nemesis"] = efecto_nemesis  # para la pantalla: cuánto pesó tu rival con nombre
 	_m.estado.ultima_eleccion = detalle  # solo salida para la pantalla de la elección
 	if ronda == 1 and detalle.has("regiones"):  # elección parlamentaria conjunta (#190): el Congreso sale de la 1ª vuelta
 		var cong := elegir_congreso(detalle["regiones"])
@@ -439,8 +441,7 @@ func asumir_gobierno() -> void:
 		e.dias_carrera += e_dias_oposicion()
 	e.etapa = "gobierno"
 	e.turno_actual = 1
-	e.dia_actual = 1
-	LegadoGobierno.al_asumir(_ref.get_ref() as MotorTurno)  # §R14b: deuda heredada del gobierno anterior
+	e.dia_actual = 1; LegadoGobierno.al_asumir(_ref.get_ref() as MotorTurno); (_ref.get_ref() as MotorTurno).mod.reeleccion.al_asumir()  # §R14b deuda heredada; §R19 racha
 
 
 func _dec(v) -> String:

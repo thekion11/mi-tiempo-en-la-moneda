@@ -6,13 +6,17 @@ extends PanelContainer
 ## Se toca una vez para elegir. Solo presentación: quien la crea decide qué hace `pressed`. Un botón plano «Opcion<k>» cubre la carta (zona táctil,
 ## foco de teclado y lector de pantalla); la carta es un PanelContainer para que el texto y las fichas midan bien su ancho.
 
-signal pressed
+signal elegida  # al instante del toque: aquí se registra la decisión (si la app muere durante el resalte, no se pierde)
+signal pressed  # tras el resalte: aquí se cierra la hoja
+
+const RESALTE := 0.2  # segundos entre elegir y resolver: se ve qué carta elegiste
+const APAGADA := 0.3
 
 const NOMBRES := {"aprobacion": "Aprobación", "capital": "Capital", "cohesion": "Cohesión", "fiscal": "Fiscal", "riesgo_ejecucion": "Riesgo", "viviendas_anio": "Viviendas", "tension": "Tensión con el vecino"}
 
 
 static func crear(op: Dictionary, k: int, destacada: bool = false, pos: int = -1) -> CartaOpcion:
-	## Carta para la opción `op` ({texto, efectos?, riesgo?, diferido?, cadena?}) con índice `k` en el dato (desde 0); `pos` es el lugar en que se
+	## Carta para la opción `op` ({texto, efectos?, riesgo?, diferido?, cadena?, nota?}) con índice `k` en el dato (desde 0); `pos` es el lugar en que se
 	## muestra (el número «OPCIÓN n»), por defecto el mismo `k`.
 	var c := CartaOpcion.new()
 	c.name = "CartaOpcion%d" % k
@@ -32,7 +36,7 @@ static func crear(op: Dictionary, k: int, destacada: bool = false, pos: int = -1
 	b.add_theme_stylebox_override("focus", Tema.foco())
 	b.mouse_entered.connect(func() -> void: c.add_theme_stylebox_override("panel", _caja(Tema.CREMA.lerp(Tema.ORO, 0.12), Tema.ORO, 3)))
 	b.mouse_exited.connect(func() -> void: c.add_theme_stylebox_override("panel", _caja(Tema.CREMA, borde, 2)))
-	b.pressed.connect(func() -> void: c.pressed.emit())
+	b.pressed.connect(c._elegir)
 	var m := MarginContainer.new()
 	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for lado in ["left", "right"]:
@@ -62,13 +66,53 @@ static func crear(op: Dictionary, k: int, destacada: bool = false, pos: int = -1
 	var votos: Array = op.get("votos", [])  # jugadas de la oposición (§C5-2): votos que gana o pierde tu proyecto
 	if not votos.is_empty():
 		fichas.add_child(_ficha(Idioma.t("Votos en el Congreso %s") % ("↑" if float(votos[0]) > 0.0 else "↓"), float(votos[0]) > 0.0))
-	if fichas.get_child_count() == 0:
+	if op.has("nota"):  # cartas ciudadanas (§VC): qué cuesta o qué arriesgas, en palabras
+		var nota := Tema.etiqueta(String(op["nota"]), 12, Tema.GRIS_CLARO)
+		nota.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v.add_child(nota)
+	elif fichas.get_child_count() == 0:
 		fichas.add_child(_ficha(Idioma.t("Sin cambios inmediatos"), true, true))
 	v.add_child(fichas)
 	m.add_child(v)
 	c.add_child(m)
 	c.add_child(b)  # encima: el toque en cualquier parte de la carta la elige
 	return c
+
+
+func _ready() -> void:
+	## Entra ladeada y se endereza, una tras otra (el fundido y el tamaño los pone quien arma la hoja, Movimiento.escalonar).
+	if not Movimiento.intenso():
+		return
+	rotation_degrees = -2.5 if get_index() % 2 == 0 else 2.5
+	create_tween().tween_property(self, "rotation_degrees", 0.0, 0.34).set_delay(Movimiento.PASO * float(mini(get_index(), 12))).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func _elegir() -> void:
+	## Avisa `elegida` de inmediato; la carta se enciende y las demás se apagan un instante; después avisa `pressed`, una sola vez: mientras tanto ningún
+	## otro toque cuenta, ni sobre otra carta. Sin animaciones avisa de inmediato.
+	var grupo := get_parent()
+	if grupo == null or grupo.has_meta("_opcion_elegida"):
+		return
+	if not Movimiento.activo():
+		elegida.emit()
+		pressed.emit()
+		return
+	grupo.set_meta("_opcion_elegida", true)
+	elegida.emit()
+	add_theme_stylebox_override("panel", _caja(Tema.CREMA.lerp(Tema.ORO, 0.35), Tema.ORO, 4))
+	var tw := create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	for h in grupo.get_children():
+		if h is CartaOpcion and h != self:  # self_modulate y no modulate: la entrada escalonada puede ir aún a medio camino
+			tw.tween_property(h, "self_modulate:a", APAGADA, RESALTE * 0.7)
+			tw.tween_property(h.get_child(0), "modulate:a", APAGADA, RESALTE * 0.7)
+	if Movimiento.intenso():
+		tw.tween_method(func(t: float) -> void:
+			pivot_offset = size * 0.5
+			scale = Vector2.ONE * (1.0 + 0.035 * sin(t * PI)), 0.0, 1.0, RESALTE)
+	tw.chain().tween_interval(0.01)
+	tw.chain().tween_callback(func() -> void:
+		grupo.remove_meta("_opcion_elegida")
+		pressed.emit())
 
 
 static func efectos_resumidos(efectos: Array) -> Array:

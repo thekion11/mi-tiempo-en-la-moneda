@@ -104,7 +104,7 @@
   },
   "pobreza": {
    "mide": "Qué parte de la gente vive en hogares donde la plata no alcanza para lo básico.",
-   "dato": "Fue de 17,3% en 2024 con la forma nueva de medirla. El juego usa la escala antigua, que daba cifras mucho más bajas.",
+   "dato": "Fue de 17,3% en 2024 con la forma nueva de medirla. La forma antigua daba cifras mucho más bajas.",
    "fuente": "fuentes.json#mds_casen_2024"
   },
   "esperanza_vida": {

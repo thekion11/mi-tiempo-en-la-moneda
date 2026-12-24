@@ -71,8 +71,47 @@ def validar(mazo: dict, leyes: dict) -> None:
     print(f"[INFO] Mazo de campaña: {len(evs)} eventos ({sum(1 for e in evs if e.get('region'))} con región)")
 
 
+def validar_variantes(variantes: dict, eventos: list) -> None:
+    """§R15: versiones alternativas de los eventos fijos de la campaña (data/campana_variantes.json): la base existe y es de campaña,
+    las opciones son tantas como las de la base, solo con texto, efectos (indicadores conocidos, delta acotado) y riesgo opcional."""
+    errores = []
+    por_id = {e["id"]: e for e in eventos}
+    ids = set()
+    for v in variantes.get("variantes", []):
+        vid = v.get("id", "?")
+        if vid in ids:
+            errores.append(f"{vid}: id repetido")
+        ids.add(vid)
+        if set(v) - {"id", "base", "titulo", "descripcion", "opciones"}:
+            errores.append(f"{vid}: claves de más {sorted(set(v) - {'id', 'base', 'titulo', 'descripcion', 'opciones'})}")
+        base = por_id.get(v.get("base"))
+        if base is None or base.get("etapa") != "campana" or base.get("tipo") != "programado":
+            errores.append(f"{vid}: la base {v.get('base')} no es un evento programado de campaña")
+            continue
+        if len(v.get("opciones", [])) != len(base.get("opciones", [])):
+            errores.append(f"{vid}: {len(v.get('opciones', []))} opciones y la base tiene {len(base.get('opciones', []))}")
+        if not str(v.get("titulo", "")).strip() or not str(v.get("descripcion", "")).strip():
+            errores.append(f"{vid}: sin título o descripción")
+        for i, o in enumerate(v.get("opciones", [])):
+            if set(o) - {"texto", "efectos", "riesgo"} or not str(o.get("texto", "")).strip():
+                errores.append(f"{vid}.{i}: opción con claves de más o sin texto")
+            efs = list(o.get("efectos", [])) + list(o.get("riesgo", {}).get("efectos", []))
+            for ef in efs:
+                if ef.get("ind") not in INDICADORES or abs(float(ef.get("delta", 99))) > TOPE_EFECTO:
+                    errores.append(f"{vid}.{i}: efecto inválido {ef}")
+            if "riesgo" in o and not 0.0 < float(o["riesgo"].get("prob", 0.0)) < 1.0:
+                errores.append(f"{vid}.{i}: riesgo con probabilidad fuera de (0, 1)")
+    if errores:
+        raise ValueError("; ".join(errores[:20]))
+    print(f"[INFO] Versiones de eventos fijos de campaña: {len(ids)}")
+
+
 def validar_todo() -> None:
     validar(json.loads((DATA / "campana_mazo.json").read_text(encoding="utf-8")), json.loads((DATA / "leyes.json").read_text(encoding="utf-8")))
+    var = DATA / "campana_variantes.json"
+    if var.exists():
+        evs = json.loads((DATA / "eventos.json").read_text(encoding="utf-8"))
+        validar_variantes(json.loads(var.read_text(encoding="utf-8")), evs if isinstance(evs, list) else evs.get("eventos", []))
 
 
 if __name__ == "__main__":

@@ -13,6 +13,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 
 from PIL import Image, ImageChops
 
@@ -31,7 +32,9 @@ def capturar(destino: str) -> None:
         shutil.rmtree(carpeta, ignore_errors=True)
         cmd = ["xvfb-run", "-a", "-s", "-screen 0 1400x1400x24", GODOT, "--path", RAIZ, "--rendering-method", "gl_compatibility",  # el del proyecto desde el 27-nov
                "--resolution", t, "-s", "tests/golden_capturar.gd", "--", carpeta, t]
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
+        with tempfile.TemporaryDirectory() as datos:  # siempre en español y sin ajustes ni colección previos: la referencia no depende del equipo
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=900,
+                               env={**os.environ, "LANG": "es_CL.UTF-8", "LC_ALL": "es_CL.UTF-8", "LANGUAGE": "es", "XDG_DATA_HOME": datos})
         linea = [l for l in r.stdout.splitlines() if l.startswith("golden:")]
         print(t, linea[0] if linea else "sin capturas (revisa xvfb y Godot)")
 

@@ -1,11 +1,13 @@
 class_name DesafioSemanal
 extends RefCounted
-## Desafío de la semana (idea 8 del dueño, 15-dic-2026): la semilla y las condiciones de partida salen de la semana ISO de la
-## fecha (UTC), iguales para todos los jugadores. Funciones puras sobre los datos; la única que toca el motor es `aplicar_choque`,
-## que Partida.crear llama con lo que quedó escrito en el partido (así el guardado se reproduce sin leer leyes.json › desafio_semanal).
-## Cifras en data/leyes.json › desafio_semanal.
+## Desafío de la semana (idea 8 del dueño, 15-dic-2026; v2 del 24-dic-2026, docs/DECISIONES.md › «Desafío de la semana v2»): la
+## semilla y las condiciones de partida salen de la semana ISO de la fecha en hora de Chile, iguales para todos los jugadores: partido,
+## escenario de partida (rota por semana), crisis central programada y reglas fijas. Funciones puras sobre los datos; la única que toca el
+## motor es `aplicar_choque`, que Partida.crear llama con lo que quedó escrito en el partido (así el guardado se reproduce sin leer
+## leyes.json › desafio_semanal; la crisis programada la abre SalaCrisis con `crisis_programada`). Cifras en data/leyes.json › desafio_semanal.
 
 const PREFIJO_SEMILLA := "desafio:"
+const RUTA_ESCENARIOS := "res://data/escenarios/%s.json"
 const MESES := ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 
 
@@ -45,10 +47,78 @@ static func semana_iso(y: int, m: int, d: int) -> Dictionary:
 		"lunes": "%04d-%02d-%02d" % [lunes.x, lunes.y, lunes.z], "domingo": "%04d-%02d-%02d" % [domingo.x, domingo.y, domingo.z]}
 
 
-static func semana_de_hoy() -> Dictionary:
-	## Semana ISO de la fecha UTC del sistema: la misma en todo el mundo durante la semana (el cambio es el lunes a las 00:00 UTC).
-	var f := Time.get_date_dict_from_system(true)
-	return semana_iso(int(f["year"]), int(f["month"]), int(f["day"]))
+static func _domingo_desde(y: int, mes: int, dia_min: int) -> int:
+	## Día (desde 1970) del primer domingo en o después del día `dia_min` de `mes` (regla «Sun>=2» de tzdata).
+	var n := dias_civiles(y, mes, dia_min)
+	return n + posmod(6 - posmod(n + 3, 7), 7)
+
+
+static func desfase_chile(unix: int, hora: Dictionary) -> int:
+	## Desfase en segundos de la hora de Chile continental en el instante `unix` (UTC): verano o invierno según leyes.json ›
+	## desafio_semanal › hora_chile ([mes, día mínimo del domingo, hora UTC] de cada cambio).
+	var y := fecha_civil(floori(float(unix) / 86400.0)).x
+	var iv: Array = hora["inicio_verano"]
+	var fv: Array = hora["fin_verano"]
+	var desde := _domingo_desde(y, int(iv[0]), int(iv[1])) * 86400 + int(iv[2]) * 3600
+	var hasta := _domingo_desde(y, int(fv[0]), int(fv[1])) * 86400 + int(fv[2]) * 3600
+	var verano := unix < hasta or unix >= desde
+	return int(hora["verano" if verano else "invierno"]) * 3600
+
+
+static func semana_de_unix(unix: int, hora: Dictionary) -> Dictionary:
+	## Semana ISO de la fecha civil en Chile en el instante `unix`: cambia el lunes a las 00:00 de Chile.
+	var f := fecha_civil(floori(float(unix + desfase_chile(unix, hora)) / 86400.0))
+	return semana_iso(f.x, f.y, f.z)
+
+
+static func semana_de_hoy(hora: Dictionary = {}) -> Dictionary:
+	## Semana del desafío de hoy: la de la fecha en Chile (con `hora` de leyes.json) o, sin ella, la de la fecha UTC.
+	var unix := int(Time.get_unix_time_from_system())
+	if hora.is_empty():
+		var f := Time.get_date_dict_from_system(true)
+		return semana_iso(int(f["year"]), int(f["month"]), int(f["day"]))
+	return semana_de_unix(unix, hora)
+
+
+static func segundos_al_cambio(unix: int, hora: Dictionary) -> int:
+	## Segundos que faltan para el próximo lunes a las 00:00 de Chile (el cambio de desafío).
+	var local := unix + desfase_chile(unix, hora)
+	var dia := floori(float(local) / 86400.0)
+	var lunes := dia - posmod(dia + 3, 7) + 7
+	var fin := lunes * 86400 - desfase_chile(lunes * 86400 - desfase_chile(unix, hora), hora)
+	return maxi(0, fin - unix)
+
+
+static func semana_de_clave(clave: String) -> Dictionary:
+	## La semana ISO de una clave «2026-W52» ({} si no tiene esa forma).
+	var p := clave.split("-W")
+	if p.size() != 2 or not p[0].is_valid_int() or not p[1].is_valid_int() or p[1].length() != 2:
+		return {}
+	var y := int(p[0])
+	var w := int(p[1])
+	var cuatro := dias_civiles(y, 1, 4)  # el 4 de enero siempre está en la semana 1
+	var lunes := fecha_civil(cuatro - posmod(cuatro + 3, 7) + (w - 1) * 7)
+	var s := semana_iso(lunes.x, lunes.y, lunes.z)
+	return s if String(s["clave"]) == clave else {}
+
+
+static func semana_vecina(clave: String, delta: int) -> String:
+	## Clave de la semana `delta` semanas antes (negativo) o después de `clave` ("" si la clave no es válida).
+	var s := semana_de_clave(clave)
+	if s.is_empty():
+		return ""
+	var l := String(s["lunes"]).split("-")
+	var f := fecha_civil(dias_civiles(int(l[0]), int(l[1]), int(l[2])) + delta * 7)
+	return String(semana_iso(f.x, f.y, f.z)["clave"])
+
+
+static func numero_semana(clave: String) -> int:
+	## Número correlativo de la semana (semanas desde 1970): semanas seguidas dan números seguidos (rotación y racha).
+	var s := semana_de_clave(clave)
+	if s.is_empty():
+		return -1
+	var l := String(s["lunes"]).split("-")
+	return floori(float(dias_civiles(int(l[0]), int(l[1]), int(l[2]))) / 7.0)
 
 
 static func fnv32(s: String) -> int:
@@ -70,7 +140,7 @@ static func _elegir(clave: String, campo: String, n: int) -> int:
 
 static func condiciones(clave: String, leyes: Dictionary, regiones: Array, ideologia: Dictionary) -> Dictionary:
 	## Condiciones de partida de la semana `clave`, iguales para todos: modificador, dificultad, región bastión, habilidad,
-	## respuestas del test (índice de alternativa por pregunta), nombre del partido y semilla.
+	## respuestas del test (índice de alternativa por pregunta), nombre del partido, semilla y (v2) escenario de la rotación y crisis central.
 	var cfg: Dictionary = leyes["desafio_semanal"]
 	var mods: Array = cfg["modificadores"]
 	var difs: Array = cfg["dificultades"]
@@ -81,15 +151,42 @@ static func condiciones(clave: String, leyes: Dictionary, regiones: Array, ideol
 	for i in range((ideologia["preguntas"] as Array).size()):
 		resp.append(_elegir(clave, "p%d" % i, (ideologia["preguntas"][i]["opciones"] as Array).size()))
 	var nom: Array = nombres[_elegir(clave, "nombre", nombres.size())]
-	return {"clave": clave, "semilla": semilla(clave), "modificador": mods[_elegir(clave, "modificador", mods.size())],
+	var c := {"clave": clave, "semilla": semilla(clave), "modificador": mods[_elegir(clave, "modificador", mods.size())],
 		"dificultad": String(difs[_elegir(clave, "dificultad", difs.size())]), "region": String(regiones[_elegir(clave, "region", regiones.size())]["id"]),
 		"habilidad": String(habs[_elegir(clave, "habilidad", habs.size())]), "respuestas": resp, "nombre": String(nom[0]), "sigla": String(nom[1]),
-		"duracion": String(cfg.get("duracion", "")), "afiliacion": String(cfg.get("afiliacion", "propio"))}
+		"duracion": String(cfg.get("duracion", "")), "afiliacion": String(cfg.get("afiliacion", "propio")), "inicio": String(cfg.get("inicio", ""))}
+	var rot: Array = cfg.get("rotacion", [])
+	if not rot.is_empty():  # una entrada por semana, en orden: semanas seguidas juegan escenarios distintos
+		c["rotacion"] = (rot[posmod(numero_semana(clave), rot.size())] as Dictionary).duplicate()
+	var tipos: Array = cfg.get("crisis_tipos", [])
+	var rango: Array = cfg.get("crisis_semanas", [])
+	if not tipos.is_empty() and rango.size() == 2:
+		c["crisis"] = {"tipo": String(tipos[_elegir(clave, "crisis", tipos.size())]),
+			"semana": int(rango[0]) + _elegir(clave, "crisis_semana", int(rango[1]) - int(rango[0]) + 1)}
+	return c
+
+
+static func escenario(cond: Dictionary, datos: Dictionary) -> Dictionary:
+	## Escenario de partida de la semana (entrada de la rotación): uno de data/escenarios (tipo «juego») o un gobierno de data/epocas
+	## (tipo «epoca»), empezando donde dicen las reglas del desafío. {} sin rotación o si la entrada no existe (partida de hoy).
+	var r: Dictionary = cond.get("rotacion", {})
+	var esc: Dictionary = {}
+	if String(r.get("tipo", "")) == "juego":
+		var v: Variant = Datos.leer_json(RUTA_ESCENARIOS % String(r["id"]))
+		esc = (v as Dictionary).duplicate(true) if v is Dictionary else {}
+	elif String(r.get("tipo", "")) == "epoca":
+		esc = Epoca.a_escenario(datos, Epoca.epoca_de(String(r["id"])), String(r["id"]))
+	if esc.is_empty() or not Escenario.errores(esc, datos, false).is_empty():
+		return {}
+	if String(cond.get("inicio", "")) == "gobierno":
+		esc["inicio"] = "gobierno"
+	return esc
 
 
 static func partido(cond: Dictionary, datos: Dictionary) -> Dictionary:
 	## Partido inicial del desafío: el de un partido propio con las condiciones de la semana y el modificador ya aplicado a los
-	## indicadores. Lleva «desafio» {semana, modificador, economia} para el ranking y para el empuje económico al crear la partida.
+	## indicadores. Lleva «desafio» {semana, modificador, economia, crisis, escenario} para el ranking, el empuje económico al crear la
+	## partida y la crisis programada; y, en la v2, el escenario de la semana (empieza en el gobierno).
 	var leyes: Dictionary = datos["leyes"]
 	var resp: Array[Dictionary] = []
 	for i in range((cond["respuestas"] as Array).size()):
@@ -108,19 +205,41 @@ static func partido(cond: Dictionary, datos: Dictionary) -> Dictionary:
 	var meta := {"semana": String(cond["clave"]), "modificador": String(mod["id"])}
 	if not (mod.get("economia", {}) as Dictionary).is_empty():
 		meta["economia"] = (mod["economia"] as Dictionary).duplicate()
+	if cond.get("crisis") is Dictionary:
+		meta["crisis"] = (cond["crisis"] as Dictionary).duplicate()
+	var esc := escenario(cond, datos)
+	if not esc.is_empty():
+		p["escenario"] = esc
+		meta["escenario"] = String(cond["rotacion"]["id"])
 	p["desafio"] = meta
 	return p
+
+
+static func crisis_programada(partido_ini: Dictionary) -> Dictionary:
+	## Crisis central de un desafío ({tipo, semana} de gobierno), leída del partido guardado; {} sin desafío o sin crisis.
+	var d: Variant = partido_ini.get("desafio")
+	if not (d is Dictionary) or not ((d as Dictionary).get("crisis") is Dictionary):
+		return {}
+	var c: Dictionary = d["crisis"]
+	return c if c.get("tipo") is String and ((c.get("semana") is int) or (c.get("semana") is float)) else {}
 
 
 static func aplicar_choque(motor: MotorTurno, partido_ini: Dictionary) -> void:
 	## Empuje único a la economía de una partida de desafío (p. ej. «Cobre a la baja»), leído del partido guardado: sin desafío,
 	## o sin «economia», no hace nada (las partidas normales y las pruebas de oro no cambian). Ids desconocidos se ignoran.
 	var d: Variant = partido_ini.get("desafio")
-	if not (d is Dictionary) or not ((d as Dictionary).get("economia") is Dictionary):
+	if d is Dictionary:
+		empujar(motor, (d as Dictionary).get("economia"))
+
+
+static func empujar(motor: MotorTurno, eco: Variant) -> void:
+	## Suma a la economía los deltas {id: número} (desafío de la semana y modo historia) y deja el primer punto de la serie con el
+	## empuje. Sin diccionario, vacío o con ids desconocidos o números no finitos, no hace nada con ellos.
+	if not (eco is Dictionary):
 		return
 	var deltas := {}
-	for id in d["economia"]:
-		var v: Variant = d["economia"][id]
+	for id in eco:
+		var v: Variant = eco[id]
 		if ((v is float) or (v is int)) and is_finite(float(v)) and motor.economia.tiene(String(id)):
 			deltas[String(id)] = float(v)
 	if deltas.is_empty():

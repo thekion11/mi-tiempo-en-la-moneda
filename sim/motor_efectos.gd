@@ -43,14 +43,13 @@ func aplicar_efecto(ef: Dictionary, escala: float, region: String) -> void:
 	var ind: Dictionary = estado.indicadores
 	var antes := float(ind.get(nombre, 0.0))  # con causa en curso se anota el cambio real del indicador nacional
 	if nombre == "aprobacion":
-		match String(ef.get("alcance", "")):
-			"nacional":
-				region = ""  # el mismo delta a todas las regiones, sin importar la región elegida
-			"regional":
-				if region == "":
-					region = regiones.mayor_potencial(estado, _max)  # sin región elegida cae en la región donde más rinde (mucha población y poca aprobación)
+		var alc: Variant = ef.get("alcance")
+		if alc == "nacional":
+			region = ""  # el mismo delta a todas las regiones, sin importar la región elegida
+		elif alc == "regional" and region == "":
+			region = regiones.mayor_potencial(estado, _max)  # sin región elegida cae en la región donde más rinde (mucha población y poca aprobación)
 		if delta > 0.0:  # = delta_aprobacion(delta, region, true), en línea (§EX)
-			delta *= maxf(_piso, 1.0 - float(ind.get("aprobacion", 0.0)) / _rend)
+			delta *= maxf(_piso, 1.0 - antes / _rend)
 		if regiones.pesos.is_empty():
 			sumar_ind("aprobacion", delta)
 		else:
@@ -150,9 +149,11 @@ func marcar_cumplida(carta_id: String) -> void:
 	for p in _prom_idx.get(carta_id, []):
 		if not bool(p["cumplida"]):
 			p["cumplida"] = true
+			marcadas += 1
 			return
 
 
+var marcadas := 0  # promesas marcadas como cumplidas por marcar_cumplida (no es estado: invalida cachés de conteo, como RivalNemesis)
 var _prom_de: Array[Dictionary] = []
 var _prom_n := -1
 var _prom_ult: Dictionary = {}
@@ -167,10 +168,9 @@ func motivos_de(nombre: String) -> Dictionary:
 	var explicado := 0.0
 	for k in _motivos.keys():
 		var partes: PackedStringArray = String(k).split("|")
-		if partes[0] == nombre:
+		if partes[0] == nombre and absf(float(_motivos[k])) >= minimo:  # las causas muy chicas no se listan: quedan en «otros», y la tabla cuadra
 			explicado += float(_motivos[k])
-			if absf(float(_motivos[k])) >= minimo:
-				filas.append({"causa": partes[1], "delta": float(_motivos[k])})
+			filas.append({"causa": partes[1], "delta": float(_motivos[k])})
 	if nombre == "aprobacion" and regiones.piso_frenado >= minimo:
 		filas.append({"causa": String(leyes["piso_ideologico"]["texto_motivo"]), "delta": regiones.piso_frenado})
 		explicado += regiones.piso_frenado

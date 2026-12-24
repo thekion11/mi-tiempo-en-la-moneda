@@ -123,8 +123,8 @@ func ejecutar_amanecer() -> void:  # Paso 1: regenera movimientos y aplica la di
 	if estado.etapa == "campana":
 		regiones.revertir_a_base(estado, float(catalogo_leyes["campana"]["reversion_semanal"]))
 	if estado.etapa != "gobierno":
-		if estado.etapa == "oposicion":
-			mandato.amanecer_oposicion()
+		if estado.etapa == "oposicion": mandato.amanecer_oposicion()
+		mod.previa.amanecer()  # etapa previa (§R12-aprobacion): la aprobación también se mueve (reversión a la base y clima de la precampaña)
 		movimientos.fijar_movimientos()
 		return
 	var d: Dictionary = catalogo_leyes["dinamica"]
@@ -136,7 +136,7 @@ func ejecutar_amanecer() -> void:  # Paso 1: regenera movimientos y aplica la di
 	var desg := float(d["desgaste_aprobacion_semanal"]) * float(niv["desgaste"])
 	var li := LunaDeMiel.intensidad(estado, catalogo_leyes)  # luna de miel: el impulso del inicio del gobierno se desvanece (leyes.json › luna_de_miel)
 	if fx.motivos_activos: fx.anotar("aprobacion", String(catalogo_leyes["luna_de_miel"]["texto_motivo"]), LunaDeMiel.efecto_aprobacion(catalogo_leyes, li, float(estado.indicadores.get("aprobacion", 0.0)), ancla, float(d["reversion_semanal"]), desg))  # solo salida
-	var lm := LunaDeMiel.ajustes(catalogo_leyes, li)
+	var lm: Dictionary = LunaDeMiel.ajustes(catalogo_leyes, li) if li != 0.0 else LunaDeMiel.SIN_LUNA
 	ancla += float(lm["ancla"]) + LegadoGobierno.ancla_semana(self)  # §R14b: el legado del gobierno anterior sube el ancla del siguiente
 	LunaDeMiel.amanecer(estado, catalogo_leyes)
 	if regiones.pesos.is_empty():
@@ -145,7 +145,7 @@ func ejecutar_amanecer() -> void:  # Paso 1: regenera movimientos y aplica la di
 		regiones.revertir(estado, ancla, float(d["reversion_semanal"]), float(d.get("sesgo_regional_persistente", 0.0)))
 	fx.delta_aprobacion(-desg * float(lm["desgaste"]), "")
 	fx.sumar_ind("fiscal", float(d["regen_fiscal_semanal"]) * float(niv.get("gobierno", {}).get("regen_fiscal", 1.0)), "recuperación fiscal de la semana")
-	var extra := maxi(0, estado.obras_en_curso.size() - int(d["max_obras_concurrentes"]) - mod.construccion.obras_extra())  # §FB: constructoras del Estado
+	var extra := maxi(0, estado.obras_en_curso.size() - int(d["max_obras_concurrentes"]) - mod.construccion.obras_extra()) if estado.obras_en_curso.size() > int(d["max_obras_concurrentes"]) else 0  # §FB: constructoras del Estado
 	fx.sumar_ind("riesgo_ejecucion", float(extra) * float(d["riesgo_por_obra_extra"]) - float(d["riesgo_regen_semanal"]), "obras en curso y equipos que corrigen errores")
 	if float(estado.indicadores.get("riesgo_ejecucion", 0.0)) > float(d["riesgo_umbral"]): fx.delta_aprobacion(-float(d["penal_aprobacion_riesgo"]), "")
 	fx.sumar_ind("capital", float(d["regen_capital_semanal"]) * float(niv.get("gobierno", {}).get("regen_capital", 1.0)), "capital político que se recupera")
@@ -165,7 +165,7 @@ func cerrar_turno() -> void:  # Pasos 7 y 8: votaciones, obras, crisis y avance 
 	fx.reiniciar_motivos()
 	votaciones_semana = []
 	if estado.etapa == "gobierno":
-		votaciones_semana = cartas.resolver_proyectos() + mod.exigencia.premiar_agenda(agenda.avanzar())  # leyes de la mano y de la agenda legislativa (§R7: con premio)
+		votaciones_semana = mod.tabla.cerrar_semana()  # leyes de la mano y de la agenda legislativa, por la tabla y las comisiones (r17)
 		sectra.avanzar()
 		resumen["leyes"] = votaciones_semana
 		resumen["obras_terminadas"] = obras.avanzar(estado, estado.dias_por_turno, fx.aplicar_efecto, fx.marcar_cumplida).size()
@@ -190,7 +190,7 @@ func cerrar_turno() -> void:  # Pasos 7 y 8: votaciones, obras, crisis y avance 
 func cerrar() -> void: LiberarMotor.liberar(self)  # Libera los ciclos de referencias al terminar con la partida (después el motor ya no se usa; no cambia el estado ni el guardado).
 func motivos_semana() -> Array[Dictionary]: return fx.motivos_semana()  # Cambios de la semana con su causa (solo salida para la UI).
 func resolver_eleccion_presidencial() -> Dictionary: return mandato.resolver_eleccion()  # Vota la elección presidencial (puede dar segunda vuelta).
-func continuar_carrera() -> Dictionary: return mandato.continuar_carrera()  # Tras un fin de periodo abre la oposición o la campaña de reelección.
+func continuar_carrera(con_fecha: bool = true) -> Dictionary: return mandato.continuar_carrera(con_fecha)  # Tras un fin de periodo abre la oposición o la campaña de reelección.
 
 
 # ---------------------------------------------------------------- Fachada (la UI y los tests usan estos nombres)

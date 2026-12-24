@@ -75,7 +75,7 @@ func hitos_actuales() -> int:
 		return _semestres_y_brillo(_m, c)
 	var cumplidas := 0  # = total - promesas_pendientes().size(), sin armar el arreglo (§EX)
 	for p in _m.estado.promesas_campana:
-		if bool(p.get("cumplida", false)):
+		if p.get("cumplida", false):
 			cumplidas += 1
 	var prop := float(cumplidas) / float(total)
 	var n := 0
@@ -225,7 +225,14 @@ func comprar(id: String) -> Dictionary:
 
 func _comprar(id: String) -> void:
 	(_asegurar()["nodos"] as Array).append(id)
+	_invalidar_reglas()
 	(_ref.get_ref() as MotorTurno).estado.registrar_accion("habilidad", {"accion": "comprar", "id": id})
+
+
+func _invalidar_reglas() -> void:
+	var _m: MotorTurno = _ref.get_ref()
+	if _m.mod != null and _m.mod.reglas != null:
+		_m.mod.reglas.invalidar()
 
 
 func verificar_olvidar() -> Dictionary:
@@ -249,6 +256,7 @@ func olvidar() -> Dictionary:
 
 func _olvidar() -> void:
 	(_asegurar()["nodos"] as Array).clear()
+	_invalidar_reglas()
 	(_ref.get_ref() as MotorTurno).estado.registrar_accion("habilidad", {"accion": "olvidar", "id": ""})
 
 

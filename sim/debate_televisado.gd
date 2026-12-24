@@ -215,7 +215,7 @@ func _ausencia(x: Dictionary, que: String) -> Dictionary:
 		_m.mod.campana_dec.al_debate(e.ind("aprobacion") - antes)  # §R9: faltar al debate de campaña también se recuerda
 	var p: Dictionary = _st()["pend"]
 	var cambios := SectoresCadena.aplicar(_m, x["sectores"], "el debate al que no fue")
-	e.registrar_accion("debate", {"id": String(p.get("id", "")), "motivo": String(p.get("motivo", "")), "resultado": que})
+	e.registrar_accion("debate", {"id": String(p.get("id", "")), "motivo": String(p.get("motivo", "")), "resultado": que, "rival": String(p.get("rival", ""))})
 	_st()["pend"] = {}
 	return {"ok": true, "delta": e.ind("aprobacion") - antes, "resultado": que, "cambios": cambios}
 
@@ -252,7 +252,7 @@ func _cerrar(p: Dictionary, abandono: bool) -> Dictionary:
 	if pid != "" and al_rival != 0.0 and e.etapa == "gobierno":
 		var sc := SectoresCadena.cfg(_m)
 		_m.mod.profundidad.hechos(pid, [[String(sc["hecho_a_favor"] if al_rival > 0.0 else sc["hecho_en_contra"]), absf(al_rival) / float(sc["relacion_por_hecho"]), ref]])
-	e.registrar_accion("debate", {"id": String(p["id"]), "motivo": String(p["motivo"]), "resultado": que, "puntos": pts})
+	e.registrar_accion("debate", {"id": String(p["id"]), "motivo": String(p["motivo"]), "resultado": que, "puntos": pts, "rival": pid})
 	_st()["pend"] = {}
 	return {"resultado": que, "texto": String(rs["texto"]), "puntos": pts, "delta": e.ind("aprobacion") - antes, "cambios": cambios,
 		"rival": _rival_de(pid), "rival_antes": rel_antes, "rival_despues": _m.mod.profundidad.relacion(pid) if pid != "" else 0.0,
@@ -304,7 +304,7 @@ func eventos_semana(ocurridos: Array) -> Array[Dictionary]:
 		if not elegidos.has(t):
 			elegidos.append(t)
 		k += 1
-	var pid := "" if mot in ["campana", "balotaje"] else _rival_gobierno(_m, mot)
+	var pid := _m.mod.nemesis.rival_eleccion() if mot == "campana" else ("" if mot == "balotaje" else _rival_gobierno(_m, mot))  # campaña tras tu gobierno: el rival con nombre (r13); si no, el de §R9
 	var pend := {"id": "deb_%s_%d" % [mot, sem], "motivo": mot, "ref": String(nuevo.get("ref", "")), "rival": pid, "temas": elegidos, "sem": sem,
 		"vence": sem + int(c["semanas_plazo"]) - 1, "ronda": 0, "pts": 0.0, "tonos": [], "etapa": _m.estado.etapa}
 	var mem := DebateMemoria.elegir(_m, mot, sem, st.get_or_add("usados", []))  # rondas sobre lo que hiciste
@@ -353,19 +353,24 @@ func _presentada(_m: MotorTurno, st: Dictionary) -> String:
 	st["cur"] = reg.size()
 	var res := ""
 	var pos := _m.mod.reg_idx.posiciones(reg, "presentar")  # solo los proyectos presentados nuevos, en orden (IndiceRegistro)
+	if pos.is_empty() or pos[-1] < desde:
+		return res
 	for j in range(IndiceRegistro.desde_pos(pos, desde), pos.size()):
 		var a: Dictionary = reg[pos[j]]
-		if String(a["etapa"]) != "gobierno":
+		if a["etapa"] != "gobierno":
 			continue
+		var cid := String(a["detalle"].get("id", ""))
 		for pr in _m.estado.promesas_pendientes():
-			if String(pr["carta_id"]) == String(a["detalle"].get("id", "")):
+			if pr["carta_id"] == cid:
 				res = String(pr["titulo"])
 	return res
 
 
 func _rival_gobierno(_m: MotorTurno, mot: String) -> String:
-	## El rival del motivo (leyes.json); si no está en el elenco, el más ambicioso de la oposición.
+	## El rival del motivo (leyes.json); en las intermedias, el rival con nombre si existe (r13); si no está en el elenco, el más ambicioso de la oposición.
 	var pid := String(cfg()["rival_por_motivo"].get(mot, ""))
+	if mot == "intermedias" and _m.mod.nemesis.visible():
+		pid = _m.mod.nemesis.id()
 	if not _m.mod.agendas.personaje(pid).is_empty():
 		return pid
 	var mejor := ""

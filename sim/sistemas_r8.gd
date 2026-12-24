@@ -185,25 +185,28 @@ func _cartas_semana() -> void:
 	var cats := {}
 	var castigos: Array = []
 	var reg := e.registro_acciones
-	for i in range(reg.size() - 1, -1, -1):
-		var a: Dictionary = reg[i]
-		if int(a["turno"]) < turno or String(a["etapa"]) != "gobierno":
+	var cpi := _m._cartas_por_id
+	var pos: Array = _m.mod.reg_idx.al_dia(reg).de("carta")  # solo las cartas, del final hacia atrás (el registro va en orden de turno y etapa)
+	for j in range(pos.size() - 1, -1, -1):
+		var a: Dictionary = reg[pos[j]]
+		var ta: int = a["turno"]
+		if ta < turno or a["etapa"] != "gobierno":
 			break
-		if int(a["turno"]) != turno or String(a["tipo"]) != "carta":
+		if ta != turno:
 			continue
-		var carta: Dictionary = _m._cartas_por_id.get(String(a["detalle"]["id"]), {})
-		if carta.is_empty():
+		var carta: Variant = cpi.get(a["detalle"]["id"])
+		if carta == null:
 			continue
-		cats[String(carta["categoria"])] = true
+		cats[carta["categoria"]] = true
 		if carta.has("castigo"):
 			castigos.append(carta["castigo"])
 	if cats.is_empty():
 		return
 	var c: Dictionary = cfg()["combos"]
-	var ahora := _m.eventos.semana_abs()
+	var ahora := e.dias_carrera / e.dias_por_turno + e.turno_actual  # = semana_abs()
 	for co in c["lista"]:
 		var par: Array = co["categorias"]
-		if not (cats.has(String(par[0])) and cats.has(String(par[1]))):
+		if not (cats.has(par[0]) and cats.has(par[1])):
 			continue
 		var cmb: Dictionary = _st().get("cmb", {})
 		if ahora < int(cmb.get(String(co["id"]), -1000)) + int(c["espera_semanas"]):
@@ -258,6 +261,7 @@ func _empresas() -> void:
 		return
 	var c: Dictionary = cfg()["empresas"]
 	var acc: Dictionary = _m.catalogo_leyes.get("empresas_estado", {}).get("acciones", {})
+	var turno := _m.estado.turno_actual
 	var ret0 := float(acc.get("retiro_defecto", 0.0))
 	var cap := 0.0
 	var cap_exp := 0.0
@@ -268,19 +272,24 @@ func _empresas() -> void:
 		if not (s is Dictionary):
 			continue
 		var g := maxf(0.0, float(s.get("cap", 0.0)))
-		if int(s.get("mod_lista", -1)) >= 0 and _m.estado.turno_actual >= int(s["mod_lista"]):
+		var lista := int(s.get("mod_lista", -1))
+		if lista >= 0 and turno >= lista:
 			g += float(s.get("mod_cap", 0.0))
 		cap += g
 		if exportadoras.has(String(id)):
 			cap_exp += g
 		ret += maxf(0.0, float(s.get("retiro", ret0)) - ret0)
 	var eco := {}
-	for k in c["por_capacidad"]:
-		eco[k] = clampf(cap * float(c["por_capacidad"][k]) - ret * float(c["por_retiro"].get(k, 0.0)), -float(c["tope"][k]), float(c["tope"][k]))
-	for k in c["por_capacidad_exportadora"]:
-		eco[k] = float(eco.get(k, 0.0)) + minf(cap_exp * float(c["por_capacidad_exportadora"][k]), float(c["tope"][k]))
-	var hay := false
+	var topes: Dictionary = c["tope"]
+	var pc: Dictionary = c["por_capacidad"]
+	var pr: Dictionary = c["por_retiro"]
+	for k in pc:
+		var tk := float(topes[k])
+		eco[k] = clampf(cap * float(pc[k]) - ret * float(pr.get(k, 0.0)), -tk, tk)
+	pc = c["por_capacidad_exportadora"]
+	for k in pc:
+		eco[k] = float(eco.get(k, 0.0)) + minf(cap_exp * float(pc[k]), float(topes[k]))
 	for k in eco:
-		hay = hay or float(eco[k]) != 0.0
-	if hay:
-		_m.economia.ajustar(eco)
+		if float(eco[k]) != 0.0:
+			_m.economia.ajustar(eco)
+			break

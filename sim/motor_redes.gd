@@ -39,26 +39,61 @@ func foto(eventos: Array) -> void:
 		return
 	var f := {"titular": ""}
 	var est := _m.estado
-	for k in _cfg()["indicadores_foto"]:
+	var cfg := _cfg()
+	for k in cfg["indicadores_foto"]:
 		f[k] = float(est.indicadores.get(String(k), 0.0))
 	for ev in eventos:
 		if not bool(ev.get("menor", false)) and String(ev.get("titulo", "")) != "" and not ev.has("informe") and not ev.has("ley_presupuestos") \
 				and not bool(ev.get("memoria", false)):  # un aviso de memoria (EscenarioEventos) no es tema de publicaciones ni de bromas
-			f["titular"] = String(ev["titulo"])
+			f["titular"] = String(ev.get("titulo_es", ev["titulo"]))  # los avisos armados con textos traducidos traen su título en español (no cambia con el idioma)
 			break
 	_contexto(f, eventos)
-	var sem := _m.eventos.semana_abs()
-	var rec := {}  # plantilla -> semana en que salió, solo las de las últimas sin_repetir_semanas (R1-contenido)
-	var rec_ant: Dictionary = _m.estado.redes.get("rec", {})
-	var sin_rep := int(_cfg().get("sin_repetir_semanas", 0))
-	for k in rec_ant:
-		var s := int(rec_ant[k])
-		if sem - s < sin_rep and s != sem:
-			rec[k] = s
-	_m.estado.redes = {"semana": sem, "usadas": 0, "hechas": [], "foto": f, "rec": rec}
+	var sem := est.dias_carrera / est.dias_por_turno + est.turno_actual  # = semana_abs()
+	var rec := _recientes(est.redes.get("rec", _NADA), sem, int(cfg.get("sin_repetir_semanas", 0)))  # plantilla -> semana en que salió (R1-contenido)
+	est.redes = {"semana": sem, "usadas": 0, "hechas": [], "foto": f, "rec": rec}
+	var nuevas: Array[String] = []
 	for x: Array in _elegir(f):  # las del muro de esta semana (sin armar los textos: solo cuentan sus ids)
-		rec[String(x[0]["id"])] = sem
+		var pid := String(x[0]["id"])
+		rec[pid] = sem
+		nuevas.append(pid)
+	_rec_sem.append([sem, nuevas])
+	_rec_n = rec.size()
+	_rec_max = maxi(_rec_max, sem)
 	_m.mod.tendencia.semana(eventos)  # tendencia del día (15-dic-2026)
+
+
+const _NADA := {}
+var _rec: Dictionary = {}  # caché de _recientes (no es estado): el «rec» del estado, su tamaño y [[semana, [plantillas]], …] de la más vieja a la más nueva
+var _rec_n := -1
+var _rec_max := -1  # la semana más alta de _rec_sem
+var _rec_sem: Array = []
+
+
+func _recientes(ant: Dictionary, sem: int, sin_rep: int) -> Dictionary:
+	## Las plantillas de `ant` que salieron en las últimas `sin_rep` semanas y no en esta. Si `ant` es el que dejó este motor, solo se sacan
+	## las que vencen (mismo diccionario y mismo orden que copiar las que quedan); si no (instantánea, o la cuenta de semanas retrocedió: pasa al
+	## asumir el gobierno, y ahí también salen las de la «misma» semana de la campaña), se arma de nuevo.
+	if is_same(ant, _rec) and ant.size() == _rec_n and _rec_max < sem:
+		while not _rec_sem.is_empty() and sem - int(_rec_sem[0][0]) >= sin_rep:
+			var v: Array = _rec_sem.pop_front()
+			for k: String in v[1]:
+				if ant.get(k) == v[0]:  # si volvió a salir después, manda la semana nueva
+					ant.erase(k)
+		return ant
+	_rec = {}
+	var por_sem := {}
+	for k: String in ant:
+		var s := int(ant[k])
+		if sem - s < sin_rep and s != sem:
+			_rec[k] = s
+			(por_sem.get_or_add(s, []) as Array).append(k)
+	_rec_sem = []
+	var semanas := por_sem.keys()
+	semanas.sort()
+	for s in semanas:
+		_rec_sem.append([s, por_sem[s]])
+	_rec_max = -1 if semanas.is_empty() else int(semanas[-1])
+	return _rec
 
 
 func _contexto(f: Dictionary, eventos: Array) -> void:
@@ -73,20 +108,31 @@ func _contexto(f: Dictionary, eventos: Array) -> void:
 	var desde := est.turno_actual - int(_cfg().get("ventana_carta_turnos", 0))  # leído una vez, no en cada acción (§R12-R14 rendimiento)
 	for i in range(ra.size() - 1, -1, -1):
 		var a: Dictionary = ra[i]
-		if String(a["etapa"]) != etapa or int(a["turno"]) < desde:
+		if a["etapa"] != etapa or a["turno"] < desde:
 			break
-		if String(a["tipo"]) == "carta":
-			carta = _m._cartas_por_id.get(String(a["detalle"].get("id", "")), {})
+		if a["tipo"] == "carta":
+			carta = _m._cartas_por_id.get(String(a["detalle"].get("id", "")), _NADA)
 			break
-	f["cat"] = String(carta.get("categoria", ""))
+	var cat := String(carta.get("categoria", ""))
+	f["cat"] = cat
 	f["ministro"] = ""
-	if f["cat"] != "":  # el de id menor (en orden alfabético) entre los del gabinete con esa cartera
-		var mejor := ""
-		for id in est.gabinete:
-			var mi: Dictionary = _m.catalogo_ministros.get(String(id), {})
-			if String(mi.get("categoria_afin", "")) == String(f["cat"]) and (mejor == "" or String(id) < mejor):
-				mejor = String(id)
-				f["ministro"] = String(mi.get("alias", ""))
+	if cat != "":  # el de id menor (en orden alfabético) entre los del gabinete con esa cartera
+		var cm := _m.catalogo_ministros
+		if not is_same(cm, _afin_de) or cm.size() != _afin_n:  # candidatos por cartera, de id menor a mayor (el catálogo solo crece)
+			_afin_de = cm
+			_afin_n = cm.size()
+			_afin = {}
+			for id in cm:
+				var k := String(cm[id].get("categoria_afin", ""))
+				if not _afin.has(k):
+					_afin[k] = []
+				_afin[k].append(String(id))
+			for k in _afin:
+				(_afin[k] as Array).sort()
+		for id in _afin.get(cat, []):
+			if est.gabinete.has(id):
+				f["ministro"] = String(cm[id].get("alias", ""))
+				break
 	var rid := ""
 	for ev in eventos:
 		if ev.get("region") is String and String(ev["region"]) != "":
@@ -95,6 +141,11 @@ func _contexto(f: Dictionary, eventos: Array) -> void:
 	if rid == "" and carta.get("meta") is Dictionary:
 		rid = String((carta["meta"] as Dictionary).get("region_id", "")) if (carta["meta"] as Dictionary).get("region_id") is String else ""
 	f["region"] = String(_m.mod.voz.datos.get("regiones", {}).get(rid, {}).get("lugar", "")) if rid != "" else ""
+
+
+var _afin_de: Dictionary = {}  # caché de _contexto (no es estado): catalogo_ministros -> {categoria_afin: [ids ordenados]}
+var _afin_n := -1
+var _afin: Dictionary = {}
 
 
 func _foto() -> Dictionary:
@@ -107,61 +158,75 @@ func _foto() -> Dictionary:
 # posiciones de los autores que pueden firmarla]. Se compilan una vez por motor (los datos no se reemplazan durante la partida) y se agrupan por etapa y categoría de la carta de
 # la semana: en cada grupo, las que no piden categoría más las de esa, en el orden del catálogo (el orden decide el sorteo).
 enum { C_PLANT, C_ID, C_IND, C_BAJO, C_ALTO, C_PIDE, C_AUT }  # posiciones de una entrada compilada
-var _comp_src: Array = []  # la lista de plantillas compilada (si los datos cambiaran de lista, se recompila)
-var _comp: Array = []  # [[etapas o null, categoría, entrada], …] en el orden del catálogo
-var _grupos: Dictionary = {}  # "etapa|categoría|falta" -> [entrada] en el orden del catálogo
-var _gemelos: Array = []  # por autor: posiciones anteriores con el mismo contenido
-# La última compilación, compartida entre motores (§R12-R14 rendimiento: cada guardado reproducido arma un motor nuevo y compilar las
-# plantillas costaba ~1 % de la reproducción). Vale solo para la misma lista de plantillas y de autores (las mismas leyes compartidas).
-static var _s_src: Variant = null
-static var _s_aut: Variant = null
-static var _s_comp: Array = []
-static var _s_grupos: Dictionary = {}
-static var _s_gemelos: Array = []
+# Compartidas entre motores (r14-rendimiento, 23-dic-2026): el replay arma un motor por guardado sobre las mismas leyes (Partida.leyes_motor)
+# y compilar costaba ~9 ms por motor, más los grupos que se arman a lo largo de la partida. Hasta _SLOTS compilaciones, por identidad de la
+# lista de plantillas y de autores (una partida nueva copia las leyes: la suya no desplaza a la de los guardados). Cada una: {src, aut,
+# comp: [[etapas o null, categoría, entrada], …] en el orden del catálogo, grupos: "etapa|categoría" -> por cada `falta`, [entrada], gemelos: por
+# autor, posiciones anteriores con el mismo contenido}.
+const _SLOTS := 3
+static var _compiladas: Array = []
+var _cc: Dictionary = {}  # la compilación de este motor
+var _nat: Object = null  # NucleoTendencia (C++) para elegir el muro, o null: ruta GDScript
+var _nat_visto := false
+
+
+static func _compilar(src: Array, autores: Array) -> Dictionary:
+	var gemelos: Array = []
+	for i in range(autores.size()):  # autores iguales a uno anterior (no los hay en los datos; se respeta lo que hacía Array.erase)
+		gemelos.append(PackedInt32Array(range(i).filter(func(k: int) -> bool: return autores[k] == autores[i])))
+	var comp: Array = []
+	for p: Dictionary in src:
+		var cu: Dictionary = p.get("cuando", {})
+		var pueden := PackedInt32Array()  # autores (posición en el catálogo) del tipo que pide la plantilla, en orden
+		for i in range(autores.size()):
+			if (p["autores"] as Array).has(String(autores[i]["tipo"])):
+				pueden.append(i)
+		var ind := cu.has("ind")
+		var pide := (1 if bool(cu.get("evento", false)) else 0) | (2 if bool(cu.get("ministro", false)) else 0) | (4 if bool(cu.get("region", false)) else 0)
+		comp.append([cu["etapas"] if cu.has("etapas") else null, String(cu["cat"]) if cu.has("cat") else "", [p, String(p["id"]),
+				String(cu["ind"]) if ind else "", float(cu["bajo"]) if ind and cu.has("bajo") else NAN,
+				float(cu["alto"]) if ind and cu.has("alto") else NAN, pide, pueden]])
+	return {"src": src, "aut": autores, "n": src.size(), "comp": comp, "grupos": {}, "gemelos": gemelos}
+
+
+func _compilada() -> Dictionary:
+	var c := _cfg()
+	var src: Array = c["plantillas"]
+	var aut: Array = c["autores"]
+	if not _cc.is_empty() and is_same(src, _cc["src"]) and is_same(aut, _cc["aut"]) and int(_cc["n"]) == src.size():
+		return _cc
+	for i in range(_compiladas.size()):
+		var x: Dictionary = _compiladas[i]
+		if is_same(src, x["src"]) and is_same(aut, x["aut"]) and int(x["n"]) == src.size():
+			_compiladas.remove_at(i)
+			_compiladas.append(x)  # la más reciente al final
+			_cc = x
+			return x
+	_cc = _compilar(src, aut)
+	_compiladas.append(_cc)
+	if _compiladas.size() > _SLOTS:
+		_compiladas.remove_at(0)
+	return _cc
 
 
 func _grupo(etapa: String, cat: String, falta: int) -> Array:
 	## Plantillas que pueden salir en esta etapa con la carta de esta categoría y sin lo que `falta` esta semana (bits de C_PIDE), en el orden
 	## del catálogo: las demás ni se miran.
-	var src: Array = _cfg()["plantillas"]
-	if (not is_same(src, _comp_src) or _comp.size() != src.size()) and is_same(src, _s_src) and is_same(_cfg()["autores"], _s_aut) \
-			and _s_comp.size() == src.size():
-		_comp_src = src  # otro motor con las mismas leyes (reproducir un guardado las comparte): la misma compilación (§R12-R14 rendimiento)
-		_comp = _s_comp
-		_grupos = _s_grupos
-		_gemelos = _s_gemelos
-	if not is_same(src, _comp_src) or _comp.size() != src.size():
-		_comp_src = src
-		_comp = []
-		_grupos = {}
-		var autores: Array = _cfg()["autores"]
-		_s_src = src
-		_s_aut = autores
-		_s_comp = _comp
-		_s_grupos = _grupos
-		_gemelos = []
-		for i in range(autores.size()):  # autores iguales a uno anterior (no los hay en los datos; se respeta lo que hacía Array.erase)
-			_gemelos.append(PackedInt32Array(range(i).filter(func(k: int) -> bool: return autores[k] == autores[i])))
-		for p: Dictionary in src:
-			var cu: Dictionary = p.get("cuando", {})
-			var pueden := PackedInt32Array()  # autores (posición en el catálogo) del tipo que pide la plantilla, en orden
-			for i in range(autores.size()):
-				if (p["autores"] as Array).has(String(autores[i]["tipo"])):
-					pueden.append(i)
-			var ind := cu.has("ind")
-			var pide := (1 if bool(cu.get("evento", false)) else 0) | (2 if bool(cu.get("ministro", false)) else 0) | (4 if bool(cu.get("region", false)) else 0)
-			_comp.append([cu["etapas"] if cu.has("etapas") else null, String(cu["cat"]) if cu.has("cat") else "", [p, String(p["id"]),
-					String(cu["ind"]) if ind else "", float(cu["bajo"]) if ind and cu.has("bajo") else NAN,
-					float(cu["alto"]) if ind and cu.has("alto") else NAN, pide, pueden]])
-		_s_gemelos = _gemelos
-	var clave := "%s|%s|%d" % [etapa, cat, falta]
-	var l: Variant = _grupos.get(clave)
+	var cc := _compilada()
+	var grupos: Dictionary = cc["grupos"]
+	var comp: Array = cc["comp"]
+	var clave := etapa + "|" + cat
+	var por_falta: Variant = grupos.get(clave)  # un grupo por cada combinación de bits de `falta`
+	if por_falta == null:
+		por_falta = [null, null, null, null, null, null, null, null]
+		grupos[clave] = por_falta
+	var l: Variant = por_falta[falta]
 	if l == null:
 		l = []
-		for c: Array in _comp:
+		for c: Array in comp:
 			if (c[0] == null or (c[0] as Array).has(etapa)) and (c[1] == "" or c[1] == cat) and not (c[2][C_PIDE] & falta):
 				(l as Array).append(c[2])
-		_grupos[clave] = l
+		por_falta[falta] = l
 	return l
 
 
@@ -172,14 +237,23 @@ func _elegir(f: Dictionary) -> Array:
 	var _m: MotorTurno = _ref.get_ref()
 	var cfg := _cfg()
 	var e := _m.estado
-	var sem := _m.eventos.semana_abs()
+	var sem := e.dias_carrera / e.dias_por_turno + e.turno_actual  # = semana_abs()
 	_azar.seed = Huella.fnv32("%d:%d:redes" % [e.semilla, sem])
-	var rec: Dictionary = e.redes.get("rec", {})  # las de esta misma semana son las del muro de hoy: no cuentan (el muro no cambia en la semana)
+	var rec: Dictionary = e.redes.get("rec", _NADA)  # las de esta misma semana son las del muro de hoy: no cuentan (el muro no cambia en la semana)
 	var falta := (1 if String(f.get("titular", "")) == "" else 0) | (2 if String(f.get("ministro", "")) == "" else 0) \
 			| (4 if String(f.get("region", "")) == "" else 0)
+	var grupo := _grupo(e.etapa, String(f.get("cat", "")), falta)
+	if not _nat_visto:  # ruta nativa (NucleoTendencia.elegir_muro, docs/NATIVO.md): se decide una vez por motor
+		_nat_visto = true
+		_nat = Nativo.crear("NucleoTendencia")
+	if _nat != null:  # = lo de abajo, en C++ (mismo resultado); null si habría que ordenar las viejas: sigue GDScript, con la misma semilla
+		var r: Variant = _nat.elegir_muro(grupo, f, rec, sem, int(cfg["publicaciones_por_semana"]), cfg["autores"], _cc["gemelos"], _azar)
+		if r != null:
+			return r
+		_azar.seed = Huella.fnv32("%d:%d:redes" % [e.semilla, sem])
 	var candidatas: Array = []
 	var viejas: Array = []
-	for c: Array in _grupo(e.etapa, String(f.get("cat", "")), falta):
+	for c: Array in grupo:
 		if c[C_IND] != "":
 			var x := float(f.get(c[C_IND], 0.0))
 			if x >= c[C_BAJO] or x <= c[C_ALTO]:  # NAN: sin ese tope (toda comparación con NAN es falsa)
@@ -207,7 +281,7 @@ func _elegir(f: Dictionary) -> Array:
 			continue
 		var i_a := del_tipo[_azar.randi_range(0, del_tipo.size() - 1)]
 		res.append([c[C_PLANT], autores[i_a]])
-		for k: int in _gemelos[i_a]:  # = Array.erase: sale el primero igual que quede
+		for k: int in _cc["gemelos"][i_a]:  # = Array.erase: sale el primero igual que quede
 			if usado[k] == 0:
 				i_a = k
 				break

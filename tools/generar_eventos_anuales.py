@@ -132,9 +132,8 @@ def nuevos():
     return out
 
 
-CUENTA = [op("Discurso conciliador con anuncios acotados", aprobacion=1, cohesion=1),
-          op("Discurso confrontacional contra el Congreso", capital=2, cohesion=-1, aprobacion=-0.5),
-          op("Anuncios grandes con costo fiscal", aprobacion=2, fiscal=-1)]
+CUENTA_DESC = ("1 de junio: das cuenta al Congreso Pleno del estado de la Nación (Art. 24). Después, en cadena nacional, eliges qué "
+               "anuncias: lo que prometas se te recordará.")
 CATASTROFE = {"texto": "Cadena nacional y visita a la zona de catástrofe",
               "efectos": ef(capital=-1, aprobacion=1.5, cohesion=0.5)}
 
@@ -144,11 +143,14 @@ def main():
     datos = json.load(open(ruta, encoding="utf-8"))
     ids = {e["id"] for e in datos}
     for e in datos:
-        if e["id"] in ("evt_cuenta_publica_a2", "evt_cuenta_publica_a3", "evt_cuenta_publica_a4") and "opciones" not in e:
-            e["descripcion"] = "1 de junio: el Presidente da cuenta al Congreso Pleno del estado de la Nación (Art. 24). ¿Qué tono elige?"
-            e["fuente"] = "fuentes.json#cpr_chile_2026"
-            e["opciones"] = CUENTA
-            e["efectos_base"] = []
+        if e["id"].startswith("evt_cuenta_publica_a"):
+            # Ronda 13 («Súmalas todas», 16-dic-2026): la decisión de la Cuenta Pública pasa a los anuncios del discurso en cadena
+            # nacional (sim/cuenta_publica.gd); el evento queda como la ceremonia ante el Congreso Pleno.
+            e.pop("opciones", None)
+            e["descripcion"] = CUENTA_DESC
+            if e["id"] != "evt_cuenta_publica_a1":
+                e["fuente"] = "fuentes.json#cpr_chile_2026"
+                e["efectos_base"] = ef(capital=2, aprobacion=1)
         if e["id"] in ("evt_cuenta_publica_a2", "evt_cuenta_publica_a3", "evt_cuenta_publica_a4"):
             e["ceremonia"] = True  # no consume el cupo de decisiones aleatorias (director_eventos)
         if e["id"] in ("evt_ext_terremoto", "evt_ext_incendio") and all(o["texto"] != CATASTROFE["texto"] for o in e["opciones"]):

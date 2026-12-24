@@ -29,7 +29,7 @@
   },
   "evt_cuenta_publica_a1": {
    "titulo": "State of the Nation: first year",
-   "descripcion": "The speech before Congress sets the course for the term."
+   "descripcion": "June 1: you report to the full Congress on the state of the Nation (Art. 24). Then, on national broadcast, you choose what to announce: whatever you promise will be remembered."
   },
   "evt_presupuesto_a1": {
    "titulo": "The Budget Law is presented",
@@ -37,10 +37,7 @@
   },
   "evt_cuenta_publica_a2": {
    "titulo": "State of the Nation: second year",
-   "descripcion": "June 1: the President reports to the full Congress on the state of the Nation (Art. 24). What tone do you pick?",
-   "opciones.0.texto": "Conciliatory speech with modest announcements",
-   "opciones.1.texto": "Confrontational speech against Congress",
-   "opciones.2.texto": "Big announcements with a fiscal cost"
+   "descripcion": "June 1: you report to the full Congress on the state of the Nation (Art. 24). Then, on national broadcast, you choose what to announce: whatever you promise will be remembered."
   },
   "evt_presupuesto_a2": {
    "titulo": "The Budget Law is presented",
@@ -48,10 +45,7 @@
   },
   "evt_cuenta_publica_a3": {
    "titulo": "State of the Nation: third year",
-   "descripcion": "June 1: the President reports to the full Congress on the state of the Nation (Art. 24). What tone do you pick?",
-   "opciones.0.texto": "Conciliatory speech with modest announcements",
-   "opciones.1.texto": "Confrontational speech against Congress",
-   "opciones.2.texto": "Big announcements with a fiscal cost"
+   "descripcion": "June 1: you report to the full Congress on the state of the Nation (Art. 24). Then, on national broadcast, you choose what to announce: whatever you promise will be remembered."
   },
   "evt_presupuesto_a3": {
    "titulo": "The Budget Law is presented",
@@ -63,10 +57,7 @@
   },
   "evt_cuenta_publica_a4": {
    "titulo": "State of the Nation: final year",
-   "descripcion": "June 1: the President reports to the full Congress on the state of the Nation (Art. 24). What tone do you pick?",
-   "opciones.0.texto": "Conciliatory speech with modest announcements",
-   "opciones.1.texto": "Confrontational speech against Congress",
-   "opciones.2.texto": "Big announcements with a fiscal cost"
+   "descripcion": "June 1: you report to the full Congress on the state of the Nation (Art. 24). Then, on national broadcast, you choose what to announce: whatever you promise will be remembered."
   },
   "evt_franja": {
    "titulo": "The electoral TV slot begins",

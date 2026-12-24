@@ -7,14 +7,16 @@ extends Control
 var motor: MotorTurno
 var region_id := ""
 var al_nacion := Callable()
+var al_gira := Callable()  # aviso y refresco tras partir o volver de una gira (r13)
 
 
-static func crear(p_motor: MotorTurno, p_region: String, p_al_nacion: Callable = Callable()) -> FichaRegion:
+static func crear(p_motor: MotorTurno, p_region: String, p_al_nacion: Callable = Callable(), p_al_gira: Callable = Callable()) -> FichaRegion:
 	var f := FichaRegion.new()
 	f.name = "FichaRegion"
 	f.motor = p_motor
 	f.region_id = p_region
 	f.al_nacion = p_al_nacion
+	f.al_gira = p_al_gira
 	f.set_meta("atras", f.queue_free)  # botón Atrás de Android
 	return f
 
@@ -65,6 +67,11 @@ func _ready() -> void:
 		col.add_child(Tema.etiqueta(tr("En curso: %s") % String(o), 12, Tema.TEXTO))
 	for o in hechas:
 		col.add_child(Tema.etiqueta(tr("Terminada: %s") % String(o), 12, Tema.bien()))
+	var lugares := VozCiudadanaLectura.nombres(motor, region_id)  # §VC: los nombres que quedaron puestos aquí
+	if not lugares.is_empty():
+		col.add_child(Tema.etiqueta("Lugares con el nombre que propusiste", 13, Tema.TEXTO, true))
+	for x in lugares:
+		col.add_child(Tema.etiqueta(TextosCiudadanos.lugar(motor, x), 12, Tema.TEXTO))
 	var alc := AlcaldiasTexto.linea(motor, region_id)
 	if alc != "":
 		col.add_child(Tema.etiqueta(alc, 12, Tema.TEXTO_SUAVE))
@@ -82,6 +89,7 @@ func _ready() -> void:
 			col.add_child(FilasUI.nota("Alcaldes: personajes ficticios"))  # #196: rótulo al pie, no dentro de la línea
 	col.add_child(Tema.etiqueta("La región queda elegida: tu próxima carta regional se dirige aquí.", 11, Tema.ORO))
 	var pie := FilasUI.col(6)  # los botones quedan fijos al pie: la sección de voces regionales alarga la ficha y se desplaza
+	_boton_gira(col, pie)
 	if al_nacion.is_valid():
 		var nac := Tema.boton("Ver todo el país", FilasUI.HONDO, Tema.TEXTO, 13, 48)
 		nac.pressed.connect(func() -> void:
@@ -93,6 +101,7 @@ func _ready() -> void:
 	cerrar.pressed.connect(queue_free)
 	pie.add_child(cerrar)
 	var sc := ScrollContainer.new()
+	sc.name = "Desplazable"
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -110,3 +119,21 @@ func _ready() -> void:
 	tarjeta.offset_top = 90.0
 	tarjeta.offset_bottom = -90.0
 	add_child(tarjeta)
+
+
+func _boton_gira(col: VBoxContainer, pie: VBoxContainer) -> void:
+	## Giras regionales (r13): en gobierno, una línea con la gira en curso y el botón para planearla o volver.
+	var g := motor.mod.giras
+	if motor.estado.etapa != "gobierno" or g.cfg().is_empty() or (g.cfg()["excluidas"] as Array).has(region_id):
+		return
+	var a := g.activa()
+	if not a.is_empty() or g.semanas_para_poder() > 0:
+		col.add_child(Tema.etiqueta(PanelGira.estado_corto(motor), 12, Tema.ORO))
+	var b := Tema.boton(Idioma.t("Ver la gira") if not a.is_empty() else Idioma.t("Planear una gira aquí"), Tema.ORO, Tema.TINTA, 13, 48)
+	b.name = "Gira"
+	b.pressed.connect(func() -> void:
+		var p := get_parent()
+		queue_free()
+		if p != null:
+			p.add_child(PanelGira.crear(motor, region_id, al_gira)))
+	pie.add_child(b)
