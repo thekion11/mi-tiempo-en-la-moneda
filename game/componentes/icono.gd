@@ -195,6 +195,33 @@ func _trazar(ci: CanvasItem, tam: Vector2, desde: Vector2 = Vector2.ZERO) -> voi
 			ci.draw_line(P.call(4, 12), P.call(20, 12), color, w, true)
 		"dot":
 			ci.draw_circle(P.call(12, 12), 6.0 * u, color)
+		"luna":  # La Moneda de noche (r18): media luna = el borde de un círculo menos otro corrido arriba a la derecha
+			var c1 := Vector2(12, 12)
+			var c2 := Vector2(16, 9)
+			var r1 := 9.0
+			var r2 := 7.5
+			var dd := c1.distance_to(c2)
+			var dir := (c2 - c1) / dd
+			var aa := (r1 * r1 - r2 * r2 + dd * dd) / (2.0 * dd)
+			var hh := sqrt(r1 * r1 - aa * aa)
+			var p1 := c1 + dir * aa + Vector2(-dir.y, dir.x) * hh  # puntas de la luna (cruces de los dos círculos)
+			var p2 := c1 + dir * aa - Vector2(-dir.y, dir.x) * hh
+			var a1 := (p1 - c1).angle()
+			var a2 := (p2 - c1).angle()
+			if a2 < a1:
+				a2 += TAU
+			var b1 := (p2 - c2).angle()
+			var b2 := (p1 - c2).angle()
+			if b1 < b2:
+				b1 += TAU
+			var pts := PackedVector2Array()
+			for k in range(17):  # borde de afuera, por el lado lejos del segundo círculo
+				var a := lerpf(a1, a2, float(k) / 16.0)
+				pts.append(P.call(c1.x + cos(a) * r1, c1.y + sin(a) * r1))
+			for k in range(1, 16):  # borde de adentro, de vuelta por dentro del primer círculo
+				var b := lerpf(b1, b2, float(k) / 16.0)
+				pts.append(P.call(c2.x + cos(b) * r2, c2.y + sin(b) * r2))
+			ci.draw_colored_polygon(pts, color)
 		"baul":  # baúl de las balas de plata: tapa curva, cuerpo y cerradura
 			ci.draw_arc(P.call(12, 11), 8.0 * u, PI, TAU, 18, color, w, true)
 			ci.draw_rect(Rect2(P.call(4, 11), Vector2(16, 9) * u), color, false, w, true)

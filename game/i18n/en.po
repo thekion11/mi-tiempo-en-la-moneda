@@ -16346,3 +16346,142 @@ msgstr "REAL DATA"
 msgid "ILUSTRATIVA"
 msgstr "ILLUSTRATIVE"
 
+
+# Ronda 18: La Moneda de noche
+msgid "Acerca a %s"
+msgstr "Brings %s closer"
+
+msgid "Aleja a %s"
+msgstr "Pushes %s away"
+
+msgid "Alimenta su ambición"
+msgstr "Feeds their ambition"
+
+msgid "Aprobación %s"
+msgstr "Approval %s"
+
+msgid "Baja su lealtad"
+msgstr "Lowers their loyalty"
+
+msgid "Capital %s"
+msgstr "Capital %s"
+
+msgid "Deja el gabinete"
+msgstr "Leaves the cabinet"
+
+msgid "Descansas"
+msgstr "You rest"
+
+msgid "Esta noche te busca %s. Toca la pastilla «Noche» del mapa: es opcional."
+msgstr "%s is looking for you tonight. Tap the \"Night\" pill on the map: it's optional."
+
+msgid "Menos confianza del jefe de gabinete"
+msgstr "Less trust from your chief of staff"
+
+msgid "Más confianza del jefe de gabinete"
+msgstr "More trust from your chief of staff"
+
+msgid "Se recordará"
+msgstr "Will be remembered"
+
+msgid "Se va unas semanas"
+msgstr "Leaves for a few weeks"
+
+msgid "Su lealtad no cambia"
+msgstr "Their loyalty doesn't change"
+
+msgid "Sube su lealtad"
+msgstr "Raises their loyalty"
+
+msgid "Te cuenta algo"
+msgstr "Tells you something"
+
+msgid "Te desvela"
+msgstr "Costs you sleep"
+
+msgid "tu rival"
+msgstr "your rival"
+
+msgid " · necesitas dormir"
+msgstr " · you need sleep"
+
+msgid "Asume otra persona en su cargo."
+msgstr "Someone else takes over the post."
+
+msgid "Buenas noches"
+msgstr "Good night"
+
+msgid "Cercanía %d"
+msgstr "Closeness %d"
+
+msgid "Cercanía %d de 100"
+msgstr "Closeness %d out of 100"
+
+msgid "Confianza %d"
+msgstr "Trust %d"
+
+msgid "Confianza %d de 100"
+msgstr "Trust %d out of 100"
+
+msgid "Desvelo %d de 100 · tu jefe de gabinete confía %d de 100."
+msgstr "Sleeplessness %d out of 100 · your chief of staff's trust %d out of 100."
+
+msgid "Elegiste: %s"
+msgstr "You chose: %s"
+
+msgid "Esta decisión volverá en unas semanas."
+msgstr "This decision will come back in a few weeks."
+
+msgid "Esta noche te busca %s. Es opcional."
+msgstr "%s is looking for you tonight. It's optional."
+
+msgid "Esta noche ya hablaste. Mañana sigue el país."
+msgstr "You already talked tonight. The country goes on tomorrow."
+
+msgid "LA MONEDA DE NOCHE"
+msgstr "LA MONEDA AT NIGHT"
+
+msgid "La Moneda de noche: una escena corta y opcional"
+msgstr "La Moneda at night: a short, optional scene"
+
+msgid "La noche quedó atrás."
+msgstr "The night is behind you."
+
+msgid "Las últimas noches"
+msgstr "Recent nights"
+
+msgid "Lealtad %d de 100"
+msgstr "Loyalty %d out of 100"
+
+msgid "Nadie te busca esta noche. Cada pocas semanas alguien de tu familia, tu jefe de gabinete o un ministro pide unos minutos."
+msgstr "Nobody is looking for you tonight. Every few weeks someone from your family, your chief of staff or a minister asks for a few minutes."
+
+msgid "Noche"
+msgstr "Night"
+
+msgid "Personajes ficticios; cifras ilustrativas."
+msgstr "Fictional characters; illustrative figures."
+
+msgid "Tu desvelo: %d de 100"
+msgstr "Your sleeplessness: %d out of 100"
+
+msgid "Tu gente"
+msgstr "Your people"
+
+msgid "Vuelve en %s"
+msgstr "Back in %s"
+
+msgid "La Moneda de noche"
+msgstr "La Moneda at night"
+
+msgid "Quién te busca, tu familia, tu jefe de gabinete y tu desvelo."
+msgstr "Who is looking for you, your family, your chief of staff and your sleeplessness."
+
+msgid "Ver la noche"
+msgstr "See the night"
+
+msgid "Esa respuesta no existe: elige una de las que muestra la escena."
+msgstr "That answer doesn't exist: choose one of those the scene shows."
+
+msgid "Esta noche nadie te busca, o ya respondiste: vuelve en unas semanas."
+msgstr "Nobody is looking for you tonight, or you already answered: come back in a few weeks."
