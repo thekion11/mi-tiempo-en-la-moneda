@@ -151,8 +151,7 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 	var f: Array = fichas.de(carta) if gob else []  # en gobierno, lo que se lee de la carta, compilado una vez (§EX)
 	var id: String = f[FichasCartas.ID] if gob else String(carta["id"])
 	if gob and f[FichasCartas.UNICA] and e.cartas_ejecutadas.has(id): return {"ok": false, "razon": "ya_ejecutada"}
-	var freno := FrenoDelegacion.razon(_m, f) if gob and delegada else ""  # el ministro no abre obras sin capacidad ni gasta sin caja
-	if freno != "": return {"ok": false, "razon": freno}
+	if gob and delegada and FrenoDelegacion.razon(_m, f) != "": return {"ok": false, "razon": FrenoDelegacion.razon(_m, f)}  # el ministro no abre obras sin capacidad ni gasta sin caja
 	if gob and f[FichasCartas.LEY] != null and _m.agenda.en_espera(id):
 		return {"ok": false, "razon": "en_espera_tras_rechazo", "semanas": RegistroLeyes.semanas_espera(_m, id)}
 	var escala_caja := 1.0
