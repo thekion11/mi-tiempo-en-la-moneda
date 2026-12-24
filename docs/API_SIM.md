@@ -297,6 +297,8 @@
 - `static huella_partido(partido: Dictionary) -> String` — Huella corta del partido inicial (con su escenario): dos copias del juego con los mismos datos y reglas del desafío la calculan igual.
 - `static partido_de_semana(clave: String, datos: Dictionary) -> Dictionary` — El partido con que empieza el desafío de la semana `clave`, tal como lo arma la interfaz al tocar «Jugar el desafío».
 - `static carga(motor: MotorTurno, datos: Dictionary, huella_datos: String) -> Dictionary` — Lo que lleva el código de una partida de desafío terminada ({} si no es un desafío).
+- `static sin_textos(entradas: Array) -> Array` — Copia de las entradas sin lo que escribió el jugador: el único texto libre del guardado son los nombres de una línea de Metro
+- `static con_textos(entradas: Array) -> bool` — ¿Alguna entrada trae un nombre escrito por el jugador? (si no, la partida sin textos es la misma y no hay que reproducirla)
 - `static validar(datos: Dictionary, c: Variant, huella_datos: String, semana: String = "") -> Dictionary` — {ok, motivo, resumen}: motivo es uno de RAZONES (vacía si ok). Con `semana` exige que el resultado sea de esa semana.
 - `static resumen(motor: MotorTurno) -> Dictionary` — Lo que se cuenta de una partida de desafío terminada: semana, escenario, puntaje, final, indicadores clave, la crisis (calidad y
 

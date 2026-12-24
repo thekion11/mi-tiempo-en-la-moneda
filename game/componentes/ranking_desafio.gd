@@ -40,7 +40,12 @@ static func resultado_de(motor: MotorTurno, datos: Dictionary = {}) -> Dictionar
 	r.merge({"semana": String(d["semana"]), "modificador": String(d["modificador"]), "puntaje": int(est.resultado_final.get("puntaje", 0)),
 		"resultado": est.etapa, "aprobacion": snappedf(est.ind("aprobacion"), 0.1), "semilla": "%08X" % est.semilla,
 		"fecha": Time.get_date_string_from_system(true), "trucos": motor.mod.trucos.con_trucos()}, true)
-	r["codigo"] = CodigoDesafio.codigo(DesafioVerificar.carga(motor, datos, CodigoDesafio.huella_datos(datos))) if not datos.is_empty() else DesafioSemanal.verificador(String(r["semana"]), int(r["puntaje"]), String(r["huella"]))
+	if datos.is_empty():
+		r["codigo"] = DesafioSemanal.verificador(String(r["semana"]), int(r["puntaje"]), String(r["huella"]))
+	else:
+		var c := DesafioVerificar.carga(motor, datos, CodigoDesafio.huella_datos(datos))
+		r["huella"] = String(c["huella"])  # la del código (sin los nombres que escribió el jugador): pegar el propio código no lo repite en la tabla
+		r["codigo"] = CodigoDesafio.codigo(c)
 	return r
 
 

@@ -2,7 +2,7 @@ class_name DesafioVerificar
 extends RefCounted
 ## Desafío de la semana v2 (24-dic-2026, docs/DECISIONES.md › «Desafío de la semana v2»): resultado verificable sin servidor.
 ## `carga` arma lo que viaja en el código del resultado (semana, versión de los datos, huella del partido inicial, semilla, entradas del
-## guardado, puntaje, final y huella final; nada del jugador). `validar` lo comprueba en cualquier copia del juego: reconstruye el
+## guardado sin los textos que escribió el jugador, puntaje, final y huella final; nada del jugador). `validar` lo comprueba en cualquier copia del juego: reconstruye el
 ## partido de esa semana con DesafioSemanal, reproduce la partida con el replay determinista de siempre y exige que termine el periodo,
 ## sin trucos, con la misma huella y el mismo puntaje. `resumen` saca de una partida terminada lo que muestran el texto y la tabla.
 
@@ -33,9 +33,37 @@ static func carga(motor: MotorTurno, datos: Dictionary, huella_datos: String) ->
 	if not (d is Dictionary):
 		return {}
 	var semana := String(d["semana"])
-	return {"formato": FORMATO, "v": VERSION, "semana": semana, "datos": huella_datos.left(LARGO_DATOS),
-		"partido": huella_partido(partido_de_semana(semana, datos)), "semilla": est.semilla, "entradas": est.entradas.duplicate(true),
-		"puntaje": int(est.resultado_final.get("puntaje", 0)), "final": est.etapa, "huella": est.calcular_huella().left(LARGO_HUELLA)}
+	var partido := partido_de_semana(semana, datos)
+	var entradas := sin_textos(est.entradas)
+	var fin := {"puntaje": int(est.resultado_final.get("puntaje", 0)), "final": est.etapa, "huella": est.calcular_huella().left(LARGO_HUELLA)}
+	if con_textos(est.entradas):  # la huella (y por si acaso el puntaje) se toma de la partida sin los textos: la misma que reproduce `validar`
+		var m := Partida.reproducir(datos, {"version": ValidarGuardado.VERSION, "huella_datos": huella_datos, "semilla": est.semilla, "partido": partido, "entradas": entradas})
+		if m != null:
+			fin = {"puntaje": int(m.estado.resultado_final.get("puntaje", 0)), "final": m.estado.etapa, "huella": m.estado.calcular_huella().left(LARGO_HUELLA)}
+			m.cerrar()
+	return {"formato": FORMATO, "v": VERSION, "semana": semana, "datos": huella_datos.left(LARGO_DATOS), "partido": huella_partido(partido),
+		"semilla": est.semilla, "entradas": entradas, "puntaje": fin["puntaje"], "final": fin["final"], "huella": fin["huella"]}
+
+
+static func sin_textos(entradas: Array) -> Array:
+	## Copia de las entradas sin lo que escribió el jugador: el único texto libre del guardado son los nombres de una línea de Metro
+	## y sus estaciones («aprobar_propuesta» › «nombres»); queda el marcador fijo {} (= sin nombres propios: los de siempre). El partido
+	## (con el nombre del partido o del personaje) no viaja en el código: se rearma con la semana.
+	var out := entradas.duplicate(true)
+	for e in out:
+		if e is Dictionary and str(e.get("tipo")) == "aprobar_propuesta" and e.has("nombres"):
+			e["nombres"] = {}
+	return out
+
+
+static func con_textos(entradas: Array) -> bool:
+	## ¿Alguna entrada trae un nombre escrito por el jugador? (si no, la partida sin textos es la misma y no hay que reproducirla)
+	for e in entradas:
+		if e is Dictionary and str(e.get("tipo")) == "aprobar_propuesta" and e.get("nombres") is Dictionary:
+			var n := LineasJugador.nombres_limpios(e["nombres"])
+			if String(n["linea"]) != "" or (n["estaciones"] as Array).any(func(x: Variant) -> bool: return String(x) != ""):
+				return true
+	return false
 
 
 static func _forma(c: Variant) -> bool:
@@ -65,7 +93,7 @@ static func validar(datos: Dictionary, c: Variant, huella_datos: String, semana:
 	var partido := partido_de_semana(String(x["semana"]), datos)
 	if String(x["datos"]) != huella_datos.left(LARGO_DATOS) or String(x["partido"]) != huella_partido(partido):
 		return {"ok": false, "motivo": "otra_version", "resumen": {}}
-	var g := {"version": ValidarGuardado.VERSION, "huella_datos": huella_datos, "semilla": int(x["semilla"]), "partido": partido, "entradas": x["entradas"]}
+	var g := {"version": ValidarGuardado.VERSION, "huella_datos": huella_datos, "semilla": int(x["semilla"]), "partido": partido, "entradas": sin_textos(x["entradas"])}  # sin textos del jugador, como en `carga`
 	if not ValidarGuardado.guardado_valido(g):
 		return {"ok": false, "motivo": "danado", "resumen": {}}
 	var m := Partida.reproducir(datos, g)
