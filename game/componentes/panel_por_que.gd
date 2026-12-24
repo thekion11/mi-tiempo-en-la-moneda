@@ -85,6 +85,9 @@ func _ready() -> void:
 		ex.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(ex)
 	col.add_child(Tema.etiqueta("Cuenta desde el cierre de la semana anterior.", 10, Tema.TEXTO_SUAVE))
+	var real := FuenteIndicador.bloque(indicador)  # §C5-5: qué se mide de verdad y con qué fuente
+	if real != null:
+		col.add_child(real)
 	var cerrar := Tema.boton("Cerrar", Tema.OCEANO, Tema.TEXTO, 13, 48)
 	cerrar.name = "Cerrar"
 	cerrar.pressed.connect(queue_free)

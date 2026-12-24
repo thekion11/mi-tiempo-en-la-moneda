@@ -93,6 +93,7 @@ func procesar_semana() -> Array[Dictionary]:
 		var cobrar := urgentes + _m.mod.tension.eventos_semana()  # + ultimátums de la coalición
 		cobrar.append_array(_m.mod.movil.eventos_semana() + _m.mod.casos.eventos_semana())  # movilizaciones de gremios y casos de corrupción (r14)
 		cobrar.append_array(_m.mod.exterior.cumbres_semana())  # cumbres APEC, Alianza del Pacífico y Mercosur: con fecha, pero gastan ficha
+		cobrar.append_array(_m.mod.opos_gob.eventos_semana(ocurridos + cobrar if not cobrar.is_empty() else ocurridos))  # jugadas de la oposición (§C5-2)
 		ocurridos.append_array(urgentes + choques + cobrar.slice(urgentes.size()))  # mismo orden que antes: sala, arcos, crisis, choques, tensión, movilizaciones, casos, cumbres
 		ocurridos.append_array(_m.mod.choques.abrir_semana(ocurridos))  # un choque nuevo solo en una semana sin otro evento de pantalla y con ficha (va antes de lo opcional del cupo)
 		ocurridos.append_array(ritmo.cupo(ocurridos, cobrar, grupo))
@@ -168,7 +169,7 @@ func _cumplir_pendientes() -> Array[Dictionary]:
 			if String(p["tipo"]) == "plazo" and _resuelta(p):
 				continue  # cuenta regresiva desactivada: respondiste con una opción que resuelve la crisis
 			if _por_id.has(String(p["evento"])):
-				var evt: Dictionary = _por_id[String(p["evento"])]
+				var evt: Dictionary = CrisisLargas.rama(_m, _por_id, String(p["evento"]))  # el capítulo puede cambiar según cómo estés (§C5-3)
 				_m.estado.decisiones.erase(String(evt["id"]))  # un seguimiento puede repetirse en otro periodo
 				res.append(aplicar_evento(evt))
 	_m.estado.pendientes = quedan
@@ -194,8 +195,9 @@ func reconstruir() -> void:
 func aplicar_evento(evt: Dictionary) -> Dictionary:
 	## Aplica un evento (efectos, votación y TC si los tiene), lo registra y desbloquea cartas ligadas; devuelve lo que muestra la interfaz.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
-	var res := {"id": evt["id"], "titulo": evt["titulo"], "descripcion": evt["descripcion"], "hora": evt["hora_etiqueta"], "votacion": null, "efectos": evt["efectos_base"]}
+	var res := {"id": evt["id"], "titulo": evt["titulo"], "descripcion": evt["descripcion"], "hora": evt["hora_etiqueta"], "votacion": null, "efectos": evt["efectos_base"], "familia": evt.get("familia", "")}  # la familia elige la ilustración (antes no llegaba y casi ningún evento la mostraba)
 	_m.economia.choque_evento(String(evt["id"]))
+	_m.mod.indices.choque_evento(evt)  # índices sociales: desastres por familia y choques del empleo por id
 	if evt.has("opciones") and not _m.legal.sin_congreso() and (evt["opciones"] as Array).any(func(o: Dictionary) -> bool: return o.has("congreso")):
 		res["descripcion"] = "%s Con tu bancada y tus aliados, tu postura prospera con un %d %% de probabilidad." % [String(evt["descripcion"]), roundi(100.0 * prob_bloqueo())]
 	if evt.has("plazo"):  # crisis con cuenta regresiva (PR-07): si no la resuelves a tiempo, escala
@@ -206,6 +208,7 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 	if evt.has("ventana"):  # ventana de oportunidad (PR-07): por unas semanas, las cartas de un área rinden más
 		res["descripcion"] = "%s Ventana de oportunidad: %d semanas." % [String(res["descripcion"]), int(evt["ventana"]["semanas"])]
 		res["ventana"] = int(evt["ventana"]["semanas"])
+	CrisisLargas.capitulo(_m, String(evt["id"]), res)  # «Terremoto · capítulo 3» (§C5-3)
 	if evt.has("escena"):
 		res["escena"] = evt["escena"]  # debate o entrevista de varias rondas: la interfaz muestra el avance
 	if evt.has("modelo_3d"):
@@ -286,6 +289,7 @@ func decidir(evento_id: String, idx: int) -> Dictionary:
 	if evento_id.begins_with("caso_"): return _m.mod.casos.decidir(evento_id, idx)  # casos de corrupción (sim/casos_corrupcion.gd)
 	if evento_id.begins_with("vrg_"): return _m.mod.voz.decidir(evento_id, idx)  # voces regionales (sim/voz_regional_eventos.gd)
 	if evento_id.begins_with("exg_"): return _m.mod.exterior.decidir(evento_id, idx)  # incidentes y cumbres con los vecinos (sim/motor_exterior.gd)
+	if evento_id.begins_with(OposicionGobierno.PREFIJO): return _m.mod.opos_gob.decidir(evento_id, idx)  # jugadas de la oposición (§C5-2)
 	if evento_id.begins_with(CampanaDecisiones.PREFIJO): return _m.mod.campana_dec.decidir(evento_id, idx)  # decisiones de campaña (§R9)
 	_indice()
 	var evt: Dictionary = MazoCampana.con_variante(_m, _por_id.get(evento_id, {})) if _m.estado.extra.has("camp_var") else _por_id.get(evento_id, {})  # §R15

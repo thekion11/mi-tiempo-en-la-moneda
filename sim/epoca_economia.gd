@@ -8,6 +8,7 @@ extends RefCounted
 ##   posterior de la serie. Siembra el valor inicial y la media del indicador (el motor no tiene una tendencia que cambie con los años: la
 ##   media es el nivel al que vuelve; inicial = media no empuja la aprobación ni la caja), acotada a su [min, max]: la hiperinflación de
 ##   1973 queda en el máximo del juego y la cifra real va en el texto. Una serie de confiabilidad «baja» (1811-1859) no siembra: solo texto.
+## - Desempleo: sin cifra en el paquete, un gobierno anterior a hoy parte en la media y no con el dato de hoy (`sin_empuje`).
 ## - Informe: los gobiernos que empiezan antes de `anio_informe` no publican el informe trimestral.
 ## - Contexto: inflación, texto de la colección, moneda, exportaciones y hechos, cortado en piezas enteras al largo máximo.
 ## Determinista: sin azar ni reloj. Sin nada que decir, devuelve {} (el escenario no lleva el campo).
@@ -37,6 +38,10 @@ static func campo(datos: Dictionary, epoca: Dictionary, g: Dictionary, cfg_esc: 
 				vals["borde"] = String(cfg["bordes"]["max" if x < float(dato["valor"]) else "min"])
 				vals["juego"] = _cifra(x)
 				piezas.append(String(cfg.get("inflacion_tope", "")).format(vals))
+	if anio < int(cfg.get("sin_empuje_antes_de", 0)):  # las cifras de partida del juego son las de hoy (§C5-7): otra época empieza en la media
+		for sin in cfg["sin_empuje"]:
+			var d := _indicador(datos, String(sin))
+			(out.get_or_add("indicadores", {}) as Dictionary)[String(sin)] = {"inicial": float(d["media"]), "media": float(d["media"])}
 	if anio < int(cfg.get("anio_informe", 0)):
 		out["informe"] = false
 		piezas.append(String(cfg.get("sin_informe", "")))
