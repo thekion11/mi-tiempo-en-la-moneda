@@ -18286,3 +18286,23 @@ msgstr "Stay in public life"
 
 msgid "Ver tu vida pública"
 msgstr "See your public life"
+
+
+
+msgid "Termina tus dos años de vida pública antes de elegir qué ser."
+msgstr "Finish your two years of public life before choosing what to become."
+
+msgid "Tus dos años de vida pública ya terminaron: elige qué ser al dejar La Moneda."
+msgstr "Your two years of public life are over: choose what to become after La Moneda."
+
+msgid "La vida pública después de La Moneda se abre al cerrar un gobierno: termina tu mandato primero."
+msgstr "Public life after La Moneda opens when a government ends: finish your term first."
+
+msgid "Ese camino ya se cerró: elige otro foco para este trimestre."
+msgstr "That path is already closed: choose another focus for this quarter."
+
+msgid "No hay un camino que cerrar ahora: elige el foco del trimestre."
+msgstr "There is no path to close right now: choose this quarter's focus."
+
+msgid "Ese camino no está a tu alcance: elige otro de la lista."
+msgstr "That path is out of your reach: choose another one from the list."

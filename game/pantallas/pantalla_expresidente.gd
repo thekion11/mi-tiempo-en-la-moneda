@@ -183,7 +183,7 @@ func _nota(texto: String) -> Label:
 
 func _hacer(r: Dictionary) -> void:
 	if not bool(r.get("ok", false)):
-		_aviso.mostrar(ExpresidenteTextos.razon(String(r.get("razon", ""))))
+		_aviso.mostrar(Razones.texto(r))
 		return
 	if r.has("resultado"):
 		_aviso.mostrar(Idioma.t(String(ExpresidenteTextos.linea(motor.mod.expres.cfg(), String(r["resultado"])))))

@@ -41,13 +41,6 @@ static func falta(f: String) -> String:
 			"formalizado": Idioma.t("No, con una formalización encima.")}.get(f, "")
 
 
-static func razon(r: String) -> String:
-	return {"falta_cierre": Idioma.t("Primero decide cómo cierras ese camino."),
-			"sin_sucesor": Idioma.t("Elige a quién apoyas."),
-			"destino_cerrado": Idioma.t("Ese camino no está a tu alcance."),
-			"camino_cerrado": Idioma.t("Ese camino ya se cerró.")}.get(r, Idioma.t("No se pudo."))
-
-
 static func linea(cfg: Dictionary, resultado: String) -> String:
 	return String((cfg.get("lineas", {}) as Dictionary).get(resultado, ""))
 
