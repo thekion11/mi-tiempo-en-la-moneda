@@ -9,12 +9,14 @@ const PASO := 13.0  # largo de cada franja del borde
 
 var comuna := ""
 var semilla := 0
+var color := ROJO  # el del medio que pregunta (contingencia)
 var que := "sobre"  # «sobre» (el borde), «placa» (la contingencia) o «estampilla»
 
 
-static func crear(p_que: String) -> DibujoCarta:
+static func crear(p_que: String, p_color: Color = ROJO) -> DibujoCarta:
 	## El fondo de la hoja: «sobre» o «placa».
 	var d := DibujoCarta.new()
+	d.color = p_color
 	d.name = "Adorno"
 	d.que = p_que
 	d.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -40,12 +42,22 @@ func _draw() -> void:
 		_estampilla(Vector2(36, 2))
 		return
 	if que == "placa":
-		draw_rect(Rect2(0, 0, 6, size.y), ROJO)
+		draw_rect(Rect2(0, 0, 6, size.y), color)
 		draw_circle(Vector2(size.x - 18, 18), 5.0, ROJO, true, -1.0, true)
 		draw_arc(Vector2(size.x - 18, 18), 9.0, 0.0, TAU, 24, Color(ROJO, 0.35), 2.0, true)
+		_microfono(Vector2(size.x - 44, 12))
 		return
 	_borde(0.0)
 	_borde(size.y - 6.0)
+
+
+func _microfono(o: Vector2) -> void:
+	## El micrófono de quien pregunta: rejilla oscura y el cubo con el color del medio.
+	draw_circle(o + Vector2(6, 6), 7.0, Tema.TINTA, true, -1.0, true)
+	for k in range(3):
+		draw_line(o + Vector2(1, 3 + k * 3), o + Vector2(11, 3 + k * 3), Color(Tema.CREMA, 0.45), 1.0)
+	draw_rect(Rect2(o + Vector2(-2, 13), Vector2(16, 11)), color)
+	draw_rect(Rect2(o + Vector2(3, 24), Vector2(6, 16)), Tema.TINTA)
 
 
 func _borde(y: float) -> void:

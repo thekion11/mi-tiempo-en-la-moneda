@@ -18613,8 +18613,8 @@ msgstr "No letters to answer. Another will come soon."
 msgid "Lo que prometiste"
 msgstr "What you promised"
 
-msgid "%s, %s: juega una carta de %s. Quedan %d semanas."
-msgstr "%s, %s: play a card on %s. %d weeks left."
+msgid "%s, %s: juega una carta de %s, nacional o dirigida a esa región. Quedan %d semanas."
+msgstr "%s, %s: play a card on %s, national or aimed at that region. %d weeks left."
 
 msgid "Lugares con nombre"
 msgstr "Places with a name"
@@ -18739,8 +18739,8 @@ msgstr "1 move and some of the treasury."
 msgid "Comprometerte"
 msgstr "Make a promise"
 
-msgid "Gratis hoy. Tienes %d semanas para jugar una carta de %s; si no, se nota."
-msgstr "Free today. You have %d weeks to play a card on %s; if you don't, people notice."
+msgid "Gratis hoy. Tienes %d semanas para jugar una carta de %s, nacional o dirigida a esa región; si no, se nota."
+msgstr "Free today. You have %d weeks to play a card on %s, national or aimed at that region; if you don't, people notice."
 
 msgid "Derivar al municipio"
 msgstr "Pass it to the municipality"
@@ -19537,3 +19537,30 @@ msgstr "Micronesia"
 
 msgid "Polinesia"
 msgstr "Polynesia"
+
+msgid "Ver la carta que sirve"
+msgstr "See the card that works"
+
+msgid "Lugares con el nombre que propusiste"
+msgstr "Places with the name you proposed"
+
+msgid "Nombres que dejaste"
+msgstr "Names you left behind"
+
+msgid "RESUELTO"
+msgstr "SOLVED"
+
+msgid "COMPROMETIDO"
+msgstr "PROMISED"
+
+msgid "DERIVADO"
+msgstr "REFERRED"
+
+msgid "SIN NOMBRE"
+msgstr "NO NAME"
+
+msgid "[b]Tu palabra:[/b] dijiste lo contrario hace %d semanas. Si la juegas, te lo van a recordar."
+msgstr "[b]Your word:[/b] you said the opposite %d weeks ago. Play it and they will remind you."
+
+msgid "NO"
+msgstr "NO"

@@ -19,6 +19,11 @@ static func medio(d: Dictionary) -> String:
 	return TextosPrensa.nombre_medio(String(d["medio"]))
 
 
+static func color_medio(m: MotorTurno, d: Dictionary) -> Color:
+	## El color del micrófono de quien pregunta.
+	return PortadaMedio.acento(String(m.mod.prensa.medio(String(d["medio"])).get("estilo", ""))) if d.has("medio") else DibujoCarta.ROJO
+
+
 static func region(m: MotorTurno, id: String) -> String:
 	return Idioma.t(NombreRegion.de_id(m.regiones.catalogo, id, true))
 
@@ -76,7 +81,7 @@ static func opciones(m: MotorTurno, x: Dictionary) -> Array[Dictionary]:
 		"concretas":
 			var ex: Dictionary = r["exigencias"]
 			pon.call("resolver", "", Idioma.t("Resolver ahora"), ex["resolver"]["efectos"], Idioma.t("1 movimiento y algo de caja."))
-			pon.call("comprometer", "", Idioma.t("Comprometerte"), ex["comprometer"]["efectos"], Idioma.t("Gratis hoy. Tienes %d semanas para jugar una carta de %s; si no, se nota.") % [int(ex["comprometer"]["plazo_semanas"]), categoria(String(d["categoria"]))])
+			pon.call("comprometer", "", Idioma.t("Comprometerte"), ex["comprometer"]["efectos"], Idioma.t("Gratis hoy. Tienes %d semanas para jugar una carta de %s, nacional o dirigida a esa región; si no, se nota.") % [int(ex["comprometer"]["plazo_semanas"]), categoria(String(d["categoria"]))])
 			pon.call("derivar", "", Idioma.t("Derivar al municipio"), {}, Idioma.t("Bien si le toca al municipio. Mal si te tocaba a ti."), true)
 			pon.call("explicar", "", Idioma.t("Decir que no, y por qué"), ex["explicar"]["efectos"], Idioma.t("Cuesta un poco, pero tu palabra sube."))
 		"ambiguas":
@@ -159,4 +164,9 @@ static func resumen(m: MotorTurno, h: Dictionary, de_quien: bool = true) -> Stri
 static func lugar(m: MotorTurno, x: Dictionary) -> String:
 	## Un lugar con el nombre que quedó: «Maipú, estación de Metro: «La Feria»».
 	var d := m.mod.ciudadanos.ficha("nombres", String(x["id"]))
-	return Idioma.t("%s, %s: «%s»") % [d["comuna"], Idioma.t(String(d["lugar"])), con_nombre(String(d["opciones"][int(x["k"])]["texto"])) if int(x["k"]) >= 0 else String(x["nombre"])]
+	return Idioma.t("%s, %s: «%s»") % [d["comuna"], Idioma.t(String(d["lugar"])), nombre_puesto(m, String(x["id"]), int(x["k"]), String(x["nombre"]))]
+
+
+static func nombre_puesto(m: MotorTurno, id: String, k: int, propio: String) -> String:
+	## El nombre que quedó en un lugar: el de la lista o el que escribió el jugador.
+	return con_nombre(String(m.mod.ciudadanos.ficha("nombres", id)["opciones"][k]["texto"])) if k >= 0 else propio

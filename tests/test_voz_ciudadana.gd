@@ -74,8 +74,8 @@ func _semana(m: MotorTurno) -> void:
 	m.terminar_turno()
 
 
-func _jugada(m: MotorTurno, id: String) -> void:
-	m.estado.registrar_accion("carta", {"id": id, "costo": 1, "ministro": "", "region": "", "delegada": false}, true)
+func _jugada(m: MotorTurno, id: String, region: String = "") -> void:
+	m.estado.registrar_accion("carta", {"id": id, "costo": 1, "ministro": "", "region": region, "delegada": false}, true)
 
 
 func _ultimo(m: MotorTurno) -> String:
@@ -120,6 +120,11 @@ func _compromisos(datos: Dictionary, m: MotorTurno, s: Dictionary) -> void:
 	_check(String(c.revisar("comprometer", "humo_julio")["razon"]) == "ciudadanos_muchos_compromisos", "tres compromisos como máximo")
 	c.actuar("explicar", "humo_julio")
 	var salud := (datos["cartas"] as Array).filter(func(x: Dictionary) -> bool: return String(x.get("categoria", "")) == "salud")
+	var regional := (datos["cartas"] as Array).filter(func(x: Dictionary) -> bool: return String(x.get("categoria", "")) == "salud" and FichaCarta.alcance(x) == Idioma.t("aprobación regional"))
+	if not regional.is_empty():  # una carta regional jugada en otra parte no llega al vecino que la pidió
+		_jugada(m, String(regional[0]["id"]), "arica")
+		_semana(m)
+		_check(_ultimo(m) != "cumplido" and (s["comp"] as Array).size() == 3, "una carta para otra región no cumple")
 	_jugada(m, String(salud[0]["id"]))
 	_semana(m)
 	_check(_ultimo(m) == "cumplido" and (s["comp"] as Array).size() == 2, "una carta de salud cumple uno solo")
@@ -136,10 +141,14 @@ func _opiniones(m: MotorTurno) -> void:
 		_abrir(m, "contingencias", par[0])
 		c.actuar("opinar", par[0], par[1])
 		var h := (c.estado()["h"] as Array).size()
+		var cid := String(c.ficha("contingencias", par[0])["cartas_a_favor"][0])
+		_check((VozCiudadanaLectura.contra(m, cid) == 0) == (par[1] == "contra"), "la mano avisa solo si te contradices: %s" % par[0])
 		for _k in range(2):  # la misma carta dos veces: solo se nota la primera
-			_jugada(m, String(c.ficha("contingencias", par[0])["cartas_a_favor"][0]))
+			_jugada(m, cid)
 		_semana(m)
 		_check((c.estado()["h"] as Array).size() == h + (0 if par[2] == "" else 1) and (par[2] == "" or _ultimo(m) == par[2]), "%s con postura %s" % [par[0], par[1]])
+	var con := VozCiudadanaLectura.contradicciones(m)
+	_check(con.size() == 1 and String(con[0]["titulo"]) == "La bombilla de papel" and VozCiudadanaLectura.contra(m, "cur_medioambiente_plastico_un_uso") < 0, "la contradicción queda para el debate y deja de avisar")
 	_abrir(m, "contingencias", "camaras_barrio")
 	c.actuar("opinar", "camaras_barrio", "contra")
 	_check(bool(c.actuar("cambiar", "camaras_barrio")["ok"]) and m.estado.pa_actual == 2, "reconocer que cambiaste cuesta un movimiento")
@@ -182,6 +191,7 @@ func _ambiguas_y_nombres(m: MotorTurno) -> void:
 	_check(String(r["r"]) == "rechazado" or String(c.estado()["nom"][-1]["nombre"]) == "Puente de la Abuela", "tu nombre queda guardado")
 	_abrir(m, "nombres", "plaza_puerto")
 	_check(int(c.actuar("votar", "plaza_puerto")["k"]) == 0 and int(c.estado()["nom"][-1]["k"]) == 0, "los vecinos eligen el que más quieren")
+	_check(VozCiudadanaLectura.nombres(m, "valparaiso").size() == 1 and TextosCiudadanos.lugar(m, VozCiudadanaLectura.nombres(m, "valparaiso")[0]).contains("Estibadores"), "el nombre queda en su región")
 	for x in c.estado()["h"]:
 		_check(TextosCiudadanos.resumen(m, x).length() > 12, "resumen vacío")
 
@@ -277,6 +287,7 @@ func _hoja(datos: Dictionary) -> void:
 			(ops[-1] as CartaOpcion).pressed.emit()
 			await process_frame
 			_cabe(p, "el resultado")
+			_check(String(par[0]) != "concretas" or p.find_child("Timbre", true, false) != null, "la exigencia respondida lleva su timbre")
 			_check(m.mod.ciudadanos.abiertas().is_empty(), "%s: la carta decide" % par[1])
 			(p.find_child("Seguir", true, false) as Button).pressed.emit()
 			await process_frame

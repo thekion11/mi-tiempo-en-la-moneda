@@ -17,6 +17,7 @@ const _PARES := [["regional", "aprobacion"], ["nacional", "aprobacion"], ["fisca
 
 var _ref: WeakRef
 var _con_tema := {}  # caché de los datos: cartas que tocan alguna contingencia (las demás no se comparan)
+var _leidas := {}  # noticias ya vistas en esta sesión (fuera del guardado)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -158,7 +159,7 @@ func _mirar_cartas(_m: MotorTurno, s: Dictionary, sem: int) -> void:
 	for k in range(IndiceRegistro.desde_pos(pc, desde), pc.size()):
 		var cid := String(reg[pc[k]]["detalle"]["id"])
 		if not (s["comp"] as Array).is_empty():
-			_cumple(_m, s, String((_m._cartas_por_id.get(cid, _NADA) as Dictionary).get("categoria", "")), int(pc[k]), sem)
+			_cumple(_m, s, reg[pc[k]]["detalle"], int(pc[k]), sem)
 		if _con_tema.has(cid):
 			_recuerda(_m, s, cid, int(pc[k]), sem)
 	for x in (s["comp"] as Array).duplicate():
@@ -168,9 +169,10 @@ func _mirar_cartas(_m: MotorTurno, s: Dictionary, sem: int) -> void:
 			_anotar(_m, s, "concretas", String(x["id"]), "incumplido", -1, sem)
 
 
-func _cumple(_m: MotorTurno, s: Dictionary, categoria: String, pos: int, sem: int) -> void:
-	for x in s["comp"]:  # una carta cumple un solo compromiso: el más antiguo de esa área
-		if pos >= int(x["pos"]) and String(ficha("concretas", String(x["id"]))["categoria"]) == categoria:
+func _cumple(_m: MotorTurno, s: Dictionary, jugada: Dictionary, pos: int, sem: int) -> void:
+	for x in s["comp"]:  # una carta cumple un solo compromiso: el más antiguo de esa área; si es regional, tiene que ser en su región
+		var f := ficha("concretas", String(x["id"]))
+		if pos >= int(x["pos"]) and f["categoria"] == _m._cartas_por_id.get(jugada["id"], _NADA).get("categoria", "") and VozCiudadanaLectura.sirve(_m, jugada, f["region"]):
 			(s["comp"] as Array).erase(x)
 			_efecto(_m, s, cfg()["reglas"]["exigencias"]["cumplido"], "concretas", String(x["id"]))
 			_anotar(_m, s, "concretas", String(x["id"]), "cumplido", -1, sem)
@@ -424,9 +426,6 @@ func _opinar(_m: MotorTurno, s: Dictionary, r: Dictionary, id: String, b: String
 		_efecto(_m, s, r["cambiar"], "contingencias", id)  # la segunda vez dijiste lo contrario, y alguien guardó la primera
 		res["cambio"] = true
 	s["op"][id] = {"p": b, "sem": sem, "pos": _m.estado.registro_acciones.size(), "cam": false, "cer": false}
-
-
-var _leidas := {}  # noticias ya vistas en esta sesión (fuera del guardado)
 
 
 func noticias() -> Array[Dictionary]:

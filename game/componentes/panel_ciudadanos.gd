@@ -9,6 +9,7 @@ const COLOR_GRUPO := {"concretas": "EXIGENCIA", "ambiguas": "CARTA", "nombres": 
 
 var motor: MotorTurno
 var al_cambio := Callable()
+var al_mano := Callable()  # elige en la mano una carta del área prometida
 var _col: VBoxContainer
 var _carta := {}
 var _res := {}
@@ -70,7 +71,9 @@ static func pastilla(d: PantallaDia) -> Button:
 
 static func abrir(d: PantallaDia) -> void:
 	## Abre las cartas sobre la pantalla del día.
-	d._capa.add_child(crear(d.motor, func(t: String) -> void: PanelGira.tras_gira(d, t)))
+	var p := crear(d.motor, func(t: String) -> void: PanelGira.tras_gira(d, t))
+	p.al_mano = func(i: int) -> void: d._on_carta(i)
+	d._capa.add_child(p)
 
 
 func _ready() -> void:
@@ -139,8 +142,7 @@ func _bandeja() -> void:
 		v.add_child(FilasUI.vacio(Idioma.t("No hay cartas por responder. Pronto llegará otra.")))
 	for x in ab:
 		v.add_child(_sobre(x))
-	_lista(v, Idioma.t("Lo que prometiste"), c.compromisos().map(func(x: Dictionary) -> String:
-		return Idioma.t("%s, %s: juega una carta de %s. Quedan %d semanas.") % [x["datos"]["comuna"], Idioma.t(String(x["datos"]["firma"])), TextosCiudadanos.categoria(String(x["datos"]["categoria"])), int(x["quedan"])]))
+	_compromisos(v)
 	_opiniones(v)
 	_lista(v, Idioma.t("Lugares con nombre"), (c.estado().get("nom", []) as Array).map(func(x: Dictionary) -> String: return TextosCiudadanos.lugar(motor, x)))
 	var h: Array = (c.estado().get("h", []) as Array).duplicate()
@@ -172,6 +174,26 @@ func _lista(v: VBoxContainer, titulo: String, filas: Array) -> void:
 	v.add_child(FilasUI.titulo(titulo))
 	for t in filas:
 		v.add_child(Tema.etiqueta(String(t), 13, Tema.TEXTO))
+
+
+func _compromisos(v: VBoxContainer) -> void:
+	## Lo que prometiste, con lo que falta y, si en la mano hay una carta que sirva, el botón que te lleva a ella.
+	var comp := motor.mod.ciudadanos.compromisos()
+	if comp.is_empty():
+		return
+	v.add_child(FilasUI.titulo(Idioma.t("Lo que prometiste")))
+	for x in comp:
+		var d: Dictionary = x["datos"]
+		v.add_child(Tema.etiqueta(Idioma.t("%s, %s: juega una carta de %s, nacional o dirigida a esa región. Quedan %d semanas.") % [d["comuna"], Idioma.t(String(d["firma"])), TextosCiudadanos.categoria(String(d["categoria"])), int(x["quedan"])], 13, Tema.TEXTO))
+		var i := motor.estado.mano.map(func(ca: Dictionary) -> String: return String(ca.get("categoria", ""))).find(String(d["categoria"]))
+		if i < 0 or not al_mano.is_valid():
+			continue
+		var b := Tema.boton_secundario(Idioma.t("Ver la carta que sirve"), Tema.CREMA, 44)
+		b.name = "Mano_" + String(x["id"])
+		b.pressed.connect(func() -> void:
+			_cerrar()
+			al_mano.call(i))
+		v.add_child(b)
 
 
 func _opiniones(v: VBoxContainer) -> void:
@@ -216,7 +238,7 @@ func _sobre(x: Dictionary) -> Control:
 	if not cont:
 		fila.add_child(DibujoCarta.estampilla(String(d["comuna"]), Huella.fnv32(String(x["id"]))))
 	m.add_child(fila)
-	var p := _crema(cont)
+	var p := _crema(cont, TextosCiudadanos.color_medio(motor, d))
 	p.custom_minimum_size = Vector2(0, 84)
 	p.add_child(m)
 	var b := Button.new()
@@ -235,15 +257,15 @@ func _sobre(x: Dictionary) -> Control:
 	return p
 
 
-static func _crema(placa: bool) -> PanelContainer:
-	## El papel: crema, con el borde del sobre o la placa del medio.
+static func _crema(placa: bool, medio: Color = DibujoCarta.ROJO) -> PanelContainer:
+	## El papel: crema, con el borde del sobre o la placa del medio, en su color.
 	var p := PanelContainer.new()
 	p.clip_contents = true
 	var sb := Tema.caja(Tema.CREMA, 4)
 	for lado in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
 		sb.set_content_margin(lado, 0.0)
 	p.add_theme_stylebox_override("panel", sb)
-	p.add_child(DibujoCarta.crear("placa" if placa else "sobre"))
+	p.add_child(DibujoCarta.crear("placa" if placa else "sobre", medio))
 	return p
 
 
@@ -266,7 +288,7 @@ func _hoja() -> VBoxContainer:
 	for lado in ["left", "right", "top", "bottom"]:
 		m.add_theme_constant_override("margin_" + lado, 18)
 	m.add_child(sc)
-	var p := _crema(String(_carta["t"]) == "contingencias")
+	var p := _crema(String(_carta["t"]) == "contingencias", TextosCiudadanos.color_medio(motor, _carta["datos"]))
 	p.name = "Papel"
 	p.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	p.add_child(m)
@@ -382,6 +404,11 @@ func _resultado() -> void:
 	_cabeza(Idioma.t("RESPONDIDA"), Idioma.t(String(d["titulo" if d.has("titulo") else "firma"])))
 	var v := _hoja()
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	var cierre := TimbreCarta.timbre(String(_res["r"]))
+	if String(_carta["t"]) == "nombres" and String(_res["r"]) != "rechazado":
+		cierre = TimbreCarta.cartel(TextosCiudadanos.nombre_puesto(motor, String(_carta["id"]), int(_res["k"]), String(_res["nombre"])))
+	if cierre != null:
+		v.add_child(cierre)
 	for t in TextosCiudadanos.resultado(motor, _carta, _res):
 		_texto(v, String(t), 18)
 	var dp := roundi(float(_res["pal"]))
