@@ -228,7 +228,9 @@ func _leer_golpes(_m: MotorTurno, st: Dictionary, sem: int, d: Dictionary) -> vo
 			_golpes[String(g)] = true
 	var idx := _m.mod.reg_idx.al_dia(reg)  # solo las acciones de los tipos que cuentan (IndiceRegistro); todas suman la misma semana: el orden no importa
 	for t in _golpes:
-		var pos := idx.de(String(t))
+		var pos := idx.de(t)
+		if pos.is_empty() or int(pos[-1]) < desde:
+			continue  # nada nuevo de este tipo (lo común)
 		for _j in range(IndiceRegistro.desde_pos(pos, desde), pos.size()):
 			golpes.append(sem)
 	if not _golpes.has("personaje_arco"):

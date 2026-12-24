@@ -7,7 +7,7 @@ extends RefCounted
 
 static func contraer(t: String) -> String:
 	## Contracciones del español en un texto ya armado. Idempotente.
-	if not (t.contains("de el ") or t.contains("De el ") or t.contains("a el ")):
+	if not (t.contains("e el ") or t.contains("a el ")):  # todo lo que se contrae contiene una de las dos
 		return t
 	var r := t.replace(" de el ", " del ").replace(" a el ", " al ").replace("(de el ", "(del ").replace("(a el ", "(al ")
 	for par in [["De el ", "Del "], ["de el ", "del "], ["A el ", "Al "]]:
@@ -19,9 +19,10 @@ static func contraer(t: String) -> String:
 static func contraer_evento(e: Dictionary) -> void:
 	## Aplica `contraer` al título y a la descripción de un evento de la semana (solo si cambian).
 	for k in ["titulo", "descripcion"]:
-		if e.get(k) is String:
-			var c := contraer(String(e[k]))
-			if c != String(e[k]):
+		var v: Variant = e.get(k)
+		if v is String and (v.contains("e el ") or v.contains("a el ")):  # = la salida rápida de contraer(), sin llamarla
+			var c := contraer(v)
+			if c != v:
 				e[k] = c
 
 

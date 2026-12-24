@@ -20,7 +20,11 @@ var _cfg_c: Dictionary = {}
 var _activo := -1  # -1 sin calcular; 0 o 1 (los datos y el calendario no cambian durante la partida)
 var _ids: Array[String] = []  # tablas armadas una vez (ver _preparar)
 var _defs: Dictionary = {}
-var _sigue: Array = []  # por índice: [[es_eco, id, peso, ref], …]
+var _ent: Array = []  # indicadores que siguen los índices, sin repetir: [es_eco, id, ref]
+var _dif := PackedFloat64Array()  # x − ref de cada uno esta semana (se reescribe en cada paso)
+var _sig_pos: Array[PackedInt32Array] = []  # por índice: posiciones en _ent de lo que sigue y su peso
+var _sig_peso: Array[PackedFloat64Array] = []
+var _claves: Dictionary = {}  # semana -> "s<semana>" (clave de la cola)
 var _rez: Dictionary = {}  # id -> semanas de rezago (al menos 1)
 var _par: Array[PackedFloat64Array] = []  # por índice: [inicial, 1 - desgaste, ajuste, min, max] (el paso semanal no lee diccionarios)
 
@@ -63,17 +67,25 @@ func _preparar() -> void:
 	for ind in m.catalogo_leyes["economia"]["indicadores"]:
 		ref_eco[String(ind["id"])] = float(ind["inicial"])
 	var nuc: Dictionary = _cfg()["nucleo"]
+	var pos := {}
 	for ind in _cfg()["indices"]:
 		var id := String(ind["id"])
 		_ids.append(id)
 		_defs[id] = ind
 		_rez[id] = maxi(1, int(ind["rezago"]))
 		_par.append(PackedFloat64Array([float(ind["inicial"]), 1.0 - float(ind["desgaste"]), float(ind["ajuste"]), float(ind["min"]), float(ind["max"])]))
-		var s: Array = []
+		var ps := PackedInt32Array()
+		var pesos := PackedFloat64Array()
 		for x in ind["sigue"]:
-			var es_eco := ref_eco.has(x)
-			s.append([es_eco, String(x), float(ind["sigue"][x]), float(ref_eco[x]) if es_eco else float(nuc[x]["ref"])])
-		_sigue.append(s)
+			if not pos.has(x):
+				var es_eco := ref_eco.has(x)
+				pos[x] = _ent.size()
+				_ent.append([es_eco, String(x), float(ref_eco[x]) if es_eco else float(nuc[x]["ref"])])
+			ps.append(pos[x])
+			pesos.append(float(ind["sigue"][x]))
+		_sig_pos.append(ps)
+		_sig_peso.append(pesos)
+	_dif.resize(_ent.size())
 
 
 func _st(crear: bool = true) -> Dictionary:
@@ -153,21 +165,26 @@ func _paso(m: MotorTurno, st: Dictionary, sem: int) -> void:
 	var v: Dictionary = m.estado.extra[CLAVE_VALORES]
 	var imp: Dictionary = st["imp"]
 	var cola: Dictionary = st["cola"]
-	var k := "s%d" % sem
+	var k := _clave(sem)
 	if cola.has(k):
 		var d: Dictionary = cola[k]
 		for id in d:
 			imp[id] = float(imp[id]) + float(d[id])
 		cola.erase(k)
 	var eco := m.economia.valores()
-	var e := m.estado
+	var nucleo := m.estado.indicadores
+	for j in range(_ent.size()):
+		var en: Array = _ent[j]
+		var r: float = en[2]
+		_dif[j] = (float(eco.get(en[1], r)) if en[0] else float(nucleo.get(en[1], 0.0))) - r
 	for i in range(_ids.size()):
 		var id := _ids[i]
 		var pa := _par[i]
 		var meta := pa[0]
-		for s in _sigue[i]:
-			var x: float = float(eco.get(s[1], s[3])) if s[0] else e.ind(String(s[1]))
-			meta += float(s[2]) * (x - float(s[3]))
+		var ps := _sig_pos[i]
+		var pesos := _sig_peso[i]
+		for j in range(ps.size()):
+			meta += pesos[j] * _dif[ps[j]]
 		var im := float(imp[id]) * pa[1]
 		imp[id] = im
 		var x0 := float(v[id])
@@ -185,14 +202,26 @@ func _punto(m: MotorTurno) -> Dictionary:
 	return p
 
 
+func _clave(sem: int) -> String:
+	var k: Variant = _claves.get(sem)
+	if k == null:
+		k = "s%d" % sem
+		_claves[sem] = k
+	return k
+
+
 func _encolar(deltas: Dictionary, f: float) -> void:
 	if f == 0.0 or deltas.is_empty():
 		return
 	var st := _st()
 	var cola: Dictionary = st["cola"]
+	var sem := int(st["sem"])
 	for id in deltas:
-		var k := "s%d" % (int(st["sem"]) + int(_rez[id]))
-		var b: Dictionary = cola.get_or_add(k, {})
+		var k := _clave(sem + int(_rez[id]))
+		var b: Variant = cola.get(k)
+		if b == null:
+			b = {}
+			cola[k] = b
 		b[id] = float(b.get(id, 0.0)) + float(deltas[id]) * f
 
 
@@ -200,8 +229,8 @@ func carta_jugada(categoria: String, escala: float, es_ley: bool) -> void:
 	## Una carta ejecutada en el gobierno deja su impulso por categoría (las leyes pesan factor_ley), que llega con el rezago de cada índice.
 	if not activo() or (_ref.get_ref() as MotorTurno).estado.etapa != "gobierno":
 		return
-	var d: Dictionary = (_cfg()["cartas"] as Dictionary).get(categoria, {})
-	if not d.is_empty():
+	var d: Variant = (_cfg()["cartas"] as Dictionary).get(categoria)
+	if d != null:
 		_encolar(d, escala * (float(_cfg()["factor_ley"]) if es_ley else 1.0))
 
 
@@ -222,8 +251,11 @@ func choque_evento(evt: Dictionary) -> void:
 	## Un evento del gobierno empuja los índices por su familia (desastres naturales) o por su id (choques del empleo y la inversión).
 	if not activo() or (_ref.get_ref() as MotorTurno).estado.etapa != "gobierno":
 		return
-	_encolar((_cfg()["familias_evento"] as Dictionary).get(String(evt.get("familia", "")), {}), 1.0)
-	_encolar((_cfg()["eventos"] as Dictionary).get(String(evt.get("id", "")), {}), 1.0)
+	var c := _cfg()
+	var d: Variant = (c["familias_evento"] as Dictionary).get(String(evt.get("familia", "")))
+	if d != null: _encolar(d, 1.0)
+	d = (c["eventos"] as Dictionary).get(String(evt.get("id", "")))
+	if d != null: _encolar(d, 1.0)
 
 
 func foto() -> Dictionary:
