@@ -10799,6 +10799,8 @@
 "/noche_moneda/escenas[24]/prioridad": "num",
 "/noche_moneda/escenas[24]/quien": "texto",
 "/noche_moneda/escenas[24]/repite": "bool",
+"/noche_moneda/escenas[24]/si": "lista",
+"/noche_moneda/escenas[24]/si[0]": "texto",
 "/noche_moneda/escenas[25]": "dic",
 "/noche_moneda/escenas[25]/id": "texto",
 "/noche_moneda/escenas[25]/op": "lista",
