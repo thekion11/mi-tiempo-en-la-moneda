@@ -37,7 +37,7 @@ def leer(ruta: Path):
 def conjuntos_validos() -> dict:
     """Categorías, indicadores, ministerios, regiones y patrón de sigla que acepta el juego (no se copian: se leen de data/)."""
     cartas = leer(DATA / "cartas.json")
-    eventos = leer(DATA / "eventos.json") + leer(DATA / "juego_eventos_reales.json")
+    eventos = leer(DATA / "eventos.json") + leer(DATA / "juego_eventos_reales.json") + leer(DATA / "eventos_crisis.json")
     inds = {f["ind"] for e in eventos for f in e.get("efectos_base", [])}
     inds |= {f["ind"] for e in eventos for o in (e.get("opciones") or []) for f in (o.get("efectos") or []) if isinstance(f, dict)}
     reglas = leer(DATA / "escenarios" / "reglas.json")

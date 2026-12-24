@@ -6,19 +6,20 @@ extends RefCounted
 ## - «Hacienda»: impuestos, Ley de Presupuestos, subsidios, fondos a ministerios, Empresas del Estado y el último informe económico.
 ## - «Mundo»: países, organismos, Consejo de Seguridad y acuerdos (el mismo PanelMundo que sigue también en Nación).
 ## - «Partido»: tu partido, el legado de la carrera, «Tu personaje» (FichaPersonaje) y el árbol de habilidades (solo lectura).
+## - «Indicadores»: todos los indicadores de la partida agrupados, con su tendencia y el cambio en tu gobierno (PanelIndicadores).
 ## Solo presentación: cada acción llama al mismo motor que antes, sin reglas nuevas.
 
-const HOJAS := [["hacienda", "Hacienda"], ["mundo", "Mundo"], ["partido", "Partido"]]
-const ICONOS := {"hacienda": "bars", "mundo": "globe", "partido": "star"}
+const HOJAS := [["indicadores", "Indicadores"], ["hacienda", "Hacienda"], ["mundo", "Mundo"], ["partido", "Partido"]]
+const ICONOS := {"indicadores": "up", "hacienda": "bars", "mundo": "globe", "partido": "star"}
 
 
 static func disponibles(motor: MotorTurno) -> Array:
 	## Las hojas que tienen contenido en esta etapa: Hacienda no existe en la oposición.
-	return HOJAS.filter(func(h: Array) -> bool: return not (h[0] == "hacienda" and (motor.estado.etapa == "oposicion" or not Desbloqueos.visible(motor, "fondos")) or (h[0] == "mundo" and not Desbloqueos.visible(motor, "mundo"))))  # §DW, §EG
+	return HOJAS.filter(func(h: Array) -> bool: return not (h[0] == "indicadores" and not motor.mod.indices.hay()) and not (h[0] == "hacienda" and (motor.estado.etapa == "oposicion" or not Desbloqueos.visible(motor, "fondos")) or (h[0] == "mundo" and not Desbloqueos.visible(motor, "mundo"))))  # §DW, §EG
 
 
 static func fila(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Control:
-	## Fila de accesos (44 px de alto) que va arriba de las pestañas de Gestión.
+	## Fila de accesos (44 px de alto) que va arriba de las pestañas de Gestión; se desliza de lado si no cabe.
 	var f := HBoxContainer.new()
 	f.name = "FilaHojasGestion"
 	f.add_theme_constant_override("separation", 4)
@@ -43,7 +44,13 @@ static func fila(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Contr
 			b.custom_minimum_size.x = 0.0
 		b.pressed.connect(func() -> void: abrir(f, String(h[0]), motor, avisar, cambio))
 		f.add_child(b)
-	return f
+	f.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var d := ScrollContainer.new()  # con «Indicadores» la fila ya no cabe a 390 px en inglés: se desliza de lado, como las pestañas
+	d.name = "DeslizaHojasGestion"
+	d.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	d.custom_minimum_size.y = 48.0
+	d.add_child(f)
+	return d
 
 
 static func montar(desde: Node, vista: Control) -> Control:
@@ -64,7 +71,8 @@ static func abrir(desde: Node, cual: String, motor: MotorTurno, avisar: Callable
 
 static func crear(cual: String, motor: MotorTurno, avisar: Callable, cambio: Callable) -> Control:
 	var titulos := {"hacienda": [[["gobierno", Idioma.t("Gobierno")], ["hacienda", Idioma.t("Hacienda")]], Idioma.t("Hacienda")], "mundo": [[["gobierno", Idioma.t("Gobierno")], ["mundo", Idioma.t("Mundo")]], Idioma.t("Mundo")],
-			"partido": [[["carrera", Idioma.t("Carrera")], ["partido", Idioma.t("Partido")]], Idioma.t("Partido y personaje")]}
+			"partido": [[["carrera", Idioma.t("Carrera")], ["partido", Idioma.t("Partido")]], Idioma.t("Partido y personaje")],
+			"indicadores": [[["gobierno", Idioma.t("Gobierno")], ["indicadores", Idioma.t("Indicadores")]], Idioma.t("Indicadores del país")]}
 	var capa := ColorRect.new()
 	capa.name = "Hoja" + cual.capitalize()
 	capa.color = Tema.OCEANO
@@ -119,6 +127,8 @@ static func _armar(cuerpo: Control, cual: String, capa: Control, motor: MotorTur
 	match cual:
 		"hacienda":
 			c = _hacienda(capa, motor, avisar, tras)
+		"indicadores":
+			c = PanelIndicadores.crear(motor, capa)
 		"mundo":
 			c = PanelMundo.crear(motor, func(t: String) -> void:
 				avisar.call(t)
@@ -188,6 +198,11 @@ static func _hacienda(capa: Control, motor: MotorTurno, avisar: Callable, tras: 
 	return c
 
 
+static func abre_informe(capa: Control, motor: MotorTurno) -> Callable:
+	## Destino del aviso breve del informe (Toast): lo abre sobre la pantalla del día.
+	return func() -> void: capa.add_child(informe(motor))
+
+
 static func informe(motor: MotorTurno) -> Control:
 	## El último informe trimestral publicado, en una capa con «Volver» (Atrás también la cierra).
 	var capa := FilasUI.capa_opaca()
@@ -235,6 +250,8 @@ static func _partido(capa: Control, motor: MotorTurno, avisar: Callable, cambio:
 	tl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	vl.add_child(tl)
 	col.add_child(FilasUI.tarjeta(vl, FilasUI.HONDO))
+	if motor.estado.etapa == "gobierno" and motor.catalogo_leyes.has("legado_gobierno"):  # §R15: el legado en curso y lo heredado
+		col.add_child(TarjetaLegado.gobierno(motor))
 	if motor.catalogo_leyes.has("personaje"):  # V3-20: la ficha del personaje (en el teléfono no hay menú de pausa)
 		var bp := Tema.boton("Tu personaje  ›", Tema.ORO, Tema.TINTA, 14, 48)
 		bp.name = "AbrirFichaPersonaje"

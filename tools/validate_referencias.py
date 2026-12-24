@@ -13,7 +13,7 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 def cargar_datos() -> dict:
     def j(n):
         return json.loads((DATA / n).read_text(encoding="utf-8"))
-    return {"cartas": j("cartas.json") + j("cartas_reales.json") + j("cartas_curadas.json"), "eventos": j("eventos.json") + j("juego_eventos_reales.json"),
+    return {"cartas": j("cartas.json") + j("cartas_reales.json") + j("cartas_curadas.json"), "eventos": j("eventos.json") + j("juego_eventos_reales.json") + j("eventos_crisis.json"),
             "ministros": j("ministros.json"), "metas": j("metas.json"), "coalicion": j("coalicion.json"), "propuestas": j("propuestas.json"),
             "regiones": j("regiones.json"), "fuentes": j("fuentes.json"), "leyes": j("leyes.json"), "asesores": j("asesores.json")}
 

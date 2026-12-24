@@ -119,6 +119,239 @@
   },
   "eventos": [
     {
+      "id": "esc_rp_dilema",
+      "tipo": "programado",
+      "etapa": "gobierno",
+      "dia_objetivo": 1,
+      "hora_etiqueta": "08:00",
+      "titulo": "El puente o el metro",
+      "descripcion": "Hacienda dice que alcanza para una sola obra grande. El Pacto quiere el puente del sur. En Santiago prometiste una línea de metro.",
+      "familia": "politica",
+      "opciones": [
+        {
+          "texto": "El puente",
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": 4
+            },
+            {
+              "ind": "aprobacion",
+              "delta": -3
+            }
+          ],
+          "cadena": {
+            "evento": "esc_rp_puente",
+            "semanas": 10
+          }
+        },
+        {
+          "texto": "El metro",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 4
+            },
+            {
+              "ind": "cohesion",
+              "delta": -5
+            }
+          ],
+          "cadena": {
+            "evento": "esc_rp_metro",
+            "semanas": 8
+          }
+        },
+        {
+          "texto": "Partir los dos con la mitad de la plata",
+          "efectos": [
+            {
+              "ind": "riesgo_ejecucion",
+              "delta": 8
+            },
+            {
+              "ind": "cohesion",
+              "delta": 1
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 1
+            }
+          ],
+          "cadena": {
+            "evento": "esc_rp_mitad",
+            "semanas": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "esc_rp_puente",
+      "tipo": "cadena",
+      "etapa": "gobierno",
+      "hora_etiqueta": "10:00",
+      "titulo": "El primer pilar del puente",
+      "descripcion": "Llegaron de tres comunas a verlo. En Santiago, una vecina mide en cámara cuánto demora en llegar al trabajo: dos horas y diez.",
+      "familia": "politica",
+      "opciones": [
+        {
+          "texto": "Poner más buses mientras tanto",
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": -3
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 3
+            }
+          ]
+        },
+        {
+          "texto": "Invitarla a ver el puente",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 2
+            },
+            {
+              "ind": "capital",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "texto": "Prometer el metro para el próximo gobierno",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -3
+            },
+            {
+              "ind": "capital",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "esc_rp_metro",
+      "tipo": "cadena",
+      "etapa": "gobierno",
+      "hora_etiqueta": "10:00",
+      "titulo": "El Pacto se levanta de la mesa",
+      "descripcion": "Los alcaldes del sur cruzan en lancha a votar en contra de tu ley y transmiten el viaje en vivo.",
+      "familia": "politica",
+      "opciones": [
+        {
+          "texto": "Cruzar con ellos en la lancha",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 3
+            },
+            {
+              "ind": "capital",
+              "delta": -1
+            },
+            {
+              "ind": "cohesion",
+              "delta": 3
+            }
+          ]
+        },
+        {
+          "texto": "Firmar una fecha para el puente",
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": 4
+            },
+            {
+              "ind": "fiscal",
+              "delta": -3
+            }
+          ]
+        },
+        {
+          "texto": "Buscar los votos en otra parte",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -4
+            },
+            {
+              "ind": "cohesion",
+              "delta": -3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "esc_rp_mitad",
+      "tipo": "cadena",
+      "etapa": "gobierno",
+      "hora_etiqueta": "10:00",
+      "titulo": "Dos obras paradas",
+      "descripcion": "Hay medio puente y medio túnel. Un diario publicó las dos fotos juntas con el título «Casi».",
+      "familia": "politica",
+      "opciones": [
+        {
+          "texto": "Terminar primero el puente",
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": 3
+            },
+            {
+              "ind": "aprobacion",
+              "delta": -2
+            },
+            {
+              "ind": "riesgo_ejecucion",
+              "delta": -3
+            }
+          ]
+        },
+        {
+          "texto": "Terminar primero el metro",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 3
+            },
+            {
+              "ind": "cohesion",
+              "delta": -3
+            },
+            {
+              "ind": "riesgo_ejecucion",
+              "delta": -3
+            }
+          ]
+        },
+        {
+          "texto": "Endeudarse y terminar los dos",
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": -7
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 3
+            },
+            {
+              "ind": "cohesion",
+              "delta": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "esc_rp_desaladora",
       "tipo": "programado",
       "etapa": "gobierno",

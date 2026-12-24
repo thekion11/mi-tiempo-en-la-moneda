@@ -67,7 +67,7 @@ func _ready() -> void:
 		_capa.set_meta("ancla_aviso", _mano)
 	_capa.set_meta("zona_principal", _btn_jugar)
 	if not reabrir:
-		_cola_eventos = motor.ultimos_eventos.duplicate()
+		_cola_eventos = DilemaEntrada.primero(motor.ultimos_eventos)
 	_fiscal_bajo = motor.estado.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])  # el aviso fiscal solo sale al cruzar el umbral, no al armar la pantalla
 	_refrescar()
 	PrimeraVez.callar_paneles = Tutorial.debe_mostrar() and motor.estado.etapa in ["campana", "previa"] and motor.estado.turno_actual == 1  # §R9: el primer día, una sola guía
@@ -311,7 +311,7 @@ func _resolver_eleccion() -> void:
 	accion_hecha.emit()
 	_capa.add_child(PantallaEleccion.crear(motor, datos["regiones"], regional, res, func() -> void: PantallaCongresoElecto.tras_vuelta(_capa, motor, int(res["ronda"]), func() -> void:
 		if res["electo"] or res["balotaje"]:
-			_cola_eventos = motor.ultimos_eventos.duplicate()
+			_cola_eventos = DilemaEntrada.primero(motor.ultimos_eventos)
 			_refrescar()
 			var e := motor.estado  # cambio de mando al ganar: banda presidencial antes del primer día
 			var seguir := func() -> void:
@@ -330,7 +330,7 @@ func _siguiente_evento() -> void:
 		AsistenteSemana.al_vaciar_cola(self, _cola_eventos.is_empty() and not Tutorial.abierto(_capa)); return  # §FB: resumen de la semana
 	var ev: Dictionary = _cola_eventos.pop_front()
 	if ev.get("menor", false):  # consecuencia de una carta: un aviso, no una pantalla completa
-		_avisar(Barras.texto_consecuencia(ev))
+		_avisar(Barras.texto_consecuencia(ev), HojasGestion.abre_informe(_capa, motor) if ev.has("informe") else Callable())
 		_siguiente_evento()
 		return
 	EventoDia.abrir(self, ev)  # hoja del evento; si es regional, «Ir a la región» y pulso en el mapa (§FB #59 y #33)
@@ -341,11 +341,11 @@ func retomar_decisiones() -> void:
 	## al continuar se vuelve a mostrar, para que el jugador elija y lleguen sus consecuencias. Antes, el último panel abierto (#20).
 	UltimoPanel.reabrir(self)
 	var ahora := motor.eventos.semana_abs()
-	for evt in motor.catalogo_eventos:
+	for evt: Dictionary in motor.catalogo_eventos.map(func(x: Dictionary) -> Dictionary: return MazoCampana.con_variante(motor, x)):  # §R15: en la versión que salió
 		var id := String(evt["id"])
 		if evt.has("opciones") and int(motor.estado.eventos_ocurridos.get(id, -1)) == ahora and not motor.estado.decisiones.has(id):
 			_cola_eventos.append({"id": id, "titulo": evt["titulo"], "descripcion": evt["descripcion"], "hora": evt["hora_etiqueta"], "votacion": null, "efectos": [], "opciones": evt["opciones"]})
-	_siguiente_evento()
+	_cola_eventos.append_array(motor.mod.opos_gob.sin_responder()); _siguiente_evento()  # y la jugada de la oposición que quedó abierta (§C5-2)
 
 
 func _poner_nav(nacion: bool, activo: String = "mapa") -> void:

@@ -47,6 +47,8 @@ static func abrir(d: PantallaDia, ev: Dictionary) -> void:
 					re = d.motor.mod.voz.reaccion(String(ev["id"]), i)  # o el gobernador o alcalde que encabezó el evento
 				if re.is_empty():
 					re = d.motor.mod.exterior.reaccion(String(ev["id"]), i)  # o el líder del país vecino (incidentes y cumbres)
+				if re.is_empty():
+					re = d.motor.mod.opos_gob.reaccion(String(ev["id"]), i)  # o quien encabezó la jugada de la oposición (§C5-2)
 				AvisoPersonaje.mostrar(d._capa, CabeceraPersonaje.linea_aviso(re), String(re.get("gesto", "")))
 				d._refrescar(), ir, nombre)
 	d._capa.add_child(hoja)
