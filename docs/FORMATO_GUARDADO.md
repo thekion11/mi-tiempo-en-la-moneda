@@ -69,7 +69,13 @@ Hay tres ranuras (`game/componentes/ranuras.gd`, elegidas en Opciones). La **ran
 - Al elegirla en el menú se copia a `user://muestra.json` (con su `.bak` y `.cache` propios) y se continúa como cualquier guardado; no usa las ranuras del jugador.
 - Lleva `huella_datos`: **cualquier cambio en `data/` la invalida**. Tras juntar ramas o tocar datos, regenerarla con `godot --headless --path . -s tools/generar_muestra.gd` (determinista; si el bot no llega a la semana pedida con una semilla, prueba la siguiente). `tests/test_partida_muestra.gd` falla mientras no se regenere.
 
+## Listas parlamentarias delegables (versión 20, 16-dic-2026, R12-candidatos)
+- Entrada `listas` con `accion` = `plan` (plan recomendado de un toque), `delegar` (la secretaría general arma y mantiene las listas cada semana hasta el cierre) o `retomar`. El plan no deja entradas `inscribir` ni `partido_org` propias: se reproduce desde esta entrada y, con las listas delegadas, desde cada `cerrar`. Las versiones ≤ 19 no la tienen y se reproducen igual.
+
 ## Escenario del editor (versión 20, 22-dic-2026, §FD)
 - `partido.escenario` (opcional) guarda el escenario completo (`docs/ESCENARIOS.md`). `ValidarGuardado.partido_valido` revisa su forma con `Escenario.forma_valida`; `Partida.armar` lo aplica sobre una copia de los catálogos al crear y al reproducir, e `Instantanea.restaurar` lo toma del partido de la instantánea.
 - Se sube a la versión 20 para que una versión anterior del juego rechace el guardado en vez de jugarlo sin el escenario. Los guardados sin escenario no cambian.
 - Fase 4 (22-dic-2026): los campos `inicio`, `bancada_propia` y `gabinete_sugerido` del escenario no suben la versión: viven dentro de `partido.escenario`, todo ocurre dentro de `Partida.crear` sin entradas nuevas, y una versión sin la Fase 4 rechaza el escenario por campo desconocido (y con él el guardado).
+
+## Unión de listas y escenario (versión 21, 23-dic-2026, R14-integración 3)
+- Las ramas `r14-profundidad` (entrada `listas`) y `main` (escenario del editor, §FD) subieron las dos a la versión 20. Al unirlas, `ValidarGuardado.VERSION` pasa a 21 (la mayor + 1): el juego unido escribe 21 y lee las dos variantes de 20 (cada una trae solo su novedad, que el validador acepta como opcional). No cambia ninguna clave más; `tests/oro/formato_guardado.json` se regenera con la firma unida.

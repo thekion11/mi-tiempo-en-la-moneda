@@ -40,6 +40,7 @@ func _partida(datos: Dictionary, sd: int, gdscript: bool) -> Array:
 				x.get("agendas", {}), x.get("ritmo", {}), m.estado.eventos_ocurridos, m.estado.pendientes, m.estado.decisiones]))
 		fotos.append(var_to_bytes([x.get("prensa", {}), x.get("encuestas_prensa", []), x.get("tendencia", {}), m.estado.indicadores]))
 		fotos.append(var_to_bytes([x.get("personajes", {}), x.get("personajes_arcos", {}), x.get("voz_regional", {}), m.regiones.aprobaciones(m.estado)]))  # personajes y voces (NucleoPersonajes, NucleoVoz)
+		fotos.append(var_to_bytes(m.redes.muro()))  # muro de la semana (NucleoTendencia.elegir_muro, r14-rendimiento)
 	Nativo.forzar_gdscript = false
 	return [m.estado.calcular_huella(), fotos, m]
 
@@ -65,6 +66,7 @@ func _init() -> void:
 		_check((n[2] as MotorTurno).mod.agendas._nat_ag == 1 and (n[2] as MotorTurno).eventos.ritmo._nat != null, "semilla %d: sin forzar, las agendas y el cupo van por la ruta nativa" % sd)
 		_check((n[2] as MotorTurno).mod.profundidad._nativa._nat != null and (g[2] as MotorTurno).mod.profundidad._nativa._nat == null, "semilla %d: la profundidad de personajes va por C++ solo sin forzar" % sd)
 		_check((n[2] as MotorTurno).mod.voz._nativa._nat != null and (g[2] as MotorTurno).mod.voz._nativa._nat == null, "semilla %d: el pase de las voces regionales va por C++ solo sin forzar" % sd)
+		_check((n[2] as MotorTurno).redes._nat != null and (g[2] as MotorTurno).redes._nat == null, "semilla %d: el muro se elige en C++ solo sin forzar" % sd)
 		var fg: Array = g[1]
 		var fn: Array = n[1]
 		_check(fg.size() == fn.size(), "semilla %d: mismas semanas de gobierno (%d y %d)" % [sd, fg.size(), fn.size()])

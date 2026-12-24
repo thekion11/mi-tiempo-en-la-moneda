@@ -307,6 +307,12 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 		var pj: Dictionary = pj_v if pj_v is Dictionary else {}  # los arcos traen solo el id (su cara va en su propia tarjeta)
 		if not pj.is_empty():
 			cuerpo.add_child(CabeceraPersonaje.crear(pj, String(ev.get("linea", ""))))
+		if ev.has("choque"):  # choque entre dos ministros: sus caras frente a frente (sim/choques_ministros.gd)
+			cuerpo.add_child(EscenaChoque.crear(ev["choque"]))
+		if ev.has("movilizacion"):  # paro o marcha de un gremio: escalera de fases, su dirigente y el costo semanal (sim/movilizaciones.gd)
+			cuerpo.add_child(EscenaMovilizacion.crear(ev["movilizacion"]))
+		if ev.has("caso"):  # caso de corrupción: portada del medio y las caras (sim/casos_corrupcion.gd)
+			cuerpo.add_child(EscenaCaso.crear(ev["caso"]))
 		if v == null:  # R2-interfaz: descripción, luego opciones y al final los efectos (antes el efecto iba primero, P11)
 			var ef: Variant = ev.get("efectos", null)
 			var decide: bool = ev.get("opciones", null) != null

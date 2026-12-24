@@ -301,6 +301,7 @@ func _votar(anio: int) -> Dictionary:
 	res["recortes"] = rec
 	res["exceso"] = exceso
 	res["consecuencias"] = _m.mod.ejecucion_lp.aplicar_ley(anio, r)
+	res["glosas"] = _m.mod.glosas.al_votar(anio)  # r17: las glosas aceptadas se cumplen (región y confianza de la bancada)
 	return res
 
 

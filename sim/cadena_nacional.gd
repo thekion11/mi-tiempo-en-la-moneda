@@ -269,7 +269,11 @@ func eventos_semana(ocurridos: Array) -> Array[Dictionary]:
 	nueva["vence"] = sem + int(c["semanas_oportunidad"]) - 1
 	st["op"] = nueva
 	var mo: Dictionary = c["motivos"][nueva["motivo"]]
-	var menor := RitmoEventos.pantallas(ocurridos) > 0  # ritmo: en una semana que ya trae su evento, la oferta es un aviso breve que manda al Despacho
+	var menor: bool = String(nueva["motivo"]) != "cuenta_publica" and RitmoEventos.pantallas(ocurridos) > 0  # ritmo (la Cuenta Pública siempre se arma en su semana): en una semana que ya trae su evento, la oferta es un aviso breve que manda al Despacho
+	if String(nueva["motivo"]) == "cuenta_publica":  # ritmo: la cadena con los anuncios es la pantalla de la Cuenta; su evento del calendario queda como aviso breve
+		for ev in ocurridos:
+			if String(ev.get("id", "")).begins_with(String(g["cuenta_publica"])):
+				ev["menor"] = true
 	var desc := String(mo["descripcion"]).replace("{ref}", String(nueva["ref"]))
 	res.append({"id": "cadena_op_%d" % sem, "titulo": String(mo["titulo"]), "descripcion": (desc + " " + String(c["aviso_despacho"])) if menor else desc,
 		"hora": String(c["hora"]), "votacion": null, "efectos": [], "menor": menor, "cadena": nueva.duplicate()})

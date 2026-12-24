@@ -6,7 +6,8 @@ extends Control
 ## existían (motor.mod.partido de §EB y motor.mod.previa de §DZ) con sus mismas acciones y entradas del guardado; no agrega cifras.
 ## Los puestos que hoy existen en los datos son la directiva central (leyes.json › partido_estructura › directivas) y los cabezas de
 ## lista por región (› figuras). Desde §ER la pantalla ocurre en la semana del partido (semana 1 de la etapa previa, una semana antes de
-## las electorales) y suma los cargos de la directiva: presidencia, secretaría general, tesorería y vocerías (› cargos, PanelCargos).
+## las electorales) y suma los cargos de la directiva: presidencia, secretaría general, tesorería y vocerías (› cargos, PanelCargos);
+## desde §R12-estructura, como organigrama con cargos opcionales y contratación por currículum.
 
 signal listo
 
@@ -51,7 +52,7 @@ func _ready() -> void:
 	v.add_child(cab)
 	var intro := tr("Elige la directiva, inscribe tus listas al Congreso y pon un cabeza de lista en cada región. Todo se puede seguir ajustando en Congreso › Tu partido hasta el cierre de la inscripción.")
 	if motor.mod.previa.es_semana_partido():
-		intro = tr("Esta semana, antes de las semanas electorales, es solo para tu partido: reparte los cargos (presidencia, secretaría, tesorería y vocerías), que se fijan al cerrar la semana. ") + intro
+		intro = tr("Esta semana, antes de las semanas electorales, es solo para tu partido: arma el organigrama y contrata a tu equipo comparando currículums; se fija al cerrar la semana. ") + intro
 	v.add_child(Tema.etiqueta(intro, 12, Tema.TEXTO_SUAVE))
 	_aviso = Tema.etiqueta("", 12, Tema.ORO, true)
 	_aviso.name = "Aviso"

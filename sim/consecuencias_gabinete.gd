@@ -132,7 +132,9 @@ static func _salir(m: MotorTurno, mod: CrisisGabinete, c: Dictionary, salientes:
 			m.fx.sumar_ind(k, float(o[k]), "%s se pasa a la oposición" % String(d["nombre"]))
 			efs.append({"ind": k, "delta": float(o[k])})
 	var t: Dictionary = FichasPersonajes.lineas().get("entrevista", _NADA).get("salientes", _NADA).get(r, _NADA)
+	var t_es: Dictionary = FichasPersonajes.lineas_es().get("entrevista", _NADA).get("salientes", _NADA).get(r, _NADA)
 	mod.anunciar({"id": "crisis_gab_sale_%s_%d" % [sale, sem], "titulo": String(t.get("titulo", "")).replace("{nombre}", String(d["nombre"])),
+		"titulo_es": String(t_es.get("titulo", "")).replace("{nombre}", String(d["nombre"])),
 		"descripcion": String(t.get("descripcion", "")).replace("{nombre}", String(d["nombre"])).replace("{cargo}", String(d["cargo"])),
 		"hora": "18:00", "votacion": null, "efectos": efs, "menor": false, "saliente": sale})
 	m.estado.registrar_accion("ex_ministro", {"id": sale, "tipo": r}, true)

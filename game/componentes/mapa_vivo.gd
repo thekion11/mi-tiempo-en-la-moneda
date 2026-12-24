@@ -37,12 +37,19 @@ static func dibujar(m: MapaChile, v: Control) -> void:
 		var n := int(m.obras[id])
 		if n > 0 and m._banda_y.has(id):
 			var c := m._cam() * m.centro(id) + Vector2(10.0, -2.0 * sin(m._t * 2.4 + float(id.length())))
-			v.draw_circle(c, 12.5, Tema.OCEANO)
+			v.draw_circle(c, 15.5, Tema.OCEANO)  # ronda 12: anillo de avance de la obra más avanzada de la región (de arriba, en el sentido del reloj)
+			var f := clampf(float(m.obra_avance.get(id, 0.0)), 0.0, 1.0)
+			v.draw_arc(c, 13.4, 0.0, TAU, 32, Color(Tema.CREMA, 0.3), 3.4, true)
+			if f > 0.0:
+				v.draw_arc(c, 13.4, -PI / 2.0, -PI / 2.0 + TAU * f, maxi(4, roundi(32.0 * f)), Tema.bien(), 3.6, true)
+			if m.obra_hito.has(id):  # una obra de la región cambió de etapa esta semana: onda dorada
+				var k := fmod(m._t, 1.8) / 1.8
+				v.draw_arc(c, 16.0 + 12.0 * k, 0.0, TAU, 32, Color(Tema.ORO, 0.85 * (1.0 - k)), 2.0, true)
 			v.draw_circle(c, 11.0, Tema.ORO)
 			Icono.dibujar_en(v, String(m.obra_tipo.get(id, "building")), Tema.TINTA, Rect2(c - Vector2(8.0, 8.0), Vector2(16.0, 16.0)))
 			if n > 1:  # más de una obra en la región: la cifra en una pastilla
-				v.draw_circle(c + Vector2(10.0, -9.0), 7.5, Tema.OCEANO)
-				v.draw_string(Tema.fuente_titulo(), c + Vector2(3.0, -5.0), str(n), HORIZONTAL_ALIGNMENT_CENTER, 14.0, 10, Tema.CREMA)
+				v.draw_circle(c + Vector2(12.0, -11.0), 7.5, Tema.OCEANO)
+				v.draw_string(Tema.fuente_titulo(), c + Vector2(5.0, -7.0), str(n), HORIZONTAL_ALIGNMENT_CENTER, 14.0, 10, Tema.CREMA)
 	v.draw_set_transform_matrix(m._cam())
 	for id in m.propuestas.keys():
 		if bool(m.propuestas[id]) and m._banda_y.has(id):
