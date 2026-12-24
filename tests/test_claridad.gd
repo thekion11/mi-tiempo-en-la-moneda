@@ -40,7 +40,7 @@ func _iconos() -> void:
 	var fuente_icono := FileAccess.get_file_as_string("res://game/componentes/icono.gd")
 	for t in Icono.TIPOS:
 		_check(fuente_icono.contains("\t\t\"%s\":" % t), "el ícono «%s» tiene dibujo" % t)
-	var usos := RegEx.create_from_string("Icono\\.crear\\(([^,]+),[^,]+,\\s*([0-9.]+)")
+	var usos := RegEx.create_from_string("\\b(Carrera)?Icono\\.crear\\(([^,]+),[^,]+,\\s*([0-9.]+)")  # cada juego de íconos contra su propia lista
 	var vistos := 0
 	for dir in ["res://game/componentes", "res://game/pantallas"]:
 		for f in DirAccess.get_files_at(dir):
@@ -48,10 +48,11 @@ func _iconos() -> void:
 				continue
 			for m in usos.search_all(FileAccess.get_file_as_string(dir + "/" + f)):
 				vistos += 1
-				_check(Icono.TAMANOS.has(float(m.get_string(2))), "%s: ícono de %s px fuera de los tamaños de la guía %s" % [f, m.get_string(2), Icono.TAMANOS])
-				var lit := m.get_string(1).strip_edges()
+				_check(Icono.TAMANOS.has(float(m.get_string(3))), "%s: ícono de %s px fuera de los tamaños de la guía %s" % [f, m.get_string(3), Icono.TAMANOS])
+				var lit := m.get_string(2).strip_edges()
 				if lit.begins_with("\""):
-					_check(Icono.TIPOS.has(lit.trim_prefix("\"").trim_suffix("\"")), "%s: el ícono %s no existe" % [f, lit])
+					var tipo := lit.trim_prefix("\"").trim_suffix("\"")
+					_check(CarreraIcono.FORMAS.has(tipo) if m.get_string(1) != "" else Icono.TIPOS.has(tipo), "%s: el ícono %s no existe" % [f, lit])
 	_check(vistos >= 8, "se revisaron los usos de Icono.crear (%d)" % vistos)
 	for f in PantallaUrbano.FILTROS:
 		_check(Icono.TIPOS.has(String(f[4])), "el filtro «%s» del mapa urbano usa un ícono que existe" % f[0])
