@@ -1,11 +1,10 @@
 class_name VozCiudadana
 extends RefCounted
 ## Voz ciudadana (dueño, 23-dic-2026: «que los ciudadanos hagan exigencias directas, incluso nombres de lugares, o otras cosas ambiguas, opinar
-## sobre contingencias»; docs/DECISIONES.md §VC). Llegan cartas de vecinos con nombre y comuna (exigencias concretas, lugares sin nombre y
-## cartas que no cuentan toda la historia) y los medios te piden opinar. Lo que respondes queda: los compromisos vencen, tus opiniones se
-## comparan con las cartas que juegas después y todo mueve «tu palabra» (0 a 100), que multiplica la aprobación que ganas aquí.
-## No es un evento de pantalla ni gasta fichas del ritmo: espera en la pastilla «Correo» y en el Despacho. Datos: data/voz_ciudadana.json
-## (leyes › voz_ciudadana). Decisiones: entrada «ext» (módulo «ciudadanos»). Azar propio (semilla + semana): no gasta m.rng.
+## sobre contingencias»; docs/DECISIONES.md §VC). Llegan cartas de vecinos (exigencias concretas, lugares sin nombre y cartas ambiguas) y los
+## medios piden tu opinión. Los compromisos vencen, tus opiniones se comparan con lo que juegas y todo mueve «tu palabra» (0 a 100), que
+## multiplica la aprobación que ganas aquí. No es un evento de pantalla ni gasta fichas del ritmo. Datos: data/voz_ciudadana.json (leyes ›
+## voz_ciudadana). Decisiones: entrada «ext» (módulo «ciudadanos»). Azar propio (semilla + semana): no gasta m.rng.
 ## Estado: estado.extra["ciudadanos"] = {c: ciclo, off, pal, n: exigencias recibidas, px / pc: semana de la próxima exigencia / contingencia,
 ## ab: [{t: grupo, id, sem, vence, av: averiguada}], comp: [{id, sem, vence, pos}], vis: {id: semana}, op: {id: {p: postura, sem, pos, cam,
 ## cer}}, nom: [{id, nombre, propio, ok, sem}], h: [{t, id, r: resultado, k, sem}] (las últimas historial_max), cur: cursor del registro}.
@@ -14,9 +13,10 @@ const MODULO := "ciudadanos"
 const GRUPOS := ["concretas", "ambiguas", "nombres"]
 const NOTICIAS := ["cumplido", "incumplido", "coherente", "contradiccion", "silencio"]  # llegan solas, sin que toques nada
 const _NADA := {}
-const _TODOS := []
+const _PARES := [["regional", "aprobacion"], ["nacional", "aprobacion"], ["fiscal", "fiscal"], ["capital", "capital"]]  # efecto → indicador
 
 var _ref: WeakRef
+var _con_tema := {}  # caché de los datos: cartas que tocan alguna contingencia (las demás no se comparan)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -63,12 +63,11 @@ func ficha(t: String, id: String) -> Dictionary:
 func abiertas() -> Array[Dictionary]:
 	## Lo que espera respuesta, lo que vence antes primero: [{t, id, sem, vence, av, quedan, datos}].
 	var res: Array[Dictionary] = []
-	if not (estado().get("ab", _TODOS) as Array).is_empty() and activo():
+	if not (estado().get("ab", []) as Array).is_empty() and activo():
 		var sem := (_ref.get_ref() as MotorTurno).eventos.semana_abs()
 		for x in estado()["ab"]:
 			var y: Dictionary = (x as Dictionary).duplicate()
-			y["quedan"] = int(y["vence"]) - sem
-			y["datos"] = ficha(String(y["t"]), String(y["id"]))
+			y.merge({"quedan": int(y["vence"]) - sem, "datos": ficha(String(y["t"]), String(y["id"]))})
 			res.append(y)
 	res.sort_custom(func(p: Dictionary, q: Dictionary) -> bool: return int(p["vence"]) < int(q["vence"]) or (int(p["vence"]) == int(q["vence"]) and String(p["id"]) < String(q["id"])))
 	return res
@@ -102,7 +101,6 @@ func _viva(o: Dictionary, id: String, sem: int) -> bool:
 			and not (ficha("contingencias", id)["cartas_a_favor"] as Array).is_empty()
 
 
-# ---------------------------------------------------------------- semana
 func amanecer() -> void:
 	## Cada semana de gobierno: vence lo que no respondiste, se comparan tus dichos con las cartas nuevas y, si toca, llega algo.
 	var _m: MotorTurno = _ref.get_ref()
@@ -153,10 +151,16 @@ func _mirar_cartas(_m: MotorTurno, s: Dictionary, sem: int) -> void:
 	if (s["comp"] as Array).is_empty() and (s["op"] as Dictionary).is_empty():
 		return
 	var pc := _m.mod.reg_idx.posiciones(reg, "carta")
+	if _con_tema.is_empty():
+		for d in (cfg()["contingencias"] as Dictionary).values():
+			for cid in d["cartas_a_favor"]:
+				_con_tema[String(cid)] = true
 	for k in range(IndiceRegistro.desde_pos(pc, desde), pc.size()):
 		var cid := String(reg[pc[k]]["detalle"]["id"])
-		_cumple(_m, s, String((_m._cartas_por_id.get(cid, _NADA) as Dictionary).get("categoria", "")), int(pc[k]), sem)
-		_recuerda(_m, s, cid, int(pc[k]), sem)
+		if not (s["comp"] as Array).is_empty():
+			_cumple(_m, s, String((_m._cartas_por_id.get(cid, _NADA) as Dictionary).get("categoria", "")), int(pc[k]), sem)
+		if _con_tema.has(cid):
+			_recuerda(_m, s, cid, int(pc[k]), sem)
 	for x in (s["comp"] as Array).duplicate():
 		if sem >= int(x["vence"]):
 			(s["comp"] as Array).erase(x)
@@ -184,15 +188,14 @@ func _recuerda(_m: MotorTurno, s: Dictionary, cid: String, pos: int, sem: int) -
 
 
 func _cerrando(_m: MotorTurno) -> bool:
-	var h: Dictionary = _m.catalogo_leyes["hemiciclo"]
-	return _m.estado.turno_actual > int(h["duracion_mandato_dias"]) / int(h["dias_por_turno"]) - int(cfg()["reglas"]["cierre_semanas"])
+	return _m.estado.turno_actual > int(_m.catalogo_leyes["hemiciclo"]["duracion_mandato_dias"]) / int(_m.catalogo_leyes["hemiciclo"]["dias_por_turno"]) - int(cfg()["reglas"]["cierre_semanas"])
 
 
 func _libres(_m: MotorTurno, s: Dictionary, grupo: Dictionary, espera: int, sem: int) -> Array[String]:
 	var res: Array[String] = []
 	var mes := _m.eventos.director.mes_actual()
 	for id in grupo:
-		var meses: Array = (grupo[id] as Dictionary).get("meses", _TODOS)
+		var meses: Array = (grupo[id] as Dictionary).get("meses", [])
 		if (not (s["vis"] as Dictionary).has(id) or sem - int(s["vis"][id]) >= espera) and (meses.is_empty() or meses.any(func(x: Variant) -> bool: return int(x) == mes)):
 			res.append(String(id))
 	return res
@@ -228,17 +231,17 @@ func _abrir(_m: MotorTurno, s: Dictionary, t: String, id: String, sem: int, plaz
 	_m.estado.registrar_accion(MODULO, {"fase": "llega", "t": t, "id": id}, true)
 
 
-# ---------------------------------------------------------------- efectos
 func _efecto(_m: MotorTurno, s: Dictionary, caso: Dictionary, t: String, id: String) -> void:
 	## Aplica {efectos, palabra} de un resultado. La aprobación que ganas se multiplica por tu palabra; la que pierdes, no.
 	var ef: Dictionary = caso.get("efectos", _NADA)
-	var mult := float(cfg()["reglas"]["palabra"]["mult_base"]) + float(cfg()["reglas"]["palabra"]["mult_por_punto"]) * float(s["pal"])
-	_m.fx.causa_en_curso = String(cfg()["reglas"]["texto_motivo"])
-	for par in [["regional", "aprobacion"], ["nacional", "aprobacion"], ["fiscal", "fiscal"], ["capital", "capital"]]:
+	var r: Dictionary = cfg()["reglas"]
+	var mult := float(r["palabra"]["mult_base"]) + float(r["palabra"]["mult_por_punto"]) * float(s["pal"])
+	_m.fx.causa_en_curso = String(r["texto_motivo"])
+	for par in _PARES:
 		var d := float(ef.get(par[0], 0.0))
 		if d == 0.0:
 			continue
-		var e := {"ind": par[1], "delta": minf(d, float(cfg()["reglas"]["contingencias"]["tope_nacional"])) if String(par[0]) == "nacional" else d}
+		var e := {"ind": par[1], "delta": minf(d, float(r["contingencias"]["tope_nacional"])) if String(par[0]) == "nacional" else d}
 		if String(par[1]) == "aprobacion":
 			e["alcance"] = par[0]
 		_m.fx.aplicar_efecto(e, mult if d > 0.0 and String(par[1]) == "aprobacion" else 1.0, String(ficha(t, id).get("region", "")))
@@ -256,7 +259,6 @@ func _anotar(_m: MotorTurno, s: Dictionary, t: String, id: String, r: String, k:
 	_m.estado.registrar_accion(MODULO, {"fase": r, "t": t, "id": id, "k": k}, true)
 
 
-# ---------------------------------------------------------------- decisiones
 static func nombre_limpio(t: String, largo: int) -> String:
 	## El nombre que escribiste, sin espacios de más; «» si es vacío, muy largo o tiene signos que no van en un letrero.
 	var res := " ".join(t.split(" ", false))
@@ -424,7 +426,6 @@ func _opinar(_m: MotorTurno, s: Dictionary, r: Dictionary, id: String, b: String
 	s["op"][id] = {"p": b, "sem": sem, "pos": _m.estado.registro_acciones.size(), "cam": false, "cer": false}
 
 
-# ---------------------------------------------------------------- noticias (solo presentación)
 var _leidas := {}  # noticias ya vistas en esta sesión (fuera del guardado)
 
 

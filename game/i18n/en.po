@@ -18710,14 +18710,14 @@ msgstr "What they demand, what they ask and what you promised."
 msgid "Esa carta ya no espera respuesta."
 msgstr "That letter is no longer waiting for an answer."
 
-msgid "De eso no hay una opinión tuya que cambiar."
-msgstr "There's no opinion of yours on that to change."
+msgid "De eso no hay una opinión tuya que cambiar: primero opina cuando te lo pregunten."
+msgstr "There's no opinion of yours on that to change: give one first when you're asked."
 
 msgid "Ya tienes tres compromisos pendientes: cumple uno antes de prometer otro."
 msgstr "You already have three promises pending: deliver one before making another."
 
-msgid "Ese nombre no cabe en un letrero: hasta 24 letras, sin signos raros."
-msgstr "That name won't fit on a sign: up to 24 letters, no odd symbols."
+msgid "Ese nombre no cabe en un letrero: usa hasta 24 letras, sin signos raros."
+msgstr "That name won't fit on a sign: use up to 24 letters, no odd symbols."
 
 msgid "Correo"
 msgstr "Mail"
