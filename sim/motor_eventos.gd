@@ -90,6 +90,7 @@ func procesar_semana() -> Array[Dictionary]:
 	if _m.estado.etapa == "gobierno":  # ritmo compartido (sim/ritmo_eventos.gd): lo urgente gasta fichas; agendas, voces y azar se turnan un cupo
 		var urgentes := _m.mod.sala.eventos_semana() + _m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana() + _m.mod.tension.eventos_semana()  # sala de crisis, arcos del elenco, crisis de gabinete y ultimátums de la coalición
 		urgentes.append_array(_m.mod.opos_gob.eventos_semana(ocurridos + urgentes if not urgentes.is_empty() else ocurridos))  # jugadas de la oposición (§C5-2)
+		urgentes.append_array(CrisisLargas.eventos_semana(_m, _por_id, ocurridos + urgentes if not urgentes.is_empty() else ocurridos))  # §C5-3
 		urgentes.append_array(_m.mod.exterior.cumbres_semana())  # cumbres APEC, Alianza del Pacífico y Mercosur: con fecha, pero gastan ficha
 		ocurridos.append_array(urgentes)
 		ocurridos.append_array(ritmo.cupo(ocurridos, urgentes, grupo))
@@ -165,7 +166,7 @@ func _cumplir_pendientes() -> Array[Dictionary]:
 			if String(p["tipo"]) == "plazo" and _resuelta(p):
 				continue  # cuenta regresiva desactivada: respondiste con una opción que resuelve la crisis
 			if _por_id.has(String(p["evento"])):
-				var evt: Dictionary = _por_id[String(p["evento"])]
+				var evt: Dictionary = CrisisLargas.rama(_m, _por_id, String(p["evento"]))  # el capítulo puede cambiar según cómo estés (§C5-3)
 				_m.estado.decisiones.erase(String(evt["id"]))  # un seguimiento puede repetirse en otro periodo
 				res.append(aplicar_evento(evt))
 	_m.estado.pendientes = quedan
@@ -203,6 +204,7 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 	if evt.has("ventana"):  # ventana de oportunidad (PR-07): por unas semanas, las cartas de un área rinden más
 		res["descripcion"] = "%s Ventana de oportunidad: %d semanas." % [String(res["descripcion"]), int(evt["ventana"]["semanas"])]
 		res["ventana"] = int(evt["ventana"]["semanas"])
+	CrisisLargas.capitulo(_m, String(evt["id"]), res)  # «Terremoto · capítulo 3» (§C5-3)
 	if evt.has("escena"):
 		res["escena"] = evt["escena"]  # debate o entrevista de varias rondas: la interfaz muestra el avance
 	if evt.has("modelo_3d"):

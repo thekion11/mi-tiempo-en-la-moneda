@@ -301,6 +301,8 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 			cab = Idioma.t("INFORME ECONÓMICO · %s") % String(ev["hora"])
 		cuerpo.add_child(_centrada(cab, 11, Tema.ORO, true) if ev.has("escena") else CategoriaEvento.insignia(ev, String(ev["hora"])))  # R2: ícono y color por categoría
 		cuerpo.add_child(_centrada(Idioma.t(String(ev["titulo"])), 24, Tema.TEXTO, true))
+		if ev.has("crisis"):  # §C5-3: qué crisis sigue y en qué capítulo va
+			cuerpo.add_child(_centrada(Idioma.t("%s · capítulo %d") % [Idioma.t(String(ev["crisis"]["nombre"])), int(ev["crisis"]["capitulo"])], 12, Tema.ORO, false, 600))
 		if String(ev.get("duracion", "")) != "":  # #155: cuántas semanas dura o tarda su efecto (DuracionEfecto)
 			cuerpo.add_child(_centrada(String(ev["duracion"]), 12, Tema.ORO, false, 600))
 		var pj_v: Variant = ev.get("personaje", {})  # agenda del elenco ampliado: su cara, nombre, cargo y lo que dice

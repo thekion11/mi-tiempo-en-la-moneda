@@ -1,0 +1,113 @@
+class_name CrisisLargas
+extends RefCounted
+## Crisis largas (dueño, 23-dic-2026: «Las cinco, en orden»; docs/DECISIONES.md §C5-3): diez crisis del juego ya no terminan en el segundo
+## aviso. Cada una sigue tres o cuatro capítulos, y el capítulo que llega depende de lo que elegiste y de cómo está el gobierno. Los
+## capítulos son eventos «cadena» en data/eventos_crisis.json; data/crisis_largas.json trae los `enlaces` (qué opción de un evento de
+## data/eventos.json lleva a cuál) y agrupa cada crisis con su nombre. Cada gobierno vive
+## dos o tres (`por_gobierno`). Funciones estáticas; las semanas sin capítulo cuestan una comparación.
+
+const _NADA := {}
+
+
+static func sumar(d: Dictionary, base: String) -> void:
+	## Al cargar los datos: suma los capítulos al catálogo y pone los enlaces en las opciones que no llevaban cadena.
+	var x: Variant = (d["leyes"] as Dictionary).get("crisis_largas") if d.get("leyes") is Dictionary else null
+	var caps: Variant = Datos.leer_json(base + "eventos_crisis.json") if FileAccess.file_exists(base + "eventos_crisis.json") else null
+	if not x is Dictionary or not caps is Array or not d.get("eventos") is Array:
+		return
+	d["eventos"] = Array(d["eventos"]) + Array(caps)
+	var por_id := {}
+	for e in d["eventos"]:
+		por_id[e["id"]] = e
+	for l in x["enlaces"]:
+		var op: Dictionary = por_id[l["evento"]]["opciones"][int(l["opcion"])]
+		if not op.has("cadena"):
+			op["cadena"] = l["cadena"]
+
+
+static func eventos_semana(m: MotorTurno, por_id: Dictionary, ocurridos: Array) -> Array[Dictionary]:
+	## Paso 2 del turno de gobierno: si toca, parte una crisis larga que este gobierno aún no vive (gasta ficha del ritmo). El azar de los
+	## eventos sueltos trae muy pocas: así cada gobierno vive dos o tres. Estado: estado.extra["crisis_l"] = {c: ciclo, s: semanas que faltan}.
+	var res: Array[Dictionary] = []
+	var s: Dictionary = m.estado.extra.get("crisis_l", _NADA)
+	if s.is_empty() or int(s["c"]) != m.estado.ciclo:
+		var pg: Array = (m.catalogo_leyes.get("crisis_largas", _NADA) as Dictionary).get("por_gobierno", [])
+		if pg.is_empty():
+			return res
+		s = {"c": m.estado.ciclo, "s": pg.map(func(x: Dictionary) -> int: return int(x["semana"]) + Huella.fnv32("%d:crisis_larga:%d:%d" % [m.estado.semilla, m.estado.ciclo, int(x["semana"])]) % (int(x["azar"]) + 1))}
+		m.estado.extra["crisis_l"] = s
+	var w: Array = s["s"]
+	if w.is_empty() or m.estado.turno_actual < int(w[0]):
+		return res
+	if RitmoEventos.pantallas(ocurridos) > 0:
+		return res  # semana ocupada: la próxima libre
+	w.pop_front()
+	var evt := _parte(m, por_id)
+	if not evt.is_empty():
+		res.append(m.eventos.aplicar_evento(evt))
+	return res
+
+
+static func _parte(m: MotorTurno, por_id: Dictionary) -> Dictionary:
+	## Primer aviso de una crisis no vivida en este gobierno, sorteado con el peso de su contexto (la caja baja trae la del cobre…).
+	var cs: Dictionary = m.catalogo_leyes["crisis_largas"]["crisis"]
+	var inicio := m.eventos.semana_abs() - m.estado.turno_actual
+	var lista: Array = []
+	var total := 0.0
+	for k in cs:
+		var evt: Dictionary = por_id.get(String(cs[k]["inicio"]), _NADA)  # una época puede no traerlo
+		if evt.is_empty() or String(evt["etapa"]) != "gobierno" or int(m.estado.eventos_ocurridos.get(evt["id"], -1)) > inicio:
+			continue
+		var p := 1.0
+		for x in evt.get("contexto", []):
+			if m.estado.ind(String(x["ind"])) < float(x.get("bajo", -INF)):
+				p *= float(x["mult"])
+		total += p
+		lista.append([evt, total])
+	var t := float(Huella.fnv32("%d:crisis_parte:%d" % [m.estado.semilla, m.eventos.semana_abs()]) % 10000) / 10000.0 * total
+	for v in lista:
+		if t < float(v[1]):
+			return v[0]
+	return _NADA
+
+
+static func rama(m: MotorTurno, por_id: Dictionary, id: String) -> Dictionary:
+	## Evento que llega de verdad: el pedido o la primera de sus `ramas` cuya condición se cumple hoy.
+	var evt: Dictionary = por_id[id]
+	for r in evt.get("ramas", []):
+		if por_id.has(String(r["evento"])) and _cumple(m, r["si"]):
+			return por_id[String(r["evento"])]
+	return evt
+
+
+static func _cumple(m: MotorTurno, si: Dictionary) -> bool:
+	## `si`: {ind, bajo | sobre} o {decision: {evento, idx}}.
+	if si.has("decision"):
+		return int(m.estado.decisiones.get(String(si["decision"]["evento"]), -1)) == int(si["decision"]["idx"])
+	var v := m.estado.ind(String(si["ind"]))
+	return (si.has("bajo") and v < float(si["bajo"])) or (si.has("sobre") and v > float(si["sobre"]))
+
+
+static func crisis_de(m: MotorTurno, id: String) -> Dictionary:
+	## Crisis a la que pertenece ese evento ({nombre, inicio, eventos}) o {}.
+	var cs: Dictionary = (m.catalogo_leyes.get("crisis_largas", _NADA) as Dictionary).get("crisis", _NADA)
+	for k in cs:
+		if (cs[k]["eventos"] as Array).has(id):
+			return cs[k]
+	return _NADA
+
+
+static func capitulo(m: MotorTurno, id: String, res: Dictionary) -> void:
+	## Anota en la hoja del evento qué crisis sigue y qué capítulo es (cuántos vinieron antes desde que empezó). El primero no lo dice.
+	var c := crisis_de(m, id)
+	if c.is_empty() or id == String(c["inicio"]):
+		return
+	var oc := m.estado.eventos_ocurridos
+	var desde := int(oc.get(String(c["inicio"]), -1))
+	if desde < 0:
+		return
+	var n := 2
+	for e in c["eventos"]:
+		if String(e) != id and String(e) != String(c["inicio"]) and int(oc.get(String(e), -1)) >= desde:
+			n += 1
+	res["crisis"] = {"nombre": String(c["nombre"]), "capitulo": n}
