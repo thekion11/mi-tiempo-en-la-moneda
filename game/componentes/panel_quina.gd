@@ -139,7 +139,7 @@ static func _linea(col: VBoxContainer, texto: String, tam: int, color: Color) ->
 
 
 static func _boton(texto: String, meta: String, ver: Dictionary, accion: Callable) -> Button:
-	var b := Tema.boton(texto, FilasUI.HONDO, Tema.TEXTO, 12, 48)
+	var b := Tema.boton(texto, Tema.PANEL, Tema.TEXTO, 12, 48)  # sobre las tarjetas hundidas de cada persona
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.set_meta("quina", meta)
 	b.disabled = not bool(ver["ok"])

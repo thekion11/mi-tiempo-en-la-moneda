@@ -83,6 +83,7 @@ func _correr() -> void:
 	_sillas(datos)
 	_toma_razon(datos)
 	_nuevas(datos)
+	_apagado(datos)
 	_fin()
 
 
@@ -380,6 +381,22 @@ func _ui(m: MotorTurno) -> void:
 		raiz.add_child(p)
 		_check(p.find_child("PanelQuina", true, false) != null, "la hoja trae la quina (%d px)" % int(ancho))
 		raiz.queue_free()
+
+
+func _apagado(datos: Dictionary) -> void:
+	## Sin Congreso o antes de 1998 la quina queda apagada y los cargos vuelven a los perfiles de Jefaturas.
+	var antes: Dictionary = datos.duplicate(true)
+	antes["leyes"]["calendario"]["fecha_inicio_mandato"] = "1994-03-11"
+	var sin: Dictionary = datos.duplicate(true)
+	sin["leyes"]["hemiciclo"][EscenarioCamaras.SIN] = true
+	var resp: Array[Dictionary] = []
+	for pr in datos["ideologia"]["preguntas"]:
+		resp.append(pr["opciones"][1])
+	for d: Dictionary in [antes, sin]:
+		var m := Partida.crear(d, 7301, GeneradorPartido.construir_partido("Inst", "INS", "metropolitana", resp, d["ideologia"]))
+		_check(not m.mod.nom.activo() and not m.mod.nom.es_quina("ministro_suprema") and not m.mod.nom.es_quina("fiscal_nacional"), "la quina queda apagada")
+		m.mod.nom.amanecer()
+		_check(m.mod.nom.vacantes().is_empty() and m.mod.nom.eventos_semana().is_empty(), "apagada no abre vacantes ni eventos")
 
 
 func _fin() -> void:
