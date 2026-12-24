@@ -205,12 +205,15 @@ static func generar(padre: Node, motor: MotorTurno, datos: Dictionary) -> Image:
 	padre.add_child(vp)
 	var arbol := padre.get_tree()
 	await arbol.process_frame  # los contenedores se ordenan antes de dibujar
-	vp.render_target_update_mode = SubViewport.UPDATE_ONCE
-	await arbol.process_frame
-	await arbol.process_frame
-	var con_render := DisplayServer.get_name() != "headless" and vp.get_texture() != null  # headless: renderizador vacío, sin píxeles que leer
+	if is_instance_valid(vp):  # si el jugador dejó la pantalla mientras se dibujaba, el viewport ya no existe: imagen de fondo
+		vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+		await arbol.process_frame
+		await arbol.process_frame
+	var vivo := is_instance_valid(vp)
+	var con_render := vivo and DisplayServer.get_name() != "headless" and vp.get_texture() != null  # headless: renderizador vacío, sin píxeles que leer
 	var img: Image = vp.get_texture().get_image() if con_render else null
-	vp.queue_free()
+	if vivo:
+		vp.queue_free()
 	if img == null or img.is_empty() or img.get_size() != TAM:
 		img = Image.create(TAM.x, TAM.y, false, Image.FORMAT_RGBA8)
 		img.fill(Tema.OCEANO)
@@ -223,7 +226,7 @@ static func nombre_archivo() -> String:
 
 static func guardar_en(img: Image, carpeta: String, nombre: String) -> String:
 	## Guarda la imagen en `carpeta` (la crea si falta); devuelve la ruta o "" si no se pudo.
-	if carpeta == "" or DirAccess.make_dir_recursive_absolute(carpeta) not in [OK, ERR_ALREADY_EXISTS]:
+	if img == null or carpeta == "" or DirAccess.make_dir_recursive_absolute(carpeta) not in [OK, ERR_ALREADY_EXISTS]:
 		return ""
 	var ruta := carpeta.path_join(nombre)
 	return ruta if img.save_png(ruta) == OK else ""
