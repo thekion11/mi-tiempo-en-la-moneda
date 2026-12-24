@@ -54,6 +54,7 @@ func _ready() -> void:
 	for a in acciones:
 		var b := Tema.boton_secundario(String(a[0]), a[1])
 		b.name = String(a[3])
+		EstiloBoton.con_icono(b, String({"PartidaMuestra": "play", "Cartera": "card"}.get(b.name, "dot")), a[1])
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var accion: Callable = a[2]
 		b.pressed.connect(func() -> void:
@@ -64,3 +65,5 @@ func _ready() -> void:
 	volver.name = "VolverExtras"
 	volver.pressed.connect(queue_free)
 	col.add_child(volver)
+	TransicionVista.entrar(velo, Vector2.ZERO)  # el velo se funde y el recuadro llega con él (antes aparecía de golpe)
+	Movimiento.aparecer(caja)

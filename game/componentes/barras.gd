@@ -225,9 +225,7 @@ static func tarjeta_region(refs: Dictionary) -> Control:
 static func boton_redondo(tipo: String) -> Button:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(54, 54)
-	for e in ["normal", "hover", "pressed"]:
-		b.add_theme_stylebox_override(e, Tema.caja_degradada(Color("#1B4F78"), Color("#0F2F4A"), 27, Color("#4C84AE"), 2))
-	b.add_theme_stylebox_override("disabled", Tema.caja_degradada(Color("#0F2A40"), Color("#0A1E31"), 27, Color("#25506F"), 2))
+	EstiloBoton.degradado(b, Color("#1B4F78"), Color("#0F2F4A"), 27, Color("#4C84AE"), 2)
 	b.add_theme_stylebox_override("focus", Tema.foco())  # ronda 6: con teclado se ve qué botón tiene el foco (antes, nada)
 	var centro := CenterContainer.new()
 	centro.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -242,10 +240,7 @@ static func boton_redondo(tipo: String) -> Button:
 
 static func boton_jugar() -> Button:
 	var b := Tema.boton("Jugar", Tema.ROJO, Tema.TEXTO, 18, 54)
-	b.add_theme_stylebox_override("normal", Tema.caja_degradada(Color("#D65545"), Color("#B7332A"), 27, Color("#F2A08F"), 2))
-	b.add_theme_stylebox_override("hover", Tema.caja_degradada(Color("#F07C66"), Color("#C23B2E"), 27, Color("#F2A08F"), 2))
-	b.add_theme_stylebox_override("pressed", Tema.caja_degradada(Color("#A92F27"), Color("#C23B2E"), 27, Color("#E8806F"), 2))
-	b.add_theme_stylebox_override("disabled", Tema.caja_degradada(Color("#6B3A3A"), Color("#4C2A2A"), 27))
+	EstiloBoton.degradado(b, Color("#D65545"), Color("#B7332A"), 27, Color("#F2A08F"), 2)
 	return b
 
 
@@ -267,8 +262,7 @@ static func nav(al_pulsar: Callable, nacion: bool = false, texto_dia: String = "
 		b.flat = true
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size = Vector2(Tema.TACTIL, 56)
-		for e in ["normal", "hover", "pressed", "focus"]:
-			b.add_theme_stylebox_override(e, StyleBoxEmpty.new())
+		EstiloBoton.sin_marco(b)
 		var col := VBoxContainer.new()
 		col.set_anchors_preset(Control.PRESET_FULL_RECT)
 		col.alignment = BoxContainer.ALIGNMENT_CENTER
