@@ -2,6 +2,13 @@
 
 Índice de las funciones públicas de `sim/` con su documentación. Generado con `python3 tools/generar_api.py`; no editar a mano. Visión de conjunto y dependencias: `docs/ARQUITECTURA_SIM.md`.
 
+## `ActaLegado` (`sim/acta_legado.gd`)
+
+- `static armar(m: MotorTurno) -> Dictionary` — Acta del gobierno que está cerrando (etapa fin_mandato o crisis). {} en cualquier otra etapa.
+- `static guardar(m: MotorTurno) -> void` — Anota el acta del gobierno que se cierra (si es un gobierno) en estado.extra.actas_legado. Lo llama MotorMandato al seguir la carrera.
+- `static ultima(estado: EstadoSimulacion) -> Dictionary` — Acta del último gobierno cerrado de la carrera ({} si no hay).
+- `static obras_por_region(acta: Dictionary) -> Dictionary` — {región: obras terminadas} de un acta (para el mapa y las obras recordadas).
+
 ## `AgendasElenco` (`sim/agendas_elenco.gd`)
 
 - `cargar(elenco: Variant) -> void` — Lee el elenco y suma al catálogo de eventos del motor uno por cada agenda con tipo conocido (sin sección en leyes, no suma nada).
@@ -1266,7 +1273,13 @@
 
 - `static tramo_anterior(estado: EstadoSimulacion, leyes: Dictionary) -> String` — Id del tramo del último gobierno cerrado de la carrera ("" si no hubo ninguno: primer gobierno o solo derrotas electorales).
 - `static bono_ancla(estado: EstadoSimulacion, leyes: Dictionary) -> float` — Puntos que se suman al ancla de aprobación en cada semana de gobierno por el tramo del gobierno anterior (0 en el primero).
-- `static al_asumir(m: MotorTurno) -> void` — Anota la deuda con que parte el gobierno (solo si hay un gobierno anterior en la carrera; el primero no la necesita).
+- `static sello_de(estado: EstadoSimulacion, ciclo: int, leyes: Dictionary) -> String` — Sello elegido para el gobierno que viene después del gobierno del ciclo `ciclo` (el de defecto si no se eligió).
+- `static ciclo_para_sello(m: MotorTurno) -> int` — Ciclo del gobierno cuyo sello se puede elegir ahora (-1 si ninguno): el que acaba de cerrar sin caer, o el último cerrado mientras no
+- `static elegir_sello(m: MotorTurno, id: String) -> Dictionary` — Elige el sello para tu próximo gobierno. {ok} o {ok: false, razon}.
+- `static reproducir(m: MotorTurno, ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo legado.
+- `static al_asumir(m: MotorTurno) -> void` — Al asumir un gobierno: anota la deuda con que parte y, si hay un gobierno anterior en la carrera, lo que hereda de él (deuda que se
+- `static reglas_activas(m: MotorTurno) -> Dictionary` — Reglas del sello heredado, solo durante el gobierno (ReglasVigentes las suma a las demás fuentes).
+- `static amanecer(m: MotorTurno) -> void` — Cada semana de las primeras memoria_actores.semanas del gobierno: los aliados y enemigos que dejaste en tu gobierno anterior te
 - `static holgura_deuda(m: MotorTurno, umbral: float) -> float` — Puntos de deuda (% del PIB) que el riesgo país no cobra en este gobierno: la fracción del tramo anterior de la deuda heredada sobre el umbral.
 - `static ancla_semana(m: MotorTurno) -> float` — Bono del ancla de esta semana de gobierno, anotado en los motivos (ancla × reversión: lo que sube la aprobación por él).
 
@@ -1333,6 +1346,8 @@
 - `static sortear(m: MotorTurno, hechos: Dictionary, desde: int) -> Dictionary` — Pendiente nueva del mazo para esta semana ({} si no toca): una sola tirada por semana (queda marcada en `hechos`).
 - `static opciones(m: MotorTurno, p: Dictionary) -> Array` — Opciones del evento pendiente (sin las de un rasgo que no tienes), en el formato que resuelve CampanaDecisiones._resolver:
 - `static evento(m: MotorTurno, p: Dictionary, rival: String) -> Dictionary` — Título y descripción del evento pendiente, con la región y el rival puestos. Si es de un rasgo, `insignia` lleva su nombre.
+- `static variante(m: MotorTurno, evt: Dictionary) -> Dictionary` — §R15 («Campaña más viva»): un evento fijo de la campaña puede salir como una de sus versiones alternativas
+- `static con_variante(m: MotorTurno, evt: Dictionary) -> Dictionary` — El evento con la variante elegida para él (estado.extra.camp_var), o el mismo evento si salió el original.
 
 ## `MazoNativo` (`sim/mazo_nativo.gd`)
 
@@ -1775,7 +1790,7 @@
 
 ## `MotorMandato` (`sim/motor_mandato.gd`)
 
-- `evaluar_legado() -> void` — En los turnos de evaluación del legado, penaliza capital y aprobación por cada promesa de campaña pendiente. §R7: con legado › gradual,
+- `evaluar_legado() -> void` — En los turnos de evaluación del legado, cobra capital y aprobación por cada promesa pendiente. §R7: con legado › gradual, el cobro
 - `turnos_legado() -> Array` — Turnos de evaluación del legado de este mandato (la partida corta lo mide en su última semana).
 - `es_corta() -> bool` — true si la partida es corta (partido.duracion = «corta»; data/leyes.json › partida_corta).
 - `turnos_mandato() -> int` — Semanas de gobierno del mandato: las de la partida corta o duracion_mandato_dias / dias_por_turno.
@@ -1785,7 +1800,7 @@
 - `fraccion_legado() -> float` — Proporción de promesas cumplidas (0 a 1). Sin promesas, legado reducido: legado.fraccion_sin_promesas (§ED, «1 reducido»).
 - `finalizar(motivo: String) -> void` — Cierra el periodo con un motivo (fin de mandato o crisis), fija el resultado y el puntaje.
 - `hitos(maximo: int = 8) -> Array[Dictionary]` — Resumen de sesión: hitos del registro de acciones (solo lectura): [{turno, texto}] en orden cronológico, los más recientes si hay muchos.
-- `sucesion() -> String` — Texto de la sucesión presidencial (solo mandato completo): depende de la aprobación final; umbrales en data/leyes.json «sucesion».
+- `sucesion() -> String` — Texto de la sucesión (solo mandato completo; umbrales en leyes.json «sucesion»). Con reforma de reelección no hay sucesión que anunciar.
 - `epilogo() -> Dictionary` — Final variado (solo texto, no toca el estado): con leyes.json › desenlaces, el de Desenlaces (varios ejes del periodo, relato y destinos,
 - `continuar_carrera() -> Dictionary` — Tras un fin de periodo (mandato completo, caída del gobierno o derrota electoral) la carrera sigue: oposición, o campaña de reelección
 - `puede_segundo_mandato() -> bool` — §EF punto 1: ¿se ofrece seguir gobernando? Mandato completo, reforma de reelección aprobada, aprobación final alta y sin pasar el tope de mandatos seguidos.
@@ -2117,6 +2132,42 @@
 
 - `static disponible(clase: String) -> bool` — ¿Hay ruta nativa para `clase` en esta plataforma y con la versión esperada? (falso con forzar_gdscript o SIM_SIN_NATIVO=1).
 - `static crear(clase: String) -> Object` — Instancia de la clase nativa, o null si no hay ruta nativa (ver disponible()).
+
+## `NocheEscenas` (`sim/noche_escenas.gd`)
+
+- `static elegir(m: MotorTurno, n: NocheMoneda, st: Dictionary, sem: int) -> Dictionary` — La oferta de esta noche: {sem, esc, pj} o {} si ninguna escena calza.
+- `static compilar(c: Dictionary) -> Dictionary` — Las escenas listas para elegir: {urgentes: [...] de mayor a menor prioridad, grupos: {grupo: [...]}} (sin las que solo llegan
+- `static grupo(q: String) -> String` — «familia», «asesor» o «ministro» según el protagonista de la escena.
+- `static quien(m: MotorTurno, n: NocheMoneda, st: Dictionary, q: String, sem: int, ctx: Dictionary) -> String` — Protagonista de una escena: un rol de la familia, «asesor» o el id del ministro que calza con `q` ("" si nadie). Los ministros con
+
+## `NocheMoneda` (`sim/noche_moneda.gd`)
+
+- `cfg() -> Dictionary` — leyes.json › noche_moneda ({} si no existe: el módulo queda apagado).
+- `activo() -> bool` — ¿Hay noches en esta partida? En gobierno, con la sección encendida y fuera de las épocas históricas (sus textos son de hoy:
+- `escena(id: String) -> Dictionary` — La escena `id` de leyes.json › noche_moneda › escenas ({} si no existe).
+- `compiladas() -> Dictionary` — Las escenas listas para elegir (NocheEscenas.compilar), armadas una vez por motor.
+- `estado() -> Dictionary` — Estado del módulo (solo lectura; {} antes de la primera noche).
+- `oferta() -> Dictionary` — La escena que te espera esta noche: {sem, esc, pj} o {} si no es semana de noche, ninguna escena calza o ya respondiste. Se elige
+- `respondida() -> bool` — ¿Ya respondiste la escena de esta semana?
+- `cercania(rol: String) -> float` — Cercanía de un miembro de tu familia (0 a 100).
+- `confianza() -> float` — Confianza de tu jefe de gabinete (0 a 100).
+- `asesor_fuera() -> int` — Semanas que faltan para que vuelva tu jefe de gabinete (0 si está).
+- `desvelo() -> float` — Tu desvelo hoy (0 a 100), con lo que bajó solo desde la última vez que se anotó.
+- `desvelo_en(st: Dictionary, sem: int) -> float` — Desvelo de `st` en la semana `sem`: lo anotado menos lo que baja solo cada semana (sin cambiar el estado).
+- `diario() -> Array` — Lo que dejaron las últimas noches, de la más antigua a la más reciente: [{s, esc, o, pj, info}].
+- `secuelas_semana() -> Array` — Secuelas que se resolvieron este amanecer: [{s, t, pj, k}] (k: clave del texto en lineas_personajes › noche › secuelas).
+- `verificar(esc: String, idx: int, estricto: bool = true) -> Dictionary` — ¿Se puede responder `idx` en la escena `esc`? {ok} o {ok: false, razon}. Sin `estricto` (al reproducir) no vuelve a elegir la
+- `elegir(idx: int) -> Dictionary` — Responde la escena de esta noche con la opción `idx` y lo registra («ext», módulo «noche»). {ok, esc, pj, op, info, secuela, sale}
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «noche» (b = «respuesta:protagonista»).
+- `amanecer() -> void` — Cada semana de gobierno: vuelve el jefe de gabinete si cumplió su tiempo fuera, se resuelven las secuelas que vencen, se pierden
+
+## `NocheSecuelas` (`sim/noche_secuelas.gd`)
+
+- `static agendar(st: Dictionary, x: Dictionary) -> void` — Agrega una secuela pendiente manteniendo la lista ordenada por semana de vencimiento.
+- `static anotar_diario(st: Dictionary, x: Dictionary, maximo: int) -> void` — Anota en el diario de las noches (lo último al final), con tope.
+- `static efecto(m: MotorTurno, ind: String, delta: float) -> void` — Aplica un cambio de aprobación (nacional) o de otro indicador, con su motivo («una noche en La Moneda», en español: no cambia con el idioma).
+- `static resolver(m: MotorTurno, n: NocheMoneda, st: Dictionary, sem: int) -> void` — Resuelve las secuelas que vencen esta semana (o antes) y anota cada resultado en st["sec"] y en el diario.
+- `static info(m: MotorTurno, tipo: String) -> Dictionary` — Lo que te cuenta el jefe de gabinete o un ministro: {k, id?, v?, i?, nivel?, tema?} (k: clave del texto; «*_nadie» si no hay qué contar).
 
 ## `NombresPartido` (`sim/nombres_partido.gd`)
 

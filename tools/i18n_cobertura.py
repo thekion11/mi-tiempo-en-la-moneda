@@ -103,8 +103,7 @@ FUENTES = {
                             "oposicion_ofensiva.ley_alternativa.temas.*.nombre", "oposicion_ofensiva.ley_alternativa.temas.*.descripcion",
                             "oposicion_ofensiva.alianza.opciones.*.nombre", "oposicion_ofensiva.alianza.opciones.*.descripcion",
                             "entrevistas_campana.medios.*.titulo", "entrevistas_campana.temas.*.pregunta", "entrevistas_campana.temas.*.opciones.*.texto",
-                            "campana_activa.terreno.*.nombre", "campana_activa.terreno.*.descripcion",
-                            "campana_r9.rivales.*.cargo", "campana_r9.rivales.*.perfil", "campana_r9.eventos.*.titulo", "campana_r9.eventos.*.descripcion",
+                            "campana_activa.terreno.*.nombre", "campana_activa.terreno.*.descripcion", "campana_r9.rivales.*.cargo", "campana_r9.rivales.*.perfil", "campana_r9.eventos.*.titulo", "campana_r9.eventos.*.descripcion",
                             "campana_r9.eventos.*.opciones.*.texto", "cadena_debates.sectores.nombres.*", "cadena_debates.cadena.texto_motivo",
                             "cadena_debates.cadena.motivos.*.titulo", "cadena_debates.cadena.motivos.*.descripcion", "cadena_debates.cadena.temas.*.texto",
                             "cadena_debates.cadena.temas.*.detalle", "cadena_debates.cadena.temas.*.ref", "cadena_debates.cadena.tonos.*.texto",
@@ -113,13 +112,12 @@ FUENTES = {
                             "cadena_debates.debate.texto_motivo", "cadena_debates.debate.tonos.*.texto", "cadena_debates.debate.resultados.*.texto",
                             "cadena_debates.debate.motivos.*.titulo", "cadena_debates.debate.motivos.*.descripcion", "cadena_debates.debate.temas.*.texto",
                             "cadena_debates.debate.temas.*.pregunta", "cadena_debates.debate.temas.*.lineas.*.*", "cadena_debates.debate.temas.*.respuestas.*",
-                            "cadena_debates.debate.reacciones.publico.*",
-                            "exigencia.choques.lista.*.titulo", "exigencia.choques.lista.*.texto", "exigencia.fiscal.recorte.titulo",
+                            "cadena_debates.debate.reacciones.publico.*", "exigencia.choques.lista.*.titulo", "exigencia.choques.lista.*.texto", "exigencia.fiscal.recorte.titulo",
                             "exigencia.fiscal.recorte.texto", "exigencia.fiscal.crisis_deuda.titulo", "exigencia.fiscal.crisis_deuda.texto",
                             "exigencia.fiscal.ahorro.texto_motivo", "legado.gradual.titulo_aviso", "legado.gradual.texto_aviso",
                             "sala_crisis.resultado.texto_motivo", "ley_presupuestos.rechazo.texto_motivo", "agenda.texto_premio",
-                            # §R13: retadores de las primarias internas
-                            "primarias_partido.retadores.*.perfil", "promesas_ambicion.niveles.*.nombre", "promesas_ambicion.niveles.*.descripcion"]),
+                            "primarias_partido.retadores.*.perfil", "promesas_ambicion.niveles.*.nombre", "promesas_ambicion.niveles.*.descripcion",  # §R13: retadores de las primarias internas
+                            "legado_gobierno.sellos.lista.*.nombre", "legado_gobierno.sellos.lista.*.texto", "legado_gobierno.memoria_actores.texto_motivo"]),  # §R15: sellos del legado y la memoria de aliados y enemigos
     # r12: identidad de las empresas del Estado (solo presentación; gerencias ficticias).
     "empresas_perfil.json": ("", "", ["empresas.*.corto", "empresas.*.que_hace", "empresas.*.dato", "sectores.*.que_hace",
                                       "perfiles.*.titulo", "perfiles.*.cv"]),
@@ -146,6 +144,8 @@ FUENTES = {
     "acuerdos.json": ("lista", "id", ["nombre", "tipo"]),
     # §R13: mazo de eventos de campaña con sorteo
     "campana_mazo.json": ("eventos", "id", ["titulo", "descripcion", "opciones.*.texto"]),
+    # §R15: versiones alternativas de los eventos fijos de la campaña
+    "campana_variantes.json": ("variantes", "id", ["titulo", "descripcion", "opciones.*.texto"]),
 }
 # §R9 (22-dic-2026): épocas históricas (data/epocas/, fuera de la huella). Antes la herramienta no las medía y marcaba 100 % con los
 # 506 hechos, el plebiscito de 1988, las cartas y eventos propios de época y las figuras solo en español. Se traducen los textos que ve el

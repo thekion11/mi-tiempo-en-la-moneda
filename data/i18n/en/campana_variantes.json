@@ -1,0 +1,189 @@
+{
+ "archivo": "campana_variantes.json",
+ "lista": "variantes",
+ "clave": "id",
+ "textos": {
+  "cv_entrevista1_1": {
+   "titulo": "Interview on a community radio station",
+   "descripcion": "A neighborhood radio station interviews you live, and listeners call in with complaints about transport and the price of medicine.",
+   "opciones.0.texto": "Answer every call on air",
+   "opciones.1.texto": "Invite listeners to your headquarters",
+   "opciones.2.texto": "Promise a fix live on air"
+  },
+  "cv_entrevista1_2": {
+   "titulo": "A hostile host",
+   "descripcion": "A morning show host keeps interrupting you and accuses you of improvising your platform.",
+   "opciones.0.texto": "Stay calm and explain",
+   "opciones.1.texto": "Confront the host firmly",
+   "opciones.2.texto": "Leave the set with dignity"
+  },
+  "cv_entrevista2_1": {
+   "titulo": "A leaked recording from your campaign",
+   "descripcion": "A digital outlet publishes a recording of your campaign team discussing who you would appoint to your cabinet.",
+   "opciones.0.texto": "Own the recording and explain it",
+   "opciones.1.texto": "Say it was taken out of context",
+   "opciones.2.texto": "Demand they publish it in full"
+  },
+  "cv_entrevista2_2": {
+   "titulo": "Interview with a business magazine",
+   "descripcion": "They ask how you will pay for your promises and who would be on your economic team.",
+   "opciones.0.texto": "Present a cross-party technical team",
+   "opciones.1.texto": "Commit to gradual spending",
+   "opciones.2.texto": "Avoid details until you win"
+  },
+  "cv_entrevista_tv_1": {
+   "titulo": "A viral video from your past",
+   "descripcion": "Before you even say hello, the host plays an old video of you that is going around online and asks you to comment.",
+   "opciones.0.texto": "Laugh at yourself and move on",
+   "opciones.1.texto": "Calmly explain the context",
+   "opciones.2.texto": "Ask to change the subject"
+  },
+  "cv_entrevista_tv_2": {
+   "titulo": "A panel of students",
+   "descripcion": "The show opens with a panel of high school students who ask you to introduce yourself without stock phrases.",
+   "opciones.0.texto": "Talk to them as equals",
+   "opciones.1.texto": "Recite your platform from memory",
+   "opciones.2.texto": "Ask them what they would do"
+  },
+  "cv_entrevista_tv_r2_1": {
+   "titulo": "A former adviser contradicts you",
+   "descripcion": "The host reads a statement from one of your former advisers who claims your campaign is in disarray.",
+   "opciones.0.texto": "Admit mistakes and announce changes",
+   "opciones.1.texto": "Discredit the former adviser",
+   "opciones.2.texto": "Show your campaign accounts live"
+  },
+  "cv_entrevista_tv_r2_2": {
+   "titulo": "A local resident in the studio",
+   "descripcion": "A resident invited to the set confronts you over a promise your side made and never kept.",
+   "opciones.0.texto": "Apologize without excuses",
+   "opciones.1.texto": "Explain what has changed since then",
+   "opciones.2.texto": "Commit to visiting her neighborhood"
+  },
+  "cv_franja1_1": {
+   "titulo": "TV slot: a spot filmed on the street",
+   "descripcion": "Your team suggests spending less and filming the first spot on phones, out among people.",
+   "opciones.0.texto": "Film it on the street with locals",
+   "opciones.1.texto": "Pay for a professional production",
+   "opciones.2.texto": "A spot that pokes fun at yourself"
+  },
+  "cv_franja1_2": {
+   "titulo": "TV slot: who appears with you?",
+   "descripcion": "You must decide who joins you in your first spot in the free TV slot.",
+   "opciones.0.texto": "Leaders from your allied parties",
+   "opciones.1.texto": "Ordinary people telling their story",
+   "opciones.2.texto": "A famous supporter"
+  },
+  "cv_franja2_1": {
+   "titulo": "TV slot: they copied your idea",
+   "descripcion": "In the last week of TV slots, another campaign airs a spot almost identical to yours.",
+   "opciones.0.texto": "Reply with a calm new spot",
+   "opciones.1.texto": "Call out the copy in your spot",
+   "opciones.2.texto": "Ignore it and keep your spot"
+  },
+  "cv_franja2_2": {
+   "titulo": "TV slot: your volunteers up front",
+   "descripcion": "You are closing out the TV slots and your volunteers ask for the last spot to be about them.",
+   "opciones.0.texto": "A spot featuring your volunteers",
+   "opciones.1.texto": "A summary of your key promises",
+   "opciones.2.texto": "An appeal to undecided voters"
+  },
+  "cv_cabildo_1": {
+   "titulo": "Town hall at a fishing cove",
+   "descripcion": "Small-scale fishers greet you angry about fishing quotas and the neglected pier.",
+   "opciones.0.texto": "Promise to fix the pier",
+   "opciones.1.texto": "Set up a working group with the cove",
+   "opciones.2.texto": "Promise to review the quotas"
+  },
+  "cv_cabildo_2": {
+   "titulo": "Town hall at a neighborhood center",
+   "descripcion": "In a working-class neighborhood they ask for more streetlights, a nearby clinic and police presence.",
+   "opciones.0.texto": "Promise a new clinic",
+   "opciones.1.texto": "Prioritize quick streetlight fixes",
+   "opciones.2.texto": "Arrive with press and cameras"
+  },
+  "cv_debate_radio_1": {
+   "titulo": "Health",
+   "descripcion": "The host opens with health: how will you shorten hospital waiting lists?",
+   "opciones.0.texto": "Attack the current record with data",
+   "opciones.1.texto": "Propose a plan with all providers",
+   "opciones.2.texto": "Tell the story of a patient you met"
+  },
+  "cv_debate_radio_2": {
+   "titulo": "Housing",
+   "descripcion": "First question: many families live doubled up with relatives. What will you do about housing?",
+   "opciones.0.texto": "Commit to building targets",
+   "opciones.1.texto": "Sort out land and permits first",
+   "opciones.2.texto": "Call for a deal with municipalities"
+  },
+  "cv_debate_radio_r2_1": {
+   "titulo": "Pensions",
+   "descripcion": "A retiree calls the show and asks when her pension will go up.",
+   "opciones.0.texto": "Give her realistic timelines",
+   "opciones.1.texto": "Blame previous governments",
+   "opciones.2.texto": "Promise an immediate increase"
+  },
+  "cv_debate_radio_r2_2": {
+   "titulo": "Education",
+   "descripcion": "A teacher calls in and challenges you: how will you stop violence in classrooms?",
+   "opciones.0.texto": "Propose support for teachers",
+   "opciones.1.texto": "Promise tougher penalties",
+   "opciones.2.texto": "Say it is up to each school"
+  },
+  "cv_debate_final_1": {
+   "titulo": "Jobs",
+   "descripcion": "The moderator asks: how will you create formal jobs in the regions with the highest unemployment?",
+   "opciones.0.texto": "Promise immediate public investment",
+   "opciones.1.texto": "Propose hiring incentives",
+   "opciones.2.texto": "Criticize the front-runner's record"
+  },
+  "cv_debate_final_2": {
+   "titulo": "Cost of living",
+   "descripcion": "Opening question: families can't make ends meet. What will you do about prices?",
+   "opciones.0.texto": "Announce help with utility bills",
+   "opciones.1.texto": "Say there are no magic solutions",
+   "opciones.2.texto": "Propose a pact with producers"
+  },
+  "cv_debate_final_r2_1": {
+   "titulo": "Migration",
+   "descripcion": "Second round: how will you bring order to migration in the north while respecting rights?",
+   "opciones.0.texto": "Promise immediate border control",
+   "opciones.1.texto": "Propose a deal with neighboring countries",
+   "opciones.2.texto": "Prioritize registering those already here"
+  },
+  "cv_debate_final_r2_2": {
+   "titulo": "Water and drought",
+   "descripcion": "Second round: what will you do about the drought hitting farming valleys?",
+   "opciones.0.texto": "Announce desalination plants",
+   "opciones.1.texto": "Bring irrigators and communities together",
+   "opciones.2.texto": "Acknowledge the limits and prioritize"
+  },
+  "cv_debate_final_r3_1": {
+   "titulo": "Regions",
+   "descripcion": "Last round: the moderator gives you one minute to speak to the regions.",
+   "opciones.0.texto": "Promise more power to regional governments",
+   "opciones.1.texto": "Recall what you saw on the road",
+   "opciones.2.texto": "Contrast with the front-runner's centralism"
+  },
+  "cv_debate_final_r3_2": {
+   "titulo": "Integrity",
+   "descripcion": "Final minute: why should people trust you to govern honestly?",
+   "opciones.0.texto": "Commit to publishing your daily schedule",
+   "opciones.1.texto": "Point to your clean record",
+   "opciones.2.texto": "Call for national unity"
+  },
+  "cv_cierre_1": {
+   "titulo": "Closing rally in the rain",
+   "descripcion": "A storm front threatens your final rally and your team needs a decision today.",
+   "opciones.0.texto": "Keep the rally outdoors",
+   "opciones.1.texto": "Move it to an indoor gym",
+   "opciones.2.texto": "Switch to a livestream"
+  },
+  "cv_cierre_2": {
+   "titulo": "Closing in your hometown",
+   "descripcion": "Your team proposes ending the campaign in your hometown instead of the capital.",
+   "opciones.0.texto": "Close in your hometown",
+   "opciones.1.texto": "Close in the capital with everyone",
+   "opciones.2.texto": "A caravan through several cities"
+  }
+ }
+}
