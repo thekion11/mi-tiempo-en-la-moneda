@@ -1,7 +1,7 @@
 class_name PanelPartido
 extends RefCounted
-## Partido estructurado de la etapa previa (docs/DECISIONES.md §EB; sim/partido_estructura.gd): estilo de la directiva central, militancia
-## y cabeza de lista por región. Solo presentación: todo pasa por motor.mod.partido.
+## Partido estructurado de la etapa previa (docs/DECISIONES.md §EB; sim/partido_estructura.gd): estilo de la directiva central y militancia
+## (el cabeza de lista por región se elige en PanelInscripcion desde la ronda 12). Solo presentación: todo pasa por motor.mod.partido.
 
 
 static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
@@ -34,36 +34,6 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			b.pressed.connect(func() -> void: hacer.call("directiva", "", String(k), Idioma.t("Elegiste la %s.") % String(dirs[k]["nombre"]).to_lower()))
 			col.add_child(b)
-	var figs: Dictionary = cfg["figuras"]
-	var nombres := {}
-	for r in motor.regiones.catalogo:
-		nombres[String(r["id"])] = NombreRegion.largo(String(r["nombre"]))
-	var filas := FilasUI.col(6)
-	for rid in motor.mod.previa.regiones():
-		var id := String(rid)
-		if motor.mod.previa.lista(id).is_empty():
-			continue
-		var actual := po.figura(id)
-		var fila := HBoxContainer.new()
-		fila.name = "Figura_" + id
-		fila.add_theme_constant_override("separation", 4)
-		var info := VBoxContainer.new()
-		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		for et in [Tema.etiqueta_corta(String(nombres.get(id, id)), 13, Tema.TEXTO, true), Tema.etiqueta_corta(String(figs[actual]["nombre"]) if actual != "" else Idioma.t("sin cabeza de lista"), 11, Tema.TEXTO_SUAVE)]:
-			et.clip_text = true
-			et.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-			info.add_child(et)
-		fila.add_child(info)
-		if abierta:
-			for par in [["local", Idioma.t("Local")], ["nacional", Idioma.t("Rostro")], ["dirigente", Idioma.t("Dirig.")]]:
-				var tipo := String(par[0])
-				var b := Tema.boton(String(par[1]), Tema.ORO if actual == tipo else FilasUI.HONDO, Tema.TINTA if actual == tipo else Tema.TEXTO, 12, 44)
-				Ajustes.fijar_ancho(b, 62.0)
-				b.disabled = actual == tipo
-				b.pressed.connect(func() -> void: hacer.call("figura", id, tipo, Idioma.t("%s encabeza la lista de %s.") % [String(figs[tipo]["nombre"]), String(nombres.get(id, id))]))
-				fila.add_child(b)
-		filas.add_child(fila)
-	if filas.get_child_count() > 0:
-		col.add_child(Tema.etiqueta(Idioma.t("Cabeza de lista por región (rostros nacionales: hasta %d, cuestan capital):") % int(cfg["max_rostros_nacionales"]), 12, Tema.TEXTO))
-		col.add_child(FilasUI.tarjeta(filas))
+	if motor.mod.previa.hay_previa():  # R12: el cabeza de lista se elige en la fila de cada región de las candidaturas parlamentarias
+		col.add_child(Tema.etiqueta(Idioma.t("Rostros nacionales en tus listas: %d de %d. El cabeza de lista se elige en cada región de las candidaturas parlamentarias.") % [int(v["rostros"]), int(cfg["max_rostros_nacionales"])], 11, Tema.TEXTO_SUAVE))
 	return col

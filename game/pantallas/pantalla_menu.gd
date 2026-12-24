@@ -4,7 +4,7 @@ extends Control
 signal nueva
 signal continuar
 signal repetir
-signal desafio(partido: Dictionary, semilla: int)  # desafío de la semana (idea 8 del dueño)
+signal desafio(partido: Dictionary, semilla: int)  # desafío de la semana (idea 8 del dueño) y modo historia (ronda 13): partido escrito y semilla fija
 signal gobernar  # R2-interfaz: «Saltar al gobierno», partida que empieza en la semana 1 de gobierno (InicioRapido)
 signal muestra  # Fondo Audiovisual, punto 2: partida de muestra en el año 3 (PartidaMuestra)
 
@@ -22,7 +22,10 @@ const AVISO_FICCION := "Obra de ficción satírica: los nombres parodiados no re
 func _ready() -> void:
 	## Dirección visual v4 (lienzo de Claude Design, artboard «Menú principal»): insignia, cinta tricolor,
 	## motas de ambiente, botón principal con halo y secundarios en grilla. Mismos textos y acciones que antes.
-	add_child(Tema.fondo_hero("politica", 0.78, 0.22, ArtePropio.pantalla("menu", "res://game/arte/marca/portada.jpg")))  # portada nueva (vector plano); si falta, usa la de la categoría
+	var fondo := Tema.fondo_hero("politica", 0.78, 0.22, ArtePropio.pantalla("menu", "res://game/arte/marca/portada.jpg"))  # portada nueva (vector plano); si falta, usa la de la categoría
+	add_child(fondo)
+	if fondo.has_node("Ilustracion"):
+		ActosFin.acercar(fondo.get_node("Ilustracion") as Control, 9.0)
 	add_child(Particulas.new())
 	var col := VBoxContainer.new()
 	col.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -38,7 +41,9 @@ func _ready() -> void:
 	add_child(col)
 	var marca := HBoxContainer.new()
 	marca.add_theme_constant_override("separation", 10)
-	marca.add_child(Barras.insignia())
+	var ins := Barras.insignia()
+	VidaIconos.insignia(ins)
+	marca.add_child(ins)
 	var sup := Tema.etiqueta_corta("SIMULADOR POLÍTICO POR TURNOS", 11, Tema.ORO, true)
 	sup.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	marca.add_child(sup)
@@ -50,7 +55,8 @@ func _ready() -> void:
 	col.add_child(marca)
 	col.add_child(Tema.etiqueta_corta("Mis Años\nen La Moneda", 46, Tema.TEXTO, true))  # 46 pt: no necesita crecer con «Texto grande»
 	col.add_child(_cinta())
-	col.add_child(Tema.etiqueta("Funda tu partido, gana la elección y gobierna cuatro años, una semana por turno.", 14, Tema.TEXTO_SUAVE))
+	if not Tema.pantalla_baja():  # teléfono bajo: la fila del modo historia (ronda 13) ocupa su lugar y el aviso legal sigue a la vista
+		col.add_child(Tema.etiqueta("Funda tu partido, gana la elección y gobierna cuatro años, una semana por turno.", 14, Tema.TEXTO_SUAVE))
 	var esp := Control.new()
 	esp.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.add_child(esp)
@@ -77,15 +83,25 @@ func _ready() -> void:
 			c.add_theme_stylebox_override(e, Tema.caja_degradada(Color("#1B4F78") if e == "normal" else Color("#22608F"), Color("#0F2F4A"), 25, Color("#4C84AE"), 2))
 		c.pressed.connect(func() -> void: continuar.emit())
 		col.add_child(c)
-	var rp := Tema.boton_secundario(tr("Partida rápida (como la última vez)") if hay_ultima else tr("Partida rápida"))
+	var mh := Tema.boton_secundario(Idioma.t("Modo historia: un año con objetivos"), Tema.ORO)  # ronda 13 («Súmalas todas»): escenarios de un año
+	mh.name = "ModoHistoria"
+	mh.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mh.pressed.connect(func() -> void:
+		var ph := PantallaHistoria.new()
+		ph.datos = datos
+		ph.hay_guardado = hay_guardado
+		ph.jugar.connect(func(p: Dictionary, s: int) -> void: desafio.emit(p, s))  # misma vía que el desafío: partido escrito y semilla fija
+		add_child(ph))
+	col.add_child(mh)
+	var rp := Tema.boton_secundario(tr("Partida rápida (como la última)") if hay_ultima else tr("Partida rápida"))
 	rp.pressed.connect(func() -> void: repetir.emit())
 	rp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var fila_rp := HBoxContainer.new()  # «Colección» (finales y logros, mejora 3 del estudio de mercado) junto a la partida rápida: no agrega una fila
+	var fila_rp := HBoxContainer.new()  # «Enciclopedia» (cartas, épocas, glosario y la colección de finales y logros) junto a la partida rápida: no agrega una fila
 	fila_rp.add_theme_constant_override("separation", 8)
 	fila_rp.add_child(rp)
-	var colec := Tema.boton_secundario("Colección", Tema.ORO)
-	colec.name = "Coleccion"
-	colec.pressed.connect(func() -> void: add_child(GaleriaFinales.crear(datos["leyes"])))
+	var colec := Tema.boton_secundario("Enciclopedia", Tema.ORO)
+	colec.name = "Enciclopedia"
+	colec.pressed.connect(func() -> void: PantallaEnciclopedia.abrir(self, datos))
 	fila_rp.add_child(colec)
 	col.add_child(fila_rp)
 	var ds := Tema.boton_secundario(Idioma.t("Desafío de la semana"), Tema.ORO)  # idea 8 del dueño: mismas condiciones para todos esta semana

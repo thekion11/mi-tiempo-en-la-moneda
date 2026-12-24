@@ -22,6 +22,8 @@ var seleccion: String = "":
 			queue_redraw()
 var obras: Dictionary = {}  # id -> cantidad de obras en curso
 var obra_tipo: Dictionary = {}  # id -> ícono de la obra de la región (CapasMapa.tipo_obra, §FB #128)
+var obra_avance: Dictionary = {}  # id -> fracción (0 a 1) de su obra más avanzada: anillo del marcador (ObrasVista, ronda 12)
+var obra_hito: Dictionary = {}  # id -> true: una obra de la región cambió de etapa esta semana (onda dorada en el marcador)
 var invierno: bool = false  # junio a agosto: nieve en la cordillera (MapaDecor.capa_base, §FB #130)
 var islas: Dictionary = {}  # Rapa Nui y Juan Fernández (data/geo/regiones_mapa.json › islas): recuadros (#124)
 var bastion: String = ""
@@ -56,7 +58,8 @@ var enlace: Control:  # tarjeta de la región elegida: la maqueta la une con una
 		if v != null and not v.item_rect_changed.is_connected(queue_redraw):  # el riel lo reasigna en cada actualización
 			v.item_rect_changed.connect(queue_redraw)
 		queue_redraw()
-var _segs_tendencia: Dictionary = {}  # signo -> segmentos de las regiones que suben o bajan (caché de la capa viva)
+var _trazos: Dictionary = {}  # signo -> TrazoTendencia: contornos de las regiones que suben (+1) o bajan (-1)
+var _segs_pendientes: Dictionary = {}  # signo -> segmentos recién calculados que aún no pasan a la malla
 var _segs_clave := Vector4(-2, -2, -2, -2)
 var _segs_de: Dictionary = {}  # la tendencia con que se armó la caché (se reasigna al cambiar)
 var _zoom := MapaZoom.new()  # acercar y desplazar (pedido del usuario del 27-nov); se compone con la cámara

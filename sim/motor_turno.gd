@@ -123,8 +123,8 @@ func ejecutar_amanecer() -> void:  # Paso 1: regenera movimientos y aplica la di
 	if estado.etapa == "campana":
 		regiones.revertir_a_base(estado, float(catalogo_leyes["campana"]["reversion_semanal"]))
 	if estado.etapa != "gobierno":
-		if estado.etapa == "oposicion":
-			mandato.amanecer_oposicion()
+		if estado.etapa == "oposicion": mandato.amanecer_oposicion()
+		mod.previa.amanecer()  # etapa previa (§R12-aprobacion): la aprobación también se mueve (reversión a la base y clima de la precampaña)
 		movimientos.fijar_movimientos()
 		return
 	var d: Dictionary = catalogo_leyes["dinamica"]
@@ -165,7 +165,7 @@ func cerrar_turno() -> void:  # Pasos 7 y 8: votaciones, obras, crisis y avance 
 	fx.reiniciar_motivos()
 	votaciones_semana = []
 	if estado.etapa == "gobierno":
-		votaciones_semana = cartas.resolver_proyectos() + mod.exigencia.premiar_agenda(agenda.avanzar())  # leyes de la mano y de la agenda legislativa (§R7: con premio)
+		votaciones_semana = mod.tabla.cerrar_semana()  # leyes de la mano y de la agenda legislativa, por la tabla y las comisiones (r17)
 		sectra.avanzar()
 		resumen["leyes"] = votaciones_semana
 		resumen["obras_terminadas"] = obras.avanzar(estado, estado.dias_por_turno, fx.aplicar_efecto, fx.marcar_cumplida).size()

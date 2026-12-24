@@ -54,6 +54,7 @@ static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_eve
 	var banner := PanelContainer.new()
 	banner.add_theme_stylebox_override("panel", Tema.caja(Color("#12395A"), 12, Color("#2B5D86"), 1))
 	var lin_ev := Tema.etiqueta(texto_evento, 12, Tema.TEXTO)
+	lin_ev.offset_right = 0.0  # sin ancho previo (Tema.etiqueta): si cambia de una a dos líneas, el mapa se acomoda y se pinta dos veces
 	lin_ev.max_lines_visible = 2  # un título de consecuencia largo con letra ×1,5 no empuja el panel fuera de la pantalla
 	lin_ev.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	banner.add_child(lin_ev)
@@ -65,7 +66,7 @@ static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_eve
 	var obras_n: Dictionary = {}
 	for o in motor.estado.obras_en_curso:
 		obras_n[o["region"]] = int(obras_n.get(o["region"], 0)) + 1
-	pn.configurar(geo, regiones, motor.estado.aprobacion_regional, obras_n)
+	pn.configurar(geo, regiones, motor.estado.aprobacion_regional, obras_n, ObrasVista.avance_por_region(motor.estado))
 	TerritorioEpoca.aplicar(pn._mapa, motor)  # R2: territorio de la época
 	return vn
 

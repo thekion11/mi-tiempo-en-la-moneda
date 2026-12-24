@@ -58,9 +58,12 @@ func construir() -> void:
 		var b := Tema.boton(t[1], Tema.ORO if pestana == t[0] else Tema.PANEL, Tema.TINTA if pestana == t[0] else Tema.TEXTO, 12, 44)
 		b.custom_minimum_size.x = maxf(Tema.TACTIL, Tema.fuente_titulo().get_string_size(String(t[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 28.0)
 		b.pressed.connect(func() -> void:
+			var ids := tabs.map(func(x: Array) -> String: return x[0])
+			var hacia := signf(float(ids.find(t[0]) - ids.find(pestana)))
 			pestana = t[0]
 			UltimoPanel.anotar_pestana(pestana)  # #20
-			reconstruir())
+			reconstruir()
+			if hacia != 0.0: TransicionVista.entrar(_zona, Vector2(TransicionVista.PASO_LATERAL * hacia, 0.0)))  # entra desde el lado al que se navega
 		fila.add_child(b)
 	add_child(HojasGestion.fila(motor, avisar, cambio))  # Hacienda, Mundo y Partido: menús propios
 	var desliz := ScrollContainer.new()

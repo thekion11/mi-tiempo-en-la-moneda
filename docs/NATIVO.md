@@ -134,6 +134,7 @@ Varias clases pueden convivir en la misma biblioteca (`nativo/src/`), así que a
 | Módulo | µs/semana (GDScript) | Comentario |
 |---|---|---|
 | ~~Tendencia de redes~~ (`sim/tendencia_redes.gd › semana`) | ~45 → ~30 | **Hecho** (`NucleoTendencia`): sirve de ejemplo corto del patrón |
+| ~~Elección del muro de redes~~ (`sim/motor_redes.gd › _elegir`) | ~1 % de las instrucciones | **Hecho** (`NucleoTendencia.elegir_muro`, versión 2, r14): sortea con el mismo `RandomNumberGenerator`; si habría que ordenar las publicaciones viejas (casi nunca) devuelve null y sigue GDScript con la misma semilla |
 | ~~Voces regionales~~ (`sim/voz_regional.gd › _pase`) | ~55 | **Hecho** (`NucleoVoz`) salvo delegados y declaraciones (ver `docs/RENDIMIENTO.md › Ronda 10: personajes y voces`) |
 | ~~Personajes con profundidad~~ (`hechos_personajes.gd`, `deriva_personajes.gd`, `arcos_personajes.gd › _buscar`) | ~150 → ~100 | **Hecho** (`NucleoPersonajes`): lo que toca otros módulos se pide de vuelta a GDScript con `Object.call` (ver abajo) |
 | Cadena nacional y debates | ~45 | Lectores del registro por tipo |

@@ -228,11 +228,18 @@ static func aplicar_choque(motor: MotorTurno, partido_ini: Dictionary) -> void:
 	## Empuje único a la economía de una partida de desafío (p. ej. «Cobre a la baja»), leído del partido guardado: sin desafío,
 	## o sin «economia», no hace nada (las partidas normales y las pruebas de oro no cambian). Ids desconocidos se ignoran.
 	var d: Variant = partido_ini.get("desafio")
-	if not (d is Dictionary) or not ((d as Dictionary).get("economia") is Dictionary):
+	if d is Dictionary:
+		empujar(motor, (d as Dictionary).get("economia"))
+
+
+static func empujar(motor: MotorTurno, eco: Variant) -> void:
+	## Suma a la economía los deltas {id: número} (desafío de la semana y modo historia) y deja el primer punto de la serie con el
+	## empuje. Sin diccionario, vacío o con ids desconocidos o números no finitos, no hace nada con ellos.
+	if not (eco is Dictionary):
 		return
 	var deltas := {}
-	for id in d["economia"]:
-		var v: Variant = d["economia"][id]
+	for id in eco:
+		var v: Variant = eco[id]
 		if ((v is float) or (v is int)) and is_finite(float(v)) and motor.economia.tiene(String(id)):
 			deltas[String(id)] = float(v)
 	if deltas.is_empty():
