@@ -20,6 +20,7 @@ const MODULO := "tabla"
 const CLAVE := "tabla"
 const GOB := "*"
 const _NADA := {}
+const _NADA_A: Array = []
 
 var _ref: WeakRef
 
@@ -30,7 +31,15 @@ func _init(p_motor: MotorTurno) -> void:
 
 func cfg() -> Dictionary:
 	## leyes.json › tabla_congreso ({} si no existe: el módulo queda apagado).
-	return (_ref.get_ref() as MotorTurno).catalogo_leyes.get("tabla_congreso", _NADA)
+	var cl: Dictionary = (_ref.get_ref() as MotorTurno).catalogo_leyes
+	if not is_same(cl, _cfg_de):  # se pide ~13 veces por semana: la sección se busca una vez por catálogo
+		_cfg_de = cl
+		_cfg = cl.get("tabla_congreso", _NADA)
+	return _cfg
+
+
+var _cfg_de: Variant = null
+var _cfg: Dictionary = {}
 
 
 func activo() -> bool:
@@ -199,11 +208,8 @@ func abuso(sem: int = -1) -> float:
 func urgencias_recientes(sem: int = -1) -> int:
 	## Urgencias (suma o discusión inmediata) que pusiste en las últimas `abuso.ventana` semanas (`sem`: la semana, si ya se leyó).
 	var desde := (_sem() if sem < 0 else sem) - int(cfg()["abuso"]["ventana"])
-	var n := 0
-	for s in estado().get("urg", []):
-		if int(s) > desde:
-			n += 1
-	return n
+	var urg: Array = estado().get("urg", _NADA_A)
+	return urg.size() - urg.bsearch(desde, false)  # se anotan en orden de semana: las posteriores a `desde` son las del final
 
 
 func _leer_urgencias(st: Dictionary, sem: int) -> void:

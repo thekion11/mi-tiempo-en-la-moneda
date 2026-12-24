@@ -2332,3 +2332,13 @@ Lo que pesa en el replay fue poco (+3,9 % de instrucciones por semana sobre main
 **Pendiente:** el «peor» de `test_rendimiento` no vuelve al de main con cambios de código: la rama reproduce 12 mandatos completos con 8,6 % más entradas cada uno. Por entrada ya cuesta menos que main; por semana queda +2,7 %. Si el tope de 400 ms sigue fallando en el CI, las opciones son del dueño: subir el tope (como se hizo con el del turno el 7 y el 15-dic) o medir el replay por entrada.
 
 **Resuelto (dueño, 23-dic-2026: «Subir a 450 ms»):** `TOPE_REPRODUCIR_MS` pasa de 400 a 450 ms. En el CI la rama midió 413 ms (main en el mismo momento 295 ms en una máquina más rápida); el turno sigue bajo su tope (1,84 ms contra 2,0). La causa es de juego: con los árboles de §R14 el bot fuerte ejecuta 3,8 cartas por semana contra 2,5 en main. Reproducir sin instantánea solo se usa si falla la instantánea, que carga en 27-37 ms.
+
+## R14-unión con main (4): después del PR #276 (24-dic-2026)
+
+Dueño, 23-dic-2026: «sigue hasta terminar y unir a main». Ajustes que pidió la unión con la revisión (rondas 12 a 14, PR #276), solo en mecánicas de r14:
+- **Equilibrio de la aprobación** (`equilibrio_aprobacion › sobre_ancla` 7 → 17): el #276 bajó `dinamica › ancla_base` de 29 a 19. Con 7, el nivel quedaba en 26 y los choques entre ministros no salían nunca en partidas de bots. Con 17 queda en 36, el mismo nivel con que se calibraron. Medido con bots: aprobación final media 48 (humano) y 46 (codicioso), sin cambio frente a 7.
+- **Choques entre ministros:** ya no esperan una ficha del cupo cuando la aprobación está alta (`ritmo.hay_lugar(CUPO)`). Siguen gastando su cuota «choque» (0,08) y la ficha al abrirse. Con la reserva de contenido del #276 las fichas casi nunca alcanzaban y los choques quedaban en 0.
+- **Cupo de eventos:** agenda 0,40 → 0,44, estado 0,08 → 0,06, exterior 0,09 → 0,07. La reserva (0,20) no se toca, porque sostiene las cadenas de `test_contenido_vivo`. Resultado: ritmo 0,99, agendas del elenco 10 a 14 por mandato.
+- **Tabla del Congreso:** `desfavorable › recargo_max` 0,05 → 0,10 y `congelar › base` 0,20 → 0,30. Con el #276 el Congreso aprobaba 84 % (main sola: 79,8 %) y la banda de diseño de `test_congreso_banda` es 55-80 %. Ahora aprueba 77 %, contando como caído también el proyecto que la comisión archiva.
+- **Pruebas:** `test_choques_ministros` nunca fija la aprobación bajo la línea de crisis + 3 (bajo ella el gobierno cae y no hay choques). `test_congreso_banda` cuenta los archivos de la tabla (r17) como proyectos caídos.
+- **Rendimiento** (mismo resultado): `ReglasVigentes` compara siempre los poderes temporales en efecto. La tabla lee su configuración una vez por catálogo y cuenta las urgencias recientes con búsqueda binaria.

@@ -24,7 +24,7 @@ var _hay_firma := false
 # temporales (§R14 de main), el hash como antes.
 var _f_fuentes: Array = [null, null, null]
 var _f_tam := PackedInt32Array([-1, -1, -1])
-var _f_temp := false  # la última consulta tenía poderes temporales (cambian sin invalidar(): siempre se compara la firma)
+var _f_temp: Array = []  # los poderes temporales en efecto en la última consulta (cambian sin invalidar(): se comparan siempre)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -73,13 +73,14 @@ func _todas() -> Dictionary:
 	var vacio := vig.is_empty() and nod.is_empty() and com.is_empty() and not temp  # lo común (los bots no compran nodos ni investigan)
 	if vacio and _hay_firma and _sin_fuentes:
 		return _cache  # sin fuentes la suma es {} y no hace falta la firma: se pregunta ~14 veces por semana (§R12-R14 rendimiento)
-	if _hay_firma and not vacio and not temp and not _f_temp and is_same(vig, _f_fuentes[0]) and is_same(nod, _f_fuentes[1]) \
+	var ft: Array = _m.mod.maestria.firma_temporales() if temp else _VACIA  # poderes en efecto (cambian con la semana: se comparan siempre)
+	if _hay_firma and not vacio and not _sin_fuentes and ft == _f_temp and is_same(vig, _f_fuentes[0]) and is_same(nod, _f_fuentes[1]) \
 			and is_same(com, _f_fuentes[2]) and vig.size() == _f_tam[0] and nod.size() == _f_tam[1] and com.size() == _f_tam[2]:
-		return _cache  # r14: los mismos contenedores, sin invalidar() ni poderes temporales: no cambiaron
+		return _cache  # r14: los mismos contenedores, sin invalidar() y los mismos poderes en efecto: no cambiaron
 	_f_fuentes = [vig, nod, com]
 	_f_tam = PackedInt32Array([vig.size(), nod.size(), com.size()])
-	_f_temp = temp
-	var f := 0 if vacio else hash([vig, nod, com, _m.mod.maestria.firma_temporales() if temp else []])
+	_f_temp = ft
+	var f := 0 if vacio else hash([vig, nod, com, ft])
 	if _hay_firma and not vacio and not _sin_fuentes and f == _firma:
 		return _cache
 	var suma := {}

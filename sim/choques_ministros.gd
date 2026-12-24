@@ -98,7 +98,7 @@ func abrir_semana(ocurridos: Array) -> Array[Dictionary]:
 	if not espera and u >= _cota(_m, c["prob"]):  # la cota (sin armar los partidos del gabinete) basta la mayoría de las semanas
 		return nada
 	var bajo := _m.estado.ind("aprobacion") < EquilibrioAprobacion.umbral(_m.catalogo_leyes, c["prob"]["umbral_rel"])  # con la aprobación baja no espera ficha (sí la gasta)
-	if not _m.mod.crisis_gab.cambio().is_empty() or not _m.eventos.ritmo.hay_lugar(CUPO, not bajo):
+	if not _m.mod.crisis_gab.cambio().is_empty() or not _m.eventos.ritmo.hay_lugar(CUPO):
 		return nada  # con un cambio de gabinete en curso nadie se pelea en público, ni con otro conflicto abierto o la cuota de conflictos al día (ritmo)
 	if not espera and u >= probabilidad():
 		return nada
