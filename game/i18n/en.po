@@ -18174,3 +18174,6 @@ msgstr "Micronesia"
 
 msgid "Polinesia"
 msgstr "Polynesia"
+
+msgid "Esa versión de la reforma no existe: elige una sola reelección o sin límite."
+msgstr "That version of the reform does not exist: choose a single re-election or no limit."
