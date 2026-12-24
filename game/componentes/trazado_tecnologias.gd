@@ -65,6 +65,21 @@ func _profundidad(id: String, pila: Array) -> int:
 	return p
 
 
+func vecinas(id: String, llegan: bool) -> Array[String]:
+	## Otras ramas de las que `id` necesita algo (llegan) o a las que ayuda: una marca por cada una en el borde del nodo, en este orden.
+	var r: Array[String] = []
+	for o in orden:
+		var une: bool = (tecs[id]["req"] as Array).has(o) if llegan else (tecs[o]["req"] as Array).has(id)
+		if une and tecs[o]["rama"] != tecs[id]["rama"] and not r.has(tecs[o]["rama"]):
+			r.append(tecs[o]["rama"])
+	return r
+
+
+static func marca_x(ancho: float, i: int, llegan: bool) -> float:
+	## Centro de la marca `i`: las de llegada desde la izquierda del borde de arriba; las de salida desde la derecha del de abajo.
+	return 13.0 + 18.0 * float(i) if llegan else ancho - 13.0 - 18.0 * float(i)
+
+
 func cabe(ancho: float, min_nodo: float, cols: int) -> bool:
 	## Reparte en `cols` columnas por rama y dice si cada nodo queda con al menos `min_nodo` de ancho (su palabra más larga).
 	bloques = clampi(floori((ancho + SEPARA) / maxf(350.0, min_nodo * float(cols) + 60.0)), 1, mini(BLOQUES, maxi(1, ramas.size())))
@@ -159,31 +174,54 @@ func _rutas() -> void:
 	_carriles.clear()
 	_pistas.clear()
 	_n_carriles = 0
-	var tramos: Dictionary = {}  # "bloque|origen" -> [desde, hasta] en orden vertical
-	for id in orden:
-		for r in tecs[id]["req"]:
-			var e := {"de": r, "a": id, "cruza": tecs[r]["rama"] != tecs[id]["rama"], "via": _via(r, id)}
-			aristas.append(e)
-			if int(e["via"]) != -2 or _col[r] != _col[id]:
-				if int(e["via"]) != _col[r]:
-					_pista(_franja(r), int(_fila[r]) + 1, r)
-				if int(e["via"]) != _col[id]:
-					_pista(_franja(id), int(_fila[id]), r)
-			if int(e["via"]) == -1:
-				var k := "%d|%s" % [_bloque(id), r]
-				var y1 := _franja(r) * 1000 + int(_fila[r]) + 1
-				var y2 := _franja(id) * 1000 + int(_fila[id])
-				var t: Array = tramos.get(k, [y1, y1])
-				tramos[k] = [mini(t[0], y2), maxi(t[1], y2)]
-	var claves := tramos.keys()
-	claves.sort_custom(func(a: String, b: String) -> bool: return tramos[a][0] < tramos[b][0] or (tramos[a][0] == tramos[b][0] and a < b))
-	for k in claves:
-		var carril := 0
-		while claves.any(func(o: String) -> bool: return _carriles.get(o, -1) == carril and o.get_slice("|", 0) == k.get_slice("|", 0) \
-				and tramos[o][0] <= tramos[k][1] and tramos[k][0] <= tramos[o][1]):
-			carril += 1
-		_carriles[k] = carril
-		_n_carriles = maxi(_n_carriles, carril + 1)
+	var tramos: Dictionary = {}  # "bloque|origen|cruza" -> {desde, hasta, nodos}: lo que baja por el carril de la izquierda
+	for cruza in [false, true]:  # primero las de la misma rama: quedan más cerca de sus nodos
+		for id in orden:
+			for r in tecs[id]["req"]:
+				if (tecs[r]["rama"] != tecs[id]["rama"]) == cruza:
+					_ruta(r, id, cruza, tramos)
+	var fijos := 0  # carriles de las líneas que siempre se dibujan
+	for cruza in [false, true]:
+		var claves := tramos.keys().filter(func(k: String) -> bool: return k.ends_with("|x") == cruza)
+		claves.sort_custom(func(a: String, b: String) -> bool: return tramos[a]["desde"] < tramos[b]["desde"] or (tramos[a]["desde"] == tramos[b]["desde"] and a < b))
+		for k in claves:
+			var carril := fijos
+			while claves.any(func(o: String) -> bool: return _carriles.get(o, -1) == carril and _chocan(k, o, tramos, cruza)):
+				carril += 1
+			_carriles[k] = carril
+			_n_carriles = maxi(_n_carriles, carril + 1)
+		fijos = _n_carriles
+
+
+func _ruta(r: String, id: String, cruza: bool, tramos: Dictionary) -> void:
+	var e := {"de": r, "a": id, "cruza": cruza, "via": _via(r, id)}
+	aristas.append(e)
+	if int(e["via"]) != -2 or _col[r] != _col[id]:
+		_pista(_franja(r), int(_fila[r]) + 1, r)
+		_pista(_franja(id), int(_fila[id]), r)
+	if int(e["via"]) >= 0:  # baja al costado del centro de la columna, que es de las líneas directas
+		var d: Dictionary = _pistas.get_or_add("col|%s|%d" % [tecs[id]["rama"], int(e["via"])], {})
+		e["lado"] = d.get_or_add(r, d.size())
+	if int(e["via"]) == -1:
+		var y1 := _franja(r) * 1000 + int(_fila[r]) + 1
+		var y2 := _franja(id) * 1000 + int(_fila[id])
+		var t: Dictionary = tramos.get_or_add(_clave(r, id), {"desde": y1, "hasta": y1, "nodos": [r]})
+		t["desde"] = mini(t["desde"], y2)
+		t["hasta"] = maxi(t["hasta"], y2)
+		t["nodos"].append(id)
+
+
+func _clave(r: String, id: String) -> String:
+	return "%d|%s|%s" % [_bloque(id), r, "x" if tecs[r]["rama"] != tecs[id]["rama"] else "-"]
+
+
+static func _chocan(k: String, o: String, tramos: Dictionary, cruza: bool) -> bool:
+	## ¿Se verían a la vez en el mismo tramo del mismo bloque? Las que cruzan de rama solo se dibujan enteras con su nodo marcado, así que
+	## comparten carril salvo que tengan un nodo en común.
+	var a: Dictionary = tramos[k]
+	var b: Dictionary = tramos[o]
+	return k.get_slice("|", 0) == o.get_slice("|", 0) and a["desde"] <= b["hasta"] and b["desde"] <= a["hasta"] \
+			and (not cruza or a["nodos"].any(func(n: String) -> bool: return b["nodos"].has(n)))
 
 
 func _via(r: String, id: String) -> int:
@@ -264,14 +302,16 @@ func _trazar(y_canal: Dictionary, ancho_b: float) -> void:
 		for e in suyas:  # x por donde se acerca: decide por qué lado entra, para que dos líneas no lleguen al mismo punto
 			var a: Rect2 = rects[e["de"]]
 			var via := int(e["via"])
-			e["x"] = a.get_center().x if via == -2 else (x0 + 6.0 + CARRIL * float(_carriles["%d|%s" % [_bloque(id), e["de"]]]) if via == -1 \
-					else x0 + margen() + (ancho_b - margen() - AIRE) / float(_cols_rama[tecs[id]["rama"]]) * (float(via) + 0.5))
+			e["x"] = a.get_center().x if via == -2 else (x0 + 6.0 + CARRIL * float(_carriles[_clave(e["de"], id)]) if via == -1 \
+					else x0 + margen() + (ancho_b - margen() - AIRE) / float(_cols_rama[tecs[id]["rama"]]) * (float(via) + 0.5) - 13.5 - 9.0 * float(e.get("lado", 0)))
 		suyas.sort_custom(func(p: Dictionary, q: Dictionary) -> bool: return absf(p["x"] - cx) < absf(q["x"] - cx))
 		var izq := 0
 		var der := 0
 		for e in suyas:
 			var ex := cx
-			if e["x"] < cx - 1.0:
+			if e["cruza"]:
+				pass  # llega a su marca, no al centro
+			elif e["x"] < cx - 1.0:
 				izq += 1
 				ex = cx - minf(9.0 * float(izq), b.size.x * 0.5 - 14.0)
 			elif e["x"] > cx + 1.0:
@@ -279,6 +319,9 @@ func _trazar(y_canal: Dictionary, ancho_b: float) -> void:
 				ex = cx + minf(9.0 * float(der), b.size.x * 0.5 - 14.0)
 			var a: Rect2 = rects[e["de"]]
 			var ax := a.get_center().x
+			if e["cruza"]:  # de marca a marca
+				ax = a.position.x + marca_x(a.size.x, vecinas(e["de"], false).find(tecs[id]["rama"]), false)
+				ex = b.position.x + marca_x(b.size.x, vecinas(id, true).find(tecs[e["de"]]["rama"]), true)
 			var y1: float = y_pista.call(_franja(e["de"]), int(_fila[e["de"]]) + 1, e["de"])
 			var y2: float = y_pista.call(_franja(id), int(_fila[id]), e["de"])
 			var pts: Array[Vector2] = [Vector2(ax, a.end.y), Vector2(ax, y1), Vector2(e["x"], y1), Vector2(e["x"], y2), Vector2(ex, y2), Vector2(ex, b.position.y)]

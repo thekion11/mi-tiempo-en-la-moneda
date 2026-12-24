@@ -12,6 +12,8 @@ var tec: String = ""
 var estado: String = "disponible"
 var rama: String = ""
 var avance: float = 0.0
+var entradas: Dictionary = {}  # rama -> ¿listo?: requisitos que vienen de otra rama (marca en el borde de arriba)
+var salidas: Dictionary = {}  # rama -> ¿listo?: ramas a las que ayuda (marca en el borde de abajo)
 var _nombre: Label
 var _linea: Label
 var _halo: Control
@@ -116,13 +118,14 @@ func letra(tam: int) -> void:
 
 
 func alto_para(ancho: float) -> float:
-	return ARRIBA + RADIO * 2.0 + 6.0 + _alto(_nombre, ancho) + 2.0 + _alto(_linea, ancho) + 7.0
+	return ARRIBA + RADIO * 2.0 + 6.0 + alto_texto(_nombre, ancho - LADOS * 2.0) + 2.0 + alto_texto(_linea, ancho - LADOS * 2.0) + 7.0
 
 
-static func _alto(l: Label, ancho: float) -> float:
+static func alto_texto(l: Label, ancho: float) -> float:
+	## Alto que ocupa el texto en `ancho` (el de la etiqueta), cortando solo entre palabras.
 	var f := l.get_theme_font("font")
 	var tam := l.get_theme_font_size("font_size")
-	return ceilf(f.get_multiline_string_size(l.text, HORIZONTAL_ALIGNMENT_CENTER, ancho - LADOS * 2.0 - 1.0, tam, -1, TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND).y)
+	return ceilf(f.get_multiline_string_size(l.text, HORIZONTAL_ALIGNMENT_CENTER, ancho - 1.0, tam, -1, TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND).y)
 
 
 func colocar(r: Rect2) -> void:
@@ -130,7 +133,7 @@ func colocar(r: Rect2) -> void:
 	size = r.size
 	var y := ARRIBA + RADIO * 2.0 + 6.0
 	for l in [_nombre, _linea]:
-		var h := _alto(l, r.size.x)
+		var h := alto_texto(l, r.size.x - LADOS * 2.0)
 		l.position = Vector2(LADOS, y)
 		l.size = Vector2(r.size.x - LADOS * 2.0, h)
 		y += h + 2.0
@@ -145,6 +148,24 @@ func centro() -> Vector2:
 
 func _draw() -> void:
 	MarcaTecnologia.dibujar(self, centro(), RADIO, rama, estado, avance)
+	var i := 0
+	for r in entradas:  # de izquierda a derecha, sobre el borde de arriba
+		_cruce(Vector2(TrazadoTecnologias.marca_x(size.x, i, true), 0.0), r, entradas[r])
+		i += 1
+	i = 0
+	for r in salidas:  # de derecha a izquierda, sobre el borde de abajo
+		_cruce(Vector2(TrazadoTecnologias.marca_x(size.x, i, false), size.y), r, salidas[r])
+		i += 1
+
+
+func _cruce(c: Vector2, otra: String, listo: bool) -> void:
+	## Marca de una conexión con otra rama: el ícono de esa rama en un disco, lleno si el requisito ya está completo.
+	var color := MarcaTecnologia.color_rama(otra)
+	draw_circle(c, 9.0, Tema.PANEL.darkened(0.12), true, -1.0, true)
+	draw_circle(c, 7.5, color if listo else Tema.OCEANO, true, -1.0, true)
+	if not listo:
+		draw_arc(c, 7.5, 0.0, TAU, 24, color, 1.2, true)
+	MarcaTecnologia.icono(self, otra, c, 10.0, Tema.TINTA if listo else color)
 
 
 func _process(delta: float) -> void:

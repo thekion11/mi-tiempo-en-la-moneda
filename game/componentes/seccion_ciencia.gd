@@ -25,7 +25,7 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 	var col := FilasUI.col(10)
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var arbol := ArbolTecnologias.crear(motor, abrir)
-	col.add_child(Tema.etiqueta("Al terminar, cada programa desbloquea cartas y empuja la economía. Toca una tecnología para ver su detalle.", 11, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta("Al terminar, cada programa desbloquea cartas y empuja la economía. Toca una tecnología para ver su detalle y sus conexiones; el ícono en su borde avisa que se conecta con otra rama.", 11, Tema.TEXTO_SUAVE))
 	col.add_child(_atajos(arbol, sc))
 	col.add_child(arbol)
 	var nodos: Dictionary = motor.catalogo_leyes.get("puntos_habilidad", {}).get("nodos", {})
@@ -94,8 +94,7 @@ static func _abrir(raiz: Control, sc: ScrollContainer, motor: MotorTurno, id: St
 static func _arriba(motor: MotorTurno, abrir: Callable) -> Control:
 	## Cupos en uso y programas en curso: una ficha por cupo, tocable si tiene programa.
 	var mt := motor.mod.tecnologias
-	var baja := Tema.pantalla_baja() and not Disposicion.activa()  # teléfono bajo: una sola línea con las medallas, para que el árbol tenga sitio
-	var col: BoxContainer = HBoxContainer.new() if baja or Disposicion.activa() else VBoxContainer.new()
+	var col: BoxContainer = HBoxContainer.new() if Disposicion.activa() else VBoxContainer.new()
 	col.add_theme_constant_override("separation", 12 if col is HBoxContainer else 6)
 	var cupo := Tema.etiqueta(Idioma.t("En curso: %d de %s") % [mt.activos().size(), Tema.cuantos(mt.cupos(), "programa", "programas")], 13, Tema.ORO, true)
 	cupo.name = "CuposCiencia"
@@ -107,55 +106,22 @@ static func _arriba(motor: MotorTurno, abrir: Callable) -> Control:
 	fila.add_theme_constant_override("separation", 6)
 	var ids: Array = mt.activos().keys()
 	for i in range(maxi(mt.cupos(), ids.size())):
-		fila.add_child(_ficha(mt, String(ids[i]), abrir, baja) if i < ids.size() else _libre(baja))
-	if not baja:
-		fila.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		fila.size_flags_stretch_ratio = 3.0
+		if i >= ids.size():
+			fila.add_child(_libre())
+			continue
+		var f := FichaPrograma.crear(mt, String(ids[i]))
+		f.pressed.connect(func() -> void: abrir.call(String(ids[i])))
+		fila.add_child(f)
+	fila.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fila.size_flags_stretch_ratio = 3.0
 	col.add_child(fila)
 	return FilasUI.tarjeta(col, FilasUI.HONDO, Tema.ORO.darkened(0.35))
 
 
-static func _ficha(mt: MotorTecnologias, id: String, abrir: Callable, chica: bool) -> Button:
-	var t := mt.definicion(id)
-	var falta := mt.semanas_restantes(id)
-	var b := Button.new()
-	b.name = "EnCurso_" + id
-	b.custom_minimum_size = Vector2(Tema.TACTIL, 48.0)
-	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.clip_contents = true
-	for s in ["normal", "hover", "pressed"]:
-		b.add_theme_stylebox_override(s, Tema.caja(Tema.PANEL.lightened(0.14 if s == "hover" else 0.06), 12))
-	b.add_theme_stylebox_override("focus", Tema.foco())
-	var f := HBoxContainer.new()
-	f.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	f.offset_left = 5.0
-	f.offset_right = -4.0
-	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	f.add_theme_constant_override("separation", 6)
-	f.add_child(MarcaTecnologia.crear(String(t["rama"]), "activa", 1.0 - float(falta) / maxf(1.0, float(t["semanas"])), 34.0))
-	var c := FilasUI.col(0)
-	c.alignment = BoxContainer.ALIGNMENT_CENTER
-	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	for l in [[Idioma.t(String(t["nombre"])), 11, Tema.TEXTO, true], [Tema.cuantos(falta, "semana", "semanas"), 10, Tema.TEXTO_SUAVE, false]]:
-		var e := Tema.etiqueta_corta(l[0], Tema.tam_corta(l[1]), l[2], l[3])
-		e.clip_text = true
-		e.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		c.add_child(e)
-	f.add_child(c)
-	c.visible = not chica
-	if chica:
-		b.custom_minimum_size = Vector2(Tema.TACTIL, Tema.TACTIL)
-	b.add_child(f)
-	b.accessibility_name = "%s. %s" % [Idioma.t(String(t["nombre"])), NodoTecnologia.dicho(mt, t)]
-	b.pressed.connect(func() -> void: abrir.call(id))
-	return b
-
-
-static func _libre(chica: bool) -> Control:
+static func _libre() -> Control:
 	## Cupo sin programa: hueco punteado.
-	var l := Tema.etiqueta("Libre" if chica else "Cupo libre", 10 if chica else 11, Tema.TEXTO_SUAVE)
-	l.custom_minimum_size = Vector2(Tema.TACTIL * maxf(1.0, Ajustes.escala_texto()), Tema.TACTIL) if chica else Vector2(0.0, 48.0)
+	var l := Tema.etiqueta("Cupo libre", 11, Tema.TEXTO_SUAVE)
+	l.custom_minimum_size = Vector2(Tema.TACTIL, 48.0)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

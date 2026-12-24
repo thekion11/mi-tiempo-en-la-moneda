@@ -1,8 +1,9 @@
 class_name ArbolTecnologias
 extends Control
 ## El árbol de tecnologías (dueño, 24-dic-2026: «dejar de ser tan simplistas» y «me dejas ver el arbol de tecnologias»): un bloque por rama con
-## sus nodos por profundidad y las conexiones dibujadas entre cada requisito y lo que abre, también entre ramas. La línea se enciende (más
-## gruesa y del color de la rama) cuando el requisito está completo. Solo lee el motor; tocar un nodo llama a `abrir`.
+## sus nodos por profundidad y las conexiones dibujadas entre cada requisito y lo que abre. La línea se enciende (más gruesa y del color de la
+## rama) cuando el requisito está completo. Las que cruzan de rama se ven en reposo como una marca en cada punta (el ícono de la otra rama) y
+## su recorrido aparece al tocar, enfocar o apuntar uno de sus nodos: todas a la vez se amontonaban en el carril y no se distinguían. Solo lee el motor; tocar un nodo llama a `abrir`.
 ## La geometría es de TrazadoTecnologias y se rehace al cambiar el ancho.
 
 signal acomodado
@@ -14,7 +15,8 @@ var trazado: TrazadoTecnologias
 var nodos: Dictionary = {}  # id -> NodoTecnologia
 var recientes: Array[String] = []  # completadas desde la última vez que se abrió el árbol
 var _luz: Dictionary = {}  # id -> 0..1: cuánto se ha encendido lo que sale de ese nodo
-var _realce := ""
+var _realce := ""  # nodo marcado: con sus conexiones a la vista
+var _tocado := ""  # el último que se tocó: queda marcado al cerrar su detalle
 var _cabeceras: Dictionary = {}
 var _ancho := 0.0
 
@@ -42,12 +44,20 @@ static func crear(motor: MotorTurno, abrir: Callable) -> ArbolTecnologias:
 			var n := NodoTecnologia.crear(motor, defs[id])
 			a.nodos[id] = n
 			a._luz[id] = 1.0 if n.estado == "completa" else 0.0
-			n.pressed.connect(func() -> void: abrir.call(id))
+			n.pressed.connect(func() -> void:
+				a.marcar(id)
+				abrir.call(id))
 			n.mouse_entered.connect(a._realzar.bind(id))
 			n.mouse_exited.connect(a._realzar.bind(""))
 			n.focus_entered.connect(a._realzar.bind(id))
 			n.focus_exited.connect(a._realzar.bind(""))
 			a.add_child(n)
+	for id in a.nodos:
+		var n: NodoTecnologia = a.nodos[id]
+		for rama in a.trazado.vecinas(id, true):
+			n.entradas[rama] = (a.trazado.tecs[id]["req"] as Array).all(func(r: String) -> bool: return a.trazado.tecs[r]["rama"] != rama or mt.completas().has(r))
+		for rama in a.trazado.vecinas(id, false):
+			n.salidas[rama] = n.estado == "completa"
 	var vistas: Array = motor.estado.get_meta(VISTAS, mt.completas())  # la primera vez solo anota
 	for id in mt.completas():
 		if not vistas.has(id) and a.nodos.has(String(id)):
@@ -119,8 +129,16 @@ func _elegir_reparto() -> void:
 				return
 
 
+func marcar(id: String) -> void:
+	## Deja marcado un nodo (el que se tocó) hasta que se toque otro.
+	_tocado = id
+	_realzar(id)
+
+
 func _realzar(id: String) -> void:
-	## Con el puntero o el foco en un nodo se marcan sus conexiones: de qué viene y a qué lleva.
+	## Con el puntero o el foco en un nodo se marcan sus conexiones: de qué viene y a qué lleva. Al salir vuelve el último tocado.
+	if id == "":
+		id = _tocado
 	if _realce != id:
 		_realce = id
 		queue_redraw()
@@ -136,6 +154,8 @@ func _draw() -> void:
 		for e in trazado.aristas:
 			var luz: float = _luz[e["de"]]
 			var marcada: bool = _realce != "" and (e["de"] == _realce or e["a"] == _realce)
+			if e["cruza"] and not marcada and (luz <= 0.0 or luz >= 1.0):  # en reposo: solo las marcas de los nodos
+				continue
 			if (2 if marcada else (1 if luz > 0.0 else 0)) == capa:
 				_linea(e, luz, marcada)
 
@@ -143,9 +163,9 @@ func _draw() -> void:
 func _linea(e: Dictionary, luz: float, marcada: bool) -> void:
 	var pts := TrazadoTecnologias.redondear(e["puntos"])
 	var color := MarcaTecnologia.color_rama(nodos[e["de"]].rama)
-	var tenue := Tema.CREMA if marcada else MarcaTecnologia.APAGADO
+	var tenue := color.lerp(Tema.CREMA, 0.35) if marcada else MarcaTecnologia.APAGADO
 	draw_polyline(pts, Tema.PANEL.darkened(0.12), 5.0)  # separa las líneas que se cruzan
-	draw_polyline(pts, tenue, 2.0 if marcada else 1.5, true)
+	draw_polyline(pts, tenue, 2.2 if marcada else 1.5, true)
 	if luz > 0.0:
 		draw_polyline(TrazadoTecnologias.hasta(pts, luz), color.lightened(0.3) if marcada else color, 3.0, true)
 	var fin: Vector2 = pts[-1]  # punta: hacia dónde lleva

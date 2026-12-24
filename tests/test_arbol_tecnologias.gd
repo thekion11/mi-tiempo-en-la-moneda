@@ -64,6 +64,21 @@ func _revisar(a: ArbolTecnologias, cat: Array, donde: String) -> void:
 			for id in a.nodos:
 				_check(not (a.nodos[id] as Control).get_rect().grow(-1.0).intersects(tramo, true), "%s: la línea %s→%s pasa sobre %s" % [donde, e["de"], e["a"], id])
 	_check(vistas.size() == a.trazado.aristas.size() and vistas.size() == esperadas.size() and vistas.has_all(esperadas.keys()), "%s: las conexiones son los requisitos (%d de %d)" % [donde, vistas.size(), esperadas.size()])
+	var entran: Dictionary = {}  # las que cruzan de rama se anuncian con una marca en cada punta
+	var salen: Dictionary = {}
+	for e in a.trazado.aristas:
+		_check(e["cruza"] == (a.nodos[e["de"]].rama != a.nodos[e["a"]].rama), "%s: %s→%s sabe si cruza" % [donde, e["de"], e["a"]])
+		if e["cruza"]:
+			entran.get_or_add(e["a"], {})[a.nodos[e["de"]].rama] = true
+			salen.get_or_add(e["de"], {})[a.nodos[e["a"]].rama] = true
+	for id in a.nodos:
+		_check(a.nodos[id].entradas.size() == entran.get(id, {}).size() and a.nodos[id].entradas.has_all(entran.get(id, {}).keys()), "%s: marcas de llegada de %s" % [donde, id])
+		_check(a.nodos[id].salidas.size() == salen.get(id, {}).size() and a.nodos[id].salidas.has_all(salen.get(id, {}).keys()), "%s: marcas de salida de %s" % [donde, id])
+		_check(13.0 + 18.0 * a.nodos[id].entradas.size() < a.nodos[id].size.x and 13.0 + 18.0 * a.nodos[id].salidas.size() < a.nodos[id].size.x, "%s: las marcas de %s caben" % [donde, id])
+		a.marcar(id)  # con un nodo marcado, sus recorridos no se pisan en vertical
+		_check(a._realce == id, "%s queda marcado" % id)
+		_sin_pisarse(a.trazado.aristas.filter(func(e: Dictionary) -> bool: return e["de"] == id or e["a"] == id), "%s con %s marcado" % [donde, id])
+	_sin_pisarse(a.trazado.aristas.filter(func(e: Dictionary) -> bool: return not e["cruza"]), donde + " en reposo")
 	var ids := a.nodos.keys()
 	var marco := Rect2(Vector2.ZERO, a.size).grow(0.5)
 	for i in range(ids.size()):
@@ -87,6 +102,49 @@ func _revisar(a: ArbolTecnologias, cat: Array, donde: String) -> void:
 				_check(a.nodos[r].get_rect().end.y < a.nodos[t["id"]].position.y, "%s: %s va sobre %s" % [donde, r, t["id"]])
 
 
+func _sin_pisarse(aristas: Array, donde: String) -> void:
+	## Dos conexiones de distinto origen que se ven a la vez no comparten un tramo vertical.
+	for i in range(aristas.size()):
+		for j in range(i + 1, aristas.size()):
+			if aristas[i]["de"] == aristas[j]["de"]:
+				continue
+			if aristas[i]["cruza"] and aristas[j]["cruza"] and aristas[i]["a"] == aristas[j]["a"] and absf(aristas[i]["puntos"][-1].x - aristas[j]["puntos"][-1].x) < 0.5:
+				continue  # las dos vienen de la misma rama: llegan a la misma marca
+			for p in _verticales(aristas[i]["puntos"]):
+				for q in _verticales(aristas[j]["puntos"]):
+					_check(absf(p[0] - q[0]) > 2.0 or minf(p[2], q[2]) - maxf(p[1], q[1]) < 1.0, "%s: %s→%s y %s→%s se pisan" % [donde, aristas[i]["de"], aristas[i]["a"], aristas[j]["de"], aristas[j]["a"]])
+
+
+func _verticales(pts: PackedVector2Array) -> Array:
+	var r: Array = []
+	for i in range(1, pts.size()):
+		if absf(pts[i].x - pts[i - 1].x) < 0.5:
+			r.append([pts[i].x, minf(pts[i].y, pts[i - 1].y), maxf(pts[i].y, pts[i - 1].y)])
+	return r
+
+
+func _programas(m: MotorTurno, donde: String, ancho: float, cuantos: int) -> void:
+	## Los programas en curso muestran su nombre entero, sin partir palabras.
+	var ids: Array = m.catalogo_leyes["tecnologias"]["catalogo"].map(func(t: Dictionary) -> String: return t["id"])
+	for i in range(0, ids.size(), cuantos):
+		var fila := HBoxContainer.new()
+		fila.size = Vector2(ancho, 48.0)
+		for id in ids.slice(i, i + cuantos):
+			fila.add_child(FichaPrograma.crear(m.mod.tecnologias, id))
+		while fila.get_child_count() < cuantos:
+			fila.add_child(FichaPrograma.crear(m.mod.tecnologias, ids[0]))
+		root.add_child(fila)
+		await _cuadros(3)
+		for f: FichaPrograma in fila.get_children():
+			var marco := Rect2(Vector2.ZERO, f.size).grow(0.5)
+			for l in [f._nombre, f._semanas]:
+				_check(l.get_visible_line_count() == l.get_line_count() and marco.encloses(l.get_rect()), "%s: «%s» se lee entero (%s en %s)" % [donde, l.text, l.get_rect(), f.size])
+				_check(l.get_theme_font_size("font_size") >= 10, "%s: letra de 10 o más" % donde)
+			_check(f._palabra(f._nombre.get_theme_font_size("font_size")) <= f._nombre.size.x + 0.5, "%s: ninguna palabra de «%s» se parte" % [donde, f._nombre.text])
+			_check(marco.encloses(f._marca.get_rect()) and f.size.y >= Tema.TACTIL, "%s: medalla dentro y 44 px" % donde)
+		fila.free()
+
+
 func _correr() -> void:
 	Tutorial.ruta = "user://preferencias_arbol.json"
 	Tutorial.marcar_visto()
@@ -103,6 +161,8 @@ func _correr() -> void:
 			var a: ArbolTecnologias = await _arbol(m, ancho)
 			_revisar(a, cat, "ancho %d letra ×%s" % [int(ancho), escala])
 			a.free()
+		for cupos in [1, 2, 3]:
+			await _programas(m, "%d programas, letra ×%s" % [cupos, escala], 310.0, cupos)
 	Ajustes.escala_prueba = 0.0
 	await _mas_datos(datos)
 	await _pantalla(datos)
