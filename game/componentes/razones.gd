@@ -139,6 +139,8 @@ const TEXTOS := {
 	"hab_ya_comprada": "Ya tienes esa habilidad: elige el siguiente nivel de la rama.",
 	"hab_excluida": "Te especializaste en la rama rival: el nivel avanzado de esta quedó cerrado. Olvidar habilidades lo vuelve a abrir.",
 	"hab_sin_requisito": "Primero necesitas el nivel anterior de esa rama: cómpralo antes.",
+	"legado_sin_sello": "Ahora no hay un gobierno cerrado cuyo sello del legado puedas elegir (un gobierno caído no deja sello).",
+	"legado_sello_invalido": "Ese sello del legado no existe: elige uno de los tres de la tarjeta «El Chile que dejaste».",
 	"hab_oculta": "Esta habilidad está oculta: sigue jugando; se revela sola cuando tu carrera cumple todas sus señales en un mismo gobierno.",
 	"hab_sin_carrera": "A tu carrera le falta algo que este nodo pide (por ejemplo, dos ramas hasta el nivel 4): revisa la ficha y complétalo primero.",
 	"hab_poder_invalido": "Ese poder no es tuyo: primero compra su nodo de maestría en el árbol de habilidades.",
@@ -158,6 +160,7 @@ const TEXTOS := {
 	"empresa_ya_semana": "Ya decidiste sobre esta empresa esta semana: espera a la próxima.",
 	"empresa_sin_caja": "La caja fiscal no alcanza para esta decisión: espera a que se recupere o elige una más barata.",
 	"empresa_parametro": "Esa opción no cambia nada: elige otra.",
+	"empresa_sin_episodio": "Esa empresa no tiene un conflicto abierto: ya se resolvió o venció. Vuelve a la ficha para ver su estado.",
 	"empresa_obra_en_curso": "Ya hay una modernización en marcha en esta empresa: espera a que termine.",
 	"empresa_tope": "La empresa ya llegó al límite de esa decisión: elige otra mejora.",
 	"empresa_sin_capital": "Una ley de empresas cuesta capital político: espera a recuperarlo o usa otra decisión.",
@@ -261,6 +264,9 @@ const TEXTOS := {
 	"fuera_semana_partido": "Los cargos del partido se asignan solo en la semana del partido, la primera de la etapa previa.",
 	"figura_con_cargo": "Esa figura ya tiene un cargo en el partido: elige a otra.",
 	"cargo_ocupado": "Ese cargo ya está ocupado: elige otro cargo para esa figura.",
+	"cargo_no_creado": "Ese cargo no existe en tu organigrama: créalo primero en la semana del partido.",
+	"cargo_con_dependientes": "Otros cargos dependen de ese: muévelos a otra jefatura antes de suprimirlo.",
+	"organigrama_ciclo": "Ese cargo no puede depender de esa jefatura: quedaría dependiendo de sí mismo. Elige otra jefatura.",
 	"capital_rostro": "No te alcanza el capital político para un rostro nacional: elige una figura local o un dirigente.",
 	"sin_lista": "Esa región no tiene lista inscrita: inscribe candidaturas antes de elegir el cabeza de lista.",
 	"rostros_agotados": "Ya usaste todos los rostros nacionales del partido: elige una figura local o un dirigente.",
@@ -322,6 +328,12 @@ const TEXTOS := {
 	"cadena_inactiva": "Esta partida no tiene cadena nacional: sigue con tus cartas y la vocería.",
 	"cadena_espera": "Los canales no aceptan otra cadena nacional tan pronto: espera unas semanas.",
 	"cadena_invalida": "Elige un tema y un tono de la lista para la cadena nacional.",
+	"cuenta_no_disponible": "La Cuenta Pública se arma en su semana, el 1 de junio: vuelve cuando llegue y los canales te esperen.",
+	"cuenta_anuncios": "Elige entre uno y tres anuncios distintos de la lista para tu Cuenta Pública.",
+	"punto_inactivo": "Esta partida no tiene punto de prensa: usa la vocería o la cadena nacional.",
+	"punto_abierto": "Ya citaste a la prensa esta semana: termina de responder las preguntas.",
+	"punto_espera": "La prensa te escuchó hace poco: espera unas semanas para citar otro punto de prensa.",
+	"punto_invalido": "Responde la pregunta que sigue, con una de las cuatro formas de la lista.",
 	"debate_sin_pendiente": "No hay un debate televisado pendiente: sigue adelante.",
 	"debate_tono_invalido": "Elige una de las respuestas que ofrece el debate.",
 	"sin_charla": "En esta partida no hay conversaciones con los personajes: sigue con tus cartas.",
@@ -329,6 +341,42 @@ const TEXTOS := {
 	"tono_invalido": "Elige una de las respuestas que ofrece la conversación.",
 	"sin_personaje": "Esa persona ya no está en tu equipo ni en el elenco: elige a otra.",
 	"ya_hablaron": "Ya conversaste con esta persona esta semana: vuelve la próxima.",
+	"medios_inactivos": "Los medios solo responden a tus acciones durante el gobierno: vuelve cuando estés en La Moneda.",  # medios interactivos
+	"medios_sin_titular_hostil": "La réplica solo se pide ante un titular en contra de esta semana: espera la próxima edición.",  # medios interactivos
+	"medios_replica_hecha": "Ya pediste réplica a este medio esta semana: vuelve la próxima.",  # medios interactivos
+	"medios_tope_semana": "Ya usaste esa acción con los medios esta semana: vuelve la próxima.",  # medios interactivos
+	"medios_sin_movimientos": "No te quedan movimientos esta semana: termina la semana y vuelve con movimientos nuevos.",  # medios interactivos
+	"medios_sin_filtracion": "No hay filtración por responder: sigue con tus cartas.",  # medios interactivos
+	"medios_respuesta_invalida": "Elige desmentir, explicar con datos o no responder.",  # medios interactivos
+	"medios_medio_invalido": "Ese medio no está en la edición: elige uno de la pestaña Prensa.",  # medios interactivos
+	"medios_sin_caja": "La caja fiscal no alcanza para el avisaje: espera a que se recupere.",  # medios interactivos
+	"medios_avisaje_bloqueado": "El avisaje está en pausa por el escrutinio: espera a que termine la pausa.",  # medios interactivos
+	"gira_no_disponible": "Las giras regionales se hacen durante el gobierno: espera a su tercera semana.",
+	"gira_en_curso": "Ya estás de gira: vuelve a Santiago antes de planear otra.",
+	"gira_reciente": "Acabas de volver de una gira: los pendientes de Santiago te retienen unas semanas. Espera a que se despejen para planear otra.",
+	"gira_invalida": "Elige de 1 a 3 regiones distintas (no la Metropolitana) y de 1 a 3 semanas.",
+	"sin_gira": "No estás de gira: ya estás en Santiago. Elige regiones en «Planear una gira» si quieres salir.",
+	"faccion_no_disponible": "Las facciones de tu partido solo se manejan gobernando con escaños propios. Espera a la próxima semana de gobierno.",
+	"faccion_rota": "Esa facción rompió contigo: primero reconcíliate con ella para volver a tratar con sus líderes.",
+	"faccion_sin_quiebre": "Esa facción no ha roto contigo: usa «Escuchar» o un cargo si su lealtad baja.",
+	"faccion_reciente": "Ya lo hiciste hace poco con esa facción: espera unas semanas o usa otra decisión.",
+	"bc_no_disponible": "El Banco Central solo trata con el gobierno en ejercicio: espera a la próxima semana de gobierno.",
+	"bc_sin_vacante": "No hay cupo del Consejo por llenar: se renueva uno cada dos años. Espera el próximo vencimiento.",
+	"bc_perfil_invalido": "Elige otra candidatura: el Senado ya rechazó esa o no existe.",
+	"bc_reciente": "Ya lo hiciste este trimestre: espera a la próxima reunión de tasa.",
+	"bc_ancla_vigente": "Ya tienes un ancla fiscal vigente: cúmplela hasta su plazo antes de anunciar otra.",
+	"tabla_sin_indicaciones": "Esa comisión la preside tu oficialismo o ya aceptaste sus indicaciones: usa una urgencia si quieres apurar el proyecto.",
+	"tabla_informe_favorable": "La comisión no lo objeta: no hace falta negociar indicaciones. Espera la votación o ponle urgencia.",
+	"tabla_ya_urgente": "El proyecto ya tiene esa urgencia o una mayor: espera su votación.",
+	"tabla_accion_invalida": "Esa acción no existe en la tabla: elige aceptar indicaciones o una urgencia.",
+	"glosa_ya_respondida": "Ya respondiste la glosa de esa bancada este año: espera el próximo debate del presupuesto.",
+	"glosa_sin_oferta": "Esa bancada no pide glosa en este debate: elige una de la lista.",
+	"glosa_accion_invalida": "Elige aceptar o rechazar la glosa.",
+	"foco_ya_elegido": "Ya elegiste el foco de esta semana: vuelve a elegir la próxima.",
+	"foco_semana_con_decisiones": "Esta semana ya tiene decisiones en pantalla: el foco se elige en las semanas sin ellas. Vuelve la próxima.",
+	"foco_tema_invalido": "Ese tema no existe: elige uno de los temas de las encuestas.",
+	"noche_sin_escena": "Esta noche nadie te busca, o ya respondiste: vuelve en unas semanas.",
+	"noche_opcion_invalida": "Esa respuesta no existe: elige una de las que muestra la escena.",
 }
 
 

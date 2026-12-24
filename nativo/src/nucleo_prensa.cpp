@@ -30,6 +30,10 @@ enum TipoAccion {
 	T_CADENA_NACIONAL,
 	T_TENDENCIA_VIRAL,
 	T_TRATADO_CIERRE,
+	T_MOVILIZACION,
+	T_CASO_CORRUPCION,
+	T_FACCION,
+	T_BANCO_CENTRAL,
 }; // mismo orden que la lista de configurar()
 
 enum TipoHecho {
@@ -66,7 +70,7 @@ enum TipoHecho {
 }; // tipos de hecho que arma esta ruta (todos deben estar en leyes.json › prensa › hechos)
 static const char *NOMBRE_HT[HT_N] = { "asume", "tranquila", "carta", "ley_aprobada", "ley_rechazada", "proyecto", "veto", "escandalo", "renuncia", "ruptura_coalicion", "crisis", "evento_bueno", "evento", "respuesta_fallida", "traspie", "obra_terminada", "visita_exito", "visita_fracaso", "impuestos_sube", "impuestos_baja", "bala", "delegacion_fallida", "viral", "cadena_nacional", "aprobacion_sube", "aprobacion_baja", "economia_buena", "economia_mala", "sin_caja" };
 
-static const int64_t VERSION_PRENSA = 1; // sube cada vez que cambia la interfaz o el cálculo (sim/nativo.gd la exige igual)
+static const int64_t VERSION_PRENSA = 3; // sube cada vez que cambia la interfaz o el cálculo (sim/nativo.gd la exige igual)
 
 void NucleoPrensa::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("version"), &NucleoPrensa::version);
@@ -80,6 +84,7 @@ void NucleoPrensa::_bind_methods() {
 NucleoPrensa::NucleoPrensa() {
 	k_tipo = String("tipo");
 	k_ref = String("ref");
+	k_prensa = String("prensa");
 	k_cat = String("cat");
 	k_cifra = String("cifra");
 	k_etapa = String("etapa");
@@ -281,7 +286,7 @@ bool NucleoPrensa::configurar(const Dictionary &c, const Array &eco_ids, const D
 	tipos_noticia = Dictionary();
 	const char *tipos[] = { "carta", "votacion", "presentar", "veto", "escandalo_ministro", "renuncia", "remocion_ministro", "coalicion_ruptura",
 		"evento", "decision", "voceria", "red_social", "obra_terminada", "visita_estado", "impuestos", "bala", "delegacion_anulada",
-		"cadena_nacional", "tendencia_viral", "tratado_cierre" }; // = HechosPrensa._TIPOS
+		"cadena_nacional", "tendencia_viral", "tratado_cierre", "movilizacion", "caso_corrupcion", "faccion", "banco_central" }; // = HechosPrensa._TIPOS
 	int64_t codigo = 0;
 	for (const char *t : tipos) {
 		tipos_noticia[String(t)] = codigo++; // el código es el índice en esta lista (switch de leer())
@@ -333,6 +338,15 @@ NucleoPrensa::Hecho NucleoPrensa::H(int ht, const Variant &ref, const Variant &c
 	h.cat = cat.get_type() == Variant::STRING ? cat : Variant(String(cat));
 	h.cifra = cifra;
 	return h;
+}
+
+int NucleoPrensa::ht_de(const String &nombre) const {
+	for (int t = 0; t < (int)nombre_ht.size(); t++) {
+		if (nombre_ht[(size_t)t] == nombre) {
+			return t;
+		}
+	}
+	return -1;
 }
 
 Dictionary NucleoPrensa::dict_de(const Hecho &h) const {
@@ -483,6 +497,15 @@ std::vector<NucleoPrensa::Hecho> NucleoPrensa::leer(const Array &reg, int64_t de
 				Dictionary t = tratados.get(String(d[k_id]), nada);
 				h = H(r == "vigente" ? HT_LEY_APROBADA : HT_LEY_RECHAZADA, String(t.get(k_nombre, s_vacio)), String("politica"), 0.0);
 				hay = true;
+			}
+		} else if (cod == T_MOVILIZACION || cod == T_CASO_CORRUPCION || cod == T_FACCION || cod == T_BANCO_CENTRAL) {
+			// = HechosPrensa: el módulo (gremios, casos, facciones y Banco Central, r16) deja en el detalle el tipo de hecho («prensa») y el titular corto («ref»)
+			if (d.has(k_prensa)) {
+				const int ht = ht_de(String(d[k_prensa]));
+				if (ht >= 0) {
+					h = H(ht, String(d[k_ref]), s_vacio, 0.0);
+					hay = true;
+				}
 			}
 		} else if (cod == T_CADENA_NACIONAL) {
 			h = H(HT_CADENA_NACIONAL, String("@cadena_nacional"), s_vacio, 0.0);

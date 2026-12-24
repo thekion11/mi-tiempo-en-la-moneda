@@ -53,6 +53,8 @@ static func _moderadora(motor: MotorTurno, texto: String) -> Dictionary:
 
 
 static func _signo(x: float) -> String:
+	if absf(x) < 0.05:  # ronda 14: nada de «−0,0» (esquivar una pregunta rinde casi cero)
+		return Tema.dec(0.0)
 	return ("+" if x >= 0.0 else "−") + Tema.dec(absf(x))
 
 
@@ -122,7 +124,8 @@ static func aviso(d: PantallaDia, ev: Dictionary, fin: Callable) -> void:
 				"accion": func() -> void: _rechazar(d)})
 		_paso(d, [_moderadora(motor, Idioma.t(String(ev["descripcion"])))], ops, fin)
 		return
-	var ops2: Array = [{"texto": Idioma.t("Preparar el discurso"), "detalle": Idioma.t("Eliges tema, tono y cierre con la vocera."), "accion": func() -> void: cadena(d, fin)},
+	var cp := motor.mod.cuenta.disponible()  # ronda 13: la Cuenta Pública se arma con anuncios concretos
+	var ops2: Array = [{"texto": Idioma.t("Preparar la Cuenta Pública") if cp else Idioma.t("Preparar el discurso"), "detalle": Idioma.t("Eliges hasta tres anuncios, el tono y el cierre con la vocera.") if cp else Idioma.t("Eliges tema, tono y cierre con la vocera."), "accion": func() -> void: cadena(d, fin)},
 		{"texto": Idioma.t("Ahora no"), "detalle": Idioma.t("La oferta sigue unos días: está en el Despacho."), "abre": false, "accion": func() -> void: pass}]
 	_paso(d, [_vocera(Idioma.t(String(ev["descripcion"])))], ops2, fin)
 
@@ -131,6 +134,8 @@ static func estado_corto(motor: MotorTurno) -> String:
 	## Línea de estado para la carta del Despacho.
 	if not motor.mod.debate.pendiente().is_empty():
 		return Idioma.t("Tienes un debate pendiente con %s.") % TextosEpoca.corto(String(motor.mod.debate.rival()["nombre"]))
+	if motor.mod.cuenta.disponible():
+		return Idioma.t("Es la Cuenta Pública: elige qué anuncias al país.")
 	var v := motor.mod.cadena.verificar()
 	if bool(v["ok"]):
 		return Idioma.t("El país espera tu mensaje: la cadena es gratis.") if bool(v["gratis"]) else Idioma.t("Puedes pedir una cadena nacional (%s de capital).") % Tema.dec(float(v["costo"]), 0)
@@ -156,6 +161,10 @@ static func opciones_despacho(d: PantallaDia) -> Array:
 		ops.append({"texto": Idioma.t("Ir al debate"), "detalle": estado_corto(motor), "accion": func() -> void: debate(d, Callable())})
 	if motor.estado.etapa == "gobierno":
 		var v := motor.mod.cadena.verificar()
+		if motor.mod.cuenta.disponible():
+			ops.append({"texto": Idioma.t("Preparar la Cuenta Pública"), "detalle": Idioma.t("Hasta tres anuncios concretos: leyes, obras, promesas o medidas. Se recuerdan."), "accion": func() -> void: cadena(d, Callable())})
+		if motor.mod.punto.activo():
+			ops.append({"texto": Idioma.t("Punto de prensa"), "detalle": DiscursosUI.estado_punto(motor), "accion": func() -> void: DiscursosUI.punto(d, Callable())})
 		ops.append({"texto": Idioma.t("Pedir cadena nacional") if bool(v["ok"]) else Idioma.t("Cadena nacional"), "detalle": (Idioma.t("Sin costo: el país espera que hables.") if bool(v.get("gratis", false)) else Idioma.t("Cuesta %s de capital y luego hay que esperar %d semanas.") % [Tema.dec(float(v.get("costo", 0.0)), 0), int(motor.catalogo_leyes["cadena_debates"]["cadena"]["semanas_espera"])]) if bool(v["ok"]) else razon(v),
 			"accion": func() -> void:
 				if bool(motor.mod.cadena.verificar()["ok"]):
@@ -175,6 +184,9 @@ static func cadena(d: PantallaDia, fin: Callable) -> void:
 		if fin.is_valid():
 			fin.call()
 		return
+	if motor.mod.cuenta.disponible():
+		DiscursosUI.cuenta(d, fin)
+		return
 	var ops: Array = []
 	for t in motor.mod.cadena.temas():
 		var tid := String(t["id"])
@@ -182,7 +194,7 @@ static func cadena(d: PantallaDia, fin: Callable) -> void:
 		ops.append({"texto": String(t["texto"]), "detalle": Idioma.t("%s Con el tono justo, aprobación %s.") % [String(t["detalle"]), _signo(float(vi["aprob"]))],
 			"accion": func() -> void: _tono(d, tid, fin)})
 	var costo := Idioma.t("Esta vez no gasta capital.") if bool(v["gratis"]) else Idioma.t("Te costará %s de capital.") % Tema.dec(float(v["costo"]), 0)
-	_paso(d, [_vocera(Idioma.t("Los canales y las radios están listos. %s ¿De qué le va a hablar al país?") % costo)], ops, fin)
+	HitosCadena.poner(_paso(d, [_vocera(Idioma.t("Los canales y las radios están listos. %s ¿De qué le va a hablar al país?") % costo)], ops, fin), 1, 3)
 
 
 static func _tono(d: PantallaDia, tema_id: String, fin: Callable) -> void:
@@ -196,7 +208,7 @@ static func _tono(d: PantallaDia, tema_id: String, fin: Callable) -> void:
 		var extra := Idioma.t(" Va con el tema.") if afines.has(tid) else ""
 		ops.append({"texto": String(to["texto"]), "detalle": Idioma.t("%s%s Aprobación %s, %d %% de riesgo. %s") % [String(to["detalle"]), extra, _signo(float(vi["aprob"])), roundi(100.0 * float(vi["riesgo"])), _sectores_texto(motor, vi["sectores"])],
 			"accion": func() -> void: _cierre(d, tema_id, tid, fin)})
-	_paso(d, [_vocera(Idioma.t("Bien. ¿Con qué tono? Cada sector lo va a escuchar distinto."))], ops, fin)
+	HitosCadena.poner(_paso(d, [_vocera(Idioma.t("Bien. ¿Con qué tono? Cada sector lo va a escuchar distinto."))], ops, fin), 2, 3)
 
 
 static func _cierre(d: PantallaDia, tema_id: String, tono_id: String, fin: Callable) -> void:
@@ -208,7 +220,7 @@ static func _cierre(d: PantallaDia, tema_id: String, tono_id: String, fin: Calla
 		var vi := motor.mod.cadena.vista(tema_id, tono_id, cid)
 		ops.append({"texto": String(ci["texto"]), "detalle": Idioma.t("%s Total: aprobación %s, %d %% de riesgo.") % [String(ci["detalle"]), _signo(float(vi["aprob"])), roundi(100.0 * float(vi["riesgo"]))],
 			"accion": func() -> void: _emitir(d, tema_id, tono_id, cid, fin)})
-	_paso(d, [_vocera(Idioma.t("¿Y cómo cierra? Lo último que diga es lo que repiten los noticieros."))], ops, fin)
+	HitosCadena.poner(_paso(d, [_vocera(Idioma.t("¿Y cómo cierra? Lo último que diga es lo que repiten los noticieros."))], ops, fin), 3, 3)
 
 
 static func _emitir(d: PantallaDia, tema_id: String, tono_id: String, cierre_id: String, fin: Callable) -> void:
@@ -225,10 +237,11 @@ static func _emitir(d: PantallaDia, tema_id: String, tono_id: String, cierre_id:
 	for re in r["reacciones"]:
 		lineas.append(_del_elenco(motor, String(re["id"]), Idioma.t(String(re["texto"])), String(re["emocion"])))
 	lineas.append(_vocera(resumen_cadena(motor, r)))
-	_paso(d, lineas, [], func() -> void:
+	var charla := _paso(d, lineas, [], func() -> void:
 		_hecho(d, resumen_cadena(motor, r))
 		if fin.is_valid():
 			fin.call())
+	HitosCadena.poner(charla, 3, 3, true, Tema.mal() if bool(r["salio_mal"]) else Tema.bien())
 
 
 static func resumen_cadena(_motor: MotorTurno, r: Dictionary) -> String:
@@ -273,6 +286,7 @@ static func debate(d: PantallaDia, fin: Callable) -> void:
 	var charla := _paso(d, lineas, ops, fin)
 	charla.cerrado.connect(escena.queue_free)
 	PublicoDebate.poner(charla, -1.0, float(r.get("publico", -1.0)))
+	HitosCadena.poner(charla, int(r["ronda"]), int(r["rondas"]))
 
 
 static func _responder(d: PantallaDia, tono_id: String, respuesta: String, fin: Callable) -> void:
@@ -290,9 +304,12 @@ static func _responder(d: PantallaDia, tono_id: String, respuesta: String, fin: 
 	if String(x.get("remate", "")) != "" and not bool(x["fin"]):
 		lineas.append(_rival_linea(motor, Idioma.t(String(x["remate"])), "molesto" if ver == "bien" else ("contento" if ver == "mal" else "neutral")))
 	var escena := _escena(d, Idioma.t("Debate televisado"), int(x["ronda"]), int(motor.catalogo_leyes["cadena_debates"]["debate"]["rondas"]))
+	var rondas := int(motor.catalogo_leyes["cadena_debates"]["debate"]["rondas"])
+	var tono := Tema.bien() if ver == "bien" else (Tema.mal() if ver == "mal" else Tema.ORO)
 	if not bool(x["fin"]):
 		var sigue := _paso(d, lineas, [{"texto": Idioma.t("Siguiente ronda"), "detalle": Idioma.t("La moderadora pasa al tema siguiente."), "accion": func() -> void: debate(d, fin)}], fin)
 		sigue.cerrado.connect(escena.queue_free)
+		HitosCadena.poner(sigue, int(x["ronda"]), rondas, true, tono)
 		PublicoDebate.poner(sigue, antes, float(x.get("publico", -1.0)))
 		return
 	var res: Dictionary = x["resultado"]
@@ -314,6 +331,7 @@ static func _responder(d: PantallaDia, tono_id: String, respuesta: String, fin: 
 		if fin.is_valid():
 			fin.call())
 	PublicoDebate.poner(ultima, antes, float(x.get("publico", -1.0)))
+	HitosCadena.poner(ultima, int(x["ronda"]), rondas, true, tono)
 
 
 static func _tras_ronda(x: Dictionary, reaccion: String) -> String:

@@ -129,7 +129,9 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 		var b := FilasUI.fila_boton([["%s%s" % [mi["alias"], Idioma.t(" · de su área") if afin else ""], 13, Tema.TEXTO, true],
 				[mi["cartera"], 11, Tema.TEXTO_SUAVE], [Idioma.t("Probabilidad de fallo: %s") % Tema.pct_frac(p), 11, color_riesgo(p)]], Tema.PANEL, 68.0 if h else 62.0)
 		botones[id] = b
-		b.pressed.connect(elegir.bind(id))
+		b.pressed.connect(func() -> void:
+			elegir.call(id)
+			Movimiento.destello(detalle, Tema.ORO, 0.35))  # el riesgo de quien elegiste, a la vista
 		lista.add_child(b)
 	var sc := FilasUI.scroll(lista)
 	sc.custom_minimum_size = Vector2(0, 290)
@@ -170,4 +172,6 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 		elegir.call(mejor)
 	raiz.set_meta("atras", cerrar)  # botón Atrás de Android: cierra la hoja
 	CerrarFuera.conectar(velo, cerrar, func() -> bool: return motivo == "" and String(elegido[0]) != "", Idioma.t("Toca fuera otra vez para cerrar sin delegar."))  # #30: hay un ministro elegido sin confirmar
+	Movimiento.aparecer(velo, 0.0, 0.16)
+	Movimiento.aparecer(hoja)
 	return raiz

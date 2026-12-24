@@ -99,7 +99,7 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 	v.add_child(Tema.etiqueta(porque(res, piso), 13, Tema.TEXTO, false, 600))  # el porqué en una lectura de 10 segundos
 	var tarjeta := FilasUI.col(4)
 	var ue: Dictionary = motor.estado.ultima_eleccion
-	for k in ["voto_duro_nacional", "voto_blando_nacional", "gano_por"]:  # el resultado real trae el desglose en estado.ultima_eleccion
+	for k in ["voto_duro_nacional", "voto_blando_nacional", "gano_por", "rival_nemesis"]:  # el resultado real trae el desglose en estado.ultima_eleccion
 		if not res.has(k) and ue.has(k):
 			res[k] = ue[k]
 	var por_region: Array = res.get("regiones", [])
@@ -117,6 +117,8 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 		tarjeta.add_child(Tema.etiqueta(aporte, 12, Tema.TEXTO, false, 600))
 	if res.has("voto_duro_nacional") and not por_region.is_empty():  # piso ideológico: tu base vota igual; el resto es voto blando
 		tarjeta.add_child(Tema.etiqueta(Idioma.t("Voto duro (tu base, el piso ideológico): %s · voto blando: %s") % [Tema.pct(float(res["voto_duro_nacional"])), Tema.pct(float(res["voto_blando_nacional"]))], 12, Tema.TEXTO, false, 600))
+	if res.has("rival_nemesis"):  # el rival con nombre que dejó tu gobierno (r14): cuánto te sumó o restó
+		tarjeta.add_child(linea_rival(motor, float(res["rival_nemesis"])))
 	var detalle := FilasUI.col(4)  # §R9: el detalle legal va plegado (antes, dos barras de desplazamiento de texto legal)
 	detalle.name = "DetalleLegal"
 	detalle.visible = false
@@ -347,6 +349,15 @@ static func con_poblacion(motor: MotorTurno, res: Dictionary) -> Dictionary:
 	var r := res.duplicate()
 	r.merge(VotoRegional.calcular(motor.regiones, motor.estado.aprobacion_regional, desplaza, float(lim["min"]), float(lim["max"]), float(res["umbral"]), 0.0, 0, 1, 1, motor.piso.pisos()))
 	return r
+
+
+static func linea_rival(motor: MotorTurno, ef: float) -> Label:
+	## Rival con nombre (r14): su nombre, su fuerza y los puntos de voto que te restó (o sumó) en esta elección.
+	var nm := motor.mod.nemesis
+	var que := Idioma.t("te restó %s puntos") % Tema.dec(absf(ef)) if ef < 0.0 else Idioma.t("te sumó %s puntos") % Tema.dec(ef)
+	var l := Tema.etiqueta(Idioma.t("Tu rival, %s, llegó con fuerza %d de 100: %s de voto.") % [String(nm.ficha()["nombre"]), roundi(nm.fuerza()), que], 12, Tema.mal() if ef < 0.0 else Tema.bien(), false, 600)
+	l.name = "LineaRival"
+	return l
 
 
 static func porque(res: Dictionary, piso: float) -> String:

@@ -43,7 +43,7 @@
   "indicadores.exportaciones.mide": "How much more Chile sold to the world in a year, not counting price changes.",
   "indicadores.exportaciones.dato": "They grew 4.6% in 2025.",
   "indicadores.pobreza.mide": "What share of people live in homes where the money doesn't cover the basics.",
-  "indicadores.pobreza.dato": "It was 17.3% in 2024 with the new way of measuring it. The game uses the old scale, which gave much lower figures.",
+  "indicadores.pobreza.dato": "It was 17.3% in 2024 with the new way of measuring it. The old way gave much lower figures.",
   "indicadores.esperanza_vida.mide": "How many years someone born today would live on average.",
   "indicadores.esperanza_vida.dato": "The statistics office puts it at 81.8 years for 2026.",
   "indicadores.listas_espera.mide": "How many people are waiting for a specialist or surgery in public hospitals.",

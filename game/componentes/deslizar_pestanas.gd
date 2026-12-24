@@ -11,6 +11,7 @@ const MINIMO := 70.0  # px horizontales para que cuente como deslizamiento (un t
 var dia: PantallaDia
 var _inicio := Vector2.ZERO
 var _activo := false
+var _dedo := -1  # dedo que está sobre la pantalla (-1 ninguno): con dos no hay deslizamiento
 
 
 static func crear(p_dia: PantallaDia) -> DeslizarPestanas:
@@ -42,14 +43,30 @@ func en_zona(pos: Vector2) -> bool:
 
 func _libre() -> bool:
 	## Nada abierto encima (evento, votación, tutorial, hoja), igual que los atajos de teclado.
-	return dia.motor != null and not dia._capa.get_children().any(func(h: Node) -> bool: return h != dia._toast)
+	return dia.motor != null and not TransicionVista.abiertos(dia._capa, dia._toast)
 
 
 func _input(ev: InputEvent) -> void:
 	var pulsado := false
 	var suelto := false
 	var pos := Vector2.ZERO
+	if (ev is InputEventScreenTouch or ev is InputEventMouseButton) and ev.canceled:  # el sistema se quedó con el gesto (Atrás, cortina)
+		_activo = false
+		_dedo = -1
+		return
 	if ev is InputEventScreenTouch:
+		if ev.pressed:
+			var otro: bool = _dedo >= 0 and _dedo != ev.index
+			_dedo = ev.index
+			if otro:
+				_activo = false
+				return
+		else:
+			var suyo: bool = _dedo == ev.index
+			_dedo = -1
+			if not suyo:
+				_activo = false
+				return
 		pulsado = ev.pressed
 		suelto = not ev.pressed
 		pos = ev.position

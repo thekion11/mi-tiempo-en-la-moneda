@@ -39,6 +39,7 @@ static func pagina(col: VBoxContainer, camara: String, v: Dictionary, nombres: D
 	h.oficialismo_derecha = true
 	col.add_child(h)
 	var dur := h.animar_votacion(minimo, acusan)
+	h.rematar(dur + 0.1)  # junto con el veredicto
 	var leyenda := HBoxContainer.new()
 	leyenda.alignment = BoxContainer.ALIGNMENT_CENTER
 	leyenda.add_theme_constant_override("separation", 12)
@@ -50,9 +51,7 @@ static func pagina(col: VBoxContainer, camara: String, v: Dictionary, nombres: D
 		col.add_child(_centrada(Idioma.t("Anillo dorado: los %d asientos del oficialismo") % h.oficialismo, 11, Tema.TEXTO_SUAVE))
 	var veredicto := (Idioma.t("HA LUGAR") if acusan >= minimo else Idioma.t("NO HA LUGAR")) if es_cam else (Idioma.t("CULPABLE") if acusan >= minimo else Idioma.t("ACUSACIÓN DESESTIMADA"))
 	var et := _centrada(veredicto, 20, Tema.mal() if acusan >= minimo else Tema.bien(), true)
-	if dur > 0.0:  # aparece cuando terminan de caer los votos
-		et.modulate.a = 0.0
-		et.create_tween().tween_property(et, "modulate:a", 1.0, 0.25).set_delay(dur)
+	Movimiento.aparecer(et, dur, 0.25)  # cuando terminan de caer los votos
 	col.add_child(et)
 
 

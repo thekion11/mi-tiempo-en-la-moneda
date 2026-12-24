@@ -3,7 +3,7 @@ extends RefCounted
 ## Validación estructural previa a reproducir un guardado por eventos (GDScript no captura errores en ejecución): semilla, partido y entradas con las claves y tipos
 ## que usa Partida.reproducir. La tabla ENTRADAS documenta además el formato del guardado. Un guardado que no pasa se descarta antes de tocar el motor.
 
-const VERSION := 20  # última subida: 20, escenario del editor en partido.escenario (§FD: una versión anterior del juego no debe abrirlo sin aplicarlo); 19, entrada «reingresar» (versión reducida de una ley rechazada, §EW); 18, marca «semana_partido» del partido y entrada partido_org «cargo» (§ER); 17, entrada «ext» mundo/destino (carta exterior arrastrada a un país, §EE); 16: entrada «ext» del módulo «remocion» (§EG); 15: partido estructurado. versión del formato del guardado: subirla al cambiar claves del archivo o de las entradas (tests/test_formato_guardado.gd lo exige)
+const VERSION := 21  # última subida: 21, unión de r14 y main (22-dic-2026): 20 lo usaron dos ramas a la vez (entrada «listas» de R12 y escenario del editor §FD), la unión sube a 21 y lee ambas; 20, entrada «listas» (plan recomendado y listas delegadas, R12) o escenario del editor en partido.escenario (§FD); 19, entrada «reingresar» (versión reducida de una ley rechazada, §EW); 18, marca «semana_partido» del partido y entrada partido_org «cargo» (§ER); 17, entrada «ext» mundo/destino (§EE); 16: entrada «ext» del módulo «remocion» (§EG); 15: partido estructurado. versión del formato del guardado: subirla al cambiar claves del archivo o de las entradas (tests/test_formato_guardado.gd lo exige)
 const VERSION_SEMANA_PARTIDO := 18  # primera versión con la semana del partido (§ER): antes la marca se descarta al cargar
 const VERSION_ETAPA_PREVIA := 13  # primera versión con etapa previa (§DZ); si otra rama sube VERSION antes, se reajusta solo este número
 const INDICADORES := ["aprobacion", "capital", "cohesion", "fiscal", "riesgo_ejecucion", "viviendas_anio"]
@@ -17,7 +17,7 @@ const ENTRADAS := {
 	"jugar": {"idx": I, "ministro": S, "region": S}, "gabinete": {"ids": A}, "asesor": {"accion": S, "id": S}, "coalicion": {"accion": S, "id": S},
 	"cuota": {"id": S, "clase": S, "valor": S, "quitar": B}, "meta": {"meta": S}, "sector": {"sector": S, "dir": I}, "errores": {}, "recompensa": {}, "red": {"idx": I, "accion": S}, "opo": {"accion": S, "id": S}, "camp": {"accion": S, "a": S, "b": S, "c": S}, "ext": {"modulo": S, "accion": S, "a": S, "b": S}, "acelerar": {"idx": I}, "adp": {"accion": S, "id": S, "perfil": S},
 	"aprobar_propuesta": {"prop": S, "variante": S, "region": S}, "sectra": {"pid": S}, "continuar": {}, "decision": {"evento": S, "idx": I}, "presentar": {"carta": S, "urgencia": S, "ministro": S, "region": S, "delegar": B}, "reingresar": {"carta": S, "urgencia": S}, "cerrar": {}, "eleccion": {}, "bala": {"id": S, "objetivo": I, "reducida": B}, "presupuesto": {"accion": S, "slot": S, "nivel": S, "prio": A},
-	"canje_promesa": {"idx": I, "carta": S, "pago": S}, "inscribir": {"region": S, "mujeres": I, "hombres": I}, "pacto": {"accion": S, "id": S}, "partido_org": {"accion": S, "region": S, "valor": S}, "ley_presupuestos": {"anio": I, "orientacion": S, "retiros": D, "ajustes": D},
+	"canje_promesa": {"idx": I, "carta": S, "pago": S}, "inscribir": {"region": S, "mujeres": I, "hombres": I}, "pacto": {"accion": S, "id": S}, "partido_org": {"accion": S, "region": S, "valor": S}, "listas": {"accion": S}, "ley_presupuestos": {"anio": I, "orientacion": S, "retiros": D, "ajustes": D},
 }
 
 
@@ -53,15 +53,39 @@ static func partido_valido(p: Variant) -> bool:
 	var esc: Variant = p.get("escenario")
 	if esc != null and not (esc is Dictionary and (esc as Dictionary).is_empty()) and not Escenario.forma_valida(esc):
 		return false  # escenario del editor (§FD) con otra forma: el guardado se descarta antes de tocar el motor
-	return not p.has("desafio") or _desafio_valido(p["desafio"])
+	return (not p.has("desafio") or _desafio_valido(p["desafio"])) and (not p.has("historia") or _historia_valida(p["historia"]))
 
 
 static func _desafio_valido(d: Variant) -> bool:
-	## Desafío de la semana (DesafioSemanal.partido): semana y modificador como texto; «economia», si está, con números finitos.
+	## Desafío de la semana (DesafioSemanal.partido): semana y modificador como texto; «economia», si está, con números finitos; «crisis»,
+	## si está, {tipo, semana} (v2), y «escenario», el id de la rotación.
 	if not (d is Dictionary) or not (d.get("semana") is String) or not (d.get("modificador") is String):
+		return false
+	var cr: Variant = d.get("crisis", {})  # v2: crisis central {tipo, semana}
+	if not (cr is Dictionary) or (not (cr as Dictionary).is_empty() and not (cr.get("tipo") is String and _numero(cr.get("semana")) and is_finite(float(cr["semana"])))):
+		return false
+	if d.has("escenario") and not (d["escenario"] is String):
 		return false
 	var eco: Variant = d.get("economia", {})
 	return eco is Dictionary and (eco as Dictionary).values().all(func(v: Variant) -> bool: return _numero(v) and is_finite(float(v)))
+
+
+static func _historia_valida(h: Variant) -> bool:
+	## Modo historia (ModoHistoria.partido): id como texto, «economia» con números finitos y obras heredadas con nombre, región,
+	## días totales positivos, avance entre 0 y 1 y efectos como lista.
+	if not (h is Dictionary) or not (h.get("id") is String) or not _desafio_valido({"semana": "", "modificador": "", "economia": h.get("economia", {})}):
+		return false
+	var obras: Variant = h.get("obras", [])
+	return obras is Array and (obras as Array).all(_obra_valida)
+
+
+static func _obra_valida(o: Variant) -> bool:
+	if not (o is Dictionary) or not (o.get("id") is String) or not (o.get("nombre") is String) or not (o.get("region") is String):
+		return false
+	var av: Variant = o.get("avance", 0.0)
+	var efs: Variant = o.get("efectos_final", [])
+	return _numero(o.get("dias_totales")) and float(o["dias_totales"]) >= 1.0 and _numero(av) and float(av) >= 0.0 and float(av) <= 1.0 \
+		and efs is Array and (efs as Array).all(func(ef: Variant) -> bool: return ef is Dictionary and ef.get("ind") is String and _numero(ef.get("delta")) and is_finite(float(ef["delta"])))
 
 
 static func entrada_valida(e: Variant) -> bool:

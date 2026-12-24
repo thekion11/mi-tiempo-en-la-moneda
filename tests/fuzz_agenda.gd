@@ -127,7 +127,7 @@ func _partida(semilla: int, semanas: int) -> void:
 					_rechazos_congreso += 1
 					_check(int(m.estado.agenda_rechazos.get(String(f["carta_id"]), 0)) > m.eventos.semana_abs() - 1, "%s: rechazo de %s sin período de espera" % [ctx, f["carta_id"]])
 					var rr := m.agenda.presentar(String(f["carta_id"]), "simple")
-					_check(not bool(rr.get("ok", false)) and (String(rr.get("razon", "")) == "en_espera_tras_rechazo" or String(rr.get("razon", "")) == "agenda_llena" or String(rr.get("razon", "")) in ["pa_insuficiente", "ya_ejecutada", "carta_no_habilitada"]), "%s: se pudo volver a presentar %s en pleno período de espera (%s)" % [ctx, f["carta_id"], str(rr)])
+					_check(not bool(rr.get("ok", false)) and (String(rr.get("razon", "")) == "en_espera_tras_rechazo" or String(rr.get("razon", "")) == "agenda_llena" or String(rr.get("razon", "")) in ["pa_insuficiente", "ya_ejecutada", "carta_no_habilitada", "solo_en_gobierno"]), "%s: se pudo volver a presentar %s en pleno período de espera (%s)" % [ctx, f["carta_id"], str(rr)])
 		for f in AyudaInvariantes.revisar(m, "%s semana %d" % [ctx, w]):
 			_check(false, "%s semana %d: invariante: %s" % [ctx, w, f])
 		if w == semanas / 2 or (not m.estado.agenda.is_empty() and w % 23 == 7):

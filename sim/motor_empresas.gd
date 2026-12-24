@@ -11,12 +11,13 @@ extends RefCounted
 ## dar escándalo). Estado solo tras la primera acción: estado.extra["empresas"] = {id: {cap, retiro, tarifa, dot, gerente, exp,
 ## mod_lista, mod_cap, ult}}; cada decisión es una entrada «ext» (módulo «empresas», accion, a = id, b = parámetro). Azar propio sembrado.
 ## Crear (a = sector, b = modelo), privatizar, cerrar y cambiar el modelo (V3-09, P07-09) y el retiro anual (V3-10) viven en
-## EmpresasPropiedad (`prop`), con las mismas entradas «ext».
+## EmpresasPropiedad (`prop`), con las mismas entradas «ext». Huelgas y escándalos con decisión y empleo regional: EmpresasEpisodios (`epi`, r12).
 
 var catalogo: Dictionary = {}  # data/empresas_estado.json (lo asigna Partida.armar)
 var _ref: WeakRef
 var _azar := RandomNumberGenerator.new()
 var prop: EmpresasPropiedad  # crear, privatizar, cerrar, modelo y retiro anual (V3-09, V3-10, P07-09)
+var epi: EmpresasEpisodios  # huelgas y escándalos con decisión, empleo regional (r12, §R12-EMP)
 var m: MotorTurno:
 	get:
 		return _ref.get_ref() as MotorTurno
@@ -25,6 +26,7 @@ var m: MotorTurno:
 func _init(p_motor: MotorTurno) -> void:
 	_ref = weakref(p_motor)
 	prop = EmpresasPropiedad.new(p_motor)
+	epi = EmpresasEpisodios.new(p_motor)
 
 
 var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se reemplazan durante la partida; solo se ajustan en su lugar)
@@ -132,6 +134,7 @@ func amanecer() -> void:
 	if c.is_empty() or empresas().is_empty() or _m.estado.etapa != "gobierno":
 		return
 	prop.retiro_anual()
+	epi.amanecer()
 	if _m.estado.turno_actual % int(c["cada_semanas"]) != 0:
 		return
 	prop.periodo()
@@ -199,6 +202,8 @@ func verificar(accion: String, id: String, b: String) -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if accion in EmpresasPropiedad.ACCIONES:
 		return prop.verificar(accion, id, b)
+	if accion == "episodio":
+		return epi.verificar(id, b) if _m.estado.etapa == "gobierno" else {"ok": false, "razon": "empresa_sin_gobierno"}
 	var a := _acc()
 	var e := buscar(id)
 	if a.is_empty() or e.is_empty() or not (accion in ["retiro", "potenciar", "modernizar", "expandir", "tarifa", "dotacion", "nombrar"]):
@@ -252,6 +257,8 @@ func reproducir(ent: Dictionary) -> void:
 
 
 func _ejecutar(accion: String, id: String, b: String) -> String:
+	if accion == "episodio":
+		return epi.resolver(id, b)
 	if accion in EmpresasPropiedad.ACCIONES:
 		var t := prop.aplicar(accion, id, b)
 		(_ref.get_ref() as MotorTurno).estado.registrar_accion("empresa", {"accion": accion, "id": id, "b": b})
@@ -315,6 +322,7 @@ func _aplicar(accion: String, id: String, b: String) -> String:
 			s["cap"] = _crecer(float(s["cap"]), float(cfg["capacidad"]))
 			s["exp"] = int(s["exp"]) + 1
 			_m.fx.delta_aprobacion(float(cfg["aprobacion"]), "")
+			epi.empleo(id, "expandir")
 			texto = "Expansión inaugurada: más cobertura y algo de aprobación."
 		"tarifa":
 			var paso := 1 if b == "subir" else -1
@@ -325,13 +333,16 @@ func _aplicar(accion: String, id: String, b: String) -> String:
 			var paso2 := 1.0 if b == "mas" else -1.0
 			s["dot"] = float(s["dot"]) + paso2 * float(cfg["paso"])
 			texto = "Dotación %s." % ("aumentada" if paso2 > 0.0 else "recortada")
+			epi.empleo(id, "contratar" if paso2 > 0.0 else "recortar")
 			if paso2 > 0.0:
 				_m.fx.delta_aprobacion(float(cfg["aprobacion_mas"]), "")
 			else:
 				_azar.seed = Huella.fnv32("%d:%d:%d:%s:huelga" % [_m.estado.semilla, _m.estado.ciclo, _m.estado.turno_actual, id])
-				if _azar.randf() < float(cfg["prob_huelga"]):
+				var fac := float(a["nombrar"][String(s["gerente"])].get("huelga_factor", 1.0)) if String(s["gerente"]) != "" else 1.0
+				if _azar.randf() < float(cfg["prob_huelga"]) * fac:
 					_m.fx.delta_aprobacion(float(cfg["huelga_aprobacion"]), "")
 					_m.fx.sumar_ind("capital", float(cfg["huelga_capital"]), motivo)
+					epi.abrir(id, "huelga")
 					texto += " Los sindicatos van a huelga."
 		"nombrar":
 			s["gerente"] = b
@@ -396,5 +407,6 @@ func _periodo_acciones() -> float:
 			if _azar.randf() < float(g.get("escandalo_prob", 0.0)):
 				_m.fx.delta_aprobacion(float(g["escandalo_aprobacion"]), "")
 				_m.estado.registrar_accion("empresa", {"accion": "escandalo", "id": String(id), "b": ""})
+				epi.abrir(String(id), "escandalo")
 		_guardar(String(id), s)
 	return extra

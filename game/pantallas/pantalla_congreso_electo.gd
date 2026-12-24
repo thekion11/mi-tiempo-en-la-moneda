@@ -125,6 +125,7 @@ static func _camara(titulo: String, bloques: Array, total: int, compacto: bool, 
 			tramo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			tramo.size_flags_stretch_ratio = float(bloques[i])
 			barra.add_child(tramo)
+		_crecer(barra)
 		col.add_child(barra)
 	else:
 		var h := Hemiciclo.new()
@@ -134,7 +135,7 @@ static func _camara(titulo: String, bloques: Array, total: int, compacto: bool, 
 			b.append([int(bloques[i]), cols[i]])
 		h.configurar_bloques(total, b, int(bloques[0]), Idioma.t("tu bancada"))
 		col.add_child(h)
-		h.animar(0.9)
+		h.animar(0.8, true)  # los escaños se ocupan lista por lista y al final brilla tu bancada
 	var ley := HFlowContainer.new()
 	ley.add_theme_constant_override("h_separation", 10)
 	for i in bloques.size():
@@ -145,6 +146,18 @@ static func _camara(titulo: String, bloques: Array, total: int, compacto: bool, 
 	col.add_child(ley)
 	col.add_child(Tema.etiqueta(texto_mayoria(int(bloques[0]), total), 12, Tema.bien() if int(bloques[0]) >= mayoria(total) else Tema.ORO, false, 600))
 	return col
+
+
+static func _crecer(barra: Control) -> void:
+	## La barra apilada se extiende desde la izquierda (con «Reducir movimiento», solo se funde). Los números van en la leyenda de abajo.
+	if not Movimiento.activo():
+		return
+	var intenso := Movimiento.intenso()
+	barra.modulate.a = 0.0
+	barra.create_tween().tween_method(func(t: float) -> void:
+		barra.modulate.a = minf(1.0, t * 3.0)
+		if intenso:
+			barra.scale.x = t, 0.0, 1.0, 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
 static func detalle_region(f: Dictionary, listas: Array = LISTAS) -> String:

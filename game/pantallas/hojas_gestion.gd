@@ -99,7 +99,7 @@ static func crear(cual: String, motor: MotorTurno, avisar: Callable, cambio: Cal
 	cuerpo.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.add_child(cuerpo)
 	_armar(cuerpo, cual, capa, motor, avisar, cambio)
-	Movimiento.aparecer(col)
+	TransicionVista.entrar(col, Vector2(0.0, TransicionVista.ALZA_HOJA))  # la hoja sube; al cerrarse baja (TransicionVista.vigilar)
 	PrimeraVez.panel(capa, "hoja_" + cual, Despacho.nombre_ministro(motor, "hacienda") if cual == "hacienda" else "")  # #81: ayuda de primera vez
 	return capa
 
@@ -147,7 +147,7 @@ static func _hacienda(capa: Control, motor: MotorTurno, avisar: Callable, tras: 
 	inf.disabled = not hay
 	inf.visible = motor.economia.informe_visible()  # una época anterior a 1960 no publica el informe (EscenarioEconomia)
 	inf.tooltip_text = "" if hay else Idioma.t("El primer informe trimestral llega a las %d semanas.") % sem_inf
-	inf.pressed.connect(func() -> void: capa.add_child(informe(motor)))
+	inf.pressed.connect(func() -> void: capa.add_child(TransicionVista.vigilar_salida(informe(motor))))
 	accesos.add_child(inf)
 	c.add_child(accesos)
 	var hito := Hitos.texto(motor)  # #37: próximo hito del calendario (Cuenta Pública, Ley de Presupuestos, elecciones…)
@@ -209,6 +209,7 @@ static func informe(motor: MotorTurno) -> Control:
 	volver.name = "BotonVolverInforme"
 	volver.pressed.connect(capa.queue_free)
 	col.add_child(volver)
+	TransicionVista.entrar(col, Vector2(0.0, TransicionVista.ALZA_HOJA))
 	return capa
 
 
@@ -232,6 +233,8 @@ static func _partido(capa: Control, motor: MotorTurno, avisar: Callable, cambio:
 	tl.name = "LegadoCarrera"
 	tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(tl)
+	if motor.estado.etapa == "gobierno" and motor.catalogo_leyes.has("legado_gobierno"):  # §R15: el legado en curso y lo heredado
+		col.add_child(TarjetaLegado.gobierno(motor))
 	if motor.catalogo_leyes.has("personaje"):  # V3-20: la ficha del personaje (en el teléfono no hay menú de pausa)
 		var bp := Tema.boton("Tu personaje  ›", Tema.ORO, Tema.TINTA, 14, 48)
 		bp.name = "AbrirFichaPersonaje"
@@ -240,7 +243,7 @@ static func _partido(capa: Control, motor: MotorTurno, avisar: Callable, cambio:
 	var glo := Tema.boton_secundario("Glosario  ›", Tema.CREMA, 44)  # §FB #80 y #256: en el teléfono no hay menú de pausa
 	glo.name = "AbrirGlosario"
 	glo.pressed.connect(func() -> void: Glosario.abrir(capa, motor.catalogo_leyes))
-	col.add_child(glo)
+	col.add_child(PantallaEnciclopedia.junto(glo, capa))
 	if not motor.mod.habilidad.arbol().is_empty():  # V3-22: árbol de habilidades; se compra entre gobiernos (pantalla final)
 		col.add_child(SeccionHabilidades.crear(motor, false))
 	return FilasUI.scroll(col)

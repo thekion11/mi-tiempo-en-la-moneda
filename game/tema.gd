@@ -318,12 +318,19 @@ static func caja(color: Color, radio: int = 14, borde: Color = Color(0, 0, 0, 0)
 
 
 static func etiqueta(texto: String, tam: int = 12, color: Color = TEXTO, titulo: bool = false, peso: int = 400) -> Label:
+	var l := _etiqueta(texto, tam, color, titulo, peso)
+	l.add_theme_font_size_override("font_size", roundi(float(tam) * Ajustes.escala_texto()))
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	AnchoPrevio.poner(l)  # entra 3 veces más rápido (ancho_previo.gd)
+	return l
+
+
+static func _etiqueta(texto: String, tam: int, color: Color, titulo: bool, peso: int) -> Label:
 	var l := Label.new()
 	l.text = texto
 	l.add_theme_font_override("font", fuente_titulo() if titulo else fuente_texto(peso))
-	l.add_theme_font_size_override("font_size", roundi(float(tam) * Ajustes.escala_texto()))
+	l.add_theme_font_size_override("font_size", tam)
 	l.add_theme_color_override("font_color", color)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return l
 
@@ -335,10 +342,7 @@ static func tam_corta(tam: int, tope: float = 1.2) -> int:
 
 
 static func etiqueta_corta(texto: String, tam: int = 12, color: Color = TEXTO, titulo: bool = false, peso: int = 400) -> Label:
-	var l := etiqueta(texto, tam, color, titulo, peso)
-	l.add_theme_font_size_override("font_size", tam)  # sin ajuste de línea: no se agranda para no desbordar
-	l.autowrap_mode = TextServer.AUTOWRAP_OFF
-	return l
+	return _etiqueta(texto, tam, color, titulo, peso)  # sin ajuste de línea: no se agranda para no desbordar
 
 
 static func boton(texto: String, fondo: Color, color_texto: Color = TEXTO, tam: int = 15, alto: float = 52.0) -> Button:

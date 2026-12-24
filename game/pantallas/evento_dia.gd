@@ -34,7 +34,7 @@ static func abrir(d: PantallaDia, ev: Dictionary) -> void:
 	var ir := Callable()
 	if reg != "":
 		ir = func() -> void: ir_a_region(d, reg)
-	d._capa.add_child(OverlaysDia.evento(DuracionEfecto.enriquecer(ev, d.motor), seguir, d.motor.catalogo_leyes["congreso"]["nombres"], d.motor.estado.dia_actual,
+	var hoja := OverlaysDia.evento(DuracionEfecto.enriquecer(ev, d.motor), seguir, d.motor.catalogo_leyes["congreso"]["nombres"], d.motor.estado.dia_actual,
 			func(i: int) -> void:
 				var a := d.motor.estado.indicadores.duplicate()
 				Feedback.sonar("decision")
@@ -50,7 +50,9 @@ static func abrir(d: PantallaDia, ev: Dictionary) -> void:
 				if re.is_empty():
 					re = d.motor.mod.opos_gob.reaccion(String(ev["id"]), i)  # o quien encabezó la jugada de la oposición (§C5-2)
 				AvisoPersonaje.mostrar(d._capa, CabeceraPersonaje.linea_aviso(re), String(re.get("gesto", "")))
-				d._refrescar(), ir, nombre))
+				d._refrescar(), ir, nombre)
+	d._capa.add_child(hoja)
+	EntradaEvento.animar(hoja, ev)
 
 
 static func ir_a_region(d: PantallaDia, reg: String) -> void:

@@ -2,7 +2,7 @@ extends SceneTree
 ## Prueba de oro de Fase 0: misma semilla + mismas jugadas = misma huella SHA-256.
 
 
-const ORO := "a6d1b3340f180b06d9aa5c6789be648f73275ba745380a19245244b8991fd558"  # índices sociales (docs/INDICES_SOCIALES.md): solo cambia el estado guardado de los índices, la partida es la misma; si el cambio es intencional, actualízala
+const ORO := "fc40b089a218c3ce07946d9fbbe7af64a6406aa4b898aa66721e7fb4ec11e77a"  # idéntica en Godot 4.3 y 4.7.2; si el cambio es intencional, actualízala
 
 
 func _init() -> void:

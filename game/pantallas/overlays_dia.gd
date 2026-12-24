@@ -28,7 +28,8 @@ static func _centrada(texto: String, tam: int, color: Color, titulo: bool = fals
 	return l
 
 
-static func _pagina_votacion(col: VBoxContainer, camara: String, voto: Dictionary, nombres: Dictionary, oficialismo: int = 0) -> void:
+static func _pagina_votacion(col: VBoxContainer, camara: String, voto: Dictionary, nombres: Dictionary, oficialismo: int = 0) -> float:
+	## Devuelve cuánto falta para el golpe del sello: lo que celebra el resultado (camino, firma) espera a que terminen de caer los votos.
 	var es_cam := camara == "camara"
 	var total := int(voto["total_camara"]) if es_cam else int(voto["total_senado"])
 	var favor := int(voto["camara"]) if es_cam else int(voto["senado"])
@@ -62,9 +63,12 @@ static func _pagina_votacion(col: VBoxContainer, camara: String, voto: Dictionar
 		leyenda.modulate.a = 0.0
 		leyenda.create_tween().tween_property(leyenda, "modulate:a", 1.0, 0.25).set_delay(dur)
 	col.add_child(SelloVoto.crear(favor >= minimo, dur + 0.05))  # cae al terminar de llenarse el hemiciclo
+	var golpe := dur + 0.05 + SelloVoto.GOLPE if dur > 0.0 else 0.0
+	h.rematar(golpe)
+	return golpe
 
 
-static func _camino(col: VBoxContainer, paginas: Array, i: int, nombres: Dictionary) -> void:
+static func _camino(col: VBoxContainer, paginas: Array, i: int, nombres: Dictionary, demora: float = 0.0) -> void:
 	## Camino de la ley: cámara de origen -> cámara revisora -> Tribunal Constitucional (si corresponde) -> promulgación.
 	var tarjeta := PanelContainer.new()
 	tarjeta.add_theme_stylebox_override("panel", Tema.caja(Color(0.06, 0.18, 0.3, 0.55), 14, Color("#2B5D86"), 1))
@@ -79,12 +83,11 @@ static func _camino(col: VBoxContainer, paginas: Array, i: int, nombres: Diction
 		var c := Tema.etiqueta_corta(pasos[k][0], 12, Tema.TINTA, true)
 		c.add_theme_stylebox_override("normal", Tema.caja(Tema.bien() if hecho else Color("#9AA9C0"), 12))
 		if hecho and Movimiento.intenso():  # mejora #66: cada etapa cumplida «hace tic» (se apaga con «Reducir movimiento»)
-			c.scale = Vector2.ONE * 0.4
 			var tw := c.create_tween()
-			tw.tween_interval(0.12 * k)
+			tw.tween_interval(demora + 0.3 + 0.12 * k)  # tras el golpe del sello
 			tw.tween_method(func(t: float) -> void:
 				c.pivot_offset = c.size * 0.5
-				c.scale = Vector2.ONE * lerpf(0.4, 1.0, t), 0.0, 1.0, 0.32).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+				c.scale = Vector2.ONE * (1.0 + 0.5 * sin(PI * t) * (1.0 - t)), 0.0, 1.0, 0.45)
 		f.add_child(c)
 		var txt := Tema.etiqueta(String(pasos[k][1]), 12, Tema.TEXTO if k <= i + 1 else Tema.TEXTO_SUAVE)
 		txt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -104,7 +107,7 @@ static func con_articulo(prep: String, camara: String) -> String:
 	return "%s %s %s" % [prep, "el" if masculino else "la", camara]
 
 
-static func _consecuencias(col: VBoxContainer, ev: Dictionary, voto: Dictionary, tc: Dictionary, nombres: Dictionary, orden: Array) -> void:
+static func _consecuencias(col: VBoxContainer, ev: Dictionary, voto: Dictionary, tc: Dictionary, nombres: Dictionary, orden: Array, demora: float = 0.0) -> void:
 	var texto := ""
 	var primera_ok: bool = (int(voto["camara"]) >= int(voto["min_camara"])) if orden[0] == "camara" else (int(voto["senado"]) >= int(voto["min_senado"]))
 	var segunda_ok: bool = (int(voto["senado"]) >= int(voto["min_senado"])) if orden[0] == "camara" else (int(voto["camara"]) >= int(voto["min_camara"]))
@@ -130,7 +133,7 @@ static func _consecuencias(col: VBoxContainer, ev: Dictionary, voto: Dictionary,
 		cv.add_child(_fila_efectos(efectos))
 	cv.add_child(Tema.etiqueta(texto, 12, Tema.TEXTO))
 	if primera_ok and segunda_ok and not bool(tc.get("cae", false)):
-		cv.add_child(FirmaLey.crear())  # issue #101: la firma presidencial se traza al promulgar
+		cv.add_child(FirmaLey.crear(maxf(1.6, demora + 0.7)))  # issue #101: la firma presidencial se traza al promulgar
 		GolpePrensa.titular_ley(cv, ev)  # ítem 63: portada del diario si la ley es grande
 	tarjeta.add_child(cv)
 	if primera_ok and segunda_ok and bool(tc.get("cae", false)):  # mejora #46: la ley que cae en el TC sacude la tarjeta (se apaga con «Reducir movimiento»)
@@ -301,14 +304,18 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 			cab = Idioma.t("INFORME ECONÓMICO · %s") % String(ev["hora"])
 		cuerpo.add_child(_centrada(cab, 11, Tema.ORO, true) if ev.has("escena") else CategoriaEvento.insignia(ev, String(ev["hora"])))  # R2: ícono y color por categoría
 		cuerpo.add_child(_centrada(Idioma.t(String(ev["titulo"])), 24, Tema.TEXTO, true))
-		if ev.has("crisis"):  # §C5-3: qué crisis sigue y en qué capítulo va
-			cuerpo.add_child(_centrada(Idioma.t("%s · capítulo %d") % [Idioma.t(String(ev["crisis"]["nombre"])), int(ev["crisis"]["capitulo"])], 12, Tema.ORO, false, 600))
-		if String(ev.get("duracion", "")) != "":  # #155: cuántas semanas dura o tarda su efecto (DuracionEfecto)
-			cuerpo.add_child(_centrada(String(ev["duracion"]), 12, Tema.ORO, false, 600))
+		for t in TextosEvento.sublineas(ev):  # §C5-3: qué crisis sigue y su capítulo; #155: cuántas semanas dura o tarda su efecto
+			cuerpo.add_child(_centrada(t, 12, Tema.ORO, false, 600))
 		var pj_v: Variant = ev.get("personaje", {})  # agenda del elenco ampliado: su cara, nombre, cargo y lo que dice
 		var pj: Dictionary = pj_v if pj_v is Dictionary else {}  # los arcos traen solo el id (su cara va en su propia tarjeta)
 		if not pj.is_empty():
 			cuerpo.add_child(CabeceraPersonaje.crear(pj, String(ev.get("linea", ""))))
+		if ev.has("choque"):  # choque entre dos ministros: sus caras frente a frente (sim/choques_ministros.gd)
+			cuerpo.add_child(EscenaChoque.crear(ev["choque"]))
+		if ev.has("movilizacion"):  # paro o marcha de un gremio: escalera de fases, su dirigente y el costo semanal (sim/movilizaciones.gd)
+			cuerpo.add_child(EscenaMovilizacion.crear(ev["movilizacion"]))
+		if ev.has("caso"):  # caso de corrupción: portada del medio y las caras (sim/casos_corrupcion.gd)
+			cuerpo.add_child(EscenaCaso.crear(ev["caso"]))
 		if v == null:  # R2-interfaz: descripción, luego opciones y al final los efectos (antes el efecto iba primero, P11)
 			var ef: Variant = ev.get("efectos", null)
 			var decide: bool = ev.get("opciones", null) != null
@@ -316,7 +323,7 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 			if desc != "":  # la hoja de «lo que pasó» tras decidir trae solo la historia
 				cuerpo.add_child(_centrada(descripcion_limpia(Idioma.t(String(ev["titulo"])), desc), 13, Tema.TEXTO_SUAVE))
 			if String(ev.get("historia", "")) != "":  # hecho de una época (EscenarioEventos): lo que pasó en la realidad
-				cuerpo.add_child(_centrada(Idioma.t("Lo que pasó: %s") % String(ev["historia"]), 13, Tema.CREMA))
+				cuerpo.add_child(_centrada(Idioma.t("Lo que pasó: %s") % Idioma.t(String(ev["historia"])), 13, Tema.CREMA))
 			if ef != null and not ef.is_empty():
 				cuerpo.add_child(_fila_efectos(ef))
 			if ev.has("informe"):  # informe trimestral de la economía (§CL): tabla, meta de inflación y proyección
@@ -331,6 +338,7 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 			var i: int = estado["i"]
 			var voto: Dictionary = v["voto"]
 			var pag_ok := true
+			var golpe := 0.0
 			if VotacionAcusacion.es(v):  # §FB #110: acusación constitucional (Cámara: ¿ha lugar?; Senado solo si lo declara)
 				VotacionAcusacion.pagina(cuerpo, String(paginas[i]), v, nombres, String(ev.get("descripcion", "")) if i == 0 else "")
 				Feedback.sonar("mazo")
@@ -338,25 +346,29 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 					VotacionAcusacion.consecuencias(cuerpo, ev, v)
 				i = -1  # ya armada: no pasa por las páginas de una ley
 			if i >= 0 and i < 2:
-				_pagina_votacion(cuerpo, String(paginas[i]), voto, nombres, int(v.get("oficialismo", {}).get(paginas[i], 0)))
+				golpe = _pagina_votacion(cuerpo, String(paginas[i]), voto, nombres, int(v.get("oficialismo", {}).get(paginas[i], 0)))
 				Feedback.sonar("mazo")  # ítem 207: el mazo al conocerse la votación de cada cámara
 				var fav: int = int(voto["camara"]) if paginas[i] == "camara" else int(voto["senado"])
-				var minimo: int = int(voto["min_camara"]) if paginas[i] == "camara" else int(voto["min_senado"])
-				pag_ok = fav >= minimo
+				pag_ok = fav >= int(voto["min_camara" if paginas[i] == "camara" else "min_senado"])
 			if i == 0 and pag_ok:
-				_camino(cuerpo, paginas, 0, nombres)
+				_camino(cuerpo, paginas, 0, nombres, golpe)
 			if i == 1 or (i == 0 and not pag_ok):
-				_consecuencias(cuerpo, ev, voto, v["tc"], nombres, paginas)
+				_consecuencias(cuerpo, ev, voto, v["tc"], nombres, paginas, golpe)
 		if ev.get("opciones", null) != null and al_decidir.is_valid():  # decisión del jugador: no gasta movimientos
 			var ops: Array = ev["opciones"]
 			cuerpo.add_child(_centrada(Idioma.t("Elige una carta"), 12, Tema.ORO, true))  # §FB: las opciones son cartas, no un formulario
 			for pos in range(ops.size()):
 				var k: int = orden_opciones(String(ev.get("id", "")), ops.size())[pos]  # E20: la mejor opción no siempre va primero
 				var ob := CartaOpcion.crear(ops[k], k, false, pos)
+				var decidir := func() -> void:  # una sola vez, al tocar (`elegida`); la animación viene después
+					if capa.is_queued_for_deletion() or estado.has("decidido"): return
+					estado["decidido"] = true
+					al_decidir.call(k)
+				ob.elegida.connect(decidir)
 				ob.pressed.connect(func() -> void:
 					if capa.is_queued_for_deletion(): return  # ítem 272: un doble toque no decide ni avanza la cola dos veces
+					decidir.call()
 					estado.erase("armar")
-					al_decidir.call(k)
 					capa.queue_free()
 					al_continuar.call())
 				cuerpo.add_child(ob)

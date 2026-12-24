@@ -6,7 +6,8 @@ extends Control
 ## existían (motor.mod.partido de §EB y motor.mod.previa de §DZ) con sus mismas acciones y entradas del guardado; no agrega cifras.
 ## Los puestos que hoy existen en los datos son la directiva central (leyes.json › partido_estructura › directivas) y los cabezas de
 ## lista por región (› figuras). Desde §ER la pantalla ocurre en la semana del partido (semana 1 de la etapa previa, una semana antes de
-## las electorales) y suma los cargos de la directiva: presidencia, secretaría general, tesorería y vocerías (› cargos, PanelCargos).
+## las electorales) y suma los cargos de la directiva: presidencia, secretaría general, tesorería y vocerías (› cargos, PanelCargos);
+## desde §R12-estructura, como organigrama con cargos opcionales y contratación por currículum.
 
 signal listo
 
@@ -51,7 +52,7 @@ func _ready() -> void:
 	v.add_child(cab)
 	var intro := tr("Elige la directiva, inscribe tus listas al Congreso y pon un cabeza de lista en cada región. Todo se puede seguir ajustando en Congreso › Tu partido hasta el cierre de la inscripción.")
 	if motor.mod.previa.es_semana_partido():
-		intro = tr("Esta semana, antes de las semanas electorales, es solo para tu partido: reparte los cargos (presidencia, secretaría, tesorería y vocerías), que se fijan al cerrar la semana. ") + intro
+		intro = tr("Esta semana, antes de las semanas electorales, es solo para tu partido: arma el organigrama y contrata a tu equipo comparando currículums; se fija al cerrar la semana. ") + intro
 	v.add_child(Tema.etiqueta(intro, 12, Tema.TEXTO_SUAVE))
 	_aviso = Tema.etiqueta("", 12, Tema.ORO, true)
 	_aviso.name = "Aviso"
@@ -115,16 +116,15 @@ static func figuras(p_motor: MotorTurno) -> Control:
 	var ids: Array = p_motor.mod.personaje.figuras() if p_motor.mod.personaje != null else []
 	if ids.is_empty():
 		return null
-	var cfg: Dictionary = p_motor.catalogo_leyes["personaje"]["relaciones"]["figuras"]
 	var col := FilasUI.col(6)
 	col.name = "Figuras"
 	col.add_child(FilasUI.titulo("Figuras de tu entorno"))
 	var filas := FilasUI.col(4)
 	for id in ids:
-		var f: Dictionary = cfg.get(String(id), {})
+		var f := p_motor.mod.personaje.figura(String(id))
 		if f.is_empty():
 			continue
-		var et := Tema.etiqueta(Idioma.t("%s · %s · vínculo %s") % [String(f["nombre"]), String(f["papel"]), Tema.dec_signo(p_motor.mod.personaje.relacion(String(id)), 0)], 11, Tema.TEXTO_SUAVE)
+		var et := Tema.etiqueta(Idioma.t("%s · %s · vínculo %s") % [String(f["nombre"]), Idioma.t(String(f["papel"])), Tema.dec_signo(p_motor.mod.personaje.relacion(String(id)), 0)], 11, Tema.TEXTO_SUAVE)
 		et.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		filas.add_child(FichaPersonaje.con_figura("entorno:" + String(id), et, 1))  # r7: con su cara
 	col.add_child(FilasUI.tarjeta(filas))

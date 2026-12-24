@@ -8,7 +8,7 @@
 using namespace godot;
 using namespace nucleo;
 
-static const int64_t VERSION_TENDENCIA = 1; // sube cada vez que cambia la interfaz o el cálculo (sim/nativo.gd la exige igual)
+static const int64_t VERSION_TENDENCIA = 2; // sube cada vez que cambia la interfaz o el cálculo (sim/nativo.gd la exige igual)
 
 enum TipoTendencia { TT_TRASPIE, TT_CARTA_IMPOPULAR, TT_ESCANDALO, TT_RESPUESTA_FALLIDA, TT_LEY_APROBADA, TT_LEY_RECHAZADA,
 	TT_OBRA_TERMINADA, TT_PROTESTA_REGIONAL, TT_INCIDENTE_EXTERIOR, TT_CRISIS, TT_BULO, TT_TEMA_LIBRE, TT_N };
@@ -24,6 +24,7 @@ void NucleoTendencia::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("version"), &NucleoTendencia::version);
 	ClassDB::bind_method(D_METHOD("configurar", "cfg", "catalogo_leyes", "regiones"), &NucleoTendencia::configurar);
 	ClassDB::bind_method(D_METHOD("semana", "s", "reg", "cur", "sem", "semilla", "apr", "imp", "catalogos"), &NucleoTendencia::semana);
+	ClassDB::bind_method(D_METHOD("elegir_muro", "grupo", "f", "rec", "sem", "n", "autores", "gemelos", "azar"), &NucleoTendencia::elegir_muro);
 }
 
 NucleoTendencia::NucleoTendencia() {
@@ -292,4 +293,71 @@ void NucleoTendencia::semana(const Dictionary &s_c, const Array &reg, int64_t cu
 	s[k_cur] = n;
 	s[k_t] = t;
 	s[k_r] = s_vacio;
+}
+
+
+Variant NucleoTendencia::elegir_muro(const Array &grupo, const Dictionary &f, const Dictionary &rec, int64_t sem, int64_t n, const Array &autores,
+		const Array &gemelos, Object *azar) const {
+	// = MotorRedes._elegir desde el recorrido del grupo de plantillas compiladas (GDScript ya sembró `azar` y armó el grupo). Cada entrada:
+	// [plantilla, id, ind, bajo|NAN, alto|NAN, pide, posiciones de autores] (MotorRedes.C_*). Devuelve [[plantilla, autor], …], o null si
+	// se acabaron las frescas y habría que ordenar las viejas por semana (casi nunca): entonces GDScript lo hace todo de nuevo.
+	RandomNumberGenerator *rng = Object::cast_to<RandomNumberGenerator>(azar);
+	if (rng == nullptr) {
+		return Variant();
+	}
+	Array candidatas;
+	int64_t viejas = 0;
+	for (int64_t i = 0; i < grupo.size(); i++) {
+		const Array c = grupo[i];
+		const String ind = c[2];
+		if (!ind.is_empty()) {
+			const double x = (double)f.get(ind, 0.0);
+			if (x >= (double)c[3] || x <= (double)c[4]) { // NAN: sin ese tope (toda comparación con NAN es falsa)
+				continue;
+			}
+		}
+		const Variant id = c[1];
+		if (rec.has(id) && (int64_t)rec[id] != sem) {
+			viejas++;
+		} else {
+			candidatas.push_back(c);
+		}
+	}
+	const int64_t na = autores.size();
+	PackedByteArray usado;
+	usado.resize(na);
+	usado.fill(0);
+	Array res;
+	while (res.size() < n && !(candidatas.is_empty() && viejas == 0)) {
+		if (candidatas.is_empty()) {
+			return Variant(); // las viejas se ordenan por semana en GDScript
+		}
+		const int64_t k = rng->randi_range(0, (int32_t)(candidatas.size() - 1));
+		const Array c = candidatas[k];
+		candidatas.remove_at(k);
+		const PackedInt32Array aut = c[6];
+		PackedInt32Array del_tipo; // los que pueden firmarla y no firmaron esta semana, en el orden del catálogo
+		for (int64_t j = 0; j < aut.size(); j++) {
+			if (usado[aut[j]] == 0) {
+				del_tipo.push_back(aut[j]);
+			}
+		}
+		if (del_tipo.is_empty()) {
+			continue;
+		}
+		int32_t i_a = del_tipo[rng->randi_range(0, (int32_t)(del_tipo.size() - 1))];
+		Array par;
+		par.push_back(c[0]);
+		par.push_back(autores[i_a]);
+		res.push_back(par);
+		const PackedInt32Array gem = gemelos[i_a]; // = Array.erase: sale el primero igual que quede
+		for (int64_t j = 0; j < gem.size(); j++) {
+			if (usado[gem[j]] == 0) {
+				i_a = gem[j];
+				break;
+			}
+		}
+		usado.set(i_a, 1);
+	}
+	return res;
 }

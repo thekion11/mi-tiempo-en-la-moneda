@@ -1,0 +1,99 @@
+class_name CarreraTarjetasVida
+extends RefCounted
+## Tarjetas de la fase 3 del modo «Carrera desde cero» (§R15c): oferta del gobierno, interpelación, tu trabajo en un ministerio,
+## una subsecretaría o un servicio (ADP) y el epílogo de tu vida con sus logros (también en la pantalla de fin de la partida
+## presidencial). Solo presentación; los toques llaman a p.hacer(acción).
+
+const GOBIERNO := ["ministro", "subsecretario", "jefe_servicio"]
+
+
+static func oferta(p: PantallaCarrera) -> Array:
+	var v := p.vida
+	var of: Dictionary = v.st["oferta"]
+	var pres := CarreraGobierno.presidente_de(v, int(of["k"]))
+	var cargo := CarreraHistoria3.cargo_gobierno(v, String(of["cargo"]), String(of["cartera"]))
+	var hijos: Array = [Tema.etiqueta(CarreraTextos.tr_f("Te llama %s desde La Moneda", [String(pres["nombre"])]), 17, Tema.ORO, true)]
+	hijos.append(Tema.etiqueta(CarreraTextos.tr_f("Te ofrece ser %s. Lo nombra y lo remueve a su voluntad (art. 32 n.º 7 de la Constitución).", [cargo]), 13, Tema.TEXTO))
+	var deja: PackedStringArray = []
+	if String(v.st["cargo"]) != "" and String(v.st["cargo"]) != "subsecretario":
+		deja.append(CarreraTextos.tr_f("tu cargo de %s", [CarreraTextos.nombre_cargo(v, String(v.st["cargo"])).to_lower()]))
+	if String(v.st["trabajo"]) != "":
+		deja.append(Idioma.t("tu trabajo"))
+	if not deja.is_empty():
+		hijos.append(Tema.etiqueta(CarreraTextos.tr_f("Es de dedicación exclusiva: dejas %s.", [Idioma.t(" y ").join(deja)]), 12, Tema.CREMA))
+	var a := CarreraHojas.fila([[Idioma.t("Aceptar"), 14, Tema.TEXTO, true], [CarreraTextos.efectos(v.cat["gobierno"]["aceptar"]), 11, Tema.TEXTO_SUAVE]], true, p.hacer.bind(func() -> Dictionary: return CarreraGobierno.responder(v, "aceptar")), 56)
+	a.name = "Oferta_aceptar"
+	var r := CarreraHojas.fila([[Idioma.t("Rechazar"), 14, Tema.TEXTO, true], [CarreraTextos.efectos(v.cat["gobierno"]["rechazar"]) if String(v.st["partido"]) != "" else Idioma.t("Sigues tu camino."), 11, Tema.TEXTO_SUAVE]], true, p.hacer.bind(func() -> Dictionary: return CarreraGobierno.responder(v, "rechazar")), 56)
+	r.name = "Oferta_rechazar"
+	hijos.append_array([a, r, FilasUI.nota(Idioma.t("Presidente y gobierno ficticios. Cargos e instituciones, reales."))])
+	return hijos
+
+
+static func interpelacion(p: PantallaCarrera) -> Array:
+	var v := p.vida
+	var hijos: Array = [Tema.etiqueta(Idioma.t("Interpelación en la Cámara"), 17, Tema.ORO, true)]
+	hijos.append(Tema.etiqueta(CarreraTextos.tr_f("Un tercio de los diputados te cita a la sala a responder por el Ministerio de %s (art. 52 n.º 1 letra b de la Constitución).", [CarreraHistoria3.cartera(v, String(v.st["interpelacion"]))]), 13, Tema.TEXTO))
+	var ops: Dictionary = v.cat["gobierno"]["interpelacion"]["opciones"]
+	for k in ops:
+		var b := CarreraHojas.fila([[Idioma.t(String(ops[k]["nombre"])), 14, Tema.TEXTO, true], [Idioma.t(String(ops[k]["texto"])), 11, Tema.TEXTO_SUAVE]], true, p.hacer.bind(func() -> Dictionary: return CarreraGobierno.interpelar(v, String(k))), 56)
+		b.name = "Interpelacion_%s" % k
+		hijos.append(b)
+	return hijos
+
+
+static func mandato(p: PantallaCarrera) -> Array:
+	## Tu trabajo en el gobierno: respaldo del Presidente y agenda del ministerio, o el convenio de desempeño del servicio.
+	var v := p.vida
+	var m: Dictionary = v.st["mandato"]
+	var hijos: Array = []
+	if String(v.st["cargo"]) == "jefe_servicio":
+		hijos.append(FilasUI.titulo(CarreraTextos.tr_f("Diriges %s", [CarreraHistoria3.servicio(v, String(m["servicio"]))])))
+		hijos.append(Tema.etiqueta(CarreraTextos.tr_f("Convenio de desempeño: %d de 100. Para que te renueven necesitas %d al terminar tu periodo.", [roundi(float(m["cumplimiento"])), roundi(float(v.cat["adp"]["convenio"]["minimo_renovar"]))]), 12, Tema.CREMA))
+		hijos.append(FilasUI.chip_barra(float(m["cumplimiento"]), Tema.color_aprobacion(float(m["cumplimiento"]))))
+		return hijos
+	var pres := CarreraGobierno.presidente_de(v, int(m["k"]))
+	hijos.append(FilasUI.titulo(CarreraTextos.tr_f("Eres %s", [CarreraHistoria3.cargo_gobierno(v, String(v.st["cargo"]), String(m["cartera"]))])))
+	hijos.append(Tema.etiqueta(CarreraTextos.tr_f("Confianza de La Moneda (%s): %d. Si baja de %d te pueden pedir la renuncia.", [String(pres["nombre"]), roundi(float(m["respaldo"])), roundi(float(v.cat["gobierno"]["salida"]["umbral_respaldo"]))]), 12, Tema.CREMA))
+	hijos.append(FilasUI.chip_barra(float(m["respaldo"]), Tema.color_aprobacion(float(m["respaldo"]))))
+	var meta := float(v.cat["gobierno"]["agenda"]["meta"])
+	hijos.append(Tema.etiqueta(CarreraTextos.tr_f("Proyecto de ley del ministerio: %d de %d.", [roundi(float(m["agenda"])), roundi(meta)]), 12, Tema.CREMA))
+	hijos.append(FilasUI.chip_barra(float(m["agenda"]) / meta * 100.0, Tema.ORO))
+	hijos.append(Tema.etiqueta(CarreraTextos.tr_f("Aprobación del gobierno: %d %%.", [roundi(CarreraGobierno.aprobacion(v))]), 12, Tema.TEXTO_SUAVE))
+	return hijos
+
+
+static func registrar_logros(vida: Dictionary, cat: Dictionary) -> Array:
+	## Guarda en la colección los logros de la vida que cumple el resumen; devuelve los que son nuevos.
+	return Coleccion.registrar("", CarreraEpilogo.logros(vida, cat))["logros"]
+
+
+static func epilogo(vida: Dictionary, cat: Dictionary, nuevos: Array) -> Array:
+	## Epílogo de la vida: destino, resumen breve y logros (marca los `nuevos` en la colección).
+	var d := CarreraEpilogo.destino(vida, cat)
+	var ids := CarreraEpilogo.logros(vida, cat)
+	var hijos: Array = [Tema.etiqueta(Idioma.t("EPÍLOGO DE TU VIDA"), 10, Tema.ORO, true)]
+	hijos.append(Tema.etiqueta(Idioma.t(String(d.get("titulo", ""))), 18, Tema.TEXTO, true))
+	hijos.append(Tema.etiqueta(Idioma.t(String(d.get("texto", ""))), 13, Tema.CREMA))
+	var nombres: Array = []
+	for l in cat["logros"]:
+		if ids.has(String(l["id"])):
+			nombres.append(Idioma.t(String(l["nombre"])) + (" (" + Idioma.t("nuevo") + ")" if nuevos.has(String(l["id"])) else ""))
+	hijos.append(Tema.etiqueta(CarreraTextos.tr_f("Logros de tu vida: %d de %d.", [ids.size(), (cat["logros"] as Array).size()]), 13, Tema.ORO, true))
+	if not nombres.is_empty():
+		hijos.append(Tema.etiqueta(" · ".join(nombres), 12, Tema.TEXTO))
+	hijos.append(FilasUI.nota(Idioma.t("Los logros de tu vida quedan en tu colección (menú › Finales y logros).")))
+	return hijos
+
+
+static func seccion_fin(partido: Dictionary, cat: Dictionary, etapa: String, registrar: bool) -> Control:
+	## Para la pantalla de fin de la partida presidencial que empezó en el modo carrera: el epílogo con el final del gobierno (null si
+	## no); `registrar` es falso en las partidas con trucos (no suman a la colección).
+	var vida: Dictionary = partido.get("vida", {})
+	if vida.is_empty() or not vida.has("cargos") or cat.is_empty():
+		return null
+	var col := FilasUI.col(6)
+	col.name = "EpilogoVida"
+	var r := CarreraEpilogo.con_gobierno(vida, etapa)
+	for h in epilogo(r, cat, registrar_logros(r, cat) if registrar else []):
+		col.add_child(h)
+	return FilasUI.tarjeta(CarreraHojas._margen(col), Tema.PANEL, Tema.ORO)
