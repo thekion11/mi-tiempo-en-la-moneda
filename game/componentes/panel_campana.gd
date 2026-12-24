@@ -90,6 +90,10 @@ static func texto_huella(motor: MotorTurno) -> String:
 	var total := cd.nacional() + cd.equivalente_nacional()
 	var pts := Idioma.t("%s puntos") % Tema.dec_signo(total)
 	var t := Idioma.t("Tu campaña ya dejó %s para el día de la elección: lo de cada semana sube y baja, esto se queda.") % pts
+	if absf(total) < 0.05:  # §R13: sin «+0,0» en la primera semana
+		t = Idioma.t("Tu campaña aún no deja nada fijo para el día de la elección: lo que hagas cada semana se irá sumando aquí.")
+	if not cd.regional().is_empty():  # §R13: el riel de regiones muestra la huella de cada una
+		t += " " + Idioma.t("La cifra dorada junto a cada región, a la derecha del mapa, es lo que ya dejaste ahí.")
 	if not riv.is_empty():
 		t = Idioma.t("Rival: %s. %s") % [String(riv["nombre"]), Idioma.t(String(riv["perfil"]))] + "\n" + t
 	return t
@@ -132,17 +136,19 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, regiones: Array, al_ca
 		if al_cambiar.is_valid():
 			al_cambiar.call(texto_resultado(r))
 		rearmar.call()
-	var fondo := Tema.etiqueta(Idioma.t("Presupuesto de campaña: %s de %s") % [Tema.dec(float(v["fondo"])), Tema.dec(float(cfg["fondo_inicial"]) * motor.mod.campana_dec.fondo_factor())], 13, Tema.ORO, false, 600)
+	var fondo := Tema.etiqueta(Idioma.t("Presupuesto de campaña: %s de %s") % [Tema.num(float(v["fondo"])), Tema.num(float(cfg["fondo_inicial"]) * motor.mod.campana_dec.fondo_factor())], 13, Tema.ORO, false, 600)
 	fondo.name = "Fondo"
 	col.add_child(fondo)
 	if motor.mod.campana_dec.activo():
 		var hu := Tema.etiqueta(texto_huella(motor), 12, Tema.TEXTO)
 		hu.name = "HuellaCampana"
 		col.add_child(hu)
+	if not AmbicionPromesas.cfg(motor).is_empty():  # §R13: ambición de las promesas, con su premio y su costo a la vista
+		col.add_child(seccion_promesas(motor, rearmar))
 	# --- Spot de la franja ---
 	col.add_child(FilasUI.titulo("Spot para la franja de TV"))
 	var puede_spot := int(v["spots_restantes"]) > 0 and not bool(v["spot_esta_semana"])
-	col.add_child(Tema.etiqueta(Idioma.t("Te %s. Cuesta %s del presupuesto.") % [Idioma.t("queda 1 spot") if int(v["spots_restantes"]) == 1 else Idioma.t("quedan %d spots") % int(v["spots_restantes"]), Tema.dec(float(cfg["spot"]["costo_fondo"]))] if puede_spot else (Idioma.t("Ya grabaste un spot esta semana: vuelve la próxima.") if int(v["spots_restantes"]) > 0 else Idioma.t("Ya grabaste todos los spots de esta campaña.")), 12, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(Idioma.t("Te %s. Cuesta %s del presupuesto.") % [Idioma.t("queda 1 spot") if int(v["spots_restantes"]) == 1 else Idioma.t("quedan %d spots") % int(v["spots_restantes"]), Tema.num(float(cfg["spot"]["costo_fondo"]))] if puede_spot else (Idioma.t("Ya grabaste un spot esta semana: vuelve la próxima.") if int(v["spots_restantes"]) > 0 else Idioma.t("Ya grabaste todos los spots de esta campaña.")), 12, Tema.TEXTO_SUAVE))
 	if puede_spot:
 		col.add_child(Tema.etiqueta(texto_momento(motor), 12, Tema.ORO))
 		for parte in PARTES:
@@ -191,6 +197,14 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, regiones: Array, al_ca
 		var previa := Tema.etiqueta(texto_spot(motor, sel), 12, Tema.TEXTO)
 		previa.name = "PreviaSpot"
 		col.add_child(previa)
+		var est := motor.mod.campana.estimar_spot(String(sel["a"]), String(sel["b"]), String(sel["c"]), "" if String(sel.get("p", "general")) == "general" else String(sel.get("p", "")))
+		if not est.is_empty():  # §R13: cuánto dejaría el spot antes de grabarlo
+			var t_est := Idioma.t("Si sale bien: %s puntos de voto estimados el día de la elección.") % Tema.dec_signo(float(est["votos"]))
+			if float(est["riesgo"]) > 0.0:
+				t_est += " " + Idioma.t("Riesgo de que salga mal: %s (%s puntos).") % [Tema.pct(float(est["riesgo"]) * 100.0), Tema.dec_signo(float(est["votos_mal"]))]
+			var l_est := Tema.etiqueta(t_est, 12, Tema.ORO, true, 600)
+			l_est.name = "EstimacionSpot"
+			col.add_child(l_est)
 		var grabar := Tema.boton("Grabar y emitir el spot", Tema.ORO, Tema.TINTA, 14, 48)
 		grabar.name = "GrabarSpot"
 		var pub_sel := "" if String(sel.get("p", "general")) == "general" else String(sel.get("p", ""))  # «Todo el país» es el spot de siempre
@@ -219,10 +233,49 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, regiones: Array, al_ca
 		col.add_child(elegir)
 		for a in cfg["terreno"]:
 			var ok := bool(motor.mod.campana.verificar_terreno(String(a["id"]), String(sel["region"]))["ok"])
-			var b := Tema.boton(Idioma.t("%s · cuesta %s\n%s %s (%s)") % [Idioma.t(String(a["nombre"])), Tema.dec(float(a["costo_fondo"])), Idioma.t(String(a["descripcion"])), PanelRedes.texto_efectos(a["efectos"]), Idioma.t("en la región elegida") if bool(a["regional"]) else Idioma.t("en todo el país")] + ("\n" + texto_terreno(motor, a, String(sel["region"])) if motor.mod.campana_dec.activo() else ""), FilasUI.HONDO, Tema.TEXTO, 12, 56)
+			var b := Tema.boton(Idioma.t("%s · cuesta %s\n%s %s (%s)") % [Idioma.t(String(a["nombre"])), Tema.num(float(a["costo_fondo"])), Idioma.t(String(a["descripcion"])), PanelRedes.texto_efectos(a["efectos"]), Idioma.t("en la región elegida") if bool(a["regional"]) else Idioma.t("en todo el país")] + ("\n" + texto_terreno(motor, a, String(sel["region"])) if motor.mod.campana_dec.activo() else ""), FilasUI.HONDO, Tema.TEXTO, 12, 56)
 			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			b.set_meta("terreno", String(a["id"]))
 			b.disabled = not ok
 			b.pressed.connect(func() -> void: Feedback.sonar("multitud"); avisar.call(motor.mod.campana.terreno(String(a["id"]), String(sel["region"]))))  # ítem 69: multitud lejana en la gira
 			col.add_child(b)
 	col.add_child(FilasUI.nota("Presupuesto y efectos ilustrativos: no son el gasto electoral real."))
+
+
+static func texto_promesas(motor: MotorTurno) -> String:
+	## Cuántas promesas llevas y cuánto te costarían si no cumples ninguna (con la ambición de cada una y los topes del legado).
+	var lg: Dictionary = motor.catalogo_leyes["legado"]
+	var gr: Dictionary = lg.get("gradual", {})
+	var n := motor.estado.promesas_campana.size()
+	var peso := AmbicionPromesas.peso_pendientes(motor)
+	var cap := minf(float(lg["penal_capital"]) * peso, float(gr.get("tope_capital", INF)))
+	var apr := minf(float(lg["penal_aprobacion"]) * peso, float(gr.get("tope_aprobacion", INF)))
+	if n == 0:
+		return Idioma.t("Aún no prometes nada: cada carta que juegas en la campaña es una promesa.")
+	return Idioma.t("Llevas %s. Si no cumples ninguna, en cada evaluación del legado te costarían %s de capital y %s de aprobación.") % [
+		Tema.cuantos(n, "promesa", "promesas"), Tema.num(cap), Tema.num(apr)]
+
+
+static func seccion_promesas(motor: MotorTurno, rearmar: Callable) -> Control:
+	var c := AmbicionPromesas.cfg(motor)
+	var cuerpo := FilasUI.col(6)
+	cuerpo.name = "AmbicionPromesas"
+	cuerpo.add_child(Tema.etiqueta_corta(Idioma.t("Tus promesas"), 12, Tema.TEXTO, false, 600))
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 6)
+	var actual := AmbicionPromesas.nivel(motor)
+	for k in c["niveles"]:
+		var nv: Dictionary = c["niveles"][k]
+		var elegido := String(k) == actual
+		var b := Tema.boton("%s\n%s" % [Idioma.t(String(nv["nombre"])), Idioma.t("votos ×%s · costo ×%s") % [Tema.dec(float(nv["aprobacion"])), Tema.dec(float(nv["costo"]))]],
+				Tema.ORO if elegido else FilasUI.HONDO, Tema.TINTA if elegido else Tema.TEXTO, 11, 52)
+		b.name = "Ambicion_%s" % k
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.pressed.connect(func() -> void:
+			motor.mod.campana_dec.ambicion(String(k))
+			rearmar.call())
+		fila.add_child(b)
+	cuerpo.add_child(fila)
+	cuerpo.add_child(Tema.etiqueta(Idioma.t(String(c["niveles"].get(actual, {}).get("descripcion", ""))), 12, Tema.TEXTO_SUAVE))
+	cuerpo.add_child(Tema.etiqueta(texto_promesas(motor), 12, Tema.TEXTO))
+	return FilasUI.tarjeta(cuerpo)

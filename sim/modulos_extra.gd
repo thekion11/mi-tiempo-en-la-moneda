@@ -23,6 +23,7 @@ var subsidios: MotorSubsidios  # gasto permanente en subsidios (sistemas v3, E)
 var acuerdos: MotorAcuerdos  # acuerdos comerciales y TLC (V3-13, V3-14, P07-08)
 var tecnologias: MotorTecnologias  # investigación de tecnologías (sistemas v3, B)
 var habilidad: MotorHabilidades  # puntos de habilidad (sistemas v3, C)
+var maestria: HabilidadMaestria  # §R14: habilidad oculta y poderes del árbol de habilidades
 var personaje: MotorPersonaje  # personaje del jugador (sistemas v3, A)
 var evolucion: EvolucionPersonaje  # evolución del personaje en la carrera (V3-23)
 var actores: MotorActores  # consecuencias del marco de actores (PR-24)
@@ -95,6 +96,7 @@ func _init(p_motor: MotorTurno) -> void:
 	canje = MotorCanjePromesa.new(p_motor)
 	acuerdos = MotorAcuerdos.new(p_motor)
 	habilidad = MotorHabilidades.new(p_motor)
+	maestria = HabilidadMaestria.new(p_motor)
 	personaje = MotorPersonaje.new(p_motor)
 	evolucion = EvolucionPersonaje.new(p_motor)
 	actores = MotorActores.new(p_motor)
@@ -294,4 +296,4 @@ func reproducir(ent: Dictionary) -> void:
 
 func eventos_congreso() -> Array[Dictionary]:
 	## Paso 2 (tienen fecha, no gastan fichas del ritmo): obras prometidas a las bancadas que vencieron y avisos del plebiscito.
-	return bancadas.eventos_semana() + plebiscito.eventos_semana() + medidor.eventos_semana() + campana_dec.eventos_semana() + exigencia.eventos_semana()  # medidor de la época; §R9 decisiones de campaña; §R7 choques, recortes, deuda y aviso del legado
+	return bancadas.eventos_semana() + plebiscito.eventos_semana() + medidor.eventos_semana() + campana_dec.eventos_semana() + exigencia.eventos_semana() + maestria.eventos_semana()  # medidor de la época; §R14 habilidad oculta revelada; §R9 decisiones de campaña; §R7 choques, recortes, deuda y aviso del legado

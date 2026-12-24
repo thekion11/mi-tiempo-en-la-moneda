@@ -1,6 +1,11 @@
 {
   "nota": "Textos de los finales del periodo y de los logros para rejugar (dueño, 14-dic-2026: «Logros y finales: más finales distintos según tu legado, y logros para rejugar»). Las cifras y condiciones viven en data/leyes.json › desenlaces y › logros_carrera; aquí solo hay texto, con marcas {campo} que se llenan con lo que hiciste en la partida. Personajes y hechos de la partida, ficticios. Solo presentación: este archivo no entra en la huella.",
   "finales": {
+    "derrota_primarias": {
+      "titulo": "Tu partido eligió a otro",
+      "apertura": "Ni siquiera llegaste a la papeleta: en las primarias internas sacaste {voto} % y la militancia prefirió a {retador}. Esa noche, en la sede del partido, ya nadie te miraba a los ojos.",
+      "pista": "Perder las primarias de tu propio partido."
+    },
     "derrota_estrecha": {
       "titulo": "Por un puñado de votos",
       "apertura": "Te faltaron {margen_voto} puntos para llegar a La Moneda. Esa noche nadie en tu comando quiso irse a dormir y todavía hay quien recalcula los votos mesa por mesa.",

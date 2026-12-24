@@ -48,6 +48,8 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		v.add_child(Tema.etiqueta(Idioma.t("Al cumplirla: %s.") % PanelRedes.texto_efectos(meta["efectos"]), 11, Tema.TEXTO))
 		var n_des: int = Array(meta["desbloquea"]).size()
 		v.add_child(Tema.etiqueta(Idioma.t("Costo %d mov. interno%s%s") % [int(meta["costo_mov"]), "" if int(meta["costo_mov"]) == 1 else "s", Idioma.t(" · desbloquea %s") % Tema.cuantos(n_des, "carta", "cartas") if n_des > 0 else ""], 11, Tema.ORO))
+		if motor.movimientos.costo_capital_meta() > 0.0:  # §R12
+			v.add_child(Tema.etiqueta(Idioma.t("Además cuesta %s de capital político.") % Tema.dec(motor.movimientos.costo_capital_meta()), 11, Tema.ORO))
 		var id := String(meta["id"])
 		v.add_child(_boton(Idioma.t("Buscar meta"), Tema.ROJO, func() -> void:
 			var r := motor.buscar_meta(id)
@@ -83,7 +85,10 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	# Errores
 	col.add_child(FilasUI.titulo("Errores de ejecución"))
 	var ver := FilasUI.col(4)
-	ver.add_child(Tema.etiqueta(Idioma.t("Riesgo de ejecución: %d. Cada movimiento lo baja %d puntos.") % [roundi(est.ind("riesgo_ejecucion")), absi(roundi(float(cfg["reducir_errores"]["delta_riesgo"])))], 12, Tema.TEXTO))
+	var baja := absi(roundi(float(cfg["reducir_errores"]["delta_riesgo"])))
+	var riesgo := Tema.etiqueta("", 12, Tema.TEXTO)  # el panel se rehace tras cada acción: la cifra cuenta desde la que se veía antes
+	CifraViva.rehecha(riesgo, motor, "riesgo", est.ind("riesgo_ejecucion"), func(x: float) -> String: return Idioma.t("Riesgo de ejecución: %d. Cada movimiento lo baja %d puntos.") % [roundi(x), baja], "riesgo_ejecucion")
+	ver.add_child(riesgo)
 	ver.add_child(_boton(Idioma.t("Reducir errores · %d mov.") % int(cfg["reducir_errores"]["costo"]), Tema.ROJO, func() -> void: ejecutar.call(motor.reducir_errores(), Idioma.t("Riesgo de ejecución reducido."))))
 	col.add_child(FilasUI.tarjeta(ver))
 	# Obras

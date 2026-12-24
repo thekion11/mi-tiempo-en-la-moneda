@@ -135,7 +135,7 @@ static func _portada(motor: MotorTurno, ed: Dictionary, t: Dictionary) -> Contro
 	tit.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(tit)
 	var md := TextosPrensa.medio(String(t["medio"]))
-	var baj := _etq("%s · %s. %s" % [String(md.get("tipo", "")), String(md.get("linea", "")), _periodista(motor, String(t["medio"]))], TitularDiario.fuente_bajada(), 12, Tema.GRIS_CLARO)
+	var baj := _etq("%s · %s. %s" % [Idioma.t(String(md.get("tipo", ""))), Idioma.t(String(md.get("linea", ""))), _periodista(motor, String(t["medio"]))], TitularDiario.fuente_bajada(), 12, Tema.GRIS_CLARO)
 	baj.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(baj)
 	hoja.add_child(v)
@@ -165,7 +165,7 @@ static func _tarjeta_medio(motor: MotorTurno, t: Dictionary) -> Control:
 	var tit := Tema.etiqueta(texto_titular(motor, t), 15, Tema.TEXTO, false, 600)
 	tit.name = "Titular_" + String(t["medio"])
 	v.add_child(tit)
-	var pie := "%s · %s" % [String(md.get("linea", "")), String(md.get("tipo", ""))]
+	var pie := "%s · %s" % [Idioma.t(String(md.get("linea", ""))), Idioma.t(String(md.get("tipo", "")))]
 	var per := _periodista(motor, String(t["medio"]))
 	v.add_child(Tema.etiqueta(pie + ("" if per == "" else " · " + per), 11, Tema.TEXTO_SUAVE))
 	var p := FilasUI.tarjeta(v, Tema.PANEL, Color(color_tono(String(t["tono"])), 0.55))

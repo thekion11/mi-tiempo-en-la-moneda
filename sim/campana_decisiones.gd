@@ -131,12 +131,20 @@ func historial() -> Array:
 
 # ---------------------------------------------------------------- rival
 func rival() -> Dictionary:
-	## Rival de esta campaña: uno de campana_r9.rivales elegido con la semilla y el ciclo ({} si no hay lista).
+	## Rival de esta campaña: uno de campana_r9.rivales elegido con la semilla y el ciclo ({} si no hay lista). §R15c: si vienes del modo
+	## carrera, tu rival de generación toma ese lugar (su nombre y competencia; cargo y estilo del sorteado), el mismo en toda la campaña.
 	var _m: MotorTurno = _ref.get_ref()
 	var lista: Array = cfg().get("rivales", [])
 	if lista.is_empty():
 		return {}
-	return lista[Huella.fnv32("%d:rival_campana:%d" % [_m.estado.semilla, _m.estado.ciclo]) % lista.size()]
+	var r: Dictionary = lista[Huella.fnv32("%d:rival_campana:%d" % [_m.estado.semilla, _m.estado.ciclo]) % lista.size()]
+	var rv: Dictionary = _m.estado.partido.get("vida", {}).get("rival", {})
+	if rv.is_empty():
+		return r
+	r = r.duplicate()
+	r["nombre"] = String(rv["nombre"])
+	r["competencia"] = float(rv["competencia"])
+	return r
 
 
 # ---------------------------------------------------------------- terreno y spot (los llama MotorCampana)
@@ -281,19 +289,27 @@ func eventos_semana() -> Array[Dictionary]:
 	if p.is_empty() and EntrevistasCampana.toca(_m, st["hechos"]):  # §R11: entrevista de la semana (o la atrasada por otra decisión)
 		st["pend"] = EntrevistasCampana.pendiente_nueva(_m, st["hechos"], sem)
 		p = st["pend"]
+	if p.is_empty():  # §R13: si no hay otra decisión, la tirada semanal del mazo de eventos de campaña
+		st["pend"] = MazoCampana.sortear(_m, st["hechos"], sem)
+		p = st["pend"]
 	if p.is_empty() or String(p["id"]) != "" or sem < int(p["desde"]):
 		return res
 	var tipo := String(p["tipo"])
 	p["id"] = "%s%s_%d" % [PREFIJO, tipo, sem]
 	p["vence"] = sem + int(c["plazo_semanas"]) - 1
-	if tipo == EntrevistasCampana.TIPO:
-		var ev := EntrevistasCampana.evento(_m, p, String(rival().get("nombre", "")))
+	if tipo == EntrevistasCampana.TIPO or tipo == MazoCampana.TIPO:
+		var rv := String(rival().get("nombre", ""))
+		var ev := EntrevistasCampana.evento(_m, p, rv) if tipo == EntrevistasCampana.TIPO else MazoCampana.evento(_m, p, rv)
 		var ops_e: Array = []
 		for o in _opciones(p):
-			ops_e.append({"texto": String(o["texto"]), "efectos": (o["vista"] as Array).duplicate(true)})
+			var oe := {"texto": String(o["texto"]), "efectos": (o["vista"] as Array).duplicate(true)}
+			for k in ["insignia", "apuesta"]:  # §R13: insignia del rasgo y aviso de apuesta en la opción (solo pantalla)
+				if o.has(k):
+					oe[k] = o[k]
+			ops_e.append(oe)
 		res.append({"id": String(p["id"]), "titulo": String(ev["titulo"]), "descripcion": String(ev["descripcion"]), "hora": String(c["hora"]), "votacion": null,
 			"efectos": [], "menor": false, "opciones": ops_e})
-		e.registrar_accion("campana_decision", {"tipo": tipo, "medio": String(p["medio"]), "tema": String(p["tema"])}, true)
+		e.registrar_accion("campana_decision", {"tipo": tipo, "medio": String(p.get("medio", "")), "tema": String(p.get("tema", p.get("ev", "")))}, true)
 		return res
 	var t: Dictionary = c[tipo]
 	var region_nombre := String(Datos.por_id(_m.regiones.catalogo, String(p["region"])).get("nombre", p["region"])) if String(p["region"]) != "" else ""
@@ -311,6 +327,8 @@ func _opciones(p: Dictionary) -> Array:
 	## Opciones de la decisión pendiente: las del tipo en campana_r9.eventos o, si es una entrevista (§R11), las que arma EntrevistasCampana.
 	if String(p["tipo"]) == EntrevistasCampana.TIPO:
 		return EntrevistasCampana.opciones(_ref.get_ref() as MotorTurno, p)
+	if String(p["tipo"]) == MazoCampana.TIPO:
+		return MazoCampana.opciones(_ref.get_ref() as MotorTurno, p)
 	return cfg()["eventos"][String(p["tipo"])]["opciones"]
 
 
@@ -345,24 +363,39 @@ func _resolver(p: Dictionary, op: Dictionary) -> Dictionary:
 		_st()["pend"] = {}
 		return {"ok": true, "estrategia": String(op["estrategia"])}
 	var nac := float(op.get("huella", 0.0)) * (float(cfg()["huella"]["balotaje"]) if String(p["tipo"]) == "apoyos" else 1.0)
-	if op.has("riesgo_inverso"):  # §R11: la respuesta audaz de una entrevista puede volverse en contra
+	var reg := float(op.get("huella_region", 0.0))
+	if op.has("riesgo_inverso"):  # §R11: la respuesta audaz de una entrevista (o una apuesta del mazo, §R13) puede volverse en contra
 		var az_e := RandomNumberGenerator.new()
 		az_e.seed = Huella.fnv32("%d:cmpd:entrevista:%s" % [e.semilla, p["id"]])
 		if az_e.randf() < float(op["riesgo_inverso"]):
-			nac = float(op["huella_mal"])
+			if reg != 0.0 and float(op.get("huella", 0.0)) == 0.0:
+				reg = float(op["huella_mal"])  # la apuesta era en la región: allí se pierde
+			else:
+				nac = float(op["huella_mal"])
 	if op.has("riesgo"):
 		var az := RandomNumberGenerator.new()
 		az.seed = Huella.fnv32("%d:cmpd:riesgo:%s" % [e.semilla, p["id"]])
 		if az.randf() >= float(op["riesgo"]):
 			nac = 0.0  # la apuesta salió bien: no te pasa la cuenta
-	var h := sumar(String(p["tipo"]), nac, String(p["region"]), float(op.get("huella_region", 0.0)))
+	var h := sumar(String(p["tipo"]), nac, String(p["region"]), reg)
 	e.registrar_accion("campana_decision_resuelta", {"tipo": String(p["tipo"]), "id": String(p["id"])}, true)
 	_st()["pend"] = {}
 	return {"ok": true, "huella": h}
 
 
-## Rehace una decisión de campaña al cargar el historial.
+func ambicion(nivel: String) -> Dictionary:
+	## §R13: ambición de las promesas que vienen (AmbicionPromesas). Entrada «ext» del módulo «cmpd».
+	var r := AmbicionPromesas.fijar(_ref.get_ref() as MotorTurno, nivel)
+	if bool(r["ok"]):
+		(_ref.get_ref() as MotorTurno).estado.registrar_entrada("ext", {"modulo": MODULO, "accion": "ambicion", "a": nivel, "b": ""})
+	return r
+
+
+## Rehace una decisión de campaña (o la ambición de las promesas) al cargar el historial.
 func reproducir(ent: Dictionary) -> void:
+	if String(ent["accion"]) == "ambicion":
+		AmbicionPromesas.fijar(_ref.get_ref() as MotorTurno, String(ent["a"]))
+		return
 	var p := pendiente()
 	if String(ent["accion"]) == "decidir" and not p.is_empty() and String(p["id"]) == String(ent["a"]):
 		var ops := _opciones(p)

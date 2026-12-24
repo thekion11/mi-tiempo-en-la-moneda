@@ -78,7 +78,33 @@ func _requisitos_ok(t: Dictionary) -> bool:
 	for r in t.get("requisitos", []):
 		if not completas().has(String(r)):
 			return false
+	for h in t.get("requisitos_habilidad", []):  # §R14: la rama Frontera pide un nodo del árbol de habilidades
+		if not (_ref.get_ref() as MotorTurno).mod.habilidad.comprados().has(String(h)):
+			return false
 	return true
+
+
+func faltan(id: String) -> Array[String]:
+	## §R14, para la interfaz: nombres de lo que falta para investigar `id` (tecnologías y nodos de habilidad).
+	var res: Array[String] = []
+	var t := definicion(id)
+	for r in t.get("requisitos", []):
+		if not completas().has(String(r)):
+			res.append(String(definicion(String(r)).get("nombre", r)))
+	var nodos: Dictionary = (_ref.get_ref() as MotorTurno).catalogo_leyes.get("puntos_habilidad", {}).get("nodos", {})
+	for h in t.get("requisitos_habilidad", []):
+		if not (_ref.get_ref() as MotorTurno).mod.habilidad.comprados().has(String(h)):
+			res.append(String(nodos.get(h, {}).get("nombre", h)))
+	return res
+
+
+func abre(id: String) -> Array[String]:
+	## §R14, para la interfaz: nombres de las tecnologías que piden `id`.
+	var res: Array[String] = []
+	for t: Dictionary in _cfg().get("catalogo", []):
+		if (t.get("requisitos", []) as Array).has(id):
+			res.append(String(t["nombre"]))
+	return res
 
 
 func semanas_restantes(id: String) -> int:

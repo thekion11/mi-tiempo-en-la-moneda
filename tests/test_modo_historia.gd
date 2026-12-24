@@ -150,6 +150,8 @@ func _objetivos(datos: Dictionary) -> void:
 	_check(ModoHistoria.objetivos(m, leyes).any(func(x: Dictionary) -> bool: return String(x["id"]) == "reforma" and bool(x["tramite"])), "la reforma presentada figura en trámite")
 	var semanas := 0
 	while semanas < 12 and _estado_de(ModoHistoria.objetivos(m, leyes), "reforma") != "logrado":
+		if bool(m.mod.tabla.verificar("indicaciones", "sal_reforma_isapres", "")["ok"]):
+			m.mod.tabla.decidir("indicaciones", "sal_reforma_isapres")  # r17: si la comisión la congela, el jugador acepta las indicaciones
 		m.terminar_turno()
 		semanas += 1
 	_check(_estado_de(ModoHistoria.objetivos(m, leyes), "reforma") == "logrado", "aprobar la reforma cumple el objetivo (%d semanas)" % semanas)

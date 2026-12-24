@@ -8,7 +8,7 @@ extends RefCounted
 ## Claves que lee la simulación (ver docs/DECISIONES.md §R8): apoyo_congreso, ruido_votos (MotorLegal); tc_sin_control, tc_exito,
 ## tc_recurso (MotorLegal.resolver_tc); bono_jefaturas_judiciales (Jefaturas); internos_extra (MotorMovimientos); movimientos_extra
 ## (MotorMovimientos); riesgo_cartas (MotorCartas); fallo_delegacion (MotorGabinete); velocidad_obras, velocidad_obras_regionales
-## (MotorObras, por los enlaces de abajo); balas_vedadas, usos_balas, riesgo_<bala> (MotorBalas); peso_mociones_gasto, insistencia_veto,
+## (MotorObras, por los enlaces de abajo); §R14: también las reglas temporales de los poderes del árbol de habilidades; balas_vedadas, usos_balas, riesgo_<bala> (MotorBalas); peso_mociones_gasto, insistencia_veto,
 ## veto_gasto_gratis (MotorVeto); tc_negociar_descuento (PreparacionTC); y las semanales de amanecer().
 
 var _ref: WeakRef
@@ -20,11 +20,11 @@ var _cache: Dictionary = {}
 var _hay_firma := false
 # r14-rendimiento (23-dic-2026): _todas() se consulta ~13 veces por semana y el hash de las tres fuentes era lo caro. Si son los mismos
 # contenedores, con el mismo tamaño y sin invalidar(), no cambiaron: las reformas se aprueban sobre una copia (MotorInstituciones), y los
-# nodos y las tecnologías que cambian en su lugar avisan con invalidar() (MotorHabilidades, MotorTecnologias). Si no, el hash como antes.
+# nodos y las tecnologías que cambian en su lugar avisan con invalidar() (MotorHabilidades, MotorTecnologias). Si no, o con poderes
+# temporales (§R14 de main), el hash como antes.
 var _f_fuentes: Array = [null, null, null]
 var _f_tam := PackedInt32Array([-1, -1, -1])
-const _NADA := {}
-const _NADA_A := []
+var _f_temp: Array = []  # los poderes temporales en efecto en la última consulta (cambian sin invalidar(): se comparan siempre)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -47,6 +47,8 @@ func _fuentes() -> Array:
 		for id in hab:
 			if nodos.has(id) and (nodos[id] as Dictionary).has("reglas"):
 				res.append(nodos[id]["reglas"])
+	if ex.get("habilidad", {}).has("temp"):  # §R14: reglas de los poderes que siguen en efecto unas semanas
+		res.append_array(_m.mod.maestria.reglas_temporales())
 	var tec: Array = ex.get("tec", {}).get("completas", [])
 	if not tec.is_empty():
 		for t in _m.catalogo_leyes.get("tecnologias", {}).get("catalogo", []):
@@ -55,19 +57,31 @@ func _fuentes() -> Array:
 	return res
 
 
+const _VACIO := {}
+const _VACIA: Array = []
+var _sin_fuentes := false  # la caché es la de ninguna fuente activa (reformas, nodos, tecnologías y poderes vacíos)
+
+
 func _todas() -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()
 	var ex := _m.estado.extra
-	var vig: Dictionary = ex.get("inst", _NADA).get("vigentes", _NADA)
-	var hab: Array = ex.get("habilidad", _NADA).get("nodos", _NADA_A)
-	var tec: Array = ex.get("tec", _NADA).get("completas", _NADA_A)
-	if _hay_firma and is_same(vig, _f_fuentes[0]) and is_same(hab, _f_fuentes[1]) and is_same(tec, _f_fuentes[2]) \
-			and vig.size() == _f_tam[0] and hab.size() == _f_tam[1] and tec.size() == _f_tam[2]:
-		return _cache
-	_f_fuentes = [vig, hab, tec]
-	_f_tam = PackedInt32Array([vig.size(), hab.size(), tec.size()])
-	var f := hash([vig, hab, tec])
-	if _hay_firma and f == _firma:
+	var hab: Dictionary = ex.get("habilidad", _VACIO)
+	var vig: Dictionary = (ex.get("inst", _VACIO) as Dictionary).get("vigentes", _VACIO)
+	var nod: Array = hab.get("nodos", _VACIA)
+	var com: Array = (ex.get("tec", _VACIO) as Dictionary).get("completas", _VACIA)
+	var temp := hab.has("temp")
+	var vacio := vig.is_empty() and nod.is_empty() and com.is_empty() and not temp  # lo común (los bots no compran nodos ni investigan)
+	if vacio and _hay_firma and _sin_fuentes:
+		return _cache  # sin fuentes la suma es {} y no hace falta la firma: se pregunta ~14 veces por semana (§R12-R14 rendimiento)
+	var ft: Array = _m.mod.maestria.firma_temporales() if temp else _VACIA  # poderes en efecto (cambian con la semana: se comparan siempre)
+	if _hay_firma and not vacio and not _sin_fuentes and ft == _f_temp and is_same(vig, _f_fuentes[0]) and is_same(nod, _f_fuentes[1]) \
+			and is_same(com, _f_fuentes[2]) and vig.size() == _f_tam[0] and nod.size() == _f_tam[1] and com.size() == _f_tam[2]:
+		return _cache  # r14: los mismos contenedores, sin invalidar() y los mismos poderes en efecto: no cambiaron
+	_f_fuentes = [vig, nod, com]
+	_f_tam = PackedInt32Array([vig.size(), nod.size(), com.size()])
+	_f_temp = ft
+	var f := 0 if vacio else hash([vig, nod, com, ft])
+	if _hay_firma and not vacio and not _sin_fuentes and f == _firma:
 		return _cache
 	var suma := {}
 	for fuente in _fuentes():
@@ -84,6 +98,7 @@ func _todas() -> Dictionary:
 				suma[k] = float(suma.get(k, 0.0)) + float(v)
 	_cache = suma
 	_firma = f
+	_sin_fuentes = vacio
 	_hay_firma = true
 	return suma
 

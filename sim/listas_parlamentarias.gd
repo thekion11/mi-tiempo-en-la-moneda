@@ -6,9 +6,13 @@ extends RefCounted
 ## más rinden). Solo cálculo sobre la etapa previa: estima sin el choque nacional ni el ruido de la elección (ilustrativo) y no usa el azar.
 
 
-static func _voto_lista(m: MotorTurno, region: String, pisos: Dictionary, lim: Dictionary, arrastre: float, bono: float) -> float:
+static func _voto_lista(m: MotorTurno, region: String, pisos: Dictionary, lim: Dictionary, ce: Dictionary, bono: float) -> float:
+	## Voto de la lista con la fórmula de EleccionParlamentaria.calcular (§R13 de main: base_lista + arrastre_lista × voto + bono ×
+	## bono_lista_mult), sin el azar por región: la estimación no lo conoce.
 	var voto := clampf(maxf(float(m.estado.aprobacion_regional.get(region, 0.0)), float(pisos.get(region, 0.0))), float(lim["min"]), float(lim["max"]))
-	return clampf(voto * arrastre + bono, 0.0, 100.0)
+	var base_lista := float(ce.get("base_lista", 0.0))
+	var base := base_lista * clampf(voto / float(ce.get("base_desde", 1.0)), 0.0, 1.0) if base_lista > 0.0 else 0.0
+	return clampf(base + voto * float(ce["arrastre_lista"]) + float(ce.get("bono_lista_mult", 1.0)) * bono, 0.0, 100.0)
 
 
 static func _escanos(propia: float, aportes: Array, rivales: Array, n: int, cupos: int) -> int:
@@ -52,7 +56,6 @@ static func proyectar(m: MotorTurno) -> Array[Dictionary]:
 	var dip := EleccionParlamentaria.diputados_del_ciclo(ce, m.estado.ciclo)
 	var renovadas: Array = ce["renovacion_senado"][EleccionParlamentaria.grupo_senado(m.estado.ciclo)]
 	var rivales: Array = ce["reparto_rivales"]
-	var arrastre := float(ce["arrastre_lista"])
 	var lim: Dictionary = m.catalogo_leyes["limites_indicadores"]
 	var pasos := int(pv.cfg().get("delegacion", {}).get("pasos_estimacion", 12))
 	var pisos := m.piso.pisos()
@@ -63,7 +66,7 @@ static func proyectar(m: MotorTurno) -> Array[Dictionary]:
 		var hip := l.is_empty()
 		var cupos := pv.cupo_max(id) if hip else int(l["m"]) + int(l["h"])
 		var n := int(dip[id])
-		var propia := _voto_lista(m, id, pisos, lim, arrastre, pv.bono_estimado(id))
+		var propia := _voto_lista(m, id, pisos, lim, ce, pv.bono_estimado(id))
 		var lista := propia
 		for a in aportes:
 			lista += float(a)

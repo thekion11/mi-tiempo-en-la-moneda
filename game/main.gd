@@ -44,7 +44,7 @@ func _ajustar_aspecto() -> void:
 	var r := get_tree().root
 	if r.size.x <= 0 or r.size.y <= 0:  # ventana minimizada: no hay formato que decidir (al restaurarla vuelve a llegar el tamaño)
 		return
-	r.content_scale_aspect = aspecto_para(r.size)
+	TransicionVista.cambio_tamano(); r.content_scale_aspect = aspecto_para(r.size)
 	if DisplayServer.get_name() != "headless":  # las pruebas headless simulan cada alto con content_scale_size
 		r.content_scale_size = base_para(r.size)
 		var baja := Tema.pantalla_baja()
@@ -65,7 +65,7 @@ func _rehacer_dia(intento: int = 0) -> void:
 	var dia := _pantalla as PantallaDia
 	if dia == null or motor == null or (dia._horizontal == Disposicion.activa() and dia._baja == Tema.pantalla_baja()):
 		return
-	if dia._capa.get_children().all(func(h: Node) -> bool: return h == dia._toast):
+	if not TransicionVista.abiertos(dia._capa, dia._toast):
 		mostrar_dia(false)
 	elif intento < 1200:  # 10 minutos: el tutorial o un evento pueden estar abiertos un buen rato
 		get_tree().create_timer(0.5).timeout.connect(_rehacer_dia.bind(intento + 1))
@@ -129,13 +129,13 @@ func _ready() -> void:
 
 func _al_agregar(n: Node) -> void:
 	if n is BaseButton:
-		Movimiento.presion(n); Feedback.enganchar(n as BaseButton); Accesible.etiquetar_boton(n as BaseButton)  # toque genérico (Fondo Audiovisual, punto 5); §R11: nombre accesible del botón de ícono
+		Movimiento.presion(n); Movimiento.sobrevolar(n as BaseButton); Feedback.enganchar(n as BaseButton); Accesible.etiquetar_boton(n as BaseButton)  # toque genérico (Fondo Audiovisual, punto 5); §R11: nombre accesible del botón de ícono
 		PistasEscritorio.enganchar(n as BaseButton)  # Windows: cursor de mano y pista al pasar el ratón por todo lo que se puede pulsar (§EF punto 8)
 
 
 func _cambiar(p: Control) -> void:
 	if _pantalla != null:
-		_pantalla.queue_free()
+		_pantalla.queue_free(); TransicionVista.despedir(get_tree())  # se libera ya; lo que se funde es una foto de su último cuadro
 	_pantalla = p
 	p.set_anchors_preset(Control.PRESET_FULL_RECT)
 	p.offset_bottom = -roundf(Tema.margen_inferior())  # barra de gestos de Android: ningún botón queda debajo
@@ -176,7 +176,7 @@ func mostrar_menu(aviso: String = "") -> void:
 	m.aviso = aviso
 	RUTA_GUARDADO = Ranuras.guardado(Ajustes.ranura); RUTA_RESPALDO = Ranuras.respaldo(Ajustes.ranura); RUTA_CACHE = Ranuras.cache(Ajustes.ranura)
 	GuardadoPartida.recuperar_tmp(RUTA_GUARDADO)  # issue #109: corte entre el borrado y el renombrado en Windows
-	m.hay_guardado = FileAccess.file_exists(RUTA_GUARDADO)
+	m.hay_guardado = FileAccess.file_exists(RUTA_GUARDADO) or FlujoCarrera.hay(Ajustes.ranura)  # §R15: también una carrera desde cero en curso
 	m.datos = datos; m.respaldo = RespaldoGuardado.ofrecer(RUTA_GUARDADO, RUTA_RESPALDO, _huella_datos)  # #244: guardado dañado con respaldo sano
 	m.nueva.connect(mostrar_afiliacion); FlujoEscenarios.elegir(null)  # §FD: volver al menú quita el escenario elegido
 	m.hay_ultima = FileAccess.file_exists(RUTA_ULTIMA)
@@ -187,8 +187,8 @@ func mostrar_menu(aviso: String = "") -> void:
 
 
 func mostrar_afiliacion() -> void:
-	var a := PantallaAfiliacion.new()
-	a.datos = FlujoEscenarios.datos(datos); a.escenarios.connect(func() -> void: FlujoEscenarios.abrir(self))  # §FD: con escenario, sus partidos
+	var a := PantallaAfiliacion.new(); a.carrera.connect(func() -> void: FlujoCarrera.nueva(self))  # §R15: «Carrera desde cero»
+	a.datos = FlujoEscenarios.datos(datos); a.escenarios.connect(func() -> void: FlujoEscenarios.abrir(self)); a.volver.connect(mostrar_menu)  # §FD, §R13
 	a.elegida.connect(func(k: String, b: Dictionary) -> void: mostrar_partido(k, b, a.personaje))
 	_cambiar(a)
 
@@ -196,8 +196,7 @@ func mostrar_afiliacion() -> void:
 func mostrar_partido(afiliacion: String = "propio", base: Dictionary = {}, personaje: Dictionary = {}) -> void:
 	var p := PantallaPartido.new()
 	p.personaje = personaje  # V3-20
-	p.datos = FlujoEscenarios.datos(datos)
-	p.afiliacion = afiliacion
+	p.datos = FlujoEscenarios.datos(datos); p.afiliacion = afiliacion
 	p.base = base
 	p.fundado.connect(_iniciar_campana)
 	_cambiar(p)
@@ -217,7 +216,7 @@ func _repetir_ultima() -> void:
 func _iniciar_campana(partido: Dictionary, directo: bool = false, semilla_fija: int = -1) -> void:
 	## El gabinete se elige tras ganar (27-nov-2026: «la elección del gabinete es después de las elecciones»).
 	partido = FlujoEscenarios.al_iniciar(partido)  # §FD: el escenario elegido viaja en el partido (guardado, replay y «como la última vez»)
-	for r in [RUTA_RESPALDO, RUTA_GUARDADO]: DirAccess.remove_absolute(ProjectSettings.globalize_path(r))  # partida nueva: ni el respaldo ni el guardado de la anterior quedan como respaldo
+	for r in [RUTA_RESPALDO, RUTA_GUARDADO, FlujoCarrera.ruta(Ajustes.ranura), FlujoCarrera.ruta(Ajustes.ranura) + ".bak"]: DirAccess.remove_absolute(ProjectSettings.globalize_path(r))  # partida nueva: ni el respaldo ni el guardado de la anterior quedan como respaldo
 	var tmp := RUTA_ULTIMA + ".tmp"; var f := FileAccess.open(tmp, FileAccess.WRITE) if not (partido.has("desafio") or partido.has("historia")) else null  # como el guardado: aparte y se renombra (ni el desafío ni el modo historia son «la última configuración»)
 	if f != null:
 		f.store_string(JSON.stringify(partido)); f.close()
@@ -251,6 +250,7 @@ func _guardado_ok(g: Variant) -> bool:
 
 
 func continuar_guardado() -> void:
+	if FlujoCarrera.continuar(self): return  # §R15: carrera desde cero en curso
 	var g: Variant = Datos.leer_json(RUTA_GUARDADO)
 	var recuperado := false
 	if not _guardado_ok(g) and FileAccess.file_exists(RUTA_RESPALDO):  # guardado dañado: se prueba la copia del último bueno
@@ -363,7 +363,7 @@ func atras() -> void:
 	## (la partida se guarda), y en el menú un segundo Atrás para salir. El resto de las pantallas vuelve al menú.
 	var arriba: Control = null
 	for n in get_tree().root.find_children("*", "Control", true, false):
-		if n.has_meta("atras") and (n as Control).is_visible_in_tree() and not n.is_queued_for_deletion():
+		if n.has_meta("atras") and (n as Control).is_visible_in_tree() and TransicionVista.vivo(n):  # lo que se está despidiendo no cuenta
 			arriba = n  # el último en el árbol es el que se dibuja encima
 	if arriba != null:
 		var accion: Variant = arriba.get_meta("atras")

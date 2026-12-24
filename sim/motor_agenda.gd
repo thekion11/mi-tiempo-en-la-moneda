@@ -339,7 +339,7 @@ func _resolver_etapa(p: Dictionary) -> Dictionary:
 				_entrar(p, "tc" if bool(tc["recurso"]) else "promulgacion")
 		"tc":
 			if bool(p["tc_cae"]):
-				_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["tc"]["capital_perdido_si_cae"]), "el Tribunal Constitucional derribó una ley")
+				_m.mod.sistemas.cae_tc()  # §R12: capital y aprobación (sim/sistemas_r8.gd)
 				return _rechazar(p, p.get("ultimo_voto", {}), {"recurso": true, "cae": true}, false)
 			_entrar(p, "promulgacion")
 		_:

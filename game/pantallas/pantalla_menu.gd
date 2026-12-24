@@ -22,7 +22,10 @@ const AVISO_FICCION := "Obra de ficción satírica: los nombres parodiados no re
 func _ready() -> void:
 	## Dirección visual v4 (lienzo de Claude Design, artboard «Menú principal»): insignia, cinta tricolor,
 	## motas de ambiente, botón principal con halo y secundarios en grilla. Mismos textos y acciones que antes.
-	add_child(Tema.fondo_hero("politica", 0.78, 0.22, ArtePropio.pantalla("menu", "res://game/arte/marca/portada.jpg")))  # portada nueva (vector plano); si falta, usa la de la categoría
+	var fondo := Tema.fondo_hero("politica", 0.78, 0.22, ArtePropio.pantalla("menu", "res://game/arte/marca/portada.jpg"))  # portada nueva (vector plano); si falta, usa la de la categoría
+	add_child(fondo)
+	if fondo.has_node("Ilustracion"):
+		ActosFin.acercar(fondo.get_node("Ilustracion") as Control, 9.0)
 	add_child(Particulas.new())
 	var col := VBoxContainer.new()
 	col.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -38,7 +41,9 @@ func _ready() -> void:
 	add_child(col)
 	var marca := HBoxContainer.new()
 	marca.add_theme_constant_override("separation", 10)
-	marca.add_child(Barras.insignia())
+	var ins := Barras.insignia()
+	VidaIconos.insignia(ins)
+	marca.add_child(ins)
 	var sup := Tema.etiqueta_corta("SIMULADOR POLÍTICO POR TURNOS", 11, Tema.ORO, true)
 	sup.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	marca.add_child(sup)
@@ -88,15 +93,15 @@ func _ready() -> void:
 		ph.jugar.connect(func(p: Dictionary, s: int) -> void: desafio.emit(p, s))  # misma vía que el desafío: partido escrito y semilla fija
 		add_child(ph))
 	col.add_child(mh)
-	var rp := Tema.boton_secundario(tr("Partida rápida (como la última vez)") if hay_ultima else tr("Partida rápida"))
+	var rp := Tema.boton_secundario(tr("Partida rápida (como la última)") if hay_ultima else tr("Partida rápida"))
 	rp.pressed.connect(func() -> void: repetir.emit())
 	rp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var fila_rp := HBoxContainer.new()  # «Colección» (finales y logros, mejora 3 del estudio de mercado) junto a la partida rápida: no agrega una fila
+	var fila_rp := HBoxContainer.new()  # «Enciclopedia» (cartas, épocas, glosario y la colección de finales y logros) junto a la partida rápida: no agrega una fila
 	fila_rp.add_theme_constant_override("separation", 8)
 	fila_rp.add_child(rp)
-	var colec := Tema.boton_secundario("Colección", Tema.ORO)
-	colec.name = "Coleccion"
-	colec.pressed.connect(func() -> void: add_child(GaleriaFinales.crear(datos["leyes"])))
+	var colec := Tema.boton_secundario("Enciclopedia", Tema.ORO)
+	colec.name = "Enciclopedia"
+	colec.pressed.connect(func() -> void: PantallaEnciclopedia.abrir(self, datos))
 	fila_rp.add_child(colec)
 	col.add_child(fila_rp)
 	var ds := Tema.boton_secundario(Idioma.t("Desafío de la semana"), Tema.ORO)  # idea 8 del dueño: mismas condiciones para todos esta semana

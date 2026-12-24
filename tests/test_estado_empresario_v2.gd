@@ -99,7 +99,7 @@ func _tecnologias_y_habilidades(m: MotorTurno, me: MotorEmpresas, ee: Dictionary
 	_check(is_equal_approx(m.estado.ind("fiscal") - f0, 0.1), "cada semana de gobierno suman a la caja")
 	m.estado.extra["habilidad"] = {"nodos": ["hac_1", "hac_empresario", "hac_fondo", "hac_2", "hac_3", "hac_superavit"], "hitos": {}}
 	var h := m.mod.habilidad
-	_check(is_equal_approx(h.mod("fiscal_semanal"), 0.08), "Fondo soberano y Regla de superávit suman caja semanal")
+	_check(is_equal_approx(h.mod("fiscal_semanal"), 0.16), "Fondo soberano y Regla de superávit suman caja semanal (§R12: efectos de los nodos al doble)")
 	_check(h.mod("rendimiento_empresas") <= float(datos_tope(m)) + 1e-6, "el rendimiento de habilidades respeta su tope")
 	_check(me.rendimiento() <= float(ee["curva"]["tope_rendimiento"]) + 1e-6, "tecnologías y habilidades juntas no pasan tope_rendimiento")
 	m.estado.extra.erase("habilidad")

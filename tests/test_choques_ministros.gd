@@ -49,8 +49,9 @@ func _aprobacion(m: MotorTurno, v: float) -> void:
 
 
 func _eq(m: MotorTurno, rel: float) -> float:
-	## Aprobación a `rel` puntos del equilibrio del juego.
-	return EquilibrioAprobacion.umbral(m.catalogo_leyes, rel)
+	## Aprobación a `rel` puntos del equilibrio del juego, nunca bajo la línea de crisis + 3: con el ancla de main (19, PR #276) el
+	## equilibrio queda en 26 y «−18» caería en crisis, donde el gobierno ya no tiene gabinete que choque.
+	return maxf(EquilibrioAprobacion.umbral(m.catalogo_leyes, rel), m.piso.umbral_crisis(float(m.catalogo_leyes["dinamica"]["umbral_crisis_aprobacion"])) + 3.0)
 
 
 func _hasta_choque(m: MotorTurno, aprob: float, max_semanas: int = 40) -> Dictionary:

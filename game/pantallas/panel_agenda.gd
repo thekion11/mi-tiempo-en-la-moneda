@@ -12,7 +12,7 @@ static var _etapa_vista := {}  # carta_id -> etapa la última vez que se mostró
 
 
 static func _area(cat: String) -> String:
-	return Idioma.t("Descentralización") if cat == "descentralizacion" else String(TableroGabinete.AREAS.get(cat, cat.capitalize()))
+	return Idioma.t("Descentralización") if cat == "descentralizacion" else Idioma.t(String(TableroGabinete.AREAS.get(cat, cat.capitalize())))
 
 
 static func _costo(n: int) -> HBoxContainer:
@@ -75,7 +75,8 @@ static func _etapas(id: String, etapa: String) -> HBoxContainer:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 4)
 	var actual: int = ETAPAS.map(func(e: Array) -> String: return e[0]).find(etapa)
-	var avanzo: bool = _etapa_vista.has(id) and String(_etapa_vista[id]) != etapa
+	var antes: int = ETAPAS.map(func(e: Array) -> String: return e[0]).find(String(_etapa_vista.get(id, etapa)))
+	var avanzo := antes >= 0 and antes < actual
 	_etapa_vista[id] = etapa
 	for i in range(ETAPAS.size()):
 		var l := Tema.etiqueta_corta(String(ETAPAS[i][1]), 10, Tema.TINTA if i < actual else (Tema.TEXTO if i == actual else Tema.TEXTO_SUAVE), i == actual)
@@ -87,9 +88,28 @@ static func _etapas(id: String, etapa: String) -> HBoxContainer:
 		caja.content_margin_bottom = 2.0
 		l.add_theme_stylebox_override("normal", caja)
 		h.add_child(l)
-		if i == actual and avanzo and Movimiento.activo():
-			Movimiento.latido.call_deferred(l, 1.2)
+		if avanzo and i >= antes and i <= actual and Movimiento.activo():
+			_avanzar(l, caja, i == actual, 0.35 + 0.3 * float(i - antes))
 	return h
+
+
+static func _avanzar(l: Label, caja: StyleBoxFlat, llega: bool, demora: float) -> void:
+	## El proyecto avanzó: cada etapa cumplida se dora una tras otra y, al final, se enciende el borde de la etapa a la que llegó, que late.
+	var fondo := caja.bg_color
+	var borde := caja.border_color
+	var tinta := l.get_theme_color("font_color")
+	var tw := l.create_tween()
+	if llega:
+		caja.border_color = Color(borde, 0.0)
+		tw.tween_interval(demora)
+		tw.tween_callback(func() -> void: Movimiento.latido(l, 1.2))
+		tw.tween_property(caja, "border_color", borde, 0.3)
+		return
+	caja.bg_color = Tema.OCEANO
+	l.add_theme_color_override("font_color", Tema.TEXTO)
+	tw.tween_interval(demora)
+	tw.tween_property(caja, "bg_color", fondo, 0.3)
+	tw.parallel().tween_callback(func() -> void: l.add_theme_color_override("font_color", tinta)).set_delay(0.1)
 
 
 static func presentar(motor: MotorTurno, al_presentar: Callable, abierto_inicial: String = "") -> VBoxContainer:
@@ -199,7 +219,7 @@ static func _entrada(motor: MotorTurno, e: Dictionary, abierta: bool, al_tocar: 
 	fila.minimum_size_changed.connect(func() -> void:  # la cabecera (un botón) crece con el título de dos líneas
 		cab.custom_minimum_size.y = maxf(52.0, fila.get_combined_minimum_size().y + 10.0))
 	var simple: Dictionary = e["urgencias"][0]
-	var sub := Tema.etiqueta_corta(Idioma.t("aprobación %s · %s · %s") % [Tema.pct(float(simple["prob"]) * 100.0), _area(String(e["categoria"])), String(motor.legal.tipo(String(e["tipo_ley"])).get("nombre", e["tipo_ley"]))], 11, Tema.TEXTO_SUAVE)
+	var sub := Tema.etiqueta_corta(Idioma.t("aprobación %s · %s · %s") % [Tema.pct(float(simple["prob"]) * 100.0), _area(String(e["categoria"])), Idioma.t(String(motor.legal.tipo(String(e["tipo_ley"])).get("nombre", e["tipo_ley"])))], 11, Tema.TEXTO_SUAVE)
 	sub.clip_text = true  # lo importante va primero: si no cabe, se corta el tipo de ley
 	sub.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	tx.add_child(sub)

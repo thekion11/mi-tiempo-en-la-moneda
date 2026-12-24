@@ -30,7 +30,7 @@ func _init() -> void:
 		for cid in t["desbloquea"]:
 			_check(cartas.has(String(cid)), "carta desbloqueada existe: %s" % cid)
 	_check(ids.size() == (cfg["catalogo"] as Array).size(), "ids únicos")
-	_check(crec <= 0.3 + 1e-6, "bonos de crecimiento ≤ 0,3 pp en total (%.2f)" % crec)
+	_check(crec <= 1.0 + 1e-6, "bonos de crecimiento ≤ 1 pp en total (%.2f; §R12: el doble, con tecnologías 1,7 veces más lentas; §R14: 12 más, que toman varios gobiernos)" % crec)
 
 	var resp: Array[Dictionary] = []
 	for pr in datos["ideologia"]["preguntas"]:
