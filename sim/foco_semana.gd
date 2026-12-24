@@ -147,10 +147,10 @@ func amanecer() -> void:
 	## Cada semana de gobierno: si el foco de la semana pasada no fue lo que más preocupaba, suma descuido; al llegar a `semanas_descuido`
 	## seguidas, el rival lo aprovecha (registro «foco», acción «descuido»). Acertar lo reinicia.
 	var _m: MotorTurno = _ref.get_ref()
-	if not activo():
-		return
 	var st := estado()
-	if st.is_empty() or int(st["ciclo"]) != _m.estado.ciclo or int(st["sem"]) != _m.eventos.semana_abs() - 1:
+	if st.is_empty() or not activo():
+		return
+	if int(st["ciclo"]) != _m.estado.ciclo or int(st["sem"]) != _m.eventos.semana_abs() - 1:
 		return
 	if String(st["t"]) == String(st["peor"]):
 		st["desc"] = 0
