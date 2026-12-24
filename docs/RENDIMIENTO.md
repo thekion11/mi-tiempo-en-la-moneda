@@ -353,3 +353,7 @@ Encargo del dueño: «Optimiza el motor». Solo optimización: mismas reglas, mi
 - **Trampa:** la semana absoluta retrocede al pasar de campaña a gobierno (de 8 a 1). Ninguna caché puede suponer que solo sube.
 - **Comparar bien:** el árbol de referencia necesita la extensión nativa compilada (`nativo/nucleo.gdextension` y `.godot/extension_list.cfg`);
   sin ella corre en GDScript y cualquier cambio parece una mejora.
+- **La huella no basta:** no cubre los textos (`ultimos_eventos`, memoria de los personajes). Para dar por idéntico un cambio hay que comparar el
+  volcado de todo el estado y de los campos públicos del motor, en vivo y reproduciendo, también en partidas con coalición y asesores.
+- **Personajes, exterior, veto e intermedias:** cerca de −4 % de sus archivos. Lo que queda está repartido en cientos de funciones de 1 a 5 µs que
+  hacen trabajo real cada semana: otra vuelta de retoques rinde poco.
