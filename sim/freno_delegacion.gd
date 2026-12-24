@@ -17,7 +17,8 @@ static func razon(m: MotorTurno, f: Array) -> String:
 			and e.obras_en_curso.size() >= int(m.catalogo_leyes["dinamica"]["max_obras_concurrentes"]) + m.mod.construccion.obras_extra():
 		return "capacidad_obras"
 	var reserva := float(d.get("reserva_fiscal", -1.0))
-	if reserva >= 0.0 and float(f[FichasCartas.CF]) > 0.0 and float(e.indicadores.get("fiscal", 0.0)) - float(f[FichasCartas.CF]) < reserva:
+	var caja := float(e.indicadores.get("fiscal", 0.0))  # sin caja para el gasto manda fiscal_insuficiente, no este freno
+	if reserva >= 0.0 and float(f[FichasCartas.CF]) > 0.0 and caja >= float(f[FichasCartas.CF]) and caja - float(f[FichasCartas.CF]) < reserva:
 		return "sin_visto_bueno_hacienda"
 	return ""
 
