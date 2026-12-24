@@ -75,6 +75,7 @@ static func secciones(m: MotorTurno) -> Array:
 
 
 static func visibles(m: MotorTurno) -> Array:
+	## Ids de todos los indicadores que el apartado muestra en esta partida, en el orden de sus secciones.
 	var out: Array = []
 	for s in secciones(m):
 		out.append_array(s["ids"])

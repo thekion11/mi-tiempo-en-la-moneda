@@ -15343,3 +15343,54 @@ msgstr "Window of opportunity: %d weeks."
 
 msgid "Salió el informe económico del trimestre. Toca para leerlo."
 msgstr "The quarterly economic report is out. Tap to read it."
+
+msgid "%s · al empezar %s"
+msgstr "%s · at the start %s"
+
+msgid "Al empezar"
+msgstr "At the start"
+
+msgid "Cambio desde el inicio del mandato, tras %s."
+msgstr "Change since the start of the term, after %s."
+
+msgid "Empeoraron"
+msgstr "Got worse"
+
+msgid "En tu gobierno"
+msgstr "In your government"
+
+msgid "Esta partida no trae indicadores."
+msgstr "This game has no indicators."
+
+msgid "Gobierno de época: solo se muestran los indicadores que se medían entonces y tienen una cifra de la época."
+msgstr "Historical government: only the indicators that were measured back then and have a figure from that time are shown."
+
+msgid "Hoy"
+msgstr "Today"
+
+msgid "Inicio"
+msgstr "Start"
+
+msgid "Las cifras de tu partida son del juego. Toca un indicador para ver su gráfico y la cifra real de Chile con su fuente."
+msgstr "The figures in your game belong to the game. Tap an indicator to see its chart and Chile's real figure with its source."
+
+msgid "Lo que más empeoró"
+msgstr "What got worse the most"
+
+msgid "Lo que más mejoró"
+msgstr "What improved the most"
+
+msgid "Mejoraron"
+msgstr "Improved"
+
+msgid "Recién empieza el mandato: los cambios se verán con las semanas."
+msgstr "The term has just begun: the changes will show over the weeks."
+
+msgid "Tu gobierno en cifras"
+msgstr "Your government in figures"
+
+msgid "Indicadores"
+msgstr "Indicators"
+
+msgid "Indicadores del país"
+msgstr "The country's indicators"

@@ -22,6 +22,7 @@ var _ids: Array[String] = []  # tablas armadas una vez (ver _preparar)
 var _defs: Dictionary = {}
 var _sigue: Array = []  # por índice: [[es_eco, id, peso, ref], …]
 var _rez: Dictionary = {}  # id -> semanas de rezago (al menos 1)
+var _par: Array[PackedFloat64Array] = []  # por índice: [inicial, 1 - desgaste, ajuste, min, max] (el paso semanal no lee diccionarios)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -67,6 +68,7 @@ func _preparar() -> void:
 		_ids.append(id)
 		_defs[id] = ind
 		_rez[id] = maxi(1, int(ind["rezago"]))
+		_par.append(PackedFloat64Array([float(ind["inicial"]), 1.0 - float(ind["desgaste"]), float(ind["ajuste"]), float(ind["min"]), float(ind["max"])]))
 		var s: Array = []
 		for x in ind["sigue"]:
 			var es_eco := ref_eco.has(x)
@@ -74,28 +76,38 @@ func _preparar() -> void:
 		_sigue.append(s)
 
 
-func _st() -> Dictionary:
+func _st(crear: bool = true) -> Dictionary:
+	## Estado de los índices; con crear = false (lecturas de la interfaz) no escribe nada en la partida: mirar no cambia la huella.
 	if _ids.is_empty():
 		_preparar()
 	var e := (_ref.get_ref() as MotorTurno).estado
 	var st: Variant = e.extra.get(CLAVE)
 	if st is Dictionary:
 		return st
-	var v := {}
 	var imp := {}
 	for id in _ids:
-		v[id] = float(_defs[id]["inicial"])
 		imp[id] = 0.0
-	if activo():
-		e.extra[CLAVE_VALORES] = v
 	var nuevo := {"imp": imp, "cola": {}, "sem": 0, "serie": [], "inicio": {}, "previos": []}
-	e.extra[CLAVE] = nuevo
+	if crear:
+		if activo():
+			e.extra[CLAVE_VALORES] = _iniciales()
+		e.extra[CLAVE] = nuevo
 	return nuevo
 
 
+func _iniciales() -> Dictionary:
+	var v := {}
+	for id in _ids:
+		v[id] = float(_defs[id]["inicial"])
+	return v
+
+
 func _vals() -> Dictionary:
-	_st()
-	return (_ref.get_ref() as MotorTurno).estado.extra.get(CLAVE_VALORES, {})
+	## Valores en vivo (sin escribir en la partida: antes del primer gobierno son las cifras de partida).
+	if _ids.is_empty():
+		_preparar()
+	var v: Variant = (_ref.get_ref() as MotorTurno).estado.extra.get(CLAVE_VALORES)
+	return v if v is Dictionary else _iniciales()
 
 
 func valor(id: String) -> float:
@@ -151,15 +163,15 @@ func _paso(m: MotorTurno, st: Dictionary, sem: int) -> void:
 	var e := m.estado
 	for i in range(_ids.size()):
 		var id := _ids[i]
-		var df: Dictionary = _defs[id]
-		var meta := float(df["inicial"])
+		var pa := _par[i]
+		var meta := pa[0]
 		for s in _sigue[i]:
 			var x: float = float(eco.get(s[1], s[3])) if s[0] else e.ind(String(s[1]))
 			meta += float(s[2]) * (x - float(s[3]))
-		var im := float(imp[id]) * (1.0 - float(df["desgaste"]))
+		var im := float(imp[id]) * pa[1]
 		imp[id] = im
 		var x0 := float(v[id])
-		v[id] = clampf(x0 + float(df["ajuste"]) * (meta + im - x0), float(df["min"]), float(df["max"]))
+		v[id] = clampf(x0 + pa[2] * (meta + im - x0), pa[3], pa[4])
 
 
 func _punto(m: MotorTurno, st: Dictionary) -> Dictionary:
@@ -167,7 +179,7 @@ func _punto(m: MotorTurno, st: Dictionary) -> Dictionary:
 	for id in CABECERA:
 		p[id] = m.estado.ind(id)
 	if activo():
-		var v: Dictionary = m.estado.extra[CLAVE_VALORES]
+		var v := _vals()
 		for id in _ids:
 			p[id] = float(v[id])
 	return p
@@ -217,7 +229,7 @@ func choque_evento(evt: Dictionary) -> void:
 func foto() -> Dictionary:
 	## Todos los indicadores del apartado ahora: {sem, sem_eco, turno, ciclo, v: {id: x}} (los cuatro de arriba, la economía y los índices).
 	var m: MotorTurno = _ref.get_ref()
-	var st := _st()
+	var st := _st(false)
 	var v := _punto(m, st)
 	var eco := m.economia.valores()
 	for id in eco:

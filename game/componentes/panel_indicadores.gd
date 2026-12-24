@@ -305,11 +305,11 @@ static func grafico(pts: PackedVector2Array, f: Dictionary) -> Control:
 static func abrir_ficha(desde: Control, motor: MotorTurno, f: Dictionary) -> CanvasLayer:
 	## Ficha del indicador sobre la hoja: gráfico desde el inicio del mandato, al empezar, hoy y el cambio, y la cifra real con su fuente.
 	var raiz := desde.get_tree().root
-	var previa := raiz.get_node_or_null("FichaIndicador")
+	var previa := raiz.get_node_or_null("FichaDeIndicador")
 	if previa != null:
 		previa.free()
 	var capa := CanvasLayer.new()
-	capa.name = "FichaIndicador"
+	capa.name = "FichaDeIndicador"
 	capa.layer = 80
 	var hoja := Control.new()
 	hoja.name = "Hoja"

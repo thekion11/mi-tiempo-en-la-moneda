@@ -10784,13 +10784,13 @@
     ],
     "cartas": {
       "social": {
-        "pobreza_multi": -0.05,
-        "gini": -0.0003,
-        "participacion_cultural": 0.01
+        "pobreza_multi": -0.02,
+        "gini": -0.0001,
+        "participacion_cultural": 0.005
       },
       "vivienda": {
         "deficit_habitacional": -1.2,
-        "pobreza_multi": -0.03
+        "pobreza_multi": -0.02
       },
       "obras": {
         "deficit_habitacional": -0.1,
@@ -10800,15 +10800,15 @@
         "pobreza_multi": -0.008
       },
       "educacion": {
-        "pobreza_multi": -0.01,
-        "gini": -5e-05,
-        "participacion_cultural": 0.015
+        "pobreza_multi": -0.006,
+        "gini": -2e-05,
+        "participacion_cultural": 0.008
       },
       "economia": {
-        "informalidad": -0.04
+        "informalidad": -0.03
       },
       "hacienda": {
-        "gini": -0.0002,
+        "gini": -8e-05,
         "informalidad": 0.005
       },
       "seguridad": {
@@ -10816,7 +10816,7 @@
         "inseguridad": -0.08
       },
       "descentralizacion": {
-        "participacion_cultural": 0.03
+        "participacion_cultural": 0.015
       },
       "estado": {
         "confianza_gobierno": 0.3
@@ -10826,6 +10826,9 @@
       },
       "transportes": {
         "informalidad": -0.005
+      },
+      "politica": {
+        "confianza_gobierno": 0.04
       }
     },
     "familias_evento": {
