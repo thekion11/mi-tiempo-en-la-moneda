@@ -1,39 +1,39 @@
 {
   "escenarios": {
     "chile_2025": {
-      "aprobacion": 61.0,
-      "leyes_pct": 80.0,
+      "aprobacion": 67.0,
+      "leyes_pct": 81.0,
       "nivel": "facil"
     },
     "coalicion_siete": {
-      "aprobacion": 59.0,
-      "leyes_pct": 74.0,
+      "aprobacion": 58.0,
+      "leyes_pct": 79.0,
       "nivel": "facil"
     },
     "congreso_fragmentado": {
-      "aprobacion": 46.0,
-      "leyes_pct": 39.0,
+      "aprobacion": 45.0,
+      "leyes_pct": 38.0,
       "nivel": "normal"
     },
     "dos_bloques": {
       "aprobacion": 65.0,
-      "leyes_pct": 94.0,
+      "leyes_pct": 90.0,
       "nivel": "facil"
     },
     "presidente_sin_mayoria": {
-      "aprobacion": 60.0,
-      "leyes_pct": 58.0,
+      "aprobacion": 57.0,
+      "leyes_pct": 63.0,
       "nivel": "facil"
     },
     "regiones_primero": {
-      "aprobacion": 52.0,
-      "leyes_pct": 61.0,
+      "aprobacion": 61.0,
+      "leyes_pct": 62.0,
       "nivel": "facil"
     },
     "sin_el_centro": {
-      "aprobacion": 56.0,
-      "leyes_pct": 47.0,
-      "nivel": "facil"
+      "aprobacion": 48.0,
+      "leyes_pct": 45.0,
+      "nivel": "normal"
     }
   },
   "gobiernos": {
@@ -310,7 +310,7 @@
       "nivel": "facil"
     },
     "gob_presidencia_2026": {
-      "aprobacion": 63,
+      "aprobacion": 58,
       "nivel": "facil"
     },
     "gob_prieto_1831": {
