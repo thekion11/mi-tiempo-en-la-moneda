@@ -1,38 +1,38 @@
 {
   "escenarios": {
     "chile_2025": {
-      "aprobacion": 64.0,
-      "leyes_pct": 83.0,
+      "aprobacion": 60.0,
+      "leyes_pct": 82.0,
       "nivel": "facil"
     },
     "coalicion_siete": {
       "aprobacion": 63.0,
-      "leyes_pct": 77.0,
+      "leyes_pct": 78.0,
       "nivel": "facil"
     },
     "congreso_fragmentado": {
-      "aprobacion": 40.0,
+      "aprobacion": 36.0,
       "leyes_pct": 37.0,
       "nivel": "normal"
     },
     "dos_bloques": {
-      "aprobacion": 63.0,
-      "leyes_pct": 91.0,
+      "aprobacion": 71.0,
+      "leyes_pct": 89.0,
       "nivel": "facil"
     },
     "presidente_sin_mayoria": {
-      "aprobacion": 61.0,
-      "leyes_pct": 52.0,
+      "aprobacion": 57.0,
+      "leyes_pct": 55.0,
       "nivel": "facil"
     },
     "regiones_primero": {
-      "aprobacion": 49.0,
+      "aprobacion": 52.0,
       "leyes_pct": 59.0,
-      "nivel": "normal"
+      "nivel": "facil"
     },
     "sin_el_centro": {
-      "aprobacion": 50.0,
-      "leyes_pct": 55.0,
+      "aprobacion": 55.0,
+      "leyes_pct": 52.0,
       "nivel": "facil"
     }
   },
