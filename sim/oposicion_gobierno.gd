@@ -16,6 +16,9 @@ const PREFIJO := "opg_"
 const _NADA := {}
 
 var _ref: WeakRef
+var cat := {}  # memoria de OposicionBlanco.categorias: categorías de las cartas jugadas en gobierno, cuántas se miraron y de qué lista
+var cat_n := 0
+var cat_de: Array = []
 
 
 func _init(p_motor: MotorTurno) -> void:

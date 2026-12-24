@@ -102,11 +102,26 @@ static func _fijo_o(faltan: Array, cats: Dictionary, fijo: String, sem: int) -> 
 
 static func categorias(_m: MotorTurno, desde := 0) -> Dictionary:
 	## Categorías de las cartas jugadas en este gobierno (desde la posición `desde` del registro): {categoria: true}.
-	var res := {}
 	var reg := _m.estado.registro_acciones
-	for i in _m.mod.reg_idx.al_dia(reg).de("carta"):
-		if int(i) >= desde and String(reg[i]["etapa"]) == "gobierno":
-			res[String((_m._cartas_por_id.get(String(reg[i]["detalle"]["id"]), _NADA) as Dictionary).get("categoria", ""))] = true
+	var pos: Array = _m.mod.reg_idx.al_dia(reg).de("carta")
+	var og := _m.mod.opos_gob
+	if desde > 0:
+		return _sumar_categorias(_m, reg, pos, pos.bsearch(desde), {})
+	if not is_same(pos, og.cat_de) or pos.size() < og.cat_n:  # memoria de trabajo: solo se miran las cartas nuevas (no va al guardado)
+		og.cat_de = pos
+		og.cat_n = 0
+		og.cat = {}
+	if pos.size() > og.cat_n:
+		_sumar_categorias(_m, reg, pos, og.cat_n, og.cat)
+		og.cat_n = pos.size()
+	return og.cat
+
+
+static func _sumar_categorias(_m: MotorTurno, reg: Array, pos: Array, desde: int, res: Dictionary) -> Dictionary:
+	for k in range(desde, pos.size()):
+		var a: Dictionary = reg[pos[k]]
+		if String(a["etapa"]) == "gobierno":
+			res[String((_m._cartas_por_id.get(String(a["detalle"]["id"]), _NADA) as Dictionary).get("categoria", ""))] = true
 	return res
 
 

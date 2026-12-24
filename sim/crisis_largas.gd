@@ -96,13 +96,21 @@ static func _cumple(m: MotorTurno, si: Dictionary) -> bool:
 	return (si.has("bajo") and v < float(si["bajo"])) or (si.has("sobre") and v > float(si["sobre"]))
 
 
+static var _de := {}
+static var _de_cs := {}
+
+
 static func crisis_de(m: MotorTurno, id: String) -> Dictionary:
 	## Crisis a la que pertenece ese evento ({nombre, inicio, eventos}) o {}.
 	var cs: Dictionary = (m.catalogo_leyes.get("crisis_largas", _NADA) as Dictionary).get("crisis", _NADA)
-	for k in cs:
-		if (cs[k]["eventos"] as Array).has(id):
-			return cs[k]
-	return _NADA
+	if not is_same(cs, _de_cs):  # índice evento → crisis, armado una vez por juego de datos (se consulta en cada evento)
+		_de_cs = cs
+		_de = {}
+		for k in cs:
+			for e in cs[k]["eventos"]:
+				if not _de.has(String(e)):
+					_de[String(e)] = cs[k]
+	return _de.get(id, _NADA)
 
 
 static func capitulo(m: MotorTurno, id: String, res: Dictionary) -> void:
