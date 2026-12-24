@@ -52,25 +52,25 @@ static func _forma(c: Variant) -> bool:
 
 
 static func validar(datos: Dictionary, c: Variant, huella_datos: String, semana: String = "") -> Dictionary:
-	## {ok, razon, resumen}: razon es una de RAZONES (vacía si ok). Con `semana` exige que el resultado sea de esa semana.
+	## {ok, motivo, resumen}: motivo es uno de RAZONES (vacía si ok). Con `semana` exige que el resultado sea de esa semana.
 	if not _forma(c):
-		return {"ok": false, "razon": "formato", "resumen": {}}
+		return {"ok": false, "motivo": "formato", "resumen": {}}
 	var x: Dictionary = c
 	if semana != "" and String(x["semana"]) != semana:
-		return {"ok": false, "razon": "otra_semana", "resumen": {"semana": String(x["semana"])}}
+		return {"ok": false, "motivo": "otra_semana", "resumen": {"semana": String(x["semana"])}}
 	if DesafioSemanal.semana_de_clave(String(x["semana"])).is_empty():
-		return {"ok": false, "razon": "formato", "resumen": {}}
+		return {"ok": false, "motivo": "formato", "resumen": {}}
 	if int(x["semilla"]) != DesafioSemanal.semilla(String(x["semana"])):
-		return {"ok": false, "razon": "alterado", "resumen": {}}  # la semilla sale de la semana: otra semilla es una semana cambiada a mano
+		return {"ok": false, "motivo": "alterado", "resumen": {}}  # la semilla sale de la semana: otra semilla es una semana cambiada a mano
 	var partido := partido_de_semana(String(x["semana"]), datos)
 	if String(x["datos"]) != huella_datos.left(LARGO_DATOS) or String(x["partido"]) != huella_partido(partido):
-		return {"ok": false, "razon": "otra_version", "resumen": {}}
+		return {"ok": false, "motivo": "otra_version", "resumen": {}}
 	var g := {"version": ValidarGuardado.VERSION, "huella_datos": huella_datos, "semilla": int(x["semilla"]), "partido": partido, "entradas": x["entradas"]}
 	if not ValidarGuardado.guardado_valido(g):
-		return {"ok": false, "razon": "danado", "resumen": {}}
+		return {"ok": false, "motivo": "danado", "resumen": {}}
 	var m := Partida.reproducir(datos, g)
 	if m == null:
-		return {"ok": false, "razon": "danado", "resumen": {}}
+		return {"ok": false, "motivo": "danado", "resumen": {}}
 	var razon := ""
 	if m.estado.ciclo != 1 or not FINALES.has(m.estado.etapa):
 		razon = "sin_terminar"
@@ -80,7 +80,7 @@ static func validar(datos: Dictionary, c: Variant, huella_datos: String, semana:
 		razon = "alterado"
 	var r := resumen(m) if razon == "" else {}
 	m.cerrar()
-	return {"ok": razon == "", "razon": razon, "resumen": r}
+	return {"ok": razon == "", "motivo": razon, "resumen": r}
 
 
 static func resumen(motor: MotorTurno) -> Dictionary:

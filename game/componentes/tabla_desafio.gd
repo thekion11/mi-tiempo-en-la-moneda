@@ -32,7 +32,7 @@ static func limpiar_alias(a: String) -> String:
 
 static func agregar(texto: String, alias: String, datos: Dictionary, semana: String) -> Dictionary:
 	## Comprueba el código pegado y, si vale para `semana`, lo agrega (o actualiza el apodo si ya estaba).
-	## {ok, razon, texto, fila, repetido}.
+	## {ok, motivo, texto, fila, repetido}.
 	var v := CodigoDesafio.validar_texto(texto, datos, semana)
 	if not bool(v["ok"]):
 		v["fila"] = {}
@@ -55,7 +55,7 @@ static func agregar(texto: String, alias: String, datos: Dictionary, semana: Str
 	de_la.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["puntaje"]) > int(b["puntaje"]))
 	var otras := lista.filter(func(x: Dictionary) -> bool: return String(x["semana"]) != fila["semana"])
 	_escribir(otras + de_la.slice(0, maxi(1, cfg_max)))
-	return {"ok": true, "razon": "", "texto": "", "fila": fila, "repetido": repetido}
+	return {"ok": true, "motivo": "", "texto": "", "fila": fila, "repetido": repetido}
 
 
 static func quitar(semana: String, huella: String) -> void:

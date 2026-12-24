@@ -42,10 +42,10 @@ static func leer(texto: String) -> Variant:
 
 
 static func validar_texto(texto: String, datos: Dictionary, semana: String = "") -> Dictionary:
-	## {ok, razon, resumen, texto}: lee el código pegado y lo comprueba reproduciendo la partida; `texto` explica el rechazo.
+	## {ok, motivo, resumen, texto}: lee el código pegado y lo comprueba reproduciendo la partida; `texto` explica el rechazo.
 	var c: Variant = leer(texto)
-	var r := DesafioVerificar.validar(datos, c, huella_datos(datos), semana) if c != null else {"ok": false, "razon": "formato" if not texto.contains(AlmacenEscenarios.PREFIJO_CODIGO) else "danado", "resumen": {}}
-	r["texto"] = razon_texto(String(r["razon"]), r["resumen"])
+	var r := DesafioVerificar.validar(datos, c, huella_datos(datos), semana) if c != null else {"ok": false, "motivo": "formato" if not texto.contains(AlmacenEscenarios.PREFIJO_CODIGO) else "danado", "resumen": {}}
+	r["texto"] = razon_texto(String(r["motivo"]), r["resumen"])
 	return r
 
 
