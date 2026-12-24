@@ -90,7 +90,6 @@ func procesar_semana() -> Array[Dictionary]:
 	if _m.estado.etapa == "gobierno":  # ritmo compartido (sim/ritmo_eventos.gd): lo urgente gasta fichas; agendas, voces y azar se turnan un cupo
 		var urgentes := _m.mod.sala.eventos_semana() + _m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana() + _m.mod.tension.eventos_semana()  # sala de crisis, arcos del elenco, crisis de gabinete y ultimátums de la coalición
 		urgentes.append_array(_m.mod.opos_gob.eventos_semana(ocurridos + urgentes if not urgentes.is_empty() else ocurridos))  # jugadas de la oposición (§C5-2)
-		urgentes.append_array(CrisisLargas.eventos_semana(_m, _por_id, ocurridos + urgentes if not urgentes.is_empty() else ocurridos))  # §C5-3
 		urgentes.append_array(_m.mod.exterior.cumbres_semana())  # cumbres APEC, Alianza del Pacífico y Mercosur: con fecha, pero gastan ficha
 		ocurridos.append_array(urgentes)
 		ocurridos.append_array(ritmo.cupo(ocurridos, urgentes, grupo))
@@ -192,7 +191,7 @@ func reconstruir() -> void:
 func aplicar_evento(evt: Dictionary) -> Dictionary:
 	## Aplica un evento (efectos, votación y TC si los tiene), lo registra y desbloquea cartas ligadas; devuelve lo que muestra la interfaz.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
-	var res := {"id": evt["id"], "titulo": evt["titulo"], "descripcion": evt["descripcion"], "hora": evt["hora_etiqueta"], "votacion": null, "efectos": evt["efectos_base"]}
+	var res := {"id": evt["id"], "titulo": evt["titulo"], "descripcion": evt["descripcion"], "hora": evt["hora_etiqueta"], "votacion": null, "efectos": evt["efectos_base"], "familia": evt.get("familia", "")}  # la familia elige la ilustración (antes no llegaba y casi ningún evento la mostraba)
 	_m.economia.choque_evento(String(evt["id"]))
 	if evt.has("opciones") and not _m.legal.sin_congreso() and (evt["opciones"] as Array).any(func(o: Dictionary) -> bool: return o.has("congreso")):
 		res["descripcion"] = "%s Con tu bancada y tus aliados, tu postura prospera con un %d %% de probabilidad." % [String(evt["descripcion"]), roundi(100.0 * prob_bloqueo())]

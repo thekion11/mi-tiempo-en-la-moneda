@@ -373,6 +373,8 @@ static func sufijo_carta(r: Dictionary) -> String:
 
 static func texto_consecuencia(ev: Dictionary) -> String:
 	## Aviso de una consecuencia programada por una carta: su frase y lo que cambió.
+	if ev.has("informe"):  # el informe económico breve (§C5): se lee entero al tocar el aviso o en Gestión
+		return Idioma.t("Salió el informe económico del trimestre. Toca para leerlo.")
 	var d := {}
 	for ef in ev["efectos"]:
 		d[String(ef["ind"])] = float(ef["delta"])

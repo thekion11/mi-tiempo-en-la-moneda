@@ -2165,3 +2165,33 @@ Lo que pesa en el replay fue poco (+3,9 % de instrucciones por semana sobre main
 **Pendiente:** el «peor» de `test_rendimiento` no vuelve al de main con cambios de código: la rama reproduce 12 mandatos completos con 8,6 % más entradas cada uno. Por entrada ya cuesta menos que main; por semana queda +2,7 %. Si el tope de 400 ms sigue fallando en el CI, las opciones son del dueño: subir el tope (como se hizo con el del turno el 7 y el 15-dic) o medir el replay por entrada.
 
 **Resuelto (dueño, 23-dic-2026: «Subir a 450 ms»):** `TOPE_REPRODUCIR_MS` pasa de 400 a 450 ms. En el CI la rama midió 413 ms (main en el mismo momento 295 ms en una máquina más rápida); el turno sigue bajo su tope (1,84 ms contra 2,0). La causa es de juego: con los árboles de §R14 el bot fuerte ejecuta 3,8 cartas por semana contra 2,5 en main. Reproducir sin instantánea solo se usa si falla la instantánea, que carga en 27-37 ms.
+
+## §C5 Cinco ideas de la comparación con otros juegos (23-dic-2026)
+
+**Origen:** el dueño pidió ver qué tienen Hattiland, Politiqueo, Deutschland Simulator y Seat of Power, y eligió qué sumar: «Las cinco, en orden». Las mecánicas y los textos son propios; de esos juegos se tomó la idea general, no su contenido. Rama `mejoras/cinco-ideas`. Los datos están separados del motor: otro país es cambiar los archivos de `data/`.
+
+### §C5-1 Debate que pregunta por lo que hiciste
+- Una ronda de cada debate (dos en las elecciones de mitad de mandato) sale de lo que pasó en tu partida: promesas, leyes rechazadas, decisiones, emergencias, ausencias, vetos, gabinete y resultados (`sim/debate_memoria.gd`, 23 situaciones en `data/debate_memoria.json`). El tono correcto depende del hecho: culpar al Congreso sirve si de verdad te rechazó la ley.
+- El público en pantalla se mueve con cada respuesta y el rival remata. El rival del debate sale de un solo punto: `DebateTelevisado._rival_de`.
+
+### §C5-2 Oposición que actúa cuando gobiernas
+- Seis jugadas (`sim/oposicion_gobierno.gd`, `data/oposicion_gobierno.json`): proyecto alternativo, comisión investigadora, interpelación, acusación constitucional, frente común y acuerdo. Eligen el blanco según tu partida, cada 14 a 28 semanas según su fuerza (escaños, tu aprobación, su relación contigo y su racha). Unas 8 por gobierno.
+- El frente común dura varias semanas: mientras sigue, cada proyecto nuevo parte con menos votos. Se termina con la mesa de diálogo o cuando se cumple el plazo. Los votos en juego crecen con la fuerza de la oposición. Con esto el Congreso aprueba cerca de 75 % en vez de 80 %.
+- Las facultades y los quórums son los de los arts. 52 y 53 de la Constitución. «La oposición hoy», en Congreso, muestra su fuerza y lo que viene.
+
+### §C5-3 Crisis más largas
+- Diez crisis de 4 a 5 capítulos (`data/crisis_largas.json`, `data/eventos_crisis.json`, 41 capítulos nuevos). Los capítulos cambian según lo que decidiste antes y según cómo va el gobierno; cada crisis tiene dos finales o más. Dos seguras por gobierno, que parten usando el cupo semanal opcional, con «capítulo N» en la hoja del evento. Si una época quita un capítulo, sale la crisis entera (`CrisisLargas.enteras`).
+
+### §C5-4 Dilema de entrada por escenario
+- Los seis escenarios alternativos abren el día 1 con una decisión de tres salidas, cada una con su consecuencia semanas después (evento `esc_…_dilema`). Se ve en la lista y en la hoja de inicio, con «Decidir ya», que entra directo con partido y gabinete armados. `chile_2025` queda sin dilema: es la plantilla y la partida de siempre.
+
+### §C5-5 Fuente en cada indicador
+- `data/indicadores_reales.json`: qué mide cada indicador, su última cifra real y su fuente en `data/fuentes.json` (30 indicadores, 21 fuentes nuevas consultadas el 23-dic-2026). Se ve en «¿Por qué pasó esto?», al tocar una fila del informe económico y bajo los términos subrayados. Solo presentación.
+- Nueve de esas fuentes son prensa o un centro de estudios que citan a la institución, porque la página oficial no abrió: la fuente lo dice en pantalla y en su `nota`. Las páginas se leyeron con un lector automático; no hay citas textuales.
+- La aprobación muestra cómo se mide (casos y margen de error de la encuesta CEP), no el resultado de nadie.
+- El informe económico estaba en español dentro del juego en inglés: quedó traducido.
+- **Pendiente del dueño:** la partida empieza con cifras parecidas a las de 2022-2025 (desempleo 8,4 %, inflación 3,8 %, pobreza 6,5 %) y las últimas son otras (10,0 %, 4,8 % y 17,3 % con la metodología nueva). Cambiar el punto de partida mueve el equilibrio del juego: no se tocó.
+
+### §C5-6 Espacio en la semana y arreglos de paso
+- El tope sigue en un evento de pantalla completa por semana. Para que cupieran las jugadas de la oposición y los capítulos de crisis, pasaron a aviso breve las cuatro fechas fijas del presupuesto (`"aviso": true` en `data/eventos.json`) y uno de cada dos informes económicos (`pantalla_cada`), que se abre al tocar el aviso o en Gestión. Los cupos de `cupo_compartido` se ajustaron para que ninguna familia desaparezca.
+- **Error que venía de antes:** los eventos del catálogo llegaban a la pantalla sin su familia, así que casi nunca se veían su ilustración ni su insignia de categoría. Ya se ven.

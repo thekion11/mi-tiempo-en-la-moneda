@@ -79,6 +79,10 @@ func cupo(ocurridos: Array, urgentes: Array, grupo: Dictionary) -> Array[Diction
 func _abrir_cupo(c: Dictionary, s: Dictionary, ocurridos: Array, grupo: Dictionary, orden: Array) -> Array[Dictionary]:
 	## Con el cupo abierto: la primera fuente, en `orden`, que trae algo.
 	var n: Dictionary = s["n"]
+	var larga := CrisisLargas.en_cupo(_ref.get_ref())  # §C5-3: una crisis larga que ya toca usa el cupo de la semana; no agrega eventos
+	if not larga.is_empty():
+		s["f"] = maxf(float(c["fichas_piso"]), float(s["f"]) - float(pantallas(larga)))
+		return larga
 	for fuente in orden:
 		var evs := _abrir(String(fuente), ocurridos, grupo)
 		if not evs.is_empty():

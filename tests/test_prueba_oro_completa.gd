@@ -3,7 +3,7 @@ extends SceneTree
 
 ## Huella de referencia: es idéntica en Godot 4.3 y 4.7.2 (Huella escribe los números igual en todas las versiones). Si un cambio de reglas o de datos
 ## es intencional, actualízala con el valor que imprime el fallo.
-const ORO := "9c2d5aeca7112f232d9b8a372dabca43fd171558712a9ba1b515302a37772d34"  # integración de las rondas 12 a 14 con main (logros semanales con tope, ancla 19, §R14b)
+const ORO := "a977428f77881a1146d57907536404dd941cddbad60f93cddebe35598cfa56f6"  # §C5: debate por lo que hiciste, oposición que actúa y crisis largas (dueño, 23-dic-2026: «Las cinco, en orden»)
 
 var _fallos: int = 0
 

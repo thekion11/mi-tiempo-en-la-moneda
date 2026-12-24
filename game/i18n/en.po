@@ -15334,3 +15334,12 @@ msgstr "%s to %s"
 
 msgid "A %s"
 msgstr "In %s"
+
+msgid "Cuenta regresiva: %d semanas para resolverla antes de que escale. Si la resuelves esta semana, rinde más."
+msgstr "Countdown: %d weeks to resolve it before it escalates. Resolve it this week and it pays off more."
+
+msgid "Ventana de oportunidad: %d semanas."
+msgstr "Window of opportunity: %d weeks."
+
+msgid "Salió el informe económico del trimestre. Toca para leerlo."
+msgstr "The quarterly economic report is out. Tap to read it."

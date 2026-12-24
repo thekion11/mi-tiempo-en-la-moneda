@@ -329,7 +329,7 @@ func _siguiente_evento() -> void:
 		AsistenteSemana.al_vaciar_cola(self, _cola_eventos.is_empty() and not Tutorial.abierto(_capa)); return  # §FB: resumen de la semana
 	var ev: Dictionary = _cola_eventos.pop_front()
 	if ev.get("menor", false):  # consecuencia de una carta: un aviso, no una pantalla completa
-		_avisar(Barras.texto_consecuencia(ev))
+		_avisar(Barras.texto_consecuencia(ev), HojasGestion.abre_informe(_capa, motor) if ev.has("informe") else Callable())
 		_siguiente_evento()
 		return
 	EventoDia.abrir(self, ev)  # hoja del evento; si es regional, «Ir a la región» y pulso en el mapa (§FB #59 y #33)

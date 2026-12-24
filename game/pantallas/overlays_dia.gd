@@ -312,7 +312,7 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 		if v == null:  # R2-interfaz: descripción, luego opciones y al final los efectos (antes el efecto iba primero, P11)
 			var ef: Variant = ev.get("efectos", null)
 			var decide: bool = ev.get("opciones", null) != null
-			var desc := Idioma.t(String(ev["descripcion"])).trim_prefix(String(pj.get("rol", "\n")) + ". ")  # el cargo ya va en la burbuja
+			var desc := TextosEvento.descripcion(ev).trim_prefix(String(pj.get("rol", "\n")) + ". ")  # el cargo ya va en la burbuja
 			if desc != "":  # la hoja de «lo que pasó» tras decidir trae solo la historia
 				cuerpo.add_child(_centrada(descripcion_limpia(Idioma.t(String(ev["titulo"])), desc), 13, Tema.TEXTO_SUAVE))
 			if String(ev.get("historia", "")) != "":  # hecho de una época (EscenarioEventos): lo que pasó en la realidad

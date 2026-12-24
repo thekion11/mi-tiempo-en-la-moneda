@@ -23,6 +23,7 @@ func _init(p_motor: MotorTurno) -> void:
 
 
 func cfg() -> Dictionary:
+	## data/oposicion_gobierno.json, dentro de leyes.
 	return (_ref.get_ref() as MotorTurno).catalogo_leyes.get("oposicion_gobierno", _NADA)
 
 
@@ -39,6 +40,7 @@ func estado() -> Dictionary:
 
 
 func azar(sal: String) -> float:
+	## Azar propio de 0 a 1 con la semilla y `sal`: no gasta el de la partida.
 	return float(Huella.fnv32("%d:opos_gob:%s" % [(_ref.get_ref() as MotorTurno).estado.semilla, sal]) % 10000) / 10000.0
 
 
@@ -82,6 +84,8 @@ func eventos_semana(ocurridos: Array) -> Array[Dictionary]:
 		s = {"c": _m.estado.ciclo, "prox": 0, "act": {}, "seg": [], "esc": {}, "u": {}, "r": 0, "h": [], "resp": {}}
 		_m.estado.extra["opos_gob"] = s
 		s["prox"] = sem + int(cfg()["inicio_semana"]) + roundi(azar("inicio:%d" % _m.estado.ciclo) * float(cfg()["intervalo"]["azar"]))
+	if s.has("frente"):
+		_frente(s, sem)
 	if sem < int(s["prox"]) and (s["seg"] as Array).is_empty() and (s["act"] as Dictionary).is_empty():
 		return res
 	if not (s["act"] as Dictionary).is_empty() and sem - int(s["act"]["sem"]) >= int(cfg()["omision"]["semanas"]):
@@ -167,7 +171,11 @@ func _abrir(_m: MotorTurno, s: Dictionary, x: Dictionary, sem: int) -> Dictionar
 			x["n"] = int(o["seguimiento"]["semanas"])  # el plazo que dice el texto
 	if a.has("inmediato"):
 		for p in proyectos():
-			_votos(p, a["inmediato"])
+			if id != "alternativa" or String(p["carta_id"]) == String(x["carta"]):  # el proyecto rival le quita votos solo al que enfrenta
+				_votos(p, _escalar(a["inmediato"], float(x["f"])))
+				p["frente"] = sem
+	if a.has("dura"):  # el frente común sigue: lo que presentes en esas semanas también parte con menos votos
+		s["frente"] = {"sem": sem, "hasta": sem + int(a["dura"]), "v": _escalar(a["inmediato"], float(x["f"]))}
 	s["act"] = x
 	s["u"][id] = sem
 	_m.estado.registrar_accion("oposicion_gob", {"accion": id, "slot": x["slot"], "carta": x["carta"]}, true)
@@ -202,6 +210,26 @@ func prob(r: Dictionary, f: float) -> float:
 	## Probabilidad de que salga mal: crece con la fuerza de la oposición sobre 50.
 	var c: Dictionary = cfg()["prob"]
 	return clampf(float(r["prob"]) + float(r.get("por_fuerza", 0.0)) * (f - float(c["centro"])) / float(c["centro"]), float(c["min"]), float(c["max"]))
+
+
+func _escalar(v: Array, f: float) -> Array:
+	## Votos en juego según la fuerza de la oposición: completos con la del centro.
+	var centro := float(cfg()["prob"]["centro"])
+	return v.map(func(x: Variant) -> int: return roundi(float(x) * f / centro))
+
+
+func _frente(s: Dictionary, sem: int) -> void:
+	## Mientras dura el frente común, cada proyecto nuevo pierde esos votos una vez.
+	var fr: Dictionary = s.get("frente", _NADA)
+	if fr.is_empty():
+		return
+	if sem > int(fr["hasta"]):
+		s.erase("frente")
+		return
+	for p in proyectos():
+		if int(p.get("frente", -1)) < int(fr["sem"]):
+			_votos(p, fr["v"])
+			p["frente"] = sem
 
 
 static func _votos(p: Dictionary, v: Array) -> void:
@@ -262,6 +290,8 @@ func _resolver(idx: int) -> Dictionary:
 			_efectos(_m, o["riesgo"]["efectos"], causa)
 			if bool(o["riesgo"].get("escala", false)):
 				s["esc"] = {"slot": x["slot"], "sem": _m.eventos.semana_abs()}
+	if bool(o.get("fin_frente", false)):
+		s.erase("frente")
 	var votos: Array = o["riesgo"]["votos"] if mal and o["riesgo"].has("votos") else o.get("votos", [])
 	if not votos.is_empty():
 		for p in proyectos():

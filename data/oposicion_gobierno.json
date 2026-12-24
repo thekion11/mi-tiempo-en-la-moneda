@@ -17,9 +17,9 @@
   "max": 95
  },
  "intervalo": {
-  "suave": 14,
-  "duro": 8,
-  "azar": 3
+  "suave": 28,
+  "duro": 15,
+  "azar": 4
  },
  "prob": {
   "centro": 50,
@@ -187,6 +187,10 @@
    "nombre": "Proyecto alternativo",
    "lider": "echeverria",
    "peso": 2,
+   "inmediato": [
+    -7,
+    -3
+   ],
    "fuerza_min": 0,
    "fuerza_max": 100,
    "requiere": [
@@ -211,27 +215,19 @@
      "efectos": [
       {
        "ind": "cohesion",
-       "delta": -2
-      },
-      {
-       "ind": "capital",
-       "delta": 1
+       "delta": -3
       }
      ],
      "relacion": 6,
      "escala": 0.85,
      "votos": [
-      9,
+      8,
       3
      ]
     },
     "defender": {
      "texto": "Defender tu proyecto tal como está",
      "efectos": [
-      {
-       "ind": "cohesion",
-       "delta": 1
-      },
       {
        "ind": "capital",
        "delta": -2
@@ -249,12 +245,16 @@
       {
        "ind": "aprobacion",
        "delta": 1.5
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1.5
       }
      ],
      "relacion": -1,
      "votos": [
-      6,
-      2
+      9,
+      3
      ],
      "riesgo": {
       "prob": 0.4,
@@ -304,8 +304,8 @@
      "texto": "Abrir los archivos y ayudar a la comisión",
      "efectos": [
       {
-       "ind": "capital",
-       "delta": -2
+       "ind": "cohesion",
+       "delta": -2.5
       },
       {
        "ind": "aprobacion",
@@ -328,7 +328,11 @@
       },
       {
        "ind": "capital",
-       "delta": -2
+       "delta": -1
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
       }
      ],
      "relacion": 0,
@@ -342,11 +346,11 @@
      "texto": "Entregar solo lo mínimo que pide la ley",
      "efectos": [
       {
-       "ind": "cohesion",
-       "delta": 1
+       "ind": "aprobacion",
+       "delta": -1
       },
       {
-       "ind": "aprobacion",
+       "ind": "capital",
        "delta": -1
       }
      ],
@@ -391,7 +395,11 @@
      "efectos": [
       {
        "ind": "capital",
-       "delta": -3
+       "delta": -2
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
       }
      ],
      "relacion": 0,
@@ -421,6 +429,10 @@
       {
        "ind": "aprobacion",
        "delta": 1.5
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
       }
      ],
      "relacion": 2
@@ -430,7 +442,7 @@
      "efectos": [
       {
        "ind": "cohesion",
-       "delta": -1
+       "delta": -2
       }
      ],
      "relacion": 0,
@@ -530,23 +542,24 @@
   "bloqueo": {
    "nombre": "Frente común contra tu agenda",
    "lider": "echeverria",
-   "peso": 2.5,
-   "fuerza_min": 40,
+   "peso": 4,
+   "fuerza_min": 15,
    "fuerza_max": 100,
    "requiere": [
     "proyecto"
    ],
    "inmediato": [
-    -8,
-    -3
+    -10,
+    -4
    ],
+   "dura": 12,
    "titulo": [
     "La oposición se une para frenar tu agenda",
     "Frente común en tu contra"
    ],
    "descripcion": [
-    "Sus partidos acordaron votar juntos contra tus proyectos. Los {n} que tienes en trámite ya perdieron votos.",
-    "Se reunieron a puerta cerrada y salieron con una sola voz: nada pasa sin conversar con ellos. Tienes {n} en trámite, y todos perdieron votos."
+    "Sus partidos acordaron votar juntos contra tus proyectos. Los {n} que tienes en trámite ya perdieron votos, y los que presentes en las próximas semanas partirán con menos.",
+    "Se reunieron a puerta cerrada y salieron con una sola voz: nada pasa sin conversar con ellos. Tienes {n} en trámite: todos perdieron votos, y los próximos también partirán con menos."
    ],
    "linea": [
     "Hace años que no nos sentábamos juntos. Gracias por eso.",
@@ -559,16 +572,17 @@
      "efectos": [
       {
        "ind": "capital",
-       "delta": -3
+       "delta": -2
       },
       {
        "ind": "cohesion",
-       "delta": -1
+       "delta": -3
       }
      ],
+     "fin_frente": true,
      "relacion": 6,
      "votos": [
-      8,
+      6,
       3
      ]
     },
@@ -578,12 +592,16 @@
       {
        "ind": "fiscal",
        "delta": -3
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
       }
      ],
      "relacion": -1,
      "votos": [
-      10,
-      3
+      1,
+      0
      ]
     },
     "calle": {
@@ -592,12 +610,16 @@
       {
        "ind": "aprobacion",
        "delta": 2
+      },
+      {
+       "ind": "cohesion",
+       "delta": -2
       }
      ],
      "relacion": -4,
      "votos": [
-      4,
-      1
+      1,
+      0
      ],
      "riesgo": {
       "prob": 0.4,
@@ -644,18 +666,18 @@
      "texto": "Aceptar y comprometer la medida",
      "efectos": [
       {
-       "ind": "capital",
-       "delta": 1
+       "ind": "cohesion",
+       "delta": -3
       },
       {
-       "ind": "cohesion",
-       "delta": -2
+       "ind": "capital",
+       "delta": 1
       }
      ],
      "relacion": 5,
      "votos": [
-      8,
-      3
+      3,
+      1
      ],
      "seguimiento": {
       "tipo": "compromiso",
@@ -666,8 +688,8 @@
      "texto": "Aceptar los votos sin comprometer fecha",
      "efectos": [
       {
-       "ind": "capital",
-       "delta": 1
+       "ind": "cohesion",
+       "delta": -1.5
       }
      ],
      "relacion": -1,
@@ -720,7 +742,7 @@
     }
    ],
    "relacion": 0,
-   "menor": false,
+   "menor": true,
    "escala": true
   },
   "compromiso_bien": {
@@ -753,7 +775,7 @@
     }
    ],
    "relacion": -8,
-   "menor": false,
+   "menor": true,
    "escala": false
   },
   "voto": {

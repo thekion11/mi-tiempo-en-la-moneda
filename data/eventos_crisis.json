@@ -11,7 +11,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "naturaleza",
   "opciones": [
    {
     "texto": "Reparar techos y aislar antes del próximo temporal",
@@ -91,7 +91,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "naturaleza",
   "opciones": [
    {
     "texto": "Pagar la deuda recortando otros proyectos",
@@ -175,7 +175,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "naturaleza",
   "opciones": [
    {
     "texto": "Entregar las llaves de un barrio nuevo",
@@ -251,7 +251,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "naturaleza",
   "opciones": [
    {
     "texto": "Dejar el discurso y sentarte a escuchar",
@@ -319,7 +319,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "economia",
   "opciones": [
    {
     "texto": "Proteger los empleos con cursos y turnos cortos",
@@ -390,7 +390,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "economia",
   "opciones": [
    {
     "texto": "Viajar con un plan de empleo de emergencia",
@@ -474,7 +474,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "economia",
   "opciones": [
    {
     "texto": "Reponer el fondo de ahorro",
@@ -560,7 +560,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "economia",
   "opciones": [
    {
     "texto": "Presentar un plan de ahorro con metas públicas",
@@ -636,7 +636,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "ministerio",
   "opciones": [
    {
     "texto": "Arrendar camas a clínicas privadas",
@@ -707,7 +707,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "ministerio",
   "opciones": [
    {
     "texto": "Firmar con ellos un plan de contratación",
@@ -791,7 +791,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "ministerio",
   "opciones": [
    {
     "texto": "Llevar el mismo plan a otros tres hospitales",
@@ -828,10 +828,14 @@
     "efectos": [
      {
       "ind": "aprobacion",
-      "delta": 1
+      "delta": 2.5
      },
      {
       "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
       "delta": -1
      }
     ]
@@ -868,7 +872,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "ministerio",
   "opciones": [
    {
     "texto": "Enviar un hospital de campaña esa misma noche",
@@ -936,7 +940,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "institucion",
   "opciones": [
    {
     "texto": "Ofrecer un cambio antes del fallo",
@@ -1016,7 +1020,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "institucion",
   "opciones": [
    {
     "texto": "Publicarlos todos tú, de una vez",
@@ -1079,7 +1083,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "institucion",
   "opciones": [
    {
     "texto": "Firmarlo con la Contraloría en la foto",
@@ -1116,7 +1120,7 @@
     "efectos": [
      {
       "ind": "capital",
-      "delta": 1
+      "delta": 3
      },
      {
       "ind": "aprobacion",
@@ -1149,7 +1153,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "institucion",
   "opciones": [
    {
     "texto": "Comprar una y mostrarla en televisión",
@@ -1213,7 +1217,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "institucion",
   "opciones": [
    {
     "texto": "Ir en persona y contestar todo",
@@ -1289,7 +1293,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "institucion",
   "opciones": [
    {
     "texto": "Decir que la justicia decida, sin llamadas",
@@ -1369,7 +1373,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "institucion",
   "opciones": [
    {
     "texto": "Pedir disculpas a nombre de la coalición",
@@ -1439,7 +1443,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "institucion",
   "opciones": [
    {
     "texto": "Reconocer la frase y explicarla",
@@ -1503,7 +1507,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "medios",
   "opciones": [
    {
     "texto": "Retirar la demanda y dar una entrevista",
@@ -1583,7 +1587,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "medios",
   "opciones": [
    {
     "texto": "Garantizar su trabajo por escrito",
@@ -1654,7 +1658,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "medios",
   "opciones": [
    {
     "texto": "Ir a la ceremonia y aplaudir",
@@ -1720,7 +1724,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "medios",
   "opciones": [
    {
     "texto": "Pedir disculpas y ofrecerle volver",
@@ -1776,7 +1780,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "naturaleza",
   "opciones": [
    {
     "texto": "Reconstruir ahí, con cortafuegos y agua",
@@ -1847,7 +1851,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "naturaleza",
   "opciones": [
    {
     "texto": "Querellarse, caiga quien caiga",
@@ -1918,7 +1922,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "naturaleza",
   "opciones": [
    {
     "texto": "Pasar la primera semana con las brigadas",
@@ -2006,7 +2010,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "naturaleza",
   "opciones": [
    {
     "texto": "Asumir la responsabilidad y rehacer el plan",
@@ -2065,7 +2069,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "institucion",
   "opciones": [
    {
     "texto": "No pagar y avisar a todo el país",
@@ -2146,7 +2150,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "institucion",
   "opciones": [
    {
     "texto": "Cambiar todas las claves y contarlo sin vergüenza",
@@ -2209,7 +2213,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "institucion",
   "opciones": [
    {
     "texto": "Ofrecer ayuda a los países vecinos",
@@ -2241,8 +2245,12 @@
     "texto": "Guardar el dato para no tentar a nadie",
     "efectos": [
      {
-      "ind": "capital",
+      "ind": "fiscal",
       "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": 0.5
      }
     ]
    }
@@ -2280,7 +2288,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "institucion",
   "opciones": [
    {
     "texto": "Pagar en efectivo, puerta a puerta",
@@ -2335,7 +2343,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "naturaleza",
   "opciones": [
    {
     "texto": "Congelar el alza y revisar el contrato",
@@ -2402,7 +2410,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "naturaleza",
   "opciones": [
    {
     "texto": "Rodear el humedal aunque tarde y cueste más",
@@ -2494,7 +2502,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "naturaleza",
   "opciones": [
    {
     "texto": "Mostrar los dos segundos en cadena nacional",
@@ -2560,7 +2568,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "naturaleza",
   "opciones": [
    {
     "texto": "Pedir perdón y rehacer el trazado con ellas",
@@ -2632,7 +2640,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "naturaleza",
   "opciones": [
    {
     "texto": "Almorzar en la caleta, con cámaras",
@@ -2699,7 +2707,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "naturaleza",
   "opciones": [
    {
     "texto": "Aceptar y repartir la plata en las caletas",
@@ -2783,7 +2791,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "naturaleza",
   "opciones": [
    {
     "texto": "Crear una zona protegida junto a los pescadores",
@@ -2853,7 +2861,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "naturaleza",
   "opciones": [
    {
     "texto": "Repartir todo entre las caletas",
@@ -2908,7 +2916,7 @@
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
-  "familia": "cadena",
+  "familia": "naturaleza",
   "opciones": [
    {
     "texto": "Pagar el regreso y motores nuevos",

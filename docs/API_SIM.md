@@ -206,6 +206,15 @@
 - `semanas_restantes() -> int` — Semanas que quedan de la crisis abierta (-1 si no hay).
 - `previa() -> Dictionary` — Lo que costaría confirmar ahora el cambio en curso: {n, capital, aprobacion, cohesion} (sin aplicar nada).
 
+## `CrisisLargas` (`sim/crisis_largas.gd`)
+
+- `static sumar(d: Dictionary, base: String) -> void` — Al cargar los datos: suma los capítulos al catálogo y pone los enlaces en las opciones que no llevaban cadena.
+- `static enteras(datos: Dictionary, fuera: Array) -> void` — Si a `fuera` (eventos que una época quita) le toca un capítulo de una crisis, suma los demás: ninguna queda a medias.
+- `static en_cupo(m: MotorTurno) -> Array[Dictionary]` — Con el cupo opcional de la semana abierto (RitmoEventos._abrir_cupo): si toca, parte una crisis larga que este gobierno aún no vive.
+- `static rama(m: MotorTurno, por_id: Dictionary, id: String) -> Dictionary` — Evento que llega de verdad: el pedido o la primera de sus `ramas` cuya condición se cumple hoy.
+- `static crisis_de(m: MotorTurno, id: String) -> Dictionary` — Crisis a la que pertenece ese evento ({nombre, inicio, eventos}) o {}.
+- `static capitulo(m: MotorTurno, id: String, res: Dictionary) -> void` — Anota en la hoja del evento qué crisis sigue y qué capítulo es (cuántos vinieron antes desde que empezó). El primero no lo dice.
+
 ## `Datos` (`sim/datos.gd`)
 
 - `static leer_json(ruta: String) -> Variant` — Lee un archivo JSON y devuelve su contenido (Variant); null si no existe o no se puede leer.
@@ -214,6 +223,18 @@
 - `static huella(d: Dictionary) -> String` — SHA-256 de los datos que afectan al resultado de la simulación. Un guardado solo es reproducible con la misma huella.
 - `static clave_archivos(base: String = "res://data/") -> String` — SHA-256 nativo (milisegundos) de los archivos de los que sale `cargar_todo`: identifica una versión exacta de los datos.
 - `static huella_rapida(d: Dictionary, cache: String = "user://huella_datos.json", base: String = "res://data/") -> String` — Igual que `huella(d)` para datos recién cargados, pero la primera vez la guarda junto a la clave de los archivos: los arranques
+
+## `DebateMemoria` (`sim/debate_memoria.gd`)
+
+- `static cfg(m: MotorTurno) -> Dictionary` — Datos de las preguntas ({} si no están: el debate queda con sus temas fijos).
+- `static hecho(m: MotorTurno, id: String) -> Dictionary` — Textos y notas de una situación ({} si no existe).
+- `static elegir(m: MotorTurno, motivo: String, sem: int, usados: Array) -> Dictionary` — Rondas de memoria del debate que se abre: {"0": {h, ref, op, n}, …} con tipos distintos y sin repetir lo ya preguntado. Anota en
+- `static pregunta(m: MotorTurno, x: Dictionary, debate_id: String) -> String` — Pregunta de la moderadora, con lo que hiciste puesto.
+- `static ataque(m: MotorTurno, x: Dictionary, estilo: String) -> String` — Lo que dice el rival, según el tipo de hecho y su estilo.
+- `static respuesta(m: MotorTurno, x: Dictionary, tono: String) -> String` — Lo que dices tú con ese tono sobre el hecho `x`, con sus marcas llenas.
+- `static nota(m: MotorTurno, x: Dictionary, tono: String, por_estilo: float) -> float` — Puntos de un tono en una ronda de memoria: cuánto calza con lo que pasó, más parte de la lectura del ataque.
+- `static remate(m: MotorTurno, veredicto: String, clave: String) -> String` — Lo que contesta el rival al final de la ronda ("" sin datos).
+- `static publico(m: MotorTurno, pts: float) -> float` — Parte del público que está contigo (0 a 100) con los puntos que llevas; -1 sin datos.
 
 ## `DebatePresupuestos` (`sim/debate_presupuestos.gd`)
 
@@ -241,6 +262,7 @@
 - `rival() -> Dictionary` — Rival del debate pendiente: {id ("" si no es del elenco), nombre, cargo, rasgo, competencia} ({} sin debate).
 - `estilo(p: Dictionary, ronda: int) -> String` — Estilo del ataque del rival en esa ronda (con la semilla; su rasgo lo inclina a uno).
 - `ronda_actual() -> Dictionary` — Lo que muestra la ronda en curso: {ronda, rondas, tema, titulo, pregunta, ataque, estilo, pista, opciones: [{tono, texto, respuesta}]}
+- `memoria(p: Dictionary, r: int) -> Dictionary` — Hecho de tu partida por el que pregunta la ronda `r` ({} si es de tema fijo): {h, ref, op, n}.
 - `verificar(tono_id: String) -> Dictionary` — ¿Se puede responder ahora con ese tono? {ok} o {ok: false, razon}.
 - `responder(tono_id: String) -> Dictionary` — Responde la ronda en curso: {ok, ronda, puntos, veredicto (bien|parejo|mal), fin, resultado (al final)} o {ok: false, razon}.
 - `rechazar() -> Dictionary` — Rechaza el debate antes de empezar: {ok, delta} o {ok: false, razon}. Cuesta menos que la silla vacía.
@@ -302,6 +324,7 @@
 - `exportar_memoria() -> Dictionary` — Historial incremental tal como está (para la instantánea): reconstruirlo desde `eventos_ocurridos` no da lo mismo cuando las semanas de la campaña y del gobierno se mezclan.
 - `importar_memoria(d: Dictionary) -> void` — Restaura el historial exportado con `exportar_memoria`.
 - `reconstruir() -> void` — Tras restaurar una instantánea: rehace el historial incremental del director a partir de lo ocurrido (es lo mismo que fue acumulando aplicar_evento).
+- `descansado(evt: Dictionary) -> bool` — El evento puede salir hoy sin romper los descansos: ni él ni su familia hace poco y, si pide decidir, ninguna decisión al azar reciente.
 - `mes_actual() -> int` — Mes del calendario (1 a 12) de la semana en curso: desde el ciclo 2 hay un solo reloj; en el ciclo 1 la campaña y el gobierno tienen su fecha base.
 - `es_menor(evt: Dictionary) -> bool` — Aviso breve (no pantalla completa): evento aleatorio informativo, sin votación, cuyos efectos suman a lo más `umbral_menor`.
 - `elegir_evento(grupo: Dictionary) -> Dictionary` — Elige el evento aleatorio de la semana (o {} si no ocurre ninguno) respetando descansos, estaciones y el ritmo de decisiones del año.
@@ -1116,6 +1139,7 @@
 - `completar_informe(inf: Dictionary) -> void` — Arma la parte larga de un informe diferido con los valores guardados al publicarlo: queda igual que si se hubiera armado entonces.
 - `descripcion_informe(inf: Dictionary) -> String` — Texto del aviso del informe (el comunicado y la advertencia de que es ilustrativo); "" si el informe está diferido.
 - `evento_informe() -> Dictionary` — Si esta semana toca informe, el aviso que acompaña a los eventos de la semana (no entra al catálogo ni al reloj del director); si no, {}.
+- `informe_completo() -> bool` — El informe de este trimestre abre su hoja; los otros llegan como aviso breve y se leen en Gestión (§C5: el espacio es para decidir).
 
 ## `MotorEfectos` (`sim/motor_efectos.gd`)
 
@@ -1646,6 +1670,32 @@
 - `static resolver(texto: String, partido_id: String, catalogo: Dictionary) -> String` — Llena {sigla} y {partido} con la sigla y el nombre de `partido_id` en `catalogo` (id -> partido, p. ej. motor.coalicion.partidos).
 - `static resolver_todo(valor: Variant, partido_id: String, catalogo: Dictionary) -> Variant` — resolver() aplicado a cada texto de un valor (textos, listas y diccionarios anidados); devuelve una copia y no toca el original.
 - `static figura(f: Dictionary, catalogo: Dictionary) -> Dictionary` — Copia de una figura (o de su ficha) con sus textos llenados según su campo «partido»; la misma figura si no tiene partido.
+
+## `OposicionBlanco` (`sim/oposicion_blanco.gd`)
+
+- `static elegir(og: OposicionGobierno, _m: MotorTurno, s: Dictionary, sem: int) -> Dictionary` — {a: acción, slot, motivo, area, carta, n} con peso × novedad, o {} si nada se puede.
+- `static categorias(_m: MotorTurno, desde := 0) -> Dictionary` — Categorías de las cartas jugadas en este gobierno (desde la posición `desde` del registro): {categoria: true}.
+
+## `OposicionGobierno` (`sim/oposicion_gobierno.gd`)
+
+- `cfg() -> Dictionary` — data/oposicion_gobierno.json, dentro de leyes.
+- `activo() -> bool` — ¿Hay oposición que actúe? (en gobierno, con Congreso y con sus personajes en el elenco)
+- `estado() -> Dictionary` — Estado del gobierno en curso, o {} si todavía no hay (solo lectura).
+- `azar(sal: String) -> float` — Azar propio de 0 a 1 con la semilla y `sal`: no gasta el de la partida.
+- `fuerza() -> float` — Fuerza de la oposición hoy (0 a 100): escaños de la Cámara que no son tuyos, tu aprobación, tu relación con ella y su racha. Solo lectura.
+- `nivel(x: float) -> String` — Nombre del nivel de esa fuerza («Dividida», «Atenta», «Fuerte», «A la ofensiva»).
+- `eventos_semana(ocurridos: Array) -> Array[Dictionary]` — Paso 2 del turno de gobierno: resultados que vencen y, si toca y la semana está libre, la jugada nueva (gasta ficha del ritmo).
+- `proyectos() -> Array[Dictionary]` — Tus proyectos que todavía se votan (agenda y cartas), del más cercano al más nuevo.
+- `cartera(slot: String) -> String` — «Salud», «Obras Públicas»… del ministerio (los nombres cortos de los datos; en una época con otros ministerios, el de su cartera).
+- `llenar(t: String, x: Dictionary) -> String` — Reemplaza las marcas de un texto con los datos de la jugada.
+- `persona(id: String) -> Dictionary` — Quien encabeza la jugada: {id, nombre, rol, grupo, retrato} ({} si no está en el elenco de este escenario).
+- `evento(x: Dictionary) -> Dictionary` — Hoja de la jugada abierta, con sus opciones (los efectos y el riesgo que muestra la carta son los que aplica _resolver).
+- `prob(r: Dictionary, f: float) -> float` — Probabilidad de que salga mal: crece con la fuerza de la oposición sobre 50.
+- `decidir(evento_id: String, idx: int) -> Dictionary` — Tu respuesta a la jugada abierta (ids «opg_», desde MotorEventos.decidir). Mismo formato que MotorEventos.decidir.
+- `reproducir(ent: Dictionary) -> void` — Replay de una respuesta.
+- `reaccion(evento_id: String, idx: int) -> Dictionary` — Lo que dice quien encabezó la jugada tras tu respuesta: {quien, cargo, grupo, retrato, personaje, texto, emocion, gesto}; {} si no.
+- `sin_responder() -> Array[Dictionary]` — La hoja de la jugada que sigue abierta, para volver a mostrarla al continuar la partida.
+- `vista() -> Dictionary` — Resumen para la pestaña Congreso: {fuerza, nivel, relacion, pendientes: [{tipo, slot, area, semanas}], cerca, historial}; {} si no aplica.
 
 ## `OposicionOfensiva` (`sim/oposicion_ofensiva.gd`)
 

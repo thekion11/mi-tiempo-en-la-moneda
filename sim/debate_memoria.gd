@@ -212,6 +212,7 @@ static func ataque(m: MotorTurno, x: Dictionary, estilo: String) -> String:
 
 
 static func respuesta(m: MotorTurno, x: Dictionary, tono: String) -> String:
+	## Lo que dices tú con ese tono sobre el hecho `x`, con sus marcas llenas.
 	return _llenar(String(hecho(m, String(x["h"]))["respuestas"][tono]), x)
 
 

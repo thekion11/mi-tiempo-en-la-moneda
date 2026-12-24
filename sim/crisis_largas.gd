@@ -25,9 +25,19 @@ static func sumar(d: Dictionary, base: String) -> void:
 			op["cadena"] = l["cadena"]
 
 
-static func eventos_semana(m: MotorTurno, por_id: Dictionary, ocurridos: Array) -> Array[Dictionary]:
-	## Paso 2 del turno de gobierno: si toca, parte una crisis larga que este gobierno aún no vive (gasta ficha del ritmo). El azar de los
-	## eventos sueltos trae muy pocas: así cada gobierno vive dos o tres. Estado: estado.extra["crisis_l"] = {c: ciclo, s: semanas que faltan}.
+static func enteras(datos: Dictionary, fuera: Array) -> void:
+	## Si a `fuera` (eventos que una época quita) le toca un capítulo de una crisis, suma los demás: ninguna queda a medias.
+	for c in (datos["leyes"].get("crisis_largas", _NADA) as Dictionary).get("crisis", _NADA).values():
+		if (c["eventos"] as Array).any(func(e: Variant) -> bool: return fuera.has(String(e))):
+			for e in c["eventos"]:
+				if not fuera.has(String(e)):
+					fuera.append(String(e))
+
+
+static func en_cupo(m: MotorTurno) -> Array[Dictionary]:
+	## Con el cupo opcional de la semana abierto (RitmoEventos._abrir_cupo): si toca, parte una crisis larga que este gobierno aún no vive.
+	## Ocupa el lugar de otro evento opcional, así que no carga la semana, y respeta los descansos del director. El azar de los eventos
+	## sueltos trae muy pocas: así cada gobierno vive al menos dos. Estado: estado.extra["crisis_l"] = {c: ciclo, s: semanas que faltan}.
 	var res: Array[Dictionary] = []
 	var s: Dictionary = m.estado.extra.get("crisis_l", _NADA)
 	if s.is_empty() or int(s["c"]) != m.estado.ciclo:
@@ -39,11 +49,9 @@ static func eventos_semana(m: MotorTurno, por_id: Dictionary, ocurridos: Array) 
 	var w: Array = s["s"]
 	if w.is_empty() or m.estado.turno_actual < int(w[0]):
 		return res
-	if RitmoEventos.pantallas(ocurridos) > 0:
-		return res  # semana ocupada: la próxima libre
-	w.pop_front()
-	var evt := _parte(m, por_id)
+	var evt := _parte(m, m.eventos._por_id)
 	if not evt.is_empty():
+		w.pop_front()
 		res.append(m.eventos.aplicar_evento(evt))
 	return res
 
@@ -56,7 +64,7 @@ static func _parte(m: MotorTurno, por_id: Dictionary) -> Dictionary:
 	var total := 0.0
 	for k in cs:
 		var evt: Dictionary = por_id.get(String(cs[k]["inicio"]), _NADA)  # una época puede no traerlo
-		if evt.is_empty() or String(evt["etapa"]) != "gobierno" or int(m.estado.eventos_ocurridos.get(evt["id"], -1)) > inicio:
+		if evt.is_empty() or String(evt["etapa"]) != "gobierno" or int(m.estado.eventos_ocurridos.get(evt["id"], -1)) > inicio or not m.eventos.director.descansado(evt):
 			continue
 		var p := 1.0
 		for x in evt.get("contexto", []):

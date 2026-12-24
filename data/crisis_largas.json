@@ -2,16 +2,12 @@
  "nota": "Cadenas de crisis más largas (dueño, 23-dic-2026: «Las cinco, en orden»; docs/DECISIONES.md §C5-3). sim/crisis_largas.gd suma data/eventos_crisis.json al catálogo y pone los `enlaces` (una opción de un evento de data/eventos.json que no llevaba «cadena») al cargar los datos. `ramas`: el capítulo que llega cambia si se cumple «si» (un indicador bajo o sobre un valor, o la opción que elegiste antes). `por_gobierno`: semanas del mandato en que parte una crisis larga (más un azar propio), de las que tu gobierno aún no vive. `crisis` agrupa los capítulos y da el nombre que se ve en la hoja. Todo ficticio, con efectos ilustrativos.",
  "por_gobierno": [
   {
-   "semana": 16,
-   "azar": 10
-  },
-  {
-   "semana": 88,
+   "semana": 60,
    "azar": 14
   },
   {
-   "semana": 146,
-   "azar": 10
+   "semana": 118,
+   "azar": 16
   }
  ],
  "crisis": {
