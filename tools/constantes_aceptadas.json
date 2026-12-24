@@ -1,10 +1,10 @@
 {
  "motivo": {
-  "redondeos": "0.1, 0.01, 0.0001, 100000000.0, 1000000.0, 10001, 10000: precisión de presentación, huellas estables y ruido determinista de encuestas y sorteo semanal de la sala de crisis con Huella.mezcla32 (10000 y 16, sala_crisis.gd; no es balance)",
+  "redondeos": "0.1, 0.01, 0.0001, 100000000.0, 1000000.0, 10001, 10000: precisión de presentación, huellas estables y ruido determinista de encuestas, clima de la precampaña (etapa_previa.gd, §R12-aprobacion) y sorteo semanal de la sala de crisis con Huella.mezcla32 (10000 y 16, sala_crisis.gd; no es balance); también los efectos de un choque duro entre ministros (choques_ministros.gd); y el desempate por la semilla del medio que pregunta en el punto de prensa (punto_prensa.gd, 0.1); y la fuerza del rival con nombre en su serie y su registro (rival_nemesis.gd).",
   "algoritmos": "2166136261/16777619 (FNV-1a; 16777619 también en motor_mazo.gd, el sorteo sin caja con los bytes ya convertidos), -2147483648/2147483647 (enteros extremos de 32 bits: año sin tope en la disponibilidad precalculada de IndicesCartas), 365.0 y 86400 (días y segundos), 32/127 (caracteres de control), 40 (pruebas por carta real que se necesitan), 64 (largo de un SHA-256), 26/30 (largo máximo de nombres de estación y línea), 64 << 20 (tope de 64 MB del tamaño declarado en la cabecera de la instantánea, contra cabeceras dañadas); 15 y 16 (desplazamientos de bits de la mezcla entera de los sorteos de los arcos de personajes, arcos_personajes.gd, y de Huella.mezcla32); 1023 y 10 (tres errores de 10 bits por cada hash de 32 bits de las encuestadoras, encuestadoras.gd); 16 (tope de la caché de titulares derivados, motor_prensa.gd)",
   "valores_por_defecto": "estado_simulacion.gd: indicadores, semilla, duración y movimientos que existen antes de cargar el partido y data/leyes.json (se reemplazan al configurar); grafo_trazado.gd: valores por defecto de parámetros que el JSON siempre trae",
   "constantes_de_forma": "50.0: punto neutro de una escala 0-100 (satisfacción de un aliado, indicadores, aprobación del rival); 5.0 en motor_obras.gd: las 5 fases de una obra; 155 y 50 en motor_legal.gd: tamaño de las cámaras si el dato falta (data/leyes.json siempre lo trae); 1.0e6 y 1000.0: unidades (millones, miles)",
-  "version_guardado": "19 en validar_guardado.gd: versión del formato del guardado (entrada reingresar, §EW); 18: semana del partido y cargos, §ER); 17: carta exterior sobre un país, §EE; 16: remoción de cargos, §EG; 15: partido estructurado; 14: pactos electorales; 13: primera versión con etapa previa (no es balance)",
+  "version_guardado": "21 en validar_guardado.gd: unión de r14 y main (dos ramas subieron a 20 a la vez); 20: entrada listas (R12) o escenario del editor (§FD); 19: entrada reingresar, §EW; 18: semana del partido y cargos, §ER; 17: carta exterior sobre un país, §EE; 16: remoción de cargos, §EG; 15: partido estructurado; 14: pactos electorales; 13: primera versión con etapa previa (no es balance)",
   "oposicion": "-1000 en motor_oposicion.gd: «nunca» para la semana de la última mesa (no es balance)",
   "fb_12dic": "§FB: 1000.0 en motor_mazo.gd (sorteo determinista por carta en milésimas, como el ruido de encuestas) y 1 << 30 en empresas_propiedad.gd («sin límite» de empresas creadas); no son balance",
   "entrevistas_gabinete": "entrevistas_gabinete.gd: 50.0 (valor medio 0..100 de una ficha que aún no existe, solo de respaldo; la ficha real sale de FichasPersonajes) y 80 (largo máximo del rasgo de un ministro en data/ministros.json, como en tools/validar_textos.py)",
@@ -20,7 +20,10 @@
   "escenario_calendario.gd": "1001: primer año que acepta la seguridad de «calendario.inicio_mandato» (EscenarioCalendario.ANIO_MIN; el mismo en tools/validar_escenarios.py y en el mensaje de error). No es balance.",
   "campana_decisiones.gd": "§R9: 0.01 es el redondeo del historial de la huella (solo salida para la pantalla).",
   "motor_mandato.gd": "§R9: 10001 es el rango del hash que da un número entre 0 y 1 (igual que encuestas y VotoRegional).",
-  "primarias_partido.gd": "§R13: 10001 es el rango del hash que da un número entre 0 y 1 (igual que motor_mandato.gd); 0.1, el redondeo del voto que se muestra en la pantalla de fin."
+  "primarias_partido.gd": "§R13: 10001 es el rango del hash que da un número entre 0 y 1 (igual que motor_mandato.gd); 0.1, el redondeo del voto que se muestra en la pantalla de fin.",
+  "modo_historia": "modo_historia.gd (ronda 13-14): 0.0001 es la tolerancia al comparar la fracción de objetivos cumplidos con el mínimo de cada calificación (2/3 frente a 0,66); no es balance",
+  "listas_parlamentarias": "listas_parlamentarias.gd (R12-candidatos): 1000.0 es la clave de orden de las regiones que ya no pueden sumar escaños (van al final); 12 es el valor por defecto de pasos de la bisección si falta leyes.json › etapa_previa › delegacion › pasos_estimacion (precisión de la estimación, no balance)",
+  "conflictos": "movilizaciones.gd y casos_corrupcion.gd (r13) y mesa_gremio.gd (r14): 0.01 es el redondeo de presentación de los costos; 21, 31, 41 y 6 son sales del sorteo determinista con Huella.mezcla32 (no son balance)."
  },
  "aceptadas": {
   "datos.gd": [
@@ -150,20 +153,22 @@
    "10001"
   ],
   "validar_guardado.gd": [
+   "21",
+   "20",
    "19",
    "18",
    "17",
    "16",
    "15",
    "14",
-   "13",
-   "20"
+   "13"
   ],
   "elecciones_vecinas.gd": [
    "86400"
   ],
   "etapa_previa.gd": [
-   "86400"
+   "86400",
+   "10001"
   ],
   "motor_oposicion.gd": [
    "1000"
@@ -258,6 +263,36 @@
   ],
   "entrevistas_campana.gd": [
    "0.01"
+  ],
+  "modo_historia.gd": [
+   "0.0001"
+  ],
+  "listas_parlamentarias.gd": [
+   "1000.0",
+   "12"
+  ],
+  "choques_ministros.gd": [
+   "0.01"
+  ],
+  "punto_prensa.gd": [
+   "0.1"
+  ],
+  "rival_nemesis.gd": [
+   "0.01",
+   "0.1"
+  ],
+  "movilizaciones.gd": [
+   "0.01",
+   "21",
+   "31"
+  ],
+  "casos_corrupcion.gd": [
+   "6",
+   "0.01"
+  ],
+  "mesa_gremio.gd": [
+   "0.01",
+   "41"
   ]
  }
 }

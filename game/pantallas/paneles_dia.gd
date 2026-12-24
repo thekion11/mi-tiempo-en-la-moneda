@@ -146,6 +146,10 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 	var bancadas := SeccionBancadas.crear(motor, al_presentar) if al_presentar.is_valid() and not decreto else null  # bancadas y negociación de votos (15-dic-2026)
 	if bancadas != null:
 		col.add_child(bancadas)
+	if est.etapa == "gobierno" and motor.mod.facc.activo() and not motor.mod.facc.estado().is_empty():  # r16: facciones de tu bancada
+		col.add_child(_boton_facciones(motor))
+	if est.etapa == "gobierno" and motor.mod.tabla.activo():  # r17: tabla de la sala y comisiones
+		col.add_child(_boton_tabla(motor))
 	der.add_child(Tema.etiqueta("Proyectos en tramitación", 15, Tema.TEXTO, true))
 	if est.proyectos_ley.is_empty():
 		der.add_child(Tema.etiqueta("Ninguno. Las cartas con ley entran por una cámara, pasan a la otra y se votan en ambas; luego puede intervenir el Tribunal Constitucional.", 12, Tema.TEXTO_SUAVE))
@@ -181,16 +185,7 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 	if pleb != null:
 		der.add_child(pleb)
 	der.add_child(Tema.etiqueta("Obras en curso", 15, Tema.TEXTO, true))
-	if est.obras_en_curso.is_empty():
-		der.add_child(Tema.etiqueta("Sin obras en curso.", 12, Tema.TEXTO_SUAVE))
-	for o in est.obras_en_curso:
-		var fase := MotorObras.fase_de(o)
-		var bo := Tema.boton(Idioma.t("%s\nFase %d de 5: %s · %d %% · ver hito") % [Idioma.t(String(o["nombre"])), fase, MotorObras.FASES[fase - 1], roundi(100.0 * float(o["dias_avanzados"]) / float(o["dias_totales"]))], Tema.PANEL, Tema.TEXTO, 12, 56)
-		bo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # nombres de obra largos: el botón crece en alto, no ensancha el panel
-		bo.pressed.connect(func() -> void:
-			if al_abrir_obra.is_valid():
-				al_abrir_obra.call(o))
-		der.add_child(bo)
+	der.add_child(ObrasLista.crear(motor, al_abrir_obra, false))  # ronda 12: barra, etapa, avance de la semana e inauguración estimada (antes, botones de texto)
 	if not est.promesas_campana.is_empty():
 		der.add_child(Tema.etiqueta("Metas de legado (promesas de campaña)", 15, Tema.TEXTO, true))
 		var corte := Barras.legado(est, motor.catalogo_leyes["legado"])  # cuánto cuestan las pendientes en el próximo corte
@@ -235,7 +230,7 @@ static func pintar_region(_r: Dictionary, motor: MotorTurno, datos: Dictionary, 
 	_r["rg_nombre"].text = nombre
 	_r["rg_valor"].text = Tema.pct(v)
 	_r["rg_valor"].add_theme_color_override("font_color", Tema.color_aprobacion(v + 12.0))
-	_r["rg_sub"].text = Idioma.t("%d %s en curso%s") % [n_obras, Idioma.t("obra" if n_obras == 1 else "obras"), _propuestas_texto(motor, _region)]
+	_r["rg_sub"].text = Idioma.t("%d %s en curso%s") % [n_obras, Idioma.t("obra" if n_obras == 1 else "obras"), ObrasVista.texto_region(est, _region) + _propuestas_texto(motor, _region)]
 	var alc := AlcaldiasTexto.linea(motor, _region)  # issue #111: alcaldías visibles en la ficha regional
 	if alc != "":
 		_r["rg_sub"].text += "\n" + alc
@@ -264,6 +259,40 @@ static func _boton_facultades(motor: MotorTurno) -> Control:
 		if p != null:
 			(p as PantallaDia)._abrir_baul())
 	return b
+
+
+static func _boton_facciones(motor: MotorTurno) -> Control:
+	## r16: acceso a las facciones de tu bancada, con cuántos díscolos hay hoy.
+	var col := FilasUI.col(4)
+	var b := Tema.boton_secundario(Idioma.t("Facciones de tu bancada  ›"), Tema.ORO, 44)
+	b.name = "BotonFacciones"
+	b.pressed.connect(func() -> void:
+		var p: Node = b
+		while p != null and not (p is PantallaDia):
+			p = p.get_parent()
+		if p != null:
+			var d := p as PantallaDia
+			d._capa.add_child(PanelFacciones.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t))))
+	col.add_child(b)
+	col.add_child(Tema.etiqueta(PanelFacciones.estado_corto(motor), 11, Tema.TEXTO_SUAVE))
+	return col
+
+
+static func _boton_tabla(motor: MotorTurno) -> Control:
+	## r17: acceso a la tabla de la sala y las comisiones, con lo que se vota esta semana y los congelados.
+	var col := FilasUI.col(4)
+	var b := Tema.boton_secundario(Idioma.t("Tabla y comisiones  ›"), Tema.ORO, 44)
+	b.name = "BotonTabla"
+	b.pressed.connect(func() -> void:
+		var p: Node = b
+		while p != null and not (p is PantallaDia):
+			p = p.get_parent()
+		if p != null:
+			var d := p as PantallaDia
+			d._capa.add_child(PanelTabla.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t))))
+	col.add_child(b)
+	col.add_child(Tema.etiqueta(PanelTabla.estado_corto(motor), 11, Tema.TEXTO_SUAVE))
+	return col
 
 
 static func _cuando_vota(motor: MotorTurno, dia_votacion: int) -> String:

@@ -11,7 +11,7 @@ func _check(cond: bool, msg: String) -> void:
 		print("FALLO: ", msg)
 
 
-const ORO := "3c659b8c91138fb6886bcf3a3c2fee1e61423a6e90ef45d23c2993e4946ccb2b"  # integración de las rondas 12 a 14 con main (logros semanales con tope, ancla 19, §R14b); si el cambio es intencional, actualízala
+const ORO := "3252c07d397c733b3e4e1bb3faa57bc57e15510eb4f877e6d37e7d3f8afa7e3d"  # integración de las rondas 12 a 14 con main (logros semanales con tope, ancla 19, §R14b); si el cambio es intencional, actualízala
 
 
 func _init() -> void:

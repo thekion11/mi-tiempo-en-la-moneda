@@ -26,7 +26,7 @@ func costo_carta(carta: Dictionary, ministro_id: String = "") -> int:
 		if mi["categoria_afin"] == carta["categoria"]:
 			costo -= int(mi["reduccion_costo_pa"])
 	var mano: Dictionary = _m.catalogo_leyes["mano"]
-	return clampi(costo, int(mano["costo_min"]), int(mano["costo_max"]))  # DISENO_V2 §4: cada carta cuesta de 1 a 3 movimientos
+	return clampi(costo, int(mano["costo_min"]), int(mano["costo_max"])) + _m.mod.giras.recargo_carta(carta)  # DISENO_V2 §4: de 1 a 3 movimientos (más de gira, r13)
 
 
 func descartar_mano() -> void:
@@ -422,7 +422,7 @@ func resolver_proyectos() -> Array[Dictionary]:
 			pendientes.append(p)
 			continue
 		var carta: Dictionary = _m._cartas_por_id[p["carta_id"]]
-		var voto := _m.legal.votar(_m.estado, String(p["tipo_ley"]), -1, 0.0, p.get("neg", _VACIO))  # votos negociados con las bancadas
+		var voto := _m.legal.votar(_m.estado, String(p["tipo_ley"]), -1, float(p.get("rt", 0.0)), p.get("neg", _VACIO))  # votos negociados con las bancadas; rt: tabla del Congreso (r17)
 		var tc := {"recurso": false, "cae": false}
 		var ok := bool(voto["aprobada"])
 		if ok:
