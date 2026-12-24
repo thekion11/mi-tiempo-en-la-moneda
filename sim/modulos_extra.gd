@@ -69,6 +69,7 @@ var foco: FocoSemana  # foco de la semana: el tema de la agenda en las semanas s
 var legitimidad: EscenarioLegitimidad  # legitimidad en vez de aprobación en los escenarios que la traen (R1-dictadura)
 var medidor: EscenarioMedidor  # medidor de la época: polarización, rotativa, frente de guerra o garantías (ronda 2, épocas)
 var campana_dec: CampanaDecisiones  # §R9: huella de campaña, rival, terreno con decisiones y apoyos de segunda vuelta
+var ruta: HojaDeRuta  # §HR: hoja de ruta, metas de gobierno encadenadas (antes de las reglas: sus pasos son una fuente más)
 var reglas: ReglasVigentes  # §R8: reglas que dejan reformas, habilidades y tecnologías
 var sistemas: SistemasR8  # §R8: preparación ante el TC, combinaciones de cartas, comercio y vecinos
 var reg_idx := IndiceRegistro.new()  # índice por tipo del registro de acciones, para los lectores semanales (no es estado)
@@ -141,6 +142,7 @@ func _init(p_motor: MotorTurno) -> void:
 	legitimidad = EscenarioLegitimidad.new(p_motor)
 	medidor = EscenarioMedidor.new(p_motor)
 	campana_dec = CampanaDecisiones.new(p_motor)
+	ruta = HojaDeRuta.new(p_motor)
 	reglas = ReglasVigentes.new(p_motor)
 	sistemas = SistemasR8.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
@@ -192,6 +194,7 @@ func amanecer_gobierno() -> void:
 	bancadas.amanecer()  # obras prometidas a las bancadas que vencen (solo si hay)
 	tabla.amanecer()  # r17: presidencias de comisión del año, proyectos que llegan a comisión, congelados y recargos
 	plebiscito.amanecer()  # campaña plebiscitaria: el «Sí» se mueve, encuestas y votación (solo si hay)
+	ruta.amanecer()  # §HR: el paso en curso avanza (o se pausa sin capital); al terminar, sus reglas entran desde esta misma semana
 	reglas.amanecer()  # §R8: efectos semanales de las reglas vigentes
 	sistemas.amanecer()  # §R8: combinaciones de cartas, comercio y vecinos
 	RellenoGabinete.amanecer(veto.m)  # cuotas de capital devueltas al deshacer la «máxima eficacia»
@@ -285,10 +288,12 @@ func reproducir(ent: Dictionary) -> void:
 		foco.reproducir(ent)
 	elif String(ent["modulo"]) == CampanaDecisiones.MODULO:
 		campana_dec.reproducir(ent)
+	elif String(ent["modulo"]) == HojaDeRuta.MODULO:
+		ruta.reproducir(ent)
 	elif String(ent["modulo"]) == "r8":
 		sistemas.reproducir(ent)
 
 
 func eventos_congreso() -> Array[Dictionary]:
 	## Paso 2 (tienen fecha, no gastan fichas del ritmo): obras prometidas a las bancadas que vencieron y avisos del plebiscito.
-	return bancadas.eventos_semana() + plebiscito.eventos_semana() + medidor.eventos_semana() + campana_dec.eventos_semana() + exigencia.eventos_semana() + maestria.eventos_semana()  # medidor de la época; §R14 habilidad oculta revelada; §R9 decisiones de campaña; §R7 choques, recortes, deuda y aviso del legado
+	return bancadas.eventos_semana() + plebiscito.eventos_semana() + medidor.eventos_semana() + campana_dec.eventos_semana() + exigencia.eventos_semana() + maestria.eventos_semana() + ruta.eventos_semana()  # §HR titulares de la hoja de ruta; medidor de la época; §R14 habilidad oculta revelada; §R9 decisiones de campaña; §R7 choques, recortes, deuda y aviso del legado

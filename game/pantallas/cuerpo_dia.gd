@@ -244,6 +244,9 @@ static func _accesos(d: PantallaDia) -> Control:
 	var b_fo := PanelFoco.pastilla(d)  # r17: foco de la semana, solo en las semanas sin decisiones en pantalla
 	b_fo.size_flags_horizontal = Control.SIZE_SHRINK_END
 	equipo.add_child(b_fo)
+	var b_ru := SeccionRuta.pastilla(d)  # §HR: el paso de la hoja de ruta y sus semanas (desde la semana de apertura)
+	b_ru.size_flags_horizontal = Control.SIZE_SHRINK_END
+	equipo.add_child(b_ru)
 	var r_de := _rotulado(b_de, "Equipo")  # R2-interfaz: el botón redondo con su nombre debajo
 	r_de.size_flags_horizontal = Control.SIZE_SHRINK_END
 	equipo.add_child(r_de)
