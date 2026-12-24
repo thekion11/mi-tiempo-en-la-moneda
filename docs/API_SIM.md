@@ -86,6 +86,12 @@
 - `static nombre_region(_m: MotorTurno, id: String) -> String` — Nombre legible de una región ("su región" si no existe).
 - `personaje(bid: String) -> Dictionary` — Jefatura de una bancada para la cabecera de un evento: {id, nombre, rol, grupo, retrato}.
 
+## `BitacoraLegado` (`sim/bitacora_legado.gd`)
+
+- `static foto(m: MotorTurno) -> Dictionary` — Valores de hoy de los indicadores del estado que el informe sigue (y de los índices sociales que estén en el estado).
+- `static amanecer(m: MotorTurno) -> void` — Cada semana de gobierno: al asumir abre la bitácora del periodo; cada `cada_semanas` anota una foto.
+- `static informe(m: MotorTurno) -> Dictionary` — {indices: [{id, nombre, unidad, area, bueno_si_sube, inicio, fin, serie, motores: [{origen, delta}]}], areas: {area: [ids de carta]},
+
 ## `CadenaNacional` (`sim/cadena_nacional.gd`)
 
 - `cfg() -> Dictionary` — leyes.json › cadena_debates › cadena ({} si no hay sección o está apagada).
