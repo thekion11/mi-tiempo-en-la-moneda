@@ -2590,6 +2590,7 @@
 - `amanecer() -> void` — Cada semana de gobierno: vence lo que no respondiste, se comparan tus dichos con las cartas nuevas y, si toca, llega algo.
 - `static nombre_limpio(t: String, largo: int) -> String` — El nombre que escribiste, sin espacios de más; «» si es vacío, muy largo o tiene signos que no van en un letrero.
 - `revisar(accion: String, id: String, b: String = "") -> Dictionary` — ¿Se puede? {ok} o {ok: false, razon}. Acciones: resolver, comprometer, derivar, explicar (exigencia concreta), averiguar y elegir (carta
+- `escribe_nombre() -> bool` — en el desafío de la semana no: el código que se comparte no lleva texto escrito por el jugador
 - `actuar(accion: String, id: String, b: String = "") -> Dictionary` — Tu respuesta (ver revisar): {ok, r: resultado, k: opción, ciegas, nombre, pal: cuánto cambió tu palabra} o {ok: false, razon}.
 - `reproducir(ent: Dictionary) -> void` — Replay de una respuesta.
 - `noticias() -> Array[Dictionary]` — Lo que pasó solo esta semana (compromisos, contradicciones, silencios) y todavía no abres.
