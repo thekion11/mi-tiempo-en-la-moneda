@@ -14974,3 +14974,81 @@ msgstr "That promise ambition doesn't exist in this game: choose small, medium o
 
 msgid "La ambición de tus promesas se elige durante la campaña."
 msgstr "You choose how ambitious your promises are during the campaign."
+
+msgid "%s aprobadas · %s vigentes"
+msgstr "%s passed · %s in force"
+
+msgid "%s terminadas · %s en curso"
+msgstr "%s finished · %s under way"
+
+msgid "Aliados: %s"
+msgstr "Allies: %s"
+
+msgid "Deuda: la tomaste en %s %% del PIB y la dejas en %s %%"
+msgstr "Debt: you took it at %s %% of GDP and leave it at %s %%"
+
+msgid "El Chile que dejaste"
+msgstr "The Chile you left behind"
+
+msgid "Elige el sello de tu legado"
+msgstr "Choose your legacy's seal"
+
+msgid "Enemigos: %s"
+msgstr "Enemies: %s"
+
+msgid "Faltan %s puntos para «%s»."
+msgstr "%s points to go for «%s»."
+
+msgid "Heredaste un «%s»."
+msgstr "You inherited a «%s»."
+
+msgid "Las regiones donde terminaste obras te recuerdan: parten con más aprobación."
+msgstr "The regions where you finished public works remember you: they start with higher approval."
+
+msgid "Mapa del Chile que dejaste: aprobación final de cada región y tus obras terminadas"
+msgstr "Map of the Chile you left behind: final approval in each region and your finished works"
+
+msgid "Si tu gobierno terminara hoy: %s puntos."
+msgstr "If your government ended today: %s points."
+
+msgid "Tocar para elegir"
+msgstr "Tap to choose"
+
+msgid "Tu aprobación tiende a %s%s puntos más cada semana de gobierno."
+msgstr "Your approval drifts %s%s points higher every week in office."
+
+msgid "Tu legado en curso"
+msgstr "Your legacy so far"
+
+msgid "Tu próximo gobierno hereda"
+msgstr "Your next government inherits"
+
+msgid "Tu sello: %s."
+msgstr "Your seal: %s."
+
+msgid "Tus aliados te ayudan y tus enemigos te estorban las primeras %s."
+msgstr "Your allies help you and your enemies get in your way for the first %s."
+
+msgid "Vale todo tu próximo gobierno, y más cuanto mejor fue este."
+msgstr "It lasts your whole next government, and counts for more the better this one was."
+
+msgid "reforma"
+msgstr "reform"
+
+msgid "reformas"
+msgstr "reforms"
+
+msgid "%s en la carrera"
+msgstr "%s in your career"
+
+msgid "punto para gastar"
+msgstr "point to spend"
+
+msgid "puntos para gastar"
+msgstr "points to spend"
+
+msgid "Ahora no hay un gobierno cerrado cuyo sello del legado puedas elegir (un gobierno caído no deja sello)."
+msgstr "There is no closed government whose legacy seal you can choose right now (a fallen government leaves no seal)."
+
+msgid "Ese sello del legado no existe."
+msgstr "That legacy seal doesn't exist."

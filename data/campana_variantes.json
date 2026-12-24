@@ -1,0 +1,1416 @@
+{
+ "nota": "§R15 (dueño, 23-dic-2026: «dale con las 5 ideas», idea «Campaña más viva»): versiones alternativas de los eventos fijos de la campaña, dos por cada uno de los trece eventos programados (entrevistas, franjas, cabildo, debates y cierre). Así cada campaña muestra una situación distinta en ese mismo día. El motor elige con la semilla y el ciclo el original o una variante y solo cambia titulo, descripcion y opciones (sim/mazo_campana.gd); el resto del evento (día, escena, fuente) queda del original. Situaciones y cifras ILUSTRATIVAS.",
+ "variantes": [
+  {
+   "id": "cv_entrevista1_1",
+   "base": "evt_camp_entrevista1",
+   "titulo": "Entrevista en una radio comunitaria",
+   "descripcion": "Una radio de barrio te entrevista en vivo y los auditores llaman con reclamos sobre el transporte y el precio de los remedios.",
+   "opciones": [
+    {
+     "texto": "Responder cada llamada en el aire",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Invitar a los auditores a tu sede",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Prometer una solución en vivo",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "fiscal",
+       "delta": -1
+      }
+     ],
+     "riesgo": {
+      "prob": 0.35,
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cv_entrevista1_2",
+   "base": "evt_camp_entrevista1",
+   "titulo": "Un conductor hostil",
+   "descripcion": "El conductor de un matinal te interrumpe una y otra vez y te acusa de improvisar tu programa.",
+   "opciones": [
+    {
+     "texto": "Mantener la calma y explicar",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Encararlo con firmeza",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ],
+     "riesgo": {
+      "prob": 0.35,
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       }
+      ]
+     }
+    },
+    {
+     "texto": "Retirarte del set con dignidad",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -2
+      },
+      {
+       "ind": "cohesion",
+       "delta": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cv_entrevista2_1",
+   "base": "evt_camp_entrevista2",
+   "titulo": "Un audio filtrado de tu comando",
+   "descripcion": "Un medio digital publica un audio de tu comando discutiendo a quién nombrarías en el gabinete.",
+   "opciones": [
+    {
+     "texto": "Reconocer el audio y explicarlo",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Decir que está sacado de contexto",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1
+      },
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Exigir que lo publiquen completo",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ],
+     "riesgo": {
+      "prob": 0.35,
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cv_entrevista2_2",
+   "base": "evt_camp_entrevista2",
+   "titulo": "Entrevista en una revista económica",
+   "descripcion": "Te preguntan cómo pagarás tus promesas y quién formaría tu equipo económico.",
+   "opciones": [
+    {
+     "texto": "Presentar un equipo técnico transversal",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Comprometer un gasto gradual",
+     "efectos": [
+      {
+       "ind": "fiscal",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      },
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Evitar detalles hasta ganar",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1
+      },
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cv_entrevista_tv_1",
+   "base": "evt_camp_entrevista_tv",
+   "titulo": "Un video viral de tu pasado",
+   "descripcion": "Antes de saludar, el conductor proyecta un video antiguo tuyo que circula en redes y te pide comentarlo.",
+   "opciones": [
+    {
+     "texto": "Reírte de ti y seguir",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      }
+     ],
+     "riesgo": {
+      "prob": 0.3,
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     }
+    },
+    {
+     "texto": "Explicar el contexto con calma",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Pedir que cambien de tema",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1
+      },
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cv_entrevista_tv_2",
+   "base": "evt_camp_entrevista_tv",
+   "titulo": "Panel de estudiantes",
+   "descripcion": "El programa abre con un panel de estudiantes secundarios que te piden presentarte sin frases hechas.",
+   "opciones": [
+    {
+     "texto": "Hablarles de igual a igual",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Recitar tu programa de memoria",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Preguntarles qué harían ellos",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ],
+     "riesgo": {
+      "prob": 0.3,
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cv_entrevista_tv_r2_1",
+   "base": "evt_camp_entrevista_tv_r2",
+   "titulo": "Un exasesor te contradice",
+   "descripcion": "El conductor lee la declaración de un exasesor tuyo que acusa desorden en tu comando.",
+   "opciones": [
+    {
+     "texto": "Reconocer errores y anunciar cambios",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Desacreditar al exasesor",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      },
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Mostrar en vivo tus cuentas de campaña",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ],
+     "riesgo": {
+      "prob": 0.35,
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cv_entrevista_tv_r2_2",
+   "base": "evt_camp_entrevista_tv_r2",
+   "titulo": "Una vecina en el estudio",
+   "descripcion": "Una vecina invitada al set te reclama por una promesa de tu sector que nunca se cumplió.",
+   "opciones": [
+    {
+     "texto": "Pedirle disculpas sin excusas",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Explicar qué cambió desde entonces",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Comprometer una visita a su barrio",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cv_franja1_1",
+   "base": "evt_camp_franja1",
+   "titulo": "Franja: un spot grabado en la calle",
+   "descripcion": "Tu equipo propone gastar menos y grabar el primer spot con celulares, junto a la gente.",
+   "opciones": [
+    {
+     "texto": "Grabarlo en la calle con vecinos",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Pagar una producción profesional",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Un spot de humor sobre ti",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ],
+     "riesgo": {
+      "prob": 0.4,
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cv_franja1_2",
+   "base": "evt_camp_franja1",
+   "titulo": "Franja: ¿quién aparece contigo?",
+   "descripcion": "Debes decidir quién te acompaña en tu primer spot de la franja gratuita.",
+   "opciones": [
+    {
+     "texto": "Dirigentes de tus partidos aliados",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 2
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Personas comunes con su historia",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Una figura famosa que te apoya",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ],
+     "riesgo": {
+      "prob": 0.35,
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cv_franja2_1",
+   "base": "evt_camp_franja2",
+   "titulo": "Franja: copiaron tu idea",
+   "descripcion": "En la última semana de franja, otra candidatura emite un spot casi idéntico al tuyo.",
+   "opciones": [
+    {
+     "texto": "Responder con un spot nuevo y sereno",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Denunciar la copia en tu spot",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": 2
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ],
+     "riesgo": {
+      "prob": 0.35,
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     }
+    },
+    {
+     "texto": "Ignorarlo y mantener tu spot",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cv_franja2_2",
+   "base": "evt_camp_franja2",
+   "titulo": "Franja: tus voluntarios al frente",
+   "descripcion": "Cierras la franja y tus voluntarios piden que el último spot hable de ellos.",
+   "opciones": [
+    {
+     "texto": "Un spot con tus voluntarios",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 2
+      },
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Un resumen de tus promesas clave",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Un llamado a quienes aún dudan",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cv_cabildo_1",
+   "base": "evt_camp_cabildo",
+   "titulo": "Cabildo en una caleta de pescadores",
+   "descripcion": "Pescadores artesanales te reciben molestos por las cuotas de pesca y el abandono del muelle.",
+   "opciones": [
+    {
+     "texto": "Prometer arreglar el muelle",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "fiscal",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Formar una mesa con la caleta",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Prometer revisar las cuotas",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ],
+     "riesgo": {
+      "prob": 0.3,
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cv_cabildo_2",
+   "base": "evt_camp_cabildo",
+   "titulo": "Cabildo en una sede vecinal",
+   "descripcion": "En una población te piden más luminarias, un consultorio cercano y presencia policial.",
+   "opciones": [
+    {
+     "texto": "Prometer un consultorio nuevo",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "fiscal",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Priorizar luminarias rápidas",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Llegar con prensa y cámaras",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": 2
+      },
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      }
+     ],
+     "riesgo": {
+      "prob": 0.3,
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cv_debate_radio_1",
+   "base": "evt_camp_debate_radio",
+   "titulo": "Salud",
+   "descripcion": "El conductor abre con la salud: ¿cómo acortarás las listas de espera en los hospitales?",
+   "opciones": [
+    {
+     "texto": "Atacar la gestión actual con datos",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Proponer un plan con todos los prestadores",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Contar el caso de un paciente que conociste",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cv_debate_radio_2",
+   "base": "evt_camp_debate_radio",
+   "titulo": "Vivienda",
+   "descripcion": "Primera pregunta: muchas familias viven allegadas. ¿Qué harás con la vivienda?",
+   "opciones": [
+    {
+     "texto": "Comprometer metas de construcción",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "fiscal",
+       "delta": -1
+      }
+     ],
+     "riesgo": {
+      "prob": 0.3,
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     }
+    },
+    {
+     "texto": "Ordenar suelos y permisos primero",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Llamar a un acuerdo con los municipios",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cv_debate_radio_r2_1",
+   "base": "evt_camp_debate_radio_r2",
+   "titulo": "Pensiones",
+   "descripcion": "Una jubilada llama al programa y te pregunta cuándo subirá su pensión.",
+   "opciones": [
+    {
+     "texto": "Darle plazos realistas",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Culpar a gobiernos anteriores",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
+      },
+      {
+       "ind": "capital",
+       "delta": 2
+      }
+     ]
+    },
+    {
+     "texto": "Prometer un alza inmediata",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "fiscal",
+       "delta": -1
+      }
+     ],
+     "riesgo": {
+      "prob": 0.35,
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cv_debate_radio_r2_2",
+   "base": "evt_camp_debate_radio_r2",
+   "titulo": "Educación",
+   "descripcion": "Un profesor llama y te emplaza: ¿cómo vas a frenar la violencia en las salas de clases?",
+   "opciones": [
+    {
+     "texto": "Proponer apoyo a los docentes",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Prometer sanciones más duras",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Decir que es tarea de cada colegio",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      },
+      {
+       "ind": "capital",
+       "delta": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cv_debate_final_1",
+   "base": "evt_camp_debate_final",
+   "titulo": "Empleo",
+   "descripcion": "El moderador pregunta: ¿cómo crearás empleo formal en las regiones con más desempleo?",
+   "opciones": [
+    {
+     "texto": "Prometer inversión pública inmediata",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "fiscal",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Proponer incentivos a la contratación",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Criticar el historial del favorito",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
+      },
+      {
+       "ind": "capital",
+       "delta": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cv_debate_final_2",
+   "base": "evt_camp_debate_final",
+   "titulo": "Costo de la vida",
+   "descripcion": "Pregunta de apertura: las familias no llegan a fin de mes. ¿Qué harás con los precios?",
+   "opciones": [
+    {
+     "texto": "Anunciar ayuda en las cuentas básicas",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "fiscal",
+       "delta": -1
+      }
+     ],
+     "riesgo": {
+      "prob": 0.3,
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     }
+    },
+    {
+     "texto": "Decir que no hay soluciones mágicas",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": 2
+      },
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Proponer un pacto con productores",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cv_debate_final_r2_1",
+   "base": "evt_camp_debate_final_r2",
+   "titulo": "Migración",
+   "descripcion": "Segunda ronda: ¿cómo ordenarás la migración en el norte respetando los derechos?",
+   "opciones": [
+    {
+     "texto": "Prometer control fronterizo inmediato",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Proponer un acuerdo con países vecinos",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Priorizar un registro de quienes ya llegaron",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cv_debate_final_r2_2",
+   "base": "evt_camp_debate_final_r2",
+   "titulo": "Agua y sequía",
+   "descripcion": "Segunda ronda: ¿qué harás con la sequía que golpea a los valles agrícolas?",
+   "opciones": [
+    {
+     "texto": "Anunciar plantas desaladoras",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "fiscal",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Convocar a regantes y comunidades",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Reconocer los límites y priorizar",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cv_debate_final_r3_1",
+   "base": "evt_camp_debate_final_r3",
+   "titulo": "Regiones",
+   "descripcion": "Última ronda: el moderador te da un minuto para hablarles a las regiones.",
+   "opciones": [
+    {
+     "texto": "Prometer más poder a los gobiernos regionales",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Recordar lo que viste en tus recorridos",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 2
+      }
+     ]
+    },
+    {
+     "texto": "Contrastar con el centralismo del favorito",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": 2
+      }
+     ],
+     "riesgo": {
+      "prob": 0.3,
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cv_debate_final_r3_2",
+   "base": "evt_camp_debate_final_r3",
+   "titulo": "Probidad",
+   "descripcion": "Último minuto: ¿por qué deberían confiar en que gobernarás con honestidad?",
+   "opciones": [
+    {
+     "texto": "Comprometer publicar tu agenda diaria",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ],
+     "riesgo": {
+      "prob": 0.3,
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -1
+       }
+      ]
+     }
+    },
+    {
+     "texto": "Recordar tu trayectoria limpia",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": 2
+      }
+     ]
+    },
+    {
+     "texto": "Llamar a la unidad del país",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cv_cierre_1",
+   "base": "evt_camp_cierre",
+   "titulo": "Cierre de campaña bajo la lluvia",
+   "descripcion": "Un frente de mal tiempo amenaza tu acto final y el equipo te pide decidir hoy.",
+   "opciones": [
+    {
+     "texto": "Mantener el acto al aire libre",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 3
+      },
+      {
+       "ind": "capital",
+       "delta": -2
+      }
+     ],
+     "riesgo": {
+      "prob": 0.35,
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       }
+      ]
+     }
+    },
+    {
+     "texto": "Trasladarlo a un gimnasio techado",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Cambiarlo por una transmisión en vivo",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cv_cierre_2",
+   "base": "evt_camp_cierre",
+   "titulo": "Cierre en tu ciudad natal",
+   "descripcion": "Tu equipo propone cerrar la campaña en tu ciudad natal y no en la capital.",
+   "opciones": [
+    {
+     "texto": "Cerrar en tu ciudad natal",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Cerrar en la capital con todos",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 3
+      },
+      {
+       "ind": "capital",
+       "delta": -2
+      }
+     ]
+    },
+    {
+     "texto": "Una caravana por varias ciudades",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

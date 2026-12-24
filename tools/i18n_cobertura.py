@@ -103,7 +103,9 @@ FUENTES = {
                             "exigencia.fiscal.ahorro.texto_motivo", "legado.gradual.titulo_aviso", "legado.gradual.texto_aviso",
                             "sala_crisis.resultado.texto_motivo", "ley_presupuestos.rechazo.texto_motivo", "agenda.texto_premio",
                             # §R13: retadores de las primarias internas
-                            "primarias_partido.retadores.*.perfil", "promesas_ambicion.niveles.*.nombre", "promesas_ambicion.niveles.*.descripcion"]),
+                            "primarias_partido.retadores.*.perfil", "promesas_ambicion.niveles.*.nombre", "promesas_ambicion.niveles.*.descripcion",
+                            # §R15: sellos del legado y la memoria de aliados y enemigos
+                            "legado_gobierno.sellos.lista.*.nombre", "legado_gobierno.sellos.lista.*.texto", "legado_gobierno.memoria_actores.texto_motivo"]),
     # r8: voz escrita (piezas por registro; las claves del generador que buscan palabras en los datos en español no se traducen),
     # figuras con cara fuera del elenco y autoridades regionales ficticias.
     "voces_escritas.json": ("", "", ["nucleos.*.*.*.*", "tuteo.*.*.*", "contexto.*.*.*", "oficios.*.*", "humor.*.*", "estilo_animo.*.*.*",
@@ -127,6 +129,8 @@ FUENTES = {
     "acuerdos.json": ("lista", "id", ["nombre", "tipo"]),
     # §R13: mazo de eventos de campaña con sorteo
     "campana_mazo.json": ("eventos", "id", ["titulo", "descripcion", "opciones.*.texto"]),
+    # §R15: versiones alternativas de los eventos fijos de la campaña
+    "campana_variantes.json": ("variantes", "id", ["titulo", "descripcion", "opciones.*.texto"]),
 }
 # §R9 (22-dic-2026): épocas históricas (data/epocas/, fuera de la huella). Antes la herramienta no las medía y marcaba 100 % con los
 # 506 hechos, el plebiscito de 1988, las cartas y eventos propios de época y las figuras solo en español. Se traducen los textos que ve el

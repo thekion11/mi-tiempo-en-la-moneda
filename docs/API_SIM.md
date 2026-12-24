@@ -2,6 +2,13 @@
 
 Índice de las funciones públicas de `sim/` con su documentación. Generado con `python3 tools/generar_api.py`; no editar a mano. Visión de conjunto y dependencias: `docs/ARQUITECTURA_SIM.md`.
 
+## `ActaLegado` (`sim/acta_legado.gd`)
+
+- `static armar(m: MotorTurno) -> Dictionary` — Acta del gobierno que está cerrando (etapa fin_mandato o crisis). {} en cualquier otra etapa.
+- `static guardar(m: MotorTurno) -> void` — Anota el acta del gobierno que se cierra (si es un gobierno) en estado.extra.actas_legado. Lo llama MotorMandato al seguir la carrera.
+- `static ultima(estado: EstadoSimulacion) -> Dictionary` — Acta del último gobierno cerrado de la carrera ({} si no hay).
+- `static obras_por_region(acta: Dictionary) -> Dictionary` — {región: obras terminadas} de un acta (para el mapa y las obras recordadas).
+
 ## `AgendasElenco` (`sim/agendas_elenco.gd`)
 
 - `cargar(elenco: Variant) -> void` — Lee el elenco y suma al catálogo de eventos del motor uno por cada agenda con tipo conocido (sin sección en leyes, no suma nada).
@@ -848,7 +855,13 @@
 
 - `static tramo_anterior(estado: EstadoSimulacion, leyes: Dictionary) -> String` — Id del tramo del último gobierno cerrado de la carrera ("" si no hubo ninguno: primer gobierno o solo derrotas electorales).
 - `static bono_ancla(estado: EstadoSimulacion, leyes: Dictionary) -> float` — Puntos que se suman al ancla de aprobación en cada semana de gobierno por el tramo del gobierno anterior (0 en el primero).
-- `static al_asumir(m: MotorTurno) -> void` — Anota la deuda con que parte el gobierno (solo si hay un gobierno anterior en la carrera; el primero no la necesita).
+- `static sello_de(estado: EstadoSimulacion, ciclo: int, leyes: Dictionary) -> String` — Sello elegido para el gobierno que viene después del gobierno del ciclo `ciclo` (el de defecto si no se eligió).
+- `static ciclo_para_sello(m: MotorTurno) -> int` — Ciclo del gobierno cuyo sello se puede elegir ahora (-1 si ninguno): el que acaba de cerrar sin caer, o el último cerrado mientras no
+- `static elegir_sello(m: MotorTurno, id: String) -> Dictionary` — Elige el sello para tu próximo gobierno. {ok} o {ok: false, razon}.
+- `static reproducir(m: MotorTurno, ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo legado.
+- `static al_asumir(m: MotorTurno) -> void` — Al asumir un gobierno: anota la deuda con que parte y, si hay un gobierno anterior en la carrera, lo que hereda de él (deuda que se
+- `static reglas_activas(m: MotorTurno) -> Dictionary` — Reglas del sello heredado, solo durante el gobierno (ReglasVigentes las suma a las demás fuentes).
+- `static amanecer(m: MotorTurno) -> void` — Cada semana de las primeras memoria_actores.semanas del gobierno: los aliados y enemigos que dejaste en tu gobierno anterior te
 - `static holgura_deuda(m: MotorTurno, umbral: float) -> float` — Puntos de deuda (% del PIB) que el riesgo país no cobra en este gobierno: la fracción del tramo anterior de la deuda heredada sobre el umbral.
 - `static ancla_semana(m: MotorTurno) -> float` — Bono del ancla de esta semana de gobierno, anotado en los motivos (ancla × reversión: lo que sube la aprobación por él).
 

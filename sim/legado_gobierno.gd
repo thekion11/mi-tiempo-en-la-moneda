@@ -92,7 +92,7 @@ static func al_asumir(m: MotorTurno) -> void:
 	e.extra.erase("deuda_heredada")
 	e.extra.erase("legado_activo")
 	if m.economia.tiene("deuda"):
-		e.extra["deuda_al_asumir"] = snappedf(m.economia.valor("deuda"), 0.1)  # §R15: para el acta del gobierno («la deuda con que lo tomaste»)
+		e.extra["deuda_al_asumir"] = m.economia.valor("deuda")  # §R15: para el acta del gobierno («la deuda con que lo tomaste»)
 	if not m.catalogo_leyes.has("legado_gobierno"):
 		return
 	var ant := _anterior(e, m.catalogo_leyes)

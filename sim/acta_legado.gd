@@ -31,11 +31,11 @@ static func armar(m: MotorTurno) -> Dictionary:
 		obras.append({"nombre": String(o.get("nombre", "")), "region": String(o.get("region", ""))})
 	var en_curso: Array = []
 	for o in e.obras_en_curso:
-		en_curso.append({"nombre": String(o.get("nombre", "")), "region": String(o.get("region", "")), "avance": snappedf(float(o["dias_avanzados"]) / maxf(1.0, float(o["dias_totales"])), 0.01)})
+		en_curso.append({"nombre": String(o.get("nombre", "")), "region": String(o.get("region", "")), "avance": float(o["dias_avanzados"]) / maxf(1.0, float(o["dias_totales"]))})
 	var ac := _actores(m)
 	return {"ciclo": e.ciclo, "resultado": e.etapa, "tramo": String(tramo.get("id", "")), "puntaje": puntaje,
 			"sello": LegadoGobierno.sello_de(e, e.ciclo, m.catalogo_leyes), "obras": obras, "obras_en_curso": en_curso,
-			"deuda_inicio": float(e.extra.get("deuda_al_asumir", -1.0)), "deuda_fin": snappedf(m.economia.valor("deuda"), 0.1) if m.economia.tiene("deuda") else -1.0,
+			"deuda_inicio": float(e.extra.get("deuda_al_asumir", -1.0)), "deuda_fin": m.economia.valor("deuda") if m.economia.tiene("deuda") else -1.0,
 			"leyes": Array(Desenlaces.leyes_del_periodo(m)), "reformas": (e.extra.get("inst", {}) as Dictionary).get("vigentes", {}).keys(),
 			"aliados": ac[0], "enemigos": ac[1], "regiones": e.aprobacion_regional.duplicate()}
 
