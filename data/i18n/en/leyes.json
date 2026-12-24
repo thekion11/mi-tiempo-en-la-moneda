@@ -1764,6 +1764,8 @@
     "instituciones.nuevas.eventos.2.opciones.2.texto": "Say the system worked",
     "instituciones.nuevas.eventos.3.opciones.0.texto": "Wait for the ruling",
     "instituciones.nuevas.eventos.3.opciones.1.texto": "Add mitigation measures",
-    "instituciones.nuevas.eventos.3.opciones.2.texto": "Change the project"
+    "instituciones.nuevas.eventos.3.opciones.2.texto": "Change the project",
+    "instituciones.toma_razon.textos.aviso_panel_texto": "It concerns «{carta}». Answer it in the institutions tab: you have {semanas} weeks; otherwise it is corrected on its own.",
+    "instituciones.nuevas.aviso_panel_texto": "Answer it in the institutions tab: you have {semanas} weeks; otherwise it goes ahead without you."
   }
 }

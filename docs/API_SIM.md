@@ -1231,6 +1231,7 @@
 - `static pendiente(nom: Nombramientos) -> Dictionary` — El evento que espera tu respuesta ({} si no hay).
 - `static semana(m: MotorTurno, nom: Nombramientos, sg: int) -> void` — Los eventos fijos de esta semana del mandato (uno a la vez) y el que venció sin respuesta.
 - `static al_iniciar_obra(m: MotorTurno, nom: Nombramientos, carta: Dictionary, region: String) -> void` — Lo llama Nombramientos.al_dictar al jugar una carta con obra: un reclamo ante el Tribunal Ambiental, a veces (con tope por gobierno).
+- `static evento_pendiente(m: MotorTurno, nom: Nombramientos) -> Dictionary` — El evento que espera tu respuesta, armado para la pestaña de instituciones ({} si no hay).
 - `static verificar(nom: Nombramientos, m: MotorTurno, evento_id: String, idx: int) -> Dictionary` — ¿Se puede responder ese evento con esa opción? {ok} o {ok:false, razon}.
 - `static decidir(m: MotorTurno, nom: Nombramientos, idx: int) -> Dictionary` — Tu respuesta (ya verificada y registrada por NombramientosSenado.actuar).
 
@@ -2152,6 +2153,7 @@
 - `votar(cid: String) -> Dictionary` — El Senado vota a quien propusiste. {ok, aprobada, voto, efectos, falto_uno}.
 - `retirar(cid: String) -> Dictionary` — Retiras el nombre antes de votar (cuesta capital; la Corte pone a otra persona).
 - `reaccionar(cid: String, idx: int) -> Dictionary` — Tu reacción a un rechazo por un voto (quina › reaccion_un_voto).
+- `pendientes() -> Array[Dictionary]` — Eventos de las instituciones que esperan tu respuesta en la pestaña de instituciones (reparo de la Contraloría, terna, informe...).
 - `decidir(evento_id: String, idx: int) -> Dictionary` — Respuesta a un evento de un nombrado (prefijo «inst_»). Mismo formato que MotorEventos.decidir.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «inst» con acción quina_*.
 
@@ -2588,6 +2590,7 @@
 - `static verificar(nom: Nombramientos, evento_id: String, idx: int) -> Dictionary` — ¿Se puede responder el reparo con esa opción? {ok} o {ok:false, razon}.
 - `static decidir(m: MotorTurno, nom: Nombramientos, idx: int) -> Dictionary` — Tu respuesta al reparo (ya verificada y registrada por NombramientosSenado.actuar).
 - `static pendiente(nom: Nombramientos) -> Dictionary` — El reparo vigente (para la interfaz): {} si no hay.
+- `static evento_pendiente(m: MotorTurno, nom: Nombramientos) -> Dictionary` — El reparo que espera tu respuesta, armado para la pestaña de instituciones ({} si no hay o ya respondiste).
 
 ## `TratadosExterior` (`sim/tratados_exterior.gd`)
 

@@ -45,7 +45,7 @@ static func interceptar(m: MotorTurno, nom: Nombramientos, carta: Dictionary, es
 	var cons := nom.azar("trc:%d:%s" % [sem, String(carta["id"])]) < float(c["prob_constitucional"])
 	nom.st()["dec_u"] = sem
 	nom.st()["dec"] = {"id": "%s%d" % [PREFIJO, sem + 1], "carta": String(carta["id"]), "escala": escala, "region": region, "const": cons, "sem": sem + 1,
-		"vence": sem + 1 + int(c["plazo_semanas"]), "fase": "pend", "ejec": -1, "ops": ["corregir", "tribunal"] if cons else ["corregir", "insistir"], "visto": false}
+		"vence": sem + 1 + int(c["plazo_panel_semanas" if bool(c.get("en_panel", false)) else "plazo_semanas"]), "fase": "pend", "ejec": -1, "ops": ["corregir", "tribunal"] if cons else ["corregir", "insistir"], "visto": false}
 	m.estado.registrar_accion("toma_razon", {"carta": String(carta["id"]), "fase": "representa", "constitucional": cons}, true)
 	return true
 
@@ -58,7 +58,11 @@ static func semana(m: MotorTurno, nom: Nombramientos, s: Dictionary, sem: int) -
 	var c := cfg(m)
 	if String(d["fase"]) == "pend" and not bool(d["visto"]) and sem >= int(d["sem"]):
 		d["visto"] = true
-		nom.encolar(_evento(m, d))
+		if bool(c.get("en_panel", false)):  # ritmo: se responde en la pestaña de instituciones; llega solo un aviso breve
+			nom.aviso_texto("dec", String(c["evento"]["titulo"]), Nombramientos.texto_de(String(c["textos"]["aviso_panel_texto"]),
+					{"carta": _titulo(m, d), "semanas": str(int(d["vence"]) - sem + 1)}))
+		else:
+			nom.encolar(_evento(m, d))
 	elif String(d["fase"]) == "pend" and sem > int(d["vence"]):
 		_resolver(m, nom, d, "corregir")
 	elif String(d["fase"]) == "corrige" and sem >= int(d["ejec"]):
@@ -133,3 +137,13 @@ static func _dictar(m: MotorTurno, d: Dictionary, escala: float) -> void:
 static func pendiente(nom: Nombramientos) -> Dictionary:
 	## El reparo vigente (para la interfaz): {} si no hay.
 	return nom.leer().get("dec", _NADA)
+
+
+static func evento_pendiente(m: MotorTurno, nom: Nombramientos) -> Dictionary:
+	## El reparo que espera tu respuesta, armado para la pestaña de instituciones ({} si no hay o ya respondiste).
+	var d := pendiente(nom)
+	if d.is_empty() or String(d["fase"]) != "pend" or not bool(d["visto"]):
+		return {}
+	var e := _evento(m, d)
+	e["vence"] = int(d["vence"])
+	return e

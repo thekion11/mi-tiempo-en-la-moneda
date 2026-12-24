@@ -405,6 +405,16 @@ func reaccionar(cid: String, idx: int) -> Dictionary:
 	return NombramientosSenado.actuar(_ref.get_ref() as MotorTurno, self, "quina_reaccion", cid, "", str(idx))
 
 
+func pendientes() -> Array[Dictionary]:
+	## Eventos de las instituciones que esperan tu respuesta en la pestaña de instituciones (reparo de la Contraloría, terna, informe...).
+	var _m: MotorTurno = _ref.get_ref()
+	var res: Array[Dictionary] = []
+	for e in [TomaRazon.evento_pendiente(_m, self), InstitucionesNuevas.evento_pendiente(_m, self)]:
+		if not (e as Dictionary).is_empty():
+			res.append(e)
+	return res
+
+
 func decidir(evento_id: String, idx: int) -> Dictionary:
 	## Respuesta a un evento de un nombrado (prefijo «inst_»). Mismo formato que MotorEventos.decidir.
 	return NombramientosSenado.actuar(_ref.get_ref() as MotorTurno, self, "quina_decidir", evento_id, "", str(idx))

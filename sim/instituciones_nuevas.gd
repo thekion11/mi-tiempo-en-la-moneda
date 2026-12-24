@@ -100,17 +100,37 @@ static func _abrir(m: MotorTurno, nom: Nombramientos, ev: Dictionary, region: St
 	var tipo := String(ev["id"])
 	var id := "%s%s_%d" % [PREFIJO, tipo, sem]
 	var nue: Dictionary = (nom.st() as Dictionary).get_or_add("nue", {})
-	nue["pend"] = {"id": id, "tipo": tipo, "vence": sem + int(cfg(m)["plazo_semanas"]), "region": region, "carta": carta}
+	var panel := bool(ev.get("en_panel", false))  # ritmo: se responde en la pestaña de instituciones y llega solo un aviso breve
+	var plazo := int(cfg(m)["plazo_panel_semanas" if panel else "plazo_semanas"])
+	nue["pend"] = {"id": id, "tipo": tipo, "vence": sem + plazo, "region": region, "carta": carta}
+	var e := _armar(m, nue["pend"])
+	if panel:
+		nom.aviso_texto(tipo, String(e["titulo"]), Nombramientos.texto_de(String(cfg(m)["aviso_panel_texto"]), {"semanas": str(plazo)}))
+	else:
+		nom.encolar(e)
+	m.estado.registrar_accion("institucion", {"tipo": tipo, "fase": "abre", "region": region}, true)
+
+
+static func _armar(m: MotorTurno, p: Dictionary) -> Dictionary:
+	## El evento con decisión de un pendiente ({id, tipo, vence, region, carta}).
+	var ev := evento_def(m, String(p["tipo"]))
+	var region := String(p["region"])
+	var carta := String(p["carta"])
 	var vals := {"region": Bancadas.nombre_region(m, region) if region != "" else "", "obra": String(m._cartas_por_id.get(carta, _NADA).get("titulo", carta))}
 	var ops: Array = []
 	for o in ev["opciones"]:
 		ops.append({"texto": String(o["texto"]), "efectos": (o["efectos"] as Array).duplicate(true)})
-	var e := {"id": id, "titulo": Nombramientos.texto_de(String(ev["titulo"]), vals), "descripcion": Nombramientos.texto_de(String(ev["texto"]), vals),
-		"hora": "12:00", "votacion": null, "efectos": [], "menor": false, "opciones": ops}
+	var e := {"id": String(p["id"]), "titulo": Nombramientos.texto_de(String(ev["titulo"]), vals), "descripcion": Nombramientos.texto_de(String(ev["texto"]), vals),
+		"hora": "12:00", "votacion": null, "efectos": [], "menor": false, "opciones": ops, "vence": int(p["vence"])}
 	if region != "":
 		e["region"] = region
-	nom.encolar(e)
-	m.estado.registrar_accion("institucion", {"tipo": tipo, "fase": "abre", "region": region}, true)
+	return e
+
+
+static func evento_pendiente(m: MotorTurno, nom: Nombramientos) -> Dictionary:
+	## El evento que espera tu respuesta, armado para la pestaña de instituciones ({} si no hay).
+	var p := pendiente(nom)
+	return {} if p.is_empty() else _armar(m, p)
 
 
 static func verificar(nom: Nombramientos, m: MotorTurno, evento_id: String, idx: int) -> Dictionary:

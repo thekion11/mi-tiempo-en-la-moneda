@@ -87,9 +87,14 @@ func _correr() -> void:
 	_fin()
 
 
-func _evento(nom: Nombramientos, prefijo: String) -> Dictionary:
-	for e in nom.eventos_semana():
+func _panel(nom: Nombramientos, prefijo: String) -> Dictionary:
+	## Ritmo: la terna, el informe del Consejo Fiscal y el reparo llegan como aviso breve (sin pantalla) y se responden en la pestaña.
+	var evs := nom.eventos_semana()
+	var pantalla := evs.any(func(e: Dictionary) -> bool: return String(e["id"]).begins_with(prefijo))
+	var aviso := evs.any(func(e: Dictionary) -> bool: return bool(e.get("menor", false)) and e.get("opciones", null) == null)
+	for e in nom.pendientes():
 		if String(e["id"]).begins_with(prefijo):
+			_check(aviso and not pantalla, "%s: llega un aviso breve, no una pantalla con decisión" % prefijo)
 			return e
 	return {}
 
@@ -105,7 +110,7 @@ func _nuevas(datos: Dictionary) -> void:
 	nom.eventos_semana()
 	m.estado.turno_actual = int(InstitucionesNuevas.evento_def(m, "terna_apelaciones")["semanas"][0])
 	nom.amanecer()
-	var t := _evento(nom, InstitucionesNuevas.PREFIJO + "terna_apelaciones")
+	var t := _panel(nom, InstitucionesNuevas.PREFIJO + "terna_apelaciones")
 	_check(not t.is_empty() and (t["opciones"] as Array).size() == 3 and String(t.get("region", "")) != "", "la terna de una Corte de Apelaciones llega con su región")
 	if not t.is_empty():
 		var reg := String(t["region"])
@@ -117,15 +122,26 @@ func _nuevas(datos: Dictionary) -> void:
 	m.estado.turno_actual = w_cfa
 	m.estado.indicadores["fiscal"] = 80.0
 	nom.amanecer()
-	_check(_evento(nom, InstitucionesNuevas.PREFIJO + "informe_consejo_fiscal").is_empty(), "con la caja sana el Consejo Fiscal no habla")
+	_check(_panel(nom, InstitucionesNuevas.PREFIJO + "informe_consejo_fiscal").is_empty(), "con la caja sana el Consejo Fiscal no habla")
 	m.estado.turno_actual = int(InstitucionesNuevas.evento_def(m, "informe_consejo_fiscal")["semanas"][2])
 	m.estado.indicadores["fiscal"] = float(InstitucionesNuevas.evento_def(m, "informe_consejo_fiscal")["caja_baja"]) - 10.0
 	nom.amanecer()
-	var cfa := _evento(nom, InstitucionesNuevas.PREFIJO + "informe_consejo_fiscal")
+	var cfa := _panel(nom, InstitucionesNuevas.PREFIJO + "informe_consejo_fiscal")
 	_check(not cfa.is_empty(), "con la caja baja llega el informe del Consejo Fiscal")
 	if not cfa.is_empty():
+		_ui_panel(m, String(cfa["id"]), (cfa["opciones"] as Array).size())
 		var inf0 := m.economia.valor("inflacion")
 		_check(bool(m.eventos.decidir(String(cfa["id"]), 2)["ok"]) and m.economia.valor("inflacion") > inf0, "decir que son proyecciones sube las expectativas de inflación")
+	# Sin respuesta, la terna vence y el hecho sigue sin ti (sin efectos).
+	m.estado.turno_actual = int(InstitucionesNuevas.evento_def(m, "terna_apelaciones")["semanas"][1])
+	nom.amanecer()
+	var t2 := _panel(nom, InstitucionesNuevas.PREFIJO + "terna_apelaciones")
+	_check(not t2.is_empty() and int(t2["vence"]) - m.eventos.semana_abs() == int(cf["plazo_panel_semanas"]), "la terna se puede responder durante %d semanas" % int(cf["plazo_panel_semanas"]))
+	var ap0 := m.estado.ind("aprobacion")
+	for _i in int(cf["plazo_panel_semanas"]) + 1:
+		m.estado.turno_actual += 1
+		nom.amanecer()
+	_check(nom.pendientes().is_empty() and is_equal_approx(m.estado.ind("aprobacion"), ap0), "vencida sin respuesta, la terna sigue sin ti")
 	var amb := InstitucionesNuevas.evento_def(m, "reclamo_ambiental")
 	var p0 := float(amb["prob"])
 	amb["prob"] = 1.0
@@ -144,6 +160,14 @@ func _nuevas(datos: Dictionary) -> void:
 	if not rec.is_empty():
 		_check(bool(m.eventos.decidir(String(rec["id"]), 0)["ok"]) and int(m.estado.obras_en_curso[-1]["dias_totales"]) == 100 + int(amb["opciones"][0]["obra_dias"]), "esperar el fallo atrasa la obra")
 	_check(cf.has("eventos"), "datos de las instituciones nuevas")
+
+
+func _ui_panel(m: MotorTurno, id: String, n: int) -> void:
+	## La pestaña de instituciones muestra lo pendiente con un botón por opción.
+	var p := PanelDecisionesInst.crear(m, Callable(), func() -> void: pass)
+	var botones := p.find_children("*", "Button", true, false).filter(func(b: Node) -> bool: return String(b.get_meta("decision_inst", "")).begins_with(id + ":"))
+	_check(botones.size() == n, "la pestaña muestra %d opciones para %s (%d)" % [n, id, botones.size()])
+	p.free()
 
 
 func _sillas(datos: Dictionary) -> void:
@@ -189,7 +213,9 @@ func _toma_razon(datos: Dictionary) -> void:
 		_check((d["ops"] as Array).has("insistir") != cons and (d["ops"] as Array).has("tribunal") == cons, "con reparo constitucional no se puede insistir (const=%s: %s)" % [str(cons), str(d["ops"])])
 		m.terminar_turno()
 		var ev: Array = m.ultimos_eventos.filter(func(e: Dictionary) -> bool: return String(e["id"]) == String(d["id"]))
-		_check(ev.size() == 1 and (ev[0]["opciones"] as Array).size() == 2, "el reparo llega como evento con dos opciones")
+		var avisos: Array = m.ultimos_eventos.filter(func(e: Dictionary) -> bool: return bool(e.get("menor", false)) and String(e["titulo"]) == String(c["evento"]["titulo"]))
+		var pe: Array = nom.pendientes().filter(func(e: Dictionary) -> bool: return String(e["id"]) == String(d["id"]))
+		_check(ev.is_empty() and avisos.size() == 1 and pe.size() == 1 and (pe[0]["opciones"] as Array).size() == 2, "el reparo llega como aviso breve y espera en la pestaña con dos opciones")
 		var r := m.eventos.decidir(String(d["id"]), 0)
 		_check(bool(r["ok"]) and String(TomaRazon.pendiente(nom).get("fase", "")) == "corrige", "corregir deja el decreto en revisión")
 		var g := m.estado.exportar_guardado()

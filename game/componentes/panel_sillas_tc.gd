@@ -64,7 +64,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) ->
 			col.add_child(b)
 	var d := TomaRazon.pendiente(nom)
 	if not d.is_empty():
-		var tx := Idioma.t("La Contraloría revisa tu decreto «%s»: decide en la hoja del evento.") % Idioma.t(String(motor._cartas_por_id.get(String(d["carta"]), {}).get("titulo", d["carta"])))
+		var tx := Idioma.t("La Contraloría revisa tu decreto «%s»: responde arriba, en «Te toca responder».") % Idioma.t(String(motor._cartas_por_id.get(String(d["carta"]), {}).get("titulo", d["carta"])))
 		if String(d["fase"]) == "corrige":
 			tx = Idioma.t("Corregiste el decreto «%s»: rige en %s.") % [Idioma.t(String(motor._cartas_por_id.get(String(d["carta"]), {}).get("titulo", d["carta"]))), Tema.cuantos(maxi(0, int(d["ejec"]) - motor.eventos.semana_abs()), "semana", "semanas")]
 		var e := Tema.etiqueta(tx, 11, Tema.TEXTO)

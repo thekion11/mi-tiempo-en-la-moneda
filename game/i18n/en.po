@@ -18101,10 +18101,10 @@ msgstr "The Senate rejected %s"
 msgid "El Senado rechazó a %s: %d votos de %d."
 msgstr "The Senate rejected %s: %d votes of %d."
 
-msgid "El nuevo sistema de nombramientos prohíbe las reuniones privadas con candidatos."
-msgstr "The new appointments system forbids private meetings with candidates."
+msgid "El nuevo sistema de nombramientos prohíbe las reuniones privadas con candidatos: usa otra gestión."
+msgstr "The new appointments system forbids private meetings with candidates: use another move."
 
-msgid "Esa bancada no votaría por esta persona con esa oferta: prueba con otra bancada u otra oferta."
+msgid "Esa bancada no votaría por esta persona con esa oferta: intenta con otra bancada u otra oferta."
 msgstr "That caucus would not vote for this person with that offer: try another caucus or another offer."
 
 msgid "Ese cargo se nombra por la quina de la Corte Suprema: elige a una de las cinco personas en la hoja de la quina."
@@ -18128,8 +18128,8 @@ msgstr "Done: %s"
 msgid "Independiente del gobierno"
 msgstr "Independent of the government"
 
-msgid "La Contraloría revisa tu decreto «%s»: decide en la hoja del evento."
-msgstr "The Comptroller is reviewing your decree «%s»: decide on the event sheet."
+msgid "La Contraloría revisa tu decreto «%s»: responde arriba, en «Te toca responder»."
+msgstr "The Comptroller is reviewing your decree «%s»: answer above, under «Your turn to answer»."
 
 msgid "La Corte completa la quina: podrás proponer en %s."
 msgstr "The Court is completing the shortlist: you can nominate in %s."
@@ -18218,8 +18218,8 @@ msgstr "Expected votes today: %d of %d needed · confirmed %s"
 msgid "Ya hiciste esa gestión por esta persona: elige otra."
 msgstr "You already made that move for this person: choose another."
 
-msgid "Ya hiciste las dos gestiones que permite cada candidatura: lleva el nombre a votación."
-msgstr "You already made the two moves each nomination allows: put the name to a vote."
+msgid "Ya hiciste las dos gestiones que permite cada candidatura: ahora toca llevar el nombre a votación."
+msgstr "You already made the two moves each nomination allows: now put the name to a vote."
 
 msgid "Ya prometiste el próximo nombre a una bancada: cúmplelo antes de prometerlo otra vez."
 msgstr "You already promised the next name to a caucus: keep that promise before promising it again."
@@ -18235,3 +18235,12 @@ msgstr "%d %% less often"
 
 msgid "un %d %% más seguido"
 msgstr "%d %% more often"
+
+msgid "TE TOCA RESPONDER"
+msgstr "YOUR TURN TO ANSWER"
+
+msgid "Quedan %s para responder."
+msgstr "%s left to answer."
+
+msgid "Respondiste."
+msgstr "You answered."

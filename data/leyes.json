@@ -2667,6 +2667,8 @@
       },
       "prob_constitucional": 0.25,
       "separacion_semanas": 16,
+      "en_panel": true,
+      "plazo_panel_semanas": 4,
       "plazo_semanas": 2,
       "corregir": {
         "semanas": 2,
@@ -2709,6 +2711,7 @@
         }
       },
       "textos": {
+        "aviso_panel_texto": "Es sobre «{carta}». Respóndelo en la pestaña de instituciones: tienes {semanas} semanas; si no, se corrige solo.",
         "aviso_corregido": "La Contraloría tomó razón de tu decreto corregido",
         "aviso_corregido_texto": "«{carta}» rige desde hoy, con algunos cambios que le restan alcance.",
         "aviso_tc_gana": "El Tribunal Constitucional te da la razón",
@@ -2721,9 +2724,12 @@
       "nota": "§IN paso 3 (dueño, 23-dic-2026: «faltan instituciones»). Cuatro instituciones con función propia (fichas en data/instituciones.json): Cortes de Apelaciones (una terna al año, decisión rápida, pesa en su región), Tribunales Ambientales (reclamos contra una obra grande al iniciarla: esperar, mitigar o cambiar), Consejo Fiscal Autónomo (su informe anual sobre el proyecto de Presupuestos, si la caja está bajo caja_baja: mueve las expectativas de inflación; publica dos al año, pero el de abril no sale como evento para no tapar el resto de los eventos) y Tribunal de Defensa de la Libre Competencia (un fallo de colusión: no ordenas el fallo, decides qué propones después). TODO es ILUSTRATIVO: semanas, probabilidades y efectos; no describen casos reales.",
       "activo": true,
       "plazo_semanas": 2,
+      "plazo_panel_semanas": 4,
+      "aviso_panel_texto": "Respóndelo en la pestaña de instituciones: tienes {semanas} semanas; si no, el hecho sigue sin ti.",
       "eventos": [
         {
           "id": "terna_apelaciones",
+          "en_panel": true,
           "institucion": "cortesapelaciones",
           "semanas": [
             20,
@@ -2775,6 +2781,7 @@
         },
         {
           "id": "informe_consejo_fiscal",
+          "en_panel": true,
           "institucion": "consejofiscal",
           "semanas": [
             30,

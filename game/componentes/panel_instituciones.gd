@@ -46,6 +46,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 		et_mo.name = "AvanceModernizacion"
 		col.add_child(et_mo)
 	if gobierno:
+		col.add_child(PanelDecisionesInst.crear(motor, al_cambiar, rearmar))  # §IN: reparos, ternas e informes que esperan respuesta (ritmo)
 		col.add_child(PanelQuina.crear(motor, al_cambiar, rearmar))  # §IN: la quina de la Corte Suprema (Suprema y Fiscal Nacional)
 		col.add_child(PanelSillasTC.crear(motor, al_cambiar, rearmar))  # §IN paso 2: las diez sillas del Tribunal y el decreto en revisión
 		col.add_child(PanelJefaturas.crear(motor, al_cambiar, rearmar))  # §EF punto 4: vacantes de jefes de instituciones
