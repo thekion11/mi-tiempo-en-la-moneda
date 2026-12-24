@@ -1,15 +1,16 @@
 extends SceneTree
 ## Rendimiento de la simulación: 12 partidas completas (semillas distintas) jugadas por el bot y reproducidas desde su guardado.
 ## Metas del usuario (26-nov-2026): un turno del motor (cartas + cierre + amanecer + eventos) en menos de 1 ms (tope de la prueba 1,2 ms desde el 7-dic-2026) y cargar un guardado de mandato completo
-## en menos de 100 ms (con la instantánea de carga; si no sirve, se reproduce el historial: se mide aparte). Los topes de la prueba tienen margen para el equipo de CI, que es más lento y variable; el informe imprime los valores reales.
+## en menos de 100 ms (con la instantánea de carga; si no sirve, se reproduce el historial: se mide aparte). El informe imprime los valores reales.
+## Desde el 24-dic-2026 (dueño: «cambia la prueba») el tiempo por semana y el de rehacer una partida se informan contra su meta y no hacen fallar esta prueba: dependen de la
+## máquina que toque. Lo que bloquea es tools/comparar_velocidad.py, que mide el cambio y main en la misma máquina. Cargar un guardado sigue con su tope.
 ## Además: las cachés no deben dar resultados viejos al cambiar el gabinete y el replay debe ser idéntico.
 
 const PARTIDAS := 12
-const TOPE_TURNO_MS := 2.0  # media de las partidas largas; dueño, 15-dic-2026: «vale, con ese 1,90 ms esta bien, sube» (antes «baja a 1.7 ms y con eso estamos»; antes 1,4); dueño, 7-dic-2026: «si sube el margen y sigue» (antes 1,0); §FB: 1,2 → 1,4 por las mecánicas del 12-dic (más cartas, empresas e indicadores por semana)
-const TOPE_TURNO_PEOR_MS := 2.0
+const META_TURNO_MS := 2.0  # media de las partidas largas; dueño, 15-dic-2026: «vale, con ese 1,90 ms esta bien, sube» (antes «baja a 1.7 ms y con eso estamos»; antes 1,4); dueño, 7-dic-2026: «si sube el margen y sigue» (antes 1,0); §FB: 1,2 → 1,4 por las mecánicas del 12-dic (más cartas, empresas e indicadores por semana)
 const TOPE_CARGA_MS := 100.0  # media
 const TOPE_CARGA_PEOR_MS := 160.0
-const TOPE_REPRODUCIR_MS := 450.0  # sin instantánea: simular todo el historial de un mandato; dueño, 23-dic-2026: «Subir a 450 ms» (antes 400: con los árboles de §R14 el personaje fuerte juega ~50 % más cartas por semana; solo se usa si falla la instantánea)
+const META_REPRODUCIR_MS := 450.0  # sin instantánea: simular todo el historial de un mandato; dueño, 23-dic-2026: «Subir a 450 ms» (antes 400: con los árboles de §R14 el personaje fuerte juega ~50 % más cartas por semana; solo se usa si falla la instantánea)
 
 var _fallos := 0
 
@@ -81,9 +82,8 @@ func _init() -> void:
 	var r_peor: float = repro_ms.max() if not repro_ms.is_empty() else 0.0
 	print("ruta nativa: ", "sí" if Nativo.disponible("NucleoPrensa") else "no (SIM_SIN_NATIVO=1 o sin binario: ruta GDScript)")
 	print("%d partidas largas · turno medio %.2f ms, peor %.2f ms · cargar un guardado: medio %.0f ms, peor %.0f ms · reproducir el historial (sin instantánea), peor %.0f ms" % [turnos_ms.size(), t_media, t_peor, c_media, c_peor, r_peor])
-	_check(r_peor < TOPE_REPRODUCIR_MS, "reproducir el historial < %.0f ms (%.0f)" % [TOPE_REPRODUCIR_MS, r_peor])
-	_check(t_media < TOPE_TURNO_MS, "turno medio < %.1f ms (%.2f)" % [TOPE_TURNO_MS, t_media])
-	_check(t_peor < TOPE_TURNO_PEOR_MS, "turno peor < %.1f ms (%.2f)" % [TOPE_TURNO_PEOR_MS, t_peor])
+	print("meta de %.1f ms por semana: %s · meta de %.0f ms al reproducir: %s (se informan; quien decide es tools/comparar_velocidad.py, contra main)" % [META_TURNO_MS, "cumple" if t_media < META_TURNO_MS else "no cumple en esta máquina",
+			META_REPRODUCIR_MS, "cumple" if r_peor < META_REPRODUCIR_MS else "no cumple en esta máquina"])
 	_check(c_media < TOPE_CARGA_MS, "cargar un guardado < %.0f ms de media (%.0f)" % [TOPE_CARGA_MS, c_media])
 	_check(c_peor < TOPE_CARGA_PEOR_MS, "cargar un guardado < %.0f ms en el peor caso (%.0f)" % [TOPE_CARGA_PEOR_MS, c_peor])
 	# caché de categorías activas y de ministros titulares: cambiar el gabinete debe cambiar el resultado
