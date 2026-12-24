@@ -19180,3 +19180,9 @@ msgstr "Micronesia"
 
 msgid "Polinesia"
 msgstr "Polynesia"
+
+msgid "Tus equipos ya ejecutan todas las obras que pueden: ningún ministro abre otra hasta que termine alguna. Puedes jugarla tú mismo."
+msgstr "Your teams are already running every public work they can: no minister will start another until one finishes. You can play it yourself."
+
+msgid "Hacienda no da el visto bueno: este encargo dejaría la caja casi vacía. Juégala tú mismo o espera a que la caja se recupere."
+msgstr "The Finance Ministry won't sign off: this task would leave the treasury almost empty. Play it yourself or wait for the treasury to recover."

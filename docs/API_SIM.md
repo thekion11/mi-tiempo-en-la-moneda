@@ -1129,6 +1129,11 @@
 - `amanecer() -> void` — Paso semanal en gobierno: excedente de la semana al fondo, rendimiento, rescate de la caja y efecto en aprobación y deuda.
 - `resumen() -> Dictionary` — Para la UI: {activo, nombre, sigla, monto, rescates, ultimo_rescate, ultimo_deposito, rescate_bajo}.
 
+## `FrenoDelegacion` (`sim/freno_delegacion.gd`)
+
+- `static razon(m: MotorTurno, f: Array) -> String` — "" si el ministro puede ejecutar la carta (ficha compilada `f`, ver FichasCartas); si no, la razón ("capacidad_obras" o
+- `static de_carta(m: MotorTurno, carta: Dictionary) -> String` — Lo mismo, desde la carta (la interfaz y los bots no tienen la ficha a mano).
+
 ## `GabineteVistas` (`sim/gabinete_vistas.gd`)
 
 - `static pendiente_confirmar(g: MotorGabinete) -> bool` — Solo salida: true en la transición, o sea recién ganada la elección (turno 1 de gobierno) y sin nombrar gabinete desde la votación. La pantalla del gabinete
