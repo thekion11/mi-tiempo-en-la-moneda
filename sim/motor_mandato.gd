@@ -366,7 +366,8 @@ func resolver_eleccion() -> Dictionary:
 	var ruido := float(_m.catalogo_leyes["campana"]["ruido_eleccion"])
 	var camp: Dictionary = _m.catalogo_leyes["campana"]
 	var sin_prom := float(camp["penal_sin_promesas"]) if _m.estado.promesas_campana.size() < int(camp["min_promesas"]) else 0.0  # U3: sin compromisos pierdes votos
-	var efecto_rival := efecto_rival_voto()  # un rival débil te ayuda (con tope, §R9)
+	var efecto_nemesis := _m.mod.nemesis.efecto_eleccion()  # el rival con nombre que dejó tu gobierno (r14): fuerte te resta, débil te suma
+	var efecto_rival := efecto_rival_voto() + efecto_nemesis  # y el gobierno rival: débil te ayuda (con tope, §R9)
 	var lim: Dictionary = _m.catalogo_leyes["limites_indicadores"]
 	var cd := _m.mod.campana_dec  # §R9: huella de la campaña, rival de campaña y dificultad de la campaña
 	var desplaza := _m.rng.randf_range(-ruido, ruido) - sin_prom + efecto_rival + cd.ajuste_voto()  # choque nacional (una sola tirada) − penalización + rival + huella: igual en todas las regiones
@@ -386,6 +387,8 @@ func resolver_eleccion() -> Dictionary:
 	detalle["voto_blando_nacional"] = voto_final - float(detalle["voto_duro_nacional"])
 	detalle["umbral"] = umbral
 	detalle["ronda"] = ronda
+	if _m.mod.nemesis.rival_eleccion() != "":
+		detalle["rival_nemesis"] = efecto_nemesis  # para la pantalla: cuánto pesó tu rival con nombre
 	_m.estado.ultima_eleccion = detalle  # solo salida para la pantalla de la elección
 	if ronda == 1 and detalle.has("regiones"):  # elección parlamentaria conjunta (#190): el Congreso sale de la 1ª vuelta
 		var cong := elegir_congreso(detalle["regiones"])
@@ -439,8 +442,7 @@ func asumir_gobierno() -> void:
 		e.dias_carrera += e_dias_oposicion()
 	e.etapa = "gobierno"
 	e.turno_actual = 1
-	e.dia_actual = 1
-	LegadoGobierno.al_asumir(_ref.get_ref() as MotorTurno)  # §R14b: deuda heredada del gobierno anterior
+	e.dia_actual = 1; LegadoGobierno.al_asumir(_ref.get_ref() as MotorTurno)  # §R14b: deuda heredada del gobierno anterior
 
 
 func _dec(v) -> String:

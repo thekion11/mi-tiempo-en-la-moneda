@@ -35,6 +35,7 @@ func _composicion(datos: Dictionary) -> void:
 	var e := m.estado
 	for _s in range(int(datos["leyes"]["luna_de_miel"]["semanas"]) + 1):  # pasada la luna de miel, que suma apoyo al principio
 		m.terminar_turno()
+		e.indicadores["aprobacion"] = 50.0  # un gobierno que no hace nada cae en unas 14 semanas; aquí se mide el Congreso, no si aguanta
 	e.indicadores["capital"] = 50.0  # punto de referencia fijo: el resultado no depende de cómo jugó el bot
 	e.indicadores["cohesion"] = 50.0
 	var base: Dictionary = e.extra.get("congreso", {}).duplicate(true)
@@ -75,6 +76,8 @@ func _banda(datos: Dictionary) -> void:
 			if String(r["tipo"]) == "votacion" and String(r["etapa"]) == "gobierno":
 				votos += 1
 				ok += 1 if bool(r["detalle"]["aprobada"]) else 0
+			elif String(r["tipo"]) == "tabla" and String(r["detalle"].get("accion", "")) == "archivo":
+				votos += 1  # r17: un proyecto que la comisión congela hasta archivarlo también se cae (sin pasar por la Sala)
 		m.cerrar()
 	var tasa := float(ok) / maxf(1.0, float(votos))
 	print("Congreso en partida normal (bot humano, 20 partidas): %.1f %% de %d votaciones" % [100.0 * tasa, votos])

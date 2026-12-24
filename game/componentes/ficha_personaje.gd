@@ -129,7 +129,7 @@ static func _contenido(col: VBoxContainer, motor: MotorTurno, avisar: Callable, 
 		_linea(col, Idioma.t("Estilo de liderazgo"), "%s. %s" % [Idioma.t(String(cfg["estilos"][est]["nombre"])), Idioma.t(String(cfg["estilos"][est].get("reaccion", "")))])
 	if not mp.activo():
 		return
-	_pasado(col, mp, cfg)
+	_pasado(col, mp)
 	_relaciones(col, motor, mp, cfg, avisar, tras_cambio)
 	_evolucion(col, motor, cfg, avisar, tras_cambio)
 	if motor.estado.etapa != "gobierno":
@@ -153,11 +153,11 @@ static func _contenido(col: VBoxContainer, motor: MotorTurno, avisar: Callable, 
 		col.add_child(b)
 
 
-static func _pasado(col: VBoxContainer, mp: MotorPersonaje, cfg: Dictionary) -> void:
+static func _pasado(col: VBoxContainer, mp: MotorPersonaje) -> void:
 	var rep := mp.reputacion()
 	var lin: Array = [Idioma.t("Reputación: %d de 100 (%s)") % [roundi(rep), Idioma.t("limpia") if rep >= 60.0 else (Idioma.t("dañada") if rep >= 30.0 else Idioma.t("quemada"))]]
 	for id in mp.pasado():
-		lin.append("%s: %s" % [Idioma.t(String(cfg["pasado"]["esqueletos"][id]["nombre"])), Idioma.t("salió a la luz") if mp.revelados().has(id) else Idioma.t("aún oculto")])
+		lin.append("%s: %s" % [Idioma.t(String(mp.esqueleto(String(id)).get("nombre", id))), Idioma.t("salió a la luz") if mp.revelados().has(id) else Idioma.t("aún oculto")])
 	if mp.pasado().is_empty():
 		lin.append(Idioma.t("Sin esqueletos en el clóset."))
 	_linea(col, Idioma.t("Pasado y reputación"), "\n".join(lin))
@@ -169,10 +169,10 @@ static func _relaciones(col: VBoxContainer, motor: MotorTurno, mp: MotorPersonaj
 	col.add_child(Tema.etiqueta(Idioma.t("Relaciones (al llegar a ±%d dan su evento)") % roundi(float(rc["umbral"])), 12, Tema.TEXTO_SUAVE))
 	col.add_child(FilasUI.nota("Personajes ficticios. Cifras ilustrativas."))
 	for id in mp.figuras():
-		var f: Dictionary = rc["figuras"][id]
+		var f := mp.figura(String(id))  # §R15c: con el nombre de tu contacto o tu rival si vienes del modo carrera
 		var vin := mp.relacion(String(id))
 		var fila_f := FilasUI.col(2)
-		fila_f.add_child(Tema.etiqueta("%s, %s" % [Idioma.t(String(f["nombre"])), f["papel"]], 11, Tema.TEXTO_SUAVE))
+		fila_f.add_child(Tema.etiqueta("%s, %s" % [Idioma.t(String(f["nombre"])), Idioma.t(String(f["papel"]))], 11, Tema.TEXTO_SUAVE))
 		fila_f.add_child(Tema.etiqueta(Idioma.t("Vínculo: %+d") % roundi(vin), 13, Tema.TEXTO))
 		var fe: Dictionary = FichasPersonajes.entorno().get("entorno:" + String(id), {})  # r7: su cara registrada (data/figuras_entorno.json)
 		var c := cara("entorno:" + String(id), String(f["nombre"]), "", 2, "cara", {"alias": String(f["papel"]), "retrato": fe.get("retrato", f.get("retrato", {}))})

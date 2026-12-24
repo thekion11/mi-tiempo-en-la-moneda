@@ -17,8 +17,8 @@
   "max": 95
  },
  "intervalo": {
-  "suave": 28,
-  "duro": 15,
+  "suave": 36,
+  "duro": 20,
   "azar": 4
  },
  "prob": {
