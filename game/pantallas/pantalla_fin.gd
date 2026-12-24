@@ -168,6 +168,9 @@ func _ready() -> void:
 	if relato != null:
 		lista.add_child(relato)
 	lista.add_child(SeccionDesenlace.logros(motor, nuevos))
+	var vida_sec := CarreraTarjetasVida.seccion_fin(est.partido, datos.get("carrera_vida", {}), est.etapa, not motor.mod.trucos.con_trucos())  # §R15c
+	if vida_sec != null:
+		lista.add_child(vida_sec)
 	var historia := SeccionHistoria.crear(motor)  # §FD, «Cambiar la historia»: tu resultado frente a lo que vino después en la historia real
 	if historia != null:
 		lista.add_child(historia)

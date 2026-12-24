@@ -21,4 +21,14 @@ if sin_replay:
 if falta or sobra:
     print("ERROR: tipos de entrada sin validar:", falta, "· en la tabla pero ya no se registran:", sobra)
     sys.exit(1)
-print("OK: los %d tipos de entrada del guardado están en la tabla de validación" % len(tipos))
+# Modo «Carrera desde cero» (§R15): guardado propio (sim/carrera_guardado.gd) con los tipos que anotan sim/carrera_*.gd.
+tipos_v = set()
+for f in glob.glob(str(RAIZ / "sim" / "carrera_*.gd")):
+    tipos_v |= set(re.findall(r'anotar\("(\w+)"', Path(f).read_text(encoding="utf-8")))
+texto_v = (RAIZ / "sim" / "carrera_guardado.gd").read_text(encoding="utf-8")
+tabla_v = set(re.findall(r'"(\w+)": \{', texto_v))
+repro_v = set(re.findall(r'^\t\t\t"(\w+)":$', texto_v, re.M))
+if tipos_v != tabla_v or tipos_v - repro_v:
+    print("ERROR: carrera: tipos anotados", sorted(tipos_v), "· tabla", sorted(tabla_v), "· sin replay", sorted(tipos_v - repro_v))
+    sys.exit(1)
+print("OK: los %d tipos de entrada del guardado están en la tabla de validación (y los %d de la carrera)" % (len(tipos), len(tipos_v)))
