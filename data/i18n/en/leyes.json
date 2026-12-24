@@ -1578,6 +1578,13 @@
     "promesas_ambicion.niveles.media.nombre": "Medium",
     "promesas_ambicion.niveles.media.descripcion": "The usual: normal gain and normal cost.",
     "promesas_ambicion.niveles.grande.nombre": "Big",
-    "promesas_ambicion.niveles.grande.descripcion": "They win many more votes in the campaign, but each one you break will cost you almost twice as much."
+    "promesas_ambicion.niveles.grande.descripcion": "They win many more votes in the campaign, but each one you break will cost you almost twice as much.",
+    "legado_gobierno.sellos.lista.cuentas.nombre": "Books in order",
+    "legado_gobierno.sellos.lista.partido.texto": "Your lawmakers learned to govern with you: Congress backs you more in your next government.",
+    "legado_gobierno.sellos.lista.cuentas.texto": "You left a way of running things: the treasury recovers a little every week of your next government.",
+    "legado_gobierno.sellos.lista.calle.texto": "People trust you again: your approval rises a little every week of your next government.",
+    "legado_gobierno.memoria_actores.texto_motivo": "Allies and enemies from your previous government",
+    "legado_gobierno.sellos.lista.calle.nombre": "A street that remembers you",
+    "legado_gobierno.sellos.lista.partido.nombre": "A party that follows you"
   }
 }

@@ -197,6 +197,7 @@ func amanecer_gobierno() -> void:
 	plebiscito.amanecer()  # campaña plebiscitaria: el «Sí» se mueve, encuestas y votación (solo si hay)
 	reglas.amanecer()  # §R8: efectos semanales de las reglas vigentes
 	sistemas.amanecer()  # §R8: combinaciones de cartas, comercio y vecinos
+	LegadoGobierno.amanecer(veto.m)  # §R15: aliados y enemigos de tu gobierno anterior, sus primeras semanas
 	RellenoGabinete.amanecer(veto.m)  # cuotas de capital devueltas al deshacer la «máxima eficacia»
 
 
@@ -292,6 +293,8 @@ func reproducir(ent: Dictionary) -> void:
 		campana_dec.reproducir(ent)
 	elif String(ent["modulo"]) == "r8":
 		sistemas.reproducir(ent)
+	elif String(ent["modulo"]) == LegadoGobierno.MODULO:
+		LegadoGobierno.reproducir(veto.m, ent)  # §R15: sello del legado
 
 
 func eventos_congreso() -> Array[Dictionary]:
