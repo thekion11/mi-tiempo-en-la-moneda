@@ -18376,3 +18376,5 @@ msgstr "someone took office with a different programme from yours."
 
 msgid "Mirar desde fuera"
 msgstr "Watch from outside"
+msgid "Esa versión de la reforma no existe: elige una sola reelección o sin límite."
+msgstr "That version of the reform does not exist: choose a single re-election or no limit."

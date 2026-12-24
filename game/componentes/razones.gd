@@ -260,6 +260,7 @@ const TEXTOS := {
 	"sin_cierre": "No hay un camino que cerrar ahora: elige el foco del trimestre.",
 	"sin_destino": "Termina tus dos años de vida pública antes de elegir qué ser.",
 	"destino_cerrado": "Ese camino no está a tu alcance: elige otro de la lista.",
+	"version_invalida": "Esa versión de la reforma no existe: elige una sola reelección o sin límite.",
 	"region_invalida": "Esa región no sirve para esta carta: toca otra región en el mapa.",
 	"fuera_de_previa": "Las candidaturas parlamentarias se inscriben solo en la etapa previa, antes de la campaña.",
 	"inscripcion_cerrada": "La inscripción de candidaturas cerró el 18 de agosto (Servel): sigue preparando tus listas con cartas hasta la campaña.",
