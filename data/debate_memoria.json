@@ -11,6 +11,7 @@
  "azar_peso": 1.0,
  "azar_tipo": 2.5,
  "semanas_promesa": 26,
+ "peso_promesa_grande": 0.4,
  "promesas_muchas": 10,
  "semanas_recientes": 52,
  "decision_impacto": 2.0,

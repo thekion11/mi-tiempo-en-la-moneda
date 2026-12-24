@@ -52,6 +52,10 @@ FUENTES = {
                             "balas_plata.catalogo.*.requiere.*.alternativa", "balas_plata.catalogo.*.riesgo.texto",
                             "puntos_habilidad.nodos.*.nombre", "puntos_habilidad.nodos.*.texto", "puntos_habilidad.nodos.*.poder.nombre", "puntos_habilidad.nodos.*.poder.texto", "puntos_habilidad.oculta.pista", "puntos_habilidad.oculta.titulo_aviso", "puntos_habilidad.oculta.texto_aviso",
                             "actores.consecuencias.por_actor.*.texto_aliado", "actores.consecuencias.por_actor.*.texto_hostil",
+                            "economia.titulo_informe", "economia.texto_ilustrativo", "economia.texto_motivo", "economia.texto_motivo_fiscal", "economia.grupos.*.nombre", "economia.textos_estado.*", "economia.indicadores.*.nombre", "economia.indicadores.*.unidad",
+                            "economia.indicadores.*.sectores.titulo", "economia.indicadores.*.sectores.texto_fuente", "economia.indicadores.*.sectores.partes.*.nombre", "economia.comunicados.*.*",
+                            "economia.informe_real.escenarios.*.nombre", "economia.informe_real.escenarios.*.texto", "economia.informe_real.riesgos.textos.*", "economia.informe_real.resumen.*.titulo", "economia.informe_real.resumen.fiscal.texto",
+                            "economia.informe_real.resumen.temas.*.titulo", "economia.informe_real.resumen.temas.*.textos.*", "economia.informe_real.resumen.politica.*.*",
                             "sucesion.textos.*", "veto.mociones.*.titulo", "veto.mociones.*.detalle", "veto.mociones.*.parcial.texto", "veto.mociones.*.aditivo.texto", "veto.mociones.*.diferido.texto",
                             "plebiscito.tipos.*.titulo", "plebiscito.acciones.*.titulo", "plebiscito.acciones.*.detalle", "plebiscito.texto_motivo",
                             "bancadas.texto_motivo", "redes.plantillas.*.texto", "bancadas.ofertas.*.titulo", "bancadas.ofertas.*.detalle",
@@ -127,6 +131,9 @@ FUENTES = {
     "acuerdos.json": ("lista", "id", ["nombre", "tipo"]),
     # §R13: mazo de eventos de campaña con sorteo
     "debate_memoria.json": ("", "", ["titulo", "racha.texto", "remates.*.*", "ataques.*.*", "hechos.*.preguntas.*", "hechos.*.respuestas.*", "hechos.*.porque"]),
+    "indicadores_reales.json": ("", "", ["rotulo", "indicadores.*.nombre", "indicadores.*.mide", "indicadores.*.dato"]),
+    "crisis_largas.json": ("", "", ["crisis.*.nombre"]),
+    "eventos_crisis.json": ("", "id", ["titulo", "descripcion", "opciones.*.texto", "opciones.*.diferido.texto"]),
     "oposicion_gobierno.json": ("", "", ["acciones.*.nombre", "acciones.*.titulo.*", "acciones.*.descripcion.*", "acciones.*.linea.*", "acciones.*.opciones.*.texto", "resultados.*.titulo", "resultados.*.descripcion", "motivos.*.texto", "areas.*", "carteras.*", "niveles.*.nombre", "replicas.*.*"]),
     "campana_mazo.json": ("eventos", "id", ["titulo", "descripcion", "opciones.*.texto"]),
 }

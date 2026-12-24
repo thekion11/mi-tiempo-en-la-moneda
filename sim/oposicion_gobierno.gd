@@ -198,9 +198,10 @@ func evento(x: Dictionary) -> Dictionary:
 	return res
 
 
-static func prob(r: Dictionary, f: float) -> float:
+func prob(r: Dictionary, f: float) -> float:
 	## Probabilidad de que salga mal: crece con la fuerza de la oposición sobre 50.
-	return clampf(float(r["prob"]) + float(r.get("por_fuerza", 0.0)) * (f - 50.0) / 50.0, 0.05, 0.9)
+	var c: Dictionary = cfg()["prob"]
+	return clampf(float(r["prob"]) + float(r.get("por_fuerza", 0.0)) * (f - float(c["centro"])) / float(c["centro"]), float(c["min"]), float(c["max"]))
 
 
 static func _votos(p: Dictionary, v: Array) -> void:
@@ -277,13 +278,14 @@ func _resolver(idx: int) -> Dictionary:
 		var g: Dictionary = (o["seguimiento"] as Dictionary).duplicate()
 		futuro = int(g["semanas"])
 		if g.has("prob"):
-			g["prob"] = clampf(float(g["prob"]) + 0.2 * (float(x["f"]) - 50.0) / 50.0, 0.05, 0.9)
+			g["prob"] = prob({"prob": g["prob"], "por_fuerza": cfg()["prob"]["seguimiento_por_fuerza"]}, float(x["f"]))
 		g.merge({"sem": _m.eventos.semana_abs() + futuro, "slot": x["slot"], "area": x["area"], "motivo": x["motivo"], "carta": x["carta"], "n": futuro, "id": x["id"], "desde": _m.estado.registro_acciones.size()}, true)
 		(s["seg"] as Array).append(g)
 	_relacion(_m, String(a["lider"]), float(o["relacion"]), String(a["nombre"]))
-	s["r"] = clampi(int(s["r"]) + (1 if mal else (-1 if o.has("riesgo") else 0)), -2, 3)
+	s["r"] = clampi(int(s["r"]) + (1 if mal else (-1 if o.has("riesgo") else 0)), int(cfg()["racha"]["min"]), int(cfg()["racha"]["max"]))
 	s["resp"] = {"id": x["id"], "idx": idx, "lider": a["lider"], "rel": o["relacion"], "mal": mal}
-	_anotar(s, x, String((a["opciones"] as Dictionary).keys()[idx]), "mal" if mal else "bien")
+	if not o.has("seguimiento"):  # si queda algo por venir (informe, votación, plazo), se anota cuando llegue
+		_anotar(s, x, String((a["opciones"] as Dictionary).keys()[idx]), "mal" if mal else "bien")
 	_m.estado.decisiones[String(x["id"])] = idx
 	_m.estado.registrar_accion("decision", {"evento": String(x["id"]), "idx": idx, "mal": mal}, true)
 	return {"ok": true, "renuncia": ren, "efectos": o["efectos"], "salio_mal": mal, "efectos_riesgo": o["riesgo"]["efectos"] if mal else [], "futuro": futuro,
@@ -351,7 +353,7 @@ func _resultado(_m: MotorTurno, s: Dictionary, g: Dictionary) -> Dictionary:
 		s["esc"] = {"slot": g["slot"], "sem": _m.eventos.semana_abs()}
 	_efectos(_m, efs, "la oposición: %s" % String(cfg()["acciones"][_accion_de(g)]["nombre"]).to_lower())
 	_relacion(_m, String(cfg()["acciones"][_accion_de(g)]["lider"]), float(r["relacion"]), String(res["titulo"]))
-	s["r"] = clampi(int(s["r"]) + (1 if mal else -1), -2, 3)
+	s["r"] = clampi(int(s["r"]) + (1 if mal else -1), int(cfg()["racha"]["min"]), int(cfg()["racha"]["max"]))
 	_anotar(s, {"a": _accion_de(g), "slot": g["slot"], "area": g["area"], "carta": g["carta"]}, clave, "mal" if mal else "bien")
 	_m.estado.registrar_accion("oposicion_gob", {"accion": clave, "slot": g["slot"], "mal": mal}, true)
 	return res

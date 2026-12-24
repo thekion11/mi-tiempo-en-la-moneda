@@ -132,7 +132,7 @@ static func _de_gobierno(m: MotorTurno, c: Dictionary, reg: Array, ind: IndiceRe
 		if e.turno_actual < int(c["semanas_promesa"]) and not rechazadas.has(pid):
 			continue  # recién partiendo no se cobra
 		var h := "promesa_tramite" if tramite.has(pid) else ("promesa_rechazada" if rechazadas.has(pid) else "promesa_nunca")
-		res.append(_c(h, String(p["titulo"]), 0.4 if String(p.get("ambicion", "")) == "grande" else 0.0, "", e.turno_actual))
+		res.append(_c(h, String(p["titulo"]), float(c["peso_promesa_grande"]) if String(p.get("ambicion", "")) == "grande" else 0.0, "", e.turno_actual))
 	for i in ind.de("veto"):
 		var d: Dictionary = reg[i]["detalle"]
 		if String(d.get("resultado", "")) in ["vetada", "insistida"]:

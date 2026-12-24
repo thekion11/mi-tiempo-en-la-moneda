@@ -21,6 +21,16 @@
   "duro": 8,
   "azar": 3
  },
+ "prob": {
+  "centro": 50,
+  "min": 0.05,
+  "max": 0.9,
+  "seguimiento_por_fuerza": 0.2
+ },
+ "racha": {
+  "min": -2,
+  "max": 3
+ },
  "reintento": 1,
  "repetir_semanas": 40,
  "peso_repetida": 0.1,
@@ -635,7 +645,7 @@
      "efectos": [
       {
        "ind": "capital",
-       "delta": 3
+       "delta": 1
       },
       {
        "ind": "cohesion",
@@ -719,7 +729,7 @@
    "efectos": [
     {
      "ind": "capital",
-     "delta": 3
+     "delta": 2
     },
     {
      "ind": "aprobacion",

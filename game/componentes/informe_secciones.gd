@@ -7,14 +7,19 @@ extends RefCounted
 
 static func texto_resumen(p: Dictionary) -> String:
 	## Rellena la plantilla del párrafo con sus cifras, con coma decimal.
-	var t := String(p["plantilla"])
+	var t := Idioma.t(String(p["plantilla"]))
+	if String(p["tema"]) == "politica":  # junta dos frases (decisión y corredor): se traducen por separado
+		var frases: Array[String] = []
+		for x in String(p["plantilla"]).split(". "):
+			frases.append(Idioma.t(x.trim_suffix(".") + "."))
+		t = " ".join(frases)
 	for clave in p["cifras"].keys():
 		t = t.replace("{%s}" % clave, InformeEconomico._num(float(p["cifras"][clave][0]), int(p["cifras"][clave][1])))
 	return t
 
 
 static func texto_rango(r: Dictionary, decimales: int) -> String:
-	return "%s a %s" % [InformeEconomico._num(float(r["min"]), decimales), InformeEconomico._num(float(r["max"]), decimales)]
+	return Idioma.t("%s a %s") % [InformeEconomico._num(float(r["min"]), decimales), InformeEconomico._num(float(r["max"]), decimales)]
 
 
 static func resumen(informe: Dictionary) -> Control:
@@ -92,9 +97,9 @@ static func tabla(informe: Dictionary) -> Control:
 	vacio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rej.add_child(vacio)
 	for i in range((informe["horizontes"] as Array).size()):
-		rej.add_child(_celda("A %s" % Tema.cuantos(i + 1, Idioma.t("año"), Idioma.t("años")), Tema.ORO))
+		rej.add_child(_celda(Idioma.t("A %s") % Tema.cuantos(i + 1, Idioma.t("año"), Idioma.t("años")), Tema.ORO))
 	for f in informe["tabla"]:
-		var nombre := Tema.etiqueta("%s\n%s" % [String(f["nombre"]), String(f["unidad"])], 10, Tema.TEXTO)
+		var nombre := Tema.etiqueta("%s\n%s" % [Idioma.t(String(f["nombre"])), Idioma.t(String(f["unidad"]))], 10, Tema.TEXTO)
 		nombre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		rej.add_child(nombre)
 		for r in f["rangos"]:
@@ -118,9 +123,9 @@ static func escenarios(informe: Dictionary) -> Control:
 	v.add_child(InformeEconomico._encabezado(Idioma.t("Escenarios y riesgos")))
 	for es in informe["escenarios"]:
 		v.add_child(Tema.etiqueta_corta(Idioma.t(String(es["nombre"])), 11, Tema.TEXTO, false, 600))
-		v.add_child(Tema.etiqueta(Idioma.t("%s Tasa en dos años: %s %% · inflación: %s %%.") % [String(es["texto"]), InformeEconomico._num(float(es["tasa"]), 2), InformeEconomico._num(float(es["inflacion"]), 1)], 12, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.etiqueta(Idioma.t("%s Tasa en dos años: %s %% · inflación: %s %%.") % [Idioma.t(String(es["texto"])), InformeEconomico._num(float(es["tasa"]), 2), InformeEconomico._num(float(es["inflacion"]), 1)], 12, Tema.TEXTO_SUAVE))
 	var sesgo := String(informe["riesgos"]["sesgo"])
-	var riesgo := Tema.etiqueta(String(informe["riesgos"]["texto"]), 12, Tema.TEXTO if sesgo == "equilibrado" else Tema.ORO)
+	var riesgo := Tema.etiqueta(Idioma.t(String(informe["riesgos"]["texto"])), 12, Tema.TEXTO if sesgo == "equilibrado" else Tema.ORO)
 	riesgo.name = "BalanceRiesgos"
 	v.add_child(riesgo)
 	return caja
