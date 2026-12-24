@@ -87,6 +87,9 @@ static func lineas(motor: MotorTurno) -> Array:
 	var ciu := PanelCiudadanos.linea(motor)  # §VC: una carta nueva, una que vence o algo que pasó con lo que dijiste
 	if not ciu.is_empty():
 		out.append(ciu)
+	var r18 := NocheTextos.linea_asistente(motor)  # ronda 18: La Moneda de noche (secuela de hoy o quién te busca esta noche)
+	if not r18.is_empty():
+		out.append(r18)
 	var pend := Pendientes.lista(motor)
 	if not pend.is_empty():
 		var t: Array[String] = []

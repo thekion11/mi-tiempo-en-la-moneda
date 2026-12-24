@@ -44,6 +44,7 @@ var choques: ChoquesMinistros  # choques entre ministros y presión de la aproba
 var movil: Movilizaciones  # gremios que se movilizan cuando una ley los golpea: marcha, paro y paro nacional (r13, 16-dic-2026)
 var casos: CasosCorrupcion  # casos de corrupción con decisión: defender, sacar o investigar (r13, 16-dic-2026)
 var prensa: MotorPrensa  # titulares semanales de medios con línea editorial y encuestadoras (14-dic-2026)
+var medios: MediosAccion  # réplicas, filtraciones y avisaje estatal con cada medio (24-dic-2026)
 var voz: VozRegional  # gobernadores y alcaldes con voz propia (14-dic-2026)
 var cadena: CadenaNacional  # cadena nacional: tema, tono y cierre (14-dic-2026)
 var debate: DebateTelevisado  # debates televisados en campaña y gobierno (14-dic-2026)
@@ -66,6 +67,7 @@ var tabla: TablaCongreso  # tabla de la sala con cupo, comisiones que congelan o
 var glosas: GlosasPresupuesto  # glosas de la Ley de Presupuestos que piden las bancadas a cambio de votos (r17, 22-dic-2026)
 var ecos: EcosMemoria  # consecuencias diferidas de las cartas que recuerdan las veces anteriores (r17, 22-dic-2026)
 var foco: FocoSemana  # foco de la semana: el tema de la agenda en las semanas sin decisiones en pantalla (r17, 22-dic-2026)
+var noche: NocheMoneda  # La Moneda de noche: escenas cortas y opcionales con tu familia, tu jefe de gabinete o un ministro (r18, 23-dic-2026)
 var legitimidad: EscenarioLegitimidad  # legitimidad en vez de aprobación en los escenarios que la traen (R1-dictadura)
 var medidor: EscenarioMedidor  # medidor de la época: polarización, rotativa, frente de guerra o garantías (ronda 2, épocas)
 var campana_dec: CampanaDecisiones  # §R9: huella de campaña, rival, terreno con decisiones y apoyos de segunda vuelta
@@ -119,6 +121,7 @@ func _init(p_motor: MotorTurno) -> void:
 	movil = Movilizaciones.new(p_motor)
 	casos = CasosCorrupcion.new(p_motor)
 	prensa = MotorPrensa.new(p_motor)
+	medios = MediosAccion.new(p_motor)
 	voz = VozRegional.new(p_motor)
 	cadena = CadenaNacional.new(p_motor)
 	debate = DebateTelevisado.new(p_motor)
@@ -141,6 +144,7 @@ func _init(p_motor: MotorTurno) -> void:
 	glosas = GlosasPresupuesto.new(p_motor)
 	ecos = EcosMemoria.new(p_motor)
 	foco = FocoSemana.new(p_motor)
+	noche = NocheMoneda.new(p_motor)
 	legitimidad = EscenarioLegitimidad.new(p_motor)
 	medidor = EscenarioMedidor.new(p_motor)
 	campana_dec = CampanaDecisiones.new(p_motor)
@@ -193,7 +197,9 @@ func amanecer_gobierno() -> void:
 	profundidad.amanecer()  # al final: lee las acciones de la semana anterior y las de este amanecer
 	casos.amanecer()  # después de la profundidad: no abre un caso sobre quien ya tiene abierto su arco de escándalo
 	prensa.amanecer()  # después de la profundidad: la relación con los periodistas ya está al día
+	medios.amanecer()  # después de la edición: desmentidos que salen a la luz y filtraciones
 	foco.amanecer()  # r17: el foco de la semana pasada no fue lo que más preocupa: descuido que el rival aprovecha
+	noche.amanecer()  # r18: secuelas de noches pasadas y la escena de esta noche (después de la profundidad, la crisis y los choques)
 	nemesis.amanecer()  # el rival con nombre lee la semana pasada (después de la sala de crisis, los choques y la gira)
 	bancadas.amanecer()  # obras prometidas a las bancadas que vencen (solo si hay)
 	tabla.amanecer()  # r17: presidencias de comisión del año, proyectos que llegan a comisión, congelados y recargos
@@ -202,6 +208,8 @@ func amanecer_gobierno() -> void:
 	sistemas.amanecer()  # §R8: combinaciones de cartas, comercio y vecinos
 	indultos.amanecer()  # §IN: carpetas de indulto (plazo, epílogos y la carpeta nueva)
 	ciudadanos.amanecer()  # §VC: cartas de vecinos, compromisos y opiniones
+	LegadoGobierno.amanecer(veto.m)  # §R15: aliados y enemigos de tu gobierno anterior, sus primeras semanas
+	BitacoraLegado.amanecer(veto.m)  # informe del legado: foto de los indicadores cada pocas semanas
 	RellenoGabinete.amanecer(veto.m)  # cuotas de capital devueltas al deshacer la «máxima eficacia»
 
 
@@ -255,6 +263,8 @@ func reproducir(ent: Dictionary) -> void:
 		casos.reproducir(ent)
 	elif String(ent["modulo"]) == "voz":
 		voz.reproducir(ent)
+	elif String(ent["modulo"]) == MediosAccion.MODULO:
+		medios.reproducir(ent)
 	elif String(ent["modulo"]) == "cadena":
 		cadena.reproducir(ent)
 	elif String(ent["modulo"]) == "debate":
@@ -291,10 +301,14 @@ func reproducir(ent: Dictionary) -> void:
 		glosas.reproducir(ent)
 	elif String(ent["modulo"]) == FocoSemana.MODULO:
 		foco.reproducir(ent)
+	elif String(ent["modulo"]) == NocheMoneda.MODULO:
+		noche.reproducir(ent)
 	elif String(ent["modulo"]) == CampanaDecisiones.MODULO:
 		campana_dec.reproducir(ent)
 	elif String(ent["modulo"]) == "r8":
 		sistemas.reproducir(ent)
+	elif String(ent["modulo"]) == LegadoGobierno.MODULO:
+		LegadoGobierno.reproducir(veto.m, ent)  # §R15: sello del legado
 	elif String(ent["modulo"]) == OposicionGobierno.MODULO:
 		opos_gob.reproducir(ent)
 	elif String(ent["modulo"]) == Indultos.MODULO:

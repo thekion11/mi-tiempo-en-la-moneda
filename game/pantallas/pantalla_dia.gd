@@ -341,7 +341,7 @@ func retomar_decisiones() -> void:
 	## al continuar se vuelve a mostrar, para que el jugador elija y lleguen sus consecuencias. Antes, el último panel abierto (#20).
 	UltimoPanel.reabrir(self)
 	var ahora := motor.eventos.semana_abs()
-	for evt in motor.catalogo_eventos:
+	for evt: Dictionary in motor.catalogo_eventos.map(func(x: Dictionary) -> Dictionary: return MazoCampana.con_variante(motor, x)):  # §R15: en la versión que salió
 		var id := String(evt["id"])
 		if evt.has("opciones") and int(motor.estado.eventos_ocurridos.get(id, -1)) == ahora and not motor.estado.decisiones.has(id):
 			_cola_eventos.append({"id": id, "titulo": evt["titulo"], "descripcion": evt["descripcion"], "hora": evt["hora_etiqueta"], "votacion": null, "efectos": [], "opciones": evt["opciones"]})
