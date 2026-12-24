@@ -346,10 +346,14 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 			for pos in range(ops.size()):
 				var k: int = orden_opciones(String(ev.get("id", "")), ops.size())[pos]  # E20: la mejor opción no siempre va primero
 				var ob := CartaOpcion.crear(ops[k], k, false, pos)
-				ob.elegida.connect(func() -> void:
-					if not capa.is_queued_for_deletion(): al_decidir.call(k))  # se registra al tocar; la animación viene después
+				var decidir := func() -> void:  # una sola vez, al tocar (`elegida`); la animación viene después
+					if capa.is_queued_for_deletion() or estado.has("decidido"): return
+					estado["decidido"] = true
+					al_decidir.call(k)
+				ob.elegida.connect(decidir)
 				ob.pressed.connect(func() -> void:
 					if capa.is_queued_for_deletion(): return  # ítem 272: un doble toque no decide ni avanza la cola dos veces
+					decidir.call()
 					estado.erase("armar")
 					capa.queue_free()
 					al_continuar.call())
