@@ -263,14 +263,17 @@ func _confeti_y_foco() -> void:
 		FlujoCarrera.nueva(_main)
 		var p: PantallaCarrera = _main._pantalla
 		await _cuadros(4)
+		p._marco.add_theme_constant_override("margin_bottom", int(p.size.y - p._desliza.get_global_rect().position.y - 260.0))  # lista baja: hay de dónde desplazar
 		p._desliza.scroll_vertical = 0
-		await _cuadros(2)
+		await _cuadros(3)
+		_check(p._cuerpo.size.y > p._desliza.size.y + 100.0, "la prueba tiene de dónde desplazar")
 		var visto := p._desliza.get_global_rect().encloses(p._nombre.get_global_rect())
 		p._nombre.grab_focus()
 		await _cuadros(6)
 		_check(p._desliza.get_global_rect().grow(1.0).encloses(p._nombre.get_global_rect()), "el nombre se ve al enfocarlo")
-		if escritorio and visto:
+		_check(visto, "el nombre está a la vista antes de enfocarlo")
+		if escritorio:
 			_check(p._desliza.scroll_vertical == 0, "escritorio: enfocar el nombre no desplaza la lista (%d)" % p._desliza.scroll_vertical)
-		elif not escritorio:
+		else:
 			_check(p._desliza.scroll_vertical > 0, "teléfono: el nombre sube sobre el teclado")
 	Disposicion.escritorio = antes
