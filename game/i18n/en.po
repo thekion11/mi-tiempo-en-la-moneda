@@ -18154,3 +18154,63 @@ msgstr "Micronesia"
 
 msgid "Polinesia"
 msgstr "Polynesia"
+
+msgid "Abre"
+msgstr "Unlocks"
+
+msgid "Abre el detalle."
+msgstr "Opens the details."
+
+msgid "Al terminar, cada programa desbloquea cartas y empuja la economía. Toca una tecnología para ver su detalle."
+msgstr "When finished, each program unlocks cards and boosts the economy. Tap a technology to see its details."
+
+msgid "Bloqueada"
+msgstr "Locked"
+
+msgid "Bloqueada: toma %s"
+msgstr "Locked: takes %s"
+
+msgid "Cancelar no devuelve lo gastado y el avance se pierde."
+msgstr "Cancelling does not refund what was spent, and progress is lost."
+
+msgid "Cancelar programa"
+msgstr "Cancel program"
+
+msgid "Costo por semana"
+msgstr "Cost per week"
+
+msgid "Cupo libre"
+msgstr "Free slot"
+
+msgid "Disponible: toma %s"
+msgstr "Available: takes %s"
+
+msgid "En curso: faltan %s"
+msgstr "In progress: %s left"
+
+msgid "Faltan %s"
+msgstr "%s left"
+
+msgid "Habilidad «%s»: la tienes."
+msgstr "Skill “%s”: you have it."
+
+msgid "Habilidad «%s»: te falta (árbol de habilidades)."
+msgstr "Skill “%s”: you still need it (skill tree)."
+
+msgid "Investigar"
+msgstr "Research"
+
+msgid "Ir a la rama %s"
+msgstr "Go to the %s branch"
+
+msgid "No requiere nada antes."
+msgstr "Requires nothing first."
+
+msgid "Requiere"
+msgstr "Requires"
+
+msgid "Seguir investigando"
+msgstr "Keep researching"
+
+msgid "Sí, cancelar el programa"
+msgstr "Yes, cancel the program"
