@@ -11,7 +11,7 @@ func _check(cond: bool, msg: String) -> void:
 		print("FALLO: ", msg)
 
 
-const ORO := "52e1db900315e93bea3126d0483a395ba3c9f9bde286bcd9e5a6e0c3aa68a1c1"  # integración de las rondas 12 a 14 con main (logros semanales con tope, ancla 19, §R14b); si el cambio es intencional, actualízala
+const ORO := "5e5265e1b6e5e80ef5723b15a5ad3ec8122f3a79e61160550272cf18159b9f99"  # índices sociales (docs/INDICES_SOCIALES.md): solo cambia el estado guardado de los índices, la partida es la misma; si el cambio es intencional, actualízala
 
 
 func _init() -> void:
