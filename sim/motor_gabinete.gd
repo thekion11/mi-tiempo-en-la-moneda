@@ -336,6 +336,8 @@ func _disp_condiciones(d: Dictionary, anio_cx: int, fiscal_cx: float, en_ctx: bo
 
 # ---------------------------------------------------------------- Identidad (Fase C)
 var _firma_ident: int = -1
+var _ident_eco: Variant = 0.0  # ejes del partido con que se calculó
+var _ident_inst: Variant = 0.0
 var _ident_suma: Dictionary = {}
 var _ident_afin: float = 0.0
 
@@ -347,9 +349,13 @@ func amanecer() -> void:
 	if _m.estado.etapa != "gobierno" or _m.estado.gabinete.is_empty():
 		return
 	var cfg: Dictionary = _cfg()["identidad"]
-	var firma := [_m.estado.gabinete.hash(), _m.estado.partido.get("eje_eco", 0.0), _m.estado.partido.get("eje_inst", 0.0)].hash()
-	if firma != _firma_ident:
+	var firma := _m.estado.gabinete.hash()
+	var eco: Variant = _m.estado.partido.get("eje_eco", 0.0)
+	var inst: Variant = _m.estado.partido.get("eje_inst", 0.0)
+	if firma != _firma_ident or eco != _ident_eco or inst != _ident_inst:
 		_firma_ident = firma
+		_ident_eco = eco
+		_ident_inst = inst
 		_ident_suma = {}
 		_ident_afin = 0.0
 		for id in _m.estado.gabinete:
@@ -357,8 +363,8 @@ func amanecer() -> void:
 			for ind in est.keys():
 				_ident_suma[ind] = float(_ident_suma.get(ind, 0.0)) + float(est[ind])
 			_ident_afin += afinidad(id)
-	for ind in _ident_suma.keys():
-		_m.fx.sumar_ind(String(ind), float(_ident_suma[ind]), "estilo de tu gabinete")
+	for ind in _ident_suma:
+		_m.fx.sumar_ind(ind, _ident_suma[ind], "estilo de tu gabinete")
 	_m.fx.sumar_ind("cohesion", float(cfg["peso_afinidad"]) * (_ident_afin / float(_m.estado.gabinete.size()) - 0.5), "afinidad del gabinete con tu ideología")
 
 

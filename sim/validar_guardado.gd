@@ -107,9 +107,9 @@ static func entrada_valida(e: Variant) -> bool:
 			return false
 	if not req[2]:
 		return true  # solo cuatro tipos tienen reglas propias
+	if tipo == "jugar":  # la entrada más frecuente: antes del match
+		return not e.has("delegada") or e["delegada"] is bool
 	match String(tipo):
-		"jugar":
-			return not (e.has("delegada") and not (e["delegada"] is bool))
 		"gabinete":
 			return (e["ids"] as Array).all(func(x: Variant) -> bool: return x is String)
 		"aprobar_propuesta":

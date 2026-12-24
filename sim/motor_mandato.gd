@@ -19,8 +19,11 @@ func evaluar_legado() -> void:
 	var lg: Dictionary = _m.catalogo_leyes["legado"]
 	var gr: Dictionary = lg.get("gradual", {})
 	var turno := _m.estado.turno_actual
+	var antes := maxi(1, int(gr.get("cuotas", 1)))  # ninguna evaluación cobra más de estas semanas antes de su turno
 	for t in turnos_legado():
-		var cuotas := maxi(1, int(gr.get("cuotas", 1))) if int(t) < turnos_mandato() else 1  # la del cierre del mandato, de una vez: ya no puede tumbar al gobierno
+		if turno > int(t) or turno <= int(t) - antes:
+			continue  # lo común: esta semana no toca (= la condición de abajo, sin calcular el largo del mandato)
+		var cuotas := antes if int(t) < turnos_mandato() else 1  # la del cierre del mandato, de una vez: ya no puede tumbar al gobierno
 		if turno <= int(t) - cuotas or turno > int(t) or _m.estado.legado_evaluado.has(int(t)):
 			continue
 		var pend := _m.estado.promesas_pendientes().size()
@@ -54,7 +57,7 @@ func turnos_mandato() -> int:
 	## Semanas de gobierno del mandato: las de la partida corta o duracion_mandato_dias / dias_por_turno.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var normal := int(_m.catalogo_leyes["hemiciclo"]["duracion_mandato_dias"]) / _m.estado.dias_por_turno
-	if es_corta():  # un gobierno de época más corto que la partida corta dura lo suyo (calendario.fin_mandato, R2-epocas_cascara)
+	if _m.estado.partido.has("duracion") and es_corta():  # un gobierno de época más corto que la partida corta dura lo suyo (calendario.fin_mandato, R2-epocas_cascara)
 		return mini(int(_m.catalogo_leyes["partida_corta"]["semanas_gobierno"]), normal)
 	return normal
 

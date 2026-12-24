@@ -8,6 +8,9 @@ const SIN := -1000  # sin decisión en ese evento con actor
 
 var _ref: WeakRef  # referencia débil a MotorEventos
 var _firma: int = -1
+var _sello := -1  # entradas, tamaño y diccionario de las decisiones en la última consulta (atajo de memo al reproducir)
+var _n_dec := -1
+var _dec: Variant = null
 var _hay := false
 var _vec := PackedInt32Array()  # decisión de cada evento con actor con que se armó _lista
 var _mapa: Dictionary = {}  # actor -> relación
@@ -41,7 +44,16 @@ func memo() -> Array[Dictionary]:
 	## Lista de relaciones memoizada y compartida (no se debe modificar).
 	var ev: MotorEventos = _ref.get_ref()
 	var _m: MotorTurno = ev._ref.get_ref()
-	var dec: Dictionary = _m.estado.decisiones
+	var e := _m.estado
+	var dec: Dictionary = e.decisiones
+	# Al reproducir (motivos apagados) solo el motor cambia las decisiones: agregar una anota su entrada y quitarla cambia el tamaño, así que
+	# con las mismas entradas y el mismo tamaño no cambiaron y no hace falta el hash (~7 us con 130 decisiones). En vivo, el hash de siempre.
+	var sello := e.entradas.size()
+	if sello == _sello and dec.size() == _n_dec and not _m.fx.motivos_activos and is_same(dec, _dec):
+		return _lista
+	_sello = sello
+	_n_dec = dec.size()
+	_dec = dec
 	var firma := dec.hash()
 	if firma != _firma:
 		_firma = firma
