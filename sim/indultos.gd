@@ -140,7 +140,12 @@ func _llega(_m: MotorTurno, c: Dictionary, s: Dictionary, sem: int) -> void:
 
 func _eliminado(_m: MotorTurno, r: Dictionary) -> bool:
 	## ¿Aprobaste la reforma que elimina el indulto?
-	return (r["cartas_que_lo_eliminan"] as Array).any(func(id: String) -> bool: return RegistroLeyes.aprobadas(_m).any(func(l: Dictionary) -> bool: return String(l["carta_id"]) == id))
+	var reg := _m.estado.registro_acciones
+	for k in _m.mod.reg_idx.posiciones(reg, "votacion"):
+		var d: Dictionary = reg[k]["detalle"]
+		if bool(d.get("aprobada", false)) and (r["cartas_que_lo_eliminan"] as Array).has(String(d.get("carta", ""))):
+			return true
+	return false
 
 
 func _abrir(_m: MotorTurno, s: Dictionary, id: String, segunda: bool, sem: int) -> void:
