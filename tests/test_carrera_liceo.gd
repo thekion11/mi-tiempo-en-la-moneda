@@ -132,6 +132,7 @@ func _init() -> void:
 	_paes_adulto(datos)
 	_datos(cat, lic)
 	_vida_completa(datos)
+	_convertir(datos)
 	print("test_carrera_liceo: ", "OK" if _fallos == 0 else "FALLO (%d)" % _fallos)
 	quit(1 if _fallos > 0 else 0)
 
@@ -348,3 +349,19 @@ func _vida_completa(datos: Dictionary) -> void:
 		_check(CarreraEpilogo.logros(CarreraEpilogo.con_gobierno(r, "fin_mandato"), datos["carrera_vida"]).has("vida_sala_moneda") == (String(v.st["fin"]) == "presidencia"), "«De la sala a La Moneda» al gobernar")
 	print("vidas desde el liceo: %d ecos vistos en 12 vidas, %d centros de estudiantes ganados, %d rivales del patio" % [ecos, ceal, reencuentros])
 	_check(ecos >= 6 and ceal >= 3 and reencuentros >= 6, "el pasado vuelve: ecos, logros y rival")
+
+
+func _convertir(datos: Dictionary) -> void:
+	## (8) Una carrera guardada a medias con la versión anterior (3, datos de main 0a859c2) se convierte: cada entrada vuelve a
+	## aplicarse; si una ya no calza (un evento que no llegó), se descarta como antes.
+	var g: Dictionary = Datos.leer_json("res://tests/fixtures/carrera_v3.json")
+	_check(String(g["huella"]) != FlujoCarrera.huella(datos), "la carrera guardada es de otros datos")
+	var v := CarreraGuardado.reproducir(datos["carrera_vida"], datos["coalicion"], g, datos["carrera_liceo"], true)
+	_check(v != null and v.entradas.size() == (g["entradas"] as Array).size(), "la carrera de la versión 3 se convierte entera")
+	var g2 := g.duplicate(true)
+	for e in g2["entradas"]:
+		if String(e["tipo"]) == "v_decision":
+			e["evento"] = "no_existe"
+			break
+	_check(CarreraGuardado.reproducir(datos["carrera_vida"], datos["coalicion"], g2, datos["carrera_liceo"], true) == null, "una entrada que no calza la descarta")
+

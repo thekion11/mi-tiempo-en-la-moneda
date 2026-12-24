@@ -49,68 +49,72 @@ static func valido(g: Variant) -> bool:
 	return (g["entradas"] as Array).all(func(e: Variant) -> bool: return entrada_valida(e))
 
 
-static func reproducir(cat: Dictionary, partidos: Array, g: Dictionary, liceo: Dictionary = {}) -> CarreraVida:
+static func reproducir(cat: Dictionary, partidos: Array, g: Dictionary, liceo: Dictionary = {}, estricto: bool = false) -> CarreraVida:
 	## Reconstruye la vida exacta desde semilla + inicio + entradas (null si el guardado no es válido). `partidos`: los mismos ids
 	## o fichas de data/coalicion.json con que se creó la vida; `liceo`: data/carrera_liceo.json si la vida empezó en el liceo.
+	## `estricto`: null si alguna entrada ya no se puede aplicar (convierte un guardado hecho con los datos de otra versión).
 	if not valido(g):
 		return null
 	var v := CarreraVida.crear(cat, partidos, int(g["semilla"]), g["inicio"], liceo)
 	for e in g["entradas"]:
+		var r: Dictionary = {}
 		match String(e["tipo"]):
 			"v_semestre":
-				v.avanzar_semestre(String(e["foco"]))
+				r = v.avanzar_semestre(String(e["foco"]))
 			"v_estudiar":
-				v.estudiar(String(e["carrera"]), String(e["institucion"]), String(e["pago"]))
+				r = v.estudiar(String(e["carrera"]), String(e["institucion"]), String(e["pago"]))
 			"v_trabajo":
-				v.tomar_trabajo(String(e["id"]))
+				r = v.tomar_trabajo(String(e["id"]))
 			"v_afiliar":
-				v.afiliar(String(e["partido"]))
+				r = v.afiliar(String(e["partido"]))
 			"v_decision":
-				v.decidir(String(e["evento"]), int(e["idx"]))
+				r = v.decidir(String(e["evento"]), int(e["idx"]))
 			"v_postular":
-				CarreraPolitica.postular(v, String(e["cargo"]))
+				r = CarreraPolitica.postular(v, String(e["cargo"]))
 			"v_campana":
-				CarreraPolitica.campana(v, String(e["accion"]))
+				r = CarreraPolitica.campana(v, String(e["accion"]))
 			"v_presidencial":
-				CarreraPresidencia.ir_a_presidencia(v, String(e["via"]))
+				r = CarreraPresidencia.ir_a_presidencia(v, String(e["via"]))
 			"v_mudarse":
-				CarreraRed.mudarse(v, String(e["region"]), int(e.get("distrito", 0)))
+				r = CarreraRed.mudarse(v, String(e["region"]), int(e.get("distrito", 0)))
 			"v_renunciar":
-				CarreraPolitica.renunciar(v)
+				r = CarreraPolitica.renunciar(v)
 			"v_primaria":
-				CarreraPolitica.primaria(v, String(e["cargo"]))
+				r = CarreraPolitica.primaria(v, String(e["cargo"]))
 			"v_votar":
-				CarreraMandato.votar(v, String(e["ley"]), String(e["voto"]))
+				r = CarreraMandato.votar(v, String(e["ley"]), String(e["voto"]))
 			"v_comision":
-				CarreraMandato.elegir_comision(v, String(e["id"]))
+				r = CarreraMandato.elegir_comision(v, String(e["id"]))
 			"v_proyecto":
-				CarreraMandato.elegir_proyecto(v, String(e["id"]))
+				r = CarreraMandato.elegir_proyecto(v, String(e["id"]))
 			"v_nombramiento":
-				CarreraGobierno.responder(v, String(e["respuesta"]))
+				r = CarreraGobierno.responder(v, String(e["respuesta"]))
 			"v_interpelacion":
-				CarreraGobierno.interpelar(v, String(e["respuesta"]))
+				r = CarreraGobierno.interpelar(v, String(e["respuesta"]))
 			"v_adp":
-				CarreraAdp.postular(v, String(e["servicio"]))
+				r = CarreraAdp.postular(v, String(e["servicio"]))
 			"v_empresa":
-				CarreraPrivado.empresa(v, String(e["accion"]))
+				r = CarreraPrivado.empresa(v, String(e["accion"]))
 			"v_interna":
-				CarreraPartido.competir(v, String(e["cargo"]))
+				r = CarreraPartido.competir(v, String(e["cargo"]))
 			"v_fundar":
-				CarreraPartido.fundar(v, String(e["nombre"]), String(e["sigla"]), String(e["orientacion"]))
+				r = CarreraPartido.fundar(v, String(e["nombre"]), String(e["sigla"]), String(e["orientacion"]))
 			"v_retirarse":
-				CarreraEpilogo.retirarse(v)
+				r = CarreraEpilogo.retirarse(v)
 			"v_liceo_inicio":
-				CarreraLiceo.elegir_tipo(v, String(e["tipo_liceo"]))
+				r = CarreraLiceo.elegir_tipo(v, String(e["tipo_liceo"]))
 			"v_liceo_decision":
-				CarreraLiceo.decidir(v, String(e["evento"]), int(e["idx"]))
+				r = CarreraLiceo.decidir(v, String(e["evento"]), int(e["idx"]))
 			"v_liceo_respuesta":
-				CarreraLiceoPaes.responder(v, String(e["pregunta"]), int(e["idx"]))
+				r = CarreraLiceoPaes.responder(v, String(e["pregunta"]), int(e["idx"]))
 			"v_liceo_semestre":
-				CarreraLiceo.cerrar_semestre(v, String(e["foco"]))
+				r = CarreraLiceo.cerrar_semestre(v, String(e["foco"]))
 			"v_liceo_ceal":
-				CarreraLiceoPaes.ceal(v, String(e["rol"]), String(e["propuesta"]), String(e["gesto"]))
+				r = CarreraLiceoPaes.ceal(v, String(e["rol"]), String(e["propuesta"]), String(e["gesto"]))
 			"v_paes":
-				CarreraLiceoPaes.rendir(v, String(e["electiva"]))
+				r = CarreraLiceoPaes.rendir(v, String(e["electiva"]))
 			"v_graduar":
-				CarreraLiceo.graduar(v, int(e["idx"]))
+				r = CarreraLiceo.graduar(v, int(e["idx"]))
+		if estricto and not bool(r.get("ok", false)):
+			return null
 	return v

@@ -58,6 +58,7 @@ func _correr() -> void:
 		await _jugar(main, "%s%s" % [modo[0], " grande" if modo[1] else ""])
 	Ajustes.texto_grande = false
 	Idioma.aplicar("es")
+	await _convertida(main)
 	print("test_carrera_liceo_ui: %d pantallas revisadas" % _pantallas)
 	print("test_carrera_liceo_ui: ", "OK" if _fallos == 0 else "FALLO (%d)" % _fallos)
 	quit(1 if _fallos > 0 else 0)
@@ -157,3 +158,22 @@ func _jugar(main: Node, ctx: String) -> void:
 	main.mostrar_menu()
 	await _cuadros(2)
 	FlujoCarrera.borrar(Ajustes.ranura)
+
+
+func _convertida(main: Node) -> void:
+	## «Continuar» con una carrera guardada a medias en la versión 3 (otros datos): se convierte, se guarda con la huella nueva y avisa.
+	var ruta := FlujoCarrera.ruta(Ajustes.ranura)
+	DirAccess.copy_absolute(ProjectSettings.globalize_path("res://tests/fixtures/carrera_v3.json"), ProjectSettings.globalize_path(ruta))
+	main.mostrar_menu()
+	await _cuadros(2)
+	_check(FlujoCarrera.continuar(main), "«Continuar» con una carrera de la versión 3")
+	await _cuadros(3)
+	var q: Variant = main._pantalla
+	_check(q is PantallaCarrera and q.vida != null, "la carrera de la versión 3 se abre convertida, no se descarta")
+	var g: Variant = Datos.leer_json(ruta)
+	_check(g is Dictionary and String(g["huella"]) == FlujoCarrera.huella(main.datos), "queda guardada con la huella nueva")
+	_check(FileAccess.file_exists("user://carrera_version_anterior.json"), "la de antes queda de respaldo")
+	main.mostrar_menu()
+	await _cuadros(2)
+	FlujoCarrera.borrar(Ajustes.ranura)
+

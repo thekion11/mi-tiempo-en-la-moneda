@@ -254,6 +254,7 @@ const TEXTOS := {
 	"capital_carta_insuficiente": "Te falta capital político para esta carta: júntalo (se recupera cada semana) o elige una que no lo gaste.",
 	"pa_insuficiente": "No te alcanzan los movimientos: termina la semana, delega la carta o elige una más barata.",
 	"ya_ejecutada": "Esa meta ya está en marcha: espera a que termine.",
+	"version_invalida": "Esa versión de la reforma no existe: elige una sola reelección o sin límite.",
 	"region_invalida": "Esa región no sirve para esta carta: toca otra región en el mapa.",
 	"fuera_de_previa": "Las candidaturas parlamentarias se inscriben solo en la etapa previa, antes de la campaña.",
 	"inscripcion_cerrada": "La inscripción de candidaturas cerró el 18 de agosto (Servel): sigue preparando tus listas con cartas hasta la campaña.",

@@ -128,13 +128,16 @@ jobs:
   nativo:
     # Extensión nativa opcional (nativo/, docs/NATIVO.md): se compila para Linux y las mismas partidas deben dar exactamente lo mismo
     # con y sin la ruta C++. Los trabajos «pruebas» y «fuzz» corren sin la extensión (la ruta GDScript, la de web), así se prueban las dos.
-    # test_rendimiento corre aquí y no en «pruebas»: su tope (1,4 ms por turno) se mide con la extensión, como lo juega quien instala el juego.
+    # test_rendimiento corre aquí y no en «pruebas»: mide con la extensión, como lo juega quien instala el juego. La velocidad se compara con
+    # main en esta misma máquina (tools/comparar_velocidad.py; dueño, 24-dic-2026: «cambia la prueba»); la meta de 2,0 ms se informa.
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
       GODOT_VERSION: "4.7.2-stable"
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2  # el primer padre es main: en un PR, el main con que se prueba la unión; en main, el main de antes
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -163,10 +166,26 @@ jobs:
             XDG_DATA_HOME="$(mktemp -d)" tools/correr_prueba.sh 480 "/tmp/$t.log" godot --headless --path . -s "tests/$t.gd" || { echo "FALLO: $t"; exit 1; }
           done
           grep -q "ruta nativa de la prensa: sí" /tmp/test_nativo.log || { echo "La extensión no se cargó: test_nativo no comparó las dos rutas"; exit 1; }
-      - name: "Rendimiento con la extensión (test_rendimiento: tope de 1,4 ms por turno; no corre en «pruebas»)"
+      - name: "Replay, instantánea y cachés con la extensión (test_rendimiento; informa la meta de 2,0 ms por semana; no corre en «pruebas»)"
         run: |
           XDG_DATA_HOME="$(mktemp -d)" tools/correr_prueba.sh 480 /tmp/test_rendimiento.log godot --headless --path . -s tests/test_rendimiento.gd || { echo "FALLO: test_rendimiento"; exit 1; }
           grep -q "ruta nativa: sí" /tmp/test_rendimiento.log || { echo "test_rendimiento no usó la extensión"; exit 1; }
+      - name: "Velocidad frente a main en esta misma máquina (falla si el cambio es más lento por sobre el ruido)"
+        run: |
+          git worktree add --detach /tmp/main HEAD^1
+          # el mismo medidor en los dos lados; la extensión de main se recompila solo si el cambio toca el C++
+          cp tests/medir_velocidad.gd /tmp/main/tests/
+          mkdir -p /tmp/main/nativo/bin
+          cp nativo/nucleo.gdextension /tmp/main/nativo/
+          if git diff --quiet HEAD^1 HEAD -- nativo tools/nativo; then
+            cp nativo/bin/* /tmp/main/nativo/bin/
+          else
+            cp -r nativo/godot-cpp /tmp/main/nativo/
+            bash /tmp/main/tools/nativo/compilar.sh linux template_debug
+          fi
+          cp -r .godot /tmp/main/
+          godot --headless --import --path /tmp/main > /tmp/import_main.log 2>&1 || true
+          python3 tools/comparar_velocidad.py /tmp/main .
 
   regresion_visual:
     runs-on: ubuntu-latest

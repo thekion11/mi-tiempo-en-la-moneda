@@ -184,7 +184,8 @@ godot --headless --path . -s tests/test_escenas.gd
 godot --headless --path . -s tests/test_accesibilidad.gd
 godot --headless --path . -s tests/test_instantanea.gd         # caché de carga válida, vieja o dañada
 godot --headless --path . -s tests/test_carga_rapida.gd
-godot --headless --path . -s tests/test_rendimiento.gd         # turno < 1 ms y carga < 100 ms
+godot --headless --path . -s tests/test_rendimiento.gd         # replay e instantánea idénticos y carga < 100 ms; informa la meta de 2,0 ms por semana
+python3 tools/comparar_velocidad.py <carpeta_de_main> .               # velocidad: el cambio contra main en la misma máquina (§VM); es lo que bloquea en el CI
 godot --headless --path . -s tests/montecarlo.gd -- 200        # informe de balance
 xvfb-run -a godot --path . --rendering-method gl_compatibility --resolution 390x844 -s tests/medir_memoria.gd   # informe de RAM por pantalla
 xvfb-run -a godot --path . --rendering-method gl_compatibility --resolution 390x844 -s tests/medir_cuadros.gd   # llamadas de dibujo por escena

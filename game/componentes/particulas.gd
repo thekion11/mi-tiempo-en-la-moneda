@@ -7,6 +7,8 @@ extends Control
 ## al cumplir una meta de legado de la campaña). «ceniza»: motas grises escasas y lentas en un final malo (ActosFin).
 ## Con Ajustes › Animaciones apagado o en modo headless no se dibuja ni procesa nada.
 
+const SUELTO := "confeti_suelto"  # grupo de lo que se lanza sobre toda la pantalla con `lanzar`
+
 var modo: String = "motas"  # "motas" | "confeti"
 var cantidad: int = 22
 var duracion: float = 3.2  # confeti: segundos emitiendo; luego se apaga solo
@@ -130,7 +132,17 @@ static func lanzar(arbol: SceneTree, p_estilo: String, p_cantidad: int, p_duraci
 	conf.estilo = p_estilo
 	conf.cantidad = p_cantidad
 	conf.duracion = p_duracion
+	conf.add_to_group(SUELTO)
 	arbol.root.add_child(conf)
+
+
+static func apagar(arbol: SceneTree) -> void:
+	## El confeti suelto que siga cayendo se desvanece: el jugador ya pasó a otra cosa.
+	for c in arbol.get_nodes_in_group(SUELTO):
+		c.remove_from_group(SUELTO)
+		var tw := (c as Node).create_tween()
+		tw.tween_property(c, "modulate:a", 0.0, 0.35)
+		tw.tween_callback((c as Node).queue_free)
 
 
 static func revisar_legado(arbol: SceneTree, estado: EstadoSimulacion) -> bool:

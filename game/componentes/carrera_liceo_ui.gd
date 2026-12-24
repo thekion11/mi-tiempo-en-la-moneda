@@ -309,3 +309,52 @@ static func reencuentro(v: CarreraVida, rival: String) -> String:
 	if not CarreraLiceo.desde_liceo(v) or not (v.st["flags"] as Array).any(func(f: String) -> bool: return f.begins_with("liceo_ceal")):
 		return ""
 	return tx("ceal.reencuentro", v).replace("{rival}", rival)
+
+
+static func tarjetas(p: PantallaCarrera) -> Array:
+	## §R24: las tarjetas del liceo en orden, cada una [hijos, borde]; un texto suelto es la nota al pie.
+	var vida := p.vida
+	var oro := Tema.ORO
+	var nada := Color(0, 0, 0, 0)
+	if p.anuario:
+		return [[anuario(p), oro]]
+	var L: Dictionary = vida.st["liceo"]
+	match String(L["fase"]):
+		"infancia":
+			return [[escena(p), oro]]
+		"graduacion":
+			return [[graduacion(p), oro], [libreta(vida), nada]]
+	var out: Array = [[libreta(vida), nada]]
+	if String(L["evento"]) != "":
+		out.append([escena(p), oro])
+	if String(L["pregunta"]) != "":
+		out.append([pregunta(p, String(L["pregunta"]), tx("clase.titulo", vida)), oro])
+	elif int(L["ultima"].get("sem", -1)) == int(L["sem"]) and not (L["paes"].get("preguntas", []) as Array).has(String(L["ultima"]["id"])):
+		out.append([[FilasUI.titulo(tx("clase.titulo", vida))] + explicacion(vida), nada])
+	if int(L["sem"]) == int(vida.cat_liceo["ceal"]["semestre"]):
+		out.append([CarreraLiceoPaesUI.ceal(p), oro])
+	if int(L["sem"]) == int(vida.cat_liceo["paes"]["semestre"]):
+		out.append([CarreraLiceoPaesUI.paes(p), oro])
+	out.append([puntajes(vida), nada])
+	out.append([focos(p), nada])
+	out.append(tx("nota", vida))
+	return out
+
+
+static func identidad(p: PantallaCarrera) -> Array[Control]:
+	## §R24: la cabecera del liceo: tu cara a la edad de ahora, tu nombre y «curso · edad · semestre» (sin la línea de vida de los 18 a los 40).
+	var v := p.vida
+	var nombre := String(v.inicio["nombre"])
+	var fila := HBoxContainer.new()
+	fila.name = "Identidad"
+	fila.add_theme_constant_override("separation", 12)
+	fila.add_child(CarreraCabecera.marco(CarreraCabecera.rostro("jugador|" + nombre, CarreraLiceo.edad(v), 2 if Tema.pantalla_baja() else 3, "medio", "contento"), false))
+	var col := FilasUI.col(1)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	col.add_child(Tema.etiqueta(nombre if nombre != "" else Idioma.t("Tu carrera"), 22, Tema.TEXTO, true))
+	var sem := Tema.etiqueta_corta(cabecera(v), 13, Tema.ORO, false, 600)
+	sem.name = "Semestre"
+	col.add_child(sem)
+	fila.add_child(col)
+	return [fila]

@@ -42,16 +42,25 @@ static func continuar(main: Node) -> bool:
 	if not FileAccess.file_exists(r):
 		return false
 	var g: Variant = Datos.leer_json(r)
-	if not (g is Dictionary) or String(g.get("huella", "")) != huella(main.datos) or not CarreraGuardado.valido(g):
+	var misma := g is Dictionary and String(g.get("huella", "")) == huella(main.datos)
+	# Con los datos de otra versión se convierte si cada entrada se puede volver a aplicar (estricto); si no, se descarta.
+	var v := CarreraGuardado.reproducir(main.datos["carrera_vida"], _partidos(main.datos), g, main.datos.get("carrera_liceo", {}), not misma) \
+			if g is Dictionary else null
+	if v == null:
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(r), ProjectSettings.globalize_path("user://carrera_descartada.json"))
 		main.mostrar_menu(Idioma.t("No se pudo continuar tu carrera: el guardado estaba dañado o es de otra versión del juego."))
 		return true
+	if not misma:  # §R24: queda guardada con la huella nueva; la de antes, como respaldo
+		DirAccess.copy_absolute(ProjectSettings.globalize_path(r), ProjectSettings.globalize_path("user://carrera_version_anterior.json"))
+		GuardadoPartida.escribir(JSON.stringify(v.exportar(huella(main.datos))), r, r + ".bak")
 	var p := PantallaCarrera.new()
 	p.datos = main.datos
-	p.vida = CarreraGuardado.reproducir(main.datos["carrera_vida"], _partidos(main.datos), g, main.datos.get("carrera_liceo", {}))
-	p.semilla = p.vida.semilla
+	p.vida = v
+	p.semilla = v.semilla
 	_conectar(main, p)
 	main._cambiar(p)
+	if not misma:
+		main._avisar_atras(Idioma.t("Tu carrera se pasó a la versión nueva del juego y sigue donde la dejaste."))
 	return true
 
 

@@ -70,6 +70,9 @@ func _ready() -> void:
 		_cola_eventos = DilemaEntrada.primero(motor.ultimos_eventos)
 	_fiscal_bajo = motor.estado.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])  # el aviso fiscal solo sale al cruzar el umbral, no al armar la pantalla
 	_refrescar()
+	var sa := SucesionCarrera.aviso(motor)  # §R22: la campaña tras el salto parte contando los años que pasaron
+	if not sa.is_empty():
+		_avisar(Idioma.t(String(sa["texto"])).replace("{n}", str(sa["n"])).replace("{anio}", str(sa["anio"])))
 	PrimeraVez.callar_paneles = Tutorial.debe_mostrar() and motor.estado.etapa in ["campana", "previa"] and motor.estado.turno_actual == 1  # §R9: el primer día, una sola guía
 	if PrimeraVez.callar_paneles:
 		var tut := Tutorial.new()
@@ -206,8 +209,8 @@ func _jugar() -> void:
 	var n_reg := motor.estado.registro_acciones.size()
 	var antes := motor.estado.indicadores.duplicate()
 	var vuelo := ManoVuelo.datos(motor, _sel, _mano)  # la carta elegida (y dónde está) antes de que salga de la mano
-	_mano_tocada = false
-	var r := motor.jugar_carta(_sel, "", _region)
+	if HojaReeleccion.interceptar(motor, String(vuelo.get("carta", {}).get("id", "")), _capa, _jugar): return  # §R19: la reforma pregunta qué reelección
+	_mano_tocada = false; var r := motor.jugar_carta(_sel, "", _region)
 	if not bool(r["ok"]):
 		Feedback.sonar("error")
 		_avisar(Razones.texto(r))
@@ -372,7 +375,8 @@ func _abrir_panel(cual: String) -> void:
 	if cual == "mapa":
 		if antes != "mapa": TransicionVista.entrar(_mapa, Vector2.ZERO)  # el mapa se funde; mano y botones no se mueven
 		return
-	_zona_panel.offset_bottom = -66.0 if cual == "gabinete" and not horizontal else 0.0  # con Gabinete, la fila de Jugar/avanzar queda en su sitio
+	var pie := (_btn_deleg.get_parent().get_parent() as Control).get_combined_minimum_size().y  # la fila de botones: 66 px, 58 en pantalla baja (con 66 fijos asomaba el Corrector)
+	_zona_panel.offset_bottom = -pie if cual == "gabinete" and not horizontal else 0.0  # con Gabinete, la fila de Jugar/avanzar queda en su sitio
 	if reusar:
 		TransicionVista.panel(_zona_panel.get_child(-1), antes, cual)
 		return

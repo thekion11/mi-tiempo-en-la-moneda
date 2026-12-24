@@ -14528,6 +14528,10 @@ msgstr "Career mode: from age 18"
 msgid "No se pudo continuar tu carrera: el guardado estaba dañado o es de otra versión del juego."
 msgstr "Your career could not be resumed: the save was damaged or is from another version of the game."
 
+#: game/componentes/flujo_carrera.gd
+msgid "Tu carrera se pasó a la versión nueva del juego y sigue donde la dejaste."
+msgstr "Your career was moved to the new version of the game and picks up where you left it."
+
 #: game/pantallas/pantalla_carrera.gd
 msgid "Nombre y apellido"
 msgstr "First and last name"
@@ -18082,6 +18086,44 @@ msgstr "That promise ambition doesn't exist in this game: choose small, medium o
 msgid "La ambición de tus promesas se elige durante la campaña."
 msgstr "You choose how ambitious your promises are during the campaign."
 
+msgid "Al presentarla eliges qué reforma va al Congreso."
+msgstr "When you file it, you choose which reform goes to Congress."
+
+msgid "Llegas débil al final y el Congreso deroga tu reelección sin límite: toca la oposición."
+msgstr "You reach the end weak and Congress repeals your unlimited re-election: it is time for the opposition."
+
+msgid "Llegaste al tope de %d mandatos seguidos de tu reforma: toca la oposición."
+msgstr "You reached the limit of %d consecutive terms in your reform: it is time for the opposition."
+
+msgid "Versión elegida: %s."
+msgstr "Chosen version: %s."
+
+msgid "Cuesta además %s."
+msgstr "It also costs %s."
+
+msgid "La reforma queda vigente para los gobiernos que vienen. Hoy la Constitución no permite la reelección inmediata (art. 25)."
+msgstr "The reform stays in force for the governments that follow. Today the Constitution does not allow immediate re-election (art. 25)."
+
+msgid "REFORMA CONSTITUCIONAL"
+msgstr "CONSTITUTIONAL REFORM"
+
+msgid "Sin costo extra."
+msgstr "No extra cost."
+
+msgid "de aprobación"
+msgstr "of approval"
+
+msgid "de capital"
+msgstr "of capital"
+
+msgid "de cohesión"
+msgstr "of cohesion"
+
+msgid "y"
+msgstr "and"
+
+msgid "¿Qué reelección propones?"
+msgstr "Which re-election do you propose?"
 msgid "Contigo %d %%"
 msgstr "With you %d%%"
 
@@ -19227,3 +19269,164 @@ msgstr "Your high school"
 
 msgid "Modo carrera: desde el liceo o desde los 18 años"
 msgstr "Career mode: from high school or from age 18"
+msgid "Seguir tu carrera: romper con tu sector"
+msgstr "Continue your career: break with your side"
+
+msgid "Tu sector gobierna: pasar a la oposición es romper con él y le cuesta cohesión a tu partido."
+msgstr "Your side is in power: going into opposition means breaking with it, and it costs your party cohesion."
+msgid "Esa versión de la reforma no existe: elige una sola reelección o sin límite."
+msgstr "That version of the reform does not exist: choose a single re-election or no limit."
+
+msgid "Abre"
+msgstr "Unlocks"
+
+msgid "Abre el detalle."
+msgstr "Opens the details."
+
+msgid "Al terminar, cada programa desbloquea cartas y empuja la economía. Toca una tecnología para ver su detalle y sus conexiones; el ícono en su borde avisa que se conecta con otra rama."
+msgstr "When finished, each program unlocks cards and boosts the economy. Tap a technology to see its details and connections; the icon on its edge means it links to another branch."
+
+msgid "Bloqueada"
+msgstr "Locked"
+
+msgid "Bloqueada: toma %s"
+msgstr "Locked: takes %s"
+
+msgid "Cancelar no devuelve lo gastado y el avance se pierde."
+msgstr "Cancelling does not refund what was spent, and progress is lost."
+
+msgid "Cancelar programa"
+msgstr "Cancel program"
+
+msgid "Costo por semana"
+msgstr "Cost per week"
+
+msgid "Cupo libre"
+msgstr "Free slot"
+
+msgid "Disponible: toma %s"
+msgstr "Available: takes %s"
+
+msgid "En curso: faltan %s"
+msgstr "In progress: %s left"
+
+msgid "Faltan %s"
+msgstr "%s left"
+
+msgid "Habilidad «%s»: la tienes."
+msgstr "Skill “%s”: you have it."
+
+msgid "Habilidad «%s»: te falta (árbol de habilidades)."
+msgstr "Skill “%s”: you still need it (skill tree)."
+
+msgid "Investigar"
+msgstr "Research"
+
+msgid "Ir a la rama %s"
+msgstr "Go to the %s branch"
+
+msgid "No requiere nada antes."
+msgstr "Requires nothing first."
+
+msgid "Requiere"
+msgstr "Requires"
+
+msgid "Seguir investigando"
+msgstr "Keep researching"
+
+msgid "Sí, cancelar el programa"
+msgstr "Yes, cancel the program"
+
+msgid "En retiro"
+msgstr "Retired"
+
+msgid "En campaña a %s"
+msgstr "Running for %s"
+
+msgid "Estudias %s"
+msgstr "Studying %s"
+
+msgid "Sin trabajo"
+msgstr "No job"
+
+msgid "Dejaste el gobierno."
+msgstr "You left the government."
+
+msgid "Cómo estás"
+msgstr "How you are doing"
+
+msgid "cambio del último semestre"
+msgstr "change over the last semester"
+
+msgid "Sin cambio en el último semestre"
+msgstr "No change over the last semester"
+
+msgid "%s en el último semestre"
+msgstr "%s over the last semester"
+
+msgid "Tu vida: %d años, %d hitos."
+msgstr "Your life: age %d, %d milestones."
+
+msgid "Sin matrícula"
+msgstr "Not enrolled"
+
+msgid "Semestre %d de %d"
+msgstr "Semester %d of %d"
+
+msgid "Puedes inscribirte hoy"
+msgstr "You can register today"
+
+msgid "Inscripción a los %d"
+msgstr "Registration at age %d"
+
+msgid "Es de tu bloque"
+msgstr "From your bloc"
+
+msgid "Es de otro bloque"
+msgstr "From another bloc"
+
+msgid "Miras desde fuera"
+msgstr "Watching from outside"
+
+msgid "%d de %d contactos"
+msgstr "%d of %d contacts"
+
+msgid "Cuando quieras"
+msgstr "Whenever you like"
+
+msgid "Lo último en tu vida"
+msgstr "Latest in your life"
+
+msgid "Y %d más en «Tu historia»."
+msgstr "And %d more in “Your story”."
+
+msgid "Tienes que decidir"
+msgstr "You have to decide"
+
+msgid "Votación en sala"
+msgstr "Floor vote"
+
+msgid "Apoyo ciudadano"
+msgstr "Public support"
+
+msgid "Así vota tu bancada"
+msgstr "How your caucus votes"
+
+msgid "Segunda vuelta a %s"
+msgstr "Runoff for %s"
+
+msgid "Campaña a %s"
+msgstr "Campaign for %s"
+
+msgid "Resultado de la elección"
+msgstr "Election result"
+
+msgid "Llamada de La Moneda"
+msgstr "Call from La Moneda"
+
+msgid "Te citan a la sala"
+msgstr "Summoned to the floor"
+
+msgid "Camino a La Moneda"
+msgstr "On the way to La Moneda"
+
