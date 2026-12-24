@@ -171,6 +171,9 @@ func _tarjeta(e: Dictionary) -> Control:
 		d.max_lines_visible = 3  # tarjetas compactas: la descripción entera está en la ficha
 		d.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		cab.add_child(d)
+	var dil := DilemaEntrada.linea(e)  # §C5-4: la decisión con la que abre
+	if dil != null:
+		cab.add_child(dil)
 	if pestana == "importados":
 		cab.add_child(Tema.etiqueta(AVISO_COMUNIDAD, 11, Tema.CREMA))
 	var mb := MarginContainer.new()

@@ -1,0 +1,2968 @@
+[
+ {
+  "id": "evt_cad_rec_invierno",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Primer invierno en viviendas de emergencia",
+  "descripcion": "Llegó la lluvia y las casas provisorias se llueven. Los vecinos muestran las goteras en televisión.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "naturaleza",
+  "opciones": [
+   {
+    "texto": "Reparar techos y aislar antes del próximo temporal",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1.5
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_rec_ano",
+     "semanas": 14
+    }
+   },
+   {
+    "texto": "Trasladar a las familias a arriendos pagados por el Estado",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -3
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 2
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_rec_ano",
+     "semanas": 14
+    }
+   },
+   {
+    "texto": "Pedir a los municipios que se hagan cargo",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -2
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_rec_ano",
+     "semanas": 12
+    }
+   }
+  ],
+  "ramas": [
+   {
+    "si": {
+     "ind": "fiscal",
+     "bajo": 26
+    },
+    "evento": "evt_cad_rec_paralizada"
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_rec_paralizada",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Paran las obras de la reconstrucción",
+  "descripcion": "Las constructoras dejaron de trabajar porque el Estado les debe tres meses. En las casas a medio hacer ya creció el pasto.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "naturaleza",
+  "opciones": [
+   {
+    "texto": "Pagar la deuda recortando otros proyectos",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": -3
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_rec_ano",
+     "semanas": 14
+    }
+   },
+   {
+    "texto": "Buscar a otra empresa que termine",
+    "efectos": [
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 3
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ],
+    "riesgo": {
+     "prob": 0.4,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -2
+      },
+      {
+       "ind": "riesgo_ejecucion",
+       "delta": 3
+      }
+     ]
+    },
+    "cadena": {
+     "evento": "evt_cad_rec_ano",
+     "semanas": 16
+    }
+   },
+   {
+    "texto": "Entregar materiales para que cada familia construya",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_rec_ano",
+     "semanas": 12
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_rec_ano",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Un año del terremoto",
+  "descripcion": "Hay ceremonia, cámaras y familias que siguen esperando. Te toca hablar frente a ellas.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "naturaleza",
+  "opciones": [
+   {
+    "texto": "Entregar las llaves de un barrio nuevo",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 3
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "viviendas_anio",
+      "delta": 1500
+     }
+    ]
+   },
+   {
+    "texto": "Leer la lista de lo que falta, con fechas",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Crear un fondo permanente para catástrofes",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -3
+     },
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ]
+   }
+  ],
+  "ramas": [
+   {
+    "si": {
+     "ind": "aprobacion",
+     "bajo": 38
+    },
+    "evento": "evt_cad_rec_ano_rabia"
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_rec_ano_rabia",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Un año del terremoto: te reciben con carteles",
+  "descripcion": "En el acto de aniversario las familias dan vuelta las sillas y levantan carteles con la fecha en que les prometiste casa.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "naturaleza",
+  "opciones": [
+   {
+    "texto": "Dejar el discurso y sentarte a escuchar",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 2
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "texto": "Firmar ahí mismo un plazo con multa",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 2
+     }
+    ],
+    "riesgo": {
+     "prob": 0.35,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -3
+      }
+     ]
+    }
+   },
+   {
+    "texto": "Suspender el acto y volver a Santiago",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -3
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_cobre_mesa",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "La mesa del cobre entrega su propuesta",
+  "descripcion": "Gremios, mineras y gobierno llegaron a tres ideas. Ninguna deja contentos a todos.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "economia",
+  "opciones": [
+   {
+    "texto": "Proteger los empleos con cursos y turnos cortos",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_cobre_repunte",
+     "semanas": 14
+    }
+   },
+   {
+    "texto": "Bajar impuestos a las mineras medianas por un año",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_cobre_repunte",
+     "semanas": 14
+    }
+   },
+   {
+    "texto": "Guardar la propuesta y esperar el precio",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -1.5
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_cobre_repunte",
+     "semanas": 12
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_cobre_paro",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Paro en las comunas mineras",
+  "descripcion": "Cerraron dos faenas y el comercio bajó las cortinas. La ruta al puerto está cortada desde la madrugada.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "economia",
+  "opciones": [
+   {
+    "texto": "Viajar con un plan de empleo de emergencia",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 2
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_cobre_repunte",
+     "semanas": 12
+    }
+   },
+   {
+    "texto": "Mandar a la policía a despejar la ruta",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -2
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ],
+    "riesgo": {
+     "prob": 0.4,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -3
+      },
+      {
+       "ind": "cohesion",
+       "delta": -2
+      }
+     ]
+    },
+    "cadena": {
+     "evento": "evt_cad_cobre_repunte",
+     "semanas": 12
+    }
+   },
+   {
+    "texto": "Negociar solo con los alcaldes",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_cobre_repunte",
+     "semanas": 12
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_cobre_repunte",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "El cobre repunta",
+  "descripcion": "El precio volvió a subir y entra plata que nadie esperaba. Todos tienen una idea para gastarla.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "economia",
+  "opciones": [
+   {
+    "texto": "Reponer el fondo de ahorro",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 4
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5
+     }
+    ]
+   },
+   {
+    "texto": "Invertir en las comunas que lo pasaron mal",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 2.5
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Partir una refinería propia para depender menos",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1.5
+     }
+    ],
+    "diferido": {
+     "semanas": 26,
+     "efectos": [
+      {
+       "ind": "fiscal",
+       "delta": 3
+      },
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      }
+     ],
+     "texto": "La refinería parte sus pruebas y el norte lo celebra."
+    }
+   }
+  ],
+  "ramas": [
+   {
+    "si": {
+     "ind": "fiscal",
+     "bajo": 26
+    },
+    "evento": "evt_cad_cobre_nota"
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_cobre_nota",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Le bajan la nota a la deuda de Chile",
+  "descripcion": "El cobre no se recuperó a tiempo y una clasificadora rebajó la nota del país. Endeudarse será más caro.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "economia",
+  "opciones": [
+   {
+    "texto": "Presentar un plan de ahorro con metas públicas",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 3
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -2
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "texto": "Vender edificios y autos que el Estado no usa",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Decir que la clasificadora se equivoca",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     }
+    ],
+    "riesgo": {
+     "prob": 0.5,
+     "efectos": [
+      {
+       "ind": "fiscal",
+       "delta": -3
+      },
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_hosp_pasillo",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Pacientes en el pasillo",
+  "descripcion": "Un video muestra a personas mayores en camillas, en el pasillo, por segunda noche. Lo vio todo el país.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "ministerio",
+  "opciones": [
+   {
+    "texto": "Arrendar camas a clínicas privadas",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -3
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1.5
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_hosp_equipo",
+     "semanas": 8
+    }
+   },
+   {
+    "texto": "Llamar a turnos extra y pagarlos bien",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_hosp_equipo",
+     "semanas": 8
+    }
+   },
+   {
+    "texto": "Buscar a quien grabó el video",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -3
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_hosp_equipo",
+     "semanas": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_hosp_equipo",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "El equipo médico pone plazo",
+  "descripcion": "Doctoras, enfermeros y técnicos firman una carta: si nada cambia en un mes, renuncian juntos.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "ministerio",
+  "opciones": [
+   {
+    "texto": "Firmar con ellos un plan de contratación",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_hosp_final",
+     "semanas": 14
+    }
+   },
+   {
+    "texto": "Construir un ala nueva",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -3
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_hosp_final",
+     "semanas": 18
+    }
+   },
+   {
+    "texto": "Aceptar las renuncias y traer reemplazos",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ],
+    "riesgo": {
+     "prob": 0.5,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -3
+      }
+     ]
+    },
+    "cadena": {
+     "evento": "evt_cad_hosp_final",
+     "semanas": 12
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_hosp_final",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "El hospital sale en las noticias, y es buena",
+  "descripcion": "Bajó la espera en urgencias y el mismo pasillo del video está vacío. Alguien volvió a grabarlo.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "ministerio",
+  "opciones": [
+   {
+    "texto": "Llevar el mismo plan a otros tres hospitales",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -3
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 3
+     }
+    ]
+   },
+   {
+    "texto": "Agradecer al equipo y no sacarte fotos",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Usarlo como ejemplo en tu próxima campaña",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 2.5
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ]
+   }
+  ],
+  "ramas": [
+   {
+    "si": {
+     "decision": {
+      "evento": "evt_cad_hosp_equipo",
+      "idx": 2
+     }
+    },
+    "evento": "evt_cad_hosp_cierre"
+   },
+   {
+    "si": {
+     "ind": "aprobacion",
+     "bajo": 38
+    },
+    "evento": "evt_cad_hosp_cierre"
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_hosp_cierre",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Cierran la urgencia por una noche",
+  "descripcion": "No quedó personal para el turno y la urgencia cerró hasta la mañana. La ciudad más cercana está a dos horas.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "ministerio",
+  "opciones": [
+   {
+    "texto": "Enviar un hospital de campaña esa misma noche",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Declarar emergencia sanitaria en la región",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -3
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1.5
+     }
+    ]
+   },
+   {
+    "texto": "Decir que fue un hecho puntual",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -3
+     }
+    ],
+    "riesgo": {
+     "prob": 0.5,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -2
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_dec_tribunal",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "El Tribunal escucha los alegatos",
+  "descripcion": "Tus abogados hablan veinte minutos. La otra parte lleva una maqueta y tres expertos.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "institucion",
+  "opciones": [
+   {
+    "texto": "Ofrecer un cambio antes del fallo",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_dec_final",
+     "semanas": 6
+    }
+   },
+   {
+    "texto": "Ir hasta el final",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ],
+    "riesgo": {
+     "prob": 0.45,
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -3
+      },
+      {
+       "ind": "aprobacion",
+       "delta": -1.5
+      }
+     ]
+    },
+    "cadena": {
+     "evento": "evt_cad_dec_final",
+     "semanas": 6
+    }
+   },
+   {
+    "texto": "Retirar el decreto",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -2
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_dec_filtran",
+     "semanas": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_dec_filtran",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Se filtran los correos del decreto",
+  "descripcion": "Los correos internos muestran que alguien avisó del problema dos meses antes. La prensa los publica por partes.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "institucion",
+  "opciones": [
+   {
+    "texto": "Publicarlos todos tú, de una vez",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_dec_final",
+     "semanas": 8
+    }
+   },
+   {
+    "texto": "Agradecer en público a quien avisó",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_dec_final",
+     "semanas": 8
+    }
+   },
+   {
+    "texto": "Buscar a quien los filtró",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -2
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_dec_final",
+     "semanas": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_dec_final",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "El decreto, segunda versión",
+  "descripcion": "Con todo lo aprendido, el texto nuevo está sobre tu escritorio. Esta vez sí lo leyó todo el gabinete.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "institucion",
+  "opciones": [
+   {
+    "texto": "Firmarlo con la Contraloría en la foto",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Mandarlo al Congreso como ley",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     }
+    ]
+   },
+   {
+    "texto": "Dejarlo morir en silencio",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 3
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1.5
+     }
+    ]
+   }
+  ],
+  "ramas": [
+   {
+    "si": {
+     "decision": {
+      "evento": "evt_cad_dec_filtran",
+      "idx": 2
+     }
+    },
+    "evento": "evt_cad_dec_burla"
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_dec_burla",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "El decreto se vuelve un chiste",
+  "descripcion": "Nadie encontró a quien filtró los correos, pero alguien imprimió uno en poleras. Se venden en el Paseo Ahumada.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "institucion",
+  "opciones": [
+   {
+    "texto": "Comprar una y mostrarla en televisión",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 2
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ],
+    "riesgo": {
+     "prob": 0.3,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -3
+      }
+     ]
+    }
+   },
+   {
+    "texto": "Escribir el decreto de nuevo, con quien avisó",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "texto": "Prohibir las poleras",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_fis_testigo",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Te citan a declarar como testigo",
+  "descripcion": "La Fiscalía quiere saber qué sabías y cuándo. Puedes declarar por escrito, pero todos miran si vas en persona.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "institucion",
+  "opciones": [
+   {
+    "texto": "Ir en persona y contestar todo",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 2.5
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_fis_acuerdo",
+     "semanas": 9
+    }
+   },
+   {
+    "texto": "Declarar por escrito",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_fis_acuerdo",
+     "semanas": 9
+    }
+   },
+   {
+    "texto": "Alegar que la investigación es política",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -2
+     }
+    ],
+    "riesgo": {
+     "prob": 0.45,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -2
+      },
+      {
+       "ind": "capital",
+       "delta": -2
+      }
+     ]
+    },
+    "cadena": {
+     "evento": "evt_cad_fis_acuerdo",
+     "semanas": 8
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_fis_acuerdo",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "La persona acusada ofrece hablar",
+  "descripcion": "A cambio de una pena menor, promete contar cómo se juntaba la plata. Tu coalición está nerviosa.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "institucion",
+  "opciones": [
+   {
+    "texto": "Decir que la justicia decida, sin llamadas",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": -2
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_fis_fallo",
+     "semanas": 12
+    }
+   },
+   {
+    "texto": "Presentar una ley de platas más estricta",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 2
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_fis_fallo",
+     "semanas": 12
+    }
+   },
+   {
+    "texto": "Reunir a tu coalición a puerta cerrada",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1.5
+     }
+    ],
+    "riesgo": {
+     "prob": 0.4,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -3
+      }
+     ]
+    },
+    "cadena": {
+     "evento": "evt_cad_fis_fallo",
+     "semanas": 10
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_fis_fallo",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Hay fallo en el caso de tu coalición",
+  "descripcion": "El tribunal condena a dos personas y absuelve al resto. Nadie de La Moneda aparece en la sentencia.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "institucion",
+  "opciones": [
+   {
+    "texto": "Pedir disculpas a nombre de la coalición",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 2
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "texto": "Expulsar a los condenados del partido",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.5
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "texto": "Celebrar que no hubo nadie de La Moneda",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ]
+   }
+  ],
+  "ramas": [
+   {
+    "si": {
+     "decision": {
+      "evento": "evt_cad_fis_acuerdo",
+      "idx": 2
+     }
+    },
+    "evento": "evt_cad_fis_audio"
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_fis_audio",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Aparece un audio de la reunión",
+  "descripcion": "Alguien grabó la reunión a puerta cerrada. Se escucha tu voz pidiendo «paciencia y silencio».",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "institucion",
+  "opciones": [
+   {
+    "texto": "Reconocer la frase y explicarla",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": -2
+     }
+    ]
+   },
+   {
+    "texto": "Entregar el audio completo a la Fiscalía",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": -3
+     }
+    ]
+   },
+   {
+    "texto": "Decir que está editado",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ],
+    "riesgo": {
+     "prob": 0.6,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -5
+      },
+      {
+       "ind": "capital",
+       "delta": -3
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_rep_juicio",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "El juicio contra el medio se vuelve en contra",
+  "descripcion": "Veinte medios publican el mismo reportaje en portada para apoyar al que demandaste.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "medios",
+  "opciones": [
+   {
+    "texto": "Retirar la demanda y dar una entrevista",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_rep_fuente",
+     "semanas": 5
+    }
+   },
+   {
+    "texto": "Seguir hasta la sentencia",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -2
+     }
+    ],
+    "riesgo": {
+     "prob": 0.5,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -2
+      },
+      {
+       "ind": "fiscal",
+       "delta": -1
+      }
+     ]
+    },
+    "cadena": {
+     "evento": "evt_cad_rep_fuente",
+     "semanas": 7
+    }
+   },
+   {
+    "texto": "Pedir una mesa sobre ética de la prensa",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_rep_fuente",
+     "semanas": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_rep_fuente",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Quien habló con la prensa pide protección",
+  "descripcion": "Trabaja en tu gobierno y teme perder su puesto. Te escribe una carta de tres páginas.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "medios",
+  "opciones": [
+   {
+    "texto": "Garantizar su trabajo por escrito",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_rep_final",
+     "semanas": 9
+    }
+   },
+   {
+    "texto": "Encargar una auditoría a lo que denunció",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_rep_final",
+     "semanas": 9
+    }
+   },
+   {
+    "texto": "Trasladarle a otra oficina",
+    "efectos": [
+     {
+      "ind": "cohesion",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -2
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_rep_final",
+     "semanas": 7
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_rep_final",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "El reportaje gana un premio",
+  "descripcion": "En la ceremonia mencionan tu respuesta como ejemplo de lo que un gobierno sí puede hacer.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "medios",
+  "opciones": [
+   {
+    "texto": "Ir a la ceremonia y aplaudir",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 2
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "texto": "Enviar una ley que proteja a quienes denuncian",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 2.5
+     }
+    ]
+   },
+   {
+    "texto": "Mandar saludos y seguir trabajando",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     }
+    ]
+   }
+  ],
+  "ramas": [
+   {
+    "si": {
+     "decision": {
+      "evento": "evt_cad_rep_fuente",
+      "idx": 2
+     }
+    },
+    "evento": "evt_cad_rep_libro"
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_rep_libro",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Quien denunció publica un libro",
+  "descripcion": "El capítulo siete se llama «La oficina sin ventanas» y habla de tu traslado. Se agota en una semana.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "medios",
+  "opciones": [
+   {
+    "texto": "Pedir disculpas y ofrecerle volver",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "texto": "No comentar libros",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -2
+     }
+    ]
+   },
+   {
+    "texto": "Responder con tu propia versión en una columna",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ],
+    "riesgo": {
+     "prob": 0.5,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -3
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_inc_volver",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Volver a donde estaba la casa",
+  "descripcion": "Las familias quieren reconstruir en el mismo lugar, al borde del bosque. Los expertos dicen que se volverá a quemar.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "naturaleza",
+  "opciones": [
+   {
+    "texto": "Reconstruir ahí, con cortafuegos y agua",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 2
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_inc_culpa",
+     "semanas": 7
+    }
+   },
+   {
+    "texto": "Trasladar el barrio a un terreno seguro",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -3
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "viviendas_anio",
+      "delta": 800
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_inc_culpa",
+     "semanas": 7
+    }
+   },
+   {
+    "texto": "Dejar que cada familia decida",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_inc_culpa",
+     "semanas": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_inc_culpa",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Fue intencional",
+  "descripcion": "La investigación encuentra tres focos y un terreno que ahora vale el doble. El dueño aportó a varias campañas.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "naturaleza",
+  "opciones": [
+   {
+    "texto": "Querellarse, caiga quien caiga",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 2
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_inc_verano",
+     "semanas": 16
+    }
+   },
+   {
+    "texto": "Prohibir construir por 30 años donde se quemó",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1.5
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_inc_verano",
+     "semanas": 16
+    }
+   },
+   {
+    "texto": "Esperar a la justicia sin opinar",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -1.5
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_inc_verano",
+     "semanas": 14
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_inc_verano",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Llega otro verano",
+  "descripcion": "Treinta y siete grados, viento y pasto seco. Esta vez hay torres de vigilancia y brigadas contratadas a tiempo.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "naturaleza",
+  "opciones": [
+   {
+    "texto": "Pasar la primera semana con las brigadas",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 2.5
+     }
+    ]
+   },
+   {
+    "texto": "Comprar aviones propios en vez de arrendar",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -4
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 2
+     }
+    ]
+   },
+   {
+    "texto": "Confiar en el plan y no tocar nada",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     }
+    ],
+    "riesgo": {
+     "prob": 0.25,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -3
+      },
+      {
+       "ind": "fiscal",
+       "delta": -1
+      }
+     ]
+    }
+   }
+  ],
+  "ramas": [
+   {
+    "si": {
+     "decision": {
+      "evento": "evt_cad_inc_culpa",
+      "idx": 2
+     }
+    },
+    "evento": "evt_cad_inc_repite"
+   },
+   {
+    "si": {
+     "decision": {
+      "evento": "evt_cad_inc_volver",
+      "idx": 2
+     }
+    },
+    "evento": "evt_cad_inc_repite"
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_inc_repite",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Se quema otra vez el mismo cerro",
+  "descripcion": "Las casas nuevas estaban sin permiso y sin grifos. Los vecinos dicen que lo avisaron en marzo.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "naturaleza",
+  "opciones": [
+   {
+    "texto": "Asumir la responsabilidad y rehacer el plan",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Cambiar a quien dirige las emergencias",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     },
+     {
+      "ind": "capital",
+      "delta": -2
+     }
+    ]
+   },
+   {
+    "texto": "Culpar a los municipios por los permisos",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -3
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_cib_rescate",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Piden un rescate por los datos",
+  "descripcion": "El mensaje da cinco días y viene con una muestra: tu propia ficha de salud.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "institucion",
+  "opciones": [
+   {
+    "texto": "No pagar y avisar a todo el país",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_cib_interno",
+     "semanas": 6
+    }
+   },
+   {
+    "texto": "Ganar tiempo negociando en secreto",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ],
+    "riesgo": {
+     "prob": 0.4,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -3
+      }
+     ]
+    },
+    "cadena": {
+     "evento": "evt_cad_cib_interno",
+     "semanas": 5
+    }
+   },
+   {
+    "texto": "Pagar y pedir silencio",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     }
+    ],
+    "riesgo": {
+     "prob": 0.6,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -4
+      },
+      {
+       "ind": "capital",
+       "delta": -2
+      }
+     ]
+    },
+    "cadena": {
+     "evento": "evt_cad_cib_interno",
+     "semanas": 5
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_cib_interno",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "La clave la vendió alguien de adentro",
+  "descripcion": "No hubo genios: un funcionario vendió su clave. Era «1234» y servía para nueve sistemas.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "institucion",
+  "opciones": [
+   {
+    "texto": "Cambiar todas las claves y contarlo sin vergüenza",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": -2
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_cib_final",
+     "semanas": 12
+    }
+   },
+   {
+    "texto": "Contratar un equipo de seguridad permanente",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": -3
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_cib_final",
+     "semanas": 12
+    }
+   },
+   {
+    "texto": "Despedir a la persona y cerrar el tema",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_cib_final",
+     "semanas": 10
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_cib_final",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Vuelven a atacar, y no entran",
+  "descripcion": "Diecisiete mil intentos en una noche. Todos los servicios siguieron en línea y nadie lo notó hasta el informe.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "institucion",
+  "opciones": [
+   {
+    "texto": "Ofrecer ayuda a los países vecinos",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Abrir una carrera pública de ciberseguridad",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 2
+     }
+    ]
+   },
+   {
+    "texto": "Guardar el dato para no tentar a nadie",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": 0.5
+     }
+    ]
+   }
+  ],
+  "ramas": [
+   {
+    "si": {
+     "decision": {
+      "evento": "evt_cad_cib_interno",
+      "idx": 2
+     }
+    },
+    "evento": "evt_cad_cib_caida"
+   },
+   {
+    "si": {
+     "decision": {
+      "evento": "evt_cad_cib_rescate",
+      "idx": 2
+     }
+    },
+    "evento": "evt_cad_cib_caida"
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_cib_caida",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Se caen los pagos de pensiones",
+  "descripcion": "Entraron por la misma puerta. Hay filas en los bancos y gente mayor que no cobró este mes.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "institucion",
+  "opciones": [
+   {
+    "texto": "Pagar en efectivo, puerta a puerta",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "texto": "Dar un anticipo a todos por igual",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -3
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1.5
+     }
+    ]
+   },
+   {
+    "texto": "Pedir una semana de paciencia",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_apa_cuenta",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Llega la cuenta de la luz",
+  "descripcion": "La empresa cobra la reparación en las boletas. En el norte suben un tercio, y nadie avisó.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "naturaleza",
+  "opciones": [
+   {
+    "texto": "Congelar el alza y revisar el contrato",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 2
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_apa_linea",
+     "semanas": 9
+    }
+   },
+   {
+    "texto": "Subsidiar la cuenta por seis meses",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -3
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1.5
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_apa_linea",
+     "semanas": 9
+    }
+   },
+   {
+    "texto": "Explicar que el alza es legal",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -3
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_apa_linea",
+     "semanas": 8
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_apa_linea",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "La línea nueva pasa por un humedal",
+  "descripcion": "Para que no se repita hace falta otra línea. El trazado barato cruza un humedal con flamencos y dos comunidades.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "naturaleza",
+  "opciones": [
+   {
+    "texto": "Rodear el humedal aunque tarde y cueste más",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -3
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1.5
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_apa_final",
+     "semanas": 18
+    }
+   },
+   {
+    "texto": "Consultar a las comunidades y seguir su acuerdo",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_apa_final",
+     "semanas": 20
+    }
+   },
+   {
+    "texto": "Construir por el camino corto",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -2
+     }
+    ],
+    "riesgo": {
+     "prob": 0.45,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -2
+      },
+      {
+       "ind": "capital",
+       "delta": -2
+      },
+      {
+       "ind": "riesgo_ejecucion",
+       "delta": 3
+      }
+     ]
+    },
+    "cadena": {
+     "evento": "evt_cad_apa_final",
+     "semanas": 12
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_apa_final",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Falla la subestación y nadie se entera",
+  "descripcion": "La misma pieza volvió a romperse. La línea nueva tomó la carga en dos segundos.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "naturaleza",
+  "opciones": [
+   {
+    "texto": "Mostrar los dos segundos en cadena nacional",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 2
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "texto": "Hacer lo mismo en el extremo sur",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -3
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 2.5
+     }
+    ]
+   },
+   {
+    "texto": "Invitar a quienes la construyeron a La Moneda",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ]
+   }
+  ],
+  "ramas": [
+   {
+    "si": {
+     "decision": {
+      "evento": "evt_cad_apa_linea",
+      "idx": 2
+     }
+    },
+    "evento": "evt_cad_apa_tribunal"
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_apa_tribunal",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Un tribunal detiene la línea a medio hacer",
+  "descripcion": "Las torres quedaron plantadas en el barro. Las comunidades ganaron el juicio y el norte sigue con una sola línea.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "naturaleza",
+  "opciones": [
+   {
+    "texto": "Pedir perdón y rehacer el trazado con ellas",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "texto": "Apelar hasta la Corte Suprema",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ],
+    "riesgo": {
+     "prob": 0.6,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -2
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ]
+    }
+   },
+   {
+    "texto": "Abandonar la obra",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_der_veda",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Nadie compra el pescado de la bahía",
+  "descripcion": "Los análisis salieron limpios, pero las caletas venden la mitad. Piden que alguien importante se coma una merluza en cámara.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "naturaleza",
+  "opciones": [
+   {
+    "texto": "Almorzar en la caleta, con cámaras",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 2
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_der_oferta",
+     "semanas": 8
+    }
+   },
+   {
+    "texto": "Comprar la pesca para los colegios",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1.5
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_der_oferta",
+     "semanas": 8
+    }
+   },
+   {
+    "texto": "Extender la veda por precaución",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -2
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": -1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_der_oferta",
+     "semanas": 7
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_der_oferta",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "La naviera ofrece un arreglo",
+  "descripcion": "Pagan ahora la mitad del daño si el Estado retira la demanda. Un juicio completo puede tardar años.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "naturaleza",
+  "opciones": [
+   {
+    "texto": "Aceptar y repartir la plata en las caletas",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_der_final",
+     "semanas": 14
+    }
+   },
+   {
+    "texto": "Seguir el juicio hasta cobrar todo",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_der_cobro",
+     "semanas": 22
+    }
+   },
+   {
+    "texto": "Pedir que además limpien los fondos marinos",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     }
+    ],
+    "riesgo": {
+     "prob": 0.35,
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1
+      },
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      }
+     ]
+    },
+    "cadena": {
+     "evento": "evt_cad_der_final",
+     "semanas": 16
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_der_final",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Vuelven los botes a la bahía",
+  "descripcion": "Es la primera temporada completa desde el derrame. En la caleta pintaron un bote con el nombre de tu gobierno, y no es un insulto.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "naturaleza",
+  "opciones": [
+   {
+    "texto": "Crear una zona protegida junto a los pescadores",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 2.5
+     }
+    ]
+   },
+   {
+    "texto": "Exigir doble casco a los buques que pasen",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Salir a pescar con ellos, sin prensa",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ]
+   }
+  ],
+  "ramas": [
+   {
+    "si": {
+     "decision": {
+      "evento": "evt_cad_der_veda",
+      "idx": 2
+     }
+    },
+    "evento": "evt_cad_der_emigran"
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_der_cobro",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "La naviera pierde el juicio",
+  "descripcion": "El tribunal ordena pagar todo el daño, con intereses. Es la multa ambiental más alta que haya cobrado el Estado.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "naturaleza",
+  "opciones": [
+   {
+    "texto": "Repartir todo entre las caletas",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 3
+     },
+     {
+      "ind": "fiscal",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Crear un fondo para emergencias en el mar",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 3
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1.5
+     }
+    ]
+   },
+   {
+    "texto": "Tapar otros hoyos del presupuesto",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_der_emigran",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "La caleta se queda sin pescadores",
+  "descripcion": "Con la bahía cerrada tanto tiempo, la mitad de las familias se fue a la ciudad. Quedan cuatro botes y un perro.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "naturaleza",
+  "opciones": [
+   {
+    "texto": "Pagar el regreso y motores nuevos",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1.5
+     }
+    ]
+   },
+   {
+    "texto": "Ofrecer cursos de turismo y cultivo de algas",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     }
+    ],
+    "diferido": {
+     "semanas": 20,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      }
+     ],
+     "texto": "La caleta abre su primera granja de algas."
+    }
+   },
+   {
+    "texto": "Decir que es parte del progreso",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -3
+     }
+    ]
+   }
+  ]
+ }
+]

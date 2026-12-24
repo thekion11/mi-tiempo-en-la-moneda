@@ -88,6 +88,8 @@ static func reproducir(m: MotorTurno, ent: Dictionary) -> void:
 static func al_asumir(m: MotorTurno) -> void:
 	## Al asumir un gobierno: anota la deuda con que parte y, si hay un gobierno anterior en la carrera, lo que hereda de él (deuda que se
 	## perdona, sello, obras recordadas y memoria de aliados y enemigos).
+	## También anota la foto de los indicadores sociales (siempre).
+	m.mod.indices.al_asumir()  # foto de los indicadores al empezar el gobierno (docs/INDICES_SOCIALES.md)
 	var e := m.estado
 	e.extra.erase("deuda_heredada")
 	e.extra.erase("legado_activo")

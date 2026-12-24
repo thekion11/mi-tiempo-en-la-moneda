@@ -39,7 +39,8 @@ func foto(eventos: Array) -> void:
 		return
 	var f := {"titular": ""}
 	var est := _m.estado
-	for k in _cfg()["indicadores_foto"]:
+	var cfg := _cfg()
+	for k in cfg["indicadores_foto"]:
 		f[k] = float(est.indicadores.get(String(k), 0.0))
 	for ev in eventos:
 		if not bool(ev.get("menor", false)) and String(ev.get("titulo", "")) != "" and not ev.has("informe") and not ev.has("ley_presupuestos") \
@@ -47,18 +48,52 @@ func foto(eventos: Array) -> void:
 			f["titular"] = String(ev.get("titulo_es", ev["titulo"]))  # los avisos armados con textos traducidos traen su título en español (no cambia con el idioma)
 			break
 	_contexto(f, eventos)
-	var sem := _m.eventos.semana_abs()
-	var rec := {}  # plantilla -> semana en que salió, solo las de las últimas sin_repetir_semanas (R1-contenido)
-	var rec_ant: Dictionary = _m.estado.redes.get("rec", {})
-	var sin_rep := int(_cfg().get("sin_repetir_semanas", 0))
-	for k in rec_ant:
-		var s := int(rec_ant[k])
-		if sem - s < sin_rep and s != sem:
-			rec[k] = s
-	_m.estado.redes = {"semana": sem, "usadas": 0, "hechas": [], "foto": f, "rec": rec}
+	var sem := est.dias_carrera / est.dias_por_turno + est.turno_actual  # = semana_abs()
+	var rec := _recientes(est.redes.get("rec", _NADA), sem, int(cfg.get("sin_repetir_semanas", 0)))  # plantilla -> semana en que salió (R1-contenido)
+	est.redes = {"semana": sem, "usadas": 0, "hechas": [], "foto": f, "rec": rec}
+	var nuevas: Array[String] = []
 	for x: Array in _elegir(f):  # las del muro de esta semana (sin armar los textos: solo cuentan sus ids)
-		rec[String(x[0]["id"])] = sem
+		var pid := String(x[0]["id"])
+		rec[pid] = sem
+		nuevas.append(pid)
+	_rec_sem.append([sem, nuevas])
+	_rec_n = rec.size()
+	_rec_max = maxi(_rec_max, sem)
 	_m.mod.tendencia.semana(eventos)  # tendencia del día (15-dic-2026)
+
+
+const _NADA := {}
+var _rec: Dictionary = {}  # caché de _recientes (no es estado): el «rec» del estado, su tamaño y [[semana, [plantillas]], …] de la más vieja a la más nueva
+var _rec_n := -1
+var _rec_max := -1  # la semana más alta de _rec_sem
+var _rec_sem: Array = []
+
+
+func _recientes(ant: Dictionary, sem: int, sin_rep: int) -> Dictionary:
+	## Las plantillas de `ant` que salieron en las últimas `sin_rep` semanas y no en esta. Si `ant` es el que dejó este motor, solo se sacan
+	## las que vencen (mismo diccionario y mismo orden que copiar las que quedan); si no (instantánea, o la cuenta de semanas retrocedió: pasa al
+	## asumir el gobierno, y ahí también salen las de la «misma» semana de la campaña), se arma de nuevo.
+	if is_same(ant, _rec) and ant.size() == _rec_n and _rec_max < sem:
+		while not _rec_sem.is_empty() and sem - int(_rec_sem[0][0]) >= sin_rep:
+			var v: Array = _rec_sem.pop_front()
+			for k: String in v[1]:
+				if ant.get(k) == v[0]:  # si volvió a salir después, manda la semana nueva
+					ant.erase(k)
+		return ant
+	_rec = {}
+	var por_sem := {}
+	for k: String in ant:
+		var s := int(ant[k])
+		if sem - s < sin_rep and s != sem:
+			_rec[k] = s
+			(por_sem.get_or_add(s, []) as Array).append(k)
+	_rec_sem = []
+	var semanas := por_sem.keys()
+	semanas.sort()
+	for s in semanas:
+		_rec_sem.append([s, por_sem[s]])
+	_rec_max = -1 if semanas.is_empty() else int(semanas[-1])
+	return _rec
 
 
 func _contexto(f: Dictionary, eventos: Array) -> void:
@@ -73,14 +108,15 @@ func _contexto(f: Dictionary, eventos: Array) -> void:
 	var desde := est.turno_actual - int(_cfg().get("ventana_carta_turnos", 0))  # leído una vez, no en cada acción (§R12-R14 rendimiento)
 	for i in range(ra.size() - 1, -1, -1):
 		var a: Dictionary = ra[i]
-		if String(a["etapa"]) != etapa or int(a["turno"]) < desde:
+		if a["etapa"] != etapa or a["turno"] < desde:
 			break
-		if String(a["tipo"]) == "carta":
-			carta = _m._cartas_por_id.get(String(a["detalle"].get("id", "")), {})
+		if a["tipo"] == "carta":
+			carta = _m._cartas_por_id.get(String(a["detalle"].get("id", "")), _NADA)
 			break
-	f["cat"] = String(carta.get("categoria", ""))
+	var cat := String(carta.get("categoria", ""))
+	f["cat"] = cat
 	f["ministro"] = ""
-	if f["cat"] != "":  # el de id menor (en orden alfabético) entre los del gabinete con esa cartera
+	if cat != "":  # el de id menor (en orden alfabético) entre los del gabinete con esa cartera
 		var cm := _m.catalogo_ministros
 		if not is_same(cm, _afin_de) or cm.size() != _afin_n:  # candidatos por cartera, de id menor a mayor (el catálogo solo crece)
 			_afin_de = cm
@@ -93,7 +129,7 @@ func _contexto(f: Dictionary, eventos: Array) -> void:
 				_afin[k].append(String(id))
 			for k in _afin:
 				(_afin[k] as Array).sort()
-		for id in _afin.get(String(f["cat"]), []):
+		for id in _afin.get(cat, []):
 			if est.gabinete.has(id):
 				f["ministro"] = String(cm[id].get("alias", ""))
 				break
@@ -125,7 +161,7 @@ enum { C_PLANT, C_ID, C_IND, C_BAJO, C_ALTO, C_PIDE, C_AUT }  # posiciones de un
 # Compartidas entre motores (r14-rendimiento, 23-dic-2026): el replay arma un motor por guardado sobre las mismas leyes (Partida.leyes_motor)
 # y compilar costaba ~9 ms por motor, más los grupos que se arman a lo largo de la partida. Hasta _SLOTS compilaciones, por identidad de la
 # lista de plantillas y de autores (una partida nueva copia las leyes: la suya no desplaza a la de los guardados). Cada una: {src, aut,
-# comp: [[etapas o null, categoría, entrada], …] en el orden del catálogo, grupos: "etapa|categoría|falta" -> [entrada], gemelos: por
+# comp: [[etapas o null, categoría, entrada], …] en el orden del catálogo, grupos: "etapa|categoría" -> por cada `falta`, [entrada], gemelos: por
 # autor, posiciones anteriores con el mismo contenido}.
 const _SLOTS := 3
 static var _compiladas: Array = []
@@ -154,8 +190,9 @@ static func _compilar(src: Array, autores: Array) -> Dictionary:
 
 
 func _compilada() -> Dictionary:
-	var src: Array = _cfg()["plantillas"]
-	var aut: Array = _cfg()["autores"]
+	var c := _cfg()
+	var src: Array = c["plantillas"]
+	var aut: Array = c["autores"]
 	if not _cc.is_empty() and is_same(src, _cc["src"]) and is_same(aut, _cc["aut"]) and int(_cc["n"]) == src.size():
 		return _cc
 	for i in range(_compiladas.size()):
@@ -178,14 +215,18 @@ func _grupo(etapa: String, cat: String, falta: int) -> Array:
 	var cc := _compilada()
 	var grupos: Dictionary = cc["grupos"]
 	var comp: Array = cc["comp"]
-	var clave := "%s|%s|%d" % [etapa, cat, falta]
-	var l: Variant = grupos.get(clave)
+	var clave := etapa + "|" + cat
+	var por_falta: Variant = grupos.get(clave)  # un grupo por cada combinación de bits de `falta`
+	if por_falta == null:
+		por_falta = [null, null, null, null, null, null, null, null]
+		grupos[clave] = por_falta
+	var l: Variant = por_falta[falta]
 	if l == null:
 		l = []
 		for c: Array in comp:
 			if (c[0] == null or (c[0] as Array).has(etapa)) and (c[1] == "" or c[1] == cat) and not (c[2][C_PIDE] & falta):
 				(l as Array).append(c[2])
-		grupos[clave] = l
+		por_falta[falta] = l
 	return l
 
 
@@ -196,9 +237,9 @@ func _elegir(f: Dictionary) -> Array:
 	var _m: MotorTurno = _ref.get_ref()
 	var cfg := _cfg()
 	var e := _m.estado
-	var sem := _m.eventos.semana_abs()
+	var sem := e.dias_carrera / e.dias_por_turno + e.turno_actual  # = semana_abs()
 	_azar.seed = Huella.fnv32("%d:%d:redes" % [e.semilla, sem])
-	var rec: Dictionary = e.redes.get("rec", {})  # las de esta misma semana son las del muro de hoy: no cuentan (el muro no cambia en la semana)
+	var rec: Dictionary = e.redes.get("rec", _NADA)  # las de esta misma semana son las del muro de hoy: no cuentan (el muro no cambia en la semana)
 	var falta := (1 if String(f.get("titular", "")) == "" else 0) | (2 if String(f.get("ministro", "")) == "" else 0) \
 			| (4 if String(f.get("region", "")) == "" else 0)
 	var grupo := _grupo(e.etapa, String(f.get("cat", "")), falta)

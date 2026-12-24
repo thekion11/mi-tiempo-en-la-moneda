@@ -272,11 +272,12 @@ func _resultado(_m: MotorTurno, s: Dictionary, clave: String) -> void:
 func amanecer() -> void:
 	## Paso semanal (gobierno): resuelve sola la crisis de la semana pasada si quedó a medias, aplica los ecos y sortea si estalla una nueva.
 	var _m: MotorTurno = _ref.get_ref()
-	if _m.estado.etapa != "gobierno" or not activo():
+	var e := _m.estado
+	if e.etapa != "gobierno" or not activo():
 		return
-	var sem := _m.eventos.semana_abs()
-	var s: Variant = _m.estado.extra.get(MODULO)
-	if s != null and int(s["c"]) == _m.estado.ciclo:
+	var sem := e.dias_carrera / e.dias_por_turno + e.turno_actual  # = semana_abs()
+	var s: Variant = e.extra.get(MODULO)
+	if s != null and int(s["c"]) == e.ciclo:
 		if not (s["act"] as Dictionary).is_empty() and int(s["act"]["sem"]) < sem:
 			while not (_st()["act"] as Dictionary).is_empty():  # nadie decidió: cada etapa toma su opción por defecto (§R7: se relee, el cierre puede abrir otro periodo)
 				var t := String(_st()["act"]["tipo"])
@@ -291,6 +292,11 @@ func amanecer() -> void:
 					_m.fx.sumar_ind(String(x[0]), float(x[1]))
 		if not (s["act"] as Dictionary).is_empty() or sem - int(s["ult"]) < int(cfg()["enfriamiento_semanas"]) or int(s["n"]) >= int(_m.mod.exigencia.regla("crisis_max", cfg()["max_por_gobierno"])):
 			return
+	var prog := DesafioSemanal.crisis_programada(_m.estado.partido)
+	if not prog.is_empty() and _m.estado.ciclo == 1:  # desafío de la semana (v2): la misma crisis, en la misma semana, para todos; ninguna al azar
+		if _m.estado.turno_actual == int(prog["semana"]) and not tipo(String(prog["tipo"])).is_empty():
+			_abrir(String(prog["tipo"]))
+		return
 	if _m.estado.turno_actual < int(cfg()["primera_semana"]):
 		return
 	var h := Huella.mezcla32(Huella.mezcla32(_m.estado.semilla) ^ sem)  # la semana absoluta ya distingue los gobiernos de la carrera

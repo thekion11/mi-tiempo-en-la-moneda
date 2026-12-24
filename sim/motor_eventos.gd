@@ -2,6 +2,7 @@ class_name MotorEventos
 extends RefCounted
 ## Paso 2 del turno: eventos programados y sorteados con la semilla, con votación bicameral opcional.
 
+const _NADA := {}
 var _ref: WeakRef  # referencia débil: evita el ciclo RefCounted motor <-> módulo
 var m: MotorTurno:
 	get:
@@ -57,7 +58,8 @@ func _indice() -> void:
 
 func semana_abs() -> int:
 	## Semana absoluta de la carrera (los periodos reinician el turno, no esta cuenta).
-	var e := (_ref.get_ref() as MotorTurno).estado  # se consulta ~20 veces por semana: el estado se resuelve una sola vez
+	var _m: MotorTurno = _ref.get_ref()
+	var e := _m.estado  # quien ya tiene el estado a mano la calcula en línea: 0,08 µs contra 0,45 de esta llamada
 	return e.dias_carrera / e.dias_por_turno + e.turno_actual
 
 
@@ -65,12 +67,14 @@ func procesar_semana() -> Array[Dictionary]:
 	## Paso 2 del turno: cumple lo pendiente, aplica los eventos programados de la semana y, en gobierno, reparte el ritmo de las fuentes
 	## sin fecha (sim/ritmo_eventos.gd); fuera del gobierno, sortea el aleatorio con el director.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
-	var dia_inicio := _m.estado.dia_actual
-	var dia_fin := _m.estado.dia_actual + _m.estado.dias_por_turno - 1
+	var e := _m.estado
+	var mod := _m.mod
+	var dia_inicio := e.dia_actual
+	var dia_fin := dia_inicio + e.dias_por_turno - 1
 	var ocurridos: Array[Dictionary] = _cumplir_pendientes()
 	_indice()
-	var grupo: Dictionary = _por_etapa.get(_m.estado.etapa, {})
-	var dias: PackedInt32Array = grupo.get("dias", PackedInt32Array())
+	var grupo: Dictionary = _por_etapa.get(e.etapa, _NADA)
+	var dias: PackedInt32Array = grupo["dias"] if grupo.has("dias") else PackedInt32Array()
 	if nat != null:  # ruta nativa (docs/NATIVO.md; _cumplir_pendientes ya llamó a nativo()): las posiciones con día en la semana, en orden
 		for i in nat.en_rango(dias, dia_inicio, dia_fin):
 			_programado(grupo["prog"][i], ocurridos)
@@ -81,31 +85,39 @@ func procesar_semana() -> Array[Dictionary]:
 			_programado(grupo["prog"][i], ocurridos)
 	var inf := _m.economia.evento_informe()  # informe trimestral de la economía (§CL): un aviso más de la semana, fuera del catálogo
 	if not inf.is_empty(): ocurridos.append(inf)
-	var lp := _m.mod.ley_presupuestos.evento()  # aviso del ingreso de la Ley de Presupuestos (sistemas v3, G)
+	var lp := mod.ley_presupuestos.evento()  # aviso del ingreso de la Ley de Presupuestos (sistemas v3, G)
 	if not lp.is_empty(): ocurridos.append(lp)
-	ocurridos.append_array(_m.mod.vecinas.eventos_semana())  # elecciones de los vecinos en sus fechas reales (§EE)
-	ocurridos.append_array(_m.mod.personaje.eventos_semana())  # personaje (V3-17..19)
-	ocurridos.append_array(_m.mod.debate.eventos_semana(ocurridos))  # debates televisados (tienen fecha)
-	ocurridos.append_array(_m.mod.eventos_congreso())  # promesas a las bancadas y plebiscito (tienen fecha)
-	if _m.estado.etapa == "gobierno":  # ritmo compartido (sim/ritmo_eventos.gd): lo urgente gasta fichas; agendas, voces y azar se turnan un cupo
-		var urgentes := _m.mod.sala.eventos_semana() + _m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana()  # sala de crisis, arcos del elenco y crisis de gabinete
-		var choques := _m.mod.choques.eventos_semana()  # choques entre ministros (r12): portazos y salidas; no gastan fichas (el choque nuevo, abajo)
-		var cobrar := urgentes + _m.mod.tension.eventos_semana()  # + ultimátums de la coalición
-		cobrar.append_array(_m.mod.movil.eventos_semana() + _m.mod.casos.eventos_semana())  # movilizaciones de gremios y casos de corrupción (r14)
-		cobrar.append_array(_m.mod.exterior.cumbres_semana())  # cumbres APEC, Alianza del Pacífico y Mercosur: con fecha, pero gastan ficha
-		ocurridos.append_array(urgentes + choques + cobrar.slice(urgentes.size()))  # mismo orden que antes: sala, arcos, crisis, choques, tensión, movilizaciones, casos, cumbres
-		ocurridos.append_array(_m.mod.choques.abrir_semana(ocurridos))  # un choque nuevo solo en una semana sin otro evento de pantalla y con ficha (va antes de lo opcional del cupo)
+	ocurridos.append_array(mod.vecinas.eventos_semana())  # elecciones de los vecinos en sus fechas reales (§EE)
+	ocurridos.append_array(mod.personaje.eventos_semana())  # personaje (V3-17..19)
+	ocurridos.append_array(mod.debate.eventos_semana(ocurridos))  # debates televisados (tienen fecha)
+	ocurridos.append_array(mod.eventos_congreso())  # promesas a las bancadas y plebiscito (tienen fecha)
+	if e.etapa == "gobierno":  # ritmo compartido (sim/ritmo_eventos.gd): lo urgente gasta fichas; agendas, voces y azar se turnan un cupo
+		var cobrar: Array[Dictionary] = []  # lo que gasta fichas; primero sala de crisis, arcos del elenco y crisis de gabinete
+		cobrar.append_array(mod.sala.eventos_semana())
+		cobrar.append_array(mod.profundidad.eventos_semana())
+		cobrar.append_array(mod.crisis_gab.eventos_semana())
+		var urgentes := cobrar.size()
+		var choques := mod.choques.eventos_semana()  # choques entre ministros (r12): portazos y salidas; no gastan fichas (el choque nuevo, abajo)
+		cobrar.append_array(mod.tension.eventos_semana())  # + ultimátums de la coalición
+		cobrar.append_array(mod.movil.eventos_semana())
+		cobrar.append_array(mod.casos.eventos_semana())  # movilizaciones de gremios y casos de corrupción (r14)
+		cobrar.append_array(mod.exterior.cumbres_semana())  # cumbres APEC, Alianza del Pacífico y Mercosur: con fecha, pero gastan ficha
+		cobrar.append_array(mod.opos_gob.eventos_semana(ocurridos + cobrar if not cobrar.is_empty() else ocurridos))  # jugadas de la oposición (§C5-2)
+		if urgentes > 0: ocurridos.append_array(cobrar.slice(0, urgentes))
+		ocurridos.append_array(choques)
+		if cobrar.size() > urgentes: ocurridos.append_array(cobrar.slice(urgentes))  # mismo orden que antes: sala, arcos, crisis, choques, tensión, movilizaciones, casos, cumbres
+		ocurridos.append_array(mod.choques.abrir_semana(ocurridos))  # un choque nuevo solo en una semana sin otro evento de pantalla y con ficha (va antes de lo opcional del cupo)
 		ocurridos.append_array(ritmo.cupo(ocurridos, cobrar, grupo))
 	else:
-		ocurridos.append_array(_m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana())
+		ocurridos.append_array(mod.profundidad.eventos_semana() + mod.crisis_gab.eventos_semana())
 		var elegido := director.elegir_evento(grupo)
 		if not elegido.is_empty():
 			ocurridos.append(aplicar_evento(elegido))
-	ocurridos.append_array(_m.mod.cadena.eventos_semana(ocurridos))  # cadena nacional ofrecida (mira los hechos de la semana)
-	if _m.estado.etapa == "gobierno":
+	ocurridos.append_array(mod.cadena.eventos_semana(ocurridos))  # cadena nacional ofrecida (mira los hechos de la semana)
+	if e.etapa == "gobierno":
 		ritmo.cerrar_semana(ocurridos)
-	for e in ocurridos:
-		TextoEs.contraer_evento(e)  # «de el terremoto» -> «del terremoto» en todo lo armado con plantillas (R1-contenido)
+	for ev in ocurridos:
+		TextoEs.contraer_evento(ev)  # «de el terremoto» -> «del terremoto» en todo lo armado con plantillas (R1-contenido)
 	return ocurridos
 
 
@@ -145,30 +157,36 @@ func _cumplir_pendientes() -> Array[Dictionary]:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Consecuencias programadas por decisiones anteriores: efectos diferidos y eventos en cadena que ya tocan esta semana.
 	var res: Array[Dictionary] = []
-	var ahora := semana_abs()
+	var est := _m.estado
+	var ahora := est.dias_carrera / est.dias_por_turno + est.turno_actual  # = semana_abs()
 	var vence := false  # la mayoría de las semanas no vence nada: la lista queda tal cual, sin rearmarla (§EX)
 	if (nat if _nat_visto else nativo()) != null:
-		vence = nat.vence(_m.estado.pendientes, ahora)  # = el recorrido de abajo, en C++
+		vence = nat.vence(est.pendientes, ahora)  # = el recorrido de abajo, en C++
 	else:
-		for p in _m.estado.pendientes:
+		for p in est.pendientes:
 			if int(p["semana"]) <= ahora: vence = true; break
 	if not vence: return res
 	var quedan: Array[Dictionary] = []
-	for p in _m.estado.pendientes:
+	var fx := _m.fx
+	var ecos := _m.mod.ecos
+	for p in est.pendientes:
 		if int(p["semana"]) > ahora:
 			quedan.append(p)
 			continue
-		if String(p["tipo"]) == "efecto":
-			for ef in p["efectos"]:
-				_m.fx.aplicar_efecto(ef, 1.0, "")
-			res.append({"id": "dif_" + String(p["origen"]), "titulo": _titulo_consecuencia(String(p["origen"])), "descripcion": _m.mod.ecos.texto(p) if bool(p.get("carta", false)) else String(p.get("texto", "")), "hora": "09:00", "votacion": null, "efectos": p["efectos"], "menor": bool(p.get("carta", false))})
-			_m.estado.registrar_accion("consecuencia", {"origen": p["origen"]}, true)
+		if p["tipo"] == "efecto":
+			var efs: Array = p["efectos"]
+			for ef in efs:
+				fx.aplicar_efecto(ef, 1.0, "")
+			var origen := String(p["origen"])
+			var de_carta := bool(p.get("carta", false))
+			res.append({"id": "dif_" + origen, "titulo": ecos.titulo(origen), "descripcion": ecos.texto(p) if de_carta else String(p.get("texto", "")), "hora": "09:00", "votacion": null, "efectos": efs, "menor": de_carta})
+			est.registrar_accion("consecuencia", {"origen": p["origen"]}, true)
 		else:
 			_indice()
 			if String(p["tipo"]) == "plazo" and _resuelta(p):
 				continue  # cuenta regresiva desactivada: respondiste con una opción que resuelve la crisis
 			if _por_id.has(String(p["evento"])):
-				var evt: Dictionary = _por_id[String(p["evento"])]
+				var evt: Dictionary = CrisisLargas.rama(_m, _por_id, String(p["evento"]))  # el capítulo puede cambiar según cómo estés (§C5-3)
 				_m.estado.decisiones.erase(String(evt["id"]))  # un seguimiento puede repetirse en otro periodo
 				res.append(aplicar_evento(evt))
 	_m.estado.pendientes = quedan
@@ -194,8 +212,9 @@ func reconstruir() -> void:
 func aplicar_evento(evt: Dictionary) -> Dictionary:
 	## Aplica un evento (efectos, votación y TC si los tiene), lo registra y desbloquea cartas ligadas; devuelve lo que muestra la interfaz.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
-	var res := {"id": evt["id"], "titulo": evt["titulo"], "descripcion": evt["descripcion"], "hora": evt["hora_etiqueta"], "votacion": null, "efectos": evt["efectos_base"]}
+	var res := {"id": evt["id"], "titulo": evt["titulo"], "descripcion": evt["descripcion"], "hora": evt["hora_etiqueta"], "votacion": null, "efectos": evt["efectos_base"], "familia": evt.get("familia", "")}  # la familia elige la ilustración (antes no llegaba y casi ningún evento la mostraba)
 	_m.economia.choque_evento(String(evt["id"]))
+	_m.mod.indices.choque_evento(evt)  # índices sociales: desastres por familia y choques del empleo por id
 	if evt.has("opciones") and not _m.legal.sin_congreso() and (evt["opciones"] as Array).any(func(o: Dictionary) -> bool: return o.has("congreso")):
 		res["descripcion"] = "%s Con tu bancada y tus aliados, tu postura prospera con un %d %% de probabilidad." % [String(evt["descripcion"]), roundi(100.0 * prob_bloqueo())]
 	if evt.has("plazo"):  # crisis con cuenta regresiva (PR-07): si no la resuelves a tiempo, escala
@@ -206,6 +225,7 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 	if evt.has("ventana"):  # ventana de oportunidad (PR-07): por unas semanas, las cartas de un área rinden más
 		res["descripcion"] = "%s Ventana de oportunidad: %d semanas." % [String(res["descripcion"]), int(evt["ventana"]["semanas"])]
 		res["ventana"] = int(evt["ventana"]["semanas"])
+	CrisisLargas.capitulo(_m, String(evt["id"]), res)  # «Terremoto · capítulo 3» (§C5-3)
 	if evt.has("escena"):
 		res["escena"] = evt["escena"]  # debate o entrevista de varias rondas: la interfaz muestra el avance
 	if evt.has("modelo_3d"):
@@ -280,14 +300,16 @@ var gest := GestionesExteriores.new()  # cachés de gestiones_exteriores y relac
 func decidir(evento_id: String, idx: int) -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Responde a un evento con opciones (no gasta movimientos): aplica los efectos de la opción y queda registrado para el replay.
-	if evento_id.begins_with("pjp_"): return _m.mod.profundidad.decidir(evento_id, idx)  # arcos de los personajes (sim/arcos_personajes.gd)
-	if evento_id.begins_with("chq_"): return _m.mod.choques.decidir(evento_id, idx)  # choques entre ministros (sim/choques_ministros.gd)
-	if evento_id.begins_with("mov_"): return _m.mod.movil.decidir(evento_id, idx)  # movilizaciones de gremios (sim/movilizaciones.gd)
-	if evento_id.begins_with("caso_"): return _m.mod.casos.decidir(evento_id, idx)  # casos de corrupción (sim/casos_corrupcion.gd)
-	if evento_id.begins_with(Nombramientos.PREFIJO): return _m.mod.nom.decidir(evento_id, idx)  # nombrados por quina (§IN, sim/nombramientos.gd)
-	if evento_id.begins_with("vrg_"): return _m.mod.voz.decidir(evento_id, idx)  # voces regionales (sim/voz_regional_eventos.gd)
-	if evento_id.begins_with("exg_"): return _m.mod.exterior.decidir(evento_id, idx)  # incidentes y cumbres con los vecinos (sim/motor_exterior.gd)
-	if evento_id.begins_with(CampanaDecisiones.PREFIJO): return _m.mod.campana_dec.decidir(evento_id, idx)  # decisiones de campaña (§R9)
+	if not evento_id.begins_with("evt_"):  # los del catálogo no son de ningún módulo
+		if evento_id.begins_with("pjp_"): return _m.mod.profundidad.decidir(evento_id, idx)  # arcos de los personajes (sim/arcos_personajes.gd)
+		if evento_id.begins_with("chq_"): return _m.mod.choques.decidir(evento_id, idx)  # choques entre ministros (sim/choques_ministros.gd)
+		if evento_id.begins_with("mov_"): return _m.mod.movil.decidir(evento_id, idx)  # movilizaciones de gremios (sim/movilizaciones.gd)
+		if evento_id.begins_with("caso_"): return _m.mod.casos.decidir(evento_id, idx)  # casos de corrupción (sim/casos_corrupcion.gd)
+		if evento_id.begins_with(Nombramientos.PREFIJO): return _m.mod.nom.decidir(evento_id, idx)  # nombrados por quina (§IN, sim/nombramientos.gd)
+		if evento_id.begins_with("vrg_"): return _m.mod.voz.decidir(evento_id, idx)  # voces regionales (sim/voz_regional_eventos.gd)
+		if evento_id.begins_with("exg_"): return _m.mod.exterior.decidir(evento_id, idx)  # incidentes y cumbres con los vecinos (sim/motor_exterior.gd)
+		if evento_id.begins_with(OposicionGobierno.PREFIJO): return _m.mod.opos_gob.decidir(evento_id, idx)  # jugadas de la oposición (§C5-2)
+		if evento_id.begins_with(CampanaDecisiones.PREFIJO): return _m.mod.campana_dec.decidir(evento_id, idx)  # decisiones de campaña (§R9)
 	_indice()
 	var evt: Dictionary = MazoCampana.con_variante(_m, _por_id.get(evento_id, {})) if _m.estado.extra.has("camp_var") else _por_id.get(evento_id, {})  # §R15
 	if evt.is_empty() or not evt.has("opciones") or not _m.estado.eventos_ocurridos.has(evento_id):
@@ -393,19 +415,17 @@ func mult_ventana(categoria: String) -> float:
 	if not _al_dia(_m.catalogo_eventos):  # = _indice() sin volver a resolver el motor (se llama en cada carta jugada, §EX)
 		_indice()
 	var mult := 1.0
-	var lista: Array = _ventana_cat.get(categoria, [])
-	if lista.is_empty():
-		return mult
+	var lista: Variant = _ventana_cat.get(categoria)
+	if lista == null: return mult
 	var est := _m.estado
 	var ahora := est.dias_carrera / est.dias_por_turno + est.turno_actual  # = semana_abs()
-	for evt in lista:
+	var ocu := est.eventos_ocurridos
+	for evt: Dictionary in lista:
+		var cuando: Variant = ocu.get(evt["id"])
+		if cuando == null:
+			continue
 		var v: Dictionary = evt["ventana"]
-		var id := String(evt["id"])
-		if not _m.estado.eventos_ocurridos.has(id):
-			continue
-		if ahora - int(_m.estado.eventos_ocurridos[id]) >= int(v["semanas"]):
-			continue
-		if v.has("opcion") and int(_m.estado.decisiones.get(id, -1)) != int(v["opcion"]):
+		if ahora - int(cuando) >= int(v["semanas"]) or (v.has("opcion") and int(est.decisiones.get(evt["id"], -1)) != int(v["opcion"])):
 			continue
 		mult *= float(v["factor"])
 	return mult
@@ -426,14 +446,3 @@ func ventanas_abiertas() -> Array[Dictionary]:
 		if quedan > 0:
 			res.append({"id": id, "titulo": String(evt["titulo"]), "categoria": String(v["categoria"]), "factor": float(v["factor"]), "semanas": quedan})
 	return res
-
-
-func _titulo_consecuencia(origen: String) -> String:
-	## «Consecuencia: «Título de la carta o evento»» en vez del mismo título genérico 260 veces por mandato (revisión 16-dic, E14).
-	var _m: MotorTurno = _ref.get_ref()
-	var t := String(_m._cartas_por_id.get(origen, {}).get("titulo", ""))
-	if t == "":
-		_indice()
-		t = String(_por_id.get(origen, {}).get("titulo", ""))
-	var n := int(_m.catalogo_leyes["director_eventos"]["largo_titulo_consecuencia"])
-	return "Consecuencia: «%s»" % TextoEs.recortar(t, n) if t != "" else "Consecuencia de tu decisión"  # corte por palabra (R1-contenido)

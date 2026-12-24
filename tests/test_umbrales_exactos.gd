@@ -44,7 +44,7 @@ func _init() -> void:
 	_check(not bool(r2["electo"]) and not bool(r2["balotaje"]), "con aprobación justo bajo el piso no hay segunda vuelta: %s" % str(r2))
 	# sucesión: umbrales inclusivos
 	var s: Dictionary = datos["leyes"]["sucesion"]
-	for par in [[float(s["umbral_gana"]), "gana"], [float(s["umbral_renida"]), "renida"]]:
+	for par in [[float(s["umbral_gana"]), "gana"], [float(s["umbral_renida"]), "renida_pierde"]]:  # §R22: en el umbral reñido exacto tu sector pierde (probabilidad 0); antes el texto «renida» dejaba el resultado abierto
 		var mm := _fin_campana(datos, 79)
 		mm.estado.etapa = "fin_mandato"
 		mm.estado.indicadores["aprobacion"] = par[0]

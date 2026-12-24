@@ -115,17 +115,18 @@ func amanecer() -> void:
 	## semana pasada que golpean a un gremio.
 	var _m: MotorTurno = _ref.get_ref()
 	var c := cfg()
-	if c.is_empty() or _m.estado.etapa != "gobierno":
+	var est := _m.estado
+	if c.is_empty() or est.etapa != "gobierno":
 		return
-	var e: Dictionary = _m.estado.extra.get(MODULO, _NADA)
-	if not e.is_empty() and int(e["ciclo"]) != _m.estado.ciclo:  # gobierno nuevo: lo del anterior no sigue
+	var e: Dictionary = est.extra.get(MODULO, _NADA)
+	if not e.is_empty() and int(e["ciclo"]) != est.ciclo:  # gobierno nuevo: lo del anterior no sigue
 		e["act"] = {}
 		e["ult"] = -1000
 		e["vistas"] = {}
 		e["gremios"] = {}
 		e["bonos"] = 0
 		e["ciclo"] = _m.estado.ciclo
-	var sem := _m.eventos.semana_abs()
+	var sem := est.dias_carrera / est.dias_por_turno + est.turno_actual  # = semana_abs()
 	if not e.is_empty() and not (e["act"] as Dictionary).is_empty():
 		_semana(_m, c, e, sem)
 		return
@@ -160,10 +161,11 @@ func leyes_semana_pasada(_m: MotorTurno) -> Array:
 		var j := pos.size() - 1
 		while j >= 0:
 			var a: Dictionary = reg[pos[j]]
-			if int(a["turno"]) < t:
+			var ta: int = a["turno"]
+			if ta < t:
 				break
 			j -= 1
-			if int(a["turno"]) != t or String(a["etapa"]) != "gobierno":
+			if ta != t or a["etapa"] != "gobierno":
 				continue
 			var d: Dictionary = a["detalle"]
 			if tipo == "votacion" and bool(d.get("aprobada", false)):

@@ -32,7 +32,7 @@ static func resumen(carrera: Array, cfg: Dictionary) -> Dictionary:
 		var puntos := int(c["puntaje"])
 		total += puntos
 		mejor = maxi(mejor, puntos)
-		bono += float(t["bono"])
+		bono += float(t["bono"]) + float(c.get("bono_expres", 0.0))  # §R21: lo que hiciste como expresidente
 		filas.append({"ciclo": int(c["ciclo"]), "nombre": String(t["nombre"]), "puntaje": puntos, "bono": float(t["bono"])})
 	var nivel := ""
 	for n in cfg["niveles"]:  # ordenados de mayor a menor total mínimo
