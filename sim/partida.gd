@@ -37,8 +37,9 @@ static func leyes_motor(leyes: Dictionary, compartir: bool) -> Dictionary:
 
 
 static func partido_nuevo(partido: Dictionary, leyes: Dictionary) -> Dictionary:
-	## Copia del partido de una partida nueva, como la empieza la interfaz: con la etapa previa (§DZ) y la semana del partido (§ER) si están
-	## activas en leyes.json (el guardado lo recuerda). La usa también el desafío de la semana para reconstruir el partido de un código.
+	## Copia del partido de una partida nueva como la empieza la interfaz (Main._iniciar_campana): con la etapa previa (§DZ) y la semana del
+	## partido (§ER) si están activas en leyes.json. La usa el desafío de la semana para reconstruir el partido de un código; debe calzar con
+	## Main (tests/test_desafio_reporte_compartir.gd lo compara con una partida de desafío empezada desde el menú).
 	var p := partido.duplicate(true)
 	var previa: Dictionary = leyes.get("etapa_previa", {})
 	p["previa"] = bool(previa.get("activo", false))

@@ -1680,7 +1680,7 @@
 
 - `static armar(datos_juego: Dictionary, semilla: int, compartir_leyes := false, escenario: Variant = null) -> MotorTurno` — Motor con los catálogos cargados y el estado vacío (sin partido ni primer turno). Con `compartir_leyes` el motor usa data/leyes.json
 - `static leyes_motor(leyes: Dictionary, compartir: bool) -> Dictionary` — Leyes de un motor nuevo: copia completa (las pruebas ajustan las de su motor) o, con `compartir` (reproducir un guardado), copia de
-- `static partido_nuevo(partido: Dictionary, leyes: Dictionary) -> Dictionary` — Copia del partido de una partida nueva, como la empieza la interfaz: con la etapa previa (§DZ) y la semana del partido (§ER) si están
+- `static partido_nuevo(partido: Dictionary, leyes: Dictionary) -> Dictionary` — Copia del partido de una partida nueva como la empieza la interfaz (Main._iniciar_campana): con la etapa previa (§DZ) y la semana del
 - `static crear(datos: Dictionary, semilla: int, partido: Dictionary, compartir_leyes := false) -> MotorTurno` — Crea una partida lista para jugar: motor armado, partido aplicado y primer turno iniciado (`compartir_leyes`: ver armar).
 - `static cargar(datos: Dictionary, guardado: Dictionary, instantanea: Dictionary = {}, huella_datos: String = "", sha_guardado: String = "") -> MotorTurno` — Continúa un guardado: con una instantánea válida (ver Instantanea) restaura el estado directamente; si no, reproduce el historial.
 - `static migrar(datos: Dictionary, guardado: Dictionary) -> Dictionary` — §R9 (revisión del 22-dic-2026): continúa un guardado de OTRA versión de los datos (otra huella) en vez de descartarlo. Reproduce el

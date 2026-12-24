@@ -230,6 +230,9 @@ func _pantallas(datos: Dictionary) -> void:
 	await process_frame
 	_check(main.motor != null and main.motor.estado.semilla == int(cond["semilla"]) and main.motor.estado.partido.has("desafio"), "el menú arranca la partida del desafío con la semilla de la semana")
 	_check(not FileAccess.file_exists(main.RUTA_ULTIMA), "el desafío no pasa a ser la configuración de «Partida rápida»")
+	var rehecho := Partida.crear(datos, int(cond["semilla"]), Partida.partido_nuevo(DesafioSemanal.partido(cond, datos), datos["leyes"]))
+	_check(JSON.stringify(rehecho.estado.partido) == JSON.stringify(main.motor.estado.partido) and rehecho.estado.calcular_huella() == main.motor.estado.calcular_huella(), "Partida.partido_nuevo arma el mismo partido que el menú (el código del desafío lo reconstruye así)")
+	rehecho.cerrar()
 	main.queue_free()
 	await process_frame
 	var aj := PantallaAjustes.new()
