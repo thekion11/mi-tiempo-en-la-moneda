@@ -237,6 +237,23 @@
 - `static elegir_comision(v: CarreraVida, id: String) -> Dictionary` — Integra una comisión del Congreso (cambiarla reinicia tu moción).
 - `static elegir_proyecto(v: CarreraVida, id: String) -> Dictionary` — Elige el proyecto regional emblemático (cambiarlo pierde el avance).
 
+## `CarreraMoneda` (`sim/carrera_moneda.gd`)
+
+- `static ofrece(m: MotorTurno) -> bool` — ¿Se ofrece volver a la Carrera? Tras un gobierno cerrado, fuera del modo historia y de los escenarios, con la sección en los datos.
+- `static copia(v: CarreraVida) -> Dictionary` — Lo que guarda partido.vida.estado al inscribir la candidatura presidencial: semilla, inicio (sin la salida anterior, que ya está
+- `static desde_motor(m: MotorTurno) -> Dictionary` — {semilla, inicio}: con qué se crea la vida al dejar La Moneda (CarreraVida.crear); inicio.moneda lleva la salida. Solo lee el estado.
+- `static salida_valida(mon: Dictionary) -> bool` — ¿La salida de un guardado tiene la forma que espera `armar`? (CarreraGuardado.valido la revisa antes de reproducir.)
+- `static canonico(x: Variant) -> Variant` — La salida tal como vuelve de un guardado JSON (números enteros como int): la vida creada en memoria y la reproducida son idénticas.
+- `static armar(v: CarreraVida) -> void` — Lo llama CarreraVida.crear con inicio.moneda: parte de la copia de la vida (o de una armada desde el personaje), limpia el fin y la
+- `static bloque_propio(v: CarreraVida, eco: float, inst: float) -> String` — Tu sector en la Carrera: el bloque de tu partido o, si no tiene uno de gobierno, el del partido más cercano a tu ideología.
+- `static bloque_fijo(v: CarreraVida, k: int) -> String` — Bloque fijado para el gobierno `k` por una salida de La Moneda ("" si no hay).
+- `static activa(v: CarreraVida) -> bool` — ¿Esta vida volvió de La Moneda?
+- `static suspendida(v: CarreraVida) -> bool` — ¿La dieta está suspendida? Con un cargo (todos se pagan con fondos públicos) o un trabajo del sector público que no sea docencia.
+- `static dieta(v: CarreraVida) -> float` — Dieta de expresidente de este semestre (millones ilustrativos): el sueldo del cargo de referencia; 0 sin ella o suspendida.
+- `static previo(v: CarreraVida) -> Dictionary` — Lo que pasa a la próxima partida presidencial: {carrera: filas del legado, reforma: {vigente, version}} ({} si nunca saliste).
+- `static al_crear(m: MotorTurno) -> void` — Partida presidencial que viene de una vida que ya pasó por La Moneda (partido.previo): hereda el legado acumulado (estado.carrera)
+- `static proximas(v: CarreraVida) -> Dictionary` — Semestres que faltan para inscribirte: {municipal, presidencial} (0 si es este semestre).
+
 ## `CarreraPartido` (`sim/carrera_partido.gd`)
 
 - `static inscrito(v: CarreraVida) -> bool` — ¿Tu partido propio ya está inscrito?
@@ -278,7 +295,7 @@
 - `static cerrar(v: CarreraVida, via: String) -> void` — Cierra la vida civil con la candidatura presidencial inscrita (directa o tras ganar la primaria).
 - `static cargo_mayor(v: CarreraVida) -> String` — El cargo más alto que ejerció ("" si ninguno), según data › orden_cargos.
 - `static resumen_presidencial(v: CarreraVida, leyes: Dictionary) -> Dictionary` — Lo que la carrera deja a la partida presidencial: afiliación y partido, personaje (biografía por etapas, rasgos y estilo para
-- `static aplicar_a_partido(partido: Dictionary, resumen: Dictionary) -> void` — Suma los bonos de la carrera a los indicadores iniciales del partido (acotados a 0..100) y anota la vida en partido.vida.
+- `static aplicar_a_partido(partido: Dictionary, resumen: Dictionary) -> void` — Suma los bonos de la carrera (y el del legado si ya gobernaste, §R23) a los indicadores iniciales del partido (acotados a 0..100) y
 
 ## `CarreraPrivado` (`sim/carrera_privado.gd`)
 
@@ -1025,7 +1042,7 @@
 - `destinos() -> Array[Dictionary]` — Qué puedes ser al dejar La Moneda, con lo que hiciste: [{id, nombre, texto, ok, falta}] en el orden de los datos.
 - `elegir_destino(id: String) -> Dictionary` — Cierra la etapa con qué ser al dejar La Moneda (solo tras los 8 trimestres y sin cierres pendientes).
 - `vuelve() -> bool` — ¿Elegiste volver a competir? (la carrera sigue desde la pantalla del epílogo).
-- `noticia(t: int) -> Dictionary` — Qué hizo el nuevo gobierno con lo tuyo en el trimestre `t`: {texto, ley} (texto de leyes.json › expresidente › noticias, con {ley}
+- `noticia(t: int) -> Dictionary` — Qué hizo el nuevo gobierno con lo tuyo en el trimestre `t`: {texto, ley, obra} (texto de leyes.json › expresidente › noticias, con
 - `epilogo() -> Dictionary` — {titulo, lineas}: qué quedó de ti (el camino que más trabajaste y cómo cerró cada uno).
 - `static entrada_carrera(e: EstadoSimulacion, previa: String) -> Dictionary` — Fila de estado.carrera al seguir la carrera (= la de MotorMandato), con el aporte de la etapa de expresidente si la jugaste.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» de la etapa.
@@ -2482,6 +2499,9 @@
 - `static sector_propio(m: MotorTurno) -> bool` — ¿Gobierna tu sector después de tu mandato completo? Sí sobre el umbral alto, no bajo el reñido; entre ambos decide la semilla, más
 - `static rompe(m: MotorTurno) -> bool` — ¿Seguir la carrera ahora es romper con tu sector? (mandato completo sin reelección y tu sector sigue gobernando).
 - `static al_continuar(m: MotorTurno, con_fecha: bool) -> void` — Lo llama MotorMandato.continuar_carrera antes de abrir el periodo: con la regla nueva, deja el reloj listo para saltar al cerrar la
+- `static activa(m: MotorTurno) -> bool` — ¿Esta carrera sigue con las reglas de §R22? (la entrada «continuar» llevó «fecha»; un guardado anterior no).
+- `static saltar(m: MotorTurno) -> int` — Lo llama MotorMandato.cerrar_oposicion: calcula el salto y, si lo hay, deja el aviso de los años que pasan para la primera semana de
+- `static aviso(m: MotorTurno) -> Dictionary` — Aviso de la primera semana de la campaña tras un salto: {texto, n, anio}, con texto la plantilla de leyes.json › sucesion › textos
 - `static salto(m: MotorTurno) -> int` — Días que salta el reloj al cerrar la oposición, para que la campaña parta 8 semanas antes de la primera vuelta que toca (en múltiplos de
 - `static primera_vuelta(anio: int) -> float` — Unix de la primera vuelta presidencial de ese año: el tercer domingo de noviembre (Constitución, art. 26; 16-nov-2025, 20-nov-2033).
 
