@@ -2508,7 +2508,24 @@ Dueño, 23-dic-2026: «sigue hasta terminar y unir a main». Ajustes que pidió 
 ### §IN Carpeta de Justicia
 - Ocho casos y tres segundas decisiones (`data/indultos.json`, `sim/indultos.gd`, `game/componentes/panel_indulto.gd`, `dibujo_indulto.gd`). Personas y casos inventados. Cada caso tiene portada, cuatro páginas, la ficha legal, lo que nadie sabe y tres salidas; ninguna es gratis.
 - **El juego nunca dice si acertaste.** No hay una verdad oculta ni un «correcto»: el epílogo llega entre 4 y 20 semanas después y agrega un hecho que se puede leer de dos maneras.
-- **Límites reales:** Constitución (arts. 9 y 32 N.° 14), ley 18.050 y decreto 1.542 de Justicia. La ficha dice si se puede por la vía normal, solo con decreto fundado (su costo ya está en los efectos) o si la ley no deja. En «Doce cajas de firmas» indultar no es una opción porque no hay sentencia firme. Los textos legales los leyó el hilo que escribió las historias; la página de la BCN no abrió al programarlo, por eso las dos fuentes nuevas dicen `verificado_contra_texto: false`.
+- **Límites reales:** Constitución (arts. 9 y 32 N.° 14), ley 18.050 y decreto 1.542 de Justicia. La ficha dice si se puede por la vía normal, solo con decreto fundado (su costo ya está en los efectos) o si la ley no deja. En «Doce cajas de firmas» indultar no es una opción porque no hay sentencia firme. El texto de la ley y del reglamento no abrió, por eso esas dos fuentes dicen `verificado_contra_texto: false`; los requisitos se cotejaron con otras fuentes oficiales (abajo).
+- **Cotejo legal (24-dic-2026), requisito por requisito.** Fuentes en `data/fuentes.json`: BCN = `bcn_atp_indulto_particular_2019`; CA = `chileatiende_2305_indulto` (ficha al 13-jul-2026); CEI = `camara_cei_indultos_2023`; TC = `tc_rol_13970_2023`.
+
+| Lo que dice el juego | Resultado | Fuente |
+|---|---|---|
+| Lo concede el Presidente | Confirmado; la firma está delegada en Justicia salvo excepciones | BCN, CA |
+| Sin sentencia firme no hay indulto, ni por decreto fundado (arts. 3 y 6) | Confirmado | BCN, CA, TC |
+| La exclusión total es para conductas terroristas | Confirmado | BCN, CA |
+| La ley no excluye en forma expresa la lesa humanidad y hay proyectos para hacerlo | Coincide con CA, que solo nombra terrorismo; lo dice expresamente la prensa (La Tercera, 9-ago-2026), no una fuente oficial | CA, prensa |
+| Letra a: no estar cumpliendo en el recinto | Confirmada la causal; la letra se deduce del orden de la lista | BCN |
+| Letra c: haber tenido un indulto antes | Confirmado, letra incluida | BCN, CEI |
+| Letra d: mitad de la pena por incendio, malversación, robo con fuerza y delitos contra las personas | Confirmada la causal; la letra se deduce del orden. El homicidio simple no se nombra: entra como delito contra las personas | BCN |
+| Letra e: dos tercios por parricidio | Confirmado; la letra coincide con la que la prensa citó en 2023 (reincidentes, dos tercios) | BCN, prensa |
+| Desde cinco años cumplidos se puede estudiar en los casos de d y e | Confirmado | BCN |
+| Con decreto supremo fundado se prescinde de los requisitos (art. 6) | Confirmado | BCN, CEI, TC |
+| El trámite es confidencial; el indulto quita la pena, no la condena | Confirmado | BCN, CA |
+
+  Se afinaron tres textos: «obliga a denegar» y «se deniega» pasan a «causal para denegar» (es como lo llaman las fuentes), y a Rubén Tapia se le suma que tampoco cumple la mitad de la pena. En «La sentencia ya está firme» la rebaja pasa a ser por decreto fundado, porque ninguna fuente dice si conducir ebrio con resultado de muerte exige una parte de la pena. **Sin confirmar en fuente oficial:** ese punto, la lista de informes que pide el reglamento (el juego no la afirma) y que la reclusión en la casa sea una conmutación válida para ese caso (se deduce de que conmutar es cambiar una pena por otra).
 - **Sin evento de pantalla ni fichas del ritmo**, que ya está en su tope: la carpeta espera tres semanas en la pastilla «Carpeta» del mapa y en el Despacho. Si no respondes queda «en estudio» (aprobación −1). Llega una cada 26 a 32 semanas, unas siete por mandato, y ninguna se repite en la carrera.
 - Si concedes, hay 30 % de probabilidad de que se filtre (aprobación −1). Si se aprueba cualquiera de las cinco reformas reales que eliminan el indulto particular (boletines 18139, 18145, 18146, 18149 y 18160), no llegan más casos; la 17999 solo lo limita y no los corta. Esas seis cartas estaban clasificadas en «salud» y pasaron a «política». En los gobiernos de época no hay carpetas: los textos son de hoy.
 - Dos casos (`sensible`: un detenido desaparecido y un joven muerto por un policía) no suenan al decidir, no dan logros ni puntaje.
