@@ -1,9 +1,8 @@
 class_name PantallaCarrera
 extends Control
-## Modo «Carrera desde cero» (§R15, docs/DISENO_CARRERA_POLITICA.md; dueño, 22-dic-2026: «empezar desde mayor de edad, sacar carreras,
-## estudiar y de hay postular a cargos publicos o trabajar en el sector privado, generando una verdadera historia»). Un semestre por toque:
-## tu vida (indicadores, situación, evento del semestre, campaña, foco) y tu historia. Las hojas (estudios, trabajo, partido, candidaturas)
-## se abren encima con «Volver» (también Atrás). Al inscribir la candidatura presidencial emite `a_presidencia` con el resumen de la vida.
+## Modo «Carrera desde cero» (§R15, docs/DISENO_CARRERA_POLITICA.md; pedido del dueño, 22-dic-2026). Un semestre por toque: tu vida
+## (indicadores, situación, evento, campaña, foco) y tu historia. Las hojas (estudios, trabajo, partido, candidaturas) se abren encima
+## con «Volver» (también Atrás). Al inscribir la candidatura presidencial emite `a_presidencia` con el resumen de la vida.
 
 signal guardar
 signal a_presidencia(resumen: Dictionary)
@@ -364,6 +363,7 @@ func _avisar(texto: String) -> void:
 	_toast.mostrar(texto)
 	_toast.max_lines_visible = -1
 	_toast.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	_toast.add_theme_font_size_override("font_size", roundi(12.0 * Ajustes.escala_texto()))
 	_toast.size = Vector2(350, 30)
 	_toast.position = Vector2((size.x - 350.0) * 0.5, size.y - 118.0 - _toast.get_combined_minimum_size().y)
 
