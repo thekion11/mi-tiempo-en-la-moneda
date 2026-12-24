@@ -5535,6 +5535,441 @@
     "familia": "comision"
   },
   {
+    "id": "evt_hr_estado",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "La empresa de todos recibe su primer pedido",
+    "descripcion": "El directorio de la empresa nueva te avisa que tres dirigentes de tu coalición mandaron currículums. Dos son buenos. El tercero es sobrino de alguien.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "opciones": [
+      {
+        "texto": "Concurso público para todos, sin excepción",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": -3
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          }
+        ]
+      },
+      {
+        "texto": "Entran los dos buenos y el sobrino espera",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ],
+        "riesgo": {
+          "prob": 0.25,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -1.5
+            }
+          ]
+        }
+      },
+      {
+        "texto": "Entran los tres, que es una empresa grande",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 4
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 3
+          }
+        ],
+        "riesgo": {
+          "prob": 0.5,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -3
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_hr_emprende",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Una gran empresa quiere quedarse con la chica",
+    "descripcion": "La empresa que partió en un garaje recibe una oferta enorme de la más grande de su rubro. Sus dueños quieren vender. Sus trabajadores te piden que no lo permitas.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "opciones": [
+      {
+        "texto": "Que venda: para eso la crearon",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 1.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Que decida la autoridad de competencia",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Un fondo para que los trabajadores compren una parte",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -2
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          }
+        ],
+        "riesgo": {
+          "prob": 0.3,
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": -1.5
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_hr_regiones",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Dos regiones quieren la misma sede",
+    "descripcion": "Las dos regiones cumplen los requisitos y las dos ya hicieron el lienzo. Quien pierda va a recordar tu nombre.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "opciones": [
+      {
+        "texto": "La de menos recursos, y lo explicas en la otra",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Se reparte: media sede en cada una",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -2.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Que voten sus vecinos",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          }
+        ],
+        "riesgo": {
+          "prob": 0.35,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -2
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_hr_acuerdo",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "La foto del acuerdo",
+    "descripcion": "Está todo firmado y falta la foto. La oposición quiere el centro, tus aliados también, y hay una sola escalera.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "opciones": [
+      {
+        "texto": "La oposición al centro y tú a un costado",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": -3
+          },
+          {
+            "ind": "capital",
+            "delta": 4
+          }
+        ]
+      },
+      {
+        "texto": "Tus aliados al centro, que pusieron los votos",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 3
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Sin foto: se publica el texto y ya",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_hr_tranquilos",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Los vecinos piden un portón",
+    "descripcion": "Un pasaje quiere cerrarse con reja. Los de adentro dicen que duermen mejor. Los de afuera dicen que ahora rodean ocho cuadras.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "opciones": [
+      {
+        "texto": "Se cierra de noche y se abre de día",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          },
+          {
+            "ind": "capital",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "No hay rejas: hay más patrullaje",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -1.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Que decida cada municipio",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_hr_vida",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "La carta de una apoderada",
+    "descripcion": "Una apoderada te escribe a mano. Su hijo entrena de noche en el gimnasio de la escuela, y el próximo mes se acaba el convenio. No pide nada, solo cuenta.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "opciones": [
+      {
+        "texto": "Renovar todos los convenios por cuatro años",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -2.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "texto": "Renovar ese y revisar los demás uno a uno",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -0.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Traspasarlos a los municipios con un aporte",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ],
+        "riesgo": {
+          "prob": 0.3,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -1.5
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_hr_mundo",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Dos países te piden ser el lugar",
+    "descripcion": "Dos gobiernos que no se hablan quieren reunirse en Santiago, en secreto y esta semana. Si sale bien nadie sabrá que fuiste tú. Si sale mal, todos.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "opciones": [
+      {
+        "texto": "Aceptar y guardar el secreto",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 3
+          }
+        ],
+        "riesgo": {
+          "prob": 0.3,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -2
+            }
+          ]
+        }
+      },
+      {
+        "texto": "Aceptar, pero se anuncia",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Agradecer y proponer otra ciudad",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -0.5
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "evt_cad_reconstruccion",
     "tipo": "cadena",
     "dia_objetivo": null,

@@ -6,6 +6,7 @@ extends Button
 const RADIO := 18.0
 const ARRIBA := 8.0
 const LADOS := 2.0
+const CORTE := TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND  # las líneas se cortan solo entre palabras
 const PERIODO := 2.6  # segundos de una respiración
 
 var tec: String = ""
@@ -14,10 +15,18 @@ var rama: String = ""
 var avance: float = 0.0
 var entradas: Dictionary = {}  # rama -> ¿listo?: requisitos que vienen de otra rama (marca en el borde de arriba)
 var salidas: Dictionary = {}  # rama -> ¿listo?: ramas a las que ayuda (marca en el borde de abajo)
-var _nombre: Label
-var _linea: Label
+var _nombre := ""  # los dos textos los dibuja el propio nodo: con 34 nodos, 68 etiquetas eran lo más caro de abrir la hoja
+var _linea := ""
+var _color_nombre := Tema.TEXTO
+var _color_linea := Tema.TEXTO_SUAVE
+var _tam := 11  # letra del nombre
+var _caja_nombre := Rect2()
+var _caja_linea := Rect2()
+var en_espera := false
 var _halo: Control
 var _t := 0.0
+static var _estilos: Dictionary = {}  # "rama|estado" -> los tres fondos del botón, compartidos por los nodos iguales
+static var _anchos: Dictionary = {}  # [fuente, tamaño, texto] -> ancho de su palabra más larga: se pide por cada letra que se prueba
 
 
 static func crear(motor: MotorTurno, t: Dictionary) -> NodoTecnologia:
@@ -31,9 +40,13 @@ static func crear(motor: MotorTurno, t: Dictionary) -> NodoTecnologia:
 	n.avance = float(mt.activos().get(n.tec, 0)) / maxf(1.0, float(t["semanas"]))
 	n.custom_minimum_size = Vector2(Tema.TACTIL, 72.0)
 	n._estilo()
-	n._nombre = n._etiqueta(Idioma.t(String(t["nombre"])), 11, Tema.TEXTO_SUAVE if n.estado == "bloqueada" else Tema.TEXTO, true)
-	n._linea = n._etiqueta(linea(mt, t), 10, MarcaTecnologia.color_rama(n.rama).lightened(0.25) if n.estado in ["activa", "completa"] else Tema.TEXTO_SUAVE, false)
-	n.accessibility_name = "%s. %s" % [Idioma.t(String(t["nombre"])), dicho(mt, t)]
+	n._nombre = Idioma.t(String(t["nombre"]))
+	n._linea = linea(mt, t)
+	if n.estado == "bloqueada":
+		n._color_nombre = Tema.TEXTO_SUAVE
+	elif n.estado in ["activa", "completa"]:
+		n._color_linea = MarcaTecnologia.color_rama(n.rama).lightened(0.25)
+	n.accessibility_name = "%s. %s" % [n._nombre, dicho(mt, t)]
 	n.accessibility_description = Idioma.t("Abre el detalle.")
 	if n.estado == "activa":
 		n._halo = Control.new()
@@ -41,8 +54,13 @@ static func crear(motor: MotorTurno, t: Dictionary) -> NodoTecnologia:
 		n._halo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		n._halo.draw.connect(n._pintar_halo)
 		n.add_child(n._halo)
-	ProcesoVisible.atar(n, null, func() -> bool: return n._halo != null and Movimiento.intenso())
+		ProcesoVisible.atar(n, null, func() -> bool: return Movimiento.intenso())
 	return n
+
+
+func _ready() -> void:
+	if _halo == null:  # solo late lo que está en curso
+		set_process(false)
 
 
 static func linea(mt: MotorTecnologias, t: Dictionary) -> String:
@@ -70,22 +88,20 @@ static func dicho(mt: MotorTecnologias, t: Dictionary) -> String:
 	return Idioma.t("Disponible: toma %s") % Tema.cuantos(int(t["semanas"]), "semana", "semanas")
 
 
-func _etiqueta(texto: String, tam: int, color: Color, titulo: bool) -> Label:
-	var l := Tema.etiqueta(texto, tam, color, titulo)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.add_theme_constant_override("line_spacing", 0)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD
-	l.clip_text = true  # sin alto mínimo propio (iría un cuadro atrasado al cambiar el ancho): el alto lo pone `colocar`, ya medido
-	add_child(l)
-	return l
-
-
 func _estilo() -> void:
-	var color := MarcaTecnologia.color_rama(rama)
+	var k := rama + "|" + estado
+	if not _estilos.has(k):
+		_estilos[k] = _fondos(MarcaTecnologia.color_rama(rama), estado)
+	for s in _estilos[k]:
+		add_theme_stylebox_override(s, _estilos[k][s])
+	add_theme_stylebox_override("focus", Tema.foco())
+
+
+static func _fondos(color: Color, p_estado: String) -> Dictionary:
 	var fondo := FilasUI.HONDO
 	var borde := Color(MarcaTecnologia.APAGADO, 0.35)
 	var grosor := 1
-	match estado:
+	match p_estado:
 		"completa":
 			fondo = color.darkened(0.66)
 			borde = color.darkened(0.25)
@@ -96,49 +112,66 @@ func _estilo() -> void:
 		"disponible":
 			fondo = Tema.PANEL.lightened(0.05)
 			borde = Color(color, 0.7)
-	add_theme_stylebox_override("normal", Tema.caja(fondo, 14, borde, grosor))
-	add_theme_stylebox_override("hover", Tema.caja(fondo.lightened(0.08), 14, borde.lightened(0.25), maxi(2, grosor)))
-	add_theme_stylebox_override("pressed", Tema.caja(fondo.darkened(0.15), 14, color, 2))
-	add_theme_stylebox_override("focus", Tema.foco())
+	return {
+		"normal": Tema.caja(fondo, 14, borde, grosor),
+		"hover": Tema.caja(fondo.lightened(0.08), 14, borde.lightened(0.25), maxi(2, grosor)),
+		"pressed": Tema.caja(fondo.darkened(0.15), 14, color, 2),
+	}
 
 
-func ancho_minimo() -> float:
-	## Lo que mide su palabra más larga: el nodo nunca es más angosto (ninguna palabra se parte ni se corta).
-	var w := 0.0
-	for l in [_nombre, _linea]:
-		for p in l.text.split(" ", false):
-			w = maxf(w, l.get_theme_font("font").get_string_size(p, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x)
+func ancho_minimo(tam: int) -> float:
+	## Lo que mide su palabra más larga con la letra `tam`: el nodo nunca es más angosto (ninguna palabra se parte ni se corta).
+	var w := maxf(_larga(_nombre, Tema.fuente_titulo(), tam), _larga(_linea, Tema.fuente_texto(), maxi(10, tam - 1)))
 	return ceilf(w) + LADOS * 2.0 + 1.0
+
+
+static func _larga(texto: String, f: Font, tam: int) -> float:
+	var k := [f.get_instance_id(), tam, texto]
+	if not _anchos.has(k):
+		if _anchos.size() > 600:
+			_anchos.clear()
+		var w := 0.0
+		for p in texto.split(" ", false):
+			w = maxf(w, f.get_string_size(p, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x)
+		_anchos[k] = w
+	return _anchos[k]
 
 
 func letra(tam: int) -> void:
 	## Tamaño final del nombre (la línea de estado va un punto más chica, sin bajar de 10).
-	_nombre.add_theme_font_size_override("font_size", tam)
-	_linea.add_theme_font_size_override("font_size", maxi(10, tam - 1))
+	_tam = tam
 
 
 func alto_para(ancho: float) -> float:
-	return ARRIBA + RADIO * 2.0 + 6.0 + alto_texto(_nombre, ancho - LADOS * 2.0) + 2.0 + alto_texto(_linea, ancho - LADOS * 2.0) + 7.0
+	var w := ancho - LADOS * 2.0
+	return ARRIBA + RADIO * 2.0 + 6.0 + _alto(_nombre, Tema.fuente_titulo(), _tam, w) + 2.0 + _alto(_linea, Tema.fuente_texto(), maxi(10, _tam - 1), w) + 7.0
 
 
 static func alto_texto(l: Label, ancho: float) -> float:
-	## Alto que ocupa el texto en `ancho` (el de la etiqueta), cortando solo entre palabras.
-	var f := l.get_theme_font("font")
-	var tam := l.get_theme_font_size("font_size")
-	return ceilf(f.get_multiline_string_size(l.text, HORIZONTAL_ALIGNMENT_CENTER, ancho - 1.0, tam, -1, TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND).y)
+	## Alto que ocupa el texto de una etiqueta en `ancho`, cortando solo entre palabras.
+	return _alto(l.text, l.get_theme_font("font"), l.get_theme_font_size("font_size"), ancho)
 
 
-func colocar(r: Rect2) -> void:
+static func _alto(texto: String, f: Font, tam: int, ancho: float) -> float:
+	return ceilf(f.get_multiline_string_size(texto, HORIZONTAL_ALIGNMENT_CENTER, ancho - 1.0, tam, -1, CORTE).y)
+
+
+func colocar(r: Rect2, esperar: bool = false) -> void:
+	## `esperar`: está más abajo de lo que se ve; se dibuja cuando lo despierte el árbol.
+	en_espera = esperar
 	position = r.position
 	size = r.size
 	var y := ARRIBA + RADIO * 2.0 + 6.0
-	for l in [_nombre, _linea]:
-		var h := alto_texto(l, r.size.x - LADOS * 2.0)
-		l.position = Vector2(LADOS, y)
-		l.size = Vector2(r.size.x - LADOS * 2.0, h)
-		y += h + 2.0
+	var w := r.size.x - LADOS * 2.0
+	_caja_nombre = Rect2(LADOS, y, w, _alto(_nombre, Tema.fuente_titulo(), _tam, w))
+	_caja_linea = Rect2(LADOS, _caja_nombre.end.y + 2.0, w, _alto(_linea, Tema.fuente_texto(), maxi(10, _tam - 1), w))
 	if _halo != null:
 		_halo.size = r.size
+	queue_redraw()
+
+
+func despertar() -> void:
+	en_espera = false
 	queue_redraw()
 
 
@@ -147,7 +180,11 @@ func centro() -> Vector2:
 
 
 func _draw() -> void:
+	if en_espera:
+		return
 	MarcaTecnologia.dibujar(self, centro(), RADIO, rama, estado, avance)
+	_texto(_nombre, Tema.fuente_titulo(), _tam, _caja_nombre, _color_nombre)
+	_texto(_linea, Tema.fuente_texto(), maxi(10, _tam - 1), _caja_linea, _color_linea)
 	var i := 0
 	for r in entradas:  # de izquierda a derecha, sobre el borde de arriba
 		_cruce(Vector2(TrazadoTecnologias.marca_x(size.x, i, true), 0.0), r, entradas[r])
@@ -156,6 +193,11 @@ func _draw() -> void:
 	for r in salidas:  # de derecha a izquierda, sobre el borde de abajo
 		_cruce(Vector2(TrazadoTecnologias.marca_x(size.x, i, false), size.y), r, salidas[r])
 		i += 1
+
+
+func _texto(t: String, f: Font, tam: int, caja: Rect2, color: Color) -> void:
+	## Con el mismo ancho y los mismos cortes con que se midió: la fuente ya lo tiene armado en su caché.
+	draw_multiline_string(f, caja.position + Vector2(0.5, f.get_ascent(tam)), t, HORIZONTAL_ALIGNMENT_CENTER, caja.size.x - 1.0, tam, -1, color, CORTE)
 
 
 func _cruce(c: Vector2, otra: String, listo: bool) -> void:
