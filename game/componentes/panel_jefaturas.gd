@@ -18,9 +18,13 @@ static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) ->
 	for f in abiertas:
 		var inst := motor.mod.instituciones.institucion(String(f["institucion"]))
 		cuerpo.add_child(Tema.etiqueta("%s (%s)" % [Idioma.t(String(f["cargo"])), AvisoTextos.sin_parentesis(Idioma.t(String(inst.get("nombre", ""))))], 13, Tema.TEXTO, true))
-		cuerpo.add_child(Tema.etiqueta(Idioma.t("%s; acuerdo del Senado (%s)%s. Quedan %s.") % [Idioma.t(String(PROPONE.get(f["propone"], f["propone"]))), String(f["cita"]), "" if bool(f["verificado"]) else Idioma.t(", regla sin verificar"), Tema.cuantos(int(f["quedan"]), "semana", "semanas")], 11, Tema.TEXTO_SUAVE))
+		cuerpo.add_child(Tema.etiqueta(Idioma.t("%s; acuerdo del Senado (%s)%s. Quedan %s.") % [Idioma.t(String(PROPONE.get(f["propone"], f["propone"]))), String(f["cita"]), "" if bool(f["verificado"]) else Idioma.t(", regla sin verificar"), Tema.cuantos(int(f["quedan"]), "semana", "semanas")] if int(f["quedan"]) >= 0
+			else Idioma.t("%s; acuerdo del Senado (%s). Vacante por remoción, sin plazo.") % [Idioma.t(String(PROPONE.get(f["propone"], f["propone"]))), String(f["cita"])], 11, Tema.TEXTO_SUAVE))  # §IN
 		if bool(f["nombrado"]):
 			cuerpo.add_child(Tema.etiqueta(Idioma.t("Nombrado: perfil %s.") % Idioma.t(String(Jefaturas.perfil(motor, String(f["perfil"])).get("nombre", ""))).to_lower(), 12, Tema.bien(), false, 600))
+			var cr := motor.mod.nom.cara(String(f["institucion"]))  # §IN: con su nombre (ficticio)
+			if not cr.is_empty():
+				cuerpo.add_child(Tema.etiqueta(Idioma.t("Asume: %s") % String(cr["nombre"]), 12, Tema.TEXTO))
 			continue
 		for p in motor.catalogo_leyes["instituciones"]["jefaturas"]["perfiles"]:
 			var pid := String(p["id"])
