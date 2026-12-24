@@ -35,6 +35,7 @@ func _composicion(datos: Dictionary) -> void:
 	var e := m.estado
 	for _s in range(int(datos["leyes"]["luna_de_miel"]["semanas"]) + 1):  # pasada la luna de miel, que suma apoyo al principio
 		m.terminar_turno()
+		e.indicadores["aprobacion"] = 50.0  # un gobierno que no hace nada cae en unas 14 semanas; aquí se mide el Congreso, no si aguanta
 	e.indicadores["capital"] = 50.0  # punto de referencia fijo: el resultado no depende de cómo jugó el bot
 	e.indicadores["cohesion"] = 50.0
 	var base: Dictionary = e.extra.get("congreso", {}).duplicate(true)

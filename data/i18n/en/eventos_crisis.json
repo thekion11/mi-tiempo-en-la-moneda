@@ -1,0 +1,296 @@
+{
+ "archivo": "eventos_crisis.json",
+ "lista": "",
+ "clave": "id",
+ "textos": {
+  "evt_cad_rec_invierno": {
+   "titulo": "First winter in emergency housing",
+   "descripcion": "The rain has come and the temporary homes leak. Neighbours show the drips on television.",
+   "opciones.0.texto": "Fix and insulate roofs before the next storm",
+   "opciones.1.texto": "Move families into rentals paid by the state",
+   "opciones.2.texto": "Ask the municipalities to take care of it"
+  },
+  "evt_cad_rec_paralizada": {
+   "titulo": "Reconstruction works come to a halt",
+   "descripcion": "The builders stopped working because the state owes them three months. Grass is already growing in the half-built houses.",
+   "opciones.0.texto": "Pay the debt by cutting other projects",
+   "opciones.1.texto": "Find another company to finish",
+   "opciones.2.texto": "Hand out materials so each family can build"
+  },
+  "evt_cad_rec_ano": {
+   "titulo": "One year since the earthquake",
+   "descripcion": "There's a ceremony, cameras and families still waiting. You have to speak in front of them.",
+   "opciones.0.texto": "Hand over the keys to a new neighbourhood",
+   "opciones.1.texto": "Read out what's still missing, with dates",
+   "opciones.2.texto": "Create a permanent disaster fund"
+  },
+  "evt_cad_rec_ano_rabia": {
+   "titulo": "One year on: you're met with placards",
+   "descripcion": "At the anniversary event families turn their chairs around and hold up signs with the date you promised them a home.",
+   "opciones.0.texto": "Drop the speech and sit down to listen",
+   "opciones.1.texto": "Sign a deadline with a penalty on the spot",
+   "opciones.2.texto": "Call off the event and go back to Santiago"
+  },
+  "evt_cad_cobre_mesa": {
+   "titulo": "The copper talks deliver a proposal",
+   "descripcion": "Unions, mining firms and government came up with three ideas. None pleases everyone.",
+   "opciones.0.texto": "Protect jobs with training and short shifts",
+   "opciones.1.texto": "Cut taxes for mid-sized miners for a year",
+   "opciones.2.texto": "Shelve the proposal and wait for the price"
+  },
+  "evt_cad_cobre_paro": {
+   "titulo": "Strike in the mining towns",
+   "descripcion": "Two mines closed and shops pulled down their shutters. The road to the port has been blocked since dawn.",
+   "opciones.0.texto": "Travel there with an emergency jobs plan",
+   "opciones.1.texto": "Send the police to clear the road",
+   "opciones.2.texto": "Negotiate only with the mayors"
+  },
+  "evt_cad_cobre_repunte": {
+   "titulo": "Copper bounces back",
+   "descripcion": "The price is up again and money no one expected is coming in. Everyone has an idea for spending it.",
+   "opciones.0.texto": "Refill the savings fund",
+   "opciones.1.texto": "Invest in the towns that struggled",
+   "opciones.2.texto": "Start a state refinery to depend on it less",
+   "opciones.2.diferido.texto": "The refinery starts its trials and the north celebrates."
+  },
+  "evt_cad_cobre_nota": {
+   "titulo": "Chile's debt rating is cut",
+   "descripcion": "Copper didn't recover in time and an agency cut the country's rating. Borrowing will cost more.",
+   "opciones.0.texto": "Present a savings plan with public targets",
+   "opciones.1.texto": "Sell buildings and cars the state doesn't use",
+   "opciones.2.texto": "Say the agency is wrong"
+  },
+  "evt_cad_hosp_pasillo": {
+   "titulo": "Patients in the corridor",
+   "descripcion": "A video shows elderly people on stretchers in the corridor for a second night. The whole country saw it.",
+   "opciones.0.texto": "Rent beds from private clinics",
+   "opciones.1.texto": "Call for extra shifts and pay them well",
+   "opciones.2.texto": "Look for whoever filmed it"
+  },
+  "evt_cad_hosp_equipo": {
+   "titulo": "The medical team sets a deadline",
+   "descripcion": "Doctors, nurses and technicians sign a letter: if nothing changes within a month, they'll resign together.",
+   "opciones.0.texto": "Sign a hiring plan with them",
+   "opciones.1.texto": "Build a new wing",
+   "opciones.2.texto": "Accept the resignations and bring in replacements"
+  },
+  "evt_cad_hosp_final": {
+   "titulo": "The hospital makes the news, and it's good",
+   "descripcion": "Emergency waits are down and the corridor from the video is empty. Someone filmed it again.",
+   "opciones.0.texto": "Take the same plan to three more hospitals",
+   "opciones.1.texto": "Thank the team and skip the photos",
+   "opciones.2.texto": "Use it as an example in your next campaign"
+  },
+  "evt_cad_hosp_cierre": {
+   "titulo": "The emergency ward closes for a night",
+   "descripcion": "No staff were left for the shift and the ward closed until morning. The nearest town is two hours away.",
+   "opciones.0.texto": "Send a field hospital that same night",
+   "opciones.1.texto": "Declare a health emergency in the region",
+   "opciones.2.texto": "Say it was a one-off"
+  },
+  "evt_cad_dec_tribunal": {
+   "titulo": "The Tribunal hears the arguments",
+   "descripcion": "Your lawyers speak for twenty minutes. The other side brings a scale model and three experts.",
+   "opciones.0.texto": "Offer a change before the ruling",
+   "opciones.1.texto": "See it through",
+   "opciones.2.texto": "Withdraw the decree"
+  },
+  "evt_cad_dec_filtran": {
+   "titulo": "The decree's emails leak",
+   "descripcion": "Internal emails show that someone warned about the problem two months earlier. The press publishes them in instalments.",
+   "opciones.0.texto": "Publish them all yourself, at once",
+   "opciones.1.texto": "Publicly thank whoever gave the warning",
+   "opciones.2.texto": "Go after the leaker"
+  },
+  "evt_cad_dec_final": {
+   "titulo": "The decree, second version",
+   "descripcion": "With the lessons learned, the new text is on your desk. This time the whole cabinet has read it.",
+   "opciones.0.texto": "Sign it with the Comptroller in the photo",
+   "opciones.1.texto": "Send it to Congress as a bill",
+   "opciones.2.texto": "Let it die quietly"
+  },
+  "evt_cad_dec_burla": {
+   "titulo": "The decree becomes a joke",
+   "descripcion": "No one found the leaker, but someone printed one of the emails on T-shirts. They're on sale on the main pedestrian street.",
+   "opciones.0.texto": "Buy one and show it on television",
+   "opciones.1.texto": "Rewrite the decree with whoever gave the warning",
+   "opciones.2.texto": "Ban the T-shirts"
+  },
+  "evt_cad_fis_testigo": {
+   "titulo": "You're called to testify as a witness",
+   "descripcion": "The prosecutors want to know what you knew, and when. You may testify in writing, but everyone is watching whether you go in person.",
+   "opciones.0.texto": "Go in person and answer everything",
+   "opciones.1.texto": "Testify in writing",
+   "opciones.2.texto": "Claim the investigation is political"
+  },
+  "evt_cad_fis_acuerdo": {
+   "titulo": "The accused offers to talk",
+   "descripcion": "In exchange for a lighter sentence, they promise to explain how the money was raised. Your coalition is nervous.",
+   "opciones.0.texto": "Let the courts decide, with no phone calls",
+   "opciones.1.texto": "Introduce stricter campaign finance rules",
+   "opciones.2.texto": "Gather your coalition behind closed doors"
+  },
+  "evt_cad_fis_fallo": {
+   "titulo": "There's a verdict in your coalition's case",
+   "descripcion": "The court convicts two people and acquits the rest. No one from La Moneda is named in the ruling.",
+   "opciones.0.texto": "Apologise on the coalition's behalf",
+   "opciones.1.texto": "Expel those convicted from the party",
+   "opciones.2.texto": "Celebrate that no one from La Moneda was named"
+  },
+  "evt_cad_fis_audio": {
+   "titulo": "A recording of the meeting surfaces",
+   "descripcion": "Someone recorded the closed-door meeting. Your voice can be heard asking for “patience and silence”.",
+   "opciones.0.texto": "Own the phrase and explain it",
+   "opciones.1.texto": "Hand the full recording to the prosecutors",
+   "opciones.2.texto": "Say it was edited"
+  },
+  "evt_cad_rep_juicio": {
+   "titulo": "The lawsuit against the outlet backfires",
+   "descripcion": "Twenty outlets run the same story on their front pages to back the one you sued.",
+   "opciones.0.texto": "Drop the lawsuit and give an interview",
+   "opciones.1.texto": "Press on to the ruling",
+   "opciones.2.texto": "Call for talks on press ethics"
+  },
+  "evt_cad_rep_fuente": {
+   "titulo": "The press source asks for protection",
+   "descripcion": "They work in your government and fear losing their job. They write you a three-page letter.",
+   "opciones.0.texto": "Guarantee their job in writing",
+   "opciones.1.texto": "Order an audit of what they reported",
+   "opciones.2.texto": "Move them to another office"
+  },
+  "evt_cad_rep_final": {
+   "titulo": "The exposé wins an award",
+   "descripcion": "At the ceremony your response is mentioned as an example of what a government can do.",
+   "opciones.0.texto": "Attend the ceremony and applaud",
+   "opciones.1.texto": "Send a bill to protect whistleblowers",
+   "opciones.2.texto": "Send your regards and get back to work"
+  },
+  "evt_cad_rep_libro": {
+   "titulo": "The whistleblower publishes a book",
+   "descripcion": "Chapter seven is called “The office with no windows” and it's about your transfer. It sells out in a week.",
+   "opciones.0.texto": "Apologise and offer them their post back",
+   "opciones.1.texto": "Refuse to comment on books",
+   "opciones.2.texto": "Reply with your own version in a column"
+  },
+  "evt_cad_inc_volver": {
+   "titulo": "Going back to where home was",
+   "descripcion": "Families want to rebuild in the same place, at the edge of the forest. Experts say it will burn again.",
+   "opciones.0.texto": "Rebuild there, with firebreaks and water",
+   "opciones.1.texto": "Move the neighbourhood to safer land",
+   "opciones.2.texto": "Let each family decide"
+  },
+  "evt_cad_inc_culpa": {
+   "titulo": "It was arson",
+   "descripcion": "The investigation finds three starting points and a plot now worth twice as much. Its owner donated to several campaigns.",
+   "opciones.0.texto": "Press charges, whoever falls",
+   "opciones.1.texto": "Ban building for 30 years on burned land",
+   "opciones.2.texto": "Wait for the courts without comment"
+  },
+  "evt_cad_inc_verano": {
+   "titulo": "Another summer arrives",
+   "descripcion": "Thirty-seven degrees, wind and dry grass. This time there are watchtowers, and crews hired in time.",
+   "opciones.0.texto": "Spend the first week with the crews",
+   "opciones.1.texto": "Buy your own planes instead of renting",
+   "opciones.2.texto": "Trust the plan and leave it alone"
+  },
+  "evt_cad_inc_repite": {
+   "titulo": "The same hill burns again",
+   "descripcion": "The new houses had no permits and no hydrants. Neighbours say they warned about it in March.",
+   "opciones.0.texto": "Take responsibility and redo the plan",
+   "opciones.1.texto": "Replace the head of emergencies",
+   "opciones.2.texto": "Blame the municipalities for the permits"
+  },
+  "evt_cad_cib_rescate": {
+   "titulo": "They demand a ransom for the data",
+   "descripcion": "The message gives you five days and comes with a sample: your own medical record.",
+   "opciones.0.texto": "Refuse to pay and tell the whole country",
+   "opciones.1.texto": "Buy time by negotiating in secret",
+   "opciones.2.texto": "Pay and ask for silence"
+  },
+  "evt_cad_cib_interno": {
+   "titulo": "The password was sold by an insider",
+   "descripcion": "No genius was involved: a civil servant sold their password. It was “1234” and it opened nine systems.",
+   "opciones.0.texto": "Change every password and own up to it",
+   "opciones.1.texto": "Hire a permanent security team",
+   "opciones.2.texto": "Fire the person and close the matter"
+  },
+  "evt_cad_cib_final": {
+   "titulo": "They attack again, and fail",
+   "descripcion": "Seventeen thousand attempts in one night. Every service stayed online and nobody noticed until the report.",
+   "opciones.0.texto": "Offer help to neighbouring countries",
+   "opciones.1.texto": "Create a public cybersecurity career",
+   "opciones.2.texto": "Keep it quiet so as not to tempt anyone"
+  },
+  "evt_cad_cib_caida": {
+   "titulo": "Pension payments go down",
+   "descripcion": "They came in through the same door. There are queues at the banks and elderly people who weren't paid this month.",
+   "opciones.0.texto": "Pay in cash, door to door",
+   "opciones.1.texto": "Give everyone the same advance",
+   "opciones.2.texto": "Ask for a week's patience"
+  },
+  "evt_cad_apa_cuenta": {
+   "titulo": "The electricity bill arrives",
+   "descripcion": "The company charges the repairs to customers. Bills in the north rise by a third, and nobody was told.",
+   "opciones.0.texto": "Freeze the increase and review the contract",
+   "opciones.1.texto": "Subsidise the bill for six months",
+   "opciones.2.texto": "Explain that the increase is legal"
+  },
+  "evt_cad_apa_linea": {
+   "titulo": "The new line crosses a wetland",
+   "descripcion": "To stop it happening again, another line is needed. The cheap route crosses a wetland with flamingos and two communities.",
+   "opciones.0.texto": "Go around the wetland, slower and dearer",
+   "opciones.1.texto": "Consult the communities and follow what they agree",
+   "opciones.2.texto": "Build the short way"
+  },
+  "evt_cad_apa_final": {
+   "titulo": "The substation fails and nobody notices",
+   "descripcion": "The same part broke again. The new line took the load in two seconds.",
+   "opciones.0.texto": "Show those two seconds on national TV",
+   "opciones.1.texto": "Do the same in the far south",
+   "opciones.2.texto": "Invite the people who built it to La Moneda"
+  },
+  "evt_cad_apa_tribunal": {
+   "titulo": "A court halts the half-built line",
+   "descripcion": "The towers are stuck in the mud. The communities won in court and the north still has just one line.",
+   "opciones.0.texto": "Apologise and redraw the route with them",
+   "opciones.1.texto": "Appeal to the Supreme Court",
+   "opciones.2.texto": "Abandon the works"
+  },
+  "evt_cad_der_veda": {
+   "titulo": "Nobody buys fish from the bay",
+   "descripcion": "The tests came back clean, but the coves sell half as much. They want someone important to eat a hake on camera.",
+   "opciones.0.texto": "Have lunch at the cove, on camera",
+   "opciones.1.texto": "Buy the catch for schools",
+   "opciones.2.texto": "Extend the ban just in case"
+  },
+  "evt_cad_der_oferta": {
+   "titulo": "The shipping company offers a settlement",
+   "descripcion": "They'll pay half the damage now if the state drops the lawsuit. A full trial could take years.",
+   "opciones.0.texto": "Accept and share the money among the coves",
+   "opciones.1.texto": "Pursue the trial for the full amount",
+   "opciones.2.texto": "Demand that they clean the seabed too"
+  },
+  "evt_cad_der_final": {
+   "titulo": "The boats return to the bay",
+   "descripcion": "It's the first full season since the spill. At the cove they named a boat after your government, and it's not an insult.",
+   "opciones.0.texto": "Create a protected area with the fishers",
+   "opciones.1.texto": "Require double hulls on passing ships",
+   "opciones.2.texto": "Go fishing with them, no press"
+  },
+  "evt_cad_der_cobro": {
+   "titulo": "The shipping company loses in court",
+   "descripcion": "The court orders full damages, with interest. It's the largest environmental fine the state has ever collected.",
+   "opciones.0.texto": "Share it all among the coves",
+   "opciones.1.texto": "Create a fund for emergencies at sea",
+   "opciones.2.texto": "Plug other holes in the budget"
+  },
+  "evt_cad_der_emigran": {
+   "titulo": "The cove runs out of fishers",
+   "descripcion": "With the bay closed for so long, half the families moved to the city. Four boats and a dog remain.",
+   "opciones.0.texto": "Pay for their return and new engines",
+   "opciones.1.texto": "Offer training in tourism and seaweed farming",
+   "opciones.1.diferido.texto": "The cove opens its first seaweed farm.",
+   "opciones.2.texto": "Say it's part of progress"
+  }
+ }
+}

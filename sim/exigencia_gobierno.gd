@@ -31,7 +31,8 @@ func cfg() -> Dictionary:
 
 func regla(clave: String, defecto: Variant) -> Variant:
 	## Regla de la dificultad de la partida (leyes.json › dificultad › niveles › <nivel> › reglas › clave) o `defecto`.
-	return ExigenciaGobierno.regla_de((_ref.get_ref() as MotorTurno).catalogo_leyes, (_ref.get_ref() as MotorTurno).estado, clave, defecto)
+	var _m: MotorTurno = _ref.get_ref()
+	return regla_de(_m.catalogo_leyes, _m.estado, clave, defecto)
 
 
 static func regla_de(leyes: Dictionary, estado: EstadoSimulacion, clave: String, defecto: Variant) -> Variant:
@@ -93,15 +94,17 @@ func _sortear_choques() -> Array:
 
 func _choques(_m: MotorTurno, s: Dictionary, turno: int) -> void:
 	var lista: Dictionary = cfg()["choques"]["lista"]
-	var mult := float(regla("choques_mult", 1.0))
 	for ch in s["choques"]:
+		var ini := int(ch[1])
+		if turno < ini:
+			continue
 		var d: Dictionary = lista.get(String(ch[0]), _NADA)
 		if d.is_empty():
 			continue
-		var ini := int(ch[1])
 		var semanas := int(d["semanas"])
-		if turno < ini or turno >= ini + semanas:
+		if turno >= ini + semanas:
 			continue
+		var mult := float(regla("choques_mult", 1.0))  # solo se consulta con un choque en curso
 		var paso := {}
 		for k in d["total"]:
 			paso[k] = float(d["total"][k]) * mult / float(semanas)
@@ -118,8 +121,10 @@ func _ciclo(_m: MotorTurno) -> void:
 	var c: Dictionary = cfg().get("ciclo", _NADA)
 	if c.is_empty():
 		return
-	var sem := float(_m.eventos.semana_abs())
-	if _m.estado.semilla != _cic_sem or not is_same(c, _cic_cfg):  # periodo y fase dependen solo de la semilla: se calculan una vez (§R12-R14 rendimiento)
+	var e := _m.estado
+	var sem := float(e.dias_carrera / e.dias_por_turno + e.turno_actual)  # = semana_abs()
+	var inds: Dictionary = c["indicadores"]
+	if e.semilla != _cic_sem or not is_same(c, _cic_cfg):  # periodo y fase dependen solo de la semilla: se calculan una vez (§R12-R14 rendimiento)
 		_cic = {}
 		for k in c["indicadores"]:
 			var d: Dictionary = c["indicadores"][k]
@@ -127,9 +132,9 @@ func _ciclo(_m: MotorTurno) -> void:
 		_cic_sem = _m.estado.semilla
 		_cic_cfg = c
 	var deltas := {}
-	for k in c["indicadores"]:
+	for k in inds:
 		var pf: Array = _cic[k]
-		deltas[k] = float(c["indicadores"][k]["amplitud"]) * sin(TAU * (sem / float(pf[0]) + float(pf[1])))
+		deltas[k] = float(inds[k]["amplitud"]) * sin(TAU * (sem / float(pf[0]) + float(pf[1])))
 	_m.economia.ajustar(deltas)
 
 
@@ -151,19 +156,22 @@ func _fiscal(_m: MotorTurno, s: Dictionary, turno: int) -> void:
 	var e := _m.estado
 	var caja := e.ind("fiscal")
 	s["vacia"] = int(s["vacia"]) + 1 if caja <= float(f["umbral_caja"]) else 0
-	var deuda := _m.economia.valor("deuda") if _m.economia.tiene("deuda") else 0.0
 	var cd: Dictionary = f["crisis_deuda"]
-	var umbral_deuda := float(regla("deuda_crisis", cd["deuda_min"]))
 	# §R12: con la deuda alta basta una caja baja (no vacía) para que las clasificadoras bajen la nota
 	s["baja"] = int(s.get("baja", 0)) + 1 if caja <= float(cd.get("umbral_caja", f["umbral_caja"])) else 0
-	if int(s["baja"]) >= int(f["semanas_caja_vacia"]) and deuda >= umbral_deuda and turno - int(s["ult_deuda"]) >= int(cd["enfriamiento"]):
+	var lim := int(f["semanas_caja_vacia"])
+	var grave := false  # deuda sobre el umbral de la dificultad y sin crisis reciente: solo se mira con la caja mala varias semanas
+	if int(s["baja"]) >= lim or int(s["vacia"]) >= lim:
+		var deuda := _m.economia.valor("deuda") if _m.economia.tiene("deuda") else 0.0
+		grave = deuda >= float(regla("deuda_crisis", cd["deuda_min"])) and turno - int(s["ult_deuda"]) >= int(cd["enfriamiento"])
+	if int(s["baja"]) >= lim and grave:
 		s["ult_deuda"] = turno
 		s["ult_recorte"] = turno
 		s["vacia"] = 0
 		s["baja"] = 0
 		_golpe(_m, cd, "crisis_deuda")
-	elif int(s["vacia"]) >= int(f["semanas_caja_vacia"]):
-		if deuda >= umbral_deuda and turno - int(s["ult_deuda"]) >= int(cd["enfriamiento"]):
+	elif int(s["vacia"]) >= lim:
+		if grave:
 			s["ult_deuda"] = turno
 			s["ult_recorte"] = turno
 			s["vacia"] = 0

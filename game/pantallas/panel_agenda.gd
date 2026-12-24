@@ -270,6 +270,8 @@ static func _detalle(motor: MotorTurno, e: Dictionary, al_presentar: Callable) -
 
 
 static func _enviar(motor: MotorTurno, id: String, urgencia: String, ministro: String, delegar: bool, respuesta: VBoxContainer, al_presentar: Callable) -> void:
+	if HojaReeleccion.interceptar(motor, id, respuesta.get_tree().current_scene if respuesta.is_inside_tree() else null, _enviar.bind(motor, id, urgencia, ministro, delegar, respuesta, al_presentar)):
+		return  # §R19: la reforma de reelección pregunta antes qué reelección va al Congreso
 	var r := motor.agenda.presentar(id, urgencia, ministro, delegar)
 	if bool(r.get("ok", false)):
 		Feedback.sonar("decision")

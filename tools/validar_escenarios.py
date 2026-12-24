@@ -54,7 +54,9 @@ def etapas_juego() -> set:
 
 def catalogo_juego() -> dict:
     """Ids y familias de los eventos del juego y categorías de las cartas (lo que Datos.cargar_todo junta)."""
-    eventos = json.loads((DATA / "eventos.json").read_text(encoding="utf-8")) + json.loads((DATA / "juego_eventos_reales.json").read_text(encoding="utf-8"))
+    eventos = []
+    for n in ("eventos.json", "juego_eventos_reales.json", "eventos_crisis.json"):
+        eventos += json.loads((DATA / n).read_text(encoding="utf-8"))
     cartas = []
     for n in ("cartas.json", "cartas_reales.json", "cartas_curadas.json"):
         cartas += json.loads((DATA / n).read_text(encoding="utf-8"))

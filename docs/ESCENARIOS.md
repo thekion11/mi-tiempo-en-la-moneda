@@ -101,6 +101,8 @@ Para vivir un gobierno histórico (`docs/EPOCAS.md`), un escenario puede traer s
 | `meta` | Opcional, solo `fecha_real` (AAAA-MM-DD, AAAA-MM, AAAA o AAAA/AAAA). Como los eventos reales del juego: el evento ocurre solo en el primer periodo de la carrera y aparece en «Línea de tiempo: eventos reales que viviste». |
 | `votacion` | Solo `null` (un evento de escenario no vota leyes). Cualquier otra clave del catálogo (`plazo`, `ventana`, `cadena`, `actor`, `requiere`…) se rechaza: un escenario importado no puede programar mecánicas. Tampoco por el id: las palabras de un id `esc_…` no disparan las mecánicas que miran el id (crisis de la cadena nacional, cartas por hecho, incendios del mapa). |
 
+**Dilema de entrada (§C5-4):** un evento propio del día 1 cuyo id termina en `_dilema` es la primera decisión del escenario: se anuncia en la lista, se lee completo en la hoja de inicio y «Decidir ya» entra directo a él (`game/componentes/dilema_entrada.gd`, prueba `tests/test_dilema_entrada.gd`).
+
 Pruebas: `tests/test_epocas_eventos.gd` (partida de 1990, replay, instantánea y 24 errores esperados), `tests/test_epocas_memoria.gd` (partida corta, avisos de memoria, ids `esc_`, reglas nuevas) y `python3 tools/validar_escenarios.py` (las mismas reglas en Python, con 29 pruebas negativas y 4 positivas propias de los eventos). Los 79 escenarios de época con eventos pasan las dos validaciones: `Escenario.errores` y, exportados a archivos por `tests/test_epocas_memoria.gd`, `tools/validar_escenarios.py` (que sin argumentos solo revisa `data/escenarios/`).
 
 ## Cartas propias (épocas: «Cartas y eventos de la época»)

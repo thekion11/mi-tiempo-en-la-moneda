@@ -7,7 +7,7 @@ Si 'jsonschema' está instalado, además valida contra data/schemas/*.schema.jso
 from datetime import date, timedelta
 import json, math, os, re, sys
 from pathlib import Path
-import json_estricto, validar_elenco, validar_empresas, validar_mundo, validar_eventos_pr07, validar_regiones_voz, validar_campana_mazo
+import json_estricto, validar_elenco, validar_empresas, validar_mundo, validar_eventos_pr07, validar_regiones_voz, validar_campana_mazo, validar_crisis_largas, validar_indicadores_reales
 
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_GAME = Path(__file__).resolve().parents[1] / "game" / "arte" / "cartas"
@@ -421,8 +421,8 @@ def main() -> int:
         print(f"[INFO] Cartas curadas: {len(curadas)}")
     validar_cartas(datos["cartas"], ids_fuentes, tipos, props)
     from validate_v2 import validar_v2, validar_disponibilidad_cartas
-    validar_v2(datos, ids_fuentes)
-    datos["eventos"] = datos["eventos"] + json.loads((DATA_DIR / "juego_eventos_reales.json").read_text(encoding="utf-8"))
+    validar_v2(datos, ids_fuentes); validar_indicadores_reales.validar(datos["leyes"], ids_fuentes, DATA_DIR)
+    datos["eventos"] = validar_crisis_largas.sumar(datos["eventos"] + json.loads((DATA_DIR / "juego_eventos_reales.json").read_text(encoding="utf-8")), DATA_DIR)  # §C5-3: con los capítulos de las crisis largas
     validar_disponibilidad_cartas(datos["cartas"], {e["id"] for e in datos["eventos"]}, {c["categoria"] for c in datos["cartas"]})
     validar_eventos(datos["eventos"], ids_fuentes, tipos, datos["leyes"]["hemiciclo"]["duracion_mandato_dias"])
     validar_ideologia(datos["ideologia"])

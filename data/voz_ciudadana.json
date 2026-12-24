@@ -1,0 +1,1902 @@
+{
+ "nota": "Voz ciudadana (dueño, 23-dic-2026: «que los ciudadanos hagan exigencias directas, incluso nombres de lugares, o otras cosas ambiguas, opinar sobre contingencias»; docs/DECISIONES.md §VC). La lee sim/voz_ciudadana.gd desde leyes › voz_ciudadana. Vecinos, cartas, medios y casos FICTICIOS; las comunas son reales. {jugador}: nombre del personaje. Las figuras reales de los nombres murieron hace décadas y solo dan nombre a un lugar. Efectos: regional y nacional son aprobación; sectores, tu relación con ese grupo. «cartas_a_favor»: la carta que hace lo que dice la postura a favor (con ella se compara tu palabra). «meses»: solo llega en esos meses. «familias» (nombres): las familias de obra (data/inauguraciones.json) que son ese lugar; la primera obra de una de ellas que se termina en la región después de nombrarlo se inaugura con el nombre que quedó. Cifras ILUSTRATIVAS.",
+ "fuente": "fuentes.json#ficticio_2026",
+ "reglas": {
+  "activo": true,
+  "texto_motivo": "cartas de los ciudadanos",
+  "cierre_semanas": 4,
+  "historial_max": 40,
+  "palabra": {
+   "inicial": 50,
+   "mult_base": 0.6,
+   "mult_por_punto": 0.008,
+   "baja": 35,
+   "alta": 65,
+   "deriva_semanal": 0.01
+  },
+  "exigencias": {
+   "semana_min": 6,
+   "cada_semanas": 5,
+   "plazo": 3,
+   "max_abiertas": 2,
+   "sin_repetir_semanas": 104,
+   "turno_tipos": [
+    "concretas",
+    "ambiguas",
+    "concretas",
+    "nombres"
+   ],
+   "resolver": {
+    "costo_mov": 1,
+    "efectos": {
+     "fiscal": -0.6,
+     "regional": 1.8
+    },
+    "palabra": 3
+   },
+   "comprometer": {
+    "efectos": {
+     "regional": 0.8
+    },
+    "palabra": 0,
+    "plazo_semanas": 12,
+    "max_vigentes": 3
+   },
+   "cumplido": {
+    "efectos": {
+     "regional": 1.2
+    },
+    "palabra": 5
+   },
+   "incumplido": {
+    "efectos": {
+     "regional": -2.5,
+     "nacional": -0.2
+    },
+    "palabra": -10
+   },
+   "derivar_bien": {
+    "efectos": {
+     "regional": 0.4
+    },
+    "palabra": 1
+   },
+   "derivar_mal": {
+    "efectos": {
+     "regional": -0.8,
+     "sectores": {
+      "alcaldes": -0.5
+     }
+    },
+    "palabra": -3
+   },
+   "explicar": {
+    "efectos": {
+     "regional": -0.3
+    },
+    "palabra": 2
+   },
+   "silencio": {
+    "efectos": {
+     "regional": -1.0
+    },
+    "palabra": -3
+   }
+  },
+  "nombres": {
+   "largo_max": 24,
+   "propio": {
+    "efectos": {
+     "regional": 0.6
+    },
+    "palabra": 0
+   },
+   "votar": {
+    "costo_mov": 1,
+    "efectos": {
+     "regional": 0.6
+    },
+    "palabra": 2
+   },
+   "prob_acepta": {
+    "concejo": 0.75,
+    "metro": 0.6,
+    "ministerio": 0.95
+   },
+   "prob_por_palabra": 0.003,
+   "rechazo": {
+    "efectos": {
+     "regional": -0.3,
+     "capital": -0.3
+    },
+    "palabra": 0
+   },
+   "silencio": {
+    "efectos": {
+     "regional": -0.6
+    },
+    "palabra": -2
+   }
+  },
+  "ambiguas": {
+   "averiguar": {
+    "costo_mov": 1,
+    "palabra": 2
+   },
+   "a_ciegas": {
+    "prob": 0.35,
+    "efectos": {
+     "regional": -0.8
+    },
+    "palabra": -3
+   },
+   "silencio": {
+    "efectos": {
+     "regional": -0.7
+    },
+    "palabra": -2
+   }
+  },
+  "contingencias": {
+   "semana_min": 8,
+   "cada_semanas": 8,
+   "plazo": 1,
+   "retorno_semanas": 60,
+   "tope_nacional": 0.8,
+   "memoria_semanas": 52,
+   "no_corresponde": {
+    "politica": {
+     "efectos": {
+      "nacional": -0.2
+     },
+     "palabra": -1
+    },
+    "regional": {
+     "efectos": {
+      "nacional": -0.2
+     },
+     "palabra": -1
+    },
+    "liviana": {
+     "efectos": {
+      "nacional": -0.1
+     },
+     "palabra": 0
+    },
+    "tribunales": {
+     "efectos": {
+      "nacional": 0.2
+     },
+     "palabra": 3
+    }
+   },
+   "silencio": {
+    "efectos": {
+     "nacional": -0.2
+    },
+    "palabra": -1
+   },
+   "tribunales_opinar": {
+    "efectos": {
+     "capital": -1.0
+    },
+    "palabra": -2
+   },
+   "coherente": {
+    "efectos": {
+     "nacional": 0.3
+    },
+    "palabra": 4
+   },
+   "contradiccion": {
+    "efectos": {
+     "nacional": -0.7,
+     "capital": -0.5
+    },
+    "palabra": -8
+   },
+   "cambiar": {
+    "costo_mov": 1,
+    "efectos": {
+     "nacional": -0.25
+    },
+    "palabra": -2
+   }
+  }
+ },
+ "concretas": {
+  "agua_martes": {
+   "region": "arica",
+   "comuna": "Camarones",
+   "firma": "Hilda Mamani, agricultora",
+   "texto": "El camión aljibe pasa los martes. El agua se acaba los domingos. Haga usted la cuenta, Presidente.",
+   "quien": "gobierno",
+   "categoria": "medioambiente",
+   "cumplido": "El camión ahora pasa dos veces. Hilda manda una foto del estanque lleno, sin comentarios."
+  },
+  "pasarela_rio": {
+   "region": "losrios",
+   "comuna": "Panguipulli",
+   "firma": "Óscar Huenchumán, apoderado",
+   "texto": "El invierno se llevó media pasarela y el colegio quedó del otro lado. Mi hijo cruza por la media que queda.",
+   "meses": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "quien": "gobierno",
+   "categoria": "obras",
+   "cumplido": "La pasarela está entera. El primer día la cruzaron todos, incluso los que no iban al colegio."
+  },
+  "ultima_micro": {
+   "region": "metropolitana",
+   "comuna": "Puente Alto",
+   "firma": "Yasna Toledo, técnica en enfermería",
+   "texto": "La última micro pasa a las 21:40 y mi turno termina a las 22:00. No le pido un Metro. Le pido veinte minutos.",
+   "quien": "gobierno",
+   "categoria": "transportes",
+   "cumplido": "La última micro pasa a las 22:10. Yasna dice que igual la corre, por costumbre."
+  },
+  "posta_sin_medico": {
+   "region": "aysen",
+   "comuna": "Chile Chico",
+   "firma": "Elcira Vidal, presidenta del comité de salud",
+   "texto": "La posta quedó preciosa. Ya la inauguraron dos veces. ¿Será posible que la tercera venga con médico?",
+   "quien": "gobierno",
+   "categoria": "salud",
+   "cumplido": "Llegó una médica. La posta se inauguró por tercera vez, a pedido del público."
+  },
+  "ambulancia_ferry": {
+   "region": "magallanes",
+   "comuna": "Porvenir",
+   "firma": "Dragan Mihovil, bombero voluntario",
+   "texto": "Aquí la ambulancia depende de la barcaza y la barcaza depende del viento. Y el viento no depende de nadie.",
+   "quien": "gobierno",
+   "categoria": "salud",
+   "cumplido": "Hay convenio para el traslado aéreo. El viento sigue sin depender de nadie."
+  },
+  "humo_julio": {
+   "region": "aysen",
+   "comuna": "Coyhaique",
+   "firma": "Marisol Barría, dueña de casa",
+   "texto": "En julio ventilamos la casa hacia adentro, porque afuera hay más humo. Mi hija dibuja el cielo café.",
+   "meses": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "quien": "gobierno",
+   "categoria": "energia",
+   "cumplido": "Llegó el recambio de calefactores. El cielo del último dibujo es celeste con una línea café."
+  },
+  "tarea_paradero": {
+   "region": "loslagos",
+   "comuna": "Castro",
+   "firma": "Rubén Cárcamo, profesor rural",
+   "texto": "Mis alumnos hacen las tareas en el paradero, que es donde llega la señal. Cuando llueve, no hay tarea.",
+   "quien": "gobierno",
+   "categoria": "educacion",
+   "cumplido": "La escuela tiene conexión. Se acabó la mejor excusa del curso."
+  },
+  "remedio_por_llegar": {
+   "region": "coquimbo",
+   "comuna": "Ovalle",
+   "firma": "Patricia Pizarro, hija de una paciente",
+   "texto": "El remedio de mi mamá está «por llegar» desde agosto. Ella también estaba por llegar a los ochenta.",
+   "quien": "gobierno",
+   "categoria": "salud",
+   "cumplido": "El remedio llegó y ella también: cumplió ochenta y pidió que no le canten."
+  },
+  "polvo_tres_veces": {
+   "region": "antofagasta",
+   "comuna": "Tocopilla",
+   "firma": "Nelson Araya, pescador jubilado",
+   "texto": "Barro tres veces al día y el polvo vuelve cuatro. Quiero saber qué estoy respirando, con número y firma.",
+   "quien": "gobierno",
+   "categoria": "medioambiente",
+   "cumplido": "Hay una estación de monitoreo con cifras públicas. Nelson las anota en un cuaderno, por si acaso."
+  },
+  "semaforo_rojo": {
+   "region": "valparaiso",
+   "comuna": "Quilpué",
+   "firma": "Iris Montenegro, conductora escolar",
+   "texto": "Hay un semáforo pegado en rojo hace once días. En la fila ya nos conocemos todos. Se está organizando una once.",
+   "quien": "municipio",
+   "categoria": "transportes",
+   "cumplido": "El semáforo cambió a verde. La once se hizo igual."
+  },
+  "luces_cancha": {
+   "region": "tarapaca",
+   "comuna": "Alto Hospicio",
+   "firma": "Kevin Choque, 19 años, entrenador del barrio",
+   "texto": "Entrenamos con la luz de los celulares. El arquero dice que así las ataja mejor, pero está mintiendo.",
+   "quien": "municipio",
+   "categoria": "seguridad",
+   "cumplido": "La cancha tiene luz. El arquero ya no tiene excusa y pidió jugar de delantero."
+  },
+  "feria_cambiada": {
+   "region": "maule",
+   "comuna": "Talca",
+   "firma": "Rosa Elgueta, feriante",
+   "texto": "Nos cambiaron la feria de calle un martes y nos avisaron el jueves. Las caseras todavía nos andan buscando.",
+   "quien": "municipio",
+   "categoria": "economia",
+   "cumplido": "La feria tiene calle fija y un letrero. Las caseras llegaron antes que el letrero."
+  }
+ },
+ "nombres": {
+  "estacion_metro": {
+   "region": "metropolitana",
+   "comuna": "Maipú",
+   "firma": "Junta de vecinos de la futura estación",
+   "texto": "La estación se llama «Pique 7» en los planos. Nos merecemos algo mejor que un hoyo con número.",
+   "lugar": "estación de Metro",
+   "decide": "metro",
+   "familias": ["metro_subterraneo", "metro_viaducto"],
+   "opciones": [
+    {
+     "texto": "Doctora Eloísa Díaz",
+     "propone": "Estudiantes de medicina: fue la primera médica de Chile.",
+     "efectos": {
+      "regional": 0.8,
+      "nacional": 0.2,
+      "sectores": {
+       "academia": 1.0,
+       "estudiantes": 0.5
+      }
+     },
+     "remate": "El letrero ocupa dos paneles. Nadie se queja."
+    },
+    {
+     "texto": "La Feria",
+     "propone": "Los vecinos, que ya le dicen así.",
+     "efectos": {
+      "regional": 1.5,
+      "sectores": {
+       "alcaldes": 0.5
+      }
+     },
+     "remate": "Los turistas preguntan por la feria. Los vecinos indican la escalera."
+    },
+    {
+     "texto": "Presidente {jugador}",
+     "propone": "Un asesor, que lo propuso en voz baja.",
+     "efectos": {
+      "regional": -0.8,
+      "nacional": -0.5,
+      "sectores": {
+       "partido": 1.0,
+       "oposicion": -1.5,
+       "prensa": -0.5
+      }
+     },
+     "remate": "El primer rayado apareció antes que los torniquetes.",
+     "ego": true
+    }
+   ]
+  },
+  "plaza_puerto": {
+   "region": "valparaiso",
+   "comuna": "Valparaíso",
+   "firma": "Club de rayuela del cerro",
+   "texto": "Tenemos plaza nueva y tres nombres. Ya hubo dos asambleas y una silla rota. Diga algo, por favor.",
+   "lugar": "plaza",
+   "decide": "concejo",
+   "familias": ["parque"],
+   "opciones": [
+    {
+     "texto": "Plaza de los Estibadores",
+     "propone": "Los trabajadores del puerto.",
+     "efectos": {
+      "regional": 1.2,
+      "sectores": {
+       "sindicatos": 1.5
+      }
+     },
+     "remate": "El día de la placa, el puerto tocó las sirenas."
+    },
+    {
+     "texto": "Plaza del Gato Negro",
+     "propone": "Los niños, por el gato que duerme en la única banca con sol.",
+     "efectos": {
+      "regional": 1.0,
+      "nacional": 0.2,
+      "sectores": {
+       "iglesia_sociedad_civil": 0.5
+      }
+     },
+     "remate": "El gato no asistió a la ceremonia. Estaba en la banca."
+    },
+    {
+     "texto": "Plaza del Bicentenario Bis",
+     "propone": "La oficina de protocolo.",
+     "efectos": {
+      "regional": -0.5,
+      "sectores": {
+       "academia": -0.5
+      }
+     },
+     "remate": "Todos le dicen la plaza del gato."
+    }
+   ]
+  },
+  "puente_nuevo": {
+   "region": "biobio",
+   "comuna": "Concepción",
+   "firma": "Centro de padres de la ribera sur",
+   "texto": "El puente está listo y en las señales dice «Puente N° 4». El 1, el 2 y el 3 tienen nombre. ¿Qué hicimos mal?",
+   "lugar": "puente",
+   "decide": "ministerio",
+   "familias": ["puente"],
+   "opciones": [
+    {
+     "texto": "Puente de los Areneros",
+     "propone": "Las familias que sacaron arena del río por generaciones.",
+     "efectos": {
+      "regional": 1.4,
+      "sectores": {
+       "sindicatos": 1.0,
+       "iglesia_sociedad_civil": 0.5
+      }
+     },
+     "remate": "Un nieto de arenero cortó la cinta con una pala."
+    },
+    {
+     "texto": "Puente Viejo Nuevo",
+     "propone": "Una encuesta en la radio local. Ganó por lejos.",
+     "efectos": {
+      "regional": 1.0,
+      "nacional": 0.1,
+      "sectores": {
+       "alcaldes": 0.5,
+       "academia": -0.5
+      }
+     },
+     "remate": "Los mapas lo escriben bien. Las personas también."
+    },
+    {
+     "texto": "Puente N° 4",
+     "propone": "Vialidad, para no cambiar las señales.",
+     "efectos": {
+      "regional": -0.8,
+      "sectores": {
+       "empresarios": 0.5
+      }
+     },
+     "remate": "Se ahorraron los letreros. La inauguración duró cuatro minutos."
+    }
+   ]
+  },
+  "hospital_angol": {
+   "region": "araucania",
+   "comuna": "Angol",
+   "firma": "Mesa de salud intercultural",
+   "texto": "El hospital nuevo todavía se llama «Proyecto de Normalización». Nadie quiere nacer en una normalización.",
+   "lugar": "hospital",
+   "decide": "ministerio",
+   "familias": ["hospital"],
+   "opciones": [
+    {
+     "texto": "Hospital Küme Mongen",
+     "propone": "Las comunidades: en mapudungun, «buen vivir».",
+     "efectos": {
+      "regional": 1.2,
+      "nacional": 0.1,
+      "sectores": {
+       "iglesia_sociedad_civil": 1.0,
+       "academia": 0.5
+      }
+     },
+     "remate": "El letrero es bilingüe. La sala de espera, también."
+    },
+    {
+     "texto": "Hospital de Angol",
+     "propone": "Los funcionarios: que se entienda por teléfono.",
+     "efectos": {
+      "regional": 0.6,
+      "sectores": {
+       "alcaldes": 0.5
+      }
+     },
+     "remate": "La ambulancia nunca se ha perdido."
+    },
+    {
+     "texto": "Hospital Fundadores",
+     "propone": "Un grupo de familias antiguas.",
+     "efectos": {
+      "regional": -0.4,
+      "sectores": {
+       "empresarios": 0.5,
+       "iglesia_sociedad_civil": -0.5
+      }
+     },
+     "remate": "Hubo que explicar en tres reuniones de qué fundadores se hablaba."
+    }
+   ]
+  },
+  "calle_elqui": {
+   "region": "coquimbo",
+   "comuna": "La Serena",
+   "firma": "Vecinos de una calle sin nombre",
+   "texto": "Vivimos en «Calle 9 Proyectada» desde hace catorce años. El correo llega cuando se acuerda.",
+   "lugar": "calle",
+   "decide": "concejo",
+   "familias": ["ruta"],
+   "opciones": [
+    {
+     "texto": "Gabriela Mistral",
+     "propone": "La biblioteca del barrio.",
+     "efectos": {
+      "regional": 0.9,
+      "nacional": 0.1,
+      "sectores": {
+       "academia": 0.5,
+       "estudiantes": 0.5
+      }
+     },
+     "remate": "Ya había otra calle con su nombre. Ahora hay dos y el cartero pide clemencia."
+    },
+    {
+     "texto": "Los Catorce Años",
+     "propone": "Los propios vecinos, por la espera.",
+     "efectos": {
+      "regional": 1.4,
+      "sectores": {
+       "alcaldes": -0.5
+      }
+     },
+     "remate": "Es la única calle del país que es también un reclamo."
+    },
+    {
+     "texto": "Calle Los Presidentes",
+     "propone": "Un concejal con aspiraciones.",
+     "efectos": {
+      "sectores": {
+       "partido": 0.5,
+       "oposicion": -0.5
+      }
+     },
+     "remate": "El concejal preguntó si había una para concejales."
+    }
+   ]
+  },
+  "escuela_nuble": {
+   "region": "nuble",
+   "comuna": "San Carlos",
+   "firma": "Centro de alumnas y alumnos de la escuela F-214",
+   "texto": "En el uniforme dice F-214. Parecemos un modelo de avión. Queremos votar el nombre y que usted lo respete.",
+   "lugar": "escuela",
+   "decide": "concejo",
+   "familias": ["escuela"],
+   "opciones": [
+    {
+     "texto": "Escuela Violeta Parra",
+     "propone": "El taller de música.",
+     "efectos": {
+      "regional": 1.1,
+      "nacional": 0.2,
+      "sectores": {
+       "estudiantes": 1.0,
+       "academia": 0.5
+      }
+     },
+     "remate": "El himno nuevo se canta con guitarra y se sabe entero."
+    },
+    {
+     "texto": "Escuela Profesora Ulda Sepúlveda",
+     "propone": "Los apoderados: enseñó a leer a tres generaciones.",
+     "efectos": {
+      "regional": 1.5,
+      "sectores": {
+       "iglesia_sociedad_civil": 0.5
+      }
+     },
+     "remate": "La profesora Ulda corrigió la ortografía de la placa antes de emocionarse."
+    },
+    {
+     "texto": "Escuela F-214",
+     "propone": "Dos exalumnos, por orgullo.",
+     "efectos": {
+      "regional": 0.2,
+      "sectores": {
+       "academia": -0.5
+      }
+     },
+     "remate": "El equipo de fútbol ahora se llama Los Aviones."
+    }
+   ]
+  },
+  "villa_regularizada": {
+   "region": "tarapaca",
+   "comuna": "Alto Hospicio",
+   "firma": "Comité de vivienda, manzana 12",
+   "texto": "Ya tenemos títulos de dominio. Falta el nombre. Unos quieren recordar cómo empezó esto y otros no quieren acordarse nunca más.",
+   "lugar": "villa",
+   "decide": "concejo",
+   "familias": ["vivienda"],
+   "opciones": [
+    {
+     "texto": "Villa La Primera Noche",
+     "propone": "Las fundadoras, por la noche en que llegaron con frazadas.",
+     "efectos": {
+      "regional": 1.4,
+      "sectores": {
+       "iglesia_sociedad_civil": 1.0
+      }
+     },
+     "remate": "Cada aniversario apagan las luces cinco minutos."
+    },
+    {
+     "texto": "Villa Esperanza",
+     "propone": "Los más jóvenes, que quieren un nombre normal.",
+     "efectos": {
+      "regional": 0.9,
+      "sectores": {
+       "alcaldes": 0.5
+      }
+     },
+     "remate": "Hay otras cuarenta Villas Esperanza. Esta tiene la mejor vista."
+    },
+    {
+     "texto": "Villa Once de Marzo",
+     "propone": "La delegación, por el día en que asumiste.",
+     "efectos": {
+      "regional": -0.7,
+      "nacional": -0.3,
+      "sectores": {
+       "partido": 0.5,
+       "oposicion": -1.0,
+       "prensa": -0.5
+      }
+     },
+     "remate": "En las micros le siguen diciendo «la manzana 12».",
+     "ego": true
+    }
+   ]
+  },
+  "parque_perra": {
+   "region": "ohiggins",
+   "comuna": "Rancagua",
+   "firma": "Compañía de bomberos del sector oriente",
+   "texto": "La Canela salió a todas las emergencias durante once años. Ahora hay un parque sin nombre justo frente al cuartel. Usted dirá.",
+   "lugar": "parque",
+   "decide": "concejo",
+   "familias": ["parque"],
+   "opciones": [
+    {
+     "texto": "Parque La Canela",
+     "propone": "Los bomberos y cuatro cursos de básica.",
+     "efectos": {
+      "regional": 1.5,
+      "nacional": 0.3,
+      "sectores": {
+       "iglesia_sociedad_civil": 0.5,
+       "academia": -0.5
+      }
+     },
+     "remate": "Hay una estatua. Tiene la nariz gastada de tanto que la tocan."
+    },
+    {
+     "texto": "Parque de los Voluntarios",
+     "propone": "El directorio de bomberos, más solemne.",
+     "efectos": {
+      "regional": 0.8,
+      "sectores": {
+       "alcaldes": 0.5
+      }
+     },
+     "remate": "La estatua es de un voluntario. Al lado, de bronce, hay una perra."
+    },
+    {
+     "texto": "Parque Oriente Sector Dos",
+     "propone": "La ficha de licitación.",
+     "efectos": {
+      "regional": -1.0,
+      "nacional": -0.1,
+      "sectores": {
+       "prensa": -0.5
+      }
+     },
+     "remate": "Alguien pegó una foto de la Canela sobre el letrero. Nadie la ha sacado."
+    }
+   ]
+  }
+ },
+ "ambiguas": {
+  "el_gallo": {
+   "region": "ohiggins",
+   "comuna": "San Fernando",
+   "firma": "Un vecino de la calle Central",
+   "texto": "El gallo de al lado canta a las cuatro de la mañana. He agotado todas las instancias. Exijo que el Estado intervenga.",
+   "fondo": "El vecino llegó hace tres meses desde Santiago. El gallo lleva seis años ahí. Pero el vecino trabaja de noche en el hospital y duerme cuatro horas.",
+   "opciones": [
+    {
+     "texto": "Mediar entre los dos",
+     "efectos": {
+      "regional": 0.8
+     },
+     "remate": "El gallo duerme ahora en el patio de atrás. El vecino le lleva maíz."
+    },
+    {
+     "texto": "Que lo vea el municipio",
+     "efectos": {
+      "regional": 0.1,
+      "sectores": {
+       "alcaldes": -0.5
+      }
+     },
+     "remate": "El municipio abrió un expediente. El gallo no ha sido notificado."
+    },
+    {
+     "texto": "Anunciar una norma nacional de gallos",
+     "efectos": {
+      "regional": -0.3,
+      "nacional": -0.4,
+      "sectores": {
+       "prensa": -0.5,
+       "alcaldes": -0.5
+      }
+     },
+     "remate": "El proyecto se conoce como «ley del gallo». El gallo ya tiene más seguidores que tú."
+    }
+   ]
+  },
+  "acceso_playa": {
+   "region": "ohiggins",
+   "comuna": "Pichilemu",
+   "firma": "María Inés Cornejo, veraneante",
+   "texto": "Pusieron una cadena en el camino a la playa. Las playas son de todos. ¿O me van a decir que ahora son de alguien?",
+   "meses": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "fondo": "La cadena la puso el sindicato de buzos: detrás hay un área de manejo que cuidan de noche porque les roban los locos.",
+   "opciones": [
+    {
+     "texto": "Abrir el paso hoy mismo",
+     "efectos": {
+      "regional": -0.8,
+      "nacional": 0.4,
+      "sectores": {
+       "sindicatos": -1.5
+      }
+     },
+     "remate": "La playa está abierta. A la semana no quedaba un loco."
+    },
+    {
+     "texto": "Paso de día y vigilancia de noche",
+     "efectos": {
+      "regional": 1.0,
+      "nacional": 0.1,
+      "fiscal": -0.3,
+      "sectores": {
+       "sindicatos": 1.0
+      }
+     },
+     "remate": "La cadena se pone al atardecer. María Inés compró una docena de empanadas al sindicato."
+    },
+    {
+     "texto": "Respaldar a los buzos",
+     "efectos": {
+      "regional": 0.7,
+      "nacional": -0.4,
+      "sectores": {
+       "sindicatos": 1.5,
+       "empresarios": -0.5
+      }
+     },
+     "remate": "Los buzos agradecen. La foto de la cadena ya tiene tu cara encima."
+    }
+   ]
+  },
+  "la_animita": {
+   "region": "maule",
+   "comuna": "Linares",
+   "firma": "Carmen Gloria Retamal, madre",
+   "texto": "Van a ensanchar la ruta y la animita de mi hijo queda justo en el medio. No le pido que pare el camino. Le pido que no le pase por encima.",
+   "fondo": "En esa curva han muerto cuatro personas más desde entonces. La ampliación es justamente para enderezarla.",
+   "opciones": [
+    {
+     "texto": "Correr el trazado unos metros",
+     "efectos": {
+      "regional": 0.9,
+      "nacional": 0.1,
+      "fiscal": -0.8
+     },
+     "remate": "La curva se enderezó igual. La animita quedó a la sombra de un aromo."
+    },
+    {
+     "texto": "Trasladarla junto con la familia",
+     "efectos": {
+      "regional": 1.2,
+      "nacional": 0.2,
+      "fiscal": -0.2,
+      "sectores": {
+       "iglesia_sociedad_civil": 1.0
+      }
+     },
+     "remate": "La movieron un domingo. Los maestros del camino se sacaron el casco sin que nadie lo pidiera."
+    },
+    {
+     "texto": "Seguir la obra según el plano",
+     "efectos": {
+      "regional": -1.4,
+      "nacional": -0.2,
+      "sectores": {
+       "iglesia_sociedad_civil": -1.0
+      }
+     },
+     "remate": "La ruta es más segura. En la barrera, alguien amarra flores todos los lunes."
+    }
+   ]
+  },
+  "el_arbol": {
+   "region": "araucania",
+   "comuna": "Temuco",
+   "firma": "Junta de vecinos Los Avellanos",
+   "texto": "Van a cortar el árbol más viejo del barrio. Tiene noventa años y nos ha visto nacer a todos. Deténgalo.",
+   "fondo": "Las raíces levantaron la vereda y Matías, de once años, no puede pasar en su silla de ruedas. Lo reclama su mamá hace dos años.",
+   "opciones": [
+    {
+     "texto": "Salvar el árbol y desviar la vereda",
+     "efectos": {
+      "regional": 1.1,
+      "nacional": 0.1,
+      "fiscal": -0.4,
+      "sectores": {
+       "iglesia_sociedad_civil": 0.5
+      }
+     },
+     "remate": "La vereda da una vuelta alrededor del árbol. Matías dice que es la mejor curva del barrio."
+    },
+    {
+     "texto": "Cortarlo y arreglar la vereda",
+     "efectos": {
+      "regional": -0.6,
+      "fiscal": -0.1,
+      "sectores": {
+       "iglesia_sociedad_civil": -0.5
+      }
+     },
+     "remate": "Matías pasa todos los días. Hay vecinos que cruzan a la otra vereda para no mirar el tocón."
+    },
+    {
+     "texto": "Pedir un informe",
+     "efectos": {
+      "regional": -0.5,
+      "nacional": -0.1,
+      "sectores": {
+       "academia": 0.5
+      }
+     },
+     "remate": "El informe recomienda otro informe. El árbol sigue. La vereda también."
+    }
+   ]
+  },
+  "perros_sueltos": {
+   "region": "magallanes",
+   "comuna": "Puerto Natales",
+   "firma": "Ganadera, pide reserva de su nombre",
+   "texto": "Anoche perdí treinta ovejas. No fue un puma. Fueron perros. Y todos saben de quién son.",
+   "fondo": "Nadie sabe de quién son: son perros abandonados por familias que se fueron de la ciudad. En el pueblo hay quienes los alimentan.",
+   "opciones": [
+    {
+     "texto": "Cercos y compensación a los ganaderos",
+     "efectos": {
+      "regional": 0.8,
+      "fiscal": -0.6,
+      "sectores": {
+       "empresarios": 0.5
+      }
+     },
+     "remate": "Los cercos funcionan. Los perros siguen afuera, mirando."
+    },
+    {
+     "texto": "Plan de captura, esterilización y adopción",
+     "efectos": {
+      "regional": 0.7,
+      "nacional": 0.2,
+      "fiscal": -0.5,
+      "sectores": {
+       "iglesia_sociedad_civil": 1.0,
+       "empresarios": -0.5
+      }
+     },
+     "remate": "La ganadera adoptó a uno. Dice que es para tenerlo vigilado."
+    },
+    {
+     "texto": "Autorizar su caza",
+     "efectos": {
+      "regional": 0.2,
+      "nacional": -0.8,
+      "sectores": {
+       "empresarios": 1.0,
+       "iglesia_sociedad_civil": -2.0,
+       "prensa": -0.5
+      }
+     },
+     "remate": "La noticia dio la vuelta al mundo en dos días. Las ovejas no salían en la foto."
+    }
+   ]
+  },
+  "el_mural": {
+   "region": "valparaiso",
+   "comuna": "Viña del Mar",
+   "firma": "Hugo Berríos, jubilado",
+   "texto": "Me pintaron la muralla entera sin permiso. Exijo que la borren y que me digan quién fue.",
+   "fondo": "El mural es el retrato de su señora, que murió en marzo. Lo pintó su nieto y no se atreve a decírselo.",
+   "opciones": [
+    {
+     "texto": "Borrarlo, como pidió",
+     "efectos": {
+      "regional": -0.9,
+      "nacional": -0.1,
+      "sectores": {
+       "estudiantes": -0.5
+      }
+     },
+     "remate": "La muralla quedó blanca. Una semana después, Hugo preguntó si alguien tenía una foto."
+    },
+    {
+     "texto": "Contarle quién lo pintó",
+     "efectos": {
+      "regional": 0.4
+     },
+     "remate": "Discutieron una hora. Después el nieto le retocó los lentes, que estaban chuecos."
+    },
+    {
+     "texto": "Pedirle que lo mire otra vez, de día",
+     "efectos": {
+      "regional": 1.2,
+      "nacional": 0.1,
+      "sectores": {
+       "iglesia_sociedad_civil": 0.5
+      }
+     },
+     "remate": "Se quedó en la vereda hasta que oscureció. No volvió a escribir. Pidió una luz para la muralla."
+    }
+   ]
+  },
+  "el_pozo": {
+   "region": "atacama",
+   "comuna": "Vallenar",
+   "firma": "Carta firmada, con copia a la prensa",
+   "texto": "Mi vecino tiene un pozo ilegal y nos está dejando secos. Aquí van las coordenadas. Espero que esta vez alguien haga algo.",
+   "fondo": "El pozo es ilegal y abastece a todo el caserío, incluida la casa del que firma. Las inscripciones están pedidas hace cinco años.",
+   "opciones": [
+    {
+     "texto": "Clausurarlo, la ley es la ley",
+     "efectos": {
+      "regional": -1.4,
+      "nacional": 0.3,
+      "sectores": {
+       "academia": 0.5,
+       "alcaldes": -1.0
+      }
+     },
+     "remate": "Se cumplió la ley. El camión aljibe llega los martes."
+    },
+    {
+     "texto": "Regularizarlo con medidor",
+     "efectos": {
+      "regional": 1.0,
+      "fiscal": -0.4,
+      "sectores": {
+       "alcaldes": 0.5
+      }
+     },
+     "remate": "El pozo tiene medidor, comité y un presidente: el que firmó la carta."
+    },
+    {
+     "texto": "No darse por enterado",
+     "efectos": {
+      "regional": 0.2,
+      "nacional": -0.5,
+      "sectores": {
+       "prensa": -1.0
+      }
+     },
+     "remate": "La carta salió publicada con las coordenadas y con el timbre de recibido de La Moneda."
+    }
+   ]
+  },
+  "la_anonima": {
+   "region": "metropolitana",
+   "comuna": "Santiago",
+   "firma": "Sin firma",
+   "texto": "Usted sabe lo que hizo.",
+   "fondo": "La Oficina de Partes la reconoce: llega igual a cada gobierno, en marzo, con la misma letra. Nadie ha descubierto a quién se refiere.",
+   "opciones": [
+    {
+     "texto": "Contestar: «Gracias por escribir»",
+     "efectos": {
+      "nacional": 0.3
+     },
+     "remate": "La respuesta fue devuelta por el correo: dirección inexistente."
+    },
+    {
+     "texto": "Encargar que averigüen quién es",
+     "efectos": {
+      "nacional": -0.5,
+      "sectores": {
+       "prensa": -1.0
+      }
+     },
+     "remate": "«La Moneda investiga una carta», tituló un diario. El remitente envió otra: «Ya ve»."
+    },
+    {
+     "texto": "Enmarcarla y colgarla en el pasillo",
+     "efectos": {
+      "nacional": 0.2,
+      "capital": 0.3,
+      "sectores": {
+       "prensa": 0.5
+      }
+     },
+     "remate": "Los ministros pasan rápido por ese pasillo."
+    }
+   ]
+  },
+  "que_vuelva_el_tren": {
+   "region": "maule",
+   "comuna": "Curicó",
+   "firma": "Mil doscientas firmas",
+   "texto": "Queremos que vuelva el tren al pueblo. Aquí están las firmas, la foto de la estación y mi abuelo, que era el jefe.",
+   "fondo": "Sobre la línea antigua hay cuarenta y tres casas. Once de las familias también firmaron.",
+   "opciones": [
+    {
+     "texto": "Reponer el tren y relocalizar",
+     "efectos": {
+      "regional": 0.5,
+      "nacional": 0.2,
+      "fiscal": -1.4,
+      "sectores": {
+       "alcaldes": 0.5,
+       "iglesia_sociedad_civil": -0.5
+      }
+     },
+     "remate": "Habrá tren. Las familias preguntan cuándo, los demás también."
+    },
+    {
+     "texto": "Un bus con horario de tren",
+     "efectos": {
+      "regional": 0.6,
+      "fiscal": -0.3
+     },
+     "remate": "Sale a la hora exacta. El abuelo le toca la campana."
+    },
+    {
+     "texto": "Restaurar la estación como museo",
+     "efectos": {
+      "regional": 0.7,
+      "nacional": 0.1,
+      "fiscal": -0.4,
+      "sectores": {
+       "academia": 0.5
+      }
+     },
+     "remate": "La estación quedó idéntica. Lo único que falta es lo que pedían."
+    }
+   ]
+  },
+  "beca_ajena": {
+   "region": "antofagasta",
+   "comuna": "Calama",
+   "firma": "Jimena Quispe, apoderada",
+   "texto": "Le llegó la beca a mi hija, y se la agradezco. Pero nosotros estamos bien. La niña de al lado la necesita más. ¿Se la puedo pasar?",
+   "fondo": "Las becas no se traspasan. La niña de al lado quedó fuera por once puntos de un puntaje que nadie de la oficina supo explicar.",
+   "opciones": [
+    {
+     "texto": "Revisar el puntaje de toda la comuna",
+     "efectos": {
+      "regional": 1.0,
+      "nacional": 0.2,
+      "fiscal": -0.4,
+      "sectores": {
+       "academia": 0.5,
+       "estudiantes": 0.5
+      }
+     },
+     "remate": "Entraron diecinueve niños más. La de al lado fue la número siete."
+    },
+    {
+     "texto": "Explicarle que no se puede",
+     "efectos": {
+      "regional": -0.2
+     },
+     "remate": "Jimena entendió. Igual le paga los cuadernos a la vecina."
+    },
+    {
+     "texto": "Hacer una excepción",
+     "efectos": {
+      "regional": 0.4,
+      "nacional": -0.5,
+      "sectores": {
+       "prensa": -1.0
+      }
+     },
+     "remate": "Al día siguiente había doscientas cartas iguales, todas con buenas razones."
+    }
+   ]
+  }
+ },
+ "contingencias": {
+  "congestion_centro": {
+   "tipo": "politica",
+   "medio": "pulso",
+   "titulo": "Cobrar por entrar al centro",
+   "pregunta": "Presidente, ¿hay que pagar por entrar en auto al centro a la hora punta?",
+   "posturas": {
+    "favor": {
+     "texto": "«Sí. La calle también cuesta.»",
+     "efectos": {
+      "nacional": -0.3,
+      "sectores": {
+       "academia": 1.0,
+       "empresarios": -0.5
+      }
+     }
+    },
+    "contra": {
+     "texto": "«No voy a cobrarle a la gente por ir a trabajar.»",
+     "efectos": {
+      "nacional": 0.4,
+      "sectores": {
+       "academia": -1.0
+      }
+     }
+    },
+    "matiz": {
+     "texto": "«Primero mejores micros y después conversamos.»",
+     "efectos": {
+      "nacional": 0.1,
+      "sectores": {
+       "alcaldes": 0.5
+      }
+     }
+    }
+   },
+   "cartas_a_favor": [
+    "cur_transportes_tarifa_congestion"
+   ]
+  },
+  "bombilla_papel": {
+   "tipo": "politica",
+   "medio": "chispazo",
+   "titulo": "La bombilla de papel",
+   "pregunta": "Se le deshizo la bombilla en vivo. ¿Prohibiría todos los plásticos de un solo uso?",
+   "posturas": {
+    "favor": {
+     "texto": "«Sí, aunque la bombilla sea mala.»",
+     "efectos": {
+      "nacional": 0.3,
+      "sectores": {
+       "estudiantes": 0.5,
+       "empresarios": -1.0
+      }
+     }
+    },
+    "contra": {
+     "texto": "«Prohibir es fácil, reciclar es lo que falta.»",
+     "efectos": {
+      "nacional": -0.1,
+      "sectores": {
+       "empresarios": 1.0,
+       "estudiantes": -0.5
+      }
+     }
+    },
+    "matiz": {
+     "texto": "«Por etapas, y con mejores bombillas.»",
+     "efectos": {
+      "nacional": 0.1,
+      "sectores": {
+       "academia": 0.5
+      }
+     }
+    }
+   },
+   "cartas_a_favor": [
+    "cur_medioambiente_plastico_un_uso"
+   ]
+  },
+  "evaluar_profesores": {
+   "tipo": "politica",
+   "medio": "vocero",
+   "titulo": "Evaluar a los profesores",
+   "pregunta": "¿Deben los profesores ganar más o menos según su evaluación?",
+   "posturas": {
+    "favor": {
+     "texto": "«Sí. A los buenos hay que reconocerlos.»",
+     "efectos": {
+      "nacional": 0.2,
+      "sectores": {
+       "empresarios": 0.5,
+       "sindicatos": -1.5
+      }
+     }
+    },
+    "contra": {
+     "texto": "«Un profesor no es una planilla.»",
+     "efectos": {
+      "sectores": {
+       "sindicatos": 1.5,
+       "academia": -0.5
+      }
+     }
+    },
+    "matiz": {
+     "texto": "«Evaluar para acompañar, no para castigar.»",
+     "efectos": {
+      "nacional": 0.2,
+      "sectores": {
+       "sindicatos": 0.5,
+       "academia": 0.5
+      }
+     }
+    }
+   },
+   "cartas_a_favor": [
+    "cur_educacion_evaluacion_docente"
+   ]
+  },
+  "congelar_luz": {
+   "tipo": "politica",
+   "medio": "canal",
+   "titulo": "La cuenta de la luz",
+   "pregunta": "La gente nos muestra la boleta. ¿Congelaría la tarifa?",
+   "posturas": {
+    "favor": {
+     "texto": "«Sí. Ya subió bastante.»",
+     "efectos": {
+      "nacional": 0.6,
+      "sectores": {
+       "sindicatos": 0.5,
+       "empresarios": -1.0,
+       "academia": -0.5
+      }
+     }
+    },
+    "contra": {
+     "texto": "«Congelar hoy es cobrar el doble mañana.»",
+     "efectos": {
+      "nacional": -0.5,
+      "sectores": {
+       "academia": 1.0,
+       "empresarios": 0.5
+      }
+     }
+    },
+    "matiz": {
+     "texto": "«Ayuda directa a quien no puede pagarla.»",
+     "efectos": {
+      "nacional": 0.2,
+      "sectores": {
+       "iglesia_sociedad_civil": 0.5
+      }
+     }
+    }
+   },
+   "cartas_a_favor": [
+    "cur_energia_congelar_tarifas"
+   ]
+  },
+  "glaciar_o_mina": {
+   "tipo": "politica",
+   "medio": "sur",
+   "titulo": "El glaciar o la mina",
+   "pregunta": "Hay un proyecto a dos kilómetros de un glaciar. ¿Con cuál se queda?",
+   "posturas": {
+    "favor": {
+     "texto": "«Con el glaciar. Ese no se vuelve a hacer.»",
+     "efectos": {
+      "nacional": 0.4,
+      "sectores": {
+       "estudiantes": 1.0,
+       "empresarios": -1.5
+      }
+     }
+    },
+    "contra": {
+     "texto": "«Con el empleo. Se puede hacer bien.»",
+     "efectos": {
+      "nacional": -0.1,
+      "sectores": {
+       "empresarios": 1.5,
+       "sindicatos": 0.5,
+       "estudiantes": -1.0
+      }
+     }
+    },
+    "matiz": {
+     "texto": "«Con lo que diga la evaluación ambiental.»",
+     "efectos": {
+      "sectores": {
+       "academia": 1.0
+      }
+     }
+    }
+   },
+   "cartas_a_favor": [
+    "cur_medioambiente_proteccion_glaciares"
+   ]
+  },
+  "camaras_barrio": {
+   "tipo": "politica",
+   "medio": "brecha",
+   "titulo": "¿Quién mira las cámaras?",
+   "pregunta": "Mil cámaras más en los barrios. ¿Seguridad o vigilancia?",
+   "posturas": {
+    "favor": {
+     "texto": "«Seguridad. El que nada hace, nada teme.»",
+     "efectos": {
+      "nacional": 0.5,
+      "sectores": {
+       "alcaldes": 1.0,
+       "estudiantes": -0.5,
+       "academia": -0.5
+      }
+     }
+    },
+    "contra": {
+     "texto": "«Un país seguro no necesita espiar a su gente.»",
+     "efectos": {
+      "nacional": -0.3,
+      "sectores": {
+       "estudiantes": 1.0,
+       "alcaldes": -1.0
+      }
+     }
+    },
+    "matiz": {
+     "texto": "«Cámaras sí, con registro de quién las mira.»",
+     "efectos": {
+      "nacional": 0.2,
+      "sectores": {
+       "academia": 0.5
+      }
+     }
+    }
+   },
+   "cartas_a_favor": [
+    "cur_seguridad_camaras_barrios"
+   ]
+  },
+  "peajes_feriado": {
+   "tipo": "politica",
+   "medio": "canal",
+   "titulo": "El taco del feriado largo",
+   "pregunta": "Está usted en el mismo taco que yo, Presidente. ¿Levanta las barreras?",
+   "posturas": {
+    "favor": {
+     "texto": "«Levántenlas. Nadie paga por estar detenido.»",
+     "efectos": {
+      "nacional": 0.6,
+      "sectores": {
+       "empresarios": -1.0
+      }
+     }
+    },
+    "contra": {
+     "texto": "«No. Esa plata mantiene el camino.»",
+     "efectos": {
+      "nacional": -0.4,
+      "sectores": {
+       "empresarios": 1.0,
+       "academia": 0.5
+      }
+     }
+    },
+    "matiz": {
+     "texto": "«Rebaja a la hora del taco, y ya.»",
+     "efectos": {
+      "nacional": 0.2
+     }
+    }
+   },
+   "cartas_a_favor": [
+    "cur_transportes_rebaja_peajes"
+   ]
+  },
+  "mas_colegio": {
+   "tipo": "politica",
+   "medio": "vocero",
+   "titulo": "Más horas de colegio",
+   "pregunta": "¿Más horas de clases, o los niños ya están cansados?",
+   "posturas": {
+    "favor": {
+     "texto": "«Más horas, pero con talleres.»",
+     "efectos": {
+      "nacional": 0.2,
+      "sectores": {
+       "sindicatos": -0.5,
+       "iglesia_sociedad_civil": 0.5
+      }
+     }
+    },
+    "contra": {
+     "texto": "«Menos horas y mejores.»",
+     "efectos": {
+      "nacional": 0.2,
+      "sectores": {
+       "estudiantes": 1.0,
+       "academia": 0.5
+      }
+     }
+    },
+    "matiz": {
+     "texto": "«Que lo decida cada comunidad escolar.»",
+     "efectos": {
+      "sectores": {
+       "alcaldes": 0.5
+      }
+     }
+    }
+   },
+   "cartas_a_favor": [
+    "cur_educacion_jornada_extendida"
+   ]
+  },
+  "quien_contamina": {
+   "tipo": "politica",
+   "medio": "pulso",
+   "titulo": "Que pague el que contamina",
+   "pregunta": "¿Subiría el impuesto a las emisiones este año?",
+   "posturas": {
+    "favor": {
+     "texto": "«Sí. Contaminar no puede salir gratis.»",
+     "efectos": {
+      "sectores": {
+       "academia": 0.5,
+       "estudiantes": 0.5,
+       "empresarios": -1.5
+      }
+     }
+    },
+    "contra": {
+     "texto": "«No es el año para subir impuestos.»",
+     "efectos": {
+      "nacional": 0.2,
+      "sectores": {
+       "empresarios": 1.5,
+       "estudiantes": -0.5
+      }
+     }
+    },
+    "matiz": {
+     "texto": "«Gradual y con plazo conocido.»",
+     "efectos": {
+      "sectores": {
+       "empresarios": 0.5,
+       "academia": 0.5
+      }
+     }
+    }
+   },
+   "cartas_a_favor": [
+    "cur_medioambiente_impuesto_verde_ampliado"
+   ]
+  },
+  "carcel_comuna": {
+   "tipo": "politica",
+   "medio": "sur",
+   "titulo": "La cárcel que nadie quiere",
+   "pregunta": "Todos piden más cárceles. Ninguna comuna quiere una. ¿Dónde la pone?",
+   "posturas": {
+    "favor": {
+     "texto": "«Donde diga el estudio, y yo doy la cara.»",
+     "efectos": {
+      "nacional": 0.2,
+      "sectores": {
+       "alcaldes": -1.5,
+       "academia": 0.5
+      }
+     }
+    },
+    "contra": {
+     "texto": "«Antes de construir, ordenemos las que hay.»",
+     "efectos": {
+      "sectores": {
+       "alcaldes": 0.5,
+       "iglesia_sociedad_civil": 0.5
+      }
+     }
+    },
+    "matiz": {
+     "texto": "«Con compensación para la comuna que la reciba.»",
+     "efectos": {
+      "nacional": 0.1,
+      "sectores": {
+       "alcaldes": 0.5
+      }
+     }
+    }
+   },
+   "cartas_a_favor": [
+    "cur_seguridad_modernizar_carceles"
+   ]
+  },
+  "bono_o_ajuste": {
+   "tipo": "politica",
+   "medio": "pulso",
+   "titulo": "¿Bono o ahorro?",
+   "pregunta": "La caja no sobra y viene el invierno. ¿Habrá bono?",
+   "posturas": {
+    "favor": {
+     "texto": "«Habrá bono. El frío no espera.»",
+     "efectos": {
+      "nacional": 0.6,
+      "sectores": {
+       "iglesia_sociedad_civil": 1.0,
+       "empresarios": -0.5
+      }
+     }
+    },
+    "contra": {
+     "texto": "«No voy a prometer lo que no tengo.»",
+     "efectos": {
+      "nacional": -0.4,
+      "sectores": {
+       "empresarios": 1.0,
+       "academia": 0.5
+      }
+     }
+    },
+    "matiz": {
+     "texto": "«Solo para quien de verdad lo necesita.»",
+     "efectos": {
+      "nacional": 0.1,
+      "sectores": {
+       "academia": 0.5
+      }
+     }
+    }
+   },
+   "meses": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "cartas_a_favor": [
+    "cur_hacienda_bono_invierno"
+   ]
+  },
+  "licencias_medicas": {
+   "tipo": "politica",
+   "medio": "brecha",
+   "titulo": "Las licencias médicas",
+   "pregunta": "¿Hay abuso con las licencias o es una excusa para recortar?",
+   "posturas": {
+    "favor": {
+     "texto": "«Hay abuso y se va a revisar.»",
+     "efectos": {
+      "nacional": 0.3,
+      "sectores": {
+       "empresarios": 1.0,
+       "sindicatos": -1.0
+      }
+     }
+    },
+    "contra": {
+     "texto": "«La gente está enferma, no de vacaciones.»",
+     "efectos": {
+      "sectores": {
+       "sindicatos": 1.0,
+       "empresarios": -0.5
+      }
+     }
+    },
+    "matiz": {
+     "texto": "«Se revisa al que las vende, no al que las necesita.»",
+     "efectos": {
+      "nacional": 0.3,
+      "sectores": {
+       "academia": 0.5
+      }
+     }
+    }
+   },
+   "cartas_a_favor": [
+    "cur_salud_auditoria_licencias"
+   ]
+  },
+  "caso_empresario": {
+   "tipo": "tribunales",
+   "medio": "chispazo",
+   "titulo": "El caso del que todos hablan",
+   "pregunta": "Un empresario conocido está siendo investigado y el país ya dictó sentencia. ¿Usted cree que es culpable?",
+   "posturas": {
+    "favor": {
+     "texto": "«Todos sabemos lo que hizo.»",
+     "efectos": {
+      "nacional": 0.4,
+      "sectores": {
+       "academia": -1.5,
+       "empresarios": -1.0,
+       "prensa": 0.5
+      }
+     }
+    },
+    "contra": {
+     "texto": "«Lo conozco. Es una buena persona.»",
+     "efectos": {
+      "nacional": -0.9,
+      "sectores": {
+       "prensa": -1.0,
+       "oposicion": -1.0
+      }
+     }
+    },
+    "matiz": {
+     "texto": "«Que la investigación llegue hasta el final.»",
+     "efectos": {
+      "nacional": 0.2,
+      "sectores": {
+       "academia": 0.5
+      }
+     }
+    }
+   },
+   "cartas_a_favor": []
+  },
+  "fallo_incomodo": {
+   "tipo": "tribunales",
+   "medio": "vocero",
+   "titulo": "Un fallo que no gustó",
+   "pregunta": "La Corte falló contra un proyecto de su gobierno. ¿Se equivocaron los jueces?",
+   "posturas": {
+    "favor": {
+     "texto": "«Sí, y el país lo va a pagar.»",
+     "efectos": {
+      "nacional": 0.1,
+      "sectores": {
+       "partido": 1.0,
+       "academia": -1.5
+      }
+     }
+    },
+    "contra": {
+     "texto": "«Tenían razón. Lo hicimos mal.»",
+     "efectos": {
+      "nacional": -0.1,
+      "sectores": {
+       "partido": -1.0,
+       "academia": 1.0,
+       "prensa": 0.5
+      }
+     }
+    },
+    "matiz": {
+     "texto": "«No lo comparto y lo voy a cumplir.»",
+     "efectos": {
+      "nacional": 0.3,
+      "sectores": {
+       "academia": 0.5
+      }
+     }
+    }
+   },
+   "cartas_a_favor": []
+  },
+  "entrenador_seleccion": {
+   "tipo": "liviana",
+   "medio": "canal",
+   "titulo": "El entrenador",
+   "pregunta": "Tres derrotas seguidas. ¿Echaría al entrenador de la selección?",
+   "posturas": {
+    "favor": {
+     "texto": "«Lo echo hoy.»",
+     "efectos": {
+      "nacional": 0.3,
+      "sectores": {
+       "prensa": 0.5
+      }
+     }
+    },
+    "contra": {
+     "texto": "«Denle tiempo.»",
+     "efectos": {
+      "nacional": -0.2
+     }
+    },
+    "matiz": {
+     "texto": "«Con lo que hay, yo tampoco clasifico.»",
+     "efectos": {
+      "nacional": 0.4,
+      "sectores": {
+       "prensa": 0.5
+      }
+     }
+    }
+   },
+   "cartas_a_favor": []
+  },
+  "celular_recreo": {
+   "tipo": "liviana",
+   "medio": "brecha",
+   "titulo": "Sin celular en el recreo",
+   "pregunta": "Un liceo guardó todos los celulares y los alumnos se tomaron el patio. Para jugar. ¿Bueno o malo?",
+   "posturas": {
+    "favor": {
+     "texto": "«Buenísimo. Que cunda.»",
+     "efectos": {
+      "nacional": 0.4,
+      "sectores": {
+       "estudiantes": -1.0,
+       "iglesia_sociedad_civil": 0.5
+      }
+     }
+    },
+    "contra": {
+     "texto": "«Prohibir no es educar.»",
+     "efectos": {
+      "nacional": -0.1,
+      "sectores": {
+       "estudiantes": 1.0
+      }
+     }
+    },
+    "matiz": {
+     "texto": "«Que lo decida cada liceo. A ese le resultó.»",
+     "efectos": {
+      "nacional": 0.2,
+      "sectores": {
+       "alcaldes": 0.5
+      }
+     }
+    }
+   },
+   "cartas_a_favor": []
+  },
+  "estatua_bodega": {
+   "tipo": "politica",
+   "medio": "sur",
+   "titulo": "La estatua en la bodega",
+   "pregunta": "Un municipio guardó la estatua de un prócer «por mantención». Va para el segundo año. ¿Debe volver?",
+   "posturas": {
+    "favor": {
+     "texto": "«Vuelve. La historia no se guarda en bodega.»",
+     "efectos": {
+      "nacional": 0.2,
+      "sectores": {
+       "partido": 0.5,
+       "estudiantes": -0.5
+      }
+     }
+    },
+    "contra": {
+     "texto": "«Que el barrio elija a quién quiere mirar.»",
+     "efectos": {
+      "sectores": {
+       "estudiantes": 1.0,
+       "alcaldes": 0.5
+      }
+     }
+    },
+    "matiz": {
+     "texto": "«Vuelve, con una placa que cuente todo.»",
+     "efectos": {
+      "nacional": 0.2,
+      "sectores": {
+       "academia": 1.0
+      }
+     }
+    }
+   },
+   "cartas_a_favor": []
+  },
+  "feriado_final": {
+   "tipo": "liviana",
+   "medio": "chispazo",
+   "titulo": "¿Feriado si ganamos?",
+   "pregunta": "Si la selección gana la final, ¿decreta feriado?",
+   "posturas": {
+    "favor": {
+     "texto": "«Feriado. Está firmado en mi cabeza.»",
+     "efectos": {
+      "nacional": 0.6,
+      "sectores": {
+       "empresarios": -1.5,
+       "sindicatos": 0.5
+      }
+     }
+    },
+    "contra": {
+     "texto": "«El lunes se trabaja, campeones o no.»",
+     "efectos": {
+      "nacional": -0.6,
+      "sectores": {
+       "empresarios": 1.0
+      }
+     }
+    },
+    "matiz": {
+     "texto": "«Primero ganemos.»",
+     "efectos": {
+      "nacional": 0.2
+     }
+    }
+   },
+   "cartas_a_favor": []
+  },
+  "marraqueta": {
+   "tipo": "regional",
+   "medio": "sur",
+   "titulo": "Marraqueta, pan batido o pan francés",
+   "pregunta": "Última pregunta, Presidente: ¿cómo se llama ese pan?",
+   "posturas": {
+    "favor": {
+     "texto": "«Marraqueta.»",
+     "efectos": {
+      "nacional": 0.2
+     }
+    },
+    "contra": {
+     "texto": "«Pan batido.»",
+     "efectos": {
+      "nacional": -0.1
+     }
+    },
+    "matiz": {
+     "texto": "«Con palta.»",
+     "efectos": {
+      "nacional": 0.4,
+      "sectores": {
+       "prensa": 0.5
+      }
+     }
+    }
+   },
+   "cartas_a_favor": []
+  },
+  "musica_festival": {
+   "tipo": "liviana",
+   "medio": "canal",
+   "titulo": "La letra del festival",
+   "pregunta": "Un artista cantó en el festival algo que no se puede repetir en este horario. ¿Debió bajar del escenario?",
+   "posturas": {
+    "favor": {
+     "texto": "«Sí. Había niños mirando.»",
+     "efectos": {
+      "nacional": 0.1,
+      "sectores": {
+       "iglesia_sociedad_civil": 1.0,
+       "estudiantes": -1.0
+      }
+     }
+    },
+    "contra": {
+     "texto": "«Los presidentes no eligen canciones.»",
+     "efectos": {
+      "nacional": 0.2,
+      "sectores": {
+       "estudiantes": 1.0,
+       "iglesia_sociedad_civil": -0.5
+      }
+     }
+    },
+    "matiz": {
+     "texto": "«Me quedé dormido antes.»",
+     "efectos": {
+      "nacional": 0.1,
+      "sectores": {
+       "prensa": 0.5
+      }
+     }
+    }
+   },
+   "meses": [
+    1,
+    2,
+    3
+   ],
+   "cartas_a_favor": []
+  }
+ }
+}

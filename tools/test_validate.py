@@ -245,6 +245,35 @@ def empresas_rotas() -> int:
     return fallos
 
 
+def indices_rotos() -> int:
+    """Índices sociales (docs/INDICES_SOCIALES.md): datos rotos de leyes.json › indices_sociales que validar_indices debe rechazar."""
+    import json
+    import validar_indicadores_reales as vir
+    carpeta = Path(__file__).resolve().parents[1] / "data"
+    leyes = json.loads((carpeta / "leyes.json").read_text(encoding="utf-8"))
+    casos = [("inicial que no es la cifra oficial", lambda c: c["indices"][0].update({"inicial": 18.0}), "cifra oficial"),
+             ("sigue a un indicador inexistente", lambda c: c["indices"][1]["sigue"].update({"fantasma": 1.0}), "no es indicador"),
+             ("carta que mueve un índice inexistente", lambda c: c["cartas"]["social"].update({"fantasma": 1.0}), "inexistentes"),
+             ("indicador fuera del panel", lambda c: c["panel"][-1]["ids"].pop(), "panel"),
+             ("ajuste fuera de rango", lambda c: c["indices"][2].update({"ajuste": 1.5}), "fuera de rango"),
+             ("unidad distinta a la de la ficha", lambda c: c["indices"][3].update({"unidad": "casas"}), "ficha")]
+    fallos = 0
+    for nombre, romper, esperado in casos:
+        d = copy.deepcopy(leyes)
+        romper(d["indices_sociales"])
+        try:
+            vir.validar_indices(d, carpeta)
+        except ValueError as exc:
+            if esperado.lower() not in str(exc).lower():
+                print(f"FALLO: índices «{nombre}»: el mensaje no dice «{esperado}»: {exc}")
+                fallos += 1
+            continue
+        print(f"FALLO: índices «{nombre}» no se detectó")
+        fallos += 1
+    print(f"test_validate (índices sociales): {len(casos)} datos rotos probados, {fallos} fallos")
+    return fallos
+
+
 def main() -> int:
     base = cargar_datos()
     validar_referencias(copy.deepcopy(base))  # con los datos reales no debe fallar
@@ -266,6 +295,7 @@ def main() -> int:
     fallos += rangos_leyes()
     fallos += version_divergente()
     fallos += empresas_rotas()
+    fallos += indices_rotos()
     import validate_contenido
     fallos += validate_contenido.negativos(*validate_contenido._cargar())
     return 1 if fallos else 0

@@ -68,6 +68,10 @@ static func areas(motor: MotorTurno) -> Array[Dictionary]:
 			"estado": Idioma.t("Fuerza %d de 100 · %s.") % [roundi(nm.fuerza()), Idioma.t(String(TarjetaRival.NIVELES.get(nm.nivel(), "")))]})
 	if gob and motor.mod.facc.activo() and not motor.mod.facc.estado().is_empty():  # facciones de tu partido (r16)
 		out.append({"id": "facciones", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Facciones de tu partido"), "estado": PanelFacciones.estado_corto(motor)})
+	if gob and PanelIndulto.visible_en(motor):  # carpetas de indulto (§IN)
+		out.append({"id": "indultos", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Carpeta de Justicia"), "estado": PanelIndulto.estado_corto(motor)})
+	if gob and PanelCiudadanos.visible_en(motor):  # cartas de los vecinos (§VC)
+		out.append({"id": "ciudadanos", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Cartas a La Moneda"), "estado": PanelCiudadanos.estado_corto(motor)})
 	if gob and motor.mod.bc.activo() and not motor.mod.bc.estado().is_empty():  # Banco Central (r16)
 		out.append({"id": "banco_central", "rol": "hacienda", "categoria": "hacienda", "titulo": Idioma.t("Banco Central"), "estado": PanelBancoCentral.estado_corto(motor)})
 	if gob and motor.mod.tabla.activo() and not motor.mod.tabla.estado().is_empty():  # tabla de la sala y comisiones (r17)
@@ -139,6 +143,9 @@ static func frases(motor: MotorTurno, id: String) -> Array[String]:
 			out.append_array(frases_bancadas(motor))
 		"redes":
 			out.append(Idioma.t("Hay %d publicaciones nuevas sobre el gobierno. %s") % [motor.redes.muro().size(), Idioma.t("Puedes responder una o publicar algo propio esta semana.") if motor.redes.restantes() > 0 else Idioma.t("Ya usaste la interacción de esta semana.")])
+			var fil := motor.mod.medios.filtracion()
+			if not fil.is_empty() and String(fil["r"]) == "":  # medios interactivos: la filtración espera respuesta
+				out.append(Idioma.t("%s prepara una nota con una filtración. Respóndela en la Prensa antes de que venza el plazo.") % TextosPrensa.nombre_medio(String(fil["medio"])))
 		"empresas":
 			var b: Dictionary = motor.mod.construccion.bono()
 			out.append(Idioma.t("Administramos %d empresas. Puedes dejar decisiones en cola: se hacen solas, una por semana y empresa, cuando hay caja.") % motor.mod.empresas.empresas().size())
@@ -171,6 +178,10 @@ static func frases(motor: MotorTurno, id: String) -> Array[String]:
 			out.append(PanelTabla.estado_corto(motor) + Idioma.t(" Si una comisión de oposición congela un proyecto, acepta sus indicaciones o ponle urgencia antes de que se archive."))
 		"foco":
 			out.append(PanelFoco.estado_corto(motor))
+		"indultos":
+			out.append(PanelIndulto.estado_corto(motor) + Idioma.t(" Léala con calma: ahí no hay una respuesta correcta."))
+		"ciudadanos":
+			out.append(PanelCiudadanos.estado_corto(motor) + Idioma.t(" Cada respuesta queda anotada: lo que prometes y lo que opinas."))
 		"noche":
 			out.append(PanelNoche.estado_corto(motor))
 		"banco_central":
@@ -229,6 +240,10 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 			return ops_c
 		"redes":
 			var ops_r: Array = [{"texto": Idioma.t("Abrir las redes"), "detalle": Idioma.t("El muro de la semana: responde o publica."), "accion": func() -> void: Despacho.ir_nacion(d, 2)}]
+			if not motor.mod.medios.filtracion().is_empty() and String(motor.mod.medios.filtracion()["r"]) == "":
+				ops_r.insert(0, {"texto": Idioma.t("Responder la filtración"), "detalle": Idioma.t("Desmentir, explicar con datos o no responder."), "accion": func() -> void:
+					PanelPrensa.pestana_inicial = 1
+					Despacho.ir_nacion(d, 2)})
 			if motor.mod.prensa.activa():  # prensa y encuestas viven junto al muro (14-dic-2026)
 				ops_r.append({"texto": Idioma.t("Leer la prensa"), "detalle": Idioma.t("Titulares de la semana según cada medio y encuestas."), "accion": func() -> void:
 					PanelPrensa.pestana_inicial = 1
@@ -259,6 +274,10 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 		"tabla":
 			return [{"texto": Idioma.t("Ver la tabla"), "detalle": Idioma.t("Lo que se vota, lo que espera y cada comisión."), "accion": func() -> void:
 				d._capa.add_child(PanelTabla.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t)))}]
+		"indultos":
+			return [{"texto": Idioma.t("Abrir la carpeta"), "detalle": Idioma.t("El caso, sus límites legales y tus opciones."), "accion": func() -> void: PanelIndulto.abrir(d)}]
+		"ciudadanos":
+			return [{"texto": Idioma.t("Leer las cartas"), "detalle": Idioma.t("Lo que exigen, lo que preguntan y lo que prometiste."), "accion": func() -> void: PanelCiudadanos.abrir(d)}]
 		"foco":
 			return [{"texto": Idioma.t("Elegir el foco"), "detalle": Idioma.t("Un tema para la agenda de esta semana."), "accion": func() -> void:
 				d._capa.add_child(PanelFoco.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t)))}]

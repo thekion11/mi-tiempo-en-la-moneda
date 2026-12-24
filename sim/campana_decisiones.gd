@@ -251,14 +251,15 @@ func eventos_semana() -> Array[Dictionary]:
 	var res: Array[Dictionary] = []
 	var _m: MotorTurno = _ref.get_ref()
 	var e := _m.estado
-	if not activo() or not (e.etapa == "campana" or e.etapa == "gobierno"):
+	if not (e.etapa == "campana" or e.etapa == "gobierno") or not activo():
 		return res
 	var c: Dictionary = cfg()["eventos"]
 	if e.etapa == "gobierno":  # §R9: estrategia para las elecciones de mitad de mandato (intermedias.avisar_semanas antes)
-		var px := _m.intermedias.proxima()
 		var ci := "intermedias_%d" % e.ciclo
-		if px.is_empty() or not c.has("intermedias") or (e.extra.get("campana_r9", {}) as Dictionary).get("hechos", {}).has(ci) \
-				or int(px["turno"]) - e.turno_actual != int(_m.catalogo_leyes["intermedias"]["avisar_semanas"]):
+		if not c.has("intermedias") or (e.extra.get("campana_r9", {}) as Dictionary).get("hechos", {}).has(ci):
+			return res
+		var px := _m.intermedias.proxima()  # de solo lectura: su fecha se busca solo si el aviso de este gobierno no ha salido
+		if px.is_empty() or int(px["turno"]) - e.turno_actual != int(_m.catalogo_leyes["intermedias"]["avisar_semanas"]):
 			return res
 		_st()["hechos"][ci] = true
 		_st()["pend"] = {"tipo": "intermedias", "region": "", "desde": _m.eventos.semana_abs(), "id": ""}

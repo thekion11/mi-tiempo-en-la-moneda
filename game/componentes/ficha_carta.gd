@@ -126,8 +126,8 @@ static func dato_real(carta: Dictionary) -> String:
 	if String(carta.get("dato_real", "")) != "":
 		var inst := _institucion(String(carta.get("dato_fuente", "")))
 		if inst == "" and String(carta.get("id", "")).begins_with(EscenarioCartasPropias.PREFIJO):
-			inst = _s(carta.get("fuente"))  # carta propia de un escenario: su fuente es un texto, no un id de data/fuentes.json
-		return Idioma.t("Dato real: %s%s") % [String(carta["dato_real"]), (Idioma.t(" Fuente: %s.") % inst) if inst != "" else ""]
+			inst = TextosEpoca.fuente(_s(carta.get("fuente")))  # carta propia de un escenario: su fuente es un texto, no un id de data/fuentes.json
+		return Idioma.t("Dato real: %s%s") % [Idioma.t(String(carta["dato_real"])), (Idioma.t(" Fuente: %s.") % inst) if inst != "" else ""]
 	var m: Dictionary = carta.get("meta", {})
 	if not String(carta.get("id", "")).begins_with("real_") or m.is_empty():
 		return ""

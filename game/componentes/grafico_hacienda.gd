@@ -54,16 +54,22 @@ func _draw() -> void:
 	for k in range(SERIES.size()):
 		var s: Array = SERIES[k]
 		var r := Rect2(0, 22.0 + float(k) * ALTO_FRANJA, size.x, ALTO_FRANJA - 6.0)
-		draw_style_box(Tema.caja(Color("#0F3355"), 8, Color("#2A6290"), 1), r)
+		draw_style_box(CajasCompartidas.caja(Color("#0F3355"), 8, Color("#2A6290"), 1), r)
 		var v := serie(String(s[0]))
 		var actual := "—" if v.is_empty() else (Tema.dec_signo(v[v.size() - 1]) if s[0] == "balance" else Tema.dec(v[v.size() - 1], 1))
 		draw_string(f, r.position + Vector2(8, 15), Idioma.t(String(s[1])), HORIZONTAL_ALIGNMENT_LEFT, 150, t, Tema.TEXTO)
 		draw_string(Tema.fuente_titulo(), r.position + Vector2(8, 32), "%s %s" % [actual, Idioma.t(String(s[2]))], HORIZONTAL_ALIGNMENT_LEFT, 150, t + 2, Tema.ORO)
-		_curva(Rect2(r.position.x + 160.0, r.position.y + 6.0, r.size.x - 170.0, r.size.y - 12.0), v, s[0] == "balance")
+		_curva(Rect2(r.position.x + 160.0, r.position.y + 6.0, r.size.x - 170.0, r.size.y - 12.0), v, s[0] == "balance", k == 0)
 
 
-func _curva(r: Rect2, v: PackedFloat32Array, barras: bool) -> void:
+func _curva(r: Rect2, v: PackedFloat32Array, barras: bool, con_nota: bool) -> void:
 	if v.size() < 2 or r.size.x < 20.0:
+		var guia := r.end.y - 1.0 if con_nota else r.get_center().y  # la explicación va una vez, no en las cuatro franjas
+		draw_dashed_line(Vector2(r.position.x, guia), Vector2(r.end.x - 6.0, guia), Color(Tema.TEXTO_SUAVE, 0.35), 1.0, 4.0)
+		if not v.is_empty():
+			draw_circle(Vector2(r.end.x - 3.0, guia), 3.0, Tema.CREMA, true, -1.0, true)
+		if not con_nota:
+			return
 		draw_string(Tema.fuente_texto(400), r.position + Vector2(0, r.size.y * 0.5 + 4.0), Idioma.t("Se dibuja al pasar las semanas"), HORIZONTAL_ALIGNMENT_LEFT, r.size.x, 10, Tema.TEXTO_SUAVE)
 		return
 	var mn := v[0]
@@ -88,5 +94,9 @@ func _curva(r: Rect2, v: PackedFloat32Array, barras: bool) -> void:
 	var pts := PackedVector2Array()
 	for i in range(v.size()):
 		pts.append(Vector2(x0 + paso * float(i), y_de.call(v[i])))
+	var area := pts.duplicate()
+	area.append(Vector2(pts[pts.size() - 1].x, r.end.y + 2.0))  # 2 px bajo el mínimo: un punto en el piso dejaría un área sin alto
+	area.append(Vector2(pts[0].x, r.end.y + 2.0))
+	draw_colored_polygon(area, Color(Tema.ORO, 0.13))
 	draw_polyline(pts, Tema.ORO, 2.0, true)
 	draw_circle(pts[pts.size() - 1], 3.0, Tema.CREMA)

@@ -53,8 +53,9 @@ static func contenido(motor: MotorTurno, datos: Dictionary) -> Dictionary:
 	if est.partido.get("desafio") is Dictionary:
 		var d: Dictionary = est.partido["desafio"]
 		var mod := DesafioSemanal.modificador(datos["leyes"], String(d["modificador"]))
-		c["desafio"] = Idioma.t("Desafío de la semana %s · %s · código %s") % [String(d["semana"]), String(mod.get("nombre", d["modificador"])),
-			DesafioSemanal.verificador(String(d["semana"]), int(r.get("puntaje", 0)), huella.substr(0, 16))]
+		var cr: Dictionary = DesafioSemanal.crisis_programada(est.partido)  # v2: la crisis de la semana; el código entero va en el texto, no en la imagen
+		c["desafio"] = Idioma.t("Desafío de la semana %s · %s") % [String(d["semana"]), Idioma.t(String(mod.get("nombre", d["modificador"])))] \
+			+ ((" · " + CodigoDesafio.nombre_crisis(String(cr["tipo"]), datos["leyes"])) if not cr.is_empty() else "")
 	return c
 
 
