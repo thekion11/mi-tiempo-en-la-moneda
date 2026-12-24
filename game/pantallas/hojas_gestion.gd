@@ -10,6 +10,7 @@ extends RefCounted
 ## Solo presentación: cada acción llama al mismo motor que antes, sin reglas nuevas.
 
 const HOJAS := [["indicadores", "Indicadores"], ["hacienda", "Hacienda"], ["mundo", "Mundo"], ["partido", "Partido"]]
+const ICONOS := {"indicadores": "up", "hacienda": "bars", "mundo": "globe", "partido": "star"}
 
 
 static func disponibles(motor: MotorTurno) -> Array:
@@ -22,7 +23,9 @@ static func fila(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Contr
 	var f := HBoxContainer.new()
 	f.name = "FilaHojasGestion"
 	f.add_theme_constant_override("separation", 4)
-	var hab := Tema.boton("Hablar", Tema.ORO, Tema.TINTA, 12, 44)  # §FB: la charla con el equipo también desde Gestión
+	var grande := Ajustes.escala_boton() > 1.0  # con letra grande: un punto menos y sin «›», para que los cuatro nombres quepan enteros
+	var tam := 11 if grande else 12
+	var hab := Tema.boton("Hablar", Tema.ORO, Tema.TINTA, tam, 44)  # §FB: la charla con el equipo también desde Gestión
 	hab.name = "HablarEquipo"
 	hab.tooltip_text = "Despacho: cada área te dice lo suyo y te lleva a su menú"
 	hab.pressed.connect(func() -> void:
@@ -33,10 +36,12 @@ static func fila(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Contr
 			Despacho.abrir(p as PantallaDia))
 	f.add_child(hab)
 	for h in disponibles(motor):
-		var b := Tema.boton("%s  ›" % Idioma.t(String(h[1])), Tema.PANEL, Tema.ORO, 12, 44)
+		var b := Tema.boton(("%s" if grande else "%s  ›") % Idioma.t(String(h[1])), Tema.OCEANO, Tema.ORO, tam, 44)
+		Tema.colorear(b, FilasUI.HONDO, Tema.ORO, 18, Color("#3F739B"), 1)  # con filo: abre una hoja; las pestañas de abajo son lisas
 		b.name = "Hoja_" + String(h[0])
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size.x = 0.0
+		if not grande:
+			b.custom_minimum_size.x = 0.0
 		b.pressed.connect(func() -> void: abrir(f, String(h[0]), motor, avisar, cambio))
 		f.add_child(b)
 	f.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -82,19 +87,25 @@ static func crear(cual: String, motor: MotorTurno, avisar: Callable, cambio: Cal
 	col.offset_bottom = -12.0 - Tema.margen_inferior()
 	capa.add_child(col)
 	var cab := HBoxContainer.new()
+	cab.add_theme_constant_override("separation", 10)
+	cab.add_child(FilasUI.medallon(ICONOS[cual]))
 	var tit := VBoxContainer.new()
 	tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tit.add_theme_constant_override("separation", -2)
 	var migas := Migas.crear(titulos[cual][0])  # #17: «Gobierno › Mundo › América › Perú» (PanelMundo agrega lo suyo)
 	capa.set_meta("migas", migas)
 	tit.add_child(migas)
-	tit.add_child(Tema.etiqueta_corta(String(titulos[cual][1]), FilasUI.TAM_TITULO_PANTALLA, Tema.TEXTO, true))
+	var nombre := Tema.etiqueta_corta(String(titulos[cual][1]), FilasUI.TAM_TITULO_PANTALLA, Tema.TEXTO, true)
+	nombre.clip_text = true  # «Partido y personaje» con letra ×1,5: antes que empujar «Volver» fuera del lienzo, se recorta con «…»
+	nombre.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	tit.add_child(nombre)
 	cab.add_child(tit)
 	var volver := Tema.boton_secundario("Volver", Tema.CREMA, 44)
 	volver.name = "BotonVolverHoja"
 	volver.pressed.connect(capa.queue_free)
 	cab.add_child(volver)
 	col.add_child(cab)
+	col.add_child(FilasUI.separador())
 	var cuerpo := Control.new()
 	cuerpo.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.add_child(cuerpo)
@@ -232,12 +243,19 @@ static func _partido(capa: Control, motor: MotorTurno, avisar: Callable, cambio:
 	var tl := Tema.etiqueta(" ".join(leg) if not leg.is_empty() else Idioma.t("Legado de la carrera: todavía no cierras ningún gobierno."), 12, Tema.TEXTO_SUAVE)
 	tl.name = "LegadoCarrera"
 	tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	col.add_child(tl)
+	var vl := HBoxContainer.new()
+	vl.add_theme_constant_override("separation", 10)
+	vl.add_child(FilasUI.medallon("building", 32.0))
+	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	vl.add_child(tl)
+	col.add_child(FilasUI.tarjeta(vl, FilasUI.HONDO))
 	if motor.estado.etapa == "gobierno" and motor.catalogo_leyes.has("legado_gobierno"):  # §R15: el legado en curso y lo heredado
 		col.add_child(TarjetaLegado.gobierno(motor))
 	if motor.catalogo_leyes.has("personaje"):  # V3-20: la ficha del personaje (en el teléfono no hay menú de pausa)
 		var bp := Tema.boton("Tu personaje  ›", Tema.ORO, Tema.TINTA, 14, 48)
 		bp.name = "AbrirFichaPersonaje"
+		EstiloBoton.con_icono(bp, "person", Tema.TINTA)
 		bp.pressed.connect(func() -> void: capa.add_child(FichaPersonaje.crear(motor, avisar, cambio)))
 		col.add_child(bp)
 	var glo := Tema.boton_secundario("Glosario  ›", Tema.CREMA, 44)  # §FB #80 y #256: en el teléfono no hay menú de pausa
