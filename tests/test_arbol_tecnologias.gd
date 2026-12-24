@@ -135,13 +135,16 @@ func _programas(m: MotorTurno, donde: String, ancho: float, cuantos: int) -> voi
 			fila.add_child(FichaPrograma.crear(m.mod.tecnologias, ids[0]))
 		root.add_child(fila)
 		await _cuadros(3)
+		var lados: Dictionary = {}
 		for f: FichaPrograma in fila.get_children():
+			lados[[f._nombre.horizontal_alignment, f._nombre.get_theme_font_size("font_size")]] = true
 			var marco := Rect2(Vector2.ZERO, f.size).grow(0.5)
 			for l in [f._nombre, f._semanas]:
 				_check(l.get_visible_line_count() == l.get_line_count() and marco.encloses(l.get_rect()), "%s: «%s» se lee entero (%s en %s)" % [donde, l.text, l.get_rect(), f.size])
 				_check(l.get_theme_font_size("font_size") >= 10, "%s: letra de 10 o más" % donde)
 			_check(f._palabra(f._nombre.get_theme_font_size("font_size")) <= f._nombre.size.x + 0.5, "%s: ninguna palabra de «%s» se parte" % [donde, f._nombre.text])
 			_check(marco.encloses(f._marca.get_rect()) and f.size.y >= Tema.TACTIL, "%s: medalla dentro y 44 px" % donde)
+		_check(lados.size() == 1, "%s: todos los programas con el mismo arreglo (%s, %s)" % [donde, lados.keys(), fila.get_children().map(func(f: Control) -> float: return f.size.x)])
 		fila.free()
 
 

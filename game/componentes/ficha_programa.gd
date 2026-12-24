@@ -1,10 +1,11 @@
 class_name FichaPrograma
 extends Button
 ## Un programa de investigación en curso, arriba del árbol: medalla con su avance, nombre entero (en las líneas que haga falta, nunca cortado)
-## y semanas que faltan. Con poco ancho la medalla pasa arriba del texto. Tocarla abre el detalle.
+## y semanas que faltan. Con poco ancho (tres programas) la medalla pasa arriba del texto. Tocarla abre el detalle.
 
 const MEDALLA := 32.0
 const ORILLA := 5.0
+const ANCHO_LADO := 128.0  ## desde este ancho la medalla va al lado del nombre
 
 var _marca: MarcaTecnologia
 var _nombre: Label
@@ -42,19 +43,15 @@ func _etiqueta(texto: String, color: Color, titulo: bool) -> Label:
 func _acomodar() -> void:
 	if size.x < Tema.TACTIL:
 		return
-	var libre := size.x - ORILLA * 3.0 - MEDALLA
+	var ancho := _parejo()
+	var al_lado := ancho >= ANCHO_LADO  # los de una fila miden lo mismo: todos con la medalla en el mismo sitio y la misma letra
+	var libre := ancho - (ORILLA * 3.0 + MEDALLA if al_lado else ORILLA * 2.0)
 	var tam := Tema.tam_corta(11)
-	var al_lado := false
-	while true:  # la letra más grande en que cabe la palabra más larga; la medalla al lado si se puede
-		al_lado = _palabra(tam) <= libre
-		if al_lado or tam <= 10:
-			break
+	while tam > 10 and _larga(tam) > libre:
 		tam -= 1
-	if not al_lado:
-		libre = size.x - ORILLA * 2.0
-		tam = Tema.tam_corta(11)
-		while tam > 10 and _palabra(tam) > libre:
-			tam -= 1
+	if al_lado and _larga(tam) > libre:
+		al_lado = false
+		libre = ancho - ORILLA * 2.0
 	_nombre.add_theme_font_size_override("font_size", tam)
 	_semanas.add_theme_font_size_override("font_size", maxi(10, tam - 1))
 	var alto_n := NodoTecnologia.alto_texto(_nombre, libre)
@@ -73,6 +70,24 @@ func _acomodar() -> void:
 	_nombre.size = Vector2(libre, alto_n)
 	_semanas.position = Vector2(x, y + alto_n)
 	_semanas.size = Vector2(libre, alto_s)
+
+
+func _parejo() -> float:
+	## Ancho que le toca a cada uno en la fila: al repartir quedan diferencias de 1 px que no deben cambiar la letra de uno solo.
+	var fila := get_parent() as HBoxContainer
+	if fila == null or fila.get_child_count() == 0:
+		return size.x
+	var n := float(fila.get_child_count())
+	return minf(size.x, floorf((fila.size.x - (n - 1.0) * float(fila.get_theme_constant("separation"))) / n))
+
+
+func _larga(tam: int) -> float:
+	## La palabra más larga de toda la fila.
+	var w := _palabra(tam)
+	for f in get_parent().get_children() if get_parent() != null else []:
+		if f is FichaPrograma:
+			w = maxf(w, (f as FichaPrograma)._palabra(tam))
+	return w
 
 
 func _palabra(tam: int) -> float:

@@ -19,7 +19,7 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.follow_focus = true
-	sc.custom_minimum_size.y = 180.0
+	sc.custom_minimum_size.y = 150.0
 	var abrir := func(id: String) -> void: _abrir(raiz, sc, motor, id, avisar, al_cambio)
 	raiz.add_child(_arriba(motor, abrir))
 	var col := FilasUI.col(10)
