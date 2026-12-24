@@ -56,7 +56,7 @@ func construir() -> void:
 	add_child(migas)
 	for t in tabs:
 		var b := Tema.boton(t[1], Tema.ORO if pestana == t[0] else Tema.PANEL, Tema.TINTA if pestana == t[0] else Tema.TEXTO, 12, 44)
-		b.custom_minimum_size.x = maxf(Tema.TACTIL, Tema.fuente_titulo().get_string_size(String(t[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 28.0)
+		b.custom_minimum_size.x = maxf(Tema.TACTIL, Tema.fuente_titulo().get_string_size(Idioma.t(String(t[1])), HORIZONTAL_ALIGNMENT_LEFT, -1, b.get_theme_font_size("font_size")).x + 28.0)  # con el tamaño real: medido a 12 px, la letra grande cortaba «Gabinet»
 		if pestana == t[0]:
 			b.name = "PestanaActiva"
 		b.pressed.connect(func() -> void:

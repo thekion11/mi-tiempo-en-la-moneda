@@ -22,7 +22,9 @@ static func fila(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Contr
 	var f := HBoxContainer.new()
 	f.name = "FilaHojasGestion"
 	f.add_theme_constant_override("separation", 4)
-	var hab := Tema.boton("Hablar", Tema.ORO, Tema.TINTA, 12, 44)  # §FB: la charla con el equipo también desde Gestión
+	var grande := Ajustes.escala_boton() > 1.0  # con letra grande: un punto menos y sin «›», para que los cuatro nombres quepan enteros
+	var tam := 11 if grande else 12
+	var hab := Tema.boton("Hablar", Tema.ORO, Tema.TINTA, tam, 44)  # §FB: la charla con el equipo también desde Gestión
 	hab.name = "HablarEquipo"
 	hab.tooltip_text = "Despacho: cada área te dice lo suyo y te lleva a su menú"
 	hab.pressed.connect(func() -> void:
@@ -33,11 +35,12 @@ static func fila(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Contr
 			Despacho.abrir(p as PantallaDia))
 	f.add_child(hab)
 	for h in disponibles(motor):
-		var b := Tema.boton("%s  ›" % Idioma.t(String(h[1])), Tema.OCEANO, Tema.ORO, 12, 44)
+		var b := Tema.boton(("%s" if grande else "%s  ›") % Idioma.t(String(h[1])), Tema.OCEANO, Tema.ORO, tam, 44)
 		Tema.colorear(b, FilasUI.HONDO, Tema.ORO, 18, Color("#3F739B"), 1)  # con filo: abre una hoja; las pestañas de abajo son lisas
 		b.name = "Hoja_" + String(h[0])
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size.x = 0.0
+		if not grande:
+			b.custom_minimum_size.x = 0.0
 		b.pressed.connect(func() -> void: abrir(f, String(h[0]), motor, avisar, cambio))
 		f.add_child(b)
 	return f

@@ -81,6 +81,32 @@ func _estados() -> void:
 	foco.free()
 
 
+func _pestanas() -> void:
+	## Gestión: al rehacerse el panel, la pestaña elegida sigue a la vista; y con letra ×1,5 su nombre cabe entero.
+	var m := AyudaV2.gobierno(Datos.cargar_todo(), 7)
+	for i in range(14):
+		m.terminar_turno()
+	var letra := Ajustes.tamano_letra
+	var previa := PanelGestion.pestana
+	for t: int in [0, 3]:
+		Ajustes.tamano_letra = t
+		PanelGestion.pestana = "nombramientos"
+		var g := PanelGestion.crear(m, func(_x: String) -> void: pass, func() -> void: pass)
+		g.size = Vector2(334, 560)
+		root.add_child(g)
+		for i in range(4):
+			await process_frame
+		var activa := g.find_child("PestanaActiva", true, false) as Button
+		var zona := (g.find_child("PestanasGestion", true, false) as Control).get_global_rect()
+		_check(activa != null and zona.grow(1.0).encloses(Rect2(activa.global_position, Vector2(activa.size.x, 1.0))), "letra %d: la pestaña elegida queda a la vista" % t)
+		for b: Button in g.find_child("PestanasGestion", true, false).find_children("*", "Button", true, false) + g.find_child("FilaHojasGestion", true, false).find_children("*", "Button", true, false):
+			var w := b.get_theme_font("font").get_string_size(Idioma.t(b.text), HORIZONTAL_ALIGNMENT_LEFT, -1, b.get_theme_font_size("font_size")).x
+			_check(b.size.x - b.get_theme_stylebox("normal").get_minimum_size().x >= w - 1.0, "letra %d: «%s» cabe entero (%.0f de %.0f)" % [t, b.text, b.size.x, w])
+		g.free()
+	Ajustes.tamano_letra = letra
+	PanelGestion.pestana = previa
+
+
 func _correr() -> void:
 	_estados()
 	var vista := Control.new()
@@ -209,6 +235,7 @@ func _correr() -> void:
 	Movimiento.deslizar(d, Vector2(0, 30), 0.0, 0.15)
 	await create_timer(0.4).timeout
 	_check(d.position.is_equal_approx(Vector2(40, 40)) and is_equal_approx(d.modulate.a, 1.0), "deslizar repetido termina en su sitio (%s)" % d.position)
+	await _pestanas()
 	Movimiento.forzado = -1
 	raiz.queue_free()
 	await process_frame
