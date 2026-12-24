@@ -144,7 +144,7 @@ func _segunda(datos: Dictionary) -> void:
 	_check(bool(i.cerradas()[0]["fin"]), "la primera queda cerrada")
 	if not a.is_empty():
 		i.decidir(1)
-	m.estado.registro_acciones.append({"turno": 2, "dia": 1, "etapa": "gobierno", "tipo": "votacion", "detalle": {"aprobada": true, "carta": "real_ley_18139_07"}})
+	m.estado.registro_acciones.append({"turno": 2, "dia": 1, "etapa": "gobierno", "tipo": "votacion", "detalle": {"aprobada": true, "carta": "real_ley_18149_07"}})
 	i.estado()["prox"] = 0
 	m.estado.indicadores["aprobacion"] = 50.0
 	m.terminar_turno()
