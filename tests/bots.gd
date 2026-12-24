@@ -103,15 +103,14 @@ static func _legislar(motor: MotorTurno) -> void:
 	## R1-equilibrio: presenta con urgencia suma solo si le queda capital sobre la reserva, y pesa la probabilidad de aprobación
 	## (como _valor_ley); antes presentaba a ciegas cada semana y se quedaba sin capital.
 	var urg := "suma" if motor.estado.ind("capital") >= RESERVA_CAPITAL + 2.0 * float(motor.agenda.urgencia("suma")["costo_capital"]) + 20.0 else "simple"  # la urgencia solo con capital de sobra
+	var n_urg := (motor.catalogo_leyes["agenda"]["urgencias"] as Array).find(motor.agenda.urgencia(urg))
 	var mejor := ""
 	var mejor_v := 0.0
 	for e in motor.agenda.agenda_catalogo():
+		var p: float = e["urgencias"][n_urg]["prob"]  # el catálogo ya trae la probabilidad de cada urgencia (prob_estimada)
 		var c: Dictionary = motor._cartas_por_id[e["carta_id"]]
-		if not motor.legal.presupuesto(c["efectos"], motor.estado).is_empty():
-			continue  # sin caja fiscal no se presenta
-		var p := motor.agenda.prob_estimada(String(c["requisitos"]["ley"]), motor.agenda.urgencia(urg))
-		if p < PROB_MIN_AGENDA:
-			continue  # el panel muestra la probabilidad: un proyecto que probablemente cae no se presenta
+		if p < PROB_MIN_AGENDA or not motor.legal.presupuesto_carta(c, motor.estado).is_empty():
+			continue  # el panel muestra la probabilidad: un proyecto que probablemente cae no se presenta; sin caja fiscal, tampoco
 		var v := _valor(c, motor.estado) * p - (1.0 - p) * float(PESOS["capital"]) * float(motor.catalogo_leyes["congreso"]["penal_capital_rechazo"]) / float(c["costo_pa"])
 		if v > mejor_v and int(e["costo_mov"]) <= motor.estado.pa_actual:
 			mejor_v = v

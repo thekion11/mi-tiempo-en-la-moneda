@@ -89,6 +89,8 @@
    "nota": "Economía de la época (sim/epoca_economia.gd › EpocaEconomia, campo «economia» del escenario: sim/escenario_economia.gd; docs/EPOCAS.md › «Economía de la época»). Solo cifras del paquete con su fuente: la inflación anual del año en que empieza el gobierno (o el primer año de su serie) siembra el valor inicial y la media del indicador «indicador», acotada al [min, max] de data/leyes.json › economia (sin literales nuevos en sim/); la cifra real va en el texto. Series de confiabilidad baja (1811-1859: precios británicos) no siembran: solo texto. Los gobiernos que empiezan antes de anio_informe no muestran el informe trimestral (cita el Consejo del Banco Central, la tasa de política monetaria, la meta de 3 % y series de hoy). El contexto se arma con las plantillas y se corta en oraciones al largo máximo de data/escenarios/reglas.json › max_contexto_economia.",
    "indicador": "inflacion",
    "anio_informe": 1960,
+   "sin_empuje": ["desempleo"],
+   "sin_empuje_antes_de": 2026,
    "fuentes": {
     "ipc_wagner_diaz": "IPC-B de Wagner y Díaz, DT 328 PUC, 2008",
     "banco_mundial": "Banco Mundial vía FRED, promedio anual"

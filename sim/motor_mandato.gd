@@ -12,16 +12,17 @@ func _init(p_motor: MotorTurno) -> void:
 	_ref = weakref(p_motor)
 
 func evaluar_legado() -> void:
-	## En los turnos de evaluación del legado, penaliza capital y aprobación por cada promesa de campaña pendiente. §R7: con legado › gradual,
-	## el cobro se reparte en las `cuotas` semanas que terminan en el turno de evaluación (aviso previo en ExigenciaGobierno), con tope por
-	## evaluación, y cada semana cuenta solo las promesas que siguen pendientes: cumplir una a tiempo deja de cobrar. La del último turno del
-	## mandato se cobra de una vez (como antes), porque repartida en las últimas semanas podía tumbar al gobierno al final.
+	## En los turnos de evaluación del legado, cobra capital y aprobación por cada promesa pendiente. §R7: con legado › gradual, el cobro
+	## se reparte en las `cuotas` semanas que terminan en el turno de evaluación (aviso en ExigenciaGobierno), con tope, y cada semana cuenta
+	## solo las promesas aún pendientes. La del último turno se cobra de una vez: repartida al final podía tumbar al gobierno.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var lg: Dictionary = _m.catalogo_leyes["legado"]
 	var gr: Dictionary = lg.get("gradual", {})
 	var turno := _m.estado.turno_actual
+	var antes := maxi(1, int(gr.get("cuotas", 1)))  # ninguna evaluación cobra más de estas semanas antes de su turno
 	for t in turnos_legado():
-		var cuotas := maxi(1, int(gr.get("cuotas", 1))) if int(t) < turnos_mandato() else 1  # la del cierre del mandato, de una vez: ya no puede tumbar al gobierno
+		if turno > int(t) or turno <= int(t) - antes: continue  # lo común: esta semana no toca (= la condición de abajo, sin calcular el largo del mandato)
+		var cuotas := antes if int(t) < turnos_mandato() else 1  # la del cierre del mandato, de una vez: ya no puede tumbar al gobierno
 		if turno <= int(t) - cuotas or turno > int(t) or _m.estado.legado_evaluado.has(int(t)):
 			continue
 		var pend := _m.estado.promesas_pendientes().size()
@@ -40,8 +41,7 @@ func evaluar_legado() -> void:
 func turnos_legado() -> Array:
 	## Turnos de evaluación del legado de este mandato (la partida corta lo mide en su última semana).
 	var _m: MotorTurno = _ref.get_ref()
-	if es_corta():
-		return [turnos_mandato()]
+	if es_corta(): return [turnos_mandato()]
 	return _m.catalogo_leyes["legado"]["turnos_evaluacion"]
 
 
@@ -55,8 +55,7 @@ func turnos_mandato() -> int:
 	## Semanas de gobierno del mandato: las de la partida corta o duracion_mandato_dias / dias_por_turno.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var normal := int(_m.catalogo_leyes["hemiciclo"]["duracion_mandato_dias"]) / _m.estado.dias_por_turno
-	if es_corta():  # un gobierno de época más corto que la partida corta dura lo suyo (calendario.fin_mandato, R2-epocas_cascara)
-		return mini(int(_m.catalogo_leyes["partida_corta"]["semanas_gobierno"]), normal)
+	if _m.estado.partido.has("duracion") and es_corta(): return mini(int(_m.catalogo_leyes["partida_corta"]["semanas_gobierno"]), normal)  # un gobierno de época más corto que la partida corta dura lo suyo (calendario.fin_mandato, R2-epocas_cascara)
 	return normal
 
 
@@ -192,6 +191,7 @@ func continuar_carrera(con_fecha: bool = true) -> Dictionary:
 	var previa := e.etapa
 	var postula := previa == "fin_mandato" and (_ref.get_ref() as MotorTurno).mod.reeleccion.permite_postular(); (_ref.get_ref() as MotorTurno).mod.reeleccion.al_continuar(previa)  # §R19: racha y tope
 	e.registrar_entrada("continuar", {"fecha": true} if con_fecha else {}); SucesionCarrera.al_continuar(_ref.get_ref(), con_fecha)  # §R22: sucesor y fecha
+	ActaLegado.guardar(_ref.get_ref() as MotorTurno)  # §R15: «El Chile que dejaste» (antes de cerrar el periodo: lee el estado final)
 	e.carrera.append({"ciclo": e.ciclo, "resultado": previa, "puntaje": int(e.resultado_final.get("puntaje", 0)),
 			"aprobacion": snappedf(e.ind("aprobacion"), 0.01), "turnos": e.turno_actual})
 	if previa == "derrota_electoral":
@@ -230,6 +230,7 @@ func continuar_segundo_mandato() -> Dictionary:
 	if not puede_segundo_mandato():
 		return {"ok": false, "razon": "sin_segundo_mandato"}
 	e.registrar_entrada("continuar", {"segundo": true})
+	ActaLegado.guardar(_ref.get_ref() as MotorTurno)  # §R15
 	e.carrera.append({"ciclo": e.ciclo, "resultado": "fin_mandato", "puntaje": int(e.resultado_final.get("puntaje", 0)),
 			"aprobacion": snappedf(e.ind("aprobacion"), 0.01), "turnos": e.turno_actual})
 	e.extra["mandatos_seguidos"] = int(e.extra.get("mandatos_seguidos", 1)) + 1

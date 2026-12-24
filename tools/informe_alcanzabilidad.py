@@ -30,7 +30,7 @@ def main() -> int:
     gab, dias = leyes["gabinete"], leyes["hemiciclo"]["duracion_mandato_dias"]
     anios = int(gab["anios_mandato"])
     siempre, alias = set(gab["categorias_siempre"]), gab.get("categorias_alias", {})
-    eventos = cargar("eventos.json") + cargar("juego_eventos_reales.json")
+    eventos = cargar("eventos.json") + cargar("juego_eventos_reales.json") + cargar("eventos_crisis.json")
     ev_anio = {e["id"]: anio_de_dia(e["dia_objetivo"], dias, anios) for e in eventos
                if e.get("etapa", "gobierno") == "gobierno" and e.get("dia_objetivo")}
     metas = {m["id"] for m in cargar("metas.json")}

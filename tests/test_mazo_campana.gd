@@ -2,7 +2,9 @@ extends SceneTree
 ## §R13 (23-dic-2026): mazo de eventos de campaña con sorteo (data/campana_mazo.json, sim/mazo_campana.gd). Comprueba:
 ## - el mazo tiene 60+ eventos, cada uno con 2 a 4 opciones, y su capa en inglés los cubre todos;
 ## - con 12 semillas, el bot humano ve eventos del mazo en casi todas las campañas, muchos distintos, y la coincidencia media
-##   entre dos campañas (Jaccard de los eventos con decisión de la campaña) baja de la de antes (0,93 en la evaluación 2);
+##   entre dos campañas (Jaccard de los eventos con decisión de la campaña) baja de la de antes (0,93 en la evaluación 2; 0,65 con el
+##   mazo de §R13); §R15: con las versiones alternativas de los eventos fijos (data/campana_variantes.json) queda en 0,27 y la prueba
+##   exige a lo más 0,4 (un evento fijo en otra versión cuenta como otra decisión);
 ## - el sorteo es determinista (misma semilla, mismos eventos);
 ## - los eventos y opciones de rasgo solo salen con ese rasgo, y la opción lleva su insignia.
 
@@ -40,6 +42,8 @@ func _campana(datos: Dictionary, semilla: int) -> Dictionary:
 				var clave := String(ev["id"])
 				if clave.begins_with(CampanaDecisiones.PREFIJO) and not p.is_empty() and String(p["id"]) == clave:
 					clave = "%s:%s" % [p["tipo"], p.get("ev", p.get("tema", ""))]
+				elif (m.estado.extra.get("camp_var", {}) as Dictionary).has(clave):  # §R15: un evento fijo en otra versión cuenta como otro
+					clave = "%s~%s" % [clave, m.estado.extra["camp_var"][clave]]
 				vistos[clave] = true
 		Bots.jugar_turno(m, "humano", rng)
 		m.terminar_turno()
@@ -111,7 +115,8 @@ func _init() -> void:
 	print("MAZO CAMPAÑA: %d de %d campañas con eventos del mazo, %d eventos del mazo (%d distintos); decisiones distintas en total %d; coincidencia media %.2f (sin el mazo %.2f)" % [con_mazo, N, total_mazo, distintos.size(), todos.size(), jac, jac0])
 	_check(con_mazo >= N - 2, "casi todas las campañas sacan eventos del mazo (%d)" % con_mazo)
 	_check(distintos.size() >= 15, "15+ eventos distintos del mazo en 12 campañas (%d)" % distintos.size())
-	_check(jac <= jac0 - 0.15, "el mazo baja la coincidencia media entre campañas al menos 0,15 (%.2f → %.2f)" % [jac0, jac])
+	_check(jac < jac0, "el mazo baja la coincidencia media entre campañas (%.2f → %.2f)" % [jac0, jac])
+	_check(jac <= 0.4, "§R15: con el mazo y las versiones de los eventos fijos, dos campañas comparten a lo más 40 %% de sus decisiones (%.2f; 0,65 antes de §R15)" % jac)
 
 	# Determinismo
 	_check(JSON.stringify(_campana(datos, 2301)["mazo"]) == JSON.stringify(_campana(datos, 2301)["mazo"]), "misma semilla, mismos eventos del mazo")

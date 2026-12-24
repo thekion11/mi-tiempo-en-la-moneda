@@ -67,12 +67,12 @@ static func crear(ev: Dictionary, al_continuar: Callable) -> Control:
 	if desc != "":
 		cuerpo.add_child(_texto(desc, 14, Tema.TEXTO))
 	if String(ev.get("historia", "")) != "":
-		cuerpo.add_child(_texto(Idioma.t("Lo que pasó: %s") % String(ev["historia"]), 13, Tema.CREMA))
+		cuerpo.add_child(_texto(Idioma.t("Lo que pasó: %s") % Idioma.t(String(ev["historia"])), 13, Tema.CREMA))
 	var fuente := String(ev.get("fuente", ""))
 	if fuente != "":
 		var caja := FilasUI.col(2)
 		caja.add_child(_texto(Idioma.t("Fuente"), 10, Tema.TEXTO_SUAVE, true))
-		caja.add_child(_texto(fuente, 12, Tema.TEXTO_SUAVE))
+		caja.add_child(_texto(TextosEpoca.fuente(fuente), 12, Tema.TEXTO_SUAVE))
 		cuerpo.add_child(FilasUI.tarjeta(caja, Tema.PANEL))
 	cuerpo.add_child(_texto(Idioma.t("Un aviso de memoria no se decide ni da puntos."), 11, Tema.TEXTO_SUAVE))
 	var b := Tema.boton_secundario(Idioma.t("Recordar"), Tema.CREMA, 52.0)

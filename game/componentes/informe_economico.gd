@@ -55,7 +55,7 @@ static func crear(informe: Dictionary) -> Control:
 	tit.add_theme_constant_override("separation", 10)
 	var t: Dictionary = informe["tasa"]
 	var ft: Dictionary = por_id["tasa"]
-	tit.add_child(_titular(Idioma.t("TASA DE POLÍTICA"), "%s %%" % texto_valor(ft), String(informe["texto_tasa"]) + ("" if String(t["decision"]) == "mantiene" else " " + _num(absf(float(t["cambio"])), 2)),
+	tit.add_child(_titular(Idioma.t("TASA DE POLÍTICA"), "%s %%" % texto_valor(ft), Idioma.t(String(informe["texto_tasa"])) + ("" if String(t["decision"]) == "mantiene" else " " + _num(absf(float(t["cambio"])), 2)),
 			Tema.ORO if String(t["decision"]) != "mantiene" else Tema.TEXTO_SUAVE, ft if nuevo else {}))
 	var fi: Dictionary = por_id["inflacion"]
 	tit.add_child(_titular(Idioma.t("INFLACIÓN ANUAL"), "%s %%" % texto_valor(fi), String(informe["inflacion"]["texto"]), Tema.bien() if String(informe["inflacion"]["estado"]) == "en_meta" else Tema.mal(), fi if nuevo else {}))
@@ -71,18 +71,20 @@ static func crear(informe: Dictionary) -> Control:
 	col.add_child(tarjeta)
 	col.add_child(InformeSecciones.corredor(informe, nuevo))
 	# Una tarjeta por sección: nombre y unidad, tendencia, valor de hoy, cambio y proyección.
+	col.add_child(Tema.etiqueta("Toca un indicador para ver la cifra real de Chile y su fuente.", 12, Tema.TEXTO_SUAVE))
 	for g in informe["grupos"]:
 		var caja := _tarjeta()
 		var cc: VBoxContainer = caja.get_child(0)
 		cc.add_child(_encabezado(Idioma.t(String(g["nombre"]))))
 		for f in filas:
 			if String(f["grupo"]) == String(g["id"]):
-				cc.add_child(_fila(f, informe["serie"]))
+				cc.add_child(FuenteIndicador.sobre(_fila(f, informe["serie"]), String(f["id"]), Idioma.t(String(f["nombre"])), "%s %s" % [texto_valor(f), Idioma.t(String(f["unidad"]))]))  # §C5-5
 				if f.has("sectores"):
 					cc.add_child(InformeSecciones.sectores(f["sectores"], nuevo))
 		col.add_child(caja)
 	col.add_child(InformeSecciones.tabla(informe))
 	col.add_child(InformeSecciones.escenarios(informe))
+	col.add_child(FuenteIndicador.otras())
 	return col
 
 
@@ -158,7 +160,7 @@ static func _fila(f: Dictionary, serie: Array) -> Control:
 	var n := Tema.etiqueta_corta(Idioma.t(String(f["nombre"])), 12, Tema.TEXTO, false, 600)
 	n.clip_text = true
 	nom.add_child(n)
-	var sub := Tema.etiqueta_corta(Idioma.t("%s · a un año %s") % [String(f["unidad"]), texto_proyeccion(f)], 10, Tema.TEXTO_SUAVE)
+	var sub := Tema.etiqueta_corta(Idioma.t("%s · a un año %s") % [Idioma.t(String(f["unidad"])), texto_proyeccion(f)], 10, Tema.TEXTO_SUAVE)
 	sub.clip_text = true
 	nom.add_child(sub)
 	h.add_child(nom)

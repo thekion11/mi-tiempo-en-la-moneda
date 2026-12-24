@@ -34,12 +34,17 @@ class NucleoPersonajes : public RefCounted {
 	};
 	struct Acum { // personaje -> sus hechos, en el orden en que aparecieron (= acc de HechosPersonajes.leer)
 		String id;
+		int pid = -1; // su código en pids
 		std::vector<Hecho> hechos;
 	};
 	struct Carta { // = cartas de HechosPersonajes.leer: carta jugada sin delegar -> [veces, ministro que la firmó]
 		Variant cid;
 		int64_t n = 0;
 		Variant ministro;
+	};
+	struct Punto { // una fila de FichasPersonajes.agendas(): personaje (código en pids) y tipo de hecho (a favor o en contra)
+		int pid = -1;
+		int tipo = -1;
 	};
 	struct Miembro { // reacción de grupo del elenco ampliado (= HechosPersonajes._por_grupo)
 		Variant id;
@@ -55,7 +60,11 @@ class NucleoPersonajes : public RefCounted {
 	std::vector<bool> acumulado; // [tipo] leyes.json › personajes_profundidad › acumulados
 	Dictionary menores; // memoria › menores (conjunto)
 	std::vector<std::vector<Miembro>> grupo; // [tipo] reacciones del elenco ampliado
-	Dictionary agendas; // FichasPersonajes.agendas()
+	Dictionary cod_pid; // personaje -> código (índice en pids y pos_acc): así juntar sus hechos no compara textos
+	std::vector<String> pids;
+	std::vector<int> pos_acc; // código -> su lugar en la lista de la lectura en curso (-1 si aún no está)
+	Dictionary cod_agenda; // FichasPersonajes.agendas() compilado: carta o categoría -> índice en puntos
+	std::vector<std::vector<Punto>> puntos;
 	bool hay_agendas = false;
 	Dictionary mociones; // personajes_profundidad › mociones (moción -> ministerio)
 	Dictionary titulos_mocion; // leyes.json › veto › mociones (id -> título)
@@ -89,14 +98,18 @@ class NucleoPersonajes : public RefCounted {
 	bool aplicar(Dictionary &st, const std::vector<Hecho> &lista, const std::vector<String> &refs, bool recordar, int64_t sem) const;
 	void recordar_en(Dictionary &st, int tipo, const String &ref, int64_t sem) const;
 	Variant animo_de(const Dictionary &st, const Variant &id, bool crisis, bool sin_caja, Object *prof);
+	Variant animo_con(double hum, double rel, const Dictionary &st, const Variant &id, bool crisis, bool sin_caja, Object *prof);
 	bool es_hacienda(const Variant &id, Object *prof);
 	static double azar(int64_t semilla, int64_t sem, int64_t tipo, const String &id);
 	Dictionary estado(Dictionary &todos, const Variant &id, Object *prof) const;
-	static void sumar(std::vector<Acum> &acc, const String &id, int tipo, const Variant &ref, bool es_carta, int64_t n);
-	String titular(const Dictionary &cartas, const Variant &cid, const Array &gabinete, Object *gab);
+	int pid_de(const Variant &id);
+	void sumar(std::vector<Acum> &acc, const Variant &id, int tipo, const Variant &ref, bool es_carta, int64_t n);
+	void sumar_pid(std::vector<Acum> &acc, int pid, int tipo, const Variant &ref, bool es_carta, int64_t n);
+	void gabinete_al_dia(const Array &gabinete);
+	String titular(const Dictionary &cartas, const Variant &cid, Object *gab);
 	static String de_ministerio(const String &slot, const Array &gabinete, const Dictionary &ministros, const Variant &k_ministerio);
-	void agenda(const Dictionary &cartas, const String &cid, std::vector<Acum> &acc, int64_t n) const;
-	void repartir(std::vector<Carta> &cartas_j, std::vector<Acum> &acc, const Dictionary &cartas, const Array &gabinete, Object *gab);
+	void agenda(const Dictionary &cartas, const String &cid, std::vector<Acum> &acc, int64_t n);
+	void repartir(std::vector<Carta> &cartas_j, std::vector<Acum> &acc, const Dictionary &cartas, Object *gab);
 	String titulo(const Dictionary &cartas, const Variant &cid) const;
 
 protected:
