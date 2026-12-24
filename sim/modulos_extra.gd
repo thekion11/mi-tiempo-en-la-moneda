@@ -72,6 +72,7 @@ var campana_dec: CampanaDecisiones  # §R9: huella de campaña, rival, terreno c
 var reglas: ReglasVigentes  # §R8: reglas que dejan reformas, habilidades y tecnologías
 var sistemas: SistemasR8  # §R8: preparación ante el TC, combinaciones de cartas, comercio y vecinos
 var indultos: Indultos  # carpetas de indulto (24-dic-2026, §IN)
+var ciudadanos: VozCiudadana  # cartas de vecinos y contingencias (24-dic-2026, §VC)
 var opos_gob: OposicionGobierno  # oposición que actúa cuando gobiernas (23-dic-2026, §C5-2)
 var reg_idx := IndiceRegistro.new()  # índice por tipo del registro de acciones, para los lectores semanales (no es estado)
 
@@ -147,6 +148,7 @@ func _init(p_motor: MotorTurno) -> void:
 	sistemas = SistemasR8.new(p_motor)
 	opos_gob = OposicionGobierno.new(p_motor)
 	indultos = Indultos.new(p_motor)
+	ciudadanos = VozCiudadana.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 	p_motor.obras.coop = voz.cooperacion  # la relación con el gobernador acelera o frena las obras de su región
 	reglas.enlazar()  # §R8: velocidad de obras por reformas
@@ -199,6 +201,7 @@ func amanecer_gobierno() -> void:
 	reglas.amanecer()  # §R8: efectos semanales de las reglas vigentes
 	sistemas.amanecer()  # §R8: combinaciones de cartas, comercio y vecinos
 	indultos.amanecer()  # §IN: carpetas de indulto (plazo, epílogos y la carpeta nueva)
+	ciudadanos.amanecer()  # §VC: cartas de vecinos, compromisos y opiniones
 	RellenoGabinete.amanecer(veto.m)  # cuotas de capital devueltas al deshacer la «máxima eficacia»
 
 
@@ -296,6 +299,8 @@ func reproducir(ent: Dictionary) -> void:
 		opos_gob.reproducir(ent)
 	elif String(ent["modulo"]) == Indultos.MODULO:
 		indultos.reproducir(ent)
+	elif String(ent["modulo"]) == VozCiudadana.MODULO:
+		ciudadanos.reproducir(ent)
 
 
 func eventos_congreso() -> Array[Dictionary]:

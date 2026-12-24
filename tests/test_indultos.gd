@@ -97,7 +97,8 @@ func _mandato(datos: Dictionary, sd: int, responde: bool) -> void:
 			m.estado.indicadores["aprobacion"] = 50.0
 			m.estado.indicadores["cohesion"] = 60.0
 			m.estado.indicadores["fiscal"] = 50.0
-		noticias = maxi(noticias, i.sin_leer())
+		noticias += i.sin_leer()
+		i.leer()
 		m.terminar_turno()
 	for k in range(1, llegadas.size()):
 		_check(llegadas[k] - llegadas[k - 1] >= int(r["separacion_semanas"]), "dos carpetas muy seguidas")

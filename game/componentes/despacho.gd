@@ -70,6 +70,8 @@ static func areas(motor: MotorTurno) -> Array[Dictionary]:
 		out.append({"id": "facciones", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Facciones de tu partido"), "estado": PanelFacciones.estado_corto(motor)})
 	if gob and PanelIndulto.visible_en(motor):  # carpetas de indulto (§IN)
 		out.append({"id": "indultos", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Carpeta de Justicia"), "estado": PanelIndulto.estado_corto(motor)})
+	if gob and PanelCiudadanos.visible_en(motor):  # cartas de los vecinos (§VC)
+		out.append({"id": "ciudadanos", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Cartas a La Moneda"), "estado": PanelCiudadanos.estado_corto(motor)})
 	if gob and motor.mod.bc.activo() and not motor.mod.bc.estado().is_empty():  # Banco Central (r16)
 		out.append({"id": "banco_central", "rol": "hacienda", "categoria": "hacienda", "titulo": Idioma.t("Banco Central"), "estado": PanelBancoCentral.estado_corto(motor)})
 	if gob and motor.mod.tabla.activo() and not motor.mod.tabla.estado().is_empty():  # tabla de la sala y comisiones (r17)
@@ -173,6 +175,8 @@ static func frases(motor: MotorTurno, id: String) -> Array[String]:
 			out.append(PanelFoco.estado_corto(motor))
 		"indultos":
 			out.append(PanelIndulto.estado_corto(motor) + Idioma.t(" Léala con calma: ahí no hay una respuesta correcta."))
+		"ciudadanos":
+			out.append(PanelCiudadanos.estado_corto(motor) + Idioma.t(" Cada respuesta queda anotada: lo que prometes y lo que opinas."))
 		"banco_central":
 			out.append(PanelBancoCentral.estado_corto(motor))
 			out.append(Idioma.t("Lo que gastamos mueve las expectativas; si se desanclan, el Consejo sube la tasa y eso nos cuesta aprobación y caja."))
@@ -261,6 +265,8 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 				d._capa.add_child(PanelTabla.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t)))}]
 		"indultos":
 			return [{"texto": Idioma.t("Abrir la carpeta"), "detalle": Idioma.t("El caso, sus límites legales y tus opciones."), "accion": func() -> void: PanelIndulto.abrir(d)}]
+		"ciudadanos":
+			return [{"texto": Idioma.t("Leer las cartas"), "detalle": Idioma.t("Lo que exigen, lo que preguntan y lo que prometiste."), "accion": func() -> void: PanelCiudadanos.abrir(d)}]
 		"foco":
 			return [{"texto": Idioma.t("Elegir el foco"), "detalle": Idioma.t("Un tema para la agenda de esta semana."), "accion": func() -> void:
 				d._capa.add_child(PanelFoco.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t)))}]

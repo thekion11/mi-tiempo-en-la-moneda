@@ -18362,3 +18362,291 @@ msgstr "Decide"
 
 msgid "Pena cumplida"
 msgstr "Served"
+
+msgid "EXIGENCIA"
+msgstr "DEMAND"
+
+msgid "CARTA"
+msgstr "LETTER"
+
+msgid "UN LUGAR SIN NOMBRE"
+msgstr "A PLACE WITH NO NAME"
+
+msgid "TE PREGUNTAN"
+msgstr "THEY'RE ASKING YOU"
+
+msgid "Sin cartas por responder. Tu palabra: %d de 100."
+msgstr "No letters to answer. Your word: %d out of 100."
+
+msgid "%s. Tu palabra: %d de 100."
+msgstr "%s. Your word: %d out of 100."
+
+msgid "carta por responder"
+msgstr "letter to answer"
+
+msgid "cartas por responder"
+msgstr "letters to answer"
+
+msgid "Cartas a La Moneda: los vecinos esperan respuesta"
+msgstr "Letters to La Moneda: people are waiting for an answer"
+
+msgid "Tu palabra: %d de 100."
+msgstr "Your word: %d out of 100."
+
+msgid "CARTAS A LA MONEDA"
+msgstr "LETTERS TO LA MONEDA"
+
+msgid "Lo que te escriben"
+msgstr "What they write to you"
+
+msgid "No hay cartas por responder. Pronto llegará otra."
+msgstr "No letters to answer. Another will come soon."
+
+msgid "Lo que prometiste"
+msgstr "What you promised"
+
+msgid "%s, %s: juega una carta de %s. Quedan %d semanas."
+msgstr "%s, %s: play a card on %s. %d weeks left."
+
+msgid "Lugares con nombre"
+msgstr "Places with a name"
+
+msgid "Lo último que pasó"
+msgstr "What happened lately"
+
+msgid "Vecinos, cartas y casos ficticios. Las comunas son reales."
+msgstr "The people, letters and cases are fictional. The towns are real."
+
+msgid "Tu palabra"
+msgstr "Your word"
+
+msgid "Lo que dijiste"
+msgstr "What you said"
+
+msgid "Reconocer que cambié (1 movimiento)"
+msgstr "Admit you changed (1 move)"
+
+msgid "LO QUE LA CARTA NO DICE"
+msgstr "WHAT THE LETTER LEAVES OUT"
+
+msgid "La última vez respondiste: %s ¿Lo mantienes?"
+msgstr "Last time you answered: %s Do you stand by it?"
+
+msgid "O escribe otro nombre"
+msgstr "Or write another name"
+
+msgid "Hasta 24 letras"
+msgstr "Up to 24 letters"
+
+msgid "Proponer este nombre"
+msgstr "Propose this name"
+
+msgid "RESPONDIDA"
+msgstr "ANSWERED"
+
+msgid "Tu palabra sube a %d."
+msgstr "Your word rises to %d."
+
+msgid "Tu palabra baja a %d."
+msgstr "Your word drops to %d."
+
+msgid "Ya nadie te cree la fecha."
+msgstr "Nobody believes your dates anymore."
+
+msgid "Te escuchan, pero anotan."
+msgstr "They listen, but they take notes."
+
+msgid "Si lo dices tú, se espera sentado."
+msgstr "If you say it, people wait calmly."
+
+msgid "medio ambiente"
+msgstr "the environment"
+
+msgid "obras públicas"
+msgstr "public works"
+
+msgid "transportes"
+msgstr "transport"
+
+msgid "salud"
+msgstr "health"
+
+msgid "energía"
+msgstr "energy"
+
+msgid "educación"
+msgstr "education"
+
+msgid "seguridad"
+msgstr "security"
+
+msgid "economía"
+msgstr "the economy"
+
+msgid "El concejo municipal votó por otro nombre."
+msgstr "The town council voted for another name."
+
+msgid "El directorio de Metro prefirió otro nombre."
+msgstr "The Metro board preferred another name."
+
+msgid "El ministerio dejó el nombre del plano."
+msgstr "The ministry kept the name on the plans."
+
+msgid "Tú propones y decide el concejo municipal."
+msgstr "You propose and the town council decides."
+
+msgid "Tú propones y decide el directorio de Metro."
+msgstr "You propose and the Metro board decides."
+
+msgid "Decide tu ministerio: casi siempre te hará caso."
+msgstr "Your ministry decides: it will almost always agree with you."
+
+msgid "Última semana para responder"
+msgstr "Last week to answer"
+
+msgid "Quedan %d semanas para responder"
+msgstr "%d weeks left to answer"
+
+msgid "en Ejercicio"
+msgstr "in Office"
+
+msgid "%s quiere saber qué opinas: «%s»."
+msgstr "%s wants to know what you think: “%s”."
+
+msgid "Vence la carta de %s, de %s."
+msgstr "Last chance to answer %s, from %s."
+
+msgid "Llegó una carta de %s: %s."
+msgstr "A letter arrived from %s: %s."
+
+msgid "El país"
+msgstr "The country"
+
+msgid "Resolver ahora"
+msgstr "Fix it now"
+
+msgid "1 movimiento y algo de caja."
+msgstr "1 move and some of the treasury."
+
+msgid "Comprometerte"
+msgstr "Make a promise"
+
+msgid "Gratis hoy. Tienes %d semanas para jugar una carta de %s; si no, se nota."
+msgstr "Free today. You have %d weeks to play a card on %s; if you don't, people notice."
+
+msgid "Derivar al municipio"
+msgstr "Pass it to the municipality"
+
+msgid "Bien si le toca al municipio. Mal si te tocaba a ti."
+msgstr "Good if it's the municipality's job. Bad if it was yours."
+
+msgid "Decir que no, y por qué"
+msgstr "Say no, and why"
+
+msgid "Cuesta un poco, pero tu palabra sube."
+msgstr "It costs a little, but your word goes up."
+
+msgid "Averiguar primero"
+msgstr "Find out first"
+
+msgid "1 movimiento. Te cuentan lo que la carta no dice."
+msgstr "1 move. They tell you what the letter leaves out."
+
+msgid "Sin averiguar, puede faltar una parte de la historia."
+msgstr "Without asking first, part of the story may be missing."
+
+msgid "Que voten los vecinos"
+msgstr "Let the neighbors vote"
+
+msgid "1 movimiento. Gana el nombre con más apoyo en la zona, y se respeta."
+msgstr "1 move. The name with the most local support wins, and it stands."
+
+msgid "El caso está en tribunales."
+msgstr "The case is in court."
+
+msgid "«No me corresponde opinar»"
+msgstr "“It's not my place to say”"
+
+msgid "Prudente si el caso está en tribunales. En lo demás, suena a evasiva."
+msgstr "Prudent if the case is in court. Otherwise it sounds evasive."
+
+msgid "Decidiste sin preguntar, y faltaba una parte de la historia."
+msgstr "You decided without asking, and part of the story was missing."
+
+msgid "La vez anterior dijiste lo contrario. Alguien guardó el video."
+msgstr "Last time you said the opposite. Someone kept the video."
+
+msgid "%s guardó tu respuesta. Tienes %d semanas para cumplir."
+msgstr "%s kept your answer. You have %d weeks to deliver."
+
+msgid "%s volvió a escribir. Esta vez, con copia a la prensa."
+msgstr "%s wrote again. This time, copying the press."
+
+msgid "El municipio respondió. Le tocaba y lo hizo."
+msgstr "The municipality answered. It was its job, and it did it."
+
+msgid "El municipio devolvió la carta: «Esto le toca a La Moneda»."
+msgstr "The municipality sent the letter back: “This one is La Moneda's job”."
+
+msgid "A %s no le gustó. Pero dice que al menos le contestaron."
+msgstr "%s didn't like it, but says at least someone answered."
+
+msgid "Nadie respondió, y todos se dieron cuenta."
+msgstr "Nobody answered, and everyone noticed."
+
+msgid "Nadie respondió. %s se lo contó a toda la cuadra."
+msgstr "Nobody answered. %s told the whole block."
+
+msgid "El letrero nuevo ya está puesto."
+msgstr "The new sign is already up."
+
+msgid "«%s». %s"
+msgstr "“%s”. %s"
+
+msgid "Dijiste %s y cumpliste. Alguien se tomó el trabajo de notarlo."
+msgstr "You said %s and you delivered. Someone took the trouble to notice."
+
+msgid "Hace %d semanas dijiste %s Hoy hiciste lo contrario. El video ya tiene música."
+msgstr "%d weeks ago you said %s Now you've done the opposite. The video already has a soundtrack."
+
+msgid "Reconociste que cambiaste de opinión. Los titulares duran un día."
+msgstr "You admitted you changed your mind. The headlines last one day."
+
+msgid "Dijiste que no te corresponde opinar."
+msgstr "You said it's not your place to say."
+
+msgid "Dijiste %s"
+msgstr "You said %s"
+
+msgid "%s, %s: «%s»"
+msgstr "%s, %s: “%s”"
+
+msgid "Cartas a La Moneda"
+msgstr "Letters to La Moneda"
+
+msgid " Cada respuesta queda anotada: lo que prometes y lo que opinas."
+msgstr " Every answer is on record: what you promise and what you think."
+
+msgid "Leer las cartas"
+msgstr "Read the letters"
+
+msgid "Lo que exigen, lo que preguntan y lo que prometiste."
+msgstr "What they demand, what they ask and what you promised."
+
+msgid "Esa carta ya no espera respuesta."
+msgstr "That letter is no longer waiting for an answer."
+
+msgid "De eso no hay una opinión tuya que cambiar."
+msgstr "There's no opinion of yours on that to change."
+
+msgid "Ya tienes tres compromisos pendientes: cumple uno antes de prometer otro."
+msgstr "You already have three promises pending: deliver one before making another."
+
+msgid "Ese nombre no cabe en un letrero: hasta 24 letras, sin signos raros."
+msgstr "That name won't fit on a sign: up to 24 letters, no odd symbols."
+
+msgid "Correo"
+msgstr "Mail"
+
+msgid " Toca «Correo» en el mapa."
+msgstr " Tap “Mail” on the map."

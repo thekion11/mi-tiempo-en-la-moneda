@@ -9,7 +9,7 @@ extends RefCounted
 ## efectos) o improcedente. Si concedes, el trámite (que es confidencial) puede filtrarse. Dos respuestas abren una segunda carpeta.
 ## Datos: data/indultos.json (leyes › indultos). Decisión: entrada «ext» (módulo «indultos»). Azar propio (semilla + semana): no gasta m.rng.
 ## Estado: estado.extra["indultos"] = {c: ciclo, off: no aplica, prox: semana del próximo, act: {id, seg, sem, vence}, esp: [{sem, id, seg, op}],
-## v: {id: semana en que llegó, en toda la carrera}, h: [{id, seg, op, sem, fil, fin}], nuevo: epílogos sin leer}.
+## v: {id: semana en que llegó, en toda la carrera}, h: [{id, seg, op, sem, fil, fin}]}.
 
 const MODULO := "indultos"
 const _NADA := {}
@@ -94,7 +94,7 @@ func _nuevo(_m: MotorTurno, c: Dictionary, viejo: Dictionary, sem: int) -> Dicti
 	var r: Dictionary = c["reglas"]
 	var s := {"c": _m.estado.ciclo, "off": not bool(r["activo"]) or EpocaModos.de_epoca(_m.estado.partido.get("escenario")),
 		"prox": sem + int(r["primera_semana"]) - 1 + roundi(azar("inicio:%d" % _m.estado.ciclo) * float(r["azar_semanas"])),
-		"act": {}, "esp": [], "v": viejo.get("v", {}), "h": [], "nuevo": 0}
+		"act": {}, "esp": [], "v": viejo.get("v", {}), "h": []}
 	_m.estado.extra[MODULO] = s
 	return s
 
@@ -113,7 +113,6 @@ func _esperas(_m: MotorTurno, s: Dictionary, sem: int) -> void:
 			continue
 		(s["esp"] as Array).erase(x)
 		_terminar(s, x)
-		s["nuevo"] = int(s["nuevo"]) + 1
 		_efectos(_m, o["efectos_despues"])
 		_m.estado.registrar_accion("indulto", {"fase": "epilogo", "id": x["id"], "seg": x["seg"], "op": x["op"]}, true)
 
@@ -199,14 +198,29 @@ func _cerrar(_m: MotorTurno, s: Dictionary, op: int) -> Dictionary:
 	return res
 
 
+var _leidos := {}  # epílogos ya vistos en esta sesión (fuera del guardado)
+
+
+func _noticias() -> Array[String]:
+	## Epílogos que llegaron en las últimas semanas (así una partida que se carga no vuelve a avisar de los antiguos).
+	var res: Array[String] = []
+	if not activo():
+		return res
+	var ahora := (_ref.get_ref() as MotorTurno).eventos.semana_abs()
+	for x in estado()["h"]:
+		if int(x["op"]) >= 0 and bool(x["fin"]):
+			var o: Dictionary = ficha(String(x["id"]), bool(x["seg"]))["opciones"][int(x["op"])]
+			if o.has("despues") and ahora - int(x["sem"]) - int(o["semanas"]) <= int(cfg()["reglas"]["plazo_semanas"]):
+				res.append("%s:%s" % [x["id"], x["seg"]])
+	return res
+
+
 func leer() -> void:
 	## La persona abrió las carpetas cerradas: los epílogos dejan de contar como nuevos. Solo presentación (no cambia la partida ni el replay).
-	leidos = int(estado().get("nuevo", 0))
-
-
-var leidos := 0  # epílogos ya vistos en esta sesión (fuera del guardado)
+	for k in _noticias():
+		_leidos[k] = true
 
 
 func sin_leer() -> int:
 	## Epílogos que llegaron y la persona todavía no abre.
-	return maxi(0, int(estado().get("nuevo", 0)) - leidos) if activo() else 0
+	return _noticias().filter(func(k: String) -> bool: return not _leidos.has(k)).size()

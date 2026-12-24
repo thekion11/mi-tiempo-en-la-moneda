@@ -282,7 +282,7 @@ static func _extras(motor: MotorTurno) -> void:
 
 
 static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGenerator) -> void:
-	var est := motor.estado; BotsSistemas.indulto(motor, politica)  # §IN: carpeta de indulto
+	var est := motor.estado; BotsSistemas.cartas(motor, politica)  # §IN y §VC: indultos y cartas de vecinos
 	for ev in motor.ultimos_eventos:  # decisiones de eventos con opciones: el bot elige la primera (azar: una al azar)
 		if ev.has("opciones") and not est.decisiones.has(String(ev["id"])):
 			motor.eventos.decidir(String(ev["id"]), _opcion(ev, politica, rng))
