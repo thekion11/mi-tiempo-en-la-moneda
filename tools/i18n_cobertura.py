@@ -43,7 +43,6 @@ FUENTES = {
     "ideologia.json": ("", "", ["preguntas.*.texto", "preguntas.*.opciones.*.etiqueta", "banco.*.texto", "banco.*.opciones.*.etiqueta", "perfiles.*.nombre", "perfiles.*.descripcion"]),
     "propuestas.json": ("", "id", ["titulo", "variantes.*.nombre", "variantes.*.corrector_texto"]),
     "prensa.json": ("", "", ["**"]),
-    # §R15: modo «Carrera desde cero».
     "carrera_vida.json": ("", "", ["origenes.*.nombre", "origenes.*.texto", "instituciones.*.nombre", "carreras.*.nombre", "pagos.*.nombre", "pagos.*.texto", "trabajos.*.nombre", "focos.*.nombre",
                                    "focos.*.texto", "focos_cargo.*.*.nombre", "focos_cargo.*.*.texto", "cargos.*.nombre", "cargos.*.requisitos", "campana.acciones.*.nombre",
                                    "campana.acciones.*.texto", "eventos.*.titulo", "eventos.*.texto", "eventos.*.opciones.*.texto", "eventos.*.opciones.*.cronica", "razones.*",
