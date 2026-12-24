@@ -45,10 +45,7 @@ static func reusar(d: PantallaDia, cual: String) -> bool:
 		return true
 	if String(p.get_meta("panel", "")) != cual or int(p.get_meta(META)) != huella(d, cual):
 		return false
-	p.modulate.a = 1.0  # por si quedó a medio fundir al irse: la entrada vuelve a partir entera
-	p.scale = Vector2.ONE
-	Movimiento.aparecer(p)
-	return true
+	return true  # la entrada la pone PantallaDia._abrir_panel (parte entera aunque haya quedado a medio fundir)
 
 
 static func marcar(d: PantallaDia, cual: String, panel: Control) -> void:
