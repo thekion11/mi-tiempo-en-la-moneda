@@ -14355,10 +14355,6 @@ msgid "Con indicaciones el proyecto rinde menos, pero la comisión lo informa a 
 msgstr "With amendments the bill yields less, but the committee reports in favor. With urgency it must release it, but it reports against it and the caucus remembers."
 
 #: game/pantallas/pantalla_carrera.gd
-msgid "%d años · %s"
-msgstr "%d years old · %s"
-
-#: game/pantallas/pantalla_carrera.gd
 msgid "%d semestres · arancel %s por semestre"
 msgstr "%d semesters · tuition %s per semester"
 
@@ -14469,10 +14465,6 @@ msgstr "You study %s (%s): %d of %d semesters, average %s."
 #: game/pantallas/pantalla_carrera.gd
 msgid "Estudias %s: %d de %d semestres aprobados, promedio %s."
 msgstr "You study %s: %d of %d semesters passed, average %s."
-
-#: game/pantallas/pantalla_carrera.gd
-msgid "Estudios"
-msgstr "Studies"
 
 #: game/pantallas/pantalla_carrera.gd
 msgid "Financiamiento"
@@ -14853,10 +14845,6 @@ msgstr "First steps"
 #: game/componentes/carrera (fase 2)
 msgid "Vínculo: %d"
 msgstr "Bond: %d"
-
-#: game/componentes/carrera (fase 2)
-msgid "Tu rival"
-msgstr "Your rival"
 
 #: game/componentes/carrera (fase 2)
 msgid "Aparecerá con tu primera candidatura: alguien de tu generación que te seguirá toda la carrera."
@@ -15812,9 +15800,6 @@ msgstr "%s: each condition is {ind, bajo} with a game indicator and a threshold 
 
 msgid "%s: «cartera» y «corto» van juntos (sin los dos, el nombre de hoy)."
 msgstr "%s: «cartera» and «corto» go together (without both, today's name)."
-
-msgid "Bienestar"
-msgstr "Welfare"
 
 msgid "Fomento"
 msgstr "Development"
