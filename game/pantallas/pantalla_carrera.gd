@@ -108,6 +108,8 @@ func redibujar() -> void:
 
 
 func _redibujar() -> void:
+	if is_inside_tree():
+		Particulas.apagar(get_tree())  # el confeti de lo anterior no cae sobre lo que ahora se lee o se decide
 	for n in _cabecera.get_children() + _cuerpo.get_children():
 		if n == _nombre or n == _region:
 			n.get_parent().remove_child(n)  # el formulario de inicio conserva lo escrito al redibujar
@@ -371,71 +373,12 @@ func _avisar(texto: String) -> void:
 func abrir_hoja(tipo: String, a: String = "", b: String = "") -> void:
 	## Hoja a pantalla completa (estudios, pagos, trabajo, partido, candidaturas) con «Volver»; Atrás también la cierra.
 	cerrar_hoja()
-	_hoja = FilasUI.capa_opaca()
-	_hoja.name = "HojaCarrera"
-	_hoja.set_meta("atras", cerrar_hoja)
-	var mc := MarginContainer.new()
-	mc.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_margenes(mc, 24)
-	_hoja.add_child(mc)
-	var col := FilasUI.col(10)
-	mc.add_child(col)
-	var titulos := {"estudios": "Estudios", "pagos": "Financiamiento", "trabajo": "Empleo", "partido": "Partido", "candidaturas": "Candidaturas",
-		"red": "Tu red", "region": "Región", "comision": "Comisiones", "proyecto": "Proyecto regional", "gobierno": "Gobierno", "fundar": "Tu propio partido",
-		"retiro": "Retiro", "distritos": "Distrito"}
-	var iconos := {"pagos": "dinero", "comision": "personas", "proyecto": "obra", "fundar": "partido", "distritos": "region"}
-	var cab := HBoxContainer.new()
-	cab.add_theme_constant_override("separation", 12)
-	cab.add_child(CarreraIcono.medallon(String(iconos.get(tipo, tipo)), Tema.ORO, 38.0, true))
-	var tit := Tema.etiqueta(Idioma.t(String(titulos[tipo])), FilasUI.TAM_TITULO_PANTALLA, Tema.TEXTO, true)
-	tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tit.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	cab.add_child(tit)
-	col.add_child(cab)
-	var lista := FilasUI.col(8)
-	col.add_child(_lista(lista))
-	var filas: Array[Control] = []
-	match tipo:
-		"estudios":
-			filas = CarreraHojas.estudios(vida, func(c: String, i: String) -> void: abrir_hoja("pagos", c, i))
-		"pagos":
-			filas = CarreraHojas.pagos(vida, a, b, hacer)
-		"trabajo":
-			filas = CarreraHojasVida.empresa(vida, hacer)
-			filas.append_array(CarreraHojas.trabajos(vida, hacer))
-		"partido":
-			filas = CarreraHojasVida.partido(vida, hacer, abrir_hoja)
-			filas.append_array(CarreraHojas.partidos(vida, datos, hacer))
-		"candidaturas":
-			filas = CarreraHojasCargo.candidaturas(vida, hacer)
-		"red":
-			filas = CarreraHojasCargo.red(vida, datos)
-		"region":
-			filas = CarreraHojasCargo.region(vida, datos, hacer, abrir_hoja)
-		"distritos":
-			filas = CarreraHojasVida.distritos(vida, datos, a, hacer)
-		"gobierno":
-			filas = CarreraHojasVida.gobierno(vida, datos, hacer)
-		"fundar":
-			filas = CarreraHojasVida.fundar(vida, hacer)
-		"retiro":
-			filas = CarreraHojasVida.retiro(vida, datos, hacer)
-		"comision":
-			filas = CarreraHojasCargo.comisiones(vida, hacer)
-		"proyecto":
-			filas = CarreraHojasCargo.proyectos(vida, hacer)
-	for f in filas:
-		lista.add_child(f)
-	var volver := Tema.boton(Idioma.t("Volver"), Tema.OCEANO.lightened(0.14), Tema.TEXTO, 14, 48)
-	volver.name = "VolverHoja"
-	volver.pressed.connect(cerrar_hoja)
-	col.add_child(_con_canal(volver))
+	Particulas.apagar(get_tree())
+	_hoja = CarreraHoja.crear(self, tipo, a, b)
 	add_child(_hoja)
 	move_child(_toast, get_child_count() - 1)
 	Feedback.sonar("panel")
-	Movimiento.deslizar(mc, Vector2(0, 22))
-	Movimiento.escalonar(lista, 0.04, 0.03, 9)
-	CarreraAnimar.golpe(cab.get_child(0) as Control, 0.05)
+	CarreraHoja.entrar(_hoja)
 
 
 func cerrar_hoja() -> void:
@@ -445,6 +388,7 @@ func cerrar_hoja() -> void:
 
 
 func _exit_tree() -> void:
+	Particulas.apagar(get_tree())
 	for n in [_nombre, _region]:  # el formulario de inicio puede quedar suelto (fuera del árbol) entre dos redibujos
 		if n != null and is_instance_valid(n) and n.get_parent() == null:
 			n.free()

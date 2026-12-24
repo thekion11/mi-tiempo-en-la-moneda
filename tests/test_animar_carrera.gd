@@ -114,6 +114,7 @@ func _correr() -> void:
 	await _momentos()
 	await _reducido_y_apagado()
 	await _doble_toque()
+	await _confeti_y_foco()
 	Movimiento.forzado = -1
 	Ajustes.reducir = false
 	FlujoCarrera.borrar(Ajustes.ranura)
@@ -230,3 +231,46 @@ func _doble_toque() -> void:
 	b.pressed.emit()
 	_check(o.entradas.size() == n + 1 and not p._toast.visible, "un segundo toque no decide otra vez ni muestra un error")
 	await _cuadros(3)
+
+
+func _confeti() -> Array:
+	return root.find_children("*", "Particulas", false, false)
+
+
+func _confeti_y_foco() -> void:
+	## El confeti de una victoria se apaga al pasar a otra cosa, y en escritorio enfocar el nombre no mueve la lista si ya se ve.
+	Movimiento.forzado = 1
+	for paso in ["hoja", "foco", "semestre"]:
+		var p := _abrir(_vida(101))
+		await _cuadros(2)
+		Particulas.lanzar(self, "eleccion", 40, 2.0)
+		await _cuadros(2)
+		_check(_confeti().size() == 1, "%s: el confeti cae mientras se lee el resultado" % paso)
+		match paso:
+			"hoja":
+				p.abrir_hoja("estudios")
+			"foco":
+				p.elegir_foco("ahorrar")
+			"semestre":
+				p._pie.pressed.emit()
+		await create_timer(0.1).timeout
+		_check(_confeti().is_empty() or (_confeti()[0] as Control).modulate.a > 0.0, "%s: se apaga suave" % paso)
+		await create_timer(0.7).timeout
+		_check(_confeti().is_empty(), "%s: el confeti ya no cae sobre lo nuevo" % paso)
+	var antes := Disposicion.escritorio
+	for escritorio in [false, true]:
+		Disposicion.escritorio = escritorio
+		FlujoCarrera.nueva(_main)
+		var p: PantallaCarrera = _main._pantalla
+		await _cuadros(4)
+		p._desliza.scroll_vertical = 0
+		await _cuadros(2)
+		var visto := p._desliza.get_global_rect().encloses(p._nombre.get_global_rect())
+		p._nombre.grab_focus()
+		await _cuadros(6)
+		_check(p._desliza.get_global_rect().grow(1.0).encloses(p._nombre.get_global_rect()), "el nombre se ve al enfocarlo")
+		if escritorio and visto:
+			_check(p._desliza.scroll_vertical == 0, "escritorio: enfocar el nombre no desplaza la lista (%d)" % p._desliza.scroll_vertical)
+		elif not escritorio:
+			_check(p._desliza.scroll_vertical > 0, "teléfono: el nombre sube sobre el teclado")
+	Disposicion.escritorio = antes
