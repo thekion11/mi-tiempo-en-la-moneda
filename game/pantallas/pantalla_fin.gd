@@ -192,7 +192,7 @@ func _ready() -> void:
 		for linea in lineas_legado(motor):
 			lista.add_child(Tema.etiqueta(linea, 12, Tema.ORO))
 	if not motor.mod.habilidad.arbol().is_empty():  # V3-22: entre gobiernos se gastan o se olvidan los puntos de habilidad
-		lista.add_child(SeccionHabilidades.crear(motor, est.etapa != "gobierno"))
+		lista.add_child(SeccionHabilidades.crear(motor, est.etapa != "gobierno", false))
 	var total_prom := est.promesas_campana.size()
 	var leyes := leyes_aprobadas()
 	var fila1 := HBoxContainer.new()

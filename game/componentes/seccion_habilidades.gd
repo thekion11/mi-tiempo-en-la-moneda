@@ -29,9 +29,10 @@ static func color_rama(rama: String) -> Color:
 	return Tema.CREMA
 
 
-static func crear(motor: MotorTurno, editable: bool) -> Control:
+static func crear(motor: MotorTurno, editable: bool, animar: bool = true) -> Control:
 	var caja := FilasUI.col(12)
 	caja.set_meta("habilidades", true)
+	caja.set_meta("animar", animar)
 	_llenar(caja, motor, editable)
 	return caja
 
@@ -71,7 +72,8 @@ static func _llenar(caja: VBoxContainer, motor: MotorTurno, editable: bool) -> v
 	else:
 		caja.add_child(Tema.etiqueta("Los puntos se gastan al terminar cada gobierno.", 11, Tema.TEXTO_SUAVE))
 	caja.add_child(FilasUI.nota("Efectos ilustrativos del juego."))
-	Movimiento.escalonar(grilla)
+	if bool(caja.get_meta("animar", true)):  # en la pantalla de fin la anima ActosFin, que un toque puede terminar; aquí sus tweens quedarían sueltos
+		Movimiento.escalonar(grilla)
 
 
 static func _cabecera(motor: MotorTurno) -> Control:
