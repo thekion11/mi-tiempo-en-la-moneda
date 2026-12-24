@@ -859,6 +859,7 @@
 ## `EscenarioCalendario` (`sim/escenario_calendario.gd`)
 
 - `static hay(e: Dictionary) -> bool` — true si el escenario trae un calendario propio.
+- `static otro_tiempo(esc: Variant) -> bool` — ¿La partida empieza en otra fecha que la del juego? Los sistemas con textos de hoy (indultos §IN, cartas §VC) no aparecen ahí.
 - `static forma_valida(e: Dictionary) -> bool` — Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
 - `static dias(iso: String) -> int` — Días desde el 1-ene-1970 de una fecha AAAA-MM-DD (negativos antes de 1970).
 - `static iso(n: int) -> String` — Fecha AAAA-MM-DD del día `n` desde el 1-ene-1970.
@@ -1282,6 +1283,21 @@
 - `static visibles(m: MotorTurno) -> Array` — Ids de todos los indicadores que el apartado muestra en esta partida, en el orden de sus secciones.
 - `static serie(m: MotorTurno, id: String) -> PackedVector2Array` — Puntos (semana del mandato, valor) desde el inicio del gobierno en curso hasta hoy. La economía usa su serie trimestral; los índices
 - `static resumen(m: MotorTurno, mi: MotorIndices, n: int) -> Dictionary` — Ver MotorIndices.resumen_mandato.
+
+## `Indultos` (`sim/indultos.gd`)
+
+- `cfg() -> Dictionary` — data/indultos.json, dentro de leyes ({} si no existe: el módulo queda apagado).
+- `estado() -> Dictionary` — Estado del módulo (solo lectura; {} si todavía no hay).
+- `activo() -> bool` — ¿Llegan carpetas en esta partida? (en gobierno y con las leyes de hoy: no en los gobiernos de época)
+- `azar(sal: String) -> float` — Azar propio de 0 a 1 con la semilla y `sal`.
+- `ficha(id: String, segunda: bool) -> Dictionary` — Los datos de una carpeta (caso o segunda decisión).
+- `abierta() -> Dictionary` — La carpeta que espera respuesta: {id, seg, sem, vence, quedan, datos} o {} si no hay.
+- `cerradas() -> Array[Dictionary]` — Las carpetas ya respondidas, de la más nueva a la más antigua: [{id, seg, op, sem, fil, fin, datos}]. `op` -1: quedó en estudio.
+- `amanecer() -> void` — Cada semana de gobierno: vence la carpeta abierta, llegan los epílogos y, si toca, una carpeta nueva. Casi siempre son tres comparaciones.
+- `decidir(op: int) -> Dictionary` — Tu respuesta a la carpeta abierta: {ok, ahora, efectos, filtrada, semanas, sigue} o {ok: false, razon}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una respuesta.
+- `leer() -> void` — La persona abrió las carpetas cerradas: los epílogos dejan de contar como nuevos. Solo presentación (no cambia la partida ni el replay).
+- `sin_leer() -> int` — Epílogos que llegaron y la persona todavía no abre.
 
 ## `InformeEconomia` (`sim/informe_economia.gd`)
 
@@ -2600,6 +2616,7 @@
 - `static relaciones(m: MotorTurno) -> Dictionary` — {sector: relación} de todos los sectores de la lista.
 - `static sumar(acc: Dictionary, sectores: Dictionary, escala: float = 1.0) -> void` — Suma a `acc` los cambios por sector de un tono, un tema o un resultado.
 - `static aplicar(m: MotorTurno, acc: Dictionary, ref: String) -> Array[Dictionary]` — Reparte los cambios por sector entre sus personajes (hechos de ProfundidadPersonajes) y devuelve, de mayor a menor cambio,
+- `static mover(m: MotorTurno, sectores: Dictionary, ref: String) -> void` — Como `aplicar`, sin calcular la relación de antes y después: para lo que pasa casi todas las semanas (cartas ciudadanas, §VC). Las señales
 - `static reacciones(m: MotorTurno, cambios: Array[Dictionary], sal: String) -> Array[Dictionary]` — Hasta reacciones_max personajes que reaccionan en voz alta (el de cada sector que más cambió, alternando a favor y en contra):
 
 ## `Sintonia` (`sim/sintonia.gd`)
@@ -2741,6 +2758,34 @@
 ## `VozBases` (`sim/voz_bases.gd`)
 
 - `static calcular(v: VozRegional, s: Dictionary) -> PackedFloat64Array` — Relación de partida de los gobernadores en ejercicio y luego de los alcaldes (ver VozRegional.bases).
+
+## `VozCiudadana` (`sim/voz_ciudadana.gd`)
+
+- `cfg() -> Dictionary` — data/voz_ciudadana.json, dentro de leyes ({} si no existe: el módulo queda apagado).
+- `estado() -> Dictionary` — Solo lectura; {} si todavía no hay.
+- `activo() -> bool` — ¿Llegan cartas en esta partida? (en gobierno y con el calendario de hoy: no en los gobiernos de época)
+- `azar(sal: String) -> float` — Azar propio de 0 a 1 con la semilla y `sal`.
+- `palabra() -> float` — Tu palabra, de 0 a 100.
+- `tramo() -> String` — «baja», «media» o «alta» según tu palabra.
+- `ficha(t: String, id: String) -> Dictionary` — Los datos de una carta o contingencia.
+- `abiertas() -> Array[Dictionary]` — Lo que espera respuesta, lo que vence antes primero: [{t, id, sem, vence, av, quedan, datos}].
+- `compromisos() -> Array[Dictionary]` — Los compromisos vigentes: [{id, sem, vence, quedan, datos}].
+- `opiniones() -> Array[Dictionary]` — Tus posturas a favor o en contra que todavía se pueden comparar con una carta: [{id, p, sem, cam, hace, datos}], la más nueva primero.
+- `amanecer() -> void` — Cada semana de gobierno: vence lo que no respondiste, se comparan tus dichos con las cartas nuevas y, si toca, llega algo.
+- `static nombre_limpio(t: String, largo: int) -> String` — El nombre que escribiste, sin espacios de más; «» si es vacío, muy largo o tiene signos que no van en un letrero.
+- `revisar(accion: String, id: String, b: String = "") -> Dictionary` — ¿Se puede? {ok} o {ok: false, razon}. Acciones: resolver, comprometer, derivar, explicar (exigencia concreta), averiguar y elegir (carta
+- `escribe_nombre() -> bool` — en el desafío de la semana no: el código que se comparte no lleva texto escrito por el jugador
+- `actuar(accion: String, id: String, b: String = "") -> Dictionary` — Tu respuesta (ver revisar): {ok, r: resultado, k: opción, ciegas, nombre, pal: cuánto cambió tu palabra} o {ok: false, razon}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una respuesta.
+- `noticias() -> Array[Dictionary]` — Lo que pasó solo esta semana (compromisos, contradicciones, silencios) y todavía no abres.
+- `leer() -> void` — La persona abrió el panel: las noticias dejan de contar.
+
+## `VozCiudadanaLectura` (`sim/voz_ciudadana_lectura.gd`)
+
+- `static sirve(m: MotorTurno, jugada: Dictionary, region_pedida: String) -> bool` — ¿Esta carta jugada llega al vecino que la pidió? Las nacionales, siempre; las regionales, solo si las jugaste en su región.
+- `static contra(m: MotorTurno, carta_id: String) -> int` — Semanas desde que dijiste en público lo contrario de lo que hace esta carta; -1 si no te contradice.
+- `static nombres(m: MotorTurno, region: String = "") -> Array[Dictionary]` — Los lugares con el nombre que propusiste o votaron los vecinos: todos o los de una región.
+- `static contradicciones(m: MotorTurno) -> Array[Dictionary]` — Las veces que hiciste lo contrario de lo que habías dicho en este gobierno: [{titulo, dicho, hace, turno}].
 
 ## `VozNativo` (`sim/voz_nativo.gd`)
 

@@ -40064,7 +40064,7 @@
  },
  {
   "id": "real_ley_17999_07",
-  "categoria": "salud",
+  "categoria": "politica",
   "costo_pa": 3,
   "titulo": "Limita el indulto presidencial en la Constitución",
   "efectos": [
@@ -47210,7 +47210,7 @@
  },
  {
   "id": "real_ley_18139_07",
-  "categoria": "salud",
+  "categoria": "politica",
   "costo_pa": 3,
   "titulo": "Elimina el indulto presidencial en la Constitución",
   "efectos": [
@@ -47546,7 +47546,7 @@
  },
  {
   "id": "real_ley_18145_07",
-  "categoria": "salud",
+  "categoria": "politica",
   "costo_pa": 3,
   "titulo": "Deroga la facultad presidencial de indultar",
   "efectos": [
@@ -47604,7 +47604,7 @@
  },
  {
   "id": "real_ley_18146_07",
-  "categoria": "salud",
+  "categoria": "politica",
   "costo_pa": 3,
   "titulo": "Suprime el indulto particular del Presidente",
   "efectos": [
@@ -47770,7 +47770,7 @@
  },
  {
   "id": "real_ley_18149_07",
-  "categoria": "salud",
+  "categoria": "politica",
   "costo_pa": 3,
   "titulo": "Quita al Presidente la atribución de dar indultos",
   "efectos": [
@@ -47800,7 +47800,7 @@
    "anio_hasta": 4,
    "evento": null,
    "fiscal_min": null,
-   "meta": "meta_salud_3"
+   "meta": null
   },
   "meta": {
    "tipo": "reforma_constitucional",
@@ -48254,7 +48254,7 @@
  },
  {
   "id": "real_ley_18160_07",
-  "categoria": "salud",
+  "categoria": "politica",
   "costo_pa": 3,
   "titulo": "Fin del indulto particular presidencial",
   "efectos": [
