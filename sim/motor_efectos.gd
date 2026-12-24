@@ -43,14 +43,13 @@ func aplicar_efecto(ef: Dictionary, escala: float, region: String) -> void:
 	var ind: Dictionary = estado.indicadores
 	var antes := float(ind.get(nombre, 0.0))  # con causa en curso se anota el cambio real del indicador nacional
 	if nombre == "aprobacion":
-		match String(ef.get("alcance", "")):
-			"nacional":
-				region = ""  # el mismo delta a todas las regiones, sin importar la región elegida
-			"regional":
-				if region == "":
-					region = regiones.mayor_potencial(estado, _max)  # sin región elegida cae en la región donde más rinde (mucha población y poca aprobación)
+		var alc: Variant = ef.get("alcance")
+		if alc == "nacional":
+			region = ""  # el mismo delta a todas las regiones, sin importar la región elegida
+		elif alc == "regional" and region == "":
+			region = regiones.mayor_potencial(estado, _max)  # sin región elegida cae en la región donde más rinde (mucha población y poca aprobación)
 		if delta > 0.0:  # = delta_aprobacion(delta, region, true), en línea (§EX)
-			delta *= maxf(_piso, 1.0 - float(ind.get("aprobacion", 0.0)) / _rend)
+			delta *= maxf(_piso, 1.0 - antes / _rend)
 		if regiones.pesos.is_empty():
 			sumar_ind("aprobacion", delta)
 		else:
