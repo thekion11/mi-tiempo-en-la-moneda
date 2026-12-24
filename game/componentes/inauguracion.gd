@@ -5,6 +5,11 @@ extends Control
 ## dos mitades, suena la fanfarria y cae confeti tricolor); debajo, la región, cuánto duró, los retrasos y lo que deja (aprobación,
 ## promesa cumplida, línea de Metro operativa). Varias en la misma semana: una tras otra (hasta 3; el resto se nombra en la última).
 ## Sin animaciones, la cinta se corta sin movimiento ni confeti. Solo presentación: el motor ya terminó la obra y aplicó sus efectos.
+## Inauguraciones con detalle (dueño, 23-dic-2026: «debemos ir a romper el liston o ver en una cinematica el proyecto a detalle,
+## sobretodo el trasnporte publico»): cada obra muestra la maqueta de su familia (FamiliaObra, MaquetaObra), el botón que le toca
+## («Tocar la campana», «Dar el primer viaje»…) y su texto corto. En el transporte público, tras la cinta parte la cinemática
+## (CinematicaObra; una sola por semana, la de la obra más larga); en las demás, «Ver a detalle» gira y acerca la maqueta. Tono
+## sobrio (sin fanfarria ni confeti) en crisis, dictadura o familia sobria.
 
 const MAX_CEREMONIAS := 3
 
@@ -16,8 +21,13 @@ var otras: Array[String] = []  # nombres de las que no tienen ceremonia propia (
 var al_seguir: Callable
 var cortada: bool = false
 var _corte: float = 0.0  # 0 = cinta entera, 1 = mitades caídas
+var con_cinematica: bool = false  # esta es la obra de la semana que lleva cinemática
+var fid: String = "generica"
+var sobria: bool = false
 var _cinta: Control
 var _boton: Button
+var _maqueta: MaquetaObra
+var _seguido := false
 
 
 static func mostrar(capa: Control, p_motor: MotorTurno, fin: Callable) -> void:
@@ -32,6 +42,7 @@ static func mostrar(capa: Control, p_motor: MotorTurno, fin: Callable) -> void:
 
 static func _siguiente(capa: Control, p_motor: MotorTurno, lista: Array[Dictionary], i: int, fin: Callable) -> void:
 	var n := mini(lista.size(), MAX_CEREMONIAS)
+	var cine := FamiliaObra.elegir_cinematica(lista.slice(0, n), p_motor)  # una sola cinemática por semana
 	if i >= n:
 		fin.call()
 		return
@@ -39,11 +50,15 @@ static func _siguiente(capa: Control, p_motor: MotorTurno, lista: Array[Dictiona
 	if i == n - 1:
 		for o in lista.slice(n):
 			resto.append(Idioma.t(String(o["nombre"])))
-	capa.add_child(crear(p_motor, lista[i], i, n, resto, func() -> void: _siguiente(capa, p_motor, lista, i + 1, fin)))
+	capa.add_child(crear(p_motor, lista[i], i, n, resto, func() -> void: _siguiente(capa, p_motor, lista, i + 1, fin), i == cine))
 
 
-static func crear(p_motor: MotorTurno, p_obra: Dictionary, p_indice: int = 0, p_total: int = 1, p_otras: Array[String] = [], p_seguir: Callable = Callable()) -> Inauguracion:
+static func crear(p_motor: MotorTurno, p_obra: Dictionary, p_indice: int = 0, p_total: int = 1, p_otras: Array[String] = [], p_seguir: Callable = Callable(),
+		p_cinematica: bool = false) -> Inauguracion:
 	var c := Inauguracion.new()
+	c.fid = FamiliaObra.para_mostrar(p_obra, p_motor)
+	c.sobria = FamiliaObra.sobria(p_motor, c.fid)
+	c.con_cinematica = p_cinematica and FamiliaObra.cinematica(c.fid)
 	c.name = "Inauguracion"
 	c.motor = p_motor
 	c.obra = p_obra
@@ -104,13 +119,22 @@ func _ready() -> void:
 	if ret > 0:
 		sub += Idioma.t(" (%s)") % Tema.cuantos(ret, "semana de retraso", "semanas de retraso")
 	col.add_child(Tema.etiqueta(sub, 13, Tema.TEXTO_SUAVE))
+	var corto := Tema.etiqueta(FamiliaObra.corto(fid, FamiliaObra.valores(obra, motor)), 14, Tema.CREMA)
+	corto.name = "TextoCorto"
+	corto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(corto)
 	var tarjeta := PanelContainer.new()
 	tarjeta.add_theme_stylebox_override("panel", Tema.caja(Color("#D6E6EF"), 18, Tema.ORO, 2))
 	tarjeta.custom_minimum_size = Vector2(0, 300 if Disposicion.activa() else 260)
 	tarjeta.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var iso := Obra3D.new()
-	iso.fase = 5.0
-	tarjeta.add_child(iso)
+	_maqueta = MaquetaObra.crear(fid, UrbanoBase.COLOR_PROPIA)
+	if _maqueta != null:
+		_maqueta.girar_solo = true
+		tarjeta.add_child(_maqueta)
+	else:  # genérica: la maqueta de obra que el juego ya tenía
+		var iso := Obra3D.new()
+		iso.fase = 5.0
+		tarjeta.add_child(iso)
 	_cinta = Control.new()
 	_cinta.name = "Cinta"
 	_cinta.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -126,9 +150,16 @@ func _ready() -> void:
 	if not otras.is_empty():
 		col.add_child(Tema.etiqueta(Idioma.t("Esta semana también se inauguró: %s.") % ", ".join(otras), 12, Tema.TEXTO_SUAVE))
 	col.add_child(FilasUI.nota("Ceremonia ilustrativa"))
+	if _maqueta != null and not FamiliaObra.cinematica(fid):
+		var ver := Tema.boton_secundario(Idioma.t("Ver a detalle"), Tema.CREMA, 44.0)
+		ver.name = "VerDetalle"
+		ver.pressed.connect(func() -> void:
+			if is_instance_valid(_maqueta):
+				_maqueta.detalle())
+		col.add_child(ver)
 	_boton = Barras.boton_jugar()
 	_boton.name = "BotonCinta"
-	_boton.text = Idioma.t("Cortar la cinta")
+	_boton.text = FamiliaObra.boton(fid)
 	_boton.pressed.connect(_pulsar)
 	col.add_child(_boton)
 	if Movimiento.activo():
@@ -149,16 +180,24 @@ func cortar() -> void:
 	if cortada:
 		return
 	cortada = true
-	Feedback.sonar("fanfarria")
+	Feedback.sonar("pagina" if sobria else "fanfarria")
 	Feedback.vibrar(40)
 	_boton.text = Idioma.t("Siguiente inauguración") if indice < total - 1 else Idioma.t("Seguir")
 	if not Movimiento.activo():
 		_corte = 1.0
 		_cinta.queue_redraw()
 		return
-	create_tween().tween_method(func(t: float) -> void:
+	var tw := create_tween()
+	tw.tween_method(func(t: float) -> void:
 		_corte = t
 		_cinta.queue_redraw(), 0.0, 1.0, 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	if con_cinematica:  # la cinemática se lleva la maqueta (un solo SubViewport vivo) y al terminar sigue la semana
+		tw.tween_callback(func() -> void:
+			var m := _maqueta
+			_maqueta = null
+			CinematicaObra.mostrar(get_parent() if get_parent() != null else self, motor, obra, seguir, m))
+	if sobria:
+		return
 	var conf := Particulas.new()
 	conf.modo = "confeti"
 	conf.estilo = "tricolor"
@@ -167,6 +206,9 @@ func cortar() -> void:
 
 
 func seguir() -> void:
+	if _seguido:  # el toque, el botón Atrás y el fin de la cinemática pueden llegar juntos: una sola vez
+		return
+	_seguido = true
 	queue_free()
 	if al_seguir.is_valid():
 		al_seguir.call()

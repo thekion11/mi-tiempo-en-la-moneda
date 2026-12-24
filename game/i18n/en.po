@@ -18037,3 +18037,9 @@ msgstr "when you handed over %s"
 
 msgid "Ninguna carta ni evento lo movió directo: cambió con la marcha del país."
 msgstr "No card or event moved it directly: it changed with the country's course."
+
+msgid "Línea %s"
+msgstr "Line %s"
+
+msgid "Ver a detalle"
+msgstr "See it up close"

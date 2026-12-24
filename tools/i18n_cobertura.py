@@ -120,7 +120,7 @@ FUENTES = {
                             "legado_gobierno.sellos.lista.*.nombre", "legado_gobierno.sellos.lista.*.texto", "legado_gobierno.memoria_actores.texto_motivo",  # §R15: sellos del legado y la memoria de aliados y enemigos
                             "legado_informe.estado.*.nombre", "legado_informe.estado.*.unidad", "legado_informe.areas.*.nombre", "legado_informe.areas.*.texto"]),  # informe del legado
     "empresas_perfil.json": ("", "", ["empresas.*.corto", "empresas.*.que_hace", "empresas.*.dato", "sectores.*.que_hace",  # r12: identidad de las empresas del Estado (solo presentación; gerencias ficticias).
-                                      "perfiles.*.titulo", "perfiles.*.cv"]),
+                                      "perfiles.*.titulo", "perfiles.*.cv"]), "inauguraciones.json": ("", "", ["familias.*.nombre", "familias.*.boton", "familias.*.corto", "familias.*.tomas.*.texto", "familias.*.tomas.*.sin_estaciones", "remates.*"]),  # inauguraciones con detalle (solo presentación)
     # r8: voz escrita (piezas por registro; las claves del generador que buscan palabras en los datos en español no se traducen),
     # figuras con cara fuera del elenco y autoridades regionales ficticias.
     "voces_escritas.json": ("", "", ["nucleos.*.*.*.*", "tuteo.*.*.*", "contexto.*.*.*", "oficios.*.*", "humor.*.*", "estilo_animo.*.*.*",
