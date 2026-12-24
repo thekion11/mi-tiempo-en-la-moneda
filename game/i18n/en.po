@@ -15050,5 +15050,5 @@ msgstr "points to spend"
 msgid "Ahora no hay un gobierno cerrado cuyo sello del legado puedas elegir (un gobierno caído no deja sello)."
 msgstr "There is no closed government whose legacy seal you can choose right now (a fallen government leaves no seal)."
 
-msgid "Ese sello del legado no existe."
-msgstr "That legacy seal doesn't exist."
+msgid "Ese sello del legado no existe: elige uno de los tres de la tarjeta «El Chile que dejaste»."
+msgstr "That legacy seal doesn't exist: choose one of the three on the «The Chile you left behind» card."

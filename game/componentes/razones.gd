@@ -140,7 +140,7 @@ const TEXTOS := {
 	"hab_excluida": "Te especializaste en la rama rival: el nivel avanzado de esta quedó cerrado. Olvidar habilidades lo vuelve a abrir.",
 	"hab_sin_requisito": "Primero necesitas el nivel anterior de esa rama: cómpralo antes.",
 	"legado_sin_sello": "Ahora no hay un gobierno cerrado cuyo sello del legado puedas elegir (un gobierno caído no deja sello).",
-	"legado_sello_invalido": "Ese sello del legado no existe.",
+	"legado_sello_invalido": "Ese sello del legado no existe: elige uno de los tres de la tarjeta «El Chile que dejaste».",
 	"hab_oculta": "Esta habilidad está oculta: sigue jugando; se revela sola cuando tu carrera cumple todas sus señales en un mismo gobierno.",
 	"hab_sin_carrera": "A tu carrera le falta algo que este nodo pide (por ejemplo, dos ramas hasta el nivel 4): revisa la ficha y complétalo primero.",
 	"hab_poder_invalido": "Ese poder no es tuyo: primero compra su nodo de maestría en el árbol de habilidades.",

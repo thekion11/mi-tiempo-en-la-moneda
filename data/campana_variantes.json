@@ -1,5 +1,5 @@
 {
- "nota": "§R15 (dueño, 23-dic-2026: «dale con las 5 ideas», idea «Campaña más viva»): versiones alternativas de los eventos fijos de la campaña, dos por cada uno de los trece eventos programados (entrevistas, franjas, cabildo, debates y cierre). Así cada campaña muestra una situación distinta en ese mismo día. El motor elige con la semilla y el ciclo el original o una variante y solo cambia titulo, descripcion y opciones (sim/mazo_campana.gd); el resto del evento (día, escena, fuente) queda del original. Situaciones y cifras ILUSTRATIVAS.",
+ "nota": "§R15 (dueño, 23-dic-2026: «dale con las 5 ideas», idea «Campaña más viva»): versiones alternativas de los eventos fijos de la campaña, dos por cada uno de los trece eventos programados (entrevistas, franjas, cabildo, debates y cierre). Así cada campaña muestra una situación distinta en ese mismo día. El motor elige con la semilla y el ciclo el original o una variante y solo cambia titulo, descripcion y opciones (sim/mazo_campana.gd); el resto del evento (día, escena, fuente) queda del original. Cada versión reparte entre sus opciones los mismos efectos que el original (para no mover el balance: en fácil el bot codicioso bajaba de 80 % a 68 % de victorias); cambian la situación y el orden. Situaciones y cifras ILUSTRATIVAS.",
  "variantes": [
   {
    "id": "cv_entrevista1_1",
@@ -38,11 +38,11 @@
      "efectos": [
       {
        "ind": "aprobacion",
-       "delta": 2
+       "delta": -2
       },
       {
-       "ind": "fiscal",
-       "delta": -1
+       "ind": "capital",
+       "delta": 1
       }
      ],
      "riesgo": {
@@ -71,7 +71,7 @@
        "delta": 1
       },
       {
-       "ind": "capital",
+       "ind": "cohesion",
        "delta": 1
       }
      ]
@@ -84,7 +84,7 @@
        "delta": 2
       },
       {
-       "ind": "cohesion",
+       "ind": "capital",
        "delta": -1
       }
      ],
@@ -106,8 +106,8 @@
        "delta": -2
       },
       {
-       "ind": "cohesion",
-       "delta": 2
+       "ind": "capital",
+       "delta": 1
       }
      ]
     }
@@ -124,11 +124,7 @@
      "efectos": [
       {
        "ind": "aprobacion",
-       "delta": 1
-      },
-      {
-       "ind": "cohesion",
-       "delta": 1
+       "delta": 2
       },
       {
        "ind": "capital",
@@ -157,8 +153,8 @@
        "delta": 1
       },
       {
-       "ind": "capital",
-       "delta": 1
+       "ind": "cohesion",
+       "delta": -2
       }
      ],
      "riesgo": {
@@ -187,12 +183,8 @@
        "delta": 1
       },
       {
-       "ind": "capital",
-       "delta": 1
-      },
-      {
        "ind": "cohesion",
-       "delta": -1
+       "delta": -2
       }
      ]
     },
@@ -200,15 +192,11 @@
      "texto": "Comprometer un gasto gradual",
      "efectos": [
       {
-       "ind": "fiscal",
-       "delta": 1
+       "ind": "aprobacion",
+       "delta": 2
       },
       {
        "ind": "capital",
-       "delta": 1
-      },
-      {
-       "ind": "aprobacion",
        "delta": -1
       }
      ]
@@ -255,6 +243,10 @@
     {
      "texto": "Explicar el contexto con calma",
      "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      },
       {
        "ind": "capital",
        "delta": 1
@@ -308,6 +300,10 @@
      "texto": "Preguntarles qué harían ellos",
      "efectos": [
       {
+       "ind": "aprobacion",
+       "delta": -1
+      },
+      {
        "ind": "cohesion",
        "delta": 1
       }
@@ -340,10 +336,6 @@
       {
        "ind": "capital",
        "delta": 1
-      },
-      {
-       "ind": "cohesion",
-       "delta": -1
       }
      ]
     },
@@ -351,16 +343,16 @@
      "texto": "Desacreditar al exasesor",
      "efectos": [
       {
+       "ind": "aprobacion",
+       "delta": 0
+      },
+      {
        "ind": "cohesion",
-       "delta": 1
+       "delta": -1
       },
       {
        "ind": "capital",
-       "delta": 1
-      },
-      {
-       "ind": "aprobacion",
-       "delta": -1
+       "delta": 2
       }
      ]
     },
@@ -369,11 +361,11 @@
      "efectos": [
       {
        "ind": "aprobacion",
-       "delta": 2
+       "delta": 1
       },
       {
-       "ind": "capital",
-       "delta": -1
+       "ind": "cohesion",
+       "delta": 1
       }
      ],
      "riesgo": {
@@ -399,11 +391,15 @@
      "efectos": [
       {
        "ind": "aprobacion",
-       "delta": 2
+       "delta": 0
       },
       {
        "ind": "cohesion",
        "delta": -1
+      },
+      {
+       "ind": "capital",
+       "delta": 2
       }
      ]
     },
@@ -430,10 +426,6 @@
       {
        "ind": "cohesion",
        "delta": 1
-      },
-      {
-       "ind": "capital",
-       "delta": -1
       }
      ]
     }
@@ -476,11 +468,11 @@
      "efectos": [
       {
        "ind": "aprobacion",
-       "delta": 2
+       "delta": 1
       },
       {
        "ind": "cohesion",
-       "delta": -1
+       "delta": -2
       }
      ],
      "riesgo": {
@@ -505,12 +497,12 @@
      "texto": "Dirigentes de tus partidos aliados",
      "efectos": [
       {
-       "ind": "cohesion",
-       "delta": 2
+       "ind": "aprobacion",
+       "delta": 1
       },
       {
-       "ind": "capital",
-       "delta": -1
+       "ind": "cohesion",
+       "delta": 1
       }
      ]
     },
@@ -532,15 +524,11 @@
      "efectos": [
       {
        "ind": "aprobacion",
-       "delta": 2
-      },
-      {
-       "ind": "capital",
        "delta": 1
       },
       {
        "ind": "cohesion",
-       "delta": -1
+       "delta": -2
       }
      ],
      "riesgo": {
@@ -566,15 +554,11 @@
      "efectos": [
       {
        "ind": "aprobacion",
-       "delta": 1
+       "delta": 2
       },
       {
        "ind": "cohesion",
        "delta": 1
-      },
-      {
-       "ind": "capital",
-       "delta": -1
       }
      ]
     },
@@ -608,11 +592,11 @@
      "texto": "Ignorarlo y mantener tu spot",
      "efectos": [
       {
-       "ind": "capital",
-       "delta": 1
+       "ind": "aprobacion",
+       "delta": 0
       },
       {
-       "ind": "cohesion",
+       "ind": "capital",
        "delta": 1
       }
      ]
@@ -629,16 +613,12 @@
      "texto": "Un spot con tus voluntarios",
      "efectos": [
       {
-       "ind": "cohesion",
+       "ind": "aprobacion",
        "delta": 2
       },
       {
-       "ind": "aprobacion",
+       "ind": "cohesion",
        "delta": 1
-      },
-      {
-       "ind": "capital",
-       "delta": -1
       }
      ]
     },
@@ -647,11 +627,15 @@
      "efectos": [
       {
        "ind": "aprobacion",
-       "delta": 2
+       "delta": 1
       },
       {
        "ind": "cohesion",
        "delta": -1
+      },
+      {
+       "ind": "capital",
+       "delta": 2
       }
      ]
     },
@@ -660,7 +644,7 @@
      "efectos": [
       {
        "ind": "aprobacion",
-       "delta": 1
+       "delta": 0
       },
       {
        "ind": "capital",
@@ -707,7 +691,7 @@
      "efectos": [
       {
        "ind": "aprobacion",
-       "delta": 1
+       "delta": -2
       },
       {
        "ind": "capital",
@@ -762,12 +746,12 @@
      "texto": "Llegar con prensa y cámaras",
      "efectos": [
       {
-       "ind": "capital",
-       "delta": 2
+       "ind": "aprobacion",
+       "delta": -2
       },
       {
-       "ind": "aprobacion",
-       "delta": -1
+       "ind": "capital",
+       "delta": 1
       }
      ],
      "riesgo": {
@@ -843,7 +827,7 @@
        "delta": 2
       },
       {
-       "ind": "fiscal",
+       "ind": "capital",
        "delta": -1
       }
      ],
@@ -926,11 +910,11 @@
      "efectos": [
       {
        "ind": "aprobacion",
-       "delta": 2
+       "delta": -1
       },
       {
-       "ind": "fiscal",
-       "delta": -1
+       "ind": "capital",
+       "delta": 2
       }
      ],
      "riesgo": {
@@ -959,7 +943,7 @@
        "delta": 1
       },
       {
-       "ind": "cohesion",
+       "ind": "capital",
        "delta": 1
       }
      ]
@@ -969,11 +953,15 @@
      "efectos": [
       {
        "ind": "aprobacion",
-       "delta": 2
+       "delta": 1
       },
       {
        "ind": "cohesion",
        "delta": -1
+      },
+      {
+       "ind": "capital",
+       "delta": 2
       }
      ]
     },
@@ -1003,11 +991,11 @@
      "efectos": [
       {
        "ind": "aprobacion",
-       "delta": 2
+       "delta": 1
       },
       {
-       "ind": "fiscal",
-       "delta": -1
+       "ind": "cohesion",
+       "delta": 1
       }
      ]
     },
@@ -1054,11 +1042,11 @@
      "efectos": [
       {
        "ind": "aprobacion",
-       "delta": 2
+       "delta": 1
       },
       {
-       "ind": "fiscal",
-       "delta": -1
+       "ind": "capital",
+       "delta": 1
       }
      ],
      "riesgo": {
@@ -1075,12 +1063,16 @@
      "texto": "Decir que no hay soluciones mágicas",
      "efectos": [
       {
-       "ind": "capital",
-       "delta": 2
+       "ind": "aprobacion",
+       "delta": 1
       },
       {
-       "ind": "aprobacion",
+       "ind": "cohesion",
        "delta": -1
+      },
+      {
+       "ind": "capital",
+       "delta": 2
       }
      ]
     },
@@ -1160,7 +1152,7 @@
        "delta": 2
       },
       {
-       "ind": "fiscal",
+       "ind": "cohesion",
        "delta": -1
       }
      ]
@@ -1208,7 +1200,7 @@
       },
       {
        "ind": "capital",
-       "delta": -1
+       "delta": 1
       }
      ]
     },
@@ -1217,11 +1209,11 @@
      "efectos": [
       {
        "ind": "aprobacion",
-       "delta": 1
+       "delta": 2
       },
       {
        "ind": "cohesion",
-       "delta": 2
+       "delta": 1
       }
      ]
     },
@@ -1295,11 +1287,11 @@
      "efectos": [
       {
        "ind": "aprobacion",
-       "delta": 1
+       "delta": 2
       },
       {
        "ind": "cohesion",
-       "delta": 2
+       "delta": 1
       }
      ]
     }
@@ -1341,8 +1333,8 @@
        "delta": 2
       },
       {
-       "ind": "capital",
-       "delta": -1
+       "ind": "cohesion",
+       "delta": 1
       }
      ]
     },
@@ -1402,10 +1394,6 @@
       },
       {
        "ind": "capital",
-       "delta": 1
-      },
-      {
-       "ind": "cohesion",
        "delta": 1
       }
      ]
