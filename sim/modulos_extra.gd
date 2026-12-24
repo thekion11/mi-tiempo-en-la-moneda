@@ -65,6 +65,7 @@ var bc: BancoCentral  # Banco Central autónomo: expectativas, tasa trimestral, 
 var tabla: TablaCongreso  # tabla de la sala con cupo, comisiones que congelan o informan, indicaciones y urgencias (r17, 22-dic-2026)
 var glosas: GlosasPresupuesto  # glosas de la Ley de Presupuestos que piden las bancadas a cambio de votos (r17, 22-dic-2026)
 var ecos: EcosMemoria  # consecuencias diferidas de las cartas que recuerdan las veces anteriores (r17, 22-dic-2026)
+var expres: Expresidente  # «Después de La Moneda»: 8 trimestres de vida pública tras el mandato y qué ser al dejarla (§R21)
 var foco: FocoSemana  # foco de la semana: el tema de la agenda en las semanas sin decisiones en pantalla (r17, 22-dic-2026)
 var legitimidad: EscenarioLegitimidad  # legitimidad en vez de aprobación en los escenarios que la traen (R1-dictadura)
 var medidor: EscenarioMedidor  # medidor de la época: polarización, rotativa, frente de guerra o garantías (ronda 2, épocas)
@@ -143,6 +144,7 @@ func _init(p_motor: MotorTurno) -> void:
 	campana_dec = CampanaDecisiones.new(p_motor)
 	reglas = ReglasVigentes.new(p_motor)
 	sistemas = SistemasR8.new(p_motor)
+	expres = Expresidente.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 	p_motor.obras.coop = voz.cooperacion  # la relación con el gobernador acelera o frena las obras de su región
 	reglas.enlazar()  # §R8: velocidad de obras por reformas
@@ -237,6 +239,8 @@ func reproducir(ent: Dictionary) -> void:
 		remocion.reproducir(ent)
 	elif String(ent["modulo"]) == "personajes":
 		profundidad.reproducir(ent)
+	elif String(ent["modulo"]) == Expresidente.MODULO:
+		expres.reproducir(ent)
 	elif String(ent["modulo"]) == "crisis_gab":
 		crisis_gab.reproducir(ent)
 	elif String(ent["modulo"]) == "choques":

@@ -18136,3 +18136,153 @@ msgstr "Micronesia"
 
 msgid "Polinesia"
 msgstr "Polynesia"
+
+msgid "Apoyar a un sucesor"
+msgstr "Back a successor"
+
+msgid "Bajar a la campaña"
+msgstr "Join the campaign"
+
+msgid "Colaborar"
+msgstr "Cooperate"
+
+msgid "Cuesta reputación hoy, pero el caso se cierra limpio."
+msgstr "It costs reputation today, but the case closes cleanly."
+
+msgid "Defenderte"
+msgstr "Fight back"
+
+msgid "Elige a quién apoyas."
+msgstr "Choose who you back."
+
+msgid "Enfrentar la investigación"
+msgstr "Face the investigation"
+
+msgid "Escribes un capítulo sobre tus leyes, tus obras y tus choques de gabinete."
+msgstr "You write a chapter about your laws, your public works and your cabinet clashes."
+
+msgid "Escribir tus memorias"
+msgstr "Write your memoirs"
+
+msgid "Ese camino no está a tu alcance."
+msgstr "That path is out of your reach."
+
+msgid "Ese camino ya se cerró."
+msgstr "That path is already closed."
+
+msgid "Ganas respeto y pierdes influencia."
+msgstr "You gain respect and lose influence."
+
+msgid "La investigación pide una respuesta: ¿colaboras o te defiendes?"
+msgstr "The investigation wants an answer: do you cooperate or fight back?"
+
+msgid "Llega la campaña de tu sucesor: ¿bajas a la cancha?"
+msgstr "Your successor's campaign is here: do you step in?"
+
+msgid "Llevas %d de %d trimestres para cerrar este camino."
+msgstr "You have %d of %d quarters toward closing this path."
+
+msgid "Menos eco, nadie se ofende."
+msgstr "Less noise, nobody is offended."
+
+msgid "No se pudo."
+msgstr "That didn't work."
+
+msgid "No, con una formalización encima."
+msgstr "Not with criminal charges pending."
+
+msgid "Primero decide cómo cierras ese camino."
+msgstr "First decide how you close that path."
+
+msgid "Publicar con prudencia"
+msgstr "Publish carefully"
+
+msgid "Publicar con todo"
+msgstr "Publish everything"
+
+msgid "Puede salir bien o terminar en formalización: mientras más presión, peor."
+msgstr "It can go well or end in criminal charges: the more pressure, the worse."
+
+msgid "Quedarte en silencio"
+msgstr "Stay silent"
+
+msgid "Sumas influencia acompañando a quien quieres que te suceda."
+msgstr "You gain influence standing beside the person you want to succeed you."
+
+msgid "Te falta influencia."
+msgstr "You need more influence."
+
+msgid "Te falta reputación."
+msgstr "You need more reputation."
+
+msgid "Te reúnes con abogados y das explicaciones: baja la presión judicial."
+msgstr "You meet with lawyers and give explanations: legal pressure goes down."
+
+msgid "Tu paso como expresidente suma %s puntos de aprobación a tu próxima campaña."
+msgstr "Your time as former president adds %s approval points to your next campaign."
+
+msgid "Tu paso como expresidente resta %s puntos de aprobación a tu próxima campaña."
+msgstr "Your time as former president takes %s approval points from your next campaign."
+
+msgid "Tu paso como expresidente no mueve el legado de tu próxima campaña."
+msgstr "Your time as former president does not change the legacy of your next campaign."
+
+msgid "Tu reputación se presta: si ganan, sumas mucho; si pierden, cae contigo."
+msgstr "You lend your reputation: if they win, you gain a lot; if they lose, it falls with you."
+
+msgid "Tus memorias están listas: ¿cómo las publicas?"
+msgstr "Your memoirs are ready: how do you publish them?"
+
+msgid "Venden y te dan eco, pero cada exministro dolido responde con su propio libro."
+msgstr "They sell and get attention, but every hurt former minister answers with a book of their own."
+
+msgid "Alguien de tu partido"
+msgstr "Someone from your party"
+
+msgid "Decidir así"
+msgstr "Decide this way"
+
+msgid "Después de La Moneda"
+msgstr "After La Moneda"
+
+msgid "Este trimestre, esto"
+msgstr "This quarter, this"
+
+msgid "Influencia"
+msgstr "Influence"
+
+msgid "Presión judicial"
+msgstr "Legal pressure"
+
+msgid "Ser esto"
+msgstr "Become this"
+
+msgid "Si no atiendes la investigación, avanza sola cada trimestre."
+msgstr "If you ignore the investigation, it moves forward on its own every quarter."
+
+msgid "Trimestre %d de %d · dos años de vida pública"
+msgstr "Quarter %d of %d · two years of public life"
+
+msgid "Tus dos años de vida pública terminaron"
+msgstr "Your two years of public life are over"
+
+msgid "Ver el resumen del mandato"
+msgstr "See the term summary"
+
+msgid "Volver a competir"
+msgstr "Run again"
+
+msgid "¿A quién bendices?"
+msgstr "Who do you endorse?"
+
+msgid "¿En qué pones tu tiempo este trimestre?"
+msgstr "Where do you spend your time this quarter?"
+
+msgid "¿Qué ser al dejar La Moneda?"
+msgstr "What do you become after La Moneda?"
+
+msgid "Seguir en la vida pública"
+msgstr "Stay in public life"
+
+msgid "Ver tu vida pública"
+msgstr "See your public life"

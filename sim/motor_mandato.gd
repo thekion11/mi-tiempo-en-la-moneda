@@ -192,8 +192,7 @@ func continuar_carrera() -> Dictionary:
 	var previa := e.etapa
 	e.extra.erase("mandatos_seguidos")  # la racha de mandatos seguidos (§EF punto 1) se corta al pasar por campaña u oposición
 	e.registrar_entrada("continuar", {})
-	e.carrera.append({"ciclo": e.ciclo, "resultado": previa, "puntaje": int(e.resultado_final.get("puntaje", 0)),
-			"aprobacion": snappedf(e.ind("aprobacion"), 0.01), "turnos": e.turno_actual})
+	e.carrera.append(Expresidente.entrada_carrera(e, previa))  # §R21: con lo que sumó o restó la etapa de expresidente, si la jugaste
 	if previa == "derrota_electoral":
 		_castigo_derrota()
 	var turnos_jugados := e.turno_actual if previa == "crisis" else e.turno_actual - 1  # al caer por crisis el turno no avanzó: esa semana también se jugó

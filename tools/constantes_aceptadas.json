@@ -31,6 +31,9 @@
     "datos.gd": [
       "64"
     ],
+    "expresidente.gd": [
+      "0.01"
+    ],
     "desafio_semanal.gd": [
       "-3",
       "-9",
