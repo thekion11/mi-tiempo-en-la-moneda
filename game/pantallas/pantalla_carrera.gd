@@ -23,6 +23,11 @@ var _nombre: LineEdit
 var _region: OptionButton
 var _toast: Toast
 var _logros_nuevos: Variant = null  # logros de la vida que el epílogo guardó por primera vez (se calcula una sola vez)
+var desde := "adulto"  # §R24: «liceo» (a los 14) o «adulto» (a los 18), elegido en el inicio
+var tipo_liceo := "ch"  # §R24: científico-humanista o técnico-profesional
+var anuario := false  # §R24: recién graduado, se muestra la página del anuario hasta «Cumplir 18 años»
+var ceal_sel: Dictionary = {}  # §R24: rol, propuesta y gesto elegidos para el centro de estudiantes
+var foco_liceo := ""  # §R24: foco elegido en el semestre del liceo
 
 
 func _ready() -> void:
@@ -64,7 +69,8 @@ func _redibujar() -> void:
 		_inicio()
 		return
 	_cabecera.add_child(Tema.etiqueta(String(vida.inicio["nombre"]) if String(vida.inicio["nombre"]) != "" else Idioma.t("Tu carrera"), 22, Tema.TEXTO, true))
-	_cabecera.add_child(Tema.etiqueta_corta(CarreraTextos.semestre(vida), 13, Tema.ORO, false, 600))
+	var liceo := CarreraLiceo.en_liceo(vida) or anuario
+	_cabecera.add_child(Tema.etiqueta_corta(CarreraLiceoUI.cabecera(vida) if liceo else CarreraTextos.semestre(vida), 13, Tema.ORO, false, 600))
 	var tabs := HBoxContainer.new()
 	tabs.add_theme_constant_override("separation", 8)
 	for t in [["vida", "Tu vida"], ["historia", "Tu historia"]]:
@@ -78,6 +84,8 @@ func _redibujar() -> void:
 	_cabecera.add_child(tabs)
 	if _pestana == "historia":
 		_historia()
+	elif liceo:
+		_liceo()
 	else:
 		_vida()
 	_pintar_pie()
@@ -89,11 +97,13 @@ func _inicio() -> void:
 		_nombre = Tema.campo(Idioma.t("Nombre y apellido"), int(datos["carrera_vida"]["largo_nombre_max"]))
 		_nombre.name = "NombreCarrera"
 		_region = CarreraHojas.selector_region(datos)
+	for c in CarreraLiceoUI.inicio(self):
+		_cuerpo.add_child(c)
 	for c in CarreraHojas.inicio(datos, _nombre, _region, func(o: String) -> void:
 			_origen = o
-			_redibujar(), _origen):
+			_redibujar(), _origen, desde == "liceo"):
 		_cuerpo.add_child(c)
-	_pie.text = Idioma.t("Empezar a los 18 años")
+	_pie.text = CarreraLiceoUI.tx("inicio.boton") if desde == "liceo" else Idioma.t("Empezar a los 18 años")
 	_pie.disabled = false
 	_pie.visible = true
 
@@ -127,6 +137,41 @@ func _vida() -> void:
 	_cuerpo.add_child(FilasUI.nota(Idioma.t("Personas, comunas, montos y rivales ficticios; cifras ilustrativas. Instituciones y requisitos de los cargos, reales.")))
 
 
+func _liceo() -> void:
+	## §R24: el liceo (infancia, semestres, centro de estudiantes, PAES, graduación) y, recién graduado, el anuario.
+	if anuario:
+		_tarjeta(CarreraLiceoUI.anuario(self), Tema.ORO)
+		return
+	var L: Dictionary = vida.st["liceo"]
+	match String(L["fase"]):
+		"infancia":
+			_tarjeta(CarreraLiceoUI.escena(self), Tema.ORO)
+			return
+		"graduacion":
+			_tarjeta(CarreraLiceoUI.graduacion(self), Tema.ORO)
+			_tarjeta(CarreraLiceoUI.libreta(vida))
+			return
+	_tarjeta(CarreraLiceoUI.libreta(vida))
+	if String(L["evento"]) != "":
+		_tarjeta(CarreraLiceoUI.escena(self), Tema.ORO)
+	if String(L["pregunta"]) != "":
+		_tarjeta(CarreraLiceoUI.pregunta(self, String(L["pregunta"]), CarreraLiceoUI.tx("clase.titulo", vida)), Tema.ORO)
+	elif int(L["ultima"].get("sem", -1)) == int(L["sem"]) and not (L["paes"].get("preguntas", []) as Array).has(String(L["ultima"]["id"])):
+		_tarjeta([FilasUI.titulo(CarreraLiceoUI.tx("clase.titulo", vida))] + CarreraLiceoUI.explicacion(vida))
+	if int(L["sem"]) == int(vida.cat_liceo["ceal"]["semestre"]):
+		_tarjeta(CarreraLiceoPaesUI.ceal(self), Tema.ORO)
+	if int(L["sem"]) == int(vida.cat_liceo["paes"]["semestre"]):
+		_tarjeta(CarreraLiceoPaesUI.paes(self), Tema.ORO)
+	_tarjeta(CarreraLiceoUI.puntajes(vida))
+	_tarjeta(CarreraLiceoUI.focos(self))
+	_cuerpo.add_child(FilasUI.nota(CarreraLiceoUI.tx("nota", vida)))
+
+
+func pie_boton() -> Button:
+	## El botón de abajo (CarreraLiceoUI.pie lo rotula en el liceo).
+	return _pie
+
+
 func _tarjeta(hijos: Array, borde: Color = Color(0, 0, 0, 0)) -> void:
 	var col := FilasUI.col(6)
 	for h in hijos:
@@ -156,7 +201,7 @@ func _historia() -> void:
 	var h: Array = vida.st["historia"]
 	var cap := ""
 	for i in range(h.size() - 1, -1, -1):
-		var c := CarreraHistoria.capitulo(vida.edad(int(h[i]["t"])))
+		var c := CarreraHistoria.capitulo(CarreraTextos.edad_hecho(vida, h[i]))
 		if c != cap:
 			cap = c
 			var et := Tema.etiqueta(c, 15, Tema.ORO, true)
@@ -166,6 +211,10 @@ func _historia() -> void:
 
 
 func _pintar_pie() -> void:
+	if CarreraLiceo.en_liceo(vida) or anuario:
+		_pie.visible = true
+		CarreraLiceoUI.pie(self)
+		return
 	_pie.visible = not CarreraPolitica.en_campana(vida) or _pestana == "historia" or String(vida.st["pendiente"]) != ""
 	_pie.disabled = false
 	match vida.bloqueo():
@@ -193,7 +242,11 @@ func _pintar_pie() -> void:
 func _al_pie() -> void:
 	if vida == null:
 		var o: Dictionary = {"nombre": _nombre.text, "region": String(_region.get_item_metadata(_region.selected)), "origen": _origen}
-		vida = CarreraVida.crear(datos["carrera_vida"], datos["coalicion"], semilla, o)
+		if desde == "liceo":
+			o["desde"] = "liceo"
+		vida = CarreraVida.crear(datos["carrera_vida"], datos["coalicion"], semilla, o, datos.get("carrera_liceo", {}))
+		if desde == "liceo":
+			CarreraLiceo.elegir_tipo(vida, tipo_liceo)
 		for n in [_nombre, _region]:
 			if n.get_parent() != null:
 				n.get_parent().remove_child(n)
@@ -201,6 +254,13 @@ func _al_pie() -> void:
 		_nombre = null
 		guardar.emit()
 		_redibujar()
+		return
+	if anuario:  # §R24: «Cumplir 18 años» cierra el anuario y abre la Carrera de siempre
+		anuario = false
+		_redibujar()
+		return
+	if CarreraLiceo.en_liceo(vida):
+		hacer(func() -> Dictionary: return CarreraLiceo.cerrar_semestre(vida, foco_liceo))
 		return
 	if vida.terminada():
 		if String(vida.st["fin"]) == "presidencia":

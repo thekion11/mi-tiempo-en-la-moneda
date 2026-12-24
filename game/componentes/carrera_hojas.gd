@@ -85,11 +85,12 @@ static func _margen(hijo: Control) -> MarginContainer:
 	return m
 
 
-static func inicio(datos: Dictionary, campo: LineEdit, region: OptionButton, elegir_origen: Callable, origen: String) -> Array[Control]:
-	## Formulario de inicio: nombre, región y origen familiar.
+static func inicio(datos: Dictionary, campo: LineEdit, region: OptionButton, elegir_origen: Callable, origen: String, liceo: bool = false) -> Array[Control]:
+	## Formulario de inicio: nombre, región y origen familiar (con `liceo`, §R24, sin la presentación de la vida a los 18).
 	var cat: Dictionary = datos["carrera_vida"]
 	var out: Array[Control] = []
-	out.append(Tema.etiqueta(Idioma.t("Tienes 18 años y acabas de terminar el liceo. Estudia, trabaja, milita o no, gana tus primeras elecciones y, desde los 35, postula a La Moneda. Cada decisión queda en tu historia."), 13, Tema.TEXTO_SUAVE))
+	if not liceo:
+		out.append(Tema.etiqueta(Idioma.t("Tienes 18 años y acabas de terminar el liceo. Estudia, trabaja, milita o no, gana tus primeras elecciones y, desde los 35, postula a La Moneda. Cada decisión queda en tu historia."), 13, Tema.TEXTO_SUAVE))
 	out.append(Tema.etiqueta(Idioma.t("Tu nombre"), 12, Tema.TEXTO_SUAVE))
 	out.append(campo)
 	out.append(Tema.etiqueta(Idioma.t("Tu región"), 12, Tema.TEXTO_SUAVE))

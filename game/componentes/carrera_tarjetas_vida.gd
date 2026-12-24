@@ -73,7 +73,10 @@ static func epilogo(vida: Dictionary, cat: Dictionary, nuevos: Array) -> Array:
 	var ids := CarreraEpilogo.logros(vida, cat)
 	var hijos: Array = [Tema.etiqueta(Idioma.t("EPÍLOGO DE TU VIDA"), 10, Tema.ORO, true)]
 	hijos.append(Tema.etiqueta(Idioma.t(String(d.get("titulo", ""))), 18, Tema.TEXTO, true))
-	hijos.append(Tema.etiqueta(Idioma.t(String(d.get("texto", ""))), 13, Tema.CREMA))
+	var texto := Idioma.t(String(d.get("texto", "")))
+	if String(d.get("id", "")) == "expresidente" and bool(vida.get("desde_liceo", false)):  # §R24: no empezaste a los 18 sin nada
+		texto = CarreraLiceoUI.tx("epilogo.expresidente")
+	hijos.append(Tema.etiqueta(texto, 13, Tema.CREMA))
 	var nombres: Array = []
 	for l in cat["logros"]:
 		if ids.has(String(l["id"])):

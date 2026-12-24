@@ -7,6 +7,7 @@ extends SceneTree
 ## tests/test_carrera_liceo_ui.gd. Regenerar el oro de (1) solo si cambian a propósito las reglas de la vida adulta: `-- --regenerar`.
 
 const ORO := "res://tests/oro/carrera_adulto.json"
+const BOT_ADULTO := preload("res://tests/test_carrera_vida.gd")
 const PERFILES := ["estudioso", "estudia_mitad", "politico", "todo", "azar", "flojo", "flojo_falla"]
 
 var _fallos := 0
@@ -170,7 +171,7 @@ static func bot_azar_adulto(v: CarreraVida, s: int) -> void:
 func _adulto_igual(datos: Dictionary) -> void:
 	## (1) Treinta y seis vidas desde los 18 (dos bots, tres orígenes, seis semillas) con la misma huella que en main a57d622.
 	var partidos: Array = (datos["coalicion"] as Array).map(func(p: Dictionary) -> String: return String(p["id"]))
-	var bot: GDScript = load("res://tests/test_carrera_vida.gd")
+	var bot: GDScript = BOT_ADULTO
 	var out := {}
 	for s in [77, 78, 4242, 9, 31, 1001]:
 		for origen in ["bajos", "medios", "altos"]:
@@ -324,7 +325,7 @@ func _datos(cat: Dictionary, lic: Dictionary) -> void:
 
 func _vida_completa(datos: Dictionary) -> void:
 	## Del liceo a La Moneda: los ecos del pasado aparecen de adulto, los logros del liceo se cumplen y el rival es el del patio.
-	var bot: GDScript = load("res://tests/test_carrera_vida.gd")
+	var bot: GDScript = BOT_ADULTO
 	var ecos := 0
 	var ceal := 0
 	var reencuentros := 0

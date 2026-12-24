@@ -19129,3 +19129,50 @@ msgstr "Micronesia"
 
 msgid "Polinesia"
 msgstr "Polynesia"
+
+# §R24 «Carrera desde el liceo»
+
+msgid "Antes de los 18"
+msgstr "Before 18"
+
+msgid "Primero resuelve lo que te pasó este semestre."
+msgstr "First deal with what happened to you this semester."
+
+msgid "Falta el mínimo"
+msgstr "Below the minimum"
+
+msgid "Primero resuelve lo de este semestre y responde la pregunta en clase."
+msgstr "First deal with this semester and answer the class question."
+
+msgid "En los pasillos te dan cerca de %d %% de los votos."
+msgstr "In the hallways they give you about %d %% of the vote."
+
+msgid "Ir a la votación"
+msgstr "Go to the vote"
+
+msgid "Tus puntajes"
+msgstr "Your scores"
+
+msgid "La respuesta es: %s."
+msgstr "The answer is: %s."
+
+msgid "Sin cambios en tu reputación ni en tu red."
+msgstr "No change to your reputation or your network."
+
+msgid "Notas en la educación superior %s · te cansas %d %% menos en política."
+msgstr "Higher-education grades %s · politics wears you out %d %% less."
+
+msgid "Responde la pregunta o déjala pasar"
+msgstr "Answer the question or let it pass"
+
+msgid "Pasaste el verano en reforzamiento."
+msgstr "You spent the summer in remedial classes."
+
+msgid "Nota del semestre"
+msgstr "Semester grade"
+
+msgid "Tu liceo"
+msgstr "Your high school"
+
+msgid "Modo carrera: desde el liceo o desde los 18 años"
+msgstr "Career mode: from high school or from age 18"

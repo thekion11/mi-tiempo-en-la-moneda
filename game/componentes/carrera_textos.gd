@@ -90,11 +90,18 @@ static func voto_txt(voto: String) -> String:
 	return Idioma.t({"a_favor": "A favor", "en_contra": "En contra", "abstencion": "Abstención"}.get(voto, voto))
 
 
+static func edad_hecho(v: CarreraVida, h: Dictionary) -> int:
+	## Edad en que pasó un hecho: la que guardó el liceo («e», §R24) o la del semestre.
+	return int(h["e"]) if h.has("e") else v.edad(int(h["t"]))
+
+
 static func linea_historia(v: CarreraVida, datos: Dictionary, h: Dictionary) -> String:
 	## Un hecho de la historia redactado, con la edad delante.
 	var a := String(h["a"])
 	var b := String(h["b"])
 	var txt := ""
+	if String(h["k"]).begins_with("liceo_") or String(h["k"]) == "paes_otra_vez":  # §R24
+		return tr_f("%d años · %s", [edad_hecho(v, h), CarreraLiceoUI.linea(v, h)])
 	match String(h["k"]):
 		"inicio":
 			txt = tr_f("Empezaste tu vida adulta en %s. %s.", [region(datos, a), Idioma.t(String(v.cat["origenes"].get(b, {}).get("nombre", b)))])

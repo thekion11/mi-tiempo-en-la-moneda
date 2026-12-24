@@ -4,7 +4,7 @@ extends RefCounted
 ## segunda vuelta, votos en sala, leyes propias, obras), resumen de la vida y capítulos por edad. Solo presentación: la simulación
 ## guarda ids y la interfaz los cuenta.
 
-const CAPITULOS := [[18, 24, "Los años de formación"], [25, 34, "Los primeros pasos"], [35, 44, "La madurez política"], [45, 54, "La trayectoria"], [55, 200, "El legado"]]
+const CAPITULOS := [[0, 17, "Antes de los 18"], [18, 24, "Los años de formación"], [25, 34, "Los primeros pasos"], [35, 44, "La madurez política"], [45, 54, "La trayectoria"], [55, 200, "El legado"]]
 
 
 static func linea(v: CarreraVida, datos: Dictionary, k: String, a: String, b: String) -> String:
@@ -17,7 +17,8 @@ static func linea(v: CarreraVida, datos: Dictionary, k: String, a: String, b: St
 		"mudanza":
 			return CarreraTextos.tr_f("Te mudaste de %s a %s.", [CarreraTextos.region(datos, b), CarreraTextos.region(datos, a)])
 		"rival":
-			return CarreraTextos.tr_f("Apareció tu rival de generación: %s, de %s.", [a, CarreraTextos.partido(datos, b)])
+			var reencuentro := CarreraLiceoUI.reencuentro(v, a)  # §R24: el rival del centro de estudiantes vuelve
+			return CarreraTextos.tr_f("Apareció tu rival de generación: %s, de %s.", [a, CarreraTextos.partido(datos, b)]) + ("" if reencuentro == "" else " " + reencuentro)
 		"duelo_gana":
 			return CarreraTextos.tr_f("Le ganaste a %s en la elección a %s.", [a, CarreraTextos.nombre_cargo(v, b).to_lower()])
 		"duelo_pierde":
