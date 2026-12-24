@@ -54,19 +54,19 @@ func _init() -> void:
 	var umbral := float(h["umbral_victoria_presidencial"]) + float(m.mandato.nivel()["umbral_delta"])
 	for _i in range(int(camp["min_promesas"])):
 		m.estado.promesas_campana.append({"carta_id": "x%d" % _i, "cumplida": false})
-	m.estado.indicadores["aprobacion"] = umbral
+	m.estado.indicadores["aprobacion"] = umbral - m.mod.campana_dec.ajuste_encuesta()  # §R9: la huella de campaña y el rival se suman el día de la elección
 	var r := m.resolver_eleccion_presidencial()
 	_check(bool(r["electo"]) and absf(float(r["voto_final"]) - umbral) < 0.0001, "con el voto exactamente en el umbral se gana (%s)" % str(r))
 	var m2 := _fin_campana(datos, 5)
 	for _i in range(int(camp["min_promesas"])):
 		m2.estado.promesas_campana.append({"carta_id": "x%d" % _i, "cumplida": false})
-	m2.estado.indicadores["aprobacion"] = umbral - 0.001
+	m2.estado.indicadores["aprobacion"] = umbral - 0.001 - m2.mod.campana_dec.ajuste_encuesta()
 	var r2 := m2.resolver_eleccion_presidencial()
 	_check(not bool(r2["electo"]) and bool(r2["balotaje"]), "una milésima bajo el umbral pasa a segunda vuelta (%s)" % str(r2))
 	var m3 := _fin_campana(datos, 5)
 	for _i in range(int(camp["min_promesas"])):
 		m3.estado.promesas_campana.append({"carta_id": "x%d" % _i, "cumplida": false})
-	m3.estado.indicadores["aprobacion"] = float(h["umbral_pasa_balotaje"]) - 0.001
+	m3.estado.indicadores["aprobacion"] = float(h["umbral_pasa_balotaje"]) - 0.001 - m3.mod.campana_dec.ajuste_encuesta()
 	var r3 := m3.resolver_eleccion_presidencial()
 	_check(not bool(r3["electo"]) and not bool(r3["balotaje"]) and m3.estado.etapa == "derrota_electoral" and int(m3.estado.resultado_final["puntaje"]) == 0, "bajo el piso de balotaje se pierde con puntaje 0")
 	# 2) aprobación justo en el umbral de crisis: no cuenta; justo debajo, sí

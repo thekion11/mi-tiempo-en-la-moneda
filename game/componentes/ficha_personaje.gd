@@ -126,7 +126,7 @@ static func _contenido(col: VBoxContainer, motor: MotorTurno, avisar: Callable, 
 		_linea(col, Idioma.t("Rasgos"), "\n".join(rs))
 	var est := mp.estilo()
 	if cfg["estilos"].has(est):
-		_linea(col, Idioma.t("Estilo de liderazgo"), "%s. %s" % [Idioma.t(String(cfg["estilos"][est]["nombre"])), cfg["estilos"][est].get("reaccion", "")])
+		_linea(col, Idioma.t("Estilo de liderazgo"), "%s. %s" % [Idioma.t(String(cfg["estilos"][est]["nombre"])), Idioma.t(String(cfg["estilos"][est].get("reaccion", "")))])
 	if not mp.activo():
 		return
 	_pasado(col, mp)

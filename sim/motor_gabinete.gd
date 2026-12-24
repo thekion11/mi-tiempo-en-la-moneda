@@ -62,12 +62,24 @@ func tiene_ministerio(slot: String) -> bool:
 
 
 func de_ministerio(slot: String) -> String:
-	## Id del ministro que ocupa un cargo ('' si está vacío).
+	## Id del ministro que ocupa un cargo ('' si está vacío): el primero del gabinete con ese cargo (mapa armado una vez por gabinete).
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
-	for id in _m.estado.gabinete:
-		if slot_de(id) == slot:
-			return id
-	return ""
+	var gab := _m.estado.gabinete
+	var firma := gab.hash()
+	if firma != _firma_dm or not is_same(_m.catalogo_ministros, _dm_cat):
+		_firma_dm = firma
+		_dm_cat = _m.catalogo_ministros
+		_dm = {}
+		for id in gab:
+			var s := slot_de(id)
+			if not _dm.has(s):
+				_dm[s] = id
+	return _dm.get(slot, "")
+
+
+var _firma_dm: int = -1  # r14-rendimiento: cargo -> ministro del gabinete, válido mientras no cambie el gabinete (~20 consultas por semana)
+var _dm: Dictionary = {}
+var _dm_cat: Dictionary = {}
 
 
 func afinidad(id: String) -> float:
@@ -404,12 +416,12 @@ func prob_fallo(carta: Dictionary, ministro_id: String) -> float:
 	var d: Dictionary = _m.catalogo_leyes["delegacion"]
 	var mi: Dictionary = _m.catalogo_ministros[ministro_id]
 	var p := float(d["prob_fallo_base"]) + float(mi["riesgo_escandalo"]) * float(d["peso_riesgo_escandalo"]) \
-			+ float(_m.estado.indicadores.get("riesgo_ejecucion", 0.0)) / 100.0 * float(d["peso_riesgo_ejecucion"])
+			+ float(_m.estado.indicadores.get("riesgo_ejecucion", 0.0)) / 100.0 * float(d["peso_riesgo_ejecucion"]) + _m.mod.consultas.recargo_delegacion(ministro_id)  # §R7
 	if mi["categoria_afin"] == carta["categoria"]:
 		p -= float(mi["bono_ejecucion"]) * float(d["peso_bono_ejecucion"])
 	else:
 		p += float(d["recargo_fuera_de_area"])
-	return clampf(p, float(d["prob_fallo_min"]), float(d["prob_fallo_max"]))
+	return clampf(p, float(d["prob_fallo_min"]), float(d["prob_fallo_max"])) * _m.mod.reglas.factor("fallo_delegacion")  # §R8: servicio civil
 
 
 func resolver_delegacion(carta: Dictionary, ministro_id: String) -> Dictionary:
@@ -419,13 +431,14 @@ func resolver_delegacion(carta: Dictionary, ministro_id: String) -> Dictionary:
 	var mi: Dictionary = _m.catalogo_ministros[ministro_id]
 	var afin: bool = mi["categoria_afin"] == carta["categoria"]
 	var p := float(d["prob_fallo_base"]) + float(mi["riesgo_escandalo"]) * float(d["peso_riesgo_escandalo"]) \
-			+ float(_m.estado.indicadores.get("riesgo_ejecucion", 0.0)) / 100.0 * float(d["peso_riesgo_ejecucion"])  # = prob_fallo(carta, ministro_id), con lo ya leído
-	p = clampf(p - float(mi["bono_ejecucion"]) * float(d["peso_bono_ejecucion"]) if afin else p + float(d["recargo_fuera_de_area"]), float(d["prob_fallo_min"]), float(d["prob_fallo_max"]))
+			+ float(_m.estado.indicadores.get("riesgo_ejecucion", 0.0)) / 100.0 * float(d["peso_riesgo_ejecucion"]) + _m.mod.consultas.recargo_delegacion(ministro_id)  # = prob_fallo(carta, ministro_id)
+	p = clampf(p - float(mi["bono_ejecucion"]) * float(d["peso_bono_ejecucion"]) if afin else p + float(d["recargo_fuera_de_area"]), float(d["prob_fallo_min"]), float(d["prob_fallo_max"])) * _m.mod.reglas.factor("fallo_delegacion")
 	var res := {"fallo": false, "escandalo": false, "anulada": false, "prob_fallo": p, "escala": 1.0 + float(mi["bono_ejecucion"]) if afin else 1.0}
 	if _m.rng.randf() < p:
 		res["fallo"] = true
 		res["escala"] = float(res["escala"]) * float(d["escala_si_falla"])
 		res["anulada"] = _m.rng.randf() < float(d["prob_anula_si_falla"])  # el ministro la deja sin hacer: la carta se pierde
+		_m.mod.consultas.golpe_delegacion(ministro_id)  # §R7: el fallo daña la relación con ese ministro (y sube su próximo riesgo)
 		if _m.rng.randf() < float(d["prob_escandalo_si_falla"]):
 			res["escandalo"] = true
 			var esc: Dictionary = _m.catalogo_leyes["escandalo"]

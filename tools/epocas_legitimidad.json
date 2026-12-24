@@ -1,0 +1,122 @@
+{
+ "nota": "Legitimidad en vez de aprobación (R1-dictadura, 22-dic-2026; dueño: «medir la dictadura por legitimidad, sin convertir a las víctimas en puntos»). Fuente curada a mano que tools/importar_epocas.py copia en data/epocas/indice.json › escenario.legitimidad (no editar data/epocas a mano). Epoca.a_escenario la vuelve campo «legitimidad» del escenario (sim/escenario_legitimidad.gd) en cada gobierno cuyo paquete trae regimen.tipo igual a una clave de «por_regimen». Cada presión es un hecho político documentado con fecha y fuente (condena internacional, embargo, la Iglesia y la Vicaría, crisis económicas, protestas), activo entre «desde» y «hasta» (fechas reales; se pasan a semanas del mandato con la misma compresión que los hechos, EpocaEventos) y resta «semanal» puntos de legitimidad cada semana de gobierno. La represión no se mide en puntos: ninguna presión cuenta víctimas; los hechos de derechos humanos siguen como avisos de memoria sin puntos (tools/epocas_contenido_ddhh.json). Cifras de presión ILUSTRATIVAS, calibradas con el bot experto (docs/EPOCAS.md › Legitimidad).",
+ "fuentes": {
+  "onu_3219": {
+   "institucion": "Naciones Unidas, Asamblea General",
+   "titulo": "Resolución 3219 (XXIX), Protección de los derechos humanos en Chile (6-nov-1974; 90 votos a favor, 8 en contra y 26 abstenciones)",
+   "url": "https://digitallibrary.un.org/record/651003",
+   "consultado": "2026-12-22"
+  },
+  "eeuu_94_329": {
+   "institucion": "Congreso de Estados Unidos",
+   "titulo": "Public Law 94-329, International Security Assistance and Arms Export Control Act of 1976, sección 406: Chile (30-jun-1976)",
+   "url": "https://uscode.house.gov/statutes/pl/94/329.pdf",
+   "consultado": "2026-12-22"
+  },
+  "mc_vicaria": {
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "La Vicaría de la Solidaridad (1973-1992)",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-3547.html",
+   "consultado": "2026-12-22"
+  },
+  "dh_bm_pib": {
+   "institucion": "Banco Mundial (Indicadores del Desarrollo Mundial)",
+   "titulo": "Crecimiento del PIB, % anual, Chile (NY.GDP.MKTP.KD.ZG)",
+   "url": "https://api.worldbank.org/v2/country/CHL/indicator/NY.GDP.MKTP.KD.ZG",
+   "consultado": "2026-12-22"
+  },
+  "mc_crisis_1982": {
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Crisis económica 1982",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-98012.html",
+   "consultado": "2026-12-22"
+  },
+  "mc_plebiscito_1988": {
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Plebiscito del 5 de octubre de 1988",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-96594.html",
+   "consultado": "2026-12-22"
+  },
+  "dh_udp_cifras": {
+   "institucion": "Observatorio de DD.HH., Universidad Diego Portales",
+   "titulo": "Cifras de víctimas y sobrevivientes de violaciones masivas a los DD.HH. reconocidas por el Estado chileno (2011, act. 2013)",
+   "url": "https://derechoshumanos.udp.cl/cms/wp-content/uploads/2023/09/Cifras-DD-EP-exPP-reconocidos-a-Ago2013.pdf",
+   "consultado": "2026-12-22"
+  }
+ },
+ "por_regimen": {
+  "regimen_militar": {
+   "rotulo": "legitimidad",
+   "deriva_semanal": 1.5,
+   "texto_deriva": "Aislamiento internacional del régimen",
+   "fuente_deriva": "onu_3219",
+   "epilogo": "El régimen no terminó por decisión propia. En el plebiscito del 5 de octubre de 1988 ganó el No con el 55,99 por ciento de los votos válidos, y el 11 de marzo de 1990 asumió un gobierno elegido. La Comisión Rettig (1991) y la Comisión Valech (2004 y 2011) documentaron las violaciones de derechos humanos de esos años: el Estado reconoció a las víctimas y a los sobrevivientes. Fuentes: Memoria Chilena; Observatorio de DD.HH., Universidad Diego Portales.",
+   "presiones": [
+    {
+     "id": "comite_pro_paz",
+     "desde": "1973-10-06",
+     "hasta": "1975-12-31",
+     "semanal": 0.27,
+     "texto": "El Comité Pro Paz defiende a los perseguidos",
+     "fuente": "mc_vicaria"
+    },
+    {
+     "id": "onu",
+     "desde": "1974-11-06",
+     "hasta": "1990-03-11",
+     "semanal": 0.36,
+     "texto": "Condena de la Asamblea General de la ONU",
+     "fuente": "onu_3219"
+    },
+    {
+     "id": "recesion_1975",
+     "desde": "1975-04-14",
+     "hasta": "1976-06-30",
+     "semanal": 1.08,
+     "texto": "Recesión de 1975: el PIB se hunde",
+     "fuente": "dh_bm_pib"
+    },
+    {
+     "id": "vicaria",
+     "desde": "1976-01-01",
+     "hasta": "1990-03-11",
+     "semanal": 0.27,
+     "texto": "La Vicaría de la Solidaridad documenta y denuncia",
+     "fuente": "mc_vicaria"
+    },
+    {
+     "id": "embargo_eeuu",
+     "desde": "1976-06-30",
+     "hasta": "1990-03-11",
+     "semanal": 0.18,
+     "texto": "Embargo de armas de Estados Unidos",
+     "fuente": "eeuu_94_329"
+    },
+    {
+     "id": "crisis_1982",
+     "desde": "1982-01-01",
+     "hasta": "1984-06-30",
+     "semanal": 1.26,
+     "texto": "Crisis de la deuda de 1982",
+     "fuente": "mc_crisis_1982"
+    },
+    {
+     "id": "protestas",
+     "desde": "1983-05-11",
+     "hasta": "1986-12-31",
+     "semanal": 0.9,
+     "texto": "Protestas nacionales contra el régimen",
+     "fuente": "mc_crisis_1982"
+    },
+    {
+     "id": "campana_no",
+     "desde": "1988-09-05",
+     "hasta": "1988-10-01",
+     "semanal": 1.44,
+     "texto": "La franja del No en la televisión",
+     "fuente": "mc_plebiscito_1988"
+    }
+   ]
+  }
+ }
+}

@@ -151,7 +151,6 @@ func _escenarios(datos: Dictionary) -> void:
 	var cfg: Dictionary = Epoca.indice()["escenario"]
 	var propias: Dictionary = cfg.get("propias", {})
 	_check((propias.get("cartas", []) as Array).size() >= 100 and (propias.get("eventos", []) as Array).size() >= 40, "indice.json trae las cartas y eventos propios (%d, %d)" % [(propias.get("cartas", []) as Array).size(), (propias.get("eventos", []) as Array).size()])
-	var dur := int(datos["leyes"]["hemiciclo"]["duracion_mandato_dias"])
 	var n := 0
 	var mayor := 0
 	var con_cartas := 0
@@ -165,7 +164,8 @@ func _escenarios(datos: Dictionary) -> void:
 			mayor = maxi(mayor, JSON.stringify(esc).length())
 			var cartas: Array = esc.get("cartas", [])
 			var gen: Array = (esc.get("eventos", []) as Array).filter(func(ev: Dictionary) -> bool: return String(ev["id"]).begins_with(EpocaPropias.PREFIJO_EVENTO))
-			var hechos := (esc.get("eventos", []) as Array).size() - gen.size()
+			var ramas := (esc.get("eventos", []) as Array).filter(func(ev: Dictionary) -> bool: return String(ev["id"]).begins_with(EpocaRamas.PREFIJO)).size()
+			var hechos := (esc.get("eventos", []) as Array).size() - gen.size() - ramas  # las ramas (esc_r_, ronda 2) tampoco son hechos
 			var a0 := int(String(esc.get("calendario", {}).get("inicio_mandato", "2026")).left(4))
 			var a1 := maxi(a0, int(String(g["hasta"]).left(4)))
 			var esperadas := (propias.get("cartas", []) as Array).filter(func(x: Dictionary) -> bool: return int(x["desde"]) <= a1 and int(x["hasta"]) >= a0).size()
@@ -174,11 +174,13 @@ func _escenarios(datos: Dictionary) -> void:
 			_check((esc.get("eventos", []) as Array).size() <= int(r["max_eventos"]), "%s: no pasa de max_eventos" % g["id"])
 			var dias := {}
 			for ev in gen:
-				_check(int(ev["dia_objetivo"]) >= 1 and int(ev["dia_objetivo"]) <= dur and String(ev["etapa"]) == "gobierno" and not ev.has("meta"), "%s: %s dentro del mandato, de gobierno y sin fecha real" % [g["id"], ev["id"]])
+				_check(int(ev["dia_objetivo"]) >= 1 and int(ev["dia_objetivo"]) <= EscenarioCalendario.dias_mandato(esc, datos["leyes"]) and String(ev["etapa"]) == "gobierno" and not ev.has("meta"), "%s: %s dentro del mandato, de gobierno y sin fecha real" % [g["id"], ev["id"]])
 				dias[int(ev["dia_objetivo"])] = true
 			_check(dias.size() == gen.size(), "%s: cada evento genérico en su propio día" % g["id"])
-			if a0 >= 1974:
-				_check(cartas.is_empty() and gen.is_empty(), "%s: sin cartas ni eventos propios (régimen militar y transición, aún sin contenido)" % g["id"])
+			if a0 >= 2022:
+				_check(cartas.is_empty() and gen.is_empty(), "%s: sin cartas ni eventos propios (desde 2022 se juega con el mazo de hoy)" % g["id"])
+			elif a0 >= 1973:
+				_check(not cartas.is_empty() and not gen.is_empty(), "%s: con cartas y eventos propios (ronda 2: régimen militar, 1988 y transición)" % g["id"])
 			if not cartas.is_empty():
 				con_cartas += 1
 	_check(n == 79 and con_cartas >= 60, "los 79 gobiernos, %d con cartas propias" % con_cartas)
@@ -189,13 +191,14 @@ func _escenarios(datos: Dictionary) -> void:
 	_check(una == otra and not is_same(una, otra), "determinista")
 	for gob in GOBIERNOS:
 		var esc := Epoca.a_escenario(datos, Epoca.epoca_de(gob), gob)
-		var sin := esc.duplicate(true)
-		sin.erase("cartas")
 		var con_m := Partida.crear(datos, 4, _partido(datos, esc))
-		var sin_m := Partida.crear(datos, 4, _partido(datos, sin))
 		var gen := (esc.get("eventos", []) as Array).filter(func(ev: Dictionary) -> bool: return String(ev["id"]).begins_with(EpocaPropias.PREFIJO_EVENTO)).size()
-		_check(con_m.catalogo_cartas.size() > sin_m.catalogo_cartas.size(), "%s: el mazo de la época crece" % gob)
-		print("%s: mazo de %d cartas del juego + %d propias = %d; %d eventos genéricos de la época" % [gob, sin_m.catalogo_cartas.size(), con_m.catalogo_cartas.size() - sin_m.catalogo_cartas.size(), con_m.catalogo_cartas.size(), gen])
+		var n_propias: int = (esc.get("cartas", []) as Array).size()
+		var en_mazo: int = con_m.catalogo_cartas.filter(func(c: Dictionary) -> bool: return String(c["id"]).begins_with("esc_c_")).size()
+		# ronda 2: el piso del mazo cuenta las cartas propias, así que sin ellas el escenario ya no cabe en el piso; se compara el mazo con
+		# las propias que trae: todas entran al catálogo del motor, junto a las del juego que la época conserva
+		_check(n_propias > 0 and en_mazo == n_propias and con_m.catalogo_cartas.size() > n_propias, "%s: el mazo de la época suma sus %d cartas propias (%d)" % [gob, n_propias, en_mazo])
+		print("%s: mazo de %d cartas del juego + %d propias = %d; %d eventos genéricos de la época" % [gob, con_m.catalogo_cartas.size() - en_mazo, en_mazo, con_m.catalogo_cartas.size(), gen])
 
 
 func _largo(datos: Dictionary, gob: String, semanas: int, semilla: int) -> MotorTurno:

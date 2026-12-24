@@ -4,34 +4,224 @@
  "clave": "id",
  "textos": {
   "as_economista": {
-   "perfil": "Market economist, defender of the fiscal rule."
+   "perfil": "Market economist, defender of the fiscal rule.",
+   "historia": "She spent a decade in the budget office before teaching. She says the fiscal rule is the only thing that outlives governments.",
+   "consejos.aprobacion_baja": "When approval falls, the temptation is to spend. Don't: an empty treasury shows up later.",
+   "consejos.caja_baja": "The treasury is in the red. Freeze whatever isn't committed before the markets do it for you.",
+   "consejos.congreso_dificil": "Congress charges dearly when it sees us weak. Offer gradual steps, not money.",
+   "consejos.equipo_dividido": "Your party wants spending in its regions. Ask them where the money comes from.",
+   "consejos.buen_momento": "A good moment to save: good years pay for bad ones.",
+   "roce.linea": "The Eternal Delegate and I argue over every pay rise: he counts people, I count pesos.",
+   "nombre": "The Orthodox Calculator"
   },
   "as_sindicalista": {
-   "perfil": "Union leader with a network in the regions."
+   "perfil": "Union leader with a network in the regions.",
+   "historia": "He started in a coal mine in Lota and ended up on the board of a national union. He knows every union hall in the south.",
+   "consejos.aprobacion_baja": "People aren't angry at you; they're tired. Go out there and listen.",
+   "consejos.caja_baja": "If belts must tighten, let it start at the top. That's how you explain it to workers.",
+   "consejos.congreso_dificil": "The caucuses listen to unions more than they admit. Use that.",
+   "consejos.equipo_dividido": "A divided party is fixed with a common cause, not with jobs.",
+   "consejos.buen_momento": "Now that things are going well, open wage talks before they're demanded.",
+   "roce.linea": "The Trade Group Manager thinks legal certainty fixes everything. Let him try living on the minimum wage.",
+   "nombre": "The Eternal Delegate"
   },
   "as_jurista": {
-   "perfil": "Public law attorney, keeps an eye on deadlines."
+   "perfil": "Public law attorney, keeps an eye on deadlines.",
+   "historia": "She argued before the Constitutional Court for twenty years and teaches public law in Valparaíso. She never signs anything without reading the transitional articles.",
+   "consejos.aprobacion_baja": "A badly drafted law costs more approval than a law that never arrives. Fix it before you announce it.",
+   "consejos.caja_baja": "With no money, check which spending the law requires and which it doesn't. That's your margin.",
+   "consejos.congreso_dificil": "If Congress stalls, check the voting thresholds before fighting. Sometimes a simple majority will do.",
+   "consejos.equipo_dividido": "When the team splits, decrees get written in a hurry. That ends at the Comptroller's office.",
+   "consejos.buen_momento": "Use the calm to clear the pending regulations. Nobody will thank you, but it helps.",
+   "roce.linea": "The Corridor Narrator announces laws that don't exist yet. Then I have to explain them to the Comptroller.",
+   "nombre": "The Prudent Constitutionalist"
   },
   "as_comunicador": {
-   "perfil": "Communications strategist, fond of announcements."
+   "perfil": "Communications strategist, fond of announcements.",
+   "historia": "He ran ads for detergent and campaigns for mayors before reaching La Moneda. He believes a good headline beats ten meetings.",
+   "consejos.aprobacion_baja": "Approval is a story. Give me one announcement a week and I'll lift it.",
+   "consejos.caja_baja": "No money? Sell management: visits, ribbon-cuttings, photos with people.",
+   "consejos.congreso_dificil": "You beat Congress on television, not in committee.",
+   "consejos.equipo_dividido": "Keep the team from fighting in the press. One voice: yours.",
+   "consejos.buen_momento": "This is when the government's brand gets built. Don't waste it.",
+   "roce.linea": "The Prudent Constitutionalist blocks everything over a sub-clause. People don't vote for sub-clauses.",
+   "nombre": "The Corridor Narrator"
   },
   "as_urbanista": {
-   "perfil": "Urban planner focused on land and housing."
+   "perfil": "Urban planner focused on land and housing.",
+   "historia": "She designed social housing neighborhoods in Concepción after the earthquake. She judges a city by how far a grandmother walks to the market.",
+   "consejos.aprobacion_baja": "Hand over keys. Nothing lifts approval like a family with a home of its own.",
+   "consejos.caja_baja": "With little money, finish neighborhoods before starting new ones.",
+   "consejos.congreso_dificil": "Legislators want projects in their districts. Use that to bargain, with judgment.",
+   "consejos.equipo_dividido": "A well-made square unites people more than a party committee meeting.",
+   "consejos.buen_momento": "Things are good: plan land for the next decade, not just next year.",
+   "roce.linea": "The Traffic Engineer wants stations where I want homes. We're both right, and that's the problem.",
+   "nombre": "The Neighborhood Mapper"
   },
   "as_energetico": {
-   "perfil": "Electrical engineer, pushes transmission and renewables."
+   "perfil": "Electrical engineer, pushes transmission and renewables.",
+   "historia": "He built transmission lines across the Atacama Desert. He talks about megawatts the way others talk about football.",
+   "consejos.aprobacion_baja": "Bring down power bills and approval rises on its own. The rest is noise.",
+   "consejos.caja_baja": "With no money, let private investors build transmission. You set the rules.",
+   "consejos.congreso_dificil": "A well-explained energy bill passes with votes from both sides.",
+   "consejos.equipo_dividido": "The team is arguing about the environment. Show them the blackout numbers.",
+   "consejos.buen_momento": "Use the moment to tender renewables: prices are good.",
+   "roce.linea": "The Wetland Guardian opposes every pylon. Without pylons, her clean energy goes nowhere.",
+   "nombre": "The Grid Engineer"
   },
   "as_ambientalista": {
-   "perfil": "Environmental activist and scientist."
+   "perfil": "Environmental activist and scientist.",
+   "historia": "She studied the wetlands of the Cruces River and fought for them in court. She came to government with more papers than contacts.",
+   "consejos.aprobacion_baja": "Young people vote on climate. A clear environmental measure wins approval back.",
+   "consejos.caja_baja": "Protecting costs little compared with repairing. Do it before it gets expensive.",
+   "consejos.congreso_dificil": "Look for votes in the regional caucuses: drought belongs to no party.",
+   "consejos.equipo_dividido": "If the team fights over a project, ask for the environmental review. It takes politics out of it.",
+   "consejos.buen_momento": "Now you can protect a new area. In bad times nobody dares.",
+   "roce.linea": "The Grid Engineer calls the wetland an obstacle. To me, the obstacle is his power line.",
+   "nombre": "The Wetland Guardian"
   },
   "as_legislativo": {
-   "perfil": "Legislative operator with access to both chambers."
+   "perfil": "Legislative operator with access to both chambers.",
+   "historia": "He was a committee clerk for three terms and knows every senator by nickname. He says laws are won in the corridor.",
+   "consejos.aprobacion_baja": "Approval rises when laws pass. Give me an urgency and I'll find the votes.",
+   "consejos.caja_baja": "With no money, bargain with amendments, not cash. The text is negotiable too.",
+   "consejos.congreso_dificil": "Count the votes before the vote. A floor defeat costs more than a delay.",
+   "consejos.equipo_dividido": "Your caucus is drifting. Invite them to breakfast at Cerro Castillo.",
+   "consejos.buen_momento": "You have the votes now: push the hard reform before the honeymoon ends.",
+   "roce.linea": "The Social Media Native thinks a post moves votes on the floor. No senator ever changed their mind over a video.",
+   "nombre": "The Vote Counter"
   },
   "as_seguridad": {
-   "perfil": "Security and public order expert."
+   "perfil": "Security and public order expert.",
+   "historia": "He led troops in disaster zones and retired as a colonel. He believes in order, protocols and never improvising.",
+   "consejos.aprobacion_baja": "People want to feel safe. Show presence on the streets this week.",
+   "consejos.caja_baja": "Security costs money, but insecurity costs more. Don't cut there.",
+   "consejos.congreso_dificil": "There are votes from every side on security. Put together a short agenda.",
+   "consejos.equipo_dividido": "Keep the chain of command. If every minister speaks for themselves, you lose the troops.",
+   "consejos.buen_momento": "While it's calm, invest in intelligence and prevention. The urgent always comes back.",
+   "roce.linea": "The Southern Litigator scrutinizes every operation. I look at results.",
+   "nombre": "The Retired Colonel"
   },
   "as_salubrista": {
-   "perfil": "Primary care public health specialist."
+   "perfil": "Primary care public health specialist.",
+   "historia": "She worked twenty years at a clinic in Rancagua. She knows how long a waiting list runs and how long a patient can bear it.",
+   "consejos.aprobacion_baja": "The clinic queue is your most honest poll. Shorten it and approval returns.",
+   "consejos.caja_baja": "Short on money? Invest in primary care: it's the cheapest thing that works.",
+   "consejos.congreso_dificil": "Health-sector unions carry weight in Congress. Call them before you legislate.",
+   "consejos.equipo_dividido": "An exhausted team gets sick like anyone else. Give your people rest.",
+   "consejos.buen_momento": "Now you can think about prevention. It's what nobody does in a crisis.",
+   "roce.linea": "The Line-Item Guardian asks me for efficiency. Let her spend a Monday at the clinic.",
+   "nombre": "The Clinic Doctor"
+  },
+  "as_regionalista": {
+   "nombre": "The Provincial Councillor",
+   "perfil": "Former regional councillor; knows how to ask Santiago.",
+   "historia": "He served three terms as a regional councillor in Aysén and came to Santiago with a folder of unfinished projects. He believes the country is better governed from the provinces.",
+   "consejos.aprobacion_baja": "Get out of Santiago. A regional tour is worth more than five press briefings.",
+   "consejos.caja_baja": "If money is short, let the regional governments decide how to spend what little there is.",
+   "consejos.congreso_dificil": "Senators from the regions vote for their area. Offer them projects, not ministries.",
+   "consejos.equipo_dividido": "The infighting is a Santiago thing. In the regions nobody knows who's who.",
+   "consejos.buen_momento": "Things are good: it's time to truly hand powers to the regions.",
+   "roce.linea": "The Line-Item Guardian wants to decide from her Santiago desk what a road in Aysén costs."
+  },
+  "as_presupuestaria": {
+   "nombre": "The Line-Item Guardian",
+   "perfil": "Budget analyst who reads every line item twice.",
+   "historia": "She drafted budget laws for governments of every stripe without anyone learning her name. She says every line item has an owner.",
+   "consejos.aprobacion_baja": "Approval can't be bought with a deficit. Not for long, anyway.",
+   "consejos.caja_baja": "Low funds: review the poorly rated programs. There's sleeping money there.",
+   "consejos.congreso_dificil": "With Congress, offer serious cost reports. It takes away their arguments.",
+   "consejos.equipo_dividido": "When the team fights, everyone asks for more budget. Set a ceiling and let them compete.",
+   "consejos.buen_momento": "Good times: put money in the stabilization fund.",
+   "roce.linea": "The Provincial Councillor promises roads without a cost report. That's no way to build a budget."
+  },
+  "as_digital": {
+   "nombre": "The Social Media Native",
+   "perfil": "Digital strategist who lives on his phone.",
+   "historia": "He ran social media for a campaign nobody expected to win, and won it. He sleeps little and measures everything in engagement.",
+   "consejos.aprobacion_baja": "Approval moves online first. Respond fast and with humor.",
+   "consejos.caja_baja": "No money for ads: a good homemade video works just as well.",
+   "consejos.congreso_dificil": "Put legislators in front of their voters. Publish how each one voted.",
+   "consejos.equipo_dividido": "If the team is leaking online, shut down the group chats.",
+   "consejos.buen_momento": "Now's the time to build a community. Open a direct channel with people.",
+   "roce.linea": "The Vote Counter still negotiates over breakfast. The conversation moved to phones long ago."
+  },
+  "as_educadora": {
+   "nombre": "The High School Teacher",
+   "perfil": "Classroom teacher and former head of curriculum.",
+   "historia": "She taught for thirty years at a high school in La Serena and ran its curriculum. She corrects the President's speeches in red ink.",
+   "consejos.aprobacion_baja": "Families watch their children's schools. Show schools that work, not announcements.",
+   "consejos.caja_baja": "With no money, protect what already works: school meals and school buses.",
+   "consejos.congreso_dificil": "In education, votes are won with teachers on your side.",
+   "consejos.equipo_dividido": "A divided team needs a common task. Give them a measurable goal.",
+   "consejos.buen_momento": "Use the moment to think long term: early education pays off for decades.",
+   "roce.linea": "The Trade Group Manager wants schools that train workers. I want them to form citizens."
+  },
+  "as_empresarial": {
+   "nombre": "The Trade Group Manager",
+   "perfil": "Former manager of a business association.",
+   "historia": "He ran a southern business association through two economic crises. He knows investors and their fears.",
+   "consejos.aprobacion_baja": "Jobs are approval. Unblock a couple of big investments and it shows.",
+   "consejos.caja_baja": "For the treasury, growth before taxes. One brings the other.",
+   "consejos.congreso_dificil": "In Congress, business groups can help persuade the undecided.",
+   "consejos.equipo_dividido": "The team needs clear signals. One economic policy, not five.",
+   "consejos.buen_momento": "Time for pro-investment reforms. They go down better when the economy is growing.",
+   "roce.linea": "The Eternal Delegate wants everything decided in a union hall. Companies don't wait for union halls."
+  },
+  "as_transportista": {
+   "nombre": "The Traffic Engineer",
+   "perfil": "Urban and regional transport planner.",
+   "historia": "She designed bus routes in three cities and knows the travel time from every district. She goes everywhere by public transport.",
+   "consejos.aprobacion_baja": "Ten minutes less on the commute beats an inauguration. Fix rush hour.",
+   "consejos.caja_baja": "With no money, fix routes and traffic lights: it costs little and shows a lot.",
+   "consejos.congreso_dificil": "Every legislator wants a train for their area. Use that carefully.",
+   "consejos.equipo_dividido": "Make the team share data. Transport and Housing plan without talking to each other.",
+   "consejos.buen_momento": "Time to plan new lines. Transport projects take a decade.",
+   "roce.linea": "The Neighborhood Mapper builds houses where no bus goes. Then they ask me for the bus."
+  },
+  "as_diplomatico": {
+   "nombre": "The Career Ambassador",
+   "perfil": "Diplomat with thirty years at the foreign ministry.",
+   "historia": "He served in embassies on four continents and negotiated treaties nobody remembers and everyone uses. He writes notes by hand.",
+   "consejos.aprobacion_baja": "A good international photo helps, but don't govern from the plane.",
+   "consejos.caja_baja": "Short of money? Seek cooperation and trade deals. They open doors at no cost.",
+   "consejos.congreso_dificil": "Senators respect a bipartisan foreign policy. Consult them first.",
+   "consejos.equipo_dividido": "Abroad they see us as united or divided. Keep the team from fighting in public.",
+   "consejos.buen_momento": "A good moment for a state visit with clear goals.",
+   "roce.linea": "The Social Media Native covered a summit in a fifteen-second video. The foreign ministry took a week to fix it."
+  },
+  "as_feminista": {
+   "nombre": "The Southern Litigator",
+   "perfil": "Family-court lawyer and equality campaigner.",
+   "historia": "She practiced in family courts in La Araucanía and knows the violence that never reaches the press. She came to government to change protocols.",
+   "consejos.aprobacion_baja": "Women decide elections. Talk about care, not just numbers.",
+   "consejos.caja_baja": "If money is short, prioritize what saves lives: violence and care.",
+   "consejos.congreso_dificil": "Equality laws win votes across sectors. Use them to bring the floor together.",
+   "consejos.equipo_dividido": "A divided team listens better when everyone's work is recognized.",
+   "consejos.buen_momento": "Now you can really set up the care system.",
+   "roce.linea": "The Retired Colonel measures security in arrests. I measure it in women who make it alive to their hearing."
+  },
+  "as_agricola": {
+   "nombre": "The Dryland Farmer",
+   "perfil": "Small farmer and irrigation-users leader.",
+   "historia": "He grows wheat and vines in Maule's dryland and chairs an irrigation association. He knows more about the weather than any minister.",
+   "consejos.aprobacion_baja": "The countryside votes quietly. A visit to a rural fair is remembered for years.",
+   "consejos.caja_baja": "Short of money, help with drip irrigation: it yields more than any subsidy.",
+   "consejos.congreso_dificil": "Farm-district deputies vote together. Win them and you win a bloc.",
+   "consejos.equipo_dividido": "In the country you work with whoever is next to you. Put them to work together.",
+   "consejos.buen_momento": "Now prepare for the next drought: it will come anyway.",
+   "roce.linea": "The Grid Engineer wants solar panels on farmland. You can't eat that."
+  },
+  "as_encuestador": {
+   "nombre": "The Poll Reader",
+   "perfil": "Sociologist who reads polls and focus groups.",
+   "historia": "She ran opinion studies for fifteen years and knows when a poll is lying. She distrusts numbers that come out too round.",
+   "consejos.aprobacion_baja": "Don't look at the average: look at who left you. That group is this week's job.",
+   "consejos.caja_baja": "An empty treasury doesn't show in the polls until someone misses a payment.",
+   "consejos.congreso_dificil": "Show Congress what their voters think. It weighs more than a speech.",
+   "consejos.equipo_dividido": "Infighting shows up in the polls within three weeks. End it before then.",
+   "consejos.buen_momento": "Things are good, but the floor is lower than it looks. Don't get complacent.",
+   "roce.linea": "The Corridor Narrator believes polls only when they prove him right."
   }
  }
 }

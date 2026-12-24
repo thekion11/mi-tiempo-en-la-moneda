@@ -42,6 +42,8 @@ static func cumple(motor: MotorTurno, c: Dictionary) -> bool:
 	## ¿La partida cumple la condición `c` del catálogo, ahora?
 	var e := motor.estado
 	var esc: Dictionary = e.partido.get("escenario", {})
+	if bool(c.get("celebra", false)) and EscenarioLegitimidad.hay(esc):
+		return false  # R1-dictadura: un gobierno medido por legitimidad (el régimen militar) no da logros que celebran
 	if c.has("inicio") and String(esc.get("inicio", "campana")) != String(c["inicio"]):
 		return false
 	if c.has("modo") and not (c["modo"] if c["modo"] is Array else [c["modo"]]).any(func(m: Variant) -> bool: return _en_modo(esc, String(m))):

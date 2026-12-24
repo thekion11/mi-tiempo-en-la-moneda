@@ -101,7 +101,7 @@ func _pintar() -> void:
 		fila.add_child(nom)
 		for signo in [-1.0, 1.0]:
 			var b := Tema.boton("−" if signo < 0.0 else "+", Tema.PANEL, Tema.TEXTO, 18, 44.0)
-			b.custom_minimum_size.x = 48.0
+			Ajustes.fijar_ancho(b, 48.0)
 			var clave := String(s["clave"])
 			b.pressed.connect(func() -> void: _cambiar(clave, signo))
 			fila.add_child(b)

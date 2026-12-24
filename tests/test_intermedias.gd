@@ -85,16 +85,21 @@ func _init() -> void:
 	_check(visto.has("v1"), "ocurrió la primera vuelta")
 	_check(m.intermedias.proxima().is_empty(), "después de las votaciones no queda ninguna")
 	# la aprobación positiva ayuda: con más aprobación nacional el voto del oficialismo es mayor y nunca baja
+	# §R13: la aprobación de la región pesa con pendiente_regional; se mueven la nacional y la de la región juntas, como en el juego
 	var apr0 := m.estado.ind("aprobacion")
+	var reg0 := float(m.estado.aprobacion_regional["metropolitana"])
 	m.estado.indicadores["aprobacion"] = 70.0
+	m.estado.aprobacion_regional["metropolitana"] = 70.0
 	var alto: float = m.intermedias._ofi("metropolitana", 11, 0.0)
 	m.estado.indicadores["aprobacion"] = 30.0
+	m.estado.aprobacion_regional["metropolitana"] = 30.0
 	var bajo: float = m.intermedias._ofi("metropolitana", 11, 0.0)
-	_check(alto > bajo + 5.0, "más aprobación nacional, más voto del oficialismo (%.1f vs %.1f)" % [alto, bajo])
+	_check(alto > bajo + 5.0, "más aprobación, más voto del oficialismo (%.1f vs %.1f)" % [alto, bajo])
 	m.estado.indicadores["aprobacion"] = apr0
-	# la segunda votación de gobernador SÍ ocurre (en 2024 fueron 11 de 16 regiones): con aprobación media nadie llega al 40 % y con aprobación alta el oficialismo gana en primera vuelta
+	m.estado.aprobacion_regional["metropolitana"] = reg0
+	# la segunda votación de gobernador SÍ ocurre (en 2024 fueron 11 de 16 regiones; §R9: el candidato local hace que alguna se decida en primera, de ahí 10 y no 12): con aprobación media nadie llega al 40 % y con aprobación alta el oficialismo gana en primera vuelta
 	var fila_f: Dictionary = c["elecciones"][0]
-	for caso in [{"apr": 40.0, "seg_min": 12, "ofi_max": 0}, {"apr": 70.0, "seg_min": 0, "ofi_min": 12}]:
+	for caso in [{"apr": 40.0, "seg_min": 10, "ofi_max": 0}, {"apr": 70.0, "seg_min": 0, "ofi_min": 12}]:
 		var m3 := _gobierno(datos, 5000 + sem - 1, "codicioso")
 		for id in m3.estado.aprobacion_regional:
 			m3.estado.aprobacion_regional[id] = float(caso["apr"])

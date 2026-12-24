@@ -1,0 +1,511 @@
+{
+ "archivo": "campana_mazo.json",
+ "lista": "eventos",
+ "clave": "id",
+ "textos": {
+  "cm_feria": {
+   "titulo": "A street market is waiting for you",
+   "descripcion": "Stallholders in {region} invite you to walk the market early on Saturday. They want to talk about municipal permits and theft.",
+   "opciones.0.texto": "Go early and listen stall by stall",
+   "opciones.1.texto": "Drop by quickly for the photo",
+   "opciones.2.texto": "Send your team with flyers"
+  },
+  "cm_temporeros": {
+   "titulo": "Seasonal workers without contracts",
+   "descripcion": "In {region}, a group of seasonal farm workers stops you on the road: they work without contracts or toilets in the fields. Cameras are nearby.",
+   "opciones.0.texto": "Promise inspections if you win",
+   "opciones.1.texto": "Listen without promising anything",
+   "opciones.2.texto": "Drive on: the schedule is tight"
+  },
+  "cm_incendio": {
+   "titulo": "Wildfire nearby",
+   "descripcion": "A wildfire threatens homes in {region}. Your tour was passing nearby. Going could look like help or like exploitation.",
+   "opciones.0.texto": "Suspend the tour and go without press",
+   "opciones.1.texto": "Go with cameras to show support",
+   "opciones.2.texto": "Send a message and carry on"
+  },
+  "cm_puerto": {
+   "titulo": "Port strike",
+   "descripcion": "Port workers in {region} are on strike and ask you to take a stand. Exporters are watching too.",
+   "opciones.0.texto": "Back the workers",
+   "opciones.1.texto": "Call on both sides to talk",
+   "opciones.2.texto": "Argue that the port must keep running"
+  },
+  "cm_agua_rural": {
+   "titulo": "Water trucks",
+   "descripcion": "In a district of {region}, water arrives by truck twice a week. Residents wait for you holding empty jugs.",
+   "opciones.0.texto": "Pledge a rural drinking-water plan",
+   "opciones.1.texto": "Bring a water tank from your campaign",
+   "opciones.2.texto": "Promise to look into it"
+  },
+  "cm_estudiantes": {
+   "titulo": "A high-school sit-in",
+   "descripcion": "Students at a high school in {region} are occupying the building and invite you in to talk.",
+   "opciones.0.texto": "Go in and talk with them",
+   "opciones.1.texto": "Meet the parents outside",
+   "opciones.2.texto": "Stay away: you call for the law to be respected"
+  },
+  "cm_hospital": {
+   "titulo": "Hospital waiting list",
+   "descripcion": "Outside the hospital in {region}, patients on the waiting list show you their papers: years waiting for surgery.",
+   "opciones.0.texto": "Commit to waiting-time targets with deadlines",
+   "opciones.1.texto": "Take their details and promise to follow up",
+   "opciones.2.texto": "Talk about the reform in general"
+  },
+  "cm_mineros": {
+   "titulo": "Miners and the new mine",
+   "descripcion": "Mining unions in {region} want you to commit to local hiring at the new mine.",
+   "opciones.0.texto": "Sign their local-hiring letter",
+   "opciones.1.texto": "Commit to a round table with the company",
+   "opciones.2.texto": "Say you won't promise before knowing the project"
+  },
+  "cm_pesca": {
+   "titulo": "Fishing coves in conflict",
+   "descripcion": "Small-scale fishers in {region} welcome you at the cove: they say the quota left them without work.",
+   "opciones.0.texto": "Promise to review the fishing law",
+   "opciones.1.texto": "Offer a transition payment",
+   "opciones.2.texto": "Defend the quota on sustainability grounds"
+  },
+  "cm_ruta": {
+   "titulo": "A road promised years ago",
+   "descripcion": "In {region}, people show you a road that three governments promised to pave. Someone brought the old press clippings.",
+   "opciones.0.texto": "Promise the road with a date",
+   "opciones.1.texto": "Admit it never happened and set no date",
+   "opciones.2.texto": "Blame previous governments"
+  },
+  "cm_toma": {
+   "titulo": "Hillside settlement",
+   "descripcion": "Families in a hillside settlement in {region} ask you not to forget them: they live without power or sewage.",
+   "opciones.0.texto": "Commit to a housing plan for them",
+   "opciones.1.texto": "Visit and listen to the community leader",
+   "opciones.2.texto": "Stay away: there are open court cases"
+  },
+  "cm_bomberos": {
+   "titulo": "Fire station",
+   "descripcion": "Volunteer firefighters in a district of {region} invite you to their station: their engine is 30 years old.",
+   "opciones.0.texto": "Go and pledge an equipment fund",
+   "opciones.1.texto": "Go to say hello and take a photo",
+   "opciones.2.texto": "Send greetings on social media"
+  },
+  "cm_alcaldesa": {
+   "titulo": "A mayor from another camp",
+   "descripcion": "The mayor of a district in {region}, from another political camp, offers to tour a project together. Your campaign team hesitates.",
+   "opciones.0.texto": "Accept: governing is for everyone",
+   "opciones.1.texto": "Go, but no photo together",
+   "opciones.2.texto": "Politely decline"
+  },
+  "cm_mapuche": {
+   "titulo": "Meeting in a Mapuche community",
+   "descripcion": "A Mapuche community in {region} invites you to a trawün. They want to talk about land and the police presence.",
+   "opciones.0.texto": "Go and listen without press",
+   "opciones.1.texto": "Go with a written proposal for dialogue",
+   "opciones.2.texto": "Send a delegate"
+  },
+  "cm_sequia": {
+   "titulo": "Farmers and the drought",
+   "descripcion": "Small farmers in {region} show you dry reservoirs. They ask for irrigation and debt relief.",
+   "opciones.0.texto": "Pledge irrigation works",
+   "opciones.1.texto": "Propose rescheduling their debts",
+   "opciones.2.texto": "Talk about climate change in general"
+  },
+  "cm_frontera": {
+   "titulo": "Border crossing",
+   "descripcion": "In {region}, residents near a border crossing ask you for migration control. A migrant organization asks for the opposite.",
+   "opciones.0.texto": "Promise tighter border control",
+   "opciones.1.texto": "Propose control together with regularization",
+   "opciones.2.texto": "Stand up for migrant families"
+  },
+  "cm_teletrabajo": {
+   "titulo": "Coworking in the regional capital",
+   "descripcion": "Young entrepreneurs in {region} invite you to their coworking space: they want fast internet and less red tape.",
+   "opciones.0.texto": "Pledge regional fiber optics",
+   "opciones.1.texto": "Hold an open discussion",
+   "opciones.2.texto": "Skip the visit"
+  },
+  "cm_terremoto": {
+   "titulo": "Strong aftershock",
+   "descripcion": "A strong aftershock shakes {region} during your tour. There is no serious damage, but people are out in the streets.",
+   "opciones.0.texto": "Stay and help coordinate",
+   "opciones.1.texto": "Post a calming message",
+   "opciones.2.texto": "Go ahead with the planned rally"
+  },
+  "cm_club": {
+   "titulo": "Neighborhood football club",
+   "descripcion": "A neighborhood football club in {region} invites you to the league final. They want you to take a penalty.",
+   "opciones.0.texto": "Go and take the penalty",
+   "opciones.1.texto": "Watch from the stands without fuss",
+   "opciones.2.texto": "Send jerseys and stay away"
+  },
+  "cm_radio_local": {
+   "titulo": "Community radio",
+   "descripcion": "A community radio station in {region} offers you an hour on air with unfiltered listener calls.",
+   "opciones.0.texto": "Take the live calls",
+   "opciones.1.texto": "Accept with questions sent in advance",
+   "opciones.2.texto": "Send your spokesperson"
+  },
+  "cm_cadena_falsa": {
+   "titulo": "A fake message chain",
+   "descripcion": "A fake WhatsApp chain claims you will scrap a pension. Your social media team asks for instructions.",
+   "opciones.0.texto": "Debunk it with a video of yourself",
+   "opciones.1.texto": "Ask the media to fact-check it",
+   "opciones.2.texto": "Ignore it so as not to amplify it"
+  },
+  "cm_meme": {
+   "titulo": "You became a meme",
+   "descripcion": "A gesture of yours at a rally became a meme. Half the country is laughing; the other half doesn't get the joke.",
+   "opciones.0.texto": "Laugh at yourself and post your own version",
+   "opciones.1.texto": "Say nothing",
+   "opciones.2.texto": "Ask for respect"
+  },
+  "cm_foto_vieja": {
+   "titulo": "An old photo",
+   "descripcion": "A photo of you from twenty years ago surfaces, at a party with a businessman who is now under investigation.",
+   "opciones.0.texto": "Explain the context right away",
+   "opciones.1.texto": "Say you haven't seen him in years",
+   "opciones.2.texto": "Don't respond"
+  },
+  "cm_matinal": {
+   "titulo": "Surprise morning-show invite",
+   "descripcion": "A morning show invites you to cook live with the host tomorrow. Your campaign manager is torn.",
+   "opciones.0.texto": "Go and cook",
+   "opciones.1.texto": "Go just for the interview",
+   "opciones.2.texto": "Decline: it isn't serious"
+  },
+  "cm_encuesta_mala": {
+   "titulo": "A poll puts you third",
+   "descripcion": "A little-known poll puts you third. Newspapers highlight it and your campaign gets nervous.",
+   "opciones.0.texto": "Question the methodology",
+   "opciones.1.texto": "Say the only poll that counts is on election day",
+   "opciones.2.texto": "Double down on the ground campaign"
+  },
+  "cm_podcast": {
+   "titulo": "A popular podcast",
+   "descripcion": "A podcast with millions of listeners invites you to a long, unscripted conversation.",
+   "opciones.0.texto": "Go: three hours unscripted",
+   "opciones.1.texto": "Go for an hour with agreed topics",
+   "opciones.2.texto": "Don't go"
+  },
+  "cm_columna": {
+   "titulo": "You're offered a column",
+   "descripcion": "A newspaper offers you an opinion column the week before the election. It has to be written in one day.",
+   "opciones.0.texto": "Write it yourself",
+   "opciones.1.texto": "Have your team write it",
+   "opciones.2.texto": "Turn it down"
+  },
+  "cm_influencer": {
+   "titulo": "An influencer endorses you",
+   "descripcion": "An influencer with a big young following says she will vote for you. Some of her old videos are controversial.",
+   "opciones.0.texto": "Thank her and make a video together",
+   "opciones.1.texto": "Thank her in writing",
+   "opciones.2.texto": "Keep your distance"
+  },
+  "cm_debate_regional": {
+   "titulo": "Regional TV debate",
+   "descripcion": "Regional channels organize a debate with questions only from the regions. It clashes with your closing rally.",
+   "opciones.0.texto": "Go to the debate and move the rally",
+   "opciones.1.texto": "Join remotely",
+   "opciones.2.texto": "Keep the rally"
+  },
+  "cm_filtracion": {
+   "titulo": "Your program leaks",
+   "descripcion": "A draft of your program leaks with a proposal your team had already dropped.",
+   "opciones.0.texto": "Publish the full program now",
+   "opciones.1.texto": "Say it was a draft",
+   "opciones.2.texto": "Defend the leaked proposal"
+  },
+  "cm_transmision": {
+   "titulo": "Live stream with questions",
+   "descripcion": "Your team proposes a live stream where you answer any question for an hour.",
+   "opciones.0.texto": "Do it unfiltered",
+   "opciones.1.texto": "Do it with a moderator",
+   "opciones.2.texto": "Don't do it"
+  },
+  "cm_cuenta_falsa": {
+   "titulo": "Fake accounts in your favor",
+   "descripcion": "A journalist finds hundreds of fake accounts backing you. They aren't from your campaign, but nobody believes you.",
+   "opciones.0.texto": "Ask for an investigation and report them",
+   "opciones.1.texto": "Say you have nothing to do with it",
+   "opciones.2.texto": "Accuse the rival of setting it up"
+  },
+  "cm_rival_ataque": {
+   "titulo": "{rival} attacks you",
+   "descripcion": "{rival} says on TV that your flagship proposal has no funding. The clip circulates all morning.",
+   "opciones.0.texto": "Answer with the numbers",
+   "opciones.1.texto": "Hit back with their record",
+   "opciones.2.texto": "Don't respond and stick to your agenda"
+  },
+  "cm_rival_error": {
+   "titulo": "{rival} slips up",
+   "descripcion": "{rival} gets a figure wrong in an interview. Your team wants to seize on it.",
+   "opciones.0.texto": "Correct it respectfully",
+   "opciones.1.texto": "Make a video mocking it",
+   "opciones.2.texto": "Let it go"
+  },
+  "cm_rival_propuesta": {
+   "titulo": "{rival} copies your idea",
+   "descripcion": "{rival} presents one of your proposals from last month as their own.",
+   "opciones.0.texto": "Show you were first",
+   "opciones.1.texto": "Welcome their support for it",
+   "opciones.2.texto": "Accuse them of plagiarism"
+  },
+  "cm_rival_pacto": {
+   "titulo": "{rival} courts your allies",
+   "descripcion": "{rival} invites leaders from your own camp to join their campaign. Two have already attended the meeting.",
+   "opciones.0.texto": "Call them one by one",
+   "opciones.1.texto": "Offer them a place on your team",
+   "opciones.2.texto": "Let them go"
+  },
+  "cm_rival_gasto": {
+   "titulo": "{rival}'s spending",
+   "descripcion": "The press shows that {rival}'s campaign spends three times as much as yours on ads.",
+   "opciones.0.texto": "Ask the electoral service to review it",
+   "opciones.1.texto": "Make austerity your message",
+   "opciones.2.texto": "Borrow to match them"
+  },
+  "cm_rival_salud": {
+   "titulo": "Rumor about {rival}",
+   "descripcion": "A rumor is going around about {rival}'s health. Some on your team want to use it.",
+   "opciones.0.texto": "Publicly ask that it be respected",
+   "opciones.1.texto": "Say nothing",
+   "opciones.2.texto": "Let your team spread it"
+  },
+  "cm_jefe_comando": {
+   "titulo": "Your campaign chief resigns",
+   "descripcion": "Your campaign chief resigns over strategy differences and says so on the radio.",
+   "opciones.0.texto": "Appoint someone you trust",
+   "opciones.1.texto": "Appoint a well-known figure",
+   "opciones.2.texto": "Take charge yourself"
+  },
+  "cm_donante": {
+   "titulo": "A generous donor",
+   "descripcion": "A businessman offers a large donation, right at the legal limit. He asks for a meeting after the election.",
+   "opciones.0.texto": "Accept with no strings attached",
+   "opciones.1.texto": "Turn it down and say so",
+   "opciones.2.texto": "Accept half"
+  },
+  "cm_brigadistas": {
+   "titulo": "Unpaid volunteers",
+   "descripcion": "Your canvassers complain they weren't reimbursed for travel. They post it on social media.",
+   "opciones.0.texto": "Pay at once and apologize",
+   "opciones.1.texto": "Say it's an administrative problem",
+   "opciones.2.texto": "Meet with them"
+  },
+  "cm_franja_pelea": {
+   "titulo": "Fight over the TV slot",
+   "descripcion": "The parties in your coalition fight over minutes in the TV election slot.",
+   "opciones.0.texto": "Split it equally",
+   "opciones.1.texto": "Give it all to your candidacy",
+   "opciones.2.texto": "Split it by votes"
+  },
+  "cm_programa_cifras": {
+   "titulo": "Economists review your program",
+   "descripcion": "A group of economists says your program costs more than you claim.",
+   "opciones.0.texto": "Cut proposals to balance it",
+   "opciones.1.texto": "Defend your figures",
+   "opciones.2.texto": "Propose a tax to fund it"
+  },
+  "cm_cierre": {
+   "titulo": "Where to close the campaign",
+   "descripcion": "You need to decide where to hold the closing rally: in the capital, in a region, or in several places at once.",
+   "opciones.0.texto": "One big rally in Santiago",
+   "opciones.1.texto": "Close in the regions",
+   "opciones.2.texto": "Several small events"
+  },
+  "cm_voluntarios": {
+   "titulo": "Volunteers arrive",
+   "descripcion": "Hundreds of volunteers sign up on your website. You have to decide what they do.",
+   "opciones.0.texto": "Door-to-door in neighborhoods",
+   "opciones.1.texto": "Polling-station observers",
+   "opciones.2.texto": "Social media campaign"
+  },
+  "cm_deuda": {
+   "titulo": "Campaign debts",
+   "descripcion": "Your treasurer warns that the campaign will end in debt at this pace.",
+   "opciones.0.texto": "Cut spending",
+   "opciones.1.texto": "Keep going and count on the reimbursement",
+   "opciones.2.texto": "Hold a public fundraiser"
+  },
+  "cm_carta_partidos": {
+   "titulo": "Letter from the parties",
+   "descripcion": "The chairs of the parties backing you send a letter: they want more posts in your future team.",
+   "opciones.0.texto": "Commit posts to them",
+   "opciones.1.texto": "Say you choose your own team",
+   "opciones.2.texto": "Postpone your answer"
+  },
+  "cm_portonazo": {
+   "titulo": "Wave of carjackings",
+   "descripcion": "A wave of carjackings fills the news. Every campaign is talking about security.",
+   "opciones.0.texto": "Present a security plan",
+   "opciones.1.texto": "Talk about prevention and opportunity",
+   "opciones.2.texto": "Promise a hard line"
+  },
+  "cm_bencina": {
+   "titulo": "Petrol prices rise",
+   "descripcion": "Petrol prices rise for the fourth week running. Truckers threaten to strike.",
+   "opciones.0.texto": "Promise to freeze the fuel tax",
+   "opciones.1.texto": "Propose support for public transport",
+   "opciones.2.texto": "Explain there are no magic fixes"
+  },
+  "cm_pensiones": {
+   "titulo": "Pensions march",
+   "descripcion": "Thousands march for decent pensions. They invite you to walk with them.",
+   "opciones.0.texto": "March with them",
+   "opciones.1.texto": "Receive the leaders",
+   "opciones.2.texto": "Don't go and present your proposal"
+  },
+  "cm_cobre": {
+   "titulo": "Copper price falls",
+   "descripcion": "Copper falls sharply and analysts say the next government will have less money.",
+   "opciones.0.texto": "Scale back your program",
+   "opciones.1.texto": "Keep everything and promise growth",
+   "opciones.2.texto": "Talk about diversifying the economy"
+  },
+  "cm_colusion": {
+   "titulo": "Price-fixing case",
+   "descripcion": "A price-fixing case on a basic product comes to light. People are furious.",
+   "opciones.0.texto": "Propose prison for price-fixing",
+   "opciones.1.texto": "Call for consumer compensation",
+   "opciones.2.texto": "Wait for the courts"
+  },
+  "cm_lluvias": {
+   "titulo": "Heavy rain front",
+   "descripcion": "A weather front leaves flooded streets and power cuts in several regions.",
+   "opciones.0.texto": "Suspend campaigning for a day",
+   "opciones.1.texto": "Visit the affected areas",
+   "opciones.2.texto": "Carry on as usual"
+  },
+  "cm_corrupcion_muni": {
+   "titulo": "Municipal scandal",
+   "descripcion": "A mayor from your camp is charged with fraud. The press asks you about it at every stop.",
+   "opciones.0.texto": "Call for his resignation",
+   "opciones.1.texto": "Ask for due process to be respected",
+   "opciones.2.texto": "Propose a municipal integrity law"
+  },
+  "cm_educacion": {
+   "titulo": "School test results",
+   "descripcion": "National test results come out and the gap between rich and poor schools has grown.",
+   "opciones.0.texto": "Commit funds to public education",
+   "opciones.1.texto": "Talk about quality and teacher evaluation",
+   "opciones.2.texto": "Stay off the topic"
+  },
+  "cm_vivienda": {
+   "titulo": "Rent prices",
+   "descripcion": "A study shows rent eats up half of wages in the big cities.",
+   "opciones.0.texto": "Propose a protected-rent plan",
+   "opciones.1.texto": "Talk about building more homes",
+   "opciones.2.texto": "Say the market will adjust"
+  },
+  "cm_indep_firmas": {
+   "titulo": "Missing signatures",
+   "descripcion": "The electoral service rejects signatures for your independent candidacy. You must gather the missing ones in days.",
+   "opciones.0.texto": "Mobilize your whole team",
+   "opciones.1.texto": "Ask a friendly party for help",
+   "opciones.2.texto": "Turn it into an epic on social media"
+  },
+  "cm_propio_nombre": {
+   "titulo": "Nobody knows your party",
+   "descripcion": "A poll shows almost nobody knows the name of your new party.",
+   "opciones.0.texto": "Spend on ads with the logo",
+   "opciones.1.texto": "Campaign under your name, not the party's",
+   "opciones.2.texto": "Bet on word of mouth"
+  },
+  "cm_partido_veteranos": {
+   "titulo": "The party veterans",
+   "descripcion": "Your party's old guard want to appear in your TV slot. Polls say they cost votes.",
+   "opciones.0.texto": "Give them airtime",
+   "opciones.1.texto": "A short slot at the end",
+   "opciones.2.texto": "Leave them out"
+  },
+  "cm_r_orador": {
+   "titulo": "They ask for an impromptu speech",
+   "descripcion": "In a packed square the sound system fails and people ask you to speak anyway, without a microphone.",
+   "opciones.0.texto": "Speak from a bench without a mic",
+   "opciones.1.texto": "Wait for the sound to be fixed",
+   "opciones.2.texto": "Call off the rally"
+  },
+  "cm_r_tuitero": {
+   "titulo": "A late-night thread",
+   "descripcion": "It's three in the morning and you feel like answering all your critics in one thread.",
+   "opciones.0.texto": "Post the whole thread",
+   "opciones.1.texto": "Write it and leave it in drafts",
+   "opciones.2.texto": "Hand your phone to your team"
+  },
+  "cm_r_tecnico": {
+   "titulo": "An expert forum",
+   "descripcion": "A university hosts a technical forum on your economic program, with tough questions.",
+   "opciones.0.texto": "Go and answer in detail",
+   "opciones.1.texto": "Send your economists",
+   "opciones.2.texto": "Don't go: it doesn't win votes"
+  },
+  "cm_r_caudillo": {
+   "titulo": "Your people want to see you",
+   "descripcion": "Your supporters organize a spontaneous convoy and ask you to lead it.",
+   "opciones.0.texto": "Lead it standing in a pickup truck",
+   "opciones.1.texto": "Wave from campaign headquarters",
+   "opciones.2.texto": "Ask them to call it off"
+  },
+  "cm_r_pragmatico": {
+   "titulo": "A last-minute deal",
+   "descripcion": "A small party that isn't backing you offers to join if you include one of its proposals.",
+   "opciones.0.texto": "Close the deal tonight",
+   "opciones.1.texto": "Ask for time to think it over",
+   "opciones.2.texto": "Refuse: you won't change your program"
+  },
+  "cm_r_austero": {
+   "titulo": "Your campaign car",
+   "descripcion": "The press notices you arrive everywhere in an old car and without an escort.",
+   "opciones.0.texto": "Make austerity your trademark",
+   "opciones.1.texto": "Don't talk about it",
+   "opciones.2.texto": "Switch to a safer car"
+  },
+  "cm_cara_a_cara": {
+   "titulo": "Face to face on the street",
+   "descripcion": "An angry resident confronts you in the street as cameras roll.",
+   "opciones.0.texto": "Listen and answer calmly",
+   "opciones.1.texto": "Keep walking",
+   "opciones.2.texto": "Win him over on the spot with a speech"
+  },
+  "cm_cifra_dudosa": {
+   "titulo": "A dubious figure",
+   "descripcion": "A fact-checker says a figure in your speech is false.",
+   "opciones.0.texto": "Admit the mistake",
+   "opciones.1.texto": "Stand by the figure",
+   "opciones.2.texto": "Show the source, spreadsheets and all"
+  },
+  "cm_reunion_gremios": {
+   "titulo": "Meeting with business groups",
+   "descripcion": "Business associations ask for a private meeting before deciding whom to support.",
+   "opciones.0.texto": "Go and listen",
+   "opciones.1.texto": "Ask for it to be public",
+   "opciones.2.texto": "Negotiate concrete support"
+  },
+  "cm_v2_debate": {
+   "titulo": "Just one debate",
+   "descripcion": "For the runoff, the networks propose a single debate. {rival} wants three.",
+   "opciones.0.texto": "Accept all three",
+   "opciones.1.texto": "Just one",
+   "opciones.2.texto": "Propose one held in the regions"
+  },
+  "cm_v2_centro": {
+   "titulo": "The centrist vote",
+   "descripcion": "Centrist voters will decide the runoff. Your team debates how to reach them.",
+   "opciones.0.texto": "Moderate your message",
+   "opciones.1.texto": "Stick to your program",
+   "opciones.2.texto": "Add a centrist figure to your team"
+  },
+  "cm_v2_abstencion": {
+   "titulo": "Fear of abstention",
+   "descripcion": "It's hot and a long weekend: your team fears your voters won't turn out.",
+   "opciones.0.texto": "Organize transport to polling stations",
+   "opciones.1.texto": "Get-out-the-vote social media push",
+   "opciones.2.texto": "Trust your base"
+  },
+  "cm_v2_apoyo_ex": {
+   "titulo": "A former president backs you",
+   "descripcion": "A former president wants to campaign for you. Popular with some, rejected by others.",
+   "opciones.0.texto": "Hold a rally together",
+   "opciones.1.texto": "Thank him from a distance",
+   "opciones.2.texto": "Ask him not to appear"
+  }
+ }
+}

@@ -93,6 +93,12 @@ func _mejor(d: Dictionary, estilo: String, peor: bool) -> String:
 	return res
 
 
+func _rival(m: MotorTurno, d: Dictionary) -> Dictionary:
+	## §R9: el rival de campaña cambia con la semilla (CampanaDecisiones.rival); en el primer ciclo con escenario, el del escenario.
+	var r := m.mod.campana_dec.rival()
+	return r if not r.is_empty() else d["rival_campana"]
+
+
 func _campana(datos: Dictionary, semilla: int, modo: String, rng: RandomNumberGenerator) -> MotorTurno:
 	## Previa y campaña con el bot; el debate presidencial se responde según `modo` (mejor, peor o nada). Devuelve el motor al llegar al gobierno.
 	var m := Partida.crear(datos, semilla, _partido(datos))
@@ -101,7 +107,7 @@ func _campana(datos: Dictionary, semilla: int, modo: String, rng: RandomNumberGe
 	for _s in range(int(datos["leyes"]["hemiciclo"]["semanas_campana"])):
 		for ev in m.ultimos_eventos:
 			if ev.has("debate"):
-				_check(String(ev["debate"]["motivo"]) == "campana" and String(ev["descripcion"]).contains(String(d["rival_campana"]["nombre"])), "debate de campaña con el rival")
+				_check(String(ev["debate"]["motivo"]) == "campana" and String(ev["descripcion"]).contains(String(_rival(m, d)["nombre"])), "debate de campaña con el rival")
 				var ap := m.estado.ind("aprobacion")
 				var fin := {}
 				while modo != "nada" and not m.mod.debate.pendiente().is_empty():
@@ -167,12 +173,17 @@ func _espera_y_oportunidad(datos: Dictionary, g: Dictionary) -> void:
 	var espera := int(datos["leyes"]["cadena_debates"]["cadena"]["semanas_espera"])
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
+	# Las semanas de espera se juegan (no se pasan en blanco): con la exigencia de §R7 un gobierno que no hace nada
+	# varias semanas seguidas puede caer en crisis antes de que termine la espera, y la prueba es sobre la cadena.
 	for _s in range(espera - 1):
+		Bots.jugar_turno(m, "codicioso", rng)
 		m.terminar_turno()
 		if m.estado.etapa != "gobierno":
 			break
 		_check(not bool(m.mod.cadena.verificar()["ok"]) or m.mod.cadena.motivo() != "propia", "durante la espera no se puede pedir otra")
+	Bots.jugar_turno(m, "codicioso", rng)
 	m.terminar_turno()
+	_check(m.estado.etapa == "gobierno", "el gobierno sigue en pie tras la espera (etapa %s)" % m.estado.etapa)
 	_check(m.mod.cadena.motivo() != "propia" or bool(m.mod.cadena.verificar()["ok"]), "tras la espera se puede de nuevo")
 	# Oportunidad tras una crisis: gratis, sin espera, con su tema; vence.
 	m.mod.cadena.emitir("economia", "tecnico", "breve")

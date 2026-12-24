@@ -22,8 +22,9 @@ static func registrar(m: MotorTurno) -> void:
 	if e.etapa == "campana":
 		if e.promesas_campana.size() < int(camp["min_promesas"]):
 			base -= float(camp["penal_sin_promesas"])  # sin compromisos serías «intrascendente»: la encuesta ya lo refleja
+		base += m.mod.campana_dec.ajuste_encuesta()  # §R9: la huella de la campaña, el rival y la dificultad ya se ven en la encuesta
 		if e.ciclo > 1:
-			base += float(opo["peso_rival_voto"]) * (float(opo["rival_neutro"]) - e.ind("rival"))
+			base += m.mandato.efecto_rival_voto()
 			rival = snappedf(e.ind("rival"), 0.1)
 		umbral = snappedf(float(h["umbral_victoria_presidencial"]) + float(m.mandato.nivel()["umbral_delta"]), 0.1)
 	else:

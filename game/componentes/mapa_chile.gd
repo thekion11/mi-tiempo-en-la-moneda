@@ -22,6 +22,8 @@ var seleccion: String = "":
 			queue_redraw()
 var obras: Dictionary = {}  # id -> cantidad de obras en curso
 var obra_tipo: Dictionary = {}  # id -> ícono de la obra de la región (CapasMapa.tipo_obra, §FB #128)
+var obra_avance: Dictionary = {}  # id -> fracción (0 a 1) de su obra más avanzada: anillo del marcador (ObrasVista, ronda 12)
+var obra_hito: Dictionary = {}  # id -> true: una obra de la región cambió de etapa esta semana (onda dorada en el marcador)
 var invierno: bool = false  # junio a agosto: nieve en la cordillera (MapaDecor.capa_base, §FB #130)
 var islas: Dictionary = {}  # Rapa Nui y Juan Fernández (data/geo/regiones_mapa.json › islas): recuadros (#124)
 var bastion: String = ""
@@ -105,6 +107,7 @@ func cargar_geo(geo: Dictionary) -> void:
 
 
 func actualizar(p_valores: Dictionary, p_obras: Dictionary = {}, p_propuestas: Dictionary = {}) -> void:
+	accessibility_name = tr("Mapa de Chile por aprobación: toca una región o usa la lista de regiones")  # §R11; la descripción la pone quien sabe el orden (PantallaDia)
 	var cambios := {}
 	for id in p_valores.keys():
 		if _previos.has(id) and absf(float(p_valores[id]) - float(_previos[id])) >= 0.3:
@@ -404,7 +407,8 @@ func _notification(what: int) -> void:
 func _al_cambiar_vista() -> void:
 	if _ver_todo == null:
 		_ver_todo = Tema.boton_secundario("Ver todo", Tema.CREMA, 44)
-		_ver_todo.custom_minimum_size = Vector2(96, 44)
+		_ver_todo.custom_minimum_size.y = 44
+		Ajustes.fijar_ancho(_ver_todo, 96.0)
 		_ver_todo.pressed.connect(func() -> void: _zoom.ir_a(1.0, size * 0.5, size, self, _al_cambiar_vista))
 		add_child(_ver_todo)
 	_ver_todo.position = Vector2(8.0, size.y - 52.0)

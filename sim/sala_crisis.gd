@@ -170,6 +170,9 @@ func _abrir(t: String) -> void:
 	for ef in c["inmediato"]:
 		_m.fx.aplicar_efecto({"ind": ef["ind"], "delta": float(ef["delta"]), "alcance": "nacional"} if String(ef["ind"]) == "aprobacion" else ef, 1.0, "")
 	_m.economia.ajustar(c.get("economia", _NADA))
+	var sec: Dictionary = cfg().get("secuela", _NADA)  # §R7: toda crisis deja una secuela semanal, aunque se maneje bien
+	if not sec.is_empty():
+		(s["eco"] as Array).append([String(sec["ind"]), float(sec["delta"]) * float(_m.mod.exigencia.regla("crisis_golpe_mult", 1.0)), sem + int(sec["semanas"])])
 	_m.estado.registrar_accion("sala_crisis", {"tipo": t, "fase": "inicio"}, true)
 
 
@@ -177,6 +180,8 @@ func _decidir(idx: int, auto: bool) -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()
 	var s := _st()
 	var act: Dictionary = s["act"]
+	if act.is_empty():
+		return {"ok": false, "razon": "sin_crisis"}  # §R7: el cierre de un periodo pudo vaciar la sala
 	var t := String(act["tipo"])
 	var c := tipo(t)
 	var etapa := int(act["etapa"])
@@ -193,6 +198,10 @@ func _decidir(idx: int, auto: bool) -> Dictionary:
 		hechos.append(e2)
 	if o.has("eco"):
 		(s["eco"] as Array).append([String(o["eco"]["ind"]), float(o["eco"]["delta"]), _m.eventos.semana_abs() + int(o["eco"]["semanas"])])
+	if o.has("oculto"):  # §R12: costo que no se ve al decidir y llega «desde» semanas después (la opción tentadora se paga tarde)
+		var oc: Dictionary = o["oculto"]
+		var ini := _m.eventos.semana_abs() + int(oc["desde"])
+		(s["eco"] as Array).append([String(oc["ind"]), float(oc["delta"]) * float(_m.mod.exigencia.regla("crisis_golpe_mult", 1.0)), ini + int(oc["semanas"]), ini])
 	if o.has("marca"):
 		act["marcas"][String(o["marca"])] = true
 	var cal := int(o.get("calidad", 0))
@@ -238,11 +247,26 @@ func _cerrar(auto: bool) -> void:
 	var interior := _m.gabinete.de_ministerio("min_interior")
 	if interior != "" and (pts >= float(b["bueno"]) or pts <= float(b["malo"])):
 		_m.mod.profundidad.hecho(interior, String(cfg()["hecho_bien"] if pts >= float(b["bueno"]) else cfg()["hecho_mal"]), String(tipo(String(act["tipo"]))["nombre"]))
+	_resultado(_m, s, "bueno" if pts >= float(b["bueno"]) else ("malo" if pts <= float(b["malo"]) else "medio"))
 	var fila := {"tipo": act["tipo"], "sem": act["sem"], "pts": pts, "auto": auto, "dec": act["dec"]}
 	(s["hist"] as Array).append(fila)
 	s["bal"] = {"tipo": act["tipo"], "sem": _m.eventos.semana_abs() + int(cfg()["balance_semanas"]), "pts": pts}
 	s["act"] = {}
 	_m.estado.registrar_accion("sala_crisis", {"tipo": fila["tipo"], "fase": "cierre", "pts": pts, "auto": auto}, true)
+
+
+func _resultado(_m: MotorTurno, s: Dictionary, clave: String) -> void:
+	## §R7: el país juzga cómo se manejó la crisis (sala_crisis › resultado): bien suma algo; mal cuesta caro y deja un eco largo que puede
+	## tumbar a un gobierno débil. La dificultad agranda los golpes (regla «crisis_golpe_mult»).
+	var r: Dictionary = cfg().get("resultado", _NADA).get(clave, _NADA)
+	if r.is_empty():
+		return
+	var mult := float(_m.mod.exigencia.regla("crisis_golpe_mult", 1.0))
+	var texto := String(cfg()["resultado"]["texto_motivo"])
+	for ef in r.get("efectos", []):
+		_m.fx.sumar_ind(String(ef["ind"]), float(ef["delta"]) * (mult if float(ef["delta"]) < 0.0 else 1.0), texto)
+	if r.has("eco"):
+		(s["eco"] as Array).append([String(r["eco"]["ind"]), float(r["eco"]["delta"]) * mult, _m.eventos.semana_abs() + int(r["eco"]["semanas"])])
 
 
 func amanecer() -> void:
@@ -254,27 +278,37 @@ func amanecer() -> void:
 	var s: Variant = _m.estado.extra.get(MODULO)
 	if s != null and int(s["c"]) == _m.estado.ciclo:
 		if not (s["act"] as Dictionary).is_empty() and int(s["act"]["sem"]) < sem:
-			while not (s["act"] as Dictionary).is_empty():  # nadie decidió: cada etapa toma su opción por defecto
-				var t := String(s["act"]["tipo"])
-				_decidir(int(tipo(t)["etapas"][int(s["act"]["etapa"])]["defecto"]), true)
+			while not (_st()["act"] as Dictionary).is_empty():  # nadie decidió: cada etapa toma su opción por defecto (§R7: se relee, el cierre puede abrir otro periodo)
+				var t := String(_st()["act"]["tipo"])
+				_decidir(int(tipo(t)["etapas"][int(_st()["act"]["etapa"])]["defecto"]), true)
 		var eco: Array = s["eco"]
 		if not eco.is_empty():
 			for i in range(eco.size() - 1, -1, -1):
 				var x: Array = eco[i]
 				if sem > int(x[2]):
 					eco.remove_at(i)
-				else:
+				elif x.size() < 4 or sem >= int(x[3]):  # §R12: el costo oculto espera hasta su semana de inicio
 					_m.fx.sumar_ind(String(x[0]), float(x[1]))
-		if not (s["act"] as Dictionary).is_empty() or sem - int(s["ult"]) < int(cfg()["enfriamiento_semanas"]) or int(s["n"]) >= int(cfg()["max_por_gobierno"]):
+		if not (s["act"] as Dictionary).is_empty() or sem - int(s["ult"]) < int(cfg()["enfriamiento_semanas"]) or int(s["n"]) >= int(_m.mod.exigencia.regla("crisis_max", cfg()["max_por_gobierno"])):
 			return
 	if _m.estado.turno_actual < int(cfg()["primera_semana"]):
 		return
 	var h := Huella.mezcla32(Huella.mezcla32(_m.estado.semilla) ^ sem)  # la semana absoluta ya distingue los gobiernos de la carrera
-	if float(h % 10000) / 10000.0 >= float(cfg()["prob_semana"]):
+	if float(h % 10000) / 10000.0 >= float(cfg()["prob_semana"]) * float(_m.mod.exigencia.regla("crisis_prob_mult", 1.0)) and not _garantizada(_m, s):
 		return
 	var t2 := _elegir(h >> 16)
 	if t2 != "":
 		_abrir(t2)
+
+
+func _garantizada(_m: MotorTurno, s: Variant) -> bool:
+	## §R7: crisis seguras. Si el gobierno lleva menos de garantia.min crisis (o la regla «crisis_min» de la dificultad) y ya pasó
+	## desde_semana + n × espacio, la crisis estalla esta semana aunque el sorteo no la diera (sigue respetando meses y condición).
+	var g: Dictionary = cfg().get("garantia", _NADA)
+	if g.is_empty():
+		return false
+	var n := int(s["n"]) if s != null and int(s["c"]) == _m.estado.ciclo else 0
+	return n < int(_m.mod.exigencia.regla("crisis_min", g["min"])) and _m.estado.turno_actual >= int(g["desde_semana"]) + n * int(g["espacio"])
 
 
 func _elegir(h: int) -> String:

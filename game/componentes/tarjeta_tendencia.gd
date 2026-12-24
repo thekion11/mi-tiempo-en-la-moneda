@@ -25,7 +25,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) ->
 	et.name = "EtiquetaTendencia"
 	et.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	v.add_child(et)
-	v.add_child(Tema.etiqueta(TextosTendencia.origen(t), 13, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.etiqueta(DiscursosUI.origen_tendencia(motor, t), 13, Tema.TEXTO_SUAVE))  # la frase viral del punto de prensa, citada (ronda 13)
 	v.add_child(_medidor(Idioma.t("Ánimo de la conversación"), td.sentimiento()))
 	var p := td.prob_viral()
 	var cifras := Tema.etiqueta(Idioma.t("%s mil publicaciones · riesgo de volverse viral: %d %%") % [Tema.dec(float(td.volumen()), 0), roundi(100.0 * p)], 12,

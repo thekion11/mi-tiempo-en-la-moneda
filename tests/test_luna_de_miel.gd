@@ -126,9 +126,13 @@ func _init() -> void:
 
 	# 5. Ciclos posteriores: cada gobierno nuevo parte con luna de miel completa
 	for ciclo in [1, 2]:
-		var rng := RandomNumberGenerator.new()
-		rng.seed = 40 + ciclo
-		var g := _hasta_gobierno(datos, 40 + ciclo, rng, ciclo)
+		var g: MotorTurno = null
+		for k in range(8):  # §R13: fácil ya no se gana siempre sin hacer campaña; la prueba mira la luna de miel, no la elección
+			var rng := RandomNumberGenerator.new()
+			rng.seed = 40 + ciclo + 10 * k
+			g = _hasta_gobierno(datos, 40 + ciclo + 10 * k, rng, ciclo)
+			if g.estado.etapa == "gobierno":
+				break
 		_check(g.estado.etapa == "gobierno" and g.estado.turno_actual == 1, "ciclo %d: empezó el gobierno" % ciclo)
 		_check(is_equal_approx(LunaDeMiel.intensidad(g.estado, leyes), LunaDeMiel.intensidad(_gobierno(datos, 1, 1, "facil").estado, leyes)), "ciclo %d: luna de miel completa en la semana 1" % ciclo)
 	# tras un periodo de oposición y una nueva campaña, el gobierno vuelve a tener luna de miel

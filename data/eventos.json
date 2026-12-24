@@ -188,7 +188,7 @@
     "hora_etiqueta": "11:00",
     "peso_sorteo": 1.0,
     "titulo": "Cuenta Pública: primer año",
-    "descripcion": "El discurso ante el Congreso marca el rumbo del período.",
+    "descripcion": "1 de junio: das cuenta al Congreso Pleno del estado de la Nación (Art. 24). Después, en cadena nacional, eliges qué anuncias: lo que prometas se te recordará.",
     "votacion": null,
     "efectos_base": [
       {
@@ -234,57 +234,21 @@
     "hora_etiqueta": "11:00",
     "peso_sorteo": 1.0,
     "titulo": "Cuenta Pública: segundo año",
-    "descripcion": "1 de junio: el Presidente da cuenta al Congreso Pleno del estado de la Nación (Art. 24). ¿Qué tono elige?",
+    "descripcion": "1 de junio: das cuenta al Congreso Pleno del estado de la Nación (Art. 24). Después, en cadena nacional, eliges qué anuncias: lo que prometas se te recordará.",
     "votacion": null,
-    "efectos_base": [],
+    "efectos_base": [
+      {
+        "ind": "capital",
+        "delta": 2
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 1
+      }
+    ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#cpr_chile_2026",
     "familia": "politica",
-    "opciones": [
-      {
-        "texto": "Discurso conciliador con anuncios acotados",
-        "efectos": [
-          {
-            "ind": "aprobacion",
-            "delta": 1
-          },
-          {
-            "ind": "cohesion",
-            "delta": 1
-          }
-        ]
-      },
-      {
-        "texto": "Discurso confrontacional contra el Congreso",
-        "efectos": [
-          {
-            "ind": "capital",
-            "delta": 2
-          },
-          {
-            "ind": "cohesion",
-            "delta": -1
-          },
-          {
-            "ind": "aprobacion",
-            "delta": -0.5
-          }
-        ]
-      },
-      {
-        "texto": "Anuncios grandes con costo fiscal",
-        "efectos": [
-          {
-            "ind": "aprobacion",
-            "delta": 2
-          },
-          {
-            "ind": "fiscal",
-            "delta": -1
-          }
-        ]
-      }
-    ],
     "ceremonia": true
   },
   {
@@ -317,57 +281,21 @@
     "hora_etiqueta": "11:00",
     "peso_sorteo": 1.0,
     "titulo": "Cuenta Pública: tercer año",
-    "descripcion": "1 de junio: el Presidente da cuenta al Congreso Pleno del estado de la Nación (Art. 24). ¿Qué tono elige?",
+    "descripcion": "1 de junio: das cuenta al Congreso Pleno del estado de la Nación (Art. 24). Después, en cadena nacional, eliges qué anuncias: lo que prometas se te recordará.",
     "votacion": null,
-    "efectos_base": [],
+    "efectos_base": [
+      {
+        "ind": "capital",
+        "delta": 2
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 1
+      }
+    ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#cpr_chile_2026",
     "familia": "politica",
-    "opciones": [
-      {
-        "texto": "Discurso conciliador con anuncios acotados",
-        "efectos": [
-          {
-            "ind": "aprobacion",
-            "delta": 1
-          },
-          {
-            "ind": "cohesion",
-            "delta": 1
-          }
-        ]
-      },
-      {
-        "texto": "Discurso confrontacional contra el Congreso",
-        "efectos": [
-          {
-            "ind": "capital",
-            "delta": 2
-          },
-          {
-            "ind": "cohesion",
-            "delta": -1
-          },
-          {
-            "ind": "aprobacion",
-            "delta": -0.5
-          }
-        ]
-      },
-      {
-        "texto": "Anuncios grandes con costo fiscal",
-        "efectos": [
-          {
-            "ind": "aprobacion",
-            "delta": 2
-          },
-          {
-            "ind": "fiscal",
-            "delta": -1
-          }
-        ]
-      }
-    ],
     "ceremonia": true
   },
   {
@@ -423,57 +351,21 @@
     "hora_etiqueta": "11:00",
     "peso_sorteo": 1.0,
     "titulo": "Cuenta Pública: último año",
-    "descripcion": "1 de junio: el Presidente da cuenta al Congreso Pleno del estado de la Nación (Art. 24). ¿Qué tono elige?",
+    "descripcion": "1 de junio: das cuenta al Congreso Pleno del estado de la Nación (Art. 24). Después, en cadena nacional, eliges qué anuncias: lo que prometas se te recordará.",
     "votacion": null,
-    "efectos_base": [],
+    "efectos_base": [
+      {
+        "ind": "capital",
+        "delta": 2
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 1
+      }
+    ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#cpr_chile_2026",
     "familia": "politica",
-    "opciones": [
-      {
-        "texto": "Discurso conciliador con anuncios acotados",
-        "efectos": [
-          {
-            "ind": "aprobacion",
-            "delta": 1
-          },
-          {
-            "ind": "cohesion",
-            "delta": 1
-          }
-        ]
-      },
-      {
-        "texto": "Discurso confrontacional contra el Congreso",
-        "efectos": [
-          {
-            "ind": "capital",
-            "delta": 2
-          },
-          {
-            "ind": "cohesion",
-            "delta": -1
-          },
-          {
-            "ind": "aprobacion",
-            "delta": -0.5
-          }
-        ]
-      },
-      {
-        "texto": "Anuncios grandes con costo fiscal",
-        "efectos": [
-          {
-            "ind": "aprobacion",
-            "delta": 2
-          },
-          {
-            "ind": "fiscal",
-            "delta": -1
-          }
-        ]
-      }
-    ],
     "ceremonia": true
   },
   {
@@ -10327,7 +10219,7 @@
     "hora_etiqueta": "11:00",
     "peso_sorteo": 1.0,
     "titulo": "Reajuste del ingreso mínimo",
-    "descripcion": "Cada año el Congreso fija por ley el ingreso mínimo mensual (la Ley 21.578 lo llevó a $500.000 en julio de 2024). El monto del reajuste en el juego es ilustrativo.",
+    "descripcion": "Cada año el Congreso fija por ley el ingreso mínimo mensual (en la vida real, el reajuste de 2026 es la Ley 21.830: $553.553 desde el 1 de mayo). El monto del reajuste en el juego es ilustrativo.",
     "votacion": {
       "tipo_ley": "ley_simple",
       "origen": "camara"
@@ -10347,7 +10239,7 @@
       }
     ],
     "etapa": "gobierno",
-    "fuente": "fuentes.json#ley_21578_ingreso_minimo",
+    "fuente": "fuentes.json#ley_21830_ingreso_minimo",
     "familia": "economia"
   },
   {
@@ -10542,7 +10434,7 @@
     "hora_etiqueta": "11:00",
     "peso_sorteo": 1.0,
     "titulo": "Reajuste del ingreso mínimo",
-    "descripcion": "Cada año el Congreso fija por ley el ingreso mínimo mensual (la Ley 21.578 lo llevó a $500.000 en julio de 2024). El monto del reajuste en el juego es ilustrativo.",
+    "descripcion": "Cada año el Congreso fija por ley el ingreso mínimo mensual (la Ley 21.830 lo llevó a $553.553 en mayo de 2026). El monto del reajuste en el juego es ilustrativo.",
     "votacion": {
       "tipo_ley": "ley_simple",
       "origen": "camara"
@@ -10562,7 +10454,7 @@
       }
     ],
     "etapa": "gobierno",
-    "fuente": "fuentes.json#ley_21578_ingreso_minimo",
+    "fuente": "fuentes.json#ley_21830_ingreso_minimo",
     "familia": "economia"
   },
   {
@@ -10757,7 +10649,7 @@
     "hora_etiqueta": "11:00",
     "peso_sorteo": 1.0,
     "titulo": "Reajuste del ingreso mínimo",
-    "descripcion": "Cada año el Congreso fija por ley el ingreso mínimo mensual (la Ley 21.578 lo llevó a $500.000 en julio de 2024). El monto del reajuste en el juego es ilustrativo.",
+    "descripcion": "Cada año el Congreso fija por ley el ingreso mínimo mensual (la Ley 21.830 lo llevó a $553.553 en mayo de 2026). El monto del reajuste en el juego es ilustrativo.",
     "votacion": {
       "tipo_ley": "ley_simple",
       "origen": "camara"
@@ -10777,7 +10669,7 @@
       }
     ],
     "etapa": "gobierno",
-    "fuente": "fuentes.json#ley_21578_ingreso_minimo",
+    "fuente": "fuentes.json#ley_21830_ingreso_minimo",
     "familia": "economia"
   },
   {
@@ -10972,7 +10864,7 @@
     "hora_etiqueta": "11:00",
     "peso_sorteo": 1.0,
     "titulo": "Reajuste del ingreso mínimo",
-    "descripcion": "Cada año el Congreso fija por ley el ingreso mínimo mensual (la Ley 21.578 lo llevó a $500.000 en julio de 2024). El monto del reajuste en el juego es ilustrativo.",
+    "descripcion": "Cada año el Congreso fija por ley el ingreso mínimo mensual (la Ley 21.830 lo llevó a $553.553 en mayo de 2026). El monto del reajuste en el juego es ilustrativo.",
     "votacion": {
       "tipo_ley": "ley_simple",
       "origen": "camara"
@@ -10992,7 +10884,7 @@
       }
     ],
     "etapa": "gobierno",
-    "fuente": "fuentes.json#ley_21578_ingreso_minimo",
+    "fuente": "fuentes.json#ley_21830_ingreso_minimo",
     "familia": "economia"
   },
   {

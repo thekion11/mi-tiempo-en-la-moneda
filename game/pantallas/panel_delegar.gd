@@ -1,7 +1,7 @@
 class_name PanelDelegar
 extends RefCounted
 ## Hoja de delegación (DISENO_V2 §5): elige un ministro del gabinete, muestra su probabilidad de fallo ANTES de confirmar
-## y ejecuta la carta sin gastar movimientos. Máximo `leyes.delegacion.max_por_turno` por turno.
+## y ejecuta la carta por delegacion.costo_mov movimientos (menos que jugarla). Máximo `leyes.delegacion.max_por_turno` por turno.
 
 
 const MANO_ANCHO := 104.0  # tamaño de una carta de la mano (ManoUI.ANCHO y ALTO)
@@ -89,10 +89,13 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 		if al_cerrar.is_valid():
 			al_cerrar.call()
 	var motivo := ""
+	var costo_mov := int(motor.catalogo_leyes["delegacion"].get("costo_mov", 0))
 	if est.etapa != "gobierno":
 		motivo = Idioma.t("Solo se puede delegar en gobierno.")
 	elif est.delegadas_turno >= maximo:
 		motivo = Razones.texto({"razon": "limite_delegaciones"})
+	elif est.pa_actual < costo_mov:  # R1-equilibrio: delegar cuesta movimientos
+		motivo = Razones.texto({"razon": "pa_insuficiente", "costo": costo_mov})
 	var lista := FilasUI.col(6)
 	var elegido := [""]
 	var detalle := Tema.etiqueta("", 15 if h else 12, Tema.TEXTO, h, 600)
@@ -105,7 +108,8 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 		detalle.text = Idioma.t("%s: %d %% de fallar. %s") % [mi["alias"], roundi(p * 100.0),
 				Idioma.t("Es de su área: ejecuta mejor.") if mi["categoria_afin"] == carta["categoria"] else Idioma.t("Fuera de su área: más riesgo.")]
 		detalle.add_theme_color_override("font_color", color_riesgo(p))
-		confirmar.text = Idioma.t("Delegar con %s de riesgo") % Tema.pct_frac(p)
+		confirmar.text = Idioma.t("Delegar con %s de riesgo") % Tema.pct_frac(p) if costo_mov == 0 \
+				else Idioma.t("Delegar · %s · %s de riesgo") % [Tema.cuantos(costo_mov, Idioma.t("movimiento"), Idioma.t("movimientos")), Tema.pct_frac(p)]
 		confirmar.disabled = motivo != ""
 		for k in botones.keys():
 			var on: bool = k == id
@@ -153,7 +157,8 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 	if h:  # los dos botones en una fila al pie del cuadro
 		var pie := HBoxContainer.new()
 		pie.add_theme_constant_override("separation", 12)
-		cancelar.custom_minimum_size = Vector2(170.0, 48.0)
+		cancelar.custom_minimum_size.y = 48.0
+		Ajustes.fijar_ancho(cancelar, 170.0)
 		confirmar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		pie.add_child(cancelar)
 		pie.add_child(confirmar)

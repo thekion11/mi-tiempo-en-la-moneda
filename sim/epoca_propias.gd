@@ -8,7 +8,7 @@ extends RefCounted
 ## - Eventos genéricos de la época al final de `eventos` (EscenarioEventos): id «esc_g_…», programados en la etapa de gobierno, sin fecha
 ##   real (no son un hecho: pueden volver en otro periodo de la carrera), repartidos a lo largo del mandato (el k-ésimo de n en el día
 ##   1 + (2k + 1) × mandato / (2n)) y corridos una semana si caen en la semana de un hecho del gobierno; hasta reglas.json › max_eventos
-##   contando los hechos.
+##   contando los hechos. Una entrada con «fecha» (AAAA-MM-DD; ronda 2) va en su día, comprimido como los hechos (EpocaEventos.eventos).
 ## Determinista, sin azar ni reloj: el escenario lleva todo lo que necesita (el replay no lee data/epocas/).
 
 const PREFIJO_EVENTO := "esc_g_"  # los hechos del gobierno son «esc_» + su id (EpocaEventos): los genéricos llevan su propio prefijo
@@ -40,21 +40,35 @@ static func eventos(datos: Dictionary, cfg: Dictionary, g: Dictionary, inicio: S
 	## el escenario ya trae (sus días se evitan y cuentan para max_eventos).
 	var a := _anios(g, inicio)
 	var sel: Array = []
-	for x in (cfg.get("propias", {}) as Dictionary).get("eventos", []):
-		if hechos.size() + sel.size() < int(r.get("max_eventos", 0)) and _en_rango(x, int(a[0]), int(a[1])):
-			sel.append(x["evento"])
+	var fijos := {}  # índice en `sel` → día del mandato de su «fecha» (ronda 2: los eventos del plebiscito de 1988 van en su semana)
 	var h: Dictionary = datos["leyes"]["hemiciclo"]
 	var dur := int(h["duracion_mandato_dias"])
 	var dpt := int(h["dias_por_turno"])
+	var ce: Dictionary = cfg.get("eventos", {})
+	var d0 := EpocaEventos._dias(String(g.get("desde", inicio)), ce)
+	var dur_gob := maxi(EpocaEventos._dias(String(g.get("hasta", inicio)), ce) - d0, 1)
+	for x in (cfg.get("propias", {}) as Dictionary).get("eventos", []):
+		if hechos.size() + sel.size() < int(r.get("max_eventos", 0)) and _en_rango(x, int(a[0]), int(a[1])):
+			if x.get("fecha") is String:
+				var off := maxi(0, EpocaEventos._dias(String(x["fecha"]), ce) - d0)
+				fijos[sel.size()] = clampi((off * (dur - 1) / dur_gob if dur_gob >= dur else off) + 1, 1, dur)
+			sel.append(x["evento"])
 	var ocupados := {}
 	for ev in hechos:
 		ocupados[(int(ev["dia_objetivo"]) - 1) / dpt] = true
 	var out: Array = []
-	var n := sel.size()
-	for k in range(n):
-		var dia := 1 + (2 * k + 1) * dur / (2 * n)
+	sel = sel.slice(0, maxi(0, dur / dpt - ocupados.size()))  # R2: un gobierno de pocas semanas (calendario.fin_mandato) no trae más de uno por semana
+	var n := sel.size() - fijos.keys().filter(func(i: int) -> bool: return i < sel.size()).size()
+	var j := 0
+	for k in range(sel.size()):
+		var dia: int = fijos.get(k, 0)
+		if dia == 0:
+			dia = 1 + (2 * j + 1) * dur / (2 * n)
+			j += 1
 		while ocupados.has((dia - 1) / dpt) and dia + dpt <= dur:
 			dia += dpt
+		while ocupados.has((dia - 1) / dpt) and dia - dpt >= 1:  # al final del mandato no hay semana libre adelante: busca atrás
+			dia -= dpt
 		ocupados[(dia - 1) / dpt] = true
 		var ev: Dictionary = (sel[k] as Dictionary).duplicate(true)
 		ev["id"] = PREFIJO_EVENTO + String(ev["id"])

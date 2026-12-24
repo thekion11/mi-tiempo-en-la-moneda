@@ -137,10 +137,72 @@ func _abrir(fuente: String, ocurridos: Array, grupo: Dictionary) -> Array[Dictio
 			res = _m.mod.agendas.disparar(ocurridos, true)
 		"exterior":
 			res = _m.mod.exterior.incidente(ocurridos)
+		"reserva":  # R1-contenido: familias que casi no salían
+			res = _reserva(st(), grupo)
 		"azar":
 			var elegido := _m.eventos.director.elegir_en_cupo(grupo)
 			if not elegido.is_empty():
 				res.append(_m.eventos.aplicar_evento(elegido))
+	return res
+
+
+func hay_lugar(fuente: String, con_ficha: bool = false) -> bool:
+	## Fuentes que abren solas pero comparten las cuotas del cupo («conflicto»: movilizaciones y casos de corrupción, ronda 14): ¿puede
+	## abrirse algo hoy? Con al menos una ficha y la fuente no adelantada frente a su cuota (cuotas › fuente; sin cuota, sin límite).
+	var cu: Dictionary = cfg()["cuotas"]
+	if conflicto_abierto():
+		return false
+	var s := st()
+	if con_ficha and float(s["f"]) + float(cfg()["fichas_semana"]) < 1.0:  # lo que sale por sorteo (choques) espera una ficha, contando la de esta semana (R14-equilibrio)
+		return false
+	if not cu.has(fuente):
+		return true
+	var n: Dictionary = s["n"]
+	var total := 1.0
+	for k in n:
+		total += float(n[k])
+	return float(cu[fuente]) * total - float(n.get(fuente, 0)) > 0.0
+
+
+func conflicto_abierto() -> bool:
+	## ¿Hay un conflicto en curso? Una movilización, un caso de corrupción, un choque entre ministros esperando respuesta o una crisis de
+	## gabinete: mientras dura, no empieza otro (ritmo, ronda 14).
+	var _m: MotorTurno = _ref.get_ref()
+	return not _m.mod.movil.activa().is_empty() or not _m.mod.casos.abierto().is_empty() or not _m.mod.choques.pendiente().is_empty() \
+			or not _m.mod.crisis_gab.crisis().is_empty()
+
+
+func contar(fuente: String, fichas: int = 0) -> void:
+	## Anota en el cupo un evento de una fuente que abrió sola (hay_lugar). Si abrió antes del cupo, sus fichas se cobran con lo urgente de la
+	## semana; si abrió después (choques entre ministros), `fichas` las cobra aquí (con deuda hasta fichas_piso).
+	var s := st()
+	var n: Dictionary = s["n"]
+	n[fuente] = int(n.get(fuente, 0)) + 1
+	if fichas > 0:
+		s["f"] = maxf(float(cfg()["fichas_piso"]), float(s["f"]) - float(fichas))
+
+
+func _reserva(s: Dictionary, grupo: Dictionary) -> Array[Dictionary]:
+	## Reserva del contenido escrito que casi no salía (R1-contenido, 22-dic-2026; antes ministerio, cadenas, medios, vecinos y comisiones
+	## salían menos de una vez por mandato: el evento al azar del cupo las sorteaba entre todas). Es una fuente más del cupo compartido, con
+	## su cuota: no agrega eventos a la semana. Si pasaron `cada_semanas` desde la última, trae un evento de una familia de su `orden` (la más
+	## atrasada frente a su cuota en este gobierno primero, como _orden); si no, nada y el cupo pasa a la fuente siguiente. Estado: s.r
+	## (semana de la última) y s.rf ({familia: veces en este gobierno}).
+	var res: Array[Dictionary] = []
+	var r: Variant = cfg().get("reserva")
+	var _m: MotorTurno = _ref.get_ref()
+	var ahora := _m.eventos.semana_abs()
+	if r == null or ahora - int(s.get("r", -int(r["cada_semanas"]))) < int(r["cada_semanas"]):
+		return res
+	var nf: Dictionary = s.get("rf", {})
+	for fam in _orden(r, nf):
+		var elegido := _m.eventos.director.elegir_reserva(grupo, String(fam), float(r["mult_raiz_cadena"]))
+		if not elegido.is_empty():
+			s["r"] = ahora
+			nf[fam] = int(nf.get(fam, 0)) + 1
+			s["rf"] = nf
+			res.append(_m.eventos.aplicar_evento(elegido))
+			return res
 	return res
 
 

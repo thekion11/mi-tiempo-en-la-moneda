@@ -81,7 +81,10 @@ func _todos(datos: Dictionary) -> void:
 			if eco.has("indicadores"):
 				sembrados += 1
 				var x: Dictionary = eco["indicadores"]["inflacion"]
-				_check(serie is Dictionary and not baja and float(x["inicial"]) == float(x["media"]) and float(x["inicial"]) <= maxi, "%s: inflación sembrada de una serie verificada" % g["id"])
+				if x.has("max"):  # ronda 2: la mecánica de la época (tools/epocas_mecanicas.json) le da su propio techo (la Unidad Popular)
+					_check(float(x["max"]) > maxi and float(x["inicial"]) <= float(x["max"]) and esc.has(EscenarioMedidor.CAMPO), "%s: inflación con techo propio de la mecánica de época" % g["id"])
+				else:
+					_check(serie is Dictionary and not baja and float(x["inicial"]) == float(x["media"]) and float(x["inicial"]) <= maxi, "%s: inflación sembrada de una serie verificada" % g["id"])
 			else:
 				_check(not (serie is Dictionary) or baja or (serie as Dictionary).keys().all(func(k: Variant) -> bool: return int(String(k)) < anio), "%s: sin semilla solo si no hay serie verificada" % g["id"])
 	print("épocas: %d gobiernos, %d con inflación sembrada, %d sin informe trimestral" % [n, sembrados, sin_informe])

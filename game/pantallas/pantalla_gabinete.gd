@@ -23,7 +23,7 @@ func _ready() -> void:
 	m.add_child(v)
 	v.add_child(Tema.etiqueta("TRANSICIÓN PRESIDENCIAL", 10, Tema.ORO, true))
 	v.add_child(Tema.etiqueta("Elige a tu equipo", 24, Tema.TEXTO, true))
-	v.add_child(Tema.etiqueta("Ganaste. Antes de asumir, nombra a tus ministros: el de cada área lleva sus cartas. Ya viene completo; puedes confirmarlo así.", 12, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.etiqueta(texto_intro(motor), 12, Tema.TEXTO_SUAVE))
 	var logro_esc := LogrosEscenario.texto_nuevos(LogrosEscenario.revisar(motor))  # §FD: logros de escenario aparte (ganar la elección, época)
 	if logro_esc != "":
 		v.add_child(Tema.etiqueta(logro_esc, 12, Tema.ORO, true, 600))
@@ -33,6 +33,13 @@ func _ready() -> void:
 	sel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(sel)
 	Movimiento.escalonar(v, 0.05, 0.05)
+
+
+static func texto_intro(m: MotorTurno) -> String:
+	## R1: un escenario que empieza en el gobierno no pasó por la elección: no se le dice «Ganaste».
+	if InicioEscenario.es_gobierno(m.estado.partido.get("escenario")) and m.estado.ciclo == 1:
+		return Idioma.t("Empiezas en el gobierno. Antes de asumir, nombra a tus ministros: el de cada área lleva sus cartas. Ya viene completo; puedes confirmarlo así.")
+	return Idioma.t("Ganaste. Antes de asumir, nombra a tus ministros: el de cada área lleva sus cartas. Ya viene completo; puedes confirmarlo así.")
 
 
 func _foto_y_listo() -> void:

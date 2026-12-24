@@ -1,0 +1,2426 @@
+{
+ "nota": "§R13 (revisión del 23-dic-2026, «Variedad entre semillas: 58 → 61»): mazo de eventos de campaña con sorteo. Antes la campaña traía casi siempre los mismos 21-22 eventos (25 distintos en 12 partidas). Desde la semana «semana_desde», cada semana sin otra decisión pendiente se sortea con la semilla (prob «prob_semana») uno de estos eventos que no haya salido en la carrera, hasta «max_campana» por campaña. Los de «requiere.rasgo» solo salen si tu personaje tiene ese rasgo; las opciones con «rasgo» solo aparecen con él y llevan su insignia. «huella» son puntos de voto nacionales hasta la elección; «huella_region», puntos en la región del evento; «riesgo» es la probabilidad de que la apuesta se vuelva en contra y deje «huella_mal». Cifras ILUSTRATIVAS del juego, no estimaciones.",
+ "semana_desde": 2,
+ "prob_semana": 0.7,
+ "max_campana": 4,
+ "eventos": [
+  {
+   "id": "cm_feria",
+   "titulo": "Una feria libre te espera",
+   "descripcion": "Los feriantes de {region} te invitan a recorrer los puestos un sábado temprano. Quieren hablar del permiso municipal y de los robos.",
+   "region": true,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Ir temprano y escuchar puesto por puesto",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella_region": 1.0
+    },
+    {
+     "texto": "Pasar rápido para la foto",
+     "efectos": [],
+     "huella_region": 0.3
+    },
+    {
+     "texto": "Mandar a tu equipo con volantes",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": 1.0
+      }
+     ],
+     "huella_region": -0.4
+    }
+   ]
+  },
+  {
+   "id": "cm_temporeros",
+   "titulo": "Temporeros sin contrato",
+   "descripcion": "En {region}, un grupo de temporeros te para en la ruta: trabajan sin contrato y sin baño en el campo. Hay cámaras cerca.",
+   "region": true,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Comprometer fiscalización si ganas",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -2.0
+      }
+     ],
+     "huella_region": 1.2
+    },
+    {
+     "texto": "Escuchar sin prometer nada",
+     "efectos": [],
+     "huella_region": 0.3
+    },
+    {
+     "texto": "Seguir de largo: la agenda está apretada",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": 1.0
+      }
+     ],
+     "huella_region": -1.0
+    }
+   ]
+  },
+  {
+   "id": "cm_incendio",
+   "titulo": "Incendio forestal cerca",
+   "descripcion": "Un incendio forestal amenaza unas casas en {region}. Tu gira pasaba cerca. Ir puede verse como ayuda o como aprovechamiento.",
+   "region": true,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Suspender la gira e ir sin prensa",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -2.0
+      }
+     ],
+     "huella_region": 1.2
+    },
+    {
+     "texto": "Ir con cámaras a mostrar apoyo",
+     "efectos": [],
+     "huella_region": 1.5,
+     "riesgo": 0.45,
+     "huella_mal": -1.0
+    },
+    {
+     "texto": "Mandar un mensaje y seguir",
+     "efectos": [],
+     "huella_region": -0.3
+    }
+   ]
+  },
+  {
+   "id": "cm_puerto",
+   "titulo": "Paro portuario",
+   "descripcion": "Los trabajadores del puerto en {region} están en paro y te piden que te pronuncies. Los exportadores también te miran.",
+   "region": true,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Apoyar a los trabajadores",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": -0.2,
+     "huella_region": 1.0
+    },
+    {
+     "texto": "Pedir diálogo a las dos partes",
+     "efectos": [],
+     "huella_region": 0.4
+    },
+    {
+     "texto": "Defender que el puerto siga operando",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.3,
+     "huella_region": -0.5
+    }
+   ]
+  },
+  {
+   "id": "cm_agua_rural",
+   "titulo": "Camiones aljibe",
+   "descripcion": "En una comuna de {region} el agua llega en camión dos veces por semana. Los vecinos te esperan con bidones vacíos.",
+   "region": true,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Comprometer un plan de agua potable rural",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -2.0
+      }
+     ],
+     "huella_region": 1.3
+    },
+    {
+     "texto": "Llevar un estanque de tu comando",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella_region": 0.8,
+     "riesgo": 0.3,
+     "huella_mal": -0.4
+    },
+    {
+     "texto": "Prometer estudiarlo",
+     "efectos": [],
+     "huella_region": -0.3
+    }
+   ]
+  },
+  {
+   "id": "cm_estudiantes",
+   "titulo": "Toma en un liceo",
+   "descripcion": "Estudiantes de un liceo de {region} tienen tomado el edificio y te invitan a entrar a conversar.",
+   "region": true,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Entrar y conversar con ellos",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1.0
+      }
+     ],
+     "huella_region": 1.0,
+     "riesgo": 0.3,
+     "huella_mal": -0.8
+    },
+    {
+     "texto": "Reunirte afuera con los apoderados",
+     "efectos": [],
+     "huella_region": 0.5
+    },
+    {
+     "texto": "No ir: pides que se respete la ley",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1.0
+      }
+     ],
+     "huella": 0.2,
+     "huella_region": -0.3
+    }
+   ]
+  },
+  {
+   "id": "cm_hospital",
+   "titulo": "Lista de espera",
+   "descripcion": "Frente al hospital de {region}, pacientes en lista de espera te muestran sus papeles: años esperando una operación.",
+   "region": true,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Comprometer metas de espera con plazo",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -2.0
+      }
+     ],
+     "huella_region": 1.2
+    },
+    {
+     "texto": "Tomar sus datos y prometer seguir el caso",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella_region": 0.6
+    },
+    {
+     "texto": "Hablar de la reforma en general",
+     "efectos": [],
+     "huella_region": -0.2
+    }
+   ]
+  },
+  {
+   "id": "cm_mineros",
+   "titulo": "Mineros y la nueva faena",
+   "descripcion": "Sindicatos mineros de {region} piden que te comprometas con empleo local en la faena que se abre.",
+   "region": true,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Firmar su carta de empleo local",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1.0
+      }
+     ],
+     "huella_region": 1.0
+    },
+    {
+     "texto": "Comprometer una mesa con la empresa",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella_region": 0.6
+    },
+    {
+     "texto": "Decir que no prometes sin conocer el proyecto",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": 1.0
+      }
+     ],
+     "huella_region": -0.4
+    }
+   ]
+  },
+  {
+   "id": "cm_pesca",
+   "titulo": "Caletas en conflicto",
+   "descripcion": "Pescadores artesanales de {region} te reciben en la caleta: dicen que la cuota los dejó sin trabajo.",
+   "region": true,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Prometer revisar la ley de pesca",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -2.0
+      }
+     ],
+     "huella_region": 1.3
+    },
+    {
+     "texto": "Ofrecer un bono de transición",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": -0.1,
+     "huella_region": 0.7
+    },
+    {
+     "texto": "Defender la cuota por sustentabilidad",
+     "efectos": [],
+     "huella": 0.3,
+     "huella_region": -0.8
+    }
+   ]
+  },
+  {
+   "id": "cm_ruta",
+   "titulo": "Una ruta prometida hace años",
+   "descripcion": "En {region} te muestran una ruta que tres gobiernos prometieron pavimentar. Alguien trajo los recortes de prensa.",
+   "region": true,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Prometer la ruta con fecha",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -2.0
+      }
+     ],
+     "huella_region": 1.2,
+     "riesgo": 0.25,
+     "huella_mal": -0.5
+    },
+    {
+     "texto": "Reconocer que no se cumplió y no prometer fecha",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1.0
+      }
+     ],
+     "huella_region": 0.4
+    },
+    {
+     "texto": "Culpar a los gobiernos anteriores",
+     "efectos": [],
+     "huella": -0.1,
+     "huella_region": 0.2
+    }
+   ]
+  },
+  {
+   "id": "cm_toma",
+   "titulo": "Campamento en la ladera",
+   "descripcion": "Familias de un campamento en {region} te piden que no los olviden: viven sin luz ni alcantarillado.",
+   "region": true,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Comprometer un plan de vivienda para ellos",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -2.0
+      }
+     ],
+     "huella_region": 1.2
+    },
+    {
+     "texto": "Visitar y escuchar a la dirigenta",
+     "efectos": [],
+     "huella_region": 0.6
+    },
+    {
+     "texto": "No ir: hay causas judiciales abiertas",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1.0
+      }
+     ],
+     "huella_region": -0.6
+    }
+   ]
+  },
+  {
+   "id": "cm_bomberos",
+   "titulo": "Cuartel de bomberos",
+   "descripcion": "Los bomberos de una comuna de {region} te invitan al cuartel: el carro tiene 30 años.",
+   "region": true,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Ir y comprometer un fondo de equipamiento",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella_region": 1.0
+    },
+    {
+     "texto": "Ir a saludar y sacarte una foto",
+     "efectos": [],
+     "huella_region": 0.4
+    },
+    {
+     "texto": "Mandar un saludo por redes",
+     "efectos": [],
+     "huella_region": -0.1
+    }
+   ]
+  },
+  {
+   "id": "cm_alcaldesa",
+   "titulo": "La alcaldesa de otro sector",
+   "descripcion": "La alcaldesa de una comuna de {region}, de otro sector, te ofrece recorrer juntas una obra. Tu comando duda.",
+   "region": true,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Aceptar: gobernar es para todos",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -2.0
+      }
+     ],
+     "huella_region": 1.2
+    },
+    {
+     "texto": "Ir, pero sin foto juntas",
+     "efectos": [],
+     "huella_region": 0.4
+    },
+    {
+     "texto": "Declinar con amabilidad",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1.0
+      }
+     ],
+     "huella_region": -0.3
+    }
+   ]
+  },
+  {
+   "id": "cm_mapuche",
+   "titulo": "Encuentro en una comunidad",
+   "descripcion": "Una comunidad mapuche de {region} te invita a un trawün. Piden hablar de tierras y de la presencia policial.",
+   "region": true,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Ir y escuchar sin prensa",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella_region": 1.1
+    },
+    {
+     "texto": "Ir con una propuesta de diálogo por escrito",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1.0
+      }
+     ],
+     "huella_region": 0.9,
+     "riesgo": 0.3,
+     "huella_mal": -0.6
+    },
+    {
+     "texto": "Enviar a un delegado",
+     "efectos": [],
+     "huella_region": -0.2
+    }
+   ]
+  },
+  {
+   "id": "cm_sequia",
+   "titulo": "Agricultores y la sequía",
+   "descripcion": "Pequeños agricultores de {region} te muestran tranques secos. Piden riego y condonación de deudas.",
+   "region": true,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Comprometer obras de riego",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -2.0
+      }
+     ],
+     "huella_region": 1.2
+    },
+    {
+     "texto": "Proponer reprogramar sus deudas",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella_region": 0.7
+    },
+    {
+     "texto": "Hablar de cambio climático en general",
+     "efectos": [],
+     "huella_region": -0.3
+    }
+   ]
+  },
+  {
+   "id": "cm_frontera",
+   "titulo": "Paso fronterizo",
+   "descripcion": "En {region}, vecinos de un paso fronterizo te piden control migratorio. Una organización de migrantes pide lo contrario.",
+   "region": true,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Prometer más control en la frontera",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.1,
+     "huella_region": 1.0
+    },
+    {
+     "texto": "Proponer control con regularización",
+     "efectos": [],
+     "huella_region": 0.5
+    },
+    {
+     "texto": "Defender a las familias migrantes",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1.0
+      }
+     ],
+     "huella": 0.1,
+     "huella_region": -0.4
+    }
+   ]
+  },
+  {
+   "id": "cm_teletrabajo",
+   "titulo": "Cowork en la capital regional",
+   "descripcion": "Jóvenes emprendedores de {region} te invitan a su cowork: quieren internet rápido y menos trámites.",
+   "region": true,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Comprometer fibra óptica regional",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella_region": 0.9
+    },
+    {
+     "texto": "Hacer un conversatorio abierto",
+     "efectos": [],
+     "huella_region": 0.5
+    },
+    {
+     "texto": "Saltarte la visita",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": 1.0
+      }
+     ],
+     "huella_region": -0.3
+    }
+   ]
+  },
+  {
+   "id": "cm_terremoto",
+   "titulo": "Réplica fuerte",
+   "descripcion": "Una réplica fuerte sacude {region} mientras estás de gira. No hay daños graves, pero la gente salió a la calle.",
+   "region": true,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Quedarte y ayudar a coordinar",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella_region": 1.0
+    },
+    {
+     "texto": "Publicar un mensaje de calma",
+     "efectos": [],
+     "huella_region": 0.4
+    },
+    {
+     "texto": "Seguir con el acto programado",
+     "efectos": [],
+     "huella_region": -0.8,
+     "riesgo": 0.4,
+     "huella_mal": -0.5
+    }
+   ]
+  },
+  {
+   "id": "cm_club",
+   "titulo": "Club de barrio",
+   "descripcion": "El club de fútbol de un barrio de {region} te invita a la final del campeonato. Te piden que patees un penal.",
+   "region": true,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Ir y patear el penal",
+     "efectos": [],
+     "huella_region": 1.4,
+     "riesgo": 0.4,
+     "huella_mal": -0.6
+    },
+    {
+     "texto": "Ir a la galería sin protagonismo",
+     "efectos": [],
+     "huella_region": 0.5
+    },
+    {
+     "texto": "Mandar camisetas y no ir",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella_region": 0.2
+    }
+   ]
+  },
+  {
+   "id": "cm_radio_local",
+   "titulo": "Radio comunitaria",
+   "descripcion": "Una radio comunitaria de {region} te ofrece una hora al aire con llamadas del público, sin filtro.",
+   "region": true,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Aceptar las llamadas en vivo",
+     "efectos": [],
+     "huella_region": 1.3,
+     "riesgo": 0.35,
+     "huella_mal": -0.7
+    },
+    {
+     "texto": "Aceptar con preguntas enviadas antes",
+     "efectos": [],
+     "huella_region": 0.6
+    },
+    {
+     "texto": "Mandar a tu vocera",
+     "efectos": [],
+     "huella_region": 0.1
+    }
+   ]
+  },
+  {
+   "id": "cm_cadena_falsa",
+   "titulo": "Una cadena falsa",
+   "descripcion": "Circula por WhatsApp una cadena falsa que dice que eliminarás una pensión. Tu equipo de redes pide instrucciones.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Desmentir con un video tuyo",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.4
+    },
+    {
+     "texto": "Pedir a los medios que verifiquen",
+     "efectos": [],
+     "huella": 0.2
+    },
+    {
+     "texto": "Ignorarla para no amplificarla",
+     "efectos": [],
+     "huella": -0.3,
+     "riesgo": 0.4,
+     "huella_mal": -0.6
+    }
+   ]
+  },
+  {
+   "id": "cm_meme",
+   "titulo": "Te volviste meme",
+   "descripcion": "Un gesto tuyo en un acto se volvió meme. Medio país se ríe; la otra mitad no entiende el chiste.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Reírte de ti y subir tu versión",
+     "efectos": [],
+     "huella": 0.6,
+     "riesgo": 0.3,
+     "huella_mal": -0.4
+    },
+    {
+     "texto": "No decir nada",
+     "efectos": []
+    },
+    {
+     "texto": "Pedir respeto",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1.0
+      }
+     ],
+     "huella": -0.3
+    }
+   ]
+  },
+  {
+   "id": "cm_foto_vieja",
+   "titulo": "Una foto antigua",
+   "descripcion": "Aparece una foto tuya de hace veinte años en una fiesta con un empresario hoy investigado.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Explicar el contexto de inmediato",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.1
+    },
+    {
+     "texto": "Decir que no lo ves hace años",
+     "efectos": [],
+     "huella": -0.1,
+     "riesgo": 0.3,
+     "huella_mal": -0.6
+    },
+    {
+     "texto": "No responder",
+     "efectos": [],
+     "huella": -0.4
+    }
+   ]
+  },
+  {
+   "id": "cm_matinal",
+   "titulo": "Invitación sorpresa al matinal",
+   "descripcion": "Un matinal te invita mañana a cocinar en vivo con la animadora. Tu jefa de campaña está dividida.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Ir y cocinar",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.5,
+     "riesgo": 0.25,
+     "huella_mal": -0.3
+    },
+    {
+     "texto": "Ir solo a la entrevista",
+     "efectos": [],
+     "huella": 0.2
+    },
+    {
+     "texto": "Declinar: no es serio",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1.0
+      }
+     ],
+     "huella": -0.2
+    }
+   ]
+  },
+  {
+   "id": "cm_encuesta_mala",
+   "titulo": "Una encuesta te pone tercero",
+   "descripcion": "Una encuesta poco conocida te pone tercero. Los diarios la destacan y tu comando se pone nervioso.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Cuestionar la metodología",
+     "efectos": [],
+     "huella": -0.1,
+     "riesgo": 0.3,
+     "huella_mal": -0.3
+    },
+    {
+     "texto": "Decir que la única encuesta es la del domingo",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1.0
+      }
+     ],
+     "huella": 0.1
+    },
+    {
+     "texto": "Redoblar la campaña en terreno",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -2.0
+      }
+     ],
+     "huella": 0.5
+    }
+   ]
+  },
+  {
+   "id": "cm_podcast",
+   "titulo": "Un podcast popular",
+   "descripcion": "Un podcast con millones de escuchas te invita a una conversación larga, sin pauta.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Ir: tres horas sin pauta",
+     "efectos": [],
+     "huella": 0.7,
+     "riesgo": 0.35,
+     "huella_mal": -0.5
+    },
+    {
+     "texto": "Ir una hora con temas acordados",
+     "efectos": [],
+     "huella": 0.3
+    },
+    {
+     "texto": "No ir",
+     "efectos": [],
+     "huella": -0.1
+    }
+   ]
+  },
+  {
+   "id": "cm_columna",
+   "titulo": "Te ofrecen una columna",
+   "descripcion": "Un diario te ofrece una columna de opinión la semana antes de la elección. Hay que escribirla en un día.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Escribirla tú, de puño y letra",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.4
+    },
+    {
+     "texto": "Que la escriba tu equipo",
+     "efectos": [],
+     "huella": 0.2,
+     "riesgo": 0.2,
+     "huella_mal": -0.3
+    },
+    {
+     "texto": "Rechazarla",
+     "efectos": []
+    }
+   ]
+  },
+  {
+   "id": "cm_influencer",
+   "titulo": "Una influencer te apoya",
+   "descripcion": "Una influencer con mucho público joven declara que votará por ti. Algunos de sus videos antiguos son polémicos.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Agradecer y hacer un video juntas",
+     "efectos": [],
+     "huella": 0.7,
+     "riesgo": 0.4,
+     "huella_mal": -0.6
+    },
+    {
+     "texto": "Agradecer por escrito",
+     "efectos": [],
+     "huella": 0.3
+    },
+    {
+     "texto": "Tomar distancia",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1.0
+      }
+     ],
+     "huella": -0.1
+    }
+   ]
+  },
+  {
+   "id": "cm_debate_regional",
+   "titulo": "Debate en un canal regional",
+   "descripcion": "Los canales regionales organizan un debate solo con preguntas de regiones. El horario choca con tu acto de cierre.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Ir al debate y mover el acto",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.5
+    },
+    {
+     "texto": "Conectarte a distancia",
+     "efectos": [],
+     "huella": 0.1,
+     "riesgo": 0.3,
+     "huella_mal": -0.3
+    },
+    {
+     "texto": "Mantener el acto",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1.0
+      }
+     ],
+     "huella": -0.2
+    }
+   ]
+  },
+  {
+   "id": "cm_filtracion",
+   "titulo": "Filtran tu programa",
+   "descripcion": "Se filtra un borrador de tu programa con una propuesta que tu comando había descartado.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Publicar el programa completo ya",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.3
+    },
+    {
+     "texto": "Decir que era un borrador",
+     "efectos": [],
+     "huella": -0.1
+    },
+    {
+     "texto": "Defender la propuesta filtrada",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -2.0
+      }
+     ],
+     "huella": 0.4,
+     "riesgo": 0.4,
+     "huella_mal": -0.6
+    }
+   ]
+  },
+  {
+   "id": "cm_transmision",
+   "titulo": "Transmisión en vivo con preguntas",
+   "descripcion": "Tu equipo propone una transmisión en vivo respondiendo cualquier pregunta durante una hora.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Hacerla sin filtro",
+     "efectos": [],
+     "huella": 0.6,
+     "riesgo": 0.35,
+     "huella_mal": -0.5
+    },
+    {
+     "texto": "Hacerla con moderador",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.3
+    },
+    {
+     "texto": "No hacerla",
+     "efectos": []
+    }
+   ]
+  },
+  {
+   "id": "cm_cuenta_falsa",
+   "titulo": "Cuentas falsas a tu favor",
+   "descripcion": "Un periodista detecta cientos de cuentas falsas que te apoyan. No son de tu comando, pero nadie te cree.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Pedir una investigación y denunciarlas",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.3
+    },
+    {
+     "texto": "Decir que no tienes nada que ver",
+     "efectos": [],
+     "huella": -0.2
+    },
+    {
+     "texto": "Acusar al rival de montarlo",
+     "efectos": [],
+     "huella": 0.3,
+     "riesgo": 0.5,
+     "huella_mal": -0.8
+    }
+   ]
+  },
+  {
+   "id": "cm_rival_ataque",
+   "titulo": "{rival} te ataca",
+   "descripcion": "{rival} dice en televisión que tu propuesta estrella no tiene financiamiento. El clip circula toda la mañana.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Responder con las cifras",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.4
+    },
+    {
+     "texto": "Contraatacar con su historial",
+     "efectos": [],
+     "huella": 0.4,
+     "riesgo": 0.4,
+     "huella_mal": -0.6
+    },
+    {
+     "texto": "No responder y seguir con tu agenda",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1.0
+      }
+     ],
+     "huella": -0.2
+    }
+   ]
+  },
+  {
+   "id": "cm_rival_error",
+   "titulo": "{rival} se equivoca",
+   "descripcion": "{rival} confunde una cifra en una entrevista. Tu equipo quiere aprovecharlo.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Corregirlo con respeto",
+     "efectos": [],
+     "huella": 0.3
+    },
+    {
+     "texto": "Hacer un video burlándote",
+     "efectos": [],
+     "huella": 0.5,
+     "riesgo": 0.45,
+     "huella_mal": -0.5
+    },
+    {
+     "texto": "Dejarlo pasar",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cm_rival_propuesta",
+   "titulo": "{rival} copia tu idea",
+   "descripcion": "{rival} presenta como propia una propuesta tuya de hace un mes.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Mostrar que fuiste primero",
+     "efectos": [],
+     "huella": 0.3
+    },
+    {
+     "texto": "Celebrar que la apoye",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1.0
+      }
+     ],
+     "huella": 0.2
+    },
+    {
+     "texto": "Acusarlo de plagio",
+     "efectos": [],
+     "huella": 0.3,
+     "riesgo": 0.35,
+     "huella_mal": -0.4
+    }
+   ]
+  },
+  {
+   "id": "cm_rival_pacto",
+   "titulo": "{rival} busca tus aliados",
+   "descripcion": "{rival} invita a dirigentes de tu propio sector a su comando. Dos ya fueron a la reunión.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Llamarlos uno por uno",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -2.0
+      }
+     ],
+     "huella": 0.3
+    },
+    {
+     "texto": "Ofrecerles un lugar en tu comando",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -2.0
+      }
+     ],
+     "huella": 0.4
+    },
+    {
+     "texto": "Dejarlos ir",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1.0
+      }
+     ],
+     "huella": -0.4
+    }
+   ]
+  },
+  {
+   "id": "cm_rival_gasto",
+   "titulo": "El gasto de {rival}",
+   "descripcion": "La prensa muestra que la campaña de {rival} gasta el triple que la tuya en avisos.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Pedir al Servel que revise",
+     "efectos": [],
+     "huella": 0.2
+    },
+    {
+     "texto": "Hacer de la austeridad tu mensaje",
+     "efectos": [],
+     "huella": 0.4
+    },
+    {
+     "texto": "Endeudarte para igualar",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -3.0
+      }
+     ],
+     "huella": 0.6,
+     "riesgo": 0.3,
+     "huella_mal": -0.4
+    }
+   ]
+  },
+  {
+   "id": "cm_rival_salud",
+   "titulo": "Rumor sobre {rival}",
+   "descripcion": "Corre un rumor sobre la salud de {rival}. Algunos en tu comando quieren usarlo.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Pedir públicamente que se respete",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1.0
+      }
+     ],
+     "huella": 0.3
+    },
+    {
+     "texto": "No decir nada",
+     "efectos": []
+    },
+    {
+     "texto": "Dejar que tu equipo lo mueva",
+     "efectos": [],
+     "huella": 0.3,
+     "riesgo": 0.6,
+     "huella_mal": -1.0
+    }
+   ]
+  },
+  {
+   "id": "cm_jefe_comando",
+   "titulo": "Tu jefe de comando renuncia",
+   "descripcion": "Tu jefe de comando renuncia por diferencias de estrategia y lo dice en una radio.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Nombrar a alguien de tu confianza",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.1
+    },
+    {
+     "texto": "Nombrar a una figura conocida",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -2.0
+      }
+     ],
+     "huella": 0.4
+    },
+    {
+     "texto": "Asumir tú la conducción",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1.0
+      }
+     ],
+     "huella": -0.1
+    }
+   ]
+  },
+  {
+   "id": "cm_donante",
+   "titulo": "Un donante generoso",
+   "descripcion": "Un empresario ofrece una donación grande, justo al límite de lo legal. Pide una reunión después de la elección.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Aceptar sin compromisos",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": 2.0
+      }
+     ],
+     "huella": -0.1,
+     "riesgo": 0.3,
+     "huella_mal": -0.6
+    },
+    {
+     "texto": "Rechazarla y contarlo",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.4
+    },
+    {
+     "texto": "Aceptar la mitad",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cm_brigadistas",
+   "titulo": "Brigadistas sin pago",
+   "descripcion": "Tus brigadistas reclaman que no les pagaron la movilización. Lo publican en redes.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Pagar de inmediato y pedir disculpas",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -2.0
+      }
+     ],
+     "huella": 0.2
+    },
+    {
+     "texto": "Decir que es un problema administrativo",
+     "efectos": [],
+     "huella": -0.2
+    },
+    {
+     "texto": "Reunirte con ellos",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1.0
+      }
+     ],
+     "huella": 0.1
+    }
+   ]
+  },
+  {
+   "id": "cm_franja_pelea",
+   "titulo": "Pelea por la franja",
+   "descripcion": "Los partidos de tu coalición se pelean por los minutos de la franja electoral.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Repartir en partes iguales",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 2.0
+      }
+     ],
+     "huella": -0.1
+    },
+    {
+     "texto": "Darle todo a tu candidatura",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -3.0
+      }
+     ],
+     "huella": 0.5
+    },
+    {
+     "texto": "Repartir según votos",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.2
+    }
+   ]
+  },
+  {
+   "id": "cm_programa_cifras",
+   "titulo": "Economistas revisan tu programa",
+   "descripcion": "Un grupo de economistas dice que tu programa cuesta más de lo que dices.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Recortar propuestas para cuadrar",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.2
+    },
+    {
+     "texto": "Defender tus cifras",
+     "efectos": [],
+     "huella": 0.1,
+     "riesgo": 0.35,
+     "huella_mal": -0.4
+    },
+    {
+     "texto": "Proponer un impuesto para financiarlo",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cm_cierre",
+   "titulo": "Dónde cerrar la campaña",
+   "descripcion": "Hay que decidir dónde será el acto de cierre: en la capital, en una región o en varios lugares a la vez.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Un gran acto en Santiago",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -2.0
+      }
+     ],
+     "huella": 0.5
+    },
+    {
+     "texto": "Cierre en regiones",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.3
+    },
+    {
+     "texto": "Varios actos pequeños",
+     "efectos": [],
+     "huella": 0.2
+    }
+   ]
+  },
+  {
+   "id": "cm_voluntarios",
+   "titulo": "Llegan voluntarios",
+   "descripcion": "Cientos de voluntarios se inscriben en tu sitio. Hay que decidir qué hacen.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Puerta a puerta en los barrios",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.4
+    },
+    {
+     "texto": "Apoderados de mesa",
+     "efectos": [],
+     "huella": 0.2
+    },
+    {
+     "texto": "Campaña en redes",
+     "efectos": [],
+     "huella": 0.2
+    }
+   ]
+  },
+  {
+   "id": "cm_deuda",
+   "titulo": "Deudas de campaña",
+   "descripcion": "Tu tesorero advierte que la campaña terminará con deudas si sigue este ritmo.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Bajar el gasto",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": 1.0
+      }
+     ],
+     "huella": -0.2
+    },
+    {
+     "texto": "Seguir igual y confiar en el reembolso",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.2
+    },
+    {
+     "texto": "Hacer una colecta pública",
+     "efectos": [],
+     "huella": 0.2,
+     "riesgo": 0.3,
+     "huella_mal": -0.3
+    }
+   ]
+  },
+  {
+   "id": "cm_carta_partidos",
+   "titulo": "Carta de los partidos",
+   "descripcion": "Los presidentes de los partidos que te apoyan te mandan una carta: quieren más cupos en tu futuro equipo.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Comprometer cupos",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 2.0
+      },
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": -0.1
+    },
+    {
+     "texto": "Decir que el equipo lo eliges tú",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -2.0
+      }
+     ],
+     "huella": 0.3
+    },
+    {
+     "texto": "Postergar la respuesta",
+     "efectos": []
+    }
+   ]
+  },
+  {
+   "id": "cm_portonazo",
+   "titulo": "Ola de portonazos",
+   "descripcion": "Una ola de portonazos llena los noticieros. Todos los comandos hablan de seguridad.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Presentar un plan de seguridad",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.4
+    },
+    {
+     "texto": "Hablar de prevención y oportunidades",
+     "efectos": [],
+     "huella": 0.1
+    },
+    {
+     "texto": "Prometer mano dura",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.4,
+     "riesgo": 0.3,
+     "huella_mal": -0.3
+    }
+   ]
+  },
+  {
+   "id": "cm_bencina",
+   "titulo": "Sube la bencina",
+   "descripcion": "La bencina sube por cuarta semana. Los camioneros amenazan con un paro.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Prometer congelar el impuesto",
+     "efectos": [],
+     "huella": 0.4,
+     "riesgo": 0.3,
+     "huella_mal": -0.3
+    },
+    {
+     "texto": "Proponer apoyo al transporte público",
+     "efectos": [],
+     "huella": 0.2
+    },
+    {
+     "texto": "Explicar que no hay soluciones mágicas",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1.0
+      }
+     ],
+     "huella": -0.1
+    }
+   ]
+  },
+  {
+   "id": "cm_pensiones",
+   "titulo": "Marcha por las pensiones",
+   "descripcion": "Miles marchan por pensiones dignas. Te invitan a caminar con ellos.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Marchar con ellos",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.4
+    },
+    {
+     "texto": "Recibir a los dirigentes",
+     "efectos": [],
+     "huella": 0.2
+    },
+    {
+     "texto": "No ir y presentar tu propuesta",
+     "efectos": [],
+     "huella": 0.1
+    }
+   ]
+  },
+  {
+   "id": "cm_cobre",
+   "titulo": "Cae el precio del cobre",
+   "descripcion": "El cobre cae fuerte y los analistas dicen que el próximo gobierno tendrá menos plata.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Ajustar tu programa a la baja",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.2
+    },
+    {
+     "texto": "Mantener todo y prometer crecimiento",
+     "efectos": [],
+     "huella": 0.1,
+     "riesgo": 0.3,
+     "huella_mal": -0.3
+    },
+    {
+     "texto": "Hablar de diversificar la economía",
+     "efectos": [],
+     "huella": 0.2
+    }
+   ]
+  },
+  {
+   "id": "cm_colusion",
+   "titulo": "Caso de colusión",
+   "descripcion": "Se destapa un caso de colusión en un producto básico. La gente está furiosa.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Proponer cárcel para la colusión",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.4
+    },
+    {
+     "texto": "Pedir compensaciones a los consumidores",
+     "efectos": [],
+     "huella": 0.3
+    },
+    {
+     "texto": "Esperar lo que diga la justicia",
+     "efectos": [],
+     "huella": -0.1
+    }
+   ]
+  },
+  {
+   "id": "cm_lluvias",
+   "titulo": "Sistema frontal",
+   "descripcion": "Un sistema frontal deja calles inundadas y cortes de luz en varias regiones.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Suspender la campaña un día",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.3
+    },
+    {
+     "texto": "Ir a las zonas afectadas",
+     "efectos": [],
+     "huella": 0.3,
+     "riesgo": 0.3,
+     "huella_mal": -0.4
+    },
+    {
+     "texto": "Seguir normal",
+     "efectos": [],
+     "huella": -0.2
+    }
+   ]
+  },
+  {
+   "id": "cm_corrupcion_muni",
+   "titulo": "Escándalo en un municipio",
+   "descripcion": "Un alcalde de tu sector es formalizado por fraude. La prensa te pregunta en cada punto.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Pedir que renuncie",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -2.0
+      }
+     ],
+     "huella": 0.5
+    },
+    {
+     "texto": "Pedir que se respete el debido proceso",
+     "efectos": [],
+     "huella": -0.2
+    },
+    {
+     "texto": "Proponer una ley de probidad municipal",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.3
+    }
+   ]
+  },
+  {
+   "id": "cm_educacion",
+   "titulo": "Resultados del Simce",
+   "descripcion": "Salen los resultados de la prueba nacional y la brecha entre colegios ricos y pobres creció.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Comprometer recursos para la educación pública",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.3
+    },
+    {
+     "texto": "Hablar de calidad y evaluación docente",
+     "efectos": [],
+     "huella": 0.2
+    },
+    {
+     "texto": "No entrar en el tema",
+     "efectos": [],
+     "huella": -0.1
+    }
+   ]
+  },
+  {
+   "id": "cm_vivienda",
+   "titulo": "Precio de los arriendos",
+   "descripcion": "Un estudio muestra que el arriendo se come la mitad del sueldo en las ciudades grandes.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Proponer un plan de arriendo protegido",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.4
+    },
+    {
+     "texto": "Hablar de construir más viviendas",
+     "efectos": [],
+     "huella": 0.2
+    },
+    {
+     "texto": "Decir que el mercado se ajustará",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1.0
+      }
+     ],
+     "huella": -0.2
+    }
+   ]
+  },
+  {
+   "id": "cm_indep_firmas",
+   "titulo": "Faltan firmas",
+   "descripcion": "El Servel objeta firmas de tu candidatura independiente. Tienes que reunir las que faltan en días.",
+   "region": false,
+   "ronda": 1,
+   "requiere": {
+    "afiliacion": "independiente"
+   },
+   "opciones": [
+    {
+     "texto": "Movilizar a todo tu equipo",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -2.0
+      }
+     ],
+     "huella": 0.3
+    },
+    {
+     "texto": "Pedir ayuda a un partido amigo",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.1
+    },
+    {
+     "texto": "Hacer de esto una épica en redes",
+     "efectos": [],
+     "huella": 0.4,
+     "riesgo": 0.3,
+     "huella_mal": -0.4
+    }
+   ]
+  },
+  {
+   "id": "cm_propio_nombre",
+   "titulo": "Nadie conoce tu partido",
+   "descripcion": "Una encuesta muestra que casi nadie conoce el nombre de tu partido nuevo.",
+   "region": false,
+   "ronda": 1,
+   "requiere": {
+    "afiliacion": "propio"
+   },
+   "opciones": [
+    {
+     "texto": "Gastar en avisos con el logo",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -2.0
+      }
+     ],
+     "huella": 0.4
+    },
+    {
+     "texto": "Hacer campaña con tu nombre y no el del partido",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.3
+    },
+    {
+     "texto": "Apostar al boca a boca",
+     "efectos": [],
+     "huella": 0.1
+    }
+   ]
+  },
+  {
+   "id": "cm_partido_veteranos",
+   "titulo": "Los veteranos del partido",
+   "descripcion": "Los dirigentes históricos de tu partido quieren aparecer en tu franja. Las encuestas dicen que restan.",
+   "region": false,
+   "ronda": 1,
+   "requiere": {
+    "afiliacion": "existente"
+   },
+   "opciones": [
+    {
+     "texto": "Darles espacio",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 2.0
+      }
+     ],
+     "huella": -0.2
+    },
+    {
+     "texto": "Un espacio breve y al final",
+     "efectos": [],
+     "huella": 0.1
+    },
+    {
+     "texto": "Dejarlos fuera",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -2.0
+      }
+     ],
+     "huella": 0.3
+    }
+   ]
+  },
+  {
+   "id": "cm_r_orador",
+   "titulo": "Te piden un discurso improvisado",
+   "descripcion": "En una plaza llena, el sonido falla y la gente pide que hables igual, sin micrófono.",
+   "region": false,
+   "ronda": 1,
+   "requiere": {
+    "rasgo": "gran_orador"
+   },
+   "opciones": [
+    {
+     "texto": "Hablar a viva voz desde una banca",
+     "efectos": [],
+     "huella": 0.7,
+     "rasgo": "gran_orador"
+    },
+    {
+     "texto": "Esperar a que arreglen el sonido",
+     "efectos": [],
+     "huella": 0.1
+    },
+    {
+     "texto": "Suspender el acto",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": 1.0
+      }
+     ],
+     "huella": -0.3
+    }
+   ]
+  },
+  {
+   "id": "cm_r_tuitero",
+   "titulo": "Un hilo de madrugada",
+   "descripcion": "Son las tres de la mañana y te dan ganas de responderle a todos tus críticos en un hilo.",
+   "region": false,
+   "ronda": 1,
+   "requiere": {
+    "rasgo": "tuitero"
+   },
+   "opciones": [
+    {
+     "texto": "Publicar el hilo completo",
+     "efectos": [],
+     "huella": 0.6,
+     "riesgo": 0.5,
+     "huella_mal": -0.7,
+     "rasgo": "tuitero"
+    },
+    {
+     "texto": "Escribirlo y dejarlo en borrador",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1.0
+      }
+     ]
+    },
+    {
+     "texto": "Pasarle el teléfono a tu equipo",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.1
+    }
+   ]
+  },
+  {
+   "id": "cm_r_tecnico",
+   "titulo": "Un foro de expertos",
+   "descripcion": "Una universidad organiza un foro técnico sobre tu programa económico, con preguntas difíciles.",
+   "region": false,
+   "ronda": 1,
+   "requiere": {
+    "rasgo": "tecnico"
+   },
+   "opciones": [
+    {
+     "texto": "Ir y responder con detalle",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": 1.0
+      }
+     ],
+     "huella": 0.5,
+     "rasgo": "tecnico"
+    },
+    {
+     "texto": "Mandar a tus economistas",
+     "efectos": [],
+     "huella": 0.1
+    },
+    {
+     "texto": "No ir: no da votos",
+     "efectos": [],
+     "huella": -0.1
+    }
+   ]
+  },
+  {
+   "id": "cm_r_caudillo",
+   "titulo": "Tu gente quiere verte",
+   "descripcion": "Tus seguidores organizan una caravana espontánea y te piden que la encabeces.",
+   "region": false,
+   "ronda": 1,
+   "requiere": {
+    "rasgo": "caudillo"
+   },
+   "opciones": [
+    {
+     "texto": "Encabezarla de pie en una camioneta",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 2.0
+      }
+     ],
+     "huella": 0.5,
+     "riesgo": 0.3,
+     "huella_mal": -0.4,
+     "rasgo": "caudillo"
+    },
+    {
+     "texto": "Saludar desde el comando",
+     "efectos": [],
+     "huella": 0.1
+    },
+    {
+     "texto": "Pedir que la suspendan",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cm_r_pragmatico",
+   "titulo": "Un acuerdo de última hora",
+   "descripcion": "Un partido pequeño que no te apoya ofrece sumarse si incluyes una de sus propuestas.",
+   "region": false,
+   "ronda": 1,
+   "requiere": {
+    "rasgo": "pragmatico"
+   },
+   "opciones": [
+    {
+     "texto": "Cerrar el acuerdo esta misma noche",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": 1.0
+      }
+     ],
+     "huella": 0.5,
+     "rasgo": "pragmatico"
+    },
+    {
+     "texto": "Pedir tiempo para pensarlo",
+     "efectos": [],
+     "huella": 0.1
+    },
+    {
+     "texto": "Rechazar: no cambias tu programa",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1.0
+      }
+     ],
+     "huella": -0.1
+    }
+   ]
+  },
+  {
+   "id": "cm_r_austero",
+   "titulo": "Tu auto de campaña",
+   "descripcion": "La prensa nota que llegas a todos lados en un auto viejo y sin escolta.",
+   "region": false,
+   "ronda": 1,
+   "requiere": {
+    "rasgo": "austero"
+   },
+   "opciones": [
+    {
+     "texto": "Hacer de la austeridad tu sello",
+     "efectos": [],
+     "huella": 0.5,
+     "rasgo": "austero"
+    },
+    {
+     "texto": "No hablar del tema",
+     "efectos": [],
+     "huella": 0.1
+    },
+    {
+     "texto": "Cambiarlo por uno más seguro",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cm_cara_a_cara",
+   "titulo": "Cara a cara en la calle",
+   "descripcion": "Un vecino molesto te encara en plena calle y las cámaras graban.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Escucharlo y responder con calma",
+     "efectos": [],
+     "huella": 0.3
+    },
+    {
+     "texto": "Seguir caminando",
+     "efectos": [],
+     "huella": -0.3
+    },
+    {
+     "texto": "Convencerlo ahí mismo con un discurso",
+     "efectos": [],
+     "huella": 0.6,
+     "rasgo": "gran_orador"
+    }
+   ]
+  },
+  {
+   "id": "cm_cifra_dudosa",
+   "titulo": "Una cifra dudosa",
+   "descripcion": "Un verificador de datos dice que una cifra de tu discurso es falsa.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Reconocer el error",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.2
+    },
+    {
+     "texto": "Insistir en la cifra",
+     "efectos": [],
+     "huella": -0.1,
+     "riesgo": 0.4,
+     "huella_mal": -0.4
+    },
+    {
+     "texto": "Mostrar la fuente con planillas y todo",
+     "efectos": [],
+     "huella": 0.5,
+     "rasgo": "tecnico"
+    }
+   ]
+  },
+  {
+   "id": "cm_reunion_gremios",
+   "titulo": "Reunión con los gremios",
+   "descripcion": "Los gremios empresariales piden una reunión reservada antes de definir su apoyo.",
+   "region": false,
+   "ronda": 1,
+   "opciones": [
+    {
+     "texto": "Ir y escuchar",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.2
+    },
+    {
+     "texto": "Pedir que sea pública",
+     "efectos": [],
+     "huella": 0.2
+    },
+    {
+     "texto": "Negociar un apoyo concreto",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": 1.0
+      }
+     ],
+     "huella": 0.4,
+     "rasgo": "pragmatico"
+    }
+   ]
+  },
+  {
+   "id": "cm_v2_debate",
+   "titulo": "Un solo debate",
+   "descripcion": "Para la segunda vuelta, los canales proponen un solo debate. {rival} quiere tres.",
+   "region": false,
+   "ronda": 2,
+   "opciones": [
+    {
+     "texto": "Aceptar los tres",
+     "efectos": [],
+     "huella": 0.4,
+     "riesgo": 0.35,
+     "huella_mal": -0.5
+    },
+    {
+     "texto": "Solo uno",
+     "efectos": []
+    },
+    {
+     "texto": "Proponer uno en regiones",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.2
+    }
+   ]
+  },
+  {
+   "id": "cm_v2_centro",
+   "titulo": "El voto de centro",
+   "descripcion": "Los votantes de centro decidirán la segunda vuelta. Tu comando discute cómo hablarles.",
+   "region": false,
+   "ronda": 2,
+   "opciones": [
+    {
+     "texto": "Moderar tu discurso",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -2.0
+      }
+     ],
+     "huella": 0.5
+    },
+    {
+     "texto": "Mantener tu programa",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1.0
+      }
+     ]
+    },
+    {
+     "texto": "Sumar una figura de centro a tu equipo",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -2.0
+      }
+     ],
+     "huella": 0.4
+    }
+   ]
+  },
+  {
+   "id": "cm_v2_abstencion",
+   "titulo": "Miedo a la abstención",
+   "descripcion": "Hace calor y es fin de semana largo: tu comando teme que tus votantes no vayan a votar.",
+   "region": false,
+   "ronda": 2,
+   "opciones": [
+    {
+     "texto": "Organizar transporte a los locales",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -2.0
+      }
+     ],
+     "huella": 0.4
+    },
+    {
+     "texto": "Campaña en redes para ir a votar",
+     "efectos": [],
+     "huella": 0.2
+    },
+    {
+     "texto": "Confiar en tu base",
+     "efectos": [],
+     "huella": -0.1
+    }
+   ]
+  },
+  {
+   "id": "cm_v2_apoyo_ex",
+   "titulo": "Un expresidente te apoya",
+   "descripcion": "Un expresidente quiere salir a apoyarte. Es popular en unos sectores y rechazado en otros.",
+   "region": false,
+   "ronda": 2,
+   "opciones": [
+    {
+     "texto": "Hacer un acto juntos",
+     "efectos": [],
+     "huella": 0.4,
+     "riesgo": 0.35,
+     "huella_mal": -0.4
+    },
+    {
+     "texto": "Agradecer el apoyo a distancia",
+     "efectos": [],
+     "huella": 0.1
+    },
+    {
+     "texto": "Pedirle que no aparezca",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1.0
+      }
+     ],
+     "huella": 0.1
+    }
+   ]
+  }
+ ]
+}

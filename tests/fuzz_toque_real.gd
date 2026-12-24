@@ -137,8 +137,9 @@ func _modo(emulacion: bool, n: int, semilla: int) -> void:
 				var encima := _carta_en(dia, _punto(c))
 				var id_c := str(c.carta.get("id", "?"))
 				var id_encima := str(encima.carta.get("id", "?")) if encima != null else "-"
+				var tapada := _modal(dia)  # §R10: un evento con decisión abierto tapa la mano; el toque cae sobre sus opciones (es lo esperado)
 				await _tocar(_punto(c))
-				if id_encima == id_c or not emulacion:  # si la elegida (más grande) tapa el punto, el toque cae sobre ella y la juega: es lo esperado
+				if (id_encima == id_c or not emulacion) and not tapada:  # si la elegida (más grande) tapa el punto, el toque cae sobre ella y la juega: es lo esperado
 					_check(est.entradas.size() == e0 and est.pa_actual == pa0, "%s op %d: un toque sobre una carta no elegida jugó o gastó movimientos (entradas +%d, pa %d->%d; encima %s, carta %s)" % [ctx, i, est.entradas.size() - e0, pa0, est.pa_actual, id_encima, id_c])
 				if emulacion and id_encima == id_c and sel0 == dia._sel and not dia._zona_panel.visible and not _modal(dia):  # con un panel u overlay (evento, ficha) abierto la mano queda tapada
 					_check(false, "%s op %d: el toque no eligió la carta %s (sel %d->%d, mano %d)" % [ctx, i, id_c, sel0, dia._sel, est.mano.size()])
@@ -266,8 +267,9 @@ func _modo(emulacion: bool, n: int, semilla: int) -> void:
 				_check(est.entradas.size() - e0 <= 1, "%s op %d: pausa a mitad de un toque generó %d entradas" % [ctx, i, est.entradas.size() - e0])
 			6:  # tocar el mapa o «Terminar semana»
 				if rng.randf() < 0.7 or est.pa_actual > 0:
+					var tapado := _modal(dia)  # §R10: con un evento abierto el toque cae sobre él, no sobre el mapa
 					await _tocar(dia._mapa.get_global_rect().get_center())
-					_check(est.entradas.size() == e0 and est.pa_actual == pa0, "%s op %d: tocar el mapa jugó o gastó movimientos" % [ctx, i])
+					_check(tapado or (est.entradas.size() == e0 and est.pa_actual == pa0), "%s op %d: tocar el mapa jugó o gastó movimientos" % [ctx, i])
 				else:
 					await _tocar(dia._btn_jugar.get_global_rect().get_center())
 					await _cuadros(4)

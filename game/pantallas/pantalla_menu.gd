@@ -4,7 +4,8 @@ extends Control
 signal nueva
 signal continuar
 signal repetir
-signal desafio(partido: Dictionary, semilla: int)  # desafío de la semana (idea 8 del dueño)
+signal desafio(partido: Dictionary, semilla: int)  # desafío de la semana (idea 8 del dueño) y modo historia (ronda 13): partido escrito y semilla fija
+signal gobernar  # R2-interfaz: «Saltar al gobierno», partida que empieza en la semana 1 de gobierno (InicioRapido)
 signal muestra  # Fondo Audiovisual, punto 2: partida de muestra en el año 3 (PartidaMuestra)
 
 var hay_guardado: bool = false
@@ -49,7 +50,8 @@ func _ready() -> void:
 	col.add_child(marca)
 	col.add_child(Tema.etiqueta_corta("Mis Años\nen La Moneda", 46, Tema.TEXTO, true))  # 46 pt: no necesita crecer con «Texto grande»
 	col.add_child(_cinta())
-	col.add_child(Tema.etiqueta("Funda tu partido, gana la elección y gobierna cuatro años, una semana por turno.", 14, Tema.TEXTO_SUAVE))
+	if not Tema.pantalla_baja():  # teléfono bajo: la fila del modo historia (ronda 13) ocupa su lugar y el aviso legal sigue a la vista
+		col.add_child(Tema.etiqueta("Funda tu partido, gana la elección y gobierna cuatro años, una semana por turno.", 14, Tema.TEXTO_SUAVE))
 	var esp := Control.new()
 	esp.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.add_child(esp)
@@ -76,6 +78,16 @@ func _ready() -> void:
 			c.add_theme_stylebox_override(e, Tema.caja_degradada(Color("#1B4F78") if e == "normal" else Color("#22608F"), Color("#0F2F4A"), 25, Color("#4C84AE"), 2))
 		c.pressed.connect(func() -> void: continuar.emit())
 		col.add_child(c)
+	var mh := Tema.boton_secundario(Idioma.t("Modo historia: un año con objetivos"), Tema.ORO)  # ronda 13 («Súmalas todas»): escenarios de un año
+	mh.name = "ModoHistoria"
+	mh.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mh.pressed.connect(func() -> void:
+		var ph := PantallaHistoria.new()
+		ph.datos = datos
+		ph.hay_guardado = hay_guardado
+		ph.jugar.connect(func(p: Dictionary, s: int) -> void: desafio.emit(p, s))  # misma vía que el desafío: partido escrito y semilla fija
+		add_child(ph))
+	col.add_child(mh)
 	var rp := Tema.boton_secundario(tr("Partida rápida (como la última vez)") if hay_ultima else tr("Partida rápida"))
 	rp.pressed.connect(func() -> void: repetir.emit())
 	rp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -99,36 +111,35 @@ func _ready() -> void:
 	var fila_ds := HBoxContainer.new()  # el desafío y la partida de muestra comparten fila: el menú cabe en teléfonos bajos con letra grande
 	fila_ds.add_theme_constant_override("separation", 8)
 	fila_ds.add_child(ds)
-	if PartidaMuestra.disponible():  # Fondo Audiovisual, punto 2: el jurado ve el año 3 sin jugar 130 semanas; no toca la partida del jugador
-		var pm := Tema.boton_secundario(tr("Muestra: año 3"), Tema.CREMA)
-		pm.name = "PartidaMuestra"
-		pm.tooltip_text = tr("Partida de muestra (año 3)")
-		pm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		pm.pressed.connect(func() -> void: muestra.emit())
-		fila_ds.add_child(pm)
+	var gob := Tema.boton_secundario(tr("Saltar al gobierno"), Tema.ORO)  # R2-interfaz: sin campaña, en La Moneda desde el 11 de marzo de 2026 (InicioRapido)
+	gob.name = "SaltarGobierno"
+	gob.tooltip_text = tr("Empieza el 11 de marzo de 2026 en La Moneda, con un partido de centro y el gabinete por confirmar.")
+	gob.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gob.pressed.connect(func() -> void: gobernar.emit())
+	fila_ds.add_child(gob)
 	col.add_child(fila_ds)
 	var grilla := GridContainer.new()
-	grilla.columns = 2
+	grilla.columns = 3  # R2-interfaz: «Extras» pasó a esta fila para dejar sitio a «Saltar al gobierno»
 	grilla.add_theme_constant_override("h_separation", 8)
 	grilla.add_theme_constant_override("v_separation", 8)
 	var acciones := [
-		[tr("Cartera de proyectos"), Tema.CREMA, func() -> void: add_child(PantallaCartera.crear(datos))],
-		[tr("Informe de prueba"), Tema.TEXTO_SUAVE, func() -> void: add_child(PantallaInforme.crear())],
 		[tr("Ajustes"), Tema.TEXTO_SUAVE, func() -> void: add_child(PantallaAjustes.new())],
 		[tr("Créditos"), Tema.TEXTO_SUAVE, _mostrar_creditos],
+		[tr("Extras"), Tema.CREMA, func() -> void: add_child(MenuExtras.crear(MenuExtras.opciones(self, datos, PartidaMuestra.disponible(), OS.is_debug_build() and not ModoCaptura.activo)))],  # R1: muestra del año 3, cartera e informe de prueba
 	]
-	if ModoCaptura.activo:  # Fondo Audiovisual, punto 3: el video no muestra herramientas de prueba
-		acciones = acciones.filter(func(a: Array) -> bool: return String(a[0]) != tr("Informe de prueba"))
 	for a in acciones:
 		var b := Tema.boton_secundario(String(a[0]), a[1])
+		if String(a[0]) == tr("Extras"):
+			b.name = "Extras"  # las pruebas y el recorrido lo buscan por nombre
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(a[2])
 		grilla.add_child(b)
 	col.add_child(grilla)
 	col.add_child(Tema.etiqueta(AVISO_FICCION, 10, Tema.TEXTO_SUAVE))  # siempre visible y pequeño (ronda 9, punto 8)
+	if Ajustes.ofrecer_musica():
+		add_child(OfertaMusica.crear())  # R2-interfaz: en Android, la primera vez, ofrece encender la música
 	Movimiento.escalonar(col, 0.05, 0.045)
 	Movimiento.halo(n)
-	PrimeraVez.bienvenida(self, func() -> void: nueva.emit())  # #84: primera apertura: la asistente saluda y dice la meta
 
 
 func _cinta() -> Control:

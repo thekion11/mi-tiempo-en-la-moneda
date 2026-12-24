@@ -37,7 +37,7 @@ func _puntaje(tramo: String) -> int:
 
 
 func _base(etapa: String, semilla: int = 31) -> MotorTurno:
-	## Periodo cerrado «neutro»: aprobación 50 en todo el país, caja 50, la mitad de 4 promesas, sin leyes ni obras ni sobresaltos,
+	## Periodo cerrado «neutro»: aprobación 50 en todo el país, caja 20 (§R13: entre «endeudado» y «austero»), la mitad de 4 promesas, sin leyes ni obras ni sobresaltos,
 	## tramo «sin huella». Así el final es «transicion» y cada receta mueve un solo eje.
 	var m := AyudaV2.gobierno(datos, semilla)
 	var e := m.estado
@@ -47,7 +47,7 @@ func _base(etapa: String, semilla: int = 31) -> MotorTurno:
 	e.extra.erase("empresas_prop")
 	e.extra.erase("mandatos_seguidos")
 	_aprobacion(m, 50.0)
-	e.indicadores["fiscal"] = 50.0
+	e.indicadores["fiscal"] = 20.0
 	e.indicadores["cohesion"] = 60.0
 	e.promesas_campana.clear()
 	for i in range(4):
@@ -86,6 +86,11 @@ func _receta(id: String) -> MotorTurno:
 		L[String(f["id"])] = f
 	var umbral := float(datos["leyes"]["hemiciclo"]["umbral_victoria_presidencial"])
 	match id:
+		"derrota_primarias":  # §R13: tu partido eligió a otro candidato
+			var m := _base("derrota_electoral")
+			m.estado.ultima_eleccion = {"primarias": true, "umbral": 50.0, "voto_final": 44.0, "retador": "Daniela Fuenzalida Rojas"}
+			m.estado.resultado_final = {"motivo": "derrota_electoral", "primarias": true, "voto_final": 44.0, "puntaje": 0}
+			return m
 		"derrota_estrecha", "derrota":
 			var m := _base("derrota_electoral")
 			m.estado.ultima_eleccion = {"umbral": umbral}

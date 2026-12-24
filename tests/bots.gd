@@ -4,7 +4,12 @@ extends RefCounted
 
 static var usar_presupuesto: bool = false  # solo la medición (tests/informe_balas.gd): asigna el mayor extra posible a cada ministerio con proyectos
 static var austero: bool = false  # solo la medición del superávit (tests/informe_superavit.gd): en gobierno no juega cartas que restan caja
+static var posponer_todo: bool = false  # solo la medición (§R12): pospone todas las consultas de ministros
+static var responder_siempre: bool = false  # solo la medición (§R12): responde toda consulta que pueda pagar
 static var usar_balas: bool = false  # solo la medición de balance (tests/informe_balas.gd): el bot usa las balas de plata «siempre que puede»
+static var sin_extras_semanales: bool = false  # solo la ablación de tests/test_bandas_equilibrio.gd: el completo arma su coalición pero no delega, ni hace internos, ni publica
+const PROB_MIN_AGENDA := 0.6  # R1-equilibrio: probabilidad mínima de aprobación para presentar por la agenda
+const RESERVA_CAPITAL := 35.0  # R1-equilibrio: capital bajo el cual un bot competente no gasta en internos
 const PESOS := {"rival": -0.6, "aprobacion": 1.0, "capital": 0.5, "cohesion": 0.4, "fiscal": 0.6, "riesgo_ejecucion": -0.5, "viviendas_anio": 0.0002}
 
 
@@ -29,6 +34,14 @@ static func _valor(carta: Dictionary, estado: EstadoSimulacion) -> float:
 	if carta.has("obra"):
 		v *= 0.5  # la aprobación de una obra llega tarde (a su inauguración)
 	return v
+
+
+static func _valor_ley(motor: MotorTurno, carta: Dictionary, v: float) -> float:
+	## R1-equilibrio (22-dic-2026): un proyecto de ley rinde según la probabilidad de que el Congreso lo apruebe (la interfaz la muestra)
+	## y, si cae, cuesta capital. El jugador competente lo pesa; antes los bots presentaban todo a ciegas.
+	var pr := motor.legal.prob_aprobacion(motor.estado, String(carta["requisitos"]["ley"]))
+	var p := float(pr["senado"]) * float(pr["camara"])
+	return v * p - (1.0 - p) * float(PESOS["capital"]) * float(motor.catalogo_leyes["congreso"]["penal_capital_rechazo"]) / float(carta["costo_pa"])
 
 
 static func _valor_opcion(op: Dictionary) -> float:
@@ -62,19 +75,49 @@ static func _opcion(ev: Dictionary, politica: String, rng: RandomNumberGenerator
 	return mejor
 
 
+static func _prob_ley(motor: MotorTurno, tipo_ley: String) -> float:
+	var p := motor.legal.prob_aprobacion(motor.estado, tipo_ley)
+	return float(p["senado"]) * float(p["camara"])
+
+
+static func _sala_mejor(motor: MotorTurno, act: Dictionary, libres: Array[int]) -> int:
+	## §R7: en la sala de crisis el bot no conoce la calidad de cada opción (el jugador tampoco la ve): elige la de mejor efecto
+	## inmediato a la vista, más lo que anuncia su eco. Antes elegía la primera, que en los datos siempre es la mejor.
+	var ops: Array = motor.mod.sala.tipo(String(act["tipo"]))["etapas"][int(act["etapa"])]["opciones"]
+	var mejor := libres[0]
+	var mejor_v := -1.0e9
+	for i in libres:
+		var o: Dictionary = ops[i]
+		var v := 0.0
+		for ef in o["efectos"]:
+			v += float(PESOS.get(ef["ind"], 0.0)) * float(ef["delta"])
+		if o.has("eco"):
+			v += float(PESOS.get(o["eco"]["ind"], 0.0)) * float(o["eco"]["delta"]) * float(o["eco"]["semanas"])
+		if v > mejor_v:
+			mejor_v = v
+			mejor = i
+	return mejor
+
+
 static func _legislar(motor: MotorTurno) -> void:
+	## R1-equilibrio: presenta con urgencia suma solo si le queda capital sobre la reserva, y pesa la probabilidad de aprobación
+	## (como _valor_ley); antes presentaba a ciegas cada semana y se quedaba sin capital.
+	var urg := "suma" if motor.estado.ind("capital") >= RESERVA_CAPITAL + 2.0 * float(motor.agenda.urgencia("suma")["costo_capital"]) + 20.0 else "simple"  # la urgencia solo con capital de sobra
 	var mejor := ""
 	var mejor_v := 0.0
 	for e in motor.agenda.agenda_catalogo():
 		var c: Dictionary = motor._cartas_por_id[e["carta_id"]]
 		if not motor.legal.presupuesto(c["efectos"], motor.estado).is_empty():
 			continue  # sin caja fiscal no se presenta
-		var v := _valor(c, motor.estado)
+		var p := motor.agenda.prob_estimada(String(c["requisitos"]["ley"]), motor.agenda.urgencia(urg))
+		if p < PROB_MIN_AGENDA:
+			continue  # el panel muestra la probabilidad: un proyecto que probablemente cae no se presenta
+		var v := _valor(c, motor.estado) * p - (1.0 - p) * float(PESOS["capital"]) * float(motor.catalogo_leyes["congreso"]["penal_capital_rechazo"]) / float(c["costo_pa"])
 		if v > mejor_v and int(e["costo_mov"]) <= motor.estado.pa_actual:
 			mejor_v = v
 			mejor = String(e["carta_id"])
 	if mejor != "":
-		motor.agenda.presentar(mejor, "suma")
+		motor.agenda.presentar(mejor, urg)
 
 
 static func _estrat_presupuesto(motor: MotorTurno) -> void:
@@ -124,6 +167,8 @@ static func _delegar(motor: MotorTurno) -> void:
 static func _internos(motor: MotorTurno) -> void:
 	## Movimientos internos: bajar errores si el riesgo es alto, cumplir la meta más barata y acelerar la obra más avanzada.
 	var est := motor.estado
+	if est.ind("capital") < RESERVA_CAPITAL:
+		return  # R1-equilibrio: los internos cuestan capital; el jugador competente no lo gasta por debajo de su reserva (el Congreso lo pide)
 	if est.ind("riesgo_ejecucion") > 30.0:
 		motor.reducir_errores()
 	var metas := motor.movimientos.metas_disponibles()
@@ -176,6 +221,24 @@ static func _ley_presupuestos(motor: MotorTurno, politica: String, rng: RandomNu
 	motor.mod.ley_presupuestos.presentar(o)
 
 
+static func _consulta(motor: MotorTurno, politica: String, rng: RandomNumberGenerator) -> void:
+	## §R7: consultas de ministros. Azar responde al azar; humano responde 7 de cada 10; el resto da presupuesto si le sobra caja, si no
+	## aprueba si hay capital y, si no hay ninguno de los dos, pospone (que ahora cuesta).
+	if politica == "azar":
+		motor.mod.consultas.responder(["aprobar", "presupuesto", "posponer"][rng.randi_range(0, 2)])
+		return
+	if posponer_todo or (politica == "humano" and rng.randf() < 0.3):
+		return
+	if responder_siempre and (bool(motor.mod.consultas.responder("aprobar")["ok"]) or bool(motor.mod.consultas.responder("presupuesto")["ok"])):
+		return
+	# §R12: posponer dos seguidas hace renunciar al ministro: el jugador competente responde mientras le alcance
+	if motor.estado.ind("fiscal") >= 20.0 and bool(motor.mod.consultas.responder("presupuesto")["ok"]):
+		return
+	if motor.estado.ind("capital") >= 8.0 and bool(motor.mod.consultas.responder("aprobar")["ok"]):
+		return
+	motor.mod.consultas.responder("posponer")
+
+
 static func _extras(motor: MotorTurno) -> void:
 	## Política "completo": además de jugar cartas como el codicioso usa asesores, coalición, delegación y movimientos internos.
 	var est := motor.estado
@@ -193,6 +256,8 @@ static func _extras(motor: MotorTurno) -> void:
 		for id in pids.slice(0, 2):
 			motor.unirse_coalicion(String(id))
 	_cuotas(motor)
+	if sin_extras_semanales:
+		return  # ablación (R1-integración): la misma estrategia de coalición sin las acciones de cada semana
 	for _d in range(2):  # delegar las cartas más baratas en el ministro con menor probabilidad de fallo
 		if est.mano.is_empty() or est.gabinete.is_empty():
 			break
@@ -205,6 +270,8 @@ static func _extras(motor: MotorTurno) -> void:
 				mejor_m = String(mid)
 		if not bool(motor.delegar_carta(0, mejor_m)["ok"]):
 			break
+	if est.ind("capital") < RESERVA_CAPITAL:
+		return  # R1-equilibrio: ver _internos
 	if est.ind("riesgo_ejecucion") > 25.0:
 		motor.reducir_errores()
 	if not est.obras_en_curso.is_empty():
@@ -227,10 +294,13 @@ static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGe
 		for o in motor.mod.sala.opciones_etapa(String(act["tipo"]), int(act["etapa"]), act["marcas"]):
 			if bool(o["disponible"]):
 				libres.append(int(o["idx"]))
-		motor.mod.sala.decidir(libres[rng.randi() % libres.size()] if politica == "azar" else libres[0])
+		motor.mod.sala.decidir(libres[rng.randi() % libres.size()] if politica == "azar" else (BotsSistemas.sala_prudente(motor, act, libres) if politica == "prudente" else _sala_mejor(motor, act, libres)))
 	if est.etapa == "gobierno" and motor.mod.ley_presupuestos.pendiente():  # revisión 22-dic (A13): no presentarla ya cuesta
 		_ley_presupuestos(motor, politica, rng)
+	if est.etapa == "gobierno" and politica != "pasivo" and not motor.mod.consultas.pendiente().is_empty():  # §R7: posponer ya cuesta
+		_consulta(motor, politica, rng)
 	var max_jugadas := 12
+	var usa_redes := politica == "completo" or politica == "experto"; var reserva := -1.0  # R1: redes; §R12: el prudente no juega cartas que dejan la caja bajo esta reserva
 	if politica == "humano":  # jugador casual: a veces no juega la semana y rara vez usa más de 3 cartas ni las mecánicas avanzadas
 		if rng.randf() < 0.2:
 			return
@@ -257,12 +327,15 @@ static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGe
 			_legislar(motor)
 			_presupuesto(motor)
 			_balas(motor)
-	elif politica == "completo" or politica == "experto":
-		if politica == "experto" and est.etapa == "campana" and est.turno_actual == 1 and est.ciclo == 1:
+	elif politica == "completo" or politica == "experto" or politica == "sistemas" or politica == "balas" or politica == "prudente":  # §R8/§R12: experto + sistemas
+		var sis := politica
+		reserva = BotsSistemas.reserva if politica == "prudente" else -1.0
+		if politica != "completo" and est.etapa == "campana" and est.turno_actual == 1 and est.ciclo == 1:
 			motor.elegir_gabinete(Array(motor.gabinete.rellenar([], "eficaz").map(func(n: Dictionary) -> String: return String(n["id"]))))  # gabinete de máxima eficacia
 		politica = "codicioso"
 		if est.etapa == "gobierno":
 			_extras(motor)
+			BotsSistemas.jugar(motor, sis)
 	if est.etapa == "gobierno" and politica != "azar" and politica != "pasivo":
 		_internos(motor)
 		_delegar(motor)
@@ -284,9 +357,15 @@ static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGe
 				continue  # sin capital político la carta se rechaza (capital_carta_insuficiente, revisión 16-dic)
 			if austero and est.etapa == "gobierno" and c["efectos"].any(func(ef: Dictionary) -> bool: return ef["ind"] == "fiscal" and float(ef["delta"]) < 0.0):
 				continue
+			if reserva > 0.0 and est.etapa == "gobierno" and est.ind("fiscal") + BotsSistemas.fiscal_de(c["efectos"]) < reserva and BotsSistemas.fiscal_de(c["efectos"]) < 0.0:
+				continue  # §R12: el prudente guarda una reserva de caja (no se endeuda por una carta)
+			if est.etapa == "gobierno" and politica != "azar" and c["requisitos"]["ley"] != null and _prob_ley(motor, String(c["requisitos"]["ley"])) < 0.35:
+				continue  # §R7: la carta muestra su probabilidad en el Congreso; con apoyo muy bajo, quien juega con cuidado no la presenta
 			if c.has("obra") and est.etapa == "gobierno" and politica != "azar" and est.obras_en_curso.size() >= int(motor.catalogo_leyes["dinamica"]["max_obras_concurrentes"]):
 				continue  # el jugador competente no satura la capacidad de ejecución con obras simultáneas
 			var v := rng.randf() if politica == "azar" else _valor(c, est)
+			if est.etapa == "gobierno" and politica != "azar" and c["requisitos"]["ley"] != null:
+				v = _valor_ley(motor, c, v)
 			if v > mejor_v:
 				mejor_v = v
 				mejor = i
@@ -298,6 +377,8 @@ static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGe
 		if est.etapa == "campana" and not motor.regiones.catalogo.is_empty():
 			region = String(motor.regiones.catalogo[rng.randi_range(0, motor.regiones.catalogo.size() - 1)]["id"]) if politica == "azar" else _region_objetivo(motor)
 		motor.jugar_carta(mejor, "", region)
+	if usa_redes and not sin_extras_semanales and est.etapa == "gobierno" and motor.redes.restantes() > 0 and est.pa_actual >= motor.redes.costo_mov():
+		motor.redes.interactuar(-1, "logro")  # R1-equilibrio: el bot completo publica un logro con los movimientos que le sobran
 	for pid in est.propuestas_abiertas.duplicate():
 		if est.etapa == "gobierno" and politica != "azar" and est.obras_en_curso.size() >= int(motor.catalogo_leyes["dinamica"]["max_obras_concurrentes"]):
 			break

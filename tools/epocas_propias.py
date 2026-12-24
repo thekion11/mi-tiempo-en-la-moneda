@@ -25,6 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import validar_escenarios as ve  # noqa: E402
+import epocas_mecanicas as em  # noqa: E402  (ramas y mecánicas de época, ronda 2: escenario.propias.ramas y .mecanicas)
 
 TOOLS = Path(__file__).resolve().parent
 CARTAS = TOOLS / "epocas_cartas_propias.json"
@@ -114,8 +115,9 @@ def revisar(cartas: dict, eventos: dict, ctx: tuple) -> list:
         vistos: set = set()
         for i, x in enumerate(doc[nombre]):
             donde = f"{nombre}[{i}]"
-            if not isinstance(x, dict) or set(x) != {"desde", "hasta", clave} or not isinstance(x.get(clave), dict):
-                err.append(f"{donde}: cada entrada lleva «desde», «hasta» y «{clave}»")
+            if not isinstance(x, dict) or not {"desde", "hasta", clave} <= set(x) <= {"desde", "hasta", clave, "fecha"} or not isinstance(x.get(clave), dict) \
+                    or ("fecha" in x and (clave != "evento" or not em._fecha(x["fecha"]) or not x["desde"] <= int(x["fecha"][:4]) <= x["hasta"])):
+                err.append(f"{donde}: cada entrada lleva «desde», «hasta», «{clave}» y, si es un evento, una «fecha» AAAA-MM-DD dentro del rango")
                 continue
             _rango(x, donde, err)
             c = x[clave]
@@ -136,15 +138,17 @@ def revisar(cartas: dict, eventos: dict, ctx: tuple) -> list:
                     err.append(f"{donde}: tipo, etapa y día los pone Epoca.a_escenario; sin «meta» (no es un hecho fechado)")
                 e = dict(base, eventos=[evento_escenario(c)])
             err += [f"{donde}: {m}" for m in ve.validar(e, *ctx)]
-    return err
+    return err + em.revisar(ctx, base, eventos.get("eventos", []) if isinstance(eventos.get("eventos"), list) else [])
 
 
 def copia_indice() -> dict:
     """Lo que tools/importar_epocas.py copia a data/epocas/indice.json › escenario.propias."""
     return {"nota": "Copia de tools/epocas_cartas_propias.json y tools/epocas_eventos_propios.json (contenido curado con su fuente; ver "
                     "esos archivos). Epoca.a_escenario lleva al escenario de cada gobierno las cartas («cartas») y los eventos genéricos "
-                    "(«eventos», id «esc_g_…») cuyo rango de años toca el período del gobierno (sim/epoca_propias.gd).",
-            "cartas": leer(CARTAS)["cartas"], "eventos": leer(EVENTOS)["eventos"]}
+                    "(«eventos», id «esc_g_…») cuyo rango de años toca el período del gobierno (sim/epoca_propias.gd); «ramas» "
+                    "(tools/epocas_ramas.json, sim/epoca_ramas.gd) y «mecanicas» (tools/epocas_mecanicas.json, sim/epoca_mecanica.gd).",
+            "cartas": leer(CARTAS)["cartas"], "eventos": leer(EVENTOS)["eventos"], "ramas": em.leer(em.RAMAS)["ramas"],
+            "mecanicas": em.leer(em.MECANICAS)["mecanicas"]}
 
 
 def errores_indice(copia: dict) -> list:
@@ -173,6 +177,7 @@ def autoprueba(ctx: tuple) -> list:
         "evento con fecha real": (None, {"eventos": [dict(e0, evento=dict(e0["evento"], meta={"fecha_real": "1650"}))]}),
         "evento con delta grande": (None, {"eventos": [dict(e0, evento=dict(e0["evento"], opciones=[{"texto": "a", "efectos": [{"ind": "capital", "delta": 20}]}]))]}),
         "entrada con clave desconocida": (None, {"eventos": [dict(e0, otra=1)]}),
+        "evento con fecha fuera de su rango": (None, {"eventos": [dict(e0, fecha="2001-01-01")]}),
         "aprobación nacional sobre el tope": ({"cartas": [dict(c0, carta=dict(c0["carta"], efectos=[{"ind": "fiscal", "delta": -1},
                                                                                                    {"ind": "aprobacion", "delta": 2.5, "alcance": "nacional", "campana": 1}]))]}, None),
         "aprobación regional sobre el tope": ({"cartas": [dict(c0, carta=dict(c0["carta"], efectos=[{"ind": "fiscal", "delta": -1},
@@ -186,7 +191,7 @@ def autoprueba(ctx: tuple) -> list:
         "obra con aprobación nacional": ({"cartas": [dict(c0, carta=dict(c0["carta"], categoria="obras", efectos=[{"ind": "fiscal", "delta": -1},
                                                                                                              {"ind": "aprobacion", "delta": 0.5, "alcance": "nacional", "campana": 0.5}]))]}, None),
     }
-    fallos = []
+    fallos = em.autoprueba(ctx, leer(ve.DATA / "escenarios" / "chile_2025.json"), eventos["eventos"])
     for nombre, (c, e) in casos.items():
         if not revisar(dict(cartas, **c) if c else cartas, dict(eventos, **e) if e else eventos, ctx):
             fallos.append(f"autoprueba: «{nombre}» no se detecta")

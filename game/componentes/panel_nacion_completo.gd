@@ -65,7 +65,8 @@ static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_eve
 	var obras_n: Dictionary = {}
 	for o in motor.estado.obras_en_curso:
 		obras_n[o["region"]] = int(obras_n.get(o["region"], 0)) + 1
-	pn.configurar(geo, regiones, motor.estado.aprobacion_regional, obras_n)
+	pn.configurar(geo, regiones, motor.estado.aprobacion_regional, obras_n, ObrasVista.avance_por_region(motor.estado))
+	TerritorioEpoca.aplicar(pn._mapa, motor)  # R2: territorio de la época
 	return vn
 
 
@@ -90,12 +91,13 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	if b_camp.visible:  # cinco botones en 390 px: letra un punto menor para que «Continente» no se corte
 		for b in [b_chile, b_cont, b_redes, b_camp, b_mundo]:
 			b.add_theme_font_size_override("font_size", 12)
+			b.custom_minimum_size.x = Tema.TACTIL  # R1: letra fija de 12: no hace falta el ancho mínimo de la letra grande
 	for b in [b_chile, b_cont, b_redes, b_camp, b_mundo]:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		fila.add_child(b)
 	var cont := MapaContinente.new()
 	cont.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	cont.custom_minimum_size = Vector2(0, clampf(Tema.alto_util() - 293.0, 300.0, 470.0))  # en teléfono bajo deja sitio a la línea del país y al evento
+	cont.custom_minimum_size = Vector2(0, clampf(Tema.alto_util() - 301.0, 300.0, 470.0))  # en teléfono bajo deja sitio a la línea del país y al evento (integración: la cabecera de main es más alta)
 	cont.visible = false
 	var vec: Dictionary = datos_vecinos()
 	var preparar_cont := func(_c: Variant = null) -> void:  # oculto al abrir: se prepara en el cuadro siguiente (o al tocar Continente)

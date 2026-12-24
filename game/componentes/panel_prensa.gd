@@ -55,7 +55,12 @@ static func estilo(motor: MotorTurno, medio: String) -> String:
 
 
 static func texto_titular(motor: MotorTurno, t: Dictionary) -> String:
-	## Titular ya armado de un medio (TextosPrensa con el estilo del medio).
+	## Titular ya armado de un medio (TextosPrensa con el estilo del medio). La «ref» del estado va en español (no cambia con el
+	## idioma): se traduce aquí, antes de ponerla en la plantilla.
+	var r := String(t.get("ref", ""))
+	if r != "" and not r.begins_with("@") and Idioma.ref(r) != r:
+		t = t.duplicate()
+		t["ref"] = Idioma.ref(r)
 	return TextosPrensa.titular(t, estilo(motor, String(t["medio"])))
 
 
@@ -63,6 +68,8 @@ static func crear(motor: MotorTurno) -> Control:
 	## Pestaña «Prensa»: portada, titulares de los demás medios, columna, influencia y ediciones anteriores.
 	var col := FilasUI.col(10)
 	col.name = "PanelPrensa"
+	if motor.mod.nemesis.visible():  # rival con nombre (r13): su fuerza y su declaración, arriba de la portada
+		col.add_child(TarjetaRival.crear(motor))
 	var ed := motor.mod.prensa.ultima()
 	if ed.is_empty():
 		col.add_child(FilasUI.vacio(Idioma.t("La prensa publica su primera edición al empezar la semana de gobierno."), "people"))
@@ -128,7 +135,7 @@ static func _portada(motor: MotorTurno, ed: Dictionary, t: Dictionary) -> Contro
 	tit.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(tit)
 	var md := TextosPrensa.medio(String(t["medio"]))
-	var baj := _etq("%s · %s. %s" % [String(md.get("tipo", "")), String(md.get("linea", "")), _periodista(motor, String(t["medio"]))], TitularDiario.fuente_bajada(), 12, Tema.GRIS_CLARO)
+	var baj := _etq("%s · %s. %s" % [Idioma.t(String(md.get("tipo", ""))), Idioma.t(String(md.get("linea", ""))), _periodista(motor, String(t["medio"]))], TitularDiario.fuente_bajada(), 12, Tema.GRIS_CLARO)
 	baj.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(baj)
 	hoja.add_child(v)
@@ -158,7 +165,7 @@ static func _tarjeta_medio(motor: MotorTurno, t: Dictionary) -> Control:
 	var tit := Tema.etiqueta(texto_titular(motor, t), 15, Tema.TEXTO, false, 600)
 	tit.name = "Titular_" + String(t["medio"])
 	v.add_child(tit)
-	var pie := "%s · %s" % [String(md.get("linea", "")), String(md.get("tipo", ""))]
+	var pie := "%s · %s" % [Idioma.t(String(md.get("linea", ""))), Idioma.t(String(md.get("tipo", "")))]
 	var per := _periodista(motor, String(t["medio"]))
 	v.add_child(Tema.etiqueta(pie + ("" if per == "" else " · " + per), 11, Tema.TEXTO_SUAVE))
 	var p := FilasUI.tarjeta(v, Tema.PANEL, Color(color_tono(String(t["tono"])), 0.55))

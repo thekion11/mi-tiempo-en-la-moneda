@@ -70,14 +70,18 @@ func _ready() -> void:
 		CartaUI.COLORES_CATEGORIA.get(carta.get("categoria", ""), Tema.PANEL).darkened(0.25), true)
 	cat.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cab.add_child(cat)
+	var origen := RotuloOrigen.corto_carta(carta)  # §R10: real, con datos reales o ilustrativa, en la misma fila (no suma alto)
+	if origen != "":
+		cab.add_child(Tema.etiqueta_corta(origen, 10, Tema.GRIS_CLARO, true))
 	if costo >= 0:  # una facultad presidencial (baúl, #24) no cuesta movimientos: sin rayo
 		cab.add_child(Icono.crear("bolt", Tema.TINTA, 16.0))  # el mismo símbolo de la cabecera: movimientos que cuesta
 		cab.add_child(Tema.etiqueta_corta(str(costo), 14, Tema.TINTA, true))
 	v.add_child(cab)
 	_titulo = Tema.etiqueta(String(carta.get("titulo", "")), 22, Tema.TINTA, true)
 	v.add_child(_titulo)
-	if String(carta.get("sabor", "")) != "":  # texto propio de las cartas curadas (antes no se mostraba en ninguna parte)
-		_sabor = Tema.etiqueta(String(carta["sabor"]), 12, Tema.TINTA)
+	var sabor := SaboresReales.de(carta)  # texto propio de las cartas curadas o, §R10, el de su familia en las de proyectos reales
+	if sabor != "":
+		_sabor = Tema.etiqueta(sabor, 12, Tema.TINTA)
 		v.add_child(_sabor)
 	if not leyes.is_empty():
 		_resumen = Tema.etiqueta(FichaCarta.linea(carta, leyes), 12, Tema.GRIS_CLARO, false, 600)
@@ -163,6 +167,8 @@ static func _lineas_extra(c: Dictionary) -> Array[String]:
 		res.append(Idioma.t("En %s%s: %s") % [Tema.cuantos(int(c["diferido"]["semanas"]), "semana", "semanas"), desde, lista.call(c["diferido"]["efectos"])])
 	if c.has("riesgo"):
 		res.append(Idioma.t("Puede salir mal (%d %%): %s") % [roundi(float(c["riesgo"]["prob"]) * 100.0), lista.call(c["riesgo"]["efectos"])])
+	if c.has("castigo"):  # §R8: carta dilema: un grupo reacciona la semana siguiente
+		res.append(Idioma.t("Castigo la semana siguiente: %s") % Idioma.t(String(c["castigo"].get("texto", ""))))
 	return res
 
 

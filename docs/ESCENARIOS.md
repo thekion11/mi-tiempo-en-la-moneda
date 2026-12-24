@@ -150,13 +150,42 @@ Campo opcional de la raíz (`sim/escenario_economia.gd › EscenarioEconomia`; �
 - `contexto`: texto (hasta `max_contexto_economia` caracteres, con las reglas de texto del formato) que Hacienda muestra como «La economía de la época».
 - `Escenario.aplicar` lo aplica en una **copia** de las leyes que copia solo `leyes`, `economia`, su lista de indicadores y los indicadores tocados (lo demás se comparte; los datos del juego no cambian). Validación igual en `Escenario.errores` y `tools/validar_escenarios_economia.py` (con pruebas negativas). La ficha de la galería dice «Indicadores económicos de la época: N» y «Sin informe económico trimestral».
 
+## Legitimidad (régimen militar)
+Campo opcional de la raíz (`sim/escenario_legitimidad.gd › EscenarioLegitimidad`, `tools/validar_escenarios_legitimidad.py`; épocas: `docs/EPOCAS.md` › «Legitimidad»), autocontenido:
+```json
+"legitimidad": {"rotulo": "legitimidad", "deriva_semanal": 1.5, "texto_deriva": "Aislamiento internacional del régimen", "fuente_deriva": "…", "epilogo": "…",
+                "presiones": [{"id": "onu", "desde": 1, "hasta": 209, "semanal": 0.36, "texto": "Condena de la Asamblea General de la ONU", "fuente": "…"}]}
+```
+- `rotulo`: hoy solo `legitimidad`. La interfaz rotula así el indicador de aprobación.
+- `deriva_semanal` y `presiones[].semanal`: puntos que se restan cada semana de gobierno del primer periodo (`desde` y `hasta` son semanas del mandato, enteros de 1 a los días del mandato). Seguridad: de 0 al rango de los indicadores; política: hasta `max_semanal_legitimidad` y `max_presiones_legitimidad` presiones.
+- Textos: `texto_deriva` y `presiones[].texto` hasta `max_texto_presion` (salen en los motivos de la semana), fuentes hasta `max_fuente_evento`, `epilogo` hasta `max_epilogo_legitimidad` (la pantalla final lo muestra en lugar del epílogo del juego).
+- Con el campo no se dan los logros de escenario marcados `celebra` en `data/escenarios/logros.json`.
+
+## Cáscara de época, duración y finales (R2-epocas_cascara)
+Campos opcionales de la raíz, autocontenidos (`sim/escenario_cascara.gd`, `sim/escenario_finales.gd`, `sim/escenario_calendario.gd`; Python: `tools/validar_escenarios_cascara.py`; épocas: `docs/EPOCAS.md` › «Cáscara de época»):
+```json
+"cascara": {"ministerios": [{"id": "min_interior"}, {"id": "min_defensa", "cartera": "Ministerio de Guerra y Marina", "corto": "Guerra"}, …],
+            "absorbe": {"min_educacion": "min_justicia", …}, "regiones_fuera": ["aysen"], "ocultar": ["mundo", "redes"], "quitar_elenco": ["fiscal_alarcon"]},
+"calendario": {"inicio_mandato": "1886-09-18", "fin_mandato": "1891-09-18"},
+"finales": [{"id": "guerra_civil_1891", "semana": 259, "si": [{"ind": "aprobacion", "bajo": 45}], "titulo": "…", "texto": "…", "evitado": "…", "fuente": "…"}]
+```
+- `cascara.ministerios`: los cargos que existen (ids de ministerio del juego, sin repetir; deben estar Interior y Hacienda), con `cartera` y `corto` juntos o sin ellos (nombre de hoy). `absorbe`: cada cargo ausente va a uno presente. `regiones_fuera` deja al menos una región. `ocultar`: de `continente`, `mundo`, `empresas`, `ciencia`, `comite`, `instituciones`, `nombramientos`, `fees`, `redes`. `quitar_elenco`: ids del elenco ampliado. Un `gabinete_sugerido` solo con cargos que existen. Política: `max_cartera` y `max_corto_cartera`.
+- `calendario.fin_mandato`: fecha que existe, posterior al inicio y a lo más `max_dias_mandato` días (política). El mandato pasa a las semanas enteras entre las dos fechas; los días de los eventos y las semanas de las presiones se miden contra él.
+- `finales`: hasta `max_finales`; `semana` de 1 a las semanas del mandato; `si` con indicadores del juego y umbrales dentro de los límites; textos hasta `max_titulo_evento`, `max_texto_final` y `max_fuente_evento`. Solo valen en el primer periodo.
+
+## Medidor y ramas (épocas, ronda 2)
+- **`medidor`** (`sim/escenario_medidor.gd › EscenarioMedidor`, `tools/validar_escenarios_medidor.py`): `{"id", "rotulo", "descripcion", "fuente", "inicial", "semanal", "desde", "hasta", "sigue": [{ind, peso}], "decisiones": [{evento, deltas}], "tramos": [{desde, hasta, texto, efectos, economia, aviso, censura}], "carteras", "rebote", "votacion": {semana, umbral, si, no}, "lectura": {cada, titulo, descripcion, normal}}`. Valor de 0 a 100 que, cada semana de gobierno del primer periodo entre `desde` y `hasta`, suma `semanal`, `peso × (indicador − 50) / 50` por cada indicador que sigue y el delta de la opción elegida en los eventos de `decisiones`. Mientras el valor está en un tramo (y dentro de `desde`-`hasta`), sus efectos y su empuje a la economía cada semana; al entrar, su aviso; con `censura`, cae el ministro de la siguiente cartera y el valor baja `rebote`. `votacion` compara con `umbral` la semana indicada; `lectura` avisa el valor cada `cada` semanas. En los textos, `$valor`, `$rotulo`, `$ministro`, `$nuevo` y `$estado`. Política: `max_semanal_medidor`, `max_delta_medidor`, `max_tramos_medidor` y los largos de siempre.
+- **Ramas** (`sim/escenario_ramas.gd › EscenarioRamas`): una opción puede llevar `cadena` `{"evento": id, "semanas": n}` hacia un evento del escenario de tipo `cadena` (sin `dia_objetivo`), que llega n semanas después de elegirla (MotorEventos.decidir). Seguridad: el evento existe y es `cadena`, n de 1 a las semanas del mandato, y todo evento `cadena` lo pide alguna opción.
+- `economia.indicadores.<id>.max` (ronda 2): techo propio del indicador en el escenario, hasta el techo de seguridad (`EscenarioEconomia.techo_libre`; inflación 103).
+
 ## Galería
 Decisión del dueño: compartir por archivo y texto «con galería mía», curada por él en el devlog de itch.io. Cada escenario elegido para la galería va con su **ficha**: una tarjeta corta en Markdown que se lee bien como texto plano.
 - `python3 tools/ficha_escenario.py archivo.json [más.json | carpeta]`: imprime la ficha de cada escenario. Antes lo valida con las funciones de `tools/validar_escenarios.py` (se importan, no se copian) y **se niega** con un escenario que tiene errores (los lista y sale con 1).
 - En el juego, las tarjetas de «Míos» e «Importados» tienen «Copiar ficha» (`game/componentes/ficha_escenario.gd › FichaEscenario.texto`): copia la misma ficha, para mandarla junto al texto del escenario («Copiar texto»). Un borrador con errores no tiene ficha (el botón queda apagado).
 - La ficha dice: título, autor, descripción, tipo (ficción, hechos reales o época histórica, por el prefijo `ep_`), dónde empieza (y que el jugador puede elegir lo otro), a quién encarnas (`jugador`), a quién enfrentas (`rival`) y lo que vino después (`historia_siguiente`), partidos al final, cambiados (nombre y qué cambia), nuevos (nombre, sigla y en qué partido se basan) y quitados (o «los 15 partidos del juego»), el Congreso (escaños fijos con su suma, o elegido por región con `fuerza_regional`), la bancada propia si empieza en el gobierno, el gabinete sugerido, ministros con cambios, eventos propios, si quita los eventos reales, cuántos eventos del juego quita, el inicio del calendario de la época, el tamaño del texto que se comparte y «Cómo jugarlo: Nueva partida → Escenarios → Importar…». El tamaño es el del texto de «Copiar texto» (`JSON.stringify` con sangría de 2, como lo da Godot); la herramienta lo calcula igual.
 - Las dos versiones deben dar el mismo texto: `tests/datos/fichas/<id>.md` guarda las fichas de los 7 escenarios de muestra (`python3 tools/ficha_escenario.py --escribir` las regenera; `--verificar` corre en el CI) y `tests/test_ficha_escenario.gd` las compara con `FichaEscenario.texto`. Si se cambia una ficha, se cambian las dos.
-- Importar un archivo: el juego importa pegando el texto; quien recibe el `.json` lo abre y pega su contenido.
+- Importar un archivo: se pega el texto o el código corto, o (Android y escritorio) «Abrir archivo» abre el selector del sistema y lee el `.json` (`CompartirEscenario.abrir_json`). En la web se importa pegando.
+- La ficha dice también la **dificultad** (medida con bots para los escenarios del juego, `data/escenarios/medidas.json`; estimada para los demás) y la **duración** (semanas de gobierno y, desde la campaña, las semanas antes): `DificultadEscenario` en el juego y la misma cuenta en `tools/ficha_escenario.py`. Ver «Ronda 2» abajo.
 
 ## Logros de escenario (Fase 4)
 Decisión del dueño: «logros de escenario aparte». Una partida con escenario no suma a la colección normal (finales, logros del gobierno, logros para rejugar y Steam, que se engancha a la colección) ni al contador anónimo (`Estadisticas`). Suma a una lista corta propia, `data/escenarios/logros.json` (fuera de la huella; condiciones `gana_eleccion`, `fin_mandato` con `aprobacion_min` o `aprobacion_min_ley` (ruta a una regla de `data/leyes.json`) y `epoca` por prefijo de id, «ep_»; filtros para cualquier condición: `inicio` y `modo`, «jugar_como» o «enfrentar»), guardada en `user://logros_escenario.json` (`game/componentes/logros_escenario.gd`). Se revisan al abrir el gabinete tras ganar (o al empezar en el gobierno) y en la pantalla de fin; la colección («Finales y logros» del menú) los muestra en su sección «Logros de escenario». Las partidas con trucos no suman. Los logros dentro del gobierno (`MotorLogros`, aprobación por semana) siguen funcionando en la partida: son parte de la simulación.
@@ -165,7 +194,7 @@ Decisión del dueño: «logros de escenario aparte». Una partida con escenario 
 Los textos de `data/figuras_entorno.json` (y su traducción) ya no escriben la sigla ni el nombre del partido: usan `{sigla}` y `{partido}`, que `sim/nombres_partido.gd › NombresPartido` resuelve al mostrar con el catálogo vivo de la partida. Un escenario que renombra un partido cambia también esos textos.
 
 ## Escenarios de muestra (`data/escenarios/`)
-Además de los escenarios, la carpeta trae `reglas.json` y `logros.json`, que no son escenarios (`Escenario.NO_ESCENARIOS`). Chile 2025 tal cual, Dos bloques, Congreso fragmentado, Sin el centro, Presidente sin mayoría, Coalición de siete partidos y Regiones primero. Partidos y líderes ficticios.
+Además de los escenarios, la carpeta trae `reglas.json`, `logros.json` y `medidas.json`, que no son escenarios (`Escenario.NO_ESCENARIOS`). Chile 2025 tal cual, Dos bloques, Congreso fragmentado, Sin el centro, Presidente sin mayoría, Coalición de siete partidos y Regiones primero. Partidos y líderes ficticios.
 
 ## Validación y pruebas
 - `python3 tools/validar_escenarios.py [archivo.json]`: mismas reglas en Python, para los escenarios del juego y los que se elijan para la galería (corre en el CI).
@@ -201,3 +230,28 @@ El juego no trae nombres reales de personas vivas. Decisión del dueño: los esc
 
 ## Maqueta
 `recursos/maquetas/editor_escenarios.html` (Fase 0, 8 pantallas a 390×844). La carpeta `recursos/` no entra al juego.
+
+## Ronda 2 (R2-editor, 23-dic-2026)
+Evaluación del 22-dic: el editor solo cambiaba la composición del Congreso (alcance 35/100) y 5 de las 7 muestras daban lo mismo que la partida normal.
+
+**Bloques que votan unidos** (`sim/escenario_bloques.gd › EscenarioBloques`). Un escenario que escribe el mismo `alias_bloque` a dos o más partidos (en `partidos.cambiar` o `partidos.agregar`) declara un bloque: si uno de sus partidos está en tu coalición, todo el bloque vota contigo, con el ánimo del socio más descontento. `Escenario._catalogo` marca la copia de cada partido del bloque (`bloque_unido`) y `MotorCoalicion._recalcular_apoyo` usa `EscenarioBloques.factores`. Sin bloques declarados (la partida normal y las épocas) el cálculo es el de siempre: la huella, el oro y el replay no cambian. En el editor, el campo del partido dice «Bloque (los partidos con el mismo bloque votan unidos)».
+
+**Muestras con dientes.** Cinco muestras empiezan en el gobierno con una bancada propia más chica que la de la elección normal (unos 20 senadores y 75 diputados): Dos bloques 24/76, Sin el centro, Presidente sin mayoría y Regiones primero 18/64, Congreso fragmentado 17/60; los escaños de los demás partidos se repartieron en proporción para que quepan. Además: 3 eventos propios en Presidente sin mayoría y en Congreso fragmentado, 5 de crisis de coalición, ministros y gabinete sugerido repartidos entre los siete en Coalición de siete, 4 de obras regionales en Regiones primero, y bloques en Dos bloques, Coalición de siete y Regiones primero. Medición en `tests/medir_muestras.gd` (208 semanas desde el gobierno, semillas 13, 7 y 21): con el bot «humano» las seis muestras difieren de Chile 2025 en 10 puntos o más de aprobación o de porcentaje de leyes aprobadas; el bot «experto», que arma coalición en la semana 1, compensa casi todo (ver `docs/DECISIONES.md` › R2-editor).
+
+**Dificultad medida** (`data/escenarios/medidas.json`, fuera de la huella): la escribe `tests/medir_muestras.gd -- humano 13,7,21 todos escribir` (escenarios) y `-- humano 13,7 epocas escribir` (los 79 gobiernos de las épocas). Nivel por la aprobación final media: fácil desde 50, normal desde 35, difícil desde 20 y muy difícil bajo 20. Las épocas cambian con su contenido: hay que volver a medirlas después de tocar `data/epocas/`. Un escenario sin medir tiene una dificultad **estimada** (`DificultadEscenario.puntos`: bancada propia, presión de los eventos, legitimidad, inflación de la época), igual en Python.
+
+**Código corto** (`AlmacenEscenarios.codigo` y `desde_codigo`): `MAM1:` + base64 del JSON compacto comprimido con DEFLATE (formato zlib, el de `zlib.compress` en Python) + `.` final. Se lee aunque venga con texto antes y después o partido en líneas (un comentario de itch.io corta las líneas largas); lo que sigue al punto no cuenta. No descomprime más del doble de `max_bytes`. Una muestra pesa de 0,6 a 2,1 KB como código (de 1,3 a 8,4 KB como texto) y un gobierno de época unos 14 KB (63 KB como texto).
+
+**Hoja «Compartir»** (`CompartirEscenario.hoja`, en cada tarjeta de «Del juego», «Épocas», «Míos» e «Importados»): copiar código corto, compartir con otra app (Android: `Intent.ACTION_SEND` por `AndroidRuntime`; web: `navigator.share`), copiar texto completo, guardar `.json` (diálogo del sistema) y copiar ficha; borrar en los propios. Pendiente: recibir un archivo desde otra app de Android (necesita un filtro de intent en el manifiesto).
+
+**Editor**: ocho pestañas en una fila que se desliza (General, Época, Partidos, Congreso, Gabinete, Eventos, Cartas, Revisar) y abajo, siempre a la vista, «Volver» y «Revisar (N)» con los errores que quedan.
+- General: vista previa de la ficha (`FichaEscenario.vista_previa`), descripción de varias líneas con contador (sin saltos de línea, que el formato no admite).
+- Época (`EditorEpoca`): fecha de inicio del mandato (`calendario`), Congreso de hoy, cámaras de otro tamaño (`congreso`) o sin Congreso (`sin_congreso`), inflación inicial y media con el informe trimestral y el contexto (`economia`), jugador, rival e `historia_siguiente`.
+- Eventos (`EditorEventos`, `EditorEfectos`): semana del mandato, título, texto, tema, 2 a 4 opciones con efectos topados en `max_delta_evento`, o aviso de memoria sin opciones; qué pasó en la realidad y fuente.
+- Cartas (`EditorCartas`): el subconjunto `cartas` con las cotas de `EscenarioCartasPropias.cotas` (cada efecto llega hasta lo que hace la carta más fuerte del juego con el mismo costo).
+- Gabinete (`EditorGabinete`): lista plegable por cartera con buscador; ministro sugerido (`gabinete_sugerido`), alias y partido.
+- Partidos: «Repartir en proporción hasta llenar las cámaras» (lo que deja la bancada propia).
+
+**Lista**: buscador (título, autor o descripción, sin tildes) en «Del juego», «Míos» e «Importados»; en «Épocas», buscador por gobernante o año y filtro por siglo (antes de 1810) o década. La tarjeta dice dificultad, semanas, partidos y modos; la de cada gobierno, cuánto duró de verdad, su dificultad medida y sus modos (jugar como el gobernante, enfrentar al presidente real, figuras).
+
+Pruebas: `tests/test_editor_r2.gd` (cada pestaña nueva, código corto de ida y vuelta con texto alrededor, roto y hecho en Python, hoja Compartir, búsqueda, filtro por década, ficha y bloques); `tests/test_editor_escenarios.gd` recorre también las pestañas nuevas en inglés con la letra máxima.

@@ -1,0 +1,65 @@
+{
+ "nota": "§R10 (22-dic-2026): ficha de cada encuestadora ficticia (quién la encarga, su sesgo conocido, su fama), la pregunta de cada tema y cómo lee cada medio la última cifra según su estilo. Solo presentación (fuera de la huella); el sesgo escrito calza con el efecto de casa de data/leyes.json › prensa › encuestadoras.",
+ "encuestadoras": {
+  "termometro": {
+   "encarga": "La paga un consorcio de radios con su propia audiencia en línea.",
+   "sesgo": "Su panel en línea sobrerrepresenta a jóvenes urbanos: suele dar al gobierno algo más de lo que dan las demás.",
+   "fama": "Rápida y barata; la citan todos los lunes y la discuten todos los martes."
+  },
+  "andino": {
+   "encarga": "La financia una fundación de estudios con directorio de empresarios.",
+   "sesgo": "Llama a teléfonos fijos y celulares; los mayores pesan más: tiende a dar al gobierno un poco menos.",
+   "fama": "Seria y quincenal; sus preguntas cambian poco, y eso la hace comparable."
+  },
+  "cordillera": {
+   "encarga": "La hace un centro universitario con fondos propios y de cooperación.",
+   "sesgo": "Encuesta cara a cara en hogares de todo el país: llega a quienes no contestan el teléfono y suele ser la más dura con los gobiernos.",
+   "fama": "Mensual y cara; cuando publica, la agenda se detiene a leerla."
+  },
+  "faro": {
+   "encarga": "La encarga un grupo de medios regionales.",
+   "sesgo": "Mezcla teléfono y web y pondera por región: tiene un sesgo leve y mira más allá de Santiago.",
+   "fama": "La favorita de las regiones; en Santiago la miran de reojo."
+  }
+ },
+ "preguntas": {
+  "aprobacion": "¿Usted aprueba o desaprueba la forma en que el Presidente está conduciendo su gobierno?",
+  "seguridad": "¿Aprueba o desaprueba cómo el gobierno enfrenta la delincuencia?",
+  "economia": "¿Cómo evalúa la conducción económica del gobierno?",
+  "costo_vida": "¿Aprueba o desaprueba lo que hace el gobierno frente al costo de la vida?",
+  "salud": "¿Cómo evalúa la gestión del gobierno en salud?",
+  "educacion": "¿Cómo evalúa la gestión del gobierno en educación?"
+ },
+ "lecturas": {
+  "sobrio": {
+   "sube": "Mejora en las encuestas: falta ver si se sostiene.",
+   "baja": "La encuesta confirma un desgaste que el gobierno no puede ignorar.",
+   "igual": "Sin cambios: el gobierno se estanca en un terreno conocido."
+  },
+  "militante": {
+   "sube": "Sube, sí, pero las demandas sociales siguen esperando.",
+   "baja": "La calle le pasa la cuenta al gobierno.",
+   "igual": "Ni frío ni calor: un gobierno que no conmueve a nadie."
+  },
+  "tabloide": {
+   "sube": "¡Respira La Moneda! Los números le sonríen.",
+   "baja": "¡Se desploma! La encuesta que nadie quería ver en Palacio.",
+   "igual": "Encuesta plana y un gobierno que no levanta."
+  },
+  "economico": {
+   "sube": "Mejor ánimo: los mercados toman nota.",
+   "baja": "La caída en las encuestas pone presión sobre el gasto.",
+   "igual": "Encuesta estable: la atención vuelve a las cifras de crecimiento."
+  },
+  "institucional": {
+   "sube": "La aprobación del gobierno sube en la última medición.",
+   "baja": "La aprobación del gobierno baja en la última medición.",
+   "igual": "La aprobación del gobierno se mantiene sin cambios."
+  },
+  "regional": {
+   "sube": "Sube en Santiago; en regiones todavía esperan las obras.",
+   "baja": "Las regiones también le bajan el pulgar.",
+   "igual": "Igual que siempre: nada cambia para las regiones."
+  }
+ }
+}

@@ -48,6 +48,7 @@ func _catalogos() -> void:
 	_check(Tema.miles(1234567) == "1,234,567" and Tema.dec(2.5, 1) == "2.5", "números con separadores ingleses (%s, %s)" % [Tema.miles(1234567), Tema.dec(2.5, 1)])
 	_check(Tema.cuantos(3, "semana", "semanas") == "3 weeks", "plurales traducidos (%s)" % Tema.cuantos(3, "semana", "semanas"))
 	_check(not TextosPrensa._datos.is_empty() and String(TextosPrensa._datos["tonos"]["hostil"]) == "Against", "la prensa usa sus plantillas en inglés")
+	_check(Idioma.ref("seguridad") == "security", "la «ref» en minúscula del estado (tema del foco) se traduce (%s)" % Idioma.ref("seguridad"))
 	Idioma.aplicar("es")
 	_check(Idioma.t("Nueva partida") == "Nueva partida", "de vuelta en español, la interfaz queda en español")
 	_check(Idioma.t("Hacienda pide un ajuste") == "Hacienda pide un ajuste", "de vuelta en español, los datos quedan en español")

@@ -2,7 +2,7 @@ extends SceneTree
 ## Fuzz de acciones rechazadas y de límites por turno. Propiedades:
 ##  (1) una acción que el motor rechaza (ok = false) NO cambia el estado (misma huella antes y después);
 ##  (2) delegadas_turno <= delegacion.max_por_turno, 0 <= internos_actual <= movimientos_internos.por_turno, pa_actual >= 0;
-##  (3) delegar no gasta movimientos (pa_actual no baja) y jugar gasta exactamente el costo;
+##  (3) delegar gasta exactamente delegacion.costo_mov movimientos (R1-equilibrio) y jugar gasta exactamente el costo;
 ##  (4) la probabilidad de fallo de una delegación es determinista (mismo estado, misma probabilidad) y está en [0, 1];
 ##  (5) los movimientos internos solo existen en gobierno.
 ## Uso: godot --headless --path . -s tests/fuzz_rechazos.gd -- [partidas] [semilla_inicial]
@@ -47,7 +47,7 @@ func _accion(m: MotorTurno, rng: RandomNumberGenerator, ctx: String) -> void:
 				_check(p1 == p2 and p1 >= 0.0 and p1 <= 1.0, "%s: probabilidad de fallo no determinista o fuera de [0,1] (%s, %s)" % [ctx, str(p1), str(p2)])
 			r = m.delegar_carta(idx, mid)
 			if bool(r.get("ok", false)):
-				_check(e.pa_actual == pa0, "%s: delegar gastó movimientos (%d -> %d)" % [ctx, pa0, e.pa_actual])
+				_check(e.pa_actual == pa0 - int(_datos["leyes"]["delegacion"]["costo_mov"]), "%s: delegar no gastó lo que cuesta (%d -> %d)" % [ctx, pa0, e.pa_actual])
 		3:
 			var metas := m.movimientos.metas_disponibles()
 			var id := String(metas[rng.randi_range(0, metas.size() - 1)]["id"]) if not metas.is_empty() and rng.randf() < 0.6 else String(basura[rng.randi_range(0, 2)])

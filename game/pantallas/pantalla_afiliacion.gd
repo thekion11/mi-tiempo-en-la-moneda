@@ -1,10 +1,14 @@
 class_name PantallaAfiliacion
 extends Control
-## PR-01: cómo entras a la política. Tres tarjetas de un toque; si eliges un partido existente, una lista de partidos ficticios.
+## PR-01: cómo entras a la política. Tres tarjetas de un toque; si eliges un partido existente, una lista de partidos ficticios y,
+## al tocar uno, su ficha (§R11, FichaPartido: qué ofrece y qué pide) con «Entrar» y «Volver a la lista».
 
 signal elegida(afiliacion: String, base: Dictionary)
 signal carrera  # §R15: modo «Carrera desde cero» (desde los 18 años)
 signal escenarios  # §FD: abrir la lista de escenarios (jugar con otros partidos, otro Congreso u otro gabinete)
+signal volver  # §R13: «Volver» al menú desde las tres tarjetas
+
+const ICONOS := {"propio": "star", "independiente": "person", "existente": "people"}
 
 var datos: Dictionary = {}
 var personaje: Dictionary = {}  # V3-20: lo que se eligió en el paso «Tu personaje» (vacío si los datos no traen personaje)
@@ -23,6 +27,7 @@ func _ready() -> void:
 	_col.add_theme_constant_override("separation", 12)
 	mc.add_child(_col)
 	_tarjetas()
+	PrimeraVez.bienvenida(self)  # #84 y R1 (22-dic-2026): la asistente saluda al empezar la primera partida, no encima del menú
 
 
 func _tarjetas() -> void:
@@ -39,19 +44,24 @@ func _tarjetas() -> void:
 		_col.add_child(fila)
 	if fila != _col:
 		_col.alignment = BoxContainer.ALIGNMENT_CENTER  # escritorio: el grupo queda centrado en la ventana, no pegado arriba con la mitad vacía
+	else:  # teléfono: las tarjetas en un desplazable que usa el alto; Escenarios y Volver quedan siempre a la vista (letra máxima)
+		fila = FilasUI.col(12)
+		fila.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		var sc := FilasUI.scroll(fila)
+		sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		_col.add_child(sc)
 	for k in ["propio", "independiente", "existente"]:
-		if fila != _col:
+		if fila is HBoxContainer:
 			fila.add_child(_tarjeta_horizontal(Idioma.t(String(ops[k]["nombre"])), Idioma.t(String(ops[k]["descripcion"])), k))
 			continue
-		var b := Tema.boton("%s\n%s" % [Idioma.t(String(ops[k]["nombre"])), Idioma.t(String(ops[k]["descripcion"]))], Tema.PANEL, Tema.TEXTO, 14 if fila == _col else 16, 104 if fila == _col else 190)
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		Tema.estilo_tarjeta(b)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.pressed.connect(_elegir.bind(k))
-		fila.add_child(b)
+		fila.add_child(_tarjeta_vertical(ops[k], k))
 	if not Escenario.hay(FlujoEscenarios.elegido):  # §R15: la carrera desde cero no usa escenario (empieza en la Chile ficticia de siempre)
 		_col.add_child(_tarjeta_carrera())
 	_col.add_child(_boton_escenarios())
+	var vb := Tema.boton(tr("Volver"), Tema.OCEANO.lightened(0.14), Tema.TEXTO, 14, 48)
+	vb.name = "VolverMenu"
+	vb.pressed.connect(func() -> void: volver.emit())
+	_col.add_child(vb)
 	Movimiento.escalonar(_col, 0.05, 0.07)
 
 
@@ -65,6 +75,52 @@ func _tarjeta_carrera() -> Button:
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.pressed.connect(func() -> void: carrera.emit())
 	return b
+
+
+func _tarjeta_vertical(op: Dictionary, k: String) -> Control:
+	## §R13, teléfono: cada vía es una tarjeta que usa el alto (las tres se reparten la pantalla) con ícono, nombre, dos ventajas y una
+	## desventaja en líneas cortas (antes, tres botones planos con un párrafo y media pantalla vacía). Toda la tarjeta se toca.
+	var card := PanelContainer.new()
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	card.add_theme_stylebox_override("panel", Tema.caja(Tema.PANEL, 18, Color("#2A6290"), 1))
+	var m := MarginContainer.new()
+	for lado in ["left", "right", "top", "bottom"]:
+		m.add_theme_constant_override("margin_" + lado, 14)
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 12)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var ic := Icono.crear(String(ICONOS.get(k, "dot")), Tema.ORO, 30.0)
+	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(ic)
+	var v := FilasUI.col(3)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(Tema.etiqueta(Idioma.t(String(op["nombre"])), 17, Tema.ORO, true))
+	for t in op.get("pros", []):
+		v.add_child(Tema.etiqueta("+ " + Idioma.t(String(t)), 12, Tema.bien()))
+	for t in op.get("contras", []):
+		v.add_child(Tema.etiqueta("− " + Idioma.t(String(t)), 12, Tema.TEXTO_SUAVE))
+	if op.get("pros", []).is_empty():  # datos sin ventajas escritas: la descripción de siempre
+		v.add_child(Tema.etiqueta(Idioma.t(String(op["descripcion"])), 12, Tema.TEXTO_SUAVE))
+	for l in v.get_children():
+		(l as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if l is Label:
+			(l as Label).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	h.add_child(v)
+	m.add_child(h)
+	card.add_child(m)
+	var b := Button.new()  # la tarjeta entera es el botón (encima del contenido, transparente, con su foco visible)
+	b.name = "OpcionAfiliacion_%s" % k
+	b.flat = true
+	b.custom_minimum_size = Vector2(0, 96)
+	b.accessibility_name = Idioma.t(String(op["nombre"]))
+	b.accessibility_description = Idioma.t(String(op["descripcion"]))
+	b.pressed.connect(_elegir.bind(k))
+	card.add_child(b)
+	return card
 
 
 func _jugar_como() -> bool:
@@ -155,7 +211,10 @@ func _lista_partidos() -> void:
 	for h in _col.get_children():
 		h.queue_free()
 	_col.add_child(Tema.etiqueta("Elige tu partido", 22, Tema.TEXTO, true))
-	_col.add_child(Tema.etiqueta("Partidos ficticios, con cifras ilustrativas.", 11, Tema.TEXTO_SUAVE))
+	var rot := "Partidos del escenario. Toca uno para ver qué ofrece y qué pide." if Escenario.hay(FlujoEscenarios.elegido) else "Partidos ficticios, con cifras ilustrativas. Toca uno para ver qué ofrece y qué pide."
+	var l_rot := Tema.etiqueta(rot, 11, Tema.TEXTO_SUAVE)
+	l_rot.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_col.add_child(l_rot)
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -172,10 +231,36 @@ func _lista_partidos() -> void:
 		Tema.estilo_tarjeta(b)
 		if str(p.get("color", "")).begins_with("#") and Color.html_is_valid(str(p["color"])):  # §FD: el color que le dio el escenario
 			b.add_theme_stylebox_override("normal", Tema.caja(Color("#123A58"), 16, Color(str(p["color"])), 3))
-		b.pressed.connect(paso_personaje.bind("existente", p))
+		b.name = "Partido_%s" % String(p["id"])
+		b.accessibility_description = Idioma.t("Abre la ficha del partido: qué ofrece y qué pide.")
+		b.pressed.connect(_ficha.bind(p))  # §R11: primero la ficha; desde ella se entra
 		lista.add_child(b)
 	Movimiento.escalonar(_col, 0.0, 0.05)
 	Movimiento.escalonar(lista, 0.12, 0.03, 12)
 	var volver := Tema.boton("Volver", Tema.OCEANO.lightened(0.14), Tema.TEXTO, 14, 48)
 	volver.pressed.connect(_tarjetas)
 	_col.add_child(volver)
+
+
+func _ficha(p: Dictionary) -> void:
+	## §R11: ficha del partido antes de entrar; «Entrar» sigue a «Tu personaje», «Volver a la lista» regresa.
+	for h in _col.get_children():
+		h.queue_free()
+	_col.add_child(Tema.etiqueta(tr("Antes de entrar"), 22, Tema.TEXTO, true))
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var f := FichaPartido.crear(p, datos)
+	f.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(f)
+	_col.add_child(sc)
+	var entrar := Tema.boton(tr("Entrar a %s") % String(p.get("sigla", "")), Tema.ORO, Tema.TINTA, 15, 52)
+	entrar.name = "EntrarPartido"
+	entrar.pressed.connect(paso_personaje.bind("existente", p))
+	_col.add_child(entrar)
+	var volver := Tema.boton(tr("Volver a la lista"), Tema.OCEANO.lightened(0.14), Tema.TEXTO, 14, 48)
+	volver.name = "VolverLista"
+	volver.pressed.connect(_lista_partidos)
+	_col.add_child(volver)
+	Movimiento.escalonar(_col, 0.0, 0.05)
+	entrar.grab_focus.call_deferred()  # teclado: Enter entra, Tab llega a Volver
