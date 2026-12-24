@@ -3,7 +3,7 @@ extends RefCounted
 ## «Empresas del Estado» (V3-05, docs/DISENO_SISTEMAS_V3.md §D; P07-11 de docs/PEDIDOS_07DIC.md): pantalla propia de solo lectura.
 ## Resumen del conjunto arriba, filtro (todas, control total, control parcial) y una fila por empresa con sector, % estatal,
 ## resultado del año en puntos fiscales y en US$ M (cifra ilustrativa, data/leyes.json › unidad_fiscal) y semáforo.
-## «Ficha» abre el detalle: ministerio, dotación, precio ligado (cobre, petróleo) con su efecto de hoy y fuente.
+## «Ficha» abre el detalle (FichaEmpresa, r12 §R12-EMP): emblema, qué hace, gerencia con rostro, conflictos y decisiones con consecuencias.
 ## Todo sale de motor.mod.empresas (sim/motor_empresas.gd). En las de control total, la ficha trae la gestión (V3-06..V3-08, P07-11):
 ## Potenciar, Expandir y Modernizar, retiro de utilidades, tarifa, dotación y gerente; cada botón llama a MotorEmpresas.actuar.
 ## V3-09 y P07-09: «Crear empresa» (sector y modelo de gestión, por ley) y, en la ficha, cambiar el modelo, privatizar o cerrar.
@@ -75,6 +75,11 @@ static func crear(motor: MotorTurno) -> Control:
 			Tema.cuantos(int(r["n"]), "empresa", "empresas"), int(r["utilidad"]), int(r["deficit"]), usd(motor, float(r["total_hoy"])), usd(motor, float(r["total_base"]))], 11, Tema.TEXTO_SUAVE)
 	res.name = "ResumenEmpresas"
 	col.add_child(res)
+	var n_epi: int = motor.mod.empresas.epi.abiertos().size()
+	if n_epi > 0:
+		var conf := Tema.etiqueta(Idioma.t("Conflictos abiertos: %d. Respóndelos en la ficha de cada empresa antes de que se agraven.") % n_epi, 11, Tema.mal(), false, 700)
+		conf.name = "ConflictosEmpresas"
+		col.add_child(conf)
 	col.add_child(FilasUI.nota("Cifras ilustrativas"))  # #196: rótulo legal como nota al pie, fuera de la frase
 	var nueva := Tema.boton("Crear empresa", Tema.ORO, Tema.TINTA, 13, 44)
 	nueva.name = "BotonCrearEmpresa"
@@ -119,24 +124,33 @@ static func crear(motor: MotorTurno) -> Control:
 
 
 static func _fila(motor: MotorTurno, e: Dictionary, capa: Control) -> Control:
+	## Fila de la lista: emblema, nombre corto, qué es, resultado del año y, si lo hay, el conflicto abierto (r12).
 	var tarjeta := PanelContainer.new()
 	tarjeta.name = "Empresa_" + String(e["id"])
-	tarjeta.add_theme_stylebox_override("panel", Tema.caja(Tema.PANEL, 14))
+	var abierto: Dictionary = motor.mod.empresas.epi.de(String(e["id"]))
+	tarjeta.add_theme_stylebox_override("panel", Tema.caja(Tema.PANEL, 14, Tema.mal() if not abierto.is_empty() else Color(0, 0, 0, 0), 2 if not abierto.is_empty() else 0))
 	var fila := HBoxContainer.new()
-	fila.add_theme_constant_override("separation", 8)
+	fila.add_theme_constant_override("separation", 10)
 	tarjeta.add_child(fila)
 	var r: float = motor.mod.empresas.resultado_anual(e)
 	var sem := ColorRect.new()  # semáforo: verde con utilidad, rojo con déficit
 	sem.name = "Semaforo"
 	sem.color = Tema.bien() if r >= 0.0 else Tema.mal()
-	sem.custom_minimum_size = Vector2(8, 0)
+	sem.custom_minimum_size = Vector2(5, 0)
 	fila.add_child(sem)
+	var em := PerfilEmpresa.emblema(e, 46.0)
+	em.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	fila.add_child(em)
 	var txt := VBoxContainer.new()
 	txt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	txt.add_theme_constant_override("separation", 2)
-	txt.add_child(Tema.etiqueta(Idioma.t(String(e["nombre"])), 13, Tema.TEXTO, false, 600))
+	txt.add_theme_constant_override("separation", 1)
+	txt.add_child(Tema.etiqueta(PerfilEmpresa.corto(e), 14, Tema.TEXTO, false, 700))
 	txt.add_child(Tema.etiqueta("%s · %s %d %%" % [Idioma.t(String(SECTORES.get(String(e["sector"]), String(e["sector"])))), Idioma.t("Control total") if String(e["control"]) == "total" else Idioma.t("Participación"), int(e["participacion_estado"])], 11, Tema.TEXTO_SUAVE))
 	txt.add_child(Tema.etiqueta((Idioma.t("Utilidad ") if r >= 0.0 else Idioma.t("Déficit ")) + usd(motor, r), 11, Tema.bien() if r >= 0.0 else Tema.mal(), false, 600))
+	if not abierto.is_empty():
+		var ep := Tema.etiqueta(Idioma.t(String(motor.mod.empresas.epi.cfg()["tipos"][String(abierto["t"])]["titulo"])) + Idioma.t(": responde en la ficha"), 11, Tema.mal(), false, 700)
+		ep.name = "ConflictoAbierto"
+		txt.add_child(ep)
 	fila.add_child(txt)
 	var ver := Tema.boton_secundario("Ficha", Tema.CREMA, 44)
 	ver.name = "Ficha_" + String(e["id"])
@@ -146,141 +160,9 @@ static func _fila(motor: MotorTurno, e: Dictionary, capa: Control) -> Control:
 	return tarjeta
 
 
-static func texto_precio(motor: MotorTurno, e: Dictionary) -> String:
-	## Precio ligado y su efecto de hoy sobre el resultado («ligada a el cobre: hoy +12 % sobre su resultado base»).
-	var liga: Variant = e.get("ligada_a", null)
-	if liga == null:
-		return Idioma.t("No está ligada a un precio internacional.")
-	var f: float = motor.mod.empresas.factor(e)
-	var nombre := Idioma.t(String(PRECIOS.get(String(liga), String(liga))))
-	if is_equal_approx(f, 1.0):
-		return Idioma.t("Ligada al precio de %s: hoy sin efecto sobre su resultado base.") % nombre
-	return Idioma.t("Ligada al precio de %s: hoy %s %d %% sobre su resultado base.") % [nombre, "+" if f > 1.0 else "−", roundi(absf(f - 1.0) * 100.0)]
-
-
 static func ficha(motor: MotorTurno, e: Dictionary, aviso: String = "") -> Control:
-	## Ficha de una empresa (Volver o Atrás la cierran); con control total, también su gestión. `aviso`: resultado de la última acción.
-	var velo := ColorRect.new()
-	velo.name = "FichaEmpresa"
-	velo.color = Tema.OCEANO
-	velo.set_anchors_preset(Control.PRESET_FULL_RECT)
-	velo.mouse_filter = Control.MOUSE_FILTER_STOP
-	velo.set_meta("atras", velo.queue_free)
-	var col := VBoxContainer.new()
-	col.set_anchors_preset(Control.PRESET_FULL_RECT)
-	col.offset_left = Disposicion.lado(16.0, 760.0)
-	col.offset_right = -Disposicion.lado(16.0, 760.0)
-	col.offset_top = Tema.margen_superior() + 8.0
-	col.offset_bottom = -12.0
-	col.add_theme_constant_override("separation", 8)
-	velo.add_child(col)
-	var cab := HBoxContainer.new()
-	var t := Tema.etiqueta_corta("FICHA DE EMPRESA", 10, Tema.TEXTO_SUAVE, false, 700)
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	cab.add_child(t)
-	var volver := Tema.boton_secundario("Volver", Tema.CREMA, 44)
-	volver.name = "BotonVolverFicha"
-	volver.pressed.connect(velo.queue_free)
-	cab.add_child(volver)
-	col.add_child(cab)
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	var cuerpo := VBoxContainer.new()
-	cuerpo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	cuerpo.add_theme_constant_override("separation", 8)
-	sc.add_child(cuerpo)
-	col.add_child(sc)
-	cuerpo.add_child(Tema.etiqueta(Idioma.t(String(e["nombre"])), 20, Tema.TEXTO, true))
-	var r: float = motor.mod.empresas.resultado_anual(e)
-	var mid := String(e.get("ministerio_relacionado", ""))
-	var mins: Dictionary = motor.catalogo_ministros.get(mid, {})
-	var filas := [
-		[Idioma.t("Resultado del año"), (Idioma.t("Utilidad ") if r >= 0.0 else Idioma.t("Déficit ")) + usd(motor, r)],
-		[Idioma.t("Resultado base"), usd(motor, float(e["resultado_anual_ilustrativo"]))],
-		[Idioma.t("Sector"), Idioma.t(String(SECTORES.get(String(e["sector"]), String(e["sector"]))))],
-		[Idioma.t("Control del Estado"), Idioma.t("%s, %d %% del capital") % [Idioma.t("Total") if String(e["control"]) == "total" else Idioma.t("Parcial"), int(e["participacion_estado"])]],
-		[Idioma.t("Ministerio"), String(mins.get("cartera", "Sin ministerio relacionado"))],
-		[Idioma.t("Dotación"), Idioma.t("%s personas (aprox.)") % Tema.miles(int(e.get("dotacion", 0)))],
-		[Idioma.t("Precio"), texto_precio(motor, e)],
-		[Idioma.t("Fuente"), String(e.get("fuente", "s/d"))],
-		[Idioma.t("Modelo de gestión"), _nombre_modelo(motor, String(e["id"]))],
-	]
-	for f in filas:
-		var caja := VBoxContainer.new()
-		caja.add_theme_constant_override("separation", 0)
-		caja.add_child(Tema.etiqueta(String(f[0]).to_upper(), 10, Tema.ORO, false, 700))
-		var valor := Tema.etiqueta(String(f[1]), 13, Tema.TEXTO)
-		caja.add_child(valor)
-		cuerpo.add_child(caja)
-		if is_same(f, filas[0]):  # tras una decisión la ficha se rehace: el resultado cuenta desde el que se veía antes
-			CifraViva.rehecha(valor, motor, "empresa." + String(e["id"]), r, func(x: float) -> String: return (Idioma.t("Utilidad ") if x >= 0.0 else Idioma.t("Déficit ")) + usd(motor, x))
-	if String(e["control"]) == "total" and not motor.catalogo_leyes.get("empresas_estado", {}).get("acciones", {}).is_empty():
-		_gestion(motor, e, cuerpo, velo, aviso)
-	if bool(e.get("creada", false)):
-		cuerpo.add_child(FilasUI.nota("Empresa creada en la partida."))
-	cuerpo.add_child(FilasUI.nota(Idioma.t("Cifras ilustrativas (1 punto fiscal ≈ US$%s M).") % Tema.miles(roundi(UnidadFiscal.a_musd(motor.catalogo_leyes, 1.0)))))
-	return velo
-
-
-static func _gestion(motor: MotorTurno, e: Dictionary, cuerpo: VBoxContainer, velo: Control, aviso: String) -> void:
-	## Botones de gestión (una decisión por empresa por semana). Al actuar se rehace la ficha con el resultado o la razón del rechazo.
-	var me: MotorEmpresas = motor.mod.empresas
-	var id := String(e["id"])
-	var s := me.estado_de(id)
-	var a: Dictionary = motor.catalogo_leyes["empresas_estado"]["acciones"]
-	cuerpo.add_child(Tema.etiqueta("GESTIÓN", 10, Tema.ORO, false, 700))
-	var est := Idioma.t("Retiro %d %% · tarifa %+d · dotación %d %% · gerente %s · expansiones %d") % [roundi(float(s["retiro"]) * 100.0), int(s["tarifa"]),
-			roundi(float(s["dot"]) * 100.0), {"": Idioma.t("de partida"), "tecnico": Idioma.t("técnico"), "operador": Idioma.t("operador político")}.get(String(s["gerente"]), ""), int(s["exp"])]
-	if int(s["mod_lista"]) >= 0:
-		est += Idioma.t(" · modernización lista en la semana %d") % int(s["mod_lista"])
-	cuerpo.add_child(Tema.etiqueta(est, 11, Tema.TEXTO_SUAVE))
-	if aviso != "":
-		var av := Tema.etiqueta(aviso, 12, Tema.TEXTO, false, 600)
-		av.name = "AvisoEmpresa"
-		cuerpo.add_child(av)
-	var grupos := [
-		["", [["potenciar", "", Idioma.t("Potenciar")], ["expandir", "", Idioma.t("Expandir")], ["modernizar", "", Idioma.t("Modernizar")]]],
-		[Idioma.t("Retiro de utilidades al Fisco"), a["retiros"].map(func(r: Variant) -> Array: return ["retiro", str(int(r)), "%d %%" % int(r)])],
-		[Idioma.t("Tarifa del servicio"), [["tarifa", "bajar", Idioma.t("Bajar")], ["tarifa", "subir", Idioma.t("Subir")]]],
-		[Idioma.t("Dotación"), [["dotacion", "menos", Idioma.t("Recortar")], ["dotacion", "mas", Idioma.t("Contratar")]]],
-		[Idioma.t("Gerente general"), [["nombrar", "tecnico", Idioma.t("Técnico")], ["nombrar", "operador", Idioma.t("Operador")]]],
-	]
-	var pr: Dictionary = me.prop.cfg()
-	if not pr.is_empty():
-		grupos.append([Idioma.t("Modelo de gestión (por ley)"), pr["orden_modelos"].map(func(k: Variant) -> Array: return ["modelo", String(k), Idioma.t(String(pr["modelos"][k]["nombre"]))])])
-		grupos.append([Idioma.t("Propiedad (por ley)"), [["privatizar", "parcial", Idioma.t("Vender ") + Tema.pct_frac(float(pr["privatizar"]["parcial"]))], ["privatizar", "total", Idioma.t("Privatizar")], ["cerrar", "", Idioma.t("Cerrar")]]])
-	for g in grupos:
-		if String(g[0]) != "":
-			cuerpo.add_child(Tema.etiqueta(String(g[0]), 11, Tema.TEXTO_SUAVE))
-		var fila := HBoxContainer.new()
-		fila.add_theme_constant_override("separation", 6)
-		for op in g[1]:
-			var b := Tema.boton(String(op[2]), Tema.PANEL, Tema.TEXTO, 12, 44)
-			b.name = "Accion_%s_%s" % [String(op[0]), String(op[1])]
-			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			b.pressed.connect(func() -> void:
-				var r: Dictionary = me.actuar(String(op[0]), id, String(op[1]))
-				var txt := Idioma.t(String(r["texto"])) if bool(r["ok"]) else String(Razones.TEXTOS.get(String(r["razon"]), String(r["razon"])))
-				var padre := velo.get_parent()
-				if padre != null:
-					padre.remove_child(velo)  # fuera ya: la ficha nueva conserva el nombre «FichaEmpresa»
-					padre.add_child(ficha(motor, e, txt))
-				velo.queue_free())
-			fila.add_child(b)
-		cuerpo.add_child(fila)
-	cuerpo.add_child(Tema.etiqueta(Idioma.t("Potenciar cuesta %s; Expandir %s y da aprobación; Modernizar %s y rinde en %d semanas. Retirar más da caja hoy y quita inversión; recortar personal puede traer huelga; un operador da capital pero rinde menos y arriesga escándalos.") % [
-			usd(motor, -float(a["potenciar"]["costo_fiscal"])), usd(motor, -me.costo("expandir", id)), usd(motor, -float(a["modernizar"]["costo_fiscal"])), int(a["modernizar"]["semanas"])], 10, Tema.TEXTO_SUAVE))
-	if not pr.is_empty():
-		cuerpo.add_child(Tema.etiqueta(Idioma.t("Cada ley de empresas cuesta %s de capital político. Privatizar hoy daría %s una vez y se pierde su flujo para siempre; cerrar cuesta %s en indemnizaciones.") % [
-				Tema.dec(float(pr["costo_capital_ley"]), 1), usd(motor, me.prop.venta(e, "total")), usd(motor, -me.prop.indemnizacion(e))], 10, Tema.TEXTO_SUAVE))
-
-
-static func _nombre_modelo(motor: MotorTurno, id: String) -> String:
-	var mo: String = motor.mod.empresas.prop.modelo_de(id)
-	if mo == "":
-		return Idioma.t("El de partida (se puede cambiar por ley)")
-	return String(motor.mod.empresas.prop.cfg()["modelos"][mo]["nombre"])
+	## Ficha de una empresa (r12: identidad, gerencia con rostro, conflictos, decisiones con consecuencias e historia; FichaEmpresa).
+	return FichaEmpresa.crear(motor, e, aviso)
 
 
 static func panel_crear(motor: MotorTurno, aviso: String = "") -> Control:

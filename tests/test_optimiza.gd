@@ -66,14 +66,14 @@ func _etiquetas() -> void:
 
 
 func _dialogo() -> void:
-	## La burbuja se mide en el momento de entrar: sus etiquetas van sin ancho provisional y el alto no cambia por eso.
+	## La burbuja se mide en el momento de entrar: sus etiquetas van sin ancho provisional y el alto no cambia por eso (160: §R13 puso «Saltar», de 44 px, dentro).
 	var capa := Control.new()
 	capa.size = Vector2(390, 844)
 	root.add_child(capa)
 	var d := DialogoPersonaje.abrir(capa, [Elenco.linea("asistente", "Semana 6: tienes 5 movimientos.")])
 	await process_frame
 	await process_frame
-	_check(is_equal_approx(d._burbuja.size.y, 130.0) or Ajustes.escala_texto() != 1.0, "la burbuja mide lo de siempre (%.1f)" % d._burbuja.size.y)
+	_check(is_equal_approx(d._burbuja.size.y, 160.0) or Ajustes.escala_texto() != 1.0, "la burbuja mide lo de siempre (%.1f)" % d._burbuja.size.y)
 	capa.queue_free()
 	await process_frame
 

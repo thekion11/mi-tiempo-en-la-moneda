@@ -5,7 +5,7 @@ extends RefCounted
 ## la misma configuración, cuántos escaños sacan las listas rivales: solo lectura, no cambia ningún resultado.
 ## Se ve a pantalla completa tras la 1ª vuelta y, después, dentro de la pestaña «Congreso».
 
-const LISTAS := ["Tu lista", "Lista rival A", "Lista rival B", "Lista rival C"]
+const LISTAS := ["Tu lista", "Lista rival A", "Lista rival B", "Lista rival C"]  # sin partida (o sin catálogo de partidos); con partida, ListasRivales
 const GRIS := Color("#9AA9C0")
 
 
@@ -104,7 +104,7 @@ static func texto_mayoria(propios: int, total: int) -> String:
 	return Idioma.t("Sin mayoría propia: te faltan %d para %d de %d. Necesitas aliados.") % [m - propios, m, total]
 
 
-static func _camara(titulo: String, bloques: Array, total: int, compacto: bool) -> VBoxContainer:
+static func _camara(titulo: String, bloques: Array, total: int, compacto: bool, listas: Array = LISTAS) -> VBoxContainer:
 	var col := FilasUI.col(4)
 	var fila := HBoxContainer.new()
 	var t := Tema.etiqueta_corta(titulo, 15, Tema.TEXTO, true)
@@ -141,7 +141,7 @@ static func _camara(titulo: String, bloques: Array, total: int, compacto: bool) 
 	for i in bloques.size():
 		var par := HBoxContainer.new()
 		par.add_child(Icono.crear("dot", cols[i], 12.0))
-		par.add_child(Tema.etiqueta_corta("%s %d" % [Idioma.t(String(LISTAS[i])) if i < LISTAS.size() else Idioma.t("Otra"), int(bloques[i])], 11, Tema.TEXTO_SUAVE))
+		par.add_child(Tema.etiqueta_corta("%s %d" % [Idioma.t(String(listas[i])) if i < listas.size() else Idioma.t("Otra"), int(bloques[i])], 11, Tema.TEXTO_SUAVE))
 		ley.add_child(par)
 	col.add_child(ley)
 	col.add_child(Tema.etiqueta(texto_mayoria(int(bloques[0]), total), 12, Tema.bien() if int(bloques[0]) >= mayoria(total) else Tema.ORO, false, 600))
@@ -160,18 +160,18 @@ static func _crecer(barra: Control) -> void:
 			barra.scale.x = t, 0.0, 1.0, 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
-static func detalle_region(f: Dictionary) -> String:
+static func detalle_region(f: Dictionary, listas: Array = LISTAS) -> String:
 	## Texto del detalle que se abre al tocar una región.
 	var d: Array = f["camara"]
 	var partes: Array = []
 	for i in d.size():
-		partes.append("%s %d" % [Idioma.t(String(LISTAS[i])), int(d[i])])
+		partes.append("%s %d" % [Idioma.t(String(listas[i])), int(d[i])])
 	var t := Idioma.t("Tu lista sacó %s de los votos. Diputados (%d): %s.") % [Tema.pct(float(f["voto_lista"])), int(f["total_dip"]), ", ".join(partes)]
 	var s: Array = f["senado"]
 	if bool(f["renovado"]):
 		var ps: Array = []
 		for i in s.size():
-			ps.append("%s %d" % [Idioma.t(String(LISTAS[i])), int(s[i])])
+			ps.append("%s %d" % [Idioma.t(String(listas[i])), int(s[i])])
 		t += Idioma.t(" Senado (se renovó, %d): %s.") % [int(f["total_sen"]), ", ".join(ps)]
 	elif not s.is_empty():
 		t += Idioma.t(" Senado: no se votó; conservas %d de %d senadores.") % [int(s[0]), int(f["total_sen"])]
@@ -192,7 +192,7 @@ static func _suma_distritos(ds: Array, n: int) -> Array:
 	return d
 
 
-static func _fila_region(f: Dictionary) -> VBoxContainer:
+static func _fila_region(f: Dictionary, listas: Array = LISTAS) -> VBoxContainer:
 	var caja := FilasUI.col(2)
 	var d: Array = f["camara"]
 	var s: Array = f["senado"]
@@ -201,7 +201,7 @@ static func _fila_region(f: Dictionary) -> VBoxContainer:
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.name = "Region_" + String(f["id"])
 	caja.add_child(b)
-	var det := Tema.etiqueta(detalle_region(f), 11, Tema.TEXTO)
+	var det := Tema.etiqueta(detalle_region(f, listas), 11, Tema.TEXTO)
 	det.visible = false
 	det.name = "Detalle"
 	caja.add_child(det)
@@ -226,8 +226,9 @@ static func vista(motor: MotorTurno, compacto: bool = false) -> VBoxContainer:
 		camaras = HBoxContainer.new()
 		camaras.add_theme_constant_override("separation", 24)
 		col.add_child(camaras)
-	var c1 := _camara(String(nombres["camara"]), r["camara"], int(r["total_camara"]), compacto)
-	var c2 := _camara(Idioma.t("%s (renovación parcial)") % String(nombres["senado"]), r["senado"], int(r["total_senado"]), compacto)
+	var listas := ListasRivales.nombres(motor)  # §R13: las listas rivales con los partidos y el bloque de la partida
+	var c1 := _camara(Idioma.t(String(nombres["camara"])), r["camara"], int(r["total_camara"]), compacto, listas)
+	var c2 := _camara(Idioma.t("%s (renovación parcial)") % Idioma.t(String(nombres["senado"])), r["senado"], int(r["total_senado"]), compacto, listas)
 	for c in [c1, c2]:
 		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		camaras.add_child(FilasUI.tarjeta(c) if not compacto else c)
@@ -239,9 +240,9 @@ static func vista(motor: MotorTurno, compacto: bool = false) -> VBoxContainer:
 	var lista := FilasUI.col(6)
 	lista.name = "Regiones"
 	for f in r["regiones"]:
-		lista.add_child(_fila_region(f))
+		lista.add_child(_fila_region(f, listas))
 	col.add_child(lista)
-	col.add_child(FilasUI.nota("Listas rivales y su reparto: ilustrativos"))
+	col.add_child(FilasUI.nota("Partidos ficticios o del escenario; el reparto entre listas rivales es ilustrativo."))
 	return col
 
 

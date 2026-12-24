@@ -123,8 +123,8 @@ func ejecutar_amanecer() -> void:  # Paso 1: regenera movimientos y aplica la di
 	if estado.etapa == "campana":
 		regiones.revertir_a_base(estado, float(catalogo_leyes["campana"]["reversion_semanal"]))
 	if estado.etapa != "gobierno":
-		if estado.etapa == "oposicion":
-			mandato.amanecer_oposicion()
+		if estado.etapa == "oposicion": mandato.amanecer_oposicion()
+		mod.previa.amanecer()  # etapa previa (§R12-aprobacion): la aprobación también se mueve (reversión a la base y clima de la precampaña)
 		movimientos.fijar_movimientos()
 		return
 	var d: Dictionary = catalogo_leyes["dinamica"]
@@ -137,7 +137,7 @@ func ejecutar_amanecer() -> void:  # Paso 1: regenera movimientos y aplica la di
 	var li := LunaDeMiel.intensidad(estado, catalogo_leyes)  # luna de miel: el impulso del inicio del gobierno se desvanece (leyes.json › luna_de_miel)
 	if fx.motivos_activos: fx.anotar("aprobacion", String(catalogo_leyes["luna_de_miel"]["texto_motivo"]), LunaDeMiel.efecto_aprobacion(catalogo_leyes, li, float(estado.indicadores.get("aprobacion", 0.0)), ancla, float(d["reversion_semanal"]), desg))  # solo salida
 	var lm := LunaDeMiel.ajustes(catalogo_leyes, li)
-	ancla += float(lm["ancla"])
+	ancla += float(lm["ancla"]) + LegadoGobierno.ancla_semana(self)  # §R14b: el legado del gobierno anterior sube el ancla del siguiente
 	LunaDeMiel.amanecer(estado, catalogo_leyes)
 	if regiones.pesos.is_empty():
 		fx.sumar_ind("aprobacion", (ancla - float(estado.indicadores.get("aprobacion", 0.0))) * float(d["reversion_semanal"]))
@@ -165,7 +165,7 @@ func cerrar_turno() -> void:  # Pasos 7 y 8: votaciones, obras, crisis y avance 
 	fx.reiniciar_motivos()
 	votaciones_semana = []
 	if estado.etapa == "gobierno":
-		votaciones_semana = cartas.resolver_proyectos() + agenda.avanzar()  # leyes de la mano y de la agenda legislativa
+		votaciones_semana = mod.tabla.cerrar_semana()  # leyes de la mano y de la agenda legislativa, por la tabla y las comisiones (r17)
 		sectra.avanzar()
 		resumen["leyes"] = votaciones_semana
 		resumen["obras_terminadas"] = obras.avanzar(estado, estado.dias_por_turno, fx.aplicar_efecto, fx.marcar_cumplida).size()
@@ -206,7 +206,7 @@ func calcular_puntaje() -> int: return mandato.calcular_puntaje()  # Atajo de Mo
 func robar_mano(n: int = 5) -> void: mazo.robar(n)  # Atajo de MotorMazo.robar.
 func carta_disponible(carta: Dictionary) -> bool: return gabinete.disponible(carta)  # true si el gabinete y las condiciones permiten que la carta circule.
 func elegir_gabinete(ids: Array) -> Dictionary: return gabinete.elegir(ids)  # Nombra el gabinete (solo en campaña o en la primera semana de gobierno).
-func delegar_carta(idx: int, ministro_id: String, region_id: String = "") -> Dictionary: return cartas.jugar_carta(idx, ministro_id, region_id, true)  # Juega una carta delegándola en un ministro (sin gastar movimientos, con riesgo de fallo).
+func delegar_carta(idx: int, ministro_id: String, region_id: String = "") -> Dictionary: return cartas.jugar_carta(idx, ministro_id, region_id, true)  # Juega una carta delegándola en un ministro (por delegacion.costo_mov movimientos, con riesgo de fallo).
 func prob_fallo_delegacion(idx: int, ministro_id: String) -> float: return gabinete.prob_fallo(estado.mano[idx], ministro_id)  # Probabilidad de fallo de delegar la carta de la mano en ese ministro.
 func buscar_meta(meta_id: String) -> Dictionary: return movimientos.buscar_meta(meta_id)  # Atajo de MotorMovimientos.buscar_meta.
 func ajustar_sector(sector: String, direccion: int) -> Dictionary: return movimientos.ajustar_sector(sector, direccion)  # Atajo de MotorMovimientos.ajustar_sector.

@@ -52,6 +52,7 @@ static func llenar(col: VBoxContainer, motor: MotorTurno, avisar: Callable, al_c
 		col.add_child(fila_d)
 	else:
 		col.add_child(Tema.etiqueta("Ya respondiste la demanda de esta semana: la próxima llega en la siguiente.", 11, Tema.TEXTO_SUAVE))
+	SeccionGlosas.llenar(col, motor, avisar, al_cambio)  # r17: glosas que piden las bancadas a cambio de votos
 	col.add_child(Tema.etiqueta(Idioma.t("Despacho probable %s") % Tema.pct(dlp.prob_aprobacion() * 100.0), 12, Tema.TEXTO))
 	var bv := Tema.boton("Pedir la votación", Tema.ORO, Tema.OCEANO, 14, 52)
 	bv.name = "PedirVotacion"

@@ -99,14 +99,14 @@ static func _fila_ministro(motor: MotorTurno, mid: String, tope: int, abrir: But
 	h.add_child(FichaPersonaje.cara(mid, String(mi.get("alias", "")), "ministro", 2, "cara"))
 	var v := FilasUI.col(2)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.add_child(Tema.etiqueta(TableroGabinete.corto(slot, String(mi.get("cartera", ""))), 11, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.etiqueta(TableroGabinete.corto(slot, String(mi.get("cartera", "")), String(mi.get("corto", ""))), 11, Tema.TEXTO_SUAVE))
 	v.add_child(Tema.etiqueta(String(mi.get("alias", mid)), 13, Tema.TEXTO, false, 600))
 	if not f.is_empty():
 		v.add_child(Tema.etiqueta(Idioma.t("Lealtad %d · %s") % [roundi(float(f["lealtad"])), String(f.get("animo", "neutral"))], 11, Tema.TEXTO_SUAVE))
 	h.add_child(v)
 	var marcado := marcados.has(slot)
 	var b := Tema.boton(Idioma.t("Quitar") if marcado else Idioma.t("Cambiar"), Tema.ORO if marcado else Tema.PANEL.lightened(0.1), Tema.TINTA if marcado else Tema.TEXTO, 12, 44)
-	b.custom_minimum_size.x = 92.0
+	Ajustes.fijar_ancho(b, 92.0)
 	b.name = "Marcar_" + slot
 	b.pressed.connect(func() -> void:
 		if marcados.has(slot):
@@ -146,7 +146,7 @@ static func _entrevistas(col: VBoxContainer, motor: MotorTurno, hecho: Callable)
 		hecho.call(r, _texto_confirmado(motor, r) if bool(r["ok"]) else ""))
 	var no := Tema.boton_secundario("Cancelar", Tema.CREMA, 48)
 	no.name = "CancelarCambio"
-	no.custom_minimum_size.x = 110.0
+	Ajustes.fijar_ancho(no, 110.0)
 	no.pressed.connect(func() -> void: hecho.call(cg.cancelar(), Idioma.t("Cambio cancelado: el gabinete sigue igual.")))
 	fila.add_child(ok)
 	fila.add_child(no)

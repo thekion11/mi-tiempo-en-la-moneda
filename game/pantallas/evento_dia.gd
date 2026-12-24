@@ -12,7 +12,7 @@ static func abrir(d: PantallaDia, ev: Dictionary) -> void:
 	if ev.has("sala_crisis"):  # crisis mayor: la sala de crisis con reloj (H+1 a H+72), no la hoja de evento
 		SalaCrisisUI.abrir(d, d._siguiente_evento)
 		return
-	Feedback.sonar("evento")
+	Feedback.sonar("camara" if String(ev.get("id", "")).begins_with(CampanaDecisiones.PREFIJO + EntrevistasCampana.TIPO) else "evento")  # §R11: la entrevista suena a prensa
 	var reg := CapasMapa.region_de_evento(ev)
 	var nombre := ""
 	for r in d.datos["regiones"]:
@@ -30,6 +30,7 @@ static func abrir(d: PantallaDia, ev: Dictionary) -> void:
 			CapasMapa.pulsar(d._mapa, String(d.get_meta("region_evento")))
 			d.remove_meta("region_evento")
 		d._siguiente_evento()
+	PrimeraVez.si(d._capa, "mec_decision", (ev.get("opciones", []) as Array).size() > 1)  # R2-interfaz: la primera decisión se explica al verla
 	var ir := Callable()
 	if reg != "":
 		ir = func() -> void: ir_a_region(d, reg)

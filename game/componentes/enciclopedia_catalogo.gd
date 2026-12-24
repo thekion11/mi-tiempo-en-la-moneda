@@ -27,6 +27,7 @@ const RARAS := {"à": "a", "â": "a", "ä": "a", "ã": "a", "å": "a", "è": "e"
 static var _raras: RegEx
 var indice: Dictionary = {}  # índice de épocas; las pruebas pueden inyectar otro
 var leyes: Dictionary = {}
+var vida: Array = []  # §R15c: logros de la vida del modo carrera, para la galería
 var _base: Array = []  # cartas de data/cartas*.json
 var _paginas: Dictionary = {}  # categoría -> [páginas]
 var _por_id: Dictionary = {}  # id de página -> página (solo categorías ya armadas)
@@ -43,6 +44,7 @@ static func comun(datos: Dictionary) -> EnciclopediaCatalogo:
 		_idioma = Idioma.actual
 		var d := datos if datos.has("cartas") else Datos.cargar_todo()
 		_comun = EnciclopediaCatalogo.new(d["cartas"], d.get("leyes", {}), Epoca.indice())
+		_comun.vida = d.get("carrera_vida", {}).get("logros", [])
 	return _comun
 
 

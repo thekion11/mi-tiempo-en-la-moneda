@@ -53,6 +53,8 @@ static func _moderadora(motor: MotorTurno, texto: String) -> Dictionary:
 
 
 static func _signo(x: float) -> String:
+	if absf(x) < 0.05:  # ronda 14: nada de «−0,0» (esquivar una pregunta rinde casi cero)
+		return Tema.dec(0.0)
 	return ("+" if x >= 0.0 else "−") + Tema.dec(absf(x))
 
 
@@ -117,12 +119,13 @@ static func aviso(d: PantallaDia, ev: Dictionary, fin: Callable) -> void:
 			return
 		var ops: Array = [{"texto": Idioma.t("Aceptar el debate"), "detalle": Idioma.t("Tres rondas en vivo. Lee cada ataque y elige cómo responder."), "accion": func() -> void: debate(d, fin)},
 			{"texto": Idioma.t("Más tarde"), "detalle": Idioma.t("Queda pendiente en el Despacho hasta que venza el plazo. Si no vas, es silla vacía."), "abre": false, "accion": func() -> void: pass}]
-		if String(ev["debate"]["motivo"]) != "campana":
+		if not String(ev["debate"]["motivo"]) in ["campana", "balotaje"]:  # §R9: en campaña no se rechaza (silla vacía)
 			ops.append({"texto": Idioma.t("Rechazar la invitación"), "detalle": Idioma.t("Cuesta un poco de aprobación y molesta a la prensa, menos que no llegar."), "abre": false,
 				"accion": func() -> void: _rechazar(d)})
 		_paso(d, [_moderadora(motor, Idioma.t(String(ev["descripcion"])))], ops, fin)
 		return
-	var ops2: Array = [{"texto": Idioma.t("Preparar el discurso"), "detalle": Idioma.t("Eliges tema, tono y cierre con la vocera."), "accion": func() -> void: cadena(d, fin)},
+	var cp := motor.mod.cuenta.disponible()  # ronda 13: la Cuenta Pública se arma con anuncios concretos
+	var ops2: Array = [{"texto": Idioma.t("Preparar la Cuenta Pública") if cp else Idioma.t("Preparar el discurso"), "detalle": Idioma.t("Eliges hasta tres anuncios, el tono y el cierre con la vocera.") if cp else Idioma.t("Eliges tema, tono y cierre con la vocera."), "accion": func() -> void: cadena(d, fin)},
 		{"texto": Idioma.t("Ahora no"), "detalle": Idioma.t("La oferta sigue unos días: está en el Despacho."), "abre": false, "accion": func() -> void: pass}]
 	_paso(d, [_vocera(Idioma.t(String(ev["descripcion"])))], ops2, fin)
 
@@ -131,6 +134,8 @@ static func estado_corto(motor: MotorTurno) -> String:
 	## Línea de estado para la carta del Despacho.
 	if not motor.mod.debate.pendiente().is_empty():
 		return Idioma.t("Tienes un debate pendiente con %s.") % TextosEpoca.corto(String(motor.mod.debate.rival()["nombre"]))
+	if motor.mod.cuenta.disponible():
+		return Idioma.t("Es la Cuenta Pública: elige qué anuncias al país.")
 	var v := motor.mod.cadena.verificar()
 	if bool(v["ok"]):
 		return Idioma.t("El país espera tu mensaje: la cadena es gratis.") if bool(v["gratis"]) else Idioma.t("Puedes pedir una cadena nacional (%s de capital).") % Tema.dec(float(v["costo"]), 0)
@@ -156,6 +161,10 @@ static func opciones_despacho(d: PantallaDia) -> Array:
 		ops.append({"texto": Idioma.t("Ir al debate"), "detalle": estado_corto(motor), "accion": func() -> void: debate(d, Callable())})
 	if motor.estado.etapa == "gobierno":
 		var v := motor.mod.cadena.verificar()
+		if motor.mod.cuenta.disponible():
+			ops.append({"texto": Idioma.t("Preparar la Cuenta Pública"), "detalle": Idioma.t("Hasta tres anuncios concretos: leyes, obras, promesas o medidas. Se recuerdan."), "accion": func() -> void: cadena(d, Callable())})
+		if motor.mod.punto.activo():
+			ops.append({"texto": Idioma.t("Punto de prensa"), "detalle": DiscursosUI.estado_punto(motor), "accion": func() -> void: DiscursosUI.punto(d, Callable())})
 		ops.append({"texto": Idioma.t("Pedir cadena nacional") if bool(v["ok"]) else Idioma.t("Cadena nacional"), "detalle": (Idioma.t("Sin costo: el país espera que hables.") if bool(v.get("gratis", false)) else Idioma.t("Cuesta %s de capital y luego hay que esperar %d semanas.") % [Tema.dec(float(v.get("costo", 0.0)), 0), int(motor.catalogo_leyes["cadena_debates"]["cadena"]["semanas_espera"])]) if bool(v["ok"]) else razon(v),
 			"accion": func() -> void:
 				if bool(motor.mod.cadena.verificar()["ok"]):
@@ -174,6 +183,9 @@ static func cadena(d: PantallaDia, fin: Callable) -> void:
 		d._avisar(razon(v))
 		if fin.is_valid():
 			fin.call()
+		return
+	if motor.mod.cuenta.disponible():
+		DiscursosUI.cuenta(d, fin)
 		return
 	var ops: Array = []
 	for t in motor.mod.cadena.temas():

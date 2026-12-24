@@ -1336,8 +1336,8 @@
     "curada": true,
     "cifras_ilustrativas": true,
     "sabor": "Gobierno, empresarios y trabajadores en una mesa y en un acuerdo de tiempo.",
-    "dato_real": "La Ley 21.578 fijó el ingreso mínimo mensual en $500.000 desde julio de 2024.",
-    "dato_fuente": "fuentes.json#ley_21578_ingreso_minimo"
+    "dato_real": "La Ley 21.830 fijó el ingreso mínimo mensual en $553.553 desde mayo de 2026 (antes, $500.000 desde julio de 2024 por la Ley 21.578).",
+    "dato_fuente": "fuentes.json#ley_21830_ingreso_minimo"
   },
   {
     "id": "cur_economia_capital_semilla",
@@ -4024,8 +4024,8 @@
         }
       ]
     },
-    "dato_real": "La Ley 21.578 fijó el ingreso mínimo mensual en $500.000 desde julio de 2024.",
-    "dato_fuente": "fuentes.json#ley_21578_ingreso_minimo"
+    "dato_real": "La Ley 21.830 fijó el ingreso mínimo mensual en $553.553 desde mayo de 2026 (antes, $500.000 desde julio de 2024 por la Ley 21.578).",
+    "dato_fuente": "fuentes.json#ley_21830_ingreso_minimo"
   },
   {
     "id": "cur_social_abandono_mayores",
@@ -10582,5 +10582,570 @@
       "verificado": true
     },
     "camara_origen": "camara"
+  },
+  {
+    "id": "dil_bono_invierno",
+    "categoria": "social",
+    "costo_pa": 1,
+    "titulo": "Bono de invierno adelantado",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.0,
+        "alcance": "nacional",
+        "campana": 0.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -1.5
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Llega antes de las lluvias. La segunda cuota, quién sabe.",
+    "dilema": true,
+    "diferido": {
+      "semanas": 12,
+      "texto": "La segunda cuota del bono se paga con deuda.",
+      "efectos": [
+        {
+          "ind": "fiscal",
+          "delta": -2.2
+        },
+        {
+          "ind": "aprobacion",
+          "delta": -0.8,
+          "alcance": "nacional"
+        }
+      ]
+    }
+  },
+  {
+    "id": "dil_cierre_termoelectrica",
+    "categoria": "energia",
+    "costo_pa": 2,
+    "titulo": "Cerrar ya la termoeléctrica de Tocopilla",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 0.0
+      },
+      {
+        "ind": "cohesion",
+        "delta": 1.0
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Aire limpio para unos, cesantía para otros.",
+    "dilema": true,
+    "diferido": {
+      "semanas": 20,
+      "texto": "El aire de la bahía mejora y la medida gana adeptos.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 0.8,
+          "alcance": "nacional"
+        }
+      ]
+    },
+    "castigo": {
+      "region": "antofagasta",
+      "aprobacion": -3.2,
+      "texto": "Tocopilla teme por sus empleos",
+      "capital": -0.5
+    }
+  },
+  {
+    "id": "dil_peaje_puerto",
+    "categoria": "transportes",
+    "costo_pa": 1,
+    "titulo": "Peaje de acceso a los puertos",
+    "efectos": [
+      {
+        "ind": "fiscal",
+        "delta": 2.0
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Cada camión paga su paso. Los camioneros toman nota.",
+    "dilema": true,
+    "castigo": {
+      "region": "valparaiso",
+      "aprobacion": -3.2,
+      "texto": "los camioneros del puerto protestan",
+      "capital": -0.5
+    }
+  },
+  {
+    "id": "dil_royalty_salmon",
+    "categoria": "economia",
+    "costo_pa": 2,
+    "titulo": "Royalty a la industria salmonera",
+    "efectos": [
+      {
+        "ind": "fiscal",
+        "delta": 1.5
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 0.5,
+        "alcance": "nacional",
+        "campana": 0.0
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Por cada tonelada, una parte para el Estado.",
+    "dilema": true,
+    "castigo": {
+      "region": "loslagos",
+      "aprobacion": -4.0,
+      "texto": "Los Lagos teme por la industria del salmón",
+      "capital": -0.5
+    }
+  },
+  {
+    "id": "dil_militarizar_macrozona",
+    "categoria": "seguridad",
+    "costo_pa": 2,
+    "titulo": "Militares en la Macrozona Sur",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 1.5,
+        "alcance": "nacional",
+        "campana": 0.0
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "La seguridad llega rápido; el diálogo, más lento.",
+    "dilema": true,
+    "diferido": {
+      "semanas": 16,
+      "texto": "Los roces con las comunidades desgastan a tu coalición.",
+      "efectos": [
+        {
+          "ind": "cohesion",
+          "delta": -2.2
+        }
+      ]
+    },
+    "castigo": {
+      "region": "araucania",
+      "aprobacion": -4.0,
+      "texto": "comunidades de La Araucanía rechazan el despliegue",
+      "capital": -0.5
+    }
+  },
+  {
+    "id": "dil_recorte_ministerios",
+    "categoria": "hacienda",
+    "costo_pa": 1,
+    "titulo": "Recortar subsecretarías",
+    "efectos": [
+      {
+        "ind": "fiscal",
+        "delta": 3.0
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 0.3,
+        "alcance": "nacional",
+        "campana": 0.0
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Menos cargos, menos gasto y aliados con menos espacio.",
+    "dilema": true,
+    "castigo": {
+      "cohesion": -3.5,
+      "texto": "tus aliados pierden cargos y se molestan"
+    }
+  },
+  {
+    "id": "dil_obras_apuradas",
+    "categoria": "obras",
+    "costo_pa": 2,
+    "titulo": "Inaugurar obras antes de terminarlas",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 1.5,
+        "alcance": "nacional",
+        "campana": 0.0
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "La cinta se corta hoy; las terminaciones, después.",
+    "dilema": true,
+    "diferido": {
+      "semanas": 26,
+      "texto": "Las obras apuradas presentan fallas.",
+      "efectos": [
+        {
+          "ind": "riesgo_ejecucion",
+          "delta": 3.0
+        },
+        {
+          "ind": "fiscal",
+          "delta": -1.5
+        }
+      ]
+    }
+  },
+  {
+    "id": "dil_perdonazo_multas",
+    "categoria": "economia",
+    "costo_pa": 1,
+    "titulo": "Perdonazo de multas a las pymes",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 0.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -1.0
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Un respiro hoy; la próxima vez nadie paga a tiempo.",
+    "dilema": true,
+    "diferido": {
+      "semanas": 20,
+      "texto": "La recaudación cae: nadie paga esperando otro perdón.",
+      "efectos": [
+        {
+          "ind": "fiscal",
+          "delta": -1.5
+        }
+      ]
+    }
+  },
+  {
+    "id": "dil_congelar_pasaje",
+    "categoria": "transportes",
+    "costo_pa": 1,
+    "titulo": "Congelar el pasaje del transporte público",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 1.5,
+        "alcance": "nacional",
+        "campana": 0.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -1.0
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Nadie paga más. Alguien paga la diferencia.",
+    "dilema": true,
+    "diferido": {
+      "semanas": 26,
+      "texto": "El subsidio al pasaje se come el presupuesto de mantención.",
+      "efectos": [
+        {
+          "ind": "fiscal",
+          "delta": -3.0
+        },
+        {
+          "ind": "riesgo_ejecucion",
+          "delta": 2.0
+        }
+      ]
+    }
+  },
+  {
+    "id": "dil_aguas_consumo",
+    "categoria": "medioambiente",
+    "costo_pa": 2,
+    "titulo": "Agua primero para las casas",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 0.0
+      },
+      {
+        "ind": "cohesion",
+        "delta": 1.0
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "En sequía, el riego espera.",
+    "dilema": true,
+    "castigo": {
+      "region": "ohiggins",
+      "aprobacion": -3.2,
+      "texto": "los agricultores de la zona central reclaman",
+      "capital": -0.5
+    }
+  },
+  {
+    "id": "dil_cupos_universidades",
+    "categoria": "educacion",
+    "costo_pa": 1,
+    "titulo": "Más cupos en las universidades estatales",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 1.2,
+        "alcance": "nacional",
+        "campana": 0.0
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Entran más estudiantes; las salas son las mismas.",
+    "dilema": true,
+    "diferido": {
+      "semanas": 26,
+      "texto": "Los rectores advierten que la calidad baja.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": -0.9,
+          "alcance": "nacional"
+        }
+      ]
+    },
+    "castigo": {
+      "cohesion": -1.4,
+      "texto": "los rectores de tu coalición no fueron consultados"
+    }
+  },
+  {
+    "id": "dil_servicios_regiones",
+    "categoria": "descentralizacion",
+    "costo_pa": 2,
+    "titulo": "Trasladar servicios públicos a regiones",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 1.5,
+        "alcance": "regional",
+        "campana": 0.0
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Oficinas nuevas en regiones, cajas de mudanza en Santiago.",
+    "dilema": true,
+    "castigo": {
+      "region": "metropolitana",
+      "aprobacion": -2.4,
+      "texto": "funcionarios de Santiago reclaman por el traslado",
+      "capital": -0.5
+    }
+  },
+  {
+    "id": "dil_impuesto_tabaco",
+    "categoria": "salud",
+    "costo_pa": 1,
+    "titulo": "Alza del impuesto al tabaco",
+    "efectos": [
+      {
+        "ind": "fiscal",
+        "delta": 1.5
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 0.4,
+        "alcance": "nacional",
+        "campana": 0.0
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Menos fumadores y más caja. Los almaceneros no ríen.",
+    "dilema": true,
+    "castigo": {
+      "cohesion": -0.7,
+      "capital": -0.5,
+      "texto": "el comercio de barrio reclama"
+    }
+  },
+  {
+    "id": "dil_retiro_frontera",
+    "categoria": "seguridad",
+    "costo_pa": 1,
+    "titulo": "Reducir el despliegue en la frontera norte",
+    "efectos": [
+      {
+        "ind": "fiscal",
+        "delta": 1.0
+      },
+      {
+        "ind": "cohesion",
+        "delta": 1.0
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Ahorro y menos roces con los vecinos; en Arica no lo ven igual.",
+    "dilema": true,
+    "castigo": {
+      "region": "arica",
+      "aprobacion": -4.0,
+      "texto": "Arica se siente abandonada",
+      "capital": -0.5
+    }
+  },
+  {
+    "id": "dil_vender_acciones",
+    "categoria": "hacienda",
+    "costo_pa": 2,
+    "titulo": "Vender la participación en una sanitaria",
+    "efectos": [
+      {
+        "ind": "fiscal",
+        "delta": 3.0
+      },
+      {
+        "ind": "aprobacion",
+        "delta": -1.0,
+        "alcance": "nacional",
+        "campana": 0.0
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Caja fresca a cambio de un activo que rendía.",
+    "dilema": true,
+    "diferido": {
+      "semanas": 26,
+      "texto": "Ya no llegan los dividendos de la sanitaria.",
+      "efectos": [
+        {
+          "ind": "fiscal",
+          "delta": -1.5
+        }
+      ]
+    },
+    "castigo": {
+      "cohesion": -2.1,
+      "texto": "tus aliados rechazan la venta"
+    }
   }
 ]

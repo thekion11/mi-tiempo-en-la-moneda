@@ -4,7 +4,7 @@
   "id": "coalicion_siete",
   "titulo": "Coalición de siete partidos",
   "autor": "Mis Años en La Moneda",
-  "descripcion": "Siete partidos en una sola coalición de gobierno: cada uno pide cargos y no todos quieren lo mismo.",
+  "descripcion": "Gobiernas con siete partidos que votan unidos: si uno se enoja, todo el bloque se enfría. Cada uno pide sus ministerios.",
   "ficcion": true,
   "partidos": {
     "cambiar": {
@@ -61,5 +61,281 @@
         "color": "#6C3483"
       }
     }
-  }
+  },
+  "inicio": "gobierno",
+  "ministros": {
+    "min_interior": {
+      "partido": "convergencia_progresista"
+    },
+    "min_salud": {
+      "partido": "liga_laica"
+    },
+    "min_obras_b": {
+      "partido": "territorios_verdes"
+    },
+    "min_vivienda_c": {
+      "partido": "laborismo_austral"
+    }
+  },
+  "gabinete_sugerido": {
+    "min_interior": "min_interior",
+    "min_hacienda": "min_hacienda_b",
+    "min_segegob": "min_segegob_b",
+    "min_economia": "min_economia_c",
+    "min_social": "min_social_b",
+    "min_educacion": "min_educacion_b",
+    "min_trabajo": "min_trabajo",
+    "min_ambiente": "min_ambiente_c",
+    "min_segpres": "min_segpres_c",
+    "min_ciencia": "min_ciencia_d",
+    "min_defensa": "min_defensa_c",
+    "min_mujer": "min_mujer_c",
+    "min_deporte": "min_deporte",
+    "min_salud": "min_salud",
+    "min_obras": "min_obras_b",
+    "min_vivienda": "min_vivienda_c"
+  },
+  "eventos": [
+    {
+      "id": "esc_c7_subsecretarias",
+      "tipo": "programado",
+      "etapa": "gobierno",
+      "dia_objetivo": 40,
+      "titulo": "Los siete se reparten las subsecretarías",
+      "descripcion": "Cada partido de la coalición presenta su lista de nombres y todos quieren Hacienda e Interior.",
+      "familia": "politica",
+      "opciones": [
+        {
+          "texto": "Repartir por partes iguales",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -3
+            },
+            {
+              "ind": "cohesion",
+              "delta": 4
+            }
+          ]
+        },
+        {
+          "texto": "Premiar a los partidos grandes",
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": -5
+            },
+            {
+              "ind": "capital",
+              "delta": 2
+            }
+          ]
+        },
+        {
+          "texto": "Nombrar técnicos sin partido",
+          "efectos": [
+            {
+              "ind": "riesgo_ejecucion",
+              "delta": -2
+            },
+            {
+              "ind": "cohesion",
+              "delta": -6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "esc_c7_tributaria",
+      "tipo": "programado",
+      "etapa": "gobierno",
+      "dia_objetivo": 300,
+      "titulo": "Un socio amenaza con irse",
+      "descripcion": "El Movimiento Horizonte Común dice que no votará la reforma tributaria si no sube el impuesto a las grandes fortunas.",
+      "familia": "politica",
+      "opciones": [
+        {
+          "texto": "Aceptar su condición",
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": 3
+            },
+            {
+              "ind": "aprobacion",
+              "delta": -2
+            },
+            {
+              "ind": "capital",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "texto": "Mantener el proyecto",
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": -6
+            },
+            {
+              "ind": "capital",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "texto": "Postergar la reforma",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -3
+            },
+            {
+              "ind": "aprobacion",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "esc_c7_pelea",
+      "tipo": "programado",
+      "etapa": "gobierno",
+      "dia_objetivo": 620,
+      "titulo": "Pelea pública entre dos socios",
+      "descripcion": "Dos presidentes de partido de la coalición se acusan en televisión de filtrar documentos del comité político.",
+      "familia": "partido",
+      "opciones": [
+        {
+          "texto": "Llamarlos a La Moneda",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -2
+            },
+            {
+              "ind": "cohesion",
+              "delta": 2
+            }
+          ]
+        },
+        {
+          "texto": "Pedir la renuncia de un ministro",
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": -4
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "texto": "No intervenir",
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": -5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "esc_c7_cambio_gabinete",
+      "tipo": "programado",
+      "etapa": "gobierno",
+      "dia_objetivo": 900,
+      "titulo": "Los siete piden un cambio de gabinete",
+      "descripcion": "Tras una mala encuesta, la coalición exige caras nuevas en el comité político.",
+      "familia": "politica",
+      "opciones": [
+        {
+          "texto": "Cambiar a tres ministros",
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": 4
+            },
+            {
+              "ind": "riesgo_ejecucion",
+              "delta": 3
+            },
+            {
+              "ind": "capital",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "texto": "Cambiar solo al vocero",
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": 1
+            },
+            {
+              "ind": "capital",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "texto": "Negarse",
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": -7
+            },
+            {
+              "ind": "capital",
+              "delta": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "esc_c7_primarias",
+      "tipo": "programado",
+      "etapa": "gobierno",
+      "dia_objetivo": 1250,
+      "titulo": "Primarias sin acuerdo",
+      "descripcion": "Los siete partidos no se ponen de acuerdo en las primarias para tu sucesión y la coalición se divide en dos listas.",
+      "familia": "partido",
+      "opciones": [
+        {
+          "texto": "Mediar y ceder cupos",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -4
+            },
+            {
+              "ind": "cohesion",
+              "delta": 3
+            }
+          ]
+        },
+        {
+          "texto": "Apoyar a un candidato",
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": -6
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

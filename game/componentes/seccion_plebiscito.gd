@@ -23,7 +23,7 @@ static func crear(motor: MotorTurno, cambio: Callable) -> Control:
 		_convocar(motor, col, cambio)
 	for h in pl.historial():
 		col.add_child(Tema.etiqueta(Idioma.t("%s · Sí %s %% · %s") % [Idioma.t(String(motor._cartas_por_id[h["carta"]]["titulo"])), Tema.dec(float(h["si"])), Idioma.t("ganado") if bool(h["gana"]) else Idioma.t("perdido")], 11, Tema.bien() if bool(h["gana"]) else Tema.mal(), false, 600))
-	col.add_child(FilasUI.nota(Idioma.t("Art. 128 y 129 CPR: el Presidente convoca a plebiscito cuando las Cámaras insisten por dos tercios en una reforma que él observó; aquí se simplifica a una reforma tuya en trámite o rechazada. Campaña y encuestas ilustrativas.")))
+	col.add_child(Plegable.con_fuente("Art. 128 y 129 CPR: el Presidente convoca a plebiscito cuando las Cámaras insisten por dos tercios en una reforma que él observó; aquí se simplifica a una reforma tuya en trámite o rechazada. Campaña y encuestas ilustrativas.", 10))
 	col.add_child(FilasUI.nota(Idioma.t("La consulta ciudadana sobre una ley es ficticia: el Art. 15 CPR solo permite las votaciones que la Constitución prevé.")))
 	return FilasUI.tarjeta(col, Tema.PANEL)
 

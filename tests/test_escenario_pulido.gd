@@ -5,7 +5,7 @@ extends SceneTree
 ## en.po, y en inglés sale traducido; (5) instantánea a media partida con fuerza por región y con inicio en el gobierno: restaurar y
 ## seguir da lo mismo que la partida sin cortar.
 
-const FUENTES := ["res://sim/escenario.gd", "res://sim/escenario_congreso.gd", "res://sim/inicio_escenario.gd", "res://sim/escenario_eventos.gd", "res://sim/escenario_calendario.gd", "res://sim/escenario_modos.gd", "res://sim/escenario_cartas.gd", "res://sim/escenario_cartas_propias.gd", "res://sim/escenario_camaras.gd", "res://sim/escenario_economia.gd"]
+const FUENTES := ["res://sim/escenario.gd", "res://sim/escenario_congreso.gd", "res://sim/inicio_escenario.gd", "res://sim/escenario_eventos.gd", "res://sim/escenario_calendario.gd", "res://sim/escenario_modos.gd", "res://sim/escenario_cartas.gd", "res://sim/escenario_cartas_propias.gd", "res://sim/escenario_camaras.gd", "res://sim/escenario_economia.gd", "res://sim/escenario_cascara.gd", "res://sim/escenario_finales.gd"]
 
 var fallos := 0
 var _datos: Dictionary = {}
@@ -175,6 +175,8 @@ func _gemelos(datos: Dictionary, esc: Dictionary, semilla: int, antes: int, desp
 
 func _instantaneas(datos: Dictionary) -> void:
 	var regiones := _muestra("regiones_primero")
+	regiones.erase("bancada_propia")  # R2-editor: la muestra trae bancada fija; aquí los escaños salen de la fuerza por región
+	regiones.erase("inicio")
 	if not EscenarioCongreso.hay(regiones):
 		var cat: Array = Escenario.aplicar(datos, regiones)["coalicion"]
 		var fz := {}

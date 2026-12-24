@@ -6,8 +6,15 @@ static var _jugadores: Dictionary = {}  # nombre -> AudioStreamPlayer
 static var _ultimo: Dictionary = {}  # nombre -> ms del último disparo (evita el mismo sonido doble encadenado)
 const ANTIRREBOTE_MS := 120  # dos disparos del mismo sonido más juntos que esto suenan como uno solo
 const SONIDOS := ["toque", "jugar", "exito", "alerta", "evento", "decision", "turno", "error", "pluma", "mazo",
-	"ley_aprobada", "ley_rechazada", "fanfarria", "multitud", "crisis", "logro"]  # pluma y mazo: ítems 206 y 207; ley_*: ítem 50; fanfarria: 54;
-	# multitud: 69; crisis (inicio de una crisis) y logro: Fondo Audiovisual, punto 5 (tools/audio/generar_sonidos.py)
+	"ley_aprobada", "ley_rechazada", "fanfarria", "multitud", "crisis", "logro",
+	"panel", "carta", "encuesta", "pagina", "camara", "urna", "monedas"]  # pluma y mazo: ítems 206 y 207; ley_*: ítem 50; fanfarria: 54;
+	# multitud: 69; crisis (inicio de una crisis) y logro: Fondo Audiovisual, punto 5; panel a monedas: §R11 (acciones frecuentes sin sonido propio)
+## §R11: mezcla. Todos los .wav salen al mismo pico (-2 dBFS), pero no suenan igual de fuerte: los cortos y frecuentes (toque, panel,
+## carta) van más bajos para no cansar y los largos y llenos (multitud, fanfarria, crisis) algo más bajos que el resto para no tapar la
+## música ni las voces. Sin entrada: VOLUMEN_EFECTO dB.
+const VOLUMEN_EFECTO := -6.0
+const VOLUMENES := {"toque": -11.0, "panel": -13.0, "carta": -11.0, "encuesta": -9.0, "pagina": -9.0, "camara": -8.0, "monedas": -9.0,
+	"decision": -7.0, "multitud": -9.0, "fanfarria": -7.0, "crisis": -7.0, "urna": -6.0}
 static var _ultimo_cualquiera := -1000  # ms del último sonido de cualquier tipo (el toque genérico de botón no se encima a otro)
 const TOQUE_LIBRE_MS := 60  # el toque genérico solo suena si en este lapso no sonó nada (el botón ya tenía su propio sonido)
 
@@ -19,7 +26,7 @@ static func iniciar(raiz: Node) -> void:
 			continue
 		var p := AudioStreamPlayer.new()
 		p.stream = load(ruta)
-		p.volume_db = -6.0
+		p.volume_db = float(VOLUMENES.get(n, VOLUMEN_EFECTO))
 		AjustesEscritorio.asegurar_bus_efectos()  # ítem 204: bus propio de efectos en todas las plataformas (en Windows con volumen en Ajustes)
 		p.bus = AjustesEscritorio.BUS_EFECTOS
 		raiz.add_child(p)
@@ -123,4 +130,4 @@ static func texto_delegacion(r: Dictionary) -> String:
 		return Idioma.t("%s no ejecutó%s: la carta se perdió.%s") % [quien, carta, quedan]
 	if bool(r.get("fallo", false)):
 		return Idioma.t("%s ejecutó%s a medias: efecto reducido.%s") % [quien, carta, quedan]
-	return Idioma.t("%s ejecutó%s sin gastar tus movimientos.%s") % [quien, carta, quedan]
+	return Idioma.t("%s ejecutó%s por menos movimientos que jugarla.%s") % [quien, carta, quedan]  # R1-equilibrio: delegar ya no es gratis

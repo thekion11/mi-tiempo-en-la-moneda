@@ -273,10 +273,8 @@ func _pantalla() -> void:
 	e.atras()
 	_check(e._historia.size() == 1 and String(e._historia[0]["id"]) == "epoca:colonia", "atrás desde las cartas de una época vuelve a su página")
 	e.atras()
-	for c in e.cat.conjuntos():
-		if (c["cartas"] as Array).is_empty():
-			e.ir_a("cartas", {"conj": c["id"]})
-			_check(not e._lista.visible and _textos(e._vacio).contains("próximamente"), "conjunto vacío: próximamente (%s)" % c["id"])
+	e.ir_a("cartas", {"conj": "epoca_vacia"})  # ninguna época real queda sin cartas propias
+	_check(not e._lista.visible and _textos(e._vacio).contains("próximamente"), "conjunto vacío: próximamente")
 	# Finales y logros abre la galería de siempre
 	e.ir_a("")
 	(e._portada.find_child("Cat_finales", true, false) as Button).pressed.emit()

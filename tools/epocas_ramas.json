@@ -1,0 +1,1561 @@
+{
+ "nota": "Ramas de los hechos de las épocas (ronda 2; dueño: las protestas de 1957 y las huelgas reprimidas siguen como decisiones interactivas). Cada rama reemplaza las opciones de un hecho del gobierno («evento»: su id en el escenario, «esc_» + el id del hecho) por más caminos, y sus «siguientes» entran como eventos en cadena (id «esc_r_…»): llegan las semanas que diga la «cadena» de la opción elegida. Ninguna matanza es una opción ni un evento con puntos: los avisos de memoria no reciben ramas (sim/epoca_ramas.gd). Fuente en cada evento; tools/importar_epocas.py los copia a indice.json › escenario.propias.ramas.",
+ "ramas": [
+  {
+   "evento": "esc_ev_1890_huelga_general",
+   "opciones": [
+    {
+     "texto": "Enviar al intendente a mediar en Iquique",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": -2
+      }
+     ],
+     "cadena": {
+      "evento": "h1890_mesa",
+      "semanas": 2
+     }
+    },
+    {
+     "texto": "Pedir a las salitreras que paguen en dinero y no en fichas",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "fiscal",
+       "delta": -3
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Enviar tropas a las oficinas",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -3
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ],
+     "cadena": {
+      "evento": "h1890_despues",
+      "semanas": 2
+     }
+    }
+   ],
+   "siguientes": [
+    {
+     "id": "h1890_mesa",
+     "titulo": "La mesa de negociación",
+     "descripcion": "Representantes de los obreros del salitre y de los patrones se sientan con un mediador del gobierno.",
+     "familia": "social",
+     "fuente": "Memoria Chilena (Biblioteca Nacional): Primeros movimientos sociales chilenos (1890-1920)",
+     "opciones": [
+      {
+       "texto": "Proponer un arbitraje con reajuste parcial",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Presentar un proyecto de ley obrera al Congreso",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ],
+       "cadena": {
+        "evento": "h1890_ley",
+        "semanas": 6
+       }
+      },
+      {
+       "texto": "Dejar que las partes se arreglen solas",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "historia": "La huelga de 1890 terminó en tres semanas; el pago en fichas siguió por años."
+    },
+    {
+     "id": "h1890_despues",
+     "titulo": "Después de la represión",
+     "descripcion": "La represión contra los obreros del salitre deja muertos y heridos. Las organizaciones obreras exigen responsables y la prensa opositora acusa al gobierno.",
+     "familia": "social",
+     "fuente": "Memoria Chilena (Biblioteca Nacional): Primeros movimientos sociales chilenos (1890-1920)",
+     "opciones": [
+      {
+       "texto": "Abrir una investigación y sancionar a los responsables",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Declarar estado de sitio y cerrar periódicos obreros",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Prometer leyes sociales para calmar los ánimos",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ],
+       "cadena": {
+        "evento": "h1890_ley",
+        "semanas": 8
+       }
+      }
+     ],
+     "historia": "La huelga se extendió de Tarapacá a Antofagasta y Valparaíso y fue reprimida."
+    },
+    {
+     "id": "h1890_ley",
+     "titulo": "Una ley obrera en el Congreso",
+     "descripcion": "El proyecto avanza lento: la mayoría parlamentaria teme a los patrones.",
+     "familia": "social",
+     "fuente": "Memoria Chilena (Biblioteca Nacional): Cuestión social",
+     "opciones": [
+      {
+       "texto": "Empujarlo con urgencia",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Dejarlo en comisión",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "historia": "Las huelgas de esos años empujaron las primeras leyes sociales: habitaciones obreras (1906), descanso dominical (1907), la ley de la silla (1914) y accidentes del trabajo (1916)."
+    }
+   ]
+  },
+  {
+   "evento": "esc_ev_1903_huelga_valparaiso",
+   "opciones": [
+    {
+     "texto": "Mediar entre las navieras y los obreros",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": -2
+      }
+     ],
+     "cadena": {
+      "evento": "h1903_mesa",
+      "semanas": 2
+     }
+    },
+    {
+     "texto": "Pedir a las navieras un reajuste inmediato",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "fiscal",
+       "delta": -3
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Reprimir para reabrir el puerto",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -3
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ],
+     "cadena": {
+      "evento": "h1903_despues",
+      "semanas": 2
+     }
+    }
+   ],
+   "siguientes": [
+    {
+     "id": "h1903_mesa",
+     "titulo": "La mesa de negociación",
+     "descripcion": "Representantes de los lancheros y estibadores y de los patrones se sientan con un mediador del gobierno.",
+     "familia": "social",
+     "fuente": "Memoria Chilena (Biblioteca Nacional): Primeros movimientos sociales chilenos (1890-1920)",
+     "opciones": [
+      {
+       "texto": "Proponer un arbitraje con reajuste parcial",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Presentar un proyecto de ley obrera al Congreso",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ],
+       "cadena": {
+        "evento": "h1903_ley",
+        "semanas": 6
+       }
+      },
+      {
+       "texto": "Dejar que las partes se arreglen solas",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "historia": "Las navieras aceptaron parte de las demandas tras semanas de paro."
+    },
+    {
+     "id": "h1903_despues",
+     "titulo": "Después de la represión",
+     "descripcion": "La represión contra los lancheros y estibadores deja muertos y heridos. Las organizaciones obreras exigen responsables y la prensa opositora acusa al gobierno.",
+     "familia": "social",
+     "fuente": "Memoria Chilena (Biblioteca Nacional): Primeros movimientos sociales chilenos (1890-1920)",
+     "opciones": [
+      {
+       "texto": "Abrir una investigación y sancionar a los responsables",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Declarar estado de sitio y cerrar periódicos obreros",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Prometer leyes sociales para calmar los ánimos",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ],
+       "cadena": {
+        "evento": "h1903_ley",
+        "semanas": 8
+       }
+      }
+     ],
+     "historia": "La huelga de abril y mayo de 1903 terminó reprimida, con muertos y heridos en el puerto."
+    },
+    {
+     "id": "h1903_ley",
+     "titulo": "Una ley obrera en el Congreso",
+     "descripcion": "El proyecto avanza lento: la mayoría parlamentaria teme a los patrones.",
+     "familia": "social",
+     "fuente": "Memoria Chilena (Biblioteca Nacional): Cuestión social",
+     "opciones": [
+      {
+       "texto": "Empujarlo con urgencia",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Dejarlo en comisión",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "historia": "Las huelgas de esos años empujaron las primeras leyes sociales: habitaciones obreras (1906), descanso dominical (1907), la ley de la silla (1914) y accidentes del trabajo (1916)."
+    }
+   ]
+  },
+  {
+   "evento": "esc_ev_1905_huelga_carne",
+   "opciones": [
+    {
+     "texto": "Recibir a los dirigentes del Congreso Social Obrero",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": -2
+      }
+     ],
+     "cadena": {
+      "evento": "h1905_mesa",
+      "semanas": 2
+     }
+    },
+    {
+     "texto": "Suspender el impuesto al ganado argentino",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "fiscal",
+       "delta": -3
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Reprimir la protesta",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -3
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ],
+     "cadena": {
+      "evento": "h1905_despues",
+      "semanas": 2
+     }
+    }
+   ],
+   "siguientes": [
+    {
+     "id": "h1905_mesa",
+     "titulo": "La mesa de negociación",
+     "descripcion": "Representantes de los manifestantes del mitin y de los patrones se sientan con un mediador del gobierno.",
+     "familia": "social",
+     "fuente": "Memoria Chilena (Biblioteca Nacional): Primeros movimientos sociales chilenos (1890-1920)",
+     "opciones": [
+      {
+       "texto": "Proponer un arbitraje con reajuste parcial",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Presentar un proyecto de ley obrera al Congreso",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ],
+       "cadena": {
+        "evento": "h1905_ley",
+        "semanas": 6
+       }
+      },
+      {
+       "texto": "Dejar que las partes se arreglen solas",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "historia": "El impuesto al ganado se mantuvo y la carestía siguió siendo la queja central."
+    },
+    {
+     "id": "h1905_despues",
+     "titulo": "Después de la represión",
+     "descripcion": "La represión contra los manifestantes del mitin deja muertos y heridos. Las organizaciones obreras exigen responsables y la prensa opositora acusa al gobierno.",
+     "familia": "social",
+     "fuente": "Memoria Chilena (Biblioteca Nacional): Primeros movimientos sociales chilenos (1890-1920)",
+     "opciones": [
+      {
+       "texto": "Abrir una investigación y sancionar a los responsables",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Declarar estado de sitio y cerrar periódicos obreros",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Prometer leyes sociales para calmar los ánimos",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ],
+       "cadena": {
+        "evento": "h1905_ley",
+        "semanas": 8
+       }
+      }
+     ],
+     "historia": "La protesta de octubre de 1905 terminó en varios días de represión en Santiago."
+    },
+    {
+     "id": "h1905_ley",
+     "titulo": "Una ley obrera en el Congreso",
+     "descripcion": "El proyecto avanza lento: la mayoría parlamentaria teme a los patrones.",
+     "familia": "social",
+     "fuente": "Memoria Chilena (Biblioteca Nacional): Cuestión social",
+     "opciones": [
+      {
+       "texto": "Empujarlo con urgencia",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Dejarlo en comisión",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "historia": "Las huelgas de esos años empujaron las primeras leyes sociales: habitaciones obreras (1906), descanso dominical (1907), la ley de la silla (1914) y accidentes del trabajo (1916)."
+    }
+   ]
+  },
+  {
+   "evento": "esc_ev_1906_huelga_antofagasta",
+   "opciones": [
+    {
+     "texto": "Negociar la hora de colación",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": -2
+      }
+     ],
+     "cadena": {
+      "evento": "h1906_mesa",
+      "semanas": 2
+     }
+    },
+    {
+     "texto": "Mediar con el ferrocarril para un reajuste",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "fiscal",
+       "delta": -3
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Enviar tropas",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -3
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ],
+     "cadena": {
+      "evento": "h1906_despues",
+      "semanas": 2
+     }
+    }
+   ],
+   "siguientes": [
+    {
+     "id": "h1906_mesa",
+     "titulo": "La mesa de negociación",
+     "descripcion": "Representantes de los trabajadores de Antofagasta y de los patrones se sientan con un mediador del gobierno.",
+     "familia": "social",
+     "fuente": "Memoria Chilena (Biblioteca Nacional): Primeros movimientos sociales chilenos (1890-1920)",
+     "opciones": [
+      {
+       "texto": "Proponer un arbitraje con reajuste parcial",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Presentar un proyecto de ley obrera al Congreso",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ],
+       "cadena": {
+        "evento": "h1906_ley",
+        "semanas": 6
+       }
+      },
+      {
+       "texto": "Dejar que las partes se arreglen solas",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "historia": "Los trabajadores pedían una hora y media de colación."
+    },
+    {
+     "id": "h1906_despues",
+     "titulo": "Después de la represión",
+     "descripcion": "La represión contra los trabajadores de Antofagasta deja muertos y heridos. Las organizaciones obreras exigen responsables y la prensa opositora acusa al gobierno.",
+     "familia": "social",
+     "fuente": "Memoria Chilena (Biblioteca Nacional): Primeros movimientos sociales chilenos (1890-1920)",
+     "opciones": [
+      {
+       "texto": "Abrir una investigación y sancionar a los responsables",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Declarar estado de sitio y cerrar periódicos obreros",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Prometer leyes sociales para calmar los ánimos",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ],
+       "cadena": {
+        "evento": "h1906_ley",
+        "semanas": 8
+       }
+      }
+     ],
+     "historia": "La huelga de 1906 fue reprimida."
+    },
+    {
+     "id": "h1906_ley",
+     "titulo": "Una ley obrera en el Congreso",
+     "descripcion": "El proyecto avanza lento: la mayoría parlamentaria teme a los patrones.",
+     "familia": "social",
+     "fuente": "Memoria Chilena (Biblioteca Nacional): Cuestión social",
+     "opciones": [
+      {
+       "texto": "Empujarlo con urgencia",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Dejarlo en comisión",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "historia": "Las huelgas de esos años empujaron las primeras leyes sociales: habitaciones obreras (1906), descanso dominical (1907), la ley de la silla (1914) y accidentes del trabajo (1916)."
+    }
+   ]
+  },
+  {
+   "evento": "esc_ev_1918_marchas_hambre",
+   "opciones": [
+    {
+     "texto": "Recibir a la Asamblea Obrera de Alimentación",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": -2
+      }
+     ],
+     "cadena": {
+      "evento": "h1918_mesa",
+      "semanas": 2
+     }
+    },
+    {
+     "texto": "Bajar los aranceles a los alimentos",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "fiscal",
+       "delta": -3
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Aplicar la ley de residencia y reprimir",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -3
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ],
+     "cadena": {
+      "evento": "h1918_despues",
+      "semanas": 2
+     }
+    }
+   ],
+   "siguientes": [
+    {
+     "id": "h1918_mesa",
+     "titulo": "La mesa de negociación",
+     "descripcion": "Representantes de la Asamblea Obrera de Alimentación y de los patrones se sientan con un mediador del gobierno.",
+     "familia": "social",
+     "fuente": "Memoria Chilena (Biblioteca Nacional): Primeros movimientos sociales chilenos (1890-1920)",
+     "opciones": [
+      {
+       "texto": "Proponer un arbitraje con reajuste parcial",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Presentar un proyecto de ley obrera al Congreso",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ],
+       "cadena": {
+        "evento": "h1918_ley",
+        "semanas": 6
+       }
+      },
+      {
+       "texto": "Dejar que las partes se arreglen solas",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "historia": "La Asamblea siguió convocando marchas en 1919."
+    },
+    {
+     "id": "h1918_despues",
+     "titulo": "Después de la represión",
+     "descripcion": "La represión contra la Asamblea Obrera de Alimentación deja muertos y heridos. Las organizaciones obreras exigen responsables y la prensa opositora acusa al gobierno.",
+     "familia": "social",
+     "fuente": "Memoria Chilena (Biblioteca Nacional): Primeros movimientos sociales chilenos (1890-1920)",
+     "opciones": [
+      {
+       "texto": "Abrir una investigación y sancionar a los responsables",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Declarar estado de sitio y cerrar periódicos obreros",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Prometer leyes sociales para calmar los ánimos",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ],
+       "cadena": {
+        "evento": "h1918_ley",
+        "semanas": 8
+       }
+      }
+     ],
+     "historia": "Hubo nuevas marchas en 1919 y respuestas represivas."
+    },
+    {
+     "id": "h1918_ley",
+     "titulo": "Una ley obrera en el Congreso",
+     "descripcion": "El proyecto avanza lento: la mayoría parlamentaria teme a los patrones.",
+     "familia": "social",
+     "fuente": "Memoria Chilena (Biblioteca Nacional): Cuestión social",
+     "opciones": [
+      {
+       "texto": "Empujarlo con urgencia",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Dejarlo en comisión",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "historia": "Las huelgas de esos años empujaron las primeras leyes sociales: habitaciones obreras (1906), descanso dominical (1907), la ley de la silla (1914) y accidentes del trabajo (1916)."
+    }
+   ]
+  },
+  {
+   "evento": "esc_ev_1957_abril",
+   "opciones": [
+    {
+     "texto": "Declarar estado de sitio",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": 2
+      },
+      {
+       "ind": "aprobacion",
+       "delta": -5
+      }
+     ],
+     "cadena": {
+      "evento": "h1957_sitio",
+      "semanas": 1
+     }
+    },
+    {
+     "texto": "Congelar las tarifas",
+     "efectos": [
+      {
+       "ind": "fiscal",
+       "delta": -3
+      },
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      }
+     ]
+    },
+    {
+     "texto": "Recibir a la FECH y la CUT para negociar la tarifa",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": -2
+      }
+     ],
+     "cadena": {
+      "evento": "h1957_mesa",
+      "semanas": 1
+     }
+    }
+   ],
+   "siguientes": [
+    {
+     "id": "h1957_sitio",
+     "titulo": "El Ejército en las calles de Santiago",
+     "descripcion": "Con el estado de sitio, el Ejército controla el centro. Las organizaciones exigen saber quién disparó.",
+     "familia": "seguridad",
+     "fuente": "BCN, reseñas biográficas: Carlos Ibáñez del Campo",
+     "opciones": [
+      {
+       "texto": "Levantar el estado de sitio y llamar al diálogo",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ],
+       "cadena": {
+        "evento": "h1957_mesa",
+        "semanas": 2
+       }
+      },
+      {
+       "texto": "Mantenerlo y procesar a los dirigentes",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        },
+        {
+         "ind": "cohesion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Cambiar el gabinete para recuperar apoyo",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "historia": "Los sucesos de abril de 1957 dejaron cerca de veinte muertos y debilitaron al gobierno."
+    },
+    {
+     "id": "h1957_mesa",
+     "titulo": "Mesa por la tarifa del transporte",
+     "descripcion": "Estudiantes, trabajadores y empresarios del transporte discuten el precio del pasaje.",
+     "familia": "transportes",
+     "fuente": "BCN, reseñas biográficas: Carlos Ibáñez del Campo",
+     "opciones": [
+      {
+       "texto": "Pase escolar y alza escalonada",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Subsidiar a los empresarios",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -3
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "texto": "Mantener el alza completa",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "fiscal",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "historia": "En 1958 se derogó la Ley de Defensa Permanente de la Democracia y volvió la legalidad del Partido Comunista."
+    }
+   ]
+  },
+  {
+   "evento": "esc_ev_1931_caida_ibanez",
+   "opciones": [
+    {
+     "texto": "Negociar con los gremios y nombrar un gabinete civil",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": -2
+      }
+     ],
+     "cadena": {
+      "evento": "h1931_gabinete",
+      "semanas": 1
+     }
+    },
+    {
+     "texto": "Declarar estado de sitio",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -5
+      },
+      {
+       "ind": "riesgo_ejecucion",
+       "delta": 4
+      }
+     ],
+     "cadena": {
+      "evento": "h1931_sitio",
+      "semanas": 1
+     }
+    },
+    {
+     "texto": "Renunciar y salir del país",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": -4
+      }
+     ]
+    }
+   ],
+   "siguientes": [
+    {
+     "id": "h1931_gabinete",
+     "titulo": "Un gabinete de salvación nacional",
+     "descripcion": "Los ministros civiles piden publicar las cuentas fiscales y suspender el gasto en obras. La deuda externa ya no se puede pagar.",
+     "familia": "politica",
+     "fuente": "BCN, reseñas biográficas: Carlos Ibáñez del Campo; Memoria Chilena: la caída de Ibáñez (1931)",
+     "opciones": [
+      {
+       "texto": "Publicar las cuentas y suspender el pago de la deuda",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "fiscal",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Ocultar las cifras y seguir con las obras",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -3
+        },
+        {
+         "ind": "fiscal",
+         "delta": -3
+        }
+       ]
+      }
+     ],
+     "historia": "En julio de 1931 el gabinete civil reveló la magnitud del déficit; días después el Presidente renunció."
+    },
+    {
+     "id": "h1931_sitio",
+     "titulo": "Santiago paralizado",
+     "descripcion": "Médicos, abogados e ingenieros se suman a la huelga. Hay muertos en las calles y el Ejército duda.",
+     "familia": "seguridad",
+     "fuente": "BCN, reseñas biográficas: Carlos Ibáñez del Campo; Memoria Chilena: la caída de Ibáñez (1931)",
+     "opciones": [
+      {
+       "texto": "Levantar el estado de sitio y renunciar",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -3
+        }
+       ]
+      },
+      {
+       "texto": "Mantenerlo a cualquier precio",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -2
+        }
+       ]
+      }
+     ],
+     "historia": "El 26 de julio de 1931, tras la huelga de los colegios profesionales, el Presidente renunció y salió a Argentina."
+    }
+   ]
+  },
+  {
+   "evento": "esc_ev_2006_estudiantes",
+   "opciones": [
+    {
+     "texto": "Crear un consejo asesor y anunciar una nueva ley de educación",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 3
+      },
+      {
+       "ind": "fiscal",
+       "delta": -2
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ],
+     "cadena": {
+      "evento": "h2006_consejo",
+      "semanas": 4
+     }
+    },
+    {
+     "texto": "Recibir a los voceros y conceder el pase escolar gratuito",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "fiscal",
+       "delta": -3
+      }
+     ]
+    },
+    {
+     "texto": "Mantener el orden y esperar que el movimiento decaiga",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -5
+      },
+      {
+       "ind": "riesgo_ejecucion",
+       "delta": 3
+      }
+     ],
+     "cadena": {
+      "evento": "h2006_tomas",
+      "semanas": 2
+     }
+    }
+   ],
+   "siguientes": [
+    {
+     "id": "h2006_consejo",
+     "titulo": "El consejo asesor entrega su informe",
+     "descripcion": "Profesores, rectores, estudiantes y expertos no se ponen de acuerdo sobre el lucro y la educación municipal.",
+     "familia": "educacion",
+     "fuente": "Biblioteca del Congreso Nacional (BCN), Historia de la Ley 20.370, General de Educación (2009)",
+     "opciones": [
+      {
+       "texto": "Enviar una ley que reemplace la ley orgánica de enseñanza",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Pactar con la oposición una reforma más acotada",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        },
+        {
+         "ind": "cohesion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "historia": "La Ley General de Educación reemplazó en 2009 a la ley orgánica de enseñanza de 1990."
+    },
+    {
+     "id": "h2006_tomas",
+     "titulo": "Cientos de liceos tomados",
+     "descripcion": "Los estudiantes no se van y los apoderados respaldan las tomas. El año escolar está en riesgo.",
+     "familia": "educacion",
+     "fuente": "Biblioteca del Congreso Nacional (BCN), Historia de la Ley 20.370, General de Educación (2009)",
+     "opciones": [
+      {
+       "texto": "Abrir el diálogo y crear el consejo asesor",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 1
+        },
+        {
+         "ind": "capital",
+         "delta": -2
+        }
+       ]
+      },
+      {
+       "texto": "Desalojar los liceos",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -4
+        },
+        {
+         "ind": "capital",
+         "delta": 1
+        }
+       ]
+      }
+     ],
+     "historia": "El movimiento de 2006 llevó a crear un consejo asesor presidencial para la educación."
+    }
+   ]
+  }
+ ]
+}

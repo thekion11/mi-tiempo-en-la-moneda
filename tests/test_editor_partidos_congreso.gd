@@ -136,7 +136,7 @@ func _correr() -> void:
 	await _cuadros(2)
 	var ancho := 0.0
 	for n in ed.find_children("*", "Control", true, false):
-		if (n as Control).is_visible_in_tree():
+		if (n as Control).is_visible_in_tree() and not ed.find_child("BarraPestanas", true, false).is_ancestor_of(n):  # la fila de pestañas se desliza
 			ancho = maxf(ancho, (n as Control).get_global_rect().end.x)
 	_check(ancho <= 390.0, "la pestaña Partidos cabe en 390 de ancho (llega a %.0f)" % ancho)
 	_boton(ed, "AgregarPartido").pressed.emit()

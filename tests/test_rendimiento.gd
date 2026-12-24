@@ -9,7 +9,7 @@ const TOPE_TURNO_MS := 2.0  # media de las partidas largas; dueño, 15-dic-2026:
 const TOPE_TURNO_PEOR_MS := 2.0
 const TOPE_CARGA_MS := 100.0  # media
 const TOPE_CARGA_PEOR_MS := 160.0
-const TOPE_REPRODUCIR_MS := 400.0  # sin instantánea: simular todo el historial de un mandato
+const TOPE_REPRODUCIR_MS := 450.0  # sin instantánea: simular todo el historial de un mandato; dueño, 23-dic-2026: «Subir a 450 ms» (antes 400: con los árboles de §R14 el personaje fuerte juega ~50 % más cartas por semana; solo se usa si falla la instantánea)
 
 var _fallos := 0
 

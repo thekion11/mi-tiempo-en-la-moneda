@@ -129,7 +129,7 @@ static func _carta(col: VBoxContainer, p: Dictionary, cat: EnciclopediaCatalogo)
 		col.add_child(t)
 	else:
 		col.add_child(Tema.imagen(String(p["tema"]), 110.0))
-	_parrafo(col, _s(c.get("sabor")))
+	_parrafo(col, SaboresReales.de(c) if String(c.get("sabor", "")) == "" else _s(c.get("sabor")))  # las de proyectos reales, el texto de su familia
 	var efectos: Array = []
 	for ef: Dictionary in c.get("efectos", []):
 		efectos.append("%s  %s" % [Idioma.t(String(FichaAmpliada.NOMBRES.get(ef["ind"], ef["ind"]))), _delta(float(ef["delta"]))])

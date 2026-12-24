@@ -1,6 +1,7 @@
 extends SceneTree
-## P07-02: logros. Cumplir todas las promesas suma 1,0 por semana; cada otro logro 0,4; sin tope (solo el techo de 100);
-## una partida con trucos no gana logros; los logros salen del estado y el replay da lo mismo.
+## P07-02: logros. Cumplir todas las promesas suma 1,0 por semana y cada otro logro 0,4; §R14 (dueño, 23-dic): con tope, cada logro rinde menos que el anterior.
+## R1-equilibrio (22-dic-2026): con modo «unico» cada logro suma su bono una sola vez, al desbloquearse.
+## Una partida con trucos no gana logros; los logros salen del estado y el replay da lo mismo.
 
 var _fallos := 0
 
@@ -11,20 +12,54 @@ func _check(c: bool, msg: String) -> void:
 		_fallos += 1
 
 
-func _motor(datos: Dictionary) -> MotorTurno:
+func _motor(datos: Dictionary, leyes: Dictionary = {}) -> MotorTurno:
+	if leyes.is_empty():
+		leyes = datos["leyes"]
 	var estado := EstadoSimulacion.new()
-	estado.configurar(20261207, int(datos["leyes"]["hemiciclo"]["dias_por_turno"]), datos["leyes"])
+	estado.configurar(20261207, int(leyes["hemiciclo"]["dias_por_turno"]), leyes)
 	estado.etapa = "gobierno"
 	var motor := MotorTurno.new()
-	motor.inicializar(estado, datos["cartas"], datos["eventos"], datos["leyes"], datos["ministros"], {"regiones": datos["regiones"], "propuestas": datos["propuestas"]})
+	motor.inicializar(estado, datos["cartas"], datos["eventos"], leyes, datos["ministros"], {"regiones": datos["regiones"], "propuestas": datos["propuestas"]})
 	motor.regiones.inicializar(estado, estado.ind("aprobacion"), "", 0.0)
 	return motor
 
 
+func _unico(datos: Dictionary) -> void:
+	## Modo «unico» (R1-equilibrio; sigue en el código, los datos usan «semanal» con el tope de §R14): el bono llega una vez, al desbloquearse.
+	var unico: Dictionary = datos["leyes"].duplicate(true)
+	unico["logros"]["modo"] = "unico"
+	unico["logros"]["bono_promesas"] = 3.0
+	unico["logros"]["bono_por_logro"] = 1.0
+	var cfg: Dictionary = unico["logros"]
+	var m := _motor(datos, unico)
+	var lg: MotorLogros = m.mod.logros
+	m.fx.sumar_ind("aprobacion", -30.0)  # la cifra nacional sale de las regiones: se mueve por ellas, lejos del techo
+	var paso := func() -> float:  # un amanecer: devuelve cuánto subió la aprobación y comprueba que sea el bono de los logros nuevos
+		var ya := lg.desbloqueados().duplicate()
+		var a0 := m.estado.ind("aprobacion")
+		lg.amanecer()
+		var esperado := 0.0
+		for id in lg.desbloqueados():
+			if not ya.has(id):
+				esperado += lg.bono_de(String(id))
+		_check(absf(m.estado.ind("aprobacion") - a0 - esperado) < 0.01, "modo único: la semana suma justo el bono de los logros nuevos (%.2f, esperado %.2f)" % [m.estado.ind("aprobacion") - a0, esperado])
+		return esperado
+	m.estado.promesas_campana.append({"carta_id": "a", "cumplida": true})
+	m.estado.promesas_campana.append({"carta_id": "b", "cumplida": false})
+	_check(paso.call() >= float(cfg["bono_por_logro"]), "modo único: «A mitad de camino» suma su bono al desbloquearse")
+	_check(lg.bono_semanal() == 0.0, "modo único: no hay bono semanal")
+	_check(paso.call() == 0.0, "modo único: la semana siguiente no suma nada")
+	m.estado.promesas_campana[1]["cumplida"] = true
+	_check(paso.call() >= float(cfg["bono_promesas"]), "modo único: «Palabra cumplida» suma su bono una vez")
+
+
 func _init() -> void:
 	var datos := Datos.cargar_todo()
-	var cfg: Dictionary = datos["leyes"]["logros"]
-	var m := _motor(datos)
+	_unico(datos)
+	var semanal: Dictionary = datos["leyes"]  # §R14 (dueño, 23-dic): los datos usan el modo «semanal» (1,0 y 0,4) con tope
+	var cfg: Dictionary = semanal["logros"]
+	_check(String(cfg.get("modo", "semanal")) == "semanal" and is_equal_approx(float(cfg["bono_promesas"]), 1.0) and is_equal_approx(float(cfg["bono_por_logro"]), 0.4), "los datos usan el modo «semanal» con 1,0 y 0,4")
+	var m := _motor(datos, semanal)
 	var lg: MotorLogros = m.mod.logros
 	m.estado.indicadores["aprobacion"] = 40.0
 	m.estado.indicadores["fiscal"] = 50.0
@@ -39,7 +74,8 @@ func _init() -> void:
 	m.estado.indicadores["fiscal"] = 80.0
 	m.estado.obras_terminadas.append({"id": "x"})
 	lg.revisar()
-	_check(is_equal_approx(lg.bono_semanal(), 1.0 + 3.0 * 0.4), "sin tope: los bonos se suman (1 + 3 × 0,4)")
+	var fk := float(cfg.get("rendimiento", {}).get("factor_por_logro", 1.0))  # §R14 (dueño, 23-dic: «los logros tendran tope»): el k-ésimo logro rinde fk^k
+	_check(is_equal_approx(lg.bono_semanal(), 1.0 + 0.4 * (1.0 + fk + fk * fk)), "con tope: «Palabra cumplida» completa y cada otro logro rinde menos que el anterior (1 + 0,4 × (1 + %.2f + %.2f²))" % [fk, fk])
 	m.estado.indicadores["fiscal"] = 10.0
 	lg.revisar()
 	_check(lg.desbloqueados().has("caja_sana"), "un logro no se pierde aunque la condición deje de cumplirse")

@@ -88,11 +88,25 @@ func _ready() -> void:
 		col.offset_right = -12
 		col.offset_top = 150  # la ilustración se ve arriba; el titular empieza en su tercio inferior
 	col.add_theme_constant_override("separation", 8)
-	add_child(col)
+	var marco: Control = col  # lo que se ancla en pantalla: en vertical, todo el texto se desplaza junto (R1: con letra ×1,5 el resumen quedaba sin alto)
+	if horizontal:
+		add_child(col)
+	else:
+		marco = FilasUI.scroll(col)
+		for prop in ["anchor_left", "anchor_top", "anchor_right", "anchor_bottom", "offset_left", "offset_top", "offset_right", "offset_bottom"]:
+			marco.set(prop, col.get(prop))
+		col.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+		add_child(marco)
 	var titulos := {"fin_mandato": tr("Fin del mandato"), "crisis": tr("Caída del gobierno"), "derrota_electoral": tr("Derrota electoral")}
 	col.add_child(Tema.etiqueta("FIN DE PARTIDA", 10, Tema.ORO, true))
-	var epi := motor.mandato.epilogo()
-	var titular := Tema.etiqueta(String(titulos.get(est.etapa, "Fin")), 30, Tema.TEXTO, true)
+	var sobrio := FinLegitimidad.aplica(motor)  # R1-dictadura: escenario medido por legitimidad, final sin celebración ni epílogo del juego
+	RotuloIndicador.fijar(est.partido.get("escenario"))
+	if bool(r.get("primarias", false)):
+		titulos["derrota_electoral"] = tr("Derrota en las primarias")
+	var epi := {"id": "", "titulo": "", "texto": ""} if sobrio else motor.mandato.epilogo()
+	var fh := EscenarioFinales.historico(motor)  # R2: final histórico de la época (golpe, guerra civil, renuncia, plebiscito)
+	var titular := Tema.etiqueta(Idioma.t(String(fh["titulo"])) if not fh.is_empty() else String(titulos.get(est.etapa, "Fin")), 22 if not fh.is_empty() else 30, Tema.TEXTO, true)
+	titular.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	titular.name = "Titular"
 	col.add_child(titular)
 	var nuevos := Coleccion.registrar_partida(motor)  # finales y logros coleccionables entre partidas (mejora 3 del estudio de mercado)
@@ -104,6 +118,8 @@ func _ready() -> void:
 	var umbral := float(motor.catalogo_leyes["hemiciclo"]["umbral_victoria_presidencial"]) + float(motor.mandato.nivel()["umbral_delta"])
 	var detalle := ""
 	match est.etapa:
+		"derrota_electoral" when bool(r.get("primarias", false)):  # §R13: perdiste las primarias internas de tu partido
+			detalle = tr("Perdiste las primarias internas de tu partido: sacaste %s %% de los votos de la militancia y el candidato será %s. Tu carrera sigue en la oposición.") % [Tema.dec(float(r.get("voto_final", 0.0))), String(est.ultima_eleccion.get("retador", ""))]
 		"derrota_electoral":
 			detalle = tr("Tu aprobación el día de la elección fue %s %%, bajo el umbral de %.0f %%. No alcanzaste la presidencia. %s") % [Tema.dec(float(r.get("voto_final", 0.0))), umbral, PantallaEleccion.nota_umbral(umbral)]
 			var ue: Dictionary = est.ultima_eleccion  # por qué, por población y por regiones (cada región pesa según sus habitantes)
@@ -114,11 +130,17 @@ func _ready() -> void:
 				detalle += tr(" Ganaste en %d de %d regiones, donde vive el %d %% del país.") % [int(ue.get("regiones_ganadas", 0)), (ue["regiones"] as Array).size(), roundi(hab / maxf(1.0, float(ue.get("total_habitantes_miles", 1.0))) * 100.0)]
 		"crisis":
 			detalle = tr("Tu aprobación cayó a %s y el gobierno no resistió la crisis política en la semana %d.") % [Tema.pct(est.ind("aprobacion")), est.turno_actual]
+		_ when ModoHistoria.id_de(est) != "":  # modo historia: el escenario es un año fijo; la nota del Art. 25 no viene al caso
+			detalle = tr("Completaste el año del escenario «%s» con %s %% de aprobación.") % [Idioma.t(String(ModoHistoria.escenario(datos["leyes"], ModoHistoria.id_de(est)).get("nombre", ""))), Tema.dec(float(r.get("aprobacion", 0.0)))]
 		_:
-			detalle = tr("Completaste %s con %s %% de aprobación.") % [tr("tu año de gobierno (partida corta)") if motor.mandato.es_corta() else tr("los 4 años"), Tema.dec(float(r.get("aprobacion", 0.0)))]
+			detalle = tr("Completaste %s con %s %% de aprobación.") % [tr("tu año de gobierno (partida corta)") if motor.mandato.es_corta() else (tr("los 4 años") if motor.mandato.turnos_mandato() == 208 else tr("tu mandato")), Tema.dec(float(r.get("aprobacion", 0.0)))]
 			detalle += " " + nota_mandato(est.cartas_ejecutadas.has("reforma_reeleccion"))
+	if sobrio and FinLegitimidad.detalle(motor) != "":
+		detalle = FinLegitimidad.detalle(motor)
+	if not fh.is_empty():
+		detalle = "%s %s" % [Idioma.t(String(fh["texto"])), tr("Fuente: %s") % String(fh["fuente"])]
 	col.add_child(Tema.etiqueta(detalle, 13, Tema.TEXTO_SUAVE))
-	if motor.mandato.sucesion() != "":
+	if motor.mandato.sucesion() != "" and not sobrio:  # R1-dictadura: «tu candidato ganó, el proyecto continúa» no corre para la Junta
 		var su := Tema.etiqueta(tr("Sucesión: ") + Idioma.t(motor.mandato.sucesion()), 12, Tema.ORO)
 		su.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(su)
@@ -128,10 +150,12 @@ func _ready() -> void:
 		col.add_child(et)
 	var lista := FilasUI.col(8)
 	var reelige := est.etapa == "fin_mandato" and est.cartas_ejecutadas.has("reforma_reeleccion")
-	var bo := Tema.boton(tr("Postularte a la reelección") if reelige else tr("Seguir tu carrera: pasar a la oposición"), Tema.ROJO, Tema.TEXTO, 14, 48)
-	bo.pressed.connect(func() -> void: continuar.emit())
-	if motor.mandato.puede_segundo_mandato():  # §EF punto 1: reforma aprobada y aprobación alta: seguir gobernando sin campaña
-		var bs := Tema.boton("Seguir gobernando: segundo mandato", Tema.ORO, Tema.TINTA, 14, 48)
+	var en_historia := ModoHistoria.id_de(est) != ""  # modo historia (ronda 13): el escenario termina con su año, sin carrera que seguir
+	var texto_principal := tr("Postularte a la reelección") if reelige else tr("Seguir tu carrera: pasar a la oposición")  # §R13: el único botón principal (el pie)
+	if en_historia:
+		texto_principal = tr("Volver al inicio")
+	if motor.mandato.puede_segundo_mandato() and not en_historia:  # §EF punto 1: reforma aprobada y aprobación alta: seguir gobernando sin campaña
+		var bs := _secundario(Tema.boton("Seguir gobernando: segundo mandato", Tema.ORO, Tema.TINTA, 14, 48))
 		bs.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		bs.name = "SegundoMandato"
 		bs.pressed.connect(func() -> void:
@@ -142,17 +166,18 @@ func _ready() -> void:
 		else:
 			lista.add_child(bs)
 	var resumen: Control = null
-	if horizontal:
-		col.add_child(bo)
-	else:
-		lista.add_child(bo)
+	if en_historia:  # primero, las estrellas y los objetivos del escenario
+		lista.add_child(ObjetivosHistoria.seccion_fin(motor, datos["leyes"]))
 	lista.add_child(_compartir())  # ideas 8 y 11 del dueño: resultado del desafío de la semana e imagen para compartir
-	var relato := SeccionDesenlace.epilogo(epi)  # 14-dic-2026: el resto del epílogo, qué fue de tus personajes y los logros para rejugar
+	var relato := FinLegitimidad.seccion(motor) if sobrio else SeccionDesenlace.epilogo(epi)  # 14-dic-2026: el resto del epílogo, qué fue de tus personajes y los logros para rejugar
 	if relato != null:
 		lista.add_child(relato)
 	var logros := SeccionDesenlace.logros(motor, nuevos)
 	lista.add_child(logros)
 	_actos.logros(logros)
+	var vida_sec := CarreraTarjetasVida.seccion_fin(est.partido, datos.get("carrera_vida", {}), est.etapa, not motor.mod.trucos.con_trucos())  # §R15c
+	if vida_sec != null:
+		lista.add_child(vida_sec)
 	var historia := SeccionHistoria.crear(motor)  # §FD, «Cambiar la historia»: tu resultado frente a lo que vino después en la historia real
 	if historia != null:
 		lista.add_child(historia)
@@ -169,13 +194,17 @@ func _ready() -> void:
 	var fila1 := HBoxContainer.new()
 	fila1.add_theme_constant_override("separation", 8)
 	fila1.add_child(_dato("Puntaje final", Tema.miles(int(r.get("puntaje", 0)))))
-	fila1.add_child(_dato("Promesas cumplidas", tr("%d de %d") % [total_prom - est.promesas_pendientes().size(), total_prom]))
+	var rh := ModoHistoria.resultado(motor, datos["leyes"]) if ModoHistoria.id_de(est) != "" else {}  # modo historia: sin campaña no hay promesas
+	fila1.add_child(_dato("Promesas cumplidas", tr("%d de %d") % [total_prom - est.promesas_pendientes().size(), total_prom]) if rh.is_empty() else _dato(Idioma.t("Objetivos cumplidos"), tr("%d de %d") % [int(rh["cumplidos"]), int(rh["total"])]))
 	lista.add_child(fila1)
 	var fila2 := HBoxContainer.new()
 	fila2.add_theme_constant_override("separation", 8)
 	fila2.add_child(_dato("Leyes aprobadas", str(leyes.size())))
-	fila2.add_child(_dato("Obras terminadas", str(est.obras_terminadas.size())))
+	fila2.add_child(_dato("Obras terminadas", str(motor.mandato.obras_periodo())))  # R1: las del periodo, como el puntaje (revisión 16-dic, C3)
 	lista.add_child(fila2)
+	var desglose := DesglosePuntaje.crear(motor)  # R1: de dónde sale el puntaje, a la vista
+	if desglose != null:
+		lista.add_child(desglose)
 	if not leyes.is_empty():
 		lista.add_child(FilasUI.titulo("Leyes aprobadas"))
 		for t in leyes.slice(0, 8):
@@ -189,9 +218,8 @@ func _ready() -> void:
 			v2.add_child(Tema.etiqueta("%s · %s" % [ln["id"], Idioma.t(String(ln["nombre"]))], 12, Tema.TEXTO, false, 600))
 			v2.add_child(Tema.etiqueta(tr("%d estaciones · %s") % [(ln["nombres_estaciones"] as Array).size(), tr("operativa") if ln["estado"] == "operativa" else tr("en construcción al terminar el mandato")], 10, Tema.TEXTO_SUAVE))
 			lista.add_child(FilasUI.tarjeta(v2, Tema.PANEL))
-	lista.add_child(FilasUI.titulo("Tu aprobación, semana a semana"))
-	var grafico := GraficoMandato.crear(motor)
-	lista.add_child(grafico)
+	lista.add_child(FilasUI.titulo(tr("Tu legitimidad, semana a semana") if sobrio else tr("Tu aprobación, semana a semana")))
+	lista.add_child(GraficoMandato.crear(motor))
 	lista.add_child(Tema.etiqueta("Línea dorada: umbral de la elección. Puntos dorados: hitos de tu mandato.", 10, Tema.TEXTO_SUAVE))
 	var hitos := motor.mandato.hitos()
 	if not hitos.is_empty():
@@ -215,7 +243,7 @@ func _ready() -> void:
 		lista.add_child(hecho)
 		_actos.tarjeta_de_tiempo(hecho)
 	lista.add_child(Tema.etiqueta(tr("Huella de la partida (para reproducirla): ") + est.calcular_huella().substr(0, 16), 10, Tema.TEXTO_SUAVE))
-	var desliza := FilasUI.scroll(lista)
+	var desliza: ScrollContainer = FilasUI.scroll(lista) if horizontal else null
 	if horizontal:
 		var der := PanelContainer.new()  # el resumen va en un panel translúcido: se lee sobre la ilustración, que ahora cubre la pantalla
 		der.add_theme_stylebox_override("panel", Tema.caja(Color(Tema.OCEANO, 0.84), 18, Color(Tema.PANEL, 0.9), 1))
@@ -229,40 +257,63 @@ func _ready() -> void:
 		der.offset_bottom = -113
 		add_child(der)
 	else:
-		col.add_child(desliza)
+		desliza = marco as ScrollContainer  # el marco ya se desplaza: es él el que dice qué está a la vista
+	var sin_fiesta := sobrio or not fh.is_empty()  # legitimidad o final histórico (golpe, renuncia): ni confeti, ni golpe del título, ni sello
+	if sin_fiesta:
+		_actos.tono = "crisis"  # el título se asienta despacio
 	_actos.titulo(titular)
 	_actos.escalonar(col, 0.05, 0.05, 10, titular)
+	if not horizontal:
+		col.add_child(lista)  # después de escalonar la columna: la lista larga no se agranda entera, entran sus primeros bloques
 	_actos.escalonar(lista, 0.2, 0.05, 6)
-	_actos.celebrar()  # antes del sello: los papelitos pasan por detrás
-	_actos.sellar(int(r.get("puntaje", 0)), col.offset_top, 0.4 if horizontal else 1.0)
-	_actos.vigilar(desliza, lista)
+	if not sin_fiesta:
+		_actos.celebrar()  # antes del sello: los papelitos pasan por detrás
+		_actos.sellar(int(r.get("puntaje", 0)), marco.offset_top, 0.4 if horizontal else 1.0)
+	_actos.vigilar(desliza, lista if horizontal else col)
 	var derrota := est.etapa == "derrota_electoral"
-	var b := FilasUI.boton_pie(tr("Intentar de nuevo") if derrota else tr("Volver al inicio"))
-	b.pressed.connect(func() -> void: (reintentar if derrota else otra_vez).emit())
+	var b := FilasUI.boton_pie(texto_principal)  # §R13: un solo botón principal (antes, tres grandes compitiendo: rojo, amarillo y rojo)
+	b.name = "SeguirCarrera"
+	if b.text.length() > 28:  # texto largo (en inglés, o en 360 px de ancho): dos líneas y letra algo menor, sin cortarse
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.add_theme_font_size_override("font_size", 16)
+	b.pressed.connect(func() -> void: (otra_vez if en_historia else continuar).emit())
 	add_child(b)
 	if horizontal:  # escritorio: el botón queda bajo la columna del titular y el resumen baja hasta el pie (antes, un botón de 1240 px)
 		b.anchor_right = 0.4
 		b.offset_left = 20.0
 		b.offset_right = -12.0
 		resumen.offset_bottom = -53.0
-	if derrota:
-		col.offset_bottom = -163.0
-		var sec := Tema.boton("Volver al inicio", Color.TRANSPARENT, Tema.TEXTO, 13, 44)
-		for e in ["normal", "hover", "pressed", "focus"]:
-			sec.add_theme_stylebox_override(e, Tema.caja(Color(0, 0, 0, 0), 22, Color("#5D7A94"), 1))
-		sec.anchor_top = 1.0
-		sec.anchor_bottom = 1.0
-		sec.anchor_right = 1.0
-		sec.offset_left = 16.0
-		sec.offset_right = -16.0
-		sec.offset_top = -157.0
-		sec.offset_bottom = -113.0
-		if horizontal:
-			sec.anchor_right = 0.4
-			sec.offset_left = 20.0
-			sec.offset_right = -12.0
-		sec.pressed.connect(func() -> void: otra_vez.emit())
-		add_child(sec)
+	if en_historia:
+		return  # el pie ya vuelve al inicio: sin fila de secundarios
+	marco.offset_bottom = -163.0
+	var fila := HBoxContainer.new()  # los secundarios, discretos y lado a lado sobre el pie
+	fila.add_theme_constant_override("separation", 8)
+	fila.anchor_top = 1.0
+	fila.anchor_bottom = 1.0
+	fila.anchor_right = 0.4 if horizontal else 1.0
+	fila.offset_left = 20.0 if horizontal else 16.0
+	fila.offset_right = -12.0 if horizontal else -16.0
+	fila.offset_top = -157.0
+	fila.offset_bottom = -113.0
+	var pares := [[tr("Intentar de nuevo"), reintentar]] if derrota else []
+	if not en_historia:  # ahí «Volver al inicio» ya es el principal
+		pares.append([tr("Volver al inicio"), otra_vez])
+	for par in pares:
+		var sec := _secundario(Tema.boton(String(par[0]), Color.TRANSPARENT, Tema.TEXTO, 13, 44))
+		sec.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var senal: Signal = par[1]
+		sec.pressed.connect(func() -> void: senal.emit())
+		fila.add_child(sec)
+	add_child(fila)
+
+
+static func _secundario(b: Button) -> Button:
+	## §R13: botón secundario de la pantalla de fin: sin relleno, con borde fino (el principal es el del pie).
+	for e in ["normal", "hover", "pressed", "focus"]:
+		b.add_theme_stylebox_override(e, Tema.caja(Color(0, 0, 0, 0), 22, Color("#5D7A94"), 1))
+	b.add_theme_color_override("font_color", Tema.TEXTO)
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return b
 
 
 func _avisar(t: String) -> void:
@@ -293,7 +344,7 @@ func _compartir() -> Control:
 				_avisar(Idioma.t("Resultado copiado: pégalo en los comentarios del juego en itch.io para comparar.")))
 			v.add_child(cp)
 			v.add_child(FilasUI.nota(Idioma.t("Ranking local: se guarda solo en este dispositivo y no se envía a ninguna parte.")))
-	v.add_child(ImagenFinal.boton(self, motor, datos, _avisar))
+	v.add_child(_secundario(ImagenFinal.boton(self, motor, datos, _avisar)))
 	return v
 
 
@@ -308,7 +359,7 @@ static func lineas_legado(motor: MotorTurno) -> Array[String]:
 	if int(r["gobiernos"]) == 0:
 		return []
 	var ultimo: Dictionary = r["filas"][int(r["gobiernos"]) - 1]
-	var res: Array[String] = [Idioma.t("%s. Legado acumulado: %s puntos en %s · %s") % [String(ultimo["nombre"]), Tema.miles(int(r["puntaje_total"])), Tema.cuantos(int(r["gobiernos"]), "gobierno", "gobiernos"), String(r["nivel"])]]
+	var res: Array[String] = [Idioma.t("%s. Legado acumulado: %s puntos en %s · %s") % [Idioma.t(String(ultimo["nombre"])), Tema.miles(int(r["puntaje_total"])), Tema.cuantos(int(r["gobiernos"]), "gobierno", "gobiernos"), Idioma.t(String(r["nivel"]))]]
 	var b := float(r["bono"])
 	if not is_zero_approx(b):
 		res.append(Idioma.t("Tu próxima campaña parte con %s%s de aprobación por tu legado.") % ["+" if b > 0.0 else "−", Tema.dec(absf(b))])

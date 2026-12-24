@@ -12,9 +12,11 @@ static func _scroll(contenido: VBoxContainer) -> ScrollContainer:
 	return sc
 
 
-static func crear(motor: MotorTurno, al_aprobar: Callable, region: String = "", al_impulsar: Callable = Callable()) -> Control:
+static func crear(motor: MotorTurno, al_aprobar: Callable, region: String = "", al_impulsar: Callable = Callable(), al_abrir_obra: Callable = Callable()) -> Control:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 10)
+	if motor.estado.etapa == "gobierno":  # ronda 12: las obras del Estado, con su avance, en la pestaña de la infraestructura
+		col.add_child(ObrasLista.crear(motor, al_abrir_obra))
 	col.add_child(Tema.etiqueta("COMITÉ DE PLANIFICACIÓN", 10, Tema.ORO, true))
 	var abiertas := motor.estado.propuestas_abiertas
 	if abiertas.is_empty():
@@ -262,7 +264,7 @@ static func _ficha(detalle: VBoxContainer, pid: String, v: Dictionary, prop: Dic
 		mod.pressed.connect(al_modificar)
 		fila.add_child(mod)
 	var ok := Barras.boton_jugar()
-	ok.text = Idioma.t("Aprobar · cuesta %d mov.") % int(prop["costo_pa"])
+	ok.text = Idioma.t("Aprobar · cuesta %s") % AvisoTextos.movs(int(prop["costo_pa"]))
 	ok.add_theme_font_size_override("font_size", 14)
 	ok.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ok.disabled = int(prop["costo_pa"]) > motor.estado.pa_actual

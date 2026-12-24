@@ -127,6 +127,9 @@ func _rival_generico(datos: Dictionary) -> void:
 	_check(String(m2.mod.debate._rival_de("")["nombre"]) == AYLWIN, "1.ª campaña: el rival es Aylwin")
 	m2.estado.ciclo = 2
 	var orig: Dictionary = datos["leyes"]["cadena_debates"]["debate"]["rival_campana"]
+	var r9 := m2.mod.campana_dec.rival()  # §R9: el rival del juego cambia con la semilla y el ciclo (campana_r9.rivales)
+	if not r9.is_empty():
+		orig = r9
 	var r2 := m2.mod.debate._rival_de("")
 	_check(String(r2["nombre"]) == String(orig["nombre"]) and String(r2["cargo"]) == String(orig["cargo"]), "en la campaña siguiente vuelve el rival del juego: %s" % str(r2))
 	m2.estado.ciclo = 1

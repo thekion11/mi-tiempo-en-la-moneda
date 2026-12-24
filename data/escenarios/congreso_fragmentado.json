@@ -4,57 +4,74 @@
   "id": "congreso_fragmentado",
   "titulo": "Congreso fragmentado",
   "autor": "Mis Años en La Moneda",
-  "descripcion": "Diecinueve partidos y ninguno grande: cada ley necesita sumar a muchos, con su precio.",
+  "descripcion": "Diecinueve partidos y ninguno grande. Tu bancada es chica, 17 senadores y 60 diputados, y cada ley necesita sumar a muchos, con su precio.",
   "ficcion": true,
   "partidos": {
     "cambiar": {
       "laborismo_austral": {
-        "color": "#C0392B"
+        "color": "#C0392B",
+        "escanos_senado": 5,
+        "escanos_camara": 8
       },
       "convergencia_progresista": {
-        "color": "#D35400"
+        "color": "#D35400",
+        "escanos_senado": 3,
+        "escanos_camara": 6
       },
       "comunidad_solidaria": {
-        "color": "#2E86C1"
+        "color": "#2E86C1",
+        "escanos_senado": 2,
+        "escanos_camara": 6
       },
       "frente_obrero_popular": {
-        "color": "#922B21"
+        "color": "#922B21",
+        "escanos_senado": 2,
+        "escanos_camara": 8
       },
       "horizonte_comun": {
         "color": "#8E44AD",
-        "escanos_camara": 10
+        "escanos_camara": 7
       },
       "sociedad_abierta": {
-        "color": "#16A085"
+        "color": "#16A085",
+        "escanos_camara": 2
       },
       "liga_laica": {
-        "color": "#E67E22"
+        "color": "#E67E22",
+        "escanos_camara": 1
       },
       "territorios_verdes": {
-        "color": "#27AE60"
+        "color": "#27AE60",
+        "escanos_senado": 2,
+        "escanos_camara": 1
       },
       "compromiso_civico": {
-        "color": "#1F618D"
+        "color": "#1F618D",
+        "escanos_senado": 6,
+        "escanos_camara": 9
       },
       "gremio_solidario": {
         "color": "#154360",
-        "escanos_camara": 11,
-        "escanos_senado": 3
+        "escanos_camara": 8,
+        "escanos_senado": 2
       },
       "vanguardia_civica": {
-        "color": "#5DADE2"
+        "color": "#5DADE2",
+        "escanos_senado": 1,
+        "escanos_camara": 1
       },
       "frente_tradicion": {
         "color": "#283747",
-        "escanos_camara": 16,
-        "escanos_senado": 3
+        "escanos_camara": 11,
+        "escanos_senado": 2
       },
       "liga_libertad": {
-        "color": "#B7950B"
+        "color": "#B7950B",
+        "escanos_camara": 6
       },
       "plataforma_voz": {
         "color": "#7F8C8D",
-        "escanos_camara": 8
+        "escanos_camara": 5
       },
       "concilio_familia": {
         "color": "#6C3483"
@@ -67,10 +84,10 @@
         "nombre": "Movimiento Brújula",
         "sigla": "MBR",
         "color": "#48C9B0",
-        "alias_bloque": "Independiente (sin pacto)",
+        "alias_bloque": "Movimiento Brújula (sin pacto)",
         "region_fuerte": "metropolitana",
         "lider_nombre": "Valentina Orrego Pinto",
-        "escanos_camara": 7,
+        "escanos_camara": 5,
         "escanos_senado": 1
       },
       {
@@ -79,10 +96,10 @@
         "nombre": "Acción Cordillera",
         "sigla": "ACO",
         "color": "#52BE80",
-        "alias_bloque": "Pacto Costa y Cordillera",
+        "alias_bloque": "Acción Cordillera (sin pacto)",
         "region_fuerte": "ohiggins",
         "lider_nombre": "Tomás Riquelme Araya",
-        "escanos_camara": 6,
+        "escanos_camara": 4,
         "escanos_senado": 1
       },
       {
@@ -91,10 +108,10 @@
         "nombre": "Red de Vecinos",
         "sigla": "RDV",
         "color": "#AAB7B8",
-        "alias_bloque": "Independiente (sin pacto)",
+        "alias_bloque": "Red de Vecinos (sin pacto)",
         "region_fuerte": "valparaiso",
         "lider_nombre": "Marisol Cárcamo Fuentes",
-        "escanos_camara": 6,
+        "escanos_camara": 4,
         "escanos_senado": 1
       },
       {
@@ -103,12 +120,139 @@
         "nombre": "Partido del Mañana",
         "sigla": "PDM",
         "color": "#85C1E9",
-        "alias_bloque": "Bloque del Faro",
+        "alias_bloque": "Partido del Mañana (sin pacto)",
         "region_fuerte": "biobio",
         "lider_nombre": "Ignacio Saavedra Lagos",
-        "escanos_camara": 5,
+        "escanos_camara": 3,
         "escanos_senado": 1
       }
     ]
-  }
+  },
+  "inicio": "gobierno",
+  "bancada_propia": {
+    "senadores": 17,
+    "diputados": 60
+  },
+  "eventos": [
+    {
+      "id": "esc_cf_bisagra",
+      "tipo": "programado",
+      "etapa": "gobierno",
+      "dia_objetivo": 90,
+      "titulo": "Un partido bisagra pide su precio",
+      "descripcion": "Acción Cordillera tiene los votos que te faltan para tu primera ley y pide un fondo para su región.",
+      "familia": "politica",
+      "opciones": [
+        {
+          "texto": "Pagar el fondo",
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": -3
+            },
+            {
+              "ind": "capital",
+              "delta": 2
+            }
+          ]
+        },
+        {
+          "texto": "Buscar los votos en otros tres partidos",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -5
+            }
+          ]
+        },
+        {
+          "texto": "Retirar el proyecto",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -2
+            },
+            {
+              "ind": "cohesion",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "esc_cf_subasta",
+      "tipo": "programado",
+      "etapa": "gobierno",
+      "dia_objetivo": 500,
+      "titulo": "Subasta de votos en el Senado",
+      "descripcion": "Cuatro partidos chicos negocian en bloque: votan juntos solo si el gobierno acepta sus indicaciones.",
+      "familia": "politica",
+      "opciones": [
+        {
+          "texto": "Aceptar las indicaciones",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": 2
+            },
+            {
+              "ind": "riesgo_ejecucion",
+              "delta": 4
+            }
+          ]
+        },
+        {
+          "texto": "Rechazarlas en público",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -6
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "esc_cf_mesas",
+      "tipo": "programado",
+      "etapa": "gobierno",
+      "dia_objetivo": 1000,
+      "titulo": "Mesas que cambian cada mes",
+      "descripcion": "La presidencia de la Cámara rota entre partidos chicos y nadie garantiza la tabla de tus proyectos.",
+      "familia": "politica",
+      "opciones": [
+        {
+          "texto": "Pactar la mesa con dos partidos",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -4
+            },
+            {
+              "ind": "cohesion",
+              "delta": 2
+            }
+          ]
+        },
+        {
+          "texto": "Dejar que decida la sala",
+          "efectos": [
+            {
+              "ind": "riesgo_ejecucion",
+              "delta": 3
+            },
+            {
+              "ind": "capital",
+              "delta": -2
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

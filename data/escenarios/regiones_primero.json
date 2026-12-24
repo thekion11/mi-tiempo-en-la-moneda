@@ -4,53 +4,75 @@
   "id": "regiones_primero",
   "titulo": "Regiones primero",
   "autor": "Mis Años en La Moneda",
-  "descripcion": "Tres partidos regionales llegan al Congreso y cobran caro su apoyo en obras para su zona.",
+  "descripcion": "Tres partidos regionales y la Confederación Territorial votan unidos como Pacto Costa y Cordillera y cobran caro su apoyo en obras para su zona. Tu bancada, 18 senadores y 64 diputados, no alcanza sola.",
   "ficcion": true,
   "partidos": {
     "cambiar": {
       "laborismo_austral": {
-        "color": "#C0392B"
+        "color": "#C0392B",
+        "escanos_senado": 5,
+        "escanos_camara": 7
       },
       "convergencia_progresista": {
-        "color": "#D35400"
+        "color": "#D35400",
+        "escanos_senado": 3,
+        "escanos_camara": 5
       },
       "comunidad_solidaria": {
-        "color": "#2E86C1"
+        "color": "#2E86C1",
+        "escanos_senado": 2,
+        "escanos_camara": 5
       },
       "frente_obrero_popular": {
-        "color": "#922B21"
+        "color": "#922B21",
+        "escanos_senado": 2,
+        "escanos_camara": 7
       },
       "horizonte_comun": {
         "color": "#8E44AD",
-        "escanos_camara": 13
+        "escanos_camara": 8,
+        "escanos_senado": 1
       },
       "sociedad_abierta": {
-        "color": "#16A085"
+        "color": "#16A085",
+        "escanos_camara": 2
       },
       "liga_laica": {
-        "color": "#E67E22"
+        "color": "#E67E22",
+        "escanos_camara": 1
       },
       "territorios_verdes": {
-        "color": "#27AE60"
+        "color": "#27AE60",
+        "escanos_senado": 2,
+        "escanos_camara": 1
       },
       "compromiso_civico": {
-        "color": "#1F618D"
+        "color": "#1F618D",
+        "escanos_senado": 5,
+        "escanos_camara": 8
       },
       "gremio_solidario": {
-        "color": "#154360"
+        "color": "#154360",
+        "escanos_senado": 3,
+        "escanos_camara": 11
       },
       "vanguardia_civica": {
-        "color": "#5DADE2"
+        "color": "#5DADE2",
+        "escanos_senado": 1,
+        "escanos_camara": 1
       },
       "frente_tradicion": {
         "color": "#283747",
-        "escanos_camara": 24
+        "escanos_camara": 15,
+        "escanos_senado": 3
       },
       "liga_libertad": {
-        "color": "#B7950B"
+        "color": "#B7950B",
+        "escanos_camara": 5
       },
       "plataforma_voz": {
-        "color": "#7F8C8D"
+        "color": "#7F8C8D",
+        "escanos_camara": 9
       },
       "concilio_familia": {
         "color": "#6C3483"
@@ -66,7 +88,7 @@
         "alias_bloque": "Pacto Costa y Cordillera",
         "region_fuerte": "antofagasta",
         "lider_nombre": "Rodrigo Ceballos Tapia",
-        "escanos_camara": 4,
+        "escanos_camara": 2,
         "escanos_senado": 1
       },
       {
@@ -78,7 +100,7 @@
         "alias_bloque": "Pacto Costa y Cordillera",
         "region_fuerte": "magallanes",
         "lider_nombre": "Carolina Mansilla Vera",
-        "escanos_camara": 3,
+        "escanos_camara": 2,
         "escanos_senado": 1
       },
       {
@@ -90,9 +112,215 @@
         "alias_bloque": "Pacto Costa y Cordillera",
         "region_fuerte": "araucania",
         "lider_nombre": "Javier Huenchullán Soto",
-        "escanos_camara": 4,
+        "escanos_camara": 2,
         "escanos_senado": 1
       }
     ]
+  },
+  "eventos": [
+    {
+      "id": "esc_rp_desaladora",
+      "tipo": "programado",
+      "etapa": "gobierno",
+      "dia_objetivo": 70,
+      "titulo": "La Liga del Desierto pide una desaladora",
+      "descripcion": "Para votar tu primera ley, el partido de Antofagasta exige financiar una planta desaladora para la región.",
+      "familia": "descentralizacion",
+      "opciones": [
+        {
+          "texto": "Financiar la obra",
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": -5
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 2
+            },
+            {
+              "ind": "capital",
+              "delta": 2
+            }
+          ]
+        },
+        {
+          "texto": "Ofrecer un estudio de prefactibilidad",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -2
+            },
+            {
+              "ind": "cohesion",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "texto": "Negarse",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -6
+            },
+            {
+              "ind": "cohesion",
+              "delta": -3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "esc_rp_ruta_austral",
+      "tipo": "programado",
+      "etapa": "gobierno",
+      "dia_objetivo": 330,
+      "titulo": "Ruta austral a cambio de votos",
+      "descripcion": "La Unión Austral Patagónica condiciona su apoyo a pavimentar un tramo de la ruta en Magallanes.",
+      "familia": "descentralizacion",
+      "opciones": [
+        {
+          "texto": "Pavimentar el tramo",
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": -4
+            },
+            {
+              "ind": "riesgo_ejecucion",
+              "delta": 3
+            },
+            {
+              "ind": "capital",
+              "delta": 2
+            }
+          ]
+        },
+        {
+          "texto": "Prometerlo para el próximo presupuesto",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -3
+            }
+          ]
+        },
+        {
+          "texto": "Rechazar el canje",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -5
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "esc_rp_hospital",
+      "tipo": "programado",
+      "etapa": "gobierno",
+      "dia_objetivo": 640,
+      "titulo": "Raíz del Sur pide un hospital",
+      "descripcion": "El partido de La Araucanía pide adelantar un hospital regional antes de votar la reforma de salud.",
+      "familia": "descentralizacion",
+      "opciones": [
+        {
+          "texto": "Adelantar el hospital",
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": -5
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 2
+            },
+            {
+              "ind": "cohesion",
+              "delta": 2
+            }
+          ]
+        },
+        {
+          "texto": "Mantener el calendario",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -5
+            },
+            {
+              "ind": "cohesion",
+              "delta": -2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "esc_rp_royalty",
+      "tipo": "programado",
+      "etapa": "gobierno",
+      "dia_objetivo": 950,
+      "titulo": "El pacto exige más royalty para las regiones",
+      "descripcion": "Pacto Costa y Cordillera anuncia que votará en contra de todo hasta que una parte mayor del royalty minero vaya a las regiones.",
+      "familia": "descentralizacion",
+      "opciones": [
+        {
+          "texto": "Aceptar el nuevo reparto",
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": -4
+            },
+            {
+              "ind": "capital",
+              "delta": 3
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "texto": "Negociar un fondo menor",
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": -2
+            },
+            {
+              "ind": "capital",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "texto": "Resistir",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -7
+            },
+            {
+              "ind": "cohesion",
+              "delta": -2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "inicio": "gobierno",
+  "bancada_propia": {
+    "senadores": 18,
+    "diputados": 64
   }
 }

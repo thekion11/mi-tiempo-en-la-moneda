@@ -17,4 +17,11 @@ static func crear(motor: MotorTurno) -> Control:
 	for a in avisos:
 		v.add_child(Tema.etiqueta(String(a["asesor"]), 12, Tema.TEXTO, true))
 		v.add_child(Tema.etiqueta(Idioma.t(String(a["texto"])), 11, Tema.TEXTO_SUAVE))
+	var c := ConsejosAsesores.de_la_semana(motor)  # §R10: consejo según la situación del gobierno
+	if not c.is_empty():
+		v.add_child(Tema.etiqueta(Idioma.t("CONSEJO DE %s") % String(c["asesor"]).to_upper(), 10, Tema.ORO, true))
+		v.add_child(Tema.etiqueta("«%s»" % String(c["texto"]), 11, Tema.TEXTO_SUAVE))
+	var r := ConsejosAsesores.roce_en_equipo(motor)  # §R10: dos asesores contratados que no se llevan
+	if not r.is_empty():
+		v.add_child(Tema.etiqueta(Idioma.t("%s sobre %s: «%s»") % [String(r["asesor"]), String(r["con"]), String(r["texto"])], 11, Tema.TEXTO_SUAVE))
 	return FilasUI.tarjeta(v)

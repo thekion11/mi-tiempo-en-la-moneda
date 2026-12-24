@@ -32,6 +32,8 @@ func _init() -> void:
 		for t in p["autores"]:
 			_check(tipos.has(String(t)), "la plantilla %s pide un tipo de autor que existe (%s)" % [p["id"], t])
 		_check(String(p["texto"]).contains("{evento}") == bool(p.get("cuando", {}).get("evento", false)), "%s usa {evento} solo si su condición lo pide" % p["id"])
+		for k in ["ministro", "region"]:  # variantes de R1-contenido
+			_check(String(p["texto"]).contains("{%s}" % k) == bool(p.get("cuando", {}).get(k, false)), "%s usa {%s} solo si su condición lo pide" % [p["id"], k])
 	for r in cfg["respuestas"]:
 		for t in r["efectos"]:
 			_check(tonos.has(String(t)), "la respuesta %s cubre un tono que existe (%s)" % [r["id"], t])

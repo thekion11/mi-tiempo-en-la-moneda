@@ -42,7 +42,7 @@ func _foto(m: MotorTurno) -> String:
 func _dias_esc(m: MotorTurno) -> Dictionary:
 	var out := {}
 	for ev in m.catalogo_eventos:
-		if String(ev["id"]).begins_with(EscenarioEventos.PREFIJO):
+		if String(ev["id"]).begins_with(EscenarioEventos.PREFIJO) and String(ev.get("tipo", "")) == "programado":  # sin las ramas «cadena» (ronda 2)
 			out[String(ev["id"])] = int(ev["dia_objetivo"])
 	return out
 
@@ -55,18 +55,21 @@ func _corta(datos: Dictionary) -> void:
 	_check(m.mandato.es_corta() and m.mandato.turnos_mandato() == int(datos["leyes"]["partida_corta"]["semanas_gobierno"]), "la partida es corta")
 	var dias := _dias_esc(m)
 	var corta := m.mandato.turnos_mandato() * e.dias_por_turno
-	var dur := int(datos["leyes"]["hemiciclo"]["duracion_mandato_dias"])
-	_check(dias.size() == (esc["eventos"] as Array).size(), "todos los hechos están en el catálogo")
+	var dur := EscenarioCalendario.dias_mandato(esc, datos["leyes"])  # R2: el mandato del gobierno (calendario.fin_mandato)
+	var programados := (esc["eventos"] as Array).filter(func(ev: Dictionary) -> bool: return String(ev.get("tipo", "programado")) == "programado")
+	_check(dias.size() == programados.size(), "todos los hechos están en el catálogo")
 	var orden_ok := true
 	var previo := 0
-	for ev in esc["eventos"]:  # el escenario los trae en orden de día (EpocaEventos): comprimidos siguen en orden
+	for ev in programados:  # el escenario trae los hechos en orden de día (EpocaEventos): comprimidos siguen en orden
 		var d := int(dias[String(ev["id"])])
 		_check(d >= 1 and d <= corta and d == 1 + (int(ev["dia_objetivo"]) - 1) * (corta - 1) / (dur - 1), "%s: día %d comprimido a %d" % [ev["id"], int(ev["dia_objetivo"]), d])
+		if String(ev["id"]).begins_with(EpocaPropias.PREFIJO_EVENTO):
+			continue  # los genéricos de la época (esc_g_) van repartidos al final de la lista, no en orden de día
 		orden_ok = orden_ok and d >= previo
 		previo = d
 	_check(orden_ok, "los días comprimidos conservan el orden")
-	_check(int(dias[RETTIG]) == 11, "la Comisión Rettig (día 45 del mandato completo) cae el día 11 en la partida corta: %d" % int(dias[RETTIG]))
-	_check(int(_evento(esc, RETTIG)["dia_objetivo"]) == 45 and int(e.partido["escenario"]["eventos"][0]["dia_objetivo"]) == int(esc["eventos"][0]["dia_objetivo"]), "el escenario del partido (el del guardado) no cambia")
+	_check(int(dias[RETTIG]) == 12, "la Comisión Rettig (día 46 del mandato completo, R2) cae el día 12 en la partida corta: %d" % int(dias[RETTIG]))
+	_check(int(_evento(esc, RETTIG)["dia_objetivo"]) == 46 and int(e.partido["escenario"]["eventos"][0]["dia_objetivo"]) == int(esc["eventos"][0]["dia_objetivo"]), "el escenario del partido (el del guardado) no cambia")
 	m.elegir_gabinete(e.gabinete.duplicate())
 	for _s in range(60):
 		if not MotorTurno.ETAPAS_JUEGO.has(e.etapa):
@@ -92,7 +95,7 @@ func _corta(datos: Dictionary) -> void:
 	var rest := Instantanea.restaurar(datos, int(e.semilla), Instantanea.leer(Instantanea.tomar(m, "h", "s")))
 	_check(rest != null and _foto(rest) == _foto(m) and _dias_esc(rest) == dias, "la instantánea de la partida corta restaura los mismos días")
 	var completa := Partida.crear(datos, 33, _partido(datos, esc))
-	_check(int(_dias_esc(completa)[RETTIG]) == 45, "la partida completa no comprime")
+	_check(int(_dias_esc(completa)[RETTIG]) == 46, "la partida completa no comprime (día 46, R2)")
 
 
 func _evento(esc: Dictionary, id: String) -> Dictionary:

@@ -68,6 +68,9 @@ func _interfaz() -> void:
 	root.add_child(main)
 	await _cuadros(2)
 	var menu: Control = main._pantalla
+	_check(menu.find_child("PartidaMuestra", true, false) == null, "R1: la muestra no está en la portada del menú, sino en Extras")
+	(menu.find_child("Extras", true, false) as Button).pressed.emit()  # R1: submenú Extras
+	await _cuadros(2)
 	var boton := menu.find_child("PartidaMuestra", true, false) as Button
 	_check(boton != null and boton.text == TranslationServer.translate("Muestra: año 3"), "el menú ofrece la partida de muestra del año 3")
 	var ver := menu.find_child("VersionJuego", true, false) as Label
@@ -103,7 +106,9 @@ func _interfaz() -> void:
 	main.mostrar_menu()
 	await _cuadros(2)
 	_check(main.RUTA_GUARDADO == Ranuras.guardado(Ajustes.ranura), "al volver al menú el guardado vuelve a la ranura del jugador")
-	_check(not _textos(main._pantalla).has(TranslationServer.translate("Informe de prueba")), "en modo captura el menú no ofrece «Informe de prueba»")
+	(main._pantalla.find_child("Extras", true, false) as Button).pressed.emit()
+	await _cuadros(2)
+	_check(main._pantalla.find_child("MenuExtras", true, false) != null and not _textos(main._pantalla).has(TranslationServer.translate("Informe de prueba")), "en modo captura el menú no ofrece «Informe de prueba»")
 	ModoCaptura.activo = false
 	var aj := PantallaAjustes.new()
 	main.add_child(aj)

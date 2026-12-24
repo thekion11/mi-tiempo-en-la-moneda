@@ -9,6 +9,7 @@ var afiliacion: String = "propio"  # propio | independiente | existente (PR-01)
 var base: Dictionary = {}  # partido existente elegido (data/coalicion.json)
 var _respuestas: Array[Dictionary] = []
 var _paso: int = 0
+var _sorteo: int = 0  # §R13: semilla del sorteo de preguntas de esta sesión (0: aún no se sortea)
 var _rapido: bool = true  # test rápido de 3 preguntas (data/ideologia.json › rapido); «test completo» lo desactiva
 var _contenido: VBoxContainer
 var _franja_perfil: Label; var _franja_escanos: Label
@@ -86,12 +87,12 @@ func _ready() -> void:
 
 func borrador() -> Dictionary:  # lo que va a medias (SesionApp): afiliación, personaje, respuestas, paso y textos
 	var t: Array = [_nombre.text, _sigla.text] if is_instance_valid(_nombre) and is_instance_valid(_sigla) else []
-	return {"afiliacion": afiliacion, "base": base, "personaje": personaje, "respuestas": _respuestas, "paso": _paso, "rapido": _rapido, "textos": t}
+	return {"afiliacion": afiliacion, "base": base, "personaje": personaje, "respuestas": _respuestas, "paso": _paso, "rapido": _rapido, "textos": t, "sorteo": _sorteo}
 
 
 func retomar(b: Dictionary) -> void:
 	afiliacion = String(b.get("afiliacion", "propio")); base = b.get("base", {}); personaje = b.get("personaje", {})
-	_respuestas.assign(b.get("respuestas", [])); _paso = clampi(int(b.get("paso", 0)), 0, _respuestas.size()); _rapido = bool(b.get("rapido", true))
+	_respuestas.assign(b.get("respuestas", [])); _paso = clampi(int(b.get("paso", 0)), 0, _respuestas.size()); _rapido = bool(b.get("rapido", true)); _sorteo = int(b.get("sorteo", 0))
 	textos_previos = b.get("textos", [])
 
 
@@ -99,10 +100,9 @@ func _preguntas() -> Array:
 	var todas: Array = datos["ideologia"]["preguntas"]
 	if afiliacion == "existente":  # quien entra a un partido solo confirma unas pocas posturas
 		return todas.slice(0, int(datos["leyes"]["afiliacion"]["opciones"]["existente"]["preguntas"]))
-	if _rapido:
-		var ids: Array = datos["ideologia"]["rapido"]["preguntas"]
-		return todas.filter(func(q: Dictionary) -> bool: return ids.has(q["id"]))
-	return todas
+	if _sorteo == 0:  # §R13: el test sortea sus preguntas de un banco (game/componentes/test_ideologico.gd); la sesión guarda el sorteo
+		_sorteo = TestIdeologico.nueva_semilla()
+	return TestIdeologico.sorteo(datos["ideologia"], _sorteo) if _rapido else todas
 
 
 func _actualizar_franja() -> void:
@@ -164,21 +164,9 @@ func _mostrar_pregunta() -> void:
 		var b := _boton_opcion(["A", "B", "C", "D", "E"][i], Idioma.t(String(op["etiqueta"])))
 		b.pressed.connect(_responder.bind(op))
 		der.add_child(b)
+		der.add_child(Tema.etiqueta(TestIdeologico.explica(op, _respuestas, datos["ideologia"]), 11, Tema.TEXTO_SUAVE))  # §R13: qué mueve
 		Movimiento.aparecer(b, 0.12 + 0.07 * float(i))
 		i += 1
-	var n_rapido: int = (datos["ideologia"]["rapido"]["preguntas"] as Array).size()
-	var n_todas: int = (datos["ideologia"]["preguntas"] as Array).size()
-	if afiliacion != "existente" and _paso == 0 and n_rapido < n_todas:  # solo si los datos traen un test corto además del completo
-		var alt := Button.new()
-		alt.text = (tr("Hacer el test completo (%d preguntas)") % n_todas) if _rapido else (tr("Volver al test rápido (%d preguntas)") % n_rapido)
-		alt.flat = true
-		alt.custom_minimum_size = Vector2(0, 44)
-		alt.add_theme_font_size_override("font_size", 12)
-		alt.add_theme_color_override("font_color", Tema.ORO)
-		alt.pressed.connect(func() -> void:
-			_rapido = not _rapido
-			_mostrar_pregunta())
-		der.add_child(alt)
 	var ejes := GeneradorPartido.calcular_ejes(_respuestas)  # P5/P6: brújula del perfil en el espacio libre
 	var previos := GeneradorPartido.calcular_ejes(_respuestas.slice(0, maxi(0, _respuestas.size() - 1)))
 	izq.add_child(BrujulaPerfil.crear(datos["ideologia"]["perfiles"], previos, ejes, GeneradorPartido.perfil_para(ejes.x, ejes.y, datos["ideologia"]), _respuestas.is_empty()))

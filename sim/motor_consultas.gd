@@ -74,6 +74,29 @@ func lealtad(cartera: String) -> float:
 	return float(_st()["leal"].get(cartera, 0.0))
 
 
+func golpe_delegacion(ministro_id: String) -> void:
+	## §R7: un encargo delegado que fracasa daña la relación con ese ministro: baja la lealtad de su cartera (leyes.json › delegacion ›
+	## lealtad_si_falla), que pesa en su presupuesto y en el riesgo de sus próximos encargos (recargo_delegacion).
+	var _m: MotorTurno = _ref.get_ref()
+	var golpe := float(_m.catalogo_leyes["delegacion"].get("lealtad_si_falla", 0.0))
+	var cartera := _m.gabinete.slot_de(ministro_id)
+	if _cfg().is_empty() or golpe <= 0.0 or cartera == "":
+		return
+	if not _m.estado.extra.has("consultas"):
+		_m.estado.extra["consultas"] = {"resp": {}, "leal": {}}
+	var leal: Dictionary = _m.estado.extra["consultas"]["leal"]
+	leal[cartera] = clampf(float(leal.get(cartera, 0.0)) - golpe, -float(_cfg()["lealtad_tope"]), float(_cfg()["lealtad_tope"]))
+
+
+func recargo_delegacion(ministro_id: String) -> float:
+	## §R7: probabilidad de fallo extra al delegar en un ministro resentido (lealtad negativa de su cartera × recargo_por_deslealtad).
+	var _m: MotorTurno = _ref.get_ref()
+	var r := float(_m.catalogo_leyes["delegacion"].get("recargo_por_deslealtad", 0.0))
+	if r <= 0.0 or _cfg().is_empty():
+		return 0.0
+	return maxf(0.0, -lealtad(_m.gabinete.slot_de(ministro_id))) * r
+
+
 func responder(id: String) -> Dictionary:
 	## Responde la consulta abierta. {ok, cartera, lealtad} o {ok:false, razon} sin cambiar nada.
 	var p := pendiente()
@@ -108,7 +131,27 @@ func _aplicar(p: Dictionary, id: String) -> Dictionary:
 		else:
 			_m.fx.sumar_ind(String(ind), float(ef[ind]), motivo)
 	_m.estado.registrar_accion("consulta", {"ministro": p["ministro"], "opcion": id})
+	_racha(st, id, cartera)
 	return {"ok": true, "cartera": cartera, "lealtad": st["leal"][cartera]}
+
+
+func _racha(st: Dictionary, id: String, cartera: String) -> void:
+	## §R12: la consulta número racha_renuncia que se pospone seguida hace renunciar al ministro que la planteó (y cuesta costo_renuncia).
+	var _m: MotorTurno = _ref.get_ref()
+	st["racha"] = int(st.get("racha", 0)) + 1 if id == "posponer" else 0
+	var n := int(_cfg().get("racha_renuncia", 0))
+	if n <= 0 or int(st["racha"]) < n or _m.estado.etapa != "gobierno":
+		return
+	st["racha"] = 0
+	if _m.gabinete.revisar_renuncia(cartera, true).is_empty():
+		return
+	var ef: Dictionary = _cfg().get("costo_renuncia", {})
+	for ind in ef:
+		if String(ind) == "aprobacion":
+			_m.fx.delta_aprobacion(float(ef[ind]), "")
+			_m.fx.anotar("aprobacion", String(_cfg()["texto_motivo"]), float(ef[ind]))
+		else:
+			_m.fx.sumar_ind(String(ind), float(ef[ind]), String(_cfg()["texto_motivo"]))
 
 
 func amanecer() -> void:

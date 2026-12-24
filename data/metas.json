@@ -11,7 +11,7 @@
     "efectos": [
       {
         "ind": "capital",
-        "delta": 1.0
+        "delta": 2.0
       }
     ],
     "fuente": "fuentes.json#minvu_2026",
@@ -29,11 +29,11 @@
     "efectos": [
       {
         "ind": "cohesion",
-        "delta": 2.0
+        "delta": 4.0
       },
       {
         "ind": "aprobacion",
-        "delta": 0.5
+        "delta": 1.0
       }
     ],
     "fuente": "fuentes.json#minvu_2026",
@@ -51,11 +51,11 @@
     "efectos": [
       {
         "ind": "viviendas_anio",
-        "delta": 3000.0
+        "delta": 6000.0
       },
       {
         "ind": "riesgo_ejecucion",
-        "delta": 1.0
+        "delta": 2.0
       }
     ],
     "fuente": "fuentes.json#minvu_2026",
@@ -73,7 +73,7 @@
     "efectos": [
       {
         "ind": "capital",
-        "delta": 1.0
+        "delta": 2.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -91,11 +91,11 @@
     "efectos": [
       {
         "ind": "fiscal",
-        "delta": 1.0
+        "delta": 2.0
       },
       {
         "ind": "riesgo_ejecucion",
-        "delta": -1.0
+        "delta": -2.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -113,11 +113,15 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.0
       },
       {
         "ind": "fiscal",
-        "delta": 1.5
+        "delta": 3.0
+      },
+      {
+        "ind": "cohesion",
+        "delta": -2.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -135,7 +139,7 @@
     "efectos": [
       {
         "ind": "fiscal",
-        "delta": 1.5
+        "delta": 3.0
       }
     ],
     "fuente": "fuentes.json#dipres_2026",
@@ -153,11 +157,11 @@
     "efectos": [
       {
         "ind": "fiscal",
-        "delta": 2.5
+        "delta": 5.0
       },
       {
         "ind": "capital",
-        "delta": -0.5
+        "delta": -1.0
       }
     ],
     "fuente": "fuentes.json#dipres_2026",
@@ -175,11 +179,11 @@
     "efectos": [
       {
         "ind": "fiscal",
-        "delta": 3.0
+        "delta": 6.0
       },
       {
         "ind": "cohesion",
-        "delta": -1.0
+        "delta": -2.0
       }
     ],
     "fuente": "fuentes.json#dipres_2026",
@@ -197,7 +201,7 @@
     "efectos": [
       {
         "ind": "capital",
-        "delta": 1.0
+        "delta": 2.0
       }
     ],
     "fuente": "fuentes.json#minsal_inversiones",
@@ -215,11 +219,11 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.0
       },
       {
         "ind": "riesgo_ejecucion",
-        "delta": 1.0
+        "delta": 2.0
       }
     ],
     "fuente": "fuentes.json#minsal_inversiones",
@@ -237,11 +241,11 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5
+        "delta": 3.0
       },
       {
         "ind": "fiscal",
-        "delta": -1.0
+        "delta": -2.0
       }
     ],
     "fuente": "fuentes.json#minsal_inversiones",
@@ -259,7 +263,7 @@
     "efectos": [
       {
         "ind": "riesgo_ejecucion",
-        "delta": -1.0
+        "delta": -2.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -277,11 +281,11 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.0
       },
       {
         "ind": "cohesion",
-        "delta": 0.5
+        "delta": 1.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -299,11 +303,11 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5
+        "delta": 3.0
       },
       {
         "ind": "capital",
-        "delta": -1.0
+        "delta": -2.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -321,7 +325,7 @@
     "efectos": [
       {
         "ind": "riesgo_ejecucion",
-        "delta": -1.0
+        "delta": -2.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -339,7 +343,7 @@
     "efectos": [
       {
         "ind": "cohesion",
-        "delta": 2.0
+        "delta": 4.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -357,11 +361,15 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5
+        "delta": 3.0
       },
       {
         "ind": "cohesion",
-        "delta": 1.5
+        "delta": 3.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -2.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -379,7 +387,7 @@
     "efectos": [
       {
         "ind": "capital",
-        "delta": 1.5
+        "delta": 3.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -397,11 +405,11 @@
     "efectos": [
       {
         "ind": "capital",
-        "delta": 1.0
+        "delta": 2.0
       },
       {
         "ind": "cohesion",
-        "delta": 1.0
+        "delta": 2.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -419,11 +427,15 @@
     "efectos": [
       {
         "ind": "cohesion",
-        "delta": 2.5
+        "delta": 5.0
       },
       {
         "ind": "capital",
-        "delta": 1.0
+        "delta": 2.0
+      },
+      {
+        "ind": "aprobacion",
+        "delta": -1.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -441,7 +453,7 @@
     "efectos": [
       {
         "ind": "riesgo_ejecucion",
-        "delta": -1.0
+        "delta": -2.0
       }
     ],
     "fuente": "fuentes.json#sectra_planes",
@@ -459,7 +471,7 @@
     "efectos": [
       {
         "ind": "fiscal",
-        "delta": 1.0
+        "delta": 2.0
       }
     ],
     "fuente": "fuentes.json#sectra_planes",
@@ -477,11 +489,15 @@
     "efectos": [
       {
         "ind": "riesgo_ejecucion",
-        "delta": -2.0
+        "delta": -4.0
       },
       {
         "ind": "capital",
-        "delta": 0.5
+        "delta": 1.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -1.0
       }
     ],
     "fuente": "fuentes.json#sectra_planes",
@@ -499,7 +515,7 @@
     "efectos": [
       {
         "ind": "capital",
-        "delta": 1.0
+        "delta": 2.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -517,11 +533,11 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.0
       },
       {
         "ind": "cohesion",
-        "delta": 0.5
+        "delta": 1.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -539,11 +555,11 @@
     "efectos": [
       {
         "ind": "cohesion",
-        "delta": 1.5
+        "delta": 3.0
       },
       {
         "ind": "fiscal",
-        "delta": -1.5
+        "delta": -3.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -561,7 +577,7 @@
     "efectos": [
       {
         "ind": "capital",
-        "delta": 1.0
+        "delta": 2.0
       }
     ],
     "fuente": "fuentes.json#sectra_planes",
@@ -579,11 +595,11 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.0
       },
       {
         "ind": "fiscal",
-        "delta": -1.0
+        "delta": -2.0
       }
     ],
     "fuente": "fuentes.json#sectra_planes",
@@ -601,11 +617,11 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5
+        "delta": 3.0
       },
       {
         "ind": "riesgo_ejecucion",
-        "delta": 1.0
+        "delta": 2.0
       }
     ],
     "fuente": "fuentes.json#sectra_planes",
@@ -623,7 +639,7 @@
     "efectos": [
       {
         "ind": "capital",
-        "delta": 1.0
+        "delta": 2.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -641,11 +657,11 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.0
       },
       {
         "ind": "riesgo_ejecucion",
-        "delta": -1.0
+        "delta": -2.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -663,11 +679,11 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5
+        "delta": 3.0
       },
       {
         "ind": "fiscal",
-        "delta": -1.5
+        "delta": -3.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -685,7 +701,7 @@
     "efectos": [
       {
         "ind": "capital",
-        "delta": 1.0
+        "delta": 2.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -703,7 +719,7 @@
     "efectos": [
       {
         "ind": "riesgo_ejecucion",
-        "delta": -1.5
+        "delta": -3.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -721,11 +737,15 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.0
       },
       {
         "ind": "cohesion",
-        "delta": 1.0
+        "delta": 2.0
+      },
+      {
+        "ind": "capital",
+        "delta": -2.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -743,7 +763,7 @@
     "efectos": [
       {
         "ind": "capital",
-        "delta": 1.0
+        "delta": 2.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -761,7 +781,7 @@
     "efectos": [
       {
         "ind": "cohesion",
-        "delta": 1.5
+        "delta": 3.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -779,11 +799,11 @@
     "efectos": [
       {
         "ind": "cohesion",
-        "delta": 2.0
+        "delta": 4.0
       },
       {
         "ind": "fiscal",
-        "delta": -1.0
+        "delta": -2.0
       }
     ],
     "fuente": "fuentes.json#ficticio_2026",
@@ -801,7 +821,7 @@
     "efectos": [
       {
         "ind": "riesgo_ejecucion",
-        "delta": -1.0
+        "delta": -2.0
       }
     ],
     "fuente": "fuentes.json#mop_obras",
@@ -819,7 +839,7 @@
     "efectos": [
       {
         "ind": "riesgo_ejecucion",
-        "delta": -2.0
+        "delta": -4.0
       }
     ],
     "fuente": "fuentes.json#mop_obras",
@@ -837,11 +857,11 @@
     "efectos": [
       {
         "ind": "fiscal",
-        "delta": 2.0
+        "delta": 4.0
       },
       {
         "ind": "aprobacion",
-        "delta": 0.5
+        "delta": 1.0
       }
     ],
     "fuente": "fuentes.json#mop_obras",
@@ -859,7 +879,7 @@
     "efectos": [
       {
         "ind": "capital",
-        "delta": 1.0
+        "delta": 2.0
       }
     ],
     "fuente": "fuentes.json#cpr_chile_2026",
@@ -877,7 +897,7 @@
     "efectos": [
       {
         "ind": "riesgo_ejecucion",
-        "delta": -1.5
+        "delta": -3.0
       }
     ],
     "fuente": "fuentes.json#cpr_chile_2026",
@@ -895,11 +915,15 @@
     "efectos": [
       {
         "ind": "capital",
-        "delta": 1.5
+        "delta": 3.0
       },
       {
         "ind": "cohesion",
-        "delta": 0.5
+        "delta": 1.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -2.0
       }
     ],
     "fuente": "fuentes.json#cpr_chile_2026",

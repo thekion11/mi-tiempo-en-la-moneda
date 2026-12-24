@@ -8,6 +8,7 @@ const RUTA := "res://data/prensa.json"
 const _NADA := {}
 
 static var _datos: Dictionary = {}
+static var _datos_es: Dictionary = {}  # el original en español (IdiomaDatos cambia _datos por su copia traducida)
 
 
 static func datos() -> Dictionary:
@@ -17,6 +18,15 @@ static func datos() -> Dictionary:
 		if d is Dictionary:
 			_datos = d
 	return _datos
+
+
+static func datos_es() -> Dictionary:
+	## data/prensa.json en español, sin la copia traducida: para textos que entran al estado de la partida (no cambian con el idioma).
+	if _datos_es.is_empty() and FileAccess.file_exists(RUTA):
+		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(RUTA))
+		if d is Dictionary:
+			_datos_es = d
+	return _datos_es
 
 
 static func medio(id: String) -> Dictionary:
@@ -73,7 +83,7 @@ static func titular(t: Dictionary, estilo: String) -> String:
 		rt = "«%s»" % rt  # título de una ley o de un evento en medio de la frase: entre comillas, como en la prensa
 	s = s.replace("{ref}", rt).replace("{cifra}", cifra(float(t.get("cifra", 0.0)), r))
 	s = s.replace("{cat}", String(datos().get("categorias", _NADA).get(String(t.get("cat", "")), "")))
-	return _mayuscula(s)
+	return _mayuscula(TextoEs.contraer(s))
 
 
 static func columna(c: Dictionary) -> Dictionary:
@@ -85,7 +95,8 @@ static func columna(c: Dictionary) -> Dictionary:
 	var tits: Array = col.get("titulo", _NADA).get(String(c["tono"]), [""])
 	var cuerpos: Array = col.get("cuerpo", _NADA).get(String(c["tono"]), [""])
 	var h := int(c["h"])
-	return {"titulo": _mayuscula(String(tits[h % tits.size()]).replace("{tema}", tema)), "cuerpo": _mayuscula(String(cuerpos[(h / 7) % cuerpos.size()]).replace("{tema}", tema)), "tema": tema}
+	return {"titulo": _mayuscula(TextoEs.contraer(String(tits[h % tits.size()]).replace("{tema}", tema))),
+		"cuerpo": _mayuscula(TextoEs.contraer(String(cuerpos[(h / 7) % cuerpos.size()]).replace("{tema}", tema))), "tema": tema}  # «de el gabinete» -> «del gabinete»
 
 
 static func encuestadora(id: String) -> Dictionary:
@@ -101,3 +112,8 @@ static func tema(id: String) -> String:
 static func cadencia(n: int) -> String:
 	## «semanal», «quincenal» o «mensual».
 	return String(datos().get("cadencias", _NADA).get(str(n), "cada %d semanas" % n))
+
+
+static func tema_original(id: String) -> String:
+	## Nombre del tema en el español de data/prensa.json, aunque el juego esté en otro idioma (lo que se guarda en el estado no cambia con el idioma).
+	return String(datos_es().get("temas", _NADA).get(id, id))

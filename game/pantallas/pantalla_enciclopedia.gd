@@ -336,7 +336,7 @@ func _mosaico(id: String, nombre: String, icono: String) -> Button:
 	var b := PiezasEnciclopedia.mosaico(id, nombre, icono, linea, avance)
 	b.pressed.connect(func() -> void:
 		if id == "finales":
-			add_child(GaleriaFinales.crear(cat.leyes))
+			add_child(GaleriaFinales.crear(cat.leyes, cat.vida))
 		else:
 			ir_a(id))
 	return b

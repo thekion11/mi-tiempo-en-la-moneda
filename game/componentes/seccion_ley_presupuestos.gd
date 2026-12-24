@@ -18,7 +18,7 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 	col.name = "LeyPresupuestos"
 	if not bool(v["abierta"]):
 		col.add_child(Tema.etiqueta("Ley de Presupuestos", 15, Tema.TEXTO, true))
-		col.add_child(Tema.etiqueta("El proyecto se presenta cada año desde la semana del 30 de septiembre, con 60 días para que el Congreso lo despache (Art. 67 CPR).", 11, Tema.TEXTO_SUAVE))
+		col.add_child(Plegable.con_fuente("El proyecto se presenta cada año desde la semana del 30 de septiembre, con 60 días para que el Congreso lo despache (Art. 67 CPR).", 11))  # R2: cita en «Fuente»
 		return FilasUI.tarjeta(col, Tema.PANEL, Color(0, 0, 0, 0))
 	var anio := int(v["anio"])
 	col.add_child(Tema.etiqueta(Idioma.t("Ley de Presupuestos %d") % (anio + 1), 15, Tema.TEXTO, true))

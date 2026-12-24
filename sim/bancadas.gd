@@ -241,8 +241,8 @@ func proyecto(carta_id: String) -> Dictionary:
 func recargo(p: Dictionary) -> float:
 	## Fracción de cada cámara que la urgencia le resta al proyecto (solo los de la agenda llevan urgencia).
 	if not p.has("urgencia"):
-		return 0.0
-	return float((_ref.get_ref() as MotorTurno).agenda.urgencia(String(p["urgencia"])).get("recargo_votos", 0.0)) + float(p.get("recargo_extra", 0.0))
+		return float(p.get("rt", 0.0))  # r17: recargo de la tabla del Congreso (informe de la comisión, urgencias, abuso)
+	return float((_ref.get_ref() as MotorTurno).agenda.urgencia(String(p["urgencia"])).get("recargo_votos", 0.0)) + float(p.get("recargo_extra", 0.0)) + float(p.get("rt", 0.0))
 
 
 func negociables() -> Array[Dictionary]:

@@ -88,10 +88,14 @@ func procesar_semana() -> Array[Dictionary]:
 	ocurridos.append_array(_m.mod.debate.eventos_semana(ocurridos))  # debates televisados (tienen fecha)
 	ocurridos.append_array(_m.mod.eventos_congreso())  # promesas a las bancadas y plebiscito (tienen fecha)
 	if _m.estado.etapa == "gobierno":  # ritmo compartido (sim/ritmo_eventos.gd): lo urgente gasta fichas; agendas, voces y azar se turnan un cupo
-		var urgentes := _m.mod.sala.eventos_semana() + _m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana() + _m.mod.tension.eventos_semana()  # sala de crisis, arcos del elenco, crisis de gabinete y ultimátums de la coalición
-		urgentes.append_array(_m.mod.exterior.cumbres_semana())  # cumbres APEC, Alianza del Pacífico y Mercosur: con fecha, pero gastan ficha
-		ocurridos.append_array(urgentes)
-		ocurridos.append_array(ritmo.cupo(ocurridos, urgentes, grupo))
+		var urgentes := _m.mod.sala.eventos_semana() + _m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana()  # sala de crisis, arcos del elenco y crisis de gabinete
+		var choques := _m.mod.choques.eventos_semana()  # choques entre ministros (r12): portazos y salidas; no gastan fichas (el choque nuevo, abajo)
+		var cobrar := urgentes + _m.mod.tension.eventos_semana()  # + ultimátums de la coalición
+		cobrar.append_array(_m.mod.movil.eventos_semana() + _m.mod.casos.eventos_semana())  # movilizaciones de gremios y casos de corrupción (r14)
+		cobrar.append_array(_m.mod.exterior.cumbres_semana())  # cumbres APEC, Alianza del Pacífico y Mercosur: con fecha, pero gastan ficha
+		ocurridos.append_array(urgentes + choques + cobrar.slice(urgentes.size()))  # mismo orden que antes: sala, arcos, crisis, choques, tensión, movilizaciones, casos, cumbres
+		ocurridos.append_array(_m.mod.choques.abrir_semana(ocurridos))  # un choque nuevo solo en una semana sin otro evento de pantalla y con ficha (va antes de lo opcional del cupo)
+		ocurridos.append_array(ritmo.cupo(ocurridos, cobrar, grupo))
 	else:
 		ocurridos.append_array(_m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana())
 		var elegido := director.elegir_evento(grupo)
@@ -100,6 +104,8 @@ func procesar_semana() -> Array[Dictionary]:
 	ocurridos.append_array(_m.mod.cadena.eventos_semana(ocurridos))  # cadena nacional ofrecida (mira los hechos de la semana)
 	if _m.estado.etapa == "gobierno":
 		ritmo.cerrar_semana(ocurridos)
+	for e in ocurridos:
+		TextoEs.contraer_evento(e)  # «de el terremoto» -> «del terremoto» en todo lo armado con plantillas (R1-contenido)
 	return ocurridos
 
 
@@ -155,7 +161,7 @@ func _cumplir_pendientes() -> Array[Dictionary]:
 		if String(p["tipo"]) == "efecto":
 			for ef in p["efectos"]:
 				_m.fx.aplicar_efecto(ef, 1.0, "")
-			res.append({"id": "dif_" + String(p["origen"]), "titulo": _titulo_consecuencia(String(p["origen"])), "descripcion": String(p.get("texto", "")), "hora": "09:00", "votacion": null, "efectos": p["efectos"], "menor": bool(p.get("carta", false))})
+			res.append({"id": "dif_" + String(p["origen"]), "titulo": _titulo_consecuencia(String(p["origen"])), "descripcion": _m.mod.ecos.texto(p) if bool(p.get("carta", false)) else String(p.get("texto", "")), "hora": "09:00", "votacion": null, "efectos": p["efectos"], "menor": bool(p.get("carta", false))})
 			_m.estado.registrar_accion("consecuencia", {"origen": p["origen"]}, true)
 		else:
 			_indice()
@@ -215,6 +221,8 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 		res["historia"] = evt["historia"]
 	if bool(evt.get("memoria", false)):
 		res["memoria"] = true  # aviso de memoria (EscenarioEventos): las redes, la cadena nacional, la prensa y el noticiero no lo usan
+		res["fuente"] = String(evt.get("fuente", ""))  # R1-dictadura: la hoja de memoria muestra la fuente y la fecha real (solo salida)
+		res["fecha_real"] = String((evt.get("meta", {}) as Dictionary).get("fecha_real", "")) if evt.get("meta") is Dictionary else ""
 	var v: Variant = evt.get("votacion", null) if not _m.legal.sin_congreso() else null  # sin Congreso (EscenarioCamaras): rige como decreto
 	if v != null and String(v.get("modo", "")) == "acusacion":  # §FB #110: acusación constitucional (Cámara: ¿ha lugar?; Senado como jurado)
 		var ac := _m.legal.acusacion(_m.estado, v["quorum_camara"], v["quorum_senado"], float(v.get("recargo_votos", 0.0)))
@@ -231,7 +239,7 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 		if not bool(voto["aprobada"]):
 			_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["congreso"]["penal_capital_rechazo"]))
 		elif bool(tc["cae"]):
-			_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["tc"]["capital_perdido_si_cae"]))
+			_m.mod.sistemas.cae_tc()  # §R12: capital y aprobación (sim/sistemas_r8.gd)
 	if v != null:
 		res["votacion"]["oficialismo"] = _m.legal.oficialismo(_m.estado)  # §FB #65: el hemiciclo marca los asientos del gobierno
 	if aplicar and opciones == null:
@@ -248,10 +256,11 @@ func relacion_exterior(iso: String, base: float) -> float:
 	## Relación con un país vecino: valor base (data/vecinos.json) + efecto de los eventos «vecino» ya ocurridos en la partida (sin estado nuevo).
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var rel := base
-	for evt in _m.catalogo_eventos:
-		if String(evt.get("pais", "")) == iso and _m.estado.eventos_ocurridos.has(String(evt["id"])):
-			rel += float(evt.get("relacion_delta", 0.0))
-	for g in gestiones_exteriores().get(iso, []):
+	var ocu := _m.estado.eventos_ocurridos
+	for ev in gest.eventos_de(_m.catalogo_eventos, iso):  # los eventos de ese país, en el orden del catálogo (GestionesExteriores)
+		if ocu.has(ev[0]):
+			rel += ev[1]
+	for g in gest.gestiones(_m).get(iso, []):
 		rel += float(g["relacion"])
 	rel += _m.mod.vecinas.delta_relacion(iso)  # elecciones vecinas ya ocurridas (§EE)
 	rel += _m.mod.exterior.delta_relacion(iso)  # tensiones, tratados y cumbres con los vecinos (15-dic-2026)
@@ -260,28 +269,24 @@ func relacion_exterior(iso: String, base: float) -> float:
 
 func gestiones_exteriores() -> Dictionary:
 	## PR-06: cartas de política exterior jugadas en la partida, por país: {iso: [{carta, titulo, relacion, turno}]}. Sirve para
-	## la relación con el vecino y para los pines del mapa del continente. Se deriva del registro de acciones (sin estado nuevo).
-	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
-	var res := {}
-	for a in _m.estado.registro_acciones:
-		if String(a["tipo"]) != "carta":
-			continue
-		var c: Dictionary = _m._cartas_por_id.get(String(a["detalle"]["id"]), {})
-		if not c.has("exterior"):
-			continue
-		var iso := String(a["detalle"].get("pais", c["exterior"]["pais"]))  # §EE: arrastrada sobre otro país del mapa
-		var lista: Array = res.get(iso, [])
-		lista.append({"carta": String(c["id"]), "titulo": String(c["titulo"]), "relacion": float(c["exterior"]["relacion"]), "turno": int(a["turno"])})
-		res[iso] = lista
-	return res
+	## la relación con el vecino y para los pines del mapa del continente. Se deriva del registro de acciones (sin estado nuevo), poniéndose
+	## al día solo con las acciones nuevas (GestionesExteriores, §R12-R14 rendimiento). Solo lectura.
+	return gest.gestiones(_ref.get_ref() as MotorTurno)
+
+
+var gest := GestionesExteriores.new()  # cachés de gestiones_exteriores y relacion_exterior (no es estado)
 
 
 func decidir(evento_id: String, idx: int) -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Responde a un evento con opciones (no gasta movimientos): aplica los efectos de la opción y queda registrado para el replay.
 	if evento_id.begins_with("pjp_"): return _m.mod.profundidad.decidir(evento_id, idx)  # arcos de los personajes (sim/arcos_personajes.gd)
+	if evento_id.begins_with("chq_"): return _m.mod.choques.decidir(evento_id, idx)  # choques entre ministros (sim/choques_ministros.gd)
+	if evento_id.begins_with("mov_"): return _m.mod.movil.decidir(evento_id, idx)  # movilizaciones de gremios (sim/movilizaciones.gd)
+	if evento_id.begins_with("caso_"): return _m.mod.casos.decidir(evento_id, idx)  # casos de corrupción (sim/casos_corrupcion.gd)
 	if evento_id.begins_with("vrg_"): return _m.mod.voz.decidir(evento_id, idx)  # voces regionales (sim/voz_regional_eventos.gd)
 	if evento_id.begins_with("exg_"): return _m.mod.exterior.decidir(evento_id, idx)  # incidentes y cumbres con los vecinos (sim/motor_exterior.gd)
+	if evento_id.begins_with(CampanaDecisiones.PREFIJO): return _m.mod.campana_dec.decidir(evento_id, idx)  # decisiones de campaña (§R9)
 	_indice()
 	var evt: Dictionary = _por_id.get(evento_id, {})
 	if evt.is_empty() or not evt.has("opciones") or not _m.estado.eventos_ocurridos.has(evento_id):
@@ -430,4 +435,4 @@ func _titulo_consecuencia(origen: String) -> String:
 		_indice()
 		t = String(_por_id.get(origen, {}).get("titulo", ""))
 	var n := int(_m.catalogo_leyes["director_eventos"]["largo_titulo_consecuencia"])
-	return "Consecuencia: «%s»" % (t if t.length() <= n else t.left(n - 1) + "…") if t != "" else "Consecuencia de tu decisión"
+	return "Consecuencia: «%s»" % TextoEs.recortar(t, n) if t != "" else "Consecuencia de tu decisión"  # corte por palabra (R1-contenido)

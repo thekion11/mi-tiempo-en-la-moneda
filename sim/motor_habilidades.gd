@@ -7,6 +7,9 @@ extends RefCounted
 ## Estado: estado.extra["habilidad"] = {nodos: [ids comprados], hitos: {ciclo: n}}; se crea solo al comprar o al alcanzar un hito.
 ## Los puntos ganados no se guardan: se recalculan de estado.carrera + hitos. Cada compra u «olvidar» es una entrada «ext» (módulo «habilidad»).
 ## Cifras en data/leyes.json › puntos_habilidad.
+## §R14 (dueño, 23-dic-2026: «el arbol de habiliades ... merecen mas profunidad, poder hacer qe el persoanje pueda ser maxiado»): nivel 5 de
+## maestría con poderes, sinergias, requisitos de carrera (req_cond), Prócer (sin_exclusion, tope_extra), habilidad oculta (HabilidadMaestria)
+## y puntos por semestre brillante. Gancho para el modo carrera (PR #264): fijar_externos(fuente, n) suma puntos de otra fuente.
 
 var _ref: WeakRef
 var m: MotorTurno:
@@ -27,8 +30,11 @@ func _cfg() -> Dictionary:
 	return _cfg_c
 
 
+const _SIN_EXT := {"nodos": [], "hitos": {}}  # = estado.extra.habilidad antes de la primera compra o hito (solo lectura: _asegurar crea el propio)
+
+
 func _ext() -> Dictionary:
-	return (_ref.get_ref() as MotorTurno).estado.extra.get("habilidad", {"nodos": [], "hitos": {}})
+	return (_ref.get_ref() as MotorTurno).estado.extra.get("habilidad", _SIN_EXT)  # sin armar un diccionario nuevo en cada llamada (§R12-R14 rendimiento)
 
 
 func _asegurar() -> Dictionary:
@@ -63,8 +69,10 @@ func hitos_actuales() -> int:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var total := _m.estado.promesas_campana.size()
-	if c.is_empty() or _m.estado.etapa != "gobierno" or total == 0:
+	if c.is_empty() or _m.estado.etapa != "gobierno":
 		return 0
+	if total == 0:
+		return _semestres_y_brillo(_m, c)
 	var cumplidas := 0  # = total - promesas_pendientes().size(), sin armar el arreglo (§EX)
 	for p in _m.estado.promesas_campana:
 		if bool(p.get("cumplida", false)):
@@ -74,7 +82,28 @@ func hitos_actuales() -> int:
 	for u in c["umbrales_hito"]:
 		if prop >= float(u):
 			n += int(c["por_hito"])
-	return mini(n, int(c["tope_hitos_mandato"]))
+	return mini(n, int(c["tope_hitos_mandato"])) + _semestres_y_brillo(_m, c)
+
+
+func _semestres_y_brillo(_m: MotorTurno, c: Dictionary) -> int:
+	## = puntos_semestres() + puntos_brillo() en gobierno, sin resolver de nuevo el motor ni la configuración (§R12-R14 rendimiento).
+	var n := 0
+	if c.has("semanas_semestre"):
+		n = mini(_m.estado.turno_actual / int(c["semanas_semestre"]), int(c["tope_semestres_mandato"])) * int(c["por_semestre"])
+	var sb: Dictionary = c.get("semestre_brillante", _VACIO)
+	if not sb.is_empty():
+		var br: Array = _m.estado.extra.get("habilidad", _SIN_EXT).get("brillo", _VACIO).get(str(_m.estado.ciclo), _VACIA)
+		n += mini(br.size(), int(sb["tope_mandato"])) * int(sb["por_semestre"])
+	return n
+
+
+func puntos_semestres() -> int:
+	## §R8: puntos por semestre de gobierno cumplido (por_semestre cada semanas_semestre semanas, con tope por mandato).
+	var _m: MotorTurno = _ref.get_ref()
+	var c := _cfg()
+	if not c.has("semanas_semestre") or _m.estado.etapa != "gobierno":
+		return 0
+	return mini(_m.estado.turno_actual / int(c["semanas_semestre"]), int(c["tope_semestres_mandato"])) * int(c["por_semestre"])
 
 
 func puntos_hitos() -> int:
@@ -87,8 +116,41 @@ func puntos_hitos() -> int:
 
 
 func puntos_ganados() -> int:
-	## Total de puntos ganados en la carrera (legado + hitos).
-	return puntos_legado() + puntos_hitos()
+	## Total de puntos ganados en la carrera (legado + hitos + puntos de otras fuentes, §R14).
+	return puntos_legado() + puntos_hitos() + puntos_externos()
+
+
+func puntos_externos() -> int:
+	## §R14, gancho para el modo carrera (PR #264): puntos que otra parte del juego fijó con fijar_externos.
+	var suma := 0
+	var ex: Dictionary = _ext().get("externos", _VACIO)
+	for k in ex:
+		suma += int(ex[k])
+	return suma
+
+
+func fijar_externos(fuente: String, n: int) -> void:
+	## §R14: fija (no suma) los puntos que da una fuente externa al árbol, p. ej. fijar_externos("carrera", 3). Idempotente: el replay puede
+	## volver a llamarlo con el mismo valor. El llamador debe ser determinista (se reproduce con su propia entrada).
+	(_asegurar() as Dictionary).get_or_add("externos", {})[fuente] = n
+
+
+const _VACIO := {}
+const _VACIA: Array = []
+
+
+func brillo_actual() -> int:
+	## §R14: semestres de este gobierno que cerraron con la aprobación sobre semestre_brillante.umbral_aprobacion.
+	var _m: MotorTurno = _ref.get_ref()
+	return (_ext().get("brillo", _VACIO).get(str(_m.estado.ciclo), []) as Array).size()
+
+
+func puntos_brillo() -> int:
+	## §R14: puntos por semestres brillantes del gobierno en curso (por_semestre cada uno, hasta tope_mandato).
+	var sb: Dictionary = _cfg().get("semestre_brillante", _VACIO)
+	if sb.is_empty():
+		return 0
+	return mini(brillo_actual(), int(sb["tope_mandato"])) * int(sb["por_semestre"])
 
 
 func puntos_gastados() -> int:
@@ -106,14 +168,22 @@ func disponibles() -> int:
 
 func mod(clave: String) -> float:
 	## Modificador total de una clave (p. ej. "cohesion_desgaste", "cupos_tecnologia") sumando los nodos comprados. Las claves
-	## porcentuales se acotan a ±tope_mod_indicador; los cupos se suman enteros.
+	## porcentuales se acotan a ±(tope_mod_indicador + tope_extra de Prócer y Leyenda, §R14); los cupos se suman enteros.
+	var c := _cfg()
+	var suma := suma_mod(clave)
+	if clave.begins_with("cupos_"):
+		return suma
+	var tope := float(c["tope_mod_indicador"]) + suma_mod("tope_extra")
+	return clampf(suma, -tope, tope)
+
+
+func suma_mod(clave: String) -> float:
+	## Suma sin tope de una clave de mods de los nodos comprados (§R14: tope_extra, sin_exclusion, logros_sin_tope).
 	var c := _cfg()
 	var suma := 0.0
 	for id in comprados():
 		suma += float(c["nodos"][id]["mods"].get(clave, 0.0))
-	if clave.begins_with("cupos_"):
-		return suma
-	return clampf(suma, -float(c["tope_mod_indicador"]), float(c["tope_mod_indicador"]))
+	return suma
 
 
 func verificar(id: String) -> Dictionary:
@@ -124,9 +194,18 @@ func verificar(id: String) -> Dictionary:
 		return {"ok": false, "razon": "hab_invalida"}
 	if comprados().has(id):
 		return {"ok": false, "razon": "hab_ya_comprada"}
+	if bool(c["nodos"][id].get("oculto", false)) and not _m.mod.maestria.revelada():  # §R14: la habilidad oculta
+		return {"ok": false, "razon": "hab_oculta"}
 	for r in c["nodos"][id]["req"]:
 		if not comprados().has(String(r)):
 			return {"ok": false, "razon": "hab_sin_requisito"}
+	for cond in c["nodos"][id].get("req_cond", []):  # §R14: requisitos de carrera (p. ej. dos ramas hasta el nivel 4)
+		if not _m.mod.maestria.cumple(cond):
+			return {"ok": false, "razon": "hab_sin_carrera"}
+	for ex in c.get("excluyentes", []) if suma_mod("sin_exclusion") <= 0.0 else []:  # §R12: el nivel avanzado de una rama cierra el de su rival (§R14: Prócer lo abre)
+		for lado in [["a", "b"], ["b", "a"]]:
+			if (ex[lado[0]] as Array).has(id) and (ex[lado[1]] as Array).any(func(x: Variant) -> bool: return comprados().has(String(x))):
+				return {"ok": false, "razon": "hab_excluida"}
 	if _m.mod.evolucion.experiencia() < int(c["nodos"][id].get("exp_min", 0)):  # nodos de personaje (V3-23)
 		return {"ok": false, "razon": "hab_sin_experiencia"}
 	if disponibles() < int(c["nodos"][id]["costo"]):
@@ -146,7 +225,14 @@ func comprar(id: String) -> Dictionary:
 
 func _comprar(id: String) -> void:
 	(_asegurar()["nodos"] as Array).append(id)
+	_invalidar_reglas()
 	(_ref.get_ref() as MotorTurno).estado.registrar_accion("habilidad", {"accion": "comprar", "id": id})
+
+
+func _invalidar_reglas() -> void:
+	var _m: MotorTurno = _ref.get_ref()
+	if _m.mod != null and _m.mod.reglas != null:
+		_m.mod.reglas.invalidar()
 
 
 func verificar_olvidar() -> Dictionary:
@@ -170,21 +256,46 @@ func olvidar() -> Dictionary:
 
 func _olvidar() -> void:
 	(_asegurar()["nodos"] as Array).clear()
+	_invalidar_reglas()
 	(_ref.get_ref() as MotorTurno).estado.registrar_accion("habilidad", {"accion": "olvidar", "id": ""})
 
 
 func arbol() -> Array[Dictionary]:
-	## Salida para la UI: nodos con {id, rama, nombre, texto, costo, comprado, motivo} (motivo "" = se puede comprar).
+	## Salida para la UI: nodos con {id, rama, nivel, nombre, texto, costo, exp_min, comprado, motivo (""= se puede comprar), oculto (sin revelar:
+	## nombre «???» y texto de pista), faltan (nombres de los requisitos que faltan), abre (nombres de los nodos que lo piden), poder (nombre o "")}.
 	var res: Array[Dictionary] = []
 	var c := _cfg()
 	if c.is_empty():
 		return res
+	var mae := (_ref.get_ref() as MotorTurno).mod.maestria
+	var oc: Dictionary = c.get("oculta", _VACIO)
 	for id in c["nodos"]:
 		var n: Dictionary = c["nodos"][id]
 		var comp := comprados().has(id)
-		res.append({"id": id, "rama": String(n["rama"]), "nombre": String(n["nombre"]), "texto": String(n["texto"]), "costo": int(n["costo"]), "exp_min": int(n.get("exp_min", 0)),
-				"comprado": comp, "motivo": "" if comp else String(verificar(id).get("razon", ""))})
+		var tapado := bool(n.get("oculto", false)) and not mae.revelada()
+		var faltan: Array[String] = []
+		for r in n["req"]:
+			if not comprados().has(String(r)):
+				faltan.append(String(c["nodos"][r]["nombre"]))
+		var abre: Array[String] = []
+		for id2 in c["nodos"]:
+			if (c["nodos"][id2]["req"] as Array).has(id) and not bool(c["nodos"][id2].get("oculto", false)):
+				abre.append(String(c["nodos"][id2]["nombre"]))
+		res.append({"id": id, "rama": String(n["rama"]), "nivel": int(n.get("nivel", 1)), "costo": int(n["costo"]), "exp_min": int(n.get("exp_min", 0)),
+				"nombre": String(oc.get("nombre_oculto", "?")) if tapado else String(n["nombre"]), "texto": String(oc.get("pista", "")) if tapado else String(n["texto"]),
+				"oculto": tapado, "comprado": comp, "motivo": "" if comp else String(verificar(id).get("razon", "")), "faltan": faltan, "abre": abre,
+				"poder": "" if tapado or not n.has("poder") else String(n["poder"]["nombre"])})
 	return res
+
+
+func maximo() -> Dictionary:
+	## §R14: cuánto falta para el personaje maximizado: {nodos, total, puntos_faltan} (puntos que cuestan los nodos sin comprar).
+	var c := _cfg()
+	var falta := 0
+	for id in c.get("nodos", _VACIO):
+		if not comprados().has(id):
+			falta += int(c["nodos"][id]["costo"])
+	return {"nodos": comprados().size(), "total": (c.get("nodos", _VACIO) as Dictionary).size(), "puntos_faltan": falta}
 
 
 func amanecer() -> void:
@@ -193,13 +304,16 @@ func amanecer() -> void:
 	var c := _cfg()
 	if c.is_empty() or _m.estado.etapa != "gobierno":
 		return
+	if _m.estado.turno_actual > 0 and not (c.get("semestre_brillante", _VACIO) as Dictionary).is_empty() and _m.estado.turno_actual % int(c["semanas_semestre"]) == 0:
+		_brillo(c)  # solo al cerrar un semestre (las demás semanas _brillo no hace nada)
 	var h := hitos_actuales()
 	var clave := str(_m.estado.ciclo)
-	var x: Dictionary = _m.estado.extra.get("habilidad", {"nodos": [], "hitos": {}})  # = _ext(), resuelto una vez
+	var x: Dictionary = _m.estado.extra.get("habilidad", _SIN_EXT)  # = _ext(), resuelto una vez
 	if h > int(x["hitos"].get(clave, 0)):
 		x = _asegurar()
 		x["hitos"][clave] = h
 		_m.estado.registrar_accion("habilidad", {"accion": "hito", "id": clave})
+	_m.mod.maestria.amanecer()
 	if (x["nodos"] as Array).is_empty():
 		return
 	var d: Dictionary = _m.catalogo_leyes["dinamica"]
@@ -221,9 +335,25 @@ func amanecer() -> void:
 		_m.fx.sumar_ind("fiscal", float(d["regen_fiscal_semanal"]) * fis, motivo)
 
 
+func _brillo(c: Dictionary) -> void:
+	## §R14: al cerrar cada semestre de gobierno con la aprobación sobre el umbral, lo anota (una vez por semestre) en extra.habilidad.brillo.
+	var _m: MotorTurno = _ref.get_ref()
+	var sb: Dictionary = c.get("semestre_brillante", _VACIO)
+	var t := _m.estado.turno_actual
+	if sb.is_empty() or t <= 0 or t % int(c["semanas_semestre"]) != 0 or _m.estado.ind("aprobacion") < float(sb["umbral_aprobacion"]):
+		return
+	var b: Dictionary = (_asegurar() as Dictionary).get_or_add("brillo", {})
+	var lista: Array = b.get_or_add(str(_m.estado.ciclo), [])
+	var sem := t / int(c["semanas_semestre"])
+	if not lista.has(sem):
+		lista.append(sem)
+
+
 func reproducir(ent: Dictionary) -> void:
 	## Replay de una entrada «ext» del módulo habilidad.
-	if String(ent["accion"]) == "comprar" and bool(verificar(String(ent["a"]))["ok"]):
+	if String(ent["accion"]) == "poder":  # §R14
+		(_ref.get_ref() as MotorTurno).mod.maestria.reproducir(ent)
+	elif String(ent["accion"]) == "comprar" and bool(verificar(String(ent["a"]))["ok"]):
 		_comprar(String(ent["a"]))
 	elif String(ent["accion"]) == "olvidar" and bool(verificar_olvidar()["ok"]):
 		_olvidar()

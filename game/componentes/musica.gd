@@ -16,8 +16,9 @@ const PISTAS := {"campana": "musica_campana", "gobierno": "musica_gobierno", "op
 	"eleccion": "musica_eleccion", "fin": "musica_fin",  # eleccion y fin: ítem 201 (noche electoral y pantalla final)
 	"gobierno_2": "musica_gobierno_2", "gobierno_3": "musica_gobierno_3", "oposicion_2": "musica_oposicion_2",
 	"previa": "musica_previa", "fiestas": "musica_fiestas", "crisis_fiscal": "musica_crisis_fiscal",
-	"inicio": "musica_inicio", "campana_2": "musica_campana_2", "crisis": "musica_crisis", "plebiscito": "musica_plebiscito"}
-const VARIANTES := {"gobierno": ["gobierno", "gobierno_2", "gobierno_3"], "oposicion": ["oposicion", "oposicion_2"], "campana": ["campana", "campana_2"]}
+	"inicio": "musica_inicio", "campana_2": "musica_campana_2", "crisis": "musica_crisis", "plebiscito": "musica_plebiscito",
+	"gobierno_4": "musica_gobierno_4", "campana_3": "musica_campana_3", "oposicion_3": "musica_oposicion_3"}  # §R11: tools/audio/generar_musica_4.py
+const VARIANTES := {"gobierno": ["gobierno", "gobierno_2", "gobierno_3", "gobierno_4"], "oposicion": ["oposicion", "oposicion_2", "oposicion_3"], "campana": ["campana", "campana_2", "campana_3"]}
 const ROTACION := 150.0  # s: la etapa pasa a su siguiente variante en el primer llamado a etapa() tras este tiempo sonando
 const CAPAS := ["tension", "crisis", "fiestas", "plebiscito", "crisis_fiscal"]  # se ponen encima de la etapa; por prioridad, la primera manda
 const SIN_CAPAS := ["eleccion", "fin", "inicio"]  # la noche electoral, el final y el menú no ceden a ninguna capa salvo la tensión de una votación

@@ -22,8 +22,8 @@ func _init() -> void:
 		if absf(u - 50.0) >= 0.05:
 			_check(t.contains("dificultad"), "la diferencia se rotula como dificultad (%s: %s)" % [nivel, t])
 		_check(not t.contains("%"+"%") and not t.contains("{"), "sin marcadores sin reemplazar (%s)" % t)
-	_check(PantallaEleccion.nota_umbral(52.0).contains("suma 2 puntos"), "Normal: «suma 2 puntos» (%s)" % PantallaEleccion.nota_umbral(52.0))
-	_check(PantallaEleccion.nota_umbral(47.0).contains("resta 3 puntos"), "Fácil: «resta 3 puntos»")
+	_check(PantallaEleccion.nota_umbral(52.0).contains("exige 2 puntos más"), "Normal: «exige 2 puntos más» (%s)" % PantallaEleccion.nota_umbral(52.0))
+	_check(PantallaEleccion.nota_umbral(47.0).contains("exige 3 puntos menos"), "Fácil: «exige 3 puntos menos»")
 	_check(PantallaEleccion.nota_umbral(51.0).contains("1 punto "), "singular con 1 punto")
 	if _fallos == 0:
 		print("UMBRAL ROTULADO OK")

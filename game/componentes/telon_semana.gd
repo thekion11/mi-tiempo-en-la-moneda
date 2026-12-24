@@ -21,13 +21,14 @@ var al_terminar: Callable
 var guardados := 0  # movimientos guardados: un rayo por cada uno, que aparecen uno a uno
 var ahorro: String = ""  # «Guardaste 2 movimientos: esta semana tienes 7» (pedido del usuario: los movimientos se guardan)
 var motivos: Array = []  # motor.motivos_semana(): hasta 3 cambios con su causa
+var obras: String = ""  # ronda 12: lo que avanzó, cambió de etapa o se inauguró (ObrasVista.linea)
 var _panel: Control
 var _saliendo: bool = false
 
 
 static func lineas_motivos(lista: Array) -> Array[String]:
 	## «Cohesión −1,9: desgaste del gobierno» por cada fila de motor.motivos_semana() (ya viene ordenada y con 3 como máximo).
-	var nombres := {"cohesion": Idioma.t("Cohesión"), "riesgo_ejecucion": Idioma.t("Riesgo de ejecución"), "capital": Idioma.t("Capital"), "fiscal": Idioma.t("Fiscal"), "aprobacion": Idioma.t("Aprobación")}
+	var nombres := {"cohesion": Idioma.t("Cohesión"), "riesgo_ejecucion": Idioma.t("Riesgo de ejecución"), "capital": Idioma.t("Capital"), "fiscal": Idioma.t("Fiscal"), "aprobacion": RotuloIndicador.largo()}
 	var res: Array[String] = []
 	for m in lista:
 		var d := float(m["delta"])
@@ -36,7 +37,7 @@ static func lineas_motivos(lista: Array) -> Array[String]:
 
 
 static func mostrar(capa: Control, p_antes: Array, p_despues: Array, ind_antes: Dictionary, ind_despues: Dictionary, p_oposicion: bool, fin: Callable,
-		encuestas: Array = [], regiones: Array = [], semanas_campana: int = 0, p_motivos: Array = [], p_ahorro: String = "", p_guardados: int = 0) -> void:
+		encuestas: Array = [], regiones: Array = [], semanas_campana: int = 0, p_motivos: Array = [], p_ahorro: String = "", p_guardados: int = 0, p_obras: String = "") -> void:
 	## p_antes / p_despues: [título, subtítulo] de la cabecera antes y después de avanzar.
 	if not Movimiento.activo():
 		fin.call()
@@ -52,6 +53,7 @@ static func mostrar(capa: Control, p_antes: Array, p_despues: Array, ind_antes: 
 	t.motivos = p_motivos
 	t.ahorro = p_ahorro
 	t.guardados = p_guardados
+	t.obras = p_obras
 	if not encuestas.is_empty():  # solo hay encuestas en campaña y oposición
 		t.encuesta = encuestas.back()
 		t.encuesta_previa = encuestas[encuestas.size() - 2] if encuestas.size() > 1 else {}
@@ -124,7 +126,7 @@ func _ready() -> void:
 	col.add_child(filas)
 	for par in IND:
 		var k: String = "rival" if oposicion and par[0] == "fiscal" else String(par[0])
-		filas.add_child(_fila(tr("Rival") if k == "rival" else String(par[1]), float(antes.get(k, 0.0)), float(despues.get(k, 0.0)), k == "rival"))
+		filas.add_child(_fila(tr("Rival") if k == "rival" else (RotuloIndicador.largo() if k == "aprobacion" else String(par[1])), float(antes.get(k, 0.0)), float(despues.get(k, 0.0)), k == "rival"))
 	var porque := lineas_motivos(motivos)
 	if not porque.is_empty():  # la causa de cada cambio, en una línea («Cohesión −1,9: desgaste del gobierno»)
 		var pv := VBoxContainer.new()
@@ -133,6 +135,18 @@ func _ready() -> void:
 		for l in porque:
 			pv.add_child(Tema.etiqueta(l, 11, Tema.TEXTO_SUAVE, false, 600))
 		col.add_child(pv)
+	if obras != "":  # ronda 12: el avance de las obras también se cuenta al cerrar la semana
+		var fo := HBoxContainer.new()
+		fo.name = "ObrasTelon"
+		fo.add_theme_constant_override("separation", 8)
+		fo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var ic := Icono.crear("building", Tema.bien(), 16.0)
+		ic.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		fo.add_child(ic)
+		var lo := Tema.etiqueta(obras, 12, Tema.bien(), false, 600)
+		lo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		fo.add_child(lo)
+		col.add_child(fo)
 	if not encuesta.is_empty():
 		col.add_child(_bloque_encuesta())
 	elif porque.is_empty() and float(despues.get("cohesion", 0.0)) < float(antes.get("cohesion", 0.0)) - 0.5:  # el desgaste semanal (leyes.json › dinamica) no se explicaba
@@ -150,6 +164,14 @@ func _ready() -> void:
 	tw.tween_callback(_salir)
 
 
+static func texto_delta(a: float, d: float) -> String:
+	## Cambio de la semana junto a «45 → 45»: entero con signo («+2»); si el entero no cambia pero el valor sí (≥ 0,05), con un decimal («+0,4»).
+	var delta := roundi(d) - roundi(a)
+	if delta != 0:
+		return Tema.signo(float(delta))
+	return Tema.dec_signo(d - a) if absf(d - a) >= 0.05 else "="
+
+
 func _fila(nombre: String, a: float, d: float, invertido: bool) -> Control:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 10)
@@ -163,9 +185,10 @@ func _fila(nombre: String, a: float, d: float, invertido: bool) -> Control:
 	Movimiento.contar(v, roundf(d), func(x: float) -> String: return str(roundi(x)), roundf(a), 0.9, 0.45)
 	h.add_child(v)
 	var delta := roundi(d) - roundi(a)
-	var bueno := (delta > 0) != invertido
-	var txt := "=" if delta == 0 else Tema.signo(float(delta))
-	var dl := Tema.etiqueta_corta(txt, 14, Tema.TEXTO_SUAVE if delta == 0 else (Tema.bien() if bueno else Tema.mal()), true)
+	var fino := delta == 0 and absf(d - a) >= 0.05  # §R12-aprobacion: un cambio menor a un punto no se lee como «= 0» (la aprobación sí se movió)
+	var bueno := (delta > 0 or (fino and d > a)) != invertido
+	var txt := texto_delta(a, d)
+	var dl := Tema.etiqueta_corta(txt, 14, Tema.TEXTO_SUAVE if delta == 0 and not fino else (Tema.bien() if bueno else Tema.mal()), true)
 	dl.custom_minimum_size = Vector2(58, 0)
 	dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	h.add_child(dl)

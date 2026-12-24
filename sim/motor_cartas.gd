@@ -26,7 +26,7 @@ func costo_carta(carta: Dictionary, ministro_id: String = "") -> int:
 		if mi["categoria_afin"] == carta["categoria"]:
 			costo -= int(mi["reduccion_costo_pa"])
 	var mano: Dictionary = _m.catalogo_leyes["mano"]
-	return clampi(costo, int(mano["costo_min"]), int(mano["costo_max"]))  # DISENO_V2 §4: cada carta cuesta de 1 a 3 movimientos
+	return clampi(costo, int(mano["costo_min"]), int(mano["costo_max"])) + _m.mod.giras.recargo_carta(carta)  # DISENO_V2 §4: de 1 a 3 movimientos (más de gira, r13)
 
 
 func descartar_mano() -> void:
@@ -129,7 +129,7 @@ func vista_carta(idx: int, ministro_id: String = "") -> Dictionary:
 func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", delegada: bool = false) -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var e := _m.estado  # y del estado: se consulta en casi cada línea (§EX)
-	## `delegada`: la carta la ejecuta un ministro del gabinete sin gastar movimientos, pero puede salir mal (DISENO_V2 §5).
+	## `delegada`: la carta la ejecuta un ministro del gabinete por delegacion.costo_mov movimientos (menos que jugarla), pero puede salir mal (DISENO_V2 §5).
 	if not MotorTurno.ETAPAS_JUEGO.has(e.etapa):
 		return {"ok": false, "razon": "partida_terminada"}
 	if idx < 0 or idx >= e.mano.size():
@@ -144,7 +144,7 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 		var v := _m.gabinete.validar_delegacion(ministro_id)
 		if not bool(v["ok"]): return v
 	var carta: Dictionary = e.mano[idx]
-	var costo := 0 if delegada else costo_carta(carta, ministro_id)
+	var costo := int(_m.catalogo_leyes["delegacion"].get("costo_mov", 0)) if delegada else costo_carta(carta, ministro_id)  # R1-equilibrio: delegar cuesta poco, no nada
 	if costo > e.pa_actual:
 		return {"ok": false, "razon": "pa_insuficiente", "costo": costo}
 	var gob := e.etapa == "gobierno"
@@ -213,11 +213,12 @@ func _jugar_en_campana(carta: Dictionary, region_id: String) -> Dictionary:
 			ef_apr += float(ef.get("campana", ef["delta"]))  # `campana`: valor de la aprobación en campaña (independiente del alcance y del tamaño que tiene en el gobierno)
 	var ya := _m.estado.promesas_campana.any(func(p: Dictionary) -> bool: return p["carta_id"] == carta["id"])
 	var delta := maxf(float(camp["piso_aprobacion_carta"]), (float(camp["aprobacion_base_por_carta"]) + ef_apr) * float(_m._h("bono_aprobacion_promesa")))
+	delta *= AmbicionPromesas.mult_aprobacion(_m)  # §R13: promesas pequeñas, medianas o grandes
 	if ya:
 		delta *= float(_m.catalogo_leyes["repeticion_promesa"])
 	else:
 		_m.estado.promesas_campana.append({"carta_id": carta["id"], "titulo": carta["titulo"],
-				"turno": _m.estado.turno_actual, "region": region_id, "cumplida": false})
+				"turno": _m.estado.turno_actual, "region": region_id, "cumplida": false, "ambicion": AmbicionPromesas.nivel(_m)})
 	var a0 := float(_m.estado.indicadores.get("aprobacion", 0.0))
 	_m.fx.delta_aprobacion(delta, region_id, true)
 	_m.fx.anotar("aprobacion", "promesa «%s»" % String(carta["titulo"]), float(_m.estado.indicadores.get("aprobacion", 0.0)) - a0)  # panel «¿Por qué pasó esto?»: solo salida
@@ -291,7 +292,7 @@ func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: Strin
 func _consecuencias_carta(carta: Dictionary, res: Dictionary) -> void:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Cartas con riesgo (puede salir mal) o efecto a futuro (consecuencia programada): mismo modelo que las decisiones de eventos.
-	if carta.has("riesgo") and _m.rng.randf() < float(carta["riesgo"]["prob"]):
+	if carta.has("riesgo") and _m.rng.randf() < float(carta["riesgo"]["prob"]) * _m.mod.reglas.factor("riesgo_cartas"):  # §R8: compras públicas e IA
 		res["salio_mal"] = true
 		for ef in carta["riesgo"]["efectos"]:
 			_m.fx.aplicar_efecto(ef, 1.0, "")
@@ -421,14 +422,14 @@ func resolver_proyectos() -> Array[Dictionary]:
 			pendientes.append(p)
 			continue
 		var carta: Dictionary = _m._cartas_por_id[p["carta_id"]]
-		var voto := _m.legal.votar(_m.estado, String(p["tipo_ley"]), -1, 0.0, p.get("neg", _VACIO))  # votos negociados con las bancadas
+		var voto := _m.legal.votar(_m.estado, String(p["tipo_ley"]), -1, float(p.get("rt", 0.0)), p.get("neg", _VACIO))  # votos negociados con las bancadas; rt: tabla del Congreso (r17)
 		var tc := {"recurso": false, "cae": false}
 		var ok := bool(voto["aprobada"])
 		if ok:
 			tc = _m.legal.resolver_tc(String(p["tipo_ley"]))
 			ok = not bool(tc["cae"])
 			if not ok:
-				_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["tc"]["capital_perdido_si_cae"]), "el Tribunal Constitucional derribó una ley")
+				_m.mod.sistemas.cae_tc()  # §R12: capital y aprobación (sim/sistemas_r8.gd)
 		else:
 			_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["congreso"]["penal_capital_rechazo"]), "el Congreso rechazó un proyecto")
 		if ok:

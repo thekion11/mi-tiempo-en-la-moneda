@@ -190,8 +190,11 @@ func _tension(datos: Dictionary) -> void:
 	_check(String(m.mod.tension.reconciliar("liga_libertad")["razon"]) == "rencor_reciente", "la reconciliación espera")
 	_check(e.registro_acciones.any(func(a: Dictionary) -> bool: return String(a["tipo"]) == "coalicion_ruptura"), "queda la ruptura en el registro")
 	_check(apr == apr, "aprobación leída")
-	while m.mod.tension.rencor("liga_libertad") > float(t["reconciliar"]["rencor_max"]):
+	var guarda := 0
+	while m.mod.tension.rencor("liga_libertad") > float(t["reconciliar"]["rencor_max"]) and guarda < 300:
+		e.indicadores["aprobacion"] = maxf(e.ind("aprobacion"), 50.0)  # §R12: el rencor dura 104 semanas; el gobierno de prueba no debe caer mientras espera
 		m.terminar_turno()
+		guarda += 1
 	e.indicadores["capital"] = 80.0
 	var costo := m.mod.tension.costo_reconciliar("liga_libertad")
 	var rc := m.mod.tension.reconciliar("liga_libertad")
