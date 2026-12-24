@@ -2001,7 +2001,8 @@
     "fecha_corte": "2026-12-01",
     "vigencia_dias": 365,
     "es_ilustrativa": false,
-    "fecha_consulta": "2026-12-24"
+    "fecha_consulta": "2026-12-24",
+    "nota": "La página del CEP muestra los resultados como imágenes: la cifra (17 %, antes 28 %) se leyó en la nota de Emol del 1-dic-2026 sobre esta encuesta."
   },
   {
     "id": "ine_enpccl_2024",
