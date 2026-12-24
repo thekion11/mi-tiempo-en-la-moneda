@@ -4,6 +4,7 @@ extends RefCounted
 ## la afiliación y el partido (los partidos del escenario), y el partido con que se crea la partida (lleva el escenario,
 ## así el guardado y el replay lo reconstruyen). Volver al menú lo borra: una partida normal nunca hereda un escenario.
 
+static var directo := false  # «Decidir ya» (DilemaEntrada): la próxima elección entra sin pasar por afiliación ni partido
 static var elegido: Variant = null  # Dictionary del escenario o null (partida normal)
 static var _datos_base: Dictionary = {}
 static var _datos_esc: Dictionary = {}
@@ -55,7 +56,15 @@ static func abrir(main: Node) -> void:
 	p.datos = main.datos
 	p.jugar.connect(func(esc: Dictionary) -> void:
 		elegir(esc, main.datos)
-		main.mostrar_afiliacion())
+		var ya := directo and Escenario.hay(elegido)
+		directo = false
+		if ya:
+			main._iniciar_campana(InicioRapido.partido_defecto(datos(main.datos)), true)
+			if bool(main.motor.gabinete.elegir(main.motor.estado.gabinete)["ok"]):  # el gabinete que ya viene armado: directo a la decisión
+				main.guardar()
+				main.mostrar_dia()
+		else:
+			main.mostrar_afiliacion())
 	p.editar.connect(func(esc: Dictionary, origen: String) -> void: abrir_editor(main, esc, origen))
 	p.volver.connect(func() -> void: main.mostrar_afiliacion())  # se abre desde la afiliación y vuelve a ella con lo elegido
 	main._cambiar(p)

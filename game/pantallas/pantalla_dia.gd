@@ -67,7 +67,7 @@ func _ready() -> void:
 		_capa.set_meta("ancla_aviso", _mano)
 	_capa.set_meta("zona_principal", _btn_jugar)
 	if not reabrir:
-		_cola_eventos = motor.ultimos_eventos.duplicate()
+		_cola_eventos = DilemaEntrada.primero(motor.ultimos_eventos)
 	_fiscal_bajo = motor.estado.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])  # el aviso fiscal solo sale al cruzar el umbral, no al armar la pantalla
 	_refrescar()
 	PrimeraVez.callar_paneles = Tutorial.debe_mostrar() and motor.estado.etapa in ["campana", "previa"] and motor.estado.turno_actual == 1  # §R9: el primer día, una sola guía
@@ -310,7 +310,7 @@ func _resolver_eleccion() -> void:
 	accion_hecha.emit()
 	_capa.add_child(PantallaEleccion.crear(motor, datos["regiones"], regional, res, func() -> void: PantallaCongresoElecto.tras_vuelta(_capa, motor, int(res["ronda"]), func() -> void:
 		if res["electo"] or res["balotaje"]:
-			_cola_eventos = motor.ultimos_eventos.duplicate()
+			_cola_eventos = DilemaEntrada.primero(motor.ultimos_eventos)
 			_refrescar()
 			var e := motor.estado  # cambio de mando al ganar: banda presidencial antes del primer día
 			var seguir := func() -> void:
