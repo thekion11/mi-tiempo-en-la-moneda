@@ -1067,6 +1067,28 @@
 - `premiar_agenda(finales: Array[Dictionary]) -> Array[Dictionary]` — §R7: cada ley de la agenda legislativa que se promulga devuelve capital político (agenda › capital_al_promulgar): sacar adelante
 - `eventos_semana() -> Array[Dictionary]` — Avisos de la semana: choque externo, recorte obligado, crisis de deuda y aviso del legado (sin decisión; con fecha, no gastan fichas).
 
+## `Expresidente` (`sim/expresidente.gd`)
+
+- `cfg() -> Dictionary` — Sección leyes.json › expresidente ({} si no existe: la etapa no se ofrece).
+- `estado() -> Dictionary` — Estado de la etapa de este periodo ({} si no empezó).
+- `disponible() -> bool` — ¿Se ofrece la etapa? Tras un gobierno cerrado (completo o caído), fuera del modo historia y con la sección en los datos.
+- `terminada() -> bool` — ¿Ya elegiste qué ser? (la etapa quedó cerrada).
+- `esqueletos() -> Array[String]` — Lo que puede abrir una investigación: caso abierto, gobierno caído, caja en rojo y un rival fuerte.
+- `iniciar() -> Dictionary` — Abre la etapa (o la retoma si ya estaba abierta). Lee el estado final: reputación = aprobación, influencia = capital político.
+- `caminos() -> Array[String]` — Caminos abiertos este trimestre (la investigación solo con esqueletos y mientras no se cierre).
+- `candidatos() -> Array[Dictionary]` — Sucesores posibles: hasta 3 ministros de tu gabinete (su lealtad contigo pesa) y alguien del partido. [{id, nombre, piso}]
+- `pide_cierre() -> String` — Camino cuya decisión de cierre espera antes del próximo trimestre («» si ninguno).
+- `azar(sal: String) -> float` — Sorteo determinista 0..1 de la semilla, el ciclo, el trimestre y `sal` (sin tocar el RNG del motor).
+- `enfocar(camino: String, sucesor: String = "") -> Dictionary` — Juega un trimestre con ese foco (`sucesor`: a quién bendices la primera vez que eliges apoyar a un sucesor).
+- `cerrar_camino(opcion: String) -> Dictionary` — Decisión de cierre del camino pendiente (sucesor: campana / silencio; memorias: todo / prudencia; investigación: colaborar / defenderse).
+- `destinos() -> Array[Dictionary]` — Qué puedes ser al dejar La Moneda, con lo que hiciste: [{id, nombre, texto, ok, falta}] en el orden de los datos.
+- `elegir_destino(id: String) -> Dictionary` — Cierra la etapa con qué ser al dejar La Moneda (solo tras los 8 trimestres y sin cierres pendientes).
+- `vuelve() -> bool` — ¿Elegiste volver a competir? (la carrera sigue desde la pantalla del epílogo).
+- `noticia(t: int) -> Dictionary` — Qué hizo el nuevo gobierno con lo tuyo en el trimestre `t`: {texto, ley, obra} (texto de leyes.json › expresidente › noticias, con
+- `epilogo() -> Dictionary` — {titulo, lineas}: qué quedó de ti (el camino que más trabajaste y cómo cerró cada uno).
+- `static entrada_carrera(e: EstadoSimulacion, previa: String) -> Dictionary` — Fila de estado.carrera al seguir la carrera (= la de MotorMandato), con el aporte de la etapa de expresidente si la jugaste.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» de la etapa.
+
 ## `FaccionesPartido` (`sim/facciones_partido.gd`)
 
 - `cfg() -> Dictionary` — Sección leyes.json › facciones ({} si no existe: el módulo queda apagado).

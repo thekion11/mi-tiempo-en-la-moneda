@@ -192,8 +192,7 @@ func continuar_carrera(con_fecha: bool = true) -> Dictionary:
 	var postula := previa == "fin_mandato" and (_ref.get_ref() as MotorTurno).mod.reeleccion.permite_postular(); (_ref.get_ref() as MotorTurno).mod.reeleccion.al_continuar(previa)  # §R19: racha y tope
 	e.registrar_entrada("continuar", {"fecha": true} if con_fecha else {}); SucesionCarrera.al_continuar(_ref.get_ref(), con_fecha)  # §R22: sucesor y fecha
 	ActaLegado.guardar(_ref.get_ref() as MotorTurno)  # §R15: «El Chile que dejaste» (antes de cerrar el periodo: lee el estado final)
-	e.carrera.append({"ciclo": e.ciclo, "resultado": previa, "puntaje": int(e.resultado_final.get("puntaje", 0)),
-			"aprobacion": snappedf(e.ind("aprobacion"), 0.01), "turnos": e.turno_actual})
+	e.carrera.append(Expresidente.entrada_carrera(e, previa))  # §R21: con lo que sumó o restó la etapa de expresidente, si la jugaste
 	if previa == "derrota_electoral":
 		_castigo_derrota()
 	var turnos_jugados := e.turno_actual if previa == "crisis" else e.turno_actual - 1  # al caer por crisis el turno no avanzó: esa semana también se jugó

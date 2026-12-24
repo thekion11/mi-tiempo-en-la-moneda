@@ -33,6 +33,9 @@
     "datos.gd": [
       "64"
     ],
+    "expresidente.gd": [
+      "0.01"
+    ],
     "sucesion_carrera.gd": [
       "14",
       "86400"
