@@ -192,15 +192,19 @@ func _init() -> void:
 	var h2 := _secuencia(datos, 41)
 	_check(h1 == h2 and h1 != "", "misma semilla y mismas balas dan la misma huella")
 	# guardado por eventos y replay
-	var mg := AyudaTardio.crear(datos, 2026, 60, "completo", "facil")
+	var mg: MotorTurno = null
+	for semilla in [2026, 2126, 2226]:  # la primera partida que junta el capital mínimo gobernando (no toda partida lo junta sola)
+		mg = AyudaTardio.crear(datos, semilla, 60, "completo", "facil")
+		var guarda := 0
+		while mg != null and mg.estado.ind("capital") < 4.0 and guarda < 40 and mg.estado.etapa == "gobierno":
+			guarda += 1
+			mg.terminar_turno()  # sin jugar cartas el capital se recupera solo (todo queda en el historial)
+		if mg != null and mg.estado.ind("capital") >= 4.0 and mg.estado.etapa == "gobierno":
+			break
 	if mg == null:
 		print("FALLO: no se pudo armar una partida de prueba")
 		_fallos += 1
 	else:
-		var guarda := 0
-		while mg.estado.ind("capital") < 4.0 and guarda < 40 and mg.estado.etapa == "gobierno":
-			guarda += 1
-			mg.terminar_turno()  # sin jugar cartas el capital se recupera solo (todo queda en el historial)
 		_check(bool(mg.balas.usar("bala_nombramiento", -1, true)["ok"]), "nombramiento orgánico (versión reducida) en el año 2")
 		for _i in range(int(cfg["enfriamiento_semanas"]) + 1):
 			mg.terminar_turno()
