@@ -101,6 +101,9 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 		var sv := SeccionVeto.crear(motor, al_presentar)
 		if sv != null:
 			col.add_child(sv)
+	var opo := SeccionOposicion.crear(motor)  # la oposición que actúa cuando gobiernas (§C5-2): su fuerza, lo que tiene en marcha y lo que hizo
+	if opo != null:
+		col.add_child(opo)
 	if est.etapa == "gobierno":  # facultades presidenciales (balas de plata): el baúl junto a la fecha, también desde el Congreso
 		col.add_child(_boton_facultades(motor))
 		if not motor.legal.sin_congreso():

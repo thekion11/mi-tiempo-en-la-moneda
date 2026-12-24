@@ -344,7 +344,7 @@ func retomar_decisiones() -> void:
 		var id := String(evt["id"])
 		if evt.has("opciones") and int(motor.estado.eventos_ocurridos.get(id, -1)) == ahora and not motor.estado.decisiones.has(id):
 			_cola_eventos.append({"id": id, "titulo": evt["titulo"], "descripcion": evt["descripcion"], "hora": evt["hora_etiqueta"], "votacion": null, "efectos": [], "opciones": evt["opciones"]})
-	_siguiente_evento()
+	_cola_eventos.append_array(motor.mod.opos_gob.sin_responder()); _siguiente_evento()  # y la jugada de la oposición que quedó abierta (§C5-2)
 
 
 func _poner_nav(nacion: bool, activo: String = "mapa") -> void:

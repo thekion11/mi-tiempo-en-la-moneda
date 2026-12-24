@@ -59,6 +59,9 @@ static func crear(op: Dictionary, k: int, destacada: bool = false, pos: int = -1
 	fichas.add_theme_constant_override("v_separation", 4)
 	for f in efectos_resumidos(op.get("efectos", [])):
 		fichas.add_child(_ficha(String(f[0]), bool(f[1])))
+	var votos: Array = op.get("votos", [])  # jugadas de la oposición (§C5-2): votos que gana o pierde tu proyecto
+	if not votos.is_empty():
+		fichas.add_child(_ficha(Idioma.t("Votos en el Congreso %s") % ("↑" if float(votos[0]) > 0.0 else "↓"), float(votos[0]) > 0.0))
 	if fichas.get_child_count() == 0:
 		fichas.add_child(_ficha(Idioma.t("Sin cambios inmediatos"), true, true))
 	v.add_child(fichas)

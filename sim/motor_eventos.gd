@@ -89,6 +89,7 @@ func procesar_semana() -> Array[Dictionary]:
 	ocurridos.append_array(_m.mod.eventos_congreso())  # promesas a las bancadas y plebiscito (tienen fecha)
 	if _m.estado.etapa == "gobierno":  # ritmo compartido (sim/ritmo_eventos.gd): lo urgente gasta fichas; agendas, voces y azar se turnan un cupo
 		var urgentes := _m.mod.sala.eventos_semana() + _m.mod.profundidad.eventos_semana() + _m.mod.crisis_gab.eventos_semana() + _m.mod.tension.eventos_semana()  # sala de crisis, arcos del elenco, crisis de gabinete y ultimátums de la coalición
+		urgentes.append_array(_m.mod.opos_gob.eventos_semana(ocurridos + urgentes if not urgentes.is_empty() else ocurridos))  # jugadas de la oposición (§C5-2)
 		urgentes.append_array(_m.mod.exterior.cumbres_semana())  # cumbres APEC, Alianza del Pacífico y Mercosur: con fecha, pero gastan ficha
 		ocurridos.append_array(urgentes)
 		ocurridos.append_array(ritmo.cupo(ocurridos, urgentes, grupo))
@@ -279,6 +280,7 @@ func decidir(evento_id: String, idx: int) -> Dictionary:
 	if evento_id.begins_with("pjp_"): return _m.mod.profundidad.decidir(evento_id, idx)  # arcos de los personajes (sim/arcos_personajes.gd)
 	if evento_id.begins_with("vrg_"): return _m.mod.voz.decidir(evento_id, idx)  # voces regionales (sim/voz_regional_eventos.gd)
 	if evento_id.begins_with("exg_"): return _m.mod.exterior.decidir(evento_id, idx)  # incidentes y cumbres con los vecinos (sim/motor_exterior.gd)
+	if evento_id.begins_with(OposicionGobierno.PREFIJO): return _m.mod.opos_gob.decidir(evento_id, idx)  # jugadas de la oposición (§C5-2)
 	if evento_id.begins_with(CampanaDecisiones.PREFIJO): return _m.mod.campana_dec.decidir(evento_id, idx)  # decisiones de campaña (§R9)
 	_indice()
 	var evt: Dictionary = _por_id.get(evento_id, {})

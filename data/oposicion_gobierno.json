@@ -1,0 +1,776 @@
+{
+ "nota": "Oposición que actúa cuando gobiernas (dueño, 23-dic-2026: «Las cinco, en orden»; docs/DECISIONES.md §C5-2). La lee sim/oposicion_gobierno.gd desde leyes › oposicion_gobierno. Cifras de balance ILUSTRATIVAS; las facultades (interpelar con un tercio de la Cámara, comisión investigadora con dos quintos, acusación constitucional de 10 a 20 diputados) son las de los arts. 52 y 53 de la Constitución. votos: [diputados, senadores] que gana o pierde tu proyecto. Marcas: {ley}, {cartera}, {motivo}, {area}, {n}.",
+ "fuente": "fuentes.json#cpr_chile_2026",
+ "inicio_semana": 9,
+ "cierre_semanas": 6,
+ "hora": "10:30",
+ "fuerza": {
+  "base": 44,
+  "por_escanos": 60,
+  "escanos_centro": 0.5,
+  "por_aprobacion": 0.7,
+  "aprobacion_centro": 45,
+  "por_relacion": 0.35,
+  "relacion_centro": 45,
+  "por_racha": 6,
+  "min": 5,
+  "max": 95
+ },
+ "intervalo": {
+  "suave": 14,
+  "duro": 8,
+  "azar": 3
+ },
+ "reintento": 1,
+ "repetir_semanas": 40,
+ "peso_repetida": 0.1,
+ "escalada_semanas": 26,
+ "omision": {
+  "efectos": [
+   {
+    "ind": "aprobacion",
+    "delta": -1
+   }
+  ],
+  "relacion": -3,
+  "semanas": 3
+ },
+ "historial": 6,
+ "aviso_semanas": 3,
+ "relacion_personal": 2.0,
+ "quorum_acusacion": {
+  "camara": {
+   "regla": "mayoria",
+   "base_quorum": "presentes"
+  },
+  "senado": {
+   "regla": "mayoria",
+   "base_quorum": "en_ejercicio"
+  }
+ },
+ "replicas": {
+  "cede": [
+   "Con gestos así se puede conversar.",
+   "Lo voy a contar tal como fue.",
+   "Bien. Esta vez me voy con algo en la mano."
+  ],
+  "firme": [
+   "Entonces nos vemos en la votación.",
+   "Quedó todo grabado, por si acaso.",
+   "No esperaba otra cosa."
+  ],
+  "gana": [
+   "Se lo advertimos con tiempo.",
+   "Esta la ganamos nosotros.",
+   "La próxima vez, conteste el teléfono."
+  ]
+ },
+ "niveles": [
+  {
+   "desde": 0,
+   "nombre": "Dividida"
+  },
+  {
+   "desde": 35,
+   "nombre": "Atenta"
+  },
+  {
+   "desde": 55,
+   "nombre": "Fuerte"
+  },
+  {
+   "desde": 75,
+   "nombre": "A la ofensiva"
+  }
+ ],
+ "areas": {
+  "salud": "salud",
+  "educacion": "educación",
+  "seguridad": "seguridad",
+  "vivienda": "vivienda",
+  "social": "protección social",
+  "transportes": "transporte",
+  "energia": "energía",
+  "medioambiente": "medio ambiente"
+ },
+ "carteras": {
+  "min_interior": "Interior",
+  "min_exteriores": "Relaciones Exteriores",
+  "min_defensa": "Defensa",
+  "min_hacienda": "Hacienda",
+  "min_segegob": "la Secretaría General de Gobierno",
+  "min_economia": "Economía",
+  "min_social": "Desarrollo Social",
+  "min_educacion": "Educación",
+  "min_justicia": "Justicia",
+  "min_trabajo": "Trabajo",
+  "min_obras": "Obras Públicas",
+  "min_salud": "Salud",
+  "min_vivienda": "Vivienda",
+  "min_agricultura": "Agricultura",
+  "min_mineria": "Minería",
+  "min_transportes": "Transportes",
+  "min_bienes": "Bienes Nacionales",
+  "min_energia": "Energía",
+  "min_ambiente": "Medio Ambiente",
+  "min_segpres": "la Secretaría de la Presidencia",
+  "min_deporte": "Deporte",
+  "min_mujer": "la Mujer",
+  "min_cultura": "Culturas",
+  "min_ciencia": "Ciencia",
+  "min_seguridad": "Seguridad"
+ },
+ "motivos": [
+  {
+   "id": "escandalo",
+   "texto": "Todavía se habla del escándalo que hubo ahí.",
+   "semanas": 16
+  },
+  {
+   "id": "riesgo",
+   "texto": "Las obras se atrasan y nadie explica por qué.",
+   "ind": "riesgo_ejecucion",
+   "sobre": 45,
+   "ministerio": "min_obras"
+  },
+  {
+   "id": "fiscal",
+   "texto": "Dicen que la caja del Estado se está vaciando.",
+   "ind": "fiscal",
+   "bajo": 28,
+   "ministerio": "min_hacienda"
+  },
+  {
+   "id": "viviendas",
+   "texto": "Se entregan menos viviendas de las que hacen falta.",
+   "ind": "viviendas_anio",
+   "bajo": 42000,
+   "ministerio": "min_vivienda"
+  },
+  {
+   "id": "olvido",
+   "texto": "En todo tu gobierno no has jugado ni una sola medida de esa área.",
+   "desde_turno": 24,
+   "categorias": {
+    "salud": "min_salud",
+    "seguridad": "min_seguridad",
+    "educacion": "min_educacion",
+    "transportes": "min_transportes",
+    "vivienda": "min_vivienda",
+    "social": "min_social"
+   }
+  },
+  {
+   "id": "demora",
+   "texto": "Alegan que las respuestas tardan meses en llegar.",
+   "ministerios": [
+    "min_salud",
+    "min_educacion",
+    "min_seguridad",
+    "min_transportes",
+    "min_trabajo"
+   ]
+  }
+ ],
+ "acciones": {
+  "alternativa": {
+   "nombre": "Proyecto alternativo",
+   "lider": "echeverria",
+   "peso": 2,
+   "fuerza_min": 0,
+   "fuerza_max": 100,
+   "requiere": [
+    "proyecto"
+   ],
+   "titulo": [
+    "La oposición presenta su propio proyecto",
+    "Un proyecto rival entra al Congreso"
+   ],
+   "descripcion": [
+    "Frente a «{ley}», la oposición ingresa su versión y pide discutir las dos juntas. Si la suya gusta más, tu proyecto pierde votos.",
+    "La oposición dice que «{ley}» se queda corta y presenta una alternativa. Ya sale en todos los noticieros."
+   ],
+   "linea": [
+    "No venimos a frenar. Venimos con una idea mejor y con los votos.",
+    "Lea los dos proyectos en voz alta y dígame cuál se entiende.",
+    "Si no aceptan cambios, votamos el nuestro."
+   ],
+   "opciones": {
+    "sumar": {
+     "texto": "Incorporar una parte de su propuesta",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -2
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ],
+     "relacion": 6,
+     "escala": 0.85,
+     "votos": [
+      9,
+      3
+     ]
+    },
+    "defender": {
+     "texto": "Defender tu proyecto tal como está",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": -2
+      }
+     ],
+     "relacion": -3,
+     "votos": [
+      -4,
+      -1
+     ]
+    },
+    "debatir": {
+     "texto": "Comparar los dos proyectos frente a las cámaras",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1.5
+      }
+     ],
+     "relacion": -1,
+     "votos": [
+      6,
+      2
+     ],
+     "riesgo": {
+      "prob": 0.4,
+      "por_fuerza": 0.2,
+      "votos": [
+       -14,
+       -5
+      ],
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3.5
+       }
+      ]
+     }
+    }
+   }
+  },
+  "investigadora": {
+   "nombre": "Comisión investigadora",
+   "lider": "antileo",
+   "peso": 2,
+   "fuerza_min": 25,
+   "fuerza_max": 100,
+   "requiere": [
+    "ministerio"
+   ],
+   "camara": [
+    2,
+    5
+   ],
+   "titulo": [
+    "Crean una comisión investigadora sobre {cartera}",
+    "La Cámara investigará a {cartera}"
+   ],
+   "descripcion": [
+    "Dos quintos de la Cámara bastan para crear una comisión especial investigadora, y la oposición los tiene. {motivo} El informe llega en {n} semanas.",
+    "La oposición reunió las firmas y la comisión ya tiene sala y horario. {motivo} En {n} semanas entrega su informe."
+   ],
+   "linea": [
+    "Si está todo en orden, no van a tener problema en mostrarlo.",
+    "Pedimos los documentos por las buenas tres veces. Ahora los pide la Cámara.",
+    "Tengo una lista de preguntas y mucho tiempo."
+   ],
+   "opciones": {
+    "colaborar": {
+     "texto": "Abrir los archivos y ayudar a la comisión",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -2
+      },
+      {
+       "ind": "aprobacion",
+       "delta": 0.5
+      }
+     ],
+     "relacion": 2,
+     "seguimiento": {
+      "tipo": "informe",
+      "semanas": 5,
+      "prob": 0.35
+     }
+    },
+    "auditar": {
+     "texto": "Adelantarte con una auditoría propia",
+     "efectos": [
+      {
+       "ind": "fiscal",
+       "delta": -2
+      },
+      {
+       "ind": "capital",
+       "delta": -2
+      }
+     ],
+     "relacion": 0,
+     "seguimiento": {
+      "tipo": "informe",
+      "semanas": 5,
+      "prob": 0.15
+     }
+    },
+    "resistir": {
+     "texto": "Entregar solo lo mínimo que pide la ley",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1
+      },
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      }
+     ],
+     "relacion": -4,
+     "seguimiento": {
+      "tipo": "informe",
+      "semanas": 5,
+      "prob": 0.6
+     }
+    }
+   }
+  },
+  "interpelacion": {
+   "nombre": "Interpelación",
+   "lider": "fuentealba",
+   "peso": 2,
+   "fuerza_min": 20,
+   "fuerza_max": 100,
+   "requiere": [
+    "ministerio"
+   ],
+   "camara": [
+    1,
+    3
+   ],
+   "titulo": [
+    "Interpelan a {cartera} en la Cámara",
+    "La oposición cita a {cartera}"
+   ],
+   "descripcion": [
+    "Un tercio de la Cámara citó a quien dirige {cartera}: tendrá que responder pregunta por pregunta, en vivo. {motivo}",
+    "La sesión será el martes y la televisión ya pidió espacio. Quien dirige {cartera} no puede faltar. {motivo}"
+   ],
+   "linea": [
+    "Son doce preguntas. Con una respuesta clara me conformo.",
+    "Que traiga cifras, porque yo traigo nombres.",
+    "El martes lo vemos todos, a la hora de almuerzo."
+   ],
+   "opciones": {
+    "preparar": {
+     "texto": "Preparar la sesión con todo tu equipo",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -3
+      }
+     ],
+     "relacion": 0,
+     "riesgo": {
+      "prob": 0.15,
+      "por_fuerza": 0.2,
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2
+       },
+       {
+        "ind": "cohesion",
+        "delta": -1
+       }
+      ],
+      "escala": true
+     }
+    },
+    "medidas": {
+     "texto": "Llegar con medidas concretas",
+     "efectos": [
+      {
+       "ind": "fiscal",
+       "delta": -3
+      },
+      {
+       "ind": "aprobacion",
+       "delta": 1.5
+      }
+     ],
+     "relacion": 2
+    },
+    "confiar": {
+     "texto": "Dejar que el ministerio se defienda por su cuenta",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ],
+     "relacion": 0,
+     "riesgo": {
+      "prob": 0.45,
+      "por_fuerza": 0.2,
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -2.5
+       },
+       {
+        "ind": "capital",
+        "delta": -2
+       }
+      ],
+      "escala": true
+     }
+    }
+   }
+  },
+  "acusacion": {
+   "nombre": "Acusación constitucional",
+   "lider": "fuentealba",
+   "peso": 8,
+   "fuerza_min": 45,
+   "fuerza_max": 100,
+   "requiere": [
+    "ministerio",
+    "escalada"
+   ],
+   "camara": [
+    1,
+    3
+   ],
+   "titulo": [
+    "Acusan constitucionalmente a {cartera}",
+    "Firman una acusación contra {cartera}"
+   ],
+   "descripcion": [
+    "Quince diputados firmaron la acusación tras lo que pasó en el Congreso. La Cámara vota si ha lugar y, si lo declara, el Senado resuelve como jurado. {motivo}",
+    "La oposición quiere sacar a quien dirige {cartera}. Si la Cámara y el Senado la acogen, deja el cargo de inmediato. {motivo}"
+   ],
+   "linea": [
+    "Le dimos una oportunidad de explicar. No la usó.",
+    "Esto ya no se arregla con una conferencia de prensa.",
+    "Los votos los contamos anoche. Dos veces."
+   ],
+   "opciones": {
+    "defender": {
+     "texto": "Defender el cargo voto por voto",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -6
+      }
+     ],
+     "relacion": -2,
+     "seguimiento": {
+      "tipo": "voto",
+      "semanas": 1,
+      "recargo": 0.05
+     }
+    },
+    "libertad": {
+     "texto": "Dejar que tu bancada vote en conciencia",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -2
+      }
+     ],
+     "relacion": 1,
+     "seguimiento": {
+      "tipo": "voto",
+      "semanas": 1,
+      "recargo": 0.2
+     }
+    },
+    "cambiar": {
+     "texto": "Pedir el cargo antes de la votación",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -0.5
+      },
+      {
+       "ind": "capital",
+       "delta": -2
+      }
+     ],
+     "relacion": 3,
+     "sale": true
+    }
+   }
+  },
+  "bloqueo": {
+   "nombre": "Frente común contra tu agenda",
+   "lider": "echeverria",
+   "peso": 2.5,
+   "fuerza_min": 40,
+   "fuerza_max": 100,
+   "requiere": [
+    "proyecto"
+   ],
+   "inmediato": [
+    -8,
+    -3
+   ],
+   "titulo": [
+    "La oposición se une para frenar tu agenda",
+    "Frente común en tu contra"
+   ],
+   "descripcion": [
+    "Sus partidos acordaron votar juntos contra tus proyectos. Los {n} que tienes en trámite ya perdieron votos.",
+    "Se reunieron a puerta cerrada y salieron con una sola voz: nada pasa sin conversar con ellos. Tienes {n} en trámite, y todos perdieron votos."
+   ],
+   "linea": [
+    "Hace años que no nos sentábamos juntos. Gracias por eso.",
+    "Hoy somos una sola bancada. Mañana, ya veremos.",
+    "Puede hablar con cualquiera de nosotros. La respuesta será la misma."
+   ],
+   "opciones": {
+    "mesa": {
+     "texto": "Abrir una mesa y ordenar juntos las prioridades",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -3
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ],
+     "relacion": 6,
+     "votos": [
+      8,
+      3
+     ]
+    },
+    "regiones": {
+     "texto": "Buscar votos uno por uno, con obras en regiones",
+     "efectos": [
+      {
+       "ind": "fiscal",
+       "delta": -3
+      }
+     ],
+     "relacion": -1,
+     "votos": [
+      10,
+      3
+     ]
+    },
+    "calle": {
+     "texto": "Salir a explicar tus proyectos en terreno",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      }
+     ],
+     "relacion": -4,
+     "votos": [
+      4,
+      1
+     ],
+     "riesgo": {
+      "prob": 0.4,
+      "por_fuerza": 0.25,
+      "votos": [
+       -8,
+       -3
+      ],
+      "efectos": [
+       {
+        "ind": "aprobacion",
+        "delta": -3
+       }
+      ]
+     }
+    }
+   }
+  },
+  "acuerdo": {
+   "nombre": "Oferta de acuerdo",
+   "lider": "llanquileo",
+   "peso": 2,
+   "fuerza_min": 0,
+   "fuerza_max": 100,
+   "requiere": [
+    "area"
+   ],
+   "relacion_min": 24,
+   "titulo": [
+    "La oposición te ofrece un acuerdo",
+    "Una mano tendida desde la oposición"
+   ],
+   "descripcion": [
+    "Pone votos para tus proyectos si presentas una medida de {area} antes de {n} semanas. Si das tu palabra, la van a cobrar.",
+    "Quieren mostrar que también resuelven problemas: piden una medida de {area} antes de {n} semanas y a cambio ayudan en el Congreso."
+   ],
+   "linea": [
+    "En mi región nadie pregunta de qué partido es la posta. Preguntan si abre.",
+    "Yo pongo los votos y usted pone la fecha. ¿Le parece?",
+    "Podemos pelear todo el año o sacar una cosa bien hecha."
+   ],
+   "opciones": {
+    "aceptar": {
+     "texto": "Aceptar y comprometer la medida",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": 3
+      },
+      {
+       "ind": "cohesion",
+       "delta": -2
+      }
+     ],
+     "relacion": 5,
+     "votos": [
+      8,
+      3
+     ],
+     "seguimiento": {
+      "tipo": "compromiso",
+      "semanas": 12
+     }
+    },
+    "tantear": {
+     "texto": "Aceptar los votos sin comprometer fecha",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ],
+     "relacion": -1,
+     "votos": [
+      3,
+      1
+     ]
+    },
+    "rechazar": {
+     "texto": "Seguir solo con tu programa",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 2
+      }
+     ],
+     "relacion": -5
+    }
+   }
+  }
+ },
+ "resultados": {
+  "informe_bien": {
+   "titulo": "La comisión cierra sin faltas graves en {cartera}",
+   "descripcion": "El informe propone mejoras y no culpa a nadie. La oposición guarda la carpeta y tu gobierno respira.",
+   "efectos": [
+    {
+     "ind": "aprobacion",
+     "delta": 1
+    },
+    {
+     "ind": "capital",
+     "delta": 2
+    }
+   ],
+   "relacion": 0,
+   "menor": true
+  },
+  "informe_mal": {
+   "titulo": "La comisión encuentra fallas en {cartera}",
+   "descripcion": "El informe describe controles que no se hicieron y pide responsabilidades. La oposición ya habla de una acusación constitucional.",
+   "efectos": [
+    {
+     "ind": "aprobacion",
+     "delta": -2.5
+    },
+    {
+     "ind": "capital",
+     "delta": -3
+    }
+   ],
+   "relacion": 0,
+   "menor": false,
+   "escala": true
+  },
+  "compromiso_bien": {
+   "titulo": "Cumpliste el acuerdo con la oposición",
+   "descripcion": "Presentaste la medida de {area} a tiempo. La próxima conversación parte con más confianza.",
+   "efectos": [
+    {
+     "ind": "capital",
+     "delta": 3
+    },
+    {
+     "ind": "aprobacion",
+     "delta": 1
+    }
+   ],
+   "relacion": 6,
+   "menor": true
+  },
+  "compromiso_mal": {
+   "titulo": "La oposición te cobra la palabra",
+   "descripcion": "Se cumplió el plazo y no hubo medida de {area}. Lo repiten en cada entrevista.",
+   "efectos": [
+    {
+     "ind": "capital",
+     "delta": -4
+    },
+    {
+     "ind": "aprobacion",
+     "delta": -1.5
+    }
+   ],
+   "relacion": -8,
+   "menor": false,
+   "escala": false
+  },
+  "voto": {
+   "titulo": "El Congreso vota la acusación contra {cartera}",
+   "descripcion": "La Cámara decide primero si la acusación tiene lugar (Art. 52 de la Constitución). Solo si lo declara, el Senado vota como jurado (Art. 53).",
+   "efectos": [
+    {
+     "ind": "cohesion",
+     "delta": 1
+    },
+    {
+     "ind": "aprobacion",
+     "delta": 1
+    }
+   ],
+   "efectos_culpable": [
+    {
+     "ind": "aprobacion",
+     "delta": -2
+    },
+    {
+     "ind": "capital",
+     "delta": -4
+    }
+   ],
+   "relacion": 0,
+   "menor": false
+  }
+ }
+}

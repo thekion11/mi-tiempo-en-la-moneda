@@ -2,7 +2,7 @@ class_name Datos
 extends RefCounted
 ## Carga de los JSON de data/ (única fuente de números del juego).
 
-const EN_LEYES: Array[String] = ["debate_memoria"]  # archivos que se leen dentro de leyes[<nombre>]
+const EN_LEYES: Array[String] = ["debate_memoria", "oposicion_gobierno"]  # archivos que se leen dentro de leyes[<nombre>]
 const ARCHIVOS: Array[String] = ["cartas", "eventos", "leyes", "ministros", "ideologia", "regiones", "propuestas", "fuentes", "metas", "asesores", "coalicion", "mundo", "instituciones", "empresas_estado", "subsidios", "acuerdos", "elenco_ampliado", "regiones_voz"]
 
 
@@ -71,7 +71,7 @@ static func huella(d: Dictionary) -> String:
 const SOLO_PRESENTACION: Array[String] = ["tutorial_progresivo", "desenlaces", "logros_carrera", "desafio_semanal", "compartir_final"]
 
 
-const EXTRAS: Array[String] = ["cartas_reales.json", "cartas_curadas.json", "juego_eventos_reales.json", "geo/grafo_urbano.json", "sectra_planes.json", "campana_mazo.json", "debate_memoria.json"]
+const EXTRAS: Array[String] = ["cartas_reales.json", "cartas_curadas.json", "juego_eventos_reales.json", "geo/grafo_urbano.json", "sectra_planes.json", "campana_mazo.json", "debate_memoria.json", "oposicion_gobierno.json"]
 
 
 static func clave_archivos(base: String = "res://data/") -> String:

@@ -14980,3 +14980,39 @@ msgstr "With you %d%%"
 
 msgid "Con el rival %d %%"
 msgstr "With your rival %d%%"
+
+msgid "LA OPOSICIÓN HOY"
+msgstr "THE OPPOSITION TODAY"
+
+msgid "%s · fuerza %d de 100"
+msgstr "%s · strength %d out of 100"
+
+msgid "Se debilita si subes en aprobación, la tratas mejor o sumas escaños en la Cámara."
+msgstr "It weakens if your approval rises, you treat it better or you gain seats in the lower house."
+
+msgid "Prepara algo para las próximas semanas."
+msgstr "It is preparing something for the coming weeks."
+
+msgid "Sus últimas jugadas"
+msgstr "Its latest moves"
+
+msgid "Comisión investigadora sobre %s: informe en %d sem."
+msgstr "Investigative committee on %s: report in %d wk."
+
+msgid "Prometiste una medida de %s: quedan %d sem."
+msgstr "You promised a measure on %s: %d wk. left."
+
+msgid "El Congreso vota la acusación contra %s esta semana."
+msgstr "Congress votes on the accusation against %s this week."
+
+msgid "te salió bien"
+msgstr "it went well for you"
+
+msgid "la ganó la oposición"
+msgstr "the opposition won it"
+
+msgid "quedó sin respuesta"
+msgstr "you never answered"
+
+msgid "Votos en el Congreso %s"
+msgstr "Votes in Congress %s"
