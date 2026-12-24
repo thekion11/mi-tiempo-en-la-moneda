@@ -280,7 +280,7 @@ static func nav(al_pulsar: Callable, nacion: bool = false, texto_dia: String = "
 		ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		col.add_child(ic)
 		if es_activo:
-			b.draw.connect(func() -> void: b.draw_rect(Rect2(b.size.x * 0.5 - 14.0, 0, 28, 3), Tema.ORO))
+			VidaIconos.pestana(b, ic)  # filo dorado arriba y salto del ícono
 		var l := Tema.etiqueta_corta(par[0], 11, tinta, false, 600)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		col.add_child(l)
@@ -409,11 +409,11 @@ static func pintar_chips(refs: Dictionary, est: EstadoSimulacion, fiscal_critico
 		(refs["captions"][k] as Label).text = Idioma.t("Rival") if oposicion else {"aprobacion": RotuloIndicador.corto(), "capital": Idioma.t("Capital"), "cohesion": Idioma.t("Cohes."), "fiscal": Idioma.t("Fiscal")}[k]
 		var l: Label = refs["chips"][k]
 		var nuevo := float(roundi(est.ind(ind)))
-		var previo := float(l.get_meta("valor", nuevo)) if l.get_meta("ind", ind) == ind else nuevo
-		l.set_meta("valor", nuevo)
-		l.set_meta("ind", ind)
-		Movimiento.contar(l, nuevo, func(x: float) -> String: return str(roundi(x)), previo, 0.55)  # la cifra cuenta hasta su valor
 		var chip: Control = l.get_parent().get_parent()
+		if String(l.get_meta("_cv_clave", ind)) != ind:  # el chip pasa a mostrar otro indicador: no hay variación que contar
+			CifraViva.olvidar_pendiente(chip)
+		var delta := CifraViva.cifra(l, est.ind(ind), func(x: float) -> String: return str(roundi(x)), ind)  # la cifra cuenta hasta su valor
+		var previo := float(roundi(est.ind(ind) - delta))
 		var acc := Accesible.indicador(ind, nuevo, previo)  # §R11: el lector de pantalla lee el chip con su nombre completo y cómo se movió
 		chip.accessibility_name = String(acc["nombre"])
 		chip.accessibility_description = String(acc["descripcion"])
@@ -423,18 +423,9 @@ static func pintar_chips(refs: Dictionary, est: EstadoSimulacion, fiscal_critico
 		chip.set_meta("tinta", Tema.mal() if fiscal_malo else (Tema.color_aprobacion(nuevo + 12.0) if k == "aprobacion" or oposicion else Tema.ORO))
 		if k == "fiscal":
 			chip.tooltip_text = EXPLICA_FISCAL + ((Idioma.t(" Caja fiscal bajo %d: resta aprobación cada semana.") % roundi(fiscal_critico)) if fiscal_malo else "")
-		if Movimiento.activo():
-			chip.create_tween().tween_method(func(f: float) -> void:
-				chip.set_meta("frac", f)
-				chip.queue_redraw(), float(chip.get_meta("frac")), nuevo / 100.0, 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		else:
-			chip.set_meta("frac", nuevo / 100.0)
-			chip.queue_redraw()
-		if fiscal_malo and previo >= fiscal_critico:  # mejora #53: al cruzar el umbral fiscal el chip late en rojo
-			Movimiento.latido(chip, 1.16)
-			Movimiento.destello(chip, Tema.ROJO, 1.2)
-		elif not is_equal_approx(previo, nuevo):  # el chip destella: verde si subió, coral si bajó (en «Rival», subir es malo)
-			Movimiento.destello(l.get_parent().get_parent(), Tema.bien() if (nuevo > previo) != (ind == "rival") else Tema.mal())
+		CifraViva.llenar(chip, nuevo / 100.0)
+		# El chip destella (verde si conviene, coral si no) y la variación flota a su lado; mejora #53: al cruzar el umbral fiscal late en rojo.
+		CifraViva.resaltar(chip, ind, delta, refs.get("capa", null), fiscal_malo and previo >= fiscal_critico)
 		l.add_theme_color_override("font_color", Tema.mal() if fiscal_malo else (Tema.bien() if (k == "aprobacion" and est.ind(ind) >= 50.0) else Tema.TEXTO))  # caja crítica: la cifra también en rojo (F9)
 
 

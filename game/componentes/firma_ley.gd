@@ -10,6 +10,10 @@ var progreso: float = 0.0:
 	set(v):
 		progreso = clampf(v, 0.0, 1.0)
 		queue_redraw()
+var sello: float = 0.0:  # 0..1: el timbre «PROMULGADA» cae al terminar la rúbrica
+	set(v):
+		sello = v
+		queue_redraw()
 var _puntos := PackedVector2Array()  # rúbrica normalizada (0..1 en x, -1..1 en y)
 
 
@@ -32,12 +36,20 @@ func _ready() -> void:
 		_puntos.append(Vector2(0.9 + 0.08 * sin(t * PI) - 0.8 * t, 0.55 + 0.4 * t - 0.25 * sin(t * PI)))
 	if not Movimiento.activo():
 		progreso = 1.0
+		sello = 1.0
 		return
 	var tw := create_tween()
 	tw.tween_interval(demora)
 	tw.tween_callback(func() -> void: Feedback.sonar("pluma"))  # ítem 206: la pluma suena mientras se traza la rúbrica
-	tw.tween_property(self, "progreso", 1.0, 1.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	if Movimiento.intenso():
+		tw.tween_property(self, "progreso", 1.0, 1.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	else:  # «Reducir movimiento»: la firma ya trazada aparece con un fundido, sin pluma que corre
+		tw.tween_callback(func() -> void:
+			progreso = 1.0
+			self_modulate.a = 0.0)
+		tw.tween_property(self, "self_modulate:a", 1.0, 0.4)
 	tw.tween_callback(func() -> void: Feedback.sonar("exito"))
+	tw.tween_property(self, "sello", 1.0, 0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
 
 func _draw() -> void:
@@ -59,11 +71,14 @@ func _draw() -> void:
 			var punta := trazo[trazo.size() - 1]  # la pluma: un trazo inclinado en la punta
 			draw_line(punta, punta + Vector2(10, -16), Tema.ORO, 3.0, true)
 			draw_circle(punta, 2.0, Tema.ORO)
-	if progreso >= 1.0:
-		var sello := tr("PROMULGADA")
+	if progreso >= 1.0 and sello > 0.0:
+		var timbre := tr("PROMULGADA")
 		var f2 := Tema.fuente_titulo()
-		var w := f2.get_string_size(sello, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+		var w := f2.get_string_size(timbre, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
 		var r := Rect2(Vector2(x0 + ancho - w - 14.0, 2.0), Vector2(w + 12.0, 20.0))
-		draw_rect(r, Color(Tema.bien(), 0.14))
-		draw_rect(r, Tema.bien(), false, 2.0)
-		draw_string(f2, r.position + Vector2(6.0, 15.0), tr(sello), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Tema.bien())
+		if sello < 1.0 and Movimiento.intenso():  # cae desde grande hasta su sitio
+			var e := lerpf(1.9, 1.0, sello)
+			draw_set_transform(r.get_center() * (1.0 - e), 0.0, Vector2.ONE * e)
+		draw_rect(r, Color(Tema.bien(), 0.14 * sello))
+		draw_rect(r, Color(Tema.bien(), sello), false, 2.0)
+		draw_string(f2, r.position + Vector2(6.0, 15.0), timbre, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(Tema.bien(), sello))

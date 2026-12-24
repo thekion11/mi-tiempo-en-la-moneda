@@ -17,3 +17,13 @@ static func descripcion(ev: Dictionary) -> String:
 				t = t.replace(cola, "")
 				fin += " " + Idioma.t(String(c[1])) % int(ev[String(c[0])])
 	return Idioma.t(t) + fin
+
+
+static func sublineas(ev: Dictionary) -> Array[String]:
+	## Bajo el título de un evento: la crisis larga a la que pertenece con su capítulo y cuánto dura o tarda su efecto (DuracionEfecto).
+	var res: Array[String] = []
+	if ev.has("crisis"):
+		res.append(Idioma.t("%s · capítulo %d") % [Idioma.t(String(ev["crisis"]["nombre"])), int(ev["crisis"]["capitulo"])])
+	if String(ev.get("duracion", "")) != "":
+		res.append(String(ev["duracion"]))
+	return res

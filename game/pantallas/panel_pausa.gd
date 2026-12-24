@@ -25,9 +25,12 @@ static func crear(al_opciones: Callable, al_personaje: Callable, al_menu: Callab
 	var hoja := PanelContainer.new()
 	hoja.add_theme_stylebox_override("panel", caja)
 	hoja.set_anchors_preset(Control.PRESET_CENTER)
-	var medio := minf(210.0, Disposicion.lienzo().x * 0.5 - 16.0)  # en 390 px la hoja de 420 salía por los dos bordes
-	hoja.offset_left = -medio
-	hoja.offset_right = medio
+	var ajustar := func(ancho: float) -> void:
+		var medio := minf(210.0, ancho * 0.5 - 16.0)  # en 390 px la hoja de 420 salía por los dos bordes
+		hoja.offset_left = -medio
+		hoja.offset_right = medio
+	ajustar.call(Disposicion.lienzo().x)
+	raiz.resized.connect(func() -> void: ajustar.call(raiz.size.x))  # la ventana se angosta o se ensancha con la pausa abierta
 	hoja.offset_top = -258.0
 	hoja.offset_bottom = 258.0
 	hoja.grow_vertical = Control.GROW_DIRECTION_BOTH
@@ -56,7 +59,7 @@ static func crear(al_opciones: Callable, al_personaje: Callable, al_menu: Callab
 	var glo := Tema.boton("Glosario", Tema.PANEL, Tema.TEXTO, 15, 50)  # §FB #80 y #256: términos y siglas del juego
 	glo.name = "PausaGlosario"
 	glo.pressed.connect(func() -> void: Glosario.abrir(raiz, motor.catalogo_leyes if motor != null else {}))
-	v.add_child(glo)
+	v.add_child(PantallaEnciclopedia.junto(glo, raiz))
 	var pj := Tema.boton("Tu personaje", Tema.PANEL, Tema.TEXTO, 15, 50)  # V3-20: ficha del personaje
 	pj.name = "PausaPersonaje"
 	pj.pressed.connect(func() -> void: al_personaje.call(raiz))
@@ -71,7 +74,7 @@ static func crear(al_opciones: Callable, al_personaje: Callable, al_menu: Callab
 		raiz.queue_free()
 		al_salir.call())
 	v.add_child(salir)
-	return raiz
+	return TransicionVista.subir(raiz)  # el velo se funde y la hoja sube
 
 
 static func _ver_avisos(raiz: Control, cerrar: Callable) -> void:
@@ -104,8 +107,14 @@ static func _capa_lectura(raiz: Control, lista: Control, cerrar: Callable, marca
 	sc.offset_top = Tema.margen_superior(24.0)
 	sc.offset_bottom = -76.0
 	capa.add_child(sc)
+	var hoja := raiz.get_child(1) as Control
+	var foco := raiz.get_viewport().gui_get_focus_owner() if raiz.is_inside_tree() else null
+	if foco != null and hoja.is_ancestor_of(foco):  # con el teclado, Enter seguía pulsando el botón que quedó tapado
+		foco.release_focus()
+	hoja.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
 	var volver := func() -> void:
 		capa.queue_free()
+		hoja.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
 		raiz.set_meta("atras", cerrar)
 	var atras := Tema.boton("Atrás", Tema.PANEL, Tema.TEXTO, 15, 48)
 	atras.anchor_top = 1.0
@@ -118,4 +127,5 @@ static func _capa_lectura(raiz: Control, lista: Control, cerrar: Callable, marca
 	atras.pressed.connect(volver)
 	capa.add_child(atras)
 	raiz.set_meta("atras", volver)
-	raiz.add_child(capa)
+	raiz.add_child(TransicionVista.vigilar_salida(capa))
+	TransicionVista.entrar(capa, Vector2(0.0, TransicionVista.ALZA_HOJA))

@@ -6,43 +6,43 @@
       "nivel": "facil"
     },
     "coalicion_siete": {
-      "aprobacion": 63.0,
+      "aprobacion": 65.0,
       "leyes_pct": 80.0,
       "nivel": "facil"
     },
     "congreso_fragmentado": {
-      "aprobacion": 46.0,
+      "aprobacion": 51.0,
       "leyes_pct": 36.0,
-      "nivel": "normal"
+      "nivel": "facil"
     },
     "dos_bloques": {
-      "aprobacion": 60.0,
+      "aprobacion": 53.0,
       "leyes_pct": 91.0,
       "nivel": "facil"
     },
     "presidente_sin_mayoria": {
-      "aprobacion": 52.0,
+      "aprobacion": 55.0,
       "leyes_pct": 54.0,
       "nivel": "facil"
     },
     "regiones_primero": {
-      "aprobacion": 49.0,
-      "leyes_pct": 59.0,
-      "nivel": "normal"
+      "aprobacion": 53.0,
+      "leyes_pct": 60.0,
+      "nivel": "facil"
     },
     "sin_el_centro": {
-      "aprobacion": 56.0,
+      "aprobacion": 52.0,
       "leyes_pct": 51.0,
       "nivel": "facil"
     }
   },
   "gobiernos": {
     "gob_aguirre_cerda_1938": {
-      "aprobacion": 59,
+      "aprobacion": 63,
       "nivel": "facil"
     },
     "gob_alessandri_1920": {
-      "aprobacion": 50,
+      "aprobacion": 51,
       "nivel": "facil"
     },
     "gob_alessandri_1924": {
@@ -54,15 +54,15 @@
       "nivel": "normal"
     },
     "gob_alessandri_1932": {
-      "aprobacion": 63,
+      "aprobacion": 66,
       "nivel": "facil"
     },
     "gob_alessandri_rodriguez_1958": {
-      "aprobacion": 58,
+      "aprobacion": 62,
       "nivel": "facil"
     },
     "gob_allende_1970": {
-      "aprobacion": 47,
+      "aprobacion": 44,
       "nivel": "normal"
     },
     "gob_ambrosio_ohiggins_1788": {
@@ -70,11 +70,11 @@
       "nivel": "normal"
     },
     "gob_apertura_1985": {
-      "aprobacion": 48,
-      "nivel": "normal"
+      "aprobacion": 60,
+      "nivel": "facil"
     },
     "gob_aylwin_1990": {
-      "aprobacion": 68,
+      "aprobacion": 74,
       "nivel": "facil"
     },
     "gob_baides_1639": {
@@ -90,7 +90,7 @@
       "nivel": "facil"
     },
     "gob_barros_luco_1910": {
-      "aprobacion": 54,
+      "aprobacion": 53,
       "nivel": "facil"
     },
     "gob_blanche_1932": {
@@ -114,7 +114,7 @@
       "nivel": "facil"
     },
     "gob_crisis_1981": {
-      "aprobacion": 53,
+      "aprobacion": 52,
       "nivel": "facil"
     },
     "gob_davila_1932": {
@@ -126,7 +126,7 @@
       "nivel": "facil"
     },
     "gob_errazuriz_echaurren_1896": {
-      "aprobacion": 29,
+      "aprobacion": 28,
       "nivel": "dificil"
     },
     "gob_errazuriz_zanartu_1871": {
@@ -150,7 +150,7 @@
       "nivel": "normal"
     },
     "gob_frei_1964": {
-      "aprobacion": 59,
+      "aprobacion": 61,
       "nivel": "facil"
     },
     "gob_freire_1823": {
@@ -182,11 +182,11 @@
       "nivel": "dificil"
     },
     "gob_ibanez_1927": {
-      "aprobacion": 64,
+      "aprobacion": 65,
       "nivel": "facil"
     },
     "gob_ibanez_1952": {
-      "aprobacion": 62,
+      "aprobacion": 64,
       "nivel": "facil"
     },
     "gob_interinato_1931": {
@@ -262,7 +262,7 @@
       "nivel": "facil"
     },
     "gob_pedro_montt_1906": {
-      "aprobacion": 48,
+      "aprobacion": 46,
       "nivel": "normal"
     },
     "gob_perez_1861": {
@@ -282,35 +282,35 @@
       "nivel": "facil"
     },
     "gob_presidencia_1994": {
-      "aprobacion": 69,
+      "aprobacion": 61,
       "nivel": "facil"
     },
     "gob_presidencia_2000": {
-      "aprobacion": 67,
+      "aprobacion": 64,
       "nivel": "facil"
     },
     "gob_presidencia_2006": {
-      "aprobacion": 72,
+      "aprobacion": 75,
       "nivel": "facil"
     },
     "gob_presidencia_2010": {
-      "aprobacion": 77,
+      "aprobacion": 75,
       "nivel": "facil"
     },
     "gob_presidencia_2014": {
-      "aprobacion": 70,
+      "aprobacion": 69,
       "nivel": "facil"
     },
     "gob_presidencia_2018": {
-      "aprobacion": 73,
+      "aprobacion": 78,
       "nivel": "facil"
     },
     "gob_presidencia_2022": {
-      "aprobacion": 68,
+      "aprobacion": 63,
       "nivel": "facil"
     },
     "gob_presidencia_2026": {
-      "aprobacion": 70,
+      "aprobacion": 72,
       "nivel": "facil"
     },
     "gob_prieto_1831": {
@@ -322,7 +322,7 @@
       "nivel": "normal"
     },
     "gob_reformas_1975": {
-      "aprobacion": 38,
+      "aprobacion": 44,
       "nivel": "normal"
     },
     "gob_republica_socialista_1932": {
@@ -334,15 +334,15 @@
       "nivel": "normal"
     },
     "gob_riesco_1901": {
-      "aprobacion": 33,
+      "aprobacion": 34,
       "nivel": "dificil"
     },
     "gob_rios_1942": {
-      "aprobacion": 60,
+      "aprobacion": 57,
       "nivel": "facil"
     },
     "gob_sanfuentes_1915": {
-      "aprobacion": 50,
+      "aprobacion": 47,
       "nivel": "normal"
     },
     "gob_santa_maria_1881": {
