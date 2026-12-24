@@ -32,7 +32,7 @@ Medición: `godot --headless --path . -s tools/medir_vitrina.gd -- 4`. Capturas:
   participación cultural 0,3 puntos), con el rezago y el desgaste del índice (20 y 26 semanas). No se suma dos veces con la categoría.
 - `temporadas`: resultado = nivel + 10 (deporte, si se ganó la sede hace menos de 78 semanas) ± 15. Cada tramo da aprobación (de −0,5 a
   +2,5) y logros (0 a 3). Los tramos con `aviso` salen como aviso breve.
-- `fichas_por_pantalla`: cada pantalla de un evento de estas áreas gasta 1,5 fichas del cupo compartido (sim/ritmo_eventos.gd), para no
+- `fichas_por_pantalla`: cada pantalla de un evento de estas áreas gasta 1 ficha del cupo compartido (sim/ritmo_eventos.gd), para no
   sumar eventos de pantalla al mandato.
 - Sin azar propio: el ruido sale de la semilla (`Huella.fnv32`); la misma partida y el replay dan lo mismo. Unas pocas sumas por semana.
 - Épocas: el nivel y lo invertido siguen; no hay temporadas ni índices (no se inventan hechos) y los eventos con fecha de hoy no entran.
