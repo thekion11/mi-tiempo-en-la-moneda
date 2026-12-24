@@ -206,8 +206,8 @@ func _jugar() -> void:
 	var n_reg := motor.estado.registro_acciones.size()
 	var antes := motor.estado.indicadores.duplicate()
 	var vuelo := ManoVuelo.datos(motor, _sel, _mano)  # la carta elegida (y dónde está) antes de que salga de la mano
-	_mano_tocada = false
-	var r := motor.jugar_carta(_sel, "", _region)
+	if HojaReeleccion.interceptar(motor, String(vuelo.get("carta", {}).get("id", "")), _capa, _jugar): return  # §R19: la reforma pregunta qué reelección
+	_mano_tocada = false; var r := motor.jugar_carta(_sel, "", _region)
 	if not bool(r["ok"]):
 		Feedback.sonar("error")
 		_avisar(Razones.texto(r))

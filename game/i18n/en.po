@@ -18082,6 +18082,44 @@ msgstr "That promise ambition doesn't exist in this game: choose small, medium o
 msgid "La ambición de tus promesas se elige durante la campaña."
 msgstr "You choose how ambitious your promises are during the campaign."
 
+msgid "Al presentarla eliges qué reforma va al Congreso."
+msgstr "When you file it, you choose which reform goes to Congress."
+
+msgid "Llegas débil al final y el Congreso deroga tu reelección sin límite: toca la oposición."
+msgstr "You reach the end weak and Congress repeals your unlimited re-election: it is time for the opposition."
+
+msgid "Llegaste al tope de %d mandatos seguidos de tu reforma: toca la oposición."
+msgstr "You reached the limit of %d consecutive terms in your reform: it is time for the opposition."
+
+msgid "Versión elegida: %s."
+msgstr "Chosen version: %s."
+
+msgid "Cuesta además %s."
+msgstr "It also costs %s."
+
+msgid "La reforma queda vigente para los gobiernos que vienen. Hoy la Constitución no permite la reelección inmediata (art. 25)."
+msgstr "The reform stays in force for the governments that follow. Today the Constitution does not allow immediate re-election (art. 25)."
+
+msgid "REFORMA CONSTITUCIONAL"
+msgstr "CONSTITUTIONAL REFORM"
+
+msgid "Sin costo extra."
+msgstr "No extra cost."
+
+msgid "de aprobación"
+msgstr "of approval"
+
+msgid "de capital"
+msgstr "of capital"
+
+msgid "de cohesión"
+msgstr "of cohesion"
+
+msgid "y"
+msgstr "and"
+
+msgid "¿Qué reelección propones?"
+msgstr "Which re-election do you propose?"
 msgid "Contigo %d %%"
 msgstr "With you %d%%"
 
@@ -19181,6 +19219,8 @@ msgstr "Micronesia"
 msgid "Polinesia"
 msgstr "Polynesia"
 
+msgid "Esa versión de la reforma no existe: elige una sola reelección o sin límite."
+msgstr "That version of the reform does not exist: choose a single re-election or no limit."
 
 msgid "Abre"
 msgstr "Unlocks"

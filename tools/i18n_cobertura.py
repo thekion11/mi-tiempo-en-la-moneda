@@ -54,7 +54,7 @@ FUENTES = {
                                    "empresa.niveles.*.nombre", "partido_interno.cargos.*.nombre", "partido_propio.orientaciones.*.nombre", "partido_propio.requisitos", "partido_propio.foco.nombre",
                                    "partido_propio.foco.texto", "logros.*.nombre", "logros.*.texto", "epilogo.destinos.*.titulo", "epilogo.destinos.*.texto", "herencia.papeles.*",
                                    "herencia.esqueletos.*.nombre", "herencia.esqueletos.*.titulo", "herencia.esqueletos.*.descripcion"]),
-    "leyes.json": ("", "", ["afiliacion.opciones.*.nombre", "afiliacion.opciones.*.descripcion", "afiliacion.opciones.*.pros.*", "afiliacion.opciones.*.contras.*", "dificultad.niveles.*.nombre",
+    "leyes.json": ("", "", ["reforma_reeleccion.versiones.*.nombre", "reforma_reeleccion.versiones.*.texto", "afiliacion.opciones.*.nombre", "afiliacion.opciones.*.descripcion", "afiliacion.opciones.*.pros.*", "afiliacion.opciones.*.contras.*", "dificultad.niveles.*.nombre",
                             "dificultad.niveles.*.descripcion", "habilidades.opciones.*.nombre", "habilidades.opciones.*.descripcion",
                             "partida_corta.nombre_corta", "partida_corta.nombre_completa", "partida_corta.descripcion_corta",
                             "partida_corta.descripcion_completa", "logros.catalogo.*.nombre", "logros.catalogo.*.texto",

@@ -3,6 +3,10 @@
   "lista": "",
   "clave": "",
   "textos": {
+    "reforma_reeleccion.versiones.una.nombre": "A single re-election",
+    "reforma_reeleccion.versiones.una.texto": "You can govern two terms in a row, and then you have to step down. It costs less support.",
+    "reforma_reeleccion.versiones.indefinida.nombre": "Unlimited re-election",
+    "reforma_reeleccion.versiones.indefinida.texto": "You can stay as long as you keep winning, but every re-election campaign starts more uphill and, if you end a term weak, the opposition can repeal it.",
     "afiliacion.opciones.propio.nombre": "Found my own party",
     "afiliacion.opciones.independiente.nombre": "Independent candidacy",
     "afiliacion.opciones.existente.nombre": "Join a party",
