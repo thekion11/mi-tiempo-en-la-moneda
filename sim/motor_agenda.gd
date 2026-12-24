@@ -319,7 +319,7 @@ func _resolver_etapa(p: Dictionary) -> Dictionary:
 	var etapa := String(p["etapa"])
 	match etapa:
 		"primer_tramite", "segundo_tramite", "comision_mixta":
-			var voto := _m.legal.votar(_m.estado, String(p["tipo_ley"]), -1, _recargo(urgencia(String(p["urgencia"]))) + float(p.get("recargo_extra", 0.0)), p.get("neg", {}))
+			var voto := _m.legal.votar(_m.estado, String(p["tipo_ley"]), -1, _recargo(urgencia(String(p["urgencia"]))) + float(p.get("recargo_extra", 0.0)) + float(p.get("rt", 0.0)), p.get("neg", {}))  # rt: tabla del Congreso (r17)
 			var cam := _camara_de(p) if etapa != "comision_mixta" else ""
 			var ok: bool = bool(voto["aprobada"]) if cam == "" else (int(voto[cam]) >= int(voto["min_" + cam]))
 			_m.estado.registrar_accion("tramite", {"carta": p["carta_id"], "etapa": etapa, "ok": ok, "senado": voto["senado"], "camara": voto["camara"]})

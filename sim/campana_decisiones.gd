@@ -131,12 +131,20 @@ func historial() -> Array:
 
 # ---------------------------------------------------------------- rival
 func rival() -> Dictionary:
-	## Rival de esta campaña: uno de campana_r9.rivales elegido con la semilla y el ciclo ({} si no hay lista).
+	## Rival de esta campaña: uno de campana_r9.rivales elegido con la semilla y el ciclo ({} si no hay lista). §R15c: si vienes del modo
+	## carrera, tu rival de generación toma ese lugar (su nombre y competencia; cargo y estilo del sorteado), el mismo en toda la campaña.
 	var _m: MotorTurno = _ref.get_ref()
 	var lista: Array = cfg().get("rivales", [])
 	if lista.is_empty():
 		return {}
-	return lista[Huella.fnv32("%d:rival_campana:%d" % [_m.estado.semilla, _m.estado.ciclo]) % lista.size()]
+	var r: Dictionary = lista[Huella.fnv32("%d:rival_campana:%d" % [_m.estado.semilla, _m.estado.ciclo]) % lista.size()]
+	var rv: Dictionary = _m.estado.partido.get("vida", {}).get("rival", {})
+	if rv.is_empty():
+		return r
+	r = r.duplicate()
+	r["nombre"] = String(rv["nombre"])
+	r["competencia"] = float(rv["competencia"])
+	return r
 
 
 # ---------------------------------------------------------------- terreno y spot (los llama MotorCampana)

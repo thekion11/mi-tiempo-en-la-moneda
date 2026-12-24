@@ -77,7 +77,7 @@ static func construir(d: PantallaDia) -> Control:
 			d._abrir_urbano()
 		else:  # issue #18: ficha propia de la región (aprobación, piso, obras y alcaldías); desde ella se puede ir a Nación
 			d._on_region(id)
-			d.add_child(FichaRegion.crear(d.motor, id, func() -> void: d._abrir_panel("nacion"))))
+			d.add_child(FichaRegion.crear(d.motor, id, func() -> void: d._abrir_panel("nacion"), func(t: String) -> void: PanelGira.tras_gira(d, t))))
 	d._mapa.add_child(d._riel)
 	var accesos := _accesos(d)
 	d._mapa.add_child(accesos)
@@ -218,7 +218,7 @@ static func _accesos(d: PantallaDia) -> Control:
 	b_bu.tooltip_text = "Buscar cartas por texto"
 	b_bu.pressed.connect(func() -> void: d._capa.add_child(BuscadorCartas.crear(d.motor)))
 	var b_de := Despacho.boton(d)  # §FB: menús como charla con el equipo
-	var b_re := Barras.boton_redondo("people")  # §FB: «no se encuentra la zona de redes sociales»
+	var b_re := BotonPastilla.crear("people", Idioma.t("Redes"))  # §FB y dueño, 16-dic-2026: con nombre y lo pendiente a la vista
 	b_re.name = "AccesoRedes"
 	b_re.visible = d.motor.redes.activa() and Desbloqueos.visible(d.motor, "redes")
 	b_re.tooltip_text = "Redes sociales: el muro de la semana"
@@ -231,12 +231,22 @@ static func _accesos(d: PantallaDia) -> Control:
 	equipo.add_theme_constant_override("separation", 6)
 	equipo.anchor_left = 1.0
 	equipo.anchor_right = 1.0
-	equipo.offset_left = -242.0  # el riel empieza a 186 px del borde derecho
+	equipo.offset_left = -306.0  # el riel empieza a 186 px del borde derecho; la pastilla de Redes mide 112 px
 	equipo.offset_right = -194.0
 	equipo.offset_top = 8.0
-	for par: Array in [[b_de, "Equipo"], [b_re, "Redes"]]:
-		(par[0] as Button).custom_minimum_size = Vector2(48, 48)
-		equipo.add_child(_rotulado(par[0], String(par[1])))
+	equipo.grow_horizontal = Control.GROW_DIRECTION_BEGIN  # si la pastilla crece (inglés), crece hacia la izquierda y no tapa el riel
+	b_de.custom_minimum_size = Vector2(48, 48)
+	var b_ob := ObjetivosHistoria.pastilla(d)  # modo historia (ronda 13): los objetivos del escenario, siempre a la vista
+	if b_ob != null:
+		b_ob.size_flags_horizontal = Control.SIZE_SHRINK_END
+		equipo.add_child(b_ob)
+	equipo.add_child(b_re)  # Redes arriba: lo primero que se ve sobre Argentina
+	var b_fo := PanelFoco.pastilla(d)  # r17: foco de la semana, solo en las semanas sin decisiones en pantalla
+	b_fo.size_flags_horizontal = Control.SIZE_SHRINK_END
+	equipo.add_child(b_fo)
+	var r_de := _rotulado(b_de, "Equipo")  # R2-interfaz: el botón redondo con su nombre debajo
+	r_de.size_flags_horizontal = Control.SIZE_SHRINK_END
+	equipo.add_child(r_de)
 	d._mapa.add_child(equipo)
 	return caja
 

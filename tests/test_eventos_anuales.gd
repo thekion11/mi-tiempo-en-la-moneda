@@ -1,6 +1,6 @@
 extends SceneTree
 ## D8 y ceremonias anuales (dueño, 9-dic-2026): eventos programados de los años 2 a 4 en su fecha real, cortos y con decisión de efecto chico;
-## Cuenta Pública con decisión; cadena nacional en las emergencias; D5 opción 2: beneficio diferido en las 6 cartas de Estado de menor costo.
+## Cuenta Pública el 1 de junio (la decisión son sus anuncios en cadena nacional, ronda 13); cadena nacional en las emergencias; D5 opción 2: beneficio diferido en las 6 cartas de Estado de menor costo.
 
 var _fallos := 0
 
@@ -51,7 +51,7 @@ func _init() -> void:
 	for a in range(2, 5):
 		var cp: Dictionary = por_id["evt_cuenta_publica_a%d" % a]
 		var f := _fecha(int(cp["dia_objetivo"]))
-		_check(int(f["month"]) == 6 and int(f["day"]) == 1 and (cp["opciones"] as Array).size() == 3, "la Cuenta Pública del año %d es el 1 de junio y trae decisión" % a)
+		_check(int(f["month"]) == 6 and int(f["day"]) == 1 and not cp.has("opciones") and String(cp["descripcion"]).contains("anuncias"), "la Cuenta Pública del año %d es el 1 de junio y su decisión son los anuncios (ronda 13)" % a)
 	for id in ["evt_ext_terremoto", "evt_ext_incendio"]:
 		_check((por_id[id]["opciones"] as Array).any(func(o: Dictionary) -> bool: return String(o["texto"]).begins_with("Cadena nacional")), "%s ofrece cadena nacional y visita" % id)
 	# D5 opción 2

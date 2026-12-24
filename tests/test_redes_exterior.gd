@@ -60,9 +60,9 @@ func _datos(datos: Dictionary) -> void:
 		_check(fuentes.has(String(id)) and String(fuentes[id]["url"]).begins_with("https://"), "la fuente %s está en data/fuentes.json" % id)
 	var cc: Dictionary = L["director_eventos"]["cupo_compartido"]
 	var suma := 0.0
-	for k in cc["cuotas"]:
+	for k in cc["orden"]:  # las fuentes que se turnan en el cupo; «conflicto» (ronda 14) abre solo y su cuota es un tope aparte
 		suma += float(cc["cuotas"][k])
-	_check((cc["orden"] as Array).has("exterior") and absf(suma - 1.0) < 0.001, "el cupo compartido incluye «exterior» y las cuotas suman 1")
+	_check((cc["orden"] as Array).has("exterior") and absf(suma - 1.0) < 0.001, "el cupo compartido incluye «exterior» y las cuotas de su orden suman 1")
 	_check(L["prensa"]["hechos"].has("viral") and TextosPrensa.datos()["titulares"]["base"].has("viral"), "la prensa sabe titular lo viral")
 
 

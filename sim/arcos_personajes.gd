@@ -193,7 +193,7 @@ func _abrir(_m: MotorTurno, tipo: String, id: String, sem: int) -> void:
 	st.erase("esc")
 	var c: Dictionary = _cfg()[tipo]
 	var f := _prof().ficha(id)
-	_m.fx.causa_en_curso = "%s de %s" % [LineasPersonajes.nombre_arco(tipo), String(f["nombre"])]
+	_m.fx.causa_en_curso = "%s de %s" % [LineasPersonajes.nombre_arco(tipo, true), String(f["nombre"])]
 	for ef in c.get("inmediato", []):
 		_m.fx.aplicar_efecto(ef, 1.0, "")
 	_m.fx.causa_en_curso = ""
@@ -215,7 +215,7 @@ func _abrir(_m: MotorTurno, tipo: String, id: String, sem: int) -> void:
 	(viv[k][id] as Array).append(tipo)
 	st["animo"] = "molesto" if tipo == "traicion" else ("contento" if tipo in ["ascenso", "reconciliacion"] else "preocupado")
 	var txt := LineasPersonajes.evento_arco(_m, tipo, id)
-	_eventos.append({"id": evid, "titulo": txt["titulo"], "descripcion": txt["descripcion"], "hora": "11:00", "votacion": null, "efectos": [],
+	_eventos.append({"id": evid, "titulo": txt["titulo"], "titulo_es": txt["titulo_es"], "descripcion": txt["descripcion"], "hora": "11:00", "votacion": null, "efectos": [],
 		"menor": false, "opciones": vista, "personaje": id, "arco": tipo, "animo": String(st["animo"])})
 	_m.estado.registrar_accion("personaje_arco", {"pj": id, "arco": tipo, "fase": "abre"}, true)
 

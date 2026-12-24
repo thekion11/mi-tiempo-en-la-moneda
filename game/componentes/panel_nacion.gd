@@ -7,8 +7,9 @@ var _lista: Control
 var _filas: Array[Dictionary] = []
 
 
-func configurar(geo: Dictionary, regiones: Array, aprobacion: Dictionary, obras: Dictionary) -> void:
+func configurar(geo: Dictionary, regiones: Array, aprobacion: Dictionary, obras: Dictionary, avance_obras: Dictionary = {}) -> void:
 	_mapa = MapaChile.new()
+	_mapa.obra_avance = avance_obras  # anillo de avance en el marcador de obra (ObrasVista, ronda 12)
 	_mapa.leyenda = false
 	_mapa.ciudades_visibles = false
 	_mapa.estirar_x = 1.8
