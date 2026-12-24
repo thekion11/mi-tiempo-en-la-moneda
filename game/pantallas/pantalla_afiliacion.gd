@@ -4,6 +4,7 @@ extends Control
 ## al tocar uno, su ficha (§R11, FichaPartido: qué ofrece y qué pide) con «Entrar» y «Volver a la lista».
 
 signal elegida(afiliacion: String, base: Dictionary)
+signal carrera  # §R15: modo «Carrera desde cero» (desde los 18 años)
 signal escenarios  # §FD: abrir la lista de escenarios (jugar con otros partidos, otro Congreso u otro gabinete)
 signal volver  # §R13: «Volver» al menú desde las tres tarjetas
 
@@ -54,12 +55,26 @@ func _tarjetas() -> void:
 			fila.add_child(_tarjeta_horizontal(Idioma.t(String(ops[k]["nombre"])), Idioma.t(String(ops[k]["descripcion"])), k))
 			continue
 		fila.add_child(_tarjeta_vertical(ops[k], k))
+	if not Escenario.hay(FlujoEscenarios.elegido):  # §R15: la carrera desde cero no usa escenario (empieza en la Chile ficticia de siempre)
+		_col.add_child(_tarjeta_carrera())
 	_col.add_child(_boton_escenarios())
 	var vb := Tema.boton(tr("Volver"), Tema.OCEANO.lightened(0.14), Tema.TEXTO, 14, 48)
 	vb.name = "VolverMenu"
 	vb.pressed.connect(func() -> void: volver.emit())
 	_col.add_child(vb)
 	Movimiento.escalonar(_col, 0.05, 0.07)
+
+
+func _tarjeta_carrera() -> Button:
+	## §R15 (dueño, 22-dic-2026): modo único «Carrera desde cero», aparte de las tres formas de entrar a la campaña presidencial.
+	var b := Tema.boton("%s\n%s" % [tr("Modo carrera: desde los 18 años"), tr("Estudia, trabaja, gana elecciones locales y llega a La Moneda con tu propia historia.")], Tema.PANEL, Tema.ORO, 14, 92)
+	b.name = "ModoCarrera"
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	Tema.estilo_tarjeta(b)
+	b.add_theme_stylebox_override("normal", Tema.caja_degradada(Color("#1A4C73"), Color("#133C5C"), 16, Tema.ORO, 2))
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.pressed.connect(func() -> void: carrera.emit())
+	return b
 
 
 func _tarjeta_vertical(op: Dictionary, k: String) -> Control:
