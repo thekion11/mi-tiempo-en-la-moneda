@@ -10240,6 +10240,7 @@
     ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ley_21830_ingreso_minimo",
+    "aviso": true,
     "familia": "economia"
   },
   {
@@ -10455,6 +10456,7 @@
     ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ley_21830_ingreso_minimo",
+    "aviso": true,
     "familia": "economia"
   },
   {
@@ -10670,6 +10672,7 @@
     ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ley_21830_ingreso_minimo",
+    "aviso": true,
     "familia": "economia"
   },
   {
@@ -10885,6 +10888,7 @@
     ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ley_21830_ingreso_minimo",
+    "aviso": true,
     "familia": "economia"
   },
   {

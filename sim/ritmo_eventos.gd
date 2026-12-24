@@ -81,6 +81,7 @@ func _abrir_cupo(c: Dictionary, s: Dictionary, ocurridos: Array, grupo: Dictiona
 	var n: Dictionary = s["n"]
 	var larga := CrisisLargas.en_cupo(_ref.get_ref())  # §C5-3: una crisis larga que ya toca usa el cupo de la semana; no agrega eventos
 	if not larga.is_empty():
+		n["reserva"] = int(n.get("reserva", 0)) + 1  # sus capítulos son contenido escrito: gastan la cuota de la reserva, no la de las agendas
 		s["f"] = maxf(float(c["fichas_piso"]), float(s["f"]) - float(pantallas(larga)))
 		return larga
 	for fuente in orden:
