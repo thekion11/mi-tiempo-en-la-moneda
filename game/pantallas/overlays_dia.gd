@@ -349,8 +349,7 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 				golpe = _pagina_votacion(cuerpo, String(paginas[i]), voto, nombres, int(v.get("oficialismo", {}).get(paginas[i], 0)))
 				Feedback.sonar("mazo")  # ítem 207: el mazo al conocerse la votación de cada cámara
 				var fav: int = int(voto["camara"]) if paginas[i] == "camara" else int(voto["senado"])
-				var minimo: int = int(voto["min_camara"]) if paginas[i] == "camara" else int(voto["min_senado"])
-				pag_ok = fav >= minimo
+				pag_ok = fav >= int(voto["min_camara" if paginas[i] == "camara" else "min_senado"])
 			if i == 0 and pag_ok:
 				_camino(cuerpo, paginas, 0, nombres, golpe)
 			if i == 1 or (i == 0 and not pag_ok):
