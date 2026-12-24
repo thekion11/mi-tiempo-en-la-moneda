@@ -18174,3 +18174,9 @@ msgstr "Micronesia"
 
 msgid "Polinesia"
 msgstr "Polynesia"
+
+msgid "Seguir tu carrera: romper con tu sector"
+msgstr "Continue your career: break with your side"
+
+msgid "Tu sector gobierna: pasar a la oposición es romper con él y le cuesta cohesión a tu partido."
+msgstr "Your side is in power: going into opposition means breaking with it, and it costs your party cohesion."

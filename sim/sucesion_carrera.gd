@@ -1,0 +1,71 @@
+class_name SucesionCarrera
+extends RefCounted
+## Quién gobierna después de ti y cuándo vuelve a votar el país (docs/DECISIONES.md §R22; diseño «Qué ser al dejar La Moneda», 24-dic-2026).
+## Arregla dos incoherencias de la carrera: (1) tu candidato ganaba y tú pasabas igual a la oposición contra un gobierno «rival»; ahora, si tu
+## sector sigue en La Moneda, seguir la carrera es romper con él y cuesta cohesión; (2) tras un mandato completo la elección siguiente llegaba
+## a los pocos meses (2030); ahora, al cerrar la oposición, el reloj salta hasta la campaña de la primera vuelta que toca (cada 4 años, tercer
+## domingo de noviembre: 2033, 2037…). Las dos reglas valen solo para la carrera seguida con este cambio (la entrada «continuar» lleva
+## «fecha»): un guardado anterior se reproduce igual que antes. Solo lectura del estado salvo `al_continuar`. Cifras en leyes.json › sucesion.
+
+const CLAVE := "salto_fecha"
+const _DIA := 86400
+
+
+static func sector_propio(m: MotorTurno) -> bool:
+	## ¿Gobierna tu sector después de tu mandato completo? Sí sobre el umbral alto, no bajo el reñido; entre ambos decide la semilla, más
+	## probable cuanto más cerca del umbral alto. Tras una caída (o sin mandato completo) gobierna el otro sector.
+	var e := m.estado
+	if e.etapa != "fin_mandato":
+		return false
+	var c: Dictionary = m.catalogo_leyes["sucesion"]
+	var ap := e.ind("aprobacion")
+	var alto := float(c["umbral_gana"])
+	var bajo := float(c["umbral_renida"])
+	if ap >= alto or ap < bajo:
+		return ap >= alto
+	return float(Huella.fnv32("%d:%d:sucesor" % [e.semilla, e.ciclo]) % 10000) / 10000.0 < (ap - bajo) / (alto - bajo)
+
+
+static func rompe(m: MotorTurno) -> bool:
+	## ¿Seguir la carrera ahora es romper con tu sector? (mandato completo sin reelección y tu sector sigue gobernando).
+	return sector_propio(m) and not m.estado.cartas_ejecutadas.has("reforma_reeleccion")
+
+
+static func al_continuar(m: MotorTurno, con_fecha: bool) -> void:
+	## Lo llama MotorMandato.continuar_carrera antes de abrir el periodo: con la regla nueva, deja el reloj listo para saltar al cerrar la
+	## oposición y cobra la cohesión si rompes con tu sector.
+	if not con_fecha:
+		return
+	var e := m.estado
+	e.extra[CLAVE] = true
+	if rompe(m):
+		e.indicadores["cohesion"] = clampf(e.ind("cohesion") - float(m.catalogo_leyes["sucesion"]["romper_cohesion"]), 0.0, 100.0)
+
+
+static func salto(m: MotorTurno) -> int:
+	## Días que salta el reloj al cerrar la oposición, para que la campaña parta 8 semanas antes de la primera vuelta que toca (en múltiplos de
+	## 7, para que la semana absoluta siga entera). 0 con un guardado anterior, en épocas y escenarios, o sin calendario.
+	var e := m.estado
+	if not bool(e.extra.get(CLAVE, false)) or e.partido.get("escenario") != null or ModoHistoria.id_de(e) != "":
+		return 0
+	var cal: Dictionary = m.catalogo_leyes.get("calendario", {})
+	if not cal.has("fecha_inicio_mandato") or not cal.has("fecha_primera_vuelta"):
+		return 0
+	var dia0 := Time.get_unix_time_from_datetime_string(String(cal["fecha_inicio_mandato"]) + "T00:00:00")
+	var dias_campana := int(m.catalogo_leyes["hemiciclo"]["semanas_campana"]) * e.dias_por_turno
+	var parte := dia0 + float(e.dias_carrera + m.mandato.e_dias_oposicion()) * _DIA  # cuándo partiría hoy la campaña, sin salto
+	var anio := int(String(cal["fecha_primera_vuelta"]).substr(0, 4))
+	var paso := int(m.catalogo_leyes["sucesion"]["anios_entre_elecciones"])
+	while anio < int(Time.get_datetime_dict_from_unix_time(int(parte))["year"]) + paso + 1:
+		var inicio := primera_vuelta(anio) - float(dias_campana) * _DIA
+		if inicio >= parte:
+			return int((inicio - parte) / _DIA) / 7 * 7
+		anio += paso
+	return 0
+
+
+static func primera_vuelta(anio: int) -> float:
+	## Unix de la primera vuelta presidencial de ese año: el tercer domingo de noviembre (Constitución, art. 26; 16-nov-2025, 20-nov-2033).
+	var d1 := Time.get_unix_time_from_datetime_string("%d-11-01T00:00:00" % anio)
+	var wd := int(Time.get_datetime_dict_from_unix_time(int(d1))["weekday"])  # 0 = domingo
+	return d1 + float(((7 - wd) % 7) + 14) * _DIA

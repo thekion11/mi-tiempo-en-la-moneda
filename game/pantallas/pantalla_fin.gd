@@ -144,6 +144,8 @@ func _ready() -> void:
 		var su := Tema.etiqueta(tr("Sucesión: ") + Idioma.t(motor.mandato.sucesion()), 12, Tema.ORO)
 		su.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(su)
+		if SucesionCarrera.rompe(motor):
+			col.add_child(Tema.etiqueta(tr("Tu sector gobierna: pasar a la oposición es romper con él y le cuesta cohesión a tu partido."), 12, Tema.TEXTO_SUAVE))
 	if String(epi["texto"]) != "":
 		var et := Tema.etiqueta(Idioma.t(String(epi["texto"])), 12, Tema.TEXTO)
 		et.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -152,6 +154,8 @@ func _ready() -> void:
 	var reelige := est.etapa == "fin_mandato" and motor.mod.reeleccion.podra_postular()  # §R19: no si llegaste al tope o te la derogan
 	var en_historia := ModoHistoria.id_de(est) != ""  # modo historia (ronda 13): el escenario termina con su año, sin carrera que seguir
 	var texto_principal := tr("Postularte a la reelección") if reelige else tr("Seguir tu carrera: pasar a la oposición")  # §R13: el único botón principal (el pie)
+	if SucesionCarrera.rompe(motor):  # §R22: tu sector sigue en La Moneda: pasar a la oposición es romper con él
+		texto_principal = tr("Seguir tu carrera: romper con tu sector")
 	if en_historia:
 		texto_principal = tr("Volver al inicio")
 	if motor.mandato.puede_segundo_mandato() and not en_historia:  # §EF punto 1: reforma aprobada y aprobación alta: seguir gobernando sin campaña

@@ -144,9 +144,9 @@ func sucesion() -> String:
 	## Con la reforma de reelección aprobada no hay sucesión que anunciar: la decide tu campaña de reelección o tu segundo mandato.
 	if _m.estado.etapa != "fin_mandato" or _m.mod.reeleccion.podra_postular():
 		return ""
-	var c: Dictionary = _m.catalogo_leyes["sucesion"]
+	var c: Dictionary = _m.catalogo_leyes["sucesion"]  # §R22: en la zona reñida el resultado ya no queda abierto (SucesionCarrera)
 	var ap := _m.estado.ind("aprobacion")
-	return String(c["textos"]["gana" if ap >= float(c["umbral_gana"]) else ("renida" if ap >= float(c["umbral_renida"]) else "pierde")])
+	return String(c["textos"][("renida_" if ap >= float(c["umbral_renida"]) and ap < float(c["umbral_gana"]) else "") + ("gana" if SucesionCarrera.sector_propio(_m) else "pierde")])
 
 
 func epilogo() -> Dictionary:
@@ -183,7 +183,7 @@ func epilogo() -> Dictionary:
 	return {"id": "", "titulo": "Fin de partida", "texto": ""}
 
 
-func continuar_carrera() -> Dictionary:
+func continuar_carrera(con_fecha: bool = true) -> Dictionary:
 	## Tras un fin de periodo (mandato completo, caída del gobierno o derrota electoral) la carrera sigue: oposición, o campaña de reelección
 	## si la Constitución se reformó durante el gobierno. Se registra para el replay; el llamador inicia el turno (iniciar_turno).
 	var e := (_ref.get_ref() as MotorTurno).estado
@@ -191,7 +191,7 @@ func continuar_carrera() -> Dictionary:
 		return {"ok": false, "razon": "periodo_en_curso"}
 	var previa := e.etapa
 	var postula := previa == "fin_mandato" and (_ref.get_ref() as MotorTurno).mod.reeleccion.permite_postular(); (_ref.get_ref() as MotorTurno).mod.reeleccion.al_continuar(previa)  # §R19: racha y tope
-	e.registrar_entrada("continuar", {})
+	e.registrar_entrada("continuar", {"fecha": true} if con_fecha else {}); SucesionCarrera.al_continuar(_ref.get_ref(), con_fecha)  # §R22: sucesor y fecha
 	e.carrera.append({"ciclo": e.ciclo, "resultado": previa, "puntaje": int(e.resultado_final.get("puntaje", 0)),
 			"aprobacion": snappedf(e.ind("aprobacion"), 0.01), "turnos": e.turno_actual})
 	if previa == "derrota_electoral":
@@ -264,7 +264,7 @@ func cerrar_oposicion() -> void:
 			e.etapa = "derrota_electoral"
 			e.resultado_final = {"motivo": "derrota_electoral", "primarias": true, "voto_final": float(pr["voto"]), "puntaje": 0}
 			return
-	_abrir_periodo("campana", e_dias_oposicion())
+	_abrir_periodo("campana", e_dias_oposicion() + SucesionCarrera.salto(_m))  # §R22: la campaña parte cuando toca la primera vuelta
 
 
 func e_dias_oposicion() -> int:
