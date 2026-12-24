@@ -2083,6 +2083,42 @@
 - `static disponible(clase: String) -> bool` — ¿Hay ruta nativa para `clase` en esta plataforma y con la versión esperada? (falso con forzar_gdscript o SIM_SIN_NATIVO=1).
 - `static crear(clase: String) -> Object` — Instancia de la clase nativa, o null si no hay ruta nativa (ver disponible()).
 
+## `NocheEscenas` (`sim/noche_escenas.gd`)
+
+- `static elegir(m: MotorTurno, n: NocheMoneda, st: Dictionary, sem: int) -> Dictionary` — La oferta de esta noche: {sem, esc, pj} o {} si ninguna escena calza.
+- `static compilar(c: Dictionary) -> Dictionary` — Las escenas listas para elegir: {urgentes: [...] de mayor a menor prioridad, grupos: {grupo: [...]}} (sin las que solo llegan
+- `static grupo(q: String) -> String` — «familia», «asesor» o «ministro» según el protagonista de la escena.
+- `static quien(m: MotorTurno, n: NocheMoneda, st: Dictionary, q: String, sem: int, ctx: Dictionary) -> String` — Protagonista de una escena: un rol de la familia, «asesor» o el id del ministro que calza con `q` ("" si nadie). Los ministros con
+
+## `NocheMoneda` (`sim/noche_moneda.gd`)
+
+- `cfg() -> Dictionary` — leyes.json › noche_moneda ({} si no existe: el módulo queda apagado).
+- `activo() -> bool` — ¿Hay noches en esta partida? En gobierno, con la sección encendida y fuera de las épocas históricas (sus textos son de hoy:
+- `escena(id: String) -> Dictionary` — La escena `id` de leyes.json › noche_moneda › escenas ({} si no existe).
+- `compiladas() -> Dictionary` — Las escenas listas para elegir (NocheEscenas.compilar), armadas una vez por motor.
+- `estado() -> Dictionary` — Estado del módulo (solo lectura; {} antes de la primera noche).
+- `oferta() -> Dictionary` — La escena que te espera esta noche: {sem, esc, pj} o {} si no es semana de noche, ninguna escena calza o ya respondiste. Se elige
+- `respondida() -> bool` — ¿Ya respondiste la escena de esta semana?
+- `cercania(rol: String) -> float` — Cercanía de un miembro de tu familia (0 a 100).
+- `confianza() -> float` — Confianza de tu jefe de gabinete (0 a 100).
+- `asesor_fuera() -> int` — Semanas que faltan para que vuelva tu jefe de gabinete (0 si está).
+- `desvelo() -> float` — Tu desvelo hoy (0 a 100), con lo que bajó solo desde la última vez que se anotó.
+- `desvelo_en(st: Dictionary, sem: int) -> float` — Desvelo de `st` en la semana `sem`: lo anotado menos lo que baja solo cada semana (sin cambiar el estado).
+- `diario() -> Array` — Lo que dejaron las últimas noches, de la más antigua a la más reciente: [{s, esc, o, pj, info}].
+- `secuelas_semana() -> Array` — Secuelas que se resolvieron este amanecer: [{s, t, pj, k}] (k: clave del texto en lineas_personajes › noche › secuelas).
+- `verificar(esc: String, idx: int, estricto: bool = true) -> Dictionary` — ¿Se puede responder `idx` en la escena `esc`? {ok} o {ok: false, razon}. Sin `estricto` (al reproducir) no vuelve a elegir la
+- `elegir(idx: int) -> Dictionary` — Responde la escena de esta noche con la opción `idx` y lo registra («ext», módulo «noche»). {ok, esc, pj, op, info, secuela, sale}
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «noche» (b = «respuesta:protagonista»).
+- `amanecer() -> void` — Cada semana de gobierno: vuelve el jefe de gabinete si cumplió su tiempo fuera, se resuelven las secuelas que vencen, se pierden
+
+## `NocheSecuelas` (`sim/noche_secuelas.gd`)
+
+- `static agendar(st: Dictionary, x: Dictionary) -> void` — Agrega una secuela pendiente manteniendo la lista ordenada por semana de vencimiento.
+- `static anotar_diario(st: Dictionary, x: Dictionary, maximo: int) -> void` — Anota en el diario de las noches (lo último al final), con tope.
+- `static efecto(m: MotorTurno, ind: String, delta: float) -> void` — Aplica un cambio de aprobación (nacional) o de otro indicador, con su motivo («una noche en La Moneda», en español: no cambia con el idioma).
+- `static resolver(m: MotorTurno, n: NocheMoneda, st: Dictionary, sem: int) -> void` — Resuelve las secuelas que vencen esta semana (o antes) y anota cada resultado en st["sec"] y en el diario.
+- `static info(m: MotorTurno, tipo: String) -> Dictionary` — Lo que te cuenta el jefe de gabinete o un ministro: {k, id?, v?, i?, nivel?, tema?} (k: clave del texto; «*_nadie» si no hay qué contar).
+
 ## `NombresPartido` (`sim/nombres_partido.gd`)
 
 - `static original() -> Dictionary` — Partidos de data/coalicion.json por id, tal como están en el disco ({} si falta el archivo). Respaldo de resolver().
