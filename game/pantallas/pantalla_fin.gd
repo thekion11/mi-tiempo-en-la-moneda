@@ -282,7 +282,11 @@ func _ready() -> void:
 	if b.text.length() > 28:  # texto largo (en inglés, o en 360 px de ancho): dos líneas y letra algo menor, sin cortarse
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.add_theme_font_size_override("font_size", 16)
-	b.pressed.connect(func() -> void: (otra_vez if en_historia or retirado else continuar).emit())
+	b.pressed.connect(func() -> void:
+		if not (en_historia or retirado) and HojaQueSer.aplica(motor):  # dejas La Moneda de verdad: «¿Qué quieres ser ahora?»
+			add_child(HojaQueSer.crear(motor, {"oposicion": continuar.emit, "mirar": vida_publica.emit, "inicio": otra_vez.emit}))
+		else:
+			(otra_vez if en_historia or retirado else continuar).emit())
 	add_child(b)
 	if horizontal:  # escritorio: el botón queda bajo la columna del titular y el resumen baja hasta el pie (antes, un botón de 1240 px)
 		b.anchor_right = 0.4

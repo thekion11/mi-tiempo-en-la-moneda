@@ -67,7 +67,8 @@ func iniciar() -> Dictionary:
 		return {"ok": true}
 	var esq := esqueletos()
 	var c := cfg()
-	_m.estado.extra[MODULO] = {"ciclo": _m.estado.ciclo, "t": 0, "rep": snappedf(_m.estado.ind("aprobacion"), 0.01),
+	var rep := _m.estado.ind("aprobacion") - (float(c.get("rep_caida", 0.0)) if _m.estado.etapa == "crisis" else 0.0)  # caer pesa más que terminar
+	_m.estado.extra[MODULO] = {"ciclo": _m.estado.ciclo, "t": 0, "rep": snappedf(clampf(rep, 0.0, 100.0), 0.01),
 			"inf": snappedf(clampf(_m.estado.ind("capital") * float(c["influencia_por_capital"]), 0.0, 100.0), 0.01),
 			"presion": float(c["investigacion"]["presion_inicial"]) * float(esq.size()) if not esq.is_empty() else 0.0,
 			"esq": esq, "foco": {"sucesor": 0, "memorias": 0, "investigacion": 0, MIRAR: 0}, "cierres": {}, "pend": "", "sucesor": "", "destino": "", "log": []}
@@ -266,18 +267,24 @@ func _buscar_destino(id: String) -> Dictionary:
 
 
 func noticia(t: int) -> Dictionary:
-	## Qué hizo el nuevo gobierno con lo tuyo en el trimestre `t`: {texto, ley} (texto de leyes.json › expresidente › noticias, con {ley}
-	## en el lugar del título de una de tus leyes del periodo; {} sin textos). Solo lectura: se sortea con la semilla y el trimestre.
+	## Qué hizo el nuevo gobierno con lo tuyo en el trimestre `t`: {texto, ley, obra} (texto de leyes.json › expresidente › noticias, con
+	## {ley} y {obra} en el lugar de una de tus leyes y una de tus obras terminadas del periodo; si no dejaste ninguna, esa tarjeta no sale;
+	## {} sin textos). Solo lectura: se sortea con la semilla y el trimestre.
 	var _m: MotorTurno = _ref.get_ref()
 	var nt: Dictionary = cfg().get("noticias", _NADA)
 	if nt.is_empty():
 		return _NADA
+	var propio := SucesionCarrera.sector_propio(_m)
 	var leyes := Desenlaces.leyes_del_periodo(_m)
-	var lista: Array = (nt["propio"] if SucesionCarrera.sector_propio(_m) else nt["otro"]) if not leyes.is_empty() else []
+	var obras := _m.estado.obras_terminadas.slice(int(_m.estado.extra.get("obras_base", 0)))
+	var lista: Array = (nt["propio"] if propio else nt["otro"]) if not leyes.is_empty() else []
+	if not obras.is_empty():
+		lista = lista + (nt.get("propio_obra" if propio else "otro_obra", []) as Array)
 	lista = lista + (nt["cualquiera"] as Array)
 	var x := Huella.fnv32("%d:%d:noticia:%d" % [_m.estado.semilla, _m.estado.ciclo, t])
 	var ley := "" if leyes.is_empty() else String(_m._cartas_por_id[leyes[Huella.fnv32("%d:ley:%d" % [_m.estado.semilla, t]) % leyes.size()]]["titulo"])
-	return {"texto": String(lista[x % lista.size()]), "ley": ley}
+	var obra := "" if obras.is_empty() else String(obras[Huella.fnv32("%d:obra:%d" % [_m.estado.semilla, t]) % obras.size()]["nombre"])
+	return {"texto": String(lista[x % lista.size()]), "ley": ley, "obra": obra}
 
 
 func epilogo() -> Dictionary:

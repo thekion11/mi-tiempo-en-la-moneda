@@ -18513,3 +18513,51 @@ msgid "Mirar desde fuera"
 msgstr "Watch from outside"
 msgid "Esa versión de la reforma no existe: elige una sola reelección o sin límite."
 msgstr "That version of the reform does not exist: choose a single re-election or no limit."
+
+msgid "Terminaste tu mandato: recibes la dieta de expresidente. Se suspende si asumes un cargo pagado con fondos públicos, salvo la docencia."
+msgstr "You completed your term: you receive the former president's allowance. It is suspended if you take a publicly paid post, except teaching."
+
+msgid "Tu gobierno no llegó al final: no hay dieta de expresidente y la gente lo recuerda."
+msgstr "Your government did not last its term: there is no former president's allowance, and people remember."
+
+msgid "DESPUÉS DE LA MONEDA"
+msgstr "AFTER LA MONEDA"
+
+msgid "¿Qué quieres ser ahora?"
+msgstr "What do you want to be now?"
+
+msgid "Tu gobierno no llegó al final. Otro sector ocupa ahora tu oficina."
+msgstr "Your government did not last its term. The other side now sits in your office."
+
+msgid "Gobierna tu sector: tu candidato asumió con tu apoyo."
+msgstr "Your side governs: your candidate took office with your support."
+
+msgid "Gobierna el otro sector: asumió con un programa distinto al tuyo."
+msgstr "The other side governs: it took office with a different programme from yours."
+
+msgid "Tu sector gobierna: no puedes ser oposición sin romper con él."
+msgstr "Your side is in power: you can't be the opposition without breaking with it."
+
+msgid "Romper con tu sector"
+msgstr "Break with your side"
+
+msgid "Pierdes cohesión y algunos te llamarán desleal."
+msgstr "You lose cohesion, and some will call you disloyal."
+
+msgid "Liderar la oposición"
+msgstr "Lead the opposition"
+
+msgid "Un año para fiscalizar, armar alianzas y preparar la vuelta."
+msgstr "One year to hold the government to account, build alliances and plan your return."
+
+msgid "Dos años para ver qué hacen con lo que dejaste."
+msgstr "Two years to see what they do with what you left."
+
+msgid "Buscar otro cargo público"
+msgstr "Run for another office"
+
+msgid "Vuelves a la calle a pedir votos."
+msgstr "Back on the streets asking for votes."
+
+msgid "Terminar aquí esta partida."
+msgstr "End this game here."

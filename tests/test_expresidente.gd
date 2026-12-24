@@ -55,7 +55,9 @@ func _init() -> void:
 	var n_ent := m.estado.entradas.size()
 	ex.iniciar()
 	_check(m.estado.entradas.size() == n_ent, "iniciar dos veces no la reinicia ni se anota de nuevo")
-	_check(is_equal_approx(float(ex.estado()["rep"]), snappedf(m.estado.ind("aprobacion"), 0.01)), "la reputación parte de la aprobación final")
+	var caida := float(cfg["rep_caida"]) if m.estado.etapa == "crisis" else 0.0
+	_check(is_equal_approx(float(ex.estado()["rep"]), snappedf(clampf(m.estado.ind("aprobacion") - caida, 0.0, 100.0), 0.01)), "la reputación parte de la aprobación final (menos si el gobierno cayó)")
+	_check(float(cfg["rep_caida"]) > 0.0, "caer pesa más que terminar el mandato")
 	var cand := ex.candidatos()
 	_check(not cand.is_empty() and String(cand.back()["id"]) == "partido", "hay sucesores: tu gabinete y alguien del partido")
 	_check(not bool(ex.enfocar("sucesor", "nadie_que_exista")["ok"]), "un sucesor que no está se rechaza")

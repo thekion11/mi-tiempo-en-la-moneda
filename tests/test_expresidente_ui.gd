@@ -36,6 +36,20 @@ func _correr() -> void:
 	f.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	await _frames()
 	_check(f.find_child("VidaPublica", true, false) != null, "el fin ofrece «Seguir en la vida pública»")
+	var emitidas: Array[String] = []
+	f.continuar.connect(func() -> void: emitidas.append("continuar"))
+	f.vida_publica.connect(func() -> void: emitidas.append("mirar"))
+	(f.find_child("SeguirCarrera", true, false) as Button).pressed.emit()
+	await _frames()
+	var hoja := f.find_child("HojaQueSer", true, false)
+	_check(hoja != null, "al dejar La Moneda el botón principal pregunta «¿Qué quieres ser ahora?»")
+	if hoja != null:
+		for id in ["oposicion", "mirar", "inicio"]:
+			var b := hoja.find_child("Camino_" + id, true, false) as Button
+			_check(b != null and b.get_global_rect().end.x <= 390.5, "la hoja ofrece el camino %s y cabe en 390 px" % id)
+		(hoja.find_child("Camino_mirar", true, false) as Button).pressed.emit()
+		await _frames()
+		_check(emitidas == ["mirar"] and f.find_child("HojaQueSer", true, false) == null, "«Mirar desde fuera» abre la etapa y cierra la hoja")
 	f.queue_free()
 	m.mod.expres.iniciar()
 	var p := PantallaExpresidente.new()
