@@ -129,21 +129,62 @@ static func filtracion(motor: MotorTurno, refrescar: Callable) -> Control:
 		ops.name = "RespuestasFiltracion"
 		for op in MediosAccion.RESPUESTAS:
 			var vi := motor.mod.medios.filtracion_vista(op)
-			var b := FilasUI.fila_boton([[Idioma.t(String(datos()["respuestas"][op]["titulo"])), 15, Tema.TEXTO, true],
-				[Idioma.t(String(datos()["respuestas"][op]["detalle"])), 11, Tema.TEXTO_SUAVE]], Tema.ROJO.darkened(0.35) if op == "desmentir" else (Tema.PANEL if op == "explicar" else FilasUI.HONDO), 64.0)
+			var b := boton_texto(Idioma.t(String(datos()["respuestas"][op]["titulo"])), Idioma.t(String(datos()["respuestas"][op]["detalle"])),
+				Tema.ROJO.darkened(0.35) if op == "desmentir" else (Tema.PANEL if op == "explicar" else FilasUI.HONDO))
 			b.name = "Filtracion_" + op
 			b.disabled = not bool(vi["ok"])
-			b.tooltip_text = Idioma.t(String(datos()["respuestas"][op]["detalle"]))
+			if b.disabled:
+				(b.get_parent() as Control).modulate.a = 0.55
 			b.pressed.connect(func() -> void: _hacer(motor, func() -> Dictionary: return motor.mod.medios.responder(op), medio, refrescar))
-			Movimiento.presion(b)
-			ops.add_child(b)
+			ops.add_child(b.get_parent())
 		v.add_child(ops)
 		Movimiento.escalonar(ops, 0.15)
 	var tarjeta := FilasUI.tarjeta(v, Tema.OCEANO, Color(Tema.ROJO, 0.8))
 	tarjeta.name = "Filtracion"
-	if String(f["r"]) == "" and Movimiento.activo():  # lo pendiente late una vez al aparecer
+	if String(f["r"]) == "" and Movimiento.intenso():  # lo pendiente late una vez al aparecer (con «Reducir movimiento», solo el fundido)
 		tarjeta.ready.connect(func() -> void: Movimiento.latido(tarjeta, 1.03), CONNECT_ONE_SHOT)
 	return tarjeta
+
+
+static func boton_texto(titulo: String, detalle: String, fondo: Color) -> Button:
+	## Respuesta con el detalle completo en varias líneas (en 390 px no cabe en una): una tarjeta que crece con el texto (nunca menos de
+	## 64 px) y, encima, un botón plano del mismo tamaño que recibe el toque. Devuelve el botón; la tarjeta es su padre. Al tocarla se hunde
+	## y rebota como los demás botones (solo con animaciones).
+	var card := PanelContainer.new()
+	card.custom_minimum_size = Vector2(0, 64)
+	var sb := Tema.caja(fondo, 14)
+	sb.content_margin_left = 12
+	sb.content_margin_right = 12
+	sb.content_margin_top = 8
+	sb.content_margin_bottom = 8
+	card.add_theme_stylebox_override("panel", sb)
+	var v := FilasUI.col(2)
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(Tema.etiqueta(titulo, 15, Tema.TEXTO, true))
+	v.add_child(Tema.etiqueta(detalle, 11, Tema.TEXTO_SUAVE))
+	card.add_child(v)
+	var b := Button.new()
+	b.flat = true
+	b.custom_minimum_size = Vector2(Tema.TACTIL, 64)
+	var vacia := StyleBoxEmpty.new()
+	for e in ["normal", "hover", "pressed", "disabled"]:
+		b.add_theme_stylebox_override(e, vacia)
+	b.add_theme_stylebox_override("focus", Tema.caja(Color(0, 0, 0, 0), 14, Tema.ORO, 2))
+	b.set_meta("sin_presion", true)  # la que se hunde es la tarjeta
+	b.mouse_entered.connect(func() -> void: card.self_modulate = Color(1.08, 1.08, 1.08))
+	b.mouse_exited.connect(func() -> void: card.self_modulate = Color.WHITE)
+	b.button_down.connect(func() -> void: _hundir(card, 0.97, Movimiento.RAPIDO))
+	b.button_up.connect(func() -> void: _hundir(card, 1.0, 0.24))
+	card.add_child(b)
+	return b
+
+
+static func _hundir(c: Control, e: float, dur: float) -> void:
+	if not Movimiento.activo() or not c.is_inside_tree():
+		return
+	c.pivot_offset = c.size * 0.5
+	c.create_tween().tween_property(c, "scale", Vector2.ONE * e, dur).set_trans(Tween.TRANS_BACK if e >= 1.0 else Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 # ---------------------------------------------------------------- nota de cada titular
@@ -160,7 +201,7 @@ static func nota(motor: MotorTurno, t: Dictionary, refrescar: Callable) -> Contr
 	b.name = "AbrirNota_" + medio
 	b.pressed.connect(func() -> void:
 		abierta = "" if abierta == medio else medio
-		refrescar.call())
+		refrescar.call(""))
 	Movimiento.presion(b)
 	v.add_child(b)
 	if not abierta_aqui:
@@ -235,7 +276,7 @@ static func _hacer(motor: MotorTurno, accion: Callable, medio: String, refrescar
 		else:
 			k = String(r.get("op", "ignorar"))
 		ultimo = {"texto": tx("resultados", k, medio, motor), "bueno": bueno, "delta": motor.estado.ind("aprobacion") - ap}
-	refrescar.call()
+	refrescar.call(String(ultimo["texto"]))
 
 
 static func resultado() -> Control:

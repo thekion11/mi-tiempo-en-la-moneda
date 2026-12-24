@@ -24,9 +24,14 @@ static func crear_vista(motor: MotorTurno, al_cambiar: Callable) -> Control:
 	caja.add_child(fila)
 	var vistas: Array = [PanelRedes.crear(motor, al_cambiar), null, null]
 	var botones: Array[Button] = []
+	var al_cambiar_prensa := func(aviso: String) -> void:  # tras responder la filtración, la marca de la pestaña se va
+		if botones.size() > 1 and botones[1].find_child("Marca", false, false) != null:
+			botones[1].find_child("Marca", false, false).visible = _pendiente(motor)
+		if al_cambiar.is_valid():
+			al_cambiar.call(aviso)
 	var mostrar := func(k: int) -> void:
 		if vistas[k] == null:
-			vistas[k] = crear(motor, al_cambiar) if k == 1 else PanelEncuestas.crear(motor)
+			vistas[k] = crear(motor, al_cambiar_prensa) if k == 1 else PanelEncuestas.crear(motor)
 			caja.add_child(vistas[k])
 		for j in range(vistas.size()):
 			if vistas[j] != null:
@@ -38,7 +43,7 @@ static func crear_vista(motor: MotorTurno, al_cambiar: Callable) -> Control:
 		b.name = "Pestana" + PESTANAS[k]
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(mostrar.bind(k))
-		if k == 1 and not motor.mod.medios.filtracion().is_empty() and String(motor.mod.medios.filtracion()["r"]) == "":
+		if k == 1 and _pendiente(motor):
 			b.add_child(_marca())  # medios interactivos: hay una filtración por responder
 		botones.append(b)
 		fila.add_child(b)
@@ -74,10 +79,10 @@ static func _llenar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable)
 	for h in col.get_children():
 		col.remove_child(h)
 		h.queue_free()
-	var refrescar := func() -> void:
+	var refrescar := func(aviso: String) -> void:  # aviso: lo que acaba de pasar (vacío al solo abrir o cerrar una nota)
 		_llenar(col, motor, al_cambiar)
-		if al_cambiar.is_valid():
-			al_cambiar.call()
+		if aviso != "" and al_cambiar.is_valid():
+			al_cambiar.call(aviso)  # la pantalla del día refresca movimientos y caja y muestra el aviso
 	var ed := motor.mod.prensa.ultima()
 	if ed.is_empty():
 		col.add_child(FilasUI.vacio(Idioma.t("La prensa publica su primera edición al empezar la semana de gobierno."), "people"))
@@ -141,8 +146,14 @@ static func _pieza(motor: MotorTurno, ed: Dictionary, t: Dictionary, grande: boo
 	return v
 
 
+static func _pendiente(motor: MotorTurno) -> bool:
+	## ¿Hay una filtración que espera respuesta?
+	var f := motor.mod.medios.filtracion()
+	return not f.is_empty() and String(f["r"]) == ""
+
+
 static func _marca() -> Control:
-	## Punto dorado en la esquina de la pestaña: hay algo por responder.
+	## Punto rojo en la esquina de la pestaña: hay algo por responder.
 	var m := Panel.new()
 	m.name = "Marca"
 	m.add_theme_stylebox_override("panel", Tema.caja(Tema.ROJO, 6, Tema.CREMA, 2))
@@ -151,7 +162,7 @@ static func _marca() -> Control:
 	m.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	m.position = Vector2(-16, 6)
 	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if Movimiento.activo():
+	if Movimiento.intenso():  # con «Reducir movimiento» el punto no late
 		m.ready.connect(func() -> void: Movimiento.latido(m, 1.4), CONNECT_ONE_SHOT)
 	return m
 

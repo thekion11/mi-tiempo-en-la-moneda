@@ -165,8 +165,9 @@ static func _mancheta(medio: String, est: String, grande: bool, semana: int) -> 
 
 static func _mercados(motor: MotorTurno) -> Control:
 	## Línea de mercados del diario económico: crecimiento, inflación y desempleo de hoy (cifras del juego).
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 10)
+	var h := HFlowContainer.new()  # en 390 px las tres cifras no caben en una línea: bajan a la siguiente
+	h.add_theme_constant_override("h_separation", 10)
+	h.add_theme_constant_override("v_separation", 2)
 	var nombres := {"crecimiento": Idioma.t("CRECIMIENTO"), "inflacion": Idioma.t("INFLACIÓN"), "desempleo": Idioma.t("DESEMPLEO")}
 	for id: String in nombres:
 		if not motor.economia.tiene(id):

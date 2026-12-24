@@ -14974,3 +14974,108 @@ msgstr "That promise ambition doesn't exist in this game: choose small, medium o
 
 msgid "La ambición de tus promesas se elige durante la campaña."
 msgstr "You choose how ambitious your promises are during the campaign."
+
+msgid "su periodista"
+msgstr "their reporter"
+
+msgid "No se puede ahora."
+msgstr "Not possible right now."
+
+msgid "Tu relación con los medios"
+msgstr "Your relationship with the media"
+
+msgid "FILTRACIÓN"
+msgstr "LEAK"
+
+msgid "%s prepara una nota"
+msgstr "%s is preparing a story"
+
+msgid "Plazo: %s"
+msgstr "Deadline: %s"
+
+msgid "Vence esta semana"
+msgstr "Due this week"
+
+msgid "Cerrar la nota"
+msgstr "Close the story"
+
+msgid "Leer la nota y responder"
+msgstr "Read the story and respond"
+
+msgid "Leer la nota"
+msgstr "Read the story"
+
+msgid "Relación con %s: %d/100 · %s"
+msgstr "Relationship with %s: %d/100 · %s"
+
+msgid "Réplica publicada"
+msgstr "Reply published"
+
+msgid "Réplica recortada"
+msgstr "Reply cut short"
+
+msgid "Pedir derecho a réplica"
+msgstr "Request a right of reply"
+
+msgid "%s de que la publiquen bien · %s"
+msgstr "%s chance they run it fairly · %s"
+
+msgid "Caja %s · relación +%s · cuota %s"
+msgstr "Treasury %s · relationship +%s · share %s"
+
+msgid "habrá escrutinio"
+msgstr "there will be scrutiny"
+
+msgid "Poner avisaje estatal"
+msgstr "Place state advertising"
+
+msgid "Aprobación %s"
+msgstr "Approval %s"
+
+msgid "Lo último con los medios"
+msgstr "Latest with the media"
+
+msgid "EDICIÓN IMPRESA"
+msgstr "PRINT EDITION"
+
+msgid "INVESTIGACIÓN"
+msgstr "INVESTIGATION"
+
+msgid "¡EXCLUSIVO!"
+msgstr "EXCLUSIVE!"
+
+msgid "MERCADOS Y POLÍTICA"
+msgstr "MARKETS AND POLITICS"
+
+msgid "NOTICIERO CENTRAL"
+msgstr "EVENING NEWS"
+
+msgid "AL AIRE DESDE EL SUR"
+msgstr "ON AIR FROM THE SOUTH"
+
+msgid "CRECIMIENTO"
+msgstr "GROWTH"
+
+msgid "INFLACIÓN"
+msgstr "INFLATION"
+
+msgid "DESEMPLEO"
+msgstr "UNEMPLOYMENT"
+
+msgid "%s FM"
+msgstr "%s FM"
+
+msgid "%s prepara una nota con una filtración. Respóndela en la Prensa antes de que venza el plazo."
+msgstr "%s is preparing a story based on a leak. Respond in the Press tab before the deadline."
+
+msgid "Responder la filtración"
+msgstr "Respond to the leak"
+
+msgid "Desmentir, explicar con datos o no responder."
+msgstr "Deny it, explain with data or stay silent."
+
+msgid "La relación con cada periodista (sus charlas, tus réplicas y el avisaje) cambia cómo te trata su medio."
+msgstr "Your relationship with each reporter (your talks, your replies and state advertising) changes how their outlet treats you."
+
+msgid "%s · %s. %s"
+msgstr "%s · %s. %s"
