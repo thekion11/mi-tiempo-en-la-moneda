@@ -130,17 +130,23 @@ static func _aplicar_entradas(motor: MotorTurno, entradas: Array, tolerante: boo
 	while ultimo_cierre >= 0 and String(entradas[ultimo_cierre]["tipo"]) != "cerrar":
 		ultimo_cierre -= 1
 	motor.fx.motivos_activos = ultimo_cierre < 0  # los motivos se vacían en cada cierre: solo cuentan desde el último (§EX)
+	var est := motor.estado  # el mismo objeto durante toda la partida
 	for i in range(entradas.size()):
 		var e: Dictionary = entradas[i]
 		if i == ultimo_cierre:
 			motor.fx.motivos_activos = true
-		var n_ent := motor.estado.entradas.size()
-		match String(e["tipo"]):
+		var n_ent := est.entradas.size()
+		var tipo := String(e["tipo"])
+		match tipo:
 			"jugar":
 				motor.cartas.jugar_carta(int(e["idx"]), String(e["ministro"]), String(e["region"]), bool(e.get("delegada", false)))
 			"cerrar":
 				# después de «jugar», la entrada más frecuente: el match compara los tipos en orden (§EX)
 				motor.terminar_turno()
+			"decision":
+				motor.eventos.decidir(String(e["evento"]), int(e["idx"]))
+			"ext":
+				motor.mod.reproducir(e)
 			"gabinete":
 				motor.elegir_gabinete(e["ids"])
 			"asesor":
@@ -178,12 +184,8 @@ static func _aplicar_entradas(motor: MotorTurno, entradas: Array, tolerante: boo
 				var r_c := motor.mandato.continuar_segundo_mandato() if bool(e.get("segundo", false)) else motor.continuar_carrera()  # §EF punto 1
 				if bool(r_c["ok"]):
 					motor.iniciar_turno()
-			"decision":
-				motor.eventos.decidir(String(e["evento"]), int(e["idx"]))
 			"recompensa":
 				motor.recompensa.cobrar()
-			"ext":
-				motor.mod.reproducir(e)
 			"camp":
 				motor.mod.campana.reproducir(e)
 			"opo":
@@ -215,9 +217,9 @@ static func _aplicar_entradas(motor: MotorTurno, entradas: Array, tolerante: boo
 				var r := motor.resolver_eleccion_presidencial()
 				if bool(r["electo"]) or bool(r["balotaje"]):
 					motor.iniciar_turno()
-		if motor.estado.entradas.size() == n_ent:  # el motor no la anotó (las réplicas «ext» de los módulos nunca se anotan solas)
-			if tolerante and String(e["tipo"]) != "ext":  # el resto se anota sola cuando aplica: si no, con los datos nuevos ya no aplicó
+		if est.entradas.size() == n_ent:  # el motor no la anotó (las réplicas «ext» de los módulos nunca se anotan solas)
+			if tolerante and tipo != "ext":  # el resto se anota sola cuando aplica: si no, con los datos nuevos ya no aplicó
 				perdidas.append(e)  # migración (§R9): con datos nuevos la acción ya no aplica; no se repite ni se guarda
 			else:
-				motor.estado.registrar_entrada(String(e["tipo"]), e)  # se anota tal cual, así guardar después de cargar no la pierde
+				est.registrar_entrada(tipo, e)  # se anota tal cual, así guardar después de cargar no la pierde
 	return perdidas
