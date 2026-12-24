@@ -1,10 +1,12 @@
 class_name SelloVoto
 extends Control
 ## Sello APROBADA / RECHAZADA de una votación (dirección visual v4). Vive fuera de los contenedores para que
-## su giro y su escala no se reinicien: cae girado desde grande, golpea (onda expansiva, chispas, temblor de la
-## capa y sonido) y, si se rechaza, hace un vaivén de «no». Sin animaciones queda quieto en su estado final.
+## su giro y su escala no se reinicien: cae girado desde grande, golpea (onda expansiva, chispas y sonido) y, si se
+## rechaza, hace un vaivén de «no» y las chispas caen. La sacudida la pone el hemiciclo (Hemiciclo.rematar), sin mover botones.
+## Con «Reducir movimiento» solo se funde. Sin animaciones queda quieto en su estado final.
 
 const GIRO := -6.0
+const GOLPE := 0.2  # de la aparición al golpe: Hemiciclo.rematar empieza justo ahí
 
 var aprobada: bool = true
 var demora: float = 1.35
@@ -49,13 +51,19 @@ func _ready() -> void:
 	if not Movimiento.activo():
 		return
 	_caja.modulate.a = 0.0
+	if not Movimiento.intenso():
+		var suave := _caja.create_tween()
+		suave.tween_interval(demora)
+		suave.tween_property(_caja, "modulate:a", 1.0, GOLPE)
+		suave.tween_callback(_golpe)
+		return
 	_caja.scale = Vector2.ONE * 3.0
 	_caja.rotation_degrees = -18.0
 	var tw := _caja.create_tween()
 	tw.tween_interval(demora)
 	tw.tween_property(_caja, "modulate:a", 1.0, 0.08)
-	tw.parallel().tween_property(_caja, "scale", Vector2.ONE * 0.9, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tw.parallel().tween_property(_caja, "rotation_degrees", GIRO, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.parallel().tween_property(_caja, "scale", Vector2.ONE * 0.9, GOLPE).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.parallel().tween_property(_caja, "rotation_degrees", GIRO, GOLPE).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.tween_callback(_golpe)
 	tw.tween_property(_caja, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	if not aprobada:  # vaivén de «no»
@@ -74,12 +82,8 @@ func _centrar() -> void:
 func _golpe() -> void:
 	Feedback.sonar("ley_aprobada" if aprobada else "ley_rechazada")  # ítem 50: sonido propio de la ley, distinto de exito y error
 	Feedback.vibrar(45 if aprobada else 70)
-	var capa := get_parent()  # la columna del evento tiembla un instante (no es un contenedor: su posición no se reinicia)
-	if Movimiento.intenso() and capa != null and capa.get_parent() is Control and not (capa.get_parent() is Container):
-		var c := capa as Control
-		var tw := c.create_tween()
-		for d in [Vector2(0, 7), Vector2(-4, -3), Vector2(3, 2), Vector2(0, 0)]:
-			tw.tween_property(c, "position", d + Vector2(c.offset_left, c.offset_top), 0.05)
+	if not Movimiento.intenso():  # «Reducir movimiento»: ni onda ni chispas
+		return
 	create_tween().tween_method(func(t: float) -> void:
 		_onda = t
 		queue_redraw(), 0.0, 1.0, 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
@@ -92,9 +96,11 @@ func _draw() -> void:
 	var r := Rect2(_caja.position, _caja.size).grow(8.0 + 34.0 * _onda)
 	draw_style_box(_contorno(col, 1.0 - _onda), r)
 	var c := size * 0.5
-	for v in (_chispas if Movimiento.intenso() else []):
-		var p := c + v * (_caja.size.x * 0.5 + 70.0 * _onda)
-		draw_circle(p, 3.5 * (1.0 - _onda), Color(col if aprobada else Tema.mal(), 1.0 - _onda))
+	for i in range(_chispas.size()):
+		var p := c + _chispas[i] * (_caja.size.x * 0.5 + 70.0 * _onda)
+		if not aprobada:
+			p.y += 46.0 * _onda * _onda  # rechazada: las chispas caen
+		draw_circle(p, 5.0 * (1.0 - _onda), Color(Tema.ORO if aprobada and i % 2 == 0 else col, 1.0 - _onda))
 
 
 func _contorno(col: Color, a: float) -> StyleBoxFlat:

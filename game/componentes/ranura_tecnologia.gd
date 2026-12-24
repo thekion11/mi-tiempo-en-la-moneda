@@ -85,7 +85,9 @@ func _desplegar() -> void:
 	var caja := VBoxContainer.new()
 	caja.set_anchors_preset(Control.PRESET_CENTER)
 	caja.add_theme_constant_override("separation", 8)
-	caja.add_child(Tema.etiqueta("Tecnologías · toca una y tócala de nuevo para jugarla", 12, Tema.CELESTE, false, 600))
+	var rotulo := Tema.etiqueta("Tecnologías · toca una y tócala de nuevo para jugarla", 12, Tema.CELESTE, false, 600)
+	rotulo.offset_right = 0.0  # la caja se centra al entrar: sin ancho previo (Tema.etiqueta)
+	caja.add_child(rotulo)
 	var sc := ScrollContainer.new()
 	sc.custom_minimum_size = Vector2(minf(Tema.ANCHO - 32, get_viewport_rect().size.x - 32), CartaTecnologia.ALTO + 8)
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

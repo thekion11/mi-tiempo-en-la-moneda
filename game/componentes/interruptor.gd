@@ -2,16 +2,22 @@ class_name Interruptor
 extends RefCounted
 ## Interruptor (CheckButton) con los colores de la paleta: encendido, pista oro y perilla crema; apagado, pista panel con
 ## borde claro (el del tema por defecto era casi invisible sobre el océano); deshabilitado, más tenue. Se dibuja una vez.
+## Al cambiarlo la perilla se desliza (CUADROS dibujos intermedios en caché); sin animaciones o con «Reducir movimiento» cambia al instante.
 
 const ANCHO := 40
 const ALTO := 22
+const CUADROS := 6  # tramos del deslizamiento
 
 static var _cache: Dictionary = {}
 
 
 static func aplicar(cb: CheckButton) -> void:
+	cb.set_meta("sin_presion", true)  # fila de borde a borde: no crece ni se hunde (la lista la cortaría); responde la perilla
 	for clave in ["checked", "unchecked", "checked_disabled", "unchecked_disabled", "checked_mirrored", "unchecked_mirrored", "checked_disabled_mirrored", "unchecked_disabled_mirrored"]:
-		cb.add_theme_icon_override(clave, _icono(clave.begins_with("checked"), clave.contains("disabled")))
+		cb.add_theme_icon_override(clave, _icono(1.0 if clave.begins_with("checked") else 0.0, clave.contains("disabled")))
+	if not cb.has_meta("_desliza"):
+		cb.set_meta("_desliza", true)
+		cb.toggled.connect(func(on: bool) -> void: _deslizar(cb, on))
 	cb.add_theme_color_override("font_color", Tema.TEXTO)
 	cb.add_theme_color_override("font_hover_color", Tema.TEXTO)
 	cb.add_theme_color_override("font_pressed_color", Tema.TEXTO)
@@ -20,20 +26,38 @@ static func aplicar(cb: CheckButton) -> void:
 	cb.add_theme_color_override("font_disabled_color", Color(Tema.TEXTO_SUAVE, 0.7))
 
 
-static func _icono(encendido: bool, apagado_del_todo: bool) -> Texture2D:
-	var clave := "%s|%s" % [encendido, apagado_del_todo]
+static func _deslizar(cb: CheckButton, on: bool) -> void:
+	## Pinta los tramos en el ícono del estado nuevo; el del otro estado queda siempre en su dibujo final.
+	if cb.has_meta("_tw_perilla") and is_instance_valid(cb.get_meta("_tw_perilla")):
+		(cb.get_meta("_tw_perilla") as Tween).kill()
+	var poner := func(paso: int) -> void: cb.add_theme_icon_override("checked" if on else "unchecked", _icono(float(paso) / float(CUADROS), false))
+	cb.add_theme_icon_override("unchecked" if on else "checked", _icono(0.0 if on else 1.0, false))
+	if not cb.is_inside_tree() or not Movimiento.intenso():
+		poner.call(CUADROS if on else 0)
+		return
+	var tw := cb.create_tween()
+	cb.set_meta("_tw_perilla", tw)
+	poner.call(1 if on else CUADROS - 1)  # desde el primer cuadro: sin asomarse el dibujo final
+	for i in range(2, CUADROS + 1):
+		tw.tween_interval(0.024)
+		tw.tween_callback(poner.bind(i if on else CUADROS - i))
+
+
+static func _icono(avance: float, apagado_del_todo: bool) -> Texture2D:
+	## `avance` 0 = apagado, 1 = encendido; en medio, la perilla a mitad de camino y los colores mezclados.
+	var clave := "%.2f|%s" % [avance, apagado_del_todo]
 	if _cache.has(clave):
 		return _cache[clave]
 	var esc := 2  # se pinta al doble y se muestra a tamaño lógico: nítido en el teléfono
 	var w := ANCHO * esc
 	var h := ALTO * esc
 	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
-	var pista := Tema.ORO if encendido else Tema.PANEL
-	var borde := Tema.ORO if encendido else Tema.PANEL.lightened(0.45)
-	var perilla := Tema.CREMA if encendido else Tema.PANEL.lightened(0.6)
+	var pista := Tema.PANEL.lerp(Tema.ORO, avance)
+	var borde := Tema.PANEL.lightened(0.45).lerp(Tema.ORO, avance)
+	var perilla := Tema.PANEL.lightened(0.6).lerp(Tema.CREMA, avance)
 	var alfa := 0.45 if apagado_del_todo else 1.0
 	var r := float(h) * 0.5
-	var cx := float(w) - r if encendido else r
+	var cx := lerpf(r, float(w) - r, avance)
 	for y in range(h):
 		for x in range(w):
 			var px := float(x) + 0.5
