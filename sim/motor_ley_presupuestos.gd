@@ -54,10 +54,15 @@ func _ingreso_unix(anio: int) -> int:
 func ventana() -> Dictionary:
 	## Plazo de la ley en la semana actual (solo lectura): {abierta, anio, primera_semana, semanas_restantes, presentada}. `anio` es el año de
 	## ingreso (la ley rige el año siguiente). Fuera del gobierno o del plazo, abierta = false.
-	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
-	var res := {"abierta": false, "anio": 0, "primera_semana": false, "semanas_restantes": 0, "presentada": false}
+	if not _plazo(_ref.get_ref() as MotorTurno):
+		return {"abierta": false, "anio": 0, "primera_semana": false, "semanas_restantes": 0, "presentada": false}
+	return {"abierta": true, "anio": _v_anio, "primera_semana": _v_prim, "semanas_restantes": _v_rest, "presentada": (_st()["anios"] as Dictionary).has(str(_v_anio))}
+
+
+func _plazo(_m: MotorTurno) -> bool:
+	## ¿Está abierto el plazo esta semana? Deja en _v_* el año, si es la primera semana y las que quedan (sin armar el diccionario de ventana()).
 	if _m.estado.etapa != "gobierno":
-		return res
+		return false
 	var s := _dia_unix()
 	var plazo := int(_cfg()["plazo_dias"])
 	var dia_seg := 86400
@@ -76,15 +81,7 @@ func ventana() -> Dictionary:
 		_v_anio = a
 		_v_prim = s <= o
 		_v_rest = int((fin - s) / sem)
-	if not _v_ab:
-		return res
-	var anio := _v_anio
-	res["abierta"] = true
-	res["anio"] = anio
-	res["primera_semana"] = _v_prim
-	res["semanas_restantes"] = _v_rest
-	res["presentada"] = (_st()["anios"] as Dictionary).has(str(anio))
-	return res
+	return _v_ab
 
 
 var _v_s := -1  # caché de ventana(): día, semana y plazo con que se calculó, y su resultado
@@ -214,14 +211,17 @@ func amanecer() -> void:
 		return
 	var s := _dia_unix()
 	var mb: Dictionary = _cfg()["meta_balance"]
-	var st: Dictionary = _st().duplicate(true)
+	var st := _st()  # se copia solo si toca evaluar algún año (casi ninguna semana)
 	var cambio := false
 	for k in st["anios"].keys():
 		var r: Dictionary = st["anios"][k]
 		if bool(r["evaluada"]) or s + (_m.estado.dias_por_turno - 1) * 86400 < _ingreso_unix(int(k) + 1):
 			continue
+		if not cambio:
+			st = st.duplicate(true)
+			r = st["anios"][k]
+			cambio = true
 		r["evaluada"] = true
-		cambio = true
 		var falta := float(r["meta"]) - _m.estado.ind("fiscal") - float(mb["tolerancia"])
 		r["falta"] = maxf(0.0, falta)
 		if falta > 0.0:
@@ -237,12 +237,11 @@ func _omision(_m: MotorTurno) -> void:
 	var e := _m.estado
 	if c.is_empty() or e.etapa != "gobierno":
 		return
-	var v := ventana()
-	if bool(v["abierta"]):
-		if bool(v["presentada"]):
+	if _plazo(_m):
+		if (_st()["anios"] as Dictionary).has(str(_v_anio)):
 			e.extra.erase("lp_pend")
 		else:
-			e.extra["lp_pend"] = int(v["anio"])
+			e.extra["lp_pend"] = _v_anio
 		return
 	if not e.extra.has("lp_pend"):
 		return

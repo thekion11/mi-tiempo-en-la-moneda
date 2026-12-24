@@ -78,6 +78,28 @@ static func aplicar(m: MotorTurno, acc: Dictionary, ref: String) -> Array[Dictio
 	return res
 
 
+static var _grupos: Dictionary = {}  # sector -> ids de sus personajes (el elenco no cambia en la sesión)
+
+
+static func mover(m: MotorTurno, sectores: Dictionary, ref: String) -> void:
+	## Como `aplicar`, sin calcular la relación de antes y después: para lo que pasa casi todas las semanas (cartas ciudadanas, §VC). Las señales
+	## del país se leen una sola vez para todos.
+	var c := cfg(m)
+	if c.is_empty() or m.estado.etapa != "gobierno" or not m.mod.profundidad.activo():
+		return
+	var pr := m.mod.profundidad
+	pr._senales(m)
+	for s in sectores:
+		var d := float(sectores[s])
+		if not _grupos.has(s):
+			_grupos[s] = miembros(String(s))
+		var hecho := [[String(c["hecho_a_favor"] if d > 0.0 else c["hecho_en_contra"]), absf(d) / float(c["relacion_por_hecho"]), ref]]
+		for id in _grupos[s]:
+			var st := pr.estado_de(id, true)
+			if not st.is_empty() and pr.aplicar(st, hecho, true):
+				st["animo"] = pr.animo_de(st, id)
+
+
 static func reacciones(m: MotorTurno, cambios: Array[Dictionary], sal: String) -> Array[Dictionary]:
 	## Hasta reacciones_max personajes que reaccionan en voz alta (el de cada sector que más cambió, alternando a favor y en contra):
 	## [{id, nombre, cargo, grupo, texto, emocion}]. La línea sale de su banco «apoyo» o «critica», elegida con la semilla y `sal`.

@@ -225,7 +225,7 @@
     ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ficticio_2026",
-    "familia": "politica"
+    "aviso": true, "familia": "politica"
   },
   {
     "id": "evt_cuenta_publica_a2",
@@ -272,7 +272,7 @@
     ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ficticio_2026",
-    "familia": "politica"
+    "aviso": true, "familia": "politica"
   },
   {
     "id": "evt_cuenta_publica_a3",
@@ -319,7 +319,7 @@
     ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ficticio_2026",
-    "familia": "politica"
+    "aviso": true, "familia": "politica"
   },
   {
     "id": "evt_presupuesto_a4",
@@ -342,7 +342,7 @@
     ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ficticio_2026",
-    "familia": "politica"
+    "aviso": true, "familia": "politica"
   },
   {
     "id": "evt_cuenta_publica_a4",
@@ -1408,7 +1408,7 @@
         ]
       }
     ],
-    "familia": "externo"
+    "familia": "naturaleza"
   },
   {
     "id": "evt_ext_cobre",
@@ -1486,7 +1486,7 @@
         ]
       }
     ],
-    "familia": "externo",
+    "familia": "economia",
     "contexto": [
       {
         "ind": "fiscal",
@@ -1579,7 +1579,7 @@
         ]
       }
     ],
-    "familia": "externo",
+    "familia": "naturaleza",
     "meses": [
       12,
       1,
@@ -1653,7 +1653,7 @@
         ]
       }
     ],
-    "familia": "externo"
+    "familia": "social"
   },
   {
     "id": "evt_min_hacienda",
@@ -7454,7 +7454,7 @@
     "efectos_base": [],
     "etapa": "oposicion",
     "fuente": "fuentes.json#ficticio_2026",
-    "familia": "externo",
+    "familia": "naturaleza",
     "opciones": [
       {
         "texto": "Ofrecer colaboración en la emergencia",
@@ -10213,7 +10213,7 @@
         1
       ]
     },
-    "familia": "externo"
+    "familia": "naturaleza"
   },
   {
     "id": "evt_cad_marea_negra",
@@ -10330,7 +10330,7 @@
         0
       ]
     },
-    "familia": "externo"
+    "familia": "naturaleza"
   },
   {
     "id": "evt_cad_pueblos_aislados",
@@ -10427,7 +10427,7 @@
         }
       }
     ],
-    "familia": "externo"
+    "familia": "naturaleza"
   },
   {
     "id": "evt_cad_precio_huevos",
@@ -10549,7 +10549,7 @@
       "categoria": "energia",
       "factor": 1.3
     },
-    "familia": "externo"
+    "familia": "economia"
   },
   {
     "id": "evt_ext_credito_multilateral",
@@ -10645,7 +10645,7 @@
       "factor": 1.3,
       "opcion": 0
     },
-    "familia": "externo"
+    "familia": "economia"
   },
   {
     "id": "evt_salario_minimo_a1",
@@ -10675,6 +10675,7 @@
     ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ley_21830_ingreso_minimo",
+    "aviso": true,
     "familia": "economia"
   },
   {
@@ -10890,6 +10891,7 @@
     ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ley_21830_ingreso_minimo",
+    "aviso": true,
     "familia": "economia"
   },
   {
@@ -11105,6 +11107,7 @@
     ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ley_21830_ingreso_minimo",
+    "aviso": true,
     "familia": "economia"
   },
   {
@@ -11320,6 +11323,7 @@
     ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ley_21830_ingreso_minimo",
+    "aviso": true,
     "familia": "economia"
   },
   {
@@ -11671,7 +11675,7 @@
         ]
       }
     ],
-    "familia": "externo",
+    "familia": "naturaleza",
     "plazo": {
       "semanas": 2,
       "evento": "evt_cad_apagon_largo",
@@ -11782,7 +11786,7 @@
         ]
       }
     ],
-    "familia": "externo",
+    "familia": "institucion",
     "plazo": {
       "semanas": 2,
       "evento": "evt_cad_datos_filtrados",
@@ -11889,7 +11893,7 @@
         ]
       }
     ],
-    "familia": "externo",
+    "familia": "naturaleza",
     "plazo": {
       "semanas": 2,
       "evento": "evt_cad_incendio_urbano",

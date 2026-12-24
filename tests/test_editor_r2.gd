@@ -130,7 +130,7 @@ func _ficha(datos: Dictionary) -> void:
 	_check(FichaEscenario.texto(c, datos).contains("- Dificultad estimada: muy difícil") or FichaEscenario.texto(c, datos).contains("- Dificultad estimada: difícil"),
 		"una copia con bancada muy chica se estima difícil: %s" % FichaEscenario.texto(c, datos).split("\n")[5])
 	var vp := FichaEscenario.vista_previa(c, datos)
-	_check(vp.contains("Dificultad estimada") and vp.contains("3 eventos propios"), "la vista previa resume el escenario: %s" % vp)
+	_check(vp.contains("Dificultad estimada") and vp.contains("%d eventos propios" % (c["eventos"] as Array).size()), "la vista previa resume el escenario: %s" % vp)
 	var mal := c.duplicate(true)
 	mal["titulo"] = ""
 	_check(FichaEscenario.vista_previa(mal, datos) != "", "la vista previa sale aunque el escenario tenga errores")

@@ -83,7 +83,7 @@ def sin_marcas(obj):
 
 def main() -> int:
     errores = []
-    for arch in ("cartas.json", "cartas_curadas.json", "eventos.json", "juego_eventos_reales.json", "ministros.json", "metas.json", "asesores.json", "coalicion.json"):
+    for arch in ("cartas.json", "cartas_curadas.json", "eventos.json", "juego_eventos_reales.json", "eventos_crisis.json", "ministros.json", "metas.json", "asesores.json", "coalicion.json"):
         errores += revisar(arch, json.loads((DATA / arch).read_text(encoding="utf-8")))
     errores += revisar_lineas(json.loads((DATA / "lineas_personajes.json").read_text(encoding="utf-8")))
     errores += revisar_lineas(sin_marcas(json.loads((DATA / "desenlaces.json").read_text(encoding="utf-8"))), "desenlaces.json")  # finales y logros para rejugar (14-dic-2026)

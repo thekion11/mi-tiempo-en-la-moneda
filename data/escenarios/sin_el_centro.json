@@ -68,5 +68,186 @@
   "bancada_propia": {
     "senadores": 18,
     "diputados": 64
-  }
+  },
+  "eventos": [
+    {
+      "id": "esc_sc_dilema",
+      "tipo": "programado",
+      "etapa": "gobierno",
+      "dia_objetivo": 1,
+      "hora_etiqueta": "08:00",
+      "titulo": "Dos marchas en la puerta",
+      "descripcion": "Todavía no abres el primer cajón y ya hay dos marchas frente a La Moneda, una contra la otra. Las separan ocho metros y una reja.",
+      "familia": "social",
+      "opciones": [
+        {
+          "texto": "Recibir a las dos jefaturas en la misma sala",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -3
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 3
+            }
+          ],
+          "cadena": {
+            "evento": "esc_sc_mesa",
+            "semanas": 6
+          }
+        },
+        {
+          "texto": "Recibir solo al lado que te apoyó",
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": 5
+            },
+            {
+              "ind": "aprobacion",
+              "delta": -4
+            }
+          ],
+          "cadena": {
+            "evento": "esc_sc_calle",
+            "semanas": 5
+          }
+        },
+        {
+          "texto": "Pedir que se vayan a sus casas",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -2
+            },
+            {
+              "ind": "capital",
+              "delta": 2
+            },
+            {
+              "ind": "cohesion",
+              "delta": -1
+            }
+          ],
+          "cadena": {
+            "evento": "esc_sc_calle",
+            "semanas": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "esc_sc_mesa",
+      "tipo": "cadena",
+      "etapa": "gobierno",
+      "hora_etiqueta": "10:00",
+      "titulo": "La foto que nadie quería",
+      "descripcion": "Las dos jefaturas salieron en la misma foto y ahora sus propias bases las tratan de traidoras. Te piden ayuda.",
+      "familia": "social",
+      "opciones": [
+        {
+          "texto": "Darles un triunfo a cada una en la próxima ley",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -4
+            },
+            {
+              "ind": "cohesion",
+              "delta": 3
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "texto": "Repetir la reunión cada mes, sin fotos",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": 3
+            },
+            {
+              "ind": "riesgo_ejecucion",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "texto": "Publicar todo lo que se habló",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 3
+            },
+            {
+              "ind": "capital",
+              "delta": -5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "esc_sc_calle",
+      "tipo": "cadena",
+      "etapa": "gobierno",
+      "hora_etiqueta": "10:00",
+      "titulo": "Vuelven, y son el doble",
+      "descripcion": "Esta vez no hay reja que alcance. Los comerciantes del centro cerraron a mediodía.",
+      "familia": "social",
+      "opciones": [
+        {
+          "texto": "Salir a la plaza a conversar",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 4
+            },
+            {
+              "ind": "capital",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "texto": "Abrir una mesa con las dos partes, tarde pero abierta",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -3
+            },
+            {
+              "ind": "cohesion",
+              "delta": 1
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "texto": "Reforzar la seguridad y esperar",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -3
+            },
+            {
+              "ind": "fiscal",
+              "delta": -2
+            },
+            {
+              "ind": "capital",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -31,6 +31,9 @@ static func texto(motor: MotorTurno, leyes: Dictionary, sel: int) -> String:
 	var aviso := ManoUI.aviso_recursos(motor, c)
 	if aviso != "":
 		return cabeza + Idioma.t("[b]%s:[/b] esta semana no la puedes pagar. Juega cartas que den capital o caja, o espera a que se recuperen.") % aviso
+	var hace := VozCiudadanaLectura.contra(motor, String(c["id"]))  # §VC: dijiste en público lo contrario de lo que hace esta carta
+	if hace >= 0:
+		return cabeza + Idioma.t("[b]Tu palabra:[/b] dijiste lo contrario hace %d semanas. Si la juegas, te lo van a recordar.") % hace
 	if v["corrector"]["aplica"]:
 		return cabeza + Idioma.t("[b]Corrector:[/b] ") + FichaCarta.caber(String(v["corrector"]["mensaje"]))
 	return Idioma.t("[b]%s[/b]\ncuesta %s · %s · mantén presionada la carta para ver su ficha.") % [tit if tit.length() <= 56 else tit.substr(0, 55) + "…", _costo_txt(c, costo), FichaCarta.linea(c, leyes)]

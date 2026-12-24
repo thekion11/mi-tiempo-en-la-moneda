@@ -73,6 +73,10 @@ var _sin_fuentes := false  # la caché es la de ninguna fuente activa (reformas,
 func _todas() -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()
 	var ex := _m.estado.extra
+	if _sin_fuentes and _hay_firma and not (ex.has("inst") or ex.has("tec") or ex.has("legado_activo")):  # lo común: siguen sin haber fuentes (se lee del estado, sin caché que pueda quedar vieja)
+		var h: Variant = ex.get("habilidad")
+		if h == null or not (h.has("temp") or h.get("nodos", _VACIA)):  # sin poderes en efecto ni nodos (un arreglo vacío es falso)
+			return _cache
 	var hab: Dictionary = ex.get("habilidad", _VACIO)
 	var vig: Dictionary = (ex.get("inst", _VACIO) as Dictionary).get("vigentes", _VACIO)
 	var nod: Array = hab.get("nodos", _VACIA)
@@ -130,13 +134,13 @@ func invalidar() -> void:
 
 func suma(clave: String) -> float:
 	## Suma de la regla numérica `clave` en todas las fuentes activas (0 si nadie la toca).
-	return float(_todas().get(clave, 0.0))
+	var t := _todas()
+	return 0.0 if t.is_empty() else float(t.get(clave, 0.0))
 
 
 func factor(clave: String) -> float:
 	## 1 + suma(clave), con piso en reglas_vigentes.factor_min (data/leyes.json): para reglas que escalan una probabilidad o una velocidad.
-	var minimo := float(m.catalogo_leyes["reglas_vigentes"]["factor_min"])
-	return maxf(minimo, 1.0 + suma(clave))
+	return maxf(float((_ref.get_ref() as MotorTurno).catalogo_leyes["reglas_vigentes"]["factor_min"]), 1.0 + suma(clave))
 
 
 func lista(clave: String) -> Array:

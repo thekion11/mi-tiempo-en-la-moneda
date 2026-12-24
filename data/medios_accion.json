@@ -1,0 +1,113 @@
+{
+ "nota": "Textos de los medios interactivos (sim/medios_accion.gd; números en data/leyes.json › medios_accion). Solo presentación: no entra en la simulación. Marcas: {medio} nombre del medio, {periodista} su periodista. Medios, periodistas y fuentes ficticios.",
+ "tratos": {
+  "aliado": "Te trata bien",
+  "neutral": "Distante",
+  "hostil": "En contra"
+ },
+ "solidez": {
+  "alta": "Fuente sólida",
+  "media": "Fuente a medias",
+  "baja": "Fuente débil"
+ },
+ "respuestas": {
+  "desmentir": {
+   "titulo": "Desmentir",
+   "detalle": "Gratis y rinde hoy. Si resulta cierta, saldrá a la luz en unas semanas y costará caro."
+  },
+  "explicar": {
+   "titulo": "Explicar con datos",
+   "detalle": "Cuesta 1 movimiento. Efecto moderado, y sabrás si era cierta."
+  },
+  "ignorar": {
+   "titulo": "No responder",
+   "detalle": "Gratis. Si era cierta, puede crecer y otros medios la recogen."
+  }
+ },
+ "temas": {
+  "sobrecosto": {
+   "titulo": "Sobrecosto en una obra emblemática",
+   "nota": "Según una fuente del ministerio, una de las obras del gobierno costará bastante más de lo anunciado y nadie lo ha dicho.",
+   "cierta": "Los contratos confirman el sobrecosto. Lo reconoces y presentas cómo se va a contener.",
+   "falsa": "Los contratos muestran que el costo está dentro de lo previsto. La nota se cae."
+  },
+  "pugna_gabinete": {
+   "titulo": "Pugna en el gabinete",
+   "nota": "Dos ministros no se hablan y uno amenaza con renunciar, según alguien que estuvo en el último comité político.",
+   "cierta": "Admites diferencias en el gabinete y explicas cómo se van a resolver.",
+   "falsa": "Los dos ministros aparecen juntos y desmienten la pelea. La fuente no se sostiene."
+  },
+  "encuesta_interna": {
+   "titulo": "La encuesta que La Moneda escondió",
+   "nota": "Una encuesta encargada por el gobierno mostraría cifras peores que las públicas, y se habría guardado en un cajón.",
+   "cierta": "Publicas la encuesta completa. Las cifras duelen, pero se agradece la transparencia.",
+   "falsa": "Publicas las encuestas encargadas: no hay ninguna escondida. El medio debe corregir."
+  },
+  "asesor_lobby": {
+   "titulo": "Un asesor y sus reuniones",
+   "nota": "Un asesor del segundo piso se habría reunido con una empresa interesada en una licitación sin registrarlo en la ley del lobby.",
+   "cierta": "El registro tenía una reunión sin informar. Ordenas regularizarla y pides un sumario.",
+   "falsa": "El registro de audiencias muestra todas las reuniones del asesor. No hubo nada oculto."
+  },
+  "recorte_oculto": {
+   "titulo": "El recorte que nadie anunció",
+   "nota": "Hacienda estaría preparando un recorte en programas sociales que no aparece en ningún anuncio.",
+   "cierta": "Confirmas un ajuste acotado y explicas a quién no va a tocar.",
+   "falsa": "Hacienda publica la ejecución del presupuesto: no hay recorte en programas sociales."
+  },
+  "viaje_comitiva": {
+   "titulo": "La comitiva del viaje",
+   "nota": "La última gira habría llevado una comitiva más grande de lo informado, con invitados sin cargo.",
+   "cierta": "Publicas la lista completa y devuelves lo que no correspondía.",
+   "falsa": "La lista oficial coincide con lo informado. La acusación no prospera."
+  }
+ },
+ "notas": {
+  "hostil": [
+   "{medio} abre con esta nota y le dedica varias páginas. {periodista} firma la crónica con fuentes que no da a conocer.",
+   "La nota de {medio} no deja pasar una: cita a la oposición, a expertos críticos y a vecinos molestos. No hay espacio para tu versión."
+  ],
+  "neutral": [
+   "{medio} cuenta lo que pasó con datos y una cita de cada lado. {periodista} pide tu versión para la próxima edición.",
+   "Una nota pareja: {medio} recoge las críticas y también lo que dice La Moneda."
+  ],
+  "favorable": [
+   "{medio} destaca lo hecho y cita a tus ministros. {periodista} escribe que el gobierno «tomó la iniciativa».",
+   "La nota de {medio} acompaña tu versión y pone en duda a los críticos."
+  ]
+ },
+ "resultados": {
+  "replica_bien": "{medio} publicó tu réplica completa junto a la nota. La relación con {periodista} mejora.",
+  "replica_mal": "{medio} recortó tu réplica a una frase y la puso al final. Se lee como una excusa.",
+  "avisaje": "El avisaje del Estado sale esta semana en {medio}. {periodista} lo nota.",
+  "escrutinio": "Demasiado avisaje en {medio}: la Contraloría pide los contratos y los demás medios hablan de favoritismo.",
+  "desmentir": "Desmentiste la nota de {medio}. Por ahora, el desmentido se impone.",
+  "explicar_cierta": "Era cierta: explicaste con datos antes de que creciera.",
+  "explicar_falsa": "Era falsa: tus datos la desarmaron y {medio} tendrá que corregir.",
+  "ignorar": "No respondiste. Se verá si la nota crece o se apaga.",
+  "revelada": "{medio} publica documentos: tu desmentido no resistió.",
+  "crece": "La filtración de {medio} creció y otros medios la recogen.",
+  "apagada": "La nota de {medio} pasó sin pena ni gloria."
+ },
+ "historial": {
+  "replica": "Réplica en {medio}",
+  "desmentir": "Desmentiste a {medio}",
+  "explicar": "Explicaste la nota de {medio}",
+  "ignorar": "No respondiste a {medio}",
+  "revelada": "Desmentido caído en {medio}",
+  "crece": "Filtración creció en {medio}",
+  "apagada": "Filtración apagada en {medio}",
+  "avisaje": "Avisaje en {medio}",
+  "escrutinio": "Escrutinio por avisaje en {medio}"
+ },
+ "razones": {
+  "medios_sin_titular_hostil": "Solo se pide réplica ante un titular en contra de esta semana.",
+  "medios_replica_hecha": "Ya pediste réplica a este medio esta semana.",
+  "medios_tope_semana": "Ya usaste esta acción esta semana.",
+  "medios_sin_movimientos": "No te quedan movimientos esta semana.",
+  "medios_avisaje_bloqueado": "El avisaje está en pausa por el escrutinio.",
+  "medios_sin_caja": "La caja fiscal no alcanza.",
+  "medios_sin_filtracion": "No hay filtración por responder.",
+  "medios_inactivos": "Los medios solo actúan durante el gobierno."
+ }
+}

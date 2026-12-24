@@ -20,6 +20,7 @@ enum {
 	RIESGO,  # bool: tiene riesgo
 	DIFERIDO,  # bool: tiene efecto diferido
 	CF,  # costo fiscal (MotorLegal.costo_fiscal de sus efectos)
+	CAP,  # capital que resta (MotorCartas.costo_capital)
 }  # posición de cada campo en la ficha
 
 var _ref: WeakRef  # referencia débil a MotorCartas (para llegar a los índices del motor)
@@ -55,6 +56,6 @@ func _compilar(carta: Dictionary) -> Array:
 	var real: bool = _ix.es_real[id] if _ix.es_real.has(id) else IndicesCartas.tipo_real(carta)  # = MotorCartas.es_real con los índices del motor
 	var unica := bool(carta.get("unica", false)) or ley != null or carta.has("obra") or real or prop != null  # = MotorCartas.es_unica
 	var f: Array = [carta, String(carta["id"]), String(carta["categoria"]), unica, ley, prop, carta.get("obra", null), efs, apr, pos,
-			carta.has("riesgo"), carta.has("diferido"), MotorLegal.costo_fiscal(efs)]
+			carta.has("riesgo"), carta.has("diferido"), MotorLegal.costo_fiscal(efs), MotorCartas.costo_capital(carta)]
 	_fichas[carta["id"]] = f
 	return f

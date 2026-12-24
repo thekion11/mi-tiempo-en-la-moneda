@@ -75,7 +75,7 @@ func hitos_actuales() -> int:
 		return _semestres_y_brillo(_m, c)
 	var cumplidas := 0  # = total - promesas_pendientes().size(), sin armar el arreglo (§EX)
 	for p in _m.estado.promesas_campana:
-		if bool(p.get("cumplida", false)):
+		if p.get("cumplida", false):
 			cumplidas += 1
 	var prop := float(cumplidas) / float(total)
 	var n := 0

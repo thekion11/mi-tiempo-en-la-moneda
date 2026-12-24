@@ -71,7 +71,7 @@ static func crear(pj: Dictionary, linea: String, emocion: String = "preocupado")
 	cargo.name = "Cargo"
 	v.add_child(cargo)
 	if linea != "":
-		var t := Tema.etiqueta("«%s»" % linea, 13, Tema.TINTA, false, 600)
+		var t := Tema.etiqueta("«%s»" % Idioma.t(linea), 13, Tema.TINTA, false, 600)
 		t.name = "Linea"
 		v.add_child(t)
 	return fila
@@ -81,6 +81,6 @@ static func crear(pj: Dictionary, linea: String, emocion: String = "preocupado")
 static func linea_aviso(re: Dictionary) -> Dictionary:
 	if re.is_empty() or String(re.get("texto", "")) == "":
 		return {}
-	return {"quien": re["quien"], "rol": rol_de(String(re.get("grupo", ""))), "cargo": re.get("cargo", ""), "texto": re["texto"],
+	return {"quien": re["quien"], "rol": rol_de(String(re.get("grupo", ""))), "cargo": re.get("cargo", ""), "texto": Idioma.t(String(re["texto"])),
 			"emocion": re.get("emocion", "neutral"), "retrato": re.get("retrato", {}), "grupo": re.get("grupo", ""),
 			"voz": String(re.get("personaje", ""))}  # su voz propia (Voces.PERSONAJES) o silencio, nunca la del rol del grupo

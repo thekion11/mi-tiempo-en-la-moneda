@@ -53,7 +53,8 @@ func cupo(ocurridos: Array, urgentes: Array, grupo: Dictionary) -> Array[Diction
 	_m.mod.agendas.avanzar()
 	_m.mod.voz.vencer()
 	if (_nat if _nat_visto else _nativo(c)) != null:  # = las cuentas de abajo, en C++: -1 no se abre, -2 se abre sin sortear y, si no, se sortea con esa probabilidad
-		var pn: float = _nat.cupo(s, ocurridos, urgentes, _m.eventos.semana_abs())
+		var e := _m.estado
+		var pn: float = _nat.cupo(s, ocurridos, urgentes, e.dias_carrera / e.dias_por_turno + e.turno_actual)
 		if pn == -1.0 or (pn >= 0.0 and _m.rng.randf() >= pn):
 			var nada: Array[Dictionary] = []
 			return nada
@@ -79,6 +80,11 @@ func cupo(ocurridos: Array, urgentes: Array, grupo: Dictionary) -> Array[Diction
 func _abrir_cupo(c: Dictionary, s: Dictionary, ocurridos: Array, grupo: Dictionary, orden: Array) -> Array[Dictionary]:
 	## Con el cupo abierto: la primera fuente, en `orden`, que trae algo.
 	var n: Dictionary = s["n"]
+	var larga := CrisisLargas.en_cupo(_ref.get_ref())  # §C5-3: una crisis larga que ya toca usa el cupo de la semana; no agrega eventos
+	if not larga.is_empty():
+		n["reserva"] = int(n.get("reserva", 0)) + 1  # sus capítulos son contenido escrito: gastan la cuota de la reserva, no la de las agendas
+		s["f"] = maxf(float(c["fichas_piso"]), float(s["f"]) - float(pantallas(larga)))
+		return larga
 	for fuente in orden:
 		var evs := _abrir(String(fuente), ocurridos, grupo)
 		if not evs.is_empty():

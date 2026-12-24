@@ -105,6 +105,8 @@ static func _regla() -> Control:
 	texto.visible = false
 	b.pressed.connect(func() -> void:
 		texto.visible = not texto.visible
+		if texto.visible:
+			Movimiento.aparecer(texto)
 		b.text = TITULO_REGLA + (Idioma.t("  (ocultar)") if texto.visible else "  ›"))
 	v.add_child(b)
 	v.add_child(texto)

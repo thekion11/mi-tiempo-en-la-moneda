@@ -108,6 +108,7 @@ func _init() -> void:
 	for ind in cfg["indicadores"]:
 		suma[String(ind["id"])] = 0.0
 	var informes := 0
+	var completos := 0  # los que abren su hoja: uno de cada `pantalla_cada`; los demás son avisos breves
 	var primero := -1
 	for w in range(208):
 		m.estado.turno_actual = w + 1
@@ -117,13 +118,15 @@ func _init() -> void:
 			informes += 1
 			if primero < 0:
 				primero = w
+			completos += 0 if bool(ev["menor"]) else 1
 			var inf: Dictionary = ev["informe"]
-			_check(String(ev["titulo"]) == String(cfg["titulo_informe"]) and not bool(ev["menor"]) and (ev["efectos"] as Array).is_empty() and String(ev["descripcion"]) == "%s %s" % [String(inf["comunicado"]), String(cfg["texto_ilustrativo"])] and String(ev["descripcion"]).contains("ilustrativas"), "el aviso del informe trae su título, su comunicado y el rótulo de cifras ilustrativas, sin efectos")
+			_check(String(ev["titulo"]) == String(cfg["titulo_informe"]) and bool(ev["menor"]) != m.economia.informe_completo() and (ev["efectos"] as Array).is_empty() and String(ev["descripcion"]) == "%s %s" % [String(inf["comunicado"]), String(cfg["texto_ilustrativo"])] and String(ev["descripcion"]).contains("ilustrativas"), "el aviso del informe trae su título, su comunicado y el rótulo de cifras ilustrativas, sin efectos")
 			var t: Dictionary = inf["tasa"]
 			_check(["sube", "baja", "mantiene"].has(String(t["decision"])) and is_equal_approx(fmod(absf(float(t["cambio"])) + 0.0001, float(cfg["paso_tasa"])), 0.0001), "la decisión de tasa se comunica en múltiplos del paso (%s, %.2f)" % [t["decision"], float(t["cambio"])])
 			_check(String(inf["comunicado"]).begins_with(String(cfg["comunicados"]["tasa"][String(t["decision"])])), "el comunicado empieza con la decisión de tasa")
 		for id in suma:
 			suma[id] += m.economia.valor(id)
+	_check(absi(completos * int(cfg.get("pantalla_cada", 1)) - informes) < int(cfg.get("pantalla_cada", 1)), "uno de cada %d abre su hoja (%d de %d)" % [int(cfg.get("pantalla_cada", 1)), completos, informes])
 	_check(informes == 208 / int(cfg["semanas_informe"]) and primero < int(cfg["semanas_informe"]), "un informe cada %d semanas (%d en el mandato)" % [int(cfg["semanas_informe"]), informes])
 	_check((m.estado.economia["serie"] as Array).size() <= int(cfg["puntos_serie"]), "la serie guardada no pasa de %d puntos" % int(cfg["puntos_serie"]))
 	for ind in cfg["indicadores"]:

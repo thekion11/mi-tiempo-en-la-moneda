@@ -15,6 +15,7 @@ static var _cargados: Dictionary = {}  # idioma -> Translation registrada
 static var _presentacion: Dictionary = {}  # idioma -> {archivo: copia traducida} de los textos que sim/ arma con plantillas
 static var _datos: Dictionary = {}  # los datos de la partida (Main), para las plantillas de las cartas generadas
 static var _huecos: Dictionary = {}  # idioma -> TraduccionPlantillas (textos que sim/ arma llenando {marcas})
+static var _ID := RegEx.create_from_string("^[A-Za-z0-9_\\-]+$")  # ids que sirven de paso «@id» en una ruta estable
 
 
 static func cargar(idioma: String) -> void:
@@ -99,8 +100,9 @@ static func registrar(tr: Translation, capa: Dictionary) -> int:
 	var clave := String(capa.get("clave", ""))
 	var n := 0
 	if clave == "":
+		var cache := {}  # índices por id de las listas ya recorridas (rutas estables de las épocas)
 		for ruta in textos:
-			n += _par(tr, _en_ruta(origen, String(ruta)), textos[ruta])
+			n += _par(tr, _en_ruta(origen, String(ruta), cache), textos[ruta])
 		return n
 	var lista: Variant = _en_ruta(origen, String(capa.get("lista", "")))
 	if not lista is Array:
@@ -117,24 +119,67 @@ static func _par(tr: Translation, original: Variant, traduccion: Variant) -> int
 	if not original is String or not traduccion is String or String(traduccion).is_empty() or String(original).is_empty():
 		return 0
 	tr.add_message(String(original), String(traduccion))
-	if (String(original).contains("{") or String(original).contains("%s")) and _huecos.has(tr.locale):
+	if (String(original).contains("{") or String(original).contains("%s") or String(original).contains("$")) and _huecos.has(tr.locale):
 		(_huecos[tr.locale] as TraduccionPlantillas).agregar(String(original), String(traduccion))
 	return 1
 
 
-static func _en_ruta(raiz: Variant, ruta: String) -> Variant:
-	## Valor en una ruta con puntos ("opciones.0.texto"); null si no existe.
+static func _en_ruta(raiz: Variant, ruta: String, cache: Dictionary = {}) -> Variant:
+	## Valor en una ruta con puntos ("opciones.0.texto"); null si no existe. Un paso «@id» elige el elemento de una lista por su id
+	## (rutas estables de las épocas, tools/i18n_epocas.py): «gobiernos.@gob_x.eventos.@ev_y.opciones.0.texto».
 	var v: Variant = raiz
 	if ruta == "":
 		return v
+	var hecho := ""
 	for paso in ruta.split("."):
-		if v is Dictionary:
+		if v is Array and paso.begins_with("@"):
+			if not cache.has(hecho):
+				cache[hecho] = claves_lista(v)
+			var i: int = (cache[hecho] as Dictionary).get(paso.substr(1), -1)
+			if i < 0:
+				return null
+			v = (v as Array)[i]
+		elif v is Dictionary:
 			v = (v as Dictionary).get(paso)
 		elif v is Array and paso.is_valid_int() and int(paso) < (v as Array).size():
 			v = (v as Array)[int(paso)]
 		else:
 			return null
+		hecho += "." + paso
 	return v
+
+
+static func claves_lista(lista: Array) -> Dictionary:
+	## id estable -> índice (misma regla que tools/i18n_epocas.py › claves_lista): el «id» del elemento, o el de su «carta»,
+	## «evento» o «medidor» (o «evento» si es un texto). Un id repetido suma el primer gobierno del elemento («frente+gob_x»); si
+	## aun así se repite, ese elemento solo se alcanza por índice.
+	var base: Array[String] = []
+	for e in lista:
+		base.append(_clave_elemento(e))
+	var largas: Array[String] = []
+	for i in lista.size():
+		var b := base[i]
+		if b != "" and base.count(b) > 1 and lista[i] is Dictionary:
+			var gs: Variant = (lista[i] as Dictionary).get("gobiernos")
+			b += "+" + (str(gs[0]) if gs is Array and not (gs as Array).is_empty() else "")
+		largas.append(b)
+	var out := {}
+	for i in largas.size():
+		if largas[i] != "" and largas.count(largas[i]) == 1:
+			out[largas[i]] = i
+	return out
+
+
+static func _clave_elemento(e: Variant) -> String:
+	if not e is Dictionary:
+		return ""
+	for k in ["id", "carta", "evento", "medidor"]:
+		var v: Variant = (e as Dictionary).get(k)
+		if v is Dictionary:
+			v = (v as Dictionary).get("id")
+		if v is String and _ID.search(String(v)) != null:
+			return String(v)
+	return ""
 
 
 static func al_cargar_datos(datos: Dictionary) -> void:
