@@ -247,6 +247,9 @@ static func _accesos(d: PantallaDia) -> Control:
 	var b_in := PanelIndulto.pastilla(d)  # §IN: carpeta de indulto, solo mientras hay algo que leer
 	b_in.size_flags_horizontal = Control.SIZE_SHRINK_END
 	equipo.add_child(b_in)
+	var b_no := PanelNoche.pastilla(d)  # r18: La Moneda de noche, solo la semana en que alguien te busca
+	b_no.size_flags_horizontal = Control.SIZE_SHRINK_END
+	equipo.add_child(b_no)
 	var r_de := _rotulado(b_de, "Equipo")  # R2-interfaz: el botón redondo con su nombre debajo
 	r_de.size_flags_horizontal = Control.SIZE_SHRINK_END
 	equipo.add_child(r_de)

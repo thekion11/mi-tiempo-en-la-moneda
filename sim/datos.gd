@@ -41,6 +41,9 @@ static func cargar_todo(base: String = "res://data/") -> Dictionary:
 	var mazo: Variant = leer_json(base + "campana_mazo.json") if FileAccess.file_exists(base + "campana_mazo.json") else null
 	if mazo is Dictionary and d["leyes"] is Dictionary:  # §R13: mazo de eventos de campaña, dentro de leyes (y de la huella)
 		d["leyes"]["campana_mazo"] = mazo
+	var var_camp: Variant = leer_json(base + "campana_variantes.json") if FileAccess.file_exists(base + "campana_variantes.json") else null
+	if var_camp is Dictionary and d["leyes"] is Dictionary:  # §R15: versiones alternativas de los eventos fijos de la campaña (en la huella)
+		d["leyes"]["campana_variantes"] = var_camp
 	for n in EN_LEYES:  # las cinco mejoras del 23-dic-2026: un archivo por mejora, dentro de leyes (y de la huella)
 		var x: Variant = leer_json(base + n + ".json") if FileAccess.file_exists(base + n + ".json") else null
 		if x is Dictionary and d["leyes"] is Dictionary:
@@ -73,7 +76,7 @@ static func huella(d: Dictionary) -> String:
 const SOLO_PRESENTACION: Array[String] = ["tutorial_progresivo", "desenlaces", "logros_carrera", "desafio_semanal", "compartir_final", "modo_historia"]
 
 
-const EXTRAS: Array[String] = ["cartas_reales.json", "cartas_curadas.json", "juego_eventos_reales.json", "geo/grafo_urbano.json", "sectra_planes.json", "campana_mazo.json", "debate_memoria.json", "oposicion_gobierno.json", "crisis_largas.json", "eventos_crisis.json", "indultos.json"]
+const EXTRAS: Array[String] = ["cartas_reales.json", "cartas_curadas.json", "juego_eventos_reales.json", "geo/grafo_urbano.json", "sectra_planes.json", "campana_mazo.json", "campana_variantes.json", "debate_memoria.json", "oposicion_gobierno.json", "crisis_largas.json", "eventos_crisis.json", "indultos.json"]
 
 
 static func clave_archivos(base: String = "res://data/") -> String:

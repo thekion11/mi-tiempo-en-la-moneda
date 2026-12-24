@@ -84,6 +84,9 @@ static func lineas(motor: MotorTurno) -> Array:
 	var ind := PanelIndulto.linea(motor)  # §IN: llegó una carpeta de indulto, vence o hay noticias de una cerrada
 	if not ind.is_empty():
 		out.append(ind)
+	var r18 := NocheTextos.linea_asistente(motor)  # ronda 18: La Moneda de noche (secuela de hoy o quién te busca esta noche)
+	if not r18.is_empty():
+		out.append(r18)
 	var pend := Pendientes.lista(motor)
 	if not pend.is_empty():
 		var t: Array[String] = []

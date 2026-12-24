@@ -76,6 +76,8 @@ static func areas(motor: MotorTurno) -> Array[Dictionary]:
 		out.append({"id": "tabla", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Tabla y comisiones"), "estado": PanelTabla.estado_corto(motor)})
 	if gob and motor.mod.foco.ofrecido():  # foco de la semana (r17): solo en las semanas sin decisiones en pantalla
 		out.append({"id": "foco", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Foco de la semana"), "estado": PanelFoco.estado_corto(motor)})
+	if gob and motor.mod.noche.activo():  # La Moneda de noche (r18): quién te busca esta noche y tu gente
+		out.append({"id": "noche", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("La Moneda de noche"), "estado": PanelNoche.estado_corto(motor)})
 	if gob and not motor.mod.giras.cfg().is_empty():  # giras regionales (r13)
 		out.append({"id": "gira", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Giras regionales"), "estado": PanelGira.estado_corto(motor)})
 	if Desbloqueos.visible(motor, "mundo"):
@@ -139,6 +141,9 @@ static func frases(motor: MotorTurno, id: String) -> Array[String]:
 			out.append_array(frases_bancadas(motor))
 		"redes":
 			out.append(Idioma.t("Hay %d publicaciones nuevas sobre el gobierno. %s") % [motor.redes.muro().size(), Idioma.t("Puedes responder una o publicar algo propio esta semana.") if motor.redes.restantes() > 0 else Idioma.t("Ya usaste la interacción de esta semana.")])
+			var fil := motor.mod.medios.filtracion()
+			if not fil.is_empty() and String(fil["r"]) == "":  # medios interactivos: la filtración espera respuesta
+				out.append(Idioma.t("%s prepara una nota con una filtración. Respóndela en la Prensa antes de que venza el plazo.") % TextosPrensa.nombre_medio(String(fil["medio"])))
 		"empresas":
 			var b: Dictionary = motor.mod.construccion.bono()
 			out.append(Idioma.t("Administramos %d empresas. Puedes dejar decisiones en cola: se hacen solas, una por semana y empresa, cuando hay caja.") % motor.mod.empresas.empresas().size())
@@ -173,6 +178,8 @@ static func frases(motor: MotorTurno, id: String) -> Array[String]:
 			out.append(PanelFoco.estado_corto(motor))
 		"indultos":
 			out.append(PanelIndulto.estado_corto(motor) + Idioma.t(" Léala con calma: ahí no hay una respuesta correcta."))
+		"noche":
+			out.append(PanelNoche.estado_corto(motor))
 		"banco_central":
 			out.append(PanelBancoCentral.estado_corto(motor))
 			out.append(Idioma.t("Lo que gastamos mueve las expectativas; si se desanclan, el Consejo sube la tasa y eso nos cuesta aprobación y caja."))
@@ -229,6 +236,10 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 			return ops_c
 		"redes":
 			var ops_r: Array = [{"texto": Idioma.t("Abrir las redes"), "detalle": Idioma.t("El muro de la semana: responde o publica."), "accion": func() -> void: Despacho.ir_nacion(d, 2)}]
+			if not motor.mod.medios.filtracion().is_empty() and String(motor.mod.medios.filtracion()["r"]) == "":
+				ops_r.insert(0, {"texto": Idioma.t("Responder la filtración"), "detalle": Idioma.t("Desmentir, explicar con datos o no responder."), "accion": func() -> void:
+					PanelPrensa.pestana_inicial = 1
+					Despacho.ir_nacion(d, 2)})
 			if motor.mod.prensa.activa():  # prensa y encuestas viven junto al muro (14-dic-2026)
 				ops_r.append({"texto": Idioma.t("Leer la prensa"), "detalle": Idioma.t("Titulares de la semana según cada medio y encuestas."), "accion": func() -> void:
 					PanelPrensa.pestana_inicial = 1
@@ -264,6 +275,9 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 		"foco":
 			return [{"texto": Idioma.t("Elegir el foco"), "detalle": Idioma.t("Un tema para la agenda de esta semana."), "accion": func() -> void:
 				d._capa.add_child(PanelFoco.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t)))}]
+		"noche":
+			return [{"texto": Idioma.t("Ver la noche"), "detalle": Idioma.t("Quién te busca, tu familia, tu jefe de gabinete y tu desvelo."), "accion": func() -> void:
+				d._capa.add_child(PanelNoche.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t)))}]
 		"banco_central":
 			return [{"texto": Idioma.t("Ver el Banco Central"), "detalle": Idioma.t("Tasa, expectativas, el Consejo y tus decisiones."), "accion": func() -> void:
 				d._capa.add_child(PanelBancoCentral.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t)))}]
