@@ -2461,7 +2461,7 @@ Dueño, 23-dic-2026: «sigue hasta terminar y unir a main». Ajustes que pidió 
 
 ## Metro por etapas: primer tramo dentro del gobierno (24-dic-2026)
 
-**Origen:** dueño, 24-dic-2026, canal *Mis años en la moneda*: «Sí a las dos» (abrir el Metro por etapas, §7 del diseño de inauguraciones, que había quedado fuera). Las cifras son las del diseño y quedan **a confirmar por el dueño**; este cambio no se une hasta que las vea.
+**Origen:** dueño, 24-dic-2026, canal *Mis años en la moneda*: «Sí a las dos» (abrir el Metro por etapas, §7 del diseño de inauguraciones, que había quedado fuera). Las cifras son las del diseño; el dueño las confirmó el 24-dic-2026 a las 11:46 («Sí, esas cifras»).
 
 **Regla** (`sim/motor_obras.gd`, `data/leyes.json` › `obras.tramos`): las obras de las propuestas del Comité de la lista (`prop_metro_suroriente`, `prop_metro_norte`) abren un primer tramo al llegar a `umbral` (0,45) de sus días totales. Ese día se aplica `fraccion` (0,4) de sus efectos finales (aprobación incluida) y se anota la acción `obra_tramo`; al terminar se aplica el resto (1 − 0,4). La suma de lo prometido no cambia y el tramo se abre una sola vez (`obra.tramo`, `obra.tramo_fraccion` quedan guardados). Con 292 a 337 semanas para el Metro y 208 por gobierno, el primer tramo cae entre la semana 131 y la 152: se alcanza a inaugurar en el mismo gobierno que lo empezó.
 
@@ -2469,4 +2469,6 @@ Dueño, 23-dic-2026: «sigue hasta terminar y unir a main». Ajustes que pidió 
 
 **Efecto en el juego:** cambian las huellas de oro de las semillas donde los bots aprueban el Metro (regeneradas); las pruebas de oro completas, a 30 días y a 4 semanas, el equilibrio y la dificultad quedan igual.
 
-**Pruebas:** `tests/test_metro_tramos.gd` (nueva: el Metro a 700 días con +10 de aprobación abre el tramo al llegar al umbral con 4, la ceremonia de esa semana es la del primer tramo con su remate, una obra fuera de la lista no abre por tramos, al terminar la suma es 10 y hubo tres aplicaciones en total).
+**Partidas guardadas:** el tramo queda anotado en la obra (`tramo`, `tramo_fraccion`), así que una partida guardada después de abrirlo no lo paga otra vez al cargarse; una guardada antes de esta regla con el Metro pasado del umbral abre su tramo la semana siguiente y el total es el mismo.
+
+**Pruebas:** `tests/test_metro_tramos.gd` (nueva: el Metro a 700 días con +10 de aprobación abre el tramo al llegar al umbral con 4, la ceremonia de esa semana es la del primer tramo con su remate, una obra fuera de la lista no abre por tramos, al terminar la suma es 10 y hubo tres aplicaciones en total; con la instantánea tomada a medias y restaurada, un tramo y un final que suman 10; y una obra antigua pasada del umbral, igual).

@@ -68,6 +68,44 @@ func _correr() -> void:
 		_check(is_equal_approx(suma_otra, 10.0), "la otra obra entrega todo al terminar (%s)" % suma_otra)
 	_check(metro["fase"] == 5 and metro.has("tramo"), "la obra del metro termina y conserva el día de su tramo")
 
+	# Partida guardada con el Metro a medias, después de su primer tramo: al continuarla no se paga de nuevo el tramo y el total es el mismo.
+	var m2 := AyudaV2.gobierno(d, 20261225)
+	m2.estado.indicadores["riesgo_ejecucion"] = 0.0
+	var met2 := m2.obras.iniciar(m2.estado, "Línea guardada", 700, "metropolitana", "", [{"ind": "aprobacion", "delta": 10.0}], {"propuesta": String(tr["propuestas"][0])})
+	var ap2: Array = []
+	var k := 0
+	while not met2.has("tramo") and k < 400:
+		_avanzar(m2, ap2)
+		k += 1
+	var foto := Instantanea.leer(Instantanea.tomar(m2, "h", "s"))
+	_check(not foto.is_empty(), "la instantánea con el Metro a medias se puede leer")
+	var m3 := Instantanea.restaurar(d, m2.estado.semilla, foto)
+	_check(m3 != null and m3.estado.obras_en_curso.size() == 1 and (m3.estado.obras_en_curso[0] as Dictionary).has("tramo"), "al cargarla, la obra sigue a medias con su tramo abierto")
+	if m3 != null and not m3.estado.obras_en_curso.is_empty():
+		k = 0
+		while not m3.estado.obras_en_curso.is_empty() and k < 400:
+			_avanzar(m3, ap2)
+			k += 1
+		var total := 0.0
+		for a in ap2:
+			total += float(a[1])
+		_check(ap2.size() == 2 and is_equal_approx(total, 10.0), "tras cargar: un tramo y un final, y lo prometido suma 10 (%s)" % [ap2])
+		m3.cerrar()
+	# Guardado de antes de esta regla: obra pasada del umbral y sin tramo; abre su tramo una vez y el total es el mismo.
+	var m4 := AyudaV2.gobierno(d, 20261226)
+	m4.estado.indicadores["riesgo_ejecucion"] = 0.0
+	var met4 := m4.obras.iniciar(m4.estado, "Línea antigua", 700, "metropolitana", "", [{"ind": "aprobacion", "delta": 10.0}], {"propuesta": String(tr["propuestas"][0])})
+	met4["dias_avanzados"] = int(0.6 * float(met4["dias_totales"]))
+	var ap4: Array = []
+	k = 0
+	while not m4.estado.obras_en_curso.is_empty() and k < 400:
+		_avanzar(m4, ap4)
+		k += 1
+	var tot4 := 0.0
+	for a in ap4:
+		tot4 += float(a[1])
+	_check(ap4.size() == 2 and is_equal_approx(tot4, 10.0), "obra antigua pasada del umbral: un tramo y un final, suma 10 (%s)" % [ap4])
+
 	if _fallos == 0:
 		print("PRUEBA DEL METRO POR TRAMOS SUPERADA")
 	else:
