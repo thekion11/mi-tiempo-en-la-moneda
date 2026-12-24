@@ -2,7 +2,7 @@ class_name Icono
 extends Control
 ## Íconos de línea vectoriales (sin emojis). Se dibujan en un cuadrado de `size`.
 
-const TIPOS := ["star", "bolt", "play", "person", "people", "map", "bars", "building", "up", "down", "train", "home", "grid", "dot", "card", "baul", "capital", "salud", "escuela"]
+const TIPOS := ["star", "bolt", "play", "person", "people", "map", "bars", "building", "up", "down", "train", "home", "grid", "dot", "card", "baul", "capital", "salud", "escuela", "luna"]
 ## Capital político (decisión del usuario del 30-nov-2026): una columna con su capitel, relleno, para no confundirlo con el
 ## rayo de los movimientos. Rectángulos [x, y, ancho, alto] y círculos [x, y, radio] en la cuadrícula de 24.
 const CAPITAL_RECTS := [[4.0, 3.5, 16.0, 2.6], [7.5, 7.6, 9.0, 1.6], [8.4, 9.2, 7.2, 9.0], [6.0, 18.2, 12.0, 1.6], [4.5, 19.8, 15.0, 2.2]]
