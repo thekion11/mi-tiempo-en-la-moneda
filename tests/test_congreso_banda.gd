@@ -75,6 +75,8 @@ func _banda(datos: Dictionary) -> void:
 			if String(r["tipo"]) == "votacion" and String(r["etapa"]) == "gobierno":
 				votos += 1
 				ok += 1 if bool(r["detalle"]["aprobada"]) else 0
+			elif String(r["tipo"]) == "tabla" and String(r["detalle"].get("accion", "")) == "archivo":
+				votos += 1  # r17: un proyecto que la comisión congela hasta archivarlo también se cae (sin pasar por la Sala)
 		m.cerrar()
 	var tasa := float(ok) / maxf(1.0, float(votos))
 	print("Congreso en partida normal (bot humano, 20 partidas): %.1f %% de %d votaciones" % [100.0 * tasa, votos])

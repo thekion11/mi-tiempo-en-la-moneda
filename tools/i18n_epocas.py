@@ -163,6 +163,30 @@ def faltan() -> dict[str, dict[str, str]]:
     return res
 
 
+def cobertura(origen: dict, sello: dict, faltan: bool, huella, marcas_rotas) -> int:
+    # Para tools/i18n_cobertura.py: cobertura por archivo de época; cada texto visible sin inglés es un error de --verificar.
+    errores = 0
+    for a in archivos():
+        es, en = textos(a), capa(a)
+        ok = viejos = 0
+        for r, t in es.items():
+            clave = f"epocas/{a}||{r}"
+            if en.get(r):
+                ok += 1
+                sello[clave] = huella(t)
+                viejos += 1 if clave in origen and origen[clave] != huella(t) else 0
+                if marcas_rotas(t, en[r], True) or sorted(re.findall(r"\$[a-z]+", t)) != sorted(re.findall(r"\$[a-z]+", en[r])):
+                    print(f"  MARCAS DISTINTAS epocas/{a} {r}")
+                    errores += 1
+            else:
+                errores += 1
+                if faltan:
+                    print(f"        falta: epocas/{a} {r}: {t[:70]!r}")
+        extra = f", {viejos} con el español cambiado (revisar y --sellar)" if viejos else ""
+        print(f"  {ok:5d}/{len(es):<5d} {100.0 * ok / max(1, len(es)):5.1f} %  epocas/{a}{extra}")
+    return errores
+
+
 def main() -> int:
     args = sys.argv[1:]
     total = ok = propios = 0

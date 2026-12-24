@@ -272,3 +272,67 @@ Las cifras en µs se midieron con el equipo cargado (≈1,5 veces las de un equi
 - Crisis de gabinete (~40) y jefes de instituciones (~45) no se portaron: la mitad de su costo es ponerse al día con el índice del registro
   (`IndiceRegistro.al_dia`, que paga el primer lector de la semana) y el resto son llamadas a otros módulos (`fx`, agendas, consecuencias),
   sin un bucle que leer en C++.
+
+## Interfaz (22-dic-2026, rama `wt/optimiza`): sitio para más animaciones
+
+Solo presentación (`game/`); `sim/` y `data/` no cambian, así que el tiempo por semana es el mismo. Mínimos de 3 rondas alternadas
+(antes y después), `tests/medir_interfaz.gd`, 4 núcleos compartidos: las diferencias de menos de ~10 % son ruido.
+
+| Medición | Antes | Después |
+|---|---|---|
+| Armar «Congreso» y pintar 2 cuadros | 88,2 ms | 65,6 ms (−26 %) |
+| Armar «Gabinete» | 37,9 ms | 27,5 ms (−27 %) |
+| Gabinete › Coalición | 42,5 ms | 24,1 ms (−43 %) |
+| Gabinete › Internos | 41,5 ms | 24,2 ms (−42 %) |
+| Gabinete › Equipo | 26,2 ms | 15,8 ms (−40 %) |
+| Gabinete › Remover / Nombramientos / Cambio | 36,4 / 25,5 / 29,1 ms | 27,3 / 19,2 / 23,6 ms |
+| Comité | 10,5 ms | 8,5 ms (−19 %) |
+| Nación, telón, refrescar el día, elegir carta o región, pantalla del día | — | sin diferencia clara |
+| Mapa con las 16 regiones latiendo: CPU de render por cuadro (mediana de 5 rondas) | 3,4 ms | 2,5 ms |
+| Ídem: GDScript por repintado de la capa viva | ~54 µs | ~16 µs |
+| 800 retratos nuevos (tandas de 100) | ~125 ms por tanda | ~70 ms por tanda |
+
+- **Etiquetas con ajuste de línea** (`Tema.etiqueta`): nacían de ancho 0 y Godot las partía letra por letra antes de recibir su ancho real.
+  Nacen con un ancho provisional que el contenedor reemplaza. Quien mide su alto al entrar (burbujas de `DialogoPersonaje` y
+  `AvisoPersonaje`, `RanuraTecnologia`, la franja de Nación) lo quita con `offset_right = 0.0`: sin eso la burbuja cambiaba 12 px.
+- **Regiones que laten** (`TrazoTendencia`): una malla por color; el latido mueve grosor (sombreador) y opacidad. Las llamadas de dibujo no bajan.
+- **Retratos** (`PersonajePixel`): una textura por cara y gesto, compartida; el vaivén ya no la recalcula.
+
+Comprobado: 42.733 controles con la misma posición, tamaño y número de líneas (4 altos y letras, vertical y horizontal) y capturas con reloj
+fijo iguales, salvo ±1 nivel de color en los contornos que laten y 1 px en «Cerrar» de los créditos (la hoja ahora entra ya con su alto).
+
+**Descartado por no rendir:** ancho provisional en botones, compartir cajas de estilo en botones, guardar en memoria las preferencias del
+tutorial (~0,4 ms por panel) y separar las anclas del mapa (~0,02 ms por repintado).
+## R14: unión con main y rendimiento (23-dic-2026, rama `r14-profundidad`)
+
+Encargo del integrador: el trabajo «nativo» del PR #263 falló en `test_rendimiento` (turno medio 2,00 ms, peor 2,11 ms, reproducir 456 ms); meta ≤ 1,8 ms y ≤ 360 ms en las mismas condiciones, con el mismo resultado.
+
+**Cómo se midió.** El tiempo real de este equipo (4 núcleos compartidos) variaba ±40 % entre corridas iguales de `test_rendimiento`. Se contaron instrucciones con `valgrind --tool=callgrind --instr-atstart=no`: un script juega una partida nueva unas semanas (como `test_rendimiento`, que crea una antes de cada guardado), avisa y espera; un ciclo de shell enciende el conteo (`callgrind_control -i on`), el script reproduce el guardado, avisa y el ciclo lo apaga; 3 reproducciones por guardado (la prueba toma la mediana de 3). Los guardados son los de `test_rendimiento` (semillas 100 y 101, 208 semanas de gobierno), guardados en JSON con su huella para comprobar que cada reproducción da lo mismo. Para ubicar el costo: copia del proyecto en `/tmp` con cada función de `sim/` envuelta por una medición (total y propio, descontando el costo de la envoltura) y otra copia que solo envuelve las funciones de entrada de cada módulo (`amanecer`, `eventos_semana`…), con menos distorsión.
+
+| Instrucciones por semana reproducida (2 guardados × 3) | M |
+|---|---|
+| main (390fcae, sus partidas) | 10,6 |
+| r14 antes de unir (ae68238, sus partidas) | 12,1 |
+| r14 unida con main (607960d) | 13,8 |
+| r14 con estas optimizaciones (mismas partidas que la unida) | **13,4 (−3,2 %)** |
+
+Qué se hizo (todo con huellas idénticas, con y sin la extensión): tabla del Congreso sin lecturas repetidas, ecos con memoria con conteo por categoría y búsqueda binaria, `de_ministerio` con mapa por gabinete, presión de los choques en un recorrido, muro de redes compilado y compartido entre motores (hasta 3 compilaciones por identidad de los datos), `ReglasVigentes` sin hash cuando las fuentes no cambiaron, y menos trabajo repetido en el rival y el ciclo económico.
+
+Lo que queda (µs por semana, perfil liviano): cartas jugadas ~340 (≈4 por semana), `MotorRedes.foto` ~175 (antes de R1, ~47: arma el muro cada semana para no repetir plantillas), personajes ~130 y prensa ~95 (ya en C++ casi todo), módulos de r14 ~550 en total (facciones ~100, tabla ~170, choques ~130, Banco Central ~75, rival ~60, casos ~25, movilizaciones ~20). Candidatos a C++ con el patrón de `docs/NATIVO.md`: la elección del muro (`MotorRedes._elegir`: el sorteo usa `RandomNumberGenerator`, que el C++ puede llamar igual) y el recorrido semanal de las facciones; cada uno ronda el 2 %.
+
+### R14: segunda vuelta (umbrales relativos y rendimiento, 23-dic-2026)
+
+Encargo del integrador: turno medio ≤ 1,8 ms en el trabajo «nativo» de CI (≈ 11,5 M instrucciones por semana), con huellas idénticas con y sin `SIM_SIN_NATIVO=1`. Mismo método que arriba (callgrind solo durante las reproducciones, 2 guardados de 208 semanas × 3), pero con partidas nuevas: las de arriba ya no sirven porque la recalibración del equilibrio (docs/DECISIONES.md › R14-equilibrio relativo) cambió las partidas del bot.
+
+| Instrucciones por semana reproducida (mismas partidas) | M |
+|---|---|
+| r14 con los umbrales relativos (998e76c) | 12,73 |
+| + elección del muro en C++ (`NucleoTendencia.elegir_muro`, versión 2) | 12,60 (−1,1 %) |
+| + rival (una pasada por lo nuevo del registro, promesas pendientes en caché) y facciones (configuración y escaños leídos una vez, díscolos sin arreglos por facción) | 12,45 |
+| + Banco Central y tabla del Congreso (configuración leída una vez) | 12,42 |
+| + muro: ministro de la cartera por un mapa de candidatos ordenados (antes: recorrer el gabinete), combinaciones de cartas por el índice del registro (antes: recorrer el registro hacia atrás) | **12,25 (−3,8 %)** |
+
+Cachés nuevas (no son estado; se rehacen si cambia lo que miran): `RivalNemesis._pendientes` (la lista de promesas, su largo, la última y `MotorEfectos.marcadas`, que cuenta las que marca `marcar_cumplida`, el único lugar del motor que las marca); `MotorRedes._afin` (el catálogo de ministros, que solo crece: `EntrevistasGabinete.inyectar` no reemplaza ids). Lo que cuesta cada módulo de r14 por llamada (callgrind, semana 150): facciones ~320 mil instrucciones antes de esta vuelta, Banco Central ~230 mil, rival ~260 mil, tabla ~120 mil; muro completo (`MotorRedes.foto`) ~300 mil. Sin facciones, tabla, Banco Central y rival la semana bajaría un 10,8 % (ablación).
+
+**No alcanza la meta.** 12,25 M está ~6 % sobre los ~11,5 M pedidos; con la proporción de la corrida fallida daría ≈ 2,0 ms en ese equipo de CI (en el límite del tope). Lo que queda se reparte en decenas de funciones de 1 a 3 µs que se llaman muchas veces por semana (`ReglasVigentes._todas` ~13 veces, `semana_abs` ~34, `registrar_accion` ~12, `sumar_ind` ~14) y en el costo de leer y escribir los diccionarios del estado; no queda un bucle grande. Candidatos siguientes: pasar a C++ el recorrido semanal de las facciones y del Banco Central (cada uno ~2 %), contar las promesas pendientes una vez por semana para todos los lectores (logros, cadena, evolución: ~1 %; hoy varias pruebas marcan promesas a mano, así que la caché tendría que ser explícita) y que los módulos reciban la semana en vez de pedirla.
+

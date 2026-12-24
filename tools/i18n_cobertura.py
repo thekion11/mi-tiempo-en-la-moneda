@@ -43,6 +43,15 @@ FUENTES = {
     "ideologia.json": ("", "", ["preguntas.*.texto", "preguntas.*.opciones.*.etiqueta", "banco.*.texto", "banco.*.opciones.*.etiqueta", "perfiles.*.nombre", "perfiles.*.descripcion"]),
     "propuestas.json": ("", "id", ["titulo", "variantes.*.nombre", "variantes.*.corrector_texto"]),
     "prensa.json": ("", "", ["**"]),
+    "carrera_vida.json": ("", "", ["origenes.*.nombre", "origenes.*.texto", "instituciones.*.nombre", "carreras.*.nombre", "pagos.*.nombre", "pagos.*.texto", "trabajos.*.nombre", "focos.*.nombre",
+                                   "focos.*.texto", "focos_cargo.*.*.nombre", "focos_cargo.*.*.texto", "cargos.*.nombre", "cargos.*.requisitos", "campana.acciones.*.nombre",
+                                   "campana.acciones.*.texto", "eventos.*.titulo", "eventos.*.texto", "eventos.*.opciones.*.texto", "eventos.*.opciones.*.cronica", "razones.*",
+                                   "contactos.tipos.*.nombre", "contactos.tipos.*.texto", "congreso.comisiones.*.nombre", "congreso.comisiones.*.texto", "congreso.votaciones.*.titulo",
+                                   "congreso.votaciones.*.texto", "gobierno_regional.proyectos.*.nombre", "gobierno_regional.proyectos.*.texto", "gobierno.carteras.*.nombre",
+                                   "gobierno.interpelacion.opciones.*.nombre", "gobierno.interpelacion.opciones.*.texto", "adp.servicios.*.nombre", "sectores.*", "ascensos.nombres.*.*",
+                                   "empresa.niveles.*.nombre", "partido_interno.cargos.*.nombre", "partido_propio.orientaciones.*.nombre", "partido_propio.requisitos", "partido_propio.foco.nombre",
+                                   "partido_propio.foco.texto", "logros.*.nombre", "logros.*.texto", "epilogo.destinos.*.titulo", "epilogo.destinos.*.texto", "herencia.papeles.*",
+                                   "herencia.esqueletos.*.nombre", "herencia.esqueletos.*.titulo", "herencia.esqueletos.*.descripcion"]),
     "leyes.json": ("", "", ["afiliacion.opciones.*.nombre", "afiliacion.opciones.*.descripcion", "afiliacion.opciones.*.pros.*", "afiliacion.opciones.*.contras.*", "dificultad.niveles.*.nombre",
                             "dificultad.niveles.*.descripcion", "habilidades.opciones.*.nombre", "habilidades.opciones.*.descripcion",
                             "partida_corta.nombre_corta", "partida_corta.nombre_completa", "partida_corta.descripcion_corta",
@@ -55,6 +64,7 @@ FUENTES = {
                             "sucesion.textos.*", "veto.mociones.*.titulo", "veto.mociones.*.detalle", "veto.mociones.*.parcial.texto", "veto.mociones.*.aditivo.texto", "veto.mociones.*.diferido.texto",
                             "plebiscito.tipos.*.titulo", "plebiscito.acciones.*.titulo", "plebiscito.acciones.*.detalle", "plebiscito.texto_motivo",
                             "bancadas.texto_motivo", "redes.plantillas.*.texto", "bancadas.ofertas.*.titulo", "bancadas.ofertas.*.detalle",
+                            "tabla_congreso.comisiones.*.nombre", "tabla_congreso.texto_archivo", "foco_semana.texto_motivo", "agenda.urgencias.*.nombre",
                             "sala_crisis.personas.*.cargo", "sala_crisis.tipos.*.titulo", "sala_crisis.tipos.*.descripcion",
                             "sala_crisis.tipos.*.inspirado", "sala_crisis.tipos.*.nombre", "sala_crisis.tipos.*.etapas.*.texto",
                             "sala_crisis.tipos.*.etapas.*.opciones.*.texto", "sala_crisis.tipos.*.etapas.*.opciones.*.detalle",
@@ -74,6 +84,12 @@ FUENTES = {
                             "instituciones.jefaturas.perfiles.*.nombre",
                             "desafio_semanal.modificadores.*.nombre", "desafio_semanal.modificadores.*.descripcion",
                             "compartir_final.diario", "compartir_final.titulares.*.*",
+                            "empresas_estado.episodios.tipos.*.titulo", "empresas_estado.episodios.tipos.*.texto",
+                            "empresas_estado.episodios.tipos.*.opciones.*.nombre", "empresas_estado.episodios.tipos.*.opciones.*.texto",
+                            "empresas_estado.episodios.tipos.*.ignorar.texto",
+                            "modo_historia.calificaciones.*.nombre", "modo_historia.caido.nombre", "modo_historia.escenarios.*.nombre",
+                            "modo_historia.escenarios.*.resumen", "modo_historia.escenarios.*.contexto",
+                            "modo_historia.escenarios.*.objetivos.*.texto", "modo_historia.escenarios.*.objetivos.*.pista",
                             "legado_carrera.tramos.*.nombre", "legado_carrera.caido.nombre", "legado_carrera.niveles.*.nombre", "legado_gobierno.texto_motivo",
                             "personaje.estilos.*.reaccion",
                             # §R9: campaña activa, campaña que importa y debates (antes salían en español jugando en inglés)
@@ -104,6 +120,9 @@ FUENTES = {
                             "sala_crisis.resultado.texto_motivo", "ley_presupuestos.rechazo.texto_motivo", "agenda.texto_premio",
                             # §R13: retadores de las primarias internas
                             "primarias_partido.retadores.*.perfil", "promesas_ambicion.niveles.*.nombre", "promesas_ambicion.niveles.*.descripcion"]),
+    # r12: identidad de las empresas del Estado (solo presentación; gerencias ficticias).
+    "empresas_perfil.json": ("", "", ["empresas.*.corto", "empresas.*.que_hace", "empresas.*.dato", "sectores.*.que_hace",
+                                      "perfiles.*.titulo", "perfiles.*.cv"]),
     # r8: voz escrita (piezas por registro; las claves del generador que buscan palabras en los datos en español no se traducen),
     # figuras con cara fuera del elenco y autoridades regionales ficticias.
     "voces_escritas.json": ("", "", ["nucleos.*.*.*.*", "tuteo.*.*.*", "contexto.*.*.*", "oficios.*.*", "humor.*.*", "estilo_animo.*.*.*",
@@ -337,30 +356,6 @@ def huella(t: str) -> str:
     return hashlib.sha1(t.encode("utf-8")).hexdigest()[:10]
 
 
-def epocas(origen: dict, sello: dict, faltan: bool) -> int:
-    ## Épocas (tools/i18n_epocas.py): cobertura por archivo; cada texto visible sin inglés es un error de --verificar.
-    errores = 0
-    for a in i18n_epocas.archivos():
-        es, en = i18n_epocas.textos(a), i18n_epocas.capa(a)
-        ok = viejos = 0
-        for r, t in es.items():
-            clave = f"epocas/{a}||{r}"
-            if en.get(r):
-                ok += 1
-                sello[clave] = huella(t)
-                viejos += 1 if clave in origen and origen[clave] != huella(t) else 0
-                if marcas_rotas(t, en[r], True) or sorted(re.findall(r"\$[a-z]+", t)) != sorted(re.findall(r"\$[a-z]+", en[r])):
-                    print(f"  MARCAS DISTINTAS epocas/{a} {r}")
-                    errores += 1
-            else:
-                errores += 1
-                if faltan:
-                    print(f"        falta: epocas/{a} {r}: {t[:70]!r}")
-        extra = f", {viejos} con el español cambiado (revisar y --sellar)" if viejos else ""
-        print(f"  {ok:5d}/{len(es):<5d} {100.0 * ok / max(1, len(es)):5.1f} %  epocas/{a}{extra}")
-    return errores
-
-
 def main() -> int:
     args = sys.argv[1:]
     faltan = "--faltan" in args
@@ -415,7 +410,7 @@ def main() -> int:
                     print(f"        falta: {archivo} {id_ or '(raíz)'} {campo}: {t[:70]!r}")
         extra = f", {viejos} con el español cambiado (revisar y --sellar)" if viejos else ""
         print(f"  {ok:5d}/{n:<5d} {100.0 * ok / max(1, n):5.1f} %  {archivo}{extra}")
-    errores += epocas(origen, sello, faltan)
+    errores += i18n_epocas.cobertura(origen, sello, faltan, huella, marcas_rotas)
     reales = json.loads((RAIZ / "data" / "cartas_reales.json").read_text(encoding="utf-8"))
     por_plantilla = sum(1 for c in reales if any(c["titulo"].startswith(p) for p in PLANTILLAS))
     propias = capa("cartas_reales.json").get("textos", {})

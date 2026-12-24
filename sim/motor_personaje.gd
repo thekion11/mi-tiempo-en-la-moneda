@@ -302,7 +302,8 @@ func reputacion() -> float:
 	var c: Dictionary = _cfg().get("pasado", {})
 	if c.is_empty():
 		return 0.0
-	return clampf(float(c["reputacion_ini"]) - float(c["reputacion_por_esqueleto"]) * pasado().size()
+	var ini := float((_ref.get_ref() as MotorTurno).estado.partido.get("personaje", {}).get("reputacion_ini", c["reputacion_ini"]))  # §R15c: la de la carrera
+	return clampf(ini - float(c["reputacion_por_esqueleto"]) * pasado().size()
 			- float(c["reputacion_por_revelado"]) * revelados().size(), 0.0, 100.0)
 
 
@@ -313,7 +314,7 @@ func _semana_pasado() -> void:
 	for id in pasado():
 		if revelados().has(id):
 			continue
-		var e: Dictionary = c["esqueletos"][String(id)]
+		var e := esqueleto(String(id))
 		_azar.seed = Huella.fnv32("%d:%d:pj:esq:%s" % [_m.estado.semilla, sem, id])
 		if _azar.randf() >= float(e["prob_semana"]):
 			continue
@@ -328,6 +329,27 @@ func _semana_pasado() -> void:
 		for f in c["rel_al_revelar"]:
 			_mover(String(f), float(c["rel_al_revelar"][f]))
 		_eventos.append(_evento("pj_esq_%s" % id, String(e["titulo"]), String(e["descripcion"]), false))
+
+
+func esqueleto(id: String) -> Dictionary:
+	## Ficha de un esqueleto: la de leyes.json o, si llegó desde el modo carrera (§R15c), la escrita en partido.personaje.pasado_def.
+	var pj: Dictionary = (_ref.get_ref() as MotorTurno).estado.partido.get("personaje", {})
+	return pj.get("pasado_def", {}).get(id, _cfg()["pasado"]["esqueletos"].get(id, {}))
+
+
+func figura(id: String) -> Dictionary:
+	## Ficha de una figura del entorno; si llegó desde el modo carrera (§R15c) lleva el nombre y el papel de tu contacto o tu rival.
+	var f: Dictionary = (_cfg()["relaciones"]["figuras"].get(id, {}) as Dictionary).duplicate(true)
+	var pj: Dictionary = (_ref.get_ref() as MotorTurno).estado.partido.get("personaje", {})
+	var nuevo := String(pj.get("nombres", {}).get(id, ""))
+	if nuevo != "" and not f.is_empty():
+		var viejo := String(f["nombre"])
+		f["nombre"] = nuevo
+		for lado in ["aliado", "enemigo"]:
+			for k in ["titulo", "descripcion"]:
+				f[lado][k] = String(f[lado][k]).replace(viejo, nuevo)
+	f["papel"] = String(pj.get("papeles", {}).get(id, f.get("papel", "")))
+	return f
 
 
 # ---------------------------------------------------------------- V3-18: relaciones con figuras ficticias
@@ -370,7 +392,7 @@ func _mover(id: String, delta: float) -> void:
 		if not st.has("gatillo"):
 			st["gatillo"] = {}
 		st["gatillo"][clave] = _m.estado.ciclo
-		var ev: Dictionary = c["figuras"][id][lado[0]]
+		var ev: Dictionary = figura(id)[lado[0]]
 		_aplicar(ev["efectos"], String(_cfg()["texto_motivo_relacion"]))
 		_eventos.append(_evento("pj_rel_%s" % clave.replace(":", "_"), String(ev["titulo"]), String(ev["descripcion"]), false))
 

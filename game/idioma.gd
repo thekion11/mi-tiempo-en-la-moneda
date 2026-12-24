@@ -41,5 +41,15 @@ static func t(texto: String) -> String:
 	return String(TranslationServer.translate(texto))
 
 
+static func ref(texto: String) -> String:
+	## Traduce la «ref» que el estado guarda en español. Si va en minúscula dentro de la frase (el tema «seguridad» del foco de la
+	## semana) y no tiene traducción tal cual, prueba con mayúscula inicial y devuelve la traducción también en minúscula.
+	var r := t(texto)
+	if r != texto or texto == "" or texto.left(1) == texto.left(1).to_upper():
+		return r
+	var m := t(texto.left(1).to_upper() + texto.substr(1))
+	return texto if m == texto.left(1).to_upper() + texto.substr(1) else m.left(1).to_lower() + m.substr(1)
+
+
 static func indice() -> int:
 	return maxi(0, CODIGOS.find(actual))

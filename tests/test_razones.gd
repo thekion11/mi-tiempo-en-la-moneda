@@ -17,7 +17,7 @@ func _init() -> void:
 	var razones := {}
 	var dir := DirAccess.open("res://sim")
 	for f in dir.get_files():
-		if not f.ends_with(".gd"):
+		if not f.ends_with(".gd") or f.begins_with("carrera_"):  # el modo carrera (§R15) tiene su propio catálogo: _carrera()
 			continue
 		var txt := FileAccess.get_file_as_string("res://sim/" + f)
 		var rx := RegEx.new()
@@ -41,6 +41,26 @@ func _init() -> void:
 			secos.append(r)
 	_check(Razones.texto({"razon": "no_existe_esta_razon"}).contains(":"), "el texto por omisión también dice qué hacer")
 	_check(secos.is_empty(), "razones alcanzables sin indicación de qué hacer: %s" % str(secos))
+	_carrera()
 	print("test_razones: %d razones del motor" % razones.size())
 	print("test_razones: ", "OK" if _fallos == 0 else "FALLO")
 	quit(1 if _fallos > 0 else 0)
+
+
+func _carrera() -> void:
+	## §R15: el modo carrera muestra sus rechazos con data/carrera_vida.json › razones (CarreraTextos.razon). Toda razón que emite
+	## sim/carrera_*.gd tiene ahí su texto, y todos dicen qué hacer.
+	var cat: Dictionary = (Datos.leer_json("res://data/carrera_vida.json") as Dictionary)["razones"]
+	var rx := RegEx.new()
+	rx.compile("(?:\"razon\":\\s*|_no\\()\"([a-z_]+)\"")
+	var emitidas := {}
+	for f in DirAccess.get_files_at("res://sim"):
+		if f.begins_with("carrera_") and f.ends_with(".gd"):
+			for m in rx.search_all(FileAccess.get_file_as_string("res://sim/" + f)):
+				emitidas[m.get_string(1)] = f
+	_check(emitidas.size() >= 20, "se encontraron las razones del modo carrera (%d)" % emitidas.size())
+	_check(emitidas.keys().all(func(r: String) -> bool: return cat.has(r)), "razones de la carrera sin texto en carrera_vida.json: %s" % str(emitidas.keys().filter(func(r: String) -> bool: return not cat.has(r))))
+	var secas: Array = cat.keys().filter(func(r: String) -> bool:
+		return not PISTAS.any(func(p: String) -> bool: return String(cat[r]).to_lower().contains(p)))
+	_check(secas.is_empty(), "razones de la carrera sin indicación de qué hacer: %s" % str(secas))
+	print("test_razones: %d razones del modo carrera" % emitidas.size())

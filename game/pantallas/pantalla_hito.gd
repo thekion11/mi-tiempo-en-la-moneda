@@ -95,6 +95,11 @@ static func _recorrido(linea: Dictionary) -> Control:
 	return caja
 
 
+static func nivel_riesgo(p: float) -> String:
+	## «Bajo» (menos de 5 % por semana), «Medio» (hasta 15 %) o «Alto».
+	return Idioma.t("Bajo") if p < 0.05 else (Idioma.t("Medio") if p < 0.15 else Idioma.t("Alto"))
+
+
 static func texto_gobernador(ajuste: float) -> String:
 	## V3: lo que el gobernador de la región cambia en esta obra (vacío sin ajuste: antes de la elección, sin región o con segunda votación pendiente).
 	if is_zero_approx(ajuste):
@@ -103,7 +108,53 @@ static func texto_gobernador(ajuste: float) -> String:
 	return Idioma.t("Gobernador regional %s: Riesgo de ejecución %s%s en esta obra.") % [Idioma.t("tuyo") if ajuste < 0.0 else Idioma.t("opositor"), "−" if ajuste < 0.0 else "+", p]
 
 
-static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_mapa: Callable, lineas_jugador: Array = [], ajuste_gobernador: float = 0.0) -> Control:
+static func etapas(motor: MotorTurno, obra: Dictionary) -> PanelContainer:
+	## Ronda 12: las 5 etapas con su fecha estimada (al ritmo de hoy), la inauguración estimada, el ritmo y lo que avanzó esta semana.
+	var est := ObrasVista.estimacion(motor, obra)
+	var caja := PanelContainer.new()
+	caja.name = "EtapasObra"
+	caja.add_theme_stylebox_override("panel", Tema.caja(Color.WHITE, 16, Tema.BORDE_CLARO, 1))
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	var fin := Tema.etiqueta(ObrasVista.texto_estimado(est), 14, Tema.TINTA, true)
+	fin.name = "InauguracionEstimada"
+	v.add_child(fin)
+	var p := ObrasVista.previa(obra, motor)
+	var sem := (Idioma.t("Esta semana: +%d días de obra. ") % (int(obra["dias_avanzados"]) - int(p["dias"]))) if not p.is_empty() and int(obra["dias_avanzados"]) > int(p["dias"]) else ""
+	v.add_child(Tema.etiqueta(sem + Idioma.t("Ritmo de hoy: %s días de obra por semana; %s de probabilidad de retraso cada semana.") % [Tema.dec(float(est["ritmo"])),
+			Tema.pct_frac(ObrasVista.prob_semana(motor, obra))], 11, Color("#3C4A5A")))
+	for i in range(5):
+		var e: Dictionary = est["etapas"][i]
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 8)
+		var hecha := String(e["estado"]) == "hecha"
+		var actual := String(e["estado"]) == "actual"
+		var punto := Control.new()
+		punto.custom_minimum_size = Vector2(16, 16)
+		punto.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		punto.draw.connect(func() -> void:
+			punto.draw_circle(Vector2(8, 8), 7.0, Tema.bien_tinta() if hecha else (Tema.ROJO if actual else Color.WHITE))
+			if not hecha:
+				punto.draw_arc(Vector2(8, 8), 6.5, 0.0, TAU, 24, Tema.TINTA, 1.6, true))
+		h.add_child(punto)
+		var nom := Tema.etiqueta_corta("%d. %s" % [i + 1, Idioma.t(String(e["nombre"]))], 12, Tema.TINTA, actual, 700 if actual else 400)
+		nom.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(nom)
+		var cuando := Idioma.t("hecha") if hecha else (Idioma.t("en curso") if actual else (Idioma.t("desde %s") % Hitos.fecha_corta(String(e["fecha_iso"])) if String(e["fecha_iso"]) != "" else Idioma.t("en %s") % Tema.cuantos(int(e["semanas"]), "semana", "semanas")))
+		h.add_child(Tema.etiqueta_corta(cuando, 11, Tema.bien_tinta() if hecha else (Tema.ROJO if actual else Tema.GRIS_CLARO), false, 600))
+		v.add_child(h)
+	var h_fin := HBoxContainer.new()  # el corte de cinta: el fin de la quinta etapa
+	var l_fin := Tema.etiqueta_corta(Idioma.t("Corte de cinta"), 12, Tema.TINTA, true, 700)
+	l_fin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h_fin.add_child(l_fin)
+	h_fin.add_child(Tema.etiqueta_corta(Hitos.fecha_corta(String(est["fecha_iso"])) if String(est["fecha_iso"]) != "" else Tema.cuantos(int(est["semanas"]), "semana", "semanas"), 12, Tema.TINTA, true, 700))
+	v.add_child(h_fin)
+	v.add_child(FilasUI.nota("Fechas estimadas al ritmo de hoy: los retrasos, las constructoras del Estado y el gobernador las mueven"))
+	caja.add_child(v)
+	return caja
+
+
+static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_mapa: Callable, lineas_jugador: Array = [], ajuste_gobernador: float = 0.0, motor: MotorTurno = null) -> Control:
 	var capa := ColorRect.new()
 	capa.color = Tema.FONDO_CLARO
 	capa.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -131,7 +182,11 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	tarjeta.custom_minimum_size = Vector2(0, 250)
 	tarjeta.size_flags_vertical = Control.SIZE_EXPAND_FILL if horizontal else Control.SIZE_FILL
 	var iso := Obra3D.new()
-	iso.fase = float(MotorObras.fase_de(obra))
+	iso.fase = ObrasVista.fase_continua(obra)  # ronda 12: la maqueta muestra lo construido dentro de la etapa, no solo la etapa entera
+	var previa := ObrasVista.previa(obra, motor) if motor != null else {}
+	if not previa.is_empty() and Movimiento.activo():  # lo de esta semana se levanta al abrir la ficha
+		iso.fase = ObrasVista.fase_continua({"dias_avanzados": previa["dias"], "dias_totales": obra["dias_totales"]})
+		iso.ready.connect(func() -> void: iso.create_tween().tween_property(iso, "fase", ObrasVista.fase_continua(obra), 1.4).set_delay(0.3).set_trans(Tween.TRANS_CUBIC))
 	tarjeta.add_child(iso)
 	var pila := Control.new()
 	pila.custom_minimum_size = Vector2(0, 250)
@@ -148,6 +203,16 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	fase_pill.offset_right = -12.0
 	fase_pill.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pila.add_child(fase_pill)
+	var f_eta := String(ObrasVista.estimacion(motor, obra)["fecha_iso"]) if motor != null else ""
+	if f_eta != "":  # ronda 12: la fecha estimada de inauguración, a la vista sobre la maqueta
+		var eta := _pildora(Idioma.t("Inauguración ~%s") % Hitos.fecha_corta(f_eta), Tema.ORO, Tema.TINTA)
+		eta.name = "PildoraInauguracion"
+		eta.anchor_top = 1.0
+		eta.anchor_bottom = 1.0
+		eta.offset_left = 12.0
+		eta.offset_top = -38.0
+		eta.offset_bottom = -12.0
+		pila.add_child(eta)
 	izq.add_child(tarjeta)
 	for ln in lineas_jugador:  # obra de una línea del jugador: muestra su recorrido
 		if ln["id"] == String(obra.get("linea", "")):
@@ -206,7 +271,8 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	chips.add_theme_constant_override("separation", 8)
 	chips.add_child(_chip("Empleo estimado", "+" + Tema.miles(roundi(float(obra["dias_totales"]) * 1.6 / 10.0) * 10), Color("#DDEFE6"), Color("#1F6B4A")))
 	chips.add_child(_chip("Aprobación local", Tema.signo(ap), Color("#F7E7C4"), Color("#6F500C")))
-	chips.add_child(_chip("Riesgo de retraso", Idioma.t("Bajo") if int(obra["retrasos"]) == 0 else Idioma.t("Medio"), Color("#F7D9D5"), Color("#9A3026")))
+	var riesgo := (Idioma.t("Bajo") if int(obra["retrasos"]) == 0 else Idioma.t("Medio")) if motor == null else nivel_riesgo(ObrasVista.prob_semana(motor, obra))  # ronda 12: la probabilidad real de la semana
+	chips.add_child(_chip("Riesgo de retraso", riesgo, Color("#F7D9D5"), Color("#9A3026")))
 	tv.add_child(chips)
 	var gob := texto_gobernador(ajuste_gobernador)
 	if gob != "":
@@ -216,6 +282,8 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	tv.add_child(FilasUI.nota("Cifras ilustrativas"))
 	ficha.add_child(tv)
 	medio.add_child(ficha)
+	if motor != null:
+		medio.add_child(etapas(motor, obra))
 	if horizontal:
 		var rec_h := izq.get_node_or_null("RecorridoLinea")
 		if rec_h != null:  # escritorio: el recorrido va con la ficha, a la derecha (la obra usa todo el alto y la columna no queda vacía)
