@@ -32,15 +32,15 @@
     "nota_v2": "Director v2: la probabilidad semanal sube ajuste_silencio por cada semana sin eventos pasadas las silencio_libre (hasta prob_max); las decisiones se mantienen entre decisiones_min_anio y decisiones_max_anio por cada 52 semanas (bajo el mínimo se piden siempre, sobre el máximo nunca); los eventos con `meses` pesan estacion_en veces en esos meses y estacion_fuera fuera de ellos; `contexto` multiplica el peso cuando un indicador está bajo (`bajo`) o sobre (`alto`) un valor; los eventos informativos aleatorios con efectos pequeños (suma de |delta| ≤ umbral_menor) salen como aviso breve, no como pantalla completa.",
     "cupo_compartido": {
       "nota": "Ritmo de gobierno (14-dic-2026; el dueño: «muchas cosas juntas»): todas las fuentes sin fecha comparten un presupuesto de fichas. Cada semana suman fichas_semana (hasta fichas_tope). Los arcos de los personajes y la crisis de gabinete salen siempre, pero cada aviso de pantalla gasta una ficha (deuda hasta fichas_piso). Agendas del elenco, voces regionales, el evento al azar «estado» (jefes de instituciones y delegados, agendas con empuje; 15-dic-2026) e incidentes con los vecinos (exterior, 15-dic-2026) comparten un cupo: solo en una semana sin otro evento de pantalla, con al menos una ficha y con probabilidad prob_semana que sube con el silencio de cualquier fuente (ajuste_silencio, silencio_libre, prob_max y silencio_max del director). Se turnan por cuotas: sale la fuente más atrasada frente a su cuota (empates en «orden»). En gobierno, bajo decisiones_min_anio el evento al azar pide una decisión con prob_decision (no siempre: las otras fuentes también traen decisiones). Lo programado, las consecuencias y los avisos con fecha no gastan fichas.",
-      "fichas_semana": 0.35,
+      "fichas_semana": 0.37,
       "fichas_tope": 1.5,
       "fichas_piso": -2.0,
       "prob_semana": 0.8,
       "cuotas": {
-        "agenda": 0.46,
+        "agenda": 0.43,
         "voz": 0.21,
         "azar": 0.02,
-        "reserva": 0.19,
+        "reserva": 0.22,
         "estado": 0.06,
         "exterior": 0.06,
         "conflicto": 0.15,
@@ -62,12 +62,12 @@
         "cada_semanas": 6,
         "mult_raiz_cadena": 3.0,
         "cuotas": {
-          "ministerio": 0.3,
+          "ministerio": 0.29,
           "externo": 0.05,
-          "medios": 0.24,
-          "vecino": 0.24,
+          "medios": 0.23,
+          "vecino": 0.27,
           "comision": 0.12,
-          "memoria": 0.05
+          "memoria": 0.04
         },
         "orden": [
           "ministerio",
