@@ -64,7 +64,8 @@ func _carta_en(dia: PantallaDia, p: Vector2) -> CartaUI:
 	var hijos := dia.find_children("*", "CartaUI", true, false)
 	hijos.reverse()
 	for c in hijos:
-		if not c.is_queued_for_deletion() and (c as CartaUI).get_global_rect().has_point(p):
+		var cu := c as CartaUI  # con su giro y su escala (el abanico rota las cartas y agranda la elegida): get_global_rect no los cuenta
+		if not cu.is_queued_for_deletion() and Rect2(Vector2.ZERO, cu.size).has_point(cu.get_global_transform().affine_inverse() * p):
 			return c
 	return null
 
@@ -78,7 +79,7 @@ func _modal(dia: PantallaDia) -> bool:
 
 
 func _punto(c: CartaUI) -> Vector2:
-	return c.get_global_rect().position + Vector2(c.size.x * 0.7, 40.0)
+	return c.get_global_transform() * Vector2(c.size.x * 0.7, 40.0)  # el mismo punto de la carta, girada y escalada como se ve
 
 
 func _correr() -> void:
@@ -119,6 +120,8 @@ func _modo(emulacion: bool, n: int, semilla: int) -> void:
 		var hijos_capa := dia._capa.get_children()
 		for k in range(capa0, hijos_capa.size()):  # hojas u overlays que una operación anterior dejó abiertos (delegar, ficha): taparían la mano
 			hijos_capa[k].queue_free()
+		for f in main.find_children("*", "FichaRegion", true, false):  # §R15: la ficha de una región que no es la Metropolitana no va en la capa del día
+			f.queue_free()
 		await _cuadros(1)
 		var est: EstadoSimulacion = main.motor.estado
 		var e0 := est.entradas.size()
