@@ -158,69 +158,8 @@ func candidato(id: String) -> Dictionary:
 
 
 func quina(v: Dictionary) -> Array[Dictionary]:
-	## Las cinco personas de la quina de una vacante, en orden: copias de la ficha con «antiguedad_sello», «visto» (su sombra se conoce),
-	## «propuesto», «gestiones» y «bancada» (la que lo pide por una promesa). Sin el rechazado ni quien ya ocupa un cargo.
-	var _m: MotorTurno = _ref.get_ref()
-	var c := cfg()
-	var d := datos_vac(v)
-	var s := leer()
-	var fuera: Array = d.get("fuera", _VACIA) + s.get("usados", _VACIA)
-	var pool: Array = []
-	for x in c["candidatos"]:
-		if String(x["origen"]) == String(v["cupo"]) and not fuera.has(String(x["id"])):
-			pool.append(x)
-	if pool.size() < int(c["tam_quina"]):  # carrera muy larga: vuelven quienes no ocupan hoy un cargo
-		var hoy: Array = (s.get("jefes", _NADA) as Dictionary).values().map(func(j: Dictionary) -> String: return String(j["id"]))
-		for x in c["candidatos"]:
-			if String(x["origen"]) == String(v["cupo"]) and not pool.has(x) and not d.get("fuera", _VACIA).has(String(x["id"])) and not hoy.has(String(x["id"])):
-				pool.append(x)
-	_azar.seed = Huella.fnv32("%d:%s:quina" % [_m.estado.semilla, String(v["clave"])])
-	for i in range(pool.size() - 1, 0, -1):  # Fisher-Yates con el azar propio de la vacante
-		var k := _azar.randi_range(0, i)
-		var t: Variant = pool[i]
-		pool[i] = pool[k]
-		pool[k] = t
-	var orden: Array = []
-	if String(v["cupo"]) == "judicial":  # un cupo es del ministro de Corte de Apelaciones más antiguo
-		for x in pool:
-			if bool(x["antiguedad"]):
-				orden.append(x)
-				break
-	for x in pool:
-		if orden.size() < int(c["tam_quina"]) and not orden.has(x) and not bool(x["antiguedad"]):
-			orden.append(x)
-	for x in pool:
-		if orden.size() < int(c["tam_quina"]) and not orden.has(x):
-			orden.append(x)
-	if reforma():  # el nuevo sistema ordena la lista por mérito
-		orden.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["merito"]) > int(b["merito"]) or (int(a["merito"]) == int(b["merito"]) and String(a["id"]) < String(b["id"])))
-	var pb := _bancada_promesa(v)
-	var res: Array[Dictionary] = []
-	for x in orden:
-		var f: Dictionary = x.duplicate(true)
-		var cid := String(x["id"])
-		f["antiguedad_sello"] = bool(x["antiguedad"]) and String(v["cupo"]) == "judicial"
-		f["visto"] = d.get("visto", _VACIA).has(cid)
-		f["propuesto"] = String(d.get("prop", "")) == cid
-		f["gestiones"] = (d.get("ges", _NADA) as Dictionary).get(cid, []).duplicate()
-		f["perfil"] = perfil_de(x)
-		res.append(f)
-	if pb != "" and not res.is_empty():
-		var mejor := 0
-		var mv := NombramientosSenado.inclinacion(_m, pb, res[0])
-		for i in res.size():
-			var iv := NombramientosSenado.inclinacion(_m, pb, res[i])
-			if iv > mv:
-				mv = iv
-				mejor = i
-		res[mejor]["bancada"] = pb
-	return res
-
-
-func _bancada_promesa(v: Dictionary) -> String:
-	## La bancada a la que prometiste el próximo nombre, si la promesa es anterior a esta vacante.
-	var p: Dictionary = leer().get("prom", _NADA)
-	return String(p["b"]) if not p.is_empty() and int(p["sem"]) < int(v["ini"]) else ""
+	## Las cinco personas de la quina de una vacante (NombramientosQuina.de).
+	return NombramientosQuina.de(_ref.get_ref() as MotorTurno, self, v)
 
 
 func perfil_de(x: Dictionary) -> String:
@@ -255,10 +194,26 @@ func amanecer() -> void:
 	var _m: MotorTurno = _ref.get_ref()
 	if _m.estado.etapa != "gobierno" or not activo():
 		return
-	if not _m.estado.extra.has("nom") and not _en_ventana(_m.estado.turno_actual):
+	var sg := _m.estado.turno_actual
+	var en_v := _en_ventana(sg)
+	var s0 := leer()
+	if s0.is_empty() and not en_v:
 		return  # lo común: sin nada hecho y fuera de las ventanas fijas (una comparación de números)
 	var c := cfg()
 	var sem := _m.eventos.semana_abs()
+	if en_v or not (s0.get("rem", _NADA) as Dictionary).is_empty():
+		_vacantes_semana(_m, c, sem)
+	if en_v:
+		SillasTC.semana(_m, self, sg)  # §IN paso 2: renovaciones del Tribunal Constitucional
+	if en_v or not InstitucionesNuevas.pendiente(self).is_empty():
+		InstitucionesNuevas.semana(_m, self, sg)  # §IN paso 3: Cortes de Apelaciones, Consejo Fiscal y Libre Competencia
+	var s := leer()
+	if not s.is_empty():
+		NombramientosSenado.semana(_m, self, s, sem)
+		TomaRazon.semana(_m, self, s, sem)  # §IN paso 2: el decreto que devolvió la Contraloría
+
+
+func _vacantes_semana(_m: MotorTurno, c: Dictionary, sem: int) -> void:
 	for cid in c["cargos"]:
 		var v := vacante(String(cid))
 		if v.is_empty():
@@ -281,32 +236,31 @@ func amanecer() -> void:
 			_aviso("atraso_" + String(cid), "aviso_atraso", {"cargo": nom})
 		if at == int(c["atraso"]["tope_semanas"]):
 			_aviso("suplente_" + String(cid), "aviso_suplente", {"cargo": nom})
-	SillasTC.semana(_m, self, _m.estado.turno_actual)  # §IN paso 2: renovaciones del Tribunal Constitucional
-	var s := leer()
-	if not s.is_empty():
-		NombramientosSenado.semana(_m, self, s, sem)
-		TomaRazon.semana(_m, self, s, sem)  # §IN paso 2: el decreto que devolvió la Contraloría
 
 
-var _vent: PackedInt32Array = PackedInt32Array()  # [inicio, fin) de las ventanas fijas de quina en semanas del mandato (caché de los datos)
-var _vent_de: Variant = null
+var _mascara := PackedByteArray()  # 1 en las semanas del mandato con una ventana fija (vacante, silla del Tribunal o evento): caché de los datos
+var _mascara_de: Variant = null
 
 
 func _en_ventana(sg: int) -> bool:
 	var _m: MotorTurno = _ref.get_ref()
-	if not is_same(_vent_de, _m.catalogo_leyes):
-		_vent_de = _m.catalogo_leyes
-		_vent = PackedInt32Array()
+	if not is_same(_mascara_de, _m.catalogo_leyes):
+		_mascara_de = _m.catalogo_leyes
+		var v := PackedInt32Array()
 		var largo := int(_m.catalogo_leyes["instituciones"]["jefaturas"]["plazo_semanas"]) + int(cfg()["atraso"]["tope_semanas"])
 		for cid in cfg()["cargos"]:
 			for w in Jefaturas.cargo(_m, String(cid)).get("semanas", _VACIA):
-				_vent.append(int(w))
-				_vent.append(int(w) + largo)
-		_vent.append_array(SillasTC.ventanas(_m))
-	for i in range(0, _vent.size(), 2):
-		if sg >= _vent[i] and sg < _vent[i + 1]:
-			return true
-	return false
+				v.append(int(w))
+				v.append(int(w) + largo)
+		v.append_array(SillasTC.ventanas(_m))
+		v.append_array(InstitucionesNuevas.ventanas(_m))
+		_mascara = PackedByteArray()
+		for k in range(0, v.size(), 2):
+			if v[k + 1] > _mascara.size():
+				_mascara.resize(v[k + 1])
+			for w in range(maxi(0, v[k]), v[k + 1]):
+				_mascara[w] = 1
+	return sg >= 0 and sg < _mascara.size() and _mascara[sg] == 1
 
 
 func _efecto(ef: Dictionary, escala: float = 1.0) -> void:
@@ -354,6 +308,18 @@ func aviso_texto(id: String, titulo: String, descripcion: String) -> void:
 	var _m: MotorTurno = _ref.get_ref()
 	_eventos.append({"id": "nom_%s_%d" % [id, _m.eventos.semana_abs()], "hora": "10:00", "votacion": null, "menor": true, "efectos": [], "titulo": titulo,
 		"descripcion": descripcion})
+
+
+func al_dictar(carta: Dictionary, escala: float, region: String, obra: bool, riesgo: bool) -> bool:
+	## MotorCartas, antes de dictar una carta sin ley ni propuesta: una obra puede ir al Tribunal Ambiental (rige igual) y un decreto con
+	## riesgo alto puede volver de la Contraloría (true: no rige todavía).
+	var _m: MotorTurno = _ref.get_ref()
+	if _m.estado.etapa != "gobierno" or not activo():
+		return false
+	if obra:
+		InstitucionesNuevas.al_iniciar_obra(_m, self, carta, region)
+		return false
+	return riesgo and TomaRazon.interceptar(_m, self, carta, escala, region)
 
 
 func encolar(ev: Dictionary) -> void:

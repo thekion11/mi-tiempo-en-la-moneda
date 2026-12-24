@@ -105,6 +105,8 @@ static func verificar(m: MotorTurno, nom: Nombramientos, accion: String, a: Stri
 		return {"ok": false, "razon": "inst_fuera_de_etapa"}
 	if accion == "quina_decidir" and a.begins_with(TomaRazon.PREFIJO):
 		return TomaRazon.verificar(nom, a, int(b))
+	if accion == "quina_decidir" and a.begins_with(InstitucionesNuevas.PREFIJO):
+		return InstitucionesNuevas.verificar(nom, m, a, int(b))
 	if accion == "quina_decidir":
 		var p: Dictionary = nom.leer().get("pend", _NADA)
 		if p.is_empty() or String(p["id"]) != a:
@@ -210,6 +212,8 @@ static func _hacer(m: MotorTurno, nom: Nombramientos, accion: String, cid: Strin
 	var sem := m.eventos.semana_abs()
 	if accion == "quina_decidir" and cid.begins_with(TomaRazon.PREFIJO):
 		return TomaRazon.decidir(m, nom, int(b))
+	if accion == "quina_decidir" and cid.begins_with(InstitucionesNuevas.PREFIJO):
+		return InstitucionesNuevas.decidir(m, nom, int(b))
 	if accion == "quina_decidir":
 		return _decidir(m, nom, int(b))
 	var v := nom.vacante(cid)

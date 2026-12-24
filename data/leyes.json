@@ -2716,6 +2716,209 @@
         "aviso_tc_pierde_texto": "«{carta}» no se puede dictar."
       }
     },
+    "nuevas": {
+      "nota": "§IN paso 3 (dueño, 23-dic-2026: «faltan instituciones»). Cuatro instituciones con función propia (fichas en data/instituciones.json): Cortes de Apelaciones (una terna al año, decisión rápida, pesa en su región), Tribunales Ambientales (reclamos contra una obra grande al iniciarla: esperar, mitigar o cambiar), Consejo Fiscal Autónomo (informes de abril y septiembre si la caja está bajo caja_baja: mueve las expectativas de inflación) y Tribunal de Defensa de la Libre Competencia (un fallo de colusión: no ordenas el fallo, decides qué propones después). TODO es ILUSTRATIVO: semanas, probabilidades y efectos; no describen casos reales.",
+      "activo": true,
+      "plazo_semanas": 2,
+      "eventos": [
+        {
+          "id": "terna_apelaciones",
+          "institucion": "cortesapelaciones",
+          "semanas": [
+            20,
+            72,
+            124,
+            176
+          ],
+          "titulo": "Terna para la Corte de Apelaciones de {region}",
+          "texto": "La Corte Suprema te envió tres nombres para una vacante en la Corte de Apelaciones de {region}. No pasa por el Senado: firmas el decreto esta semana.",
+          "opciones": [
+            {
+              "texto": "Quien tiene más años en la judicatura",
+              "efectos": [
+                {
+                  "ind": "capital",
+                  "delta": 0.2
+                }
+              ]
+            },
+            {
+              "texto": "Quien mejor conoce la región",
+              "efectos": [
+                {
+                  "ind": "aprobacion",
+                  "delta": 0.8,
+                  "alcance": "regional"
+                },
+                {
+                  "ind": "capital",
+                  "delta": -0.2
+                }
+              ],
+              "regional": true
+            },
+            {
+              "texto": "Quien te recomendó tu ministro de Justicia",
+              "efectos": [
+                {
+                  "ind": "cohesion",
+                  "delta": 0.6
+                },
+                {
+                  "ind": "aprobacion",
+                  "delta": -0.2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "informe_consejo_fiscal",
+          "institucion": "consejofiscal",
+          "semanas": [
+            6,
+            30,
+            58,
+            82,
+            110,
+            134,
+            162,
+            186
+          ],
+          "caja_baja": 35.0,
+          "titulo": "El Consejo Fiscal Autónomo habla en el Congreso",
+          "texto": "En diez láminas muestra que tus cuentas no cierran en tres años. En la lámina once propone cómo arreglarlo.",
+          "opciones": [
+            {
+              "texto": "Aceptar la meta que propone",
+              "efectos": [
+                {
+                  "ind": "capital",
+                  "delta": -1.0
+                },
+                {
+                  "ind": "fiscal",
+                  "delta": 0.8
+                }
+              ]
+            },
+            {
+              "texto": "Explicar el desvío con cifras",
+              "efectos": [
+                {
+                  "ind": "capital",
+                  "delta": -0.4
+                }
+              ]
+            },
+            {
+              "texto": "Decir que son solo proyecciones",
+              "efectos": [
+                {
+                  "ind": "aprobacion",
+                  "delta": -0.3
+                }
+              ],
+              "economia": {
+                "inflacion": 0.15
+              }
+            }
+          ]
+        },
+        {
+          "id": "tdlc_colusion",
+          "institucion": "librecompetencia",
+          "semanas": [
+            90
+          ],
+          "prob": 0.6,
+          "titulo": "El Tribunal de la Libre Competencia sanciona una colusión",
+          "texto": "Tres empresas se repartieron un mercado durante años. El fallo es firme y la multa, histórica. Todos miran qué harás tú ahora.",
+          "opciones": [
+            {
+              "texto": "Proponer cárcel para la colusión",
+              "efectos": [
+                {
+                  "ind": "aprobacion",
+                  "delta": 1.0
+                },
+                {
+                  "ind": "capital",
+                  "delta": -1.0
+                }
+              ]
+            },
+            {
+              "texto": "Proponer multas más altas",
+              "efectos": [
+                {
+                  "ind": "aprobacion",
+                  "delta": 0.5
+                },
+                {
+                  "ind": "capital",
+                  "delta": -0.3
+                }
+              ]
+            },
+            {
+              "texto": "Decir que el sistema funcionó",
+              "efectos": [
+                {
+                  "ind": "aprobacion",
+                  "delta": -0.6
+                },
+                {
+                  "ind": "capital",
+                  "delta": 0.3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reclamo_ambiental",
+          "institucion": "tribunalesambientales",
+          "al_iniciar_obra": true,
+          "prob": 0.12,
+          "max_por_gobierno": 2,
+          "titulo": "Un tribunal ambiental revisa tu obra",
+          "texto": "Una junta de vecinos y una empresa rival firmaron el mismo reclamo contra «{obra}». No sabes cuál de las dos lo escribió.",
+          "opciones": [
+            {
+              "texto": "Esperar el fallo",
+              "efectos": [],
+              "obra_dias": 56
+            },
+            {
+              "texto": "Agregar mitigaciones",
+              "efectos": [
+                {
+                  "ind": "fiscal",
+                  "delta": -1.0
+                },
+                {
+                  "ind": "aprobacion",
+                  "delta": 0.4,
+                  "alcance": "regional"
+                }
+              ],
+              "regional": true
+            },
+            {
+              "texto": "Cambiar el proyecto",
+              "efectos": [
+                {
+                  "ind": "capital",
+                  "delta": -0.3
+                }
+              ],
+              "obra_escala": 0.8
+            }
+          ]
+        }
+      ]
+    },
     "efectos_rechazo": [
       {
         "ind": "capital",

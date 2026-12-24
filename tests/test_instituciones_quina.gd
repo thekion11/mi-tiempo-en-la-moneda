@@ -82,7 +82,67 @@ func _correr() -> void:
 	_atraso(datos)
 	_sillas(datos)
 	_toma_razon(datos)
+	_nuevas(datos)
 	_fin()
+
+
+func _evento(nom: Nombramientos, prefijo: String) -> Dictionary:
+	for e in nom.eventos_semana():
+		if String(e["id"]).begins_with(prefijo):
+			return e
+	return {}
+
+
+func _nuevas(datos: Dictionary) -> void:
+	## Paso 3: las cuatro instituciones nuevas tienen ficha y llegan como evento con decisión en su semana.
+	var ids := (datos["instituciones"] as Array).map(func(i: Dictionary) -> String: return String(i["id"]))
+	for id in ["cortesapelaciones", "tribunalesambientales", "consejofiscal", "librecompetencia"]:
+		_check(ids.has(id), "la ficha de %s existe" % id)
+	var m := AyudaV2.gobierno(datos, 8300)
+	var nom := m.mod.nom
+	var cf := InstitucionesNuevas.cfg(m)
+	nom.eventos_semana()
+	m.estado.turno_actual = int(InstitucionesNuevas.evento_def(m, "terna_apelaciones")["semanas"][0])
+	nom.amanecer()
+	var t := _evento(nom, InstitucionesNuevas.PREFIJO + "terna_apelaciones")
+	_check(not t.is_empty() and (t["opciones"] as Array).size() == 3 and String(t.get("region", "")) != "", "la terna de una Corte de Apelaciones llega con su región")
+	if not t.is_empty():
+		var reg := String(t["region"])
+		var a0 := float(m.estado.aprobacion_regional.get(reg, 0.0))
+		_check(bool(m.eventos.decidir(String(t["id"]), 1)["ok"]), "se elige de la terna")
+		_check(float(m.estado.aprobacion_regional.get(reg, 0.0)) > a0, "quien conoce la región sube la aprobación en esa región")
+		_check(not bool(m.eventos.decidir(String(t["id"]), 0)["ok"]), "se decide una vez")
+	var w_cfa := int(InstitucionesNuevas.evento_def(m, "informe_consejo_fiscal")["semanas"][1])
+	m.estado.turno_actual = w_cfa
+	m.estado.indicadores["fiscal"] = 80.0
+	nom.amanecer()
+	_check(_evento(nom, InstitucionesNuevas.PREFIJO + "informe_consejo_fiscal").is_empty(), "con la caja sana el Consejo Fiscal no habla")
+	m.estado.turno_actual = int(InstitucionesNuevas.evento_def(m, "informe_consejo_fiscal")["semanas"][2])
+	m.estado.indicadores["fiscal"] = float(InstitucionesNuevas.evento_def(m, "informe_consejo_fiscal")["caja_baja"]) - 10.0
+	nom.amanecer()
+	var cfa := _evento(nom, InstitucionesNuevas.PREFIJO + "informe_consejo_fiscal")
+	_check(not cfa.is_empty(), "con la caja baja llega el informe del Consejo Fiscal")
+	if not cfa.is_empty():
+		var inf0 := m.economia.valor("inflacion")
+		_check(bool(m.eventos.decidir(String(cfa["id"]), 2)["ok"]) and m.economia.valor("inflacion") > inf0, "decir que son proyecciones sube las expectativas de inflación")
+	var amb := InstitucionesNuevas.evento_def(m, "reclamo_ambiental")
+	var p0 := float(amb["prob"])
+	amb["prob"] = 1.0
+	var obra: Dictionary = {}
+	for x in datos["cartas"]:
+		if x.has("obra"):
+			obra = x
+			break
+	nom.al_dictar(obra, 1.0, "", true, false)
+	amb["prob"] = p0
+	m.estado.obras_en_curso.append({"id": "obra_prueba", "carta_id": String(obra["id"]), "dias_totales": 100, "dias_avanzados": 0, "efectos_final": []})
+	m.estado.turno_actual += 1
+	nom.amanecer()
+	var rec := InstitucionesNuevas.pendiente(nom)
+	_check(String(rec.get("tipo", "")) == "reclamo_ambiental", "una obra grande puede ir al Tribunal Ambiental")
+	if not rec.is_empty():
+		_check(bool(m.eventos.decidir(String(rec["id"]), 0)["ok"]) and int(m.estado.obras_en_curso[-1]["dias_totales"]) == 100 + int(amb["opciones"][0]["obra_dias"]), "esperar el fallo atrasa la obra")
+	_check(cf.has("eventos"), "datos de las instituciones nuevas")
 
 
 func _sillas(datos: Dictionary) -> void:
