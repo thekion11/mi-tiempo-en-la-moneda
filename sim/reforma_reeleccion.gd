@@ -61,7 +61,7 @@ func elegir(v: String) -> Dictionary:
 		return {"ok": false, "razon": "ya_ejecutada"}
 	var primera := not e.extra.has("reeleccion_version")
 	e.extra["reeleccion_version"] = v
-	e.registrar_entrada("ext", {"modulo": "reeleccion", "version": v})
+	e.registrar_entrada("ext", {"modulo": "reeleccion", "accion": "elegir", "a": v, "b": ""})  # forma de toda entrada «ext» (ValidarGuardado)
 	if primera:
 		for k in (ficha(v).get("costo", {}) as Dictionary):
 			_m.fx.sumar_ind(String(k), float(ficha(v)["costo"][k]))
@@ -70,7 +70,8 @@ func elegir(v: String) -> Dictionary:
 
 func reproducir(ent: Dictionary) -> void:
 	## Replay de la elección de versión.
-	elegir(String(ent["version"]))
+	if String(ent.get("accion", "")) == "elegir":
+		elegir(String(ent["a"]))
 
 
 func vigente() -> bool:
@@ -120,11 +121,13 @@ func al_continuar(previa: String) -> void:
 	if previa == "fin_mandato" and permite_postular():
 		e.extra["postula_reeleccion"] = true
 		var cast := float(ficha().get("castigo_campana_por_mandato", 0.0)) * float(mandatos_seguidos() - 1)
+		e.extra["castigo_reeleccion"] = cast  # lo que pesó (para la pantalla y las pruebas: castigo_derrota se gasta al abrir la campaña)
 		if cast > 0.0:
 			e.extra["castigo_derrota"] = minf(float(e.extra.get("castigo_derrota", 0.0)) + cast, float(ficha().get("castigo_campana_max", cast)))
 	else:
 		e.extra.erase("postula_reeleccion")
 		e.extra.erase("mandatos_seguidos")
+		e.extra.erase("castigo_reeleccion")
 
 
 func al_asumir() -> void:
@@ -135,6 +138,7 @@ func al_asumir() -> void:
 	else:
 		e.extra.erase("mandatos_seguidos")
 	e.extra.erase("postula_reeleccion")
+	e.extra.erase("castigo_reeleccion")
 
 
 func resumen() -> Dictionary:
