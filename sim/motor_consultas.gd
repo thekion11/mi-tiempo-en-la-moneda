@@ -26,8 +26,11 @@ func _cfg() -> Dictionary:
 	return _cfg_c
 
 
+const _SIN_ST := {"resp": {}, "leal": {}}  # = estado.extra.consultas antes de la primera respuesta (solo lectura: _aplicar y golpe_delegacion crean el propio)
+
+
 func _st() -> Dictionary:
-	return (_ref.get_ref() as MotorTurno).estado.extra.get("consultas", {"resp": {}, "leal": {}})
+	return (_ref.get_ref() as MotorTurno).estado.extra.get("consultas", _SIN_ST)
 
 
 func opcion(id: String) -> Dictionary:
@@ -94,7 +97,10 @@ func recargo_delegacion(ministro_id: String) -> float:
 	var r := float(_m.catalogo_leyes["delegacion"].get("recargo_por_deslealtad", 0.0))
 	if r <= 0.0 or _cfg().is_empty():
 		return 0.0
-	return maxf(0.0, -lealtad(_m.gabinete.slot_de(ministro_id))) * r
+	var leal: Dictionary = _m.estado.extra.get("consultas", _SIN_ST)["leal"]
+	if leal.is_empty():
+		return 0.0  # nadie tiene lealtad anotada: no hace falta su cartera
+	return maxf(0.0, -float(leal.get(_m.gabinete.slot_de(ministro_id), 0.0))) * r
 
 
 func responder(id: String) -> Dictionary:

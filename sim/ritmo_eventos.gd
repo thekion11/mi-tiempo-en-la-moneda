@@ -53,7 +53,8 @@ func cupo(ocurridos: Array, urgentes: Array, grupo: Dictionary) -> Array[Diction
 	_m.mod.agendas.avanzar()
 	_m.mod.voz.vencer()
 	if (_nat if _nat_visto else _nativo(c)) != null:  # = las cuentas de abajo, en C++: -1 no se abre, -2 se abre sin sortear y, si no, se sortea con esa probabilidad
-		var pn: float = _nat.cupo(s, ocurridos, urgentes, _m.eventos.semana_abs())
+		var e := _m.estado
+		var pn: float = _nat.cupo(s, ocurridos, urgentes, e.dias_carrera / e.dias_por_turno + e.turno_actual)
 		if pn == -1.0 or (pn >= 0.0 and _m.rng.randf() >= pn):
 			var nada: Array[Dictionary] = []
 			return nada

@@ -28,11 +28,13 @@ func _entrada() -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if _m.estado.etapa != "gobierno":
 		return {}
-	var filas: Array = _cfg()["elecciones"]
+	var c := _cfg()
+	var ciclo := _m.estado.ciclo
+	var filas: Array = c["elecciones"]
 	for f in filas:
-		if int(f["ciclo"]) == _m.estado.ciclo:
+		if int(f["ciclo"]) == ciclo:
 			return f
-	if bool(_cfg()["repetir_cada_gobierno"]) and not filas.is_empty():  # carrera larga: cada gobierno tiene su elección, en la misma semana del mandato
+	if bool(c["repetir_cada_gobierno"]) and not filas.is_empty():  # carrera larga: cada gobierno tiene su elección, en la misma semana del mandato
 		return filas[0]
 	return {}
 
@@ -67,13 +69,15 @@ func turno_de(iso: String) -> int:
 
 func proxima() -> Dictionary:
 	## Para la UI (solo lectura): {fecha_iso, turno, semanas_restantes, segunda_iso, turno_segunda}; {} si ya no queda ninguna votación en este mandato.
+	var e := (_ref.get_ref() as MotorTurno).estado
+	var vuelta := int(e.intermedias.get("vuelta", 0))
+	if vuelta != 0 and not (vuelta == 1 and bool(e.intermedias.get("segunda_pendiente", false))):
+		return {}  # ya se resolvieron todas las votaciones de este mandato
 	var f := _entrada()
 	if f.is_empty():
 		return {}
-	var e := (_ref.get_ref() as MotorTurno).estado
 	var t1 := turno_de(String(f["fecha"]))
 	var t2 := turno_de(String(f["fecha_segunda"]))
-	var vuelta := int(e.intermedias.get("vuelta", 0))
 	if vuelta == 0 and e.turno_actual <= t1:
 		return {"fecha_iso": _iso(f, "fecha"), "turno": t1, "semanas_restantes": t1 - e.turno_actual, "segunda_iso": _iso(f, "fecha_segunda"), "turno_segunda": t2}
 	if vuelta == 1 and bool(e.intermedias.get("segunda_pendiente", false)) and e.turno_actual <= t2:
@@ -88,11 +92,13 @@ func resultado() -> Dictionary:
 
 func avanzar() -> void:
 	## Se llama al cerrar cada semana de gobierno: resuelve la primera vuelta o la segunda votación cuando cae en la semana que se cierra.
+	var e := (_ref.get_ref() as MotorTurno).estado
+	var vuelta := int(e.intermedias.get("vuelta", 0))
+	if vuelta != 0 and not (vuelta == 1 and bool(e.intermedias.get("segunda_pendiente", false))):
+		return  # ya se resolvieron todas las votaciones de este mandato
 	var f := _entrada()
 	if f.is_empty():
 		return
-	var e := (_ref.get_ref() as MotorTurno).estado
-	var vuelta := int(e.intermedias.get("vuelta", 0))
 	if vuelta == 0 and e.turno_actual >= turno_de(String(f["fecha"])):
 		_primera(f)
 	elif vuelta == 1 and bool(e.intermedias.get("segunda_pendiente", false)) and e.turno_actual >= turno_de(String(f["fecha_segunda"])):
