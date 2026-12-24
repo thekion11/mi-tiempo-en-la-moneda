@@ -40,6 +40,7 @@ var agendas: AgendasElenco  # agendas del elenco ampliado que generan eventos (1
 var profundidad: ProfundidadPersonajes  # fichas, ánimo, memoria y arcos de ministros, asesores y elenco (14-dic-2026)
 var crisis_gab: CrisisGabinete  # crisis y cambios de gabinete con entrevistas a candidatos (14-dic-2026)
 var prensa: MotorPrensa  # titulares semanales de medios con línea editorial y encuestadoras (14-dic-2026)
+var medios: MediosAccion  # réplicas, filtraciones y avisaje estatal con cada medio (24-dic-2026)
 var voz: VozRegional  # gobernadores y alcaldes con voz propia (14-dic-2026)
 var cadena: CadenaNacional  # cadena nacional: tema, tono y cierre (14-dic-2026)
 var debate: DebateTelevisado  # debates televisados en campaña y gobierno (14-dic-2026)
@@ -98,6 +99,7 @@ func _init(p_motor: MotorTurno) -> void:
 	profundidad = ProfundidadPersonajes.new(p_motor)
 	crisis_gab = CrisisGabinete.new(p_motor)
 	prensa = MotorPrensa.new(p_motor)
+	medios = MediosAccion.new(p_motor)
 	voz = VozRegional.new(p_motor)
 	cadena = CadenaNacional.new(p_motor)
 	debate = DebateTelevisado.new(p_motor)
@@ -152,6 +154,7 @@ func amanecer_gobierno() -> void:
 	tendencia.amanecer()  # ¿se volvió viral la tendencia de la semana pasada? (antes de la prensa, que la cuenta)
 	profundidad.amanecer()  # al final: lee las acciones de la semana anterior y las de este amanecer
 	prensa.amanecer()  # después de la profundidad: la relación con los periodistas ya está al día
+	medios.amanecer()  # después de la edición: desmentidos que salen a la luz y filtraciones
 	bancadas.amanecer()  # obras prometidas a las bancadas que vencen (solo si hay)
 	plebiscito.amanecer()  # campaña plebiscitaria: el «Sí» se mueve, encuestas y votación (solo si hay)
 	reglas.amanecer()  # §R8: efectos semanales de las reglas vigentes
@@ -203,6 +206,8 @@ func reproducir(ent: Dictionary) -> void:
 		crisis_gab.reproducir(ent)
 	elif String(ent["modulo"]) == "voz":
 		voz.reproducir(ent)
+	elif String(ent["modulo"]) == MediosAccion.MODULO:
+		medios.reproducir(ent)
 	elif String(ent["modulo"]) == "cadena":
 		cadena.reproducir(ent)
 	elif String(ent["modulo"]) == "debate":

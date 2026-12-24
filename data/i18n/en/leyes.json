@@ -1477,6 +1477,11 @@
   "promesas_ambicion.niveles.media.nombre": "Medium",
   "promesas_ambicion.niveles.media.descripcion": "The usual: normal gain and normal cost.",
   "promesas_ambicion.niveles.grande.nombre": "Big",
-  "promesas_ambicion.niveles.grande.descripcion": "They win many more votes in the campaign, but each one you break will cost you almost twice as much."
+  "promesas_ambicion.niveles.grande.descripcion": "They win many more votes in the campaign, but each one you break will cost you almost twice as much.",
+  "medios_accion.replica.texto_motivo": "right of reply",
+  "medios_accion.filtracion.texto_motivo": "a leak",
+  "medios_accion.filtracion.texto_revelado": "a denial that did not hold up",
+  "medios_accion.avisaje.texto_motivo": "state advertising",
+  "medios_accion.avisaje.escrutinio.texto_motivo": "scrutiny of state advertising"
  }
 }
