@@ -18137,6 +18137,7 @@ msgstr "Micronesia"
 msgid "Polinesia"
 msgstr "Polynesia"
 
+
 msgid "Abre"
 msgstr "Unlocks"
 
@@ -18196,3 +18197,97 @@ msgstr "Keep researching"
 
 msgid "Sí, cancelar el programa"
 msgstr "Yes, cancel the program"
+
+msgid "En retiro"
+msgstr "Retired"
+
+msgid "En campaña a %s"
+msgstr "Running for %s"
+
+msgid "Estudias %s"
+msgstr "Studying %s"
+
+msgid "Sin trabajo"
+msgstr "No job"
+
+msgid "Dejaste el gobierno."
+msgstr "You left the government."
+
+msgid "Cómo estás"
+msgstr "How you are doing"
+
+msgid "cambio del último semestre"
+msgstr "change over the last semester"
+
+msgid "Sin cambio en el último semestre"
+msgstr "No change over the last semester"
+
+msgid "%s en el último semestre"
+msgstr "%s over the last semester"
+
+msgid "Tu vida: %d años, %d hitos."
+msgstr "Your life: age %d, %d milestones."
+
+msgid "Sin matrícula"
+msgstr "Not enrolled"
+
+msgid "Semestre %d de %d"
+msgstr "Semester %d of %d"
+
+msgid "Puedes inscribirte hoy"
+msgstr "You can register today"
+
+msgid "Inscripción a los %d"
+msgstr "Registration at age %d"
+
+msgid "Es de tu bloque"
+msgstr "From your bloc"
+
+msgid "Es de otro bloque"
+msgstr "From another bloc"
+
+msgid "Miras desde fuera"
+msgstr "Watching from outside"
+
+msgid "%d de %d contactos"
+msgstr "%d of %d contacts"
+
+msgid "Cuando quieras"
+msgstr "Whenever you like"
+
+msgid "Lo último en tu vida"
+msgstr "Latest in your life"
+
+msgid "Y %d más en «Tu historia»."
+msgstr "And %d more in “Your story”."
+
+msgid "Tienes que decidir"
+msgstr "You have to decide"
+
+msgid "Votación en sala"
+msgstr "Floor vote"
+
+msgid "Apoyo ciudadano"
+msgstr "Public support"
+
+msgid "Así vota tu bancada"
+msgstr "How your caucus votes"
+
+msgid "Segunda vuelta a %s"
+msgstr "Runoff for %s"
+
+msgid "Campaña a %s"
+msgstr "Campaign for %s"
+
+msgid "Resultado de la elección"
+msgstr "Election result"
+
+msgid "Llamada de La Moneda"
+msgstr "Call from La Moneda"
+
+msgid "Te citan a la sala"
+msgstr "Summoned to the floor"
+
+msgid "Camino a La Moneda"
+msgstr "On the way to La Moneda"
+
