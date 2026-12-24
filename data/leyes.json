@@ -37,12 +37,12 @@
       "fichas_piso": -2.0,
       "prob_semana": 0.8,
       "cuotas": {
-        "agenda": 0.47,
+        "agenda": 0.46,
         "voz": 0.21,
         "azar": 0.02,
-        "reserva": 0.2,
+        "reserva": 0.19,
         "estado": 0.06,
-        "exterior": 0.07,
+        "exterior": 0.06,
         "conflicto": 0.15,
         "choque": 0.08
       },
