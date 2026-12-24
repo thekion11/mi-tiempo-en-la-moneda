@@ -58,7 +58,8 @@ var enlace: Control:  # tarjeta de la región elegida: la maqueta la une con una
 		if v != null and not v.item_rect_changed.is_connected(queue_redraw):  # el riel lo reasigna en cada actualización
 			v.item_rect_changed.connect(queue_redraw)
 		queue_redraw()
-var _segs_tendencia: Dictionary = {}  # signo -> segmentos de las regiones que suben o bajan (caché de la capa viva)
+var _trazos: Dictionary = {}  # signo -> TrazoTendencia: contornos de las regiones que suben (+1) o bajan (-1)
+var _segs_pendientes: Dictionary = {}  # signo -> segmentos recién calculados que aún no pasan a la malla
 var _segs_clave := Vector4(-2, -2, -2, -2)
 var _segs_de: Dictionary = {}  # la tendencia con que se armó la caché (se reasigna al cambiar)
 var _zoom := MapaZoom.new()  # acercar y desplazar (pedido del usuario del 27-nov); se compone con la cámara
