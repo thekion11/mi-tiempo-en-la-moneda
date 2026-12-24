@@ -34,32 +34,35 @@ func _init() -> void:
 	var datos := Datos.cargar_todo()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 3
-	# 4: jefaturas
+	# 4: jefaturas (§IN: la Suprema y el Fiscal Nacional pasaron a la quina de Nombramientos; los perfiles siguen en los demás cargos,
+	# aquí el Servel, también con dos tercios del Senado en ejercicio)
 	var m := _gobierno(datos, false)
 	_check(m != null, "un bot llega al gobierno")
 	if m != null:
-		_check(not bool(Jefaturas.ventana(m, "ministro_suprema")["abierta"]), "en la semana 1 no hay vacante en la Corte Suprema")
-		var r0 := Jefaturas.verificar(m, "ministro_suprema", "consenso")
+		_check(String(Jefaturas.verificar(m, "ministro_suprema", "consenso").get("razon", "")) == "jefe_por_quina", "la Suprema se nombra por quina")
+		_check(not bool(Jefaturas.ventana(m, "consejero_servel")["abierta"]), "en la semana 1 no hay vacante en el Servel")
+		var r0 := Jefaturas.verificar(m, "consejero_servel", "consenso")
 		_check(String(r0.get("razon", "")) == "jefe_sin_vacante", "sin vacante no se puede nombrar")
-		while LunaDeMiel.semana(m.estado) < 30 and m.estado.etapa == "gobierno":
+		while LunaDeMiel.semana(m.estado) < 80 and m.estado.etapa == "gobierno":
 			Bots.jugar_turno(m, "codicioso", rng)
 			m.terminar_turno()
+		_check(m.estado.etapa == "gobierno", "el gobierno de prueba llega a la semana 80 (%s)" % m.estado.etapa)
 		if m.estado.etapa == "gobierno":
-			_check(bool(Jefaturas.ventana(m, "ministro_suprema")["abierta"]), "en la semana 30 se abre la vacante")
-			var pc := Jefaturas.prob(m, "ministro_suprema", "consenso")
-			var pa := Jefaturas.prob(m, "ministro_suprema", "afin")
+			_check(bool(Jefaturas.ventana(m, "consejero_servel")["abierta"]), "en la semana 80 se abre la vacante")
+			var pc := Jefaturas.prob(m, "consejero_servel", "consenso")
+			var pa := Jefaturas.prob(m, "consejero_servel", "afin")
 			_check(pc >= pa, "un candidato de consenso tiene al menos la probabilidad de uno afín (%.2f, %.2f)" % [pc, pa])
 			m.estado.pa_actual = maxi(m.estado.pa_actual, 3)
-			var r := Jefaturas.proponer(m, "ministro_suprema", "consenso")
+			var r := Jefaturas.proponer(m, "consejero_servel", "consenso")
 			_check(bool(r["ok"]), "se puede proponer en la vacante")
 			var v: Dictionary = r.get("voto", {})
 			_check(int(v.get("min_senado", 0)) == ceili(float(v.get("total_senado", 0)) * 2.0 / 3.0), "el quórum es dos tercios del Senado en ejercicio")
 			if bool(r.get("aprobada", false)):
-				_check(Jefaturas.nombrado(m, "ministro_suprema") and String(Jefaturas.verificar(m, "ministro_suprema", "afin")["razon"]) == "jefe_ya_nombrado", "nombrado, la vacante se cierra")
+				_check(Jefaturas.nombrado(m, "consejero_servel") and String(Jefaturas.verificar(m, "consejero_servel", "afin")["razon"]) == "jefe_ya_nombrado", "nombrado, la vacante se cierra")
 			else:
-				_check(String(Jefaturas.verificar(m, "ministro_suprema", "afin")["razon"]) == "jefe_rechazado_semana", "rechazado, se espera a la semana siguiente")
+				_check(String(Jefaturas.verificar(m, "consejero_servel", "afin")["razon"]) == "jefe_rechazado_semana", "rechazado, se espera a la semana siguiente")
 			var filas := Jefaturas.panel(m)
-			_check(filas.size() == (datos["leyes"]["instituciones"]["jefaturas"]["cargos"] as Array).size(), "el panel lista todos los cargos")
+			_check(filas.size() == (datos["leyes"]["instituciones"]["jefaturas"]["cargos"] as Array).filter(func(c: Dictionary) -> bool: return not bool(c.get("quina", false))).size(), "el panel lista todos los cargos que no van por quina")
 			var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(Datos.huella(datos))))
 			_check(Partida.reproducir(datos, g).estado.calcular_huella() == m.estado.calcular_huella(), "replay idéntico con un nombramiento")
 	# 1: segundo mandato (partida corta para llegar rápido al fin del mandato)

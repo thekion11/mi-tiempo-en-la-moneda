@@ -158,3 +158,5 @@ func reproducir(ent: Dictionary) -> void:
 		proponer(String(ent["a"]))
 	elif String(ent["accion"]) == "jefe":  # §EF punto 4: nombramiento de jefes de instituciones (Jefaturas)
 		Jefaturas.proponer((_ref.get_ref() as MotorTurno), String(ent["a"]), String(ent["b"]))
+	elif String(ent["accion"]).begins_with("quina_"):  # §IN: la quina de la Corte Suprema (Nombramientos)
+		(_ref.get_ref() as MotorTurno).mod.nom.reproducir(ent)

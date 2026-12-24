@@ -228,9 +228,10 @@ func _resultado(_m: MotorTurno, c: Dictionary, st: Dictionary, act: Dictionary, 
 	## las pruebas pueden volver más adelante).
 	var tipo := String(act["inv"])
 	var r: Dictionary = c["resultado"]
-	var hallado := bool(act["culpa"]) and azar(sem, 4) < float(c["opciones"][tipo]["acierto"])
+	var hf := _m.mod.nom.huella_fiscal()  # §IN: el Fiscal Nacional que nombraste (independiente: acierta más; cercano: menos, y pega el doble)
+	var hallado := bool(act["culpa"]) and azar(sem, 4) < float(c["opciones"][tipo]["acierto"]) + float(hf["acierto"])
 	if hallado:
-		_aplicar(_m, r["culpable_" + tipo], "resultado de la investigación de un caso")
+		_aplicar(_m, r["culpable_" + tipo], "resultado de la investigación de un caso", float(hf["escala"]))
 		_salida(_m, String(act["min"]), float(r["satisfaccion_culpable"]))
 		_eventos.append(CasosTextos.resultado(_m, act, "culpable"))
 		_cerrar(_m, st, sem, "culpable")
@@ -383,6 +384,6 @@ func _resolver(idx: int) -> Dictionary:
 			_cerrar(_m, st, sem, "sacado")
 		"auditoria", "comision":
 			act["inv"] = op
-			act["fin"] = sem + int(c["opciones"][op]["semanas"])
+			act["fin"] = sem + maxi(1, int(c["opciones"][op]["semanas"]) + int(_m.mod.nom.huella_fiscal()["semanas"]))  # §IN: más rápido o más lento según tu Fiscal
 	_m.estado.registrar_accion("caso_corrupcion", {"fase": "respuesta", "min": act["min"], "opcion": op}, true)
 	return {"ok": true, "renuncia": ren, "efectos": efs, "salio_mal": false, "efectos_riesgo": [], "futuro": 0, "congreso": false, "rapida": []}

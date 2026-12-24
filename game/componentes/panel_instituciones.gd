@@ -46,6 +46,7 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 		et_mo.name = "AvanceModernizacion"
 		col.add_child(et_mo)
 	if gobierno:
+		col.add_child(PanelQuina.crear(motor, al_cambiar, rearmar))  # §IN: la quina de la Corte Suprema (Suprema y Fiscal Nacional)
 		col.add_child(PanelJefaturas.crear(motor, al_cambiar, rearmar))  # §EF punto 4: vacantes de jefes de instituciones
 	for par in PODERES:
 		var del_poder: Array = inst.catalogo.filter(func(i: Dictionary) -> bool: return String(i["poder"]) == String(par[0]))
@@ -80,7 +81,10 @@ static func _ficha(motor: MotorTurno, i: Dictionary, al_cambiar: Callable, rearm
 		cuerpo.add_child(Tema.etiqueta(nom, 12, Tema.TEXTO, false, 600))
 	cuerpo.add_child(Tema.etiqueta(Idioma.t("A cargo: %s") % Idioma.t(String(i["cabeza"])), 11, Tema.TEXTO_SUAVE))  # en la fila se corta si es larga
 	var jefe := motor.mod.autoridades.jefe_de(String(i["id"]))
-	if not jefe.is_empty():
+	var cr := motor.mod.nom.cara(String(i["id"]))  # §IN: quien nombraste
+	if not cr.is_empty():
+		cuerpo.add_child(Tema.etiqueta(Idioma.t("Nombrado por ti: %s") % String(cr["nombre"]), 11, Tema.ORO))
+	if not jefe.is_empty() and (cr.is_empty() or String(i["id"]) == "cortesuprema"):
 		cuerpo.add_child(Tema.etiqueta(Idioma.t("Hoy: %s") % String(jefe["nombre"]), 11, Tema.TEXTO))
 	var base := String(i["capitulo"]) if i["capitulo"] != null else String(i["ley"]) if i["ley"] != null else ""
 	if base != "":

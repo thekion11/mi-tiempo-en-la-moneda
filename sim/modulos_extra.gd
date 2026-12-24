@@ -31,6 +31,7 @@ var previa: EtapaPrevia  # etapa previa a la campaña e inscripción de candidat
 var adp: MotorAdp  # nombramientos de la Alta Dirección Pública (§DS)
 var vecinas: EleccionesVecinas  # elecciones de Argentina, Perú y Bolivia (§EE)
 var remocion: MotorRemocion  # remoción de cargos con reglas reales (§EG)
+var nom: Nombramientos  # quina de la Corte Suprema para la Suprema y el Fiscal Nacional (§IN)
 var partido: PartidoEstructura  # directiva, militancia, cabezas de lista y aporte por voto (§EB)
 var personal: PartidoPersonal  # organigrama y currículum de los primeros empleados del partido (§R12-estructura)
 var fondo: FondoEstabilizacion  # superávit guardado en el FEES (§FB)
@@ -103,6 +104,8 @@ func _init(p_motor: MotorTurno) -> void:
 	adp = MotorAdp.new(p_motor)
 	vecinas = EleccionesVecinas.new(p_motor)
 	remocion = MotorRemocion.new(p_motor)
+	nom = Nombramientos.new(p_motor)
+	remocion.al_remover = nom.al_remover  # §IN: una remoción que prospera abre la vacante
 	partido = PartidoEstructura.new(p_motor)
 	personal = PartidoPersonal.new(p_motor)
 	fondo = FondoEstabilizacion.new(p_motor)
@@ -172,6 +175,7 @@ func amanecer_gobierno() -> void:
 	actores.amanecer()
 	adp.amanecer()
 	remocion.amanecer()
+	nom.amanecer()  # §IN: vacantes de quina, plazo vencido y lo que trae quien nombraste (después de la remoción, que puede abrir una)
 	sala.amanecer()  # sala de crisis: cierra la de la semana pasada, ecos y sorteo (antes de la profundidad, que lee sus hechos)
 	crisis_gab.amanecer()  # antes de la profundidad: los cambios de la semana pasada ya están en el registro
 	giras.amanecer()  # gira regional en curso: otra semana fuera (un movimiento interno menos) o la vuelta con los pendientes
@@ -295,4 +299,4 @@ func reproducir(ent: Dictionary) -> void:
 
 func eventos_congreso() -> Array[Dictionary]:
 	## Paso 2 (tienen fecha, no gastan fichas del ritmo): obras prometidas a las bancadas que vencieron y avisos del plebiscito.
-	return bancadas.eventos_semana() + plebiscito.eventos_semana() + medidor.eventos_semana() + campana_dec.eventos_semana() + exigencia.eventos_semana() + maestria.eventos_semana()  # medidor de la época; §R14 habilidad oculta revelada; §R9 decisiones de campaña; §R7 choques, recortes, deuda y aviso del legado
+	return bancadas.eventos_semana() + nom.eventos_semana() + plebiscito.eventos_semana() + medidor.eventos_semana() + campana_dec.eventos_semana() + exigencia.eventos_semana() + maestria.eventos_semana()  # medidor de la época; §R14 habilidad oculta revelada; §R9 decisiones de campaña; §R7 choques, recortes, deuda y aviso del legado

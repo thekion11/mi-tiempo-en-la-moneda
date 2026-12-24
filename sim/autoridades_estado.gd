@@ -157,10 +157,17 @@ func vista() -> Array[Dictionary]:
 		var f := prof.ficha(id) if prof.activo() else FichasPersonajes.base(_m, id)
 		var animo := String(f.get("animo", "neutral"))
 		var sit := "apoyo" if animo == "contento" else ("critica" if animo == "molesto" else "saludo")
-		res.append({"id": id, "nombre": String(p["nombre"]), "rol": String(p["rol"]), "institucion": String(p.get("institucion", "")),
+		var fila := {"id": id, "nombre": String(p["nombre"]), "rol": String(p["rol"]), "institucion": String(p.get("institucion", "")),
 			"retrato": p.get("retrato", {}), "animo": animo, "relacion": float(f.get("relacion", 0.0)), "lealtad": float(f.get("lealtad", p["lealtad"])),
 			"competencia": float(f.get("competencia", p["competencia"])), "rasgo": String(f.get("rasgo", "")), "situacion": sit,
-			"linea": _m.mod.agendas.linea(id, sit, "inst:%d" % _m.eventos.semana_abs())})
+			"linea": _m.mod.agendas.linea(id, sit, "inst:%d" % _m.eventos.semana_abs())}
+		var cr := _m.mod.nom.cara(String(fila["institucion"]))  # §IN: quien nombraste encabeza la ficha (en la Suprema, junto a su presidencia)
+		if not cr.is_empty() and String(fila["institucion"]) == "cortesuprema":
+			res.append(fila)
+			fila = fila.duplicate()
+		if not cr.is_empty():
+			fila.merge({"id": String(cr["id"]), "nombre": String(cr["nombre"]), "rol": String(cr["cargo"]), "retrato": cr["retrato"], "nombrado": true, "perfil": String(cr["perfil"]), "linea": ""}, true)
+		res.append(fila)
 	return res
 
 
