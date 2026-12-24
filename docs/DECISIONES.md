@@ -2398,3 +2398,8 @@ Dueño, 23-dic-2026: «sigue hasta terminar y unir a main». Ajustes que pidió 
 - **Tabla del Congreso:** `desfavorable › recargo_max` 0,05 → 0,10 y `congelar › base` 0,20 → 0,30. Con el #276 el Congreso aprobaba 84 % (main sola: 79,8 %) y la banda de diseño de `test_congreso_banda` es 55-80 %. Ahora aprueba 77 %, contando como caído también el proyecto que la comisión archiva.
 - **Pruebas:** `test_choques_ministros` nunca fija la aprobación bajo la línea de crisis + 3 (bajo ella el gobierno cae y no hay choques). `test_congreso_banda` cuenta los archivos de la tabla (r17) como proyectos caídos.
 - **Rendimiento** (mismo resultado): `ReglasVigentes` compara siempre los poderes temporales en efecto. La tabla lee su configuración una vez por catálogo y cuenta las urgencias recientes con búsqueda binaria.
+
+## Épocas en inglés (#277) al día con main tras #268 (24-dic-2026)
+
+- **`test_ingles_sin_espanol`:** quita del texto la ruta de la carpeta de datos (`user://` globalizada) antes de buscar palabras en español; el nombre al azar de `mktemp` daba falsos positivos.
+- **`tools/i18n_cobertura.py`:** la cobertura de épocas pasa a `tools/i18n_epocas.py › cobertura(...)` para que el archivo quede bajo 450 líneas.
