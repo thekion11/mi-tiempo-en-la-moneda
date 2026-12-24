@@ -144,7 +144,7 @@ func abrir(carta: Dictionary, escala: float, region_id: String, urgencia_id: Str
 	return p
 
 
-func _corrector(carta: Dictionary, urg_id: String, motivo: String, probs: Dictionary = {}) -> Dictionary:
+func corrector_de(carta: Dictionary, urg_id: String, motivo: String, probs: Dictionary = {}) -> Dictionary:
 	## Nunca un «no» seco: otra urgencia, versión por tramos o esperar a tener más apoyo. `probs`: «ley|urgencia» -> prob ya calculada (agenda_catalogo).
 	var _m: MotorTurno = _ref.get_ref()
 	var ley := String(carta["requisitos"]["ley"])
@@ -161,54 +161,12 @@ func _corrector(carta: Dictionary, urg_id: String, motivo: String, probs: Dictio
 	return {"motivo": motivo, "opciones": ops}
 
 
+var catalogo_ley := CatalogoAgenda.new()
+
+
 func agenda_catalogo(categoria: String = "") -> Array[Dictionary]:
-	## Catálogo de proyectos que el gobierno puede presentar ahora (gabinete, ventana, etapa y quórum), aunque no estén en la mano.
-	## Cada entrada: {carta_id, titulo, categoria, tipo_ley, costo_mov, urgencias:[{id, nombre, dias, costo_capital, prob, semanas, alcanza}], corrector}. Solo lectura.
-	## Recorre ~1.100 leyes del catálogo: la misma regla que _bloqueo_carta, con lo que no cambia entre cartas calculado una vez (antes ~28 ms por llamada).
-	var _m: MotorTurno = _ref.get_ref()
-	var res: Array[Dictionary] = []
-	if _m.estado.etapa != "gobierno":
-		return res
-	var cfg := _cfg()
-	var urgencias: Array = cfg["urgencias"]
-	var prom := int(cfg["dias_promulgacion"])
-	var prob_aviso := float(cfg["prob_aviso"])
-	var est := _m.estado
-	var capital := est.ind("capital")
-	var tramite := {}
-	for p in est.agenda:
-		tramite[String(p["carta_id"])] = true
-	for p in est.proyectos_ley:
-		tramite[String(p["carta_id"])] = true
-	var semana := _m.eventos.semana_abs()
-	var rechazos: Dictionary = est.agenda_rechazos
-	var cache := {}
-	var por_ley := {}
-	_m.gabinete.abrir_contexto()
-	for carta in _m.catalogo_cartas:
-		var ley_v: Variant = carta["requisitos"]["ley"]
-		if ley_v == null or (categoria != "" and String(carta["categoria"]) != categoria):
-			continue
-		var cid := String(carta["id"])
-		if tramite.has(cid) or est.cartas_ejecutadas.has(cid) or int(rechazos.get(cid, 0)) > semana or not _m.gabinete.disponible(carta):
-			continue
-		var ley := String(ley_v)
-		if not por_ley.has(ley):  # las urgencias solo dependen del tipo de ley: se arman una vez por tipo y cada carta lleva su copia
-			var base: Array[Dictionary] = []
-			for u in urgencias:
-				var k := "%s|%s" % [ley, u["id"]]
-				if not cache.has(k):
-					cache[k] = prob_estimada(ley, u)
-				var dias := int(u["dias"]) * 2 + prom
-				base.append({"id": u["id"], "nombre": u["nombre"], "dias": u["dias"], "costo_capital": u["costo_capital"], "prob": cache[k],
-						"semanas": ceili(float(dias) / float(est.dias_por_turno)), "alcanza": capital >= float(u["costo_capital"])})
-			por_ley[ley] = base
-		var urgs: Array[Dictionary] = (por_ley[ley] as Array[Dictionary]).duplicate(true)
-		var flojo := float(urgs[0]["prob"]) < prob_aviso
-		res.append({"carta_id": carta["id"], "titulo": carta["titulo"], "categoria": carta["categoria"], "tipo_ley": ley, "costo_mov": _m.costo_carta(carta),
-				"urgencias": urgs, "corrector": _corrector(carta, String(urgs[0]["id"]), "apoyo_bajo", cache) if flojo else {}})
-	_m.gabinete.cerrar_contexto()
-	return res
+	## Catálogo de proyectos que el gobierno puede presentar ahora (gabinete, ventana, etapa y quórum), aunque no estén en la mano (CatalogoAgenda.armar). Solo lectura.
+	return catalogo_ley.armar(_ref.get_ref() as MotorTurno, categoria)
 
 
 func en_tramite() -> Array[Dictionary]:
@@ -258,13 +216,13 @@ func presentar(carta_id: String, urgencia_id: String = "simple", ministro_id: St
 	if costo > _m.estado.pa_actual:
 		return {"ok": false, "razon": "pa_insuficiente", "costo": costo}
 	if _m.estado.ind("capital") < float(urg["costo_capital"]):
-		return {"ok": false, "razon": "capital_insuficiente", "corrector": _corrector(carta, urgencia_id, "capital")}
+		return {"ok": false, "razon": "capital_insuficiente", "corrector": corrector_de(carta, urgencia_id, "capital")}
 	var sin_caja := _m.legal.presupuesto_carta(carta, _m.estado)  # Legal -> Presupuesto
 	if not sin_caja.is_empty():
 		return _m.legal.sin_version(sin_caja)
 	var prob := prob_estimada(String(carta["requisitos"]["ley"]), urg)
 	if prob < float(_cfg()["prob_minima"]):
-		return {"ok": false, "razon": "quorum_insuficiente", "prob": prob, "corrector": _corrector(carta, urgencia_id, "quorum")}
+		return {"ok": false, "razon": "quorum_insuficiente", "prob": prob, "corrector": corrector_de(carta, urgencia_id, "quorum")}
 	_m.estado.registrar_entrada("presentar", {"carta": carta_id, "urgencia": urgencia_id, "ministro": ministro_id, "region": region_id, "delegar": delegar})
 	_m.estado.pa_actual -= costo
 	_m.estado.delegadas_turno += 1 if delegar else 0
