@@ -218,101 +218,102 @@ func amanecer_gobierno() -> void:
 
 func reproducir(ent: Dictionary) -> void:
 	## Replay de una entrada «ext» del guardado: la entrega al módulo que la registró.
-	if String(ent["modulo"]) == "mundo":
+	var mo := String(ent["modulo"])
+	if mo == "mundo":
 		mundo.reproducir(ent)
-	elif String(ent["modulo"]) == "dip":
+	elif mo == "dip":
 		diplomacia.reproducir(ent)
-	elif String(ent["modulo"]) == "inst":
+	elif mo == "inst":
 		instituciones.reproducir(ent)
-	elif String(ent["modulo"]) == "ajustes":
+	elif mo == "ajustes":
 		ajustes.reproducir(ent)
-	elif String(ent["modulo"]) == "trucos":
+	elif mo == "trucos":
 		trucos.reproducir(ent)
-	elif String(ent["modulo"]) == "voceria":
+	elif mo == "voceria":
 		voceria.reproducir(ent)
-	elif String(ent["modulo"]) == "personaje":
+	elif mo == "personaje":
 		personaje.reproducir(ent)
-	elif String(ent["modulo"]) == "relleno":
+	elif mo == "relleno":
 		RellenoGabinete.reproducir(veto.m, ent)  # costo de la «máxima eficacia» del gabinete y su devolución en cuotas
-	elif String(ent["modulo"]) == "evolucion":
+	elif mo == "evolucion":
 		evolucion.reproducir(ent)
-	elif String(ent["modulo"]) == "veto":
+	elif mo == "veto":
 		veto.reproducir(ent)
-	elif String(ent["modulo"]) == "tec":
+	elif mo == "tec":
 		tecnologias.reproducir(ent)
-	elif String(ent["modulo"]) == "lpd":
+	elif mo == "lpd":
 		debate_lp.reproducir(ent)
-	elif String(ent["modulo"]) == "habilidad":
+	elif mo == "habilidad":
 		habilidad.reproducir(ent)
-	elif String(ent["modulo"]) == "consultas":
+	elif mo == "consultas":
 		consultas.reproducir(ent)
-	elif String(ent["modulo"]) == "empresas":
+	elif mo == "empresas":
 		empresas.reproducir(ent)
-	elif String(ent["modulo"]) == "subsidios":
+	elif mo == "subsidios":
 		subsidios.reproducir(ent)
-	elif String(ent["modulo"]) == "acuerdos":
+	elif mo == "acuerdos":
 		acuerdos.reproducir(ent)
-	elif String(ent["modulo"]) == "remocion":
+	elif mo == "remocion":
 		remocion.reproducir(ent)
-	elif String(ent["modulo"]) == "personajes":
+	elif mo == "personajes":
 		profundidad.reproducir(ent)
-	elif String(ent["modulo"]) == "crisis_gab":
+	elif mo == "crisis_gab":
 		crisis_gab.reproducir(ent)
-	elif String(ent["modulo"]) == "choques":
+	elif mo == "choques":
 		choques.reproducir(ent)
-	elif String(ent["modulo"]) == Movilizaciones.MODULO:
+	elif mo == Movilizaciones.MODULO:
 		movil.reproducir(ent)
-	elif String(ent["modulo"]) == CasosCorrupcion.MODULO:
+	elif mo == CasosCorrupcion.MODULO:
 		casos.reproducir(ent)
-	elif String(ent["modulo"]) == "voz":
+	elif mo == "voz":
 		voz.reproducir(ent)
-	elif String(ent["modulo"]) == MediosAccion.MODULO:
+	elif mo == MediosAccion.MODULO:
 		medios.reproducir(ent)
-	elif String(ent["modulo"]) == "cadena":
+	elif mo == "cadena":
 		cadena.reproducir(ent)
-	elif String(ent["modulo"]) == "debate":
+	elif mo == "debate":
 		debate.reproducir(ent)
-	elif String(ent["modulo"]) == "cuenta":
+	elif mo == "cuenta":
 		cuenta.reproducir(ent)
-	elif String(ent["modulo"]) == "punto":
+	elif mo == "punto":
 		punto.reproducir(ent)
-	elif String(ent["modulo"]) == "deleg":
+	elif mo == "deleg":
 		delegados.reproducir(ent)
-	elif String(ent["modulo"]) == "sala":
+	elif mo == "sala":
 		sala.reproducir(ent)
-	elif String(ent["modulo"]) == "tendencia":
+	elif mo == "tendencia":
 		tendencia.reproducir(ent)
-	elif String(ent["modulo"]) == "exterior":
+	elif mo == "exterior":
 		exterior.reproducir(ent)
-	elif String(ent["modulo"]) == "bancadas":
+	elif mo == "bancadas":
 		bancadas.reproducir(ent)
-	elif String(ent["modulo"]) == "coal":
+	elif mo == "coal":
 		tension.reproducir(ent)
-	elif String(ent["modulo"]) == "pleb":
+	elif mo == "pleb":
 		plebiscito.reproducir(ent)
-	elif String(ent["modulo"]) == GirasRegionales.MODULO:
+	elif mo == GirasRegionales.MODULO:
 		giras.reproducir(ent)
-	elif String(ent["modulo"]) == PartidoPersonal.MODULO:
+	elif mo == PartidoPersonal.MODULO:
 		personal.reproducir(ent)
-	elif String(ent["modulo"]) == FaccionesPartido.MODULO:
+	elif mo == FaccionesPartido.MODULO:
 		facc.reproducir(ent)
-	elif String(ent["modulo"]) == BancoCentral.MODULO:
+	elif mo == BancoCentral.MODULO:
 		bc.reproducir(ent)
-	elif String(ent["modulo"]) == TablaCongreso.MODULO:
+	elif mo == TablaCongreso.MODULO:
 		tabla.reproducir(ent)
-	elif String(ent["modulo"]) == GlosasPresupuesto.MODULO:
+	elif mo == GlosasPresupuesto.MODULO:
 		glosas.reproducir(ent)
-	elif String(ent["modulo"]) == FocoSemana.MODULO:
+	elif mo == FocoSemana.MODULO:
 		foco.reproducir(ent)
-	elif String(ent["modulo"]) == NocheMoneda.MODULO:
+	elif mo == NocheMoneda.MODULO:
 		noche.reproducir(ent)
-	elif String(ent["modulo"]) == CampanaDecisiones.MODULO:
+	elif mo == CampanaDecisiones.MODULO:
 		campana_dec.reproducir(ent)
-	elif String(ent["modulo"]) == "r8":
+	elif mo == "r8":
 		sistemas.reproducir(ent)
-	elif String(ent["modulo"]) == LegadoGobierno.MODULO:
+	elif mo == LegadoGobierno.MODULO:
 		LegadoGobierno.reproducir(veto.m, ent)  # §R15: sello del legado
-	elif String(ent["modulo"]) == OposicionGobierno.MODULO:
+	elif mo == OposicionGobierno.MODULO:
 		opos_gob.reproducir(ent)
 	elif String(ent["modulo"]) == Indultos.MODULO:
 		indultos.reproducir(ent)
@@ -322,4 +323,10 @@ func reproducir(ent: Dictionary) -> void:
 
 func eventos_congreso() -> Array[Dictionary]:
 	## Paso 2 (tienen fecha, no gastan fichas del ritmo): obras prometidas a las bancadas que vencieron y avisos del plebiscito.
-	return bancadas.eventos_semana() + plebiscito.eventos_semana() + medidor.eventos_semana() + campana_dec.eventos_semana() + exigencia.eventos_semana() + maestria.eventos_semana()  # medidor de la época; §R14 habilidad oculta revelada; §R9 decisiones de campaña; §R7 choques, recortes, deuda y aviso del legado
+	# medidor de la época; §R14 habilidad oculta revelada; §R9 decisiones de campaña; §R7 choques, recortes, deuda y aviso del legado
+	var r: Array[Dictionary] = []
+	for x: Array[Dictionary] in [bancadas.eventos_semana(), plebiscito.eventos_semana(), medidor.eventos_semana(), campana_dec.eventos_semana(),
+			exigencia.eventos_semana(), maestria.eventos_semana()]:
+		if not x.is_empty():  # casi siempre todas vacías: no se suman listas
+			r.append_array(x)
+	return r

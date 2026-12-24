@@ -240,29 +240,36 @@ func eventos_semana(ocurridos: Array) -> Array[Dictionary]:
 	## cadena gratis por semanas_oportunidad semanas y aparece un aviso «cadena» en la cola. Sin decisión: si no hablas, vence.
 	var res: Array[Dictionary] = []
 	var _m: MotorTurno = _ref.get_ref()
-	if not activo() or _m.estado.etapa != "gobierno":
+	var e := _m.estado
+	var c := cfg()
+	if c.is_empty() or e.etapa != "gobierno":
 		return res
 	var st := _st()
-	var c := cfg()
 	var g: Dictionary = c["gatillos"]
 	var nueva := {}
 	var ley := _ley_promesa(_m, st) if bool(g["ley_promesa"]) else ""
 	if ley != "":
 		nueva = {"motivo": "ley", "ref": ley}
+	var crisis: Array = g["crisis"]
+	var cuenta := String(g["cuenta_publica"])
 	for ev in ocurridos:
 		var id := String(ev.get("id", ""))
 		if bool(ev.get("memoria", false)) or EscenarioEventos.de_escenario(id):
 			continue  # ni un aviso de memoria ni las palabras del id de un evento de escenario ofrecen la cadena (EscenarioEventos)
-		if id.begins_with(String(g["cuenta_publica"])):
+		if id.begins_with(cuenta):
 			nueva = {"motivo": "cuenta_publica", "ref": String(ev.get("titulo", ""))}
-		for w in g["crisis"]:
-			if id.contains(String(w)):
-				nueva = {"motivo": "crisis", "ref": String(ev.get("titulo", ""))}
+		var hubo := false
+		for w: String in crisis:
+			if id.contains(w):
+				hubo = true
 				break
-		if String(nueva.get("motivo", "")) == "crisis":
+		if hubo:
+			nueva = {"motivo": "crisis", "ref": String(ev.get("titulo", ""))}
 			break
-	var sem := _m.eventos.semana_abs()
-	if nueva.is_empty() or sem - int(st.get("ult_op", -1000)) < int(c["separacion_oportunidad"]):
+	if nueva.is_empty():
+		return res
+	var sem := e.dias_carrera / e.dias_por_turno + e.turno_actual  # = semana_abs()
+	if sem - int(st.get("ult_op", -1000)) < int(c["separacion_oportunidad"]):
 		return res  # sin avalancha: una oferta cada separacion_oportunidad semanas
 	st["ult_op"] = sem
 	nueva["sem"] = sem
@@ -289,11 +296,14 @@ func _ley_promesa(_m: MotorTurno, st: Dictionary) -> String:
 	st["cur"] = reg.size()
 	var res := ""
 	var pos := _m.mod.reg_idx.posiciones(reg, "votacion")  # solo las votaciones nuevas, en orden (IndiceRegistro)
+	if pos.is_empty() or pos[-1] < desde:
+		return res
 	for j in range(IndiceRegistro.desde_pos(pos, desde), pos.size()):
 		var a: Dictionary = reg[pos[j]]
-		if String(a["etapa"]) != "gobierno" or not bool(a["detalle"].get("aprobada", false)):
+		if a["etapa"] != "gobierno" or not bool(a["detalle"].get("aprobada", false)):
 			continue
+		var cid := String(a["detalle"].get("carta", ""))
 		for p in _m.estado.promesas_campana:
-			if String(p["carta_id"]) == String(a["detalle"].get("carta", "")):
+			if p["carta_id"] == cid:
 				res = String(p["titulo"])
 	return res

@@ -347,7 +347,8 @@ func amanecer() -> void:
 	if _m.estado.etapa != "gobierno" or _m.estado.gabinete.is_empty():
 		return
 	var cfg: Dictionary = _cfg()["identidad"]
-	var firma := [_m.estado.gabinete.hash(), _m.estado.partido.get("eje_eco", 0.0), _m.estado.partido.get("eje_inst", 0.0)].hash()
+	var pt := _m.estado.partido
+	var firma := [_m.estado.gabinete.hash(), pt.get("eje_eco", 0.0), pt.get("eje_inst", 0.0)].hash()
 	if firma != _firma_ident:
 		_firma_ident = firma
 		_ident_suma = {}
@@ -357,8 +358,8 @@ func amanecer() -> void:
 			for ind in est.keys():
 				_ident_suma[ind] = float(_ident_suma.get(ind, 0.0)) + float(est[ind])
 			_ident_afin += afinidad(id)
-	for ind in _ident_suma.keys():
-		_m.fx.sumar_ind(String(ind), float(_ident_suma[ind]), "estilo de tu gabinete")
+	for ind in _ident_suma:
+		_m.fx.sumar_ind(ind, _ident_suma[ind], "estilo de tu gabinete")
 	_m.fx.sumar_ind("cohesion", float(cfg["peso_afinidad"]) * (_ident_afin / float(_m.estado.gabinete.size()) - 0.5), "afinidad del gabinete con tu ideología")
 
 

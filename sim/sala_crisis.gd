@@ -272,11 +272,12 @@ func _resultado(_m: MotorTurno, s: Dictionary, clave: String) -> void:
 func amanecer() -> void:
 	## Paso semanal (gobierno): resuelve sola la crisis de la semana pasada si quedó a medias, aplica los ecos y sortea si estalla una nueva.
 	var _m: MotorTurno = _ref.get_ref()
-	if _m.estado.etapa != "gobierno" or not activo():
+	var e := _m.estado
+	if e.etapa != "gobierno" or not activo():
 		return
-	var sem := _m.eventos.semana_abs()
-	var s: Variant = _m.estado.extra.get(MODULO)
-	if s != null and int(s["c"]) == _m.estado.ciclo:
+	var sem := e.dias_carrera / e.dias_por_turno + e.turno_actual  # = semana_abs()
+	var s: Variant = e.extra.get(MODULO)
+	if s != null and int(s["c"]) == e.ciclo:
 		if not (s["act"] as Dictionary).is_empty() and int(s["act"]["sem"]) < sem:
 			while not (_st()["act"] as Dictionary).is_empty():  # nadie decidió: cada etapa toma su opción por defecto (§R7: se relee, el cierre puede abrir otro periodo)
 				var t := String(_st()["act"]["tipo"])

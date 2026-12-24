@@ -47,22 +47,17 @@ func _cfg() -> Dictionary:
 
 
 func _asegurar() -> Dictionary:
-	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
-	var e := _m.estado
-	var eco := e.economia
-	if is_same(eco, _as_eco):  # mismo estado económico que la última vez: sus valores ya están completos si son el mismo diccionario (§EX)
-		var v0: Variant = eco.get("valores")
-		if is_same(v0, _as_vals) and (v0 as Dictionary).size() == _as_n:
-			return v0
+	var e: EstadoSimulacion = (_ref.get_ref() as MotorTurno).estado
+	var v0: Variant = e.economia.get("valores")
+	if is_same(v0, _as_vals) and v0.size() == _as_n:  # el mismo diccionario de valores que la última vez, ya completo (§EX)
+		return v0
 	var r := _asegurar_lento(e)
-	_as_eco = e.economia
 	_as_vals = r
 	_as_n = r.size()
 	return r
 
 
-var _as_eco: Variant = null  # caché de _asegurar: estado.economia y sus valores ya completados (con su tamaño)
-var _as_vals: Variant = null
+var _as_vals: Variant = false  # caché de _asegurar: los valores ya completados (con su tamaño); false = ninguno (nunca es el mismo que un «valores» ausente)
 var _as_n := -1
 
 
@@ -118,8 +113,9 @@ func _empujar(deltas: Dictionary, escala: float = 1.0) -> void:
 	if _ids.is_empty():
 		_preparar()
 	var v := _asegurar()
+	var pos := _pos
 	for id in deltas:
-		var i: int = _pos.get(String(id), -1)  # = _ids.find(id)
+		var i: int = pos.get(id, -1)  # = _ids.find(id)
 		v[id] = clampf(float(v[id]) + float(deltas[id]) * escala, _min[i], _max[i])
 
 
@@ -140,7 +136,8 @@ func carta_jugada(categoria: String, escala: float = 1.0, carta: Dictionary = {}
 	## §DT-5: si es una ley que sube la caja, una parte de ese impulso queda como recaudación permanente (ver `recaudacion_semanal`).
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var rq: Variant = carta.get("requisitos", null)
-	if rq != null and (rq as Dictionary).get("ley", null) != null:
+	var ley: bool = rq != null and (rq as Dictionary).get("ley", null) != null
+	if ley:
 		var suma := 0.0
 		for ef in carta.get("efectos", []):
 			suma += maxf(0.0, float(ef["delta"])) * escala if String(ef["ind"]) == "fiscal" else 0.0
@@ -150,7 +147,7 @@ func carta_jugada(categoria: String, escala: float = 1.0, carta: Dictionary = {}
 	var c: Dictionary = _cfg()["cartas"]
 	if c.has(categoria):
 		_empujar(c[categoria], escala)
-	_m.mod.indices.carta_jugada(categoria, escala, rq != null and (rq as Dictionary).get("ley", null) != null)  # índices sociales (docs/INDICES_SOCIALES.md)
+	_m.mod.indices.carta_jugada(categoria, escala, ley)  # índices sociales (docs/INDICES_SOCIALES.md)
 
 
 func _preparar() -> void:

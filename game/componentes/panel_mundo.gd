@@ -132,9 +132,12 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 		cifra.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
 		cifra.offset_left = -44.0
 		cifra.offset_right = -12.0
-		cifra.offset_top = -10.0
+		cifra.offset_top = -12.0
 		cifra.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		cifra.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cifra.draw.connect(func() -> void:  # la relación también como barra bajo la cifra: se comparan los países de un vistazo
+			cifra.draw_rect(Rect2(0, cifra.size.y + 1.0, cifra.size.x, 3), Color("#274A66"))
+			cifra.draw_rect(Rect2(0, cifra.size.y + 1.0, cifra.size.x * clampf(rel / 100.0, 0.0, 1.0), 3), color_relacion(rel)))
 		b.add_child(cifra)
 		b.pressed.connect(func() -> void:
 			sel["pais"] = String(p["iso"])

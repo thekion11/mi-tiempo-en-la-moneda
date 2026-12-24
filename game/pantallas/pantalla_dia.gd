@@ -372,7 +372,8 @@ func _abrir_panel(cual: String) -> void:
 	if cual == "mapa":
 		if antes != "mapa": TransicionVista.entrar(_mapa, Vector2.ZERO)  # el mapa se funde; mano y botones no se mueven
 		return
-	_zona_panel.offset_bottom = -66.0 if cual == "gabinete" and not horizontal else 0.0  # con Gabinete, la fila de Jugar/avanzar queda en su sitio
+	var pie := (_btn_deleg.get_parent().get_parent() as Control).get_combined_minimum_size().y  # la fila de botones: 66 px, 58 en pantalla baja (con 66 fijos asomaba el Corrector)
+	_zona_panel.offset_bottom = -pie if cual == "gabinete" and not horizontal else 0.0  # con Gabinete, la fila de Jugar/avanzar queda en su sitio
 	if reusar:
 		TransicionVista.panel(_zona_panel.get_child(-1), antes, cual)
 		return

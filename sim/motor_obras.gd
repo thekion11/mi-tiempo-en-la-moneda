@@ -82,12 +82,15 @@ func avanzar(estado: EstadoSimulacion, dias: int, aplicar_efecto: Callable, marc
 	var lo: Dictionary = leyes["obras"]
 	var k_retraso := float(lo["prob_retraso_por_riesgo"])
 	var tope := float(lo["tope_prob_retraso"])
+	var ritmo := float(lo.get("ritmo", 1.0)) + velocidad
+	var ind := estado.indicadores
 	for obra in estado.obras_en_curso:
-		var riesgo := float(estado.indicadores.get("riesgo_ejecucion", 0.0)) + float(gobernadores.get(String(obra["region"]), 0.0))  # = prob_retraso(estado, región), en línea
+		var reg := String(obra["region"])
+		var riesgo := float(ind.get("riesgo_ejecucion", 0.0)) + float(gobernadores.get(reg, 0.0))  # = prob_retraso(estado, región), en línea
 		if rng.randf() < clampf(riesgo * k_retraso, 0.0, tope) * (1.0 - _calidad):
 			obra["retrasos"] = int(obra["retrasos"]) + 1
 		else:
-			obra["dias_avanzados"] = int(obra["dias_avanzados"]) + int(round(float(dias) * (float(lo.get("ritmo", 1.0)) + velocidad + float(cp.get(String(obra["region"]), 0.0)))))  # §R7: ritmo < 1 = obras más largas
+			obra["dias_avanzados"] = int(obra["dias_avanzados"]) + int(round(float(dias) * (ritmo + float(cp.get(reg, 0.0)))))  # §R7: ritmo < 1 = obras más largas
 		obra["fase"] = fase_de(obra)
 		if int(obra["dias_avanzados"]) >= int(obra["dias_totales"]):
 			obra["fase"] = 5

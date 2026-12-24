@@ -23,6 +23,9 @@ func _cfg() -> Dictionary:
 
 func _dia(el: Dictionary) -> int:
 	## Día de la carrera (0 = inicio del primer mandato) en que se vota.
+	var ya: Variant = _dias.get(el["id"])
+	if ya != null:
+		return ya
 	var id := String(el["id"])
 	if not _dias.has(id):
 		var base := Time.get_unix_time_from_datetime_string(String((_ref.get_ref() as MotorTurno).catalogo_leyes["calendario"]["fecha_inicio_mandato"]) + "T00:00:00")
@@ -71,11 +74,13 @@ func eventos_semana() -> Array[Dictionary]:
 	var r: Array[Dictionary] = []
 	if _m.estado.etapa != "gobierno":
 		return r
-	var c := _cfg()
+	var c: Dictionary = _m.catalogo_leyes["elecciones_vecinas"]
 	var hoy := _hoy()
+	var hasta := hoy + _m.estado.dias_por_turno
 	for el in c["lista"]:
-		var dia := _dia(el)
-		if dia < hoy or dia >= hoy + _m.estado.dias_por_turno:
+		var dv: Variant = _dias.get(el["id"])  # = _dia(el), en línea cuando ya se conoce
+		var dia: int = dv if dv != null else _dia(el)
+		if dia < hoy or dia >= hasta:
 			continue
 		var nombre := String(_m.mod.mundo.pais(String(el["iso"])).get("nombre", el["iso"]))
 		var ok := afin(el)
