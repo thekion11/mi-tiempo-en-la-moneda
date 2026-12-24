@@ -21,6 +21,7 @@ const PANELES := {
 	"coalicion": ["congreso", "Aquí negocias con los partidos aliados: sus cuotas y su apoyo en el Congreso."],
 	"internos": ["jefe_gabinete", "Aquí usas los movimientos internos: buscar metas, acelerar obras o empujar una promesa."],
 	"ciencia": ["asistente", "Aquí investigas tecnologías que te dan cartas permanentes."],
+	"ruta": ["asistente", "Aquí eliges qué tipo de gobierno quieres ser: un camino de cinco pasos y tres ramas abiertas. Un paso a la vez."],
 	"nombramientos": ["jefe_gabinete", "Aquí nombras a los jefes de servicio. Al empezar el gobierno puedes nombrarlos directo."],
 	"remocion": ["jefe_gabinete", "Aquí puedes remover a un ministro o a un jefe de servicio. Ojo: tiene costo político."],
 	"nacion_continente": ["mundo", "Aquí ves tu relación con los países vecinos y tus gestiones en la región."],

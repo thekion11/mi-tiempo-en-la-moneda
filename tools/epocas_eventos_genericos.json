@@ -1411,6 +1411,34 @@
   "evt_cad_banos_t_abandono": {
    "desde": 2020,
    "razon": "Baños universales y tradicionales en el Metro: debate de la década de 2020 (cadena completa)."
+  },
+  "evt_hr_estado": {
+   "desde": 2026,
+   "razon": "Decisión de la hoja de ruta (§HR), del Chile de hoy: la hoja de ruta se apaga en las épocas."
+  },
+  "evt_hr_emprende": {
+   "desde": 2026,
+   "razon": "Decisión de la hoja de ruta (§HR), del Chile de hoy: la hoja de ruta se apaga en las épocas."
+  },
+  "evt_hr_regiones": {
+   "desde": 2026,
+   "razon": "Decisión de la hoja de ruta (§HR), del Chile de hoy: la hoja de ruta se apaga en las épocas."
+  },
+  "evt_hr_acuerdo": {
+   "desde": 2026,
+   "razon": "Decisión de la hoja de ruta (§HR), del Chile de hoy: la hoja de ruta se apaga en las épocas."
+  },
+  "evt_hr_tranquilos": {
+   "desde": 2026,
+   "razon": "Decisión de la hoja de ruta (§HR), del Chile de hoy: la hoja de ruta se apaga en las épocas."
+  },
+  "evt_hr_vida": {
+   "desde": 2026,
+   "razon": "Decisión de la hoja de ruta (§HR), del Chile de hoy: la hoja de ruta se apaga en las épocas."
+  },
+  "evt_hr_mundo": {
+   "desde": 2026,
+   "razon": "Decisión de la hoja de ruta (§HR), del Chile de hoy: la hoja de ruta se apaga en las épocas."
   }
  }
 }
