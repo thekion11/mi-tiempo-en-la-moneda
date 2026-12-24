@@ -162,7 +162,9 @@ func _correr() -> void:
 		dia._capa.add_child(fondo)
 		await process_frame
 		await process_frame
-		sc.scroll_vertical = 300 if root.size.y < root.size.x else 160
+		var lineas := tarjeta.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.text.begins_with("Hoja de ruta:") or l.text.begins_with("Roadmap:"))
+		if not lineas.is_empty():  # la línea de la hoja de ruta con el mapa y el resto del acta encima
+			sc.scroll_vertical = maxi(0, int((lineas[0] as Label).get_global_rect().position.y - sc.get_global_rect().position.y) - 260)
 		await _guardar("ruta_13_legado_" + idioma)
 		fondo.queue_free()
 		await process_frame
