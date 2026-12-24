@@ -49,8 +49,8 @@ static func _fila(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Calla
 	var v := FilasUI.col(6)
 	var cab := Button.new()
 	cab.custom_minimum_size = Vector2(0, Tema.TACTIL)
-	for st in ["normal", "hover", "pressed", "focus"]:
-		cab.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	EstiloBoton.sin_marco(cab, 10)
+	cab.add_theme_stylebox_override("focus", Tema.foco())  # con teclado se ve qué ministerio se va a desplegar
 	var fila := HBoxContainer.new()
 	fila.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	fila.mouse_filter = Control.MOUSE_FILTER_IGNORE

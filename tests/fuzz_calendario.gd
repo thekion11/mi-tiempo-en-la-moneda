@@ -76,6 +76,12 @@ func _init() -> void:
 					semanas_crisis_sin_contar += 1
 					ultimo_dia = d - 7  # no es un fallo de esta prueba: se informa y se sigue
 				var salto := 0 if ((e.etapa == "gobierno" or e.etapa == "oposicion") and e.turno_actual == 1 and ultimo_etapa == "campana") else 7
+				if e.etapa == "campana" and e.turno_actual == 1 and ultimo_etapa == "oposicion" and d > ultimo_dia + 7 and (d - ultimo_dia) % 7 == 0:
+					# §R22: al cerrar la oposición el reloj salta hasta la campaña de la primera vuelta que toca (antes, +7 y la elección caía en 2030)
+					var t0 := Time.get_unix_time_from_datetime_string(iso + "T00:00:00") + float(int(_datos["leyes"]["hemiciclo"]["semanas_campana"]) * 7) * 86400.0
+					var dif := (SucesionCarrera.primera_vuelta(int(iso.substr(0, 4))) - t0) / 86400.0
+					_check(dif >= 0.0 and dif < 7.0, "%s: tras el salto, la campaña del %s no termina en la semana de la primera vuelta (%.0f días)" % [ctx, iso, dif])
+					salto = d - ultimo_dia
 				if d != ultimo_dia + salto:
 					retrocesos += 1
 					_check(false, "%s: ciclo %d, de %s a %s (%+d días en vez de %+d) al pasar a %s turno %d" % [ctx, e.ciclo, str(ultimo_dia), iso, d - ultimo_dia, salto, e.etapa, e.turno_actual])
