@@ -98,6 +98,14 @@
   "indicadores.participacion_cultural.nombre": "Cultural participation",
   "indicadores.participacion_cultural.unidad": "% of people",
   "indicadores.participacion_cultural.mide": "The share of people who went at least once a year to the cinema, a concert, the theatre, a museum or another cultural activity.",
-  "indicadores.participacion_cultural.dato": "It was 75.4% in 2024 among urban residents aged 15 or older."
+  "indicadores.participacion_cultural.dato": "It was 75.4% in 2024 among urban residents aged 15 or older.",
+  "indicadores.actividad_fisica.nombre": "Physically active adults",
+  "indicadores.actividad_fisica.unidad": "% aged 18 or over",
+  "indicadores.actividad_fisica.mide": "How many people aged 18 or over do enough physical activity for the survey to count them as active.",
+  "indicadores.actividad_fisica.dato": "It was 44.9% in 2024 among people over 18.",
+  "indicadores.gasto_id.nombre": "Spending on science (R&D)",
+  "indicadores.gasto_id.unidad": "% of GDP",
+  "indicadores.gasto_id.mide": "How much the country (the State, companies, universities and others) spends on research and development, as a share of everything it produces.",
+  "indicadores.gasto_id.dato": "It was 0.38% of GDP in 2024 (preliminary figure)."
  }
 }

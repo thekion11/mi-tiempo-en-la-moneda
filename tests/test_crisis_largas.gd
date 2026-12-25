@@ -86,7 +86,8 @@ func _init() -> void:
 		print("%s: hasta %d capítulos, %d finales" % [k, largo, finales.size()])
 	LiberarMotor.liberar(m)
 	var total := 0
-	for sd in [41, 77]:  # partida entera con las crisis que toquen
+	var semillas := [41, 77, 78, 79, 80, 81, 82, 83]  # partida entera con las crisis que toquen (#291, 25-dic-2026: 2 → 8 partidas, mismo mínimo de 2 capítulos por partida)
+	for sd in semillas:
 		rng.seed = sd
 		var p := _motor(datos, sd)
 		var caps := 0
@@ -106,6 +107,6 @@ func _init() -> void:
 		_check(b != null and b.estado.calcular_huella() == p.estado.calcular_huella(), "semilla %d: replay idéntico" % sd)
 		LiberarMotor.liberar(b)
 		LiberarMotor.liberar(p)
-	_check(total >= 4, "en una partida normal se viven crisis largas (%d capítulos en dos partidas)" % total)
+	_check(total >= 2 * semillas.size(), "en una partida normal se viven crisis largas (%d capítulos en %d partidas; mínimo 2 por partida)" % [total, semillas.size()])
 	print("test_crisis_largas: ", "OK" if _fallos == 0 else "%d fallos" % _fallos)
 	quit(1 if _fallos > 0 else 0)

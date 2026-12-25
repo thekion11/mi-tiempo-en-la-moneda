@@ -210,7 +210,12 @@ func _correr() -> void:
 	dia._refrescar()
 	await _cuadros(1)
 	var racha := dia._r.get("racha", null) as Label
-	_check(racha != null and racha.visible and racha.text == Racha.texto(3), "la cabecera muestra la racha de 3 semanas")
+	var tapa := dia.get_viewport_rect().size.x < Racha.ANCHO_JUNTAS and bool((dia._r["luna"] as Control).visible)  # en vertical la luna de miel manda
+	_check(racha != null and racha.visible != tapa and racha.text == Racha.texto(3), "la cabecera muestra la racha de 3 semanas (o la luna de miel, en vertical)")
+	if tapa:
+		(dia._r["luna"] as Control).visible = false
+		Racha.pintar(dia._r, m)
+		_check(racha.visible, "sin la luna de miel la racha vuelve a la cabecera")
 	_check(m.estado.entradas.size() == entradas, "nada de esto registra acciones en el motor")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Tutorial.ruta))
 	print("INTERFAZ MEJORAS: %s" % ("OK" if _fallos == 0 else "%d fallos" % _fallos))

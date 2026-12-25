@@ -610,7 +610,8 @@
     "gam$",
     "gabriela mistral etapa",
     "centro de convenciones",
-    "patrimoni"
+    "patrimoni",
+    "artes escenicas"
    ],
    "no": [],
    "sectores": [
@@ -900,6 +901,7 @@
    "id": "edificio",
    "nombre": "Edificio público",
    "si": [
+    "centro antartico",
     "edificio consistorial",
     "edificio",
     "mercado",
