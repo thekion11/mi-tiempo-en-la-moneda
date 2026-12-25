@@ -285,7 +285,7 @@ static func remate(obra: Dictionary, motor: MotorTurno, es_sobria: bool) -> Stri
 	var cual := ""
 	if es_sobria:
 		cual = "sobria"
-	elif bool(obra.get("primer_tramo", false)):  # abrir por tramos (§7 del diseño) espera el sí del dueño: hoy ninguna obra lo trae
+	elif bool(obra.get("primer_tramo", false)):  # primer tramo de una obra larga del Comité (leyes.json › obras › tramos; ObrasVista.inauguradas)
 		cual = "primer_tramo"
 	elif _apurada(motor):
 		cual = "apurada"

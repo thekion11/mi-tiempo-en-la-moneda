@@ -2701,6 +2701,20 @@ Resultado: sin elegir, la aprobación media del gobierno es 62,9. Con camino, va
 
 **Nombre que quedó** (coordinación, 24-dic-2026, con las cartas ciudadanas §VC ya en main): si tú o los vecinos le pusieron nombre a un lugar (cartas «nombres»), la primera obra de una de sus familias (`data/voz_ciudadana.json` › nombres › `familias`) que se termina en esa región después de nombrarlo se inaugura con ese nombre en el título («La Feria», o «Presidente Pérez» si quedó el del asesor), y el nombre de la obra pasa a la línea de abajo. La obra siguiente de la misma familia, otra región, otra familia o una obra terminada antes de nombrar el lugar quedan con su nombre de siempre. Solo presentación: lo lee `TextosCiudadanos.nombre_de_obra` con `VozCiudadanaLectura.nombres`; el motor y la huella no cambian. Prueba: `tests/test_inauguracion_nombre.gd`.
 
+## Metro por etapas: primer tramo dentro del gobierno (24-dic-2026)
+
+**Origen:** dueño, 24-dic-2026, canal *Mis años en la moneda*: «Sí a las dos» (abrir el Metro por etapas, §7 del diseño de inauguraciones, que había quedado fuera). Las cifras son las del diseño; el dueño las confirmó el 24-dic-2026 a las 11:46 («Sí, esas cifras»).
+
+**Regla** (`sim/motor_obras.gd`, `data/leyes.json` › `obras.tramos`): las obras de las propuestas del Comité de la lista (`prop_metro_suroriente`, `prop_metro_norte`) abren un primer tramo al llegar a `umbral` (0,45) de sus días totales. Ese día se aplica `fraccion` (0,4) de sus efectos finales (aprobación incluida) y se anota la acción `obra_tramo`; al terminar se aplica el resto (1 − 0,4). La suma de lo prometido no cambia y el tramo se abre una sola vez (`obra.tramo`, `obra.tramo_fraccion` quedan guardados). Con 292 a 337 semanas para el Metro y 208 por gobierno, el primer tramo cae entre la semana 131 y la 152: se alcanza a inaugurar en el mismo gobierno que lo empezó.
+
+**Ceremonia** (`game/componentes/obras_vista.gd`): `inauguradas()` recoge también las acciones `obra_tramo` de la semana anterior y entrega la obra en curso con `primer_tramo: true`, que activa el remate `primer_tramo` que ya existía en `data/inauguraciones.json`.
+
+**Efecto en el juego:** cambian las huellas de oro de las semillas donde los bots aprueban el Metro (regeneradas); las pruebas de oro completas, a 30 días y a 4 semanas, el equilibrio y la dificultad quedan igual.
+
+**Partidas guardadas:** el tramo queda anotado en la obra (`tramo`, `tramo_fraccion`), así que una partida guardada después de abrirlo no lo paga otra vez al cargarse; una guardada antes de esta regla con el Metro pasado del umbral abre su tramo la semana siguiente y el total es el mismo.
+
+**Pruebas:** `tests/test_metro_tramos.gd` (nueva: el Metro a 700 días con +10 de aprobación abre el tramo al llegar al umbral con 4, la ceremonia de esa semana es la del primer tramo con su remate, una obra fuera de la lista no abre por tramos, al terminar la suma es 10 y hubo tres aplicaciones en total; con la instantánea tomada a medias y restaurada, un tramo y un final que suman 10; y una obra antigua pasada del umbral, igual).
+
 ## Índices sociales en el informe del legado (24-dic-2026)
 
 **Origen:** dueño, 24-dic-2026: el informe del legado «a detalle los indices… la vision y herencia cultural, social, economica»; los índices sociales entraron con #282 y el informe todavía leía una clave que no existe (`indices_sociales.indicadores`), así que no mostraba ninguno.
