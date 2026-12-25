@@ -231,7 +231,7 @@
   "defensorianinez": {
    "nombre": "Children's Rights Ombudsman's Office",
    "cabeza": "Children's Ombudsman",
-   "como_se_nombra": "Not checked against the official text: appointed by two thirds of the sitting senators from a list of candidates; serves five years and cannot be re-elected (Law No. 21.067).",
+   "como_se_nombra": "Appointed by the Senate by two thirds of its sitting members, on a single-name proposal from its Human Rights, Nationality and Citizenship Committee; serves five years, with no further term (Law No. 21.067, art. 10).",
    "ley": "Law No. 21.067",
    "funciones.0": "Spreads awareness of, promotes and protects the rights of children and adolescents",
    "funciones.1": "Monitors and follows up on the State bodies that work with children",
@@ -242,7 +242,7 @@
   "cmf": {
    "nombre": "Financial Market Commission",
    "cabeza": "Chair of the Commission's Board",
-   "como_se_nombra": "Not checked against the official text: a board of five commissioners; the President of the Republic appoints the chair and the other four with the Senate's agreement (the quorum for that agreement was not checked) (Law No. 21.000).",
+   "como_se_nombra": "A board of five commissioners. The President of the Republic appoints the chair of the Commission, who serves until the end of the appointing President's term, and four others ratified by the Senate by four sevenths of its sitting members; they serve six years, with a single further consecutive term, and are renewed in pairs every three years (Law No. 21.000, art. 9).",
    "ley": "Law No. 21.000",
    "funciones.0": "Supervises banks, insurers and the securities market",
    "funciones.1": "Issues rules for the entities it oversees",
@@ -253,13 +253,55 @@
   "consejoadp": {
    "nombre": "Senior Public Management Council",
    "cabeza": "National Director of the Civil Service (chairs the Council)",
-   "como_se_nombra": "Not checked against the official text: four board members appointed by the President of the Republic with the agreement of four sevenths of the sitting senators; they serve six years (Law No. 19.882).",
+   "como_se_nombra": "Four councillors appointed by the President of the Republic and ratified by the Senate (article forty-three, which sets no quorum); they serve six years. Four sevenths of the sitting senators are needed to remove them for serious misconduct (article forty-five, letter e) (Law No. 19.882).",
    "ley": "Law No. 19.882",
    "funciones.0": "Runs the Senior Public Management competitions",
    "funciones.1": "Proposes shortlists of candidates for senior posts",
    "funciones.2": "Safeguards transparency and merit in selection",
    "funciones.3": "Defines the profiles of top-level posts with each ministry",
    "funciones.4": "Reports to Congress on the system every year"
+  },
+  "cortesapelaciones": {
+   "nombre": "Courts of Appeals and lower courts",
+   "cabeza": "President of each Court of Appeals",
+   "capitulo": "Chapter VI",
+   "ley": "Law No. 7.421, Organic Code of Courts",
+   "como_se_nombra": "The President of the Republic appoints Court of Appeals justices from a list of three drawn up by the Supreme Court, and trial judges from a list of three drawn up by the relevant Court of Appeals; the Senate plays no part (art. 78).",
+   "funciones.0": "The Courts of Appeals hear appeals against rulings of the courts in their territory",
+   "funciones.1": "They hear petitions for protection against acts that violate rights (art. 20)",
+   "funciones.2": "The Supreme Court draws up the lists of three for their justices (art. 78)",
+   "funciones.3": "Each Court of Appeals draws up the lists of three for the trial judges in its territory (art. 78)",
+   "funciones.4": "Their judges serve during good behaviour and retire at 75 (art. 80)"
+  },
+  "tribunalesambientales": {
+   "nombre": "Environmental Courts",
+   "cabeza": "President of each court",
+   "ley": "Law No. 20.600",
+   "como_se_nombra": "Three sitting judges per court (two lawyers and one science graduate): the Senior Public Management Council provides six to eight names, the Supreme Court draws up a list of five and the President appoints with the agreement of three fifths of the sitting senators; they serve six years (Law No. 20.600, art. 2).",
+   "funciones.0": "They settle the environmental disputes within their jurisdiction",
+   "funciones.1": "They hear complaints against decisions of the environmental authority",
+   "funciones.2": "They hear claims to repair environmental damage",
+   "funciones.3": "There are three courts, each with its own territory"
+  },
+  "consejofiscal": {
+   "nombre": "Autonomous Fiscal Council",
+   "cabeza": "Chair of the Council",
+   "ley": "Law No. 21.148",
+   "como_se_nombra": "Not checked against the official text: five councillors proposed by the President of the Republic and approved by the Senate (the quorum for that approval was not checked).",
+   "funciones.0": "Contributes to the responsible management of fiscal policy",
+   "funciones.1": "Assesses the calculation of the structural balance and its projections",
+   "funciones.2": "Comments on the government's fiscal projections",
+   "funciones.3": "Reports to Congress on compliance with the fiscal targets"
+  },
+  "librecompetencia": {
+   "nombre": "Competition Tribunal",
+   "cabeza": "President of the Tribunal",
+   "ley": "Decree Law No. 211",
+   "como_se_nombra": "Not checked against the official text: the Central Bank selects some of its judges through a public competition and the President of the Republic issues the appointment decrees (DL 211, art. 6); the details of the lists still need checking.",
+   "funciones.0": "Prevents, corrects and punishes breaches of free competition",
+   "funciones.1": "Hears complaints from the National Economic Prosecutor and lawsuits from private parties",
+   "funciones.2": "Can impose fines and order agreements between competitors to end",
+   "funciones.3": "Answers enquiries about acts and contracts that could affect competition"
   }
  }
 }

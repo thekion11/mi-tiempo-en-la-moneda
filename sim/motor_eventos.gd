@@ -306,6 +306,7 @@ func decidir(evento_id: String, idx: int) -> Dictionary:
 		if evento_id.begins_with("chq_"): return _m.mod.choques.decidir(evento_id, idx)  # choques entre ministros (sim/choques_ministros.gd)
 		if evento_id.begins_with("mov_"): return _m.mod.movil.decidir(evento_id, idx)  # movilizaciones de gremios (sim/movilizaciones.gd)
 		if evento_id.begins_with("caso_"): return _m.mod.casos.decidir(evento_id, idx)  # casos de corrupción (sim/casos_corrupcion.gd)
+		if evento_id.begins_with(Nombramientos.PREFIJO): return _m.mod.nom.decidir(evento_id, idx)  # nombrados por quina (§IN, sim/nombramientos.gd)
 		if evento_id.begins_with("vrg_"): return _m.mod.voz.decidir(evento_id, idx)  # voces regionales (sim/voz_regional_eventos.gd)
 		if evento_id.begins_with("exg_"): return _m.mod.exterior.decidir(evento_id, idx)  # incidentes y cumbres con los vecinos (sim/motor_exterior.gd)
 		if evento_id.begins_with(OposicionGobierno.PREFIJO): return _m.mod.opos_gob.decidir(evento_id, idx)  # jugadas de la oposición (§C5-2)
