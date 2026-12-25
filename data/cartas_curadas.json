@@ -11158,7 +11158,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0,
+        "delta": 2.0,
         "alcance": "regional",
         "campana": 0.5
       },
@@ -11197,7 +11197,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0,
+        "delta": 2.2,
         "alcance": "regional",
         "campana": 1.0
       },
@@ -11253,7 +11253,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 0.3,
+        "delta": 1.5,
         "alcance": "nacional",
         "campana": 0.1
       },
@@ -11356,7 +11356,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 0.4,
+        "delta": 1.0,
         "alcance": "nacional",
         "campana": 0.2
       },
@@ -11403,7 +11403,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.8,
+        "delta": 2.2,
         "alcance": "regional",
         "campana": 0.9
       },
@@ -11459,7 +11459,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.8,
+        "delta": 2.2,
         "alcance": "regional",
         "campana": 0.9
       },
@@ -11527,7 +11527,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 0.3,
+        "delta": 1.0,
         "alcance": "nacional",
         "campana": 0.1
       },
@@ -11579,7 +11579,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.9,
+        "delta": 2.2,
         "alcance": "regional",
         "campana": 0.9
       },
@@ -11635,7 +11635,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.1,
+        "delta": 1.7,
         "alcance": "regional",
         "campana": 0.6
       },
@@ -11674,7 +11674,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 0.9,
+        "delta": 1.2,
         "alcance": "regional",
         "campana": 0.5
       },
@@ -11713,7 +11713,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.2,
         "alcance": "regional",
         "campana": 0.8
       },
