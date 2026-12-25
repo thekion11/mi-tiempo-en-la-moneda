@@ -11,7 +11,7 @@ func _check(cond: bool, msg: String) -> void:
 		print("FALLO: ", msg)
 
 
-const ORO := "32d921c6bc8708bc6a5272cd489ca9618f0cd9c7d0348c8c45a16fd0cb282d11"  # unión de los índices sociales (#282) con el #280 al día (c24d331): oro regenerado
+const ORO := "8d767166c0a9df8bcee2b85bea6319b79b273690d7acaa53671918be7b3f6471"  # R25: costo a las 21 cartas sin costo (data/cartas.json) sobre #303, #304 y main d7c33ff: oro regenerado
 
 
 func _init() -> void:
