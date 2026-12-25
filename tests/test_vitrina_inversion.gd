@@ -4,13 +4,15 @@ extends SceneTree
 ## aviso breve sin efecto, que no ocupa el cupo de eventos. Comprueba: el aviso y la pantalla según el nivel; y, en el primer gobierno de
 ## 12 semillas, que quien no invierte ve solo avisos y quien invierte (cada área sostenida en 62, como un jugador que juega sus cartas)
 ## ve las cuatro pantallas. Mide además, para cada grupo, las agendas del elenco por mandato (el bot «humano» de test_elenco_ampliado
-## nunca llega a «Se nota», así que esa prueba no ve al grupo que invierte). El mínimo de agendas para quien invierte queda pendiente de
-## la decisión del dueño (25-dic-2026): por ahora solo se imprime.
+## nunca llega a «Se nota», así que esa prueba no ve al grupo que invierte). Mínimo de 10 por mandato: en cada partida para quien no
+## invierte, como test_elenco_ampliado, y en promedio para quien invierte (dueño, 25-dic-2026: «Acéptalo»; sus cuatro decisiones con fecha
+## pueden dejar a una partida en 9).
 
 const SEMILLAS := 12
 const DESDE := 900
 const FECHADOS := ["evt_vit_cie_eclipse", "evt_vit_dep_inclusion", "evt_vit_cul_feria", "evt_vit_cie_telescopio"]
 const NIVEL_INVIERTE := 62.0
+const MINIMO_AGENDAS := 10
 
 var _fallos := 0
 
@@ -122,6 +124,11 @@ func _correr() -> void:
 		for x in por_mandato:
 			suma += x
 		var minimo: int = por_mandato.min() if not por_mandato.is_empty() else 0
-		print("  %s: %d gobiernos, agendas por mandato %s (promedio %.1f, mínimo %d; umbral pendiente)" % [grupo, gobiernos, str(por_mandato), float(suma) / float(maxi(1, por_mandato.size())), minimo])
+		var promedio := float(suma) / float(maxi(1, por_mandato.size()))
+		print("  %s: %d gobiernos, agendas por mandato %s (promedio %.1f, mínimo %d)" % [grupo, gobiernos, str(por_mandato), promedio, minimo])
+		if invierte:
+			_check(promedio >= MINIMO_AGENDAS, "invierte: %.1f agendas por mandato en promedio (mínimo %d)" % [promedio, MINIMO_AGENDAS])
+		else:
+			_check(minimo >= MINIMO_AGENDAS, "no invierte: una partida con %d agendas por mandato (mínimo %d en cada una)" % [minimo, MINIMO_AGENDAS])
 	print("test_vitrina_inversion: %s" % ("OK" if _fallos == 0 else "%d fallos" % _fallos))
 	quit(1 if _fallos > 0 else 0)
