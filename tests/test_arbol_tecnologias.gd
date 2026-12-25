@@ -86,14 +86,15 @@ func _revisar(a: ArbolTecnologias, cat: Array, donde: String) -> void:
 		_check(marco.encloses(n.get_rect()), "%s: %s se sale (%s)" % [donde, ids[i], n.get_rect()])
 		_check((a.trazado.cajas[n.rama] as Rect2).encloses(n.get_rect()), "%s: %s está en el bloque de su rama" % [donde, ids[i]])
 		_check(n.size.x >= Tema.TACTIL and n.size.y >= Tema.TACTIL, "%s: %s mide 44 px o más" % [donde, ids[i]])
-		_check(n.ancho_minimo() <= n.size.x + 0.5, "%s: ninguna palabra de %s se parte" % [donde, ids[i]])
-		_check(n._linea.get_rect().end.y <= n.size.y + 0.5 and n._nombre.get_rect().end.y <= n._linea.position.y + 0.5, "%s: el texto de %s cabe" % [donde, ids[i]])
-		_check(n._nombre.get_visible_line_count() == n._nombre.get_line_count() and n._linea.get_visible_line_count() == n._linea.get_line_count(), "%s: se ven todas las líneas de %s" % [donde, ids[i]])
+		_check(n.ancho_minimo(n._tam) <= n.size.x + 0.5, "%s: ninguna palabra de %s se parte" % [donde, ids[i]])
+		_check(n._caja_linea.end.y <= n.size.y + 0.5 and n._caja_nombre.end.y <= n._caja_linea.position.y + 0.5, "%s: el texto de %s cabe" % [donde, ids[i]])
+		for t in [[n._nombre, Tema.fuente_titulo(), n._tam, n._caja_nombre], [n._linea, Tema.fuente_texto(), maxi(10, n._tam - 1), n._caja_linea]]:
+			_check(t[0] != "" and t[1].get_multiline_string_size(t[0], HORIZONTAL_ALIGNMENT_CENTER, t[3].size.x - 1.0, t[2], -1, NodoTecnologia.CORTE).y <= t[3].size.y + 0.5, "%s: se ven todas las líneas de %s" % [donde, ids[i]])
 		var fondo := (n.get_theme_stylebox("normal") as StyleBoxFlat).bg_color
-		for l in [n._nombre, n._linea]:
-			_check(_contraste(l.get_theme_color("font_color"), fondo) >= 4.5, "%s: contraste de %s (%s)" % [donde, ids[i], l.text])
-		_check(n._nombre.get_theme_font_size("font_size") >= 10 and n._linea.get_theme_font_size("font_size") >= 10, "%s: letra de 10 o más" % donde)
-		_check(n.accessibility_name.contains(Idioma.t(n._nombre.text)) and n.accessibility_name.length() > n._nombre.text.length() + 6, "%s: %s dice su nombre y estado" % [donde, ids[i]])
+		for l in [[n._color_nombre, n._nombre], [n._color_linea, n._linea]]:
+			_check(_contraste(l[0], fondo) >= 4.5, "%s: contraste de %s (%s)" % [donde, ids[i], l[1]])
+		_check(n._tam >= 10, "%s: letra de 10 o más" % donde)
+		_check(n.accessibility_name.contains(n._nombre) and n.accessibility_name.length() > n._nombre.length() + 6, "%s: %s dice su nombre y estado" % [donde, ids[i]])
 		for j in range(i + 1, ids.size()):
 			_check(not n.get_rect().intersects((a.nodos[ids[j]] as Control).get_rect()), "%s: %s y %s se montan" % [donde, ids[i], ids[j]])
 	for t in cat:  # un requisito siempre queda más arriba dentro de su rama
@@ -225,6 +226,14 @@ func _pantalla(datos: Dictionary) -> void:
 		_check(root.find_child("DetalleTecnologia", true, false) == null, "Atrás cierra el detalle")
 		_check(dia._zona_panel.visible, "y no cierra el panel")
 	var sc: ScrollContainer = root.find_child("DeslizarCiencia", true, false)
+	var arbol: ArbolTecnologias = root.find_child("ArbolTecnologias", true, false)
+	_check(arbol.nodos.values().any(func(n: NodoTecnologia) -> bool: return n.en_espera), "al abrir, lo que está muy abajo no se dibuja")
+	for paso in range(0, 4000, 250):  # al deslizar, nunca se ve un nodo vacío
+		sc.scroll_vertical = paso
+		await _cuadros(1)
+		for id in arbol.nodos:
+			_check(not (arbol.nodos[id].en_espera and arbol.nodos[id].a_la_vista()), "%s está dibujado cuando se ve (a %d px)" % [id, paso])
+	_check(not arbol.nodos.values().any(func(n: NodoTecnologia) -> bool: return n.en_espera), "al llegar al final están todos")
 	sc.scroll_vertical = 300
 	await _cuadros(2)
 	var y := sc.scroll_vertical

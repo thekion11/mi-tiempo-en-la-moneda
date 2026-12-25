@@ -357,3 +357,28 @@ Encargo del dueño: «Optimiza el motor». Solo optimización: mismas reglas, mi
   volcado de todo el estado y de los campos públicos del motor, en vivo y reproduciendo, también en partidas con coalición y asesores.
 - **Personajes, exterior, veto e intermedias:** cerca de −4 % de sus archivos. Lo que queda está repartido en cientos de funciones de 1 a 5 µs que
   hacen trabajo real cada semana: otra vuelta de retoques rinde poco.
+
+## R21: abrir la hoja Ciencia (24-dic-2026)
+
+Pedido del dueño: «aligera a menos de los 55». El árbol de tecnologías de la vuelta visual subió la apertura de 54–57 a 109–116 ms
+(`tests/medir_interfaz.gd`, «armar gabinete › ciencia», con 2 cuadros). Esta medición se hizo en un equipo más lento, así que los
+milisegundos se comparan entre sí y no con los de arriba:
+
+| Versión (mismo equipo, alternadas) | Llamada | Con 2 cuadros | Objetos nuevos |
+|---|---|---|---|
+| Hoja simple, antes del árbol (`605508ec`) | 33–34 ms | 73–75 ms | 524 |
+| Árbol, `722ec145` | 40 ms | 150–156 ms | 676 |
+| Árbol, este cambio | 20–21 ms | 62–65 ms | 438 |
+
+Llevado al equipo de la primera medición son unos 45–49 ms. El panel con la hoja vacía ya cuesta 33 ms en el equipo lento.
+
+- **Doble acomodo.** La barra de deslizar aparecía después de medir el árbol: se ubicaba y se dibujaba con 334 px y otra vez con 326.
+  Ahora la barra está siempre (el árbol siempre es más alto que la vista).
+- **Reparto repetido.** Filas, columnas y rutas dependen solo del catálogo, pero se rehacían por cada letra que se probaba (≈ 9 ms cada
+  vez). `TrazadoTecnologias` guarda el reparto y la última ubicación.
+- **Menos nodos.** `NodoTecnologia` y las cabeceras de rama dibujan su texto; antes eran 68 etiquetas y cinco grupos de controles.
+- **Solo lo que se ve.** Los nodos de más abajo se dibujan al acercarse el deslizamiento (300 px antes); la prueba del árbol comprueba
+  que ninguno se vea vacío.
+- **Glosario.** Los términos hallados en cada texto se guardan: sirve a todas las hojas.
+- **Probado y descartado:** que los nodos de más abajo entren al árbol en los cuadros siguientes; cada entrada reordena la hoja y en total
+  salía más caro.

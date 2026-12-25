@@ -6349,6 +6349,363 @@ msgstr "%d to spare"
 msgid "Ciencia e innovación"
 msgstr "Science and innovation"
 
+# §HR Hoja de ruta (árbol de metas de gobierno)
+msgid "Los %d niveles del camino"
+msgstr "The %d levels of the path"
+
+msgid "Para empezarlo"
+msgstr "To start it"
+
+msgid "Cumplido."
+msgstr "Met."
+
+
+msgid " o "
+msgstr " or "
+
+msgid "%s · faltan %s"
+msgstr "%s · %s to go"
+
+msgid "%s: baja un poco cada semana"
+msgstr "%s: falls a little every week"
+
+msgid "%s: sube un poco cada semana"
+msgstr "%s: rises a little every week"
+
+msgid "%s: van %d de %d semanas."
+msgstr "%s: %d of %d weeks done."
+
+msgid "Ahora tu camino es «%s»."
+msgstr "Your path is now “%s”."
+
+msgid "Al menos %d ley aprobada en este gobierno (llevas %d)."
+msgstr "At least %d law passed in this government (you have %d)."
+
+msgid "Al menos %d leyes aprobadas en este gobierno (llevas %d)."
+msgstr "At least %d laws passed in this government (you have %d)."
+
+msgid "Al menos %d obra terminada en este gobierno (llevas %d)."
+msgstr "At least %d public work finished in this government (you have %d)."
+
+msgid "Al menos %d obras terminadas en este gobierno (llevas %d)."
+msgstr "At least %d public works finished in this government (you have %d)."
+
+msgid "Al terminar"
+msgstr "When it is done"
+
+msgid "Al último paso le falta una condición (lo dice la ficha): cúmplela y vuelve a intentarlo."
+msgstr "The last step is missing a condition (the card says which): meet it and try again."
+
+msgid "Antes termina %s."
+msgstr "First finish %s."
+
+msgid "Apoyo en el Congreso %s %%"
+msgstr "Support in Congress %s %%"
+
+msgid "Aprobación %s por semana"
+msgstr "Approval %s per week"
+
+msgid "Aprobación en las %d regiones con menos apoyo %s por semana"
+msgstr "Approval in the %d regions with the least support %s per week"
+
+msgid "Aprobación en las regiones %s por semana"
+msgstr "Approval in the regions %s per week"
+
+msgid "Aquí eliges qué tipo de gobierno quieres ser: un camino de cinco pasos y tres ramas abiertas. Un paso a la vez."
+msgstr "Here you choose what kind of government you want to be: a five-step path and three open branches. One step at a time."
+
+msgid "Aún no eliges camino: empieza el primer paso de uno de los cuatro."
+msgstr "You have not chosen a path yet: start the first step of one of the four."
+
+msgid "Aún sin paso en curso"
+msgstr "No step under way yet"
+
+msgid "Bloqueado"
+msgstr "Locked"
+
+msgid "Caja fiscal %s por semana"
+msgstr "Treasury %s per week"
+
+msgid "Caja fiscal de al menos %d (hoy %d)."
+msgstr "A treasury of at least %d (today %d)."
+
+msgid "Cambiar a %s"
+msgstr "Switch to %s"
+
+msgid "Cambiar de camino cuesta capital político: júntalo primero y vuelve a intentarlo."
+msgstr "Switching paths costs political capital: build it up first and try again."
+
+msgid "Cambiar de camino"
+msgstr "Switch path"
+
+msgid "Cambio de camino: %s sin avanzar."
+msgstr "Path switch: %s with no progress."
+
+msgid "Cercano a tu partido: cada paso toma %d %% menos semanas."
+msgstr "Close to your party: each step takes %d %% fewer weeks."
+
+msgid "Cerrado"
+msgstr "Closed"
+
+msgid "Cerrados: %s."
+msgstr "Closed: %s."
+
+msgid "Cierra «%s»: de los dos, solo uno."
+msgstr "Closes “%s”: only one of the two."
+
+msgid "Cohesión de al menos %d (hoy %d)."
+msgstr "Cohesion of at least %d (today %d)."
+
+msgid "Crear al menos %d empresa del Estado en este gobierno (llevas %d)."
+msgstr "Create at least %d state company in this government (you have %d)."
+
+msgid "Crear al menos %d empresas del Estado en este gobierno (llevas %d)."
+msgstr "Create at least %d state companies in this government (you have %d)."
+
+msgid "Crecimiento sobre lo normal (%s puntos; hoy %s)."
+msgstr "Growth above normal (%s points; today %s)."
+
+msgid "Cuesta"
+msgstr "Costs"
+
+msgid "Detener"
+msgstr "Stop"
+
+msgid "Detenido"
+msgstr "Stopped"
+
+msgid "Detuviste «%s»: su avance queda guardado."
+msgstr "You stopped “%s”: its progress is kept."
+
+msgid "Disponible"
+msgstr "Available"
+
+msgid "ELIGE TU CAMINO"
+msgstr "CHOOSE YOUR PATH"
+
+msgid "El Congreso insiste %d %% menos ante tus vetos"
+msgstr "Congress overrides your vetoes %d %% less often"
+
+msgid "El Tribunal Constitucional te da la razón %d %% más"
+msgstr "The Constitutional Court rules for you %d %% more often"
+
+msgid "Elegir este camino"
+msgstr "Choose this path"
+
+msgid "Elegir este paso fija tu camino: los otros tres se cierran. Puedes cambiar una vez por gobierno, con costo."
+msgstr "Choosing this step sets your path: the other three close. You can switch once per government, at a cost."
+
+msgid "Elige el próximo paso"
+msgstr "Choose the next step"
+
+msgid "Empezar"
+msgstr "Start"
+
+msgid "En Gabinete › Hoja de ruta eliges qué tipo de gobierno quieres ser: metas que toman semanas y cambian las reglas."
+msgstr "In Cabinet › Roadmap you choose what kind of government you want to be: goals that take weeks and change the rules."
+
+msgid "En curso"
+msgstr "Under way"
+
+msgid "En curso: «%s». Avanza cada semana que juegues."
+msgstr "Under way: “%s”. It moves forward every week you play."
+
+msgid "Ese camino no existe: elige uno de los cuatro de la hoja de ruta."
+msgstr "That path does not exist: choose one of the four on the roadmap."
+
+msgid "Ese paso no está en tu hoja de ruta: elige uno del árbol."
+msgstr "That step is not on your roadmap: choose one from the tree."
+
+msgid "Ese paso quedó cerrado porque elegiste otro camino u otro paso del mismo nivel. Sigue por el tuyo."
+msgstr "That step is closed because you chose another path or another step on the same level. Keep going on yours."
+
+msgid "Ese paso ya está en curso: sigue jugando semanas para terminarlo o detenlo para elegir otro."
+msgstr "That step is already under way: keep playing weeks to finish it, or stop it to choose another."
+
+msgid "Ese paso ya está terminado: elige el siguiente del árbol."
+msgstr "That step is already done: choose the next one in the tree."
+
+msgid "Falta capital"
+msgstr "Needs capital"
+
+msgid "Ganas"
+msgstr "You gain"
+
+msgid "Hecho"
+msgstr "Done"
+
+msgid "Hoja de ruta"
+msgstr "Roadmap"
+
+msgid "Hoja de ruta: %s, faltan %s"
+msgstr "Roadmap: %s, %s to go"
+
+msgid "Hoja de ruta: elige el próximo paso"
+msgstr "Roadmap: choose the next step"
+
+msgid "Huella de tus gobiernos anteriores: %s."
+msgstr "Legacy of your earlier governments: %s."
+
+msgid "Huella en tus gobiernos siguientes"
+msgstr "Legacy in your next governments"
+
+msgid "La hoja de ruta es del Chile de hoy: en esta época histórica no está. Usa las cartas y los eventos de la época."
+msgstr "The roadmap belongs to present-day Chile: it is not in this historical period. Use the cards and events of the period."
+
+msgid "La hoja de ruta se arma gobernando: vuelve cuando estés en La Moneda."
+msgstr "The roadmap is built while governing: come back when you are in La Moneda."
+
+msgid "La hoja de ruta todavía no se abre: espera unas semanas de gobierno (la pantalla dice desde cuándo)."
+msgstr "The roadmap is not open yet: wait a few weeks into your government (the screen says from when)."
+
+msgid "La oposición recurre al Tribunal Constitucional %d %% menos"
+msgstr "The opposition appeals to the Constitutional Court %d %% less often"
+
+msgid "La semana siguiente, una decisión."
+msgstr "The following week, a decision."
+
+msgid "Las cartas con riesgo salen mal %d %% menos"
+msgstr "Risky cards go wrong %d %% less often"
+
+msgid "Lejano a tu partido: cada paso terminado cuesta %s de cohesión."
+msgstr "Far from your party: each finished step costs %s cohesion."
+
+msgid "Llegan a tu mazo: %s"
+msgstr "Into your deck: %s"
+
+
+msgid "Los cuatro se excluyen: al empezar el primer paso de uno, los otros se cierran. Ninguno es el correcto."
+msgstr "The four exclude each other: when you start the first step of one, the others close. None of them is the right one."
+
+msgid "Los ministros fallan %d %% menos al delegar"
+msgstr "Ministers fail %d %% less often when you delegate"
+
+msgid "Los ministros fallan %d %% más al delegar"
+msgstr "Ministers fail %d %% more often when you delegate"
+
+msgid "Mientras dure tu gobierno"
+msgstr "For the rest of your government"
+
+msgid "Más desgaste: aprobación %s por semana"
+msgstr "More wear: approval %s per week"
+
+msgid "Nivel %d"
+msgstr "Level %d"
+
+msgid "No hay un paso en curso: elige uno del árbol para empezar."
+msgstr "There is no step under way: choose one from the tree to start."
+
+msgid "Obras %d %% más rápidas"
+msgstr "Public works %d %% faster"
+
+msgid "Obras de regiones %d %% más rápidas"
+msgstr "Regional public works %d %% faster"
+
+msgid "Para cualquier gobierno. No alcanza para todo: elige."
+msgstr "For any government. There is not time for everything: choose."
+
+msgid "Parte por la mitad con una cohesión de %s o más."
+msgstr "Starts halfway with cohesion of %s or more."
+
+msgid "Parte por la mitad si la caja fiscal está en %s o más."
+msgstr "Starts halfway if the treasury is at %s or more."
+
+msgid "Parte por la mitad si la economía crece %s puntos sobre lo normal."
+msgstr "Starts halfway if the economy grows %s points above normal."
+
+msgid "Parte por la mitad si ya aprobaste %s leyes en este gobierno."
+msgstr "Starts halfway if you have already passed %s laws in this government."
+
+msgid "Parte por la mitad si ya creaste %s empresas del Estado."
+msgstr "Starts halfway if you have already created %s state companies."
+
+msgid "Parte por la mitad si ya terminaste %s obras en este gobierno."
+msgstr "Starts halfway if you have already finished %s public works in this government."
+
+msgid "Pausado: con menos de %d de capital político no avanza. Vuelve solo cuando lo juntes."
+msgstr "Paused: with less than %d political capital it does not move. It resumes by itself once you build it up."
+
+msgid "Primer paso: %s"
+msgstr "First step: %s"
+
+msgid "Primero termina el paso anterior de ese camino o rama (lo dice la ficha)."
+msgstr "First finish the previous step of that path or branch (the card says which)."
+
+msgid "Qué falta"
+msgstr "What is missing"
+
+msgid "Qué tipo de gobierno quieres ser. Un paso a la vez: cada uno toma semanas, cuesta %s de capital por semana y, al terminar, cambia las reglas de tu gobierno."
+msgstr "What kind of government you want to be. One step at a time: each takes weeks, costs %s capital per week and, once done, changes the rules of your government."
+
+msgid "RAMAS ABIERTAS"
+msgstr "OPEN BRANCHES"
+
+msgid "Retomar"
+msgstr "Resume"
+
+msgid "Riesgo de ejecución %s por semana"
+msgstr "Execution risk %s per week"
+
+msgid "Ruta · %d sem"
+msgstr "Roadmap · %d wk"
+
+msgid "Ruta · pausa"
+msgstr "Roadmap · paused"
+
+msgid "Ruta"
+msgstr "Roadmap"
+
+msgid "Se abre en la semana %d de tu gobierno (faltan %s). Mientras, mira los caminos."
+msgstr "Opens in week %d of your government (%s to go). Meanwhile, look at the paths."
+
+msgid "Se abre en la semana %d de tu gobierno."
+msgstr "Opens in week %d of your government."
+
+msgid "Se puede una vez por gobierno. Cuesta %s de capital y %s de cohesión, y son %s sin avanzar. Los pasos de «%s» dejan de dar sus reglas."
+msgstr "Once per government. It costs %s capital and %s cohesion, and %s with no progress. The steps of “%s” stop giving their rules."
+
+msgid "Sin efecto desde que cambiaste de camino: %s."
+msgstr "No effect since you switched paths: %s."
+
+msgid "Sin efecto"
+msgstr "No effect"
+
+msgid "TU CAMINO"
+msgstr "YOUR PATH"
+
+msgid "Textos de ficción. Cifras ilustrativas."
+msgstr "Fictional texts. Illustrative figures."
+
+msgid "Titular: «%s» (aprobación %s)"
+msgstr "Headline: “%s” (approval %s)"
+
+msgid "Toca otra vez para cambiar a %s"
+msgstr "Tap again to switch to %s"
+
+msgid "Toma %s · cuesta %s de capital por semana mientras avanza."
+msgstr "Takes %s · costs %s capital per week while it moves."
+
+msgid "Ver el paso en curso"
+msgstr "See the step under way"
+
+msgid "Ver"
+msgstr "View"
+
+msgid "Ya cambiaste de camino en este gobierno: solo se puede una vez. Sigue por el que elegiste."
+msgstr "You already switched paths in this government: it can only be done once. Keep going on the one you chose."
+
+msgid "Ya lo cumples."
+msgstr "You already meet it."
+
+msgid "Ya vas por ese camino: elige otro si quieres cambiar."
+msgstr "You are already on that path: choose another one if you want to switch."
+
+msgid "o"
+msgstr "or"
+
+msgid "«%s» queda detenido, con su avance."
+msgstr "“%s” is stopped, with its progress kept."
+
 #: game/componentes/seccion_ciencia.gd:13
 msgid "Financia programas de investigación: al terminar desbloquean cartas y empujan la economía. %d a la vez; cancelar no devuelve lo gastado."
 msgstr "Fund research programs: when finished they unlock cards and boost the economy. %d at a time; canceling doesn't refund what was spent."
@@ -19441,6 +19798,219 @@ msgstr "when you handed over %s"
 msgid "Ninguna carta ni evento lo movió directo: cambió con la marcha del país."
 msgstr "No card or event moved it directly: it changed with the country's course."
 
+msgid "%d a favor de %d necesarios · %d en contra · %d ausentes."
+msgstr "%d in favour of %d needed · %d against · %d absent."
+
+msgid "%d de %d te son favorables. Ante un requerimiento, el Tribunal falla a tu favor %s."
+msgstr "%d of %d lean your way. When a challenge is filed, the Court rules for you %s."
+
+msgid "%s (%s)"
+msgstr "%s (%s)"
+
+msgid "%s (%s): %s"
+msgstr "%s (%s): %s"
+
+msgid "%s (%s)\n%s"
+msgstr "%s (%s)\n%s"
+
+msgid "%s te dará %s."
+msgstr "%s will give you %s."
+
+msgid "%s: %s\n+%s"
+msgstr "%s: %s\n+%s"
+
+msgid "%s; acuerdo del Senado (%s). Vacante por remoción, sin plazo."
+msgstr "%s; Senate approval (%s). Vacant after a removal, no deadline."
+
+msgid "%s\n%s · %s"
+msgstr "%s\n%s · %s"
+
+msgid "Antecedentes: %s"
+msgstr "Background check: %s"
+
+msgid "Asume: %s"
+msgstr "Takes office: %s"
+
+msgid "Cercano a tu gobierno"
+msgstr "Close to your government"
+
+msgid "Con el nuevo sistema de nombramientos la lista viene ordenada y, si vence el plazo, asume la primera persona."
+msgstr "Under the new appointments system the list comes ranked and, if the deadline passes, the first person takes the seat."
+
+msgid "Corregiste el decreto «%s»: rige en %s."
+msgstr "You corrected the decree «%s»: it takes effect in %s."
+
+msgid "Designaste la silla del Tribunal Constitucional."
+msgstr "You appointed the Constitutional Court seat."
+
+msgid "El Senado acaba de rechazar tu nombre y la Corte está completando la quina: espera unas semanas."
+msgstr "The Senate has just rejected your nominee and the Court is completing the shortlist: wait a few weeks."
+
+msgid "El Senado aprobó a %s"
+msgstr "The Senate confirmed %s"
+
+msgid "El Senado aprobó a %s: %d votos de %d."
+msgstr "The Senate confirmed %s: %d votes of %d."
+
+msgid "El Senado aprueba por dos tercios de sus miembros en ejercicio: %d de %d votos (%s)."
+msgstr "The Senate confirms by two thirds of its sitting members: %d of %d votes (%s)."
+
+msgid "El Senado rechazó a %s"
+msgstr "The Senate rejected %s"
+
+msgid "El Senado rechazó a %s: %d votos de %d."
+msgstr "The Senate rejected %s: %d votes of %d."
+
+msgid "El nuevo sistema de nombramientos prohíbe las reuniones privadas con candidatos: usa otra gestión."
+msgstr "The new appointments system forbids private meetings with candidates: use another move."
+
+msgid "Esa bancada no votaría por esta persona con esa oferta: intenta con otra bancada u otra oferta."
+msgstr "That caucus would not vote for this person with that offer: try another caucus or another offer."
+
+msgid "Ese cargo se nombra por la quina de la Corte Suprema: elige a una de las cinco personas en la hoja de la quina."
+msgstr "That post is filled from the Supreme Court's shortlist of five: choose one of them on the shortlist sheet."
+
+msgid "Faltó un voto"
+msgstr "One vote short"
+
+msgid "Favorable"
+msgstr "Leans your way"
+
+msgid "Ganaste %s."
+msgstr "You gained %s."
+
+msgid "Gestiones antes de votar: %d de %d."
+msgstr "Moves before the vote: %d of %d."
+
+msgid "Hecho: %s"
+msgstr "Done: %s"
+
+msgid "Independiente del gobierno"
+msgstr "Independent of the government"
+
+msgid "La Contraloría revisa tu decreto «%s»: responde arriba, en «Te toca responder»."
+msgstr "The Comptroller is reviewing your decree «%s»: answer above, under «Your turn to answer»."
+
+msgid "La Corte completa la quina: podrás proponer en %s."
+msgstr "The Court is completing the shortlist: you can nominate in %s."
+
+msgid "La pide %s"
+msgstr "Requested by %s"
+
+msgid "La reunión se filtró: la prensa habla de tráfico de influencias."
+msgstr "The meeting leaked: the press is talking about influence peddling."
+
+msgid "Mérito %d · independencia %d · cercanía %d"
+msgstr "Merit %d · independence %d · closeness %d"
+
+msgid "Ni cercano ni del todo independiente"
+msgstr "Neither close nor fully independent"
+
+msgid "No favorable"
+msgstr "Not your way"
+
+msgid "Nombrado por ti: %s"
+msgstr "Appointed by you: %s"
+
+msgid "Plazo para proponer: %s."
+msgstr "Deadline to nominate: %s."
+
+msgid "Por antigüedad"
+msgstr "By seniority"
+
+msgid "Presidente"
+msgstr "President"
+
+msgid "Primero propón a una persona de la quina."
+msgstr "First nominate someone from the shortlist."
+
+msgid "Proponer al Senado (%s)"
+msgstr "Nominate to the Senate (%s)"
+
+msgid "Propusiste a %s al Senado."
+msgstr "You nominated %s to the Senate."
+
+msgid "QUINA DE LA CORTE SUPREMA"
+msgstr "SUPREME COURT SHORTLIST"
+
+msgid "Quien ocupaba el cargo %s."
+msgstr "The previous holder %s."
+
+msgid "Regla real: art. 78 y art. 85 de la Constitución. Personas ficticias; votos, gestiones y efectos ilustrativos del juego."
+msgstr "Real rule: articles 78 and 85 of the Constitution. Fictional people; votes, moves and effects are illustrative."
+
+msgid "Regla real: art. 92 y art. 99 de la Constitución. La inclinación de cada silla y su efecto son ilustrativos del juego."
+msgstr "Real rule: articles 92 and 99 of the Constitution. Each seat's leaning and its effect are illustrative."
+
+msgid "Retirar el nombre (%s de capital)"
+msgstr "Withdraw the name (%s capital)"
+
+msgid "Retiraste el nombre. La Corte propone a otra persona."
+msgstr "You withdrew the name. The Court puts forward someone else."
+
+msgid "Sem. %d"
+msgstr "Wk %d"
+
+msgid "Suprema"
+msgstr "Supreme Court"
+
+msgid "TRIBUNAL CONSTITUCIONAL: LAS DIEZ SILLAS"
+msgstr "CONSTITUTIONAL COURT: THE TEN SEATS"
+
+msgid "TU CANDIDATURA"
+msgstr "YOUR NOMINEE"
+
+msgid "Te toca designar una silla (sin Senado). Quedan %s."
+msgstr "It is your turn to fill a seat (no Senate vote). %s left."
+
+msgid "Vacante: %s"
+msgstr "Vacancy: %s"
+
+msgid "Venció el plazo: la Corte reclama y cada semana cuesta aprobación (semana %d de %d)."
+msgstr "The deadline has passed: the Court complains and each week costs approval (week %d of %d)."
+
+msgid "Votar en el Senado"
+msgstr "Put it to the Senate"
+
+msgid "Votos esperados hoy: %d de %d necesarios · lo aprueba %s"
+msgstr "Expected votes today: %d of %d needed · confirmed %s"
+
+msgid "Ya hiciste esa gestión por esta persona: elige otra."
+msgstr "You already made that move for this person: choose another."
+
+msgid "Ya hiciste las dos gestiones que permite cada candidatura: ahora toca llevar el nombre a votación."
+msgstr "You already made the two moves each nomination allows: now put the name to a vote."
+
+msgid "Ya prometiste el próximo nombre a una bancada: cúmplelo antes de prometerlo otra vez."
+msgstr "You already promised the next name to a caucus: keep that promise before promising it again."
+
+msgid "Ya propusiste a alguien: vota o retira ese nombre antes de proponer otro."
+msgstr "You already nominated someone: put it to a vote or withdraw it before nominating another."
+
+msgid "igual que siempre"
+msgstr "as often as always"
+
+msgid "un %d %% menos seguido"
+msgstr "%d %% less often"
+
+msgid "un %d %% más seguido"
+msgstr "%d %% more often"
+
+msgid "TE TOCA RESPONDER"
+msgstr "YOUR TURN TO ANSWER"
+
+msgid "Quedan %s para responder."
+msgstr "%s left to answer."
+
+msgid "Respondiste."
+msgstr "You answered."
+
+msgid "Línea %s"
+msgstr "Line %s"
+
+msgid "Ver a detalle"
+msgstr "See it up close"
+
 msgid "Países y organismos"
 msgstr "Countries and organizations"
 
@@ -19626,6 +20196,21 @@ msgstr "Micronesia"
 
 msgid "Polinesia"
 msgstr "Polynesia"
+
+msgid "Hoja de ruta: «%s», completa"
+msgstr "Roadmap: «%s», completed"
+
+msgid "Hoja de ruta: «%s», %s"
+msgstr "Roadmap: «%s», %s"
+
+msgid "paso"
+msgstr "step"
+
+msgid "pasos"
+msgstr "steps"
+
+msgid "La huella de «%s» sigue en tus próximos gobiernos."
+msgstr "The mark of «%s» stays with your next governments."
 
 msgid "Ver la carta que sirve"
 msgstr "See the card that works"
