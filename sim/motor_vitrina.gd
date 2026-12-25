@@ -188,6 +188,23 @@ func _cobrar(m: MotorTurno, ocurridos: Array) -> void:
 		s["f"] = maxf(float(m.eventos.ritmo.cfg()["fichas_piso"]), float(s["f"]) - float(n) * float(_cfg()["fichas_por_pantalla"]))
 
 
+func se_nota(area: String) -> bool:
+	## ¿El área está en el tramo «Se nota» o más? Los hechos con fecha real de la vitrina salen como pantalla con decisión solo así.
+	return nivel(area) >= _umbral_subida()
+
+
+func sin_inversion(evt: Dictionary, ocurridos: Array[Dictionary]) -> bool:
+	## Hecho con fecha real de un área que no se nota (vitrina › sin_inversion): ocurre igual, pero llega como aviso breve sin efecto, que se
+	## agrega a `ocurridos`, en vez de la pantalla con decisión. Devuelve si lo agregó (false: no es de esa lista o su área se nota).
+	var tx: Variant = (_cfg().get("sin_inversion", {}) as Dictionary).get("textos", {}).get(String(evt.get("id", "")))
+	if tx == null or se_nota(String(evt.get("area", ""))):
+		return false
+	var av := _aviso(String(evt["id"]) + "_sin", tx, [])
+	av["hora"] = String(evt.get("hora_etiqueta", av["hora"]))
+	ocurridos.append(av)
+	return true
+
+
 func _umbral_subida() -> float:
 	## El tramo «se nota»: el tercero de la lista (olvidado, se las arregla, se nota, orgullo).
 	var tr: Array = _cfg()["nivel"]["tramos"]

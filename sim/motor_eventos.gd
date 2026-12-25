@@ -123,8 +123,8 @@ func procesar_semana() -> Array[Dictionary]:
 
 
 func _programado(evt: Dictionary, ocurridos: Array[Dictionary]) -> void:
-	if (_ref.get_ref() as MotorTurno).estado.ciclo > 1 and evt.has("meta") and evt["meta"].has("fecha_real"):
-		return  # los hitos con fecha real ocurren una sola vez (primer periodo)
+	if ((_ref.get_ref() as MotorTurno).estado.ciclo > 1 and evt.has("meta") and evt["meta"].has("fecha_real")) or (evt.has("area") and (_ref.get_ref() as MotorTurno).mod.vitrina.sin_inversion(evt, ocurridos)):
+		return  # los hitos con fecha real ocurren una sola vez (primer periodo); los de un área que no se nota llegan como aviso breve (vitrina)
 	ocurridos.append(aplicar_evento(MazoCampana.variante(_ref.get_ref() as MotorTurno, evt)))  # §R15: el evento fijo de campaña puede salir en otra versión
 
 
