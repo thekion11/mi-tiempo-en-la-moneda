@@ -194,6 +194,34 @@ func _muestra(datos: Dictionary, mu: Array) -> MotorTurno:
 	return m
 
 
+func _logros_epoca(datos: Dictionary, cond: Dictionary, m_aylwin: MotorTurno) -> void:
+	## R25: logros propios de cada época (filtro «escenarios» y tipo «final_evitado»).
+	var finales := {}
+	for l in LogrosEscenario.catalogo():
+		var c: Dictionary = l["condicion"]
+		for id in c.get("escenarios", []):
+			_check(EpocaModos.gobierno_del_escenario(String(id)) != "", "%s: «%s» es un gobierno de las épocas" % [l["id"], id])
+		if String(c["tipo"]) == "final_evitado":
+			finales[String(c["final"])] = c
+	_check(LogrosEscenario.cumple(m_aylwin, cond["esc_ep_transicion"]), "Aylwin con respaldo: «Transición con respaldo»")
+	_check(not LogrosEscenario.cumple(m_aylwin, cond["esc_ep_1958"]), "en 1990 no se da el logro de 1958-1970")
+	m_aylwin.estado.extra[EscenarioFinales.EXTRA] = ["golpe_1973"]
+	_check(not LogrosEscenario.cumple(m_aylwin, cond["esc_ep_1973"]), "el logro del golpe de 1973 solo vale en el gobierno de Allende")
+	var p := Epoca.cargar("allende_1970_1973")
+	var esc := Epoca.a_escenario(datos, p, "gob_allende_1970")
+	var finales_esc := EscenarioFinales.de(esc).map(func(f: Dictionary) -> String: return String(f["id"]))
+	_check(finales.has("golpe_1973") and finales_esc.has("golpe_1973"), "el escenario de Allende trae el final que el logro pide")
+	var c := EpocaModos.con_modo(esc, EpocaModos.JUGAR_COMO, EpocaModos.info(datos, p, "gob_allende_1970", esc))
+	var m := Partida.crear(datos, 61, _partido_como(datos, c, false))
+	_check(not LogrosEscenario.cumple(m, cond["esc_ep_1973"]), "sin evitar el golpe no hay «La democracia sigue»")
+	m.estado.extra[EscenarioFinales.EXTRA] = ["golpe_1973"]
+	_check(LogrosEscenario.cumple(m, cond["esc_ep_1973"]), "evitado el golpe: «La democracia sigue»")
+	var com: Dictionary = (m.estado.partido["escenario"] as Dictionary).duplicate(true)
+	com["id"] = "allende_copia"
+	m.estado.partido["escenario"] = com
+	_check(not LogrosEscenario.cumple(m, cond["esc_ep_1973"]), "una copia de la comunidad no da el logro de la época")
+
+
 func _logros(datos: Dictionary, m_fig: MotorTurno) -> void:
 	var cond := {}
 	for l in LogrosEscenario.catalogo():
@@ -210,6 +238,7 @@ func _logros(datos: Dictionary, m_fig: MotorTurno) -> void:
 		m.estado.resultado_final["aprobacion"] = float(datos["leyes"]["hemiciclo"]["umbral_victoria_presidencial"]) + 5.0
 	_check(LogrosEscenario.cumple(m_fig, cond["esc_historia"]) and not LogrosEscenario.cumple(m_fig, cond["esc_mejor"]), "una figura que gana: «Cambiaste la historia», no «Mejor que el original»")
 	_check(LogrosEscenario.cumple(m_gob, cond["esc_mejor"]) and not LogrosEscenario.cumple(m_gob, cond["esc_historia"]), "el gobernante: «Mejor que el original», no «Cambiaste la historia»")
+	_logros_epoca(datos, cond, m_gob)
 	var t := SeccionHistoria.resultado(m_fig)
 	_check(t.begins_with("Jugaste como " + EscenarioModos.nombre_jugador(m_fig.estado.partido)) and not t.contains("Gobernaste como"), "la pantalla final dice a quién jugaste: %s" % t)
 	var com: Dictionary = (m_fig.estado.partido["escenario"] as Dictionary).duplicate(true)
