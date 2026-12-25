@@ -19798,6 +19798,219 @@ msgstr "when you handed over %s"
 msgid "Ninguna carta ni evento lo movió directo: cambió con la marcha del país."
 msgstr "No card or event moved it directly: it changed with the country's course."
 
+msgid "%d a favor de %d necesarios · %d en contra · %d ausentes."
+msgstr "%d in favour of %d needed · %d against · %d absent."
+
+msgid "%d de %d te son favorables. Ante un requerimiento, el Tribunal falla a tu favor %s."
+msgstr "%d of %d lean your way. When a challenge is filed, the Court rules for you %s."
+
+msgid "%s (%s)"
+msgstr "%s (%s)"
+
+msgid "%s (%s): %s"
+msgstr "%s (%s): %s"
+
+msgid "%s (%s)\n%s"
+msgstr "%s (%s)\n%s"
+
+msgid "%s te dará %s."
+msgstr "%s will give you %s."
+
+msgid "%s: %s\n+%s"
+msgstr "%s: %s\n+%s"
+
+msgid "%s; acuerdo del Senado (%s). Vacante por remoción, sin plazo."
+msgstr "%s; Senate approval (%s). Vacant after a removal, no deadline."
+
+msgid "%s\n%s · %s"
+msgstr "%s\n%s · %s"
+
+msgid "Antecedentes: %s"
+msgstr "Background check: %s"
+
+msgid "Asume: %s"
+msgstr "Takes office: %s"
+
+msgid "Cercano a tu gobierno"
+msgstr "Close to your government"
+
+msgid "Con el nuevo sistema de nombramientos la lista viene ordenada y, si vence el plazo, asume la primera persona."
+msgstr "Under the new appointments system the list comes ranked and, if the deadline passes, the first person takes the seat."
+
+msgid "Corregiste el decreto «%s»: rige en %s."
+msgstr "You corrected the decree «%s»: it takes effect in %s."
+
+msgid "Designaste la silla del Tribunal Constitucional."
+msgstr "You appointed the Constitutional Court seat."
+
+msgid "El Senado acaba de rechazar tu nombre y la Corte está completando la quina: espera unas semanas."
+msgstr "The Senate has just rejected your nominee and the Court is completing the shortlist: wait a few weeks."
+
+msgid "El Senado aprobó a %s"
+msgstr "The Senate confirmed %s"
+
+msgid "El Senado aprobó a %s: %d votos de %d."
+msgstr "The Senate confirmed %s: %d votes of %d."
+
+msgid "El Senado aprueba por dos tercios de sus miembros en ejercicio: %d de %d votos (%s)."
+msgstr "The Senate confirms by two thirds of its sitting members: %d of %d votes (%s)."
+
+msgid "El Senado rechazó a %s"
+msgstr "The Senate rejected %s"
+
+msgid "El Senado rechazó a %s: %d votos de %d."
+msgstr "The Senate rejected %s: %d votes of %d."
+
+msgid "El nuevo sistema de nombramientos prohíbe las reuniones privadas con candidatos: usa otra gestión."
+msgstr "The new appointments system forbids private meetings with candidates: use another move."
+
+msgid "Esa bancada no votaría por esta persona con esa oferta: intenta con otra bancada u otra oferta."
+msgstr "That caucus would not vote for this person with that offer: try another caucus or another offer."
+
+msgid "Ese cargo se nombra por la quina de la Corte Suprema: elige a una de las cinco personas en la hoja de la quina."
+msgstr "That post is filled from the Supreme Court's shortlist of five: choose one of them on the shortlist sheet."
+
+msgid "Faltó un voto"
+msgstr "One vote short"
+
+msgid "Favorable"
+msgstr "Leans your way"
+
+msgid "Ganaste %s."
+msgstr "You gained %s."
+
+msgid "Gestiones antes de votar: %d de %d."
+msgstr "Moves before the vote: %d of %d."
+
+msgid "Hecho: %s"
+msgstr "Done: %s"
+
+msgid "Independiente del gobierno"
+msgstr "Independent of the government"
+
+msgid "La Contraloría revisa tu decreto «%s»: responde arriba, en «Te toca responder»."
+msgstr "The Comptroller is reviewing your decree «%s»: answer above, under «Your turn to answer»."
+
+msgid "La Corte completa la quina: podrás proponer en %s."
+msgstr "The Court is completing the shortlist: you can nominate in %s."
+
+msgid "La pide %s"
+msgstr "Requested by %s"
+
+msgid "La reunión se filtró: la prensa habla de tráfico de influencias."
+msgstr "The meeting leaked: the press is talking about influence peddling."
+
+msgid "Mérito %d · independencia %d · cercanía %d"
+msgstr "Merit %d · independence %d · closeness %d"
+
+msgid "Ni cercano ni del todo independiente"
+msgstr "Neither close nor fully independent"
+
+msgid "No favorable"
+msgstr "Not your way"
+
+msgid "Nombrado por ti: %s"
+msgstr "Appointed by you: %s"
+
+msgid "Plazo para proponer: %s."
+msgstr "Deadline to nominate: %s."
+
+msgid "Por antigüedad"
+msgstr "By seniority"
+
+msgid "Presidente"
+msgstr "President"
+
+msgid "Primero propón a una persona de la quina."
+msgstr "First nominate someone from the shortlist."
+
+msgid "Proponer al Senado (%s)"
+msgstr "Nominate to the Senate (%s)"
+
+msgid "Propusiste a %s al Senado."
+msgstr "You nominated %s to the Senate."
+
+msgid "QUINA DE LA CORTE SUPREMA"
+msgstr "SUPREME COURT SHORTLIST"
+
+msgid "Quien ocupaba el cargo %s."
+msgstr "The previous holder %s."
+
+msgid "Regla real: art. 78 y art. 85 de la Constitución. Personas ficticias; votos, gestiones y efectos ilustrativos del juego."
+msgstr "Real rule: articles 78 and 85 of the Constitution. Fictional people; votes, moves and effects are illustrative."
+
+msgid "Regla real: art. 92 y art. 99 de la Constitución. La inclinación de cada silla y su efecto son ilustrativos del juego."
+msgstr "Real rule: articles 92 and 99 of the Constitution. Each seat's leaning and its effect are illustrative."
+
+msgid "Retirar el nombre (%s de capital)"
+msgstr "Withdraw the name (%s capital)"
+
+msgid "Retiraste el nombre. La Corte propone a otra persona."
+msgstr "You withdrew the name. The Court puts forward someone else."
+
+msgid "Sem. %d"
+msgstr "Wk %d"
+
+msgid "Suprema"
+msgstr "Supreme Court"
+
+msgid "TRIBUNAL CONSTITUCIONAL: LAS DIEZ SILLAS"
+msgstr "CONSTITUTIONAL COURT: THE TEN SEATS"
+
+msgid "TU CANDIDATURA"
+msgstr "YOUR NOMINEE"
+
+msgid "Te toca designar una silla (sin Senado). Quedan %s."
+msgstr "It is your turn to fill a seat (no Senate vote). %s left."
+
+msgid "Vacante: %s"
+msgstr "Vacancy: %s"
+
+msgid "Venció el plazo: la Corte reclama y cada semana cuesta aprobación (semana %d de %d)."
+msgstr "The deadline has passed: the Court complains and each week costs approval (week %d of %d)."
+
+msgid "Votar en el Senado"
+msgstr "Put it to the Senate"
+
+msgid "Votos esperados hoy: %d de %d necesarios · lo aprueba %s"
+msgstr "Expected votes today: %d of %d needed · confirmed %s"
+
+msgid "Ya hiciste esa gestión por esta persona: elige otra."
+msgstr "You already made that move for this person: choose another."
+
+msgid "Ya hiciste las dos gestiones que permite cada candidatura: ahora toca llevar el nombre a votación."
+msgstr "You already made the two moves each nomination allows: now put the name to a vote."
+
+msgid "Ya prometiste el próximo nombre a una bancada: cúmplelo antes de prometerlo otra vez."
+msgstr "You already promised the next name to a caucus: keep that promise before promising it again."
+
+msgid "Ya propusiste a alguien: vota o retira ese nombre antes de proponer otro."
+msgstr "You already nominated someone: put it to a vote or withdraw it before nominating another."
+
+msgid "igual que siempre"
+msgstr "as often as always"
+
+msgid "un %d %% menos seguido"
+msgstr "%d %% less often"
+
+msgid "un %d %% más seguido"
+msgstr "%d %% more often"
+
+msgid "TE TOCA RESPONDER"
+msgstr "YOUR TURN TO ANSWER"
+
+msgid "Quedan %s para responder."
+msgstr "%s left to answer."
+
+msgid "Respondiste."
+msgstr "You answered."
+
+msgid "Línea %s"
+msgstr "Line %s"
+
+msgid "Ver a detalle"
+msgstr "See it up close"
+
 msgid "Países y organismos"
 msgstr "Countries and organizations"
 
