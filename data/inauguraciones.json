@@ -1,0 +1,933 @@
+{
+ "nota": "Inauguraciones con detalle (dueño, 23-dic-2026: «cuando un proyecto se inagura debemos ir a romper el liston o ver en una cinematica el proyecto a detalle, sobretodo el trasnporte publico»). Solo presentación: fuera de Datos.cargar_todo y de la huella, como empresas_perfil.json; lo lee game/componentes/familia_obra.gd. «si» y «no» son inicios de palabra en minúsculas y sin tildes (con «$» al final, la palabra entera); gana la primera familia que calza y, si ninguna calza, la que tenga el sector de la carta. Los proyectos SECTRA solo caen en familias con para_sectra (si no, «ruta»). por_propuesta manda para las obras del Comité (variante M: la de su base). Marcadores: {linea} {primera} {ultima} {estaciones_n} {region} {semanas} {retrasos}. Inglés en data/i18n/en/inauguraciones.json.",
+ "por_propuesta": {
+  "prop_metro_suroriente": {
+   "A": "metro_subterraneo",
+   "B": "metro_viaducto",
+   "C": "metro_subterraneo"
+  },
+  "prop_metro_norte": {
+   "A": "metro_subterraneo",
+   "B": "metro_viaducto",
+   "C": "metro_subterraneo"
+  },
+  "prop_tren_valparaiso": {
+   "A": "tren_rapido",
+   "B": "tren",
+   "C": "corredor_buses"
+  },
+  "prop_buses_maipu": {
+   "A": "corredor_buses",
+   "B": "corredor_buses",
+   "C": "corredor_buses"
+  },
+  "prop_tranvia_oriente": {
+   "A": "tranvia",
+   "B": "tranvia",
+   "C": "tranvia"
+  }
+ },
+ "orden_remates": [
+  "sobria",
+  "primer_tramo",
+  "apurada",
+  "promesa",
+  "retraso",
+  "a_tiempo"
+ ],
+ "remates": {
+  "sobria": "La obra queda en servicio.",
+  "primer_tramo": "Abre el primer tramo. El resto sigue en obra.",
+  "apurada": "Detrás de la lona todavía hay maestros trabajando.",
+  "promesa": "La prometiste en campaña. Hoy la gente se sube.",
+  "retraso": "Con {retrasos} de retraso, pero llegó.",
+  "a_tiempo": "A tiempo. Que quede en el acta."
+ },
+ "familias": [
+  {
+   "id": "gestion",
+   "nombre": "Servicio o programa",
+   "si": [
+    "recaudo",
+    "medio de pago",
+    "subsidio",
+    "senalizacion virtual",
+    "senalizacion ferroviaria",
+    "locomotoras",
+    "plan nacional",
+    "pnip",
+    "master plan",
+    "meta:",
+    "convenio de programacion minvu",
+    "cartera region"
+   ],
+   "no": [],
+   "sectores": [],
+   "cinematica": false,
+   "para_sectra": false,
+   "boton": "Ponerlo en marcha",
+   "corto": "Hoy no hay edificio que mostrar: hay algo que empieza a funcionar.",
+   "tomas": []
+  },
+  {
+   "id": "estudio",
+   "nombre": "Estudio o diseño",
+   "si": [
+    "estudio",
+    "diseno de"
+   ],
+   "no": [],
+   "sectores": [],
+   "cinematica": false,
+   "para_sectra": false,
+   "boton": "Recibir el estudio",
+   "corto": "Todavía no hay obra: hay un estudio terminado, que ya es algo.",
+   "tomas": []
+  },
+  {
+   "id": "cementerio",
+   "nombre": "Cementerio",
+   "si": [
+    "cementerio"
+   ],
+   "no": [],
+   "sectores": [],
+   "cinematica": false,
+   "para_sectra": false,
+   "sobria": true,
+   "boton": "Abrir el portón",
+   "corto": "El recinto queda abierto.",
+   "tomas": []
+  },
+  {
+   "id": "metro_viaducto",
+   "nombre": "Metro en viaducto",
+   "si": [
+    "viaducto"
+   ],
+   "no": [
+    "ferroviario"
+   ],
+   "sectores": [],
+   "cinematica": true,
+   "para_sectra": true,
+   "boton": "Cortar la cinta",
+   "corto": "{linea} ya corre sobre la calle.",
+   "tomas": [
+    {
+     "desde": 0,
+     "hasta": 0.18,
+     "camara": "pilar",
+     "texto": "{linea}: {semanas} de obra sobre la calle."
+    },
+    {
+     "desde": 0.18,
+     "hasta": 0.4,
+     "camara": "anden_elevado",
+     "texto": "{primera} abre sus puertas.",
+     "sin_estaciones": "La primera estación abre sus puertas."
+    },
+    {
+     "desde": 0.4,
+     "hasta": 0.7,
+     "camara": "costado_tren",
+     "texto": "{estaciones_n} estaciones, y la ciudad desde arriba.",
+     "sin_estaciones": "La ciudad, por fin, desde arriba."
+    },
+    {
+     "desde": 0.7,
+     "hasta": 0.88,
+     "camara": "ventana",
+     "texto": "Desde algunos balcones, el tren ahora saluda."
+    },
+    {
+     "desde": 0.88,
+     "hasta": 1,
+     "camara": "aerea",
+     "texto": "Próxima estación: {ultima}.",
+     "sin_estaciones": "Próxima estación: la que sigue."
+    }
+   ]
+  },
+  {
+   "id": "metro_subterraneo",
+   "nombre": "Metro subterráneo",
+   "si": [
+    "metro$"
+   ],
+   "no": [
+    "av. del ferrocarril"
+   ],
+   "sectores": [
+    "metro"
+   ],
+   "cinematica": true,
+   "para_sectra": true,
+   "boton": "Cortar la cinta",
+   "corto": "{linea} ya lleva pasajeros.",
+   "tomas": [
+    {
+     "desde": 0,
+     "hasta": 0.18,
+     "camara": "escalera",
+     "texto": "{linea}: {semanas} de obra bajo tus pies."
+    },
+    {
+     "desde": 0.18,
+     "hasta": 0.4,
+     "camara": "anden_luces",
+     "texto": "Se encienden las luces de {primera}.",
+     "sin_estaciones": "Se encienden las luces del andén."
+    },
+    {
+     "desde": 0.4,
+     "hasta": 0.6,
+     "camara": "tren_entra",
+     "texto": "Llega el primer tren con pasajeros."
+    },
+    {
+     "desde": 0.6,
+     "hasta": 0.85,
+     "camara": "tunel",
+     "texto": "{estaciones_n} estaciones, de {primera} a {ultima}.",
+     "sin_estaciones": "Lo que era una hora de taco, ahora es un túnel."
+    },
+    {
+     "desde": 0.85,
+     "hasta": 1,
+     "camara": "mapa",
+     "texto": "Alguien ya pregunta cuándo la extienden."
+    }
+   ]
+  },
+  {
+   "id": "teleferico",
+   "nombre": "Teleférico",
+   "si": [
+    "teleferic"
+   ],
+   "no": [],
+   "sectores": [],
+   "cinematica": true,
+   "para_sectra": true,
+   "boton": "Cortar la cinta",
+   "corto": "Las cabinas ya suben.",
+   "tomas": [
+    {
+     "desde": 0,
+     "hasta": 0.25,
+     "camara": "base",
+     "texto": "Sale la primera cabina."
+    },
+    {
+     "desde": 0.25,
+     "hasta": 0.65,
+     "camara": "cabina",
+     "texto": "La subida que tomaba media tarde, ahora por el aire."
+    },
+    {
+     "desde": 0.65,
+     "hasta": 1,
+     "camara": "aerea",
+     "texto": "Arriba del cerro, el centro queda más cerca."
+    }
+   ]
+  },
+  {
+   "id": "ascensor",
+   "nombre": "Ascensor urbano",
+   "si": [
+    "ascensores"
+   ],
+   "no": [],
+   "sectores": [],
+   "cinematica": true,
+   "para_sectra": true,
+   "boton": "Cortar la cinta",
+   "corto": "Los ascensores ya funcionan.",
+   "tomas": [
+    {
+     "desde": 0,
+     "hasta": 0.5,
+     "camara": "carros",
+     "texto": "Sube uno, baja el otro. Así de simple, y tomó {semanas}."
+    },
+    {
+     "desde": 0.5,
+     "hasta": 1,
+     "camara": "mirador",
+     "texto": "Las rodillas del barrio agradecen."
+    }
+   ]
+  },
+  {
+   "id": "tranvia",
+   "nombre": "Tranvía",
+   "si": [
+    "tranvia"
+   ],
+   "no": [],
+   "sectores": [],
+   "cinematica": true,
+   "para_sectra": true,
+   "boton": "Cortar la cinta",
+   "corto": "El tranvía ya pasa por su calle.",
+   "tomas": [
+    {
+     "desde": 0,
+     "hasta": 0.22,
+     "camara": "riel",
+     "texto": "Rieles nuevos en una calle conocida."
+    },
+    {
+     "desde": 0.22,
+     "hasta": 0.45,
+     "camara": "puerta",
+     "texto": "Sin escalones: sube quien quiera subir."
+    },
+    {
+     "desde": 0.45,
+     "hasta": 0.8,
+     "camara": "arboles",
+     "texto": "{estaciones_n} paradas, de {primera} a {ultima}.",
+     "sin_estaciones": "Parada por parada, la calle cambia de ritmo."
+    },
+    {
+     "desde": 0.8,
+     "hasta": 1,
+     "camara": "cruce",
+     "texto": "Los autos esperan. Por una vez."
+    }
+   ]
+  },
+  {
+   "id": "tren_rapido",
+   "nombre": "Tren rápido",
+   "si": [
+    "alta velocidad",
+    "tren rapido"
+   ],
+   "no": [
+    "bus rapido"
+   ],
+   "sectores": [],
+   "cinematica": true,
+   "para_sectra": true,
+   "boton": "Cortar la cinta",
+   "corto": "El tren rápido ya lleva pasajeros.",
+   "tomas": [
+    {
+     "desde": 0,
+     "hasta": 0.18,
+     "camara": "reloj",
+     "texto": "{primera}. Sale a la hora.",
+     "sin_estaciones": "Andén lleno. Sale a la hora."
+    },
+    {
+     "desde": 0.18,
+     "hasta": 0.45,
+     "camara": "valle",
+     "texto": "El valle pasa por la ventana."
+    },
+    {
+     "desde": 0.45,
+     "hasta": 0.72,
+     "camara": "tunel_mar",
+     "texto": "Un túnel, y del otro lado, el mar."
+    },
+    {
+     "desde": 0.72,
+     "hasta": 1,
+     "camara": "llegada",
+     "texto": "{ultima}. La promesa más repetida llegó al andén.",
+     "sin_estaciones": "La promesa más repetida llegó al andén."
+    }
+   ]
+  },
+  {
+   "id": "terminal_buses",
+   "nombre": "Terminal de buses",
+   "si": [
+    "terminal regional de buses",
+    "rodoviario",
+    "terminal de buses",
+    "electrolinera"
+   ],
+   "no": [],
+   "sectores": [],
+   "cinematica": true,
+   "para_sectra": true,
+   "boton": "Cortar la cinta",
+   "corto": "El terminal nuevo ya recibe buses.",
+   "tomas": [
+    {
+     "desde": 0,
+     "hasta": 0.5,
+     "camara": "tablero",
+     "texto": "Primera salida del nuevo terminal."
+    },
+    {
+     "desde": 0.5,
+     "hasta": 1,
+     "camara": "salidas",
+     "texto": "Techo, baño y horario: lujo de provincia."
+    }
+   ]
+  },
+  {
+   "id": "corredor_buses",
+   "nombre": "Corredor de buses",
+   "si": [
+    "corredor de buses",
+    "corredor segregado",
+    "corredor mixto",
+    "bus rapido",
+    "transporte publico",
+    "paseo bandera",
+    "eje bandera",
+    "eje de movilidad",
+    "pistas solo-bus",
+    "solo bus",
+    "corredor "
+   ],
+   "no": [
+    "licitacion",
+    "buses electricos para",
+    "subsidio",
+    "corredor vial"
+   ],
+   "sectores": [],
+   "cinematica": true,
+   "para_sectra": true,
+   "boton": "Cortar la cinta",
+   "corto": "Los buses ya tienen su propia pista.",
+   "tomas": [
+    {
+     "desde": 0,
+     "hasta": 0.25,
+     "camara": "taco",
+     "texto": "El taco sigue ahí. El bus, no."
+    },
+    {
+     "desde": 0.25,
+     "hasta": 0.5,
+     "camara": "paradero",
+     "texto": "Se paga antes y se sube por todas las puertas."
+    },
+    {
+     "desde": 0.5,
+     "hasta": 0.82,
+     "camara": "sigue_bus",
+     "texto": "De {primera} a {ultima} sin pelear la pista.",
+     "sin_estaciones": "El recorrido completo sin pelear la pista."
+    },
+    {
+     "desde": 0.82,
+     "hasta": 1,
+     "camara": "aerea",
+     "texto": "La vecina llegó antes que la excusa."
+    }
+   ]
+  },
+  {
+   "id": "buses_electricos",
+   "nombre": "Flota de buses eléctricos",
+   "si": [
+    "bus$",
+    "buses$"
+   ],
+   "no": [],
+   "sectores": [],
+   "cinematica": true,
+   "para_sectra": true,
+   "boton": "Dar el primer viaje",
+   "corto": "Buses nuevos en {region}.",
+   "tomas": [
+    {
+     "desde": 0,
+     "hasta": 0.3,
+     "camara": "electroterminal",
+     "texto": "La flota pasó la noche cargando."
+    },
+    {
+     "desde": 0.3,
+     "hasta": 0.65,
+     "camara": "salida",
+     "texto": "Salen a la calle los buses nuevos de {region}."
+    },
+    {
+     "desde": 0.65,
+     "hasta": 1,
+     "camara": "paradero",
+     "texto": "Tan silencioso que casi se pasa."
+    }
+   ]
+  },
+  {
+   "id": "tren",
+   "nombre": "Tren de pasajeros",
+   "si": [
+    "tren",
+    "trenes",
+    "biotren",
+    "ferroviario de pasajeros",
+    "ramal",
+    "ferrocarril"
+   ],
+   "no": [
+    "av. del ferrocarril",
+    "locomotoras",
+    "plataforma logistica"
+   ],
+   "sectores": [
+    "ferrocarriles"
+   ],
+   "cinematica": true,
+   "para_sectra": true,
+   "boton": "Cortar la cinta",
+   "corto": "El tren ya corre en {region}.",
+   "tomas": [
+    {
+     "desde": 0,
+     "hasta": 0.25,
+     "camara": "anden",
+     "texto": "Entra al andén el primer tren."
+    },
+    {
+     "desde": 0.25,
+     "hasta": 0.65,
+     "camara": "casas",
+     "texto": "{semanas} de obra para llegar a este viaje."
+    },
+    {
+     "desde": 0.65,
+     "hasta": 1,
+     "camara": "aleja",
+     "texto": "El que iba de pie en la micro hoy va sentado."
+    }
+   ]
+  },
+  {
+   "id": "barcaza",
+   "nombre": "Barcaza o conexión marítima",
+   "si": [
+    "barcaza",
+    "transbordador"
+   ],
+   "no": [],
+   "sectores": [],
+   "cinematica": true,
+   "para_sectra": true,
+   "boton": "Dar el primer viaje",
+   "corto": "La barcaza ya cruza.",
+   "tomas": [
+    {
+     "desde": 0,
+     "hasta": 0.5,
+     "camara": "rampa",
+     "texto": "Primer cruce. El camión de los abarrotes va adelante."
+    },
+    {
+     "desde": 0.5,
+     "hasta": 1,
+     "camara": "niebla",
+     "texto": "La otra orilla queda igual de lejos, pero ahora hay cómo llegar."
+    }
+   ]
+  },
+  {
+   "id": "ciclovia",
+   "nombre": "Ciclovía",
+   "si": [
+    "ciclovia"
+   ],
+   "no": [],
+   "sectores": [],
+   "cinematica": true,
+   "para_sectra": true,
+   "boton": "Cortar la cinta",
+   "corto": "La ciclovía ya está abierta.",
+   "tomas": [
+    {
+     "desde": 0,
+     "hasta": 0.5,
+     "camara": "manubrio",
+     "texto": "Una pista que no termina en un poste."
+    },
+    {
+     "desde": 0.5,
+     "hasta": 1,
+     "camara": "aerea",
+     "texto": "Abierta, a puro pedal."
+    }
+   ]
+  },
+  {
+   "id": "carcel",
+   "nombre": "Recinto penitenciario",
+   "si": [
+    "carcel",
+    "penitenciari"
+   ],
+   "no": [],
+   "sectores": [],
+   "cinematica": false,
+   "para_sectra": false,
+   "boton": "Abrir el recinto",
+   "corto": "Nadie quiere estrenarlo, pero todos lo pedían.",
+   "tomas": []
+  },
+  {
+   "id": "deporte",
+   "nombre": "Recinto deportivo",
+   "si": [
+    "estadio",
+    "gimnasio",
+    "polideportivo",
+    "velodromo",
+    "piscina",
+    "cancha",
+    "multicancha"
+   ],
+   "no": [],
+   "sectores": [
+    "deporte"
+   ],
+   "cinematica": false,
+   "para_sectra": false,
+   "boton": "Cortar la cinta",
+   "corto": "Se prenden las torres de luz y entra el primer equipo.",
+   "tomas": []
+  },
+  {
+   "id": "cultura",
+   "nombre": "Espacio cultural",
+   "si": [
+    "museo",
+    "centro cultural",
+    "teatro",
+    "biblioteca",
+    "gam$",
+    "gabriela mistral etapa",
+    "centro de convenciones",
+    "patrimoni"
+   ],
+   "no": [],
+   "sectores": [
+    "cultura"
+   ],
+   "cinematica": false,
+   "para_sectra": false,
+   "boton": "Cortar la cinta",
+   "corto": "La primera función es gratis. La segunda, ya veremos.",
+   "tomas": []
+  },
+  {
+   "id": "hospital",
+   "nombre": "Hospital o centro de salud",
+   "si": [
+    "hospital",
+    "oncolog",
+    "estimulacion temprana",
+    "cesfam",
+    "cecosf",
+    "sapu",
+    "consultorio",
+    "centro de salud",
+    "instituto nacional del cancer",
+    "posta$"
+   ],
+   "no": [
+    "embalse"
+   ],
+   "sectores": [
+    "salud"
+   ],
+   "cinematica": false,
+   "para_sectra": false,
+   "boton": "Abrir las puertas",
+   "corto": "Se atiende al primer paciente.",
+   "tomas": []
+  },
+  {
+   "id": "escuela",
+   "nombre": "Escuela, liceo o jardín",
+   "si": [
+    "escuela",
+    "escuelas",
+    "liceo",
+    "jardin infantil",
+    "colegio",
+    "universidad",
+    "sala cuna"
+   ],
+   "no": [
+    "escuela de carabineros",
+    "escuela de formacion"
+   ],
+   "sectores": [
+    "educacion"
+   ],
+   "cinematica": false,
+   "para_sectra": false,
+   "boton": "Tocar la campana",
+   "corto": "Suena la campana por primera vez.",
+   "tomas": []
+  },
+  {
+   "id": "aeropuerto",
+   "nombre": "Aeropuerto o aeródromo",
+   "si": [
+    "aeropuerto",
+    "aerodromo",
+    "aeroportuaria"
+   ],
+   "no": [],
+   "sectores": [
+    "aeropuertos"
+   ],
+   "cinematica": false,
+   "para_sectra": false,
+   "boton": "Cortar la cinta",
+   "corto": "Aterriza el primer vuelo. El café del terminal ya está caro.",
+   "tomas": []
+  },
+  {
+   "id": "puerto",
+   "nombre": "Puerto, caleta o borde costero",
+   "si": [
+    "plataforma logistica",
+    "puerto exterior",
+    "portuari",
+    "caleta",
+    "borde costero",
+    "borde lacustre",
+    "molo",
+    "terminal cerros"
+   ],
+   "no": [],
+   "sectores": [
+    "puertos"
+   ],
+   "cinematica": false,
+   "para_sectra": false,
+   "boton": "Cortar la cinta",
+   "corto": "Atraca la primera embarcación.",
+   "tomas": []
+  },
+  {
+   "id": "tunel",
+   "nombre": "Túnel",
+   "si": [
+    "tunel"
+   ],
+   "no": [],
+   "sectores": [],
+   "cinematica": false,
+   "para_sectra": true,
+   "boton": "Cortar la cinta",
+   "corto": "Se ve luz al final. Esta vez es literal.",
+   "tomas": []
+  },
+  {
+   "id": "puente",
+   "nombre": "Puente",
+   "si": [
+    "puente",
+    "puentes",
+    "viaducto ferroviario"
+   ],
+   "no": [
+    "puente alto"
+   ],
+   "sectores": [],
+   "cinematica": false,
+   "para_sectra": true,
+   "boton": "Cruzar primero",
+   "corto": "La otra orilla queda ahora a un par de minutos.",
+   "tomas": []
+  },
+  {
+   "id": "agua",
+   "nombre": "Agua, riego y embalses",
+   "si": [
+    "embalse",
+    "embalses",
+    "riego",
+    "desaladora",
+    "desalinizadora",
+    "apr$",
+    "agua potable",
+    "alcantarillado",
+    "colector",
+    "sanitari",
+    "defensas fluviales",
+    "aguas lluvia"
+   ],
+   "no": [],
+   "sectores": [
+    "agua"
+   ],
+   "cinematica": false,
+   "para_sectra": false,
+   "boton": "Abrir la llave",
+   "corto": "Se abre la llave y sale agua. Parece poco, hasta que falta.",
+   "tomas": []
+  },
+  {
+   "id": "energia",
+   "nombre": "Energía",
+   "si": [
+    "solar",
+    "eolico",
+    "s/e",
+    "subestacion",
+    "linea 2x",
+    "bess",
+    "hidrogeno",
+    "electrificacion",
+    "almacenamiento de energia"
+   ],
+   "no": [],
+   "sectores": [
+    "energia"
+   ],
+   "cinematica": false,
+   "para_sectra": false,
+   "boton": "Dar la energía",
+   "corto": "Se prende una luz que no estaba en el mapa.",
+   "tomas": []
+  },
+  {
+   "id": "parque",
+   "nombre": "Parque o plaza",
+   "si": [
+    "parque",
+    "plaza",
+    "areas verdes"
+   ],
+   "no": [
+    "parque eolico",
+    "parque solar",
+    "parque metropolitano cerro"
+   ],
+   "sectores": [],
+   "cinematica": false,
+   "para_sectra": false,
+   "boton": "Cortar la cinta",
+   "corto": "Los árboles darán sombra en diez años. La banca, desde hoy.",
+   "tomas": []
+  },
+  {
+   "id": "vivienda",
+   "nombre": "Viviendas y barrios",
+   "si": [
+    "vivienda",
+    "viviendas",
+    "condominio",
+    "habitacional",
+    "barrio",
+    "barrios",
+    "urbanizacion",
+    "macrourbanizacion"
+   ],
+   "no": [],
+   "sectores": [
+    "vivienda_urbana"
+   ],
+   "cinematica": false,
+   "para_sectra": false,
+   "boton": "Entregar las llaves",
+   "corto": "Se entrega la primera llave.",
+   "tomas": []
+  },
+  {
+   "id": "seguridad",
+   "nombre": "Cuartel o servicio de emergencia",
+   "si": [
+    "cuartel",
+    "comisaria",
+    "subcomisaria",
+    "bomberos",
+    "pdi",
+    "policial",
+    "escuela de carabineros",
+    "escuela de formacion",
+    "medico legal"
+   ],
+   "no": [],
+   "sectores": [
+    "seguridad"
+   ],
+   "cinematica": false,
+   "para_sectra": false,
+   "boton": "Cortar la cinta",
+   "corto": "El portón abre. La guardia parte esta noche.",
+   "tomas": []
+  },
+  {
+   "id": "ruta",
+   "nombre": "Ruta, calle o autopista",
+   "si": [
+    "ruta",
+    "autopista",
+    "orbital",
+    "circunvalacion",
+    "acceso",
+    "avenida",
+    "av.",
+    "calle",
+    "camino",
+    "costanera",
+    "par vial",
+    "conexion vial",
+    "bypass"
+   ],
+   "no": [],
+   "sectores": [
+    "vial",
+    "sectra",
+    "plan_nacional",
+    "otros"
+   ],
+   "cinematica": false,
+   "para_sectra": true,
+   "boton": "Abrir el paso",
+   "corto": "Pasa el primer auto. El primer taco, un poco después.",
+   "tomas": []
+  },
+  {
+   "id": "edificio",
+   "nombre": "Edificio público",
+   "si": [
+    "edificio consistorial",
+    "edificio",
+    "mercado",
+    "juzgado",
+    "centro de justicia",
+    "complejo fronterizo"
+   ],
+   "no": [],
+   "sectores": [
+    "edificacion"
+   ],
+   "cinematica": false,
+   "para_sectra": false,
+   "boton": "Abrir las puertas",
+   "corto": "La primera fila se formó antes de abrir.",
+   "tomas": []
+  },
+  {
+   "id": "generica",
+   "nombre": "Obra pública",
+   "si": [],
+   "no": [],
+   "sectores": [],
+   "cinematica": false,
+   "para_sectra": true,
+   "boton": "Cortar la cinta",
+   "corto": "La obra ya está en uso.",
+   "tomas": []
+  }
+ ]
+}
