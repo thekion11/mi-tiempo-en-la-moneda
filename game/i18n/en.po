@@ -20005,6 +20005,12 @@ msgstr "%s left to answer."
 msgid "Respondiste."
 msgstr "You answered."
 
+msgid "Línea %s"
+msgstr "Line %s"
+
+msgid "Ver a detalle"
+msgstr "See it up close"
+
 msgid "Países y organismos"
 msgstr "Countries and organizations"
 

@@ -170,3 +170,29 @@ static func lugar(m: MotorTurno, x: Dictionary) -> String:
 static func nombre_puesto(m: MotorTurno, id: String, k: int, propio: String) -> String:
 	## El nombre que quedó en un lugar: el de la lista o el que escribió el jugador.
 	return con_nombre(String(m.mod.ciudadanos.ficha("nombres", id)["opciones"][k]["texto"])) if k >= 0 else propio
+
+
+static func nombre_de_obra(m: MotorTurno, obra: Dictionary) -> String:
+	## El nombre que quedó para el lugar que esta obra levanta (cartas ciudadanas, «nombres»): la primera obra de una de las familias del
+	## lugar (data/voz_ciudadana.json › nombres › familias) que se terminó en su región desde que se nombró. "" si no le toca ninguno.
+	var reg := String(obra.get("region", ""))
+	if reg == "" or not m.mod.ciudadanos.activo():
+		return ""
+	var e := m.estado
+	var base := e.dias_carrera / e.dias_por_turno  # el registro cuenta semanas del periodo; los nombres, semanas de la carrera
+	var por_id := {}
+	for o in e.obras_terminadas:
+		por_id[String(o["id"])] = o
+	for x in VozCiudadanaLectura.nombres(m, reg):
+		var fams: Array = m.mod.ciudadanos.ficha("nombres", String(x["id"])).get("familias", [])
+		if not fams.has(FamiliaObra.de(obra, m)):
+			continue
+		for i in m.mod.reg_idx.posiciones(e.registro_acciones, "obra_terminada"):
+			var a: Dictionary = e.registro_acciones[i]
+			var o: Dictionary = por_id.get(String(a["detalle"].get("obra", "")), {})
+			if base + int(a["turno"]) < int(x["sem"]) or o.is_empty() or String(o.get("region", "")) != reg or not fams.has(FamiliaObra.de(o, m)):
+				continue
+			if String(o["id"]) == String(obra.get("id", "")):
+				return nombre_puesto(m, String(x["id"]), int(x["k"]), String(x["nombre"]))
+			break  # el nombre ya lo lleva otra obra
+	return ""
