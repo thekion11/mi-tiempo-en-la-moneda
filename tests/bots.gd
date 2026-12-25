@@ -82,8 +82,7 @@ static func _prob_ley(motor: MotorTurno, tipo_ley: String) -> float:
 
 
 static func _sala_mejor(motor: MotorTurno, act: Dictionary, libres: Array[int]) -> int:
-	## §R7: en la sala de crisis el bot no conoce la calidad de cada opción (el jugador tampoco la ve): elige la de mejor efecto
-	## inmediato a la vista, más lo que anuncia su eco. Antes elegía la primera, que en los datos siempre es la mejor.
+	## §R7: en la sala de crisis el bot no ve la calidad de cada opción: elige el mejor efecto a la vista más su eco (antes, la primera).
 	var ops: Array = motor.mod.sala.tipo(String(act["tipo"]))["etapas"][int(act["etapa"])]["opciones"]
 	var mejor := libres[0]
 	var mejor_v := -1.0e9
@@ -170,8 +169,8 @@ static func _internos(motor: MotorTurno) -> void:
 	if est.ind("capital") >= RESERVA_METAS:
 		var metas := motor.movimientos.metas_disponibles()
 		metas.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["costo_mov"]) < int(b["costo_mov"]))
-		if not metas.is_empty():
-			motor.buscar_meta(String(metas[0]["id"]))
+		for mt in metas.slice(0, 1):  # la más barata
+			motor.buscar_meta(String(mt["id"]))
 	if est.ind("capital") < RESERVA_CAPITAL:
 		return  # R1-equilibrio: los internos cuestan capital; el jugador competente no lo gasta por debajo de su reserva (el Congreso lo pide)
 	if est.ind("riesgo_ejecucion") > 30.0:
