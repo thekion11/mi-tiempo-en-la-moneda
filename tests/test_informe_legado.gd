@@ -36,7 +36,35 @@ func _correr() -> void:
 	_check(int(b.get("ciclo", -1)) == e.ciclo, "la bitácora es del periodo en curso")
 	_check((b.get("p", []) as Array).size() == 3, "una foto al asumir y una cada %d semanas (hay %d)" % [int(cfg["cada_semanas"]), (b.get("p", []) as Array).size()])
 	_check((b["e0"] as Dictionary).has("pobreza"), "guarda los valores económicos y sociales al asumir")
-	e.extra["indices_sociales"] = {"indice_prueba": 7.5}
+	# Índices sociales (docs/INDICES_SOCIALES.md, #282): los ocho entran al informe con su área, al asumir y al entregar, y lo que los movió.
+	var inf0 := BitacoraLegado.informe(m)
+	var soc_ids: Array = []
+	for d in datos["leyes"]["indices_sociales"]["indices"]:
+		soc_ids.append(String(d["id"]))
+	var b0: Dictionary = b["p"][0]["v"]
+	var con_motor := 0
+	var reales: Dictionary = Datos.leer_json("res://data/indicadores_reales.json")["indicadores"]
+	for f in inf0["indices"]:
+		if not soc_ids.has(String(f["id"])):
+			continue
+		soc_ids.erase(String(f["id"]))
+		var id := String(f["id"])
+		_check(String(f["area"]) == {"economico": "economica"}.get(String(reales[id]["area"]), String(reales[id]["area"])), "«%s» va en el área de su ficha (%s)" % [id, f["area"]])
+		_check(is_equal_approx(float(f["fin"]), m.mod.indices.valor(id)), "«%s» al entregar es su valor de hoy" % id)
+		_check(absf(float(f["inicio"]) - float(b0.get(id, -999.0))) < 0.0001, "«%s» al asumir es el de la primera foto (%s y %s)" % [id, f["inicio"], b0.get(id)])
+		con_motor += 1 if not ((f["suben"] as Array).is_empty() and (f["bajan"] as Array).is_empty()) else 0
+	_check(soc_ids.is_empty(), "el informe trae los ocho índices sociales (faltan %s)" % [soc_ids])
+	_check(con_motor >= 4, "las cartas del bot explican al menos cuatro índices sociales (%d)" % con_motor)
+	var st_i: Dictionary = e.extra.get(MotorIndices.CLAVE, {})  # con la foto de MotorIndices al asumir (partida real), parte de ella
+	var guard_ini: Variant = st_i.get("inicio", {})
+	st_i["inicio"] = {"ciclo": e.ciclo, "v": {"gini": 0.5}}
+	for f in BitacoraLegado.informe(m)["indices"]:
+		if String(f["id"]) == "gini":
+			_check(is_equal_approx(float(f["inicio"]), 0.5) and float((f["serie"] as Array)[0]) == 0.5, "el gini parte de la foto de MotorIndices al asumir")
+	st_i["inicio"] = guard_ini
+	var soc0: Dictionary = (e.extra.get("indices_sociales", {}) as Dictionary).duplicate()
+	soc0["indice_prueba"] = 7.5
+	e.extra["indices_sociales"] = soc0
 	_check(float(BitacoraLegado.foto(m).get("indice_prueba", -1.0)) == 7.5, "los índices sociales del estado entran a la foto")
 	e.etapa = "fin_mandato"
 	e.resultado_final = {"puntaje": 1500}
