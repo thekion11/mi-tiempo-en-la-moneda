@@ -14,7 +14,7 @@ RAIZ_REPO = Path(__file__).resolve().parent.parent
 ARCHIVO = Path(__file__).resolve().parent / "epocas_cascara.json"
 INDICE = RAIZ_REPO / "data" / "epocas" / "indice.json"
 SISTEMAS = {"continente", "mundo", "empresas", "ciencia", "comite", "instituciones", "nombramientos", "fees", "redes"}  # EscenarioCascara.OCULTABLES
-CLAVES_FINAL = {"id", "fecha", "fin_constitucional", "si", "titulo", "texto", "evitado", "fuente"}
+CLAVES_FINAL = {"id", "fecha", "fin_constitucional", "si", "titulo", "texto", "evitado", "fuente", "termina"}
 OBLIGATORIOS = ("min_interior", "min_hacienda")  # EscenarioCascara.OBLIGATORIOS: los usan la sala de crisis y la ejecución del presupuesto
 
 
@@ -114,6 +114,8 @@ def revisar(d: dict) -> list:
                 err.append(f"{q}: fecha (y fin_constitucional, no anterior) como AAAA-MM-DD")
             if not f.get("si") or any(s.get("ind") not in indicadores or not isinstance(s.get("bajo"), (int, float)) or not 0 < s["bajo"] < 100 for s in f["si"]):
                 err.append(f"{q}: «si» con indicadores del juego y «bajo» entre 0 y 100")
+            if "termina" in f and not isinstance(f["termina"], bool):
+                err.append(f"{q}: «termina» es true o false")
             if any(not isinstance(f.get(k), str) or not f[k].strip() for k in ("titulo", "texto", "evitado")) or f.get("fuente") not in fuentes:
                 err.append(f"{q}: titulo, texto, evitado y fuente conocida")
     return err

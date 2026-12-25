@@ -16153,6 +16153,9 @@ msgstr "%s: «si» needs at least one condition."
 msgid "%s: cada condición es {ind, bajo} con un indicador del juego y un umbral entre %s y %s."
 msgstr "%s: each condition is {ind, bajo} with a game indicator and a threshold between %s and %s."
 
+msgid "%s: «termina» es true o false."
+msgstr "%s: «termina» is true or false."
+
 msgid "%s: «cartera» y «corto» van juntos (sin los dos, el nombre de hoy)."
 msgstr "%s: «cartera» and «corto» go together (without both, today's name)."
 
@@ -16333,8 +16336,8 @@ msgstr "The No won the plebiscite"
 msgid "El 5 de octubre de 1988 el No ganó con el 55,99 % y el Sí sacó el 44,01 %, sobre los votos válidos. El régimen reconoció el resultado en la madrugada del 6 de octubre y en diciembre de 1989 hubo elecciones presidenciales y parlamentarias."
 msgstr "On 5 October 1988 the No won with 55.99% and the Yes got 44.01%, of the valid votes. The regime acknowledged the result in the early hours of 6 October, and presidential and parliamentary elections were held in December 1989."
 
-msgid "El plebiscito se resolvió distinto en tu partida. En la historia real el No ganó con el 55,99 % y Chile volvió a la democracia en marzo de 1990."
-msgstr "The plebiscite turned out differently in your game. In real history the No won with 55.99% and Chile returned to democracy in March 1990."
+msgid "Final alternativo: en tu partida ganó el Sí, y con eso empezaba un nuevo periodo presidencial de ocho años. No fue lo que pasó: el 5 de octubre de 1988 ganó el No con el 55,99 % (votos válidos), y el 11 de marzo de 1990 asumió un gobierno elegido."
+msgstr "Alternate ending: in your game the Yes won, which began a new eight-year presidential term. That is not what happened: on 5 October 1988 the No won with 55.99% (valid votes), and on 11 March 1990 an elected government took office."
 
 # R2-editor (23-dic-2026): editor de escenarios (Época, Eventos, Cartas, Gabinete), compartir, lista, ficha y escenarios de muestra
 msgid "%d años"

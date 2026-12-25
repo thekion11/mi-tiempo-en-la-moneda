@@ -92,7 +92,9 @@
    "nota": "Economía de la época (sim/epoca_economia.gd › EpocaEconomia, campo «economia» del escenario: sim/escenario_economia.gd; docs/EPOCAS.md › «Economía de la época»). Solo cifras del paquete con su fuente: la inflación anual del año en que empieza el gobierno (o el primer año de su serie) siembra el valor inicial y la media del indicador «indicador», acotada al [min, max] de data/leyes.json › economia (sin literales nuevos en sim/); la cifra real va en el texto. Series de confiabilidad baja (1811-1859: precios británicos) no siembran: solo texto. Los gobiernos que empiezan antes de anio_informe no muestran el informe trimestral (cita el Consejo del Banco Central, la tasa de política monetaria, la meta de 3 % y series de hoy). El contexto se arma con las plantillas y se corta en oraciones al largo máximo de data/escenarios/reglas.json › max_contexto_economia.",
    "indicador": "inflacion",
    "anio_informe": 1960,
-   "sin_empuje": ["desempleo"],
+   "sin_empuje": [
+    "desempleo"
+   ],
    "sin_empuje_antes_de": 2026,
    "fuentes": {
     "ipc_wagner_diaz": "IPC-B de Wagner y Díaz, DT 328 PUC, 2008",
@@ -21143,12 +21145,13 @@
       "si": [
        {
         "ind": "aprobacion",
-        "bajo": 70
+        "bajo": 72
        }
       ],
       "titulo": "El No ganó el plebiscito",
       "texto": "El 5 de octubre de 1988 el No ganó con el 55,99 % y el Sí sacó el 44,01 %, sobre los votos válidos. El régimen reconoció el resultado en la madrugada del 6 de octubre y en diciembre de 1989 hubo elecciones presidenciales y parlamentarias.",
-      "evitado": "El plebiscito se resolvió distinto en tu partida. En la historia real el No ganó con el 55,99 % y Chile volvió a la democracia en marzo de 1990.",
+      "evitado": "Final alternativo: en tu partida ganó el Sí, y con eso empezaba un nuevo periodo presidencial de ocho años. No fue lo que pasó: el 5 de octubre de 1988 ganó el No con el 55,99 % (votos válidos), y el 11 de marzo de 1990 asumió un gobierno elegido.",
+      "termina": true,
       "fuente": "Tribunal Calificador de Elecciones: Actas del plebiscito del 5 de octubre de 1988"
      }
     ]
