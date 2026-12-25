@@ -21,6 +21,8 @@ import pathlib
 import re
 import sys
 
+from i18n_textos import BBCODE, CLAVE_INTERNA, LITERAL, MARCAS, NO_UI, desescapar, es_texto, sin_comentario
+
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 PO = RAIZ / "game" / "i18n" / "en.po"
 CAPA = RAIZ / "data" / "i18n" / "en"
@@ -52,7 +54,7 @@ FUENTES = {
                                    "empresa.niveles.*.nombre", "partido_interno.cargos.*.nombre", "partido_propio.orientaciones.*.nombre", "partido_propio.requisitos", "partido_propio.foco.nombre",
                                    "partido_propio.foco.texto", "logros.*.nombre", "logros.*.texto", "epilogo.destinos.*.titulo", "epilogo.destinos.*.texto", "herencia.papeles.*",
                                    "herencia.esqueletos.*.nombre", "herencia.esqueletos.*.titulo", "herencia.esqueletos.*.descripcion"]),
-    "leyes.json": ("", "", ["afiliacion.opciones.*.nombre", "afiliacion.opciones.*.descripcion", "afiliacion.opciones.*.pros.*", "afiliacion.opciones.*.contras.*", "dificultad.niveles.*.nombre",
+    "leyes.json": ("", "", ["reforma_reeleccion.versiones.*.nombre", "reforma_reeleccion.versiones.*.texto", "afiliacion.opciones.*.nombre", "afiliacion.opciones.*.descripcion", "afiliacion.opciones.*.pros.*", "afiliacion.opciones.*.contras.*", "dificultad.niveles.*.nombre",
                             "dificultad.niveles.*.descripcion", "habilidades.opciones.*.nombre", "habilidades.opciones.*.descripcion",
                             "partida_corta.nombre_corta", "partida_corta.nombre_completa", "partida_corta.descripcion_corta",
                             "partida_corta.descripcion_completa", "logros.catalogo.*.nombre", "logros.catalogo.*.texto",
@@ -62,14 +64,15 @@ FUENTES = {
                             "puntos_habilidad.nodos.*.nombre", "puntos_habilidad.nodos.*.texto", "puntos_habilidad.nodos.*.poder.nombre", "puntos_habilidad.nodos.*.poder.texto", "puntos_habilidad.oculta.pista", "puntos_habilidad.oculta.titulo_aviso", "puntos_habilidad.oculta.texto_aviso",
                             "actores.consecuencias.por_actor.*.texto_aliado", "actores.consecuencias.por_actor.*.texto_hostil",
                             "indices_sociales.nucleo.*.nombre", "indices_sociales.nucleo.*.unidad", "indices_sociales.indices.*.nombre", "indices_sociales.indices.*.unidad",
-                            "indices_sociales.panel.*.nombre", "indices_sociales.panel.*.texto", "economia.titulo_informe", "economia.texto_ilustrativo", "economia.texto_motivo", "economia.texto_motivo_fiscal", "economia.grupos.*.nombre", "economia.textos_estado.*", "economia.indicadores.*.nombre", "economia.indicadores.*.unidad",
+                            "indices_sociales.panel.*.nombre", "indices_sociales.panel.*.texto", "vitrina.areas.*.nombre", "vitrina.areas.*.logros", "vitrina.nivel.tramos.*.nombre", "vitrina.temporadas.tramos.*.*.titulo", "vitrina.temporadas.tramos.*.*.texto",
+                            "vitrina.subida.textos.*.titulo", "vitrina.subida.textos.*.texto", "vitrina.sin_inversion.textos.*.titulo", "vitrina.sin_inversion.textos.*.texto", "economia.titulo_informe", "economia.texto_ilustrativo", "economia.texto_motivo", "economia.texto_motivo_fiscal", "economia.grupos.*.nombre", "economia.textos_estado.*", "economia.indicadores.*.nombre", "economia.indicadores.*.unidad",
                             "economia.indicadores.*.sectores.titulo", "economia.indicadores.*.sectores.texto_fuente", "economia.indicadores.*.sectores.partes.*.nombre", "economia.comunicados.*.*",
                             "economia.informe_real.escenarios.*.nombre", "economia.informe_real.escenarios.*.texto", "economia.informe_real.riesgos.textos.*", "economia.informe_real.resumen.*.titulo", "economia.informe_real.resumen.fiscal.texto",
                             "economia.informe_real.resumen.temas.*.titulo", "economia.informe_real.resumen.temas.*.textos.*", "economia.informe_real.resumen.politica.*.*",
                             "sucesion.textos.*", "veto.mociones.*.titulo", "veto.mociones.*.detalle", "veto.mociones.*.parcial.texto", "veto.mociones.*.aditivo.texto", "veto.mociones.*.diferido.texto",
                             "plebiscito.tipos.*.titulo", "plebiscito.acciones.*.titulo", "plebiscito.acciones.*.detalle", "plebiscito.texto_motivo", "medios_accion.*.texto_motivo", "medios_accion.filtracion.texto_revelado", "medios_accion.avisaje.escrutinio.texto_motivo",
                             "bancadas.texto_motivo", "redes.plantillas.*.texto", "bancadas.ofertas.*.titulo", "bancadas.ofertas.*.detalle",
-                            "tabla_congreso.comisiones.*.nombre", "tabla_congreso.texto_archivo", "foco_semana.texto_motivo", "agenda.urgencias.*.nombre",
+                            "tabla_congreso.comisiones.*.nombre", "expresidente.destinos.*.nombre", "expresidente.destinos.*.texto", "expresidente.titulos.*", "expresidente.lineas.*", "expresidente.noticias.*.*", "tabla_congreso.texto_archivo", "foco_semana.texto_motivo", "agenda.urgencias.*.nombre",
                             "sala_crisis.personas.*.cargo", "sala_crisis.tipos.*.titulo", "sala_crisis.tipos.*.descripcion",
                             "sala_crisis.tipos.*.inspirado", "sala_crisis.tipos.*.nombre", "sala_crisis.tipos.*.etapas.*.texto",
                             "sala_crisis.tipos.*.etapas.*.opciones.*.texto", "sala_crisis.tipos.*.etapas.*.opciones.*.detalle",
@@ -84,7 +87,7 @@ FUENTES = {
                             "ley_presupuestos.orientaciones.*.texto", "ley_presupuestos.meta_balance.texto_motivo", "ley_presupuestos.debate.partidas.*.nombre",
                             "ley_presupuestos.debate.demandas.*.texto", "ley_presupuestos.debate.demandas.*.titular",
                             "instituciones.reformas.*.nombre", "instituciones.reformas.*.descripcion", "instituciones.reformas.*.regla_texto",
-                            "tecnologias.catalogo.*.nombre", "tecnologias.catalogo.*.texto", "sistemas_r8.combos.lista.*.nombre", "sistemas_r8.combos.texto_castigo",
+                            "tecnologias.catalogo.*.nombre", "tecnologias.catalogo.*.texto", "hoja_de_ruta.nombre", "hoja_de_ruta.texto_motivo", "hoja_de_ruta.caminos.*.nombre", "hoja_de_ruta.caminos.*.lema", "hoja_de_ruta.caminos.*.gana", "hoja_de_ruta.caminos.*.cuesta", "hoja_de_ruta.pasos.*.nombre", "hoja_de_ruta.pasos.*.texto", "hoja_de_ruta.pasos.*.titular", "sistemas_r8.combos.lista.*.nombre", "sistemas_r8.combos.texto_castigo",
                             "sistemas_r8.tc.texto_motivo", "sistemas_r8.vecinos.texto_motivo", "sistemas_r8.metas.excluyentes.*.texto", "reglas_vigentes.texto_motivo", "instituciones.jefaturas.cargos.*.cargo",
                             "instituciones.jefaturas.perfiles.*.nombre",
                             "desafio_semanal.modificadores.*.nombre", "desafio_semanal.modificadores.*.descripcion",
@@ -123,9 +126,10 @@ FUENTES = {
                             "sala_crisis.resultado.texto_motivo", "ley_presupuestos.rechazo.texto_motivo", "agenda.texto_premio",
                             "primarias_partido.retadores.*.perfil", "promesas_ambicion.niveles.*.nombre", "promesas_ambicion.niveles.*.descripcion",  # §R13: retadores de las primarias internas
                             "legado_gobierno.sellos.lista.*.nombre", "legado_gobierno.sellos.lista.*.texto", "legado_gobierno.memoria_actores.texto_motivo",  # §R15: sellos del legado y la memoria de aliados y enemigos
-                            "legado_informe.estado.*.nombre", "legado_informe.estado.*.unidad", "legado_informe.areas.*.nombre", "legado_informe.areas.*.texto"]),  # informe del legado
+                            "legado_informe.estado.*.nombre", "legado_informe.estado.*.unidad", "legado_informe.areas.*.nombre", "legado_informe.areas.*.texto", "instituciones.quina.candidatos.*.cargo", "instituciones.quina.candidatos.*.frase", "instituciones.quina.candidatos.*.sombra", "instituciones.quina.gestiones.*.titulo", "instituciones.quina.gestiones.*.detalle", "instituciones.quina.gestiones.*.ofertas.*.titulo", "instituciones.quina.reaccion_un_voto.*.texto", "instituciones.quina.eventos.*.titulo", "instituciones.quina.eventos.*.texto", "instituciones.quina.eventos.*.opciones.*.texto", "instituciones.quina.textos.*", "instituciones.quina.textos.*.*", "instituciones.tc_sillas.opciones_presidente.*.titulo", "instituciones.tc_sillas.opciones_presidente.*.detalle", "instituciones.tc_sillas.textos.*", "instituciones.tc_sillas.textos.*.*", "instituciones.toma_razon.evento.titulo", "instituciones.toma_razon.evento.texto", "instituciones.toma_razon.evento.texto_constitucional", "instituciones.toma_razon.evento.opciones.*", "instituciones.toma_razon.textos.*", "instituciones.nuevas.eventos.*.titulo", "instituciones.nuevas.eventos.*.texto", "instituciones.nuevas.eventos.*.opciones.*.texto", "instituciones.nuevas.aviso_panel_texto"]),  # informe del legado
     # r12: identidad de las empresas del Estado (solo presentación; gerencias ficticias).
     "empresas_perfil.json": ("", "", ["empresas.*.corto", "empresas.*.que_hace", "empresas.*.dato", "sectores.*.que_hace", "perfiles.*.titulo", "perfiles.*.cv"]),
+    "inauguraciones.json": ("", "", ["familias.*.nombre", "familias.*.boton", "familias.*.corto", "familias.*.tomas.*.texto", "familias.*.tomas.*.sin_estaciones", "remates.*"]),  # inauguraciones con detalle (solo presentación)
     # r8: voz escrita (piezas por registro; las claves del generador que buscan palabras en los datos en español no se traducen),
     # figuras con cara fuera del elenco y autoridades regionales ficticias.
     "voces_escritas.json": ("", "", ["nucleos.*.*.*.*", "tuteo.*.*.*", "contexto.*.*.*", "oficios.*.*", "humor.*.*", "estilo_animo.*.*.*", "respuestas.*.*.*", "generador.familias.*.aperturas.*", "generador.familias.*.cierres.*", "generador.temas_ministerio.*.*", "generador.casa_ministerio.*", "generador.temas_grupo.*.*", "generador.casa_grupo.*", "generador.vocativo.*", "generador.origen.*", "generador.origenes.*.1", "perfiles.*.temas.*", "perfiles.*.casa", "perfiles.*.aperturas.*", "perfiles.*.cierres.*", "perfiles.*.resumen"]),
@@ -139,12 +143,13 @@ FUENTES = {
     "mundo.json": ("", "", ["paises.*.nombre", "paises.*.nombre_oficial", "paises.*.continente", "paises.*.subregion", "paises.*.grupo_onu",
                             "organismos.*.nombre", "organismos.*.que_hace"]),
     "acuerdos.json": ("lista", "id", ["nombre", "tipo"]),
-    # §R13: mazo de eventos de campaña con sorteo
     "debate_memoria.json": ("", "", ["titulo", "racha.texto", "remates.*.*", "ataques.*.*", "hechos.*.preguntas.*", "hechos.*.respuestas.*", "hechos.*.porque"]),
     "indicadores_reales.json": ("", "", ["rotulo", "indicadores.*.nombre", "indicadores.*.unidad", "indicadores.*.mide", "indicadores.*.dato"]),
     "crisis_largas.json": ("", "", ["crisis.*.nombre"]),
     "eventos_crisis.json": ("", "id", ["titulo", "descripcion", "opciones.*.texto", "opciones.*.diferido.texto"]),
     "oposicion_gobierno.json": ("", "", ["acciones.*.nombre", "acciones.*.titulo.*", "acciones.*.descripcion.*", "acciones.*.linea.*", "acciones.*.opciones.*.texto", "resultados.*.titulo", "resultados.*.descripcion", "motivos.*.texto", "areas.*", "carteras.*", "niveles.*.nombre", "replicas.*.*"]),
+    "indultos.json": ("", "", ["casos.*.titulo", "casos.*.lugar", "casos.*.ficha.quien", "casos.*.ficha.delito", "casos.*.ficha.pena", "casos.*.ficha.cumplido", "casos.*.ficha.regla", "casos.*.gancho", "casos.*.paginas.*", "casos.*.duda", "casos.*.opciones.*.texto", "casos.*.opciones.*.ahora", "casos.*.opciones.*.despues", "segundas.*.titulo", "segundas.*.gancho", "segundas.*.opciones.*.texto", "segundas.*.opciones.*.despues"]),
+    "voz_ciudadana.json": ("", "", [f"{g}.*.{c}" for g in ("concretas", "nombres", "ambiguas") for c in ("firma", "texto", "cumplido", "lugar", "fondo", "opciones.*.texto", "opciones.*.propone", "opciones.*.remate")] + ["contingencias.*.titulo", "contingencias.*.pregunta", "contingencias.*.posturas.*.texto"]),
     "campana_mazo.json": ("eventos", "id", ["titulo", "descripcion", "opciones.*.texto"]),
     # §R15: versiones alternativas de los eventos fijos de la campaña
     "campana_variantes.json": ("variantes", "id", ["titulo", "descripcion", "opciones.*.texto"]),
@@ -154,54 +159,6 @@ FUENTES = {
 import i18n_epocas  # noqa: E402  (tools/ está en sys.path al correr la herramienta)
 IGNORAR = {"game/componentes/rostro_rasgos.gd", "game/traduccion_plantillas.gd"}  # tablas de palabras clave que se buscan en las biografías en español
 PLANTILLAS = {"Inaugurar: ", "Acelerar: ", "Relicitar: ", "Ampliar: ", "Conservar: "}  # prefijos de tools/generar_cartas.py (data/i18n/en/plantillas.json)
-
-LITERAL = re.compile(r'''(&|\^)?"((?:[^"\\]|\\.)*)"''')
-NO_UI = re.compile(r"\b(print|prints|printerr|push_error|push_warning|assert|set_meta|get_meta|has_meta|remove_meta|connect|disconnect|"
-                   r"emit_signal|load|preload|ResourceLoader\.\w+|add_theme_\w+|get_theme_\w+|has_theme_\w+|remove_theme_\w+|find_child|"
-                   r"find_children|get_node|get_node_or_null|has_node|is_in_group|add_to_group|get_setting|has_setting|is_action\w*|"
-                   r"get|has|erase|begins_with|ends_with|split|get_slice|replace|contains|find|count|sonar|vibrar|etapa|set_shader_parameter|"
-                   r"tween_property|play|callv|has_method|is_class|leer_json|file_exists|open|get_file_as_string|"
-                   r"set|property_list|get_indexed|match|compile|search|sub|search_all|InputMap\.\w+|_s|str_campo|ArtePropio\.\w+|"
-                   r"fondo_hero|Huella\.\w+|tecla|pantalla|Musica\.\w+|Voces\.\w+|Metricas\.\w+|marcar|visto|ya_visto)\(\s*[^()]*$")
-CLAVE_INTERNA = re.compile(r'"(pelo|edad|forma|lentes|barba|rol|rostro|id|tipo|arte|icono|clave|categoria)"\s*:\s*$')
-SOLO_ID = re.compile(r"^[a-z0-9_.%/:#\-\[\]{}|<>=+*!?,]*$")
-MARCAS = re.compile(r"%[-+ 0#]*\d*(?:\.\d+)?[sdifxXc%v]")
-BBCODE = re.compile(r"\[/?[a-z_]+(?:=[^\]]*)?\]")
-
-
-def es_texto(t: str) -> bool:
-    ## Criterio de «texto de pantalla»: letras, algo de prosa (espacio, mayúscula inicial o tilde) y que no parezca un id.
-    if len(t) < 2 or t.startswith(("res://", "user://", "#", "uid://", "http")) or SOLO_ID.fullmatch(t):
-        return False
-    if not re.search(r"[A-Za-zÁÉÍÓÚÑáéíóúñ]{2,}", t):
-        return False
-    if re.fullmatch(r"[A-Z][a-z0-9]+[A-Z][A-Za-z0-9]*", t):  # NombreDeNodo
-        return False
-    if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*\.[A-Za-z_.]+", t) or re.fullmatch(r"[a-z]+_[a-z_0-9]+", t):  # rutas de propiedades e ids
-        return False
-    return " " in t or bool(re.match(r"[A-ZÁÉÍÓÚÑ¿¡«]", t)) or bool(re.search(r"[áéíóúñ]", t))
-
-
-def desescapar(t: str) -> str:
-    return re.sub(r"\\(.)", lambda m: {"n": "\n", "t": "\t", '"': '"', "\\": "\\", "'": "'"}.get(m.group(1), "\\" + m.group(1)), t)
-
-
-def sin_comentario(linea: str) -> str:
-    ## Corta el comentario «# …» que no esté dentro de un literal.
-    dentro = False
-    i = 0
-    while i < len(linea):
-        c = linea[i]
-        if c == "\\" and dentro:
-            i += 2
-            continue
-        if c == '"':
-            dentro = not dentro
-        elif c == "#" and not dentro:
-            return linea[:i]
-        i += 1
-    return linea
-
 
 def textos_ui(carpeta: str = "game") -> dict[str, list[str]]:
     ## Texto -> lugares («archivo:línea») donde aparece.

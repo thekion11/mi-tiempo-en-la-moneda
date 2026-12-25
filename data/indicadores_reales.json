@@ -231,6 +231,24 @@
    "mide": "Qué parte de la gente fue al menos una vez en el año al cine, a un concierto, al teatro, a un museo u otra actividad cultural.",
    "dato": "Fue de 75,4% en 2024 entre las personas de 15 años o más de las ciudades.",
    "fuente": "fuentes.json#ine_enpccl_2024"
+  },
+  "actividad_fisica": {
+   "nombre": "Adultos físicamente activos",
+   "unidad": "% de 18 años o más",
+   "mejor": "alto",
+   "area": "social",
+   "mide": "Qué parte de las personas de 18 años o más hace la actividad física que la encuesta considera suficiente para estar activa.",
+   "dato": "Fue de 44,9% en 2024 entre las personas mayores de 18 años.",
+   "fuente": "fuentes.json#enafyd_2024"
+  },
+  "gasto_id": {
+   "nombre": "Gasto en ciencia (I+D)",
+   "unidad": "% del PIB",
+   "mejor": "alto",
+   "area": "cultural",
+   "mide": "Cuánto gasta el país (Estado, empresas, universidades y otros) en investigación y desarrollo, como parte de todo lo que produce.",
+   "dato": "Fue de 0,38% del PIB en 2024 (dato preliminar).",
+   "fuente": "fuentes.json#ine_gasto_id_2024"
   }
  },
  "glosario": {

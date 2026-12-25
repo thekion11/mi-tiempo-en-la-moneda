@@ -82,19 +82,28 @@ func avanzar(estado: EstadoSimulacion, dias: int, aplicar_efecto: Callable, marc
 	var lo: Dictionary = leyes["obras"]
 	var k_retraso := float(lo["prob_retraso_por_riesgo"])
 	var tope := float(lo["tope_prob_retraso"])
+	var ritmo := float(lo.get("ritmo", 1.0)) + velocidad
+	var ind := estado.indicadores
+	var tr: Dictionary = lo.get("tramos", {})  # abrir por tramos (dueño, 24-dic-2026): solo las propuestas del Comité de la lista
+	var tr_props: Array = tr.get("propuestas", [])
 	for obra in estado.obras_en_curso:
-		var riesgo := float(estado.indicadores.get("riesgo_ejecucion", 0.0)) + float(gobernadores.get(String(obra["region"]), 0.0))  # = prob_retraso(estado, región), en línea
+		var reg := String(obra["region"])
+		var riesgo := float(ind.get("riesgo_ejecucion", 0.0)) + float(gobernadores.get(reg, 0.0))  # = prob_retraso(estado, región), en línea
 		if rng.randf() < clampf(riesgo * k_retraso, 0.0, tope) * (1.0 - _calidad):
 			obra["retrasos"] = int(obra["retrasos"]) + 1
 		else:
-			obra["dias_avanzados"] = int(obra["dias_avanzados"]) + int(round(float(dias) * (float(lo.get("ritmo", 1.0)) + velocidad + float(cp.get(String(obra["region"]), 0.0)))))  # §R7: ritmo < 1 = obras más largas
+			obra["dias_avanzados"] = int(obra["dias_avanzados"]) + int(round(float(dias) * (ritmo + float(cp.get(reg, 0.0)))))  # §R7: ritmo < 1 = obras más largas
 		obra["fase"] = fase_de(obra)
+		if not tr_props.is_empty() and not obra.has("tramo") and tr_props.has(String(obra.get("propuesta", ""))) \
+				and float(obra["dias_avanzados"]) >= float(tr["umbral"]) * float(obra["dias_totales"]) and int(obra["dias_avanzados"]) < int(obra["dias_totales"]):
+			_abrir_tramo(estado, obra, float(tr["fraccion"]), aplicar_efecto)
 		if int(obra["dias_avanzados"]) >= int(obra["dias_totales"]):
 			obra["fase"] = 5
 			terminadas.append(obra)
 			estado.obras_terminadas.append(obra)
+			var resto := 1.0 - float(obra.get("tramo_fraccion", 0.0))  # con el primer tramo abierto llega solo lo que faltaba: la suma no cambia
 			for ef in obra["efectos_final"]:
-				aplicar_efecto.call(ef, 1.0, String(obra["region"]))
+				aplicar_efecto.call(ef, resto, String(obra["region"]))
 			if String(obra["carta_id"]) != "":
 				marcar_cumplida.call(String(obra["carta_id"]))
 			for ln in estado.lineas_jugador:  # la línea de Metro del jugador pasa a operativa al terminar su obra
@@ -107,3 +116,13 @@ func avanzar(estado: EstadoSimulacion, dias: int, aplicar_efecto: Callable, marc
 	estado.obras_en_curso = restantes
 	_calidad = 0.0  # fuera del avance semanal (p. ej. la UI que muestra la probabilidad) no se aplica el bono
 	return terminadas
+
+
+func _abrir_tramo(estado: EstadoSimulacion, obra: Dictionary, fraccion: float, aplicar_efecto: Callable) -> void:
+	## Primer tramo de una obra larga del Comité (leyes.json › obras › tramos): a esa altura de la obra abre la parte ya construida y llega
+	## esa fracción de lo prometido; el resto llega al terminarla. Queda anotado para la ceremonia (ObrasVista.inauguradas).
+	obra["tramo"] = estado.dia_actual
+	obra["tramo_fraccion"] = fraccion
+	for ef in obra["efectos_final"]:
+		aplicar_efecto.call(ef, fraccion, String(obra["region"]))
+	estado.registrar_accion("obra_tramo", {"obra": obra["id"], "nombre": obra["nombre"]}, true)

@@ -4,6 +4,9 @@ extends RefCounted
 ## Funciones puras sobre el estado: la semana de gobierno es `turno_actual` (vuelve a 1 al ganar cada elección), así que no hay estado nuevo ni cambia el guardado.
 
 
+const SIN_LUNA := {"ancla": 0.0, "desgaste": 1.0}  ## = ajustes() con intensidad 0 (solo lectura)
+
+
 static func _cfg(leyes: Dictionary) -> Dictionary:
 	return leyes["luna_de_miel"]
 

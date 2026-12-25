@@ -9,6 +9,7 @@ const RAPIDO := 0.12  # toque, presión de botón
 const BASE := 0.26  # entrar a una pantalla, hojas
 const ENFASIS := 0.7  # cifras que cuentan, barras que se llenan
 const PASO := 0.04  # separación entre hijos de una entrada escalonada
+const HUNDIDO := 0.95  # escala de un botón presionado
 const ALZA := 16.0  # píxeles que sube una pantalla al entrar
 
 
@@ -102,11 +103,25 @@ static func presion(b: BaseButton) -> void:
 	if b.has_meta("_presion") or b.has_meta("sin_presion"):
 		return
 	b.set_meta("_presion", true)
-	b.button_down.connect(func() -> void: _escalar(b, 0.95, RAPIDO, false))
-	b.button_up.connect(func() -> void: _escalar(b, 1.0, 0.24, true))
+	b.button_down.connect(func() -> void: _escalar(b, HUNDIDO, RAPIDO, false))
+	b.button_up.connect(func() -> void: _soltar(b))
+	if not (b is Button and (b as Button).flat):  # las pestañas de la barra ya responden con su filo dorado (VidaIconos)
+		EcoBoton.al_pulsar(b)
 
 
-static func _escalar(c: Control, e: float, dur: float, rebote: bool) -> void:
+static func _soltar(b: BaseButton) -> void:
+	## Vuelve a su sitio: el del ratón encima si sigue ahí. Un toque muy corto (el dedo apenas roza) alcanza a hundirse antes de volver.
+	if not is_instance_valid(b) or not b.is_inside_tree():
+		return
+	if b.disabled:  # la acción lo dejó deshabilitado: tampoco conserva el realce del ratón
+		_realce_raton(b, false)
+	var reposo := 1.03 if bool(b.get_meta("_encima", false)) and _cabe(b, 0.015) else 1.0
+	var falta := clampf((b.scale.x - HUNDIDO) / (1.0 - HUNDIDO), 0.0, 1.0) * 0.06
+	_escalar(b, reposo, 0.24, true, falta)
+
+
+static func _escalar(c: Control, e: float, dur: float, rebote: bool, hundir: float = 0.0) -> void:
+	## `hundir`: segundos para terminar de hundirse antes de ir a `e` (0 = directo).
 	if not is_instance_valid(c) or not c.is_inside_tree():
 		return
 	_matar(c, "_tw_escala")
@@ -116,6 +131,8 @@ static func _escalar(c: Control, e: float, dur: float, rebote: bool) -> void:
 	c.pivot_offset = c.size * 0.5
 	var tw := c.create_tween()
 	c.set_meta("_tw_escala", tw)
+	if hundir > 0.005:
+		tw.tween_property(c, "scale", Vector2.ONE * HUNDIDO, hundir)
 	tw.tween_property(c, "scale", Vector2.ONE * e, dur).set_trans(Tween.TRANS_BACK if rebote else Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
@@ -173,11 +190,22 @@ static func _cabe(c: Control, crece: float) -> bool:
 static func deslizar(c: Control, desde: Vector2, demora: float = 0.0, dur: float = BASE) -> void:
 	## Entra desplazándose desde `desde` (píxeles respecto de su sitio) mientras se funde. Solo para nodos FUERA de contenedores.
 	## Con «Reducir movimiento» queda solo el fundido.
-	if not activo() or c == null:
+	if c == null:
+		return
+	if c.has_meta("_tw_deslizar"):  # repetida a medio camino: parte de su sitio, no de donde iba (se corría un poco cada vez)
+		var viejo: Variant = c.get_meta("_tw_deslizar")
+		if is_instance_valid(viejo) and (viejo as Tween).is_valid():
+			c.modulate.a = float(c.get_meta("_alfa_deslizar", 1.0))
+			c.position = c.get_meta("_sitio_deslizar", c.position)
+		_matar(c, "_tw_deslizar")
+	if not activo():
 		return
 	var alfa := c.modulate.a
 	c.modulate.a = 0.0
 	var tw := c.create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	c.set_meta("_tw_deslizar", tw)
+	c.set_meta("_alfa_deslizar", alfa)
+	c.set_meta("_sitio_deslizar", c.position)
 	tw.tween_property(c, "modulate:a", alfa, dur).set_delay(demora)
 	if not intenso():
 		return
@@ -195,6 +223,8 @@ static func salir(c: Control, hacia: Vector2 = Vector2.ZERO, dur: float = 0.16) 
 		c.queue_free()
 		return
 	c.set_meta("_saliendo", true)
+	for clave: String in ["_tw_deslizar", "_tw_aparecer"]:  # si aún estaba entrando, las dos animaciones pelearían por la opacidad
+		_matar(c, clave)
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	c.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
 	c.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
@@ -237,8 +267,10 @@ static func latido(c: Control, fuerza: float = 1.12) -> void:
 	## Pulso breve (cambió la cifra que muestra: movimientos, contador).
 	if not intenso() or c == null or not c.is_inside_tree():
 		return
+	_matar(c, "_tw_escala")  # un segundo latido (o soltar el botón) no pelea con el primero
 	c.pivot_offset = c.size * 0.5
 	var tw := c.create_tween()
+	c.set_meta("_tw_escala", tw)
 	tw.tween_property(c, "scale", Vector2.ONE * fuerza, 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_property(c, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
@@ -270,6 +302,20 @@ static func halo(b: Control, color: Color = Tema.ORO, radio: int = 27) -> void:
 	b.move_child(h, 0)
 	b.set_meta("_halo_panel", h)
 	_respirar(h, false)
+	if b is BaseButton:  # deshabilitado no brilla: cambiar de estado repinta el botón, y ahí se apaga o vuelve a respirar
+		b.draw.connect(func() -> void: _halo_segun(b as BaseButton, h))
+
+
+static func _halo_segun(b: BaseButton, h: Panel) -> void:
+	if h.visible != b.disabled:
+		return
+	h.visible = not b.disabled
+	if b.disabled:
+		_matar(h, "_tw")
+	elif activo():
+		_respirar(h, bool(b.get_meta("_intenso", false)))
+	else:
+		h.modulate.a = 0.6
 
 
 static func _respirar(h: Panel, intenso: bool) -> void:
@@ -296,10 +342,12 @@ static func realzar(b: Control, intenso: bool) -> void:
 	if not activo() or not b.has_meta("_halo_panel"):
 		return
 	var h := b.get_meta("_halo_panel") as Panel
-	var respira: Variant = h.get_meta("_tw", null)
+	var respira: Variant = h.get_meta("_tw") if h.has_meta("_tw") else null
 	if bool(b.get_meta("_intenso", false)) == intenso and is_instance_valid(respira) and (respira as Tween).is_valid():
 		return
 	b.set_meta("_intenso", intenso)
+	if not h.visible:  # deshabilitado: tomará este ritmo cuando vuelva a estar disponible
+		return
 	_respirar(h, intenso)
 
 
@@ -321,21 +369,42 @@ static func movimientos(pastilla: Control, boton: Control, quedan: int, cambio: 
 static func contar(l: Label, hasta: float, formato: Callable, desde: float = 0.0, dur: float = ENFASIS, demora: float = 0.0) -> void:
 	## La cifra cuenta de `desde` a `hasta`. `formato` recibe el número y devuelve el texto. Sin animaciones, pone el final.
 	_matar(l, "_tw_contar")  # la cuenta anterior de la misma etiqueta no pisa la cifra nueva
+	_soltar_ancho(l)
 	if not activo() or lector() or is_equal_approx(desde, hasta):
 		l.text = formato.call(hasta)
 		return
+	_reservar_ancho(l, formato.call(hasta))
 	l.text = formato.call(desde)
 	var tw := l.create_tween()
 	l.set_meta("_tw_contar", tw)
 	tw.tween_method(func(v: float) -> void: l.text = formato.call(v), desde, hasta, dur).set_delay(demora).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_callback(func() -> void: _soltar_ancho(l))
+
+
+static func _reservar_ancho(l: Label, final: String) -> void:
+	## Mientras cuenta, la etiqueta ya ocupa el ancho de la cifra final: de «9» a «1.240» sus vecinos no se corren en cada cuadro.
+	if l.autowrap_mode != TextServer.AUTOWRAP_OFF or l.clip_text or not (l.get_parent() is Container):
+		return
+	var w := l.get_theme_font("font").get_string_size(Idioma.t(final), HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x
+	l.set_meta("_ancho_antes", l.custom_minimum_size.x)
+	l.custom_minimum_size.x = maxf(l.custom_minimum_size.x, ceilf(w))
+
+
+static func _soltar_ancho(l: Label) -> void:
+	if l.has_meta("_ancho_antes"):
+		l.custom_minimum_size.x = float(l.get_meta("_ancho_antes"))
+		l.remove_meta("_ancho_antes")
 
 
 static func destello(c: CanvasItem, color: Color, dur: float = 0.6) -> void:
 	## Tiñe el elemento un instante (verde si subió, coral si bajó) y vuelve a su color.
 	if not activo() or c == null:
 		return
+	_matar(c, "_tw_destello")
 	c.modulate = Color.WHITE.lerp(color, 0.65)
-	c.create_tween().tween_property(c, "modulate", Color.WHITE, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	var tw := c.create_tween()
+	c.set_meta("_tw_destello", tw)
+	tw.tween_property(c, "modulate", Color.WHITE, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
 static func barra(b: Range, valor: float, desde: float = -1.0, dur: float = ENFASIS) -> void:
@@ -353,11 +422,14 @@ static func barra(b: Range, valor: float, desde: float = -1.0, dur: float = ENFA
 
 static func ancho(c: Control, w: float, demora: float = 0.0, dur: float = ENFASIS) -> void:
 	## Un relleno (ColorRect u otro Control fuera de contenedores) crece desde 0 hasta `w` de ancho.
+	_matar(c, "_tw_ancho")
 	if not activo():
 		c.size.x = w
 		return
 	c.size.x = 0.0
-	c.create_tween().tween_property(c, "size:x", w, dur).set_delay(demora).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	var tw := c.create_tween()
+	c.set_meta("_tw_ancho", tw)
+	tw.tween_property(c, "size:x", w, dur).set_delay(demora).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
 static func mecer(c: Control, y: float, amplitud: float = 3.0, demora: float = 0.45) -> void:

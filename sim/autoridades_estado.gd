@@ -56,14 +56,15 @@ func amanecer() -> void:
 		desde = 0  # gobierno nuevo: el registro empezó de nuevo
 	var cuenta := _contar(desde)
 	s["cur"] = e.registro_acciones.size()
-	var ahora := _m.eventos.semana_abs()
+	var ahora := e.dias_carrera / e.dias_por_turno + e.turno_actual  # = semana_abs()
 	var enf := int(c["enfriamiento"])
+	var ult: Dictionary = s["ult"]
 	for r in c["reglas"]:
-		var rid := String(r["id"])
-		if ahora - int(s["ult"].get(rid, ahora - enf)) < enf or not _cumple(r["cuando"], cuenta):
+		var rid: String = r["id"]
+		if ahora - int(ult.get(rid, ahora - enf)) < enf or not _cumple(r["cuando"], cuenta):
 			continue
 		if _m.mod.agendas.empujar(String(r["pid"]), String(r["tipo"]), int(r["puntos"])):
-			s["ult"][rid] = ahora
+			ult[rid] = ahora
 
 
 func _contar(desde: int) -> Dictionary:
@@ -87,9 +88,9 @@ func _contar(desde: int) -> Dictionary:
 	var pc := idx.de("carta")
 	for j in range(IndiceRegistro.desde_pos(pc, desde), pc.size()):
 		var a: Dictionary = reg[pc[j]]
-		if String(a["etapa"]) != "gobierno":
+		if a["etapa"] != "gobierno":
 			continue
-		var cid := String(a["detalle"]["id"])
+		var cid: String = a["detalle"]["id"]
 		var x: Variant = _cartas.get(cid)  # [categoría, ¿gasto fiscal?] de la carta (caché del catálogo)
 		if x == null:
 			var carta: Dictionary = _m._cartas_por_id.get(cid, _NADA)
@@ -103,10 +104,10 @@ func _contar(desde: int) -> Dictionary:
 		cat[x[0]] = int(cat.get(x[0], 0)) + 1
 		if x[1]:
 			gasto += 1
-	for t in _usados:
-		if String(t) == "carta":
-			continue  # una carta solo cuenta como carta
-		var pt := idx.de(String(t))
+	for t: String in _usados:
+		var pt := idx.de(t)
+		if pt.is_empty() or pt[-1] < desde or t == "carta":  # nada nuevo de ese tipo; una carta solo cuenta como carta
+			continue
 		for j in range(IndiceRegistro.desde_pos(pt, desde), pt.size()):
 			var a: Dictionary = reg[pt[j]]
 			if String(a["etapa"]) != "gobierno":
@@ -157,10 +158,17 @@ func vista() -> Array[Dictionary]:
 		var f := prof.ficha(id) if prof.activo() else FichasPersonajes.base(_m, id)
 		var animo := String(f.get("animo", "neutral"))
 		var sit := "apoyo" if animo == "contento" else ("critica" if animo == "molesto" else "saludo")
-		res.append({"id": id, "nombre": String(p["nombre"]), "rol": String(p["rol"]), "institucion": String(p.get("institucion", "")),
+		var fila := {"id": id, "nombre": String(p["nombre"]), "rol": String(p["rol"]), "institucion": String(p.get("institucion", "")),
 			"retrato": p.get("retrato", {}), "animo": animo, "relacion": float(f.get("relacion", 0.0)), "lealtad": float(f.get("lealtad", p["lealtad"])),
 			"competencia": float(f.get("competencia", p["competencia"])), "rasgo": String(f.get("rasgo", "")), "situacion": sit,
-			"linea": _m.mod.agendas.linea(id, sit, "inst:%d" % _m.eventos.semana_abs())})
+			"linea": _m.mod.agendas.linea(id, sit, "inst:%d" % _m.eventos.semana_abs())}
+		var cr := _m.mod.nom.cara(String(fila["institucion"]))  # §IN: quien nombraste encabeza la ficha (en la Suprema, junto a su presidencia)
+		if not cr.is_empty() and String(fila["institucion"]) == "cortesuprema":
+			res.append(fila)
+			fila = fila.duplicate()
+		if not cr.is_empty():
+			fila.merge({"id": String(cr["id"]), "nombre": String(cr["nombre"]), "rol": String(cr["cargo"]), "retrato": cr["retrato"], "nombrado": true, "perfil": String(cr["perfil"]), "linea": ""}, true)
+		res.append(fila)
 	return res
 
 

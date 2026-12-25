@@ -165,20 +165,23 @@ func reproducir(ent: Dictionary) -> void:
 func amanecer() -> void:
 	## Al amanecer de gobierno: resuelve la tendencia de la semana anterior (¿se volvió viral?) y aplica sus efectos.
 	var _m: MotorTurno = _ref.get_ref()
-	var s: Dictionary = _m.estado.extra.get("tendencia", _NADA)
-	if s.is_empty() or (s["t"] as Dictionary).is_empty() or int(s["s"]) >= _m.eventos.semana_abs() or not activa():
+	var e := _m.estado
+	var s: Dictionary = e.extra.get("tendencia", _NADA)
+	if s.is_empty():
 		return
 	var t: Dictionary = s["t"]
+	if t.is_empty() or int(s["s"]) >= e.dias_carrera / e.dias_por_turno + e.turno_actual or not activa():  # (la suma = semana_abs())
+		return
+	var c := cfg()
 	var resp := String(s["r"])
 	var p := 0.0
 	var tp := tipo_cfg(String(t["tipo"]))
 	if float(tp.get("prob", 0.0)) > 0.0:
-		var c := cfg()
 		p = clampf((float(tp["prob"]) + float(c["prob_por_desaprobacion"]) * maxf(0.0, float(c["aprobacion_neutra"]) - float(t["a"])) / float(c["aprobacion_neutra"])) * _mult(resp, String(tp["clase"]), "prob"),
 				float(c["prob_min"]), float(c["prob_max"]))
-	var viral := float(Huella.fnv32("%d:%d:tendencia_viral" % [_m.estado.semilla, int(s["s"])]) % 10000) / 10000.0 < p
+	var viral := float(Huella.fnv32("%d:%d:tendencia_viral" % [e.semilla, int(s["s"])]) % 10000) / 10000.0 < p
 	var efs: Array = _efectos(t, resp) if viral else []
-	var motivo := String(cfg()["texto_motivo"])
+	var motivo := String(c["texto_motivo"])
 	for ef in efs:
 		var ind := String(ef["ind"])
 		var d := float(ef["delta"])
@@ -205,7 +208,7 @@ func semana(_eventos: Array) -> void:
 	if s.is_empty():
 		s = {"s": -1, "cur": 0, "t": {}, "r": "", "ant": {}}
 		e.extra["tendencia"] = s
-	var sem := _m.eventos.semana_abs()
+	var sem := e.dias_carrera / e.dias_por_turno + e.turno_actual  # = semana_abs()
 	if int(s["s"]) == sem:
 		return
 	var reg := e.registro_acciones

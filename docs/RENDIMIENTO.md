@@ -340,3 +340,45 @@ Cachés nuevas (no son estado; se rehacen si cambia lo que miran): `RivalNemesis
 ## R18: La Moneda de noche (23-dic-2026, rama `r18-noche`)
 
 Tope del encargo: el turno no sube más de 0,05 ms. Mismo método que §R14 (callgrind solo durante las reproducciones; guardados 1 y 3 de `test_rendimiento`, 208 semanas cada uno, 3 reproducciones; base `c99d5a3`): base 19,34 G instrucciones (15,5 M por semana), noche apagada en `leyes.json` 19,36 G, noche elegida al amanecer 22,62 G (+2,6 M por semana: cada elección recorría el gabinete una vez por tipo de ministro), con una sola pasada por el gabinete 19,65 G (+0,23 M), y **elegida solo cuando la interfaz la pide** (`NocheMoneda.oferta()`, caché por semana fuera del estado) **19,40 G: +47 mil por semana (+0,3 %), ≈ 0,008 ms** con la proporción del CI. El replay aplica la respuesta guardada sin volver a elegir.
+
+## R20: catálogo de la agenda y pasos semanales sin trabajo repetido (24-dic-2026)
+
+Encargo del dueño: «Optimiza el motor». Solo optimización: mismas reglas, mismo balance y mismas huellas, con y sin la extensión nativa.
+
+- **Catálogo de leyes** (`CatalogoAgenda.armar`): la probabilidad, las urgencias, el costo, la disponibilidad por categoría y la sugerencia
+  se calculan una vez por tipo de ley o por categoría, y no por cada una de las ~1.100 leyes. El bot legislador pasa de 26-29 ms a ~7,7 ms por
+  semana y `test_balance` termina en 200 s en una máquina donde antes no terminaba en 900 s. Comparado byte a byte con main: ~51.000 fichas.
+- **Pasos semanales**: salidas tempranas cuando no hay nada nuevo (coalición sin aliados, reglas sin fuentes, relaciones sin decisiones nuevas,
+  tabla del Congreso, facciones, redes, exigencia, rival) y menos diccionarios intermedios.
+- **Trampa:** la semana absoluta retrocede al pasar de campaña a gobierno (de 8 a 1). Ninguna caché puede suponer que solo sube.
+- **Comparar bien:** el árbol de referencia necesita la extensión nativa compilada (`nativo/nucleo.gdextension` y `.godot/extension_list.cfg`);
+  sin ella corre en GDScript y cualquier cambio parece una mejora.
+- **La huella no basta:** no cubre los textos (`ultimos_eventos`, memoria de los personajes). Para dar por idéntico un cambio hay que comparar el
+  volcado de todo el estado y de los campos públicos del motor, en vivo y reproduciendo, también en partidas con coalición y asesores.
+- **Personajes, exterior, veto e intermedias:** cerca de −4 % de sus archivos. Lo que queda está repartido en cientos de funciones de 1 a 5 µs que
+  hacen trabajo real cada semana: otra vuelta de retoques rinde poco.
+
+## R21: abrir la hoja Ciencia (24-dic-2026)
+
+Pedido del dueño: «aligera a menos de los 55». El árbol de tecnologías de la vuelta visual subió la apertura de 54–57 a 109–116 ms
+(`tests/medir_interfaz.gd`, «armar gabinete › ciencia», con 2 cuadros). Esta medición se hizo en un equipo más lento, así que los
+milisegundos se comparan entre sí y no con los de arriba:
+
+| Versión (mismo equipo, alternadas) | Llamada | Con 2 cuadros | Objetos nuevos |
+|---|---|---|---|
+| Hoja simple, antes del árbol (`605508ec`) | 33–34 ms | 73–75 ms | 524 |
+| Árbol, `722ec145` | 40 ms | 150–156 ms | 676 |
+| Árbol, este cambio | 20–21 ms | 62–65 ms | 438 |
+
+Llevado al equipo de la primera medición son unos 45–49 ms. El panel con la hoja vacía ya cuesta 33 ms en el equipo lento.
+
+- **Doble acomodo.** La barra de deslizar aparecía después de medir el árbol: se ubicaba y se dibujaba con 334 px y otra vez con 326.
+  Ahora la barra está siempre (el árbol siempre es más alto que la vista).
+- **Reparto repetido.** Filas, columnas y rutas dependen solo del catálogo, pero se rehacían por cada letra que se probaba (≈ 9 ms cada
+  vez). `TrazadoTecnologias` guarda el reparto y la última ubicación.
+- **Menos nodos.** `NodoTecnologia` y las cabeceras de rama dibujan su texto; antes eran 68 etiquetas y cinco grupos de controles.
+- **Solo lo que se ve.** Los nodos de más abajo se dibujan al acercarse el deslizamiento (300 px antes); la prueba del árbol comprueba
+  que ninguno se vea vacío.
+- **Glosario.** Los términos hallados en cada texto se guardan: sirve a todas las hojas.
+- **Probado y descartado:** que los nodos de más abajo entren al árbol en los cuadros siguientes; cada entrada reordena la hoja y en total
+  salía más caro.

@@ -1149,6 +1149,66 @@
    "sabor": "Fresh cash in exchange for an asset that paid off.",
    "diferido.texto": "The water utility's dividends no longer come in.",
    "castigo.texto": "your allies reject the sale"
+  },
+  "vit_dep_escolares": {
+   "titulo": "School games in all 16 regions",
+   "sabor": "Three thousand kids, a bus that never shows up and a final nobody forgets.",
+   "diferido.texto": "School sports workshops are still full after the games."
+  },
+  "vit_dep_polideportivos": {
+   "titulo": "Neighborhood sports halls",
+   "sabor": "A roof, lights and changing rooms. The key is held by a neighbor who does pick up the phone.",
+   "diferido.texto": "The sports halls now open at night and on weekends too."
+  },
+  "vit_dep_alto_rendimiento": {
+   "titulo": "Elite athlete plan",
+   "sabor": "Medals in the long run. Photos, in the next administration.",
+   "diferido.texto": "The elite athlete plan wins its first medals."
+  },
+  "vit_dep_estadio": {
+   "titulo": "A regional stadium for the whole year",
+   "sabor": "Football on Sunday, school on Monday, a concert whenever possible.",
+   "diferido.texto": "The regional stadium turns one with a schedule of its own."
+  },
+  "vit_cie_retorno": {
+   "titulo": "Bring back the researchers who left",
+   "sabor": "They bring a PhD, two bilingual kids and one question: is there a lab?",
+   "diferido.texto": "The teams that came back are publishing and hiring."
+  },
+  "vit_cie_museos": {
+   "titulo": "Science museums in the regions",
+   "sabor": "Buttons that work, even the ones everybody presses.",
+   "diferido.texto": "Local schools no longer travel to Santiago to see a planetarium."
+  },
+  "vit_cie_antartico": {
+   "titulo": "Antarctic Center in Punta Arenas",
+   "sabor": "Antarctica is far away. Punta Arenas, quite a bit less.",
+   "diferido.texto": "Expeditions from other countries come to work in Punta Arenas."
+  },
+  "vit_cie_compras": {
+   "titulo": "The State buys Chilean science",
+   "sabor": "The first customer is the hardest to get. Also the slowest to pay.",
+   "diferido.texto": "Companies born in Chilean labs win their first contracts abroad."
+  },
+  "vit_cul_salas": {
+   "titulo": "Theaters and concert halls for towns without one",
+   "sabor": "Until now the gym was the theater, the concert hall and the polling place.",
+   "diferido.texto": "The new halls premiere plays from their own towns."
+  },
+  "vit_cul_gira": {
+   "titulo": "National touring season",
+   "sabor": "The orchestra reaches Porvenir. The double bass, two days later.",
+   "diferido.texto": "Companies that went on tour are invited back."
+  },
+  "vit_cul_bibliotecas": {
+   "titulo": "A living library in every rural school",
+   "sabor": "New books, a librarian and heating. In that order it doesn't work.",
+   "diferido.texto": "Children in rural schools read more, and their tests show it."
+  },
+  "vit_cul_patrimonio": {
+   "titulo": "Rescue the heritage that is falling down",
+   "sabor": "Churches, cinemas and stations. First, the ones already on props.",
+   "diferido.texto": "The rescued buildings open to the public."
   }
  }
 }
