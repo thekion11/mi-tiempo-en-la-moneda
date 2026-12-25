@@ -23,6 +23,8 @@ Medición: `godot --headless --path . -s tools/medir_vitrina.gd -- 4`. Capturas:
 - **Temporadas:** cada área rinde cada 26 semanas (más un azar propio de hasta 12 y un desfase): un campeonato, el año de los laboratorios
   o la temporada cultural. Lo notorio sale como aviso breve; todo queda en «Vitrina».
 
+- Los cuatro hechos con fecha real salen como pantalla con decisión solo si su área está en «Se nota» o más el día que ocurren; si no, llegan como aviso breve sin efecto (`sin_inversion`; docs/DECISIONES.md, ajuste del 25-dic-2026).
+
 ## Reglas (`data/leyes.json › vitrina`)
 
 - `nivel`: parte en 50, de 0 a 100. +4 por carta del área, +6 por obra del área inaugurada, +2 por decisión de un evento del área que pone
