@@ -101,8 +101,8 @@ static func al_cerrar(v: CarreraVida, foco: String) -> void:
 
 static func empresa(v: CarreraVida, accion: String) -> Dictionary:
 	## Tu emprendimiento: «crecer» (inviertes tus ahorros; puede salir bien o mal) o «vender» (cobras su valor y dejas de emprender).
-	if v.terminada():
-		return {"ok": false, "razon": "fin"}
+	if v.cerrada() != "":
+		return {"ok": false, "razon": v.cerrada()}
 	if String(v.st["trabajo"]) != "emprender":
 		return {"ok": false, "razon": "sin_empresa"}
 	var k: Dictionary = v.cat["empresa"]

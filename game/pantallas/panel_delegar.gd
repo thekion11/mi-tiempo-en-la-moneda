@@ -96,6 +96,8 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 		motivo = Razones.texto({"razon": "limite_delegaciones"})
 	elif est.pa_actual < costo_mov:  # R1-equilibrio: delegar cuesta movimientos
 		motivo = Razones.texto({"razon": "pa_insuficiente", "costo": costo_mov})
+	elif FrenoDelegacion.de_carta(motor, carta) != "":  # evaluación 3: el ministro no abre obras sin capacidad ni gasta sin caja
+		motivo = Razones.texto({"razon": FrenoDelegacion.de_carta(motor, carta)})
 	var lista := FilasUI.col(6)
 	var elegido := [""]
 	var detalle := Tema.etiqueta("", 15 if h else 12, Tema.TEXTO, h, 600)
