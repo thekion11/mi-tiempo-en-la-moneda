@@ -189,7 +189,7 @@
   "segundas.agua_se_entrego.opciones.1.texto": "Deny it: you promised nothing",
   "segundas.agua_se_entrego.opciones.1.despues": "It was true that you promised nothing. In the valley they painted the phrase on an empty tank, in quotation marks, with your name underneath.",
   "segundas.cajas_sentencia_firme.titulo": "The Ruling Is Final",
-  "segundas.cajas_sentencia_firme.gancho": "Damián Rozas dropped his appeal within two days. Now the conviction is final and you can study the pardon. It is disputed whether part of the sentence must be served first for this crime. His brother has stopped answering the phone.",
+  "segundas.cajas_sentencia_firme.gancho": "Damián Rozas dropped his appeal within two days and the conviction became final. It is disputed whether he must serve part of the sentence before a pardon. His brother has stopped answering the phone.",
   "segundas.cajas_sentencia_firme.opciones.0.texto": "Reduce the sentence by reasoned decree",
   "segundas.cajas_sentencia_firme.opciones.0.despues": "Damián went back to training. In his first match he missed a penalty and asked to be taken off. His brother wasn't in the stands.",
   "segundas.cajas_sentencia_firme.opciones.1.texto": "Deny it and send the page to prosecutors",
