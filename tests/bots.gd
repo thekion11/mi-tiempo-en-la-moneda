@@ -257,7 +257,7 @@ static func _extras(motor: MotorTurno) -> void:
 	_cuotas(motor)
 	if sin_extras_semanales:
 		return  # ablación (R1-integración): la misma estrategia de coalición sin las acciones de cada semana
-	for _d in range(2):  # delegar las cartas más baratas en el ministro con menor probabilidad de fallo
+	for _d in range(0 if BotsSistemas.sin_delegar else 2):  # delegar las cartas más baratas en el ministro con menor probabilidad de fallo
 		if est.mano.is_empty() or est.gabinete.is_empty():
 			break
 		var mejor_m := ""
@@ -337,7 +337,7 @@ static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGe
 			BotsSistemas.jugar(motor, sis)
 	if est.etapa == "gobierno" and politica != "azar" and politica != "pasivo":
 		_internos(motor)
-		BotsSistemas.encargos(motor); _delegar(motor)  # 26-dic: primero los encargos propios de los ministros, después delegar cartas
+		BotsSistemas.delegar(motor)  # 26-dic: primero los encargos propios de los ministros, después delegar cartas (Bots._delegar)
 	var guard := 0
 	while guard < max_jugadas and not est.mano.is_empty():
 		guard += 1

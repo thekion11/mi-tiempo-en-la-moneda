@@ -218,6 +218,17 @@ static func _visitas(motor: MotorTurno) -> void:
 		motor.mod.mundo.visitar(mejor, "comercio")
 
 
+static var sin_delegar: bool = false  # solo la medición pareada de delegar (26-dic-2026): el bot no delega cartas ni encarga
+
+
+static func delegar(motor: MotorTurno) -> void:
+	## Encargos propios de los ministros y después las cartas delegadas (Bots._delegar), salvo en la medición «sin delegar».
+	if sin_delegar:
+		return
+	encargos(motor)
+	Bots._delegar(motor)
+
+
 static func encargos(motor: MotorTurno) -> void:
 	## 26-dic-2026: encarga a los ministros su tarea propia (la de menor riesgo primero) mientras haya cupo de delegaciones.
 	var ids := motor.mod.encargos.disponibles()

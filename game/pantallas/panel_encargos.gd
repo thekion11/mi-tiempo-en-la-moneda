@@ -27,17 +27,18 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 const IND := {"aprobacion": "aprobación", "capital": "capital político", "cohesion": "cohesión", "fiscal": "caja fiscal", "riesgo_ejecucion": "riesgo de ejecución", "rival": "rival"}
 
 
-static func efectos_texto(efs: Array) -> String:
-	## «+0,6 aprobación · −1 riesgo de ejecución»: lo que mueve el encargo, con los nombres de los indicadores.
+static func efectos_texto(efs: Array, escala := 1.0) -> String:
+	## «+0,3 aprobación · −0,5 riesgo de ejecución»: lo que mueve el encargo bien hecho (delta × escala de los datos), con los nombres de los indicadores.
 	var partes: Array[String] = []
 	for ef in efs:
 		var ind := String(ef["ind"])
-		partes.append("%s %s" % [Tema.dec_signo(float(ef["delta"])), RotuloIndicador.minuscula() if ind == "aprobacion" else Idioma.t(String(IND.get(ind, ind)))])
+		partes.append("%s %s" % [Tema.dec_signo(float(ef["delta"]) * escala), RotuloIndicador.minuscula() if ind == "aprobacion" else Idioma.t(String(IND.get(ind, ind)))])
 	return " · ".join(partes)
 
 
 static func _fila(motor: MotorTurno, id: String, d: Dictionary, listo: bool, avisar: Callable, cambio: Callable) -> Control:
 	var mi: Dictionary = motor.catalogo_ministros[id]
+	var esc := float(motor.mod.encargos.cfg()["escala"])  # 26-dic: la tarjeta muestra lo que de verdad mueve, no la cifra base de los datos
 	var caja := HBoxContainer.new()
 	caja.name = "Encargo_" + id
 	caja.add_theme_constant_override("separation", 10)
@@ -47,9 +48,9 @@ static func _fila(motor: MotorTurno, id: String, d: Dictionary, listo: bool, avi
 	v.add_child(Tema.etiqueta(Idioma.t(String(d["titulo"])), 14, Tema.TEXTO, true))
 	v.add_child(Tema.etiqueta("%s · %s" % [Idioma.t(String(mi["alias"])), Idioma.t(String(mi["cartera"]))], 11, Tema.TEXTO_SUAVE))
 	v.add_child(Tema.etiqueta(Idioma.t(String(d["texto"])), 12, Tema.TEXTO))
-	v.add_child(Tema.etiqueta(efectos_texto(d["efectos"]), 12, Tema.bien(), true))
+	v.add_child(Tema.etiqueta(efectos_texto(d["efectos"], esc), 12, Tema.bien(), true))
 	if String(d["remate"]) != "":
-		v.add_child(Tema.etiqueta("%s (%s)" % [Idioma.t(String(d["remate"])), efectos_texto(d["remate_efectos"])], 11, Tema.ORO))
+		v.add_child(Tema.etiqueta("%s (%s)" % [Idioma.t(String(d["remate"])), efectos_texto(d["remate_efectos"], esc)], 11, Tema.ORO))
 	var p := motor.mod.encargos.prob_fallo(id)
 	v.add_child(Tema.etiqueta(Idioma.t("Probabilidad de fallo: %s") % Tema.pct_frac(p), 11, PanelDelegar.color_riesgo(p)))
 	var b := Tema.boton("Encargar", Tema.ROJO if listo else Tema.PANEL, Tema.TEXTO, 13, 44)
