@@ -363,6 +363,7 @@
     "nota": "§R7 (revisión 22-dic-2026, dueño: «usa el espacio sobrante para completar todo lo encontrado ... que en todo las partes superemos el ochenta de 100»): escándalos menos frecuentes (gabinete › identidad › escala_riesgo_auto baja de 0,15 a 0,06 y delegacion › prob_escandalo_si_falla de 0,15 a 0,05) y más pesados (3 de aprobación y 2,5 de capital; antes 2 y 2). Cifras ILUSTRATIVAS."
   },
   "obras": {
+    "tramos": {"nota": "Dueño, 24-dic-2026 (canal mis-anos, «Sí a las dos»: abrir el Metro por etapas, porque completo tarda más que un gobierno). Las obras de estas propuestas del Comité abren un primer tramo al llegar a `umbral` de su avance: llega esa `fraccion` de lo prometido (aprobación incluida) y el resto al terminar; la suma no cambia. Cifras del diseño (inauguraciones/DISENO_INAUGURACIONES.md §7), confirmadas por el dueño el 24-dic-2026 («Sí, esas cifras»).", "propuestas": ["prop_metro_suroriente", "prop_metro_norte"], "umbral": 0.45, "fraccion": 0.4},
     "ritmo": 0.7,
     "nota_ritmo": "§R7 (revisión 22-dic-2026, dueño: «usa el espacio sobrante para completar todo lo encontrado ... que en todo las partes superemos el ochenta de 100»): las obras avanzan ritmo × 7 días por semana (antes 7) y acelerar una obra suma 2 días (antes 5); caben 3 obras a la vez sin recargo de riesgo (dinamica › max_obras_concurrentes, antes 5). El experto terminaba 53-85 obras por mandato y el final «constructor» (30 obras) salía sin esfuerzo; ahora exige acelerar obras toda la partida. Cifras ILUSTRATIVAS.",
     "prob_retraso_por_riesgo": 0.005,
@@ -1641,6 +1642,7 @@
           "id": "fiscal_nacional",
           "institucion": "ministeriopublico",
           "cargo": "Fiscal Nacional",
+          "quina": true,
           "propone": "quina_corte_suprema",
           "quorum": {
             "regla": "fraccion",
@@ -1660,6 +1662,7 @@
           "id": "ministro_suprema",
           "institucion": "cortesuprema",
           "cargo": "Ministro de la Corte Suprema",
+          "quina": true,
           "propone": "quina_corte_suprema",
           "quorum": {
             "regla": "fraccion",
@@ -1737,18 +1740,14 @@
           "cargo": "Consejero de Alta Dirección Pública",
           "propone": "presidente",
           "quorum": {
-            "regla": "fraccion",
-            "fraccion": {
-              "num": 4,
-              "den": 7
-            },
-            "base_quorum": "en_ejercicio"
+            "regla": "mayoria",
+            "base_quorum": "presentes"
           },
-          "cita": "ley N.º 19.882",
+          "cita": "ley N.º 19.882, art. cuadragésimo tercero",
           "semanas": [
             40
           ],
-          "verificado": false
+          "verificado": true
         },
         {
           "id": "comisionado_cmf",
@@ -1756,14 +1755,1172 @@
           "cargo": "Comisionado de la CMF",
           "propone": "presidente",
           "quorum": {
-            "regla": "mayoria",
-            "base_quorum": "presentes"
+            "regla": "fraccion",
+            "fraccion": {
+              "num": 4,
+              "den": 7
+            },
+            "base_quorum": "en_ejercicio"
           },
-          "cita": "ley N.º 21.000",
+          "cita": "ley N.º 21.000, art. 9",
           "semanas": [
             170
           ],
-          "verificado": false
+          "verificado": true
+        }
+      ]
+    },
+    "quina": {
+      "nota": "Idea del dueño (23-dic-2026): «las instituciones del estado casi no hacen nada, faltan instituciones, la desiganacion del poder judicial es interesante y suma dinanismo». Quina de la Corte Suprema para ministros de la Corte y para Fiscal Nacional (art. 78 y art. 85 CPR; leído en iura.cl): el Presidente elige de cinco nombres y el Senado aprueba por los dos tercios de sus miembros en ejercicio; si rechaza, la Corte reemplaza al rechazado. Reglas reales; TODO lo demás es ILUSTRATIVO y sin calibrar contra la realidad: personas ficticias (candidatos), las gestiones y sus votos, los plazos, los costos, la huella del nombrado y los eventos (sim/nombramientos.gd, docs/DECISIONES.md §IN). anio_minimo: el acuerdo del Senado para la Suprema viene de la reforma de 1997 (ley N.º 19.541, fecha exacta sin confirmar); antes de ese año y sin Congreso la quina queda apagada y los cargos siguen con los perfiles de jefaturas.",
+      "activo": true,
+      "anio_minimo": 1998,
+      "tam_quina": 5,
+      "costo_proponer": 1,
+      "max_gestiones": 2,
+      "espera_rechazo": 2,
+      "atraso": {
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.3
+          }
+        ],
+        "tope_semanas": 4
+      },
+      "cargos": {
+        "ministro_suprema": {
+          "cupos": [
+            "judicial",
+            "externo"
+          ],
+          "motivos": [
+            "edad",
+            "renuncia"
+          ],
+          "institucion": "cortesuprema"
+        },
+        "fiscal_nacional": {
+          "cupos": [
+            "fiscal"
+          ],
+          "motivos": [
+            "periodo"
+          ],
+          "institucion": "ministeriopublico"
+        }
+      },
+      "votos": {
+        "merito_ref": 70,
+        "por_merito": 0.1,
+        "indep_ref": 60,
+        "por_indep": 0.05,
+        "cerc_ref": 50,
+        "por_cerc": 0.11,
+        "tope_cerc": 4,
+        "cerc_propios": 65,
+        "propios_cerc": 1,
+        "ajuste": 7,
+        "ruido_extra": 3,
+        "ausentes_max": 3
+      },
+      "perfiles": {
+        "independiente": {
+          "indep_min": 70,
+          "cerc_max": 50
+        },
+        "cercano": {
+          "cerc_min": 65
+        }
+      },
+      "efectos_nombrado": {
+        "independiente": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.4
+          },
+          {
+            "ind": "capital",
+            "delta": -0.3
+          }
+        ],
+        "cercano": [
+          {
+            "ind": "capital",
+            "delta": 1.2
+          },
+          {
+            "ind": "cohesion",
+            "delta": 0.8
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.2
+          }
+        ],
+        "neutro": [
+          {
+            "ind": "capital",
+            "delta": 0.3
+          }
+        ]
+      },
+      "efectos_rechazo": [
+        {
+          "ind": "capital",
+          "delta": -2.0
+        }
+      ],
+      "retirar": {
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -0.8
+          }
+        ]
+      },
+      "gestiones": [
+        {
+          "id": "audiencia_previa",
+          "titulo": "Revisar sus antecedentes a fondo",
+          "detalle": "Conoces lo que la prensa podría sacar después.",
+          "movimientos": 1,
+          "antes_de_proponer": true
+        },
+        {
+          "id": "defender_en_comision",
+          "titulo": "Prepararlo para la Comisión de Constitución",
+          "detalle": "Suma de 1 a 3 votos según su mérito.",
+          "movimientos": 1,
+          "base": 1,
+          "por_merito": 0.1,
+          "merito_ref": 70,
+          "tope": 3
+        },
+        {
+          "id": "negociar_bancada",
+          "titulo": "Conversar con una bancada",
+          "detalle": "Votos de una bancada a cambio de un cargo o del próximo nombre.",
+          "movimientos": 1,
+          "votos_base": 2,
+          "por_inclinacion": 3.0,
+          "tope": 5,
+          "bancadas_max": 3,
+          "ofertas": [
+            {
+              "id": "cargo",
+              "usa": "vicepresidencia",
+              "titulo": "Una vicepresidencia de comisión",
+              "swing": 1.0
+            },
+            {
+              "id": "proximo_nombre",
+              "titulo": "El próximo nombre lo proponen ellos",
+              "swing": 0.8,
+              "capital": 0.5,
+              "si_se_rompe": {
+                "confianza": -25.0,
+                "capital": -1.0
+              }
+            }
+          ]
+        },
+        {
+          "id": "reunion_privada",
+          "titulo": "Una reunión que nadie anota",
+          "detalle": "Cuatro votos seguros, si no se sabe.",
+          "movimientos": 1,
+          "votos": 4,
+          "prob_filtracion": 0.18,
+          "efectos_filtracion": [
+            {
+              "ind": "aprobacion",
+              "delta": -2.5
+            },
+            {
+              "ind": "capital",
+              "delta": -2.0
+            }
+          ],
+          "vedada_por": "nombramientos_judiciales"
+        }
+      ],
+      "reaccion_un_voto": [
+        {
+          "texto": "Elegir otro nombre de la quina",
+          "efectos": []
+        },
+        {
+          "texto": "Exigir explicaciones a tu bancada",
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": -1.0
+            }
+          ],
+          "votos_siguiente": 1
+        },
+        {
+          "texto": "Culpar en público a la oposición",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 0.3
+            },
+            {
+              "ind": "capital",
+              "delta": -0.5
+            }
+          ]
+        }
+      ],
+      "sombra": {
+        "prob_vuelve": 0.35,
+        "semanas_min": 6,
+        "semanas_max": 20,
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1.0
+          },
+          {
+            "ind": "capital",
+            "delta": -0.5
+          }
+        ]
+      },
+      "huella_fiscal": {
+        "independiente": {
+          "acierto": 0.1,
+          "semanas": -1,
+          "escala": 1.0
+        },
+        "cercano": {
+          "acierto": -0.1,
+          "semanas": 2,
+          "escala": 2.0
+        }
+      },
+      "huella_corte": {
+        "remocion_fiscal": {
+          "cercano": 0.1,
+          "independiente": -0.05
+        }
+      },
+      "eventos": {
+        "prob": 0.5,
+        "semanas_min": 10,
+        "semanas_max": 30,
+        "plazo_semanas": 2,
+        "tu_juez_falla_en_contra": {
+          "perfil": "independiente",
+          "titulo": "{candidato} votó contra ti",
+          "texto": "La Corte detuvo tu decreto por tres votos contra dos. El voto que faltaba era de la persona que tú propusiste.",
+          "base": [
+            {
+              "ind": "riesgo_ejecucion",
+              "delta": 2.0
+            }
+          ],
+          "opciones": [
+            {
+              "texto": "Acatar y decirlo en cadena",
+              "efectos": [
+                {
+                  "ind": "aprobacion",
+                  "delta": 0.6
+                },
+                {
+                  "ind": "capital",
+                  "delta": -0.5
+                }
+              ]
+            },
+            {
+              "texto": "Acatar en silencio",
+              "efectos": [
+                {
+                  "ind": "capital",
+                  "delta": -0.3
+                }
+              ]
+            },
+            {
+              "texto": "Decir que esperabas otra cosa",
+              "efectos": [
+                {
+                  "ind": "cohesion",
+                  "delta": 0.6
+                },
+                {
+                  "ind": "aprobacion",
+                  "delta": -1.2
+                }
+              ]
+            }
+          ]
+        },
+        "deuda_de_gratitud": {
+          "perfil": "cercano",
+          "titulo": "Alguien te recuerda un favor",
+          "texto": "Un hombre que no conoces deja un sobre en tu oficina. Adentro hay una foto de {candidato} contigo, y una causa que pronto llegará a su sala.",
+          "base": [],
+          "opciones": [
+            {
+              "texto": "Entregar el sobre a la Fiscalía",
+              "efectos": [
+                {
+                  "ind": "aprobacion",
+                  "delta": 0.6
+                },
+                {
+                  "ind": "capital",
+                  "delta": -1.0
+                },
+                {
+                  "ind": "cohesion",
+                  "delta": -0.5
+                }
+              ]
+            },
+            {
+              "texto": "Quemarlo y no hablar del tema",
+              "efectos": [
+                {
+                  "ind": "capital",
+                  "delta": 0.3
+                }
+              ],
+              "vuelve": 0.4
+            },
+            {
+              "texto": "Preguntarle a tu nombrado qué significa",
+              "efectos": [
+                {
+                  "ind": "capital",
+                  "delta": -0.3
+                },
+                {
+                  "ind": "cohesion",
+                  "delta": 0.3
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "nombres_perfil": [
+        "Hugo Ancamil Torres",
+        "Verónica Lagarrigue Soto",
+        "Patricio Elgueta Mena",
+        "Ximena Rabanal Ortiz",
+        "Andrés Covarrubias Leal",
+        "Carolina Necochea Paz"
+      ],
+      "textos": {
+        "motivos": {
+          "edad": "cumplió 75 años",
+          "renuncia": "renunció",
+          "periodo": "terminó su período de ocho años",
+          "destituido": "fue destituido"
+        },
+        "cupos": {
+          "judicial": "Cupo de carrera: solo gente del Poder Judicial; un lugar es del ministro de Corte de Apelaciones más antiguo.",
+          "externo": "Cupo de abogados externos: la Corte arma la quina tras un concurso público.",
+          "fiscal": "La Corte Suprema propone cinco nombres tras un concurso público."
+        },
+        "aviso_vacante": "Vacante: {cargo}",
+        "aviso_vacante_texto": "Quien ocupaba el cargo {motivo}. La Corte Suprema ya envió su quina. Tienes {semanas} semanas para proponer un nombre al Senado (pestaña Instituciones).",
+        "aviso_atraso": "La Corte reclama por la vacante",
+        "aviso_atraso_texto": "Venció el plazo para proponer {cargo}. La Corte lo dice en público y cada semana cuesta aprobación.",
+        "aviso_suplente": "Sin nombramiento: {cargo}",
+        "aviso_suplente_texto": "Pasó el plazo y nadie propuso un nombre. El cargo sigue con un suplente.",
+        "aviso_filtracion": "Se filtró tu reunión con {candidato}",
+        "aviso_filtracion_texto": "Un diario publica que un ministro tuyo se reunió en privado con la candidata o el candidato. La oposición habla de tráfico de influencias.",
+        "aviso_sombra": "Vuelve una historia de {candidato}",
+        "aviso_sombra_texto": "La prensa publica lo que nadie revisó antes del nombramiento: «{sombra}»",
+        "aviso_lista": "Se nombró por la lista: {candidato}",
+        "aviso_lista_texto": "Venció el plazo y, con el nuevo sistema de nombramientos, asume la primera persona de la lista.",
+        "aviso_remocion": "Vacante: {cargo}",
+        "aviso_remocion_texto": "La remoción prosperó. El cargo queda vacante y la Corte Suprema prepara su quina.",
+      "falto_un_voto_texto": "El Senado rechazó a {candidato} con {si} votos de {min}. Dos senadores tuyos estaban en el pasillo cuando sonó la campana.",
+      "aviso_sobre": "El sobre vuelve a aparecer",
+      "aviso_sobre_texto": "Una copia de la foto con {candidato} llega a un diario. Nadie te cree que no sabías nada."
+      },
+      "candidatos": [
+        {
+          "id": "q_larrondo",
+          "nombre": "Teresa Larrondo Uribe",
+          "origen": "judicial",
+          "antiguedad": true,
+          "cargo": "Ministra de Corte de Apelaciones",
+          "merito": 78,
+          "independencia": 82,
+          "cercania": 35,
+          "frase": "Llevo treinta y un años firmando fallos. Ninguno por encargo.",
+          "sombra": "Votó por detener una obra pública dos años por un humedal que después se secó.",
+          "gusta": [
+            "medioambiente"
+          ],
+          "incomoda": [
+            "obras"
+          ],
+          "retrato": {"edad": "mayor", "fem": true}
+        },
+        {
+          "id": "q_bascur",
+          "nombre": "Ramiro Bascur Leiton",
+          "origen": "judicial",
+          "antiguedad": false,
+          "cargo": "Ministro de Corte de Apelaciones",
+          "merito": 71,
+          "independencia": 58,
+          "cercania": 66,
+          "frase": "La ley se aplica, Presidente. También a los que votan por usted.",
+          "sombra": "Absolvió a tres policías por falta de pruebas. Las familias todavía van a la puerta del tribunal.",
+          "gusta": [
+            "seguridad"
+          ],
+          "incomoda": [
+            "social"
+          ],
+          "retrato": {"edad": "mayor", "fem": false}
+        },
+        {
+          "id": "q_huenchuman",
+          "nombre": "Elisa Huenchumán Parra",
+          "origen": "judicial",
+          "antiguedad": false,
+          "cargo": "Ministra de Corte de Apelaciones",
+          "merito": 85,
+          "independencia": 88,
+          "cercania": 28,
+          "frase": "Si busca una amiga en la Corte, elija a otra persona.",
+          "sombra": "Redactó el voto que anuló un decreto de un gobierno de tu mismo sector.",
+          "gusta": [
+            "social",
+            "descentralizacion"
+          ],
+          "incomoda": [
+            "estado"
+          ],
+          "retrato": {"edad": "mayor", "fem": true}
+        },
+        {
+          "id": "q_oyanedel",
+          "nombre": "Gustavo Oyanedel Prat",
+          "origen": "judicial",
+          "antiguedad": true,
+          "cargo": "Ministro de Corte de Apelaciones",
+          "merito": 60,
+          "independencia": 64,
+          "cercania": 52,
+          "frase": "He visto pasar a siete ministros de Justicia. A usted también lo veré pasar.",
+          "sombra": "Tiene causas atrasadas hace cuatro años. Dice que le falta personal, y es cierto.",
+          "gusta": [
+            "estado"
+          ],
+          "incomoda": [],
+          "retrato": {"edad": "mayor", "fem": false}
+        },
+        {
+          "id": "q_cienfuegos",
+          "nombre": "Marisol Cienfuegos Aldana",
+          "origen": "judicial",
+          "antiguedad": false,
+          "cargo": "Ministra de Corte de Apelaciones",
+          "merito": 74,
+          "independencia": 46,
+          "cercania": 81,
+          "frase": "Su ministro me conoce bien. Eso no debería preocuparle a nadie, ¿verdad?",
+          "sombra": "Aparece en la agenda de un operador político: cuatro cafés en dos meses, ninguno registrado.",
+          "gusta": [
+            "politica"
+          ],
+          "incomoda": [
+            "oposicion"
+          ],
+          "retrato": {"edad": "mayor", "fem": true}
+        },
+        {
+          "id": "q_vallejos",
+          "nombre": "Ignacio Vallejos Montt",
+          "origen": "judicial",
+          "antiguedad": false,
+          "cargo": "Ministro de Corte de Apelaciones",
+          "merito": 80,
+          "independencia": 70,
+          "cercania": 44,
+          "frase": "Un buen fallo no se aplaude. Se cumple.",
+          "sombra": "Rebajó la condena de un empresario por un error de la fiscalía. El error existió.",
+          "gusta": [
+            "economia",
+            "hacienda"
+          ],
+          "incomoda": [
+            "social"
+          ],
+          "retrato": {"edad": "mayor", "fem": false}
+        },
+        {
+          "id": "q_painemal",
+          "nombre": "Rosa Painemal Curín",
+          "origen": "judicial",
+          "antiguedad": false,
+          "cargo": "Ministra de Corte de Apelaciones",
+          "merito": 76,
+          "independencia": 79,
+          "cercania": 40,
+          "frase": "En regiones también se hace justicia, aunque desde Santiago no se vea.",
+          "sombra": "Ordenó entregar agua a tres comunas en siete días. El Fisco dijo que era imposible, y se cumplió en nueve.",
+          "gusta": [
+            "descentralizacion",
+            "salud"
+          ],
+          "incomoda": [
+            "hacienda"
+          ],
+          "retrato": {"edad": "mayor", "fem": true}
+        },
+        {
+          "id": "q_errazu",
+          "nombre": "Cristián Errázu Fontaine",
+          "origen": "judicial",
+          "antiguedad": false,
+          "cargo": "Ministro de Corte de Apelaciones",
+          "merito": 68,
+          "independencia": 52,
+          "cercania": 72,
+          "frase": "Lo urgente es que las leyes duren. En eso podemos entendernos.",
+          "sombra": "Su hermano asesora a una empresa con juicios pendientes en la Corte. Siempre se inhabilitó, menos una vez.",
+          "gusta": [
+            "economia"
+          ],
+          "incomoda": [
+            "medioambiente"
+          ],
+          "retrato": {"edad": "mayor", "fem": false}
+        },
+        {
+          "id": "q_sotelo",
+          "nombre": "Amanda Sotelo Krause",
+          "origen": "externo",
+          "antiguedad": false,
+          "cargo": "Profesora de Derecho Público",
+          "merito": 88,
+          "independencia": 74,
+          "cercania": 48,
+          "frase": "Escribí un libro contra la forma en que usted me está eligiendo.",
+          "sombra": "Cobró por un informe a favor del Estado y, años después, por otro en contra. Los dos eran correctos.",
+          "gusta": [
+            "educacion",
+            "estado"
+          ],
+          "incomoda": [
+            "politica"
+          ],
+          "retrato": {"edad": "adulto", "fem": true}
+        },
+        {
+          "id": "q_undurraga",
+          "nombre": "Baltazar Undurra Mackay",
+          "origen": "externo",
+          "antiguedad": false,
+          "cargo": "Abogado litigante",
+          "merito": 82,
+          "independencia": 55,
+          "cercania": 63,
+          "frase": "Le he ganado juicios al Fisco. Conviene tenerme sentado al otro lado.",
+          "sombra": "Entre sus clientes hubo un condenado por colusión. Todo acusado tiene derecho a defensa.",
+          "gusta": [
+            "economia"
+          ],
+          "incomoda": [
+            "social"
+          ],
+          "retrato": {"edad": "adulto", "fem": false}
+        },
+        {
+          "id": "q_carvallo",
+          "nombre": "Pilar Carvallo Ibarra",
+          "origen": "externo",
+          "antiguedad": false,
+          "cargo": "Abogada de derechos laborales",
+          "merito": 77,
+          "independencia": 68,
+          "cercania": 57,
+          "frase": "No vengo a representar a nadie. Vengo a escuchar a quien nunca llega hasta aquí.",
+          "sombra": "Marchó contra una reforma que hoy está vigente y que tendría que aplicar.",
+          "gusta": [
+            "social"
+          ],
+          "incomoda": [
+            "economia"
+          ],
+          "retrato": {"edad": "adulto", "fem": true}
+        },
+        {
+          "id": "q_montes",
+          "nombre": "Leandro Montealba Ríos",
+          "origen": "externo",
+          "antiguedad": false,
+          "cargo": "Exabogado integrante",
+          "merito": 65,
+          "independencia": 41,
+          "cercania": 86,
+          "frase": "Usted y yo pensamos lo mismo. Eso ahorra tiempo.",
+          "sombra": "Un audio suyo circula entre periodistas. Se oye una risa y la frase «eso ya está conversado».",
+          "gusta": [
+            "politica"
+          ],
+          "incomoda": [
+            "oposicion",
+            "estado"
+          ],
+          "retrato": {"edad": "adulto", "fem": false}
+        },
+        {
+          "id": "q_arriaza",
+          "nombre": "Fresia Arriaza Collao",
+          "origen": "externo",
+          "antiguedad": false,
+          "cargo": "Exdecana de Derecho",
+          "merito": 83,
+          "independencia": 80,
+          "cercania": 37,
+          "frase": "He reprobado a la mitad de los abogados que lo asesoran.",
+          "sombra": "Firmó una carta contra la Corte hace veinte años. Hoy dice que la volvería a firmar.",
+          "gusta": [
+            "educacion"
+          ],
+          "incomoda": [
+            "politica"
+          ],
+          "retrato": {"edad": "adulto", "fem": true}
+        },
+        {
+          "id": "q_lillo",
+          "nombre": "Osvaldo Lillares Bravo",
+          "origen": "externo",
+          "antiguedad": false,
+          "cargo": "Abogado de empresas",
+          "merito": 75,
+          "independencia": 50,
+          "cercania": 69,
+          "frase": "No confunda conocer a todos con deberle a alguien.",
+          "sombra": "Fue árbitro en una disputa del Estado. Ganó la empresa, y nadie apeló.",
+          "gusta": [
+            "economia",
+            "energia"
+          ],
+          "incomoda": [
+            "medioambiente"
+          ],
+          "retrato": {"edad": "adulto", "fem": false}
+        },
+        {
+          "id": "q_quintul",
+          "nombre": "Marcela Quintupil Rozas",
+          "origen": "externo",
+          "antiguedad": false,
+          "cargo": "Abogada constitucionalista",
+          "merito": 86,
+          "independencia": 83,
+          "cercania": 31,
+          "frase": "La Constitución no es de su gobierno ni del anterior.",
+          "sombra": "Defendió gratis a una comunidad que después vendió el terreno en disputa.",
+          "gusta": [
+            "descentralizacion",
+            "medioambiente"
+          ],
+          "incomoda": [
+            "obras"
+          ],
+          "retrato": {"edad": "adulto", "fem": true}
+        },
+        {
+          "id": "f_aravire",
+          "nombre": "Claudia Araviri Soto",
+          "origen": "fiscal",
+          "antiguedad": false,
+          "cargo": "Fiscal regional",
+          "merito": 84,
+          "independencia": 90,
+          "cercania": 25,
+          "frase": "Si su ministro cometió un delito, lo voy a investigar. ¿Todavía me quiere en el cargo?",
+          "sombra": "Cerró una causa famosa por falta de pruebas y nunca explicó por qué demoró tres años.",
+          "gusta": [
+            "estado"
+          ],
+          "incomoda": [
+            "politica"
+          ],
+          "retrato": {"edad": "adulto"}
+        },
+        {
+          "id": "f_zamorano",
+          "nombre": "Hernán Zamora Quiroga",
+          "origen": "fiscal",
+          "antiguedad": false,
+          "cargo": "Fiscal regional",
+          "merito": 79,
+          "independencia": 62,
+          "cercania": 58,
+          "frase": "El crimen organizado no espera a que el Senado se ponga de acuerdo.",
+          "sombra": "Usó como testigo a un narcotraficante. Cayó la banda, y él quedó libre.",
+          "gusta": [
+            "seguridad"
+          ],
+          "incomoda": [
+            "social"
+          ],
+          "retrato": {"edad": "adulto"}
+        },
+        {
+          "id": "f_belmar",
+          "nombre": "Josefina Belmar Ortúzar",
+          "origen": "fiscal",
+          "antiguedad": false,
+          "cargo": "Exfiscal y académica",
+          "merito": 73,
+          "independencia": 48,
+          "cercania": 77,
+          "frase": "Hay causas que se ganan sin salir en la televisión.",
+          "sombra": "Almorzó con un senador investigado. Dice que hablaron de fútbol.",
+          "gusta": [
+            "politica"
+          ],
+          "incomoda": [
+            "oposicion"
+          ],
+          "retrato": {"edad": "adulto", "fem": true}
+        },
+        {
+          "id": "f_troncoso",
+          "nombre": "Emilio Troncoso Vial",
+          "origen": "fiscal",
+          "antiguedad": false,
+          "cargo": "Fiscal regional",
+          "merito": 70,
+          "independencia": 71,
+          "cercania": 45,
+          "frase": "Prometo menos conferencias y más condenas.",
+          "sombra": "Dos fiscales de su equipo renunciaron el mismo día. Ninguno quiso decir el motivo.",
+          "gusta": [
+            "seguridad",
+            "descentralizacion"
+          ],
+          "incomoda": [],
+          "retrato": {"edad": "adulto"}
+        },
+        {
+          "id": "f_ulloa",
+          "nombre": "Renata Ullauri Campos",
+          "origen": "fiscal",
+          "antiguedad": false,
+          "cargo": "Fiscal especializada en corrupción",
+          "merito": 81,
+          "independencia": 85,
+          "cercania": 33,
+          "frase": "Los poderosos también tienen derecho a un juicio justo. Y a uno rápido.",
+          "sombra": "Filtraron una carpeta de su oficina. El sumario no encontró al responsable.",
+          "gusta": [
+            "estado",
+            "social"
+          ],
+          "incomoda": [
+            "economia"
+          ],
+          "retrato": {"edad": "adulto", "fem": true}
+        },
+        {
+          "id": "f_garay",
+          "nombre": "Tomás Garay Lobos",
+          "origen": "fiscal",
+          "antiguedad": false,
+          "cargo": "Fiscal regional",
+          "merito": 76,
+          "independencia": 66,
+          "cercania": 52,
+          "frase": "Una buena investigación no se nota hasta que termina.",
+          "sombra": "Pidió la libertad de un imputado que resultó inocente. Antes, el país entero lo había condenado.",
+          "gusta": [
+            "seguridad",
+            "estado"
+          ],
+          "incomoda": [
+            "economia"
+          ],
+          "retrato": {"edad": "adulto"}
+        },
+        {
+          "id": "f_meneses",
+          "nombre": "Loreto Menares Pino",
+          "origen": "fiscal",
+          "antiguedad": false,
+          "cargo": "Exfiscal y defensora",
+          "merito": 72,
+          "independencia": 74,
+          "cercania": 43,
+          "frase": "Estuve en los dos lados de la sala. Por eso dudo antes de acusar.",
+          "sombra": "Dejó la Fiscalía tras una pelea que nadie quiso explicar.",
+          "gusta": [
+            "social"
+          ],
+          "incomoda": [
+            "seguridad"
+          ],
+          "retrato": {"edad": "adulto", "fem": true}
+        }
+      ]
+    },
+    "tc_sillas": {
+      "nota": "§IN paso 2. Art. 92 CPR: diez ministros; tres los designa el Presidente, cuatro el Congreso (dos el Senado y dos que propone la Cámara y aprueba el Senado, por dos tercios en ejercicio) y tres la Corte Suprema; duran nueve años, sin reelección. ILUSTRATIVO: qué silla se renueva en qué semana del mandato, cuántas te son favorables al empezar (favorables_inicio = neutro: no cambia nada hasta que se renueva una), y su peso en tc_exito: cada silla favorable sobre neutro suma por_silla (bajo neutro resta), con tope. La silla del Congreso solo cambia si tu gobierno tiene los dos tercios del Senado; la de la Suprema, si nombraste a alguien cercano (favorable) o independiente (no favorable).",
+      "activo": true,
+      "origenes": [
+        "presidente",
+        "presidente",
+        "presidente",
+        "congreso",
+        "congreso",
+        "congreso",
+        "congreso",
+        "suprema",
+        "suprema",
+        "suprema"
+      ],
+      "favorables_inicio": 5,
+      "neutro": 5,
+      "por_silla": 0.03,
+      "tope": 0.12,
+      "plazo_semanas": 8,
+      "renovaciones": [
+        {
+          "semana": 60,
+          "silla": 0
+        },
+        {
+          "semana": 110,
+          "silla": 3
+        },
+        {
+          "semana": 170,
+          "silla": 7
+        }
+      ],
+      "opciones_presidente": [
+        {
+          "id": "afin",
+          "titulo": "Alguien de tu confianza",
+          "detalle": "La silla te será favorable. La oposición lo critica.",
+          "favorable": true,
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": 0.5
+            },
+            {
+              "ind": "aprobacion",
+              "delta": -0.3
+            }
+          ]
+        },
+        {
+          "id": "independiente",
+          "titulo": "Una persona independiente",
+          "detalle": "No te debe nada. Ganas credibilidad.",
+          "favorable": false,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 0.4
+            }
+          ]
+        }
+      ],
+      "textos": {
+        "origenes": {
+          "presidente": "Designa el Presidente",
+          "congreso": "Elige el Congreso",
+          "suprema": "Elige la Corte Suprema"
+        },
+        "aviso_presidente": "Te toca designar en el Tribunal Constitucional",
+        "aviso_presidente_texto": "Termina el período de una de las tres sillas que designa el Presidente. No pasa por el Senado (art. 92). Elige en la pestaña Instituciones antes de {semanas} semanas.",
+        "aviso_congreso": "El Congreso renovó una silla del Tribunal Constitucional",
+        "aviso_congreso_favorable": "Con los dos tercios del Senado, tu coalición eligió a alguien afín.",
+        "aviso_congreso_igual": "Sin los dos tercios del Senado, salió un nombre de consenso: la silla queda como estaba.",
+        "aviso_suprema": "La Corte Suprema renovó una silla del Tribunal Constitucional",
+        "aviso_suprema_texto": "Los ministros que nombraste pesaron en la elección de la Corte."
+      }
+    },
+    "toma_razon": {
+      "nota": "§IN paso 2. Toma de razón (art. 99 CPR, leído en iura.cl): si la Contraloría representa un decreto por ilegal, el Presidente puede insistir con la firma de todos sus ministros y los antecedentes van a la Cámara; no puede insistir si el decreto excede el límite de gasto o es contrario a la Constitución, y en ese caso tiene diez días para ir al Tribunal Constitucional. ILUSTRATIVO: qué cartas cuentan (decretos sin ley ni obra con riesgo desde riesgo_min), la probabilidad de que lo represente (según el perfil del Contralor que nombraste), cuánto atrasa y rinde corregirlo, el costo de insistir, la probabilidad de ganar en el Tribunal (más las reglas de tc_exito, con las sillas del Tribunal) y separacion_semanas (semanas mínimas entre un reparo y el siguiente, para no tapar el resto de los eventos).",
+      "activo": true,
+      "riesgo_min": 0.3,
+      "prob": 0.15,
+      "factor_perfil": {
+        "independiente": 1.6,
+        "cercano": 0.4
+      },
+      "perfiles_jefaturas": {
+        "afin": "cercano",
+        "carrera": "independiente",
+        "consenso": "independiente"
+      },
+      "prob_constitucional": 0.25,
+      "separacion_semanas": 16,
+      "en_panel": true,
+      "plazo_panel_semanas": 4,
+      "plazo_semanas": 2,
+      "corregir": {
+        "semanas": 2,
+        "rinde": 0.85
+      },
+      "insistir": {
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": -1.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.4
+          },
+          {
+            "ind": "capital",
+            "delta": -0.5
+          }
+        ]
+      },
+      "tribunal": {
+        "prob_base": 0.5,
+        "efectos_pierde": [
+          {
+            "ind": "capital",
+            "delta": -1.0
+          }
+        ]
+      },
+      "casos_cercano": 1.4,
+      "evento": {
+        "titulo": "La Contraloría devuelve tu decreto",
+        "texto": "El oficio sobre «{carta}» tiene doce páginas y una sola frase subrayada: «no se ajusta a derecho».",
+        "texto_constitucional": "El oficio sobre «{carta}» dice que el decreto es contrario a la Constitución. No puedes insistir: solo corregirlo o llevarlo al Tribunal Constitucional.",
+        "opciones": {
+          "corregir": "Corregirlo y enviarlo de nuevo (atrasa dos semanas y rinde menos)",
+          "insistir": "Insistir con la firma de todos los ministros",
+          "tribunal": "Llevarlo al Tribunal Constitucional"
+        }
+      },
+      "textos": {
+        "aviso_panel_texto": "Es sobre «{carta}». Respóndelo en la pestaña de instituciones: tienes {semanas} semanas; si no, se corrige solo.",
+        "aviso_corregido": "La Contraloría tomó razón de tu decreto corregido",
+        "aviso_corregido_texto": "«{carta}» rige desde hoy, con algunos cambios que le restan alcance.",
+        "aviso_tc_gana": "El Tribunal Constitucional te da la razón",
+        "aviso_tc_gana_texto": "«{carta}» rige desde hoy.",
+        "aviso_tc_pierde": "El Tribunal Constitucional confirma el reparo",
+        "aviso_tc_pierde_texto": "«{carta}» no se puede dictar."
+      }
+    },
+    "nuevas": {
+      "nota": "§IN paso 3 (dueño, 23-dic-2026: «faltan instituciones»). Cuatro instituciones con función propia (fichas en data/instituciones.json): Cortes de Apelaciones (una terna al año, decisión rápida, pesa en su región), Tribunales Ambientales (reclamos contra una obra grande al iniciarla: esperar, mitigar o cambiar), Consejo Fiscal Autónomo (su informe anual sobre el proyecto de Presupuestos, si la caja está bajo caja_baja: mueve las expectativas de inflación; publica dos al año, pero el de abril no sale como evento para no tapar el resto de los eventos) y Tribunal de Defensa de la Libre Competencia (un fallo de colusión: no ordenas el fallo, decides qué propones después). TODO es ILUSTRATIVO: semanas, probabilidades y efectos; no describen casos reales.",
+      "activo": true,
+      "plazo_semanas": 2,
+      "plazo_panel_semanas": 4,
+      "aviso_panel_texto": "Respóndelo en la pestaña de instituciones: tienes {semanas} semanas; si no, el hecho sigue sin ti.",
+      "eventos": [
+        {
+          "id": "terna_apelaciones",
+          "en_panel": true,
+          "institucion": "cortesapelaciones",
+          "semanas": [
+            20,
+            72,
+            124,
+            176
+          ],
+          "titulo": "Terna para la Corte de Apelaciones de {region}",
+          "texto": "La Corte Suprema te envió tres nombres para una vacante en la Corte de Apelaciones de {region}. No pasa por el Senado: firmas el decreto esta semana.",
+          "opciones": [
+            {
+              "texto": "Quien tiene más años en la judicatura",
+              "efectos": [
+                {
+                  "ind": "capital",
+                  "delta": 0.2
+                }
+              ]
+            },
+            {
+              "texto": "Quien mejor conoce la región",
+              "efectos": [
+                {
+                  "ind": "aprobacion",
+                  "delta": 0.8,
+                  "alcance": "regional"
+                },
+                {
+                  "ind": "capital",
+                  "delta": -0.2
+                }
+              ],
+              "regional": true
+            },
+            {
+              "texto": "Quien te recomendó tu ministro de Justicia",
+              "efectos": [
+                {
+                  "ind": "cohesion",
+                  "delta": 0.6
+                },
+                {
+                  "ind": "aprobacion",
+                  "delta": -0.2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "informe_consejo_fiscal",
+          "en_panel": true,
+          "institucion": "consejofiscal",
+          "semanas": [
+            30,
+            82,
+            134,
+            186
+          ],
+          "caja_baja": 35.0,
+          "titulo": "El Consejo Fiscal Autónomo habla en el Congreso",
+          "texto": "En diez láminas muestra que tus cuentas no cierran en tres años. En la lámina once propone cómo arreglarlo.",
+          "opciones": [
+            {
+              "texto": "Aceptar la meta que propone",
+              "efectos": [
+                {
+                  "ind": "capital",
+                  "delta": -1.0
+                },
+                {
+                  "ind": "fiscal",
+                  "delta": 0.8
+                }
+              ]
+            },
+            {
+              "texto": "Explicar el desvío con cifras",
+              "efectos": [
+                {
+                  "ind": "capital",
+                  "delta": -0.4
+                }
+              ]
+            },
+            {
+              "texto": "Decir que son solo proyecciones",
+              "efectos": [
+                {
+                  "ind": "aprobacion",
+                  "delta": -0.3
+                }
+              ],
+              "economia": {
+                "inflacion": 0.15
+              }
+            }
+          ]
+        },
+        {
+          "id": "tdlc_colusion",
+          "institucion": "librecompetencia",
+          "semanas": [
+            90
+          ],
+          "prob": 0.6,
+          "titulo": "El Tribunal de la Libre Competencia sanciona una colusión",
+          "texto": "Tres empresas se repartieron un mercado durante años. El fallo es firme y la multa, histórica. Todos miran qué harás tú ahora.",
+          "opciones": [
+            {
+              "texto": "Proponer cárcel para la colusión",
+              "efectos": [
+                {
+                  "ind": "aprobacion",
+                  "delta": 1.0
+                },
+                {
+                  "ind": "capital",
+                  "delta": -1.0
+                }
+              ]
+            },
+            {
+              "texto": "Proponer multas más altas",
+              "efectos": [
+                {
+                  "ind": "aprobacion",
+                  "delta": 0.5
+                },
+                {
+                  "ind": "capital",
+                  "delta": -0.3
+                }
+              ]
+            },
+            {
+              "texto": "Decir que el sistema funcionó",
+              "efectos": [
+                {
+                  "ind": "aprobacion",
+                  "delta": -0.6
+                },
+                {
+                  "ind": "capital",
+                  "delta": 0.3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reclamo_ambiental",
+          "institucion": "tribunalesambientales",
+          "al_iniciar_obra": true,
+          "prob": 0.12,
+          "max_por_gobierno": 2,
+          "titulo": "Un tribunal ambiental revisa tu obra",
+          "texto": "Una junta de vecinos y una empresa rival firmaron el mismo reclamo contra «{obra}». No sabes cuál de las dos lo escribió.",
+          "opciones": [
+            {
+              "texto": "Esperar el fallo",
+              "efectos": [],
+              "obra_dias": 56
+            },
+            {
+              "texto": "Agregar mitigaciones",
+              "efectos": [
+                {
+                  "ind": "fiscal",
+                  "delta": -1.0
+                },
+                {
+                  "ind": "aprobacion",
+                  "delta": 0.4,
+                  "alcance": "regional"
+                }
+              ],
+              "regional": true
+            },
+            {
+              "texto": "Cambiar el proyecto",
+              "efectos": [
+                {
+                  "ind": "capital",
+                  "delta": -0.3
+                }
+              ],
+              "obra_escala": 0.8
+            }
+          ]
         }
       ]
     },
@@ -7615,6 +8772,7 @@
     }
   },
   "tecnologias": {"nota": "Investigación de tecnologías (sistemas v3, B; dueño, 4-dic-2026: «junto a investigacion de tecnologias» y «3) autorizo»). El gobierno financia programas de I+D que tras varias semanas desbloquean cartas (pasan al tope del mazo) y dan un empuje pequeño a la economía. Costos, plazos, bonos y nombres son CIFRAS ILUSTRATIVAS del juego (0,05 de fiscal ≈ US$16 M por semana con la unidad fiscal). Cancelar no devuelve lo gastado. bono.recurrente (8-dic-2026, §DU): fiscal_semanal suma a la caja cada semana de gobierno y rendimiento_empresas sube la parte positiva del aporte de gestión de las empresas del Estado; siguen vigentes en los gobiernos siguientes de la carrera. §R8 (revisión ronda 8): reglas: efectos que duran mientras la tecnología esté completa (sim/reglas_vigentes.gd): economia_semanal empuja cada semana un indicador económico (con la reversión de la economía, unas 25 veces el empuje en el valor de equilibrio: 0,004 de exportaciones ≈ +0,1 punto), y algunas abren opciones (movimiento interno extra, delegación más segura, obras más rápidas, mejor posición ante el TC).", "cupos_base": 1, "cupos_max": 3, "prob_retraso_semanal": 0.1, "aprobacion_titular": 0.6, "texto_motivo": "investigación tecnológica", "carta": {"nota": "Carta permanente de cada tecnología completada (dueño, 7-dic-2026: «deben estar como agregado al mazo pudiendo ejecutarlas siempre al tenerlas en la mano» y «si autorizo»). Vive en una ranura aparte de la mano, no se baraja; se juega con movimientos y luego recarga. Efectos ilustrativos por rama.", "costo_movimientos": 1, "recarga_semanas": 4, "texto_motivo": "tecnología aplicada", "titular": "Nueva tecnología: %s", "efectos_rama": {"energia": [{"ind": "fiscal", "delta": 0.1}], "mineria": [{"ind": "fiscal", "delta": 0.15}], "digital": [{"ind": "riesgo_ejecucion", "delta": -0.5}], "agro": [{"ind": "aprobacion", "delta": 0.2}], "frontera": [{"ind": "aprobacion", "delta": 0.4}, {"ind": "fiscal", "delta": 0.1}]}}, "ramas": {"energia": "Energía", "mineria": "Minería", "digital": "Estado digital", "agro": "Agro y agua", "frontera": "Frontera"}, "catalogo": [{"id": "almacenamiento", "rama": "energia", "nombre": "Almacenamiento de energía", "texto": "Baterías y bombeo para guardar la energía solar del norte.", "semanas": 27, "costo_fiscal_semanal": 0.06, "requisitos": [], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.02}, "efectos": [{"ind": "riesgo_ejecucion", "delta": -1.5}]}, "reglas": {"economia_semanal": {"crecimiento": 0.004}}}, {"id": "litio_valor", "rama": "energia", "nombre": "Litio con valor agregado", "texto": "Cátodos y precursores en Chile en vez de exportar solo carbonato.", "semanas": 34, "costo_fiscal_semanal": 0.075, "requisitos": [], "desbloquea": ["plan_litio_baterias", "cur_energia_litio_socios_privados"], "bono": {"economia": {"crecimiento": 0.04, "inversion": 0.2}, "efectos": []}, "reglas": {"economia_semanal": {"exportaciones": 0.012, "inversion": 0.008}}}, {"id": "hidrogeno_verde", "rama": "energia", "nombre": "Hidrógeno verde a escala", "texto": "Electrolizadores con viento de Magallanes y sol de Atacama.", "semanas": 44, "costo_fiscal_semanal": 0.075, "requisitos": ["almacenamiento"], "desbloquea": ["cur_energia_corredor_hidrogeno_verde", "plan_hidrogeno_enap", "cur_economia_hidrogeno_verde"], "bono": {"economia": {"crecimiento": 0.06, "inversion": 0.3}, "efectos": []}, "reglas": {"economia_semanal": {"exportaciones": 0.016, "crecimiento": 0.006}}}, {"id": "red_inteligente", "rama": "energia", "nombre": "Red eléctrica inteligente", "texto": "Medición y despacho digital que baja las pérdidas de la red. Las obras avanzan un 5 % más rápido.", "semanas": 24, "costo_fiscal_semanal": 0.045, "requisitos": ["almacenamiento"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.02}, "efectos": [{"ind": "fiscal", "delta": 0.9}]}, "reglas": {"economia_semanal": {"crecimiento": 0.004}, "velocidad_obras": 0.05}}, {"id": "geotermia", "rama": "energia", "nombre": "Geotermia andina", "texto": "Plantas geotérmicas en la cordillera: energía de base limpia.", "semanas": 31, "costo_fiscal_semanal": 0.06, "requisitos": [], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.02}, "efectos": [{"ind": "aprobacion", "delta": 0.6}]}, "reglas": {"economia_semanal": {"crecimiento": 0.004}}}, {"id": "fundicion_limpia", "rama": "mineria", "nombre": "Fundición limpia", "texto": "Captura de azufre y arsénico en las fundiciones estatales.", "semanas": 34, "costo_fiscal_semanal": 0.075, "requisitos": [], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.04}, "efectos": [{"ind": "aprobacion", "delta": 0.6}]}, "reglas": {"economia_semanal": {"exportaciones": 0.008}}}, {"id": "relaves", "rama": "mineria", "nombre": "Reprocesamiento de relaves", "texto": "Recuperar metales de los tranques de relave y estabilizarlos.", "semanas": 27, "costo_fiscal_semanal": 0.06, "requisitos": [], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.02}, "efectos": [{"ind": "riesgo_ejecucion", "delta": -1.5}]}, "reglas": {"economia_semanal": {"exportaciones": 0.006}}}, {"id": "mineria_autonoma", "rama": "mineria", "nombre": "Minería autónoma", "texto": "Camiones y perforación telecomandados con ingenieros chilenos.", "semanas": 31, "costo_fiscal_semanal": 0.06, "requisitos": ["fundicion_limpia"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.04, "inversion": 0.2}, "efectos": []}, "reglas": {"economia_semanal": {"exportaciones": 0.01, "crecimiento": 0.004}}}, {"id": "litio_salares", "rama": "mineria", "nombre": "Extracción directa de litio", "texto": "Extracción directa que usa menos agua en los salares.", "semanas": 37, "costo_fiscal_semanal": 0.075, "requisitos": ["relaves"], "desbloquea": ["cur_economia_litio_socios"], "bono": {"economia": {"crecimiento": 0.04}, "efectos": [{"ind": "aprobacion", "delta": 0.6}]}, "reglas": {"economia_semanal": {"exportaciones": 0.012}}}, {"id": "clave_unica", "rama": "digital", "nombre": "Nueva Clave Única", "texto": "Identidad digital segura para todos los trámites del Estado. Abre un movimiento interno más por semana.", "semanas": 17, "costo_fiscal_semanal": 0.03, "requisitos": [], "desbloquea": ["cur_politica_participacion_digital"], "bono": {"economia": {}, "efectos": [{"ind": "aprobacion", "delta": 0.9}]}, "reglas": {"internos_extra": 1}}, {"id": "interoperabilidad", "rama": "digital", "nombre": "Interoperabilidad del Estado", "texto": "Los servicios públicos comparten datos: nadie repite papeles. Los ministros fallan un 15 % menos al ejecutar cartas delegadas.", "semanas": 24, "costo_fiscal_semanal": 0.045, "requisitos": ["clave_unica"], "desbloquea": ["cur_salud_hospital_digital"], "bono": {"economia": {}, "efectos": [{"ind": "riesgo_ejecucion", "delta": -3.0}]}, "reglas": {"fallo_delegacion": -0.15}}, {"id": "ciberseguridad", "rama": "digital", "nombre": "Ciberseguridad nacional", "texto": "Equipo de respuesta y estándares para los sistemas críticos. Las cartas con riesgo salen mal un 10 % menos.", "semanas": 20, "costo_fiscal_semanal": 0.045, "requisitos": [], "desbloquea": ["cur_seguridad_centro_ciberseguridad"], "bono": {"economia": {}, "efectos": [{"ind": "riesgo_ejecucion", "delta": -1.5}]}, "reglas": {"riesgo_cartas": -0.1}}, {"id": "fibra_austral", "rama": "digital", "nombre": "Fibra óptica austral", "texto": "Conectividad de alta velocidad hasta Aysén y Magallanes. Las obras de regiones avanzan un 5 % más rápido.", "semanas": 27, "costo_fiscal_semanal": 0.06, "requisitos": [], "desbloquea": ["cur_descentralizacion_conectividad_digital"], "bono": {"economia": {"crecimiento": 0.02}, "efectos": [{"ind": "aprobacion", "delta": 0.6}]}, "reglas": {"velocidad_obras_regionales": 0.05, "economia_semanal": {"crecimiento": 0.002}}}, {"id": "ia_publica", "rama": "digital", "nombre": "Inteligencia artificial pública", "texto": "Modelos que priorizan fiscalizaciones y listas de espera. Los informes del Estado convencen más al Tribunal Constitucional (+5 %).", "semanas": 27, "costo_fiscal_semanal": 0.045, "requisitos": ["interoperabilidad"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.02}, "efectos": [{"ind": "fiscal", "delta": 0.9}]}, "reglas": {"tc_exito": 0.05}}, {"id": "desalacion", "rama": "agro", "nombre": "Desalación a gran escala", "texto": "Plantas desaladoras con energía renovable para el norte.", "semanas": 34, "costo_fiscal_semanal": 0.075, "requisitos": [], "desbloquea": ["cur_medioambiente_plantas_desaladoras", "plan_desaladoras"], "bono": {"economia": {"crecimiento": 0.02}, "efectos": [{"ind": "aprobacion", "delta": 0.9}]}, "reglas": {"economia_semanal": {"crecimiento": 0.004}}}, {"id": "riego_tecnificado", "rama": "agro", "nombre": "Riego tecnificado", "texto": "Goteo y sensores para gastar menos agua en el campo.", "semanas": 20, "costo_fiscal_semanal": 0.045, "requisitos": [], "desbloquea": ["cur_obras_embalse_riego"], "bono": {"economia": {"crecimiento": 0.02}, "efectos": [{"ind": "aprobacion", "delta": 0.6}]}, "reglas": {"economia_semanal": {"exportaciones": 0.008}}}, {"id": "semillas_resistentes", "rama": "agro", "nombre": "Semillas resistentes a la sequía", "texto": "Variedades adaptadas al clima más seco del valle central.", "semanas": 24, "costo_fiscal_semanal": 0.045, "requisitos": [], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.02}, "efectos": [{"ind": "aprobacion", "delta": 0.6}]}, "reglas": {"economia_semanal": {"exportaciones": 0.006}}}, {"id": "acuicultura", "rama": "agro", "nombre": "Acuicultura sostenible", "texto": "Cultivo de algas y peces con menos antibióticos y más trazabilidad.", "semanas": 24, "costo_fiscal_semanal": 0.045, "requisitos": ["semillas_resistentes"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.02}, "efectos": [{"ind": "riesgo_ejecucion", "delta": -1.5}]}, "reglas": {"economia_semanal": {"exportaciones": 0.008}}}, {"id": "gestion_fiscal_digital", "rama": "digital", "nombre": "Gestión fiscal digital", "texto": "Tesorería, compras públicas y presupuesto en línea: menos fugas y gasto duplicado cada semana.", "semanas": 24, "costo_fiscal_semanal": 0.045, "requisitos": ["clave_unica"], "desbloquea": [], "bono": {"economia": {}, "efectos": [], "recurrente": {"fiscal_semanal": 0.04}}}, {"id": "fiscalizacion_ia", "rama": "digital", "nombre": "Fiscalización tributaria con IA", "texto": "Cruce de datos y modelos que detectan evasión y elusión: más recaudación sin subir tasas.", "semanas": 31, "costo_fiscal_semanal": 0.06, "requisitos": ["gestion_fiscal_digital", "ia_publica"], "desbloquea": [], "bono": {"economia": {}, "efectos": [], "recurrente": {"fiscal_semanal": 0.06}}}, {"id": "refinacion_cobre", "rama": "mineria", "nombre": "Refinación de cobre con valor agregado", "texto": "Cátodos, alambrón y aleaciones en Chile: las empresas mineras del Estado venden más caro.", "semanas": 41, "costo_fiscal_semanal": 0.09, "requisitos": ["fundicion_limpia"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.02}, "efectos": [], "recurrente": {"rendimiento_empresas": 0.1}}, "reglas": {"economia_semanal": {"exportaciones": 0.012}}}, {"id": "litio_refinado", "rama": "energia", "nombre": "Refinería nacional de litio", "texto": "Hidróxido grado batería refinado en el país: margen industrial para las empresas del Estado.", "semanas": 37, "costo_fiscal_semanal": 0.075, "requisitos": ["litio_valor"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.02}, "efectos": [], "recurrente": {"rendimiento_empresas": 0.1}}, "reglas": {"economia_semanal": {"exportaciones": 0.01}}}, {"id": "red_hidrogeno", "rama": "energia", "nombre": "Red nacional de hidrógeno", "texto": "Ductos y puertos para mover y exportar hidrógeno verde: la industria del sur y del norte se conecta.", "semanas": 48, "costo_fiscal_semanal": 0.09, "requisitos": ["hidrogeno_verde", "red_inteligente"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.06, "inversion": 0.3}, "efectos": [], "recurrente": {"fiscal_semanal": 0.05}}, "reglas": {"economia_semanal": {"exportaciones": 0.02, "crecimiento": 0.006}}}, {"id": "corredor_electrico", "rama": "energia", "nombre": "Corredor eléctrico norte-sur", "texto": "Una línea de alta tensión que lleva la energía limpia del norte al centro. Las obras avanzan un 10 % más rápido.", "semanas": 40, "costo_fiscal_semanal": 0.075, "requisitos": ["red_inteligente", "geotermia"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.04}, "efectos": [{"ind": "aprobacion", "delta": 1.0}]}, "reglas": {"velocidad_obras": 0.1, "economia_semanal": {"crecimiento": 0.006}}}, {"id": "cobre_verde", "rama": "mineria", "nombre": "Cobre verde certificado", "texto": "Cobre con huella baja y trazable que se vende con premio: las empresas mineras del Estado rinden más.", "semanas": 44, "costo_fiscal_semanal": 0.09, "requisitos": ["refinacion_cobre", "mineria_autonoma"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.04}, "efectos": [], "recurrente": {"rendimiento_empresas": 0.15}}, "reglas": {"economia_semanal": {"exportaciones": 0.016}}}, {"id": "mineria_ia", "rama": "mineria", "nombre": "Minería con inteligencia artificial", "texto": "Sinergia de minería y Estado digital: modelos que planifican la mina y anticipan fallas. El riesgo de ejecución baja solo cada semana.", "semanas": 37, "costo_fiscal_semanal": 0.075, "requisitos": ["mineria_autonoma", "ia_publica"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.04}, "efectos": [{"ind": "riesgo_ejecucion", "delta": -3.0}]}, "reglas": {"riesgo_regen": 0.3, "economia_semanal": {"exportaciones": 0.012, "crecimiento": 0.004}}}, {"id": "polo_verde", "rama": "energia", "nombre": "Polo industrial verde", "texto": "Sinergia de litio, hidrógeno y fundición limpia: baterías, acero verde y fertilizantes hechos en Chile.", "semanas": 52, "costo_fiscal_semanal": 0.105, "requisitos": ["litio_refinado", "hidrogeno_verde", "fundicion_limpia"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.1, "inversion": 0.5}, "efectos": [{"ind": "aprobacion", "delta": 1.5}], "recurrente": {"rendimiento_empresas": 0.1}}, "reglas": {"economia_semanal": {"crecimiento": 0.01, "exportaciones": 0.016}}}, {"id": "estado_digital_total", "rama": "digital", "nombre": "Estado digital total", "texto": "Todo trámite en línea, todo servicio conectado y seguro: +1 movimiento por semana y los ministros fallan un 15 % menos al ejecutar cartas delegadas.", "semanas": 41, "costo_fiscal_semanal": 0.075, "requisitos": ["ia_publica", "ciberseguridad", "gestion_fiscal_digital"], "desbloquea": [], "bono": {"economia": {}, "efectos": [{"ind": "aprobacion", "delta": 1.0}]}, "reglas": {"movimientos_extra": 1, "fallo_delegacion": -0.15}}, {"id": "gemelo_digital", "rama": "digital", "nombre": "Gemelo digital del Estado", "texto": "Una copia en datos de todo el Estado para probar políticas antes de aplicarlas: las cartas con riesgo salen mal un 15 % menos, el TC te cree más (+10 %) y el riesgo de ejecución baja solo.", "semanas": 44, "costo_fiscal_semanal": 0.075, "requisitos": ["estado_digital_total", "fiscalizacion_ia"], "desbloquea": [], "bono": {"economia": {}, "efectos": [{"ind": "riesgo_ejecucion", "delta": -4.0}]}, "reglas": {"riesgo_cartas": -0.15, "tc_exito": 0.1, "riesgo_regen": 0.4}}, {"id": "ciudades_inteligentes", "rama": "digital", "nombre": "Ciudades inteligentes", "texto": "Sinergia de fibra y red eléctrica: transporte, luz y agua medidos en tiempo real en las regiones. Sus obras avanzan un 10 % más rápido y su aprobación sube un poco cada semana.", "semanas": 37, "costo_fiscal_semanal": 0.075, "requisitos": ["fibra_austral", "red_inteligente"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.02}, "efectos": []}, "reglas": {"velocidad_obras_regionales": 0.1, "aprobacion_regiones": 0.02}}, {"id": "agua_para_todos", "rama": "agro", "nombre": "Agua para todos", "texto": "Sinergia de desalación y riego: agua segura para el campo y las ciudades del norte y del centro. Las regiones más golpeadas te aprueban más cada semana.", "semanas": 44, "costo_fiscal_semanal": 0.09, "requisitos": ["desalacion", "riego_tecnificado"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.02}, "efectos": [{"ind": "aprobacion", "delta": 1.5}]}, "reglas": {"aprobacion_regiones_bajas": 0.05, "economia_semanal": {"crecimiento": 0.004}}}, {"id": "agro_precision", "rama": "agro", "nombre": "Agro de precisión", "texto": "Drones, sensores y genética para producir más con menos agua: exportaciones agrícolas que crecen cada semana.", "semanas": 34, "costo_fiscal_semanal": 0.06, "requisitos": ["acuicultura", "riego_tecnificado"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.02}, "efectos": []}, "reglas": {"economia_semanal": {"exportaciones": 0.014}}}, {"id": "astronomia_datos", "rama": "frontera", "nombre": "Capital mundial de la astronomía de datos", "texto": "Los cielos del norte y la inteligencia artificial hacen de Chile el centro mundial de datos astronómicos. Requiere el Laboratorio nacional.", "semanas": 48, "costo_fiscal_semanal": 0.09, "requisitos": ["ia_publica", "fibra_austral"], "requisitos_habilidad": ["ges_laboratorio"], "desbloquea": [], "bono": {"economia": {"inversion": 0.3}, "efectos": [{"ind": "aprobacion", "delta": 2.0}], "recurrente": {"fiscal_semanal": 0.04}}, "reglas": {"economia_semanal": {"inversion": 0.01}}}, {"id": "salto_tecnologico", "rama": "frontera", "nombre": "Salto tecnológico", "texto": "La cima del árbol: Chile entra al grupo de países que inventan. La economía crece más cada semana, +1 movimiento por semana y +0,1 de aprobación semanal. Requiere el Laboratorio nacional.", "semanas": 60, "costo_fiscal_semanal": 0.12, "requisitos": ["polo_verde", "gemelo_digital", "cobre_verde", "agua_para_todos"], "requisitos_habilidad": ["ges_laboratorio"], "desbloquea": [], "bono": {"economia": {"crecimiento": 0.15, "inversion": 0.5}, "efectos": [{"ind": "aprobacion", "delta": 3.0}]}, "reglas": {"movimientos_extra": 1, "aprobacion_semanal": 0.1, "economia_semanal": {"crecimiento": 0.015, "exportaciones": 0.02}}}], "nota_r12": "§R12 (revisión 23-dic-2026, dueño: «usa el espacio sobrante para completar todo lo encontrado ... que en todo las partes superemos el ochenta de 100»): investigar era una lista que se terminaba (el bot «sistemas» completaba 18 de 22 en un mandato, sin efecto medible). Ahora cada tecnología tarda 2,5 veces más y cuesta 1,5 veces más por semana, y su empuje económico (al completarse y cada semana) es el doble: caben unas 5-8 por mandato y hay que elegir cuáles. Cifras ILUSTRATIVAS.", "nota_r14": "§R14 (revisión 23-dic-2026, dueño: «el arbol de habiliades y del tecnologia merecen mas profunidad, poder hacer qe el persoanje pueda ser maxiado si lo hacen bien y se esfuezan mucho haciendo que tengan bonos sobre humanos» y «los logros tendran tope pero las habiliades del perosanje tendra una oculta para sacar el tope»). 12 tecnologías nuevas: un segundo nivel en cada rama, 5 sinergias que piden tecnologías de dos ramas (minería con IA, polo industrial verde, ciudades inteligentes, agua para todos, gemelo digital), y la rama Frontera, que además pide el nodo de habilidad Laboratorio nacional (requisitos_habilidad). Algunas dan acciones o reglas grandes (+1 movimiento por semana con Estado digital total y Salto tecnológico). Hasta 3 programas a la vez con el Laboratorio. Completar las 34 toma unos 5 gobiernos. Cifras ILUSTRATIVAS."},
+  "hoja_de_ruta": {"nota": "Hoja de ruta: árbol de metas de gobierno encadenadas (estilo de los árboles de enfoque nacional de los juegos de estrategia; mecánica general, con nombre, textos y árbol propios). Dueño, 23-dic-2026: «me gustaria implematr eso»; «Sí a las tres», 24-dic-2026. Diseño: canal mis-anos › hoja-de-ruta/DISENO_HOJA_DE_RUTA.md (docs/DECISIONES.md §HR). 4 caminos que se excluyen (uno por lado de los ejes de ideologia.json) y 3 ramas abiertas; un paso a la vez, que dura semanas y cuesta capital_semanal por semana; con capital bajo capital_minimo se pausa. Al terminar: efectos una vez, sus reglas (claves de ReglasVigentes) mientras dure el gobierno, cartas al tope del mazo, titular con aprobacion_titular y, si trae, una decisión la semana siguiente. pide y adelantado leen campos de Desenlaces.resumen (sufijo _min: el valor debe ser al menos ese). El último paso de cada camino deja una huella en los gobiernos siguientes. Sin elegir, nada cambia (los bots no eligen). Apagada en las épocas históricas. Todos los textos son ficticios y no nombran personas ni partidos reales; TODAS las cifras son ILUSTRATIVAS.", "nombre": "Hoja de ruta", "semana_apertura": 7, "capital_semanal": 0.02, "capital_minimo": 10, "cambio_de_camino": {"veces": 1, "capital": -8, "cohesion": -6, "semanas_espera": 4}, "adelantado_factor": 0.5, "afinidad": {"cerca": 0.65, "factor_semanas_cerca": 0.85, "lejos": 1.1, "cohesion_por_paso_lejos": -1.0}, "aprobacion_titular": 0.8, "ramas_abiertas_desde": {"tranquilos": 0, "vida": 0, "mundo": 0}, "caminos": {"estado": {"tipo": "camino", "nombre": "Estado protagonista", "lema": "Lo importante lo empuja el Estado.", "gana": "Más empleo, empresas públicas y apoyo donde más falta.", "cuesta": "Presiona la caja y frena algo de inversión privada.", "eje_eco": -0.6, "eje_inst": 0.1}, "emprende": {"tipo": "camino", "nombre": "País emprendedor", "lema": "Lo importante lo empuja la gente que se atreve.", "gana": "Más inversión, crecimiento y obras más rápidas.", "cuesta": "Recaudas menos al principio y no a todos les toca igual.", "eje_eco": 0.6, "eje_inst": 0.3}, "regiones": {"tipo": "camino", "nombre": "Regiones con poder", "lema": "Lo importante se decide donde pasa.", "gana": "Más aprobación y obras fuera de Santiago.", "cuesta": "Pierdes algo de control y de apoyo en el Congreso.", "eje_eco": -0.2, "eje_inst": -0.5}, "acuerdo": {"tipo": "camino", "nombre": "Gran acuerdo", "lema": "Lo importante se hace con el del frente.", "gana": "Más votos en el Congreso y reformas que duran.", "cuesta": "Tu propia coalición se siente dejada de lado.", "eje_eco": 0.0, "eje_inst": 0.5}, "tranquilos": {"tipo": "rama", "nombre": "Vivir tranquilos", "lema": "Barrios donde se puede volver caminando."}, "vida": {"tipo": "rama", "nombre": "La vida de todos los días", "lema": "Salud, escuela y la cuenta a fin de mes."}, "mundo": {"tipo": "rama", "nombre": "Chile en el mundo", "lema": "Vecinos, puertos y una voz propia."}}, "pasos": [{"id": "est_1", "camino": "estado", "nivel": 1, "semanas": 10, "requisitos": [], "nombre": "Directorios con nombre y apellido", "texto": "Las empresas del Estado publican sus metas, sus sueldos y sus resultados. Por fin se sabe a quién llamar cuando algo falla.", "titular": "Las empresas del Estado rinden cuentas, una por una", "reglas": {"riesgo_regen": 0.15, "aprobacion_semanal": 0.06}, "desbloquea": ["cur_hacienda_auditoria_gasto"]}, {"id": "est_2", "camino": "estado", "nivel": 2, "semanas": 12, "requisitos": ["est_1"], "nombre": "Comprar chileno", "texto": "Las compras públicas prefieren lo hecho en Chile. Hay más trabajo en los talleres y la cuenta sale un poco más cara.", "titular": "El Estado compra en casa y paga algo más", "reglas": {"economia_semanal": {"desempleo": -0.006}, "fiscal_semanal": -0.02, "aprobacion_semanal": 0.06}, "desbloquea": ["cur_hacienda_licitacion_unificada"]}, {"id": "est_3a", "camino": "estado", "nivel": 3, "semanas": 14, "requisitos": ["est_2"], "nombre": "Cobre con apellido", "texto": "Chile refina su cobre y lo vende con marca propia. Los compradores firman contratos largos y los inversionistas privados miran con cautela.", "titular": "El cobre ya no sale en bruto", "excluye": ["est_3b"], "reglas": {"economia_semanal": {"exportaciones": 0.012, "inversion": -0.006}, "aprobacion_semanal": 0.06}, "desbloquea": ["plan_refinacion_cobre", "plan_litio_baterias"]}, {"id": "est_3b", "camino": "estado", "nivel": 3, "semanas": 14, "requisitos": ["est_2"], "nombre": "Casas que fabrica el Estado", "texto": "Una fábrica pública arma viviendas por módulos y las lleva en camión. Las primeras llegan donde más se esperaba.", "titular": "La primera casa pública llegó en camión", "excluye": ["est_3a"], "reglas": {"aprobacion_regiones_bajas": 0.04, "fiscal_semanal": -0.02, "aprobacion_semanal": 0.07}, "desbloquea": ["plan_construccion_prefab", "cur_vivienda_banco_suelo"]}, {"id": "est_4", "camino": "estado", "nivel": 4, "semanas": 16, "requisitos": ["est_3a|est_3b"], "nombre": "Crédito para el que nunca califica", "texto": "La banca pública presta a quien siempre recibe un no. Casi todos pagan, y los que no pagan salen en la prensa.", "titular": "Le prestaron al que nunca calificaba", "reglas": {"economia_semanal": {"consumo": 0.008, "riesgo": 0.2}, "aprobacion_semanal": 0.06}, "desbloquea": ["eco_pyme_credito", "cur_hacienda_garantia_pymes"], "adelantado": {"empresas_min": 2}}, {"id": "est_5", "camino": "estado", "nivel": 5, "semanas": 18, "requisitos": ["est_4"], "nombre": "La empresa de todos", "texto": "Una empresa pública nueva reparte parte de sus utilidades en obras para las comunas. Funciona mientras nadie la use para pagar favores.", "titular": "Los chilenos ya son socios de algo", "pide": {"empresas_min": 1}, "efectos": [{"ind": "aprobacion", "delta": 1.5}], "reglas": {"aprobacion_semanal": 0.08, "fiscal_semanal": 0.03}, "desbloquea": ["estado_empresa_conectividad"], "evento": "evt_hr_estado", "huella": {"aprobacion_semanal": 0.02}}, {"id": "emp_1", "camino": "emprende", "nivel": 1, "semanas": 10, "requisitos": [], "nombre": "Un permiso, una ventanilla", "texto": "Abrir un negocio deja de ser una carrera de timbres. Un solo trámite, un solo plazo y una sola persona que responde.", "titular": "Abrir un local tomó una mañana", "reglas": {"velocidad_obras": 0.05, "aprobacion_semanal": 0.06}, "desbloquea": ["cur_economia_ventanilla_unica"]}, {"id": "emp_2", "camino": "emprende", "nivel": 2, "semanas": 12, "requisitos": ["emp_1"], "nombre": "Pagar a tiempo también es política", "texto": "El Estado y las grandes empresas pagan sus facturas en 30 días. Las pymes respiran y la caja fiscal lo siente.", "titular": "La factura se pagó antes de vencer", "reglas": {"economia_semanal": {"crecimiento": 0.004, "consumo": 0.004}, "fiscal_semanal": -0.02, "aprobacion_semanal": 0.06}, "desbloquea": ["cur_economia_pago_30_dias"], "adelantado": {"fiscal_min": 70}}, {"id": "emp_3a", "camino": "emprende", "nivel": 3, "semanas": 14, "requisitos": ["emp_2"], "nombre": "Impuesto simple", "texto": "Menos tramos, menos excepciones y menos asesores para entenderlo. La inversión sube y la recaudación tarda en acomodarse.", "titular": "Hacer los impuestos cupo en una hoja", "excluye": ["emp_3b"], "reglas": {"economia_semanal": {"inversion": 0.012}, "fiscal_semanal": -0.02, "aprobacion_semanal": 0.06}, "desbloquea": ["cur_hacienda_reforma_primera_categoria"]}, {"id": "emp_3b", "camino": "emprende", "nivel": 3, "semanas": 14, "requisitos": ["emp_2"], "nombre": "Competencia de verdad", "texto": "Se acaban los mercados de dos vendedores que almuerzan juntos. Bajan algunos precios y se enojan algunos gremios.", "titular": "Bajó el precio y nadie se puso de acuerdo", "excluye": ["emp_3a"], "reglas": {"economia_semanal": {"inflacion": -0.004, "consumo": 0.006}, "apoyo_congreso": -0.005, "aprobacion_semanal": 0.06}, "desbloquea": ["cur_economia_cabotaje", "cur_economia_comercio_ilegal"]}, {"id": "emp_4", "camino": "emprende", "nivel": 4, "semanas": 16, "requisitos": ["emp_3a|emp_3b"], "nombre": "Del garaje al mundo", "texto": "Las empresas nuevas reciben capital, mentoría y una puerta afuera. La mayoría fracasa, y las que quedan contratan a cientos.", "titular": "Partió en un garaje y ya exporta", "reglas": {"economia_semanal": {"exportaciones": 0.01, "desempleo": -0.004}, "aprobacion_semanal": 0.06}, "desbloquea": ["cur_economia_capital_semilla", "eco_exportaciones"], "adelantado": {"crecimiento_min": 0.5}}, {"id": "emp_5", "camino": "emprende", "nivel": 5, "semanas": 18, "requisitos": ["emp_4"], "nombre": "Un país de dueños", "texto": "Trabajadores, pymes y familias tienen parte de lo que ayudan a crear. Falta ver si a todos les toca o solo a los de siempre.", "titular": "Más chilenos firman como dueños", "pide": {"fiscal_min": 25}, "efectos": [{"ind": "aprobacion", "delta": 1.5}], "reglas": {"economia_semanal": {"crecimiento": 0.006, "salarios": 0.006}, "aprobacion_semanal": 0.08}, "desbloquea": ["cur_economia_plan_crecimiento"], "evento": "evt_hr_emprende", "huella": {"economia_semanal": {"crecimiento": 0.002}}}, {"id": "reg_1", "camino": "regiones", "nivel": 1, "semanas": 10, "requisitos": [], "nombre": "El Consejo de Ministros viaja", "texto": "Una vez al mes el gabinete sesiona fuera de Santiago. Llegan con carpetas y vuelven con una lista de pendientes.", "titular": "El gabinete perdió el avión y conoció el terminal", "reglas": {"aprobacion_regiones": 0.025, "aprobacion_semanal": 0.07}, "desbloquea": ["cur_politica_gira_rezago"]}, {"id": "reg_2", "camino": "regiones", "nivel": 2, "semanas": 12, "requisitos": ["reg_1"], "nombre": "La plata se decide allá", "texto": "Cada gobierno regional maneja un fondo propio sin pedir permiso. Algunos lo gastan muy bien y otros aprenden en el camino.", "titular": "La región firmó su propio cheque", "reglas": {"velocidad_obras_regionales": 0.08, "fiscal_semanal": -0.02, "aprobacion_semanal": 0.07}, "desbloquea": ["cur_descentralizacion_rentas_regionales", "cur_descentralizacion_convenio_programacion"], "adelantado": {"obras_min": 1}}, {"id": "reg_3a", "camino": "regiones", "nivel": 3, "semanas": 14, "requisitos": ["reg_2"], "nombre": "Servicios fuera de Santiago", "texto": "Tres servicios públicos se mudan completos a regiones. Los funcionarios reclaman, y los arriendos de la nueva sede suben.", "titular": "El servicio se mudó y dejó la planta", "excluye": ["reg_3b"], "reglas": {"aprobacion_regiones": 0.04, "fallo_delegacion": 0.05, "aprobacion_semanal": 0.06}, "desbloquea": ["cur_descentralizacion_sedes_regionales", "dil_servicios_regiones"]}, {"id": "reg_3b", "camino": "regiones", "nivel": 3, "semanas": 14, "requisitos": ["reg_2"], "nombre": "Trenes, puertos y fibra", "texto": "Las obras parten por los extremos y no por la capital. Se nota en el mapa antes que en las encuestas.", "titular": "La obra partió por el extremo", "excluye": ["reg_3a"], "reglas": {"velocidad_obras_regionales": 0.06, "economia_semanal": {"exportaciones": 0.006}, "fiscal_semanal": -0.01, "aprobacion_regiones": 0.04, "aprobacion_semanal": 0.06}, "desbloquea": ["plan_red_ferroviaria", "cur_descentralizacion_conectividad_digital"], "adelantado": {"obras_min": 2}}, {"id": "reg_4", "camino": "regiones", "nivel": 4, "semanas": 16, "requisitos": ["reg_3a|reg_3b"], "nombre": "Gobernadores con las llaves", "texto": "Los gobernadores deciden sobre transporte, vivienda y fomento. Cuando algo sale mal, ya no pueden culparte solo a ti.", "titular": "El gobernador ya no tiene a quién echarle la culpa", "reglas": {"aprobacion_regiones_bajas": 0.06, "apoyo_congreso": -0.005, "aprobacion_semanal": 0.07}, "desbloquea": ["des_gobernadores", "cur_descentralizacion_competencias_fomento"]}, {"id": "reg_5", "camino": "regiones", "nivel": 5, "semanas": 18, "requisitos": ["reg_4"], "nombre": "Dieciséis capitales", "texto": "Ninguna decisión sobre una región se toma sin esa región en la mesa. Gobernar se vuelve más lento, y también más justo.", "titular": "Chile dejó de ser Santiago y alrededores", "pide": {"obras_min": 2}, "efectos": [{"ind": "aprobacion", "delta": 1.5}], "reglas": {"aprobacion_regiones": 0.05, "velocidad_obras_regionales": 0.05, "aprobacion_semanal": 0.08}, "desbloquea": ["cur_descentralizacion_reforma_gobiernos_regionales"], "evento": "evt_hr_regiones", "huella": {"aprobacion_regiones": 0.015}}, {"id": "acu_1", "camino": "acuerdo", "nivel": 1, "semanas": 10, "requisitos": [], "nombre": "Café con la oposición", "texto": "Una reunión fija cada quince días, sin cámaras y con minuta. Lo primero que se acuerda es quién lleva las galletas.", "titular": "Se juntaron y nadie filtró nada", "reglas": {"tc_recurso": -0.03}, "desbloquea": ["cur_politica_mesa_oposicion"]}, {"id": "acu_2", "camino": "acuerdo", "nivel": 2, "semanas": 12, "requisitos": ["acu_1"], "nombre": "Diez puntos firmados", "texto": "Gobierno y oposición publican diez leyes que quieren sacar juntos. Tus aliados preguntan por qué se enteraron por la prensa.", "titular": "Diez leyes con firma de ambos lados", "efectos": [{"ind": "cohesion", "delta": -4.0}], "reglas": {"apoyo_congreso": 0.01}, "desbloquea": ["cur_politica_protocolo_comites", "cur_politica_agenda_senado"]}, {"id": "acu_3a", "camino": "acuerdo", "nivel": 3, "semanas": 14, "requisitos": ["acu_2"], "nombre": "Un ministro del otro lado", "texto": "Alguien de la oposición entra al gabinete con cartera propia. Es un gesto enorme y un dolor de cabeza cada lunes.", "titular": "El ministro nuevo votó por el rival", "excluye": ["acu_3b"], "efectos": [{"ind": "cohesion", "delta": -5.0}], "reglas": {"apoyo_congreso": 0.01, "fallo_delegacion": 0.05}, "desbloquea": ["cur_politica_pacto_centro"]}, {"id": "acu_3b", "camino": "acuerdo", "nivel": 3, "semanas": 14, "requisitos": ["acu_2"], "nombre": "Expertos sin carné", "texto": "Una comisión sin militantes escribe las reformas difíciles. Trabajan muy bien y hablan en un idioma que nadie entiende.", "titular": "El informe tiene 400 páginas y razón", "excluye": ["acu_3a"], "reglas": {"tc_exito": 0.05, "riesgo_cartas": -0.05, "desgaste_aprobacion": 0.04}, "desbloquea": ["cur_politica_comision_probidad"]}, {"id": "acu_4", "camino": "acuerdo", "nivel": 4, "semanas": 16, "requisitos": ["acu_3a|acu_3b"], "nombre": "La reforma que nadie quería firmar", "texto": "Pensiones, impuestos o salud: el acuerdo entra al tema que todos esquivan. Cada lado cede algo que había prometido no ceder.", "titular": "Todos perdieron algo y salió la reforma", "efectos": [{"ind": "capital", "delta": 2.0}], "reglas": {"insistencia_veto": -0.1, "apoyo_congreso": 0.005}, "desbloquea": ["cur_politica_acuerdo_legislatura", "cur_hacienda_reforma_integral"], "adelantado": {"leyes_min": 15}}, {"id": "acu_5", "camino": "acuerdo", "nivel": 5, "semanas": 18, "requisitos": ["acu_4"], "nombre": "Lo que queda cuando te vas", "texto": "El acuerdo queda escrito para que el próximo gobierno no parta de cero. Nadie te lo agradece hoy, y tal vez lo hagan en diez años.", "titular": "El próximo gobierno ya tiene por dónde partir", "pide": {"leyes_min": 8, "cohesion_min": 50}, "efectos": [{"ind": "aprobacion", "delta": 1.5}], "reglas": {"apoyo_congreso": 0.01, "economia_semanal": {"riesgo": -0.3, "inversion": 0.006}}, "desbloquea": ["cur_politica_reforma_regimen"], "evento": "evt_hr_acuerdo", "huella": {"apoyo_congreso": 0.01}}, {"id": "seg_1", "camino": "tranquilos", "nivel": 1, "semanas": 10, "requisitos": [], "nombre": "La plaza vuelve a ser plaza", "texto": "Luz, bancas y patrullaje en las plazas que la gente evitaba. La primera señal de éxito es una pelota.", "titular": "Volvieron los niños a la plaza", "reglas": {"economia_semanal": {"calidad_vida": 0.006}}, "desbloquea": ["seg_plan_calles", "cur_obras_parques_barrios"]}, {"id": "seg_2", "camino": "tranquilos", "nivel": 2, "semanas": 12, "requisitos": ["seg_1"], "nombre": "Seguir la plata", "texto": "Los equipos financieros rastrean de dónde sale el dinero del crimen. Es lento, aburrido y duele más que una redada.", "titular": "Cayó la banda por una boleta", "reglas": {"economia_semanal": {"homicidios": -0.002}}, "desbloquea": ["cur_seguridad_unidad_inteligencia_financiera"]}, {"id": "seg_3", "camino": "tranquilos", "nivel": 3, "semanas": 14, "requisitos": ["seg_2"], "nombre": "Cárceles que no mandan afuera", "texto": "Se corta la señal, se separa a los jefes y se trabaja adentro. Los barrios lo notan primero que los titulares.", "titular": "La llamada desde la cárcel no entró", "reglas": {"economia_semanal": {"homicidios": -0.003}, "fiscal_semanal": -0.02}, "desbloquea": ["cur_seguridad_modernizar_carceles", "cur_seguridad_reinsercion_laboral"]}, {"id": "seg_4", "camino": "tranquilos", "nivel": 4, "semanas": 16, "requisitos": ["seg_3"], "nombre": "Caminar a casa", "texto": "Se mide el miedo además del delito, y se gobierna para los dos. Un día alguien vuelve caminando y no lo piensa.", "titular": "Volvió caminando y no pasó nada", "reglas": {"economia_semanal": {"calidad_vida": 0.01}, "aprobacion_semanal": 0.04}, "desbloquea": ["cur_seguridad_barrios_prioritarios"], "evento": "evt_hr_tranquilos"}, {"id": "vid_1", "camino": "vida", "nivel": 1, "semanas": 10, "requisitos": [], "nombre": "Hora médica con fecha", "texto": "Cada persona en lista de espera recibe un día y un nombre. Cumplirlo es otra cosa, pero ya no es un quizás.", "titular": "Le dieron hora, y era este año", "reglas": {"economia_semanal": {"listas_espera": -1.0}}, "desbloquea": ["sal_listas_espera", "cur_salud_listas_espera_pabellon"]}, {"id": "vid_2", "camino": "vida", "nivel": 2, "semanas": 12, "requisitos": ["vid_1"], "nombre": "Nadie falta a clases", "texto": "Un equipo llama, visita y pregunta qué pasó. Muchas veces la respuesta es una zapatilla o una micro.", "titular": "Faltaba una zapatilla, no las ganas", "reglas": {"economia_semanal": {"simce": 0.006, "desercion": -0.001}}, "desbloquea": ["cur_educacion_ausentismo_escolar"]}, {"id": "vid_3", "camino": "vida", "nivel": 3, "semanas": 14, "requisitos": ["vid_2"], "nombre": "El gimnasio abre de noche", "texto": "Deporte, música y talleres en las escuelas cuando terminan las clases. Aquí parten los campeones y los que solo querían un lugar.", "titular": "La luz del gimnasio sigue prendida", "reglas": {"economia_semanal": {"calidad_vida": 0.008}, "fiscal_semanal": -0.02}, "desbloquea": ["soc_deporte", "soc_cultura"]}, {"id": "vid_4", "camino": "vida", "nivel": 4, "semanas": 16, "requisitos": ["vid_3"], "nombre": "Llegar a fin de mes", "texto": "Transporte, remedios y luz se miran como una sola cuenta. El país se arregla en la mesa de la cocina.", "titular": "Sobró algo el día 30", "reglas": {"economia_semanal": {"pobreza": -0.004, "consumo": 0.006}, "aprobacion_semanal": 0.03}, "desbloquea": ["cur_salud_farmacia_comunal", "cur_social_subsidio_electrico"], "evento": "evt_hr_vida"}, {"id": "mun_1", "camino": "mundo", "nivel": 1, "semanas": 10, "requisitos": [], "nombre": "Embajadas que venden", "texto": "Cada embajada recibe una meta de comercio y otra de cultura. El vino ayuda con ambas.", "titular": "La embajada cerró un contrato en la recepción", "reglas": {"economia_semanal": {"exportaciones": 0.004}}, "desbloquea": ["eco_exportaciones"]}, {"id": "mun_2", "camino": "mundo", "nivel": 2, "semanas": 12, "requisitos": ["mun_1"], "nombre": "Vecinos primero", "texto": "Se conversa con los tres vecinos antes de conversar con el resto. Hay temas viejos, y hay camiones esperando.", "titular": "El paso fronterizo abrió a la hora", "reglas": {"economia_semanal": {"exportaciones": 0.006, "crecimiento": 0.002}}, "desbloquea": ["ext_corredor_argentina", "ext_mesa_bolivia", "ext_frontera_peru"]}, {"id": "mun_3", "camino": "mundo", "nivel": 3, "semanas": 14, "requisitos": ["mun_2"], "nombre": "Puerta de entrada al Pacífico", "texto": "Puertos, cables y vuelos hacen que lo de medio continente pase por aquí. Las ciudades puerto piden su parte.", "titular": "Medio continente pasó por el puerto", "reglas": {"economia_semanal": {"exportaciones": 0.008}, "fiscal_semanal": -0.02}, "desbloquea": ["plan_megapuertos", "ext_alianza_pacifico"]}, {"id": "mun_4", "camino": "mundo", "nivel": 4, "semanas": 16, "requisitos": ["mun_3"], "nombre": "Un país chico con voz grande", "texto": "Te llaman cuando hay que juntar a dos que no se hablan. Dentro del país preguntan cuándo vuelves.", "titular": "Chile sentó a dos países a la mesa", "reglas": {"economia_semanal": {"riesgo": -0.2, "inversion": 0.006}, "aprobacion_semanal": 0.02}, "desbloquea": ["pol_gira"], "evento": "evt_hr_mundo"}], "texto_motivo": "Hoja de ruta", "cifras_ilustrativas": true},
   "evolucion_personaje": {
     "nota": "Sistemas v3, A+C (V3-23; docs/DISENO_SISTEMAS_V3.md §A «Evolución durante la carrera»). Solo con personaje propio. Experiencia por hechos vividos: cada promesa de campaña cumplida cuenta como ley emblemática (ley_emblematica), cada salida de una crisis (crisis_superada), cada esqueleto revelado que sobrevives (escandalo_sobrevivido) y cada gobierno completo (gobierno_completo); la experiencia de cada gobierno se anota en estado.extra con tope_por_gobierno. Desbloquea los nodos de personaje del árbol de habilidades (exp_min en puntos_habilidad.nodos). Entre gobiernos se puede cambiar de estilo una vez por periodo pagando costo_cambio_estilo_exp de experiencia. Los rasgos maduran: tras semanas_madurar_rasgo semanas de gobierno sin que salga a la luz un esqueleto, el contra de los rasgos se multiplica por factor_contra_madurado al empezar el gobierno siguiente. Reputación y relaciones ya se arrastran entre gobiernos (estado.extra.personaje). Cifras ilustrativas.",
     "exp_por_evento": {"ley_emblematica": 1, "crisis_superada": 2, "escandalo_sobrevivido": 2, "gobierno_completo": 3},
@@ -8324,7 +9482,8 @@
         "nombramientos": 1,
         "fondos": 3,
         "empresas": 5,
-        "ciencia": 8
+        "ciencia": 8,
+        "ruta": 7
       }
     }
   },
@@ -8371,8 +9530,10 @@
   "primarias_partido": {"nota": "§R13 (23-dic-2026, dueño: «que en todo las partes superemos el ochenta de 100»). Perder debe costar: al terminar la oposición tu partido elige a su candidato en primarias internas y las puedes perder. Tu apoyo interno parte en base y suma o resta según la cohesión de tu partido (por_cohesion por punto sobre o bajo 50), tu aprobación (por_aprobacion por punto sobre o bajo 40), la derrota anterior (por_castigo por cada punto de castigo_derrota), lo que hiciste en la oposición (oposicion: cada acción ofensiva que resultó suma ok y la que salió mal resta mal, con tope) y la alianza que elegiste (alianza). El retador interno tiene una fuerza fija por semilla y ciclo (± retador_fuerza) y la votación suma un azar propio (± ruido). Ganas con umbral o más. Si las pierdes, la carrera sigue en otra oposición (como una derrota). La vía independiente no tiene primarias de partido. Votos de militantes ILUSTRATIVOS.", "base": 52.5, "umbral": 50.0, "por_cohesion": 0.12, "centro_cohesion": 70.0, "centro_aprobacion": 45.0, "por_aprobacion": 0.2, "por_castigo": -0.9, "retador_fuerza": 6.0, "ruido": 3.0, "ronda_retador": 21, "ronda_voto": 22, "comodo": 6.0, "riesgo": 1.0, "tope_oposicion": 7.0, "oposicion": {"fiscalizar": {"ok": 0.3, "mal": 0.0}, "investigadora": {"ok": 1.0, "mal": -1.0}, "interpelar": {"ok": 1.2, "mal": -2.0}, "acusar": {"ok": 3.0, "mal": -3.0}, "ley_alt": {"ok": 0.8, "mal": -0.3}}, "alianza": {"pacto_amplio": -2.0, "pacto_programatico": 0.5, "primarias": -2.5, "solo": 1.0}, "retadores": [{"nombre": "Tomás Echeverría Lagos", "perfil": "Diputado joven que llena los auditorios de las universidades."}, {"nombre": "Carolina Urrutia Paredes", "perfil": "Senadora con años en el partido y amigos en cada directiva regional."}, {"nombre": "Ignacio Barrientos Vera", "perfil": "Alcalde popular que pide «renovar la cara del partido»."}, {"nombre": "Daniela Fuenzalida Rojas", "perfil": "Exdirigenta estudiantil que habla de lealtad a las bases."}, {"nombre": "Héctor Sanhueza Molina", "perfil": "Exministro que cree que el partido le debe una candidatura."}, {"nombre": "Valentina Ortúzar Peña", "perfil": "Economista del ala moderada, preferida por los empresarios."}]},
   "promesas_ambicion": {"nota": "§R13 (23-dic-2026; evaluación 2: «elegir cuántas promesas y su ambición (pequeña, media, grande) con costo y premio explícitos»): en el panel de campaña eliges la ambición de las promesas que vienen. `aprobacion` multiplica lo que rinde cada promesa en la campaña; `costo` multiplica lo que cuesta cada una que siga pendiente al evaluar el legado (legado › penal_capital y penal_aprobacion, con sus topes). Sin elegir, medianas (los bots no eligen). Cuántas promesas haces lo decides tú al jugar cartas en la campaña; el panel muestra cuánto te costarían las que llevas. Cifras ILUSTRATIVAS del juego.", "defecto": "media", "niveles": {"pequena": {"nombre": "Pequeñas", "aprobacion": 0.7, "costo": 0.5, "descripcion": "Rinden menos en la campaña y, si no las cumples, cuestan la mitad."}, "media": {"nombre": "Medianas", "aprobacion": 1.0, "costo": 1.0, "descripcion": "Lo de siempre: rinden y cuestan lo normal."}, "grande": {"nombre": "Grandes", "aprobacion": 1.4, "costo": 1.8, "descripcion": "Rinden mucho más en la campaña, pero cada una que no cumplas te costará casi el doble."}}},
   "legado_gobierno": {"nota": "§R14b (integración de las rondas 12 a 14, 23-dic-2026): con el tope de los logros (§R14) el segundo gobierno de la carrera y los siguientes caían 6 de 23 en normal con los bots (antes casi nunca). La causa principal resultó ser la deuda: el gobierno siguiente hereda la del anterior (cerca de 75-80 % del PIB) y el riesgo país de §R12 le restaba 70-240 puntos de aprobación por mandato. Dos ayudas del legado del último gobierno cerrado (su tramo en legado_carrera › tramos, o «caido»): ancla_por_tramo suma puntos al ancla de aprobación en cada semana del gobierno siguiente (la aprobación tiende al ancla un 10 % por semana) y deuda_heredada_por_tramo es la fracción de la deuda heredada sobre el umbral del riesgo país que no se cobra en ese gobierno (los mercados cobran la deuda que agrega el gobierno nuevo). El primer gobierno no cambia. sim/legado_gobierno.gd. Cifras ILUSTRATIVAS, medidas con bots en docs/DECISIONES.md §R14b.", "ancla_por_tramo": {"recordado": 3.0, "correcto": 2.0, "sin_huella": 1.0, "caido": -1.0}, "texto_motivo": "El legado de tu gobierno anterior", "deuda_heredada_por_tramo": {"recordado": 1.0, "correcto": 1.0, "sin_huella": 0.9, "caido": 0.6}, "nota_r15": "§R15 (dueño, 23-dic-2026: «legado debe ser mas importante» y «dale con las 5 ideas», idea «El Chile que dejaste»): el legado pesa más y se elige. ancla_por_tramo sube (recordado 2→3, correcto 1,5→2) y un gobierno caído resta 1 punto de ancla. sellos: al cerrar un gobierno que no cayó eliges uno para tu próximo gobierno (si no eliges, defecto); sus reglas se suman a las reglas vigentes durante todo ese gobierno, multiplicadas por mult_por_tramo del tramo que dejaste. obras_recordadas: al asumir, cada región suma por_obra de aprobación por cada obra que terminaste en ella en tu gobierno anterior, hasta tope_region. memoria_actores: los actores que dejaste como aliados o enemigos (relación ≥ umbral_aliado o ≤ umbral_hostil de actores › consecuencias, hasta max de cada uno) aplican su consecuencia de aliado u hostil (o defecto) × factor cada semana de las primeras semanas de tu próximo gobierno. sim/legado_gobierno.gd y sim/acta_legado.gd. Cifras ILUSTRATIVAS, medidas con bots en docs/DECISIONES.md §R15.", "sellos": {"defecto": "calle", "orden": ["calle", "partido", "cuentas"], "mult_por_tramo": {"recordado": 1.5, "correcto": 1.0, "sin_huella": 0.5, "caido": 0.0}, "lista": {"calle": {"nombre": "Una calle que te recuerda", "texto": "La gente vuelve a confiar en ti: tu aprobación sube un poco cada semana de tu próximo gobierno.", "reglas": {"aprobacion_semanal": 0.1}}, "partido": {"nombre": "Un partido que te sigue", "texto": "Tus parlamentarios aprendieron a gobernar contigo: el Congreso te apoya más en tu próximo gobierno.", "reglas": {"apoyo_congreso": 0.04}}, "cuentas": {"nombre": "Cuentas en orden", "texto": "Dejaste una forma de administrar: la caja fiscal se recupera un poco cada semana de tu próximo gobierno.", "reglas": {"fiscal_semanal": 0.05}}}}, "obras_recordadas": {"por_obra": 0.5, "tope_region": 2.0}, "memoria_actores": {"semanas": 52, "max": 3, "factor": 1.0, "texto_motivo": "Aliados y enemigos de tu gobierno anterior", "defecto": {"ind": "cohesion", "aliado": 0.05, "hostil": -0.1}}},
+  "expresidente": {"nota": "§R21 «Después de La Moneda»: etapa opcional de 8 trimestres tras el mandato. rep e inf van de 0 a 100; presion de la investigación también. rep_caida: puntos de reputación inicial que resta un gobierno caído frente a uno que terminó el mandato (art. 30 CPR: la dignidad de expresidente es para quien cumple el período). noticias.propio_obra y otro_obra: tarjetas con {obra}, una obra terminada del periodo. Cifras ilustrativas.", "trimestres": 8, "focos_cierre": 3, "ruido": 1.5, "influencia_por_capital": 1.0, "caminos": {"sucesor": {"rep": 1.0, "inf": 4.0, "cierre": {"campana": {"prob": {"base": 0.45, "por_rep": 0.012}, "efectos": {"campana_bien": {"rep": 4.0, "inf": 12.0}, "campana_mal": {"rep": -6.0, "inf": -10.0}}}, "silencio": {"efectos": {"rep": 3.0, "inf": -6.0}}}}, "memorias": {"rep": 2.0, "inf": 1.0, "cierre": {"todo": {"efectos": {"rep": 6.0, "inf": 6.0}, "por_choque": 2.0, "choques_max": 4}, "prudencia": {"efectos": {"rep": 2.0, "inf": 0.0}}}}, "investigacion": {"rep": -1.0, "inf": -1.0, "presion": -14.0, "cierre": {"colaborar": {"efectos": {"rep": -6.0, "inf": -3.0}}, "defenderse": {"prob": {"base": 0.7, "por_presion": 0.008}, "efectos": {"defenderse_bien": {"rep": 5.0, "inf": 3.0}, "defenderse_mal": {"rep": -15.0, "inf": -12.0}}}}}, "mirar": {"rep": 0.0, "inf": -1.0}}, "sucesor": {"max_ministros": 3, "piso_ministro": 0.05, "por_lealtad": 0.02, "piso_partido": 0.0}, "investigacion": {"fiscal_bajo": 30.0, "rival_fuerte": 60.0, "presion_inicial": 15.0, "presion_trimestre": 8.0, "rep_desatendida": 1.0, "formaliza_desde": 60.0}, "legado": {"rep_por_punto": 10.0, "tope": 4.0}, "destinos": [{"id": "volver", "nombre": "Volver a competir", "texto": "Vuelves a la arena: la carrera sigue y tu paso como expresidente pesa en la próxima campaña.", "requiere": {"inf": 40.0}, "bono": 0.5, "sigue": true}, {"id": "organismo", "nombre": "Un cargo en un organismo internacional", "texto": "Te vas a trabajar afuera: el país te recuerda por tu última foto en La Moneda.", "requiere": {"rep": 60.0, "sin_formalizar": true}, "bono": 1.0}, {"id": "academia", "nombre": "Profesor universitario y columnista", "texto": "Das clases y escribes columnas que tus exministros leen con lupa.", "requiere": {"rep": 45.0}, "bono": 0.5}, {"id": "fundacion", "nombre": "Tu propia fundación", "texto": "Armas una fundación con tu nombre: seminarios, informes y una lista de invitados que dice mucho.", "requiere": {"inf": 35.0}, "bono": 0.0}, {"id": "directorios", "nombre": "Directorios de empresas", "texto": "Te sientas en directorios: buen sueldo y titulares incómodos cada tanto.", "requiere": {}, "bono": -1.0}, {"id": "retiro", "nombre": "Retiro en el sur", "texto": "Te retiras a una parcela en el sur. Contestas el teléfono cuando quieres.", "requiere": {}, "bono": 0.0}], "titulos": {"sucesor": "El expresidente que eligió sucesor", "campana_bien": "El expresidente que dejó heredero", "campana_mal": "El expresidente que no pudo con su delfín", "silencio": "El expresidente que eligió el silencio", "memorias": "El de las memorias", "todo": "El de las memorias que nadie olvidó", "prudencia": "El de las memorias prudentes", "investigacion": "El expresidente investigado", "colaborar": "El que colaboró con la justicia", "defenderse_bien": "El que se defendió y salió limpio", "defenderse_mal": "El que se defendió hasta el final"}, "lineas": {"campana_bien": "Tu sucesor ganó con tu apoyo en la campaña.", "campana_mal": "Bajaste a la campaña y tu sucesor perdió igual.", "silencio": "No te metiste en la campaña de tu sucesor.", "todo": "Publicaste tus memorias con todo: vendieron y tus exministros dolidos respondieron.", "prudencia": "Publicaste unas memorias prudentes: poco eco y nadie ofendido.", "colaborar": "Colaboraste con la investigación: costó reputación y el caso se cerró limpio.", "defenderse_bien": "Te defendiste en la investigación y el caso se cerró sin cargos.", "defenderse_mal": "Te defendiste y la investigación terminó en formalización.", "formalizado": "La investigación que dejaste sin atender terminó en formalización.", "investigacion_abierta": "La investigación siguió abierta, sin cargos por ahora."}, "rep_neutra": 50.0, "prob_min": 0.05, "prob_max": 0.95, "noticias": {"propio": ["«{ley}» sigue en pie, con otro nombre en el afiche.", "El nuevo gobierno defendió «{ley}» en el Congreso y te citó en el discurso."], "otro": ["El Congreso empezó a revisar «{ley}». Nadie te llamó para preguntarte.", "El nuevo gobierno anunció cambios a «{ley}»: tus exministros salieron a defenderla."], "cualquiera": ["Una escolar te pidió una foto y te preguntó qué hacías antes.", "Un vecino te reclama por algo que decidió el gobierno actual.", "Te invitaron a un seminario sobre tu gobierno y llegaste temprano."], "propio_obra": ["Te guardaron un asiento en primera fila para la inauguración de {obra}."], "otro_obra": ["Inauguraron {obra}. En el discurso no te nombraron."]}, "rep_caida": 5.0, "otro_cargo": {"nota": "§R23 «Buscar otro cargo público» (diseño «Qué ser al dejar La Moneda», 4.D): al dejar La Moneda vuelves a la Carrera por semestres. Sin Carrera previa la vida se arma desde tu personaje con edad_sin_carrera años al salir (el juego no guarda la edad del Presidente). reputacion_por_aprobacion: la reputación de la vida nueva es la aprobación final por este factor, menos rep_caida si el gobierno cayó. red_min, apoyo_partido_min y bienestar: pisos al salir; ahorros: lo que suma tu paso por La Moneda (millones ilustrativos). Dieta de expresidente (art. 30 CPR, solo mandato completo): cada semestre el sueldo del cargo dieta_como (la dieta de un senador); se suspende mientras ejerzas un cargo o un trabajo pagado con fondos públicos, salvo los de docencia. Cifras ilustrativas.", "edad_sin_carrera": 52, "reputacion_por_aprobacion": 1.0, "red_min": 55.0, "apoyo_partido_min": 60.0, "bienestar": 60.0, "ahorros": 12.0, "dieta_como": "senador", "docencia": ["docente"]}},
   "reforma_reeleccion": {"nota": "§R19 (24-dic-2026, dueño: «si cambio la constitución para eliminar o modificar las reelecciones, ¿qué pasa?»): la carta reforma_reeleccion es interactiva. Antes de presentarla eliges la versión que va al Congreso (sim/reforma_reeleccion.gd). costo: lo que cuesta anunciarla, además de los efectos de la carta. mandatos_max: mandatos seguidos como máximo (el tope ya no se salta postulando: la racha se guarda mientras ganes tu propia reelección). castigo_campana_por_mandato: aprobación que pierde tu campaña de reelección por cada mandato seguido ya cumplido (se suma al castigo de una derrota, hasta castigo_campana_max). derogacion: desde ese mandato seguido, si terminas con aprobación bajo aprobacion_max, el Congreso deroga la reelección y vuelves a la oposición. La reforma queda vigente en los gobiernos siguientes (dueño, 22-dic-2026). Sin elegir vale «una». Cifras ilustrativas; la reelección inmediata no existe en la Constitución vigente (art. 25).", "orden": ["una", "indefinida"], "versiones": {"una": {"nombre": "Una sola reelección", "texto": "Puedes gobernar dos periodos seguidos y después tienes que irte. Cuesta menos apoyo.", "mandatos_max": 2, "costo": {}}, "indefinida": {"nombre": "Reelección sin límite", "texto": "Puedes seguir mientras ganes, pero cada campaña de reelección parte más cuesta arriba y, si terminas un mandato débil, la oposición puede derogarla.", "mandatos_max": 99, "costo": {"aprobacion": -3.0, "cohesion": -4.0, "capital": -2.0}, "castigo_campana_por_mandato": 4.0, "castigo_campana_max": 14.0, "derogacion": {"desde_mandato": 2, "aprobacion_max": 45.0}}}},
   "medios_accion": {"nota": "Medios interactivos (dueño, 23-dic-2026: «medios de comunicación más interactivos»; docs/DECISIONES.md › «Medios interactivos»). Derecho a réplica ante un titular hostil, filtraciones que puedes desmentir, explicar o dejar pasar, y avisaje estatal que mejora la relación con un medio pero se escruta si se concentra. La relación con cada medio es la de su periodista del elenco ampliado. Medios y periodistas ficticios; cifras ILUSTRATIVAS del juego.", "activo": true, "historial": 8, "umbral_trato": 0.25, "replica": {"costo_mov": 1, "max_semana": 2, "tonos": ["hostil"], "prob_base": 0.55, "peso_relacion": 0.3, "por_estilo": {"sobrio": 0.05, "militante": -0.1, "tabloide": -0.2, "economico": 0.05, "institucional": 0.1, "regional": 0.0}, "prob_min": 0.15, "prob_max": 0.85, "bien": {"aprob": 0.5, "relacion": 4.0}, "mal": {"aprob": -0.2, "relacion": -3.0}, "texto_motivo": "derecho a réplica"}, "filtracion": {"semana_min": 6, "cada_semanas": 3, "prob": 0.4, "separacion": 8, "plazo": 2, "semanas_revelar": 3, "pesos_medio": {"vocero": 1.0, "brecha": 3.0, "chispazo": 3.0, "pulso": 1.0, "canal": 0.5, "sur": 1.0}, "rasgo_filtrador": "filtrador", "mult_filtrador": 2.0, "solidez_medio": {"vocero": 0.05, "brecha": 0.15, "chispazo": -0.15, "pulso": 0.05, "canal": 0.1, "sur": -0.05}, "solidez_alta": 0.6, "solidez_media": 0.4, "temas": [{"id": "sobrecosto", "cierta": 0.45, "ind": "fiscal", "bajo": 40.0, "extra": 0.25}, {"id": "pugna_gabinete", "cierta": 0.45, "ind": "cohesion", "bajo": 45.0, "extra": 0.3}, {"id": "encuesta_interna", "cierta": 0.5, "ind": "aprobacion", "bajo": 35.0, "extra": 0.25}, {"id": "asesor_lobby", "cierta": 0.35, "ind": "capital", "bajo": 30.0, "extra": 0.2}, {"id": "recorte_oculto", "cierta": 0.4, "ind": "fiscal", "bajo": 30.0, "extra": 0.3}, {"id": "viaje_comitiva", "cierta": 0.4, "ind": "aprobacion", "bajo": 30.0, "extra": 0.15}], "desmentir": {"costo_mov": 0, "falsa": {"aprob": 0.3, "relacion": -3.0}, "cierta": {"aprob": -1.2, "capital": -2.0, "relacion": -4.0}}, "explicar": {"costo_mov": 1, "falsa": {"aprob": 0.25, "relacion": 2.0}, "cierta": {"aprob": -0.25, "relacion": 3.0}}, "ignorar": {"costo_mov": 0, "prob_crece": 0.6, "crece": {"aprob": -0.7, "relacion": 0.0}}, "texto_motivo": "una filtración", "texto_revelado": "un desmentido que no resistió"}, "avisaje": {"costo_mov": 1, "costo_fiscal": 0.3, "relacion": 6.0, "ventana": 26, "min_avisos": 3, "umbral_cuota": 0.6, "bloqueo": 13, "texto_motivo": "avisaje estatal", "escrutinio": {"aprob": -0.6, "capital": -1.0, "relacion_otros": -2.0, "texto_motivo": "escrutinio del avisaje estatal"}}},
-  "legado_informe": {"nota": "Informe del legado (dueño, 24-dic-2026: «a detalle tu legado, la vision y herencia cultural, social, economica»; sim/bitacora_legado.gd). cada_semanas: cada cuántas semanas de gobierno se anota una foto de los indicadores del estado (los económicos, sociales y de educación ya tienen su serie en la economía, cada 13 semanas). max_motores: cuántas decisiones o eventos se muestran como lo que más movió cada indicador (los efectos declarados de las cartas jugadas y de los eventos del periodo). estado: indicadores del estado que sigue el informe, con su área. area_por_grupo y area_por_categoria: a qué herencia va cada grupo de la economía y cada categoría de carta. areas: el orden y el nombre de cada herencia en el informe.", "cada_semanas": 13, "max_motores": 3, "estado": [{"id": "aprobacion", "nombre": "Aprobación", "unidad": "%", "bueno_si_sube": true, "area": "politica"}, {"id": "capital", "nombre": "Capital político", "unidad": "puntos", "bueno_si_sube": true, "area": "politica"}, {"id": "cohesion", "nombre": "Cohesión de tu partido", "unidad": "puntos", "bueno_si_sube": true, "area": "politica"}, {"id": "fiscal", "nombre": "Caja fiscal", "unidad": "puntos", "bueno_si_sube": true, "area": "economica"}, {"id": "viviendas_anio", "nombre": "Viviendas al año", "unidad": "viviendas", "bueno_si_sube": true, "area": "social"}], "area_por_grupo": {"precios": "economica", "actividad": "economica", "empleo": "economica", "externo": "economica", "fiscal": "economica", "educacion": "cultural", "social": "social"}, "area_por_categoria": {"hacienda": "economica", "economia": "economica", "energia": "economica", "obras": "economica", "transportes": "economica", "social": "social", "salud": "social", "vivienda": "social", "seguridad": "social", "educacion": "cultural", "medioambiente": "cultural", "descentralizacion": "institucional", "politica": "institucional", "estado": "institucional", "comite": "institucional", "oposicion": "institucional"}, "areas": [{"id": "politica", "nombre": "Tu gobierno", "texto": "Cómo terminó tu relación con el país, tu partido y el Congreso."}, {"id": "economica", "nombre": "Herencia económica", "texto": "Crecimiento, precios, empleo, comercio exterior y cuentas fiscales que recibe el próximo gobierno."}, {"id": "social", "nombre": "Herencia social", "texto": "Pobreza, salud, seguridad, vivienda y calidad de vida."}, {"id": "cultural", "nombre": "Herencia cultural y educativa", "texto": "Escuelas, universidades y medio ambiente: lo que tarda una generación en notarse."}, {"id": "institucional", "nombre": "Herencia institucional", "texto": "Leyes de Estado, regiones y reformas que siguen vigentes."}]},
-  "indices_sociales": {"nota": "Índices sociales con fuente oficial (dueño, 23-dic-2026: «nos faltan índices sociales en el juego, un apartado solo de los indicadores generales»; docs/INDICES_SOCIALES.md). Cada índice parte de su última cifra oficial (data/indicadores_reales.json con su fuente en data/fuentes.json) y se mueve cada semana de gobierno hacia una meta: inicial + Σ sigue[x] × (x − su valor de partida) + impulso. x son indicadores de la economía (leyes.json › economia › indicadores, contra su «inicial») o del núcleo (contra nucleo › ref). El impulso suma lo que dejan las cartas por categoría (cartas; las leyes por factor_ley) y los eventos (familias_evento y eventos), que llegan «rezago» semanas después y se desgastan un «desgaste» por semana. El valor avanza «ajuste» de la distancia a la meta por semana. Sin azar. En un gobierno de época (calendario anterior a anio_base) no se calculan ni se muestran: no hay cifras de la época. Cifras de movimiento ILUSTRATIVAS.", "anio_base": 2026, "semanas_serie": 8, "max_puntos_serie": 60, "max_mandatos": 8, "factor_ley": 1.5, "nucleo": {"aprobacion": {"nombre": "Aprobación", "unidad": "%", "decimales": 1, "bueno_si_sube": true, "ref": 50.0}, "capital": {"nombre": "Capital político", "unidad": "puntos", "decimales": 0, "bueno_si_sube": true, "ref": 60.0}, "cohesion": {"nombre": "Cohesión de la coalición", "unidad": "puntos", "decimales": 0, "bueno_si_sube": true, "ref": 70.0}, "fiscal": {"nombre": "Caja fiscal", "unidad": "puntos", "decimales": 0, "bueno_si_sube": true, "ref": 60.0}}, "indices": [{"id": "pobreza_multi", "nombre": "Pobreza multidimensional", "unidad": "% de personas", "decimales": 1, "inicial": 17.7, "min": 3.0, "max": 60.0, "bueno_si_sube": false, "ajuste": 0.04, "desgaste": 0.004, "rezago": 12, "sigue": {"pobreza": 0.4, "desempleo": 0.2}}, {"id": "gini", "nombre": "Desigualdad (Gini)", "unidad": "de 0 a 1", "decimales": 3, "inicial": 0.488, "min": 0.35, "max": 0.65, "bueno_si_sube": false, "ajuste": 0.03, "desgaste": 0.003, "rezago": 16, "sigue": {"desempleo": 0.002, "salarios": -0.001}}, {"id": "informalidad", "nombre": "Informalidad laboral", "unidad": "% de ocupados", "decimales": 1, "inicial": 26.4, "min": 15.0, "max": 45.0, "bueno_si_sube": false, "ajuste": 0.06, "desgaste": 0.005, "rezago": 8, "sigue": {"desempleo": 0.4, "crecimiento": -0.2}}, {"id": "deficit_habitacional", "nombre": "Déficit habitacional", "unidad": "miles de viviendas", "decimales": 1, "inicial": 491.804, "min": 100.0, "max": 1200.0, "bueno_si_sube": false, "ajuste": 0.03, "desgaste": 0.002, "rezago": 26, "sigue": {"crecimiento": -2.0, "tasa": 3.0}}, {"id": "victimizacion", "nombre": "Hogares víctimas de delitos", "unidad": "% de hogares", "decimales": 1, "inicial": 37.7, "min": 15.0, "max": 60.0, "bueno_si_sube": false, "ajuste": 0.05, "desgaste": 0.006, "rezago": 10, "sigue": {"homicidios": 0.8, "desempleo": 0.2}}, {"id": "inseguridad", "nombre": "Percepción de inseguridad", "unidad": "% que cree que la delincuencia subió", "decimales": 1, "inicial": 82.9, "min": 40.0, "max": 98.0, "bueno_si_sube": false, "ajuste": 0.06, "desgaste": 0.008, "rezago": 6, "sigue": {"homicidios": 2.0, "aprobacion": -0.08}}, {"id": "confianza_gobierno", "nombre": "Confianza en el Gobierno", "unidad": "% con mucha o bastante", "decimales": 0, "inicial": 17.0, "min": 3.0, "max": 70.0, "bueno_si_sube": true, "ajuste": 0.08, "desgaste": 0.01, "rezago": 4, "sigue": {"aprobacion": 0.35, "cohesion": 0.05}}, {"id": "participacion_cultural", "nombre": "Participación cultural", "unidad": "% de personas", "decimales": 1, "inicial": 75.4, "min": 40.0, "max": 95.0, "bueno_si_sube": true, "ajuste": 0.03, "desgaste": 0.003, "rezago": 20, "sigue": {"salarios": 0.4, "calidad_vida": 0.03, "desempleo": -0.2}}], "cartas": {"social": {"pobreza_multi": -0.02, "gini": -0.0001, "participacion_cultural": 0.005}, "vivienda": {"deficit_habitacional": -1.2, "pobreza_multi": -0.02}, "obras": {"deficit_habitacional": -0.1, "informalidad": -0.01}, "salud": {"pobreza_multi": -0.008}, "educacion": {"pobreza_multi": -0.006, "gini": -2e-05, "participacion_cultural": 0.008}, "economia": {"informalidad": -0.03}, "hacienda": {"gini": -8e-05, "informalidad": 0.005}, "seguridad": {"victimizacion": -0.06, "inseguridad": -0.08}, "descentralizacion": {"participacion_cultural": 0.015}, "estado": {"confianza_gobierno": 0.3}, "medioambiente": {"participacion_cultural": 0.005}, "transportes": {"informalidad": -0.005}, "politica": {"confianza_gobierno": 0.04}}, "familias_evento": {"naturaleza": {"deficit_habitacional": 1.5, "pobreza_multi": 0.05}}, "eventos": {"evt_inf26_desempleo": {"informalidad": 0.5}, "evt_inversion_privada": {"informalidad": -0.3}, "evt_inf26_cotizacion_empleador": {"informalidad": 0.2}}, "panel": [{"id": "generales", "nombre": "Generales", "texto": "Lo que mide tu gobierno en la parte de arriba de la pantalla.", "ids": ["aprobacion", "capital", "cohesion", "fiscal"]}, {"id": "economicos", "nombre": "Económicos", "texto": "Actividad, precios, empleo y cuentas con el exterior.", "ids": ["crecimiento", "inflacion", "subyacente", "tasa", "desempleo", "salarios", "consumo", "inversion", "exportaciones", "cuenta", "deuda", "riesgo", "dolar", "cobre", "petroleo"]}, {"id": "sociales", "nombre": "Sociales", "texto": "Cómo vive la gente: ingresos, trabajo, salud y vivienda.", "ids": ["pobreza", "pobreza_multi", "gini", "informalidad", "listas_espera", "esperanza_vida", "deficit_habitacional", "calidad_vida"]}, {"id": "culturales", "nombre": "Educación y cultura", "texto": "Lo que aprenden los niños y lo que hace la gente con su tiempo.", "ids": ["simce", "desercion", "cobertura_superior", "participacion_cultural"]}, {"id": "seguridad", "nombre": "Seguridad", "texto": "Los delitos y el miedo a ellos, que no siempre van juntos.", "ids": ["homicidios", "victimizacion", "inseguridad"]}, {"id": "institucionales", "nombre": "Instituciones", "texto": "Cuánto confía la gente en quien gobierna.", "ids": ["confianza_gobierno"]}]}
+  "legado_informe": {"nota": "Informe del legado (dueño, 24-dic-2026: «a detalle tu legado, la vision y herencia cultural, social, economica»; sim/bitacora_legado.gd). cada_semanas: cada cuántas semanas de gobierno se anota una foto de los indicadores del estado (los económicos, sociales y de educación ya tienen su serie en la economía, cada 13 semanas). max_motores: cuántas decisiones o eventos se muestran como lo que más movió cada indicador (los efectos declarados de las cartas jugadas y de los eventos del periodo). estado: indicadores del estado que sigue el informe, con su área. area_por_grupo y area_por_categoria: a qué herencia va cada grupo de la economía y cada categoría de carta. areas: el orden y el nombre de cada herencia en el informe.", "cada_semanas": 13, "max_motores": 3, "estado": [{"id": "aprobacion", "nombre": "Aprobación", "unidad": "%", "bueno_si_sube": true, "area": "politica"}, {"id": "capital", "nombre": "Capital político", "unidad": "puntos", "bueno_si_sube": true, "area": "politica"}, {"id": "cohesion", "nombre": "Cohesión de tu partido", "unidad": "puntos", "bueno_si_sube": true, "area": "politica"}, {"id": "fiscal", "nombre": "Caja fiscal", "unidad": "puntos", "bueno_si_sube": true, "area": "economica"}, {"id": "viviendas_anio", "nombre": "Viviendas al año", "unidad": "viviendas", "bueno_si_sube": true, "area": "social"}], "area_social": {"pobreza_multi": "social", "gini": "economica", "informalidad": "economica", "deficit_habitacional": "social", "victimizacion": "social", "inseguridad": "social", "confianza_gobierno": "social", "participacion_cultural": "cultural", "actividad_fisica": "social", "gasto_id": "cultural"}, "area_por_grupo": {"precios": "economica", "actividad": "economica", "empleo": "economica", "externo": "economica", "fiscal": "economica", "educacion": "cultural", "social": "social"}, "area_por_categoria": {"hacienda": "economica", "economia": "economica", "energia": "economica", "obras": "economica", "transportes": "economica", "social": "social", "salud": "social", "vivienda": "social", "seguridad": "social", "educacion": "cultural", "medioambiente": "cultural", "descentralizacion": "institucional", "politica": "institucional", "estado": "institucional", "comite": "institucional", "oposicion": "institucional"}, "areas": [{"id": "politica", "nombre": "Tu gobierno", "texto": "Cómo terminó tu relación con el país, tu partido y el Congreso."}, {"id": "economica", "nombre": "Herencia económica", "texto": "Crecimiento, precios, empleo, comercio exterior y cuentas fiscales que recibe el próximo gobierno."}, {"id": "social", "nombre": "Herencia social", "texto": "Pobreza, salud, seguridad, vivienda y calidad de vida."}, {"id": "cultural", "nombre": "Herencia cultural y educativa", "texto": "Escuelas, universidades y medio ambiente: lo que tarda una generación en notarse."}, {"id": "institucional", "nombre": "Herencia institucional", "texto": "Leyes de Estado, regiones y reformas que siguen vigentes."}]},
+  "indices_sociales": {"nota": "Índices sociales con fuente oficial (dueño, 23-dic-2026: «nos faltan índices sociales en el juego, un apartado solo de los indicadores generales»; docs/INDICES_SOCIALES.md). Cada índice parte de su última cifra oficial (data/indicadores_reales.json con su fuente en data/fuentes.json) y se mueve cada semana de gobierno hacia una meta: inicial + Σ sigue[x] × (x − su valor de partida) + impulso. x son indicadores de la economía (leyes.json › economia › indicadores, contra su «inicial») o del núcleo (contra nucleo › ref). El impulso suma lo que dejan las cartas por categoría (cartas; las leyes por factor_ley) y los eventos (familias_evento y eventos), que llegan «rezago» semanas después y se desgastan un «desgaste» por semana. El valor avanza «ajuste» de la distancia a la meta por semana. Sin azar. En un gobierno de época (calendario anterior a anio_base) no se calculan ni se muestran: no hay cifras de la época. Cifras de movimiento ILUSTRATIVAS.", "anio_base": 2026, "semanas_serie": 8, "max_puntos_serie": 60, "max_mandatos": 8, "factor_ley": 1.5, "nucleo": {"aprobacion": {"nombre": "Aprobación", "unidad": "%", "decimales": 1, "bueno_si_sube": true, "ref": 50.0}, "capital": {"nombre": "Capital político", "unidad": "puntos", "decimales": 0, "bueno_si_sube": true, "ref": 60.0}, "cohesion": {"nombre": "Cohesión de la coalición", "unidad": "puntos", "decimales": 0, "bueno_si_sube": true, "ref": 70.0}, "fiscal": {"nombre": "Caja fiscal", "unidad": "puntos", "decimales": 0, "bueno_si_sube": true, "ref": 60.0}}, "indices": [{"id": "pobreza_multi", "nombre": "Pobreza multidimensional", "unidad": "% de personas", "decimales": 1, "inicial": 17.7, "min": 3.0, "max": 60.0, "bueno_si_sube": false, "ajuste": 0.04, "desgaste": 0.004, "rezago": 12, "sigue": {"pobreza": 0.4, "desempleo": 0.2}}, {"id": "gini", "nombre": "Desigualdad (Gini)", "unidad": "de 0 a 1", "decimales": 3, "inicial": 0.488, "min": 0.35, "max": 0.65, "bueno_si_sube": false, "ajuste": 0.03, "desgaste": 0.003, "rezago": 16, "sigue": {"desempleo": 0.002, "salarios": -0.001}}, {"id": "informalidad", "nombre": "Informalidad laboral", "unidad": "% de ocupados", "decimales": 1, "inicial": 26.4, "min": 15.0, "max": 45.0, "bueno_si_sube": false, "ajuste": 0.06, "desgaste": 0.005, "rezago": 8, "sigue": {"desempleo": 0.4, "crecimiento": -0.2}}, {"id": "deficit_habitacional", "nombre": "Déficit habitacional", "unidad": "miles de viviendas", "decimales": 1, "inicial": 491.804, "min": 100.0, "max": 1200.0, "bueno_si_sube": false, "ajuste": 0.03, "desgaste": 0.002, "rezago": 26, "sigue": {"crecimiento": -2.0, "tasa": 3.0}}, {"id": "victimizacion", "nombre": "Hogares víctimas de delitos", "unidad": "% de hogares", "decimales": 1, "inicial": 37.7, "min": 15.0, "max": 60.0, "bueno_si_sube": false, "ajuste": 0.05, "desgaste": 0.006, "rezago": 10, "sigue": {"homicidios": 0.8, "desempleo": 0.2}}, {"id": "inseguridad", "nombre": "Percepción de inseguridad", "unidad": "% que cree que la delincuencia subió", "decimales": 1, "inicial": 82.9, "min": 40.0, "max": 98.0, "bueno_si_sube": false, "ajuste": 0.06, "desgaste": 0.008, "rezago": 6, "sigue": {"homicidios": 2.0, "aprobacion": -0.08}}, {"id": "confianza_gobierno", "nombre": "Confianza en el Gobierno", "unidad": "% con mucha o bastante", "decimales": 0, "inicial": 17.0, "min": 3.0, "max": 70.0, "bueno_si_sube": true, "ajuste": 0.08, "desgaste": 0.01, "rezago": 4, "sigue": {"aprobacion": 0.35, "cohesion": 0.05}}, {"id": "participacion_cultural", "nombre": "Participación cultural", "unidad": "% de personas", "decimales": 1, "inicial": 75.4, "min": 40.0, "max": 95.0, "bueno_si_sube": true, "ajuste": 0.03, "desgaste": 0.003, "rezago": 20, "sigue": {"salarios": 0.4, "calidad_vida": 0.03, "desempleo": -0.2}}, {"id": "actividad_fisica", "nombre": "Adultos físicamente activos", "unidad": "% de 18 años o más", "decimales": 1, "inicial": 44.9, "min": 25.0, "max": 75.0, "bueno_si_sube": true, "ajuste": 0.03, "desgaste": 0.003, "rezago": 20, "sigue": {"calidad_vida": 0.03, "desempleo": -0.1}}, {"id": "gasto_id", "nombre": "Gasto en ciencia (I+D)", "unidad": "% del PIB", "decimales": 2, "inicial": 0.38, "min": 0.2, "max": 1.2, "bueno_si_sube": true, "ajuste": 0.03, "desgaste": 0.002, "rezago": 26, "sigue": {"crecimiento": 0.003}}], "cartas": {"social": {"pobreza_multi": -0.02, "gini": -0.0001, "participacion_cultural": 0.005}, "vivienda": {"deficit_habitacional": -1.2, "pobreza_multi": -0.02}, "obras": {"deficit_habitacional": -0.1, "informalidad": -0.01}, "salud": {"pobreza_multi": -0.008}, "educacion": {"pobreza_multi": -0.006, "gini": -2e-05, "participacion_cultural": 0.008}, "economia": {"informalidad": -0.03}, "hacienda": {"gini": -8e-05, "informalidad": 0.005}, "seguridad": {"victimizacion": -0.06, "inseguridad": -0.08}, "descentralizacion": {"participacion_cultural": 0.015}, "estado": {"confianza_gobierno": 0.3}, "medioambiente": {"participacion_cultural": 0.005}, "transportes": {"informalidad": -0.005}, "politica": {"confianza_gobierno": 0.04}}, "familias_evento": {"naturaleza": {"deficit_habitacional": 1.5, "pobreza_multi": 0.05}}, "eventos": {"evt_inf26_desempleo": {"informalidad": 0.5}, "evt_inversion_privada": {"informalidad": -0.3}, "evt_inf26_cotizacion_empleador": {"informalidad": 0.2}}, "panel": [{"id": "generales", "nombre": "Generales", "texto": "Lo que mide tu gobierno en la parte de arriba de la pantalla.", "ids": ["aprobacion", "capital", "cohesion", "fiscal"]}, {"id": "economicos", "nombre": "Económicos", "texto": "Actividad, precios, empleo y cuentas con el exterior.", "ids": ["crecimiento", "inflacion", "subyacente", "tasa", "desempleo", "salarios", "consumo", "inversion", "exportaciones", "cuenta", "deuda", "riesgo", "dolar", "cobre", "petroleo"]}, {"id": "sociales", "nombre": "Sociales", "texto": "Cómo vive la gente: ingresos, trabajo, salud y vivienda.", "ids": ["pobreza", "pobreza_multi", "gini", "informalidad", "listas_espera", "esperanza_vida", "deficit_habitacional", "calidad_vida", "actividad_fisica"]}, {"id": "culturales", "nombre": "Educación y cultura", "texto": "Lo que aprenden los niños y lo que hace la gente con su tiempo.", "ids": ["simce", "desercion", "cobertura_superior", "participacion_cultural", "gasto_id"]}, {"id": "seguridad", "nombre": "Seguridad", "texto": "Los delitos y el miedo a ellos, que no siempre van juntos.", "ids": ["homicidios", "victimizacion", "inseguridad"]}, {"id": "institucionales", "nombre": "Instituciones", "texto": "Cuánto confía la gente en quien gobierna.", "ids": ["confianza_gobierno"]}]},
+  "vitrina": {"nota": "Que se note la inversión en deporte, ciencia y cultura (dueño, 23-dic-2026: «la inversion de deporte, ciencias y cultura debe notarse, eventos de eso, campeonatos de deportes, poder ser sede con todo lo que conlleva»; docs/VITRINA.md, sim/motor_vitrina.gd). Cada área tiene un nivel (0 a 100) que suben sus cartas, sus obras inauguradas, las decisiones que ponen plata en sus eventos y el presupuesto extra a su ministerio, y que se olvida de a poco. Cada carta del área deja además un impulso en su índice (indices_por_area), que llega con el rezago del índice. Cada cada_semanas (más un azar propio y un desfase por área) el área rinde una temporada: resultado = nivel + localía (deporte, si el país es sede) ± ruido; el tramo da aprobación y logros, y los tramos con «aviso» salen como aviso breve. Sin paso caro: unas pocas sumas por semana. En un gobierno de época no hay temporadas ni índices. Cifras de juego ILUSTRATIVAS.", "fichas_por_pantalla": 1.0, "areas": [{"id": "deporte", "nombre": "Deporte", "ministerio": "min_deporte", "indice": "actividad_fisica", "logros": "Medallas y finales", "desfase": 0}, {"id": "ciencia", "nombre": "Ciencia", "ministerio": "min_ciencia", "indice": "gasto_id", "logros": "Hallazgos y patentes", "desfase": 9}, {"id": "cultura", "nombre": "Cultura y patrimonio", "ministerio": "min_cultura", "indice": "participacion_cultural", "logros": "Estrenos y festivales", "desfase": 17}], "nivel": {"inicial": 50, "min": 0, "max": 100, "olvido_semanal": 0.1, "piso_olvido": 30, "por_carta": 4, "por_obra_inaugurada": 6, "por_decision": 2, "extra_ministerio_semanal": 0.6, "tramos": [{"desde": 0, "id": "olvidado", "nombre": "Olvidado"}, {"desde": 35, "id": "arregla", "nombre": "Se las arregla"}, {"desde": 55, "id": "nota", "nombre": "Se nota"}, {"desde": 75, "id": "orgullo", "nombre": "Orgullo nacional"}]}, "indices_por_area": {"deporte": {"actividad_fisica": 0.35}, "ciencia": {"gasto_id": 0.008}, "cultura": {"participacion_cultural": 0.3}}, "temporadas": {"cada_semanas": 26, "primera": 20, "azar": 12, "ruido": 15, "localia": 10, "localia_semanas": 78, "sede": "evt_vit_sede_gana", "tramos": {"deporte": [{"desde": 85, "id": "campeon", "aprobacion": 2.5, "logros": 3, "aviso": true, "titulo": "Chile campeón", "texto": "La selección juvenil gana la final y vuelve con tres medallas. En los clubes de barrio hay fila para inscribirse."}, {"desde": 65, "id": "podio", "aprobacion": 1.5, "logros": 2, "aviso": true, "titulo": "Dos medallas en el continental", "texto": "La delegación vuelve con dos medallas y una final perdida por una centésima."}, {"desde": 45, "id": "digno", "aprobacion": 0.4, "logros": 1, "aviso": false, "titulo": "Una medalla y varias marcas personales", "texto": "Una medalla y varias marcas personales. Nadie sale en la portada, pero se ve trabajo."}, {"desde": 0, "id": "temprano", "aprobacion": -0.4, "logros": 0, "aviso": true, "titulo": "La delegación vuelve antes", "texto": "Eliminados en primera ronda. Los deportistas cuentan que entrenan sin camarines."}], "ciencia": [{"desde": 85, "id": "hallazgo", "aprobacion": 1.5, "logros": 3, "aviso": true, "titulo": "Un hallazgo chileno da la vuelta al mundo", "texto": "Un equipo de una universidad regional publica un hallazgo que citan revistas de todo el mundo. Dos empresas ya piden la patente."}, {"desde": 65, "id": "publica", "aprobacion": 0.8, "logros": 2, "aviso": true, "titulo": "Más papers y la primera patente", "texto": "Los laboratorios que recibieron fondos publican más y registran su primera patente."}, {"desde": 45, "id": "sigue", "aprobacion": 0.2, "logros": 1, "aviso": false, "titulo": "La ciencia sigue, sin titulares", "texto": "Los equipos siguen publicando. Un concurso más y no se van."}, {"desde": 0, "id": "fuga", "aprobacion": -0.5, "logros": 0, "aviso": true, "titulo": "Se van los equipos", "texto": "Tres equipos se van a laboratorios de afuera. Se llevan los proyectos y los estudiantes."}], "cultura": [{"desde": 85, "id": "llena", "aprobacion": 1.8, "logros": 3, "aviso": true, "titulo": "Temporada con salas llenas", "texto": "Salas llenas en regiones, tres estrenos que viajan afuera y un festival que agota entradas."}, {"desde": 65, "id": "buena", "aprobacion": 1.0, "logros": 2, "aviso": true, "titulo": "Buena temporada cultural", "texto": "Dos estrenos de compañías de regiones recorren el país."}, {"desde": 45, "id": "pareja", "aprobacion": 0.2, "logros": 1, "aviso": false, "titulo": "Temporada pareja", "texto": "Un estreno y salas a medias. El público llega cuando hay algo cerca."}, {"desde": 0, "id": "vacia", "aprobacion": -0.4, "logros": 0, "aviso": true, "titulo": "Salas vacías", "texto": "Se suspenden funciones por falta de público y de techo. Las compañías piden una sala que no se llueva."}]}}, "sin_inversion": {"nota": "Opción c del #291 (25-dic-2026): los cuatro hechos con fecha real (eclipse, juegos de la inclusión, feria del libro y telescopio) salen como pantalla con decisión solo si su área está en «Se nota» o más el día que ocurren; si no, ocurren igual pero llegan como aviso breve, sin efecto, con estos textos. Así la inversión se nota y no ocupan el cupo de eventos de quien no invirtió (test_elenco_ampliado, test_ritmo).", "textos": {"evt_vit_cie_eclipse": {"titulo": "Pasó el eclipse, sin nosotros", "texto": "El Sol se hizo anillo sobre la Patagonia y el pueblo se llenó de visitas. Con la ciencia sin apoyo, el gobierno no tuvo ningún papel."}, "evt_vit_dep_inclusion": {"titulo": "Los juegos de la inclusión, de lejos", "texto": "Miles de deportistas de todo el mundo compitieron en Santiago. Con el deporte sin apoyo, el gobierno solo mandó un saludo."}, "evt_vit_cul_feria": {"titulo": "La feria del libro, sin nosotros", "texto": "Chile fue el invitado de la feria del libro más grande del mundo. Con la cultura sin apoyo, el pabellón lo armaron las editoriales."}, "evt_vit_cie_telescopio": {"titulo": "Primera luz, sin nosotros", "texto": "El telescopio más grande del mundo hizo sus primeras observaciones en el desierto. Con la ciencia sin apoyo, el gobierno no estuvo."}}}, "subida": {"aviso": true, "textos": {"deporte": {"titulo": "El deporte ya se nota", "texto": "Canchas abiertas de noche y clubes con lista de espera: el deporte dejó de ser lo último del presupuesto."}, "ciencia": {"titulo": "La ciencia ya se nota", "texto": "Los concursos se resuelven a tiempo y vuelven investigadores de afuera: la ciencia dejó de ser lo último del presupuesto."}, "cultura": {"titulo": "La cultura ya se nota", "texto": "Hay salas en comunas que nunca tuvieron una: la cultura dejó de ser lo último del presupuesto."}}}, "max_hitos": 24}
 }

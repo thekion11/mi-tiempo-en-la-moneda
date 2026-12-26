@@ -1,6 +1,6 @@
 class_name CarreraGuardado
 extends RefCounted
-## Guardado por eventos del modo «Carrera desde cero» (§R15; versión 2 con la fase 2, 3 con la fase 3, 4 con «Carrera desde el liceo», §R24): semilla, inicio (nombre, región, origen) y entradas. Validación estructural
+## Guardado por eventos del modo «Carrera desde cero» (§R15; versión 2 con la fase 2, 3 con la fase 3, 4 con la salida de La Moneda, §R23, 5 con «Carrera desde el liceo», §R24): semilla, inicio (nombre, región, origen) y entradas. Validación estructural
 ## antes de reproducir (igual que ValidarGuardado para la partida de gobierno) y reproducción exacta. tools/check_entradas.py revisa que
 ## cada tipo que anotan CarreraVida y CarreraPolitica esté en ENTRADAS y en el `match` de reproducir.
 
@@ -44,7 +44,10 @@ static func valido(g: Variant) -> bool:
 	for k in ["nombre", "region", "origen"]:
 		if not (g["inicio"].get(k) is String):
 			return false
-	if g["inicio"].has("desde") and not ["liceo", "adulto"].has(g["inicio"]["desde"]):  # §R24 (versión 4)
+	var mon: Variant = g["inicio"].get(CarreraMoneda.CLAVE, {})  # §R23 (versión 4): la salida de La Moneda
+	if not (mon is Dictionary) or (not (mon as Dictionary).is_empty() and not CarreraMoneda.salida_valida(mon)):
+		return false
+	if g["inicio"].has("desde") and not ["liceo", "adulto"].has(g["inicio"]["desde"]):  # §R24 (versión 5)
 		return false
 	return (g["entradas"] as Array).all(func(e: Variant) -> bool: return entrada_valida(e))
 

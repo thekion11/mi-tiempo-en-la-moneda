@@ -1,0 +1,975 @@
+{
+ "nota": "Indultos contados como novelas cortas y ambiguas (tarea del dueño en el canal mis-anos; docs/DECISIONES.md §IN). Los lee sim/indultos.gd desde leyes › indultos. El juego nunca dice si acertaste: no hay una verdad oculta. Personas, casos y cifras FICTICIOS; los límites legales son los reales (Constitución, arts. 9 y 32 N.° 14; ley 18.050; decreto 1.542 de Justicia). «concede»: esa opción perdona, conmuta o rebaja; «fundado»: exige decreto supremo fundado (su costo ya está en los efectos).",
+ "fuente": "fuentes.json#ley_18050",
+ "fuente_casos": "fuentes.json#ficticio_2026",
+ "reglas": {
+  "activo": true,
+  "primera_semana": 8,
+  "separacion_semanas": 26,
+  "plazo_semanas": 3,
+  "cierre_semanas": 16,
+  "azar_semanas": 6,
+  "filtracion": {
+   "prob": 0.3,
+   "efectos": [
+    {
+     "ind": "aprobacion",
+     "delta": -1
+    }
+   ]
+  },
+  "sin_respuesta": {
+   "efectos": [
+    {
+     "ind": "aprobacion",
+     "delta": -1
+    }
+   ]
+  },
+  "cartas_que_lo_eliminan": [
+   "real_ley_18139_07",
+   "real_ley_18145_07",
+   "real_ley_18146_07",
+   "real_ley_18149_07",
+   "real_ley_18160_07"
+  ],
+  "texto_motivo": "un indulto"
+ },
+ "casos": {
+  "puerta_del_patio": {
+   "titulo": "La puerta del patio",
+   "lugar": "Talca",
+   "desde": 8,
+   "ficha": {
+    "quien": "Loreto Cancino, 41 años",
+    "delito": "Parricidio",
+    "pena": "10 años",
+    "cumplido": "6 años",
+    "via": "ordinaria",
+    "regla": "La ley pide dos tercios de la pena por parricidio, pero admite la solicitud desde los cinco años cumplidos (art. 4, letra e, y el inciso que le sigue)."
+   },
+   "gancho": "Loreto Cancino mató a su marido mientras dormía. Antes llamó once veces a Carabineros. Le quedan cuatro años de cárcel y su carta está en tu escritorio.",
+   "paginas": [
+    "En la cárcel de mujeres de Talca conocen a Loreto Cancino por el pan amasado. Lleva seis años de una condena de diez. Mató a su marido, Hernán, una noche de julio, con la puerta del patio abierta y la radio encendida.",
+    "En la carpeta hay once llamados a Carabineros en cuatro años. En nueve, la patrulla anotó «sin novedad». En dos no fue nadie. El fallo los menciona en una línea. Después dice lo que pesó: Hernán estaba dormido.",
+    "La madre de Hernán, doña Irma, también te escribió. «Mi hijo era violento. Eso lo sé mejor que nadie, porque lo crié. Pero estaba durmiendo, y ella tuvo toda la noche para irse.»",
+    "La hija de los dos cumplió 17 y vive con su abuela. Pidió una sola cosa: que no le avisen antes, sea cual sea la respuesta. En el último informe, la psicóloga anotó que Loreto nunca ha dicho que se arrepiente. Tampoco ha dicho que no."
+   ],
+   "duda": "Si Loreto pudo irse esa noche. La puerta estaba abierta: para unos es la prueba de que podía salir y para otros, de que esperaba ayuda.",
+   "opciones": [
+    {
+     "texto": "Indultar lo que le queda de pena",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ],
+     "concede": true,
+     "ahora": "Firmas. Esa tarde, Loreto pregunta si puede quedarse hasta el viernes: dejó masa madre.",
+     "semanas": 8,
+     "despues": "Loreto abrió una amasandería a dos cuadras de la casa de doña Irma. Nadie sabe si fue a propósito. La abuela cambió de vereda. La nieta, no.",
+     "efectos_despues": [
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Rebajar la pena a ocho años",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ],
+     "concede": true,
+     "ahora": "Firmas una rebaja. Loreto la lee dos veces y pregunta qué día cae.",
+     "semanas": 8,
+     "despues": "Las dos familias dijeron que la rebaja era una burla. Fue la primera vez en seis años que estuvieron de acuerdo en algo.",
+     "efectos_despues": [
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Negar el indulto",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ],
+     "ahora": "Firmas la negativa. La carpeta vuelve a Justicia con sus once partes adentro.",
+     "semanas": 8,
+     "despues": "La hija visitó a su madre por primera vez en tres años. En la puerta de la comisaría del barrio, alguien pegó una hoja con once fechas. La sacan y vuelve a aparecer.",
+     "efectos_despues": [
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ]
+    }
+   ]
+  },
+  "preguntaba_la_hora": {
+   "titulo": "El hombre que preguntaba la hora",
+   "lugar": "Santiago",
+   "desde": 20,
+   "sensible": true,
+   "ficha": {
+    "quien": "Octavio Barahona, 86 años, coronel en retiro",
+    "delito": "Secuestro calificado de un estudiante en 1974",
+    "pena": "15 años",
+    "cumplido": "9 años",
+    "via": "ordinaria",
+    "regla": "La ley 18.050 solo excluye las conductas terroristas. No excluye en forma expresa los crímenes de lesa humanidad. Hay proyectos para prohibirlo y quienes se oponen a estos indultos citan los compromisos internacionales de Chile."
+   },
+   "gancho": "El coronel Barahona, de 86 años, está condenado por hacer desaparecer a un estudiante. Dos peritos discuten si aún recuerda. La hermana de la víctima cree que sí.",
+   "paginas": [
+    "Octavio Barahona pregunta la hora cada diez minutos y da las gracias cada vez. Lleva nueve años preso por el secuestro de Julián Arce, un estudiante de 22 años que salió a comprar cigarros en 1974 y no volvió.",
+    "Hay dos peritajes. Uno dice «demencia avanzada, no comprende la pena». El otro dice «memoria selectiva, posible simulación». Los firman dos profesionales que estudiaron juntos y ya no se hablan.",
+    "Teresa Arce, hermana de Julián, lo visita desde hace dos años. Él la confunde con otra persona. Una tarde le dijo: «Donde los sauces, señorita». Ella no pide que muera preso. Pide tiempo: «Si lo mandan a su casa, sus hijos no me van a abrir la puerta».",
+    "El hijo del coronel escribió media página. «Mi padre ya no está ahí. Están castigando a un cuerpo.» Abajo, con otra tinta, agregó: «Yo también le he preguntado dónde»."
+   ],
+   "duda": "Si el coronel no recuerda o elige no recordar. Y si los sauces existen.",
+   "opciones": [
+    {
+     "texto": "Conmutar por reclusión en su casa",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -3
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ],
+     "concede": true,
+     "ahora": "Firmas. La ambulancia sale por la puerta de atrás. Teresa había llegado a la visita y nadie le avisó.",
+     "semanas": 11,
+     "despues": "El coronel murió en su cama. El hijo le mandó a Teresa un mapa caminero con un círculo hecho a lápiz. Dentro del círculo hay tres sauzales.",
+     "efectos_despues": [
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Negar el indulto",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      },
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      }
+     ],
+     "ahora": "Firmas la negativa. El coronel pregunta la hora. Son las cuatro y diez.",
+     "semanas": 11,
+     "despues": "Teresa sigue yendo. La última vez él le dijo: «Ya es tarde, señorita». Ella miró el reloj. Todavía no sabe si le estaba respondiendo.",
+     "efectos_despues": [
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Pedir un tercer peritaje y esperar",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ],
+     "ahora": "Dejas la carpeta abierta. En Justicia le ponen un papel amarillo que dice «pendiente».",
+     "semanas": 9,
+     "despues": "El tercer informe llegó un martes. El coronel había muerto el domingo. El informe concluía que no era posible saberlo.",
+     "efectos_despues": [
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      }
+     ]
+    }
+   ]
+  },
+  "un_porton_en_llamas": {
+   "titulo": "Un portón en llamas",
+   "lugar": "Valparaíso",
+   "desde": 26,
+   "ficha": {
+    "quien": "Nicolás Farías, 26 años",
+    "delito": "Incendio de una bodega municipal durante una marcha",
+    "pena": "7 años",
+    "cumplido": "2 años",
+    "via": "fundada",
+    "regla": "Por incendio debe cumplir al menos la mitad de la pena (art. 4, letra d). Solo se puede con decreto supremo fundado (art. 6)."
+   },
+   "gancho": "Tu juventud política pide indultar a Nicolás Farías, condenado por un incendio. La testigo clave se retractó. El guardia herido no sabe a quién creerle. Nicolás no quiere el perdón.",
+   "paginas": [
+    "El portón de la bodega ardió once minutos. El guardia, Luis Órdenes, entró a buscar a su perro y desde entonces duerme sentado, porque acostado no respira. Por eso Nicolás Farías cumple siete años.",
+    "Lo condenó una testigo que vio un polerón gris. En marzo se retractó: dice que le dieron el nombre antes de mostrarle la foto. Firmó la retractación en la oficina de un abogado de tu coalición.",
+    "Tu juventud política ya imprimió los afiches. En una reunión te dicen que es inocente. Preguntas cómo lo saben. Se produce un silencio, y alguien responde: «Porque es de los nuestros».",
+    "Luis Órdenes: «Yo no sé si fue él. Sé que alguien fue. Si sale, ¿a quién le pregunto yo?». Nicolás mandó una hoja sin saludo: «No quiero que me perdonen algo que no hice»."
+   ],
+   "duda": "Si la testigo mintió la primera vez o la segunda.",
+   "opciones": [
+    {
+     "texto": "Indultar con decreto fundado",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -2
+      },
+      {
+       "ind": "cohesion",
+       "delta": 2
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ],
+     "concede": true,
+     "fundado": true,
+     "ahora": "Escribes tú los fundamentos. Tachas «inocente» y pones «duda razonable». Después tachas también eso.",
+     "semanas": 7,
+     "despues": "En su certificado sigue la condena: el indulto quita la pena, no el delito. Nicolás y Luis Órdenes conversaron cuarenta minutos en una plaza. Ninguno contó de qué.",
+     "efectos_despues": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Rebajar la pena con decreto fundado",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ],
+     "concede": true,
+     "fundado": true,
+     "ahora": "Nadie queda conforme. Tu juventud guarda los afiches sin botarlos.",
+     "semanas": 10,
+     "despues": "Nicolás saldrá antes. La testigo se cambió de ciudad. Su retractación nunca se investigó: ya nadie la necesitaba.",
+     "efectos_despues": [
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Negar y dejarlo a los tribunales",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": -2
+      }
+     ],
+     "ahora": "Dices que para eso están los jueces. Es verdad. También es cómodo.",
+     "semanas": 12,
+     "despues": "La Corte Suprema rechazó revisar la condena por tres votos contra dos. Uno de los tres escribió que votaba con dudas.",
+     "efectos_despues": [
+      {
+       "ind": "cohesion",
+       "delta": -1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ]
+    }
+   ]
+  },
+  "cuatro_segundos": {
+   "titulo": "Cuatro segundos",
+   "lugar": "Rancagua",
+   "desde": 34,
+   "sensible": true,
+   "ficha": {
+    "quien": "Andrés Pavez, 29 años, excabo de Carabineros",
+    "delito": "Homicidio simple",
+    "pena": "8 años",
+    "cumplido": "2 años",
+    "via": "fundada",
+    "regla": "Por homicidio debe cumplir al menos la mitad de la pena (art. 4, letra d). Solo se puede con decreto supremo fundado (art. 6)."
+   },
+   "gancho": "Un cabo le disparó a un joven de 17 años que sacaba un teléfono. El video dura cuatro segundos y no tiene sonido. La institución te pide, sin escribirlo, que lo indultes.",
+   "paginas": [
+    "El video dura cuatro segundos. Un joven corre, se da vuelta y saca algo del bolsillo. Un cabo dispara una vez. Lo que tenía Matías Cornejo en la mano era su teléfono. Estaba llamando a su mamá.",
+    "La compañera de patrulla declaró que Andrés Pavez gritó «¡alto!». Seis meses después corrigió: alguien gritó, no está segura de quién. El video no tiene sonido.",
+    "Un general te comenta el caso al pasar, mirando un cuadro. No pide nada. Dice que en las comisarías «están esperando una señal». Al otro día, un diputado usa la misma frase.",
+    "Andrés Pavez: «Ahora veo el teléfono. Lo veo siempre. Esa noche no lo vi». Paola, la madre de Matías: «No le voy a pedir que lo deje adentro. Quiero que el papel que firme lleve el nombre de mi hijo»."
+   ],
+   "duda": "Si Pavez avisó antes de disparar. Las dos únicas personas que podían saberlo dicen que no se acuerdan bien.",
+   "opciones": [
+    {
+     "texto": "Indultar con decreto fundado",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": 2
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
+      },
+      {
+       "ind": "aprobacion",
+       "delta": -2
+      }
+     ],
+     "concede": true,
+     "fundado": true,
+     "ahora": "Pides que el decreto parta con el nombre de Matías. En Justicia te dicen que no es lo usual. Lo dejas igual.",
+     "semanas": 9,
+     "despues": "Paola recortó la primera línea del decreto y la guardó. Pavez trabaja de noche en un frigorífico. Le ofrecieron ser guardia. Pidió que fuera sin arma.",
+     "efectos_despues": [
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Rebajar la pena con decreto fundado",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -1
+      },
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      }
+     ],
+     "concede": true,
+     "fundado": true,
+     "ahora": "Firmas una rebaja. El general te da la mano un segundo menos que la última vez.",
+     "semanas": 9,
+     "despues": "Paola y la esposa de Pavez se encuentran a veces en la fila del consultorio. No se hablan. Se dejan pasar.",
+     "efectos_despues": [
+      {
+       "ind": "cohesion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Negar el indulto",
+     "efectos": [
+      {
+       "ind": "capital",
+       "delta": -2
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      },
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      }
+     ],
+     "ahora": "Firmas la negativa. Esa semana, nadie de la institución comenta ningún cuadro.",
+     "semanas": 9,
+     "despues": "La compañera de patrulla pidió la baja. En su última declaración dejó escrito que el grito pudo ser de ella.",
+     "efectos_despues": [
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ]
+    }
+   ]
+  },
+  "cuaderno_verde": {
+   "titulo": "El cuaderno de tapas verdes",
+   "lugar": "Las Pataguas (comuna ficticia)",
+   "desde": 44,
+   "ficha": {
+    "quien": "Hortensia Bahamondes, 63 años, exalcaldesa de tu coalición",
+    "delito": "Malversación de caudales públicos",
+    "pena": "6 años",
+    "cumplido": "3 años y 2 meses",
+    "via": "ordinaria",
+    "regla": "Ya cumplió la mitad de la pena, así que cumple el requisito (art. 4, letra d). La ley no prohíbe indultar a una aliada."
+   },
+   "gancho": "La exalcaldesa Bahamondes usó la plata de una plaza para remedios. Una parte nunca apareció. Es de tu coalición, cumple los requisitos y guarda un cuaderno.",
+   "paginas": [
+    "Hortensia Bahamondes usó la plata de una plaza para comprar remedios. La plaza sigue siendo un peladero. En el consultorio hay una sala con su nombre, escrito a mano porque el oficial lo sacaron.",
+    "Las boletas calzan casi todas. Faltan once millones de pesos. Ella dice que los pagó en efectivo a gente que no da boleta. No quiere decir a quién, «porque también se enfermaron».",
+    "Es de tu coalición. Hizo campaña por ti con un megáfono prestado. Su abogado es amable: «Ella anota todo en un cuaderno de tapas verdes. Lo de la campaña también. No es una amenaza. Es ordenada».",
+    "La ley está de su lado: cumplió la mitad de la pena. Es el expediente más limpio que has visto y el que más ganas te da de no tener. En Las Pataguas hacen un bingo por ella todos los viernes."
+   ],
+   "duda": "Dónde están los once millones. Y si el abogado te contó del cuaderno para ayudarte o para avisarte.",
+   "opciones": [
+    {
+     "texto": "Indultar: cumple los requisitos",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 2
+      },
+      {
+       "ind": "aprobacion",
+       "delta": -2
+      }
+     ],
+     "concede": true,
+     "ahora": "Firmas. Es legal. Lo repites en voz alta en una oficina vacía.",
+     "semanas": 6,
+     "despues": "Hortensia volvió en bus. El cuaderno llegó a tu oficina por correo, sin remitente. Faltaban dos hojas.",
+     "efectos_despues": [
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Negar el indulto",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -2
+      },
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      }
+     ],
+     "ahora": "Firmas la negativa. El abogado agradece el tiempo y no vuelve a llamar.",
+     "semanas": 6,
+     "despues": "Nunca se publicó nada. Hortensia mandó una tarjeta de Navidad para toda la oficina. Tu jefatura de gabinete la dio vuelta tres veces, buscando algo.",
+     "efectos_despues": [
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Negar y avisar a la Fiscalía del cuaderno",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -2
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      },
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      }
+     ],
+     "ahora": "Llamas a la Fiscalía. Mientras suena el teléfono, tratas de recordar qué dijiste en esa campaña.",
+     "semanas": 10,
+     "despues": "En el cuaderno había recetas, deudas del almacén y dos nombres de tu campaña junto a cifras sin explicar. No alcanzó para una causa. Alcanzó para un titular.",
+     "efectos_despues": [
+      {
+       "ind": "aprobacion",
+       "delta": -2
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ]
+    }
+   ]
+  },
+  "llave_modulo_cuatro": {
+   "titulo": "La llave del módulo 4",
+   "lugar": "Antofagasta",
+   "desde": 54,
+   "ficha": {
+    "quien": "Rubén Tapia, 44 años, electricista",
+    "delito": "Robos con fuerza, reincidente",
+    "pena": "9 años",
+    "cumplido": "4 años",
+    "via": "fundada",
+    "regla": "Ya recibió un indulto hace doce años, y eso obliga a denegar la solicitud (art. 4, letra c). Solo se puede con decreto supremo fundado (art. 6)."
+   },
+   "gancho": "En un incendio en la cárcel, Rubén Tapia salvó a once personas. Era el electricista del módulo y el fuego partió en el tablero. Tenía una llave que no debía tener.",
+   "paginas": [
+    "La noche del incendio, Rubén Tapia abrió dos rejas y sacó a once personas: siete presos y cuatro gendarmes. Al último lo sacó de las botas. Después se sentó en el patio y pidió un cigarro.",
+    "El fuego partió en el tablero eléctrico del módulo 4. El electricista del módulo 4 era Rubén Tapia. El informe dice «falla o intervención». La palabra importante es la «o».",
+    "Hay otra pregunta que nadie subraya: las rejas se abren con llave. Rubén tenía una. Dice que la encontró en el suelo. El sargento Iván Mella, uno de los once, dice que no vio nada por el humo.",
+    "Hace doce años, otro Presidente ya lo indultó. Volvió a robar a los siete meses. La carta del sargento Mella dice: «Yo tengo tres hijas gracias a un ladrón. Haga usted la suma»."
+   ],
+   "duda": "Si Rubén provocó el incendio que lo convirtió en héroe. Y de quién era la llave.",
+   "opciones": [
+    {
+     "texto": "Indultar con decreto fundado",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 2
+      },
+      {
+       "ind": "capital",
+       "delta": -2
+      }
+     ],
+     "concede": true,
+     "fundado": true,
+     "ahora": "Firmas el segundo indulto de su vida. Rubén pregunta si hay un límite. Hay uno, y te lo acabas de saltar.",
+     "semanas": 20,
+     "despues": "Rubén abrió un taller eléctrico. Hubo un robo a tres cuadras y la policía fue primero donde él. No encontraron nada. Volvieron dos veces.",
+     "efectos_despues": [
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Rebajar la pena con decreto fundado",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ],
+     "concede": true,
+     "fundado": true,
+     "ahora": "Le rebajas dos años y le dan un diploma en el gimnasio del penal. El diploma dice «Tapía».",
+     "semanas": 10,
+     "despues": "Rubén cambió el diploma por una tarjeta para llamar a su mamá. El que lo compró lo tiene en la pared y cuenta la historia como propia.",
+     "efectos_despues": [
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Negar: ya tuvo una oportunidad",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ],
+     "ahora": "Firmas la negativa. La ley te da la razón. Los once, no.",
+     "semanas": 8,
+     "sigue": "llave_sargento"
+    }
+   ]
+  },
+  "agua_de_arriba": {
+   "titulo": "El agua de arriba",
+   "lugar": "Valle de Los Quillayes (ficticio)",
+   "desde": 66,
+   "ficha": {
+    "quien": "Segundo Huerta, 61 años, dirigente del agua potable rural",
+    "delito": "Usurpación de aguas y daños",
+    "pena": "2 años",
+    "cumplido": "Nada: está prófugo",
+    "via": "fundada",
+    "regla": "Se deniega a quien no está cumpliendo la condena en el recinto (art. 4, letra a). Solo se puede con decreto supremo fundado (art. 6)."
+   },
+   "gancho": "Segundo Huerta abrió una compuerta en plena sequía y 240 familias tuvieron agua nueve días. Aguas abajo, Ester Salinas lo perdió todo. Él está prófugo y te escribe.",
+   "paginas": [
+    "En el tercer verano sin lluvia, Segundo Huerta abrió la compuerta de un canal privado. Durante nueve días, 240 familias tuvieron agua. Los niños llenaron hasta las botellas de bebida, por si acaso.",
+    "Aguas abajo, la crecida se llevó los almácigos de Ester Salinas. No era una gran empresa: eran dos hectáreas y un crédito. Vendió. Ahora trabaja por día en la tierra que era suya.",
+    "Lo condenaron a dos años y no se presentó. Vive en el cerro y todo el valle sabe dónde, menos la policía. Te escribe con letra de escuela: «Yo no me escondo. Ustedes no suben».",
+    "Ester Salinas no quiere que vaya preso. «Preso no me sirve. Quiero que baje y me mire.» La empresa dueña del canal no opinó. Mandó una foto de la compuerta, con un candado nuevo."
+   ],
+   "duda": "Si Segundo sabía que el agua iba a llegar donde Ester. Él dice que no. Hay un vecino que dice que se lo advirtió.",
+   "opciones": [
+    {
+     "texto": "Indultar con decreto fundado",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": -2
+      }
+     ],
+     "concede": true,
+     "fundado": true,
+     "ahora": "Indultas a un hombre que nunca pisó la cárcel. En el decreto hay que poner su domicilio. Pones «cerro».",
+     "semanas": 5,
+     "despues": "Segundo bajó y lo recibieron doscientas personas. Ester esperó al final de la fila y le entregó una boleta: el precio de los almácigos, con fecha.",
+     "efectos_despues": [
+      {
+       "ind": "cohesion",
+       "delta": -1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Estudiarlo solo si se entrega",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ],
+     "ahora": "Mandas a decir que baje primero. No prometes nada. Te preocupas de que quede claro que no prometes nada.",
+     "semanas": 5,
+     "sigue": "agua_se_entrego"
+    },
+    {
+     "texto": "Negar el indulto",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ],
+     "ahora": "Firmas la negativa. La carta de vuelta no tiene a quién entregarse.",
+     "semanas": 9,
+     "despues": "En enero alguien volvió a abrir la compuerta. Segundo mandó a decir que no fue él. Nadie ha podido preguntárselo en persona.",
+     "efectos_despues": [
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ]
+    }
+   ]
+  },
+  "doce_cajas": {
+   "titulo": "Doce cajas de firmas",
+   "lugar": "Santiago",
+   "desde": 78,
+   "ficha": {
+    "quien": "Damián Rozas, 31 años, goleador de la selección",
+    "delito": "Conducir ebrio y causar una muerte",
+    "pena": "5 años",
+    "cumplido": "8 meses; apeló y no hay fallo final",
+    "via": "improcedente",
+    "regla": "Sin sentencia ejecutoriada no hay indulto (Constitución, art. 32 N.° 14). Ni siquiera el decreto fundado permite saltarse esto (art. 6)."
+   },
+   "gancho": "Ochocientas mil firmas piden indultar al goleador de la selección. La ley no te deja: aún no hay sentencia firme. En la carpeta hay una hoja que nadie firmó.",
+   "paginas": [
+    "Damián Rozas hizo el gol que llevó al país al Mundial. Siete meses después, su camioneta mató a Rodrigo Peña, que volvía en bicicleta del turno de noche. Las firmas para indultarlo llegaron en doce cajas.",
+    "No puedes. Todavía hay un recurso pendiente en la Corte y sin sentencia firme no existe el indulto. En Justicia lo dicen con alivio. En la calle suena a excusa.",
+    "Carolina, la viuda, no pide castigo ni perdón. Cuenta que su hijo sigue usando la camiseta con el número de Rozas. «No sé cómo explicarle. Si usted sabe, me dice.»",
+    "Al fondo de la carpeta hay una hoja sin firma. Dice: «Manejaba mi hermano». La letra podría ser de Damián. También podría ser del hermano. En el juicio, nadie habló de esto."
+   ],
+   "duda": "Quién manejaba la camioneta.",
+   "opciones": [
+    {
+     "texto": "Explicar en público por qué no se puede",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -2
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ],
+     "ahora": "Lees el artículo en cámara. Un canal corta la transmisión para dar los goles de la fecha.",
+     "semanas": 7,
+     "despues": "Carolina mandó una línea: «Gracias por no hacerlo esperar». La hoja sin firma volvió a la carpeta. Nadie te ha preguntado si la leíste.",
+     "efectos_despues": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Avisarle que lo verás si retira el recurso",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ],
+     "ahora": "No lo dices tú. Lo dice alguien que no trabaja para ti, en un café que no queda cerca.",
+     "semanas": 4,
+     "sigue": "cajas_sentencia_firme"
+    },
+    {
+     "texto": "Callar hasta que falle la Corte",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ],
+     "ahora": "No dices nada. Cada grupo entiende que estás de su lado.",
+     "semanas": 10,
+     "despues": "La Corte confirmó la condena. De las doce cajas se han abierto once. La que falta trae el remitente del hermano.",
+     "efectos_despues": [
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "segundas": {
+  "llave_sargento": {
+   "titulo": "La carta número ocho",
+   "de": "llave_modulo_cuatro",
+   "gancho": "El sargento Mella manda una carta cada semana por Rubén Tapia. En la última agregó una frase: «La llave se la pasé yo». Al otro día pidió que se la devolvieran.",
+   "opciones": [
+    {
+     "texto": "Devolverle la carta sin copiarla",
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ],
+     "semanas": 6,
+     "despues": "El sargento jubiló antes de tiempo. Rubén nunca cambió su versión: la encontró en el suelo.",
+     "efectos_despues": [
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Pedir que se investigue la llave",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ],
+     "semanas": 8,
+     "despues": "El sumario suspendió al sargento. Declaró que la llave estuvo siempre en su cinturón. La carta dice otra cosa. Las dos llevan su firma.",
+     "efectos_despues": [
+      {
+       "ind": "capital",
+       "delta": -1
+      }
+     ]
+    }
+   ]
+  },
+  "agua_se_entrego": {
+   "titulo": "«Ahora le toca a usted»",
+   "de": "agua_de_arriba",
+   "gancho": "Segundo Huerta se entregó un lunes. Desde entonces nadie abre la compuerta y volvieron los camiones aljibe. Te llegó una carta: «Ya estoy adentro. Ahora le toca a usted».",
+   "opciones": [
+    {
+     "texto": "Firmar el indulto con decreto fundado",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "capital",
+       "delta": -2
+      }
+     ],
+     "concede": true,
+     "fundado": true,
+     "semanas": 6,
+     "despues": "Segundo estuvo preso diecinueve días. Ester lo esperaba afuera. Él la miró. Ella dijo que eso era todo y se fue a tomar la micro.",
+     "efectos_despues": [
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Negarlo: no prometiste nada",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ],
+     "semanas": 8,
+     "despues": "Era verdad que no prometiste nada. En el valle pintaron la frase en un estanque vacío, entre comillas y con tu nombre abajo.",
+     "efectos_despues": [
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ]
+    }
+   ]
+  },
+  "cajas_sentencia_firme": {
+   "titulo": "La sentencia ya está firme",
+   "de": "doce_cajas",
+   "gancho": "Damián Rozas retiró su recurso en dos días. Ahora la condena es firme y puedes indultarlo. Su hermano dejó de contestar el teléfono.",
+   "opciones": [
+    {
+     "texto": "Rebajar la pena del goleador",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      },
+      {
+       "ind": "cohesion",
+       "delta": -2
+      }
+     ],
+     "concede": true,
+     "semanas": 8,
+     "despues": "Damián volvió a entrenar. En su primer partido falló un penal y pidió el cambio. Su hermano no estaba en la tribuna.",
+     "efectos_despues": [
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      }
+     ]
+    },
+    {
+     "texto": "Negar y mandar la hoja a la Fiscalía",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      },
+      {
+       "ind": "capital",
+       "delta": -1
+      },
+      {
+       "ind": "cohesion",
+       "delta": 1
+      }
+     ],
+     "semanas": 9,
+     "despues": "El peritaje dijo que la letra era compatible con los dos hermanos. Damián pidió que no siguieran buscando.",
+     "efectos_despues": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      }
+     ]
+    },
+    {
+     "texto": "Negar sin mencionar la hoja",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      },
+      {
+       "ind": "capital",
+       "delta": 1
+      }
+     ],
+     "semanas": 7,
+     "despues": "La carpeta quedó archivada con la hoja adentro. Cada tanto alguien la pide en préstamo. Siempre la devuelve a la semana.",
+     "efectos_despues": [
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

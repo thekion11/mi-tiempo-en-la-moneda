@@ -146,8 +146,13 @@ func _init() -> void:
 	est.indicadores["capital"] = 90.0
 	est.indicadores["cohesion"] = 90.0
 	est.pa_actual = 10
-	var j := _distintas(m, 8).filter(func(id: String) -> bool: return not est.agenda_rechazos.has(id))
-	_check(bool(ag.presentar(j[0], "inmediata")["ok"]) and bool(ag.presentar(j[1], "simple")["ok"]), "una inmediata y una simple")
+	var tb: TablaCongreso = m.mod.tabla
+	var pres: Dictionary = tb.estado().get("pres", {})
+	var sin_hostil := func(id: String) -> bool:  # esta parte mide plazos: una comisión hostil puede congelar la simple y no llegaría nunca
+		var categ := String(m._cartas_por_id[id].get("categoria", ""))
+		return tb.hostilidad(String(pres.get(String(tb.comision_de(categ).get("id", "")), TablaCongreso.GOB)), categ) <= 0.0
+	var j := _distintas(m, 8).filter(func(id: String) -> bool: return not est.agenda_rechazos.has(id) and sin_hostil.call(id))
+	_check(j.size() >= 2 and bool(ag.presentar(j[0], "inmediata")["ok"]) and bool(ag.presentar(j[1], "simple")["ok"]), "una inmediata y una simple")
 	var fin := {}
 	for i in range(40):
 		m.terminar_turno()

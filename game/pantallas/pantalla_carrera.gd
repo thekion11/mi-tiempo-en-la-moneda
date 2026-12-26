@@ -211,6 +211,8 @@ func _vida() -> void:
 				Particulas.lanzar(get_tree(), "eleccion", 70, 2.2)
 	if CarreraPolitica.en_campana(vida) and String(vida.st["pendiente"]) == "":
 		_tarjeta(CarreraTarjetas.campana(self), Tema.ORO, "campana", "%d_%d" % [t, int(vida.st["candidatura"].get("vuelta", 1))])
+	if CarreraMoneda.activa(vida) and CarreraGobierno.ciclo(vida) == CarreraGobierno.ciclo(vida, int(vida.st[CarreraMoneda.CLAVE]["t"])):  # §R23: mientras gobierna quien te sucedió
+		_tarjeta(CarreraTarjetasVida.moneda(self), Tema.ORO)
 	_tarjeta(CarreraIndicadores.tarjeta(self))
 	_novedades()
 	if CarreraTarjetasVida.GOBIERNO.has(String(vida.st["cargo"])):

@@ -41,6 +41,12 @@ static func linea(v: CarreraVida, datos: Dictionary, k: String, a: String, b: St
 			return CarreraTextos.tr_f("Votaste %s: %s.", [CarreraTextos.voto_txt(b).to_lower(), CarreraTextos.ley_nombre(v, a)])
 		"renuncia_cargo":
 			return CarreraTextos.tr_f("Renunciaste a tu cargo de %s.", [CarreraTextos.nombre_cargo(v, a).to_lower()])
+		"moneda_asume":  # §R23
+			return Idioma.t("Asumiste la Presidencia de la República.")
+		"moneda_sale":
+			if a == "caida":
+				return Idioma.t("Tu gobierno no llegó al final y dejaste La Moneda. Gobierna el otro sector.")
+			return Idioma.t("Terminaste tu mandato y dejaste La Moneda. Tu sector sigue gobernando.") if b == "propio" else Idioma.t("Terminaste tu mandato y dejaste La Moneda. Gobierna el otro sector.")
 	return CarreraHistoria3.linea(v, k, a, b)
 
 

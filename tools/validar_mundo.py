@@ -104,6 +104,22 @@ def validar_instituciones(inst: list, ids_fuentes: set, leyes: dict, validar_sch
             raise ValueError(f"leyes.json jefaturas: quórum inválido en {c['id']}")
         if not c["semanas"] or any(not 1 <= w <= 208 for w in c["semanas"]):
             raise ValueError(f"leyes.json jefaturas: semanas fuera del mandato en {c['id']}")
+    q = leyes["instituciones"].get("quina")  # §IN: la quina (personas ficticias de cada cupo, cargos que existen) y las instituciones nuevas
+    if q:
+        cands = [c["id"] for c in q["candidatos"]]
+        if len(set(cands)) != len(cands):
+            raise ValueError("leyes.json instituciones › quina: candidatos repetidos")
+        for cid, cc in q["cargos"].items():
+            if cid not in cargos or cc["institucion"] not in ids:
+                raise ValueError(f"leyes.json quina: el cargo {cid} no está en jefaturas o su institución no existe")
+            for cupo in cc["cupos"]:
+                if sum(1 for c in q["candidatos"] if c["origen"] == cupo) < q["tam_quina"]:
+                    raise ValueError(f"leyes.json quina: el cupo {cupo} no alcanza para una quina")
+        if not any(c["antiguedad"] for c in q["candidatos"] if c["origen"] == "judicial"):
+            raise ValueError("leyes.json quina: el cupo de carrera necesita al menos una persona por antigüedad")
+    for ev in leyes["instituciones"].get("nuevas", {}).get("eventos", []):
+        if ev["institucion"] not in ids:
+            raise ValueError(f"leyes.json instituciones › nuevas: {ev['id']} nombra una institución desconocida")
     print(f"[INFO] Instituciones: {len(ids)} fichas, {len(vistos)} reformas")
     validar_subsidios(json.loads((Path(__file__).resolve().parents[1] / "data" / "subsidios.json").read_text(encoding="utf-8")), ids_fuentes, leyes)  # V3-11
 

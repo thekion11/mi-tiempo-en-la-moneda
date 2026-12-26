@@ -120,12 +120,12 @@ static func chip_barra(valor: float, color: Color) -> ProgressBar:
 	barra.show_percentage = false
 	barra.custom_minimum_size = Vector2(0, 8)
 	barra.value = clampf(valor, 0.0, 100.0)
-	barra.add_theme_stylebox_override("background", _carril(Color("#274A66")))
-	barra.add_theme_stylebox_override("fill", _carril(color))
+	barra.add_theme_stylebox_override("background", carril(Color("#274A66")))
+	barra.add_theme_stylebox_override("fill", carril(color))
 	return barra
 
 
-static func _carril(color: Color) -> StyleBoxFlat:
+static func carril(color: Color) -> StyleBoxFlat:
 	## Sin márgenes: con los 12 px por lado de Tema.caja la barra medía el doble de alto y el relleno nunca bajaba de 24 px, así
 	## que un 5 % se veía como un 10 %.
 	var s := Tema.caja(color, 4)

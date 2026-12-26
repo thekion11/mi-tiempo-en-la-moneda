@@ -351,6 +351,12 @@
     "sucesion_carrera.gd": [
       "14",
       "86400"
+    ],
+    "expresidente.gd": [
+      "0.01"
+    ],
+    "carrera_moneda.gd": [
+      "0.01"
     ]
   }
 }

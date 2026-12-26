@@ -234,6 +234,17 @@
   "remates.mal.1": "Thank you for proving my point.",
   "remates.mal.2": "Write that answer down. I'll remind you of it.",
   "titulo": "What you did",
-  "racha.texto": "Two good answers in a row: the audience is with you."
+  "racha.texto": "Two good answers in a row: the audience is with you.",
+  "hechos.contradiccion.preguntas.0": "On “{ref}” you said: “{op}” {n} weeks later you did the opposite. What changed?",
+  "hechos.contradiccion.preguntas.1": "Let me read you your own words on “{ref}”: “{op}” And then you signed something else. Which of the two is in charge?",
+  "hechos.contradiccion.respuestas.tecnico": "New data came in and I changed the decision. The data are public.",
+  "hechos.contradiccion.respuestas.empatico": "I get why it bothers people. I don't enjoy correcting myself on camera either.",
+  "hechos.contradiccion.respuestas.combativo": "You take a line out of context because you have nothing else to show.",
+  "hechos.contradiccion.respuestas.conciliador": "I was wrong to put it that way. I should have explained before I acted.",
+  "hechos.contradiccion.porque": "The recording exists: denying it costs more than owning the change.",
+  "ataques.palabra.cifras": "I have the tape, with date and time. Shall we play it?",
+  "ataques.palabra.emocion": "Some people believed you. Those people are watching this.",
+  "ataques.palabra.golpe": "You have seasonal opinions.",
+  "ataques.palabra.promesa": "What I say today I'll say tomorrow. Write it down."
  }
 }

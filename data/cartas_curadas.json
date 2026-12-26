@@ -11147,5 +11147,620 @@
       "cohesion": -2.1,
       "texto": "tus aliados rechazan la venta"
     }
+  },
+  {
+    "id": "vit_dep_escolares",
+    "categoria": "social",
+    "area": "deporte",
+    "costo_pa": 1,
+    "titulo": "Juegos escolares en las 16 regiones",
+    "sabor": "Tres mil escolares, un bus que no llega y una final que nadie olvida.",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.0,
+        "alcance": "regional",
+        "campana": 0.5
+      },
+      {
+        "ind": "fiscal",
+        "delta": -0.4
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "diferido": {
+      "semanas": 26,
+      "texto": "Los talleres deportivos siguen llenos después de los juegos.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 0.8
+        }
+      ]
+    }
+  },
+  {
+    "id": "vit_dep_polideportivos",
+    "categoria": "obras",
+    "area": "deporte",
+    "costo_pa": 2,
+    "titulo": "Polideportivos de barrio",
+    "sabor": "Techo, luz y camarines. La llave la tiene un vecino que sí contesta.",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -1.5
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "diferido": {
+      "semanas": 40,
+      "texto": "Los polideportivos abren también de noche y los fines de semana.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 1.2
+        }
+      ]
+    },
+    "riesgo": {
+      "prob": 0.3,
+      "efectos": [
+        {
+          "ind": "riesgo_ejecucion",
+          "delta": 2
+        }
+      ]
+    },
+    "obra": {
+      "nombre": "Polideportivos de barrio",
+      "dias_totales": 300
+    }
+  },
+  {
+    "id": "vit_dep_alto_rendimiento",
+    "categoria": "social",
+    "area": "deporte",
+    "costo_pa": 2,
+    "titulo": "Plan de alto rendimiento",
+    "sabor": "Medallas a largo plazo. Las fotos, en el próximo gobierno.",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 1.5,
+        "alcance": "nacional",
+        "campana": 0.1
+      },
+      {
+        "ind": "fiscal",
+        "delta": -1.0
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "diferido": {
+      "semanas": 52,
+      "texto": "Llegan las primeras medallas del plan de alto rendimiento.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 1.8
+        },
+        {
+          "ind": "cohesion",
+          "delta": 0.5
+        }
+      ]
+    }
+  },
+  {
+    "id": "vit_dep_estadio",
+    "categoria": "obras",
+    "area": "deporte",
+    "costo_pa": 3,
+    "titulo": "Estadio regional para todo el año",
+    "sabor": "Fútbol el domingo, escuela el lunes, concierto cuando se pueda.",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.6,
+        "alcance": "regional",
+        "campana": 1.3
+      },
+      {
+        "ind": "fiscal",
+        "delta": -2.0
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 2
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "diferido": {
+      "semanas": 60,
+      "texto": "El estadio regional cumple un año con agenda propia.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 1.0
+        }
+      ]
+    },
+    "riesgo": {
+      "prob": 0.35,
+      "efectos": [
+        {
+          "ind": "fiscal",
+          "delta": -0.8
+        },
+        {
+          "ind": "riesgo_ejecucion",
+          "delta": 1
+        }
+      ]
+    },
+    "obra": {
+      "nombre": "Estadio regional",
+      "dias_totales": 420
+    }
+  },
+  {
+    "id": "vit_cie_retorno",
+    "categoria": "educacion",
+    "area": "ciencia",
+    "costo_pa": 2,
+    "titulo": "Que vuelvan los que investigan afuera",
+    "sabor": "Traen un doctorado, dos hijos bilingües y una pregunta: ¿hay laboratorio?",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 0.2
+      },
+      {
+        "ind": "fiscal",
+        "delta": -0.8
+      },
+      {
+        "ind": "cohesion",
+        "delta": 0.5
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "diferido": {
+      "semanas": 45,
+      "texto": "Los equipos que volvieron publican y contratan.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 1.0
+        },
+        {
+          "ind": "capital",
+          "delta": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "id": "vit_cie_museos",
+    "categoria": "obras",
+    "area": "ciencia",
+    "costo_pa": 2,
+    "titulo": "Museos de ciencia en regiones",
+    "sabor": "Botones que funcionan, incluso los que todos aprietan.",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 0.9
+      },
+      {
+        "ind": "fiscal",
+        "delta": -1.2
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "diferido": {
+      "semanas": 40,
+      "texto": "Los colegios de la región ya no viajan a Santiago para ver un planetario.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 1.0
+        }
+      ]
+    },
+    "riesgo": {
+      "prob": 0.3,
+      "efectos": [
+        {
+          "ind": "riesgo_ejecucion",
+          "delta": 2
+        }
+      ]
+    },
+    "obra": {
+      "nombre": "Museo regional de ciencia",
+      "dias_totales": 330
+    }
+  },
+  {
+    "id": "vit_cie_antartico",
+    "categoria": "obras",
+    "area": "ciencia",
+    "costo_pa": 3,
+    "titulo": "Centro Antártico en Punta Arenas",
+    "sabor": "La Antártica queda lejos. Punta Arenas, bastante menos.",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 0.9
+      },
+      {
+        "ind": "fiscal",
+        "delta": -1.8
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+      },
+      {
+        "ind": "capital",
+        "delta": 0.5
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "diferido": {
+      "semanas": 60,
+      "texto": "Llegan expediciones de otros países a trabajar en Punta Arenas.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 0.8
+        },
+        {
+          "ind": "fiscal",
+          "delta": 0.6
+        },
+        {
+          "ind": "capital",
+          "delta": 1.0
+        }
+      ]
+    },
+    "riesgo": {
+      "prob": 0.35,
+      "efectos": [
+        {
+          "ind": "fiscal",
+          "delta": -0.6
+        }
+      ]
+    },
+    "obra": {
+      "nombre": "Centro Antártico",
+      "dias_totales": 420
+    }
+  },
+  {
+    "id": "vit_cie_compras",
+    "categoria": "economia",
+    "area": "ciencia",
+    "costo_pa": 1,
+    "titulo": "El Estado compra ciencia chilena",
+    "sabor": "El primer cliente es el más difícil. También es el que más se demora en pagar.",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 0.1
+      },
+      {
+        "ind": "fiscal",
+        "delta": -0.5
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "diferido": {
+      "semanas": 30,
+      "texto": "Empresas nacidas en laboratorios chilenos ganan sus primeros contratos afuera.",
+      "efectos": [
+        {
+          "ind": "fiscal",
+          "delta": 0.5
+        },
+        {
+          "ind": "aprobacion",
+          "delta": 0.6
+        }
+      ]
+    },
+    "riesgo": {
+      "prob": 0.25,
+      "efectos": [
+        {
+          "ind": "capital",
+          "delta": -1
+        }
+      ]
+    }
+  },
+  {
+    "id": "vit_cul_salas",
+    "categoria": "obras",
+    "area": "cultura",
+    "costo_pa": 2,
+    "titulo": "Salas de teatro y música en comunas sin sala",
+    "sabor": "Hasta ahora el gimnasio era teatro, sala de concierto y local de votación.",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 0.9
+      },
+      {
+        "ind": "fiscal",
+        "delta": -1.2
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "diferido": {
+      "semanas": 40,
+      "texto": "Las salas nuevas estrenan obras de la propia comuna.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 1.0
+        }
+      ]
+    },
+    "riesgo": {
+      "prob": 0.3,
+      "efectos": [
+        {
+          "ind": "riesgo_ejecucion",
+          "delta": 2
+        }
+      ]
+    },
+    "obra": {
+      "nombre": "Sala de artes escénicas",
+      "dias_totales": 300
+    }
+  },
+  {
+    "id": "vit_cul_gira",
+    "categoria": "descentralizacion",
+    "area": "cultura",
+    "costo_pa": 1,
+    "titulo": "Temporada nacional de gira",
+    "sabor": "La orquesta llega a Porvenir. El contrabajo, dos días después.",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 1.7,
+        "alcance": "regional",
+        "campana": 0.6
+      },
+      {
+        "ind": "fiscal",
+        "delta": -0.4
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "diferido": {
+      "semanas": 20,
+      "texto": "Las compañías que salieron de gira vuelven por invitación.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 0.6
+        }
+      ]
+    }
+  },
+  {
+    "id": "vit_cul_bibliotecas",
+    "categoria": "educacion",
+    "area": "cultura",
+    "costo_pa": 1,
+    "titulo": "Una biblioteca viva en cada escuela rural",
+    "sabor": "Libros nuevos, un bibliotecario y calefacción. En ese orden no sirve.",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 1.2,
+        "alcance": "regional",
+        "campana": 0.5
+      },
+      {
+        "ind": "fiscal",
+        "delta": -0.6
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "diferido": {
+      "semanas": 35,
+      "texto": "Los niños de escuelas rurales leen más y se nota en sus pruebas.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "vit_cul_patrimonio",
+    "categoria": "obras",
+    "area": "cultura",
+    "costo_pa": 2,
+    "titulo": "Rescate del patrimonio que se cae",
+    "sabor": "Iglesias, cines y estaciones. Primero los que ya tienen puntales.",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 0.8
+      },
+      {
+        "ind": "fiscal",
+        "delta": -1.3
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "diferido": {
+      "semanas": 50,
+      "texto": "Los edificios rescatados abren al público.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 1.2
+        }
+      ]
+    },
+    "riesgo": {
+      "prob": 0.35,
+      "efectos": [
+        {
+          "ind": "fiscal",
+          "delta": -0.5
+        },
+        {
+          "ind": "riesgo_ejecucion",
+          "delta": 1
+        }
+      ]
+    },
+    "obra": {
+      "nombre": "Restauración patrimonial",
+      "dias_totales": 360
+    }
   }
 ]

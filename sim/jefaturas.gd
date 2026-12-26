@@ -38,10 +38,17 @@ static func ventana(m: MotorTurno, id: String) -> Dictionary:
 	var plazo := int(_cfg(m)["plazo_semanas"])
 	if c.is_empty() or m.estado.etapa != "gobierno":
 		return {"abierta": false, "inicio_abs": 0, "quedan": 0}
+	if (m.estado.extra.get("remocion", {}).get("vacantes", []) as Array).has(id) and not _por_quina(m, id):  # §IN: la remoción dejó el cargo vacante
+		return {"abierta": true, "inicio_abs": m.eventos.semana_abs(), "quedan": -1}
 	for w in c["semanas"]:
 		if sg >= int(w) and sg < int(w) + plazo:
 			return {"abierta": true, "inicio_abs": m.eventos.semana_abs() - (sg - int(w)), "quedan": int(w) + plazo - sg}
 	return {"abierta": false, "inicio_abs": 0, "quedan": 0}
+
+
+static func _por_quina(m: MotorTurno, id: String) -> bool:
+	## §IN: la Suprema y el Fiscal Nacional se nombran por quina (Nombramientos) cuando está activa.
+	return m.mod != null and m.mod.nom != null and m.mod.nom.es_quina(id)
 
 
 static func nombrado(m: MotorTurno, id: String) -> bool:
@@ -74,6 +81,8 @@ static func verificar(m: MotorTurno, id: String, perfil_id: String) -> Dictionar
 		return {"ok": false, "razon": "inst_fuera_de_etapa"}
 	if c.is_empty() or perfil(m, perfil_id).is_empty() or String(c["propone"]) == "senado":
 		return {"ok": false, "razon": "inst_opcion_invalida"}
+	if _por_quina(m, id):
+		return {"ok": false, "razon": "jefe_por_quina"}
 	if not bool(ventana(m, id)["abierta"]):
 		return {"ok": false, "razon": "jefe_sin_vacante"}
 	if nombrado(m, id):
@@ -102,6 +111,7 @@ static func proponer(m: MotorTurno, id: String, perfil_id: String) -> Dictionary
 	var aprobada := bool(voto["aprobada"])
 	if aprobada:
 		st[id] = {"sem": m.eventos.semana_abs(), "perfil": perfil_id}
+		(e.extra.get("remocion", {}).get("vacantes", []) as Array).erase(id)  # §IN: la vacante que dejó una remoción queda cubierta
 	else:
 		st["rech_" + id] = m.eventos.semana_abs()
 	e.extra["jefes"] = st
@@ -121,6 +131,8 @@ static func panel(m: MotorTurno) -> Array[Dictionary]:
 	var filas: Array[Dictionary] = []
 	for c in _cfg(m)["cargos"]:
 		var id := String(c["id"])
+		if _por_quina(m, id):
+			continue  # §IN: van en la hoja de la quina (PanelQuina)
 		var v := ventana(m, id)
 		var probs := {}
 		for p in _cfg(m)["perfiles"]:

@@ -30,6 +30,43 @@ static func oferta(p: PantallaCarrera) -> Array:
 	return hijos
 
 
+static func moneda(p: PantallaCarrera) -> Array:
+	## §R23: después de La Moneda, quién gobierna, la dieta de expresidente y cuánto falta para cada inscripción.
+	var v := p.vida
+	var mo: Dictionary = v.st[CarreraMoneda.CLAVE]
+	var hijos: Array = [Tema.etiqueta(Idioma.t("Después de La Moneda"), 17, Tema.ORO, true)]
+	hijos.append(Tema.etiqueta(Idioma.t("Expresidente de la República") if bool(mo["completo"]) else Idioma.t("Presidente por un tiempo"), 13, Tema.CREMA))
+	var pres := CarreraGobierno.presidente(v)
+	var mio := String(pres["bloque"]) == String(mo.get("sector", ""))
+	var gob := _linea(CarreraTextos.tr_f("Gobierna tu sector: %s." if mio else "Gobierna el otro sector: %s.", [String(pres["nombre"])]), Tema.TEXTO)
+	gob.name = "Gobierna"
+	hijos.append(gob)
+	var dieta := Label.new()
+	if String(mo.get("dieta", "")) == "":
+		dieta = _linea(Idioma.t("Tu gobierno no llegó al final: no hay dieta de expresidente."), Tema.TEXTO_SUAVE)
+	elif CarreraMoneda.suspendida(v):
+		dieta = _linea(Idioma.t("Tu dieta de expresidente está suspendida mientras ejerzas un cargo pagado con fondos públicos. La docencia no la suspende."), Tema.CREMA)
+	else:
+		dieta = _linea(CarreraTextos.tr_f("Recibes la dieta de expresidente: %s por semestre. Se suspende si asumes un cargo pagado con fondos públicos, salvo la docencia.", [CarreraTextos.plata(CarreraMoneda.dieta(v))]), Tema.TEXTO)
+	dieta.name = "Dieta"
+	hijos.append(dieta)
+	var px := CarreraMoneda.proximas(v)
+	for par in [["municipal", "Municipales y regionales: inscripción %s."], ["presidencial", "Congreso o La Moneda: inscripción %s."]]:
+		var n := int(px[par[0]])
+		var cuando := Idioma.t("este semestre") if n == 0 else (Idioma.t("el próximo semestre") if n == 1 else CarreraTextos.tr_f("en %d semestres", [n]))
+		var l := _linea(CarreraTextos.tr_f(String(par[1]), [cuando]), Tema.TEXTO_SUAVE)
+		l.name = "Espera_" + String(par[0])
+		hijos.append(l)
+	hijos.append(_linea(Idioma.t("Ministerios y Alta Dirección Pública: desde ya, si te llaman o concursas."), Tema.TEXTO_SUAVE))
+	return hijos
+
+
+static func _linea(t: String, color: Color) -> Label:
+	var l := Tema.etiqueta(t, 12, color)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return l
+
+
 static func interpelacion(p: PantallaCarrera) -> Array:
 	var v := p.vida
 	var hijos: Array = [CarreraTarjetas.titular("voz", Idioma.t("Te citan a la sala"), Idioma.t("Interpelación en la Cámara"), Tema.BAJA_TEXTO)]

@@ -11,7 +11,7 @@ extends RefCounted
 ## Determinista y sin nodos: misma semilla + mismas entradas = misma vida (CarreraGuardado.reproducir). El azar sale de Huella.fnv32 de la
 ## semilla, el semestre y una clave: no hay generador con estado. Cifras ilustrativas en data/carrera_vida.json; estado en `st`.
 
-const VERSION := 4  # 4: «Carrera desde el liceo» (§R24, CarreraLiceo)
+const VERSION := 5  # 4: inicio.moneda (§R23, volver a la Carrera al dejar La Moneda); 5: «Carrera desde el liceo» (§R24, CarreraLiceo)
 const STATS := ["reputacion", "red", "bienestar", "apoyo_partido", "gestion"]
 const ESCALA_AZAR := 4294967296.0  # 2^32: FNV-1a de 32 bits a [0, 1)
 
@@ -44,6 +44,8 @@ static func crear(p_cat: Dictionary, p_partidos: Array, p_semilla: int, p_inicio
 		origen = "medios"
 	var nombre := String(p_inicio.get("nombre", "")).strip_edges().left(int(p_cat["largo_nombre_max"]))
 	v.inicio = {"nombre": nombre, "region": String(p_inicio.get("region", "")), "origen": origen}
+	if p_inicio.get(CarreraMoneda.CLAVE) is Dictionary:  # §R23: vida que vuelve de La Moneda (la salida va en el inicio para el replay)
+		v.inicio[CarreraMoneda.CLAVE] = CarreraMoneda.canonico(p_inicio[CarreraMoneda.CLAVE])
 	var o: Dictionary = p_cat["origenes"][origen]
 	var ini: Dictionary = p_cat["inicio"]
 	v.st = {"t": 0, "reputacion": float(ini["reputacion"]) + float(o["reputacion"]), "red": float(ini["red"]) + float(o["red"]),
@@ -59,6 +61,8 @@ static func crear(p_cat: Dictionary, p_partidos: Array, p_semilla: int, p_inicio
 		CarreraLiceo.iniciar(v, p_liceo)  # la crónica de inicio se escribe al cumplir 18
 	else:
 		v.cronica("inicio", v.inicio["region"], origen)
+		if v.inicio.has(CarreraMoneda.CLAVE):
+			CarreraMoneda.armar(v)
 	return v
 
 
@@ -365,6 +369,7 @@ func _semestre_dinero() -> void:
 	var c := String(st["cargo"])
 	if c != "":
 		ingreso += float(cat["cargos"][c]["sueldo"])
+	ingreso += CarreraMoneda.dieta(self)  # §R23: dieta de expresidente, salvo suspendida
 	if estudiando():
 		ingreso += float(cat["origenes"][String(inicio["origen"])]["apoyo_semestral"])
 	var pago := 0.0
@@ -427,4 +432,4 @@ func _no(razon: String) -> Dictionary:
 
 func exportar(huella: String) -> Dictionary:
 	## Guardado por eventos: versión, semilla, inicio, huella de data/carrera_vida.json y entradas.
-	return {"version": VERSION, "semilla": semilla, "inicio": inicio.duplicate(), "huella": huella, "entradas": entradas.duplicate(true)}
+	return {"version": VERSION, "semilla": semilla, "inicio": inicio.duplicate(true), "huella": huella, "entradas": entradas.duplicate(true)}
