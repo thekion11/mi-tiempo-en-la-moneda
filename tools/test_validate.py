@@ -130,8 +130,11 @@ def rotos():
 
 
 def fuzz_tipos() -> int:
-    """Muta cada dato de leyes.json (borrar, nulo, número por texto, texto por número...) y exige que validate_tipos lo detecte con su ruta."""
+    """Muta cada dato de leyes.json (borrar, nulo, número por texto, texto por número...) y exige que validate_tipos lo detecte con su ruta.
+    Cada mutación se compara solo dentro de su sección (la clave de primer nivel): el esqueleto va por rutas y lo demás no cambia. Comparar el archivo
+    entero en cada una tomaba 10 a 15 minutos en el CI y crecía con el cuadrado de leyes.json (25-dic-2026)."""
     import json
+    import re
     from validate_tipos import comparar, esqueleto, ESQUELETO
     guardado = json.loads(ESQUELETO.read_text(encoding="utf-8"))
     leyes = cargar_datos()["leyes"]
@@ -143,10 +146,14 @@ def fuzz_tipos() -> int:
                 rutas.append((o, k, f"{ruta}/{k}"))
                 hojas(v, f"{ruta}/{k}")
     hojas(leyes)
+    guardado_por_seccion: dict = {}
+    for r, t in guardado.items():
+        guardado_por_seccion.setdefault(re.split(r"[/\[]", r[1:], maxsplit=1)[0], {})[r] = t
     fallos = 0
     pruebas = 0
     for padre, k, ruta in rutas:
         orig = padre[k]
+        seccion = ruta.split("/")[1]
         for nombre, nuevo in (("borrado", None), ("nulo", None), ("texto", "x"), ("número", 7), ("lista", [])):
             if nombre == "borrado":
                 del padre[k]
@@ -155,7 +162,7 @@ def fuzz_tipos() -> int:
                     continue  # mismo tipo: no es un cambio de estructura
                 padre[k] = nuevo
             pruebas += 1
-            faltan, cambian, _ = comparar(esqueleto(leyes), guardado)
+            faltan, cambian, _ = comparar(esqueleto({c: v for c, v in leyes.items() if c == seccion}), guardado_por_seccion.get(seccion, {}))
             if not any(m.startswith(ruta + ":") for m in faltan + cambian):
                 print(f"FALLO: mutación «{nombre}» en {ruta} no detectada")
                 fallos += 1
