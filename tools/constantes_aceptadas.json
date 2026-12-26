@@ -287,6 +287,9 @@
     "carrera_adp.gd": [
       "0.1"
     ],
+    "carrera_moneda.gd": [
+      "0.01"
+    ],
     "escenario.gd": [
       "32"
     ],

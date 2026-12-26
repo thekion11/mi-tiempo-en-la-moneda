@@ -57,16 +57,21 @@ static func resumen_presidencial(v: CarreraVida, leyes: Dictionary) -> Dictionar
 			max_o = int(v.st["oficios"][o])
 			oficio = String(o)
 	var mayor := cargo_mayor(v)
-	var etapas := {"formacion": formacion, "oficio": oficio, "politica": String(pc["politica_personaje"].get(mayor, pc["politica_personaje"][""]))}
+	var oc: Dictionary = leyes["expresidente"]["otro_cargo"]  # §R23: «presidente» (al volver de La Moneda) cuenta como el cargo más alto
+	var politica := String(oc["politica_presidente"]) if mayor == "presidente" else String(pc["politica_personaje"].get(mayor, pc["politica_personaje"][""]))
+	var etapas := {"formacion": formacion, "oficio": oficio, "politica": politica}
 	var cfg_pj: Dictionary = leyes["personaje"]
 	var personaje := {"nombre": String(v.inicio["nombre"]), "etapas": etapas, "rasgos": _rasgos(v, cfg_pj), "estilo": String(cfg_pj["estilo_defecto"])}
 	personaje["habilidad"] = MotorPersonaje.habilidad_propuesta(etapas, cfg_pj, leyes["habilidades"])
-	var ap := (float(v.st["reputacion"]) - float(pc["centro"])) * float(pc["por_reputacion"]) + float(pc["bono_cargo"].get(mayor, 0.0))
+	var ap := (float(v.st["reputacion"]) - float(pc["centro"])) * float(pc["por_reputacion"]) + (float(oc["bono_cargo_presidente"]) if mayor == "presidente" else float(pc["bono_cargo"].get(mayor, 0.0)))
 	var cap := (float(v.st["red"]) - float(pc["centro"])) * float(pc["por_red"])
 	var vida := CarreraEpilogo.resumen(v)
 	vida["rival"] = CarreraHerencia.rival(v)
+	vida["estado"] = CarreraMoneda.copia(v)  # §R23: para volver a la Carrera al dejar La Moneda
+	var previo := CarreraMoneda.previo(v)  # §R23: si ya pasaste por La Moneda, tu legado y la reforma vigente
 	var propio := String(v.st["presidencial"].get("partido", "")) == "propio"
-	return {"afiliacion": "propio" if propio else {"partido": "existente", "independiente": "independiente", "propio": "propio"}.get(via, "independiente"),
+	return {"previo": previo, "bono_legado": float(LegadoCarrera.resumen(previo.get("carrera", []), leyes["legado_carrera"])["bono"]) if not previo.is_empty() else 0.0,
+		"afiliacion": "propio" if propio else {"partido": "existente", "independiente": "independiente", "propio": "propio"}.get(via, "independiente"),
 		"partido_base": "" if propio else String(v.st["presidencial"].get("partido", "")), "personaje": personaje,
 		"partido_propio": vida["partido_propio"],
 		"bono_aprobacion": snappedf(clampf(ap, -float(pc["tope_aprobacion"]), float(pc["tope_aprobacion"])), 0.1),
@@ -92,9 +97,12 @@ static func _rasgos(v: CarreraVida, cfg_pj: Dictionary) -> Array:
 
 
 static func aplicar_a_partido(partido: Dictionary, resumen: Dictionary) -> void:
-	## Suma los bonos de la carrera a los indicadores iniciales del partido (acotados a 0..100) y anota la vida en partido.vida.
+	## Suma los bonos de la carrera (y el del legado si ya gobernaste, §R23) a los indicadores iniciales del partido (acotados a 0..100) y
+	## anota la vida en partido.vida (con la copia de la vida en partido.vida.estado) y, si ya pasaste por La Moneda, partido.previo.
 	var ind: Dictionary = partido["indicadores_iniciales"]
-	ind["aprobacion"] = clampf(float(ind["aprobacion"]) + float(resumen["bono_aprobacion"]), 0.0, 100.0)
+	ind["aprobacion"] = clampf(float(ind["aprobacion"]) + float(resumen["bono_aprobacion"]) + float(resumen.get("bono_legado", 0.0)), 0.0, 100.0)
 	ind["capital"] = clampf(float(ind["capital"]) + float(resumen["bono_capital"]), 0.0, 100.0)
 	partido["vida"] = (resumen["vida"] as Dictionary).duplicate(true)
+	if not (resumen.get("previo", {}) as Dictionary).is_empty():  # §R23: CarreraMoneda.al_crear lo pasa a la partida
+		partido["previo"] = (resumen["previo"] as Dictionary).duplicate(true)
 	CarreraHerencia.aplicar(partido, resumen)
