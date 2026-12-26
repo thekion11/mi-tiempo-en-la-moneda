@@ -126,6 +126,14 @@ func sin_congreso() -> bool:
 	return EscenarioCamaras.sin_congreso(leyes)
 
 
+func senado_hoy(estado: EstadoSimulacion, quorum: Dictionary) -> Dictionary:
+	## Votos que el Senado daría hoy a un nombramiento sin bono, sin azar: {votos, minimo, total, ruido} (la quina de Nombramientos).
+	if sin_congreso():
+		return {"votos": 0, "minimo": 0, "total": 0, "ruido": 0}
+	var b := _bases(estado)
+	return {"votos": int(b["sen"]), "minimo": umbral(quorum, int(b["n_sen"])), "total": int(b["n_sen"]), "ruido": int(b["ruido"])}
+
+
 func prob_acuerdo_senado(estado: EstadoSimulacion, quorum: Dictionary, bono: int = 0) -> float:
 	## Probabilidad (0 a 1) de que el Senado dé su acuerdo a un nombramiento con el quórum `quorum` ({regla, fraccion?, base_quorum}) y `bono` votos más; sin azar.
 	if sin_congreso():

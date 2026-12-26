@@ -3,7 +3,8 @@ extends SceneTree
 ##  (1) ciclo 1, campaña: el turno t cae el 21-sep-2025 + 7·(t-1); la 1ª vuelta se vota el 16-nov-2025 y la 2ª el 14-dic-2025;
 ##  (2) gobierno: el turno 1 cae el 11-mar-2026 y cada turno avanza 7 días;
 ##  (3) desde el ciclo 2 hay un solo reloj: la fecha nunca retrocede y avanza exactamente 7 días por turno, también entre periodos; la única excepción es el
-##      paso de campaña a gobierno u oposición (elección ganada o perdida), que empieza el mismo día de la elección (+0).
+##      paso de campaña a gobierno u oposición (elección ganada o perdida), que empieza el mismo día de la elección (+0; con 2ª vuelta, +28 desde el
+##      último día visto, porque Bots.elegir juega por dentro las 4 semanas del balotaje).
 ##      Caída del gobierno por crisis: la semana en que cae no se cuenta (el periodo siguiente empieza el mismo día, +0; cerrar_turno sale antes de avanzar el turno);
 ##      se informa como «semanas de crisis sin contar», no como fallo;
 ##  (4) el mes que usa el director de eventos (MotorEventos.mes_actual) es el mismo que muestra la interfaz (Barras.fecha_iso).
@@ -56,6 +57,7 @@ func _init() -> void:
 		var ultimo_ciclo := 1
 		var ultimo_etapa := ""
 		var pasos := 0
+		var balotaje := 0  # días de la 2ª vuelta que Bots.elegir juega por dentro (la prueba no los ve paso a paso)
 		while pasos < 900 and e.ciclo < 4:
 			pasos += 1
 			var iso := _iso(m)
@@ -75,11 +77,18 @@ func _init() -> void:
 				if e.etapa == "oposicion" and e.turno_actual == 1 and ultimo_etapa == "gobierno" and d == ultimo_dia:
 					semanas_crisis_sin_contar += 1
 					ultimo_dia = d - 7  # no es un fallo de esta prueba: se informa y se sigue
-				var salto := 0 if ((e.etapa == "gobierno" or e.etapa == "oposicion") and e.turno_actual == 1 and ultimo_etapa == "campana") else 7
+				var salto := balotaje if ((e.etapa == "gobierno" or e.etapa == "oposicion") and e.turno_actual == 1 and ultimo_etapa == "campana") else 7
+				if e.etapa == "campana" and e.turno_actual == 1 and ultimo_etapa == "oposicion" and d > ultimo_dia + 7 and (d - ultimo_dia) % 7 == 0:
+					# §R22: al cerrar la oposición el reloj salta hasta la campaña de la primera vuelta que toca (antes, +7 y la elección caía en 2030)
+					var t0 := Time.get_unix_time_from_datetime_string(iso + "T00:00:00") + float(int(_datos["leyes"]["hemiciclo"]["semanas_campana"]) * 7) * 86400.0
+					var dif := (SucesionCarrera.primera_vuelta(int(iso.substr(0, 4))) - t0) / 86400.0
+					_check(dif >= 0.0 and dif < 7.0, "%s: tras el salto, la campaña del %s no termina en la semana de la primera vuelta (%.0f días)" % [ctx, iso, dif])
+					salto = d - ultimo_dia
 				if d != ultimo_dia + salto:
 					retrocesos += 1
 					_check(false, "%s: ciclo %d, de %s a %s (%+d días en vez de %+d) al pasar a %s turno %d" % [ctx, e.ciclo, str(ultimo_dia), iso, d - ultimo_dia, salto, e.etapa, e.turno_actual])
 			if MotorTurno.ETAPAS_JUEGO.has(e.etapa):
+				balotaje = 0
 				ultimo_dia = d
 				ultimo_ciclo = e.ciclo
 				ultimo_etapa = e.etapa
@@ -95,6 +104,7 @@ func _init() -> void:
 						Bots.elegir(m, _datos, "codicioso", rng)
 						if antes == 1 and e.ronda_electoral == 2:
 							segundas_vueltas += 1
+							balotaje = 7 * int(_datos["leyes"]["hemiciclo"]["semanas_balotaje"])  # el periodo siguiente empieza el día de la 2ª vuelta
 					else:
 						m.terminar_turno()
 	print("FUZZ CALENDARIO %s (%d partidas, %d segundas vueltas, %d saltos de reloj, %d caídas por crisis sin contar la última semana, %d fallos)" % ["OK" if _fallos == 0 else "CON FALLOS", n, segundas_vueltas, retrocesos, semanas_crisis_sin_contar, _fallos])

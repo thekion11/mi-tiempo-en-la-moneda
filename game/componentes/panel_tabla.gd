@@ -190,7 +190,7 @@ func _presidencias(tb: TablaCongreso) -> Control:
 
 
 func _cerrar() -> Button:
-	var b := Tema.boton(Idioma.t("Cerrar"), Tema.PANEL, Tema.TEXTO, 13, 48)
+	var b := Tema.boton_secundario(Idioma.t("Cerrar"), Tema.TEXTO, 48.0)
 	b.name = "Cerrar"
 	b.pressed.connect(queue_free)
 	return b

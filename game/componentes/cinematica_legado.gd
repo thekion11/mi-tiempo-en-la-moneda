@@ -48,7 +48,7 @@ static func tono_sobrio(motor: MotorTurno, p_acta: Dictionary) -> bool:
 static func deja_la_moneda(motor: MotorTurno) -> bool:
 	## true si este cierre es la despedida: no sigues gobernando ni puedes postular a la reelección.
 	var e := motor.estado
-	return not (e.etapa == "fin_mandato" and (motor.mandato.puede_segundo_mandato() or e.cartas_ejecutadas.has("reforma_reeleccion")))
+	return not (e.etapa == "fin_mandato" and (motor.mandato.puede_segundo_mandato() or motor.mod.reeleccion.podra_postular()))
 
 
 static func mostrar(capa: Control, motor: MotorTurno, fin: Callable, p_despedida: int = -1, p_sobria: int = -1) -> CinematicaLegado:

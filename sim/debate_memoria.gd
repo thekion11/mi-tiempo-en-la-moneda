@@ -153,6 +153,8 @@ static func _de_gobierno(m: MotorTurno, c: Dictionary, reg: Array, ind: IndiceRe
 		var mid := String(reg[i]["detalle"]["ministro"])
 		var cartera := String((m.catalogo_ministros.get(mid, {}) as Dictionary).get("cartera", ""))
 		res.append(_c("escandalo_sigue" if e.gabinete.has(mid) else "escandalo_salio", cartera.trim_prefix("Ministerio de ").trim_prefix("Ministerio del ").trim_prefix("Ministerio de la "), _reciente(c, e, reg[i])))
+	for x in VozCiudadanaLectura.contradicciones(m):  # §VC: dijiste una cosa en público y jugaste la contraria
+		res.append(_c("contradiccion", String(x["titulo"]), _reciente(c, e, x), String(x["dicho"]), int(x["hace"])))
 	for i in ind.de("coalicion_ruptura"):
 		var bid := String(reg[i]["detalle"]["id"])
 		if not e.coalicion.has(bid):

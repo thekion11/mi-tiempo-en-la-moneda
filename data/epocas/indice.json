@@ -92,7 +92,9 @@
    "nota": "Economía de la época (sim/epoca_economia.gd › EpocaEconomia, campo «economia» del escenario: sim/escenario_economia.gd; docs/EPOCAS.md › «Economía de la época»). Solo cifras del paquete con su fuente: la inflación anual del año en que empieza el gobierno (o el primer año de su serie) siembra el valor inicial y la media del indicador «indicador», acotada al [min, max] de data/leyes.json › economia (sin literales nuevos en sim/); la cifra real va en el texto. Series de confiabilidad baja (1811-1859: precios británicos) no siembran: solo texto. Los gobiernos que empiezan antes de anio_informe no muestran el informe trimestral (cita el Consejo del Banco Central, la tasa de política monetaria, la meta de 3 % y series de hoy). El contexto se arma con las plantillas y se corta en oraciones al largo máximo de data/escenarios/reglas.json › max_contexto_economia.",
    "indicador": "inflacion",
    "anio_informe": 1960,
-   "sin_empuje": ["desempleo"],
+   "sin_empuje": [
+    "desempleo"
+   ],
    "sin_empuje_antes_de": 2026,
    "fuentes": {
     "ipc_wagner_diaz": "IPC-B de Wagner y Díaz, DT 328 PUC, 2008",
@@ -381,7 +383,40 @@
     "evt_cad_banos_t_bien": 2020,
     "evt_cad_banos_t_recorte": 2020,
     "evt_cad_banos_t_sobreprecio": 2020,
-    "evt_cad_banos_t_abandono": 2020
+    "evt_cad_banos_t_abandono": 2020,
+    "evt_hr_estado": 2026,
+    "evt_hr_emprende": 2026,
+    "evt_hr_regiones": 2026,
+    "evt_hr_acuerdo": 2026,
+    "evt_hr_tranquilos": 2026,
+    "evt_hr_vida": 2026,
+    "evt_hr_mundo": 2026,
+    "evt_vit_sede_carpeta": 2013,
+    "evt_vit_sede_gana": 2013,
+    "evt_vit_sede_pierde": 2013,
+    "evt_vit_sede_obras": 2013,
+    "evt_vit_sede_apertura": 2013,
+    "evt_vit_sede_apertura_mala": 2013,
+    "evt_vit_sede_medallas": 2013,
+    "evt_vit_sede_cuentas": 2013,
+    "evt_vit_sede_vivo": 2013,
+    "evt_vit_sede_medias": 2013,
+    "evt_vit_sede_elefante": 2013,
+    "evt_vit_dep_clasificacion": 2013,
+    "evt_vit_dep_rifa": 2013,
+    "evt_vit_dep_candado": 2013,
+    "evt_vit_dep_inclusion": 2013,
+    "evt_vit_cie_eclipse": 2018,
+    "evt_vit_cie_eclipse_bien": 2018,
+    "evt_vit_cie_eclipse_mal": 2018,
+    "evt_vit_cie_eclipse_nublado": 2018,
+    "evt_vit_cie_fuga": 2018,
+    "evt_vit_cie_telescopio": 2018,
+    "evt_vit_cie_antartica": 2018,
+    "evt_vit_cul_feria": 2018,
+    "evt_vit_cul_humorista": 2018,
+    "evt_vit_cul_teatro": 2018,
+    "evt_vit_cul_carnaval": 2018
    },
    "fecha_fija": {
     "evt_cuenta_publica_a1": {
@@ -2752,7 +2787,19 @@
     "dil_servicios_regiones": 1990,
     "dil_impuesto_tabaco": 1990,
     "dil_retiro_frontera": 2018,
-    "dil_vender_acciones": 1998
+    "dil_vender_acciones": 1998,
+    "vit_dep_escolares": 2013,
+    "vit_dep_polideportivos": 2013,
+    "vit_dep_alto_rendimiento": 2013,
+    "vit_dep_estadio": 2013,
+    "vit_cie_retorno": 2018,
+    "vit_cie_museos": 2018,
+    "vit_cie_antartico": 2018,
+    "vit_cie_compras": 2018,
+    "vit_cul_salas": 2018,
+    "vit_cul_gira": 2018,
+    "vit_cul_bibliotecas": 2018,
+    "vit_cul_patrimonio": 2018
    }
   },
   "propias": {

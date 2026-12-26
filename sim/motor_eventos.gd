@@ -108,6 +108,7 @@ func procesar_semana() -> Array[Dictionary]:
 		if cobrar.size() > urgentes: ocurridos.append_array(cobrar.slice(urgentes))  # mismo orden que antes: sala, arcos, crisis, choques, tensión, movilizaciones, casos, cumbres
 		ocurridos.append_array(mod.choques.abrir_semana(ocurridos))  # un choque nuevo solo en una semana sin otro evento de pantalla y con ficha (va antes de lo opcional del cupo)
 		ocurridos.append_array(ritmo.cupo(ocurridos, cobrar, grupo))
+		ocurridos.append_array(mod.vitrina.semana(ocurridos))  # deporte, ciencia y cultura: temporadas como aviso breve, fuera del cupo (docs/VITRINA.md)
 	else:
 		ocurridos.append_array(mod.profundidad.eventos_semana() + mod.crisis_gab.eventos_semana())
 		var elegido := director.elegir_evento(grupo)
@@ -122,8 +123,8 @@ func procesar_semana() -> Array[Dictionary]:
 
 
 func _programado(evt: Dictionary, ocurridos: Array[Dictionary]) -> void:
-	if (_ref.get_ref() as MotorTurno).estado.ciclo > 1 and evt.has("meta") and evt["meta"].has("fecha_real"):
-		return  # los hitos con fecha real ocurren una sola vez (primer periodo)
+	if ((_ref.get_ref() as MotorTurno).estado.ciclo > 1 and evt.has("meta") and evt["meta"].has("fecha_real")) or (evt.has("area") and (_ref.get_ref() as MotorTurno).mod.vitrina.sin_inversion(evt, ocurridos)):
+		return  # los hitos con fecha real ocurren una sola vez (primer periodo); los de un área que no se nota llegan como aviso breve (vitrina)
 	ocurridos.append(aplicar_evento(MazoCampana.variante(_ref.get_ref() as MotorTurno, evt)))  # §R15: el evento fijo de campaña puede salir en otra versión
 
 
@@ -305,6 +306,7 @@ func decidir(evento_id: String, idx: int) -> Dictionary:
 		if evento_id.begins_with("chq_"): return _m.mod.choques.decidir(evento_id, idx)  # choques entre ministros (sim/choques_ministros.gd)
 		if evento_id.begins_with("mov_"): return _m.mod.movil.decidir(evento_id, idx)  # movilizaciones de gremios (sim/movilizaciones.gd)
 		if evento_id.begins_with("caso_"): return _m.mod.casos.decidir(evento_id, idx)  # casos de corrupción (sim/casos_corrupcion.gd)
+		if evento_id.begins_with(Nombramientos.PREFIJO): return _m.mod.nom.decidir(evento_id, idx)  # nombrados por quina (§IN, sim/nombramientos.gd)
 		if evento_id.begins_with("vrg_"): return _m.mod.voz.decidir(evento_id, idx)  # voces regionales (sim/voz_regional_eventos.gd)
 		if evento_id.begins_with("exg_"): return _m.mod.exterior.decidir(evento_id, idx)  # incidentes y cumbres con los vecinos (sim/motor_exterior.gd)
 		if evento_id.begins_with(OposicionGobierno.PREFIJO): return _m.mod.opos_gob.decidir(evento_id, idx)  # jugadas de la oposición (§C5-2)
@@ -348,6 +350,7 @@ func decidir(evento_id: String, idx: int) -> Dictionary:
 		_m.estado.pendientes.append({"tipo": "evento", "semana": ahora + int(op["cadena"]["semanas"]), "origen": evento_id, "evento": String(op["cadena"]["evento"])})
 	var rapida := _bono_rapidez(evt, evento_id, idx, ahora)  # §DT-3: crisis resuelta a tiempo (y con ingenio) rinde más
 	_m.estado.decisiones[evento_id] = idx
+	_m.mod.vitrina.decision(evt, op)  # un evento de deporte, ciencia o cultura con plata sube el nivel del área (docs/VITRINA.md)
 	_m.estado.registrar_entrada("decision", {"evento": evento_id, "idx": idx})
 	_m.estado.registrar_accion("decision", {"evento": evento_id, "idx": idx, "mal": salio_mal}, true)
 	var renuncia := _m.gabinete.revisar_renuncia(String(evt["actor"]["id"])) if evt.has("actor") else {}

@@ -49,17 +49,19 @@ static func amanecer(m: MotorTurno) -> void:
 
 
 static func _defs(m: MotorTurno) -> Array:
-	## Definición de cada indicador del informe: {id, nombre, unidad, bueno_si_sube, area, origen ("estado" | "economia")}.
+	## Definición de cada indicador del informe: {id, nombre, unidad, bueno_si_sube, area, origen ("estado" | "economia" | "social")}.
 	var res: Array = []
 	for d in _cfg(m)["estado"]:
 		res.append({"id": String(d["id"]), "nombre": String(d["nombre"]), "unidad": String(d["unidad"]), "bueno_si_sube": d.get("bueno_si_sube"),
 				"area": String(d["area"]), "origen": "estado"})
 	var grupos: Dictionary = _cfg(m)["area_por_grupo"]
-	var lista: Array = m.catalogo_leyes["economia"]["indicadores"].duplicate()
-	lista.append_array(m.catalogo_leyes.get("indices_sociales", {}).get("indicadores", []))  # los del editor, con la misma forma
-	for d in lista:
+	for d in m.catalogo_leyes["economia"]["indicadores"]:
 		res.append({"id": String(d["id"]), "nombre": String(d["nombre"]), "unidad": String(d["unidad"]), "bueno_si_sube": d.get("bueno_si_sube"),
 				"area": String(grupos.get(String(d["grupo"]), "economica")), "origen": "economia"})
+	var areas: Dictionary = _cfg(m).get("area_social", {})  # índices sociales (docs/INDICES_SOCIALES.md): su valor en vivo entra a la foto
+	for d in m.catalogo_leyes.get("indices_sociales", {}).get("indices", []):
+		res.append({"id": String(d["id"]), "nombre": String(d["nombre"]), "unidad": String(d["unidad"]), "bueno_si_sube": d.get("bueno_si_sube"),
+				"area": String(areas.get(String(d["id"]), "social")), "origen": "social"})
 	return res
 
 
@@ -110,6 +112,10 @@ static func _motores(m: MotorTurno, b: Dictionary) -> Dictionary:
 		for ind in cat.keys():
 			var d2: Dictionary = res.get_or_add(String(ind), {})
 			d2[k] = float(d2.get(k, 0.0)) + float(cat[ind])
+		var rq: Variant = c.get("requisitos", null)  # índices sociales: lo que deja su categoría (una ley pesa más), como en MotorEconomia
+		for ef in m.mod.indices.efectos_carta(String(c.get("categoria", "")), rq is Dictionary and (rq as Dictionary).get("ley", null) != null):
+			var d4: Dictionary = res.get_or_add(String(ef["ind"]), {})
+			d4[k] = float(d4.get(k, 0.0)) + float(ef["delta"])
 	var por_evt: Dictionary = m.catalogo_leyes["economia"]["eventos"]
 	var desde := int(b.get("desde", 0))
 	for id in por_evt.keys():
@@ -118,6 +124,19 @@ static func _motores(m: MotorTurno, b: Dictionary) -> Dictionary:
 				var d3: Dictionary = res.get_or_add(String(ind), {})
 				d3["evento:" + String(id)] = float(por_evt[id][ind])
 				veces["evento:" + String(id)] = 1
+	var isoc: Dictionary = m.catalogo_leyes.get("indices_sociales", {})
+	if m.mod.indices.activo() and not isoc.is_empty():  # eventos que empujan los índices sociales: por familia (desastres) o por id
+		var fam: Dictionary = isoc["familias_evento"]
+		var por_id: Dictionary = isoc["eventos"]
+		for ev in m.catalogo_eventos:
+			var id := String(ev["id"])
+			if not m.estado.eventos_ocurridos.has(id) or int(m.estado.eventos_ocurridos[id]) < desde:
+				continue
+			for fuente: Dictionary in [fam.get(String(ev.get("familia", "")), {}), por_id.get(id, {})]:
+				for ind in fuente.keys():
+					var d5: Dictionary = res.get_or_add(String(ind), {})
+					d5["evento:" + id] = float(d5.get("evento:" + id, 0.0)) + float(fuente[ind])
+					veces["evento:" + id] = 1
 	res["#veces"] = veces
 	return res
 
@@ -144,10 +163,14 @@ static func informe(m: MotorTurno) -> Dictionary:
 	var series := _series(m, b)
 	var mot := _motores(m, b)
 	var filas: Array = []
+	var ini_soc: Dictionary = (m.estado.extra.get(MotorIndices.CLAVE, {}) as Dictionary).get("inicio", {})  # la foto de MotorIndices al asumir
+	var v_ini: Dictionary = ini_soc.get("v", {}) if int(ini_soc.get("ciclo", -1)) == m.estado.ciclo else {}
 	for d in _defs(m):
 		var s: Array = series.get(d["id"], [])
 		if s.is_empty():
 			continue
+		if d["origen"] == "social" and v_ini.has(d["id"]):  # el mismo punto de partida que el apartado «Indicadores»
+			s = [float(v_ini[d["id"]])] + s
 		var f: Dictionary = d.duplicate()
 		f["inicio"] = float(s[0])
 		f["fin"] = float(s.back())
