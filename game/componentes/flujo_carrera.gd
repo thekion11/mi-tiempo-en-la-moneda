@@ -2,7 +2,8 @@ class_name FlujoCarrera
 extends RefCounted
 ## Enlace del modo «Carrera desde cero» (§R15) con Main: guardado propio por ranura (user://carrera.json; semilla + inicio + entradas,
 ## reproducido con CarreraGuardado), «Continuar» del menú, y el salto a la campaña presidencial: la pantalla del partido de siempre
-## (test ideológico o confirmación de posturas) con el personaje y la afiliación que dejó la vida, y luego Main._iniciar_campana.
+## (test ideológico o confirmación de posturas) con el personaje y la afiliación que dejó la vida, y luego Main._iniciar_campana. §R23: la
+## vuelta desde La Moneda a la Carrera («Buscar otro cargo público», desde_moneda).
 
 
 static func ruta(ranura: int) -> String:
@@ -14,8 +15,8 @@ static func hay(ranura: int) -> bool:
 
 
 static func huella(datos: Dictionary) -> String:
-	## Huella de data/carrera_vida.json: un guardado de carrera solo se reproduce con los mismos datos.
-	return Huella.sha(datos["carrera_vida"])
+	## Huella de data/carrera_vida.json y data/carrera_liceo.json (§R24): un guardado de carrera solo se reproduce con los mismos datos.
+	return Huella.sha({"vida": datos["carrera_vida"], "liceo": datos.get("carrera_liceo", {})})
 
 
 static func borrar(ranura: int) -> void:
@@ -42,14 +43,49 @@ static func continuar(main: Node) -> bool:
 	if not FileAccess.file_exists(r):
 		return false
 	var g: Variant = Datos.leer_json(r)
-	if not (g is Dictionary) or String(g.get("huella", "")) != huella(main.datos) or not CarreraGuardado.valido(g):
+	var misma := g is Dictionary and String(g.get("huella", "")) == huella(main.datos)
+	# Con los datos de otra versión se convierte si cada entrada se puede volver a aplicar (estricto); si no, se descarta.
+	var v := CarreraGuardado.reproducir(main.datos["carrera_vida"], _partidos(main.datos), g, main.datos.get("carrera_liceo", {}), not misma) \
+			if g is Dictionary else null
+	if v == null:
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(r), ProjectSettings.globalize_path("user://carrera_descartada.json"))
 		main.mostrar_menu(Idioma.t("No se pudo continuar tu carrera: el guardado estaba dañado o es de otra versión del juego."))
 		return true
+	if not misma:  # §R24: queda guardada con la huella nueva; la de antes, como respaldo
+		DirAccess.copy_absolute(ProjectSettings.globalize_path(r), ProjectSettings.globalize_path("user://carrera_version_anterior.json"))
+		GuardadoPartida.escribir(JSON.stringify(v.exportar(huella(main.datos))), r, r + ".bak")
 	var p := PantallaCarrera.new()
 	p.datos = main.datos
-	p.vida = CarreraGuardado.reproducir(main.datos["carrera_vida"], _partidos(main.datos), g)
-	p.semilla = p.vida.semilla
+	p.vida = v
+	p.semilla = v.semilla
+	_conectar(main, p)
+	main._cambiar(p)
+	if not misma:
+		main._avisar_atras(Idioma.t("Tu carrera se pasó a la versión nueva del juego y sigue donde la dejaste."))
+	return true
+
+
+static func desde_moneda(main: Node) -> bool:
+	## §R23 «Buscar otro cargo público»: arma la vida que vuelve de La Moneda (CarreraMoneda), escribe carrera.json y lo comprueba
+	## (se reproduce idéntica) ANTES de borrar la partida presidencial; después abre la Carrera. Si algo falla, la partida sigue intacta.
+	var x := CarreraMoneda.desde_motor(main.motor)
+	var v := CarreraVida.crear(main.datos["carrera_vida"], _partidos(main.datos), int(x["semilla"]), x["inicio"])
+	var r := ruta(Ajustes.ranura)
+	var ok := GuardadoPartida.escribir(JSON.stringify(v.exportar(huella(main.datos))), r, r + ".bak")
+	if ok:
+		var g: Variant = Datos.leer_json(r)
+		var v2: CarreraVida = CarreraGuardado.reproducir(main.datos["carrera_vida"], _partidos(main.datos), g) if g is Dictionary else null
+		ok = v2 != null and JSON.stringify(v2.st) == JSON.stringify(v.st)
+	if not ok:
+		borrar(Ajustes.ranura)
+		main._avisar_atras(Idioma.t("No se pudo guardar la partida (¿disco lleno?). Tu avance anterior sigue a salvo."))
+		return false
+	for rp in [main.RUTA_RESPALDO, main.RUTA_GUARDADO, main.RUTA_CACHE]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(rp))
+	var p := PantallaCarrera.new()
+	p.datos = main.datos
+	p.vida = v
+	p.semilla = v.semilla
 	_conectar(main, p)
 	main._cambiar(p)
 	return true
@@ -87,5 +123,21 @@ static func presidencia(main: Node, res: Dictionary) -> void:
 		CarreraPresidencia.aplicar_a_partido(partido, res)
 		borrar(Ajustes.ranura)
 		FlujoEscenarios.elegir(null)  # §FD: por si se eligió uno antes de «Continuar» la carrera
-		main._iniciar_campana(partido))
+		main._iniciar_campana(partido)
+		_ultima_sin_vida(main))
 	main._cambiar(p)
+
+
+static func _ultima_sin_vida(main: Node) -> void:
+	## §R23: «Como la última vez» no repite la vida de la Carrera: el partido guardado como última configuración va sin la copia de la
+	## vida ni el legado de tus gobiernos (solo los trae la partida que nace de la Carrera).
+	var u: Variant = Datos.leer_json(main.RUTA_ULTIMA) if FileAccess.file_exists(main.RUTA_ULTIMA) else null
+	if not (u is Dictionary) or not (u.has("previo") or (u.get("vida") is Dictionary and u["vida"].has("estado"))):
+		return
+	u.erase("previo")
+	if u.get("vida") is Dictionary:
+		u["vida"].erase("estado")
+	var f := FileAccess.open(main.RUTA_ULTIMA, FileAccess.WRITE)
+	if f != null:
+		f.store_string(JSON.stringify(u))
+		f.close()

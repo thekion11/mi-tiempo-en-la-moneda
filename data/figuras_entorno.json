@@ -31,7 +31,7 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de social, salud.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Llega a cada reunión con las listas de espera de los hospitales del sur y pide que la salud primaria tenga más plata que discursos.",
       "lineas": {
         "saludo": [
           "El {sigla} está con usted, pero quiere ser escuchado.",
@@ -78,7 +78,7 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de politica, educacion.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Cuenta votos antes que nadie y negocia en los pasillos del Congreso la reforma política y los cambios a la educación.",
       "lineas": {
         "saludo": [
           "El {sigla} está con usted, pero quiere ser escuchado.",
@@ -124,7 +124,7 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de social, educacion.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Gobernó una comuna rural y defiende a las escuelas pequeñas y a las familias que viven lejos de todo.",
       "lineas": {
         "saludo": [
           "El {sigla} está con usted, pero quiere ser escuchado.",
@@ -171,7 +171,7 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de social, salud.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Habla por los trabajadores de los puertos y exige mejores sueldos y atención de salud para quienes trabajan con el cuerpo.",
       "lineas": {
         "saludo": [
           "El {sigla} está con usted, pero quiere ser escuchado.",
@@ -217,7 +217,7 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de medioambiente, descentralizacion.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Empuja la agenda verde y más poder para las regiones, y lo cuenta en redes antes de que termine la sesión.",
       "lineas": {
         "saludo": [
           "El {sigla} está con usted, pero quiere ser escuchado.",
@@ -263,7 +263,7 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de economia, politica.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Busca acuerdos de centro: crecimiento con reglas claras y reformas que pasen el Congreso con votos de ambos lados.",
       "lineas": {
         "saludo": [
           "El {sigla} está con usted, pero quiere ser escuchado.",
@@ -310,7 +310,7 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de educacion, politica.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Defiende la educación pública y laica, y no deja pasar una reforma política sin leerla entera.",
       "lineas": {
         "saludo": [
           "El {sigla} está con usted, pero quiere ser escuchado.",
@@ -356,7 +356,7 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de descentralizacion, medioambiente.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Conoce las cuencas del sur una por una y pide que las decisiones sobre agua y bosques se tomen en las regiones.",
       "lineas": {
         "saludo": [
           "El {sigla} está con usted, pero quiere ser escuchado.",
@@ -402,7 +402,7 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de economia, hacienda.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Revisa cada cifra del presupuesto y apoya lo que cuadra; lo que no cuadra, lo devuelve con preguntas.",
       "lineas": {
         "saludo": [
           "El {sigla} está con usted, pero quiere ser escuchado.",
@@ -449,7 +449,7 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de seguridad, hacienda.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Habla por el comercio de barrio: pide seguridad en las calles y que los impuestos no ahoguen a las pymes.",
       "lineas": {
         "saludo": [
           "El {sigla} está con usted, pero quiere ser escuchado.",
@@ -495,7 +495,7 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de economia, medioambiente.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Quiere una economía que innove y energía limpia que cree empleos, y mide al gobierno por sus resultados.",
       "lineas": {
         "saludo": [
           "El {sigla} está con usted, pero quiere ser escuchado.",
@@ -542,7 +542,7 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de seguridad, hacienda.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pone el orden público por delante y vigila que el gasto no crezca más que los ingresos.",
       "lineas": {
         "saludo": [
           "El {sigla} está con usted, pero quiere ser escuchado.",
@@ -589,7 +589,7 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de economia, hacienda.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Mide cada propuesta por lo que cuesta y defiende el crecimiento con cuentas fiscales sanas.",
       "lineas": {
         "saludo": [
           "El {sigla} está con usted, pero quiere ser escuchado.",
@@ -635,7 +635,7 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de seguridad, salud.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Trae las demandas de las asambleas del norte: barrios más seguros y consultorios que atiendan a tiempo.",
       "lineas": {
         "saludo": [
           "El {sigla} está con usted, pero quiere ser escuchado.",
@@ -682,7 +682,7 @@
         ],
         "trato": "usted"
       },
-      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pide ministerios de su área y vigila las cartas de social, educacion.",
+      "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pone a las familias en el centro: apoyo a la crianza, a los cuidados y a la escuela.",
       "lineas": {
         "saludo": [
           "El {sigla} está con usted, pero quiere ser escuchado.",

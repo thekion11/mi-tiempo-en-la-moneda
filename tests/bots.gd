@@ -151,8 +151,8 @@ static func _delegar(motor: MotorTurno) -> void:
 		var mejor_v := 0.0
 		for i in range(est.mano.size()):
 			var c: Dictionary = est.mano[i]
-			if motor.es_unica(c) and est.cartas_ejecutadas.has(String(c["id"])) or c.has("obra"):
-				continue
+			if motor.es_unica(c) and est.cartas_ejecutadas.has(String(c["id"])) or c.has("obra") or FrenoDelegacion.de_carta(motor, c) != "":
+				continue  # el panel avisa cuando el ministro no puede (sin capacidad de obras o sin visto bueno de Hacienda)
 			for id in est.gabinete:
 				if motor.catalogo_ministros[id]["categoria_afin"] == c["categoria"] and _valor(c, est) > mejor_v:
 					mejor_v = _valor(c, est)

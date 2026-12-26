@@ -67,7 +67,7 @@ func _tarjetas() -> void:
 
 func _tarjeta_carrera() -> Button:
 	## §R15 (dueño, 22-dic-2026): modo único «Carrera desde cero», aparte de las tres formas de entrar a la campaña presidencial.
-	var b := Tema.boton("%s\n%s" % [tr("Modo carrera: desde los 18 años"), tr("Estudia, trabaja, gana elecciones locales y llega a La Moneda con tu propia historia.")], Tema.PANEL, Tema.ORO, 14, 92)
+	var b := Tema.boton("%s\n%s" % [tr("Modo carrera: desde el liceo o desde los 18 años"), tr("Estudia, trabaja, gana elecciones locales y llega a La Moneda con tu propia historia.")], Tema.PANEL, Tema.ORO, 14, 92)
 	b.name = "ModoCarrera"
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	Tema.estilo_tarjeta(b)

@@ -31,6 +31,10 @@ func _init() -> void:
 			menor = e
 		elif not e.has("opciones") and suma > umbral and mayor.is_empty():
 			mayor = e
+	if mayor.is_empty() and not menor.is_empty():  # limpieza 24-dic: los hechos grandes al azar ahora traen decisión; uno de prueba
+		mayor = menor.duplicate(true)
+		mayor["id"] = "evt_prueba_mayor"
+		mayor["efectos_base"] = [{"ind": "aprobacion", "delta": -4.0}]
 	_check(not menor.is_empty() and not mayor.is_empty() and not decision.is_empty(), "el catálogo tiene un aviso menor, un evento mayor y una decisión")
 	_check(d.es_menor(menor) and not d.es_menor(mayor) and not d.es_menor(decision), "es_menor distingue los tres")
 	var smax := int(datos["leyes"]["director_eventos"]["silencio_max"])
@@ -62,6 +66,15 @@ func _init() -> void:
 			forzados += 1
 			menores_forzados += 1 if d.es_menor(evt) else 0
 	_check(forzados == 40 and menores_forzados == 0, "con %d semanas sin pantalla completa: 40 de 40 sorteos dan evento y ninguno es aviso menor (%d con evento, %d menores)" % [smax, forzados, menores_forzados])
+	var menores_con_decision := 0  # con una decisión reciente, el silencio igual trae pantalla completa (los hechos grandes al azar ahora traen decisión)
+	for k in range(20):
+		m.estado.eventos_ocurridos = {String(menor["id"]): 10 + smax - 1, String(decision["id"]): 10 + smax - 1}
+		d.importar_memoria({"ult_fam": {}, "ult_dec": 10 + smax - 1, "dec_sem": {String(decision["id"]): 10 + smax - 1}, "ultima": 10 + smax - 1, "ultima_mayor": 10, "n_visto": 2})
+		m.estado.turno_actual = 10 + smax - m.estado.dias_carrera / m.estado.dias_por_turno
+		m.rng.seed = 2000 + k
+		var evt2: Dictionary = d.elegir_evento(grupo)
+		menores_con_decision += 1 if evt2.is_empty() or d.es_menor(evt2) else 0
+	_check(menores_con_decision == 0, "con una decisión reciente y %d semanas sin pantalla completa, el sorteo no cae en un aviso menor (%d de 20)" % [smax, menores_con_decision])
 	d.registrar(decision, 14)
 	_check(d._ultima_mayor == 14, "una decisión reinicia el reloj de pantalla completa")
 	m.cerrar()

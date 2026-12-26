@@ -25,8 +25,8 @@ static func abiertos(v: CarreraVida) -> Array:
 static func requisitos(v: CarreraVida, id: String) -> Dictionary:
 	## {ok, razon}: ¿puede postular hoy a ese concurso?
 	var r := ""
-	if v.terminada():
-		r = "fin"
+	if v.cerrada() != "":
+		r = v.cerrada()
 	elif not abiertos(v).has(id):
 		r = "servicio_invalido"
 	elif not (v.st["concurso"] as Dictionary).is_empty():
