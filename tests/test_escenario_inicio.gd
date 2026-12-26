@@ -260,7 +260,7 @@ func _logros(datos: Dictionary) -> void:
 		_borrar(r)
 	var desbloqueados: Array = []
 	Coleccion.al_desbloquear = func(tipo: String, id: String) -> void: desbloqueados.append(tipo + ":" + id)
-	_check(LogrosEscenario.catalogo().size() >= 4 and LogrosEscenario.catalogo().size() <= 8, "entre 4 y 8 logros de escenario (7 con los de los modos de época)")
+	_check(LogrosEscenario.catalogo().size() >= 4 and LogrosEscenario.catalogo().size() <= 24, "entre 4 y 24 logros de escenario (7 generales y 11 de las épocas, R25)")
 	var epoca := _con(_muestra("chile_2025"), {"id": "ep_aylwin_1990", "inicio": "gobierno"})  # el id del escenario de un gobierno real del índice de épocas (Epoca.a_escenario)
 	var m := Partida.crear(datos, 21, _partido(datos, epoca))
 	Estadisticas.partida_empezada(m.estado.partido)

@@ -69,10 +69,10 @@ func _init() -> void:
 		m.terminar_turno()
 	_check(_accion(m, "delegacion_anulada") == 0, "ninguna carta delegada se anula")
 	LiberarMotor.liberar(m)
-	# 4. Metas: cuestan capital, tope anual 5, efectos dobles en los datos.
+	# 4. Metas: cuestan capital (1 desde R25), tope anual 5, efectos dobles en los datos.
 	m = AyudaV2.gobierno(datos, 33)
 	e = m.estado
-	_check(m.movimientos.tope_anual() == 5 and m.movimientos.costo_capital_meta() == 2.0, "metas: 5 por año y 2 de capital cada una")
+	_check(m.movimientos.tope_anual() == 5 and m.movimientos.costo_capital_meta() == 1.0, "metas: 5 por año y 1 de capital cada una (R25)")
 	var disp := m.movimientos.metas_disponibles()
 	if not disp.is_empty():
 		e.internos_actual = 9
@@ -86,7 +86,7 @@ func _init() -> void:
 		for ef in disp[0]["efectos"]:
 			if String(ef["ind"]) == "capital":
 				gana += float(ef["delta"])
-		_check(absf(e.ind("capital") - (c0 - 2.0 + gana)) < 0.6, "la meta cobra su capital (%.1f → %.1f)" % [c0, e.ind("capital")])
+		_check(absf(e.ind("capital") - (c0 - m.movimientos.costo_capital_meta() + gana)) < 0.6, "la meta cobra su capital (%.1f → %.1f)" % [c0, e.ind("capital")])
 	# 5. Habilidades: el nivel avanzado de una rama cierra el de su rival.
 	var hab := m.mod.habilidad
 	hab._asegurar()["nodos"] = ["neg_1", "neg_2", "neg_3", "com_1", "com_2"]

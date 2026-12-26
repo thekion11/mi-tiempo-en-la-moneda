@@ -1964,6 +1964,54 @@
     "nota": "Prensa: el informe oficial no se pudo leer directamente."
   },
   {
+    "id": "bcn_atp_indulto_particular_2019",
+    "institucion": "Biblioteca del Congreso Nacional, Asesoría Técnica Parlamentaria",
+    "titulo": "Indulto particular (Juan Pablo Cavada Herrera, N.° SUP 119703)",
+    "url": "https://obtienearchivo.bcn.cl/obtienearchivo?id=repositorio%2F10221%2F27129%2F2%2FIndulto_Particular.pdf",
+    "fecha_corte": "2019-03-31",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-24",
+    "nota": "Explica los artículos 1 a 7 de la ley 18.050, la Constitución (arts. 9 y 32 N.° 14) y la confidencialidad del decreto 1.542. Se usó para cotejar los requisitos de data/indultos.json."
+  },
+  {
+    "id": "chileatiende_2305_indulto",
+    "institucion": "Ministerio de Justicia y Derechos Humanos (ChileAtiende)",
+    "titulo": "Solicitud de indulto particular de pena (ficha 2305)",
+    "url": "https://www.chileatiende.gob.cl/fichas/2305/1/pdf",
+    "fecha_corte": "2026-07-13",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-24",
+    "nota": "Sentencia firme, exclusión de conductas terroristas, trámite confidencial, efectos y quién decide."
+  },
+  {
+    "id": "camara_cei_indultos_2023",
+    "institucion": "Cámara de Diputadas y Diputados",
+    "titulo": "Informe de la comisión especial investigadora sobre los indultos",
+    "url": "https://www.camara.cl/verDoc.aspx?prmID=73669&prmTipo=INFORME_COMISION",
+    "fecha_corte": "2023-06-14",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-24",
+    "nota": "Cita la letra c del artículo 4 y el artículo 6 de la ley 18.050; describe los informes de Gendarmería y del Tribunal de Conducta."
+  },
+  {
+    "id": "tc_rol_13970_2023",
+    "institucion": "Tribunal Constitucional (publicada por el Consejo de Defensa del Estado)",
+    "titulo": "Sentencia rol 13.970-2023, sobre un decreto de indulto",
+    "url": "https://www.cde.cl/estudiosybiblioteca/wp-content/uploads/sites/15/2025/02/6.-TRIBUNAL-CONSTITUCIONAL-5-DE-MAYO-DE-2023.pdf",
+    "fecha_corte": "2023-05-05",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-24",
+    "nota": "Sin sentencia ejecutoriada no hay indulto; solo alcanza la parte de la pena no cumplida; el artículo 6 permite calificar el caso aunque haya una causal del artículo 4."
+  },
+  {
     "id": "ley_18050",
     "institucion": "Biblioteca del Congreso Nacional (BCN Ley Chile)",
     "titulo": "Ley 18.050: normas generales para conceder indultos particulares",
@@ -1972,7 +2020,8 @@
     "vigencia_dias": 730,
     "es_ilustrativa": false,
     "verificado_contra_texto": false,
-    "fecha_consulta": "2026-12-24"
+    "fecha_consulta": "2026-12-24",
+    "nota": "El texto de la norma no abrió. Los requisitos se cotejaron con bcn_atp_indulto_particular_2019, chileatiende_2305_indulto, camara_cei_indultos_2023 y tc_rol_13970_2023."
   },
   {
     "id": "decreto_1542_indultos",

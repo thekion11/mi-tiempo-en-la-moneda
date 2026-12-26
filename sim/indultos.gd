@@ -5,7 +5,7 @@ extends RefCounted
 ## acertaste: el epílogo llega semanas después y se puede leer de dos maneras, y no hay una verdad oculta que se sortee.
 ##
 ## No es un evento de pantalla ni gasta fichas del ritmo: la carpeta espera en el Despacho `plazo_semanas`; si no respondes queda «en estudio»
-## y cuesta un poco. Los límites son los de la ley 18.050: la ficha dice si la vía es normal, solo por decreto fundado (su costo ya está en los
+## y cuesta un poco. Los límites son los de la ley 18.050: la ficha dice si la vía es normal, si se discute, solo por decreto fundado (su costo ya está en los
 ## efectos) o improcedente. Si concedes, el trámite (que es confidencial) puede filtrarse. Dos respuestas abren una segunda carpeta.
 ## Datos: data/indultos.json (leyes › indultos). Decisión: entrada «ext» (módulo «indultos»). Azar propio (semilla + semana): no gasta m.rng.
 ## Estado: estado.extra["indultos"] = {c: ciclo, off: no aplica, prox: semana del próximo, act: {id, seg, sem, vence}, esp: [{sem, id, seg, op}],
