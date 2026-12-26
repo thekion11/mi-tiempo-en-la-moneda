@@ -37,6 +37,9 @@ static func bloque(v: CarreraVida, k: int) -> String:
 	var g: Dictionary = v.cat["gobierno"]
 	var prev := ""
 	for i in range(-1, k + 1):
+		if CarreraMoneda.bloque_fijo(v, i) != "":  # §R23: el gobierno que te sucede al dejar La Moneda es del sector que dijo el fin
+			prev = CarreraMoneda.bloque_fijo(v, i)
+			continue
 		if prev != "" and _h(v, "gob_sigue%d" % i) >= float(g["cambio_bloque"]):
 			continue
 		var opciones: Array = (g["bloques"] as Array).filter(func(b: Dictionary) -> bool: return String(b["id"]) != prev)

@@ -2796,6 +2796,425 @@
      "cronica": "Recibiste un homenaje y anunciaste que sigues en la pelea."
     }
    ]
+  },
+  {
+   "id": "eco_copia",
+   "cuando": {
+    "flag": "liceo_copia",
+    "cargos_min": 1
+   },
+   "titulo": "«En el liceo copiaba»",
+   "texto": "Un excompañero cuenta en una entrevista que en el liceo usaste las respuestas filtradas de una prueba.",
+   "opciones": [
+    {
+     "texto": "Reconocerlo con humor",
+     "efectos": {
+      "reputacion": 1.0
+     },
+     "cronica": "Reconociste que una vez copiaste en el liceo.",
+     "quita_flag": "liceo_copia"
+    },
+    {
+     "texto": "Negarlo",
+     "efectos": {
+      "reputacion": -2.0
+     },
+     "cronica": "Negaste algo que todo tu curso sabía.",
+     "quita_flag": "liceo_copia"
+    }
+   ]
+  },
+  {
+   "id": "eco_video",
+   "cuando": {
+    "flag": "liceo_video",
+    "edad_min": 20
+   },
+   "titulo": "Otra vez un micrófono",
+   "texto": "Te piden abrir un acto con un discurso. Te acuerdas del video del liceo.",
+   "opciones": [
+    {
+     "texto": "Subir igual",
+     "efectos": {
+      "reputacion": 3.0,
+      "bienestar": 2.0
+     },
+     "cronica": "Volviste a hablar en público y nadie se rio.",
+     "quita_flag": "liceo_video"
+    },
+    {
+     "texto": "Pedir que hable otra persona",
+     "efectos": {
+      "bienestar": -2.0,
+      "red": 1.0
+     },
+     "cronica": "Dejaste que otra persona hablara por ti."
+    }
+   ]
+  },
+  {
+   "id": "eco_defendiste",
+   "cuando": {
+    "flag": "liceo_defendiste",
+    "edad_min": 23
+   },
+   "titulo": "«Tú me devolviste la mochila»",
+   "texto": "Alguien de tu liceo dirige hoy una organización social. Se acuerda perfectamente de ti.",
+   "opciones": [
+    {
+     "texto": "Trabajar en algo juntos",
+     "efectos": {
+      "red": 3.0,
+      "bienestar": 3.0
+     },
+     "cronica": "Volviste a trabajar con alguien a quien defendiste en el liceo.",
+     "quita_flag": "liceo_defendiste",
+     "contacto": "dirigente"
+    },
+    {
+     "texto": "Quedarse en el café y el abrazo",
+     "efectos": {
+      "bienestar": 6.0
+     },
+     "cronica": "Alguien del liceo te dio las gracias muchos años después.",
+     "quita_flag": "liceo_defendiste"
+    }
+   ]
+  },
+  {
+   "id": "eco_callaste",
+   "cuando": {
+    "flag": "liceo_callaste",
+    "edad_min": 25
+   },
+   "titulo": "La persona a la que no ayudaste",
+   "texto": "Quien lloraba en el patio del liceo hoy es periodista y te toca al frente en una entrevista.",
+   "opciones": [
+    {
+     "texto": "Pedir disculpas antes de empezar",
+     "efectos": {
+      "bienestar": 2.0,
+      "reputacion": 2.0
+     },
+     "cronica": "Pediste disculpas por haber mirado a otro lado en el liceo.",
+     "quita_flag": "liceo_callaste",
+     "contacto": "periodista"
+    },
+    {
+     "texto": "Hacer como que no te acuerdas",
+     "efectos": {
+      "reputacion": -2.0,
+      "bienestar": -2.0
+     },
+     "cronica": "Hiciste como que no recordabas a alguien de tu liceo.",
+     "quita_flag": "liceo_callaste"
+    }
+   ]
+  },
+  {
+   "id": "eco_cuentas",
+   "cuando": {
+    "flag": "liceo_cuentas_falsas",
+    "edad_min": 22
+   },
+   "titulo": "La rifa del curso",
+   "texto": "En la junta de excompañeros alguien saca el cuaderno de tesorería y se ríe del gasto que inventaste.",
+   "opciones": [
+    {
+     "texto": "Contar la verdad y pagar la ronda de bebidas",
+     "efectos": {
+      "ahorros": -0.1,
+      "bienestar": 3.0
+     },
+     "cronica": "Pagaste con intereses la rifa del curso.",
+     "quita_flag": "liceo_cuentas_falsas"
+    },
+    {
+     "texto": "Echarle la culpa al cuaderno",
+     "efectos": {
+      "red": -2.0
+     },
+     "cronica": "Culpaste a un cuaderno por la plata del curso.",
+     "quita_flag": "liceo_cuentas_falsas"
+    }
+   ]
+  },
+  {
+   "id": "eco_toma",
+   "cuando": {
+    "flag": "liceo_toma",
+    "cargo_en": [
+     "concejal",
+     "alcalde",
+     "diputado"
+    ]
+   },
+   "titulo": "Ahora la toma es contra ti",
+   "texto": "Un liceo de tu zona está en toma y sus dirigentes muestran una foto tuya del liceo, con megáfono.",
+   "opciones": [
+    {
+     "texto": "Ir al liceo y escuchar",
+     "efectos": {
+      "reputacion": 3.0,
+      "gestion": 1.0,
+      "bienestar": -2.0
+     },
+     "cronica": "Fuiste a escuchar a un liceo en toma, como quien vuelve a su curso.",
+     "quita_flag": "liceo_toma"
+    },
+    {
+     "texto": "Decir que eran otros tiempos",
+     "efectos": {
+      "reputacion": -2.0,
+      "apoyo_partido": 2.0
+     },
+     "cronica": "Dijiste que lo tuyo eran otros tiempos.",
+     "quita_flag": "liceo_toma"
+    }
+   ]
+  },
+  {
+   "id": "eco_promesa",
+   "cuando": {
+    "flag": "liceo_promesa",
+    "cargo_en": [
+     "concejal",
+     "alcalde",
+     "core",
+     "gobernador"
+    ]
+   },
+   "titulo": "La cancha sigue de barro",
+   "texto": "Un vecino te recuerda que en el liceo prometiste arreglar la cancha. Hoy tienes cómo.",
+   "opciones": [
+    {
+     "texto": "Ponerla en el presupuesto",
+     "efectos": {
+      "gestion": 2.0,
+      "reputacion": 3.0
+     },
+     "cronica": "Cumpliste lo que prometiste en el liceo: la cancha tiene pasto.",
+     "flag": "promesa_cumplida",
+     "quita_flag": "liceo_promesa"
+    },
+    {
+     "texto": "Explicar que hay otras prioridades",
+     "efectos": {
+      "gestion": 3.0,
+      "reputacion": -2.0
+     },
+     "cronica": "La cancha de tu barrio siguió esperando."
+    }
+   ]
+  },
+  {
+   "id": "eco_cancha",
+   "cuando": {
+    "flag": "liceo_cancha",
+    "edad_min": 20
+   },
+   "titulo": "Inauguran la cancha",
+   "texto": "El proyecto que llenaste a mano en el liceo se construyó. Los vecinos te guardaron un puesto en la primera fila.",
+   "opciones": [
+    {
+     "texto": "Jugar el primer partido",
+     "efectos": {
+      "bienestar": 5.0,
+      "red": 2.0
+     },
+     "cronica": "Jugaste el primer partido en la cancha que ayudaste a postular.",
+     "quita_flag": "liceo_cancha"
+    },
+    {
+     "texto": "Agradecer uno por uno",
+     "efectos": {
+      "red": 4.0,
+      "reputacion": 1.0
+     },
+     "cronica": "Agradeciste a cada vecino en la cancha nueva.",
+     "quita_flag": "liceo_cancha"
+    }
+   ]
+  },
+  {
+   "id": "eco_profe",
+   "cuando": {
+    "flag": "liceo_profe",
+    "edad_min": 21
+   },
+   "titulo": "Una carta con tinta roja",
+   "texto": "Tu profesora de Historia jubila. Te manda tus textos del liceo, corregidos, y una nota: «Sigue convenciendo, pero escucha».",
+   "opciones": [
+    {
+     "texto": "Invitarla a leer tus discursos",
+     "efectos": {
+      "reputacion": 2.0,
+      "red": 1.0
+     },
+     "cronica": "Tu profesora de Historia volvió a corregirte los textos.",
+     "quita_flag": "liceo_profe",
+     "contacto": "academico"
+    },
+    {
+     "texto": "Ir a su despedida",
+     "efectos": {
+      "bienestar": 6.0
+     },
+     "cronica": "Fuiste a la despedida de la profesora que creyó en ti.",
+     "quita_flag": "liceo_profe"
+    }
+   ]
+  },
+  {
+   "id": "eco_rumor",
+   "cuando": {
+    "flag": "liceo_rumor",
+    "edad_min": 24
+   },
+   "titulo": "El profesor del rumor",
+   "texto": "Te enteras de que la captura que reenviaste en el liceo era falsa. El profesor vive en tu comuna.",
+   "opciones": [
+    {
+     "texto": "Ir a pedirle disculpas",
+     "efectos": {
+      "bienestar": 3.0,
+      "reputacion": 1.0
+     },
+     "cronica": "Le pediste disculpas a un profesor por un rumor falso.",
+     "quita_flag": "liceo_rumor"
+    },
+    {
+     "texto": "Dejarlo así",
+     "efectos": {
+      "bienestar": -3.0
+     },
+     "cronica": "Supiste que un rumor era falso y no dijiste nada.",
+     "quita_flag": "liceo_rumor"
+    }
+   ]
+  },
+  {
+   "id": "eco_amistad",
+   "cuando": {
+    "flag": "liceo_amistad",
+    "edad_min": 22
+   },
+   "titulo": "Tu primera amistad de afuera",
+   "texto": "Quien llegó al liceo sin hablar español abrió una panadería y te invita a la inauguración.",
+   "opciones": [
+    {
+     "texto": "Ir y llevar a medio barrio",
+     "efectos": {
+      "red": 4.0,
+      "bienestar": 2.0
+     },
+     "cronica": "Llenaste la inauguración de la panadería de tu amistad del liceo.",
+     "quita_flag": "liceo_amistad",
+     "contacto": "empresario"
+    },
+    {
+     "texto": "Mandar flores",
+     "efectos": {
+      "bienestar": 2.0
+     },
+     "cronica": "Mandaste flores a la inauguración de una panadería.",
+     "quita_flag": "liceo_amistad"
+    }
+   ]
+  },
+  {
+   "id": "eco_vocacion",
+   "cuando": {
+    "flag": "liceo_vocacion",
+    "edad_min": 30
+   },
+   "titulo": "Lo que dijiste en ese almuerzo",
+   "texto": "Encuentran un video familiar: a los 17 dices que quieres trabajar por la gente.",
+   "opciones": [
+    {
+     "texto": "Mirarlo en familia",
+     "efectos": {
+      "bienestar": 5.0
+     },
+     "cronica": "Volviste a ver lo que prometiste a los 17.",
+     "quita_flag": "liceo_vocacion"
+    },
+    {
+     "texto": "Subirlo a tus redes",
+     "efectos": {
+      "reputacion": 2.0,
+      "bienestar": -1.0
+     },
+     "cronica": "Tu video de los 17 dio la vuelta a la región.",
+     "quita_flag": "liceo_vocacion"
+    }
+   ]
+  },
+  {
+   "id": "eco_mesa",
+   "cuando": {
+    "flag": "liceo_mesa",
+    "cargo_en": [
+     "concejal",
+     "alcalde",
+     "core",
+     "diputado",
+     "gobernador"
+    ]
+   },
+   "titulo": "La mesa, otra vez",
+   "texto": "Dos grupos llevan meses sin hablarse por un paradero. Alguien recuerda que en el liceo sentaste a todos a la misma mesa.",
+   "opciones": [
+    {
+     "texto": "Convocar a los dos",
+     "efectos": {
+      "red": 3.0,
+      "gestion": 1.0,
+      "bienestar": -2.0
+     },
+     "cronica": "Volviste a sentar a todos a la misma mesa, como en el liceo.",
+     "quita_flag": "liceo_mesa"
+    },
+    {
+     "texto": "Decidir y avisarles",
+     "efectos": {
+      "gestion": 2.0,
+      "red": -2.0
+     },
+     "cronica": "Decidiste sin sentar a nadie a la mesa.",
+     "quita_flag": "liceo_mesa"
+    }
+   ]
+  },
+  {
+   "id": "eco_claras",
+   "cuando": {
+    "flag": "liceo_cuentas_claras",
+    "edad_min": 21
+   },
+   "titulo": "Tesorería, otra vez",
+   "texto": "Una organización de tu comuna necesita a alguien de confianza para sus cuentas. Un excompañero dio tu nombre.",
+   "opciones": [
+    {
+     "texto": "Aceptar",
+     "efectos": {
+      "reputacion": 2.0,
+      "red": 2.0,
+      "bienestar": -2.0
+     },
+     "cronica": "Te confiaron las cuentas de una organización por lo que hiciste en el liceo.",
+     "quita_flag": "liceo_cuentas_claras"
+    },
+    {
+     "texto": "Enseñarle a otra persona",
+     "efectos": {
+      "red": 1.0,
+      "bienestar": 2.0
+     },
+     "cronica": "Enseñaste a llevar cuentas claras.",
+     "quita_flag": "liceo_cuentas_claras"
+    }
+   ]
   }
  ],
  "razones": {
@@ -2872,7 +3291,12 @@
   "orientacion_invalida": "Elige una orientación para tu partido.",
   "en_campana_o_pendiente": "Termina lo que tienes pendiente antes de retirarte.",
   "distrito_invalido": "Ese distrito no está en esa región: elige uno de la región.",
-  "concurso_pendiente": "Tu concurso se resuelve al cerrar el semestre: espera el resultado."
+  "concurso_pendiente": "Tu concurso se resuelve al cerrar el semestre: espera el resultado.",
+  "paes_faltante": "Para entrar a la universidad necesitas rendir la PAES: prepárala un semestre o elige un instituto o un centro técnico.",
+  "paes_minimo": "No llegas al mínimo de 458 puntos para postular a una universidad: prepara la PAES otra vez o elige otra institución.",
+  "paes_corte": "Tu puntaje no alcanza para esa carrera: elige otra o prepara la PAES otra vez.",
+  "etapa_liceo": "Todavía estás en el liceo: espera a cumplir 18 para hacerlo.",
+  "pregunta_pendiente": "Primero responde la pregunta o déjala pasar."
  },
  "desgaste": {
   "reputacion_piso": 30.0,

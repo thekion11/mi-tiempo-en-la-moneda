@@ -171,7 +171,7 @@
 - `static bloqueo(v: CarreraVida) -> String` — Decisión de la fase 3 que impide avanzar ("" si no hay).
 - `static al_cerrar(v: CarreraVida, foco: String) -> void` — Antes de pasar al semestre siguiente.
 - `static al_abrir(v: CarreraVida) -> void` — Al empezar el semestre nuevo (después de que terminan los cargos vencidos).
-- `static focos(v: CarreraVida, base: Dictionary) -> Dictionary` — Los focos del semestre: mientras fundas tu partido se suma «juntar firmas» (data › partido_propio › foco).
+- `static focos(v: CarreraVida, base: Dictionary) -> Dictionary` — Los focos del semestre: mientras fundas tu partido se suma «juntar firmas» (data › partido_propio › foco); si la vida empezó
 
 ## `CarreraEpilogo` (`sim/carrera_epilogo.gd`)
 
@@ -214,7 +214,7 @@
 
 - `static entrada_valida(e: Variant) -> bool` — ¿La entrada tiene un tipo conocido y sus claves con el tipo esperado?
 - `static valido(g: Variant) -> bool` — ¿El guardado tiene versión conocida, semilla entera, inicio con textos y entradas válidas?
-- `static reproducir(cat: Dictionary, partidos: Array, g: Dictionary) -> CarreraVida` — Reconstruye la vida exacta desde semilla + inicio + entradas (null si el guardado no es válido). `partidos`: los mismos ids
+- `static reproducir(cat: Dictionary, partidos: Array, g: Dictionary, liceo: Dictionary = {}, estricto: bool = false) -> CarreraVida` — Reconstruye la vida exacta desde semilla + inicio + entradas (null si el guardado no es válido). `partidos`: los mismos ids
 
 ## `CarreraHerencia` (`sim/carrera_herencia.gd`)
 
@@ -222,6 +222,51 @@
 - `static rival(v: CarreraVida) -> Dictionary` — Tu rival de generación como contendor presidencial: nombre, partido y competencia según su fuerza ({} si nunca apareció).
 - `static cohesion(v: CarreraVida) -> float` — Cohesión inicial que suma tu liderazgo partidario (el mayor entre vicepresidencia, presidencia y fundador).
 - `static aplicar(partido: Dictionary, res: Dictionary) -> void` — Escribe la herencia en el partido de la partida: extras del personaje (si lo hay) y cohesión inicial (acotada a 0..100).
+
+## `CarreraLiceo` (`sim/carrera_liceo.gd`)
+
+- `static iniciar(v: CarreraVida, cat_liceo: Dictionary) -> void` — Vida que parte a los 14: estado del liceo con las cualidades de partida (más las del origen familiar); el tipo de liceo se elige después.
+- `static desde_liceo(v: CarreraVida) -> bool` — ¿La vida empezó en el liceo (aunque ya tenga 18)?
+- `static en_liceo(v: CarreraVida) -> bool` — ¿La vida está todavía en la etapa del liceo (menor de 18)?
+- `static azar(v: CarreraVida, clave: String) -> float` — Número en [0, 1) fijo para esta semilla, este semestre del liceo y esta clave.
+- `static curso(v: CarreraVida) -> int` — Curso de enseñanza media (1 a 4).
+- `static edad(v: CarreraVida) -> int` — Edad durante el liceo (14 a 17; la infancia tiene la edad de su escena).
+- `static cualidad(v: CarreraVida, c: String) -> float` — Valor actual de una cualidad (estudio, voz, barrio o carácter), 0..100.
+- `static sumar(v: CarreraVida, ef: Dictionary) -> void` — Efectos del liceo: cualidades con el freno suave (desde 70 lo que ganas vale la mitad), nota del semestre, bienestar y ahorros.
+- `static cronica(v: CarreraVida, k: String, a: String, b: String, marca: bool = false) -> void` — Hecho del liceo en «Tu historia», con su edad («e»): el capítulo «Antes de los 18».
+- `static pendiente(v: CarreraVida) -> String` — Lo que falta decidir antes de cerrar el semestre: tipo, infancia, evento, pregunta, ceal, paes o graduacion ("" si nada).
+- `static elegir_tipo(v: CarreraVida, tipo: String) -> Dictionary` — Tipo de liceo («ch» científico-humanista o «tp» técnico-profesional); abre la primera escena de la infancia.
+- `static escena(v: CarreraVida) -> Dictionary` — La escena pendiente: una de la infancia o la situación del semestre ({} si no hay).
+- `static decidir(v: CarreraVida, id: String, idx: int) -> Dictionary` — Elige la opción `idx` de la escena de infancia o de la situación del semestre: efectos, marca y crónica.
+- `static focos(v: CarreraVida) -> Dictionary` — Focos del semestre en el liceo (el preuniversitario, desde su curso mínimo).
+- `static cerrar_semestre(v: CarreraVida, foco: String) -> Dictionary` — Cierra el semestre con su foco: efectos, nota del semestre (libreta), reforzamiento de verano y el semestre siguiente o la graduación.
+- `static promedio(v: CarreraVida) -> float` — Promedio de notas del liceo (con un decimal; 0 si aún no hay notas).
+- `static graduar(v: CarreraVida, idx: int) -> Dictionary` — La graduación (cómo la cierras: discurso, gracias o foto) y el paso a los 18: conversiones, focos, contactos y la Carrera de siempre.
+- `static conversiones(v: CarreraVida) -> Dictionary` — Lo que te llevas a los 18 desde tus cuatro puntajes (reputación, red, ahorros, nota en la educación superior y aguante).
+- `static nota_adulta(v: CarreraVida, inst: Dictionary) -> float` — Ajuste de las notas de la educación superior que dejó el liceo (Estudio; liceo técnico en carreras técnicas).
+- `static al_afiliar(v: CarreraVida) -> void` — Si estuviste en una juventud política, tu primera afiliación parte con apoyo del partido.
+- `static al_resumen(v: CarreraVida, r: Dictionary) -> void` — Claves del resumen de la vida para los logros del liceo (solo si la vida empezó en el liceo).
+
+## `CarreraLiceoPaes` (`sim/carrera_liceo_paes.gd`)
+
+- `static pregunta(v: CarreraVida, id: String) -> Dictionary` — Ficha de una pregunta ({} si no existe).
+- `static sortear_clase(v: CarreraVida) -> String` — La pregunta en clase del semestre (de matemática, historia, ciencias o ciudadanía); queda usada para el resto de la vida.
+- `static responder(v: CarreraVida, id: String, idx: int) -> Dictionary` — Responde la pregunta en clase o una de la PAES con la opción `idx` (−1: que responda otra persona / resolver según tu preparación).
+- `static fuerza(v: CarreraVida, propuesta: String, gesto: String) -> float` — Fuerza de tu lista: base + Voz + Barrio + lo que suma tu propuesta + lo que suma el último día de campaña.
+- `static votos(v: CarreraVida, diferencia: float) -> float` — Porcentaje de votos que se muestra: 50 + 0,8 × diferencia de fuerza, entre 12 y 88.
+- `static estimado(v: CarreraVida, propuesta: String, gesto: String) -> float` — Lo que dicen los pasillos antes de votar: tus votos contra un rival promedio.
+- `static ceal(v: CarreraVida, rol: String, propuesta: String, gesto: String) -> Dictionary` — Elección del centro de estudiantes: encabezas una lista (con propuesta y gesto), apoyas a otra o solo votas.
+- `static rendir(v: CarreraVida, electiva: String) -> Dictionary` — Empieza la PAES con su electiva («historia» o «ciencias»): un texto de Lectora con sus tres preguntas, tres de Matemática 1 y tres de la electiva.
+- `static prueba_de(v: CarreraVida, id: String) -> String` — A qué prueba de la PAES pertenece una pregunta (lectora, m1 o electiva).
+- `static preparacion(v: CarreraVida) -> float` — Preparación para la PAES (0,10 a 1): notas, Estudio, preuniversitario (hasta dos semestres) y tipo de liceo.
+- `static puntaje(v: CarreraVida, aciertos: float, prep: float) -> int` — Puntaje de una prueba: 100 + 900 × (0,42 × aciertos/3 + 0,58 × preparación), de 100 a 1.000.
+- `static nem(v: CarreraVida) -> float` — Tus notas en la escala de postulación: 4,0 vale 458 y 7,0 vale 1.000.
+- `static minimo_ok(v: CarreraVida) -> bool` — ¿Alcanza para postular a una universidad? Promedio de 458 entre Lectora y Matemática 1, o promedio de notas de 6,5 o más.
+- `static falta_corte(v: CarreraVida, carrera: String) -> int` — Puntos que faltan para el corte de esa carrera (0 si alcanza o si no tiene corte).
+- `static vigente(v: CarreraVida) -> bool` — ¿El puntaje sigue vigente? Dura cuatro semestres desde que lo rendiste.
+- `static requisito_estudiar(v: CarreraVida, carrera: String, institucion: String) -> String` — Razón por la que la PAES no deja entrar a esa carrera en la universidad ("" si puede, o si la vida empezó a los 18).
+- `static focos_adulto(v: CarreraVida, base: Dictionary) -> Dictionary` — Con 18 o más, si la vida empezó en el liceo y no estás estudiando: el foco «Preparar la PAES otra vez».
+- `static al_cerrar_adulto(v: CarreraVida, foco: String) -> void` — Al cerrar un semestre con «Preparar la PAES otra vez»: la rindes de nuevo (según tu preparación) y te quedas con el mejor puntaje.
 
 ## `CarreraListas` (`sim/carrera_listas.gd`)
 
@@ -249,6 +294,23 @@
 - `static votar(v: CarreraVida, id: String, voto: String) -> Dictionary` — Vota el proyecto que está en sala. Votar contra tu bancada más de una vez te marca como díscolo (la bancada lo recuerda).
 - `static elegir_comision(v: CarreraVida, id: String) -> Dictionary` — Integra una comisión del Congreso (cambiarla reinicia tu moción).
 - `static elegir_proyecto(v: CarreraVida, id: String) -> Dictionary` — Elige el proyecto regional emblemático (cambiarlo pierde el avance).
+
+## `CarreraMoneda` (`sim/carrera_moneda.gd`)
+
+- `static ofrece(m: MotorTurno) -> bool` — ¿Se ofrece volver a la Carrera? Tras un gobierno cerrado, fuera del modo historia y de los escenarios, con la sección en los datos.
+- `static copia(v: CarreraVida) -> Dictionary` — Lo que guarda partido.vida.estado al inscribir la candidatura presidencial: semilla, inicio (sin la salida anterior, que ya está
+- `static desde_motor(m: MotorTurno) -> Dictionary` — {semilla, inicio}: con qué se crea la vida al dejar La Moneda (CarreraVida.crear); inicio.moneda lleva la salida. Solo lee el estado.
+- `static salida_valida(mon: Dictionary) -> bool` — ¿La salida de un guardado tiene la forma que espera `armar`? (CarreraGuardado.valido la revisa antes de reproducir.)
+- `static canonico(x: Variant) -> Variant` — La salida tal como vuelve de un guardado JSON (números enteros como int): la vida creada en memoria y la reproducida son idénticas.
+- `static armar(v: CarreraVida) -> void` — Lo llama CarreraVida.crear con inicio.moneda: parte de la copia de la vida (o de una armada desde el personaje), limpia el fin y la
+- `static bloque_propio(v: CarreraVida, eco: float, inst: float) -> String` — Tu sector en la Carrera: el bloque de tu partido o, si no tiene uno de gobierno, el del partido más cercano a tu ideología.
+- `static bloque_fijo(v: CarreraVida, k: int) -> String` — Bloque fijado para el gobierno `k` por una salida de La Moneda ("" si no hay).
+- `static activa(v: CarreraVida) -> bool` — ¿Esta vida volvió de La Moneda?
+- `static suspendida(v: CarreraVida) -> bool` — ¿La dieta está suspendida? Con un cargo (todos se pagan con fondos públicos) o un trabajo del sector público que no sea docencia.
+- `static dieta(v: CarreraVida) -> float` — Dieta de expresidente de este semestre (millones ilustrativos): el sueldo del cargo de referencia; 0 sin ella o suspendida.
+- `static previo(v: CarreraVida) -> Dictionary` — Lo que pasa a la próxima partida presidencial: {carrera: filas del legado, reforma: {vigente, version}} ({} si nunca saliste).
+- `static al_crear(m: MotorTurno) -> void` — Partida presidencial que viene de una vida que ya pasó por La Moneda (partido.previo): hereda el legado acumulado (estado.carrera)
+- `static proximas(v: CarreraVida) -> Dictionary` — Semestres que faltan para inscribirte: {municipal, presidencial} (0 si es este semestre).
 
 ## `CarreraPartido` (`sim/carrera_partido.gd`)
 
@@ -291,7 +353,7 @@
 - `static cerrar(v: CarreraVida, via: String) -> void` — Cierra la vida civil con la candidatura presidencial inscrita (directa o tras ganar la primaria).
 - `static cargo_mayor(v: CarreraVida) -> String` — El cargo más alto que ejerció ("" si ninguno), según data › orden_cargos.
 - `static resumen_presidencial(v: CarreraVida, leyes: Dictionary) -> Dictionary` — Lo que la carrera deja a la partida presidencial: afiliación y partido, personaje (biografía por etapas, rasgos y estilo para
-- `static aplicar_a_partido(partido: Dictionary, resumen: Dictionary) -> void` — Suma los bonos de la carrera a los indicadores iniciales del partido (acotados a 0..100) y anota la vida en partido.vida.
+- `static aplicar_a_partido(partido: Dictionary, resumen: Dictionary) -> void` — Suma los bonos de la carrera (y el del legado si ya gobernaste, §R23) a los indicadores iniciales del partido (acotados a 0..100) y
 
 ## `CarreraPrivado` (`sim/carrera_privado.gd`)
 
@@ -325,7 +387,7 @@
 
 ## `CarreraVida` (`sim/carrera_vida.gd`)
 
-- `static crear(p_cat: Dictionary, p_partidos: Array, p_semilla: int, p_inicio: Dictionary) -> CarreraVida` — Vida nueva a los 18 años: nombre acortado, región y origen familiar (bajos, medios o altos; uno desconocido cae en «medios»).
+- `static crear(p_cat: Dictionary, p_partidos: Array, p_semilla: int, p_inicio: Dictionary, p_liceo: Dictionary = {}) -> CarreraVida` — Vida nueva a los 18 años: nombre acortado, región y origen familiar (bajos, medios o altos; uno desconocido cae en «medios»).
 - `edad(t: int = -1) -> int` — Edad en años cumplidos en el semestre `t` (por defecto, el actual).
 - `anio(t: int = -1) -> int` — Año de la carrera (0 = el año en que cumples 18).
 - `semestre_anio() -> int` — 0 = primer semestre (marzo a julio, inscripción de candidaturas); 1 = segundo (agosto a diciembre, elecciones).
@@ -349,6 +411,7 @@
 - `tomar_trabajo(id: String) -> Dictionary` — Toma un trabajo del catálogo o, con "", renuncia al actual.
 - `afiliar(id_partido: String) -> Dictionary` — Milita en un partido ficticio o, con "", pasa a independiente (pierde el apoyo acumulado en el partido).
 - `decidir(id_evento: String, idx: int) -> Dictionary` — Resuelve el evento de vida pendiente con la opción `idx` (CarreraEventos.decidir).
+- `cerrada() -> String` — Razón por la que la vida no admite acciones de adulto: «fin» (terminó) o «etapa_liceo» (aún en el liceo); "" si las admite.
 - `aplicar(ef: Dictionary) -> void` — Efectos de la política (campaña, resultado de una elección): mismas reglas que los de la vida civil.
 - `cronica(k: String, a: String, b: String, nombres: Dictionary = {}) -> void` — Agrega un hecho a «Tu historia» (lo redacta la interfaz con su plantilla por tipo `k`); `nombres` guarda quiénes eran
 - `anotar(tipo: String, datos: Dictionary) -> void` — Entrada de una acción política válida (CarreraPolitica); los tipos están en CarreraGuardado.ENTRADAS.
@@ -1151,6 +1214,11 @@
 - `monto() -> float` — Puntos de fiscal guardados en el fondo.
 - `amanecer() -> void` — Paso semanal en gobierno: excedente de la semana al fondo, rendimiento, rescate de la caja y efecto en aprobación y deuda.
 - `resumen() -> Dictionary` — Para la UI: {activo, nombre, sigla, monto, rescates, ultimo_rescate, ultimo_deposito, rescate_bajo}.
+
+## `FrenoDelegacion` (`sim/freno_delegacion.gd`)
+
+- `static razon(m: MotorTurno, f: Array) -> String` — "" si el ministro puede ejecutar la carta (ficha compilada `f`, ver FichasCartas); si no, la razón ("capacidad_obras" o
+- `static de_carta(m: MotorTurno, carta: Dictionary) -> String` — Lo mismo, desde la carta (la interfaz y los bots no tienen la ficha a mano).
 
 ## `GabineteVistas` (`sim/gabinete_vistas.gd`)
 

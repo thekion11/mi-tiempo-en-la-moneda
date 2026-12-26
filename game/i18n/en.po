@@ -14885,6 +14885,10 @@ msgstr "Career mode: from age 18"
 msgid "No se pudo continuar tu carrera: el guardado estaba dañado o es de otra versión del juego."
 msgstr "Your career could not be resumed: the save was damaged or is from another version of the game."
 
+#: game/componentes/flujo_carrera.gd
+msgid "Tu carrera se pasó a la versión nueva del juego y sigue donde la dejaste."
+msgstr "Your career was moved to the new version of the game and picks up where you left it."
+
 #: game/pantallas/pantalla_carrera.gd
 msgid "Nombre y apellido"
 msgstr "First and last name"
@@ -20263,6 +20267,52 @@ msgstr "Clever fix"
 msgid "SALIDA INGENIOSA"
 msgstr "CLEVER FIX"
 
+# §R24 «Carrera desde el liceo»
+
+msgid "Antes de los 18"
+msgstr "Before 18"
+
+msgid "Primero resuelve lo que te pasó este semestre."
+msgstr "First deal with what happened to you this semester."
+
+msgid "Falta el mínimo"
+msgstr "Below the minimum"
+
+msgid "Primero resuelve lo de este semestre y responde la pregunta en clase."
+msgstr "First deal with this semester and answer the class question."
+
+msgid "En los pasillos te dan cerca de %d %% de los votos."
+msgstr "In the hallways they give you about %d %% of the vote."
+
+msgid "Ir a la votación"
+msgstr "Go to the vote"
+
+msgid "Tus puntajes"
+msgstr "Your scores"
+
+msgid "La respuesta es: %s."
+msgstr "The answer is: %s."
+
+msgid "Sin cambios en tu reputación ni en tu red."
+msgstr "No change to your reputation or your network."
+
+msgid "Notas en la educación superior %s · te cansas %d %% menos en política."
+msgstr "Higher-education grades %s · politics wears you out %d %% less."
+
+msgid "Responde la pregunta o déjala pasar"
+msgstr "Answer the question or let it pass"
+
+msgid "Pasaste el verano en reforzamiento."
+msgstr "You spent the summer in remedial classes."
+
+msgid "Nota del semestre"
+msgstr "Semester grade"
+
+msgid "Tu liceo"
+msgstr "Your high school"
+
+msgid "Modo carrera: desde el liceo o desde los 18 años"
+msgstr "Career mode: from high school or from age 18"
 msgid "Hoja de ruta: «%s», completa"
 msgstr "Roadmap: «%s», completed"
 
@@ -20554,6 +20604,58 @@ msgstr "Back on the streets asking for votes."
 
 msgid "Terminar aquí esta partida."
 msgstr "End this game here."
+
+# §R23 «Buscar otro cargo público»
+msgid "Congreso o La Moneda: inscripción %s."
+msgstr "Congress or La Moneda: registration %s."
+
+msgid "Expresidente de la República"
+msgstr "Former President of the Republic"
+
+msgid "Gobierna el otro sector: %s."
+msgstr "The other side governs: %s."
+
+msgid "Gobierna tu sector: %s."
+msgstr "Your side governs: %s."
+
+msgid "Ministerios y Alta Dirección Pública: desde ya, si te llaman o concursas."
+msgstr "Ministries and senior civil service posts: from now on, if they call you or you apply."
+
+msgid "Municipales y regionales: inscripción %s."
+msgstr "Municipal and regional: registration %s."
+
+msgid "Presidente por un tiempo"
+msgstr "President for a while"
+
+msgid "Recibes la dieta de expresidente: %s por semestre. Se suspende si asumes un cargo pagado con fondos públicos, salvo la docencia."
+msgstr "You receive the former president's allowance: %s per semester. It is suspended if you take a publicly paid post, except teaching."
+
+msgid "Tu dieta de expresidente está suspendida mientras ejerzas un cargo pagado con fondos públicos. La docencia no la suspende."
+msgstr "Your former president's allowance is suspended while you hold a publicly paid post. Teaching does not suspend it."
+
+msgid "Tu gobierno no llegó al final: no hay dieta de expresidente."
+msgstr "Your government did not last its term: there is no former president's allowance."
+
+msgid "el próximo semestre"
+msgstr "next semester"
+
+msgid "en %d semestres"
+msgstr "in %d semesters"
+
+msgid "este semestre"
+msgstr "this semester"
+
+msgid "Asumiste la Presidencia de la República."
+msgstr "You took office as President of the Republic."
+
+msgid "Terminaste tu mandato y dejaste La Moneda. Gobierna el otro sector."
+msgstr "You completed your term and left La Moneda. The other side governs."
+
+msgid "Terminaste tu mandato y dejaste La Moneda. Tu sector sigue gobernando."
+msgstr "You completed your term and left La Moneda. Your side stays in power."
+
+msgid "Tu gobierno no llegó al final y dejaste La Moneda. Gobierna el otro sector."
+msgstr "Your government did not last its term and you left La Moneda. The other side governs."
 msgid "Abre"
 msgstr "Unlocks"
 
@@ -20706,3 +20808,11 @@ msgstr "Summoned to the floor"
 
 msgid "Camino a La Moneda"
 msgstr "On the way to La Moneda"
+
+
+
+msgid "Tus equipos ya ejecutan todas las obras que pueden: ningún ministro abre otra hasta que termine alguna. Juégala tú mismo o espera."
+msgstr "Your teams are already running every public work they can: no minister will start another until one finishes. Play it yourself or wait."
+
+msgid "Hacienda no da el visto bueno: este encargo dejaría la caja casi vacía. Juégala tú mismo o espera a que la caja se recupere."
+msgstr "The Finance Ministry won't sign off: this task would leave the treasury almost empty. Play it yourself or wait for the treasury to recover."
