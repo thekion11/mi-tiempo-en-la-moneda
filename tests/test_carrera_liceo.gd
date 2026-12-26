@@ -364,4 +364,10 @@ func _convertir(datos: Dictionary) -> void:
 			e["evento"] = "no_existe"
 			break
 	_check(CarreraGuardado.reproducir(datos["carrera_vida"], datos["coalicion"], g2, datos["carrera_liceo"], true) == null, "una entrada que no calza la descarta")
+	# Versión 4 (salida de La Moneda, §R23; datos de main 87c1f05): se convierte entera y su estado queda igual al guardado en main.
+	var g4: Dictionary = Datos.leer_json("res://tests/fixtures/carrera_v4.json")
+	_check(int(g4["version"]) == 4 and String(g4["huella"]) != FlujoCarrera.huella(datos), "la carrera de la versión 4 es de otros datos")
+	var v4 := CarreraGuardado.reproducir(datos["carrera_vida"], datos["coalicion"], g4, datos["carrera_liceo"], true)
+	_check(v4 != null and v4.entradas.size() == (g4["entradas"] as Array).size() and CarreraMoneda.activa(v4), "la carrera de la versión 4 (vuelta de La Moneda) se convierte entera")
+	_check(v4 != null and int(v4.exportar("x")["version"]) == 5, "al guardarla queda en la versión 5")
 
