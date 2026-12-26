@@ -58,7 +58,7 @@ static func crear(informe: Dictionary) -> Control:
 	tit.add_child(_titular(Idioma.t("TASA DE POLÍTICA"), "%s %%" % texto_valor(ft), Idioma.t(String(informe["texto_tasa"])) + ("" if String(t["decision"]) == "mantiene" else " " + _num(absf(float(t["cambio"])), 2)),
 			Tema.ORO if String(t["decision"]) != "mantiene" else Tema.TEXTO_SUAVE, ft if nuevo else {}))
 	var fi: Dictionary = por_id["inflacion"]
-	tit.add_child(_titular(Idioma.t("INFLACIÓN ANUAL"), "%s %%" % texto_valor(fi), String(informe["inflacion"]["texto"]), Tema.bien() if String(informe["inflacion"]["estado"]) == "en_meta" else Tema.mal(), fi if nuevo else {}))
+	tit.add_child(_titular(Idioma.t("INFLACIÓN ANUAL"), "%s %%" % texto_valor(fi), Idioma.t(String(informe["inflacion"]["texto"])), Tema.bien() if String(informe["inflacion"]["estado"]) == "en_meta" else Tema.mal(), fi if nuevo else {}))
 	col.add_child(tit)
 	col.add_child(InformeSecciones.resumen(informe))  # §CW: como un informe de política monetaria, parte por el resumen
 	# Gráfico de la inflación con su meta, su rango de tolerancia y la proyección a un año.
@@ -71,7 +71,7 @@ static func crear(informe: Dictionary) -> Control:
 	col.add_child(tarjeta)
 	col.add_child(InformeSecciones.corredor(informe, nuevo))
 	# Una tarjeta por sección: nombre y unidad, tendencia, valor de hoy, cambio y proyección.
-	col.add_child(Tema.etiqueta("Toca un indicador para ver la cifra real de Chile y su fuente.", 12, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(Idioma.t("Toca un indicador para ver la cifra real de Chile y su fuente."), 12, Tema.TEXTO_SUAVE))
 	for g in informe["grupos"]:
 		var caja := _tarjeta()
 		var cc: VBoxContainer = caja.get_child(0)
