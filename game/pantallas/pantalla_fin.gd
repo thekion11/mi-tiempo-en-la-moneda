@@ -7,6 +7,7 @@ signal otra_vez
 signal continuar  # la carrera sigue: oposición o campaña de reelección (carrera política)
 signal reintentar  # solo tras una derrota electoral: nueva partida directa
 signal vida_publica  # §R21: etapa de expresidente («Después de La Moneda»)
+signal otro_cargo  # §R23: «Buscar otro cargo público», volver a la Carrera por semestres
 
 ## Ítem 189 (MEJORAS_PRUEBA_03DIC): Art. 25 CPR, mandato de 4 años sin reelección para el periodo siguiente
 ## (fuentes.json#cpr_leychile_2026). Si el jugador aprobó la reforma de reelección del juego, se dice que es ficción.
@@ -293,7 +294,10 @@ func _ready() -> void:
 		b.add_theme_font_size_override("font_size", 16)
 	b.pressed.connect(func() -> void:
 		if not (en_historia or retirado) and HojaQueSer.aplica(motor):  # dejas La Moneda de verdad: «¿Qué quieres ser ahora?»
-			add_child(HojaQueSer.crear(motor, {"oposicion": continuar.emit, "mirar": vida_publica.emit, "inicio": otra_vez.emit}))
+			var caminos := {"oposicion": continuar.emit, "mirar": vida_publica.emit, "inicio": otra_vez.emit}
+			if CarreraMoneda.ofrece(motor):
+				caminos["cargo"] = otro_cargo.emit
+			add_child(HojaQueSer.crear(motor, caminos))
 		else:
 			(otra_vez if en_historia or retirado else continuar).emit())
 	add_child(b)

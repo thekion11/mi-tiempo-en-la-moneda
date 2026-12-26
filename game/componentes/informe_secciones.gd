@@ -167,5 +167,5 @@ static func sectores(s: Dictionary, animar: bool = false) -> Control:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		h.add_child(l)
 		v.add_child(h)
-	v.add_child(Tema.etiqueta(String(s.get("texto_fuente", "")), 10, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.etiqueta(Idioma.t(String(s.get("texto_fuente", ""))), 10, Tema.TEXTO_SUAVE))
 	return v
