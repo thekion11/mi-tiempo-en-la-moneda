@@ -57,11 +57,13 @@ static func resumen_presidencial(v: CarreraVida, leyes: Dictionary) -> Dictionar
 			max_o = int(v.st["oficios"][o])
 			oficio = String(o)
 	var mayor := cargo_mayor(v)
-	var etapas := {"formacion": formacion, "oficio": oficio, "politica": String(pc["politica_personaje"].get(mayor, pc["politica_personaje"][""]))}
+	var oc: Dictionary = leyes["expresidente"]["otro_cargo"]  # §R23: «presidente» (al volver de La Moneda) cuenta como el cargo más alto
+	var politica := String(oc["politica_presidente"]) if mayor == "presidente" else String(pc["politica_personaje"].get(mayor, pc["politica_personaje"][""]))
+	var etapas := {"formacion": formacion, "oficio": oficio, "politica": politica}
 	var cfg_pj: Dictionary = leyes["personaje"]
 	var personaje := {"nombre": String(v.inicio["nombre"]), "etapas": etapas, "rasgos": _rasgos(v, cfg_pj), "estilo": String(cfg_pj["estilo_defecto"])}
 	personaje["habilidad"] = MotorPersonaje.habilidad_propuesta(etapas, cfg_pj, leyes["habilidades"])
-	var ap := (float(v.st["reputacion"]) - float(pc["centro"])) * float(pc["por_reputacion"]) + float(pc["bono_cargo"].get(mayor, 0.0))
+	var ap := (float(v.st["reputacion"]) - float(pc["centro"])) * float(pc["por_reputacion"]) + (float(oc["bono_cargo_presidente"]) if mayor == "presidente" else float(pc["bono_cargo"].get(mayor, 0.0)))
 	var cap := (float(v.st["red"]) - float(pc["centro"])) * float(pc["por_red"])
 	var vida := CarreraEpilogo.resumen(v)
 	vida["rival"] = CarreraHerencia.rival(v)
