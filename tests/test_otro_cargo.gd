@@ -178,6 +178,11 @@ func _init() -> void:
 		avanzar(v4)
 	CarreraPresidencia.cerrar(v4, "partido")
 	var res4 := CarreraPresidencia.resumen_presidencial(v4, datos["leyes"])
+	var oc: Dictionary = datos["leyes"]["expresidente"]["otro_cargo"]
+	_check(CarreraPresidencia.cargo_mayor(v4) == "presidente" and String(res4["personaje"]["etapas"]["politica"]) == String(oc["politica_presidente"]), "quien ya fue presidente no vuelve como «outsider» (%s)" % res4["personaje"]["etapas"]["politica"])
+	var pcv: Dictionary = cat["presidencia"]
+	var ap_esp := (float(v4.st["reputacion"]) - float(pcv["centro"])) * float(pcv["por_reputacion"]) + float(oc["bono_cargo_presidente"])
+	_check(is_equal_approx(float(res4["bono_aprobacion"]), snappedf(clampf(ap_esp, -float(pcv["tope_aprobacion"]), float(pcv["tope_aprobacion"])), 0.1)), "«presidente» da el bono del cargo más alto en la segunda campaña (%.1f)" % float(res4["bono_aprobacion"]))
 	var p4 := GeneradorPartido.construir_partido_afiliado("existente", coal[0], "X", "X", "valparaiso", [], datos["ideologia"], datos["leyes"]["afiliacion"])
 	MotorPersonaje.crear(p4, res4["personaje"], datos["leyes"])
 	var ap0 := float(p4["indicadores_iniciales"]["aprobacion"])
