@@ -2659,6 +2659,16 @@ la partida no cambia. Prueba: tests/test_informe_economico_ingles.gd (todas las 
 - **Qué solo se informa:** la meta de 2,0 ms por semana y 450 ms al rehacer una partida (`test_rendimiento` y la tabla de la comparación). Cargar un guardado sigue con su tope.
 - **Lo que esta regla no ve:** varios cambios seguidos de menos de 4 % pueden sumar. Para eso está la meta a la vista en cada corrida.
 
+## Limpieza de contenido viejo (24-dic-2026)
+
+Tercera mejora de la evaluación del 24-dic (`evaluacion-juego-3.md`, Contenido e Interfaz). Pedido por Mario («sigue con lo que falte»). No toca delegación, empresas, crisis ni dificultad (las cambia Revisión).
+
+- **Biografías de la coalición:** las 15 personas que presiden los partidos de la coalición decían «vigila las cartas de social, salud» (las claves internas de las áreas). Ahora cada una tiene una frase propia, sacada de su oficio y su región, en español e inglés (`data/figuras_entorno.json`, `data/i18n/en/figuras_entorno.json`). Sin datos nuevos de juego: la biografía solo se lee.
+- **Formas dobles y rótulos:** «Enviar a la canciller o el canciller» (6 eventos anuales) pasa a «Enviar a la Cancillería en tu representación», también en `tools/generar_eventos_anuales.py` para que no vuelva. Las tres opciones que empezaban con «Ingenio:» pierden el rótulo; la marca de la respuesta ingeniosa (§DT-3) la pone ahora la interfaz: «SALIDA INGENIOSA» en la cabecera de la carta de opción y «★ Salida ingeniosa» en «Qué implica cada opción».
+- **Eventos sin decisión (49 → 37):** 12 eventos donde un gobierno de verdad elige pasan a tener 2 o 3 opciones: terremoto, sequía en el norte, paro de transportistas, marchas estudiantiles, paro de la salud, huelga minera, alza del cobre, dólar alto, acusación a un ministro, migración desde Venezuela, gas con Bolivia y crisis cambiaria en Argentina. Con opciones, los efectos base ya no se aplican solos (así funciona `aplicar_evento`), así que cada opción trae el golpe del hecho más su propia diferencia; el promedio de las opciones queda cerca del efecto base de antes. Algunas usan lo que ya existía: efecto a futuro (`diferido`) o riesgo de salir mal (`riesgo`). Pasan del grupo de avisos al de decisiones del director, que sigue con su tope de decisiones por año.
+- **Los 37 que quedan como aviso, a propósito** (lista en `tests/test_contenido_limpio.gd`): 10 votaciones (la decisión es del Congreso, se ve en el hemiciclo), 8 del calendario cuya decisión está en otra pantalla (la cadena nacional de la Cuenta Pública y el reparto del presupuesto), 7 de campaña (la campaña decide con su propio mazo, §R13) y 12 noticias que no piden respuesta (inflación baja, inversión privada, cumbre regional, alza del litio con su ventana, ola de calor, marejadas, lluvias y los cinco acercamientos con vecinos). Un evento nuevo sin decisión hace fallar la prueba hasta que se le dé decisión o se anote su razón.
+- **Títulos cortados en la mano:** con 104 px de ancho, el título se cortaba con «…» en dos líneas (en la medición, 1.827 de 2.041 cartas en español y 1.676 en inglés no cabían). Ahora la ilustración cede una o dos líneas y el título usa hasta cuatro (`CartaUI._lineas_titulo`). Solo se cortan los que piden cinco o más líneas (157 en español, 143 en inglés, casi todos nombres de obras reales); el título entero sigue en la franja y en la ficha. La prueba revisa también que el título no pise los chips.
+- **Lo que queda fuera:** las 22 cartas base sin costo y los textos repetidos de las figuras del entorno (256 textos, 91 distintos) no estaban en este encargo.
 ## Que se note la inversión en deporte, ciencia y cultura (24-dic-2026)
 Cita del dueño (23-dic-2026): «la inversion de deporte, ciencias y cultura debe notarse, eventos de eso, campeonatos de deportes, poder ser sede con todo lo que conlleva». Diseño del canal del juego (`disenos/deporte-ciencia-cultura.md` y `.json`, 24-dic-2026). Detalle en `docs/VITRINA.md`. Se apoya en los índices sociales (PR #282) y en las ramas de las crisis largas (PR #280): se une después de los dos.
 - **Contenido (etapa 1 del diseño):** 12 cartas curadas con el campo nuevo `area` (cuatro por área), 26 eventos (75 decisiones) y la candidatura completa del ministro de Deporte: respaldarla (opciones 0 y 1 de `evt_min_deporte`) lleva por capítulos a la carpeta, el voto (con menos de 35 de capital la sede se va), las obras, la apertura (con riesgo de ejecución sobre 45, «olor a pintura»), la medalla, las cuentas y, 26 semanas después, el parque vivo, a medias o el elefante blanco. Nombres de juegos inventados; deportistas e investigadora ficticias; nadie real.
@@ -2776,6 +2786,18 @@ Resultado: sin elegir, la aprobación media del gobierno es 62,9. Con camino, va
 **Efecto en el juego:** el acta del legado guarda el informe, así que cambian las huellas de oro (regeneradas); los oros, el equilibrio y la partida no cambian.
 
 **Pruebas:** `tests/test_informe_legado.gd`: los ocho entran, cada uno en el área de su ficha, al entregar con su valor de hoy y al asumir con la primera foto, al menos cuatro con lo que los movió, y con la foto de `MotorIndices` al asumir parten de ella.
+
+## Muestras más grandes en dos pruebas de balance (#301, 26-dic-2026)
+
+Al convertir en decisiones los eventos que no tenían, el azar de las partidas se mueve, y dos pruebas con muestra chica fallaron sin que el balance cambiara:
+
+| Legislador, crisis (techo 32 %) | 40 | 80 | 120 | 200 partidas |
+|---|---|---|---|---|
+| #301 | 34,2 % | 25,3 % | 24,6 % | 24,1 % |
+| main bd6c314e | 21,1 % | 17,3 % | 21,9 % | 22,5 % |
+
+- `test_balance`: el legislador pasa de 40 a 120 partidas seguidas (5000 a 5119), con el mismo techo, y queda en su propia prueba, `test_balance_legislador`, para no acercarse al límite de 480 s por prueba (en CI, unos 4,5 min).
+- `test_intermedias_extremos`: «sistemas» contra «humano» pasa de 12 a 60 semillas por bot (300 a 359), con la misma regla. Con 12, #301 daba 8,6 contra 8,8; con 60, da 9,14 contra 8,25 (main: 8,90 contra 8,04). Las otras dos reglas siguen con 12 semillas.
 
 ## Delegar con criterio, empresas y crisis con costo (24-dic-2026)
 

@@ -20261,6 +20261,12 @@ msgstr "Micronesia"
 msgid "Polinesia"
 msgstr "Polynesia"
 
+msgid "Salida ingeniosa"
+msgstr "Clever fix"
+
+msgid "SALIDA INGENIOSA"
+msgstr "CLEVER FIX"
+
 # §R24 «Carrera desde el liceo»
 
 msgid "Antes de los 18"

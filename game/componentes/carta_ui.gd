@@ -125,7 +125,7 @@ func _dibujar_sup() -> void:
 	_cinta_cat(_sup, cat, Tema.ROJO if elegida else base.darkened(0.25), Tema.ROJO.darkened(0.25) if elegida else base.darkened(0.5))
 	_gema_en(_sup, Vector2(21, 21) * _k(), 14.0 * _k())
 	if nueva:
-		cinta_nueva(_sup, size)
+		cinta_nueva(_sup, size, _alto_arte())
 
 
 var _t0: int = -1  # pulsación sobre la carta elegida: su «segundo toque» cuenta al soltar (P10: mantener abre la ficha)
@@ -249,8 +249,17 @@ func _letra(tam: float) -> int:
 
 
 func _alto_arte() -> float:
-	## Con letra grande la ilustración cede alto al título y a los chips (de 50 % a 42 % de la carta con ×1,5).
-	return size.y * (0.50 - (Ajustes.escala_boton() - 1.0) * 0.32)
+	## Con letra grande la ilustración cede alto al título y a los chips (de 50 % a 42 % de la carta con ×1,5). Si el título no cabe en
+	## dos líneas, la ilustración cede además una o dos líneas y el título usa tres o cuatro (limpieza 24-dic: antes se cortaba con «…»).
+	var alto := size.y * (0.50 - (Ajustes.escala_boton() - 1.0) * 0.32)
+	return alto - (Tema.fuente_titulo().get_height(_letra(10.0)) + 2.0) * float(_lineas_titulo() - 2)
+
+
+func _lineas_titulo() -> int:
+	## Líneas que pide el título a la letra mínima de la carta, entre 2 y 4 (más largo que eso, se corta con «…»).
+	if carta.is_empty() or size.x < 1.0:
+		return 2
+	return clampi(_lineas(Tema.fuente_titulo(), Idioma.t(String(carta["titulo"])), size.x - 14.0, maxi(10, _letra(11.0) - 2)), 2, 4)
 
 
 func _pintar(ci: CanvasItem) -> void:
@@ -274,11 +283,12 @@ func _pintar(ci: CanvasItem) -> void:
 		_cinta_cat(ci, cat, Tema.ROJO if elegida else base.darkened(0.35), Tema.ROJO if elegida else base.darkened(0.35))
 		_gema_en(ci, Vector2(21, 21) * _k(), 14.0 * _k())
 		if nueva:
-			cinta_nueva(ci, size)
+			cinta_nueva(ci, size, _alto_arte())
 	var tam_tit := _letra(12.0 if elegida else 11.0)
-	var tit := _titulo_ajustado(Idioma.t(String(carta["titulo"])), w - 14.0, tam_tit)
+	var max_lin := _lineas_titulo()
+	var tit := _titulo_ajustado(Idioma.t(String(carta["titulo"])), w - 14.0, tam_tit, max_lin)
 	ci.draw_multiline_string(Tema.fuente_titulo(), Vector2(8, arte.end.y + 5.0 + float(tit[1])), tr(tit[0]),
-			HORIZONTAL_ALIGNMENT_LEFT, w - 14, int(tit[1]), 2, Tema.TEXTO)
+			HORIZONTAL_ALIGNMENT_LEFT, w - 14, int(tit[1]), max_lin, Tema.TEXTO)
 	var ch := float(_letra(10.0)) + 7.0  # alto del chip: crece con la letra
 	var paso := ch + 2.0
 	var y := h - paso * 2.0 - 2.0
@@ -307,9 +317,10 @@ func _pintar(ci: CanvasItem) -> void:
 		ci.draw_style_box(CajasCompartidas.caja(Color(0.03, 0.09, 0.15, 0.22), 13), Rect2(Vector2.ZERO, size))
 
 
-static func cinta_nueva(ci: CanvasItem, tam: Vector2) -> void:
+static func cinta_nueva(ci: CanvasItem, tam: Vector2, alto_arte: float = -1.0) -> void:
 	## Mejora #70: cinta roja «¡Nueva!» al pie izquierdo de la ilustración (no tapa la gema, la categoría ni la estrella de promesa).
-	var r := Rect2(5.0, 5.0 + tam.y * 0.5 - 19.0, 52.0, 16.0)
+	## Con un título largo la ilustración es más baja (`alto_arte`) y la cinta sube con ella para no tapar el título.
+	var r := Rect2(5.0, 5.0 + (alto_arte if alto_arte > 0.0 else tam.y * 0.5) - 19.0, 52.0, 16.0)
 	ci.draw_rect(Rect2(r.position + Vector2(0, 2), r.size), Color(Color.BLACK, 0.3))
 	ci.draw_style_box(CajasCompartidas.caja(Tema.ROJO, 4), r)
 	ci.draw_rect(Rect2(r.position.x, r.position.y, 3.0, r.size.y), Tema.ORO)
@@ -333,18 +344,18 @@ static func estrella_promesa(ci: CanvasItem, c: Vector2, r: float) -> void:
 	ci.draw_polyline(pts, plata.lerp(Color.WHITE, 0.4), 1.0, true)
 
 
-static func _titulo_ajustado(texto: String, ancho: float, tam: int) -> Array:
-	## Devuelve [texto, tamaño] para que el título quepa en 2 líneas: baja a 10 pt y, si aún no cabe, corta en una palabra y añade "…".
+static func _titulo_ajustado(texto: String, ancho: float, tam: int, max_lin: int = 2) -> Array:
+	## Devuelve [texto, tamaño] para que el título quepa en `max_lin` líneas: baja a 10 pt y, si aún no cabe, corta en una palabra y añade "…".
 	var f := Tema.fuente_titulo()
 	var minimo := maxi(10, tam - 2)  # con letra grande no se vuelve a 10 pt: se corta antes (el título entero está en la franja)
 	for t in [tam, maxi(minimo, tam - 1), minimo]:
-		if _lineas(f, texto, ancho, t) <= 2:
+		if _lineas(f, texto, ancho, t) <= max_lin:
 			return [texto, t]
 	var palabras := texto.split(" ")
 	while palabras.size() > 1:
 		palabras.remove_at(palabras.size() - 1)
 		var cand := " ".join(palabras) + "…"
-		if _lineas(f, cand, ancho, minimo) <= 2:
+		if _lineas(f, cand, ancho, minimo) <= max_lin:
 			return [cand, minimo]
 	return [texto, minimo]
 

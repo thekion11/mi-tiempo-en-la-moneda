@@ -1,6 +1,7 @@
 extends SceneTree
 ## Guardia de regresión del balance (Monte Carlo reducido). Falla si el juego se vuelve trivial o imposible.
 ## La escalera por dificultad está en test_balance_dificultad (las dos juntas pasaban el límite de 480 s en las máquinas lentas).
+## El legislador está en test_balance_legislador: con 120 partidas no cabía aquí bajo el mismo límite.
 
 var _fallos: int = 0
 
@@ -28,9 +29,6 @@ func _init() -> void:
 	var aho := AyudaBalance.tasas(datos, "ahorrador", 40)  # BL: ahorrar (jugar solo semanas alternas y gastar todo de golpe) no debe ser mejor que gastar cada semana
 	print("ahorrador=%s" % [aho])
 	_check(aho["electos"] <= cod["electos"] + 0.10, "ahorrar movimientos no debe dominar en campaña")
-	var leg := AyudaBalance.tasas(datos, "legislador", 40)  # BM: presentar leyes por la agenda (extra a las cartas de la mano) no debe volver trivial el gobierno
-	print("legislador=%s" % [leg])
-	_check(leg["crisis"] < 0.32 and leg["electos"] <= cod["electos"] + 0.10, "legislar por la agenda no debe dominar ni hundir al gobierno")  # techo 0,26 -> 0,32 (R1-equilibrio: gobernar puede fallar)
 	if _fallos == 0:
 		print("BALANCE OK")
 	quit(0 if _fallos == 0 else 1)
