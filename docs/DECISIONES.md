@@ -2758,3 +2758,15 @@ Resultado: sin elegir, la aprobación media del gobierno es 62,9. Con camino, va
 **Efecto en el juego:** el acta del legado guarda el informe, así que cambian las huellas de oro (regeneradas); los oros, el equilibrio y la partida no cambian.
 
 **Pruebas:** `tests/test_informe_legado.gd`: los ocho entran, cada uno en el área de su ficha, al entregar con su valor de hoy y al asumir con la primera foto, al menos cuatro con lo que los movió, y con la foto de `MotorIndices` al asumir parten de ella.
+
+## Muestras más grandes en dos pruebas de balance (#301, 26-dic-2026)
+
+Al convertir en decisiones los eventos que no tenían, el azar de las partidas se mueve, y dos pruebas con muestra chica fallaron sin que el balance cambiara:
+
+| Legislador, crisis (techo 32 %) | 40 | 80 | 120 | 200 partidas |
+|---|---|---|---|---|
+| #301 | 34,2 % | 25,3 % | 24,6 % | 24,1 % |
+| main bd6c314e | 21,1 % | 17,3 % | 21,9 % | 22,5 % |
+
+- `test_balance`: el legislador pasa de 40 a 120 partidas seguidas (5000 a 5119), con el mismo techo, y queda en su propia prueba, `test_balance_legislador`, para no acercarse al límite de 480 s por prueba (en CI, unos 4,5 min).
+- `test_intermedias_extremos`: «sistemas» contra «humano» pasa de 12 a 60 semillas por bot (300 a 359), con la misma regla. Con 12, #301 daba 8,6 contra 8,8; con 60, da 9,14 contra 8,25 (main: 8,90 contra 8,04). Las otras dos reglas siguen con 12 semillas.
