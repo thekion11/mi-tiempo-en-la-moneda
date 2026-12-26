@@ -6,7 +6,7 @@ extends Control
 ## decide Indultos.
 
 const VIAS := {"ordinaria": "Cumple los requisitos: puedes firmar por la vía normal.", "fundada": "No cumple los requisitos: solo con decreto fundado, que cuesta más.",
-		"improcedente": "La ley no te deja indultar."}
+		"improcedente": "La ley no te deja indultar.", "discutida": "Se discute si la ley lo permite."}
 const ALTO_HOJA := 380.0  # la hoja mide lo mismo en todas las páginas: los botones no se mueven al leer
 
 var motor: MotorTurno
@@ -225,7 +225,7 @@ func _ficha(v: VBoxContainer, c: Dictionary) -> void:
 	for par in [["Condena", "%s · %s" % [Idioma.t(String(f["delito"])), Idioma.t(String(f["pena"]))]], ["Pena cumplida", Idioma.t(String(f["cumplido"]))]]:
 		_texto(v, "%s: %s" % [Idioma.t(String(par[0])), String(par[1])], 14)
 	var via := String(f["via"])
-	_texto(v, Idioma.t(String(VIAS[via])), 14, true, Tema.bien_tinta() if via == "ordinaria" else Tema.mal_tinta())
+	_texto(v, Idioma.t(String(VIAS[via])), 14, true, Tema.GRIS_CLARO if via == "discutida" else (Tema.bien_tinta() if via == "ordinaria" else Tema.mal_tinta()))
 	_texto(v, Idioma.t(String(f["regla"])), 12, false, Tema.GRIS_CLARO)
 	_texto(v, Idioma.t("LO QUE NADIE SABE"), 11, true, Tema.GRIS_CLARO)
 	_texto(v, Idioma.t(String(c["duda"])), 16)

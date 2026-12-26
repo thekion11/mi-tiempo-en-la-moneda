@@ -141,8 +141,8 @@
     "delito": "Secuestro calificado de un estudiante en 1974",
     "pena": "15 años",
     "cumplido": "9 años",
-    "via": "ordinaria",
-    "regla": "La ley 18.050 solo excluye las conductas terroristas. No excluye en forma expresa los crímenes de lesa humanidad. Hay proyectos para prohibirlo y quienes se oponen a estos indultos citan los compromisos internacionales de Chile."
+    "via": "discutida",
+    "regla": "Se discute si una condena por crímenes de lesa humanidad admite indulto: hay proyectos para prohibirlo y quienes se oponen citan los compromisos internacionales de Chile. No está claro si la conmutación alcanza para cumplir la pena en la casa."
    },
    "gancho": "El coronel Barahona, de 86 años, está condenado por hacer desaparecer a un estudiante. Dos peritos discuten si aún recuerda. La hermana de la víctima cree que sí.",
    "paginas": [
@@ -541,7 +541,7 @@
     "pena": "9 años",
     "cumplido": "4 años",
     "via": "fundada",
-    "regla": "Ya recibió un indulto hace doce años, y eso obliga a denegar la solicitud (art. 4, letra c). Solo se puede con decreto supremo fundado (art. 6)."
+    "regla": "Ya recibió un indulto hace doce años y todavía no cumple la mitad de la pena: son dos causales para denegar (art. 4, letras c y d). Solo se puede con decreto supremo fundado (art. 6)."
    },
    "gancho": "En un incendio en la cárcel, Rubén Tapia salvó a once personas. Era el electricista del módulo y el fuego partió en el tablero. Tenía una llave que no debía tener.",
    "paginas": [
@@ -628,7 +628,7 @@
     "pena": "2 años",
     "cumplido": "Nada: está prófugo",
     "via": "fundada",
-    "regla": "Se deniega a quien no está cumpliendo la condena en el recinto (art. 4, letra a). Solo se puede con decreto supremo fundado (art. 6)."
+    "regla": "No estar cumpliendo la condena en el recinto es causal para denegar (art. 4, letra a). Solo se puede con decreto supremo fundado (art. 6)."
    },
    "gancho": "Segundo Huerta abrió una compuerta en plena sequía y 240 familias tuvieron agua nueve días. Aguas abajo, Ester Salinas lo perdió todo. Él está prófugo y te escribe.",
    "paginas": [
@@ -899,10 +899,11 @@
   "cajas_sentencia_firme": {
    "titulo": "La sentencia ya está firme",
    "de": "doce_cajas",
-   "gancho": "Damián Rozas retiró su recurso en dos días. Ahora la condena es firme y puedes indultarlo. Su hermano dejó de contestar el teléfono.",
+   "gancho": "Damián Rozas retiró su recurso en dos días y la condena quedó firme. No está claro si antes del indulto debe cumplir parte de la pena. Su hermano dejó de contestar el teléfono.",
    "opciones": [
     {
-     "texto": "Rebajar la pena del goleador",
+     "texto": "Rebajar la pena con decreto fundado",
+     "fundado": true,
      "efectos": [
       {
        "ind": "aprobacion",
