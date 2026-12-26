@@ -4,7 +4,8 @@ extends RefCounted
 ## derrota en la guerra civil, renuncia de 1931, plebiscito perdido… estados de fin que el jugador puede evitar, y eso le da sentido a
 ## Cambiar la historia»). Campo opcional de la raíz, autocontenido (viaja en partido.escenario):
 ##   "finales": [{"id": "golpe_1973", "semana": 150, "si": [{"ind": "aprobacion", "bajo": 45}, {"ind": "cohesion", "bajo": 35}],
-##                "titulo": "…", "texto": "…", "evitado": "…", "fuente": "…"}]
+##                "titulo": "…", "texto": "…", "evitado": "…", "fuente": "…", "termina": true}]
+## «termina» (opcional, R25): si el jugador evita el final, el periodo termina en esa semana y `evitado` es el final alternativo.
 ## Al cerrar la semana `semana` del mandato (la que contiene la fecha histórica; Epoca.a_escenario la calcula), en el primer periodo de la
 ## carrera (estado.ciclo 1, la época): si se cumple ALGUNA condición de `si` (el indicador está bajo su umbral), el gobierno termina como
 ## en la historia (MotorMandato.finalizar «crisis», con resultado_final.final_historico = id) y la pantalla final muestra `titulo`, `texto`
@@ -14,7 +15,7 @@ extends RefCounted
 ## umbrales dentro de leyes.limites_indicadores. Política (reglas.json): cuántos finales y largos de los textos. Sin azar.
 
 const CAMPO := "finales"
-const CLAVES := ["id", "semana", "si", "titulo", "texto", "evitado", "fuente"]
+const CLAVES := ["id", "semana", "si", "titulo", "texto", "evitado", "fuente", "termina"]
 const EXTRA := "finales_evitados"
 
 
@@ -76,6 +77,8 @@ static func errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[
 						or float(v) <= float(lim["min"]) or float(v) > float(lim["max"]) or (s as Dictionary).size() != 2:
 					out.append("%s: cada condición es {ind, bajo} con un indicador del juego y un umbral entre %s y %s." % [quien, String.num(float(lim["min"])), String.num(float(lim["max"]))])
 					break
+		if (f as Dictionary).has("termina") and not (f["termina"] is bool):
+			out.append("%s: «termina» es true o false." % quien)
 		for par in [["titulo", "max_titulo_evento"], ["texto", "max_texto_final"], ["evitado", "max_texto_final"], ["fuente", "max_fuente_evento"]]:
 			var m := Escenario._texto_ok(f.get(par[0]), int(r.get(par[1], 0)), true, r, politica)
 			if m != "":
@@ -116,6 +119,10 @@ static func evaluar(m: MotorTurno) -> void:
 			ev.append(id)
 		e.extra[EXTRA] = ev
 		e.registrar_accion("final_evitado", {"id": id})
+		if bool(f.get("termina", false)):  # R25: evitado, el periodo termina ahí (final alternativo; sin gobierno jugable después)
+			m.mandato.finalizar("fin_mandato")
+			e.resultado_final["final_alternativo"] = id
+			return
 
 
 static func historico(m: MotorTurno) -> Dictionary:

@@ -8,7 +8,7 @@ extends SceneTree
 ## más del cupo compartido y no suma eventos (tests/test_ritmo.gd y tests/test_regiones_voz.gd siguen midiendo el total y las voces).
 
 const FAMILIAS := ["ministerio", "medios", "vecino", "comision", "cadena"]
-const PARTIDAS := 5  # integración 12-14: con 3 mandatos la cifra de raíces saltaba de 0,7 a 2,7 según la semilla (con 8: 1,4 aquí y 2,3 en main)
+const PARTIDAS := 15  # 26-dic-2026: con 5, «medios» salía 1,2 o 0,8 según qué cartas cuestan (R25 sobre 8636d626) y con 15 da 1,07 en las dos. Integración 12-14: con 3 mandatos la cifra de raíces saltaba de 0,7 a 2,7 según la semilla (con 8: 1,4 aquí y 2,3 en main)
 
 var _fallos := 0
 
@@ -99,8 +99,8 @@ func _init() -> void:
 	var con := _medir(datos)
 	print("CON reserva (distintos por mandato): ", JSON.stringify(con))
 	for f in FAMILIAS:
-		_check(float(con[f]) >= 1.0, "la familia «%s» sale %.2f veces por mandato (mínimo 1): contenido escrito que no se ve" % [f, float(con[f])])
-	_check(float(con["raiz"]) >= 1.0, "los eventos que abren una cadena salen %.2f veces por mandato (mínimo 1)" % float(con["raiz"]))
+		_check(float(con[f]) >= 1.0 - 1e-9, "la familia «%s» sale %.2f veces por mandato (mínimo 1): contenido escrito que no se ve" % [f, float(con[f])])
+	_check(float(con["raiz"]) >= 1.0 - 1e-9, "los eventos que abren una cadena salen %.2f veces por mandato (mínimo 1)" % float(con["raiz"]))
 	_check(int(con["brecha"]) >= int(cfg["reserva"]["cada_semanas"]), "dos eventos de reserva a %d semanas (mínimo %d)" % [int(con["brecha"]), int(cfg["reserva"]["cada_semanas"])])
 	var reserva: Dictionary = cfg["reserva"]
 	cfg.erase("reserva")

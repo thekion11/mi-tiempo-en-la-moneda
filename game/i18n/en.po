@@ -16157,6 +16157,9 @@ msgstr "%s: «si» needs at least one condition."
 msgid "%s: cada condición es {ind, bajo} con un indicador del juego y un umbral entre %s y %s."
 msgstr "%s: each condition is {ind, bajo} with a game indicator and a threshold between %s and %s."
 
+msgid "%s: «termina» es true o false."
+msgstr "%s: «termina» is true or false."
+
 msgid "%s: «cartera» y «corto» van juntos (sin los dos, el nombre de hoy)."
 msgstr "%s: «cartera» and «corto» go together (without both, today's name)."
 
@@ -16337,8 +16340,8 @@ msgstr "The No won the plebiscite"
 msgid "El 5 de octubre de 1988 el No ganó con el 55,99 % y el Sí sacó el 44,01 %, sobre los votos válidos. El régimen reconoció el resultado en la madrugada del 6 de octubre y en diciembre de 1989 hubo elecciones presidenciales y parlamentarias."
 msgstr "On 5 October 1988 the No won with 55.99% and the Yes got 44.01%, of the valid votes. The regime acknowledged the result in the early hours of 6 October, and presidential and parliamentary elections were held in December 1989."
 
-msgid "El plebiscito se resolvió distinto en tu partida. En la historia real el No ganó con el 55,99 % y Chile volvió a la democracia en marzo de 1990."
-msgstr "The plebiscite turned out differently in your game. In real history the No won with 55.99% and Chile returned to democracy in March 1990."
+msgid "Final alternativo: en tu partida ganó el Sí, y con eso empezaba un nuevo periodo presidencial de ocho años. No fue lo que pasó: el 5 de octubre de 1988 ganó el No con el 55,99 % (votos válidos), y el 11 de marzo de 1990 asumió un gobierno elegido."
+msgstr "Alternate ending: in your game the Yes won, which began a new eight-year presidential term. That is not what happened: on 5 October 1988 the No won with 55.99% (valid votes), and on 11 March 1990 an elected government took office."
 
 # R2-editor (23-dic-2026): editor de escenarios (Época, Eventos, Cartas, Gabinete), compartir, lista, ficha y escenarios de muestra
 msgid "%d años"
@@ -20819,3 +20822,67 @@ msgstr "Your teams are already running every public work they can: no minister w
 
 msgid "Hacienda no da el visto bueno: este encargo dejaría la caja casi vacía. Juégala tú mismo o espera a que la caja se recupere."
 msgstr "The Finance Ministry won't sign off: this task would leave the treasury almost empty. Play it yourself or wait for the treasury to recover."
+
+# R25: logros propios de cada época (data/escenarios/logros.json)
+msgid "Gobernar el Reino"
+msgstr "Governing the Kingdom"
+
+msgid "Termina el periodo de un gobernador de la Colonia."
+msgstr "Finish the term of a colonial governor."
+
+msgid "Patria en formación"
+msgstr "A homeland in the making"
+
+msgid "Termina un gobierno de la Independencia (1810-1823)."
+msgstr "Finish a government of the Independence era (1810-1823)."
+
+msgid "Ensayos constitucionales"
+msgstr "Constitutional experiments"
+
+msgid "Termina un gobierno de la organización de la República (1823-1831)."
+msgstr "Finish a government of the organization of the Republic (1823-1831)."
+
+msgid "Un decenio con respaldo"
+msgstr "A decade with support"
+
+msgid "Termina uno de los decenios (Prieto, Bulnes o Montt) con al menos 50 puntos de aprobación."
+msgstr "Finish one of the decades (Prieto, Bulnes or Montt) with at least 50 approval points."
+
+msgid "Sin guerra civil"
+msgstr "No civil war"
+
+msgid "Gobierna como Balmaceda y evita la guerra civil de 1891."
+msgstr "Govern as Balmaceda and avoid the 1891 civil war."
+
+msgid "Gobernar con el Congreso"
+msgstr "Governing with Congress"
+
+msgid "Termina un mandato de la República parlamentaria (1891-1924)."
+msgstr "Finish a term of the Parliamentary Republic (1891-1924)."
+
+msgid "Sin ruido de sables"
+msgstr "No rattling of sabres"
+
+msgid "Gobierna como Alessandri y evita el golpe de septiembre de 1924."
+msgstr "Govern as Alessandri and avoid the September 1924 coup."
+
+msgid "Termina un mandato entre 1932 y 1958."
+msgstr "Finish a term between 1932 and 1958."
+
+msgid "Estabilizar y reformar"
+msgstr "Stabilize and reform"
+
+msgid "Termina el mandato de Alessandri (1958) o de Frei (1964)."
+msgstr "Finish the term of Alessandri (1958) or Frei (1964)."
+
+msgid "La democracia sigue"
+msgstr "Democracy goes on"
+
+msgid "Gobierna como Allende y evita el golpe del 11 de septiembre de 1973."
+msgstr "Govern as Allende and avoid the coup of 11 September 1973."
+
+msgid "Transición con respaldo"
+msgstr "Transition with support"
+
+msgid "Termina el gobierno de Aylwin (1990-1994) con al menos 50 puntos de aprobación."
+msgstr "Finish Aylwin's government (1990-1994) with at least 50 approval points."

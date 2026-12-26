@@ -155,6 +155,8 @@ func _partida(datos: Dictionary) -> void:
 	for id in ["esc_mejor", "esc_respaldo", "esc_mandato", "esc_directo"]:
 		_check(cond.has(id) and bool(cond[id].get("celebra", false)), "«%s» está marcado como celebración" % id)
 		_check(not LogrosEscenario.cumple(mc, cond.get(id, {})), "jugando como la Junta no se da «%s»" % id)
+	for l in LogrosEscenario.catalogo():
+		_check(not String(l["id"]).begins_with("esc_ep_") or not LogrosEscenario.cumple(mc, l["condicion"]), "jugando como la Junta no se da «%s» (R25)" % l["id"])
 	_check(LogrosEscenario.cumple(mc0, cond["esc_mejor"]), "sin el campo, el mismo modo sí daría «Mejor que el original» (la regla es la legitimidad)")
 	_check(not LogrosEscenario.revisar(mc, "2026-12-22").has("esc_mejor"), "revisar no suma «Mejor que el original» en el régimen")
 	# final sobrio

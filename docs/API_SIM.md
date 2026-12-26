@@ -2430,6 +2430,8 @@
 - `aviso_texto(id: String, titulo: String, descripcion: String) -> void` — Aviso menor con el título y el texto ya armados (SillasTC, TomaRazon).
 - `al_dictar(carta: Dictionary, escala: float, region: String, obra: bool, riesgo: bool) -> bool` — MotorCartas, antes de dictar una carta sin ley ni propuesta: una obra puede ir al Tribunal Ambiental (rige igual) y un decreto con
 - `encolar(ev: Dictionary) -> void` — Un evento con decisión de un nombrado (NombramientosSenado).
+- `cola() -> Array[Dictionary]` — Copia de los avisos y eventos que esperan entregarse esta semana (para la instantánea).
+- `recuperar_cola(ev: Array) -> void` — La cola de la instantánea, al restaurar (Instantanea.restaurar).
 - `eventos_semana() -> Array[Dictionary]` — Avisos y eventos de la semana; se entregan una vez.
 - `jefe(cid: String) -> Dictionary` — Quien nombraste en un cargo de quina ({} si nadie): {id, nombre, cargo, sem, perfil, indep, cerc, merito, c, rem}.
 - `huella_fiscal() -> Dictionary` — Cómo cambia el Fiscal Nacional que nombraste los casos de corrupción: {acierto, semanas, escala} (ceros sin nombrado o neutro).
