@@ -1737,6 +1737,13 @@
   {"id": "ley_18695_concejo_listas", "institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "Ley 18.695 Orgánica Constitucional de Municipalidades: el concejo tiene 6, 8 o 10 concejales según los electores de la comuna y se elige por listas con cifra repartidora (D'Hondt) (modo carrera, §R15 fase 3). Por contrastar: bcn.cl no estuvo al alcance del agente el 22-dic-2026", "url": "https://www.bcn.cl/leychile/navegar?idNorma=251693", "fecha_corte": "2026-12-22", "vigencia_dias": 730, "es_ilustrativa": false, "verificado_contra_texto": false},
   {"id": "ds66_2025_catastrofe", "institucion": "Diario Oficial de la República de Chile", "titulo": "Decreto 66 (25-feb-2025, Interior y Seguridad Pública): declara estado de excepción constitucional de catástrofe de Arica y Parinacota a Los Lagos por la falla del Sistema Eléctrico Nacional", "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2025/02/25/44084-B/01/2616293.pdf", "fecha_corte": "2026-12-22", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-22"},
   {"id": "mop_d24_2022_escasez", "institucion": "Diario Oficial de la República de Chile", "titulo": "Decreto 24 (24-feb-2022, publicado el 19-abr-2022, Obras Públicas): declara zona de escasez hídrica a la comuna de Alhué, Región Metropolitana", "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2022/04/19/43231/01/2115022.pdf", "fecha_corte": "2026-12-22", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-22"},
+  {"id": "inst_cmf_art9_iura", "institucion": "iura.cl (copia de la ley)", "titulo": "Ley N.º 21.000, crea la Comisión para el Mercado Financiero, art. 9 (copia en iura.cl; Ley Chile no abrió)", "url": "https://iura.cl/21000/9", "fecha_corte": "2026-12-24", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-24"},
+  {"id": "inst_defensorianinez_art10_uchile", "institucion": "Facultad de Derecho, Universidad de Chile (copia de la ley)", "titulo": "Ley N.º 21.067, crea la Defensoría de los Derechos de la Niñez, art. 10 (copia en PDF; Ley Chile no abrió)", "url": "https://derecho.uchile.cl/dam/jcr:15ddf53a-2599-48d0-8f58-66c584ebe1ad/ley_21067.pdf", "fecha_corte": "2026-12-24", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-24"},
+  {"id": "inst_consejoadp_serviciocivil", "institucion": "Servicio Civil (copia de la ley)", "titulo": "Ley N.º 19.882, Alta Dirección Pública, arts. cuadragésimo tercero y cuadragésimo quinto (texto posterior a la reforma, en PDF)", "url": "https://www.serviciocivil.cl/wp-content/uploads/2017/06/Ley-19-882-POST-REFORMA.pdf", "fecha_corte": "2026-12-24", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-24"},
+  {"id": "cpr_art78_iura", "institucion": "iura.cl (copia de la Constitución)", "titulo": "Constitución Política de la República, art. 78 (quina de la Corte Suprema, cupos de carrera y externos, rechazo del Senado) y art. 85 (Fiscal Nacional)", "url": "https://iura.cl/cpr/78", "fecha_corte": "2026-12-24", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-24"},
+  {"id": "ley20600_art2_iura", "institucion": "iura.cl (copia de la ley)", "titulo": "Ley N.º 20.600, crea los Tribunales Ambientales, art. 2.º (integración y nombramiento)", "url": "https://iura.cl/20600/2", "fecha_corte": "2026-12-24", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-24"},
+  {"id": "inst_cfa_hacienda", "institucion": "Ministerio de Hacienda", "titulo": "Ministro de Hacienda destaca aprobación de integrantes de nuevo Consejo Fiscal (Ley N.º 21.148; quórum del Senado sin verificar)", "url": "https://www.hacienda.cl/noticias-y-eventos/noticias/ministro-de-hacienda-destaca-aprobacion-de-integrantes-de-nuevo-consejo-fiscal", "fecha_corte": "2026-12-24", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": false},
+  {"id": "inst_tdlc_bcentral", "institucion": "Banco Central de Chile", "titulo": "El Banco Central designa ministros del Tribunal de Defensa de la Libre Competencia (DL 211, art. 6.º; ternas sin verificar)", "url": "https://www.bcentral.cl/contenido/-/detalle/bcch-designa-ministros-tdlc", "fecha_corte": "2026-12-24", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": false},
   {
     "id": "bcch_ccnn_2025",
     "institucion": "Banco Central de Chile",
@@ -1957,6 +1964,27 @@
     "nota": "Prensa: el informe oficial no se pudo leer directamente."
   },
   {
+    "id": "ley_18050",
+    "institucion": "Biblioteca del Congreso Nacional (BCN Ley Chile)",
+    "titulo": "Ley 18.050: normas generales para conceder indultos particulares",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=29477",
+    "fecha_corte": "2026-12-24",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": false,
+    "fecha_consulta": "2026-12-24"
+  },
+  {
+    "id": "decreto_1542_indultos",
+    "institucion": "Biblioteca del Congreso Nacional (BCN Ley Chile)",
+    "titulo": "Decreto 1.542 de Justicia: reglamento sobre indultos particulares",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=18047",
+    "fecha_corte": "2026-12-24",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": false
+  },
+  {
     "id": "mds_casen_2024_multidimensional",
     "institucion": "Ministerio de Desarrollo Social y Familia",
     "titulo": "Pobreza multidimensional en Chile, encuesta Casen 2024",
@@ -2024,6 +2052,66 @@
     "url": "https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2025/08/18/un-75-4-de-las-personas-particip%C3%B3-en-actividades-culturales-al-menos-una-vez-durante-los-%C3%BAltimos-doce-meses",
     "fecha_corte": "2025-08-18",
     "vigencia_dias": 1095,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-24"
+  },
+  {
+    "id": "enafyd_2024",
+    "institucion": "Ministerio del Deporte y Ministerio de Salud",
+    "titulo": "Encuesta Nacional de Actividad Física y Deporte 2024",
+    "url": "https://www.minsal.cl/gobierno-presenta-resultados-de-la-encuesta-nacional-de-actividad-fisica-y-deporte-2024-y-anuncia-medidas-para-promover-la-actividad-fisica/",
+    "fecha_corte": "2025-05-12",
+    "vigencia_dias": 1095,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-24"
+  },
+  {
+    "id": "ine_gasto_id_2024",
+    "institucion": "Instituto Nacional de Estadísticas (INE)",
+    "titulo": "Gasto y personal en investigación y desarrollo: gasto en I+D como porcentaje del PIB, 2024 (dato preliminar)",
+    "url": "https://www.ine.gob.cl/estadisticas/economia/ciencia-y-tecnologia/gasto-y-personal-en-investigacion-y-desarrollo",
+    "fecha_corte": "2026-12-24",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-24"
+  },
+  {
+    "id": "eclipsewise_2027",
+    "institucion": "EclipseWise",
+    "titulo": "Eclipse anular de Sol del 6 de febrero de 2027",
+    "url": "https://eclipsewise.com/solar/SEprime/2001-2100/SE2027Feb06Aprime.html",
+    "fecha_corte": "2026-12-24",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-24"
+  },
+  {
+    "id": "special_olympics_2027",
+    "institucion": "Special Olympics",
+    "titulo": "Juegos Mundiales de Olimpiadas Especiales Santiago 2027: 16 al 24 de octubre, más de 6.000 deportistas de más de 170 países",
+    "url": "https://www.specialolympics.org/about/press-releases/the-500-day-countdown-begins-for-special-olympics-world-games-santiago-2027",
+    "fecha_corte": "2026-12-24",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-24"
+  },
+  {
+    "id": "buchmesse_2027",
+    "institucion": "Frankfurter Buchmesse",
+    "titulo": "Feria del Libro de Frankfurt 2027 (6 al 10 de octubre): Chile, país invitado de honor",
+    "url": "https://buchmesse.de/en/highlights/guest-honour/preview",
+    "fecha_corte": "2026-12-24",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-24"
+  },
+  {
+    "id": "eso_elt_2029",
+    "institucion": "Observatorio Europeo Austral (ESO)",
+    "titulo": "Calendario del ELT: primeras observaciones de prueba en 2029",
+    "url": "https://elt.eso.org/about/timeline/",
+    "fecha_corte": "2026-12-24",
+    "vigencia_dias": 730,
     "es_ilustrativa": false,
     "fecha_consulta": "2026-12-24"
   }

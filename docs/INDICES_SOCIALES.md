@@ -8,7 +8,7 @@ Código: `sim/motor_indices.gd` (motor, `motor.mod.indices`), `sim/indices_vista
 Datos: `data/leyes.json › indices_sociales`, `data/indicadores_reales.json`, `data/fuentes.json`. Prueba: `tests/test_indices_sociales.gd`.
 Medición con bots: `godot --headless --path . -s tools/medir_indices.gd -- 4`.
 
-## Los ocho índices
+## Los diez índices
 
 Cada uno parte de la última cifra oficial, leída en la fuente el 24-dic-2026. Si una cifra no se pudo comprobar, el índice no entró.
 
@@ -22,20 +22,23 @@ Cada uno parte de la última cifra oficial, leída en la fuente el 24-dic-2026. 
 | `inseguridad` | Personas que creen que la delincuencia subió en el país | 82,9 % (2025; 4,8 puntos menos que 2024) | ENUSC 2025 | bajo | social |
 | `confianza_gobierno` | Personas con mucha o bastante confianza en el Gobierno | 17 % (oct-nov 2026; 28 % en abr-may) | CEP, Encuesta N° 97, 1-dic-2026 (cifra leída en la nota de Emol del mismo día: la página del CEP la muestra como imagen) | alto | social |
 | `participacion_cultural` | Personas de 15 años o más (zonas urbanas) que fueron al menos una vez al año a una actividad cultural | 75,4 % (2024) | INE y MINCAP, Encuesta Nacional de Participación Cultural y Comportamiento Lector 2024, 18-ago-2025 | alto | cultural |
+| `actividad_fisica` | Personas de 18 años o más físicamente activas (docs/VITRINA.md) | 44,9 % (2024) | Mindep y Minsal, Encuesta Nacional de Actividad Física y Deporte 2024, 12-may-2025 | alto | social |
+| `gasto_id` | Gasto en investigación y desarrollo como parte del PIB (docs/VITRINA.md) | 0,38 % (2024, preliminar) | INE, Gasto y personal en I+D, consultado el 24-dic-2026 | alto | cultural |
 
 Las cifras de la economía que ya existían (pobreza por ingresos, desempleo, listas de espera, Simce, homicidios y las demás) siguen con su
 fuente en `data/indicadores_reales.json` (PR #280) y se muestran en el mismo apartado.
 
 ## Contrato con el informe del legado (`sim/bitacora_legado.gd`, PR #278)
 
-1. **Valores en vivo:** `estado.extra["indices_sociales"] = {id: valor}` con los ocho ids de arriba. Solo existe si la partida los calcula
+1. **Valores en vivo:** `estado.extra["indices_sociales"] = {id: valor}` con los ids de arriba (los ocho del principio más `actividad_fisica` y `gasto_id`, 24-dic-2026). Solo existe si la partida los calcula
    (no en un gobierno de época): si falta, el informe no los muestra.
 2. **Catálogo:** `data/indicadores_reales.json › indicadores › <id>` trae `nombre`, `unidad`, `mejor` («alto» o «bajo»), `area` («social»,
    «cultural» o «economico»), `mide`, `dato` y `fuente` (`fuentes.json#…`, con `fecha_corte`). `tools/validar_indicadores_reales.py`
    comprueba que coincidan con `leyes.json` y que el inicial sea la cifra que cita el texto.
 3. **Qué decisiones los movieron:** las cartas mueven los índices por su **categoría** (no por un efecto en cada carta). Para cada carta jugada,
-   `motor.mod.indices.efectos_carta(categoria, es_ley)` devuelve `[{"ind": id, "delta": x}]` con el mismo formato de los efectos del catálogo
-   (el impulso total; llega con rezago y se desgasta). Los eventos que los mueven están en `indices_sociales › familias_evento` y `› eventos`.
+   `motor.mod.indices.efectos_carta(categoria, es_ley, area = "")` devuelve `[{"ind": id, "delta": x}]` con el mismo formato de los efectos del catálogo
+   (el impulso total; llega con rezago y se desgasta). Con el `area` de una carta de deporte, ciencia o cultura incluye lo de su área
+   (`vitrina › indices_por_area`, docs/VITRINA.md); sin `area`, lo de siempre. Los eventos que los mueven están en `indices_sociales › familias_evento` y `› eventos`.
 
 ## Cómo los mueve el juego
 
