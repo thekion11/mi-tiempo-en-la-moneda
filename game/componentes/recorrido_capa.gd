@@ -1,0 +1,182 @@
+class_name RecorridoCapa
+extends Control
+## Letreros de la inauguración de una línea, en 2D sobre RecorridoObra3D: nombre de cada estación cuando la línea llega (con sus
+## combinaciones y el dibujo de sus baños), número de las líneas de Metro, nombre de las líneas del jugador ya abiertas, comunas,
+## y arriba el título y abajo la ficha, sobre un fondo para que se lean encima de las líneas. Nunca se salen de la pantalla.
+
+const MARGEN := 10.0
+const TAM_ESTACION := 12
+const TAM_COMBINA := 11
+const TAM_COMUNA := 12
+const TAM_TITULO := 19
+const TAM_SUBTITULO := 13
+const TAM_FICHA := 12
+
+var mapa: RecorridoObra3D
+var _ocupado: Array[Rect2] = []
+
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+func _process(_d: float) -> void:
+	queue_redraw()
+
+
+func _local(p: Vector3) -> Vector2:
+	var g := mapa.pantalla(p)
+	return Vector2.INF if g == Vector2.INF else get_global_transform().affine_inverse() * g
+
+
+func _libre(r: Rect2) -> bool:
+	for o in _ocupado:
+		if o.intersects(r):
+			return false
+	return true
+
+
+func _caja(r: Rect2, fondo: Color, borde: Color = Color.TRANSPARENT, radio := 5) -> void:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = fondo
+	sb.set_corner_radius_all(radio)
+	if borde.a > 0.0:
+		sb.border_color = borde
+		sb.border_width_left = 4
+	draw_style_box(sb, r)
+
+
+func _persona(pie: Vector2, falda: bool, c: Color) -> void:
+	## Pictograma de baño: cabeza y cuerpo (con falda o sin ella), de 12 px de alto.
+	draw_circle(pie + Vector2(0, -10.5), 2.1, c)
+	if falda:
+		draw_colored_polygon(PackedVector2Array([pie + Vector2(0, -8.0), pie + Vector2(-3.4, -2.0), pie + Vector2(3.4, -2.0)]), c)
+		draw_rect(Rect2(pie + Vector2(-1.8, -2.0), Vector2(3.6, 2.0)), c)
+	else:
+		draw_rect(Rect2(pie + Vector2(-2.0, -8.0), Vector2(4.0, 8.0)), c)
+
+
+func _icono_banos(r: Rect2, tipo: int) -> float:
+	## 0, universales: mujer y hombre en un mismo recuadro (un baño para todos). 1, tradicionales: un recuadro para cada uno.
+	## 2, postergados: nada. Devuelve el ancho usado.
+	if tipo == 0:
+		var rc := Rect2(r.position, Vector2(22.0, 16.0))
+		_caja(rc, Tema.TINTA, Color.TRANSPARENT, 3)
+		_persona(rc.position + Vector2(7.0, 14.5), true, Tema.CREMA)
+		_persona(rc.position + Vector2(15.0, 14.5), false, Tema.CREMA)
+		return rc.size.x
+	var a := Rect2(r.position, Vector2(13.0, 16.0))
+	var b := Rect2(r.position + Vector2(15.0, 0), Vector2(13.0, 16.0))
+	_caja(a, Tema.TINTA, Color.TRANSPARENT, 3)
+	_caja(b, Tema.TINTA, Color.TRANSPARENT, 3)
+	_persona(a.position + Vector2(6.5, 14.5), true, Tema.CREMA)
+	_persona(b.position + Vector2(6.5, 14.5), false, Tema.CREMA)
+	return 28.0
+
+
+func _draw() -> void:
+	if mapa == null:
+		return
+	_ocupado.clear()
+	var f := get_theme_default_font()
+	var alto_titulo := _titulo(f)
+	var alto_ficha := _ficha(f) if mapa.mostrar_ficha else 0.0
+	var zona := Rect2(MARGEN, alto_titulo + 4.0, size.x - 2.0 * MARGEN, size.y - alto_titulo - alto_ficha - 8.0)
+	for r in mapa.rotulos:
+		if r["visible"] and r["tipo"] == "estacion":
+			_estacion(f, r, zona)
+	for r in mapa.rotulos:
+		if r["visible"] and r["tipo"] in ["linea", "previa"]:
+			_linea(f, r, zona)
+	for r in mapa.rotulos:
+		if r["visible"] and r["tipo"] == "comuna":
+			var p := _local(r["p"])
+			var w := f.get_string_size(r["texto"], HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_COMUNA).x
+			var rc := Rect2(p - Vector2(w * 0.5, TAM_COMUNA), Vector2(w, TAM_COMUNA + 3))
+			if p != Vector2.INF and zona.encloses(rc) and _libre(rc):
+				draw_string(f, rc.position + Vector2(0, TAM_COMUNA), r["texto"], HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_COMUNA, Color(Tema.GRIS_CLARO, 0.85))
+				_ocupado.append(rc)
+
+
+func _insignia(f: Font, pos: Vector2, texto: String, color: Color) -> float:
+	## Círculo (o píldora) del color de una línea con su número; devuelve el ancho usado.
+	var w := maxf(f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_COMBINA).x, 9.0)
+	var rc := Rect2(pos, Vector2(w + 9.0, 17.0))
+	_caja(rc, color, Color.TRANSPARENT, 9)
+	var claro := color.get_luminance() > 0.55
+	draw_string(f, pos + Vector2(4.5 + (w - f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_COMBINA).x) * 0.5, 13.0), texto,
+			HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_COMBINA, Tema.TINTA if claro else Tema.TEXTO)
+	return rc.size.x
+
+
+func _estacion(f: Font, r: Dictionary, zona: Rect2) -> void:
+	var p := _local(r["p"])
+	if p == Vector2.INF or not zona.grow(40.0).has_point(p):
+		return
+	var texto: String = r["texto"]
+	var combina: Array = r.get("combina", [])
+	var con_banos := int(r.get("banos", -1)) in [0, 1]
+	var w_comb := 0.0
+	for c in combina:
+		w_comb += maxf(f.get_string_size(String(c["texto"]), HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_COMBINA).x, 9.0) + 12.0
+	var w := maxf(f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_ESTACION).x, w_comb)
+	var h := TAM_ESTACION + 9.0 + (20.0 if not combina.is_empty() else 0.0)
+	var caja_w := w + 16.0 + (34.0 if con_banos else 0.0)
+	var rc := Rect2(p + Vector2(12, -h * 0.5), Vector2(caja_w, h))
+	if rc.end.x > zona.end.x:
+		rc.position.x = p.x - 12.0 - caja_w  # al otro lado del punto si no cabe
+	rc.position = rc.position.clamp(zona.position, zona.end - rc.size)
+	for _i in range(6):
+		if _libre(rc):
+			break
+		rc.position.y = minf(rc.position.y + h + 3.0, zona.end.y - h)
+	draw_line(p, rc.position + Vector2(0 if rc.position.x > p.x else rc.size.x, h * 0.5), Color(Tema.TINTA, 0.5), 1.0)
+	_caja(rc, Color(Tema.CREMA, 0.95), r["color"])
+	draw_string(f, rc.position + Vector2(9, TAM_ESTACION + 3), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_ESTACION, Tema.TINTA)
+	var x := rc.position.x + 9.0
+	for c in combina:
+		x += _insignia(f, Vector2(x, rc.position.y + TAM_ESTACION + 7.0), String(c["texto"]), c["color"]) + 3.0
+	if con_banos:
+		_icono_banos(Rect2(rc.end.x - 32.0, rc.position.y + 3.0, 28.0, 16.0), int(r["banos"]))
+	_ocupado.append(rc)
+
+
+func _linea(f: Font, r: Dictionary, zona: Rect2) -> void:
+	## Número de una línea de Metro en un círculo de su color, o el nombre de una línea del jugador ya abierta.
+	var p := _local(r["p"])
+	if p == Vector2.INF or not zona.has_point(p):
+		return
+	var texto: String = r["texto"]
+	var w := maxf(f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_COMBINA).x, 9.0) + 9.0
+	var rc := Rect2(p - Vector2(w * 0.5, 8.5), Vector2(w, 17.0))
+	if not _libre(rc):
+		return
+	_insignia(f, rc.position, texto, r["color"])
+	_ocupado.append(rc)
+
+
+func _titulo(f: Font) -> float:
+	var h := 16.0 + TAM_TITULO + (TAM_SUBTITULO + 6.0 if mapa.subtitulo != "" else 0.0)
+	var rc := Rect2(MARGEN, MARGEN, size.x - 2.0 * MARGEN, h)
+	_caja(rc, Color(Tema.CREMA, 0.94), mapa.color_linea)
+	draw_string(f, rc.position + Vector2(12, 8 + TAM_TITULO), mapa.titulo, HORIZONTAL_ALIGNMENT_LEFT, rc.size.x - 20.0, TAM_TITULO, Tema.TINTA)
+	if mapa.subtitulo != "":
+		draw_string(f, rc.position + Vector2(12, 12 + TAM_TITULO + TAM_SUBTITULO), mapa.subtitulo, HORIZONTAL_ALIGNMENT_LEFT, rc.size.x - 20.0, TAM_SUBTITULO, Tema.GRIS_CLARO)
+	_ocupado.append(rc)
+	return rc.end.y
+
+
+func _ficha(f: Font) -> float:
+	if mapa.ficha.is_empty():
+		return 0.0
+	var h := 14.0 + mapa.ficha.size() * (TAM_FICHA + 6.0)
+	var rc := Rect2(MARGEN, size.y - MARGEN - h, size.x - 2.0 * MARGEN, h)
+	_caja(rc, Color(Tema.CREMA, 0.94), mapa.color_linea)
+	for i in range(mapa.ficha.size()):
+		var y := rc.position.y + 8.0 + TAM_FICHA + i * (TAM_FICHA + 6.0)
+		var x := rc.position.x + 12.0
+		if i == mapa.ficha.size() - 1 and mapa.banos in [0, 1]:
+			x += _icono_banos(Rect2(x, y - TAM_FICHA - 1.0, 28.0, 16.0), mapa.banos) + 6.0
+		draw_string(f, Vector2(x, y), mapa.ficha[i], HORIZONTAL_ALIGNMENT_LEFT, rc.end.x - x - 8.0, TAM_FICHA, Tema.TINTA)
+	_ocupado.append(rc)
+	return size.y - rc.position.y + MARGEN

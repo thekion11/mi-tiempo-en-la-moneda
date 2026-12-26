@@ -1,255 +1,297 @@
 class_name RecorridoObra3D
-extends ComiteMapa3D
+extends RecorridoMapa3D
 ## Recorrido de inauguración de una línea hecha por el jugador (dueño, 26-dic-2026: «este modelo será el único de la inauguración,
 ## pero la idea es que se construya en base a lo real hecho por el usuario»: su trazado, los nombres de sus estaciones, los baños,
 ## el tipo de obra y el presupuesto, y las líneas ya inauguradas se ven en las siguientes). Estilo tomado del video de la Línea 9
-## de Metro que mandó el dueño (sin copiar imágenes, marcas ni música): mapa claro sin edificios, calles grises, líneas existentes
-## como cintas de color con estaciones cilíndricas, la línea nueva que crece mientras la cámara la sigue y, al final, la vista entera.
+## que mandó el dueño (sin copiar imágenes, marcas ni música): mapa claro con relieve, parques y comunas, líneas existentes con su
+## número, la línea nueva que crece mientras la cámara la sigue y, al final, la vista entera con un tren que la recorre.
 ## No reemplaza ComiteMapa3D (el mapa de lo construido sigue igual): solo cambia lo que se dibuja en esta vista. Solo presentación.
+## Los letreros (estaciones, números de línea, comunas, título y ficha) los dibuja RecorridoCapa encima, en 2D.
 
-const ALTURA_VUELO := 24.0  # unidades 3D sobre el trazado (con el relieve exagerado ×1,8)
+const ALTURA_VUELO := 24.0  # unidades 3D sobre el trazado (1 unidad = 100 m; relieve ×1,8)
 const ATRAS := 16.0  # la cámara va detrás del punto de la línea que mira
-const ADELANTE := 0.05  # fracción del recorrido que la cámara mira por delante
-const T_ENTRADA := 0.13  # parte del tiempo en bajar desde la vista de la ciudad a la primera estación
-const T_SALIDA := 0.84  # desde aquí, la cámara sube y se aleja para ver la línea entera
+const ADELANTE := 0.05  # fracción del recorrido que la cámara mira (y que la línea va dibujada) por delante
+const T_ENTRADA := 0.11  # ritmo del video de referencia (37 s): ~4 s de ciudad y bajada, ~25 s siguiendo la línea, ~8 s de vista final
+const T_SALIDA := 0.78  # desde aquí la cámara sube a la vista entera
+const T_TREN := 0.84  # desde aquí un tren recorre la línea, ya terminada
 const ALTO_VIADUCTO := 3.0  # exagerado, como el relieve, para que el viaducto se note desde arriba
 const FOV := 58.0  # más abierto que el mapa del Comité (36): en pantalla vertical, 36 deja ver muy poco a los lados
-const CERCA_COMBINACION := 0.004  # distancia (normalizada, ~100 m) bajo la cual una estación nueva combina con una existente
-const COLORES_JUGADOR: Array[Color] = [Tema.ROJO, Tema.ORO, Tema.SUBE, Tema.CELESTE]  # paleta congelada; la primera es la del Comité
+const CERCA_COMBINACION := 0.004  # ~100 m: bajo esto una estación nueva combina con una existente
 
-var _camino: Array[Vector3] = []
+var titulo := ""
+var subtitulo := ""
+var color_linea := Color.WHITE
+var ficha: Array[String] = []
+var banos := -1
+var mostrar_ficha := false
+var al_terminar: Callable
+
+var _camino: Array[Vector3] = []  # recorrido principal (sin ida y vuelta), ya separado de las líneas con que corre junto
 var _largos: Array[float] = []
 var _segmentos: MultiMesh
+var _uniones: MultiMesh
 var _n_seg := 0
-var _estaciones_nuevas: Array[Dictionary] = []  # {s, nodo, rotulo}
+var _ramales: Array[Dictionary] = []  # {s, nodo, puntos}
+var _estaciones_nuevas: Array[Dictionary] = []  # {s, rotulo, i, mm}
+var _tren: Array[MeshInstance3D] = []
 var _t := 0.0
-var _altura := ALTURA_VUELO
-var _duracion := 30.0
+var _duracion := 37.0
 var _corriendo := false
+var _altura := ALTURA_VUELO
 var _vista_ciudad_pos: Vector3
 var _vista_ciudad_mira: Vector3
 var _vista_final_pos: Vector3
 var _vista_final_mira: Vector3
-var al_terminar: Callable
 
 
-func _tramo(a: Vector3, b: Vector3, ancho: float, alto: float) -> Transform3D:
-	## Igual que en ComiteMapa3D, pero escalando en los ejes del propio tramo (scaled_local): con scaled, que escala en los ejes
-	## del mundo, un tramo en diagonal queda torcido como un rombo y la línea se ve cortada en pedazos.
-	var dir := b - a
-	if dir.length() < 0.0005:
-		return Transform3D(Basis().scaled(Vector3(0.0001, 0.0001, 0.0001)), a)
-	return Transform3D(Basis.looking_at(dir.normalized(), Vector3.UP).scaled_local(Vector3(ancho, alto, dir.length())), (a + b) * 0.5)
-
-
-static func color_de(indice: int) -> Color:
-	return COLORES_JUGADOR[indice % COLORES_JUGADOR.size()]
-
-
-func _construir(ventana: Rect2) -> void:
-	## Mapa claro: terreno, calles, río y Metro existente, sin edificios (estilo del video de referencia).
-	if _escena != null:
-		_escena.queue_free()
-	_escena = Node3D.new()
-	_raiz.add_child(_escena)
-	_ventana = ventana
-	_centro = ventana.get_center()
-	_base_m = UrbanoBase.elevacion_m(_centro.x, _centro.y)
-	var d := UrbanoBase.datos()
-	var dim_km := maxf(ventana.size.x * REAL_W_M, ventana.size.y * REAL_H_M) / 1000.0
-	_lod = clampf(dim_km / 6.0, 1.0, 2.0)
-	var piso := _terreno()
-	piso.material_override = _material(Tema.FONDO_CLARO)
-	_escena.add_child(piso)
-	var calles: Array[Transform3D] = []
-	var max_cl := 3 if dim_km <= 8.0 else 2
-	for k in d.get("calles", []):
-		if int(k["c"]) > max_cl:
-			continue
-		var pl: Array = k["p"]
-		for i in range(pl.size() - 1):
-			if _en_ventana(pl[i]) or _en_ventana(pl[i + 1]):
-				calles.append(_tramo(_pos(pl[i], 0.04), _pos(pl[i + 1], 0.04), 0.16 * _lod, 0.02))
-	_escena.add_child(_multi(calles, _material(Tema.BORDE_CLARO), [], true))
-	var rio: Array[Transform3D] = []
-	for pl in d.get("rio", []):
-		for i in range(pl.size() - 1):
-			if _en_ventana(pl[i]) or _en_ventana(pl[i + 1]):
-				rio.append(_tramo(_pos(pl[i], 0.05), _pos(pl[i + 1], 0.05), 0.5 * _lod, 0.04))
-	_escena.add_child(_multi(rio, _material(Tema.CELESTE.lightened(0.35)), [], true))
-	var metro: Array[Transform3D] = []
-	var col_m: Array[Color] = []
-	for l in d.get("metro", []):
-		for via in l["vias"]:
-			for i in range(via.size() - 1):
-				if _en_ventana(via[i]) or _en_ventana(via[i + 1]):
-					metro.append(_tramo(_pos(via[i], 0.12), _pos(via[i + 1], 0.12), 0.45 * _lod, 0.12))
-					col_m.append(Color(String(l["color"])))
-	_escena.add_child(_multi(metro, _material(Color.WHITE, 0.0, true), col_m))
-	var est: Array[Transform3D] = []
-	for e in d.get("estaciones", []):
-		if _en_ventana(e["p"]):
-			est.append(Transform3D(Basis().scaled(Vector3(0.55, 0.22, 0.55) * _lod), _pos(e["p"], 0.3)))
-	_escena.add_child(_multi(est, _material(Tema.CREMA)))
-	_distancia = maxf(ventana.size.x * REAL_W_M, ventana.size.y * REAL_H_M) / M_POR_U * 1.05
-
-
-func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array = [], duracion := 30.0) -> void:
-	## linea: registro de EstadoSimulacion.lineas_jugador (trazado, estaciones, nombres_estaciones). previas: líneas del jugador ya
-	## inauguradas, con su color ({linea, color}): se dibujan quietas, como parte de la ciudad.
+func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array = [], info: Dictionary = {}, duracion := 37.0) -> void:
+	## linea: registro de EstadoSimulacion.lineas_jugador (trazado, estaciones, nombres_estaciones, nombre). previas: líneas del
+	## jugador ya inauguradas ({linea, color}), que se dibujan quietas. info: {subtitulo, ficha: Array[String], banos: int}.
 	_auto = false
 	_duracion = duracion
 	_cam.fov = FOV
 	for we in _vp.find_children("*", "WorldEnvironment", true, false):
-		(we as WorldEnvironment).environment.background_color = Tema.FONDO_CLARO  # el cielo, si asoma en un giro, del color del mapa
+		(we as WorldEnvironment).environment.background_color = Tema.FONDO_CLARO  # si el cielo asoma en un giro, del color del mapa
 	var traz: Array = linea.get("trazado", [])
 	if traz.size() < 2:
 		return
-	var mn := Vector2(1, 1)
-	var mx := Vector2.ZERO
+	titulo = String(linea.get("nombre", ""))
+	subtitulo = String(info.get("subtitulo", ""))
+	ficha.assign(info.get("ficha", []))
+	banos = int(info.get("banos", -1))
+	color_linea = color
+	rotulos.clear()
 	var puntos: Array = traz.duplicate()
 	for pv in previas:
 		puntos.append_array(pv["linea"].get("trazado", []))
+	var mn := Vector2(1, 1)
+	var mx := Vector2.ZERO
 	for q in puntos:
 		mn = mn.min(Vector2(q[0], q[1]))
 		mx = mx.max(Vector2(q[0], q[1]))
-	var lado_m := maxf((mx.x - mn.x) * REAL_W_M, (mx.y - mn.y) * REAL_H_M) * 1.35 + 3500.0
+	var lado_m := maxf((mx.x - mn.x) * REAL_W_M, (mx.y - mn.y) * REAL_H_M) * 1.9 + 4000.0  # que el mapa llene también la vista final
 	var tam := Vector2(lado_m / REAL_W_M, lado_m / REAL_H_M)
 	_construir(Rect2((mn + mx) * 0.5 - tam * 0.5, tam).intersection(Rect2(0, 0, 1, 1)))
 	for h in _trazado_nodo.get_children():
 		h.queue_free()
-	for p in previas:
-		_linea_quieta(p["linea"], p["color"])
+	var otras: Array[Vector3] = _metro_cerca.duplicate()
+	for pv in previas:
+		otras.append_array(_linea_quieta(pv["linea"], pv["color"]))
 	var alto := ALTO_VIADUCTO if elevada else 0.22
 	_altura = ALTURA_VUELO * (0.5 if elevada else 1.0)  # el viaducto se ve de más cerca y más de lado, para que se noten los pilares
+	var partes := RecorridoTrazado.sin_ida_y_vuelta(traz)
+	var base: Array[Vector3] = []
+	var prin: Array = partes["principal"]
+	var indice_prin: Array[int] = []  # dónde quedó cada punto original del recorrido principal entre los puntos densificados
+	for k in range(prin.size()):  # puntos cada ~50 m: la separación y el relieve se aplican también a mitad de cada tramo
+		var a := _pos(prin[k], alto)
+		if k > 0:
+			var prev := base[-1]
+			var pasos := ceili(prev.distance_to(a) / 0.5)
+			for j in range(1, pasos):
+				var u := float(j) / pasos
+				var q := [lerpf(float(prin[k - 1][0]), float(prin[k][0]), u), lerpf(float(prin[k - 1][1]), float(prin[k][1]), u)]
+				base.append(_pos(q, alto))
+		indice_prin.append(base.size())
+		base.append(a)
+	var corr := RecorridoTrazado.separacion(base, otras, (ANCHO_EXISTENTE + ANCHO_NUEVA) * 0.6 * _lod, (ANCHO_EXISTENTE + ANCHO_NUEVA) * 0.62 * _lod)
 	_camino.clear()
 	_largos.clear()
 	var acum := 0.0
-	for k in range(traz.size()):
-		var p := _pos(traz[k], alto)
+	for k in range(base.size()):
+		var p := base[k] + corr[k]
 		if k > 0:
 			acum += p.distance_to(_camino[k - 1])
 		_camino.append(p)
 		_largos.append(acum)
+	var ancho := ANCHO_NUEVA * _lod
+	var grueso := 0.25 * _lod if elevada else 0.02
+	var mat := _material(color, 0.25)
 	var tramos: Array[Transform3D] = []
-	for k in range(traz.size() - 1):
-		tramos.append(_tramo(_camino[k], _camino[k + 1], 0.42 * _lod, 0.25 * _lod))
-	var mm_nodo := _multi(tramos, _material(color, 0.25), [], not elevada)  # subterránea: cinta plana como las demás; viaducto: con alto
-	_segmentos = mm_nodo.multimesh
+	for k in range(_camino.size() - 1):
+		tramos.append(_tramo(_camino[k], _camino[k + 1], ancho, grueso))
+	var nodo_seg := _multi(tramos, mat, [], not elevada)  # subterránea: cinta plana como las demás; viaducto: con alto
+	_segmentos = nodo_seg.multimesh
 	_n_seg = tramos.size()
-	_segmentos.visible_instance_count = 0
-	_trazado_nodo.add_child(mm_nodo)
-	if elevada:  # pilares cada ~400 m bajo el viaducto
-		var pil: Array[Transform3D] = []
-		var paso := 4.0 * _lod
-		var d := 0.0
-		while d < _largos[-1]:
-			var p := _en(d / _largos[-1])
-			var suelo := _pos(_a_mapa(p), 0.0)
-			var h := p.y - suelo.y
-			pil.append(Transform3D(Basis().scaled(Vector3(0.4 * _lod, h, 0.4 * _lod)), Vector3(p.x, suelo.y + h * 0.5, p.z)))
-			d += paso
-		_trazado_nodo.add_child(_multi(pil, _material(Tema.GRIS_CLARO)))
-		var sombra: Array[Transform3D] = []  # la huella del viaducto en el suelo
-		for k in range(traz.size() - 1):
-			sombra.append(_tramo(_pos(traz[k], 0.06), _pos(traz[k + 1], 0.06), 0.42 * _lod, 0.02))
-		_trazado_nodo.add_child(_multi(sombra, _material(Tema.BORDE_CLARO.darkened(0.25)), [], true))
-	_estaciones_de(linea, alto, previas)
+	_trazado_nodo.add_child(nodo_seg)
+	var nodo_uni := _discos(_camino, ancho * 0.5, maxf(grueso, 0.02), mat)
+	_uniones = nodo_uni.multimesh
+	_trazado_nodo.add_child(nodo_uni)
+	_ramales_de(partes, indice_prin, corr, alto, ancho, grueso, mat)
+	if elevada:
+		_pilares(traz)
+	_estaciones_de(linea, previas)
+	_armar_tren(color)
+	_vistas(previas)
+	ir_a(0.0)
+
+
+func _ramales_de(partes: Dictionary, indice_prin: Array[int], corr: Array[Vector3], alto: float, ancho: float, grueso: float, mat: Material) -> void:
+	_ramales.clear()
+	for r in partes["ramales"]:
+		var ancla := indice_prin[clampi(int(r["ancla"]), 0, indice_prin.size() - 1)]
+		var pts: Array[Vector3] = []
+		for q in r["puntos"]:
+			pts.append(_pos(q, alto) + corr[ancla])
+		var tr: Array[Transform3D] = []
+		for k in range(pts.size() - 1):
+			tr.append(_tramo(pts[k], pts[k + 1], ancho, grueso))
+		var n := Node3D.new()
+		n.add_child(_multi(tr, mat, [], grueso <= 0.02))
+		n.add_child(_discos(pts, ancho * 0.5, maxf(grueso, 0.02), mat))
+		n.visible = false
+		_trazado_nodo.add_child(n)
+		_ramales.append({"s": _largos[ancla] / maxf(_largos[-1], 0.001), "nodo": n, "puntos": pts})
+
+
+func _pilares(traz: Array) -> void:
+	var pil: Array[Transform3D] = []
+	var d := 0.0
+	while d < _largos[-1]:
+		var p := _en(d / _largos[-1])
+		var suelo := _alto(_centro.x + p.x * M_POR_U / REAL_W_M, _centro.y + p.z * M_POR_U / REAL_H_M)
+		var h := p.y - suelo
+		pil.append(Transform3D(Basis().scaled(Vector3(0.4 * _lod, h, 0.4 * _lod)), Vector3(p.x, suelo + h * 0.5, p.z)))
+		d += 4.0 * _lod
+	_trazado_nodo.add_child(_multi(pil, _material(Tema.GRIS_CLARO)))
+	var sombra: Array[Transform3D] = []  # la huella del viaducto en el suelo
+	for k in range(traz.size() - 1):
+		sombra.append(_tramo(_pos(traz[k], 0.06), _pos(traz[k + 1], 0.06), ANCHO_NUEVA * _lod, 0.02))
+	_trazado_nodo.add_child(_multi(sombra, _material(Tema.BORDE_CLARO.darkened(0.25)), [], true))
+
+
+func _linea_quieta(linea: Dictionary, color: Color) -> Array[Vector3]:
+	## Una línea del jugador ya abierta: quieta, como parte de la ciudad, con su nombre. Devuelve sus puntos.
+	var partes := RecorridoTrazado.sin_ida_y_vuelta(linea.get("trazado", []))
+	var pts: Array[Vector3] = []
+	for q in partes["principal"]:
+		pts.append(_pos(q, 0.2))
+	var tramos: Array[Transform3D] = []
+	for k in range(pts.size() - 1):
+		tramos.append(_tramo(pts[k], pts[k + 1], ANCHO_EXISTENTE * _lod, 0.02))
+	var mat := _material(color)
+	_trazado_nodo.add_child(_multi(tramos, mat, [], true))
+	_trazado_nodo.add_child(_discos(pts, ANCHO_EXISTENTE * _lod * 0.5, 0.02, mat))
+	var est: Array[Vector3] = []
+	for p in linea.get("estaciones", []):
+		est.append(_pos(p, 0.38))
+	_trazado_nodo.add_child(_discos(est, 0.42 * _lod, 0.2 * _lod, _material(Tema.CREMA)))
+	if not pts.is_empty():
+		rotulos.append({"p": pts[pts.size() / 2], "texto": String(linea.get("nombre", "")), "tipo": "previa", "color": color, "visible": true})
+	return pts
+
+
+func _estaciones_de(linea: Dictionary, previas: Array) -> void:
+	_estaciones_nuevas.clear()
+	var existentes: Array = []
+	for e in UrbanoBase.datos().get("estaciones", []):
+		existentes.append({"p": e["p"], "l": e.get("l", [])})
+	for pv in previas:  # las líneas del jugador ya abiertas también combinan
+		for p in pv["linea"].get("estaciones", []):
+			existentes.append({"p": p, "l": [String(pv["linea"].get("nombre", ""))], "color": pv["color"]})
+	var nombres: Array = linea.get("nombres_estaciones", [])
+	var ests: Array = linea.get("estaciones", [])
+	var est_pos: Array[Vector3] = []
+	var comb_pos: Array[Vector3] = []
+	for i in range(ests.size()):
+		var p: Array = ests[i]
+		var combina: Array = []  # [{texto, color}] como los círculos con número de las combinaciones del video
+		for e in existentes:
+			if Vector2(p[0], p[1]).distance_to(Vector2(e["p"][0], e["p"][1])) >= CERCA_COMBINACION:
+				continue
+			for id in e["l"]:
+				var l := _linea_metro(String(id))
+				if not l.is_empty() and UrbanoBase.abierta(l):
+					combina.append({"texto": String(id).substr(1), "color": Color(String(l["color"]))})
+				elif l.is_empty():
+					combina.append({"texto": String(id), "color": e.get("color", Tema.GRIS_CLARO)})
+		var vistos := {}
+		var unicas: Array = []
+		for c in combina:
+			if not vistos.has(c["texto"]):
+				vistos[c["texto"]] = true
+				unicas.append(c)
+		combina = unicas
+		var cerca := _punto_cercano(_pos(p))
+		(est_pos if combina.is_empty() else comb_pos).append(cerca[0] + Vector3(0, 0.15, 0))
+		var nom := String(nombres[i]) if i < nombres.size() else "Estación %d" % (i + 1)
+		var r := {"p": cerca[0], "texto": nom, "tipo": "estacion", "color": color_linea, "visible": false, "banos": banos, "combina": combina}
+		rotulos.append(r)
+		_estaciones_nuevas.append({"s": cerca[1], "rotulo": r, "i": est_pos.size() - 1 if combina.is_empty() else comb_pos.size() - 1, "comb": not combina.is_empty()})
+	var nodo := _discos(est_pos, 0.62 * _lod, 0.3 * _lod, _material(Tema.CREMA))
+	var nodo_c := _discos(comb_pos, 0.8 * _lod, 0.45 * _lod, _material(Tema.TINTA))  # combinación: cilindro oscuro, como en el video
+	_trazado_nodo.add_child(nodo)
+	_trazado_nodo.add_child(nodo_c)
+	for e in _estaciones_nuevas:
+		e["mm"] = nodo_c.multimesh if e["comb"] else nodo.multimesh
+		e["radio"] = 0.8 if e["comb"] else 0.62
+		e["alto"] = 0.45 if e["comb"] else 0.3
+
+
+func _linea_metro(id: String) -> Dictionary:
+	for l in UrbanoBase.datos().get("metro", []):
+		if String(l["id"]) == id:
+			return l
+	return {}
+
+
+func _punto_cercano(q: Vector3) -> Array:
+	## [punto del dibujo más cercano a q (en planta), fracción del recorrido en que la línea llega ahí].
+	var mejor := INF
+	var res: Array = [q, 0.0]
+	for k in range(_camino.size()):
+		var d := Vector2(_camino[k].x - q.x, _camino[k].z - q.z).length()
+		if d < mejor:
+			mejor = d
+			res = [_camino[k], _largos[k] / maxf(_largos[-1], 0.001)]
+	for r in _ramales:
+		for p in r["puntos"]:
+			var d := Vector2(p.x - q.x, p.z - q.z).length()
+			if d < mejor:
+				mejor = d
+				res = [p, r["s"]]
+	return res
+
+
+func _armar_tren(color: Color) -> void:
+	_tren.clear()
+	for k in range(3):
+		var vagon := MeshInstance3D.new()
+		var caja := BoxMesh.new()
+		caja.size = Vector3(1.0, 0.8, 2.6) * _lod
+		vagon.mesh = caja
+		vagon.material_override = _material(Tema.CREMA if k > 0 else color.lightened(0.2), 0.1)
+		vagon.visible = false
+		_trazado_nodo.add_child(vagon)
+		_tren.append(vagon)
+
+
+func _vistas(previas: Array) -> void:
+	## Vista de la ciudad (inicio) y vista final, que encuadra la línea entera y las del jugador ya abiertas, dejando sitio
+	## arriba para el título y abajo para la ficha.
+	var todos: Array[Vector3] = _camino.duplicate()
+	for r in _ramales:
+		todos.append_array(r["puntos"])
 	var centro := Vector3.ZERO
 	for p in _camino:
 		centro += p
 	centro /= _camino.size()
-	var extension := 0.0  # lo que la línea se aleja del centro: la vista final la encuadra entera aunque la pantalla sea vertical
-	for p in _camino:
-		extension = maxf(extension, Vector2(p.x - centro.x, p.z - centro.z).length())
-	var final_c := centro  # la vista final muestra también las líneas que el jugador ya abrió
-	var final_ext := extension
-	if not previas.is_empty():
-		var todos: Array[Vector3] = _camino.duplicate()
-		for pv in previas:
-			for q in pv["linea"].get("trazado", []):
-				todos.append(_pos(q))
-		var lo := todos[0]
-		var hi := todos[0]
-		for p in todos:
-			lo = lo.min(p)
-			hi = hi.max(p)
-		final_c = (lo + hi) * 0.5
-		final_ext = maxf(hi.x - lo.x, hi.z - lo.z) * 0.5
-	_vista_final_mira = final_c + Vector3(0, 0, -final_ext * 0.12)  # un poco al norte: deja el título arriba sin tapar la primera estación
-	_vista_final_pos = final_c + Vector3(0, final_ext * 1.75, final_ext * 0.55)
 	_vista_ciudad_mira = centro
-	_vista_ciudad_pos = centro + Vector3(0, extension * 2.2, extension * 0.1)
-	ir_a(0.0)
-
-
-func _linea_quieta(linea: Dictionary, color: Color) -> void:
-	var traz: Array = linea.get("trazado", [])
-	var tramos: Array[Transform3D] = []
-	for k in range(traz.size() - 1):
-		tramos.append(_tramo(_pos(traz[k], 0.2), _pos(traz[k + 1], 0.2), 0.5 * _lod, 0.16 * _lod))
-	_trazado_nodo.add_child(_multi(tramos, _material(color.lightened(0.15))))
-	var est: Array[Transform3D] = []
-	for p in linea.get("estaciones", []):
-		est.append(Transform3D(Basis().scaled(Vector3(0.55, 0.22, 0.55) * _lod), _pos(p, 0.38)))
-	_trazado_nodo.add_child(_multi(est, _material(Tema.CREMA)))
-
-
-func _estaciones_de(linea: Dictionary, alto: float, previas: Array) -> void:
-	_estaciones_nuevas.clear()
-	var existentes: Array = UrbanoBase.datos().get("estaciones", []).duplicate()
-	for pv in previas:  # las líneas del jugador ya abiertas también combinan
-		var pl: Dictionary = pv["linea"]
-		for p in pl.get("estaciones", []):
-			existentes.append({"p": p, "l": [String(pl.get("nombre", ""))]})
-	var nombres: Array = linea.get("nombres_estaciones", [])
-	var ests: Array = linea.get("estaciones", [])
-	for i in range(ests.size()):
-		var p: Array = ests[i]
-		var pos := _pos(p, alto + 0.12)
-		var combina: Array = []
-		for e in existentes:
-			if Vector2(p[0], p[1]).distance_to(Vector2(e["p"][0], e["p"][1])) < CERCA_COMBINACION:
-				combina = e.get("l", [])
-				break
-		var nodo := MeshInstance3D.new()
-		var cil := CylinderMesh.new()
-		cil.top_radius = 1.0 * _lod
-		cil.bottom_radius = cil.top_radius
-		cil.height = 0.6 * _lod
-		nodo.mesh = cil
-		nodo.material_override = _material(Tema.CREMA if combina.is_empty() else Tema.TINTA)
-		nodo.position = pos
-		nodo.scale = Vector3(1, 0.01, 1)
-		_trazado_nodo.add_child(nodo)
-		var r := Label3D.new()
-		var nom := String(nombres[i]) if i < nombres.size() else "Estación %d" % (i + 1)
-		r.text = nom if combina.is_empty() else "%s\nCOMBINACIÓN %s" % [nom, " · ".join(combina)]
-		r.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		r.no_depth_test = true
-		r.fixed_size = true
-		r.pixel_size = 0.0012
-		r.font_size = 20
-		r.outline_size = 8
-		r.modulate = Tema.TINTA
-		r.outline_modulate = Tema.CREMA
-		r.position = pos + Vector3(0, 1.2 * _lod, 0)
-		r.visible = false
-		_trazado_nodo.add_child(r)
-		_estaciones_nuevas.append({"s": _fraccion_mas_cercana(pos), "nodo": nodo, "rotulo": r})
-
-
-func _a_mapa(p: Vector3) -> Array:
-	## De vuelta a coordenadas normalizadas del mapa (inverso de _xz), para leer la altura del suelo bajo un punto.
-	return [_centro.x + p.x * M_POR_U / REAL_W_M, _centro.y + p.z * M_POR_U / REAL_H_M]
-
-
-func _fraccion_mas_cercana(p: Vector3) -> float:
-	var mejor := 0
-	for k in range(_camino.size()):
-		if _camino[k].distance_squared_to(p) < _camino[mejor].distance_squared_to(p):
-			mejor = k
-	return _largos[mejor] / maxf(_largos[-1], 0.001)
+	_vista_ciudad_pos = centro + Vector3(0, _largos[-1] * 0.9, _largos[-1] * 0.05)
+	for pv in previas:
+		for q in pv["linea"].get("trazado", []):
+			todos.append(_pos(q))
+	var lo := todos[0]
+	var hi := todos[0]
+	for p in todos:
+		lo = lo.min(p)
+		hi = hi.max(p)
+	var c := (lo + hi) * 0.5
+	var aspecto := size.x / size.y if size.y > 0.0 else 0.46
+	var tv := tan(deg_to_rad(FOV) * 0.5)
+	var alto_vis := maxf((hi.z - lo.z) * 0.5 / (tv * 0.62), (hi.x - lo.x) * 0.5 / (tv * aspecto * 0.86)) * 1.08
+	_vista_final_mira = c + Vector3(0, 0, (hi.z - lo.z) * 0.05)
+	_vista_final_pos = _vista_final_mira + Vector3(0, alto_vis, alto_vis * 0.18)
 
 
 func _en(s: float) -> Vector3:
@@ -276,7 +318,7 @@ func ir_a(t: float) -> void:
 	if _camino.size() < 2:
 		return
 	_t = clampf(t, 0.0, 1.0)
-	var s := 0.0  # cuánto de la línea está dibujado
+	var s := 0.0
 	var pos: Vector3
 	var mira: Vector3
 	if _t < T_ENTRADA:
@@ -291,19 +333,43 @@ func ir_a(t: float) -> void:
 		mira = c[1]
 	else:
 		s = 1.0
-		var u := smoothstep(0.0, 1.0, (_t - T_SALIDA) / (1.0 - T_SALIDA))
+		var u := smoothstep(0.0, 1.0, clampf((_t - T_SALIDA) / (T_TREN - T_SALIDA), 0.0, 1.0))
 		var c: Array = _seguir(1.0)
 		pos = (c[0] as Vector3).lerp(_vista_final_pos, u)
 		mira = (c[1] as Vector3).lerp(_vista_final_mira, u)
 	var punta := 0.0 if _t < T_ENTRADA else minf(1.0, s + ADELANTE)  # la línea avanza un poco delante de la cámara
-	_segmentos.visible_instance_count = mini(_largos.bsearch(punta * _largos[-1]), _n_seg)
+	var n := mini(_largos.bsearch(punta * _largos[-1]), _n_seg)
+	_segmentos.visible_instance_count = n
+	_uniones.visible_instance_count = mini(n + 1, _camino.size()) if punta > 0.0 else 0
+	for r in _ramales:
+		(r["nodo"] as Node3D).visible = punta + 0.001 >= float(r["s"]) and punta > 0.0
 	for e in _estaciones_nuevas:
-		var llego := punta + 0.002 >= float(e["s"])
-		(e["nodo"] as Node3D).scale = Vector3.ONE if llego else Vector3(1, 0.01, 1)
-		var cerca := (e["nodo"] as Node3D).position.distance_to(pos) < ATRAS * 1.8
-		(e["rotulo"] as Label3D).visible = llego and (cerca or (_t >= T_SALIDA and _estaciones_nuevas.size() <= 8))
+		var llego := punta > 0.0 and punta + 0.002 >= float(e["s"])
+		var i: int = e["i"]
+		var mm: MultiMesh = e["mm"]
+		var tr := mm.get_instance_transform(i)
+		var radio: float = e["radio"]
+		tr.basis = Basis().scaled(Vector3(radio, float(e["alto"]), radio) * _lod if llego else Vector3.ONE * 0.0001)  # oculta del todo hasta que llega la línea
+		mm.set_instance_transform(i, tr)
+		e["rotulo"]["visible"] = llego
+	_mover_tren()
+	mostrar_ficha = _t >= T_SALIDA + 0.04
 	_cam.look_at_from_position(pos, mira, Vector3.UP)
 	_vp.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
+
+
+func _mover_tren() -> void:
+	var u := clampf((_t - T_TREN) / (0.97 - T_TREN), -1.0, 1.0)  # llega a la última estación y se queda ahí
+	var largo := 2.8 * _lod / maxf(_largos[-1], 0.001)  # fracción del recorrido que ocupa un vagón
+	for k in range(_tren.size()):
+		var v := _tren[k]
+		var f := minf(u * (1.0 + largo * _tren.size()) - largo * k, 1.0 - largo * k)
+		v.visible = u >= 0.0 and f >= 0.0
+		if v.visible:
+			var a := _en(f)
+			var b := _en(f + 0.004)
+			if a.distance_to(b) > 0.001:
+				v.look_at_from_position(a + Vector3(0, 0.35 * _lod, 0), b + Vector3(0, 0.35 * _lod, 0), Vector3.UP)
 
 
 func empezar() -> void:
@@ -326,3 +392,11 @@ func _process(delta: float) -> void:
 		_corriendo = false
 		if al_terminar.is_valid():
 			al_terminar.call()
+
+
+func pantalla(p: Vector3) -> Vector2:
+	## Posición en pantalla (coordenadas globales) de un punto 3D, o INF si queda detrás de la cámara.
+	if _cam.is_position_behind(p):
+		return Vector2.INF
+	var v := _cam.unproject_position(p)
+	return get_global_transform() * (v * size / Vector2(_vp.size))

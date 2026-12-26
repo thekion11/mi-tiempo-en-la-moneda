@@ -1,0 +1,158 @@
+class_name RecorridoMapa3D
+extends ComiteMapa3D
+## Mapa claro de la inauguración de una línea (base de RecorridoObra3D): relieve, parques, calles, río, el Metro abierto a la fecha
+## de la partida con su número, y las comunas. Estilo del video de la Línea 9 que mandó el dueño. No cambia ComiteMapa3D ni el mapa
+## de lo construido: solo redefine qué se dibuja en esta vista. Los letreros (rotulos) los dibuja RecorridoCapa encima, en 2D.
+
+const ANCHO_NUEVA := 0.42
+const ANCHO_EXISTENTE := 0.45
+var rotulos: Array[Dictionary] = []  # {p: Vector3, texto, tipo: estacion|linea|previa|comuna, color, visible, banos, combina}
+var _metro_cerca: Array[Vector3] = []  # puntos de las líneas existentes, para separar la nueva cuando corre encima
+
+
+func _tramo(a: Vector3, b: Vector3, ancho: float, alto: float) -> Transform3D:
+	## Como en ComiteMapa3D, pero escalando en los ejes del propio tramo (scaled_local): con scaled, que escala en los ejes del
+	## mundo, un tramo en diagonal queda torcido como un rombo y la línea se ve cortada en pedazos.
+	var dir := b - a
+	if dir.length() < 0.0005:
+		return Transform3D(Basis().scaled(Vector3(0.0001, 0.0001, 0.0001)), a)
+	return Transform3D(Basis.looking_at(dir.normalized(), Vector3.UP).scaled_local(Vector3(ancho, alto, dir.length())), (a + b) * 0.5)
+
+
+func _discos(puntos: Array[Vector3], radio: float, alto: float, material: Material) -> MultiMeshInstance3D:
+	## Uniones redondas entre tramos (sin ellas, en cada curva quedan cortes y puntas) y estaciones.
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	var cil := CylinderMesh.new()
+	cil.top_radius = 1.0
+	cil.bottom_radius = 1.0
+	cil.height = 1.0
+	cil.radial_segments = 16
+	cil.rings = 1
+	mm.mesh = cil
+	mm.instance_count = puntos.size()
+	for k in range(puntos.size()):
+		mm.set_instance_transform(k, Transform3D(Basis().scaled(Vector3(radio, alto, radio)), puntos[k]))
+	var mi := MultiMeshInstance3D.new()
+	mi.multimesh = mm
+	mi.material_override = material
+	return mi
+
+
+func _construir(ventana: Rect2) -> void:
+	## Mapa claro: relieve, parques, calles, río y el Metro abierto a la fecha de la partida, sin edificios.
+	if _escena != null:
+		_escena.queue_free()
+	_escena = Node3D.new()
+	_raiz.add_child(_escena)
+	_ventana = ventana
+	_centro = ventana.get_center()
+	_base_m = UrbanoBase.elevacion_m(_centro.x, _centro.y)
+	var d := UrbanoBase.datos()
+	var dim_km := maxf(ventana.size.x * REAL_W_M, ventana.size.y * REAL_H_M) / 1000.0
+	_lod = clampf(dim_km / 6.0, 1.0, 2.0)
+	_escena.add_child(_relieve())
+	_escena.add_child(_parques(d.get("parques", [])))
+	var calles: Array[Transform3D] = []
+	var max_cl := 3 if dim_km <= 8.0 else 2
+	for k in d.get("calles", []):
+		if int(k["c"]) > max_cl:
+			continue
+		var pl: Array = k["p"]
+		for i in range(pl.size() - 1):
+			if _en_ventana(pl[i]) or _en_ventana(pl[i + 1]):
+				calles.append(_tramo(_pos(pl[i], 0.04), _pos(pl[i + 1], 0.04), 0.16 * _lod, 0.02))
+	_escena.add_child(_multi(calles, _material(Tema.BORDE_CLARO), [], true))
+	var rio: Array[Transform3D] = []
+	for pl in d.get("rio", []):
+		for i in range(pl.size() - 1):
+			if _en_ventana(pl[i]) or _en_ventana(pl[i + 1]):
+				rio.append(_tramo(_pos(pl[i], 0.05), _pos(pl[i + 1], 0.05), 0.5 * _lod, 0.04))
+	_escena.add_child(_multi(rio, _material(Tema.CELESTE.lightened(0.35)), [], true))
+	_metro_existente(d)
+	_distancia = maxf(ventana.size.x * REAL_W_M, ventana.size.y * REAL_H_M) / M_POR_U * 1.05
+
+
+func _relieve() -> MeshInstance3D:
+	## El terreno de ComiteMapa3D, en tonos claros: claro en el llano y beige en los cerros, como en el video de referencia.
+	var mi := _terreno()
+	var arr: Array = (mi.mesh as ArrayMesh).surface_get_arrays(0)
+	var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var c := PackedColorArray()
+	c.resize(v.size())
+	for i in range(v.size()):
+		var alto_m := (v[i].y + 0.03) / EXAG_RELIEVE * M_POR_U + _base_m
+		c[i] = Tema.FONDO_CLARO.lerp(Tema.BORDE_CLARO.darkened(0.1), clampf((alto_m - 650.0) / 450.0, 0.0, 1.0))
+	arr[Mesh.ARRAY_COLOR] = c
+	var m := ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	mi.mesh = m
+	return mi
+
+
+func _parques(lista: Array) -> MeshInstance3D:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var hay := false
+	for pl in lista:
+		var poli := PackedVector2Array()
+		var dentro := false
+		for q in pl:
+			poli.append(_xz(q))
+			dentro = dentro or _en_ventana(q)
+		if not dentro or poli.size() < 3:
+			continue
+		var tri := Geometry2D.triangulate_polygon(poli)
+		for i in tri:
+			st.add_vertex(_pos(pl[i], 0.03))
+			hay = true
+	var mi := MeshInstance3D.new()
+	if hay:
+		st.generate_normals()
+		mi.mesh = st.commit()
+	mi.material_override = _material(Tema.SUBE.lerp(Tema.FONDO_CLARO, 0.55))
+	return mi
+
+
+func _metro_existente(d: Dictionary) -> void:
+	## Solo las líneas abiertas a la fecha de la partida (misma regla que el mapa urbano: L7, L8 y L9 según su apertura estimada).
+	var abiertas := {}
+	var metro: Array[Transform3D] = []
+	var col_m: Array[Color] = []
+	_metro_cerca.clear()
+	for l in d.get("metro", []):
+		if not UrbanoBase.abierta(l):
+			continue
+		abiertas[String(l["id"])] = true
+		var mejor := Vector3.INF
+		var uni: Array[Vector3] = []
+		for via in l["vias"]:
+			for i in range(via.size() - 1):
+				if _en_ventana(via[i]) or _en_ventana(via[i + 1]):
+					var a := _pos(via[i], 0.12)
+					metro.append(_tramo(a, _pos(via[i + 1], 0.12), ANCHO_EXISTENTE * _lod, 0.12))
+					col_m.append(Color(String(l["color"])))
+					uni.append(a)
+					var b := _pos(via[i + 1], 0.12)
+					var pasos := maxi(1, ceili(a.distance_to(b) / 0.3))  # puntos cada ~30 m para medir bien la cercanía
+					for k in range(pasos):
+						_metro_cerca.append(a.lerp(b, float(k) / pasos))
+					if Vector2(a.x, a.z).length() < Vector2(mejor.x, mejor.z).length():
+						mejor = a
+		_escena.add_child(_discos(uni, ANCHO_EXISTENTE * _lod * 0.5, 0.02, _material(Color(String(l["color"])))))
+		if mejor != Vector3.INF:
+			rotulos.append({"p": mejor, "texto": String(l["id"]).substr(1), "tipo": "linea", "color": Color(String(l["color"])), "visible": true})
+	_escena.add_child(_multi(metro, _material(Color.WHITE, 0.0, true), col_m, true))
+	var est: Array[Vector3] = []
+	for e in d.get("estaciones", []):
+		var abierta := false
+		for id in e.get("l", []):
+			abierta = abierta or abiertas.has(String(id))
+		if abierta and _en_ventana(e["p"]):
+			est.append(_pos(e["p"], 0.3))
+	_escena.add_child(_discos(est, 0.42 * _lod, 0.2 * _lod, _material(Tema.CREMA)))
+	var bb: Array = d.get("bbox", [-70.8, -33.57, -70.52, -33.38])
+	for c in RecorridoTrazado.COMUNAS:
+		var q := [(float(c[2]) - float(bb[0])) / (float(bb[2]) - float(bb[0])), (float(bb[3]) - float(c[1])) / (float(bb[3]) - float(bb[1]))]
+		if _en_ventana(q):
+			rotulos.append({"p": _pos(q, 0.0), "texto": String(c[0]).to_upper(), "tipo": "comuna", "color": Tema.GRIS_CLARO, "visible": true})
