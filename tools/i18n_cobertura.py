@@ -54,6 +54,11 @@ FUENTES = {
                                    "empresa.niveles.*.nombre", "partido_interno.cargos.*.nombre", "partido_propio.orientaciones.*.nombre", "partido_propio.requisitos", "partido_propio.foco.nombre",
                                    "partido_propio.foco.texto", "logros.*.nombre", "logros.*.texto", "epilogo.destinos.*.titulo", "epilogo.destinos.*.texto", "herencia.papeles.*",
                                    "herencia.esqueletos.*.nombre", "herencia.esqueletos.*.titulo", "herencia.esqueletos.*.descripcion"]),
+    # §R24 «Carrera desde el liceo»: textos del liceo (las claves de «textos» llevan puntos: la capa de datos las busca enteras)
+    "carrera_liceo.json": ("", "", ["infancia.*.titulo", "infancia.*.texto", "infancia.*.opciones.*.texto", "infancia.*.opciones.*.cronica", "focos.*.nombre",
+                                    "focos.*.texto", "eventos.*.titulo", "eventos.*.texto", "eventos.*.opciones.*.texto", "eventos.*.opciones.*.cronica",
+                                    "lecturas.*.titulo", "lecturas.*.texto", "preguntas.*.pregunta", "preguntas.*.opciones.*", "preguntas.*.explica", "textos.*",
+                                    "razones.*", "logros.*.nombre", "logros.*.texto"]),
     "leyes.json": ("", "", ["reforma_reeleccion.versiones.*.nombre", "reforma_reeleccion.versiones.*.texto", "afiliacion.opciones.*.nombre", "afiliacion.opciones.*.descripcion", "afiliacion.opciones.*.pros.*", "afiliacion.opciones.*.contras.*", "dificultad.niveles.*.nombre",
                             "dificultad.niveles.*.descripcion", "habilidades.opciones.*.nombre", "habilidades.opciones.*.descripcion",
                             "partida_corta.nombre_corta", "partida_corta.nombre_completa", "partida_corta.descripcion_corta",

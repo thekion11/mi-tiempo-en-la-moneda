@@ -50,8 +50,8 @@ static func requisitos(v: CarreraVida, cargo: String) -> Dictionary:
 	## {ok, razon}: ¿puede competir hoy por ese cargo de su partido?
 	var k: Dictionary = v.cat["partido_interno"]
 	var r := ""
-	if v.terminada():
-		r = "fin"
+	if v.cerrada() != "":
+		r = v.cerrada()
 	elif not (k["cargos"] as Dictionary).has(cargo):
 		r = "cargo_partido_invalido"
 	elif String(v.st["partido"]) == "" or String(v.st["partido"]) == "propio":
@@ -96,8 +96,8 @@ static func competir(v: CarreraVida, cargo: String) -> Dictionary:
 static func requisitos_fundar(v: CarreraVida) -> String:
 	## Razón por la que aún no puede fundar su partido ("" si puede).
 	var k: Dictionary = v.cat["partido_propio"]
-	if v.terminada():
-		return "fin"
+	if v.cerrada() != "":
+		return v.cerrada()
 	if not (v.st["partido_propio"] as Dictionary).is_empty():
 		return "ya_fundando"
 	if v.edad() < int(k["edad_min"]) or float(v.st["red"]) < float(k["red_min"]) or float(v.st["reputacion"]) < float(k["reputacion_min"]) or float(v.st["ahorros"]) < float(k["costo"]):

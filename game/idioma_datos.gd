@@ -131,7 +131,11 @@ static func _en_ruta(raiz: Variant, ruta: String, cache: Dictionary = {}) -> Var
 	if ruta == "":
 		return v
 	var hecho := ""
-	for paso in ruta.split("."):
+	var pasos := ruta.split(".")
+	for n in pasos.size():
+		var paso := pasos[n]
+		if v is Dictionary and not (v as Dictionary).has(paso) and (v as Dictionary).has(".".join(pasos.slice(n))):
+			return (v as Dictionary)[".".join(pasos.slice(n))]  # §R24: claves con puntos («textos.inicio.titulo» de carrera_liceo.json)
 		if v is Array and paso.begins_with("@"):
 			if not cache.has(hecho):
 				cache[hecho] = claves_lista(v)

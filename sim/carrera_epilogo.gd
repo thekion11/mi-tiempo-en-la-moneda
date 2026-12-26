@@ -8,8 +8,8 @@ extends RefCounted
 
 static func retirarse(v: CarreraVida) -> Dictionary:
 	## Te retiras de la vida pública cuando quieras (sin campaña ni decisiones pendientes): la vida termina con su epílogo.
-	if v.terminada():
-		return {"ok": false, "razon": "fin"}
+	if v.cerrada() != "":
+		return {"ok": false, "razon": v.cerrada()}
 	if v.bloqueo() != "" or not (v.st["candidatura"] as Dictionary).is_empty():
 		return {"ok": false, "razon": "en_campana_o_pendiente"}
 	if String(v.st["cargo"]) != "":
@@ -31,7 +31,7 @@ static func resumen(v: CarreraVida) -> Dictionary:
 	var r: Dictionary = v.st["rival"]
 	var pp: Dictionary = v.st["partido_propio"]
 	var h: Dictionary = v.st["hitos"]
-	return {"edad": v.edad(), "semestres": int(v.st["t"]), "region": String(v.inicio["region"]), "region_final": v.region(), "cargos": cargos,
+	var out := {"edad": v.edad(), "semestres": int(v.st["t"]), "region": String(v.inicio["region"]), "region_final": v.region(), "cargos": cargos,
 		"titulos": (v.st["titulos"] as Array).map(func(ti: Dictionary) -> String: return String(ti["carrera"])),
 		"leyes": (v.st["leyes"] as Array).size(), "obras": (v.st["obras"] as Array).size(), "votos": (v.st["votos"] as Array).size(),
 		"contactos": (v.st["contactos"] as Array).map(func(c: Dictionary) -> Dictionary: return {"tipo": String(c["tipo"]), "nombre": String(c["nombre"]), "vinculo": snappedf(float(c["vinculo"]), 0.1)}),
@@ -40,6 +40,8 @@ static func resumen(v: CarreraVida) -> Dictionary:
 		"empresa": int(h.get("empresa", 0)), "laboral": int(h.get("laboral", 0)), "puerta": bool(h.get("puerta", false)),
 		"reputacion": snappedf(float(v.st["reputacion"]), 0.1), "red": snappedf(float(v.st["red"]), 0.1), "presidencial": String(v.st["fin"]) == "presidencia",
 		"fin": String(v.st["fin"])}
+	CarreraLiceo.al_resumen(v, out)  # §R24: claves de los logros del liceo, solo si la vida empezó en el liceo
+	return out
 
 
 static func cumple(req: Dictionary, vida: Dictionary) -> bool:
@@ -69,6 +71,12 @@ static func cumple(req: Dictionary, vida: Dictionary) -> bool:
 				ok = int(vida.get("empresa", 0)) >= int(x)
 			"nivel_laboral_min":
 				ok = int(vida.get("laboral", 0)) >= int(x)
+			"desde_liceo", "liceo_ceal", "liceo_ceal_postulo", "paes_mejorada":  # §R24
+				ok = bool(vida.get(String(k), false))
+			"paes_min":
+				ok = int(vida.get("paes", 0)) >= int(x)
+			"flag":
+				ok = (vida.get("flags", []) as Array).has(String(x))
 			"rival_ganados_min":
 				ok = int(vida.get("rival", {}).get("ganados", 0)) >= int(x)
 			"sin_lastres":
