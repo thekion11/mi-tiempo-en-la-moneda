@@ -2776,3 +2776,15 @@ Resultado: sin elegir, la aprobación media del gobierno es 62,9. Con camino, va
 **Efecto en el juego:** el acta del legado guarda el informe, así que cambian las huellas de oro (regeneradas); los oros, el equilibrio y la partida no cambian.
 
 **Pruebas:** `tests/test_informe_legado.gd`: los ocho entran, cada uno en el área de su ficha, al entregar con su valor de hoy y al asumir con la primera foto, al menos cuatro con lo que los movió, y con la foto de `MotorIndices` al asumir parten de ella.
+
+## Delegar con criterio, empresas y crisis con costo (24-dic-2026)
+
+Revisión, primera mejora de la tercera evaluación (`evaluacion-juego-3.md`; dueño: «sigue con lo que falte»). Mismos scripts y semillas que la evaluación (32 semillas, 4 mandatos, bots de `tests/bots.gd`), antes en main 605508e y después en esta rama.
+
+- **La trampa medida:** delegar era peor en todo. El experto que delega quedaba en 56,5 de aprobación media y sin delegar en 66,2. Los ministros jugaban proyectos sin mirar la capacidad de obras (unas 40 obras de más por partida) ni la caja, y la actividad extra traía crisis de deuda (3 por mandato, deuda 81 %).
+- **Qué cambia:** el ministro no abre una obra con la capacidad de ejecución llena (`delegacion.respeta_capacidad_obras`) ni ejecuta un gasto que deja la caja bajo `delegacion.reserva_fiscal` (30). Tú sí puedes jugar esas cartas. El panel de delegar dice por qué no se puede delegar (`sim/freno_delegacion.gd`, Razones `capacidad_obras` y `sin_visto_bueno_hacienda`) y el bot ya no lo intenta.
+- **Resultado (normal):** experto 56,5 → 67,9 y 2 → 0 caídas; «sistemas» 62,2 → 68,9; delegar ya suma frente a no delegar en la misma rama (experto +1,6, «sistemas» +2,7). Caja media del experto 12,4 → 24,2, deuda 81 → 69 %. En difícil, experto 51,1 → 61,0 (5 → 1 caídas), «sistemas» 2 → 0, balas 3 → 0. Los estilos que no delegan (humano, legislador, codicioso) quedan casi igual; esos son la segunda mejora (calibrar difícil).
+- **Empresas:** la evaluación midió −4 con una sonda que invertía en todas las empresas cada semana. Con una sonda prudente (modernizar la más rentable cada trimestre si la caja pasa de 22 o 35) invertir ya no resta: 68,0 frente a 67,9, caja +0,7, deuda −0,9 puntos. Probar modernizar con capacidad 0,8 o 1,2 no cambió la aprobación, así que no se tocan sus cifras: el retorno entra a la caja, no a la aprobación.
+- **Sala de crisis:** el elegidor que mira solo el efecto visible sacaba «bueno» en 5 de 6 tipos. El bono sin registro único del incendio y el llamado a la calma de la pandemia ahora dan su alivio a la vista, calidad −1 y un costo oculto en aprobación que llega semanas después. Con experto y «sistemas», 8 mandatos cada uno, 4 de 10 crisis cerradas terminan a medias (antes casi todas bien).
+- **Archivos generados:** `tests/oro/huellas.json` y `muestras/partida_anio3.json` cambian porque la regla cambia lo que juegan los bots delegados; no se regeneraron para pasar pruebas.
+- **Topes:** ninguno cambió.
