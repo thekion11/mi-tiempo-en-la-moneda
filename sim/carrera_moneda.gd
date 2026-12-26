@@ -39,12 +39,19 @@ static func desde_motor(m: MotorTurno) -> Dictionary:
 	var previa: Dictionary = e.partido.get("vida", {}).get("estado", {})
 	var completo := e.etapa == "fin_mandato"
 	var rep := e.ind("aprobacion") * float(cfg["reputacion_por_aprobacion"]) - (0.0 if completo else float(ex.get("rep_caida", 0.0)))
+	var espectador := m.mod.expres.a_carrera()  # 26-dic-2026: miraste desde fuera los 8 trimestres y después buscas otro cargo
+	if espectador:
+		rep = float(m.mod.expres.estado()["rep"])  # la reputación que dejó la etapa de expresidente (ya trae rep_caida)
 	var carrera: Array = e.carrera.duplicate(true)
 	carrera.append({"ciclo": e.ciclo, "resultado": e.etapa, "puntaje": int(e.resultado_final.get("puntaje", 0)), "aprobacion": snappedf(e.ind("aprobacion"), 0.01), "turnos": e.turno_actual})
+	if e.resultado_final.has("bono_expres"):
+		carrera[-1]["bono_expres"] = float(e.resultado_final["bono_expres"])  # = Expresidente.entrada_carrera
 	var mon := {"st": previa.get("st", {}), "dias": e.dias_carrera + m.mandato.e_dias_oposicion(), "dias_por_anio": float(m.catalogo_leyes["sucesion"]["dias_por_anio"]),
 		"completo": completo, "propio": SucesionCarrera.sector_propio(m), "reputacion": snappedf(clampf(rep, 0.0, 100.0), 0.01),
 		"eco": float(e.partido.get("eje_eco", 0.0)), "inst": float(e.partido.get("eje_inst", 0.0)), "carrera": carrera,
 		"reforma": {"vigente": m.mod.reeleccion.vigente(), "version": m.mod.reeleccion.version()}, "cfg": cfg}
+	if espectador:
+		mon["espera"] = int(cfg["semestres_espectador"])  # sin la clave (guardados de antes y salida directa) se vuelve al salir
 	var ini: Dictionary = (previa.get("inicio", {}) as Dictionary).duplicate()
 	if previa.is_empty():
 		var pj: Variant = e.partido.get("personaje")
@@ -67,6 +74,8 @@ static func salida_valida(mon: Dictionary) -> bool:
 		if not (mon["cfg"].get(k) is int or mon["cfg"].get(k) is float):
 			return false
 	if not (mon["cfg"].get("dieta_como") is String and mon["cfg"].get("docencia") is Array):
+		return false
+	if mon.has("espera") and not ((mon["espera"] is int or mon["espera"] is float) and int(mon["espera"]) >= 0):
 		return false
 	if (mon["st"] as Dictionary).is_empty():
 		var p: Variant = mon.get("partido")
@@ -143,6 +152,10 @@ static func armar(v: CarreraVida) -> void:
 	st[CLAVE] = {"t": int(st["t"]), "t0": t0, "completo": completo, "propio": bool(mon["propio"]), "sector": mio, "bloques": bloques,
 		"dieta": String(cfg["dieta_como"]) if completo else String(prev.get("dieta", "")), "docencia": cfg["docencia"],
 		"previo": {"carrera": mon["carrera"], "reforma": mon["reforma"]}}
+	var espera := int(mon.get("espera", 0))  # 26-dic-2026: los semestres que miraste desde fuera (los bloques ya se fijaron al salir)
+	if espera > 0:
+		st["t"] = int(st["t"]) + espera
+		st[CLAVE]["espera"] = espera
 	if v.edad() >= int(v.cat["edad_fin"]):
 		st["fin"] = "retiro"
 		v.cronica("retiro", "", "")
