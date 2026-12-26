@@ -21183,12 +21183,13 @@
       "si": [
        {
         "ind": "aprobacion",
-        "bajo": 70
+        "bajo": 72
        }
       ],
       "titulo": "El No ganó el plebiscito",
       "texto": "El 5 de octubre de 1988 el No ganó con el 55,99 % y el Sí sacó el 44,01 %, sobre los votos válidos. El régimen reconoció el resultado en la madrugada del 6 de octubre y en diciembre de 1989 hubo elecciones presidenciales y parlamentarias.",
-      "evitado": "El plebiscito se resolvió distinto en tu partida. En la historia real el No ganó con el 55,99 % y Chile volvió a la democracia en marzo de 1990.",
+      "evitado": "Final alternativo: en tu partida ganó el Sí, y con eso empezaba un nuevo periodo presidencial de ocho años. No fue lo que pasó: el 5 de octubre de 1988 ganó el No con el 55,99 % (votos válidos), y el 11 de marzo de 1990 asumió un gobierno elegido.",
+      "termina": true,
       "fuente": "Tribunal Calificador de Elecciones: Actas del plebiscito del 5 de octubre de 1988"
      }
     ]

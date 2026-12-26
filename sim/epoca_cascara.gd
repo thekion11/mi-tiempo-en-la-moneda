@@ -144,4 +144,6 @@ static func finales(dl: Dictionary, cfg: Dictionary, g: Dictionary, inicio: Stri
 			"texto": Epoca._texto(String(f["texto"]), int(r.get("max_texto_final", 0)), r),
 			"evitado": Epoca._texto(String(f["evitado"]), int(r.get("max_texto_final", 0)), r),
 			"fuente": Epoca._texto(String(f["fuente"]), int(r.get("max_fuente_evento", 0)), r)})
+		if f.get("termina") == true:
+			out[-1]["termina"] = true  # R25: evitado, el periodo termina ahí
 	return out.slice(0, int(r.get("max_finales", out.size())))

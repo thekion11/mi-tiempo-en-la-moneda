@@ -6,7 +6,7 @@ extends RefCounted
 ## reproduce el historial. `test_instantanea` comprueba que restaurar y reproducir dan el mismo estado y siguen igual de ahí en adelante.
 
 const MAX_CRUDO := 64 << 20  # tope del tamaño declarado en la cabecera (una instantánea real pesa ~1 MB sin comprimir): una cabecera dañada no pide gigas de memoria
-const VERSION := 2  # subir si cambia el SIGNIFICADO de algún campo del estado (si solo se añaden o quitan campos, el esquema lo detecta solo)
+const VERSION := 3  # 3 (26-dic-2026): guarda la cola de avisos de Nombramientos (una instantánea v2 se ignora y se reproduce el historial). subir si cambia el SIGNIFICADO de algún campo del estado (si solo se añaden o quitan campos, el esquema lo detecta solo)
 
 
 static func esquema() -> Dictionary:
@@ -32,7 +32,7 @@ static func tomar(motor: MotorTurno, huella_datos: String, sha_guardado: String)
 			props[pr["name"]] = motor.estado.get(pr["name"])
 	var d := {"v": VERSION, "huella_datos": huella_datos, "sha_guardado": sha_guardado, "estado": props,
 			"rng_seed": motor.rng.seed, "rng_state": motor.rng.state, "ultimos_eventos": motor.ultimos_eventos, "votaciones": motor.votaciones_semana,
-			"director": motor.eventos.director.exportar_memoria()}
+			"director": motor.eventos.director.exportar_memoria(), "nom_eventos": motor.mod.nom.cola()}
 	var crudo := var_to_bytes(d)
 	var res := PackedByteArray()
 	res.resize(4)
@@ -58,7 +58,7 @@ static func leer(bytes: PackedByteArray) -> Dictionary:
 	return d if (v is int and int(v) == VERSION) else {}
 
 
-const CLAVES := ["estado", "rng_seed", "rng_state", "ultimos_eventos", "votaciones", "director"]
+const CLAVES := ["estado", "rng_seed", "rng_state", "ultimos_eventos", "votaciones", "director", "nom_eventos"]
 
 
 static func es_completa(d: Dictionary) -> bool:
@@ -66,7 +66,7 @@ static func es_completa(d: Dictionary) -> bool:
 	for k in CLAVES:
 		if not d.has(k):
 			return false
-	if not (d["estado"] is Dictionary) or not (d["ultimos_eventos"] is Array) or not (d["votaciones"] is Array):
+	if not (d["estado"] is Dictionary) or not (d["ultimos_eventos"] is Array) or not (d["votaciones"] is Array) or not (d["nom_eventos"] is Array):
 		return false
 	if not (d["rng_seed"] is int) or not (d["rng_state"] is int):
 		return false
@@ -108,5 +108,6 @@ static func restaurar(datos: Dictionary, semilla: int, d: Dictionary) -> MotorTu
 	motor.votaciones_semana.assign(d["votaciones"])
 	motor.eventos.director.importar_memoria(d["director"])  # el historial del director se guarda tal cual: inferirlo del máximo de semanas no coincide con el vivo
 	motor.eventos._indice()
+	motor.mod.nom.recuperar_cola(d["nom_eventos"])  # 26-dic-2026: un reclamo ante el Tribunal Ambiental abierto en la semana en curso se perdía al continuar
 	EntrevistasGabinete.reinyectar(motor)  # figuras del elenco nombradas ministras: el catálogo del motor no va en la instantánea
 	return motor

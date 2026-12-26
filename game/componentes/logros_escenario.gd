@@ -44,6 +44,8 @@ static func cumple(motor: MotorTurno, c: Dictionary) -> bool:
 	var esc: Dictionary = e.partido.get("escenario", {})
 	if bool(c.get("celebra", false)) and EscenarioLegitimidad.hay(esc):
 		return false  # R1-dictadura: un gobierno medido por legitimidad (el régimen militar) no da logros que celebran
+	if c.has("escenarios") and not (EpocaModos.de_epoca(esc) and (c["escenarios"] as Array).has(String(esc.get("id", "")))):
+		return false  # R25: logro de una época, solo en sus gobiernos (y en uno real del índice, no una copia con el mismo id)
 	if c.has("inicio") and String(esc.get("inicio", "campana")) != String(c["inicio"]):
 		return false
 	if c.has("modo") and not (c["modo"] if c["modo"] is Array else [c["modo"]]).any(func(m: Variant) -> bool: return _en_modo(esc, String(m))):
@@ -58,6 +60,8 @@ static func cumple(motor: MotorTurno, c: Dictionary) -> bool:
 			if c.has("aprobacion_min_ley") and aprob < _de_leyes(motor.catalogo_leyes, c["aprobacion_min_ley"]):
 				return false
 			return not c.has("aprobacion_min") or aprob >= float(c["aprobacion_min"])
+		"final_evitado":  # R25: evitó ese final histórico (EscenarioFinales)
+			return (e.extra.get(EscenarioFinales.EXTRA, []) as Array).has(String(c.get("final", "")))
 		"epoca":
 			return String(esc.get("id", "")).begins_with(String(c.get("prefijo", ""))) and EpocaModos.de_epoca(esc)  # un gobierno real del índice, no una copia ni un id inventado
 	return false
