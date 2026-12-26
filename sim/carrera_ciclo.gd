@@ -26,6 +26,7 @@ static func al_cerrar(v: CarreraVida, foco: String) -> void:
 	CarreraPrivado.al_cerrar(v, foco)
 	CarreraAdp.al_cerrar(v)
 	CarreraPartido.al_cerrar(v, foco)
+	CarreraLiceoPaes.al_cerrar_adulto(v, foco)  # §R24: «Preparar la PAES otra vez» (solo si la vida empezó en el liceo)
 
 
 static func al_abrir(v: CarreraVida) -> void:
@@ -36,7 +37,9 @@ static func al_abrir(v: CarreraVida) -> void:
 
 
 static func focos(v: CarreraVida, base: Dictionary) -> Dictionary:
-	## Los focos del semestre: mientras fundas tu partido se suma «juntar firmas» (data › partido_propio › foco).
+	## Los focos del semestre: mientras fundas tu partido se suma «juntar firmas» (data › partido_propio › foco); si la vida empezó
+	## en el liceo, «Preparar la PAES otra vez» (§R24, CarreraLiceoPaes.focos_adulto).
+	base = CarreraLiceoPaes.focos_adulto(v, base)
 	if not CarreraPartido.fundando(v):
 		return base
 	var out := base.duplicate()
