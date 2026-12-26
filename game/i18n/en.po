@@ -18900,6 +18900,9 @@ msgstr "What do you do with the file?"
 msgid "Condena"
 msgstr "Sentence"
 
+msgid "Se discute si la ley lo permite."
+msgstr "Whether the law allows it is disputed."
+
 msgid "Cumple los requisitos: puedes firmar por la vía normal."
 msgstr "It meets the requirements: you can sign in the ordinary way."
 
