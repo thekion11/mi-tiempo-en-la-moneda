@@ -197,8 +197,8 @@ static func impacto_opciones(ops: Array) -> Control:
 			partes.append("%s %s" % [String(TableroGabinete.NOMBRES_IND.get(String(e["ind"]), e["ind"])), flecha])
 		if op.has("riesgo") or op.get("apuesta", false):
 			partes.append(Idioma.t("con riesgo"))
-		if op.has("insignia"):  # §R13: la opción que abre un rasgo de tu personaje
-			partes.push_front("★ " + Idioma.t(String(op["insignia"])))
+		if op.has("insignia") or op.get("ingenio", false):  # §R13: abre un rasgo de tu personaje; §DT-3: la salida ingeniosa de una crisis
+			partes.push_front("★ " + (Idioma.t(String(op["insignia"])) if op.has("insignia") else Idioma.t("Salida ingeniosa")))
 		if op.has("diferido") or op.has("cadena"):
 			partes.append(DuracionEfecto.marca_opcion(op))  # #155: «efecto en 12 semanas», «sigue en 6 semanas»
 		var c := FilasUI.col(1)

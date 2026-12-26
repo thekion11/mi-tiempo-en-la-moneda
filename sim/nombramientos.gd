@@ -327,6 +327,16 @@ func encolar(ev: Dictionary) -> void:
 	_eventos.append(ev)
 
 
+func cola() -> Array[Dictionary]:
+	## Copia de los avisos y eventos que esperan entregarse esta semana (para la instantánea).
+	return _eventos.duplicate(true)
+
+
+func recuperar_cola(ev: Array) -> void:
+	## La cola de la instantánea, al restaurar (Instantanea.restaurar).
+	_eventos.assign(ev.duplicate(true))
+
+
 func eventos_semana() -> Array[Dictionary]:
 	## Avisos y eventos de la semana; se entregan una vez.
 	var r := _eventos

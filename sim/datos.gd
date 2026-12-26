@@ -3,7 +3,7 @@ extends RefCounted
 ## Carga de los JSON de data/ (única fuente de números del juego).
 
 const EN_LEYES: Array[String] = ["debate_memoria", "oposicion_gobierno", "crisis_largas", "indultos", "voz_ciudadana"]  # archivos que se leen dentro de leyes[<nombre>]
-const ARCHIVOS: Array[String] = ["cartas", "eventos", "leyes", "ministros", "ideologia", "regiones", "propuestas", "fuentes", "metas", "asesores", "coalicion", "mundo", "instituciones", "empresas_estado", "subsidios", "acuerdos", "elenco_ampliado", "regiones_voz", "carrera_vida"]
+const ARCHIVOS: Array[String] = ["cartas", "eventos", "leyes", "ministros", "ideologia", "regiones", "propuestas", "fuentes", "metas", "asesores", "coalicion", "mundo", "instituciones", "empresas_estado", "subsidios", "acuerdos", "elenco_ampliado", "regiones_voz", "carrera_vida", "carrera_liceo"]
 
 
 static func leer_json(ruta: String) -> Variant:
@@ -48,6 +48,8 @@ static func cargar_todo(base: String = "res://data/") -> Dictionary:
 		var x: Variant = leer_json(base + n + ".json") if FileAccess.file_exists(base + n + ".json") else null
 		if x is Dictionary and d["leyes"] is Dictionary:
 			d["leyes"][n] = x
+	if d["carrera_vida"] is Dictionary and d["carrera_liceo"] is Dictionary:  # §R24: los logros del liceo entran a la colección de logros de la vida
+		d["carrera_vida"]["logros"] = Array(d["carrera_vida"]["logros"]) + Array(d["carrera_liceo"]["logros"])
 	CrisisLargas.sumar(d, base)  # capítulos de las crisis largas y sus enlaces con los eventos de siempre (§C5-3)
 	d["grafo"] = leer_json(base + "geo/grafo_urbano.json")
 	d["sectra"] = leer_json(base + "sectra_planes.json")

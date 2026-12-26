@@ -11,11 +11,12 @@ extends RefCounted
 ## Determinista y sin nodos: misma semilla + mismas entradas = misma vida (CarreraGuardado.reproducir). El azar sale de Huella.fnv32 de la
 ## semilla, el semestre y una clave: no hay generador con estado. Cifras ilustrativas en data/carrera_vida.json; estado en `st`.
 
-const VERSION := 3
+const VERSION := 5  # 4: inicio.moneda (§R23, volver a la Carrera al dejar La Moneda); 5: «Carrera desde el liceo» (§R24, CarreraLiceo)
 const STATS := ["reputacion", "red", "bienestar", "apoyo_partido", "gestion"]
 const ESCALA_AZAR := 4294967296.0  # 2^32: FNV-1a de 32 bits a [0, 1)
 
 var cat: Dictionary = {}  # data/carrera_vida.json
+var cat_liceo: Dictionary = {}  # data/carrera_liceo.json, solo si la vida empezó en el liceo (§R24)
 var partidos: Array = []  # ids de los partidos ficticios (data/coalicion.json)
 var info_partidos: Dictionary = {}  # id -> ficha del partido (ideología, escaños, región fuerte), si se pasaron fichas
 var semilla: int = 0
@@ -24,10 +25,11 @@ var entradas: Array[Dictionary] = []
 var st: Dictionary = {}
 
 
-static func crear(p_cat: Dictionary, p_partidos: Array, p_semilla: int, p_inicio: Dictionary) -> CarreraVida:
+static func crear(p_cat: Dictionary, p_partidos: Array, p_semilla: int, p_inicio: Dictionary, p_liceo: Dictionary = {}) -> CarreraVida:
 	## Vida nueva a los 18 años: nombre acortado, región y origen familiar (bajos, medios o altos; uno desconocido cae en «medios»).
 	## `p_partidos`: ids de los partidos ficticios o sus fichas de data/coalicion.json (con fichas, las listas y la bancada usan su
-	## ideología, sus escaños y su región fuerte).
+	## ideología, sus escaños y su región fuerte). Con `inicio.desde` = «liceo» (§R24) parte a los 14 en el liceo (CarreraLiceo,
+	## catálogo `p_liceo` = data/carrera_liceo.json); sin `desde` o con «adulto», la vida de siempre, idéntica.
 	var v := CarreraVida.new()
 	v.cat = p_cat
 	for p in p_partidos:
@@ -42,6 +44,8 @@ static func crear(p_cat: Dictionary, p_partidos: Array, p_semilla: int, p_inicio
 		origen = "medios"
 	var nombre := String(p_inicio.get("nombre", "")).strip_edges().left(int(p_cat["largo_nombre_max"]))
 	v.inicio = {"nombre": nombre, "region": String(p_inicio.get("region", "")), "origen": origen}
+	if p_inicio.get(CarreraMoneda.CLAVE) is Dictionary:  # §R23: vida que vuelve de La Moneda (la salida va en el inicio para el replay)
+		v.inicio[CarreraMoneda.CLAVE] = CarreraMoneda.canonico(p_inicio[CarreraMoneda.CLAVE])
 	var o: Dictionary = p_cat["origenes"][origen]
 	var ini: Dictionary = p_cat["inicio"]
 	v.st = {"t": 0, "reputacion": float(ini["reputacion"]) + float(o["reputacion"]), "red": float(ini["red"]) + float(o["red"]),
@@ -53,7 +57,12 @@ static func crear(p_cat: Dictionary, p_partidos: Array, p_semilla: int, p_inicio
 		"contactos_n": 0, "rival": {}, "votacion": "", "votos": [], "discolo_n": 0, "mandato": {}, "ex_cargo": {}, "primaria_perdida": {},
 		"obras": [], "leyes": []}
 	v.st.merge(CarreraCiclo.estado_inicial())
-	v.cronica("inicio", v.inicio["region"], origen)
+	if String(p_inicio.get("desde", "")) == "liceo":
+		CarreraLiceo.iniciar(v, p_liceo)  # la crónica de inicio se escribe al cumplir 18
+	else:
+		v.cronica("inicio", v.inicio["region"], origen)
+		if v.inicio.has(CarreraMoneda.CLAVE):
+			CarreraMoneda.armar(v)
 	return v
 
 
@@ -158,6 +167,8 @@ func bloqueo() -> String:
 	## Razón que impide avanzar o decidir (vacía si no hay): vida terminada, decisión pendiente o campaña en curso.
 	if terminada():
 		return "fin"
+	if CarreraLiceo.en_liceo(self):
+		return "etapa_liceo"
 	if String(st["pendiente"]) != "":
 		return "decision_pendiente"
 	if String(st["votacion"]) != "":
@@ -207,8 +218,8 @@ func avanzar_semestre(foco: String) -> Dictionary:
 
 func estudiar(id_carrera: String, institucion: String, pago: String) -> Dictionary:
 	## Matrícula en una carrera, institución y financiamiento (gratuidad solo con un origen que la permite; «familia» solo si la familia paga).
-	if terminada():
-		return _no("fin")
+	if terminada() or CarreraLiceo.en_liceo(self):
+		return _no(cerrada())
 	if estudiando():
 		return _no("ya_estudias")
 	var c := carrera(id_carrera)
@@ -219,6 +230,9 @@ func estudiar(id_carrera: String, institucion: String, pago: String) -> Dictiona
 		return _no("requiere_titulo_previo")
 	if not pago_disponible(pago):
 		return _no("pago_invalido")
+	var rp := CarreraLiceoPaes.requisito_estudiar(self, id_carrera, institucion)
+	if rp != "":
+		return _no(rp)
 	st["estudio"] = {"carrera": id_carrera, "institucion": institucion, "pago": pago, "cursados": 0, "aprobados": 0, "reprobados": 0, "notas": []}
 	cronica("matricula", id_carrera, institucion)
 	_anotar("v_estudiar", {"carrera": id_carrera, "institucion": institucion, "pago": pago})
@@ -253,8 +267,8 @@ func requisito_trabajo(id: String) -> String:
 
 func tomar_trabajo(id: String) -> Dictionary:
 	## Toma un trabajo del catálogo o, con "", renuncia al actual.
-	if terminada():
-		return _no("fin")
+	if terminada() or CarreraLiceo.en_liceo(self):
+		return _no(cerrada())
 	if id == String(st["trabajo"]):
 		return _no("sin_cambio")
 	if id != "":
@@ -272,8 +286,8 @@ func tomar_trabajo(id: String) -> Dictionary:
 
 func afiliar(id_partido: String) -> Dictionary:
 	## Milita en un partido ficticio o, con "", pasa a independiente (pierde el apoyo acumulado en el partido).
-	if terminada():
-		return _no("fin")
+	if terminada() or CarreraLiceo.en_liceo(self):
+		return _no(cerrada())
 	if id_partido == String(st["partido"]):
 		return _no("sin_cambio")
 	if id_partido != "" and not partidos.has(id_partido) and not (id_partido == "propio" and CarreraPartido.inscrito(self)):
@@ -281,6 +295,7 @@ func afiliar(id_partido: String) -> Dictionary:
 	st["partido"] = id_partido
 	st["apoyo_partido"] = 0.0
 	CarreraPartido.al_afiliar(self)
+	CarreraLiceo.al_afiliar(self)
 	cronica("afiliacion", id_partido, "")
 	_anotar("v_afiliar", {"partido": id_partido})
 	return {"ok": true}
@@ -289,6 +304,11 @@ func afiliar(id_partido: String) -> Dictionary:
 func decidir(id_evento: String, idx: int) -> Dictionary:
 	## Resuelve el evento de vida pendiente con la opción `idx` (CarreraEventos.decidir).
 	return CarreraEventos.decidir(self, id_evento, idx)
+
+
+func cerrada() -> String:
+	## Razón por la que la vida no admite acciones de adulto: «fin» (terminó) o «etapa_liceo» (aún en el liceo); "" si las admite.
+	return "fin" if terminada() else ("etapa_liceo" if CarreraLiceo.en_liceo(self) else "")
 
 
 # --- interno ---------------------------------------------------------------------------------------------------------
@@ -317,6 +337,8 @@ func _semestre_estudios(foco: String) -> void:
 		nota += float(n["trabajando"])
 	if float(st["bienestar"]) < float(cat["bienestar_bajo"]):
 		nota += float(n["bienestar_bajo"])
+	if st.has("liceo"):  # §R24: lo que dejó el liceo (Estudio; liceo técnico en carreras técnicas)
+		nota += CarreraLiceo.nota_adulta(self, inst)
 	nota = snappedf(clampf(nota, float(n["minima"]), float(n["maxima"])), 0.1)
 	e["notas"].append(nota)
 	e["cursados"] = int(e["cursados"]) + 1
@@ -347,6 +369,7 @@ func _semestre_dinero() -> void:
 	var c := String(st["cargo"])
 	if c != "":
 		ingreso += float(cat["cargos"][c]["sueldo"])
+	ingreso += CarreraMoneda.dieta(self)  # §R23: dieta de expresidente, salvo suspendida
 	if estudiando():
 		ingreso += float(cat["origenes"][String(inicio["origen"])]["apoyo_semestral"])
 	var pago := 0.0
@@ -366,7 +389,10 @@ func _aplicar(ef: Dictionary) -> void:
 	for k in ef:
 		var key := String(k)
 		if STATS.has(key):
-			st[key] = clampf(float(st[key]) + float(ef[k]), 0.0, 100.0)
+			var x := float(ef[k])
+			if key == "bienestar" and x < 0.0 and st.has("aguante"):  # §R24: el Carácter del liceo amortigua el cansancio
+				x *= 1.0 - float(st["aguante"])
+			st[key] = clampf(float(st[key]) + x, 0.0, 100.0)
 		elif key == "ahorros" or key == "deuda":
 			st[key] = float(st[key]) + float(ef[k])
 	if float(st["ahorros"]) < 0.0:
@@ -406,4 +432,4 @@ func _no(razon: String) -> Dictionary:
 
 func exportar(huella: String) -> Dictionary:
 	## Guardado por eventos: versión, semilla, inicio, huella de data/carrera_vida.json y entradas.
-	return {"version": VERSION, "semilla": semilla, "inicio": inicio.duplicate(), "huella": huella, "entradas": entradas.duplicate(true)}
+	return {"version": VERSION, "semilla": semilla, "inicio": inicio.duplicate(true), "huella": huella, "entradas": entradas.duplicate(true)}

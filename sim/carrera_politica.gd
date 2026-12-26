@@ -45,8 +45,8 @@ static func requisitos(v: CarreraVida, cargo: String, via: String = "") -> Dicti
 	var c: Dictionary = cargos[cargo]
 	var t_e := int(v.st["t"]) + 1
 	var r := ""
-	if v.terminada():
-		r = "fin"
+	if v.cerrada() != "":
+		r = v.cerrada()
 	elif not bool(c["jugable"]):
 		r = "cargo_no_jugable"
 	elif c.has("nombramiento"):

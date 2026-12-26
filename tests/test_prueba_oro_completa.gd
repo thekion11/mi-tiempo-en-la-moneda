@@ -3,7 +3,7 @@ extends SceneTree
 
 ## Huella de referencia: es idéntica en Godot 4.3 y 4.7.2 (Huella escribe los números igual en todas las versiones). Si un cambio de reglas o de datos
 ## es intencional, actualízala con el valor que imprime el fallo.
-const ORO := "6503959ba76f2f7772703c41318aad944020c08bb479f462772865a34374860b"  # R25: costo a las 21 cartas sin costo y metas a 1 de capital, sobre #303, #304 y main d7c33ff: oro regenerado
+const ORO := "7d333e54218583249cfc894e204c1d746ba669510709b43a3d6f083bbeb553ec"  # R25: costo a las cartas sin costo y metas a 1 de capital, sobre main 8636d626 (#301): oro regenerado
 
 var _fallos: int = 0
 

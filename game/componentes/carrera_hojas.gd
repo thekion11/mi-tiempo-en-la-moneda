@@ -80,8 +80,8 @@ static func _margen(hijo: Control) -> MarginContainer:
 	return m
 
 
-static func inicio(datos: Dictionary, campo: LineEdit, region: OptionButton, elegir_origen: Callable, origen: String) -> Array[Control]:
-	## Formulario de inicio: quién eres (con la cara que sale de tu nombre), región y origen familiar.
+static func inicio(datos: Dictionary, campo: LineEdit, region: OptionButton, elegir_origen: Callable, origen: String, liceo: bool = false) -> Array[Control]:
+	## Formulario de inicio: quién eres (con la cara que sale de tu nombre), región y origen familiar (con `liceo`, §R24, sin la presentación de la vida a los 18).
 	var cat: Dictionary = datos["carrera_vida"]
 	var out: Array[Control] = []
 	var h := HBoxContainer.new()
@@ -93,10 +93,11 @@ static func inicio(datos: Dictionary, campo: LineEdit, region: OptionButton, ele
 	if not campo.has_meta("_con_cara"):
 		campo.set_meta("_con_cara", true)
 		campo.text_changed.connect(_cambiar_cara.bind(campo.get_instance_id()))
-	var intro := Tema.etiqueta(Idioma.t("Tienes 18 años y acabas de terminar el liceo. Estudia, trabaja, milita o no, gana tus primeras elecciones y, desde los 35, postula a La Moneda. Cada decisión queda en tu historia."), 13, Tema.CREMA)
-	intro.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	intro.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	h.add_child(intro)
+	if not liceo:
+		var intro := Tema.etiqueta(Idioma.t("Tienes 18 años y acabas de terminar el liceo. Estudia, trabaja, milita o no, gana tus primeras elecciones y, desde los 35, postula a La Moneda. Cada decisión queda en tu historia."), 13, Tema.CREMA)
+		intro.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		intro.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(intro)
 	out.append(h)
 	out.append(CarreraTarjetas.linea("personas", Idioma.t("Tu nombre"), 13, Tema.CREMA))
 	out.append(campo)

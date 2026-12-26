@@ -50,6 +50,70 @@
         "delta": -1
       }
     ],
+    "opciones": [
+      {
+        "texto": "Camiones aljibe y un subsidio de riego de emergencia",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Acelerar la planta desaladora por decreto de urgencia",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ],
+        "diferido": {
+          "semanas": 12,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 1.5
+            }
+          ],
+          "texto": "La desaladora del norte empieza a entregar agua."
+        }
+      },
+      {
+        "texto": "Pedir a las mineras que compartan sus derechos de agua",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ],
+        "riesgo": {
+          "prob": 0.4,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -1.5
+            }
+          ]
+        }
+      }
+    ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#dipres_2026",
     "familia": "naturaleza",
@@ -87,6 +151,81 @@
         "delta": 6
       }
     ],
+    "opciones": [
+      {
+        "texto": "Decretar estado de catástrofe y desplegar a las Fuerzas Armadas en la zona",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -4
+          },
+          {
+            "ind": "cohesion",
+            "delta": 3
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 5
+          }
+        ]
+      },
+      {
+        "texto": "Crear un fondo de reconstrucción con un impuesto transitorio",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -4
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          },
+          {
+            "ind": "cohesion",
+            "delta": 2
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 5
+          }
+        ],
+        "diferido": {
+          "semanas": 10,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 2
+            }
+          ],
+          "texto": "Las viviendas de emergencia del fondo de reconstrucción llegan a tiempo."
+        }
+      },
+      {
+        "texto": "Reconstruir con el presupuesto vigente y postergar otras obras",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -3
+          },
+          {
+            "ind": "fiscal",
+            "delta": -3
+          },
+          {
+            "ind": "cohesion",
+            "delta": 3
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 8
+          }
+        ]
+      }
+    ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ficticio_2026",
     "familia": "naturaleza"
@@ -108,6 +247,64 @@
       {
         "ind": "capital",
         "delta": -2
+      }
+    ],
+    "opciones": [
+      {
+        "texto": "Negociar una rebaja transitoria del impuesto al diésel",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Querellarse contra quienes bloqueen las rutas",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": -2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ],
+        "riesgo": {
+          "prob": 0.35,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -2
+            }
+          ]
+        }
+      },
+      {
+        "texto": "Esperar a que el paro se desgaste",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -3
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
       }
     ],
     "etapa": "gobierno",
@@ -140,6 +337,51 @@
         "delta": 1
       }
     ],
+    "opciones": [
+      {
+        "texto": "Ahorrar el excedente en el fondo soberano",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 4
+          }
+        ]
+      },
+      {
+        "texto": "Adelantar obras en las regiones mineras",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 1.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Bajar el impuesto a los combustibles mientras dure",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          }
+        ]
+      }
+    ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ficticio_2026",
     "familia": "economia",
@@ -168,6 +410,59 @@
       {
         "ind": "cohesion",
         "delta": -1
+      }
+    ],
+    "opciones": [
+      {
+        "texto": "Recibir a las federaciones en La Moneda",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Anunciar más becas en el próximo presupuesto",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Defender el sistema actual en cadena nacional",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -3
+          },
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
       }
     ],
     "etapa": "gobierno",
@@ -528,6 +823,68 @@
         "delta": -1
       }
     ],
+    "opciones": [
+      {
+        "texto": "Mesa de trabajo con los gremios y un bono de término",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Descontar los días no trabajados",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -2
+          },
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1.5
+          }
+        ],
+        "riesgo": {
+          "prob": 0.35,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -1.5
+            }
+          ]
+        }
+      },
+      {
+        "texto": "Reforzar los hospitales con médicos de la atención primaria",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 2
+          }
+        ]
+      }
+    ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ficticio_2026",
     "familia": "social",
@@ -556,6 +913,42 @@
       {
         "ind": "aprobacion",
         "delta": -1
+      }
+    ],
+    "opciones": [
+      {
+        "texto": "Ofrecer la mediación de la Dirección del Trabajo",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -1.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "No intervenir: es un conflicto entre privados",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -2.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ]
       }
     ],
     "etapa": "gobierno",
@@ -618,6 +1011,34 @@
         "delta": -1
       }
     ],
+    "opciones": [
+      {
+        "texto": "Usar el fondo de estabilización de los combustibles",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Dejar que el Banco Central actúe solo y pedir calma",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.5
+          }
+        ]
+      }
+    ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ficticio_2026",
     "familia": "economia",
@@ -676,6 +1097,47 @@
       {
         "ind": "cohesion",
         "delta": -1
+      }
+    ],
+    "opciones": [
+      {
+        "texto": "Respaldar al ministro y salir a defenderlo",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -2
+          },
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          }
+        ],
+        "riesgo": {
+          "prob": 0.35,
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -2
+            },
+            {
+              "ind": "aprobacion",
+              "delta": -1
+            }
+          ]
+        }
+      },
+      {
+        "texto": "Pedirle la renuncia antes de la votación",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -2
+          }
+        ]
       }
     ],
     "etapa": "gobierno",
@@ -1164,6 +1626,38 @@
         "delta": -1
       }
     ],
+    "opciones": [
+      {
+        "texto": "Apoyar al comercio de las ciudades fronterizas",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -1.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Promover el turismo argentino en el sur",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -0.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": -0.5
+          }
+        ]
+      }
+    ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ficticio_2026",
     "pais": "ARG",
@@ -1210,6 +1704,53 @@
         "delta": -1
       }
     ],
+    "opciones": [
+      {
+        "texto": "Responder con una nota diplomática firme",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -0.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Proponer una mesa técnica sobre gas y puertos",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1.5
+          }
+        ],
+        "diferido": {
+          "semanas": 10,
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": 1.5
+            }
+          ],
+          "texto": "La mesa técnica con Bolivia baja la tensión."
+        }
+      },
+      {
+        "texto": "No responder y dejar que pase",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      }
+    ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ficticio_2026",
     "pais": "BOL",
@@ -1250,6 +1791,61 @@
       {
         "ind": "aprobacion",
         "delta": -1
+      }
+    ],
+    "opciones": [
+      {
+        "texto": "Reforzar los controles en la frontera norte",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Abrir un registro y regularizar a quienes ya trabajan aquí",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1.5
+          },
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Pedir apoyo a Naciones Unidas y a los países de la región",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": -0.5
+          }
+        ],
+        "diferido": {
+          "semanas": 8,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 0.5
+            }
+          ],
+          "texto": "Llega la ayuda internacional para atender a los migrantes en el norte."
+        }
       }
     ],
     "etapa": "gobierno",
@@ -4244,7 +4840,11 @@
             "delta": -2
           }
         ],
-        "relacion": 1
+        "relacion": 1,
+        "cadena": {
+          "evento": "evt_vit_sede_carpeta",
+          "semanas": 4
+        }
       },
       {
         "texto": "Apoyo con límite de gasto",
@@ -4258,7 +4858,11 @@
             "delta": -1
           }
         ],
-        "relacion": 0
+        "relacion": 0,
+        "cadena": {
+          "evento": "evt_vit_sede_carpeta",
+          "semanas": 8
+        }
       },
       {
         "texto": "Declinar",
@@ -11639,7 +12243,7 @@
     "fuente": "fuentes.json#ficticio_2026",
     "opciones": [
       {
-        "texto": "Ingenio: pedir a las mineras que inyecten su generación de respaldo a la red",
+        "texto": "Pedir a las mineras que inyecten su generación de respaldo a la red",
         "ingenio": true,
         "efectos": [
           {
@@ -11750,7 +12354,7 @@
     "fuente": "fuentes.json#ficticio_2026",
     "opciones": [
       {
-        "texto": "Ingenio: convocar a equipos universitarios de seguridad informática",
+        "texto": "Convocar a equipos universitarios de seguridad informática",
         "ingenio": true,
         "efectos": [
           {
@@ -11857,7 +12461,7 @@
     "fuente": "fuentes.json#ficticio_2026",
     "opciones": [
       {
-        "texto": "Ingenio: cortafuegos con la maquinaria agrícola de los vecinos",
+        "texto": "Cortafuegos con la maquinaria agrícola de los vecinos",
         "ingenio": true,
         "efectos": [
           {
@@ -12697,7 +13301,7 @@
         ]
       },
       {
-        "texto": "Enviar a la canciller o el canciller",
+        "texto": "Enviar a la Cancillería en tu representación",
         "efectos": [
           {
             "ind": "capital",
@@ -12897,7 +13501,7 @@
         ]
       },
       {
-        "texto": "Enviar a la canciller o el canciller",
+        "texto": "Enviar a la Cancillería en tu representación",
         "efectos": [
           {
             "ind": "capital",
@@ -13346,7 +13950,7 @@
         ]
       },
       {
-        "texto": "Enviar a la canciller o el canciller",
+        "texto": "Enviar a la Cancillería en tu representación",
         "efectos": [
           {
             "ind": "capital",
@@ -13546,7 +14150,7 @@
         ]
       },
       {
-        "texto": "Enviar a la canciller o el canciller",
+        "texto": "Enviar a la Cancillería en tu representación",
         "efectos": [
           {
             "ind": "capital",
@@ -13956,7 +14560,7 @@
         ]
       },
       {
-        "texto": "Enviar a la canciller o el canciller",
+        "texto": "Enviar a la Cancillería en tu representación",
         "efectos": [
           {
             "ind": "capital",
@@ -14156,7 +14760,7 @@
         ]
       },
       {
-        "texto": "Enviar a la canciller o el canciller",
+        "texto": "Enviar a la Cancillería en tu representación",
         "efectos": [
           {
             "ind": "capital",
@@ -15176,6 +15780,1748 @@
     ],
     "modelo_3d": [
       "tradicional-abandono"
+    ]
+  },
+  {
+    "id": "evt_vit_sede_carpeta",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.0,
+    "titulo": "La carpeta de candidatura",
+    "descripcion": "Chile postula a los Juegos Continentales. La comisión quiere saber dónde se compite y qué pasa con los recintos cuando se apaga la llama.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "area": "deporte",
+    "opciones": [
+      {
+        "texto": "Remodelar los recintos que ya existen",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.2
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_gana",
+          "semanas": 6
+        }
+      },
+      {
+        "texto": "Construir todo nuevo y a lo grande",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.8
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.4
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_gana",
+          "semanas": 6
+        }
+      },
+      {
+        "texto": "Repartir los juegos en tres regiones",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.3
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_gana",
+          "semanas": 6
+        }
+      },
+      {
+        "texto": "Retirar la postulación",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.8
+          },
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ]
+      }
+    ],
+    "actor": {
+      "id": "min_deporte",
+      "nombre": "Ministerio: Deporte"
+    }
+  },
+  {
+    "id": "evt_vit_sede_gana",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.0,
+    "titulo": "¡Somos sede!",
+    "descripcion": "La comisión leyó «Chile» con un acento raro y nadie lo corrigió. Quedan meses para tener todo listo.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "area": "deporte",
+    "opciones": [
+      {
+        "texto": "Partir por los recintos de entrenamiento",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.8
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_obras",
+          "semanas": 12
+        }
+      },
+      {
+        "texto": "Partir por la villa, que después será vivienda social",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1.0
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_obras",
+          "semanas": 12
+        }
+      },
+      {
+        "texto": "Anunciar primero y planificar después",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2.5
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 5
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_obras",
+          "semanas": 12
+        }
+      }
+    ],
+    "ramas": [
+      {
+        "evento": "evt_vit_sede_pierde",
+        "si": {
+          "ind": "capital",
+          "bajo": 35
+        }
+      }
+    ],
+    "ceremonia": true
+  },
+  {
+    "id": "evt_vit_sede_pierde",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.0,
+    "titulo": "La sede fue para otro",
+    "descripcion": "Perdimos por tres votos. La delegación ya había mandado a hacer las poleras.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "area": "deporte",
+    "opciones": [
+      {
+        "texto": "Felicitar al ganador y guardar la carpeta",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          },
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Usar lo avanzado en canchas de barrio",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.8
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.6
+          }
+        ]
+      },
+      {
+        "texto": "Culpar al jurado",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.3
+          },
+          {
+            "ind": "capital",
+            "delta": -1.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_vit_sede_obras",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.0,
+    "titulo": "La pista llega, el techo no",
+    "descripcion": "La obra principal lleva atraso. La empresa pide más plata y la comisión pide fotos.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "area": "deporte",
+    "opciones": [
+      {
+        "texto": "Pagar turnos de noche",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -0.7
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": -2
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_apertura",
+          "semanas": 20
+        }
+      },
+      {
+        "texto": "Achicar el proyecto y arrendar graderías",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.6
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.1
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_apertura",
+          "semanas": 20
+        }
+      },
+      {
+        "texto": "Prometer que se llega, sin mirar el calendario",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 4
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_apertura",
+          "semanas": 20
+        },
+        "riesgo": {
+          "prob": 0.5,
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": -1.2
+            },
+            {
+              "ind": "aprobacion",
+              "delta": -1.5
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_vit_sede_apertura",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "20:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Ceremonia inaugural",
+    "descripcion": "Sesenta mil personas, cuarenta delegaciones y un micrófono. En la galería alguien ya empezó a pifiar.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "area": "deporte",
+    "opciones": [
+      {
+        "texto": "Una frase: «Quedan inaugurados»",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_medallas",
+          "semanas": 2
+        }
+      },
+      {
+        "texto": "Un discurso con el balance del gobierno",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_medallas",
+          "semanas": 2
+        },
+        "riesgo": {
+          "prob": 0.6,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -2
+            }
+          ]
+        }
+      },
+      {
+        "texto": "Que inaugure una deportista de la región",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2.5
+          },
+          {
+            "ind": "capital",
+            "delta": -0.5
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_medallas",
+          "semanas": 2
+        }
+      }
+    ],
+    "ramas": [
+      {
+        "evento": "evt_vit_sede_apertura_mala",
+        "si": {
+          "ind": "riesgo_ejecucion",
+          "sobre": 45
+        }
+      }
+    ],
+    "ceremonia": true
+  },
+  {
+    "id": "evt_vit_sede_apertura_mala",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "20:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Ceremonia con olor a pintura",
+    "descripcion": "El recinto abrió anoche. Hay una puerta que no cierra y una delegación que no encuentra las llaves de su villa.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "area": "deporte",
+    "opciones": [
+      {
+        "texto": "Pedir disculpas y arreglar en vivo",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.4
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_medallas",
+          "semanas": 2
+        }
+      },
+      {
+        "texto": "Decir que es parte de la puesta en escena",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1.2
+          },
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_medallas",
+          "semanas": 2
+        }
+      },
+      {
+        "texto": "Buscar un responsable antes del postre",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.3
+          },
+          {
+            "ind": "cohesion",
+            "delta": -2
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_medallas",
+          "semanas": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_vit_sede_medallas",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.0,
+    "titulo": "La medalla que nadie esperaba",
+    "descripcion": "Una lanzadora de Chillán Viejo ganó el oro. Hace un mes hacía rifas para pagar el pasaje.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "area": "deporte",
+    "opciones": [
+      {
+        "texto": "Beca para todo el equipo, no solo para el oro",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.4
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_cuentas",
+          "semanas": 8
+        }
+      },
+      {
+        "texto": "Foto en La Moneda y premio en efectivo",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.1
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_cuentas",
+          "semanas": 8
+        },
+        "diferido": {
+          "semanas": 12,
+          "texto": "La campeona cuenta que el premio aún no llega.",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -1.2
+            }
+          ]
+        }
+      },
+      {
+        "texto": "Mandar un saludo",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.4
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_cuentas",
+          "semanas": 8
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_vit_sede_cuentas",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Se apagó la llama, llegó la cuenta",
+    "descripcion": "Contraloría pide rendir el gasto de los juegos. Los recintos ya no tienen quién pague la luz.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "area": "deporte",
+    "opciones": [
+      {
+        "texto": "Rendir todo y dejar plata fija para mantener",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -0.8
+          },
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_vivo",
+          "semanas": 26
+        }
+      },
+      {
+        "texto": "Pasarle los recintos a cada municipio",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 0.3
+          },
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_medias",
+          "semanas": 26
+        }
+      },
+      {
+        "texto": "Cerrar con candado hasta nuevo aviso",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 0.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_elefante",
+          "semanas": 26
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_vit_sede_vivo",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Un martes cualquiera en el parque",
+    "descripcion": "Donde se corrieron los cien metros hoy hay clases de natación, una feria y un señor que trota en chalas.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "area": "deporte",
+    "opciones": [
+      {
+        "texto": "Abrirlo gratis los fines de semana",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.2
+          }
+        ]
+      },
+      {
+        "texto": "Traer un campeonato juvenil todos los años",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.2
+          },
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_vit_sede_medias",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Tres recintos llenos y dos vacíos",
+    "descripcion": "Los municipios con plata llenaron su recinto. Los otros piden ayuda para cambiar las ampolletas.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "area": "deporte",
+    "opciones": [
+      {
+        "texto": "Un fondo para los que no pueden solos",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Concesionar los vacíos",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 0.4
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Que se arreglen entre ellos",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          },
+          {
+            "ind": "capital",
+            "delta": 0.8
+          }
+        ]
+      }
+    ],
+    "ramas": [
+      {
+        "evento": "evt_vit_sede_elefante",
+        "si": {
+          "decision": {
+            "evento": "evt_vit_sede_carpeta",
+            "idx": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_vit_sede_elefante",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.0,
+    "titulo": "El elefante blanco",
+    "descripcion": "El velódromo tiene pasto en la pista y un perro que lo cuida. Un programa de televisión ya grabó el dron.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "area": "deporte",
+    "opciones": [
+      {
+        "texto": "Reabrirlo como escuela de deportes",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1.2
+          }
+        ]
+      },
+      {
+        "texto": "Demoler y hacer viviendas",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.4
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1.0
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "texto": "Decir que es patrimonio en desuso",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -2.5
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_vit_dep_clasificacion",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "21:00",
+    "peso_sorteo": 0.05,
+    "titulo": "Noventa minutos y todo un país",
+    "descripcion": "La selección se juega la clasificación en Santiago. Tu equipo ya preguntó si vas al estadio.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "social",
+    "area": "deporte",
+    "opciones": [
+      {
+        "texto": "Ir al estadio, con camiseta",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ],
+        "riesgo": {
+          "prob": 0.45,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -1.2
+            }
+          ]
+        }
+      },
+      {
+        "texto": "Verla en una plaza de barrio",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.8
+          },
+          {
+            "ind": "capital",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Trabajar y no opinar",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ]
+      }
+    ],
+    "meses": [
+      3,
+      6,
+      9,
+      10,
+      11
+    ]
+  },
+  {
+    "id": "evt_vit_dep_rifa",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.05,
+    "titulo": "La campeona vende completos para viajar",
+    "descripcion": "Clasificó a un mundial y juntó la mitad del pasaje en una completada. El video ya tiene dos millones de vistas.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "ministerio",
+    "area": "deporte",
+    "opciones": [
+      {
+        "texto": "Pagar los viajes de todos los clasificados",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.4
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.5
+          }
+        ],
+        "relacion": 1
+      },
+      {
+        "texto": "Comprar cien completos",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.6
+          }
+        ],
+        "relacion": 0,
+        "diferido": {
+          "semanas": 8,
+          "texto": "La campeona agradece los completos y pregunta por la ley de donaciones.",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -0.8
+            }
+          ]
+        }
+      },
+      {
+        "texto": "Recordar que existe un formulario",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1.5
+          }
+        ],
+        "relacion": -1
+      }
+    ],
+    "actor": {
+      "id": "min_deporte",
+      "nombre": "Ministerio: Deporte"
+    }
+  },
+  {
+    "id": "evt_vit_dep_candado",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.2,
+    "titulo": "La cancha con candado",
+    "descripcion": "Declinaste la candidatura para ahorrar. Hoy los vecinos muestran una multicancha cerrada: tampoco hubo plata para esa.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "memoria",
+    "area": "deporte",
+    "opciones": [
+      {
+        "texto": "Abrirla mañana, con monitor pagado",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.3
+          }
+        ]
+      },
+      {
+        "texto": "Pedirle la llave al alcalde, en cámara",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.4
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Explicar el marco presupuestario",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1.2
+          }
+        ]
+      }
+    ],
+    "requiere": {
+      "decision": {
+        "evento": "evt_min_deporte",
+        "idx": 2
+      }
+    }
+  },
+  {
+    "id": "evt_vit_dep_inclusion",
+    "tipo": "programado",
+    "dia_objetivo": 584,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Los juegos mundiales de la inclusión",
+    "descripcion": "Más de seis mil deportistas de más de ciento setenta países llegan a Santiago para los juegos de las Olimpiadas Especiales.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#special_olympics_2027",
+    "familia": "social",
+    "area": "deporte",
+    "opciones": [
+      {
+        "texto": "Dejar los recintos accesibles para siempre",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.8
+          }
+        ],
+        "diferido": {
+          "semanas": 40,
+          "texto": "Los recintos accesibles se usan todas las semanas.",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 1
+            }
+          ]
+        }
+      },
+      {
+        "texto": "Voluntariado en todos los colegios",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.4
+          },
+          {
+            "ind": "capital",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Asistir a la inauguración y nada más",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.4
+          }
+        ]
+      }
+    ],
+    "ceremonia": true,
+    "meta": {
+      "fecha_real": "2027-10-16",
+      "cifras_ilustrativas": true
+    }
+  },
+  {
+    "id": "evt_vit_cie_eclipse",
+    "tipo": "programado",
+    "dia_objetivo": 276,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Viene un eclipse al sur",
+    "descripcion": "En ocho semanas el Sol será un anillo sobre un pueblo de la Patagonia. Tiene pocas camas y espera miles de visitas.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#eclipsewise_2027",
+    "familia": "social",
+    "area": "ciencia",
+    "opciones": [
+      {
+        "texto": "Campamentos, baños, salud y lentes certificados",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -0.4
+          },
+          {
+            "ind": "capital",
+            "delta": -0.5
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_cie_eclipse_bien",
+          "semanas": 8
+        }
+      },
+      {
+        "texto": "Que se organice el municipio",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_cie_eclipse_mal",
+          "semanas": 8
+        }
+      },
+      {
+        "texto": "Un gran escenario con pantalla gigante",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -0.6
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_cie_eclipse_nublado",
+          "semanas": 8
+        }
+      }
+    ],
+    "actor": {
+      "id": "min_ciencia",
+      "nombre": "Ministerio: Ciencia"
+    },
+    "meta": {
+      "fecha_real": "2027-02-06",
+      "cifras_ilustrativas": true
+    }
+  },
+  {
+    "id": "evt_vit_cie_eclipse_bien",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "11:55",
+    "peso_sorteo": 0.0,
+    "titulo": "Minutos de anillo",
+    "descripcion": "El pueblo entero miró al cielo con lentes de cartón. Los gallos cantaron dos veces.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "area": "ciencia",
+    "opciones": [
+      {
+        "texto": "Dejar un observatorio escolar en el pueblo",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.3
+          }
+        ]
+      },
+      {
+        "texto": "Agradecer al pueblo y publicar las fotos",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.3
+          }
+        ]
+      }
+    ],
+    "ceremonia": true
+  },
+  {
+    "id": "evt_vit_cie_eclipse_mal",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "11:55",
+    "peso_sorteo": 0.0,
+    "titulo": "Veinte mil personas y un baño",
+    "descripcion": "El eclipse salió perfecto. La cola para el baño salió en las noticias de varios países.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "area": "ciencia",
+    "opciones": [
+      {
+        "texto": "Mandar ayuda y hacerse cargo",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.8
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.4
+          }
+        ]
+      },
+      {
+        "texto": "Recordar que organizaba el municipio",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_vit_cie_eclipse_nublado",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "11:55",
+    "peso_sorteo": 0.0,
+    "titulo": "La pantalla gigante muestra nubes",
+    "descripcion": "Los minutos del anillo fueron grises. En la pantalla se vio muy bien la publicidad.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "area": "ciencia",
+    "opciones": [
+      {
+        "texto": "Regalar la pantalla al liceo",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.8
+          }
+        ]
+      },
+      {
+        "texto": "Echarle la culpa a la nube",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.4
+          },
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_vit_cie_fuga",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.05,
+    "titulo": "Se va la investigadora del año",
+    "descripcion": "Ganó el premio nacional en marzo. En abril firmó con una universidad que tiene microscopio.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "ministerio",
+    "area": "ciencia",
+    "opciones": [
+      {
+        "texto": "Un fondo de equipamiento abierto a todos",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.8
+          }
+        ],
+        "relacion": 1,
+        "diferido": {
+          "semanas": 40,
+          "texto": "El fondo de equipamiento trae de vuelta a tres equipos.",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 1
+            }
+          ]
+        }
+      },
+      {
+        "texto": "Ofrecerle un microscopio solo a ella",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          }
+        ],
+        "relacion": 0
+      },
+      {
+        "texto": "Desearle éxito",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1.2
+          }
+        ],
+        "relacion": -1
+      }
+    ],
+    "actor": {
+      "id": "min_ciencia",
+      "nombre": "Ministerio: Ciencia"
+    }
+  },
+  {
+    "id": "evt_vit_cie_telescopio",
+    "tipo": "programado",
+    "dia_objetivo": 1197,
+    "hora_etiqueta": "22:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Primera luz de prueba",
+    "descripcion": "En el desierto de Antofagasta, el telescopio óptico más grande del mundo hace sus primeras observaciones de prueba.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#eso_elt_2029",
+    "familia": "social",
+    "area": "ciencia",
+    "opciones": [
+      {
+        "texto": "Una visita por año para cada liceo del norte",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.6
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.3
+          }
+        ]
+      },
+      {
+        "texto": "Que las empresas chilenas hagan los repuestos",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.6
+          },
+          {
+            "ind": "fiscal",
+            "delta": 0.4
+          },
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Salir en la foto",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ],
+        "riesgo": {
+          "prob": 0.4,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -0.8
+            }
+          ]
+        }
+      }
+    ],
+    "ceremonia": true,
+    "meta": {
+      "fecha_real": "2029",
+      "cifras_ilustrativas": true,
+      "nota": "ESO anuncia las primeras observaciones de prueba para 2029, sin día: el juego las pone el 20-jun-2029."
+    }
+  },
+  {
+    "id": "evt_vit_cie_antartica",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.04,
+    "titulo": "La puerta de la Antártica",
+    "descripcion": "Tres países preguntan desde dónde zarpar. Punta Arenas quiere el muelle, los laboratorios y el apodo.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "ministerio",
+    "area": "ciencia",
+    "opciones": [
+      {
+        "texto": "Invertir en el muelle y los laboratorios",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1.0
+          },
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ],
+        "relacion": 1,
+        "diferido": {
+          "semanas": 50,
+          "texto": "Más expediciones zarpan desde Punta Arenas.",
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": 0.6
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 0.6
+            }
+          ]
+        }
+      },
+      {
+        "texto": "Organizar allá un congreso mundial",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.8
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.3
+          }
+        ],
+        "relacion": 1
+      },
+      {
+        "texto": "Dejarlo para otro presupuesto",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.7
+          }
+        ],
+        "relacion": -1
+      }
+    ],
+    "actor": {
+      "id": "min_ciencia",
+      "nombre": "Ministerio: Ciencia"
+    }
+  },
+  {
+    "id": "evt_vit_cul_feria",
+    "tipo": "programado",
+    "dia_objetivo": 574,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Invitados de honor",
+    "descripcion": "Chile es el país invitado de la feria del libro más grande del mundo. Hay un pabellón que llenar y una lista de autores que ya se filtró.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#buchmesse_2027",
+    "familia": "social",
+    "area": "cultura",
+    "opciones": [
+      {
+        "texto": "Delegación elegida por concurso, con regiones",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.5
+          },
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ],
+        "diferido": {
+          "semanas": 40,
+          "texto": "Editoriales de otros países compran libros chilenos.",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 0.6
+            },
+            {
+              "ind": "fiscal",
+              "delta": 0.3
+            }
+          ]
+        }
+      },
+      {
+        "texto": "Los consagrados de siempre",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.6
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.4
+          }
+        ],
+        "riesgo": {
+          "prob": 0.4,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -1
+            }
+          ]
+        }
+      },
+      {
+        "texto": "Un pabellón muy bonito, con pocos libros",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.8
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.2
+          },
+          {
+            "ind": "cohesion",
+            "delta": 0.6
+          }
+        ]
+      }
+    ],
+    "actor": {
+      "id": "min_cultura",
+      "nombre": "Ministerio: Cultura"
+    },
+    "meta": {
+      "fecha_real": "2027-10-06",
+      "cifras_ilustrativas": true
+    }
+  },
+  {
+    "id": "evt_vit_cul_humorista",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "23:30",
+    "peso_sorteo": 0.08,
+    "titulo": "La rutina es sobre ti",
+    "descripcion": "El festival está lleno y el humorista lleva ocho minutos imitando tu manera de saludar. El público pide otra.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "social",
+    "area": "cultura",
+    "opciones": [
+      {
+        "texto": "Reírte y subir el video",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "No comentar",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0
+          },
+          {
+            "ind": "capital",
+            "delta": 0.3
+          }
+        ]
+      },
+      {
+        "texto": "Reclamar por respeto a la investidura",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -2.5
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "meses": [
+      2
+    ]
+  },
+  {
+    "id": "evt_vit_cul_teatro",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.05,
+    "titulo": "Se llueve el teatro municipal",
+    "descripcion": "La función siguió con baldes en el escenario. La crítica dijo que mejoró el segundo acto.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "ministerio",
+    "area": "cultura",
+    "opciones": [
+      {
+        "texto": "Arreglar ese techo y revisar los demás",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.3
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.7
+          }
+        ],
+        "relacion": 1
+      },
+      {
+        "texto": "Arreglar solo ese techo",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.2
+          }
+        ],
+        "relacion": 0,
+        "diferido": {
+          "semanas": 20,
+          "texto": "Se llueve otro teatro.",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -0.9
+            }
+          ]
+        }
+      },
+      {
+        "texto": "Mandar baldes nuevos",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1.5
+          }
+        ],
+        "relacion": -1
+      }
+    ],
+    "actor": {
+      "id": "min_cultura",
+      "nombre": "Ministerio: Cultura"
+    },
+    "meses": [
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  {
+    "id": "evt_vit_cul_carnaval",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.07,
+    "titulo": "El carnaval no cabe en la calle",
+    "descripcion": "Miles de bailarines, tres días y una sola avenida. La ciudad quiere que sea el más grande del continente.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "social",
+    "area": "cultura",
+    "opciones": [
+      {
+        "texto": "Apoyar con seguridad, aseo y transporte",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.4
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.3
+          }
+        ]
+      },
+      {
+        "texto": "Traer artistas famosos de afuera",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.7
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.6
+          }
+        ],
+        "riesgo": {
+          "prob": 0.4,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -1
+            }
+          ]
+        }
+      },
+      {
+        "texto": "Pedir que bailen más despacio",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1.4
+          }
+        ]
+      }
+    ],
+    "meses": [
+      1,
+      2
     ]
   }
 ]

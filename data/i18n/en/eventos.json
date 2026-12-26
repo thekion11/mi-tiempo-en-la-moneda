@@ -9,23 +9,40 @@
   },
   "evt_sequia_norte": {
    "titulo": "Water shortage in the transverse valleys",
-   "descripcion": "Regional pressure for irrigation and drinking-water subsidies."
+   "descripcion": "Regional pressure for irrigation and drinking-water subsidies.",
+   "opciones.0.texto": "Water trucks and an emergency irrigation subsidy",
+   "opciones.1.texto": "Fast-track the desalination plant by urgent decree",
+   "opciones.1.diferido.texto": "The northern desalination plant starts delivering water.",
+   "opciones.2.texto": "Ask the mining companies to share their water rights"
   },
   "evt_terremoto": {
    "titulo": "Earthquake in the central zone",
-   "descripcion": "National emergency: reconstruction puts the government to the test."
+   "descripcion": "National emergency: reconstruction puts the government to the test.",
+   "opciones.0.texto": "Declare a state of catastrophe and deploy the Armed Forces to the area",
+   "opciones.1.texto": "Set up a reconstruction fund with a temporary tax",
+   "opciones.1.diferido.texto": "The reconstruction fund's emergency housing arrives on time.",
+   "opciones.2.texto": "Rebuild with the current budget and postpone other works"
   },
   "evt_paro_transporte": {
    "titulo": "Truckers' strike",
-   "descripcion": "Trucks on the highways and pressure over fuel prices."
+   "descripcion": "Trucks on the highways and pressure over fuel prices.",
+   "opciones.0.texto": "Negotiate a temporary cut in the diesel tax",
+   "opciones.1.texto": "Take legal action against those blocking the roads",
+   "opciones.2.texto": "Wait for the strike to wear itself out"
   },
   "evt_alza_cobre": {
    "titulo": "Copper prices rise",
-   "descripcion": "Extra fiscal revenue from mining."
+   "descripcion": "Extra fiscal revenue from mining.",
+   "opciones.0.texto": "Save the surplus in the sovereign fund",
+   "opciones.1.texto": "Bring forward public works in the mining regions",
+   "opciones.2.texto": "Cut the fuel tax while it lasts"
   },
   "evt_protesta_estudiantil": {
    "titulo": "Student marches",
-   "descripcion": "Demands for education funding."
+   "descripcion": "Demands for education funding.",
+   "opciones.0.texto": "Meet the student federations at La Moneda",
+   "opciones.1.texto": "Announce more scholarships in the next budget",
+   "opciones.2.texto": "Defend the current system on national TV"
   },
   "evt_cuenta_publica_a1": {
    "titulo": "State of the Nation: first year",
@@ -85,11 +102,16 @@
   },
   "evt_paro_salud": {
    "titulo": "Health workers' strike",
-   "descripcion": "Hospital care takes a hit."
+   "descripcion": "Hospital care takes a hit.",
+   "opciones.0.texto": "Working group with the unions and an end-of-strike bonus",
+   "opciones.1.texto": "Dock pay for the days not worked",
+   "opciones.2.texto": "Back up hospitals with primary-care doctors"
   },
   "evt_huelga_mineria": {
    "titulo": "Strike at a major mine",
-   "descripcion": "Copper output drops for a few weeks."
+   "descripcion": "Copper output drops for a few weeks.",
+   "opciones.0.texto": "Offer mediation by the Labor Directorate",
+   "opciones.1.texto": "Stay out of it: it's a dispute between private parties"
   },
   "evt_inflacion_baja": {
    "titulo": "Inflation surprises on the downside",
@@ -97,7 +119,9 @@
   },
   "evt_dolar_alto": {
    "titulo": "The dollar soars",
-   "descripcion": "Imports and fuel get more expensive."
+   "descripcion": "Imports and fuel get more expensive.",
+   "opciones.0.texto": "Use the fuel price stabilization fund",
+   "opciones.1.texto": "Let the Central Bank act on its own and call for calm"
   },
   "evt_inversion_privada": {
    "titulo": "Private investment announcement",
@@ -105,7 +129,9 @@
   },
   "evt_acusacion": {
    "titulo": "Constitutional accusation against a minister",
-   "descripcion": "The opposition puts pressure on the cabinet."
+   "descripcion": "The opposition puts pressure on the cabinet.",
+   "opciones.0.texto": "Back the minister and defend them in public",
+   "opciones.1.texto": "Ask for their resignation before the vote"
   },
   "evt_cumbre": {
    "titulo": "Regional summit of presidents",
@@ -169,7 +195,9 @@
   },
   "evt_vecino_arg_crisis": {
    "titulo": "Currency crisis in Argentina",
-   "descripcion": "The Argentine peso falls: trade pressure and tourism toward Chile."
+   "descripcion": "The Argentine peso falls: trade pressure and tourism toward Chile.",
+   "opciones.0.texto": "Support businesses in the border towns",
+   "opciones.1.texto": "Promote Argentine tourism in the south"
   },
   "evt_vecino_arg_acuerdo": {
    "titulo": "Energy agreement with Argentina",
@@ -177,7 +205,11 @@
   },
   "evt_vecino_bol_gas": {
    "titulo": "Tension with Bolivia over gas",
-   "descripcion": "The sea-access agenda is back on the table and diplomatic tension rises."
+   "descripcion": "The sea-access agenda is back on the table and diplomatic tension rises.",
+   "opciones.0.texto": "Reply with a firm diplomatic note",
+   "opciones.1.texto": "Propose a technical working group on gas and ports",
+   "opciones.1.diferido.texto": "The technical working group with Bolivia eases the tension.",
+   "opciones.2.texto": "Don't reply and let it pass"
   },
   "evt_vecino_per_elecciones": {
    "titulo": "Elections in Peru",
@@ -185,7 +217,11 @@
   },
   "evt_vecino_ven_migracion": {
    "titulo": "Migration wave from Venezuela",
-   "descripcion": "Arrivals through the north rise, and so does pressure on local services."
+   "descripcion": "Arrivals through the north rise, and so does pressure on local services.",
+   "opciones.0.texto": "Tighten controls on the northern border",
+   "opciones.1.texto": "Open a registry and regularize those already working here",
+   "opciones.2.texto": "Ask the United Nations and the countries of the region for support",
+   "opciones.2.diferido.texto": "International aid arrives to help migrants in the north."
   },
   "evt_vecino_bra_comercio": {
    "titulo": "Trade boom with Brazil",
@@ -1309,7 +1345,7 @@
   "evt_cri_apagon": {
    "titulo": "Blackout in the Norte Grande",
    "descripcion": "A substation failure leaves three northern regions without power; hospitals and mining sites run on generators.",
-   "opciones.0.texto": "Ingenuity: ask the mining companies to feed their backup generation into the grid",
+   "opciones.0.texto": "Ask the mining companies to feed their backup generation into the grid",
    "opciones.1.texto": "Rolling blackouts by sector during repairs",
    "opciones.2.texto": "Wait for the transmission company's report"
   },
@@ -1322,7 +1358,7 @@
   "evt_cri_ciberataque": {
    "titulo": "Cyberattack on state services",
    "descripcion": "A ransomware attack blocks online services and threatens to publish citizens' data.",
-   "opciones.0.texto": "Ingenuity: call in university cybersecurity teams",
+   "opciones.0.texto": "Call in university cybersecurity teams",
    "opciones.1.texto": "Hire a foreign incident-response firm",
    "opciones.2.texto": "Deny that any data was compromised"
   },
@@ -1335,7 +1371,7 @@
   "evt_cri_incendio": {
    "titulo": "Wildfire out of control",
    "descripcion": "The wind drives a fire toward the homes of a rural district and the brigades can't cope.",
-   "opciones.0.texto": "Ingenuity: firebreaks using the neighbors' farm machinery",
+   "opciones.0.texto": "Firebreaks using the neighbors' farm machinery",
    "opciones.1.texto": "Lease tanker planes",
    "opciones.2.texto": "Leave the emergency to the existing brigades"
   },
@@ -1438,7 +1474,7 @@
    "descripcion": "New York: the United Nations high-level week awaits Chile's speech.",
    "opciones.0.texto": "Travel and talk about climate change",
    "opciones.1.texto": "Travel and talk about trade and lithium",
-   "opciones.2.texto": "Send the Foreign minister"
+   "opciones.2.texto": "Send the Foreign Minister in your place"
   },
   "evt_licenciaturas_a2": {
    "titulo": "Graduations at the military and police academies",
@@ -1466,7 +1502,7 @@
    "descripcion": "Asia-Pacific leaders meet and Chile seeks trade agreements.",
    "opciones.0.texto": "Attend and sign agreements",
    "opciones.1.texto": "Attend with a speech on integration",
-   "opciones.2.texto": "Send the Foreign minister"
+   "opciones.2.texto": "Send the Foreign Minister in your place"
   },
   "evt_incendios_temporada_a3": {
    "titulo": "Wildfire season plan",
@@ -1526,7 +1562,7 @@
    "descripcion": "New York again: Chile comes to the General Assembly with its own agenda on climate and migration.",
    "opciones.0.texto": "Travel and talk about climate change",
    "opciones.1.texto": "Travel and talk about trade and lithium",
-   "opciones.2.texto": "Send the Foreign minister"
+   "opciones.2.texto": "Send the Foreign Minister in your place"
   },
   "evt_licenciaturas_a3": {
    "titulo": "Graduations at the military and police academies",
@@ -1554,7 +1590,7 @@
    "descripcion": "Latin America and the Caribbean meet and Chile must set out its regional stance.",
    "opciones.0.texto": "Attend and sign agreements",
    "opciones.1.texto": "Attend with a speech on integration",
-   "opciones.2.texto": "Send the Foreign minister"
+   "opciones.2.texto": "Send the Foreign Minister in your place"
   },
   "evt_incendios_temporada_a4": {
    "titulo": "Wildfire season plan",
@@ -1608,7 +1644,7 @@
    "descripcion": "Your last speech before the General Assembly: the international community expects a review of your foreign policy.",
    "opciones.0.texto": "Travel and talk about climate change",
    "opciones.1.texto": "Travel and talk about trade and lithium",
-   "opciones.2.texto": "Send the Foreign minister"
+   "opciones.2.texto": "Send the Foreign Minister in your place"
   },
   "evt_licenciaturas_a4": {
    "titulo": "Graduations at the military and police academies",
@@ -1636,7 +1672,7 @@
    "descripcion": "Chile attends Mercosur's twice-yearly summit as an associate state.",
    "opciones.0.texto": "Attend and sign agreements",
    "opciones.1.texto": "Attend with a speech on integration",
-   "opciones.2.texto": "Send the Foreign minister"
+   "opciones.2.texto": "Send the Foreign Minister in your place"
   },
   "evt_mitad_mandato_a3": {
    "titulo": "Midterm",
@@ -1798,6 +1834,192 @@
    "opciones.0.texto": "Accept and keep the secret",
    "opciones.1.texto": "Accept, but announce it",
    "opciones.2.texto": "Thank them and suggest another city"
+  },
+  "evt_vit_sede_carpeta": {
+   "titulo": "The bid book",
+   "descripcion": "Chile is bidding for the Continental Games. The committee wants to know where people will compete and what happens to the venues once the flame goes out.",
+   "opciones.0.texto": "Renovate the venues that already exist",
+   "opciones.1.texto": "Build everything new, and big",
+   "opciones.2.texto": "Spread the games over three regions",
+   "opciones.3.texto": "Withdraw the bid"
+  },
+  "evt_vit_sede_gana": {
+   "titulo": "We're the hosts!",
+   "descripcion": "The committee read out \"Chile\" in a strange accent and nobody corrected it. There are months left to get everything ready.",
+   "opciones.0.texto": "Start with the training venues",
+   "opciones.1.texto": "Start with the village, which will later be social housing",
+   "opciones.2.texto": "Announce first and plan later"
+  },
+  "evt_vit_sede_pierde": {
+   "titulo": "Somebody else got it",
+   "descripcion": "We lost by three votes. The delegation had already ordered the T-shirts.",
+   "opciones.0.texto": "Congratulate the winner and keep the bid book",
+   "opciones.1.texto": "Use the work done so far on neighborhood courts",
+   "opciones.2.texto": "Blame the jury"
+  },
+  "evt_vit_sede_obras": {
+   "titulo": "The track is here, the roof isn't",
+   "descripcion": "The main venue is running late. The builder wants more money and the committee wants photos.",
+   "opciones.0.texto": "Pay for night shifts",
+   "opciones.1.texto": "Shrink the project and rent stands",
+   "opciones.2.texto": "Promise it will be ready without checking the calendar"
+  },
+  "evt_vit_sede_apertura": {
+   "titulo": "Opening ceremony",
+   "descripcion": "Sixty thousand people, forty delegations and one microphone. Up in the stands, somebody has already started booing.",
+   "opciones.0.texto": "One line: \"I declare the games open\"",
+   "opciones.1.texto": "A speech on the government's record",
+   "opciones.2.texto": "Let an athlete from the region open them"
+  },
+  "evt_vit_sede_apertura_mala": {
+   "titulo": "A ceremony that smells of paint",
+   "descripcion": "The venue opened last night. One door won't close and one delegation can't find the keys to its village.",
+   "opciones.0.texto": "Apologize and fix it live",
+   "opciones.1.texto": "Say it's part of the show",
+   "opciones.2.texto": "Find someone to blame before dessert"
+  },
+  "evt_vit_sede_medallas": {
+   "titulo": "The medal nobody expected",
+   "descripcion": "A thrower from Chillán Viejo won gold. A month ago she was running raffles to pay for her ticket.",
+   "opciones.0.texto": "Grants for the whole team, not just the gold",
+   "opciones.1.texto": "A photo at La Moneda and a cash prize",
+   "opciones.2.texto": "Send congratulations",
+   "opciones.1.diferido.texto": "The champion says the prize money still hasn't arrived."
+  },
+  "evt_vit_sede_cuentas": {
+   "titulo": "The flame went out, the bill came in",
+   "descripcion": "The Comptroller wants the spending on the games accounted for. Nobody is left to pay the venues' power bill.",
+   "opciones.0.texto": "Account for everything and set aside money for upkeep",
+   "opciones.1.texto": "Hand the venues over to each municipality",
+   "opciones.2.texto": "Padlock them until further notice"
+  },
+  "evt_vit_sede_vivo": {
+   "titulo": "Just another Tuesday at the park",
+   "descripcion": "Where the hundred meters were run there are now swimming lessons, a market and a man jogging in flip-flops.",
+   "opciones.0.texto": "Open it free of charge on weekends",
+   "opciones.1.texto": "Host a youth championship every year"
+  },
+  "evt_vit_sede_medias": {
+   "titulo": "Three venues full, two empty",
+   "descripcion": "Municipalities with money filled their venue. The others are asking for help to change the light bulbs.",
+   "opciones.0.texto": "A fund for those that can't manage alone",
+   "opciones.1.texto": "Lease out the empty ones",
+   "opciones.2.texto": "Let them sort it out"
+  },
+  "evt_vit_sede_elefante": {
+   "titulo": "The white elephant",
+   "descripcion": "The velodrome has grass on the track and a dog looking after it. A TV show has already filmed it with a drone.",
+   "opciones.0.texto": "Reopen it as a sports school",
+   "opciones.1.texto": "Tear it down and build homes",
+   "opciones.2.texto": "Call it heritage not currently in use"
+  },
+  "evt_vit_dep_clasificacion": {
+   "titulo": "Ninety minutes and a whole country",
+   "descripcion": "The national team is playing for qualification in Santiago. Your staff has already asked if you're going to the stadium.",
+   "opciones.0.texto": "Go to the stadium, wearing the shirt",
+   "opciones.1.texto": "Watch it in a neighborhood square",
+   "opciones.2.texto": "Work, and say nothing"
+  },
+  "evt_vit_dep_rifa": {
+   "titulo": "The champion sells hot dogs to travel",
+   "descripcion": "She qualified for a world championship and raised half the fare selling completos. The video already has two million views.",
+   "opciones.0.texto": "Pay for every qualified athlete's trip",
+   "opciones.1.texto": "Buy a hundred hot dogs",
+   "opciones.2.texto": "Remind everyone there is a form",
+   "opciones.1.diferido.texto": "The champion says thanks for the hot dogs and asks about the donations law."
+  },
+  "evt_vit_dep_candado": {
+   "titulo": "The padlocked court",
+   "descripcion": "You turned down the bid to save money. Today the neighbors are showing a locked sports court: there was no money for that one either.",
+   "opciones.0.texto": "Open it tomorrow, with a paid coach",
+   "opciones.1.texto": "Ask the mayor for the key, on camera",
+   "opciones.2.texto": "Explain the budget framework"
+  },
+  "evt_vit_dep_inclusion": {
+   "titulo": "The world games of inclusion",
+   "descripcion": "More than six thousand athletes from more than one hundred and seventy countries arrive in Santiago for the Special Olympics World Games.",
+   "opciones.0.texto": "Leave the venues accessible for good",
+   "opciones.1.texto": "Volunteering in every school",
+   "opciones.2.texto": "Attend the opening and nothing else",
+   "opciones.0.diferido.texto": "The accessible venues are used every week."
+  },
+  "evt_vit_cie_eclipse": {
+   "titulo": "An eclipse is coming to the south",
+   "descripcion": "In eight weeks the Sun will be a ring over a town in Patagonia. It has few beds and expects thousands of visitors.",
+   "opciones.0.texto": "Campsites, toilets, health care and certified glasses",
+   "opciones.1.texto": "Let the municipality organize it",
+   "opciones.2.texto": "A big stage with a giant screen"
+  },
+  "evt_vit_cie_eclipse_bien": {
+   "titulo": "Minutes of ring",
+   "descripcion": "The whole town looked at the sky through cardboard glasses. The roosters crowed twice.",
+   "opciones.0.texto": "Leave a school observatory in the town",
+   "opciones.1.texto": "Thank the town and publish the photos"
+  },
+  "evt_vit_cie_eclipse_mal": {
+   "titulo": "Twenty thousand people and one toilet",
+   "descripcion": "The eclipse went perfectly. The line for the toilet made the news in several countries.",
+   "opciones.0.texto": "Send help and take responsibility",
+   "opciones.1.texto": "Point out that the municipality was in charge"
+  },
+  "evt_vit_cie_eclipse_nublado": {
+   "titulo": "The giant screen shows clouds",
+   "descripcion": "The minutes of the ring were gray. The advertising looked great on the screen.",
+   "opciones.0.texto": "Donate the screen to the high school",
+   "opciones.1.texto": "Blame the cloud"
+  },
+  "evt_vit_cie_fuga": {
+   "titulo": "The researcher of the year is leaving",
+   "descripcion": "She won the national prize in March. In April she signed with a university that has a microscope.",
+   "opciones.0.texto": "An equipment fund open to everyone",
+   "opciones.1.texto": "Offer a microscope just to her",
+   "opciones.2.texto": "Wish her luck",
+   "opciones.0.diferido.texto": "The equipment fund brings back three teams."
+  },
+  "evt_vit_cie_telescopio": {
+   "titulo": "First test light",
+   "descripcion": "In the Antofagasta desert, the largest optical telescope in the world makes its first test observations.",
+   "opciones.0.texto": "One visit a year for every high school in the north",
+   "opciones.1.texto": "Have Chilean companies make the spare parts",
+   "opciones.2.texto": "Get in the picture"
+  },
+  "evt_vit_cie_antartica": {
+   "titulo": "The gateway to Antarctica",
+   "descripcion": "Three countries are asking where to sail from. Punta Arenas wants the pier, the labs and the nickname.",
+   "opciones.0.texto": "Invest in the pier and the labs",
+   "opciones.1.texto": "Hold a world congress there",
+   "opciones.2.texto": "Leave it for another budget",
+   "opciones.0.diferido.texto": "More expeditions sail from Punta Arenas."
+  },
+  "evt_vit_cul_feria": {
+   "titulo": "Guests of honor",
+   "descripcion": "Chile is the guest country at the biggest book fair in the world. There is a pavilion to fill and a list of authors that has already leaked.",
+   "opciones.0.texto": "A delegation chosen by open call, regions included",
+   "opciones.1.texto": "The usual big names",
+   "opciones.2.texto": "A very pretty pavilion with few books",
+   "opciones.0.diferido.texto": "Foreign publishers are buying Chilean books."
+  },
+  "evt_vit_cul_humorista": {
+   "titulo": "The routine is about you",
+   "descripcion": "The festival is packed and the comedian has spent eight minutes imitating the way you wave. The crowd wants more.",
+   "opciones.0.texto": "Laugh and share the video",
+   "opciones.1.texto": "No comment",
+   "opciones.2.texto": "Demand respect for the office"
+  },
+  "evt_vit_cul_teatro": {
+   "titulo": "The municipal theater is leaking",
+   "descripcion": "The show went on with buckets on stage. The critics said the second act improved.",
+   "opciones.0.texto": "Fix that roof and check the others",
+   "opciones.1.texto": "Fix just that roof",
+   "opciones.2.texto": "Send new buckets",
+   "opciones.1.diferido.texto": "Another theater is leaking."
+  },
+  "evt_vit_cul_carnaval": {
+   "titulo": "The carnival doesn't fit in the street",
+   "descripcion": "Thousands of dancers, three days and a single avenue. The city wants it to be the biggest on the continent.",
+   "opciones.0.texto": "Help with security, cleaning and transport",
+   "opciones.1.texto": "Bring in famous artists from abroad",
+   "opciones.2.texto": "Ask them to dance more slowly"
   }
  }
 }

@@ -4,7 +4,7 @@ extends RefCounted
 ## segunda vuelta, votos en sala, leyes propias, obras), resumen de la vida y capítulos por edad. Solo presentación: la simulación
 ## guarda ids y la interfaz los cuenta.
 
-const CAPITULOS := [[18, 24, "Los años de formación"], [25, 34, "Los primeros pasos"], [35, 44, "La madurez política"], [45, 54, "La trayectoria"], [55, 200, "El legado"]]
+const CAPITULOS := [[0, 17, "Antes de los 18"], [18, 24, "Los años de formación"], [25, 34, "Los primeros pasos"], [35, 44, "La madurez política"], [45, 54, "La trayectoria"], [55, 200, "El legado"]]
 
 
 static func linea(v: CarreraVida, datos: Dictionary, k: String, a: String, b: String) -> String:
@@ -17,7 +17,8 @@ static func linea(v: CarreraVida, datos: Dictionary, k: String, a: String, b: St
 		"mudanza":
 			return CarreraTextos.tr_f("Te mudaste de %s a %s.", [CarreraTextos.region(datos, b), CarreraTextos.region(datos, a)])
 		"rival":
-			return CarreraTextos.tr_f("Apareció tu rival de generación: %s, de %s.", [a, CarreraTextos.partido(datos, b)])
+			var reencuentro := CarreraLiceoUI.reencuentro(v, a)  # §R24: el rival del centro de estudiantes vuelve
+			return CarreraTextos.tr_f("Apareció tu rival de generación: %s, de %s.", [a, CarreraTextos.partido(datos, b)]) + ("" if reencuentro == "" else " " + reencuentro)
 		"duelo_gana":
 			return CarreraTextos.tr_f("Le ganaste a %s en la elección a %s.", [a, CarreraTextos.nombre_cargo(v, b).to_lower()])
 		"duelo_pierde":
@@ -40,6 +41,12 @@ static func linea(v: CarreraVida, datos: Dictionary, k: String, a: String, b: St
 			return CarreraTextos.tr_f("Votaste %s: %s.", [CarreraTextos.voto_txt(b).to_lower(), CarreraTextos.ley_nombre(v, a)])
 		"renuncia_cargo":
 			return CarreraTextos.tr_f("Renunciaste a tu cargo de %s.", [CarreraTextos.nombre_cargo(v, a).to_lower()])
+		"moneda_asume":  # §R23
+			return Idioma.t("Asumiste la Presidencia de la República.")
+		"moneda_sale":
+			if a == "caida":
+				return Idioma.t("Tu gobierno no llegó al final y dejaste La Moneda. Gobierna el otro sector.")
+			return Idioma.t("Terminaste tu mandato y dejaste La Moneda. Tu sector sigue gobernando.") if b == "propio" else Idioma.t("Terminaste tu mandato y dejaste La Moneda. Gobierna el otro sector.")
 	return CarreraHistoria3.linea(v, k, a, b)
 
 

@@ -80,6 +80,7 @@ var indultos: Indultos  # carpetas de indulto (24-dic-2026, §IN)
 var ciudadanos: VozCiudadana  # cartas de vecinos y contingencias (24-dic-2026, §VC)
 var reeleccion: ReformaReeleccion  # §R19: la reforma de reelección como carta interactiva, su versión, la racha y el tope de mandatos
 var opos_gob: OposicionGobierno  # oposición que actúa cuando gobiernas (23-dic-2026, §C5-2)
+var vitrina: MotorVitrina  # deporte, ciencia y cultura que se notan (docs/VITRINA.md)
 var indices: MotorIndices  # índices sociales con fuente oficial y foto de los indicadores por gobierno (docs/INDICES_SOCIALES.md)
 var reg_idx := IndiceRegistro.new()  # índice por tipo del registro de acciones, para los lectores semanales (no es estado)
 
@@ -164,6 +165,7 @@ func _init(p_motor: MotorTurno) -> void:
 	indultos = Indultos.new(p_motor)
 	ciudadanos = VozCiudadana.new(p_motor)
 	indices = MotorIndices.new(p_motor)
+	vitrina = MotorVitrina.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 	p_motor.obras.coop = voz.cooperacion  # la relación con el gobernador acelera o frena las obras de su región
 	reglas.enlazar()  # §R8: velocidad de obras por reformas

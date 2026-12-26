@@ -150,8 +150,8 @@ static func mudarse(v: CarreraVida, region: String, distrito: int = 0) -> Dictio
 	## misma región, cambiarte de distrito cuesta menos y no reinicia la residencia ni te hace perder contactos ni trabajo.
 	var r := ""
 	var ds: Array = CarreraListas.distritos(v, region).map(func(d: Array) -> int: return int(d[0]))
-	if v.terminada():
-		r = "fin"
+	if v.cerrada() != "":
+		r = v.cerrada()
 	elif not (v.cat["core_escanos"] as Dictionary).has(region):
 		r = "region_invalida"
 	elif distrito != 0 and not ds.has(distrito):
