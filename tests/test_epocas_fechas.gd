@@ -95,7 +95,7 @@ func _escenarios(datos: Dictionary) -> void:
 	var hoy := _esc(datos, "gob_presidencia_2026")
 	_check(not hoy.has("mover_eventos") and not hoy.has("calendario"), "el gobierno de hoy no mueve eventos")
 	var col := _esc(datos, "gob_valdivia_1541")
-	_check(Escenario.errores(col, datos).is_empty() and (col["quitar_eventos"] as Array).size() == 317, "la Colonia quita 317 eventos (con los 7 titulares de la hoja de ruta) y valida sin tope de reglas.json")
+	_check(Escenario.errores(col, datos).is_empty() and (col["quitar_eventos"] as Array).size() == 343, "la Colonia quita 343 eventos (con los 7 titulares de la hoja de ruta y los 26 eventos de la vitrina) y valida sin tope de reglas.json")
 
 
 func _unidad(datos: Dictionary) -> void:

@@ -16,7 +16,21 @@ static func descripcion(ev: Dictionary) -> String:
 			if t.contains(cola):
 				t = t.replace(cola, "")
 				fin += " " + Idioma.t(String(c[1])) % int(ev[String(c[0])])
-	return Idioma.t(t) + fin
+	return _por_frases(t) + fin
+
+
+static func _por_frases(t: String) -> String:
+	## Un texto armado con varias frases de datos (el comunicado del informe económico: tasa, inflación y la advertencia) no tiene
+	## traducción entera: si no la hay, se traduce frase por frase.
+	var entero := Idioma.t(t)
+	if entero != t or not Idioma.ingles() or not t.contains(". "):
+		return entero
+	var partes: Array[String] = []
+	for f in t.split(". ", false):
+		var frase := f if f.ends_with(".") else f + "."
+		partes.append(Idioma.t(frase))
+	var r := " ".join(partes)
+	return r if t.ends_with(".") else r.trim_suffix(".")
 
 
 static func sublineas(ev: Dictionary) -> Array[String]:

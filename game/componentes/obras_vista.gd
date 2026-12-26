@@ -45,16 +45,22 @@ static func inauguradas(motor: MotorTurno) -> Array[Dictionary]:
 	## Obras terminadas al cerrar la semana anterior (del registro de acciones), en el orden en que se terminaron.
 	var e := motor.estado
 	var ids: Array[String] = []
+	var tramos: Array[String] = []  # primer tramo abierto (leyes.json › obras › tramos): la obra sigue en curso
 	for i in range(e.registro_acciones.size() - 1, -1, -1):
 		var a: Dictionary = e.registro_acciones[i]
 		if int(a["turno"]) < e.turno_actual - 1:
 			break
-		if String(a["tipo"]) == "obra_terminada" and int(a["turno"]) == e.turno_actual - 1:
-			ids.push_front(String(a["detalle"].get("obra", "")))
+		if int(a["turno"]) == e.turno_actual - 1 and String(a["tipo"]) in ["obra_terminada", "obra_tramo"]:
+			(ids if String(a["tipo"]) == "obra_terminada" else tramos).push_front(String(a["detalle"].get("obra", "")))
 	var res: Array[Dictionary] = []
 	for o in e.obras_terminadas:
 		if ids.has(String(o["id"])):
 			res.append(o)
+	for o in e.obras_en_curso:
+		if tramos.has(String(o["id"])):
+			var t := (o as Dictionary).duplicate()
+			t["primer_tramo"] = true
+			res.append(t)
 	return res
 
 

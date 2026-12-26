@@ -1,5 +1,5 @@
 {
- "nota": "Voz ciudadana (dueño, 23-dic-2026: «que los ciudadanos hagan exigencias directas, incluso nombres de lugares, o otras cosas ambiguas, opinar sobre contingencias»; docs/DECISIONES.md §VC). La lee sim/voz_ciudadana.gd desde leyes › voz_ciudadana. Vecinos, cartas, medios y casos FICTICIOS; las comunas son reales. {jugador}: nombre del personaje. Las figuras reales de los nombres murieron hace décadas y solo dan nombre a un lugar. Efectos: regional y nacional son aprobación; sectores, tu relación con ese grupo. «cartas_a_favor»: la carta que hace lo que dice la postura a favor (con ella se compara tu palabra). «meses»: solo llega en esos meses. Cifras ILUSTRATIVAS.",
+ "nota": "Voz ciudadana (dueño, 23-dic-2026: «que los ciudadanos hagan exigencias directas, incluso nombres de lugares, o otras cosas ambiguas, opinar sobre contingencias»; docs/DECISIONES.md §VC). La lee sim/voz_ciudadana.gd desde leyes › voz_ciudadana. Vecinos, cartas, medios y casos FICTICIOS; las comunas son reales. {jugador}: nombre del personaje. Las figuras reales de los nombres murieron hace décadas y solo dan nombre a un lugar. Efectos: regional y nacional son aprobación; sectores, tu relación con ese grupo. «cartas_a_favor»: la carta que hace lo que dice la postura a favor (con ella se compara tu palabra). «meses»: solo llega en esos meses. «familias» (nombres): las familias de obra (data/inauguraciones.json) que son ese lugar; la primera obra de una de ellas que se termina en la región después de nombrarlo se inaugura con el nombre que quedó. Cifras ILUSTRATIVAS.",
  "fuente": "fuentes.json#ficticio_2026",
  "reglas": {
   "activo": true,
@@ -335,6 +335,7 @@
    "texto": "La estación se llama «Pique 7» en los planos. Nos merecemos algo mejor que un hoyo con número.",
    "lugar": "estación de Metro",
    "decide": "metro",
+   "familias": ["metro_subterraneo", "metro_viaducto"],
    "opciones": [
     {
      "texto": "Doctora Eloísa Díaz",
@@ -384,6 +385,7 @@
    "texto": "Tenemos plaza nueva y tres nombres. Ya hubo dos asambleas y una silla rota. Diga algo, por favor.",
    "lugar": "plaza",
    "decide": "concejo",
+   "familias": ["parque"],
    "opciones": [
     {
      "texto": "Plaza de los Estibadores",
@@ -428,6 +430,7 @@
    "texto": "El puente está listo y en las señales dice «Puente N° 4». El 1, el 2 y el 3 tienen nombre. ¿Qué hicimos mal?",
    "lugar": "puente",
    "decide": "ministerio",
+   "familias": ["puente"],
    "opciones": [
     {
      "texto": "Puente de los Areneros",
@@ -474,6 +477,7 @@
    "texto": "El hospital nuevo todavía se llama «Proyecto de Normalización». Nadie quiere nacer en una normalización.",
    "lugar": "hospital",
    "decide": "ministerio",
+   "familias": ["hospital"],
    "opciones": [
     {
      "texto": "Hospital Küme Mongen",
@@ -520,6 +524,7 @@
    "texto": "Vivimos en «Calle 9 Proyectada» desde hace catorce años. El correo llega cuando se acuerda.",
    "lugar": "calle",
    "decide": "concejo",
+   "familias": ["ruta"],
    "opciones": [
     {
      "texto": "Gabriela Mistral",
@@ -565,6 +570,7 @@
    "texto": "En el uniforme dice F-214. Parecemos un modelo de avión. Queremos votar el nombre y que usted lo respete.",
    "lugar": "escuela",
    "decide": "concejo",
+   "familias": ["escuela"],
    "opciones": [
     {
      "texto": "Escuela Violeta Parra",
@@ -610,6 +616,7 @@
    "texto": "Ya tenemos títulos de dominio. Falta el nombre. Unos quieren recordar cómo empezó esto y otros no quieren acordarse nunca más.",
    "lugar": "villa",
    "decide": "concejo",
+   "familias": ["vivienda"],
    "opciones": [
     {
      "texto": "Villa La Primera Noche",
@@ -657,6 +664,7 @@
    "texto": "La Canela salió a todas las emergencias durante once años. Ahora hay un parque sin nombre justo frente al cuartel. Usted dirá.",
    "lugar": "parque",
    "decide": "concejo",
+   "familias": ["parque"],
    "opciones": [
     {
      "texto": "Parque La Canela",
