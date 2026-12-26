@@ -26,6 +26,9 @@ static func semanas(registro: Array) -> int:
 	return n
 
 
+const ANCHO_JUNTAS := 600.0  # ancho desde el que la racha y la luna de miel comparten la línea de la fecha
+
+
 static func texto(n: int) -> String:
 	return Idioma.t("Racha %d sem") % n  # corto: comparte la línea de la fecha con la luna de miel y el evento
 
@@ -48,5 +51,8 @@ static func pintar(refs: Dictionary, motor: MotorTurno) -> void:
 		linea.move_child(lbl, (refs["luna"] as Control).get_index() + 1)
 		refs["racha"] = lbl
 	var n := semanas(motor.estado.registro_acciones)
-	lbl.visible = n >= MINIMO
+	# En vertical (menos de 600 px) la luna de miel, la racha y el rayo con «10 · tope» no caben en una línea con letra ×1,5: la cabecera
+	# medía 418 px a 390 y sacaba el día de la pantalla. Mientras se ve la luna de miel manda ella; la racha vuelve cuando se apaga.
+	var angosto := lbl.is_inside_tree() and lbl.get_viewport_rect().size.x < ANCHO_JUNTAS
+	lbl.visible = n >= MINIMO and not (angosto and bool((refs["luna"] as Control).visible))
 	lbl.text = texto(n)

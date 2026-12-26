@@ -1,0 +1,217 @@
+class_name MaquetaObra
+extends SubViewportContainer
+## Maqueta 3D de una obra que se inaugura (docs/DECISIONES.md § Inauguraciones con detalle): las piezas de su familia (MaquetaPiezas)
+## en dos MultiMesh, una fija y otra con lo que se mueve (trenes, buses, cabinas), sin sombras y con un solo SubViewport. La
+## ceremonia la muestra quieta, girando despacio; «Ver a detalle» la gira y la acerca; la cinemática (CinematicaObra) mueve el avance
+## `t` y la cámara toma por toma. Se arma al abrir y se libera con el nodo. Arrastrar gira y la rueda o el pellizco acercan.
+
+var piezas: MaquetaPiezas
+var girar_solo := false  # en la ceremonia, con animaciones, gira despacio
+var _vp: SubViewport
+var _cam: Camera3D
+var _env: Environment
+var _fija: MultiMesh
+var _movil: MultiMesh
+var _t := -1.0
+var _giro := 0.7
+var _alzada := 0.5
+var _dist := 18.0
+var _arrastre := false
+var _libre := true  # la cámara la mueve el jugador (ceremonia); false en la cinemática
+
+
+static func crear(fid: String, p_color: Color = UrbanoBase.COLOR_PROPIA) -> MaquetaObra:
+	## La maqueta de la familia `fid` (null si la familia no trae piezas: «generica»).
+	var p := MaquetaPiezas.construir(fid, p_color)
+	if p.vacia():
+		return null
+	var m := MaquetaObra.new()
+	m.name = "Maqueta_" + fid
+	m.armar(p)
+	return m
+
+
+func _init() -> void:
+	ProcesoVisible.atar(self)
+	stretch = true
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	_vp = SubViewport.new()
+	_vp.msaa_3d = Viewport.MSAA_2X
+	_vp.own_world_3d = true
+	add_child(_vp)
+	VigiaCalidad.poner(self, _vp)  # bajo 45 fps sostenidos apaga el MSAA (teléfonos lentos)
+	_env = Environment.new()
+	_env.background_mode = Environment.BG_COLOR
+	_env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	_env.ambient_light_color = Tema.TEXTO_SUAVE.lightened(0.3)
+	var k := ComiteMapa3D.luz_renderizador()
+	_env.ambient_light_energy = 0.8 * k
+	var we := WorldEnvironment.new()
+	we.environment = _env
+	_vp.add_child(we)
+	var sol := DirectionalLight3D.new()
+	sol.rotation_degrees = Vector3(-50.0, -35.0, 0.0)
+	sol.light_energy = 1.0 * k
+	sol.light_color = Tema.CREMA.lerp(Tema.ORO, 0.25)
+	sol.shadow_enabled = false
+	_vp.add_child(sol)
+	_cam = Camera3D.new()
+	_cam.fov = 48.0
+	_cam.near = 0.1
+	_cam.far = 400.0
+	_vp.add_child(_cam)
+
+
+func armar(p: MaquetaPiezas) -> void:
+	piezas = p
+	_env.background_color = p.cielo
+	_fija = _malla(p.cajas.size())
+	for i in p.cajas.size():
+		_fija.set_instance_transform(i, p.cajas[i][0])
+		_fija.set_instance_color(i, p.cajas[i][1])
+	var n := 0
+	for m in p.moviles:
+		n += (m["cajas"] as Array).size()
+	if n > 0:
+		_movil = _malla(n)
+		var i := 0
+		for m in p.moviles:
+			for c in m["cajas"]:
+				_movil.set_instance_color(i, c[1])
+				i += 1
+	_dist = p.radio
+	_alzada = p.alzada
+	_poner_orbita()
+	poner_t(p.t_ceremonia)
+
+
+func _malla(n: int) -> MultiMesh:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	mm.mesh = BoxMesh.new()
+	mm.instance_count = n
+	var mat := StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo = true
+	mat.roughness = 0.85
+	var mi := MultiMeshInstance3D.new()
+	mi.multimesh = mm
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_vp.add_child(mi)
+	return mm
+
+
+func llamadas() -> int:
+	## Llamadas de dibujo de la maqueta (una por MultiMesh): la ceremonia y las pruebas cuidan el tope de 12.
+	var n := 0
+	for h in _vp.get_children():
+		if h is MultiMeshInstance3D or h is Label3D:
+			n += 1
+	return n
+
+
+func poner_t(t: float) -> void:
+	## Lleva trenes, buses y luces al avance `t` (0 a 1) y pinta el cielo que corresponde.
+	if piezas == null or is_equal_approx(t, _t):
+		return
+	_t = t
+	if _movil != null:
+		var i := 0
+		for m in piezas.moviles:
+			var pose := MaquetaPiezas.pose(m, t)
+			for c in m["cajas"]:
+				_movil.set_instance_transform(i, pose * (c[0] as Transform3D))
+				i += 1
+	for l in piezas.luces:
+		_fija.set_instance_color(int(l[0]), l[2] if t >= float(l[1]) else MaquetaPiezas.APAGADA)
+	if piezas.cielo_fin.a > 0.0:
+		var f := clampf((t - piezas.t_cielo.x) / maxf(0.001, piezas.t_cielo.y - piezas.t_cielo.x), 0.0, 1.0)
+		_env.background_color = piezas.cielo.lerp(Color(piezas.cielo_fin, 1.0), f)
+
+
+func camara_toma(clave: String, f: float) -> void:
+	## Cámara de la toma `clave` en su avance `f` (0 a 1), suave al partir y al llegar; si la toma sigue a un móvil, va con él.
+	if piezas == null:
+		return
+	_libre = false
+	var c: Dictionary = piezas.camaras.get(clave, {})
+	if c.is_empty():
+		_poner_orbita()
+		return
+	var s := f * f * (3.0 - 2.0 * f)
+	var pos: Vector3 = (c["de"][0] as Vector3).lerp(c["a"][0], s)
+	var mira: Vector3 = (c["de"][1] as Vector3).lerp(c["a"][1], s)
+	var sigue := int(c.get("sigue", -1))
+	if sigue >= 0 and sigue < piezas.moviles.size():
+		var base := MaquetaPiezas.pose(piezas.moviles[sigue], maxf(_t, 0.0)).origin
+		pos += base
+		mira += base
+	if pos.is_equal_approx(mira):
+		mira += Vector3(0.0, 0.0, -1.0)
+	_cam.look_at_from_position(pos, mira, Vector3.UP)
+
+
+func detalle(dur := 4.0) -> void:
+	## «Ver a detalle»: una vuelta completa acercándose a la maqueta (sin animaciones, solo se acerca).
+	_libre = true
+	if not Movimiento.activo():
+		_dist = piezas.radio * 0.62 if piezas != null else _dist
+		_poner_orbita()
+		return
+	var desde := _giro
+	var d0 := _dist
+	var a0 := _alzada
+	var d1 := (piezas.radio if piezas != null else _dist) * 0.62
+	create_tween().tween_method(func(f: float) -> void:
+		var s := f * f * (3.0 - 2.0 * f)
+		_giro = desde + TAU * s
+		_alzada = lerpf(a0, a0 * 0.64, sin(PI * s))
+		_dist = lerpf(d0, d1, s)
+		_poner_orbita(), 0.0, 1.0, dur)
+
+
+func _poner_orbita() -> void:
+	if piezas == null:
+		return
+	var dir := Vector3(sin(_giro) * cos(_alzada), sin(_alzada), cos(_giro) * cos(_alzada))
+	_cam.look_at_from_position(piezas.centro + dir * _dist, piezas.centro, Vector3.UP)
+
+
+func _process(delta: float) -> void:
+	if girar_solo and _libre and not _arrastre and Movimiento.activo():
+		_giro += delta * 0.18
+		_poner_orbita()
+
+
+func _gui_input(ev: InputEvent) -> void:
+	if not _libre:
+		return
+	if ev is InputEventMouseButton:
+		var mb := ev as InputEventMouseButton
+		if mb.button_index == MOUSE_BUTTON_LEFT:
+			_arrastre = mb.pressed
+		elif mb.pressed and mb.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+			_acercar(0.9 if mb.button_index == MOUSE_BUTTON_WHEEL_UP else 1.1)
+		accept_event()
+	elif ev is InputEventMouseMotion and _arrastre:
+		_girar((ev as InputEventMouseMotion).relative)
+		accept_event()
+	elif ev is InputEventScreenDrag and (ev as InputEventScreenDrag).index == 0:
+		_girar((ev as InputEventScreenDrag).relative)
+		accept_event()
+	elif ev is InputEventMagnifyGesture:
+		_acercar(1.0 / maxf((ev as InputEventMagnifyGesture).factor, 0.01))
+		accept_event()
+
+
+func _girar(rel: Vector2) -> void:
+	_giro -= rel.x * 0.008
+	_alzada = clampf(_alzada + rel.y * 0.006, 0.1, 1.45)
+	_poner_orbita()
+
+
+func _acercar(f: float) -> void:
+	var r := piezas.radio if piezas != null else 18.0
+	_dist = clampf(_dist * f, r * 0.3, r * 1.6)
+	_poner_orbita()

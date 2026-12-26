@@ -54,7 +54,7 @@ static func _llenar(cuerpo: VBoxContainer, motor: MotorTurno, acta: Dictionary) 
 	var tramo := String(acta.get("tramo", ""))
 	cuerpo.add_child(Tema.etiqueta(Idioma.t("INFORME DEL LEGADO · PERIODO %d") % int(acta.get("ciclo", 1)), 11, Tema.ORO, true))
 	cuerpo.add_child(Tema.etiqueta(Idioma.t(TarjetaLegado.nombre_tramo(tramo, motor)), 28, TarjetaLegado.COLOR_TRAMO.get(tramo, Tema.TEXTO), true))
-	cuerpo.add_child(_vision(acta, inf.get("vision", {})))
+	cuerpo.add_child(_vision(motor, acta, inf.get("vision", {})))
 	var cfg: Dictionary = motor.catalogo_leyes["legado_informe"]
 	var indices: Array = inf.get("indices", [])
 	var areas_leyes: Dictionary = inf.get("areas", {})
@@ -69,7 +69,7 @@ static func _llenar(cuerpo: VBoxContainer, motor: MotorTurno, acta: Dictionary) 
 		cuerpo.add_child(FilasUI.nota(Idioma.t("Esta partida no guardó la evolución de los índices (se jugó antes de este informe).")))
 
 
-static func _vision(acta: Dictionary, v: Dictionary) -> Control:
+static func _vision(motor: MotorTurno, acta: Dictionary, v: Dictionary) -> Control:
 	var c := FilasUI.col(6)
 	c.add_child(FilasUI.titulo("La visión de tu gobierno"))
 	if String(v.get("partido", "")) != "":
@@ -78,7 +78,7 @@ static func _vision(acta: Dictionary, v: Dictionary) -> Control:
 		c.add_child(Tema.etiqueta(Idioma.t("Cumpliste %d de %d promesas de campaña.") % [int(v["cumplidas"]), int(v["promesas"])], 13, Tema.TEXTO))
 		var barra := FilasUI.chip_barra(float(v["cumplidas"]) / float(v["promesas"]) * 100.0, Tema.ORO)
 		c.add_child(barra)
-	for linea in TarjetaLegado.lineas_acta(acta):
+	for linea in TarjetaLegado.lineas_acta(acta, motor):  # con el motor: la hoja de ruta (§HR) dice el nombre del camino
 		c.add_child(Tema.etiqueta(linea, 12, Tema.TEXTO_SUAVE))
 	return FilasUI.tarjeta(c, Tema.PANEL, Color(Tema.ORO, 0.4))
 

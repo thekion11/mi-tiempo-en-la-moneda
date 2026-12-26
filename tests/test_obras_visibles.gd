@@ -112,7 +112,7 @@ func _correr() -> void:
 	root.add_child(c)
 	await process_frame
 	var b := c.find_child("BotonCinta", true, false) as Button
-	_check(b != null and b.text == "Cortar la cinta", "botón para cortar la cinta")
+	_check(b != null and b.text == "Tocar la campana", "un liceo se inaugura tocando la campana (inauguraciones con detalle; antes «Cortar la cinta» para toda obra)")
 	b.pressed.emit()
 	_check(c.cortada and b.text == "Seguir", "al cortar, el botón pasa a «Seguir» (%s)" % b.text)
 	b.pressed.emit()

@@ -33,12 +33,23 @@ const TERMINOS := [
 	["Cuenta Pública", "Discurso anual del Presidente ante el Congreso Pleno, cada 1 de junio."],
 	["royalty", "Pago de las mineras al Estado por explotar el cobre."],
 ]
+static var _hallados: Dictionary = {}  # "idioma|texto" -> términos
 const ZONA_TOQUE := 6.0  # holgura alrededor del término al tocarlo (px)
 const MOVIMIENTO_MAX := 12.0  # un toque que se movió más que esto es un deslizamiento, no abre nada
 
 
 static func terminos_en(texto: String) -> Array:
-	## [[inicio, largo, índice en TERMINOS]] de cada término que aparece en el texto (español o inglés), en orden.
+	## [[inicio, largo, índice en TERMINOS]] de cada término que aparece en el texto (español o inglés), en orden. Solo lectura: se guarda
+	## por texto, porque cada hoja que se abre vuelve a preguntar por las mismas etiquetas.
+	var k := TranslationServer.get_locale() + "|" + texto
+	if not _hallados.has(k):
+		if _hallados.size() >= 1000:
+			_hallados.clear()
+		_hallados[k] = _buscar(texto)
+	return _hallados[k]
+
+
+static func _buscar(texto: String) -> Array:
 	var res: Array = []
 	var bajo := texto.to_lower()
 	for i in range(TERMINOS.size()):

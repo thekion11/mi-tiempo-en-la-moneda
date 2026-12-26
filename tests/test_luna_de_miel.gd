@@ -145,8 +145,12 @@ func _init() -> void:
 	# 6. Guardado a mitad de la luna de miel: reproducir el historial y restaurar la instantánea dan lo mismo, y seguir jugando también
 	var huella := Datos.huella(datos)
 	var rng2 := RandomNumberGenerator.new()
-	rng2.seed = 99
-	var g2 := _hasta_gobierno(datos, 99, rng2)
+	var g2: MotorTurno = null
+	for semilla in range(99, 119):  # la primera semilla cuyo bot gana la campaña (con la vitrina, la 99 pierde la elección)
+		rng2.seed = semilla
+		g2 = _hasta_gobierno(datos, semilla, rng2)
+		if g2.estado.etapa == "gobierno":
+			break
 	for _t in range(5):
 		Bots.jugar_turno(g2, "completo", rng2)
 		g2.terminar_turno()
