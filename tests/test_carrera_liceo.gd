@@ -115,7 +115,7 @@ func _init() -> void:
 	for r in [v.avanzar_semestre("estudiar"), v.tomar_trabajo("vendedor")]:
 		_check(bool(r.get("ok", false)), "a los 18 ya se puede: %s" % str(r))
 	var g := v.exportar("x")
-	_check(int(g["version"]) == 4 and CarreraGuardado.valido(g), "guardado versión 4 válido")
+	_check(int(g["version"]) == 5 and CarreraGuardado.valido(g), "guardado versión 5 válido")
 	var tipos := {}
 	for e in g["entradas"]:
 		tipos[String(e["tipo"])] = true
@@ -126,7 +126,7 @@ func _init() -> void:
 	var otra := _vida_liceo(datos, 2413, "medios")
 	jugar_liceo(otra, "todo", 2412)
 	_check(Huella.sha(otra.st) != Huella.sha(v.st), "otra semilla, otro liceo")
-	_check(not CarreraGuardado.valido({"version": 4, "semilla": 1, "inicio": {"nombre": "a", "region": "b", "origen": "c", "desde": "kinder"}, "entradas": []}), "un «desde» desconocido se rechaza")
+	_check(not CarreraGuardado.valido({"version": 5, "semilla": 1, "inicio": {"nombre": "a", "region": "b", "origen": "c", "desde": "kinder"}, "entradas": []}), "un «desde» desconocido se rechaza")
 	_perfiles(datos)
 	_preguntas(lic)
 	_paes_adulto(datos)

@@ -139,7 +139,7 @@ func _jugar(main: Node, ctx: String) -> void:
 	_check(p.find_child("Pestana_vida", true, false) != null and p.find_child("Hoja_estudios", true, false) != null, "%s: a los 18, la pantalla de la vida adulta" % ctx)
 	_cabe(p, ctx + " 18 años")
 	var g: Variant = JSON.parse_string(FileAccess.get_file_as_string(ruta))
-	_check(g is Dictionary and (g["entradas"] as Array).size() == p.vida.entradas.size() and int(g["version"]) == 4, "%s: cada toque quedó guardado (versión 4)" % ctx)
+	_check(g is Dictionary and (g["entradas"] as Array).size() == p.vida.entradas.size() and int(g["version"]) == 5, "%s: cada toque quedó guardado (versión 5)" % ctx)
 	var antes := Huella.sha(p.vida.st)
 	main.mostrar_menu()
 	await _cuadros(2)
