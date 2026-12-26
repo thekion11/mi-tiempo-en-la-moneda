@@ -4766,6 +4766,7 @@
 "/dificultad/niveles/dificil/gobierno/regen_capital": "num",
 "/dificultad/niveles/dificil/gobierno/regen_fiscal": "num",
 "/dificultad/niveles/dificil/nombre": "texto",
+"/dificultad/niveles/dificil/nota_r16": "texto",
 "/dificultad/niveles/dificil/reglas": "dic",
 "/dificultad/niveles/dificil/reglas/choques_extra": "num",
 "/dificultad/niveles/dificil/reglas/choques_mult": "num",

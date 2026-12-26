@@ -2788,3 +2788,13 @@ Revisión, primera mejora de la tercera evaluación (`evaluacion-juego-3.md`; du
 - **Sala de crisis:** el elegidor que mira solo el efecto visible sacaba «bueno» en 5 de 6 tipos. El bono sin registro único del incendio y el llamado a la calma de la pandemia ahora dan su alivio a la vista, calidad −1 y un costo oculto en aprobación que llega semanas después. Con experto y «sistemas», 8 mandatos cada uno, 4 de 10 crisis cerradas terminan a medias (antes casi todas bien).
 - **Archivos generados:** `tests/oro/huellas.json` y `muestras/partida_anio3.json` cambian porque la regla cambia lo que juegan los bots delegados; no se regeneraron para pasar pruebas.
 - **Topes:** ninguno cambió.
+
+## Difícil calibrado (24-dic-2026)
+
+Revisión, segunda mejora de la tercera evaluación («difícil castiga demasiado a quien no usa todo»), encima de «Delegar con criterio». Mismos scripts y semillas (32 semillas, 4 mandatos).
+
+- **Qué cambia en difícil:** congreso_apoyo −0,08 → −0,05, crisis_prob_mult 1,5 → 1,3, crisis_golpe_mult 1,5 → 1,25, choques_mult 1,4 → 1,2, golpes_fiscales_mult 1,5 → 1,25, regen_capital 0,85 → 1,0 y desgaste_cohesion 1,1 → 1,0. Siguen las dos crisis seguras por mandato, el choque extra, la deuda de crisis en 55 %, la caja que se recupera más lento y la campaña más dura.
+- **Caídas en difícil (antes, con la mejora 1 → después):** legislador 6 → 3 de 13, codicioso 9 → 3 de 13, experto→humano 5 → 3 de 13, humano 3 → 1 de 11, experto 1 → 0, «sistemas» y balas 0. El azar sigue cayendo en los 4 gobiernos que gana.
+- **Por qué esas palancas:** los gobiernos que caían tenían menos capital (21,8 frente a 30), el doble de crisis de gabinete y de renuncias, y aprobaban menos leyes. Bajar solo las crisis o solo los choques dejaba al legislador en 6 a 8 caídas; lo movió el Congreso menos duro junto con el capital.
+- **Difícil sigue siendo más difícil que normal** en aprobación media para los ocho estilos, pero para los estilos que usan todo la distancia queda corta: «sistemas» 66,7 contra 68,9, experto 64,1 contra 67,9. Lo vuelve a mirar la cuarta medición.
+- **Archivos generados:** cambia `muestras/partida_anio3.json`; las huellas de oro (normal) no cambian. Ningún tope cambió.
