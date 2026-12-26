@@ -20810,3 +20810,36 @@ msgstr "Your teams are already running every public work they can: no minister w
 
 msgid "Hacienda no da el visto bueno: este encargo dejaría la caja casi vacía. Juégala tú mismo o espera a que la caja se recupere."
 msgstr "The Finance Ministry won't sign off: this task would leave the treasury almost empty. Play it yourself or wait for the treasury to recover."
+
+msgid "%s: salió a medias."
+msgstr "%s: it only half worked."
+
+msgid "%s: encargo cumplido."
+msgstr "%s: errand done."
+
+msgid "Cada ministro trae una tarea que solo él o ella puede hacer. Cuesta un movimiento y una delegación de la semana, y puede salir mal."
+msgstr "Each minister brings a task only they can do. It costs one move and one of the week's delegations, and it can go wrong."
+
+msgid "ENCARGOS PROPIOS · %d de %d delegaciones usadas hoy"
+msgstr "OWN ERRANDS · %d of %d delegations used today"
+
+msgid "Encargar"
+msgstr "Assign"
+
+msgid "Listo en %s"
+msgstr "Ready in %s"
+
+msgid "capital político"
+msgstr "political capital"
+
+msgid "Tus ministros tienen %d encargos propios listos en Gestión › Encargos."
+msgstr "Your ministers have %d own errands ready in Management › Errands."
+
+msgid "Encargos"
+msgstr "Errands"
+
+msgid "Ese ministro ya hizo su encargo hace poco: vuelve a estar listo en unas semanas."
+msgstr "That minister did their errand recently: it will be ready again in a few weeks."
+
+msgid "rival"
+msgstr "rival"

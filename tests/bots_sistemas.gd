@@ -216,3 +216,12 @@ static func _visitas(motor: MotorTurno) -> void:
 			mejor = iso
 	if mejor != "":
 		motor.mod.mundo.visitar(mejor, "comercio")
+
+
+static func encargos(motor: MotorTurno) -> void:
+	## 26-dic-2026: encarga a los ministros su tarea propia (la de menor riesgo primero) mientras haya cupo de delegaciones.
+	var ids := motor.mod.encargos.disponibles()
+	ids.sort_custom(func(a: String, b: String) -> bool: return motor.mod.encargos.prob_fallo(a) < motor.mod.encargos.prob_fallo(b))
+	for id in ids:
+		if not bool(motor.mod.encargos.encargar(id)["ok"]):
+			return

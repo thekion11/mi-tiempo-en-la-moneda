@@ -337,7 +337,7 @@ static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGe
 			BotsSistemas.jugar(motor, sis)
 	if est.etapa == "gobierno" and politica != "azar" and politica != "pasivo":
 		_internos(motor)
-		_delegar(motor)
+		BotsSistemas.encargos(motor); _delegar(motor)  # 26-dic: primero los encargos propios de los ministros, después delegar cartas
 	var guard := 0
 	while guard < max_jugadas and not est.mano.is_empty():
 		guard += 1
