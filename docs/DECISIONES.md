@@ -2615,6 +2615,14 @@ Cita del dueño (23-dic-2026): «el legado debe verse épico… y a detalle los 
 - Apartado «Indicadores» en Gestión: todos los indicadores en seis secciones, balance del gobierno, minigráfico desde el inicio del mandato, cambio en tu gobierno y ficha con la cifra real y su fuente. `MotorIndices.resumen_mandato()` da el resumen al inicio y al final del mandato.
 - Unión con el #280 al día (c24d331): las cifras de partida de §C5-7 hacen que un gobierno de época siembre el desempleo en la media del juego (`sin_empuje`). Esa cifra no es de la época, así que `IndicesVista.sembrados` deja fuera los ids de `sin_empuje` y el apartado «Indicadores» de una época sigue mostrando solo lo que tiene cifra de su tiempo. En `ModulosExtra.amanecer` los índices se calculan antes de la foto del informe del legado (`BitacoraLegado.amanecer`), para que la foto lea los de esa semana.
 
+## Informe económico en inglés (24-dic-2026)
+Con el juego en inglés, el aviso trimestral del informe económico salía entero en español: su comunicado se arma con tres frases de
+data/leyes.json (decisión de tasa, estado de la inflación y advertencia de cifras ilustrativas) y la frase unida no tenía traducción.
+TextosEvento.descripcion ahora traduce frase por frase cuando el texto entero no tiene traducción (cada frase sí la tiene). También pasan
+por Idioma.t el estado de la inflación («En la meta»), la ayuda del pie del informe y la fuente del gráfico por sector; en las fuentes
+del tipo «Medio, con datos de la Institución» se traduce el nexo y los nombres de instituciones quedan en su idioma. Solo presentación:
+la partida no cambia. Prueba: tests/test_informe_economico_ingles.gd (todas las combinaciones del comunicado).
+
 ## §VM Velocidad comparada con main en la misma máquina (24-dic-2026)
 **Dueño, 24-dic-2026: «cambia la prueba»**, a la propuesta de medir cada cambio contra main en la misma máquina, con 2,0 ms por semana como meta.
 - **Por qué:** el tiempo absoluto depende de la máquina que toque. El mismo código (main db9a590) dio entre 1,44 y 2,60 ms por semana en ocho máquinas de GitHub, así que un tope fijo aprobaba o rechazaba por azar.
