@@ -22,9 +22,12 @@ func _textos(n: Node) -> Array[String]:
 	return out
 
 
+var _hueco := RegEx.create_from_string("·\\s*·|^\\s*·|·\\s*$|\\s(en|de|in|of)\\s*$|\\s(en|de|in|of)\\s+[.,;:]")
+
+
 func _malo(t: String) -> bool:
-	## Un hueco donde iba el nombre de la región: separador doble, texto que parte con el separador o «en .».
-	return t.contains("·  ·") or t.contains("· ·") or t.begins_with(" · ") or t.begins_with("· ") or t.contains(" en .") or t.contains(" in .")
+	## Un hueco donde iba el nombre de la región: separador doble, texto que parte o termina con el separador, o «en .», «de .», «en » al final.
+	return _hueco.search(t) != null
 
 
 func _init() -> void:
@@ -50,28 +53,41 @@ func _correr() -> void:
 		_check(not sin.is_empty(), "%s: hay obras sin región (la prueba no las estaría mirando)" % idioma)
 		var lista := ObrasLista.crear(m)
 		root.add_child(lista)
-		for t in _textos(lista):
+		var tl := _textos(lista)
+		for t in tl:
 			_check(not _malo(t), "%s: lista de obras con la región vacía: «%s»" % [idioma, t])
+		_check(tl.any(func(t: String) -> bool: return t.contains(Idioma.t(NombreRegion.TODO_EL_PAIS))), "%s: la fila de la obra dice «%s»" % [idioma, Idioma.t(NombreRegion.TODO_EL_PAIS)])
 		lista.queue_free()
 		for o in sin:
 			for t in Inauguracion.detalles(m, o):
 				_check(not _malo(t), "%s: detalle de la inauguración con la región vacía: «%s»" % [idioma, t])
-			var fid := FamiliaObra.de(o, m)
-			if fid != "":
-				var c := FamiliaObra.corto(fid, FamiliaObra.valores(o, m))
-				_check(not _malo(c), "%s: texto corto de la ceremonia con la región vacía: «%s»" % [idioma, c])
-			var ina := Inauguracion.new()
-			ina.motor = m
-			ina.obra = o
+				_check(not t.contains(Idioma.t(NombreRegion.TODO_EL_PAIS)) or not JSON.stringify(o["efectos_final"]).contains("regional"), "%s: un efecto regional no se anuncia como de todo el país: «%s»" % [idioma, t])
+			for fid in FamiliaObra.ids():  # todas las familias, con sus tomas: «Buses nuevos en {region}.», «El tren ya corre en {region}.»
+				var vals := FamiliaObra.valores(o, m)
+				var c := FamiliaObra.corto(fid, vals)
+				_check(not _malo(c), "%s: texto corto de la familia %s con la región vacía: «%s»" % [idioma, fid, c])
+				for toma in FamiliaObra.familia(fid).get("tomas", []):
+					var tt := FamiliaObra.texto_toma(toma, vals)
+					_check(not _malo(tt), "%s: toma de la familia %s con la región vacía: «%s»" % [idioma, fid, tt])
+			var ina := Inauguracion.crear(m, o)  # como la arma el juego (familia de para_mostrar)
 			root.add_child(ina)
 			await process_frame
-			for t in _textos(ina):
+			var textos := _textos(ina)
+			for t in textos:
 				_check(not _malo(t), "%s: pantalla de inauguración con la región vacía: «%s»" % [idioma, t])
+			var pais := Idioma.t(NombreRegion.TODO_EL_PAIS)
+			_check(textos.any(func(t: String) -> bool: return t.to_lower().contains(pais.to_lower())), "%s: la inauguración dice dónde: «%s»" % [idioma, pais])
 			ina.queue_free()
 		_check(NombreRegion.de_id(m.regiones.catalogo, "") == Idioma.t(NombreRegion.TODO_EL_PAIS), "%s: sin región, «todo el país»" % idioma)
-	var b := PantallaFin._secundario(Button.new())
-	for c in ["font_hover_color", "font_focus_color", "font_pressed_color"]:
+		await process_frame
+		m.cerrar()
+	var b := PantallaFin._secundario(Tema.boton("x", Tema.ORO, Tema.TINTA, 14, 48))  # parte como el botón real (dorado con tinta oscura)
+	for c in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color", "font_hover_pressed_color"]:
 		_check(b.get_theme_color(c) == Tema.TEXTO, "el botón secundario de la pantalla final mantiene el texto claro en %s" % c)
+	for e in ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]:
+		var sb := b.get_theme_stylebox(e) as StyleBoxFlat
+		_check(sb != null and sb.bg_color.a < 0.01, "el botón secundario no se pinta dorado en el estado %s" % e)
 	b.free()
+	await process_frame
 	print("test_obra_sin_region: %s" % ("OK" if _fallos == 0 else "%d fallos" % _fallos))
 	quit(1 if _fallos > 0 else 0)

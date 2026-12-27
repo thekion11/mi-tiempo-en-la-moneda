@@ -74,10 +74,14 @@ static func detalles(p_motor: MotorTurno, o: Dictionary) -> Array[String]:
 	## Lo que deja la obra, en frases cortas: aprobación, promesa de campaña cumplida y línea de Metro que abre.
 	var res: Array[String] = []
 	var ap := 0.0
+	var regional := false
 	for ef in o.get("efectos_final", []):
 		if String(ef.get("ind", "")) == "aprobacion":
 			ap += float(ef["delta"])
-	if not is_zero_approx(ap):
+			regional = regional or String(ef.get("alcance", "")) == "regional"
+	if not is_zero_approx(ap) and String(o["region"]) == "" and regional:  # 27-dic: sin región, un efecto regional cae en una región que elige la simulación al inaugurar, no en todo el país
+		res.append(Idioma.t("Aprobación %s") % Tema.dec_signo(ap))
+	elif not is_zero_approx(ap):
 		res.append(Idioma.t("Aprobación %s en %s") % [Tema.dec_signo(ap), NombreRegion.de_id(p_motor.regiones.catalogo, String(o["region"]), true)])
 	var cid := String(o.get("carta_id", ""))
 	for pr in p_motor.estado.promesas_campana:

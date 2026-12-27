@@ -342,8 +342,8 @@ func _ready() -> void:
 
 static func _secundario(b: Button) -> Button:
 	## §R13: botón secundario de la pantalla de fin: sin relleno, con borde fino (el principal es el del pie).
-	for e in ["normal", "hover", "pressed", "focus"]:
-		b.add_theme_stylebox_override(e, Tema.caja(Color(0, 0, 0, 0), 22, Color("#5D7A94"), 1))
+	for e in ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]:  # 27-dic: también al hacer clic y mientras se genera la imagen
+		b.add_theme_stylebox_override(e, Tema.caja(Color(0, 0, 0, 0), 22, Color("#5D7A94", 0.5) if e == "disabled" else Color("#5D7A94"), 1))
 	for c in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color", "font_hover_pressed_color"]:  # 27-dic: sin esto, al pasar el puntero o con foco quedaba oscuro sobre oscuro
 		b.add_theme_color_override(c, Tema.TEXTO)
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
