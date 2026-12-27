@@ -22,6 +22,7 @@ func _correr() -> void:
 	_opciones(d)
 	_replay(d)
 	await _pantalla(d)
+	await _resumen(d)
 	print("PRUEBA DE DÍAS DIFÍCILES SUPERADA" if _fallos == 0 else "PRUEBA DE DÍAS DIFÍCILES: %d fallos" % _fallos)
 	quit(0 if _fallos == 0 else 1)
 
@@ -186,3 +187,28 @@ func _pantalla(d: Dictionary) -> void:
 			await process_frame
 			_check(String(dicho[0]) != "", "%s cuenta cómo salió" % id)
 	Idioma.aplicar("es")
+
+
+func _resumen(d: Dictionary) -> void:
+	## En el resumen de la semana, «Ir: un día difícil…» abre el día (el repaso del 27-dic halló que no abría nada).
+	var main: Node = load("res://game/main.tscn").instantiate()
+	root.add_child(main)
+	await process_frame
+	var m := AyudaRed.con_lineas(d, 7, 2, 60)
+	_forzar(m, "clasico")
+	main.motor = m
+	main.mostrar_dia()
+	await process_frame
+	var dia: PantallaDia = main._pantalla
+	for h in dia._capa.get_children():
+		if h is DialogoPersonaje:
+			h.free()
+	var dlg := AsistenteSemana.abrir(dia)
+	dlg.saltar()
+	await process_frame
+	dlg.elegir(0)
+	for _i in range(20):
+		await process_frame
+	_check(dia._capa.find_child("PanelDiaRed", true, false) != null, "el resumen de la semana lleva al día difícil")
+	main.queue_free()
+	await process_frame
