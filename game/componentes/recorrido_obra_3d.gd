@@ -15,6 +15,7 @@ const T_ENTRADA := 0.11  # ritmo del video de referencia (37 s): ~4 s de ciudad 
 const T_SALIDA := 0.76  # desde aquí la cámara sube a la vista entera
 const T_TREN := 0.86  # desde aquí un tren recorre la línea, ya terminada
 const ALTO_VIADUCTO := 3.0  # exagerado, como el relieve, para que el viaducto se note desde arriba
+const MARGEN_DATOS := 8.0  # unidades (800 m) de terreno sin calles que se aceptan al borde de la vista
 const FOV := 58.0  # más abierto que el mapa del Comité (36): en pantalla vertical, 36 deja ver muy poco a los lados
 const MIRA_DELANTE := 5.0  # unidades por delante del punto seguido que mira la cámara
 const ANCHO_TREN := 1.5  # el vehículo, 1,5 veces el ancho de la línea: en proporción, y se distingue encima de ella
@@ -136,8 +137,11 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 	var d_ini := _vista_ciudad_mira - _vista_ciudad_pos
 	var d_fin := _vista_final_mira - _vista_final_pos
 	_camara.preparar(_en, _largos[-1], atan2(d_ini.x, d_ini.z) if Vector2(d_ini.x, d_ini.z).length() > 0.01 else PI, atan2(d_fin.x, d_fin.z))
+	var esq := _xz([0.0, 0.0])  # los datos del mapa en el mundo; un poco de terreno vacío en el borde se tolera
+	_camara.preparar_borde(ATRAS, _altura, MIRA_DELANTE, Rect2(esq, _xz([1.0, 1.0]) - esq).abs().grow(MARGEN_DATOS), size.x / maxf(size.y, 1.0), FOV)
 	var alto_final := _vista_final_pos.distance_to(_vista_final_mira) * 2.0 * tan(deg_to_rad(FOV) * 0.5)
-	_escala_tren = maxf(1.0, alto_final * TREN_EN_VISTA / (RecorridoVehiculo.largo_coche(tipo) * float(RecorridoVehiculo.FORMAS.get(tipo, RecorridoVehiculo.FORMAS["metro"])["coches"]) * _lod))
+	var coches := RecorridoVehiculo.largo_coche(tipo) * float(RecorridoVehiculo.FORMAS.get(tipo, RecorridoVehiculo.FORMAS["metro"])["coches"]) * _lod
+	_escala_tren = minf(maxf(1.0, alto_final * TREN_EN_VISTA / coches), 0.4 * _largos[-1] / maxf(coches, 0.001))  # en una línea corta, a lo más el 40 % de ella
 	_tren = RecorridoVehiculo.armar(_trazado_nodo, tipo, color, _lod * _escala_tren, _material, ANCHO_NUEVA * _lod * ANCHO_TREN)
 	obstaculos.clear()
 	for k in range(_camino.size() - 1):  # la línea nueva cada ~50 m: una etiqueta no la tapa entre dos puntos
@@ -249,7 +253,8 @@ func _estaciones_de(linea: Dictionary, previas: Array) -> void:
 		var pasillo: Node3D = null
 		if not combina.is_empty() and not destino.is_empty():
 			pasillo = _pasillo(cerca[0], _pos(destino, 0.3))
-			_trazado_nodo.add_child(pasillo)
+			if pasillo != null:
+				_trazado_nodo.add_child(pasillo)
 		_estaciones_nuevas.append({"s": cerca[1], "rotulo": r, "i": est_pos.size() - 1 if combina.is_empty() else comb_pos.size() - 1, "comb": not combina.is_empty(),
 				"pasillo": pasillo})
 	var nodo := _discos(est_pos, 0.62 * _lod, 0.3 * _lod, _material(Tema.CREMA))
@@ -264,6 +269,7 @@ func _estaciones_de(linea: Dictionary, previas: Array) -> void:
 		e["mm"] = nodo_c.multimesh if e["comb"] else nodo.multimesh
 		e["aro"] = aro_c.multimesh if e["comb"] else aro.multimesh
 		e["radio"] = 0.8 if e["comb"] else 0.62
+		e["rotulo"]["radio"] = (1.02 if e["comb"] else 0.74) * _lod  # radio del aro en el mundo: la etiqueta se pone fuera de él
 		e["alto"] = 0.45 if e["comb"] else 0.3
 
 
@@ -326,7 +332,7 @@ func _en(s: float) -> Vector3:
 
 func _seguir(s: float) -> Array:
 	## [posición, mira] de la cámara que sigue la línea en la fracción s (RecorridoCamara: suavizada y sin giros bruscos).
-	return _camara.en(s, ATRAS, _altura, MIRA_DELANTE)
+	return _camara.en_borde(s, ATRAS, _altura, MIRA_DELANTE)
 
 
 func ir_a(t: float) -> void:
@@ -398,7 +404,8 @@ static func _mirar(desde: Vector3, hacia: Vector3) -> Quaternion:
 func _mover_tren() -> void:
 	var u := clampf((_t - T_TREN) / (0.97 - T_TREN), -1.0, 1.0)  # llega a la última estación y se queda ahí
 	var largo := RecorridoVehiculo.largo_coche(tipo) * _lod * _escala_tren / maxf(_largos[-1], 0.001)  # fracción del recorrido que ocupa un coche
-	var fin := 1.0 - (1.3 * _lod) / maxf(_largos[-1], 0.001) - largo * 0.5  # se detiene antes del círculo de la última estación
+	var ultima: float = 1.0 if _estaciones_nuevas.is_empty() else _estaciones_nuevas.reduce(func(m: float, e: Dictionary) -> float: return maxf(m, float(e["s"])), 0.0)
+	var fin := maxf(ultima - (1.3 * _lod) / maxf(_largos[-1], 0.001) - largo * 0.5, largo * _tren.size())  # antes del aro de la última estación
 	for k in range(_tren.size()):
 		var v := _tren[k]
 		var f := minf(u * (fin + largo * _tren.size()) - largo * k, fin - largo * k)

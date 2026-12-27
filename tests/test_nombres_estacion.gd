@@ -42,6 +42,10 @@ func _correr() -> void:
 			await _combinaciones(p, v, pos, nombres)
 	_check(n >= 60, "se revisaron %d estaciones de las variantes" % n)
 	_cada_estacion(d)
+	for i in range(21):  # en todo el mapa, también lejos de todo, un nombre útil: nunca «Estación N»
+		for j in range(21):
+			var q := NombresEstacion.sugerir([[i / 20.0, j / 20.0]])[0]
+			_check(not (q.begins_with("Estación ") and q.trim_prefix("Estación ").is_valid_int()), "en (%d, %d) se sugiere «%s»" % [i, j, q])
 	print("NOMBRES DE ESTACIÓN OK" if _fallos == 0 else "NOMBRES DE ESTACIÓN: %d fallos" % _fallos)
 	quit(0 if _fallos == 0 else 1)
 
@@ -101,7 +105,7 @@ func _nombre(d: Dictionary, donde: String, p: Array, nombre: String) -> void:
 				if String(c[0]) == de:
 					var q := _plano(d, [c[1], c[2]])
 					var dir := Vector2((float(p[0]) - float(q[0])) * NombresEstacion.M_ANCHO, (float(p[1]) - float(q[1])) * NombresEstacion.M_ALTO)
-					hallada = hallada or (dir.normalized().dot(PUNTOS[punto]) > 0.6 and dir.length() < NombresEstacion.RADIO_COMUNA_M)
+					hallada = hallada or dir.normalized().dot(PUNTOS[punto]) > 0.9  # dentro de su octavo de rosa (±22,5°)
 			_check(hallada, "%s: «%s» debe quedar al %s de una estación %s cercana" % [donde, nombre, String(punto).to_lower(), de])
 	for l in d["lugares"]:
 		if String(l["n"]) == base:

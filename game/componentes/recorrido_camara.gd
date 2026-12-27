@@ -14,6 +14,7 @@ const MEZCLA_MAX := 100.0  # grados: más que esto, el seguimiento no se tuerce 
 
 var _centros: Array[Vector3] = []
 var _rumbos: Array[float] = []  # en radianes, sin saltos de 2π
+var _acerca: Array[float] = []  # cuánto se acerca la cámara (1 = nada) cerca del borde de los datos del mapa
 
 
 func preparar(en: Callable, largo: float, rumbo_ini: float, rumbo_fin: float) -> void:
@@ -105,3 +106,58 @@ func en(s: float, atras: float, altura: float, delante: float) -> Array:
 	var a := lerpf(_rumbos[i], _rumbos[i + 1], u)
 	var dir := Vector3(sin(a), 0.0, cos(a))
 	return [c - dir * atras + Vector3(0, altura, 0), c + dir * delante]
+
+
+
+func preparar_borde(atras: float, altura: float, delante: float, datos: Rect2, aspecto: float, fov: float) -> void:
+	## Cerca del borde de los datos del mapa (más allá no hay calles: solo terreno vacío) la cámara se acerca y se empina hasta que
+	## el borde de arriba de la pantalla vuelva a caer dentro. Se calcula una vez y se suaviza: sin tirones al empinarse.
+	var f: Array[float] = []
+	for i in range(MUESTRAS + 1):
+		var s := float(i) / MUESTRAS
+		var lo := 1.0
+		if not _ve_dentro(en(s, atras, altura, delante), datos, aspecto, fov):
+			lo = 0.15
+			var hi := 1.0
+			for _k in range(10):
+				var mid := (lo + hi) * 0.5
+				if _ve_dentro(en(s, atras * mid, altura, delante * mid), datos, aspecto, fov):
+					lo = mid
+				else:
+					hi = mid
+		f.append(lo)
+	var w := maxi(2, MUESTRAS / 20)
+	var minimos: Array[float] = []  # primero el mínimo de la vecindad: al suavizar no vuelve a asomar el borde
+	for i in range(f.size()):
+		var m := 1.0
+		for k in range(maxi(0, i - w), mini(f.size(), i + w + 1)):
+			m = minf(m, f[k])
+		minimos.append(m)
+	_acerca = _promedio_f(minimos, w)
+
+
+func en_borde(s: float, atras: float, altura: float, delante: float) -> Array:
+	## Como en(), con la cámara acercada cerca del borde de los datos (preparar_borde).
+	if _acerca.is_empty():
+		return en(s, atras, altura, delante)
+	var x := clampf(s, 0.0, 1.0) * MUESTRAS
+	var i := mini(int(x), MUESTRAS - 1)
+	var f := lerpf(_acerca[i], _acerca[i + 1], x - float(i))
+	return en(s, atras * f, altura, delante * f)
+
+
+static func _ve_dentro(cam: Array, datos: Rect2, aspecto: float, fov: float) -> bool:
+	## ¿Los rayos del borde de arriba de la pantalla (centro y esquinas) tocan el suelo dentro de los datos?
+	var pos: Vector3 = cam[0]
+	var frente := (Vector3(cam[1]) - pos).normalized()
+	var der := frente.cross(Vector3.UP).normalized()
+	var arriba := der.cross(frente)
+	var t := tan(deg_to_rad(fov * 0.5))
+	for lado in [-1.0, 0.0, 1.0]:
+		var rayo: Vector3 = frente + arriba * t + der * (t * aspecto * lado)
+		if rayo.y >= -0.01:
+			return false
+		var suelo: Vector3 = pos + rayo * (pos.y / -rayo.y)
+		if not datos.has_point(Vector2(suelo.x, suelo.z)):
+			return false
+	return true

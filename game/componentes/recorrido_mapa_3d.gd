@@ -218,12 +218,15 @@ func alta_calidad() -> void:
 
 func _pasillo(a: Vector3, b: Vector3) -> Node3D:
 	## Pasillo de combinación entre la estación nueva y la existente (como en los planos del Metro): una cinta clara con borde
-	## oscuro, para que las dos se lean como una sola estación.
+	## oscuro, para que las dos se lean como una sola estación. Nada si los dos aros ya se tocan (el pasillo quedaría debajo);
+	## en viaducto baja de la estación elevada a la del suelo.
+	var plano := Vector2(b.x - a.x, b.z - a.z).length()
+	if plano < (1.02 + 0.42) * _lod:
+		return null
 	var n := Node3D.new()
-	var alto := maxf(a.y, b.y) + 0.2
-	var pa := Vector3(a.x, alto, a.z)
-	var pb := Vector3(b.x, alto, b.z)
-	pb -= (pb - pa).normalized() * 0.3 * _lod  # termina en el borde del círculo existente, que sigue a la vista
+	var pa := a + Vector3(0, 0.2, 0)
+	var pb := b + Vector3(0, 0.2, 0)
+	pb -= (pb - pa).normalized() * 0.42 * _lod  # termina en el borde del círculo existente, que sigue a la vista
 	n.add_child(_multi([_tramo(pa, pb, 0.62 * _lod, 0.02)], _material(Tema.TINTA), [], true))
 	n.add_child(_multi([_tramo(pa + Vector3(0, 0.03, 0), pb + Vector3(0, 0.03, 0), 0.4 * _lod, 0.02)], _material(Tema.CREMA), [], true))
 	n.visible = false

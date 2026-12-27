@@ -56,14 +56,16 @@ static func sugerir(posiciones: Array) -> Array[String]:
 				if ds < mejor_s and not reales.has(cand):  # «Ñuble Poniente» ya es otra estación: no se repite lejos de ella
 					mejor_s = ds
 					base = cand
-		if base == "":  # la comuna con su punto cardinal («Pudahuel Norponiente»), sin repetir otra estación ni otro nombre de la línea
-			var c := _comuna_y_centro(p)
+		for radio in [RADIO_COMUNA_M, INF]:  # la comuna con su punto cardinal («Pudahuel Norponiente»); lejos de todo, la más cercana
+			var c := _comuna_y_centro(p, radio) if base == "" else []
 			if not c.is_empty():
-				for cand in ["%s %s" % [c[0], _cardinal8(c[1], p)], String(c[0])]:
-					if base == "" and not reales.has(cand) and not usados.has(cand) and cand.length() <= LARGO_COMBINACION:
+				var con_punto := ["%s %s" % [c[0], _cardinal8(c[1], p)], "%s %s" % [c[0], _cardinal(c[1], p)]]  # el de 4 rumbos, si el de 8 es largo
+				for cand in con_punto + [String(c[0])]:  # sin repetir otra estación ni otro nombre de la línea
+					if base == "" and not reales.has(cand) and not usados.has(cand) and cand.length() <= LARGO_MAX:
 						base = cand
-				if base == "" and not reales.has("%s %s" % [c[0], _cardinal8(c[1], p)]):
-					base = "%s %s" % [c[0], _cardinal8(c[1], p)]  # ya usado en la línea: lleva número («Pudahuel Poniente 2»)
+				for cand in con_punto:
+					if base == "" and not reales.has(cand) and cand.length() <= LARGO_MAX:
+						base = cand  # ya usado en la línea: lleva número («Pudahuel Poniente 2»)
 		if base == "":
 			base = Idioma.t("Estación %d") % (k + 1)
 		base = _acortar(base, LARGO_COMBINACION) if not comb.is_empty() else base.left(LARGO_MAX)  # una combinación, en palabras enteras
@@ -112,10 +114,10 @@ static func _lugar(p: Array, d: Dictionary, reales: Dictionary) -> String:
 	return res
 
 
-static func _comuna_y_centro(p: Array) -> Array:
-	## [nombre, centro en el plano] de la comuna más cercana, si su centro queda a menos de RADIO_COMUNA_M; si no, [].
+static func _comuna_y_centro(p: Array, radio: float) -> Array:
+	## [nombre, centro en el plano] de la comuna más cercana, si su centro queda a menos de `radio` metros; si no, [].
 	var bb: Array = UrbanoBase.datos().get("bbox", [-70.8, -33.57, -70.52, -33.38])
-	var mejor := RADIO_COMUNA_M
+	var mejor := radio
 	var res: Array = []
 	for c in RecorridoTrazado.COMUNAS:
 		var q := [(float(c[2]) - float(bb[0])) / (float(bb[2]) - float(bb[0])), (float(bb[3]) - float(c[1])) / (float(bb[3]) - float(bb[1]))]

@@ -14,7 +14,6 @@ const TAM_SUBTITULO := 13
 const TAM_FICHA := 12
 const MARGEN_OBS := 7.0  # píxeles libres entre un nombre de calle y una línea o estación
 const CELDA_OBS := 48.0
-const SEPARA_ETIQUETA := 12.0  # px entre el centro de una estación y su etiqueta (más o menos el radio de su círculo)
 const ESCALA_HORIZONTAL := 1.35  # en horizontal la pantalla lógica es de 1280 de ancho: letreros más grandes para que se lean
 const TITULO_MIN := 14  # el título largo se achica hasta este tamaño y, si aún no cabe, va en dos líneas
 
@@ -153,24 +152,28 @@ func _estacion(f: Font, r: Dictionary, zona: Rect2) -> void:
 	var w := maxf(f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_ESTACION).x, w_comb)
 	var h := TAM_ESTACION + 9.0 + (20.0 if not combina.is_empty() else 0.0)
 	var caja_w := w + 16.0 + (34.0 if con_banos else 0.0)
-	var rc := Rect2(p + Vector2(SEPARA_ETIQUETA, -h * 0.5), Vector2(caja_w, h))
-	var primera := Rect2()
-	for d in [Vector2(SEPARA_ETIQUETA, -h * 0.5), Vector2(-SEPARA_ETIQUETA - caja_w, -h * 0.5), Vector2(SEPARA_ETIQUETA, -h - SEPARA_ETIQUETA),
-			Vector2(SEPARA_ETIQUETA, SEPARA_ETIQUETA), Vector2(-SEPARA_ETIQUETA - caja_w, -h - SEPARA_ETIQUETA),
-			Vector2(-SEPARA_ETIQUETA - caja_w, SEPARA_ETIQUETA), Vector2(SEPARA_ETIQUETA * 3.0, -h * 0.5), Vector2(-SEPARA_ETIQUETA * 3.0 - caja_w, -h * 0.5)]:
+	var rad := _radio_en_pantalla(r, p)
+	var sep := rad + 4.0
+	var rc := Rect2(p + Vector2(sep, -h * 0.5), Vector2(caja_w, h))
+	rc.position = rc.position.clamp(zona.position, zona.end - rc.size)
+	var mejor := INF
+	for d in [Vector2(sep, -h * 0.5), Vector2(-sep - caja_w, -h * 0.5), Vector2(sep * 0.7, -h - sep * 0.7), Vector2(sep * 0.7, sep * 0.7),
+			Vector2(-sep * 0.7 - caja_w, -h - sep * 0.7), Vector2(-sep * 0.7 - caja_w, sep * 0.7), Vector2(sep + 24.0, -h * 0.5), Vector2(-sep - 24.0 - caja_w, -h * 0.5)]:
 		var c := Rect2(p + d, rc.size)
 		c.position = c.position.clamp(zona.position, zona.end - c.size)
-		if c.grow(SEPARA_ETIQUETA * 0.7).has_point(p):  # al acercarse a un borde la caja se corre: nunca encima de su propia estación
+		if _toca_circulo(c, p, rad):  # al acercarse a un borde la caja se corre: nunca encima de su propia estación
 			continue
-		if primera.size == Vector2.ZERO and _libre(c):
-			primera = c
-		if _libre(c) and not _sobre_linea(c):  # a un lado, sin tapar la línea ni otra etiqueta
+		var puntos := float(_sobre_linea(c)) + (50.0 if not _libre(c) else 0.0)  # tapar otra etiqueta es lo peor; después, cuantos menos puntos de línea, mejor
+		if puntos < mejor:
+			mejor = puntos
 			rc = c
+		if puntos == 0.0:
 			break
-		rc = primera if primera.size != Vector2.ZERO else c
+	if mejor == INF:  # el aro llena casi la pantalla (muy de cerca): a su derecha aunque quede en parte fuera
+		rc.position = p + Vector2(sep, -h * 0.5)
 	var ancla := rc.position + Vector2(0 if rc.position.x > p.x else rc.size.x, h * 0.5)
-	if p.distance_to(ancla) > SEPARA_ETIQUETA * 1.6:  # el conector parte en el borde del círculo, no en su centro
-		draw_line(p + (ancla - p).normalized() * SEPARA_ETIQUETA, ancla, Color(Tema.TINTA, 0.5), 1.0)
+	if p.distance_to(ancla) > rad + 6.0:  # el conector parte en el borde del círculo, no en su centro
+		draw_line(p + (ancla - p).normalized() * rad, ancla, Color(Tema.TINTA, 0.5), 1.0)
 	_caja(rc, Color(Tema.CREMA, 0.95), r["color"])
 	draw_string(f, rc.position + Vector2(9, TAM_ESTACION + 3), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_ESTACION, Tema.TINTA)
 	var x := rc.position.x + 9.0
@@ -241,16 +244,33 @@ func _detalle(f: Font, r: Dictionary, zona: Rect2) -> void:
 	_ocupado.append(rc)
 
 
-func _sobre_linea(r: Rect2) -> bool:
-	## ¿La caja tapa algún punto de una línea o estación en pantalla?
+func _sobre_linea(r: Rect2) -> int:
+	## Cuántos puntos de líneas o estaciones en pantalla tapa la caja (la línea nueva va cada ~50 m: pesa más que las demás).
+	var n := 0
 	var c0 := Vector2i((r.position / CELDA_OBS).floor())
 	var c1 := Vector2i((r.end / CELDA_OBS).floor())
 	for cx in range(c0.x, c1.x + 1):
 		for cy in range(c0.y, c1.y + 1):
 			for o in _obs.get(Vector2i(cx, cy), []):
 				if r.grow(2.0).has_point(o):
-					return true
-	return false
+					n += 1
+	return n
+
+
+func _radio_en_pantalla(r: Dictionary, p: Vector2) -> float:
+	## Radio en píxeles del aro de la estación: de cerca mide decenas de píxeles y la etiqueta debe quedar fuera de él.
+	var rad := 6.0
+	var m := float(r.get("radio", 0.0))
+	for off in [Vector3(m, 0, 0), Vector3(0, 0, m)]:
+		var q := _local(Vector3(r["p"]) + off)
+		if q != Vector2.INF:
+			rad = maxf(rad, q.distance_to(p))
+	return rad
+
+
+static func _toca_circulo(c: Rect2, centro: Vector2, radio: float) -> bool:
+	var cerca := centro.clamp(c.position, c.end)
+	return cerca.distance_to(centro) < radio + 2.0
 
 
 func _tapa(p: Vector2, eje: Vector2, w: float) -> bool:
