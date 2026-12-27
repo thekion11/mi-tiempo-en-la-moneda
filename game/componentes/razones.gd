@@ -418,6 +418,13 @@ const TEXTOS := {
 	"foco_tema_invalido": "Ese tema no existe: elige uno de los temas de las encuestas.",
 	"noche_sin_escena": "Esta noche nadie te busca, o ya respondiste: vuelve en unas semanas.",
 	"noche_opcion_invalida": "Esa respuesta no existe: elige una de las que muestra la escena.",
+	"linea_no_disponible": "Las líneas se construyen gobernando y en el presente: vuelve cuando estés en La Moneda.",
+	"linea_invalida": "Ese trazado no se entiende: borra las estaciones y vuelve a ponerlas.",
+	"linea_no_ampliable": "Esa línea aún está en obras: amplíala cuando abra.",
+	"linea_pocas_estaciones": "Falta otra estación: toca el mapa donde va la siguiente.",
+	"linea_estaciones_juntas": "Hay dos estaciones a menos de 300 m: separa una o quítala.",
+	"linea_sin_movimientos": "No te quedan movimientos para aprobarla esta semana: termina la semana y vuelve, tu análisis será el mismo.",
+	"linea_sin_capital": "Te falta el capital político que pide su rechazo vecinal: baja las expropiaciones o junta más capital.",
 }
 
 

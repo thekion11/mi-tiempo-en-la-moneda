@@ -3,7 +3,8 @@ extends SceneTree
 ## (océano, panel, oro, rojo, crema, escala de aprobación y su versión Okabe-Ito para daltonismo) o una mezcla de dos
 ## de ellos o con negro o blanco: tonos, sombras y degradados entre colores de la paleta. Se acepta una diferencia
 ## perceptual de hasta ΔE 8 (CIELAB) con la mezcla más cercana. Lee los Color("#RRGGBB") y Color(r, g, b) del código.
-## Excepciones (datos reales, no diseño): los colores de las líneas de Metro y la cartografía vienen de data/.
+## Excepciones (datos reales, no diseño): los colores de las líneas de Metro y la cartografía vienen de data/;
+## los de las líneas del jugador (game/componentes/colores_linea.gd) deben distinguirse de esas diez.
 
 const DELTA_MAX := 8.0
 const PASOS := 40
@@ -77,6 +78,8 @@ func _correr() -> void:
 	var vistos := 0
 	var cache := {}
 	for ruta in _archivos("res://game"):
+		if ruta.ends_with("/colores_linea.gd"):  # colores de las líneas del jugador: deben distinguirse de las diez reales
+			continue
 		var lineas := FileAccess.get_file_as_string(ruta).split("\n")
 		for n in range(lineas.size()):
 			var l: String = lineas[n]

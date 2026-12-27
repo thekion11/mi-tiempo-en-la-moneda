@@ -2,7 +2,7 @@ class_name Datos
 extends RefCounted
 ## Carga de los JSON de data/ (única fuente de números del juego).
 
-const EN_LEYES: Array[String] = ["debate_memoria", "oposicion_gobierno", "crisis_largas", "indultos", "voz_ciudadana"]  # archivos que se leen dentro de leyes[<nombre>]
+const EN_LEYES: Array[String] = ["debate_memoria", "oposicion_gobierno", "crisis_largas", "indultos", "voz_ciudadana", "lineas_libres"]  # archivos que se leen dentro de leyes[<nombre>]
 const ARCHIVOS: Array[String] = ["cartas", "eventos", "leyes", "ministros", "ideologia", "regiones", "propuestas", "fuentes", "metas", "asesores", "coalicion", "mundo", "instituciones", "empresas_estado", "subsidios", "acuerdos", "elenco_ampliado", "regiones_voz", "carrera_vida", "carrera_liceo"]
 
 
@@ -52,6 +52,8 @@ static func cargar_todo(base: String = "res://data/") -> Dictionary:
 		d["carrera_vida"]["logros"] = Array(d["carrera_vida"]["logros"]) + Array(d["carrera_liceo"]["logros"])
 	CrisisLargas.sumar(d, base)  # capítulos de las crisis largas y sus enlaces con los eventos de siempre (§C5-3)
 	d["grafo"] = leer_json(base + "geo/grafo_urbano.json")
+	if d["grafo"] is Dictionary and FileAccess.file_exists(base + "geo/demanda_santiago.json"):  # líneas libres: zonas del plano, dentro del grafo (y de la huella)
+		d["grafo"]["demanda"] = leer_json(base + "geo/demanda_santiago.json")
 	d["sectra"] = leer_json(base + "sectra_planes.json")
 	var reglas_esc: Variant = leer_json(base + "escenarios/reglas.json") if FileAccess.file_exists(base + "escenarios/reglas.json") else null
 	d["escenario_reglas"] = reglas_esc if reglas_esc is Dictionary else {}  # límites del formato de escenario (sim/escenario.gd); fuera de la huella
@@ -78,7 +80,7 @@ static func huella(d: Dictionary) -> String:
 const SOLO_PRESENTACION: Array[String] = ["tutorial_progresivo", "desenlaces", "logros_carrera", "desafio_semanal", "compartir_final", "modo_historia"]
 
 
-const EXTRAS: Array[String] = ["cartas_reales.json", "cartas_curadas.json", "juego_eventos_reales.json", "geo/grafo_urbano.json", "sectra_planes.json", "campana_mazo.json", "campana_variantes.json", "debate_memoria.json", "oposicion_gobierno.json", "crisis_largas.json", "eventos_crisis.json", "indultos.json", "voz_ciudadana.json"]
+const EXTRAS: Array[String] = ["cartas_reales.json", "cartas_curadas.json", "juego_eventos_reales.json", "geo/grafo_urbano.json", "sectra_planes.json", "campana_mazo.json", "campana_variantes.json", "debate_memoria.json", "oposicion_gobierno.json", "crisis_largas.json", "eventos_crisis.json", "indultos.json", "voz_ciudadana.json", "lineas_libres.json", "geo/demanda_santiago.json"]
 
 
 static func clave_archivos(base: String = "res://data/") -> String:

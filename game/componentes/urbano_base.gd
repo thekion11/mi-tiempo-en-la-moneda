@@ -14,7 +14,7 @@ static var _cache_clave: String = ""
 static var _cache: Dictionary = {}
 static var _previa_clave: String = ""  # la vista anterior (otro tamaño): ver preparar
 static var _previa: Dictionary = {}
-const COLOR_PROPIA := Color("#00A99D")  # líneas creadas por el jugador (P1, P2…): distinto de todas las reales
+const COLOR_PROPIA := Color("#00A99D")  # lo que es del jugador sin ser una línea en particular; cada línea suya tiene su color en ColoresLinea
 static var propias: Array = []  # estado.lineas_jugador de la partida abierta (las pantallas lo asignan antes de dibujar)
 static var fecha_iso: String = "2026-03-11"  # fecha de la partida (la fija cada pantalla que dibuja el mapa)
 static var ocultas: Dictionary = {}  # ids de líneas de Metro ocultas (se comparte entre los mapas de la partida)
@@ -204,7 +204,9 @@ static func reiniciar() -> void:
 
 static func tinta_sobre(id: String) -> Color:
 	## Color de texto legible (contraste ≥ 4,5) sobre la ficha de una línea: tinta sobre el amarillo de L2 y el celeste de L4A.
-	return Tema.TINTA if id in ["L2", "L4A", "L7", "L8", "L9"] or id.begins_with("P") else Color.WHITE
+	if id.begins_with("P"):
+		return ColoresLinea.tinta(ColoresLinea.de(id))
+	return Tema.TINTA if id in ["L2", "L4A", "L7", "L8", "L9"] else Color.WHITE
 
 
 static func nombre_corto(id: String) -> String:
@@ -223,7 +225,7 @@ static func ids_lineas() -> Array:
 	for l in datos().get("metro", []):
 		res.append({"id": String(l["id"]), "color": Color(String(l["color"]))})
 	for ln in propias:
-		res.append({"id": String(ln["id"]), "color": COLOR_PROPIA})
+		res.append({"id": String(ln["id"]), "color": ColoresLinea.de(String(ln["id"]))})
 	return res
 
 
@@ -241,7 +243,22 @@ static func _propias_px(c: Dictionary) -> Array:
 			var e0 := a_px(q, c["_tam"], c["_margen"])
 			var e1 := UrbanoTrazo.mas_cercano(e0, pts)
 			est.append(e1 if e1 != Vector2.INF and e1.distance_to(e0) < 14.0 else e0)
-		res.append({"id": String(ln["id"]), "pts": pts, "est": est, "nombres": ln.get("nombres_estaciones", []), "operativa": String(ln["estado"]) == "operativa"})
+		res.append({"id": String(ln["id"]), "pts": pts, "est": est, "nombres": ln.get("nombres_estaciones", []), "operativa": String(ln["estado"]) == "operativa",
+				"color": ColoresLinea.de(String(ln["id"])), "amplia": _ampliaciones_px(ln, c)})
+	return res
+
+
+static func _ampliaciones_px(ln: Dictionary, c: Dictionary) -> Array:
+	## Ampliaciones en obras de una línea ya abierta: [recorrido, estaciones] por cada una.
+	var res: Array = []
+	for am in ln.get("ampliaciones", []):
+		var pts := PackedVector2Array()
+		for q in am["trazado"]:
+			pts.append(a_px(q, c["_tam"], c["_margen"]))
+		var est := PackedVector2Array()
+		for q in am["estaciones"]:
+			est.append(a_px(q, c["_tam"], c["_margen"]))
+		res.append([UrbanoTrazo.redondear(pts, UrbanoTrazo.metros_a_px(300.0, c["_tam"], c["_margen"]), 5), est])
 	return res
 
 
@@ -268,18 +285,26 @@ static func _dibujar_metro(ci: CanvasItem, c: Dictionary, esc: float, intermedia
 				UrbanoTrazo.trazo(ci, via, l["color"], 4.6 * esc)
 			else:  # línea en construcción o proyectada: trazo discontinuo
 				UrbanoTrazo.discontinua(ci, via, l["color"], 4.6 * esc, 9.0 * esc, 6.0 * esc)
+	var mias: Array = []
 	for pl in _propias_px(c):
 		var pts: PackedVector2Array = pl["pts"]
 		if pts.size() < 2:
 			continue
+		var color: Color = pl["color"]
 		UrbanoTrazo.trazo(ci, pts, Color(1, 1, 1, 0.95), 8.0 * esc)
 		if pl["operativa"]:
-			UrbanoTrazo.trazo(ci, pts, COLOR_PROPIA, 4.8 * esc)
+			UrbanoTrazo.trazo(ci, pts, color, 4.8 * esc)
 		else:  # en construcción: trazo discontinuo
-			UrbanoTrazo.discontinua(ci, pts, COLOR_PROPIA, 4.8 * esc, 10.0 * esc, 7.0 * esc)
-		for e in pl["est"]:
-			ci.draw_circle(e, 4.4 * esc, COLOR_PROPIA)
-			ci.draw_circle(e, 2.6 * esc, Color.WHITE)
+			UrbanoTrazo.discontinua(ci, pts, color, 4.8 * esc, 10.0 * esc, 7.0 * esc)
+		var est: PackedVector2Array = pl["est"].duplicate()
+		for am in pl["amplia"]:
+			UrbanoTrazo.trazo(ci, am[0], Color(1, 1, 1, 0.95), 8.0 * esc)
+			UrbanoTrazo.discontinua(ci, am[0], color, 4.8 * esc, 10.0 * esc, 7.0 * esc)
+			est.append_array(am[1])
+		var r := 4.4 if intermedias else 3.2  # alejado, más chicas: con muchas líneas se fundían en una cadena de puntos
+		for e in est:
+			mias.append_array([[e, r * esc, color.darkened(0.25)], [e, (r - 1.6) * esc, Color.WHITE]])
+	UrbanoTrazo.circulos(ci, mias)
 	var puntos: Array = []  # todas las estaciones en una sola llamada de dibujo (antes 2 por estación)
 	for i in range(c["estaciones"].size()):
 		var lineas: Array = c["est_lineas"][i]

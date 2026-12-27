@@ -226,7 +226,7 @@ func _ready() -> void:
 		if leyes.size() > 8:
 			lista.add_child(Tema.etiqueta(tr("y %d más.") % (leyes.size() - 8), 11, Tema.TEXTO_SUAVE))
 	if not est.lineas_jugador.is_empty():
-		lista.add_child(FilasUI.titulo("Líneas de Metro que creaste"))
+		lista.add_child(FilasUI.titulo("Líneas que creaste"))
 		for ln in est.lineas_jugador:
 			var v2 := FilasUI.col(1)
 			v2.add_child(Tema.etiqueta("%s · %s" % [ln["id"], Idioma.t(String(ln["nombre"]))], 12, Tema.TEXTO, false, 600))

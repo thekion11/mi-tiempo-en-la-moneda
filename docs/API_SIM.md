@@ -35,6 +35,17 @@
 - `static peso_pendientes(m: MotorTurno) -> float` — Promesas pendientes contadas con el costo de su ambición (una mediana pesa 1; sin la sección, el número de pendientes).
 - `static fijar(m: MotorTurno, n: String) -> Dictionary` — Cambia la ambición de las promesas que vienen. Solo en campaña y con un nivel conocido.
 
+## `AnalisisLinea` (`sim/analisis_linea.gd`)
+
+- `metros(a: Vector2, b: Vector2) -> float` — Distancia en metros entre dos puntos del plano.
+- `static puntos_de(lista: Array) -> PackedVector2Array` — Lista [[x, y], …] del guardado o de los datos como puntos.
+- `red(propias: Array) -> Dictionary` — La red con que se compara una línea nueva: la real más las líneas del jugador (abiertas o en obras) y sus ampliaciones.
+- `static simplificar(pts: PackedVector2Array, tol: float) -> PackedVector2Array` — Douglas-Peucker: quita los puntos a menos de `tol` de la recta entre los que quedan.
+- `recorrido(ps: PackedVector2Array, modo: String) -> Dictionary` — Une las estaciones en orden: {tramos: [puntos por tramo], pts, km, km_tramos, expro, mult}.
+- `analizar(ps: PackedVector2Array, modo: String, la_red: Dictionary, propia: String = "") -> Dictionary` — Todo lo que se puede saber de la línea antes de aprobarla. `propia`: la línea que se amplía (no cuenta como combinación ni superposición).
+- `juicio(a: Dictionary) -> Dictionary` — Nota de 1 a 7 y las observaciones, de la más urgente a la menos: {nota, usd_viaje, obs: [{clave, tono, …}]}. `a`: analizar() ya con el
+- `referencia(modo: String) -> Dictionary` — La obra real con que se compara el costo por km de ese modo; el viaducto, con el metro subterráneo.
+
 ## `ArcosPersonajes` (`sim/arcos_personajes.gd`)
 
 - `marcar_escandalo(id: String) -> void` — Un escándalo del ministro (al jugar o delegar una carta) deja su arco de escándalo por abrir.
@@ -1289,8 +1300,11 @@
 
 - `cargar(d: Dictionary) -> void` — Carga el grafo urbano (nodos y aristas) y prepara posiciones y adyacencias.
 - `listo() -> bool` — true si el grafo tiene nodos cargados.
+- `demanda() -> Dictionary` — Habitantes, destinos y red real por zona (data/geo/demanda_santiago.json), para analizar las líneas libres; {} si los datos no la traen.
 - `nodo_cercano(p: Vector2) -> String` — Id del nodo del grafo más cercano a un punto del mapa.
 - `ruta(origen: String, destino: String) -> Array[String]` — Camino de menor peso (longitud × costo + expropiaciones). Dijkstra con montículo binario; desempate determinista por orden de inserción.
+- `cercanos(p: Vector2, escala: Vector2, radio: float) -> Dictionary` — Nodos a menos de `radio` del punto: {id: distancia}. `escala` lleva el plano a la unidad del radio.
+- `ruta_entre(inicios: Dictionary, fines: Dictionary, tope: float) -> Array[String]` — Camino más barato (longitud × índice de costo) entre dos grupos de nodos, cada uno con su costo de llegada; [] si pasa de `tope`.
 - `evaluar(estaciones: Array) -> Dictionary` — Métricas del trazado que une las estaciones en orden: longitud, índice de costo, expropiaciones, ríos y nodos recorridos.
 - `estaciones_base(variante: Dictionary) -> Array` — Estaciones de una variante del Comité: las propias o las derivadas de su trazado.
 - `estaciones_de(trazado: Array) -> Array[String]` — Ajusta (snap) los vértices de un trazado precalculado a los nodos más cercanos, sin repetir consecutivos.
@@ -1485,6 +1499,26 @@
 - `static registrar(_m: MotorTurno, prop: Dictionary, prop_id: String, variante: Dictionary, variante_id: String, custom: Dictionary, nombres: Dictionary, id_linea: String) -> void` — La línea aprobada (variante A/B/C o trazado propio) queda en el estado como línea del jugador: se dibuja en el mapa
 - `static limpiar_nombre(texto: String, maximo: int) -> String` — Nombre elegido por el jugador: sin saltos ni caracteres de control, espacios colapsados y con largo máximo.
 - `static nombres_limpios(nombres: Dictionary) -> Dictionary` — Nombres de la línea y sus estaciones, limpios y con largo máximo.
+
+## `LineasLibres` (`sim/lineas_libres.gd`)
+
+- `cfg() -> Dictionary` — data/lineas_libres.json ({} si no está: el módulo queda apagado).
+- `activo() -> bool` — ¿Se puede construir libremente en esta partida? No en las épocas históricas ni sin el mapa de Santiago.
+- `mapa() -> AnalisisLinea` — El analizador de recorridos, compartido entre partidas con los mismos datos.
+- `modo_de(ln: Dictionary) -> String` — Modo de una línea del jugador: el elegido en las libres, el de su variante en las del Comité («» si no es de Gran Santiago).
+- `propias() -> Array` — Las líneas del jugador dentro de Gran Santiago, con su modo, como las lee AnalisisLinea.red.
+- `linea(id: String) -> Dictionary` — La línea propia de Gran Santiago con ese id; {} si no hay.
+- `ampliables() -> Array` — Líneas propias ya abiertas y sin otra ampliación en obras: las que se pueden extender desde una punta.
+- `en_obras() -> int` — Líneas y ampliaciones propias en construcción ahora.
+- `static obras_aparte(e: EstadoSimulacion) -> int` — Obras de líneas libres en curso. No ocupan los equipos de obras del Estado (dinamica.max_obras_concurrentes): las llevan las empresas de
+- `static son_de_metro(e: EstadoSimulacion) -> int` — Líneas del jugador que cuentan como de Metro para finales y logros: las del Comité y las libres de metro o en viaducto.
+- `static ajustar(p: Vector2) -> Vector2` — Posición como se guarda: dentro del plano y en enteros de 1/10000, para que el JSON no la altere.
+- `plan_limpio(plan: Dictionary) -> Dictionary` — El plan con las posiciones como se guardan y, si amplía una línea, con su punta como primera estación. {} si no se entiende.
+- `estudiar(plan: Dictionary) -> Dictionary` — Análisis completo antes de aprobar: lo de AnalisisLinea.analizar más ritmo, recargo por obras simultáneas, puntos de la caja, riesgo,
+- `verificar(plan: Dictionary) -> Dictionary` — ¿Se puede aprobar el plan ahora? {ok, razon, …}; si se puede, trae en `estudio` el análisis y en `plan` el plan limpio.
+- `aprobar(plan: Dictionary, nombres: Dictionary = {}) -> Dictionary` — Aprueba la línea (o la ampliación) y abre su obra: {ok, razon, linea, dias, estudio}. Queda en el guardado como entrada «ext».
+- `reproducir(ent: Dictionary) -> void` — Replay de una línea aprobada.
+- `static unir_ampliacion(e: EstadoSimulacion, obra: Dictionary) -> void` — Al terminar la obra de una ampliación, sus estaciones y su recorrido pasan a ser parte de la línea (sim/motor_obras.gd).
 
 ## `LineasPersonajes` (`sim/lineas_personajes.gd`)
 

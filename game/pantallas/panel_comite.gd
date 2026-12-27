@@ -12,11 +12,13 @@ static func _scroll(contenido: VBoxContainer) -> ScrollContainer:
 	return sc
 
 
-static func crear(motor: MotorTurno, al_aprobar: Callable, region: String = "", al_impulsar: Callable = Callable(), al_abrir_obra: Callable = Callable()) -> Control:
+static func crear(motor: MotorTurno, al_aprobar: Callable, region: String = "", al_impulsar: Callable = Callable(), al_abrir_obra: Callable = Callable(), al_trazar: Callable = Callable()) -> Control:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 10)
 	if motor.estado.etapa == "gobierno":  # ronda 12: las obras del Estado, con su avance, en la pestaña de la infraestructura
 		col.add_child(ObrasLista.crear(motor, al_abrir_obra))
+	if al_trazar.is_valid() and motor.estado.etapa == "gobierno" and motor.mod.lineas.activo():
+		col.add_child(_trazar(motor, al_trazar))
 	col.add_child(Tema.etiqueta("COMITÉ DE PLANIFICACIÓN", 10, Tema.ORO, true))
 	var abiertas := motor.estado.propuestas_abiertas
 	if abiertas.is_empty():
@@ -26,6 +28,18 @@ static func crear(motor: MotorTurno, al_aprobar: Callable, region: String = "", 
 	if al_impulsar.is_valid():
 		col.add_child(PanelSectra.crear(motor, region, al_impulsar))
 	return _scroll(col)
+
+
+static func _trazar(motor: MotorTurno, al_trazar: Callable) -> Control:
+	## Entrada a la construcción libre de líneas (dueño, 27-dic-2026): siempre a la vista en el gobierno, con lo que ya llevas.
+	var v := FilasUI.col(8)
+	v.add_child(Tema.etiqueta("Traza tu propia línea", 16, Tema.TEXTO, true))
+	v.add_child(Tema.etiqueta(TextosLinea.situacion(motor.mod.lineas), 12, Tema.TEXTO_SUAVE))
+	var b := Tema.boton("Abrir el mapa y trazar", Tema.ORO, Tema.TINTA, 14, 48)
+	b.name = "TrazarLinea"
+	b.pressed.connect(al_trazar)
+	v.add_child(b)
+	return FilasUI.tarjeta(v, Tema.PANEL)
 
 
 static func _propuesta(col: VBoxContainer, motor: MotorTurno, pid: String, al_aprobar: Callable) -> void:

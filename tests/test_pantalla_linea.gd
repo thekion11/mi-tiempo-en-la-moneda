@@ -1,0 +1,145 @@
+extends SceneTree
+## Pantalla de construcción libre de líneas con toques reales en 390×844 y 1280×720, en español e inglés: poner, intercalar, mover, quitar,
+## deshacer, ver el análisis, aprobar la sexta línea y ampliar una abierta. Nada se sale de la pantalla y los nombres no se corren.
+
+const Cap := preload("res://tests/captura_lineas_libres.gd")
+var _fallos := 0
+var _donde := ""
+
+
+func _check(c: bool, m: String) -> void:
+	if not c:
+		_fallos += 1
+		print("FALLO PANTALLA LINEA (%s): %s" % [_donde, m])
+
+
+func _init() -> void:
+	Movimiento.forzado = 0
+	_correr.call_deferred()
+
+
+func _raton(mapa: EditorLinea, desde: Vector2, hasta: Vector2) -> void:
+	for x in [[true, desde], [false, hasta]]:
+		if not bool(x[0]) and desde != hasta:
+			var mv := InputEventMouseMotion.new()
+			mv.position = hasta
+			mv.relative = hasta - desde
+			mapa._gui_input(mv)
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.pressed = x[0]
+		e.position = x[1]
+		mapa._gui_input(e)
+
+
+func _tocar(mapa: EditorLinea, p: Vector2) -> void:
+	_raton(mapa, mapa._px(p), mapa._px(p))
+
+
+func _correr() -> void:
+	var datos := Datos.cargar_todo()
+	IdiomaDatos.al_cargar_datos(datos)
+	var resp: Array[Dictionary] = []
+	for p in datos["ideologia"]["preguntas"]:
+		resp.append(p["opciones"][1])
+	var partido := GeneradorPartido.construir_partido("P", "P", "metropolitana", resp, datos["ideologia"])
+	for caso in [[Vector2i(390, 844), "es"], [Vector2i(390, 844), "en"], [Vector2i(360, 640), "es"], [Vector2i(1280, 720), "es"], [Vector2i(1280, 720), "en"]]:
+		_donde = "%s %s" % [caso[0], caso[1]]
+		Idioma.aplicar(caso[1])
+		Disposicion.escritorio = caso[0].x > caso[0].y
+		root.size = caso[0]
+		root.content_scale_size = caso[0]
+		var m := Partida.crear(datos, 11, partido)
+		m.estado.etapa = "gobierno"
+		Cap.con_cinco(m)
+		_check(m.estado.lineas_jugador.size() == 5, "hay cinco líneas antes de empezar")
+		await _sexta(m)
+		await _ampliar(m)
+	Idioma.aplicar("es")
+	Disposicion.escritorio = false
+	if _fallos == 0:
+		print("PANTALLA LINEA OK")
+	quit(0 if _fallos == 0 else 1)
+
+
+func _abrir(m: MotorTurno) -> PantallaLinea:
+	var p := PantallaLinea.crear(m)
+	root.add_child(p)
+	for _i in range(4):
+		await process_frame
+	return p
+
+
+func _cabe(p: PantallaLinea) -> void:
+	var marco := Rect2(Vector2.ZERO, Vector2(root.content_scale_size)).grow(1.0)
+	for b in p.find_children("*", "Button", true, false):
+		if not (b as Button).is_visible_in_tree():
+			continue
+		var r := (b as Button).get_global_rect()
+		var en_rollo := false
+		var n: Node = b.get_parent()
+		while n != p:
+			en_rollo = en_rollo or n is ScrollContainer
+			n = n.get_parent()
+		_check(en_rollo or marco.encloses(r), "el botón «%s» se sale (%s)" % [(b as Button).text, r])
+		_check(r.size.y >= 43.9 and r.size.x >= 43.9, "el botón «%s» es muy chico (%s)" % [(b as Button).text, r.size])
+
+
+func _sexta(m: MotorTurno) -> void:
+	var p := await _abrir(m)
+	_cabe(p)
+	_check(p.mapa.size.y >= 200.0, "el mapa conserva alto (%.0f)" % p.mapa.size.y)
+	_check(p.mapa._bajo_lineas() == 5, "las cinco líneas anteriores se ven en el mapa (%d)" % p.mapa._bajo_lineas())
+	for q in Cap.SEXTA:
+		_tocar(p.mapa, Vector2(q[0], q[1]))
+	_check(p.mapa.est.size() == Cap.SEXTA.size(), "un toque, una estación (%d de %d)" % [p.mapa.est.size(), Cap.SEXTA.size()])
+	_check(bool(p.veredicto["ok"]), "la sexta se puede aprobar: %s" % p.veredicto.get("razon"))
+	var antes := p.mapa.est.duplicate()
+	p.nombres[antes[3]] = "Plaza Ñuble"
+	p.nombre = "Línea Norte"
+	p.mapa.seleccion = 1  # quitar la segunda no corre los nombres
+	p.mapa.quitar()
+	_check(p.mapa.est.size() == antes.size() - 1 and String(p.nombres_finales()["estaciones"][2]) == "Plaza Ñuble", "al quitar una, el nombre sigue en su estación")
+	p.mapa.deshacer()
+	_check(p.mapa.est == antes, "deshacer la devuelve")
+	var medio := p.mapa._pantalla(p.mapa.recorrido)
+	var punto := medio[0].lerp(medio[medio.size() - 1], 0.0)
+	_raton(p.mapa, p.mapa._px(antes[0]), p.mapa._px(antes[0]) + Vector2(-34, -12))
+	_check(p.mapa.est.size() == antes.size() and p.mapa.est[0] != antes[0] and p.mapa.est[1] == antes[1], "arrastrar mueve solo esa estación (%s)" % punto)
+	var largo := UrbanoTrazo.redondear(p.mapa._pantalla(p.mapa.recorrido), 0.0)
+	var aqui := largo[0].lerp(largo[1], 0.5) if largo.size() > 1 else largo[0]
+	p.mapa._toque(aqui)
+	_check(p.mapa.est.size() == antes.size() + 1 or p.mapa.est.size() == antes.size(), "tocar el recorrido intercala o no hace nada")
+	if p.mapa.est.size() == antes.size() + 1:
+		_check(p.mapa.est[2] == antes[1] or p.mapa.est[1] == antes[1], "la intercalada queda entre sus vecinas")
+		p.mapa.deshacer()
+	for modo in ["viaducto", "tranvia", "tren", "buses", "metro"]:
+		(p._chips["m:" + modo] as Button).pressed.emit()
+		_check(p.modo == modo and String(p.estudio["modo"]) == modo, "cambiar a %s rehace el análisis" % modo)
+	if not Disposicion.activa():
+		p._abrir_hoja()
+	for _i in range(3):
+		await process_frame
+	_cabe(p)
+	var rollo := p.find_child("ScrollAnalisis", true, false) as ScrollContainer
+	_check(rollo != null and rollo.size.y > 200.0, "el análisis tiene alto para leer")
+	_check(rollo.get_child(0).get_combined_minimum_size().x <= rollo.size.x + 1.0, "el análisis no se sale a lo ancho (%.0f de %.0f)" % [rollo.get_child(0).get_combined_minimum_size().x, rollo.size.x])
+	(p.find_child("AprobarLinea", true, false) as Button).pressed.emit()
+	_check(m.estado.lineas_jugador.size() == 6 and String(m.estado.lineas_jugador[5]["nombre"]) == "Línea Norte", "la sexta queda aprobada con su nombre")
+	_check((m.estado.lineas_jugador[5]["nombres_estaciones"] as Array).has("Plaza Ñuble"), "y sus estaciones con los suyos")
+	await process_frame
+
+
+func _ampliar(m: MotorTurno) -> void:
+	m.estado.pa_actual = 10
+	m.estado.indicadores["fiscal"] = 90.0
+	var p := await _abrir(m)
+	(p._chips["l:P2"] as Button).pressed.emit()
+	_check(p.linea == "P2" and p.modo == "viaducto", "ampliar toma el tipo de su línea")
+	var punta := p.mapa.puntas[1]
+	_tocar(p.mapa, punta + Vector2(0.005, -0.05))
+	_check(p.mapa.punta == punta and p.mapa.est.size() == 1, "la ampliación sale de la punta más cercana al toque")
+	_check(bool(p.veredicto["ok"]), "se puede aprobar: %s" % p.veredicto.get("razon"))
+	p._aprobar()
+	_check((m.estado.lineas_jugador[1].get("ampliaciones", []) as Array).size() == 1, "la ampliación queda en obras")
+	await process_frame

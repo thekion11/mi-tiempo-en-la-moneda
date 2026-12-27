@@ -78,6 +78,7 @@ var ruta: HojaDeRuta  # §HR: hoja de ruta, metas de gobierno encadenadas (antes
 var reglas: ReglasVigentes  # §R8: reglas que dejan reformas, habilidades y tecnologías
 var sistemas: SistemasR8  # §R8: preparación ante el TC, combinaciones de cartas, comercio y vecinos
 var indultos: Indultos  # carpetas de indulto (24-dic-2026, §IN)
+var lineas: LineasLibres  # líneas de transporte trazadas desde cero, sin tope (27-dic-2026)
 var ciudadanos: VozCiudadana  # cartas de vecinos y contingencias (24-dic-2026, §VC)
 var reeleccion: ReformaReeleccion  # §R19: la reforma de reelección como carta interactiva, su versión, la racha y el tope de mandatos
 var opos_gob: OposicionGobierno  # oposición que actúa cuando gobiernas (23-dic-2026, §C5-2)
@@ -166,6 +167,7 @@ func _init(p_motor: MotorTurno) -> void:
 	opos_gob = OposicionGobierno.new(p_motor)
 	indultos = Indultos.new(p_motor)
 	ciudadanos = VozCiudadana.new(p_motor)
+	lineas = LineasLibres.new(p_motor)
 	indices = MotorIndices.new(p_motor)
 	vitrina = MotorVitrina.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
@@ -342,6 +344,8 @@ func reproducir(ent: Dictionary) -> void:
 		indultos.reproducir(ent)
 	elif String(ent["modulo"]) == VozCiudadana.MODULO:
 		ciudadanos.reproducir(ent)
+	elif mo == LineasLibres.MODULO:
+		lineas.reproducir(ent)
 
 
 func eventos_congreso() -> Array[Dictionary]:

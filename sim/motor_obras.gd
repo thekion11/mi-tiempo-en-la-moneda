@@ -107,9 +107,12 @@ func avanzar(estado: EstadoSimulacion, dias: int, aplicar_efecto: Callable, marc
 			if String(obra["carta_id"]) != "":
 				marcar_cumplida.call(String(obra["carta_id"]))
 			for ln in estado.lineas_jugador:  # la línea de Metro del jugador pasa a operativa al terminar su obra
-				if String(obra.get("propuesta", "")) != "" and ln["prop"] == obra["propuesta"] and ln["estado"] == "en_construccion":
+				if String(obra.get("propuesta", "")) != "" and ln["prop"] == obra["propuesta"] and ln["estado"] == "en_construccion" \
+						and (not ln.has("libre") or ln["id"] == obra["linea"]):  # las líneas libres comparten propuesta: cada obra abre la suya
 					ln["estado"] = "operativa"
 					ln["dia_apertura"] = estado.dia_actual
+			if obra.has("ampliacion"):
+				LineasLibres.unir_ampliacion(estado, obra)
 			estado.registrar_accion("obra_terminada", {"obra": obra["id"], "nombre": obra["nombre"], "retrasos": obra["retrasos"]}, true)
 		else:
 			restantes.append(obra)

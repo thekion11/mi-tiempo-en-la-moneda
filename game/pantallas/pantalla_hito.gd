@@ -30,6 +30,7 @@ static func _recorrido(linea: Dictionary) -> Control:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 2)
 	var estado := Idioma.t("operativa") if String(linea["estado"]) == "operativa" else Idioma.t("en construcción")
+	var color := ColoresLinea.de(String(linea["id"]))  # el mismo del mapa
 	v.add_child(Tema.etiqueta_corta("%s · %s · %s" % [linea["id"], Idioma.t(String(linea["nombre"])), estado], 11, Tema.GRIS_CLARO, false, 700))
 	var sc := ScrollContainer.new()
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -41,12 +42,12 @@ static func _recorrido(linea: Dictionary) -> Control:
 	for i in range(nombres.size()):
 		if i > 0:
 			var tramo := ColorRect.new()
-			tramo.color = UrbanoBase.COLOR_PROPIA
+			tramo.color = color
 			tramo.custom_minimum_size = Vector2(18, 4)
 			tramo.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			fila.add_child(tramo)
 		var punto := PanelContainer.new()
-		var sb := Tema.caja(Color.WHITE, 8, UrbanoBase.COLOR_PROPIA, 3)
+		var sb := Tema.caja(Color.WHITE, 8, color, 3)
 		sb.content_margin_left = 0
 		sb.content_margin_right = 0
 		sb.content_margin_top = 0
@@ -79,7 +80,7 @@ static func _recorrido(linea: Dictionary) -> Control:
 	borde.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	borde.offset_left = -48.0
 	marco.add_child(borde)
-	var flecha := Tema.etiqueta_corta("›", 18, UrbanoBase.COLOR_PROPIA, true)
+	var flecha := Tema.etiqueta_corta("›", 18, color, true)
 	flecha.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	flecha.offset_left = -14.0
 	flecha.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

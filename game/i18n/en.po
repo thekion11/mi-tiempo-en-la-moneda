@@ -6359,7 +6359,6 @@ msgstr "To start it"
 msgid "Cumplido."
 msgstr "Met."
 
-
 msgid " o "
 msgstr " or "
 
@@ -6572,7 +6571,6 @@ msgstr "Far from your party: each finished step costs %s cohesion."
 
 msgid "Llegan a tu mazo: %s"
 msgstr "Into your deck: %s"
-
 
 msgid "Los cuatro se excluyen: al empezar el primer paso de uno, los otros se cierran. Ninguno es el correcto."
 msgstr "The four exclude each other: when you start the first step of one, the others close. None of them is the right one."
@@ -20815,8 +20813,6 @@ msgstr "Summoned to the floor"
 msgid "Camino a La Moneda"
 msgstr "On the way to La Moneda"
 
-
-
 msgid "Tus equipos ya ejecutan todas las obras que pueden: ningún ministro abre otra hasta que termine alguna. Juégala tú mismo o espera."
 msgstr "Your teams are already running every public work they can: no minister will start another until one finishes. Play it yourself or wait."
 
@@ -20934,3 +20930,303 @@ msgstr "%s: left it undone."
 
 msgid "%s: salió mal y terminó en escándalo (baja tu aprobación y tu capital político)."
 msgstr "%s: it went wrong and ended in a scandal (your approval and political capital drop)."
+
+msgid "tu línea %s"
+msgstr "your line %s"
+
+msgid "la Línea %s"
+msgstr "Line %s"
+
+msgid "%s millones"
+msgstr "%s million"
+
+msgid "menos de mil"
+msgstr "under a thousand"
+
+msgid "%s mil"
+msgstr "%s thousand"
+
+msgid "%s de personas"
+msgstr "%s people"
+
+msgid "%s personas"
+msgstr "%s people"
+
+msgid "la punta actual y la estación 1"
+msgstr "the current end and station 1"
+
+msgid "las estaciones %d y %d"
+msgstr "stations %d and %d"
+
+msgid "Buena línea: acerca el transporte a %s que hoy no lo tienen cerca."
+msgstr "Good line: it brings transit to %s who have none nearby today."
+
+msgid "Sale cara: US$ %s por cada viaje diario. Llévala por zonas con más gente o elige un modo más barato."
+msgstr "Expensive: US$%s per daily trip. Run it where more people live or choose a cheaper type."
+
+msgid "Sirve, pero cada viaje diario cuesta US$ %s: con más gente cerca rinde mejor."
+msgstr "It works, but each daily trip costs US$%s: with more people nearby it does better."
+
+msgid "El %d %% va junto a %s: llévala a una zona sin Metro."
+msgstr "%d%% of it runs next to %s: take it to an area without Metro."
+
+msgid "Entre %s hay solo %s m: separa una o quítala."
+msgstr "Between %s there are only %s m: move one away or remove it."
+
+msgid "Entre %s hay %s km: agrega una al medio."
+msgstr "Between %s there are %s km: add one in the middle."
+
+msgid "La estación %d quedó a %s m de %s: acércala para combinar."
+msgstr "Station %d is %s m from %s: move it closer to connect."
+
+msgid "No combina con ninguna línea: acerca una estación a otra que ya exista."
+msgstr "It connects to no line: move a station next to an existing one."
+
+msgid "Pide %d expropiaciones y los vecinos se opondrán: prueba por avenidas o bajo tierra."
+msgstr "It needs %d expropriations and neighbors will object: try avenues or go underground."
+
+msgid "Elige el tipo, pon las estaciones en el mapa y mira su análisis antes de aprobarla. No hay tope de líneas."
+msgstr "Choose the type, place the stations on the map and check the analysis before you approve it. There is no limit on lines."
+
+msgid "Llevas %s y %d en obras. No hay tope: limitan la caja, el capital y las obras a la vez."
+msgstr "You have %s, %d under construction. There is no cap: cash, capital and works at the same time are the limits."
+
+msgid "línea"
+msgstr "line"
+
+msgid "líneas"
+msgstr "lines"
+
+msgid "Línea %s aprobada: %s de construcción."
+msgstr "Line %s approved: %s of construction."
+
+msgid "Lo que cuesta y lo que da"
+msgstr "What it costs and what it gives"
+
+msgid "US$ %s M"
+msgstr "US$%s M"
+
+msgid "Largo"
+msgstr "Length"
+
+msgid "%s km"
+msgstr "%s km"
+
+msgid "Al abrir"
+msgstr "On opening"
+
+msgid "%s aprob."
+msgstr "%s appr."
+
+msgid "Con %d obras de líneas a la vez, esta cuesta %d %% más y tarda %d %% más."
+msgstr "With %d line works at once, this one costs %d%% more and takes %d%% longer."
+
+msgid "Cada línea nueva del periodo entusiasma menos: esta rinde el %d %% de la primera."
+msgstr "Each new line this term excites people less: this one yields %d%% of the first."
+
+msgid "Costo por kilómetro, contra una obra real"
+msgstr "Cost per kilometer, against a real project"
+
+msgid "Tu línea"
+msgstr "Your line"
+
+msgid "US$ %s M por km"
+msgstr "US$%s M per km"
+
+msgid "La comparación es con Metro bajo tierra. Que el viaducto cueste cerca de 0,6 de eso es un supuesto del juego."
+msgstr "The comparison is with underground Metro. That a viaduct costs about 0.6 of that is an assumption of the game."
+
+msgid "Gente a distancia de caminar"
+msgstr "People within walking distance"
+
+msgid "Viven cerca de sus estaciones"
+msgstr "Live near its stations"
+
+msgid "Hoy no tienen una estación cerca"
+msgstr "Have no station nearby today"
+
+msgid "Viajes al día que movería"
+msgstr "Trips a day it would carry"
+
+msgid "Por comuna"
+msgstr "By commune"
+
+msgid "y %d comunas más."
+msgstr "and %d more communes."
+
+msgid "Combinaciones y líneas cercanas"
+msgstr "Connections and nearby lines"
+
+msgid "Ninguna estación queda a menos de 300 m de otra línea."
+msgstr "No station is within 300 m of another line."
+
+msgid "misma estación"
+msgstr "same station"
+
+msgid "%d %%, junto a %s"
+msgstr "%d%%, next to %s"
+
+msgid "Recorrido repetido con otras líneas"
+msgstr "Route shared with other lines"
+
+msgid "Estaciones"
+msgstr "Stations"
+
+msgid "Cantidad"
+msgstr "Number"
+
+msgid "Distancia promedio"
+msgstr "Average distance"
+
+msgid "La más corta y la más larga"
+msgstr "Shortest and longest"
+
+msgid "Para este tipo conviene entre %s y %s m."
+msgstr "For this type, %s to %s m works best."
+
+msgid "Vecinos y terreno"
+msgstr "Neighbors and land"
+
+msgid "Expropiaciones"
+msgstr "Expropriations"
+
+msgid "Rechazo de los vecinos"
+msgstr "Neighbors' rejection"
+
+msgid "Cruces del Mapocho"
+msgstr "Mapocho river crossings"
+
+msgid "De dónde salen las cifras"
+msgstr "Where the figures come from"
+
+msgid "Con fuente: el costo por km (%s: US$ %s M en %s km), la gente por comuna (Censo 2024) y los límites de comunas (Biblioteca del Congreso). El mapa es de OpenStreetMap."
+msgstr "Sourced: cost per km (%s: US$%s M over %s km), people per commune (2024 Census) and commune boundaries (Library of Congress of Chile). The map is from OpenStreetMap."
+
+msgid "Supuestos del juego: cómo se reparte la gente dentro de cada comuna y cuánta de las del borde cae en el mapa, cuánto camina, los viajes por persona (ajustados a los 640 millones que movió el Metro en 2024), las expropiaciones, el plazo y los efectos en tu gobierno."
+msgstr "Assumptions of the game: how people spread inside each commune and how many of those at the edge fall on the map, how far they walk, trips per person (fitted to the 640 million the Metro carried in 2024), expropriations, timing and the effects on your government."
+
+msgid "Ponerles nombre (opcional)"
+msgstr "Name them (optional)"
+
+msgid "Línea P%d"
+msgstr "Line P%d"
+
+msgid "Estaciones, en orden"
+msgstr "Stations, in order"
+
+msgid "Viaducto"
+msgstr "Viaduct"
+
+msgid "Tranvía"
+msgstr "Tram"
+
+msgid "Tren"
+msgstr "Train"
+
+msgid "Buses"
+msgstr "Buses"
+
+msgid "Sin tope de líneas"
+msgstr "No limit on lines"
+
+msgid "Llevas %s · %d en obras"
+msgstr "You have %s · %d in progress"
+
+msgid "Traza tu línea"
+msgstr "Draw your line"
+
+msgid "Línea nueva"
+msgstr "New line"
+
+msgid "Ampliar %s"
+msgstr "Extend %s"
+
+msgid "Zonas sin Metro"
+msgstr "Areas without Metro"
+
+msgid "Toca el mapa para poner la primera estación."
+msgstr "Tap the map to place the first station."
+
+msgid "Quitar %d"
+msgstr "Remove %d"
+
+msgid "%s km · %s · US$ %s M · %s"
+msgstr "%s km · %s · US$%s M · %s"
+
+msgid "estación"
+msgstr "station"
+
+msgid "estaciones"
+msgstr "stations"
+
+msgid "Aún sin línea"
+msgstr "No line yet"
+
+msgid "Aún sin ampliación"
+msgstr "No extension yet"
+
+msgid "Ver el análisis y aprobar"
+msgstr "See the analysis and approve"
+
+msgid "Toca donde va la siguiente estación. El recorrido sigue las calles."
+msgstr "Tap where the next station goes. The route follows the streets."
+
+msgid "Toca donde sigue la línea: se une a su punta más cercana, marcada en el mapa."
+msgstr "Tap where the line continues: it joins its nearest end, marked on the map."
+
+msgid "Toca el mapa para poner estaciones. Las zonas más rojas tienen mucha gente sin Metro cerca."
+msgstr "Tap the map to place stations. The reddest areas have many people without Metro nearby."
+
+msgid "Análisis de la línea"
+msgstr "Line analysis"
+
+msgid "Análisis de la ampliación"
+msgstr "Extension analysis"
+
+msgid "Volver al mapa"
+msgstr "Back to map"
+
+msgid "Con dos estaciones ya verás aquí el costo, el plazo, la gente que atiende y una recomendación."
+msgstr "With two stations you will see the cost, the time, the people it serves and a recommendation here."
+
+msgid "Ritmo de la obra"
+msgstr "Pace of the works"
+
+msgid "El rápido tarda %d %% menos, cuesta %d %% más y suma %s de riesgo."
+msgstr "Fast takes %d%% less time, costs %d%% more and adds %s risk."
+
+msgid "Las líneas se construyen gobernando y en el presente: vuelve cuando estés en La Moneda."
+msgstr "Lines are built while governing, in the present: come back when you are in La Moneda."
+
+msgid "Ese trazado no se entiende: borra las estaciones y vuelve a ponerlas."
+msgstr "That route cannot be read: clear the stations and place them again."
+
+msgid "Esa línea aún está en obras: amplíala cuando abra."
+msgstr "That line is still under construction: extend it once it opens."
+
+msgid "Falta otra estación: toca el mapa donde va la siguiente."
+msgstr "One more station is needed: tap the map where the next one goes."
+
+msgid "Hay dos estaciones a menos de 300 m: separa una o quítala."
+msgstr "Two stations are less than 300 m apart: move one away or remove it."
+
+msgid "No te quedan movimientos para aprobarla esta semana: termina la semana y vuelve, tu análisis será el mismo."
+msgstr "You have no moves left to approve it this week: end the week and come back, the analysis will be the same."
+
+msgid "Te falta el capital político que pide su rechazo vecinal: baja las expropiaciones o junta más capital."
+msgstr "You lack the political capital its neighbors' rejection demands: lower the expropriations or build up more capital."
+
+msgid "Traza tu propia línea"
+msgstr "Draw your own line"
+
+msgid "Abrir el mapa y trazar"
+msgstr "Open the map and draw"
+
+msgid "Líneas que creaste"
+msgstr "Lines you created"
+
+msgid "Traza tu propia línea  ›"
+msgstr "Draw your own line  ›"
+
+msgid "Trenes de EFE  ›"
+msgstr "EFE trains  ›"

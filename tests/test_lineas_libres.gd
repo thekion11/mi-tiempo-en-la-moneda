@@ -1,0 +1,180 @@
+extends SceneTree
+## Construcción libre de líneas (dueño, 27-dic-2026): se aprueban seis líneas y más, trazadas desde cero, sin tope; el análisis responde a lo
+## que se traza; los límites reales frenan; una línea abierta se amplía; el guardado se reproduce idéntico, también si lo tocaron a mano.
+
+var _fallos := 0
+var _datos: Dictionary
+var _partido: Dictionary
+
+
+func _check(c: bool, m: String) -> void:
+	if not c:
+		_fallos += 1
+		print("FALLO LINEAS LIBRES: ", m)
+
+
+func _init() -> void:
+	_datos = Datos.cargar_todo()
+	var resp: Array[Dictionary] = []
+	for p in _datos["ideologia"]["preguntas"]:
+		resp.append(p["opciones"][1])
+	_partido = GeneradorPartido.construir_partido("P", "P", "metropolitana", resp, _datos["ideologia"])
+	_analisis()
+	_limites()
+	_seis_y_guardado()
+	_fuera_de_etapa()
+	if _fallos == 0:
+		print("LINEAS LIBRES OK")
+	quit(0 if _fallos == 0 else 1)
+
+
+func _gobierno(semilla: int) -> MotorTurno:
+	## Partida jugada con el bot hasta el gobierno: solo juego legítimo, para que el guardado se reproduzca.
+	for s in range(semilla, semilla + 12):
+		var m := Partida.crear(_datos, s, _partido)
+		var rng := RandomNumberGenerator.new()
+		rng.seed = s
+		Bots.jugar_previa(m)
+		for _i in range(int(_datos["leyes"]["hemiciclo"]["semanas_campana"])):
+			Bots.jugar_turno(m, "codicioso", rng)
+			m.terminar_turno()
+		if Bots.elegir(m, _datos, "codicioso", rng):
+			return m
+	return null
+
+
+func _suelto() -> MotorTurno:
+	## Motor en el gobierno con recursos de sobra: para lo que no necesita guardado.
+	var m := Partida.crear(_datos, 7, _partido)
+	m.estado.etapa = "gobierno"
+	_llenar(m)
+	return m
+
+
+func _llenar(m: MotorTurno) -> void:
+	m.estado.pa_actual = 10
+	m.estado.indicadores["fiscal"] = 95.0
+	m.estado.indicadores["capital"] = 90.0
+
+
+func _analisis() -> void:
+	var m := _suelto()
+	var l := m.mod.lineas
+	var est := AyudaLineas.proponer(l, "metro", 7)
+	var a := l.estudiar({"modo": "metro", "est": est})
+	_check(float(a["km"]) > 4.0 and float(a["km"]) < 14.0, "7 estaciones a ~1 km dan entre 4 y 14 km (%.1f)" % a["km"])
+	_check(float(a["hab_nuevos"]) > 20000.0 and float(a["hab_nuevos"]) <= float(a["hab"]), "sirve a gente nueva (%d de %d)" % [a["hab_nuevos"], a["hab"]])
+	_check((a["combinaciones"] as Array).size() >= 1, "parte de una estación existente: combina")
+	_check(float(a["nota"]) >= 1.0 and float(a["nota"]) <= 7.0 and not (a["obs"] as Array).is_empty(), "trae nota y recomendación")
+	var b := l.estudiar({"modo": "buses", "est": est})
+	var v := l.estudiar({"modo": "viaducto", "est": est})
+	_check(float(b["costo"]) < float(v["costo"]) and float(v["costo"]) < float(a["costo"]), "buses < viaducto < bajo tierra")
+	_check(int(v["expropiaciones"]) > int(a["expropiaciones"]) and float(v["riesgo"]) > float(a["riesgo"]), "el viaducto expropia más y arriesga más")
+	var r := l.estudiar({"modo": "metro", "est": est, "ritmo": "rapido"})
+	_check(float(r["plazo"]) < float(a["plazo"]) and float(r["costo"]) > float(a["costo"]), "más rápido, más caro")
+	var l1 := PackedVector2Array([Vector2(.40, .385), Vector2(.44, .375), Vector2(.48, .365), Vector2(.52, .35), Vector2(.56, .33)])
+	var copia := l.estudiar({"modo": "metro", "est": l1})
+	_check(float(copia["superpuesta"]) > 0.35 and float(copia["hab_nuevos"]) < float(copia["hab"]) * 0.3, "una línea junto a la L1 se reconoce como repetida (%.2f)" % copia["superpuesta"])
+	_check(float(copia["nota"]) < float(a["nota"]), "y su nota es peor")
+	_check(l.estudiar({"modo": "metro", "est": PackedVector2Array([Vector2(.5, .5)])}).is_empty(), "una estación no es una línea")
+
+
+func _limites() -> void:
+	var m := _suelto()
+	var l := m.mod.lineas
+	var est := AyudaLineas.proponer(l, "metro", 7)
+	var plan := {"modo": "metro", "est": est}
+	_check(bool(l.verificar(plan)["ok"]), "con recursos se puede aprobar")
+	m.estado.indicadores["fiscal"] = 0.5
+	_check(l.verificar(plan)["razon"] == "fiscal_insuficiente", "sin caja no")
+	_check(l.verificar(plan).has("estudio"), "y el análisis igual se ve")
+	_llenar(m)
+	m.estado.pa_actual = 1
+	_check(l.verificar(plan)["razon"] == "linea_sin_movimientos", "sin movimientos no")
+	_llenar(m)
+	m.estado.indicadores["capital"] = 0.0
+	_check(l.verificar(plan)["razon"] == "linea_sin_capital", "sin capital no")
+	_llenar(m)
+	_check(l.verificar({"modo": "metro", "est": PackedVector2Array([Vector2(.5, .5), Vector2(.501, .5)])})["razon"] == "linea_estaciones_juntas", "dos estaciones juntas no")
+	_check(l.verificar({"modo": "nave", "est": est})["razon"] == "linea_invalida", "un modo que no existe no")
+	_check(l.verificar({"modo": "metro", "est": est, "linea": "P9"})["razon"] == "linea_invalida", "ampliar una línea que no existe no")
+	var primero := l.estudiar(plan)
+	for k in range(4):
+		_llenar(m)
+		_check(bool(l.aprobar({"modo": "buses", "est": AyudaLineas.proponer(l, "buses", 5, k * 3)})["ok"]), "línea %d aprobada" % (k + 1))
+	var quinto := l.estudiar(plan)
+	_check(float(quinto["costo"]) > float(primero["costo"]) and float(quinto["plazo"]) > float(primero["plazo"]), "con muchas obras a la vez cuesta y tarda más")
+	_check(float(quinto["aprobacion"]) < float(primero["aprobacion"]), "cada línea nueva del periodo entusiasma menos")
+	_check(l.verificar({"modo": "buses", "est": est, "linea": "P1"})["razon"] == "linea_no_ampliable", "una línea en obras aún no se amplía")
+
+
+func _semanas(m: MotorTurno, n: int, rng: RandomNumberGenerator, construye: bool) -> void:
+	for _i in range(n):
+		if m.estado.etapa != "gobierno" or m.estado.eleccion_pendiente(int(_datos["leyes"]["hemiciclo"]["semanas_campana"])):
+			return
+		if construye and m.mod.lineas.en_obras() < 8:
+			AyudaLineas.construir(m, 3.0)
+		Bots.jugar_turno(m, "codicioso", rng)
+		m.terminar_turno()
+
+
+func _seis_y_guardado() -> void:
+	var m := _gobierno(1)
+	_check(m != null, "alguna semilla llega al gobierno")
+	if m == null:
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	_semanas(m, 45, rng, true)
+	var libres := m.estado.lineas_jugador.filter(func(x: Dictionary) -> bool: return x.has("libre"))
+	_check(libres.size() >= 6, "un gobierno aprueba seis líneas o más trazadas desde cero (%d)" % libres.size())
+	var ids := {}
+	for x in m.estado.lineas_jugador:
+		ids[x["id"]] = true
+	_check(ids.size() == m.estado.lineas_jugador.size(), "cada línea tiene su propio id")
+	var l := m.mod.lineas
+	for _i in range(130):
+		if l.ampliables().is_empty():
+			_semanas(m, 1, rng, false)
+	var abiertas := l.ampliables()
+	_check(not abiertas.is_empty(), "alguna línea abrió en ese tiempo")
+	_check(abiertas.size() < m.estado.lineas_jugador.size() or l.en_obras() == 0, "abre la línea de cada obra, no todas las del mismo modo")
+	var amplio := ""
+	for ln in abiertas:
+		for n in [3, 2, 1]:
+			if amplio == "":
+				var antes: int = (ln["estaciones"] as Array).size()
+				var r := l.aprobar(AyudaLineas.ampliar(l, String(ln["id"]), n), {"estaciones": ["Nueva {punta} 100%"]})
+				if bool(r["ok"]):
+					amplio = String(ln["id"])
+					_check((l.linea(amplio)["estaciones"] as Array).size() == antes, "hasta abrir, la ampliación no suma estaciones")
+					_ampliada(m, rng, amplio, antes, n)
+	_check(amplio != "", "se pudo ampliar una línea abierta")
+	_reproduce(m)
+
+
+func _ampliada(m: MotorTurno, rng: RandomNumberGenerator, id: String, antes: int, n: int) -> void:
+	for _i in range(60):
+		if (m.mod.lineas.linea(id).get("ampliaciones", []) as Array).is_empty():
+			break
+		_semanas(m, 1, rng, false)
+	var ln := m.mod.lineas.linea(id)
+	if (ln.get("ampliaciones", []) as Array).is_empty():
+		_check((ln["estaciones"] as Array).size() == antes + n and (ln["nombres_estaciones"] as Array).size() == antes + n, "al abrir, la línea tiene sus estaciones nuevas y sus nombres")
+		_check(String(ln["estado"]) == "operativa", "y sigue operativa")
+
+
+func _reproduce(m: MotorTurno) -> void:
+	var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(Datos.huella(_datos))))
+	var rep := Partida.reproducir(_datos, g)
+	_check(rep != null and rep.estado.calcular_huella() == m.estado.calcular_huella(), "el guardado con líneas libres se reproduce idéntico")
+	_check(rep != null and JSON.stringify(rep.estado.lineas_jugador) == JSON.stringify(m.estado.lineas_jugador), "y las líneas quedan iguales")
+	for malo in ["", "{", "[]", "{\"m\":\"metro\"}", "{\"m\":\"metro\",\"r\":\"normal\",\"e\":[1,\"x\",3,4]}", "{\"m\":5,\"r\":[],\"e\":[1e30,-4,0,0,9,9]}"]:
+		var antes := rep.estado.lineas_jugador.size()
+		rep.mod.lineas.reproducir({"accion": "aprobar", "a": malo, "b": "{{"})
+		_check(rep.estado.lineas_jugador.size() == antes, "una entrada tocada a mano no crea una línea (%s)" % malo)
+
+
+func _fuera_de_etapa() -> void:
+	var m := Partida.crear(_datos, 7, _partido)
+	_check(m.mod.lineas.verificar({"modo": "metro", "est": PackedVector2Array([Vector2(.3, .3), Vector2(.4, .4)])})["razon"] == "linea_no_disponible", "en campaña no se construye")

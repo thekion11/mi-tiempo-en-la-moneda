@@ -117,7 +117,7 @@ static func resumen(m: MotorTurno) -> Dictionary:
 	r["promesas_cumplidas"] = total - e.promesas_pendientes().size()
 	r["legado"] = m.mandato.fraccion_legado()
 	r["obras"] = m.mandato.obras_periodo()  # solo las del periodo (revisión 16-dic, C3)
-	r["lineas_metro"] = e.lineas_jugador.size()
+	r["lineas_metro"] = LineasLibres.son_de_metro(e)
 	r["empresas"] = m.mod.empresas.prop.n_creadas()
 	_traiciones(m, r)
 	_regiones(m, r)

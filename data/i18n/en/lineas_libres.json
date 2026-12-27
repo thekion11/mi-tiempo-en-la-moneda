@@ -1,0 +1,26 @@
+{
+ "archivo": "lineas_libres.json",
+ "lista": "",
+ "clave": "",
+ "textos": {
+  "modos.metro.nombre": "Underground Metro",
+  "modos.viaducto.nombre": "Elevated Metro",
+  "modos.tranvia.nombre": "Tram",
+  "modos.tren.nombre": "Commuter train",
+  "modos.buses.nombre": "Bus corridor",
+  "modos.metro.obra": "{linea} · Underground Metro",
+  "modos.viaducto.obra": "{linea} · Elevated Metro",
+  "modos.tranvia.obra": "{linea} · Tram",
+  "modos.tren.obra": "{linea} · Commuter train",
+  "modos.buses.obra": "{linea} · Bus corridor",
+  "textos.linea": "Line {id}",
+  "textos.ampliacion": "{linea} · Extension",
+  "ritmos.0.nombre": "Normal pace",
+  "ritmos.1.nombre": "Fast pace",
+  "referencias.0.nombre": "Line 7",
+  "referencias.1.nombre": "Line 9",
+  "referencias.2.nombre": "Alameda–Melipilla train",
+  "referencias.3.nombre": "Las Condes tram (2018 project)",
+  "referencias.4.nombre": "Santiago bus corridors"
+ }
+}
