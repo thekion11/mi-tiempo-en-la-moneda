@@ -28,7 +28,7 @@ static func quien_gobierna(m: MotorTurno) -> String:
 	## Línea de arriba: tu sector, el otro sector o, tras una caída, quién ocupa tu oficina.
 	if m.estado.etapa == "crisis":
 		return Idioma.t("Tu gobierno no llegó al final. Otro sector ocupa ahora tu oficina.")
-	return Idioma.t("Gobierna tu sector: tu candidato asumió con tu apoyo.") if SucesionCarrera.sector_propio(m) else Idioma.t("Gobierna el otro sector: asumió con un programa distinto al tuyo.")
+	return Idioma.t("Gobierna tu sector: asumió el candidato de tu sector.") if SucesionCarrera.sector_propio(m) else Idioma.t("Gobierna el otro sector: asumió con un programa distinto al tuyo.")
 
 
 func _ready() -> void:
