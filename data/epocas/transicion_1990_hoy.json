@@ -2620,8 +2620,7 @@
     },
     {
      "id": "ev_2010_asignaciones",
-     "fecha": "2010-08-01",
-     "fecha_aproximada": true,
+     "fecha": "2010-07-03",
      "titulo": "Regulación de asignaciones parlamentarias",
      "descripcion": "Se regula el uso y control de las asignaciones de diputados y senadores.",
      "categoria": "estado",
@@ -2654,7 +2653,7 @@
        ]
       }
      ],
-     "lo_que_paso": "Se dictó la Ley 20.447 (BCN; mes no indicado).",
+     "lo_que_paso": "Se publicó la Ley 20.447 el 3 de julio de 2010: creó el Consejo Resolutivo de Asignaciones Parlamentarias y un Comité de Auditoría.",
      "fuente": "bcn_periodo_1990",
      "cifras_ilustrativas": true
     },
@@ -2748,8 +2747,7 @@
     },
     {
      "id": "ev_2012_primarias",
-     "fecha": "2012-06-01",
-     "fecha_aproximada": true,
+     "fecha": "2012-12-06",
      "titulo": "Ley de primarias",
      "descripcion": "Se regulan primarias legales para nominar candidatos.",
      "categoria": "politica",
@@ -2782,7 +2780,7 @@
        ]
       }
      ],
-     "lo_que_paso": "Se dictó la Ley 20.640 (BCN).",
+     "lo_que_paso": "Se publicó la Ley 20.640 el 6 de diciembre de 2012 (BCN).",
      "fuente": "bcn_periodo_1990",
      "cifras_ilustrativas": true
     },

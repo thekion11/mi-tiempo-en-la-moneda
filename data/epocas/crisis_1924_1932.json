@@ -370,7 +370,7 @@
    "id": "gob_junta_altamirano_1924",
    "desde": "1924-09-11",
    "hasta": "1925-01-23",
-   "como_llego": "junta",
+   "como_llego": "golpe",
    "gobernante": {
     "nombre": "Luis Altamirano Talavera",
     "cargo": "Presidente de la Junta de Gobierno",
@@ -1948,6 +1948,45 @@
      "cifras_ilustrativas": true
     },
     {
+     "id": "ev_1927_contraloria",
+     "fecha": "1927-03",
+     "titulo": "Contraloría General",
+     "descripcion": "Crear un órgano de control del gasto público.",
+     "categoria": "estado",
+     "tipo": "reforma",
+     "opciones": [
+      {
+       "texto": "Crear la Contraloría",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": 2
+        },
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "No crearla",
+       "efectos": [
+        {
+         "ind": "fiscal",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "La Contraloría General de la República entró en funciones en marzo de 1927, al cerrar la misión Kemmerer.",
+     "fuente": "mc_contraloria",
+     "cifras_ilustrativas": true
+    },
+    {
      "id": "ev_1927_renuncia_figueroa",
      "fecha": "1927-04-07",
      "titulo": "Renuncia del Presidente",
@@ -2283,45 +2322,6 @@
      "cifras_ilustrativas": true
     },
     {
-     "id": "ev_1927_contraloria",
-     "fecha": "1927-05-26",
-     "titulo": "Contraloría General",
-     "descripcion": "Crear un órgano de control del gasto público.",
-     "categoria": "estado",
-     "tipo": "reforma",
-     "opciones": [
-      {
-       "texto": "Crear la Contraloría",
-       "efectos": [
-        {
-         "ind": "fiscal",
-         "delta": 2
-        },
-        {
-         "ind": "aprobacion",
-         "delta": 2
-        },
-        {
-         "ind": "capital",
-         "delta": -1
-        }
-       ]
-      },
-      {
-       "texto": "No crearla",
-       "efectos": [
-        {
-         "ind": "fiscal",
-         "delta": -1
-        }
-       ]
-      }
-     ],
-     "lo_que_paso": "Se creó la Contraloría General de la República en 1927.",
-     "fuente": "bcn_bio_ibanez",
-     "cifras_ilustrativas": true
-    },
-    {
      "id": "ev_1927_censura",
      "fecha": "1927",
      "titulo": "Oposición y prensa",
@@ -2651,7 +2651,7 @@
    "como_llego": "sucesion",
    "gobernante": {
     "nombre": "Juan Esteban Montero Rodríguez",
-    "cargo": "Vicepresidente de la República (27-07 a 20-08 y desde 15-11-1931)",
+    "cargo": "Vicepresidente de la República (27-07 a 20-08 y desde 15-11-1931; entre medio lo fue Manuel Trucco)",
     "real": true,
     "bando": "radicales_1931"
    },
@@ -4700,6 +4700,14 @@
    "titulo": "Elecciones parlamentarias 1924",
    "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62907&periodo=1891-1925",
    "consultado": "2026-12-22",
+   "tipo": "primaria"
+  },
+  {
+   "id": "mc_contraloria",
+   "institucion": "Memoria Chilena (Biblioteca Nacional)",
+   "titulo": "Contraloría General de la República",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-93512.html",
+   "consultado": "2026-12-27",
    "tipo": "primaria"
   },
   {

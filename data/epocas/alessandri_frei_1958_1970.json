@@ -556,7 +556,7 @@
     },
     {
      "id": "ev_1962_reforma_agraria",
-     "fecha": "1962-11-15",
+     "fecha": "1962-11-27",
      "titulo": "Primera ley de reforma agraria",
      "descripcion": "La Alianza para el Progreso y la presión social empujan una reforma.",
      "categoria": "economia",
@@ -593,7 +593,7 @@
        ]
       }
      ],
-     "lo_que_paso": "Promulgó la Ley 15.020 y se crearon CORA e INDAP.",
+     "lo_que_paso": "La Ley 15.020, aprobada en agosto, se publicó el 27 de noviembre de 1962 y creó CORA e INDAP.",
      "fuente": "mc_reforma_agraria",
      "cifras_ilustrativas": true
     },
