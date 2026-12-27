@@ -44,6 +44,12 @@ func _init() -> void:
 	for k in ["campana_bien", "campana_mal", "silencio"]:
 		var t := String(datos["leyes"]["expresidente"]["lineas"][k])
 		_check(t.contains("delfín") and not t.contains("ganó") and not t.contains("perdió"), "%s habla de la candidatura de tu delfín (%s)" % [k, t])
-	print("cierres vistos: ", vistos.keys())
+	_check(vistos.has("campana_bien") and vistos.has("campana_mal"), "se probaron los dos resultados del cierre (%s)" % [vistos.keys()])
+	# repaso 27-dic: «quedó como el candidato de tu sector» chocaba con «Volver a competir» en la misma pantalla; el texto no zanja la candidatura
+	_check(not String(datos["leyes"]["expresidente"]["lineas"]["campana_bien"]).contains("candidato de tu sector"), "campana_bien no zanja la candidatura (puedes volver a competir)")
+	var en: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string("res://data/i18n/en/leyes.json")) as Dictionary)["textos"]
+	for k in ["lineas.campana_bien", "lineas.campana_mal", "lineas.silencio", "titulos.campana_mal"]:
+		var t := String(en.get("expresidente." + k, ""))
+		_check(t != "" and not (t.contains(" won") or t.contains(" lost")), "inglés de %s sin resultado de elección (%s)" % [k, t])
 	print("test_sucesor_coherente: %s" % ("OK" if _fallos == 0 else "%d fallos" % _fallos))
 	quit(1 if _fallos > 0 else 0)

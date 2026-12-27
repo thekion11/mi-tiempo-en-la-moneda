@@ -11,26 +11,26 @@ static func camino(k: String) -> String:
 static func descripcion(k: String, hechos: int, para_cierre: int) -> String:
 	if k == "mirar":
 		return Idioma.t("No opinas este trimestre: miras qué hace el nuevo gobierno con lo que dejaste. Pierdes algo de influencia.")
-	var base := String({"sucesor": Idioma.t("Sumas influencia acompañando a quien quieres que te suceda."),
+	var base := String({"sucesor": Idioma.t("Sumas influencia acompañando a quien quieres que siga tu proyecto."),
 			"memorias": Idioma.t("Escribes un capítulo sobre tus leyes, tus obras y tus choques de gabinete."),
 			"investigacion": Idioma.t("Te reúnes con abogados y das explicaciones: baja la presión judicial.")}.get(k, ""))
 	return base + " " + Idioma.t("Llevas %d de %d trimestres para cerrar este camino.") % [mini(hechos, para_cierre), para_cierre]
 
 
 static func pregunta_cierre(k: String) -> String:
-	return {"sucesor": Idioma.t("Tu delfín busca ser el candidato de tu sector a la próxima presidencial: ¿lo respaldas en público?"),
+	return {"sucesor": Idioma.t("Tu delfín busca la candidatura de tu sector a la próxima presidencial: ¿le das tu respaldo en público?"),
 			"memorias": Idioma.t("Tus memorias están listas: ¿cómo las publicas?"),
 			"investigacion": Idioma.t("La investigación pide una respuesta: ¿colaboras o te defiendes?")}.get(k, k)
 
 
 static func opcion(o: String) -> String:
-	return {"campana": Idioma.t("Respaldarlo en público"), "silencio": Idioma.t("Quedarte en silencio"),
+	return {"campana": Idioma.t("Darle tu respaldo en público"), "silencio": Idioma.t("Quedarte en silencio"),
 			"todo": Idioma.t("Publicar con todo"), "prudencia": Idioma.t("Publicar con prudencia"),
 			"colaborar": Idioma.t("Colaborar"), "defenderse": Idioma.t("Defenderte")}.get(o, o)
 
 
 static func efecto_opcion(o: String) -> String:
-	return {"campana": Idioma.t("Tu reputación se presta: si tu sector lo elige, sumas mucho; si elige a otro, cae contigo."),
+	return {"campana": Idioma.t("Tu reputación se presta: si tu sector se inclina por tu delfín, sumas mucho; si no, cae contigo."),
 			"silencio": Idioma.t("Ganas respeto y pierdes influencia."),
 			"todo": Idioma.t("Venden y te dan eco, pero cada exministro dolido responde con su propio libro."),
 			"prudencia": Idioma.t("Menos eco, nadie se ofende."),

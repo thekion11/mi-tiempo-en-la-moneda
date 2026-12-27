@@ -20364,7 +20364,7 @@ msgstr "NO"
 msgid "Apoyar a un sucesor"
 msgstr "Back a successor"
 
-msgid "Respaldarlo en público"
+msgid "Darle tu respaldo en público"
 msgstr "Back them publicly"
 
 msgid "Colaborar"
@@ -20400,7 +20400,7 @@ msgstr "You gain respect and lose influence."
 msgid "La investigación pide una respuesta: ¿colaboras o te defiendes?"
 msgstr "The investigation wants an answer: do you cooperate or fight back?"
 
-msgid "Tu delfín busca ser el candidato de tu sector a la próxima presidencial: ¿lo respaldas en público?"
+msgid "Tu delfín busca la candidatura de tu sector a la próxima presidencial: ¿le das tu respaldo en público?"
 msgstr "Your protégé wants to be your side's candidate for the next presidential race: do you back them publicly?"
 
 msgid "Llevas %d de %d trimestres para cerrar este camino."
@@ -20430,8 +20430,8 @@ msgstr "It can go well or end in criminal charges: the more pressure, the worse.
 msgid "Quedarte en silencio"
 msgstr "Stay silent"
 
-msgid "Sumas influencia acompañando a quien quieres que te suceda."
-msgstr "You gain influence standing beside the person you want to succeed you."
+msgid "Sumas influencia acompañando a quien quieres que siga tu proyecto."
+msgstr "You gain influence standing beside the person you want to carry on your project."
 
 msgid "Te falta influencia."
 msgstr "You need more influence."
@@ -20451,8 +20451,8 @@ msgstr "Your time as former president takes %s approval points from your next ca
 msgid "Tu paso como expresidente no mueve el legado de tu próxima campaña."
 msgstr "Your time as former president does not change the legacy of your next campaign."
 
-msgid "Tu reputación se presta: si tu sector lo elige, sumas mucho; si elige a otro, cae contigo."
-msgstr "You lend your reputation: if your side picks them, you gain a lot; if it picks someone else, it falls with you."
+msgid "Tu reputación se presta: si tu sector se inclina por tu delfín, sumas mucho; si no, cae contigo."
+msgstr "You lend your reputation: if your side leans toward your protégé, you gain a lot; if not, it falls with you."
 
 msgid "Tus memorias están listas: ¿cómo las publicas?"
 msgstr "Your memoirs are ready: how do you publish them?"

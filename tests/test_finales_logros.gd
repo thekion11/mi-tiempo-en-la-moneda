@@ -227,6 +227,9 @@ func _finales() -> void:
 	_check(String(L["buen_gobierno"].get("tramo_min", "")) == "recordado", "«Un gobierno que se extraña» pide «Gobierno recordado»")
 	_check(String(L["intrascendente"].get("tramo_max", "")) == "sin_huella", "«intrascendente» no sale con un gobierno recordado")
 	_check(String(L["transicion"].get("tramo_max", "")) == "correcto", "«transición» no sale con un gobierno recordado")
+	var est := _receta("estadista")  # repaso 27-dic: un gobierno recordado no pierde su final propio por «Un gobierno que se extraña»
+	_tramo(est, "recordado")
+	_check(Desenlaces.elegir(Desenlaces.resumen(est), datos["leyes"]) == "estadista", "la receta de estadista con un gobierno recordado sigue siendo estadista")
 	# barrido: para muchos estados, el final elegido cumple siempre su tramo y todo mandato completo tiene final
 	var bases: Array[MotorTurno] = [_base("fin_mandato"), _receta("estadista"), _receta("constructor"), _receta("austero"), _receta("intrascendente")]
 	for m in bases:
