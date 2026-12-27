@@ -2802,6 +2802,7 @@
 - `static cabe(c: Dictionary, fecha: String) -> bool` — ¿Cabe el tipo de crisis `c` (sus datos) en `fecha` (ISO)? Entre su «desde» y su «hasta», ambos incluidos; {} nunca cabe.
 - `static equivalente(cfg_sala: Dictionary, t: String, fecha: String) -> String` — El tipo `t` si cabe en `fecha`; si no, el primero de su «familia» que quepa (un terremoto de 1835 por el de hoy) o, sin ninguno, el
 - `persona(id: String, fecha: String = "") -> Dictionary` — Persona de la sala con el cargo que tenía en `fecha` (la semana en curso si va vacía): si trae «antes» (de lo más antiguo a lo más
+- `cargo_gob(fecha: String = "") -> String` — Cargo de quien encabeza la región de la crisis en `fecha` (la semana en curso si va vacía), según sala_crisis › gob_antes: antes
 - `pendiente() -> Dictionary` — Crisis en curso con decisiones por tomar esta semana: {tipo, sem, etapa, dec, marcas, pts} o {}.
 - `ultima() -> Dictionary` — Última crisis cerrada: {tipo, sem, pts, auto, dec} o {}.
 - `region_de(t: String) -> String` — Región principal de un tipo de crisis (la del gobernador que habla).

@@ -108,6 +108,16 @@ func persona(id: String, fecha: String = "") -> Dictionary:
 	return p
 
 
+func cargo_gob(fecha: String = "") -> String:
+	## Cargo de quien encabeza la región de la crisis en `fecha` (la semana en curso si va vacía), según sala_crisis › gob_antes: antes
+	## de que asumieran los gobernadores regionales electos (14-jul-2021) era el intendente regional. "" si rige el de hoy.
+	var f := fecha if fecha != "" else fecha_semana()
+	for a in cfg().get("gob_antes", []):
+		if f <= String(a["hasta"]):
+			return String(a["cargo"])
+	return ""
+
+
 func pendiente() -> Dictionary:
 	## Crisis en curso con decisiones por tomar esta semana: {tipo, sem, etapa, dec, marcas, pts} o {}.
 	var s := estado()

@@ -2366,7 +2366,7 @@
     "sala_crisis.tipos.terremoto_siglo_xx.etapas.2.opciones.2.texto": "Let everyone take what they need",
     "sala_crisis.tipos.terremoto_siglo_xx.etapas.2.opciones.2.detalle": "Quick and without paperwork, but the strongest take the most.",
     "sala_crisis.tipos.terremoto_siglo_xx.etapas.2.opciones.2.reaccion.texto": "The families with elderly members were left with nothing.",
-    "sala_crisis.tipos.terremoto_siglo_xx.etapas.3.opciones.0.texto": "Create a reconstruction corporation with cheap loans",
+    "sala_crisis.tipos.terremoto_siglo_xx.etapas.3.opciones.0.texto": "Offer cheap loans to rebuild, under a special law",
     "sala_crisis.tipos.terremoto_siglo_xx.etapas.3.opciones.0.detalle": "Low-interest loans for homes and businesses, with a new plan for the city. Costly and long-term.",
     "sala_crisis.tipos.terremoto_siglo_xx.etapas.3.opciones.0.reaccion.texto": "With loans, people can build again.",
     "sala_crisis.tipos.terremoto_siglo_xx.etapas.3.opciones.1.texto": "Add a plan to boost production, with a special tax",
@@ -2375,7 +2375,7 @@
     "sala_crisis.tipos.terremoto_siglo_xx.etapas.3.opciones.2.texto": "Hold off on the plan until the damage survey is complete",
     "sala_crisis.tipos.terremoto_siglo_xx.etapas.3.opciones.2.detalle": "You save money today, but thousands remain homeless.",
     "sala_crisis.tipos.terremoto_siglo_xx.etapas.3.opciones.2.reaccion.texto": "The cold is coming and the families are still in tents.",
-    "sala_crisis.personas.col_alcalde.cargo": "Alcalde (mayor) of Santiago",
+    "sala_crisis.personas.col_alcalde.cargo": "Mayor of the Santiago Cabildo",
     "sala_crisis.personas.col_regidor.cargo": "Councillor of the Cabildo of Santiago",
     "sala_crisis.personas.col_clerigo.cargo": "Priest in Santiago",
     "sala_crisis.personas.col_capitan.cargo": "Captain of the Santiago militia",
@@ -2395,7 +2395,6 @@
     "sala_crisis.personas.chi_medica.cargo": "Doctor at the Chillán hospital",
     "sala_crisis.personas.chi_cruzroja.cargo": "Volunteer with the Chillán relief effort",
     "sala_crisis.personas.chi_comandante.cargo": "Commander of the Chillán garrison",
-    "sala_crisis.personas.col_alcalde.antes.0.cargo": "Alcalde (magistrate) of the Cabildo of Santiago",
     "encargos_ministros.por_ministerio.min_interior.titulo": "Coordinate police and regional offices",
     "encargos_ministros.por_ministerio.min_interior.texto": "Brings the police and the regional delegations together at one weekly table.",
     "encargos_ministros.por_ministerio.min_exteriores.titulo": "Trip with exporters",
@@ -2449,6 +2448,7 @@
     "encargos_ministros.estilos.tecnico.texto": "Technocrat: measures everything and makes fewer mistakes.",
     "encargos_ministros.estilos.politico.texto": "Politician: picks up support along the way.",
     "encargos_ministros.estilos.negociador.texto": "Negotiator: lines the coalition up behind the errand.",
-    "encargos_ministros.estilos.comunicador.texto": "Communicator: tells the story well and it shows."
+    "encargos_ministros.estilos.comunicador.texto": "Communicator: tells the story well and it shows.",
+    "sala_crisis.gob_antes.0.cargo": "Regional intendant"
   }
 }

@@ -112,8 +112,8 @@ func _aylwin(datos: Dictionary) -> void:
 
 func _historicas(datos: Dictionary) -> void:
 	## Cada época anterior tiene crisis propias: llegan (al menos la garantizada) y son de su tiempo; ninguna de hoy.
-	var casos := {"gob_valdivia_1541": ["terremoto_colonial", "epidemia_colonial"], "gob_prieto_1831": ["terremoto_siglo_xix", "epidemia_colonial"],
-		"gob_jorge_montt_1891": ["terremoto_siglo_xix", "epidemia_historica"], "gob_aguirre_cerda_1938": ["terremoto_siglo_xx", "epidemia_historica"]}
+	var casos := {"gob_valdivia_1541": ["terremoto_colonial", "epidemia_colonial"], "gob_prieto_1831": ["terremoto_siglo_xix"],
+		"gob_jorge_montt_1891": ["terremoto_siglo_xix"], "gob_aguirre_cerda_1938": ["terremoto_siglo_xx"]}
 	for gob in casos:
 		var m := _epoca(datos, gob, 31)
 		var tipos := _jugar(m, 90, 31, gob)
@@ -138,10 +138,11 @@ func _bordes(datos: Dictionary) -> void:
 	var sala := m.mod.sala
 	_check(String(sala.persona("shoa", "1990-10-23")["cargo"]).contains("Instituto Hidrográfico") and String(sala.persona("shoa", "1990-10-24")["cargo"]).contains("SHOA"), "el SHOA toma su nombre el 24-oct-1990")
 	_check(String(sala.persona("senapred", "2022-12-31")["cargo"]).contains("ONEMI") and String(sala.persona("senapred", "2023-01-01")["cargo"]).contains("SENAPRED"), "SENAPRED desde el 1-ene-2023")
-	_check(String(sala.persona("col_alcalde", "1854-11-07")["cargo"]).contains("Cabildo") and not String(sala.persona("col_alcalde", "1854-11-08")["cargo"]).contains("Cabildo"), "el Cabildo hasta la Ley de Municipalidades de 1854")
+	_check(sala.cargo_gob("2021-07-13") == "Intendente regional" and sala.cargo_gob("2021-07-14") == "", "intendente regional hasta que asumen los gobernadores electos (14-jul-2021)")
+	_check(sala.vigente("epidemia_colonial", "1810-09-17") and not sala.vigente("epidemia_colonial", "1810-09-18"), "la viruela colonial hasta la Primera Junta")
 	_check(sala.vigente("terremoto_colonial", "1810-09-17") and not sala.vigente("terremoto_colonial", "1810-09-18") and sala.vigente("terremoto_siglo_xix", "1810-09-18"), "de la Colonia a la República el 18-sep-1810")
-	_check(sala.vigente("terremoto_siglo_xx", "1985-06-13") and not sala.vigente("terremoto_siglo_xx", "1985-06-14") and sala.vigente("terremoto", "1985-06-14"), "el terremoto de hoy desde la Ley 18.415")
-	_check(sala.vigente("epidemia_colonial", "1886-12-24") and sala.vigente("epidemia_historica", "1886-12-25") and not sala.vigente("epidemia_historica", "1886-12-24"), "el cólera desde la Navidad de 1886")
+	_check(sala.vigente("terremoto_siglo_xx", "1990-03-10") and not sala.vigente("terremoto_siglo_xx", "1990-03-11") and sala.vigente("terremoto", "1990-03-11") and not sala.vigente("terremoto", "1990-03-10"), "el terremoto de hoy (habla del Congreso) desde su instalación el 11-mar-1990")
+	_check(sala.vigente("epidemia_historica", "1886-12-25") and not sala.vigente("epidemia_historica", "1886-12-24") and sala.vigente("epidemia_historica", "1888-12-31") and not sala.vigente("epidemia_historica", "1889-01-01"), "el cólera de la Navidad de 1886 a 1888")
 	_check(SalaCrisis.equivalente(cfg, "pandemia", "1990-05-01") == "pandemia", "lo que cabe queda igual")
 	_check(SalaCrisis.equivalente(cfg, "terremoto", "1700-01-01") == "terremoto_colonial" and SalaCrisis.equivalente(cfg, "pandemia", "1700-01-01") == "epidemia_colonial", "en 1700, uno de su familia")
 	_check(SalaCrisis.equivalente(cfg, "apagon", "1990-05-01") == "terremoto", "sin familia que quepa, el primero que cabe")

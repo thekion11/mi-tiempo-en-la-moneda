@@ -78,7 +78,7 @@ FUENTES = {
                             "plebiscito.tipos.*.titulo", "plebiscito.acciones.*.titulo", "plebiscito.acciones.*.detalle", "plebiscito.texto_motivo", "medios_accion.*.texto_motivo", "medios_accion.filtracion.texto_revelado", "medios_accion.avisaje.escrutinio.texto_motivo",
                             "bancadas.texto_motivo", "redes.plantillas.*.texto", "bancadas.ofertas.*.titulo", "bancadas.ofertas.*.detalle",
                             "tabla_congreso.comisiones.*.nombre", "expresidente.destinos.*.nombre", "expresidente.destinos.*.texto", "expresidente.titulos.*", "expresidente.lineas.*", "expresidente.noticias.*.*", "tabla_congreso.texto_archivo", "foco_semana.texto_motivo", "agenda.urgencias.*.nombre",
-                            "sala_crisis.personas.*.cargo", "sala_crisis.personas.*.antes.*.cargo", "sala_crisis.tipos.*.titulo", "sala_crisis.tipos.*.descripcion",
+                            "sala_crisis.personas.*.cargo", "sala_crisis.personas.*.antes.*.cargo", "sala_crisis.gob_antes.*.cargo", "sala_crisis.tipos.*.titulo", "sala_crisis.tipos.*.descripcion",
                             "sala_crisis.tipos.*.inspirado", "sala_crisis.tipos.*.nombre", "sala_crisis.tipos.*.etapas.*.texto",
                             "sala_crisis.tipos.*.etapas.*.opciones.*.texto", "sala_crisis.tipos.*.etapas.*.opciones.*.detalle",
                             "sala_crisis.tipos.*.etapas.*.opciones.*.reaccion.texto", "sala_crisis.textos_balance.*", "sala_crisis.sin_respuesta",

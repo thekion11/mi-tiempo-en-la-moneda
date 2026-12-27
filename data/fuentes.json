@@ -2384,15 +2384,6 @@
     "verificado_contra_texto": true,
     "fecha_consulta": "2026-12-27"
   },
-  {
-    "id": "senado_municipalidades_1854",
-    "institucion": "Senado de Chile",
-    "titulo": "Gobiernos municipales: de los cabildos a la Ley de Municipalidades del 8 de noviembre de 1854",
-    "url": "https://www.senado.cl/comunicaciones/noticias/gobiernos-municipales-de-los-cabildos-los-alcaldes-designados-y-las",
-    "fecha_corte": "2026-12-27",
-    "vigencia_dias": 3650,
-    "es_ilustrativa": false,
-    "verificado_contra_texto": false,
-    "fecha_consulta": "2026-12-27"
-  }
+  {"id": "congreso_instalacion_1990", "institucion": "Biblioteca del Congreso Nacional (Historia Política)", "titulo": "Edificio del Congreso Nacional de Valparaíso: inaugurado el 11 de marzo de 1990, día de la instalación del Congreso Nacional tras casi diecisiete años de receso", "url": "https://www.bcn.cl/historiapolitica/congreso_nacional/edificios/detalle?sel=Edificio_Congreso_Nacional_(Valpara%C3%ADso)", "fecha_corte": "2026-12-27", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-27"},
+  {"id": "gobernadores_asumen_2021", "institucion": "Diario Financiero", "titulo": "Gobernadores regionales asumen sus cargos en todo el país (14 de julio de 2021, primeros gobernadores regionales electos; antes la región la encabezaba un intendente nombrado por el Presidente)", "url": "https://www.df.cl/economia-y-politica/politica/bajo-la-sombra-de-los-delegados-presidenciales-asumieron-hoy-los", "fecha_corte": "2026-12-27", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": false, "fecha_consulta": "2026-12-27", "nota": "Leído solo el resumen de la búsqueda; la fecha de asunción (14-jul-2021) también figura en es.wikipedia.org/wiki/Gobernador_regional_de_Chile."}
 ]

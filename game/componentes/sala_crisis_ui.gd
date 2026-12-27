@@ -29,7 +29,8 @@ static func linea(motor: MotorTurno, quien: String, texto: String, emocion: Stri
 		var reg := motor.mod.sala.region_de(tipo if tipo != "" else String(motor.mod.sala.pendiente().get("tipo", "")))
 		var i: int = motor.mod.voz.idx.get(reg, -1)
 		var f2 := motor.mod.voz.eventos.ficha(String(motor.mod.voz.gobernador(i)["id"])) if i >= 0 else {}
-		l = {"quien": String(f2.get("nombre", Idioma.t("Gobernación regional"))), "id": "", "rol": "", "cargo": Idioma.t(String(f2.get("rol", Idioma.t("Gobierno regional")))), "texto": texto}
+		var cg: String = motor.mod.sala.cargo_gob()  # intendente regional antes de los gobernadores electos (2021)
+		l = {"quien": String(f2.get("nombre", Idioma.t("Gobernación regional"))), "id": "", "rol": "", "cargo": cg if cg != "" else Idioma.t(String(f2.get("rol", Idioma.t("Gobierno regional")))), "texto": texto}
 	else:
 		l = Elenco.linea(quien, texto)
 	if emocion != "":
