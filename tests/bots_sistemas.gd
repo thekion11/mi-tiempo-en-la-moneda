@@ -74,6 +74,7 @@ static func cartas(motor: MotorTurno, politica: String) -> void:
 		return
 	metro(motor)
 	dia_red(motor)
+	imprevisto(motor)
 	var c := motor.mod.ciudadanos
 	for x in c.abiertas():
 		var id := String(x["id"])
@@ -105,6 +106,23 @@ static func metro(motor: MotorTurno) -> void:
 			mt.decidir("servicio", id, str(mejor * 2 + (1 if bool(s["n"]) else 0)))
 		elif (s["ped"] as Array).is_empty() and motor.estado.ind("fiscal") > reserva + 10.0:
 			mt.decidir("trenes", id, "1")
+
+
+static func imprevisto(motor: MotorTurno) -> void:
+	## Un imprevisto en una de sus obras: la salida posible que mejor resulta en promedio; cada semana detenida le pesa un poco.
+	var a := motor.mod.imprevistos.abierto()
+	if a.is_empty():
+		return
+	var mejor := -1
+	var valor := -INF
+	for k in range((a["datos"]["opciones"] as Array).size()):
+		var p := motor.mod.imprevistos.prever(k)
+		var mal := maxf(0.0, float(p["prob_mal"]))
+		var v := lerpf(float(p["ap"]) + float(p["vitrina"]) - 0.06 * float(p["semanas"]), float(p["ap_mal"]) - 0.06 * float(p["semanas_mal"]), mal) + float(p["caja"])
+		if bool(p["puede"]) and v > valor:
+			valor = v
+			mejor = k
+	motor.mod.imprevistos.decidir(mejor)
 
 
 static func dia_red(motor: MotorTurno) -> void:

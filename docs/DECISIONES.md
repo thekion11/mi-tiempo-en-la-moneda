@@ -2921,3 +2921,15 @@ Tercera de las cinco ideas de metro que eligió el dueño («Prepara las cinco»
 - **Equilibrio:** 14 a 16 gobiernos por estilo de juego, con y sin la idea: la aprobación final cambia entre −0,5 y +1,3 puntos, dentro del error de la medición, y las caídas son las mismas.
 - **Todo ficticio:** nombres, cifras y situaciones; no hay víctimas ni marcas.
 - **Archivos:** `sim/dias_red.gd`, `data/dias_red.json`, `game/componentes/panel_dia_red.gd`, `game/componentes/escena_dia.gd`, `tests/test_dias_red.gd`. Azar propio: no cambia el sorteo de lo demás.
+
+## Imprevistos en la obra de tus líneas (27-dic-2026)
+
+Cuarta de las cinco ideas de metro que eligió el dueño («Prepara las cinco», 26-dic-2026). Rama propia, sobre la de días difíciles; sin unir hasta su sí.
+
+- **Qué se agrega:** mientras se construye una línea tuya aparece un imprevisto (y a veces un segundo, pasada la mitad): vasijas o un muro antiguo bajo la estación, agua en el túnel, un barrio que no duerme, una casa que no se vende, árboles, negocios vacíos, un viaducto que nadie quiere, una matriz rota o una feria en medio. Son diez. Cuáles pueden tocar depende de la variante que elegiste: bajo tierra se encuentra historia; por la calle o en altura, vecinos; con muchas expropiaciones, la casa.
+- **Se elige entre plazo, costo y patrimonio:** la obra queda detenida mientras decides (hasta 3 semanas) y después las que pida tu salida, de 0 a 26. Una salida espera, otra paga y otra se arriesga. La pantalla dice cuánto detiene cada una, cuánto cuesta, el riesgo y si todavía alcanzas a inaugurar en tu gobierno. Si no respondes, el equipo toma la más lenta, sin costo ni aplauso: nunca se castiga olvidarse.
+- **Lo rescatado queda:** el rescate completo o mostrar el muro dejan una vitrina en esa estación. La región lo celebra el día que abre, y queda anotado en la ficha de la línea. Son los datos que después usa «Estaciones con identidad».
+- **Cómo se detiene:** la obra lleva las semanas que faltan (`pausa`); no avanza, no suma retrasos por azar y no se puede acelerar. La fecha estimada y la lista de obras lo cuentan.
+- **Partidas guardadas:** una obra que ya iba avanzada no recibe de golpe los que se saltó.
+- **Qué hay de cierto:** la ley 17.288, artículo 26, obliga a avisar de un hallazgo (fuentes.json, `ley_17288`), y en 2023 la obra de la Línea 7 en Renca se atrasó y encareció por uno. Las situaciones, los nombres y las cifras del juego son ficticios.
+- **Archivos:** `sim/imprevistos_obra.gd`, `data/imprevistos_obra.json`, `game/componentes/panel_imprevisto.gd`, `game/componentes/escena_obra.gd`, `tests/test_imprevistos_obra.gd`. `game/componentes/panel_respuesta.gd` es la hoja común con los días difíciles. Azar propio: no cambia el sorteo de lo demás.

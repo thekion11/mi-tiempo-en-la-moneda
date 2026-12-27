@@ -83,7 +83,11 @@ static func fila(motor: MotorTurno, o: Dictionary, al_abrir_obra: Callable) -> B
 	var f4 := HBoxContainer.new()
 	f4.add_theme_constant_override("separation", 10)
 	f4.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if not p.is_empty() and int(o["dias_avanzados"]) > int(p["dias"]):
+	if int(o.get("pausa", 0)) > 0:
+		var ld := Tema.etiqueta_corta(Idioma.t("Detenida por un imprevisto: %s") % Tema.cuantos(int(o["pausa"]), "semana más", "semanas más"), 11, Tema.ORO, false, 600)
+		ld.name = "Detenida"
+		f4.add_child(ld)
+	elif not p.is_empty() and int(o["dias_avanzados"]) > int(p["dias"]):
 		var l4 := Tema.etiqueta_corta(Idioma.t("+%d días esta semana") % (int(o["dias_avanzados"]) - int(p["dias"])), 11, Tema.bien(), false, 600)
 		l4.name = "AvanceSemana"
 		f4.add_child(l4)

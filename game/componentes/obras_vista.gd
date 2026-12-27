@@ -113,6 +113,14 @@ static func ritmo(motor: MotorTurno, obra: Dictionary) -> float:
 	return maxf(1.0, por_semana * (1.0 - clampf(p, 0.0, 0.95)))
 
 
+static func proxima_apertura(motor: MotorTurno, obra: Dictionary) -> Dictionary:
+	## Lo próximo que se inaugura de esa obra, sin contar lo que esté detenida: {semanas, tramo: true si es solo su primer tramo}.
+	var tr: Dictionary = (motor.obras.leyes["obras"] as Dictionary).get("tramos", {})
+	var por_tramo: bool = not obra.has("tramo") and (tr.get("propuestas", []) as Array).has(String(obra.get("propuesta", "")))
+	var meta := float(obra["dias_totales"]) * (float(tr["umbral"]) if por_tramo else 1.0)
+	return {"semanas": maxi(1, ceili((meta - float(obra["dias_avanzados"])) / ritmo(motor, obra))), "tramo": por_tramo}
+
+
 static func prob_semana(motor: MotorTurno, obra: Dictionary) -> float:
 	## Probabilidad de que se retrase esta semana (0 a 1), con la calidad de las constructoras del Estado.
 	var b: Dictionary = motor.obras.bono.call() if motor.obras.bono.is_valid() else {}
@@ -132,9 +140,10 @@ static func estimacion(motor: MotorTurno, obra: Dictionary) -> Dictionary:
 	for i in range(5):
 		var umbral := total * float(i) / 5.0  # la etapa i+1 empieza al pasar este día de obra
 		var faltan := maxi(0, ceili((umbral - hecho) / rit))
+		faltan += int(obra.get("pausa", 0)) if faltan > 0 else 0  # detenida por un imprevisto
 		var est := "hecha" if i + 1 < actual else ("actual" if i + 1 == actual else "futura")
 		etapas.append({"nombre": CORTAS[i], "estado": est, "semanas": faltan, "fecha_iso": Time.get_date_string_from_unix_time(u0 + faltan * 7 * Hitos.DIA) if u0 > 0 else ""})
-	var sem := maxi(1, ceili((total - hecho) / rit))
+	var sem := maxi(1, ceili((total - hecho) / rit)) + int(obra.get("pausa", 0))
 	return {"semanas": sem, "ritmo": rit, "etapas": etapas, "fecha_iso": Time.get_date_string_from_unix_time(u0 + sem * 7 * Hitos.DIA) if u0 > 0 else ""}
 
 

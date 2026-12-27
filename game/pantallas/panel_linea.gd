@@ -141,6 +141,9 @@ static func _como_va(padre: Control, motor: MotorTurno, ln: Dictionary, hoy: Dic
 	v.add_child(_barra(float(hoy["ocupacion"]), String(hoy["clave"])))
 	var dias := motor.mod.dias_red.historia(String(ln["id"]))
 	v.add_child(Tema.etiqueta(Idioma.t(String(NIVELES[hoy["clave"]])) + "." + (" " + _efecto(motor, hoy) if motor.estado.etapa == "gobierno" else ""), 12, Tema.TINTA, false, 600))
+	var obra := motor.mod.imprevistos.de_linea(String(ln["id"]))
+	if int(obra["semanas"]) > 0:
+		v.add_child(Tema.etiqueta(Idioma.t("Su obra estuvo detenida %s por imprevistos.") % Tema.cuantos(int(obra["semanas"]), "semana", "semanas"), 11, Tema.GRIS_CLARO))
 	if int(dias["total"]) > 0:
 		v.add_child(Tema.etiqueta(Idioma.t("Días difíciles: %d. Salieron bien: %d.") % [int(dias["total"]), int(dias["bien"])], 11, Tema.GRIS_CLARO))
 	if motor.mod.metro.en_taller(String(ln["id"])) > 0:
@@ -189,6 +192,9 @@ static func cargas(motor: MotorTurno, ln: Dictionary) -> Array[Dictionary]:
 
 static func _por_estacion(padre: Control, motor: MotorTurno, ln: Dictionary, _hoy: Dictionary) -> void:
 	var v := _tarjeta(padre, "Estación por estación")
+	var vitrinas := {}
+	for x in motor.mod.imprevistos.de_linea(String(ln["id"]))["vitrinas"]:
+		vitrinas[String((ln["nombres_estaciones"] as Array)[int(x["est"])])] = Idioma.t(String({"vasijas": "Vitrina con las vasijas halladas en su obra", "muro": "El muro antiguo se ve desde el andén"}[x["id"]]))
 	for c in cargas(motor, ln):
 		var g := FilasUI.col(2)
 		var f := HBoxContainer.new()
@@ -198,6 +204,8 @@ static func _por_estacion(padre: Control, motor: MotorTurno, ln: Dictionary, _ho
 		f.add_child(Tema.etiqueta_corta(Idioma.t("%s suben · %s") % [Tema.miles(int(c["v"])), Idioma.t(String(NIVELES[c["clave"]])).to_lower()], 11, Tema.GRIS_CLARO))
 		g.add_child(f)
 		g.add_child(_barra(float(c["oc"]), String(c["clave"])))
+		if vitrinas.has(String(c["n"])):
+			g.add_child(Tema.etiqueta(String(vitrinas[String(c["n"])]) + ".", 11, Tema.TINTA, false, 600))
 		v.add_child(g)
 	var hoy := motor.mod.metro.ahora(String(ln["id"]))
 	var fuera := motor.mod.metro.fuera_de_santiago(String(ln["id"]), int(hoy.get("viajes", 0)))

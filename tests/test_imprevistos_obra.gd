@@ -1,0 +1,196 @@
+extends SceneTree
+## Imprevistos en la obra de tus líneas (dueño, 26-dic-2026: «Prepara las cinco», idea 4): datos, llegada, cada opción, plazos, vitrinas,
+## guardado y pantalla.
+
+var _fallos := 0
+
+
+func _check(c: bool, msg: String) -> void:
+	if not c:
+		_fallos += 1
+		print("FALLO IMPREVISTOS: ", msg)
+
+
+func _init() -> void:
+	_correr.call_deferred()
+
+
+func _correr() -> void:
+	Idioma.aplicar("es")
+	var d := Datos.cargar_todo()
+	_datos(d)
+	_llegada(d)
+	_opciones(d)
+	_vitrina(d)
+	_replay(d)
+	await _pantalla(d)
+	print("PRUEBA DE IMPREVISTOS EN LA OBRA SUPERADA" if _fallos == 0 else "PRUEBA DE IMPREVISTOS EN LA OBRA: %d fallos" % _fallos)
+	quit(0 if _fallos == 0 else 1)
+
+
+func _obras(d: Dictionary, n: int, semilla: int = 6) -> MotorTurno:
+	## Gobierno con `n` líneas recién aprobadas y sus plazos de verdad.
+	var m := AyudaRed.con_lineas(d, semilla, n, 0, 1100)
+	for ob in m.estado.obras_en_curso:
+		ob["dias_avanzados"] = 0
+	return m
+
+
+func _forzar(m: MotorTurno, id: String, k: int = 0) -> void:
+	if not m.estado.extra.has(ImprevistosObra.MODULO):
+		m.estado.extra[ImprevistosObra.MODULO] = {"o": {}, "act": {}, "h": []}
+	var ob: Dictionary = m.estado.obras_en_curso[k]
+	m.estado.extra[ImprevistosObra.MODULO]["act"] = {"id": id, "ob": ob["id"], "lin": ob["linea"], "est": 1, "sem": m.eventos.semana_abs(), "c": m.estado.ciclo}
+	ob["pausa"] = 3
+
+
+func _region(m: MotorTurno) -> float:
+	return float(m.estado.aprobacion_regional[RedMetro.region(m, "prop_metro_suroriente")])
+
+
+func _datos(d: Dictionary) -> void:
+	var c: Dictionary = d["leyes"]["imprevistos_obra"]
+	for id in c["casos"]:
+		var x: Dictionary = c["casos"][id]
+		var ops: Array = x["opciones"]
+		_check(ops.size() == 3 and float(ops[int(x["calma"])].get("caja", 0.0)) == 0.0 and not ops[int(x["calma"])].has("prob_mal"), "%s: tres salidas y la que toma el equipo no cuesta ni arriesga" % id)
+		_check(ops.any(func(o: Dictionary) -> bool: return float(o.get("caja", 0.0)) < 0.0) and int(ops.map(func(o: Dictionary) -> int: return int(o["semanas"])).max()) >= 7, "%s: se elige entre plazo y costo" % id)
+		for o in ops:
+			_check(o.has("bien") and o.has("prob_mal") == o.has("mal") and o.has("mal") == o.has("ap_mal") and o.has("mal") == o.has("semanas_mal"), "%s: «%s» dice cómo sale" % [id, o["texto"]])
+	for p in d["propuestas"]:
+		for v in p["variantes"]:
+			var donde: Array = c["donde"][p["id"]][v["id"]]
+			var n: int = (c["casos"] as Dictionary).values().filter(func(x: Dictionary) -> bool: return int(v["expropiaciones"]) >= int(x.get("expropiaciones", 0)) and (x["donde"] as Array).any(func(y: Variant) -> bool: return donde.has(y))).size()
+			_check(n >= 5, "%s %s: bastantes imprevistos posibles (%d)" % [p["id"], v["id"], n])
+			_check(not bool(v["elevada"]) or donde.has("elevada"), "%s %s va en altura" % [p["id"], v["id"]])
+
+
+func _llegada(d: Dictionary) -> void:
+	var vacio := AyudaV2.gobierno(d, 3)
+	vacio.mod.imprevistos.amanecer()
+	_check(not vacio.estado.extra.has(ImprevistosObra.MODULO), "sin líneas propias no deja rastro")
+	var vistos := {}
+	for semilla in range(1, 7):
+		var m := _obras(d, 3, semilla)
+		var im := m.mod.imprevistos
+		var detenida := {}
+		for i in range(330):
+			m.estado.indicadores["aprobacion"] = 50.0
+			var antes := {}
+			for ob in m.estado.obras_en_curso:
+				antes[ob["id"]] = [int(ob["dias_avanzados"]), int(ob.get("pausa", 0))]
+			AyudaRed.avanzar(m, 1)
+			for ob in m.estado.obras_en_curso:
+				if int(antes[ob["id"]][1]) > 0:
+					_check(int(ob["dias_avanzados"]) == int(antes[ob["id"]][0]) and int(ob["pausa"]) == int(antes[ob["id"]][1]) - 1, "detenida no avanza")
+					detenida[ob["id"]] = true
+			im.amanecer()
+			var a := im.abierto()
+			if not a.is_empty():
+				vistos[a["id"]] = true
+				_check(int(a["est"]) < (a["linea"]["estaciones"] as Array).size() and int(a["est"]) >= (m.mod.metro.estaciones_abiertas(String(a["lin"])) if m.mod.metro.funciona(String(a["lin"])) else 0), "pasa donde sigue la obra")
+		var h: Array = im.estado()["h"]
+		_check(h.size() >= 3 and h.size() <= 6 and detenida.size() == 3, "entre uno y dos por obra (%d)" % h.size())
+		_check(h.all(func(x: Dictionary) -> bool: return int(x["op"]) == -1 and float(x["ap"]) == 0.0 and int(x["s"]) > 0 and int(x["v"]) == 0), "sin respuesta decide el equipo: demora, sin costo ni aplauso")
+		_check(m.estado.obras_en_curso.is_empty(), "todas las obras terminan (%d sin terminar)" % m.estado.obras_en_curso.size())
+		for ln in m.estado.lineas_jugador:
+			var ids: Array = h.filter(func(x: Dictionary) -> bool: return x["lin"] == ln["id"]).map(func(x: Dictionary) -> String: return x["id"])
+			_check(ids.size() < 2 or ids[0] != ids[1], "no se repite en la misma obra")
+		LiberarMotor.liberar(m)
+	_check(vistos.size() >= 6, "salen situaciones variadas (%s)" % [vistos.keys()])
+	var viejo := _obras(d, 1)  # una partida guardada antes de esto, con la obra a la mitad: no recibe de golpe los que se saltó
+	viejo.estado.obras_en_curso[0]["dias_avanzados"] = 500
+	viejo.mod.imprevistos.amanecer()
+	_check(viejo.mod.imprevistos.abierto().is_empty(), "una obra avanzada de una partida anterior no se detiene de golpe")
+
+
+func _opciones(d: Dictionary) -> void:
+	var m := _obras(d, 1)
+	var im := m.mod.imprevistos
+	var ob: Dictionary = m.estado.obras_en_curso[0]
+	for id in d["leyes"]["imprevistos_obra"]["casos"]:
+		for k in range(3):
+			for semana in range(3):  # el azar cambia con la semana: se ven los dos finales
+				m.estado.turno_actual += 1
+				m.estado.indicadores["fiscal"] = 50.0
+				m.estado.indicadores["aprobacion"] = 50.0
+				_forzar(m, id)
+				var p := im.prever(k)
+				var antes := _region(m)
+				var r := im.decidir(k)
+				_check(bool(r["ok"]) and is_equal_approx(m.estado.ind("fiscal"), 50.0 + float(p["caja"])), "%s/%d cobra lo que dijo" % [id, k])
+				_check(int(ob["pausa"]) == int(p["semanas"] if bool(r["bien"]) else p["semanas_mal"]) and int(r["semanas"]) == int(ob["pausa"]), "%s/%d detiene lo que dijo" % [id, k])
+				_check(absf(_region(m) - antes - float(p["ap"] if bool(r["bien"]) else p["ap_mal"])) < 0.06, "%s/%d mueve la región lo que dijo (%.2f)" % [id, k, _region(m) - antes])
+				_check(String(im.decidir(k).get("razon", "")) == "imprevisto_cerrado", "%s/%d se responde una vez" % [id, k])
+	_forzar(m, "vasijas")
+	m.estado.indicadores["fiscal"] = 0.0
+	_check(String(im.decidir(1).get("razon", "")) == "fiscal_insuficiente" and bool(im.prever(0)["puede"]), "sin caja se puede esperar")
+	m.estado.internos_actual = 9
+	_check(String(m.acelerar_proyecto(0).get("razon", "")) == "obra_detenida" and m.estado.internos_actual == 9, "una obra detenida no se acelera ni se cobra")
+	var sem0 := int(ObrasVista.estimacion(m, ob)["semanas"])
+	ob["pausa"] = 0
+	_check(sem0 == int(ObrasVista.estimacion(m, ob)["semanas"]) + 3, "la fecha estimada cuenta lo detenido")
+	_check(bool(ObrasVista.proxima_apertura(m, ob)["tramo"]), "el Metro abre primero un tramo")
+	for malo in [-1, 3, 99]:
+		_check(not bool(im.decidir(malo)["ok"]), "opción %d no existe" % malo)
+	m.estado.ciclo += 1
+	_check(im.abierto().is_empty(), "uno de otro gobierno no se responde ni se cobra")
+
+
+func _vitrina(d: Dictionary) -> void:
+	## Lo rescatado se celebra una sola vez, cuando abre su estación.
+	var m := _obras(d, 1)
+	var im := m.mod.imprevistos
+	_forzar(m, "vasijas")
+	_check(bool(im.decidir(0)["vitrina"]) and not bool(im.de_linea("P1")["vitrinas"][0]["abierta"]), "el rescate deja una vitrina por abrir")
+	im.amanecer()
+	_check(not bool(im.de_linea("P1")["vitrinas"][0]["abierta"]), "todavía no abre")
+	m.estado.obras_en_curso[0]["dias_totales"] = 210
+	AyudaRed.avanzar(m, 70)
+	m.estado.indicadores["aprobacion"] = 50.0
+	var antes := _region(m)
+	im.amanecer()
+	_check(bool(im.de_linea("P1")["vitrinas"][0]["abierta"]) and _region(m) > antes + 0.5, "al abrir la estación, la región lo celebra (%.2f)" % (_region(m) - antes))
+	var luego := _region(m)
+	im.amanecer()
+	_check(is_equal_approx(_region(m), luego), "una sola vez")
+
+
+func _replay(d: Dictionary) -> void:
+	## Una partida de verdad con imprevistos respondidos y sin responder se reproduce idéntica; con entradas dañadas, carga igual.
+	var m := AyudaRed.partida_real(d, 2, 90, func(x: MotorTurno) -> void:
+		if (x.mod.imprevistos.estado().get("h", []) as Array).size() % 2 == 0:
+			BotsSistemas.imprevisto(x))
+	_check((m.mod.imprevistos.estado().get("h", []) as Array).size() > 0, "la partida real tuvo imprevistos (semana %d, %d líneas)" % [m.estado.turno_actual, m.estado.lineas_jugador.size()])
+	var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(Datos.huella(d))))
+	_check(Partida.reproducir(d, g).estado.calcular_huella() == m.estado.calcular_huella(), "la partida se reproduce idéntica")
+	for ent in g["entradas"]:
+		if String(ent.get("modulo", "")) == ImprevistosObra.MODULO:
+			ent["b"] = "x"
+	_check(Partida.reproducir(d, g) != null, "con entradas dañadas la partida carga")
+
+
+func _pantalla(d: Dictionary) -> void:
+	var m := _obras(d, 1)
+	for idioma in ["es", "en"]:
+		Idioma.aplicar(idioma)
+		for id in d["leyes"]["imprevistos_obra"]["casos"]:
+			m.estado.indicadores["fiscal"] = 50.0
+			_forzar(m, id)
+			_check(PanelImprevisto.titulo(m).contains("(P1)") and not PanelImprevisto.linea(m).is_empty() and Pendientes.lista(m).any(func(x: Dictionary) -> bool: return x["pestana"] == "imprevisto"), "%s avisa" % id)
+			var dicho := [""]
+			var p := PanelImprevisto.crear(m, func(t: String) -> void: dicho[0] = t)
+			root.add_child(p)
+			await process_frame
+			for l in p.find_children("*", "Label", true, false):
+				_check(not (l as Label).text.contains("{") and not (l as Label).text.contains("%s") and not (l as Label).text.contains("%d"), "%s/%s deja una marca sin llenar: %s" % [id, idioma, (l as Label).text])
+			(p.find_child("Opcion%d" % (Huella.fnv32(id) % 3), true, false) as Button).pressed.emit()
+			for i in range(30):
+				await process_frame
+			var fin: Button = p.find_child("Cerrar", true, false)
+			_check(fin != null and m.mod.imprevistos.abierto().is_empty(), "%s se responde en la pantalla" % id)
+			if fin != null:
+				fin.pressed.emit()
+			await process_frame
+			_check(String(dicho[0]) != "", "%s cuenta cómo salió" % id)
+	Idioma.aplicar("es")

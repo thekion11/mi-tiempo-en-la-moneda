@@ -21360,3 +21360,84 @@ msgstr "Afterwards they spend %d weeks under inspection."
 
 msgid "Tuvo un costo"
 msgstr "It came at a cost"
+
+msgid "Es la última semana para responder."
+msgstr "This is the last week to answer."
+
+msgid "Tienes %d semanas para responder."
+msgstr "You have %d weeks to answer."
+
+msgid "La obra se detiene %s."
+msgstr "The works stop for %s."
+
+msgid "%s. La obra está detenida: toca «Tu obra» en el mapa. %s"
+msgstr "%s. The works are stopped: tap “Your works” on the map. %s"
+
+msgid "Tu obra"
+msgstr "Your works"
+
+msgid "La obra de una de tus líneas está detenida"
+msgstr "The works on one of your lines are stopped"
+
+msgid "IMPREVISTO EN LA OBRA · LÍNEA %s"
+msgstr "SETBACK ON THE WORKS · LINE %s"
+
+msgid "Sin esto, su primer tramo abriría en unas %s."
+msgstr "Without this, its first section would open in about %s."
+
+msgid "Sin esto, se inauguraría en unas %s."
+msgstr "Without this, it would open in about %s."
+
+msgid "A tu gobierno le quedan %s."
+msgstr "Your government has %s left."
+
+msgid "La obra sigue de inmediato."
+msgstr "The works go on right away."
+
+msgid "Ya no alcanzarías a inaugurarla en tu gobierno."
+msgstr "You would no longer get to open it during your government."
+
+msgid "La estación queda con una vitrina: %s el día que abra."
+msgstr "The station keeps a display: %s on the day it opens."
+
+msgid "%s de que salga mal (%s y %s detenida)."
+msgstr "%s chance it goes wrong (%s and %s stopped)."
+
+msgid "Si no, el equipo toma la salida más lenta (%s detenida), sin costo ni aplauso."
+msgstr "Otherwise the team takes the slowest way out (%s stopped), with no cost and no applause."
+
+msgid "Lo rescatado se va a ver en {estacion} el día que abra."
+msgstr "What was rescued will be on show at {estacion} the day it opens."
+
+msgid "Las obras bajo tierra encuentran historia; las que van por la calle o en altura, vecinos."
+msgstr "Works underground run into history; works at street level or up high run into neighbors."
+
+msgid "Detenida por un imprevisto: %s"
+msgstr "Stopped by a setback: %s"
+
+msgid "un imprevisto en la obra de una de tus líneas (sigue detenida)"
+msgstr "a setback on the works of one of your lines (still stopped)"
+
+msgid "Imprevisto en la obra"
+msgstr "Setback on the works"
+
+msgid ". Puedes pagar por apurarla, esperar o arriesgarte."
+msgstr ". You can pay to speed it up, wait or take a risk."
+
+msgid "Qué apareció, tres salidas y cuánto detiene la obra cada una."
+msgstr "What came up, three ways out and how long each one stops the works."
+
+msgid "Su obra estuvo detenida %s por imprevistos."
+msgstr "Its works were stopped for %s by setbacks."
+
+msgid "Vitrina con las vasijas halladas en su obra"
+msgstr "Display case with the pottery found during its works"
+
+msgid "El muro antiguo se ve desde el andén"
+msgstr "The old wall can be seen from the platform"
+
+msgid "Ese imprevisto ya se resolvió: la obra sigue su plazo."
+msgstr "That setback is already settled: the works are on their schedule."
+
+msgid "La obra está detenida por un imprevisto: resuélvelo o espera a que se retome para acelerarla."
+msgstr "The works are stopped by a setback: settle it or wait until they resume to speed them up."

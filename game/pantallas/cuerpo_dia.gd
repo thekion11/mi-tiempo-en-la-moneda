@@ -244,6 +244,9 @@ static func _accesos(d: PantallaDia) -> Control:
 	var b_dr := PanelDiaRed.pastilla(d)  # un día difícil en una de tus líneas, solo la semana en que pasa
 	b_dr.size_flags_horizontal = Control.SIZE_SHRINK_END
 	equipo.add_child(b_dr)
+	var b_im := PanelImprevisto.pastilla(d)  # la obra de una de tus líneas, detenida hasta que respondas
+	b_im.size_flags_horizontal = Control.SIZE_SHRINK_END
+	equipo.add_child(b_im)
 	var b_fo := PanelFoco.pastilla(d)  # r17: foco de la semana, solo en las semanas sin decisiones en pantalla
 	b_fo.size_flags_horizontal = Control.SIZE_SHRINK_END
 	equipo.add_child(b_fo)

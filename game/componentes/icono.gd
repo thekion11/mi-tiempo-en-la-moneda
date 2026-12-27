@@ -2,7 +2,7 @@ class_name Icono
 extends Control
 ## Íconos de línea vectoriales (sin emojis). Se dibujan en un cuadrado de `size`.
 
-const TIPOS := ["star", "bolt", "play", "person", "people", "map", "bars", "building", "up", "down", "train", "home", "grid", "dot", "card", "baul", "capital", "salud", "escuela", "luna"]
+const TIPOS := ["star", "bolt", "play", "person", "people", "map", "bars", "building", "up", "down", "train", "home", "grid", "dot", "card", "baul", "capital", "salud", "escuela", "luna", "obra"]
 ## Capital político (decisión del usuario del 30-nov-2026): una columna con su capitel, relleno, para no confundirlo con el
 ## rayo de los movimientos. Rectángulos [x, y, ancho, alto] y círculos [x, y, radio] en la cuadrícula de 24.
 const CAPITAL_RECTS := [[4.0, 3.5, 16.0, 2.6], [7.5, 7.6, 9.0, 1.6], [8.4, 9.2, 7.2, 9.0], [6.0, 18.2, 12.0, 1.6], [4.5, 19.8, 15.0, 2.2]]
@@ -193,6 +193,11 @@ func _trazar(ci: CanvasItem, tam: Vector2, desde: Vector2 = Vector2.ZERO) -> voi
 			ci.draw_rect(Rect2(P.call(4, 4), Vector2(16, 16) * u), color, false, w, true)
 			ci.draw_line(P.call(12, 4), P.call(12, 20), color, w, true)
 			ci.draw_line(P.call(4, 12), P.call(20, 12), color, w, true)
+		"obra":  # cono de faena (un imprevisto en la obra de tu línea)
+			ci.draw_polyline(PackedVector2Array([P.call(6, 19), P.call(11, 4), P.call(13, 4), P.call(18, 19)]), color, w, true)
+			ci.draw_line(P.call(3, 20), P.call(21, 20), color, w, true)
+			ci.draw_line(P.call(9.2, 10), P.call(14.8, 10), color, w, true)
+			ci.draw_line(P.call(7.6, 15), P.call(16.4, 15), color, w, true)
 		"dot":
 			ci.draw_circle(P.call(12, 12), 6.0 * u, color)
 		"luna":  # La Moneda de noche (r18): media luna = el borde de un círculo menos otro corrido arriba a la derecha
