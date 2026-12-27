@@ -53,6 +53,7 @@ func _correr() -> void:
 
 	_medidas(d)
 	_epoca(d)
+	_leyenda(d)
 	_rotulos(d)
 	_carrera(d)
 	_final(d)
@@ -103,6 +104,15 @@ func _epoca(d: Dictionary) -> void:
 	v.size = Vector2(350, 440)
 	PantallaRed.preparar(v, m, RedCrecimiento.hoy(m), RedCrecimiento.hitos(m))
 	_check(v.geometria()["lineas"].size() > 5, "en 2026 se ve la red real")
+	m.estado.turno_actual = 200
+	m.estado.dia_actual = 1 + 199 * m.estado.dias_por_turno
+	var l7 := func() -> String: return String(RedCrecimiento.hitos(m).filter(func(h: Dictionary) -> bool: return h["id"] == "L7")[0]["iso"])
+	var oficial: String = l7.call()
+	m.estado.extra["lineas_reales"] = {"L7": {"adelanto": 90}}
+	_check(String(l7.call()) < oficial, "la L7 adelantada por su carta abre antes (%s y %s)" % [oficial, l7.call()])
+	PantallaRed.preparar(v, m, RedCrecimiento.hoy(m), RedCrecimiento.hitos(m))
+	_check(UrbanoBase.aperturas["L7"] == l7.call(), "el mapa y la línea de tiempo usan la misma fecha")
+	m.estado.extra.erase("lineas_reales")
 	m.catalogo_leyes = m.catalogo_leyes.duplicate(true)
 	m.catalogo_leyes["calendario"]["fecha_inicio_mandato"] = "1990-03-11"
 	PantallaRed.preparar(v, m, RedCrecimiento.hoy(m), RedCrecimiento.hitos(m))
@@ -110,6 +120,18 @@ func _epoca(d: Dictionary) -> void:
 	_check(ls.size() == 1 and String(ls[0]["id"]) == "P1", "en 1990, solo la tuya")
 	_check(RedCrecimiento.hitos(m).all(func(h: Dictionary) -> bool: return h["tipo"] != "real"), "y ninguna línea real entre los hitos")
 	v.free()
+
+
+func _leyenda(d: Dictionary) -> void:
+	## El mapa Metro dice «primer tramo abierto» cuando «Tus líneas» también lo dice.
+	var m := AyudaRed.con_lineas(d, 5, 1, 20)
+	_check(m.estado.obras_en_curso.any(func(o: Dictionary) -> bool: return o.has("tramo")), "la P1 abrió su primer tramo y sigue en obras")
+	UrbanoBase.propias = m.estado.lineas_jugador
+	UrbanoBase.por_tramo = RedCrecimiento.con_tramo(m)
+	var ley := LeyendaMetro.new()
+	root.add_child(ley)
+	_check(ley.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text.contains("P1 con su primer tramo abierto")), "la leyenda del mapa lo dice")
+	ley.free()
 
 
 func _rotulos(d: Dictionary) -> void:

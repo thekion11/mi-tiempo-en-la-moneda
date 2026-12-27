@@ -21360,3 +21360,15 @@ msgstr "Afterwards they spend %d weeks under inspection."
 
 msgid "Tuvo un costo"
 msgstr "It came at a cost"
+
+msgid "adelantada a %s"
+msgstr "brought forward to %s"
+
+msgid "%s abrirá el %s."
+msgstr "%s will open on %s."
+
+msgid "%s · abre el %s"
+msgstr "%s · opens on %s"
+
+msgid "con su primer tramo abierto"
+msgstr "first section open"
