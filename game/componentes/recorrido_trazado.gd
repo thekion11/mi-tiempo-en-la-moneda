@@ -9,6 +9,8 @@ extends RefCounted
 ## deuteranopía, protanopía y tritanopía (Machado 2009); el verde queda a 0,33 de la L5. Hay 5 propuestas en el Comité: sobran
 ## colores. Son la única excepción de diseño a la paleta congelada (tests/test_paleta.gd): con solo tonos de la paleta la
 ## distancia a las líneas del Metro baja a 0,079 (0,049 con daltonismo), y el dueño pidió que se distingan «sí o sí».
+const GIRO_VUELTA := 115.0  # grados: un giro mayor en una estación es entrar y salir por la misma calle (un brazo)
+const LARGO_RUMBO := 0.008  # ~800 m en el plano 0..1 para medir el rumbo con que se llega o se sale de una estación
 const COLORES_JUGADOR: Array[Color] = [Color("#D24BC9"), Color("#00D681"), Color("#1F4BFF"), Color("#B8AD14"), Color("#B8146B"), Color("#5F00CC")]
 
 ## Comunas del Gran Santiago dentro del mapa: centros aproximados, puestos a mano, solo para rotular (no son límites).
@@ -193,13 +195,45 @@ static func ruta_limpia(grafo: GrafoTrazado, ids: Array) -> Dictionary:
 				pts.push_front(pa)
 			if Vector2(pts[-1][0], pts[-1][1]).distance_to(grafo.pos[b]) > 0.0005:
 				pts.append(pb)
-		tramos.append(simplificar(pts, 0.012))
+		var t := simplificar(pts, 0.012)
+		tramos.append([t[0], t[-1]] if _se_devuelve(t) else t)  # un tramo que vuelve sobre sus pasos (un lazo) va en recta
+	for k in range(1, tramos.size()):  # estación a la que se entra y se sale por la misma calle (giro de más de GIRO_VUELTA): en recta
+		var entra := _rumbo(tramos[k - 1], true)
+		var sale := _rumbo(tramos[k], false)
+		if entra != Vector2.ZERO and sale != Vector2.ZERO and entra.dot(sale) < cos(deg_to_rad(GIRO_VUELTA)):
+			tramos[k - 1] = [tramos[k - 1][0], tramos[k - 1][-1]]
+			tramos[k] = [tramos[k][0], tramos[k][-1]]
 	var puntos: Array = []
 	var fijos := {}  # las estaciones: la curva pasa justo por ellas
 	for t in tramos:
 		puntos.append_array(t if puntos.is_empty() else t.slice(1))
 		fijos[_clave(t[-1])] = true
 	return {"puntos": suavizar(puntos, 3, fijos), "sin_conexion": sin_conexion}
+
+
+static func _se_devuelve(t: Array) -> bool:
+	## Si el camino gira más de GIRO_VUELTA en algún punto entre sus estaciones: entra a una calle y vuelve por ella.
+	for i in range(1, t.size() - 1):
+		var a := Vector2(float(t[i][0]) - float(t[i - 1][0]), float(t[i][1]) - float(t[i - 1][1]))
+		var b := Vector2(float(t[i + 1][0]) - float(t[i][0]), float(t[i + 1][1]) - float(t[i][1]))
+		if a.length() > 0.0001 and b.length() > 0.0001 and a.normalized().dot(b.normalized()) < cos(deg_to_rad(GIRO_VUELTA)):
+			return true
+	return false
+
+
+static func _rumbo(t: Array, al_final: bool) -> Vector2:
+	## Rumbo del tramo al llegar a su estación final (o al salir de la inicial), medido sobre los últimos (primeros) ~800 m.
+	if t.size() < 2:
+		return Vector2.ZERO
+	var orden := range(t.size() - 1, -1, -1) if al_final else range(t.size())
+	var base := Vector2(float(t[orden[0]][0]), float(t[orden[0]][1]))
+	var otro := base
+	for i in orden:
+		otro = Vector2(float(t[i][0]), float(t[i][1]))
+		if otro.distance_to(base) >= LARGO_RUMBO:
+			break
+	var d := (base - otro) if al_final else (otro - base)
+	return d.normalized() if d.length() > 0.0001 else Vector2.ZERO
 
 
 static func simplificar(pts: Array, tol: float) -> Array:

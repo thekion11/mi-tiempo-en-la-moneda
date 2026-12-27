@@ -6,7 +6,10 @@ extends ComiteMapa3D
 
 const ANCHO_NUEVA := 0.42
 const ANCHO_EXISTENTE := 0.45
+const CERRO_SUAVE_M := 900.0  # metros sobre el mar desde los que el relieve se aplana (los cerros de la ciudad quedan enteros)
+const APLANA_CORDILLERA := 0.1
 var rotulos: Array[Dictionary] = []  # {p: Vector3, texto, tipo: estacion|linea|previa|comuna, color, visible, banos, combina}
+var _est_existentes: Array[Vector3] = []  # estaciones abiertas dibujadas (para que los nombres de calle no las tapen)
 var _metro_cerca: Array[Vector3] = []  # puntos de las líneas existentes, para separar la nueva cuando corre encima
 
 
@@ -87,13 +90,20 @@ func _relieve() -> MeshInstance3D:
 	var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 	var c := PackedColorArray()
 	c.resize(v.size())
+	var techo := (CERRO_SUAVE_M - _base_m) / M_POR_U * EXAG_RELIEVE - 0.03  # alto 3D desde el que la cordillera se aplana
 	for i in range(v.size()):
 		var alto_m := (v[i].y + 0.03) / EXAG_RELIEVE * M_POR_U + _base_m
 		c[i] = Tema.CREMA.lerp(Tema.BORDE_CLARO.darkened(0.22), pow(clampf((alto_m - 600.0) / 500.0, 0.0, 1.0), 0.7))  # cerros en beige, llano casi blanco
+		if v[i].y > techo:  # la cordillera sube suave: a todo su alto era un muro con una sombra dura en el borde del mapa
+			v[i].y = techo + (v[i].y - techo) * APLANA_CORDILLERA
+	arr[Mesh.ARRAY_VERTEX] = v
 	arr[Mesh.ARRAY_COLOR] = c
 	var m := ArrayMesh.new()
 	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-	mi.mesh = m
+	var st := SurfaceTool.new()  # normales de nuevo, con el alto aplanado
+	st.create_from(m, 0)
+	st.generate_normals()
+	mi.mesh = st.commit()
 	return mi
 
 
@@ -157,6 +167,7 @@ func _metro_existente(d: Dictionary) -> void:
 			abierta = abierta or abiertas.has(String(id))
 		if abierta and _en_ventana(e["p"]):
 			est.append(_pos(e["p"], 0.3))
+	_est_existentes = est
 	_escena.add_child(_discos(est, 0.34 * _lod, 0.16 * _lod, _material(Tema.GRIS_CLARO)))  # borde oscuro, como en el video
 	_escena.add_child(_discos(est, 0.27 * _lod, 0.2 * _lod, _material(Tema.CREMA)))
 	var bb: Array = d.get("bbox", [-70.8, -33.57, -70.52, -33.38])

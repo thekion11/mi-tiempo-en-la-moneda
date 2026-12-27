@@ -12,11 +12,13 @@ const ALTURA_VUELO := 30.0  # unidades 3D sobre el trazado (1 unidad = 100 m; re
 const ATRAS := 22.0  # la cámara va detrás del punto de la línea que mira
 const ADELANTE := 0.05  # fracción del recorrido que la cámara mira (y que la línea va dibujada) por delante
 const T_ENTRADA := 0.11  # ritmo del video de referencia (37 s): ~4 s de ciudad y bajada, ~25 s siguiendo la línea, ~8 s de vista final
-const T_SALIDA := 0.78  # desde aquí la cámara sube a la vista entera
-const T_TREN := 0.84  # desde aquí un tren recorre la línea, ya terminada
+const T_SALIDA := 0.76  # desde aquí la cámara sube a la vista entera
+const T_TREN := 0.86  # desde aquí un tren recorre la línea, ya terminada
 const ALTO_VIADUCTO := 3.0  # exagerado, como el relieve, para que el viaducto se note desde arriba
 const FOV := 58.0  # más abierto que el mapa del Comité (36): en pantalla vertical, 36 deja ver muy poco a los lados
 const CERCA_COMBINACION := 0.004  # ~100 m: bajo esto una estación nueva combina con una existente
+const MIRA_DELANTE := 5.0  # unidades por delante del punto seguido que mira la cámara
+const TREN_EN_VISTA := 0.06  # en la vista final el vehículo mide esta fracción del alto visible (a 0,12 en vertical se veía como una mancha)
 
 var titulo := ""
 var subtitulo := ""
@@ -25,6 +27,8 @@ var ficha: Array[String] = []
 var banos := -1
 var mostrar_ficha := false
 var al_terminar: Callable
+var tipo := "metro"  # metro | tren | tranvia | bus (RecorridoVehiculo)
+var obstaculos := PackedVector3Array()  # puntos de líneas y estaciones que un nombre de calle no debe tapar (RecorridoCapa)
 
 var _camino: Array[Vector3] = []  # recorrido principal (sin ida y vuelta), ya separado de las líneas con que corre junto
 var _largos: Array[float] = []
@@ -38,6 +42,8 @@ var _t := 0.0
 var _duracion := 37.0
 var _corriendo := false
 var _altura := ALTURA_VUELO
+var _camara := RecorridoCamara.new()
+var _escala_tren := 1.0
 var _vista_ciudad_pos: Vector3
 var _vista_ciudad_mira: Vector3
 var _vista_final_pos: Vector3
@@ -59,6 +65,7 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 	subtitulo = String(info.get("subtitulo", ""))
 	ficha.assign(info.get("ficha", []))
 	banos = int(info.get("banos", -1))
+	tipo = String(info.get("tipo", "metro"))
 	color_linea = color
 	rotulos.clear()
 	var puntos: Array = traz.duplicate()
@@ -69,7 +76,8 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 	for q in puntos:
 		mn = mn.min(Vector2(q[0], q[1]))
 		mx = mx.max(Vector2(q[0], q[1]))
-	var lado_m := maxf((mx.x - mn.x) * REAL_W_M, (mx.y - mn.y) * REAL_H_M) * 1.9 + 4000.0  # que el mapa llene también la vista final
+	var aspecto := size.x / size.y if size.y > 0.0 else 0.46
+	var lado_m := (maxf((mx.x - mn.x) * REAL_W_M, (mx.y - mn.y) * REAL_H_M) * 1.9 + 4000.0) * maxf(1.0, aspecto * 1.2)  # que el mapa llene la vista final, también en horizontal
 	var tam := Vector2(lado_m / REAL_W_M, lado_m / REAL_H_M)
 	_construir(Rect2((mn + mx) * 0.5 - tam * 0.5, tam))  # sin recortar al mapa: más allá del borde sigue el terreno, sin franja gris
 	for h in _trazado_nodo.get_children():
@@ -77,7 +85,7 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 	var otras: Array[Vector3] = _metro_cerca.duplicate()
 	for pv in previas:
 		otras.append_array(_linea_quieta(pv["linea"], pv["color"]))
-	var alto := ALTO_VIADUCTO if elevada else 0.22
+	var alto := ALTO_VIADUCTO if elevada else 0.34  # sobre las líneas existentes (0,12) con holgura: a lo lejos parpadeaban encima
 	_altura = ALTURA_VUELO * (0.5 if elevada else 1.0)  # el viaducto se ve de más cerca y más de lado, para que se noten los pilares
 	var partes := RecorridoTrazado.sin_ida_y_vuelta(traz)
 	var base: Array[Vector3] = []
@@ -121,8 +129,21 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 	if elevada:
 		_pilares(traz)
 	_estaciones_de(linea, previas)
-	_armar_tren(color)
 	_vistas(previas)
+	var d_ini := _vista_ciudad_mira - _vista_ciudad_pos
+	var d_fin := _vista_final_mira - _vista_final_pos
+	_camara.preparar(_en, _largos[-1], atan2(d_ini.x, d_ini.z) if Vector2(d_ini.x, d_ini.z).length() > 0.01 else PI, atan2(d_fin.x, d_fin.z))
+	var alto_final := _vista_final_pos.distance_to(_vista_final_mira) * 2.0 * tan(deg_to_rad(FOV) * 0.5)
+	_escala_tren = maxf(1.0, alto_final * TREN_EN_VISTA / (RecorridoVehiculo.largo_coche(tipo) * float(RecorridoVehiculo.FORMAS[tipo]["coches"]) * _lod))
+	_tren = RecorridoVehiculo.armar(_trazado_nodo, tipo, color, _lod * _escala_tren, _material)
+	obstaculos.clear()
+	for k in range(0, _camino.size(), 3):
+		obstaculos.append(_camino[k])
+	for k in range(0, otras.size(), 5):
+		obstaculos.append(otras[k])
+	obstaculos.append_array(PackedVector3Array(_est_existentes))
+	for e in _estaciones_nuevas:
+		obstaculos.append(e["rotulo"]["p"])
 	ir_a(0.0)
 
 
@@ -219,11 +240,11 @@ func _estaciones_de(linea: Dictionary, previas: Array) -> void:
 		rotulos.append(r)
 		_estaciones_nuevas.append({"s": cerca[1], "rotulo": r, "i": est_pos.size() - 1 if combina.is_empty() else comb_pos.size() - 1, "comb": not combina.is_empty()})
 	var nodo := _discos(est_pos, 0.62 * _lod, 0.3 * _lod, _material(Tema.CREMA))
-	var nodo_c := _discos(comb_pos, 0.8 * _lod, 0.55 * _lod, _material(Tema.TINTA))  # combinación: cilindro oscuro, como en el video
+	var nodo_c := _discos(comb_pos, 0.8 * _lod, 0.55 * _lod, _material(Tema.CREMA))  # combinación: más grande y con borde más grueso
 	_trazado_nodo.add_child(nodo)
 	_trazado_nodo.add_child(nodo_c)
 	var aro := _discos(est_pos, 0.74 * _lod, 0.26 * _lod, _material(Tema.TINTA))  # borde oscuro: se despegan del fondo claro
-	var aro_c := _discos(comb_pos, 0.92 * _lod, 0.5 * _lod, _material(Tema.CREMA))
+	var aro_c := _discos(comb_pos, 1.02 * _lod, 0.5 * _lod, _material(Tema.TINTA))
 	_trazado_nodo.add_child(aro)
 	_trazado_nodo.add_child(aro_c)
 	for e in _estaciones_nuevas:
@@ -256,34 +277,6 @@ func _punto_cercano(q: Vector3) -> Array:
 				mejor = d
 				res = [p, r["s"]]
 	return res
-
-
-func _armar_tren(color: Color) -> void:
-	## Tren de tres coches: carrocería clara con franja del color de la línea y ventanas oscuras, separados por un espacio.
-	_tren.clear()
-	for k in range(3):
-		var coche := MeshInstance3D.new()
-		var caja := BoxMesh.new()
-		caja.size = Vector3(0.9, 0.7, 2.4) * _lod
-		coche.mesh = caja
-		coche.material_override = _material(Tema.CREMA, 0.05)
-		var franja := MeshInstance3D.new()
-		var fb := BoxMesh.new()
-		fb.size = Vector3(0.94, 0.16, 2.3) * _lod
-		franja.mesh = fb
-		franja.material_override = _material(color)
-		franja.position = Vector3(0, -0.12, 0) * _lod
-		coche.add_child(franja)
-		var ventanas := MeshInstance3D.new()
-		var vb := BoxMesh.new()
-		vb.size = Vector3(0.94, 0.18, 2.0) * _lod
-		ventanas.mesh = vb
-		ventanas.material_override = _material(Tema.TINTA)
-		ventanas.position = Vector3(0, 0.14, 0) * _lod
-		coche.add_child(ventanas)
-		coche.visible = false
-		_trazado_nodo.add_child(coche)
-		_tren.append(coche)
 
 
 func _vistas(previas: Array) -> void:
@@ -326,13 +319,8 @@ func _en(s: float) -> Vector3:
 
 
 func _seguir(s: float) -> Array:
-	## [posición, mira] de la cámara que sigue la línea en la fracción s.
-	var dir := Vector3.ZERO  # rumbo promediado en un tramo largo: la cámara gira suave en las esquinas
-	for k in range(-4, 5):
-		dir += _en(s + ADELANTE + 0.025 * k) - _en(s - ADELANTE + 0.025 * k)
-	dir.y = 0.0
-	dir = dir.normalized() if dir.length() > 0.001 else Vector3.FORWARD
-	return [_en(s) - dir * ATRAS + Vector3(0, _altura, 0), _en(s + ADELANTE)]
+	## [posición, mira] de la cámara que sigue la línea en la fracción s (RecorridoCamara: suavizada y sin giros bruscos).
+	return _camara.en(s, ATRAS, _altura, MIRA_DELANTE)
 
 
 func ir_a(t: float) -> void:
@@ -343,11 +331,15 @@ func ir_a(t: float) -> void:
 	var s := 0.0
 	var pos: Vector3
 	var mira: Vector3
+	var giro := Quaternion.IDENTITY  # en las transiciones la cámara gira por el arco más corto (antes giraba hasta 100 °/s al subir)
+	var con_giro := false
 	if _t < T_ENTRADA:
 		var u := smoothstep(0.0, 1.0, _t / T_ENTRADA)
 		var c: Array = _seguir(0.0)
 		pos = _vista_ciudad_pos.lerp(c[0], u)
 		mira = _vista_ciudad_mira.lerp(c[1], u)
+		giro = _mirar(_vista_ciudad_pos, _vista_ciudad_mira).slerp(_mirar(c[0], c[1]), u)
+		con_giro = true
 	elif _t < T_SALIDA:
 		s = smoothstep(0.0, 1.0, (_t - T_ENTRADA) / (T_SALIDA - T_ENTRADA))
 		var c: Array = _seguir(s)
@@ -359,6 +351,8 @@ func ir_a(t: float) -> void:
 		var c: Array = _seguir(1.0)
 		pos = (c[0] as Vector3).lerp(_vista_final_pos, u)
 		mira = (c[1] as Vector3).lerp(_vista_final_mira, u)
+		giro = _mirar(c[0], c[1]).slerp(_mirar(_vista_final_pos, _vista_final_mira), u)
+		con_giro = true
 	var punta := 0.0 if _t < T_ENTRADA else minf(1.0, s + ADELANTE)  # la línea avanza un poco delante de la cámara
 	var n := mini(_largos.bsearch(punta * _largos[-1]), _n_seg)
 	_segmentos.visible_instance_count = n
@@ -375,18 +369,26 @@ func ir_a(t: float) -> void:
 		mm.set_instance_transform(i, tr)
 		var am: MultiMesh = e["aro"]
 		var ta := am.get_instance_transform(i)
-		ta.basis = Basis().scaled(Vector3(radio + 0.12, float(e["alto"]) - 0.04, radio + 0.12) * _lod if llego else Vector3.ONE * 0.0001)
+		var borde := 0.22 if bool(e["comb"]) else 0.12
+		ta.basis = Basis().scaled(Vector3(radio + borde, float(e["alto"]) - 0.04, radio + borde) * _lod if llego else Vector3.ONE * 0.0001)
 		am.set_instance_transform(i, ta)
 		e["rotulo"]["visible"] = llego
 	_mover_tren()
 	mostrar_ficha = _t >= T_SALIDA + 0.04
-	_cam.look_at_from_position(pos, mira, Vector3.UP)
+	if con_giro:
+		_cam.global_transform = Transform3D(Basis(giro), pos)
+	else:
+		_cam.look_at_from_position(pos, mira, Vector3.UP)
 	_vp.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
+
+
+static func _mirar(desde: Vector3, hacia: Vector3) -> Quaternion:
+	return Basis.looking_at(hacia - desde, Vector3.UP).get_rotation_quaternion()
 
 
 func _mover_tren() -> void:
 	var u := clampf((_t - T_TREN) / (0.97 - T_TREN), -1.0, 1.0)  # llega a la última estación y se queda ahí
-	var largo := 2.6 * _lod / maxf(_largos[-1], 0.001)  # fracción del recorrido que ocupa un vagón
+	var largo := RecorridoVehiculo.largo_coche(tipo) * _lod * _escala_tren / maxf(_largos[-1], 0.001)  # fracción del recorrido que ocupa un coche
 	for k in range(_tren.size()):
 		var v := _tren[k]
 		var f := minf(u * (1.0 + largo * _tren.size()) - largo * k, 1.0 - largo * k)
@@ -395,7 +397,8 @@ func _mover_tren() -> void:
 			var a := _en(f)
 			var b := _en(f + 0.004)
 			if a.distance_to(b) > 0.001:
-				v.look_at_from_position(a + Vector3(0, 0.55 * _lod, 0), b + Vector3(0, 0.55 * _lod, 0), Vector3.UP)
+				var sobre := Vector3(0, 0.4 * _lod * _escala_tren + 0.15, 0)
+				v.look_at_from_position(a + sobre, b + sobre, Vector3.UP)
 
 
 func empezar() -> void:

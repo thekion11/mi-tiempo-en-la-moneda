@@ -12,9 +12,15 @@ const TAM_CALLE := 10
 const TAM_TITULO := 19
 const TAM_SUBTITULO := 13
 const TAM_FICHA := 12
+const MARGEN_OBS := 7.0  # píxeles libres entre un nombre de calle y una línea o estación
+const ESCALA_HORIZONTAL := 1.35  # en horizontal la pantalla lógica es de 1280 de ancho: letreros más grandes para que se lean
+const TITULO_MIN := 14  # el título largo se achica hasta este tamaño y, si aún no cabe, va en dos líneas
 
 var mapa: RecorridoObra3D
 var _ocupado: Array[Rect2] = []
+var _obs := PackedVector2Array()
+var _k := 1.0  # escala de los letreros
+var _sz := Vector2.ZERO  # tamaño de la capa en las unidades de los letreros
 
 
 func _ready() -> void:
@@ -27,7 +33,7 @@ func _process(_d: float) -> void:
 
 func _local(p: Vector3) -> Vector2:
 	var g := mapa.pantalla(p)
-	return Vector2.INF if g == Vector2.INF else get_global_transform().affine_inverse() * g
+	return Vector2.INF if g == Vector2.INF else get_global_transform().affine_inverse() * g / _k
 
 
 func _libre(r: Rect2) -> bool:
@@ -79,16 +85,24 @@ func _draw() -> void:
 	if mapa == null:
 		return
 	_ocupado.clear()
+	_k = ESCALA_HORIZONTAL if size.x > size.y else 1.0
+	_sz = size / _k
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2(_k, _k))
 	var f := get_theme_default_font()
 	var alto_titulo := _titulo(f)
 	var alto_ficha := _ficha(f) if mapa.mostrar_ficha else 0.0
-	var zona := Rect2(MARGEN, alto_titulo + 4.0, size.x - 2.0 * MARGEN, size.y - alto_titulo - alto_ficha - 8.0)
+	var zona := Rect2(MARGEN, alto_titulo + 4.0, _sz.x - 2.0 * MARGEN, _sz.y - alto_titulo - alto_ficha - 8.0)
 	for r in mapa.rotulos:
 		if r["visible"] and r["tipo"] == "estacion":
 			_estacion(f, r, zona)
 	for r in mapa.rotulos:
 		if r["visible"] and r["tipo"] in ["linea", "previa"]:
 			_linea(f, r, zona)
+	_obs.clear()  # líneas y estaciones en pantalla: un nombre de calle no se pone encima
+	for q in mapa.obstaculos:
+		var o := _local(q)
+		if o != Vector2.INF and zona.has_point(o):
+			_obs.append(o)
 	for r in mapa.rotulos:
 		if r["visible"] and r["tipo"] == "calle":
 			_calle(f, r, zona)
@@ -97,7 +111,7 @@ func _draw() -> void:
 			var p := _local(r["p"])
 			var w := f.get_string_size(r["texto"], HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_COMUNA).x
 			var rc := Rect2(p - Vector2(w * 0.5, TAM_COMUNA), Vector2(w, TAM_COMUNA + 3))
-			if p != Vector2.INF and zona.encloses(rc) and _libre(rc):
+			if p != Vector2.INF and zona.encloses(rc) and _libre(rc) and not _tapa(p - Vector2(0, TAM_COMUNA * 0.35), Vector2.RIGHT, w):
 				draw_string(f, rc.position + Vector2(0, TAM_COMUNA), r["texto"], HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_COMUNA, Color(Tema.GRIS_CLARO, 0.85))
 				_ocupado.append(rc)
 
@@ -160,12 +174,13 @@ func _linea(f: Font, r: Dictionary, zona: Rect2) -> void:
 
 
 func _calle(f: Font, r: Dictionary, zona: Rect2) -> void:
-	## Nombre de una avenida escrito a lo largo de ella, siempre legible (nunca cabeza abajo), si no tapa otro letrero.
-	var p := _local(r["p"])
+	## Nombre de una avenida escrito a lo largo de ella, siempre legible (nunca cabeza abajo), donde no tape otro letrero, una línea
+	## ni una estación: prueba en su punto y corriéndolo a lo largo de la calle; si no cabe en ninguno, no se escribe.
+	var p0 := _local(r["p"])
 	var q := _local(r["q"])
-	if p == Vector2.INF or q == Vector2.INF or not zona.has_point(p):
+	if p0 == Vector2.INF or q == Vector2.INF:
 		return
-	var ang := (q - p).angle()
+	var ang := (q - p0).angle()
 	if ang > PI * 0.5:
 		ang -= PI
 	elif ang < -PI * 0.5:
@@ -173,23 +188,44 @@ func _calle(f: Font, r: Dictionary, zona: Rect2) -> void:
 	var texto: String = r["texto"]
 	var w := f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_CALLE).x
 	var eje := Vector2.from_angle(ang)
-	var caja := Rect2(p, Vector2.ZERO).expand(p + eje * w * 0.5 + Vector2(0, TAM_CALLE)).expand(p - eje * w * 0.5 - Vector2(0, TAM_CALLE))
-	if not zona.encloses(caja) or not _libre(caja):
+	for corrido in [0.0, 0.7, -0.7, 1.4, -1.4]:
+		var p: Vector2 = p0 + eje * w * corrido
+		var caja := Rect2(p, Vector2.ZERO).expand(p + eje * w * 0.5 + Vector2(0, TAM_CALLE)).expand(p - eje * w * 0.5 - Vector2(0, TAM_CALLE))
+		if not zona.encloses(caja) or not _libre(caja) or _tapa(p, eje, w):
+			continue
+		draw_set_transform(p, ang)
+		draw_string_outline(f, Vector2(-w * 0.5, TAM_CALLE * 0.35), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_CALLE, 4, Color(Tema.CREMA, 0.9))
+		draw_string(f, Vector2(-w * 0.5, TAM_CALLE * 0.35), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_CALLE, Tema.GRIS_CLARO)
+		draw_set_transform(Vector2.ZERO)
+		_ocupado.append(caja)
 		return
-	draw_set_transform(p, ang)
-	draw_string_outline(f, Vector2(-w * 0.5, TAM_CALLE * 0.35), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_CALLE, 4, Color(Tema.CREMA, 0.9))
-	draw_string(f, Vector2(-w * 0.5, TAM_CALLE * 0.35), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_CALLE, Tema.GRIS_CLARO)
-	draw_set_transform(Vector2.ZERO)
-	_ocupado.append(caja)
+
+
+func _tapa(p: Vector2, eje: Vector2, w: float) -> bool:
+	## ¿El letrero girado (centro p, largo w a lo largo de eje) cae sobre una línea o una estación?
+	var normal := Vector2(-eje.y, eje.x)
+	var medio := w * 0.5 + MARGEN_OBS
+	var grueso := TAM_CALLE * 0.7 + MARGEN_OBS
+	for o in _obs:
+		var d := o - p
+		if absf(d.dot(eje)) < medio and absf(d.dot(normal)) < grueso:
+			return true
+	return false
 
 
 func _titulo(f: Font) -> float:
-	var h := 16.0 + TAM_TITULO + (TAM_SUBTITULO + 6.0 if mapa.subtitulo != "" else 0.0)
-	var rc := Rect2(MARGEN, MARGEN, size.x - 2.0 * MARGEN, h)
+	var ancho := _sz.x - 2.0 * MARGEN - 20.0
+	var tam := TAM_TITULO
+	while tam > TITULO_MIN and f.get_string_size(mapa.titulo, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x > ancho:
+		tam -= 1
+	var lineas := 1 if f.get_string_size(mapa.titulo, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x <= ancho else 2
+	var alto_t := tam * lineas + 3.0 * (lineas - 1)
+	var h := 16.0 + alto_t + (TAM_SUBTITULO + 6.0 if mapa.subtitulo != "" else 0.0)
+	var rc := Rect2(MARGEN, MARGEN, _sz.x - 2.0 * MARGEN, h)
 	_caja(rc, Color(Tema.CREMA, 0.94), mapa.color_linea)
-	draw_string(f, rc.position + Vector2(12, 8 + TAM_TITULO), mapa.titulo, HORIZONTAL_ALIGNMENT_LEFT, rc.size.x - 20.0, TAM_TITULO, Tema.TINTA)
+	draw_multiline_string(f, rc.position + Vector2(12, 8 + tam), mapa.titulo, HORIZONTAL_ALIGNMENT_LEFT, ancho, tam, 2, Tema.TINTA)
 	if mapa.subtitulo != "":
-		draw_string(f, rc.position + Vector2(12, 12 + TAM_TITULO + TAM_SUBTITULO), mapa.subtitulo, HORIZONTAL_ALIGNMENT_LEFT, rc.size.x - 20.0, TAM_SUBTITULO, Tema.GRIS_CLARO)
+		draw_string(f, rc.position + Vector2(12, 12 + alto_t + TAM_SUBTITULO), mapa.subtitulo, HORIZONTAL_ALIGNMENT_LEFT, ancho, TAM_SUBTITULO, Tema.GRIS_CLARO)
 	_ocupado.append(rc)
 	return rc.end.y
 
@@ -198,7 +234,7 @@ func _ficha(f: Font) -> float:
 	if mapa.ficha.is_empty():
 		return 0.0
 	var h := 14.0 + mapa.ficha.size() * (TAM_FICHA + 6.0)
-	var rc := Rect2(MARGEN, size.y - MARGEN - h, size.x - 2.0 * MARGEN, h)
+	var rc := Rect2(MARGEN, _sz.y - MARGEN - h, _sz.x - 2.0 * MARGEN, h)
 	_caja(rc, Color(Tema.CREMA, 0.94), mapa.color_linea)
 	for i in range(mapa.ficha.size()):
 		var y := rc.position.y + 8.0 + TAM_FICHA + i * (TAM_FICHA + 6.0)
@@ -207,4 +243,4 @@ func _ficha(f: Font) -> float:
 			x += _icono_banos(Rect2(x, y - TAM_FICHA - 1.0, 28.0, 16.0), mapa.banos) + 6.0
 		draw_string(f, Vector2(x, y), mapa.ficha[i], HORIZONTAL_ALIGNMENT_LEFT, rc.end.x - x - 8.0, TAM_FICHA, Tema.TINTA)
 	_ocupado.append(rc)
-	return size.y - rc.position.y + MARGEN
+	return _sz.y - rc.position.y + MARGEN
