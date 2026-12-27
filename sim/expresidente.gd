@@ -214,6 +214,8 @@ func destinos() -> Array[Dictionary]:
 	var st := estado()
 	var res: Array[Dictionary] = []
 	for d in cfg()["destinos"]:
+		if bool(d.get("carrera", false)) and not CarreraMoneda.ofrece(_ref.get_ref() as MotorTurno):
+			continue  # 26-dic-2026: «Buscar otro cargo público» solo donde se puede volver a la Carrera
 		var r: Dictionary = d["requiere"]
 		var falta := ""
 		if float(st["rep"]) < float(r.get("rep", 0.0)):
@@ -252,6 +254,11 @@ func _destino(st: Dictionary, id: String) -> void:
 			b += float(d.get("bono", 0.0))
 	st["bono"] = snappedf(clampf(b, -float(c["legado"]["tope"]), float(c["legado"]["tope"])), 0.01)
 	(_ref.get_ref() as MotorTurno).estado.resultado_final["bono_expres"] = st["bono"]
+
+
+func a_carrera() -> bool:
+	## ¿Elegiste buscar otro cargo público? (la Carrera sigue desde la pantalla del epílogo, FlujoCarrera.desde_moneda).
+	return terminada() and bool(_buscar_destino(String(estado()["destino"])).get("carrera", false))
 
 
 func vuelve() -> bool:
@@ -297,6 +304,8 @@ func epilogo() -> Dictionary:
 			mejor = k
 	var titulos: Dictionary = c["titulos"]
 	var clave := String((st["cierres"] as Dictionary).get(mejor, mejor))
+	if int(st["foco"][mejor]) == 0 and titulos.has(MIRAR):  # 26-dic-2026: solo miraste; antes salía «El expresidente que eligió sucesor»
+		clave = MIRAR
 	var lineas: Array[String] = []
 	for k in CAMINOS:
 		var r := String((st["cierres"] as Dictionary).get(k, ""))
