@@ -1767,7 +1767,7 @@
     },
     {
      "id": "ev_1944_endesa",
-     "fecha": "1944",
+     "fecha": "1943-12",
      "titulo": "ENDESA",
      "descripcion": "La CORFO propone una empresa nacional de electricidad.",
      "categoria": "energia",
@@ -1800,7 +1800,7 @@
        ]
       }
      ],
-     "lo_que_paso": "ENDESA se fundó en 1944.",
+     "lo_que_paso": "ENDESA, filial de la CORFO, se creó en diciembre de 1943 para ejecutar el Plan de Electrificación aprobado en marzo de ese año.",
      "fuente": "mc_corfo",
      "cifras_ilustrativas": true
     },
@@ -1909,7 +1909,7 @@
     "inflacion_fuente": "ipc_wagner_diaz",
     "inflacion_confiabilidad": null,
     "hechos": [
-     "ENDESA fundada en 1944.",
+     "ENDESA fundada en diciembre de 1943.",
      "CORFO descubre petróleo en Magallanes (29-12-1945)."
     ]
    },
@@ -3404,8 +3404,8 @@
        ]
       }
      ],
-     "lo_que_paso": "Se creó la cédula única y se derogó la ley en 1958; el PC volvió a la legalidad.",
-     "fuente": "bcn_bio_ibanez",
+     "lo_que_paso": "Se creó la cédula única y la Ley 12.927 (agosto de 1958) derogó la Ley 8.987 de Defensa de la Democracia; el PC volvió a la legalidad.",
+     "fuente": "bcn_congreso_1925_1973",
      "cifras_ilustrativas": true
     }
    ],
@@ -3744,6 +3744,14 @@
    "url": "https://en.wikipedia.org/wiki/Alfredo_Duhalde",
    "consultado": "2026-12-22",
    "tipo": "secundaria"
+  },
+  {
+   "id": "bcn_congreso_1925_1973",
+   "institucion": "Biblioteca del Congreso Nacional (BCN)",
+   "titulo": "El Congreso Nacional y sus edificios: historia 1925-1973",
+   "url": "https://www.bcn.cl/historiapolitica/congreso_nacional/historia?periodo=1925-1973",
+   "consultado": "2026-12-27",
+   "tipo": "primaria"
   },
   {
    "id": "dh_mc_ranquil",

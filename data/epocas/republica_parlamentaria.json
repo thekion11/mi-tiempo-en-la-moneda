@@ -920,7 +920,7 @@
        ]
       }
      ],
-     "lo_que_paso": "Se inició el alcantarillado de Santiago, se construyó Peñuelas y se ampliaron los tranvías.",
+     "lo_que_paso": "Se preparó el alcantarillado de Santiago, cuyas obras empezaron en 1905; se construyó Peñuelas y se ampliaron los tranvías.",
      "fuente": "bcn_errazuriz_echaurren",
      "cifras_ilustrativas": true
     },
@@ -2322,7 +2322,7 @@
     "inflacion_fuente": "ipc_wagner_diaz",
     "inflacion_confiabilidad": null,
     "hechos": [
-     "Inauguraciones del Centenario: Palacio de Bellas Artes, Estación Mapocho, alcantarillado y alumbrado público de Santiago."
+     "Obras del Centenario: Palacio de Bellas Artes, alcantarillado y alumbrado público de Santiago; la Estación Mapocho se terminó después, en 1912."
     ]
    },
    "fuentes": [
@@ -2731,6 +2731,45 @@
      "cifras_ilustrativas": true
     },
     {
+     "id": "ev_1915_ley_silla",
+     "fecha": "1914-12-07",
+     "titulo": "Ley de la silla",
+     "descripcion": "Empleados de comercio piden derecho a sentarse durante la jornada.",
+     "categoria": "social",
+     "tipo": "ley",
+     "opciones": [
+      {
+       "texto": "Aprobarla",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": 2
+        },
+        {
+         "ind": "capital",
+         "delta": -1
+        }
+       ]
+      },
+      {
+       "texto": "Rechazarla",
+       "efectos": [
+        {
+         "ind": "rival",
+         "delta": 1
+        },
+        {
+         "ind": "aprobacion",
+         "delta": -1
+        }
+       ]
+      }
+     ],
+     "lo_que_paso": "Se dictó la Ley 2.951, «ley de la silla»: promulgada el 25 de noviembre y publicada el 7 de diciembre de 1914.",
+     "fuente": "bcn_ley_2951",
+     "cifras_ilustrativas": true
+    },
+    {
      "id": "ev_1914_atentado_silva_renard",
      "fecha": "1914-12-14",
      "titulo": "Atentado contra Silva Renard",
@@ -2767,45 +2806,6 @@
      ],
      "lo_que_paso": "Antonio Ramón Ramón atacó a Silva Renard el 14 de diciembre de 1914; el general sobrevivió.",
      "fuente": "memoria_chilena_santa_maria_iquique",
-     "cifras_ilustrativas": true
-    },
-    {
-     "id": "ev_1915_ley_silla",
-     "fecha": "1915",
-     "titulo": "Ley de la silla",
-     "descripcion": "Empleados de comercio piden derecho a sentarse durante la jornada.",
-     "categoria": "social",
-     "tipo": "ley",
-     "opciones": [
-      {
-       "texto": "Aprobarla",
-       "efectos": [
-        {
-         "ind": "aprobacion",
-         "delta": 2
-        },
-        {
-         "ind": "capital",
-         "delta": -1
-        }
-       ]
-      },
-      {
-       "texto": "Rechazarla",
-       "efectos": [
-        {
-         "ind": "rival",
-         "delta": 1
-        },
-        {
-         "ind": "aprobacion",
-         "delta": -1
-        }
-       ]
-      }
-     ],
-     "lo_que_paso": "Memoria Chilena fecha la ley de la silla en 1915 (la BCN la ubica en 1904; ver dudas).",
-     "fuente": "memoria_chilena_cuestion_social",
      "cifras_ilustrativas": true
     },
     {
@@ -4447,6 +4447,14 @@
    "url": "https://www.diarioestrategia.cl/texto-diario/mostrar/5006626/100-anos-impuesto-renta",
    "consultado": "2026-12-22",
    "tipo": "secundaria"
+  },
+  {
+   "id": "bcn_ley_2951",
+   "institucion": "Biblioteca del Congreso Nacional (Ley Chile)",
+   "titulo": "Ley 2.951 (ley de la silla), publicada el 07-dic-1914",
+   "url": "https://www.bcn.cl/leychile/navegar?idNorma=23621",
+   "consultado": "2026-12-27",
+   "tipo": "primaria"
   },
   {
    "id": "dh_biobio_forrahue",
