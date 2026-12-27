@@ -16,7 +16,9 @@ static var _previa_clave: String = ""  # la vista anterior (otro tamaño): ver p
 static var _previa: Dictionary = {}
 const COLOR_PROPIA := Color("#00A99D")  # líneas creadas por el jugador (P1, P2…): distinto de todas las reales
 static var propias: Array = []  # estado.lineas_jugador de la partida abierta (las pantallas lo asignan antes de dibujar)
+static var por_tramo: Array = []  # ids de las que ya abrieron su primer tramo y siguen en obras (RedCrecimiento.con_tramo)
 static var fecha_iso: String = "2026-03-11"  # fecha de la partida (la fija cada pantalla que dibuja el mapa)
+static var aperturas: Dictionary = {}  # {id: AAAA-MM-DD} de las líneas reales en esta partida (LineasReales.aperturas): la carta las adelanta
 static var ocultas: Dictionary = {}  # ids de líneas de Metro ocultas (se comparte entre los mapas de la partida)
 
 
@@ -31,7 +33,7 @@ static func datos() -> Dictionary:
 
 static func abierta(l: Dictionary) -> bool:
 	## Una línea futura se dibuja continua si la fecha de la partida ya pasó su apertura estimada; las reales siempre.
-	return not bool(l.get("futuro", false)) or fecha_iso >= String(l["apertura_fecha"])
+	return not bool(l.get("futuro", false)) or fecha_iso >= String(aperturas.get(String(l.get("id", "")), l["apertura_fecha"]))
 
 
 static func edificios_total() -> int:

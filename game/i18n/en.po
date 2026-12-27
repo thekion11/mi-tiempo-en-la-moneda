@@ -21441,3 +21441,15 @@ msgstr "That setback is already settled: the works are on their schedule."
 
 msgid "La obra está detenida por un imprevisto: resuélvelo o espera a que se retome para acelerarla."
 msgstr "The works are stopped by a setback: settle it or wait until they resume to speed them up."
+
+msgid "adelantada a %s"
+msgstr "brought forward to %s"
+
+msgid "%s abrirá el %s."
+msgstr "%s will open on %s."
+
+msgid "%s · abre el %s"
+msgstr "%s · opens on %s"
+
+msgid "con su primer tramo abierto"
+msgstr "first section open"
