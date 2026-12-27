@@ -51,13 +51,14 @@ static func saltar(m: MotorTurno) -> int:
 	## Lo llama MotorMandato.cerrar_oposicion: calcula el salto y, si lo hay, deja el aviso de los años que pasan para la primera semana de
 	## la campaña ({ciclo, anios, anio} en extra.salto_aviso). Devuelve los días del salto.
 	var d := salto(m)
-	if d > 0:
+	var real := d - PreviaCiclos.semanas_de_la_oposicion(m) * m.estado.dias_por_turno  # 27-dic: las semanas que la etapa previa tomó de la oposición no son un salto
+	if real > 0:
 		var e := m.estado
 		var cal: Dictionary = m.catalogo_leyes["calendario"]
 		var parte := Time.get_unix_time_from_datetime_string(String(cal["fecha_inicio_mandato"]) + "T00:00:00") + float(e.dias_carrera + m.mandato.e_dias_oposicion() + d) * _DIA
 		var dias_campana := int(m.catalogo_leyes["hemiciclo"]["semanas_campana"]) * e.dias_por_turno
 		var anio := int(Time.get_datetime_dict_from_unix_time(int(parte + float(dias_campana) * _DIA))["year"])
-		e.extra["salto_aviso"] = {"ciclo": e.ciclo + 1, "anios": maxi(1, roundi(float(d) / float(m.catalogo_leyes["sucesion"]["dias_por_anio"]))), "anio": anio}
+		e.extra["salto_aviso"] = {"ciclo": e.ciclo + 1, "anios": maxi(1, roundi(float(real) / float(m.catalogo_leyes["sucesion"]["dias_por_anio"]))), "anio": anio}
 	return d
 
 

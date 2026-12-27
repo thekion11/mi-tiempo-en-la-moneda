@@ -19,15 +19,19 @@ static func cfg(m: MotorTurno) -> Dictionary:
 	return (m.catalogo_leyes.get("etapa_previa", {}) as Dictionary).get("ciclos", {})
 
 
-static func al_continuar(m: MotorTurno, con_previa: bool) -> void:
-	## Lo llama MotorMandato.continuar_carrera: con la regla nueva, la oposición que se abre cerrará con una etapa previa corta.
-	if con_previa:
+static func al_continuar(m: MotorTurno, con_fecha: bool, con_previa: bool) -> void:
+	## Lo llama MotorMandato.continuar_carrera: registra la entrada «continuar» (con «fecha» y, con la regla nueva, «previa») y, con la regla
+	## nueva, deja dicho que la oposición que se abre cerrará con una etapa previa corta.
+	var pv := con_fecha and con_previa and bool(cfg(m).get("activo", false))
+	m.estado.registrar_entrada("continuar", ({"fecha": true, "previa": true} if pv else {"fecha": true}) if con_fecha else {})
+	if pv:
 		m.estado.extra[CLAVE] = true
 
 
 static func activa(m: MotorTurno) -> bool:
 	## ¿Esta carrera abre etapa previa antes de cada campaña? (la entrada «continuar» llevó «previa» y los datos la tienen activa).
-	return bool(m.estado.extra.get(CLAVE, false)) and bool(cfg(m).get("activo", false)) and bool(m.catalogo_leyes.get("etapa_previa", {}).get("activo", false))
+	return bool(m.estado.extra.get(CLAVE, false)) and bool(cfg(m).get("activo", false)) and bool(m.catalogo_leyes.get("etapa_previa", {}).get("activo", false)) \
+			and not m.legal.sin_congreso() and bool(m.catalogo_leyes.get("congreso_electo", {}).get("activo", false))  # sin Congreso elegido no hay listas que inscribir
 
 
 static func semanas_antes(m: MotorTurno, dias_libres: int) -> int:
@@ -48,7 +52,7 @@ static func semanas_de_la_oposicion(m: MotorTurno) -> int:
 
 static func semanas_oposicion(m: MotorTurno) -> int:
 	## Semanas que se juegan de oposición: las elegidas, menos las que pasan a la etapa previa corta.
-	return m.oposicion.semanas() - semanas_de_la_oposicion(m)
+	return maxi(m.oposicion.semanas() - semanas_de_la_oposicion(m), int(m.catalogo_leyes.get("oposicion_activa", {}).get("semanas_para_elegir_duracion", 1)) + 1)
 
 
 static func abrir_campana(m: MotorTurno, dias_oposicion: int, salto: int) -> void:

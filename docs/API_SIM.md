@@ -2620,7 +2620,7 @@
 ## `PreviaCiclos` (`sim/previa_ciclos.gd`)
 
 - `static cfg(m: MotorTurno) -> Dictionary` — Sección leyes.json › etapa_previa › ciclos ({} si no existe).
-- `static al_continuar(m: MotorTurno, con_previa: bool) -> void` — Lo llama MotorMandato.continuar_carrera: con la regla nueva, la oposición que se abre cerrará con una etapa previa corta.
+- `static al_continuar(m: MotorTurno, con_fecha: bool, con_previa: bool) -> void` — Lo llama MotorMandato.continuar_carrera: registra la entrada «continuar» (con «fecha» y, con la regla nueva, «previa») y, con la regla
 - `static activa(m: MotorTurno) -> bool` — ¿Esta carrera abre etapa previa antes de cada campaña? (la entrada «continuar» llevó «previa» y los datos la tienen activa).
 - `static semanas_antes(m: MotorTurno, dias_libres: int) -> int` — Semanas de etapa previa que caben en los días que faltan para la campaña (0 = sin etapa previa).
 - `static semanas_de_la_oposicion(m: MotorTurno) -> int` — Semanas que la etapa previa corta toma del final de la oposición porque el salto de calendario no las cubre (0 sin la regla nueva).

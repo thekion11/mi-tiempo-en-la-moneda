@@ -118,7 +118,8 @@ func _init() -> void:
 	while m2.estado.etapa == "oposicion" and semanas < 80:
 		m2.terminar_turno()
 		semanas += 1
-	var tras_opo := m2.estado.etapa in ["campana", "previa"] or bool(m2.estado.resultado_final.get("primarias", false))  # §R13: o se perdieron las primarias internas
+	_check(a_previa == 0, "tras una derrota el salto a la elección siguiente cubre la etapa previa corta: la oposición no se acorta (%d)" % a_previa)
+	var tras_opo := m2.estado.etapa == "previa" or bool(m2.estado.resultado_final.get("primarias", false))  # 27-dic: etapa previa corta; §R13: o se perdieron las primarias
 	_check(semanas == int(cfg["duraciones"]["larga"]["semanas"]) - a_previa and tras_opo, "la oposición larga dura %d semanas y después vienen las primarias y la campaña (%d)" % [int(cfg["duraciones"]["larga"]["semanas"]), semanas])
 	_check(String(m2.oposicion.actuar("criticar", "economia").get("razon", "")) == "opo_fuera_de_etapa" and m2.oposicion.multiplicador(carta, {"ind": "rival"}) == 1.0, "en campaña no hay acciones de oposición ni multiplicadores")
 	m2.cerrar()

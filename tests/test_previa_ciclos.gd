@@ -115,12 +115,17 @@ func _init() -> void:
 		if String(sf["ciclo1"]) == "oposicion" and String(sf["etapa_tras_oposicion"]) == "previa":
 			_check(int(sf["a_previa"]) == int(cfg["semanas"]) and int(sf["semanas_oposicion"]) == int(sf0["semanas_oposicion"]) - int(cfg["semanas"]), "%d: sin salto, la oposición dura %d semanas menos (%d contra %d)" % [semilla, int(cfg["semanas"]), sf["semanas_oposicion"], sf0["semanas_oposicion"]])
 			_check(String(sf["fecha_campana"]) == String(sf0["fecha_campana"]), "%d: sin salto, la campaña parte el mismo día (%s / %s)" % [semilla, sf["fecha_campana"], sf0["fecha_campana"]])
-		else:
-			_check(String(sf["etapa_tras_oposicion"]) != "campana", "%d: sin salto igual hay etapa previa corta (%s)" % [semilla, sf["etapa_tras_oposicion"]])
+			_check(not (sf["m"] as MotorTurno).estado.extra.has("salto_aviso"), "%d: sin salto no hay aviso de años que pasaron (las semanas de la etapa previa no son un salto)" % semilla)
+		elif String(sf["ciclo1"]) == "oposicion" and String(sf["etapa_tras_oposicion"]) != "derrota_electoral":  # perder las primarias no prueba esto
+			_check(false, "%d: sin salto igual hay etapa previa corta (%s)" % [semilla, sf["etapa_tras_oposicion"]])
 		var m: MotorTurno = con["m"]
 		var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(Datos.huella(datos))))
 		var rep := Partida.reproducir(datos, g)
 		_check(rep != null and rep.estado.calcular_huella() == m.estado.calcular_huella(), "%d: el replay con la etapa previa corta es idéntico" % semilla)
+		var ms: MotorTurno = sin["m"]  # guardado con la entrada «continuar» de antes (sin «previa»): se reproduce sin etapa corta
+		var gs: Dictionary = JSON.parse_string(JSON.stringify(ms.estado.exportar_guardado(Datos.huella(datos))))
+		var reps := Partida.reproducir(datos, gs)
+		_check(reps != null and reps.estado.calcular_huella() == ms.estado.calcular_huella() and reps.estado.etapa == "campana", "%d: el replay de un guardado sin «previa» es idéntico y sin etapa corta" % semilla)
 		if hechos >= 2:
 			break
 	_check(hechos >= 1, "al menos una semilla llega a la oposición")

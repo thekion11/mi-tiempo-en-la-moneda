@@ -190,7 +190,8 @@ func continuar_carrera(con_fecha: bool = true, con_previa: bool = true) -> Dicti
 		return {"ok": false, "razon": "periodo_en_curso"}
 	var previa := e.etapa
 	var postula := previa == "fin_mandato" and (_ref.get_ref() as MotorTurno).mod.reeleccion.permite_postular(); (_ref.get_ref() as MotorTurno).mod.reeleccion.al_continuar(previa)  # §R19: racha y tope
-	var pv := con_fecha and con_previa and bool(PreviaCiclos.cfg(_ref.get_ref()).get("activo", false)); e.registrar_entrada("continuar", ({"fecha": true, "previa": true} if pv else {"fecha": true}) if con_fecha else {}); SucesionCarrera.al_continuar(_ref.get_ref(), con_fecha); PreviaCiclos.al_continuar(_ref.get_ref(), pv)  # §R22: sucesor y fecha; 27-dic: etapa previa en cada campaña
+	PreviaCiclos.al_continuar(_ref.get_ref(), con_fecha, con_previa)  # entrada «continuar» (27-dic: con «previa», etapa previa corta en cada campaña)
+	SucesionCarrera.al_continuar(_ref.get_ref(), con_fecha)  # §R22: sucesor y fecha
 	ActaLegado.guardar(_ref.get_ref() as MotorTurno)  # §R15: «El Chile que dejaste» (antes de cerrar el periodo: lee el estado final)
 	e.carrera.append(Expresidente.entrada_carrera(e, previa))  # §R21: con lo que sumó o restó la etapa de expresidente, si la jugaste
 	if previa == "derrota_electoral":
@@ -259,7 +260,7 @@ func cerrar_oposicion() -> void:
 		var pr := PrimariasPartido.resolver(_m)
 		if not bool(pr["gana"]):
 			var e := _m.estado
-			e.dias_carrera += e_dias_oposicion()  # continuar_carrera no suma días tras una derrota: los de esta oposición se suman aquí
+			e.dias_carrera += e_dias_oposicion() + PreviaCiclos.semanas_de_la_oposicion(_m) * e.dias_por_turno  # continuar_carrera no suma días tras una derrota: los de esta oposición (y las semanas que iban a la etapa previa) se suman aquí
 			e.ultima_eleccion = {"primarias": true, "umbral": float(pr["umbral"]), "voto_final": float(pr["voto"]), "retador": String(pr["retador"])}
 			e.etapa = "derrota_electoral"
 			e.resultado_final = {"motivo": "derrota_electoral", "primarias": true, "voto_final": float(pr["voto"]), "puntaje": 0}
