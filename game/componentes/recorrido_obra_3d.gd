@@ -85,7 +85,7 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 	var otras: Array[Vector3] = _metro_cerca.duplicate()
 	for pv in previas:
 		otras.append_array(_linea_quieta(pv["linea"], pv["color"]))
-	var alto := ALTO_VIADUCTO if elevada else 0.42  # sobre las líneas existentes (0,2 con su grosor) con holgura
+	var alto := ALTO_VIADUCTO if elevada else 0.55  # sobre las líneas existentes (0,2) y sus estaciones (hasta 0,44)
 	_altura = ALTURA_VUELO * (0.5 if elevada else 1.0)  # el viaducto se ve de más cerca y más de lado, para que se noten los pilares
 	var partes := RecorridoTrazado.sin_ida_y_vuelta(traz)
 	var base: Array[Vector3] = []
@@ -198,7 +198,7 @@ func _linea_quieta(linea: Dictionary, color: Color) -> Array[Vector3]:
 	var est: Array[Vector3] = []
 	for p in linea.get("estaciones", []):
 		est.append(_pos(p, 0.38))
-	_trazado_nodo.add_child(_discos(est, 0.42 * _lod, 0.2 * _lod, _material(Tema.CREMA)))
+	_trazado_nodo.add_child(_discos(est, 0.42 * _lod, 0.12, _material(Tema.CREMA)))  # hasta 0,44: bajo la línea nueva
 	if not pts.is_empty():
 		rotulos.append({"p": pts[pts.size() / 2], "texto": String(linea.get("nombre", "")), "tipo": "previa", "color": color, "visible": true})
 	return pts

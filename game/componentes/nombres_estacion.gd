@@ -11,6 +11,8 @@ const RADIO_ESTACION_M := 2600.0
 const COMBINA_M := 300.0  # una estación nueva a menos de esto de una existente es combinación y toma su nombre (pasillo de combinación)
 const RADIO_COMUNA_M := 3500.0  # sin lugar ni estación cerca, el nombre de la comuna si su centro queda a menos de esto
 const LARGO_MAX := 22  # largo de un nombre sugerido, antes del número que lo desambigua
+const LARGO_COMBINACION := 26  # el nombre de una estación existente no se corta (el juego guarda hasta 26)
+const ARTICULOS := ["de", "del", "la", "las", "los", "el"]
 
 
 static func metros(a: Array, b: Array) -> float:
@@ -49,15 +51,16 @@ static func sugerir(posiciones: Array) -> Array[String]:
 			var mejor_s := RADIO_ESTACION_M
 			for e in d.get("estaciones", []):
 				var ds := metros(p, e["p"])
-				if ds < mejor_s:
+				var punto := _cardinal(e["p"], p)
+				var cand := "%s %s" % [_acortar(String(e["n"]), LARGO_MAX - punto.length() - 1), punto]  # se acorta el nombre, no el punto
+				if ds < mejor_s and not reales.has(cand):  # «Ñuble Poniente» ya es otra estación: no se repite lejos de ella
 					mejor_s = ds
-					var punto := _cardinal(e["p"], p)
-					base = "%s %s" % [_acortar(String(e["n"]), LARGO_MAX - punto.length() - 1), punto]  # se acorta el nombre, no el punto
+					base = cand
 		if base == "" and not reales.has(_comuna(p)):  # la comuna, si no es también el nombre de una estación lejana (Pudahuel)
 			base = _comuna(p)
 		if base == "":
 			base = Idioma.t("Estación %d") % (k + 1)
-		base = base.left(LARGO_MAX)  # deja sitio para el número que desambigua
+		base = _acortar(base, LARGO_COMBINACION) if not comb.is_empty() else base.left(LARGO_MAX)  # una combinación, en palabras enteras
 		var nombre := base
 		var n := 2
 		while usados.has(nombre):
@@ -83,8 +86,12 @@ static func combina_con(p: Array) -> Array:
 static func _acortar(nombre: String, largo: int) -> String:
 	## «Hernando de Magallanes» en 12 letras: «Magallanes» (se quitan palabras del principio, no se corta una palabra).
 	var palabras := nombre.split(" ", false)
+	var quitadas := 0
 	while palabras.size() > 1 and " ".join(palabras).length() > largo:
 		palabras.remove_at(0)
+		quitadas += 1
+	while quitadas > 0 and palabras.size() > 1 and ARTICULOS.has(palabras[0].to_lower()):
+		palabras.remove_at(0)  # sin dejar un «de» o «la» suelto al principio («La Florida» entera sí lo conserva)
 	return " ".join(palabras).left(largo)
 
 

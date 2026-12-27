@@ -8,21 +8,17 @@ extends SceneTree
 ## Imprime por escena: distancia de cada estación al trazado dibujado y giro máximo de la cámara (grados por segundo).
 ## Luego: ffmpeg -framerate 25 -i /tmp/recorrido/%04d.png -pix_fmt yuv420p muestra.mp4
 
-const NOMBRES_LARGOS := ["Hospital Clínico Universidad de Chile", "Plaza de la Ciudadanía y Barrio Cívico", "Parque Bicentenario de la Infancia",
-	"Estación Intermodal Lo Valledor Norte", "Universidad Metropolitana de Ciencias de la Educación"]
 const ESCENAS := {
 	"norte_a": {"prop": "prop_metro_norte", "var": "A", "linea": "Línea Independencia", "banos": 0, "color": 0, "fecha": "2027-09-01"},
 	"norte_b": {"prop": "prop_metro_norte", "var": "B", "linea": "Viaducto Recoleta", "banos": 1, "color": 0, "fecha": "2027-09-01"},
 	"norte_propio": {"prop": "prop_metro_norte", "var": "A", "linea": "Línea Bellavista", "banos": 2, "color": 0, "fecha": "2027-09-01",
-		"propias": [[0.5340, 0.2810], [0.5180, 0.2150], [0.5030, 0.1500], [0.4920, 0.0900], [0.4800, 0.0350]],
-		"estaciones": ["Baquedano", "Bellavista", "Dominica", "Santa María", "Vespucio Norte"]},
+		"propias": [[0.5340, 0.2810], [0.5180, 0.2150], [0.5030, 0.1500], [0.4920, 0.0900], [0.4800, 0.0350]]},
 	"sur_a": {"prop": "prop_metro_suroriente", "var": "A", "linea": "Línea Suroriente", "banos": 2, "color": 2, "fecha": "2028-03-01"},
 	"sur_b": {"prop": "prop_metro_suroriente", "var": "B", "linea": "Viaducto Vicuña Mackenna", "banos": 0, "color": 2, "fecha": "2028-03-01"},
 	"sur_c": {"prop": "prop_metro_suroriente", "var": "C", "linea": "Sur", "banos": 1, "color": 2, "fecha": "2028-03-01",
 		"estaciones": ["A", "B", "C", "D", "E"]},
 	"sur_propio": {"prop": "prop_metro_suroriente", "var": "A", "linea": "Línea Libertador Bernardo O'Higgins del Bicentenario", "banos": 2,
-		"color": 3, "fecha": "2029-12-20", "propias": [[0.5340, 0.2810], [0.5700, 0.3600], [0.6100, 0.4700], [0.6600, 0.5900], [0.7200, 0.7500]],
-		"estaciones": NOMBRES_LARGOS},
+		"color": 3, "fecha": "2029-12-20", "propias": [[0.5340, 0.2810], [0.5700, 0.3600], [0.6100, 0.4700], [0.6600, 0.5900], [0.7200, 0.7500]]},
 	"tren": {"prop": "prop_tren_valparaiso", "var": "A", "linea": "Tren Santiago–Valparaíso", "banos": 2, "color": 4, "fecha": "2029-01-01"},
 	"tren_bus": {"prop": "prop_tren_valparaiso", "var": "C", "linea": "Bus rápido a Valparaíso", "banos": 0, "color": 4, "fecha": "2029-01-01"},
 	"buses": {"prop": "prop_buses_maipu", "var": "A", "linea": "Corredor Pajaritos", "banos": 0, "color": 5, "fecha": "2027-06-01"},

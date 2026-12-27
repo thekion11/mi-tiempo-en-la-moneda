@@ -110,8 +110,8 @@ func _draw() -> void:
 	if mapa.detalle_cercano:
 		var nuevas := {}
 		for r in mapa.rotulos:
-			if r["tipo"] == "estacion":
-				nuevas[r["texto"]] = true  # una combinación ya lleva el nombre de la estación existente
+			if r["tipo"] == "estacion" and r["visible"]:
+				nuevas[r["texto"]] = true  # una combinación ya lleva el nombre de la estación existente (cuando la línea llega)
 		for r in mapa.rotulos:
 			if r["visible"] and r["tipo"] in ["existente", "lugar"] and not nuevas.has(r["texto"]):
 				_detalle(f, r, zona)

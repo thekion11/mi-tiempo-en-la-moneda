@@ -173,8 +173,8 @@ func _metro_existente(d: Dictionary) -> void:
 		if _en_ventana(l["p"]):
 			rotulos.append({"p": _pos(l["p"], 0.05), "texto": String(l["n"]), "tipo": "lugar", "color": Tema.GRIS_CLARO, "visible": true})
 	_est_existentes = est
-	_escena.add_child(_discos(est, 0.34 * _lod, 0.16 * _lod, _material(Tema.GRIS_CLARO)))  # borde oscuro, como en el video
-	_escena.add_child(_discos(est, 0.27 * _lod, 0.2 * _lod, _material(Tema.CREMA)))
+	_escena.add_child(_discos(est, 0.34 * _lod, 0.16, _material(Tema.GRIS_CLARO)))  # alto fijo (hasta 0,38): no asoman sobre la línea nueva  # borde oscuro, como en el video
+	_escena.add_child(_discos(est, 0.27 * _lod, 0.2, _material(Tema.CREMA)))
 	var bb: Array = d.get("bbox", [-70.8, -33.57, -70.52, -33.38])
 	for c in RecorridoTrazado.COMUNAS:
 		var q := [(float(c[2]) - float(bb[0])) / (float(bb[2]) - float(bb[0])), (float(bb[3]) - float(c[1])) / (float(bb[3]) - float(bb[1]))]

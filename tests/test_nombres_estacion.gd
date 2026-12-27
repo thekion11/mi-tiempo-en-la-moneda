@@ -40,8 +40,30 @@ func _correr() -> void:
 				n += 1
 			await _combinaciones(p, v, pos, nombres)
 	_check(n >= 60, "se revisaron %d estaciones de las variantes" % n)
+	_cada_estacion(d)
 	print("NOMBRES DE ESTACIÓN OK" if _fallos == 0 else "NOMBRES DE ESTACIÓN: %d fallos" % _fallos)
 	quit(0 if _fallos == 0 else 1)
+
+
+func _cada_estacion(d: Dictionary) -> void:
+	## Sobre cada estación real (combinación) el nombre va entero, aunque sea largo; a 600 m al poniente, al oriente y al sur, el
+	## nombre calza y no empieza con un artículo suelto («de Magallanes Poniente»).
+	for e in d["estaciones"]:
+		var en := NombresEstacion.sugerir([e["p"]])
+		_check(en[0] == String(e["n"]) or (String(e["n"]).length() > NombresEstacion.LARGO_COMBINACION and String(e["n"]).ends_with(" " + en[0])),
+				"sobre la estación %s se sugiere «%s»" % [e["n"], en[0]])
+		for dx in [Vector2(-600, 0), Vector2(600, 0), Vector2(0, 600)]:
+			var q := [float(e["p"][0]) + dx.x / NombresEstacion.M_ANCHO, float(e["p"][1]) + dx.y / NombresEstacion.M_ALTO]
+			var nombre := NombresEstacion.sugerir([q])[0]
+			_nombre(d, "a 600 m de %s" % e["n"], q, nombre)
+			if NombresEstacion.ARTICULOS.has(nombre.get_slice(" ", 0).to_lower()):  # vale si un nombre real empieza igual («Los Héroes Sur»)
+				var sin_punto := nombre
+				for pt in PUNTOS:
+					sin_punto = sin_punto.trim_suffix(" " + String(pt))
+				var de_verdad := false
+				for x in d["estaciones"] + d["lugares"]:
+					de_verdad = de_verdad or String(x["n"]).begins_with(sin_punto)
+				_check(de_verdad, "«%s» empieza con un artículo suelto" % nombre)
 
 
 func _plano(d: Dictionary, latlon: Array) -> Array:
