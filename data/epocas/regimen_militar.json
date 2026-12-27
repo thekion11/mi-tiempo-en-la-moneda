@@ -10,7 +10,7 @@
  "resumen": "Tras el golpe del 11 de septiembre de 1973, una Junta de las cuatro ramas armadas asumió el poder y Augusto Pinochet concentró el ejecutivo. Sin Congreso, la Junta legisló por decretos leyes, aplicó un programa económico de libre mercado y dictó la Constitución de 1980. Las violaciones de derechos humanos están documentadas por los informes Rettig y Valech. El período cerró con la derrota del Sí en 1988 y la elección de 1989.",
  "regimen": {
   "tipo": "regimen_militar",
-  "constitucion": "Constitución de 1925 suspendida; actas constitucionales; Constitución de 1980 desde el 11-mar-1981",
+  "constitucion": "Constitución de 1925 modificada por decretos leyes y actas constitucionales; Constitución de 1980 desde el 11-mar-1981",
   "legislativo": "Junta de Gobierno (comandantes en jefe de Ejército, Armada y FACh, y general director de Carabineros) con comisiones legislativas",
   "escanos_total_senado": null,
   "escanos_total_camara": null
@@ -1464,7 +1464,7 @@
        ]
       }
      ],
-     "lo_que_paso": "Se crearon las AFP en noviembre de 1980; también se municipalizó la educación (enero 1980) y se crearon las Isapres (1981).",
+     "lo_que_paso": "Se crearon las AFP en noviembre de 1980; también se dictó la norma que traspasó la educación a los municipios (junio de 1980) y se crearon las Isapres (1981).",
      "fuente": "bcn_periodo_1973_1990",
      "cifras_ilustrativas": true
     },

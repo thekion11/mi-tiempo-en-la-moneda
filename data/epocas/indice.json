@@ -751,7 +751,7 @@
    "nota": "Copia de tools/epocas_cartas.json (clasificación con su método y razón; ver ese archivo). «desde»: primer año en que la carta tiene sentido; Epoca.a_escenario la quita de los gobiernos que empiezan antes (campo «quitar_cartas» del escenario), junto con las que se desbloquean con un evento que se quita, y deja las necesarias para el piso del mazo (EscenarioCartas.reservar). Las cartas que no están aquí son atemporales.",
    "desde": {
     "viv_acelerar": 1953,
-    "com_metro_suroriente": 1975,
+    "com_metro_suroriente": 1968,
     "ene_reforma_quorum": 2008,
     "hac_regla_fiscal": 2006,
     "hac_ajuste_gasto": 1833,
@@ -804,7 +804,7 @@
     "pol_gira": 1990,
     "des_gobernadores": 2021,
     "com_buses_maipu": 1990,
-    "com_metro_norte": 1975,
+    "com_metro_norte": 1968,
     "com_tranvia_oriente": 1990,
     "estado_empresa_litio": 1990,
     "estado_empresa_farmacias": 1990,
@@ -3231,7 +3231,7 @@
         "delta": 1
        }
       ],
-      "dato_real": "Las crecidas del Mapocho dañaron Santiago muchas veces; los tajamares de cal y ladrillo se terminaron a fines del siglo XVIII bajo Ambrosio O'Higgins.",
+      "dato_real": "Las crecidas del Mapocho dañaron Santiago muchas veces; los tajamares de cal y ladrillo diseñados por Toesca se empezaron en 1791, con Ambrosio O'Higgins, y se terminaron hacia 1805.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores Ilustrados"
      }
     },
@@ -3276,7 +3276,7 @@
         }
        ]
       },
-      "dato_real": "El camino carretero de Santiago a Valparaíso, por las cuestas de Lo Prado y Zapata, se terminó en 1797 bajo el gobierno de Ambrosio O'Higgins.",
+      "dato_real": "El nuevo camino carretero de Santiago a Valparaíso, por las cuestas de Lo Prado y Zapata, se trazó bajo Ambrosio O'Higgins y quedó en uso hacia 1797.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): Gobernadores Ilustrados"
      }
     },
@@ -3958,7 +3958,7 @@
        "ley": "ley_simple",
        "quorum": "ley_simple"
       },
-      "dato_real": "El 15 de octubre de 1811 el Congreso declaró libres a los hijos de esclavos nacidos en Chile; la esclavitud se abolió por completo en 1823.",
+      "dato_real": "En octubre de 1811 el Congreso declaró libres a los hijos de esclavos nacidos en Chile (aprobada el 11 y promulgada el 15); la esclavitud se abolió por completo en 1823.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): Primer Congreso Nacional"
      }
     },
@@ -4507,7 +4507,7 @@
      }
     },
     {
-     "desde": 1850,
+     "desde": 1852,
      "hasta": 1891,
      "carta": {
       "id": "esc_c_rep_telegrafo",
@@ -4536,7 +4536,7 @@
        }
       ],
       "dato_real": "La primera línea telegráfica de Chile, entre Santiago y Valparaíso, empezó a funcionar en 1852; en las décadas siguientes cubrió el territorio.",
-      "fuente": "Memoria Chilena (Biblioteca Nacional): Ferrocarril Caldera-Copiapó"
+      "fuente": "Memoria Chilena (Biblioteca Nacional): w3-article-94641 (en 1852 se unió telegráficamente a Valparaíso y Santiago vía Casablanca)"
      }
     },
     {
@@ -4767,7 +4767,7 @@
         "delta": 1
        }
       ],
-      "dato_real": "Como intendente de Santiago (1872-1875), Benjamín Vicuña Mackenna transformó el cerro Santa Lucía en paseo, trazó el Camino de Cintura y canalizó el Mapocho.",
+      "dato_real": "Como intendente de Santiago (1872-1875), Benjamín Vicuña Mackenna transformó el cerro Santa Lucía en paseo, trazó el Camino de Cintura y proyectó canalizar el Mapocho; la obra se hizo entre 1888 y 1891.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): Estado Oligárquico"
      }
     },
@@ -5167,7 +5167,7 @@
         "delta": -1
        }
       ],
-      "dato_real": "La Ley de Comuna Autónoma del 22 de diciembre de 1891 entregó a las municipalidades la policía de seguridad, la higiene y la organización de las elecciones.",
+      "dato_real": "La Ley de Comuna Autónoma del 24 de diciembre de 1891 entregó a las municipalidades la policía de seguridad, la higiene y la organización de las elecciones.",
       "fuente": "BCN, Historia Política Legislativa: Periodo 1891-1925"
      }
     },
@@ -5391,7 +5391,7 @@
      }
     },
     {
-     "desde": 1900,
+     "desde": 1910,
      "hasta": 1932,
      "carta": {
       "id": "esc_c_par_puerto",
@@ -5985,7 +5985,7 @@
         }
        ]
       },
-      "dato_real": "La CORFO se creó en 1939 por la Ley 6.334, tras el terremoto de Chillán; de ella nacieron ENDESA (1944), ENAP (1950) y la siderúrgica de Huachipato (1950).",
+      "dato_real": "La CORFO se creó en 1939 por la Ley 6.334, tras el terremoto de Chillán; de ella nacieron ENDESA (1943), ENAP (1950) y la siderúrgica de Huachipato (1950).",
       "fuente": "Memoria Chilena (Biblioteca Nacional): Corporación de Fomento a la Producción (1939-1952)"
      }
     },
@@ -6077,7 +6077,7 @@
      }
     },
     {
-     "desde": 1944,
+     "desde": 1943,
      "hasta": 1972,
      "carta": {
       "id": "esc_c_pre_electrificacion",
@@ -6113,7 +6113,7 @@
         }
        ]
       },
-      "dato_real": "ENDESA, filial de la CORFO, se creó en 1944 para ejecutar el Plan de Electrificación del país, con centrales como Pilmaiquén, Sauce Andes y Abanico.",
+      "dato_real": "ENDESA, filial de la CORFO, se creó en diciembre de 1943 para ejecutar el Plan de Electrificación aprobado en marzo de ese año, con centrales como Pilmaiquén, Sauzal y Abanico.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): Corporación de Fomento a la Producción (1939-1952)"
      }
     },
@@ -7631,7 +7631,7 @@
       "categoria": "politica",
       "costo_pa": 2,
       "titulo": "Abolir los títulos de nobleza",
-      "sabor": "Fuera los escudos de las puertas y los mayorazgos. La aristocracia no lo olvidará.",
+      "sabor": "Fuera los escudos de las puertas, y quizá también los mayorazgos. La aristocracia no lo olvidará.",
       "efectos": [
        {
         "ind": "aprobacion",
@@ -13818,7 +13818,7 @@
     },
     {
      "desde": 1900,
-     "hasta": 1958,
+     "hasta": 1959,
      "evento": {
       "id": "par_tranvias",
       "titulo": "Alza de la tarifa de los tranvías",
@@ -20325,7 +20325,22 @@
        "corto": "Exteriores"
       },
       {
+       "desde": 1924,
+       "cartera": "Ministerio de Relaciones Exteriores y Culto",
+       "corto": "Exteriores"
+      },
+      {
        "desde": 1927,
+       "cartera": "Ministerio de Relaciones Exteriores",
+       "corto": "Exteriores"
+      },
+      {
+       "desde": 1930,
+       "cartera": "Ministerio de Relaciones Exteriores y Comercio",
+       "corto": "Exteriores"
+      },
+      {
+       "desde": 1942,
        "cartera": "Ministerio de Relaciones Exteriores",
        "corto": "Exteriores"
       }
@@ -20340,6 +20355,11 @@
        "desde": 1887,
        "cartera": "Ministerio de Industria y Obras Públicas",
        "corto": "Industria"
+      },
+      {
+       "desde": 1924,
+       "cartera": "Ministerio de Obras y Vías Públicas",
+       "corto": "Obras"
       },
       {
        "desde": 1927,
@@ -20397,6 +20417,16 @@
        "corto": "Salubridad"
       },
       {
+       "desde": 1936,
+       "cartera": "Ministerio de Salubridad, Previsión y Asistencia Social",
+       "corto": "Salubridad"
+      },
+      {
+       "desde": 1953,
+       "cartera": "Ministerio de Salud Pública y Previsión Social",
+       "corto": "Salud"
+      },
+      {
        "desde": 1959,
        "cartera": "Ministerio de Salud Pública",
        "corto": "Salud"
@@ -20439,6 +20469,11 @@
        "corto": "Agricultura"
       },
       {
+       "desde": 1927,
+       "cartera": "",
+       "corto": ""
+      },
+      {
        "desde": 1930,
        "cartera": "Ministerio de Agricultura",
        "corto": "Agricultura"
@@ -20467,7 +20502,7 @@
        "corto": "Economía"
       },
       {
-       "desde": 2011,
+       "desde": 2010,
        "cartera": "Ministerio de Economía, Fomento y Turismo",
        "corto": "Economía"
       }
@@ -20502,6 +20537,7 @@
     },
     "min_transportes": {
      "si_falta": [
+      "min_economia",
       "min_obras",
       "min_interior"
      ],
@@ -20520,6 +20556,8 @@
     },
     "min_bienes": {
      "si_falta": [
+      "min_agricultura",
+      "min_exteriores",
       "min_hacienda"
      ],
      "nombres": [
@@ -20778,7 +20816,7 @@
        1599
       ],
       [
-       1883,
+       1862,
        null
       ]
      ]
@@ -20802,7 +20840,7 @@
        1767
       ],
       [
-       1826,
+       1796,
        null
       ]
      ]
@@ -21068,6 +21106,50 @@
     "gob_balmaceda_1886": {
      "senadores": 38,
      "diputados": 115
+    },
+    "gob_sanfuentes_1915": {
+     "senadores": 37,
+     "diputados": 118
+    },
+    "gob_alessandri_1920": {
+     "senadores": 37,
+     "diputados": 118
+    },
+    "gob_alessandri_1932": {
+     "senadores": 45,
+     "diputados": 143
+    },
+    "gob_aguirre_cerda_1938": {
+     "senadores": 45,
+     "diputados": 143
+    },
+    "gob_aylwin_1990": {
+     "senadores": 47,
+     "diputados": 120
+    },
+    "gob_presidencia_1994": {
+     "senadores": 47,
+     "diputados": 120
+    },
+    "gob_presidencia_2000": {
+     "senadores": 49,
+     "diputados": 120
+    },
+    "gob_presidencia_2006": {
+     "senadores": 38,
+     "diputados": 120
+    },
+    "gob_presidencia_2010": {
+     "senadores": 38,
+     "diputados": 120
+    },
+    "gob_presidencia_2014": {
+     "senadores": 38,
+     "diputados": 120
+    },
+    "gob_presidencia_2018": {
+     "senadores": 43,
+     "diputados": 155
     }
    },
    "finales": {
@@ -21654,7 +21736,7 @@
      "hasta": "1927-04-07",
      "gobernante": "Emiliano Figueroa Larraín",
      "bandos": 6,
-     "eventos": 5
+     "eventos": 6
     },
     {
      "id": "gob_ibanez_1927",
@@ -21662,7 +21744,7 @@
      "hasta": "1931-07-26",
      "gobernante": "Carlos Ibáñez del Campo",
      "bandos": 6,
-     "eventos": 10
+     "eventos": 9
     },
     {
      "id": "gob_interinato_1931",
