@@ -108,6 +108,7 @@ static func _camara(titulo: String, bloques: Array, total: int, compacto: bool, 
 	var col := FilasUI.col(4)
 	var fila := HBoxContainer.new()
 	var t := Tema.etiqueta_corta(titulo, 15, Tema.TEXTO, true)
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # 27-dic-2026: «Cámara de Diputadas y Diputados» + «155 escaños» pedía 403 px en 390
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fila.add_child(t)
 	fila.add_child(Tema.etiqueta_corta(Idioma.t("%d escaños") % total, 11, Tema.TEXTO_SUAVE))
