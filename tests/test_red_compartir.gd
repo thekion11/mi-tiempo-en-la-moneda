@@ -49,8 +49,11 @@ func _correr() -> void:
 	_check(hoy.size() == m.estado.lineas_jugador.size(), "hoy están todas")
 	for i in range(hoy.size()):
 		_check(String(hoy[i]["estado"]) == String(m.estado.lineas_jugador[i]["estado"]), "el estado de hoy de %s coincide con la partida" % hoy[i]["id"])
-	_check(RedCrecimiento.km(m.estado.lineas_jugador[0]) > 15.0 and RedCrecimiento.km(m.estado.lineas_jugador[0]) < 30.0, "kilómetros verosímiles (%s)" % RedCrecimiento.km(m.estado.lineas_jugador[0]))
+	_check(RedCrecimiento.km(m.estado.lineas_jugador[0]) > 12.0 and RedCrecimiento.km(m.estado.lineas_jugador[0]) < 20.0, "kilómetros verosímiles (%s)" % RedCrecimiento.km(m.estado.lineas_jugador[0]))
 
+	_medidas(d)
+	_epoca(d)
+	_rotulos(d)
 	_carrera(d)
 	_final(d)
 	_otra_partida(d)
@@ -65,6 +68,75 @@ func _correr() -> void:
 	else:
 		print("PRUEBA DE TU RED: %d fallos" % _fallos)
 	quit(0 if _fallos == 0 else 1)
+
+
+func _medidas(d: Dictionary) -> void:
+	## Repaso del 27-dic-2026: los kilómetros no cuentan dos veces la misma calle, las estaciones compartidas se cuentan una vez y las
+	## cifras suman las líneas.
+	var m := AyudaRed.con_lineas(d, 5, 5, 60)
+	var ls := RedCrecimiento.lineas(m, RedCrecimiento.hoy(m), RedCrecimiento.hitos(m))
+	for ln in ls:
+		var ida: Dictionary = ln.duplicate(true)
+		ida["trazado"] = (ln["trazado"] as Array) + (ln["trazado"] as Array)
+		_check(is_equal_approx(RedCrecimiento.km(ida), RedCrecimiento.km(ln)), "un trazado que va y vuelve no suma kilómetros")
+	var suma := 0
+	for ln in ls:
+		ln["estado"] = "operativa"
+		suma += (ln["estaciones"] as Array).size()
+	_check(RedCrecimiento.distintas(ls) < suma, "Estación Central y Puente Cal y Canto se cuentan una vez (%d de %d)" % [RedCrecimiento.distintas(ls), suma])
+	var parte: Dictionary = ls[0].duplicate(true)
+	parte["estado"] = "en_construccion"
+	parte["primer_tramo"] = 0.45
+	var a := RedCrecimiento.abierto(parte)
+	_check(is_equal_approx(float(a["km"]), RedCrecimiento.km(parte, int(a["estaciones"]) - 1)), "el primer tramo mide hasta su última estación abierta")
+	var obras: Dictionary = ls[1].duplicate(true)
+	obras["estado"] = "en_construccion"
+	var tres := [ls[2], parte, obras]
+	_check(PantallaRed.cifras(tres)[0] == ["2", "líneas funcionando"] and PantallaRed.por_abrir(tres).begins_with("Falta abrir: 1 línea y parte de otra"), "las cifras suman las tres líneas (%s · %s)" % [PantallaRed.cifras(tres), PantallaRed.por_abrir(tres)])
+	_check(PantallaRed.cifras([obras])[0] == ["1", "línea en obras"] and PantallaRed.por_abrir([obras]) == "", "sin nada abierto, destaca lo que está en obras")
+
+
+func _epoca(d: Dictionary) -> void:
+	## En un gobierno de 1990 no se dibuja la red de Metro de 2026.
+	var m := AyudaRed.con_lineas(d, 6, 1, 20)
+	var v := RedVista.new()
+	v.size = Vector2(350, 440)
+	PantallaRed.preparar(v, m, RedCrecimiento.hoy(m), RedCrecimiento.hitos(m))
+	_check(v.geometria()["lineas"].size() > 5, "en 2026 se ve la red real")
+	m.catalogo_leyes = m.catalogo_leyes.duplicate(true)
+	m.catalogo_leyes["calendario"]["fecha_inicio_mandato"] = "1990-03-11"
+	PantallaRed.preparar(v, m, RedCrecimiento.hoy(m), RedCrecimiento.hitos(m))
+	var ls: Array = v.geometria()["lineas"]
+	_check(ls.size() == 1 and String(ls[0]["id"]) == "P1", "en 1990, solo la tuya")
+	_check(RedCrecimiento.hitos(m).all(func(h: Dictionary) -> bool: return h["tipo"] != "real"), "y ninguna línea real entre los hitos")
+	v.free()
+
+
+func _rotulos(d: Dictionary) -> void:
+	## Ningún nombre sin guía queda más cerca de otra estación tuya que de la suya, no se tapan entre sí y los terminales siempre están.
+	for n in [2, 3, 5]:
+		var m := AyudaRed.con_lineas(d, 20261226, n, 60)
+		for tam: Vector2 in [Vector2(326, 380), Vector2(350, 440), Vector2(492, 340), Vector2(820, 620)]:
+			var v := RedVista.new()
+			v.size = tam
+			PantallaRed.preparar(v, m, RedCrecimiento.hoy(m), RedCrecimiento.hitos(m))
+			var r := v.rotular(v.geometria())
+			var mal: Array = []
+			for i in range(r["puestos"].size()):
+				var x: Dictionary = r["puestos"][i]
+				if x.is_empty():
+					if float(r["pedidos"][i]["omitir"]) >= RedVista.IMPORTA["terminal"]:
+						mal.append("sin nombre: %s" % r["pedidos"][i]["n"])
+					continue
+				var p: Vector2 = r["pedidos"][i]["p"]
+				for q: Vector2 in r["mias"]:
+					if not bool(x["guia"]) and q.distance_to(p) > 34.0 * v._escala() and RedRotulos.distancia(q, x["caja"]) < RedRotulos.distancia(p, x["caja"]):
+						mal.append("confunde: %s" % x["texto"])
+				for j in range(i):
+					if not (r["puestos"][j] as Dictionary).is_empty() and (x["caja"] as Rect2).grow(-2.0).intersects((r["puestos"][j]["caja"] as Rect2).grow(-2.0)):
+						mal.append("se tapan: %s y %s" % [x["texto"], r["puestos"][j]["texto"]])
+			_check(mal.is_empty(), "%d líneas en %s: %s" % [n, tam, mal])
+			v.free()
 
 
 func _carrera(d: Dictionary) -> void:
@@ -145,8 +217,8 @@ func _pantalla(m: MotorTurno) -> void:
 	for v in range(int(barra.min_value), int(barra.max_value) + 1):
 		barra.value = v
 		var ab: Array = PantallaRed.cifras(plano.lineas)
-		_check(int(ab[0][0]) == plano.lineas.filter(func(x: Dictionary) -> bool: return String(x["estado"]) == "operativa" or float(x["primer_tramo"]) > 0.0).size(), "cuenta como abierta solo la que funciona (%d)" % v)
-		pasos[ab[1][0]] = true
+		_check(String(ab[0][1]).contains("obras") or int(ab[0][0]) == plano.lineas.filter(func(x: Dictionary) -> bool: return String(x["estado"]) == "operativa" or float(x["primer_tramo"]) > 0.0).size(), "cuenta como abierta solo la que funciona (%d)" % v)
+		pasos["0" if String(ab[0][1]).contains("obras") else ab[1][0]] = true
 	_check(pasos.has("0") and pasos.size() >= 4, "las estaciones abiertas suben con cada inauguración (%s)" % [pasos.keys()])
 	var colores := {}
 	for ln in m.estado.lineas_jugador:
@@ -168,6 +240,7 @@ func _pantalla(m: MotorTurno) -> void:
 			_check(Rect2(Vector2.ZERO, plano.size).has_point(q), "la estación queda dentro del plano (%s %s)" % [l["id"], q])
 	(p.find_child("VerCrecer", true, false) as Button).pressed.emit()
 	_check(barra.value == barra.min_value, "«Ver cómo creció» parte desde el principio")
+	_check(PantallaRed.lienzo(m, -1).find_children("*", "Label", true, false).size() < PantallaRed.lienzo(m).find_children("*", "Label", true, false).size(), "la imagen es la del día que se mira")
 	var img: Image = await ImagenFinal.pintar(root, PantallaRed.lienzo(m), 2.0)
 	_check(img.get_size() == ImagenFinal.TAM, "la imagen mide lo mismo que la del final")
 	var ruta := ImagenFinal.guardar_en(img, "user://imagenes_prueba", ImagenFinal.nombre_archivo("mi_red_de_transporte"))

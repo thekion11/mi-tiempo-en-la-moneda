@@ -1,6 +1,6 @@
 class_name PantallaRed
 extends RefCounted
-## «Tu red»: el plano de tu Metro para guardar como imagen y la película de cómo creció (idea 3 de «Prepara las cinco», dueño,
+## «Tus líneas»: el plano de tu Metro para guardar como imagen y la película de cómo creció (idea 3 de «Prepara las cinco», dueño,
 ## 26-dic-2026). Se abre desde el mapa urbano y desde la pantalla final. Solo presentación: lee la partida y no la cambia.
 
 const PASO_S := 1.1  # segundos por hito de la película (cifra de interfaz)
@@ -10,36 +10,65 @@ static func hay(motor: MotorTurno) -> bool:
 	return not motor.estado.lineas_jugador.is_empty()
 
 
+static func preparar(plano: RedVista, motor: MotorTurno, dia: int, marcas: Array[Dictionary]) -> void:
+	## Pone en el plano la red de ese día, siempre con el marco de la de hoy.
+	plano.solo_tuyas = not RedCrecimiento.hay_red_real(motor)
+	plano.marco = motor.estado.lineas_jugador
+	plano.poner(RedCrecimiento.lineas(motor, dia, marcas), RedCrecimiento.iso(motor, dia))
+
+
 static func cifras(lineas: Array) -> Array:
-	## [[valor, rótulo]] de lo que ya funciona en esas líneas (las de hoy o las de otra fecha): líneas, estaciones y kilómetros.
+	## [[valor, rótulo]] de lo que ya funciona en esas líneas (las de hoy o las de otra fecha): líneas, estaciones y kilómetros. Si todavía
+	## no abre ninguna, las mismas cifras de lo que está en obras.
 	var n := 0
-	var est := 0
 	var largo := 0.0
+	var todo := 0.0
 	for ln in lineas:
 		var a := RedCrecimiento.abierto(ln)
 		n += 1 if int(a["estaciones"]) > 0 else 0
-		est += int(a["estaciones"])
 		largo += float(a["km"])
-	return [[str(n), Idioma.t("línea abierta") if n == 1 else Idioma.t("líneas abiertas")], [str(est), Idioma.t("estación abierta") if est == 1 else Idioma.t("estaciones abiertas")],
-			[Tema.num(snappedf(largo, 0.1)), Idioma.t("km abiertos")]]
+		todo += RedCrecimiento.km(ln)
+	var obras := n == 0 and not lineas.is_empty()
+	var est := RedCrecimiento.distintas(lineas)
+	if obras:
+		n = lineas.size()
+		largo = todo
+		est = RedCrecimiento.distintas(lineas.map(func(ln: Dictionary) -> Dictionary:
+			var c := ln.duplicate()
+			c["estado"] = "operativa"
+			return c))
+	var rotulos: Array = [["línea en obras", "líneas en obras"], ["estación en obras", "estaciones en obras"]] if obras else [["línea funcionando", "líneas funcionando"], ["estación abierta", "estaciones abiertas"]]
+	var fuera := lineas.any(func(ln: Dictionary) -> bool: return RedCrecimiento.sale_de_santiago(ln))
+	return [[str(n), Idioma.t(rotulos[0][0 if n == 1 else 1])], [str(est), Idioma.t(rotulos[1][0 if est == 1 else 1])],
+			[Tema.num(snappedf(largo, 0.1)), Idioma.t("km en Santiago") if fuera else Idioma.t("km")]]
 
 
 static func por_abrir(lineas: Array) -> String:
-	## Lo que falta de esas líneas, aparte de lo que ya funciona: «En obras o proyecto: 2 líneas, 9 estaciones y 30 km.»; "" si nada.
-	var n := 0
+	## Lo que falta de esas líneas, aparte de lo que ya funciona: «Falta abrir: 3 líneas y parte de otra, 21 estaciones y 30 km.»; "" si
+	## no falta nada o si no funciona ninguna (entonces las cifras grandes ya son las de las obras).
+	var enteras := 0
+	var partes := 0
 	var est := 0
 	var largo := 0.0
 	for ln in lineas:
 		var a := RedCrecimiento.abierto(ln)
 		var faltan := (ln["estaciones"] as Array).size() - int(a["estaciones"])
 		if faltan > 0:
-			n += 1
+			enteras += 1 if int(a["estaciones"]) == 0 else 0
+			partes += 1 if int(a["estaciones"]) > 0 else 0
 			est += faltan
 			largo += RedCrecimiento.km(ln) - float(a["km"])
-	return "" if n == 0 else Idioma.t("En obras o proyecto: %s, %s y %s km.") % [Tema.cuantos(n, "línea", "líneas"), Tema.cuantos(est, "estación", "estaciones"), Tema.num(snappedf(largo, 0.1))]
+	if enteras + partes == 0 or enteras == lineas.size():
+		return ""
+	var que := Tema.cuantos(enteras, "línea", "líneas")
+	if enteras == 0:
+		que = Idioma.t("parte de una línea") if partes == 1 else Idioma.t("parte de %d líneas") % partes
+	elif partes > 0:
+		que = Idioma.t("%s y parte de otra") % que if partes == 1 else Idioma.t("%s y parte de otras %d") % [que, partes]
+	return Idioma.t("Falta abrir: %s, %s y %s km.") % [que, Tema.cuantos(est, "estación", "estaciones"), Tema.num(snappedf(largo, 0.1))]
 
 
-static func _fila_cifras(lineas: Array, tam: int) -> Control:
+static func _fila_cifras(lineas: Array, tam: int, fijo: bool = false) -> Control:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 2)
 	var g := HFlowContainer.new()
@@ -53,7 +82,9 @@ static func _fila_cifras(lineas: Array, tam: int) -> Control:
 	col.add_child(g)
 	var falta := _txt(por_abrir(lineas), roundi(tam * 0.5), Tema.GRIS_CLARO, Tema.fuente_texto(600))
 	falta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	falta.visible = falta.text != ""
+	falta.visible = falta.text != "" or fijo
+	if fijo:  # la película no salta cuando la frase aparece
+		falta.custom_minimum_size.y = tam * 1.4
 	col.add_child(falta)
 	return col
 
@@ -67,10 +98,37 @@ static func _txt(t: String, tam: int, color: Color, fuente: Font) -> Label:
 	return l
 
 
-static func lienzo(motor: MotorTurno) -> Control:
-	## La imagen para compartir, en 540 × 675 (ImagenFinal.pintar la agranda al doble): título, plano, cifras, hitos y pie.
+static func leyenda(color: Color) -> Control:
+	## Qué es cada trazo del plano: en servicio, en obras o proyecto, y combinación.
+	var f := HFlowContainer.new()
+	f.name = "Leyenda"
+	f.add_theme_constant_override("h_separation", 12)
+	f.add_theme_constant_override("v_separation", 0)
+	for k in range(3):
+		var x := HBoxContainer.new()
+		x.add_theme_constant_override("separation", 5)
+		var m := Control.new()
+		m.custom_minimum_size = Vector2(24, 12)
+		m.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		m.draw.connect(func() -> void:
+			if k == 2:
+				m.draw_circle(Vector2(18, 6), 5.0, color)
+				m.draw_circle(Vector2(18, 6), 3.2, Color.WHITE)
+			else:
+				for tramo: Vector2 in ([Vector2(0, 24)] if k == 0 else [Vector2(0, 9), Vector2(14, 24)]):
+					m.draw_line(Vector2(tramo.x, 6), Vector2(tramo.y, 6), color, 4.0))
+		x.add_child(m)
+		x.add_child(_txt(Idioma.t(["en servicio", "en obras o proyecto", "combinación"][k]), 10, color, Tema.fuente_texto(600)))
+		f.add_child(x)
+	return f
+
+
+static func lienzo(motor: MotorTurno, dia: int = -2) -> Control:
+	## La imagen para compartir, en 540 × 675 (ImagenFinal.pintar la agranda al doble), con la red de ese día (-2: hoy): título, plano,
+	## leyenda, cifras, cada línea y pie.
 	var marcas := RedCrecimiento.hitos(motor)
-	var dia := RedCrecimiento.hoy(motor)
+	if dia == -2:
+		dia = RedCrecimiento.hoy(motor)
 	var raiz := ColorRect.new()
 	raiz.color = RedVista.PAPEL
 	raiz.size = Vector2(ImagenFinal.TAM) * 0.5
@@ -86,8 +144,9 @@ static func lienzo(motor: MotorTurno) -> Control:
 	col.add_child(_txt(Idioma.t("Santiago, %s") % Hitos.fecha_corta(RedCrecimiento.iso(motor, dia)), 12, Tema.GRIS_CLARO, Tema.fuente_texto(600)))
 	var plano := RedVista.new()
 	plano.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	plano.poner(RedCrecimiento.lineas(motor, dia, marcas), RedCrecimiento.iso(motor, dia))
+	preparar(plano, motor, dia, marcas)
 	col.add_child(plano)
+	col.add_child(leyenda(Tema.GRIS_CLARO))
 	col.add_child(_fila_cifras(plano.lineas, 24))
 	for ln in plano.lineas:  # cuál es cada una: su ficha de color, su nombre y desde cuándo
 		var fila := HBoxContainer.new()
@@ -102,7 +161,7 @@ static func lienzo(motor: MotorTurno) -> Control:
 		num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		ficha.add_child(num)
 		fila.add_child(ficha)
-		var l := _txt("%s · %s" % [RedCrecimiento.nombre(ln), RedCrecimiento.fechas(String(ln["id"]), marcas)], 11, Tema.TINTA, Tema.fuente_texto(500))
+		var l := _txt("%s · %s" % [RedCrecimiento.nombre(ln), RedCrecimiento.fechas(String(ln["id"]), marcas, dia)], 11, Tema.TINTA, Tema.fuente_texto(500))
 		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		l.clip_text = true
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -141,18 +200,21 @@ static func _lista(lineas: Array) -> Control:
 		t.add_child(Tema.etiqueta(RedCrecimiento.nombre(ln), 13, Tema.TINTA, false, 700))
 		var como := "abierta" if String(ln["estado"]) == "operativa" else ("abierto el primer tramo" if float(ln["primer_tramo"]) > 0.0 else "en construcción")
 		t.add_child(Tema.etiqueta(Idioma.t("%d estaciones · %s") % [(ln["estaciones"] as Array).size(), Idioma.t(como)], 11, Tema.GRIS_CLARO))
+		if RedCrecimiento.sale_de_santiago(ln):
+			t.add_child(Tema.etiqueta(String(RecorridoTrazado.SIGUE_FUERA[String(ln["prop"])]), 11, Tema.GRIS_CLARO))
 		fila.add_child(t)
 		v.add_child(fila)
 	return v
 
 
-static func boton_guardar(padre: Node, motor: MotorTurno, avisar: Callable) -> Button:
+static func boton_guardar(padre: Node, motor: MotorTurno, avisar: Callable, que_dia: Callable = RedCrecimiento.hoy.bind(motor)) -> Button:
+	## Guarda la red del día que se está mirando.
 	var b := Tema.boton("Guardar imagen", Tema.TINTA, Tema.TEXTO, 14, 48)
 	b.name = "GuardarRed"
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.pressed.connect(func() -> void:
 		b.disabled = true
-		var img: Image = await ImagenFinal.pintar(padre, lienzo(motor), 2.0)
+		var img: Image = await ImagenFinal.pintar(padre, lienzo(motor, que_dia.call()), 2.0)
 		if is_instance_valid(b):
 			ImagenFinal.guardar(img, avisar, "mi_red_de_transporte")
 			b.disabled = false)
@@ -178,7 +240,7 @@ static func crear(motor: MotorTurno) -> Control:
 	tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tit.add_theme_constant_override("separation", -2)
 	tit.add_child(Tema.etiqueta_corta("GRAN SANTIAGO", 10, Tema.GRIS_CLARO, false, 700))
-	tit.add_child(Tema.etiqueta_corta("Tu red", 26, Tema.TINTA, true))
+	tit.add_child(Tema.etiqueta_corta("Tus líneas", 26, Tema.TINTA, true))
 	cab.add_child(tit)
 	var volver := Tema.boton("Volver", Color.WHITE, Tema.TINTA, 13, 44)
 	for e in ["normal", "hover", "pressed"]:
@@ -192,8 +254,10 @@ static func crear(motor: MotorTurno) -> Control:
 	var plano := RedVista.new()
 	plano.name = "Plano"
 	plano.custom_minimum_size = Vector2(0, 220)
+	preparar(plano, motor, RedCrecimiento.hoy(motor), RedCrecimiento.hitos(motor))
 	marco.add_child(plano)
 	var horizontal := Disposicion.activa()
+	var root_alto := float((Engine.get_main_loop() as SceneTree).root.get_visible_rect().size.y)
 	var der: BoxContainer = col  # teléfono: todo en una columna; escritorio: el plano grande y los mandos a la derecha
 	if horizontal:
 		var cuerpo := HBoxContainer.new()
@@ -206,8 +270,20 @@ static func crear(motor: MotorTurno) -> Control:
 		der.add_theme_constant_override("separation", 12)
 		cuerpo.add_child(der)
 		col.add_child(cuerpo)
-	else:
-		col.add_child(marco)
+	else:  # en el teléfono se desplaza toda la pantalla: el plano nunca queda tan bajo que no se lea
+		plano.custom_minimum_size.y = clampf(root_alto * 0.52, 380.0, 520.0)
+		var todo := ScrollContainer.new()
+		todo.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		todo.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		der = VBoxContainer.new()
+		der.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		der.add_theme_constant_override("separation", 10)
+		todo.add_child(der)
+		col.add_child(todo)
+		der.add_child(marco)
+	der.add_child(leyenda(Tema.GRIS_CLARO))
+	if plano.solo_tuyas:
+		der.add_child(Tema.etiqueta("En esta época se dibujan solo las líneas que creaste.", 11, Tema.GRIS_CLARO))
 	var numeros := VBoxContainer.new()  # las cifras siguen a la barra de tiempo, como el plano
 	numeros.name = "Cifras"
 	der.add_child(numeros)
@@ -218,27 +294,31 @@ static func crear(motor: MotorTurno) -> Control:
 	momento.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	momento.custom_minimum_size = Vector2(0, 40)
 	der.add_child(momento)
-	var sc := ScrollContainer.new()
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var sc: Container = VBoxContainer.new()  # la lista: en escritorio se desplaza ella; en el teléfono, toda la pantalla
+	if horizontal:
+		sc = ScrollContainer.new()
+		(sc as ScrollContainer).horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var mira := [hoy]  # el día que se está mirando
 	var ir := func(i: int) -> void:  # hito i (0 = antes de la primera línea; el último, hoy)
 		var ultimo := i >= marcas.size()
 		var dia: int = hoy if ultimo else (int(marcas[i]["dia"]) if i >= 0 else -1)
-		plano.poner(RedCrecimiento.lineas(motor, dia, marcas), RedCrecimiento.iso(motor, dia))
+		mira[0] = dia
+		preparar(plano, motor, dia, marcas)
 		for caja: Control in [numeros, sc]:
 			for h in caja.get_children():
 				caja.remove_child(h)
 				h.queue_free()
 		sc.add_child(_lista(plano.lineas))
-		numeros.add_child(_fila_cifras(plano.lineas, roundi(20.0 * minf(Ajustes.escala_texto(), 1.3))))
+		numeros.add_child(_fila_cifras(plano.lineas, roundi(20.0 * minf(Ajustes.escala_texto(), 1.3)), true))
 		momento.text = (Idioma.t("Hoy, %s") % Hitos.fecha_corta(RedCrecimiento.iso(motor, hoy))) if ultimo \
-				else (Idioma.t("La red al empezar tu gobierno") if i < 0 else "%s · %s" % [Hitos.fecha_corta(String(marcas[i]["iso"])), RedCrecimiento.texto(marcas[i])])
+				else (Idioma.t("Antes de tu primera línea") if i < 0 else "%s · %s" % [Hitos.fecha_corta(String(marcas[i]["iso"])), RedCrecimiento.texto(marcas[i])])
 	var barra := HSlider.new()
 	barra.name = "Tiempo"
 	barra.min_value = -1.0
 	barra.max_value = float(marcas.size())
 	barra.step = 1.0
 	barra.value = barra.max_value
-	barra.custom_minimum_size = Vector2(0, 32)
+	barra.custom_minimum_size = Vector2(0, 44)
 	barra.value_changed.connect(func(v: float) -> void: ir.call(int(v)))
 	barra.add_theme_stylebox_override("slider", Tema.caja(Tema.BORDE_CLARO, 6))
 	barra.add_theme_stylebox_override("grabber_area", Tema.caja(Tema.ORO, 6))
@@ -265,10 +345,10 @@ static func crear(motor: MotorTurno) -> Control:
 	barra.drag_started.connect(reloj.stop)
 	fila.add_child(ver)
 	var aviso := Toast.new()
-	fila.add_child(boton_guardar(capa, motor, aviso.mostrar))
+	fila.add_child(boton_guardar(capa, motor, aviso.mostrar, func() -> int: return mira[0]))
 	der.add_child(fila)
-	sc.custom_minimum_size = Vector2(0, minf(120.0, 46.0 * float(motor.estado.lineas_jugador.size())) * Ajustes.escala_texto())
 	if horizontal:
+		sc.custom_minimum_size = Vector2(0, 60.0 * Ajustes.escala_texto())
 		sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	der.add_child(sc)
 	capa.add_child(aviso)

@@ -20947,20 +20947,11 @@ msgstr "See how it grew"
 msgid "Hoy, %s"
 msgstr "Today, %s"
 
-msgid "La red al empezar tu gobierno"
-msgstr "The network when your government began"
-
 msgid "Momento de la red"
 msgstr "Moment of the network"
 
-msgid "Tu red  ›"
-msgstr "Your network  ›"
-
 msgid "Trenes de EFE  ›"
 msgstr "EFE trains  ›"
-
-msgid "Ver tu red y cómo creció"
-msgstr "See your network and how it grew"
 
 msgid "abierto el primer tramo"
 msgstr "first section open"
@@ -21013,41 +21004,83 @@ msgstr "Norponiente"
 msgid "Nororiente"
 msgstr "Nororiente"
 
-msgid "abiertas"
-msgstr "open"
-
 msgid "estaciones abiertas"
 msgstr "open stations"
-
-msgid "km abiertos en Santiago"
-msgstr "open km in Santiago"
-
-msgid "En obras o proyecto: %s, %s y %s km."
-msgstr "In the works or planned: %s, %s and %s km."
 
 msgid "Todavía no creabas ninguna línea."
 msgstr "You had not created any line yet."
 
-msgid "abre el primer tramo %s"
-msgstr "first section opens %s"
-
-msgid "completa %s"
-msgstr "complete %s"
-
-msgid "aprobada %s"
-msgstr "approved %s"
-
-msgid "proyecto aprobado"
-msgstr "project approved"
-
-msgid "línea abierta"
-msgstr "open line"
-
-msgid "líneas abiertas"
-msgstr "open lines"
-
 msgid "estación abierta"
 msgstr "open station"
 
-msgid "km abiertos"
-msgstr "km open"
+msgid "Tus líneas"
+msgstr "Your lines"
+
+msgid "Tus líneas  ›"
+msgstr "Your lines  ›"
+
+msgid "Ver tus líneas y cómo crecieron"
+msgstr "See your lines and how they grew"
+
+msgid "línea en obras"
+msgstr "line under construction"
+
+msgid "líneas en obras"
+msgstr "lines under construction"
+
+msgid "estación en obras"
+msgstr "station under construction"
+
+msgid "estaciones en obras"
+msgstr "stations under construction"
+
+msgid "línea funcionando"
+msgstr "line running"
+
+msgid "líneas funcionando"
+msgstr "lines running"
+
+msgid "km"
+msgstr "km"
+
+msgid "parte de una línea"
+msgstr "part of one line"
+
+msgid "parte de %d líneas"
+msgstr "part of %d lines"
+
+msgid "%s y parte de otra"
+msgstr "%s and part of another"
+
+msgid "%s y parte de otras %d"
+msgstr "%s and part of %d more"
+
+msgid "Falta abrir: %s, %s y %s km."
+msgstr "Yet to open: %s, %s and %s km."
+
+msgid "en servicio"
+msgstr "in service"
+
+msgid "en obras o proyecto"
+msgstr "under construction or planned"
+
+msgid "combinación"
+msgstr "transfer"
+
+msgid "En esta época se dibujan solo las líneas que creaste."
+msgstr "In this era only the lines you created are drawn."
+
+msgid "Antes de tu primera línea"
+msgstr "Before your first line"
+
+msgid "en obras desde %s"
+msgstr "under construction since %s"
+
+msgid "primer tramo abierto desde %s"
+msgstr "first section open since %s"
+
+msgid "completa desde %s"
+msgstr "complete since %s"
+
+msgid "Se ve el tramo en Santiago; la vía sigue hasta Valparaíso"
+msgstr "Only the Santiago section is shown; the track goes on to Valparaíso"

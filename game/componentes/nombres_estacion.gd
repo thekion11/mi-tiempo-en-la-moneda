@@ -9,6 +9,7 @@ const M_ALTO := 21128.0
 const RADIO_LUGAR_M := 900.0
 const RADIO_ESTACION_M := 2600.0
 const COMBINA_M := 300.0  # una estación nueva a menos de esto de una existente es combinación y toma su nombre (pasillo de combinación)
+const RADIO_COMUNA_LEJOS_M := 15000.0  # sin comuna a menos de RADIO_COMUNA_M: la más cercana hasta esta distancia
 const RADIO_COMUNA_M := 3500.0  # sin lugar ni estación cerca, el nombre de la comuna si su centro queda a menos de esto
 const LARGO_MAX := 22  # largo de un nombre sugerido, antes del número que lo desambigua
 const LARGO_COMBINACION := 26  # el nombre de una estación existente no se corta (el juego guarda hasta 26)
@@ -52,20 +53,23 @@ static func sugerir(posiciones: Array) -> Array[String]:
 			for e in d.get("estaciones", []):
 				var ds := metros(p, e["p"])
 				var punto := _cardinal(e["p"], p)
-				var cand := "%s %s" % [_acortar(String(e["n"]), LARGO_MAX - punto.length() - 1), punto]  # se acorta el nombre, no el punto
-				if ds < mejor_s and not reales.has(cand):  # «Ñuble Poniente» ya es otra estación: no se repite lejos de ella
+				var corto := _acortar(String(e["n"]), LARGO_MAX - punto.length() - 1)  # se acorta el nombre, no el punto
+				var cand := "%s %s" % [corto, punto]
+				var entero := (" " + String(e["n"])).ends_with(" " + corto)  # en palabras enteras: nunca «Latinoamerican Oriente»
+				entero = entero and not corto.get_slice(" ", corto.get_slice_count(" ") - 1) in ["Norte", "Sur", "Oriente", "Poniente"]  # ni «Campus Oriente Oriente»
+				if ds < mejor_s and entero and not reales.has(cand):  # «Ñuble Poniente» ya es otra estación: no se repite lejos de ella
 					mejor_s = ds
 					base = cand
-		for radio in [RADIO_COMUNA_M, INF]:  # la comuna con su punto cardinal («Pudahuel Norponiente»); lejos de todo, la más cercana
+		for radio in [RADIO_COMUNA_M, RADIO_COMUNA_LEJOS_M]:  # la comuna con su rumbo («Pudahuel Norponiente»); lejos, la más cercana
 			var c := _comuna_y_centro(p, radio) if base == "" else []
 			if not c.is_empty():
-				var con_punto := ["%s %s" % [c[0], _cardinal8(c[1], p)], "%s %s" % [c[0], _cardinal(c[1], p)]]  # el de 4 rumbos, si el de 8 es largo
-				for cand in con_punto + [String(c[0])]:  # sin repetir otra estación ni otro nombre de la línea
-					if base == "" and not reales.has(cand) and not usados.has(cand) and cand.length() <= LARGO_MAX:
-						base = cand
-				for cand in con_punto:
-					if base == "" and not reales.has(cand) and cand.length() <= LARGO_MAX:
-						base = cand  # ya usado en la línea: lleva número («Pudahuel Poniente 2»)
+				var con_punto := "%s %s" % [c[0], _cardinal8(c[1], p)]
+				if con_punto.length() > LARGO_MAX:  # el rumbo de 4 direcciones solo si el de 8 no cabe («Cerro Navia Norte»)
+					con_punto = "%s %s" % [c[0], _cardinal(c[1], p)]
+				if not reales.has(con_punto) and con_punto.length() <= LARGO_MAX:
+					base = con_punto  # si ya está en la línea, lleva número abajo («Pudahuel Poniente 2»)
+				elif not reales.has(String(c[0])) and not usados.has(String(c[0])):
+					base = String(c[0])
 		if base == "":
 			base = Idioma.t("Estación %d") % (k + 1)
 		base = _acortar(base, LARGO_COMBINACION) if not comb.is_empty() else base.left(LARGO_MAX)  # una combinación, en palabras enteras
