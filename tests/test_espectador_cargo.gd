@@ -73,7 +73,7 @@ func _init() -> void:
 	var ids := m.mod.expres.destinos().map(func(d: Dictionary) -> String: return String(d["id"]))
 	_check(ids.has("otro_cargo"), "tras mirar los 8 trimestres se ofrece buscar otro cargo (%s)" % [ids])
 	var dest: Dictionary = m.mod.expres.destinos().filter(func(d: Dictionary) -> bool: return String(d["id"]) == "otro_cargo")[0]
-	_check(bool(dest["ok"]) and String(dest["texto"]) == "Dos años después, tu teléfono vuelve a sonar.", "sin mínimo de reputación ni de influencia, con su texto")
+	_check(bool(dest["ok"]) and String(dest["texto"]) == String(m.mod.expres.cfg()["destinos"].filter(func(d: Dictionary) -> bool: return String(d["id"]) == "otro_cargo")[0]["texto"]), "sin mínimo de reputación ni de influencia, con su texto")
 	_check(bool(m.mod.expres.elegir_destino("otro_cargo")["ok"]) and m.mod.expres.a_carrera() and not m.mod.expres.vuelve(), "elegirlo lleva a la Carrera, no a la oposición")
 	var rep_ex := float(m.mod.expres.estado()["rep"])
 	var bono := float(m.estado.resultado_final["bono_expres"])

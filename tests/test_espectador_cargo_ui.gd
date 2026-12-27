@@ -1,7 +1,7 @@
 extends SceneTree
 ## De espectador a otro cargo público en la interfaz (26-dic-2026): tras «Mirar desde fuera» los 8 trimestres, la lista de destinos ofrece
 ## «Buscar otro cargo público» (cabe en 390 px); al elegirlo el epílogo muestra el botón que abre la Carrera dos años después, a los 54, y
-## «Continuar» del menú da la misma vida. Con un argumento (carpeta) guarda capturas: godot --path . --resolution 390x844 -s
+## «Continuar» del menú da la misma vida. Desde la pantalla de fin, el botón principal también lleva a la Carrera elegida. Con un argumento (carpeta) guarda capturas: godot --path . --resolution 390x844 -s
 ## tests/test_espectador_cargo_ui.gd -- /tmp/capturas [es|en] [1280x720]
 
 var _fallos := 0
@@ -88,9 +88,17 @@ func _correr() -> void:
 	await _cuadros(3)
 	var c := pe.find_child("OtroCargo", true, false) as Button
 	_check(c != null and pe.find_child("Competir", true, false) == null, "el epílogo ofrece el botón de la Carrera, no el de volver a competir")
+	_check(String(m.mod.expres.epilogo()["titulo"]) == String(m.mod.expres.cfg()["titulos"]["mirar"]), "solo miraste: el título es «El expresidente que miró desde fuera» (%s)" % m.mod.expres.epilogo()["titulo"])
 	await _ver(pe, "OtroCargo")
 	await _foto("esp_02_epilogo")
-	c.pressed.emit()
+	# Repaso 27-dic: si vuelves a la pantalla de fin (Volver, o cerrar y continuar), el botón principal lleva a la Carrera elegida y no a
+	# «Volver al inicio», que borra la partida.
+	main.mostrar_fin()
+	await _cuadros(3)
+	var pie := main._pantalla.find_child("SeguirCarrera", true, false) as Button
+	_check(pie != null and pie.text == tr("Buscar otro cargo público"), "en la pantalla de fin el botón principal es «Buscar otro cargo público» (%s)" % (pie.text if pie != null else "sin botón"))
+	_check(FileAccess.file_exists(main.RUTA_GUARDADO), "la partida sigue guardada en la pantalla de fin")
+	pie.pressed.emit()
 	await _cuadros(4)
 	_check(main._pantalla is PantallaCarrera and not FileAccess.file_exists(main.RUTA_GUARDADO), "se abre la Carrera y la partida presidencial se cierra")
 	var pc := main._pantalla as PantallaCarrera
