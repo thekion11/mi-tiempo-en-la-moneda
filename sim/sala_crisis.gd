@@ -65,21 +65,41 @@ func fecha_semana() -> String:
 func vigente(t: String, fecha: String = "") -> bool:
 	## ¿Cabe el tipo `t` en `fecha` (la de esta semana si va vacía)? Entre su «desde» y su «hasta» (leyes.json › sala_crisis › nota_epoca):
 	## una crisis que nombra lo que aún no existía no estalla en un gobierno de otra época.
-	var c := tipo(t)
-	if c.is_empty():
-		return false
-	var f := fecha if fecha != "" else fecha_semana()
-	return f >= String(c.get("desde", "")) and (not c.has("hasta") or f <= String(c["hasta"]))
+	return cabe(tipo(t), fecha if fecha != "" else fecha_semana())
 
 
-func persona(id: String) -> Dictionary:
-	## Persona de la sala con el cargo que tenía en la semana en curso: si trae «antes» (de lo más antiguo a lo más nuevo) y la semana cae
-	## hasta esa fecha, el cargo con el nombre de la institución de entonces (ONEMI antes de SENAPRED).
+static func cabe(c: Dictionary, fecha: String) -> bool:
+	## ¿Cabe el tipo de crisis `c` (sus datos) en `fecha` (ISO)? Entre su «desde» y su «hasta», ambos incluidos; {} nunca cabe.
+	return not c.is_empty() and fecha >= String(c.get("desde", "")) and (not c.has("hasta") or fecha <= String(c["hasta"]))
+
+
+static func equivalente(cfg_sala: Dictionary, t: String, fecha: String) -> String:
+	## El tipo `t` si cabe en `fecha`; si no, el primero de su «familia» que quepa (un terremoto de 1835 por el de hoy) o, sin ninguno, el
+	## primero que quepa en el orden. "" si ninguno cabe. Para la crisis programada del desafío en un gobierno de época.
+	var tipos: Dictionary = cfg_sala.get("tipos", _NADA)
+	if cabe(tipos.get(t, _NADA), fecha):
+		return t
+	var fam := String((tipos.get(t, _NADA) as Dictionary).get("familia", ""))
+	var primero := ""
+	for x in cfg_sala.get("orden", []):
+		var c: Dictionary = tipos.get(String(x), _NADA)
+		if not cabe(c, fecha):
+			continue
+		if fam != "" and String(c.get("familia", "")) == fam:
+			return String(x)
+		if primero == "":
+			primero = String(x)
+	return primero
+
+
+func persona(id: String, fecha: String = "") -> Dictionary:
+	## Persona de la sala con el cargo que tenía en `fecha` (la semana en curso si va vacía): si trae «antes» (de lo más antiguo a lo más
+	## nuevo) y la fecha cae hasta ese «hasta», el cargo con el nombre de la institución de entonces (ONEMI antes de SENAPRED).
 	var p: Dictionary = cfg().get("personas", _NADA).get(id, _NADA)
 	var antes: Array = p.get("antes", [])
 	if antes.is_empty():
 		return p
-	var f := fecha_semana()
+	var f := fecha if fecha != "" else fecha_semana()
 	for a in antes:
 		if f <= String(a["hasta"]):
 			var q := p.duplicate()
@@ -325,8 +345,10 @@ func amanecer() -> void:
 			return
 	var prog := DesafioSemanal.crisis_programada(_m.estado.partido)
 	if not prog.is_empty() and _m.estado.ciclo == 1:  # desafío de la semana (v2): la misma crisis, en la misma semana, para todos; ninguna al azar
-		if _m.estado.turno_actual == int(prog["semana"]) and vigente(String(prog["tipo"])):
-			_abrir(String(prog["tipo"]))
+		if _m.estado.turno_actual == int(prog["semana"]):
+			var tp := equivalente(cfg(), String(prog["tipo"]), fecha_semana())  # en un gobierno de época, una de su familia que quepa
+			if tp != "":
+				_abrir(tp)
 		return
 	if _m.estado.turno_actual < int(cfg()["primera_semana"]):
 		return

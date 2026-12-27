@@ -2385,14 +2385,14 @@
     "fecha_consulta": "2026-12-27"
   },
   {
-    "id": "mc_cruz_roja_1903",
-    "institucion": "Memoria Chilena, Biblioteca Nacional de Chile",
-    "titulo": "Fundación de la Cruz Roja Chilena: 18 de diciembre de 1903, en Punta Arenas",
-    "url": "https://www.memoriachilena.gob.cl/602/w3-article-93117.html",
+    "id": "senado_municipalidades_1854",
+    "institucion": "Senado de Chile",
+    "titulo": "Gobiernos municipales: de los cabildos a la Ley de Municipalidades del 8 de noviembre de 1854",
+    "url": "https://www.senado.cl/comunicaciones/noticias/gobiernos-municipales-de-los-cabildos-los-alcaldes-designados-y-las",
     "fecha_corte": "2026-12-27",
     "vigencia_dias": 3650,
     "es_ilustrativa": false,
-    "verificado_contra_texto": true,
+    "verificado_contra_texto": false,
     "fecha_consulta": "2026-12-27"
   }
 ]
