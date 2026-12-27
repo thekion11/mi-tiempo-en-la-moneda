@@ -5,7 +5,7 @@ extends RefCounted
 ## se omite (los terminales y las combinaciones, al último). Solo presentación: los pesos son de interfaz.
 
 const PESO_VIA := 6.0  # tapar cada punto de una línea
-const PESO_AREA := 3.0  # tapar un nombre, una ficha o una estación, por superficie
+const PESO_AREA := 6.0  # tapar un nombre, una ficha o una estación, por superficie
 const PESO_LEJOS := 2.0  # cada píxel de más hasta su estación
 const PESO_CONFUNDE := 170.0  # quedar más cerca de otra estación destacada que de la suya
 const PESO_CONFUNDE_FONDO := 55.0  # lo mismo con una estación de fondo
