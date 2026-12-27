@@ -20943,3 +20943,27 @@ msgstr "closes at the end of week %d"
 
 msgid "Tu partido dejó inscritas listas completas; puedes cambiarlas hasta que cierre la inscripción, al terminar la semana %d de %d de la etapa previa."
 msgstr "Your party left full lists registered; you can change them until registration closes, at the end of week %d of %d of the pre-campaign stage."
+
+msgid "bancada"
+msgstr "caucus"
+
+msgid "bancadas"
+msgstr "caucuses"
+
+msgid "congelado"
+msgstr "frozen"
+
+msgid "congelados"
+msgstr "frozen"
+
+msgid "inaugurada"
+msgstr "opened"
+
+msgid "inauguradas"
+msgstr "opened"
+
+msgid "municipio"
+msgstr "municipality"
+
+msgid "municipios"
+msgstr "municipalities"
