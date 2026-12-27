@@ -226,7 +226,8 @@ func _pasillo(a: Vector3, b: Vector3) -> Node3D:
 	var n := Node3D.new()
 	var pa := a + Vector3(0, 0.2, 0)
 	var pb := b + Vector3(0, 0.2, 0)
-	pb -= (pb - pa).normalized() * 0.42 * _lod  # termina en el borde del círculo existente, que sigue a la vista
+	var plano_ab := Vector3(pb.x - pa.x, 0, pb.z - pa.z).normalized()
+	pb -= plano_ab * 0.42 * _lod  # termina en el borde del círculo existente (medido en planta, también en viaducto)
 	n.add_child(_multi([_tramo(pa, pb, 0.62 * _lod, 0.02)], _material(Tema.TINTA), [], true))
 	n.add_child(_multi([_tramo(pa + Vector3(0, 0.03, 0), pb + Vector3(0, 0.03, 0), 0.4 * _lod, 0.02)], _material(Tema.CREMA), [], true))
 	n.visible = false

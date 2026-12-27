@@ -169,11 +169,13 @@ func _estacion(f: Font, r: Dictionary, zona: Rect2) -> void:
 			rc = c
 		if puntos == 0.0:
 			break
-	if mejor == INF:  # el aro llena casi la pantalla (muy de cerca): a su derecha aunque quede en parte fuera
-		rc.position = p + Vector2(sep, -h * 0.5)
+	if mejor == INF:  # el aro llena casi la pantalla (muy de cerca): al lado de él con más espacio, aunque quede en parte fuera
+		rc.position = p + (Vector2(sep, -h * 0.5) if p.x < zona.get_center().x else Vector2(-sep - caja_w, -h * 0.5))
+		rc.position.y = clampf(rc.position.y, zona.position.y, zona.end.y - h)
 	var ancla := rc.position + Vector2(0 if rc.position.x > p.x else rc.size.x, h * 0.5)
 	if p.distance_to(ancla) > rad + 6.0:  # el conector parte en el borde del círculo, no en su centro
 		draw_line(p + (ancla - p).normalized() * rad, ancla, Color(Tema.TINTA, 0.5), 1.0)
+	_ocupado.append(Rect2(p - Vector2(rad, rad), Vector2(rad, rad) * 2.0))  # ni una calle ni otra estación encima del aro nuevo
 	_caja(rc, Color(Tema.CREMA, 0.95), r["color"])
 	draw_string(f, rc.position + Vector2(9, TAM_ESTACION + 3), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_ESTACION, Tema.TINTA)
 	var x := rc.position.x + 9.0
@@ -261,7 +263,7 @@ func _radio_en_pantalla(r: Dictionary, p: Vector2) -> float:
 	## Radio en píxeles del aro de la estación: de cerca mide decenas de píxeles y la etiqueta debe quedar fuera de él.
 	var rad := 6.0
 	var m := float(r.get("radio", 0.0))
-	for off in [Vector3(m, 0, 0), Vector3(0, 0, m)]:
+	for off in [Vector3(m, 0, 0), Vector3(-m, 0, 0), Vector3(0, 0, m), Vector3(0, 0, -m)]:
 		var q := _local(Vector3(r["p"]) + off)
 		if q != Vector2.INF:
 			rad = maxf(rad, q.distance_to(p))
