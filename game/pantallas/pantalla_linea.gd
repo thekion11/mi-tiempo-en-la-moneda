@@ -27,6 +27,7 @@ var _tira: HBoxContainer
 var _panel: VBoxContainer  # columna del análisis en escritorio
 var _hoja: Control  # hoja del análisis en el teléfono
 var _aviso := ""
+var _abierta := false  # ya se mostró un trazado: al cambiar de línea hay que guardarlo
 
 
 static func crear(p_motor: MotorTurno, p_linea: String = "") -> PantallaLinea:
@@ -85,8 +86,7 @@ func _ready() -> void:
 	mapa.cambiado.connect(_analizar)
 	mapa.movida.connect(func(antes: Vector2, ahora: Vector2) -> void:
 		if nombres.has(antes):
-			nombres[ahora] = nombres[antes]
-			nombres.erase(antes))
+			nombres[ahora] = nombres[antes])  # el lugar anterior lo conserva, por si se deshace
 	mapa.elegida.connect(func(_i: int) -> void: _pintar_botones())
 	izq.add_child(_herramientas())
 	_tira = HBoxContainer.new()
@@ -218,8 +218,9 @@ func _retomar() -> void:
 
 
 func _elegir_linea(id: String) -> void:
-	if not mapa.est.is_empty():
+	if _abierta:
 		_guardar_borrador()
+	_abierta = true
 	linea = id
 	nombre = ""
 	nombres = {}
@@ -269,6 +270,8 @@ func _por_que_no() -> String:
 	match String(veredicto["razon"]):
 		"linea_corta":
 			return tr("Muy corta para este tipo: una línea nueva tiene al menos %d km.") % int(veredicto["km"])
+		"linea_cerro":
+			return tr("Cruza %s m de cerro por arriba: rodéalo o cambia a Metro, que pasa por debajo.") % Tema.miles(roundi(float(veredicto["m"]) / 100.0) * 100)
 		"linea_repetida":
 			return tr("Es casi el mismo recorrido de %s: llévala por otra zona o amplía la que ya existe.") % TextosLinea.nombre_de(String(veredicto["linea"]))
 		"linea_sin_capital":
@@ -321,7 +324,7 @@ func _pintar_tira() -> void:
 
 func _guia() -> String:
 	if mapa.est.size() == 1 and linea == "":
-		return tr("Toca donde va la siguiente estación. El recorrido va por las calles mayores.")
+		return tr("Toca donde va la siguiente estación. El recorrido va por las calles mayores y, donde no las hay, corta derecho.")
 	if linea != "":
 		return tr("Toca donde sigue la línea: se une a su punta más cercana, marcada en el mapa.")
 	return tr("Toca el mapa para poner estaciones. Las zonas más rojas tienen mucha gente sin Metro cerca.")

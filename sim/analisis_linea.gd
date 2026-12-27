@@ -199,17 +199,6 @@ func _se_devuelve(t: PackedVector2Array) -> bool:
 	return false
 
 
-func _rumbo(t: PackedVector2Array, al_final: bool) -> Vector2:
-	## Dirección con que el tramo llega a su última estación (o sale de la primera), medida en sus últimos (primeros) metros.
-	var base := t[t.size() - 1] if al_final else t[0]
-	var otro := base
-	for j in range(1, t.size()):
-		otro = t[t.size() - 1 - j] if al_final else t[j]
-		if metros(otro, base) >= float(reglas["rumbo_m"]):
-			break
-	return (base - otro) * esc if al_final else (otro - base) * esc
-
-
 func recorrido(ps: PackedVector2Array, modo: String) -> Dictionary:
 	## Une las estaciones en orden: {tramos: [puntos por tramo], pts, km, km_tramos, expro, rectos: tramos que no van por calles}.
 	var tr: Array[PackedVector2Array] = []
@@ -220,10 +209,16 @@ func recorrido(ps: PackedVector2Array, modo: String) -> Dictionary:
 		tr.append(t["pts"])
 		expro += float(t["expro"])
 		rectos += 0 if t["calles"] else 1
-	for i in range(1, tr.size()):  # se entra y se sale de la estación por la misma calle: los dos tramos van en recta, sin brazo
-		if _gira(_rumbo(tr[i - 1], true), _rumbo(tr[i], false)):
-			tr[i - 1] = PackedVector2Array([ps[i - 1], ps[i]])
-			tr[i] = PackedVector2Array([ps[i], ps[i + 1]])
+	for i in range(1, tr.size()):  # se entra y se sale de la estación por la misma calle: se quita ese brazo, doblez a doblez
+		var a := tr[i - 1]
+		var b := tr[i]
+		while a.size() + b.size() > 4 and _gira((ps[i] - a[a.size() - 2]) * esc, (b[1] - ps[i]) * esc):
+			if b.size() == 2 or (a.size() > 2 and metros(a[a.size() - 2], ps[i]) <= metros(b[1], ps[i])):
+				a.remove_at(a.size() - 2)
+			else:
+				b.remove_at(1)
+		tr[i - 1] = a
+		tr[i] = b
 	var pts := PackedVector2Array()
 	var kms := PackedFloat32Array()
 	var km := 0.0
@@ -255,10 +250,34 @@ func analizar(ps: PackedVector2Array, modo: String, la_red: Dictionary, propia: 
 			"combinaciones": comb["lista"], "lineas": comb["lineas"], "casi": comb["casi"]}
 	a["rectos"] = rec["rectos"]
 	a["vuelta"] = _vuelta(ps)
+	a["cerro_m"] = _en_cerro(rec["pts"])
 	a.merge(_superpuesta(rec["pts"], la_red["paso"]))
 	a.merge(_demanda(ps, mo, la_red["cubre"], (comb["lineas"] as Array).size()))
 	a["viajes"] = float(a["viajes"]) * (1.0 - float(a["superpuesta"]) * float(reglas["pierde_repetida"]))  # donde corre junto a otra, se reparten la gente
 	return a
+
+
+func _en_cerro(pts: PackedVector2Array) -> float:
+	## Metros del recorrido que pasan por la ladera de un cerro (San Cristóbal, Renca, la precordillera).
+	var ce: Dictionary = grafo.calles().get("cerros", _NADA)
+	if ce.is_empty():
+		return 0.0
+	if not _tablas().has("cerro"):
+		var celdas := {}
+		for x in String(ce["celdas"]).split_floats(" "):
+			celdas[int(x)] = true
+		_reales["cerro"] = celdas
+	var col := int(ce["columnas"])
+	var m := 0.0
+	for q in _muestras(pts):
+		if _reales["cerro"].has(mini(int(q.y * int(ce["filas"])), int(ce["filas"]) - 1) * col + mini(int(q.x * col), col - 1)):
+			m += float(reglas["paso_muestra_m"])
+	return m
+
+
+func sube_cerro(a: Dictionary) -> bool:
+	## ¿Pasa por arriba de un cerro un tipo que va en la superficie?
+	return not bool(modos[a["modo"]]["bajo_tierra"]) and float(a["cerro_m"]) >= float(reglas["cerro_max_m"])
 
 
 func _vuelta(ps: PackedVector2Array) -> int:
@@ -406,9 +425,12 @@ func juicio(a: Dictionary) -> Dictionary:
 	if poca or float(a["superpuesta"]) >= float(ver["superpuesta"]):
 		nota = minf(nota, buena - float(ver["paso_nota"]))  # sin gente nueva no es una buena línea, por barata que salga
 	nota = snappedf(clampf(nota, float(ver["nota_min"]), float(ver["nota_max"])), float(ver["paso_nota"]))
-	if nota >= buena:
+	if sube_cerro(a):
+		nota = minf(nota, float(ver["nota_cerro"]))
+		obs.push_front({"clave": "cerro", "tono": "mal"})
+	elif nota >= buena:
 		obs.push_front({"clave": "buena", "tono": "bien", "hab": a["hab_nuevos"]})
-	elif pierde >= maxf(float(ver["aviso_costo"]), repetida):  # el costo es lo que más baja la nota
+	elif float(a["superpuesta"]) < float(ver["superpuesta"]) and pierde >= maxf(float(ver["aviso_costo"]), repetida):  # el costo es lo que más baja la nota
 		obs.push_front({"clave": "cara", "tono": "mal", "usd": usd})
 	elif obs.is_empty():
 		obs.append({"clave": "regular", "tono": "ojo", "usd": usd})

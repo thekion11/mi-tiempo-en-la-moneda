@@ -193,7 +193,7 @@ static func _conexiones(a: Dictionary) -> VBoxContainer:
 	var sup := float(a["superpuesta"])
 	var texto := Idioma.t("%d %%") % roundi(sup * 100.0)
 	if sup > 0.05 and String(a["superpuesta_con"]) != "":
-		texto = Idioma.t("%d %%, junto a %s") % [roundi(sup * 100.0), TextosLinea.nombre_de(String(a["superpuesta_con"]))]
+		texto = Idioma.t("%d %%, junto a %s") % [roundi(sup * 100.0), TextosLinea.junto_a(a)]
 	v.add_child(_fila(Idioma.t("Recorrido repetido con otras líneas"), texto, "bien" if sup < 0.2 else ("ojo" if sup < 0.35 else "mal")))
 	return v
 

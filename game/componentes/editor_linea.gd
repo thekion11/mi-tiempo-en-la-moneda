@@ -392,7 +392,7 @@ func _dibujar_linea(propio: PackedVector2Array) -> void:
 	var pts := _pantalla(recorrido) if recorrido.size() >= 2 else propio
 	if pts.size() >= 2:
 		if recorrido.size() >= 2:
-			pts = UrbanoTrazo.redondear(pts, UrbanoTrazo.metros_a_px(300.0, size, MARGEN) * zoom, 5)
+			pts = UrbanoTrazo.redondear(pts, UrbanoTrazo.metros_a_px(300.0, size, MARGEN) * zoom, 5, propio)
 		UrbanoTrazo.trazo(self, pts, Color.WHITE, 11.0)
 		if recorrido.size() >= 2:
 			UrbanoTrazo.trazo(self, pts, color, 7.0)

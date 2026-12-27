@@ -237,10 +237,12 @@ static func _propias_px(c: Dictionary) -> Array:
 		var pts := PackedVector2Array()
 		for q in ln["trazado"]:
 			pts.append(a_px(q, c["_tam"], c["_margen"]))
-		pts = UrbanoTrazo.redondear(pts, UrbanoTrazo.metros_a_px(300.0, c["_tam"], c["_margen"]), 5)
-		var est := PackedVector2Array()
+		var sobre := PackedVector2Array()
 		for q in ln["estaciones"]:
-			var e0 := a_px(q, c["_tam"], c["_margen"])
+			sobre.append(a_px(q, c["_tam"], c["_margen"]))
+		pts = UrbanoTrazo.redondear(pts, UrbanoTrazo.metros_a_px(300.0, c["_tam"], c["_margen"]), 5, sobre)
+		var est := PackedVector2Array()
+		for e0 in sobre:
 			var e1 := UrbanoTrazo.mas_cercano(e0, pts)
 			est.append(e1 if e1 != Vector2.INF and e1.distance_to(e0) < 14.0 else e0)
 		res.append({"id": String(ln["id"]), "pts": pts, "est": est, "nombres": ln.get("nombres_estaciones", []), "operativa": String(ln["estado"]) == "operativa",
@@ -258,7 +260,7 @@ static func _ampliaciones_px(ln: Dictionary, c: Dictionary) -> Array:
 		var est := PackedVector2Array()
 		for q in am["estaciones"]:
 			est.append(a_px(q, c["_tam"], c["_margen"]))
-		res.append([UrbanoTrazo.redondear(pts, UrbanoTrazo.metros_a_px(300.0, c["_tam"], c["_margen"]), 5), est])
+		res.append([UrbanoTrazo.redondear(pts, UrbanoTrazo.metros_a_px(300.0, c["_tam"], c["_margen"]), 5, est), est])
 	return res
 
 

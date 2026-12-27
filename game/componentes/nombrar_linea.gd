@@ -53,23 +53,33 @@ static func sugeridos(p: PantallaLinea) -> Array[String]:
 		if k >= 0 and k < sug.size() and String(p.mapa.combina[i]) != "":
 			sug[k] = String(p.mapa.combina[i])
 	var usados := {}
+	if p.linea != "":
+		for x in p.l.linea(p.linea)["nombres_estaciones"]:
+			usados[String(x)] = true
 	for k in range(sug.size()):
 		sug[k] = _en_letrero(sug[k])
 		var base := sug[k]
 		var n := 2
 		while usados.has(sug[k]):  # dos estaciones junto a la misma: no llevan el mismo nombre
-			sug[k] = "%s %d" % [base, n]
+			sug[k] = "%s %d" % [base.left(24), n]
 			n += 1
 		usados[sug[k]] = true
 	return sug
 
 
 static func _en_letrero(t: String) -> String:
-	## Hasta 22 letras y sin cortar palabras (NombresEstacion entrega nombres ya cortados justo en 22).
-	if t.length() < 22:
+	## Sin cortar palabras. NombresEstacion entrega sus nombres cortados en 22 letras justas; en un letrero caben 26. Los de las estaciones
+	## reales van completos si caben.
+	var tope := 26
+	if t.length() == 22 and not UrbanoBase.datos()["estaciones"].any(func(e: Dictionary) -> bool: return String(e["n"]) == t):
+		tope = 21
+	if t.length() <= tope:
 		return t
-	var corte := t.left(22).rfind(" ")
-	return t.left(corte).strip_edges() if corte > 6 else t.left(22)
+	var palabras := t.left(tope + 1).split(" ")
+	palabras.resize(palabras.size() - 1)
+	while palabras.size() > 1 and palabras[palabras.size() - 1].to_lower() in ["de", "del", "la", "las", "los", "el", "y"]:
+		palabras.resize(palabras.size() - 1)
+	return " ".join(palabras) if not palabras.is_empty() else t.left(tope)
 
 
 static func ritmos(p: PantallaLinea) -> Control:

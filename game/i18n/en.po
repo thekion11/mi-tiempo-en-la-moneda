@@ -21296,8 +21296,8 @@ msgstr "It is almost the same route as %s: run it elsewhere or extend the existi
 msgid "Aprobarla pide %d de capital político y no te alcanza: júntalo o baja las expropiaciones."
 msgstr "Approving it takes %d political capital and you don't have enough: build it up or cut expropriations."
 
-msgid "Toca donde va la siguiente estación. El recorrido va por las calles mayores."
-msgstr "Tap where the next station goes. The route follows the main streets."
+msgid "Toca donde va la siguiente estación. El recorrido va por las calles mayores y, donde no las hay, corta derecho."
+msgstr "Tap where the next station goes. The route follows the main streets and cuts straight where there are none."
 
 msgid "Una línea lleva hasta %d estaciones: apruébala y sigue con una ampliación."
 msgstr "A line takes up to %d stations: approve it and continue with an extension."
@@ -21340,3 +21340,18 @@ msgstr "open %s"
 
 msgid "en obras %s"
 msgstr "under construction %s"
+
+msgid "Cruza %s m de cerro por arriba: rodéalo o cambia a Metro, que pasa por debajo."
+msgstr "It crosses %s m of hillside on the surface: go around it or switch to Metro, which runs underneath."
+
+msgid "Cruza un cerro por arriba: rodéalo o cambia a Metro, que pasa por debajo."
+msgstr "It crosses a hill on the surface: go around it or switch to Metro, which runs underneath."
+
+msgid "otras líneas, sobre todo %s"
+msgstr "other lines, mainly %s"
+
+msgid "a %d m"
+msgstr "%d m away"
+
+msgid "Avance: %d %%"
+msgstr "Progress: %d%%"

@@ -125,6 +125,19 @@ func _repaso(m: MotorTurno, est: PackedVector2Array, nota: float) -> void:
 		chicas.obras_terminadas.append({"cuenta": 0.3})
 	chicas.obras_terminadas.append({"nombre": "otra"})
 	_check(LineasLibres.obras_menores(chicas, 0) == 5, "siete corredores chicos valen por dos obras")
+	var cerro := PackedVector2Array([Vector2(.655, .262), Vector2(.625, .235), Vector2(.60, .21), Vector2(.57, .185), Vector2(.54, .16)])
+	_check(l.verificar({"modo": "buses", "est": cerro})["razon"] == "linea_cerro", "los buses no pasan por arriba del San Cristóbal (%s)" % l.verificar({"modo": "buses", "est": cerro}))
+	_check(l.verificar({"modo": "metro", "est": cerro})["razon"] != "linea_cerro", "el metro sí, por debajo")
+	for k in range(6):  # el dibujo pasa por cada estación
+		var modo: String = ["metro", "viaducto", "tranvia", "tren", "buses", "tren"][k]
+		var a := l.estudiar({"modo": modo, "est": AyudaLineas.proponer(l, modo, 8, k * 9)})
+		var ps: PackedVector2Array = a["est"]
+		var esc := Transform2D(Vector2(l.mapa().esc.x, 0.0), Vector2(0.0, l.mapa().esc.y), Vector2.ZERO)
+		var curva := UrbanoTrazo.redondear(esc * (a["pts"] as PackedVector2Array), 300.0, 5, esc * ps)
+		var peor := 0.0
+		for q in esc * ps:
+			peor = maxf(peor, UrbanoTrazo.mas_cercano(q, curva).distance_to(q))
+		_check(peor < 32.0, "%s: el recorrido dibujado pasa por sus estaciones (la peor, a %.0f m)" % [modo, peor])
 
 
 func _limites() -> void:

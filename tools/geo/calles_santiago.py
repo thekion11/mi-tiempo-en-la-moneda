@@ -6,16 +6,19 @@ Salida  : data/geo/calles_santiago.json: {pos: «x1 y1 x2 y2 …» en 1/10000 de
           cargar el juego y calcular su huella no se hace más lento.
 Método  : las calles dibujadas están simplificadas y no comparten cruces: se cortan donde se cruzan o donde una llega a menos de UNE_M de otra,
           se juntan los extremos a menos de JUNTA_M y queda solo la parte conectada más grande.
+          Además marca los cerros: celdas de elevacion_santiago.bin con más de PENDIENTE de cuesta, por donde nada va en la superficie.
 Uso     : python3 tools/geo/calles_santiago.py
 """
 import collections
 import json
 import math
+import struct
 from pathlib import Path
 
 GEO = Path(__file__).resolve().parents[2] / "data" / "geo"
 W, H = 26003.0, 21128.0
 CELDA, UNE_M, JUNTA_M, CLASE_MAX = 250.0, 30.0, 22.0, 3
+PENDIENTE = 0.12
 
 
 def celdas(a, b):
@@ -41,6 +44,20 @@ def cruce(a, b, c, d):
     q = (c[0] - a[0], c[1] - a[1])
     t, u = (q[0] * s[1] - q[1] * s[0]) / den, (q[0] * r[1] - q[1] * r[0]) / den
     return (t, u) if 0 <= t <= 1 and 0 <= u <= 1 else None
+
+
+def cerros():
+    b = (GEO / "elevacion_santiago.bin").read_bytes()
+    w, h = struct.unpack(">HH", b[:4])
+    g = struct.unpack(f">{w * h}H", b[4:])
+    celdas = []
+    for y in range(h):
+        for x in range(w):
+            dx = (g[y * w + min(w - 1, x + 1)] - g[y * w + max(0, x - 1)]) / (2 * W / w)
+            dy = (g[min(h - 1, y + 1) * w + x] - g[max(0, y - 1) * w + x]) / (2 * H / h)
+            if math.hypot(dx, dy) >= PENDIENTE:
+                celdas.append(y * w + x)
+    return {"columnas": w, "filas": h, "celdas": " ".join(map(str, celdas))}
 
 
 def main():
@@ -125,7 +142,7 @@ def main():
     for (u, v), cl in sorted(aristas.items()):
         if u in orden and v in orden:
             tramos += [orden[u], orden[v], cl]
-    d = {"nota": "Generado por tools/geo/calles_santiago.py desde urbano_real.json (© colaboradores de OpenStreetMap, ODbL). pos: x, y de cada cruce en 1/10000 del plano; tramos: cruce, cruce, clase de calle (0 autopista a 3 calle mayor).", "fuente": "fuentes.json#osm_odbl", "pos": " ".join(map(str, pos)), "tramos": " ".join(map(str, tramos))}
+    d = {"nota": "Generado por tools/geo/calles_santiago.py desde urbano_real.json (© colaboradores de OpenStreetMap, ODbL). pos: x, y de cada cruce en 1/10000 del plano; tramos: cruce, cruce, clase de calle (0 autopista a 3 calle mayor). cerros: celdas en ladera, según la elevación (AWS Terrain Tiles).", "fuente": "fuentes.json#osm_odbl", "pos": " ".join(map(str, pos)), "tramos": " ".join(map(str, tramos)), "cerros": cerros()}
     (GEO / "calles_santiago.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"{len(nodos)} cruces, {len(grande)} conectados, {len(tramos) // 3} tramos, {(GEO / 'calles_santiago.json').stat().st_size // 1024} KB")
 

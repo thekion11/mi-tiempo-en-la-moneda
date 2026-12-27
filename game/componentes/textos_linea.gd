@@ -24,6 +24,12 @@ static func apertura(id: String) -> String:
 	return ""
 
 
+static func junto_a(a: Dictionary) -> String:
+	## Con qué líneas se repite: una sola, o varias con la principal.
+	var con := nombre_de(String(a["superpuesta_con"]))
+	return con if float(a["superpuesta_una"]) >= 0.9 * float(a["superpuesta"]) else Idioma.t("otras líneas, sobre todo %s") % con
+
+
 static func miles_de(n: float) -> String:
 	## Gente redondeada a miles: «184 mil», «1,2 millones» o «menos de mil».
 	if n >= 999500.0:
@@ -63,7 +69,9 @@ static func observacion(o: Dictionary, a: Dictionary) -> String:
 		"vuelta":
 			return Idioma.t("La línea se devuelve en la estación %d: ponlas en orden, siempre hacia adelante.") % estacion(int(o["i"]), a)
 		"superpuesta":
-			return Idioma.t("El %d %% va junto a %s: llévala a una zona sin Metro.") % [roundi(float(o["pct"]) * 100.0), nombre_de(String(o["linea"]))]
+			return Idioma.t("El %d %% va junto a %s: llévala a una zona sin Metro.") % [roundi(float(o["pct"]) * 100.0), junto_a(a)]
+		"cerro":
+			return Idioma.t("Cruza un cerro por arriba: rodéalo o cambia a Metro, que pasa por debajo.")
 		"cerca":
 			return Idioma.t("Entre %s hay solo %s m: separa una o quítala.") % [par(int(o["i"]), a), Tema.miles(roundi(float(o["m"]) / 10.0) * 10)]
 		"lejos":

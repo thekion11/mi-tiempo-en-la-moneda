@@ -133,6 +133,7 @@ func _sexta(m: MotorTurno) -> void:
 func _en_fila(p: PantallaLinea) -> void:
 	## Toques seguidos a 500, 650 y 800 m, derechos y en curva, con el mapa como se abre: quedan en el orden en que se tocaron.
 	var tenia := p.mapa.est.duplicate()
+	var con_nombre := p.nombres.duplicate()
 	var m := p.l.mapa()
 	for paso in [500.0, 650.0, 800.0]:
 		for giro in [0.0, 0.35, -0.5]:
@@ -168,7 +169,16 @@ func _en_fila(p: PantallaLinea) -> void:
 	p.mapa.borrar()
 	p._elegir_linea("")
 	_check(p.mapa.est == tenia and p.nombre == "A medias", "y al volver sigue el trazado a medias")
+	p.mapa.borrar()
+	p._elegir_linea("P2")
+	p._elegir_linea("")
+	_check(p.mapa.est.is_empty(), "un trazado borrado no revive")
+	p.mapa.restaurar(PackedVector2Array([m.red(p.l.propias())["est"][0]["p"], Vector2(.2, .7), Vector2(.23, .7)]), Vector2.INF)
+	for x in [["Hernando de Magallanes", "Hernando de Magallanes"], ["Universidad de Santiago", "Universidad de Santiago"], ["Presidente Pedro Aguirre Cerda", "Presidente Pedro Aguirre"]]:
+		_check(NombrarLinea._en_letrero(x[0]) == x[1], "el nombre «%s» no se corta mal (%s)" % [x[0], NombrarLinea._en_letrero(x[0])])
+	p.mapa.restaurar(tenia, Vector2.INF)
 	p.nombre = "Línea Norte"
+	p.nombres = con_nombre
 	p._guardar_borrador()
 
 

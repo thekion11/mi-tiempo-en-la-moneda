@@ -426,6 +426,7 @@ const TEXTOS := {
 	"linea_sin_movimientos": "No te quedan movimientos para aprobarla esta semana: termina la semana y vuelve, tu trazado te espera aquí.",
 	"linea_sin_capital": "No te alcanza el capital político para aprobarla: júntalo o baja las expropiaciones.",
 	"linea_corta": "Es muy corta para su tipo: alárgala con más estaciones.",
+	"linea_cerro": "Cruza un cerro por arriba: rodéalo o cambia a Metro, que pasa por debajo.",
 	"linea_repetida": "Es casi el mismo recorrido de una línea que ya existe: llévala por otra zona.",
 }
 
