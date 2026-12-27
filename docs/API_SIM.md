@@ -2790,6 +2790,13 @@
 - `reaccion() -> Dictionary` — Su última reacción: {sem, clave, delta, ref, n} o {}.
 - `amanecer() -> void` — Cada semana de gobierno: lee lo nuevo del registro, ajusta la fuerza y deja una reacción si hubo algo pesado.
 
+## `RutaLimpia` (`sim/ruta_limpia.gd`)
+
+- `static puntos(grafo: GrafoTrazado, ids: Array) -> Array` — Puntos del trazado limpio redondeados como se guardan en data/propuestas.json.
+- `static calcular(grafo: GrafoTrazado, ids: Array) -> Dictionary` — El juego guarda el camino más corto por calles entre cada par de estaciones; cuando una estación queda fuera del camino
+- `static simplificar(pts: Array, tol: float) -> Array` — Douglas-Peucker: quita los puntos que se apartan menos de `tol` de la recta entre sus vecinos conservados.
+- `static suavizar(entrada: Array, vueltas: int, lp: Dictionary, fijos: Dictionary = {}) -> Array` — Esquinas redondeadas (Chaikin): cada vuelta corta las esquinas. Los extremos y los puntos `fijos` (por clave) se conservan,
+
 ## `SalaCrisis` (`sim/sala_crisis.gd`)
 
 - `cfg() -> Dictionary` — Sección leyes.json › sala_crisis ({} si no existe: el módulo queda apagado).

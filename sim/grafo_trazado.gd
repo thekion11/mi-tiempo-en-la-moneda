@@ -245,6 +245,7 @@ func estaciones_validas(estaciones: Array) -> bool:
 
 func variante_modificada(base: Dictionary, estaciones: Array, ritmo: float, cobertura: float) -> Dictionary:
 	## Variante propia: métricas de la base escaladas por la razón entre el trazado nuevo y el de la base (mismo modo constructivo).
+	## El trazado que se dibuja y se guarda es el limpio (RutaLimpia), igual que el de las variantes A/B/C: sin mover estaciones da el de la base.
 	var sl: Dictionary = params.get("sliders", {})
 	ritmo = clampf(ritmo, 0.0, 1.0)
 	cobertura = clampf(cobertura, 0.0, 1.0)
@@ -273,7 +274,7 @@ func variante_modificada(base: Dictionary, estaciones: Array, ritmo: float, cobe
 			"riesgo_ejecucion":
 				f = expro / maxf(1.0, float(base["expropiaciones"]))
 		efectos.append({"ind": ef["ind"], "delta": snappedf(float(ef["delta"]) * f, 0.1)})
-	var tz: Array = en["puntos"]
+	var tz := RutaLimpia.puntos(self, estaciones)
 	return {"id": "M", "nombre": "Trazado propio", "costo_musd": snappedf(costo, 10.0), "plazo_anios": snappedf(plazo, 0.1),
 			"poblacion_miles": roundi(pobl), "expropiaciones": roundi(expro), "rechazo_vecinal": rechazo, "efectos": efectos,
 			"trazado": tz, "estaciones": estaciones.duplicate(), "elevada": bool(base.get("elevada", false)),
