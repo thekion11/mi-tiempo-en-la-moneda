@@ -3,7 +3,7 @@ extends SceneTree
 
 ## Huella de referencia: es idéntica en Godot 4.3 y 4.7.2 (Huella escribe los números igual en todas las versiones). Si un cambio de reglas o de datos
 ## es intencional, actualízala con el valor que imprime el fallo.
-const ORO := "86a0711f4c76e8670a408a3e8acd232e1802b93ac3ec64a55a1c43fb8fb1b4c4"  # trazados limpios del Comité (borrador, rama revision/trazados-limpios): cambia el trazado guardado de cada línea del jugador
+const ORO := "d0bfda14e05cda5f6864942d42f8a62904a08118042eea4ed0c41755f692186d"  # trazados limpios del Comité (borrador, rama revision/trazados-limpios): cambia el trazado guardado de cada línea del jugador
 
 var _fallos: int = 0
 
