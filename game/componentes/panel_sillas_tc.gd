@@ -5,6 +5,7 @@ extends RefCounted
 ## está revisando, si hay. Vive en la pestaña de instituciones. Solo presentación: todo lo decide SillasTC (y TomaRazon).
 
 const COLUMNAS := 5
+const COLUMNAS_VERTICAL := 3  # 27-dic-2026: en el teléfono 5 columnas medían 443 px (520 en inglés) y ensanchaban la pestaña Congreso
 const LADO := Vector2(62, 46)
 
 
@@ -25,7 +26,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) ->
 	col.add_child(l)
 	var g := GridContainer.new()
 	g.name = "SillasTC"
-	g.columns = COLUMNAS
+	g.columns = COLUMNAS if Disposicion.activa() else COLUMNAS_VERTICAL
 	g.add_theme_constant_override("h_separation", 6)
 	g.add_theme_constant_override("v_separation", 6)
 	var nombres: Dictionary = c["textos"]["origenes"]
