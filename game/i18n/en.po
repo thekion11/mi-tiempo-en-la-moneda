@@ -20886,3 +20886,6 @@ msgstr "Transition with support"
 
 msgid "Termina el gobierno de Aylwin (1990-1994) con al menos 50 puntos de aprobación."
 msgstr "Finish Aylwin's government (1990-1994) with at least 50 approval points."
+
+msgid "adelantada a %s"
+msgstr "brought forward to %s"

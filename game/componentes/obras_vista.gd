@@ -56,6 +56,14 @@ static func inauguradas(motor: MotorTurno) -> Array[Dictionary]:
 	for o in e.obras_terminadas:
 		if ids.has(String(o["id"])):
 			res.append(o)
+	for i in range(e.registro_acciones.size() - 1, -1, -1):  # líneas reales de Metro que abren sin tu carta (LineasReales): ceremonia igual
+		var a: Dictionary = e.registro_acciones[i]
+		if int(a["turno"]) < e.turno_actual - 1:
+			break
+		if int(a["turno"]) == e.turno_actual - 1 and String(a["tipo"]) == "linea_real_abierta" and e.etapa == "gobierno":
+			var d: Dictionary = a["detalle"]
+			res.append({"id": "linea_real_%s" % d["linea"], "nombre": d["nombre"], "region": d.get("region", "metropolitana"), "carta_id": "",
+					"efectos_final": [], "linea_real": d["linea"], "retrasos": 0, "dias_totales": e.dias_por_turno, "dias_avanzados": e.dias_por_turno, "fase": 5})
 	for o in e.obras_en_curso:
 		if tramos.has(String(o["id"])):
 			var t := (o as Dictionary).duplicate()

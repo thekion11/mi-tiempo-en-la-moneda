@@ -1489,6 +1489,16 @@
 - `static resumen_ficha(m: MotorTurno, id: String) -> String` — Ficha en una línea: «Lealtad 62 · Ambición 40 · Competencia 71 · Rasgo: técnica · con molestia» (sin género).
 - `static de_area(m: MotorTurno, area: String) -> Array` — Lo que agregan los personajes a una charla del Despacho: en Gabinete, hasta dos ministros con algo que decir (su ánimo o un
 
+## `LineasReales` (`sim/lineas_reales.gd`)
+
+- `static cfg(m: MotorTurno) -> Dictionary` — La sección leyes.json › lineas_reales ({} si los datos no la traen).
+- `static de_carta(m: MotorTurno, carta_id: String) -> Dictionary` — La línea real que mueve esta carta ({} si no es una).
+- `static hoy(m: MotorTurno) -> int` — Último día de la semana en curso, en días desde el 1-ene-1970 (mismo reloj que la cabecera, Barras.fecha_iso).
+- `static apertura(m: MotorTurno, l: Dictionary) -> int` — Día efectivo de apertura: el oficial menos el adelanto de la carta, si se jugó.
+- `static jugar(m: MotorTurno, carta: Dictionary, efectos_final: Array, region: String) -> bool` — La carta de una línea real: anota el impulso en vez de abrir una obra. false si la carta no es de una línea real.
+- `static revisar(m: MotorTurno) -> void` — Al cerrar la semana: inaugura las líneas cuya apertura cae en ella o ya pasó. Cada una, una sola vez.
+- `static aperturas(m: MotorTurno) -> Dictionary` — {id: fecha AAAA-MM-DD} con la que el mapa abre cada línea en esta partida: la de su inauguración o la efectiva.
+
 ## `ListasParlamentarias` (`sim/listas_parlamentarias.gd`)
 
 - `static proyectar(m: MotorTurno) -> Array[Dictionary]` — Estimación por región, ordenada por dónde más rinde trabajar: [{region, escanos, senadores, voto_lista, electos, electos_senado,
