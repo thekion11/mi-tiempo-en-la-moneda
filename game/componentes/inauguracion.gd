@@ -118,7 +118,8 @@ func _ready() -> void:
 		col.add_child(Tema.etiqueta(Idioma.t(String(obra.get("nombre", ""))), 14, Tema.CREMA))
 	var semanas := ceili(float(obra.get("dias_totales", 0)) / maxf(1.0, float(motor.estado.dias_por_turno)))
 	var ret := int(obra.get("retrasos", 0))
-	var sub := Idioma.t("%s · %s de obra") % [NombreRegion.de_id(motor.regiones.catalogo, String(obra.get("region", "")), false), Tema.cuantos(semanas + ret, "semana", "semanas")]
+	var donde := NombreRegion.de_id(motor.regiones.catalogo, String(obra.get("region", "")), false)
+	var sub := Idioma.t("%s · %s de obra") % [donde.left(1).to_upper() + donde.substr(1), Tema.cuantos(semanas + ret, "semana", "semanas")]
 	if ret > 0:
 		sub += Idioma.t(" (%s)") % Tema.cuantos(ret, "semana de retraso", "semanas de retraso")
 	col.add_child(Tema.etiqueta(sub, 13, Tema.TEXTO_SUAVE))
