@@ -450,7 +450,7 @@
   "gobiernos.@gob_figueroa_1925.eventos.@ev_1927_contraloria.descripcion": "Create a body to oversee public spending.",
   "gobiernos.@gob_figueroa_1925.eventos.@ev_1927_contraloria.opciones.0.texto": "Create the Comptroller's Office",
   "gobiernos.@gob_figueroa_1925.eventos.@ev_1927_contraloria.opciones.1.texto": "Don't create it",
-  "gobiernos.@gob_figueroa_1925.eventos.@ev_1927_contraloria.lo_que_paso": "The Office of the Comptroller General of the Republic began work in March 1927, as the Kemmerer mission closed.",
+  "gobiernos.@gob_figueroa_1925.eventos.@ev_1927_contraloria.lo_que_paso": "The Office of the Comptroller General of the Republic, proposed by the Kemmerer mission (1925), began work in March 1927.",
   "fuentes.@mc_contraloria.institucion": "Memoria Chilena (National Library of Chile)"
  }
 }

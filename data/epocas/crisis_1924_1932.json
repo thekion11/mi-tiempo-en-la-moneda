@@ -655,7 +655,7 @@
    "id": "gob_junta_bello_1925",
    "desde": "1925-01-23",
    "hasta": "1925-03-20",
-   "como_llego": "junta",
+   "como_llego": "golpe",
    "gobernante": {
     "nombre": "Emilio Bello Codesido",
     "cargo": "Presidente de la Junta de Gobierno",
@@ -1982,7 +1982,7 @@
        ]
       }
      ],
-     "lo_que_paso": "La Contraloría General de la República entró en funciones en marzo de 1927, al cerrar la misión Kemmerer.",
+     "lo_que_paso": "La Contraloría General de la República, propuesta por la misión Kemmerer (1925), entró en funciones en marzo de 1927.",
      "fuente": "mc_contraloria",
      "cifras_ilustrativas": true
     },

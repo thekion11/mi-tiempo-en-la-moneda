@@ -533,7 +533,7 @@
   },
   "eco_riego": {
    "desde": 1914,
-   "razon": "Embalses de riego construidos por el Estado: primeras leyes de riego con fondos fiscales en 1898 (Ley 1.038) y 1914 (Ley 2.953)."
+   "razon": "Embalses de riego construidos por el Estado: primeras leyes de riego con fondos fiscales en 1898 y 1914."
   },
   "eco_ciencia": {
    "desde": 1981,
@@ -1481,7 +1481,7 @@
   },
   "cur_obras_embalse_riego": {
    "desde": 1914,
-   "razon": "Embalses de riego construidos por el Estado: primeras leyes de riego con fondos fiscales en 1898 (Ley 1.038) y 1914 (Ley 2.953)."
+   "razon": "Embalses de riego construidos por el Estado: primeras leyes de riego con fondos fiscales en 1898 y 1914."
   },
   "cur_obras_caletas_pesqueras": {
    "desde": 1990,
@@ -1942,7 +1942,7 @@
   },
   "eco_riego": {
    "desde": 1914,
-   "razon": "Embalses de riego construidos por el Estado: primeras leyes de riego con fondos fiscales en 1898 (Ley 1.038) y 1914 (Ley 2.953).",
+   "razon": "Embalses de riego construidos por el Estado: primeras leyes de riego con fondos fiscales en 1898 y 1914.",
    "metodo": "manual"
   },
   "eco_ciencia": {
@@ -11552,7 +11552,7 @@
   },
   "cur_obras_embalse_riego": {
    "desde": 1914,
-   "razon": "Embalses de riego construidos por el Estado: primeras leyes de riego con fondos fiscales en 1898 (Ley 1.038) y 1914 (Ley 2.953).",
+   "razon": "Embalses de riego construidos por el Estado: primeras leyes de riego con fondos fiscales en 1898 y 1914.",
    "metodo": "manual"
   },
   "cur_obras_caletas_pesqueras": {

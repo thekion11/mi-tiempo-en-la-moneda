@@ -9,7 +9,7 @@
     "bcn_ministerios_1942": {"institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "D.F.L. N° 6-4.817, Interior, 1942 (reorganización de ministerios)", "url": "https://www.bcn.cl/leychile/navegar?i=3701", "consultado": "2026-12-23"},
     "bcn_nueva_estructuracion": {"institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "Nueva estructuración de los servicios de la administración pública", "url": "https://www.bcn.cl/leychile/navegar?idNorma=7337", "consultado": "2026-12-23"},
     "bcn_dl_43_1924": {"institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "D.L. 43 (14-oct-1924), reorganiza los ministerios", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1051338", "consultado": "2026-12-27"},
-    "bcn_decreto_1090_1930": {"institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "Decreto 1090 del Ministerio de Relaciones Exteriores y Comercio (07-jul-1930)", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1059519", "consultado": "2026-12-27"},
+    "bcn_decreto_1090_1930": {"institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "Decreto 1090 del Ministerio de Relaciones Exteriores y Comercio (07-jul-1930)", "url": "https://www.bcn.cl/leychile/navegar?idNorma=400182", "consultado": "2026-12-27"},
     "minsal_ministros": {"institucion": "Ministerio de Salud", "titulo": "Historial de ministros de Salud", "url": "https://www.minsal.cl/historial-de-ministros-de-salud/", "consultado": "2026-12-27"},
     "ley_20423": {"institucion": "Ley 20.423 (D.O. 12-feb-2010), art. 54 (texto en FAOLEX)", "titulo": "Ley 20.423 del Sistema Institucional para el Desarrollo del Turismo", "url": "https://faolex.fao.org/docs/pdf/chi219353.pdf", "consultado": "2026-12-27"},
     "mc_osorno": {"institucion": "Memoria Chilena", "titulo": "Osorno: destrucción (1604) y repoblación (1796)", "url": "https://www.memoriachilena.gob.cl/602/w3-article-3635.html", "consultado": "2026-12-27"},
@@ -18,6 +18,7 @@
     "bcn_periodo_1823_1833": {"institucion": "Biblioteca del Congreso Nacional", "titulo": "Historia política: período 1823-1833", "url": "https://www.bcn.cl/historiapolitica/hitos_periodo/detalle_periodo.html?per=1823-1833", "consultado": "2026-12-27"},
     "bcn_elecciones_1912": {"institucion": "Biblioteca del Congreso Nacional", "titulo": "Elecciones parlamentarias de 1912 (Alianza 62 y Coalición 56 diputados; 19 y 18 senadores)", "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62888&periodo=1891-1925", "consultado": "2026-12-27"},
     "bcn_congreso_1925_1973": {"institucion": "Biblioteca del Congreso Nacional", "titulo": "El Congreso Nacional: historia 1925-1973 (132 diputados en 1926, 143 hacia 1931, 147 en 1941)", "url": "https://www.bcn.cl/historiapolitica/congreso_nacional/historia?periodo=1925-1973", "consultado": "2026-12-27"},
+    "bcn_congreso_1990": {"institucion": "Biblioteca del Congreso Nacional", "titulo": "El Congreso Nacional: historia desde 1990 (120 diputados; 38 senadores electos más 9 designados y los vitalicios, hasta la Ley 20.050; la Ley 20.840 sube a 155 y 50)", "url": "https://www.bcn.cl/historiapolitica/congreso_nacional/historia?periodo=1990-2026", "consultado": "2026-12-27"},
     "bcn_fin_binominal": {"institucion": "Biblioteca del Congreso Nacional (Ley Fácil)", "titulo": "Nuevo sistema electoral para elecciones parlamentarias: fin del sistema binominal", "url": "https://www.bcn.cl/portal/leyfacil/recurso/nuevo-sistema-electoral-para-elecciones-parlamentarias-fin-del-sistema-binominal", "consultado": "2026-12-27"},
     "obando_2017": {"institucion": "Atenea (Universidad de Concepción), n.º 516", "titulo": "Obando Camino, I.: Rotación y reelección de diputados bajo la Constitución de 1833 (2017), tabla 1", "url": "https://www.redalyc.org/pdf/328/32854633005.pdf", "consultado": "2026-12-23"},
     "bcn_senado_1812_1891": {"institucion": "Biblioteca del Congreso Nacional", "titulo": "Historia política legislativa: el Senado de Chile 1812-1891", "url": "https://tramitacion.senado.cl/senado/site/docs/20130712/20130712170935/bcn_hpl_informe_senado_1812_1891_okpmdvale.pdf", "consultado": "2026-12-23"},
@@ -212,7 +213,7 @@
   "elenco_sin_congreso": ["oposicion"],
   "duracion": {"min_semanas": 8, "nota": "Cada gobierno dura lo que duró (calendario.fin_mandato), con un mínimo de 8 semanas para los de días. Con un final histórico evitable, el gobierno sigue hasta su fin constitucional si el jugador lo evita."},
   "congreso": {
-    "nota": "Cámaras de las épocas cuyo paquete no trae cifras: el Senado de 1823 (9) y el de la Constitución de 1828 (16, dos por provincia) según la BCN; el Congreso Constituyente de 1823 tuvo 56 diputados (BCN); para 1826-1831 no hay cifra verificada y se repite esa, ROTULADA como aproximada. República liberal: diputados de la elección vigente al empezar cada gobierno (Obando 2017, tabla 1) y Senado de 20 hasta la reforma de 1874, que lo eligió por provincias a razón de uno por cada tres diputados (Memoria Chilena). Desde 1912 el Senado tuvo 37 miembros y la Cámara 118 (BCN, elecciones de 1912); 1932-1941: Cámara de 143 (BCN). 1990-2018: 120 diputados y 38 senadores electos, más los designados y vitalicios hasta 2006 (sumados en los bandos); 2018-2022: 155 y 43 (BCN Ley Fácil).",
+    "nota": "Cámaras de las épocas cuyo paquete no trae cifras: el Senado de 1823 (9) y el de la Constitución de 1828 (16, dos por provincia) según la BCN; el Congreso Constituyente de 1823 tuvo 56 diputados (BCN); para 1826-1831 no hay cifra verificada y se repite esa, ROTULADA como aproximada. República liberal: diputados de la elección vigente al empezar cada gobierno (Obando 2017, tabla 1) y Senado de 20 hasta la reforma de 1874, que lo eligió por provincias a razón de uno por cada tres diputados (Memoria Chilena). Desde 1912 el Senado tuvo 37 miembros y la Cámara 118 (BCN, elecciones de 1912); 1932-1941: Cámara de 143 (BCN). 1990-2018: 120 diputados y 38 senadores electos, más 9 designados y los vitalicios hasta 2006 (BCN): 47 en 1990 y 1994, 49 en 2000 con dos vitalicios; 2018-2022: 155 y 43, mientras el Senado se renovaba hacia 50 (la cifra 43 es la suma de los bandos, sin fuente que la diga).",
     "gobiernos": {
       "gob_freire_1823": {"senadores": 9, "diputados": 56, "fuente": "bcn_periodo_1823_1833"},
       "gob_blanco_encalada_1826": {"senadores": 9, "diputados": 56, "fuente": "bcn_senado_1812_1891", "aproximado": true},
@@ -230,13 +231,13 @@
       "gob_alessandri_1920": {"senadores": 37, "diputados": 118, "fuente": "bcn_elecciones_1912"},
       "gob_alessandri_1932": {"senadores": 45, "diputados": 143, "fuente": "bcn_congreso_1925_1973"},
       "gob_aguirre_cerda_1938": {"senadores": 45, "diputados": 143, "fuente": "bcn_congreso_1925_1973"},
-      "gob_aylwin_1990": {"senadores": 47, "diputados": 120, "fuente": "bcn_fin_binominal"},
-      "gob_presidencia_1994": {"senadores": 46, "diputados": 120, "fuente": "bcn_fin_binominal"},
-      "gob_presidencia_2000": {"senadores": 49, "diputados": 120, "fuente": "bcn_fin_binominal"},
-      "gob_presidencia_2006": {"senadores": 38, "diputados": 120, "fuente": "bcn_fin_binominal"},
-      "gob_presidencia_2010": {"senadores": 38, "diputados": 120, "fuente": "bcn_fin_binominal"},
-      "gob_presidencia_2014": {"senadores": 38, "diputados": 120, "fuente": "bcn_fin_binominal"},
-      "gob_presidencia_2018": {"senadores": 43, "diputados": 155, "fuente": "bcn_fin_binominal"}
+      "gob_aylwin_1990": {"senadores": 47, "diputados": 120, "fuente": "bcn_congreso_1990"},
+      "gob_presidencia_1994": {"senadores": 47, "diputados": 120, "fuente": "bcn_congreso_1990"},
+      "gob_presidencia_2000": {"senadores": 49, "diputados": 120, "fuente": "bcn_congreso_1990"},
+      "gob_presidencia_2006": {"senadores": 38, "diputados": 120, "fuente": "bcn_congreso_1990"},
+      "gob_presidencia_2010": {"senadores": 38, "diputados": 120, "fuente": "bcn_congreso_1990"},
+      "gob_presidencia_2014": {"senadores": 38, "diputados": 120, "fuente": "bcn_congreso_1990"},
+      "gob_presidencia_2018": {"senadores": 43, "diputados": 155, "fuente": "bcn_congreso_1990"}
     }
   },
   "finales": {
