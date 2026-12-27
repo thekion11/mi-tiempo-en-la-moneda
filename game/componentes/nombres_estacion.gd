@@ -56,8 +56,14 @@ static func sugerir(posiciones: Array) -> Array[String]:
 				if ds < mejor_s and not reales.has(cand):  # «Ñuble Poniente» ya es otra estación: no se repite lejos de ella
 					mejor_s = ds
 					base = cand
-		if base == "" and not reales.has(_comuna(p)):  # la comuna, si no es también el nombre de una estación lejana (Pudahuel)
-			base = _comuna(p)
+		if base == "":  # la comuna con su punto cardinal («Pudahuel Norponiente»), sin repetir otra estación ni otro nombre de la línea
+			var c := _comuna_y_centro(p)
+			if not c.is_empty():
+				for cand in ["%s %s" % [c[0], _cardinal8(c[1], p)], String(c[0])]:
+					if base == "" and not reales.has(cand) and not usados.has(cand) and cand.length() <= LARGO_COMBINACION:
+						base = cand
+				if base == "" and not reales.has("%s %s" % [c[0], _cardinal8(c[1], p)]):
+					base = "%s %s" % [c[0], _cardinal8(c[1], p)]  # ya usado en la línea: lleva número («Pudahuel Poniente 2»)
 		if base == "":
 			base = Idioma.t("Estación %d") % (k + 1)
 		base = _acortar(base, LARGO_COMBINACION) if not comb.is_empty() else base.left(LARGO_MAX)  # una combinación, en palabras enteras
@@ -106,14 +112,22 @@ static func _lugar(p: Array, d: Dictionary, reales: Dictionary) -> String:
 	return res
 
 
-static func _comuna(p: Array) -> String:
+static func _comuna_y_centro(p: Array) -> Array:
+	## [nombre, centro en el plano] de la comuna más cercana, si su centro queda a menos de RADIO_COMUNA_M; si no, [].
 	var bb: Array = UrbanoBase.datos().get("bbox", [-70.8, -33.57, -70.52, -33.38])
 	var mejor := RADIO_COMUNA_M
-	var res := ""
+	var res: Array = []
 	for c in RecorridoTrazado.COMUNAS:
 		var q := [(float(c[2]) - float(bb[0])) / (float(bb[2]) - float(bb[0])), (float(bb[3]) - float(c[1])) / (float(bb[3]) - float(bb[1]))]
 		var m := metros(p, q)
 		if m < mejor:
 			mejor = m
-			res = String(c[0])
+			res = [String(c[0]), q]
 	return res
+
+
+static func _cardinal8(desde: Array, hasta: Array) -> String:
+	## Uno de ocho rumbos (Norte, Nororiente, Oriente…) de `desde` a `hasta`.
+	var ang := atan2((float(hasta[1]) - float(desde[1])) * M_ALTO, (float(hasta[0]) - float(desde[0])) * M_ANCHO)  # y crece hacia el sur
+	var rumbos := ["Oriente", "Suroriente", "Sur", "Surponiente", "Poniente", "Norponiente", "Norte", "Nororiente"]
+	return Idioma.t(rumbos[posmod(roundi(ang / (PI / 4.0)), 8)])

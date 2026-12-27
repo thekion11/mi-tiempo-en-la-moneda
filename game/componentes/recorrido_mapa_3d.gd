@@ -215,3 +215,23 @@ func alta_calidad() -> void:
 	## compatibilidad lavaban los colores y borraban las calles.
 	_vp.msaa_3d = Viewport.MSAA_4X
 
+
+func _pasillo(a: Vector3, b: Vector3) -> Node3D:
+	## Pasillo de combinación entre la estación nueva y la existente (como en los planos del Metro): una cinta clara con borde
+	## oscuro, para que las dos se lean como una sola estación.
+	var n := Node3D.new()
+	var alto := maxf(a.y, b.y) + 0.2
+	var pa := Vector3(a.x, alto, a.z)
+	var pb := Vector3(b.x, alto, b.z)
+	pb -= (pb - pa).normalized() * 0.3 * _lod  # termina en el borde del círculo existente, que sigue a la vista
+	n.add_child(_multi([_tramo(pa, pb, 0.62 * _lod, 0.02)], _material(Tema.TINTA), [], true))
+	n.add_child(_multi([_tramo(pa + Vector3(0, 0.03, 0), pb + Vector3(0, 0.03, 0), 0.4 * _lod, 0.02)], _material(Tema.CREMA), [], true))
+	n.visible = false
+	return n
+
+
+func _linea_metro(id: String) -> Dictionary:
+	for l in UrbanoBase.datos().get("metro", []):
+		if String(l["id"]) == id:
+			return l
+	return {}

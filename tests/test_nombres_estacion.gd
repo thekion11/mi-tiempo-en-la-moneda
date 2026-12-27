@@ -7,7 +7,8 @@ extends SceneTree
 const AEROPUERTO_LATLON := [-33.393, -70.786]  # Arturo Merino Benítez (los datos lo tenían 15 km al sur)
 const ESTACION_CENTRAL_LATLON := [-33.452, -70.679]
 const TOLERANCIA_LUGAR_M := 1000.0
-const PUNTOS := {"Oriente": Vector2.RIGHT, "Poniente": Vector2.LEFT, "Norte": Vector2.UP, "Sur": Vector2.DOWN}
+const PUNTOS := {"Oriente": Vector2.RIGHT, "Poniente": Vector2.LEFT, "Norte": Vector2.UP, "Sur": Vector2.DOWN,
+	"Nororiente": Vector2(0.71, -0.71), "Norponiente": Vector2(-0.71, -0.71), "Suroriente": Vector2(0.71, 0.71), "Surponiente": Vector2(-0.71, 0.71)}
 
 var _fallos := 0
 
@@ -81,6 +82,7 @@ func _lugares(d: Dictionary) -> void:
 
 func _nombre(d: Dictionary, donde: String, p: Array, nombre: String) -> void:
 	var base := nombre.trim_suffix(" 2").trim_suffix(" 3")
+	_check(not (base.begins_with("Estación ") and base.trim_prefix("Estación ").is_valid_int()), "%s: «%s» no es un nombre útil para una inauguración" % [donde, nombre])
 	var comb := NombresEstacion.combina_con(p)
 	if not comb.is_empty():
 		_check(base == String(comb[0]["n"]), "%s: a %d m de %s es combinación y debe llamarse así, no «%s»" % [donde, roundi(float(comb[0]["m"])), comb[0]["n"], nombre])
@@ -95,6 +97,11 @@ func _nombre(d: Dictionary, donde: String, p: Array, nombre: String) -> void:
 				if String(e["n"]).ends_with(de) and NombresEstacion.metros(p, e["p"]) < NombresEstacion.RADIO_ESTACION_M:
 					var dir := Vector2((float(p[0]) - float(e["p"][0])) * NombresEstacion.M_ANCHO, (float(p[1]) - float(e["p"][1])) * NombresEstacion.M_ALTO)
 					hallada = hallada or dir.normalized().dot(PUNTOS[punto]) > 0.7
+			for c in RecorridoTrazado.COMUNAS:  # o al rumbo dicho del centro de esa comuna
+				if String(c[0]) == de:
+					var q := _plano(d, [c[1], c[2]])
+					var dir := Vector2((float(p[0]) - float(q[0])) * NombresEstacion.M_ANCHO, (float(p[1]) - float(q[1])) * NombresEstacion.M_ALTO)
+					hallada = hallada or (dir.normalized().dot(PUNTOS[punto]) > 0.6 and dir.length() < NombresEstacion.RADIO_COMUNA_M)
 			_check(hallada, "%s: «%s» debe quedar al %s de una estación %s cercana" % [donde, nombre, String(punto).to_lower(), de])
 	for l in d["lugares"]:
 		if String(l["n"]) == base:

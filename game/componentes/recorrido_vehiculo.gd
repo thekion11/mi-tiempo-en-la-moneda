@@ -30,12 +30,13 @@ static func largo_coche(tipo: String) -> float:
 	return float(f["largo"]) + float(f["hueco"])
 
 
-static func armar(padre: Node3D, tipo: String, color: Color, escala: float, mat: Callable) -> Array[MeshInstance3D]:
-	## mat: Callable(color: Color) -> Material. Devuelve los coches, ocultos, ya colgados de `padre`.
+static func armar(padre: Node3D, tipo: String, color: Color, escala: float, mat: Callable, ancho := 0.0) -> Array[MeshInstance3D]:
+	## mat: Callable(color: Color) -> Material. `escala` agranda el largo; `ancho` (si no es 0) fija el ancho y el alto, para que
+	## el vehículo vaya en proporción con la línea aunque se alargue para verse en la vista final. Devuelve los coches, ocultos.
 	var f: Dictionary = FORMAS.get(tipo, FORMAS["metro"])
 	var res: Array[MeshInstance3D] = []
-	var w := float(f["ancho"]) * escala
-	var h := float(f["alto"]) * escala
+	var w := ancho if ancho > 0.0 else float(f["ancho"]) * escala
+	var h := w * float(f["alto"]) / float(f["ancho"]) * 0.6
 	var l := float(f["largo"]) * escala
 	for k in range(int(f["coches"])):
 		var coche := _caja(Vector3(w, h, l), mat.call(Tema.TINTA))  # techo y carrocería oscuros: desde arriba se lee sobre el mapa claro
@@ -44,6 +45,7 @@ static func armar(padre: Node3D, tipo: String, color: Color, escala: float, mat:
 		else:
 			coche.add_child(_caja(Vector3(w * 1.04, h * 0.23, l * 0.96), mat.call(color), Vector3(0, -h * 0.17, 0)))
 		coche.add_child(_caja(Vector3(w * 1.04, h * 0.26, l * 0.84), mat.call(Tema.CREMA), Vector3(0, h * 0.2, 0)))  # ventanas
+		coche.add_child(_caja(Vector3(w * 0.4, h * 0.1, l * 0.9), mat.call(color), Vector3(0, h * 0.52, 0)))  # franja en el techo: se ve desde arriba
 		if tipo == "tranvia":
 			coche.add_child(_caja(Vector3(w * 0.1, h * 0.35, l * 0.3), mat.call(Tema.TINTA), Vector3(0, h * 0.65, 0)))
 		coche.visible = false

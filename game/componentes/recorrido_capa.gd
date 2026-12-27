@@ -14,6 +14,7 @@ const TAM_SUBTITULO := 13
 const TAM_FICHA := 12
 const MARGEN_OBS := 7.0  # píxeles libres entre un nombre de calle y una línea o estación
 const CELDA_OBS := 48.0
+const SEPARA_ETIQUETA := 12.0  # px entre el centro de una estación y su etiqueta (más o menos el radio de su círculo)
 const ESCALA_HORIZONTAL := 1.35  # en horizontal la pantalla lógica es de 1280 de ancho: letreros más grandes para que se lean
 const TITULO_MIN := 14  # el título largo se achica hasta este tamaño y, si aún no cabe, va en dos líneas
 
@@ -93,12 +94,6 @@ func _draw() -> void:
 	var alto_titulo := _titulo(f)
 	var alto_ficha := _ficha(f) if mapa.mostrar_ficha else 0.0
 	var zona := Rect2(MARGEN, alto_titulo + 4.0, _sz.x - 2.0 * MARGEN, _sz.y - alto_titulo - alto_ficha - 8.0)
-	for r in mapa.rotulos:
-		if r["visible"] and r["tipo"] == "estacion":
-			_estacion(f, r, zona)
-	for r in mapa.rotulos:
-		if r["visible"] and r["tipo"] in ["linea", "previa"]:
-			_linea(f, r, zona)
 	_obs.clear()  # líneas y estaciones en pantalla: un nombre de calle no se pone encima
 	for q in mapa.obstaculos:
 		var o := _local(q)
@@ -107,6 +102,12 @@ func _draw() -> void:
 			if not _obs.has(c):
 				_obs[c] = []  # Array y no PackedVector2Array: un arreglo empacado dentro de un diccionario se copiaría al agregar
 			(_obs[c] as Array).append(o)
+	for r in mapa.rotulos:
+		if r["visible"] and r["tipo"] == "estacion":
+			_estacion(f, r, zona)
+	for r in mapa.rotulos:
+		if r["visible"] and r["tipo"] in ["linea", "previa"]:
+			_linea(f, r, zona)
 	if mapa.detalle_cercano:
 		var nuevas := {}
 		for r in mapa.rotulos:
@@ -152,15 +153,24 @@ func _estacion(f: Font, r: Dictionary, zona: Rect2) -> void:
 	var w := maxf(f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_ESTACION).x, w_comb)
 	var h := TAM_ESTACION + 9.0 + (20.0 if not combina.is_empty() else 0.0)
 	var caja_w := w + 16.0 + (34.0 if con_banos else 0.0)
-	var rc := Rect2(p + Vector2(12, -h * 0.5), Vector2(caja_w, h))
-	if rc.end.x > zona.end.x:
-		rc.position.x = p.x - 12.0 - caja_w  # al otro lado del punto si no cabe
-	rc.position = rc.position.clamp(zona.position, zona.end - rc.size)
-	for _i in range(6):
-		if _libre(rc):
+	var rc := Rect2(p + Vector2(SEPARA_ETIQUETA, -h * 0.5), Vector2(caja_w, h))
+	var primera := Rect2()
+	for d in [Vector2(SEPARA_ETIQUETA, -h * 0.5), Vector2(-SEPARA_ETIQUETA - caja_w, -h * 0.5), Vector2(SEPARA_ETIQUETA, -h - SEPARA_ETIQUETA),
+			Vector2(SEPARA_ETIQUETA, SEPARA_ETIQUETA), Vector2(-SEPARA_ETIQUETA - caja_w, -h - SEPARA_ETIQUETA),
+			Vector2(-SEPARA_ETIQUETA - caja_w, SEPARA_ETIQUETA), Vector2(SEPARA_ETIQUETA * 3.0, -h * 0.5), Vector2(-SEPARA_ETIQUETA * 3.0 - caja_w, -h * 0.5)]:
+		var c := Rect2(p + d, rc.size)
+		c.position = c.position.clamp(zona.position, zona.end - c.size)
+		if c.grow(SEPARA_ETIQUETA * 0.7).has_point(p):  # al acercarse a un borde la caja se corre: nunca encima de su propia estación
+			continue
+		if primera.size == Vector2.ZERO and _libre(c):
+			primera = c
+		if _libre(c) and not _sobre_linea(c):  # a un lado, sin tapar la línea ni otra etiqueta
+			rc = c
 			break
-		rc.position.y = minf(rc.position.y + h + 3.0, zona.end.y - h)
-	draw_line(p, rc.position + Vector2(0 if rc.position.x > p.x else rc.size.x, h * 0.5), Color(Tema.TINTA, 0.5), 1.0)
+		rc = primera if primera.size != Vector2.ZERO else c
+	var ancla := rc.position + Vector2(0 if rc.position.x > p.x else rc.size.x, h * 0.5)
+	if p.distance_to(ancla) > SEPARA_ETIQUETA * 1.6:  # el conector parte en el borde del círculo, no en su centro
+		draw_line(p + (ancla - p).normalized() * SEPARA_ETIQUETA, ancla, Color(Tema.TINTA, 0.5), 1.0)
 	_caja(rc, Color(Tema.CREMA, 0.95), r["color"])
 	draw_string(f, rc.position + Vector2(9, TAM_ESTACION + 3), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_ESTACION, Tema.TINTA)
 	var x := rc.position.x + 9.0
@@ -229,6 +239,18 @@ func _detalle(f: Font, r: Dictionary, zona: Rect2) -> void:
 	draw_string_outline(f, rc.position + Vector2(0, tam), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, 4, Color(Tema.CREMA, 0.9))
 	draw_string(f, rc.position + Vector2(0, tam), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, color)
 	_ocupado.append(rc)
+
+
+func _sobre_linea(r: Rect2) -> bool:
+	## ¿La caja tapa algún punto de una línea o estación en pantalla?
+	var c0 := Vector2i((r.position / CELDA_OBS).floor())
+	var c1 := Vector2i((r.end / CELDA_OBS).floor())
+	for cx in range(c0.x, c1.x + 1):
+		for cy in range(c0.y, c1.y + 1):
+			for o in _obs.get(Vector2i(cx, cy), []):
+				if r.grow(2.0).has_point(o):
+					return true
+	return false
 
 
 func _tapa(p: Vector2, eje: Vector2, w: float) -> bool:
