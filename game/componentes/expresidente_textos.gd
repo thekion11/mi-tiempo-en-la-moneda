@@ -59,4 +59,4 @@ static func gobierno(m: MotorTurno) -> String:
 	## Quién te sucedió, en pocas palabras (tras una caída siempre gobierna el otro sector).
 	if m.estado.etapa == "crisis":
 		return Idioma.t("tu gobierno no llegó al final.")
-	return Idioma.t("tu candidato asumió con tu apoyo.") if SucesionCarrera.sector_propio(m) else Idioma.t("asumió con un programa distinto al tuyo.")
+	return Idioma.t("asumió el candidato de tu sector.") if SucesionCarrera.sector_propio(m) else Idioma.t("asumió con un programa distinto al tuyo.")

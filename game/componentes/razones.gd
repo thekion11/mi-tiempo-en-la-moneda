@@ -271,6 +271,7 @@ const TEXTOS := {
 	"etapa_sin_urgencia": "En esta etapa ya no se puede apurar el proyecto; espera a que termine.",
 	"proyecto_no_en_tramite": "Ese proyecto no está en trámite en el Congreso: preséntalo primero.",
 	"limite_delegaciones": "Ya delegaste el máximo de cartas esta semana; se renueva la próxima.",
+	"encargo_en_espera": "Ese ministro ya hizo su encargo hace poco: vuelve a estar listo en unas semanas.",
 	"capacidad_obras": "Tus equipos ya ejecutan todas las obras que pueden: ningún ministro abre otra hasta que termine alguna. Juégala tú mismo o espera.",
 	"sin_visto_bueno_hacienda": "Hacienda no da el visto bueno: este encargo dejaría la caja casi vacía. Juégala tú mismo o espera a que la caja se recupere.",
 	"ministro_fuera_del_gabinete": "Ese ministro no está en tu gabinete: delega en uno de los que aparecen en la lista.",
