@@ -794,6 +794,18 @@
 - `carta_repetida(carta_id: String) -> bool` — §FB (dueño: «hay proyectos de ley que crean empresas del estado aun estas ya habiendo siendo creada»): true si la carta crea una empresa que ya existe.
 - `crear_por_ley(carta_id: String) -> String` — La ley de la carta ya se aprobó y se pagó: crea la empresa (modelo de la ley, sin volver a cobrar). Si ya existía, la capitaliza.
 
+## `EncargosMinistros` (`sim/encargos_ministros.gd`)
+
+- `cfg() -> Dictionary` — Sección leyes.json › encargos_ministros ({} si no existe: el módulo queda apagado).
+- `activo() -> bool` — ¿Sección activa en leyes.json? En una época histórica se apaga, como la hoja de ruta: los encargos nombran instituciones de hoy
+- `de_ministro(ministro_id: String) -> Dictionary` — El encargo propio del ministro (según su ministerio) con el remate de su estilo: {titulo, texto, efectos, estilo, remate}; {} si no tiene.
+- `espera(ministro_id: String) -> int` — Semanas que faltan para que el ministro pueda volver a hacer su encargo (0 = ya puede).
+- `verificar(ministro_id: String) -> Dictionary` — ¿Puede el ministro hacer su encargo ahora? {ok, razon}.
+- `disponibles() -> Array[String]` — Ministros del gabinete que pueden hacer su encargo ahora, en el orden del gabinete.
+- `prob_fallo(ministro_id: String) -> float` — Probabilidad de que el encargo salga mal (la de una carta de su propia área).
+- `encargar(ministro_id: String) -> Dictionary` — El ministro hace su encargo propio. Se guarda como entrada «ext».
+- `reproducir(ent: Dictionary) -> void` — Replay de un encargo.
+
 ## `Encuestadoras` (`sim/encuestadoras.gd`)
 
 - `publicadas() -> Array` — Todas las encuestas guardadas, de la más antigua a la más reciente (solo lectura).
@@ -1147,6 +1159,7 @@
 - `cerrar_camino(opcion: String) -> Dictionary` — Decisión de cierre del camino pendiente (sucesor: campana / silencio; memorias: todo / prudencia; investigación: colaborar / defenderse).
 - `destinos() -> Array[Dictionary]` — Qué puedes ser al dejar La Moneda, con lo que hiciste: [{id, nombre, texto, ok, falta}] en el orden de los datos.
 - `elegir_destino(id: String) -> Dictionary` — Cierra la etapa con qué ser al dejar La Moneda (solo tras los 8 trimestres y sin cierres pendientes).
+- `a_carrera() -> bool` — ¿Elegiste buscar otro cargo público? (la Carrera sigue desde la pantalla del epílogo, FlujoCarrera.desde_moneda).
 - `vuelve() -> bool` — ¿Elegiste volver a competir? (la carrera sigue desde la pantalla del epílogo).
 - `noticia(t: int) -> Dictionary` — Qué hizo el nuevo gobierno con lo tuyo en el trimestre `t`: {texto, ley, obra} (texto de leyes.json › expresidente › noticias, con
 - `epilogo() -> Dictionary` — {titulo, lineas}: qué quedó de ti (el camino que más trabajaste y cómo cerró cada uno).

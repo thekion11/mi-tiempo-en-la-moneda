@@ -7,6 +7,7 @@ extends Control
 signal cambio  # una decisión quedó anotada: Main guarda
 signal volver  # volver a la pantalla de fin
 signal competir  # elegiste volver a competir: la carrera sigue
+signal otro_cargo  # 26-dic-2026: elegiste buscar otro cargo público: la Carrera sigue (FlujoCarrera.desde_moneda)
 
 var motor: MotorTurno
 var _lista: VBoxContainer
@@ -26,6 +27,7 @@ static func abrir(main: Node) -> PantallaExpresidente:
 			UrbanoBase.reiniciar()
 			main.guardar()
 			main.mostrar_dia())
+	p.otro_cargo.connect(func() -> void: FlujoCarrera.desde_moneda(main))
 	main.guardar()
 	main._cambiar(p)
 	return p
@@ -186,6 +188,11 @@ func _final(ex: Expresidente) -> void:
 		b.name = "Competir"
 		b.pressed.connect(func() -> void: competir.emit())
 		_lista.add_child(b)
+	if ex.a_carrera():
+		var c := Tema.boton(tr("Buscar otro cargo público"), Tema.ORO, Tema.TINTA, 15, 52)
+		c.name = "OtroCargo"
+		c.pressed.connect(func() -> void: otro_cargo.emit())
+		_lista.add_child(c)
 
 
 func _nota(texto: String) -> Label:

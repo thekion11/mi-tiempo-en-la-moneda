@@ -20552,8 +20552,8 @@ msgstr "You stay quiet this quarter and watch what the new government does with 
 msgid "tu gobierno no llegó al final."
 msgstr "your government did not last its term."
 
-msgid "tu candidato asumió con tu apoyo."
-msgstr "your candidate took office with your support."
+msgid "asumió el candidato de tu sector."
+msgstr "your side's candidate took office."
 
 msgid "asumió con un programa distinto al tuyo."
 msgstr "someone took office with a different programme from yours."
@@ -20578,8 +20578,8 @@ msgstr "What do you want to be now?"
 msgid "Tu gobierno no llegó al final. Otro sector ocupa ahora tu oficina."
 msgstr "Your government did not last its term. The other side now sits in your office."
 
-msgid "Gobierna tu sector: tu candidato asumió con tu apoyo."
-msgstr "Your side governs: your candidate took office with your support."
+msgid "Gobierna tu sector: asumió el candidato de tu sector."
+msgstr "Your side governs: your side's candidate took office."
 
 msgid "Gobierna el otro sector: asumió con un programa distinto al tuyo."
 msgstr "The other side governs: it took office with a different programme from yours."
@@ -20823,6 +20823,39 @@ msgstr "Your teams are already running every public work they can: no minister w
 msgid "Hacienda no da el visto bueno: este encargo dejaría la caja casi vacía. Juégala tú mismo o espera a que la caja se recupere."
 msgstr "The Finance Ministry won't sign off: this task would leave the treasury almost empty. Play it yourself or wait for the treasury to recover."
 
+msgid "%s: salió a medias."
+msgstr "%s: it only half worked."
+
+msgid "%s: encargo cumplido."
+msgstr "%s: errand done."
+
+msgid "Cada ministro trae una tarea que solo él o ella puede hacer. Cuesta un movimiento y una delegación de la semana, y puede salir mal."
+msgstr "Each minister brings a task only they can do. It costs one move and one of the week's delegations, and it can go wrong."
+
+msgid "ENCARGOS PROPIOS · %d de %d delegaciones de esta semana usadas"
+msgstr "OWN ERRANDS · %d of %d delegations used this week"
+
+msgid "Encargar"
+msgstr "Assign"
+
+msgid "Listo en %s"
+msgstr "Ready in %s"
+
+msgid "capital político"
+msgstr "political capital"
+
+msgid "Tus ministros tienen %s listos en Gestión › Encargos."
+msgstr "Your ministers have %s ready in Management › Errands."
+
+msgid "Encargos"
+msgstr "Errands"
+
+msgid "Ese ministro ya hizo su encargo hace poco: vuelve a estar listo en unas semanas."
+msgstr "That minister did their errand recently: it will be ready again in a few weeks."
+
+msgid "rival"
+msgstr "rival"
+
 # R25: logros propios de cada época (data/escenarios/logros.json)
 msgid "Gobernar el Reino"
 msgstr "Governing the Kingdom"
@@ -20952,3 +20985,69 @@ msgstr "base map © OpenStreetMap contributors"
 
 msgid "GRAN SANTIAGO"
 msgstr "GREATER SANTIAGO"
+
+msgid "encargo propio"
+msgstr "own errand"
+
+msgid "encargos propios"
+msgstr "own errands"
+
+msgid "Cuesta: %s"
+msgstr "Costs: %s"
+
+msgid "%s: lo dejó sin hacer."
+msgstr "%s: left it undone."
+
+msgid "%s: salió mal y terminó en escándalo (baja tu aprobación y tu capital político)."
+msgstr "%s: it went wrong and ended in a scandal (your approval and political capital drop)."
+
+msgid "Suroriente"
+msgstr "Suroriente"
+
+msgid "Surponiente"
+msgstr "Surponiente"
+
+msgid "Norponiente"
+msgstr "Norponiente"
+
+msgid "Nororiente"
+msgstr "Nororiente"
+
+msgid "abiertas"
+msgstr "open"
+
+msgid "estaciones abiertas"
+msgstr "open stations"
+
+msgid "km abiertos en Santiago"
+msgstr "open km in Santiago"
+
+msgid "En obras o proyecto: %s, %s y %s km."
+msgstr "In the works or planned: %s, %s and %s km."
+
+msgid "Todavía no creabas ninguna línea."
+msgstr "You had not created any line yet."
+
+msgid "abre el primer tramo %s"
+msgstr "first section opens %s"
+
+msgid "completa %s"
+msgstr "complete %s"
+
+msgid "aprobada %s"
+msgstr "approved %s"
+
+msgid "proyecto aprobado"
+msgstr "project approved"
+
+msgid "línea abierta"
+msgstr "open line"
+
+msgid "líneas abiertas"
+msgstr "open lines"
+
+msgid "estación abierta"
+msgstr "open station"
+
+msgid "km abiertos"
+msgstr "km open"
