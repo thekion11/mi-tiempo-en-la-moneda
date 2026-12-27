@@ -4,10 +4,10 @@ extends RefCounted
 ## estallido social— donde las primeras horas pesan mucho»). Cuatro tipos novelizados (leyes.json › sala_crisis › tipos; hechos reales con
 ## fuente en data/fuentes.json, nombres y cifras del juego ficticios). Cada semana de gobierno, desde primera_semana, pasado el enfriamiento y
 ## bajo max_por_gobierno, una crisis estalla con prob_semana (sorteo con la semilla y la semana, sin el azar del motor) entre los tipos posibles
-## (meses y condición). Al estallar: golpe inmediato, choque económico y una carta para responder sube al mazo (hechos_cartas); el aviso va
-## como evento urgente del ritmo compartido (gasta fichas). Luego, cuatro decisiones en horas (H+1, H+6, H+24, H+72): los efectos de cada
-## opción se multiplican por peso_hora de su etapa (las primeras pesan más), algunas dejan un eco semanal, marcas que abren otras opciones
-## (requiere), cambios en la relación del gobernador de la zona y hechos en el ministro a cargo (crisis_bien o crisis_mal). Lo que no se
+## (época «desde»/«hasta», meses y condición). Al estallar: golpe inmediato, choque económico y una carta para responder sube al mazo
+## (hechos_cartas); el aviso va como evento urgente del ritmo compartido (gasta fichas). Luego, cuatro decisiones en horas (H+1, H+6,
+## H+24, H+72): los efectos de cada opción se multiplican por peso_hora de su etapa (las primeras pesan más), algunas dejan un eco
+## semanal, marcas que abren otras opciones (requiere), cambios en la relación del gobernador de la zona y hechos en el ministro a cargo (crisis_bien o crisis_mal). Lo que no se
 ## decide esa semana se resuelve solo al amanecer siguiente con la opción por defecto y el costo sin_conduccion. balance_semanas después llega
 ## un aviso con el balance según el puntaje (suma de calidad × peso). Cada decisión es una entrada «ext» (módulo «sala»).
 ## Estado: estado.extra["sala"] = {c: ciclo, n: crisis del gobierno, ult: semana de la última, act: {tipo, sem, etapa, dec: [índices],
@@ -55,6 +55,37 @@ func estado() -> Dictionary:
 func tipo(id: String) -> Dictionary:
 	## Datos de un tipo de crisis ({} si no existe).
 	return cfg().get("tipos", _NADA).get(id, _NADA)
+
+
+func fecha_semana() -> String:
+	## Fecha ISO (AAAA-MM-DD) del primer día de la semana en curso, con el calendario de la partida (el de la época en un escenario histórico).
+	return Time.get_date_string_from_unix_time((_ref.get_ref() as MotorTurno).mod.ley_presupuestos.dia_semana())
+
+
+func vigente(t: String, fecha: String = "") -> bool:
+	## ¿Cabe el tipo `t` en `fecha` (la de esta semana si va vacía)? Entre su «desde» y su «hasta» (leyes.json › sala_crisis › nota_epoca):
+	## una crisis que nombra lo que aún no existía no estalla en un gobierno de otra época.
+	var c := tipo(t)
+	if c.is_empty():
+		return false
+	var f := fecha if fecha != "" else fecha_semana()
+	return f >= String(c.get("desde", "")) and (not c.has("hasta") or f <= String(c["hasta"]))
+
+
+func persona(id: String) -> Dictionary:
+	## Persona de la sala con el cargo que tenía en la semana en curso: si trae «antes» (de lo más antiguo a lo más nuevo) y la semana cae
+	## hasta esa fecha, el cargo con el nombre de la institución de entonces (ONEMI antes de SENAPRED).
+	var p: Dictionary = cfg().get("personas", _NADA).get(id, _NADA)
+	var antes: Array = p.get("antes", [])
+	if antes.is_empty():
+		return p
+	var f := fecha_semana()
+	for a in antes:
+		if f <= String(a["hasta"]):
+			var q := p.duplicate()
+			q["cargo"] = String(a["cargo"])
+			return q
+	return p
 
 
 func pendiente() -> Dictionary:
@@ -294,7 +325,7 @@ func amanecer() -> void:
 			return
 	var prog := DesafioSemanal.crisis_programada(_m.estado.partido)
 	if not prog.is_empty() and _m.estado.ciclo == 1:  # desafío de la semana (v2): la misma crisis, en la misma semana, para todos; ninguna al azar
-		if _m.estado.turno_actual == int(prog["semana"]) and not tipo(String(prog["tipo"])).is_empty():
+		if _m.estado.turno_actual == int(prog["semana"]) and vigente(String(prog["tipo"])):
 			_abrir(String(prog["tipo"]))
 		return
 	if _m.estado.turno_actual < int(cfg()["primera_semana"]):
@@ -318,12 +349,15 @@ func _garantizada(_m: MotorTurno, s: Variant) -> bool:
 
 
 func _elegir(h: int) -> String:
-	## Tipo de crisis entre los posibles hoy (meses y condición), con su peso.
+	## Tipo de crisis entre los posibles hoy (época, meses y condición), con su peso. "" si ninguno cabe: esa semana no estalla ninguna.
 	var _m: MotorTurno = _ref.get_ref()
-	var mes := int(Time.get_datetime_dict_from_unix_time(_m.mod.ley_presupuestos.dia_semana())["month"])
+	var hoy := fecha_semana()
+	var mes := hoy.substr(5, 2).to_int()
 	var cands: Array = []
 	var total := 0.0
 	for t in cfg()["orden"]:
+		if not vigente(String(t), hoy):
+			continue
 		var c := tipo(String(t))
 		var meses: Array = c.get("meses", [])
 		if not meses.is_empty() and not meses.has(mes):

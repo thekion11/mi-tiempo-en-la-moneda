@@ -2783,6 +2783,9 @@
 - `activo() -> bool` — ¿Hay sala de crisis en esta partida (sección presente y activa)?
 - `estado() -> Dictionary` — Estado del módulo (solo lectura; {} si nunca hubo crisis).
 - `tipo(id: String) -> Dictionary` — Datos de un tipo de crisis ({} si no existe).
+- `fecha_semana() -> String` — Fecha ISO (AAAA-MM-DD) del primer día de la semana en curso, con el calendario de la partida (el de la época en un escenario histórico).
+- `vigente(t: String, fecha: String = "") -> bool` — ¿Cabe el tipo `t` en `fecha` (la de esta semana si va vacía)? Entre su «desde» y su «hasta» (leyes.json › sala_crisis › nota_epoca):
+- `persona(id: String) -> Dictionary` — Persona de la sala con el cargo que tenía en la semana en curso: si trae «antes» (de lo más antiguo a lo más nuevo) y la semana cae
 - `pendiente() -> Dictionary` — Crisis en curso con decisiones por tomar esta semana: {tipo, sem, etapa, dec, marcas, pts} o {}.
 - `ultima() -> Dictionary` — Última crisis cerrada: {tipo, sem, pts, auto, dec} o {}.
 - `region_de(t: String) -> String` — Región principal de un tipo de crisis (la del gobernador que habla).

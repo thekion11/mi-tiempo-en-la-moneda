@@ -1,0 +1,139 @@
+extends SceneTree
+## Sala de crisis por época (encargo del 26-dic-2026: «crisis de hoy en gobiernos históricos»). Cada tipo trae «desde» (fecha ISO con
+## fuente): una crisis que nombra lo que aún no existía (el Coordinador Eléctrico, el INDH, la alerta a los celulares, los jefes de la
+## Defensa Nacional de la Ley 18.415) no estalla en un gobierno de otra época, ni sorteada, ni garantizada desde la semana 70. Las personas
+## con «antes» hablan con el cargo de entonces (ONEMI antes de SENAPRED; Instituto Hidrográfico antes del SHOA). Una partida de hoy no cambia.
+
+const HOY_TODOS := ["terremoto", "incendio", "pandemia", "estallido", "sequia", "apagon"]
+const EN_1990 := ["terremoto", "pandemia", "sequia"]  # sin alerta a celulares (2012), INDH (2009) ni Coordinador Eléctrico (2017)
+
+var fallos := 0
+
+
+func _check(cond: bool, msg: String) -> void:
+	if not cond:
+		fallos += 1
+		print("FALLO: ", msg)
+
+
+func _partido(datos: Dictionary, esc: Variant) -> Dictionary:
+	var respuestas: Array[Dictionary] = []
+	for p in datos["ideologia"]["preguntas"]:
+		respuestas.append(p["opciones"][1])
+	var partido := GeneradorPartido.construir_partido("Partido Prueba", "PRU", "metropolitana", respuestas, datos["ideologia"])
+	if esc != null:
+		partido["previa"] = true
+		partido["semana_partido"] = true
+		partido["escenario"] = esc
+	return partido
+
+
+func _epoca(datos: Dictionary, gob: String, semilla: int) -> MotorTurno:
+	var m := Partida.crear(datos, semilla, _partido(datos, Epoca.a_escenario(datos, Epoca.epoca_de(gob), gob)))
+	m.elegir_gabinete(m.estado.gabinete.duplicate())
+	return m
+
+
+func _iso(f: String) -> bool:
+	return f.length() == 10 and f.substr(4, 1) == "-" and f.substr(7, 1) == "-" and f.left(4).is_valid_int()
+
+
+func _datos(datos: Dictionary) -> void:
+	var cfg: Dictionary = datos["leyes"]["sala_crisis"]
+	var ids := {}
+	for f in datos["fuentes"]:
+		ids[String(f["id"])] = true
+	for t in cfg["orden"]:
+		var c: Dictionary = cfg["tipos"][t]
+		_check(_iso(String(c.get("desde", ""))), "%s trae «desde» como fecha ISO" % t)
+		_check(ids.has(String(c.get("fuente_desde", ""))), "%s: la fuente de su «desde» existe (%s)" % [t, c.get("fuente_desde", "")])
+	for pid in cfg["personas"]:
+		var antes: Array = cfg["personas"][pid].get("antes", [])
+		var previo := ""
+		for a in antes:
+			_check(_iso(String(a["hasta"])) and String(a["hasta"]) > previo, "%s: «antes» con fechas ISO en orden" % pid)
+			_check(String(a["cargo"]) != "" and ids.has(String(a.get("fuente", ""))), "%s: cargo de entonces con fuente" % pid)
+			previo = String(a["hasta"])
+
+
+func _vigentes(m: MotorTurno) -> Array:
+	return (m.catalogo_leyes["sala_crisis"]["orden"] as Array).filter(func(t: String) -> bool: return m.mod.sala.vigente(t))
+
+
+func _hoy(datos: Dictionary) -> void:
+	var m := Partida.crear(datos, 7, _partido(datos, null))
+	m.elegir_gabinete(m.estado.gabinete.duplicate())
+	_check(_vigentes(m) == HOY_TODOS, "una partida de hoy tiene las seis crisis (%s)" % str(_vigentes(m)))
+	_check(String(m.mod.sala.persona("senapred")["cargo"]).contains("SENAPRED"), "hoy habla la directora de SENAPRED")
+	_check(String(m.mod.sala.persona("shoa")["cargo"]).contains("SHOA"), "hoy habla el jefe de turno del SHOA")
+	_check(m.mod.sala.persona("bomberos") == m.catalogo_leyes["sala_crisis"]["personas"]["bomberos"], "sin «antes», la persona es la de los datos")
+	_check(m.mod.sala.persona("nadie").is_empty(), "persona inexistente: vacía")
+	_check(not m.mod.sala.vigente("volcan"), "un tipo inexistente nunca cabe")
+	LiberarMotor.liberar(m)
+
+
+func _aylwin(datos: Dictionary) -> void:
+	## 1990: tres crisis caben; las personas hablan con los cargos de entonces; las que estallan son solo de esas tres.
+	var m := _epoca(datos, "gob_aylwin_1990", 21)
+	_check(_vigentes(m) == EN_1990, "1990: caben terremoto, pandemia y sequía (%s)" % str(_vigentes(m)))
+	_check(String(m.mod.sala.persona("senapred")["cargo"]).contains("ONEMI"), "1990: habla la directora de la ONEMI (%s)" % m.mod.sala.persona("senapred")["cargo"])
+	_check(String(m.mod.sala.persona("shoa")["cargo"]).contains("Instituto Hidrográfico"), "marzo de 1990: el SHOA aún es el Instituto Hidrográfico")
+	_check(m.mod.sala.vigente("apagon", "2017-01-01") and not m.mod.sala.vigente("apagon", "2016-12-31"), "el apagón cabe desde el 1-ene-2017")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 21
+	var e := m.estado
+	var tipos := {}
+	for _s in range(110):
+		if e.etapa != "gobierno":
+			break
+		Bots.jugar_turno(m, "experto", rng)
+		m.terminar_turno()
+		for h in m.mod.sala.estado().get("hist", []):
+			tipos[String(h["tipo"])] = true
+		var act: Dictionary = m.mod.sala.estado().get("act", {})
+		if not act.is_empty():
+			tipos[String(act["tipo"])] = true
+	_check(not tipos.is_empty(), "1990: la crisis garantizada de la semana 70 sigue llegando")
+	_check(tipos.keys().all(func(t: String) -> bool: return EN_1990.has(t)), "1990: solo estallan crisis que caben en la época (%s)" % str(tipos.keys()))
+	print("1990: crisis vistas %s" % str(tipos.keys()))
+	LiberarMotor.liberar(m)
+
+
+func _sin_crisis(datos: Dictionary, gob: String, semanas: int) -> void:
+	## Una época sin ninguna crisis válida: nada estalla (tampoco la garantizada) y la partida sigue sin atascarse.
+	var m := _epoca(datos, gob, 13)
+	_check(_vigentes(m).is_empty(), "%s: ninguna crisis de hoy cabe" % gob)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 13
+	var e := m.estado
+	var jugadas := 0
+	for _s in range(semanas):
+		if e.etapa != "gobierno":
+			break
+		jugadas += 1
+		Bots.jugar_turno(m, "experto", rng)
+		m.terminar_turno()
+		_check((m.mod.sala.estado().get("act", {}) as Dictionary).is_empty(), "%s: no se abre la sala en la semana %d" % [gob, jugadas])
+	_check((m.mod.sala.estado().get("hist", []) as Array).is_empty(), "%s: ninguna crisis en el historial" % gob)
+	_check(jugadas > int(m.catalogo_leyes["sala_crisis"]["garantia"]["desde_semana"]), "%s: se jugó más allá de la semana garantizada (%d)" % [gob, jugadas])
+	LiberarMotor.liberar(m)
+
+
+func _init() -> void:
+	_correr.call_deferred()
+
+
+func _correr() -> void:
+	var datos := Datos.cargar_todo()
+	var huella := Datos.huella(datos)
+	_datos(datos)
+	_hoy(datos)
+	_aylwin(datos)
+	_sin_crisis(datos, "gob_valdivia_1541", 90)
+	_check(Datos.huella(datos) == huella, "los datos y su huella no cambian")
+	if fallos > 0:
+		print("test_sala_crisis_epoca: %d fallos" % fallos)
+		quit(1)
+		return
+	print("test_sala_crisis_epoca OK")
+	quit(0)

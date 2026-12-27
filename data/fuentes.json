@@ -2163,5 +2163,82 @@
     "vigencia_dias": 730,
     "es_ilustrativa": false,
     "fecha_consulta": "2026-12-24"
+  },
+  {
+    "id": "ley18415_1985_excepcion",
+    "institucion": "Biblioteca del Congreso Nacional (Ley Chile)",
+    "titulo": "Ley 18.415 (14-jun-1985, Interior): orgánica constitucional de los estados de excepción; en el estado de catástrofe, jefes de la Defensa Nacional designados por el Presidente",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=29824",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-27"
+  },
+  {
+    "id": "res3261_2012_sae",
+    "institucion": "Biblioteca del Congreso Nacional (Ley Chile)",
+    "titulo": "Resolución exenta 3.261 (23-jun-2012, Subtel): norma técnica del Sistema de Alerta de Emergencias en las redes de telefonía móvil",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1041244",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-27"
+  },
+  {
+    "id": "dfl1122_1981_codigo_aguas",
+    "institucion": "Biblioteca del Congreso Nacional (Ley Chile)",
+    "titulo": "DFL 1.122 (29-oct-1981, Justicia): fija el texto del Código de Aguas; su art. 314 permite declarar zonas de escasez",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=5605",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-27"
+  },
+  {
+    "id": "cen_inicio_2017",
+    "institucion": "Coordinador Eléctrico Nacional",
+    "titulo": "Preguntas frecuentes: creado por la Ley 20.936 (julio de 2016), entra en funciones el 1 de enero de 2017",
+    "url": "https://www.coordinador.cl/preguntas-frecuentes/",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-27"
+  },
+  {
+    "id": "dl369_1974_onemi",
+    "institucion": "Biblioteca del Congreso Nacional (Ley Chile)",
+    "titulo": "DL 369 (22-mar-1974, Interior): crea la Oficina Nacional de Emergencia (ONEMI)",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=6027",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-27"
+  },
+  {
+    "id": "senapred_inicio_2023",
+    "institucion": "Gobierno de Chile",
+    "titulo": "Autoridades presentan Senapred, el nuevo servicio que reemplazará a la Onemi: entra en funcionamiento el 1 de enero de 2023",
+    "url": "https://www.gob.cl/noticias/autoridades-presentan-senapred-el-nuevo-servicio-que-reemplazara-la-onemi/",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-27"
+  },
+  {
+    "id": "ley19002_1990_shoa",
+    "institucion": "Diario Oficial de la República de Chile",
+    "titulo": "Ley 19.002 (24-oct-1990): el Instituto Hidrográfico de la Armada pasa a llamarse Servicio Hidrográfico y Oceanográfico de la Armada (SHOA)",
+    "url": "https://www.doe.cl/viewPublic/document/1990/ley/19002.html",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-27"
   }
 ]

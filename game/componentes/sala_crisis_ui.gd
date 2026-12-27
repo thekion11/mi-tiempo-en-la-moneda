@@ -15,7 +15,7 @@ static func linea(motor: MotorTurno, quien: String, texto: String, emocion: Stri
 	## «gob» (gobernador de la región de la crisis) o un rol del Elenco (vocera, mundo, oposicion, jefe_gabinete).
 	var l := {}
 	if quien.begins_with("pj:"):
-		var p: Dictionary = motor.mod.sala.cfg()["personas"].get(quien.substr(3), {})
+		var p: Dictionary = motor.mod.sala.persona(quien.substr(3))  # con el cargo de la época (ONEMI antes de SENAPRED)
 		l = {"quien": String(p.get("nombre", "")), "id": "", "rol": "", "cargo": String(p.get("cargo", "")), "texto": texto}
 	elif quien.begins_with("min:"):
 		var slot := quien.substr(4)
