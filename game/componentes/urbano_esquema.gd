@@ -74,7 +74,7 @@ static func preparar(tam: Vector2, margen: Vector2, propias: Array) -> Dictionar
 		var pts2: Array = []
 		for q in ln["estaciones"]:
 			pts2.append(a_px.call(Vector2(float(q[0]), float(q[1]))))
-		lineas.append(_linea(String(ln["id"]), UrbanoBase.COLOR_PROPIA, pts2, ln.get("nombres_estaciones", []), [], String(ln["estado"]) == "operativa"))
+		lineas.append(_linea(String(ln["id"]), UrbanoBase.color_propia(ln), pts2, ln.get("nombres_estaciones", []), [], String(ln["estado"]) == "operativa"))
 	var rio := PackedVector2Array()
 	for pl in d["rio"]:
 		var rp := PackedVector2Array()

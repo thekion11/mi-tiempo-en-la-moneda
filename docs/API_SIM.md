@@ -2672,6 +2672,7 @@
 
 - `cfg() -> Dictionary` — data/red_metro.json, dentro de leyes ({} si no existe: el módulo queda apagado).
 - `modo(prop: String) -> Dictionary` — Cómo funciona esa propuesta (capacidad, velocidad, frecuencias); {} si no lleva pasajeros en el juego.
+- `de_linea(id: String) -> Dictionary` — Lo mismo para una línea tuya: con lo que cambia la variante elegida (el «Bus rápido» del tren a Valparaíso lleva buses, no trenes).
 - `estado(id: String) -> Dictionary` — Estado de la línea (solo lectura); {} si no tiene.
 - `funciona(id: String) -> bool` — ¿Ya lleva pasajeros?
 - `al_aprobar(ln: Dictionary, variante: Dictionary) -> void` — La línea recién aprobada: guarda la población que atenderá y su largo.

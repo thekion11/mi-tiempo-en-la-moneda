@@ -78,10 +78,10 @@ static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al
 	for e in ["normal", "hover", "pressed"]:
 		trenes.add_theme_stylebox_override(e, Tema.caja(Color.WHITE, 12, Color("#C9C2B0"), 1))
 	trenes.pressed.connect(func() -> void: capa.add_child(PantallaTrenes.crear()))
-	var accesos := HBoxContainer.new()  # «Tu red» solo aparece cuando ya creaste una línea (idea 3 de «Prepara las cinco», 26-dic-2026)
+	var accesos := HBoxContainer.new()  # «Tus líneas» solo aparece cuando ya creaste una línea (idea 3 de «Prepara las cinco», 26-dic-2026)
 	accesos.add_theme_constant_override("separation", 8)
 	if PantallaRed.hay(motor):
-		var red := Tema.boton("Tu red  ›", Tema.ORO, Tema.TINTA, 13, 44)
+		var red := Tema.boton("Tus líneas  ›", Tema.ORO, Tema.TINTA, 13, 44)
 		red.name = "BotonTuRed"
 		red.pressed.connect(func() -> void: capa.add_child(PantallaRed.crear(motor)))
 		accesos.add_child(red)

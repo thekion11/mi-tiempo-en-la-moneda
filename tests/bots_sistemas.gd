@@ -96,7 +96,7 @@ static func metro(motor: MotorTurno) -> void:
 			continue
 		var s := mt.estado(id)
 		var mejor := int(s["i"])
-		while mejor + 1 < (mt.modo(String(ln["prop"]))["minutos"] as Array).size() and mt.trenes_para(id, mejor + 1) <= int(s["f"]) and mejor - int(s["i"]) < 2:
+		while mejor + 1 < (mt.de_linea(String(ln["id"]))["minutos"] as Array).size() and mt.trenes_para(id, mejor + 1) <= int(s["f"]) and mejor - int(s["i"]) < 2:
 			mejor += 1
 		if mejor != int(s["i"]):
 			mt.decidir("servicio", id, str(mejor * 2 + (1 if bool(s["n"]) else 0)))

@@ -5,7 +5,13 @@ extends RefCounted
 ## estaba cada línea en cualquier día. No guarda nada y no toca el motor.
 
 const TIPOS := {"propuesta_aprobada": "aprobada", "obra_tramo": "tramo", "obra_terminada": "abierta"}
+const RED_REAL_DESDE := "2026-01-01"  # fecha de los datos de data/geo/urbano_real.json
 const ORDEN := {"aprobada": 0, "tramo": 1, "abierta": 2}
+
+
+static func hay_red_real(motor: MotorTurno) -> bool:
+	## El mapa trae la red de Metro de 2026: en un gobierno de otra época no se dibuja, porque esas líneas no existían.
+	return iso(motor, 0) >= RED_REAL_DESDE
 
 
 static func inicio(motor: MotorTurno) -> int:
@@ -54,7 +60,7 @@ static func hitos(motor: MotorTurno) -> Array[Dictionary]:
 		res.append({"dia": dia, "iso": iso(motor, dia), "id": id, "nombre": nombres[id], "tipo": tipo})
 	var desde: int = res[0]["dia"] if not res.is_empty() else 0
 	var fin := hoy(motor)
-	for l in UrbanoBase.datos().get("metro", []):
+	for l in UrbanoBase.datos().get("metro", []) if hay_red_real(motor) else []:
 		if not bool(l.get("futuro", false)):
 			continue
 		var d := (int(Time.get_unix_time_from_datetime_string(String(l["apertura_fecha"]) + "T00:00:00")) - inicio(motor)) / 86400
@@ -85,34 +91,56 @@ static func lineas(motor: MotorTurno, dia: int, marcas: Array[Dictionary]) -> Ar
 	return res
 
 
-static func km(ln: Dictionary) -> float:
-	## Largo del trazado en kilómetros, en metros reales del plano (UrbanoEsquema.M_ANCHO y M_ALTO).
-	var t: Array = ln["trazado"]
+static func km(ln: Dictionary, hasta: int = -1) -> float:
+	## Kilómetros de la línea (o hasta su estación número `hasta`), de estación a estación. No se mide el trazado guardado: en algunas
+	## propuestas entra y sale de una estación por la misma calle y lo contaba dos veces.
+	var t: Array = ln["estaciones"]
 	var m := 0.0
-	for i in range(1, t.size()):
+	for i in range(1, t.size() if hasta < 0 else mini(t.size(), hasta + 1)):
 		var d := Vector2(float(t[i][0]) - float(t[i - 1][0]), float(t[i][1]) - float(t[i - 1][1]))
 		m += (d * Vector2(UrbanoEsquema.M_ANCHO, UrbanoEsquema.M_ALTO)).length()
 	return m / 1000.0
 
 
 static func abierto(ln: Dictionary) -> Dictionary:
-	## Lo que ya funciona de esa línea (una copia de lineas()): {estaciones, km}. Con el primer tramo, la parte abierta.
+	## Lo que ya funciona de esa línea (una copia de lineas()): {estaciones, km}. Con el primer tramo, hasta la estación donde termina.
 	var n := (ln["estaciones"] as Array).size()
 	if String(ln["estado"]) == "operativa":
 		return {"estaciones": n, "km": km(ln)}
-	var p := float(ln.get("primer_tramo", 0.0))
-	return {"estaciones": 0, "km": 0.0} if p <= 0.0 else {"estaciones": mini(n, clampi(roundi(p * float(n - 1)), 1, maxi(1, n - 2)) + 1), "km": km(ln) * p}
+	var hasta := ultima_abierta(float(ln.get("primer_tramo", 0.0)), n)
+	return {"estaciones": 0, "km": 0.0} if hasta < 1 else {"estaciones": hasta + 1, "km": km(ln, hasta)}
 
 
-static func fechas(id: String, marcas: Array[Dictionary]) -> String:
-	## La historia de una línea en pocas palabras: «completa 23 dic 2026».
+static func ultima_abierta(parte: float, n: int) -> int:
+	## Índice de la estación donde termina el primer tramo (al menos la segunda, nunca la última); 0 si no hay.
+	return 0 if parte <= 0.0 or n < 3 else clampi(roundi(parte * float(n - 1)), 1, n - 2)
+
+
+static func distintas(ls: Array) -> int:
+	## Estaciones que ya funcionan, sin contar dos veces la que comparten dos líneas tuyas.
+	var vistas: Array = []
+	for ln in ls:
+		for i in range(int(abierto(ln)["estaciones"])):
+			var x := [String(ln["nombres_estaciones"][i]), ln["estaciones"][i]]
+			if not vistas.any(func(v: Array) -> bool: return v[0] == x[0] and NombresEstacion.metros(v[1], x[1]) < NombresEstacion.COMBINA_M * 2.0):
+				vistas.append(x)
+	return vistas.size()
+
+
+static func fechas(id: String, marcas: Array[Dictionary], dia: int) -> String:
+	## Cómo iba esa línea ese día, en pocas palabras: «completa desde el 23 dic 2026».
 	var ultimo := {}
 	for h in marcas:
-		if String(h["id"]) == id and String(h["tipo"]) != "real":
+		if String(h["id"]) == id and String(h["tipo"]) != "real" and int(h["dia"]) <= dia:
 			ultimo = h
 	if ultimo.is_empty():
 		return ""
-	return Idioma.t(String({"aprobada": "aprobada %s", "tramo": "abre el primer tramo %s", "abierta": "completa %s"}[ultimo["tipo"]])) % Hitos.fecha_corta(String(ultimo["iso"]))
+	return Idioma.t(String({"aprobada": "en obras desde %s", "tramo": "primer tramo abierto desde %s", "abierta": "completa desde %s"}[ultimo["tipo"]])) % Hitos.fecha_corta(String(ultimo["iso"]))
+
+
+static func sale_de_santiago(ln: Dictionary) -> bool:
+	## ¿Sigue más allá del plano?
+	return RecorridoTrazado.SIGUE_FUERA.has(String(ln["prop"]))
 
 
 static func nombre(ln: Dictionary) -> String:

@@ -24,7 +24,7 @@ func _tabla(d: Dictionary) -> void:
 		print(">> %s %s pob %s km %s flota %s parte %s" % [id, ln["prop"], s["pob"], s["km"], s["f"], s["p"]])
 		if not m.mod.metro.funciona(id):
 			continue
-		var mo := m.mod.metro.modo(String(ln["prop"]))
+		var mo := m.mod.metro.de_linea(String(ln["id"]))
 		for k in range((mo["minutos"] as Array).size()):
 			var f := []
 			for sem in [0, 20, 45, 208]:
@@ -42,6 +42,7 @@ func _correr() -> void:
 		return
 	_cuentas(d)
 	_decisiones(d)
+	_variantes(d)
 	_guardado(d)
 	_replay(d)
 	await _pantalla(d)
@@ -82,7 +83,7 @@ func _cuentas(d: Dictionary) -> void:
 		_check(float(madura["ocupacion"]) <= 0.85 and float(madura["aprobacion"]) > 0.0, "%s: como la deja la obra, la gente viaja cómoda (%s)" % [id, madura["ocupacion"]])
 		# un trazado enorme no lleva más gente que la que cabe
 		x["pob"] = 9000.0
-		var n := (todas.mod.metro.modo(String(ln["prop"]))["minutos"] as Array).size()
+		var n := (todas.mod.metro.de_linea(String(ln["id"]))["minutos"] as Array).size()
 		_check(float(todas.mod.metro.calcular(id, n - 1, false, int(r["semanas_madurez"]))["ocupacion"]) <= float(r["tope_demanda"]) + 0.01, "%s: con la frecuencia más seguida se sale de lo repleto" % id)
 	_check(todas.mod.metro.fuera_de_santiago("P4", 10000) == 5500 and todas.mod.metro.fuera_de_santiago("P1", 10000) == 0, "el tren a Valparaíso reparte aparte lo de fuera de Santiago")
 	var antes := 0
@@ -134,6 +135,24 @@ func _decisiones(d: Dictionary) -> void:
 	_check(String(mt.decidir("trenes", "P1", "1").get("razon", "")) == "fiscal_insuficiente", "sin caja no hay pedido")
 	m.estado.etapa = "campana"
 	_check(not bool(mt.decidir("servicio", "P1", "0")["ok"]), "fuera del gobierno no decides")
+
+
+func _variantes(d: Dictionary) -> void:
+	## El «Bus rápido en vía exclusiva» a Valparaíso lleva buses, no trenes; también con un trazado propio que parte de esa variante.
+	var m := AyudaV2.gobierno(d, 9)
+	m.grafo.cargar(d.get("grafo", {}))
+	m.estado.indicadores["fiscal"] = 90.0
+	m.estado.pa_actual = 9
+	m.estado.propuestas_abiertas.append("prop_tren_valparaiso")
+	_check(bool(m.aprobar_propuesta("prop_tren_valparaiso", "C")["ok"]), "se aprueba el bus rápido")
+	var mo := m.mod.metro.de_linea("P1")
+	_check(String(mo["vehiculo"]) == "bus" and int(mo["capacidad"]) < 150 and int(mo["km"]) == 115, "la variante C lleva buses y conserva el recorrido (%s)" % [mo])
+	_check(String(m.mod.metro.modo("prop_tren_valparaiso")["vehiculo"]) == "tren", "las demás variantes, trenes")
+	_check(PanelLinea.vehiculos(m, m.estado.lineas_jugador[0], 2) == "2 buses", "la pantalla dice buses")
+	(m.estado.extra[RedMetro.MODULO]["P1"] as Dictionary)["p"] = 1.0
+	var c := m.mod.metro.calcular("P1", m.mod.metro.apertura("P1"), false, 60)
+	_check(float(c["ocupacion"]) > 0.4 and float(c["ocupacion"]) <= 0.85, "y su frecuencia alcanza (%s)" % [c])
+	LiberarMotor.liberar(m)
 
 
 func _guardado(d: Dictionary) -> void:
