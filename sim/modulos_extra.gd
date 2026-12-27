@@ -81,6 +81,7 @@ var indultos: Indultos  # carpetas de indulto (24-dic-2026, §IN)
 var ciudadanos: VozCiudadana  # cartas de vecinos y contingencias (24-dic-2026, §VC)
 var metro: RedMetro  # pasajeros en las líneas que crea el jugador (26-dic-2026)
 var imprevistos: ImprevistosObra  # hallazgos y vecinos en contra en la obra de esas líneas (27-dic-2026)
+var estaciones: EstacionesIdentidad  # mural, comercio y acceso de cada estación de esas líneas (27-dic-2026)
 var dias_red: DiasRed  # días difíciles en esas líneas (27-dic-2026)
 var reeleccion: ReformaReeleccion  # §R19: la reforma de reelección como carta interactiva, su versión, la racha y el tope de mandatos
 var opos_gob: OposicionGobierno  # oposición que actúa cuando gobiernas (23-dic-2026, §C5-2)
@@ -172,6 +173,7 @@ func _init(p_motor: MotorTurno) -> void:
 	metro = RedMetro.new(p_motor)
 	dias_red = DiasRed.new(p_motor)
 	imprevistos = ImprevistosObra.new(p_motor)
+	estaciones = EstacionesIdentidad.new(p_motor)
 	indices = MotorIndices.new(p_motor)
 	vitrina = MotorVitrina.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
@@ -232,6 +234,7 @@ func amanecer_gobierno() -> void:
 	indultos.amanecer()  # §IN: carpetas de indulto (plazo, epílogos y la carpeta nueva)
 	ciudadanos.amanecer()  # §VC: cartas de vecinos, compromisos y opiniones
 	metro.amanecer()  # pasajeros de tus líneas (solo si creaste alguna): aprobación de su región y caja
+	estaciones.amanecer()  # la región celebra las estaciones con identidad que abren
 	dias_red.amanecer()  # una falla, un clásico o un temporal en una de ellas
 	imprevistos.amanecer()  # vasijas bajo la estación o un barrio en contra: la obra se detiene
 	indices.amanecer()  # índices sociales: con la economía y los cuatro de arriba ya al día
@@ -357,6 +360,8 @@ func reproducir(ent: Dictionary) -> void:
 		dias_red.reproducir(ent)
 	elif mo == ImprevistosObra.MODULO:
 		imprevistos.reproducir(ent)
+	elif mo == EstacionesIdentidad.MODULO:
+		estaciones.reproducir(ent)
 
 
 func eventos_congreso() -> Array[Dictionary]:

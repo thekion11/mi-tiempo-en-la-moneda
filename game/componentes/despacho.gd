@@ -74,7 +74,7 @@ static func areas(motor: MotorTurno) -> Array[Dictionary]:
 		out.append({"id": "facciones", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Facciones de tu partido"), "estado": PanelFacciones.estado_corto(motor)})
 	if gob and PanelIndulto.visible_en(motor):  # carpetas de indulto (§IN)
 		out.append({"id": "indultos", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Carpeta de Justicia"), "estado": PanelIndulto.estado_corto(motor)})
-	if gob and motor.estado.lineas_jugador.any(func(l: Dictionary) -> bool: return motor.mod.metro.funciona(String(l["id"]))):  # tus líneas con pasajeros (26-dic-2026)
+	if gob and not motor.estado.lineas_jugador.is_empty():  # tus líneas: pasajeros, y las estaciones de las que siguen en obras (27-dic-2026)
 		out.append({"id": "metro", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Tu red de transporte"), "estado": PanelLinea.estado_corto(motor)})
 	if gob and PanelCiudadanos.visible_en(motor):  # cartas de los vecinos (§VC)
 		out.append({"id": "ciudadanos", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Cartas a La Moneda"), "estado": PanelCiudadanos.estado_corto(motor)})
@@ -293,7 +293,7 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 		"dia_red":
 			return [{"texto": Idioma.t("Responder"), "detalle": Idioma.t("Qué pasó, tres salidas y lo que cuesta cada una."), "accion": func() -> void: PanelDiaRed.abrir(d)}]
 		"metro":
-			return [{"texto": Idioma.t("Ver tu red"), "detalle": Idioma.t("Pasajeros, frecuencia, horario y trenes de cada línea."), "accion": func() -> void: d._capa.add_child(PantallaRed.crear(motor))}]
+			return [{"texto": Idioma.t("Ver tu red"), "detalle": Idioma.t("Pasajeros, frecuencia, trenes y cómo son las estaciones de cada línea."), "accion": func() -> void: d._capa.add_child(PantallaRed.crear(motor))}]
 		"ciudadanos":
 			return [{"texto": Idioma.t("Leer las cartas"), "detalle": Idioma.t("Lo que exigen, lo que preguntan y lo que prometiste."), "accion": func() -> void: PanelCiudadanos.abrir(d)}]
 		"foco":

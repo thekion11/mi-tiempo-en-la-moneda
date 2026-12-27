@@ -21447,3 +21447,75 @@ msgstr "If it goes wrong, you would no longer get to open it."
 
 msgid "Detenida: un imprevisto espera tu respuesta"
 msgstr "Stopped: a setback awaits your answer"
+
+msgid "LÍNEA %s · ESTACIONES"
+msgstr "LINE %s · STATIONS"
+
+msgid "%d de %d estaciones con identidad"
+msgstr "%d of %d stations with their own identity"
+
+msgid "Todavía sin mural: solo avisos."
+msgstr "No mural yet: just posters."
+
+msgid "Todavía sin comercio."
+msgstr "No shop yet."
+
+msgid "Con el ascensor que trae la obra."
+msgstr "With the lift that comes with the project."
+
+msgid "Ya funciona."
+msgstr "Already running."
+
+msgid "En obras: lo que elijas estará listo el día que abra."
+msgstr "Under construction: whatever you choose will be ready on opening day."
+
+msgid "Ya no gobiernas: tus estaciones quedan como las dejaste."
+msgstr "You are no longer in office: your stations stay as you left them."
+
+msgid "Probar es gratis. Cada estación trae una rampa o un ascensor desde la obra; los precios y efectos son ilustrativos."
+msgstr "Trying things out is free. Every station comes with a ramp or a lift; prices and effects are illustrative."
+
+msgid "Con la rampa que trae la obra."
+msgstr "With the ramp that comes with the project."
+
+msgid "Ya está en esta estación."
+msgstr "Already in this station."
+
+msgid "En las %d que faltan · %s de caja"
+msgstr "In the %d still without · %s of treasury"
+
+msgid "Ponerlo aquí · %s de caja"
+msgstr "Put it here · %s of treasury"
+
+msgid "Aprobación en su región: %s ahora."
+msgstr "Approval in its region: %s now."
+
+msgid "Aprobación en su región: %s el día que abra."
+msgstr "Approval in its region: %s on opening day."
+
+msgid "Atrae %s más de viajes si toda la línea lo tiene."
+msgstr "Attracts %s more trips if the whole line has it."
+
+msgid "Con toda la línea, deja cerca de %s de caja al año."
+msgstr "With the whole line, it brings in about %s of treasury a year."
+
+msgid "Cuesta más porque la estación ya funciona."
+msgstr "It costs more because the station is already running."
+
+msgid "%s: listo en %s."
+msgstr "%s: done at %s."
+
+msgid "%s: listo en %d estaciones."
+msgstr "%s: done at %d stations."
+
+msgid "Mural, comercio y acceso"
+msgstr "Mural, shop and access"
+
+msgid "Estaciones de %s"
+msgstr "Stations of %s"
+
+msgid "Pasajeros, frecuencia, trenes y cómo son las estaciones de cada línea."
+msgstr "Riders, frequency, trains and what the stations of each line are like."
+
+msgid "Aprobación en su región: %s en total, a medida que abran."
+msgstr "Approval in its region: %s in all, as they open."

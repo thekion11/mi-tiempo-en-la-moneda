@@ -125,7 +125,7 @@ func _demanda(id: String, idx: int, semanas: int) -> float:
 	base = minf(base, float(r["tope_demanda"]) * _cabe(mo, mins.size() - 1) / (float(r["hora_punta"]) * float(r["carga_tramo"]) * _atrae(mo, mins.size() - 1)))
 	var madura := lerpf(float(r["madurez_inicial"]), 1.0, clampf(float(semanas) / float(r["semanas_madurez"]), 0.0, 1.0))
 	madura *= minf(float(r["tope_crece"]), 1.0 + float(r["crece_anual"]) * maxf(0.0, float(semanas - int(r["semanas_madurez"])) / float(r["semanas_anio"])))
-	return base * madura * _atrae(mo, idx)
+	return base * madura * _atrae(mo, idx) * (1.0 + float((_ref.get_ref() as MotorTurno).mod.estaciones.aporta(id).get("atrae", 0.0)))
 
 
 func _cabe(mo: Dictionary, idx: int) -> float:
@@ -171,9 +171,10 @@ func calcular(id: String, idx: int, noche: bool, semanas: int) -> Dictionary:
 	var tam := minf(1.0, viajes / float(r["tamano_referencia"]))
 	var caja: Dictionary = r["caja"]
 	var servicio := float(mo["apertura"]) / float(mo["minutos"][idx]) * float(s["p"])
+	var ident: Dictionary = (_ref.get_ref() as MotorTurno).mod.estaciones.aporta(id)  # el comercio y las bibliotecas de sus estaciones
 	return {"viajes": snappedi(viajes, 100), "ocupacion": snappedf(oc, 0.001), "capacidad_hora": roundi(_cabe(mo, idx)), "trenes": trenes_para(id, idx),
-			"caja": viajes * float(caja["ingreso_por_viaje"]) * float(mo["tarifa"]) - servicio * float(caja["servicio"]) * float(mo["costo"]) - (float(caja["nocturno"]) if noche else 0.0),
-			"aprobacion": (_segun(r["aprobacion"], oc) + (float(r["aprobacion_nocturno"]) if noche else 0.0)) * tam, "clave": nivel(oc)}
+			"caja": viajes * float(caja["ingreso_por_viaje"]) * float(mo["tarifa"]) - servicio * float(caja["servicio"]) * float(mo["costo"]) - (float(caja["nocturno"]) if noche else 0.0) + float(ident.get("ingreso", 0.0)) * tam,
+			"aprobacion": (_segun(r["aprobacion"], oc) + (float(r["aprobacion_nocturno"]) if noche else 0.0) + float(ident.get("ap", 0.0))) * tam, "clave": nivel(oc)}
 
 
 static func _segun(puntos: Array, x: float) -> float:

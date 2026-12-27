@@ -117,7 +117,9 @@ static func _llenar(cuerpo: VBoxContainer, motor: MotorTurno, ln: Dictionary, av
 			h.add_child(x)
 		cuerpo.add_child(h)
 	_como_va(padre, motor, ln, hoy)
-	_por_estacion(padre, motor, ln, hoy)
+	_por_estacion(padre, motor, ln, avisar, func() -> void:
+		al_cambiar.call()
+		_llenar(cuerpo, motor, ln, avisar, al_cambiar))
 	_decisiones(der, motor, ln, hoy, func(accion: String, valor: String) -> void:
 		var r := mt.decidir(accion, id, valor)
 		avisar.call(_hecho(motor, ln, accion) if bool(r["ok"]) else Razones.texto(r))
@@ -190,8 +192,18 @@ static func cargas(motor: MotorTurno, ln: Dictionary) -> Array[Dictionary]:
 	return res
 
 
-static func _por_estacion(padre: Control, motor: MotorTurno, ln: Dictionary, _hoy: Dictionary) -> void:
+static func _capa(n: Node) -> Node:
+	while n.get_parent() != null and String(n.name) != "PanelLinea":
+		n = n.get_parent()
+	return n
+
+
+static func _por_estacion(padre: Control, motor: MotorTurno, ln: Dictionary, avisar: Callable, al_cambiar: Callable) -> void:
 	var v := _tarjeta(padre, "Estación por estación")
+	var ident := PantallaRed.boton_borde("Mural, comercio y acceso")
+	ident.name = "Identidad"
+	ident.pressed.connect(func() -> void: _capa(ident).add_child(PanelEstaciones.crear(motor, ln, avisar, al_cambiar)))
+	v.add_child(ident)
 	var marcas := {}  # lo que cada estación conservó de los imprevistos de su obra
 	for x in motor.mod.imprevistos.de_linea(String(ln["id"]))["marcas"]:
 		marcas[String((ln["nombres_estaciones"] as Array)[int(x["est"])])] = Idioma.t(String(x["texto"]))
