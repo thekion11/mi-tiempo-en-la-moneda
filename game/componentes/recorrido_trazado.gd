@@ -5,9 +5,11 @@ extends RefCounted
 
 ## Colores de las líneas del jugador: tonalidades elegidas para quedar lejos de L1 a L9 y L4A y entre sí, también con daltonismo
 ## (dueño, 26-dic-2026: «los colores deben ser sí o sí distintos a los de las demás líneas, usa tonalidades»). Distancia mínima
-## medida en OKLab: 0,124 con visión normal (el par más cercano entre las líneas reales del Metro está a 0,085) y 0,066 simulando
-## deuteranopía, protanopía y tritanopía (Machado 2009). Hay 5 propuestas en el Comité: sobran colores.
-const COLORES_JUGADOR: Array[Color] = [Color("#D24BC9"), Color("#109356"), Color("#1F4BFF"), Color("#B8AD14"), Color("#B8146B"), Color("#5F00CC")]
+## medida en OKLab: 0,124 con visión normal (el par más cercano entre las líneas reales del Metro está a 0,085) y 0,063 simulando
+## deuteranopía, protanopía y tritanopía (Machado 2009); el verde queda a 0,33 de la L5. Hay 5 propuestas en el Comité: sobran
+## colores. Son la única excepción de diseño a la paleta congelada (tests/test_paleta.gd): con solo tonos de la paleta la
+## distancia a las líneas del Metro baja a 0,079 (0,049 con daltonismo), y el dueño pidió que se distingan «sí o sí».
+const COLORES_JUGADOR: Array[Color] = [Color("#D24BC9"), Color("#00D681"), Color("#1F4BFF"), Color("#B8AD14"), Color("#B8146B"), Color("#5F00CC")]
 
 ## Comunas del Gran Santiago dentro del mapa: centros aproximados, puestos a mano, solo para rotular (no son límites).
 const COMUNAS := [
