@@ -42,8 +42,11 @@ func _linea(esc: Dictionary, grafo: GrafoTrazado, props: Array) -> Dictionary:
 	for id in ids:
 		if grafo.pos.has(id):
 			estaciones.append([snappedf(grafo.pos[id].x, 0.0001), snappedf(grafo.pos[id].y, 0.0001)])
+	var fuente: Array = variante["trazado"]
+	if not OS.get_cmdline_user_args().has("guardado"):  # por defecto, el trazado limpio propuesto; «guardado» muestra el del juego
+		fuente = RecorridoTrazado.ruta_limpia(grafo, ids)["puntos"]
 	var trazado: Array = []
-	for q in variante["trazado"]:
+	for q in fuente:
 		trazado.append([snappedf(float(q[0]), 0.0001), snappedf(float(q[1]), 0.0001)])
 	var nombres: Array = []
 	for i in range(estaciones.size()):
@@ -81,6 +84,8 @@ func _correr() -> void:
 	capa.set_anchors_preset(Control.PRESET_FULL_RECT)
 	capa.mapa = mapa
 	lienzo.add_child(capa)
+	if not a.has("liviana"):
+		mapa.alta_calidad()
 	await process_frame
 	mapa.poner_linea(linea, RecorridoTrazado.color_de(int(esc["color"])), linea["elevada"], previas,
 			{"subtitulo": linea["subtitulo"], "ficha": linea["ficha"], "banos": int(esc["banos"])})

@@ -53,16 +53,22 @@ func _construir(ventana: Rect2) -> void:
 	_lod = clampf(dim_km / 6.0, 1.0, 2.0)
 	_escena.add_child(_relieve())
 	_escena.add_child(_parques(d.get("parques", [])))
-	var calles: Array[Transform3D] = []
-	var max_cl := 3 if dim_km <= 8.0 else 2
+	var max_cl := 4 if dim_km <= 14.0 else (3 if dim_km <= 22.0 else 2)  # más calles que el mapa del Comité: el video muestra la trama
+	var anchos := [0.34, 0.26, 0.2, 0.14, 0.1]  # autopista, troncal, avenida, calle, pasaje
+	var por_clase: Array = [[], [], [], [], []]
 	for k in d.get("calles", []):
-		if int(k["c"]) > max_cl:
+		var cl := clampi(int(k["c"]), 0, 4)
+		if cl > max_cl:
 			continue
 		var pl: Array = k["p"]
 		for i in range(pl.size() - 1):
 			if _en_ventana(pl[i]) or _en_ventana(pl[i + 1]):
-				calles.append(_tramo(_pos(pl[i], 0.04), _pos(pl[i + 1], 0.04), 0.16 * _lod, 0.02))
-	_escena.add_child(_multi(calles, _material(Tema.BORDE_CLARO), [], true))
+				(por_clase[cl] as Array).append(_tramo(_pos(pl[i], 0.04 + 0.004 * (4 - cl)), _pos(pl[i + 1], 0.04 + 0.004 * (4 - cl)), anchos[cl] * _lod, 0.02))
+	for cl in range(5):
+		var tr: Array[Transform3D] = []
+		tr.assign(por_clase[cl])
+		if not tr.is_empty():
+			_escena.add_child(_multi(tr, _material(Tema.BORDE_CLARO.darkened(0.06 if cl <= 1 else 0.0)), [], true))
 	var rio: Array[Transform3D] = []
 	for pl in d.get("rio", []):
 		for i in range(pl.size() - 1):
@@ -82,7 +88,7 @@ func _relieve() -> MeshInstance3D:
 	c.resize(v.size())
 	for i in range(v.size()):
 		var alto_m := (v[i].y + 0.03) / EXAG_RELIEVE * M_POR_U + _base_m
-		c[i] = Tema.FONDO_CLARO.lerp(Tema.BORDE_CLARO.darkened(0.1), clampf((alto_m - 650.0) / 450.0, 0.0, 1.0))
+		c[i] = Tema.CREMA.lerp(Tema.BORDE_CLARO.darkened(0.22), pow(clampf((alto_m - 600.0) / 500.0, 0.0, 1.0), 0.7))  # cerros en beige, llano casi blanco
 	arr[Mesh.ARRAY_COLOR] = c
 	var m := ArrayMesh.new()
 	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
@@ -150,9 +156,18 @@ func _metro_existente(d: Dictionary) -> void:
 			abierta = abierta or abiertas.has(String(id))
 		if abierta and _en_ventana(e["p"]):
 			est.append(_pos(e["p"], 0.3))
-	_escena.add_child(_discos(est, 0.42 * _lod, 0.2 * _lod, _material(Tema.CREMA)))
+	_escena.add_child(_discos(est, 0.34 * _lod, 0.16 * _lod, _material(Tema.GRIS_CLARO)))  # borde oscuro, como en el video
+	_escena.add_child(_discos(est, 0.27 * _lod, 0.2 * _lod, _material(Tema.CREMA)))
 	var bb: Array = d.get("bbox", [-70.8, -33.57, -70.52, -33.38])
 	for c in RecorridoTrazado.COMUNAS:
 		var q := [(float(c[2]) - float(bb[0])) / (float(bb[2]) - float(bb[0])), (float(bb[3]) - float(c[1])) / (float(bb[3]) - float(bb[1]))]
 		if _en_ventana(q):
 			rotulos.append({"p": _pos(q, 0.0), "texto": String(c[0]).to_upper(), "tipo": "comuna", "color": Tema.GRIS_CLARO, "visible": true})
+
+
+func alta_calidad() -> void:
+	## Para grabar o para equipos que alcanzan: suavizado 4× (el juego usa 2×). En el juego, VigiaCalidad baja el suavizado sola si
+	## el teléfono no sostiene 45 cuadros por segundo. Las sombras y el FXAA se probaron y se descartaron: con el renderizador de
+	## compatibilidad lavaban los colores y borraban las calles.
+	_vp.msaa_3d = Viewport.MSAA_4X
+

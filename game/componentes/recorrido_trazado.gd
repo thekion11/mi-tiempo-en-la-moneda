@@ -109,15 +109,36 @@ static func separacion(camino: Array[Vector3], otras: Array[Vector3], cerca: flo
 				hacia = o - camino[i]
 		cuanto.append(1.0 if mejor < cerca else 0.0)
 		lado.append(-signf(nv.dot(hacia)) if mejor < cerca else 0.0)
-	var res: Array[Vector3] = []
-	for i in range(n):
-		var suma := 0.0
+	# solo donde corre junto a otra un buen trecho (≥ 8 puntos, ~400 m): en un cruce no se aparta, porque al cambiar de lado haría un rulo
+	var tramo_lado: Array[float] = []
+	tramo_lado.resize(n)
+	var i := 0
+	while i < n:
+		if cuanto[i] == 0.0:
+			tramo_lado[i] = 0.0
+			i += 1
+			continue
+		var j := i
 		var signo := 0.0
-		for j in range(maxi(0, i - 3), mini(n, i + 4)):
-			suma += cuanto[j]
+		while j < n and cuanto[j] > 0.0:
 			signo += lado[j]
-		var a := suma / float(mini(n, i + 4) - maxi(0, i - 3))
-		res.append(normal[i] * (1.0 if signo >= 0.0 else -1.0) * a * corrimiento)
+			j += 1
+		for k in range(i, j):
+			tramo_lado[k] = (1.0 if signo >= 0.0 else -1.0) if j - i >= 8 else 0.0
+		i = j
+	var res: Array[Vector3] = []
+	for k in range(n):
+		var suma := 0.0
+		var m := 0
+		for j2 in range(maxi(0, k - 4), mini(n, k + 5)):
+			suma += absf(tramo_lado[j2])
+			m += 1
+		var signo_k := tramo_lado[k]
+		if signo_k == 0.0:
+			for j2 in range(maxi(0, k - 4), mini(n, k + 5)):
+				if tramo_lado[j2] != 0.0:
+					signo_k = tramo_lado[j2]
+		res.append(normal[k] * signo_k * (suma / m) * corrimiento)
 	return res
 
 
@@ -140,3 +161,87 @@ static func ficha(n_estaciones: int, tipo: String, costo_musd: float, plazo: flo
 	## Las tres líneas de la ficha final; `tipo` como «Metro subterráneo» o «Metro en viaducto».
 	return ["%s · %d estaciones" % [tipo, n_estaciones],
 		"US$ %s millones · %s años de obra" % [miles(roundi(costo_musd)), decimal(plazo)], BANOS[clampi(banos, 0, BANOS.size() - 1)]]
+
+
+static func ruta_limpia(grafo: GrafoTrazado, ids: Array) -> Dictionary:
+	## Trazado limpio para dibujar y propuesta para las variantes del Comité. El juego guarda el camino más corto por calles entre
+	## cada par de estaciones; cuando una estación queda fuera del camino natural, el tramo siguiente vuelve por las mismas calles
+	## (brazos de ida y vuelta). Aquí cada tramo se simplifica (se quitan los puntos a menos de ~300 m de la recta entre estaciones):
+	## una estación a un lado queda como una V suave en vez de un brazo, y la línea pasa por todas en orden con curvas suaves.
+	## Si dos estaciones seguidas no se conectan por el grafo (la última de la Suroriente está fuera de la red), van en recta.
+	## Devuelve {puntos, sin_conexion: Array de índices de estación}.
+	var tramos: Array = []
+	var sin_conexion: Array = []
+	for k in range(ids.size() - 1):
+		var a := String(ids[k])
+		var b := String(ids[k + 1])
+		var camino := grafo.ruta(a, b)
+		var pts: Array = []
+		if camino.size() < 2:
+			sin_conexion.append(k + 1)
+		for i in range(camino.size() - 1):
+			for e in grafo.ady[camino[i]]:
+				if e["a"] == camino[i + 1]:
+					pts.append_array(e["poly"] if pts.is_empty() else e["poly"].slice(1))
+					break
+		if grafo.pos.has(a) and grafo.pos.has(b):
+			# las geometrías de algunas calles del grafo no llegan hasta el nodo (en la Suroriente quedan a más de 2 km de su última
+			# estación): el tramo empieza y termina justo en las estaciones, aunque eso sume una recta
+			var pa := [grafo.pos[a].x, grafo.pos[a].y]
+			var pb := [grafo.pos[b].x, grafo.pos[b].y]
+			if pts.is_empty() or Vector2(pts[0][0], pts[0][1]).distance_to(grafo.pos[a]) > 0.0005:
+				pts.push_front(pa)
+			if Vector2(pts[-1][0], pts[-1][1]).distance_to(grafo.pos[b]) > 0.0005:
+				pts.append(pb)
+		tramos.append(simplificar(pts, 0.012))
+	var puntos: Array = []
+	var fijos := {}  # las estaciones: la curva pasa justo por ellas
+	for t in tramos:
+		puntos.append_array(t if puntos.is_empty() else t.slice(1))
+		fijos[_clave(t[-1])] = true
+	return {"puntos": suavizar(puntos, 3, fijos), "sin_conexion": sin_conexion}
+
+
+static func simplificar(pts: Array, tol: float) -> Array:
+	## Douglas-Peucker: quita los puntos que se apartan menos de `tol` de la recta entre sus vecinos conservados.
+	if pts.size() < 3:
+		return pts.duplicate()
+	var a := Vector2(float(pts[0][0]), float(pts[0][1]))
+	var b := Vector2(float(pts[-1][0]), float(pts[-1][1]))
+	var peor := 0
+	var dmax := -1.0
+	for i in range(1, pts.size() - 1):
+		var p := Vector2(float(pts[i][0]), float(pts[i][1]))
+		var d := Geometry2D.get_closest_point_to_segment(p, a, b).distance_to(p)
+		if d > dmax:
+			dmax = d
+			peor = i
+	if dmax <= tol:
+		return [pts[0], pts[-1]]
+	var izq := simplificar(pts.slice(0, peor + 1), tol)
+	var der := simplificar(pts.slice(peor), tol)
+	return izq.slice(0, izq.size() - 1) + der
+
+
+static func suavizar(puntos: Array, vueltas: int, fijos: Dictionary = {}) -> Array:
+	## Esquinas redondeadas (Chaikin): cada vuelta corta las esquinas a un cuarto. Los extremos y los puntos `fijos` (por clave) se
+	## conservan, para que la línea siga pasando por sus estaciones.
+	var p := puntos.duplicate()
+	for _v in range(vueltas):
+		if p.size() < 3:
+			return p
+		var q: Array = [p[0]]
+		for i in range(p.size() - 1):
+			var a := Vector2(float(p[i][0]), float(p[i][1]))
+			var b := Vector2(float(p[i + 1][0]), float(p[i + 1][1]))
+			if a.distance_to(b) < 0.00001:
+				continue
+			var c := a.lerp(b, 0.25)
+			var d := a.lerp(b, 0.75)
+			q.append([c.x, c.y])
+			q.append([d.x, d.y])
+			if i + 1 < p.size() - 1 and fijos.has(_clave(p[i + 1])):
+				q.append(p[i + 1])
+		q.append(p[-1])
+		p = q
+	return p
