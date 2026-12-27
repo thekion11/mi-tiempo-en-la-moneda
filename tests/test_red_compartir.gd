@@ -139,7 +139,23 @@ func _pantalla(m: MotorTurno) -> void:
 	_check(plano.lineas.size() == 3, "abre en el día de hoy")
 	barra.value = barra.min_value
 	_check(plano.lineas.is_empty(), "al principio de la película no hay líneas propias")
-	_check(PantallaRed.cifras(plano.lineas)[1][0] == "0" and PantallaRed.cifras(m.estado.lineas_jugador)[0][0] == "3", "las cifras son las de la fecha que se mira")
+	_check(PantallaRed.cifras(plano.lineas)[1][0] == "0" and PantallaRed.por_abrir(plano.lineas) == "", "al principio no hay nada abierto ni en obras")
+	_check(p.find_child("Lineas", true, false).get_child_count() == 1, "la lista de abajo también es la de esa fecha")
+	var pasos := {}
+	for v in range(int(barra.min_value), int(barra.max_value) + 1):
+		barra.value = v
+		var ab: Array = PantallaRed.cifras(plano.lineas)
+		_check(int(ab[0][0]) == plano.lineas.filter(func(x: Dictionary) -> bool: return String(x["estado"]) == "operativa" or float(x["primer_tramo"]) > 0.0).size(), "cuenta como abierta solo la que funciona (%d)" % v)
+		pasos[ab[1][0]] = true
+	_check(pasos.has("0") and pasos.size() >= 4, "las estaciones abiertas suben con cada inauguración (%s)" % [pasos.keys()])
+	var colores := {}
+	for ln in m.estado.lineas_jugador:
+		colores[RedVista.color_de(ln)] = true
+	for x in UrbanoBase.ids_lineas():
+		if not String(x["id"]).begins_with("P"):
+			_check(not colores.has(x["color"]), "ninguna línea tuya usa el color de la %s" % x["id"])
+	_check(colores.size() == 3, "cada línea tuya tiene su color")
+	barra.value = barra.min_value
 	var antes := UrbanoBase.fecha_iso
 	plano.size = Vector2(358, 420)
 	var g := plano.geometria()

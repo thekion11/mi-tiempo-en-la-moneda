@@ -35,6 +35,15 @@ func _datos(d: Dictionary) -> void:
 		for o in ops:
 			var puede_mal: bool = o.has("prob_mal") or o.has("aguanta")
 			_check(o.has("bien") and puede_mal == o.has("mal") and puede_mal == o.has("ap_mal"), "%s: «%s» dice cómo sale" % [id, o["texto"]])
+	var m := AyudaRed.con_lineas(d, 6, 5, 130)
+	for ln in m.estado.lineas_jugador:  # con todo lo que se puede comprar, la salida de reserva alcanza aun en la frecuencia más seguida
+		var lin := String(ln["id"])
+		var s: Dictionary = m.estado.extra[RedMetro.MODULO][lin]
+		s["i"] = (m.mod.metro.modo(String(ln["prop"]))["minutos"] as Array).size() - 1
+		for _k in range(12):
+			s["f"] = int(s["f"]) + int(m.mod.metro.lote(lin)["n"])
+		_forzar(m, "clasico", lin)
+		_check(int(m.mod.dias_red.prever(0)["reserva"]) <= int(m.mod.dias_red.prever(0)["libres"]), "%s: la reserva se puede comprar (%s)" % [lin, m.mod.dias_red.prever(0)])
 	for v in ["tren", "tranvia", "bus"]:
 		for mes in range(1, 13):
 			var n := 0
@@ -47,8 +56,13 @@ func _datos(d: Dictionary) -> void:
 
 func _forzar(m: MotorTurno, id: String, lin: String = "P1") -> void:
 	if not m.estado.extra.has(DiasRed.MODULO):
-		m.estado.extra[DiasRed.MODULO] = {"prox": 9999, "act": {}, "h": []}
-	m.estado.extra[DiasRed.MODULO]["act"] = {"id": id, "lin": lin, "sem": m.eventos.semana_abs(), "c": m.estado.ciclo}
+		m.estado.extra[DiasRed.MODULO] = {"c": m.estado.ciclo, "prox": 9999, "act": {}, "h": []}
+	var s := m.mod.metro.estado(lin)
+	m.estado.extra[DiasRed.MODULO]["act"] = {"id": id, "lin": lin, "sem": m.eventos.semana_abs(), "c": m.estado.ciclo, "i": s["i"], "n": s["n"]}
+
+
+func _region(m: MotorTurno) -> float:
+	return float(m.estado.aprobacion_regional[RedMetro.region(m, "prop_metro_suroriente")])
 
 
 func _llegada(d: Dictionary) -> void:
@@ -89,17 +103,25 @@ func _opciones(d: Dictionary) -> void:
 				s["f"] = m.mod.metro.trenes_para(lin, int(s["i"])) + reserva
 				var p := dr.prever(k)
 				_check(bool(p["puede"]) or (reserva == 0 and String(p["razon"]) == "dia_red_sin_reserva"), "%s/%d se puede con reserva (%s)" % [id, k, p["razon"]])
+				var antes := _region(m)
 				var r := dr.decidir(k)
 				_check(bool(r["ok"]) == bool(p["puede"]), "%s/%d: lo previsto es lo que pasa" % [id, k])
 				if bool(r["ok"]):
 					_check(is_equal_approx(float(r["ap"]), float(p["ap"] if bool(r["bien"]) else p["ap_mal"])) and is_equal_approx(m.estado.ind("fiscal"), 50.0 + float(p["caja"])), "%s/%d aplica lo que dijo" % [id, k])
+					if lin == "P1":
+						_check(absf(_region(m) - antes - float(r["ap"])) < 0.06, "%s/%d: la región cambia lo que dice la pantalla (%.2f y %.2f)" % [id, k, _region(m) - antes, r["ap"]])
 					_check(dr.abierto().is_empty() and String(dr.decidir(k).get("razon", "")) == "dia_red_cerrado", "%s/%d se responde una vez" % [id, k])
 	# la noche ya abierta ahorra; una línea llena no aguanta; sin caja no se gasta
 	_forzar(m, "concierto")
 	(m.estado.extra[RedMetro.MODULO]["P1"] as Dictionary)["n"] = true
+	_check(float(dr.prever(0)["caja"]) < 0.0, "abrir de noche esa misma semana ya no ahorra")
+	_forzar(m, "concierto")
 	_check(is_zero_approx(float(dr.prever(0)["caja"])), "con horario nocturno, esperar el concierto no cuesta")
 	_forzar(m, "clasico")
+	var libres := int(dr.prever(0)["libres"])
 	(m.estado.extra[RedMetro.MODULO]["P1"] as Dictionary)["i"] = 0
+	_check(int(dr.prever(0)["libres"]) == libres, "bajar la frecuencia esa misma semana no regala reserva")
+	_forzar(m, "clasico")
 	_check(float(dr.prever(2)["ocupacion"]) > float(dr.prever(2)["aguanta"]) and not bool(dr.decidir(2)["bien"]), "una línea llena no aguanta el clásico")
 	_forzar(m, "falla_electrica")
 	m.estado.indicadores["fiscal"] = 0.0
@@ -112,9 +134,9 @@ func _opciones(d: Dictionary) -> void:
 
 func _replay(d: Dictionary) -> void:
 	## Una partida de verdad con días respondidos y sin responder se reproduce idéntica; con entradas dañadas, carga igual.
-	var m := AyudaRed.partida_real(d, 14, 205, func(x: MotorTurno) -> void:
+	var m := AyudaRed.partida_con_linea(d, func(x: MotorTurno) -> void:
 		if x.estado.turno_actual % 2 == 0:
-			BotsSistemas.dia_red(x))
+			BotsSistemas.dia_red(x), 40)
 	_check(not (m.mod.dias_red.estado().get("h", []) as Array).is_empty(), "la partida real tuvo días difíciles (semana %d)" % m.estado.turno_actual)
 	var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(Datos.huella(d))))
 	_check(Partida.reproducir(d, g).estado.calcular_huella() == m.estado.calcular_huella(), "la partida se reproduce idéntica")

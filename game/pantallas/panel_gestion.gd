@@ -4,7 +4,7 @@ extends VBoxContainer
 ## Arriba, la fila de HojasGestion abre Hacienda (antes la pestaña «Fondos»), Mundo y Partido en menús propios.
 ## Solo llama al facade MotorTurno; cada acción queda en el guardado por eventos.
 
-const TABS := [["gabinete", "Gabinete"], ["equipo", "Equipo"], ["coalicion", "Coalición"], ["internos", "Internos"], ["ciencia", "Ciencia"], ["ruta", "Hoja de ruta"], ["nombramientos", "Nombramientos"], ["remocion", "Remover"], ["cambio", "Cambio"]]
+const TABS := [["gabinete", "Gabinete"], ["equipo", "Equipo"], ["coalicion", "Coalición"], ["internos", "Internos"], ["encargos", "Encargos"], ["ciencia", "Ciencia"], ["ruta", "Hoja de ruta"], ["nombramientos", "Nombramientos"], ["remocion", "Remover"], ["cambio", "Cambio"]]
 static var pestana: String = "gabinete"
 
 var motor: MotorTurno
@@ -31,8 +31,8 @@ func construir() -> void:
 		tabs = [["coalicion", tr("Coalición")]]
 		pestana = "coalicion"
 	elif motor.estado.etapa != "gobierno":  # la investigación y los nombramientos solo existen gobernando
-		tabs = TABS.filter(func(t: Array) -> bool: return not ["ciencia", "ruta", "nombramientos", "remocion", "internos", "cambio"].has(t[0]))  # §EP: los internos solo gobernando
-		if ["ciencia", "ruta", "nombramientos", "remocion", "internos", "cambio"].has(pestana):
+		tabs = TABS.filter(func(t: Array) -> bool: return not ["ciencia", "ruta", "nombramientos", "remocion", "internos", "cambio", "encargos"].has(t[0]))  # §EP: los internos solo gobernando
+		if ["ciencia", "ruta", "nombramientos", "remocion", "internos", "cambio", "encargos"].has(pestana):
 			pestana = "gabinete"
 	if not motor.catalogo_leyes.has("tecnologias"):
 		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "ciencia")
@@ -44,6 +44,8 @@ func construir() -> void:
 		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "nombramientos")
 	if not motor.catalogo_leyes.has("remocion"):  # §EG
 		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "remocion")
+	if not motor.mod.encargos.activo():  # encargos propios de los ministros (26-dic-2026)
+		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "encargos")
 	if not motor.catalogo_leyes.has("crisis_gabinete"):  # cambio de gabinete con entrevistas (14-dic-2026)
 		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "cambio")
 	var ocultas: Array = tabs.filter(func(t: Array) -> bool: return not Desbloqueos.visible(motor, t[0]))  # §DV: entrada gradual
@@ -119,6 +121,8 @@ func _pintar() -> void:
 			c = PanelRemocion.crear(motor, avisar, _accion)
 		"cambio":
 			c = PanelCambioGabinete.crear(motor, avisar, _accion)
+		"encargos":
+			c = PanelEncargos.crear(motor, avisar, _accion)
 		"ciencia":
 			c = FilasUI.scroll(SeccionCiencia.crear(motor, avisar, _accion))
 		"ruta":

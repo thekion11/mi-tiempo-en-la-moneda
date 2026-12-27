@@ -155,12 +155,15 @@ func _ready() -> void:
 	var lista := FilasUI.col(8)
 	var reelige := est.etapa == "fin_mandato" and motor.mod.reeleccion.podra_postular()  # §R19: no si llegaste al tope o te la derogan
 	var en_historia := ModoHistoria.id_de(est) != ""  # modo historia (ronda 13): el escenario termina con su año, sin carrera que seguir
-	var retirado := motor.mod.expres.terminada() and not motor.mod.expres.vuelve()  # §R21: elegiste qué ser fuera de la política
+	var a_carrera := motor.mod.expres.a_carrera()  # 27-dic: elegiste «Buscar otro cargo público» tras mirar desde fuera
+	var retirado := motor.mod.expres.terminada() and not motor.mod.expres.vuelve() and not a_carrera  # §R21: elegiste qué ser fuera de la política
 	var texto_principal := tr("Postularte a la reelección") if reelige else tr("Seguir tu carrera: pasar a la oposición")  # §R13: el único botón principal (el pie)
 	if SucesionCarrera.rompe(motor):  # §R22: tu sector sigue en La Moneda: pasar a la oposición es romper con él
 		texto_principal = tr("Seguir tu carrera: romper con tu sector")
 	if en_historia or retirado:
 		texto_principal = tr("Volver al inicio")
+	elif a_carrera:  # el pie lleva a la Carrera elegida; «Volver al inicio» (que borra la partida) queda como secundario
+		texto_principal = tr("Buscar otro cargo público")
 	if motor.mandato.puede_segundo_mandato() and not en_historia and motor.mod.expres.estado().is_empty():  # §EF punto 1: reforma aprobada y aprobación alta: seguir gobernando sin campaña
 		var bs := _secundario(Tema.boton("Seguir gobernando: segundo mandato", Tema.ORO, Tema.TINTA, 14, 48))
 		bs.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -297,7 +300,9 @@ func _ready() -> void:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.add_theme_font_size_override("font_size", 16)
 	b.pressed.connect(func() -> void:
-		if not (en_historia or retirado) and HojaQueSer.aplica(motor):  # dejas La Moneda de verdad: «¿Qué quieres ser ahora?»
+		if a_carrera and not en_historia:
+			otro_cargo.emit()
+		elif not (en_historia or retirado) and HojaQueSer.aplica(motor):  # dejas La Moneda de verdad: «¿Qué quieres ser ahora?»
 			var caminos := {"oposicion": continuar.emit, "mirar": vida_publica.emit, "inicio": otra_vez.emit}
 			if CarreraMoneda.ofrece(motor):
 				caminos["cargo"] = otro_cargo.emit

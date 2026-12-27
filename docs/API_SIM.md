@@ -719,6 +719,8 @@
 - `historia(linea: String) -> Dictionary` — Cómo le ha ido a esa línea en sus días difíciles: {total, bien}.
 - `amanecer() -> void` — Cada semana de gobierno: se cierra el día sin respuesta y, si toca, llega uno nuevo. Sin líneas propias no hace nada.
 - `prever(k: int) -> Dictionary` — Lo que implica la opción `k` hoy: {puede, razon, caja (puntos, negativo = gasto), de_noche (se ahorra porque ya abre de noche), reserva (vehículos que pide), libres (los que tienes),
+- `como_llego() -> Dictionary` — La línea con la frecuencia y el horario que tenía cuando llegó el día: cambiarlos esa misma semana no arregla lo que ya pasó.
+- `sin_respuesta() -> float` — Lo que baja la aprobación de la región si no respondes.
 - `personas() -> int` — Cuánta gente toca el día que está abierto (una parte de los viajes del día).
 - `decidir(k: int) -> Dictionary` — Tu respuesta al día abierto: {ok, bien, texto, ap, caja} o {ok: false, razon}.
 - `reproducir(ent: Dictionary) -> void` — Replay de una respuesta.
@@ -805,6 +807,18 @@
 - `existe(sector: String) -> bool` — ¿Ya hay una empresa vigente de ese sector creada en la partida? (las del catálogo real con el mismo nombre también cuentan)
 - `carta_repetida(carta_id: String) -> bool` — §FB (dueño: «hay proyectos de ley que crean empresas del estado aun estas ya habiendo siendo creada»): true si la carta crea una empresa que ya existe.
 - `crear_por_ley(carta_id: String) -> String` — La ley de la carta ya se aprobó y se pagó: crea la empresa (modelo de la ley, sin volver a cobrar). Si ya existía, la capitaliza.
+
+## `EncargosMinistros` (`sim/encargos_ministros.gd`)
+
+- `cfg() -> Dictionary` — Sección leyes.json › encargos_ministros ({} si no existe: el módulo queda apagado).
+- `activo() -> bool` — ¿Sección activa en leyes.json? En una época histórica se apaga, como la hoja de ruta: los encargos nombran instituciones de hoy
+- `de_ministro(ministro_id: String) -> Dictionary` — El encargo propio del ministro (según su ministerio) con el remate de su estilo: {titulo, texto, efectos, estilo, remate}; {} si no tiene.
+- `espera(ministro_id: String) -> int` — Semanas que faltan para que el ministro pueda volver a hacer su encargo (0 = ya puede).
+- `verificar(ministro_id: String) -> Dictionary` — ¿Puede el ministro hacer su encargo ahora? {ok, razon}.
+- `disponibles() -> Array[String]` — Ministros del gabinete que pueden hacer su encargo ahora, en el orden del gabinete.
+- `prob_fallo(ministro_id: String) -> float` — Probabilidad de que el encargo salga mal (la de una carta de su propia área).
+- `encargar(ministro_id: String) -> Dictionary` — El ministro hace su encargo propio. Se guarda como entrada «ext».
+- `reproducir(ent: Dictionary) -> void` — Replay de un encargo.
 
 ## `Encuestadoras` (`sim/encuestadoras.gd`)
 
@@ -1159,6 +1173,7 @@
 - `cerrar_camino(opcion: String) -> Dictionary` — Decisión de cierre del camino pendiente (sucesor: campana / silencio; memorias: todo / prudencia; investigación: colaborar / defenderse).
 - `destinos() -> Array[Dictionary]` — Qué puedes ser al dejar La Moneda, con lo que hiciste: [{id, nombre, texto, ok, falta}] en el orden de los datos.
 - `elegir_destino(id: String) -> Dictionary` — Cierra la etapa con qué ser al dejar La Moneda (solo tras los 8 trimestres y sin cierres pendientes).
+- `a_carrera() -> bool` — ¿Elegiste buscar otro cargo público? (la Carrera sigue desde la pantalla del epílogo, FlujoCarrera.desde_moneda).
 - `vuelve() -> bool` — ¿Elegiste volver a competir? (la carrera sigue desde la pantalla del epílogo).
 - `noticia(t: int) -> Dictionary` — Qué hizo el nuevo gobierno con lo tuyo en el trimestre `t`: {texto, ley, obra} (texto de leyes.json › expresidente › noticias, con
 - `epilogo() -> Dictionary` — {titulo, lineas}: qué quedó de ti (el camino que más trabajaste y cómo cerró cada uno).
@@ -1793,6 +1808,7 @@
 
 - `configurar(p_estado: EstadoSimulacion, p_leyes: Dictionary, p_regiones: Regiones) -> void` — Enlaza el estado, las leyes y las regiones y fija los límites y parámetros de los efectos.
 - `aplicar_efecto(ef: Dictionary, escala: float, region: String) -> void` — Aplica un efecto de carta o evento ({ind, delta[, alcance]}) escalado a un indicador o a la aprobación. `alcance` (solo en aprobación): «nacional» ignora la región elegida; «regional» va a la elegida (o a la de mayor potencial); sin alcance decide la región elegida.
+- `rendimiento() -> float` — Parte de una subida de aprobación que de verdad se suma hoy: mientras más alta la aprobación, menos (las bajas van enteras).
 - `delta_aprobacion(delta: float, region: String, decreciente: bool = false) -> void` — Cambia la aprobación (nacional o de una región) con rendimientos decrecientes al subir cuando es alta.
 - `sumar_ind(nombre: String, delta: float, causa: String = "") -> void` — Suma al indicador respetando sus mínimos y máximos; con `causa` (frase corta para el jugador) anota el cambio real en los motivos de la semana.
 - `reiniciar_motivos() -> void` — Vacía los motivos de la semana (se llama al cerrar el turno; el amanecer siguiente sigue sumando).
@@ -2675,7 +2691,8 @@
 - `funciona(id: String) -> bool` — ¿Ya lleva pasajeros?
 - `al_aprobar(ln: Dictionary, variante: Dictionary) -> void` — La línea recién aprobada: guarda la población que atenderá y su largo.
 - `trenes_para(id: String, idx: int, parte: float = -1.0) -> int` — Vehículos que hacen falta para pasar cada `minutos[idx]`: los que caben en una vuelta completa, más la reserva.
-- `reserva(id: String) -> int` — Vehículos libres hoy: los que tienes menos los que están corriendo.
+- `reserva(id: String, idx: int = -1) -> int` — Vehículos libres hoy: los que tienes menos los que están corriendo (o los que correrían con la frecuencia `idx`).
+- `corriendo(id: String, idx: int, parte: float) -> int` — Vehículos en la calle para pasar cada `minutos[idx]`, sin la reserva.
 - `apertura(id: String) -> int` — Índice de la frecuencia con que la obra deja andando la línea: la de referencia o la primera más seguida que no se llena al madurar.
 - `calcular(id: String, idx: int, noche: bool, semanas: int) -> Dictionary` — La línea con esa frecuencia y horario, `semanas` después de abrir: {viajes, ocupacion, capacidad_hora, trenes, caja, aprobacion, clave}.
 - `nivel(oc: float) -> String` — Clave de cómo va la línea con esa ocupación: vacia, comoda, llena, apretada o saturada.

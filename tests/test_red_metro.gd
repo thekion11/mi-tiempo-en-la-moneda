@@ -2,7 +2,6 @@ extends SceneTree
 ## Pasajeros en tus líneas (dueño, 26-dic-2026: «Prepara las cinco», idea 1): cuentas, efectos, decisiones, guardado y tablas de cifras.
 ## Con «-- tabla» imprime la ocupación de cada propuesta con cada frecuencia, para calibrar.
 
-const SEMILLA_REPLAY := 14  # su primera línea abre en la semana 124
 var _fallos := 0
 
 
@@ -126,7 +125,7 @@ func _decisiones(d: Dictionary) -> void:
 	var f := int(mt.estado("P1")["f"])
 	AyudaRed.avanzar(m, int(l["semanas"]) + 1)
 	_check(int(mt.estado("P1")["f"]) == f + int(l["n"]) and (mt.estado("P1")["ped"] as Array).is_empty(), "los trenes llegan")
-	(m.estado.extra[RedMetro.MODULO]["P1"] as Dictionary)["f"] = mt.trenes_para("P1", (mt.modo("prop_metro_suroriente")["minutos"] as Array).size() - 1, 1.0) - 1
+	(m.estado.extra[RedMetro.MODULO]["P1"] as Dictionary)["f"] = ceili(float(mt.corriendo("P1", (mt.modo("prop_metro_suroriente")["minutos"] as Array).size() - 1, 1.0)) * (1.0 + float(d["leyes"]["red_metro"]["reglas"]["compra"]["reserva_max"]))) - 1
 	_check(int(mt.lote("P1")["n"]) == 1, "el pedido se recorta a lo que sirve")
 	(m.estado.extra[RedMetro.MODULO]["P1"] as Dictionary)["f"] = 900
 	_check(String(mt.decidir("trenes", "P1", "1").get("razon", "")) == "metro_flota_completa", "no se compran trenes que no sirven")
@@ -162,7 +161,7 @@ func _guardado(d: Dictionary) -> void:
 func _replay(d: Dictionary) -> void:
 	## Una partida de verdad, sin tocar el estado a mano, con cambios de servicio y pedidos: se guarda y se reproduce idéntica; con entradas dañadas, carga igual.
 	var hechas := {"servicio": 0, "trenes": 0}
-	var m := AyudaRed.partida_real(d, SEMILLA_REPLAY, 205, func(x: MotorTurno) -> void:
+	var m := AyudaRed.partida_con_linea(d, func(x: MotorTurno) -> void:
 		var mt := x.mod.metro
 		for ln in x.estado.lineas_jugador:
 			var id := String(ln["id"])
