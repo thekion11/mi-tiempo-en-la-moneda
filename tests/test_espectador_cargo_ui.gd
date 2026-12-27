@@ -2,7 +2,7 @@ extends SceneTree
 ## De espectador a otro cargo público en la interfaz (26-dic-2026): tras «Mirar desde fuera» los 8 trimestres, la lista de destinos ofrece
 ## «Buscar otro cargo público» (cabe en 390 px); al elegirlo el epílogo muestra el botón que abre la Carrera dos años después, a los 54, y
 ## «Continuar» del menú da la misma vida. Con un argumento (carpeta) guarda capturas: godot --path . --resolution 390x844 -s
-## tests/test_espectador_cargo_ui.gd -- /tmp/capturas [en]
+## tests/test_espectador_cargo_ui.gd -- /tmp/capturas [es|en] [1280x720]
 
 var _fallos := 0
 var _dir := ""
@@ -19,6 +19,10 @@ func _init() -> void:
 	if a.size() > 0:
 		_dir = a[0]
 		DirAccess.make_dir_recursive_absolute(_dir)
+	if a.size() > 2:  # tamaño de ventana, p. ej. 1280x720 (escritorio)
+		var wh := a[2].split("x")
+		DisplayServer.window_set_size(Vector2i(int(wh[0]), int(wh[1])))
+		Disposicion.escritorio = int(wh[0]) > int(wh[1])
 	_correr.call_deferred()
 
 
@@ -53,7 +57,7 @@ func _correr() -> void:
 	var main: Node = load("res://game/main.tscn").instantiate()
 	root.add_child(main)
 	await _cuadros(2)
-	Idioma.aplicar("en" if OS.get_cmdline_user_args().size() > 1 else "es")
+	Idioma.aplicar("en" if OS.get_cmdline_user_args().size() > 1 and OS.get_cmdline_user_args()[1] == "en" else "es")
 	var datos: Dictionary = main.datos
 	var p := GeneradorPartido.construir_partido_afiliado("existente", datos["coalicion"][0], "Partido Uno", "PU", "maule", [], datos["ideologia"], datos["leyes"]["afiliacion"])
 	p["personaje"] = {"nombre": "Tomás Fuenzalida"}
