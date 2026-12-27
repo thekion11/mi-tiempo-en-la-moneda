@@ -4602,8 +4602,8 @@ msgid "un cupo de investigación libre en Ciencia"
 msgstr "a free research slot in Science"
 
 #: game/componentes/pendientes.gd:22
-msgid "%d %s sin candidaturas inscritas (cierra el 18 de agosto)"
-msgstr "%d %s with no candidates registered (closes August 18)"
+msgid "%d %s sin candidaturas inscritas (%s)"
+msgstr "%d %s with no candidates registered (%s)"
 
 #: game/componentes/pendientes.gd:22
 msgid "regiones"
@@ -5358,8 +5358,8 @@ msgid "Las candidaturas parlamentarias se inscriben solo en la etapa previa, ant
 msgstr "Congressional candidacies are only registered in the pre-campaign, before the campaign."
 
 #: game/componentes/razones.gd:231
-msgid "La inscripción de candidaturas cerró el 18 de agosto (Servel): sigue preparando tus listas con cartas hasta la campaña."
-msgstr "Candidate registration closed on August 18 (Servel): keep building your lists with cards until the campaign."
+msgid "La inscripción de candidaturas ya cerró (Servel): sigue preparando tus listas con cartas hasta la campaña."
+msgstr "Candidate registration has closed (Servel): keep building your lists with cards until the campaign."
 
 #: game/componentes/razones.gd:232
 msgid "Ese partido no puede ir en tu pacto: elige otro de la lista."
@@ -20934,3 +20934,12 @@ msgstr "%s: left it undone."
 
 msgid "%s: salió mal y terminó en escándalo (baja tu aprobación y tu capital político)."
 msgstr "%s: it went wrong and ended in a scandal (your approval and political capital drop)."
+
+msgid "cierra el 18 de agosto"
+msgstr "closes August 18"
+
+msgid "cierra al terminar la semana %d"
+msgstr "closes at the end of week %d"
+
+msgid "Tu partido dejó inscritas listas completas; puedes cambiarlas hasta que cierre la inscripción, al terminar la semana %d de %d de la etapa previa."
+msgstr "Your party left full lists registered; you can change them until registration closes, at the end of week %d of %d of the pre-campaign stage."

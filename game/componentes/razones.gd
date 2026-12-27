@@ -292,7 +292,7 @@ const TEXTOS := {
 	"version_invalida": "Esa versión de la reforma no existe: elige una sola reelección o sin límite.",
 	"region_invalida": "Esa región no sirve para esta carta: toca otra región en el mapa.",
 	"fuera_de_previa": "Las candidaturas parlamentarias se inscriben solo en la etapa previa, antes de la campaña.",
-	"inscripcion_cerrada": "La inscripción de candidaturas cerró el 18 de agosto (Servel): sigue preparando tus listas con cartas hasta la campaña.",
+	"inscripcion_cerrada": "La inscripción de candidaturas ya cerró (Servel): sigue preparando tus listas con cartas hasta la campaña.",
 	"partido_invalido": "Ese partido no puede ir en tu pacto: elige otro de la lista.",
 	"ya_en_pacto": "Ya vas en lista común con ese partido: elige otro o deja el pacto.",
 	"pacto_lleno": "Tu pacto ya tiene el máximo de aliados: deja uno antes de sumar otro.",

@@ -16,15 +16,16 @@ static func lista(motor: MotorTurno) -> Array[Dictionary]:
 			out.append({"pestana": "comite", "texto": Idioma.t("%d %s del Comité por aprobar") % [est.propuestas_abiertas.size(), Idioma.t("propuesta" if est.propuestas_abiertas.size() == 1 else "propuestas")]})
 		if investigacion_libre(motor):
 			out.append({"pestana": "gabinete", "texto": Idioma.t("un cupo de investigación libre en Ciencia")})
+		var adp = motor.mod.adp if motor.mod != null else null  # §DS: nombramientos directos dentro del plazo de la ley (27-dic: antes estaba dentro
+		if adp != null and adp.activa() and adp.en_plazo() and adp.cupos_restantes() > 0:  # del bloque de la etapa previa y nunca salía: la ADP es del gobierno)
+			out.append({"pestana": "gabinete", "texto": Idioma.t("%d nombramientos directos de la ADP (quedan %d semanas)") % [adp.cupos_restantes(), adp.semanas_restantes()]})
 	if est.etapa == "previa" and motor.mod.previa.inscripcion_abierta():  # etapa previa (§DZ): regiones sin candidaturas y cuota de género
 		var sin: int = motor.mod.previa.regiones_sin_inscribir().size()
 		if sin > 0:
-			out.append({"pestana": "congreso", "texto": Idioma.t("%d %s sin candidaturas inscritas (cierra el 18 de agosto)") % [sin, Idioma.t("región") if sin == 1 else Idioma.t("regiones")]})
+			var cierra := Idioma.t("cierra al terminar la semana %d") % motor.mod.previa.ultima_semana_inscripcion() if motor.mod.previa.corta() else Idioma.t("cierra el 18 de agosto")
+			out.append({"pestana": "congreso", "texto": Idioma.t("%d %s sin candidaturas inscritas (%s)") % [sin, Idioma.t("región") if sin == 1 else Idioma.t("regiones"), cierra]})
 		if not bool(motor.mod.previa.cuota()["ok"]):
 			out.append({"pestana": "congreso", "texto": Idioma.t("la cuota de género de tus candidaturas (ningún sexo sobre el 60 %)")})
-		var adp = motor.mod.adp if motor.mod != null else null  # §DS: nombramientos directos dentro del plazo de la ley
-		if adp != null and adp.activa() and adp.en_plazo() and adp.cupos_restantes() > 0:
-			out.append({"pestana": "gabinete", "texto": Idioma.t("%d nombramientos directos de la ADP (quedan %d semanas)") % [adp.cupos_restantes(), adp.semanas_restantes()]})
 	if motor.redes.restantes() > 0:
 		out.append({"pestana": "nacion", "texto": Idioma.t("la interacción de la semana en redes sociales")})
 	return out

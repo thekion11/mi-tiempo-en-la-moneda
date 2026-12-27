@@ -182,7 +182,7 @@ func epilogo() -> Dictionary:
 	return {"id": "", "titulo": "Fin de partida", "texto": ""}
 
 
-func continuar_carrera(con_fecha: bool = true) -> Dictionary:
+func continuar_carrera(con_fecha: bool = true, con_previa: bool = true) -> Dictionary:
 	## Tras un fin de periodo (mandato completo, caída del gobierno o derrota electoral) la carrera sigue: oposición, o campaña de reelección
 	## si la Constitución se reformó durante el gobierno. Se registra para el replay; el llamador inicia el turno (iniciar_turno).
 	var e := (_ref.get_ref() as MotorTurno).estado
@@ -190,7 +190,7 @@ func continuar_carrera(con_fecha: bool = true) -> Dictionary:
 		return {"ok": false, "razon": "periodo_en_curso"}
 	var previa := e.etapa
 	var postula := previa == "fin_mandato" and (_ref.get_ref() as MotorTurno).mod.reeleccion.permite_postular(); (_ref.get_ref() as MotorTurno).mod.reeleccion.al_continuar(previa)  # §R19: racha y tope
-	e.registrar_entrada("continuar", {"fecha": true} if con_fecha else {}); SucesionCarrera.al_continuar(_ref.get_ref(), con_fecha)  # §R22: sucesor y fecha
+	var pv := con_fecha and con_previa and bool(PreviaCiclos.cfg(_ref.get_ref()).get("activo", false)); e.registrar_entrada("continuar", ({"fecha": true, "previa": true} if pv else {"fecha": true}) if con_fecha else {}); SucesionCarrera.al_continuar(_ref.get_ref(), con_fecha); PreviaCiclos.al_continuar(_ref.get_ref(), pv)  # §R22: sucesor y fecha; 27-dic: etapa previa en cada campaña
 	ActaLegado.guardar(_ref.get_ref() as MotorTurno)  # §R15: «El Chile que dejaste» (antes de cerrar el periodo: lee el estado final)
 	e.carrera.append(Expresidente.entrada_carrera(e, previa))  # §R21: con lo que sumó o restó la etapa de expresidente, si la jugaste
 	if previa == "derrota_electoral":
@@ -264,7 +264,7 @@ func cerrar_oposicion() -> void:
 			e.etapa = "derrota_electoral"
 			e.resultado_final = {"motivo": "derrota_electoral", "primarias": true, "voto_final": float(pr["voto"]), "puntaje": 0}
 			return
-	_abrir_periodo("campana", e_dias_oposicion() + SucesionCarrera.saltar(_m))  # §R22: la campaña parte cuando toca la primera vuelta
+	PreviaCiclos.abrir_campana(_m, e_dias_oposicion(), SucesionCarrera.saltar(_m))  # §R22: la campaña parte cuando toca la primera vuelta (27-dic: con su etapa previa corta antes)
 
 
 func e_dias_oposicion() -> int:
