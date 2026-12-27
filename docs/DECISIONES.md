@@ -2862,3 +2862,14 @@ Primera de las cinco ideas de metro que eligió el dueño («Prepara las cinco»
 - **Honestidad:** la imagen dice que es la red ficticia de una partida y que el trazo es esquemático, y cita a OpenStreetMap. Los kilómetros son solo los dibujados dentro de Santiago (el tren a Valparaíso sigue más allá del plano).
 - **Archivos:** `game/pantallas/pantalla_red.gd`, `game/componentes/red_vista.gd`, `game/componentes/red_crecimiento.gd`; `ImagenFinal.pintar` y `guardar` quedan compartidas con la imagen del final. Prueba: `tests/test_red_compartir.gd`; capturas: `tests/captura_red.gd`.
 - **Segundo repaso (otro revisor, seis carreras de 4 a 7 periodos):** encontró diez fallas y se corrigieron todas. La grave: al terminar el gobierno, «hoy» retrocedía seis meses y la imagen del final perdía líneas. También: el plano podía mostrar la línea de otra partida, cerrar mientras se guardaba dejaba una imagen vacía, el primer tramo no se veía distinto y «Estación 3» no salía en inglés. De paso se arregló una falla anterior: «Tu legado» mostraba la fecha seis meses antes al terminar el primer gobierno (`Barras.fecha_iso`).
+
+## Pasajeros en tu línea (26-dic-2026)
+
+Segunda de las cinco ideas de metro que eligió el dueño («Prepara las cinco», 26-dic-2026). Rama propia, sobre la del mapa para compartir; sin unir hasta su sí.
+
+- **Qué se agrega:** desde que abre una línea tuya (su primer tramo o completa) lleva pasajeros. «Tu red» muestra cuántos viajes hace al día y qué tan llena va en la hora punta; «Ver» abre su ficha con cada estación, y ahí decides cada cuánto pasa, si abre de noche y si pides más trenes. Antes de aplicar se ve qué cambiaría. El Despacho avisa cuál va más llena. En el plano, el color de cada estación dice cómo va.
+- **Una cifra por línea, sin simular personas** (`sim/red_metro.gd`, `data/red_metro.json`): población atendida × viajes por habitante × madurez × atractivo de la frecuencia. La capacidad sale de cada cuánto pasa y cuánta gente cabe; los trenes que hacen falta, del largo de la línea y su velocidad. Las estaciones se reparten el total con pesos fijos (más las del centro).
+- **Qué mueve:** la aprobación de su región (entre +0,05 y −0,12 por semana) y la caja (alrededor de ±1 punto al año). Más frecuencia es más cómoda y cuesta más; una línea repleta recauda más y molesta más. Los trenes nuevos demoran 30 semanas; entre cambios de servicio pasan 4.
+- **Cifras ilustrativas:** no hay una cifra oficial para líneas que no existen, y la pantalla lo dice.
+- **Balance** (22 gobiernos por estilo, con y sin el módulo): aprobación final −0,5 «sistemas», −0,1 «humano» y −0,3 «completo»; caja −0,1, +0,7 y +0,1; caídas, 0 en los dos casos. Es el ruido normal entre partidas.
+- **Archivos generados:** cambian las huellas de oro y la partida de muestra, porque la mecánica es nueva. Ningún tope cambió. Pruebas: `tests/test_red_metro.gd`.

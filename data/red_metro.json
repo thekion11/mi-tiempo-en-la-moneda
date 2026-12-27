@@ -1,0 +1,49 @@
+{
+  "nota": "Pasajeros de las líneas que crea el jugador (dueño, 26-dic-2026: «Prepara las cinco», idea 1; docs/DECISIONES.md «Pasajeros en tu línea»). Los lee sim/red_metro.gd desde leyes › red_metro. TODO ILUSTRATIVO: no hay una cifra oficial de pasajeros para líneas que no existen, y el juego lo dice en pantalla. Referencias reales para el orden de magnitud: Metro de Santiago 2025, 661 millones de viajes, 143 estaciones, 213 trenes. «modos»: cómo funciona cada propuesta (capacidad de cada vehículo, velocidad comercial en km/h, minutos entre vehículos que se pueden elegir y el de apertura; «costo» y «tarifa» son relativos a los del Metro). «viajes_primer_tramo»: exponente de la parte abierta (bajo 1: el primer tramo ya mueve más gente que su largo). «aprobacion»: puntos [ocupación en hora punta, aprobación por semana en la región], unidos por rectas. «caja»: puntos por semana.",
+  "fuente": "fuentes.json#ficticio_2026",
+  "reglas": {
+    "activo": true,
+    "habitantes_mil": 1000,
+    "minutos_hora": 60,
+    "semanas_anio": 52,
+    "plano_km": [26.003, 21.128],
+    "madurez_inicial": 0.7,
+    "semanas_madurez": 45,
+    "viajes_primer_tramo": 0.6,
+    "crece_anual": 0.03,
+    "tope_crece": 1.3,
+    "hora_punta": 0.11,
+    "carga_tramo": 0.65,
+    "elasticidad": 0.3,
+    "elasticidad_min": 0.8,
+    "elasticidad_max": 1.25,
+    "saturacion_castigo": 0.35,
+    "nocturno_viajes": 0.04,
+    "reserva_trenes": 0.1,
+    "centro": [0.53, 0.28],
+    "radio_centro": 0.2,
+    "peso_centro": 1.1,
+    "azar_estacion": 0.45,
+    "espera_semanas": 4,
+    "compra": {"parte": 0.25, "semanas": 30, "fiscal_por_tren": 0.12, "minimo": 2, "capacidad_referencia": 1000},
+    "caja": {"ingreso_por_viaje": 0.000000145, "servicio": 0.017, "nocturno": 0.003},
+    "tamano_referencia": 120000,
+    "aprobacion": [[0.15, 0.0], [0.4, 0.05], [0.8, 0.05], [1.0, -0.02], [1.3, -0.12]],
+    "niveles": [
+      {"hasta": 0.3, "clave": "vacia"},
+      {"hasta": 0.8, "clave": "comoda"},
+      {"hasta": 0.95, "clave": "llena"},
+      {"hasta": 1.15, "clave": "apretada"},
+      {"hasta": 99.0, "clave": "saturada"}
+    ],
+    "aprobacion_nocturno": 0.01,
+    "texto_motivo": "el servicio de tus líneas"
+  },
+  "modos": {
+    "prop_metro_suroriente": {"vehiculo": "tren", "viajes_por_habitante": 0.42, "capacidad": 1000, "velocidad": 33, "minutos": [10, 8, 6, 5, 4, 3, 2.5], "apertura": 6, "costo": 1.0, "tarifa": 1.0},
+    "prop_metro_norte": {"vehiculo": "tren", "viajes_por_habitante": 0.46, "capacidad": 1000, "velocidad": 33, "minutos": [10, 8, 6, 5, 4, 3, 2.5], "apertura": 6, "costo": 1.0, "tarifa": 1.0},
+    "prop_tranvia_oriente": {"vehiculo": "tranvia", "viajes_por_habitante": 0.31, "capacidad": 380, "velocidad": 20, "minutos": [12, 8, 6, 5, 4, 3], "apertura": 5, "costo": 0.5, "tarifa": 1.0},
+    "prop_buses_maipu": {"vehiculo": "bus", "viajes_por_habitante": 0.24, "capacidad": 160, "velocidad": 22, "minutos": [4, 3, 2, 1.5, 1, 0.75], "apertura": 1.5, "costo": 0.8, "tarifa": 1.0},
+    "prop_tren_valparaiso": {"vehiculo": "tren", "viajes_por_habitante": 0.055, "capacidad": 800, "velocidad": 95, "km": 115, "minutos": [60, 40, 30, 20, 15, 10], "apertura": 20, "costo": 1.6, "tarifa": 4.0}
+  }
+}

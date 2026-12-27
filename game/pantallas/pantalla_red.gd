@@ -80,8 +80,16 @@ static func lienzo(motor: MotorTurno) -> Control:
 	return raiz
 
 
-static func _lista(motor: MotorTurno) -> Control:
-	## Tus líneas, una por fila: ficha con su número, nombre, estaciones y cómo va.
+static func boton_borde(texto: String) -> Button:
+	## Botón blanco con borde de las pantallas claras.
+	var b := Tema.boton(texto, Color.WHITE, Tema.TINTA, 13, 44)
+	for e in ["normal", "hover", "pressed"]:
+		b.add_theme_stylebox_override(e, Tema.caja(Color.WHITE, 12, Tema.TINTA, 2))
+	return b
+
+
+static func _lista(motor: MotorTurno, abrir: Callable) -> Control:
+	## Tus líneas, una por fila: ficha con su número, nombre, estaciones y cómo va. Si ya lleva pasajeros, cuántos y el botón a su ficha.
 	var v := VBoxContainer.new()
 	v.name = "Lineas"
 	v.add_theme_constant_override("separation", 6)
@@ -110,7 +118,26 @@ static func _lista(motor: MotorTurno) -> Control:
 		t.add_child(Tema.etiqueta(Idioma.t("%d estaciones · %s") % [(ln["estaciones"] as Array).size(), Idioma.t(como)], 11, Tema.GRIS_CLARO))
 		fila.add_child(t)
 		v.add_child(fila)
+		var pasajeros := PanelLinea.resumen(motor, ln)
+		if pasajeros != "":
+			t.add_child(Tema.etiqueta(pasajeros, 11, Tema.TINTA, false, 600))
+			var ver := boton_borde("Ver")
+			ver.name = "Ver" + id
+			ver.accessibility_name = Idioma.t("Pasajeros de %s") % RedCrecimiento.nombre(ln)
+			ver.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			ver.pressed.connect(func() -> void: abrir.call(ln))
+			fila.add_child(ver)
 	return v
+
+
+static func _cargas(motor: MotorTurno) -> Dictionary:
+	## Color de cada estación abierta según qué tan llena está hoy: {id de línea: [color]}.
+	var res := {}
+	for ln in motor.estado.lineas_jugador:
+		var cs := PanelLinea.cargas(motor, ln)
+		if not cs.is_empty():
+			res[String(ln["id"])] = cs.map(func(c: Dictionary) -> Color: return PanelLinea.color(String(c["clave"])))
+	return res
 
 
 static func boton_guardar(padre: Node, motor: MotorTurno, avisar: Callable) -> Button:
@@ -147,9 +174,7 @@ static func crear(motor: MotorTurno) -> Control:
 	tit.add_child(Tema.etiqueta_corta("GRAN SANTIAGO", 10, Tema.GRIS_CLARO, false, 700))
 	tit.add_child(Tema.etiqueta_corta("Tu red", 26, Tema.TINTA, true))
 	cab.add_child(tit)
-	var volver := Tema.boton("Volver", Color.WHITE, Tema.TINTA, 13, 44)
-	for e in ["normal", "hover", "pressed"]:
-		volver.add_theme_stylebox_override(e, Tema.caja(Color.WHITE, 12, Tema.TINTA, 2))
+	var volver := boton_borde("Volver")
 	volver.pressed.connect(capa.queue_free)
 	cab.add_child(volver)
 	col.add_child(cab)
@@ -185,9 +210,11 @@ static func crear(motor: MotorTurno) -> Control:
 	momento.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	momento.custom_minimum_size = Vector2(0, 40)
 	der.add_child(momento)
+	var refrescar := [Callable()]
 	var ir := func(i: int) -> void:  # hito i (0 = antes de la primera línea; el último, hoy)
 		var ultimo := i >= marcas.size()
 		var dia: int = hoy if ultimo else (int(marcas[i]["dia"]) if i >= 0 else -1)
+		plano.cargas = _cargas(motor) if ultimo else {}
 		plano.poner(RedCrecimiento.lineas(motor, dia, marcas), RedCrecimiento.iso(motor, dia))
 		for h in numeros.get_children():
 			numeros.remove_child(h)
@@ -232,10 +259,17 @@ static func crear(motor: MotorTurno) -> Control:
 	der.add_child(fila)
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	sc.custom_minimum_size = Vector2(0, minf(120.0, 46.0 * float(motor.estado.lineas_jugador.size())) * Ajustes.escala_texto())
+	sc.custom_minimum_size = Vector2(0, minf(150.0, (66.0 if motor.mod.metro.funciona(String(motor.estado.lineas_jugador[0]["id"])) else 46.0) * float(motor.estado.lineas_jugador.size())) * Ajustes.escala_texto())
 	if horizontal:
 		sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.add_child(_lista(motor))
+	var llenar := func() -> void:
+		for h in sc.get_children():
+			h.queue_free()
+		sc.add_child(_lista(motor, func(ln: Dictionary) -> void: capa.add_child(PanelLinea.crear(motor, ln, aviso.mostrar, func() -> void: refrescar[0].call()))))
+	refrescar[0] = func() -> void:
+		llenar.call()
+		ir.call(int(barra.value))
+	llenar.call()
 	der.add_child(sc)
 	capa.add_child(aviso)
 	ir.call(marcas.size())

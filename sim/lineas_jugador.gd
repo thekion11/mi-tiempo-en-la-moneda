@@ -25,6 +25,7 @@ static func registrar(_m: MotorTurno, prop: Dictionary, prop_id: String, variant
 	_m.estado.lineas_jugador.append({"id": id_linea, "nombre": nombre_linea if nombre_linea != "" else String(prop["titulo"]), "nombre_propio": nombre_linea != "",
 			"prop": prop_id, "variante": variante_id, "trazado": trazado, "estaciones": estaciones, "nombres_estaciones": nom_est,
 			"estado": "en_construccion", "dia_aprobacion": _m.estado.dia_actual})
+	_m.mod.metro.al_aprobar(_m.estado.lineas_jugador[-1], variante)
 
 
 static func limpiar_nombre(texto: String, maximo: int) -> String:

@@ -10,6 +10,7 @@ const ESTIRE := 1.35
 const LARGO := 14  # letras de un nombre acortado cuando no hay lugar
 
 var lineas: Array = []
+var cargas: Dictionary = {}  # {id de línea: [color de cada estación abierta]}: el centro de la estación dice qué tan llena está
 var fecha: String = "2026-03-11"
 var margen := Vector2(10, 10)
 var tam_letra: int = 11
@@ -135,8 +136,10 @@ func _draw() -> void:
 			UrbanoTrazo.trazo(self, primer_tramo(l, _dato(String(l["id"]), "primer_tramo")), col, 6.8 * e)
 	var mios: Array = []
 	for l in propias:
-		for p in l["estaciones"]:
-			mios.append_array([[p, 5.4 * e, Tema.TINTA], [p, 3.6 * e, Color.WHITE]])
+		var cs: Array = cargas.get(String(l["id"]), [])
+		var est: PackedVector2Array = l["estaciones"]
+		for i in range(est.size()):
+			mios.append_array([[est[i], 5.4 * e, Tema.TINTA], [est[i], 4.0 * e, Color.WHITE], [est[i], 3.0 * e if i < cs.size() else 0.0, cs[i] if i < cs.size() else Color.WHITE]])
 	UrbanoTrazo.circulos(self, mios)
 	_nombres(c, propias, e)
 

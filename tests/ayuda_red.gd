@@ -30,4 +30,5 @@ static func avanzar(m: MotorTurno, semanas: int) -> void:
 	for i in range(semanas):
 		m.obras.avanzar(m.estado, m.estado.dias_por_turno, func(_e: Dictionary, _f: float, _r: String) -> void: pass, func(_c: String) -> void: pass)
 		m.estado.turno_actual += 1
+		m.mod.metro.amanecer()
 		m.estado.dia_actual += m.estado.dias_por_turno

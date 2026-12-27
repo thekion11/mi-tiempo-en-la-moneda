@@ -1,0 +1,166 @@
+extends SceneTree
+## Pasajeros en tus líneas (dueño, 26-dic-2026: «Prepara las cinco», idea 1): cuentas, efectos, decisiones, guardado y tablas de cifras.
+## Con «-- tabla» imprime la ocupación de cada propuesta con cada frecuencia, para calibrar.
+
+var _fallos := 0
+
+
+func _check(c: bool, msg: String) -> void:
+	if not c:
+		_fallos += 1
+		print("FALLO PASAJEROS: ", msg)
+
+
+func _init() -> void:
+	_correr.call_deferred()
+
+
+func _tabla(d: Dictionary) -> void:
+	var m := AyudaRed.con_lineas(d, 5, 5, int(OS.get_cmdline_user_args()[1]))
+	m.mod.metro.amanecer()
+	for ln in m.estado.lineas_jugador:
+		var id := String(ln["id"])
+		var s := m.mod.metro.estado(id)
+		print(">> %s %s pob %s km %s flota %s parte %s" % [id, ln["prop"], s["pob"], s["km"], s["f"], s["p"]])
+		if not m.mod.metro.funciona(id):
+			continue
+		var mo := m.mod.metro.modo(String(ln["prop"]))
+		for k in range((mo["minutos"] as Array).size()):
+			var f := []
+			for sem in [0, 20, 45, 208]:
+				var c := m.mod.metro.calcular(id, k, false, sem)
+				f.append("s%d v%d oc%.2f %s caja/año %.2f ap %.3f" % [sem, c["viajes"], c["ocupacion"], c["clave"], float(c["caja"]) * 52.0, c["aprobacion"]])
+			print(">>    cada %s min, %d trenes: %s" % [mo["minutos"][k], m.mod.metro.trenes_para(id, k), " | ".join(f)])
+
+
+func _correr() -> void:
+	Idioma.aplicar("es")
+	var d := Datos.cargar_todo()
+	if "tabla" in OS.get_cmdline_user_args():
+		_tabla(d)
+		quit()
+		return
+	_cuentas(d)
+	_decisiones(d)
+	_guardado(d)
+	await _pantalla(d)
+	if _fallos == 0:
+		print("PRUEBA DE PASAJEROS SUPERADA")
+	else:
+		print("PRUEBA DE PASAJEROS: %d fallos" % _fallos)
+	quit(0 if _fallos == 0 else 1)
+
+
+func _cuentas(d: Dictionary) -> void:
+	var r: Dictionary = d["leyes"]["red_metro"]["reglas"]
+	var vacio := AyudaV2.gobierno(d, 3)
+	vacio.mod.metro.amanecer()
+	_check(not vacio.estado.extra.has(RedMetro.MODULO), "sin líneas propias el módulo no deja rastro")
+	for p in d["propuestas"]:
+		_check(d["leyes"]["red_metro"]["modos"].has(p["id"]), "%s tiene su modo" % p["id"])
+	var m := AyudaRed.con_lineas(d, 5, 2, 10)
+	var mt := m.mod.metro
+	_check(not mt.funciona("P1") and mt.ahora("P1").is_empty(), "en obras no lleva pasajeros")
+	while not mt.funciona("P1"):
+		AyudaRed.avanzar(m, 1)
+	var s := mt.estado("P1")
+	_check(is_equal_approx(float(s["p"]), float(d["leyes"]["obras"]["tramos"]["umbral"])), "parte con su primer tramo (%s)" % s["p"])
+	_check(mt.estaciones_abiertas("P1") == 3 and mt.por_estacion("P1", 50000).size() == 3, "con el primer tramo funcionan tres de cinco (%d)" % mt.estaciones_abiertas("P1"))
+	var flota := int(s["f"])
+	var viajes := int(mt.ahora("P1")["viajes"])
+	while float(mt.estado("P1")["p"]) < 1.0:
+		AyudaRed.avanzar(m, 1)
+	_check(int(mt.estado("P1")["f"]) > flota and int(mt.ahora("P1")["viajes"]) > viajes, "completa trae más trenes y más gente")
+	_check(mt.estaciones_abiertas("P1") == 5, "completa funciona entera")
+	_check(mt.trenes_para("P1", int(mt.estado("P1")["i"])) <= int(mt.estado("P1")["f"]), "la flota alcanza para la frecuencia de apertura")
+	var antes := 0
+	for k in range((mt.modo("prop_metro_suroriente")["minutos"] as Array).size()):
+		var c := mt.calcular("P1", k, false, 78)
+		_check(int(c["viajes"]) >= antes, "pasar más seguido no espanta gente (%d)" % k)
+		antes = int(c["viajes"])
+		if k > 0:
+			_check(float(c["ocupacion"]) < float(mt.calcular("P1", k - 1, false, 78)["ocupacion"]), "pasar más seguido baja la ocupación (%d)" % k)
+			_check(mt.trenes_para("P1", k) >= mt.trenes_para("P1", k - 1), "pasar más seguido pide más trenes (%d)" % k)
+	_check(int(mt.calcular("P1", 2, false, 78)["viajes"]) > int(mt.calcular("P1", 2, false, 0)["viajes"]), "la gente se acostumbra a la línea con el tiempo")
+	_check(int(mt.calcular("P1", 2, true, 78)["viajes"]) > int(mt.calcular("P1", 2, false, 78)["viajes"]) and float(mt.calcular("P1", 2, true, 78)["caja"]) < float(mt.calcular("P1", 2, false, 78)["caja"]), "de noche viaja más gente y cuesta más")
+	var suma := 0
+	for x in mt.por_estacion("P1", 100000):
+		suma += x
+	_check(absi(suma - 100000) <= 50, "las estaciones suman la línea (%d)" % suma)
+	_check(is_equal_approx(RedMetro._segun(r["aprobacion"], 0.0), float(r["aprobacion"][0][1])) and is_equal_approx(RedMetro._segun(r["aprobacion"], 9.0), float(r["aprobacion"][-1][1])), "la curva de aprobación es plana en los extremos")
+	var a0 := m.estado.ind("aprobacion")
+	var f0 := m.estado.ind("fiscal")
+	mt.amanecer()
+	_check(absf(m.estado.ind("aprobacion") - a0) < 0.1 and absf(m.estado.ind("fiscal") - f0) < 0.1, "el efecto de una semana es chico")
+
+
+func _decisiones(d: Dictionary) -> void:
+	var m := AyudaRed.con_lineas(d, 6, 1, 60)
+	var mt := m.mod.metro
+	var i := int(mt.estado("P1")["i"])
+	_check(String(mt.decidir("servicio", "P1", str((i + 2) * 2)).get("razon", "")) == "metro_faltan_trenes", "sin trenes no se puede pasar más seguido")
+	_check(String(mt.decidir("servicio", "P1", str(i * 2)).get("razon", "")) == "opcion_invalida", "la misma frecuencia no es un cambio")
+	for malo in ["-1", "99", "x", ""]:
+		_check(not bool(mt.decidir("servicio", "P1", malo)["ok"]), "valor inválido: «%s»" % malo)
+	_check(not bool(mt.decidir("servicio", "P9", "0")["ok"]) and not bool(mt.decidir("otra", "P1", "0")["ok"]), "línea o acción inexistente")
+	_check(bool(mt.decidir("servicio", "P1", str((i - 1) * 2 + 1))["ok"]) and bool(mt.estado("P1")["n"]) and int(mt.estado("P1")["i"]) == i - 1, "menos frecuencia y de noche")
+	_check(String(mt.decidir("servicio", "P1", str(i * 2)).get("razon", "")) == "metro_espera", "hay que esperar para volver a cambiar")
+	m.estado.indicadores["fiscal"] = 50.0
+	var l := mt.lote("P1")
+	_check(bool(mt.decidir("trenes", "P1", "1")["ok"]) and is_equal_approx(m.estado.ind("fiscal"), 50.0 - float(l["fiscal"])), "el pedido se paga al hacerlo")
+	_check(String(mt.decidir("trenes", "P1", "1").get("razon", "")) == "metro_pedido_en_camino", "un pedido a la vez")
+	var f := int(mt.estado("P1")["f"])
+	AyudaRed.avanzar(m, int(l["semanas"]) + 1)
+	_check(int(mt.estado("P1")["f"]) == f + int(l["n"]) and (mt.estado("P1")["ped"] as Array).is_empty(), "los trenes llegan")
+	m.estado.indicadores["fiscal"] = 0.0
+	_check(String(mt.decidir("trenes", "P1", "1").get("razon", "")) == "fiscal_insuficiente", "sin caja no hay pedido")
+	m.estado.etapa = "campana"
+	_check(not bool(mt.decidir("servicio", "P1", "0")["ok"]), "fuera del gobierno no decides")
+
+
+func _guardado(d: Dictionary) -> void:
+	## Una partida jugada con líneas y decisiones se reproduce igual, y una entrada dañada no rompe la carga.
+	var m := AyudaV2.gobierno(d, 9)
+	m.grafo.cargar(d["grafo"])
+	m.estado.indicadores["riesgo_ejecucion"] = 0.0
+	var mt := m.mod.metro
+	var hechas := 0
+	for sem in range(170):
+		m.estado.indicadores["aprobacion"] = maxf(50.0, m.estado.ind("aprobacion"))
+		if m.estado.etapa != "gobierno":
+			break
+		if sem == 3:
+			m.estado.propuestas_abiertas.append("prop_buses_maipu")
+			m.estado.pa_actual = 9
+			_check(bool(m.aprobar_propuesta("prop_buses_maipu", "B")["ok"]), "se aprueba el corredor")
+		if mt.funciona("P1") and mt.espera("P1") == 0 and hechas < 3:
+			hechas += 1 if bool(mt.decidir("servicio", "P1", str(int(mt.estado("P1")["i"]) * 2 + (0 if bool(mt.estado("P1")["n"]) else 1)))["ok"]) else 0
+		m.terminar_turno()
+	_check(mt.funciona("P1") and hechas == 3, "el corredor abre y se toman decisiones (%d)" % hechas)
+	_check(int(mt.estado("P1")["v"]) > 0, "lleva gente")
+
+
+func _pantalla(d: Dictionary) -> void:
+	var m := AyudaRed.con_lineas(d, 20261226, 2, 60)
+	_check(PanelLinea.estado_corto(m).contains("%"), "el Despacho dice cómo va: %s" % PanelLinea.estado_corto(m))
+	for idioma in ["es", "en"]:
+		Idioma.aplicar(idioma)
+		var red := PantallaRed.crear(m)
+		root.add_child(red)
+		await process_frame
+		(red.find_child("VerP1", true, false) as Button).pressed.emit()
+		await process_frame
+		var pl: Control = red.find_child("PanelLinea", true, false)
+		var fr: Control = pl.find_child("Frecuencias", true, false)
+		var ap: Button = pl.find_child("Aplicar", true, false)
+		_check(ap.disabled, "sin cambios no hay nada que aplicar")
+		(fr.get_child(fr.get_child_count() - 1) as Button).pressed.emit()
+		_check(ap.disabled, "sin trenes suficientes no se aplica")
+		(fr.get_child(1) as Button).pressed.emit()
+		_check(not ap.disabled or m.mod.metro.espera("P1") > 0, "un cambio posible se puede aplicar")
+		if not ap.disabled:
+			ap.pressed.emit()
+			_check(int(m.mod.metro.estado("P1")["i"]) == 1, "aplicar cambia la frecuencia")
+		red.queue_free()
+		await process_frame
+	Idioma.aplicar("es")

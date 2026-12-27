@@ -70,6 +70,8 @@ static func areas(motor: MotorTurno) -> Array[Dictionary]:
 		out.append({"id": "facciones", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Facciones de tu partido"), "estado": PanelFacciones.estado_corto(motor)})
 	if gob and PanelIndulto.visible_en(motor):  # carpetas de indulto (§IN)
 		out.append({"id": "indultos", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Carpeta de Justicia"), "estado": PanelIndulto.estado_corto(motor)})
+	if gob and motor.estado.lineas_jugador.any(func(l: Dictionary) -> bool: return motor.mod.metro.funciona(String(l["id"]))):  # tus líneas con pasajeros (26-dic-2026)
+		out.append({"id": "metro", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Tu red de transporte"), "estado": PanelLinea.estado_corto(motor)})
 	if gob and PanelCiudadanos.visible_en(motor):  # cartas de los vecinos (§VC)
 		out.append({"id": "ciudadanos", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Cartas a La Moneda"), "estado": PanelCiudadanos.estado_corto(motor)})
 	if gob and motor.mod.bc.activo() and not motor.mod.bc.estado().is_empty():  # Banco Central (r16)
@@ -180,6 +182,8 @@ static func frases(motor: MotorTurno, id: String) -> Array[String]:
 			out.append(PanelFoco.estado_corto(motor))
 		"indultos":
 			out.append(PanelIndulto.estado_corto(motor) + Idioma.t(" Léala con calma: ahí no hay una respuesta correcta."))
+		"metro":
+			out.append(PanelLinea.estado_corto(motor) + Idioma.t(" Puede pasar más seguido, abrir de noche o pedir más trenes."))
 		"ciudadanos":
 			out.append(PanelCiudadanos.estado_corto(motor) + Idioma.t(" Cada respuesta queda anotada: lo que prometes y lo que opinas."))
 		"noche":
@@ -276,6 +280,8 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 				d._capa.add_child(PanelTabla.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t)))}]
 		"indultos":
 			return [{"texto": Idioma.t("Abrir la carpeta"), "detalle": Idioma.t("El caso, sus límites legales y tus opciones."), "accion": func() -> void: PanelIndulto.abrir(d)}]
+		"metro":
+			return [{"texto": Idioma.t("Ver tu red"), "detalle": Idioma.t("Pasajeros, frecuencia, horario y trenes de cada línea."), "accion": func() -> void: d._capa.add_child(PantallaRed.crear(motor))}]
 		"ciudadanos":
 			return [{"texto": Idioma.t("Leer las cartas"), "detalle": Idioma.t("Lo que exigen, lo que preguntan y lo que prometiste."), "accion": func() -> void: PanelCiudadanos.abrir(d)}]
 		"foco":
