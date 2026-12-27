@@ -216,7 +216,7 @@
   "gobiernos.@gob_mendez_1941.eventos.@ev_1942_eleccion.lo_que_paso": "Ríos won with 55.95% against Ibáñez's 44.03%.",
   "gobiernos.@gob_rios_1942.eventos.@ev_1943_eje.lo_que_paso": "Chile broke off relations with the Axis under US pressure.",
   "gobiernos.@gob_rios_1942.eventos.@ev_1943_contraloria.lo_que_paso": "The Comptroller's Office gained constitutional rank and spending powers were limited.",
-  "gobiernos.@gob_rios_1942.eventos.@ev_1944_endesa.lo_que_paso": "ENDESA was founded in 1944.",
+  "gobiernos.@gob_rios_1942.eventos.@ev_1944_endesa.lo_que_paso": "ENDESA, a CORFO subsidiary, was created in December 1943 to carry out the Electrification Plan approved in March that year.",
   "gobiernos.@gob_rios_1942.eventos.@ev_1945_parlamentarias.lo_que_paso": "The right regained control of Congress; the PC was the leading force on the left.",
   "gobiernos.@gob_rios_1942.eventos.@ev_1945_petroleo.lo_que_paso": "The discovery led to the creation of ENAP in 1950.",
   "gobiernos.@gob_duhalde_1946.eventos.@ev_1946_plaza_bulnes.lo_que_paso": "Six people died in the harsh police repression (Memoria Chilena). The Minister of Public Works resigned in protest at the police violence.",
@@ -236,7 +236,7 @@
   "gobiernos.@gob_ibanez_1952.eventos.@ev_1955_klein_saks.lo_que_paso": "Measures were applied between 1955 and 1958; the parties did not fully take them on.",
   "gobiernos.@gob_ibanez_1952.eventos.@ev_1957_abril.lo_que_paso": "There were about twenty dead and a state of siege was declared.",
   "gobiernos.@gob_ibanez_1952.eventos.@ev_1957_parlamentarias.lo_que_paso": "Radicals 33 and liberals 30 deputies; Agrarian Labor fell to 13.",
-  "gobiernos.@gob_ibanez_1952.eventos.@ev_1958_reforma_electoral.lo_que_paso": "The single ballot was created and the law repealed in 1958; the PC returned to legality.",
+  "gobiernos.@gob_ibanez_1952.eventos.@ev_1958_reforma_electoral.lo_que_paso": "The single ballot was created and Law 12,927 (August 1958) repealed Law 8,987, the Defense of Democracy law; the PC returned to legality.",
   "gobiernos.@gob_alessandri_1932.rival_historico.presidente_real.estilo": "Strong presidential authority: he puts finances in order with Ross, supports civilian militias and represses uprisings.",
   "gobiernos.@gob_aguirre_cerda_1938.rival_historico.presidente_real.estilo": "A moderate developmentalist radical; he educates and industrializes, and negotiates with the right.",
   "gobiernos.@gob_mendez_1941.rival_historico.presidente_real.estilo": "A radical interim who manages the succession.",
@@ -257,7 +257,7 @@
   "gobiernos.@gob_aguirre_cerda_1938.economia.hechos.0": "CORFO created in 1939 with additional taxes on copper.",
   "gobiernos.@gob_aguirre_cerda_1938.economia.hechos.1": "Import-substitution industrialization.",
   "gobiernos.@gob_mendez_1941.economia.hechos.0": "Second World War: demand for copper.",
-  "gobiernos.@gob_rios_1942.economia.hechos.0": "ENDESA founded in 1944.",
+  "gobiernos.@gob_rios_1942.economia.hechos.0": "ENDESA founded in December 1943.",
   "gobiernos.@gob_rios_1942.economia.hechos.1": "CORFO discovers oil in Magallanes (29-12-1945).",
   "gobiernos.@gob_duhalde_1946.economia.hechos.0": "CAP founded in 1946.",
   "gobiernos.@gob_gonzalez_videla_1946.economia.hechos.0": "Huachipato (CAP) opened on 25-11-1950.",
@@ -371,6 +371,7 @@
   "fuentes.@wiki_en_mendez.institucion": "Wikipedia (English)",
   "fuentes.@wiki_en_duhalde.institucion": "Wikipedia (English)",
   "fuentes.@dh_mc_ranquil.institucion": "Memoria Chilena (National Library of Chile)",
-  "fuentes.@dh_mc_duhalde.institucion": "Memoria Chilena (National Library of Chile)"
+  "fuentes.@dh_mc_duhalde.institucion": "Memoria Chilena (National Library of Chile)",
+  "fuentes.@bcn_congreso_1925_1973.institucion": "Library of the National Congress (BCN)"
  }
 }
