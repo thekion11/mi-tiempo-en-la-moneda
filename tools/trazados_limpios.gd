@@ -28,8 +28,12 @@ func _init() -> void:
 				vistos[k] = true
 			print("%s %s: %d -> %d puntos; estación más lejos de la línea %.4f; puntos repetidos %d; sin conexión %s" % [p["id"], v["id"], (v["trazado"] as Array).size(), pts.size(), lejos, rep, str(r["sin_conexion"])])
 			v["trazado"] = pts
-	if OS.get_cmdline_user_args().has("escribir"):
-		var f := FileAccess.open("res://data/propuestas.json", FileAccess.WRITE)
-		f.store_string(JSON.stringify(props, "  ", false) + "\n")
-		print("escrito data/propuestas.json")
+	if OS.get_cmdline_user_args().has("escribir"):  # solo los trazados, a un archivo aparte; tools/aplicar_trazados.py los pone en data/
+		var nuevos := {}
+		for p in props:
+			for v in p["variantes"]:
+				nuevos["%s/%s" % [p["id"], v["id"]]] = v["trazado"]
+		var f := FileAccess.open("user://trazados_limpios.json", FileAccess.WRITE)
+		f.store_string(JSON.stringify(nuevos))
+		print("escrito ", ProjectSettings.globalize_path("user://trazados_limpios.json"))
 	quit()
