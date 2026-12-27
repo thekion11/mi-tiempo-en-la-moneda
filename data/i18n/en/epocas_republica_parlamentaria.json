@@ -288,7 +288,7 @@
   "gobiernos.@gob_errazuriz_echaurren_1896.eventos.@ev_1896_eleccion_congreso_pleno.lo_que_paso": "After a complex count in the full Congress, Errázuriz was proclaimed over Reyes.",
   "gobiernos.@gob_errazuriz_echaurren_1896.eventos.@ev_1897_elecciones.lo_que_paso": "The elections were held calmly and with the President's neutrality; the liberals won 28 deputies and the conservatives 25.",
   "gobiernos.@gob_errazuriz_echaurren_1896.eventos.@ev_1898_limites_argentina.lo_que_paso": "Errázuriz handled the conflict through diplomacy; the source does not detail the agreements (see doubts).",
-  "gobiernos.@gob_errazuriz_echaurren_1896.eventos.@ev_1898_alcantarillado.lo_que_paso": "Santiago's sewer system was begun, Peñuelas was built and the tramways were extended.",
+  "gobiernos.@gob_errazuriz_echaurren_1896.eventos.@ev_1898_alcantarillado.lo_que_paso": "Santiago's sewer system was prepared, with works starting in 1905; Peñuelas was built and the tramways were extended.",
   "gobiernos.@gob_errazuriz_echaurren_1896.eventos.@ev_1900_elecciones.lo_que_paso": "The Coalition won: 55 deputies against 40 for the Alliance, and 18 senators against 13 plus 5 independents.",
   "gobiernos.@gob_errazuriz_echaurren_1896.eventos.@ev_1900_crisis_moral.lo_que_paso": "The speech of 1 August 1900 became the classic critique of the parliamentary regime.",
   "gobiernos.@gob_errazuriz_echaurren_1896.eventos.@ev_1900_salud_presidente.lo_que_paso": "Fernández Albano served between June and October 1900; Errázuriz died on 12 July 1901 and Vice President Aníbal Zañartu took over.",
@@ -317,7 +317,7 @@
   "gobiernos.@gob_barros_luco_1910.eventos.@ev_1914_ley_electoral.lo_que_paso": "Law 2,883 was enacted on 21 February 1914.",
   "gobiernos.@gob_barros_luco_1910.eventos.@ev_1914_guerra_mundial.lo_que_paso": "Chile declared itself neutral; saltpeter fell from 27 to 18 million quintals and real GDP by 15.5%, but war demand brought it back from 1916.",
   "gobiernos.@gob_barros_luco_1910.eventos.@ev_1914_atentado_silva_renard.lo_que_paso": "Antonio Ramón Ramón attacked Silva Renard on 14 December 1914; the general survived.",
-  "gobiernos.@gob_barros_luco_1910.eventos.@ev_1915_ley_silla.lo_que_paso": "Memoria Chilena dates the chair law to 1915 (the BCN places it in 1904; see doubts).",
+  "gobiernos.@gob_barros_luco_1910.eventos.@ev_1915_ley_silla.lo_que_paso": "Law 2,951, the \"chair law\", was enacted: signed on 25 November and published on 7 December 1914.",
   "gobiernos.@gob_barros_luco_1910.eventos.@ev_1915_elecciones.lo_que_paso": "Conservatives 28, radicals 27, liberal-democrats 21, liberals 21, nationals 16, democrats 5.",
   "gobiernos.@gob_barros_luco_1910.eventos.@ev_1912_forrahue.lo_que_paso": "The police opened fire and killed fifteen Huilliche; several were wounded. The community has kept its memory alive and the University of Los Lagos has studied it (BioBioChile).",
   "gobiernos.@gob_sanfuentes_1915.eventos.@ev_1916_accidentes_trabajo.lo_que_paso": "The workplace accidents law was passed in 1916.",
@@ -362,7 +362,7 @@
   "gobiernos.@gob_pedro_montt_1906.economia.hechos.1": "A severe economic crisis during the government (no precise date in the source) that hits the popular sectors.",
   "gobiernos.@gob_pedro_montt_1906.economia.hechos.2": "Railway expansion, especially the longitudinal line between Tacna and Puerto Montt.",
   "gobiernos.@gob_fernandez_albano_1910.economia.hechos.0": "Criticism of Centenary spending in the middle of a crisis hitting the poor.",
-  "gobiernos.@gob_figueroa_larrain_1910.economia.hechos.0": "Centenary inaugurations: Palace of Fine Arts, Mapocho Station, sewers and street lighting in Santiago.",
+  "gobiernos.@gob_figueroa_larrain_1910.economia.hechos.0": "Centenary works: Palace of Fine Arts, sewers and street lighting in Santiago; Mapocho Station was finished later, in 1912.",
   "gobiernos.@gob_barros_luco_1910.economia.hechos.0": "1914: with the European war saltpeter exports fall from 27 to 18 million quintals; real GDP falls 15.5%.",
   "gobiernos.@gob_barros_luco_1910.economia.hechos.1": "Afterwards, war demand raises the price of saltpeter and produces surpluses for works.",
   "gobiernos.@gob_barros_luco_1910.economia.hechos.2": "1913: Arica-La Paz railway.",
@@ -488,6 +488,7 @@
   "fuentes.@memoria_chilena_legislacion_laboral.institucion": "Memoria Chilena (National Library of Chile)",
   "fuentes.@uchile_cattaneo_renta.institucion": "Revista Chilena de Historia del Derecho (Universidad de Chile)",
   "fuentes.@estrategia_100_renta.institucion": "Diario Estrategia (column by Germán R. Pinto Perry, USACH)",
-  "fuentes.@dh_biobio_forrahue.institucion": "BioBioChile"
+  "fuentes.@dh_biobio_forrahue.institucion": "BioBioChile",
+  "fuentes.@bcn_ley_2951.institucion": "Library of the National Congress (Ley Chile)"
  }
 }

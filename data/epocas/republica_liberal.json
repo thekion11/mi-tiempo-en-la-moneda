@@ -10,7 +10,7 @@
  "resumen": "Con José Joaquín Pérez empieza una política de conciliación entre partidos que da paso a treinta años de gobiernos liberales. Las reformas recortan el poder presidencial y las leyes laicas separan al Estado de la Iglesia, mientras el país se expande: Araucanía, Guerra contra España y, sobre todo, la Guerra del Pacífico, que entrega el salitre de Tarapacá y Antofagasta. La riqueza salitrera financia a Balmaceda, cuyo choque con el Congreso termina en la guerra civil de 1891.",
  "regimen": {
   "tipo": "republica_presidencial",
-  "constitucion": "Constitución de 1833, con reformas de 1871 (sin reelección inmediata, mandato de 5 años), 1873-1874 (libertades de reunión, asociación y enseñanza; cambios al Congreso) y 1888 (fin de requisitos económicos para votar)",
+  "constitucion": "Constitución de 1833, con reformas de 1871 (sin reelección inmediata; el mandato ya era de 5 años), 1873-1874 (libertades de reunión, asociación y enseñanza; cambios al Congreso) y 1888 (fin de requisitos económicos para votar)",
   "legislativo": "Congreso bicameral (Senado y Cámara de Diputados)",
   "escanos_total_senado": null,
   "escanos_total_camara": null
@@ -513,7 +513,7 @@
      "id": "ev_1871_no_reeleccion",
      "fecha": "1871-08",
      "titulo": "Fin de la reelección inmediata",
-     "descripcion": "Al cierre del segundo período, el Congreso propone prohibir la reelección inmediata y acortar el mandato a cinco años.",
+     "descripcion": "Al cierre del segundo período, el Congreso propone prohibir la reelección inmediata del Presidente.",
      "categoria": "estado",
      "tipo": "reforma",
      "opciones": [
@@ -822,7 +822,7 @@
      "id": "ev_1873_reformas",
      "fecha": "1873",
      "titulo": "Reformas constitucionales liberales",
-     "descripcion": "El Congreso propone consagrar las libertades de reunión, asociación y enseñanza y crear la acusación a ministros.",
+     "descripcion": "El Congreso propone consagrar las libertades de reunión, asociación y enseñanza y facilitar la acusación a ministros.",
      "categoria": "estado",
      "tipo": "reforma",
      "opciones": [
@@ -980,7 +980,7 @@
     },
     {
      "id": "ev_1874_ferrocarril_sur",
-     "fecha": "1874",
+     "fecha": "1873",
      "titulo": "Estatizar el Ferrocarril del Sur",
      "descripcion": "La empresa privada del ferrocarril al sur no logra completar la línea. El Estado puede comprarla.",
      "categoria": "transportes",
@@ -1017,7 +1017,7 @@
        ]
       }
      ],
-     "lo_que_paso": "El gobierno impulsó la estatización del Ferrocarril del Sur y los tramos Curicó-Chillán y Concepción-Chillán.",
+     "lo_que_paso": "En 1873 el Estado compró las acciones de la Compañía del Ferrocarril del Sur; en 1874 se unieron Curicó y Chillán.",
      "fuente": "memoria_chilena_errazuriz_zanartu",
      "cifras_ilustrativas": true
     }

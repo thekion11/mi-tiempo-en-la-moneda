@@ -3912,7 +3912,7 @@
     },
     {
      "id": "ev_1792_tajamares",
-     "fecha": "1792",
+     "fecha": "1791",
      "precision_fecha": "año o mes",
      "titulo": "Tajamares del Mapocho",
      "descripcion": "Las crecidas del Mapocho amenazan Santiago.",
@@ -3946,7 +3946,7 @@
        ]
       }
      ],
-     "lo_que_paso": "Inició los tajamares de Santiago.",
+     "lo_que_paso": "Inició en 1791 los tajamares de Santiago, diseñados por Toesca; se terminaron hacia 1805.",
      "fuente": "mc_gobernadores",
      "cifras_ilustrativas": true
     },
