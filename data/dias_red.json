@@ -1,9 +1,9 @@
 {
-  "nota": "Días difíciles en las líneas que crea el jugador (dueño, 26-dic-2026: «Prepara las cinco», idea 5; docs/DECISIONES.md «Días difíciles en tu red»). Los lee sim/dias_red.gd desde leyes › dias_red. Situaciones y cifras FICTICIAS. Cada día: «vehiculos» (en qué líneas puede pasar; vacío = todas), «meses» (cuándo; vacío = siempre) y tres opciones. Opción: «ap» y «ap_mal», aprobación en la región de la línea si sale bien o mal; «caja», puntos; «reserva», parte de los vehículos en servicio que hay que tener libres; «noche», caja que se ahorra si la línea ya abre de noche; «prob_mal», riesgo de que salga mal; «aguanta», ocupación hasta la que sale bien (más llena, sale mal). «personas»: parte de los viajes del día que menciona el texto, si no es la general. Marcas en los textos: {andenes} (los andenes, las paradas o los paraderos), {Linea}, {estacion}, {personas}, {vehiculos}.",
+  "nota": "Días difíciles en las líneas que crea el jugador (dueño, 26-dic-2026: «Prepara las cinco», idea 5; docs/DECISIONES.md «Días difíciles en tu red»). Los lee sim/dias_red.gd desde leyes › dias_red. Situaciones y cifras FICTICIAS. Cada día: «vehiculos» (en qué líneas puede pasar; vacío = todas), «meses» (cuándo; vacío = siempre), «sin_meses» (cuándo no), «horario» (dia o noche: solo si la línea cierra o abre de noche), «urbano» (no en un tren que sale de Santiago) y tres opciones. Opción: «ap» y «ap_mal», aprobación en la región de la línea si sale bien o mal; «caja», puntos; «reserva», parte de los vehículos en servicio que hay que tener libres; «prob_mal», riesgo de que salga mal; «aguanta», ocupación hasta la que sale bien (más llena, sale mal). «personas»: parte de los viajes del día que menciona el texto, si no es la general. Marcas en los textos: {andenes} (los andenes, las paradas o los paraderos), {Linea}, {estacion}, {personas}, {vehiculos}. «taller_semanas»: lo que tardan en volver los vehículos de reserva que usaste.",
   "fuente": "fuentes.json#ficticio_2026",
   "reglas": {
     "activo": true,
-    "primera_semana": 5,
+    "primera_semana": 3,
     "separacion_semanas": 15,
     "azar_semanas": 10,
     "plazo_semanas": 1,
@@ -20,7 +20,9 @@
     },
     "texto_motivo": "un día difícil en tus líneas",
     "temporada": 0.5,
-    "caja_min": 0.4
+    "caja_min": 0.4,
+    "azar_primera": 5,
+    "taller_semanas": 24
   },
   "dias": {
     "falla_electrica": {
@@ -35,14 +37,14 @@
         {
           "texto": "Buses de reemplazo, ahora",
           "caja": -0.4,
-          "ap": 0.8,
+          "ap": 1.0,
           "bien": "Los buses llegaron en veinte minutos. La gente se quejó, pero llegó."
         },
         {
           "texto": "Saca los {vehiculos} de reserva por la vía que funciona",
           "reserva": 0.12,
-          "ap": 1.6,
-          "bien": "A las 8:30 la línea corría de nuevo por una sola vía. Pocos alcanzaron a notar que era la reserva.",
+          "ap": 1.3,
+          "bien": "A las 8:30 la línea corría de nuevo por una sola vía. Casi nadie notó que era la reserva.",
           "caja": -0.1
         },
         {
@@ -56,22 +58,22 @@
       ]
     },
     "clasico": {
-      "titulo": "Hay clásico y media ciudad va al estadio",
-      "texto": "El partido termina a las 20:00 y {personas} hinchas van a salir juntos hacia {estacion}. {Linea} es el camino más corto.",
+      "titulo": "Hay clásico y se llena el estadio",
+      "texto": "El partido termina a las 20:00 y {personas} hinchas van a salir a la vez hacia {estacion}. {Linea} es el camino más corto.",
       "vehiculos": [],
       "meses": [],
       "opciones": [
         {
           "texto": "Suma los {vehiculos} de reserva a la salida",
           "reserva": 0.12,
-          "ap": 1.6,
+          "ap": 1.3,
           "bien": "El estadio se vació en cuarenta minutos. Hasta la hinchada que perdió llegó temprano.",
           "caja": -0.1
         },
         {
           "texto": "Paga buses de acercamiento con los clubes",
           "caja": -0.3,
-          "ap": 0.8,
+          "ap": 1.0,
           "bien": "La mitad se fue en los buses y la línea respiró."
         },
         {
@@ -82,7 +84,12 @@
           "bien": "Había espacio de sobra. Fue una noche cualquiera.",
           "mal": "{Andenes} no dieron más y hubo que cortar el paso con la hinchada afuera."
         }
-      ]
+      ],
+      "sin_meses": [
+        12,
+        1
+      ],
+      "urbano": true
     },
     "temporal": {
       "titulo": "El temporal entra a la estación",
@@ -105,7 +112,7 @@
         {
           "texto": "Contrata bombas y equipos de emergencia",
           "caja": -0.4,
-          "ap": 0.8,
+          "ap": 1.0,
           "bien": "Las bombas trabajaron toda la noche. A las seis abrió como siempre."
         },
         {
@@ -130,7 +137,7 @@
         {
           "texto": "Compra el repuesto de urgencia",
           "caja": -0.4,
-          "ap": 0.8,
+          "ap": 1.0,
           "bien": "El repuesto llegó antes del mediodía y la tarde fue normal."
         },
         {
@@ -144,9 +151,12 @@
         {
           "texto": "Cierra ese tramo y usa los {vehiculos} de reserva en el resto",
           "reserva": 0.12,
-          "ap": 1.2,
+          "ap": 0.9,
           "bien": "El resto de la línea pasó más seguido que un día normal.",
-          "caja": -0.1
+          "caja": -0.1,
+          "prob_mal": 0.2,
+          "ap_mal": -0.8,
+          "mal": "El tramo cerrado era el que todo el mundo necesitaba."
         }
       ]
     },
@@ -163,7 +173,7 @@
           "bien": "Firmaron de madrugada. La línea abrió a la hora."
         },
         {
-          "texto": "Servicio mínimo con supervisores",
+          "texto": "Servicio mínimo con personal de supervisión",
           "aguanta": 0.6,
           "ap": 0.3,
           "ap_mal": -2.0,
@@ -190,8 +200,7 @@
         {
           "texto": "Abre hasta las dos de la mañana",
           "caja": -0.4,
-          "noche": 0.4,
-          "ap": 1.2,
+          "ap": 1.3,
           "bien": "A la una y media todavía cantaban en {andenes}. Nadie volvió a pie."
         },
         {
@@ -205,7 +214,40 @@
         {
           "texto": "Cierra a la hora de siempre",
           "ap": -0.6,
-          "bien": "Miles esperaron taxis hasta las tres."
+          "bien": "Miles de personas esperaron taxis hasta las tres."
+        }
+      ],
+      "horario": "dia",
+      "urbano": true
+    },
+    "concierto_noche": {
+      "titulo": "Tu línea es de las pocas que siguen abiertas",
+      "texto": "Es la una de la mañana y {personas} personas salen de un concierto. Casi todo el transporte ya cerró; {linea} no, porque abre de noche.",
+      "vehiculos": [],
+      "meses": [],
+      "horario": "noche",
+      "urbano": true,
+      "opciones": [
+        {
+          "texto": "Suma los {vehiculos} de reserva a esa hora",
+          "reserva": 0.12,
+          "caja": -0.1,
+          "ap": 1.4,
+          "bien": "A la una y media todavía cantaban en {andenes}. Nadie volvió a pie."
+        },
+        {
+          "texto": "El servicio de noche de siempre",
+          "aguanta": 0.8,
+          "ap": 0.9,
+          "ap_mal": -0.7,
+          "bien": "Hubo que esperar un poco, pero hubo en qué volver.",
+          "mal": "Llegaba tan llena desde antes que mucha gente siguió a pie."
+        },
+        {
+          "texto": "Personal de apoyo y agua en {andenes}",
+          "caja": -0.2,
+          "ap": 1.0,
+          "bien": "La fila fue larga y tranquila. Eso casi nunca pasa."
         }
       ]
     },
@@ -222,13 +264,13 @@
         {
           "texto": "Agua gratis y ventiladores en {andenes}",
           "caja": -0.3,
-          "ap": 0.9,
+          "ap": 1.1,
           "bien": "El agua duró toda la semana. La foto de la fila ordenada también."
         },
         {
           "texto": "Pasa más seguido con los {vehiculos} de reserva",
           "reserva": 0.12,
-          "ap": 1.3,
+          "ap": 1.0,
           "bien": "Menos gente a bordo, menos calor. Fue lo más simple.",
           "caja": -0.1
         },
@@ -243,18 +285,18 @@
       ]
     },
     "vuelta_clases": {
-      "titulo": "El lunes en que vuelve todo el mundo",
-      "texto": "Terminaron las vacaciones. Hoy {linea} espera {personas} personas más que la semana pasada, y muchas viajan por primera vez.",
+      "titulo": "Marzo: vuelve todo el mundo",
+      "texto": "Con colegios y universidades de vuelta, hoy {linea} espera {personas} personas más que en febrero, y muchas viajan por primera vez.",
       "vehiculos": [],
       "meses": [
         3
       ],
       "opciones": [
         {
-          "texto": "Todos los {vehiculos} a la calle, incluida la reserva",
+          "texto": "Todos los {vehiculos} a funcionar, incluida la reserva",
           "reserva": 0.12,
-          "ap": 1.7,
-          "bien": "El lunes difícil no fue noticia. Eso fue la noticia.",
+          "ap": 1.4,
+          "bien": "La semana más difícil del año no fue noticia. Eso fue la noticia.",
           "caja": -0.1
         },
         {
@@ -285,13 +327,13 @@
         {
           "texto": "Grúa pesada ya, cueste lo que cueste",
           "caja": -0.3,
-          "ap": 0.9,
+          "ap": 1.1,
           "bien": "En cuarenta minutos no quedaba ni el aceite."
         },
         {
           "texto": "Arma dos recorridos con la reserva, uno a cada lado",
           "reserva": 0.12,
-          "ap": 1.4,
+          "ap": 1.1,
           "bien": "Se cambiaba de vehículo caminando una cuadra. Funcionó.",
           "caja": -0.1
         },

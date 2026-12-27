@@ -716,9 +716,10 @@
 - `cfg() -> Dictionary` — data/dias_red.json, dentro de leyes ({} si no existe: el módulo queda apagado).
 - `estado() -> Dictionary` — Estado del módulo (solo lectura; {} si todavía no hay).
 - `abierto() -> Dictionary` — El día que espera respuesta: {id, lin, sem, datos, linea} o {} si no hay.
+- `sin_responder() -> Dictionary` — El día que se cerró solo esta semana porque nadie respondió: {id, lin, sem, ap, datos}, o {}.
 - `historia(linea: String) -> Dictionary` — Cómo le ha ido a esa línea en sus días difíciles: {total, bien}.
 - `amanecer() -> void` — Cada semana de gobierno: se cierra el día sin respuesta y, si toca, llega uno nuevo. Sin líneas propias no hace nada.
-- `prever(k: int) -> Dictionary` — Lo que implica la opción `k` hoy: {puede, razon, caja (puntos, negativo = gasto), de_noche (se ahorra porque ya abre de noche), reserva (vehículos que pide), libres (los que tienes),
+- `prever(k: int) -> Dictionary` — Lo que implica la opción `k` hoy: {puede, razon, caja (puntos, negativo = gasto), reserva (vehículos que pide), libres (los que tienes),
 - `como_llego() -> Dictionary` — La línea con la frecuencia y el horario que tenía cuando llegó el día: cambiarlos esa misma semana no arregla lo que ya pasó.
 - `sin_respuesta() -> float` — Lo que baja la aprobación de la región si no respondes.
 - `personas() -> int` — Cuánta gente toca el día que está abierto (una parte de los viajes del día).
@@ -2687,11 +2688,14 @@
 
 - `cfg() -> Dictionary` — data/red_metro.json, dentro de leyes ({} si no existe: el módulo queda apagado).
 - `modo(prop: String) -> Dictionary` — Cómo funciona esa propuesta (capacidad, velocidad, frecuencias); {} si no lleva pasajeros en el juego.
+- `de_linea(id: String) -> Dictionary` — Lo mismo para una línea tuya: con lo que cambia la variante elegida (el «Bus rápido» del tren a Valparaíso lleva buses, no trenes).
 - `estado(id: String) -> Dictionary` — Estado de la línea (solo lectura); {} si no tiene.
 - `funciona(id: String) -> bool` — ¿Ya lleva pasajeros?
 - `al_aprobar(ln: Dictionary, variante: Dictionary) -> void` — La línea recién aprobada: guarda la población que atenderá y su largo.
 - `trenes_para(id: String, idx: int, parte: float = -1.0) -> int` — Vehículos que hacen falta para pasar cada `minutos[idx]`: los que caben en una vuelta completa, más la reserva.
 - `reserva(id: String, idx: int = -1) -> int` — Vehículos libres hoy: los que tienes menos los que están corriendo (o los que correrían con la frecuencia `idx`).
+- `en_taller(id: String) -> int` — Vehículos de reserva en revisión después de usarlos en un día difícil: la línea sigue igual, pero no se puede contar con ellos.
+- `usar_reserva(id: String, n: int, semanas: int) -> void` — Se usaron `n` vehículos de reserva: pasan a revisión esas semanas (se suman a los que ya estaban).
 - `corriendo(id: String, idx: int, parte: float) -> int` — Vehículos en la calle para pasar cada `minutos[idx]`, sin la reserva.
 - `apertura(id: String) -> int` — Índice de la frecuencia con que la obra deja andando la línea: la de referencia o la primera más seguida que no se llena al madurar.
 - `calcular(id: String, idx: int, noche: bool, semanas: int) -> Dictionary` — La línea con esa frecuencia y horario, `semanas` después de abrir: {viajes, ocupacion, capacidad_hora, trenes, caja, aprobacion, clave}.

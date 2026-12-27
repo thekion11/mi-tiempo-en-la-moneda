@@ -24,9 +24,9 @@
   {
    "id": "metro",
    "patron": "\\bmetro\\b",
-   "desde": 1975,
+   "desde": 1968,
    "razon": "Metro de Santiago",
-   "fuente": "Metro de Santiago: la Línea 1 se inauguró el 15-sep-1975."
+   "fuente": "Memoria Chilena (w3-article-97809): el plan del Metro se firmó en 1968 y las obras de la Línea 1 empezaron en 1969; se inauguró el 15-sep-1975. Las cartas que usan el Metro en marcha llevan 1975 en «manual»."
   },
   {
    "id": "internet",
@@ -65,10 +65,17 @@
   },
   {
    "id": "transantiago",
-   "patron": "transantiago|red movilidad",
+   "patron": "transantiago",
    "desde": 2007,
    "razon": "Transantiago",
    "fuente": "Transantiago comenzó el 10-feb-2007."
+  },
+  {
+   "id": "red_movilidad",
+   "patron": "red movilidad|red metropolitana de movilidad",
+   "desde": 2019,
+   "razon": "Red Metropolitana de Movilidad",
+   "fuente": "Ministerio de Transportes: el Transantiago pasó a llamarse Red Metropolitana de Movilidad en marzo de 2019."
   },
   {
    "id": "corfo",
@@ -145,7 +152,7 @@
    "patron": "gobiernos? regional(es)?",
    "desde": 1993,
    "razon": "gobiernos regionales",
-   "fuente": "Ley 19.175 Orgánica de Gobierno y Administración Regional (1993)."
+   "fuente": "Ley 19.175 Orgánica de Gobierno y Administración Regional (publicada el 11-nov-1992); los gobiernos regionales se instalaron en 1993."
   },
   {
    "id": "region",
@@ -156,10 +163,10 @@
   },
   {
    "id": "comuna",
-   "patron": "\\bcomunas?\\b|municipal",
+   "patron": "\\bcomunas?\\b",
    "desde": 1891,
-   "razon": "comunas y municipalidades",
-   "fuente": "Ley de la Comuna Autónoma (22-dic-1891)."
+   "razon": "comunas",
+   "fuente": "Ley de la Comuna Autónoma (24-dic-1891). Las municipalidades son anteriores (ley de 1854), por eso «municipal» no se acota."
   },
   {
    "id": "consultorio",
@@ -317,7 +324,7 @@
   },
   {
    "id": "concesiones",
-   "patron": "concesion(es|ada|adas)\\b",
+   "patron": "concesiones? de obras? públicas?|autopistas? concesionadas?|concesion(es|ada|adas) (vial|viales|de autopistas?)",
    "desde": 1991,
    "razon": "concesiones de obra pública",
    "fuente": "DFL 164 de 1991, Ley de Concesiones de Obras Públicas."
@@ -357,8 +364,8 @@
    "razon": "Construcción masiva de vivienda por el Estado: Corporación de la Vivienda (CORVI, 1953)."
   },
   "com_metro_suroriente": {
-   "desde": 1975,
-   "razon": "Línea de Metro: el Metro de Santiago abrió su Línea 1 en 1975."
+   "desde": 1968,
+   "razon": "Construir una línea de Metro: el plan del Metro de Santiago se firmó en 1968 y las obras de la Línea 1 empezaron en 1969 (abrió en 1975)."
   },
   "ene_reforma_quorum": {
    "desde": 2008,
@@ -526,7 +533,7 @@
   },
   "eco_riego": {
    "desde": 1914,
-   "razon": "Embalses de riego construidos por el Estado: Ley de Riego (1914)."
+   "razon": "Embalses de riego construidos por el Estado: primeras leyes de riego con fondos fiscales en 1898 y 1914."
   },
   "eco_ciencia": {
    "desde": 1981,
@@ -573,8 +580,8 @@
    "razon": "Corredor de buses: transporte urbano de la era moderna, sin fecha segura."
   },
   "com_metro_norte": {
-   "desde": 1975,
-   "razon": "Línea de Metro: el Metro de Santiago abrió su Línea 1 en 1975."
+   "desde": 1968,
+   "razon": "Construir una línea de Metro: el plan del Metro de Santiago se firmó en 1968 y las obras de la Línea 1 empezaron en 1969 (abrió en 1975)."
   },
   "com_tranvia_oriente": {
    "desde": 1990,
@@ -1474,7 +1481,7 @@
   },
   "cur_obras_embalse_riego": {
    "desde": 1914,
-   "razon": "Embalses de riego construidos por el Estado: Ley de Riego (1914)."
+   "razon": "Embalses de riego construidos por el Estado: primeras leyes de riego con fondos fiscales en 1898 y 1914."
   },
   "cur_obras_caletas_pesqueras": {
    "desde": 1990,
@@ -1724,8 +1731,8 @@
    "metodo": "manual"
   },
   "com_metro_suroriente": {
-   "desde": 1975,
-   "razon": "Línea de Metro: el Metro de Santiago abrió su Línea 1 en 1975.",
+   "desde": 1968,
+   "razon": "Construir una línea de Metro: el plan del Metro de Santiago se firmó en 1968 y las obras de la Línea 1 empezaron en 1969 (abrió en 1975).",
    "metodo": "manual"
   },
   "ene_reforma_quorum": {
@@ -1935,7 +1942,7 @@
   },
   "eco_riego": {
    "desde": 1914,
-   "razon": "Embalses de riego construidos por el Estado: Ley de Riego (1914).",
+   "razon": "Embalses de riego construidos por el Estado: primeras leyes de riego con fondos fiscales en 1898 y 1914.",
    "metodo": "manual"
   },
   "eco_ciencia": {
@@ -1994,8 +2001,8 @@
    "metodo": "manual"
   },
   "com_metro_norte": {
-   "desde": 1975,
-   "razon": "Línea de Metro: el Metro de Santiago abrió su Línea 1 en 1975.",
+   "desde": 1968,
+   "razon": "Construir una línea de Metro: el plan del Metro de Santiago se firmó en 1968 y las obras de la Línea 1 empezaron en 1969 (abrió en 1975).",
    "metodo": "manual"
   },
   "com_tranvia_oriente": {
@@ -11545,7 +11552,7 @@
   },
   "cur_obras_embalse_riego": {
    "desde": 1914,
-   "razon": "Embalses de riego construidos por el Estado: Ley de Riego (1914).",
+   "razon": "Embalses de riego construidos por el Estado: primeras leyes de riego con fondos fiscales en 1898 y 1914.",
    "metodo": "manual"
   },
   "cur_obras_caletas_pesqueras": {

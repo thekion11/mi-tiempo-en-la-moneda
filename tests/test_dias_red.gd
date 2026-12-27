@@ -39,7 +39,7 @@ func _datos(d: Dictionary) -> void:
 	for ln in m.estado.lineas_jugador:  # con todo lo que se puede comprar, la salida de reserva alcanza aun en la frecuencia más seguida
 		var lin := String(ln["id"])
 		var s: Dictionary = m.estado.extra[RedMetro.MODULO][lin]
-		s["i"] = (m.mod.metro.modo(String(ln["prop"]))["minutos"] as Array).size() - 1
+		s["i"] = (m.mod.metro.de_linea(String(ln["id"]))["minutos"] as Array).size() - 1
 		for _k in range(12):
 			s["f"] = int(s["f"]) + int(m.mod.metro.lote(lin)["n"])
 		_forzar(m, "clasico", lin)
@@ -49,9 +49,9 @@ func _datos(d: Dictionary) -> void:
 			var n := 0
 			for id in dias:
 				var x: Dictionary = dias[id]
-				if ((x["vehiculos"] as Array).is_empty() or (x["vehiculos"] as Array).has(v)) and (x["meses"] as Array).is_empty():
+				if not bool(x.get("urbano", false)) and not x.has("horario") and ((x["vehiculos"] as Array).is_empty() or (x["vehiculos"] as Array).has(v)) and (x["meses"] as Array).is_empty():
 					n += 1
-			_check(n > int(d["leyes"]["dias_red"]["reglas"]["sin_repetir"]), "%s en el mes %d: siempre queda un día posible (%d)" % [v, mes, n])
+			_check(n > 1, "%s en el mes %d: siempre queda un día posible (%d)" % [v, mes, n])
 
 
 func _forzar(m: MotorTurno, id: String, lin: String = "P1") -> void:
@@ -82,7 +82,10 @@ func _llegada(d: Dictionary) -> void:
 	_check(llegan.size() >= 4, "llegan varios días en tres años (%d)" % llegan.size())
 	for k in range(1, llegan.size()):
 		_check(llegan[k] - llegan[k - 1] >= int(d["leyes"]["dias_red"]["reglas"]["separacion_semanas"]), "separados (%d)" % (llegan[k] - llegan[k - 1]))
+	_check(llegan[0] <= 60 + 10 + int(d["leyes"]["dias_red"]["reglas"]["primera_semana"]) + int(d["leyes"]["dias_red"]["reglas"]["azar_primera"]), "el primero llega poco después de abrir (%d)" % llegan[0])
 	var h: Array = m.mod.dias_red.estado()["h"]
+	var bien_ubicados := h.all(func(x: Dictionary) -> bool: return String(x["id"]) != "concierto_noche")
+	_check(bien_ubicados, "sin horario nocturno no llega el día de la línea que abre de noche")
 	_check(h.all(func(x: Dictionary) -> bool: return int(x["op"]) == -1 and not bool(x["bien"])), "sin respuesta, sale mal")
 	for k in range(1, h.size()):
 		_check(h[k]["id"] != h[k - 1]["id"], "no se repite el mismo día seguido")
@@ -111,12 +114,17 @@ func _opciones(d: Dictionary) -> void:
 					if lin == "P1":
 						_check(absf(_region(m) - antes - float(r["ap"])) < 0.06, "%s/%d: la región cambia lo que dice la pantalla (%.2f y %.2f)" % [id, k, _region(m) - antes, r["ap"]])
 					_check(dr.abierto().is_empty() and String(dr.decidir(k).get("razon", "")) == "dia_red_cerrado", "%s/%d se responde una vez" % [id, k])
-	# la noche ya abierta ahorra; una línea llena no aguanta; sin caja no se gasta
-	_forzar(m, "concierto")
-	(m.estado.extra[RedMetro.MODULO]["P1"] as Dictionary)["n"] = true
-	_check(float(dr.prever(0)["caja"]) < 0.0, "abrir de noche esa misma semana ya no ahorra")
-	_forzar(m, "concierto")
-	_check(is_zero_approx(float(dr.prever(0)["caja"])), "con horario nocturno, esperar el concierto no cuesta")
+	# usar la reserva la deja en revisión; una línea llena no aguanta; sin caja no se gasta
+	m.estado.indicadores["fiscal"] = 50.0
+	_forzar(m, "clasico")
+	var sm: Dictionary = m.estado.extra[RedMetro.MODULO]["P1"]
+	sm.erase("t")
+	sm["f"] = m.mod.metro.corriendo("P1", int(sm["i"]), float(sm["p"])) + int(dr.prever(0)["reserva"])
+	_check(bool(dr.decidir(0)["ok"]) and m.mod.metro.reserva("P1") == 0, "los vehículos usados quedan en revisión")
+	_forzar(m, "clasico")
+	_check(String(dr.prever(0)["razon"]) == "dia_red_sin_reserva", "y no se pueden volver a usar enseguida")
+	sm["t"][0] = m.eventos.semana_abs()
+	_check(m.mod.metro.reserva("P1") > 0, "vuelven cuando termina la revisión")
 	_forzar(m, "clasico")
 	var libres := int(dr.prever(0)["libres"])
 	(m.estado.extra[RedMetro.MODULO]["P1"] as Dictionary)["i"] = 0
@@ -126,6 +134,9 @@ func _opciones(d: Dictionary) -> void:
 	_forzar(m, "falla_electrica")
 	m.estado.indicadores["fiscal"] = 0.0
 	_check(String(dr.decidir(0).get("razon", "")) == "fiscal_insuficiente" and bool(dr.prever(2)["puede"]), "sin caja queda la salida gratis")
+	_forzar(m, "temporal")
+	_check(bool(dr.decidir(0)["bien"]) and not bool(dr.estado()["h"][-1]["bien"]), "cerrar la estación sale como se esperaba, pero no cuenta como un día bueno")
+	_forzar(m, "falla_electrica")
 	for malo in [-1, 3, 99]:
 		_check(not bool(dr.decidir(malo)["ok"]), "opción %d no existe" % malo)
 	m.estado.ciclo += 1

@@ -6,7 +6,7 @@ extends RefCounted
 ## dice antes qué cuesta, qué necesita y qué riesgo tiene cada salida.
 ##
 ## Datos: data/dias_red.json (leyes › dias_red). Decisión: entrada «ext» (módulo «dias_red»). Azar propio (semilla + semana): no gasta m.rng.
-## Estado: estado.extra["dias_red"] = {prox: semana del próximo, c: ciclo, act: {id, lin, sem, c: ciclo, i, n: frecuencia y horario que tenía la línea al llegar}, h: [{id, lin, op, bien, sem}]} (op -1: sin respuesta).
+## Estado: estado.extra["dias_red"] = {prox: semana del próximo, c: ciclo, act: {id, lin, sem, c: ciclo, i, n: frecuencia y horario que tenía la línea al llegar}, h: [{id, lin, op, bien, sem, ap}]} (op -1: sin respuesta; bien: salió bien y no costó aprobación).
 
 const MODULO := "dias_red"
 const _NADA := {}
@@ -42,6 +42,15 @@ func abierto() -> Dictionary:
 	return r
 
 
+func sin_responder() -> Dictionary:
+	## El día que se cerró solo esta semana porque nadie respondió: {id, lin, sem, ap, datos}, o {}.
+	var _m: MotorTurno = _ref.get_ref()
+	var h: Array = estado().get("h", [])
+	if h.is_empty() or int(h[-1]["op"]) >= 0 or _m.estado.etapa != "gobierno" or int(h[-1]["sem"]) + int(cfg()["reglas"]["plazo_semanas"]) != _m.eventos.semana_abs() or not cfg()["dias"].has(h[-1]["id"]):
+		return {}
+	return (h[-1] as Dictionary).merged({"datos": cfg()["dias"][h[-1]["id"]]})
+
+
 func historia(linea: String) -> Dictionary:
 	## Cómo le ha ido a esa línea en sus días difíciles: {total, bien}.
 	var res := {"total": 0, "bien": 0}
@@ -69,19 +78,25 @@ func amanecer() -> void:
 		var abiertas := _abiertas(_m)
 		if abiertas.is_empty():
 			return
-		s = {"c": _m.estado.ciclo, "prox": sem + int(r["primera_semana"]) + roundi(_azar("inicio") * float(r["azar_semanas"])), "act": {}, "h": []}
+		s = {"c": _m.estado.ciclo, "prox": sem + _primera(sem), "act": {}, "h": []}
 		_m.estado.extra[MODULO] = s
 	if int(s["c"]) != _m.estado.ciclo:  # gobierno nuevo: unas semanas de margen
 		s["c"] = _m.estado.ciclo
-		s["prox"] = maxi(int(s["prox"]), sem + int(r["primera_semana"]))
+		s["prox"] = maxi(int(s["prox"]), sem + _primera(sem))
 	var act: Dictionary = s["act"]
 	if not act.is_empty() and sem >= int(act["sem"]) + int(r["plazo_semanas"]):
 		if abierto().is_empty():
 			s["act"] = {}  # quedó de otro gobierno: no se te cobra
 		else:
 			_cerrar(_m, s, -1)
-	if sem >= int(s["prox"]) and (s["act"] as Dictionary).is_empty():
+	if sem >= int(s["prox"]) and (s["act"] as Dictionary).is_empty() and _m.estado.turno_actual + int(r["plazo_semanas"]) <= _m.turnos_mandato():  # en la última semana ya no alcanzarías a responder
 		_llega(_m, s, sem)
+
+
+func _primera(sem: int) -> int:
+	## Semanas hasta el primer día difícil: poco después de abrir la primera línea o de volver a gobernar.
+	var r: Dictionary = cfg()["reglas"]
+	return int(r["primera_semana"]) + roundi(_azar("inicio:%d" % sem) * float(r["azar_primera"]))
 
 
 func _abiertas(_m: MotorTurno) -> Array[Dictionary]:
@@ -92,6 +107,24 @@ func _abiertas(_m: MotorTurno) -> Array[Dictionary]:
 	return res
 
 
+func _posibles(ultimos: Array, mo: Dictionary, de_noche: bool, mes: int) -> Array:
+	## Los días que le pueden tocar a esa línea: [los de la temporada, los de siempre].
+	var de_mes: Array[String] = []
+	var libres: Array[String] = []
+	for id in cfg()["dias"]:
+		var d: Dictionary = cfg()["dias"][id]
+		if ultimos.has(id) or not ((d["vehiculos"] as Array).is_empty() or (d["vehiculos"] as Array).has(String(mo["vehiculo"]))):
+			continue
+		if (d.has("horario") and (String(d["horario"]) == "noche") != de_noche) or (bool(d.get("urbano", false)) and mo.has("parte_fuera")) \
+				or (d.get("sin_meses", []) as Array).any(func(x: Variant) -> bool: return int(x) == mes):
+			continue
+		if (d["meses"] as Array).is_empty():
+			libres.append(String(id))
+		elif (d["meses"] as Array).any(func(x: Variant) -> bool: return int(x) == mes):
+			de_mes.append(String(id))
+	return [de_mes, libres]
+
+
 func _llega(_m: MotorTurno, s: Dictionary, sem: int) -> void:
 	var r: Dictionary = cfg()["reglas"]
 	s["prox"] = sem + int(r["separacion_semanas"]) + roundi(_azar("sep:%d" % sem) * float(r["azar_semanas"]))
@@ -99,20 +132,15 @@ func _llega(_m: MotorTurno, s: Dictionary, sem: int) -> void:
 	if lineas.is_empty():
 		return
 	var ln: Dictionary = lineas[int(_azar("linea:%d" % sem) * float(lineas.size()))]
-	var vehiculo := String(_m.mod.metro.modo(String(ln["prop"]))["vehiculo"])
+	var mo := _m.mod.metro.de_linea(String(ln["id"]))
+	var de_noche := bool(_m.mod.metro.estado(String(ln["id"]))["n"])
 	var mes := _m.eventos.director.mes_actual()
-	var ultimos: Array = (s["h"] as Array).slice(-int(r["sin_repetir"])).map(func(x: Dictionary) -> String: return String(x["id"]))
-	var de_mes: Array[String] = []  # los de la temporada
-	var libres: Array[String] = []
-	for id in cfg()["dias"]:
-		var d: Dictionary = cfg()["dias"][id]
-		if ultimos.has(id) or not ((d["vehiculos"] as Array).is_empty() or (d["vehiculos"] as Array).has(vehiculo)):
-			continue
-		if (d["meses"] as Array).is_empty():
-			libres.append(String(id))
-		elif (d["meses"] as Array).any(func(x: Variant) -> bool: return int(x) == mes):
-			de_mes.append(String(id))
-	var lista := de_mes if not de_mes.is_empty() and (libres.is_empty() or _azar("temporada:%d" % sem) < float(r["temporada"])) else libres
+	var lista: Array[String] = []
+	for sin in [int(r["sin_repetir"]), 1]:  # sin repetir los últimos; si así no queda ninguno, basta con no repetir el anterior
+		var p := _posibles((s["h"] as Array).slice(-sin).map(func(x: Dictionary) -> String: return String(x["id"])), mo, de_noche, mes)
+		lista = p[0] if not p[0].is_empty() and (p[1].is_empty() or _azar("temporada:%d" % sem) < float(r["temporada"])) else p[1]
+		if not lista.is_empty():
+			break
 	if lista.is_empty():
 		return
 	s["act"] = {"id": lista[int(_azar("dia:%d" % sem) * float(lista.size()))], "lin": String(ln["id"]), "sem": sem, "c": _m.estado.ciclo,
@@ -122,7 +150,7 @@ func _llega(_m: MotorTurno, s: Dictionary, sem: int) -> void:
 
 # ---------------------------------------------------------------- opciones
 func prever(k: int) -> Dictionary:
-	## Lo que implica la opción `k` hoy: {puede, razon, caja (puntos, negativo = gasto), de_noche (se ahorra porque ya abre de noche), reserva (vehículos que pide), libres (los que tienes),
+	## Lo que implica la opción `k` hoy: {puede, razon, caja (puntos, negativo = gasto), reserva (vehículos que pide), libres (los que tienes),
 	## prob_mal (0 a 1; -1 si no hay azar), ocupacion y aguanta (0 si no depende de eso), ap, ap_mal (aprobación en la región si sale bien o mal)}.
 	var a := abierto()
 	var _m: MotorTurno = _ref.get_ref()
@@ -130,8 +158,7 @@ func prever(k: int) -> Dictionary:
 	var lin := String(a["lin"])
 	var mt := _m.mod.metro
 	var hoy := como_llego()
-	var res := {"puede": true, "razon": "", "caja": (float(o.get("caja", 0.0)) + (float(o.get("noche", 0.0)) if bool(a["n"]) else 0.0)) * maxf(float(cfg()["reglas"]["caja_min"]), _tamano(hoy)),
-			"de_noche": o.has("noche") and bool(a["n"]),
+	var res := {"puede": true, "razon": "", "caja": float(o.get("caja", 0.0)) * maxf(float(cfg()["reglas"]["caja_min"]), _tamano(hoy)),
 			"reserva": 0, "libres": mt.reserva(lin, int(a["i"])), "prob_mal": float(o.get("prob_mal", -1.0)), "ocupacion": float(hoy["ocupacion"]), "aguanta": float(o.get("aguanta", 0.0)),
 			"ap": _entera(_m, float(o["ap"]) * _tamano(hoy)), "ap_mal": _grave(o, hoy)}
 	if o.has("reserva"):
@@ -220,8 +247,10 @@ func _cerrar(_m: MotorTurno, s: Dictionary, k: int) -> Dictionary:
 		ap = float(p["ap"] if bien else p["ap_mal"])
 		caja = float(p["caja"])
 		texto = String(o["bien"] if bien else o["mal"])
+		if int(p["reserva"]) > 0:
+			_m.mod.metro.usar_reserva(String(a["lin"]), int(p["reserva"]), int(r["taller_semanas"]))
 	s["act"] = {}
-	(s["h"] as Array).append({"id": a["id"], "lin": a["lin"], "op": k, "bien": bien, "sem": a["sem"]})
+	(s["h"] as Array).append({"id": a["id"], "lin": a["lin"], "op": k, "bien": bien and ap >= 0.0, "sem": a["sem"], "ap": snappedf(ap, 0.01)})
 	_m.fx.causa_en_curso = String(r["texto_motivo"])
 	if caja != 0.0:
 		_m.fx.aplicar_efecto({"ind": "fiscal", "delta": caja}, 1.0, "")

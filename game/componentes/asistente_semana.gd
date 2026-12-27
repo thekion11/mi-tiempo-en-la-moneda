@@ -36,6 +36,8 @@ static func abrir(d: PantallaDia) -> DialogoPersonaje:
 		ops.append({"texto": Idioma.t("Ir: ") + Idioma.t(String(p["texto"])), "detalle": Idioma.t("Lo dejaste pendiente esta semana."), "accion": func() -> void:
 			if pe == "nacion":
 				Despacho.ir_nacion(d, 2)
+			elif pe == "dia_red":
+				PanelDiaRed.abrir(d)
 			else:
 				d._abrir_panel(pe)})
 	ops.append({"texto": Idioma.t("Hablar con el equipo"), "detalle": Idioma.t("Despacho: cada área te dice lo suyo y te lleva a su menú."), "accion": func() -> void: Despacho.abrir(d)})

@@ -204,7 +204,21 @@ static func reiniciar() -> void:
 
 static func tinta_sobre(id: String) -> Color:
 	## Color de texto legible (contraste ≥ 4,5) sobre la ficha de una línea: tinta sobre el amarillo de L2 y el celeste de L4A.
+	for ln in propias:
+		if String(ln["id"]) == id:
+			return tinta_de(color_propia(ln))
 	return Tema.TINTA if id in ["L2", "L4A", "L7", "L8", "L9"] or id.begins_with("P") else Color.WHITE
+
+
+static func tinta_de(fondo: Color) -> Color:
+	## Color del número sobre ese fondo: el que más contraste.
+	var l := fondo.srgb_to_linear().get_luminance()
+	return Color.WHITE if 1.05 / (l + 0.05) > (l + 0.05) / (Tema.TINTA.srgb_to_linear().get_luminance() + 0.05) else Tema.TINTA
+
+
+static func color_propia(ln: Dictionary) -> Color:
+	## Color de una línea del jugador en todos los mapas: el que tenga guardado («#RRGGBB») o el que le toca por su número.
+	return Color(String(ln["color"])) if String(ln.get("color", "")).is_valid_html_color() else RecorridoTrazado.color_de(maxi(0, int(String(ln["id"]).trim_prefix("P")) - 1))
 
 
 static func nombre_corto(id: String) -> String:
@@ -223,7 +237,7 @@ static func ids_lineas() -> Array:
 	for l in datos().get("metro", []):
 		res.append({"id": String(l["id"]), "color": Color(String(l["color"]))})
 	for ln in propias:
-		res.append({"id": String(ln["id"]), "color": COLOR_PROPIA})
+		res.append({"id": String(ln["id"]), "color": color_propia(ln)})
 	return res
 
 
@@ -241,7 +255,7 @@ static func _propias_px(c: Dictionary) -> Array:
 			var e0 := a_px(q, c["_tam"], c["_margen"])
 			var e1 := UrbanoTrazo.mas_cercano(e0, pts)
 			est.append(e1 if e1 != Vector2.INF and e1.distance_to(e0) < 14.0 else e0)
-		res.append({"id": String(ln["id"]), "pts": pts, "est": est, "nombres": ln.get("nombres_estaciones", []), "operativa": String(ln["estado"]) == "operativa"})
+		res.append({"id": String(ln["id"]), "pts": pts, "est": est, "nombres": ln.get("nombres_estaciones", []), "operativa": String(ln["estado"]) == "operativa", "color": ln.get("color", "")})
 	return res
 
 
@@ -274,11 +288,11 @@ static func _dibujar_metro(ci: CanvasItem, c: Dictionary, esc: float, intermedia
 			continue
 		UrbanoTrazo.trazo(ci, pts, Color(1, 1, 1, 0.95), 8.0 * esc)
 		if pl["operativa"]:
-			UrbanoTrazo.trazo(ci, pts, COLOR_PROPIA, 4.8 * esc)
+			UrbanoTrazo.trazo(ci, pts, color_propia(pl), 4.8 * esc)
 		else:  # en construcción: trazo discontinuo
-			UrbanoTrazo.discontinua(ci, pts, COLOR_PROPIA, 4.8 * esc, 10.0 * esc, 7.0 * esc)
+			UrbanoTrazo.discontinua(ci, pts, color_propia(pl), 4.8 * esc, 10.0 * esc, 7.0 * esc)
 		for e in pl["est"]:
-			ci.draw_circle(e, 4.4 * esc, COLOR_PROPIA)
+			ci.draw_circle(e, 4.4 * esc, color_propia(pl))
 			ci.draw_circle(e, 2.6 * esc, Color.WHITE)
 	var puntos: Array = []  # todas las estaciones en una sola llamada de dibujo (antes 2 por estación)
 	for i in range(c["estaciones"].size()):

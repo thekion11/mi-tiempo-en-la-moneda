@@ -93,11 +93,13 @@ static func metro(motor: MotorTurno) -> void:
 	var mt := motor.mod.metro
 	for ln in motor.estado.lineas_jugador:
 		var id := String(ln["id"])
+		if mt.funciona(id) and (mt.estado(id)["ped"] as Array).is_empty() and mt.reserva(id) * 8 < mt.corriendo(id, int(mt.estado(id)["i"]), float(mt.estado(id)["p"])) and motor.estado.ind("fiscal") > reserva + 10.0:
+			mt.decidir("trenes", id, "1")  # guarda reserva para los días difíciles
 		if not mt.funciona(id) or float(mt.estado(id)["oc"]) < 0.95 or mt.espera(id) > 0:
 			continue
 		var s := mt.estado(id)
 		var mejor := int(s["i"])
-		while mejor + 1 < (mt.modo(String(ln["prop"]))["minutos"] as Array).size() and mt.trenes_para(id, mejor + 1) <= int(s["f"]) and mejor - int(s["i"]) < 2:
+		while mejor + 1 < (mt.de_linea(String(ln["id"]))["minutos"] as Array).size() and mt.trenes_para(id, mejor + 1) <= int(s["f"]) and mejor - int(s["i"]) < 2:
 			mejor += 1
 		if mejor != int(s["i"]):
 			mt.decidir("servicio", id, str(mejor * 2 + (1 if bool(s["n"]) else 0)))

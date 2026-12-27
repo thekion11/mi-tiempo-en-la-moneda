@@ -11,7 +11,7 @@ static func lista(motor: MotorTurno) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if est.etapa == "gobierno":
 		if PanelDiaRed.titulo(motor) != "":
-			out.append({"pestana": "", "texto": Idioma.t("un día difícil en una de tus líneas (si no respondes, sale mal)")})
+			out.append({"pestana": "dia_red", "texto": Idioma.t("un día difícil en una de tus líneas (si no respondes, sale mal)")})
 		if est.internos_actual > 0:
 			out.append({"pestana": "gabinete", "texto": Idioma.t("%d %s de la coalición sin usar (se pierden)") % [est.internos_actual, Idioma.t("movimiento interno") if est.internos_actual == 1 else Idioma.t("movimientos internos")]})
 		if not est.propuestas_abiertas.is_empty():
