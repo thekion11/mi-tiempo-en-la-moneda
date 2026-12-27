@@ -229,7 +229,7 @@ func _ready() -> void:
 			v2.add_child(Tema.etiqueta("%s · %s" % [ln["id"], Idioma.t(String(ln["nombre"]))], 12, Tema.TEXTO, false, 600))
 			v2.add_child(Tema.etiqueta(tr("%d estaciones · %s") % [(ln["nombres_estaciones"] as Array).size(), tr("operativa") if ln["estado"] == "operativa" else tr("en construcción al terminar el mandato")], 10, Tema.TEXTO_SUAVE))
 			lista.add_child(FilasUI.tarjeta(v2, Tema.PANEL))
-		var red := Tema.boton("Ver tu red y cómo creció", Tema.CELESTE, Tema.TINTA, 14, 48)
+		var red := Tema.boton("Ver tu red y cómo creció", Tema.CREMA, Tema.TINTA, 14, 48)
 		red.name = "VerRed"
 		red.pressed.connect(func() -> void: add_child(PantallaRed.crear(motor)))
 		lista.add_child(red)

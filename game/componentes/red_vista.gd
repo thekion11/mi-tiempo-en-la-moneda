@@ -7,6 +7,7 @@ extends Control
 const PAPEL := Color("#FAF7ED")
 const ORILLA := Vector2(22, 24)  # aire a los lados para los nombres de los terminales
 const ESTIRE := 1.35
+const LARGO := 14  # letras de un nombre acortado cuando no hay lugar
 
 var lineas: Array = []
 var fecha: String = "2026-03-11"
@@ -68,6 +69,27 @@ func _color(l: Dictionary) -> Color:
 	return l["color"]
 
 
+func _dato(id: String, clave: String) -> float:
+	for ln in lineas:
+		if String(ln["id"]) == id:
+			return float(ln.get(clave, 0.0))
+	return 0.0
+
+
+static func primer_tramo(l: Dictionary, parte: float) -> PackedVector2Array:
+	## La parte de la ruta que ya funciona, desde el primer terminal hasta una estación (al menos la segunda, nunca la última).
+	var est: PackedVector2Array = l["estaciones"]
+	var ruta: PackedVector2Array = l["ruta"]
+	if parte <= 0.0 or est.size() < 3 or ruta.size() < 2:
+		return PackedVector2Array()
+	var meta := est[clampi(roundi(parte * float(est.size() - 1)), 1, est.size() - 2)]
+	var corte := 0
+	for i in range(ruta.size()):  # los codos van redondeados: la estación queda cerca de un punto de la ruta, no encima
+		if ruta[i].distance_to(meta) < ruta[corte].distance_to(meta):
+			corte = i
+	return ruta.slice(0, corte + 1)
+
+
 func _es_propia(id: String) -> bool:
 	return lineas.any(func(ln: Dictionary) -> bool: return String(ln["id"]) == id)
 
@@ -110,6 +132,7 @@ func _draw() -> void:
 			UrbanoTrazo.trazo(self, l["ruta"], col, 6.8 * e)
 		else:
 			UrbanoTrazo.discontinua(self, l["ruta"], col, 6.0 * e, 12.0 * e, 6.0 * e)
+			UrbanoTrazo.trazo(self, primer_tramo(l, _dato(String(l["id"]), "primer_tramo")), col, 6.8 * e)
 	var mios: Array = []
 	for l in propias:
 		for p in l["estaciones"]:
@@ -130,8 +153,11 @@ func _nombres(c: Dictionary, propias: Array, e: float) -> void:
 	for l in propias:
 		var est: PackedVector2Array = l["estaciones"]
 		var nom: Array = l["nombres"]
-		for i in range(est.size()):
-			_rotular(f, est[i], Idioma.t(String(nom[i])) if i < nom.size() else "", tam_letra, ocupados, e, Tema.TINTA, true)
+		var orden: Array = range(est.size())
+		if est.size() > 2:  # los terminales eligen lugar primero
+			orden.insert(1, orden.pop_back())
+		for i in orden:
+			_rotular(f, est[i], RedCrecimiento.estacion(String(nom[i])) if i < nom.size() else "", tam_letra, ocupados, e, Tema.TINTA, true)
 			vistos[String(nom[i]) if i < nom.size() else ""] = true
 	for l in propias:
 		_ficha(l, propias.map(func(x: Dictionary) -> PackedVector2Array: return x["ruta"]), ocupados, e)
@@ -178,27 +204,44 @@ static func _choque(caja: Rect2, ocupados: Array[Rect2]) -> float:
 
 
 func _rotular(f: Font, p: Vector2, nombre: String, tam: int, ocupados: Array[Rect2], e: float, color: Color, siempre: bool = false) -> void:
-	## Nombre de una estación en la primera posición libre alrededor. `siempre` (las tuyas): si no hay ninguna libre, la que menos tape.
+	## Nombre de una estación en la primera posición libre alrededor. `siempre` (las tuyas): si no cabe, prueba con letra más chica y
+	## después acortado; si tampoco, queda donde menos tape.
 	if nombre == "":
 		return
+	var formas: Array = [[nombre, tam]]
+	if siempre:
+		formas.append([nombre, tam - 2])
+		formas.append([nombre.left(LARGO).strip_edges() + "…" if nombre.length() > LARGO + 1 else nombre, tam - 2])
+	var mejor: Array = []
+	for fo in formas:
+		var r := _lugar(f, p, String(fo[0]), int(fo[1]), ocupados, e)
+		if not r.is_empty() and (mejor.is_empty() or float(r[1]) < float(mejor[1])):
+			mejor = [r[0], r[1], fo[0], fo[1]]
+		if not mejor.is_empty() and float(mejor[1]) <= 0.0:
+			break
+	if mejor.is_empty() or (float(mejor[1]) > 0.0 and not siempre):
+		return
+	var caja: Rect2 = mejor[0]
+	var letra := int(mejor[3])
+	ocupados.append(caja)
+	var o := caja.position + Vector2(1.0, caja.size.y * 0.5 + float(letra) * 0.36)
+	draw_string_outline(f, o, String(mejor[2]), HORIZONTAL_ALIGNMENT_LEFT, -1, letra, roundi(4.0 * e), PAPEL)
+	draw_string(f, o, String(mejor[2]), HORIZONTAL_ALIGNMENT_LEFT, -1, letra, color)
+
+
+func _lugar(f: Font, p: Vector2, nombre: String, tam: int, ocupados: Array[Rect2], e: float) -> Array:
+	## [recuadro, superficie que tapa] del mejor lugar para el nombre alrededor de `p`, o [] si no cabe en el plano.
 	var w := f.get_string_size(nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x
 	var h := float(tam) * 1.3
 	var a := 8.0 * e
-	var mejor := Vector2.INF
-	var menos := INF
+	var res: Array = []
 	for d: Vector2 in [Vector2(a, -h * 0.5), Vector2(-a - w, -h * 0.5), Vector2(-w * 0.5, -h - a * 0.8), Vector2(-w * 0.5, a * 0.8), Vector2(a * 0.7, -h - a * 0.4), Vector2(a * 0.7, a * 0.4),
 			Vector2(-a * 0.7 - w, -h - a * 0.4), Vector2(-a * 0.7 - w, a * 0.4), Vector2(-w * 0.5, -h * 2.0 - a * 0.8), Vector2(-w * 0.5, h + a * 0.8), Vector2(-w, h + a * 0.8)]:
 		var caja := Rect2(p + d, Vector2(w, h)).grow(1.0)
 		var tapa := _choque(caja, ocupados)
-		if not Rect2(Vector2.ZERO, size).encloses(caja) or tapa >= menos:
+		if not Rect2(Vector2.ZERO, size).encloses(caja) or (not res.is_empty() and tapa >= float(res[1])):
 			continue
-		menos = tapa
-		mejor = p + d
+		res = [caja, tapa]
 		if tapa <= 0.0:
 			break
-	if mejor == Vector2.INF or (menos > 0.0 and not siempre):
-		return
-	ocupados.append(Rect2(mejor, Vector2(w, h)).grow(1.0))
-	var o := mejor + Vector2(0, h * 0.5 + float(tam) * 0.36)
-	draw_string_outline(f, o, nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, roundi(4.0 * e), PAPEL)
-	draw_string(f, o, nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, color)
+	return res

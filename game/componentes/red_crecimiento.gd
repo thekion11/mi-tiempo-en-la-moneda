@@ -18,10 +18,10 @@ static func iso(motor: MotorTurno, dia: int) -> String:
 
 
 static func hoy(motor: MotorTurno) -> int:
-	## Días desde el inicio del mandato hasta la fecha de la partida.
+	## Días desde el inicio del mandato hasta la semana actual, con el mismo reloj que los hitos (la fecha de Barras cuenta desde la
+	## campaña cuando el gobierno ya terminó).
 	var e := motor.estado
-	var f := Barras.fecha_iso(motor.catalogo_leyes, e.etapa, e.turno_actual, e.dia_actual, e.ciclo, e.dias_carrera, bool(e.partido.get("semana_partido", false)))
-	return (int(Time.get_unix_time_from_datetime_string(f + "T00:00:00")) - inicio(motor)) / 86400
+	return RelojPeriodos.base(e, e.registro_acciones.size()) + (e.turno_actual - 1) * e.dias_por_turno
 
 
 static func hitos(motor: MotorTurno) -> Array[Dictionary]:
@@ -34,7 +34,7 @@ static func hitos(motor: MotorTurno) -> Array[Dictionary]:
 			linea_de[String(o["id"])] = String(o["linea"])
 	var nombres := {}
 	for ln in e.lineas_jugador:
-		nombres[String(ln["id"])] = String(ln["nombre"])
+		nombres[String(ln["id"])] = nombre(ln)
 	var res: Array[Dictionary] = []
 	if nombres.is_empty():
 		return res
@@ -80,7 +80,7 @@ static func lineas(motor: MotorTurno, dia: int, marcas: Array[Dictionary]) -> Ar
 			continue
 		var c: Dictionary = (ln as Dictionary).duplicate()
 		c["estado"] = "operativa" if t == "abierta" else "en_construccion"
-		c["tramo"] = t == "tramo"
+		c["primer_tramo"] = float(motor.catalogo_leyes["obras"]["tramos"]["umbral"]) if t == "tramo" else 0.0  # parte de la línea que ya funciona
 		res.append(c)
 	return res
 
@@ -95,14 +95,25 @@ static func km(ln: Dictionary) -> float:
 	return m / 1000.0
 
 
+static func nombre(ln: Dictionary) -> String:
+	## El nombre que le puso el jugador, tal cual, o el de la propuesta en el idioma actual.
+	return String(ln["nombre"]) if bool(ln.get("nombre_propio", false)) else Idioma.t(String(ln["nombre"]))
+
+
+static func estacion(n: String) -> String:
+	## «Estación 3» (sin nombre propio) en el idioma actual; los nombres del jugador, tal cual.
+	var k := n.trim_prefix("Estación ")
+	return Idioma.t("Estación %d") % int(k) if n.begins_with("Estación ") and k.is_valid_int() else n
+
+
 static func texto(h: Dictionary) -> String:
-	## Una línea para el hito: «Línea del Sol: aprobada».
-	var n := Idioma.t(String(h["nombre"]))
+	## Una línea para el hito: «Línea del Sol: proyecto aprobado».
+	var n := String(h["nombre"])
 	match String(h["tipo"]):
 		"aprobada":
-			return Idioma.t("%s: aprobada") % n
+			return Idioma.t("%s: proyecto aprobado") % n
 		"tramo":
-			return Idioma.t("%s abre su primer tramo") % n
+			return Idioma.t("%s: abre el primer tramo") % n
 		"abierta":
-			return Idioma.t("%s abre completa") % n
+			return Idioma.t("%s: obra completa") % n
 	return Idioma.t("Abre la Línea %s") % UrbanoBase.nombre_corto(String(h["id"]))

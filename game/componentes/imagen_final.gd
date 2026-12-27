@@ -244,6 +244,8 @@ static func guardar_en(img: Image, carpeta: String, nombre: String) -> String:
 static func guardar(img: Image, avisar: Callable, base: String = "mis_anos_en_la_moneda") -> void:
 	## «Guardar imagen» según la plataforma: web, descarga del navegador; Windows, diálogo del sistema; si no, la carpeta Imágenes
 	## o, como último recurso, la carpeta del juego (user://imagenes).
+	if img == null or not avisar.is_valid():  # la pantalla se cerró mientras se dibujaba: no queda una imagen vacía en el disco
+		return
 	var nombre := nombre_archivo(base)
 	if OS.has_feature("web"):
 		JavaScriptBridge.download_buffer(img.save_png_to_buffer(), nombre, "image/png")
@@ -269,7 +271,7 @@ static func boton(padre: Node, motor: MotorTurno, datos: Dictionary, avisar: Cal
 	b.pressed.connect(func() -> void:
 		b.disabled = true
 		var img: Image = await generar(padre, motor, datos)
-		guardar(img, avisar)
 		if is_instance_valid(b):
+			guardar(img, avisar)
 			b.disabled = false)
 	return b

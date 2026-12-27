@@ -11,7 +11,7 @@ static func hay(motor: MotorTurno) -> bool:
 
 
 static func cifras(motor: MotorTurno) -> Array:
-	## [[valor, rótulo]] de tus líneas: líneas, estaciones, kilómetros y cuántas ya abrieron.
+	## [[valor, rótulo]] de tus líneas: líneas, estaciones, kilómetros y cuántas están completas.
 	var est := 0
 	var largo := 0.0
 	var abiertas := 0
@@ -21,7 +21,7 @@ static func cifras(motor: MotorTurno) -> Array:
 		abiertas += 1 if String(ln["estado"]) == "operativa" else 0
 	var n := motor.estado.lineas_jugador.size()
 	return [[str(n), Idioma.t("línea") if n == 1 else Idioma.t("líneas")], [str(est), Idioma.t("estaciones")], [Tema.num(snappedf(largo, 0.1)), Idioma.t("km en Santiago")],
-			[Idioma.t("%d de %d") % [abiertas, n], Idioma.t("ya abiertas")]]
+			[Idioma.t("%d de %d") % [abiertas, n], Idioma.t("completas")]]
 
 
 static func _fila_cifras(motor: MotorTurno, tam: int) -> Control:
@@ -47,8 +47,8 @@ static func _txt(t: String, tam: int, color: Color, fuente: Font) -> Label:
 
 static func lienzo(motor: MotorTurno) -> Control:
 	## La imagen para compartir, en 540 × 675 (ImagenFinal.pintar la agranda al doble): título, plano, cifras, hitos y pie.
-	var dia := RedCrecimiento.hoy(motor)
 	var marcas := RedCrecimiento.hitos(motor)
+	var dia := RedCrecimiento.hoy(motor)
 	var raiz := ColorRect.new()
 	raiz.color = RedVista.PAPEL
 	raiz.size = Vector2(ImagenFinal.TAM) * 0.5
@@ -105,7 +105,7 @@ static func _lista(motor: MotorTurno) -> Control:
 		var t := VBoxContainer.new()
 		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		t.add_theme_constant_override("separation", 0)
-		t.add_child(Tema.etiqueta(Idioma.t(String(ln["nombre"])), 13, Tema.TINTA, false, 700))
+		t.add_child(Tema.etiqueta(RedCrecimiento.nombre(ln), 13, Tema.TINTA, false, 700))
 		var como := "abierta" if String(ln["estado"]) == "operativa" else ("abierto el primer tramo" if tramos.has(id) else "en construcción")
 		t.add_child(Tema.etiqueta(Idioma.t("%d estaciones · %s") % [(ln["estaciones"] as Array).size(), Idioma.t(como)], 11, Tema.GRIS_CLARO))
 		fila.add_child(t)
@@ -120,8 +120,8 @@ static func boton_guardar(padre: Node, motor: MotorTurno, avisar: Callable) -> B
 	b.pressed.connect(func() -> void:
 		b.disabled = true
 		var img: Image = await ImagenFinal.pintar(padre, lienzo(motor), 2.0)
-		ImagenFinal.guardar(img, avisar, "mi_red_de_transporte")
 		if is_instance_valid(b):
+			ImagenFinal.guardar(img, avisar, "mi_red_de_transporte")
 			b.disabled = false)
 	return b
 
@@ -175,7 +175,7 @@ static func crear(motor: MotorTurno) -> Control:
 		col.add_child(cuerpo)
 	else:
 		col.add_child(marco)
-	der.add_child(_fila_cifras(motor, 20))
+	der.add_child(_fila_cifras(motor, roundi(20.0 * minf(Ajustes.escala_texto(), 1.3))))
 	var marcas := RedCrecimiento.hitos(motor)
 	var hoy := RedCrecimiento.hoy(motor)
 	var momento := Tema.etiqueta("", 13, Tema.TINTA, false, 600)
@@ -197,6 +197,11 @@ static func crear(motor: MotorTurno) -> Control:
 	barra.value = barra.max_value
 	barra.custom_minimum_size = Vector2(0, 32)
 	barra.value_changed.connect(func(v: float) -> void: ir.call(int(v)))
+	barra.add_theme_stylebox_override("slider", Tema.caja(Tema.BORDE_CLARO, 6))
+	barra.add_theme_stylebox_override("grabber_area", Tema.caja(Tema.ORO, 6))
+	barra.add_theme_stylebox_override("grabber_area_highlight", Tema.caja(Tema.ORO, 6))
+	barra.add_theme_icon_override("grabber", Tema.perilla(13.0, Tema.ORO, Tema.TINTA))
+	barra.add_theme_icon_override("grabber_highlight", Tema.perilla(14.0, Tema.ORO, Tema.TINTA))
 	barra.accessibility_name = Idioma.t("Momento de la red")
 	der.add_child(barra)
 	var fila := HBoxContainer.new()
@@ -221,7 +226,7 @@ static func crear(motor: MotorTurno) -> Control:
 	der.add_child(fila)
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	sc.custom_minimum_size = Vector2(0, minf(120.0, 46.0 * float(motor.estado.lineas_jugador.size())))
+	sc.custom_minimum_size = Vector2(0, minf(120.0, 46.0 * float(motor.estado.lineas_jugador.size())) * Ajustes.escala_texto())
 	if horizontal:
 		sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.add_child(_lista(motor))

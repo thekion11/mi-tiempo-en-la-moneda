@@ -20905,8 +20905,8 @@ msgstr "stations"
 msgid "km en Santiago"
 msgstr "km in Santiago"
 
-msgid "ya abiertas"
-msgstr "already open"
+msgid "completas"
+msgstr "complete"
 
 msgid "Ver cómo creció"
 msgstr "See how it grew"
@@ -20932,14 +20932,14 @@ msgstr "See your network and how it grew"
 msgid "abierto el primer tramo"
 msgstr "first section open"
 
-msgid "%s: aprobada"
-msgstr "%s: approved"
+msgid "%s: proyecto aprobado"
+msgstr "%s: project approved"
 
-msgid "%s abre su primer tramo"
-msgstr "%s opens its first section"
+msgid "%s: abre el primer tramo"
+msgstr "%s: first section opens"
 
-msgid "%s abre completa"
-msgstr "%s opens in full"
+msgid "%s: obra completa"
+msgstr "%s: works complete"
 
 msgid "Abre la Línea %s"
 msgstr "Line %s opens"

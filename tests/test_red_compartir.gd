@@ -42,7 +42,7 @@ func _correr() -> void:
 	# La red de cada fecha: antes de aprobarse no está; aprobada va en obras; completa va operativa.
 	_check(RedCrecimiento.lineas(m, -1, hs).is_empty(), "antes de la primera aprobación no hay líneas propias")
 	var t1 := RedCrecimiento.lineas(m, int(fechas["P1 tramo"]["dia"]), hs)
-	_check(String(t1[0]["estado"]) == "en_construccion" and bool(t1[0]["tramo"]), "con el primer tramo abierto la línea sigue en obras")
+	_check(String(t1[0]["estado"]) == "en_construccion" and float(t1[0]["primer_tramo"]) > 0.0, "con el primer tramo abierto la línea sigue en obras")
 	var t2 := RedCrecimiento.lineas(m, int(fechas["P1 abierta"]["dia"]), hs)
 	_check(String(t2[0]["estado"]) == "operativa", "completa va operativa")
 	var hoy := RedCrecimiento.lineas(m, RedCrecimiento.hoy(m), hs)
@@ -52,6 +52,12 @@ func _correr() -> void:
 	_check(RedCrecimiento.km(m.estado.lineas_jugador[0]) > 15.0 and RedCrecimiento.km(m.estado.lineas_jugador[0]) < 30.0, "kilómetros verosímiles (%s)" % RedCrecimiento.km(m.estado.lineas_jugador[0]))
 
 	_carrera(d)
+	_final(d)
+	_otra_partida(d)
+	_check(RedCrecimiento.estacion("Estación 3") == "Estación 3" and RedCrecimiento.estacion("Las Torres") == "Las Torres", "nombres de estación en español")
+	Idioma.aplicar("en")
+	_check(RedCrecimiento.estacion("Estación 3") == "Station 3" and RedCrecimiento.estacion("Esquema") == "Esquema", "en inglés solo se traduce la numerada (%s)" % RedCrecimiento.estacion("Estación 3"))
+	Idioma.aplicar("es")
 	await _pantalla(m)
 	_check(JSON.stringify([m.estado.lineas_jugador, m.estado.registro_acciones, m.estado.extra, m.estado.indicadores]) == antes, "mirar la red no cambia la partida")
 	if _fallos == 0:
@@ -85,6 +91,33 @@ func _carrera(d: Dictionary) -> void:
 	_check(ap.has("P1") and ap.has("P2"), "cada gobierno conserva sus líneas (%s)" % [ap])
 	_check(int(ap.get("P2", 0)) == 1461 + 3 * e.dias_por_turno, "la segunda lleva la fecha del segundo gobierno (%s)" % [ap])
 	_check(int(ap.get("P1", 0)) < int(ap.get("P2", 0)) and int(ap.get("P1", -1)) >= 0, "la primera queda antes (%s)" % [ap])
+
+
+func _final(d: Dictionary) -> void:
+	## Al terminar el gobierno la fecha de hoy no retrocede y la red sigue completa (segundo repaso, 26-dic-2026).
+	var m := AyudaRed.con_lineas(d, 12, 2, 180)
+	var antes := RedCrecimiento.hoy(m)
+	_check(RedCrecimiento.iso(m, antes) == Barras.fecha_iso(m.catalogo_leyes, "gobierno", m.estado.turno_actual, m.estado.dia_actual), "en el gobierno, hoy es la fecha del encabezado")
+	m.mandato.finalizar("fin_mandato")
+	_check(m.estado.etapa != "gobierno" and RedCrecimiento.hoy(m) == antes, "al terminar, hoy es el mismo día")
+	var hs := RedCrecimiento.hitos(m)
+	_check(RedCrecimiento.lineas(m, RedCrecimiento.hoy(m), hs).size() == 2, "la red del final tiene todas las líneas")
+	_check(int(hs[-1]["dia"]) <= RedCrecimiento.hoy(m), "ningún hito queda después de hoy")
+
+
+func _otra_partida(d: Dictionary) -> void:
+	## La misma línea P1 por otro lado, el mismo día y con el mismo tamaño: el plano no reutiliza el de la partida anterior.
+	var a := AyudaRed.con_lineas(d, 13, 1, 10)
+	var b := AyudaRed.con_lineas(d, 13, 1, 10)
+	var est: Array = b.estado.lineas_jugador[0]["estaciones"]
+	est[1] = [float(est[1][0]) + 0.05, float(est[1][1])]
+	var ga := UrbanoEsquema.preparar(Vector2(300, 300), Vector2(10, 10), a.estado.lineas_jugador)
+	var gb := UrbanoEsquema.preparar(Vector2(300, 300), Vector2(10, 10), b.estado.lineas_jugador)
+	_check(ga["lineas"][-1]["estaciones"][1] != gb["lineas"][-1]["estaciones"][1], "cada partida dibuja sus estaciones")
+	var l: Dictionary = ga["lineas"][-1]
+	var t := RedVista.primer_tramo(l, 0.45)
+	_check(t.size() > 1 and t.size() < (l["ruta"] as PackedVector2Array).size(), "el primer tramo es una parte de la línea")
+	_check(RedVista.primer_tramo(l, 0.0).is_empty(), "sin primer tramo no se dibuja nada abierto")
 
 
 func _botones(m: MotorTurno) -> Array:
@@ -123,5 +156,11 @@ func _pantalla(m: MotorTurno) -> void:
 	_check(ruta != "" and FileAccess.file_exists(ruta), "la imagen se guarda")
 	if ruta != "":
 		DirAccess.remove_absolute(ruta)
-	p.queue_free()
-	await process_frame
+	var avisos: Array = []
+	var b := PantallaRed.boton_guardar(p, m, func(t: String) -> void: avisos.append(t))
+	p.add_child(b)
+	b.pressed.emit()
+	p.queue_free()  # cerrar mientras se dibuja: ni aviso ni imagen vacía
+	for i in range(6):
+		await process_frame
+	_check(avisos.is_empty(), "cerrar mientras se guarda no deja nada a medias (%s)" % [avisos])

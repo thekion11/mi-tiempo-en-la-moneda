@@ -41,7 +41,7 @@ func _correr() -> void:
 	var barra: HSlider = red.find_child("Tiempo", true, false)
 	for h in RedCrecimiento.hitos(m):
 		print(">> ", h["iso"], " ", RedCrecimiento.texto(h))
-	for v in [-1, 1]:
+	for v in [-1, 1, 2]:
 		barra.value = v
 		await _guardar("paso%d" % v)
 	var img: Image = await ImagenFinal.pintar(root, PantallaRed.lienzo(m), 2.0)
