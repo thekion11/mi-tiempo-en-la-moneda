@@ -15,7 +15,7 @@ static func crear(p_motor: MotorTurno, p_al_cambio: Callable) -> PanelDiaRed:
 	p.name = "PanelDiaRed"
 	p.motor = p_motor
 	p.al_cambio = p_al_cambio
-	p.set_meta("atras", p.queue_free)  # botón Atrás de Android
+	p.set_meta("atras", p._salir)  # botón Atrás de Android: si ya respondiste, avisa igual que «Seguir»
 	return p
 
 
@@ -32,12 +32,12 @@ static func titulo(m: MotorTurno) -> String:
 
 static func linea(m: MotorTurno) -> Dictionary:
 	## Línea de la asistente la semana en que pasa ({} si no pasa nada).
-	return {} if titulo(m) == "" else Elenco.linea("jefe_gabinete", Idioma.t("%s. Hay que responder esta semana: toca «Tu red» en el mapa.") % titulo(m))
+	return {} if titulo(m) == "" else Elenco.linea("jefe_gabinete", Idioma.t("%s. Hay que responder esta semana: toca «Tu línea» en el mapa.") % titulo(m))
 
 
 static func pastilla(d: PantallaDia) -> Button:
-	## Pastilla «Tu red» sobre el mapa: solo la semana en que algo espera tu respuesta.
-	var b := BotonPastilla.crear("card", Idioma.t("Tu red"))
+	## Pastilla «Tu línea» sobre el mapa: solo la semana en que algo espera tu respuesta.
+	var b := BotonPastilla.crear("card", Idioma.t("Tu línea"))
 	b.name = "AccesoDiaRed"
 	b.tooltip_text = Idioma.t("Una de tus líneas tiene un día difícil")
 	var refrescar := func() -> void:
@@ -73,13 +73,20 @@ func _ready() -> void:
 	_armar()
 
 
+func _salir() -> void:
+	if not _res.is_empty() and al_cambio.is_valid():
+		al_cambio.call("%s: %s." % [Idioma.t(String(_dia["datos"]["titulo"])), (Idioma.t("Salió bien") if bool(_res["bien"]) else Idioma.t("Salió mal")).to_lower()])
+	queue_free()
+
+
 func _marcas() -> Dictionary:
 	## Lo que reemplaza a cada marca de los textos: «la línea P1» (y con mayúscula para empezar una frase), la estación más concurrida, cuánta gente y cómo se llaman sus vehículos.
 	var cs := PanelLinea.cargas(motor, _dia["linea"])
 	cs.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return int(x["v"]) > int(y["v"]))
 	var v := String(motor.mod.metro.modo(String(_dia["linea"]["prop"]))["vehiculo"])
+	var anden := Idioma.t(String({"tren": "los andenes", "tranvia": "las paradas", "bus": "los paraderos"}[v]))
 	var linea_txt := Idioma.t("la línea %s") % _dia["lin"]
-	return {"linea": linea_txt, "Linea": linea_txt.left(1).to_upper() + linea_txt.substr(1), "estacion": String(cs[0]["n"]), "personas": Tema.miles(motor.mod.dias_red.personas()), "vehiculos": Idioma.t(String(PanelLinea.VEHICULOS[v][1]))}
+	return {"linea": linea_txt, "Linea": linea_txt.left(1).to_upper() + linea_txt.substr(1), "estacion": String(cs[0]["n"]), "personas": Tema.miles(motor.mod.dias_red.personas()), "andenes": anden, "Andenes": anden.left(1).to_upper() + anden.substr(1), "vehiculos": Idioma.t(String(PanelLinea.VEHICULOS[v][1]))}
 
 
 func _t(texto: String) -> String:
@@ -103,8 +110,8 @@ func _armar() -> void:
 		_final()
 		return
 	_texto(_col, _t(String(_dia["datos"]["texto"])), 14, Tema.TEXTO)
-	var hoy := motor.mod.metro.ahora(String(_dia["lin"]))
-	_texto(_col, Idioma.t("Hoy va al %s de ocupación en hora punta y tiene %s de reserva.") % [Tema.pct_frac(float(hoy["ocupacion"])), PanelLinea.vehiculos(motor, _dia["linea"], motor.mod.metro.reserva(String(_dia["lin"])))], 12, Tema.ORO, 600)
+	var hoy := motor.mod.dias_red.como_llego()
+	_texto(_col, Idioma.t("Hoy va al %s de ocupación en hora punta y tiene %s de reserva.") % [Tema.pct_frac(float(hoy["ocupacion"])), PanelLinea.vehiculos(motor, _dia["linea"], motor.mod.metro.reserva(String(_dia["lin"]), int(_dia["i"])))], 12, Tema.ORO, 600)
 	var ops: Array = _dia["datos"]["opciones"]
 	for k in range(ops.size()):
 		var p := motor.mod.dias_red.prever(k)
@@ -118,7 +125,7 @@ func _armar() -> void:
 			carta.modulate = Color(0.78, 0.78, 0.78)
 			(carta.find_child("Opcion%d" % k, true, false) as Button).disabled = true
 		_col.add_child(carta)
-	_texto(_col, Idioma.t("Si no respondes esta semana, sale mal solo."), 12, Tema.TEXTO)
+	_texto(_col, Idioma.t("Si no respondes esta semana, sale mal solo (%s).") % Tema.dec_signo(motor.mod.dias_red.sin_respuesta(), 1), 12, Tema.TEXTO)
 	var luego := Tema.boton("Decidir después", Tema.OCEANO, Tema.TEXTO, 13, 44)
 	luego.name = "Despues"
 	luego.pressed.connect(queue_free)
@@ -142,6 +149,8 @@ func _nota(p: Dictionary) -> String:
 		n.append(Idioma.t("Aprobación en su región: %s.") % Tema.dec_signo(ap, 1))
 	if float(p["prob_mal"]) > 0.0:
 		n.append(Idioma.t("%s de que salga mal (%s).") % [Tema.pct_frac(float(p["prob_mal"])), Tema.dec_signo(float(p["ap_mal"]), 1)])
+	if String(p["razon"]) == "dia_red_sin_reserva":
+		n.append(Idioma.t("Se piden en la ficha de la línea y demoran unas semanas."))
 	if String(p["razon"]) == "fiscal_insuficiente":
 		n.append(Idioma.t("No alcanza la caja: tienes %s.") % Tema.dec(motor.estado.ind("fiscal")))
 	return " ".join(n)
@@ -174,9 +183,6 @@ func _final() -> void:
 	_texto(_col, Idioma.t("Los vehículos de reserva, una línea que no va llena y el horario nocturno te dan más salidas la próxima vez."), 12, Tema.TEXTO)
 	var b := Tema.boton("Seguir", Tema.ORO, Tema.TINTA, 14, 48)
 	b.name = "Cerrar"
-	b.pressed.connect(func() -> void:
-		if al_cambio.is_valid():
-			al_cambio.call("%s: %s." % [Idioma.t(String(_dia["datos"]["titulo"])), (Idioma.t("Salió bien") if bool(_res["bien"]) else Idioma.t("Salió mal")).to_lower()])
-		queue_free())
+	b.pressed.connect(_salir)
 	_col.add_child(b)
 	b.grab_focus()

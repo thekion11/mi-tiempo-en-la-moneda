@@ -21127,8 +21127,8 @@ msgstr "Not enough treasury: you have %s."
 msgid "El color de cada estación dice qué tan llena va. Cifras ilustrativas."
 msgstr "Each station's color shows how full it is. Illustrative figures."
 
-msgid "%s. Hay que responder esta semana: toca «Tu red» en el mapa."
-msgstr "%s. You need to respond this week: tap “Your network” on the map."
+msgid "%s. Hay que responder esta semana: toca «Tu línea» en el mapa."
+msgstr "%s. You need to respond this week: tap “Your line” on the map."
 
 msgid "Una de tus líneas tiene un día difícil"
 msgstr "One of your lines is having a hard day"
@@ -21139,8 +21139,8 @@ msgstr "HARD DAY · LINE %s"
 msgid "Hoy va al %s de ocupación en hora punta y tiene %s de reserva."
 msgstr "Today it is %s full at rush hour and has %s in reserve."
 
-msgid "Si no respondes esta semana, sale mal solo."
-msgstr "If you do not respond this week, it goes badly on its own."
+msgid "Si no respondes esta semana, sale mal solo (%s)."
+msgstr "If you do not respond this week, it goes badly on its own (%s)."
 
 msgid "Decidir después"
 msgstr "Decide later"
@@ -21204,3 +21204,24 @@ msgstr "Not enough reserve vehicles: order more on the line's page or choose ano
 
 msgid "la línea %s"
 msgstr "line %s"
+
+msgid "Tu línea"
+msgstr "Your line"
+
+msgid "los andenes"
+msgstr "the platforms"
+
+msgid "las paradas"
+msgstr "the stops"
+
+msgid "los paraderos"
+msgstr "the bus stops"
+
+msgid "Se piden en la ficha de la línea y demoran unas semanas."
+msgstr "Order them on the line's page; they take a few weeks."
+
+msgid "un día difícil en una de tus líneas (si no respondes, sale mal)"
+msgstr "a hard day on one of your lines (if you do not respond, it goes badly)"
+
+msgid "en servicio, de %d · %d de reserva"
+msgstr "in service, out of %d · %d in reserve"

@@ -75,13 +75,13 @@ func trenes_para(id: String, idx: int, parte: float = -1.0) -> int:
 	return maxi(1, ceili(vuelta / float(mo["minutos"][idx]) * (1.0 + float(cfg()["reglas"]["reserva_trenes"]))))
 
 
-func reserva(id: String) -> int:
-	## Vehículos libres hoy: los que tienes menos los que están corriendo.
+func reserva(id: String, idx: int = -1) -> int:
+	## Vehículos libres hoy: los que tienes menos los que están corriendo (o los que correrían con la frecuencia `idx`).
 	var s := estado(id)
-	return maxi(0, int(s["f"]) - _corriendo(id, int(s["i"]), float(s["p"])))
+	return maxi(0, int(s["f"]) - corriendo(id, int(s["i"]) if idx < 0 else idx, float(s["p"])))
 
 
-func _corriendo(id: String, idx: int, parte: float) -> int:
+func corriendo(id: String, idx: int, parte: float) -> int:
 	## Vehículos en la calle para pasar cada `minutos[idx]`, sin la reserva.
 	var mo := modo(String(_linea(id)["prop"]))
 	return maxi(1, ceili(2.0 * float(estado(id)["km"]) * parte / float(mo["velocidad"]) * float(cfg()["reglas"]["minutos_hora"]) / float(mo["minutos"][idx])))
@@ -293,7 +293,7 @@ func reproducir(ent: Dictionary) -> void:
 func lote(id: String) -> Dictionary:
 	## El pedido de trenes que se puede hacer: {n, fiscal, semanas}. n es 0 si ya tiene los que sirven para la frecuencia más seguida.
 	var c: Dictionary = cfg()["reglas"]["compra"]
-	var tope := trenes_para(id, (modo(String(_linea(id)["prop"]))["minutos"] as Array).size() - 1, 1.0)
+	var tope := ceili(float(corriendo(id, (modo(String(_linea(id)["prop"]))["minutos"] as Array).size() - 1, 1.0)) * (1.0 + float(c["reserva_max"])))
 	var n := clampi(roundi(float(estado(id)["f"]) * float(c["parte"])), int(c["minimo"]), maxi(int(c["minimo"]), tope))
 	n = mini(n, maxi(0, tope - int(estado(id)["f"])))
 	return {"n": n, "fiscal": snappedf(float(n) * float(c["fiscal_por_tren"]) * float(modo(String(_linea(id)["prop"]))["capacidad"]) / float(c["capacidad_referencia"]), 0.1), "semanas": int(c["semanas"])}

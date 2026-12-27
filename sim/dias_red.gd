@@ -6,7 +6,7 @@ extends RefCounted
 ## dice antes qué cuesta, qué necesita y qué riesgo tiene cada salida.
 ##
 ## Datos: data/dias_red.json (leyes › dias_red). Decisión: entrada «ext» (módulo «dias_red»). Azar propio (semilla + semana): no gasta m.rng.
-## Estado: estado.extra["dias_red"] = {prox: semana del próximo, act: {id, lin, sem, c: ciclo}, h: [{id, lin, op, bien, sem}]} (op -1: sin respuesta).
+## Estado: estado.extra["dias_red"] = {prox: semana del próximo, c: ciclo, act: {id, lin, sem, c: ciclo, i, n: frecuencia y horario que tenía la línea al llegar}, h: [{id, lin, op, bien, sem}]} (op -1: sin respuesta).
 
 const MODULO := "dias_red"
 const _NADA := {}
@@ -69,8 +69,11 @@ func amanecer() -> void:
 		var abiertas := _abiertas(_m)
 		if abiertas.is_empty():
 			return
-		s = {"prox": sem + int(r["primera_semana"]) + roundi(_azar("inicio") * float(r["azar_semanas"])), "act": {}, "h": []}
+		s = {"c": _m.estado.ciclo, "prox": sem + int(r["primera_semana"]) + roundi(_azar("inicio") * float(r["azar_semanas"])), "act": {}, "h": []}
 		_m.estado.extra[MODULO] = s
+	if int(s["c"]) != _m.estado.ciclo:  # gobierno nuevo: unas semanas de margen
+		s["c"] = _m.estado.ciclo
+		s["prox"] = maxi(int(s["prox"]), sem + int(r["primera_semana"]))
 	var act: Dictionary = s["act"]
 	if not act.is_empty() and sem >= int(act["sem"]) + int(r["plazo_semanas"]):
 		if abierto().is_empty():
@@ -99,7 +102,7 @@ func _llega(_m: MotorTurno, s: Dictionary, sem: int) -> void:
 	var vehiculo := String(_m.mod.metro.modo(String(ln["prop"]))["vehiculo"])
 	var mes := _m.eventos.director.mes_actual()
 	var ultimos: Array = (s["h"] as Array).slice(-int(r["sin_repetir"])).map(func(x: Dictionary) -> String: return String(x["id"]))
-	var de_mes: Array[String] = []  # los de temporada van primero: si toca marzo, el lunes difícil es ese
+	var de_mes: Array[String] = []  # los de la temporada
 	var libres: Array[String] = []
 	for id in cfg()["dias"]:
 		var d: Dictionary = cfg()["dias"][id]
@@ -109,10 +112,11 @@ func _llega(_m: MotorTurno, s: Dictionary, sem: int) -> void:
 			libres.append(String(id))
 		elif (d["meses"] as Array).any(func(x: Variant) -> bool: return int(x) == mes):
 			de_mes.append(String(id))
-	var lista := de_mes if not de_mes.is_empty() else libres
+	var lista := de_mes if not de_mes.is_empty() and (libres.is_empty() or _azar("temporada:%d" % sem) < float(r["temporada"])) else libres
 	if lista.is_empty():
 		return
-	s["act"] = {"id": lista[int(_azar("dia:%d" % sem) * float(lista.size()))], "lin": String(ln["id"]), "sem": sem, "c": _m.estado.ciclo}
+	s["act"] = {"id": lista[int(_azar("dia:%d" % sem) * float(lista.size()))], "lin": String(ln["id"]), "sem": sem, "c": _m.estado.ciclo,
+			"i": _m.mod.metro.estado(String(ln["id"]))["i"], "n": _m.mod.metro.estado(String(ln["id"]))["n"]}
 	_m.estado.registrar_accion("dia_red", {"fase": "llega", "id": s["act"]["id"], "lin": s["act"]["lin"]}, true)
 
 
@@ -125,13 +129,13 @@ func prever(k: int) -> Dictionary:
 	var o: Dictionary = a["datos"]["opciones"][k]
 	var lin := String(a["lin"])
 	var mt := _m.mod.metro
-	var hoy := mt.ahora(lin)
-	var res := {"puede": true, "razon": "", "caja": float(o.get("caja", 0.0)) + (float(o.get("noche", 0.0)) if bool(mt.estado(lin)["n"]) else 0.0),
-			"de_noche": o.has("noche") and bool(mt.estado(lin)["n"]),
-			"reserva": 0, "libres": mt.reserva(lin), "prob_mal": float(o.get("prob_mal", -1.0)), "ocupacion": float(hoy["ocupacion"]), "aguanta": float(o.get("aguanta", 0.0)),
-			"ap": float(o["ap"]) * _tamano(hoy), "ap_mal": _grave(o, hoy)}
+	var hoy := como_llego()
+	var res := {"puede": true, "razon": "", "caja": (float(o.get("caja", 0.0)) + (float(o.get("noche", 0.0)) if bool(a["n"]) else 0.0)) * maxf(float(cfg()["reglas"]["caja_min"]), _tamano(hoy)),
+			"de_noche": o.has("noche") and bool(a["n"]),
+			"reserva": 0, "libres": mt.reserva(lin, int(a["i"])), "prob_mal": float(o.get("prob_mal", -1.0)), "ocupacion": float(hoy["ocupacion"]), "aguanta": float(o.get("aguanta", 0.0)),
+			"ap": _entera(_m, float(o["ap"]) * _tamano(hoy)), "ap_mal": _grave(o, hoy)}
 	if o.has("reserva"):
-		res["reserva"] = maxi(1, ceili(float(int(hoy["trenes"])) * float(o["reserva"])))
+		res["reserva"] = maxi(1, ceili(float(mt.corriendo(lin, int(a["i"]), float(mt.estado(lin)["p"]))) * float(o["reserva"])))
 		if int(res["reserva"]) > int(res["libres"]):
 			res["puede"] = false
 			res["razon"] = "dia_red_sin_reserva"
@@ -141,6 +145,23 @@ func prever(k: int) -> Dictionary:
 			res["puede"] = false
 			res["razon"] = String(caja["razon"])
 	return res
+
+
+func como_llego() -> Dictionary:
+	## La línea con la frecuencia y el horario que tenía cuando llegó el día: cambiarlos esa misma semana no arregla lo que ya pasó.
+	var a := abierto()
+	var _m: MotorTurno = _ref.get_ref()
+	return _m.mod.metro.calcular(String(a["lin"]), int(a["i"]), bool(a["n"]), _m.eventos.semana_abs() - int(_m.mod.metro.estado(String(a["lin"]))["ab"]))
+
+
+static func _entera(_m: MotorTurno, ap: float) -> float:
+	## Lo que de verdad se suma: con la aprobación alta, una subida rinde menos.
+	return ap * _m.fx.rendimiento() if ap > 0.0 else ap
+
+
+func sin_respuesta() -> float:
+	## Lo que baja la aprobación de la región si no respondes.
+	return _grave(cfg()["reglas"]["sin_respuesta"], como_llego())
 
 
 func _tamano(hoy: Dictionary) -> float:
@@ -156,7 +177,7 @@ func _grave(o: Dictionary, hoy: Dictionary) -> float:
 
 func personas() -> int:
 	## Cuánta gente toca el día que está abierto (una parte de los viajes del día).
-	return snappedi(float((_ref.get_ref() as MotorTurno).mod.metro.ahora(String(abierto()["lin"]))["viajes"]) * float(cfg()["reglas"]["personas"]), 100)
+	return maxi(100, snappedi(float(como_llego()["viajes"]) * float(abierto()["datos"].get("personas", cfg()["reglas"]["personas"])), 100))
 
 
 # ---------------------------------------------------------------- decisión
@@ -189,7 +210,7 @@ func _cerrar(_m: MotorTurno, s: Dictionary, k: int) -> Dictionary:
 	var a := abierto()
 	var r: Dictionary = cfg()["reglas"]
 	var bien := false
-	var ap := _grave(r["sin_respuesta"], _m.mod.metro.ahora(String(a["lin"])))
+	var ap := sin_respuesta()
 	var caja := 0.0
 	var texto := String(r["sin_respuesta"]["mal"])
 	if k >= 0:
@@ -205,7 +226,7 @@ func _cerrar(_m: MotorTurno, s: Dictionary, k: int) -> Dictionary:
 	if caja != 0.0:
 		_m.fx.aplicar_efecto({"ind": "fiscal", "delta": caja}, 1.0, "")
 	if ap != 0.0:
-		_m.fx.aplicar_efecto({"ind": "aprobacion", "delta": ap}, 1.0, RedMetro.region(_m, String(a["linea"]["prop"])))
+		_m.fx.aplicar_efecto({"ind": "aprobacion", "delta": ap / (_m.fx.rendimiento() if ap > 0.0 else 1.0)}, 1.0, RedMetro.region(_m, String(a["linea"]["prop"])))
 	_m.fx.causa_en_curso = ""
 	_m.estado.registrar_accion("dia_red", {"fase": "cierra", "id": a["id"], "lin": a["lin"], "op": k, "bien": bien}, true)
 	return {"ok": true, "bien": bien, "texto": texto, "ap": ap, "caja": caja}

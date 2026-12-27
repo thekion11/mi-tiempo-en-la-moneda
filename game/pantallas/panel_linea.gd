@@ -132,7 +132,7 @@ static func _como_va(padre: Control, motor: MotorTurno, ln: Dictionary, hoy: Dic
 	var s := motor.mod.metro.estado(String(ln["id"]))
 	var fila := HFlowContainer.new()
 	fila.add_theme_constant_override("h_separation", 20)
-	for par in [[Tema.miles(int(hoy["viajes"])), "viajes al día"], [Tema.pct_frac(float(hoy["ocupacion"])), "de ocupación en hora punta"], [vehiculos(motor, ln, int(hoy["trenes"])), Idioma.t("en servicio, de %d") % int(s["f"])]]:
+	for par in [[Tema.miles(int(hoy["viajes"])), "viajes al día"], [Tema.pct_frac(float(hoy["ocupacion"])), "de ocupación en hora punta"], [vehiculos(motor, ln, int(hoy["trenes"])), Idioma.t("en servicio, de %d · %d de reserva") % [int(s["f"]), motor.mod.metro.reserva(String(ln["id"]))]]]:
 		var c := FilasUI.col(-2)
 		c.add_child(Tema.etiqueta_corta(String(par[0]), 19, Tema.TINTA, true))
 		c.add_child(Tema.etiqueta_corta(String(par[1]), 11, Tema.GRIS_CLARO))
@@ -140,7 +140,7 @@ static func _como_va(padre: Control, motor: MotorTurno, ln: Dictionary, hoy: Dic
 	v.add_child(fila)
 	v.add_child(_barra(float(hoy["ocupacion"]), String(hoy["clave"])))
 	var dias := motor.mod.dias_red.historia(String(ln["id"]))
-	v.add_child(Tema.etiqueta(Idioma.t(String(NIVELES[hoy["clave"]])) + "." + (" " + _efecto(hoy) if motor.estado.etapa == "gobierno" else ""), 12, Tema.TINTA, false, 600))
+	v.add_child(Tema.etiqueta(Idioma.t(String(NIVELES[hoy["clave"]])) + "." + (" " + _efecto(motor, hoy) if motor.estado.etapa == "gobierno" else ""), 12, Tema.TINTA, false, 600))
 	if int(dias["total"]) > 0:
 		v.add_child(Tema.etiqueta(Idioma.t("Días difíciles: %d, y %d salieron bien.") % [int(dias["total"]), int(dias["bien"])], 11, Tema.GRIS_CLARO))
 	for x in s["ped"]:
@@ -150,9 +150,9 @@ static func _como_va(padre: Control, motor: MotorTurno, ln: Dictionary, hoy: Dic
 		v.add_child(Tema.etiqueta(Idioma.t("Vienen en camino: %s, en %s.") % [vehiculos(motor, ln, int(x[1])), Tema.cuantos(maxi(1, int(x[0]) - motor.eventos.semana_abs()), "semana", "semanas")], 11, Tema.GRIS_CLARO))
 
 
-static func _efecto(c: Dictionary) -> String:
+static func _efecto(motor: MotorTurno, c: Dictionary) -> String:
 	## Lo que la línea mueve: aprobación de su región por semana y caja al año.
-	return Idioma.t("Aprobación en su región: cerca de %s por semana. Caja: %s al año.") % [Tema.dec_signo(float(c["aprobacion"]), 2), Tema.dec_signo(float(c["caja"]) * 52.0, 1)]
+	return Idioma.t("Aprobación en su región: cerca de %s por semana. Caja: %s al año.") % [Tema.dec_signo(float(c["aprobacion"]) * (motor.fx.rendimiento() if float(c["aprobacion"]) > 0.0 else 1.0), 2), Tema.dec_signo(float(c["caja"]) * 52.0, 1)]
 
 
 static func _barra(x: float, clave: String) -> Control:
@@ -249,7 +249,7 @@ static func _decisiones(padre: Control, motor: MotorTurno, ln: Dictionary, hoy: 
 		if hacen > int(s["f"]):
 			previa.text = Idioma.t("Para pasar %s hacen falta %s y tienes %d. Pídelos en «Más capacidad».") % [minutos(float(mins[i])), vehiculos(motor, ln, hacen), int(s["f"])]
 		else:
-			previa.text = (Idioma.t("Hoy pasa %s.") % minutos(float(mins[i])) if igual else Idioma.t("Con este cambio: %s viajes al día y %s de ocupación en hora punta.") % [Tema.miles(int(c["viajes"])), Tema.pct_frac(float(c["ocupacion"]))]) + " " + _efecto(c)
+			previa.text = (Idioma.t("Hoy pasa %s.") % minutos(float(mins[i])) if igual else Idioma.t("Con este cambio: %s viajes al día y %s de ocupación en hora punta.") % [Tema.miles(int(c["viajes"])), Tema.pct_frac(float(c["ocupacion"]))]) + " " + _efecto(motor, c)
 		if espera > 0:
 			previa.text += "\n" + Idioma.t("Cambiaste algo hace poco: podrás volver a hacerlo en %s.") % Tema.cuantos(espera, "semana", "semanas")
 		aplicar.disabled = igual or espera > 0 or hacen > int(s["f"])

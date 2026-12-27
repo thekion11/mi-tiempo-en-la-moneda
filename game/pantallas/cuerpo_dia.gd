@@ -241,6 +241,9 @@ static func _accesos(d: PantallaDia) -> Control:
 		b_ob.size_flags_horizontal = Control.SIZE_SHRINK_END
 		equipo.add_child(b_ob)
 	equipo.add_child(b_re)  # Redes arriba: lo primero que se ve sobre Argentina
+	var b_dr := PanelDiaRed.pastilla(d)  # un día difícil en una de tus líneas, solo la semana en que pasa
+	b_dr.size_flags_horizontal = Control.SIZE_SHRINK_END
+	equipo.add_child(b_dr)
 	var b_fo := PanelFoco.pastilla(d)  # r17: foco de la semana, solo en las semanas sin decisiones en pantalla
 	b_fo.size_flags_horizontal = Control.SIZE_SHRINK_END
 	equipo.add_child(b_fo)
@@ -250,9 +253,6 @@ static func _accesos(d: PantallaDia) -> Control:
 	var b_in := PanelIndulto.pastilla(d)  # §IN: carpeta de indulto, solo mientras hay algo que leer
 	b_in.size_flags_horizontal = Control.SIZE_SHRINK_END
 	equipo.add_child(b_in)
-	var b_dr := PanelDiaRed.pastilla(d)  # un día difícil en una de tus líneas, solo la semana en que pasa
-	b_dr.size_flags_horizontal = Control.SIZE_SHRINK_END
-	equipo.add_child(b_dr)
 	var b_ci := PanelCiudadanos.pastilla(d)  # §VC: cartas de los vecinos, solo mientras esperan
 	b_ci.size_flags_horizontal = Control.SIZE_SHRINK_END
 	equipo.add_child(b_ci)
