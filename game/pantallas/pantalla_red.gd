@@ -12,6 +12,7 @@ static func hay(motor: MotorTurno) -> bool:
 
 static func preparar(plano: RedVista, motor: MotorTurno, dia: int, marcas: Array[Dictionary]) -> void:
 	## Pone en el plano la red de ese día, siempre con el marco de la de hoy.
+	UrbanoBase.aperturas = LineasReales.aperturas(motor)  # las de esta partida, no las de la última que se abrió
 	plano.solo_tuyas = not RedCrecimiento.hay_red_real(motor)
 	plano.marco = motor.estado.lineas_jugador
 	plano.poner(RedCrecimiento.lineas(motor, dia, marcas), RedCrecimiento.iso(motor, dia))

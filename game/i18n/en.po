@@ -21084,3 +21084,15 @@ msgstr "complete since %s"
 
 msgid "Se ve el tramo en Santiago; la vía sigue hasta Valparaíso"
 msgstr "Only the Santiago section is shown; the track goes on to Valparaíso"
+
+msgid "adelantada a %s"
+msgstr "brought forward to %s"
+
+msgid "%s abrirá el %s."
+msgstr "%s will open on %s."
+
+msgid "%s · abre el %s"
+msgstr "%s · opens on %s"
+
+msgid "con su primer tramo abierto"
+msgstr "first section open"

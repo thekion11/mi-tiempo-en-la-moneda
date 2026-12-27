@@ -30,6 +30,15 @@ static func hoy(motor: MotorTurno) -> int:
 	return RelojPeriodos.base(e, e.registro_acciones.size()) + (e.turno_actual - 1) * e.dias_por_turno
 
 
+static func con_tramo(motor: MotorTurno) -> Array[String]:
+	## Tus líneas que ya abrieron su primer tramo y siguen en obras, para que el mapa y «Tus líneas» digan lo mismo.
+	var res: Array[String] = []
+	for o in motor.estado.obras_en_curso:
+		if o.has("tramo") and String(o.get("linea", "")) != "":
+			res.append(String(o["linea"]))
+	return res
+
+
 static func hitos(motor: MotorTurno) -> Array[Dictionary]:
 	## Hitos de la red, del más antiguo al más nuevo: {dia, iso, id, nombre, tipo} con tipo «aprobada», «tramo», «abierta» o «real»
 	## (una línea real en construcción que abrió durante la partida).
@@ -60,12 +69,14 @@ static func hitos(motor: MotorTurno) -> Array[Dictionary]:
 		res.append({"dia": dia, "iso": iso(motor, dia), "id": id, "nombre": nombres[id], "tipo": tipo})
 	var desde: int = res[0]["dia"] if not res.is_empty() else 0
 	var fin := hoy(motor)
+	var aperturas := LineasReales.aperturas(motor)  # con la fecha en que abre cada una en esta partida (la carta «Acelerar» la adelanta)
 	for l in UrbanoBase.datos().get("metro", []) if hay_red_real(motor) else []:
 		if not bool(l.get("futuro", false)):
 			continue
-		var d := (int(Time.get_unix_time_from_datetime_string(String(l["apertura_fecha"]) + "T00:00:00")) - inicio(motor)) / 86400
+		var abre := String(aperturas.get(String(l["id"]), l["apertura_fecha"]))
+		var d := (int(Time.get_unix_time_from_datetime_string(abre + "T00:00:00")) - inicio(motor)) / 86400
 		if d >= mini(desde, 0) and d <= fin:
-			res.append({"dia": d, "iso": String(l["apertura_fecha"]), "id": String(l["id"]), "nombre": String(l["id"]), "tipo": "real"})
+			res.append({"dia": d, "iso": abre, "id": String(l["id"]), "nombre": String(l["id"]), "tipo": "real"})
 	res.sort_custom(func(x: Dictionary, y: Dictionary) -> bool:
 		if int(x["dia"]) != int(y["dia"]):
 			return int(x["dia"]) < int(y["dia"])

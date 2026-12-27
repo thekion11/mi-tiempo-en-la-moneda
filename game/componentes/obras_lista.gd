@@ -29,6 +29,10 @@ static func crear(motor: MotorTurno, al_abrir_obra: Callable = Callable(), titul
 	lista.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return ObrasVista.avance(a) > ObrasVista.avance(b))  # la próxima en inaugurarse arriba
 	for o in lista:
 		col.add_child(fila(motor, o, al_abrir_obra))
+	for p in LineasReales.pendientes(motor):  # Metro real impulsado: abre en su fecha (adelantada si la aceleraste), sin barra de obra
+		var lp := Tema.etiqueta(Idioma.t("%s · abre el %s") % [Idioma.t(String(p["nombre"])), Hitos.fecha_corta(String(p["apertura"]))], 12, Tema.TEXTO)
+		lp.name = "LineaReal_%s" % String(p["linea"])
+		col.add_child(lp)
 	if hechas > 0:
 		var nombres: Array[String] = []
 		for o in e.obras_terminadas.slice(maxi(0, hechas - MAX_INAUGURADAS)):

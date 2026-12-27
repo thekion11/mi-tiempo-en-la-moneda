@@ -349,7 +349,7 @@ func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String, f: Arr
 				if ef.has("alcance"):
 					fin["alcance"] = ef["alcance"]  # la obra conserva el alcance de su aprobación (solo si la carta lo declara)
 				final.append(fin)
-		_m.obras.iniciar(_m.estado, String(obra["nombre"]), int(obra["dias_totales"]), region_id, f[FichasCartas.ID], final)
+		if not LineasReales.jugar(_m, carta, final, region_id): _m.obras.iniciar(_m.estado, String(obra["nombre"]), int(obra["dias_totales"]), region_id, f[FichasCartas.ID], final)  # Metro real: su fecha (LineasReales)
 	else:
 		fx.marcar_cumplida(f[FichasCartas.ID])
 	if etapa == "gobierno" and String(_m.mod.empresas.prop.cfg().get("cartas_crean", _VACIO).get(carta["id"], "")) != "":  # = sector_de_carta(id) != ""
