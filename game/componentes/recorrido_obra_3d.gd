@@ -16,7 +16,6 @@ const T_SALIDA := 0.76  # desde aquí la cámara sube a la vista entera
 const T_TREN := 0.86  # desde aquí un tren recorre la línea, ya terminada
 const ALTO_VIADUCTO := 3.0  # exagerado, como el relieve, para que el viaducto se note desde arriba
 const FOV := 58.0  # más abierto que el mapa del Comité (36): en pantalla vertical, 36 deja ver muy poco a los lados
-const CERCA_COMBINACION := 0.004  # ~100 m: bajo esto una estación nueva combina con una existente
 const MIRA_DELANTE := 5.0  # unidades por delante del punto seguido que mira la cámara
 const TREN_EN_VISTA := 0.06  # en la vista final el vehículo mide esta fracción del alto visible (a 0,12 en vertical se veía como una mancha)
 
@@ -26,6 +25,7 @@ var color_linea := Color.WHITE
 var ficha: Array[String] = []
 var banos := -1
 var mostrar_ficha := false
+var detalle_cercano := true
 var al_terminar: Callable
 var tipo := "metro"  # metro | tren | tranvia | bus (RecorridoVehiculo)
 var obstaculos := PackedVector3Array()  # puntos de líneas y estaciones que un nombre de calle no debe tapar (RecorridoCapa)
@@ -85,7 +85,7 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 	var otras: Array[Vector3] = _metro_cerca.duplicate()
 	for pv in previas:
 		otras.append_array(_linea_quieta(pv["linea"], pv["color"]))
-	var alto := ALTO_VIADUCTO if elevada else 0.34  # sobre las líneas existentes (0,12) con holgura: a lo lejos parpadeaban encima
+	var alto := ALTO_VIADUCTO if elevada else 0.42  # sobre las líneas existentes (0,2 con su grosor) con holgura
 	_altura = ALTURA_VUELO * (0.5 if elevada else 1.0)  # el viaducto se ve de más cerca y más de lado, para que se noten los pilares
 	var partes := RecorridoTrazado.sin_ida_y_vuelta(traz)
 	var base: Array[Vector3] = []
@@ -115,6 +115,8 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 	var ancho := ANCHO_NUEVA * _lod
 	var grueso := 0.25 * _lod if elevada else 0.02
 	var mat := _material(color, 0.25)
+	mat.no_depth_test = false  # con profundidad: sus estaciones y el tren van encima, y queda sobre las líneas viejas por altura
+	mat.render_priority = 0
 	var tramos: Array[Transform3D] = []
 	for k in range(_camino.size() - 1):
 		tramos.append(_tramo(_camino[k], _camino[k + 1], ancho, grueso))
@@ -177,7 +179,7 @@ func _pilares(traz: Array) -> void:
 	_trazado_nodo.add_child(_multi(pil, _material(Tema.GRIS_CLARO)))
 	var sombra: Array[Transform3D] = []  # la huella del viaducto en el suelo
 	for k in range(traz.size() - 1):
-		sombra.append(_tramo(_pos(traz[k], 0.06), _pos(traz[k + 1], 0.06), ANCHO_NUEVA * _lod, 0.02))
+		sombra.append(_tramo(_pos(traz[k], 0.1), _pos(traz[k + 1], 0.1), ANCHO_NUEVA * _lod, 0.02))
 	_trazado_nodo.add_child(_multi(sombra, _material(Tema.BORDE_CLARO.darkened(0.25)), [], true))
 
 
@@ -186,7 +188,7 @@ func _linea_quieta(linea: Dictionary, color: Color) -> Array[Vector3]:
 	var partes := RecorridoTrazado.sin_ida_y_vuelta(linea.get("trazado", []))
 	var pts: Array[Vector3] = []
 	for q in partes["principal"]:
-		pts.append(_pos(q, 0.2))
+		pts.append(_pos(q, 0.3))  # sobre las líneas de Metro (hasta 0,26)
 	var tramos: Array[Transform3D] = []
 	for k in range(pts.size() - 1):
 		tramos.append(_tramo(pts[k], pts[k + 1], ANCHO_EXISTENTE * _lod, 0.02))
@@ -218,7 +220,7 @@ func _estaciones_de(linea: Dictionary, previas: Array) -> void:
 		var p: Array = ests[i]
 		var combina: Array = []  # [{texto, color}] como los círculos con número de las combinaciones del video
 		for e in existentes:
-			if Vector2(p[0], p[1]).distance_to(Vector2(e["p"][0], e["p"][1])) >= CERCA_COMBINACION:
+			if NombresEstacion.metros(p, e["p"]) >= NombresEstacion.COMBINA_M:  # la misma distancia con que el juego sugiere su nombre
 				continue
 			for id in e["l"]:
 				var l := _linea_metro(String(id))
@@ -375,6 +377,7 @@ func ir_a(t: float) -> void:
 		e["rotulo"]["visible"] = llego
 	_mover_tren()
 	mostrar_ficha = _t >= T_SALIDA + 0.04
+	detalle_cercano = _t < T_SALIDA  # nombres de estaciones existentes y lugares: solo de cerca, en la vista final sobran
 	if con_giro:
 		_cam.global_transform = Transform3D(Basis(giro), pos)
 	else:

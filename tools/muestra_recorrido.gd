@@ -11,32 +11,25 @@ extends SceneTree
 const NOMBRES_LARGOS := ["Hospital Clínico Universidad de Chile", "Plaza de la Ciudadanía y Barrio Cívico", "Parque Bicentenario de la Infancia",
 	"Estación Intermodal Lo Valledor Norte", "Universidad Metropolitana de Ciencias de la Educación"]
 const ESCENAS := {
-	"norte_a": {"prop": "prop_metro_norte", "var": "A", "linea": "Línea Independencia", "banos": 0, "color": 0, "fecha": "2027-09-01",
-		"estaciones": ["Plaza Baquedano", "Mapocho", "Hospitales", "Zapadores"]},
-	"norte_b": {"prop": "prop_metro_norte", "var": "B", "linea": "Viaducto Recoleta", "banos": 1, "color": 0, "fecha": "2027-09-01",
-		"estaciones": ["Baquedano Norte", "Pío Nono", "Cerro Blanco", "El Salto"]},
+	"norte_a": {"prop": "prop_metro_norte", "var": "A", "linea": "Línea Independencia", "banos": 0, "color": 0, "fecha": "2027-09-01"},
+	"norte_b": {"prop": "prop_metro_norte", "var": "B", "linea": "Viaducto Recoleta", "banos": 1, "color": 0, "fecha": "2027-09-01"},
 	"norte_propio": {"prop": "prop_metro_norte", "var": "A", "linea": "Línea Bellavista", "banos": 2, "color": 0, "fecha": "2027-09-01",
 		"propias": [[0.5340, 0.2810], [0.5180, 0.2150], [0.5030, 0.1500], [0.4920, 0.0900], [0.4800, 0.0350]],
 		"estaciones": ["Baquedano", "Bellavista", "Dominica", "Santa María", "Vespucio Norte"]},
-	"sur_a": {"prop": "prop_metro_suroriente", "var": "A", "linea": "Línea Suroriente", "banos": 2, "color": 2, "fecha": "2028-03-01",
-		"estaciones": ["Baquedano", "Irarrázaval", "Ñuble", "Macul", "La Florida"]},
-	"sur_b": {"prop": "prop_metro_suroriente", "var": "B", "linea": "Viaducto Vicuña Mackenna", "banos": 0, "color": 2, "fecha": "2028-03-01",
-		"estaciones": ["Baquedano", "Santa Isabel", "Rodrigo de Araya", "Departamental", "Bellavista de La Florida"]},
+	"sur_a": {"prop": "prop_metro_suroriente", "var": "A", "linea": "Línea Suroriente", "banos": 2, "color": 2, "fecha": "2028-03-01"},
+	"sur_b": {"prop": "prop_metro_suroriente", "var": "B", "linea": "Viaducto Vicuña Mackenna", "banos": 0, "color": 2, "fecha": "2028-03-01"},
 	"sur_c": {"prop": "prop_metro_suroriente", "var": "C", "linea": "Sur", "banos": 1, "color": 2, "fecha": "2028-03-01",
 		"estaciones": ["A", "B", "C", "D", "E"]},
 	"sur_propio": {"prop": "prop_metro_suroriente", "var": "A", "linea": "Línea Libertador Bernardo O'Higgins del Bicentenario", "banos": 2,
 		"color": 3, "fecha": "2029-12-20", "propias": [[0.5340, 0.2810], [0.5700, 0.3600], [0.6100, 0.4700], [0.6600, 0.5900], [0.7200, 0.7500]],
 		"estaciones": NOMBRES_LARGOS},
-	"tren": {"prop": "prop_tren_valparaiso", "var": "A", "linea": "Tren Santiago–Valparaíso", "banos": 2, "color": 4, "fecha": "2029-01-01",
-		"estaciones": ["Alameda", "Lo Prado", "Pudahuel", "Aeropuerto"]},
-	"tren_bus": {"prop": "prop_tren_valparaiso", "var": "C", "linea": "Bus rápido a Valparaíso", "banos": 0, "color": 4, "fecha": "2029-01-01",
-		"estaciones": ["Alameda", "Lo Prado", "Pudahuel", "Aeropuerto"]},
-	"buses": {"prop": "prop_buses_maipu", "var": "A", "linea": "Corredor Pajaritos", "banos": 0, "color": 5, "fecha": "2027-06-01",
-		"estaciones": ["Estación Central", "Las Rejas", "Pajaritos", "Plaza de Maipú"]},
+	"tren": {"prop": "prop_tren_valparaiso", "var": "A", "linea": "Tren Santiago–Valparaíso", "banos": 2, "color": 4, "fecha": "2029-01-01"},
+	"tren_bus": {"prop": "prop_tren_valparaiso", "var": "C", "linea": "Bus rápido a Valparaíso", "banos": 0, "color": 4, "fecha": "2029-01-01"},
+	"buses": {"prop": "prop_buses_maipu", "var": "A", "linea": "Corredor Pajaritos", "banos": 0, "color": 5, "fecha": "2027-06-01"},
 	"segunda": {"prop": "prop_tranvia_oriente", "var": "A", "linea": "Tranvía Oriente", "banos": 0, "color": 1, "fecha": "2029-06-01",
-		"previas": ["norte_a"], "estaciones": ["Tobalaba", "El Golf", "Apoquindo", "Los Dominicos"]},
+		"previas": ["norte_a"]},
 	"tercera": {"prop": "prop_metro_suroriente", "var": "A", "linea": "Línea Suroriente", "banos": 2, "color": 2, "fecha": "2030-02-01",
-		"previas": ["norte_a", "segunda"], "estaciones": ["Baquedano", "Irarrázaval", "Ñuble", "Macul", "La Florida"]},
+		"previas": ["norte_a", "segunda"]},
 }
 
 
@@ -69,16 +62,28 @@ func _linea(esc: Dictionary, grafo: GrafoTrazado, props: Array) -> Dictionary:
 	var trazado: Array = []
 	for q in fuente:
 		trazado.append([snappedf(float(q[0]), 0.0001), snappedf(float(q[1]), 0.0001)])
-	var nombres: Array = []
+	var nombres: Array = []  # sin «estaciones» en la escena: los que sugiere el juego (NombresEstacion), como si el jugador los aceptara
+	var sugeridos := NombresEstacion.sugerir(estaciones)
 	for i in range(estaciones.size()):
-		nombres.append(esc["estaciones"][i] if i < esc["estaciones"].size() else "Estación %d" % (i + 1))
+		var propios: Array = esc.get("estaciones", [])
+		nombres.append(propios[i] if i < propios.size() else sugeridos[i])
 	var tipo := RecorridoVehiculo.tipo_de(String(prop["id"]), String(variante["nombre"]))
 	var elevada := bool(variante.get("elevada", false))
 	var texto: String = {"tranvia": "Tranvía a nivel", "tren": "Tren en viaducto" if elevada else "Tren", "bus": "Corredor de buses"}.get(tipo,
 			"Metro en viaducto" if elevada else "Metro subterráneo")
 	return {"nombre": esc["linea"], "trazado": trazado, "estaciones": estaciones, "nombres_estaciones": nombres, "elevada": elevada, "tipo": tipo,
-		"ficha": RecorridoTrazado.ficha(estaciones.size(), texto, float(variante["costo_musd"]), float(variante["plazo_anios"]), int(esc["banos"])),
+		"ficha": RecorridoTrazado.ficha(estaciones.size(), texto, float(variante["costo_musd"]), _anios_reales(prop, variante), int(esc["banos"]),
+				String(prop["id"])),
 		"subtitulo": "Variante %s · %s" % [variante["id"], variante["nombre"]]}
+
+
+func _anios_reales(prop: Dictionary, variante: Dictionary) -> float:
+	## Lo que la obra dura de verdad en la partida (MotorCartas: plazo del Comité × la parte que cabe en la capacidad fiscal), no
+	## el plazo que muestra el Comité. En el juego, la inauguración usa los días de la obra terminada (con sus retrasos).
+	var leyes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/leyes.json"))
+	var costo := float(variante["costo_musd"])
+	var ratio := 1.0 if costo <= 0.0 else clampf(float(prop["capacidad_musd"]) / costo, float(leyes["dinamica"]["ratio_obra_min"]), 1.0)
+	return float(roundi(float(variante["plazo_anios"]) * 365.0 * ratio)) / 365.0
 
 
 func _correr() -> void:

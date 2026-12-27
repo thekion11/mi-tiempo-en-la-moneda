@@ -107,6 +107,14 @@ func _draw() -> void:
 			if not _obs.has(c):
 				_obs[c] = []  # Array y no PackedVector2Array: un arreglo empacado dentro de un diccionario se copiaría al agregar
 			(_obs[c] as Array).append(o)
+	if mapa.detalle_cercano:
+		var nuevas := {}
+		for r in mapa.rotulos:
+			if r["tipo"] == "estacion":
+				nuevas[r["texto"]] = true  # una combinación ya lleva el nombre de la estación existente
+		for r in mapa.rotulos:
+			if r["visible"] and r["tipo"] in ["existente", "lugar"] and not nuevas.has(r["texto"]):
+				_detalle(f, r, zona)
 	for r in mapa.rotulos:
 		if r["visible"] and r["tipo"] == "calle":
 			_calle(f, r, zona)
@@ -203,6 +211,24 @@ func _calle(f: Font, r: Dictionary, zona: Rect2) -> void:
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(_k, _k))
 		_ocupado.append(caja)
 		return
+
+
+func _detalle(f: Font, r: Dictionary, zona: Rect2) -> void:
+	## Nombre de una estación existente (al lado de su punto) o de un lugar (centrado), chico y gris, si cabe sin tapar nada.
+	var p := _local(r["p"])
+	if p == Vector2.INF:
+		return
+	var texto := String(r["texto"])
+	var es_lugar: bool = r["tipo"] == "lugar"
+	var tam := TAM_CALLE if es_lugar else TAM_CALLE + 1
+	var w := f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x
+	var rc := Rect2(p + (Vector2(-w * 0.5, -tam * 0.5) if es_lugar else Vector2(8, -tam * 0.5)), Vector2(w, tam + 2))
+	if not zona.encloses(rc) or not _libre(rc) or (es_lugar and _tapa(rc.get_center(), Vector2.RIGHT, w)):
+		return
+	var color := Color(Tema.GRIS_CLARO, 0.9) if es_lugar else Tema.TINTA
+	draw_string_outline(f, rc.position + Vector2(0, tam), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, 4, Color(Tema.CREMA, 0.9))
+	draw_string(f, rc.position + Vector2(0, tam), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, color)
+	_ocupado.append(rc)
 
 
 func _tapa(p: Vector2, eje: Vector2, w: float) -> bool:

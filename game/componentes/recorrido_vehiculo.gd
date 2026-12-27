@@ -1,8 +1,8 @@
 class_name RecorridoVehiculo
 extends RefCounted
 ## El vehículo que recorre la línea al final de la inauguración, según la obra: Metro (tres coches), tren (cuatro coches largos con
-## la mitad baja del color de la línea), tranvía (dos coches cortos con pantógrafo) o bus articulado (dos cuerpos claros con la franja del color de la
-## línea). Carrocería clara con franja del color de la línea y ventanas oscuras. `escala` lo agranda en la vista final para que se
+## la mitad baja del color de la línea), tranvía (dos coches cortos con pantógrafo) o bus articulado (dos cuerpos oscuros con la franja del color de la
+## línea). Carrocería oscura con franja del color de la línea y ventanas claras. `escala` lo agranda en la vista final para que se
 ## vea (en el video de referencia el tren también va exagerado). Solo presentación.
 
 const FORMAS := {
@@ -38,12 +38,12 @@ static func armar(padre: Node3D, tipo: String, color: Color, escala: float, mat:
 	var h := float(f["alto"]) * escala
 	var l := float(f["largo"]) * escala
 	for k in range(int(f["coches"])):
-		var coche := _caja(Vector3(w, h, l), mat.call(Tema.CREMA))  # carrocería clara y la franja del color de la línea: se lee como vehículo
+		var coche := _caja(Vector3(w, h, l), mat.call(Tema.TINTA))  # techo y carrocería oscuros: desde arriba se lee sobre el mapa claro
 		if tipo in ["tren", "bus"]:
 			coche.add_child(_caja(Vector3(w * 1.04, h * 0.42, l * 0.98), mat.call(color), Vector3(0, -h * 0.29, 0)))
 		else:
 			coche.add_child(_caja(Vector3(w * 1.04, h * 0.23, l * 0.96), mat.call(color), Vector3(0, -h * 0.17, 0)))
-		coche.add_child(_caja(Vector3(w * 1.04, h * 0.26, l * 0.84), mat.call(Tema.TINTA), Vector3(0, h * 0.2, 0)))
+		coche.add_child(_caja(Vector3(w * 1.04, h * 0.26, l * 0.84), mat.call(Tema.CREMA), Vector3(0, h * 0.2, 0)))  # ventanas
 		if tipo == "tranvia":
 			coche.add_child(_caja(Vector3(w * 0.1, h * 0.35, l * 0.3), mat.call(Tema.TINTA), Vector3(0, h * 0.65, 0)))
 		coche.visible = false

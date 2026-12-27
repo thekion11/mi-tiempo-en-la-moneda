@@ -24,6 +24,7 @@ const COMUNAS := [
 	["Lo Espejo", -33.520, -70.690], ["La Cisterna", -33.530, -70.664], ["San Ramón", -33.538, -70.643], ["La Granja", -33.536, -70.620],
 	["El Bosque", -33.560, -70.675], ["Conchalí", -33.385, -70.675]]
 
+const SIGUE_FUERA := {"prop_tren_valparaiso": "Se ve el tramo en Santiago; la vía sigue hasta Valparaíso"}
 const BANOS := ["Baños universales en todas las estaciones", "Baños tradicionales, de mujeres y de hombres", "Baños postergados: sin baños al abrir"]
 
 
@@ -160,10 +161,14 @@ static func decimal(x: float) -> String:
 	return str(roundi(x)) if is_equal_approx(x, roundf(x)) else ("%.1f" % x).replace(".", ",")
 
 
-static func ficha(n_estaciones: int, tipo: String, costo_musd: float, plazo: float, banos: int) -> Array[String]:
-	## Las tres líneas de la ficha final; `tipo` como «Metro subterráneo» o «Metro en viaducto».
-	return ["%s · %d estaciones" % [tipo, n_estaciones],
-		"US$ %s millones · %s años de obra" % [miles(roundi(costo_musd)), decimal(plazo)], BANOS[clampi(banos, 0, BANOS.size() - 1)]]
+static func ficha(n_estaciones: int, tipo: String, costo_musd: float, anios: float, banos: int, prop_id := "") -> Array[String]:
+	## Las líneas de la ficha final; `tipo` como «Metro subterráneo» o «Metro en viaducto». `anios`: lo que la obra tardó de verdad
+	## en la partida (sus días, con retrasos), no el plazo del Comité. Si la obra sigue fuera del mapa, una línea más lo dice.
+	var res: Array[String] = ["%s · %d estaciones" % [tipo, n_estaciones],
+		"US$ %s millones · %s años de obra" % [miles(roundi(costo_musd)), decimal(anios)], BANOS[clampi(banos, 0, BANOS.size() - 1)]]
+	if SIGUE_FUERA.has(prop_id):
+		res.append(String(SIGUE_FUERA[prop_id]))
+	return res
 
 
 static func ruta_limpia(grafo: GrafoTrazado, ids: Array) -> Dictionary:

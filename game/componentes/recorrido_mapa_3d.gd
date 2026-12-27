@@ -6,9 +6,10 @@ extends ComiteMapa3D
 
 const ANCHO_NUEVA := 0.42
 const ANCHO_EXISTENTE := 0.45
+const ALTO_EXISTENTE := 0.2  # líneas existentes sobre las calles (hasta 0,07) sin tocarlas: a 0,12 las calles las atravesaban
 const CERRO_SUAVE_M := 900.0  # metros sobre el mar desde los que el relieve se aplana (los cerros de la ciudad quedan enteros)
 const APLANA_CORDILLERA := 0.1
-var rotulos: Array[Dictionary] = []  # {p: Vector3, texto, tipo: estacion|linea|previa|comuna, color, visible, banos, combina}
+var rotulos: Array[Dictionary] = []  # {p: Vector3, texto, tipo: estacion|linea|previa|comuna|calle|existente|lugar, color, visible, banos, combina}
 var _est_existentes: Array[Vector3] = []  # estaciones abiertas dibujadas (para que los nombres de calle no las tapen)
 var _metro_cerca: Array[Vector3] = []  # puntos de las líneas existentes, para separar la nueva cuando corre encima
 
@@ -146,11 +147,11 @@ func _metro_existente(d: Dictionary) -> void:
 		for via in l["vias"]:
 			for i in range(via.size() - 1):
 				if _en_ventana(via[i]) or _en_ventana(via[i + 1]):
-					var a := _pos(via[i], 0.12)
-					metro.append(_tramo(a, _pos(via[i + 1], 0.12), ANCHO_EXISTENTE * _lod, 0.12))
+					var a := _pos(via[i], ALTO_EXISTENTE)
+					metro.append(_tramo(a, _pos(via[i + 1], ALTO_EXISTENTE), ANCHO_EXISTENTE * _lod, 0.12))
 					col_m.append(Color(String(l["color"])))
 					uni.append(a)
-					var b := _pos(via[i + 1], 0.12)
+					var b := _pos(via[i + 1], ALTO_EXISTENTE)
 					var pasos := maxi(1, ceili(a.distance_to(b) / 0.3))  # puntos cada ~30 m para medir bien la cercanía
 					for k in range(pasos):
 						_metro_cerca.append(a.lerp(b, float(k) / pasos))
@@ -167,6 +168,10 @@ func _metro_existente(d: Dictionary) -> void:
 			abierta = abierta or abiertas.has(String(id))
 		if abierta and _en_ventana(e["p"]):
 			est.append(_pos(e["p"], 0.3))
+			rotulos.append({"p": _pos(e["p"], 0.3), "texto": String(e["n"]), "tipo": "existente", "color": Tema.GRIS_CLARO, "visible": true})
+	for l in d.get("lugares", []):  # lugares conocidos (Cementerio General, Mercado Central…): detalle en el seguimiento
+		if _en_ventana(l["p"]):
+			rotulos.append({"p": _pos(l["p"], 0.05), "texto": String(l["n"]), "tipo": "lugar", "color": Tema.GRIS_CLARO, "visible": true})
 	_est_existentes = est
 	_escena.add_child(_discos(est, 0.34 * _lod, 0.16 * _lod, _material(Tema.GRIS_CLARO)))  # borde oscuro, como en el video
 	_escena.add_child(_discos(est, 0.27 * _lod, 0.2 * _lod, _material(Tema.CREMA)))
