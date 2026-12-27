@@ -87,8 +87,10 @@ func _ready() -> void:
 			destino.add_child(_nota_plegable(detalle))
 		destino.add_child(detalle)
 	var propias: Array[String] = []  # estado de las líneas creadas por el jugador, en una sola fila: con varias líneas y letra grande, una fila por línea empujaba la pantalla fuera del alto
-	for ln in UrbanoBase.propias:
-		propias.append("%s %s" % [ln["id"], tr("operativa") if ln["estado"] == "operativa" else tr("en construcción")])
+	for abierta in [true, false]:
+		var ids: Array = UrbanoBase.propias.filter(func(x: Dictionary) -> bool: return (x["estado"] == "operativa") == abierta).map(func(x: Dictionary) -> String: return String(x["id"]))
+		if not ids.is_empty():
+			propias.append((tr("abiertas %s") if abierta else tr("en obras %s")) % (", ".join(ids) if ids.size() <= 8 else str(ids.size())))
 	if not propias.is_empty():
 		var et := Tema.etiqueta_corta(tr("Tus líneas: ") + " · ".join(propias), 10, Tema.TEXTO_SUAVE if oscuro else Tema.GRIS_CLARO, false, 600)
 		et.clip_text = true

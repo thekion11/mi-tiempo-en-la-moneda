@@ -85,7 +85,7 @@ static func detalles(p_motor: MotorTurno, o: Dictionary) -> Array[String]:
 			res.append(Idioma.t("Cumple tu promesa de campaña"))
 	for ln in p_motor.estado.lineas_jugador:
 		if String(o.get("linea", "")) != "" and String(ln["id"]) == String(o["linea"]):
-			res.append(Idioma.t("La línea %s ya lleva pasajeros") % String(ln["id"]))
+			res.append(Idioma.t("La ampliación de %s ya lleva pasajeros" if o.has("ampliacion") else "La línea %s ya lleva pasajeros") % String(ln["id"]))
 	return res
 
 

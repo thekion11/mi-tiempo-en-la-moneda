@@ -7,6 +7,8 @@ extends ColorRect
 signal cerrada
 signal aprobada(r: Dictionary)
 
+static var _borradores: Dictionary = {}  # trazados a medias de esta partida, por línea que se amplía ("" = nueva); `de`: su motor
+
 const CORTOS := {"metro": "Metro", "viaducto": "Viaducto", "tranvia": "Tranvía", "tren": "Tren", "buses": "Buses"}
 
 var motor: MotorTurno
@@ -81,6 +83,10 @@ func _ready() -> void:
 	mapa.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	izq.add_child(mapa)
 	mapa.cambiado.connect(_analizar)
+	mapa.movida.connect(func(antes: Vector2, ahora: Vector2) -> void:
+		if nombres.has(antes):
+			nombres[ahora] = nombres[antes]
+			nombres.erase(antes))
 	mapa.elegida.connect(func(_i: int) -> void: _pintar_botones())
 	izq.add_child(_herramientas())
 	_tira = HBoxContainer.new()
@@ -174,7 +180,7 @@ func _tipos() -> Control:
 func _herramientas() -> Control:
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 6)
-	for x in [["deshacer", "Deshacer", mapa.deshacer], ["quitar", "Quitar", mapa.quitar], ["borrar", "Borrar", mapa.borrar], ["zonas", "Zonas sin Metro", _alternar_zonas]]:
+	for x in [["deshacer", "Deshacer", mapa.deshacer], ["quitar", "Quitar", mapa.quitar], ["borrar", "Borrar todo", mapa.borrar], ["zonas", "Ver zonas", _alternar_zonas]]:
 		var b := _boton(tr(String(x[1])))
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(x[2])
@@ -189,10 +195,34 @@ func _alternar_zonas() -> void:
 	_pintar_botones()
 
 
+func _guardar_borrador() -> void:
+	## Salir o cambiar de línea no pierde el trazado: queda para cuando se vuelva a abrir (en esta partida y sin cerrar el juego).
+	if _borradores.get("de") != motor.get_instance_id():
+		_borradores = {"de": motor.get_instance_id()}
+	if mapa.est.is_empty():
+		_borradores.erase("l:" + linea)
+	else:
+		_borradores["l:" + linea] = {"est": mapa.est.duplicate(), "punta": mapa.punta, "modo": modo, "ritmo": ritmo, "nombre": nombre, "nombres": nombres.duplicate()}
+
+
+func _retomar() -> void:
+	var b: Dictionary = _borradores.get("l:" + linea, {}) if _borradores.get("de") == motor.get_instance_id() else {}
+	if b.is_empty() or (linea != "" and b["punta"] != Vector2.INF and not mapa.puntas.has(b["punta"])):
+		return
+	modo = b["modo"]
+	ritmo = b["ritmo"]
+	nombre = b["nombre"]
+	nombres = (b["nombres"] as Dictionary).duplicate()
+	mapa.restaurar(b["est"], b["punta"])
+	mapa.avisar(tr("Aquí sigue el trazado que dejaste a medias."))
+
+
 func _elegir_linea(id: String) -> void:
+	if not mapa.est.is_empty():
+		_guardar_borrador()
 	linea = id
 	nombre = ""
-	nombres.clear()
+	nombres = {}
 	var puntas := PackedVector2Array()
 	if id != "":
 		var ln := l.linea(id)
@@ -200,6 +230,7 @@ func _elegir_linea(id: String) -> void:
 		var est := AnalisisLinea.puntos_de(ln["estaciones"])
 		puntas = PackedVector2Array([est[0], est[est.size() - 1]])
 	mapa.vaciar(puntas)
+	_retomar()
 
 
 # ---------------------------------------------------------------- análisis
@@ -217,7 +248,7 @@ func _analizar() -> void:
 	estudio = veredicto.get("estudio", {})
 	if estudio.is_empty():
 		estudio = l.estudiar(plan())  # no se puede aprobar, pero el análisis igual orienta
-	_aviso = "" if bool(veredicto["ok"]) else (tr("Toca el mapa para poner la primera estación.") if mapa.est.is_empty() else Razones.texto(veredicto))
+	_aviso = "" if bool(veredicto["ok"]) else (tr("Toca el mapa para poner la primera estación.") if mapa.est.is_empty() else _por_que_no())
 	mapa.color = color_actual()
 	mapa.elevada = bool(l.cfg()["modos"][modo]["elevada"])
 	mapa.recorrido = estudio.get("pts", PackedVector2Array())
@@ -231,6 +262,18 @@ func _analizar() -> void:
 		_llenar(_panel)
 	if _hoja != null:
 		_llenar(_hoja.get_meta("col"))
+
+
+func _por_que_no() -> String:
+	## Por qué no se puede aprobar, con la cifra o la línea que lo explica.
+	match String(veredicto["razon"]):
+		"linea_corta":
+			return tr("Muy corta para este tipo: una línea nueva tiene al menos %d km.") % int(veredicto["km"])
+		"linea_repetida":
+			return tr("Es casi el mismo recorrido de %s: llévala por otra zona o amplía la que ya existe.") % TextosLinea.nombre_de(String(veredicto["linea"]))
+		"linea_sin_capital":
+			return tr("Aprobarla pide %d de capital político y no te alcanza: júntalo o baja las expropiaciones.") % int(veredicto["costo"])
+	return Razones.texto(veredicto)
 
 
 func _pintar_botones() -> void:
@@ -247,7 +290,7 @@ func _pintar_botones() -> void:
 
 
 func _resumen() -> String:
-	return tr("%s km · %s · US$ %s M · %s") % [Tema.dec(float(estudio["km"]), 1), Tema.cuantos(mapa.est.size(), "estación", "estaciones"), Tema.miles(roundi(float(estudio["costo"]))), TextosLinea.plazo(float(estudio["plazo"]))]
+	return tr("%s km · %s · US$ %s M · %s") % [Tema.dec(float(estudio["km"]), 1), Tema.cuantos(mapa.est.size(), "estación", "estaciones"), Tema.miles(roundi(float(estudio["costo"]))), TextosLinea.plazo(float(TextosLinea.obra(motor, estudio)["anios"]))]
 
 
 func _pintar_tira() -> void:
@@ -265,7 +308,8 @@ func _pintar_tira() -> void:
 		return
 	_tira.add_child(AnalisisLineaUI.medalla(float(estudio["nota"])))
 	v.add_child(Tema.etiqueta_corta(_resumen(), 12, Tema.TINTA, false, 700))
-	var frase := Tema.etiqueta(TextosLinea.observacion(estudio["obs"][0], estudio), 12, Tema.TINTA)
+	var traba := String(veredicto.get("razon", "")).begins_with("linea_") and String(veredicto["razon"]) != "linea_sin_movimientos"  # del trazado o del capital: se arregla aquí mismo
+	var frase := Tema.etiqueta(_aviso if traba else TextosLinea.observacion(estudio["obs"][0], estudio), 12, Color("#9C2F24") if traba else Tema.TINTA)
 	frase.max_lines_visible = 3
 	v.add_child(frase)
 	var b := Tema.boton("Ver el análisis y aprobar", Tema.TINTA, Tema.TEXTO, 13, 44)
@@ -277,7 +321,7 @@ func _pintar_tira() -> void:
 
 func _guia() -> String:
 	if mapa.est.size() == 1 and linea == "":
-		return tr("Toca donde va la siguiente estación. El recorrido sigue las calles.")
+		return tr("Toca donde va la siguiente estación. El recorrido va por las calles mayores.")
 	if linea != "":
 		return tr("Toca donde sigue la línea: se une a su punta más cercana, marcada en el mapa.")
 	return tr("Toca el mapa para poner estaciones. Las zonas más rojas tienen mucha gente sin Metro cerca.")
@@ -328,8 +372,8 @@ func _llenar(col: VBoxContainer) -> void:
 		col.add_child(Tema.etiqueta(_guia(), 14, Tema.TINTA))
 		col.add_child(Tema.etiqueta("Con dos estaciones ya verás aquí el costo, el plazo, la gente que atiende y una recomendación.", 12, Tema.GRIS_CLARO))
 		return
-	var dentro := AnalisisLineaUI.crear(l, estudio, color_actual())
-	dentro.add_child(_ritmos())
+	var dentro := AnalisisLineaUI.crear(motor, estudio, color_actual())
+	dentro.add_child(NombrarLinea.ritmos(self))
 	dentro.add_child(NombrarLinea.crear(self))
 	var sc := FilasUI.scroll(dentro)
 	sc.name = "ScrollAnalisis"
@@ -353,30 +397,10 @@ static func _vaciar(caja: Container) -> void:
 		h.queue_free()
 
 
-func _ritmos() -> Control:
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
-	v.add_child(Tema.etiqueta("Ritmo de la obra", 14, Tema.TINTA, true))
-	var fila := HBoxContainer.new()
-	fila.add_theme_constant_override("separation", 6)
-	for r in l.cfg()["ritmos"]:
-		var b := _boton(tr(String(r["nombre"])), 13)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		_marcar(b, String(r["id"]) == ritmo)
-		b.pressed.connect(func() -> void:
-			ritmo = String(r["id"])
-			_analizar())
-		fila.add_child(b)
-	v.add_child(fila)
-	var ra: Dictionary = l.cfg()["ritmos"][1]
-	v.add_child(Tema.etiqueta(tr("El rápido tarda %d %% menos, cuesta %d %% más y suma %s de riesgo.") % [roundi((1.0 - float(ra["plazo"])) * 100.0), roundi((float(ra["costo"]) - 1.0) * 100.0), Tema.num(float(ra["riesgo"]))], 11, Tema.GRIS_CLARO))
-	return v
-
-
 # ---------------------------------------------------------------- aprobar y salir
 func nombres_finales() -> Dictionary:
 	## Los nombres que escribió el jugador; los vacíos, con la sugerencia que ve en gris.
-	var sug := sugeridos()
+	var sug := NombrarLinea.sugeridos(self)
 	var fin: Array = []
 	for i in range(mapa.est.size()):
 		var propio := String(nombres.get(mapa.est[i], ""))
@@ -384,26 +408,18 @@ func nombres_finales() -> Dictionary:
 	return {"linea": nombre, "estaciones": fin}
 
 
-func sugeridos() -> Array[String]:
-	## Nombre sugerido por estación: el de la existente si combina y, si no, el de un lugar cercano.
-	var sug := NombresEstacion.sugerir(LineasLibres._pares(mapa.est))
-	var primera := 0 if linea == "" else 1
-	for i in mapa.combina:
-		var k := int(i) - primera
-		if k >= 0 and k < sug.size() and String(mapa.combina[i]) != "":
-			sug[k] = String(mapa.combina[i]).left(26)
-	return sug
-
-
 func _aprobar() -> void:
 	var r := l.aprobar(plan(), nombres_finales())
 	if not bool(r["ok"]):
 		_analizar()
 		return
+	_borradores.erase("l:" + linea)
 	aprobada.emit(r)
-	_salir()
+	cerrada.emit()
+	queue_free()
 
 
 func _salir() -> void:
+	_guardar_borrador()
 	cerrada.emit()
 	queue_free()

@@ -77,13 +77,14 @@ static func _cifra(titulo: String, valor: String) -> Control:
 	return v
 
 
-static func crear(l: LineasLibres, a: Dictionary, color: Color) -> VBoxContainer:
+static func crear(motor: MotorTurno, a: Dictionary, color: Color) -> VBoxContainer:
 	## Todas las tarjetas del análisis `a`, en orden de importancia.
+	var l := motor.mod.lineas
 	var col := VBoxContainer.new()
 	col.name = "AnalisisLinea"
 	col.add_theme_constant_override("separation", 10)
 	col.add_child(_recomendacion(a))
-	col.add_child(_cifras(l, a).get_parent())
+	col.add_child(_cifras(motor, a).get_parent())
 	col.add_child(_costo(l, a, color).get_parent())
 	col.add_child(_gente(a, color).get_parent())
 	col.add_child(_conexiones(a).get_parent())
@@ -111,19 +112,26 @@ static func _recomendacion(a: Dictionary) -> Control:
 	return p
 
 
-static func _cifras(l: LineasLibres, a: Dictionary) -> VBoxContainer:
+static func _cifras(motor: MotorTurno, a: Dictionary) -> VBoxContainer:
+	var l := motor.mod.lineas
+	var o := TextosLinea.obra(motor, a)
 	var v := _tarjeta(Idioma.t("Lo que cuesta y lo que da"))
 	var g := GridContainer.new()
 	g.columns = 3
 	g.add_theme_constant_override("h_separation", 10)
 	g.add_theme_constant_override("v_separation", 8)
 	g.add_child(_cifra("Costo", Idioma.t("US$ %s M") % Tema.miles(roundi(float(a["costo"])))))
-	g.add_child(_cifra("Plazo", TextosLinea.plazo(float(a["plazo"]))))
+	g.add_child(_cifra("Plazo", TextosLinea.plazo(float(o["anios"]))))
 	g.add_child(_cifra("Largo", Idioma.t("%s km") % Tema.dec(float(a["km"]), 1)))
 	g.add_child(_cifra("Caja fiscal", Tema.dec_signo(-float(a["fiscal"]), 1)))
 	g.add_child(_cifra("Capital", Tema.dec_signo(-float(a["capital"]), 0)))
-	g.add_child(_cifra("Al abrir", Idioma.t("%s aprob.") % Tema.dec_signo(float(a["aprobacion"]), 1)))
+	g.add_child(_cifra("Al abrir", Idioma.t("%s aprob.") % Tema.dec_signo(float(a["sube_pais"]), 1)))
 	v.add_child(g)
+	v.add_child(Tema.etiqueta(TextosLinea.cuando(motor, a), 12, Tema.TINTA if bool(o["en_mandato"]) else TINTA_TONO["ojo"], false, 600))
+	var sube := Idioma.t("La aprobación es la del país; en la Región Metropolitana sube %s.") % Tema.dec(float(a["sube_region"]), 1)
+	if String(o["tramo_fecha"]) != "":
+		sube += " " + Idioma.t("El %d %% llega con el primer tramo.") % roundi(float(motor.obras.leyes["obras"]["tramos"]["fraccion"]) * 100.0)
+	v.add_child(Tema.etiqueta(sube, 12, Tema.GRIS_CLARO))
 	if int(a["obras_extra"]) > 0:
 		var ob: Dictionary = l.cfg()["obras"]
 		v.add_child(Tema.etiqueta(Idioma.t("Con %d obras de líneas a la vez, esta cuesta %d %% más y tarda %d %% más.") % [l.en_obras() + 1, roundi(float(ob["costo_extra"]) * int(a["obras_extra"]) * 100.0), roundi(float(ob["plazo_extra"]) * int(a["obras_extra"]) * 100.0)], 12, TINTA_TONO["ojo"], false, 600))
@@ -133,13 +141,16 @@ static func _cifras(l: LineasLibres, a: Dictionary) -> VBoxContainer:
 
 
 static func _costo(l: LineasLibres, a: Dictionary, color: Color) -> VBoxContainer:
-	var v := _tarjeta(Idioma.t("Costo por kilómetro, contra una obra real"))
 	var r := l.mapa().referencia(String(a["modo"]))
+	var hecha := bool(r.get("construida", true))
+	var v := _tarjeta(Idioma.t("Costo por kilómetro, contra una obra real") if hecha else Idioma.t("Costo por kilómetro, contra un proyecto real"))
 	var mio := float(a["costo"]) / maxf(0.1, float(a["km"]))
 	var real := float(r["musd"]) / float(r["km"])
 	var tope := maxf(mio, real)
 	v.add_child(_barra(Idioma.t("Tu línea"), Idioma.t("US$ %s M por km") % Tema.dec(mio, 0 if mio >= 20.0 else 1), mio / tope, color))
 	v.add_child(_barra(Idioma.t(String(r["nombre"])), Idioma.t("US$ %s M por km") % Tema.dec(real, 0 if real >= 20.0 else 1), real / tope, Color("#8B94A0")))
+	if not hecha:
+		v.add_child(Tema.etiqueta("Ese tranvía se presupuestó, pero no se ha construido: el costo real puede ser otro.", 11, Tema.GRIS_CLARO))
 	if a["modo"] == "viaducto":
 		v.add_child(Tema.etiqueta("La comparación es con Metro bajo tierra. Que el viaducto cueste cerca de 0,6 de eso es un supuesto del juego.", 11, Tema.GRIS_CLARO))
 	return v
@@ -149,7 +160,7 @@ static func _gente(a: Dictionary, color: Color) -> VBoxContainer:
 	var v := _tarjeta(Idioma.t("Gente a distancia de caminar"))
 	v.add_child(_fila(Idioma.t("Viven cerca de sus estaciones"), TextosLinea.personas(float(a["hab"]))))
 	var parte := float(a["hab_nuevos"]) / maxf(1.0, float(a["hab"]))
-	v.add_child(_fila(Idioma.t("Hoy no tienen una estación cerca"), Idioma.t("%s (%d %%)") % [TextosLinea.miles_de(float(a["hab_nuevos"])), roundi(parte * 100.0)], "bien" if parte >= 0.5 else ("ojo" if parte >= 0.2 else "mal")))
+	v.add_child(_fila(Idioma.t("Sin estación cerca, ni hoy ni en obras"), Idioma.t("%s (%d %%)") % [TextosLinea.miles_de(float(a["hab_nuevos"])), roundi(parte * 100.0)], "bien" if parte >= 0.5 else ("ojo" if parte >= 0.2 else "mal")))
 	v.add_child(_fila(Idioma.t("Viajes al día que movería"), Tema.miles(roundi(float(a["viajes"]) / 1000.0) * 1000)))
 	var comunas: Array = a["comunas"]
 	if not comunas.is_empty():
@@ -158,7 +169,7 @@ static func _gente(a: Dictionary, color: Color) -> VBoxContainer:
 	for c in comunas.slice(0, MAX_COMUNAS):
 		v.add_child(_barra(String(c["n"]), TextosLinea.miles_de(float(c["hab"])), float(c["hab"]) / tope, color))
 	if comunas.size() > MAX_COMUNAS:
-		v.add_child(Tema.etiqueta(Idioma.t("y %d comunas más.") % (comunas.size() - MAX_COMUNAS), 11, Tema.GRIS_CLARO))
+		v.add_child(Tema.etiqueta(Idioma.t("y %s más.") % Tema.cuantos(comunas.size() - MAX_COMUNAS, "comuna", "comunas"), 11, Tema.GRIS_CLARO))
 	return v
 
 
@@ -176,6 +187,8 @@ static func _conexiones(a: Dictionary) -> VBoxContainer:
 		h.add_child(Tema.etiqueta_corta(Idioma.t("a %d m") % roundi(float(c["m"])) if float(c["m"]) >= 10.0 else Idioma.t("misma estación"), 11, Tema.GRIS_CLARO))
 		for id in c["l"]:
 			h.add_child(ficha(String(id)))
+			if TextosLinea.apertura(String(id)) != "":
+				h.add_child(Tema.etiqueta_corta(TextosLinea.apertura(String(id)), 11, Tema.GRIS_CLARO))
 		v.add_child(h)
 	var sup := float(a["superpuesta"])
 	var texto := Idioma.t("%d %%") % roundi(sup * 100.0)
@@ -213,6 +226,8 @@ static func _estaciones(l: LineasLibres, a: Dictionary) -> VBoxContainer:
 	v.add_child(_fila(Idioma.t("Distancia promedio"), Idioma.t("%s m") % Tema.miles(roundi(float(a["km"]) * 100.0 / maxf(1.0, kms.size())) * 10)))
 	var bien := menor >= float(ideal[0]) and mayor <= float(l.cfg()["modos"][a["modo"]]["max_km_estacion"])
 	v.add_child(_fila(Idioma.t("La más corta y la más larga"), Idioma.t("%s m y %s m") % [Tema.miles(roundi(menor / 10.0) * 10), Tema.miles(roundi(mayor / 10.0) * 10)], "bien" if bien else "ojo"))
+	if int(a["rectos"]) > 0:
+		v.add_child(_fila(Idioma.t("Tramos que cortan derecho, sin calle"), Idioma.t("%d de %d") % [int(a["rectos"]), kms.size()], "" if a["modo"] == "metro" else "ojo"))
 	v.add_child(Tema.etiqueta(Idioma.t("Para este tipo conviene entre %s y %s m.") % [Tema.miles(int(ideal[0])), Tema.miles(int(ideal[1]))], 11, Tema.GRIS_CLARO))
 	return v
 
@@ -231,6 +246,11 @@ static func _origen(l: LineasLibres, a: Dictionary) -> VBoxContainer:
 	## De dónde sale cada cifra: lo real con su fuente y lo que es supuesto del juego.
 	var v := _tarjeta(Idioma.t("De dónde salen las cifras"))
 	var r := l.mapa().referencia(String(a["modo"]))
-	v.add_child(Tema.etiqueta(Idioma.t("Con fuente: el costo por km (%s: US$ %s M en %s km), la gente por comuna (Censo 2024) y los límites de comunas (Biblioteca del Congreso). El mapa es de OpenStreetMap.") % [Idioma.t(String(r["nombre"])), Tema.miles(roundi(float(r["musd"]))), Tema.dec(float(r["km"]), 0 if is_equal_approx(fmod(float(r["km"]), 1.0), 0.0) else 1)], 11, Tema.TINTA))
-	v.add_child(Tema.etiqueta("Supuestos del juego: cómo se reparte la gente dentro de cada comuna y cuánta de las del borde cae en el mapa, cuánto camina, los viajes por persona (ajustados a los 640 millones que movió el Metro en 2024), las expropiaciones, el plazo y los efectos en tu gobierno.", 11, Tema.GRIS_CLARO))
+	var ref := Idioma.t("%s: US$ %s M en %s km") % [Idioma.t(String(r["nombre"])), Tema.dec(float(r["musd"]), 1) if float(r["musd"]) < 20.0 else Tema.miles(roundi(float(r["musd"]))), Tema.dec(float(r["km"]), 0 if is_equal_approx(fmod(float(r["km"]), 1.0), 0.0) else 1)]
+	if a["modo"] == "viaducto":
+		v.add_child(Tema.etiqueta(Idioma.t("Con fuente: el costo del Metro bajo tierra (%s), la gente por comuna (Censo 2024) y los límites de comunas (Biblioteca del Congreso). El mapa y las calles son de OpenStreetMap.") % ref, 11, Tema.TINTA))
+		v.add_child(Tema.etiqueta("El costo del viaducto es un supuesto del juego.", 11, Tema.TINTA, false, 700))
+	else:
+		v.add_child(Tema.etiqueta(Idioma.t("Con fuente: el costo total por km (%s), la gente por comuna (Censo 2024) y los límites de comunas (Biblioteca del Congreso). El mapa y las calles son de OpenStreetMap.") % ref, 11, Tema.TINTA))
+	v.add_child(Tema.etiqueta("Supuestos del juego: cuánto de ese costo es por estación, combinación o cruce del río, y los recargos por obras a la vez; cómo se reparte la gente dentro de cada comuna, cuánto camina y cuánto viaja (ajustado a los 640 millones de viajes del Metro en 2024); las expropiaciones, el plazo y los efectos en tu gobierno.", 11, Tema.GRIS_CLARO))
 	return v

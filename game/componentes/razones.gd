@@ -421,10 +421,12 @@ const TEXTOS := {
 	"linea_no_disponible": "Las líneas se construyen gobernando y en el presente: vuelve cuando estés en La Moneda.",
 	"linea_invalida": "Ese trazado no se entiende: borra las estaciones y vuelve a ponerlas.",
 	"linea_no_ampliable": "Esa línea aún está en obras: amplíala cuando abra.",
-	"linea_pocas_estaciones": "Falta otra estación: toca el mapa donde va la siguiente.",
+	"linea_pocas_estaciones": "Una línea nueva lleva al menos tres estaciones: toca el mapa donde va la siguiente.",
 	"linea_estaciones_juntas": "Hay dos estaciones a menos de 300 m: separa una o quítala.",
-	"linea_sin_movimientos": "No te quedan movimientos para aprobarla esta semana: termina la semana y vuelve, tu análisis será el mismo.",
-	"linea_sin_capital": "Te falta el capital político que pide su rechazo vecinal: baja las expropiaciones o junta más capital.",
+	"linea_sin_movimientos": "No te quedan movimientos para aprobarla esta semana: termina la semana y vuelve, tu trazado te espera aquí.",
+	"linea_sin_capital": "No te alcanza el capital político para aprobarla: júntalo o baja las expropiaciones.",
+	"linea_corta": "Es muy corta para su tipo: alárgala con más estaciones.",
+	"linea_repetida": "Es casi el mismo recorrido de una línea que ya existe: llévala por otra zona.",
 }
 
 

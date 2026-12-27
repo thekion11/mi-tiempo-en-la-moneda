@@ -84,7 +84,7 @@ func calcular_puntaje() -> int:
 func obras_periodo() -> int:
 	## Obras terminadas en el periodo actual (sin las de gobiernos anteriores de la carrera).
 	var e := (_ref.get_ref() as MotorTurno).estado
-	return maxi(0, e.obras_terminadas.size() - int(e.extra.get("obras_base", 0)))
+	return maxi(0, e.obras_terminadas.size() - int(e.extra.get("obras_base", 0)) - LineasLibres.obras_menores(e, int(e.extra.get("obras_base", 0))))
 
 
 func fraccion_legado() -> float:

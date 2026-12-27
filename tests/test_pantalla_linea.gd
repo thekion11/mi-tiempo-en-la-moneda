@@ -102,10 +102,10 @@ func _sexta(m: MotorTurno) -> void:
 	_check(p.mapa.est.size() == antes.size() - 1 and String(p.nombres_finales()["estaciones"][2]) == "Plaza Ñuble", "al quitar una, el nombre sigue en su estación")
 	p.mapa.deshacer()
 	_check(p.mapa.est == antes, "deshacer la devuelve")
-	var medio := p.mapa._pantalla(p.mapa.recorrido)
-	var punto := medio[0].lerp(medio[medio.size() - 1], 0.0)
 	_raton(p.mapa, p.mapa._px(antes[0]), p.mapa._px(antes[0]) + Vector2(-34, -12))
-	_check(p.mapa.est.size() == antes.size() and p.mapa.est[0] != antes[0] and p.mapa.est[1] == antes[1], "arrastrar mueve solo esa estación (%s)" % punto)
+	_check(p.mapa.est.size() == antes.size() and p.mapa.est[0] != antes[0] and p.mapa.est[1] == antes[1], "arrastrar mueve solo esa estación")
+	_en_fila(p)
+	p._elegir_linea("")
 	var largo := UrbanoTrazo.redondear(p.mapa._pantalla(p.mapa.recorrido), 0.0)
 	var aqui := largo[0].lerp(largo[1], 0.5) if largo.size() > 1 else largo[0]
 	p.mapa._toque(aqui)
@@ -128,6 +128,48 @@ func _sexta(m: MotorTurno) -> void:
 	_check(m.estado.lineas_jugador.size() == 6 and String(m.estado.lineas_jugador[5]["nombre"]) == "Línea Norte", "la sexta queda aprobada con su nombre")
 	_check((m.estado.lineas_jugador[5]["nombres_estaciones"] as Array).has("Plaza Ñuble"), "y sus estaciones con los suyos")
 	await process_frame
+
+
+func _en_fila(p: PantallaLinea) -> void:
+	## Toques seguidos a 500, 650 y 800 m, derechos y en curva, con el mapa como se abre: quedan en el orden en que se tocaron.
+	var tenia := p.mapa.est.duplicate()
+	var m := p.l.mapa()
+	for paso in [500.0, 650.0, 800.0]:
+		for giro in [0.0, 0.35, -0.5]:
+			p.mapa.vaciar()
+			var q := Vector2(.30, .45)
+			var puestas: Array[Vector2] = []
+			var ang := 0.1
+			for k in range(6):
+				var antes := p.mapa.est.size()
+				_tocar(p.mapa, q)
+				if p.mapa.est.size() > antes:
+					puestas.append(q)
+				q += Vector2.from_angle(ang) * paso / m.esc
+				ang += giro
+			var bien := puestas.size() >= 5
+			for k in range(p.mapa.est.size() - 1):
+				bien = bien and m.metros(p.mapa.est[k], puestas[k]) < 420.0
+			_check(bien, "toques en fila a %d m (giro %.2f) quedan en orden: %d puestas" % [paso, giro, puestas.size()])
+	p.mapa.vaciar()
+	for k in range(41):
+		p.mapa.poner(Vector2(.12 + .035 * (k % 20), .2 + .1 * (k / 20)))
+	_check(p.mapa.est.size() == 40 and p.mapa._aviso.visible and not p.estudio.is_empty(), "la estación 41 no entra, se avisa y el análisis sigue (%d)" % p.mapa.est.size())
+	p.mapa.vaciar()
+	p.mapa.restaurar(tenia, Vector2.INF)
+	p.nombre = "A medias"
+	p._elegir_linea("P2")
+	_check(p.mapa.est.is_empty() and p.nombre == "", "cambiar a ampliar parte de cero")
+	p.mapa.poner(p.mapa.puntas[0] + Vector2(-0.004, 0.05))
+	var elegida := p.mapa.punta
+	p.mapa.borrar()
+	p.mapa.deshacer()
+	_check(p.mapa.punta == elegida and elegida != Vector2.INF, "deshacer un borrado conserva la punta elegida")
+	p.mapa.borrar()
+	p._elegir_linea("")
+	_check(p.mapa.est == tenia and p.nombre == "A medias", "y al volver sigue el trazado a medias")
+	p.nombre = "Línea Norte"
+	p._guardar_borrador()
 
 
 func _ampliar(m: MotorTurno) -> void:

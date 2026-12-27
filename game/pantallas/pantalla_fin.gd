@@ -229,7 +229,7 @@ func _ready() -> void:
 		lista.add_child(FilasUI.titulo("Líneas que creaste"))
 		for ln in est.lineas_jugador:
 			var v2 := FilasUI.col(1)
-			v2.add_child(Tema.etiqueta("%s · %s" % [ln["id"], Idioma.t(String(ln["nombre"]))], 12, Tema.TEXTO, false, 600))
+			v2.add_child(Tema.etiqueta("%s · %s" % [ln["id"], TextosLinea.propia(ln)], 12, Tema.TEXTO, false, 600))
 			v2.add_child(Tema.etiqueta(tr("%d estaciones · %s") % [(ln["nombres_estaciones"] as Array).size(), tr("operativa") if ln["estado"] == "operativa" else tr("en construcción al terminar el mandato")], 10, Tema.TEXTO_SUAVE))
 			lista.add_child(FilasUI.tarjeta(v2, Tema.PANEL))
 	var lugares := VozCiudadanaLectura.nombres(motor)  # §VC

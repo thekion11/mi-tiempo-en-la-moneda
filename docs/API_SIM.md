@@ -40,8 +40,9 @@
 - `metros(a: Vector2, b: Vector2) -> float` — Distancia en metros entre dos puntos del plano.
 - `static puntos_de(lista: Array) -> PackedVector2Array` — Lista [[x, y], …] del guardado o de los datos como puntos.
 - `red(propias: Array) -> Dictionary` — La red con que se compara una línea nueva: la real más las líneas del jugador (abiertas o en obras) y sus ampliaciones.
+- `calles() -> RedCalles` — La red de calles, armada la primera vez que se pide un recorrido.
 - `static simplificar(pts: PackedVector2Array, tol: float) -> PackedVector2Array` — Douglas-Peucker: quita los puntos a menos de `tol` de la recta entre los que quedan.
-- `recorrido(ps: PackedVector2Array, modo: String) -> Dictionary` — Une las estaciones en orden: {tramos: [puntos por tramo], pts, km, km_tramos, expro, mult}.
+- `recorrido(ps: PackedVector2Array, modo: String) -> Dictionary` — Une las estaciones en orden: {tramos: [puntos por tramo], pts, km, km_tramos, expro, rectos: tramos que no van por calles}.
 - `analizar(ps: PackedVector2Array, modo: String, la_red: Dictionary, propia: String = "") -> Dictionary` — Todo lo que se puede saber de la línea antes de aprobarla. `propia`: la línea que se amplía (no cuenta como combinación ni superposición).
 - `juicio(a: Dictionary) -> Dictionary` — Nota de 1 a 7 y las observaciones, de la más urgente a la menos: {nota, usd_viaje, obs: [{clave, tono, …}]}. `a`: analizar() ya con el
 - `referencia(modo: String) -> Dictionary` — La obra real con que se compara el costo por km de ese modo; el viaducto, con el metro subterráneo.
@@ -1301,10 +1302,9 @@
 - `cargar(d: Dictionary) -> void` — Carga el grafo urbano (nodos y aristas) y prepara posiciones y adyacencias.
 - `listo() -> bool` — true si el grafo tiene nodos cargados.
 - `demanda() -> Dictionary` — Habitantes, destinos y red real por zona (data/geo/demanda_santiago.json), para analizar las líneas libres; {} si los datos no la traen.
+- `calles() -> Dictionary` — Red de calles mayores para trazar líneas libres (data/geo/calles_santiago.json); {} si los datos no la traen.
 - `nodo_cercano(p: Vector2) -> String` — Id del nodo del grafo más cercano a un punto del mapa.
 - `ruta(origen: String, destino: String) -> Array[String]` — Camino de menor peso (longitud × costo + expropiaciones). Dijkstra con montículo binario; desempate determinista por orden de inserción.
-- `cercanos(p: Vector2, escala: Vector2, radio: float) -> Dictionary` — Nodos a menos de `radio` del punto: {id: distancia}. `escala` lleva el plano a la unidad del radio.
-- `ruta_entre(inicios: Dictionary, fines: Dictionary, tope: float) -> Array[String]` — Camino más barato (longitud × índice de costo) entre dos grupos de nodos, cada uno con su costo de llegada; [] si pasa de `tope`.
 - `evaluar(estaciones: Array) -> Dictionary` — Métricas del trazado que une las estaciones en orden: longitud, índice de costo, expropiaciones, ríos y nodos recorridos.
 - `estaciones_base(variante: Dictionary) -> Array` — Estaciones de una variante del Comité: las propias o las derivadas de su trazado.
 - `estaciones_de(trazado: Array) -> Array[String]` — Ajusta (snap) los vértices de un trazado precalculado a los nodos más cercanos, sin repetir consecutivos.
@@ -1511,7 +1511,8 @@
 - `ampliables() -> Array` — Líneas propias ya abiertas y sin otra ampliación en obras: las que se pueden extender desde una punta.
 - `en_obras() -> int` — Líneas y ampliaciones propias en construcción ahora.
 - `static obras_aparte(e: EstadoSimulacion) -> int` — Obras de líneas libres en curso. No ocupan los equipos de obras del Estado (dinamica.max_obras_concurrentes): las llevan las empresas de
-- `static son_de_metro(e: EstadoSimulacion) -> int` — Líneas del jugador que cuentan como de Metro para finales y logros: las del Comité y las libres de metro o en viaducto.
+- `static obras_menores(e: EstadoSimulacion, desde: int) -> int` — Obras de líneas libres terminadas (desde ese lugar de la lista) que no suman al puntaje ni a los logros: las chicas se juntan hasta
+- `static son_de_metro(e: EstadoSimulacion) -> int` — Líneas del jugador que cuentan como de Metro para finales y logros: las del Comité y las libres de metro o en viaducto ya abiertas.
 - `static ajustar(p: Vector2) -> Vector2` — Posición como se guarda: dentro del plano y en enteros de 1/10000, para que el JSON no la altere.
 - `plan_limpio(plan: Dictionary) -> Dictionary` — El plan con las posiciones como se guardan y, si amplía una línea, con su punta como primera estación. {} si no se entiende.
 - `estudiar(plan: Dictionary) -> Dictionary` — Análisis completo antes de aprobar: lo de AnalisisLinea.analizar más ritmo, recargo por obras simultáneas, puntos de la caja, riesgo,
@@ -2701,6 +2702,12 @@
 - `vista(i: int, resp: String) -> Dictionary` — Lo que se espera de responder la pregunta `i` con `resp`: {ok, aprob, riesgo, mal, relacion, postura} o {ok: false, razon}.
 - `responder(i: int, resp: String) -> Dictionary` — Responde la pregunta `i` (la próxima sin responder). {ok, viral, delta, relacion, fin} o {ok: false, razon} sin cambiar nada.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «punto».
+
+## `RedCalles` (`sim/red_calles.gd`)
+
+- `km(a: Vector2, b: Vector2) -> float` — Distancia en km entre dos puntos del plano.
+- `cercanos(p: Vector2, radio_km: float, cuantos: int) -> Array` — Los cruces más cercanos al punto, hasta ese radio: [[km, cruce], …].
+- `ruta(a: Vector2, b: Vector2, ac: Dictionary, por_clase: Array, tope: float) -> Dictionary` — Camino por las calles entre dos puntos: {pts: puntos intermedios, km: [km por clase de calle; el último, por manzanas]}; {} si su peso
 
 ## `ReformaReeleccion` (`sim/reforma_reeleccion.gd`)
 

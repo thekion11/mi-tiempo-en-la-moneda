@@ -7,13 +7,16 @@ extends UrbanoVista
 
 signal cambiado  # cambiaron las estaciones: hay que analizar de nuevo
 signal elegida(i: int)  # estación seleccionada (-1: ninguna)
+signal movida(antes: Vector2, ahora: Vector2)  # se arrastró una estación: su nombre va con ella
 
 const RADIO_TOQUE := 26.0  # px para tomar una estación propia o caer en una existente
 const RADIO_MIN := 11.0
 const TOMAR_M := 420.0  # con el mapa alejado, un toque a más de esto de una estación propia pone otra en vez de tomarla
 const ZOOM_INICIAL := 1.7
 const PX_POR_KM := 17.0  # con menos, dos estaciones seguidas de Metro no se distinguen con el dedo
-const RADIO_RECORRIDO := 14.0  # px para intercalar una estación en el recorrido
+const RADIO_RECORRIDO := 14.0  # px para intercalar una estación en el recorrido…
+const RECORRIDO_M := 260.0  # …y no más que esto en metros, para que con el mapa alejado un toque al lado siga la línea y no la corte
+const DURA_AVISO := 3.2
 
 var lineas: LineasLibres
 var est := PackedVector2Array()  # estaciones nuevas, en orden (al ampliar, sin la punta existente)
@@ -27,9 +30,11 @@ var seleccion := -1
 var ver_zonas := true
 var _arrastre := -1
 var _antes := PackedVector2Array()
-var _historial: Array[PackedVector2Array] = []
+var _historial: Array[Array] = []  # [estaciones, punta] antes de cada cambio
 var _existentes: Array = []
 var _calor: ImageTexture
+var _aviso: Label
+var _reloj: Timer
 
 
 func _init(p_lineas: LineasLibres) -> void:
@@ -41,6 +46,31 @@ func _init(p_lineas: LineasLibres) -> void:
 func _ready() -> void:
 	_iniciar_vista()
 	resized.connect(_acomodar)
+	_aviso = Tema.etiqueta("", 12, Tema.TEXTO, false, 700)
+	_aviso.name = "AvisoMapa"
+	_aviso.add_theme_stylebox_override("normal", Tema.caja(Tema.TINTA, 12))
+	_aviso.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_aviso.offset_left = 10.0
+	_aviso.offset_right = -10.0
+	_aviso.offset_bottom = -28.0
+	_aviso.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_aviso.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_aviso.visible = false
+	add_child(_aviso)
+	_reloj = Timer.new()
+	_reloj.one_shot = true
+	_reloj.timeout.connect(func() -> void: _aviso.visible = false)
+	add_child(_reloj)
+
+
+func avisar(texto: String) -> void:
+	## Frase breve sobre el mapa: por qué un toque no puso nada.
+	if _aviso == null:
+		return
+	_aviso.text = texto
+	_aviso.visible = texto != ""
+	_reloj.start(DURA_AVISO)
 
 
 func _acomodar() -> void:
@@ -64,13 +94,20 @@ func vaciar(p_puntas := PackedVector2Array()) -> void:
 	_avisar()
 
 
+func restaurar(p_est: PackedVector2Array, p_punta: Vector2) -> void:
+	## Vuelve a un trazado que quedó a medias.
+	est = p_est.duplicate()
+	punta = p_punta
+	_avisar()
+
+
 func deshacer() -> void:
 	## Vuelve al trazado anterior al último cambio.
 	if _historial.is_empty():
 		return
-	est = _historial.pop_back()
-	if est.is_empty():
-		punta = Vector2.INF
+	var paso: Array = _historial.pop_back()
+	est = paso[0]
+	punta = paso[1]
 	_avisar()
 
 
@@ -89,6 +126,8 @@ func quitar() -> void:
 		return
 	_guardar_paso()
 	est.remove_at(seleccion if seleccion >= 0 else est.size() - 1)
+	if est.is_empty():
+		punta = Vector2.INF  # sin estaciones se puede volver a elegir desde qué punta seguir
 	_avisar()
 
 
@@ -103,10 +142,11 @@ func borrar() -> void:
 
 
 func _guardar_paso() -> void:
-	_historial.append(est.duplicate())
+	_historial.append([est.duplicate(), punta])
 
 
 func _avisar() -> void:
+	avisar("")
 	seleccion = -1
 	recorrido = PackedVector2Array()
 	combina = {}
@@ -131,11 +171,13 @@ func ajustada(p: Vector2, radio_px: float) -> Vector2:
 func poner(p: Vector2) -> bool:
 	## Pone una estación en el punto del plano: en la punta más cercana de la línea. false si queda encima de otra.
 	var q := ajustada(p, RADIO_TOQUE * 0.8)
+	var desde := punta
 	if punta == Vector2.INF and not puntas.is_empty():
-		punta = puntas[0] if lineas.mapa().metros(q, puntas[0]) < lineas.mapa().metros(q, puntas[1]) else puntas[1]
-	if _choca(q, -1):
+		desde = puntas[0] if lineas.mapa().metros(q, puntas[0]) < lineas.mapa().metros(q, puntas[1]) else puntas[1]
+	if not _cabe_otra() or _choca(q, -1, desde):
 		return false
 	_guardar_paso()
+	punta = desde
 	if est.size() >= 2 and punta == Vector2.INF and lineas.mapa().metros(q, est[0]) < 0.5 * lineas.mapa().metros(q, est[est.size() - 1]):
 		est.insert(0, q)
 	else:
@@ -144,12 +186,24 @@ func poner(p: Vector2) -> bool:
 	return true
 
 
-func _choca(q: Vector2, menos: int) -> bool:
+func _cabe_otra() -> bool:
+	var tope := int(lineas.cfg()["reglas"]["max_estaciones"])
+	if est.size() >= tope:
+		avisar(tr("Una línea lleva hasta %d estaciones: apruébala y sigue con una ampliación.") % tope)
+	return est.size() < tope
+
+
+func _choca(q: Vector2, menos: int, desde: Vector2 = punta) -> bool:
+	## ¿Queda demasiado cerca de otra estación de la línea? Si choca, lo avisa.
 	var minimo := float(lineas.cfg()["reglas"]["min_distancia_m"])
-	if punta != Vector2.INF and lineas.mapa().metros(q, punta) < minimo:
-		return true
-	for i in range(est.size()):
-		if i != menos and lineas.mapa().metros(q, est[i]) < minimo:
+	var otras := est.duplicate()
+	if menos >= 0:
+		otras.remove_at(menos)
+	if desde != Vector2.INF:
+		otras.append(desde)
+	for o in otras:
+		if lineas.mapa().metros(q, o) < minimo:
+			avisar(tr("Ahí queda a menos de %d m de otra estación. Acerca el mapa con dos dedos o toca más lejos.") % int(minimo))
 			return true
 	return false
 
@@ -159,21 +213,22 @@ func _tramo_en(pos: Vector2) -> int:
 	var completo := _completo()
 	if recorrido.size() < 2 or completo.size() < 2:
 		return -1
-	var cerca := UrbanoTrazo.mas_cercano(pos, _pantalla(recorrido))
-	if cerca.distance_to(pos) > RADIO_RECORRIDO:
-		return -1
-	var acum := 0.0
-	var mi := 0.0
 	var pr := _pantalla(recorrido)
+	var cerca := UrbanoTrazo.mas_cercano(pos, pr)
+	if cerca.distance_to(pos) > minf(RADIO_RECORRIDO, _metros_px(RECORRIDO_M)):
+		return -1
+	var mi := _avance(cerca, pr)
 	var pasos := PackedFloat32Array()  # avance de cada estación a lo largo del recorrido
 	for q in _pantalla(completo):
 		pasos.append(_avance(q, pr))
-	mi = _avance(cerca, pr)
 	for i in range(1, pasos.size()):
-		acum = pasos[i]
-		if mi <= acum:
+		if mi > pasos[i - 1] + 1.0 and mi < pasos[i] - 1.0:  # entre dos estaciones: más allá de la última, el toque la continúa
 			return i - (0 if punta == Vector2.INF else 1)
 	return -1
+
+
+func _metros_px(m: float) -> float:
+	return UrbanoTrazo.metros_a_px(m, size, MARGEN) * zoom
 
 
 static func _avance(p: Vector2, pts: PackedVector2Array) -> float:
@@ -212,7 +267,7 @@ func plano(px: Vector2) -> Vector2:
 
 
 func _estacion_en(pos: Vector2) -> int:
-	var mejor := clampf(UrbanoTrazo.metros_a_px(TOMAR_M, size, MARGEN) * zoom, RADIO_MIN, RADIO_TOQUE)
+	var mejor := clampf(_metros_px(TOMAR_M), RADIO_MIN, RADIO_TOQUE)
 	var res := -1
 	for i in range(est.size()):
 		var d := _px(est[i]).distance_to(pos)
@@ -242,6 +297,9 @@ func _vista_suelta(pos: Vector2) -> void:
 	_arrastre = -1
 	if i < 0:
 		return
+	if est == _antes and seleccion != i and _sigue(i, pos):
+		poner(plano(pos))
+		return
 	if est == _antes:  # fue un toque: selecciona o deja de seleccionar
 		seleccion = -1 if seleccion == i else i
 		queue_redraw()
@@ -249,17 +307,27 @@ func _vista_suelta(pos: Vector2) -> void:
 		return
 	var q := ajustada(plano(pos), RADIO_TOQUE * 0.8)
 	est = _antes
-	if not _choca(q, i):
+	var choca := _choca(q, i)
+	var frase := _aviso.text if _aviso != null else ""
+	if not choca:
 		_guardar_paso()
+		movida.emit(est[i], q)
 		est[i] = q
 	_avisar()
+	if choca:
+		avisar(frase)
+
+
+func _sigue(i: int, pos: Vector2) -> bool:
+	## Con el mapa alejado, un toque al lado de la última estación (o la primera) puede ser la siguiente: si cabe otra ahí, la pone.
+	return (i == est.size() - 1 or (i == 0 and punta == Vector2.INF)) and lineas.mapa().metros(plano(pos), est[i]) >= 1.15 * float(lineas.cfg()["reglas"]["min_distancia_m"])
 
 
 func _toque(pos: Vector2) -> void:  # sin doble toque para acercar: dos estaciones seguidas se ponen con dos toques rápidos
 	var i := _tramo_en(pos)
 	if i >= 0 and i < est.size() + 1:
 		var q := ajustada(plano(pos), RADIO_RECORRIDO)
-		if not _choca(q, -1):
+		if _cabe_otra() and not _choca(q, -1):
 			_guardar_paso()
 			est.insert(i, q)
 			_avisar()
@@ -334,13 +402,22 @@ func _dibujar_linea(propio: PackedVector2Array) -> void:
 			UrbanoTrazo.discontinua(self, pts, color, 5.0, 8.0, 6.0)
 	var f := Tema.fuente_titulo()
 	var primera := 0 if punta == Vector2.INF else 1
+	var hueco := INF  # px entre estaciones seguidas: muy juntas, el punto se achica y se numeran solo algunas
+	for i in range(1, propio.size()):
+		hueco = minf(hueco, propio[i].distance_to(propio[i - 1]))
+	var chico := hueco < 21.0
+	var numerado := Vector2.INF
 	for i in range(propio.size()):
 		var c := propio[i]
 		var n := i - primera
 		var sel := n >= 0 and n == seleccion
-		var r := 12.0 if sel or n == _arrastre else 9.5
-		draw_circle(c, r + 2.0, Color.WHITE)
-		draw_circle(c, r, Tema.ORO if sel else (Tema.TINTA if combina.has(i) else color))
-		draw_circle(c, r - 3.0, Color.WHITE)
-		if n >= 0:
+		var con_numero := n >= 0 and (sel or i == propio.size() - 1 or numerado == Vector2.INF or not chico or c.distance_to(numerado) >= 26.0)
+		if con_numero and not sel and chico and i < propio.size() - 1 and c.distance_to(propio[propio.size() - 1]) < 22.0:
+			con_numero = false  # deja lugar al número de la última
+		var r := 12.0 if sel or n == _arrastre and n >= 0 else (9.5 if con_numero else 5.5)
+		draw_circle(c, r + 2.0, Tema.TINTA if combina.has(i) else Color.WHITE)  # borde oscuro: combina con otra línea
+		draw_circle(c, r, Tema.ORO if sel else color)
+		draw_circle(c, r - (3.0 if con_numero else 2.5), Color.WHITE)
+		if con_numero:
+			numerado = c
 			draw_string(f, c + Vector2(-9, 3.8), str(n + 1), HORIZONTAL_ALIGNMENT_CENTER, 18.0, 10, Tema.TINTA)

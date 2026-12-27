@@ -85,11 +85,23 @@ static func obras_aparte(e: EstadoSimulacion) -> int:
 	return n
 
 
+static func obras_menores(e: EstadoSimulacion, desde: int) -> int:
+	## Obras de líneas libres terminadas (desde ese lugar de la lista) que no suman al puntaje ni a los logros: las chicas se juntan hasta
+	## completar cuenta_musd, para que una línea troceada no valga por muchas obras.
+	var n := 0
+	var suma := 0.0
+	for i in range(desde, e.obras_terminadas.size()):
+		if e.obras_terminadas[i].has("cuenta"):
+			n += 1
+			suma += float(e.obras_terminadas[i]["cuenta"])
+	return n - floori(suma)
+
+
 static func son_de_metro(e: EstadoSimulacion) -> int:
-	## Líneas del jugador que cuentan como de Metro para finales y logros: las del Comité y las libres de metro o en viaducto.
+	## Líneas del jugador que cuentan como de Metro para finales y logros: las del Comité y las libres de metro o en viaducto ya abiertas.
 	var n := 0
 	for ln in e.lineas_jugador:
-		n += 0 if ln.has("modo") and not bool(ln.get("es_metro", false)) else 1
+		n += 0 if ln.has("modo") and not (bool(ln.get("es_metro", false)) and String(ln["estado"]) == "operativa") else 1
 	return n
 
 
@@ -151,6 +163,7 @@ func _estudiar(p: Dictionary) -> Dictionary:
 	a["obras_extra"] = extra
 	a["costo"] = float(a["costo"]) * float(rit["costo"]) * (1.0 + float(ob["costo_extra"]) * extra)
 	a["plazo"] = float(a["plazo"]) * float(rit["plazo"]) * (1.0 + float(ob["plazo_extra"]) * extra)
+	a["dias"] = roundi(float(a["plazo"]) * float(c["dias_anio"]) * float((_ref.get_ref() as MotorTurno).catalogo_leyes["obras"].get("ritmo", 1.0)))  # el plazo es de calendario: las obras avanzan `ritmo` días por día
 	a["ritmo"] = p["ritmo"]
 	a["linea"] = p["linea"]
 	a["est"] = p["est"]
@@ -162,8 +175,29 @@ func _estudiar(p: Dictionary) -> Dictionary:
 	var cansancio := maxf(float(ap["piso"]), pow(float(ap["por_linea_previa"]), _previas()))
 	a["cansancio"] = cansancio
 	a["aprobacion"] = float(ap["tope"]) * (1.0 - exp(-float(a["viajes"]) / float(ap["viajes_escala"]))) * cansancio
+	_llega(a, String(c["region"]))
 	a.merge(mapa_.juicio(a))
 	return a
+
+
+func _llega(a: Dictionary, region: String) -> void:
+	## Lo que de verdad sube la aprobación al abrir, con la aprobación de hoy (MotorEfectos.aplicar_efecto): en la región y en el país.
+	var _m: MotorTurno = _ref.get_ref()
+	var rinde := maxf(_m.fx._piso, 1.0 - _m.estado.ind("aprobacion") / _m.fx._rend)
+	var peso := float(_m.regiones.pesos.get(region, 1.0))
+	a["sube_region"] = float(a["aprobacion"]) * rinde
+	a["sube_pais"] = float(a["sube_region"]) * (peso + _m.fx._derrame * (1.0 - peso))
+
+
+func _repetida(p: Dictionary, a: Dictionary) -> bool:
+	## ¿Va casi entera pegada a una línea del mismo tipo que ya existe? Metro y viaducto son el mismo tipo; las reales son de Metro.
+	var con := String(a["superpuesta_con"])
+	if con == "" or float(a["superpuesta_una"]) < float(cfg()["reglas"]["repetida"]):
+		return false
+	var suya := linea(con)
+	var otro := "metro" if suya.is_empty() else modo_de(suya)
+	var metro: Array = cfg()["ids_metro"]
+	return otro == String(p["modo"]) or (metro.has(otro) and metro.has(p["modo"]))
 
 
 func _previas() -> int:
@@ -185,7 +219,7 @@ func verificar(plan: Dictionary) -> Dictionary:
 	if p["linea"] != "" and not ampliables().any(func(ln: Dictionary) -> bool: return String(ln["id"]) == p["linea"]):
 		return {"ok": false, "razon": "linea_no_ampliable"}
 	var est: PackedVector2Array = p["est"]
-	if est.size() < int(c["reglas"]["min_estaciones"]):
+	if est.size() < (int(c["reglas"]["min_estaciones"]) if p["linea"] == "" else 2):
 		return {"ok": false, "razon": "linea_pocas_estaciones"}
 	for i in range(est.size()):
 		for j in range(i):
@@ -194,6 +228,10 @@ func verificar(plan: Dictionary) -> Dictionary:
 	if e.pa_actual < int(c["costo_mov"]):
 		return {"ok": false, "razon": "linea_sin_movimientos", "costo": int(c["costo_mov"])}
 	var a := _estudiar(p)
+	if p["linea"] == "" and float(a["km"]) < float(c["modos"][p["modo"]]["min_km"]):
+		return {"ok": false, "razon": "linea_corta", "km": c["modos"][p["modo"]]["min_km"], "estudio": a}
+	if _repetida(p, a):
+		return {"ok": false, "razon": "linea_repetida", "linea": a["superpuesta_con"], "estudio": a}
 	if float(e.indicadores.get("capital", 0.0)) < float(a["capital"]):
 		return {"ok": false, "razon": "linea_sin_capital", "costo": a["capital"], "estudio": a}
 	var sin_caja := _m.legal.presupuesto([{"ind": "fiscal", "delta": -float(a["fiscal"])}], e)
@@ -287,10 +325,11 @@ func _aplicar(p: Dictionary, a: Dictionary, nombres: Dictionary) -> Dictionary:
 	for ef in [{"ind": "fiscal", "delta": -float(a["fiscal"])}, {"ind": "riesgo_ejecucion", "delta": a["riesgo"]}, {"ind": "capital", "delta": -float(a["capital"])}]:
 		_m.fx.aplicar_efecto(ef, 1.0, "")
 	_m.fx.causa_en_curso = ""
-	var dias := roundi(float(a["plazo"]) * float(c["dias_anio"]))
-	var extra := {"propuesta": prop, "variante": "A", "linea": id}
+	var dias := int(a["dias"])
+	var extra := {"propuesta": prop, "variante": "A", "linea": id, "cuenta": minf(1.0, float(a["costo"]) / float(c["obras"]["cuenta_musd"]))}
 	if amplia:
 		extra["ampliacion"] = true
+		extra["estaciones"] = (ln["ampliaciones"][0]["nombres_estaciones"] as Array).duplicate()
 	_m.obras.iniciar(e, String(c["textos"]["ampliacion"] if amplia else mo["obra"]).format({"linea": ln["nombre"]}), dias, String(c["region"]), "", [{"ind": "aprobacion", "delta": a["aprobacion"]}], extra)
 	e.registrar_accion("linea_libre", {"linea": id, "modo": p["modo"], "km": a["km"], "costo": a["costo"], "ampliacion": amplia})
 	return {"ok": true, "razon": "", "linea": id, "dias": dias, "costo": int(c["costo_mov"]), "estudio": a}
@@ -321,7 +360,9 @@ static func unir_ampliacion(e: EstadoSimulacion, obra: Dictionary) -> void:
 			for k in ["trazado", "estaciones", "nombres_estaciones"]:
 				var nuevos: Array = am[k]
 				if k == "trazado":
-					nuevos = nuevos.slice(1)  # el primer punto es la punta que ya existía
+					var cabo: Array = ln[k][0] if String(am["desde"]) == "ini" else ln[k][(ln[k] as Array).size() - 1]
+					if cabo == nuevos[0]:
+						nuevos = nuevos.slice(1)  # si el recorrido de la línea sigue más allá de su última estación, se vuelve a ella
 				if String(am["desde"]) == "ini":
 					nuevos = nuevos.duplicate()
 					nuevos.reverse()

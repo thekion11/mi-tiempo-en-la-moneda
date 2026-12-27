@@ -77,6 +77,54 @@ func _analisis() -> void:
 	_check(float(copia["superpuesta"]) > 0.35 and float(copia["hab_nuevos"]) < float(copia["hab"]) * 0.3, "una línea junto a la L1 se reconoce como repetida (%.2f)" % copia["superpuesta"])
 	_check(float(copia["nota"]) < float(a["nota"]), "y su nota es peor")
 	_check(l.estudiar({"modo": "metro", "est": PackedVector2Array([Vector2(.5, .5)])}).is_empty(), "una estación no es una línea")
+	_repaso(m, est, float(a["nota"]))
+
+
+func _repaso(m: MotorTurno, est: PackedVector2Array, nota: float) -> void:
+	## Lo que encontró el repaso del 27-dic: calcar una línea, trocear, devolverse y prometer plazos que no se cumplen.
+	var l := m.mod.lineas
+	for lid in ["L1", "L4"]:
+		var ps: Array = []
+		for e in l.mapa().geo["red"]["estaciones"]:
+			if (e["l"] as Array).has(lid):
+				ps.append(Vector2(e["p"][0], e["p"][1]))
+		ps.sort_custom(func(x: Vector2, y: Vector2) -> bool: return x.x < y.x if lid == "L1" else x.y < y.y)
+		var v := l.verificar({"modo": "metro", "est": PackedVector2Array(ps)})
+		_check(v["razon"] == "linea_repetida" and float(v["estudio"]["nota"]) < 3.0, "calcar la %s no se aprueba ni es buena (%s, %s)" % [lid, v["razon"], v["estudio"].get("nota")])
+	_check(l.verificar({"modo": "buses", "est": PackedVector2Array([Vector2(.5, .5), Vector2(.513, .5), Vector2(.526, .5)])})["razon"] == "linea_corta", "un corredor de 700 m no es una línea")
+	var zig := est.duplicate()
+	zig[2] = est[4]
+	zig[4] = est[2]
+	var z := l.estudiar({"modo": "metro", "est": zig})
+	_check((z["obs"] as Array).any(func(o: Dictionary) -> bool: return o["clave"] == "vuelta") and float(z["nota"]) < nota - 1.0, "devolverse se avisa y baja la nota (%.1f)" % z["nota"])
+	for modo in ["tranvia", "buses", "viaducto"]:
+		var rectos := 0
+		var tramos := 0
+		for salto in range(0, 40, 5):
+			var a := l.estudiar({"modo": modo, "est": AyudaLineas.proponer(l, modo, 7, salto)})
+			rectos += int(a["rectos"])
+			tramos += int(a["n"]) - 1
+		_check(rectos * 3 < tramos, "%s va por calles (%d de %d tramos cortan derecho)" % [modo, rectos, tramos])
+	for ln in l.propias() + [{}]:
+		_check(ln.is_empty() or float(ln["km"]) > 0.0, "las propias traen su largo")
+	var v2 := l.verificar({"modo": "tranvia", "est": AyudaLineas.proponer(l, "tranvia", 7)})
+	var dice := int(TextosLinea.obra(m, v2["estudio"])["semanas"])
+	_check(bool(l.aprobar(v2["plan"])["ok"]), "se aprueba para medir su plazo")
+	var suma := 0
+	for k in range(20):  # la misma obra con 20 suertes distintas: el promedio es lo que se prometió
+		var o: Dictionary = m.estado.obras_en_curso[m.estado.obras_en_curso.size() - 1].duplicate()
+		var rng := RandomNumberGenerator.new()
+		rng.seed = k
+		while int(o["dias_avanzados"]) < int(o["dias_totales"]):
+			suma += 1
+			if rng.randf() >= ObrasVista.prob_semana(m, o):
+				o["dias_avanzados"] = int(o["dias_avanzados"]) + roundi(7.0 * float(m.obras.leyes["obras"]["ritmo"]))
+	_check(absf(suma / 20.0 - dice) <= 0.06 * dice, "el plazo prometido es el que se cumple (%d semanas; en promedio %.1f)" % [dice, suma / 20.0])
+	var chicas := EstadoSimulacion.new()
+	for k in range(7):
+		chicas.obras_terminadas.append({"cuenta": 0.3})
+	chicas.obras_terminadas.append({"nombre": "otra"})
+	_check(LineasLibres.obras_menores(chicas, 0) == 5, "siete corredores chicos valen por dos obras")
 
 
 func _limites() -> void:
@@ -95,7 +143,7 @@ func _limites() -> void:
 	m.estado.indicadores["capital"] = 0.0
 	_check(l.verificar(plan)["razon"] == "linea_sin_capital", "sin capital no")
 	_llenar(m)
-	_check(l.verificar({"modo": "metro", "est": PackedVector2Array([Vector2(.5, .5), Vector2(.501, .5)])})["razon"] == "linea_estaciones_juntas", "dos estaciones juntas no")
+	_check(l.verificar({"modo": "metro", "est": PackedVector2Array([Vector2(.5, .5), Vector2(.501, .5), Vector2(.55, .5)])})["razon"] == "linea_estaciones_juntas", "dos estaciones juntas no")
 	_check(l.verificar({"modo": "nave", "est": est})["razon"] == "linea_invalida", "un modo que no existe no")
 	_check(l.verificar({"modo": "metro", "est": est, "linea": "P9"})["razon"] == "linea_invalida", "ampliar una línea que no existe no")
 	var primero := l.estudiar(plan)

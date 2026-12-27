@@ -94,6 +94,11 @@ func demanda() -> Dictionary:
 	return _crudo.get("demanda", {})
 
 
+func calles() -> Dictionary:
+	## Red de calles mayores para trazar líneas libres (data/geo/calles_santiago.json); {} si los datos no la traen.
+	return _crudo.get("calles", {})
+
+
 func nodo_cercano(p: Vector2) -> String:
 	## Id del nodo del grafo más cercano a un punto del mapa.
 	var mejor := ""
@@ -182,57 +187,6 @@ func ruta(origen: String, destino: String) -> Array[String]:
 		if cur == origen:
 			break
 		cur = String(prev[cur])
-	return camino
-
-
-func cercanos(p: Vector2, escala: Vector2, radio: float) -> Dictionary:
-	## Nodos a menos de `radio` del punto: {id: distancia}. `escala` lleva el plano a la unidad del radio.
-	var res := {}
-	for id in orden:
-		var d := ((pos[id] as Vector2 - p) * escala).length()
-		if d <= radio:
-			res[id] = d
-	return res
-
-
-func ruta_entre(inicios: Dictionary, fines: Dictionary, tope: float) -> Array[String]:
-	## Camino más barato (longitud × índice de costo) entre dos grupos de nodos, cada uno con su costo de llegada; [] si pasa de `tope`.
-	## A diferencia de `ruta`, no busca más allá del tope: con estaciones cercanas mira solo unas cuadras.
-	var dist: Dictionary = {}
-	var prev: Dictionary = {}
-	var hecho: Dictionary = {}
-	var cola: Array = []
-	var seq := 0
-	for id in inicios:
-		dist[id] = float(inicios[id])
-		seq += 1
-		_push(cola, [dist[id], seq, id])
-	var mejor := tope
-	var final := ""
-	while not cola.is_empty():
-		var it := _pop(cola)
-		var u: String = it[2]
-		if float(it[0]) >= mejor:
-			break
-		if hecho.has(u):
-			continue
-		hecho[u] = true
-		if fines.has(u) and float(it[0]) + float(fines[u]) < mejor:
-			mejor = float(it[0]) + float(fines[u])
-			final = u
-		for e in ady[u]:
-			var v: String = e["a"]
-			var alt := float(dist[u]) + float(e["longitud"]) * float(e["costo_mult"])
-			if alt < float(dist.get(v, INF)) and alt < mejor:
-				dist[v] = alt
-				prev[v] = u
-				seq += 1
-				_push(cola, [alt, seq, v])
-	var camino: Array[String] = []
-	var cur := final
-	while cur != "":
-		camino.push_front(cur)
-		cur = String(prev.get(cur, ""))
 	return camino
 
 
