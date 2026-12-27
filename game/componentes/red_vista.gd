@@ -101,8 +101,11 @@ func _separar(ls: Array) -> void:
 			var ruta := PackedVector2Array()
 			for j in range(camino.size()):
 				camino[j] += corre[j]
-				ruta.append(Vector2(camino[j].x, camino[j].z))
-			l["ruta"] = ruta.slice(puntas.x, puntas.y + 1)  # termina en sus estaciones, sin un cabo suelto
+				var q := Vector2(camino[j].x, camino[j].z)
+				if j < puntas.x or j > puntas.y or (not ruta.is_empty() and ruta[-1].distance_to(q) < paso * 0.6 and j < puntas.y):
+					continue  # termina en sus estaciones, y sin los puntos que el corrimiento dejó amontonados (hacían un diente)
+				ruta.append(q)
+			l["ruta"] = ruta
 		_sembrar(celdas, camino, ancho)
 
 
