@@ -194,15 +194,23 @@ static func _dibujar(ci: Control, c: Dictionary) -> void:
 
 
 static func generar(padre: Node, motor: MotorTurno, datos: Dictionary) -> Image:
-	## Dibuja la imagen fuera de pantalla y la devuelve (corrutina: usar con await). Sin renderizador (modo headless) devuelve
-	## una imagen del tamaño correcto con el color de fondo.
+	## La imagen del final del periodo (corrutina: usar con await).
+	return await pintar(padre, armar(contenido(motor, datos)))
+
+
+static func pintar(padre: Node, lienzo: Control, escala: float = 1.0) -> Image:
+	## Dibuja `lienzo` fuera de pantalla y lo devuelve como imagen de TAM (corrutina: usar con await). `escala`: el lienzo mide TAM / escala
+	## y se dibuja agrandado, con la letra nítida. Sin renderizador (modo headless) devuelve una imagen del tamaño correcto con el color de fondo.
 	var vp := SubViewport.new()
 	vp.size = TAM
+	if escala != 1.0:
+		vp.size_2d_override = Vector2i(Vector2(TAM) / escala)
+		vp.size_2d_override_stretch = true
 	vp.disable_3d = true
 	vp.transparent_bg = false
 	vp.gui_disable_input = true
 	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	vp.add_child(armar(contenido(motor, datos)))
+	vp.add_child(lienzo)
 	padre.add_child(vp)
 	var arbol := padre.get_tree()
 	await arbol.process_frame  # los contenedores se ordenan antes de dibujar
@@ -221,8 +229,8 @@ static func generar(padre: Node, motor: MotorTurno, datos: Dictionary) -> Image:
 	return img
 
 
-static func nombre_archivo() -> String:
-	return "mis_anos_en_la_moneda_%s.png" % Time.get_datetime_string_from_system(false).replace(":", "-").replace("T", "_")
+static func nombre_archivo(base: String = "mis_anos_en_la_moneda") -> String:
+	return base + "_%s.png" % Time.get_datetime_string_from_system(false).replace(":", "-").replace("T", "_")
 
 
 static func guardar_en(img: Image, carpeta: String, nombre: String) -> String:
@@ -233,10 +241,10 @@ static func guardar_en(img: Image, carpeta: String, nombre: String) -> String:
 	return ruta if img.save_png(ruta) == OK else ""
 
 
-static func guardar(img: Image, avisar: Callable) -> void:
+static func guardar(img: Image, avisar: Callable, base: String = "mis_anos_en_la_moneda") -> void:
 	## «Guardar imagen» según la plataforma: web, descarga del navegador; Windows, diálogo del sistema; si no, la carpeta Imágenes
 	## o, como último recurso, la carpeta del juego (user://imagenes).
-	var nombre := nombre_archivo()
+	var nombre := nombre_archivo(base)
 	if OS.has_feature("web"):
 		JavaScriptBridge.download_buffer(img.save_png_to_buffer(), nombre, "image/png")
 		avisar.call(Idioma.t("Imagen descargada: búscala en las descargas del navegador."))

@@ -20886,3 +20886,69 @@ msgstr "Transition with support"
 
 msgid "Termina el gobierno de Aylwin (1990-1994) con al menos 50 puntos de aprobación."
 msgstr "Finish Aylwin's government (1990-1994) with at least 50 approval points."
+
+msgid "MI RED DE TRANSPORTE"
+msgstr "MY TRANSPORT NETWORK"
+
+msgid "Santiago, %s"
+msgstr "Santiago, %s"
+
+msgid "línea"
+msgstr "line"
+
+msgid "líneas"
+msgstr "lines"
+
+msgid "estaciones"
+msgstr "stations"
+
+msgid "km en Santiago"
+msgstr "km in Santiago"
+
+msgid "ya abiertas"
+msgstr "already open"
+
+msgid "Ver cómo creció"
+msgstr "See how it grew"
+
+msgid "Hoy, %s"
+msgstr "Today, %s"
+
+msgid "La red al empezar tu gobierno"
+msgstr "The network when your government began"
+
+msgid "Momento de la red"
+msgstr "Moment of the network"
+
+msgid "Tu red  ›"
+msgstr "Your network  ›"
+
+msgid "Trenes de EFE  ›"
+msgstr "EFE trains  ›"
+
+msgid "Ver tu red y cómo creció"
+msgstr "See your network and how it grew"
+
+msgid "abierto el primer tramo"
+msgstr "first section open"
+
+msgid "%s: aprobada"
+msgstr "%s: approved"
+
+msgid "%s abre su primer tramo"
+msgstr "%s opens its first section"
+
+msgid "%s abre completa"
+msgstr "%s opens in full"
+
+msgid "Abre la Línea %s"
+msgstr "Line %s opens"
+
+msgid "Mis Años en La Moneda · red ficticia de una partida, trazos esquemáticos"
+msgstr "Mis Años en La Moneda · fictional network from a game, schematic drawing"
+
+msgid "mapa base © colaboradores de OpenStreetMap"
+msgstr "base map © OpenStreetMap contributors"
+
+msgid "GRAN SANTIAGO"
+msgstr "GREATER SANTIAGO"

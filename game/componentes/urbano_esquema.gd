@@ -27,7 +27,7 @@ static func _octilineal(a: Vector2, b: Vector2) -> PackedVector2Array:
 static func preparar(tam: Vector2, margen: Vector2, propias: Array) -> Dictionary:
 	var clave := "%d,%d,%d,%d,%d,%s" % [int(tam.x), int(tam.y), int(margen.x), int(margen.y), propias.size(), UrbanoBase.fecha_iso]
 	for ln in propias:
-		clave += "|%s%d" % [ln["id"], (ln["estaciones"] as Array).size()]
+		clave += "|%s%d%s" % [ln["id"], (ln["estaciones"] as Array).size(), ln["estado"]]
 	if clave == _clave:
 		return _cache
 	var d := UrbanoBase.datos()

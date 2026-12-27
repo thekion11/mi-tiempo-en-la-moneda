@@ -1,0 +1,231 @@
+class_name PantallaRed
+extends RefCounted
+## «Tu red»: el plano de tu Metro para guardar como imagen y la película de cómo creció (idea 3 de «Prepara las cinco», dueño,
+## 26-dic-2026). Se abre desde el mapa urbano y desde la pantalla final. Solo presentación: lee la partida y no la cambia.
+
+const PASO_S := 1.1  # segundos por hito de la película (cifra de interfaz)
+
+
+static func hay(motor: MotorTurno) -> bool:
+	return not motor.estado.lineas_jugador.is_empty()
+
+
+static func cifras(motor: MotorTurno) -> Array:
+	## [[valor, rótulo]] de tus líneas: líneas, estaciones, kilómetros y cuántas ya abrieron.
+	var est := 0
+	var largo := 0.0
+	var abiertas := 0
+	for ln in motor.estado.lineas_jugador:
+		est += (ln["estaciones"] as Array).size()
+		largo += RedCrecimiento.km(ln)
+		abiertas += 1 if String(ln["estado"]) == "operativa" else 0
+	var n := motor.estado.lineas_jugador.size()
+	return [[str(n), Idioma.t("línea") if n == 1 else Idioma.t("líneas")], [str(est), Idioma.t("estaciones")], [Tema.num(snappedf(largo, 0.1)), Idioma.t("km en Santiago")],
+			[Idioma.t("%d de %d") % [abiertas, n], Idioma.t("ya abiertas")]]
+
+
+static func _fila_cifras(motor: MotorTurno, tam: int) -> Control:
+	var g := HFlowContainer.new()
+	g.add_theme_constant_override("h_separation", 18)
+	for par in cifras(motor):
+		var v := VBoxContainer.new()
+		v.add_theme_constant_override("separation", -3)
+		v.add_child(_txt(String(par[0]), tam, Tema.TINTA, Tema.fuente_titulo()))
+		v.add_child(_txt(String(par[1]), roundi(tam * 0.5), Tema.GRIS_CLARO, Tema.fuente_texto(600)))
+		g.add_child(v)
+	return g
+
+
+static func _txt(t: String, tam: int, color: Color, fuente: Font) -> Label:
+	var l := Label.new()  # tamaño fijo: la imagen no sigue «Texto grande»
+	l.text = t
+	l.add_theme_font_override("font", fuente)
+	l.add_theme_font_size_override("font_size", tam)
+	l.add_theme_color_override("font_color", color)
+	return l
+
+
+static func lienzo(motor: MotorTurno) -> Control:
+	## La imagen para compartir, en 540 × 675 (ImagenFinal.pintar la agranda al doble): título, plano, cifras, hitos y pie.
+	var dia := RedCrecimiento.hoy(motor)
+	var marcas := RedCrecimiento.hitos(motor)
+	var raiz := ColorRect.new()
+	raiz.color = RedVista.PAPEL
+	raiz.size = Vector2(ImagenFinal.TAM) * 0.5
+	var col := VBoxContainer.new()
+	col.set_anchors_preset(Control.PRESET_FULL_RECT)
+	col.offset_left = 24.0
+	col.offset_right = -24.0
+	col.offset_top = 18.0
+	col.offset_bottom = -14.0
+	col.add_theme_constant_override("separation", 6)
+	raiz.add_child(col)
+	col.add_child(_txt(Idioma.t("MI RED DE TRANSPORTE"), 25, Tema.TINTA, Tema.fuente_titulo()))
+	col.add_child(_txt(Idioma.t("Santiago, %s") % Hitos.fecha_corta(RedCrecimiento.iso(motor, dia)), 12, Tema.GRIS_CLARO, Tema.fuente_texto(600)))
+	var plano := RedVista.new()
+	plano.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	plano.poner(RedCrecimiento.lineas(motor, dia, marcas), RedCrecimiento.iso(motor, dia))
+	col.add_child(plano)
+	col.add_child(_fila_cifras(motor, 24))
+	var ultimos := marcas.filter(func(h: Dictionary) -> bool: return String(h["tipo"]) != "real")
+	for h in ultimos.slice(maxi(0, ultimos.size() - 4)):  # los cuatro últimos: caben sin achicar el plano
+		var l := _txt("%s · %s" % [Hitos.fecha_corta(String(h["iso"])), RedCrecimiento.texto(h)], 11, Tema.TINTA, Tema.fuente_texto(500))
+		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		l.clip_text = true
+		col.add_child(l)
+	var pie := _txt(Idioma.t("Mis Años en La Moneda · red ficticia de una partida, trazos esquemáticos") + "\n" + ReporteFallo.URL_ITCH.trim_prefix("https://")
+			+ " · " + Idioma.t("mapa base © colaboradores de OpenStreetMap"), 9, Tema.GRIS_CLARO, Tema.fuente_texto(500))
+	pie.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(pie)
+	return raiz
+
+
+static func _lista(motor: MotorTurno) -> Control:
+	## Tus líneas, una por fila: ficha con su número, nombre, estaciones y cómo va.
+	var v := VBoxContainer.new()
+	v.name = "Lineas"
+	v.add_theme_constant_override("separation", 6)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var tramos := {}
+	for o in motor.estado.obras_en_curso:
+		if o.has("tramo"):
+			tramos[String(o.get("linea", ""))] = true
+	for ln in motor.estado.lineas_jugador:
+		var id := String(ln["id"])
+		var fila := HBoxContainer.new()
+		fila.add_theme_constant_override("separation", 10)
+		var ficha := PanelContainer.new()
+		ficha.custom_minimum_size = Vector2(34, 28)
+		ficha.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		ficha.add_theme_stylebox_override("panel", Tema.caja(RedVista.color_de(ln), 8))
+		var num := Tema.etiqueta_corta(id, 12, UrbanoBase.tinta_sobre(id), true)
+		num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		ficha.add_child(num)
+		fila.add_child(ficha)
+		var t := VBoxContainer.new()
+		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		t.add_theme_constant_override("separation", 0)
+		t.add_child(Tema.etiqueta(Idioma.t(String(ln["nombre"])), 13, Tema.TINTA, false, 700))
+		var como := "abierta" if String(ln["estado"]) == "operativa" else ("abierto el primer tramo" if tramos.has(id) else "en construcción")
+		t.add_child(Tema.etiqueta(Idioma.t("%d estaciones · %s") % [(ln["estaciones"] as Array).size(), Idioma.t(como)], 11, Tema.GRIS_CLARO))
+		fila.add_child(t)
+		v.add_child(fila)
+	return v
+
+
+static func boton_guardar(padre: Node, motor: MotorTurno, avisar: Callable) -> Button:
+	var b := Tema.boton("Guardar imagen", Tema.TINTA, Tema.TEXTO, 14, 48)
+	b.name = "GuardarRed"
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.pressed.connect(func() -> void:
+		b.disabled = true
+		var img: Image = await ImagenFinal.pintar(padre, lienzo(motor), 2.0)
+		ImagenFinal.guardar(img, avisar, "mi_red_de_transporte")
+		if is_instance_valid(b):
+			b.disabled = false)
+	return b
+
+
+static func crear(motor: MotorTurno) -> Control:
+	var capa := ColorRect.new()
+	capa.name = "PantallaRed"
+	capa.color = Tema.FONDO_CLARO
+	capa.set_anchors_preset(Control.PRESET_FULL_RECT)
+	capa.mouse_filter = Control.MOUSE_FILTER_STOP
+	var col := VBoxContainer.new()
+	col.set_anchors_preset(Control.PRESET_FULL_RECT)
+	col.offset_left = 16.0
+	col.offset_right = -16.0
+	col.offset_top = Tema.margen_superior() + 8.0
+	col.offset_bottom = -12.0 - Tema.margen_inferior()
+	col.add_theme_constant_override("separation", 10)
+	capa.add_child(col)
+	var cab := HBoxContainer.new()
+	var tit := VBoxContainer.new()
+	tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tit.add_theme_constant_override("separation", -2)
+	tit.add_child(Tema.etiqueta_corta("GRAN SANTIAGO", 10, Tema.GRIS_CLARO, false, 700))
+	tit.add_child(Tema.etiqueta_corta("Tu red", 26, Tema.TINTA, true))
+	cab.add_child(tit)
+	var volver := Tema.boton("Volver", Color.WHITE, Tema.TINTA, 13, 44)
+	for e in ["normal", "hover", "pressed"]:
+		volver.add_theme_stylebox_override(e, Tema.caja(Color.WHITE, 12, Tema.TINTA, 2))
+	volver.pressed.connect(capa.queue_free)
+	cab.add_child(volver)
+	col.add_child(cab)
+	var marco := PanelContainer.new()
+	marco.add_theme_stylebox_override("panel", Tema.caja(RedVista.PAPEL, 16, Tema.BORDE_CLARO, 1))
+	marco.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var plano := RedVista.new()
+	plano.name = "Plano"
+	plano.custom_minimum_size = Vector2(0, 220)
+	marco.add_child(plano)
+	var horizontal := Disposicion.activa()
+	var der: BoxContainer = col  # teléfono: todo en una columna; escritorio: el plano grande y los mandos a la derecha
+	if horizontal:
+		var cuerpo := HBoxContainer.new()
+		cuerpo.add_theme_constant_override("separation", 16)
+		cuerpo.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		marco.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		cuerpo.add_child(marco)
+		der = VBoxContainer.new()
+		der.custom_minimum_size = Vector2(360, 0)
+		der.add_theme_constant_override("separation", 12)
+		cuerpo.add_child(der)
+		col.add_child(cuerpo)
+	else:
+		col.add_child(marco)
+	der.add_child(_fila_cifras(motor, 20))
+	var marcas := RedCrecimiento.hitos(motor)
+	var hoy := RedCrecimiento.hoy(motor)
+	var momento := Tema.etiqueta("", 13, Tema.TINTA, false, 600)
+	momento.name = "Momento"
+	momento.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	momento.custom_minimum_size = Vector2(0, 40)
+	der.add_child(momento)
+	var ir := func(i: int) -> void:  # hito i (0 = antes de la primera línea; el último, hoy)
+		var ultimo := i >= marcas.size()
+		var dia: int = hoy if ultimo else (int(marcas[i]["dia"]) if i >= 0 else -1)
+		plano.poner(RedCrecimiento.lineas(motor, dia, marcas), RedCrecimiento.iso(motor, dia))
+		momento.text = (Idioma.t("Hoy, %s") % Hitos.fecha_corta(RedCrecimiento.iso(motor, hoy))) if ultimo \
+				else (Idioma.t("La red al empezar tu gobierno") if i < 0 else "%s · %s" % [Hitos.fecha_corta(String(marcas[i]["iso"])), RedCrecimiento.texto(marcas[i])])
+	var barra := HSlider.new()
+	barra.name = "Tiempo"
+	barra.min_value = -1.0
+	barra.max_value = float(marcas.size())
+	barra.step = 1.0
+	barra.value = barra.max_value
+	barra.custom_minimum_size = Vector2(0, 32)
+	barra.value_changed.connect(func(v: float) -> void: ir.call(int(v)))
+	barra.accessibility_name = Idioma.t("Momento de la red")
+	der.add_child(barra)
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 10)
+	var ver := Tema.boton("Ver cómo creció", Tema.ORO, Tema.TINTA, 14, 48)
+	ver.name = "VerCrecer"
+	ver.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var reloj := Timer.new()
+	reloj.wait_time = PASO_S
+	reloj.timeout.connect(func() -> void:
+		barra.value += 1.0
+		if barra.value >= barra.max_value:
+			reloj.stop())
+	capa.add_child(reloj)
+	ver.pressed.connect(func() -> void:
+		barra.value = barra.min_value
+		reloj.start())
+	barra.drag_started.connect(reloj.stop)
+	fila.add_child(ver)
+	var aviso := Toast.new()
+	fila.add_child(boton_guardar(capa, motor, aviso.mostrar))
+	der.add_child(fila)
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.custom_minimum_size = Vector2(0, minf(120.0, 46.0 * float(motor.estado.lineas_jugador.size())))
+	if horizontal:
+		sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.add_child(_lista(motor))
+	der.add_child(sc)
+	capa.add_child(aviso)
+	ir.call(marcas.size())
+	return Tapa.cubrir(capa)

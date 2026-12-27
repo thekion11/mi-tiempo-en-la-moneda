@@ -2852,3 +2852,12 @@ Revisión, segunda mejora de la tercera evaluación («difícil castiga demasiad
 - **Por qué esas palancas:** los gobiernos que caían tenían menos capital (21,8 frente a 30), el doble de crisis de gabinete y de renuncias, y aprobaban menos leyes. Bajar solo las crisis o solo los choques dejaba al legislador en 6 a 8 caídas; lo movió el Congreso menos duro junto con el capital.
 - **Difícil sigue siendo más difícil que normal** en aprobación media para los ocho estilos, pero para los estilos que usan todo la distancia queda corta: «sistemas» 66,7 contra 68,9, experto 64,1 contra 67,9. Lo vuelve a mirar la cuarta medición.
 - **Archivos generados:** cambia `muestras/partida_anio3.json`; las huellas de oro (normal) no cambian. Ningún tope cambió.
+
+## Tu red: el mapa para compartir (26-dic-2026)
+
+Primera de las cinco ideas de metro que eligió el dueño («Prepara las cinco», 26-dic-2026; antes: «la idea es que esto eleve mucho al juego, para los apasionados del transporte público y poder personalizar mucho más las líneas y sentir tu avance con las inauguraciones»). Rama propia, sin unir hasta su sí.
+
+- **Qué se agrega:** «Tu red», desde el mapa urbano (cuando ya creaste una línea) y desde la pantalla final. Muestra el plano esquemático de la red con tus líneas destacadas y el nombre de todas sus estaciones, cuántas líneas, estaciones y kilómetros sumaste, y una barra de tiempo con «Ver cómo creció»: cada línea aparece punteada al aprobarse, abre su primer tramo y se completa en su fecha. «Guardar imagen» deja un PNG de 1080 × 1350.
+- **De dónde sale:** los hitos se leen del registro de acciones que ya existe (`game/componentes/red_crecimiento.gd`); el estado solo suma `periodos_registro` (dónde empieza cada periodo en el registro), que se rearma al reproducir (`sim/reloj_periodos.gd`): las partidas viejas funcionan y no cambia ningún resultado. Antes de eso, las fechas se corrían meses al pasar a la oposición y a otra campaña. Las líneas reales en construcción que abren durante la partida también son hitos.
+- **Honestidad:** la imagen dice que es la red ficticia de una partida y que el trazo es esquemático, y cita a OpenStreetMap. Los kilómetros son solo los dibujados dentro de Santiago (el tren a Valparaíso sigue más allá del plano).
+- **Archivos:** `game/pantallas/pantalla_red.gd`, `game/componentes/red_vista.gd`, `game/componentes/red_crecimiento.gd`; `ImagenFinal.pintar` y `guardar` quedan compartidas con la imagen del final. Prueba: `tests/test_red_compartir.gd`; capturas: `tests/captura_red.gd`.
