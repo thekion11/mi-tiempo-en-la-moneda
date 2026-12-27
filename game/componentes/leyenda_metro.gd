@@ -80,7 +80,9 @@ func _ready() -> void:
 	var futuras: Array[String] = []
 	for l in UrbanoBase.datos().get("metro", []):
 		if bool(l.get("futuro", false)):
-			futuras.append("%s %s (%s)" % [l["id"], Idioma.t("abierta") if UrbanoBase.abierta(l) else Idioma.t(String(l["estado"])), String(l["apertura"])])
+			var ap := String(UrbanoBase.aperturas.get(String(l["id"]), l["apertura_fecha"]))  # la carta «Acelerar» la adelanta en esta partida
+			var cuando := String(l["apertura"]) if ap == String(l["apertura_fecha"]) else Idioma.t("adelantada a %s") % Hitos.fecha_corta(ap)
+			futuras.append("%s %s (%s)" % [l["id"], Idioma.t("abierta") if UrbanoBase.abierta(l) else Idioma.t(String(l["estado"])), cuando])
 	if not futuras.is_empty():
 		var detalle := Tema.etiqueta(" · ".join(futuras), 10, Tema.TEXTO_SUAVE if oscuro else Tema.GRIS_CLARO, false, 600)
 		if compacta:  # bajo el mapa urbano: una línea corta que se despliega (las tres frases largas ocupaban tres filas)
@@ -88,7 +90,7 @@ func _ready() -> void:
 		destino.add_child(detalle)
 	var propias: Array[String] = []  # estado de las líneas creadas por el jugador, en una sola fila: con varias líneas y letra grande, una fila por línea empujaba la pantalla fuera del alto
 	for ln in UrbanoBase.propias:
-		propias.append("%s %s" % [ln["id"], tr("operativa") if ln["estado"] == "operativa" else tr("en construcción")])
+		propias.append("%s %s" % [ln["id"], tr("operativa") if ln["estado"] == "operativa" else (tr("con su primer tramo abierto") if UrbanoBase.por_tramo.has(String(ln["id"])) else tr("en construcción"))])
 	if not propias.is_empty():
 		var et := Tema.etiqueta_corta(tr("Tus líneas: ") + " · ".join(propias), 10, Tema.TEXTO_SUAVE if oscuro else Tema.GRIS_CLARO, false, 600)
 		et.clip_text = true
@@ -103,7 +105,7 @@ func _nota_plegable(detalle: Label) -> Button:
 	var cortas: Array[String] = []
 	for l in UrbanoBase.datos().get("metro", []):
 		if bool(l.get("futuro", false)) and not UrbanoBase.abierta(l):
-			cortas.append("%s (%s)" % [l["id"], String(l["apertura_fecha"]).left(4)])
+			cortas.append("%s (%s)" % [l["id"], String(UrbanoBase.aperturas.get(String(l["id"]), l["apertura_fecha"])).left(4)])
 	var b := Button.new()
 	b.name = "NotaObrasMetro"
 	b.flat = true
