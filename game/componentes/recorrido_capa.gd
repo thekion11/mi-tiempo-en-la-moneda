@@ -8,6 +8,7 @@ const MARGEN := 10.0
 const TAM_ESTACION := 12
 const TAM_COMBINA := 11
 const TAM_COMUNA := 12
+const TAM_CALLE := 10
 const TAM_TITULO := 19
 const TAM_SUBTITULO := 13
 const TAM_FICHA := 12
@@ -89,6 +90,9 @@ func _draw() -> void:
 		if r["visible"] and r["tipo"] in ["linea", "previa"]:
 			_linea(f, r, zona)
 	for r in mapa.rotulos:
+		if r["visible"] and r["tipo"] == "calle":
+			_calle(f, r, zona)
+	for r in mapa.rotulos:
 		if r["visible"] and r["tipo"] == "comuna":
 			var p := _local(r["p"])
 			var w := f.get_string_size(r["texto"], HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_COMUNA).x
@@ -153,6 +157,30 @@ func _linea(f: Font, r: Dictionary, zona: Rect2) -> void:
 		return
 	_insignia(f, rc.position, texto, r["color"])
 	_ocupado.append(rc)
+
+
+func _calle(f: Font, r: Dictionary, zona: Rect2) -> void:
+	## Nombre de una avenida escrito a lo largo de ella, siempre legible (nunca cabeza abajo), si no tapa otro letrero.
+	var p := _local(r["p"])
+	var q := _local(r["q"])
+	if p == Vector2.INF or q == Vector2.INF or not zona.has_point(p):
+		return
+	var ang := (q - p).angle()
+	if ang > PI * 0.5:
+		ang -= PI
+	elif ang < -PI * 0.5:
+		ang += PI
+	var texto: String = r["texto"]
+	var w := f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_CALLE).x
+	var eje := Vector2.from_angle(ang)
+	var caja := Rect2(p, Vector2.ZERO).expand(p + eje * w * 0.5 + Vector2(0, TAM_CALLE)).expand(p - eje * w * 0.5 - Vector2(0, TAM_CALLE))
+	if not zona.encloses(caja) or not _libre(caja):
+		return
+	draw_set_transform(p, ang)
+	draw_string_outline(f, Vector2(-w * 0.5, TAM_CALLE * 0.35), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_CALLE, 4, Color(Tema.CREMA, 0.9))
+	draw_string(f, Vector2(-w * 0.5, TAM_CALLE * 0.35), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_CALLE, Tema.GRIS_CLARO)
+	draw_set_transform(Vector2.ZERO)
+	_ocupado.append(caja)
 
 
 func _titulo(f: Font) -> float:

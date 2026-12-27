@@ -1,0 +1,583 @@
+{
+ "atribucion": "© colaboradores de OpenStreetMap (ODbL)",
+ "fecha": "2026-12-26",
+ "via": "overpass.ch, búsqueda por nombre",
+ "bbox": [
+  -70.8,
+  -33.57,
+  -70.52,
+  -33.38
+ ],
+ "calles": [
+  {
+   "n": "Avenida Independencia",
+   "puntos": [
+    {
+     "lat": -33.4316563,
+     "lon": -70.6529576,
+     "p": [
+      0.52515,
+      0.27188
+     ],
+     "m_a_calle_del_juego": 1.3,
+     "clase": 2
+    },
+    {
+     "lat": -33.4257612,
+     "lon": -70.6545063,
+     "p": [
+      0.51962,
+      0.24085
+     ],
+     "m_a_calle_del_juego": 0.5,
+     "clase": 4
+    },
+    {
+     "lat": -33.3986896,
+     "lon": -70.6687383,
+     "p": [
+      0.46879,
+      0.09837
+     ],
+     "m_a_calle_del_juego": 2.8,
+     "clase": 2
+    },
+    {
+     "lat": -33.3928182,
+     "lon": -70.6738218,
+     "p": [
+      0.45064,
+      0.06746
+     ],
+     "m_a_calle_del_juego": 0.8,
+     "clase": 2
+    },
+    {
+     "lat": -33.3812926,
+     "lon": -70.6827502,
+     "p": [
+      0.41875,
+      0.0068
+     ],
+     "m_a_calle_del_juego": 0.0,
+     "clase": 2
+    }
+   ]
+  },
+  {
+   "n": "Avenida Recoleta",
+   "puntos": [
+    {
+     "lat": -33.4224206,
+     "lon": -70.6449376,
+     "p": [
+      0.55379,
+      0.22327
+     ],
+     "m_a_calle_del_juego": 0.4,
+     "clase": 2
+    }
+   ]
+  },
+  {
+   "n": "Avenida La Paz",
+   "puntos": [
+    {
+     "lat": -33.4314217,
+     "lon": -70.6516884,
+     "p": [
+      0.52968,
+      0.27064
+     ],
+     "m_a_calle_del_juego": 0.5,
+     "clase": 2
+    },
+    {
+     "lat": -33.4231026,
+     "lon": -70.6510295,
+     "p": [
+      0.53204,
+      0.22686
+     ],
+     "m_a_calle_del_juego": 2.9,
+     "clase": 3
+    },
+    {
+     "lat": -33.4181935,
+     "lon": -70.6506727,
+     "p": [
+      0.53331,
+      0.20102
+     ],
+     "m_a_calle_del_juego": 0.4,
+     "clase": 4
+    }
+   ]
+  },
+  {
+   "n": "Avenida Fermín Vivaceta",
+   "puntos": [
+    {
+     "lat": -33.4275453,
+     "lon": -70.6608336,
+     "p": [
+      0.49702,
+      0.25024
+     ],
+     "m_a_calle_del_juego": 1.0,
+     "clase": 3
+    },
+    {
+     "lat": -33.3901302,
+     "lon": -70.6773535,
+     "p": [
+      0.43802,
+      0.05332
+     ],
+     "m_a_calle_del_juego": 2.1,
+     "clase": 3
+    }
+   ]
+  },
+  {
+   "n": "Avenida Dorsal",
+   "puntos": [
+    {
+     "lat": -33.4031646,
+     "lon": -70.6845153,
+     "p": [
+      0.41245,
+      0.12192
+     ],
+     "m_a_calle_del_juego": 3.5,
+     "clase": 2
+    },
+    {
+     "lat": -33.3988022,
+     "lon": -70.6720901,
+     "p": [
+      0.45682,
+      0.09896
+     ],
+     "m_a_calle_del_juego": 0.3,
+     "clase": 2
+    },
+    {
+     "lat": -33.3959134,
+     "lon": -70.6590532,
+     "p": [
+      0.50338,
+      0.08375
+     ],
+     "m_a_calle_del_juego": 0.2,
+     "clase": 2
+    },
+    {
+     "lat": -33.3980888,
+     "lon": -70.6383038,
+     "p": [
+      0.57749,
+      0.0952
+     ],
+     "m_a_calle_del_juego": 0.9,
+     "clase": 3
+    },
+    {
+     "lat": -33.400557,
+     "lon": -70.6308068,
+     "p": [
+      0.60426,
+      0.10819
+     ],
+     "m_a_calle_del_juego": 0.3,
+     "clase": 3
+    }
+   ]
+  },
+  {
+   "n": "Avenida Einstein",
+   "puntos": [
+    {
+     "lat": -33.4028529,
+     "lon": -70.6575912,
+     "p": [
+      0.5086,
+      0.12028
+     ],
+     "m_a_calle_del_juego": 0.4,
+     "clase": 3
+    },
+    {
+     "lat": -33.406422,
+     "lon": -70.6408321,
+     "p": [
+      0.56846,
+      0.13906
+     ],
+     "m_a_calle_del_juego": 1.3,
+     "clase": 4
+    }
+   ]
+  },
+  {
+   "n": "Avenida Santa María",
+   "puntos": [
+    {
+     "lat": -33.4344667,
+     "lon": -70.640749,
+     "p": [
+      0.56875,
+      0.28667
+     ],
+     "m_a_calle_del_juego": 0.4,
+     "clase": 2
+    },
+    {
+     "lat": -33.4313469,
+     "lon": -70.6263621,
+     "p": [
+      0.62014,
+      0.27025
+     ],
+     "m_a_calle_del_juego": 0.2,
+     "clase": 2
+    },
+    {
+     "lat": -33.4159736,
+     "lon": -70.6086009,
+     "p": [
+      0.68357,
+      0.18933
+     ],
+     "m_a_calle_del_juego": 0.8,
+     "clase": 4
+    },
+    {
+     "lat": -33.4095638,
+     "lon": -70.606114,
+     "p": [
+      0.69245,
+      0.1556
+     ],
+     "m_a_calle_del_juego": 0.0,
+     "clase": 2
+    }
+   ]
+  },
+  {
+   "n": "Avenida Libertador Bernardo O'Higgins",
+   "puntos": [
+    {
+     "lat": -33.4512708,
+     "lon": -70.6801375,
+     "p": [
+      0.42808,
+      0.37511
+     ],
+     "m_a_calle_del_juego": 5.3,
+     "clase": 2
+    }
+   ]
+  },
+  {
+   "n": "Avenida Vicuña Mackenna",
+   "puntos": [
+    {
+     "lat": -33.4443233,
+     "lon": -70.6330816,
+     "p": [
+      0.59614,
+      0.33854
+     ],
+     "m_a_calle_del_juego": 0.2,
+     "clase": 2
+    },
+    {
+     "lat": -33.4463948,
+     "lon": -70.6324616,
+     "p": [
+      0.59835,
+      0.34945
+     ],
+     "m_a_calle_del_juego": 0.0,
+     "clase": 2
+    },
+    {
+     "lat": -33.4582327,
+     "lon": -70.6289522,
+     "p": [
+      0.61088,
+      0.41175
+     ],
+     "m_a_calle_del_juego": 0.5,
+     "clase": 2
+    }
+   ]
+  },
+  {
+   "n": "Avenida Vicuña Mackenna Oriente",
+   "puntos": [
+    {
+     "lat": -33.5553567,
+     "lon": -70.5860867,
+     "p": [
+      0.76398,
+      0.92293
+     ],
+     "m_a_calle_del_juego": 0.5,
+     "clase": 2
+    }
+   ]
+  },
+  {
+   "n": "Avenida Providencia",
+   "puntos": [
+    {
+     "lat": -33.4367162,
+     "lon": -70.6328924,
+     "p": [
+      0.59681,
+      0.29851
+     ],
+     "m_a_calle_del_juego": 2.2,
+     "clase": 2
+    },
+    {
+     "lat": -33.4313296,
+     "lon": -70.6240652,
+     "p": [
+      0.62834,
+      0.27016
+     ],
+     "m_a_calle_del_juego": 0.0,
+     "clase": 2
+    }
+   ]
+  },
+  {
+   "n": "Avenida Irarrázaval",
+   "puntos": [
+    {
+     "lat": -33.4536235,
+     "lon": -70.6211998,
+     "p": [
+      0.63857,
+      0.38749
+     ],
+     "m_a_calle_del_juego": 0.9,
+     "clase": 2
+    }
+   ]
+  },
+  {
+   "n": "Avenida Américo Vespucio",
+   "puntos": [
+    {
+     "lat": -33.4696551,
+     "lon": -70.7609887,
+     "p": [
+      0.13933,
+      0.47187
+     ],
+     "m_a_calle_del_juego": 0.5,
+     "clase": 3
+    }
+   ]
+  },
+  {
+   "n": "Avenida Américo Vespucio Sur",
+   "puntos": [
+    {
+     "lat": -33.4149456,
+     "lon": -70.5841474,
+     "p": [
+      0.7709,
+      0.18392
+     ],
+     "m_a_calle_del_juego": 1.4,
+     "clase": 3
+    },
+    {
+     "lat": -33.4169976,
+     "lon": -70.5831163,
+     "p": [
+      0.77458,
+      0.19472
+     ],
+     "m_a_calle_del_juego": 0.6,
+     "clase": 2
+    }
+   ]
+  },
+  {
+   "n": "Avenida Américo Vespucio Norte",
+   "puntos": [
+    {
+     "lat": -33.4102594,
+     "lon": -70.5868351,
+     "p": [
+      0.7613,
+      0.15926
+     ],
+     "m_a_calle_del_juego": 0.3,
+     "clase": 2
+    },
+    {
+     "lat": -33.4138191,
+     "lon": -70.5847027,
+     "p": [
+      0.76892,
+      0.178
+     ],
+     "m_a_calle_del_juego": 0.4,
+     "clase": 3
+    }
+   ]
+  },
+  {
+   "n": "Avenida Apoquindo",
+   "puntos": [
+    {
+     "lat": -33.4122219,
+     "lon": -70.5792485,
+     "p": [
+      0.7884,
+      0.16959
+     ],
+     "m_a_calle_del_juego": 4.6,
+     "clase": 2
+    },
+    {
+     "lat": -33.414305,
+     "lon": -70.5832099,
+     "p": [
+      0.77425,
+      0.18055
+     ],
+     "m_a_calle_del_juego": 1.1,
+     "clase": 4
+    }
+   ]
+  },
+  {
+   "n": "Avenida Departamental",
+   "puntos": [
+    {
+     "lat": -33.5104006,
+     "lon": -70.5798287,
+     "p": [
+      0.78633,
+      0.68632
+     ],
+     "m_a_calle_del_juego": 0.3,
+     "clase": 3
+    },
+    {
+     "lat": -33.5103359,
+     "lon": -70.5896656,
+     "p": [
+      0.75119,
+      0.68598
+     ],
+     "m_a_calle_del_juego": 0.6,
+     "clase": 2
+    }
+   ]
+  },
+  {
+   "n": "Avenida Santa Rosa",
+   "puntos": [
+    {
+     "lat": -33.4549362,
+     "lon": -70.6437409,
+     "p": [
+      0.55807,
+      0.3944
+     ],
+     "m_a_calle_del_juego": 0.5,
+     "clase": 3
+    }
+   ]
+  },
+  {
+   "n": "Avenida Los Pajaritos",
+   "puntos": [
+    {
+     "lat": -33.4919203,
+     "lon": -70.7552398,
+     "p": [
+      0.15986,
+      0.58905
+     ],
+     "m_a_calle_del_juego": 0.2,
+     "clase": 2
+    }
+   ]
+  },
+  {
+   "n": "Gran Avenida José Miguel Carrera",
+   "puntos": [
+    {
+     "lat": -33.5301618,
+     "lon": -70.6623641,
+     "p": [
+      0.49156,
+      0.79033
+     ],
+     "m_a_calle_del_juego": 0.4,
+     "clase": 2
+    }
+   ]
+  },
+  {
+   "n": "Avenida Grecia",
+   "puntos": [
+    {
+     "lat": -33.4565363,
+     "lon": -70.6256979,
+     "p": [
+      0.62251,
+      0.40282
+     ],
+     "m_a_calle_del_juego": 0.1,
+     "clase": 2
+    }
+   ]
+  },
+  {
+   "n": "Avenida Domingo Santa María",
+   "puntos": [
+    {
+     "lat": -33.4145701,
+     "lon": -70.6748782,
+     "p": [
+      0.44686,
+      0.18195
+     ],
+     "m_a_calle_del_juego": 0.1,
+     "clase": 3
+    },
+    {
+     "lat": -33.4077418,
+     "lon": -70.6972113,
+     "p": [
+      0.3671,
+      0.14601
+     ],
+     "m_a_calle_del_juego": 1.8,
+     "clase": 3
+    },
+    {
+     "lat": -33.4052231,
+     "lon": -70.7126504,
+     "p": [
+      0.31196,
+      0.13275
+     ],
+     "m_a_calle_del_juego": 2.1,
+     "clase": 4
+    }
+   ]
+  }
+ ]
+}

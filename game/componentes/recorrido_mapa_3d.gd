@@ -76,6 +76,7 @@ func _construir(ventana: Rect2) -> void:
 				rio.append(_tramo(_pos(pl[i], 0.05), _pos(pl[i + 1], 0.05), 0.5 * _lod, 0.04))
 	_escena.add_child(_multi(rio, _material(Tema.CELESTE.lightened(0.35)), [], true))
 	_metro_existente(d)
+	_nombres_calles(d)
 	_distancia = maxf(ventana.size.x * REAL_W_M, ventana.size.y * REAL_H_M) / M_POR_U * 1.05
 
 
@@ -163,6 +164,33 @@ func _metro_existente(d: Dictionary) -> void:
 		var q := [(float(c[2]) - float(bb[0])) / (float(bb[2]) - float(bb[0])), (float(bb[3]) - float(c[1])) / (float(bb[3]) - float(bb[1]))]
 		if _en_ventana(q):
 			rotulos.append({"p": _pos(q, 0.0), "texto": String(c[0]).to_upper(), "tipo": "comuna", "color": Tema.GRIS_CLARO, "visible": true})
+
+
+func _nombres_calles(d: Dictionary) -> void:
+	## Nombres de avenidas (data/geo/nombres_calles.json, de OpenStreetMap por nombre, ODbL como el resto del mapa): cada punto se
+	## pega a la calle del juego más cercana y el letrero va a lo largo de ella (lo dibuja RecorridoCapa, sin tapar estaciones).
+	var crudo: Variant = Datos.leer_json("res://data/geo/nombres_calles.json")
+	if not crudo is Dictionary:
+		return
+	for c in crudo.get("calles", []):
+		var nombre := String(c["n"]).replace("Avenida Libertador Bernardo O'Higgins", "Alameda").replace("Avenida ", "Av. ")
+		for punto in c.get("puntos", []):
+			var q: Array = punto["p"]
+			if not _en_ventana(q):
+				continue
+			var mejor := INF
+			var dir := Vector2.RIGHT
+			for k in d.get("calles", []):
+				var pl: Array = k["p"]
+				for i in range(pl.size() - 1):
+					var a := Vector2(pl[i][0], pl[i][1])
+					var b := Vector2(pl[i + 1][0], pl[i + 1][1])
+					var dist := Geometry2D.get_closest_point_to_segment(Vector2(q[0], q[1]), a, b).distance_to(Vector2(q[0], q[1]))
+					if dist < mejor and a.distance_to(b) > 0.00005:
+						mejor = dist
+						dir = (b - a).normalized()
+			var p2 := [float(q[0]) + dir.x * 0.002, float(q[1]) + dir.y * 0.002]
+			rotulos.append({"p": _pos(q, 0.05), "q": _pos(p2, 0.05), "texto": nombre, "tipo": "calle", "color": Tema.GRIS_CLARO, "visible": true})
 
 
 func alta_calidad() -> void:
