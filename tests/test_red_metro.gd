@@ -161,26 +161,14 @@ func _guardado(d: Dictionary) -> void:
 
 func _replay(d: Dictionary) -> void:
 	## Una partida de verdad, sin tocar el estado a mano, con cambios de servicio y pedidos: se guarda y se reproduce idéntica; con entradas dañadas, carga igual.
-	var resp: Array[Dictionary] = []
-	for p in d["ideologia"]["preguntas"]:
-		resp.append(p["opciones"][1])
-	var m := Partida.crear(d, SEMILLA_REPLAY, GeneradorPartido.construir_partido("P", "P", "metropolitana", resp, d["ideologia"]))
-	var rng := RandomNumberGenerator.new()
-	rng.seed = SEMILLA_REPLAY
-	for _i in range(8):
-		Bots.jugar_turno(m, "codicioso", rng)
-		m.terminar_turno()
-	Bots.elegir(m, d, "codicioso", rng)
-	var mt := m.mod.metro
 	var hechas := {"servicio": 0, "trenes": 0}
-	while m.estado.etapa == "gobierno" and m.estado.turno_actual < 205:
-		for ln in m.estado.lineas_jugador:
+	var m := AyudaRed.partida_real(d, SEMILLA_REPLAY, 205, func(x: MotorTurno) -> void:
+		var mt := x.mod.metro
+		for ln in x.estado.lineas_jugador:
 			var id := String(ln["id"])
 			if mt.funciona(id):
 				hechas["trenes"] += 1 if bool(mt.decidir("trenes", id, "1")["ok"]) else 0
-				hechas["servicio"] += 1 if bool(mt.decidir("servicio", id, str(int(mt.estado(id)["i"]) * 2 + (0 if bool(mt.estado(id)["n"]) else 1)))["ok"]) else 0
-		Bots.jugar_turno(m, "codicioso", rng)
-		m.terminar_turno()
+				hechas["servicio"] += 1 if bool(mt.decidir("servicio", id, str(int(mt.estado(id)["i"]) * 2 + (0 if bool(mt.estado(id)["n"]) else 1)))["ok"]) else 0)
 	_check(int(hechas["servicio"]) > 0 and int(hechas["trenes"]) > 0, "la partida real toma decisiones de las dos clases (%s, semana %d, %d líneas)" % [hechas, m.estado.turno_actual, m.estado.lineas_jugador.size()])
 	var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(Datos.huella(d))))
 	_check(Partida.reproducir(d, g).estado.calcular_huella() == m.estado.calcular_huella(), "la partida se reproduce idéntica")

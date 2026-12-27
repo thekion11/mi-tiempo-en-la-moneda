@@ -32,3 +32,22 @@ static func avanzar(m: MotorTurno, semanas: int) -> void:
 		m.estado.turno_actual += 1
 		m.mod.metro.amanecer()
 		m.estado.dia_actual += m.estado.dias_por_turno
+
+
+static func partida_real(d: Dictionary, semilla: int, hasta: int, cada_semana: Callable) -> MotorTurno:
+	## Una partida jugada desde la campaña, sin tocar el estado a mano, para comprobar que se reproduce: `cada_semana` recibe el motor antes del bot.
+	var resp: Array[Dictionary] = []
+	for p in d["ideologia"]["preguntas"]:
+		resp.append(p["opciones"][1])
+	var m := Partida.crear(d, semilla, GeneradorPartido.construir_partido("P", "P", "metropolitana", resp, d["ideologia"]))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = semilla
+	for _i in range(8):
+		Bots.jugar_turno(m, "codicioso", rng)
+		m.terminar_turno()
+	Bots.elegir(m, d, "codicioso", rng)
+	while m.estado.etapa == "gobierno" and m.estado.turno_actual < hasta:
+		cada_semana.call(m)
+		Bots.jugar_turno(m, "codicioso", rng)
+		m.terminar_turno()
+	return m

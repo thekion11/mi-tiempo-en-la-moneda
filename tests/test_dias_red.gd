@@ -1,0 +1,155 @@
+extends SceneTree
+## Días difíciles en tus líneas (dueño, 26-dic-2026: «Prepara las cinco», idea 5): datos, llegada, cada opción, guardado y pantalla.
+
+var _fallos := 0
+
+
+func _check(c: bool, msg: String) -> void:
+	if not c:
+		_fallos += 1
+		print("FALLO DIAS RED: ", msg)
+
+
+func _init() -> void:
+	_correr.call_deferred()
+
+
+func _correr() -> void:
+	Idioma.aplicar("es")
+	var d := Datos.cargar_todo()
+	_datos(d)
+	_llegada(d)
+	_opciones(d)
+	_replay(d)
+	await _pantalla(d)
+	print("PRUEBA DE DÍAS DIFÍCILES SUPERADA" if _fallos == 0 else "PRUEBA DE DÍAS DIFÍCILES: %d fallos" % _fallos)
+	quit(0 if _fallos == 0 else 1)
+
+
+func _datos(d: Dictionary) -> void:
+	var dias: Dictionary = d["leyes"]["dias_red"]["dias"]
+	for id in dias:
+		var ops: Array = dias[id]["opciones"]
+		_check(ops.size() == 3, "%s tiene tres salidas" % id)
+		_check(ops.any(func(o: Dictionary) -> bool: return not o.has("reserva") and float(o.get("caja", 0.0)) >= 0.0), "%s tiene una salida sin gasto ni reserva" % id)
+		for o in ops:
+			var puede_mal: bool = o.has("prob_mal") or o.has("aguanta")
+			_check(o.has("bien") and puede_mal == o.has("mal") and puede_mal == o.has("ap_mal"), "%s: «%s» dice cómo sale" % [id, o["texto"]])
+	for v in ["tren", "tranvia", "bus"]:
+		for mes in range(1, 13):
+			var n := 0
+			for id in dias:
+				var x: Dictionary = dias[id]
+				if ((x["vehiculos"] as Array).is_empty() or (x["vehiculos"] as Array).has(v)) and (x["meses"] as Array).is_empty():
+					n += 1
+			_check(n > int(d["leyes"]["dias_red"]["reglas"]["sin_repetir"]), "%s en el mes %d: siempre queda un día posible (%d)" % [v, mes, n])
+
+
+func _forzar(m: MotorTurno, id: String, lin: String = "P1") -> void:
+	if not m.estado.extra.has(DiasRed.MODULO):
+		m.estado.extra[DiasRed.MODULO] = {"prox": 9999, "act": {}, "h": []}
+	m.estado.extra[DiasRed.MODULO]["act"] = {"id": id, "lin": lin, "sem": m.eventos.semana_abs(), "c": m.estado.ciclo}
+
+
+func _llegada(d: Dictionary) -> void:
+	var vacio := AyudaV2.gobierno(d, 3)
+	vacio.mod.dias_red.amanecer()
+	_check(not vacio.estado.extra.has(DiasRed.MODULO) and vacio.mod.dias_red.abierto().is_empty(), "sin líneas propias no deja rastro")
+	var m := AyudaRed.con_lineas(d, 5, 3, 60)
+	var llegan: Array[int] = []
+	for i in range(140):
+		m.estado.indicadores["aprobacion"] = 50.0
+		m.estado.indicadores["fiscal"] = 50.0
+		AyudaRed.avanzar(m, 1)
+		m.mod.dias_red.amanecer()
+		var a := m.mod.dias_red.abierto()
+		if not a.is_empty() and int(a["sem"]) == m.eventos.semana_abs():
+			llegan.append(int(a["sem"]))
+	_check(llegan.size() >= 4, "llegan varios días en tres años (%d)" % llegan.size())
+	for k in range(1, llegan.size()):
+		_check(llegan[k] - llegan[k - 1] >= int(d["leyes"]["dias_red"]["reglas"]["separacion_semanas"]), "separados (%d)" % (llegan[k] - llegan[k - 1]))
+	var h: Array = m.mod.dias_red.estado()["h"]
+	_check(h.all(func(x: Dictionary) -> bool: return int(x["op"]) == -1 and not bool(x["bien"])), "sin respuesta, sale mal")
+	for k in range(1, h.size()):
+		_check(h[k]["id"] != h[k - 1]["id"], "no se repite el mismo día seguido")
+
+
+func _opciones(d: Dictionary) -> void:
+	var m := AyudaRed.con_lineas(d, 6, 5, 130)
+	var dr := m.mod.dias_red
+	for id in d["leyes"]["dias_red"]["dias"]:
+		var x: Dictionary = d["leyes"]["dias_red"]["dias"][id]
+		var lin := "P5" if (x["vehiculos"] as Array).has("bus") else "P1"
+		for k in range(3):
+			for reserva in [0, 40]:
+				m.estado.indicadores["fiscal"] = 50.0
+				m.estado.indicadores["aprobacion"] = 50.0
+				_forzar(m, id, lin)
+				var s: Dictionary = m.estado.extra[RedMetro.MODULO][lin]
+				s["f"] = m.mod.metro.trenes_para(lin, int(s["i"])) + reserva
+				var p := dr.prever(k)
+				_check(bool(p["puede"]) or (reserva == 0 and String(p["razon"]) == "dia_red_sin_reserva"), "%s/%d se puede con reserva (%s)" % [id, k, p["razon"]])
+				var r := dr.decidir(k)
+				_check(bool(r["ok"]) == bool(p["puede"]), "%s/%d: lo previsto es lo que pasa" % [id, k])
+				if bool(r["ok"]):
+					_check(is_equal_approx(float(r["ap"]), float(p["ap"] if bool(r["bien"]) else p["ap_mal"])) and is_equal_approx(m.estado.ind("fiscal"), 50.0 + float(p["caja"])), "%s/%d aplica lo que dijo" % [id, k])
+					_check(dr.abierto().is_empty() and String(dr.decidir(k).get("razon", "")) == "dia_red_cerrado", "%s/%d se responde una vez" % [id, k])
+	# la noche ya abierta ahorra; una línea llena no aguanta; sin caja no se gasta
+	_forzar(m, "concierto")
+	(m.estado.extra[RedMetro.MODULO]["P1"] as Dictionary)["n"] = true
+	_check(is_zero_approx(float(dr.prever(0)["caja"])), "con horario nocturno, esperar el concierto no cuesta")
+	_forzar(m, "clasico")
+	(m.estado.extra[RedMetro.MODULO]["P1"] as Dictionary)["i"] = 0
+	_check(float(dr.prever(2)["ocupacion"]) > float(dr.prever(2)["aguanta"]) and not bool(dr.decidir(2)["bien"]), "una línea llena no aguanta el clásico")
+	_forzar(m, "falla_electrica")
+	m.estado.indicadores["fiscal"] = 0.0
+	_check(String(dr.decidir(0).get("razon", "")) == "fiscal_insuficiente" and bool(dr.prever(2)["puede"]), "sin caja queda la salida gratis")
+	for malo in [-1, 3, 99]:
+		_check(not bool(dr.decidir(malo)["ok"]), "opción %d no existe" % malo)
+	m.estado.ciclo += 1
+	_check(dr.abierto().is_empty(), "un día de otro gobierno no se responde ni se cobra")
+
+
+func _replay(d: Dictionary) -> void:
+	## Una partida de verdad con días respondidos y sin responder se reproduce idéntica; con entradas dañadas, carga igual.
+	var m := AyudaRed.partida_real(d, 14, 205, func(x: MotorTurno) -> void:
+		if x.estado.turno_actual % 2 == 0:
+			BotsSistemas.dia_red(x))
+	_check(not (m.mod.dias_red.estado().get("h", []) as Array).is_empty(), "la partida real tuvo días difíciles (semana %d)" % m.estado.turno_actual)
+	var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(Datos.huella(d))))
+	_check(Partida.reproducir(d, g).estado.calcular_huella() == m.estado.calcular_huella(), "la partida se reproduce idéntica")
+	for ent in g["entradas"]:
+		if String(ent.get("modulo", "")) == DiasRed.MODULO:
+			ent["b"] = "x"
+	_check(Partida.reproducir(d, g) != null, "con entradas dañadas la partida carga")
+
+
+func _pantalla(d: Dictionary) -> void:
+	var m := AyudaRed.con_lineas(d, 7, 2, 60)
+	for idioma in ["es", "en"]:
+		Idioma.aplicar(idioma)
+		for id in d["leyes"]["dias_red"]["dias"]:
+			m.estado.indicadores["fiscal"] = 50.0
+			_forzar(m, id)
+			_check(PanelDiaRed.titulo(m).contains("(P1)") and not PanelDiaRed.linea(m).is_empty(), "%s avisa" % id)
+			var dicho := [""]
+			var p := PanelDiaRed.crear(m, func(t: String) -> void: dicho[0] = t)
+			root.add_child(p)
+			await process_frame
+			for l in p.find_children("*", "Label", true, false):
+				_check(not (l as Label).text.contains("{") and not (l as Label).text.contains("%s"), "%s/%s deja una marca sin llenar: %s" % [id, idioma, (l as Label).text])
+			var hecho := false
+			for k in range(3):
+				var b: Button = p.find_child("Opcion%d" % k, true, false)
+				if not hecho and not b.disabled:
+					b.pressed.emit()
+					hecho = true
+			for i in range(30):
+				await process_frame
+			var fin: Button = p.find_child("Cerrar", true, false)
+			_check(fin != null and m.mod.dias_red.abierto().is_empty(), "%s se responde en la pantalla" % id)
+			if fin != null:
+				fin.pressed.emit()
+			await process_frame
+			_check(String(dicho[0]) != "", "%s cuenta cómo salió" % id)
+	Idioma.aplicar("es")

@@ -139,7 +139,10 @@ static func _como_va(padre: Control, motor: MotorTurno, ln: Dictionary, hoy: Dic
 		fila.add_child(c)
 	v.add_child(fila)
 	v.add_child(_barra(float(hoy["ocupacion"]), String(hoy["clave"])))
+	var dias := motor.mod.dias_red.historia(String(ln["id"]))
 	v.add_child(Tema.etiqueta(Idioma.t(String(NIVELES[hoy["clave"]])) + "." + (" " + _efecto(hoy) if motor.estado.etapa == "gobierno" else ""), 12, Tema.TINTA, false, 600))
+	if int(dias["total"]) > 0:
+		v.add_child(Tema.etiqueta(Idioma.t("Días difíciles: %d, y %d salieron bien.") % [int(dias["total"]), int(dias["bien"])], 11, Tema.GRIS_CLARO))
 	for x in s["ped"]:
 		if motor.estado.etapa != "gobierno":
 			v.add_child(Tema.etiqueta(Idioma.t("Quedaron en camino: %s. Llegan si vuelves a gobernar.") % vehiculos(motor, ln, int(x[1])), 11, Tema.GRIS_CLARO))

@@ -21126,3 +21126,81 @@ msgstr "Not enough treasury: you have %s."
 
 msgid "El color de cada estación dice qué tan llena va. Cifras ilustrativas."
 msgstr "Each station's color shows how full it is. Illustrative figures."
+
+msgid "%s. Hay que responder esta semana: toca «Tu red» en el mapa."
+msgstr "%s. You need to respond this week: tap “Your network” on the map."
+
+msgid "Una de tus líneas tiene un día difícil"
+msgstr "One of your lines is having a hard day"
+
+msgid "DÍA DIFÍCIL · LÍNEA %s"
+msgstr "HARD DAY · LINE %s"
+
+msgid "Hoy va al %s de ocupación en hora punta y tiene %s de reserva."
+msgstr "Today it is %s full at rush hour and has %s in reserve."
+
+msgid "Si no respondes esta semana, sale mal solo."
+msgstr "If you do not respond this week, it goes badly on its own."
+
+msgid "Decidir después"
+msgstr "Decide later"
+
+msgid "Cuesta %s de caja."
+msgstr "Costs %s of treasury."
+
+msgid "Ya abre de noche: no cuesta nada."
+msgstr "It already opens at night: it costs nothing."
+
+msgid "Necesita %d de reserva; tienes %d."
+msgstr "Needs %d in reserve; you have %d."
+
+msgid "Aprobación en su región: %s."
+msgstr "Approval in its region: %s."
+
+msgid "%s de que salga mal (%s)."
+msgstr "%s chance of going badly (%s)."
+
+msgid "La línea aguanta: sale bien hasta %s de ocupación."
+msgstr "The line can take it: it goes well up to %s full."
+
+msgid "La línea no aguanta: solo sale bien hasta %s de ocupación."
+msgstr "The line cannot take it: it only goes well up to %s full."
+
+msgid "Salió bien"
+msgstr "It went well"
+
+msgid "Salió mal"
+msgstr "It went badly"
+
+msgid "Caja: %s."
+msgstr "Treasury: %s."
+
+msgid "Los vehículos de reserva, una línea que no va llena y el horario nocturno te dan más salidas la próxima vez."
+msgstr "Reserve vehicles, a line that is not full and night service give you more options next time."
+
+msgid "Día difícil en tu red"
+msgstr "Hard day on your network"
+
+msgid "%s. Si no respondes esta semana, sale mal solo."
+msgstr "%s. If you do not respond this week, it goes badly on its own."
+
+msgid ". Mira cuántos vehículos de reserva quedan antes de elegir."
+msgstr ". Check how many reserve vehicles are left before you choose."
+
+msgid "Responder"
+msgstr "Respond"
+
+msgid "Qué pasó, tres salidas y lo que cuesta cada una."
+msgstr "What happened, three options and what each one costs."
+
+msgid "Días difíciles: %d, y %d salieron bien."
+msgstr "Hard days: %d, and %d went well."
+
+msgid "Ese día ya se cerró: suma vehículos de reserva y espera el próximo."
+msgstr "That day is already closed: add reserve vehicles and wait for the next one."
+
+msgid "Faltan vehículos de reserva: pide más en la ficha de la línea o elige otra salida."
+msgstr "Not enough reserve vehicles: order more on the line's page or choose another option."
+
+msgid "la línea %s"
+msgstr "line %s"

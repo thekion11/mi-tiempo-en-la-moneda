@@ -2874,3 +2874,13 @@ Segunda de las cinco ideas de metro que eligió el dueño («Prepara las cinco»
 - **Balance** (19 gobiernos por estilo, los mismos con y sin el módulo): aprobación final +0,6 «humano», −0,1 «sistemas» y +0,2 «completo» (error de 0,2 a 0,3); caja −0,2 en los tres; las mismas caídas. Quien abre dos líneas y no las toca gana alrededor de medio punto de aprobación.
 - **Segundo repaso (otro revisor):** encontró tres fallas graves y varias menores, corregidas todas. Las graves: construir una línea era un castigo permanente y cuidarla apenas lo compensaba; la pantalla cerrada dejaba viva la partida anterior en la memoria; dos avisos no decían qué hacer. Además: un trazado propio enorme quedaba repleto con cualquier frecuencia (ahora tiene tope), se podían comprar trenes que no servían, los viajes de noche llenaban la hora punta, la frecuencia bajaba sola al terminar la obra, la lista no cabía en un teléfono chico, el tren a Valparaíso repartía todos sus viajes en Santiago, y faltaban la explicación de los colores y los colores para daltonismo.
 - **Archivos generados:** cambian las huellas de oro y la partida de muestra, porque la mecánica es nueva. Ningún tope cambió. Pruebas: `tests/test_red_metro.gd`.
+
+## Días difíciles en tu red (27-dic-2026)
+
+Quinta de las ideas de metro que eligió el dueño («Prepara las cinco», 26-dic-2026). Rama propia, sobre la de pasajeros, porque depende de ella; sin unir hasta su sí.
+
+- **Qué se agrega:** cada cuatro a seis meses, una línea tuya que ya funciona tiene un día difícil: se corta la energía, hay clásico, entra el temporal, roban cables, amenaza un paro, termina un concierto de madrugada, hay ola de calor, vuelven las clases o un camión bloquea la vía. Son nueve; cuatro tienen su temporada o su tipo de vehículo. Tienes esa semana para responder, desde la pastilla «Tu red» del mapa o el Despacho.
+- **Depende de cómo cuidas la línea:** cada día tiene tres salidas. Una pide vehículos de reserva (los que compraste y no están corriendo), otra cuesta caja y otra depende de qué tan llena va o del azar. Con horario nocturno, esperar el concierto no cuesta. Antes de elegir se ve el costo, lo que falta, el riesgo y cuánto mueve; siempre hay una salida sin gasto.
+- **Qué mueve:** la aprobación de la región de la línea, una vez (de +1,3 a −2,6, según su tamaño y qué tan llena va), y hasta 0,6 puntos de caja. Si no respondes, sale mal.
+- **Todo ficticio:** nombres, cifras y situaciones; no hay víctimas ni marcas.
+- **Archivos:** `sim/dias_red.gd`, `data/dias_red.json`, `game/componentes/panel_dia_red.gd`, `tests/test_dias_red.gd`. Azar propio: no cambia el sorteo de lo demás.

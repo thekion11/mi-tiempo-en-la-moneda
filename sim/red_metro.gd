@@ -75,6 +75,18 @@ func trenes_para(id: String, idx: int, parte: float = -1.0) -> int:
 	return maxi(1, ceili(vuelta / float(mo["minutos"][idx]) * (1.0 + float(cfg()["reglas"]["reserva_trenes"]))))
 
 
+func reserva(id: String) -> int:
+	## Vehículos libres hoy: los que tienes menos los que están corriendo.
+	var s := estado(id)
+	return maxi(0, int(s["f"]) - _corriendo(id, int(s["i"]), float(s["p"])))
+
+
+func _corriendo(id: String, idx: int, parte: float) -> int:
+	## Vehículos en la calle para pasar cada `minutos[idx]`, sin la reserva.
+	var mo := modo(String(_linea(id)["prop"]))
+	return maxi(1, ceili(2.0 * float(estado(id)["km"]) * parte / float(mo["velocidad"]) * float(cfg()["reglas"]["minutos_hora"]) / float(mo["minutos"][idx])))
+
+
 func _demanda(id: String, idx: int, semanas: int) -> float:
 	## Viajes al día que la gente querría hacer con esa frecuencia, `semanas` después de abrir, sin contar los de noche.
 	var s := estado(id)
@@ -226,11 +238,12 @@ func amanecer() -> void:
 		_m.fx.causa_en_curso = String(cfg()["reglas"]["texto_motivo"])
 		_m.fx.aplicar_efecto({"ind": "fiscal", "delta": c["caja"]}, 1.0, "")
 		if float(c["aprobacion"]) != 0.0:
-			_m.fx.aplicar_efecto({"ind": "aprobacion", "delta": c["aprobacion"]}, 1.0, _region(_m, String(ln["prop"])))
+			_m.fx.aplicar_efecto({"ind": "aprobacion", "delta": c["aprobacion"]}, 1.0, region(_m, String(ln["prop"])))
 		_m.fx.causa_en_curso = ""
 
 
-static func _region(_m: MotorTurno, prop: String) -> String:
+static func region(_m: MotorTurno, prop: String) -> String:
+	## La región donde está esa propuesta del Comité.
 	return String(_m.catalogo_propuestas.get(prop, _NADA).get("region", ""))
 
 

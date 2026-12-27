@@ -1,0 +1,211 @@
+class_name DiasRed
+extends RefCounted
+## Días difíciles en tus líneas (dueño, 26-dic-2026: «Prepara las cinco», idea 5; docs/DECISIONES.md «Días difíciles en tu red»). Cada unos
+## meses, una línea tuya que ya lleva pasajeros tiene un problema (se corta la energía, hay clásico, llueve) y tú respondes esa misma semana.
+## Lo que puedes hacer depende de cómo la cuidas: los trenes de reserva, qué tan llena va y si abre de noche (RedMetro). La pantalla
+## dice antes qué cuesta, qué necesita y qué riesgo tiene cada salida.
+##
+## Datos: data/dias_red.json (leyes › dias_red). Decisión: entrada «ext» (módulo «dias_red»). Azar propio (semilla + semana): no gasta m.rng.
+## Estado: estado.extra["dias_red"] = {prox: semana del próximo, act: {id, lin, sem, c: ciclo}, h: [{id, lin, op, bien, sem}]} (op -1: sin respuesta).
+
+const MODULO := "dias_red"
+const _NADA := {}
+
+var _ref: WeakRef
+
+
+func _init(p_motor: MotorTurno) -> void:
+	_ref = weakref(p_motor)
+
+
+func cfg() -> Dictionary:
+	## data/dias_red.json, dentro de leyes ({} si no existe: el módulo queda apagado).
+	return (_ref.get_ref() as MotorTurno).catalogo_leyes.get(MODULO, _NADA)
+
+
+func estado() -> Dictionary:
+	## Estado del módulo (solo lectura; {} si todavía no hay).
+	return (_ref.get_ref() as MotorTurno).estado.extra.get(MODULO, _NADA)
+
+
+func abierto() -> Dictionary:
+	## El día que espera respuesta: {id, lin, sem, datos, linea} o {} si no hay.
+	var _m: MotorTurno = _ref.get_ref()
+	var a: Dictionary = estado().get("act", _NADA)
+	if a.is_empty() or _m.estado.etapa != "gobierno" or int(a["c"]) != _m.estado.ciclo or not cfg()["dias"].has(a["id"]) or not _m.mod.metro.funciona(String(a["lin"])):
+		return {}
+	var r := a.duplicate()
+	r["datos"] = cfg()["dias"][a["id"]]
+	for ln in _m.estado.lineas_jugador:
+		if String(ln["id"]) == String(a["lin"]):
+			r["linea"] = ln
+	return r
+
+
+func historia(linea: String) -> Dictionary:
+	## Cómo le ha ido a esa línea en sus días difíciles: {total, bien}.
+	var res := {"total": 0, "bien": 0}
+	for x in estado().get("h", []):
+		if String(x["lin"]) == linea:
+			res["total"] += 1
+			res["bien"] += 1 if bool(x["bien"]) else 0
+	return res
+
+
+func _azar(sal: String) -> float:
+	return float(Huella.fnv32("%d:%s:%s" % [(_ref.get_ref() as MotorTurno).estado.semilla, MODULO, sal]) % 10000) / 10000.0
+
+
+# ---------------------------------------------------------------- semana
+func amanecer() -> void:
+	## Cada semana de gobierno: se cierra el día sin respuesta y, si toca, llega uno nuevo. Sin líneas propias no hace nada.
+	var _m: MotorTurno = _ref.get_ref()
+	if not _m.estado.extra.has(RedMetro.MODULO) or cfg().is_empty() or not bool(cfg()["reglas"]["activo"]):
+		return
+	var r: Dictionary = cfg()["reglas"]
+	var sem := _m.eventos.semana_abs()
+	var s: Dictionary = _m.estado.extra.get(MODULO, _NADA)
+	if s.is_empty():
+		var abiertas := _abiertas(_m)
+		if abiertas.is_empty():
+			return
+		s = {"prox": sem + int(r["primera_semana"]) + roundi(_azar("inicio") * float(r["azar_semanas"])), "act": {}, "h": []}
+		_m.estado.extra[MODULO] = s
+	var act: Dictionary = s["act"]
+	if not act.is_empty() and sem >= int(act["sem"]) + int(r["plazo_semanas"]):
+		if abierto().is_empty():
+			s["act"] = {}  # quedó de otro gobierno: no se te cobra
+		else:
+			_cerrar(_m, s, -1)
+	if sem >= int(s["prox"]) and (s["act"] as Dictionary).is_empty():
+		_llega(_m, s, sem)
+
+
+func _abiertas(_m: MotorTurno) -> Array[Dictionary]:
+	var res: Array[Dictionary] = []
+	for ln in _m.estado.lineas_jugador:
+		if _m.mod.metro.funciona(String(ln["id"])):
+			res.append(ln)
+	return res
+
+
+func _llega(_m: MotorTurno, s: Dictionary, sem: int) -> void:
+	var r: Dictionary = cfg()["reglas"]
+	s["prox"] = sem + int(r["separacion_semanas"]) + roundi(_azar("sep:%d" % sem) * float(r["azar_semanas"]))
+	var lineas := _abiertas(_m)
+	if lineas.is_empty():
+		return
+	var ln: Dictionary = lineas[int(_azar("linea:%d" % sem) * float(lineas.size()))]
+	var vehiculo := String(_m.mod.metro.modo(String(ln["prop"]))["vehiculo"])
+	var mes := _m.eventos.director.mes_actual()
+	var ultimos: Array = (s["h"] as Array).slice(-int(r["sin_repetir"])).map(func(x: Dictionary) -> String: return String(x["id"]))
+	var de_mes: Array[String] = []  # los de temporada van primero: si toca marzo, el lunes difícil es ese
+	var libres: Array[String] = []
+	for id in cfg()["dias"]:
+		var d: Dictionary = cfg()["dias"][id]
+		if ultimos.has(id) or not ((d["vehiculos"] as Array).is_empty() or (d["vehiculos"] as Array).has(vehiculo)):
+			continue
+		if (d["meses"] as Array).is_empty():
+			libres.append(String(id))
+		elif (d["meses"] as Array).any(func(x: Variant) -> bool: return int(x) == mes):
+			de_mes.append(String(id))
+	var lista := de_mes if not de_mes.is_empty() else libres
+	if lista.is_empty():
+		return
+	s["act"] = {"id": lista[int(_azar("dia:%d" % sem) * float(lista.size()))], "lin": String(ln["id"]), "sem": sem, "c": _m.estado.ciclo}
+	_m.estado.registrar_accion("dia_red", {"fase": "llega", "id": s["act"]["id"], "lin": s["act"]["lin"]}, true)
+
+
+# ---------------------------------------------------------------- opciones
+func prever(k: int) -> Dictionary:
+	## Lo que implica la opción `k` hoy: {puede, razon, caja (puntos, negativo = gasto), de_noche (se ahorra porque ya abre de noche), reserva (vehículos que pide), libres (los que tienes),
+	## prob_mal (0 a 1; -1 si no hay azar), ocupacion y aguanta (0 si no depende de eso), ap, ap_mal (aprobación en la región si sale bien o mal)}.
+	var a := abierto()
+	var _m: MotorTurno = _ref.get_ref()
+	var o: Dictionary = a["datos"]["opciones"][k]
+	var lin := String(a["lin"])
+	var mt := _m.mod.metro
+	var hoy := mt.ahora(lin)
+	var res := {"puede": true, "razon": "", "caja": float(o.get("caja", 0.0)) + (float(o.get("noche", 0.0)) if bool(mt.estado(lin)["n"]) else 0.0),
+			"de_noche": o.has("noche") and bool(mt.estado(lin)["n"]),
+			"reserva": 0, "libres": mt.reserva(lin), "prob_mal": float(o.get("prob_mal", -1.0)), "ocupacion": float(hoy["ocupacion"]), "aguanta": float(o.get("aguanta", 0.0)),
+			"ap": float(o["ap"]) * _tamano(hoy), "ap_mal": _grave(o, hoy)}
+	if o.has("reserva"):
+		res["reserva"] = maxi(1, ceili(float(int(hoy["trenes"])) * float(o["reserva"])))
+		if int(res["reserva"]) > int(res["libres"]):
+			res["puede"] = false
+			res["razon"] = "dia_red_sin_reserva"
+	if bool(res["puede"]) and float(res["caja"]) < 0.0:
+		var caja := _m.legal.presupuesto([{"ind": "fiscal", "delta": res["caja"]}], _m.estado)
+		if not caja.is_empty():
+			res["puede"] = false
+			res["razon"] = String(caja["razon"])
+	return res
+
+
+func _tamano(hoy: Dictionary) -> float:
+	## Una línea chica pesa menos en su región: la misma escala que usa RedMetro para la semana.
+	return minf(1.0, float(hoy["viajes"]) / float((_ref.get_ref() as MotorTurno).mod.metro.cfg()["reglas"]["tamano_referencia"]))
+
+
+func _grave(o: Dictionary, hoy: Dictionary) -> float:
+	## Lo que baja la aprobación si sale mal: más mientras más llena va la línea.
+	var g: Dictionary = cfg()["reglas"]["gravedad"]
+	return float(o.get("ap_mal", 0.0)) * _tamano(hoy) * clampf(float(hoy["ocupacion"]) / float(g["referencia"]), float(g["min"]), float(g["max"]))
+
+
+func personas() -> int:
+	## Cuánta gente toca el día que está abierto (una parte de los viajes del día).
+	return snappedi(float((_ref.get_ref() as MotorTurno).mod.metro.ahora(String(abierto()["lin"]))["viajes"]) * float(cfg()["reglas"]["personas"]), 100)
+
+
+# ---------------------------------------------------------------- decisión
+func decidir(k: int) -> Dictionary:
+	## Tu respuesta al día abierto: {ok, bien, texto, ap, caja} o {ok: false, razon}.
+	var a := abierto()
+	if a.is_empty():
+		return {"ok": false, "razon": "dia_red_cerrado"}
+	if k < 0 or k >= (a["datos"]["opciones"] as Array).size():
+		return {"ok": false, "razon": "opcion_invalida"}
+	var p := prever(k)
+	if not bool(p["puede"]):
+		return {"ok": false, "razon": p["razon"]}
+	var _m: MotorTurno = _ref.get_ref()
+	_m.estado.registrar_entrada("ext", {"modulo": MODULO, "accion": "decidir", "a": String(a["id"]), "b": str(k)})
+	return _cerrar(_m, _m.estado.extra[MODULO], k)
+
+
+func reproducir(ent: Dictionary) -> void:
+	## Replay de una respuesta.
+	var a := abierto()
+	if String(ent["accion"]) == "decidir" and not a.is_empty() and String(a["id"]) == String(ent["a"]) and String(ent["b"]).is_valid_int() \
+			and int(ent["b"]) >= 0 and int(ent["b"]) < (a["datos"]["opciones"] as Array).size() and bool(prever(int(ent["b"]))["puede"]):
+		var _m: MotorTurno = _ref.get_ref()
+		_cerrar(_m, _m.estado.extra[MODULO], int(ent["b"]))
+
+
+func _cerrar(_m: MotorTurno, s: Dictionary, k: int) -> Dictionary:
+	## Cierra el día con la opción `k` (-1: nadie respondió).
+	var a := abierto()
+	var r: Dictionary = cfg()["reglas"]
+	var bien := false
+	var ap := _grave(r["sin_respuesta"], _m.mod.metro.ahora(String(a["lin"])))
+	var caja := 0.0
+	var texto := String(r["sin_respuesta"]["mal"])
+	if k >= 0:
+		var p := prever(k)
+		var o: Dictionary = a["datos"]["opciones"][k]
+		bien = float(p["ocupacion"]) <= float(p["aguanta"]) if float(p["aguanta"]) > 0.0 else _azar("sale:%d" % int(a["sem"])) >= float(p["prob_mal"])
+		ap = float(p["ap"] if bien else p["ap_mal"])
+		caja = float(p["caja"])
+		texto = String(o["bien"] if bien else o["mal"])
+	s["act"] = {}
+	(s["h"] as Array).append({"id": a["id"], "lin": a["lin"], "op": k, "bien": bien, "sem": a["sem"]})
+	_m.fx.causa_en_curso = String(r["texto_motivo"])
+	if caja != 0.0:
+		_m.fx.aplicar_efecto({"ind": "fiscal", "delta": caja}, 1.0, "")
+	if ap != 0.0:
+		_m.fx.aplicar_efecto({"ind": "aprobacion", "delta": ap}, 1.0, RedMetro.region(_m, String(a["linea"]["prop"])))
+	_m.fx.causa_en_curso = ""
+	_m.estado.registrar_accion("dia_red", {"fase": "cierra", "id": a["id"], "lin": a["lin"], "op": k, "bien": bien}, true)
+	return {"ok": true, "bien": bien, "texto": texto, "ap": ap, "caja": caja}

@@ -13,10 +13,10 @@
     "congreso_fragmentado": {
       "aprobacion": 35.0,
       "leyes_pct": 32.0,
-      "nivel": "dificil"
+      "nivel": "normal"
     },
     "dos_bloques": {
-      "aprobacion": 59.0,
+      "aprobacion": 61.0,
       "leyes_pct": 87.0,
       "nivel": "facil"
     },
@@ -74,7 +74,7 @@
       "nivel": "normal"
     },
     "gob_aylwin_1990": {
-      "aprobacion": 70,
+      "aprobacion": 69,
       "nivel": "facil"
     },
     "gob_baides_1639": {
@@ -282,11 +282,11 @@
       "nivel": "facil"
     },
     "gob_presidencia_1994": {
-      "aprobacion": 55,
+      "aprobacion": 56,
       "nivel": "facil"
     },
     "gob_presidencia_2000": {
-      "aprobacion": 62,
+      "aprobacion": 64,
       "nivel": "facil"
     },
     "gob_presidencia_2006": {
@@ -306,7 +306,7 @@
       "nivel": "facil"
     },
     "gob_presidencia_2022": {
-      "aprobacion": 59,
+      "aprobacion": 58,
       "nivel": "facil"
     },
     "gob_presidencia_2026": {
@@ -322,7 +322,7 @@
       "nivel": "facil"
     },
     "gob_reformas_1975": {
-      "aprobacion": 54,
+      "aprobacion": 52,
       "nivel": "facil"
     },
     "gob_republica_socialista_1932": {

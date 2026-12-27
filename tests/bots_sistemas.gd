@@ -73,6 +73,7 @@ static func cartas(motor: MotorTurno, politica: String) -> void:
 	if politica == "pasivo":
 		return
 	metro(motor)
+	dia_red(motor)
 	var c := motor.mod.ciudadanos
 	for x in c.abiertas():
 		var id := String(x["id"])
@@ -102,6 +103,23 @@ static func metro(motor: MotorTurno) -> void:
 			mt.decidir("servicio", id, str(mejor * 2 + (1 if bool(s["n"]) else 0)))
 		elif (s["ped"] as Array).is_empty() and motor.estado.ind("fiscal") > reserva + 10.0:
 			mt.decidir("trenes", id, "1")
+
+
+static func dia_red(motor: MotorTurno) -> void:
+	## Un día difícil en una de sus líneas: la salida posible que mejor resulta en promedio.
+	var a := motor.mod.dias_red.abierto()
+	if a.is_empty():
+		return
+	var mejor := -1
+	var valor := -INF
+	for k in range((a["datos"]["opciones"] as Array).size()):
+		var p := motor.mod.dias_red.prever(k)
+		var mal := maxf(0.0, float(p["prob_mal"])) if float(p["aguanta"]) <= 0.0 else (0.0 if float(p["ocupacion"]) <= float(p["aguanta"]) else 1.0)
+		var v := float(p["ap"]) * (1.0 - mal) + float(p["ap_mal"]) * mal + float(p["caja"])
+		if bool(p["puede"]) and v > valor:
+			valor = v
+			mejor = k
+	motor.mod.dias_red.decidir(mejor)
 
 
 static func indulto(motor: MotorTurno, politica: String) -> void:
