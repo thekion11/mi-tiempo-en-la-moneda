@@ -1506,11 +1506,13 @@
 
 - `static cfg(m: MotorTurno) -> Dictionary` — La sección leyes.json › lineas_reales ({} si los datos no la traen).
 - `static de_carta(m: MotorTurno, carta_id: String) -> Dictionary` — La línea real que mueve esta carta ({} si no es una).
-- `static hoy(m: MotorTurno) -> int` — Último día de la semana en curso, en días desde el 1-ene-1970 (mismo reloj que la cabecera, Barras.fecha_iso).
+- `static olvidar(e: EstadoSimulacion) -> void` — Suelta las cachés de una partida que se cierra (LiberarMotor) o que se restaura en el mismo estado.
+- `static hoy(m: MotorTurno) -> int` — Último día de la semana en curso (la cabecera, Barras.fecha_iso, muestra el primero), en días desde el 1-ene-1970. La semana en que
 - `static apertura(m: MotorTurno, l: Dictionary) -> int` — Día efectivo de apertura: el oficial menos el adelanto de la carta, si se jugó.
 - `static jugar(m: MotorTurno, carta: Dictionary, efectos_final: Array, region: String) -> bool` — La carta de una línea real: anota el impulso en vez de abrir una obra. false si la carta no es de una línea real.
 - `static revisar(m: MotorTurno) -> void` — Al cerrar la semana: inaugura las líneas cuya apertura cae en ella o ya pasó. Cada una, una sola vez.
 - `static aperturas(m: MotorTurno) -> Dictionary` — {id: fecha AAAA-MM-DD} con la que el mapa abre cada línea en esta partida: la de su inauguración o la efectiva.
+- `static pendientes(m: MotorTurno) -> Array[Dictionary]` — Líneas reales que impulsaste y aún no abren: [{linea, nombre, apertura AAAA-MM-DD}], la más próxima primero (Obras en curso).
 
 ## `ListasParlamentarias` (`sim/listas_parlamentarias.gd`)
 

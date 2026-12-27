@@ -95,7 +95,7 @@ static func jugar(m: MotorTurno, carta: Dictionary, efectos_final: Array, region
 		for ef in efectos_final:
 			m.fx.aplicar_efecto(ef, 1.0, region)
 		m.fx.marcar_cumplida(String(carta["id"]))
-	e.registrar_accion("linea_real_impulsada", {"linea": id, "apertura": EscenarioCalendario.iso(apertura(m, l))}, true)
+	e.registrar_accion("linea_real_impulsada", {"linea": id, "nombre": String(l["nombre"]), "apertura": EscenarioCalendario.iso(apertura(m, l))}, true)
 	return true
 
 
@@ -169,8 +169,9 @@ static func _inaugurar(m: MotorTurno, l: Dictionary, s: Dictionary) -> void:
 	## Impulsada por ti y abierta en tu gobierno: una obra tuya terminada esta semana (ceremonia, registro, conteo de obras y aprobación).
 	var e := m.estado
 	var region := String(s.get("region", l["region"]))
+	var dias := maxi(1, e.turno_actual - int(s.get("jugada", e.turno_actual)) + 1) * e.dias_por_turno  # desde que la impulsaste
 	var obra := {"id": "linea_real_%s" % String(l["id"]), "nombre": String(l["nombre"]), "carta_id": String(l["carta"]),
-			"region": region, "dias_totales": e.dias_por_turno, "dias_avanzados": e.dias_por_turno, "fase": 5, "retrasos": 0,
+			"region": region, "dias_totales": dias, "dias_avanzados": dias, "fase": 5, "retrasos": 0,
 			"efectos_final": s.get("efectos", []), "linea_real": String(l["id"])}
 	e.obras_terminadas.append(obra)
 	for ef in obra["efectos_final"]:
@@ -188,4 +189,18 @@ static func aperturas(m: MotorTurno) -> Dictionary:
 	for l in cfg(m).get("lineas", []):
 		var s: Dictionary = st.get(String(l["id"]), _VACIO)
 		r[String(l["id"])] = String(s.get("abierta", EscenarioCalendario.iso(apertura(m, l))))
+	return r
+
+
+static func pendientes(m: MotorTurno) -> Array[Dictionary]:
+	## Líneas reales que impulsaste y aún no abren: [{linea, nombre, apertura AAAA-MM-DD}], la más próxima primero (Obras en curso).
+	var r: Array[Dictionary] = []
+	if m == null:
+		return r
+	var st := _lee(m)
+	for l in cfg(m).get("lineas", []):
+		var s: Dictionary = st.get(String(l["id"]), _VACIO)
+		if s.has("jugada") and not s.has("abierta"):
+			r.append({"linea": String(l["id"]), "nombre": String(l["nombre"]), "apertura": EscenarioCalendario.iso(apertura(m, l))})
+	r.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return String(a["apertura"]) < String(b["apertura"]))
 	return r

@@ -94,7 +94,12 @@ func _acelerada() -> void:
 	_check(bool(r.get("ok", false)), "se juega la carta de la L7 (%s)" % r)
 	_check(not m.estado.obras_en_curso.any(func(o: Dictionary) -> bool: return String(o["carta_id"]) == "real_obra_metro_linea_7"), "la carta ya no abre una obra")
 	_check(_inauguraciones(m, "L7") == 0, "jugar la carta en 2027 no la inaugura")
+	var pend := LineasReales.pendientes(m)
+	_check(pend.size() == 1 and String(pend[0]["apertura"]) == "2028-06-04", "Obras en curso muestra la L7 impulsada con su fecha nueva (%s)" % [pend])
+	var aviso := ObrasVista.aviso_linea_real(m, 0)
+	_check(aviso.find("2028") >= 0 or aviso.find("jun") >= 0, "el aviso al jugar dice cuándo abre: «%s»" % aviso)
 	_semanas(m, "2028-12-31")
+	_check(LineasReales.pendientes(m).is_empty(), "abierta, ya no figura entre las que esperan")
 	_check(_inauguraciones(m, "L7") == 1, "la L7 se inaugura una sola vez (%d)" % _inauguraciones(m, "L7"))
 	var st: Dictionary = m.estado.extra["lineas_reales"]["L7"]
 	_check(String(st["abierta"]) == "2028-06-04", "la L7 acelerada abre el 4-jun-2028, 180 días antes (%s)" % st["abierta"])
@@ -104,6 +109,8 @@ func _acelerada() -> void:
 			for ef in o["efectos_final"]:
 				ap += float(ef["delta"]) if String(ef["ind"]) == "aprobacion" else 0.0
 			_check(ap > 0.0 and String(o["carta_id"]) == "real_obra_metro_linea_7", "la inauguración trae la aprobación de la carta (%.2f)" % ap)
+			_check(int(o["dias_totales"]) > 300, "la ceremonia cuenta la obra desde que la impulsaste, no «1 semana» (%d días)" % int(o["dias_totales"]))
+			_check(FamiliaObra.nombre_linea(o) == Idioma.t("Línea %s") % "7", "{linea} de la ceremonia es «Línea 7», traducible (%s)" % FamiliaObra.nombre_linea(o))
 	_check(String(LineasReales.aperturas(m)["L7"]) == "2028-06-04", "el mapa abre la L7 el día que se inauguró")
 	m.cerrar()
 
