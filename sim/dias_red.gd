@@ -89,7 +89,7 @@ func amanecer() -> void:
 			s["act"] = {}  # quedó de otro gobierno: no se te cobra
 		else:
 			_cerrar(_m, s, -1)
-	if sem >= int(s["prox"]) and (s["act"] as Dictionary).is_empty() and _m.estado.turno_actual + int(r["plazo_semanas"]) <= _m.turnos_mandato():  # en la última semana ya no alcanzarías a responder
+	if sem >= int(s["prox"]) and (s["act"] as Dictionary).is_empty() and _m.mod.imprevistos.abierto().is_empty() and _m.estado.turno_actual + int(r["plazo_semanas"]) <= _m.turnos_mandato():  # en la última semana ya no alcanzarías a responder
 		_llega(_m, s, sem)
 
 

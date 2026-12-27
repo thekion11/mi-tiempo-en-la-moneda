@@ -21,7 +21,7 @@ func _correr() -> void:
 	_datos(d)
 	_llegada(d)
 	_opciones(d)
-	_vitrina(d)
+	_marca(d)
 	_replay(d)
 	await _pantalla(d)
 	print("PRUEBA DE IMPREVISTOS EN LA OBRA SUPERADA" if _fallos == 0 else "PRUEBA DE IMPREVISTOS EN LA OBRA: %d fallos" % _fallos)
@@ -54,6 +54,7 @@ func _datos(d: Dictionary) -> void:
 		var x: Dictionary = c["casos"][id]
 		var ops: Array = x["opciones"]
 		_check(ops.size() == 3 and float(ops[int(x["calma"])].get("caja", 0.0)) == 0.0 and not ops[int(x["calma"])].has("prob_mal"), "%s: tres salidas y la que toma el equipo no cuesta ni arriesga" % id)
+		_check(not _domina(ops), "%s: ninguna salida gana en todo" % id)
 		_check(ops.any(func(o: Dictionary) -> bool: return float(o.get("caja", 0.0)) < 0.0) and int(ops.map(func(o: Dictionary) -> int: return int(o["semanas"])).max()) >= 7, "%s: se elige entre plazo y costo" % id)
 		for o in ops:
 			_check(o.has("bien") and o.has("prob_mal") == o.has("mal") and o.has("mal") == o.has("ap_mal") and o.has("mal") == o.has("semanas_mal"), "%s: «%s» dice cómo sale" % [id, o["texto"]])
@@ -65,6 +66,18 @@ func _datos(d: Dictionary) -> void:
 			_check(not bool(v["elevada"]) or donde.has("elevada"), "%s %s va en altura" % [p["id"], v["id"]])
 
 
+func _domina(ops: Array) -> bool:
+	## ¿Hay una salida al menos igual de buena que otra en plazo, caja y aprobación (en promedio)? Entonces no hay decisión.
+	var v := ops.map(func(o: Dictionary) -> Array:
+		var mal := float(o.get("prob_mal", 0.0))
+		return [-lerpf(float(o["semanas"]), float(o.get("semanas_mal", 0)), mal), float(o.get("caja", 0.0)), lerpf(float(o["ap"]), float(o.get("ap_mal", 0.0)), mal) + (1.8 if o.has("marca") else 0.0)])
+	for x: Array in v:
+		for y: Array in v:
+			if x != y and x[0] >= y[0] and x[1] >= y[1] and x[2] >= y[2]:
+				return true
+	return false
+
+
 func _llegada(d: Dictionary) -> void:
 	var vacio := AyudaV2.gobierno(d, 3)
 	vacio.mod.imprevistos.amanecer()
@@ -74,6 +87,7 @@ func _llegada(d: Dictionary) -> void:
 		var m := _obras(d, 3, semilla)
 		var im := m.mod.imprevistos
 		var detenida := {}
+		var ultimo := -99
 		for i in range(330):
 			m.estado.indicadores["aprobacion"] = 50.0
 			var antes := {}
@@ -88,6 +102,10 @@ func _llegada(d: Dictionary) -> void:
 			var a := im.abierto()
 			if not a.is_empty():
 				vistos[a["id"]] = true
+				if int(a["sem"]) == m.eventos.semana_abs():
+					_check(int(a["sem"]) - ultimo >= int(d["leyes"]["imprevistos_obra"]["reglas"]["separacion_semanas"]) and m.mod.dias_red.abierto().is_empty(), "no llegan pegados ni junto a un día difícil")
+					_check(float(a["obra"]["dias_avanzados"]) >= 0.21 * float(a["obra"]["dias_totales"]) or bool(a["datos"].get("antes", false)), "en la licitación no hay excavaciones (%s)" % a["id"])
+				ultimo = m.eventos.semana_abs()
 				_check(int(a["est"]) < (a["linea"]["estaciones"] as Array).size() and int(a["est"]) >= (m.mod.metro.estaciones_abiertas(String(a["lin"])) if m.mod.metro.funciona(String(a["lin"])) else 0), "pasa donde sigue la obra")
 		var h: Array = im.estado()["h"]
 		_check(h.size() >= 3 and h.size() <= 6 and detenida.size() == 3, "entre uno y dos por obra (%d)" % h.size())
@@ -96,6 +114,10 @@ func _llegada(d: Dictionary) -> void:
 		for ln in m.estado.lineas_jugador:
 			var ids: Array = h.filter(func(x: Dictionary) -> bool: return x["lin"] == ln["id"]).map(func(x: Dictionary) -> String: return x["id"])
 			_check(ids.size() < 2 or ids[0] != ids[1], "no se repite en la misma obra")
+		var todos := {}
+		for x in h:
+			todos[x["id"]] = true
+		_check(todos.size() == h.size(), "no se repite en el mismo gobierno")
 		LiberarMotor.liberar(m)
 	_check(vistos.size() >= 6, "salen situaciones variadas (%s)" % [vistos.keys()])
 	var viejo := _obras(d, 1)  # una partida guardada antes de esto, con la obra a la mitad: no recibe de golpe los que se saltó
@@ -114,6 +136,8 @@ func _opciones(d: Dictionary) -> void:
 				m.estado.turno_actual += 1
 				m.estado.indicadores["fiscal"] = 50.0
 				m.estado.indicadores["aprobacion"] = 50.0
+				for reg in m.estado.aprobacion_regional:
+					m.estado.aprobacion_regional[reg] = 50.0
 				_forzar(m, id)
 				var p := im.prever(k)
 				var antes := _region(m)
@@ -133,24 +157,34 @@ func _opciones(d: Dictionary) -> void:
 	_check(bool(ObrasVista.proxima_apertura(m, ob)["tramo"]), "el Metro abre primero un tramo")
 	for malo in [-1, 3, 99]:
 		_check(not bool(im.decidir(malo)["ok"]), "opción %d no existe" % malo)
+	_forzar(m, "ruido")
 	m.estado.ciclo += 1
 	_check(im.abierto().is_empty(), "uno de otro gobierno no se responde ni se cobra")
+	im.amanecer()
+	_check(int(ob["pausa"]) == 0, "ni deja la obra detenida")
+	m.estado.ciclo -= 1
+	m.estado.extra[ImprevistosObra.MODULO] = {"o": {}, "act": {}, "h": []}
+	m.estado.turno_actual = m.turnos_mandato() - 1
+	for av in range(0, 1000, 50):
+		ob["dias_avanzados"] = av
+		im.amanecer()
+	_check(im.abierto().is_empty(), "en las últimas semanas ya no llega ninguno")
 
 
-func _vitrina(d: Dictionary) -> void:
+func _marca(d: Dictionary) -> void:
 	## Lo rescatado se celebra una sola vez, cuando abre su estación.
 	var m := _obras(d, 1)
 	var im := m.mod.imprevistos
 	_forzar(m, "vasijas")
-	_check(bool(im.decidir(0)["vitrina"]) and not bool(im.de_linea("P1")["vitrinas"][0]["abierta"]), "el rescate deja una vitrina por abrir")
+	_check(String(im.decidir(0)["marca"]) != "" and not bool(im.de_linea("P1")["marcas"][0]["abierta"]), "el rescate deja una vitrina por abrir")
 	im.amanecer()
-	_check(not bool(im.de_linea("P1")["vitrinas"][0]["abierta"]), "todavía no abre")
+	_check(not bool(im.de_linea("P1")["marcas"][0]["abierta"]), "todavía no abre")
 	m.estado.obras_en_curso[0]["dias_totales"] = 210
 	AyudaRed.avanzar(m, 70)
 	m.estado.indicadores["aprobacion"] = 50.0
 	var antes := _region(m)
 	im.amanecer()
-	_check(bool(im.de_linea("P1")["vitrinas"][0]["abierta"]) and _region(m) > antes + 0.5, "al abrir la estación, la región lo celebra (%.2f)" % (_region(m) - antes))
+	_check(bool(im.de_linea("P1")["marcas"][0]["abierta"]) and _region(m) > antes + 0.5, "al abrir la estación, la región lo celebra (%.2f)" % (_region(m) - antes))
 	var luego := _region(m)
 	im.amanecer()
 	_check(is_equal_approx(_region(m), luego), "una sola vez")

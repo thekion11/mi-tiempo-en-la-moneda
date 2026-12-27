@@ -192,9 +192,9 @@ static func cargas(motor: MotorTurno, ln: Dictionary) -> Array[Dictionary]:
 
 static func _por_estacion(padre: Control, motor: MotorTurno, ln: Dictionary, _hoy: Dictionary) -> void:
 	var v := _tarjeta(padre, "Estación por estación")
-	var vitrinas := {}
-	for x in motor.mod.imprevistos.de_linea(String(ln["id"]))["vitrinas"]:
-		vitrinas[String((ln["nombres_estaciones"] as Array)[int(x["est"])])] = Idioma.t(String({"vasijas": "Vitrina con las vasijas halladas en su obra", "muro": "El muro antiguo se ve desde el andén"}[x["id"]]))
+	var marcas := {}  # lo que cada estación conservó de los imprevistos de su obra
+	for x in motor.mod.imprevistos.de_linea(String(ln["id"]))["marcas"]:
+		marcas[String((ln["nombres_estaciones"] as Array)[int(x["est"])])] = Idioma.t(String(x["texto"]))
 	for c in cargas(motor, ln):
 		var g := FilasUI.col(2)
 		var f := HBoxContainer.new()
@@ -204,8 +204,8 @@ static func _por_estacion(padre: Control, motor: MotorTurno, ln: Dictionary, _ho
 		f.add_child(Tema.etiqueta_corta(Idioma.t("%s suben · %s") % [Tema.miles(int(c["v"])), Idioma.t(String(NIVELES[c["clave"]])).to_lower()], 11, Tema.GRIS_CLARO))
 		g.add_child(f)
 		g.add_child(_barra(float(c["oc"]), String(c["clave"])))
-		if vitrinas.has(String(c["n"])):
-			g.add_child(Tema.etiqueta(String(vitrinas[String(c["n"])]) + ".", 11, Tema.TINTA, false, 600))
+		if marcas.has(String(c["n"])):
+			g.add_child(Tema.etiqueta(String(marcas[String(c["n"])]) + ".", 11, Tema.TINTA, false, 600))
 		v.add_child(g)
 	var hoy := motor.mod.metro.ahora(String(ln["id"]))
 	var fuera := motor.mod.metro.fuera_de_santiago(String(ln["id"]), int(hoy.get("viajes", 0)))

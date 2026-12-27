@@ -4,6 +4,8 @@ extends PanelRespuesta
 ## contra. La obra espera y tú eliges entre plazo, costo y patrimonio; cada salida dice cuánto detiene la obra y si todavía alcanzas a
 ## inaugurarla en tu gobierno. Solo presentación: todo lo decide ImprevistosObra.
 
+var _elegida := -1
+
 
 static func crear(p_motor: MotorTurno, p_al_cambio: Callable) -> PanelImprevisto:
 	var p := PanelImprevisto.new()
@@ -34,23 +36,7 @@ static func linea(m: MotorTurno) -> Dictionary:
 	if not solo.is_empty():
 		return Elenco.linea("jefe_gabinete", "%s (%s). %s %s" % [Idioma.t(String(solo["datos"]["titulo"])), solo["lin"], Idioma.t(String(m.catalogo_leyes["imprevistos_obra"]["reglas"]["sin_respuesta"])),
 				Idioma.t("La obra se detiene %s.") % Tema.cuantos(int(solo["s"]), "semana", "semanas")])
-	return {} if titulo(m) == "" else Elenco.linea("jefe_gabinete", Idioma.t("%s. La obra está detenida: toca «Tu obra» en el mapa. %s") % [titulo(m), plazo(m)])
-
-
-static func pastilla(d: PantallaDia) -> Button:
-	## Pastilla «Tu obra» sobre el mapa: solo mientras la obra espera tu respuesta.
-	var b := BotonPastilla.crear("obra", Idioma.t("Tu obra"))
-	b.name = "AccesoImprevisto"
-	b.tooltip_text = Idioma.t("La obra de una de tus líneas está detenida")
-	var refrescar := func() -> void:
-		if not is_instance_valid(b) or d.motor == null:
-			return
-		b.visible = not d.motor.mod.imprevistos.abierto().is_empty()
-		BotonPastilla.aviso(b, 1 if b.visible else 0)
-	refrescar.call()
-	d.accion_hecha.connect(refrescar)
-	b.pressed.connect(func() -> void: abrir(d))
-	return b
+	return {} if titulo(m) == "" else Elenco.linea("jefe_gabinete", Idioma.t("%s. La obra está detenida: toca «Tu línea» en el mapa. %s") % [titulo(m), plazo(m)])
 
 
 func _abierto() -> Dictionary:
@@ -67,7 +53,7 @@ func _marcas() -> Dictionary:
 
 
 func _escena() -> Control:
-	return EscenaObra.crear(String(_dia["id"]), RedVista.color_de(_dia["linea"]), String(_dia["lin"]))
+	return EscenaObra.crear(String(_dia["id"]), RedVista.color_de(_dia["linea"]), String(_dia["lin"]), "" if _res.is_empty() else ("mal" if not bool(_res["bien"]) else ("marca" if String(_res["marca"]) != "" else "bien%d" % _elegida)))
 
 
 func _abre(extra: int) -> int:
@@ -76,7 +62,7 @@ func _abre(extra: int) -> int:
 
 
 func _quedan() -> int:
-	return motor.turnos_mandato() - motor.estado.turno_actual
+	return motor.turnos_mandato() - motor.estado.turno_actual + 1  # la semana en curso también avanza
 
 
 func _estado_hoy() -> String:
@@ -98,10 +84,12 @@ func _nota(p: Dictionary) -> String:
 		n.append(Idioma.t("Cuesta %s de caja.") % Tema.dec(-float(p["caja"])))
 	if absf(float(p["ap"])) >= 0.05:
 		n.append(Idioma.t("Aprobación en su región: %s.") % Tema.dec_signo(float(p["ap"]), 1))
-	if float(p["vitrina"]) > 0.0:
-		n.append(Idioma.t("La estación queda con una vitrina: %s el día que abra.") % Tema.dec_signo(float(p["vitrina"]), 1))
+	if float(p["marca"]) > 0.0:
+		n.append(Idioma.t("Queda en la estación para siempre: %s más el día que abra.") % Tema.dec_signo(float(p["marca"]), 1))
 	if float(p["prob_mal"]) > 0.0:
-		n.append(Idioma.t("%s de que salga mal (%s y %s detenida).") % [Tema.pct_frac(float(p["prob_mal"])), Tema.dec_signo(float(p["ap_mal"]), 1), Tema.cuantos(int(p["semanas_mal"]), "semana", "semanas")])
+		n.append(Idioma.t("%s de que salga mal (aprobación %s y %s detenida).") % [Tema.pct_frac(float(p["prob_mal"])), Tema.dec_signo(float(p["ap_mal"]), 1), Tema.cuantos(int(p["semanas_mal"]), "semana", "semanas")])
+		if _abre(int(p["semanas"])) <= _quedan() and _abre(int(p["semanas_mal"])) > _quedan():
+			n.append(Idioma.t("Si sale mal, ya no alcanzarías a inaugurarla."))
 	if String(p["razon"]) == "fiscal_insuficiente":
 		n.append(Idioma.t("No alcanza la caja: tienes %s.") % Tema.dec(motor.estado.ind("fiscal")))
 	return " ".join(n)
@@ -112,6 +100,7 @@ func _si_no_respondes() -> String:
 
 
 func _responder(k: int) -> Dictionary:
+	_elegida = k
 	return motor.mod.imprevistos.decidir(k)
 
 
@@ -122,6 +111,6 @@ func _lo_que_movio() -> Array[String]:
 
 
 func _consejo() -> String:
-	if bool(_res["vitrina"]):
-		return Idioma.t("Lo rescatado se va a ver en {estacion} el día que abra.").format(_dia["marcas"])
+	if String(_res["marca"]) != "":
+		return "%s: %s." % [_dia["marcas"]["estacion"], Idioma.t(String(_res["marca"]))]
 	return Idioma.t("Las obras bajo tierra encuentran historia; las que van por la calle o en altura, vecinos.")

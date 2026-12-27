@@ -88,7 +88,7 @@ static func fila(motor: MotorTurno, o: Dictionary, al_abrir_obra: Callable) -> B
 	f4.add_theme_constant_override("separation", 10)
 	f4.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if int(o.get("pausa", 0)) > 0:
-		var ld := Tema.etiqueta_corta(Idioma.t("Detenida por un imprevisto: %s") % Tema.cuantos(int(o["pausa"]), "semana más", "semanas más"), 11, Tema.ORO, false, 600)
+		var ld := Tema.etiqueta_corta(detenida(motor, o), 11, Tema.ORO, false, 600)
 		ld.name = "Detenida"
 		f4.add_child(ld)
 	elif not p.is_empty() and int(o["dias_avanzados"]) > int(p["dias"]):
@@ -106,6 +106,16 @@ static func fila(motor: MotorTurno, o: Dictionary, al_abrir_obra: Callable) -> B
 	if al_abrir_obra.is_valid():
 		b.pressed.connect(func() -> void: al_abrir_obra.call(o))
 	return b
+
+
+static func espera_respuesta(motor: MotorTurno, o: Dictionary) -> bool:
+	## ¿Esa obra está detenida porque un imprevisto espera tu respuesta?
+	return String(motor.mod.imprevistos.abierto().get("ob", "")) == String(o.get("id", "-"))
+
+
+static func detenida(motor: MotorTurno, o: Dictionary) -> String:
+	## Por qué no avanza una obra con `pausa`: espera tu respuesta o cuánto le falta.
+	return Idioma.t("Detenida: un imprevisto espera tu respuesta") if espera_respuesta(motor, o) else Idioma.t("Detenida por un imprevisto: %s") % Tema.cuantos(int(o["pausa"]), "semana más", "semanas más")
 
 
 static func barra(motor: MotorTurno, o: Dictionary) -> Control:

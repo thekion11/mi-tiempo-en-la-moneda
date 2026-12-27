@@ -118,7 +118,7 @@ static func imprevisto(motor: MotorTurno) -> void:
 	for k in range((a["datos"]["opciones"] as Array).size()):
 		var p := motor.mod.imprevistos.prever(k)
 		var mal := maxf(0.0, float(p["prob_mal"]))
-		var v := lerpf(float(p["ap"]) + float(p["vitrina"]) - 0.06 * float(p["semanas"]), float(p["ap_mal"]) - 0.06 * float(p["semanas_mal"]), mal) + float(p["caja"])
+		var v := lerpf(float(p["ap"]) + float(p["marca"]) - 0.06 * float(p["semanas"]), float(p["ap_mal"]) - 0.06 * float(p["semanas_mal"]), mal) + float(p["caja"])
 		if bool(p["puede"]) and v > valor:
 			valor = v
 			mejor = k

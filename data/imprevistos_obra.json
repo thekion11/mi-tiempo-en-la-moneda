@@ -1,14 +1,13 @@
 {
- "nota": "Imprevistos en la obra de las líneas que crea el jugador (dueño, 26-dic-2026: «Prepara las cinco», idea 4; docs/DECISIONES.md «Imprevistos en la obra»). Los lee sim/imprevistos_obra.gd desde leyes › imprevistos_obra. Situaciones y cifras FICTICIAS, inspiradas en que la ley 17.288 (art. 26) obliga a avisar de un hallazgo arqueológico y en los hallazgos de la Línea 7 en Renca (2023). «momentos»: en qué parte de la obra llega cada uno y con qué probabilidad. «espera_semanas»: cuánto espera la obra tu respuesta; después el equipo toma la opción «calma». «donde»: por dónde va cada variante. Caso: «donde» puede pasar, «expropiaciones» mínimas de la variante, «peso» en el sorteo. Opción: «semanas» que se detiene la obra, «caja» en puntos, «ap» y «ap_mal» en la región, «prob_mal», «semanas_mal», «vitrina» (la estación muestra lo rescatado). «tamano»: una obra corta se detiene menos y cuesta menos.",
+ "nota": "Imprevistos en la obra de las líneas que crea el jugador (dueño, 26-dic-2026: «Prepara las cinco», idea 4; docs/DECISIONES.md «Imprevistos en la obra»). Los lee sim/imprevistos_obra.gd desde leyes › imprevistos_obra. Situaciones y cifras FICTICIAS, inspiradas en que la ley 17.288 (art. 26) obliga a avisar de un hallazgo arqueológico y en los hallazgos de la Línea 7 en Renca (2023). «momentos»: en qué parte de la obra llega cada uno y con qué probabilidad; antes de «faena» (la licitación) solo los casos con «antes». «espera_semanas»: cuánto espera la obra tu respuesta; después el equipo toma la opción «calma». «separacion_semanas»: mínimo entre uno y otro. «donde» (arriba): por dónde va cada variante; «region_obra»: la región del barrio que opina, si no es la de la propuesta. Caso: «donde» puede pasar, «expropiaciones» mínimas de la variante, «peso» en el sorteo. Opción: «semanas» que se detiene la obra, «caja» en puntos, «ap» y «ap_mal» en la región, «prob_mal», «semanas_mal», «marca» (lo que esa estación conserva para siempre; al abrir suma «marca_ap»). «tamano»: una obra corta se detiene menos y cuesta menos.",
  "fuente": "fuentes.json#ley_17288",
  "reglas": {
   "activo": true,
   "espera_semanas": 3,
-  "sin_repetir": 3,
   "momentos": [
    {
     "desde": 0.08,
-    "hasta": 0.3,
+    "hasta": 0.34,
     "prob": 1.0
    },
    {
@@ -22,10 +21,12 @@
    "min": 0.6,
    "max": 1.2
   },
-  "vitrina_ap": 1.2,
   "texto_motivo": "un imprevisto en la obra de tu línea",
-  "texto_vitrina": "la vitrina de tu nueva estación",
-  "sin_respuesta": "Nadie respondió. El equipo tomó la salida más lenta y segura."
+  "sin_respuesta": "Nadie respondió. El equipo tomó la salida más lenta y segura.",
+  "faena": 0.21,
+  "separacion_semanas": 7,
+  "marca_ap": 1.8,
+  "texto_marca": "lo que tu nueva estación conservó del barrio"
  },
  "donde": {
   "prop_metro_suroriente": {
@@ -102,26 +103,26 @@
    "opciones": [
     {
      "texto": "Rescate completo y una vitrina en la estación",
-     "ap": 0.6,
-     "bien": "Sacaron cada pieza con pincel. Las mejores van a quedar a la vista de quien pase por la estación.",
      "semanas": 14,
-     "vitrina": true
+     "ap": 0.9,
+     "marca": "Vitrina con las vasijas halladas en su obra",
+     "bien": "Sacaron cada pieza con pincel. Las mejores van a quedar a la vista de quien pase por la estación."
     },
     {
      "texto": "Paga un segundo turno de arqueología",
-     "ap": 0.4,
-     "bien": "Con el doble de manos, el rescate terminó antes y las piezas se fueron al museo.",
      "semanas": 5,
-     "caja": -0.5
+     "caja": -1.5,
+     "ap": 0.5,
+     "bien": "Con el doble de manos, el rescate terminó antes y las piezas se fueron al museo."
     },
     {
      "texto": "Que retiren todo en una semana",
-     "ap": 0.0,
-     "bien": "Alcanzó. Quedaron fotos, cajas y varias cejas levantadas.",
      "semanas": 1,
-     "prob_mal": 0.45,
-     "semanas_mal": 22,
+     "ap": 0.4,
+     "prob_mal": 0.3,
+     "semanas_mal": 18,
      "ap_mal": -1.6,
+     "bien": "Alcanzó. Quedaron fotos, cajas y varias cejas levantadas.",
      "mal": "Con el apuro se rompieron piezas y alguien lo denunció. La obra queda detenida."
     }
    ]
@@ -137,26 +138,26 @@
    "opciones": [
     {
      "texto": "Que el andén muestre el muro",
-     "ap": 0.5,
-     "bien": "El muro va a quedar iluminado, detrás de un vidrio. La estación ya tiene su postal.",
      "semanas": 8,
-     "caja": -0.3,
-     "vitrina": true
+     "caja": -0.8,
+     "ap": 0.8,
+     "marca": "El muro antiguo, a la vista detrás de un vidrio",
+     "bien": "El muro va a quedar iluminado, detrás de un vidrio. La estación ya tiene su postal."
     },
     {
      "texto": "Corre el andén unos metros",
-     "ap": 0.3,
-     "bien": "El muro quedó donde estaba y el andén, un poco más allá.",
-     "semanas": 12
+     "semanas": 12,
+     "ap": 0.6,
+     "bien": "El muro quedó donde estaba y el andén, un poco más allá."
     },
     {
      "texto": "Regístralo y sácalo",
-     "ap": 0.0,
-     "bien": "Quedó dibujado ladrillo por ladrillo. En el lugar ya no queda nada que ver.",
-     "semanas": 2,
-     "prob_mal": 0.4,
-     "semanas_mal": 20,
+     "semanas": 1,
+     "ap": 0.3,
+     "prob_mal": 0.28,
+     "semanas_mal": 18,
      "ap_mal": -1.4,
+     "bien": "Quedó dibujado ladrillo por ladrillo. En el lugar ya no queda nada que ver.",
      "mal": "El barrio llegó a tribunales con fotos del muro. La obra queda detenida."
     }
    ]
@@ -171,25 +172,25 @@
    "opciones": [
     {
      "texto": "Más bombas, de día y de noche",
-     "ap": 0.2,
-     "bien": "En tres semanas el túnel estaba seco. El ruido de las bombas, no tanto.",
      "semanas": 3,
-     "caja": -0.5
+     "caja": -1.5,
+     "ap": 0.4,
+     "bien": "En tres semanas el túnel estaba seco. El ruido de las bombas, no tanto."
     },
     {
      "texto": "Para y sella el terreno con calma",
-     "ap": 0.3,
-     "bien": "Sellaron metro a metro. Nadie salió en las noticias, y eso era lo bueno.",
-     "semanas": 11
+     "semanas": 11,
+     "ap": 0.8,
+     "bien": "Sellaron metro a metro. Nadie salió en las noticias, y eso era lo bueno."
     },
     {
      "texto": "Sigue excavando con lo que hay",
-     "ap": 0.0,
-     "bien": "El agua cedió sola a los pocos días. Fue suerte y todos lo saben.",
      "semanas": 0,
-     "prob_mal": 0.5,
-     "semanas_mal": 20,
-     "ap_mal": -1.8,
+     "ap": 0.4,
+     "prob_mal": 0.3,
+     "semanas_mal": 18,
+     "ap_mal": -1.6,
+     "bien": "El agua cedió sola a los pocos días. Fue suerte y todos lo saben.",
      "mal": "Cedió un tramo del techo. No hay heridos, pero hay que rehacer cincuenta metros."
     }
    ]
@@ -206,25 +207,25 @@
    "opciones": [
     {
      "texto": "Solo trabajo de día",
-     "ap": 0.9,
-     "bien": "A las ocho de la noche se apagan las máquinas. El barrio lo agradece; el calendario, no.",
-     "semanas": 10
+     "semanas": 10,
+     "ap": 1.3,
+     "bien": "A las ocho de la noche se apagan las máquinas. El barrio lo agradece; el calendario, no."
     },
     {
      "texto": "Paneles contra el ruido y ventanas nuevas",
-     "ap": 0.6,
-     "bien": "Desde las piezas ya casi no se oye. La obra apenas se detuvo.",
      "semanas": 1,
-     "caja": -0.4
+     "caja": -1.2,
+     "ap": 0.8,
+     "bien": "Desde las piezas ya casi no se oye. La obra apenas se detuvo."
     },
     {
      "texto": "Sigue de noche",
-     "ap": -0.4,
-     "bien": "El barrio aguantó de mala gana. Los carteles siguen en las ventanas.",
      "semanas": 0,
-     "prob_mal": 0.5,
+     "ap": -0.2,
+     "prob_mal": 0.3,
      "semanas_mal": 8,
-     "ap_mal": -1.7,
+     "ap_mal": -1.6,
+     "bien": "El barrio aguantó de mala gana. Los carteles siguen en las ventanas.",
      "mal": "Cortaron la calle tres noches seguidas y las máquinas no pudieron entrar."
     }
    ]
@@ -242,28 +243,30 @@
    "opciones": [
     {
      "texto": "Mejora la oferta y paga el traslado",
-     "ap": 0.4,
-     "bien": "Se fueron a tres cuadras, con el limonero en una carretilla.",
      "semanas": 2,
-     "caja": -0.4
+     "caja": -1.3,
+     "ap": 0.5,
+     "bien": "Se fueron a tres cuadras, con el limonero en una carretilla."
     },
     {
      "texto": "Cambia el acceso y deja la casa en pie",
-     "ap": 0.9,
-     "bien": "La casa sigue ahí. La estación tiene una curva rara y el barrio, una historia que contar.",
-     "semanas": 10
+     "semanas": 10,
+     "ap": 1.2,
+     "marca": "La casa de la esquina sigue en pie junto al acceso",
+     "bien": "La casa sigue ahí. La estación tiene una curva rara y el barrio, una historia que contar."
     },
     {
      "texto": "Que lo resuelvan los tribunales",
-     "ap": 0.0,
+     "semanas": 3,
+     "ap": 0.3,
+     "prob_mal": 0.35,
+     "semanas_mal": 16,
+     "ap_mal": -1.3,
      "bien": "El fallo salió rápido y a favor de la obra. En la foto de la demolición estaba toda la cuadra.",
-     "semanas": 4,
-     "prob_mal": 0.5,
-     "semanas_mal": 18,
-     "ap_mal": -1.2,
      "mal": "El tribunal le dio la razón a la familia. Hay que rehacer el plano del acceso."
     }
-   ]
+   ],
+   "antes": true
   },
   "arboles": {
    "titulo": "Hay árboles en el camino",
@@ -276,24 +279,26 @@
    "opciones": [
     {
      "texto": "Trasplántalos a un parque",
-     "ap": 0.7,
-     "bien": "Viajaron de noche, en camión y con las raíces envueltas. Casi todos prendieron.",
      "semanas": 4,
-     "caja": -0.4
+     "caja": -1.2,
+     "ap": 0.9,
+     "bien": "Viajaron de noche, en camión y con las raíces envueltas. Casi todos prendieron."
     },
     {
      "texto": "Corre la vía y salva los más viejos",
-     "ap": 0.8,
-     "bien": "La vía hace un quiebre para no tocarlos. Van a dar sombra a la parada.",
-     "semanas": 9
+     "semanas": 9,
+     "ap": 1.2,
+     "marca": "Los árboles más viejos dan sombra a la salida",
+     "bien": "La vía hace un quiebre para no tocarlos. Van a dar sombra a la parada."
     },
     {
      "texto": "Sácalos y planta el triple",
+     "semanas": 0,
      "ap": -0.9,
-     "bien": "Los nuevos miden un metro. La foto del antes y el después dio la vuelta al país.",
-     "semanas": 0
+     "bien": "Los nuevos miden un metro. La foto del antes y el después dio la vuelta al país."
     }
-   ]
+   ],
+   "antes": true
   },
   "comercio": {
    "titulo": "Las obras vacían los negocios",
@@ -306,22 +311,22 @@
    "opciones": [
     {
      "texto": "Un fondo para los negocios de la cuadra",
-     "ap": 0.7,
-     "bien": "La panadería siguió abierta y mandó marraquetas a la obra.",
      "semanas": 0,
-     "caja": -0.4
+     "caja": -1.2,
+     "ap": 0.9,
+     "bien": "La panadería siguió abierta y mandó marraquetas a la obra."
     },
     {
      "texto": "Abre la cuadra por mitades",
-     "ap": 0.6,
-     "bien": "Siempre hubo una vereda libre. La obra avanzó a medias, los negocios no cerraron.",
-     "semanas": 8
+     "semanas": 8,
+     "ap": 1.0,
+     "bien": "Siempre hubo una vereda libre. La obra avanzó a medias, los negocios no cerraron."
     },
     {
      "texto": "Cuelga un letrero: «Seguimos atendiendo»",
+     "semanas": 0,
      "ap": -0.8,
-     "bien": "El letrero quedó bonito. Dos negocios cerraron igual.",
-     "semanas": 0
+     "bien": "El letrero quedó bonito. Dos negocios cerraron igual."
     }
    ]
   },
@@ -336,28 +341,30 @@
    "opciones": [
     {
      "texto": "Mesa con el barrio y vigas más bajas",
-     "ap": 0.9,
-     "bien": "Discutieron seis reuniones y bajaron las vigas. El plano nuevo lleva la firma del barrio.",
-     "semanas": 12
+     "semanas": 12,
+     "ap": 1.3,
+     "bien": "Discutieron seis reuniones y bajaron las vigas. El plano nuevo lleva la firma del barrio."
     },
     {
      "texto": "Una plaza con luz debajo del viaducto",
-     "ap": 0.6,
-     "bien": "Donde iba a haber sombra y autos hay una cancha. Siguen sin querer las vigas, pero la usan.",
      "semanas": 3,
-     "caja": -0.5
+     "caja": -1.6,
+     "ap": 0.8,
+     "marca": "Una plaza con cancha debajo del viaducto",
+     "bien": "Donde iba a haber sombra y autos hay una cancha. Siguen sin querer las vigas, pero la usan."
     },
     {
      "texto": "El plano no se toca",
-     "ap": -0.3,
-     "bien": "Las vigas subieron como estaban dibujadas. Las cuatro mil firmas también quedaron guardadas.",
      "semanas": 0,
-     "prob_mal": 0.5,
-     "semanas_mal": 20,
-     "ap_mal": -1.7,
+     "ap": -0.2,
+     "prob_mal": 0.35,
+     "semanas_mal": 18,
+     "ap_mal": -1.6,
+     "bien": "Las vigas subieron como estaban dibujadas. Las cuatro mil firmas también quedaron guardadas.",
      "mal": "El barrio ganó en tribunales: hay que conversar igual, con la obra detenida."
     }
-   ]
+   ],
+   "antes": true
   },
   "matriz": {
    "titulo": "Rompieron una matriz de agua",
@@ -371,25 +378,25 @@
    "opciones": [
     {
      "texto": "Camiones aljibe y reparación de urgencia",
-     "ap": 0.4,
-     "bien": "El agua volvió esa misma noche. Hasta hubo fila para agradecer.",
      "semanas": 1,
-     "caja": -0.3
+     "caja": -1.0,
+     "ap": 0.6,
+     "bien": "El agua volvió esa misma noche. Hasta hubo fila para agradecer."
     },
     {
      "texto": "Revisa todas las cañerías antes de seguir",
-     "ap": 0.3,
-     "bien": "Aparecieron otras cuatro que nadie tenía anotadas. Esas ya no se rompen.",
-     "semanas": 7
+     "semanas": 7,
+     "ap": 0.8,
+     "bien": "Aparecieron otras cuatro que nadie tenía anotadas. Esas ya no se rompen."
     },
     {
      "texto": "Repara y sigue",
-     "ap": -0.2,
-     "bien": "El parche aguantó. El barrio llenó baldes por si acaso.",
      "semanas": 0,
-     "prob_mal": 0.35,
-     "semanas_mal": 6,
-     "ap_mal": -1.6,
+     "ap": 0.2,
+     "prob_mal": 0.3,
+     "semanas_mal": 7,
+     "ap_mal": -1.5,
+     "bien": "El parche aguantó. El barrio llenó baldes por si acaso.",
      "mal": "Al tercer día se rompió otra. Esta vez, a la hora de almuerzo."
     }
    ]
@@ -405,28 +412,168 @@
    "opciones": [
     {
      "texto": "Una calle nueva para la feria, con luz y baños",
-     "ap": 0.8,
-     "bien": "La feria se cambió con música. Los tomates cuestan lo mismo, dicen.",
      "semanas": 1,
-     "caja": -0.3
+     "caja": -1.1,
+     "ap": 1.0,
+     "marca": "La feria libre, a la salida de la estación",
+     "bien": "La feria se cambió con música. Los tomates cuestan lo mismo, dicen."
     },
     {
      "texto": "Trabaja solo los días sin feria",
-     "ap": 0.7,
-     "bien": "Dos días de feria, cuatro de obra. Todos aprendieron el calendario.",
-     "semanas": 9
+     "semanas": 9,
+     "ap": 1.1,
+     "bien": "Dos días de feria, cuatro de obra. Todos aprendieron el calendario."
     },
     {
      "texto": "Que se muevan esta semana",
-     "ap": -0.3,
-     "bien": "Se movieron, reclamando. La calle nueva les queda en subida.",
      "semanas": 0,
-     "prob_mal": 0.5,
-     "semanas_mal": 5,
-     "ap_mal": -1.5,
+     "ap": -0.2,
+     "prob_mal": 0.3,
+     "semanas_mal": 6,
+     "ap_mal": -1.4,
+     "bien": "Se movieron, reclamando. La calle nueva les queda en subida.",
      "mal": "La feria se instaló igual, entre las máquinas."
+    }
+   ],
+   "antes": true
+  },
+  "desvio": {
+   "titulo": "El desvío colapsó el barrio",
+   "texto": "Los autos que ya no caben por la obra de {estacion} se metieron a las calles chicas. Una ambulancia tardó media hora en salir.",
+   "donde": [
+    "superficie",
+    "elevada"
+   ],
+   "calma": 1,
+   "opciones": [
+    {
+     "texto": "Inspectores y semáforos en cada esquina",
+     "semanas": 1,
+     "caja": -1.1,
+     "ap": 0.7,
+     "bien": "A la semana el tránsito fluía. Los inspectores ya saben el nombre de los perros."
+    },
+    {
+     "texto": "Achica la faena para abrir una pista",
+     "semanas": 8,
+     "ap": 0.9,
+     "bien": "Una pista libre cambió todo. La obra quedó más angosta y más lenta."
+    },
+    {
+     "texto": "Que cada quien busque su ruta",
+     "semanas": 0,
+     "ap": -0.3,
+     "prob_mal": 0.3,
+     "semanas_mal": 6,
+     "ap_mal": -1.5,
+     "bien": "Los conductores aprendieron solos, a bocinazos.",
+     "mal": "Un choque cerró la calle principal y la obra con ella."
+    }
+   ]
+  },
+  "colegio": {
+   "titulo": "El colegio queda pegado a la obra",
+   "texto": "A treinta metros de {estacion} hay un colegio. Con el polvo y el ruido, tres cursos hacen clases en el patio de atrás.",
+   "donde": [
+    "subterranea",
+    "superficie",
+    "elevada"
+   ],
+   "calma": 0,
+   "opciones": [
+    {
+     "texto": "Lo más ruidoso, solo en vacaciones",
+     "semanas": 10,
+     "ap": 1.2,
+     "bien": "En clases se escucha a la profesora. En febrero, solo a las máquinas."
+    },
+    {
+     "texto": "Ventanas dobles y filtros para el colegio",
+     "semanas": 1,
+     "caja": -1.2,
+     "ap": 0.9,
+     "bien": "Volvieron todos a su sala. El curso de ciencias mide el polvo cada lunes."
+    },
+    {
+     "texto": "Avísales y sigue",
+     "semanas": 0,
+     "ap": -0.3,
+     "prob_mal": 0.35,
+     "semanas_mal": 7,
+     "ap_mal": -1.6,
+     "bien": "El año terminó con dolor de cabeza y sin suspender clases.",
+     "mal": "Las familias se tomaron la entrada de la obra con sillas y todo."
+    }
+   ]
+  },
+  "mural": {
+   "titulo": "Pintaron la reja entera",
+   "texto": "De un día para otro, la reja de {estacion} amaneció con un mural de ochenta metros: el barrio, su gente y un tren. La reja hay que moverla el lunes.",
+   "donde": [
+    "subterranea",
+    "superficie",
+    "elevada"
+   ],
+   "calma": 1,
+   "opciones": [
+    {
+     "texto": "Que el mural se quede en la estación",
+     "semanas": 2,
+     "caja": -1.0,
+     "ap": 0.7,
+     "marca": "El mural del barrio, en el pasillo de entrada",
+     "bien": "Lo desmontaron panel por panel. Va a recibir a la gente en el pasillo de entrada."
+    },
+    {
+     "texto": "Mueve la reja con cuidado, pieza a pieza",
+     "semanas": 8,
+     "ap": 0.7,
+     "bien": "El mural sigue en la calle, unos metros más allá."
+    },
+    {
+     "texto": "Mueve la reja y ya",
+     "semanas": 0,
+     "ap": -0.8,
+     "bien": "El mural quedó cortado en tres. Alguien pintó encima: «gracias por nada»."
+    }
+   ]
+  },
+  "cables": {
+   "titulo": "Un enredo de cables sin dueño",
+   "texto": "Sobre la calle de {estacion} cuelgan cientos de cables. Las empresas dicen que no son suyos y las máquinas no pasan por debajo.",
+   "donde": [
+    "superficie",
+    "elevada"
+   ],
+   "calma": 1,
+   "opciones": [
+    {
+     "texto": "Entiérralos de una vez",
+     "semanas": 3,
+     "caja": -1.4,
+     "ap": 1.0,
+     "bien": "Por primera vez en años, en esa cuadra se ve el cielo."
+    },
+    {
+     "texto": "Que cada empresa revise los suyos",
+     "semanas": 9,
+     "ap": 0.8,
+     "bien": "Uno por uno, aparecieron los dueños. La mitad no llevaba nada."
+    },
+    {
+     "texto": "Corta los que no tengan nombre",
+     "semanas": 0,
+     "ap": 0.4,
+     "prob_mal": 0.3,
+     "semanas_mal": 6,
+     "ap_mal": -1.5,
+     "bien": "Eran cables muertos. Llenaron dos camiones.",
+     "mal": "Uno sí tenía dueño: el barrio pasó cuatro días sin internet."
     }
    ]
   }
+ },
+ "region_obra": {
+  "prop_tren_valparaiso": "metropolitana"
  }
 }

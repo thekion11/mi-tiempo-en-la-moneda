@@ -2,12 +2,13 @@ class_name ImprevistosObra
 extends RefCounted
 ## Imprevistos en la obra de tus líneas (dueño, 26-dic-2026: «Prepara las cinco», idea 4; docs/DECISIONES.md «Imprevistos en la obra»). Al
 ## excavar aparecen vasijas o un muro antiguo; al construir en la calle, el barrio reclama. La obra se detiene mientras decides y después las
-## semanas que pida tu salida: eliges entre plazo, costo y patrimonio. Lo que rescatas queda en una vitrina de la estación y se nota al abrir.
+## semanas que pida tu salida: eliges entre plazo, costo y patrimonio. Algunas salidas dejan una marca en esa estación (una vitrina, el
+## mural del barrio, la feria): se nota el día que abre.
 ##
 ## Datos: data/imprevistos_obra.json (leyes › imprevistos_obra). Decisión: entrada «ext» (módulo «imprevistos»). Azar propio (semilla + obra): no
 ## gasta m.rng. La obra detenida lleva obra["pausa"] = semanas que faltan (MotorObras.avanzar). Estado: estado.extra["imprevistos"] = {o: {id de
 ## obra: [avances en que llega cada imprevisto que falta]}, act: {id, ob, lin, est: índice de la estación, sem, c: ciclo}, h: [{id, ob, lin, est,
-## op (-1: decidió el equipo), bien, sem, s: semanas detenida, ap, v: 1 si dejó vitrina, 2 si ya abrió}]}.
+## op (-1: decidió el equipo), bien, c: ciclo, sem, s: semanas detenida en total, ap, v: 1 si dejó una marca, 2 si esa estación ya abrió}]}.
 
 const MODULO := "imprevistos"
 const _NADA := {}
@@ -70,14 +71,14 @@ func resuelto_solo() -> Dictionary:
 
 
 func de_linea(lin: String) -> Dictionary:
-	## Lo que pasó en la obra de esa línea: {total, semanas, vitrinas: [{id, est, abierta}]}.
-	var res := {"total": 0, "semanas": 0, "vitrinas": []}
+	## Lo que pasó en la obra de esa línea: {total, semanas, marcas: [{id, est: índice de la estación, texto (sin traducir), abierta}]}.
+	var res := {"total": 0, "semanas": 0, "marcas": []}
 	for x in estado().get("h", []):
 		if String(x["lin"]) == lin:
 			res["total"] += 1
 			res["semanas"] += int(x["s"])
-			if int(x["v"]) > 0:
-				(res["vitrinas"] as Array).append({"id": x["id"], "est": int(x["est"]), "abierta": int(x["v"]) > 1})
+			if int(x["v"]) > 0 and cfg()["casos"].has(x["id"]):
+				(res["marcas"] as Array).append({"id": x["id"], "est": int(x["est"]), "texto": String(cfg()["casos"][x["id"]]["opciones"][int(x["op"])].get("marca", "")), "abierta": int(x["v"]) > 1})
 	return res
 
 
@@ -87,7 +88,7 @@ func _azar(sal: String) -> float:
 
 # ---------------------------------------------------------------- semana
 func amanecer() -> void:
-	## Cada semana de gobierno: abren las vitrinas de las estaciones nuevas, el equipo resuelve lo que no respondiste y, si toca, llega un
+	## Cada semana de gobierno: se celebra lo que conservaron las estaciones que abren, el equipo resuelve lo que no respondiste y, si toca, llega un
 	## imprevisto a una de tus obras. Sin líneas propias no hace nada.
 	var _m: MotorTurno = _ref.get_ref()
 	if _m.estado.lineas_jugador.is_empty() or cfg().is_empty() or not bool(cfg()["reglas"]["activo"]):
@@ -95,13 +96,20 @@ func amanecer() -> void:
 	if not _m.estado.extra.has(MODULO):
 		_m.estado.extra[MODULO] = {"o": {}, "act": {}, "h": []}
 	var s: Dictionary = _m.estado.extra[MODULO]
-	_vitrinas(_m, s)
+	_marcas(_m, s)
 	if not (s["act"] as Dictionary).is_empty():
 		if abierto().is_empty():
-			s["act"] = {}  # quedó de otro gobierno o la obra ya no está: no se cobra
+			var ob_a := _obra(_m, String(s["act"]["ob"]))
+			if not ob_a.is_empty():
+				ob_a["pausa"] = 0
+			s["act"] = {}  # quedó de otro gobierno o la obra ya no está: no se cobra ni sigue detenida
 		elif faltan() <= 0:
 			_cerrar(_m, s, -1)
 		return
+	var r: Dictionary = cfg()["reglas"]
+	var h: Array = s["h"]
+	var espacio: bool = (h.is_empty() or _m.eventos.semana_abs() - int(h[-1]["sem"]) >= int(r["separacion_semanas"])) and _m.mod.dias_red.abierto().is_empty() \
+			and _m.estado.turno_actual + int(r["espera_semanas"]) <= _m.turnos_mandato()  # ni pegados, ni junto a un día difícil, ni al final, sin tiempo para responder
 	for ob in _m.estado.obras_en_curso:
 		var lin := String(ob.get("linea", ""))
 		if lin == "":
@@ -111,11 +119,13 @@ func amanecer() -> void:
 		if not (s["o"] as Dictionary).has(id):
 			s["o"][id] = _momentos(id).filter(func(u: float) -> bool: return u > av)  # una obra que ya iba avanzada no recibe de golpe los que se saltó
 		var faltantes: Array = s["o"][id]
-		if faltantes.is_empty() or av < float(faltantes[0]) or not _m.mod.dias_red.abierto().is_empty():
+		if not espacio or faltantes.is_empty() or av < float(faltantes[0]):
 			continue
-		faltantes.pop_front()
-		if _llega(_m, s, ob, lin):
+		if _llega(_m, s, ob, lin, av):
+			faltantes.pop_front()
 			return
+		if av >= float(r["faena"]):
+			faltantes.pop_front()  # no quedaba ninguno para esta obra
 
 
 func _momentos(id: String) -> Array:
@@ -134,7 +144,8 @@ func _donde(_m: MotorTurno, ln: Dictionary) -> Array:
 	return cfg()["donde"].get(String(ln["prop"]), _NADA).get(vr, ["superficie"])
 
 
-func _llega(_m: MotorTurno, s: Dictionary, ob: Dictionary, lin: String) -> bool:
+func _llega(_m: MotorTurno, s: Dictionary, ob: Dictionary, lin: String, av: float) -> bool:
+	## Sortea uno que calce con la obra. No se repiten en el mismo gobierno; en la licitación, solo los del barrio que se adelanta a las máquinas.
 	var ln := _linea(_m, lin)
 	if ln.is_empty() or (ln["estaciones"] as Array).is_empty():
 		return false
@@ -143,14 +154,18 @@ func _llega(_m: MotorTurno, s: Dictionary, ob: Dictionary, lin: String) -> bool:
 	for v in _m.catalogo_propuestas.get(String(ln["prop"]), _NADA).get("variantes", []):
 		if String(v["id"]) == String(_m.mod.metro.estado(lin).get("vr", ln["variante"])):
 			expro = int(v["expropiaciones"])
-	var usados: Array = (s["h"] as Array).filter(func(x: Dictionary) -> bool: return String(x["lin"]) == lin).map(func(x: Dictionary) -> String: return String(x["id"]))
-	var ultimos: Array = (s["h"] as Array).slice(-int(cfg()["reglas"]["sin_repetir"])).map(func(x: Dictionary) -> String: return String(x["id"]))
+	var usados: Array = (s["h"] as Array).filter(func(x: Dictionary) -> bool: return String(x["lin"]) == lin or int(x["c"]) == _m.estado.ciclo).map(func(x: Dictionary) -> String: return String(x["id"]))
+	var en_faena := av >= float(cfg()["reglas"]["faena"])
 	var lista: Array[String] = []
+	var distintos := 0
 	for id in cfg()["casos"]:
 		var c: Dictionary = cfg()["casos"][id]
-		if not usados.has(id) and not ultimos.has(id) and expro >= int(c.get("expropiaciones", 0)) and (c["donde"] as Array).any(func(x: Variant) -> bool: return donde.has(x)):
+		if not usados.has(id) and (en_faena or bool(c.get("antes", false))) and expro >= int(c.get("expropiaciones", 0)) and (c["donde"] as Array).any(func(x: Variant) -> bool: return donde.has(x)):
+			distintos += 1
 			for _k in range(int(c.get("peso", 1))):
 				lista.append(String(id))
+	if distintos < 2 and not en_faena:
+		return false  # con uno solo posible, mejor esperar a que empiece la faena
 	if lista.is_empty():
 		return false
 	var sal := "%s:%d" % [ob["id"], ob["dias_avanzados"]]
@@ -163,15 +178,20 @@ func _llega(_m: MotorTurno, s: Dictionary, ob: Dictionary, lin: String) -> bool:
 	return true
 
 
-func _vitrinas(_m: MotorTurno, s: Dictionary) -> void:
-	## Lo rescatado se muestra cuando abre su estación: la región lo celebra una vez.
+static func _region(_m: MotorTurno, prop: String) -> String:
+	## La región del barrio que opina: las estaciones del tren a Valparaíso que se ven están en Santiago.
+	return String((_m.catalogo_leyes["imprevistos_obra"]["region_obra"] as Dictionary).get(prop, RedMetro.region(_m, prop)))
+
+
+func _marcas(_m: MotorTurno, s: Dictionary) -> void:
+	## Lo que una estación conservó se celebra una vez, el día que abre.
 	for x in s["h"]:
 		if int(x["v"]) == 1 and _m.mod.metro.funciona(String(x["lin"])) and _m.mod.metro.estaciones_abiertas(String(x["lin"])) > int(x["est"]):
 			x["v"] = 2
-			_m.fx.causa_en_curso = String(cfg()["reglas"]["texto_vitrina"])
-			_m.fx.aplicar_efecto({"ind": "aprobacion", "delta": float(cfg()["reglas"]["vitrina_ap"])}, 1.0, RedMetro.region(_m, String(_linea(_m, String(x["lin"])).get("prop", ""))))
+			_m.fx.causa_en_curso = String(cfg()["reglas"]["texto_marca"])
+			_m.fx.aplicar_efecto({"ind": "aprobacion", "delta": float(cfg()["reglas"]["marca_ap"])}, 1.0, _region(_m, String(_linea(_m, String(x["lin"])).get("prop", ""))))
 			_m.fx.causa_en_curso = ""
-			_m.estado.registrar_accion("imprevisto", {"fase": "vitrina", "id": x["id"], "lin": x["lin"], "est": x["est"]}, true)
+			_m.estado.registrar_accion("imprevisto", {"fase": "marca", "id": x["id"], "lin": x["lin"], "est": x["est"]}, true)
 
 
 # ---------------------------------------------------------------- opciones
@@ -183,14 +203,14 @@ func _tamano(ob: Dictionary) -> float:
 
 func prever(k: int) -> Dictionary:
 	## Lo que implica la opción `k`: {puede, razon, caja (puntos, negativo = gasto), semanas (que se detiene), prob_mal (0 a 1; -1 si no hay azar),
-	## semanas_mal, ap, ap_mal (aprobación en la región), vitrina (aprobación el día que abra la estación; 0 si no deja nada)}.
+	## semanas_mal, ap, ap_mal (aprobación en la región), marca (aprobación el día que abra la estación; 0 si no deja nada)}.
 	var a := abierto()
 	var _m: MotorTurno = _ref.get_ref()
 	var o: Dictionary = a["datos"]["opciones"][k]
 	var t := _tamano(a["obra"])
 	var res := {"puede": true, "razon": "", "caja": float(o.get("caja", 0.0)) * t, "semanas": roundi(float(o.get("semanas", 0)) * t), "prob_mal": float(o.get("prob_mal", -1.0)),
 			"semanas_mal": roundi(float(o.get("semanas_mal", 0)) * t), "ap": float(o["ap"]) * (_m.fx.rendimiento() if float(o["ap"]) > 0.0 else 1.0), "ap_mal": float(o.get("ap_mal", 0.0)),
-			"vitrina": float(cfg()["reglas"]["vitrina_ap"]) * _m.fx.rendimiento() if bool(o.get("vitrina", false)) else 0.0}
+			"marca": float(cfg()["reglas"]["marca_ap"]) * _m.fx.rendimiento() if o.has("marca") else 0.0}
 	if float(res["caja"]) < 0.0:
 		var caja := _m.legal.presupuesto([{"ind": "fiscal", "delta": res["caja"]}], _m.estado)
 		if not caja.is_empty():
@@ -201,7 +221,7 @@ func prever(k: int) -> Dictionary:
 
 # ---------------------------------------------------------------- decisión
 func decidir(k: int) -> Dictionary:
-	## Tu respuesta al imprevisto abierto: {ok, bien, texto, ap, caja, semanas, vitrina} o {ok: false, razon}.
+	## Tu respuesta al imprevisto abierto: {ok, bien, texto, ap, caja, semanas, marca: lo que conserva la estación, sin traducir, o ""} o {ok: false, razon}.
 	var a := abierto()
 	if a.is_empty():
 		return {"ok": false, "razon": "imprevisto_cerrado"}
@@ -236,14 +256,14 @@ func _cerrar(_m: MotorTurno, s: Dictionary, k: int) -> Dictionary:
 	if k >= 0:
 		texto = String(a["datos"]["opciones"][k]["bien" if bien else "mal"])
 	(a["obra"] as Dictionary)["pausa"] = semanas
-	var vitrina: bool = k >= 0 and bien and float(p["vitrina"]) > 0.0
+	var marca := String(a["datos"]["opciones"][k].get("marca", "")) if k >= 0 and bien else ""
 	s["act"] = {}
-	(s["h"] as Array).append({"id": a["id"], "ob": a["ob"], "lin": a["lin"], "est": a["est"], "op": k, "bien": bien, "sem": _m.eventos.semana_abs(), "s": semanas, "ap": snappedf(ap, 0.001), "v": 1 if vitrina else 0})
+	(s["h"] as Array).append({"id": a["id"], "ob": a["ob"], "lin": a["lin"], "est": a["est"], "op": k, "bien": bien, "c": _m.estado.ciclo, "sem": _m.eventos.semana_abs(), "s": semanas + _m.eventos.semana_abs() - int(a["sem"]), "ap": snappedf(ap, 0.001), "v": 0 if marca == "" else 1})
 	_m.fx.causa_en_curso = String(cfg()["reglas"]["texto_motivo"])
 	if caja != 0.0:
 		_m.fx.aplicar_efecto({"ind": "fiscal", "delta": caja}, 1.0, "")
 	if ap != 0.0:
-		_m.fx.aplicar_efecto({"ind": "aprobacion", "delta": ap / (_m.fx.rendimiento() if ap > 0.0 else 1.0)}, 1.0, RedMetro.region(_m, String(a["linea"]["prop"])))
+		_m.fx.aplicar_efecto({"ind": "aprobacion", "delta": ap / (_m.fx.rendimiento() if ap > 0.0 else 1.0)}, 1.0, _region(_m, String(a["linea"]["prop"])))
 	_m.fx.causa_en_curso = ""
 	_m.estado.registrar_accion("imprevisto", {"fase": "cierra", "id": a["id"], "lin": a["lin"], "op": k, "bien": bien}, true)
-	return {"ok": true, "bien": bien, "texto": texto, "ap": ap, "caja": caja, "semanas": semanas, "vitrina": vitrina}
+	return {"ok": true, "bien": bien, "texto": texto, "ap": ap, "caja": caja, "semanas": semanas, "marca": marca}

@@ -11,15 +11,17 @@ const PIEL := ["#8D5A3B", "#C68E64", "#E8B98F"]
 var id := ""
 var color := Color.WHITE
 var numero := ""
+var final := ""  # cómo terminó: "" (sin responder), «mal», «marca» (lo conserva la estación) o «bien» y el número de la salida
 var _t := 0.0
 
 
-static func crear(p_id: String, p_color: Color, p_numero: String) -> EscenaObra:
+static func crear(p_id: String, p_color: Color, p_numero: String, p_final: String = "") -> EscenaObra:
 	var e := EscenaObra.new()
 	e.name = "Escena"
 	e.id = p_id
 	e.color = p_color
 	e.numero = p_numero
+	e.final = p_final
 	e.custom_minimum_size = Vector2(0, ALTO)
 	e.clip_contents = true
 	e.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -49,7 +51,19 @@ func _draw() -> void:
 		_corte(size.x, size.y)
 	else:
 		_calle(size.x, size.y - 14.0, noche)
+	if final == "mal":
+		_cinta(size.x, size.y)
 	_letrero()
+
+
+func _cinta(w: float, h: float) -> void:
+	## La obra quedó detenida: cinta de peligro de lado a lado.
+	var a := Vector2(0, h * 0.62)
+	var b := Vector2(w, h * 0.5)
+	draw_line(a, b, Color("#F2F2EE"), 9.0)
+	var n := int(w / 22.0)
+	for k in range(n):
+		draw_line(a.lerp(b, (float(k) + 0.1) / float(n)), a.lerp(b, (float(k) + 0.6) / float(n)), Tema.ROJO, 9.0)
 
 
 func _letrero() -> void:
@@ -100,9 +114,12 @@ func _corte(w: float, h: float) -> void:
 	var punta := Vector2(foso.get_center().x + sin(_t * 0.9) * 14.0, 10)
 	draw_line(Vector2(gx + 16.0, 10), Vector2(foso.position.x + 6.0, 10), Color("#E3B341"), 3.0)
 	draw_line(punta, punta + Vector2(0, suelo * 0.8), Color("#3A3F44"), 1.2)
+	var luz := Rect2(foso.position.x + foso.size.x * 0.21, fondo - 34.0, foso.size.x * 0.69, 33.0)
+	if final == "marca":  # ya es parte de la estación: luz y vidrio
+		draw_colored_polygon(PackedVector2Array([Vector2(luz.get_center().x - 8.0, foso.position.y + 4.0), Vector2(luz.get_center().x + 8.0, foso.position.y + 4.0), luz.end, Vector2(luz.position.x, luz.end.y)]), Color(1, 0.93, 0.7, 0.28))
 	match id:
 		"vasijas":
-			for k in range(4):
+			for k in range(4 if final in ["", "marca"] else 0):
 				var p := Vector2(foso.position.x + foso.size.x * (0.3 + 0.17 * float(k)), fondo - 1.0)
 				var c := Color(["#C4683F", "#B5573A", "#D08A4E", "#A84E36"][k])
 				draw_circle(p + Vector2(0, -7), 6.5, c)
@@ -114,21 +131,29 @@ func _corte(w: float, h: float) -> void:
 		"muro":
 			var ancho := foso.size.x * 0.42
 			var x0 := foso.position.x + foso.size.x * 0.38
-			for f in range(6):
+			for f in range(6 if final != "bien2" else 0):
 				for c in range(int(ancho / 12.0) + 1):
 					var r := Rect2(x0 + float(c) * 12.0 - (6.0 if f % 2 == 1 else 0.0), fondo - 6.0 * float(f + 1), 11, 5).intersection(Rect2(x0, 0, ancho, h))
 					if r.size.x > 1.0 and not (f == 5 and c % 3 == 0):
 						draw_rect(r, Color("#B4553B").lerp(Color("#D9A77F"), float((f * 7 + c * 5) % 6) / 9.0))
 			_persona(Vector2(foso.position.x + 14.0, fondo), 0, true)
 		"napa":
-			var nivel := fondo - 15.0 + sin(_t * 2.0) * 1.2
+			var nivel := fondo - (3.0 if final.begins_with("bien") else 15.0) + sin(_t * 2.0) * 1.2
 			for lado in [foso.position.x, foso.end.x - 3.0]:
 				draw_rect(Rect2(lado, foso.position.y + foso.size.y * 0.35, 3, foso.size.y * 0.5), Color("#8CC7E8"))
 			_persona(Vector2(foso.position.x + 16.0, fondo - 6.0), 1, true)
 			_persona(Vector2(foso.end.x - 22.0, fondo - 6.0), 0, true)
 			draw_rect(Rect2(foso.position.x, nivel, foso.size.x, fondo - nivel), Color(0.35, 0.62, 0.8, 0.75))
-			for k in range(7):
+			for k in range(7 if final != "bien1" else 0):
 				draw_circle(Vector2(foso.position.x + foso.size.x * (0.1 + 0.13 * float(k)), fondo - 3.0 - fmod(_t * 6.0 + float(k) * 3.0, 10.0)), 1.4, Color(1, 1, 1, 0.6))
+	if final == "marca":
+		_vidrio(luz)
+
+
+func _vidrio(r: Rect2) -> void:
+	draw_rect(r, Color(0.75, 0.92, 1.0, 0.16))
+	draw_rect(r, Color("#D7EEF5"), false, 1.5)
+	draw_line(r.position + Vector2(6, 12), r.position + Vector2(16, 3), Color(1, 1, 1, 0.55), 1.5)
 
 
 func _reja(x0: float, x1: float, suelo: float) -> void:
@@ -146,14 +171,24 @@ func _calle(w: float, suelo: float, noche: bool) -> void:
 		"ruido":
 			draw_circle(Vector2(w * 0.9, 16), 8.0, Color("#F4F1DE"))
 			_excavadora(Vector2(w * 0.36, suelo))
-			draw_colored_polygon(PackedVector2Array([Vector2(w * 0.12, 14), Vector2(w * 0.2, suelo), Vector2(w * 0.5, suelo)]), Color(1, 0.95, 0.7, 0.22))
-			for k in range(3):
+			if final != "bien0":  # de día las máquinas descansan de noche
+				draw_line(Vector2(w * 0.16, suelo), Vector2(w * 0.16, suelo - 52.0), Color("#9AA3A8"), 3.0)
+				draw_rect(Rect2(w * 0.16 - 3.0, suelo - 58.0, 14, 9), Color("#FFF7D6"))
+				draw_colored_polygon(PackedVector2Array([Vector2(w * 0.16 + 11.0, suelo - 54.0), Vector2(w * 0.26, suelo), Vector2(w * 0.52, suelo)]), Color(1, 0.95, 0.7, 0.24))
+			for k in range(3 if final != "bien0" else 0):
 				draw_arc(Vector2(w * 0.5, suelo - 28.0), 10.0 + 9.0 * float(k) + fmod(_t * 9.0, 9.0), -0.9, 0.7, 12, Color(1, 1, 1, 0.5 - 0.13 * float(k)), 2.0, true)
-			_carteles(w, suelo, 3)
+			_carteles(w, suelo, 3 if final in ["", "mal", "bien2"] else 0)
 		"casa":
-			for x in [w * 0.3, w * 0.72]:
-				draw_rect(Rect2(x, 0, w * 0.12, suelo), Color("#8FC1D9").lerp(Color("#DCEBEF"), 0.5))
+			for k in range(8):  # alrededor ya demolieron: cielo abierto y escombros
+				draw_rect(Rect2(w * 0.3, suelo * float(k) / 8.0, w * 0.62, suelo / 8.0 + 1.0), Color("#8FC1D9").lerp(Color("#DCEBEF"), float(k) * suelo / size.y / 7.0))
+			for k in range(16):
+				var a := Huella.fnv32("e%d" % k)
+				draw_rect(Rect2(w * (0.31 + 0.58 * float(a % 97) / 97.0), suelo - 3.0 - float(a % 4), 5.0 + float(a % 5), 3.0 + float(a % 4)), Color("#A9998A").darkened(0.1 * float(a % 3)))
 			var c := Rect2(w * 0.45, suelo - 34.0, 62, 34)
+			if final in ["bien0", "bien2"]:
+				_excavadora(Vector2(w * 0.55, suelo))
+				_reja(4.0, w * 0.3, suelo)
+				return
 			draw_rect(c, Color("#E9C46A"))
 			draw_colored_polygon(PackedVector2Array([c.position + Vector2(-6, 0), c.position + Vector2(31, -18), c.position + Vector2(68, 0)]), Color("#A84E36"))
 			draw_rect(Rect2(c.position + Vector2(25, 13), Vector2(12, 21)), Color("#6B4F3A"))
@@ -169,6 +204,11 @@ func _calle(w: float, suelo: float, noche: bool) -> void:
 		"arboles":
 			for k in range(6):
 				var p := Vector2(w * (0.22 + 0.13 * float(k)), suelo)
+				if final == "bien2" or (final == "bien0" and k % 2 == 0):  # tocones y árboles nuevos de un metro
+					draw_rect(Rect2(p + Vector2(-5, -5), Vector2(10, 5)), Color("#8D6B4C"))
+					draw_line(p + Vector2(14, 0), p + Vector2(14, -11), Color("#6B4F3A"), 1.5)
+					draw_circle(p + Vector2(14, -12), 3.5, Color("#6BA04F"))
+					continue
 				draw_rect(Rect2(p + Vector2(-3, -28), Vector2(6, 28)), Color("#6B4F3A"))
 				for q in [Vector2(0, -44), Vector2(-9, -36), Vector2(9, -36)]:
 					draw_circle(p + q + Vector2(sin(_t * 1.5 + float(k)) * 0.8, 0), 12.0, Color("#4F8A58") if k % 2 == 0 else Color("#5E9C5B"))
@@ -181,27 +221,99 @@ func _calle(w: float, suelo: float, noche: bool) -> void:
 				for t in range(int(r.size.x / 9.0)):
 					draw_rect(Rect2(r.position.x + 9.0 * float(t), r.position.y, 9, 9), [Color("#C2553D"), Color("#2E8B5E"), Color("#3C78A8")][k] if t % 2 == 0 else Color.WHITE)
 				draw_rect(Rect2(r.position + Vector2(6, 13), Vector2(r.size.x - 12.0, 16)), Color("#FFE9A8"))
-			_reja(w * 0.16, w * 0.94, suelo + 6.0)
+			_reja(w * 0.16, w * (0.94 if final in ["", "bien2"] else 0.5), suelo + 6.0)
 			_persona(Vector2(w * 0.95, suelo + 6.0), 2)
 		"viaducto":
 			var y := suelo - 46.0
 			for x in [w * 0.18, w * 0.46]:
-				draw_rect(Rect2(x, y + 8.0, 12, suelo - y - 8.0), Color("#9AA3A8"))
-				draw_rect(Rect2(x - 9.0, y + 6.0, 30, 6), Color("#B4BCC0"))
-			draw_rect(Rect2(0, y - 4.0, w * 0.56, 11), Color("#C5CCCF"))
-			draw_rect(Rect2(0, y - 4.0, w * 0.56, 3), color)
+				draw_rect(Rect2(x, y + 8.0, 12, suelo - y - 8.0), Color("#7C878E"))
+				draw_rect(Rect2(x - 9.0, y + 6.0, 30, 6), Color("#5A6066"))
+			draw_rect(Rect2(0, y - 4.0, w * 0.56, 11), Color("#6E7A82"))
+			draw_rect(Rect2(0, y - 4.0, w * 0.56, 4), color)
 			for k in range(3):
 				draw_line(Vector2(w * 0.56, y - 2.0 + 4.0 * float(k)), Vector2(w * 0.56 + 9.0, y - 2.0 + 4.0 * float(k)), Color("#8D5A3B"), 1.5)
-			_carteles(w, suelo, 5)
+			if final == "marca":  # la plaza de abajo
+				draw_rect(Rect2(w * 0.22, suelo + 1.0, w * 0.24, 9), Color("#4F9A6B"))
+				draw_rect(Rect2(w * 0.22, suelo + 1.0, w * 0.24, 9), Color.WHITE, false, 1.2)
+				for k in range(4):
+					_persona(Vector2(w * (0.25 + 0.06 * float(k)), suelo + 9.0), k)
+			else:
+				_carteles(w, suelo, 4 if final != "bien0" else 0)
 		"matriz":
 			_excavadora(Vector2(w * 0.3, suelo))
-			for k in range(26):
-				var f := fmod(float(k) / 26.0 + _t * 0.5, 1.0)
-				var lado := (float(Huella.fnv32("m%d" % k) % 100) / 50.0 - 1.0) * 34.0
-				draw_circle(Vector2(w * 0.6 + lado * f, suelo - 62.0 * 4.0 * f * (1.0 - f) * (0.5 + float(k % 5) * 0.12)), 2.2, Color("#D6EEF8"))
-			draw_rect(Rect2(w * 0.46, suelo + 3.0, w * 0.3, 6), Color("#8CC7E8"))
+			if not final.begins_with("bien"):
+				var bx := w * 0.3 + 74.0
+				for q in [-1.0, -0.45, 0.45, 1.0]:  # chorros en arco desde la cañería
+					var arco := PackedVector2Array()
+					for k in range(13):
+						var f := float(k) / 12.0
+						arco.append(Vector2(bx + float(q) * 38.0 * f, suelo - (70.0 - 18.0 * absf(float(q))) * 4.0 * f * (1.0 - f) * (0.92 + 0.08 * sin(_t * 9.0 + float(q)))))
+					draw_polyline(arco, Color("#BFE3F2"), 3.5, true)
+					draw_polyline(arco, Color(1, 1, 1, 0.7), 1.2, true)
+				draw_rect(Rect2(bx - 52.0, suelo + 1.0, 104, 8), Color("#8CC7E8"))
 			_persona(Vector2(w * 0.8, suelo + 4.0), 1)
 			_persona(Vector2(w * 0.88, suelo + 6.0), 3)
+		"desvio":
+			for k in range(6):
+				var p := Vector2(w * (0.12 + 0.15 * float(k)) + (sin(_t * 2.0 + float(k)) * 1.0), suelo + 9.0)
+				var c: Color = Color("#F2F2EE") if k == 3 else [Color("#3C78A8"), Color("#D9534F"), Color("#E3B341"), Color("#5C8A5C")][k % 4]
+				draw_rect(Rect2(p + Vector2(-19, -13), Vector2(38, 10)), c)
+				draw_rect(Rect2(p + Vector2(-11, -21), Vector2(23, 9)), c.darkened(0.12))
+				draw_rect(Rect2(p + Vector2(-8, -19), Vector2(17, 6)), Color("#BFE0EA"))
+				if k == 3:  # la ambulancia
+					draw_rect(Rect2(p + Vector2(-19, -9), Vector2(38, 2)), Tema.ROJO)
+					draw_rect(Rect2(p + Vector2(-3, -24), Vector2(7, 3)), Tema.ROJO if int(_t * 4.0) % 2 == 0 else Color("#3C78A8"))
+				for q in [-11.0, 11.0]:
+					draw_circle(p + Vector2(float(q), -2), 3.5, Color("#22282E"))
+			_reja(w * 0.3, w * 0.62, suelo - 8.0)
+			if final == "bien0":
+				_persona(Vector2(w * 0.9, suelo + 6.0), 1, true)
+		"colegio":
+			var r := Rect2(w * 0.5, suelo - 46.0, w * 0.4, 46)
+			draw_rect(r, Color("#F0D9A8"))
+			draw_rect(Rect2(r.position + Vector2(-4, -6), Vector2(r.size.x + 8.0, 7)), Color("#A84E36"))
+			for k in range(int(r.size.x / 22.0)):
+				for f in range(2):
+					draw_rect(Rect2(r.position + Vector2(6.0 + 22.0 * float(k), 7.0 + 19.0 * float(f)), Vector2(14, 11)), Color("#BFE0EA"))
+			draw_line(r.position + Vector2(r.size.x * 0.5, -6), r.position + Vector2(r.size.x * 0.5, -26), Color("#5A6066"), 2.0)
+			draw_rect(Rect2(r.position + Vector2(r.size.x * 0.5, -26), Vector2(16, 5)), Color.WHITE)
+			draw_rect(Rect2(r.position + Vector2(r.size.x * 0.5, -21), Vector2(16, 5)), Tema.ROJO)
+			draw_rect(Rect2(r.position + Vector2(r.size.x * 0.5, -26), Vector2(5, 5)), Color("#2F5DA8"))
+			_excavadora(Vector2(w * 0.24, suelo))
+			for k in range(9 if not final.begins_with("bien") else 0):  # polvo
+				draw_circle(Vector2(w * (0.36 + 0.03 * float(k)), suelo - 8.0 - fmod(_t * 7.0 + float(k) * 5.0, 26.0)), 5.0 + float(k % 3), Color(0.72, 0.62, 0.48, 0.35))
+			for k in range(5):
+				_persona(Vector2(w * (0.55 + 0.07 * float(k)), suelo + 6.0), k)
+		"mural":
+			var r := Rect2(w * 0.12, suelo - 34.0, w * 0.8, 34)
+			var partido := final == "bien2"
+			for k in range(8):
+				var pn := Rect2(r.position.x + r.size.x * float(k) / 8.0, r.position.y + (float(k % 3) * 5.0 if partido else 0.0), r.size.x / 8.0 - (4.0 if partido else 0.0), 34)
+				draw_rect(pn, [Color("#F2994A"), Color("#E3B341"), Color("#5FA8A0"), Color("#C86B85")][k % 4])
+				draw_circle(pn.position + Vector2(pn.size.x * 0.5, 13), 6.0, Color(String(PIEL[k % 3])))
+				draw_rect(Rect2(pn.position + Vector2(pn.size.x * 0.5 - 7.0, 19), Vector2(14, 9)), Color(String(ROPA[(k + 2) % 6])))
+			if not partido:
+				draw_rect(Rect2(r.position + Vector2(0, 28), Vector2(r.size.x, 6)), color)
+			if final == "marca":
+				_vidrio(r)
+			for k in range(3):
+				_persona(Vector2(w * (0.3 + 0.22 * float(k)), suelo + 10.0), k + 1)
+		"cables":
+			for x in [w * 0.16, w * 0.52, w * 0.88]:
+				draw_line(Vector2(x, suelo), Vector2(x, 14), Color("#7A5B3E"), 4.0)
+				draw_line(Vector2(x - 9.0, 20), Vector2(x + 9.0, 20), Color("#7A5B3E"), 3.0)
+			for k in range(4 if final.begins_with("bien") else 13):
+				for q in range(2):
+					var a := Vector2(w * (0.16 + 0.36 * float(q)), 18.0 + float(k % 6) * 2.0)
+					var b := a + Vector2(w * 0.36, 0)
+					var cuelga := 8.0 + float(Huella.fnv32("c%d%d" % [k, q]) % 26)
+					var hilo := PackedVector2Array()
+					for t in range(11):
+						var f := float(t) / 10.0
+						hilo.append(a.lerp(b, f) + Vector2(0, cuelga * 4.0 * f * (1.0 - f)))
+					if final != "bien0":
+						draw_polyline(hilo, Color("#22282E"), 1.4, true)
+			_excavadora(Vector2(w * 0.32, suelo))
 		"feria":
 			for k in range(5):
 				var p := Vector2(w * (0.16 + 0.17 * float(k)), suelo + 4.0)
@@ -228,7 +340,7 @@ func _excavadora(p: Vector2) -> void:
 
 func _carteles(w: float, suelo: float, n: int) -> void:
 	for k in range(n):
-		var p := Vector2(w * (0.68 + 0.27 * float(k) / float(maxi(1, n - 1))), suelo + 4.0)
+		var p := Vector2(w - 24.0 - 27.0 * float(k), suelo + 4.0)
 		_persona(p, k)
 		draw_line(p + Vector2(4, -8), p + Vector2(4, -30), Color("#6B4F3A"), 2.0)
 		draw_rect(Rect2(p + Vector2(-7, -42), Vector2(22, 14)), Color("#FAF7ED"))
