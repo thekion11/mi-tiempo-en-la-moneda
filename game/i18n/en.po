@@ -20934,3 +20934,102 @@ msgstr "%s: left it undone."
 
 msgid "%s: salió mal y terminó en escándalo (baja tu aprobación y tu capital político)."
 msgstr "%s: it went wrong and ended in a scandal (your approval and political capital drop)."
+
+msgid "CARPETA DE CANDIDATURA"
+msgstr "BID DOSSIER"
+
+msgid "¿Qué juegos quieres traer?"
+msgstr "Which games do you want to bring?"
+
+msgid "Lo decide una comisión internacional en unas semanas. Si ganas, hay que pagar las obras; parte vuelve en impuestos, pero no se paga sola."
+msgstr "An international committee decides in a few weeks. If you win, the works have to be paid for; part comes back in taxes, but it doesn't pay for itself."
+
+msgid "Presentar la candidatura"
+msgstr "Submit the bid"
+
+msgid "Tipo de sede"
+msgstr "Type of games"
+
+msgid "Costo estimado para la caja: %s puntos, más lo que se pase del presupuesto. Cuesta ahora %s de capital político. Ganar es %s."
+msgstr "Estimated cost to the treasury: %s points, plus whatever goes over budget. It costs %s political capital now. Winning is %s."
+
+msgid "Te falta capital político para postular."
+msgstr "You don't have enough political capital to bid."
+
+msgid "muy probable"
+msgstr "very likely"
+
+msgid "probable"
+msgstr "likely"
+
+msgid "casi imposible"
+msgstr "almost impossible"
+
+msgid "más votos"
+msgstr "more votes"
+
+msgid "menos votos"
+msgstr "fewer votes"
+
+msgid "cuesta %d %% más"
+msgstr "costs %d%% more"
+
+msgid "cuesta %d %% menos"
+msgstr "costs %d%% less"
+
+msgid "más riesgo de atrasos y sobrecostos"
+msgstr "more risk of delays and overruns"
+
+msgid "después suma %s viviendas"
+msgstr "adds %s homes afterwards"
+
+msgid "gusta en regiones"
+msgstr "popular in the regions"
+
+msgid "molesta a la gente"
+msgstr "upsets people"
+
+msgid "cuesta capital negociarlo"
+msgstr "costs capital to negotiate"
+
+msgid "Sin cambios: la opción de siempre."
+msgstr "No change: the usual option."
+
+msgid "Ser sede"
+msgstr "Hosting games"
+
+msgid "Postular a ser sede"
+msgstr "Bid to host games"
+
+msgid "Postulaste a los %s. La comisión decide en %s."
+msgstr "You bid for the %s. The committee decides in %s."
+
+msgid "Chile es sede de los %s."
+msgstr "Chile is hosting the %s."
+
+msgid "En un gobierno de época no se postula a ser sede."
+msgstr "In a historical government you can't bid to host games."
+
+msgid "Ya hay una candidatura en marcha."
+msgstr "A bid is already under way."
+
+msgid "Puedes volver a postular en %s."
+msgstr "You can bid again in %s."
+
+msgid "Se postula desde el gobierno."
+msgstr "Bids are made from government."
+
+msgid "Puedes postular a traer unos juegos: eliges cuáles y armas la carpeta."
+msgstr "You can bid to bring some games: choose which and put the dossier together."
+
+msgid "Postulaste a ser sede: %s"
+msgstr "You bid to host: %s"
+
+msgid "Ganaste la sede de los %s."
+msgstr "You won the right to host the %s."
+
+msgid "Postulaste a los %s y la sede fue para otro país."
+msgstr "You bid for the %s and another country got them."
+
+msgid "Ganaste los %s; los inaugura otro gobierno."
+msgstr "You won the %s; another government opens them."

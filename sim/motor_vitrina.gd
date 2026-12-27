@@ -245,6 +245,14 @@ func _temporada(m: MotorTurno, st: Dictionary, a: String) -> Dictionary:
 	return _aviso("vit_%s_%s" % [a, String(t["id"])], t, efs) if bool(t["aviso"]) else {}
 
 
+func anotar_hito(h: Dictionary) -> void:
+	## Agrega un hito del mandato (lo usa la sede de juegos) respetando el máximo guardado.
+	var hitos: Array = _st()["hitos"]
+	hitos.append(h)
+	while hitos.size() > int(_cfg()["max_hitos"]):
+		hitos.pop_front()
+
+
 func es_sede() -> bool:
 	## ¿Está el país organizando unos juegos? (ganó la sede hace menos de localia_semanas, en este gobierno).
 	var m: MotorTurno = _ref.get_ref()
@@ -262,6 +270,8 @@ func _aviso(id: String, tx: Dictionary, efs: Array) -> Dictionary:
 
 func texto_hito(h: Dictionary) -> Dictionary:
 	## Título y texto de un hito guardado (para la interfaz).
+	if String(h["id"]) == "sede_postula":
+		return {"titulo": "Postulaste a ser sede: %s", "nombre": String(_cfg().get("sede", {}).get("tipos", {}).get(String(h.get("tipo", "")), {}).get("nombre", ""))}
 	for x in _cfg()["temporadas"]["tramos"].get(String(h["area"]), []):
 		if String(x["id"]) == String(h["id"]):
 			return x
@@ -294,3 +304,4 @@ func vista() -> Dictionary:
 		x["hitos"] = hs
 		out["areas"].append(x)
 	return out
+

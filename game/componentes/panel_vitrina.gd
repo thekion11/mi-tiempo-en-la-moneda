@@ -93,6 +93,8 @@ static func _tarjeta(motor: MotorTurno, capa: Control, a: Dictionary, fila: Dict
 		ver.name = "VerIndice"
 		ver.pressed.connect(func() -> void: PanelIndicadores.abrir_ficha(capa, motor, fila))
 		v.add_child(ver)
+	if String(a["id"]) == "deporte" and not motor.mod.sede.sede_tipos().is_empty():
+		v.add_child(_sede(motor, capa))
 	var lg := Tema.etiqueta(Idioma.t("%s en este gobierno: %d.") % [Idioma.t(String(a["logros_nombre"])), int(a["logros"])], 12, Tema.TEXTO, true)
 	lg.name = "Logros"
 	v.add_child(lg)
@@ -101,10 +103,58 @@ static func _tarjeta(motor: MotorTurno, capa: Control, a: Dictionary, fila: Dict
 		v.add_child(Tema.etiqueta(Idioma.t("Todavía no hay temporadas en este gobierno.") if not epoca else Idioma.t("Sin temporadas en un gobierno de época."), 12, Tema.TEXTO_SUAVE))
 	for h in hs.slice(maxi(0, hs.size() - 3)):
 		var tx := motor.mod.vitrina.texto_hito(h)
-		var l := Tema.etiqueta(Idioma.t("Semana %d") % int(h["s"]) + " · " + Idioma.t(String(tx.get("titulo", ""))), 12, Tema.TEXTO)
+		var tit := Idioma.t(String(tx.get("titulo", "")))
+		if tx.has("nombre"):
+			tit = tit % Idioma.t(String(tx["nombre"]))
+		var l := Tema.etiqueta(Idioma.t("Semana %d") % int(h["s"]) + " · " + tit, 12, Tema.TEXTO)
 		l.name = "Hito"
 		v.add_child(l)
 	return caja
+
+
+static func _sede(motor: MotorTurno, capa: Control) -> Control:
+	## Ser sede: en qué está la candidatura y el botón para abrir la carpeta (HojaSede) cuando se puede postular.
+	var caja := VBoxContainer.new()
+	caja.name = "Sede"
+	caja.add_theme_constant_override("separation", 4)
+	caja.add_child(_titulo(Idioma.t("Ser sede")))
+	var estado := Tema.etiqueta(_texto_sede(motor), 12, Tema.TEXTO_SUAVE)
+	estado.name = "EstadoSede"
+	estado.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	caja.add_child(estado)
+	var b := Tema.boton_secundario(Idioma.t("Postular a ser sede") + "  ›", Tema.CREMA, 44)
+	b.name = "PostularSede"
+	b.disabled = not bool(motor.mod.sede.puede_postular()["ok"])
+	b.pressed.connect(func() -> void:
+		if capa != null:
+			capa.add_child(HojaSede.crear(motor, func() -> void:
+				estado.text = _texto_sede(motor)
+				b.disabled = not bool(motor.mod.sede.puede_postular()["ok"]))))
+	caja.add_child(b)
+	return caja
+
+
+static func _texto_sede(motor: MotorTurno) -> String:
+	## Una línea sobre la candidatura: en curso, ganada, en espera o libre.
+	var vit := motor.mod.sede
+	var u := vit.sede_en_curso()
+	if not u.is_empty():
+		var nom := Idioma.t(String(motor.catalogo_leyes["vitrina"]["sede"]["tipos"][String(u["tipo"])]["nombre"]))
+		var falta := int(u["res"]) - motor.eventos.semana_abs()
+		if falta > 0:
+			return Idioma.t("Postulaste a los %s. La comisión decide en %s.") % [nom, Tema.cuantos(falta, "semana", "semanas")]
+		return Idioma.t("Chile es sede de los %s.") % nom
+	var pp := vit.puede_postular()
+	match String(pp["razon"]):
+		"epoca":
+			return Idioma.t("En un gobierno de época no se postula a ser sede.")
+		"en_curso":
+			return Idioma.t("Ya hay una candidatura en marcha.")
+		"espera":
+			return Idioma.t("Puedes volver a postular en %s.") % Tema.cuantos(int(pp["semanas"]), "semana", "semanas")
+		"no_gobierno":
+			return Idioma.t("Se postula desde el gobierno.")
+	return Idioma.t("Puedes postular a traer unos juegos: eliges cuáles y armas la carpeta.")
 
 
 static func _titulo(t: String) -> Label:
