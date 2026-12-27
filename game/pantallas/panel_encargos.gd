@@ -11,7 +11,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	var col := FilasUI.col(8)
 	col.name = "PanelEncargos"
 	var maximo := int(motor.catalogo_leyes["delegacion"]["max_por_turno"])
-	col.add_child(Tema.etiqueta(Idioma.t("ENCARGOS PROPIOS · %d de %d delegaciones usadas hoy") % [est.delegadas_turno, maximo], 11, Tema.ORO, true))
+	col.add_child(Tema.etiqueta(Idioma.t("ENCARGOS PROPIOS · %d de %d delegaciones de esta semana usadas") % [est.delegadas_turno, maximo], 11, Tema.ORO, true))
 	col.add_child(Tema.etiqueta("Cada ministro trae una tarea que solo él o ella puede hacer. Cuesta un movimiento y una delegación de la semana, y puede salir mal.", 12, Tema.TEXTO_SUAVE))
 	var listos := enc.disponibles()
 	var orden: Array = est.gabinete.duplicate()

@@ -20832,8 +20832,8 @@ msgstr "%s: errand done."
 msgid "Cada ministro trae una tarea que solo él o ella puede hacer. Cuesta un movimiento y una delegación de la semana, y puede salir mal."
 msgstr "Each minister brings a task only they can do. It costs one move and one of the week's delegations, and it can go wrong."
 
-msgid "ENCARGOS PROPIOS · %d de %d delegaciones usadas hoy"
-msgstr "OWN ERRANDS · %d of %d delegations used today"
+msgid "ENCARGOS PROPIOS · %d de %d delegaciones de esta semana usadas"
+msgstr "OWN ERRANDS · %d of %d delegations used this week"
 
 msgid "Encargar"
 msgstr "Assign"
