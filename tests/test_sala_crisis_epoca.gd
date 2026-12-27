@@ -2,7 +2,8 @@ extends SceneTree
 ## Sala de crisis por época (encargo del 26-dic-2026: «crisis de hoy en gobiernos históricos»). Cada tipo trae «desde» (fecha ISO con
 ## fuente): una crisis que nombra lo que aún no existía (el Coordinador Eléctrico, el INDH, la alerta a los celulares, los jefes de la
 ## Defensa Nacional de la Ley 18.415) no estalla en un gobierno de otra época, ni sorteada, ni garantizada desde la semana 70. Las personas
-## con «antes» hablan con el cargo de entonces (ONEMI antes de SENAPRED; Instituto Hidrográfico antes del SHOA). Una partida de hoy no cambia.
+## con «antes» hablan con el cargo de entonces (ONEMI antes de SENAPRED; Instituto Hidrográfico antes del SHOA). Las épocas anteriores tienen
+## crisis propias (1647, viruela, 1835, cólera, 1939) con personas de su tiempo. Una partida de hoy no cambia.
 
 const HOY_TODOS := ["terremoto", "incendio", "pandemia", "estallido", "sequia", "apagon"]
 const EN_1990 := ["terremoto", "pandemia", "sequia"]  # sin alerta a celulares (2012), INDH (2009) ni Coordinador Eléctrico (2017)
@@ -72,40 +73,12 @@ func _hoy(datos: Dictionary) -> void:
 	LiberarMotor.liberar(m)
 
 
-func _aylwin(datos: Dictionary) -> void:
-	## 1990: tres crisis caben; las personas hablan con los cargos de entonces; las que estallan son solo de esas tres.
-	var m := _epoca(datos, "gob_aylwin_1990", 21)
-	_check(_vigentes(m) == EN_1990, "1990: caben terremoto, pandemia y sequía (%s)" % str(_vigentes(m)))
-	_check(String(m.mod.sala.persona("senapred")["cargo"]).contains("ONEMI"), "1990: habla la directora de la ONEMI (%s)" % m.mod.sala.persona("senapred")["cargo"])
-	_check(String(m.mod.sala.persona("shoa")["cargo"]).contains("Instituto Hidrográfico"), "marzo de 1990: el SHOA aún es el Instituto Hidrográfico")
-	_check(m.mod.sala.vigente("apagon", "2017-01-01") and not m.mod.sala.vigente("apagon", "2016-12-31"), "el apagón cabe desde el 1-ene-2017")
+func _jugar(m: MotorTurno, semanas: int, semilla: int, gob: String) -> Dictionary:
+	## Bots juegan el gobierno; cada crisis que se abre cabe en la fecha de su semana. Devuelve {tipo: true} de las vistas.
 	var rng := RandomNumberGenerator.new()
-	rng.seed = 21
+	rng.seed = semilla
 	var e := m.estado
 	var tipos := {}
-	for _s in range(110):
-		if e.etapa != "gobierno":
-			break
-		Bots.jugar_turno(m, "experto", rng)
-		m.terminar_turno()
-		for h in m.mod.sala.estado().get("hist", []):
-			tipos[String(h["tipo"])] = true
-		var act: Dictionary = m.mod.sala.estado().get("act", {})
-		if not act.is_empty():
-			tipos[String(act["tipo"])] = true
-	_check(not tipos.is_empty(), "1990: la crisis garantizada de la semana 70 sigue llegando")
-	_check(tipos.keys().all(func(t: String) -> bool: return EN_1990.has(t)), "1990: solo estallan crisis que caben en la época (%s)" % str(tipos.keys()))
-	print("1990: crisis vistas %s" % str(tipos.keys()))
-	LiberarMotor.liberar(m)
-
-
-func _sin_crisis(datos: Dictionary, gob: String, semanas: int) -> void:
-	## Una época sin ninguna crisis válida: nada estalla (tampoco la garantizada) y la partida sigue sin atascarse.
-	var m := _epoca(datos, gob, 13)
-	_check(_vigentes(m).is_empty(), "%s: ninguna crisis de hoy cabe" % gob)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 13
-	var e := m.estado
 	var jugadas := 0
 	for _s in range(semanas):
 		if e.etapa != "gobierno":
@@ -113,9 +86,59 @@ func _sin_crisis(datos: Dictionary, gob: String, semanas: int) -> void:
 		jugadas += 1
 		Bots.jugar_turno(m, "experto", rng)
 		m.terminar_turno()
-		_check((m.mod.sala.estado().get("act", {}) as Dictionary).is_empty(), "%s: no se abre la sala en la semana %d" % [gob, jugadas])
-	_check((m.mod.sala.estado().get("hist", []) as Array).is_empty(), "%s: ninguna crisis en el historial" % gob)
+		var act: Dictionary = m.mod.sala.estado().get("act", {})
+		if not act.is_empty() and not tipos.has(String(act["tipo"])):
+			tipos[String(act["tipo"])] = true
+			_check(m.mod.sala.vigente(String(act["tipo"])), "%s: %s estalla en una fecha en que cabe (%s)" % [gob, act["tipo"], m.mod.sala.fecha_semana()])
+		for h in m.mod.sala.estado().get("hist", []):
+			tipos[String(h["tipo"])] = true
 	_check(jugadas > int(m.catalogo_leyes["sala_crisis"]["garantia"]["desde_semana"]), "%s: se jugó más allá de la semana garantizada (%d)" % [gob, jugadas])
+	return tipos
+
+
+func _aylwin(datos: Dictionary) -> void:
+	## 1990: tres crisis caben; las personas hablan con los cargos de entonces; las que estallan son solo de esas tres.
+	var m := _epoca(datos, "gob_aylwin_1990", 21)
+	_check(_vigentes(m) == EN_1990, "1990: caben terremoto, pandemia y sequía (%s)" % str(_vigentes(m)))
+	_check(String(m.mod.sala.persona("senapred")["cargo"]).contains("ONEMI"), "1990: habla la directora de la ONEMI (%s)" % m.mod.sala.persona("senapred")["cargo"])
+	_check(String(m.mod.sala.persona("shoa")["cargo"]).contains("Instituto Hidrográfico"), "marzo de 1990: el SHOA aún es el Instituto Hidrográfico")
+	_check(m.mod.sala.vigente("apagon", "2017-01-01") and not m.mod.sala.vigente("apagon", "2016-12-31"), "el apagón cabe desde el 1-ene-2017")
+	var tipos := _jugar(m, 110, 21, "1990")
+	_check(not tipos.is_empty(), "1990: la crisis garantizada de la semana 70 sigue llegando")
+	_check(tipos.keys().all(func(t: String) -> bool: return EN_1990.has(t)), "1990: solo estallan crisis que caben en la época (%s)" % str(tipos.keys()))
+	print("1990: crisis vistas %s" % str(tipos.keys()))
+	LiberarMotor.liberar(m)
+
+
+func _historicas(datos: Dictionary) -> void:
+	## Cada época anterior tiene crisis propias: llegan (al menos la garantizada) y son de su tiempo; ninguna de hoy.
+	var casos := {"gob_valdivia_1541": ["terremoto_colonial", "epidemia_colonial"], "gob_prieto_1831": ["terremoto_siglo_xix", "epidemia_historica"],
+		"gob_jorge_montt_1891": ["terremoto_siglo_xix", "epidemia_historica"], "gob_aguirre_cerda_1938": ["terremoto_siglo_xx", "epidemia_historica"]}
+	for gob in casos:
+		var m := _epoca(datos, gob, 31)
+		var tipos := _jugar(m, 90, 31, gob)
+		_check(not tipos.is_empty(), "%s: hay crisis de la época" % gob)
+		_check(tipos.keys().all(func(t: String) -> bool: return (casos[gob] as Array).has(t)), "%s: solo crisis de su época (%s)" % [gob, str(tipos.keys())])
+		print("%s: crisis vistas %s" % [gob, str(tipos.keys())])
+		LiberarMotor.liberar(m)
+	var cfg: Dictionary = datos["leyes"]["sala_crisis"]
+	for t in cfg["tipos"]:
+		var c: Dictionary = cfg["tipos"][t]
+		if c.has("hasta"):
+			for etapa in c["etapas"]:  # sin ministerios, gobernadores ni voceros de hoy en las crisis de otra época
+				_check(String(etapa["quien"]).begins_with("pj:"), "%s: habla una persona de su época" % t)
+				for o in etapa["opciones"]:
+					_check(not o.has("ministro") and String(o["reaccion"]["quien"]).begins_with("pj:"), "%s/%s: sin ministro ni rol de hoy" % [t, o["id"]])
+
+
+func _sin_crisis(datos: Dictionary) -> void:
+	## Una fecha sin ninguna crisis válida: nada estalla (tampoco la garantizada) y la partida sigue sin atascarse.
+	var m := _epoca(datos, "gob_aylwin_1990", 13)
+	for t in m.catalogo_leyes["sala_crisis"]["tipos"]:  # la copia de las leyes de este motor (los datos no cambian)
+		m.catalogo_leyes["sala_crisis"]["tipos"][t]["desde"] = "2999-01-01"
+	_check(_vigentes(m).is_empty(), "ninguna crisis cabe")
+	var tipos := _jugar(m, 90, 13, "sin crisis")
+	_check(tipos.is_empty() and (m.mod.sala.estado().get("act", {}) as Dictionary).is_empty(), "sin crisis válidas no se abre la sala (%s)" % str(tipos.keys()))
 	LiberarMotor.liberar(m)
 
 
@@ -129,7 +152,8 @@ func _correr() -> void:
 	_datos(datos)
 	_hoy(datos)
 	_aylwin(datos)
-	_sin_crisis(datos, "gob_valdivia_1541", 90)
+	_historicas(datos)
+	_sin_crisis(datos)
 	_check(Datos.huella(datos) == huella, "los datos y su huella no cambian")
 	if fallos > 0:
 		print("test_sala_crisis_epoca: %d fallos" % fallos)

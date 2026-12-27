@@ -2240,5 +2240,159 @@
     "es_ilustrativa": false,
     "verificado_contra_texto": true,
     "fecha_consulta": "2026-12-27"
+  },
+  {
+    "id": "mc_terremoto_1647",
+    "institucion": "Biblioteca Nacional de Chile (Memoria Chilena)",
+    "titulo": "Terremoto del 13 de mayo de 1647, Santiago: de noche, cerca de quince minutos, derrumbe de la Catedral, muertos y heridos cerca de un quinto de la población según la Real Audiencia, exención de tributos por seis años",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-97952.html",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-27"
+  },
+  {
+    "id": "mc_terremotos_1570_2010",
+    "institucion": "Biblioteca Nacional de Chile (Memoria Chilena)",
+    "titulo": "Los terremotos en Chile (1570-2010): cronología con el terremoto de 1647 en Santiago, el de Concepción del 20-feb-1835 (Ms 8,5) y el de Chillán del 24-ene-1939 (Ms 8,3)",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-3576.html",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-27"
+  },
+  {
+    "id": "mc_preludio_urbano_1541",
+    "institucion": "Biblioteca Nacional de Chile (Memoria Chilena)",
+    "titulo": "El preludio urbano de la Colonia en Chile, 1541-1552: cronología con la constitución del primer Cabildo de Santiago el 14 de marzo de 1541 y el primer hospital en 1553",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-634.html",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-27"
+  },
+  {
+    "id": "mc_viruela_1554_1959",
+    "institucion": "Biblioteca Nacional de Chile (Memoria Chilena)",
+    "titulo": "La viruela en Chile (1554-1959): primer registro en 1554, brotes epidémicos hasta 1923, erradicación en 1959",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-545897.html",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-27"
+  },
+  {
+    "id": "mc_medicina_colonial",
+    "institucion": "Biblioteca Nacional de Chile (Memoria Chilena)",
+    "titulo": "La medicina colonial chilena: epidemias de viruela de 1711, 1720, 1765, 1789 y 1799; cordón sanitario del Cabildo de Santiago en el río Maule en 1765",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-3526.html",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-27"
+  },
+  {
+    "id": "mc_terremotos_1822_1835",
+    "institucion": "Biblioteca Nacional de Chile (Memoria Chilena)",
+    "titulo": "Terremotos de 1822 y 1835: Darwin describe Concepción en ruinas y la ola en Talcahuano; traslado de Chillán",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-93307.html",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-27"
+  },
+  {
+    "id": "udec_tsunami_1835",
+    "institucion": "Universidad de Concepción, Departamento de Geofísica",
+    "titulo": "Fernández Palma, M. (2024), memoria de título sobre el tsunami de 1835: sismo cerca de las 11:30 del 20-feb-1835 y llegada del tsunami a la bahía unos 30 minutos después",
+    "url": "https://www.dgeo.udec.cl/wp-content/uploads/2024/11/Matias_Fernandez_Palma_manuscrito_HP_2024.pdf",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-27"
+  },
+  {
+    "id": "latercera_colera_1886",
+    "institucion": "La Tercera",
+    "titulo": "Cuando el cólera cerró todo Chile: la gran epidemia de 1886 (origen en Argentina, primera muerte cerca de San Felipe en la Navidad de 1886, cordones sanitarios, tres lazaretos en Santiago, 28.432 muertes según el Registro Civil)",
+    "url": "https://www.latercera.com/culto/2020/05/16/cuando-el-colera-cerro-todo-chile-la-gran-epidemia-de-1886-que-mato-a-30-mil-personas/",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-27"
+  },
+  {
+    "id": "mc_higiene_1870_1910",
+    "institucion": "Biblioteca Nacional de Chile (Memoria Chilena)",
+    "titulo": "Higiene y salud pública en Chile (1870-1910): epidemia de cólera de 1886; Ordenanza General de Salubridad de 1887 y Junta General de Salubridad",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-614.html",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-27"
+  },
+  {
+    "id": "mc_terremoto_chillan_1939",
+    "institucion": "Biblioteca Nacional de Chile (Memoria Chilena)",
+    "titulo": "Terremoto de Chillán (1939): récord de víctimas fatales en la historia de los terremotos de Chile; evacuación de damnificados a otras ciudades",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-97948.html",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-27"
+  },
+  {
+    "id": "mc_corfo_1939",
+    "institucion": "Biblioteca Nacional de Chile (Memoria Chilena)",
+    "titulo": "Corporación de Fomento a la Producción (1939-1952): Ley 6.334 del 29-abr-1939; Corporación de Reconstrucción y Auxilio; financiamiento con impuesto adicional a las utilidades de las compañías del cobre",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-3508.html",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-27"
+  },
+  {
+    "id": "ley6334_1939",
+    "institucion": "Biblioteca del Congreso Nacional (Ley Chile)",
+    "titulo": "Ley 6.334 (29-abr-1939, Hacienda): crea la Corporación de Reconstrucción y Auxilio a los damnificados del terremoto del 24-ene-1939 y la Corporación de Fomento a la Producción",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=25337",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-27"
+  },
+  {
+    "id": "mc_primera_junta_1810",
+    "institucion": "Memoria Chilena, Biblioteca Nacional de Chile",
+    "titulo": "Primera Junta de Gobierno (1810): cabildo abierto del 18 de septiembre de 1810",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-593.html",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-27"
+  },
+  {
+    "id": "mc_cruz_roja_1903",
+    "institucion": "Memoria Chilena, Biblioteca Nacional de Chile",
+    "titulo": "Fundación de la Cruz Roja Chilena: 18 de diciembre de 1903, en Punta Arenas",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-93117.html",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-27"
   }
 ]
