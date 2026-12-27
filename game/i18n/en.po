@@ -20823,6 +20823,39 @@ msgstr "Your teams are already running every public work they can: no minister w
 msgid "Hacienda no da el visto bueno: este encargo dejaría la caja casi vacía. Juégala tú mismo o espera a que la caja se recupere."
 msgstr "The Finance Ministry won't sign off: this task would leave the treasury almost empty. Play it yourself or wait for the treasury to recover."
 
+msgid "%s: salió a medias."
+msgstr "%s: it only half worked."
+
+msgid "%s: encargo cumplido."
+msgstr "%s: errand done."
+
+msgid "Cada ministro trae una tarea que solo él o ella puede hacer. Cuesta un movimiento y una delegación de la semana, y puede salir mal."
+msgstr "Each minister brings a task only they can do. It costs one move and one of the week's delegations, and it can go wrong."
+
+msgid "ENCARGOS PROPIOS · %d de %d delegaciones de esta semana usadas"
+msgstr "OWN ERRANDS · %d of %d delegations used this week"
+
+msgid "Encargar"
+msgstr "Assign"
+
+msgid "Listo en %s"
+msgstr "Ready in %s"
+
+msgid "capital político"
+msgstr "political capital"
+
+msgid "Tus ministros tienen %s listos en Gestión › Encargos."
+msgstr "Your ministers have %s ready in Management › Errands."
+
+msgid "Encargos"
+msgstr "Errands"
+
+msgid "Ese ministro ya hizo su encargo hace poco: vuelve a estar listo en unas semanas."
+msgstr "That minister did their errand recently: it will be ready again in a few weeks."
+
+msgid "rival"
+msgstr "rival"
+
 # R25: logros propios de cada época (data/escenarios/logros.json)
 msgid "Gobernar el Reino"
 msgstr "Governing the Kingdom"
@@ -20886,3 +20919,18 @@ msgstr "Transition with support"
 
 msgid "Termina el gobierno de Aylwin (1990-1994) con al menos 50 puntos de aprobación."
 msgstr "Finish Aylwin's government (1990-1994) with at least 50 approval points."
+
+msgid "encargo propio"
+msgstr "own errand"
+
+msgid "encargos propios"
+msgstr "own errands"
+
+msgid "Cuesta: %s"
+msgstr "Costs: %s"
+
+msgid "%s: lo dejó sin hacer."
+msgstr "%s: left it undone."
+
+msgid "%s: salió mal y terminó en escándalo (baja tu aprobación y tu capital político)."
+msgstr "%s: it went wrong and ended in a scandal (your approval and political capital drop)."
