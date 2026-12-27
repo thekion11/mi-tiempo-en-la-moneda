@@ -6,6 +6,9 @@ extends RefCounted
 ## cierre de la inscripción) ocupa las últimas semanas antes de la campaña siguiente, sin mover su fecha: se descuentan del salto de
 ## calendario de §R22 (SucesionCarrera.saltar). Parte con listas completas inscritas (la cuota pareja), que puedes cambiar hasta el cierre.
 ## Vale solo para la carrera seguida con este cambio (la entrada «continuar» lleva «previa»): un guardado anterior se reproduce igual.
+## Si el salto deja menos semanas libres que las de la etapa (o no hay salto: épocas, escenarios, modo historia), la oposición termina
+## antes por las que faltan; así toda campaña siguiente tiene su etapa previa completa y la fecha de la campaña no cambia.
+## La etapa corta trae solo las candidaturas al Congreso y los pactos (la directiva y los cargos del partido son de la primera campaña).
 ## La campaña de reelección inmediata (§R19) sigue sin etapa previa: no hay semanas libres antes de ella sin mover la elección.
 
 const CLAVE := "previa_ciclos"
@@ -34,28 +37,42 @@ static func semanas_antes(m: MotorTurno, dias_libres: int) -> int:
 	return clampi(dias_libres / m.estado.dias_por_turno, 0, int(cfg(m).get("semanas", 3)))
 
 
+static func semanas_de_la_oposicion(m: MotorTurno) -> int:
+	## Semanas que la etapa previa corta toma del final de la oposición porque el salto de calendario no las cubre (0 sin la regla nueva).
+	if not activa(m):
+		return 0
+	var n := int(cfg(m).get("semanas", 3))
+	var completa := m.oposicion.semanas() * m.estado.dias_por_turno  # el salto que habría con la oposición entera
+	return maxi(0, n - SucesionCarrera.salto(m, completa) / m.estado.dias_por_turno)
+
+
+static func semanas_oposicion(m: MotorTurno) -> int:
+	## Semanas que se juegan de oposición: las elegidas, menos las que pasan a la etapa previa corta.
+	return m.oposicion.semanas() - semanas_de_la_oposicion(m)
+
+
 static func abrir_campana(m: MotorTurno, dias_oposicion: int, salto: int) -> void:
 	## Lo llama MotorMandato.cerrar_oposicion: abre el periodo de la campaña siguiente y, si caben semanas antes de su fecha, lo deja en una
-	## etapa previa corta (el periodo se abre como campaña, con su aprobación y sus regiones, y se juega primero la etapa previa).
-	var n := semanas_antes(m, salto)
-	m.mandato._abrir_periodo("campana", dias_oposicion + salto - n * m.estado.dias_por_turno)
+	## etapa previa corta (el periodo se abre como campaña, con su aprobación y sus regiones, y se juega primero la etapa previa). Las semanas
+	## libres son el salto o, si la oposición terminó antes (sin salto que las cubra), las de oposición que no se jugaron.
+	var no_jugadas := maxi(0, m.oposicion.semanas() * m.estado.dias_por_turno - dias_oposicion) if activa(m) else 0
+	var libres := maxi(salto, no_jugadas)  # con salto, este ya incluye las no jugadas (se calcula desde el día en que terminó la oposición)
+	var n := semanas_antes(m, libres)
+	m.mandato._abrir_periodo("campana", dias_oposicion + libres - n * m.estado.dias_por_turno)
 	if n > 0:
 		abrir(m, n)
 
 
 static func abrir(m: MotorTurno, semanas: int) -> void:
 	## Pasa el periodo recién abierto a etapa «previa» y arma su estado con listas completas inscritas en cada región (sin entradas: se
-	## recalcula igual al reproducir), para que no hacer nada nunca deje al partido sin candidaturas.
+	## recalcula igual al reproducir), para que no hacer nada nunca deje al partido sin candidaturas. No hereda la delegación de la primera
+	## campaña: la secretaría general era de ese periodo.
 	var e := m.estado
 	e.etapa = "previa"
-	var delegada := bool((e.extra.get("previa", {}) as Dictionary).get("delegada", false))  # si delegaste las listas, la secretaría sigue a cargo
 	e.extra["previa"] = {"ciclo": e.ciclo, "listas": {}, "calidad": {}, "cerrada": false, "rechazada": false, "pacto": [], "semanas": semanas, "corta": true}
 	var listas: Dictionary = e.extra["previa"]["listas"]
 	for r in m.mod.previa.regiones():
 		listas[String(r)] = m.mod.previa.lista_completa(String(r))
-	if delegada:
-		e.extra["previa"]["delegada"] = true
-		m.mod.previa._plan_sin_entradas()
 	e.registrar_accion("previa_corta", {"semanas": semanas})
 
 

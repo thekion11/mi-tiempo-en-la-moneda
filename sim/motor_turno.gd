@@ -180,7 +180,7 @@ func cerrar_turno() -> void:  # Pasos 7 y 8: votaciones, obras, crisis y avance 
 	estado.turno_actual += 1
 	estado.dia_actual += estado.dias_por_turno
 	mod.previa.tras_cerrar()  # etapa previa: cierre de inscripción y paso a la campaña (§DZ)
-	if estado.etapa == "oposicion" and estado.turno_actual > oposicion.semanas(): mandato.cerrar_oposicion()
+	if estado.etapa == "oposicion" and estado.turno_actual > PreviaCiclos.semanas_oposicion(self): mandato.cerrar_oposicion()  # 27-dic: menos las de la etapa previa corta
 	if estado.etapa == "gobierno" and estado.turno_actual > turnos_mandato():
 		mandato.finalizar("fin_mandato")
 	if estado.eleccion_pendiente(int(_h("semanas_campana"))):

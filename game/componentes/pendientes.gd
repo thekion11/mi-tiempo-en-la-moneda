@@ -5,6 +5,9 @@ extends RefCounted
 ## le pidan confirmacion para terminar el turno»). Solo lee el motor. Los movimientos normales no cuentan: se ahorran (BL).
 
 
+const SEMANAS_AVISO_ADP := 4  # el aviso de nombramientos directos de la ADP sale en las últimas semanas del plazo, no las 13
+
+
 static func lista(motor: MotorTurno) -> Array[Dictionary]:
 	## [{pestana, texto}] en orden de importancia; vacía si no queda nada que valga la pena revisar.
 	var est := motor.estado
@@ -17,7 +20,8 @@ static func lista(motor: MotorTurno) -> Array[Dictionary]:
 		if investigacion_libre(motor):
 			out.append({"pestana": "gabinete", "texto": Idioma.t("un cupo de investigación libre en Ciencia")})
 		var adp = motor.mod.adp if motor.mod != null else null  # §DS: nombramientos directos dentro del plazo de la ley (27-dic: antes estaba dentro
-		if adp != null and adp.activa() and adp.en_plazo() and adp.cupos_restantes() > 0:  # del bloque de la etapa previa y nunca salía: la ADP es del gobierno)
+		if adp != null and adp.activa() and adp.en_plazo() and adp.cupos_restantes() > 0 and adp.semanas_restantes() <= SEMANAS_AVISO_ADP \
+				and not motor.mod.ruta.historico():  # del bloque de la etapa previa y nunca salía; sale al final del plazo, y no en épocas anteriores a la ley)
 			out.append({"pestana": "gabinete", "texto": Idioma.t("%d nombramientos directos de la ADP (quedan %d semanas)") % [adp.cupos_restantes(), adp.semanas_restantes()]})
 	if est.etapa == "previa" and motor.mod.previa.inscripcion_abierta():  # etapa previa (§DZ): regiones sin candidaturas y cuota de género
 		var sin: int = motor.mod.previa.regiones_sin_inscribir().size()

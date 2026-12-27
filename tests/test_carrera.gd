@@ -44,19 +44,14 @@ func _init() -> void:
 	# 2) oposición jugable
 	var semanas_opo := int(datos["leyes"]["oposicion"]["semanas"])
 	var aprob0 := m.estado.ind("aprobacion")
-	for _t in range(semanas_opo):
+	for _t in range(semanas_opo - PreviaCiclos.semanas_de_la_oposicion(m)):  # 27-dic-2026: menos las semanas que pasan a la etapa previa corta, si el salto no las cubre
 		Bots.jugar_turno(m, "codicioso", rng)
 		m.terminar_turno()
-	# 27-dic-2026 (PreviaCiclos): antes de cada campaña que no es la primera hay una etapa previa corta, que empieza las semanas que le tocan
-	# antes de la campaña; con la salida de la oposición a la elección siguiente (§R22) la oposición termina antes y la campaña parte igual
-	var vio_previa := false
-	for _t in range(semanas_opo):
-		if m.estado.etapa != "oposicion" and m.estado.etapa != "previa":
-			break
-		vio_previa = vio_previa or m.estado.etapa == "previa"
+	var sem_previa := int(datos["leyes"]["etapa_previa"]["ciclos"]["semanas"])
+	_check(m.estado.etapa == "previa" and m.estado.ciclo == 3 and m.estado.turno_actual == 1 and m.mod.previa.semanas() == sem_previa, "terminada la oposición viene la etapa previa corta (%s, semana %d)" % [m.estado.etapa, m.estado.turno_actual])
+	for _t in range(sem_previa):
 		Bots.jugar_turno(m, "codicioso", rng)
 		m.terminar_turno()
-	_check(vio_previa, "antes de la segunda campaña hay una etapa previa corta")
 	_check(m.estado.etapa == "campana" and m.estado.ciclo == 3 and m.estado.turno_actual == 1, "terminada la oposición empieza una nueva campaña")
 	_check(m.estado.ind("aprobacion") != aprob0, "la oposición mueve tu aprobación")
 	_check(m.estado.mano.all(func(c: Dictionary) -> bool: return c["categoria"] != "oposicion"), "en campaña no circulan cartas de oposición")

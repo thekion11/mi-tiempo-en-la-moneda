@@ -114,11 +114,12 @@ func _init() -> void:
 	var m2 := _en_oposicion(datos, 78)
 	m2.oposicion.actuar("duracion", "larga")
 	var semanas := 0
+	var a_previa := PreviaCiclos.semanas_de_la_oposicion(m2)  # 27-dic-2026: las que pasan a la etapa previa corta si el salto no las cubre
 	while m2.estado.etapa == "oposicion" and semanas < 80:
 		m2.terminar_turno()
 		semanas += 1
-	var tras_opo := m2.estado.etapa == "campana" or bool(m2.estado.resultado_final.get("primarias", false))  # §R13: o se perdieron las primarias internas
-	_check(semanas == int(cfg["duraciones"]["larga"]["semanas"]) and tras_opo, "la oposición larga dura %d semanas y después vienen las primarias y la campaña (%d)" % [int(cfg["duraciones"]["larga"]["semanas"]), semanas])
+	var tras_opo := m2.estado.etapa in ["campana", "previa"] or bool(m2.estado.resultado_final.get("primarias", false))  # §R13: o se perdieron las primarias internas
+	_check(semanas == int(cfg["duraciones"]["larga"]["semanas"]) - a_previa and tras_opo, "la oposición larga dura %d semanas y después vienen las primarias y la campaña (%d)" % [int(cfg["duraciones"]["larga"]["semanas"]), semanas])
 	_check(String(m2.oposicion.actuar("criticar", "economia").get("razon", "")) == "opo_fuera_de_etapa" and m2.oposicion.multiplicador(carta, {"ind": "rival"}) == 1.0, "en campaña no hay acciones de oposición ni multiplicadores")
 	m2.cerrar()
 	# 8) Pantalla: se arma, sus botones miden 44 px o más, y al tocar uno llega el aviso.

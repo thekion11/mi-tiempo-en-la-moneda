@@ -235,7 +235,8 @@ func amanecer() -> void:
 	var a0 := e.ind("aprobacion")
 	_m.regiones.revertir_a_base(e, float(c["reversion_semanal"]))
 	_m.fx.anotar("aprobacion", String(c["texto_reversion"]), e.ind("aprobacion") - a0)
-	var u := float(Huella.fnv32("%d:%d:clima_previa" % [e.semilla, e.turno_actual]) % 10001) / 10000.0 * 2.0 - 1.0
+	var clave := "%d:%d:clima_previa" % [e.semilla, e.turno_actual] + (":%d" % e.ciclo if corta() else "")  # la etapa corta no repite el clima de la primera
+	var u := float(Huella.fnv32(clave) % 10001) / 10000.0 * 2.0 - 1.0
 	var a1 := e.ind("aprobacion")
 	_m.fx.delta_aprobacion(u * float(c["clima_semanal"]), "")
 	_m.fx.anotar("aprobacion", String(c["texto_clima"]), e.ind("aprobacion") - a1)

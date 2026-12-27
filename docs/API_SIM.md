@@ -2623,6 +2623,8 @@
 - `static al_continuar(m: MotorTurno, con_previa: bool) -> void` — Lo llama MotorMandato.continuar_carrera: con la regla nueva, la oposición que se abre cerrará con una etapa previa corta.
 - `static activa(m: MotorTurno) -> bool` — ¿Esta carrera abre etapa previa antes de cada campaña? (la entrada «continuar» llevó «previa» y los datos la tienen activa).
 - `static semanas_antes(m: MotorTurno, dias_libres: int) -> int` — Semanas de etapa previa que caben en los días que faltan para la campaña (0 = sin etapa previa).
+- `static semanas_de_la_oposicion(m: MotorTurno) -> int` — Semanas que la etapa previa corta toma del final de la oposición porque el salto de calendario no las cubre (0 sin la regla nueva).
+- `static semanas_oposicion(m: MotorTurno) -> int` — Semanas que se juegan de oposición: las elegidas, menos las que pasan a la etapa previa corta.
 - `static abrir_campana(m: MotorTurno, dias_oposicion: int, salto: int) -> void` — Lo llama MotorMandato.cerrar_oposicion: abre el periodo de la campaña siguiente y, si caben semanas antes de su fecha, lo deja en una
 - `static abrir(m: MotorTurno, semanas: int) -> void` — Pasa el periodo recién abierto a etapa «previa» y arma su estado con listas completas inscritas en cada región (sin entradas: se
 - `static al_terminar(m: MotorTurno) -> void` — Lo llama EtapaPrevia.tras_cerrar al pasar a la campaña: las semanas de la etapa corta se suman al reloj de la carrera, así la campaña
@@ -2875,8 +2877,8 @@
 - `static al_continuar(m: MotorTurno, con_fecha: bool) -> void` — Lo llama MotorMandato.continuar_carrera antes de abrir el periodo: con la regla nueva, deja el reloj listo para saltar al cerrar la
 - `static activa(m: MotorTurno) -> bool` — ¿Esta carrera sigue con las reglas de §R22? (la entrada «continuar» llevó «fecha»; un guardado anterior no).
 - `static saltar(m: MotorTurno) -> int` — Lo llama MotorMandato.cerrar_oposicion: calcula el salto y, si lo hay, deja el aviso de los años que pasan para la primera semana de
-- `static aviso(m: MotorTurno) -> Dictionary` — Aviso de la primera semana de la campaña tras un salto: {texto, n, anio}, con texto la plantilla de leyes.json › sucesion › textos
-- `static salto(m: MotorTurno) -> int` — Días que salta el reloj al cerrar la oposición, para que la campaña parta 8 semanas antes de la primera vuelta que toca (en múltiplos de
+- `static aviso(m: MotorTurno) -> Dictionary` — Aviso de la primera semana de la campaña tras un salto (o de su etapa previa corta, si la hay): {texto, n, anio}, con texto la plantilla de leyes.json › sucesion › textos
+- `static salto(m: MotorTurno, dias_oposicion: int = -1) -> int` — Días que salta el reloj al cerrar la oposición, para que la campaña parta 8 semanas antes de la primera vuelta que toca (en múltiplos de
 - `static primera_vuelta(anio: int) -> float` — Unix de la primera vuelta presidencial de ese año: el tercer domingo de noviembre (Constitución, art. 26; 16-nov-2025, 20-nov-2033).
 
 ## `TablaCongreso` (`sim/tabla_congreso.gd`)
