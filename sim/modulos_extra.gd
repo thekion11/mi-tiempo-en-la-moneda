@@ -52,6 +52,7 @@ var debate: DebateTelevisado  # debates televisados en campaña y gobierno (14-d
 var cuenta: CuentaPublica  # Cuenta Pública con anuncios concretos que se recuerdan (ronda 13, 16-dic-2026)
 var punto: PuntoPrensa  # punto de prensa con preguntas de periodistas y riesgo de frase viral (ronda 13, 16-dic-2026)
 var delegados: DelegadosPresidenciales  # delegados presidenciales regionales que nombras (15-dic-2026)
+var encargos: EncargosMinistros  # encargos propios de cada ministro, solo por delegación (26-dic-2026)
 var autoridades: AutoridadesEstado  # jefes de instituciones que reaccionan a tus acciones (15-dic-2026)
 var ejecucion_lp: EjecucionPresupuesto  # consecuencias del reparto de la Ley de Presupuestos en ministros, regiones y el año (15-dic-2026)
 var sala: SalaCrisis  # sala de crisis: las primeras horas de terremotos, incendios, epidemias y estallidos (15-dic-2026)
@@ -136,6 +137,7 @@ func _init(p_motor: MotorTurno) -> void:
 	cuenta = CuentaPublica.new(p_motor)
 	punto = PuntoPrensa.new(p_motor)
 	delegados = DelegadosPresidenciales.new(p_motor)
+	encargos = EncargosMinistros.new(p_motor)
 	autoridades = AutoridadesEstado.new(p_motor)
 	ejecucion_lp = EjecucionPresupuesto.new(p_motor)
 	sala = SalaCrisis.new(p_motor)
@@ -296,6 +298,8 @@ func reproducir(ent: Dictionary) -> void:
 		punto.reproducir(ent)
 	elif mo == "deleg":
 		delegados.reproducir(ent)
+	elif mo == EncargosMinistros.MODULO:
+		encargos.reproducir(ent)
 	elif mo == "sala":
 		sala.reproducir(ent)
 	elif mo == "tendencia":
