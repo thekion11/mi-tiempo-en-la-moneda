@@ -1,7 +1,7 @@
 extends SceneTree
 ## Ancho mínimo en teléfono (27-dic-2026): en 390×844, gobierno semana 1, ninguna pestaña (Comité, Nación, Congreso, Gestión) pide más ancho
 ## que la pantalla (también las cinco vistas de Nación y cada hoja de Gestión), ni por fuera ni dentro de una zona desplazable (un ScrollContainer cuyo contenido es más ancho que él corta textos y
-## botones por la derecha). En español y en inglés. Origen: la grilla de las diez sillas del Tribunal Constitucional (5 columnas, 520 px)
+## botones por la derecha). En español y en inglés. Origen: la grilla de las diez sillas del Tribunal Constitucional (5 columnas, 443 px)
 ## ensanchaba la pestaña Congreso desde el 24-dic.
 ## Uso: godot --headless --path . -s tests/test_ancho_movil.gd
 
@@ -79,7 +79,13 @@ func _correr() -> void:
 	var main: Node = load("res://game/main.tscn").instantiate()
 	root.add_child(main)
 	await _cuadros(2)
-	for idioma in ["es", "en"]:
+	Ajustes.modo_simple = false  # los ajustes guardados de quien corre la prueba no esconden secciones (el modo simple oculta Instituciones)
+	Ajustes.mostrar_todo = true  # todas las pestañas y secciones desde la semana 1
+	Ajustes.tamano_letra = 0
+	Ajustes.dislexia = false
+	for pasada in [["es", 0.0], ["en", 0.0], ["es", 1.5], ["en", 1.5]]:  # también con la letra grande de Android (×1,5)
+		var idioma := String(pasada[0])
+		Ajustes.escala_prueba = float(pasada[1])
 		Idioma.aplicar(idioma)
 		main.motor = AyudaV2.gobierno(main.datos, 20261227)
 		main.mostrar_dia()
@@ -91,22 +97,25 @@ func _correr() -> void:
 		for p in PESTANAS:
 			dia._abrir_panel(p)
 			await _cuadros(4)
-			_anchos(dia, "%s, pestaña %s" % [idioma, p])
+			_anchos(dia, "%s ×%.1f, pestaña %s" % [idioma, maxf(1.0, float(pasada[1])), p])
+			if p == "congreso":
+				_check(dia.find_child("SillasTC", true, false) != null, "%s: falta la grilla de las sillas del Tribunal en Congreso (la prueba no la estaría mirando)" % idioma)
 		for v in range(5):  # Nación: Chile, Continente, Redes, Campaña, Mundo
 			dia.set_meta("vista_nacion", v)
 			dia._abrir_panel("mapa")
 			dia._abrir_panel("nacion")
 			await _cuadros(4)
-			_anchos(dia, "%s, Nación vista %d" % [idioma, v])
+			_anchos(dia, "%s ×%.1f, Nación vista %d" % [idioma, maxf(1.0, float(pasada[1])), v])
 		dia.remove_meta("vista_nacion")
 		for t in PanelGestion.TABS:  # Gestión: cada hoja
 			PanelGestion.pestana = String(t[0])
 			dia._abrir_panel("mapa")
 			dia._abrir_panel("gabinete")
 			await _cuadros(4)
-			_anchos(dia, "%s, Gestión › %s" % [idioma, t[0]])
+			_anchos(dia, "%s ×%.1f, Gestión › %s" % [idioma, maxf(1.0, float(pasada[1])), t[0]])
 		PanelGestion.pestana = "gabinete"
 		dia._abrir_panel("mapa")
 		await _cuadros(2)
+	Ajustes.escala_prueba = 0.0
 	print("test_ancho_movil: %s" % ("OK" if _fallos == 0 else "%d fallos" % _fallos))
 	quit(0 if _fallos == 0 else 1)

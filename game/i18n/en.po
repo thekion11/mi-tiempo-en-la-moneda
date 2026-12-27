@@ -19872,7 +19872,7 @@ msgid "%d a favor de %d necesarios · %d en contra · %d ausentes."
 msgstr "%d in favour of %d needed · %d against · %d absent."
 
 msgid "%d de %d te son favorables. Ante un requerimiento, el Tribunal falla a tu favor %s."
-msgstr "%d of %d lean your way. When a challenge is filed, the Court rules for you %s."
+msgstr "%d of %d are with you. When a challenge is filed, the Court rules for you %s."
 
 msgid "%s (%s)"
 msgstr "%s (%s)"
