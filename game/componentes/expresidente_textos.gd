@@ -18,19 +18,19 @@ static func descripcion(k: String, hechos: int, para_cierre: int) -> String:
 
 
 static func pregunta_cierre(k: String) -> String:
-	return {"sucesor": Idioma.t("Llega la campaña de tu sucesor: ¿bajas a la cancha?"),
+	return {"sucesor": Idioma.t("Tu delfín busca ser el candidato de tu sector a la próxima presidencial: ¿lo respaldas en público?"),
 			"memorias": Idioma.t("Tus memorias están listas: ¿cómo las publicas?"),
 			"investigacion": Idioma.t("La investigación pide una respuesta: ¿colaboras o te defiendes?")}.get(k, k)
 
 
 static func opcion(o: String) -> String:
-	return {"campana": Idioma.t("Bajar a la campaña"), "silencio": Idioma.t("Quedarte en silencio"),
+	return {"campana": Idioma.t("Respaldarlo en público"), "silencio": Idioma.t("Quedarte en silencio"),
 			"todo": Idioma.t("Publicar con todo"), "prudencia": Idioma.t("Publicar con prudencia"),
 			"colaborar": Idioma.t("Colaborar"), "defenderse": Idioma.t("Defenderte")}.get(o, o)
 
 
 static func efecto_opcion(o: String) -> String:
-	return {"campana": Idioma.t("Tu reputación se presta: si ganan, sumas mucho; si pierden, cae contigo."),
+	return {"campana": Idioma.t("Tu reputación se presta: si tu sector lo elige, sumas mucho; si elige a otro, cae contigo."),
 			"silencio": Idioma.t("Ganas respeto y pierdes influencia."),
 			"todo": Idioma.t("Venden y te dan eco, pero cada exministro dolido responde con su propio libro."),
 			"prudencia": Idioma.t("Menos eco, nadie se ofende."),

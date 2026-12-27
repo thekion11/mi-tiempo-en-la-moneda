@@ -20364,8 +20364,8 @@ msgstr "NO"
 msgid "Apoyar a un sucesor"
 msgstr "Back a successor"
 
-msgid "Bajar a la campaña"
-msgstr "Join the campaign"
+msgid "Respaldarlo en público"
+msgstr "Back them publicly"
 
 msgid "Colaborar"
 msgstr "Cooperate"
@@ -20400,8 +20400,8 @@ msgstr "You gain respect and lose influence."
 msgid "La investigación pide una respuesta: ¿colaboras o te defiendes?"
 msgstr "The investigation wants an answer: do you cooperate or fight back?"
 
-msgid "Llega la campaña de tu sucesor: ¿bajas a la cancha?"
-msgstr "Your successor's campaign is here: do you step in?"
+msgid "Tu delfín busca ser el candidato de tu sector a la próxima presidencial: ¿lo respaldas en público?"
+msgstr "Your protégé wants to be your side's candidate for the next presidential race: do you back them publicly?"
 
 msgid "Llevas %d de %d trimestres para cerrar este camino."
 msgstr "You have %d of %d quarters toward closing this path."
@@ -20451,8 +20451,8 @@ msgstr "Your time as former president takes %s approval points from your next ca
 msgid "Tu paso como expresidente no mueve el legado de tu próxima campaña."
 msgstr "Your time as former president does not change the legacy of your next campaign."
 
-msgid "Tu reputación se presta: si ganan, sumas mucho; si pierden, cae contigo."
-msgstr "You lend your reputation: if they win, you gain a lot; if they lose, it falls with you."
+msgid "Tu reputación se presta: si tu sector lo elige, sumas mucho; si elige a otro, cae contigo."
+msgstr "You lend your reputation: if your side picks them, you gain a lot; if it picks someone else, it falls with you."
 
 msgid "Tus memorias están listas: ¿cómo las publicas?"
 msgstr "Your memoirs are ready: how do you publish them?"
