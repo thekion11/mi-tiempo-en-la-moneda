@@ -100,6 +100,7 @@ func _final(d: Dictionary) -> void:
 	_check(RedCrecimiento.iso(m, antes) == Barras.fecha_iso(m.catalogo_leyes, "gobierno", m.estado.turno_actual, m.estado.dia_actual), "en el gobierno, hoy es la fecha del encabezado")
 	m.mandato.finalizar("fin_mandato")
 	_check(m.estado.etapa != "gobierno" and RedCrecimiento.hoy(m) == antes, "al terminar, hoy es el mismo día")
+	_check(Barras.fecha_iso(m.catalogo_leyes, m.estado.etapa, m.estado.turno_actual, m.estado.dia_actual) == RedCrecimiento.iso(m, antes), "la fecha de «Tu legado» es la misma")
 	var hs := RedCrecimiento.hitos(m)
 	_check(RedCrecimiento.lineas(m, RedCrecimiento.hoy(m), hs).size() == 2, "la red del final tiene todas las líneas")
 	_check(int(hs[-1]["dia"]) <= RedCrecimiento.hoy(m), "ningún hito queda después de hoy")
@@ -138,6 +139,7 @@ func _pantalla(m: MotorTurno) -> void:
 	_check(plano.lineas.size() == 3, "abre en el día de hoy")
 	barra.value = barra.min_value
 	_check(plano.lineas.is_empty(), "al principio de la película no hay líneas propias")
+	_check(PantallaRed.cifras(plano.lineas)[1][0] == "0" and PantallaRed.cifras(m.estado.lineas_jugador)[0][0] == "3", "las cifras son las de la fecha que se mira")
 	var antes := UrbanoBase.fecha_iso
 	plano.size = Vector2(358, 420)
 	var g := plano.geometria()

@@ -10,24 +10,24 @@ static func hay(motor: MotorTurno) -> bool:
 	return not motor.estado.lineas_jugador.is_empty()
 
 
-static func cifras(motor: MotorTurno) -> Array:
-	## [[valor, rótulo]] de tus líneas: líneas, estaciones, kilómetros y cuántas están completas.
+static func cifras(lineas: Array) -> Array:
+	## [[valor, rótulo]] de esas líneas (las de hoy o las de otra fecha): líneas, estaciones, kilómetros y cuántas están completas.
 	var est := 0
 	var largo := 0.0
 	var abiertas := 0
-	for ln in motor.estado.lineas_jugador:
+	for ln in lineas:
 		est += (ln["estaciones"] as Array).size()
 		largo += RedCrecimiento.km(ln)
 		abiertas += 1 if String(ln["estado"]) == "operativa" else 0
-	var n := motor.estado.lineas_jugador.size()
+	var n := lineas.size()
 	return [[str(n), Idioma.t("línea") if n == 1 else Idioma.t("líneas")], [str(est), Idioma.t("estaciones")], [Tema.num(snappedf(largo, 0.1)), Idioma.t("km en Santiago")],
 			[Idioma.t("%d de %d") % [abiertas, n], Idioma.t("completas")]]
 
 
-static func _fila_cifras(motor: MotorTurno, tam: int) -> Control:
+static func _fila_cifras(lineas: Array, tam: int) -> Control:
 	var g := HFlowContainer.new()
 	g.add_theme_constant_override("h_separation", 18)
-	for par in cifras(motor):
+	for par in cifras(lineas):
 		var v := VBoxContainer.new()
 		v.add_theme_constant_override("separation", -3)
 		v.add_child(_txt(String(par[0]), tam, Tema.TINTA, Tema.fuente_titulo()))
@@ -66,7 +66,7 @@ static func lienzo(motor: MotorTurno) -> Control:
 	plano.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	plano.poner(RedCrecimiento.lineas(motor, dia, marcas), RedCrecimiento.iso(motor, dia))
 	col.add_child(plano)
-	col.add_child(_fila_cifras(motor, 24))
+	col.add_child(_fila_cifras(plano.lineas, 24))
 	var ultimos := marcas.filter(func(h: Dictionary) -> bool: return String(h["tipo"]) != "real")
 	for h in ultimos.slice(maxi(0, ultimos.size() - 4)):  # los cuatro últimos: caben sin achicar el plano
 		var l := _txt("%s · %s" % [Hitos.fecha_corta(String(h["iso"])), RedCrecimiento.texto(h)], 11, Tema.TINTA, Tema.fuente_texto(500))
@@ -175,7 +175,9 @@ static func crear(motor: MotorTurno) -> Control:
 		col.add_child(cuerpo)
 	else:
 		col.add_child(marco)
-	der.add_child(_fila_cifras(motor, roundi(20.0 * minf(Ajustes.escala_texto(), 1.3))))
+	var numeros := VBoxContainer.new()  # las cifras siguen a la barra de tiempo, como el plano
+	numeros.name = "Cifras"
+	der.add_child(numeros)
 	var marcas := RedCrecimiento.hitos(motor)
 	var hoy := RedCrecimiento.hoy(motor)
 	var momento := Tema.etiqueta("", 13, Tema.TINTA, false, 600)
@@ -187,6 +189,10 @@ static func crear(motor: MotorTurno) -> Control:
 		var ultimo := i >= marcas.size()
 		var dia: int = hoy if ultimo else (int(marcas[i]["dia"]) if i >= 0 else -1)
 		plano.poner(RedCrecimiento.lineas(motor, dia, marcas), RedCrecimiento.iso(motor, dia))
+		for h in numeros.get_children():
+			numeros.remove_child(h)
+			h.queue_free()
+		numeros.add_child(_fila_cifras(plano.lineas, roundi(20.0 * minf(Ajustes.escala_texto(), 1.3))))
 		momento.text = (Idioma.t("Hoy, %s") % Hitos.fecha_corta(RedCrecimiento.iso(motor, hoy))) if ultimo \
 				else (Idioma.t("La red al empezar tu gobierno") if i < 0 else "%s · %s" % [Hitos.fecha_corta(String(marcas[i]["iso"])), RedCrecimiento.texto(marcas[i])])
 	var barra := HSlider.new()
