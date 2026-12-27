@@ -94,6 +94,7 @@ static func _lista(motor: MotorTurno, abrir: Callable) -> Control:
 	v.name = "Lineas"
 	v.add_theme_constant_override("separation", 6)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var hay := false
 	var tramos := {}
 	for o in motor.estado.obras_en_curso:
 		if o.has("tramo"):
@@ -127,6 +128,30 @@ static func _lista(motor: MotorTurno, abrir: Callable) -> Control:
 			ver.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			ver.pressed.connect(func() -> void: abrir.call(ln))
 			fila.add_child(ver)
+			hay = true
+	if hay:
+		v.add_child(_leyenda())
+		v.move_child(v.get_child(-1), 0)
+	return v
+
+
+static func _leyenda() -> Control:
+	## Qué dice el color de cada estación y que las cifras son ilustrativas.
+	var v := FilasUI.col(2)
+	var f := HFlowContainer.new()
+	f.add_theme_constant_override("h_separation", 10)
+	for clave in PanelLinea.NIVELES:
+		var x := HBoxContainer.new()
+		x.add_theme_constant_override("separation", 4)
+		var punto := Panel.new()
+		punto.custom_minimum_size = Vector2(10, 10)
+		punto.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		punto.add_theme_stylebox_override("panel", Tema.caja(PanelLinea.color(clave), 5))
+		x.add_child(punto)
+		x.add_child(Tema.etiqueta_corta(String(PanelLinea.NIVELES[clave]), 10, Tema.GRIS_CLARO))
+		f.add_child(x)
+	v.add_child(f)
+	v.add_child(Tema.etiqueta("El color de cada estación dice qué tan llena va. Cifras ilustrativas.", 10, Tema.GRIS_CLARO))
 	return v
 
 
@@ -183,7 +208,7 @@ static func crear(motor: MotorTurno) -> Control:
 	marco.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var plano := RedVista.new()
 	plano.name = "Plano"
-	plano.custom_minimum_size = Vector2(0, 220)
+	plano.custom_minimum_size = Vector2(0, 160)
 	marco.add_child(plano)
 	var horizontal := Disposicion.activa()
 	var der: BoxContainer = col  # teléfono: todo en una columna; escritorio: el plano grande y los mandos a la derecha
@@ -199,6 +224,7 @@ static func crear(motor: MotorTurno) -> Control:
 		cuerpo.add_child(der)
 		col.add_child(cuerpo)
 	else:
+		marco.size_flags_stretch_ratio = 2.5
 		col.add_child(marco)
 	var numeros := VBoxContainer.new()  # las cifras siguen a la barra de tiempo, como el plano
 	numeros.name = "Cifras"
@@ -259,9 +285,8 @@ static func crear(motor: MotorTurno) -> Control:
 	der.add_child(fila)
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	sc.custom_minimum_size = Vector2(0, minf(150.0, (66.0 if motor.mod.metro.funciona(String(motor.estado.lineas_jugador[0]["id"])) else 46.0) * float(motor.estado.lineas_jugador.size())) * Ajustes.escala_texto())
-	if horizontal:
-		sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.custom_minimum_size = Vector2(0, 66.0 * minf(Ajustes.escala_texto(), 1.3))  # lo justo para una línea: en pantallas bajas el resto se desplaza
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var llenar := func() -> void:
 		for h in sc.get_children():
 			h.queue_free()
@@ -270,6 +295,7 @@ static func crear(motor: MotorTurno) -> Control:
 		llenar.call()
 		ir.call(int(barra.value))
 	llenar.call()
+	capa.tree_exiting.connect(refrescar.clear)  # la función guardada se tiene a sí misma: sin esto la pantalla cerrada deja vivo el motor
 	der.add_child(sc)
 	capa.add_child(aviso)
 	ir.call(marcas.size())

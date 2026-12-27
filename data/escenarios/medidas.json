@@ -282,15 +282,15 @@
       "nivel": "facil"
     },
     "gob_presidencia_1994": {
-      "aprobacion": 56,
+      "aprobacion": 55,
       "nivel": "facil"
     },
     "gob_presidencia_2000": {
-      "aprobacion": 60,
+      "aprobacion": 62,
       "nivel": "facil"
     },
     "gob_presidencia_2006": {
-      "aprobacion": 65,
+      "aprobacion": 66,
       "nivel": "facil"
     },
     "gob_presidencia_2010": {
@@ -306,7 +306,7 @@
       "nivel": "facil"
     },
     "gob_presidencia_2022": {
-      "aprobacion": 58,
+      "aprobacion": 59,
       "nivel": "facil"
     },
     "gob_presidencia_2026": {
@@ -322,8 +322,8 @@
       "nivel": "facil"
     },
     "gob_reformas_1975": {
-      "aprobacion": 47,
-      "nivel": "normal"
+      "aprobacion": 54,
+      "nivel": "facil"
     },
     "gob_republica_socialista_1932": {
       "aprobacion": 54,

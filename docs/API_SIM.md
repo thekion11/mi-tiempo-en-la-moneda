@@ -2663,16 +2663,18 @@
 - `funciona(id: String) -> bool` — ¿Ya lleva pasajeros?
 - `al_aprobar(ln: Dictionary, variante: Dictionary) -> void` — La línea recién aprobada: guarda la población que atenderá y su largo.
 - `trenes_para(id: String, idx: int, parte: float = -1.0) -> int` — Vehículos que hacen falta para pasar cada `minutos[idx]`: los que caben en una vuelta completa, más la reserva.
+- `apertura(id: String) -> int` — Índice de la frecuencia con que la obra deja andando la línea: la de referencia o la primera más seguida que no se llena al madurar.
 - `calcular(id: String, idx: int, noche: bool, semanas: int) -> Dictionary` — La línea con esa frecuencia y horario, `semanas` después de abrir: {viajes, ocupacion, capacidad_hora, trenes, caja, aprobacion, clave}.
 - `nivel(oc: float) -> String` — Clave de cómo va la línea con esa ocupación: vacia, comoda, llena, apretada o saturada.
 - `ahora(id: String) -> Dictionary` — calcular() con lo que la línea tiene hoy; {} si todavía no funciona.
 - `estaciones_abiertas(id: String) -> int` — Cuántas estaciones funcionan, contadas desde el primer terminal: todas, o las del primer tramo.
-- `por_estacion(id: String, viajes: int) -> Array[int]` — Reparto de los viajes del día entre las estaciones abiertas (subidas), una cifra fija por estación: pesan más las del centro.
+- `por_estacion(id: String, viajes: int) -> Array[int]` — Reparto de los viajes del día entre las estaciones abiertas (subidas), una cifra fija por estación: pesan más las del centro. En un tren
+- `fuera_de_santiago(id: String, viajes: int) -> int` — De los viajes del día, los que suben fuera del plano de Gran Santiago (0 en las líneas urbanas).
 - `amanecer() -> void` — Cada semana de gobierno: abre lo que se inauguró, llegan los trenes pedidos y la línea mueve la aprobación de su región y la caja.
 - `espera(id: String) -> int` — Semanas que faltan para volver a cambiar la frecuencia o el horario de esa línea.
 - `decidir(accion: String, id: String, valor: String) -> Dictionary` — Tu decisión sobre una línea que ya funciona: «servicio» (índice de minutos × 2, más 1 si abre de noche) o «trenes» (pide un lote). {ok} o {ok: false, razon}.
 - `reproducir(ent: Dictionary) -> void` — Replay de una decisión.
-- `lote(id: String) -> Dictionary` — El pedido de trenes que se puede hacer: {n, fiscal, semanas}.
+- `lote(id: String) -> Dictionary` — El pedido de trenes que se puede hacer: {n, fiscal, semanas}. n es 0 si ya tiene los que sirven para la frecuencia más seguida.
 
 ## `ReformaReeleccion` (`sim/reforma_reeleccion.gd`)
 

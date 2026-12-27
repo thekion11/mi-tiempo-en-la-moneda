@@ -20992,14 +20992,14 @@ msgstr "every %d s"
 msgid "cada %s min"
 msgstr "every %s min"
 
-msgid "%s viajes al día · %s en hora punta"
-msgstr "%s trips a day · %s at rush hour"
+msgid "%s viajes al día · %s de ocupación"
+msgstr "%s trips a day · %s full"
 
 msgid "Tus líneas todavía están en obras."
 msgstr "Your lines are still under construction."
 
-msgid "%s: %s, %s en hora punta."
-msgstr "%s: %s, %s at rush hour."
+msgid "%s: %s de ocupación en hora punta."
+msgstr "%s: %s full at rush hour."
 
 msgid "LÍNEA %s · PASAJEROS"
 msgstr "LINE %s · PASSENGERS"
@@ -21010,8 +21010,8 @@ msgstr "How it is doing today"
 msgid "viajes al día"
 msgstr "trips a day"
 
-msgid "en hora punta"
-msgstr "at rush hour"
+msgid "de ocupación en hora punta"
+msgstr "full at rush hour"
 
 msgid "en servicio, de %d"
 msgstr "in service, out of %d"
@@ -21019,8 +21019,8 @@ msgstr "in service, out of %d"
 msgid "Vienen en camino: %s, en %s."
 msgstr "On the way: %s, in %s."
 
-msgid "Aprobación en su región: %s por semana. Caja: %s al año."
-msgstr "Approval in its region: %s a week. Treasury: %s a year."
+msgid "Aprobación en su región: cerca de %s por semana. Caja: %s al año."
+msgstr "Approval in its region: about %s a week. Treasury: %s a year."
 
 msgid "Estación por estación"
 msgstr "Station by station"
@@ -21049,14 +21049,14 @@ msgstr "Night service: yes"
 msgid "Horario nocturno: no"
 msgstr "Night service: no"
 
-msgid "Para pasar %s hacen falta %s y tienes %d. Pide más abajo."
-msgstr "To run %s you need %s and you have %d. Order more below."
+msgid "Para pasar %s hacen falta %s y tienes %d. Pídelos en «Más capacidad»."
+msgstr "To run %s you need %s and you have %d. Order them under “More capacity”."
 
 msgid "Hoy pasa %s."
 msgstr "Today it runs %s."
 
-msgid "Con este cambio: %s viajes al día, %s en hora punta."
-msgstr "With this change: %s trips a day, %s at rush hour."
+msgid "Con este cambio: %s viajes al día y %s de ocupación en hora punta."
+msgstr "With this change: %s trips a day and %s full at rush hour."
 
 msgid "Cambiaste algo hace poco: podrás volver a hacerlo en %s."
 msgstr "You changed something recently: you can do it again in %s."
@@ -21097,14 +21097,32 @@ msgstr "See your network"
 msgid "Pasajeros, frecuencia, horario y trenes de cada línea."
 msgstr "Passengers, frequency, hours and trains of each line."
 
-msgid "Esa línea todavía no lleva pasajeros."
-msgstr "That line is not carrying passengers yet."
+msgid "Esa línea todavía no lleva pasajeros: espera a que abra su primer tramo."
+msgstr "That line is not carrying passengers yet: wait for its first section to open."
 
-msgid "No alcanzan los trenes para pasar tan seguido: pide más o elige otra frecuencia."
-msgstr "There are not enough trains to run that often: order more or pick another frequency."
+msgid "No alcanzan los vehículos para pasar tan seguido: pide más o elige otra frecuencia."
+msgstr "There are not enough vehicles to run that often: order more or pick another frequency."
 
-msgid "Ya hay un pedido en camino para esa línea."
-msgstr "There is already an order on the way for that line."
+msgid "Ya hay un pedido en camino para esa línea: espera a que llegue para hacer otro."
+msgstr "There is already an order on the way for that line: wait for it to arrive before placing another."
 
 msgid "Esa línea cambió hace poco: espera unas semanas para ver cómo responde."
 msgstr "That line changed recently: wait a few weeks to see how it responds."
+
+msgid "Ya tiene todos los que le sirven: elige una frecuencia más seguida para usarlos."
+msgstr "It already has all it can use: pick a higher frequency to put them to work."
+
+msgid "Quedaron en camino: %s. Llegan si vuelves a gobernar."
+msgstr "Still on order: %s. They arrive if you govern again."
+
+msgid "En el resto del recorrido, hasta Valparaíso, suben %s."
+msgstr "On the rest of the route, to Valparaíso, %s board."
+
+msgid "Ya tiene todos los que le sirven, incluso para la frecuencia más seguida."
+msgstr "It already has all it can use, even at the highest frequency."
+
+msgid "No alcanza la caja: tienes %s."
+msgstr "Not enough treasury: you have %s."
+
+msgid "El color de cada estación dice qué tan llena va. Cifras ilustrativas."
+msgstr "Each station's color shows how full it is. Illustrative figures."

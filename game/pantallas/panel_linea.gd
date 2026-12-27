@@ -5,12 +5,13 @@ extends RefCounted
 ## salen de RedMetro (sim/red_metro.gd) y la pantalla dice que son ilustrativas.
 
 const COLORES := {"vacia": Tema.GRIS_CLARO, "comoda": Color("#2E8B5E"), "llena": Color("#B07A00"), "apretada": Color("#C4571D"), "saturada": Tema.ROJO}  # sobre blanco, contraste ≥ 3 en barras; el texto va en tinta
+const COLORES_DALTONICO := {"vacia": Tema.GRIS_CLARO, "comoda": Color("#0072B2"), "llena": Color("#B07A00"), "apretada": Color("#9A5200"), "saturada": Color("#5C2E00")}
 const NIVELES := {"vacia": "Casi vacía", "comoda": "Viaje cómodo", "llena": "Llena", "apretada": "Apretada", "saturada": "Saturada"}
 const VEHICULOS := {"tren": ["tren", "trenes"], "tranvia": ["tranvía", "tranvías"], "bus": ["bus", "buses"]}
 
 
 static func color(clave: String) -> Color:
-	return COLORES.get(clave, Tema.GRIS_CLARO)
+	return (COLORES_DALTONICO if Ajustes.daltonico else COLORES).get(clave, Tema.GRIS_CLARO)
 
 
 static func vehiculos(motor: MotorTurno, ln: Dictionary, n: int) -> String:
@@ -25,13 +26,9 @@ static func minutos(x: float) -> String:
 
 
 static func resumen(motor: MotorTurno, ln: Dictionary) -> String:
-	## Una frase con los pasajeros de la línea: «96.000 viajes al día · 69 % en hora punta»; "" si no funciona.
+	## Una frase con los pasajeros de la línea: «96.000 viajes al día · 69 % de ocupación»; "" si no funciona.
 	var c := motor.mod.metro.ahora(String(ln["id"]))
-	return "" if c.is_empty() else Idioma.t("%s viajes al día · %s en hora punta") % [Tema.miles(int(c["viajes"])), _pct(c["ocupacion"])]
-
-
-static func _pct(x: float) -> String:
-	return "%d %%" % roundi(x * 100.0)
+	return "" if c.is_empty() else Idioma.t("%s viajes al día · %s de ocupación") % [Tema.miles(int(c["viajes"])), Tema.pct_frac(float(c["ocupacion"]))]
 
 
 static func estado_corto(motor: MotorTurno) -> String:
@@ -44,7 +41,7 @@ static func estado_corto(motor: MotorTurno) -> String:
 			peor["n"] = RedCrecimiento.nombre(ln)
 	if peor.is_empty():
 		return Idioma.t("Tus líneas todavía están en obras.")
-	return Idioma.t("%s: %s, %s en hora punta.") % [peor["n"], Idioma.t(String(NIVELES[peor["clave"]])).to_lower(), _pct(peor["ocupacion"])]
+	return Idioma.t("%s: %s de ocupación en hora punta.") % [peor["n"], Tema.pct_frac(float(peor["ocupacion"]))]
 
 
 static func crear(motor: MotorTurno, ln: Dictionary, avisar: Callable, al_cambiar: Callable) -> Control:
@@ -135,21 +132,24 @@ static func _como_va(padre: Control, motor: MotorTurno, ln: Dictionary, hoy: Dic
 	var s := motor.mod.metro.estado(String(ln["id"]))
 	var fila := HFlowContainer.new()
 	fila.add_theme_constant_override("h_separation", 20)
-	for par in [[Tema.miles(int(hoy["viajes"])), "viajes al día"], [_pct(hoy["ocupacion"]), "en hora punta"], [vehiculos(motor, ln, int(hoy["trenes"])), Idioma.t("en servicio, de %d") % int(s["f"])]]:
+	for par in [[Tema.miles(int(hoy["viajes"])), "viajes al día"], [Tema.pct_frac(float(hoy["ocupacion"])), "de ocupación en hora punta"], [vehiculos(motor, ln, int(hoy["trenes"])), Idioma.t("en servicio, de %d") % int(s["f"])]]:
 		var c := FilasUI.col(-2)
 		c.add_child(Tema.etiqueta_corta(String(par[0]), 19, Tema.TINTA, true))
 		c.add_child(Tema.etiqueta_corta(String(par[1]), 11, Tema.GRIS_CLARO))
 		fila.add_child(c)
 	v.add_child(fila)
 	v.add_child(_barra(float(hoy["ocupacion"]), String(hoy["clave"])))
-	v.add_child(Tema.etiqueta(Idioma.t(String(NIVELES[hoy["clave"]])) + ". " + _efecto(hoy), 12, Tema.TINTA, false, 600))
+	v.add_child(Tema.etiqueta(Idioma.t(String(NIVELES[hoy["clave"]])) + "." + (" " + _efecto(hoy) if motor.estado.etapa == "gobierno" else ""), 12, Tema.TINTA, false, 600))
 	for x in s["ped"]:
+		if motor.estado.etapa != "gobierno":
+			v.add_child(Tema.etiqueta(Idioma.t("Quedaron en camino: %s. Llegan si vuelves a gobernar.") % vehiculos(motor, ln, int(x[1])), 11, Tema.GRIS_CLARO))
+			continue
 		v.add_child(Tema.etiqueta(Idioma.t("Vienen en camino: %s, en %s.") % [vehiculos(motor, ln, int(x[1])), Tema.cuantos(maxi(1, int(x[0]) - motor.eventos.semana_abs()), "semana", "semanas")], 11, Tema.GRIS_CLARO))
 
 
 static func _efecto(c: Dictionary) -> String:
 	## Lo que la línea mueve: aprobación de su región por semana y caja al año.
-	return Idioma.t("Aprobación en su región: %s por semana. Caja: %s al año.") % [Tema.dec_signo(float(c["aprobacion"]), 2), Tema.dec_signo(float(c["caja"]) * 52.0, 1)]
+	return Idioma.t("Aprobación en su región: cerca de %s por semana. Caja: %s al año.") % [Tema.dec_signo(float(c["aprobacion"]), 2), Tema.dec_signo(float(c["caja"]) * 52.0, 1)]
 
 
 static func _barra(x: float, clave: String) -> Control:
@@ -194,6 +194,10 @@ static func _por_estacion(padre: Control, motor: MotorTurno, ln: Dictionary, _ho
 		g.add_child(f)
 		g.add_child(_barra(float(c["oc"]), String(c["clave"])))
 		v.add_child(g)
+	var hoy := motor.mod.metro.ahora(String(ln["id"]))
+	var fuera := motor.mod.metro.fuera_de_santiago(String(ln["id"]), int(hoy.get("viajes", 0)))
+	if fuera > 0:
+		v.add_child(Tema.etiqueta(Idioma.t("En el resto del recorrido, hasta Valparaíso, suben %s.") % Tema.miles(fuera), 11, Tema.GRIS_CLARO))
 	var faltan := (ln["estaciones"] as Array).size() - motor.mod.metro.estaciones_abiertas(String(ln["id"]))
 	if faltan > 0:
 		v.add_child(Tema.etiqueta(Idioma.t("Funciona el primer tramo: faltan %s por abrir.") % Tema.cuantos(faltan, "estación", "estaciones"), 11, Tema.GRIS_CLARO))
@@ -240,9 +244,9 @@ static func _decisiones(padre: Control, motor: MotorTurno, ln: Dictionary, hoy: 
 		var c := mt.calcular(id, i, bool(elegido["n"]), sem)
 		var igual: bool = i == int(s["i"]) and bool(elegido["n"]) == bool(s["n"])
 		if hacen > int(s["f"]):
-			previa.text = Idioma.t("Para pasar %s hacen falta %s y tienes %d. Pide más abajo.") % [minutos(float(mins[i])), vehiculos(motor, ln, hacen), int(s["f"])]
+			previa.text = Idioma.t("Para pasar %s hacen falta %s y tienes %d. Pídelos en «Más capacidad».") % [minutos(float(mins[i])), vehiculos(motor, ln, hacen), int(s["f"])]
 		else:
-			previa.text = (Idioma.t("Hoy pasa %s.") % minutos(float(mins[i])) if igual else Idioma.t("Con este cambio: %s viajes al día, %s en hora punta.") % [Tema.miles(int(c["viajes"])), _pct(c["ocupacion"])]) + " " + _efecto(c)
+			previa.text = (Idioma.t("Hoy pasa %s.") % minutos(float(mins[i])) if igual else Idioma.t("Con este cambio: %s viajes al día y %s de ocupación en hora punta.") % [Tema.miles(int(c["viajes"])), Tema.pct_frac(float(c["ocupacion"]))]) + " " + _efecto(c)
 		if espera > 0:
 			previa.text += "\n" + Idioma.t("Cambiaste algo hace poco: podrás volver a hacerlo en %s.") % Tema.cuantos(espera, "semana", "semanas")
 		aplicar.disabled = igual or espera > 0 or hacen > int(s["f"])
@@ -259,14 +263,22 @@ static func _decisiones(padre: Control, motor: MotorTurno, ln: Dictionary, hoy: 
 	pintar.call()
 	var t := _tarjeta(padre, "Más capacidad")
 	var l := mt.lote(id)
+	if int(l["n"]) <= 0:
+		t.add_child(Tema.etiqueta("Ya tiene todos los que le sirven, incluso para la frecuencia más seguida.", 12, Tema.TINTA))
+		return
 	t.add_child(Tema.etiqueta(Idioma.t("Un pedido suma %s, cuesta %s de caja y demora %s en llegar.") % [vehiculos(motor, ln, int(l["n"])), Tema.dec(float(l["fiscal"])), Tema.cuantos(int(l["semanas"]), "semana", "semanas")], 12, Tema.TINTA))
 	var pedir := Tema.boton(Idioma.t("Pedir %s") % vehiculos(motor, ln, int(l["n"])), Tema.TINTA, Tema.TEXTO, 14, 48)
 	pedir.name = "Pedir"
-	pedir.disabled = not (s["ped"] as Array).is_empty() or motor.estado.ind("fiscal") < float(l["fiscal"])
+	var no := "" if not hoy.is_empty() else Razones.texto({"razon": "metro_no_funciona"})
+	if not (s["ped"] as Array).is_empty():
+		no = Razones.texto({"razon": "metro_pedido_en_camino"})
+	elif motor.estado.ind("fiscal") < float(l["fiscal"]):
+		no = Idioma.t("No alcanza la caja: tienes %s.") % Tema.dec(motor.estado.ind("fiscal"))
+	pedir.disabled = no != ""
+	if no != "":
+		t.add_child(Tema.etiqueta(no, 11, Tema.GRIS_CLARO))
 	pedir.pressed.connect(func() -> void: hacer.call("trenes", "1"))
 	t.add_child(pedir)
-	if hoy.is_empty():
-		pedir.disabled = true
 
 
 static func _hecho(motor: MotorTurno, ln: Dictionary, accion: String) -> String:

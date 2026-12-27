@@ -2,6 +2,7 @@ extends SceneTree
 ## Pasajeros en tus líneas (dueño, 26-dic-2026: «Prepara las cinco», idea 1): cuentas, efectos, decisiones, guardado y tablas de cifras.
 ## Con «-- tabla» imprime la ocupación de cada propuesta con cada frecuencia, para calibrar.
 
+const SEMILLA_REPLAY := 14  # su primera línea abre en la semana 124
 var _fallos := 0
 
 
@@ -43,6 +44,7 @@ func _correr() -> void:
 	_cuentas(d)
 	_decisiones(d)
 	_guardado(d)
+	_replay(d)
 	await _pantalla(d)
 	if _fallos == 0:
 		print("PRUEBA DE PASAJEROS SUPERADA")
@@ -73,6 +75,17 @@ func _cuentas(d: Dictionary) -> void:
 	_check(int(mt.estado("P1")["f"]) > flota and int(mt.ahora("P1")["viajes"]) > viajes, "completa trae más trenes y más gente")
 	_check(mt.estaciones_abiertas("P1") == 5, "completa funciona entera")
 	_check(mt.trenes_para("P1", int(mt.estado("P1")["i"])) <= int(mt.estado("P1")["f"]), "la flota alcanza para la frecuencia de apertura")
+	var todas := AyudaRed.con_lineas(d, 5, 5, 120)
+	for ln in todas.estado.lineas_jugador:
+		var id := String(ln["id"])
+		var x := todas.mod.metro.estado(id)
+		var madura := todas.mod.metro.calcular(id, int(x["i"]), false, int(r["semanas_madurez"]))
+		_check(float(madura["ocupacion"]) <= 0.85 and float(madura["aprobacion"]) > 0.0, "%s: como la deja la obra, la gente viaja cómoda (%s)" % [id, madura["ocupacion"]])
+		# un trazado enorme no lleva más gente que la que cabe
+		x["pob"] = 9000.0
+		var n := (todas.mod.metro.modo(String(ln["prop"]))["minutos"] as Array).size()
+		_check(float(todas.mod.metro.calcular(id, n - 1, false, int(r["semanas_madurez"]))["ocupacion"]) <= float(r["tope_demanda"]) + 0.01, "%s: con la frecuencia más seguida se sale de lo repleto" % id)
+	_check(todas.mod.metro.fuera_de_santiago("P4", 10000) == 5500 and todas.mod.metro.fuera_de_santiago("P1", 10000) == 0, "el tren a Valparaíso reparte aparte lo de fuera de Santiago")
 	var antes := 0
 	for k in range((mt.modo("prop_metro_suroriente")["minutos"] as Array).size()):
 		var c := mt.calcular("P1", k, false, 78)
@@ -82,6 +95,7 @@ func _cuentas(d: Dictionary) -> void:
 			_check(float(c["ocupacion"]) < float(mt.calcular("P1", k - 1, false, 78)["ocupacion"]), "pasar más seguido baja la ocupación (%d)" % k)
 			_check(mt.trenes_para("P1", k) >= mt.trenes_para("P1", k - 1), "pasar más seguido pide más trenes (%d)" % k)
 	_check(int(mt.calcular("P1", 2, false, 78)["viajes"]) > int(mt.calcular("P1", 2, false, 0)["viajes"]), "la gente se acostumbra a la línea con el tiempo")
+	_check(is_equal_approx(float(mt.calcular("P1", 2, true, 78)["ocupacion"]), float(mt.calcular("P1", 2, false, 78)["ocupacion"])), "los viajes de noche no llenan la hora punta")
 	_check(int(mt.calcular("P1", 2, true, 78)["viajes"]) > int(mt.calcular("P1", 2, false, 78)["viajes"]) and float(mt.calcular("P1", 2, true, 78)["caja"]) < float(mt.calcular("P1", 2, false, 78)["caja"]), "de noche viaja más gente y cuesta más")
 	var suma := 0
 	for x in mt.por_estacion("P1", 100000):
@@ -112,6 +126,11 @@ func _decisiones(d: Dictionary) -> void:
 	var f := int(mt.estado("P1")["f"])
 	AyudaRed.avanzar(m, int(l["semanas"]) + 1)
 	_check(int(mt.estado("P1")["f"]) == f + int(l["n"]) and (mt.estado("P1")["ped"] as Array).is_empty(), "los trenes llegan")
+	(m.estado.extra[RedMetro.MODULO]["P1"] as Dictionary)["f"] = mt.trenes_para("P1", (mt.modo("prop_metro_suroriente")["minutos"] as Array).size() - 1, 1.0) - 1
+	_check(int(mt.lote("P1")["n"]) == 1, "el pedido se recorta a lo que sirve")
+	(m.estado.extra[RedMetro.MODULO]["P1"] as Dictionary)["f"] = 900
+	_check(String(mt.decidir("trenes", "P1", "1").get("razon", "")) == "metro_flota_completa", "no se compran trenes que no sirven")
+	(m.estado.extra[RedMetro.MODULO]["P1"] as Dictionary)["f"] = 20
 	m.estado.indicadores["fiscal"] = 0.0
 	_check(String(mt.decidir("trenes", "P1", "1").get("razon", "")) == "fiscal_insuficiente", "sin caja no hay pedido")
 	m.estado.etapa = "campana"
@@ -119,7 +138,7 @@ func _decisiones(d: Dictionary) -> void:
 
 
 func _guardado(d: Dictionary) -> void:
-	## Una partida jugada con líneas y decisiones se reproduce igual, y una entrada dañada no rompe la carga.
+	## El módulo dentro de un gobierno completo: el corredor abre y se toman decisiones semana a semana.
 	var m := AyudaV2.gobierno(d, 9)
 	m.grafo.cargar(d["grafo"])
 	m.estado.indicadores["riesgo_ejecucion"] = 0.0
@@ -138,6 +157,38 @@ func _guardado(d: Dictionary) -> void:
 		m.terminar_turno()
 	_check(mt.funciona("P1") and hechas == 3, "el corredor abre y se toman decisiones (%d)" % hechas)
 	_check(int(mt.estado("P1")["v"]) > 0, "lleva gente")
+
+
+func _replay(d: Dictionary) -> void:
+	## Una partida de verdad, sin tocar el estado a mano, con cambios de servicio y pedidos: se guarda y se reproduce idéntica; con entradas dañadas, carga igual.
+	var resp: Array[Dictionary] = []
+	for p in d["ideologia"]["preguntas"]:
+		resp.append(p["opciones"][1])
+	var m := Partida.crear(d, SEMILLA_REPLAY, GeneradorPartido.construir_partido("P", "P", "metropolitana", resp, d["ideologia"]))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = SEMILLA_REPLAY
+	for _i in range(8):
+		Bots.jugar_turno(m, "codicioso", rng)
+		m.terminar_turno()
+	Bots.elegir(m, d, "codicioso", rng)
+	var mt := m.mod.metro
+	var hechas := {"servicio": 0, "trenes": 0}
+	while m.estado.etapa == "gobierno" and m.estado.turno_actual < 205:
+		for ln in m.estado.lineas_jugador:
+			var id := String(ln["id"])
+			if mt.funciona(id):
+				hechas["trenes"] += 1 if bool(mt.decidir("trenes", id, "1")["ok"]) else 0
+				hechas["servicio"] += 1 if bool(mt.decidir("servicio", id, str(int(mt.estado(id)["i"]) * 2 + (0 if bool(mt.estado(id)["n"]) else 1)))["ok"]) else 0
+		Bots.jugar_turno(m, "codicioso", rng)
+		m.terminar_turno()
+	_check(int(hechas["servicio"]) > 0 and int(hechas["trenes"]) > 0, "la partida real toma decisiones de las dos clases (%s, semana %d, %d líneas)" % [hechas, m.estado.turno_actual, m.estado.lineas_jugador.size()])
+	var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(Datos.huella(d))))
+	_check(Partida.reproducir(d, g).estado.calcular_huella() == m.estado.calcular_huella(), "la partida se reproduce idéntica")
+	for ent in g["entradas"]:
+		if String(ent.get("modulo", "")) == RedMetro.MODULO:
+			ent["b"] = "x"
+			ent["a"] = "P99"
+	_check(Partida.reproducir(d, g) != null, "con entradas dañadas la partida carga")
 
 
 func _pantalla(d: Dictionary) -> void:

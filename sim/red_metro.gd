@@ -75,27 +75,63 @@ func trenes_para(id: String, idx: int, parte: float = -1.0) -> int:
 	return maxi(1, ceili(vuelta / float(mo["minutos"][idx]) * (1.0 + float(cfg()["reglas"]["reserva_trenes"]))))
 
 
+func _demanda(id: String, idx: int, semanas: int) -> float:
+	## Viajes al día que la gente querría hacer con esa frecuencia, `semanas` después de abrir, sin contar los de noche.
+	var s := estado(id)
+	var r: Dictionary = cfg()["reglas"]
+	var mo := modo(String(_linea(id)["prop"]))
+	var mins: Array = mo["minutos"]
+	var base := float(s["pob"]) * float(r["habitantes_mil"]) * float(mo["viajes_por_habitante"]) * pow(float(s["p"]), float(r["viajes_primer_tramo"]))
+	base = minf(base, float(r["tope_demanda"]) * _cabe(mo, mins.size() - 1) / (float(r["hora_punta"]) * float(r["carga_tramo"]) * _atrae(mo, mins.size() - 1)))
+	var madura := lerpf(float(r["madurez_inicial"]), 1.0, clampf(float(semanas) / float(r["semanas_madurez"]), 0.0, 1.0))
+	madura *= minf(float(r["tope_crece"]), 1.0 + float(r["crece_anual"]) * maxf(0.0, float(semanas - int(r["semanas_madurez"])) / float(r["semanas_anio"])))
+	return base * madura * _atrae(mo, idx)
+
+
+func _cabe(mo: Dictionary, idx: int) -> float:
+	## Personas por hora que caben en un sentido con esa frecuencia.
+	return float(cfg()["reglas"]["minutos_hora"]) / float(mo["minutos"][idx]) * float(mo["capacidad"])
+
+
+func _atrae(mo: Dictionary, idx: int) -> float:
+	## Cuánta gente más (o menos) atrae pasar más (o menos) seguido que la frecuencia de referencia.
+	var r: Dictionary = cfg()["reglas"]
+	return clampf(pow(float(mo["apertura"]) / float(mo["minutos"][idx]), float(r["elasticidad"])), float(r["elasticidad_min"]), float(r["elasticidad_max"]))
+
+
+func _llenura(id: String, idx: int, semanas: int) -> float:
+	## Ocupación en hora punta si todos los que quieren viajar pudieran subir.
+	var r: Dictionary = cfg()["reglas"]
+	return _demanda(id, idx, semanas) * float(r["hora_punta"]) * float(r["carga_tramo"]) / _cabe(modo(String(_linea(id)["prop"])), idx)
+
+
+func apertura(id: String) -> int:
+	## Índice de la frecuencia con que la obra deja andando la línea: la de referencia o la primera más seguida que no se llena al madurar.
+	var mo := modo(String(_linea(id)["prop"]))
+	var mins: Array = mo["minutos"]
+	var k := mins.find(mo["apertura"])
+	while k < mins.size() - 1 and _llenura(id, k, int(cfg()["reglas"]["semanas_madurez"])) > float(cfg()["reglas"]["ocupacion_apertura"]):
+		k += 1
+	return k
+
+
 func calcular(id: String, idx: int, noche: bool, semanas: int) -> Dictionary:
 	## La línea con esa frecuencia y horario, `semanas` después de abrir: {viajes, ocupacion, capacidad_hora, trenes, caja, aprobacion, clave}.
 	## `caja` y `aprobacion` son por semana. Lo usan la semana del motor y la vista previa de la pantalla: una sola cuenta.
 	var s := estado(id)
 	var r: Dictionary = cfg()["reglas"]
 	var mo := modo(String(_linea(id)["prop"]))
-	var mins := float(mo["minutos"][idx])
-	var madura := lerpf(float(r["madurez_inicial"]), 1.0, clampf(float(semanas) / float(r["semanas_madurez"]), 0.0, 1.0))
-	madura *= minf(float(r["tope_crece"]), 1.0 + float(r["crece_anual"]) * maxf(0.0, float(semanas - int(r["semanas_madurez"])) / float(r["semanas_anio"])))
-	var atrae := clampf(pow(float(mo["apertura"]) / mins, float(r["elasticidad"])), float(r["elasticidad_min"]), float(r["elasticidad_max"]))
-	var viajes := float(s["pob"]) * float(r["habitantes_mil"]) * float(mo["viajes_por_habitante"]) * pow(float(s["p"]), float(r["viajes_primer_tramo"])) * madura * atrae * (1.0 + (float(r["nocturno_viajes"]) if noche else 0.0))
-	var cabe := float(r["minutos_hora"]) / mins * float(mo["capacidad"])
-	var oc := viajes * float(r["hora_punta"]) * float(r["carga_tramo"]) / cabe
+	var viajes := _demanda(id, idx, semanas)
+	var oc := _llenura(id, idx, semanas)
 	if oc > 1.0:  # con los vehículos repletos, parte de la gente busca otra forma de viajar
 		var pierde := 1.0 - float(r["saturacion_castigo"]) * (oc - 1.0) / oc
 		viajes *= pierde
 		oc *= pierde
+	viajes *= 1.0 + (float(r["nocturno_viajes"]) if noche else 0.0)  # los de noche no llenan la hora punta
 	var tam := minf(1.0, viajes / float(r["tamano_referencia"]))
 	var caja: Dictionary = r["caja"]
-	var servicio := float(mo["apertura"]) / mins * float(s["p"])
-	return {"viajes": snappedi(viajes, 100), "ocupacion": snappedf(oc, 0.001), "capacidad_hora": roundi(cabe), "trenes": trenes_para(id, idx),
+	var servicio := float(mo["apertura"]) / float(mo["minutos"][idx]) * float(s["p"])
+	return {"viajes": snappedi(viajes, 100), "ocupacion": snappedf(oc, 0.001), "capacidad_hora": roundi(_cabe(mo, idx)), "trenes": trenes_para(id, idx),
 			"caja": viajes * float(caja["ingreso_por_viaje"]) * float(mo["tarifa"]) - servicio * float(caja["servicio"]) * float(mo["costo"]) - (float(caja["nocturno"]) if noche else 0.0),
 			"aprobacion": (_segun(r["aprobacion"], oc) + (float(r["aprobacion_nocturno"]) if noche else 0.0)) * tam, "clave": nivel(oc)}
 
@@ -126,12 +162,14 @@ func estaciones_abiertas(id: String) -> int:
 	## Cuántas estaciones funcionan, contadas desde el primer terminal: todas, o las del primer tramo.
 	var n := (_linea(id)["estaciones"] as Array).size()
 	var p := float(estado(id).get("p", 0.0))
-	return n if p >= 1.0 else (0 if p <= 0.0 else clampi(roundi(p * float(n - 1)), 1, maxi(1, n - 2)) + 1)
+	return n if p >= 1.0 else (0 if p <= 0.0 else mini(n, clampi(roundi(p * float(n - 1)), 1, maxi(1, n - 2)) + 1))
 
 
 func por_estacion(id: String, viajes: int) -> Array[int]:
-	## Reparto de los viajes del día entre las estaciones abiertas (subidas), una cifra fija por estación: pesan más las del centro.
+	## Reparto de los viajes del día entre las estaciones abiertas (subidas), una cifra fija por estación: pesan más las del centro. En un tren
+	## que sale de Santiago, la parte del resto del recorrido no entra aquí (fuera_de_santiago).
 	var ln := _linea(id)
+	viajes -= fuera_de_santiago(id, viajes)
 	var r: Dictionary = cfg()["reglas"]
 	var c := Vector2(float(r["centro"][0]), float(r["centro"][1]))
 	var pesos: Array[float] = []
@@ -146,6 +184,11 @@ func por_estacion(id: String, viajes: int) -> Array[int]:
 	for p in pesos:
 		res.append(snappedi(float(viajes) * p / total, 10))
 	return res
+
+
+func fuera_de_santiago(id: String, viajes: int) -> int:
+	## De los viajes del día, los que suben fuera del plano de Gran Santiago (0 en las líneas urbanas).
+	return snappedi(float(viajes) * float(modo(String(_linea(id)["prop"])).get("parte_fuera", 0.0)), 10)
 
 
 func _azar(sal: String) -> float:
@@ -205,13 +248,11 @@ func _abrir(_m: MotorTurno, ln: Dictionary, s: Dictionary, sem: int) -> void:
 	if int(s["ab"]) < 0:
 		s["ab"] = sem
 	var id := String(ln["id"])
-	var mo := modo(String(ln["prop"]))
-	var base := (mo["minutos"] as Array).find(mo["apertura"])
-	var antes := trenes_para(id, base) if float(s["p"]) > 0.0 else 0
+	var antes := trenes_para(id, apertura(id)) if float(s["p"]) > 0.0 else 0
 	s["p"] = parte
-	s["f"] = int(s["f"]) + maxi(0, trenes_para(id, base) - antes)
-	while trenes_para(id, int(s["i"])) > int(s["f"]) and int(s["i"]) > 0:  # al alargarse, la flota puede no dar para la frecuencia elegida
-		s["i"] = int(s["i"]) - 1
+	if int(s["ult"]) < 0:  # todavía no la has cambiado tú
+		s["i"] = maxi(int(s["i"]), apertura(id))
+	s["f"] = maxi(int(s["f"]) + maxi(0, trenes_para(id, apertura(id)) - antes), trenes_para(id, int(s["i"])))  # al alargarse, la obra trae los que hacen falta para no bajar tu frecuencia
 
 
 # ---------------------------------------------------------------- decisiones
@@ -237,9 +278,11 @@ func reproducir(ent: Dictionary) -> void:
 
 
 func lote(id: String) -> Dictionary:
-	## El pedido de trenes que se puede hacer: {n, fiscal, semanas}.
+	## El pedido de trenes que se puede hacer: {n, fiscal, semanas}. n es 0 si ya tiene los que sirven para la frecuencia más seguida.
 	var c: Dictionary = cfg()["reglas"]["compra"]
-	var n := maxi(int(c["minimo"]), roundi(float(estado(id)["f"]) * float(c["parte"])))
+	var tope := trenes_para(id, (modo(String(_linea(id)["prop"]))["minutos"] as Array).size() - 1, 1.0)
+	var n := clampi(roundi(float(estado(id)["f"]) * float(c["parte"])), int(c["minimo"]), maxi(int(c["minimo"]), tope))
+	n = mini(n, maxi(0, tope - int(estado(id)["f"])))
 	return {"n": n, "fiscal": snappedf(float(n) * float(c["fiscal_por_tren"]) * float(modo(String(_linea(id)["prop"]))["capacidad"]) / float(c["capacidad_referencia"]), 0.1), "semanas": int(c["semanas"])}
 
 
@@ -258,6 +301,8 @@ func _revisar(accion: String, id: String, valor: String) -> Dictionary:
 		"trenes":
 			if not (s["ped"] as Array).is_empty():
 				return {"ok": false, "razon": "metro_pedido_en_camino"}
+			if int(lote(id)["n"]) <= 0:
+				return {"ok": false, "razon": "metro_flota_completa"}
 			var caja := _m.legal.presupuesto([{"ind": "fiscal", "delta": -float(lote(id)["fiscal"])}], _m.estado)
 			return {"ok": true} if caja.is_empty() else caja
 		_:
