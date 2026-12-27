@@ -13,12 +13,13 @@ const TAM_TITULO := 19
 const TAM_SUBTITULO := 13
 const TAM_FICHA := 12
 const MARGEN_OBS := 7.0  # píxeles libres entre un nombre de calle y una línea o estación
+const CELDA_OBS := 48.0
 const ESCALA_HORIZONTAL := 1.35  # en horizontal la pantalla lógica es de 1280 de ancho: letreros más grandes para que se lean
 const TITULO_MIN := 14  # el título largo se achica hasta este tamaño y, si aún no cabe, va en dos líneas
 
 var mapa: RecorridoObra3D
 var _ocupado: Array[Rect2] = []
-var _obs := PackedVector2Array()
+var _obs := {}  # obstáculos en pantalla por celda de CELDA_OBS px: cada letrero mira solo las celdas que cubre
 var _k := 1.0  # escala de los letreros
 var _sz := Vector2.ZERO  # tamaño de la capa en las unidades de los letreros
 
@@ -102,7 +103,10 @@ func _draw() -> void:
 	for q in mapa.obstaculos:
 		var o := _local(q)
 		if o != Vector2.INF and zona.has_point(o):
-			_obs.append(o)
+			var c := Vector2i((o / CELDA_OBS).floor())
+			if not _obs.has(c):
+				_obs[c] = []  # Array y no PackedVector2Array: un arreglo empacado dentro de un diccionario se copiaría al agregar
+			(_obs[c] as Array).append(o)
 	for r in mapa.rotulos:
 		if r["visible"] and r["tipo"] == "calle":
 			_calle(f, r, zona)
@@ -193,10 +197,10 @@ func _calle(f: Font, r: Dictionary, zona: Rect2) -> void:
 		var caja := Rect2(p, Vector2.ZERO).expand(p + eje * w * 0.5 + Vector2(0, TAM_CALLE)).expand(p - eje * w * 0.5 - Vector2(0, TAM_CALLE))
 		if not zona.encloses(caja) or not _libre(caja) or _tapa(p, eje, w):
 			continue
-		draw_set_transform(p, ang)
+		draw_set_transform(p * _k, ang, Vector2(_k, _k))
 		draw_string_outline(f, Vector2(-w * 0.5, TAM_CALLE * 0.35), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_CALLE, 4, Color(Tema.CREMA, 0.9))
 		draw_string(f, Vector2(-w * 0.5, TAM_CALLE * 0.35), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_CALLE, Tema.GRIS_CLARO)
-		draw_set_transform(Vector2.ZERO)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(_k, _k))
 		_ocupado.append(caja)
 		return
 
@@ -206,10 +210,15 @@ func _tapa(p: Vector2, eje: Vector2, w: float) -> bool:
 	var normal := Vector2(-eje.y, eje.x)
 	var medio := w * 0.5 + MARGEN_OBS
 	var grueso := TAM_CALLE * 0.7 + MARGEN_OBS
-	for o in _obs:
-		var d := o - p
-		if absf(d.dot(eje)) < medio and absf(d.dot(normal)) < grueso:
-			return true
+	var r := medio + grueso  # radio que cubre el letrero girado
+	var c0 := Vector2i(((p - Vector2(r, r)) / CELDA_OBS).floor())
+	var c1 := Vector2i(((p + Vector2(r, r)) / CELDA_OBS).floor())
+	for cx in range(c0.x, c1.x + 1):
+		for cy in range(c0.y, c1.y + 1):
+			for o in _obs.get(Vector2i(cx, cy), []):
+				var d: Vector2 = o - p
+				if absf(d.dot(eje)) < medio and absf(d.dot(normal)) < grueso:
+					return true
 	return false
 
 

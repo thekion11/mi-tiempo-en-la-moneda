@@ -28,6 +28,7 @@ const BANOS := ["Baños universales en todas las estaciones", "Baños tradiciona
 
 
 static func color_de(indice: int) -> Color:
+	## Color de la línea número `indice` del jugador, de la lista de tonos distintos de las líneas existentes.
 	return COLORES_JUGADOR[indice % COLORES_JUGADOR.size()]
 
 

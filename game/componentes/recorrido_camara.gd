@@ -10,6 +10,7 @@ const VENTANA_RUMBO := 0.09  # fracción que promedia el rumbo
 const VENTANA_MIN := 3.0
 const GIRO_MAX := 0.9  # grados por muestra (~25 °/s a la velocidad media del seguimiento)
 const MEZCLA := 0.22  # al empezar y al terminar el seguimiento el rumbo se acerca al de la vista de la ciudad y al de la final
+const MEZCLA_MAX := 100.0  # grados: más que esto, el seguimiento no se tuerce hacia la vista de la ciudad o la final
 
 var _centros: Array[Vector3] = []
 var _rumbos: Array[float] = []  # en radianes, sin saltos de 2π
@@ -40,14 +41,21 @@ func preparar(en: Callable, largo: float, rumbo_ini: float, rumbo_fin: float) ->
 		var s_i := float(i) / MUESTRAS
 		var u_ini := 1.0 - smoothstep(0.0, MEZCLA, s_i)
 		var u_fin := smoothstep(1.0 - MEZCLA, 1.0, s_i)
-		suaves[i] = lerpf(suaves[i], _cerca(rumbo_ini, suaves[i]), u_ini)
-		suaves[i] = lerpf(suaves[i], _cerca(rumbo_fin, suaves[i]), u_fin)
+		suaves[i] = _mezcla(suaves[i], rumbo_ini, u_ini)
+		suaves[i] = _mezcla(suaves[i], rumbo_fin, u_fin)
 	for _pasada in range(2):  # ida y vuelta: el giro se reparte antes y después de la esquina
 		for i in range(1, suaves.size()):
 			suaves[i] = suaves[i - 1] + clampf(suaves[i] - suaves[i - 1], -tope, tope)
 		for i in range(suaves.size() - 2, -1, -1):
 			suaves[i] = suaves[i + 1] + clampf(suaves[i] - suaves[i + 1], -tope, tope)
 	_rumbos = _promedio_f(suaves, maxi(2, MUESTRAS / 40))  # redondea el empezar y terminar de cada giro (sin cambios bruscos de velocidad)
+
+
+static func _mezcla(rumbo: float, vista: float, u: float) -> float:
+	## Acerca el rumbo al de la vista solo si difieren menos de MEZCLA_MAX: una línea que parte o termina hacia el otro lado
+	## dejaría la cámara mirando hacia atrás buena parte del recorrido; ahí el giro lo hace la transición.
+	var objetivo := _cerca(vista, rumbo)
+	return rumbo if absf(objetivo - rumbo) > deg_to_rad(MEZCLA_MAX) else lerpf(rumbo, objetivo, u)
 
 
 static func _cerca(a: float, ref: float) -> float:
@@ -57,7 +65,7 @@ static func _cerca(a: float, ref: float) -> float:
 
 func _ventana(frac: float, largo: float) -> int:
 	var unidades := maxf(frac * largo, VENTANA_MIN)
-	return maxi(1, int(round(unidades / maxf(largo, 0.001) * MUESTRAS)))
+	return clampi(int(round(unidades / maxf(largo, 0.001) * MUESTRAS)), 1, MUESTRAS)  # una línea muy corta no dispara la ventana
 
 
 static func _promedio(v: Array[Vector3], w: int) -> Array[Vector3]:

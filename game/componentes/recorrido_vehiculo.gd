@@ -25,6 +25,7 @@ static func tipo_de(prop_id: String, variante_nombre := "") -> String:
 
 
 static func largo_coche(tipo: String) -> float:
+	## Largo de un coche del vehículo de ese tipo, más el hueco hasta el siguiente (en unidades del mapa, antes de escalar).
 	var f: Dictionary = FORMAS.get(tipo, FORMAS["metro"])
 	return float(f["largo"]) + float(f["hueco"])
 
@@ -40,7 +41,7 @@ static func armar(padre: Node3D, tipo: String, color: Color, escala: float, mat:
 		var coche := _caja(Vector3(w, h, l), mat.call(Tema.CREMA))  # carrocería clara y la franja del color de la línea: se lee como vehículo
 		if tipo in ["tren", "bus"]:
 			coche.add_child(_caja(Vector3(w * 1.04, h * 0.42, l * 0.98), mat.call(color), Vector3(0, -h * 0.29, 0)))
-		elif tipo != "bus":
+		else:
 			coche.add_child(_caja(Vector3(w * 1.04, h * 0.23, l * 0.96), mat.call(color), Vector3(0, -h * 0.17, 0)))
 		coche.add_child(_caja(Vector3(w * 1.04, h * 0.26, l * 0.84), mat.call(Tema.TINTA), Vector3(0, h * 0.2, 0)))
 		if tipo == "tranvia":

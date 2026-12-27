@@ -134,7 +134,7 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 	var d_fin := _vista_final_mira - _vista_final_pos
 	_camara.preparar(_en, _largos[-1], atan2(d_ini.x, d_ini.z) if Vector2(d_ini.x, d_ini.z).length() > 0.01 else PI, atan2(d_fin.x, d_fin.z))
 	var alto_final := _vista_final_pos.distance_to(_vista_final_mira) * 2.0 * tan(deg_to_rad(FOV) * 0.5)
-	_escala_tren = maxf(1.0, alto_final * TREN_EN_VISTA / (RecorridoVehiculo.largo_coche(tipo) * float(RecorridoVehiculo.FORMAS[tipo]["coches"]) * _lod))
+	_escala_tren = maxf(1.0, alto_final * TREN_EN_VISTA / (RecorridoVehiculo.largo_coche(tipo) * float(RecorridoVehiculo.FORMAS.get(tipo, RecorridoVehiculo.FORMAS["metro"])["coches"]) * _lod))
 	_tren = RecorridoVehiculo.armar(_trazado_nodo, tipo, color, _lod * _escala_tren, _material)
 	obstaculos.clear()
 	for k in range(0, _camino.size(), 3):
@@ -402,11 +402,13 @@ func _mover_tren() -> void:
 
 
 func empezar() -> void:
+	## Reinicia la animación desde la vista de la ciudad.
 	_t = 0.0
 	_corriendo = true
 
 
 func saltar() -> void:
+	## Va directo al final: la línea entera y la vista final.
 	ir_a(1.0)
 	_corriendo = false
 	if al_terminar.is_valid():
