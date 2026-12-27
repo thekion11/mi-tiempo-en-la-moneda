@@ -95,6 +95,26 @@ static func km(ln: Dictionary) -> float:
 	return m / 1000.0
 
 
+static func abierto(ln: Dictionary) -> Dictionary:
+	## Lo que ya funciona de esa línea (una copia de lineas()): {estaciones, km}. Con el primer tramo, la parte abierta.
+	var n := (ln["estaciones"] as Array).size()
+	if String(ln["estado"]) == "operativa":
+		return {"estaciones": n, "km": km(ln)}
+	var p := float(ln.get("primer_tramo", 0.0))
+	return {"estaciones": 0, "km": 0.0} if p <= 0.0 else {"estaciones": mini(n, clampi(roundi(p * float(n - 1)), 1, maxi(1, n - 2)) + 1), "km": km(ln) * p}
+
+
+static func fechas(id: String, marcas: Array[Dictionary]) -> String:
+	## La historia de una línea en pocas palabras: «completa 23 dic 2026».
+	var ultimo := {}
+	for h in marcas:
+		if String(h["id"]) == id and String(h["tipo"]) != "real":
+			ultimo = h
+	if ultimo.is_empty():
+		return ""
+	return Idioma.t(String({"aprobada": "aprobada %s", "tramo": "abre el primer tramo %s", "abierta": "completa %s"}[ultimo["tipo"]])) % Hitos.fecha_corta(String(ultimo["iso"]))
+
+
 static func nombre(ln: Dictionary) -> String:
 	## El nombre que le puso el jugador, tal cual, o el de la propuesta en el idioma actual.
 	return String(ln["nombre"]) if bool(ln.get("nombre_propio", false)) else Idioma.t(String(ln["nombre"]))

@@ -1,15 +1,22 @@
 class_name NombresEstacion
 extends RefCounted
 ## Sugerencias de nombre para las estaciones de una línea nueva a partir de lo que hay cerca (lugares conocidos y estaciones reales
-## de Metro): «Parque Bicentenario», «Matta Oriente»… Solo mira datos del mapa; el jugador puede cambiar cualquier nombre.
+## de Metro): «Parque Bicentenario», «Matta Oriente», o el de la estación con que combina… Solo mira datos del mapa; el jugador
+## puede cambiar cualquier nombre.
 
 const M_ANCHO := 26003.0
 const M_ALTO := 21128.0
 const RADIO_LUGAR_M := 900.0
 const RADIO_ESTACION_M := 2600.0
+const COMBINA_M := 300.0  # una estación nueva a menos de esto de una existente es combinación y toma su nombre (pasillo de combinación)
+const RADIO_COMUNA_M := 3500.0  # sin lugar ni estación cerca, el nombre de la comuna si su centro queda a menos de esto
+const LARGO_MAX := 22  # largo de un nombre sugerido, antes del número que lo desambigua
+const LARGO_COMBINACION := 26  # el nombre de una estación existente no se corta (el juego guarda hasta 26)
+const ARTICULOS := ["de", "del", "la", "las", "los", "el"]
 
 
-static func _metros(a: Array, b: Array) -> float:
+static func metros(a: Array, b: Array) -> float:
+	## Distancia en metros entre dos puntos del plano 0..1 del mapa de Santiago.
 	return Vector2((float(a[0]) - float(b[0])) * M_ANCHO, (float(a[1]) - float(b[1])) * M_ALTO).length()
 
 
@@ -22,7 +29,10 @@ static func _cardinal(desde: Array, hasta: Array) -> String:
 
 
 static func sugerir(posiciones: Array) -> Array[String]:
-	## Un nombre por posición (x, y en el plano 0..1), sin repetir dentro de la línea y sin coincidir con una estación real.
+	## Un nombre por posición (x, y en el plano 0..1), sin repetir dentro de la línea. Como en el Metro, una estación a menos de
+	## COMBINA_M de una existente es una combinación y lleva su nombre (Baquedano, Plaza de Armas). Si no, el lugar conocido más
+	## cercano (que no sea el nombre de otra estación), la estación más cercana con su punto cardinal («Las Rejas Poniente») o la
+	## comuna; si no hay nada, «Estación N».
 	var d := UrbanoBase.datos()
 	var reales := {}
 	for e in d.get("estaciones", []):
@@ -32,22 +42,33 @@ static func sugerir(posiciones: Array) -> Array[String]:
 	for k in range(posiciones.size()):
 		var p: Array = posiciones[k]
 		var base := ""
-		var mejor_l := RADIO_LUGAR_M
-		for l in d.get("lugares", []):
-			var dl := _metros(p, l["p"])
-			if dl < mejor_l and not reales.has(String(l["n"])):
-				mejor_l = dl
-				base = String(l["n"])
+		var comb := combina_con(p)
+		if not comb.is_empty():
+			base = String(comb[0]["n"])
+		if base == "":
+			base = _lugar(p, d, reales)
 		if base == "":
 			var mejor_s := RADIO_ESTACION_M
 			for e in d.get("estaciones", []):
-				var ds := _metros(p, e["p"])
-				if ds < mejor_s:
+				var ds := metros(p, e["p"])
+				var punto := _cardinal(e["p"], p)
+				var cand := "%s %s" % [_acortar(String(e["n"]), LARGO_MAX - punto.length() - 1), punto]  # se acorta el nombre, no el punto
+				if ds < mejor_s and not reales.has(cand):  # «Ñuble Poniente» ya es otra estación: no se repite lejos de ella
 					mejor_s = ds
-					base = "%s %s" % [e["n"], _cardinal(e["p"], p)]
+					base = cand
+		for radio in [RADIO_COMUNA_M, INF]:  # la comuna con su punto cardinal («Pudahuel Norponiente»); lejos de todo, la más cercana
+			var c := _comuna_y_centro(p, radio) if base == "" else []
+			if not c.is_empty():
+				var con_punto := ["%s %s" % [c[0], _cardinal8(c[1], p)], "%s %s" % [c[0], _cardinal(c[1], p)]]  # el de 4 rumbos, si el de 8 es largo
+				for cand in con_punto + [String(c[0])]:  # sin repetir otra estación ni otro nombre de la línea
+					if base == "" and not reales.has(cand) and not usados.has(cand) and cand.length() <= LARGO_MAX:
+						base = cand
+				for cand in con_punto:
+					if base == "" and not reales.has(cand) and cand.length() <= LARGO_MAX:
+						base = cand  # ya usado en la línea: lleva número («Pudahuel Poniente 2»)
 		if base == "":
 			base = Idioma.t("Estación %d") % (k + 1)
-		base = base.left(22)  # deja sitio para el número que desambigua
+		base = _acortar(base, LARGO_COMBINACION) if not comb.is_empty() else base.left(LARGO_MAX)  # una combinación, en palabras enteras
 		var nombre := base
 		var n := 2
 		while usados.has(nombre):
@@ -56,3 +77,59 @@ static func sugerir(posiciones: Array) -> Array[String]:
 		usados[nombre] = true
 		res.append(nombre)
 	return res
+
+
+static func combina_con(p: Array) -> Array:
+	## Estaciones existentes (abiertas o futuras, del mapa) a menos de COMBINA_M de p, de la más cercana a la más lejana:
+	## [{n, l: Array de líneas, p, m}]. Las mismas que la inauguración dibuja como combinación.
+	var res: Array = []
+	for e in UrbanoBase.datos().get("estaciones", []):
+		var m := metros(p, e["p"])
+		if m < COMBINA_M:
+			res.append({"n": String(e["n"]), "l": e.get("l", []), "p": e["p"], "m": m})
+	res.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["m"]) < float(b["m"]))
+	return res
+
+
+static func _acortar(nombre: String, largo: int) -> String:
+	## «Hernando de Magallanes» en 12 letras: «Magallanes» (se quitan palabras del principio, no se corta una palabra).
+	var palabras := nombre.split(" ", false)
+	var quitadas := 0
+	while palabras.size() > 1 and " ".join(palabras).length() > largo:
+		palabras.remove_at(0)
+		quitadas += 1
+	while quitadas > 0 and palabras.size() > 1 and ARTICULOS.has(palabras[0].to_lower()):
+		palabras.remove_at(0)  # sin dejar un «de» o «la» suelto al principio («La Florida» entera sí lo conserva)
+	return " ".join(palabras).left(largo)
+
+
+static func _lugar(p: Array, d: Dictionary, reales: Dictionary) -> String:
+	var mejor := RADIO_LUGAR_M
+	var res := ""
+	for l in d.get("lugares", []):
+		var m := metros(p, l["p"])
+		if m < mejor and not reales.has(String(l["n"])):
+			mejor = m
+			res = String(l["n"])
+	return res
+
+
+static func _comuna_y_centro(p: Array, radio: float) -> Array:
+	## [nombre, centro en el plano] de la comuna más cercana, si su centro queda a menos de `radio` metros; si no, [].
+	var bb: Array = UrbanoBase.datos().get("bbox", [-70.8, -33.57, -70.52, -33.38])
+	var mejor := radio
+	var res: Array = []
+	for c in RecorridoTrazado.COMUNAS:
+		var q := [(float(c[2]) - float(bb[0])) / (float(bb[2]) - float(bb[0])), (float(bb[3]) - float(c[1])) / (float(bb[3]) - float(bb[1]))]
+		var m := metros(p, q)
+		if m < mejor:
+			mejor = m
+			res = [String(c[0]), q]
+	return res
+
+
+static func _cardinal8(desde: Array, hasta: Array) -> String:
+	## Uno de ocho rumbos (Norte, Nororiente, Oriente…) de `desde` a `hasta`.
+	var ang := atan2((float(hasta[1]) - float(desde[1])) * M_ALTO, (float(hasta[0]) - float(desde[0])) * M_ANCHO)  # y crece hacia el sur
+	var rumbos := ["Oriente", "Suroriente", "Sur", "Surponiente", "Poniente", "Norponiente", "Norte", "Nororiente"]
+	return Idioma.t(rumbos[posmod(roundi(ang / (PI / 4.0)), 8)])

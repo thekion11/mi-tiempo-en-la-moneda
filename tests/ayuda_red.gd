@@ -5,9 +5,6 @@ extends RefCounted
 
 const PROPS := ["prop_metro_suroriente", "prop_metro_norte", "prop_tranvia_oriente", "prop_tren_valparaiso", "prop_buses_maipu"]
 
-const NOMBRES := [["Bellas Artes", "Rondizzoni", "Las Torres", "Los Quillayes", "Bajos de Mena"], ["Mapocho", "Hospitales", "Conchalí Viejo", "Huechuraba"],
-		["Los Leones Norte", "El Golf", "Apumanque", "San Carlos"], ["Alameda", "Pajaritos Sur", "Noviciado", "Pudahuel"], ["Estación Central", "Del Sol", "Tres Poniente", "Plaza de Maipú"]]
-
 
 static func con_lineas(d: Dictionary, semilla: int, n: int, semanas: int, dias_obra: int = 210) -> MotorTurno:
 	var m := AyudaV2.gobierno(d, semilla)
@@ -18,8 +15,9 @@ static func con_lineas(d: Dictionary, semilla: int, n: int, semanas: int, dias_o
 		e.indicadores["riesgo_ejecucion"] = 0.0
 		e.pa_actual = 9
 		e.propuestas_abiertas.append(PROPS[i])
-		var r := m.aprobar_propuesta(PROPS[i], "A", "", {}, {"estaciones": NOMBRES[i]})
+		var r := m.aprobar_propuesta(PROPS[i], "A")
 		assert(bool(r["ok"]), str(r))
+		e.lineas_jugador[-1]["nombres_estaciones"] = NombresEstacion.sugerir(e.lineas_jugador[-1]["estaciones"])  # los mismos que propone el juego
 		e.obras_en_curso[-1]["dias_totales"] = dias_obra
 		avanzar(m, 8)
 	avanzar(m, maxi(0, semanas - n * 8))
