@@ -84,6 +84,7 @@ static func jugar(m: MotorTurno, carta: Dictionary, efectos_final: Array, region
 	var inicio := ahora - e.dias_por_turno + 1
 	var oficial := _dias(String(l["apertura"]))
 	var acelera := String(carta.get("meta", _VACIO).get("modo", "")) == "acelerar"
+	region = String(l.get("region", "")) if String(l.get("region", "")) != "" else region  # la región de la línea manda, no la tocada en el mapa
 	s["jugada"] = e.turno_actual
 	s["adelanto"] = clampi(oficial - inicio, 0, int(cfg(m)["adelanto_dias"])) if acelera else 0  # nunca a una fecha ya pasada
 	s["region"] = region
@@ -168,7 +169,7 @@ static func _heredadas(m: MotorTurno, c: Dictionary, ahora: int) -> void:
 static func _inaugurar(m: MotorTurno, l: Dictionary, s: Dictionary) -> void:
 	## Impulsada por ti y abierta en tu gobierno: una obra tuya terminada esta semana (ceremonia, registro, conteo de obras y aprobación).
 	var e := m.estado
-	var region := String(s.get("region", l["region"]))
+	var region := String(l.get("region", "")) if String(l.get("region", "")) != "" else String(s.get("region", ""))  # también en partidas guardadas con otra
 	var dias := maxi(1, e.turno_actual - int(s.get("jugada", e.turno_actual)) + 1) * e.dias_por_turno  # desde que la impulsaste
 	var obra := {"id": "linea_real_%s" % String(l["id"]), "nombre": String(l["nombre"]), "carta_id": String(l["carta"]),
 			"region": region, "dias_totales": dias, "dias_avanzados": dias, "fase": 5, "retrasos": 0,

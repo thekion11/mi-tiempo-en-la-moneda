@@ -19,6 +19,7 @@ func _init() -> void:
 	_sin_jugar()
 	_ceremonia()
 	_acelerada()
+	_region_de_la_linea()
 	_tardia()
 	_gobierno_termina_antes()
 	_partida_vieja()
@@ -52,11 +53,11 @@ func _inauguraciones(m: MotorTurno, id: String) -> int:
 	return n
 
 
-func _jugar(m: MotorTurno, carta_id: String) -> Dictionary:
+func _jugar(m: MotorTurno, carta_id: String, region := "metropolitana") -> Dictionary:
 	var carta: Dictionary = m._cartas_por_id[carta_id]
 	m.estado.mano.append(carta.duplicate(true))
 	m.estado.pa_actual = 30
-	return m.jugar_carta(m.estado.mano.size() - 1, "", "metropolitana")
+	return m.jugar_carta(m.estado.mano.size() - 1, "", region)
 
 
 func _fechas_del_mapa() -> void:
@@ -113,6 +114,22 @@ func _acelerada() -> void:
 			_check(FamiliaObra.nombre_linea(o) == Idioma.t("Línea %s") % "7", "{linea} de la ceremonia es «Línea 7», traducible (%s)" % FamiliaObra.nombre_linea(o))
 	_check(String(LineasReales.aperturas(m)["L7"]) == "2028-06-04", "el mapa abre la L7 el día que se inauguró")
 	m.cerrar()
+
+
+func _region_de_la_linea() -> void:
+	## La ceremonia y la aprobación de la L7 caen en la Metropolitana aunque el jugador tenga tocada otra región (Aysén) o ninguna,
+	## también en una partida guardada que anotó la región tocada.
+	for tocada in ["aysen", ""]:
+		var m := _motor()
+		_semanas(m, "2027-06-01")
+		var r := _jugar(m, "real_obra_metro_linea_7", tocada)
+		_check(bool(r.get("ok", false)), "se juega la L7 con la región «%s» tocada (%s)" % [tocada, r])
+		(m.estado.extra["lineas_reales"]["L7"] as Dictionary)["region"] = tocada  # como una partida guardada antes del arreglo
+		_semanas(m, "2028-12-31")
+		for o in m.estado.obras_terminadas:
+			if String(o.get("linea_real", "")) == "L7":
+				_check(String(o["region"]) == "metropolitana", "la ceremonia de la L7 es en la Metropolitana, no en «%s» (%s)" % [tocada, o["region"]])
+		m.cerrar()
 
 
 func _tardia() -> void:
