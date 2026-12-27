@@ -77,7 +77,7 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 		mn = mn.min(Vector2(q[0], q[1]))
 		mx = mx.max(Vector2(q[0], q[1]))
 	var aspecto := size.x / size.y if size.y > 0.0 else 0.46
-	var lado_m := (maxf((mx.x - mn.x) * REAL_W_M, (mx.y - mn.y) * REAL_H_M) * 1.9 + 4000.0) * maxf(1.0, aspecto * 1.2)  # que el mapa llene la vista final, también en horizontal
+	var lado_m := (maxf((mx.x - mn.x) * REAL_W_M, (mx.y - mn.y) * REAL_H_M) * 1.9 + 4000.0) * maxf(1.25, aspecto * 1.2)  # que el mapa llene la vista final: en vertical quedaba una franja vacía arriba
 	var tam := Vector2(lado_m / REAL_W_M, lado_m / REAL_H_M)
 	_construir(Rect2((mn + mx) * 0.5 - tam * 0.5, tam))  # sin recortar al mapa: más allá del borde sigue el terreno, sin franja gris
 	for h in _trazado_nodo.get_children():
