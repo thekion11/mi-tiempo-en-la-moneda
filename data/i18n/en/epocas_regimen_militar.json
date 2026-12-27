@@ -5,7 +5,7 @@
  "textos": {
   "titulo": "Military regime (1973-1990)",
   "resumen": "After the coup of 11 September 1973, a Junta of the four armed branches took power and Augusto Pinochet concentrated the executive. With no Congress, the Junta legislated by decree-law, applied a free-market economic program and issued the 1980 Constitution. The human rights violations are documented by the Rettig and Valech reports. The period closed with the defeat of the Yes in 1988 and the 1989 election.",
-  "regimen.constitucion": "1925 Constitution suspended; constitutional acts; 1980 Constitution from 11 Mar 1981",
+  "regimen.constitucion": "1925 Constitution amended by decree-laws and constitutional acts; 1980 Constitution from 11 Mar 1981",
   "regimen.legislativo": "Government Junta (commanders-in-chief of the Army, Navy and FACh, and the director general of the Carabineros) with legislative committees",
   "contexto_economico.moneda": "escudo until September 1975; then the peso",
   "contexto_economico.inflacion": "From 504.7% (1974) to 17.0% (1989), annual average (World Bank via FRED)",
@@ -215,7 +215,7 @@
   "gobiernos.@gob_reformas_1975.eventos.@ev_1978_beagle.lo_que_paso": "The Act of Montevideo formalized the mediation; the Treaty of Peace and Friendship was signed in 1984.",
   "gobiernos.@gob_reformas_1975.eventos.@ev_1978_plan_laboral.lo_que_paso": "DL 2200 was issued and then the Labor Plan.",
   "gobiernos.@gob_reformas_1975.eventos.@ev_1980_plebiscito.lo_que_paso": "It was approved with 67% in favor and 30.2% against (Memoria Chilena). The opposition challenged the result because of the lack of electoral registers and independent oversight; its complaints were rejected.",
-  "gobiernos.@gob_reformas_1975.eventos.@ev_1980_afp.lo_que_paso": "The AFPs were created in November 1980; education was also transferred to the municipalities (January 1980) and the Isapres were created (1981).",
+  "gobiernos.@gob_reformas_1975.eventos.@ev_1980_afp.lo_que_paso": "The AFPs were created in November 1980; the rule transferring education to the municipalities was also issued (June 1980) and the Isapres were created (1981).",
   "gobiernos.@gob_reformas_1975.eventos.@ev_1975_recesion.lo_que_paso": "The adjustment was kept. Between 1974 and 1987 GDP grew 2.6% a year on average, compared with 4.4% in 1960-1970, and unemployment, counting the PEM and the POJH, hovered around 20% (Cieplan, 1988).",
   "gobiernos.@gob_reformas_1975.eventos.@ev_1975_condor.lo_que_paso": "Brazil joined in 1976, followed by Peru and Ecuador. According to a journalistic investigation cited by CIPER, 654 people were abducted, tortured or disappeared by the network between 1976 and 1980.",
   "gobiernos.@gob_reformas_1975.eventos.@ev_1978_amnistia.lo_que_paso": "Many courts declared themselves incompetent and sent the cases to military justice. Until the second half of the 1990s it was one of the main obstacles to investigating those crimes (Memoria Chilena).",
