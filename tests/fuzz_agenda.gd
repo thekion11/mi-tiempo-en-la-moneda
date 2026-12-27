@@ -8,27 +8,33 @@ extends SceneTree
 
 const SIGUIENTE := {"primer_tramite": ["segundo_tramite"], "segundo_tramite": ["comision_mixta", "tc", "promulgacion"], "comision_mixta": ["tc", "promulgacion"], "tc": ["promulgacion"], "promulgacion": []}
 var _fallos := 0
-
-
-static func _alcanza(desde: String, hasta: String) -> bool:
-	## 27-dic-2026: con urgencia «inmediata» una semana puede resolver dos trámites (MotorAgenda.avanzar); entre dos miradas semanales la
-	## etapa puede avanzar varios pasos, siempre hacia adelante por los caminos de SIGUIENTE (antes se exigía un solo paso por semana).
-	var pend: Array = [desde]
-	var vistos := {}
-	while not pend.is_empty():
-		var x := String(pend.pop_back())
-		for y in SIGUIENTE.get(x, []):
-			if String(y) == hasta:
-				return true
-			if not vistos.has(y):
-				vistos[y] = true
-				pend.append(y)
-	return false
 var _presentadas := 0
 var _sobre_tope := 0  # §FB: presentaciones aceptadas sobre el máximo (con mayoría)
 var _rechazadas_por_razon := {}
 var _promulgadas := 0
 var _rechazos_congreso := 0
+
+
+static func _alcanza(desde: String, hasta: String, corta: Callable) -> bool:
+	## 27-dic-2026: una semana puede resolver más de un trámite (MotorAgenda.avanzar: «puede ser más de una por semana con urgencia alta»),
+	## pero solo si cada etapa intermedia que se saltó entre dos miradas dura menos que una semana (corta.call(etapa)). Siempre hacia
+	## adelante por los caminos de SIGUIENTE. Con urgencia simple o suma (30 o 15 días) se sigue exigiendo un paso por semana.
+	if SIGUIENTE.get(desde, []).has(hasta):
+		return true
+	if not bool(corta.call(desde)):
+		return false
+	var pend: Array = (SIGUIENTE.get(desde, []) as Array).duplicate()
+	var vistos := {}
+	while not pend.is_empty():
+		var x := String(pend.pop_back())
+		if vistos.has(x) or not bool(corta.call(x)):
+			continue
+		vistos[x] = true
+		for y in SIGUIENTE.get(x, []):
+			if String(y) == hasta:
+				return true
+			pend.append(y)
+	return false
 
 
 func _check(c: bool, msg: String) -> void:
@@ -126,7 +132,8 @@ func _partida(semilla: int, semanas: int) -> void:
 			ids[p["carta_id"]] = true
 			var ant: String = String(etapas_vistas.get(p["carta_id"], ""))
 			if ant != "" and ant != String(p["etapa"]):
-				_check(_alcanza(ant, String(p["etapa"])), "%s: la carta %s saltó de %s a %s" % [ctx, p["carta_id"], ant, p["etapa"]])
+				var corta := func(et: String) -> bool: return m.agenda._dias_etapa(et, p) < e.dias_por_turno
+				_check(_alcanza(ant, String(p["etapa"]), corta), "%s: la carta %s saltó de %s a %s" % [ctx, p["carta_id"], ant, p["etapa"]])
 			etapas_vistas[p["carta_id"]] = String(p["etapa"])
 		for id_visto in etapas_vistas.keys():  # un proyecto que salió de la agenda (promulgado, o caído en el Congreso o el TC) puede volver a presentarse desde el primer trámite
 			if not ids.has(id_visto):

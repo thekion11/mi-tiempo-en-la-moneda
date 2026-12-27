@@ -797,7 +797,7 @@
 ## `EncargosMinistros` (`sim/encargos_ministros.gd`)
 
 - `cfg() -> Dictionary` — Sección leyes.json › encargos_ministros ({} si no existe: el módulo queda apagado).
-- `activo() -> bool` — ¿Sección activa en leyes.json?
+- `activo() -> bool` — ¿Sección activa en leyes.json? En una época histórica se apaga, como la hoja de ruta: los encargos nombran instituciones de hoy
 - `de_ministro(ministro_id: String) -> Dictionary` — El encargo propio del ministro (según su ministerio) con el remate de su estilo: {titulo, texto, efectos, estilo, remate}; {} si no tiene.
 - `espera(ministro_id: String) -> int` — Semanas que faltan para que el ministro pueda volver a hacer su encargo (0 = ya puede).
 - `verificar(ministro_id: String) -> Dictionary` — ¿Puede el ministro hacer su encargo ahora? {ok, razon}.

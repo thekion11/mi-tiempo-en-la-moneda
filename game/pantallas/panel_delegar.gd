@@ -84,7 +84,7 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 	izq.add_child(Tema.etiqueta("No gasta movimientos, pero puede salir mal: si falla, el efecto se reduce a la mitad y puede haber polémica.", 12 if h else 11, Tema.TEXTO_SUAVE))
 	var n_enc := motor.mod.encargos.disponibles().size()  # 26-dic-2026: los encargos propios usan el mismo cupo
 	if n_enc > 0:
-		izq.add_child(Tema.etiqueta(Idioma.t("Tus ministros tienen %d encargos propios listos en Gestión › Encargos.") % n_enc, 11, Tema.ORO))
+		izq.add_child(Tema.etiqueta(Idioma.t("Tus ministros tienen %s listos en Gestión › Encargos.") % Tema.cuantos(n_enc, "encargo propio", "encargos propios"), 11, Tema.ORO))
 	if h:
 		der.add_child(Tema.etiqueta("Elige quién la ejecuta", 13, Tema.TEXTO, true))
 	var cerrar := func() -> void:

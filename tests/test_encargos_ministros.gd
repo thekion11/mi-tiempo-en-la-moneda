@@ -86,15 +86,63 @@ func _init() -> void:
 		Bots.jugar_turno(m, "codicioso", rng)
 		m.terminar_turno()
 	var n_enc := m.estado.registro_acciones.filter(func(a: Dictionary) -> bool: return String(a["tipo"]) == "encargo").size()
-	_check(n_enc > 6, "el bot usa los encargos (%d en 15 semanas)" % n_enc)
+	_check(n_enc > 6, "el bot usa los encargos (%d en 14 semanas)" % n_enc)
 	var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(Datos.huella(datos))))
 	var rep := Partida.reproducir(datos, g)
 	_check(rep != null and rep.estado.calcular_huella() == m.estado.calcular_huella(), "el replay con encargos es idéntico")
-	# 7. Apagados, no hay pestaña ni encargos.
+	# 7. Apagados, no hay encargos (y panel_gestion saca la pestaña cuando activo() es false).
 	m.catalogo_leyes["encargos_ministros"]["activo"] = false
 	_check(enc.disponibles().is_empty() and not bool(enc.encargar(String(m.estado.gabinete[1]))["ok"]), "apagados no se encarga nada")
 	m.catalogo_leyes["encargos_ministros"]["activo"] = true
-	print("ENCARGOS: %d encargos del bot en 15 semanas" % n_enc)
+	_fallos_y_epoca(_gobierno(datos), cfg)
+	print("ENCARGOS: %d encargos del bot en 14 semanas" % n_enc)
 	if _fallos == 0:
 		print("TODO OK test_encargos_ministros")
 	quit(1 if _fallos > 0 else 0)
+
+
+func _fallos_y_epoca(m: MotorTurno, cfg: Dictionary) -> void:  # m: un gobierno recién asumido, sin encargos hechos
+	## 8 (repaso del 27-dic-2026). Bien hecho mueve delta × escala × (1 + bono_ejecucion), como dice la tarjeta; mal hecho, × escala_si_falla;
+	## con escándalo, el aviso lo dice; anulado, no mueve nada. En una época histórica los encargos se apagan.
+	var deleg: Dictionary = m.catalogo_leyes["delegacion"]
+	var guardado := deleg.duplicate()
+	var enc := m.mod.encargos
+	var listos := enc.disponibles()
+	_check(listos.size() >= 3, "hay al menos tres ministros con su encargo listo (%d)" % listos.size())
+	if listos.size() < 3:
+		return
+	var casos := [["bien", 0.0, 0.0, 0.0], ["mal", 1.0, 0.0, 0.0], ["anulado", 1.0, 0.0, 1.0]]
+	for i in range(3):
+		var c: Array = casos[i]
+		deleg["prob_fallo_min"] = float(c[1])
+		deleg["prob_fallo_max"] = float(c[1])
+		deleg["prob_escandalo_si_falla"] = float(c[2])
+		deleg["prob_anula_si_falla"] = float(c[3])
+		var id := String(listos[i])
+		var mi: Dictionary = m.catalogo_ministros[id]
+		var esperado := float(cfg["escala"]) * (1.0 + float(mi["bono_ejecucion"]))
+		if c[0] == "mal":
+			esperado *= float(deleg["escala_si_falla"])
+		elif c[0] == "anulado":
+			esperado = 0.0
+		var r := enc.encargar(id)
+		_check(bool(r["ok"]) and bool(r["fallo"]) == (c[0] != "bien"), "%s: el encargo sale %s (%s)" % [id, c[0], r])
+		_check(absf(float(r["escala"]) - esperado) < 1e-6, "%s %s: mueve × %.3f (esperado %.3f)" % [id, c[0], float(r["escala"]), esperado])
+		_check(bool(r.get("anulada", false)) == (c[0] == "anulado"), "%s: anulada solo en el caso anulado" % id)
+	deleg["prob_fallo_min"] = 1.0
+	deleg["prob_fallo_max"] = 1.0
+	deleg["prob_escandalo_si_falla"] = 1.0
+	deleg["prob_anula_si_falla"] = 0.0
+	m.terminar_turno()
+	var otro := enc.disponibles()
+	if not otro.is_empty():
+		var aprob0 := m.estado.ind("aprobacion")
+		var r := enc.encargar(String(otro[0]))
+		_check(bool(r["escandalo"]), "con escándalo el resultado lo dice (%s)" % r)
+		_check(m.estado.registro_acciones.any(func(a: Dictionary) -> bool: return String(a["tipo"]) == "escandalo_ministro"), "el escándalo queda en el registro (aprobación %.1f → %.1f)" % [aprob0, m.estado.ind("aprobacion")])
+	for k in guardado:
+		deleg[k] = guardado[k]
+	var esc0: Variant = m.estado.partido.get("escenario")
+	m.estado.partido["escenario"] = {"id": Epoca.PREFIJO + "prueba"}
+	_check(not enc.activo() and enc.disponibles().is_empty(), "en una época histórica no hay encargos (nombran instituciones de hoy)")
+	m.estado.partido["escenario"] = esc0 if esc0 != null else {}

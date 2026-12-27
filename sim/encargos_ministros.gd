@@ -22,8 +22,9 @@ func cfg() -> Dictionary:
 
 
 func activo() -> bool:
-	## ¿Sección activa en leyes.json?
-	return bool(cfg().get("activo", false))
+	## ¿Sección activa en leyes.json? En una época histórica se apaga, como la hoja de ruta: los encargos nombran instituciones de hoy
+	## (delegaciones presidenciales regionales, Gendarmería…) que no existían (repaso del 27-dic-2026).
+	return bool(cfg().get("activo", false)) and not (_ref.get_ref() as MotorTurno).mod.ruta.historico()
 
 
 func de_ministro(ministro_id: String) -> Dictionary:
@@ -106,12 +107,13 @@ func _aplicar(ministro_id: String) -> Dictionary:
 		e.extra["encargos"] = {}
 	e.extra["encargos"][ministro_id] = _m.eventos.semana_abs()
 	var d := _m.gabinete.resolver_delegacion({"categoria": _m.catalogo_ministros[ministro_id]["categoria_afin"]}, ministro_id)
-	var escala := float(d["escala"]) * float(c["escala"])
-	_m.fx.causa_en_curso = String(enc["titulo"])
-	for ef in enc["efectos"]:
-		_m.fx.aplicar_efecto(ef, escala, "")
-	for ef in enc["remate_efectos"]:
-		_m.fx.aplicar_efecto(ef, escala, "")
-	_m.fx.causa_en_curso = ""
+	var escala := 0.0 if bool(d["anulada"]) else float(d["escala"]) * float(c["escala"])  # anulada: el ministro lo deja sin hacer
+	if escala > 0.0:
+		_m.fx.causa_en_curso = String(enc["titulo"])
+		for ef in enc["efectos"]:
+			_m.fx.aplicar_efecto(ef, escala, "")
+		for ef in enc["remate_efectos"]:
+			_m.fx.aplicar_efecto(ef, escala, "")
+		_m.fx.causa_en_curso = ""
 	e.registrar_accion("encargo", {"ministro": ministro_id, "titulo": enc["titulo"], "fallo": bool(d["fallo"])}, true)
-	return {"ok": true, "razon": "", "fallo": bool(d["fallo"]), "escandalo": bool(d["escandalo"]), "escala": escala, "titulo": enc["titulo"]}
+	return {"ok": true, "razon": "", "fallo": bool(d["fallo"]), "escandalo": bool(d["escandalo"]), "anulada": bool(d["anulada"]), "escala": escala, "titulo": enc["titulo"]}

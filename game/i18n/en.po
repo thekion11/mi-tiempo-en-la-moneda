@@ -20844,8 +20844,8 @@ msgstr "Ready in %s"
 msgid "capital político"
 msgstr "political capital"
 
-msgid "Tus ministros tienen %d encargos propios listos en Gestión › Encargos."
-msgstr "Your ministers have %d own errands ready in Management › Errands."
+msgid "Tus ministros tienen %s listos en Gestión › Encargos."
+msgstr "Your ministers have %s ready in Management › Errands."
 
 msgid "Encargos"
 msgstr "Errands"
@@ -20919,3 +20919,18 @@ msgstr "Transition with support"
 
 msgid "Termina el gobierno de Aylwin (1990-1994) con al menos 50 puntos de aprobación."
 msgstr "Finish Aylwin's government (1990-1994) with at least 50 approval points."
+
+msgid "encargo propio"
+msgstr "own errand"
+
+msgid "encargos propios"
+msgstr "own errands"
+
+msgid "Cuesta: %s"
+msgstr "Costs: %s"
+
+msgid "%s: lo dejó sin hacer."
+msgstr "%s: left it undone."
+
+msgid "%s: salió mal y terminó en escándalo (baja tu aprobación y tu capital político)."
+msgstr "%s: it went wrong and ended in a scandal (your approval and political capital drop)."

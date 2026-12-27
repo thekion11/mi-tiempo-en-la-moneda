@@ -27,18 +27,25 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 const IND := {"aprobacion": "aprobación", "capital": "capital político", "cohesion": "cohesión", "fiscal": "caja fiscal", "riesgo_ejecucion": "riesgo de ejecución", "rival": "rival"}
 
 
-static func efectos_texto(efs: Array, escala := 1.0) -> String:
-	## «+0,3 aprobación · −0,5 riesgo de ejecución»: lo que mueve el encargo bien hecho (delta × escala de los datos), con los nombres de los indicadores.
+static func efectos_texto(efs: Array, escala := 1.0, solo := 0) -> String:
+	## «+0,3 aprobación · −0,5 riesgo de ejecución»: lo que mueve el encargo (delta × escala), con los nombres de los indicadores.
+	## solo: 0 todos, 1 solo lo que ayuda, −1 solo lo que cuesta (bajar el riesgo de ejecución o al rival ayuda).
 	var partes: Array[String] = []
 	for ef in efs:
 		var ind := String(ef["ind"])
+		var ayuda := (float(ef["delta"]) < 0.0) == BAJAR_AYUDA.has(ind)
+		if (solo == 1 and not ayuda) or (solo == -1 and ayuda):
+			continue
 		partes.append("%s %s" % [Tema.dec_signo(float(ef["delta"]) * escala), RotuloIndicador.minuscula() if ind == "aprobacion" else Idioma.t(String(IND.get(ind, ind)))])
 	return " · ".join(partes)
 
 
+const BAJAR_AYUDA := ["riesgo_ejecucion", "rival"]
+
+
 static func _fila(motor: MotorTurno, id: String, d: Dictionary, listo: bool, avisar: Callable, cambio: Callable) -> Control:
 	var mi: Dictionary = motor.catalogo_ministros[id]
-	var esc := float(motor.mod.encargos.cfg()["escala"])  # 26-dic: la tarjeta muestra lo que de verdad mueve, no la cifra base de los datos
+	var esc := float(motor.mod.encargos.cfg()["escala"]) * (1.0 + float(mi["bono_ejecucion"]))  # lo que mueve bien hecho: el encargo es de su área (resolver_delegacion)
 	var caja := HBoxContainer.new()
 	caja.name = "Encargo_" + id
 	caja.add_theme_constant_override("separation", 10)
@@ -48,7 +55,12 @@ static func _fila(motor: MotorTurno, id: String, d: Dictionary, listo: bool, avi
 	v.add_child(Tema.etiqueta(Idioma.t(String(d["titulo"])), 14, Tema.TEXTO, true))
 	v.add_child(Tema.etiqueta("%s · %s" % [Idioma.t(String(mi["alias"])), Idioma.t(String(mi["cartera"]))], 11, Tema.TEXTO_SUAVE))
 	v.add_child(Tema.etiqueta(Idioma.t(String(d["texto"])), 12, Tema.TEXTO))
-	v.add_child(Tema.etiqueta(efectos_texto(d["efectos"], esc), 12, Tema.bien(), true))
+	var gana := efectos_texto(d["efectos"], esc, 1)
+	if gana != "":
+		v.add_child(Tema.etiqueta(gana, 12, Tema.bien(), true))
+	var cuesta := efectos_texto(d["efectos"], esc, -1)  # repaso 27-dic: los costos (caja fiscal, cohesión) no van en verde
+	if cuesta != "":
+		v.add_child(Tema.etiqueta(Idioma.t("Cuesta: %s") % cuesta, 12, Tema.mal(), true))
 	if String(d["remate"]) != "":
 		v.add_child(Tema.etiqueta("%s (%s)" % [Idioma.t(String(d["remate"])), efectos_texto(d["remate_efectos"], esc)], 11, Tema.ORO))
 	var p := motor.mod.encargos.prob_fallo(id)
@@ -66,7 +78,14 @@ static func _fila(motor: MotorTurno, id: String, d: Dictionary, listo: bool, avi
 		if not bool(res["ok"]):
 			avisar.call(Razones.texto(res))
 			return
-		avisar.call((Idioma.t("%s: salió a medias.") if bool(res["fallo"]) else Idioma.t("%s: encargo cumplido.")) % Idioma.t(String(mi["alias"])))
+		var msg := Idioma.t("%s: encargo cumplido.")
+		if bool(res.get("anulada", false)):
+			msg = Idioma.t("%s: lo dejó sin hacer.")
+		elif bool(res["escandalo"]):
+			msg = Idioma.t("%s: salió mal y terminó en escándalo (baja tu aprobación y tu capital político).")
+		elif bool(res["fallo"]):
+			msg = Idioma.t("%s: salió a medias.")
+		avisar.call(msg % Idioma.t(String(mi["alias"])))
 		cambio.call())
 	v.add_child(b)
 	caja.add_child(v)
