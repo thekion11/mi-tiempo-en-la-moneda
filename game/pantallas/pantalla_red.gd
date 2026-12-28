@@ -145,6 +145,8 @@ static func lienzo(motor: MotorTurno, dia: int = -2) -> Control:
 	col.add_child(_txt(Idioma.t("Santiago, %s") % Hitos.fecha_corta(RedCrecimiento.iso(motor, dia)), 12, Tema.GRIS_CLARO, Tema.fuente_texto(600)))
 	var plano := RedVista.new()
 	plano.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	plano.name = "Plano"
+	plano.con_todos = true
 	preparar(plano, motor, dia, marcas)
 	col.add_child(plano)
 	col.add_child(leyenda(Tema.GRIS_CLARO))

@@ -395,7 +395,7 @@
      "ap": 0.6,
      "prob_mal": 0.15,
      "semanas_mal": 7,
-     "ap_mal": -1.2,
+     "ap_mal": -1.0,
      "bien": "El parche aguantó. El barrio llenó baldes por si acaso.",
      "mal": "Al tercer día se rompió otra. Esta vez, a la hora de almuerzo."
     }
@@ -456,16 +456,16 @@
     {
      "texto": "Achica la faena para abrir una pista",
      "semanas": 8,
-     "ap": 0.7,
+     "ap": 0.6,
      "bien": "Una pista libre cambió todo. La obra quedó más angosta y más lenta."
     },
     {
      "texto": "Que cada quien busque su ruta",
      "semanas": 0,
-     "ap": 0.4,
+     "ap": 0.5,
      "prob_mal": 0.15,
      "semanas_mal": 6,
-     "ap_mal": -1.2,
+     "ap_mal": -1.0,
      "bien": "Los conductores aprendieron solos, a bocinazos.",
      "mal": "Un choque cerró la calle principal y la obra con ella."
     }
@@ -566,7 +566,7 @@
      "ap": 0.6,
      "prob_mal": 0.15,
      "semanas_mal": 6,
-     "ap_mal": -1.2,
+     "ap_mal": -1.0,
      "bien": "Eran cables muertos. Llenaron dos camiones.",
      "mal": "Uno sí tenía dueño: el barrio pasó cuatro días sin internet."
     }

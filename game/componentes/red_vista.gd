@@ -10,6 +10,7 @@ const ESTIRE := 1.35
 const LARGO_JUNTAS := 8  # puntos seguidos (cerca de 40 px) que corre junto a otra línea antes de apartarse: en un cruce no se aparta
 const CARRILES := [1.0, -1.0, 2.0, -2.0, 3.0, -3.0]
 const IMPORTA := {"terminal": 600.0, "combina": 240.0, "propia": 280.0, "fondo": 24.0}  # cuánto cuesta dejar sin nombre a cada estación
+const SIEMPRE := 6000.0  # con_todos: mejor muy apartado que sin nombre
 const RIO := Color("#CFE3EE")
 
 var lineas: Array = []
@@ -18,6 +19,7 @@ var fecha: String = "2026-03-11"
 var margen := Vector2(10, 10)
 var tam_letra: int = 11
 var marco: Array = []  # líneas que siempre deben caber: con las de hoy, la película no cambia de tamaño
+var con_todos: bool = false  # la imagen para compartir: cada estación tuya lleva su nombre completo, aunque quede apartado con una guía
 var solo_tuyas: bool = false  # en otra época: la red real de 2026 no existía y no se dibuja
 var _rot: RedRotulos
 
@@ -378,7 +380,7 @@ func rotular(c: Dictionary) -> Dictionary:
 				continue  # dos líneas tuyas que combinan ahí: el nombre una sola vez
 			vistos[n] = est[i]
 			var clase := "terminal" if i == 0 or i == est.size() - 1 else "propia"
-			pedidos.append({"p": est[i], "n": RedCrecimiento.estacion(n), "letra": tam_letra, "omitir": IMPORTA[clase]})
+			pedidos.append({"p": est[i], "n": RedCrecimiento.estacion(n), "letra": tam_letra, "omitir": SIEMPRE if con_todos else IMPORTA[clase], "entero": con_todos})
 			colores.append(Tema.TINTA)
 	for l in reales:
 		var est2: PackedVector2Array = l["estaciones"]

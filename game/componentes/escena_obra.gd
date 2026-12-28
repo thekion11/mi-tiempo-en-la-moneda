@@ -180,7 +180,7 @@ func _calle(w: float, suelo: float, noche: bool) -> void:
 			_carteles(w, suelo, 3 if final in ["", "mal", "bien2"] else 0)
 		"casa":
 			for k in range(8):  # alrededor ya demolieron: cielo abierto y escombros
-				draw_rect(Rect2(w * 0.3, suelo * float(k) / 8.0, w * 0.62, suelo / 8.0 + 1.0), Color("#8FC1D9").lerp(Color("#DCEBEF"), float(k) * suelo / size.y / 7.0))
+				draw_rect(Rect2(0, suelo * float(k) / 8.0, w, suelo / 8.0 + 1.0), Color("#8FC1D9").lerp(Color("#DCEBEF"), float(k) * suelo / size.y / 7.0))
 			for k in range(16):
 				var a := Huella.fnv32("e%d" % k)
 				draw_rect(Rect2(w * (0.31 + 0.58 * float(a % 97) / 97.0), suelo - 3.0 - float(a % 4), 5.0 + float(a % 5), 3.0 + float(a % 4)), Color("#A9998A").darkened(0.1 * float(a % 3)))
@@ -275,10 +275,11 @@ func _calle(w: float, suelo: float, noche: bool) -> void:
 			for k in range(int(r.size.x / 22.0)):
 				for f in range(2):
 					draw_rect(Rect2(r.position + Vector2(6.0 + 22.0 * float(k), 7.0 + 19.0 * float(f)), Vector2(14, 11)), Color("#BFE0EA"))
-			draw_line(r.position + Vector2(r.size.x * 0.5, -6), r.position + Vector2(r.size.x * 0.5, -26), Color("#5A6066"), 2.0)
-			draw_rect(Rect2(r.position + Vector2(r.size.x * 0.5, -26), Vector2(16, 5)), Color.WHITE)
-			draw_rect(Rect2(r.position + Vector2(r.size.x * 0.5, -21), Vector2(16, 5)), Tema.ROJO)
-			draw_rect(Rect2(r.position + Vector2(r.size.x * 0.5, -26), Vector2(5, 5)), Color("#2B5F8C"))
+			var asta := clampf(r.position.y - 3.0, 12.0, 26.0)  # en un recuadro bajo, la bandera también cabe
+			draw_line(r.position + Vector2(r.size.x * 0.5, -6), r.position + Vector2(r.size.x * 0.5, -asta), Color("#5A6066"), 2.0)
+			draw_rect(Rect2(r.position + Vector2(r.size.x * 0.5, -asta), Vector2(16, 5)), Color.WHITE)
+			draw_rect(Rect2(r.position + Vector2(r.size.x * 0.5, 5.0 - asta), Vector2(16, 5)), Tema.ROJO)
+			draw_rect(Rect2(r.position + Vector2(r.size.x * 0.5, -asta), Vector2(5, 5)), Color("#2B5F8C"))
 			_excavadora(Vector2(w * 0.24, suelo))
 			for k in range(9 if not final.begins_with("bien") else 0):  # polvo
 				draw_circle(Vector2(w * (0.36 + 0.03 * float(k)), suelo - 8.0 - fmod(_t * 7.0 + float(k) * 5.0, 26.0)), 5.0 + float(k % 3), Color(0.72, 0.62, 0.48, 0.35))
