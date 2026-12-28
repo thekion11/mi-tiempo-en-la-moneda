@@ -244,6 +244,7 @@ static func _clave_oposicion(m: MotorTurno, r: Dictionary) -> String:
 		return "opositor_crisis"
 	if (r["cartas_ejecutadas"] as Dictionary).has("reforma_reeleccion"):
 		return "opositor_espera"
+	if not SucesionCarrera.sector_propio(m):  # repaso 28-dic: en la zona reñida la sucesión puede decir «ganó la oposición»; sin esto el destino decía que perdió
+		return "opositor_gana"
 	var c: Dictionary = m.catalogo_leyes["sucesion"]
-	var ap := float(r["aprobacion"])
-	return "opositor_pierde" if ap >= float(c["umbral_gana"]) else ("opositor_renida" if ap >= float(c["umbral_renida"]) else "opositor_gana")
+	return "opositor_pierde" if m.estado.ind("aprobacion") >= float(c["umbral_gana"]) else "opositor_renida"

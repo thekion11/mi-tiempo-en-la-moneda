@@ -3,6 +3,9 @@ extends "res://tests/test_finales_logros.gd"
 ## (pregunta de cierre y epílogo, con tu sector gobernando y sin él). Usa las recetas de test_finales_logros.gd.
 ## Uso: XDG_DATA_HOME=$(mktemp -d) xvfb-run -a godot --path . --rendering-method gl_compatibility --resolution 390x844 -s tests/captura_finales_mandato.gd -- /tmp/capturas
 ## (en horizontal: --resolution 1280x720 y «horizontal» después de la carpeta; en inglés, «en» como tercer argumento). Herramienta de revisión visual, no una prueba.
+## Ojo al mirarlas: las recetas son estados armados a mano que mueven un solo eje (el puntaje se fija para el tramo, sin leyes, con obras
+## «Hospital 2» y la misma aprobación en todas las regiones), así que frases como «Ninguna ley tuya terminó su trámite» salen de la receta,
+## no del final.
 
 var _dir := "/tmp"
 

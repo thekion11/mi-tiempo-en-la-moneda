@@ -218,6 +218,20 @@ func _finales() -> void:
 			_check(PantallaFin.lineas_legado(m)[0].begins_with(String(t2["nombre"])), "%s: la línea de legado de la pantalla nombra el mismo tramo" % id)
 	var imp := _receta("impopular")  # con poca aprobación en todas partes no se dice que una región «te quiso»
 	_check(not "\n".join(imp.mandato.epilogo()["parrafos"]).contains("te quisieron"), "sin una región con buena aprobación, el relato no dice que te quisieron")
+	# repaso 28-dic: los destinos no contradicen el final ni la sucesión
+	var dtx: Dictionary = tx["destinos"]
+	for id in ["tecnocrata", "austero"]:
+		var textos_d: Array = (_receta(id).mandato.epilogo()["destinos"] as Array).map(func(x: Dictionary) -> String: return String(x["texto"]))
+		_check(not textos_d.any(func(t: String) -> bool: return (dtx["hacienda_mal"] as Array).has(t)), "%s: su ministro de Hacienda no termina como el de un gobierno de caja mala" % id)
+	var cs: Dictionary = datos["leyes"]["sucesion"]
+	for sem in range(40):
+		var rn := _base("fin_mandato", 400 + sem)
+		_aprobacion(rn, (float(cs["umbral_renida"]) + float(cs["umbral_gana"])) / 2.0)
+		var td: Array = (rn.mandato.epilogo()["destinos"] as Array).map(func(x: Dictionary) -> String: return String(x["texto"]))
+		var perdio := (dtx["opositor_renida"] as Array) + (dtx["opositor_pierde"] as Array)
+		var gano: Array = dtx["opositor_gana"]
+		var propio := SucesionCarrera.sector_propio(rn)
+		_check(not td.any(func(t: String) -> bool: return (perdio if not propio else gano).has(t)), "zona reñida (semilla %d): el destino de la oposición sigue a la sucesión (gobierna tu sector: %s)" % [400 + sem, propio])
 	# finales que hablan de memoria o de olvido van atados a su tramo
 	var L := {}
 	for f in lista:
