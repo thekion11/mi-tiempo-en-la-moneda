@@ -155,6 +155,18 @@ static func separacion(camino: Array[Vector3], otras: Array[Vector3], cerca: flo
 	return res
 
 
+static func redondear(base: Array[Vector3], corr: Array[Vector3], pasadas: int) -> Array[Vector3]:
+	## base + corr con los codos redondeados: cada pasada promedia cada punto con sus vecinos (1, 2, 1); los extremos quedan.
+	var res: Array[Vector3] = []
+	for k in range(base.size()):
+		res.append(base[k] + corr[k])
+	for _p in range(pasadas):
+		var antes := res.duplicate()
+		for k in range(1, res.size() - 1):
+			res[k] = (antes[k - 1] + antes[k] * 2.0 + antes[k + 1]) * 0.25
+	return res
+
+
 static func miles(n: int) -> String:
 	## 1900 -> «1.900» (como se escriben las cifras en Chile).
 	var s := str(absi(n))

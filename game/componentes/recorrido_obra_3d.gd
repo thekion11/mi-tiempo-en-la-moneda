@@ -112,8 +112,9 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 	_camino.clear()
 	_largos.clear()
 	var acum := 0.0
-	for k in range(base.size()):
-		var p := base[k] + corr[k]
+	var suave := RecorridoTrazado.redondear(base, corr, 6)  # codos redondeados (~80 m): el tren los sigue sin quedar en V
+	for k in range(suave.size()):
+		var p := suave[k]
 		if k > 0:
 			acum += p.distance_to(_camino[k - 1])
 		_camino.append(p)
