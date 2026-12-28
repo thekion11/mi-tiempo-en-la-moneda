@@ -51,6 +51,7 @@ func _ready() -> void:
 		else: _salir())
 	UrbanoBase.propias = motor.estado.lineas_jugador
 	UrbanoBase.fecha_iso = Barras.fecha_iso(motor.catalogo_leyes, motor.estado.etapa, motor.estado.turno_actual, motor.estado.dia_actual, motor.estado.ciclo, motor.estado.dias_carrera, bool(motor.estado.partido.get("semana_partido", false)))
+	UrbanoBase.aperturas = LineasReales.aperturas(motor)
 	UrbanoBase.ocultas.clear()  # aquí se ven siempre todas: lo que no se ve no se puede esquivar
 	var col := VBoxContainer.new()
 	col.set_anchors_preset(Control.PRESET_FULL_RECT)

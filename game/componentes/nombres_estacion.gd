@@ -21,8 +21,9 @@ static func _cardinal(desde: Array, hasta: Array) -> String:
 	return Idioma.t("Sur") if dy > 0.0 else Idioma.t("Norte")
 
 
-static func sugerir(posiciones: Array) -> Array[String]:
-	## Un nombre por posición (x, y en el plano 0..1), sin repetir dentro de la línea y sin coincidir con una estación real.
+static func sugerir(posiciones: Array, entero: bool = false) -> Array[String]:
+	## Un nombre por posición (x, y en el plano 0..1), sin repetir dentro de la línea y sin coincidir con una estación real. Con `entero`, sin
+	## acortar ni numerar: lo hace quien lo pide.
 	var d := UrbanoBase.datos()
 	var reales := {}
 	for e in d.get("estaciones", []):
@@ -47,6 +48,9 @@ static func sugerir(posiciones: Array) -> Array[String]:
 					base = "%s %s" % [e["n"], _cardinal(e["p"], p)]
 		if base == "":
 			base = Idioma.t("Estación %d") % (k + 1)
+		if entero:
+			res.append(base)
+			continue
 		base = base.left(22)  # deja sitio para el número que desambigua
 		var nombre := base
 		var n := 2

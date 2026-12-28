@@ -20,7 +20,7 @@ static func apertura(id: String) -> String:
 	## Año en que abre una línea real todavía en obras a la fecha de la partida; "" si ya funciona o es del jugador.
 	for x in UrbanoBase.datos().get("metro", []):
 		if String(x["id"]) == id and not UrbanoBase.abierta(x):
-			return String(x["apertura_fecha"]).left(4)
+			return String(UrbanoBase.aperturas.get(id, x["apertura_fecha"])).left(4)  # «Acelerar» la adelanta
 	return ""
 
 

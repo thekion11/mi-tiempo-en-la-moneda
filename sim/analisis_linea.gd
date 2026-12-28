@@ -200,15 +200,16 @@ func _se_devuelve(t: PackedVector2Array) -> bool:
 
 
 func recorrido(ps: PackedVector2Array, modo: String) -> Dictionary:
-	## Une las estaciones en orden: {tramos: [puntos por tramo], pts, km, km_tramos, expro, rectos: tramos que no van por calles}.
+	## Une las estaciones en orden: {tramos: [puntos por tramo], pts, km, km_tramos, expro, derechos: los tramos que no van por calles}.
 	var tr: Array[PackedVector2Array] = []
 	var expro := 0.0
-	var rectos := 0
+	var derechos: Array[PackedVector2Array] = []
 	for i in range(ps.size() - 1):
 		var t := _tramo(ps[i], ps[i + 1], modo)
 		tr.append(t["pts"])
 		expro += float(t["expro"])
-		rectos += 0 if t["calles"] else 1
+		if not t["calles"]:
+			derechos.append(t["pts"])
 	for i in range(1, tr.size()):  # se entra y se sale de la estación por la misma calle: se quita ese brazo, doblez a doblez
 		var a := tr[i - 1]
 		var b := tr[i]
@@ -229,7 +230,7 @@ func recorrido(ps: PackedVector2Array, modo: String) -> Dictionary:
 		kms.append(m / 1000)
 		km += m / 1000
 		pts.append_array(t if pts.is_empty() else t.slice(1))
-	return {"tramos": tr, "pts": pts, "km": km, "km_tramos": kms, "expro": expro, "rectos": rectos}
+	return {"tramos": tr, "pts": pts, "km": km, "km_tramos": kms, "expro": expro, "derechos": derechos}
 
 
 # ---------------------------------------------------------------- análisis
@@ -248,17 +249,17 @@ func analizar(ps: PackedVector2Array, modo: String, la_red: Dictionary, propia: 
 	var a := {"modo": modo, "pts": rec["pts"], "km": km, "km_tramos": rec["km_tramos"], "n": ps.size(), "costo": costo, "plazo": plazo, "rios": rios,
 			"expropiaciones": expro, "rechazo": "Alto" if expro >= float(rz["alto"]) else ("Medio" if expro >= float(rz["medio"]) else "Bajo"),
 			"combinaciones": comb["lista"], "lineas": comb["lineas"], "casi": comb["casi"]}
-	a["rectos"] = rec["rectos"]
+	a["rectos"] = (rec["derechos"] as Array).size()
 	a["vuelta"] = _vuelta(ps)
-	a["cerro_m"] = _en_cerro(rec["pts"])
+	a["cerro_m"] = _en_cerro(rec["derechos"])
 	a.merge(_superpuesta(rec["pts"], la_red["paso"]))
 	a.merge(_demanda(ps, mo, la_red["cubre"], (comb["lineas"] as Array).size()))
 	a["viajes"] = float(a["viajes"]) * (1.0 - float(a["superpuesta"]) * float(reglas["pierde_repetida"]))  # donde corre junto a otra, se reparten la gente
 	return a
 
 
-func _en_cerro(pts: PackedVector2Array) -> float:
-	## Metros del recorrido que pasan por la ladera de un cerro (San Cristóbal, Renca, la precordillera).
+func _en_cerro(derechos: Array[PackedVector2Array]) -> float:
+	## Metros que cortan derecho por la ladera de un cerro (San Cristóbal, Renca, la precordillera). Donde ya hay una calle se puede pasar.
 	var ce: Dictionary = grafo.calles().get("cerros", _NADA)
 	if ce.is_empty():
 		return 0.0
@@ -269,9 +270,10 @@ func _en_cerro(pts: PackedVector2Array) -> float:
 		_reales["cerro"] = celdas
 	var col := int(ce["columnas"])
 	var m := 0.0
-	for q in _muestras(pts):
-		if _reales["cerro"].has(mini(int(q.y * int(ce["filas"])), int(ce["filas"]) - 1) * col + mini(int(q.x * col), col - 1)):
-			m += float(reglas["paso_muestra_m"])
+	for t in derechos:
+		for q in _muestras(t):
+			if _reales["cerro"].has(mini(int(q.y * int(ce["filas"])), int(ce["filas"]) - 1) * col + mini(int(q.x * col), col - 1)):
+				m += float(reglas["paso_muestra_m"])
 	return m
 
 

@@ -45,41 +45,45 @@ static func _claro(c: LineEdit) -> void:
 
 
 static func sugeridos(p: PantallaLinea) -> Array[String]:
-	## Nombre sugerido por estación: el de la existente si combina y, si no, el de un lugar cercano.
-	var sug := NombresEstacion.sugerir(LineasLibres._pares(p.mapa.est))
+	## Nombre sugerido por estación: el de la existente si combina y, si no, el de un lugar cercano. Ninguno se repite en la línea ni es
+	## igual al de una estación real con la que no combina.
+	var sug := NombresEstacion.sugerir(LineasLibres._pares(p.mapa.est), true)
 	var primera := 0 if p.linea == "" else 1
+	var combina := {}
 	for i in p.mapa.combina:
 		var k := int(i) - primera
 		if k >= 0 and k < sug.size() and String(p.mapa.combina[i]) != "":
 			sug[k] = String(p.mapa.combina[i])
+			combina[k] = true
+	var reales := {}
+	for e in UrbanoBase.datos().get("estaciones", []):
+		reales[_en_letrero(String(e["n"]))] = true
 	var usados := {}
 	if p.linea != "":
 		for x in p.l.linea(p.linea)["nombres_estaciones"]:
 			usados[String(x)] = true
 	for k in range(sug.size()):
-		sug[k] = _en_letrero(sug[k])
-		var base := sug[k]
+		var entero := sug[k]
+		sug[k] = _en_letrero(entero)
 		var n := 2
-		while usados.has(sug[k]):  # dos estaciones junto a la misma: no llevan el mismo nombre
-			sug[k] = "%s %d" % [base.left(24), n]
+		while usados.has(sug[k]) or (reales.has(sug[k]) and not combina.has(k)):
+			sug[k] = "%s %d" % [_en_letrero(entero, 23), n]
 			n += 1
 		usados[sug[k]] = true
 	return sug
 
 
-static func _en_letrero(t: String) -> String:
-	## Sin cortar palabras. NombresEstacion entrega sus nombres cortados en 22 letras justas; en un letrero caben 26. Los de las estaciones
-	## reales van completos si caben.
-	var tope := 26
-	if t.length() == 22 and not UrbanoBase.datos()["estaciones"].any(func(e: Dictionary) -> bool: return String(e["n"]) == t):
-		tope = 21
-	if t.length() <= tope:
-		return t
-	var palabras := t.left(tope + 1).split(" ")
-	palabras.resize(palabras.size() - 1)
-	while palabras.size() > 1 and palabras[palabras.size() - 1].to_lower() in ["de", "del", "la", "las", "los", "el", "y"]:
-		palabras.resize(palabras.size() - 1)
-	return " ".join(palabras) if not palabras.is_empty() else t.left(tope)
+static func _en_letrero(t: String, tope: int = 26) -> String:
+	## El nombre en las letras que caben, sin cortar palabras: se quitan del principio y se conserva el punto cardinal («Hernando de
+	## Magallanes Poniente» queda «Magallanes Poniente»).
+	var palabras := t.split(" ", false)
+	var quito := false
+	while palabras.size() > 1 and " ".join(palabras).length() > tope:
+		palabras.remove_at(0)
+		quito = true
+	while quito and palabras.size() > 1 and palabras[0].to_lower() in ["de", "del", "la", "las", "los", "el", "y"]:
+		palabras.remove_at(0)
+	return " ".join(palabras).left(tope)
 
 
 static func ritmos(p: PantallaLinea) -> Control:

@@ -42,7 +42,7 @@
 - `red(propias: Array) -> Dictionary` — La red con que se compara una línea nueva: la real más las líneas del jugador (abiertas o en obras) y sus ampliaciones.
 - `calles() -> RedCalles` — La red de calles, armada la primera vez que se pide un recorrido.
 - `static simplificar(pts: PackedVector2Array, tol: float) -> PackedVector2Array` — Douglas-Peucker: quita los puntos a menos de `tol` de la recta entre los que quedan.
-- `recorrido(ps: PackedVector2Array, modo: String) -> Dictionary` — Une las estaciones en orden: {tramos: [puntos por tramo], pts, km, km_tramos, expro, rectos: tramos que no van por calles}.
+- `recorrido(ps: PackedVector2Array, modo: String) -> Dictionary` — Une las estaciones en orden: {tramos: [puntos por tramo], pts, km, km_tramos, expro, derechos: los tramos que no van por calles}.
 - `analizar(ps: PackedVector2Array, modo: String, la_red: Dictionary, propia: String = "") -> Dictionary` — Todo lo que se puede saber de la línea antes de aprobarla. `propia`: la línea que se amplía (no cuenta como combinación ni superposición).
 - `sube_cerro(a: Dictionary) -> bool` — ¿Pasa por arriba de un cerro un tipo que va en la superficie?
 - `juicio(a: Dictionary) -> Dictionary` — Nota de 1 a 7 y las observaciones, de la más urgente a la menos: {nota, usd_viaje, obs: [{clave, tono, …}]}. `a`: analizar() ya con el

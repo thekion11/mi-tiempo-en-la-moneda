@@ -174,8 +174,18 @@ func _en_fila(p: PantallaLinea) -> void:
 	p._elegir_linea("")
 	_check(p.mapa.est.is_empty(), "un trazado borrado no revive")
 	p.mapa.restaurar(PackedVector2Array([m.red(p.l.propias())["est"][0]["p"], Vector2(.2, .7), Vector2(.23, .7)]), Vector2.INF)
-	for x in [["Hernando de Magallanes", "Hernando de Magallanes"], ["Universidad de Santiago", "Universidad de Santiago"], ["Presidente Pedro Aguirre Cerda", "Presidente Pedro Aguirre"]]:
+	for x in [["Hernando de Magallanes", "Hernando de Magallanes"], ["Universidad de Santiago", "Universidad de Santiago"], ["Presidente Pedro Aguirre Cerda", "Pedro Aguirre Cerda"], ["Departamental Poniente", "Departamental Poniente"], ["San José de la Estrella Oriente", "Estrella Oriente"]]:
 		_check(NombrarLinea._en_letrero(x[0]) == x[1], "el nombre «%s» no se corta mal (%s)" % [x[0], NombrarLinea._en_letrero(x[0])])
+	var reales := {}
+	for e in m.red([])["est"]:
+		reales[String(e["n"])] = true
+	for x in [Vector2(.44, .60), Vector2(.62, .52), Vector2(.75, .30), Vector2(.25, .42)]:
+		p.mapa.restaurar(PackedVector2Array([x, x + Vector2(.02, .012), x + Vector2(.04, -.01), x + Vector2(.06, .01), x + Vector2(.08, 0)]), Vector2.INF)
+		var vistos := {}
+		var sug := NombrarLinea.sugeridos(p)
+		for k in range(sug.size()):
+			_check(not vistos.has(sug[k]) and sug[k].length() <= 26 and (p.mapa.combina.has(k) or not reales.has(sug[k])), "nombre propio y entero (%s)" % str(sug))
+			vistos[sug[k]] = true
 	p.mapa.restaurar(tenia, Vector2.INF)
 	p.nombre = "Línea Norte"
 	p.nombres = con_nombre
