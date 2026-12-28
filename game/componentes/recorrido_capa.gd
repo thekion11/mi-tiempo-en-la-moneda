@@ -21,6 +21,7 @@ var mapa: RecorridoObra3D
 var _ocupado: Array[Rect2] = []
 var colocados: Array[Dictionary] = []  # letreros dibujados en el último cuadro: {r: Rect2, tipo, texto} (tests/test_choques_recorrido.gd)
 var aros: Array[Dictionary] = []  # aros de estaciones nuevas en pantalla: {c: Vector2, r: float}
+var _antes := {}  # nombre de estación -> dónde quedó su etiqueta (respecto de la estación) en el cuadro anterior: no salta de lugar
 var _obs := {}  # obstáculos en pantalla por celda de CELDA_OBS px: cada letrero mira solo las celdas que cubre
 var _k := 1.0  # escala de los letreros
 var _sz := Vector2.ZERO  # tamaño de la capa en las unidades de los letreros
@@ -147,7 +148,7 @@ func _insignia(f: Font, pos: Vector2, texto: String, color: Color) -> float:
 	return rc.size.x
 
 
-func _buscar(p: Vector2, tam: Vector2, sep: float, rad: float, zona: Rect2) -> Array:
+func _buscar(p: Vector2, tam: Vector2, sep: float, rad: float, zona: Rect2, antes: Variant = null) -> Array:
 	## El lugar de menos choques para una caja de tamaño tam junto a la estación en p: [rectángulo, puntos], INF si no hay ninguno.
 	var mejor := INF
 	var rc := Rect2(p, tam)
@@ -161,10 +162,12 @@ func _buscar(p: Vector2, tam: Vector2, sep: float, rad: float, zona: Rect2) -> A
 				continue
 			var otro_aro := aros.any(func(a: Dictionary) -> bool: return Vector2(a["c"]) != p and _toca_circulo(c, a["c"], a["r"]))
 			var puntos: float = float(_sobre_linea(c)) * 20.0 + (400.0 if not _libre(c) or otro_aro else 0.0) + dist * 0.05  # otra etiqueta o aro, lo peor
+			if antes != null:  # moverse de donde estaba cuesta: la etiqueta cambia de lado solo si gana algo claro
+				puntos += 12.0 * minf(1.0, (c.position - p - Vector2(antes)).length() / 40.0)
 			if puntos < mejor:
 				mejor = puntos
 				rc = c
-		if mejor < 20.0:  # sin pisar nada: no busca más lejos
+		if mejor < 20.0 and antes == null:  # sin pisar nada: no busca más lejos (con lugar anterior, sigue: puede volver a él)
 			break
 	return [rc, mejor]
 
@@ -224,12 +227,12 @@ func _estacion(f: Font, r: Dictionary, zona: Rect2) -> void:
 	var h := _alto(filas)
 	var rc := Rect2(p + Vector2(sep, -h * 0.5), Vector2(maxf(ancho_nombre, _ancho_filas(f, filas)) + 16.0 + extra_banos, h))
 	rc.position = rc.position.clamp(zona.position, zona.end - rc.size)
-	var hallado := _buscar(p, rc.size, sep, rad, zona)
+	var hallado := _buscar(p, rc.size, sep, rad, zona, _antes.get(texto))
 	if float(hallado[1]) >= 20.0 and combina.size() > 1:  # sin lugar libre en una fila: las combinaciones en dos filas, más angosta
 		var angostas := _filas(f, combina, maxf(ancho_nombre, 60.0))
 		var h2 := _alto(angostas)
 		var t2 := Vector2(maxf(ancho_nombre, _ancho_filas(f, angostas)) + 16.0 + extra_banos, h2)
-		var otro := _buscar(p, t2, sep, rad, zona)
+		var otro := _buscar(p, t2, sep, rad, zona, _antes.get(texto))
 		if float(otro[1]) < float(hallado[1]):
 			hallado = otro
 			filas = angostas
@@ -245,6 +248,7 @@ func _estacion(f: Font, r: Dictionary, zona: Rect2) -> void:
 		draw_line(p + (ancla - p).normalized() * rad, ancla, Color(Tema.TINTA, 0.5), 1.0)
 	_ocupado.append(Rect2(p - Vector2(rad, rad), Vector2(rad, rad) * 2.0))  # ni una calle ni otra estación encima del aro nuevo
 	colocados.append({"r": rc, "tipo": "estacion", "texto": texto, "c": p, "rad": rad})
+	_antes[texto] = rc.position - p
 	_caja(rc, Color(Tema.CREMA, 0.95), r["color"])
 	draw_string(f, rc.position + Vector2(9, TAM_ESTACION + 3), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_ESTACION, Tema.TINTA)
 	for i in range(filas.size()):
@@ -258,13 +262,17 @@ func _estacion(f: Font, r: Dictionary, zona: Rect2) -> void:
 
 func _linea(f: Font, r: Dictionary, zona: Rect2) -> void:
 	## Número de una línea de Metro en un círculo de su color, o el nombre de una línea del jugador ya abierta.
-	var p := _local(r["p"])
-	if p == Vector2.INF or not zona.has_point(p):
-		return
 	var texto: String = r["texto"]
 	var w := maxf(f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_COMBINA).x, 9.0) + 9.0
-	var rc := Rect2(p - Vector2(w * 0.5, 8.5), Vector2(w, 17.0))
-	if not _libre(rc) or not zona.encloses(rc):  # entera en pantalla o nada (antes quedaba cortada en el borde)
+	var rc := Rect2()
+	var hallado := false
+	for q in r.get("cands", [r["p"]]):  # la línea del jugador prueba varios puntos de su trazado: el nombre se ve aunque el medio esté ocupado
+		var p := _local(q)
+		rc = Rect2(p - Vector2(w * 0.5, 8.5), Vector2(w, 17.0))
+		if p != Vector2.INF and zona.has_point(p) and _libre(rc) and zona.encloses(rc):  # entera en pantalla o nada
+			hallado = true
+			break
+	if not hallado:
 		return
 	_insignia(f, rc.position, texto, r["color"])
 	_ocupado.append(rc)
@@ -387,7 +395,9 @@ func _ficha(f: Font) -> float:
 		return 0.0
 	var h := 14.0 + mapa.ficha.size() * (TAM_FICHA + 6.0)
 	var rc := Rect2(MARGEN, _sz.y - MARGEN - h, _sz.x - 2.0 * MARGEN, h)
-	_caja(rc, Color(Tema.CREMA, 0.94), mapa.color_linea)
+	var sube := smoothstep(0.0, 1.0, (float(mapa.get("_t")) - RecorridoObra3D.T_SALIDA - 0.04) / 0.035)  # entra desde abajo, no de golpe
+	var alto_final := _sz.y - rc.position.y + MARGEN
+	rc.position.y += (1.0 - sube) * (h + MARGEN + 4.0)
 	for i in range(mapa.ficha.size()):
 		var y := rc.position.y + 8.0 + TAM_FICHA + i * (TAM_FICHA + 6.0)
 		var x := rc.position.x + 12.0
@@ -395,4 +405,4 @@ func _ficha(f: Font) -> float:
 			x += _icono_banos(Rect2(x, y - TAM_FICHA - 1.0, 28.0, 16.0), mapa.banos) + 6.0
 		draw_string(f, Vector2(x, y), mapa.ficha[i], HORIZONTAL_ALIGNMENT_LEFT, rc.end.x - x - 8.0, TAM_FICHA, Tema.TINTA)
 	_ocupado.append(rc)
-	return _sz.y - rc.position.y + MARGEN
+	return alto_final

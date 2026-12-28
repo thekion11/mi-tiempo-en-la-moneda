@@ -4,7 +4,7 @@ extends SceneTree
 ## y la muestra con RecorridoObra3D y RecorridoCapa. Uso:
 ##   xvfb-run -a -s "-screen 0 1400x1800x24" godot --path . --rendering-method gl_compatibility --resolution 780x1688 \
 ##     -s tools/muestra_recorrido.gd -- norte_a /tmp/recorrido 600 [390|1280] [liviana] [guardado]
-## 390: pantalla de teléfono (390×844 lógicos); 1280: horizontal (1280×720). Sin tamaño, la ventana tal cual (1080×1920 para el video).
+## 390: pantalla de teléfono (390×844 lógicos); 432: video vertical (432×768, 9:16); 1280: horizontal (1280×720). Sin tamaño, la ventana tal cual (1080×1920 para el video).
 ## Imprime por escena: distancia de cada estación al trazado dibujado y giro máximo de la cámara (grados por segundo).
 ## Luego: ffmpeg -framerate 25 -i /tmp/recorrido/%04d.png -pix_fmt yuv420p muestra.mp4
 
@@ -17,10 +17,10 @@ func _correr() -> void:
 	var cual := a[0] if a.size() > 0 else "norte_a"
 	var dir := a[1] if a.size() > 1 else "/tmp/recorrido"
 	var n := int(a[2]) if a.size() > 2 else 300
-	if a.has("390") or a.has("1280"):
+	if a.has("390") or a.has("1280") or a.has("432"):  # 432: video vertical 9:16 (1080×1920 a 2,5 veces)
 		root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
-		root.content_scale_size = Vector2i(390, 844) if a.has("390") else Vector2i(1280, 720)
+		root.content_scale_size = Vector2i(390, 844) if a.has("390") else (Vector2i(432, 768) if a.has("432") else Vector2i(1280, 720))
 	DirAccess.make_dir_recursive_absolute(dir)
 	var e := EscenasRecorrido.armar(cual)
 	UrbanoBase.fecha_iso = String(e["fecha"])

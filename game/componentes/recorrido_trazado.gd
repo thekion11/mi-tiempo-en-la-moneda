@@ -11,7 +11,7 @@ extends RefCounted
 ## distancia a las líneas del Metro baja a 0,079 (0,049 con daltonismo), y el dueño pidió que se distingan «sí o sí».
 const GIRO_VUELTA := 115.0  # grados: un giro mayor en una estación es entrar y salir por la misma calle (un brazo)
 const LARGO_RUMBO := 0.008  # ~800 m en el plano 0..1 para medir el rumbo con que se llega o se sale de una estación
-const COLORES_JUGADOR: Array[Color] = [Color("#D24BC9"), Color("#00D681"), Color("#1F4BFF"), Color("#B8AD14"), Color("#B8146B"), Color("#5F00CC")]
+const COLORES_JUGADOR: Array[Color] = [Color("#D24BC9"), Color("#00D681"), Color("#FF7A1A"), Color("#B8AD14"), Color("#B8146B"), Color("#5F00CC")]
 
 ## Comunas del Gran Santiago dentro del mapa: centros aproximados, puestos a mano, solo para rotular (no son límites).
 const COMUNAS := [
@@ -125,20 +125,25 @@ static func separacion(camino: Array[Vector3], otras: Array[Vector3], cerca: flo
 		var j := i
 		while j < n and cuanto[j] > 0.0:
 			j += 1
-		for k in range(i, j):  # el lado de la mayoría de su vecindad (±8 puntos, ~400 m): cambia de lado solo en un cruce real
-			var voto := 0.0
-			for v in range(maxi(i, k - 8), mini(j, k + 9)):
-				voto += lado[v]
+		var voto := 0.0  # un solo lado para todo el tramo, el de la mayoría: cambiar de lado a medio tramo dibujaba una S
+		for v in range(i, j):
+			voto += lado[v]
+		for k in range(i, j):
 			tramo_lado[k] = (1.0 if voto >= 0.0 else -1.0) if j - i >= 8 else 0.0
 		i = j
 	var res: Array[Vector3] = []
 	for k in range(n):
 		var suma := 0.0
 		var m := 0
-		for j2 in range(maxi(0, k - 4), mini(n, k + 5)):
+		var nv := Vector3.ZERO  # la normal promediada (±6 puntos): en una curva cerrada no da vuelta de golpe
+		for j2 in range(maxi(0, k - 8), mini(n, k + 9)):
 			suma += tramo_lado[j2]
 			m += 1
-		res.append(normal[k] * clampf(suma / m * 1.6, -1.0, 1.0) * corrimiento)  # entra y sale en ~200 m, sin escalón
+			if absi(j2 - k) <= 6:
+				nv += normal[j2]
+		nv = nv.normalized() if nv.length() > 0.0001 else normal[k]
+		var u := clampf(absf(suma / m) * 1.4, 0.0, 1.0)
+		res.append(nv * signf(suma) * u * u * (3.0 - 2.0 * u) * corrimiento)  # entra y sale suave en ~400 m, sin escalón
 	return res
 
 

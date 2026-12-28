@@ -217,7 +217,8 @@ func _linea_quieta(linea: Dictionary, color: Color) -> Array[Vector3]:
 		est.append(_pos(p, 0.38))
 	_trazado_nodo.add_child(_discos(est, 0.42 * _lod, 0.12, grosor.material(Tema.CREMA, true)))  # hasta 0,44: bajo la línea nueva
 	if not pts.is_empty():
-		rotulos.append({"p": pts[pts.size() / 2], "texto": String(linea.get("nombre", "")), "tipo": "previa", "color": color, "visible": true})
+		rotulos.append({"p": pts[pts.size() / 2], "texto": String(linea.get("nombre", "")), "tipo": "previa", "color": color, "visible": true,
+				"cands": [0.5, 0.35, 0.65, 0.2, 0.8].map(func(x: float) -> Vector3: return pts[int(x * (pts.size() - 1))])})  # si el medio está ocupado
 	return pts
 
 
@@ -248,13 +249,7 @@ func _estaciones_de(linea: Dictionary, previas: Array) -> void:
 					combina.append({"texto": String(id).substr(1), "color": Color(String(l["color"]))})
 				elif l.is_empty():  # línea del jugador: su nombre sin «Línea» («Independencia»), para que la etiqueta no tape medio mapa
 					combina.append({"texto": String(id).trim_prefix("Línea ").trim_prefix("Linea "), "color": e.get("color", Tema.GRIS_CLARO)})
-		var vistos := {}
-		var unicas: Array = []
-		for c in combina:
-			if not vistos.has(c["texto"]):
-				vistos[c["texto"]] = true
-				unicas.append(c)
-		combina = unicas
+		combina = RecorridoPasillo.sin_repetir(combina)
 		var cerca := _punto_cercano(_pos(p))
 		var centro: Vector3 = cerca[0]
 		var extra := 0.0  # el aro de una combinación abarca las dos estaciones: centro entre ellas, radio hasta la otra
@@ -262,12 +257,12 @@ func _estaciones_de(linea: Dictionary, previas: Array) -> void:
 			var dp := _pos(destino)
 			centro = Vector3((centro.x + dp.x) * 0.5, centro.y, (centro.z + dp.z) * 0.5)
 			extra = Vector2(dp.x - cerca[0].x, dp.z - cerca[0].z).length() * 0.5
-		(est_pos if combina.is_empty() else comb_pos).append(centro + Vector3(0, 0.15, 0))
+		(est_pos if combina.is_empty() else comb_pos).append((cerca[0] as Vector3) + Vector3(0, 0.15, 0))  # el andén nuevo; la píldora lo une al otro
 		var nom := String(nombres[i]) if i < nombres.size() else "Estación %d" % (i + 1)
 		var r := {"p": centro, "texto": nom, "tipo": "estacion", "color": color_linea, "visible": false, "banos": banos, "combina": combina}
 		rotulos.append(r)
 		_estaciones_nuevas.append({"s": cerca[1], "rotulo": r, "i": est_pos.size() - 1 if combina.is_empty() else comb_pos.size() - 1, "comb": not combina.is_empty(),
-				"extra": extra})
+				"extra": extra, "a": cerca[0], "b": _pos(destino) if not destino.is_empty() else cerca[0]})
 	var nodo := _discos(est_pos, 0.62 * _lod, 0.3 * _lod, grosor.material(Tema.CREMA, true))
 	var nodo_c := _discos(comb_pos, 0.8 * _lod, 0.55 * _lod, grosor.material(Tema.CREMA, true))  # combinación: más grande y con borde más grueso
 	_trazado_nodo.add_child(nodo)
@@ -279,7 +274,10 @@ func _estaciones_de(linea: Dictionary, previas: Array) -> void:
 	for e in _estaciones_nuevas:
 		e["mm"] = nodo_c.multimesh if e["comb"] else nodo.multimesh
 		e["aro"] = aro_c.multimesh if e["comb"] else aro.multimesh
-		e["radio"] = (0.8 if e["comb"] else 0.62) + float(e["extra"])
+		e["radio"] = 0.8 if e["comb"] else 0.62
+		if e["comb"] and float(e["extra"]) > 0.05:  # con píldora, su andén redondo sobra (quedaba encima, como un ocho)
+			e["radio"] = 0.0
+			e["pasillo"] = RecorridoPasillo.armar(self, Vector3(e["a"].x, e["a"].y + 0.15, e["a"].z), e["b"], 0.62 * _lod, 0.14 * _lod, 0.47)
 		e["rotulo"]["radio"] = ((1.02 if e["comb"] else 0.74) + float(e["extra"])) * _lod  # radio del aro en el mundo: la etiqueta se pone fuera de él
 		e["alto"] = 0.45 if e["comb"] else 0.3
 
@@ -360,7 +358,7 @@ func ir_a(t: float) -> void:
 		mira = (c[1] as Vector3).lerp(_vista_final_mira, u)
 		giro = _mirar(c[0], c[1]).slerp(_mirar(_vista_final_pos, _vista_final_mira), u)
 		con_giro = true
-	var punta := 0.0 if _t < T_ENTRADA else minf(1.0, s + ADELANTE)  # la línea avanza un poco delante de la cámara
+	var punta := (_paradas[0] + ADELANTE) * smoothstep(0.55, 1.0, _t / T_ENTRADA) if _t < T_ENTRADA else minf(1.0, s + ADELANTE)  # crece al bajar; luego, delante de la cámara
 	var n := mini(_largos.bsearch(punta * _largos[-1]), _n_seg)
 	_segmentos.visible_instance_count = n
 	_uniones.visible_instance_count = mini(n + 1, _camino.size()) if punta > 0.0 else 0
@@ -368,18 +366,21 @@ func ir_a(t: float) -> void:
 		(r["nodo"] as Node3D).visible = punta + 0.001 >= float(r["s"]) and punta > 0.0
 	for e in _estaciones_nuevas:
 		var llego := punta > 0.0 and punta + 0.002 >= float(e["s"])
+		var crece := smoothstep(0.0, 1.0, (punta + 0.002 - float(e["s"])) / 0.012)  # el andén aparece creciendo, no de golpe
 		var i: int = e["i"]
 		var mm: MultiMesh = e["mm"]
 		var tr := mm.get_instance_transform(i)
 		var radio: float = e["radio"]
-		tr.basis = Basis().scaled(Vector3(radio, float(e["alto"]), radio) * _lod if llego else Vector3.ONE * 0.0001)  # oculta del todo hasta que llega la línea
+		tr.basis = Basis().scaled(Vector3(radio * crece, float(e["alto"]), radio * crece) * _lod if llego else Vector3.ONE * 0.0001)  # oculta del todo hasta que llega la línea
 		mm.set_instance_transform(i, tr)
 		var am: MultiMesh = e["aro"]
 		var ta := am.get_instance_transform(i)
-		var borde := 0.22 if bool(e["comb"]) else 0.12
-		ta.basis = Basis().scaled(Vector3(radio + borde, float(e["alto"]) - 0.04, radio + borde) * _lod if llego else Vector3.ONE * 0.0001)
+		var borde := 0.0 if e.has("pasillo") else (0.22 if bool(e["comb"]) else 0.12)
+		ta.basis = Basis().scaled(Vector3((radio + borde) * crece, float(e["alto"]) - 0.04, (radio + borde) * crece) * _lod if llego else Vector3.ONE * 0.0001)
 		am.set_instance_transform(i, ta)
 		e["rotulo"]["visible"] = llego
+		if e.has("pasillo"):
+			(e["pasillo"] as Node3D).visible = llego
 	var gf := grosor_final
 	var lejos := smoothstep(0.0, 1.0, (_t - T_SALIDA) / (T_TREN - T_SALIDA)) if _t >= T_SALIDA else 0.0
 	grosor.poner(lerpf(gf, 1.0, smoothstep(0.0, 1.0, _t / T_ENTRADA)) if _t < T_ENTRADA else lerpf(1.0, gf, lejos))  # de cerca, medidas reales; de lejos, se leen
@@ -399,23 +400,22 @@ static func _mirar(desde: Vector3, hacia: Vector3) -> Quaternion:
 
 func _mover_tren(cabeza: float, lejos: float) -> void:
 	## El tren va a la cabeza de la línea nueva; en la vista final se queda en el último andén, más grande para que se lea.
-	var g := grosor.actual
-	var escala := lerpf(1.0, _escala_tren, lejos)  # de cerca, del largo real
-	var l := maxf(_largos[-1], 0.001)
+	var g := grosor.actual; var escala := lerpf(1.0, _escala_tren, lejos); var l := maxf(_largos[-1], 0.001)  # de cerca, del largo real
 	var largo := RecorridoVehiculo.largo_coche(tipo) * g * escala / l  # fracción del recorrido que ocupa un coche
 	var ultima: float = 1.0 if _estaciones_nuevas.is_empty() else _estaciones_nuevas.reduce(func(m: float, e: Dictionary) -> float: return maxf(m, float(e["s"])), 0.0)
 	var primero := cabeza if cabeza < 1.0 else maxf(ultima - (1.3 * g) / l - largo * 0.5, largo * _tren.size())  # antes del aro de la última
 	for k in range(_tren.size()):
 		var v := _tren[k]
 		var f := primero - largo * k
-		v.visible = _t >= T_ENTRADA and f >= 0.0
+		var nace := smoothstep(T_ENTRADA * 0.75, T_ENTRADA, _t)  # el tren aparece creciendo al terminar la bajada
+		v.visible = nace > 0.0 and f >= 0.0
 		if v.visible:
 			var a := _en(f)
 			var b := _en(f + 0.004)
 			if a.distance_to(b) > 0.001:
 				var sobre := Vector3(0, ANCHO_NUEVA * g * ANCHO_TREN * 0.5 + 0.1, 0)
 				v.look_at_from_position(a + sobre, b + sobre, Vector3.UP)
-				v.scale = Vector3(g / grosor_final, g / grosor_final, g * escala / (grosor_final * _escala_tren))  # se armó con el tamaño de lejos
+				v.scale = Vector3(g / grosor_final, g / grosor_final, g * escala / (grosor_final * _escala_tren)) * maxf(nace, 0.01)  # se armó con el tamaño de lejos
 
 
 func empezar() -> void:

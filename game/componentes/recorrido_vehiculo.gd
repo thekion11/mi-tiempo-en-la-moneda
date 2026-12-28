@@ -39,13 +39,15 @@ static func armar(padre: Node3D, tipo: String, color: Color, escala: float, mat:
 	var h := w * float(f["alto"]) / float(f["ancho"]) * 0.6
 	var l := float(f["largo"]) * escala
 	for k in range(int(f["coches"])):
-		var coche := _caja(Vector3(w, h, l), mat.call(color.lightened(0.72)))  # techo claro: se lee sobre su propia línea, que va debajo
+		var coche := _caja(Vector3(w, h, l), mat.call(Tema.TINTA))  # techo oscuro: un tren macizo sobre su línea, que asoma a los lados
 		if tipo in ["tren", "bus"]:
 			coche.add_child(_caja(Vector3(w * 1.04, h * 0.42, l * 0.98), mat.call(color), Vector3(0, -h * 0.29, 0)))
 		else:
 			coche.add_child(_caja(Vector3(w * 1.04, h * 0.23, l * 0.96), mat.call(color), Vector3(0, -h * 0.17, 0)))
 		coche.add_child(_caja(Vector3(w * 1.04, h * 0.26, l * 0.84), mat.call(Tema.CREMA), Vector3(0, h * 0.2, 0)))  # ventanas
-		coche.add_child(_caja(Vector3(w * 0.4, h * 0.1, l * 0.9), mat.call(color), Vector3(0, h * 0.52, 0)))  # franja en el techo: se ve desde arriba
+		coche.add_child(_caja(Vector3(w * 0.34, h * 0.1, l * 0.86), mat.call(Tema.CREMA), Vector3(0, h * 0.52, 0)))  # franja clara en el techo
+		if k == 0:  # el frente del primer coche, claro y ancho: se lee hacia dónde va
+			coche.add_child(_caja(Vector3(w * 0.8, h * 0.12, l * 0.1), mat.call(Tema.CREMA), Vector3(0, h * 0.53, -l * 0.44)))
 		if tipo == "tranvia":
 			coche.add_child(_caja(Vector3(w * 0.1, h * 0.35, l * 0.3), mat.call(Tema.TINTA), Vector3(0, h * 0.65, 0)))
 		coche.visible = false
