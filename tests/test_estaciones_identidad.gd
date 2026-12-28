@@ -85,6 +85,8 @@ func _abrir(d: Dictionary) -> void:
 	var p := es.prever("P1:0", "c:biblioteca")
 	es.decidir("P1:0", "c:biblioteca")
 	_check(is_equal_approx(m.estado.ind("fiscal"), 50.0 - 0.45) and absf(_region(m) - 50.0 - float(p["ap"])) < 0.02 and float(p["ap"]) > 0.0, "en una estación que ya funciona cuesta más y se nota de inmediato (%.3f y %.3f)" % [_region(m) - 50.0, p["ap"]])
+	es.decidir("P1:0", "c:quiosco")
+	_check(is_zero_approx(float(es.prever("P1:0", "c:biblioteca")["ap"])), "quitar y volver a poner no se celebra dos veces")
 
 
 func _semana(d: Dictionary) -> void:

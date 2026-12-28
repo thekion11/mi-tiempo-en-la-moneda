@@ -252,6 +252,8 @@ func _poner(v: VBoxContainer, parte: String, id: String, todas: bool = false) ->
 		nota.append(Idioma.t("Con toda la línea, deja cerca de %s de caja al año.") % Tema.dec(float(op["ingreso"]) * float(motor.mod.metro.cfg()["reglas"]["semanas_anio"]), 1))
 	if int(p["abiertas"]) > 0:
 		nota.append(Idioma.t("Cuesta más porque la estación ya funciona."))
+	if nota.is_empty():  # cambia uno por otro que gusta igual
+		nota.append(Idioma.t("Cambia el que ya está. No suma aprobación de nuevo."))
 	v.add_child(Tema.etiqueta(" ".join(nota), 11, Tema.GRIS_CLARO))
 
 

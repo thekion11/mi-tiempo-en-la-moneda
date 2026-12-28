@@ -21519,3 +21519,6 @@ msgstr "Riders, frequency, trains and what the stations of each line are like."
 
 msgid "Aprobación en su región: %s en total, a medida que abran."
 msgstr "Approval in its region: %s in all, as they open."
+
+msgid "Cambia el que ya está. No suma aprobación de nuevo."
+msgstr "Replaces the current one. It does not add approval again."

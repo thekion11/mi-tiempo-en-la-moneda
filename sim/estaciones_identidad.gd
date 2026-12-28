@@ -7,7 +7,7 @@ extends RefCounted
 ## Para dibujarlas (la inauguración, las fichas): de_estacion(línea, índice) y de_linea(línea) dicen nombre, mural, comercio, acceso y la marca
 ## que dejó un imprevisto de la obra. Datos: data/estaciones_identidad.json (leyes › estaciones_identidad). Decisiones: entradas «ext» (módulo
 ## «estaciones»; a: «P1:2» una estación o «P1» todas las que no lo tienen; b: «m:barrio»). Sin azar. Estado: estado.extra["estaciones"] =
-## {id de línea: {e: {índice: {m, c, a}}, ab: cuántas estaciones ya abrieron}}.
+## {id de línea: {e: {índice: {m, c, a}}, ab: cuántas estaciones ya abrieron, g: {«índice:parte»: lo más que ya se celebró ahí, si se cambió}}}.
 
 const MODULO := "estaciones"
 const _NADA := {}
@@ -133,6 +133,12 @@ func faltan(lin: String, parte: String) -> Array[int]:
 	return res
 
 
+func _celebrado(lin: String, i: int, parte: String) -> float:
+	## Aprobación que esa parte de la estación ya dio (o dará al abrir): cambiarla por otra solo celebra lo que la supere.
+	var ya := float(opcion(parte, String(elegido(lin, i).get(parte, ""))).get("ap", 0.0))
+	return maxf(ya, float(estado().get(lin, _NADA).get("g", _NADA).get("%d:%s" % [i, parte], 0.0)))
+
+
 func prever(donde: String, que: String) -> Dictionary:
 	## Lo que pasa si pones `que` («m:barrio») en `donde` («P1:2», o «P1»: todas las que no tienen esa parte): {puede, razon, caja (negativo),
 	## ap: aprobación en la región (al abrir o ahora si ya funciona), estaciones: [índices], abiertas: cuántas de ellas ya funcionan}.
@@ -154,8 +160,7 @@ func prever(donde: String, que: String) -> Dictionary:
 		var ya := i < abiertas
 		res["abiertas"] += 1 if ya else 0
 		res["caja"] += float(op["caja"]) * (float(tarde["caja"]) if ya else 1.0)
-		var gana := float(op["ap"]) - float(opcion(q[0], String(elegido(p[0], i).get(q[0], ""))).get("ap", 0.0))  # cambiar un mural por otro no se celebra dos veces
-		res["ap"] += maxf(0.0, gana) / float(n) * (float(tarde["ap"]) if ya else 1.0) * _m.fx.rendimiento()
+		res["ap"] += maxf(0.0, float(op["ap"]) - _celebrado(p[0], i, q[0])) / float(n) * (float(tarde["ap"]) if ya else 1.0) * _m.fx.rendimiento()
 	res["estaciones"] = cuales
 	if cuales.is_empty():
 		return res
@@ -194,7 +199,12 @@ func _aplicar(donde: String, que: String, p: Dictionary) -> void:
 	var ahora := 0.0
 	for i: int in p["estaciones"]:
 		if i < int(s["ab"]):  # ya funciona: se celebra ahora, y menos
-			ahora += maxf(0.0, float(opcion(parte, que.get_slice(":", 1))["ap"]) - float(opcion(parte, String(elegido(lin, i).get(parte, ""))).get("ap", 0.0)))
+			var antes := _celebrado(lin, i, parte)
+			ahora += maxf(0.0, float(opcion(parte, que.get_slice(":", 1))["ap"]) - antes)
+			if antes > float(opcion(parte, que.get_slice(":", 1))["ap"]):  # baja: se recuerda, para no celebrar de nuevo si vuelve
+				if not s.has("g"):
+					s["g"] = {}
+				s["g"]["%d:%s" % [i, parte]] = antes
 		if not (s["e"] as Dictionary).has(str(i)):
 			s["e"][str(i)] = {}
 		s["e"][str(i)][parte] = que.get_slice(":", 1)
