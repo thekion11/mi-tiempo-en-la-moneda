@@ -135,7 +135,7 @@ func _promesas(d: Dictionary) -> void:
 	for i in range(3):
 		m.estado.turno_actual += 1
 		im.amanecer()
-	_check(int(ob["pausa"]) == 14 and String(PanelImprevisto.linea(m)["texto"]).contains("Nadie respondió") and String(PanelImprevisto.linea(m)["texto"]).contains("17 semanas"), "la asistente cuenta que decidió el equipo, con la espera (%s)" % [PanelImprevisto.linea(m)])
+	_check(int(ob["pausa"]) == 14 and String(PanelImprevisto.linea(m).get("texto", "")).contains("Nadie respondió") and String(PanelImprevisto.linea(m).get("texto", "")).contains("17 semanas"), "la asistente cuenta que decidió el equipo, con la espera (%s)" % [PanelImprevisto.linea(m)])
 	var t := _obras(d, 4)  # la cuarta es el tren a Valparaíso: opina el barrio de Santiago
 	for reg in t.estado.aprobacion_regional:
 		t.estado.aprobacion_regional[reg] = 50.0

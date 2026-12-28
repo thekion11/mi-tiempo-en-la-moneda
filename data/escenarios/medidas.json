@@ -21,13 +21,13 @@
       "nivel": "facil"
     },
     "presidente_sin_mayoria": {
-      "aprobacion": 66.0,
+      "aprobacion": 64.0,
       "leyes_pct": 71.0,
       "nivel": "facil"
     },
     "regiones_primero": {
       "aprobacion": 64.0,
-      "leyes_pct": 76.0,
+      "leyes_pct": 75.0,
       "nivel": "facil"
     },
     "sin_el_centro": {
@@ -290,7 +290,7 @@
       "nivel": "facil"
     },
     "gob_presidencia_2006": {
-      "aprobacion": 74,
+      "aprobacion": 69,
       "nivel": "facil"
     },
     "gob_presidencia_2010": {
@@ -310,7 +310,7 @@
       "nivel": "facil"
     },
     "gob_presidencia_2026": {
-      "aprobacion": 56,
+      "aprobacion": 57,
       "nivel": "facil"
     },
     "gob_prieto_1831": {
