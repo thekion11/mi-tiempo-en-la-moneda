@@ -23,7 +23,9 @@ func _fin(datos: Dictionary, caja: float, fees: float, aprob: float) -> MotorTur
 		e.aprobacion_regional[id] = aprob
 	e.indicadores["aprobacion"] = aprob
 	e.indicadores["fiscal"] = caja
-	m.mod.fondo._st()["monto"] = fees
+	var st: Dictionary = (e.extra.get("fees", {}) as Dictionary).duplicate()
+	st["monto"] = fees
+	e.extra["fees"] = st
 	e.registro_acciones.clear()
 	e.resultado_final = {"motivo": "fin_mandato", "puntaje": 0}
 	return m
@@ -40,6 +42,22 @@ func _init() -> void:
 	var sin := LogrosCarrera.cumplidos(Desenlaces.resumen(_fin(datos, 30.0, 0.0, 65.0)), leyes)
 	for id in ["planilla_impecable", "cuadratura_del_circulo", "caja_de_acero"]:
 		_check(not sin.has(id), "con caja 30 y el FEES vacío no se logra %s" % id)
+	# 2b) partida corta o un periodo que no terminó el mandato: ni se logran ni cuentan como progreso (repaso 28-dic: en una partida corta bastaba no gastar)
+	var corta := _fin(datos, 30.0, 75.0, 65.0)
+	corta.estado.turno_actual = 53
+	var rc := Desenlaces.resumen(corta)
+	var con_c := LogrosCarrera.cumplidos(rc, leyes)
+	for id in ["planilla_impecable", "cuadratura_del_circulo", "caja_de_acero"]:
+		_check(not con_c.has(id), "en una partida corta (53 semanas) no se logra %s" % id)
+	_check(not LogrosCarrera.mejores({}, rc, leyes).has("ahorro"), "una partida corta no cuenta como progreso de «Caja de acero»")
+	var der := _fin(datos, 59.0, 0.0, 40.0)
+	der.estado.etapa = "derrota_electoral"
+	der.estado.resultado_final = {"motivo": "derrota_electoral", "puntaje": 0}
+	_check(not LogrosCarrera.mejores({}, Desenlaces.resumen(der), leyes).has("ahorro"), "perder la elección no cuenta como progreso de «Caja de acero»")
+	_check(float(LogrosCarrera.mejores({}, r, leyes).get("ahorro", 0.0)) == 105.0, "un mandato completo sí cuenta como progreso (105)")
+	for l in LogrosCarrera.catalogo(leyes):
+		if String(l["id"]) == "caja_de_acero":
+			_check(LogrosCarrera.meta(l).get("campo", "") == "ahorro", "«Caja de acero» sigue mostrando su progreso de ahorro (%s)" % LogrosCarrera.meta(l))
 	# 3) la regla de ahorro deja la caja cerca de su umbral: ningún logro puede pedir una caja muy por encima
 	var umbral := float(leyes["exigencia"]["fiscal"]["ahorro"]["umbral"])
 	for l in LogrosCarrera.catalogo(leyes):
@@ -47,7 +65,7 @@ func _init() -> void:
 		_check(float(req.get("fiscal_min", 0.0)) <= umbral + 15.0, "%s no pide una caja que la regla de ahorro no deja alcanzar (%s)" % [l["id"], req.get("fiscal_min")])
 	# 4) «Caja de acero» pide dejar más ahorro del que trae un gobierno al empezar
 	var ini := AyudaV2.gobierno(datos, 52)
-	var al_empezar := ini.estado.ind("fiscal") + float(ini.mod.fondo._st()["monto"])
+	var al_empezar := ini.estado.ind("fiscal") + ini.mod.fondo.monto()
 	var acero := 0.0
 	for l in LogrosCarrera.catalogo(leyes):
 		if String(l["id"]) == "caja_de_acero":
