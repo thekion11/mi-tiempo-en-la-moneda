@@ -215,10 +215,13 @@ func _nombres_calles(d: Dictionary) -> void:
 
 
 func alta_calidad() -> void:
-	## Para grabar o para equipos que alcanzan: suavizado 4× (el juego usa 2×). En el juego, VigiaCalidad baja el suavizado sola si
-	## el teléfono no sostiene 45 cuadros por segundo. Las sombras y el FXAA se probaron y se descartaron: con el renderizador de
+	## Para grabar: suavizado 4× fijo. En el juego va 2× y VigiaCalidad lo apaga si el teléfono no sostiene 45 cuadros por
+	## segundo. Las sombras y el FXAA se probaron y se descartaron: con el renderizador de
 	## compatibilidad lavaban los colores y borraban las calles.
 	_vp.msaa_3d = Viewport.MSAA_4X
+	for c in get_children():  # sin el vigía: al grabar cuadro a cuadro los FPS son bajos y apagaba el suavizado a los 2 s
+		if c is VigiaCalidad:
+			c.queue_free()
 
 
 func _linea_metro(id: String) -> Dictionary:
