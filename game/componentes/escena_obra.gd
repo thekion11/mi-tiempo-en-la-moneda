@@ -5,7 +5,7 @@ extends Control
 
 const ALTO := 104.0
 const BAJO_TIERRA := ["vasijas", "muro", "napa"]
-const ROPA := ["#D9534F", "#3C78A8", "#E3B341", "#5C8A5C", "#8C6BB1", "#D9D4C5"]
+const ROPA := ["#D9534F", "#3C78A8", "#E3B341", "#5C8A5C", "#7A4E57", "#D9D4C5"]
 const PIEL := ["#8D5A3B", "#C68E64", "#E8B98F"]
 
 var id := ""
@@ -76,7 +76,7 @@ func _casas(w: float, suelo: float, alto: float, noche: bool) -> void:
 	for k in range(int(w / 30.0) + 1):
 		var a := alto * (0.55 + 0.45 * float(Huella.fnv32("%s%d" % [id, k]) % 10) / 10.0)
 		var r := Rect2(float(k) * 30.0, suelo - a, 27.0, a)
-		draw_rect(r, Color("#24304A") if noche else [Color("#C9B79C"), Color("#B5C4C1"), Color("#D3A58C"), Color("#BFC9D6")][k % 4])
+		draw_rect(r, Color("#24304A") if noche else [Color("#C9B79C"), Color("#B5C4C1"), Color("#D6AE96"), Color("#BFC9D6")][k % 4])
 		for v in range(int(a / 11.0)):
 			for c in range(2):
 				draw_rect(Rect2(r.position + Vector2(5.0 + 11.0 * c, 4.0 + 11.0 * v), Vector2(6, 5)), Color("#FFE39A") if noche and (k + v + c) % 3 != 0 else Color(0.2, 0.28, 0.36, 0.7))
@@ -278,7 +278,7 @@ func _calle(w: float, suelo: float, noche: bool) -> void:
 			draw_line(r.position + Vector2(r.size.x * 0.5, -6), r.position + Vector2(r.size.x * 0.5, -26), Color("#5A6066"), 2.0)
 			draw_rect(Rect2(r.position + Vector2(r.size.x * 0.5, -26), Vector2(16, 5)), Color.WHITE)
 			draw_rect(Rect2(r.position + Vector2(r.size.x * 0.5, -21), Vector2(16, 5)), Tema.ROJO)
-			draw_rect(Rect2(r.position + Vector2(r.size.x * 0.5, -26), Vector2(5, 5)), Color("#2F5DA8"))
+			draw_rect(Rect2(r.position + Vector2(r.size.x * 0.5, -26), Vector2(5, 5)), Color("#2B5F8C"))
 			_excavadora(Vector2(w * 0.24, suelo))
 			for k in range(9 if not final.begins_with("bien") else 0):  # polvo
 				draw_circle(Vector2(w * (0.36 + 0.03 * float(k)), suelo - 8.0 - fmod(_t * 7.0 + float(k) * 5.0, 26.0)), 5.0 + float(k % 3), Color(0.72, 0.62, 0.48, 0.35))
@@ -289,7 +289,7 @@ func _calle(w: float, suelo: float, noche: bool) -> void:
 			var partido := final == "bien2"
 			for k in range(8):
 				var pn := Rect2(r.position.x + r.size.x * float(k) / 8.0, r.position.y + (float(k % 3) * 5.0 if partido else 0.0), r.size.x / 8.0 - (4.0 if partido else 0.0), 34)
-				draw_rect(pn, [Color("#F2994A"), Color("#E3B341"), Color("#5FA8A0"), Color("#C86B85")][k % 4])
+				draw_rect(pn, [Color("#F2994A"), Color("#E3B341"), Color("#5FA8A0"), Color("#C4706A")][k % 4])
 				draw_circle(pn.position + Vector2(pn.size.x * 0.5, 13), 6.0, Color(String(PIEL[k % 3])))
 				draw_rect(Rect2(pn.position + Vector2(pn.size.x * 0.5 - 7.0, 19), Vector2(14, 9)), Color(String(ROPA[(k + 2) % 6])))
 			if not partido:
