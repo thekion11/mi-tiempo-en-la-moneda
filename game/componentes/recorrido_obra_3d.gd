@@ -108,7 +108,7 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 		indice_prin.append(base.size())
 		base.append(a)
 	var sep := (ANCHO_EXISTENTE + ANCHO_NUEVA) * grosor_final  # separada también de lejos, donde las líneas se ensanchan
-	var corr := RecorridoTrazado.separacion(base, otras, sep * 0.8, sep * 0.72)  # con el ancho de lejos: en la vista final no se tocan
+	var corr := RecorridoTrazado.separacion(base, otras, sep * 0.9, sep * 0.72)  # con el ancho de lejos: en la vista final no se tocan
 	_camino.clear()
 	_largos.clear()
 	var acum := 0.0
@@ -384,7 +384,7 @@ func ir_a(t: float) -> void:
 			(e["pasillo"] as Node3D).visible = llego
 	var lejos := smoothstep(0.0, 1.0, (_t - T_SALIDA) / (T_TREN - T_SALIDA)) if _t >= T_SALIDA else 0.0
 	grosor.poner(lerpf(grosor_final, 1.0, smoothstep(0.0, 1.0, _t / T_ENTRADA)) if _t < T_ENTRADA else lerpf(1.0, grosor_final, lejos))  # de cerca, medidas reales; de lejos, se leen
-	grosor.resaltar(lejos, 0.5, 1.35)  # en la vista final la línea nueva destaca sobre las demás
+	grosor.resaltar(lejos, 0.55, 1.25)  # en la vista final la línea nueva destaca sobre las demás
 	vista_quieta = _t >= T_TREN
 	_mover_tren(s if _t < T_SALIDA else 1.0, lejos)
 	mostrar_ficha = _t >= T_SALIDA + 0.04

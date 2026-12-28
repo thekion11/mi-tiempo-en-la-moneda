@@ -7,6 +7,7 @@ extends ComiteMapa3D
 const ANCHO_NUEVA := 0.42
 const ANCHO_EXISTENTE := 0.45
 const ALTO_EXISTENTE := 0.2  # líneas existentes sobre las calles (hasta 0,07) sin tocarlas: a 0,12 las calles las atravesaban
+const BAJA_RELIEVE := 1.0  # unidades bajo las calles y líneas (que siguen el alto exacto de cada punto)
 const CERRO_SUAVE_M := 900.0  # metros sobre el mar desde los que el relieve se aplana (los cerros de la ciudad quedan enteros)
 const APLANA_CORDILLERA := 0.1
 var rotulos: Array[Dictionary] = []  # {p: Vector3, texto, tipo: estacion|linea|previa|comuna|calle|existente|lugar, color, visible, banos, combina}
@@ -102,6 +103,7 @@ func _relieve() -> MeshInstance3D:
 		c[i] = Tema.CREMA.lerp(Tema.BORDE_CLARO, 0.7 * clampf((alto_m - 650.0) / 600.0, 0.0, 1.0))  # cerros apenas beige: sin la mancha café de la cordillera
 		if v[i].y > techo:  # la cordillera sube suave: a todo su alto era un muro con una sombra dura en el borde del mapa
 			v[i].y = techo + (v[i].y - techo) * APLANA_CORDILLERA
+		v[i].y -= BAJA_RELIEVE  # la malla es más gruesa que el alto de cada punto: junto al Mapocho tapaba calles y líneas de cerca
 	arr[Mesh.ARRAY_VERTEX] = v
 	arr[Mesh.ARRAY_COLOR] = c
 	var m := ArrayMesh.new()
