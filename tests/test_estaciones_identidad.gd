@@ -82,10 +82,12 @@ func _abrir(d: Dictionary) -> void:
 	_check(es.de_linea("P1").all(func(e: Dictionary) -> bool: return bool(e["abierta"])), "todas funcionan")
 	m.estado.indicadores["fiscal"] = 50.0
 	m.estado.indicadores["aprobacion"] = 50.0
-	m.estado.aprobacion_regional["metropolitana"] = 50.0
+	for reg in m.estado.aprobacion_regional:
+		m.estado.aprobacion_regional[reg] = 50.0
 	var p := es.prever("P1:0", "c:biblioteca")
 	es.decidir("P1:0", "c:biblioteca")
 	_check(is_equal_approx(m.estado.ind("fiscal"), 50.0 - 0.48) and absf(_region(m) - 50.0 - float(p["ap"])) < 0.02 and float(p["ap"]) > 0.0, "en una estación que ya funciona cuesta más y se nota de inmediato (%.3f y %.3f)" % [_region(m) - 50.0, p["ap"]])
+	_check(_region(m) - 50.0 > 3.0 * (float(m.estado.aprobacion_regional["magallanes"]) - 50.0), "se celebra en su región, no en todo Chile")
 	es.decidir("P1:0", "c:quiosco")
 	_check(is_zero_approx(float(es.prever("P1:0", "c:biblioteca")["ap"])), "quitar y volver a poner no se celebra dos veces")
 
@@ -170,7 +172,7 @@ func _promesas(d: Dictionary) -> void:
 	while not o.mod.metro.funciona("P1"):
 		AyudaRed.avanzar(o, 1)
 	var n := o.mod.metro.estaciones_abiertas("P1")
-	_check(n < 5 and is_equal_approx(float(o.mod.estaciones.aporta("P1")["ap"]), 0.025 / float(n)), "solo aportan las estaciones abiertas (%d)" % n)
+	_check(n < 5 and is_equal_approx(float(o.mod.estaciones.aporta("P1")["ap"]), 0.025 / float(n)) and is_equal_approx(float(o.mod.estaciones.aporta("P1")["atrae"]), 0.01 / float(n)), "solo aportan las estaciones abiertas (%d)" % n)
 	o.estado.extra["imprevistos"] = {"o": {}, "act": {}, "h": [{"id": "vasijas", "ob": "x", "lin": "P1", "est": 1, "op": 0, "bien": true, "c": 1, "sem": 3, "s": 12, "ap": 0.3, "v": 2}]}
 	_check(o.mod.estaciones.de_estacion("P1", 1)["marca"] == "vasijas" and String(o.mod.estaciones.de_estacion("P1", 1)["marca_texto"]).contains("Vitrina") and o.mod.estaciones.de_estacion("P1", 2)["marca"] == "", "la estación muestra lo que dejó su obra")
 	o.estado.etapa = "campana"
