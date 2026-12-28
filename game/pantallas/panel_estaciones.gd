@@ -263,10 +263,11 @@ func _poner(v: VBoxContainer, parte: String, id: String, todas: bool = false) ->
 		va.append(Idioma.t("%s de aprobación") % Tema.dec(float(menos["ap"]), 2) + donde_suya)
 	if float(menos["caja"]) >= 0.01:
 		va.append(Idioma.t("%s de caja") % Tema.dec(float(menos["caja"]), 2))
-	if not va.is_empty():
-		nota.append(Idioma.t("Con el cambio, la línea deja de ganar cerca de %s al año.") % Idioma.t(" y ").join(va))
 	if float(menos["atrae"]) >= 0.0005:
-		nota.append(Idioma.t("También pierde un %s %% de sus viajes.") % Tema.dec(float(menos["atrae"]) * 100.0, 1))
+		va.append(Idioma.t("un %s %% de sus viajes") % Tema.dec(float(menos["atrae"]) * 100.0, 1))
+	if not va.is_empty():
+		var completa := motor.mod.metro.funciona(lin) and motor.mod.metro.estaciones_abiertas(lin) >= _n()
+		nota.append((Idioma.t("Con el cambio, la línea pierde al año cerca de: %s.") if completa else Idioma.t("Con el cambio, cuando la línea esté completa perderá al año cerca de: %s.")) % ", ".join(va))
 	var anio := motor.mod.estaciones.al_anio(lin, parte, id)
 	var deja: Array[String] = []
 	if float(anio["ap"]) >= 0.05:

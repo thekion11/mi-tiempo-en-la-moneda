@@ -183,6 +183,12 @@ func _promesas(d: Dictionary) -> void:
 	_check(int(parte["abiertas"]) == n and is_equal_approx(float(parte["caja"]), -0.15 * (float(5 - n) + 1.6 * float(n))) and float(parte["ahora"]) > 0.0 and float(parte["ahora"]) < float(parte["ap"]) * 0.7,
 			"con el primer tramo abierto solo cuesta más donde ya funciona (%s)" % parte)
 	_check(_mirar(o, 0, "m_mar").contains("%d ya funcionan y cuestan más" % n) and _mirar(o, 0, "m_mar").contains("a medida que abran las demás"), "y la pantalla lo explica (%s)" % _mirar(o, 0, "m_mar"))
+	_check(absf(float(o.mod.estaciones.pierde_al_anio("P1", 0, "c", "quiosco")["ap"]) - 0.156) < 0.01 and _mirar(o, 0, "c_quiosco").contains("cuando la línea esté completa perderá al año cerca de: 0,16 de aprobación"),
+			"con el primer tramo, lo que se pierde se cuenta con la línea completa y se dice (%s)" % _mirar(o, 0, "c_quiosco"))
+	for i in range(n - 1):
+		_cincuenta(o)
+		o.mod.estaciones.decidir("P1:%d" % i, "m:mar")
+	_check(_mirar(o, 0, "m_mar").contains("Una ya funciona y cuesta más."), "una sola abierta, en singular (%s)" % _mirar(o, 0, "m_mar"))
 	_check(absf(float(o.mod.estaciones.al_anio("P1", "c", "cafe")["caja"]) - 0.83) < 0.03, "el año se promete con la línea completa")
 	_check(n < 5 and is_equal_approx(float(o.mod.estaciones.aporta("P1")["ap"]), 0.025 / float(n)) and is_equal_approx(float(o.mod.estaciones.aporta("P1")["atrae"]), 0.01 / float(n)), "solo aportan las estaciones abiertas (%d)" % n)
 	o.estado.extra["imprevistos"] = {"o": {}, "act": {}, "h": [{"id": "vasijas", "ob": "x", "lin": "P1", "est": 1, "op": 0, "bien": true, "c": 1, "sem": 3, "s": 12, "ap": 0.3, "v": 2}]}
@@ -216,8 +222,8 @@ func _un_anio(d: Dictionary, k: int, antes: Array, luego: String, reg: String) -
 
 func _cambios(d: Dictionary) -> void:
 	## Cambiar una estación: lo que la pantalla dice que se deja de ganar es lo que falta al año, con la línea pareja o mezclada.
-	for x: Array in [[["P1 c:biblioteca"], "quiosco", "0,16 de aprobación al año"], [["P1:0 c:biblioteca"], "quiosco", "0,16 de aprobación al año"],
-			[["P1:0 c:biblioteca", "P1 c:cafe"], "quiosco", "0,16 de aprobación al año"], [["P1 c:cafe"], "biblioteca", "0,17 de caja al año"]]:
+	for x: Array in [[["P1 c:biblioteca"], "quiosco", "0,16 de aprobación"], [["P1:0 c:biblioteca"], "quiosco", "0,16 de aprobación"],
+			[["P1:0 c:biblioteca", "P1 c:cafe"], "quiosco", "0,16 de aprobación"], [["P1 c:cafe"], "biblioteca", "0,17 de caja"]]:
 		var m := AyudaRed.con_lineas(d, 6, 1, 60, 210)
 		for y: String in x[0]:
 			_cincuenta(m)
@@ -226,7 +232,7 @@ func _cambios(d: Dictionary) -> void:
 		var a := _un_anio(d, 1, x[0], "", "metropolitana")
 		var b := _un_anio(d, 1, x[0], "P1:0 c:" + String(x[1]), "metropolitana")
 		var t := _mirar(m, 0, "c_" + String(x[1]))
-		_check(t.contains("deja de ganar cerca de " + String(x[2])), "%s: la pantalla dice lo que se deja de ganar (%s)" % [x, t])
+		_check(t.contains("la línea pierde al año cerca de: " + String(x[2])), "%s: la pantalla dice lo que se deja de ganar (%s)" % [x, t])
 		_check(t.contains("0,2 % de sus viajes") == (String(x[1]) == "quiosco"), "%s: y los viajes (%s)" % [x, t])
 		_check(absf(maxf(0.0, a[0] - b[0]) - float(dice["caja"])) < 0.02 and absf(maxf(0.0, a[1] - b[1]) - float(dice["ap"])) < 0.02,
 				"%s: es lo que falta al año (%s, %s y %s)" % [x, a, b, dice])

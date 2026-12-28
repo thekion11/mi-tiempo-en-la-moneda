@@ -21538,11 +21538,14 @@ msgstr "%d are already running and cost more."
 msgid "%s de caja"
 msgstr "%s of treasury"
 
-msgid "Con el cambio, la línea deja de ganar cerca de %s al año."
-msgstr "With this change, the line stops earning about %s a year."
+msgid "Con el cambio, la línea pierde al año cerca de: %s."
+msgstr "With this change, the line loses about this much a year: %s."
 
-msgid "También pierde un %s %% de sus viajes."
-msgstr "It also loses %s%% of its trips."
+msgid "Con el cambio, cuando la línea esté completa perderá al año cerca de: %s."
+msgstr "With this change, once the whole line is open it will lose about this much a year: %s."
+
+msgid "un %s %% de sus viajes"
+msgstr "%s%% of its trips"
 
 msgid "En la que falta · %s de caja"
 msgstr "In the one still without · %s of treasury"
