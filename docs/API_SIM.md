@@ -44,7 +44,7 @@
 - `static simplificar(pts: PackedVector2Array, tol: float) -> PackedVector2Array` — Douglas-Peucker: quita los puntos a menos de `tol` de la recta entre los que quedan.
 - `recorrido(ps: PackedVector2Array, modo: String) -> Dictionary` — Une las estaciones en orden: {tramos: [puntos por tramo], pts, km, km_tramos, expro, derechos: cuántos tramos no van por calles}.
 - `analizar(ps: PackedVector2Array, modo: String, la_red: Dictionary, propia: String = "") -> Dictionary` — Todo lo que se puede saber de la línea antes de aprobarla. `propia`: la línea que se amplía (no cuenta como combinación ni superposición).
-- `sube_cerro(a: Dictionary) -> bool` — ¿Pasa por arriba de un cerro un tipo que va en la superficie?
+- `sube_cerro(a: Dictionary) -> bool` — ¿Pasa por arriba de un cerro un tipo que va en la superficie, o deja ahí una estación (desde donde otra línea o una ampliación seguiría)?
 - `juicio(a: Dictionary) -> Dictionary` — Nota de 1 a 7 y las observaciones, de la más urgente a la menos: {nota, usd_viaje, obs: [{clave, tono, …}]}. `a`: analizar() ya con el
 - `referencia(modo: String) -> Dictionary` — La obra real con que se compara el costo por km de ese modo; el viaducto, con el metro subterráneo.
 
@@ -2718,6 +2718,8 @@
 
 ## `RedCalles` (`sim/red_calles.gd`)
 
+- `en_cerro(q: Vector2) -> bool` — ¿Es ladera de un cerro (San Cristóbal, Renca, la precordillera) sin una calle cerca, ni siquiera chica?
+- `metros_en_cerro(muestras: PackedVector2Array, paso_m: float) -> float` — Metros de un recorrido, visto en puntos cada `paso_m`, que van por ahí.
 - `km(a: Vector2, b: Vector2) -> float` — Distancia en km entre dos puntos del plano.
 - `cercanos(p: Vector2, radio_km: float, cuantos: int) -> Array` — Los cruces más cercanos al punto, hasta ese radio: [[km, cruce], …].
 - `ruta(a: Vector2, b: Vector2, ac: Dictionary, por_clase: Array, tope: float) -> Dictionary` — Camino por las calles entre dos puntos: {pts: puntos intermedios, km: [km por clase de calle; el último, por manzanas]}; {} si su peso

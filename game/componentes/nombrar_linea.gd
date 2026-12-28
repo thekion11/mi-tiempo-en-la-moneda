@@ -27,12 +27,11 @@ static func crear(p: PantallaLinea) -> Control:
 	var sug := sugeridos(p)
 	var campos: Array[LineEdit] = []
 	for i in range(p.mapa.est.size()):
-		var lugar := p.mapa.est[i]
-		var c := Tema.campo("%d · %s" % [i + 1, sug[i]], 26, p.nombre_propio(lugar))
+		var c := Tema.campo("%d · %s" % [i + 1, sug[i]], 26, String(p.nombres.get(p.mapa.id_de(i), "")))
 		campos.append(c)
 		_claro(c)
 		c.text_changed.connect(func(t: String) -> void:
-			p.nombrar(lugar, t)
+			p.nombrar(i, t)
 			var nuevos := sugeridos(p)  # lo escrito ya no se le sugiere a otra
 			for k in range(campos.size()):
 				campos[k].placeholder_text = "%d · %s" % [k + 1, nuevos[k]])
@@ -63,23 +62,24 @@ static func sugeridos(p: PantallaLinea) -> Array[String]:
 			combina[k] = true
 	var ajenas := {}
 	for e in UrbanoBase.datos().get("estaciones", []):
-		ajenas[_en_letrero(String(e["n"]))] = true
+		ajenas[_en_letrero(String(e["n"])).to_lower()] = true
 	var usados := {}
 	for ln in p.l.propias():
 		for parte in [ln] + (ln.get("ampliaciones", []) as Array):
 			for x in parte["nombres_estaciones"]:
-				(usados if String(ln["id"]) == p.linea else ajenas)[String(x)] = true
-	for q in p.mapa.est:
-		usados[p.nombre_propio(q)] = true
+				(usados if String(ln["id"]) == p.linea else ajenas)[String(x).to_lower()] = true
+	for k in range(sug.size()):
+		usados[p.nombre_propio(k).to_lower()] = true
 	for k in range(sug.size()):
 		var entero := sug[k]
 		var sin_lugar := entero == Idioma.t("Estación %d") % (k + 1)  # sin nada cerca: se cuenta, no se numera dos veces
 		sug[k] = _en_letrero(entero)
 		var n := k + 1 if sin_lugar else 0
-		while usados.has(sug[k]) or (ajenas.has(sug[k]) and not combina.has(k)):
+		while usados.has(sug[k].to_lower()) or (ajenas.has(sug[k].to_lower()) and not combina.has(k)):
 			n += 1
 			sug[k] = Idioma.t("Estación %d") % n if sin_lugar else _en_letrero(entero, 23) + (" %d" % n if n > 1 else "")
-		usados[sug[k]] = true
+		if p.nombre_propio(k) == "":  # la que ya tiene nombre no gasta su sugerencia
+			usados[sug[k].to_lower()] = true
 	return sug
 
 

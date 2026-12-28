@@ -7,7 +7,6 @@ extends UrbanoVista
 
 signal cambiado  # cambiaron las estaciones: hay que analizar de nuevo
 signal elegida(i: int)  # estación seleccionada (-1: ninguna)
-signal movida(antes: Vector2, ahora: Vector2)  # se arrastró una estación: su nombre va con ella
 
 const RADIO_TOQUE := 26.0  # px para tomar una estación propia o caer en una existente
 const RADIO_MIN := 11.0
@@ -20,6 +19,7 @@ const DURA_AVISO := 3.2
 
 var lineas: LineasLibres
 var est := PackedVector2Array()  # estaciones nuevas, en orden (al ampliar, sin la punta existente)
+var ids := PackedInt32Array()  # número propio de cada estación, que no cambia al moverla ni al deshacer: a él va atado su nombre
 var punta := Vector2.INF  # punta de la línea que se amplía; INF si es una línea nueva
 var puntas := PackedVector2Array()  # las dos puntas entre las que se elige al ampliar
 var recorrido := PackedVector2Array()  # lo que devolvió el análisis: se dibuja mientras no se mueva nada
@@ -30,7 +30,8 @@ var seleccion := -1
 var ver_zonas := true
 var _arrastre := -1
 var _antes := PackedVector2Array()
-var _historial: Array[Array] = []  # [estaciones, punta] antes de cada cambio
+var _historial: Array[Array] = []  # [estaciones, punta, números] antes de cada cambio
+var _otro_id := 1
 var _existentes: Array = []
 var _calor: ImageTexture
 var _aviso: Label
@@ -90,13 +91,17 @@ func vaciar(p_puntas := PackedVector2Array()) -> void:
 	puntas = p_puntas
 	punta = Vector2.INF
 	est = PackedVector2Array()
+	ids = PackedInt32Array()
 	_historial.clear()
 	_avisar()
 
 
-func restaurar(p_est: PackedVector2Array, p_punta: Vector2) -> void:
+func restaurar(p_est: PackedVector2Array, p_punta: Vector2, p_ids := PackedInt32Array()) -> void:
 	## Vuelve a un trazado que quedó a medias.
 	est = p_est.duplicate()
+	ids = p_ids.duplicate()
+	for x in ids:
+		_otro_id = maxi(_otro_id, x + 1)
 	punta = p_punta
 	_avisar()
 
@@ -108,7 +113,26 @@ func deshacer() -> void:
 	var paso: Array = _historial.pop_back()
 	est = paso[0]
 	punta = paso[1]
+	ids = paso[2]
 	_avisar()
+
+
+func id_de(i: int) -> int:  # el número propio de la estación i
+	_numerar()
+	return ids[i]
+
+
+func _numerar() -> void:
+	ids.resize(mini(ids.size(), est.size()))
+	while ids.size() < est.size():
+		ids.append(_otro_id)
+		_otro_id += 1
+
+
+func _meter(i: int, q: Vector2) -> void:
+	est.insert(i, q)
+	ids.insert(i, _otro_id)
+	_otro_id += 1
 
 
 func _bajo_lineas() -> int:
@@ -125,7 +149,9 @@ func quitar() -> void:
 	if est.is_empty():
 		return
 	_guardar_paso()
-	est.remove_at(seleccion if seleccion >= 0 else est.size() - 1)
+	var i := seleccion if seleccion >= 0 else est.size() - 1
+	est.remove_at(i)
+	ids.remove_at(i)
 	if est.is_empty():
 		punta = Vector2.INF  # sin estaciones se puede volver a elegir desde qué punta seguir
 	_avisar()
@@ -137,12 +163,14 @@ func borrar() -> void:
 		return
 	_guardar_paso()
 	est = PackedVector2Array()
+	ids = PackedInt32Array()
 	punta = Vector2.INF
 	_avisar()
 
 
 func _guardar_paso() -> void:
-	_historial.append([est.duplicate(), punta])
+	_numerar()
+	_historial.append([est.duplicate(), punta, ids.duplicate()])
 
 
 func _avisar() -> void:
@@ -179,9 +207,9 @@ func poner(p: Vector2) -> bool:
 	_guardar_paso()
 	punta = desde
 	if est.size() >= 2 and punta == Vector2.INF and lineas.mapa().metros(q, est[0]) < 0.5 * lineas.mapa().metros(q, est[est.size() - 1]):
-		est.insert(0, q)
+		_meter(0, q)
 	else:
-		est.append(q)
+		_meter(est.size(), q)
 	_avisar()
 	return true
 
@@ -311,7 +339,6 @@ func _vista_suelta(pos: Vector2) -> void:
 	var frase := _aviso.text if _aviso != null else ""
 	if not choca:
 		_guardar_paso()
-		movida.emit(est[i], q)
 		est[i] = q
 	_avisar()
 	if choca:
@@ -329,7 +356,7 @@ func _toque(pos: Vector2) -> void:  # sin doble toque para acercar: dos estacion
 		var q := ajustada(plano(pos), RADIO_RECORRIDO)
 		if _cabe_otra() and not _choca(q, -1):
 			_guardar_paso()
-			est.insert(i, q)
+			_meter(i, q)
 			_avisar()
 		return
 	if UrbanoBase.area(size, MARGEN).grow(6.0).has_point(a_local(pos)):

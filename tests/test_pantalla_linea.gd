@@ -95,7 +95,7 @@ func _sexta(m: MotorTurno) -> void:
 	_check(p.mapa.est.size() == Cap.SEXTA.size(), "un toque, una estación (%d de %d)" % [p.mapa.est.size(), Cap.SEXTA.size()])
 	_check(bool(p.veredicto["ok"]), "la sexta se puede aprobar: %s" % p.veredicto.get("razon"))
 	var antes := p.mapa.est.duplicate()
-	p.nombres[antes[3]] = "Plaza Ñuble"
+	p.nombrar(3, "Plaza Ñuble")
 	p.nombre = "Línea Norte"
 	p.mapa.seleccion = 1  # quitar la segunda no corre los nombres
 	p.mapa.quitar()
@@ -105,18 +105,19 @@ func _sexta(m: MotorTurno) -> void:
 	_raton(p.mapa, p.mapa._px(antes[0]), p.mapa._px(antes[0]) + Vector2(-34, -12))
 	_check(p.mapa.est.size() == antes.size() and p.mapa.est[0] != antes[0] and p.mapa.est[1] == antes[1], "arrastrar mueve solo esa estación")
 	p.mapa.deshacer()
-	p.nombrar(antes[0], "Mi Barrio")  # se arrastra la que tiene nombre y otra ocupa su lugar: el nombre queda en una sola
+	p.nombrar(0, "Mi Barrio")  # se arrastra la que tiene nombre y otra ocupa su lugar: el nombre queda en una sola
 	_raton(p.mapa, p.mapa._px(antes[0]), p.mapa._px(antes[0]) + Vector2(-34, -12))
-	p.mapa.est.append(antes[0])
+	_raton(p.mapa, p.mapa._px(antes[1]), p.mapa._px(antes[0]))  # otra, sin nombre, se arrastra a su lugar anterior
+	_check(p.mapa.est[1] != antes[1], "la segunda se movió")
 	var con_barrio: Array = p.nombres_finales()["estaciones"]
 	_check(con_barrio.count("Mi Barrio") == 1 and String(con_barrio[0]) == "Mi Barrio", "un nombre escrito queda en dos estaciones: %s" % [con_barrio])
-	p.mapa.est.remove_at(p.mapa.est.size() - 1)
 	p.mapa.deshacer()
-	_check(String(p.nombres_finales()["estaciones"][0]) == "Mi Barrio", "al deshacer, el nombre vuelve con su estación")
-	p.nombrar(antes[0], NombrarLinea.sugeridos(p)[2])
+	p.mapa.deshacer()
+	_check(p.mapa.est == antes and String(p.nombres_finales()["estaciones"][0]) == "Mi Barrio", "al deshacer, el nombre vuelve con su estación")
+	p.nombrar(0, "  " + NombrarLinea.sugeridos(p)[2].to_upper())
 	var fin: Array = p.nombres_finales()["estaciones"]
-	_check(fin.count(fin[0]) == 1, "lo escrito no se le sugiere a otra estación: %s" % [fin])
-	p.nombrar(antes[0], "")
+	_check(fin.map(func(n: String) -> String: return n.to_lower()).count(String(fin[0]).to_lower()) == 1, "lo escrito no se le sugiere a otra estación: %s" % [fin])
+	p.nombrar(0, "")
 	_en_fila(p)
 	p._elegir_linea("")
 	var largo := UrbanoTrazo.redondear(p.mapa._pantalla(p.mapa.recorrido), 0.0)
@@ -147,6 +148,7 @@ func _en_fila(p: PantallaLinea) -> void:
 	## Toques seguidos a 500, 650 y 800 m, derechos y en curva, con el mapa como se abre: quedan en el orden en que se tocaron.
 	var tenia := p.mapa.est.duplicate()
 	var con_nombre := p.nombres.duplicate()
+	var con_ids := p.mapa.ids.duplicate()
 	var m := p.l.mapa()
 	for paso in [500.0, 650.0, 800.0]:
 		for giro in [0.0, 0.35, -0.5]:
@@ -199,7 +201,7 @@ func _en_fila(p: PantallaLinea) -> void:
 		for k in range(sug.size()):
 			_check(not vistos.has(sug[k]) and sug[k].length() <= 26 and (p.mapa.combina.has(k) or not reales.has(sug[k])), "nombre propio y entero (%s)" % str(sug))
 			vistos[sug[k]] = true
-	p.mapa.restaurar(tenia, Vector2.INF)
+	p.mapa.restaurar(tenia, Vector2.INF, con_ids)
 	p.nombre = "Línea Norte"
 	p.nombres = con_nombre
 	p._guardar_borrador()

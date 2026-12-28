@@ -20,8 +20,7 @@ var linea := ""  # la que se amplía; "" = nueva
 var estudio: Dictionary = {}
 var veredicto: Dictionary = {}  # LineasLibres.verificar del plan en pantalla
 var nombre := ""
-var nombres: Dictionary = {}  # posición de la estación -> nombre que le puso el jugador (así no se corre al intercalar o quitar otra)
-var _se_fue: Dictionary = {}  # lugar anterior -> lugar nuevo de las estaciones con nombre que se arrastraron
+var nombres: Dictionary = {}  # número de la estación (EditorLinea.ids) -> nombre que le puso el jugador: no se corre al mover, intercalar o quitar
 var _chips := {}
 var _bot := {}
 var _tira: HBoxContainer
@@ -86,11 +85,6 @@ func _ready() -> void:
 	mapa.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	izq.add_child(mapa)
 	mapa.cambiado.connect(_analizar)
-	mapa.movida.connect(func(antes: Vector2, ahora: Vector2) -> void:
-		if nombres.has(antes):
-			nombres[ahora] = nombres[antes]
-			_se_fue[antes] = ahora  # el lugar anterior lo conserva, por si se deshace
-		_se_fue.erase(ahora))
 	mapa.elegida.connect(func(_i: int) -> void: _pintar_botones())
 	izq.add_child(_herramientas())
 	_tira = HBoxContainer.new()
@@ -206,7 +200,7 @@ func _guardar_borrador() -> void:
 	if mapa.est.is_empty():
 		_borradores.erase("l:" + linea)
 	else:
-		_borradores["l:" + linea] = {"est": mapa.est.duplicate(), "punta": mapa.punta, "modo": modo, "ritmo": ritmo, "nombre": nombre, "nombres": nombres.duplicate(), "se_fue": _se_fue.duplicate()}
+		_borradores["l:" + linea] = {"est": mapa.est.duplicate(), "punta": mapa.punta, "modo": modo, "ritmo": ritmo, "nombre": nombre, "nombres": nombres.duplicate(), "ids": mapa.ids.duplicate()}
 
 
 func _retomar() -> void:
@@ -217,8 +211,7 @@ func _retomar() -> void:
 	ritmo = b["ritmo"]
 	nombre = b["nombre"]
 	nombres = (b["nombres"] as Dictionary).duplicate()
-	_se_fue = (b["se_fue"] as Dictionary).duplicate()
-	mapa.restaurar(b["est"], b["punta"])
+	mapa.restaurar(b["est"], b["punta"], b["ids"])
 	mapa.avisar(tr("Aquí sigue el trazado que dejaste a medias."))
 
 
@@ -229,7 +222,6 @@ func _elegir_linea(id: String) -> void:
 	linea = id
 	nombre = ""
 	nombres = {}
-	_se_fue = {}
 	var puntas := PackedVector2Array()
 	if id != "":
 		var ln := l.linea(id)
@@ -277,6 +269,8 @@ func _por_que_no() -> String:
 		"linea_corta":
 			return tr("Muy corta para este tipo: una línea nueva tiene al menos %d km.") % int(veredicto["km"])
 		"linea_cerro":
+			if int(veredicto["i"]) >= 0:
+				return tr("La estación %d queda en un cerro, lejos de toda calle: ponla en otra parte o cambia a Metro.") % (int(veredicto["i"]) + (1 if linea == "" else 0))
 			return tr("Cruza %s m de cerro por arriba: rodéalo o cambia a Metro, que pasa por debajo.") % Tema.miles(roundi(float(veredicto["m"]) / 100.0) * 100)
 		"linea_repetida":
 			return tr("Es casi el mismo recorrido de %s: llévala por otra zona o amplía la que ya existe.") % TextosLinea.nombre_de(String(veredicto["linea"]))
@@ -407,20 +401,14 @@ static func _vaciar(caja: Container) -> void:
 
 
 # ---------------------------------------------------------------- aprobar y salir
-func nombre_propio(lugar: Vector2) -> String:
-	## El nombre que escribió el jugador para la estación de ese lugar. Si la que lo tenía se arrastró y sigue en el trazado, se fue con ella.
-	var q := lugar
-	while _se_fue.has(q):
-		q = _se_fue[q]
-		if mapa.est.has(q):
-			return ""
-	return String(nombres.get(lugar, "")).strip_edges()
+func nombre_propio(i: int) -> String:
+	## El nombre que escribió el jugador para la estación i, tal como se guardaría; vacío si no le puso.
+	return LineasJugador.limpiar_nombre(String(nombres.get(mapa.id_de(i), "")), 26)
 
 
-func nombrar(lugar: Vector2, texto: String) -> void:
-	## Guarda el nombre que escribe el jugador.
-	nombres[lugar] = texto
-	_se_fue.erase(lugar)
+func nombrar(i: int, texto: String) -> void:
+	## Guarda el nombre que escribe el jugador para la estación i.
+	nombres[mapa.id_de(i)] = texto
 
 
 func nombres_finales() -> Dictionary:
@@ -428,7 +416,7 @@ func nombres_finales() -> Dictionary:
 	var sug := NombrarLinea.sugeridos(self)
 	var fin: Array = []
 	for i in range(mapa.est.size()):
-		var propio := nombre_propio(mapa.est[i])
+		var propio := nombre_propio(i)
 		fin.append(propio if propio != "" else sug[i])
 	return {"linea": nombre, "estaciones": fin}
 

@@ -231,7 +231,7 @@ func verificar(plan: Dictionary) -> Dictionary:
 	if p["linea"] == "" and float(a["km"]) < float(c["modos"][p["modo"]]["min_km"]):
 		return {"ok": false, "razon": "linea_corta", "km": c["modos"][p["modo"]]["min_km"], "estudio": a}
 	if mapa().sube_cerro(a):
-		return {"ok": false, "razon": "linea_cerro", "m": a["cerro_m"], "estudio": a}
+		return {"ok": false, "razon": "linea_cerro", "m": a["cerro_m"], "i": a["en_cerro"], "estudio": a}
 	if _repetida(p, a):
 		return {"ok": false, "razon": "linea_repetida", "linea": a["superpuesta_con"], "estudio": a}
 	if float(e.indicadores.get("capital", 0.0)) < float(a["capital"]):

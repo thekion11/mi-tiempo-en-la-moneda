@@ -10,6 +10,8 @@ var pos := PackedVector2Array()
 var _ady: Array[PackedInt32Array] = []  # por cruce: vecino, clase de calle, vecino, clase…
 var _cuadros: Dictionary = {}
 var _esc := Vector2.ONE
+var _cerro: Dictionary = {}  # celdas finas en ladera y sin calle cerca
+var _cerro_tam := Vector2i.ONE
 
 
 func _init(d: Dictionary, esc: Vector2) -> void:
@@ -27,6 +29,26 @@ func _init(d: Dictionary, esc: Vector2) -> void:
 	for i in range(0, t.size(), 3):
 		_ady[int(t[i])].append_array([int(t[i + 1]), int(t[i + 2])])
 		_ady[int(t[i + 1])].append_array([int(t[i]), int(t[i + 2])])
+	if d.has("cerros"):
+		_cerro_tam = Vector2i(int(d["cerros"]["columnas"]), int(d["cerros"]["filas"]))
+		var s := String(d["cerros"]["series"]).split_floats(" ")
+		for i in range(0, s.size(), 2):  # primera celda y cuántas seguidas
+			for k in range(int(s[i + 1])):
+				_cerro[int(s[i]) + k] = true
+
+
+func en_cerro(q: Vector2) -> bool:
+	## ¿Es ladera de un cerro (San Cristóbal, Renca, la precordillera) sin una calle cerca, ni siquiera chica?
+	var c := Vector2i(q * Vector2(_cerro_tam)).clamp(Vector2i.ZERO, _cerro_tam - Vector2i.ONE)
+	return _cerro.has(c.y * _cerro_tam.x + c.x)
+
+
+func metros_en_cerro(muestras: PackedVector2Array, paso_m: float) -> float:
+	## Metros de un recorrido, visto en puntos cada `paso_m`, que van por ahí.
+	var m := 0.0
+	for q in muestras:
+		m += paso_m if en_cerro(q) else 0.0
+	return m
 
 
 func km(a: Vector2, b: Vector2) -> float:

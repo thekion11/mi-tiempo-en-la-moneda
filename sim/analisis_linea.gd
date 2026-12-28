@@ -251,36 +251,20 @@ func analizar(ps: PackedVector2Array, modo: String, la_red: Dictionary, propia: 
 			"combinaciones": comb["lista"], "lineas": comb["lineas"], "casi": comb["casi"]}
 	a["rectos"] = rec["derechos"]
 	a["vuelta"] = _vuelta(ps)
-	a["cerro_m"] = _en_cerro(rec["pts"])
+	a["cerro_m"] = calles().metros_en_cerro(_muestras(rec["pts"], "paso_cerro_m"), float(reglas["paso_cerro_m"]))
+	a["en_cerro"] = -1
+	for i in range(ps.size() - 1, 0 if propia != "" else -1, -1):
+		if calles().en_cerro(ps[i]):
+			a["en_cerro"] = i
 	a.merge(_superpuesta(rec["pts"], la_red["paso"]))
 	a.merge(_demanda(ps, mo, la_red["cubre"], (comb["lineas"] as Array).size()))
 	a["viajes"] = float(a["viajes"]) * (1.0 - float(a["superpuesta"]) * float(reglas["pierde_repetida"]))  # donde corre junto a otra, se reparten la gente
 	return a
 
 
-func _en_cerro(pts: PackedVector2Array) -> float:
-	## Metros del recorrido por la ladera de un cerro (San Cristóbal, Renca, la precordillera) sin una calle cerca, ni siquiera chica.
-	var ce: Dictionary = grafo.calles().get("cerros", _NADA)
-	if ce.is_empty():
-		return 0.0
-	if not _tablas().has("cerro"):
-		var celdas := {}
-		var s := String(ce["series"]).split_floats(" ")
-		for i in range(0, s.size(), 2):
-			for k in range(int(s[i + 1])):
-				celdas[int(s[i]) + k] = true
-		_reales["cerro"] = celdas
-	var col := int(ce["columnas"])
-	var m := 0.0
-	for q in _muestras(pts, "paso_cerro_m"):
-		if _reales["cerro"].has(mini(int(q.y * int(ce["filas"])), int(ce["filas"]) - 1) * col + mini(int(q.x * col), col - 1)):
-			m += float(reglas["paso_cerro_m"])
-	return m
-
-
 func sube_cerro(a: Dictionary) -> bool:
-	## ¿Pasa por arriba de un cerro un tipo que va en la superficie?
-	return not bool(modos[a["modo"]]["bajo_tierra"]) and float(a["cerro_m"]) >= float(reglas["cerro_max_m"])
+	## ¿Pasa por arriba de un cerro un tipo que va en la superficie, o deja ahí una estación (desde donde otra línea o una ampliación seguiría)?
+	return not bool(modos[a["modo"]]["bajo_tierra"]) and (float(a["cerro_m"]) >= float(reglas["cerro_max_m"]) or int(a["en_cerro"]) >= 0)
 
 
 func _vuelta(ps: PackedVector2Array) -> int:

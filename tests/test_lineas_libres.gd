@@ -128,10 +128,15 @@ func _repaso(m: MotorTurno, est: PackedVector2Array, nota: float) -> void:
 	var cerro := PackedVector2Array([Vector2(.655, .262), Vector2(.625, .235), Vector2(.60, .21), Vector2(.57, .185), Vector2(.54, .16)])
 	_check(l.verificar({"modo": "buses", "est": cerro})["razon"] == "linea_cerro", "los buses no pasan por arriba del San Cristóbal (%s)" % l.verificar({"modo": "buses", "est": cerro}))
 	_check(l.verificar({"modo": "metro", "est": cerro})["razon"] != "linea_cerro", "el metro sí, por debajo")
-	var recoleta := l.verificar({"modo": "buses", "est": PackedVector2Array([Vector2(.5487, .285), Vector2(.545, .25), Vector2(.54, .21), Vector2(.535, .17), Vector2(.53, .13)])})
+	var avenida := PackedVector2Array()
+	for q in [Vector2(.5487, .285), Vector2(.545, .25), Vector2(.54, .21), Vector2(.535, .17), Vector2(.53, .13)]:
+		avenida.append(LineasLibres.ajustar(CallesCerca.punto(q)))  # como en la pantalla: cada toque cae en la calle más cercana
+	var recoleta := l.verificar({"modo": "buses", "est": avenida})
 	_check(recoleta["razon"] != "linea_cerro", "por una avenida al pie del cerro sí se puede (%s)" % recoleta["razon"])
 	var cumbre := PackedVector2Array([Vector2(.5896, .2934), Vector2(.601, .2124), Vector2(.5828, .113)])
 	_check(l.verificar({"modo": "buses", "est": cumbre})["razon"] == "linea_cerro", "una estación arriba del cerro no abre el paso")
+	var mitad := l.verificar({"modo": "buses", "est": PackedVector2Array([Vector2(.5594, .1574), Vector2(.5756, .1915), Vector2(.5864, .2306)])})
+	_check(mitad["razon"] == "linea_cerro" and int(mitad["i"]) >= 0, "no se deja una estación en el cerro para seguir después con una ampliación (%s)" % mitad["razon"])
 	var chicas_calles := PackedVector2Array([Vector2(.8796, .7211), Vector2(.8947, .7082), Vector2(.9126, .7043), Vector2(.9407, .7014), Vector2(.9691, .7059)])
 	_check(l.verificar({"modo": "buses", "est": chicas_calles})["razon"] != "linea_cerro", "por una calle chica que sube la ladera sí se puede")
 	var an := l.mapa()

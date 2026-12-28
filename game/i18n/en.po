@@ -21341,6 +21341,9 @@ msgstr "open %s"
 msgid "en obras %s"
 msgstr "under construction %s"
 
+msgid "La estación %d queda en un cerro, lejos de toda calle: ponla en otra parte o cambia a Metro."
+msgstr "Station %d sits on a hill, away from any street: place it somewhere else or switch to Metro."
+
 msgid "Cruza %s m de cerro por arriba: rodéalo o cambia a Metro, que pasa por debajo."
 msgstr "It crosses %s m of hillside on the surface: go around it or switch to Metro, which runs underneath."
 
