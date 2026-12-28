@@ -22,7 +22,8 @@ var mapa: RecorridoObra3D
 var _ocupado: Array[Rect2] = []
 var colocados: Array[Dictionary] = []  # letreros dibujados en el último cuadro: {r: Rect2, tipo, texto} (tests/test_choques_recorrido.gd)
 var aros: Array[Dictionary] = []  # aros de estaciones nuevas en pantalla: {c: Vector2, r: float}
-var _cand := {}  # nombre de línea -> qué punto de su trazado lleva su nombre
+var _nombres := RecorridoNombreLinea.new()  # nombres de líneas: sobre su línea, sin saltar
+var guias: Array = []  # conectores [a, b] de las etiquetas de estación en el último cuadro: un nombre de línea no los cruza
 var _antes := {}  # nombre de estación -> dónde quedó su etiqueta (respecto de la estación) en el cuadro anterior: no salta de lugar
 var _obs := {}  # obstáculos en pantalla por celda de CELDA_OBS px: cada letrero mira solo las celdas que cubre
 var _cubos := RecorridoCubos.new()  # proyecta solo los puntos de líneas que caen en la vista
@@ -95,6 +96,7 @@ func _draw() -> void:
 		return
 	_ocupado.clear()
 	colocados.clear()
+	guias.clear()
 	aros.clear()
 	_k = ESCALA_HORIZONTAL if size.x > size.y else 1.0
 	_sz = size / _k
@@ -120,9 +122,8 @@ func _draw() -> void:
 	for r in mapa.rotulos:
 		if r["visible"] and r["tipo"] == "estacion":
 			_estacion(f, r, zona)
-	for r in mapa.rotulos:
-		if r["visible"] and r["tipo"] in ["linea", "previa"]:
-			_linea(f, r, zona)
+	for r in _nombres.orden(self, mapa.rotulos.filter(func(x: Dictionary) -> bool: return x["visible"] and x["tipo"] in ["linea", "previa"]), zona):
+		_nombres.poner(self, f, r, zona, guias)
 	if mapa.detalle_cercano:
 		var nuevas := {}
 		for r in mapa.rotulos:
@@ -144,14 +145,14 @@ func _draw() -> void:
 				_ocupado.append(rc)
 
 
-func _insignia(f: Font, pos: Vector2, texto: String, color: Color) -> float:
+func _insignia(f: Font, pos: Vector2, texto: String, color: Color, alfa := 1.0) -> float:
 	## Círculo (o píldora) del color de una línea con su número; devuelve el ancho usado.
 	var w := maxf(f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_COMBINA).x, 9.0)
 	var rc := Rect2(pos, Vector2(w + 9.0, 17.0))
-	_caja(rc, color, Color.TRANSPARENT, 9)
+	_caja(rc, Color(color, color.a * alfa), Color.TRANSPARENT, 9)
 	var claro := color.get_luminance() > 0.55
 	draw_string(f, pos + Vector2(4.5 + (w - f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_COMBINA).x) * 0.5, 13.0), texto,
-			HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_COMBINA, Tema.TINTA if claro else Tema.TEXTO)
+			HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_COMBINA, Color(Tema.TINTA if claro else Tema.TEXTO, alfa))
 	return rc.size.x
 
 
@@ -270,6 +271,7 @@ func _estacion(f: Font, r: Dictionary, zona: Rect2) -> void:
 	var ancla := rc.position + Vector2(0 if rc.position.x > p.x else rc.size.x, h * 0.5)
 	if p.distance_to(ancla) > rad + 6.0:  # el conector parte en el borde del círculo, no en su centro
 		draw_line(p + (ancla - p).normalized() * rad, ancla, Color(Tema.TINTA, 0.5), 1.0)
+		guias.append([p + (ancla - p).normalized() * rad, ancla])
 	_ocupado.append(Rect2(p - Vector2(rad, rad), Vector2(rad, rad) * 2.0))  # ni una calle ni otra estación encima del aro nuevo
 	colocados.append({"r": rc, "tipo": "estacion", "texto": texto, "c": p, "rad": rad})
 	_antes[texto] = rc.position - p
@@ -283,32 +285,6 @@ func _estacion(f: Font, r: Dictionary, zona: Rect2) -> void:
 	if con_banos:
 		_icono_banos(Rect2(rc.end.x - 32.0, rc.position.y + 3.0, 28.0, 16.0), int(r["banos"]))
 	_ocupado.append(rc)
-
-
-func _linea(f: Font, r: Dictionary, zona: Rect2) -> void:
-	## Número de una línea de Metro en un círculo de su color, o el nombre de una línea del jugador ya abierta.
-	var texto: String = r["texto"]
-	var w := maxf(f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_COMBINA).x, 9.0) + 9.0
-	var rc := Rect2()
-	var hallado := false
-	var cands: Array = r.get("cands", [r["p"]])
-	if mapa.vista_quieta and _cand.has(texto):  # pausa final: se queda en el punto que tenía
-		cands = [cands[int(_cand[texto])]]
-	elif _cand.has(texto) and int(_cand[texto]) < cands.size():  # en vuelo prueba primero donde estaba: no salta de un punto a otro
-		cands = [cands[int(_cand[texto])]] + cands
-	for i in range(cands.size()):  # la línea del jugador prueba varios puntos de su trazado: el nombre se ve aunque el medio esté ocupado
-		var p := _local(cands[i])
-		rc = Rect2(p - Vector2(w * 0.5, 8.5), Vector2(w, 17.0))
-		if p != Vector2.INF and zona.has_point(p) and _libre(rc.grow(3.0)) and zona.encloses(rc):  # entera en pantalla, sin rozar otra etiqueta
-			hallado = true
-			if not mapa.vista_quieta:
-				_cand[texto] = r.get("cands", [r["p"]]).find(cands[i])
-			break
-	if not hallado:
-		return
-	_insignia(f, rc.position, texto, r["color"])
-	_ocupado.append(rc)
-	colocados.append({"r": rc, "tipo": "linea", "texto": texto})
 
 
 func _calle(f: Font, r: Dictionary, zona: Rect2) -> void:

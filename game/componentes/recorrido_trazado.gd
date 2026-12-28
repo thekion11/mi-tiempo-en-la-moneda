@@ -185,6 +185,22 @@ static func redondear(base: Array[Vector3], corr: Array[Vector3], sigma: float) 
 		res.append(pts[k].lerp(suma / peso, borde))
 	return res
 
+static func repartidos(pts: Array[Vector3], cada: float, tope := 80) -> Array[Vector3]:
+	## Puntos de una línea cada `cada` unidades de largo, primero los del medio: dónde puede ir su nombre. Por largo y no por
+	## fracción, así una línea que sale lejos de la ciudad (el tren a Valparaíso) igual tiene varios dentro de la vista.
+	var res: Array[Vector3] = []
+	var acum := cada
+	for k in range(pts.size()):
+		acum += 0.0 if k == 0 else pts[k].distance_to(pts[k - 1])
+		if acum >= cada:
+			res.append(pts[k])
+			acum = 0.0
+	var medio := res.size() / 2
+	var orden := range(res.size())
+	orden.sort_custom(func(x: int, y: int) -> bool: return absi(x - medio) < absi(y - medio))
+	return Array(orden.slice(0, tope).map(func(i: int) -> Vector3: return res[i]), TYPE_VECTOR3, "", null)
+
+
 static func miles(n: int) -> String:
 	## 1900 -> «1.900» (como se escriben las cifras en Chile).
 	var s := str(absi(n))

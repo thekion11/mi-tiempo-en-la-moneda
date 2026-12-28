@@ -165,8 +165,9 @@ func _metro_existente(d: Dictionary) -> void:
 					if Vector2(a.x, a.z).length() < Vector2(mejor.x, mejor.z).length():
 						mejor = a
 		_escena.add_child(_discos(uni, ANCHO_EXISTENTE * _lod * 0.5, 0.02, grosor.material(Color(String(l["color"])), true, 0.0, false, "previa")))
-		if mejor != Vector3.INF:
-			rotulos.append({"p": mejor, "texto": String(l["id"]).substr(1), "tipo": "linea", "color": Color(String(l["color"])), "visible": true})
+		if mejor != Vector3.INF:  # el número, sobre su propia línea: el punto más central y otros a lo largo de ella, si ese está ocupado
+			rotulos.append({"p": mejor, "texto": String(l["id"]).substr(1), "tipo": "linea", "color": Color(String(l["color"])), "visible": true,
+					"cands": [mejor] + RecorridoTrazado.repartidos(uni, 6.0)})
 	_escena.add_child(_multi(metro, grosor.material(Color.WHITE, false, 0.0, true, "previa"), col_m, true))
 	var est: Array[Vector3] = []
 	for e in d.get("estaciones", []):

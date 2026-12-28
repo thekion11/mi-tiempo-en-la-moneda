@@ -113,7 +113,7 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 	_camino.clear()
 	_largos.clear()
 	var acum := 0.0
-	var suave := RecorridoTrazado.redondear(base, corr, 1.2)  # codos redondeados (~120 m, por distancia): el tren los sigue sin quedar en V
+	var suave := RecorridoTrazado.redondear(base, corr, 2.0)  # codos redondeados (~200 m, por distancia): también en la vista entera: el tren los sigue sin quedar en V
 	for k in range(suave.size()):
 		var p := suave[k]
 		if k > 0:
@@ -200,6 +200,14 @@ func _pilares(traz: Array) -> void:
 	_trazado_nodo.add_child(_multi(sombra, grosor.material(Tema.BORDE_CLARO.darkened(0.25), false), [], true))
 
 
+func _en_ciudad(pts: Array[Vector3]) -> Array[Vector3]:
+	## Los puntos dentro del mapa de Gran Santiago (el tren a Valparaíso sale de él): solo ahí puede verse el nombre.
+	var a := _pos([0.0, 0.0])
+	var b := _pos([1.0, 1.0])
+	var caja := Rect2(Vector2(minf(a.x, b.x), minf(a.z, b.z)), Vector2(absf(b.x - a.x), absf(b.z - a.z)))
+	return Array(pts.filter(func(p: Vector3) -> bool: return caja.has_point(Vector2(p.x, p.z))), TYPE_VECTOR3, "", null)
+
+
 func _linea_quieta(linea: Dictionary, color: Color) -> Array[Vector3]:
 	## Una línea del jugador ya abierta: quieta, como parte de la ciudad, con su nombre. Devuelve sus puntos.
 	var partes := RecorridoTrazado.sin_ida_y_vuelta(linea.get("trazado", []))
@@ -222,7 +230,7 @@ func _linea_quieta(linea: Dictionary, color: Color) -> Array[Vector3]:
 	_trazado_nodo.add_child(_discos(est, 0.42 * _lod, 0.12, grosor.material(Tema.CREMA, true)))  # hasta 0,44: bajo la línea nueva
 	if not pts.is_empty():
 		rotulos.append({"p": pts[pts.size() / 2], "texto": String(linea.get("nombre", "")), "tipo": "previa", "color": color, "visible": true,
-				"cands": [0.5, 0.35, 0.65, 0.2, 0.8, 0.05, 0.95, 0.12, 0.27, 0.42, 0.57, 0.72, 0.88].map(func(x: float) -> Vector3: return pts[int(x * (pts.size() - 1))])})  # de cerca, algún punto queda en pantalla
+				"cands": RecorridoTrazado.repartidos(_en_ciudad(pts), 6.0)})  # cada ~600 m, dentro de la ciudad: de cerca y de lejos, algún punto libre queda en pantalla
 	return pts
 
 
@@ -357,7 +365,7 @@ func ir_a(t: float) -> void:
 		(r["nodo"] as Node3D).visible = punta + 0.001 >= float(r["s"]) and punta > 0.0
 	for e in _estaciones_nuevas:
 		var llego := punta > 0.0 and punta + 0.002 >= float(e["s"])
-		var crece := smoothstep(0.0, 1.0, (punta + 0.002 - float(e["s"])) / 0.012)  # el andén aparece creciendo, no de golpe
+		var crece := 1.0 if punta >= 1.0 else smoothstep(0.0, 1.0, (punta + 0.002 - float(e["s"])) / 0.012)  # crece al llegar; la del final, entera
 		var i: int = e["i"]
 		var mm: MultiMesh = e["mm"]
 		var tr := mm.get_instance_transform(i)
