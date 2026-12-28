@@ -21033,3 +21033,11 @@ msgstr "You bid for the %s and another country got them."
 
 msgid "Ganaste los %s; los inaugura otro gobierno."
 msgstr "You won the %s; another government opens them."
+msgid "adelantada a %s"
+msgstr "brought forward to %s"
+
+msgid "%s abrirá el %s."
+msgstr "%s will open on %s."
+
+msgid "%s · abre el %s"
+msgstr "%s · opens on %s"
