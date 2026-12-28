@@ -21,12 +21,18 @@ static func _t(texto: String) -> String:
 	return String(TranslationServer.translate(texto)) if texto != "" else texto
 
 
+static func _ingles() -> bool:
+	## Idioma de la interfaz para las cifras (TranslationServer: la simulación no usa Idioma). En las pruebas sin idioma queda «es».
+	return TranslationServer.get_locale().begins_with("en")
+
+
 static func miles(n: int) -> String:
-	## Entero con punto de miles (formato chileno): 9000 -> «9.000».
+	## Entero con punto de miles (formato chileno): 9000 -> «9.000»; en inglés con coma, «9,000», como Tema.miles en la interfaz.
+	var sep := "," if _ingles() else "."
 	var s := str(absi(n))
 	var res := ""
 	while s.length() > 3:
-		res = "." + s.substr(s.length() - 3) + res
+		res = sep + s.substr(s.length() - 3) + res
 		s = s.substr(0, s.length() - 3)
 	return ("-" if n < 0 else "") + s + res
 
@@ -36,7 +42,7 @@ static func cifra(v: Variant) -> String:
 	var t := "%.1f" % float(v)
 	if t.ends_with(".0"):
 		return miles(t.to_int())
-	return t.replace(".", ",")
+	return t if _ingles() else t.replace(".", ",")
 
 
 static func conteo(clave: String, n: int) -> String:
