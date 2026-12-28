@@ -227,9 +227,20 @@ func _finales() -> void:
 	_check(String(L["buen_gobierno"].get("tramo_min", "")) == "recordado", "«Un gobierno que se extraña» pide «Gobierno recordado»")
 	_check(String(L["intrascendente"].get("tramo_max", "")) == "sin_huella", "«intrascendente» no sale con un gobierno recordado")
 	_check(String(L["transicion"].get("tramo_max", "")) == "correcto", "«transición» no sale con un gobierno recordado")
-	var est := _receta("estadista")  # repaso 27-dic: un gobierno recordado no pierde su final propio por «Un gobierno que se extraña»
-	_tramo(est, "recordado")
-	_check(Desenlaces.elegir(Desenlaces.resumen(est), datos["leyes"]) == "estadista", "la receta de estadista con un gobierno recordado sigue siendo estadista")
+	# repaso 27 y 28-dic: un gobierno recordado no pierde su final propio por «Un gobierno que se extraña», ni con mucho puntaje
+	for id in ["estadista", "tecnocrata", "reformista", "constructor"]:
+		var rec := _receta(id)
+		for pts in [1551, 1650, 1800, 2400]:
+			rec.estado.resultado_final["puntaje"] = pts
+			_check(Desenlaces.elegir(Desenlaces.resumen(rec), datos["leyes"]) == id, "la receta de %s con %d puntos sigue siendo %s" % [id, pts, id])
+	var est := _receta("estadista")
+	est.estado.resultado_final["puntaje"] = 1650
+	for ap in [62.0, 65.0, 70.0]:
+		_aprobacion(est, ap)
+		_check(Desenlaces.elegir(Desenlaces.resumen(est), datos["leyes"]) == "estadista", "estadista con 1.650 puntos y %d %% de aprobación sigue siendo estadista" % int(ap))
+	var extr := _base("fin_mandato")  # sin rasgo que destaque, un gobierno recordado sí termina en «Un gobierno que se extraña»
+	_tramo(extr, "recordado")
+	_check(Desenlaces.elegir(Desenlaces.resumen(extr), datos["leyes"]) == "buen_gobierno", "un gobierno recordado sin rasgo propio termina en «Un gobierno que se extraña»")
 	# barrido: para muchos estados, el final elegido cumple siempre su tramo y todo mandato completo tiene final
 	var bases: Array[MotorTurno] = [_base("fin_mandato"), _receta("estadista"), _receta("constructor"), _receta("austero"), _receta("intrascendente")]
 	for m in bases:
