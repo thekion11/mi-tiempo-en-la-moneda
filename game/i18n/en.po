@@ -20943,3 +20943,6 @@ msgstr "%s will open on %s."
 
 msgid "%s · abre el %s"
 msgstr "%s · opens on %s"
+
+msgid "La cartera de proyectos de SECTRA es la de hoy: en un gobierno de época no se ofrece."
+msgstr "The SECTRA project portfolio is today's: it is not offered in a historical government."

@@ -11,6 +11,7 @@ extends RefCounted
 ## azar propio sembrado con la semilla y la semana.
 
 const ACCIONES := ["promulgar", "vetar", "parcial", "aditivo"]
+const DIAS_SEMANA := 7
 var _ref: WeakRef
 var m: MotorTurno:
 	get:
@@ -56,7 +57,9 @@ func _peso_gasto() -> int:
 func mocion_de(inicio: int) -> Dictionary:
 	## Moción que despacha el Congreso en el periodo que empieza en la semana de gobierno `inicio` (sorteo ponderado con un hash fijo).
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
-	var lista: Array = _cfg()["mociones"]
+	var lista := _vigentes(inicio)
+	if lista.is_empty():
+		return {}
 	var total := 0
 	var pg := _peso_gasto()  # el mismo para todas las de gasto del sorteo
 	for mo in lista:
@@ -69,15 +72,35 @@ func mocion_de(inicio: int) -> Dictionary:
 	return lista[0]
 
 
+func _fecha(inicio: int) -> String:
+	## Fecha (ISO) del primer día de la semana de gobierno `inicio`, contada desde la semana en curso.
+	var _m: MotorTurno = _ref.get_ref()
+	return Time.get_date_string_from_unix_time(_m.mod.ley_presupuestos.dia_semana() - (_m.estado.turno_actual - inicio) * DIAS_SEMANA * 86400)
+
+
+func _vigentes(inicio: int) -> Array:
+	## Mociones que caben en la fecha de la semana `inicio`: «desde» (y «hasta», si trae) con su fuente en leyes.json › veto › mociones.
+	## Una moción sin «desde» cabe siempre. En una partida de hoy caben todas y el sorteo es el de siempre.
+	var lista: Array = _cfg()["mociones"]
+	var f := _fecha(inicio)
+	if f >= String(_cfg().get("todas_desde", "")):
+		return lista
+	return lista.filter(func(mo: Dictionary) -> bool: return f >= String(mo.get("desde", "")) and (not mo.has("hasta") or f <= String(mo["hasta"])))
+
+
 func pendiente() -> Dictionary:
 	## Moción en tu escritorio: {inicio, mocion, vence, prob_insistencia} o {} si no hay.
-	if _cfg().is_empty() or (_ref.get_ref() as MotorTurno).estado.etapa != "gobierno":
+	var _m: MotorTurno = _ref.get_ref()
+	if _cfg().is_empty() or _m.estado.etapa != "gobierno" or _m.legal.sin_congreso():  # sin Congreso no hay mociones que vetar
 		return {}
 	var sem := _semana_gob()
 	var ini := _inicio(sem)
 	if ini < 0 or sem - ini >= int(_cfg()["plazo_semanas"]) or _res().has(str(ini)):
 		return {}
-	return {"inicio": ini, "mocion": mocion_de(ini), "vence": ini + int(_cfg()["plazo_semanas"]), "prob_insistencia": prob_insistencia()}
+	var mo := mocion_de(ini)
+	if mo.is_empty():  # ninguna moción cabe en la fecha de esa semana
+		return {}
+	return {"inicio": ini, "mocion": mo, "vence": ini + int(_cfg()["plazo_semanas"]), "prob_insistencia": prob_insistencia()}
 
 
 func prob_insistencia() -> float:
@@ -275,13 +298,16 @@ func _aplicar(p: Dictionary, accion: String) -> String:
 
 func amanecer() -> void:
 	## Si la moción venció sin decisión, se promulga sola (art. 75 CPR).
-	if _cfg().is_empty() or (_ref.get_ref() as MotorTurno).estado.etapa != "gobierno":
+	var _m: MotorTurno = _ref.get_ref()
+	if _cfg().is_empty() or _m.estado.etapa != "gobierno" or _m.legal.sin_congreso():  # sin Congreso nada se promulga solo
 		return
 	var sem := _semana_gob()
 	var ini := _inicio(sem)
 	if ini < 0 or sem - ini != int(_cfg()["plazo_semanas"]) or _res().has(str(ini)):
 		return
-	_aplicar({"inicio": ini, "mocion": mocion_de(ini), "prob_insistencia": 0.0}, "tacita")
+	var mo := mocion_de(ini)
+	if not mo.is_empty():
+		_aplicar({"inicio": ini, "mocion": mo, "prob_insistencia": 0.0}, "tacita")
 
 
 func reproducir(ent: Dictionary) -> void:
