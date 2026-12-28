@@ -37,6 +37,7 @@ const FIJAS: Array[String] = [
 	"Un partido aliado rompió con tu gobierno.",
 	"Escándalo ministerial.",
 	"Cumpliste una meta interna.",
+	"Espera a tener más capital político y cohesión: el apoyo del Congreso sube con ambos.",
 ]
 ## El Corrector de realismo de una carta (sim/motor_legal.gd › corregir: las dos variantes). Sus marcas son cifras con unidad que arma
 ## MotorLegal.fmt_cifra («75 mil viviendas/año», «1900 US$ M», «12 mil»): se traducen con CIFRAS y la unidad con en.po.
@@ -44,9 +45,13 @@ const CORRECTOR: Array[String] = [
 	"La meta pide %s y la capacidad actual es ~%s. Te ofrezco construirla por tramos: el primero cubre el %d %%.",
 	"La meta pide %s y la capacidad actual es ~%s. Te propongo una versión viable (%d %% de la meta).",
 ]
-## Piezas del Corrector: la cifra de fmt_cifra con o sin «mil» y con o sin unidad («%d mil» ya está en en.po). Una unidad sin traducción
-## (p. ej. «US$ M», igual en inglés) queda tal cual.
-const CIFRAS: Array[String] = ["%d mil %s", "%d mil", "%d %s"]
+## Piezas del Corrector: la cifra de fmt_cifra con o sin «mil» y con o sin unidad («%d mil» ya está en en.po). En inglés el entero
+## lleva coma de miles («~7500» -> «~7,500», «~9000» -> «~9,000»; sim/ lo escribe sin separador y en español queda así). Una unidad sin
+## traducción (p. ej. «US$ M», igual en inglés) queda tal cual.
+const CIFRAS: Array[String] = ["%d mil %s", "%d mil", "%d %s", "%d"]
+## El Corrector de la agenda legislativa (sim/motor_agenda.gd › corrector_de: otra urgencia). La marca es el nombre de la urgencia en minúscula
+## («suma», «discusión inmediata»): se traduce con el nombre de datos (data/leyes.json › agenda.urgencias, «Suma» -> «Urgent»).
+const AGENDA: Array[String] = ["Prueba con urgencia %s (%d %% de aprobación estimada)."]
 ## Unidades de los correctores de las cartas (data/cartas.json › corrector.unidad) que cambian en inglés.
 const UNIDADES: Array[String] = ["viviendas/año"]
 const _SIN_PIEZAS: Array[String] = []
@@ -54,6 +59,7 @@ const _SIN_PIEZAS: Array[String] = []
 static var _dentro := false  # al traducir las piezas se vuelve a consultar el servidor de traducciones: esta no se llama a sí misma
 static var _fijos: Array[String] = []  # el trozo fijo más largo de cada plantilla de PLANTILLAS: filtro rápido antes de probar las expresiones
 static var _fijos_corrector: Array[String] = []  # lo mismo para CORRECTOR
+static var _fijos_agenda: Array[String] = []  # y para AGENDA
 static var _cola := RegEx.create_from_string("^(.+) \\(([^()]+) ([+−])(\\d+(?:,\\d+)?)\\)$")  # «texto (Rótulo −1,5)»
 
 
@@ -71,15 +77,55 @@ static func _frase(s: String) -> String:
 	if _fijos.is_empty():
 		_fijos = _trozos(PLANTILLAS)
 		_fijos_corrector = _trozos(CORRECTOR)
+		_fijos_agenda = _trozos(AGENDA)
 	if _contiene(s, _fijos):
 		var r := ErroresEscenario.traducir(s, PLANTILLAS, _SIN_PIEZAS, true)
 		if r != s:
 			return r
 	if _contiene(s, _fijos_corrector):
-		var r := ErroresEscenario.traducir(s, CORRECTOR, CIFRAS, true)
-		if r != s:
+		var r := _llenar(s, CORRECTOR, _cifra)
+		if r != "":
+			return r
+	if _contiene(s, _fijos_agenda):
+		var r := _llenar(s, AGENDA, _urgencia)
+		if r != "":
 			return r
 	return _opcion_epoca(s)
+
+
+static func _llenar(s: String, plantillas: Array[String], pieza: Callable) -> String:
+	## La primera plantilla que calza (ErroresEscenario._lista: la de más texto fijo primero), traducida con en.po y llena: cada %d tal cual,
+	## cada %s con `pieza`. "" si ninguna calza.
+	for c in ErroresEscenario._lista(plantillas):
+		var m := (c[0] as RegEx).search(s)
+		if m == null:
+			continue
+		var args: Array = []
+		for i in (c[2] as Array).size():
+			args.append(int(m.get_string(i + 1)) if String(c[2][i]) == "d" else pieza.call(m.get_string(i + 1)))
+		return Idioma.t(String(c[1])) % args
+	return ""
+
+
+static func _cifra(v: String) -> String:
+	## «75 mil viviendas/año» -> «75 thousand homes/year», «1900 US$ M» -> «1,900 US$ M»: la forma de CIFRAS en inglés con el entero con
+	## coma de miles y la unidad traducida (o tal cual).
+	for c in ErroresEscenario._lista(CIFRAS):
+		var m := (c[0] as RegEx).search(v)
+		if m == null:
+			continue
+		var args: Array = []
+		for i in (c[2] as Array).size():
+			var x := m.get_string(i + 1)
+			args.append(Tema.miles(int(x)) if String(c[2][i]) == "d" else Idioma.t(x))
+		return Idioma.t(String(c[1])).replace("%d", "%s") % args
+	return Idioma.t(v)
+
+
+static func _urgencia(v: String) -> String:
+	## «discusión inmediata» -> «immediate discussion»: el nombre de datos con mayúscula inicial («Discusión inmediata»), traducido y en minúscula.
+	var t := IdiomaDatos.exacta(v.left(1).to_upper() + v.substr(1))
+	return v if t == "" else t.to_lower()
 
 
 static func _contiene(s: String, fijos: Array[String]) -> bool:

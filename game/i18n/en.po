@@ -21039,3 +21039,11 @@ msgstr "%d thousand %s"
 #: game/frases_sim.gd:51
 msgid "viviendas/año"
 msgstr "homes/year"
+
+#: game/frases_sim.gd:40
+msgid "Espera a tener más capital político y cohesión: el apoyo del Congreso sube con ambos."
+msgstr "Wait until you have more political capital and cohesion: support in Congress rises with both."
+
+#: game/frases_sim.gd:54
+msgid "Prueba con urgencia %s (%d %% de aprobación estimada)."
+msgstr "Try urgency: %s (%d %% estimated approval)."

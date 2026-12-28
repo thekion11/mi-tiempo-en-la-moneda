@@ -34,7 +34,7 @@ func _correr() -> void:
 	var en := _partida(datos)
 	_falsos_positivos()
 	Idioma.aplicar("es")
-	for k in ["huella", "guardado", "sim_pleb", "sim_fiscal", "sim_hitos", "esc_aylwin", "esc_allende", "sim_corrector"]:
+	for k in ["huella", "guardado", "sim_pleb", "sim_fiscal", "sim_hitos", "esc_aylwin", "esc_allende", "sim_corrector", "sim_agenda"]:
 		_check(es[k] == en[k], "«%s» no depende del idioma" % k)
 	_check(String(es["huella"]).length() > 8, "hay huella")
 	_espanol(es)
@@ -133,6 +133,15 @@ func _corrector(m: MotorTurno, datos: Dictionary, out: Dictionary) -> void:
 		e.mano.append(c)
 		e.pa_actual = 8
 		vistos.append(LineaCarta.texto(m, datos["leyes"], 0))
+	# el Corrector de la agenda (sim/motor_agenda.gd › corrector_de): otras urgencias y esperar, como las muestra PanelAgenda._opciones
+	var agenda := m.agenda.corrector_de(datos["cartas"].filter(func(c: Dictionary) -> bool: return c["requisitos"].get("ley") is String)[0], "simple", "")
+	var ag_sim: Array[String] = []
+	for o in agenda["opciones"]:
+		if String(o["tipo"]) != "tramos":
+			ag_sim.append(String(o["texto"]))
+	out["sim_agenda"] = JSON.stringify(ag_sim)
+	out["agenda_es"] = ag_sim
+	out["agenda"] = ag_sim.map(func(t: String) -> String: return Idioma.t(t))
 	out["sim_corrector"] = JSON.stringify(sim_msg)
 	out["corrector_ids"] = ids
 	out["corrector"] = sim_msg.map(func(t: String) -> String: return Idioma.t(t))
@@ -141,23 +150,63 @@ func _corrector(m: MotorTurno, datos: Dictionary, out: Dictionary) -> void:
 
 
 func _falsos_positivos() -> void:
-	## En inglés, FrasesSim no reescribe ningún texto de la interfaz (en.po) ni de los datos (la traducción exacta de IdiomaDatos): o no lo
-	## reconoce, o da lo mismo que la traducción exacta. Sus plantillas (con marcas) no las toca: las traduce en.po.
-	var fs := FrasesSim.new()
+	## Lo que FrasesSim reconoce, no lo que devuelve (la traducción exacta gana antes y taparía una plantilla demasiado ancha): ningún texto
+	## de la interfaz (en.po), de los datos (data/**/*.json, sin data/i18n) ni de los escenarios de las 79 épocas calza con una plantilla de
+	## PLANTILLAS, CORRECTOR o AGENDA. Se miran los textos que llegan a reconocerse (FrasesSim._get_message deja fuera los cortos y los que
+	## traen marcas: esos los traduce en.po). FIJAS no se reconocen (las traduce en.po enteras) y CIFRAS solo se aplican a las piezas del
+	## Corrector. Si un texto calza con la cola de una opción de época, la opción tiene traducción exacta (si no, saldría a medias).
+	var corpus := {}
+	for id: String in _po("res://game/i18n/en.po"):
+		corpus[id] = true
+	var n_po := corpus.size()
+	_textos_datos("res://data", corpus)
+	var n_datos := corpus.size() - n_po
+	var datos_ep := Datos.cargar_todo()
+	var n_gob := 0
+	for ep in Epoca.indice().get("epocas", []):
+		var paquete := Epoca.cargar(String(ep["id"]))
+		for g in paquete.get("gobiernos", []):
+			_cadenas(Epoca.a_escenario(datos_ep, paquete, String(g["id"])), corpus)
+			n_gob += 1
+	var listas := {"PLANTILLAS": ErroresEscenario._lista(FrasesSim.PLANTILLAS), "CORRECTOR": ErroresEscenario._lista(FrasesSim.CORRECTOR), "AGENDA": ErroresEscenario._lista(FrasesSim.AGENDA)}
 	var malos: Array[String] = []
-	var po := _po("res://game/i18n/en.po")
-	for id: String in po:
-		var r := String(fs._get_message(StringName(id), &""))
-		if r != "" and r != String(po[id]):
-			malos.append("%s -> %s" % [id, r])
-	var exacta: Translation = IdiomaDatos._cargados["en"]
-	var lista := exacta.get_message_list()
-	for id in lista:
-		var r := String(fs._get_message(StringName(id), &""))
-		if r != "" and r != String(exacta.get_message(StringName(id))):
-			malos.append("%s -> %s" % [id, r])
-	_check(po.size() > 5000 and lista.size() > 10000, "textos revisados: %d de en.po y %d de datos" % [po.size(), lista.size()])
-	_check(malos.is_empty(), "FrasesSim reescribe %d textos que no son suyos: %s" % [malos.size(), str(malos.slice(0, 5))])
+	var colas: Array[String] = []
+	var mirados := 0
+	for t: String in corpus:
+		if t.length() < 8 or t.contains("%s") or t.contains("%d") or t.contains("%%"):
+			continue
+		mirados += 1
+		for nombre: String in listas:
+			for c in listas[nombre]:
+				if (c[0] as RegEx).search(t) != null and t != String(c[1]):
+					malos.append("%s «%s» calza con «%s»" % [nombre, t, c[1]])
+		var m := FrasesSim._cola.search(t)
+		if m != null and IdiomaDatos.exacta(m.get_string(1)) == "":
+			colas.append(t)
+	print("corpus de FrasesSim: %d de en.po, %d de datos, %d gobiernos de época, %d textos mirados" % [n_po, n_datos, n_gob, mirados])
+	_check(n_po > 5000 and n_datos > 20000 and n_gob == 79 and mirados > 30000, "corpus: %d de en.po, %d de datos, %d gobiernos de época, %d textos mirados" % [n_po, n_datos, n_gob, mirados])
+	_check(malos.is_empty(), "FrasesSim reconoce %d textos que no son suyos: %s" % [malos.size(), str(malos.slice(0, 5))])
+	_check(colas.is_empty(), "%d textos con cola de época sin traducción exacta de la opción: %s" % [colas.size(), str(colas.slice(0, 5))])
+
+
+static func _textos_datos(carpeta: String, corpus: Dictionary) -> void:
+	for sub in DirAccess.get_directories_at(carpeta):
+		if sub != "i18n":
+			_textos_datos(carpeta + "/" + sub, corpus)
+	for f in DirAccess.get_files_at(carpeta):
+		if f.ends_with(".json"):
+			_cadenas(JSON.parse_string(FileAccess.get_file_as_string(carpeta + "/" + f)), corpus)
+
+
+static func _cadenas(v: Variant, corpus: Dictionary) -> void:
+	if v is String:
+		corpus[v] = true
+	elif v is Dictionary:
+		for x in (v as Dictionary).values():
+			_cadenas(x, corpus)
+	elif v is Array:
+		for x in v:
+			_cadenas(x, corpus)
 
 
 static func _po(ruta: String) -> Dictionary:
@@ -209,6 +258,8 @@ func _espanol(es: Dictionary) -> void:
 	_check(es["corrector"] == es["corrector_es"] and (es["corrector"] as Array).size() == 7, "Corrector de las cartas en español, tal cual (%d)" % (es["corrector"] as Array).size())
 	for i in (es["corrector_linea"] as Array).size():
 		_check(String(es["corrector_linea"][i]).ends_with("[b]Corrector:[/b] " + FichaCarta.caber(String(es["corrector_es"][i]))), "franja del Corrector en español: %s" % es["corrector_linea"][i])
+	_check(es["agenda"] == es["agenda_es"] and (es["agenda_es"] as Array).size() == 3 and String(es["agenda_es"][0]).begins_with("Prueba con urgencia suma ("), "Corrector de la agenda en español, tal cual: %s" % str(es["agenda"]))
+	_check((es["corrector"] as Array).any(func(t: String) -> bool: return RegEx.create_from_string("\\d{4}").search(t) != null), "en español la cifra del Corrector queda como la escribe sim/ («1900»): %s" % str(es["corrector"]))
 	_check(es["cortada"] == es["cortada_es"], "opción cortada en español, tal cual: %s" % str(es["cortada"]))
 	_check(es["semana"][0] == SEMANA % "el plebiscito de prueba", "aviso a una semana en español, tal cual: %s" % es["semana"][0])
 	_check(es["ui"][0] == "+0,25" and es["ui"][1] == "−1,50" and es["ui"][2] == "+2,5" and String(es["ui"][3]).contains(" KB") and _coma.search(String(es["ui"][3]).get_slice(" KB", 0).right(6)) != null, "cifras de la interfaz en español: %s" % str((es["ui"] as Array).slice(0, 3)))
@@ -250,6 +301,7 @@ func _ingles(en: Dictionary) -> void:
 		var t := String(corr[i])
 		_check(t.begins_with("The goal calls for ") and t.contains(" and current capacity is ~"), "Corrector de %s en inglés: %s" % [en["corrector_ids"][i], t])
 		_check(t.contains("I offer to build it in stretches: the first one covers ") or t.contains("I propose a viable version ("), "variante del Corrector de %s: %s" % [en["corrector_ids"][i], t])
+		_check(RegEx.create_from_string("\\d{4}").search(t) == null, "cifra del Corrector con coma de miles en inglés: %s" % t)
 		for palabra in [" mil ", "meta", "capacidad", "viviendas", "tramos", "versión"]:
 			_check(not t.contains(palabra), "«%s» en el Corrector en inglés: %s" % [palabra.strip_edges(), t])
 		var linea := String(en["corrector_linea"][i])
@@ -258,7 +310,9 @@ func _ingles(en: Dictionary) -> void:
 	for i in corr.size():
 		por_id[en["corrector_ids"][i]] = String(corr[i])
 	_check(String(por_id.get("viv_acelerar", "")) == "The goal calls for 75 thousand homes/year and current capacity is ~55 thousand homes/year. I propose a viable version (73 % of the goal).", "Corrector de viviendas en inglés: %s" % por_id.get("viv_acelerar", ""))
-	_check(String(por_id.get("com_metro_suroriente", "")).begins_with("The goal calls for 1900 US$ M and current capacity is ~1100 US$ M. I offer to build it in stretches: the first one covers "), "Corrector por tramos en inglés: %s" % por_id.get("com_metro_suroriente", ""))
+	_check(String(por_id.get("com_metro_suroriente", "")).begins_with("The goal calls for 1,900 US$ M and current capacity is ~1,100 US$ M. I offer to build it in stretches: the first one covers "), "Corrector por tramos en inglés: %s" % por_id.get("com_metro_suroriente", ""))
+	var ag: Array = en["agenda"]
+	_check(ag == ["Try urgency: urgent (%s %% estimated approval)." % _ag_pct(ag, 0), "Try urgency: immediate discussion (%s %% estimated approval)." % _ag_pct(ag, 1), "Wait until you have more political capital and cohesion: support in Congress rises with both."], "Corrector de la agenda en inglés: %s" % str(ag))
 	# opción de época cortada: la opción queda tal cual, el rótulo y la cifra en inglés (nunca a medias por las plantillas de datos)
 	var cort: Array = en["cortada"]
 	for i in cort.size():
@@ -270,3 +324,8 @@ func _ingles(en: Dictionary) -> void:
 	for t in sem:
 		_check(String(t).begins_with("1 week left until the vote on ") and not String(t).contains("weeks"), "una semana para votar, en singular: %s" % t)
 	_check(not (en["pleb"] as Array).any(func(t: String) -> bool: return t.begins_with("1 weeks")), "ningún «1 weeks» en el plebiscito: %s" % str(en["pleb"]))
+
+
+static func _ag_pct(ag: Array, i: int) -> String:
+	## La cifra entre paréntesis de una opción de urgencia («97»), para comparar el resto del texto entero.
+	return String(ag[i]).get_slice("(", 1).get_slice(" ", 0) if ag.size() > i else "?"
