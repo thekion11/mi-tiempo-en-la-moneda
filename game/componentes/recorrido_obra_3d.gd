@@ -108,7 +108,7 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 		indice_prin.append(base.size())
 		base.append(a)
 	var sep := (ANCHO_EXISTENTE + ANCHO_NUEVA) * grosor_final  # separada también de lejos, donde las líneas se ensanchan
-	var corr := RecorridoTrazado.separacion(base, otras, sep * 0.9, sep * 0.72)  # con el ancho de lejos: en la vista final no se tocan
+	var corr := RecorridoTrazado.separacion(base, otras, sep * 1.1, sep * 1.1)  # con el ancho de lejos: en la vista final no se tocan
 	_camino.clear()
 	_largos.clear()
 	var acum := 0.0
