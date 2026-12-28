@@ -166,17 +166,17 @@ static func _texto_sede(motor: MotorTurno) -> String:
 		return Idioma.t("Chile es sede %s.") % de
 	var pp := vit.puede_postular()
 	match String(pp["razon"]):
-		"epoca":
+		"sede_epoca":
 			return Idioma.t("En un gobierno de época no se postula a ser sede.")
-		"en_curso":
+		"sede_en_curso":
 			return Idioma.t("Ya hay una candidatura en marcha.")
-		"ya_sede":
+		"sede_ya_ganada":
 			return Idioma.t("Ya ganaste una sede en este gobierno: una por mandato.")
-		"tarde":
+		"sede_tarde":
 			return Idioma.t("Ya no alcanza: la comisión decidiría después de que termine tu mandato.")
-		"espera":
+		"sede_espera":
 			return Idioma.t("Puedes volver a postular en %s.") % Tema.cuantos(int(pp["semanas"]), "semana", "semanas")
-		"no_gobierno":
+		"sede_no_gobierno":
 			return Idioma.t("Se postula desde el gobierno.")
 	return Idioma.t("Puedes postular a traer unos juegos: eliges cuáles y armas la carpeta.")
 

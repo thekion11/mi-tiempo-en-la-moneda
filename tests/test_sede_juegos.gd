@@ -86,12 +86,12 @@ func _postular(datos: Dictionary) -> void:
 	_check(float(pj["prob"]) > float(pu["prob"]), "el mundial juvenil es más fácil de ganar que los Universales (%.2f, %.2f)" % [pj["prob"], pu["prob"]])
 	_check(float(pu["gasto"]) > float(pj["gasto"]) * 5.0, "los Universales cuestan mucho más")
 	var malo := vit.postular("juvenil", {"recintos": "palacio"})
-	_check(not bool(malo["ok"]) and String(malo["razon"]) == "carpeta_invalida", "una carpeta con opciones inventadas no se presenta")
+	_check(not bool(malo["ok"]) and String(malo["razon"]) == "sede_carpeta_invalida", "una carpeta con opciones inventadas no se presenta")
 	var cap := m.estado.ind("capital")
 	var r := vit.postular("continental", _carpeta(m, "continental"))
 	_check(bool(r["ok"]), "se presenta la candidatura (%s)" % str(r))
 	_check(absf(m.estado.ind("capital") - (cap - float(vit.sede_previa("continental", _carpeta(m, "continental"))["capital"]))) < 0.01, "cobra el capital de la carpeta")
-	_check(String(vit.puede_postular()["razon"]) == "en_curso", "una sola candidatura a la vez")
+	_check(String(vit.puede_postular()["razon"]) == "sede_en_curso", "una sola candidatura a la vez")
 	var u: Dictionary = vit.sede_en_curso()
 	_check(not u.is_empty() and int(u["res"]) == m.eventos.semana_abs() + 6, "el resultado se conoce en 6 semanas")
 	var ev := String(datos["leyes"]["vitrina"]["sede"]["gana" if bool(u["gana"]) else "pierde"])
@@ -108,7 +108,7 @@ func _postular(datos: Dictionary) -> void:
 	_check(vit.linea_legado(m.estado.ciclo).begins_with(String(datos["leyes"]["vitrina"]["sede"]["legado"]["gana" if bool(u["gana"]) else "pierde"])), "el legado lo cuenta (%s)" % vit.linea_legado(m.estado.ciclo))
 	if not bool(u["gana"]):
 		var pp := vit.puede_postular()
-		_check(String(pp["razon"]) == "espera" and int(pp["semanas"]) > 0 and int(pp["semanas"]) <= 26, "después de perder, se espera hasta 26 semanas (%s)" % str(pp))
+		_check(String(pp["razon"]) == "sede_espera" and int(pp["semanas"]) > 0 and int(pp["semanas"]) <= 26, "después de perder, se espera hasta 26 semanas (%s)" % str(pp))
 	LiberarMotor.liberar(m)
 
 
@@ -123,7 +123,7 @@ func _ganar(datos: Dictionary) -> void:
 	_check(not m.estado.pendientes.any(func(p: Dictionary) -> bool: return String(p.get("evento", "")).begins_with("evt_vit_sede")), "el juvenil no abre la cadena de villa y velódromo")
 	_jugar(m, 8, SEMILLA)
 	_check(m.estado.ind("fiscal") < fis, "la sede se paga")
-	_check(String(m.mod.sede.puede_postular()["razon"]) == "ya_sede", "una sede ganada por gobierno (%s)" % str(m.mod.sede.puede_postular()))
+	_check(String(m.mod.sede.puede_postular()["razon"]) == "sede_ya_ganada", "una sede ganada por gobierno (%s)" % str(m.mod.sede.puede_postular()))
 	_check(m.mod.sede.linea_legado(m.estado.ciclo) == "Ganaste la sede %s.|del Mundial juvenil", "el legado con su artículo (%s)" % m.mod.sede.linea_legado(m.estado.ciclo))
 	var mc := _gobierno(datos, SEMILLA + 5)
 	mc.catalogo_leyes["vitrina"]["sede"]["voto"]["umbral"] = -1000.0
@@ -146,7 +146,7 @@ func _ganar(datos: Dictionary) -> void:
 	_check(not m2.estado.pendientes.any(func(p: Dictionary) -> bool: return String(p.get("evento", "")).begins_with("evt_vit_sede")), "los Universales no abren la cadena: los inaugura otro")
 	_jugar(m2, 8, SEMILLA)
 	_check(m2.mod.sede.linea_legado(m2.estado.ciclo).begins_with(String(datos["leyes"]["vitrina"]["sede"]["legado"]["lejana"])), "el legado dice que los inaugura otro")
-	_check(String(m2.mod.sede.puede_postular()["razon"]) == "ya_sede", "con los Universales ganados no se vuelve a postular en el mandato")
+	_check(String(m2.mod.sede.puede_postular()["razon"]) == "sede_ya_ganada", "con los Universales ganados no se vuelve a postular en el mandato")
 	LiberarMotor.liberar(m)
 	LiberarMotor.liberar(m2)
 
@@ -166,26 +166,26 @@ func _sin_huella(datos: Dictionary) -> void:
 	a.mod.sede.postular("juvenil", _carpeta(a, "juvenil"))
 	_check(not a.eventos._cumple_requisitos(md), "con la candidatura del jugador, el ministro no pide otra")
 	b.estado.eventos_ocurridos["evt_min_deporte"] = b.eventos.semana_abs()
-	_check(String(b.mod.sede.puede_postular()["razon"]) == "en_curso", "la semana en que el ministro pide su candidatura, se decide esa primero")
+	_check(String(b.mod.sede.puede_postular()["razon"]) == "sede_en_curso", "la semana en que el ministro pide su candidatura, se decide esa primero")
 	b.estado.eventos_ocurridos.erase("evt_min_deporte")
 	var fin := b.turnos_mandato()
 	b.estado.turno_actual = fin - 20
 	_check(bool(b.mod.sede.puede_postular()["ok"]) and not b.mod.sede.a_tiempo("continental") and b.mod.sede.a_tiempo("juvenil"), "a 20 semanas del final, los Continentales ya no alcanzan a abrir")
-	_check(String(b.mod.sede.postular("continental", _carpeta(b, "continental"))["razon"]) == "tarde", "y no se presentan")
+	_check(String(b.mod.sede.postular("continental", _carpeta(b, "continental"))["razon"]) == "sede_tarde", "y no se presentan")
 	b.estado.turno_actual = fin - 3
-	_check(String(b.mod.sede.puede_postular()["razon"]) == "tarde", "a 3 semanas del final, no hay tiempo ni para el resultado")
+	_check(String(b.mod.sede.puede_postular()["razon"]) == "sede_tarde", "a 3 semanas del final, no hay tiempo ni para el resultado")
 	LiberarMotor.liberar(a)
 	LiberarMotor.liberar(b)
 
 
 func _no_se_puede(datos: Dictionary) -> void:
 	var m := Partida.crear(datos, 5, _partido(datos))
-	_check(String(m.mod.sede.puede_postular()["razon"]) == "no_gobierno", "en la previa no se postula")
+	_check(String(m.mod.sede.puede_postular()["razon"]) == "sede_no_gobierno", "en la previa no se postula")
 	LiberarMotor.liberar(m)
 	var esc := Epoca.a_escenario(datos, Epoca.epoca_de("gob_aguirre_cerda_1938"), "gob_aguirre_cerda_1938")
 	var me := Partida.crear(datos, 5, _partido(datos, esc))
 	me.elegir_gabinete(me.estado.gabinete.duplicate())
-	_check(String(me.mod.sede.puede_postular()["razon"]) == "epoca", "en un gobierno de época no se postula")
+	_check(String(me.mod.sede.puede_postular()["razon"]) == "sede_epoca", "en un gobierno de época no se postula")
 	LiberarMotor.liberar(me)
 
 

@@ -21025,6 +21025,30 @@ msgstr "These games wouldn't open before your term ends."
 msgid "No se pudo presentar la candidatura ahora. Cierra la carpeta y revisa el estado de la sede."
 msgstr "The bid couldn't be presented now. Close the dossier and check the hosting status."
 
+msgid "A ser sede se postula desde el gobierno: vuelve cuando estés en La Moneda."
+msgstr "Bids to host games are made from government: come back when you're in La Moneda."
+
+msgid "En un gobierno de época no se postula a ser sede: juégala en un gobierno de hoy."
+msgstr "In a historical government you can't bid to host games: play it in a present-day government."
+
+msgid "Ya ganaste una sede en este gobierno: la próxima toca al siguiente mandato."
+msgstr "You already won a hosting bid in this government: the next one is for the following term."
+
+msgid "Ya hay una candidatura en marcha: espera el resultado de la comisión."
+msgstr "A bid is already under way: wait for the committee's decision."
+
+msgid "Hace poco postulaste: espera el plazo para volver a presentar una carpeta."
+msgstr "You bid recently: wait out the period before presenting another dossier."
+
+msgid "Estos juegos no alcanzan a abrir antes de que termine tu mandato: elige otros más cortos o déjalo al siguiente gobierno."
+msgstr "These games wouldn't open before your term ends: choose shorter ones or leave it to the next government."
+
+msgid "La carpeta tiene opciones que no existen: elige una opción por pregunta."
+msgstr "The dossier has options that don't exist: choose one option per question."
+
+msgid "Te falta capital político para postular: junta más y vuelve a intentarlo."
+msgstr "You don't have enough political capital to bid: build up more and try again."
+
 msgid "Puedes volver a postular en %s."
 msgstr "You can bid again in %s."
 

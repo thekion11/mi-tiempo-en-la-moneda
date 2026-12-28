@@ -82,24 +82,24 @@ func puede_postular() -> Dictionary:
 	## el panel no toca la partida.
 	var m: MotorTurno = _ref.get_ref()
 	if _sede().is_empty() or not m.mod.vitrina.hay() or not _gobierno():
-		return {"ok": false, "razon": "no_gobierno"}
+		return {"ok": false, "razon": "sede_no_gobierno"}
 	if m.mod.indices.epoca():
-		return {"ok": false, "razon": "epoca"}
+		return {"ok": false, "razon": "sede_epoca"}
 	if ganada_en_gobierno():
-		return {"ok": false, "razon": "ya_sede"}
+		return {"ok": false, "razon": "sede_ya_ganada"}
 	if not sede_en_curso().is_empty() or m.mod.vitrina.es_sede():
-		return {"ok": false, "razon": "en_curso"}
+		return {"ok": false, "razon": "sede_en_curso"}
 	for p in m.estado.pendientes:
 		if String(p.get("tipo", "")) == "evento" and String(p.get("evento", "")).begins_with("evt_vit_sede"):
-			return {"ok": false, "razon": "en_curso"}
+			return {"ok": false, "razon": "sede_en_curso"}
 	if int(m.estado.eventos_ocurridos.get("evt_min_deporte", -1)) == m.eventos.semana_abs():
-		return {"ok": false, "razon": "en_curso"}  # el ministro acaba de pedir su candidatura: se decide primero esa
+		return {"ok": false, "razon": "sede_en_curso"}  # el ministro acaba de pedir su candidatura: se decide primero esa
 	var st: Variant = m.estado.extra.get(CLAVE)
 	var falta := int(st["ultima"]) + int(_sede()["semanas_entre_postulaciones"]) - m.eventos.semana_abs() if st is Dictionary and st.has("ultima") else 0
 	if falta > 0:
-		return {"ok": false, "razon": "espera", "semanas": falta}
+		return {"ok": false, "razon": "sede_espera", "semanas": falta}
 	if semanas_que_quedan() <= int(_sede()["semanas_resultado"]):
-		return {"ok": false, "razon": "tarde"}
+		return {"ok": false, "razon": "sede_tarde"}
 	return {"ok": true, "razon": ""}
 
 
@@ -184,16 +184,16 @@ func postular(tipo: String, carpeta: Dictionary) -> Dictionary:
 	if not bool(pp["ok"]):
 		return pp
 	if not _carpeta_valida(tipo, carpeta):
-		return {"ok": false, "razon": "carpeta_invalida"}
+		return {"ok": false, "razon": "sede_carpeta_invalida"}
 	if not a_tiempo(tipo):
-		return {"ok": false, "razon": "tarde"}
+		return {"ok": false, "razon": "sede_tarde"}
 	var m: MotorTurno = _ref.get_ref()
 	var e := m.estado
 	var sc := _sede()
 	var t: Dictionary = sc["tipos"][tipo]
 	var pv := sede_previa(tipo, carpeta)
 	if e.ind("capital") < float(pv["capital"]):
-		return {"ok": false, "razon": "capital"}
+		return {"ok": false, "razon": "sede_capital"}
 	var orden: Array[String] = []
 	for q in t["pregunta"]:
 		orden.append(String(carpeta[q]))
