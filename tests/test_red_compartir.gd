@@ -55,6 +55,7 @@ func _correr() -> void:
 	_epoca(d)
 	_leyenda(d)
 	_rotulos(d)
+	await _todos_con_nombre(d)
 	_carrera(d)
 	_final(d)
 	_otra_partida(d)
@@ -159,6 +160,50 @@ func _rotulos(d: Dictionary) -> void:
 						mal.append("se tapan: %s y %s" % [x["texto"], r["puestos"][j]["texto"]])
 			_check(mal.is_empty(), "%d líneas en %s: %s" % [n, tam, mal])
 			v.free()
+
+
+func _todos_con_nombre(d: Dictionary) -> void:
+	## En la imagen para compartir cada estación tuya lleva su nombre completo: con una a cinco líneas, con las estaciones que trae el Comité y
+	## con siete por línea (el máximo al mover el trazado).
+	for n in range(1, 6):
+		for siete in [false, true]:
+			var m := AyudaRed.con_lineas(d, 20261226, n, 60)
+			for ln in m.estado.lineas_jugador if siete else []:
+				var est: Array = []
+				var nom: Array = []
+				for k in range(7):
+					var t := float(k) / 6.0 * float((ln["estaciones"] as Array).size() - 1)
+					var i := mini(int(t), (ln["estaciones"] as Array).size() - 2)
+					est.append([lerpf(ln["estaciones"][i][0], ln["estaciones"][i + 1][0], t - float(i)), lerpf(ln["estaciones"][i][1], ln["estaciones"][i + 1][1], t - float(i))])
+					nom.append("%s %s" % [["Plaza Baquedano", "Los Leones", "Cementerio General", "Pudahuel Norponiente", "Mercado Central", "Las Rejas", "Santa Julia Norte"][k], ln["id"]])
+				ln["estaciones"] = est
+				ln["nombres_estaciones"] = nom
+			var lz := PantallaRed.lienzo(m)
+			root.add_child(lz)
+			await process_frame
+			await process_frame
+			var v: RedVista = lz.find_child("Plano", true, false)
+			var r := v.rotular(v.geometria())
+			var puestos := {}
+			var tapan := []
+			for i in range(r["puestos"].size()):
+				var x: Dictionary = r["puestos"][i]
+				if x.is_empty():
+					continue
+				puestos[x["texto"]] = true
+				if not Rect2(Vector2.ZERO, v.size).encloses(x["caja"]):
+					tapan.append("fuera: %s" % x["texto"])
+				for j in range(i):
+					if not (r["puestos"][j] as Dictionary).is_empty() and (x["caja"] as Rect2).grow(-2.0).intersects((r["puestos"][j]["caja"] as Rect2).grow(-2.0)):
+						tapan.append("%s y %s" % [x["texto"], r["puestos"][j]["texto"]])
+			var faltan := []
+			for ln in m.estado.lineas_jugador:
+				for x in ln["nombres_estaciones"]:
+					if not puestos.has(RedCrecimiento.estacion(String(x))):
+						faltan.append(x)
+			_check(faltan.is_empty() and tapan.is_empty(), "imagen con %d líneas%s: sin nombre %s; se tapan %s" % [n, " de siete estaciones" if siete else "", faltan, tapan])
+			lz.queue_free()
+			await process_frame
 
 
 func _carrera(d: Dictionary) -> void:
