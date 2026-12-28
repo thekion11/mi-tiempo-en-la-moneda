@@ -63,10 +63,11 @@ func material(color: Color, disco: bool, emision := 0.0, por_instancia := false,
 	return m
 
 
-func resaltar(cuanto: float, apagar: float, realzar: float) -> void:
-	## Vista final: las líneas que ya existían se acercan al fondo y la nueva se ensancha (cuanto = 0, todo normal).
+func resaltar(cuanto: float, apagar: float, realzar: float, afinar: float) -> void:
+	## Vista final: las líneas que ya existían se acercan al fondo y se afinan, y la nueva se ensancha (cuanto = 0, todo normal).
 	for m in _apagables:
 		m.set_shader_parameter("apagado", apagar * cuanto)
+		m.set_shader_parameter("realce", lerpf(1.0, afinar, cuanto))
 	for m in _realzables:
 		m.set_shader_parameter("realce", lerpf(1.0, realzar, cuanto))
 

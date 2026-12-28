@@ -94,11 +94,10 @@ static func _fuera_del_principal(pila: Array, ramales: Array) -> Array:
 
 static func separacion(camino: Array[Vector3], otras: Array[Vector3], cerca: float, corrimiento: float) -> Array[Vector3]:
 	## Corrimiento lateral de cada punto del recorrido donde la línea nueva corre encima de otra (a menos de `cerca`): se aparta
-	## hacia el lado contrario hasta quedar a `corrimiento` de ella (lo que falte, no más), suavizado para que no zigzaguee.
+	## hacia el lado contrario, suavizado para que no zigzaguee, y así se ven las dos.
 	var n := camino.size()
 	var cuanto: Array[float] = []
 	var lado: Array[float] = []
-	var falta: Array[float] = []  # cuánto le falta a cada punto para quedar a `corrimiento` de la otra línea
 	var normal: Array[Vector3] = []
 	for i in range(n):
 		var t := camino[mini(i + 1, n - 1)] - camino[maxi(i - 1, 0)]
@@ -113,7 +112,6 @@ static func separacion(camino: Array[Vector3], otras: Array[Vector3], cerca: flo
 				mejor = d
 				hacia = o - camino[i]
 		cuanto.append(1.0 if mejor < cerca else 0.0)
-		falta.append(maxf(0.0, corrimiento - mejor) if mejor < cerca else 0.0)
 		lado.append(-signf(nv.dot(hacia)) if mejor < cerca else 0.0)
 	# solo donde corre junto a otra un buen trecho (≥ 8 puntos, ~400 m): en un cruce no se aparta, porque al cambiar de lado haría un rulo
 	var tramo_lado: Array[float] = []
@@ -143,19 +141,16 @@ static func separacion(camino: Array[Vector3], otras: Array[Vector3], cerca: flo
 	var res: Array[Vector3] = []
 	for k in range(n):
 		var suma := 0.0
-		var aparte := 0.0
 		var m := 0
 		var nv := Vector3.ZERO  # la normal promediada (±6 puntos): en una curva cerrada no da vuelta de golpe
 		for j2 in range(maxi(0, k - 8), mini(n, k + 9)):
 			suma += tramo_lado[j2]
-			aparte += falta[j2] if tramo_lado[j2] != 0.0 else 0.0
 			m += 1
 			if absi(j2 - k) <= 6:
 				nv += normal[j2]
 		nv = nv.normalized() if nv.length() > 0.0001 else normal[k]
 		var u := clampf(absf(suma / m) * 1.4, 0.0, 1.0)
-		aparte = aparte / maxf(absf(suma), 1.0)  # lo que falta, promediado en el tramo: sin escalones
-		res.append(nv * signf(suma) * u * u * (3.0 - 2.0 * u) * aparte)  # entra y sale suave en ~400 m, sin escalón; solo lo que falta
+		res.append(nv * signf(suma) * u * u * (3.0 - 2.0 * u) * corrimiento)  # entra y sale suave en ~400 m, sin escalón
 	return res
 
 
