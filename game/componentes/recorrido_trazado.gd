@@ -125,11 +125,18 @@ static func separacion(camino: Array[Vector3], otras: Array[Vector3], cerca: flo
 		var j := i
 		while j < n and cuanto[j] > 0.0:
 			j += 1
-		var voto := 0.0  # un solo lado para todo el tramo, el de la mayoría: cambiar de lado a medio tramo dibujaba una S
-		for v in range(i, j):
-			voto += lado[v]
-		for k in range(i, j):
-			tramo_lado[k] = (1.0 if voto >= 0.0 else -1.0) if j - i >= 8 else 0.0
+		var cortes: Array[int] = [i]  # la otra línea cruza de lado de verdad (y sigue del otro lado hasta que se separan): ahí se parte
+		for k in range(i + 1, j - 5):
+			if lado[k] != lado[k - 1] and range(k, j).all(func(v: int) -> bool: return lado[v] == lado[k]):
+				cortes.append(k)
+				break
+		cortes.append(j)
+		for c in range(cortes.size() - 1):  # cada parte, un solo lado (el de su mayoría): cambiar a cada rato dibujaba eses
+			var voto := 0.0
+			for v in range(cortes[c], cortes[c + 1]):
+				voto += lado[v]
+			for k in range(cortes[c], cortes[c + 1]):
+				tramo_lado[k] = (1.0 if voto >= 0.0 else -1.0) if j - i >= 8 else 0.0
 		i = j
 	var res: Array[Vector3] = []
 	for k in range(n):

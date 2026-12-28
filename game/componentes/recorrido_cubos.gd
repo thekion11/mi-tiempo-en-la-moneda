@@ -38,7 +38,7 @@ func en_vista(mapa: RecorridoObra3D) -> PackedVector3Array:
 		hi = hi.max(Vector2(g.x, g.z))
 	lo -= Vector2(3, 3)  # las líneas van a distinto alto según el terreno
 	hi += Vector2(3, 3)
-	paso = clampi(int((hi.x - lo.x) / 40.0), 1, 3)
+	paso = 1 if mapa.detalle_cercano else clampi(int((hi.x - lo.x) / 40.0), 1, 3)  # de cerca, todos: con la cámara inclinada la huella engaña
 	var res := PackedVector3Array()
 	for cx in range(floori(lo.x / CUBO), floori(hi.x / CUBO) + 1):
 		for cz in range(floori(lo.y / CUBO), floori(hi.y / CUBO) + 1):

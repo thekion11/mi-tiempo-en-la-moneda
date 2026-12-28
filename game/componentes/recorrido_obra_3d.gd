@@ -107,7 +107,7 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 		indice_prin.append(base.size())
 		base.append(a)
 	var sep := (ANCHO_EXISTENTE + ANCHO_NUEVA) * grosor_final  # separada también de lejos, donde las líneas se ensanchan
-	var corr := RecorridoTrazado.separacion(base, otras, sep * 0.6, sep * 0.62)
+	var corr := RecorridoTrazado.separacion(base, otras, sep * 0.8, sep * 0.72)  # con el ancho de lejos: en la vista final no se tocan
 	_camino.clear()
 	_largos.clear()
 	var acum := 0.0
@@ -314,7 +314,7 @@ func _vistas(previas: Array) -> void:
 	var vc := RecorridoCamara.encuadre(red, aspecto, FOV, 0.62 if aspecto < 0.8 else 1.0)
 	_vista_ciudad_mira = vc[1]
 	_vista_ciudad_pos = vc[0]
-	var vf := RecorridoCamara.encuadre(nueva, aspecto, FOV)
+	var vf := RecorridoCamara.encuadre(red if aspecto > 1.2 else nueva, aspecto, FOV)  # en horizontal cabe la red entera
 	_vista_final_mira = vf[1]
 	_vista_final_pos = vf[0]
 
@@ -340,21 +340,21 @@ func ir_a(t: float) -> void:
 	var con_giro := false
 	if _t < T_ENTRADA:
 		var u := smoothstep(0.0, 1.0, _t / T_ENTRADA)
-		var c: Array = _seguir(_paradas[0])
+		var c: Array = _seguir(RecorridoMarcha.camara((_t - T_ENTRADA) / (T_SALIDA - T_ENTRADA), _paradas))  # el destino ya se mueve al final
 		pos = _vista_ciudad_pos.lerp(c[0], u)
 		mira = _vista_ciudad_mira.lerp(c[1], u)
 		giro = _mirar(_vista_ciudad_pos, _vista_ciudad_mira).slerp(_mirar(c[0], c[1]), u)
 		con_giro = true
 	elif _t < T_SALIDA:
-		s = RecorridoMarcha.cabeza((_t - T_ENTRADA) / (T_SALIDA - T_ENTRADA), _paradas)  # la cámara va con el tren, que para en cada andén
-		var c: Array = _seguir(s)
+		s = RecorridoMarcha.cabeza((_t - T_ENTRADA) / (T_SALIDA - T_ENTRADA), _paradas)  # el tren para en cada andén; la cámara, suave
+		var c: Array = _seguir(RecorridoMarcha.camara((_t - T_ENTRADA) / (T_SALIDA - T_ENTRADA), _paradas))
 		pos = c[0]
 		mira = c[1]
 	else:
 		s = 1.0
 		var u := smoothstep(0.0, 1.0, clampf((_t - T_SALIDA) / (T_TREN - T_SALIDA), 0.0, 1.0))
-		var c: Array = _seguir(_paradas[-1])
-		pos = (c[0] as Vector3).lerp(_vista_final_pos, u)
+		var c: Array = _seguir(RecorridoMarcha.camara(1.0, _paradas))
+		pos = (c[0] as Vector3).lerp(_vista_final_pos, u).lerp(_vista_final_mira, 0.06 * clampf((_t - T_TREN) / (1.0 - T_TREN), 0.0, 1.0))  # al final, acerca suave
 		mira = (c[1] as Vector3).lerp(_vista_final_mira, u)
 		giro = _mirar(c[0], c[1]).slerp(_mirar(_vista_final_pos, _vista_final_mira), u)
 		con_giro = true
@@ -410,11 +410,11 @@ func _mover_tren(cabeza: float, lejos: float) -> void:
 		var nace := smoothstep(T_ENTRADA * 0.75, T_ENTRADA, _t)  # el tren aparece creciendo al terminar la bajada
 		v.visible = nace > 0.0 and f >= 0.0
 		if v.visible:
-			var a := _en(f)
-			var b := _en(f + 0.004)
+			var a := _en(f - largo * 0.45)  # sobre la línea y orientado según la cuerda de sus extremos: en una curva no se sale
+			var b := _en(f + largo * 0.45)
 			if a.distance_to(b) > 0.001:
 				var sobre := Vector3(0, ANCHO_NUEVA * g * ANCHO_TREN * 0.5 + 0.1, 0)
-				v.look_at_from_position(a + sobre, b + sobre, Vector3.UP)
+				v.look_at_from_position(_en(f) + sobre, _en(f) + (b - a) + sobre, Vector3.UP)
 				v.scale = Vector3(g / grosor_final, g / grosor_final, g * escala / (grosor_final * _escala_tren)) * maxf(nace, 0.01)  # se armó con el tamaño de lejos
 
 

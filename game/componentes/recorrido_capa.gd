@@ -25,6 +25,7 @@ var _antes := {}  # nombre de estación -> dónde quedó su etiqueta (respecto d
 var _obs := {}  # obstáculos en pantalla por celda de CELDA_OBS px: cada letrero mira solo las celdas que cubre
 var _cubos := RecorridoCubos.new()  # proyecta solo los puntos de líneas que caen en la vista
 var _holgura := 2.0  # píxeles que un letrero guarda de un punto de línea
+var _dos_filas := {}  # nombre de estación -> si sus combinaciones iban en dos filas en el cuadro anterior
 var _k := 1.0  # escala de los letreros
 var _sz := Vector2.ZERO  # tamaño de la capa en las unidades de los letreros
 
@@ -102,7 +103,7 @@ func _draw() -> void:
 	var zona := Rect2(MARGEN, alto_titulo + 4.0, _sz.x - 2.0 * MARGEN, _sz.y - alto_titulo - alto_ficha - 8.0)
 	_obs.clear()  # líneas y estaciones en pantalla: un nombre de calle no se pone encima
 	var cerca := _cubos.en_vista(mapa)
-	_holgura = 2.0 * float(_cubos.paso)  # con puntos más ralos, cada letrero guarda más distancia de ellos
+	_holgura = 1.0 + 2.0 * float(_cubos.paso)  # con puntos más ralos, cada letrero guarda más distancia de ellos
 	for q in cerca:
 		var o := _local(q)
 		if o != Vector2.INF and zona.has_point(o):
@@ -159,7 +160,7 @@ func _buscar(p: Vector2, tam: Vector2, sep: float, rad: float, zona: Rect2, ante
 	if antes != null:  # si donde estaba sigue libre, se queda ahí sin buscar (y sin costo en ese cuadro)
 		var c0 := Rect2(p + Vector2(antes), tam)
 		c0.position = c0.position.clamp(zona.position, zona.end - c0.size)
-		if not _toca_circulo(c0, p, rad) and _libre(c0) and _sobre_linea(c0) == 0 \
+		if not _toca_circulo(c0, p, rad) and _libre(c0) and _sobre_linea(c0) == 0 and (c0.get_center() - p).length() < rad + tam.x * 0.5 + 40.0 \
 				and not aros.any(func(a: Dictionary) -> bool: return Vector2(a["c"]) != p and _toca_circulo(c0, a["c"], a["r"])):
 			return [c0, (c0.get_center() - p).length() * 0.05]
 	for dist in [sep, sep + 16.0, sep + 36.0, sep + 64.0, sep + 100.0, sep + 150.0, sep + 210.0]:  # cerca primero; lejos, con conector
@@ -223,7 +224,7 @@ func _alto(filas: Array) -> float:
 
 func _estacion(f: Font, r: Dictionary, zona: Rect2) -> void:
 	var p := _local(r["p"])
-	if p == Vector2.INF or not zona.has_point(p):
+	if p == Vector2.INF or not zona.grow(30.0).has_point(p):  # una estación en el borde, a medio entrar, conserva su nombre
 		return
 	var texto: String = r["texto"]
 	var vista_final := mapa.mostrar_ficha  # en la vista entera, solo el nombre: los aros ya dicen dónde combina y la ficha, los baños
@@ -233,13 +234,14 @@ func _estacion(f: Font, r: Dictionary, zona: Rect2) -> void:
 	var extra_banos := 34.0 if con_banos else 0.0
 	var rad := _radio_en_pantalla(r, p)
 	var sep := rad + 4.0
-	var filas := _filas(f, combina, INF)
+	var dos := bool(_dos_filas.get(texto, false)) and combina.size() > 1  # se queda con las filas que tenía, para no saltar
+	var filas := _filas(f, combina, maxf(ancho_nombre, 60.0) if dos else INF)
 	var h := _alto(filas)
 	var rc := Rect2(p + Vector2(sep, -h * 0.5), Vector2(maxf(ancho_nombre, _ancho_filas(f, filas)) + 16.0 + extra_banos, h))
 	rc.position = rc.position.clamp(zona.position, zona.end - rc.size)
 	var hallado := _buscar(p, rc.size, sep, rad, zona, _antes.get(texto))
-	if float(hallado[1]) >= 20.0 and combina.size() > 1:  # sin lugar libre en una fila: las combinaciones en dos filas, más angosta
-		var angostas := _filas(f, combina, maxf(ancho_nombre, 60.0))
+	if float(hallado[1]) >= 20.0 and combina.size() > 1:  # sin lugar libre: prueba la otra forma (una fila o dos, más angosta)
+		var angostas := _filas(f, combina, INF if dos else maxf(ancho_nombre, 60.0))
 		var h2 := _alto(angostas)
 		var t2 := Vector2(maxf(ancho_nombre, _ancho_filas(f, angostas)) + 16.0 + extra_banos, h2)
 		var otro := _buscar(p, t2, sep, rad, zona, _antes.get(texto))
@@ -247,7 +249,17 @@ func _estacion(f: Font, r: Dictionary, zona: Rect2) -> void:
 			hallado = otro
 			filas = angostas
 			h = h2
+			dos = not dos
+	if float(hallado[1]) >= 20.0 and (not filas.is_empty() or con_banos):  # tampoco cabe: solo el nombre, sin insignias ni baños
+		var solo := _buscar(p, Vector2(ancho_nombre + 16.0, _alto([])), sep, rad, zona, _antes.get(texto))
+		if float(solo[1]) < float(hallado[1]):
+			hallado = solo
+			filas = []
+			h = _alto([])
+			con_banos = false
 	var mejor: float = hallado[1]
+	if not zona.has_point(p) and mejor >= 20.0:  # a medio entrar, solo si cabe limpio
+		return
 	if mejor < INF:
 		rc = hallado[0]
 	else:  # el aro llena casi la pantalla (muy de cerca): al lado de él con más espacio, aunque quede en parte fuera
@@ -259,6 +271,7 @@ func _estacion(f: Font, r: Dictionary, zona: Rect2) -> void:
 	_ocupado.append(Rect2(p - Vector2(rad, rad), Vector2(rad, rad) * 2.0))  # ni una calle ni otra estación encima del aro nuevo
 	colocados.append({"r": rc, "tipo": "estacion", "texto": texto, "c": p, "rad": rad})
 	_antes[texto] = rc.position - p
+	_dos_filas[texto] = dos
 	_caja(rc, Color(Tema.CREMA, 0.95), r["color"])
 	draw_string(f, rc.position + Vector2(9, TAM_ESTACION + 3), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_ESTACION, Tema.TINTA)
 	for i in range(filas.size()):

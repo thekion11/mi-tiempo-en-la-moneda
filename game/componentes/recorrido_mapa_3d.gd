@@ -34,7 +34,7 @@ func _discos(puntos: Array[Vector3], radio: float, alto: float, material: Materi
 	cil.top_radius = 1.0
 	cil.bottom_radius = 1.0
 	cil.height = 1.0
-	cil.radial_segments = 16
+	cil.radial_segments = 32  # con 16 un andén grande se veía octágono
 	cil.rings = 1
 	mm.mesh = cil
 	mm.instance_count = puntos.size()

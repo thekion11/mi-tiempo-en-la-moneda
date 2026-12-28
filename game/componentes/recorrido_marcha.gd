@@ -57,3 +57,12 @@ static func en(s: float, camino: Array[Vector3], largos: Array[float]) -> Vector
 		return camino[-1]
 	var tramo := largos[i] - largos[i - 1]
 	return camino[i - 1].lerp(camino[i], 0.0 if tramo <= 0.0 else (objetivo - largos[i - 1]) / tramo)
+
+
+static func camara(u: float, p: Array[float]) -> float:
+	## Dónde mira la cámara: la cabeza del tren promediada alrededor de u. Sigue al tren sin detenerse en seco en cada andén y
+	## empieza a moverse un poco antes de que termine la bajada, así no frena al llegar abajo.
+	var suma := 0.0
+	for k in range(-4, 5):
+		suma += cabeza(u + float(k) * 0.012, p)
+	return suma / 9.0
