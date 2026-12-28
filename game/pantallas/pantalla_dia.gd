@@ -233,6 +233,8 @@ func _jugar() -> void:
 		msg = tr("«%s» ingresó al Congreso: mira la votación en la pestaña Congreso.") % String(vuelo.get("carta", {}).get("titulo", "El proyecto"))
 	elif r.get("corrector", {}).get("aplica", false):
 		msg = tr("Versión viable aplicada (%s).") % Tema.pct_frac(float(r["corrector"]["ratio"]))
+	var abre := ObrasVista.aviso_linea_real(motor, n_reg)  # Metro real: dice cuándo abre la línea (antes solo en la nota bajo el mapa)
+	msg = abre if abre != "" and not r.get("promesa", false) else msg
 	_avisar((msg if cambios == "" else msg + " " + cambios) + Barras.sufijo_carta(r))
 	var color := Tema.mal() if bool(r.get("salio_mal", false)) or bool(r.get("escandalo", false)) else Tema.bien()
 	ManoVuelo.lanzar(_capa, vuelo, _mapa, _region, color, func(destino: Vector2) -> void:

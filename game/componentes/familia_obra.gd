@@ -216,6 +216,8 @@ static func llenar(plantilla: String, valores: Dictionary) -> String:
 
 static func nombre_linea(o: Dictionary) -> String:
 	## Nombre corto de la obra para {linea}: sin paréntesis ni «Nueva», «Construcción» o «Concesión», hasta MAX_LINEA letras.
+	if String(o.get("linea_real", "")) != "":  # Metro real: «Línea 7» traducido (el nombre largo va en español en los datos)
+		return Idioma.t("Línea %s") % String(o["linea_real"]).trim_prefix("L")
 	var t := String(o.get("nombre", ""))
 	var limpio := ""
 	var hondo := 0

@@ -21185,12 +21185,12 @@ msgstr "Lines are built while governing, in the present: come back when you are 
 msgid "Ese trazado no se entiende: borra las estaciones y vuelve a ponerlas."
 msgstr "That route cannot be read: clear the stations and place them again."
 
-msgid "Esa línea aún está en obras: amplíala cuando abra."
-msgstr "That line is still under construction: extend it once it opens."
+msgid "Esa línea aún está en obras: espera a que abra para ampliarla."
+msgstr "That line is still under construction: wait until it opens to extend it."
 
 
-msgid "Hay dos estaciones a menos de 300 m: separa una o quítala."
-msgstr "Two stations are less than 300 m apart: move one away or remove it."
+msgid "Hay dos estaciones a menos de 300 m: separa una o quítala antes de aprobar."
+msgstr "Two stations are less than 300 m apart: move one or remove it before approving."
 
 
 
@@ -21314,14 +21314,14 @@ msgstr "A new line has at least three stations: tap the map where the next one g
 msgid "No te quedan movimientos para aprobarla esta semana: termina la semana y vuelve, tu trazado te espera aquí."
 msgstr "You have no moves left to approve it this week: end the week and come back, your route will be waiting here."
 
-msgid "No te alcanza el capital político para aprobarla: júntalo o baja las expropiaciones."
-msgstr "You don't have enough political capital to approve it: build it up or cut expropriations."
+msgid "No te alcanza el capital político para aprobarla: baja las expropiaciones o termina la semana y junta más."
+msgstr "You don't have enough political capital to approve it: cut expropriations or end the week and build up more."
 
-msgid "Es muy corta para su tipo: alárgala con más estaciones."
-msgstr "It is too short for its type: add more stations."
+msgid "Es muy corta para su tipo: sigue poniendo estaciones para alargarla."
+msgstr "It is too short for its type: keep adding stations to make it longer."
 
-msgid "Es casi el mismo recorrido de una línea que ya existe: llévala por otra zona."
-msgstr "It is almost the same route as an existing line: run it elsewhere."
+msgid "Es casi el mismo recorrido de una línea que ya existe: elige otra zona o amplía esa línea."
+msgstr "It is almost the same route as an existing line: choose another area or extend that line."
 
 msgid "mil"
 msgstr "a thousand"
@@ -21344,8 +21344,8 @@ msgstr "under construction %s"
 msgid "Cruza %s m de cerro por arriba: rodéalo o cambia a Metro, que pasa por debajo."
 msgstr "It crosses %s m of hillside on the surface: go around it or switch to Metro, which runs underneath."
 
-msgid "Cruza un cerro por arriba: rodéalo o cambia a Metro, que pasa por debajo."
-msgstr "It crosses a hill on the surface: go around it or switch to Metro, which runs underneath."
+msgid "Cruza un cerro por arriba: rodéalo o usa Metro, que pasa por debajo."
+msgstr "It crosses a hill on the surface: go around it or use Metro, which runs underneath."
 
 msgid "otras líneas, sobre todo %s"
 msgstr "other lines, mainly %s"
@@ -21355,3 +21355,12 @@ msgstr "%d m away"
 
 msgid "Avance: %d %%"
 msgstr "Progress: %d%%"
+
+msgid "adelantada a %s"
+msgstr "brought forward to %s"
+
+msgid "%s abrirá el %s."
+msgstr "%s will open on %s."
+
+msgid "%s · abre el %s"
+msgstr "%s · opens on %s"

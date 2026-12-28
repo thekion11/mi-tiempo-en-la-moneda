@@ -11,6 +11,8 @@ const PROFUNDIDAD := 3  # motor → sub-motor → sus ayudantes (p. ej. MotorEve
 static func liberar(motor: RefCounted) -> void:
 	## Corta los ciclos motor ↔ sub-motores (y el Callable de los pisos regionales) para que Godot libere la partida; el motor no se puede usar después.
 	var vistos := {}
+	if motor is MotorTurno:
+		LineasReales.olvidar((motor as MotorTurno).estado)  # cachés de las líneas reales de Metro de esta partida
 	_soltar(motor, PROFUNDIDAD, vistos)
 
 

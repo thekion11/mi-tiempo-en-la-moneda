@@ -78,7 +78,8 @@ static func detalles(p_motor: MotorTurno, o: Dictionary) -> Array[String]:
 		if String(ef.get("ind", "")) == "aprobacion":
 			ap += float(ef["delta"])
 	if not is_zero_approx(ap):
-		res.append(Idioma.t("Aprobación %s en %s") % [Tema.dec_signo(ap), NombreRegion.de_id(p_motor.regiones.catalogo, String(o["region"]), true)])
+		var donde := NombreRegion.de_id(p_motor.regiones.catalogo, String(o["region"]), true)  # sin región elegida reparte en todas: sin «en»
+		res.append(Idioma.t("Aprobación %s en %s") % [Tema.dec_signo(ap), donde] if donde != "" else Idioma.t("Aprobación %s") % Tema.dec_signo(ap))
 	var cid := String(o.get("carta_id", ""))
 	for pr in p_motor.estado.promesas_campana:
 		if cid != "" and String(pr.get("carta_id", "")) == cid:
@@ -118,7 +119,8 @@ func _ready() -> void:
 		col.add_child(Tema.etiqueta(Idioma.t(String(obra.get("nombre", ""))), 14, Tema.CREMA))
 	var semanas := ceili(float(obra.get("dias_totales", 0)) / maxf(1.0, float(motor.estado.dias_por_turno)))
 	var ret := int(obra.get("retrasos", 0))
-	var sub := Idioma.t("%s · %s de obra") % [NombreRegion.de_id(motor.regiones.catalogo, String(obra.get("region", "")), false), Tema.cuantos(semanas + ret, "semana", "semanas")]
+	var region := NombreRegion.de_id(motor.regiones.catalogo, String(obra.get("region", "")), false)
+	var sub := region if bool(obra.get("sin_duracion", false)) else Idioma.t("%s · %s de obra") % [region, Tema.cuantos(semanas + ret, "semana", "semanas")]
 	if ret > 0:
 		sub += Idioma.t(" (%s)") % Tema.cuantos(ret, "semana de retraso", "semanas de retraso")
 	col.add_child(Tema.etiqueta(sub, 13, Tema.TEXTO_SUAVE))

@@ -71,7 +71,7 @@ static func observacion(o: Dictionary, a: Dictionary) -> String:
 		"superpuesta":
 			return Idioma.t("El %d %% va junto a %s: llévala a una zona sin Metro.") % [roundi(float(o["pct"]) * 100.0), junto_a(a)]
 		"cerro":
-			return Idioma.t("Cruza un cerro por arriba: rodéalo o cambia a Metro, que pasa por debajo.")
+			return Idioma.t("Cruza un cerro por arriba: rodéalo o usa Metro, que pasa por debajo.")
 		"cerca":
 			return Idioma.t("Entre %s hay solo %s m: separa una o quítala.") % [par(int(o["i"]), a), Tema.miles(roundi(float(o["m"]) / 10.0) * 10)]
 		"lejos":
