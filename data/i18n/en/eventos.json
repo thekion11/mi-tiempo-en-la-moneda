@@ -1850,6 +1850,13 @@
    "opciones.1.texto": "Start with the village, which will later be social housing",
    "opciones.2.texto": "Announce first and plan later"
   },
+  "evt_vit_sede_gana_j": {
+   "titulo": "We're the hosts!",
+   "descripcion": "The committee read out \"Chile\" in a strange accent and nobody corrected it. There are months left to get everything ready.",
+   "opciones.0.texto": "Start with the training venues",
+   "opciones.1.texto": "Start with the village, which will later be social housing",
+   "opciones.2.texto": "Announce first and plan later"
+  },
   "evt_vit_sede_pierde": {
    "titulo": "Somebody else got it",
    "descripcion": "We lost by three votes. The delegation had already ordered the T-shirts.",

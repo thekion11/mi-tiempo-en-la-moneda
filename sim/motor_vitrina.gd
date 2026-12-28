@@ -254,14 +254,18 @@ func anotar_hito(h: Dictionary) -> void:
 
 
 func es_sede() -> bool:
-	## ¿Está el país organizando unos juegos? (ganó la sede hace menos de localia_semanas, en este gobierno).
+	## ¿Está el país organizando unos juegos? (ganó la sede hace menos de localia_semanas, en este gobierno; por la cadena del ministro o
+	## por la candidatura del jugador, sim/sede_juegos.gd).
 	var m: MotorTurno = _ref.get_ref()
 	var tc: Dictionary = _cfg()["temporadas"]
-	if not m.estado.eventos_ocurridos.has(String(tc["sede"])):
-		return false
-	var s := int(m.estado.eventos_ocurridos[String(tc["sede"])])
 	var ahora := m.eventos.semana_abs()
-	return ahora - s <= int(tc["localia_semanas"]) and s >= ahora - m.estado.turno_actual
+	for id in [String(tc["sede"]), String(_cfg().get("sede", {}).get("gana", ""))]:
+		if id == "" or not m.estado.eventos_ocurridos.has(id):
+			continue
+		var s := int(m.estado.eventos_ocurridos[id])
+		if ahora - s <= int(tc["localia_semanas"]) and s >= ahora - m.estado.turno_actual:
+			return true
+	return false
 
 
 func _aviso(id: String, tx: Dictionary, efs: Array) -> Dictionary:

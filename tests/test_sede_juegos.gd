@@ -102,7 +102,7 @@ func _postular(datos: Dictionary) -> void:
 	print("SEDE: continental voto %.1f, %s, costo %.2f" % [u["voto"], "gana" if u["gana"] else "pierde", u["costo"]])
 	_check(vit.linea_legado(m.estado.ciclo) == "", "antes del resultado, el legado no dice nada")
 	_jugar(m, 8, SEMILLA)
-	var gano := m.estado.eventos_ocurridos.has("evt_vit_sede_gana")
+	var gano := m.estado.eventos_ocurridos.has("evt_vit_sede_gana_j")
 	var perdio := m.estado.eventos_ocurridos.has("evt_vit_sede_pierde")
 	_check(gano or perdio, "a las 6 semanas llega el resultado")
 	_check(vit.linea_legado(m.estado.ciclo).begins_with(String(datos["leyes"]["vitrina"]["sede"]["legado"]["gana" if bool(u["gana"]) else "pierde"])), "el legado lo cuenta (%s)" % vit.linea_legado(m.estado.ciclo))
@@ -113,25 +113,66 @@ func _postular(datos: Dictionary) -> void:
 
 
 func _ganar(datos: Dictionary) -> void:
-	## Con el umbral bajado en la copia de la partida: la cadena de siempre y los cobros; los Universales, sin cadena.
+	## Con el umbral bajado en la copia de la partida: el juvenil se paga entero sin cadena; los Continentales siguen la cadena del jugador
+	## (sin la rama de poco capital ni un segundo cobro); los Universales, sin cadena; una sede ganada por gobierno.
 	var m := _gobierno(datos, SEMILLA + 1)
 	m.catalogo_leyes["vitrina"]["sede"]["voto"]["umbral"] = -1000.0
 	var fis := m.estado.ind("fiscal")
 	var r := m.mod.sede.postular("juvenil", _carpeta(m, "juvenil", 1))
 	_check(bool(r["ok"]) and bool(r["gana"]), "con el umbral en el suelo se gana")
-	_jugar(m, 50, SEMILLA)
-	_check(m.estado.eventos_ocurridos.has("evt_vit_sede_gana") or m.estado.eventos_ocurridos.has("evt_vit_sede_pierde"), "llega la cadena (o la rama de poco capital)")
+	_check(not m.estado.pendientes.any(func(p: Dictionary) -> bool: return String(p.get("evento", "")).begins_with("evt_vit_sede")), "el juvenil no abre la cadena de villa y velódromo")
+	_jugar(m, 8, SEMILLA)
 	_check(m.estado.ind("fiscal") < fis, "la sede se paga")
+	_check(String(m.mod.sede.puede_postular()["razon"]) == "ya_sede", "una sede ganada por gobierno (%s)" % str(m.mod.sede.puede_postular()))
+	_check(m.mod.sede.linea_legado(m.estado.ciclo) == "Ganaste la sede %s.|del Mundial juvenil", "el legado con su artículo (%s)" % m.mod.sede.linea_legado(m.estado.ciclo))
+	var mc := _gobierno(datos, SEMILLA + 5)
+	mc.catalogo_leyes["vitrina"]["sede"]["voto"]["umbral"] = -1000.0
+	var rc := mc.mod.sede.postular("continental", _carpeta(mc, "continental"))
+	_check(bool(rc["ok"]) and bool(rc["gana"]), "los Continentales se ganan")
+	mc.fx.aplicar_efecto({"ind": "capital", "delta": -100.0}, 1.0, "")
+	_jugar(mc, 8, SEMILLA)
+	_check(mc.estado.eventos_ocurridos.has("evt_vit_sede_gana_j") and not mc.estado.eventos_ocurridos.has("evt_vit_sede_pierde"), "ganada es ganada, aunque falte capital")
+	_check(mc.mod.vitrina.es_sede(), "con la sede del jugador, Chile juega de local")
+	var gj: Dictionary = {}
+	for e in datos["eventos"]:
+		if String(e["id"]) == "evt_vit_sede_gana_j":
+			gj = e
+	_check(not gj.has("ramas") and not (gj["opciones"] as Array).any(func(o: Dictionary) -> bool: return (o["efectos"] as Array).any(func(x: Dictionary) -> bool: return String(x["ind"]) == "fiscal")), "la cadena del jugador no vuelve a cobrar la obra")
+	LiberarMotor.liberar(mc)
 	var m2 := _gobierno(datos, SEMILLA + 2)
 	m2.catalogo_leyes["vitrina"]["sede"]["voto"]["umbral"] = -1000.0
 	var r2 := m2.mod.sede.postular("universal", _carpeta(m2, "universal"))
 	_check(bool(r2["ok"]) and bool(r2["gana"]), "los Universales también se pueden ganar")
-	_check(not m2.estado.pendientes.any(func(p: Dictionary) -> bool: return String(p.get("evento", "")) == "evt_vit_sede_gana"), "los Universales no abren la cadena: los inaugura otro")
+	_check(not m2.estado.pendientes.any(func(p: Dictionary) -> bool: return String(p.get("evento", "")).begins_with("evt_vit_sede")), "los Universales no abren la cadena: los inaugura otro")
 	_jugar(m2, 8, SEMILLA)
 	_check(m2.mod.sede.linea_legado(m2.estado.ciclo).begins_with(String(datos["leyes"]["vitrina"]["sede"]["legado"]["lejana"])), "el legado dice que los inaugura otro")
-	_check(m2.mod.sede.sede_en_curso().is_empty() and String(m2.mod.sede.puede_postular()["razon"]) == "espera", "con los Universales ganados, la carpeta espera su plazo")
+	_check(String(m2.mod.sede.puede_postular()["razon"]) == "ya_sede", "con los Universales ganados no se vuelve a postular en el mandato")
 	LiberarMotor.liberar(m)
 	LiberarMotor.liberar(m2)
+
+
+func _sin_huella(datos: Dictionary) -> void:
+	## Mirar si se puede postular (abrir el panel) no cambia la partida; el ministro no pide otra candidatura; tarde no se postula.
+	var a := _gobierno(datos, SEMILLA + 6)
+	var b := _gobierno(datos, SEMILLA + 6)
+	for _i in range(3):
+		a.mod.sede.puede_postular()
+	_check(a.estado.calcular_huella() == b.estado.calcular_huella() and not a.estado.extra.has("vitrina_sede"), "abrir el panel no toca la partida")
+	var md: Dictionary = {}
+	for e in datos["eventos"]:
+		if String(e["id"]) == "evt_min_deporte":
+			md = e
+	_check(a.eventos._cumple_requisitos(md), "sin candidatura, el ministro puede pedir la suya")
+	a.mod.sede.postular("juvenil", _carpeta(a, "juvenil"))
+	_check(not a.eventos._cumple_requisitos(md), "con la candidatura del jugador, el ministro no pide otra")
+	var fin := int(b._h("duracion_mandato_dias")) / b.estado.dias_por_turno
+	b.estado.turno_actual = fin - 20
+	_check(bool(b.mod.sede.puede_postular()["ok"]) and not b.mod.sede.a_tiempo("continental") and b.mod.sede.a_tiempo("juvenil"), "a 20 semanas del final, los Continentales ya no alcanzan a abrir")
+	_check(String(b.mod.sede.postular("continental", _carpeta(b, "continental"))["razon"]) == "tarde", "y no se presentan")
+	b.estado.turno_actual = fin - 3
+	_check(String(b.mod.sede.puede_postular()["razon"]) == "tarde", "a 3 semanas del final, no hay tiempo ni para el resultado")
+	LiberarMotor.liberar(a)
+	LiberarMotor.liberar(b)
 
 
 func _no_se_puede(datos: Dictionary) -> void:
@@ -208,7 +249,7 @@ func _ui(datos: Dictionary) -> void:
 				var est := capa.find_child("EstadoSede", true, false) as Label
 				_check(est != null and b.disabled, "%s %s: el panel se pone al día" % [idioma, tam])
 				if idioma == "en" and est != null:
-					_check(est.text.begins_with("You bid for the Youth World Cup"), "en: el estado en inglés (%s)" % est.text)
+					_check(est.text.begins_with("You bid to host the Youth World Cup"), "en: el estado en inglés (%s)" % est.text)
 			capa.free()
 			LiberarMotor.liberar(m)
 	Idioma.aplicar("es")
@@ -220,6 +261,7 @@ func _correr() -> void:
 	_postular(datos)
 	_ganar(datos)
 	_no_se_puede(datos)
+	_sin_huella(datos)
 	var m := _replay(datos)
 	await _ui(datos)
 	LiberarMotor.liberar(m)

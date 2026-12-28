@@ -141,10 +141,10 @@ func nativo() -> Object:
 func _cumple_requisitos(evt: Dictionary) -> bool:
 	## Memoria de las decisiones: un evento puede exigir haber elegido cierta opción antes (`requiere.decision`) o una relación mínima/máxima con un actor.
 	var rq: Variant = evt.get("requiere", null)
-	if rq == null:
-		return true
+	if rq == null: return true
 	if rq.has("decision") and int((_ref.get_ref() as MotorTurno).estado.decisiones.get(String(rq["decision"]["evento"]), -1)) != int(rq["decision"]["idx"]):
 		return false
+	if rq.has("sin_sede_jugador") and (_ref.get_ref() as MotorTurno).mod.sede.bloquea_ministro(): return false  # el ministro no pide su candidatura si el jugador ya postuló
 	if rq.has("relacion"):
 		var rel := relacion_actor(String(rq["relacion"]["actor"]))
 		if rq["relacion"].has("max") and rel > float(rq["relacion"]["max"]):
@@ -180,7 +180,7 @@ func _cumplir_pendientes() -> Array[Dictionary]:
 				fx.aplicar_efecto(ef, 1.0, "")
 			var origen := String(p["origen"])
 			var de_carta := bool(p.get("carta", false))
-			res.append({"id": "dif_" + origen, "titulo": ecos.titulo(origen), "descripcion": ecos.texto(p) if de_carta else String(p.get("texto", "")), "hora": "09:00", "votacion": null, "efectos": efs, "menor": de_carta})
+			res.append({"id": "dif_" + origen, "titulo": String(p["titulo"]) if p.has("titulo") else ecos.titulo(origen), "descripcion": ecos.texto(p) if de_carta else String(p.get("texto", "")), "hora": "09:00", "votacion": null, "efectos": efs, "menor": de_carta})
 			est.registrar_accion("consecuencia", {"origen": p["origen"]}, true)
 		else:
 			_indice()

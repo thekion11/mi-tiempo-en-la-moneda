@@ -78,22 +78,56 @@ func sede_en_curso() -> Dictionary:
 
 func puede_postular() -> Dictionary:
 	## {ok, razon, semanas}: ¿se puede abrir la carpeta ahora? Solo en el gobierno, fuera de las épocas, una a la vez, con 26 semanas
-	## entre postulaciones y sin la cadena de la candidatura que pide el ministro en curso.
+	## entre postulaciones, una sede ganada por gobierno y sin la cadena de la candidatura que pide el ministro en curso. Solo lee: abrir
+	## el panel no toca la partida.
 	var m: MotorTurno = _ref.get_ref()
 	if _sede().is_empty() or not m.mod.vitrina.hay() or not _gobierno():
 		return {"ok": false, "razon": "no_gobierno"}
 	if m.mod.indices.epoca():
 		return {"ok": false, "razon": "epoca"}
+	if ganada_en_gobierno():
+		return {"ok": false, "razon": "ya_sede"}
 	if not sede_en_curso().is_empty() or m.mod.vitrina.es_sede():
 		return {"ok": false, "razon": "en_curso"}
 	for p in m.estado.pendientes:
 		if String(p.get("tipo", "")) == "evento" and String(p.get("evento", "")).begins_with("evt_vit_sede"):
 			return {"ok": false, "razon": "en_curso"}
-	var st := _sede_st()
-	var falta := int(st["ultima"]) + int(_sede()["semanas_entre_postulaciones"]) - m.eventos.semana_abs() if st.has("ultima") else 0
+	var st: Variant = m.estado.extra.get(CLAVE)
+	var falta := int(st["ultima"]) + int(_sede()["semanas_entre_postulaciones"]) - m.eventos.semana_abs() if st is Dictionary and st.has("ultima") else 0
 	if falta > 0:
 		return {"ok": false, "razon": "espera", "semanas": falta}
+	if semanas_que_quedan() <= int(_sede()["semanas_resultado"]):
+		return {"ok": false, "razon": "tarde"}
 	return {"ok": true, "razon": ""}
+
+
+func ganada_en_gobierno() -> bool:
+	## ¿Ya ganó una sede este gobierno? (una por gobierno).
+	var m: MotorTurno = _ref.get_ref()
+	for x in sedes_de(m.estado.ciclo):
+		if bool(x["gana"]):
+			return true
+	return false
+
+
+func bloquea_ministro() -> bool:
+	## El ministro de Deporte no pide su propia candidatura (evt_min_deporte) mientras hay una del jugador en curso o ya ganó una.
+	return not sede_en_curso().is_empty() or ganada_en_gobierno()
+
+
+func semanas_que_quedan() -> int:
+	## Semanas que le quedan al mandato (0 fuera del gobierno).
+	var m: MotorTurno = _ref.get_ref()
+	if not _gobierno():
+		return 0
+	return int(m._h("duracion_mandato_dias")) / m.estado.dias_por_turno - m.estado.turno_actual
+
+
+func a_tiempo(tipo: String) -> bool:
+	## ¿Alcanza a conocerse el resultado (y, con la cadena, abrir los juegos) antes de que termine el mandato?
+	var t: Dictionary = _sede().get("tipos", {}).get(tipo, {})
+	var hace_falta := int(_sede()["semanas_resultado"]) + (int(_sede()["semanas_apertura"]) if bool(t.get("cadena", false)) else 0)
+	return semanas_que_quedan() > hace_falta
 
 
 func _rel_media() -> float:
@@ -149,6 +183,8 @@ func postular(tipo: String, carpeta: Dictionary) -> Dictionary:
 		return pp
 	if not _carpeta_valida(tipo, carpeta):
 		return {"ok": false, "razon": "carpeta_invalida"}
+	if not a_tiempo(tipo):
+		return {"ok": false, "razon": "tarde"}
 	var m: MotorTurno = _ref.get_ref()
 	var e := m.estado
 	var sc := _sede()
@@ -178,25 +214,42 @@ func postular(tipo: String, carpeta: Dictionary) -> Dictionary:
 	if not gana:
 		e.pendientes.append({"tipo": "evento", "semana": res, "origen": String(sc["origen"]), "evento": String(sc["pierde"])})
 		return {"ok": true, "gana": false, "res": res}
-	if not bool(t["cadena"]):  # los Universales: las primeras obras ahora, la llama la enciende otro gobierno
+	if not bool(t["cadena"]):  # el juvenil (se paga entero ahora) y los Universales (las primeras obras; la llama la enciende otro gobierno)
 		var gt: Dictionary = t["gana_texto"]
-		e.pendientes.append({"tipo": "efecto", "semana": res, "origen": String(sc["origen"]), "texto": String(gt["texto"]),
-			"efectos": [{"ind": "fiscal", "delta": -total * float(t["cobro_mandato"])}, {"ind": "aprobacion", "delta": float(t["aprobacion_gana"])}]})
+		var efs: Array = [{"ind": "fiscal", "delta": -total * float(t["cobro_mandato"])}, {"ind": "aprobacion", "delta": float(t["aprobacion_gana"])}]
+		if bool(t.get("opciones_al_ganar", false)):
+			efs.append_array(_efectos_opciones(t, carpeta).filter(func(x: Dictionary) -> bool: return String(x["ind"]) == "aprobacion"))
+		e.pendientes.append({"tipo": "efecto", "semana": res, "origen": String(sc["origen"]), "titulo": String(gt["titulo"]), "texto": String(gt["texto"]), "efectos": efs})
 		return {"ok": true, "gana": true, "res": res}
+	e.decisiones["evt_vit_sede_carpeta"] = 1 if String(carpeta.get("recintos", "")) == "nuevo" else 0  # el elefante blanco recuerda los recintos nuevos
 	var parte := float(sc["cobro_al_resultado"])
 	e.pendientes.append({"tipo": "evento", "semana": res, "origen": String(sc["origen"]), "evento": String(sc["gana"])})
 	e.pendientes.append({"tipo": "efecto", "semana": res, "origen": String(sc["origen"]), "texto": String(sc["textos"]["primera_parte"]),
 		"efectos": [{"ind": "fiscal", "delta": -total * parte}, {"ind": "riesgo_ejecucion", "delta": float(pv["riesgo"]) * float(sc["riesgo_a_ejecucion"])}]})
 	e.pendientes.append({"tipo": "efecto", "semana": res + int(sc["semanas_obras"]), "origen": String(sc["origen"]), "texto": String(sc["textos"]["resto"]), "efectos": [{"ind": "fiscal", "delta": -total * (1.0 - parte)}]})
+	var abre := res + int(sc["semanas_apertura"])
 	var al_abrir: Array = [{"ind": "fiscal", "delta": total * float(sc["vuelve_en_impuestos"])}]
-	for q in t["pregunta"]:
-		var o: Dictionary = sc["carpeta"][q]["opciones"][String(carpeta[q])]
-		if o.has("aprobacion"):
-			al_abrir.append({"ind": "aprobacion", "delta": float(o["aprobacion"])})
-		if o.has("viviendas"):
-			al_abrir.append({"ind": "viviendas_anio", "delta": float(o["viviendas"])})
-	e.pendientes.append({"tipo": "efecto", "semana": res + int(sc["semanas_apertura"]), "origen": String(sc["origen"]), "texto": String(sc["textos"]["impuestos"]), "efectos": al_abrir})
+	var viv := 0.0
+	for ef in _efectos_opciones(t, carpeta):
+		if String(ef["ind"]) == "viviendas_anio":
+			viv += float(ef["delta"])
+		al_abrir.append(ef)
+	e.pendientes.append({"tipo": "efecto", "semana": abre, "origen": String(sc["origen"]), "texto": String(sc["textos"]["impuestos"]), "efectos": al_abrir})
+	if viv != 0.0:  # la villa suma sus departamentos al ritmo de ese año, no para siempre
+		e.pendientes.append({"tipo": "efecto", "semana": abre + int(sc["semanas_viviendas"]), "origen": String(sc["origen"]), "texto": String(sc["textos"]["viviendas_fin"]), "efectos": [{"ind": "viviendas_anio", "delta": -viv}]})
 	return {"ok": true, "gana": true, "res": res}
+
+
+func _efectos_opciones(t: Dictionary, carpeta: Dictionary) -> Array:
+	## Lo que las opciones de la carpeta dejan al abrir: aprobación (cómo se reparte, quién paga) y viviendas (la villa).
+	var out: Array = []
+	for q in t["pregunta"]:
+		var o: Dictionary = _sede()["carpeta"][q]["opciones"][String(carpeta[q])]
+		if o.has("aprobacion"):
+			out.append({"ind": "aprobacion", "delta": float(o["aprobacion"])})
+		if o.has("viviendas"):
+			out.append({"ind": "viviendas_anio", "delta": float(o["viviendas"])})
+	return out
 
 
 func _obra(tipo: String, carpeta: Dictionary) -> Dictionary:
@@ -218,7 +271,7 @@ func sedes_de(ciclo: int) -> Array:
 
 
 func linea_legado(ciclo: int) -> String:
-	## Una línea para el informe del legado («Ganaste la sede de los Juegos Continentales.»), con la última postulación ya resuelta del
+	## Una línea para el informe del legado («Ganaste la sede de los Juegos Continentales.», con el nombre y su artículo aparte), con la última postulación ya resuelta del
 	## gobierno; "" si no postuló o el resultado aún no se conoce. En español: la interfaz la traduce con el nombre aparte.
 	var m: MotorTurno = _ref.get_ref()
 	var ls := sedes_de(ciclo).filter(func(x: Dictionary) -> bool: return m.eventos.semana_abs() >= int(x["res"]))
@@ -227,7 +280,7 @@ func linea_legado(ciclo: int) -> String:
 	var u: Dictionary = ls[-1]
 	var lg: Dictionary = _sede()["legado"]
 	var k := ("lejana" if String(u["tipo"]) == "universal" else "gana") if bool(u["gana"]) else "pierde"
-	return String(lg[k]) + "|" + String(_sede()["tipos"][String(u["tipo"])]["nombre"])
+	return String(lg[k]) + "|" + String(_sede()["tipos"][String(u["tipo"])]["de"])
 
 
 func reproducir(ent: Dictionary) -> void:

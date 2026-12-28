@@ -21001,17 +21001,29 @@ msgstr "Hosting games"
 msgid "Postular a ser sede"
 msgstr "Bid to host games"
 
-msgid "Postulaste a los %s. La comisión decide en %s."
-msgstr "You bid for the %s. The committee decides in %s."
+msgid "Postulaste a la sede %s. La comisión decide en %s."
+msgstr "You bid to host %s. The committee decides in %s."
 
-msgid "Chile es sede de los %s."
-msgstr "Chile is hosting the %s."
+msgid "Chile es sede %s."
+msgstr "Chile is hosting %s."
 
 msgid "En un gobierno de época no se postula a ser sede."
 msgstr "In a historical government you can't bid to host games."
 
 msgid "Ya hay una candidatura en marcha."
 msgstr "A bid is already under way."
+
+msgid "Ya ganaste una sede en este gobierno: una por mandato."
+msgstr "You already won a hosting bid in this government: one per term."
+
+msgid "Ya no alcanza: la comisión decidiría después de que termine tu mandato."
+msgstr "There's no time left: the committee would decide after your term ends."
+
+msgid "Estos juegos no alcanzan a abrir antes de que termine tu mandato."
+msgstr "These games wouldn't open before your term ends."
+
+msgid "No se pudo presentar la candidatura ahora. Cierra la carpeta y revisa el estado de la sede."
+msgstr "The bid couldn't be presented now. Close the dossier and check the hosting status."
 
 msgid "Puedes volver a postular en %s."
 msgstr "You can bid again in %s."
@@ -21025,14 +21037,14 @@ msgstr "You can bid to bring some games: choose which and put the dossier togeth
 msgid "Postulaste a ser sede: %s"
 msgstr "You bid to host: %s"
 
-msgid "Ganaste la sede de los %s."
-msgstr "You won the right to host the %s."
+msgid "Ganaste la sede %s."
+msgstr "You won the right to host %s."
 
-msgid "Postulaste a los %s y la sede fue para otro país."
-msgstr "You bid for the %s and another country got them."
+msgid "Postulaste a la sede %s y ganó otro país."
+msgstr "You bid to host %s and another country won."
 
-msgid "Ganaste los %s; los inaugura otro gobierno."
-msgstr "You won the %s; another government opens them."
+msgid "Ganaste la sede %s; la inaugura otro gobierno."
+msgstr "You won the right to host %s; another government opens them."
 msgid "adelantada a %s"
 msgstr "brought forward to %s"
 

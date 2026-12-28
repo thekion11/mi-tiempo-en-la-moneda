@@ -98,9 +98,16 @@ static func _tarjeta(motor: MotorTurno, capa: Control, a: Dictionary, fila: Dict
 	var lg := Tema.etiqueta(Idioma.t("%s en este gobierno: %d.") % [Idioma.t(String(a["logros_nombre"])), int(a["logros"])], 12, Tema.TEXTO, true)
 	lg.name = "Logros"
 	v.add_child(lg)
-	var hs: Array = a["hitos"]
+	v.add_child(_hitos(motor, a["hitos"], epoca))
+	return caja
+
+
+static func _hitos(motor: MotorTurno, hs: Array, epoca: bool) -> Control:
+	## Las últimas temporadas e hitos del área (se rearma al postular a una sede).
+	var caja := FilasUI.col(6)
+	caja.name = "Hitos"
 	if hs.is_empty():
-		v.add_child(Tema.etiqueta(Idioma.t("Todavía no hay temporadas en este gobierno.") if not epoca else Idioma.t("Sin temporadas en un gobierno de época."), 12, Tema.TEXTO_SUAVE))
+		caja.add_child(Tema.etiqueta(Idioma.t("Todavía no hay temporadas en este gobierno.") if not epoca else Idioma.t("Sin temporadas en un gobierno de época."), 12, Tema.TEXTO_SUAVE))
 	for h in hs.slice(maxi(0, hs.size() - 3)):
 		var tx := motor.mod.vitrina.texto_hito(h)
 		var tit := Idioma.t(String(tx.get("titulo", "")))
@@ -108,8 +115,20 @@ static func _tarjeta(motor: MotorTurno, capa: Control, a: Dictionary, fila: Dict
 			tit = tit % Idioma.t(String(tx["nombre"]))
 		var l := Tema.etiqueta(Idioma.t("Semana %d") % int(h["s"]) + " · " + tit, 12, Tema.TEXTO)
 		l.name = "Hito"
-		v.add_child(l)
+		caja.add_child(l)
 	return caja
+
+
+static func _rehacer_hitos(motor: MotorTurno, v: Node) -> void:
+	var viejo := v.get_node_or_null("Hitos") if v != null else null
+	if viejo == null:
+		return
+	for a in motor.mod.vitrina.vista()["areas"]:
+		if String(a["id"]) == "deporte":
+			var nuevo := _hitos(motor, a["hitos"], false)
+			v.add_child(nuevo)
+			v.move_child(nuevo, viejo.get_index())
+			viejo.free()
 
 
 static func _sede(motor: MotorTurno, capa: Control) -> Control:
@@ -129,7 +148,8 @@ static func _sede(motor: MotorTurno, capa: Control) -> Control:
 		if capa != null:
 			capa.add_child(HojaSede.crear(motor, func() -> void:
 				estado.text = _texto_sede(motor)
-				b.disabled = not bool(motor.mod.sede.puede_postular()["ok"]))))
+				b.disabled = not bool(motor.mod.sede.puede_postular()["ok"])
+				_rehacer_hitos(motor, caja.get_parent()))))
 	caja.add_child(b)
 	return caja
 
@@ -139,17 +159,21 @@ static func _texto_sede(motor: MotorTurno) -> String:
 	var vit := motor.mod.sede
 	var u := vit.sede_en_curso()
 	if not u.is_empty():
-		var nom := Idioma.t(String(motor.catalogo_leyes["vitrina"]["sede"]["tipos"][String(u["tipo"])]["nombre"]))
+		var de := Idioma.t(String(motor.catalogo_leyes["vitrina"]["sede"]["tipos"][String(u["tipo"])]["de"]))
 		var falta := int(u["res"]) - motor.eventos.semana_abs()
 		if falta > 0:
-			return Idioma.t("Postulaste a los %s. La comisión decide en %s.") % [nom, Tema.cuantos(falta, "semana", "semanas")]
-		return Idioma.t("Chile es sede de los %s.") % nom
+			return Idioma.t("Postulaste a la sede %s. La comisión decide en %s.") % [de, Tema.cuantos(falta, "semana", "semanas")]
+		return Idioma.t("Chile es sede %s.") % de
 	var pp := vit.puede_postular()
 	match String(pp["razon"]):
 		"epoca":
 			return Idioma.t("En un gobierno de época no se postula a ser sede.")
 		"en_curso":
 			return Idioma.t("Ya hay una candidatura en marcha.")
+		"ya_sede":
+			return Idioma.t("Ya ganaste una sede en este gobierno: una por mandato.")
+		"tarde":
+			return Idioma.t("Ya no alcanza: la comisión decidiría después de que termine tu mandato.")
 		"espera":
 			return Idioma.t("Puedes volver a postular en %s.") % Tema.cuantos(int(pp["semanas"]), "semana", "semanas")
 		"no_gobierno":

@@ -104,9 +104,12 @@ func _armar() -> void:
 	var cap_ok := motor.estado.ind("capital") >= float(pv["capital"])
 	_resumen.text = Idioma.t("Costo estimado para la caja: %s puntos, más lo que se pase del presupuesto. Cuesta ahora %s de capital político. Ganar es %s.") % [
 		Tema.dec(float(pv["gasto"]), 1), Tema.dec(float(pv["capital"]), 0), _chance(float(pv["prob"]))]
-	_presentar.disabled = not bool(pp["ok"]) or not cap_ok
+	var a_tiempo := vit.a_tiempo(_tipo)
+	_presentar.disabled = not bool(pp["ok"]) or not cap_ok or not a_tiempo
 	if not cap_ok:
 		_resumen.text += " " + Idioma.t("Te falta capital político para postular.")
+	elif not a_tiempo:
+		_resumen.text += " " + Idioma.t("Estos juegos no alcanzan a abrir antes de que termine tu mandato.")
 
 
 static func _chance(p: float) -> String:
@@ -174,3 +177,6 @@ func _postular() -> void:
 		queue_free()
 		if al_postular.is_valid():
 			al_postular.call()
+	else:
+		_presentar.disabled = true
+		_resumen.text = Idioma.t("No se pudo presentar la candidatura ahora. Cierra la carpeta y revisa el estado de la sede.")
