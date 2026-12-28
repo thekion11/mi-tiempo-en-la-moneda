@@ -11,6 +11,7 @@ extends RefCounted
 ## distancia a las líneas del Metro baja a 0,079 (0,049 con daltonismo), y el dueño pidió que se distingan «sí o sí».
 const GIRO_VUELTA := 115.0  # grados: un giro mayor en una estación es entrar y salir por la misma calle (un brazo)
 const LARGO_RUMBO := 0.008  # ~800 m en el plano 0..1 para medir el rumbo con que se llega o se sale de una estación
+const VENTANA := 14  # puntos (~700 m) a cada lado con que entra y sale el corrimiento: con 8 hacía un gancho al girar
 const COLORES_JUGADOR: Array[Color] = [Color("#D24BC9"), Color("#00D681"), Color("#FF7A1A"), Color("#B8AD14"), Color("#B8146B"), Color("#5F00CC")]
 
 ## Comunas del Gran Santiago dentro del mapa: centros aproximados, puestos a mano, solo para rotular (no son límites).
@@ -143,7 +144,7 @@ static func separacion(camino: Array[Vector3], otras: Array[Vector3], cerca: flo
 		var suma := 0.0
 		var m := 0
 		var nv := Vector3.ZERO  # la normal promediada (±6 puntos): en una curva cerrada no da vuelta de golpe
-		for j2 in range(maxi(0, k - 8), mini(n, k + 9)):
+		for j2 in range(maxi(0, k - VENTANA), mini(n, k + VENTANA + 1)):
 			suma += tramo_lado[j2]
 			m += 1
 			if absi(j2 - k) <= 6:
