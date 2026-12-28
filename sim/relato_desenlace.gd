@@ -21,14 +21,14 @@ static func _t(texto: String) -> String:
 	return String(TranslationServer.translate(texto)) if texto != "" else texto
 
 
-static func _ingles() -> bool:
-	## Idioma de la interfaz para las cifras (TranslationServer: la simulación no usa Idioma). En las pruebas sin idioma queda «es».
+static func ingles() -> bool:
+	## Si el juego está en inglés, para las cifras (coma de miles, punto decimal). Lee TranslationServer: la simulación no usa Idioma; en las pruebas sin idioma queda «es».
 	return TranslationServer.get_locale().begins_with("en")
 
 
 static func miles(n: int) -> String:
 	## Entero con punto de miles (formato chileno): 9000 -> «9.000»; en inglés con coma, «9,000», como Tema.miles en la interfaz.
-	var sep := "," if _ingles() else "."
+	var sep := "," if ingles() else "."
 	var s := str(absi(n))
 	var res := ""
 	while s.length() > 3:
@@ -46,7 +46,7 @@ static func cifra(v: Variant) -> String:
 		return miles(t.to_int())
 	var entero := t.get_slice(".", 0)  # la parte entera también con su separador de miles: «1.234,5» o «1,234.5»
 	var signo := "-" if entero.begins_with("-") else ""
-	return signo + miles(absi(entero.to_int())) + ("." if _ingles() else ",") + t.get_slice(".", 1)
+	return signo + miles(absi(entero.to_int())) + ("." if ingles() else ",") + t.get_slice(".", 1)
 
 
 static func conteo(clave: String, n: int) -> String:

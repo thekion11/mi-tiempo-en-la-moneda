@@ -30,6 +30,8 @@ func _correr() -> void:
 	_check(RelatoDesenlace.miles(1551) == "1,551" and RelatoDesenlace.miles(-15400) == "-15,400", "en inglés, coma de miles (%s)" % RelatoDesenlace.miles(1551))
 	_check(RelatoDesenlace.cifra(2.5) == "2.5" and RelatoDesenlace.cifra(1551.0) == "1,551" and RelatoDesenlace.cifra(-1234.5) == "-1,234.5", "en inglés, punto decimal (%s, %s)" % [RelatoDesenlace.cifra(2.5), RelatoDesenlace.cifra(-1234.5)])
 	_check(not RelatoDesenlace.cifra(INF).contains(","), "infinito no sale como «0,inf» (%s)" % RelatoDesenlace.cifra(INF))
+	_check(TextosPrensa.cifra(2.5) == "2.5" and TextosPrensa.cifra(26.0) == "26", "prensa en inglés con punto decimal (%s)" % TextosPrensa.cifra(2.5))
+	_check(EpocaEconomia._cifra(352.8) == "352.8" and EpocaEconomia._cifra(2.22) == "2.22", "cifras de época en inglés con punto decimal (%s, %s)" % [EpocaEconomia._cifra(352.8), EpocaEconomia._cifra(2.22)])
 	_check(RelatoDesenlace.miles(1551) == Tema.miles(1551), "el relato y la insignia de la pantalla escriben igual la cifra")
 	var en := "\n".join(m.mandato.epilogo()["parrafos"])
 	_check(en.contains("1,551") and not en.contains("1.551"), "el epílogo en inglés escribe 1,551")
