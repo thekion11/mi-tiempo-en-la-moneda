@@ -70,8 +70,7 @@ func _ready() -> void:
 		_cola_eventos = DilemaEntrada.primero(motor.ultimos_eventos)
 	_fiscal_bajo = motor.estado.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])  # el aviso fiscal solo sale al cruzar el umbral, no al armar la pantalla
 	_refrescar()
-	if not reabrir:
-		_aviso_salto()  # §R22: al cargar una partida en esa semana (al pasar de semana lo da _terminar_turno)
+	if not reabrir: _aviso_salto()  # §R22: al cargar una partida en esa semana (al pasar de semana lo da _terminar_turno)
 	PrimeraVez.callar_paneles = Tutorial.debe_mostrar() and motor.estado.etapa in ["campana", "previa"] and motor.estado.turno_actual == 1  # §R9: el primer día, una sola guía
 	if PrimeraVez.callar_paneles:
 		var tut := Tutorial.new()
@@ -232,6 +231,8 @@ func _jugar() -> void:
 		msg = tr("«%s» ingresó al Congreso: mira la votación en la pestaña Congreso.") % String(vuelo.get("carta", {}).get("titulo", "El proyecto"))
 	elif r.get("corrector", {}).get("aplica", false):
 		msg = tr("Versión viable aplicada (%s).") % Tema.pct_frac(float(r["corrector"]["ratio"]))
+	var abre := ObrasVista.aviso_linea_real(motor, n_reg)  # Metro real: dice cuándo abre la línea (antes solo en la nota bajo el mapa)
+	msg = abre if abre != "" and not r.get("promesa", false) else msg
 	_avisar((msg if cambios == "" else msg + " " + cambios) + Barras.sufijo_carta(r))
 	var color := Tema.mal() if bool(r.get("salio_mal", false)) or bool(r.get("escandalo", false)) else Tema.bien()
 	ManoVuelo.lanzar(_capa, vuelo, _mapa, _region, color, func(destino: Vector2) -> void:

@@ -20967,3 +20967,12 @@ msgstr "municipality"
 
 msgid "municipios"
 msgstr "municipalities"
+
+msgid "adelantada a %s"
+msgstr "brought forward to %s"
+
+msgid "%s abrirá el %s."
+msgstr "%s will open on %s."
+
+msgid "%s · abre el %s"
+msgstr "%s · opens on %s"
