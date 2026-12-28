@@ -113,7 +113,7 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 	_camino.clear()
 	_largos.clear()
 	var acum := 0.0
-	var suave := RecorridoTrazado.redondear(base, corr, 10)  # codos redondeados (~100 m): el tren los sigue sin quedar en V
+	var suave := RecorridoTrazado.redondear(base, corr, 1.2)  # codos redondeados (~120 m, por distancia): el tren los sigue sin quedar en V
 	for k in range(suave.size()):
 		var p := suave[k]
 		if k > 0:
@@ -222,7 +222,7 @@ func _linea_quieta(linea: Dictionary, color: Color) -> Array[Vector3]:
 	_trazado_nodo.add_child(_discos(est, 0.42 * _lod, 0.12, grosor.material(Tema.CREMA, true)))  # hasta 0,44: bajo la línea nueva
 	if not pts.is_empty():
 		rotulos.append({"p": pts[pts.size() / 2], "texto": String(linea.get("nombre", "")), "tipo": "previa", "color": color, "visible": true,
-				"cands": [0.5, 0.35, 0.65, 0.2, 0.8].map(func(x: float) -> Vector3: return pts[int(x * (pts.size() - 1))])})  # si el medio está ocupado
+				"cands": [0.5, 0.35, 0.65, 0.2, 0.8, 0.05, 0.95, 0.12, 0.27, 0.42, 0.57, 0.72, 0.88].map(func(x: float) -> Vector3: return pts[int(x * (pts.size() - 1))])})  # de cerca, algún punto queda en pantalla
 	return pts
 
 
@@ -402,7 +402,7 @@ func _mover_tren(cabeza: float, lejos: float) -> void:
 			var a := _en(f - largo * 0.45)  # sobre la línea y orientado según la cuerda de sus extremos: en una curva no se sale
 			var b := _en(f + largo * 0.45)
 			if a.distance_to(b) > 0.001:
-				var sobre := Vector3(0, ANCHO_NUEVA * g * ANCHO_TREN * 0.2 + 0.08, 0)
+				var sobre := Vector3(0, ANCHO_NUEVA * g * ANCHO_TREN * 0.2 + ALTO_ANDEN + 0.1, 0)  # sobre el andén más alto (combinación): su aro no cruza los coches
 				v.look_at_from_position(_en(f) + sobre, _en(f) + (b - a) + sobre, Vector3.UP)
 				v.scale = Vector3(g / grosor_final, g / grosor_final, g * escala / (grosor_final * _escala_tren)) * maxf(nace, 0.01)  # se armó con el tamaño de lejos
 

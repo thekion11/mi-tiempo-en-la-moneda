@@ -155,17 +155,35 @@ static func separacion(camino: Array[Vector3], otras: Array[Vector3], cerca: flo
 	return res
 
 
-static func redondear(base: Array[Vector3], corr: Array[Vector3], pasadas: int) -> Array[Vector3]:
-	## base + corr con los codos redondeados: cada pasada promedia cada punto con sus vecinos (1, 2, 1); los extremos quedan.
-	var res: Array[Vector3] = []
+static func redondear(base: Array[Vector3], corr: Array[Vector3], sigma: float) -> Array[Vector3]:
+	## base + corr con los codos redondeados: cada punto pasa a ser el promedio de sus vecinos, pesados por la distancia a lo largo
+	## de la línea (campana de ancho sigma). Por distancia y no por cantidad de puntos: donde el trazado trae puntos muy juntos (una
+	## estación dibujada a mano) el codo se redondea igual. Cerca de los extremos se redondea menos, para que no se acorte.
+	var pts: Array[Vector3] = []
+	var s: Array[float] = []
 	for k in range(base.size()):
-		res.append(base[k] + corr[k])
-	for _p in range(pasadas):
-		var antes := res.duplicate()
-		for k in range(1, res.size() - 1):
-			res[k] = (antes[k - 1] + antes[k] * 2.0 + antes[k + 1]) * 0.25
+		pts.append(base[k] + corr[k])
+		s.append(0.0 if k == 0 else s[k - 1] + pts[k].distance_to(pts[k - 1]))
+	if pts.size() < 3 or sigma <= 0.0:
+		return pts
+	var res: Array[Vector3] = []
+	var lo := 0
+	var hi := 0
+	for k in range(pts.size()):
+		while s[k] - s[lo] > 3.0 * sigma:
+			lo += 1
+		while hi + 1 < pts.size() and s[hi + 1] - s[k] <= 3.0 * sigma:
+			hi += 1
+		var suma := Vector3.ZERO
+		var peso := 0.0
+		for j in range(lo, hi + 1):
+			var d := (s[j] - s[k]) / sigma
+			var w := exp(-0.5 * d * d) * (pts[j].distance_to(pts[maxi(j - 1, 0)]) + pts[j].distance_to(pts[mini(j + 1, pts.size() - 1)]) + 0.001)  # cada punto pesa lo que cubre
+			suma += pts[j] * w
+			peso += w
+		var borde := clampf(minf(s[k], s[-1] - s[k]) / (2.0 * sigma), 0.0, 1.0)
+		res.append(pts[k].lerp(suma / peso, borde))
 	return res
-
 
 static func miles(n: int) -> String:
 	## 1900 -> «1.900» (como se escriben las cifras en Chile).

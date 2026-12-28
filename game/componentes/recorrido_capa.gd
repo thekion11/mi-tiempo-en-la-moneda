@@ -294,10 +294,12 @@ func _linea(f: Font, r: Dictionary, zona: Rect2) -> void:
 	var cands: Array = r.get("cands", [r["p"]])
 	if mapa.vista_quieta and _cand.has(texto):  # pausa final: se queda en el punto que tenía
 		cands = [cands[int(_cand[texto])]]
+	elif _cand.has(texto) and int(_cand[texto]) < cands.size():  # en vuelo prueba primero donde estaba: no salta de un punto a otro
+		cands = [cands[int(_cand[texto])]] + cands
 	for i in range(cands.size()):  # la línea del jugador prueba varios puntos de su trazado: el nombre se ve aunque el medio esté ocupado
 		var p := _local(cands[i])
 		rc = Rect2(p - Vector2(w * 0.5, 8.5), Vector2(w, 17.0))
-		if p != Vector2.INF and zona.has_point(p) and _libre(rc) and zona.encloses(rc):  # entera en pantalla o nada
+		if p != Vector2.INF and zona.has_point(p) and _libre(rc.grow(3.0)) and zona.encloses(rc):  # entera en pantalla, sin rozar otra etiqueta
 			hallado = true
 			if not mapa.vista_quieta:
 				_cand[texto] = r.get("cands", [r["p"]]).find(cands[i])
