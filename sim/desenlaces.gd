@@ -107,7 +107,7 @@ static func resumen(m: MotorTurno) -> Dictionary:
 	r["motivo"] = motivo
 	r["aprobacion"] = e.ind("aprobacion")
 	r["fiscal"] = e.ind("fiscal")
-	r["ahorro"] = r["fiscal"] + float((e.extra.get("fees", {}) as Dictionary).get("monto", float(m.catalogo_leyes.get("fondo_estabilizacion", {}).get("inicial", 0.0))))  # caja más el FEES (logros de ahorro; la regla de ahorro traspasa la caja sobre 28 al fondo)
+	r["ahorro"] = r["fiscal"] + float((e.extra.get("fees", {}) as Dictionary).get("monto", float(m.catalogo_leyes.get("fondo_estabilizacion", {}).get("inicial", 0.0)))) - float(e.extra.get("fees_heredado", 0.0))  # caja más el FEES, sin lo que dejó un gobierno anterior (logros de ahorro; la regla de ahorro traspasa la caja sobre 28 al fondo)
 	r["cohesion"] = e.ind("cohesion")
 	r["capital"] = e.ind("capital")
 	var vals: Dictionary = e.economia.get("valores", {})  # se lee sin completar el estado económico (MotorEconomia.valor lo crearía)

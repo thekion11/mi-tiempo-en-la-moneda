@@ -58,6 +58,20 @@ func _init() -> void:
 	for l in LogrosCarrera.catalogo(leyes):
 		if String(l["id"]) == "caja_de_acero":
 			_check(LogrosCarrera.meta(l).get("campo", "") == "ahorro", "«Caja de acero» sigue mostrando su progreso de ahorro (%s)" % LogrosCarrera.meta(l))
+	# 2c) el FEES pasa de un gobierno al siguiente: lo que dejó el anterior no cuenta (segundo repaso 28-dic: el segundo gobierno partía con ~135)
+	var seg := _fin(datos, 30.0, 18.0, 65.0)
+	var st2: Dictionary = seg.estado.extra["fees"]
+	st2["monto"] = 88.0
+	LegadoGobierno.al_asumir(seg)
+	seg.estado.etapa = "fin_mandato"
+	seg.estado.turno_actual = 209
+	_check(is_equal_approx(float(seg.estado.extra.get("fees_heredado", 0.0)), 70.0), "al asumir se anota el FEES heredado sobre el inicial (%s)" % seg.estado.extra.get("fees_heredado"))
+	var rs := Desenlaces.resumen(seg)
+	_check(is_equal_approx(float(rs["ahorro"]), 48.0), "el ahorro de un segundo gobierno descuenta lo heredado (caja 30 + FEES 88 − 70 = 48; da %s)" % rs["ahorro"])
+	_check(not LogrosCarrera.cumplidos(rs, leyes).has("caja_de_acero"), "heredar un FEES grande y no ahorrar no logra «Caja de acero»")
+	st2["monto"] = 18.0
+	LegadoGobierno.al_asumir(seg)
+	_check(not seg.estado.extra.has("fees_heredado"), "sin FEES heredado sobre el inicial no queda la marca")
 	# 3) la regla de ahorro deja la caja cerca de su umbral: ningún logro puede pedir una caja muy por encima
 	var umbral := float(leyes["exigencia"]["fiscal"]["ahorro"]["umbral"])
 	for l in LogrosCarrera.catalogo(leyes):
