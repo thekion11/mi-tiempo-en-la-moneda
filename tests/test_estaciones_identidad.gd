@@ -136,8 +136,9 @@ func _promesas(d: Dictionary) -> void:
 	t = _mirar(m, 2, "c_cafe")
 	_check(t.contains("0,6 de caja al año"), "en el tranvía, que lleva menos gente, deja menos (%s)" % t)
 	_check(_mirar(m, 0, "c_biblioteca").contains("de aprobación al año"), "la biblioteca dice lo que más hace")
-	for x: Array in [["P1", "c:cafe", 0.83, 0.0], ["P1", "c:biblioteca", 0.0, 0.78], ["P3", "a:completo", 0.0, 0.2]]:
+	for x: Array in [["P1", "c:cafe", 0.83, 0.0, 0.05], ["P1", "c:biblioteca", 0.0, 0.78, 0.05], ["P3", "c:cafe", 0.6, 0.0, 0.05], ["P3", "a:completo", 0.0, 0.2, 0.2]]:  # con el acceso, además, suma algo por los viajes que atrae
 		var res := []
+		var ocupa := 0.0
 		for con in [false, true]:
 			var z := AyudaRed.con_lineas(d, 6, 3, 60, 210)
 			_cincuenta(z)
@@ -156,12 +157,19 @@ func _promesas(d: Dictionary) -> void:
 				ap += _region(z) - 50.0
 				otra += float(z.estado.aprobacion_regional["magallanes"]) - 50.0
 			res.append([caja, ap, otra])
+			if con:
+				_check(is_equal_approx(float(z.mod.metro.ahora(x[0])["ocupacion"]), ocupa), "%s en %s: no llena la hora punta" % [x[1], x[0]])
+			ocupa = float(z.mod.metro.ahora(x[0])["ocupacion"])
 		var dc: float = res[2][0] - res[0][0]
 		var da: float = res[2][1] - res[0][1]
-		_check(absf(dc - float(res[1]["caja"])) < 0.1 and dc > float(x[2]) * 0.85, "%s en %s: la caja del año es la prometida (%.2f y %.2f)" % [x[1], x[0], dc, res[1]["caja"]])
-		_check(absf(da - float(res[1]["ap"])) < 0.2 and da >= float(x[3]) * 0.8, "%s en %s: la aprobación del año es la prometida (%.2f y %.2f)" % [x[1], x[0], da, res[1]["ap"]])
+		_check(absf(dc - float(res[1]["caja"])) < 0.05 + float(x[4]) * 0.5 and dc > float(x[2]) * 0.85, "%s en %s: la caja del año es la prometida (%.2f y %.2f)" % [x[1], x[0], dc, res[1]["caja"]])
+		_check(absf(da - float(res[1]["ap"])) < float(x[4]) and da >= float(x[3]) * 0.8, "%s en %s: la aprobación del año es la prometida (%.2f y %.2f)" % [x[1], x[0], da, res[1]["ap"]])
 		_check(absf(float(res[2][2]) - float(res[0][2])) < maxf(0.05, da * 0.4), "se nota en su región, no en todo Chile")
+	es.decidir("P1", "c:biblioteca")
+	t = _mirar(m, 0, "c_quiosco")
+	_check(t.contains("dejas de ganar cerca de 0,8 de aprobación al año"), "cambiar la biblioteca por un quiosco dice lo que se deja de ganar (%s)" % t)
 	es.decidir("P1:0", "m:mar")
+	_check(float(es.prever("P1:0", "a:completo")["ap"]) > 0.05, "lo celebrado por el mural no le quita al acceso")
 	_check(_mirar(m, 0, "m_trenes").contains("no se celebra de nuevo") and not _mirar(m, 0, "c_cafe").contains("no se celebra de nuevo"), "avisa que reemplazar no se celebra otra vez")
 	var o := _obra(d)
 	_cincuenta(o)
@@ -172,9 +180,20 @@ func _promesas(d: Dictionary) -> void:
 	while not o.mod.metro.funciona("P1"):
 		AyudaRed.avanzar(o, 1)
 	var n := o.mod.metro.estaciones_abiertas("P1")
+	_cincuenta(o)
+	var parte := o.mod.estaciones.prever("P1", "m:mar")
+	_check(int(parte["abiertas"]) == n and is_equal_approx(float(parte["caja"]), -0.15 * (float(5 - n) + 1.6 * float(n))) and float(parte["ahora"]) > 0.0 and float(parte["ahora"]) < float(parte["ap"]) * 0.7,
+			"con el primer tramo abierto solo cuesta más donde ya funciona (%s)" % parte)
+	_check(_mirar(o, 0, "m_mar").contains("%d ya funcionan y cuestan más" % n) and _mirar(o, 0, "m_mar").contains("a medida que abran las demás"), "y la pantalla lo explica (%s)" % _mirar(o, 0, "m_mar"))
+	_check(absf(float(o.mod.estaciones.al_anio("P1", "c", "cafe")["caja"]) - 0.83) < 0.03, "el año se promete con la línea completa")
 	_check(n < 5 and is_equal_approx(float(o.mod.estaciones.aporta("P1")["ap"]), 0.025 / float(n)) and is_equal_approx(float(o.mod.estaciones.aporta("P1")["atrae"]), 0.01 / float(n)), "solo aportan las estaciones abiertas (%d)" % n)
 	o.estado.extra["imprevistos"] = {"o": {}, "act": {}, "h": [{"id": "vasijas", "ob": "x", "lin": "P1", "est": 1, "op": 0, "bien": true, "c": 1, "sem": 3, "s": 12, "ap": 0.3, "v": 2}]}
 	_check(o.mod.estaciones.de_estacion("P1", 1)["marca"] == "vasijas" and String(o.mod.estaciones.de_estacion("P1", 1)["marca_texto"]).contains("Vitrina") and o.mod.estaciones.de_estacion("P1", 2)["marca"] == "", "la estación muestra lo que dejó su obra")
+	var tren := AyudaRed.con_lineas(d, 6, 4, 60, 210)
+	_cincuenta(tren)
+	tren.mod.estaciones.decidir("P4", "m:mar")
+	_check(float(tren.estado.aprobacion_regional["metropolitana"]) > float(tren.estado.aprobacion_regional["valparaiso"]) + 0.2 and _mirar(tren, 3, "c_biblioteca").contains("(Región Metropolitana)") and _mirar(tren, 3, "c_biblioteca").contains("(Valparaíso)"),
+			"las estaciones del tren que se ven están en Santiago: ahí se celebran, y el servicio se nota en Valparaíso (%s)" % _mirar(tren, 3, "c_biblioteca"))
 	o.estado.etapa = "campana"
 	_check(not bool(o.mod.estaciones.decidir("P1:2", "m:mar")["ok"]), "fuera del gobierno no se decide")
 

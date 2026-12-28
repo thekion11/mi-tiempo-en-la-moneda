@@ -68,10 +68,10 @@ func _draw() -> void:
 	if String(estacion.get("comercio", "")) != "":
 		local(self, Vector2(w * 0.84, anden), String(estacion["comercio"]))
 	_accesos(w, anden)
-	if String(estacion.get("marca", "")) != "":
-		_marca(Vector2(w * 0.5 + fila * 0.5 + 8.0, anden), String(estacion["marca"]))
 	_cartel(w, anden)
 	_gente(w, anden)
+	if String(estacion.get("marca", "")) != "":  # delante de la gente; en la vereda, fuera del poste de la parada
+		_marca(Vector2(w * 0.5 + fila * 0.5 + 8.0, anden) if vehiculo == "tren" else Vector2(w * 0.23, anden), String(estacion["marca"]))
 	_via(w, anden, h)
 
 

@@ -239,8 +239,11 @@ func _poner(v: VBoxContainer, parte: String, id: String, todas: bool = false) ->
 	var nota: Array[String] = []
 	if not bool(p["puede"]):
 		nota.append(Razones.texto({"razon": p["razon"]}))
+	var barrio := ImprevistosObra.region_barrio(motor, String(ln["prop"]))
 	if float(p["ap"]) >= 0.005:
-		nota.append((Idioma.t("Aprobación en su región: %s ahora.") if int(p["abiertas"]) == n else (Idioma.t("Aprobación en su región: %s en total, a medida que abran.") if n > 1 else Idioma.t("Aprobación en su región: %s el día que abra."))) % Tema.dec_signo(float(p["ap"]), 2))
+		nota.append((Idioma.t("Aprobación (%s):") % NombreRegion.largo(Bancadas.nombre_region(motor, barrio))) + " " + _cuando(p, n))
+	if todas and int(p["abiertas"]) > 0 and int(p["abiertas"]) < n:
+		nota.append(Idioma.t("%d ya funcionan y cuestan más.") % int(p["abiertas"]))
 	if todas:
 		if not nota.is_empty():
 			v.add_child(Tema.etiqueta(" ".join(nota), 11, Tema.GRIS_CLARO))
@@ -252,10 +255,19 @@ func _poner(v: VBoxContainer, parte: String, id: String, todas: bool = false) ->
 		nota.append(Idioma.t("Reemplaza lo que ya está, así que no se celebra de nuevo."))
 	if int(p["abiertas"]) > 0:
 		nota.append(Idioma.t("Cuesta más porque la estación ya funciona."))
+	var menos := motor.mod.estaciones.pierde_al_anio(lin, _i, parte, id)
+	var va: Array[String] = []
+	if float(menos["ap"]) >= 0.05:
+		va.append(Idioma.t("%s de aprobación") % Tema.dec(float(menos["ap"]), 1))
+	if float(menos["caja"]) >= 0.05:
+		va.append(Idioma.t("%s de caja") % Tema.dec(float(menos["caja"]), 1))
+	if not va.is_empty():
+		nota.append(Idioma.t("Si la cambias en toda la línea, dejas de ganar cerca de %s al año.") % Idioma.t(" y ").join(va))
 	var anio := motor.mod.estaciones.al_anio(lin, parte, id)
 	var deja: Array[String] = []
 	if float(anio["ap"]) >= 0.05:
-		deja.append(Idioma.t("%s de aprobación al año") % Tema.dec_signo(float(anio["ap"]), 1))
+		var suya := RedMetro.region(motor, String(ln["prop"]))
+		deja.append(Idioma.t("%s de aprobación al año") % Tema.dec_signo(float(anio["ap"]), 1) + ("" if suya == barrio else " (%s)" % NombreRegion.largo(Bancadas.nombre_region(motor, suya))))
 	if float(op.get("ingreso", 0.0)) > 0.0:
 		deja.append(Idioma.t("%s de caja al año") % (Tema.dec(float(anio["caja"]), 1) if float(anio["caja"]) >= 0.05 else Idioma.t("menos de 0,1")))
 	if float(op.get("atrae", 0.0)) > 0.0:
@@ -263,6 +275,16 @@ func _poner(v: VBoxContainer, parte: String, id: String, todas: bool = false) ->
 	if not deja.is_empty():
 		nota.append(Idioma.t("Si toda la línea lo tiene y ya funciona: cerca de %s.") % ", ".join(deja))
 	v.add_child(Tema.etiqueta(" ".join(nota), 11, Tema.GRIS_CLARO))
+
+
+static func _cuando(p: Dictionary, n: int) -> String:
+	## Cuándo llega la aprobación: hoy, el día que abra, o una parte ahora y el resto después.
+	var total := Tema.dec_signo(float(p["ap"]), 2)
+	if int(p["abiertas"]) == n:
+		return Idioma.t("%s ahora.") % total
+	if int(p["abiertas"]) > 0 and float(p["ahora"]) >= 0.005:
+		return Idioma.t("%s ahora y %s a medida que abran las demás.") % [Tema.dec_signo(float(p["ahora"]), 2), Tema.dec_signo(float(p["ap"]) - float(p["ahora"]), 2)]
+	return (Idioma.t("%s en total, a medida que abran.") if n > 1 else Idioma.t("%s el día que abra.")) % total
 
 
 func _hecho(parte: String, id: String, n: int) -> String:

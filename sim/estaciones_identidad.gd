@@ -119,7 +119,7 @@ func _celebrar(_m: MotorTurno, lin: String, ap: float) -> void:
 	if ap <= 0.0:
 		return
 	_m.fx.causa_en_curso = String(cfg()["reglas"]["texto_motivo"])
-	_m.fx.aplicar_efecto({"ind": "aprobacion", "delta": ap}, 1.0, RedMetro.region(_m, String(_linea(lin)["prop"])))
+	_m.fx.aplicar_efecto({"ind": "aprobacion", "delta": ap}, 1.0, ImprevistosObra.region_barrio(_m, String(_linea(lin)["prop"])))
 	_m.fx.causa_en_curso = ""
 
 
@@ -130,6 +130,16 @@ func al_anio(lin: String, parte: String, id: String) -> Dictionary:
 	var op := opcion(parte, id)
 	var k := mt.tamano(lin) * float(mt.cfg()["reglas"]["semanas_anio"])
 	return {"caja": float(op.get("ingreso", 0.0)) * k, "ap": float(op.get("ap_semana", 0.0)) * k * (_ref.get_ref() as MotorTurno).fx.rendimiento()}
+
+
+func pierde_al_anio(lin: String, i: int, parte: String, id: String) -> Dictionary:
+	## Lo que se deja de ganar en un año si en toda la línea se cambia lo que hoy tiene esa estación por `id`: {caja, ap} (0 si no se pierde).
+	var hoy := String(elegido(lin, i).get(parte, ""))
+	if hoy == "":
+		return {"caja": 0.0, "ap": 0.0}
+	var a := al_anio(lin, parte, hoy)
+	var b := al_anio(lin, parte, id)
+	return {"caja": maxf(0.0, float(a["caja"]) - float(b["caja"])), "ap": maxf(0.0, float(a["ap"]) - float(b["ap"]))}
 
 
 func faltan(lin: String, parte: String) -> Array[int]:
@@ -149,14 +159,14 @@ func _celebrado(lin: String, i: int, parte: String) -> float:
 
 func prever(donde: String, que: String) -> Dictionary:
 	## Lo que pasa si pones `que` («m:barrio») en `donde` («P1:2», o «P1»: todas las que no tienen esa parte): {puede, razon, caja (negativo),
-	## ap: aprobación en la región (al abrir o ahora si ya funciona), pierde: lo que ya no se celebrará al abrir
+	## ap: aprobación en la región del barrio (al abrir o ahora si ya funciona), ahora: la parte de ap que llega hoy, pierde: lo que ya no se celebrará al abrir
 	## porque lo nuevo gusta menos, estaciones: [índices], abiertas: cuántas de ellas ya funcionan}.
 	var _m: MotorTurno = _ref.get_ref()
 	var p := donde.split(":")
 	var q := que.split(":")
 	var op := opcion(q[0], q[1]) if q.size() == 2 else {}
 	var ln := _linea(p[0])
-	var res := {"puede": false, "razon": "opcion_invalida", "caja": 0.0, "ap": 0.0, "pierde": 0.0, "estaciones": [], "abiertas": 0}
+	var res := {"puede": false, "razon": "opcion_invalida", "caja": 0.0, "ap": 0.0, "ahora": 0.0, "pierde": 0.0, "estaciones": [], "abiertas": 0}
 	if op.is_empty() or ln.is_empty() or _m.estado.etapa != "gobierno" or not bool(cfg()["reglas"]["activo"]):
 		return res
 	var n := (ln["estaciones"] as Array).size()
@@ -171,7 +181,9 @@ func prever(donde: String, que: String) -> Dictionary:
 		res["caja"] += float(op["caja"]) * (float(tarde["caja"]) if ya else 1.0)
 		if not ya:
 			res["pierde"] += maxf(0.0, _celebrado(p[0], i, q[0]) - float(op["ap"])) / float(n) * _m.fx.rendimiento()
-		res["ap"] += maxf(0.0, float(op["ap"]) - _celebrado(p[0], i, q[0])) / float(n) * (float(tarde["ap"]) if ya else 1.0) * _m.fx.rendimiento()
+		var suma := maxf(0.0, float(op["ap"]) - _celebrado(p[0], i, q[0])) / float(n) * (float(tarde["ap"]) if ya else 1.0) * _m.fx.rendimiento()
+		res["ap"] += suma
+		res["ahora"] += suma if ya else 0.0
 	res["estaciones"] = cuales
 	if cuales.is_empty():
 		return res

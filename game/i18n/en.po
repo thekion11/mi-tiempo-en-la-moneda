@@ -21484,12 +21484,6 @@ msgstr "In the %d still without · %s of treasury"
 msgid "Ponerlo aquí · %s de caja"
 msgstr "Put it here · %s of treasury"
 
-msgid "Aprobación en su región: %s ahora."
-msgstr "Approval in its region: %s now."
-
-msgid "Aprobación en su región: %s el día que abra."
-msgstr "Approval in its region: %s on opening day."
-
 msgid "Cuesta más porque la estación ya funciona."
 msgstr "It costs more because the station is already running."
 
@@ -21507,9 +21501,6 @@ msgstr "Stations of %s"
 
 msgid "Pasajeros, frecuencia, trenes y cómo son las estaciones de cada línea."
 msgstr "Riders, frequency, trains and what the stations of each line are like."
-
-msgid "Aprobación en su región: %s en total, a medida que abran."
-msgstr "Approval in its region: %s in all, as they open."
 
 msgid "Todavía sin mural. Los seis cuestan y gustan lo mismo: elige el que quieras."
 msgstr "No mural yet. All six cost the same and are liked the same: pick the one you want."
@@ -21537,3 +21528,27 @@ msgstr "If the whole line has it and is running: about %s."
 
 msgid "Contando la espera, la obra se detiene %s."
 msgstr "Counting the wait, the works stop for %s."
+
+msgid "Aprobación (%s):"
+msgstr "Approval (%s):"
+
+msgid "%d ya funcionan y cuestan más."
+msgstr "%d are already running and cost more."
+
+msgid "%s de caja"
+msgstr "%s of treasury"
+
+msgid "Si la cambias en toda la línea, dejas de ganar cerca de %s al año."
+msgstr "If you change it along the whole line, you stop earning about %s a year."
+
+msgid "%s ahora."
+msgstr "%s now."
+
+msgid "%s ahora y %s a medida que abran las demás."
+msgstr "%s now and %s as the rest open."
+
+msgid "%s en total, a medida que abran."
+msgstr "%s in all, as they open."
+
+msgid "%s el día que abra."
+msgstr "%s on opening day."
