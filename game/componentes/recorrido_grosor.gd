@@ -13,10 +13,13 @@ uniform bool usa_color = false;
 uniform bool disco = false;
 uniform float grosor = 1.0;
 uniform float emision = 0.0;
+uniform float realce = 1.0;
+uniform float apagado = 0.0;
+uniform vec3 fondo = vec3(1.0);
 void vertex() {
-	VERTEX.x *= grosor;
+	VERTEX.x *= grosor * realce;
 	if (disco) {
-		VERTEX.z *= grosor;
+		VERTEX.z *= grosor * realce;
 	}
 }
 void fragment() {
@@ -24,6 +27,7 @@ void fragment() {
 	if (usa_color) {
 		c *= COLOR.rgb;
 	}
+	c = mix(c, fondo, apagado);
 	ALBEDO = c;
 	ROUGHNESS = 0.95;
 	EMISSION = c * emision;
@@ -33,10 +37,12 @@ void fragment() {
 static var _sombreador: Shader
 
 var _materiales: Array[ShaderMaterial] = []
+var _apagables: Array[ShaderMaterial] = []  # las líneas que ya existían: en la vista final se aclaran para que resalte la nueva
+var _realzables: Array[ShaderMaterial] = []  # la línea nueva: en la vista final, más ancha que las demás
 var actual := 1.0
 
 
-func material(color: Color, disco: bool, emision := 0.0, por_instancia := false) -> ShaderMaterial:
+func material(color: Color, disco: bool, emision := 0.0, por_instancia := false, papel := "") -> ShaderMaterial:
 	## Material de una línea (disco = false: tramos) o de discos y aros (disco = true) que sigue al grosor actual.
 	if _sombreador == null:
 		_sombreador = Shader.new()
@@ -48,8 +54,21 @@ func material(color: Color, disco: bool, emision := 0.0, por_instancia := false)
 	m.set_shader_parameter("emision", emision)
 	m.set_shader_parameter("usa_color", por_instancia)
 	m.set_shader_parameter("grosor", actual)
+	m.set_shader_parameter("fondo", Tema.CREMA)
 	_materiales.append(m)
+	if papel == "previa":
+		_apagables.append(m)
+	elif papel == "nueva":
+		_realzables.append(m)
 	return m
+
+
+func resaltar(cuanto: float, apagar: float, realzar: float) -> void:
+	## Vista final: las líneas que ya existían se acercan al fondo y la nueva se ensancha (cuanto = 0, todo normal).
+	for m in _apagables:
+		m.set_shader_parameter("apagado", apagar * cuanto)
+	for m in _realzables:
+		m.set_shader_parameter("realce", lerpf(1.0, realzar, cuanto))
 
 
 func poner(g: float) -> void:
@@ -64,4 +83,6 @@ func poner(g: float) -> void:
 func olvidar() -> void:
 	## Al rearmar la escena: los materiales viejos ya no se actualizan.
 	_materiales.clear()
+	_apagables.clear()
+	_realzables.clear()
 	actual = 1.0

@@ -162,10 +162,10 @@ func _metro_existente(d: Dictionary) -> void:
 						_metro_cerca.append(a.lerp(b, float(k) / pasos))
 					if Vector2(a.x, a.z).length() < Vector2(mejor.x, mejor.z).length():
 						mejor = a
-		_escena.add_child(_discos(uni, ANCHO_EXISTENTE * _lod * 0.5, 0.02, grosor.material(Color(String(l["color"])), true)))
+		_escena.add_child(_discos(uni, ANCHO_EXISTENTE * _lod * 0.5, 0.02, grosor.material(Color(String(l["color"])), true, 0.0, false, "previa")))
 		if mejor != Vector3.INF:
 			rotulos.append({"p": mejor, "texto": String(l["id"]).substr(1), "tipo": "linea", "color": Color(String(l["color"])), "visible": true})
-	_escena.add_child(_multi(metro, grosor.material(Color.WHITE, false, 0.0, true), col_m, true))
+	_escena.add_child(_multi(metro, grosor.material(Color.WHITE, false, 0.0, true, "previa"), col_m, true))
 	var est: Array[Vector3] = []
 	for e in d.get("estaciones", []):
 		var abierta := false

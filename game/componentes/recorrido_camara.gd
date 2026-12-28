@@ -175,3 +175,41 @@ static func encuadre(puntos: Array[Vector3], aspecto: float, fov: float, recorte
 	var alto_vis := maxf((hi.z - lo.z) * 0.5 / (tv * 0.56), (hi.x - lo.x) * 0.5 / (tv * aspecto * 0.62) * recorte) * 1.08  # margen a los lados para los nombres
 	var mira := (lo + hi) * 0.5 + Vector3(0, 0, (hi.z - lo.z) * 0.05)
 	return [mira + Vector3(0, alto_vis, alto_vis * 0.18), mira]
+
+
+static func bajada(desde: Vector3, hasta: Vector3, x: float) -> Vector3:
+	## Posición de la cámara al bajar de la vista de la ciudad a la calle: la altura cae en proporción (la imagen se acerca a
+	## ritmo parejo y frena suave) y el desplazamiento lateral termina antes, cuando aún se ve desde alto.
+	var u := smoothstep(0.0, 1.0, x)
+	var lado := smoothstep(0.0, 0.8, x)
+	var p := desde.lerp(hasta, lado)
+	if desde.y > 0.01 and hasta.y > 0.01:
+		p.y = hasta.y * pow(desde.y / hasta.y, 1.0 - u)
+	else:
+		p.y = lerpf(desde.y, hasta.y, u)
+	return p
+
+
+static func mirar(desde: Vector3, hacia: Vector3) -> Quaternion:
+	## Giro de una cámara en desde que mira a hacia.
+	return Basis.looking_at(hacia - desde, Vector3.UP).get_rotation_quaternion()
+
+
+static func dentro(vista: Array, linea: Array[Vector3], red: Array[Vector3], aspecto: float, fov: float) -> Array:
+	## Corre una toma horizontal hacia el centro de la red (menos campo vacío a un lado), sin sacar la línea ni sus nombres.
+	var lo := red[0]
+	var hi := red[0]
+	for p in red:
+		lo = lo.min(p)
+		hi = hi.max(p)
+	var x0 := INF
+	var x1 := -INF
+	for p in linea:
+		x0 = minf(x0, p.x)
+		x1 = maxf(x1, p.x)
+	var mira: Vector3 = vista[1]
+	var medio := ((vista[0] as Vector3).y - mira.y) * tan(deg_to_rad(fov) * 0.5) * aspecto  # medio ancho visible
+	var dx := clampf((lo.x + hi.x) * 0.5 - mira.x, x1 + medio * 0.4 - medio - mira.x, x0 - medio * 0.1 + medio - mira.x)  # hacia el centro de la red; la línea y los nombres de sus estaciones, dentro
+	if aspecto < 1.2:
+		dx = 0.0
+	return [(vista[0] as Vector3) + Vector3(dx, 0, 0), mira + Vector3(dx, 0, 0)]

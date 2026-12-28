@@ -21,6 +21,7 @@ var mapa: RecorridoObra3D
 var _ocupado: Array[Rect2] = []
 var colocados: Array[Dictionary] = []  # letreros dibujados en el último cuadro: {r: Rect2, tipo, texto} (tests/test_choques_recorrido.gd)
 var aros: Array[Dictionary] = []  # aros de estaciones nuevas en pantalla: {c: Vector2, r: float}
+var _cand := {}  # nombre de línea -> qué punto de su trazado lleva su nombre
 var _antes := {}  # nombre de estación -> dónde quedó su etiqueta (respecto de la estación) en el cuadro anterior: no salta de lugar
 var _obs := {}  # obstáculos en pantalla por celda de CELDA_OBS px: cada letrero mira solo las celdas que cubre
 var _cubos := RecorridoCubos.new()  # proyecta solo los puntos de líneas que caen en la vista
@@ -130,7 +131,7 @@ func _draw() -> void:
 			if r["visible"] and r["tipo"] in ["existente", "lugar"] and not nuevas.has(r["texto"]):
 				_detalle(f, r, zona)
 	for r in mapa.rotulos:  # en la toma de la ciudad, sin calles: de tan lejos el nombre quedaba donde ya no se dibuja la calle
-		if r["visible"] and r["tipo"] == "calle" and (mapa.detalle_cercano or mapa.mostrar_ficha):
+		if r["visible"] and r["tipo"] == "calle" and mapa.detalle_cercano:  # en la vista final sobran (salían repetidas)
 			_calle(f, r, zona)
 	for r in mapa.rotulos:
 		if r["visible"] and r["tipo"] == "comuna":
@@ -160,8 +161,8 @@ func _buscar(p: Vector2, tam: Vector2, sep: float, rad: float, zona: Rect2, ante
 	if antes != null:  # si donde estaba sigue libre, se queda ahí sin buscar (y sin costo en ese cuadro)
 		var c0 := Rect2(p + Vector2(antes), tam)
 		c0.position = c0.position.clamp(zona.position, zona.end - c0.size)
-		if not _toca_circulo(c0, p, rad) and _libre(c0) and _sobre_linea(c0) == 0 and (c0.get_center() - p).length() < rad + tam.x * 0.5 + 40.0 \
-				and not aros.any(func(a: Dictionary) -> bool: return Vector2(a["c"]) != p and _toca_circulo(c0, a["c"], a["r"])):
+		if not _toca_circulo(c0, p, rad) and _libre(c0) and (mapa.vista_quieta or _sobre_linea(c0) == 0 and (c0.get_center() - p).length() < rad + tam.x * 0.5 + 40.0) \
+				and not aros.any(func(a: Dictionary) -> bool: return Vector2(a["c"]) != p and _toca_circulo(c0, a["c"], a["r"])):  # en la pausa final se queda aunque roce una línea
 			return [c0, (c0.get_center() - p).length() * 0.05]
 	for dist in [sep, sep + 16.0, sep + 36.0, sep + 64.0, sep + 100.0, sep + 150.0, sep + 210.0]:  # cerca primero; lejos, con conector
 		for k in range(16):
@@ -289,11 +290,16 @@ func _linea(f: Font, r: Dictionary, zona: Rect2) -> void:
 	var w := maxf(f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_COMBINA).x, 9.0) + 9.0
 	var rc := Rect2()
 	var hallado := false
-	for q in r.get("cands", [r["p"]]):  # la línea del jugador prueba varios puntos de su trazado: el nombre se ve aunque el medio esté ocupado
-		var p := _local(q)
+	var cands: Array = r.get("cands", [r["p"]])
+	if mapa.vista_quieta and _cand.has(texto):  # pausa final: se queda en el punto que tenía
+		cands = [cands[int(_cand[texto])]]
+	for i in range(cands.size()):  # la línea del jugador prueba varios puntos de su trazado: el nombre se ve aunque el medio esté ocupado
+		var p := _local(cands[i])
 		rc = Rect2(p - Vector2(w * 0.5, 8.5), Vector2(w, 17.0))
 		if p != Vector2.INF and zona.has_point(p) and _libre(rc) and zona.encloses(rc):  # entera en pantalla o nada
 			hallado = true
+			if not mapa.vista_quieta:
+				_cand[texto] = r.get("cands", [r["p"]]).find(cands[i])
 			break
 	if not hallado:
 		return
