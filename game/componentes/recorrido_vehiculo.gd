@@ -36,7 +36,7 @@ static func armar(padre: Node3D, tipo: String, color: Color, escala: float, mat:
 	var f: Dictionary = FORMAS.get(tipo, FORMAS["metro"])
 	var res: Array[MeshInstance3D] = []
 	var w := ancho if ancho > 0.0 else float(f["ancho"]) * escala
-	var h := w * float(f["alto"]) / float(f["ancho"]) * 0.6
+	var h := w * float(f["alto"]) / float(f["ancho"]) * 0.25  # bajo: con la cámara inclinada un coche alto parecía salirse de la línea
 	var l := float(f["largo"]) * escala
 	for k in range(int(f["coches"])):
 		var coche := _caja(Vector3(w, h, l), mat.call(Tema.TINTA))  # techo oscuro: un tren macizo sobre su línea, que asoma a los lados

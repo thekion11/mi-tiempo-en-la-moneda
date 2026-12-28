@@ -413,7 +413,7 @@ func _mover_tren(cabeza: float, lejos: float) -> void:
 			var a := _en(f - largo * 0.45)  # sobre la línea y orientado según la cuerda de sus extremos: en una curva no se sale
 			var b := _en(f + largo * 0.45)
 			if a.distance_to(b) > 0.001:
-				var sobre := Vector3(0, ANCHO_NUEVA * g * ANCHO_TREN * 0.5 + 0.1, 0)
+				var sobre := Vector3(0, ANCHO_NUEVA * g * ANCHO_TREN * 0.2 + 0.08, 0)
 				v.look_at_from_position(_en(f) + sobre, _en(f) + (b - a) + sobre, Vector3.UP)
 				v.scale = Vector3(g / grosor_final, g / grosor_final, g * escala / (grosor_final * _escala_tren)) * maxf(nace, 0.01)  # se armó con el tamaño de lejos
 
