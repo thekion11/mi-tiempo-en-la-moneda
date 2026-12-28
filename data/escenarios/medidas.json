@@ -21,17 +21,17 @@
       "nivel": "facil"
     },
     "presidente_sin_mayoria": {
-      "aprobacion": 64.0,
-      "leyes_pct": 74.0,
+      "aprobacion": 57.0,
+      "leyes_pct": 72.0,
       "nivel": "facil"
     },
     "regiones_primero": {
-      "aprobacion": 58.0,
+      "aprobacion": 57.0,
       "leyes_pct": 77.0,
       "nivel": "facil"
     },
     "sin_el_centro": {
-      "aprobacion": 55.0,
+      "aprobacion": 53.0,
       "leyes_pct": 70.0,
       "nivel": "facil"
     }
@@ -286,7 +286,7 @@
       "nivel": "facil"
     },
     "gob_presidencia_2000": {
-      "aprobacion": 62,
+      "aprobacion": 68,
       "nivel": "facil"
     },
     "gob_presidencia_2006": {
@@ -302,7 +302,7 @@
       "nivel": "facil"
     },
     "gob_presidencia_2018": {
-      "aprobacion": 68,
+      "aprobacion": 66,
       "nivel": "facil"
     },
     "gob_presidencia_2022": {
@@ -310,7 +310,7 @@
       "nivel": "facil"
     },
     "gob_presidencia_2026": {
-      "aprobacion": 51,
+      "aprobacion": 59,
       "nivel": "facil"
     },
     "gob_prieto_1831": {
@@ -322,7 +322,7 @@
       "nivel": "facil"
     },
     "gob_reformas_1975": {
-      "aprobacion": 42,
+      "aprobacion": 47,
       "nivel": "normal"
     },
     "gob_republica_socialista_1932": {
