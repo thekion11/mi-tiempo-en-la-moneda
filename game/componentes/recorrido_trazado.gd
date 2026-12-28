@@ -123,26 +123,22 @@ static func separacion(camino: Array[Vector3], otras: Array[Vector3], cerca: flo
 			i += 1
 			continue
 		var j := i
-		var signo := 0.0
 		while j < n and cuanto[j] > 0.0:
-			signo += lado[j]
 			j += 1
-		for k in range(i, j):
-			tramo_lado[k] = (1.0 if signo >= 0.0 else -1.0) if j - i >= 8 else 0.0
+		for k in range(i, j):  # el lado de la mayoría de su vecindad (±8 puntos, ~400 m): cambia de lado solo en un cruce real
+			var voto := 0.0
+			for v in range(maxi(i, k - 8), mini(j, k + 9)):
+				voto += lado[v]
+			tramo_lado[k] = (1.0 if voto >= 0.0 else -1.0) if j - i >= 8 else 0.0
 		i = j
 	var res: Array[Vector3] = []
 	for k in range(n):
 		var suma := 0.0
 		var m := 0
 		for j2 in range(maxi(0, k - 4), mini(n, k + 5)):
-			suma += absf(tramo_lado[j2])
+			suma += tramo_lado[j2]
 			m += 1
-		var signo_k := tramo_lado[k]
-		if signo_k == 0.0:
-			for j2 in range(maxi(0, k - 4), mini(n, k + 5)):
-				if tramo_lado[j2] != 0.0:
-					signo_k = tramo_lado[j2]
-		res.append(normal[k] * signo_k * (suma / m) * corrimiento)
+		res.append(normal[k] * clampf(suma / m * 1.6, -1.0, 1.0) * corrimiento)  # entra y sale en ~200 m, sin escalón
 	return res
 
 

@@ -39,7 +39,7 @@ static func armar(padre: Node3D, tipo: String, color: Color, escala: float, mat:
 	var h := w * float(f["alto"]) / float(f["ancho"]) * 0.6
 	var l := float(f["largo"]) * escala
 	for k in range(int(f["coches"])):
-		var coche := _caja(Vector3(w, h, l), mat.call(Tema.TINTA))  # techo y carrocería oscuros: desde arriba se lee sobre el mapa claro
+		var coche := _caja(Vector3(w, h, l), mat.call(color.lightened(0.72)))  # techo claro: se lee sobre su propia línea, que va debajo
 		if tipo in ["tren", "bus"]:
 			coche.add_child(_caja(Vector3(w * 1.04, h * 0.42, l * 0.98), mat.call(color), Vector3(0, -h * 0.29, 0)))
 		else:

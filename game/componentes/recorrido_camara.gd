@@ -161,3 +161,17 @@ static func _ve_dentro(cam: Array, datos: Rect2, aspecto: float, fov: float) -> 
 		if not datos.has_point(Vector2(suelo.x, suelo.z)):
 			return false
 	return true
+
+
+static func encuadre(puntos: Array[Vector3], aspecto: float, fov: float, recorte := 1.0) -> Array:
+	## [posición, mira] de una cámara alta y casi vertical que encuadra los puntos entre el título (arriba) y la ficha (abajo).
+	## recorte < 1 deja salir algo de los lados (en vertical, para no mostrar terreno vacío arriba y abajo).
+	var lo := puntos[0]
+	var hi := puntos[0]
+	for p in puntos:
+		lo = lo.min(p)
+		hi = hi.max(p)
+	var tv := tan(deg_to_rad(fov) * 0.5)
+	var alto_vis := maxf((hi.z - lo.z) * 0.5 / (tv * 0.56), (hi.x - lo.x) * 0.5 / (tv * aspecto * 0.62) * recorte) * 1.08  # margen a los lados para los nombres
+	var mira := (lo + hi) * 0.5 + Vector3(0, 0, (hi.z - lo.z) * 0.05)
+	return [mira + Vector3(0, alto_vis, alto_vis * 0.18), mira]

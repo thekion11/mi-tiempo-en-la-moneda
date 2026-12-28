@@ -11,6 +11,9 @@ const CERRO_SUAVE_M := 900.0  # metros sobre el mar desde los que el relieve se 
 const APLANA_CORDILLERA := 0.1
 var rotulos: Array[Dictionary] = []  # {p: Vector3, texto, tipo: estacion|linea|previa|comuna|calle|existente|lugar, color, visible, banos, combina}
 var _est_existentes: Array[Vector3] = []  # estaciones abiertas dibujadas (para que los nombres de calle no las tapen)
+var grosor := RecorridoGrosor.new()  # ancho de líneas y estaciones que sigue a la cámara (1 de cerca, grosor_final de lejos)
+var grosor_final := 1.0
+var otras_lineas: Array[Vector3] = []  # puntos (cada ~30 m) del Metro abierto y de las líneas previas del jugador  # el de antes (_lod): las líneas se leen en la vista de la ciudad y en la final
 var _metro_cerca: Array[Vector3] = []  # puntos de las líneas existentes, para separar la nueva cuando corre encima
 
 
@@ -54,7 +57,9 @@ func _construir(ventana: Rect2) -> void:
 	_base_m = UrbanoBase.elevacion_m(_centro.x, _centro.y)
 	var d := UrbanoBase.datos()
 	var dim_km := maxf(ventana.size.x * REAL_W_M, ventana.size.y * REAL_H_M) / 1000.0
-	_lod = clampf(dim_km / 6.0, 1.0, 2.0)
+	grosor.olvidar()
+	grosor_final = clampf(dim_km / 6.0, 1.0, 2.4)
+	_lod = 1.0  # medidas reales en la geometría; el sombreador las ensancha de lejos (RecorridoGrosor)
 	_escena.add_child(_relieve())
 	_escena.add_child(_parques(d.get("parques", [])))
 	var max_cl := 4 if dim_km <= 14.0 else (3 if dim_km <= 22.0 else 2)  # más calles que el mapa del Comité: el video muestra la trama
@@ -72,13 +77,13 @@ func _construir(ventana: Rect2) -> void:
 		var tr: Array[Transform3D] = []
 		tr.assign(por_clase[cl])
 		if not tr.is_empty():
-			_escena.add_child(_multi(tr, _material(Tema.BORDE_CLARO.darkened(0.06 if cl <= 1 else 0.0)), [], true))
+			_escena.add_child(_multi(tr, grosor.material(Tema.BORDE_CLARO.darkened(0.16 if cl <= 1 else 0.08), false), [], true))  # trama visible, no pálida
 	var rio: Array[Transform3D] = []
 	for pl in d.get("rio", []):
 		for i in range(pl.size() - 1):
 			if _en_ventana(pl[i]) or _en_ventana(pl[i + 1]):
 				rio.append(_tramo(_pos(pl[i], 0.05), _pos(pl[i + 1], 0.05), 0.5 * _lod, 0.04))
-	_escena.add_child(_multi(rio, _material(Tema.CELESTE.lightened(0.35)), [], true))
+	_escena.add_child(_multi(rio, grosor.material(Tema.CELESTE.lightened(0.35), false), [], true))
 	_metro_existente(d)
 	_nombres_calles(d)
 	_distancia = maxf(ventana.size.x * REAL_W_M, ventana.size.y * REAL_H_M) / M_POR_U * 1.05
@@ -94,7 +99,7 @@ func _relieve() -> MeshInstance3D:
 	var techo := (CERRO_SUAVE_M - _base_m) / M_POR_U * EXAG_RELIEVE - 0.03  # alto 3D desde el que la cordillera se aplana
 	for i in range(v.size()):
 		var alto_m := (v[i].y + 0.03) / EXAG_RELIEVE * M_POR_U + _base_m
-		c[i] = Tema.CREMA.lerp(Tema.BORDE_CLARO.darkened(0.22), pow(clampf((alto_m - 600.0) / 500.0, 0.0, 1.0), 0.7))  # cerros en beige, llano casi blanco
+		c[i] = Tema.CREMA.lerp(Tema.BORDE_CLARO, 0.7 * clampf((alto_m - 650.0) / 600.0, 0.0, 1.0))  # cerros apenas beige: sin la mancha café de la cordillera
 		if v[i].y > techo:  # la cordillera sube suave: a todo su alto era un muro con una sombra dura en el borde del mapa
 			v[i].y = techo + (v[i].y - techo) * APLANA_CORDILLERA
 	arr[Mesh.ARRAY_VERTEX] = v
@@ -157,10 +162,10 @@ func _metro_existente(d: Dictionary) -> void:
 						_metro_cerca.append(a.lerp(b, float(k) / pasos))
 					if Vector2(a.x, a.z).length() < Vector2(mejor.x, mejor.z).length():
 						mejor = a
-		_escena.add_child(_discos(uni, ANCHO_EXISTENTE * _lod * 0.5, 0.02, _material(Color(String(l["color"])))))
+		_escena.add_child(_discos(uni, ANCHO_EXISTENTE * _lod * 0.5, 0.02, grosor.material(Color(String(l["color"])), true)))
 		if mejor != Vector3.INF:
 			rotulos.append({"p": mejor, "texto": String(l["id"]).substr(1), "tipo": "linea", "color": Color(String(l["color"])), "visible": true})
-	_escena.add_child(_multi(metro, _material(Color.WHITE, 0.0, true), col_m, true))
+	_escena.add_child(_multi(metro, grosor.material(Color.WHITE, false, 0.0, true), col_m, true))
 	var est: Array[Vector3] = []
 	for e in d.get("estaciones", []):
 		var abierta := false
@@ -173,8 +178,8 @@ func _metro_existente(d: Dictionary) -> void:
 		if _en_ventana(l["p"]):
 			rotulos.append({"p": _pos(l["p"], 0.05), "texto": String(l["n"]), "tipo": "lugar", "color": Tema.GRIS_CLARO, "visible": true})
 	_est_existentes = est
-	_escena.add_child(_discos(est, 0.34 * _lod, 0.16, _material(Tema.GRIS_CLARO)))  # alto fijo (hasta 0,38): no asoman sobre la línea nueva  # borde oscuro, como en el video
-	_escena.add_child(_discos(est, 0.27 * _lod, 0.2, _material(Tema.CREMA)))
+	_escena.add_child(_discos(est, 0.34 * _lod, 0.16, grosor.material(Tema.GRIS_CLARO, true)))  # alto fijo (hasta 0,38): no asoman sobre la línea nueva  # borde oscuro, como en el video
+	_escena.add_child(_discos(est, 0.27 * _lod, 0.2, grosor.material(Tema.CREMA, true)))
 	var bb: Array = d.get("bbox", [-70.8, -33.57, -70.52, -33.38])
 	for c in RecorridoTrazado.COMUNAS:
 		var q := [(float(c[2]) - float(bb[0])) / (float(bb[2]) - float(bb[0])), (float(bb[3]) - float(c[1])) / (float(bb[3]) - float(bb[1]))]
@@ -214,24 +219,6 @@ func alta_calidad() -> void:
 	## el teléfono no sostiene 45 cuadros por segundo. Las sombras y el FXAA se probaron y se descartaron: con el renderizador de
 	## compatibilidad lavaban los colores y borraban las calles.
 	_vp.msaa_3d = Viewport.MSAA_4X
-
-
-func _pasillo(a: Vector3, b: Vector3) -> Node3D:
-	## Pasillo de combinación entre la estación nueva y la existente (como en los planos del Metro): una cinta clara con borde
-	## oscuro, para que las dos se lean como una sola estación. Nada si los dos aros ya se tocan (el pasillo quedaría debajo);
-	## en viaducto baja de la estación elevada a la del suelo.
-	var plano := Vector2(b.x - a.x, b.z - a.z).length()
-	if plano < (1.02 + 0.42) * _lod:
-		return null
-	var n := Node3D.new()
-	var pa := a + Vector3(0, 0.2, 0)
-	var pb := b + Vector3(0, 0.2, 0)
-	var plano_ab := Vector3(pb.x - pa.x, 0, pb.z - pa.z).normalized()
-	pb -= plano_ab * 0.42 * _lod  # termina en el borde del círculo existente (medido en planta, también en viaducto)
-	n.add_child(_multi([_tramo(pa, pb, 0.62 * _lod, 0.02)], _material(Tema.TINTA), [], true))
-	n.add_child(_multi([_tramo(pa + Vector3(0, 0.03, 0), pb + Vector3(0, 0.03, 0), 0.4 * _lod, 0.02)], _material(Tema.CREMA), [], true))
-	n.visible = false
-	return n
 
 
 func _linea_metro(id: String) -> Dictionary:

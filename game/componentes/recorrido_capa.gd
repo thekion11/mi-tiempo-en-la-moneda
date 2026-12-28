@@ -19,6 +19,8 @@ const TITULO_MIN := 14  # el título largo se achica hasta este tamaño y, si a�
 
 var mapa: RecorridoObra3D
 var _ocupado: Array[Rect2] = []
+var colocados: Array[Dictionary] = []  # letreros dibujados en el último cuadro: {r: Rect2, tipo, texto} (tests/test_choques_recorrido.gd)
+var aros: Array[Dictionary] = []  # aros de estaciones nuevas en pantalla: {c: Vector2, r: float}
 var _obs := {}  # obstáculos en pantalla por celda de CELDA_OBS px: cada letrero mira solo las celdas que cubre
 var _k := 1.0  # escala de los letreros
 var _sz := Vector2.ZERO  # tamaño de la capa en las unidades de los letreros
@@ -86,6 +88,8 @@ func _draw() -> void:
 	if mapa == null:
 		return
 	_ocupado.clear()
+	colocados.clear()
+	aros.clear()
 	_k = ESCALA_HORIZONTAL if size.x > size.y else 1.0
 	_sz = size / _k
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(_k, _k))
@@ -101,6 +105,10 @@ func _draw() -> void:
 			if not _obs.has(c):
 				_obs[c] = []  # Array y no PackedVector2Array: un arreglo empacado dentro de un diccionario se copiaría al agregar
 			(_obs[c] as Array).append(o)
+	for r in mapa.rotulos:  # primero todos los aros nuevos en pantalla: ninguna etiqueta se pone sobre el aro de otra estación
+		var pr := _local(r["p"]) if r["visible"] and r["tipo"] == "estacion" else Vector2.INF
+		if pr != Vector2.INF and zona.has_point(pr):
+			aros.append({"c": pr, "r": _radio_en_pantalla(r, pr)})
 	for r in mapa.rotulos:
 		if r["visible"] and r["tipo"] == "estacion":
 			_estacion(f, r, zona)
@@ -115,8 +123,8 @@ func _draw() -> void:
 		for r in mapa.rotulos:
 			if r["visible"] and r["tipo"] in ["existente", "lugar"] and not nuevas.has(r["texto"]):
 				_detalle(f, r, zona)
-	for r in mapa.rotulos:
-		if r["visible"] and r["tipo"] == "calle":
+	for r in mapa.rotulos:  # en la toma de la ciudad, sin calles: de tan lejos el nombre quedaba donde ya no se dibuja la calle
+		if r["visible"] and r["tipo"] == "calle" and (mapa.detalle_cercano or mapa.mostrar_ficha):
 			_calle(f, r, zona)
 	for r in mapa.rotulos:
 		if r["visible"] and r["tipo"] == "comuna":
@@ -139,48 +147,110 @@ func _insignia(f: Font, pos: Vector2, texto: String, color: Color) -> float:
 	return rc.size.x
 
 
+func _buscar(p: Vector2, tam: Vector2, sep: float, rad: float, zona: Rect2) -> Array:
+	## El lugar de menos choques para una caja de tamaño tam junto a la estación en p: [rectángulo, puntos], INF si no hay ninguno.
+	var mejor := INF
+	var rc := Rect2(p, tam)
+	for dist in [sep, sep + 16.0, sep + 36.0, sep + 64.0, sep + 100.0, sep + 150.0, sep + 210.0]:  # cerca primero; lejos, con conector
+		for k in range(16):
+			var dir := Vector2.from_angle(TAU * float(k) / 16.0)
+			var c := Rect2(p + dir * dist - Vector2(tam.x * (0.5 - 0.5 * signf(dir.x) * minf(1.0, absf(dir.x) * 2.0)),
+					tam.y * (0.5 - 0.5 * signf(dir.y) * minf(1.0, absf(dir.y) * 2.0))), tam)
+			c.position = c.position.clamp(zona.position, zona.end - c.size)
+			if _toca_circulo(c, p, rad):  # al acercarse a un borde la caja se corre: nunca encima de su propia estación
+				continue
+			var otro_aro := aros.any(func(a: Dictionary) -> bool: return Vector2(a["c"]) != p and _toca_circulo(c, a["c"], a["r"]))
+			var puntos: float = float(_sobre_linea(c)) * 20.0 + (400.0 if not _libre(c) or otro_aro else 0.0) + dist * 0.05  # otra etiqueta o aro, lo peor
+			if puntos < mejor:
+				mejor = puntos
+				rc = c
+		if mejor < 20.0:  # sin pisar nada: no busca más lejos
+			break
+	return [rc, mejor]
+
+
+func _filas(f: Font, combina: Array, ancho_max: float) -> Array:
+	## Las insignias de combinación repartidas en filas de a lo más ancho_max píxeles.
+	var filas: Array = []
+	var fila: Array = []
+	var ancho := 0.0
+	for c in combina:
+		var w := _ancho_insignia(f, String(c["texto"]))
+		if not fila.is_empty() and ancho + w > ancho_max:
+			filas.append(fila)
+			fila = []
+			ancho = 0.0
+		fila.append(c)
+		ancho += w
+	if not fila.is_empty():
+		filas.append(fila)
+	return filas
+
+
+func _ancho_filas(f: Font, filas: Array) -> float:
+	## El ancho de la fila de insignias más ancha.
+	var w := 0.0
+	for fila in filas:
+		var a := 0.0
+		for c in fila:
+			a += _ancho_insignia(f, String(c["texto"]))
+		w = maxf(w, a)
+	return w
+
+
+func _ancho_insignia(f: Font, texto: String) -> float:
+	## Lo que ocupa una insignia de combinación con su espacio.
+	return maxf(f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_COMBINA).x, 9.0) + 12.0
+
+
+func _alto(filas: Array) -> float:
+	## El alto de la caja de estación con el nombre y sus filas de insignias.
+	return TAM_ESTACION + 9.0 + 20.0 * filas.size()
+
+
 func _estacion(f: Font, r: Dictionary, zona: Rect2) -> void:
 	var p := _local(r["p"])
-	if p == Vector2.INF or not zona.grow(40.0).has_point(p):
+	if p == Vector2.INF or not zona.has_point(p):
 		return
 	var texto: String = r["texto"]
-	var combina: Array = r.get("combina", [])
-	var con_banos := int(r.get("banos", -1)) in [0, 1]
-	var w_comb := 0.0
-	for c in combina:
-		w_comb += maxf(f.get_string_size(String(c["texto"]), HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_COMBINA).x, 9.0) + 12.0
-	var w := maxf(f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_ESTACION).x, w_comb)
-	var h := TAM_ESTACION + 9.0 + (20.0 if not combina.is_empty() else 0.0)
-	var caja_w := w + 16.0 + (34.0 if con_banos else 0.0)
+	var vista_final := mapa.mostrar_ficha  # en la vista entera, solo el nombre: los aros ya dicen dónde combina y la ficha, los baños
+	var combina: Array = [] if vista_final else r.get("combina", [])
+	var con_banos := int(r.get("banos", -1)) in [0, 1] and not vista_final
+	var ancho_nombre := f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_ESTACION).x
+	var extra_banos := 34.0 if con_banos else 0.0
 	var rad := _radio_en_pantalla(r, p)
 	var sep := rad + 4.0
-	var rc := Rect2(p + Vector2(sep, -h * 0.5), Vector2(caja_w, h))
+	var filas := _filas(f, combina, INF)
+	var h := _alto(filas)
+	var rc := Rect2(p + Vector2(sep, -h * 0.5), Vector2(maxf(ancho_nombre, _ancho_filas(f, filas)) + 16.0 + extra_banos, h))
 	rc.position = rc.position.clamp(zona.position, zona.end - rc.size)
-	var mejor := INF
-	for d in [Vector2(sep, -h * 0.5), Vector2(-sep - caja_w, -h * 0.5), Vector2(sep * 0.7, -h - sep * 0.7), Vector2(sep * 0.7, sep * 0.7),
-			Vector2(-sep * 0.7 - caja_w, -h - sep * 0.7), Vector2(-sep * 0.7 - caja_w, sep * 0.7), Vector2(sep + 24.0, -h * 0.5), Vector2(-sep - 24.0 - caja_w, -h * 0.5)]:
-		var c := Rect2(p + d, rc.size)
-		c.position = c.position.clamp(zona.position, zona.end - c.size)
-		if _toca_circulo(c, p, rad):  # al acercarse a un borde la caja se corre: nunca encima de su propia estación
-			continue
-		var puntos := float(_sobre_linea(c)) + (50.0 if not _libre(c) else 0.0)  # tapar otra etiqueta es lo peor; después, cuantos menos puntos de línea, mejor
-		if puntos < mejor:
-			mejor = puntos
-			rc = c
-		if puntos == 0.0:
-			break
-	if mejor == INF:  # el aro llena casi la pantalla (muy de cerca): al lado de él con más espacio, aunque quede en parte fuera
-		rc.position = p + (Vector2(sep, -h * 0.5) if p.x < zona.get_center().x else Vector2(-sep - caja_w, -h * 0.5))
+	var hallado := _buscar(p, rc.size, sep, rad, zona)
+	if float(hallado[1]) >= 20.0 and combina.size() > 1:  # sin lugar libre en una fila: las combinaciones en dos filas, más angosta
+		var angostas := _filas(f, combina, maxf(ancho_nombre, 60.0))
+		var h2 := _alto(angostas)
+		var t2 := Vector2(maxf(ancho_nombre, _ancho_filas(f, angostas)) + 16.0 + extra_banos, h2)
+		var otro := _buscar(p, t2, sep, rad, zona)
+		if float(otro[1]) < float(hallado[1]):
+			hallado = otro
+			filas = angostas
+			h = h2
+	var mejor: float = hallado[1]
+	if mejor < INF:
+		rc = hallado[0]
+	else:  # el aro llena casi la pantalla (muy de cerca): al lado de él con más espacio, aunque quede en parte fuera
+		rc.position = p + (Vector2(sep, -h * 0.5) if p.x < zona.get_center().x else Vector2(-sep - rc.size.x, -h * 0.5))
 		rc.position.y = clampf(rc.position.y, zona.position.y, zona.end.y - h)
 	var ancla := rc.position + Vector2(0 if rc.position.x > p.x else rc.size.x, h * 0.5)
 	if p.distance_to(ancla) > rad + 6.0:  # el conector parte en el borde del círculo, no en su centro
 		draw_line(p + (ancla - p).normalized() * rad, ancla, Color(Tema.TINTA, 0.5), 1.0)
 	_ocupado.append(Rect2(p - Vector2(rad, rad), Vector2(rad, rad) * 2.0))  # ni una calle ni otra estación encima del aro nuevo
+	colocados.append({"r": rc, "tipo": "estacion", "texto": texto, "c": p, "rad": rad})
 	_caja(rc, Color(Tema.CREMA, 0.95), r["color"])
 	draw_string(f, rc.position + Vector2(9, TAM_ESTACION + 3), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_ESTACION, Tema.TINTA)
-	var x := rc.position.x + 9.0
-	for c in combina:
-		x += _insignia(f, Vector2(x, rc.position.y + TAM_ESTACION + 7.0), String(c["texto"]), c["color"]) + 3.0
+	for i in range(filas.size()):
+		var x := rc.position.x + 9.0
+		for c in filas[i]:
+			x += _insignia(f, Vector2(x, rc.position.y + TAM_ESTACION + 7.0 + 20.0 * i), String(c["texto"]), c["color"]) + 3.0
 	if con_banos:
 		_icono_banos(Rect2(rc.end.x - 32.0, rc.position.y + 3.0, 28.0, 16.0), int(r["banos"]))
 	_ocupado.append(rc)
@@ -194,10 +264,11 @@ func _linea(f: Font, r: Dictionary, zona: Rect2) -> void:
 	var texto: String = r["texto"]
 	var w := maxf(f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_COMBINA).x, 9.0) + 9.0
 	var rc := Rect2(p - Vector2(w * 0.5, 8.5), Vector2(w, 17.0))
-	if not _libre(rc):
+	if not _libre(rc) or not zona.encloses(rc):  # entera en pantalla o nada (antes quedaba cortada en el borde)
 		return
 	_insignia(f, rc.position, texto, r["color"])
 	_ocupado.append(rc)
+	colocados.append({"r": rc, "tipo": "linea", "texto": texto})
 
 
 func _calle(f: Font, r: Dictionary, zona: Rect2) -> void:
@@ -225,6 +296,7 @@ func _calle(f: Font, r: Dictionary, zona: Rect2) -> void:
 		draw_string(f, Vector2(-w * 0.5, TAM_CALLE * 0.35), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_CALLE, Tema.GRIS_CLARO)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(_k, _k))
 		_ocupado.append(caja)
+		colocados.append({"r": caja, "tipo": "calle", "texto": texto, "p": p, "eje": eje, "w": w})
 		return
 
 
@@ -238,12 +310,13 @@ func _detalle(f: Font, r: Dictionary, zona: Rect2) -> void:
 	var tam := TAM_CALLE if es_lugar else TAM_CALLE + 1
 	var w := f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x
 	var rc := Rect2(p + (Vector2(-w * 0.5, -tam * 0.5) if es_lugar else Vector2(8, -tam * 0.5)), Vector2(w, tam + 2))
-	if not zona.encloses(rc) or not _libre(rc) or (es_lugar and _tapa(rc.get_center(), Vector2.RIGHT, w)):
+	if not zona.encloses(rc) or not _libre(rc) or _tapa(rc.get_center(), Vector2.RIGHT, w):  # tampoco el nombre de una estación existente sobre una línea
 		return
 	var color := Color(Tema.GRIS_CLARO, 0.9) if es_lugar else Tema.TINTA
 	draw_string_outline(f, rc.position + Vector2(0, tam), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, 4, Color(Tema.CREMA, 0.9))
 	draw_string(f, rc.position + Vector2(0, tam), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, color)
 	_ocupado.append(rc)
+	colocados.append({"r": rc, "tipo": String(r["tipo"]), "texto": texto})
 
 
 func _sobre_linea(r: Rect2) -> int:
@@ -262,7 +335,7 @@ func _sobre_linea(r: Rect2) -> int:
 func _radio_en_pantalla(r: Dictionary, p: Vector2) -> float:
 	## Radio en píxeles del aro de la estación: de cerca mide decenas de píxeles y la etiqueta debe quedar fuera de él.
 	var rad := 6.0
-	var m := float(r.get("radio", 0.0))
+	var m := float(r.get("radio", 0.0)) * mapa.grosor.actual  # el aro se ensancha de lejos con las líneas
 	for off in [Vector3(m, 0, 0), Vector3(-m, 0, 0), Vector3(0, 0, m), Vector3(0, 0, -m)]:
 		var q := _local(Vector3(r["p"]) + off)
 		if q != Vector2.INF:

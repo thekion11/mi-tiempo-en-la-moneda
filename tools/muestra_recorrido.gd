@@ -8,78 +8,8 @@ extends SceneTree
 ## Imprime por escena: distancia de cada estación al trazado dibujado y giro máximo de la cámara (grados por segundo).
 ## Luego: ffmpeg -framerate 25 -i /tmp/recorrido/%04d.png -pix_fmt yuv420p muestra.mp4
 
-const ESCENAS := {
-	"norte_a": {"prop": "prop_metro_norte", "var": "A", "linea": "Línea Independencia", "banos": 0, "color": 0, "fecha": "2027-09-01"},
-	"norte_b": {"prop": "prop_metro_norte", "var": "B", "linea": "Viaducto Recoleta", "banos": 1, "color": 0, "fecha": "2027-09-01"},
-	"norte_propio": {"prop": "prop_metro_norte", "var": "A", "linea": "Línea Bellavista", "banos": 2, "color": 0, "fecha": "2027-09-01",
-		"propias": [[0.5340, 0.2810], [0.5180, 0.2150], [0.5030, 0.1500], [0.4920, 0.0900], [0.4800, 0.0350]]},
-	"sur_a": {"prop": "prop_metro_suroriente", "var": "A", "linea": "Línea Suroriente", "banos": 2, "color": 2, "fecha": "2028-03-01"},
-	"sur_b": {"prop": "prop_metro_suroriente", "var": "B", "linea": "Viaducto Vicuña Mackenna", "banos": 0, "color": 2, "fecha": "2028-03-01"},
-	"sur_c": {"prop": "prop_metro_suroriente", "var": "C", "linea": "Sur", "banos": 1, "color": 2, "fecha": "2028-03-01",
-		"estaciones": ["A", "B", "C", "D", "E"]},
-	"sur_propio": {"prop": "prop_metro_suroriente", "var": "A", "linea": "Línea Libertador Bernardo O'Higgins del Bicentenario", "banos": 2,
-		"color": 3, "fecha": "2029-12-20", "propias": [[0.5340, 0.2810], [0.5700, 0.3600], [0.6100, 0.4700], [0.6600, 0.5900], [0.7200, 0.7500]]},
-	"tren": {"prop": "prop_tren_valparaiso", "var": "A", "linea": "Tren Santiago–Valparaíso", "banos": 2, "color": 4, "fecha": "2029-01-01"},
-	"tren_bus": {"prop": "prop_tren_valparaiso", "var": "C", "linea": "Bus rápido a Valparaíso", "banos": 0, "color": 4, "fecha": "2029-01-01"},
-	"buses": {"prop": "prop_buses_maipu", "var": "A", "linea": "Corredor Pajaritos", "banos": 0, "color": 5, "fecha": "2027-06-01"},
-	"segunda": {"prop": "prop_tranvia_oriente", "var": "A", "linea": "Tranvía Oriente", "banos": 0, "color": 1, "fecha": "2029-06-01",
-		"previas": ["norte_a"]},
-	"tercera": {"prop": "prop_metro_suroriente", "var": "A", "linea": "Línea Suroriente", "banos": 2, "color": 2, "fecha": "2030-02-01",
-		"previas": ["norte_a", "segunda"]},
-}
-
-
 func _init() -> void:
 	_correr.call_deferred()
-
-
-func _linea(esc: Dictionary, grafo: GrafoTrazado, props: Array) -> Dictionary:
-	var prop: Dictionary = {}
-	for p in props:
-		if p["id"] == esc["prop"]:
-			prop = p
-	var variante: Dictionary = {}
-	for v in prop["variantes"]:
-		if v["id"] == esc["var"]:
-			variante = v
-	var ids: Array = grafo.estaciones_base(variante)
-	if esc.has("propias"):  # trazado propio: estaciones movidas por el jugador, como en el Comité
-		ids = []
-		for q in esc["propias"]:
-			ids.append(grafo.nodo_cercano(Vector2(q[0], q[1])))
-		variante = grafo.variante_modificada(variante, ids, 0.5, 0.5)
-	var estaciones: Array = []
-	for id in ids:
-		if grafo.pos.has(id):
-			estaciones.append([snappedf(grafo.pos[id].x, 0.0001), snappedf(grafo.pos[id].y, 0.0001)])
-	var fuente: Array = variante["trazado"]
-	if not OS.get_cmdline_user_args().has("guardado"):  # por defecto, el trazado limpio propuesto; «guardado» muestra el del juego
-		fuente = RecorridoTrazado.ruta_limpia(grafo, ids)["puntos"]
-	var trazado: Array = []
-	for q in fuente:
-		trazado.append([snappedf(float(q[0]), 0.0001), snappedf(float(q[1]), 0.0001)])
-	var nombres: Array = []  # sin «estaciones» en la escena: los que sugiere el juego (NombresEstacion), como si el jugador los aceptara
-	var sugeridos := NombresEstacion.sugerir(estaciones)
-	for i in range(estaciones.size()):
-		var propios: Array = esc.get("estaciones", [])
-		nombres.append(propios[i] if i < propios.size() else sugeridos[i])
-	var tipo := RecorridoVehiculo.tipo_de(String(prop["id"]), String(variante["nombre"]))
-	var elevada := bool(variante.get("elevada", false))
-	var texto: String = {"tranvia": "Tranvía a nivel", "tren": "Tren en viaducto" if elevada else "Tren", "bus": "Corredor de buses"}.get(tipo,
-			"Metro en viaducto" if elevada else "Metro subterráneo")
-	return {"nombre": esc["linea"], "trazado": trazado, "estaciones": estaciones, "nombres_estaciones": nombres, "elevada": elevada, "tipo": tipo,
-		"ficha": RecorridoTrazado.ficha(estaciones.size(), texto, float(variante["costo_musd"]), _anios_reales(prop, variante), int(esc["banos"]),
-				String(prop["id"])),
-		"subtitulo": "Variante %s · %s" % [variante["id"], variante["nombre"]]}
-
-
-func _anios_reales(prop: Dictionary, variante: Dictionary) -> float:
-	## Lo que la obra dura de verdad en la partida (MotorCartas: plazo del Comité × la parte que cabe en la capacidad fiscal), no
-	## el plazo que muestra el Comité. En el juego, la inauguración usa los días de la obra terminada (con sus retrasos).
-	var leyes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/leyes.json"))
-	var costo := float(variante["costo_musd"])
-	var ratio := 1.0 if costo <= 0.0 else clampf(float(prop["capacidad_musd"]) / costo, float(leyes["dinamica"]["ratio_obra_min"]), 1.0)
-	return float(roundi(float(variante["plazo_anios"]) * 365.0 * ratio)) / 365.0
 
 
 func _correr() -> void:
@@ -92,15 +22,10 @@ func _correr() -> void:
 		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
 		root.content_scale_size = Vector2i(390, 844) if a.has("390") else Vector2i(1280, 720)
 	DirAccess.make_dir_recursive_absolute(dir)
-	var props: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/propuestas.json"))
-	var grafo := GrafoTrazado.new()
-	grafo.cargar(JSON.parse_string(FileAccess.get_file_as_string("res://data/geo/grafo_urbano.json")))
-	var esc: Dictionary = ESCENAS[cual]
-	UrbanoBase.fecha_iso = String(esc["fecha"])
-	var linea := _linea(esc, grafo, props)
-	var previas: Array = []
-	for p in esc.get("previas", []):
-		previas.append({"linea": _linea(ESCENAS[p], grafo, props), "color": RecorridoTrazado.color_de(int(ESCENAS[p]["color"]))})
+	var e := EscenasRecorrido.armar(cual)
+	UrbanoBase.fecha_iso = String(e["fecha"])
+	var linea: Dictionary = e["linea"]
+	var previas: Array = e["previas"]
 	var lienzo := Control.new()
 	lienzo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_child(lienzo)
@@ -114,13 +39,17 @@ func _correr() -> void:
 	if not a.has("liviana"):
 		mapa.alta_calidad()
 	await process_frame
-	mapa.poner_linea(linea, RecorridoTrazado.color_de(int(esc["color"])), linea["elevada"], previas,
-			{"subtitulo": linea["subtitulo"], "ficha": linea["ficha"], "banos": int(esc["banos"]), "tipo": linea["tipo"]})
+	mapa.poner_linea(linea, e["color"], linea["elevada"], previas,
+			{"subtitulo": linea["subtitulo"], "ficha": linea["ficha"], "banos": int(e["banos"]), "tipo": linea["tipo"]})
 	_medir(mapa, linea, cual)
 	for i in range(8):
 		await process_frame
+	var solo := -1.0  # «t=0.85»: un solo cuadro en ese instante (para revisar una vista sin grabar toda la animación)
+	for x in a:
+		if x.begins_with("t="):
+			solo = float(x.trim_prefix("t="))
 	for i in range(n):
-		mapa.ir_a(float(i) / float(n - 1))
+		mapa.ir_a(solo if solo >= 0.0 else float(i) / float(n - 1))
 		await process_frame
 		await process_frame
 		root.get_texture().get_image().save_png("%s/%04d.png" % [dir, i])
