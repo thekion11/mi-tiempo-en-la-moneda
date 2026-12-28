@@ -50,6 +50,9 @@ func _escena(cual: String, tam: Vector2) -> void:
 			"banos": int(e["banos"]), "tipo": linea["tipo"]})
 	var donde := "%s %dx%d" % [cual, int(tam.x), int(tam.y)]
 	var antes := {}
+	var centros := {}  # nombre -> centro en el cuadro anterior (solo mientras se ve)
+	var oculto := {}  # nombre -> [cuadro en que se ocultó, punto que tenía]: si vuelve al mismo punto en menos de 1 s, parpadeó
+	var seg_cuadro: float = 0.0
 	for i in range(CUADROS + 12):  # los últimos 12, quietos en la vista final: los nombres terminan de aparecer
 		var t := minf(1.0, float(i) / float(CUADROS - 1))
 		mapa.ir_a(t)
@@ -60,8 +63,20 @@ func _escena(cual: String, tam: Vector2) -> void:
 			if c["tipo"] != "linea":
 				continue
 			ahora[c["texto"]] = int(c["cand"])
-			_check(not antes.has(c["texto"]) or int(antes[c["texto"]]) == int(c["cand"]), "%s t=%.3f: «%s» salta de un punto a otro" % [donde, t, c["texto"]])
+			var centro := (c["r"] as Rect2).get_center()
+			_check(not centros.has(c["texto"]) or int(antes.get(c["texto"], -1)) == int(c["cand"]) or Vector2(centros[c["texto"]]).distance_to(centro) < RecorridoNombreLinea.CERCA + 8.0,
+					"%s t=%.3f: «%s» salta de un punto a otro" % [donde, t, c["texto"]])
+			centros[c["texto"]] = centro
 			_check(not RecorridoNombreLinea.cruza((c["r"] as Rect2).grow(1.0), capa.guias), "%s t=%.3f: «%s» cruza un conector" % [donde, t, c["texto"]])
+		seg_cuadro = float(mapa.get("_duracion")) / float(CUADROS - 1)
+		for k in antes:
+			if not ahora.has(k):
+				oculto[k] = [i, int(antes[k])]
+				centros.erase(k)
+		for k in ahora:
+			if not antes.has(k) and oculto.has(k):
+				var gap := float(i - int(oculto[k][0])) * seg_cuadro
+				_check(not (int(oculto[k][1]) == int(ahora[k]) and gap < 1.0), "%s t=%.3f: «%s» parpadea (vuelve al mismo punto tras %.2f s)" % [donde, t, k, gap])
 		antes = ahora
 	var zona := Rect2(Vector2(30, 120), tam / capa._k - Vector2(60, 300))
 	for r in mapa.rotulos:

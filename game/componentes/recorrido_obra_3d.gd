@@ -292,7 +292,7 @@ func _estaciones_de(linea: Dictionary, previas: Array) -> void:
 			e["rotulo"]["p"] = e["a"]
 			e["rotulo"]["radio"] = 1.02 * _lod
 			e["pasillo"] = RecorridoPasillo.armar(self, Vector3(e["a"].x, e["a"].y + ALTO_ANDEN, e["a"].z), e["b"], 0.2 * _lod, 0.08 * _lod, 0.06)
-		e["alto"] = 0.09 if e["comb"] else 0.07  # bajos: el tren va siempre encima de su andén (antes el aro tapaba un coche)
+		e["alto"] = 0.06 if e["comb"] else 0.05  # bajos: el tren va siempre encima de su andén (antes el aro tapaba un coche)
 
 
 func _punto_cercano(q: Vector3) -> Array:

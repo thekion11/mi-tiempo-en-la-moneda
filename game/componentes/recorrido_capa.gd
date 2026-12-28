@@ -177,7 +177,7 @@ func _buscar(p: Vector2, tam: Vector2, sep: float, rad: float, zona: Rect2, ante
 			var otro_aro := aros.any(func(a: Dictionary) -> bool: return Vector2(a["c"]) != p and _toca_circulo(c, a["c"], a["r"]))
 			var puntos: float = float(_sobre_linea(c)) * 20.0 + (400.0 if not _libre(c) or otro_aro else 0.0) + dist * 0.05  # otra etiqueta o aro, lo peor
 			if antes != null:  # moverse de donde estaba cuesta: la etiqueta cambia de lado solo si gana algo claro
-				puntos += 12.0 * minf(1.0, (c.position - p - Vector2(antes)).length() / 40.0)
+				puntos += 30.0 * minf(1.0, (c.position - p - Vector2(antes)).length() / 40.0)  # más que rozar una línea: no salta al alejarse
 			if puntos < mejor:
 				mejor = puntos
 				rc = c

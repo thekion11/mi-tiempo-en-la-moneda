@@ -189,10 +189,16 @@ static func repartidos(pts: Array[Vector3], cada: float, tope := 80) -> Array[Ve
 	## Puntos de una línea cada `cada` unidades de largo, primero los del medio: dónde puede ir su nombre. Por largo y no por
 	## fracción, así una línea que sale lejos de la ciudad (el tren a Valparaíso) igual tiene varios dentro de la vista.
 	var res: Array[Vector3] = []
+	var largo := 0.0
+	for k in range(1, pts.size()):
+		largo += pts[k].distance_to(pts[k - 1])
 	var acum := cada
+	var recorrido := 0.0
 	for k in range(pts.size()):
-		acum += 0.0 if k == 0 else pts[k].distance_to(pts[k - 1])
-		if acum >= cada:
+		var tramo := 0.0 if k == 0 else pts[k].distance_to(pts[k - 1])
+		acum += tramo
+		recorrido += tramo
+		if acum >= cada and (largo < 4.0 * cada or recorrido >= cada * 0.5 and recorrido <= largo - cada * 0.5):  # no en la punta
 			res.append(pts[k])
 			acum = 0.0
 	var medio := res.size() / 2
