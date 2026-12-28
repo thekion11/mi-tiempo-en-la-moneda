@@ -241,7 +241,7 @@ func _poner(v: VBoxContainer, parte: String, id: String, todas: bool = false) ->
 		nota.append(Razones.texto({"razon": p["razon"]}))
 	var barrio := ImprevistosObra.region_barrio(motor, String(ln["prop"]))
 	if float(p["ap"]) >= 0.005:
-		nota.append((Idioma.t("Aprobación (%s):") % NombreRegion.largo(Bancadas.nombre_region(motor, barrio))) + " " + _cuando(p, n))
+		nota.append((Idioma.t("Aprobación (%s):") % Idioma.t(NombreRegion.largo(Bancadas.nombre_region(motor, barrio)))) + " " + _cuando(p, n))
 	if todas and int(p["abiertas"]) > 0 and int(p["abiertas"]) < n:
 		nota.append(Idioma.t("%d ya funcionan y cuestan más.") % int(p["abiertas"]))
 	if todas:
@@ -262,12 +262,12 @@ func _poner(v: VBoxContainer, parte: String, id: String, todas: bool = false) ->
 	if float(menos["caja"]) >= 0.05:
 		va.append(Idioma.t("%s de caja") % Tema.dec(float(menos["caja"]), 1))
 	if not va.is_empty():
-		nota.append(Idioma.t("Si la cambias en toda la línea, dejas de ganar cerca de %s al año.") % Idioma.t(" y ").join(va))
+		nota.append(Idioma.t("Si cambias toda la línea, dejas de ganar cerca de %s al año.") % Idioma.t(" y ").join(va))
 	var anio := motor.mod.estaciones.al_anio(lin, parte, id)
 	var deja: Array[String] = []
 	if float(anio["ap"]) >= 0.05:
 		var suya := RedMetro.region(motor, String(ln["prop"]))
-		deja.append(Idioma.t("%s de aprobación al año") % Tema.dec_signo(float(anio["ap"]), 1) + ("" if suya == barrio else " (%s)" % NombreRegion.largo(Bancadas.nombre_region(motor, suya))))
+		deja.append(Idioma.t("%s de aprobación al año") % Tema.dec_signo(float(anio["ap"]), 1) + ("" if suya == barrio else " (%s)" % Idioma.t(NombreRegion.largo(Bancadas.nombre_region(motor, suya)))))
 	if float(op.get("ingreso", 0.0)) > 0.0:
 		deja.append(Idioma.t("%s de caja al año") % (Tema.dec(float(anio["caja"]), 1) if float(anio["caja"]) >= 0.05 else Idioma.t("menos de 0,1")))
 	if float(op.get("atrae", 0.0)) > 0.0:

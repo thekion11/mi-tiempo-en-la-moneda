@@ -170,7 +170,7 @@ func _promesas(d: Dictionary) -> void:
 	_check(t.contains("dejas de ganar cerca de 0,8 de aprobación al año"), "cambiar la biblioteca por un quiosco dice lo que se deja de ganar (%s)" % t)
 	es.decidir("P1:0", "m:mar")
 	_check(float(es.prever("P1:0", "a:completo")["ap"]) > 0.05, "lo celebrado por el mural no le quita al acceso")
-	_check(_mirar(m, 0, "m_trenes").contains("no se celebra de nuevo") and not _mirar(m, 0, "c_cafe").contains("no se celebra de nuevo"), "avisa que reemplazar no se celebra otra vez")
+	_check(_mirar(m, 0, "m_trenes").contains("no se celebra de nuevo") and not _mirar(m, 0, "a_completo").contains("no se celebra de nuevo"), "avisa que reemplazar no se celebra otra vez")
 	var o := _obra(d)
 	_cincuenta(o)
 	o.mod.estaciones.decidir("P1:0", "c:biblioteca")
@@ -191,7 +191,7 @@ func _promesas(d: Dictionary) -> void:
 	_check(o.mod.estaciones.de_estacion("P1", 1)["marca"] == "vasijas" and String(o.mod.estaciones.de_estacion("P1", 1)["marca_texto"]).contains("Vitrina") and o.mod.estaciones.de_estacion("P1", 2)["marca"] == "", "la estación muestra lo que dejó su obra")
 	var tren := AyudaRed.con_lineas(d, 6, 4, 60, 210)
 	_cincuenta(tren)
-	tren.mod.estaciones.decidir("P4", "m:mar")
+	tren.mod.estaciones._celebrar(tren, "P4", 1.5)
 	_check(float(tren.estado.aprobacion_regional["metropolitana"]) > float(tren.estado.aprobacion_regional["valparaiso"]) + 0.2 and _mirar(tren, 3, "c_biblioteca").contains("(Región Metropolitana)") and _mirar(tren, 3, "c_biblioteca").contains("(Valparaíso)"),
 			"las estaciones del tren que se ven están en Santiago: ahí se celebran, y el servicio se nota en Valparaíso (%s)" % _mirar(tren, 3, "c_biblioteca"))
 	o.estado.etapa = "campana"

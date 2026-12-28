@@ -21538,7 +21538,7 @@ msgstr "%d are already running and cost more."
 msgid "%s de caja"
 msgstr "%s of treasury"
 
-msgid "Si la cambias en toda la línea, dejas de ganar cerca de %s al año."
+msgid "Si cambias toda la línea, dejas de ganar cerca de %s al año."
 msgstr "If you change it along the whole line, you stop earning about %s a year."
 
 msgid "%s ahora."
