@@ -242,7 +242,7 @@ static func _clave_oposicion(m: MotorTurno, r: Dictionary) -> String:
 	## Destino de la jefatura opositora, coherente con la sucesión que anuncia MotorMandato.sucesion (mismos umbrales de leyes.json).
 	if String(r["motivo"]) == "crisis":
 		return "opositor_crisis"
-	if (r["cartas_ejecutadas"] as Dictionary).has("reforma_reeleccion"):
+	if m.mod.reeleccion.podra_postular():  # misma condición con que MotorMandato.sucesion calla la línea de sucesión (con tope o derogada, sí hay sucesión)
 		return "opositor_espera"
 	if not SucesionCarrera.sector_propio(m):  # repaso 28-dic: en la zona reñida la sucesión puede decir «ganó la oposición»; sin esto el destino decía que perdió
 		return "opositor_gana"
