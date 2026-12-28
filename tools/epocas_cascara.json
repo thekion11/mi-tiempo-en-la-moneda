@@ -8,6 +8,18 @@
     "bcn_dfl_7912": {"institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "D.F.L. 7.912, organiza las Secretarías de Estado (30-nov-1927)", "url": "https://www.bcn.cl/leychile/navegar?idNorma=5654", "consultado": "2026-12-23"},
     "bcn_ministerios_1942": {"institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "D.F.L. N° 6-4.817, Interior, 1942 (reorganización de ministerios)", "url": "https://www.bcn.cl/leychile/navegar?i=3701", "consultado": "2026-12-23"},
     "bcn_nueva_estructuracion": {"institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "Nueva estructuración de los servicios de la administración pública", "url": "https://www.bcn.cl/leychile/navegar?idNorma=7337", "consultado": "2026-12-23"},
+    "bcn_dl_43_1924": {"institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "D.L. 43 (14-oct-1924), reorganiza los ministerios", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1051338", "consultado": "2026-12-27"},
+    "bcn_decreto_1090_1930": {"institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "Decreto 1090 del Ministerio de Relaciones Exteriores y Comercio (07-jul-1930)", "url": "https://www.bcn.cl/leychile/navegar?idNorma=400182", "consultado": "2026-12-27"},
+    "minsal_ministros": {"institucion": "Ministerio de Salud", "titulo": "Historial de ministros de Salud", "url": "https://www.minsal.cl/historial-de-ministros-de-salud/", "consultado": "2026-12-27"},
+    "ley_20423": {"institucion": "Ley 20.423 (D.O. 12-feb-2010), art. 54 (texto en FAOLEX)", "titulo": "Ley 20.423 del Sistema Institucional para el Desarrollo del Turismo", "url": "https://faolex.fao.org/docs/pdf/chi219353.pdf", "consultado": "2026-12-27"},
+    "mc_osorno": {"institucion": "Memoria Chilena", "titulo": "Osorno: destrucción (1604) y repoblación (1796)", "url": "https://www.memoriachilena.gob.cl/602/w3-article-3635.html", "consultado": "2026-12-27"},
+    "mc_ocupacion_araucania": {"institucion": "Memoria Chilena", "titulo": "Ocupación de la Araucanía (1860-1883)", "url": "https://www.memoriachilena.gob.cl/602/w3-article-96470.html", "consultado": "2026-12-27"},
+    "mc_aysen": {"institucion": "Memoria Chilena", "titulo": "Colonización de Aysén", "url": "https://www.memoriachilena.gob.cl/602/w3-article-620.html", "consultado": "2026-12-27"},
+    "bcn_periodo_1823_1833": {"institucion": "Biblioteca del Congreso Nacional", "titulo": "Historia política: período 1823-1833", "url": "https://www.bcn.cl/historiapolitica/hitos_periodo/detalle_periodo.html?per=1823-1833", "consultado": "2026-12-27"},
+    "bcn_elecciones_1912": {"institucion": "Biblioteca del Congreso Nacional", "titulo": "Elecciones parlamentarias de 1912 (Alianza 62 y Coalición 56 diputados; 19 y 18 senadores)", "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1/62888&periodo=1891-1925", "consultado": "2026-12-27"},
+    "bcn_congreso_1925_1973": {"institucion": "Biblioteca del Congreso Nacional", "titulo": "El Congreso Nacional: historia 1925-1973 (132 diputados en 1926, 143 hacia 1931, 147 en 1941)", "url": "https://www.bcn.cl/historiapolitica/congreso_nacional/historia?periodo=1925-1973", "consultado": "2026-12-27"},
+    "bcn_congreso_1990": {"institucion": "Biblioteca del Congreso Nacional", "titulo": "El Congreso Nacional: historia desde 1990 (120 diputados; 38 senadores electos más 9 designados y los vitalicios, hasta la Ley 20.050; la Ley 20.840 sube a 155 y 50)", "url": "https://www.bcn.cl/historiapolitica/congreso_nacional/historia?periodo=1990-2026", "consultado": "2026-12-27"},
+    "bcn_fin_binominal": {"institucion": "Biblioteca del Congreso Nacional (Ley Fácil)", "titulo": "Nuevo sistema electoral para elecciones parlamentarias: fin del sistema binominal", "url": "https://www.bcn.cl/portal/leyfacil/recurso/nuevo-sistema-electoral-para-elecciones-parlamentarias-fin-del-sistema-binominal", "consultado": "2026-12-27"},
     "obando_2017": {"institucion": "Atenea (Universidad de Concepción), n.º 516", "titulo": "Obando Camino, I.: Rotación y reelección de diputados bajo la Constitución de 1833 (2017), tabla 1", "url": "https://www.redalyc.org/pdf/328/32854633005.pdf", "consultado": "2026-12-23"},
     "bcn_senado_1812_1891": {"institucion": "Biblioteca del Congreso Nacional", "titulo": "Historia política legislativa: el Senado de Chile 1812-1891", "url": "https://tramitacion.senado.cl/senado/site/docs/20130712/20130712170935/bcn_hpl_informe_senado_1812_1891_okpmdvale.pdf", "consultado": "2026-12-23"},
     "mc_reformas_1833": {"institucion": "Memoria Chilena", "titulo": "Reformas a la Constitución de 1833", "url": "https://www.memoriachilena.gob.cl/602/w3-article-93866.html", "consultado": "2026-12-23"},
@@ -49,9 +61,13 @@
     "min_exteriores": {"si_falta": ["min_interior"], "nombres": [
       {"desde": 1871, "cartera": "Ministerio de Relaciones Exteriores y Colonización", "corto": "Exteriores", "fuente": "mc_reformas_1833"},
       {"desde": 1887, "cartera": "Ministerio de Relaciones Exteriores, Culto y Colonización", "corto": "Exteriores", "fuente": "mc_industria_oopp"},
-      {"desde": 1927, "cartera": "Ministerio de Relaciones Exteriores", "corto": "Exteriores", "fuente": "bcn_dfl_7912"}]},
+      {"desde": 1924, "cartera": "Ministerio de Relaciones Exteriores y Culto", "corto": "Exteriores", "fuente": "bcn_dl_43_1924"},
+      {"desde": 1927, "cartera": "Ministerio de Relaciones Exteriores", "corto": "Exteriores", "fuente": "bcn_dfl_7912"},
+      {"desde": 1930, "cartera": "Ministerio de Relaciones Exteriores y Comercio", "corto": "Exteriores", "fuente": "bcn_decreto_1090_1930"},
+      {"desde": 1942, "cartera": "Ministerio de Relaciones Exteriores", "corto": "Exteriores", "fuente": "bcn_ministerios_1942"}]},
     "min_obras": {"si_falta": ["min_interior"], "nombres": [
       {"desde": 1887, "cartera": "Ministerio de Industria y Obras Públicas", "corto": "Industria", "fuente": "mc_industria_oopp"},
+      {"desde": 1924, "cartera": "Ministerio de Obras y Vías Públicas", "corto": "Obras", "fuente": "bcn_dl_43_1924"},
       {"desde": 1927, "cartera": "Ministerio de Fomento", "corto": "Fomento", "fuente": "bcn_dfl_7912"},
       {"desde": 1942, "cartera": "Ministerio de Obras Públicas y Vías de Comunicación", "corto": "Obras", "fuente": "bcn_ministerios_1942"},
       {"desde": 1953, "cartera": "Ministerio de Obras Públicas", "corto": "Obras", "fuente": "bcn_nueva_estructuracion"}]},
@@ -62,6 +78,8 @@
       {"desde": 1924, "cartera": "Ministerio de Higiene, Asistencia y Previsión Social", "corto": "Higiene", "fuente": "bcn_dfl_7912"},
       {"desde": 1927, "cartera": "Ministerio de Bienestar Social", "corto": "Bienestar", "fuente": "bcn_dfl_7912"},
       {"desde": 1932, "cartera": "Ministerio de Salubridad Pública", "corto": "Salubridad", "fuente": "bcn_nueva_estructuracion"},
+      {"desde": 1936, "cartera": "Ministerio de Salubridad, Previsión y Asistencia Social", "corto": "Salubridad", "fuente": "minsal_ministros"},
+      {"desde": 1953, "cartera": "Ministerio de Salud Pública y Previsión Social", "corto": "Salud", "fuente": "minsal_ministros"},
       {"desde": 1959, "cartera": "Ministerio de Salud Pública", "corto": "Salud", "fuente": "bcn_nueva_estructuracion"},
       {"desde": 1990, "cartera": "Ministerio de Salud", "corto": "Salud", "fuente": "bcn_nueva_estructuracion"}]},
     "min_trabajo": {"si_falta": ["min_salud", "min_interior"], "nombres": [
@@ -69,20 +87,21 @@
       {"desde": 1959, "cartera": "Ministerio del Trabajo y Previsión Social", "corto": "Trabajo", "fuente": "bcn_nueva_estructuracion"}]},
     "min_agricultura": {"si_falta": ["min_economia", "min_obras", "min_hacienda"], "nombres": [
       {"desde": 1924, "cartera": "Ministerio de Agricultura, Industria y Colonización", "corto": "Agricultura", "fuente": "bcn_dfl_7912"},
+      {"desde": 1927, "cartera": "", "corto": "", "fuente": "bcn_dfl_7912"},
       {"desde": 1930, "cartera": "Ministerio de Agricultura", "corto": "Agricultura", "fuente": "bcn_nueva_estructuracion"}]},
     "min_economia": {"si_falta": ["min_obras", "min_hacienda"], "nombres": [
       {"desde": 1942, "cartera": "Ministerio de Economía y Comercio", "corto": "Economía", "fuente": "bcn_ministerios_1942"},
       {"desde": 1953, "cartera": "Ministerio de Economía", "corto": "Economía", "fuente": "bcn_nueva_estructuracion"},
       {"desde": 1960, "cartera": "Ministerio de Economía, Fomento y Reconstrucción", "corto": "Economía", "fuente": "bcn_nueva_estructuracion"},
-      {"desde": 2011, "cartera": "Ministerio de Economía, Fomento y Turismo", "corto": "Economía", "fuente": "bcn_nueva_estructuracion"}]},
+      {"desde": 2010, "cartera": "Ministerio de Economía, Fomento y Turismo", "corto": "Economía", "fuente": "ley_20423"}]},
     "min_mineria": {"si_falta": ["min_economia", "min_obras", "min_hacienda"], "nombres": [
       {"desde": 1953, "cartera": "Ministerio de Minería", "corto": "Minería", "fuente": "bcn_nueva_estructuracion"}]},
     "min_vivienda": {"si_falta": ["min_obras", "min_interior"], "nombres": [
       {"desde": 1965, "cartera": "Ministerio de Vivienda y Urbanismo", "corto": "Vivienda", "fuente": "bcn_nueva_estructuracion"}]},
-    "min_transportes": {"si_falta": ["min_obras", "min_interior"], "nombres": [
+    "min_transportes": {"si_falta": ["min_economia", "min_obras", "min_interior"], "nombres": [
       {"desde": 1974, "cartera": "Ministerio de Transportes", "corto": "Transportes", "fuente": "bcn_nueva_estructuracion"},
       {"desde": 1977, "cartera": "Ministerio de Transportes y Telecomunicaciones", "corto": "Transportes", "fuente": "bcn_nueva_estructuracion"}]},
-    "min_bienes": {"si_falta": ["min_hacienda"], "nombres": [
+    "min_bienes": {"si_falta": ["min_agricultura", "min_exteriores", "min_hacienda"], "nombres": [
       {"desde": 1930, "cartera": "Ministerio de Tierras y Colonización", "corto": "Tierras", "fuente": "bcn_nueva_estructuracion"},
       {"desde": 1977, "cartera": "Ministerio de Bienes Nacionales", "corto": "Bienes", "fuente": "bcn_nueva_estructuracion"}]},
     "min_energia": {"si_falta": ["min_mineria", "min_economia", "min_obras", "min_hacienda"], "nombres": [
@@ -120,10 +139,10 @@
     "maule": {"tramos": [[1541, null]], "razon": "Bajo la gobernación desde 1541."},
     "nuble": {"tramos": [[1550, null]], "razon": "Zona de Concepción (1550) y Chillán (1580)."},
     "biobio": {"tramos": [[1550, null]], "razon": "Concepción se fundó en 1550; el Biobío fue la frontera desde 1598."},
-    "araucania": {"tramos": [[1552, 1599], [1883, null]], "razon": "Las ciudades españolas al sur del Biobío cayeron tras Curalaba (1598); el territorio mapuche fue ocupado por el Estado entre 1861 y 1883."},
+    "araucania": {"tramos": [[1552, 1599], [1862, null]], "razon": "Las ciudades españolas al sur del Biobío cayeron tras Curalaba (1598); el Estado ocupó el territorio mapuche entre 1862 (fundación de Angol) y 1883.", "fuente": "mc_ocupacion_araucania"},
     "losrios": {"tramos": [[1552, 1599], [1645, null]], "razon": "Valdivia se fundó en 1552, se perdió en 1599 y se repobló como plaza fuerte en 1645."},
-    "loslagos": {"tramos": [[1558, 1767], [1826, null]], "razon": "Osorno (1558) y Chiloé; Chiloé pasó a depender del Virreinato del Perú en 1767 y se incorporó a Chile en 1826."},
-    "aysen": {"tramos": [[1927, null]], "razon": "El Territorio de Aysén se creó en 1927; antes no tenía administración chilena efectiva."},
+    "loslagos": {"tramos": [[1558, 1767], [1796, null]], "razon": "Osorno (1558) se perdió en 1604 y se repobló bajo el gobernador de Chile en 1796; Chiloé pasó a depender del Virreinato del Perú en 1767 y se incorporó a Chile en 1826.", "fuente": "mc_osorno"},
+    "aysen": {"tramos": [[1927, null]], "razon": "El Territorio de Aysén se creó en 1927; antes solo había concesiones ganaderas otorgadas por el Estado.", "fuente": "mc_aysen"},
     "magallanes": {"tramos": [[1843, null]], "razon": "Chile tomó posesión del estrecho con el Fuerte Bulnes en 1843."}
   },
   "sistemas": {
@@ -194,9 +213,9 @@
   "elenco_sin_congreso": ["oposicion"],
   "duracion": {"min_semanas": 8, "nota": "Cada gobierno dura lo que duró (calendario.fin_mandato), con un mínimo de 8 semanas para los de días. Con un final histórico evitable, el gobierno sigue hasta su fin constitucional si el jugador lo evita."},
   "congreso": {
-    "nota": "Cámaras de las épocas cuyo paquete no trae cifras: el Senado de 1823 (9) y el de la Constitución de 1828 (16, dos por provincia) según la BCN; los diputados de 1823 a 1831 no tienen cifra verificada y se usa la primera conocida (56 en 1834, Obando 2017), ROTULADA como aproximada. República liberal: diputados de la elección vigente al empezar cada gobierno (Obando 2017, tabla 1) y Senado de 20 hasta la reforma de 1874, que lo eligió por provincias a razón de uno por cada tres diputados (Memoria Chilena).",
+    "nota": "Cámaras de las épocas cuyo paquete no trae cifras: el Senado de 1823 (9) y el de la Constitución de 1828 (16, dos por provincia) según la BCN; el Congreso Constituyente de 1823 tuvo 56 diputados (BCN); para 1826-1831 no hay cifra verificada y se repite esa, ROTULADA como aproximada. República liberal: diputados de la elección vigente al empezar cada gobierno (Obando 2017, tabla 1) y Senado de 20 hasta la reforma de 1874, que lo eligió por provincias a razón de uno por cada tres diputados (Memoria Chilena). Desde 1912 el Senado tuvo 37 miembros y la Cámara 118 (BCN, elecciones de 1912); 1932-1941: Cámara de 143 (BCN). 1990-2018: 120 diputados y 38 senadores electos, más 9 designados y los vitalicios hasta 2006 (BCN): 47 en 1990 y 1994, 49 en 2000 con dos vitalicios; 2018-2022: 155 y 43, mientras el Senado se renovaba hacia 50 (la cifra 43 es la suma de los bandos, sin fuente que la diga).",
     "gobiernos": {
-      "gob_freire_1823": {"senadores": 9, "diputados": 56, "fuente": "bcn_senado_1812_1891", "aproximado": true},
+      "gob_freire_1823": {"senadores": 9, "diputados": 56, "fuente": "bcn_periodo_1823_1833"},
       "gob_blanco_encalada_1826": {"senadores": 9, "diputados": 56, "fuente": "bcn_senado_1812_1891", "aproximado": true},
       "gob_eyzaguirre_1826": {"senadores": 9, "diputados": 56, "fuente": "bcn_senado_1812_1891", "aproximado": true},
       "gob_freire_1827": {"senadores": 9, "diputados": 56, "fuente": "bcn_senado_1812_1891", "aproximado": true},
@@ -207,7 +226,18 @@
       "gob_errazuriz_zanartu_1871": {"senadores": 20, "diputados": 96, "fuente": "obando_2017"},
       "gob_pinto_1876": {"senadores": 36, "diputados": 108, "fuente": "mc_reformas_1833"},
       "gob_santa_maria_1881": {"senadores": 36, "diputados": 109, "fuente": "mc_reformas_1833"},
-      "gob_balmaceda_1886": {"senadores": 38, "diputados": 115, "fuente": "mc_reformas_1833"}
+      "gob_balmaceda_1886": {"senadores": 38, "diputados": 115, "fuente": "mc_reformas_1833"},
+      "gob_sanfuentes_1915": {"senadores": 37, "diputados": 118, "fuente": "bcn_elecciones_1912"},
+      "gob_alessandri_1920": {"senadores": 37, "diputados": 118, "fuente": "bcn_elecciones_1912"},
+      "gob_alessandri_1932": {"senadores": 45, "diputados": 143, "fuente": "bcn_congreso_1925_1973"},
+      "gob_aguirre_cerda_1938": {"senadores": 45, "diputados": 143, "fuente": "bcn_congreso_1925_1973"},
+      "gob_aylwin_1990": {"senadores": 47, "diputados": 120, "fuente": "bcn_congreso_1990"},
+      "gob_presidencia_1994": {"senadores": 47, "diputados": 120, "fuente": "bcn_congreso_1990"},
+      "gob_presidencia_2000": {"senadores": 49, "diputados": 120, "fuente": "bcn_congreso_1990"},
+      "gob_presidencia_2006": {"senadores": 38, "diputados": 120, "fuente": "bcn_congreso_1990"},
+      "gob_presidencia_2010": {"senadores": 38, "diputados": 120, "fuente": "bcn_congreso_1990"},
+      "gob_presidencia_2014": {"senadores": 38, "diputados": 120, "fuente": "bcn_congreso_1990"},
+      "gob_presidencia_2018": {"senadores": 43, "diputados": 155, "fuente": "bcn_congreso_1990"}
     }
   },
   "finales": {
