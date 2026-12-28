@@ -4,8 +4,8 @@ extends Control
 ## hinchada…). Dibujo plano y chico; con animaciones activas el vehículo entra y la lluvia cae. Solo presentación.
 
 const ALTO := 92.0
-const CIELO := {"falla_electrica": ["#1B2A3A", "#2C3E50"], "clasico": ["#3B2F5C", "#8C4F6B"], "temporal": ["#3E5060", "#6C8190"], "robo_cables": ["#1B2438", "#34415E"],
-		"paro_personal": ["#7FA7BF", "#C9DCE4"], "concierto": ["#1A1633", "#43306B"], "concierto_noche": ["#121A33", "#2B3A66"], "ola_calor": ["#E08A3C", "#F4C56A"],
+const CIELO := {"falla_electrica": ["#1B2A3A", "#2C3E50"], "clasico": ["#5A4152", "#8C4F6B"], "temporal": ["#3E5060", "#6C8190"], "robo_cables": ["#1B2438", "#34415E"],
+		"paro_personal": ["#7FA7BF", "#C9DCE4"], "concierto": ["#0E1A2B", "#4A3B55"], "concierto_noche": ["#121A33", "#243F63"], "ola_calor": ["#E08A3C", "#F4C56A"],
 		"vuelta_clases": ["#6FA8C7", "#D5E8EE"], "camion_via": ["#8DB0C0", "#D9E6E6"]}
 const GENTE := {"clasico": 22, "concierto": 18, "concierto_noche": 18, "vuelta_clases": 20, "falla_electrica": 12, "ola_calor": 10, "paro_personal": 9}
 
@@ -112,7 +112,7 @@ func _que_pasa(w: float, suelo: float) -> void:
 			draw_circle(Vector2(w * 0.9 - 4.0, 15), 8.0, Color(String(CIELO[id][0])))
 			for k in range(3):
 				var b := Vector2(w * (0.66 + 0.08 * float(k)), suelo)
-				draw_colored_polygon(PackedVector2Array([b, b + Vector2(-16 + 14 * k, -suelo), b + Vector2(2 + 14 * k, -suelo)]), Color([Color("#F78DA7"), Color("#8ED1FC"), Color("#FFE9A8")][k], 0.28))
+				draw_colored_polygon(PackedVector2Array([b, b + Vector2(-16 + 14 * k, -suelo), b + Vector2(2 + 14 * k, -suelo)]), Color([Color("#E8938C"), Color("#8ED1FC"), Color("#FFE9A8")][k], 0.28))
 		"clasico":
 			var r := Rect2(w * 0.7, suelo - 44.0, w * 0.26, 44.0)
 			draw_rect(r, Color("#D8D3C4"))
@@ -141,6 +141,6 @@ func _gente(w: float, suelo: float) -> void:
 	for k in range(int(GENTE.get(id, 4))):
 		var a := Huella.fnv32("g%s%d" % [id, k])
 		var p := Vector2(w * (0.6 + 0.38 * float(a % 97) / 97.0), suelo + 4.0 + float(a % 7))
-		var ropa: Color = [Color("#D9534F"), Color("#3C78A8"), Color("#E3B341"), Color("#5C8A5C"), Color("#8C6BB1"), Color("#D9D4C5")][a % 6]
+		var ropa: Color = [Color("#D9534F"), Color("#3C78A8"), Color("#E3B341"), Color("#5C8A5C"), Color("#7A4E57"), Color("#D9D4C5")][a % 6]
 		draw_rect(Rect2(p + Vector2(-3, -11), Vector2(6, 11)), ropa)
 		draw_circle(p + Vector2(0, -14), 3.0, [Color("#8D5A3B"), Color("#C68E64"), Color("#E8B98F")][(a / 7) % 3])
