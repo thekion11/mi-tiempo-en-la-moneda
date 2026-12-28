@@ -1095,7 +1095,7 @@
 - `aporta(lin: String) -> Dictionary` — Lo que suman las estaciones abiertas a la semana de esa línea: {atrae: parte de viajes de más, ingreso, ap}. Lo lee RedMetro.
 - `amanecer() -> void` — Cada semana de gobierno: la región celebra las estaciones con identidad que acaban de abrir.
 - `al_anio(lin: String, parte: String, id: String) -> Dictionary` — Lo que deja esa opción en un año si toda la línea la tiene y ya funciona completa: {caja, ap: aprobación en la región, sin rendimiento}.
-- `pierde_al_anio(lin: String, i: int, parte: String, id: String) -> Dictionary` — Lo que se deja de ganar en un año si en toda la línea se cambia lo que hoy tiene esa estación por `id`: {caja, ap} (0 si no se pierde).
+- `pierde_al_anio(lin: String, i: int, parte: String, id: String) -> Dictionary` — Lo que deja de ganar la línea en un año, ya completa, si en esa estación cambias lo que hay por `id`: {caja, ap, atrae: parte de los viajes} (0 si no se pierde).
 - `faltan(lin: String, parte: String) -> Array[int]` — Estaciones de esa línea que todavía no tienen esa parte.
 - `prever(donde: String, que: String) -> Dictionary` — Lo que pasa si pones `que` («m:barrio») en `donde` («P1:2», o «P1»: todas las que no tienen esa parte): {puede, razon, caja (negativo),
 - `decidir(donde: String, que: String) -> Dictionary` — Pone esa parte en la estación (o en todas las que no la tienen): {ok, caja, ap, estaciones} o {ok: false, razon}.

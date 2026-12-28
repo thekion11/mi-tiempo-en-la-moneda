@@ -165,9 +165,7 @@ func _promesas(d: Dictionary) -> void:
 		_check(absf(dc - float(res[1]["caja"])) < 0.05 + float(x[4]) * 0.5 and dc > float(x[2]) * 0.85, "%s en %s: la caja del año es la prometida (%.2f y %.2f)" % [x[1], x[0], dc, res[1]["caja"]])
 		_check(absf(da - float(res[1]["ap"])) < float(x[4]) and da >= float(x[3]) * 0.8, "%s en %s: la aprobación del año es la prometida (%.2f y %.2f)" % [x[1], x[0], da, res[1]["ap"]])
 		_check(absf(float(res[2][2]) - float(res[0][2])) < maxf(0.05, da * 0.4), "se nota en su región, no en todo Chile")
-	es.decidir("P1", "c:biblioteca")
-	t = _mirar(m, 0, "c_quiosco")
-	_check(t.contains("dejas de ganar cerca de 0,8 de aprobación al año"), "cambiar la biblioteca por un quiosco dice lo que se deja de ganar (%s)" % t)
+	_cambios(d)
 	es.decidir("P1:0", "m:mar")
 	_check(float(es.prever("P1:0", "a:completo")["ap"]) > 0.05, "lo celebrado por el mural no le quita al acceso")
 	_check(_mirar(m, 0, "m_trenes").contains("no se celebra de nuevo") and not _mirar(m, 0, "a_completo").contains("no se celebra de nuevo"), "avisa que reemplazar no se celebra otra vez")
@@ -196,6 +194,54 @@ func _promesas(d: Dictionary) -> void:
 			"las estaciones del tren que se ven están en Santiago: ahí se celebran, y el servicio se nota en Valparaíso (%s)" % _mirar(tren, 3, "c_biblioteca"))
 	o.estado.etapa = "campana"
 	_check(not bool(o.mod.estaciones.decidir("P1:2", "m:mar")["ok"]), "fuera del gobierno no se decide")
+
+
+func _un_anio(d: Dictionary, k: int, antes: Array, luego: String, reg: String) -> Array:
+	## [caja, aprobación en `reg`, en `metropolitana`] que deja la línea `k` en un año con `antes` puesto y, si se pide, con el cambio `luego`.
+	var z := AyudaRed.con_lineas(d, 6, k, 60 + 20 * k, 210)
+	for x in antes + ([luego] if luego != "" else []):
+		_cincuenta(z)
+		z.mod.estaciones.decidir(String(x).get_slice(" ", 0), String(x).get_slice(" ", 1))
+	var res := [0.0, 0.0, 0.0]
+	for i in range(52):
+		_cincuenta(z)
+		z.estado.turno_actual += 1
+		z.mod.metro.amanecer()
+		res[0] += z.estado.ind("fiscal") - 50.0
+		res[1] += float(z.estado.aprobacion_regional[reg]) - 50.0
+		res[2] += float(z.estado.aprobacion_regional["metropolitana"]) - 50.0
+	_check(z.mod.metro.estaciones_abiertas("P%d" % k) >= 4, "la línea P%d ya funciona completa" % k)
+	return res
+
+
+func _cambios(d: Dictionary) -> void:
+	## Cambiar una estación: lo que la pantalla dice que se deja de ganar es lo que falta al año, con la línea pareja o mezclada.
+	for x: Array in [[["P1 c:biblioteca"], "quiosco", "0,16 de aprobación al año"], [["P1:0 c:biblioteca"], "quiosco", "0,16 de aprobación al año"],
+			[["P1:0 c:biblioteca", "P1 c:cafe"], "quiosco", "0,16 de aprobación al año"], [["P1 c:cafe"], "biblioteca", "0,17 de caja al año"]]:
+		var m := AyudaRed.con_lineas(d, 6, 1, 60, 210)
+		for y: String in x[0]:
+			_cincuenta(m)
+			m.mod.estaciones.decidir(y.get_slice(" ", 0), y.get_slice(" ", 1))
+		var dice := m.mod.estaciones.pierde_al_anio("P1", 0, "c", x[1])
+		var a := _un_anio(d, 1, x[0], "", "metropolitana")
+		var b := _un_anio(d, 1, x[0], "P1:0 c:" + String(x[1]), "metropolitana")
+		var t := _mirar(m, 0, "c_" + String(x[1]))
+		_check(t.contains("deja de ganar cerca de " + String(x[2])), "%s: la pantalla dice lo que se deja de ganar (%s)" % [x, t])
+		_check(t.contains("0,2 % de sus viajes") == (String(x[1]) == "quiosco"), "%s: y los viajes (%s)" % [x, t])
+		_check(absf(maxf(0.0, a[0] - b[0]) - float(dice["caja"])) < 0.02 and absf(maxf(0.0, a[1] - b[1]) - float(dice["ap"])) < 0.02,
+				"%s: es lo que falta al año (%s, %s y %s)" % [x, a, b, dice])
+	var m4 := AyudaRed.con_lineas(d, 6, 1, 60, 210)
+	for i in range(4):
+		_cincuenta(m4)
+		m4.mod.estaciones.decidir("P1:%d" % i, "m:mar")
+	_check(_mirar(m4, 0, "m_mar").contains("En la que falta · 0,24 de caja"), "una sola, en singular (%s)" % _mirar(m4, 0, "m_mar"))
+	var sin := _un_anio(d, 4, [], "", "valparaiso")
+	var con := _un_anio(d, 4, ["P4 c:biblioteca"], "", "valparaiso")
+	_check(con[1] - sin[1] > 0.2 and con[1] - sin[1] > 2.0 * (con[2] - sin[2]), "en el tren, el servicio de cada semana se nota en Valparaíso (%s y %s)" % [sin, con])
+	var tren := AyudaRed.con_lineas(d, 6, 4, 60, 210)
+	_cincuenta(tren)
+	tren.mod.estaciones.decidir("P4", "c:biblioteca")
+	_check(_mirar(tren, 3, "c_quiosco").contains("de aprobación (Valparaíso)"), "y al cambiarla dice dónde se pierde (%s)" % _mirar(tren, 3, "c_quiosco"))
 
 
 func _replay(d: Dictionary) -> void:

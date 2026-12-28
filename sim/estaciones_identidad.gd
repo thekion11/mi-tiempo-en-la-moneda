@@ -133,13 +133,15 @@ func al_anio(lin: String, parte: String, id: String) -> Dictionary:
 
 
 func pierde_al_anio(lin: String, i: int, parte: String, id: String) -> Dictionary:
-	## Lo que se deja de ganar en un año si en toda la línea se cambia lo que hoy tiene esa estación por `id`: {caja, ap} (0 si no se pierde).
+	## Lo que deja de ganar la línea en un año, ya completa, si en esa estación cambias lo que hay por `id`: {caja, ap, atrae: parte de los viajes} (0 si no se pierde).
 	var hoy := String(elegido(lin, i).get(parte, ""))
-	if hoy == "":
-		return {"caja": 0.0, "ap": 0.0}
+	var n := float((_linea(lin).get("estaciones", []) as Array).size())
+	if hoy == "" or n <= 0.0:
+		return {"caja": 0.0, "ap": 0.0, "atrae": 0.0}
 	var a := al_anio(lin, parte, hoy)
 	var b := al_anio(lin, parte, id)
-	return {"caja": maxf(0.0, float(a["caja"]) - float(b["caja"])), "ap": maxf(0.0, float(a["ap"]) - float(b["ap"]))}
+	return {"caja": maxf(0.0, float(a["caja"]) - float(b["caja"])) / n, "ap": maxf(0.0, float(a["ap"]) - float(b["ap"])) / n,
+		"atrae": maxf(0.0, float(opcion(parte, hoy).get("atrae", 0.0)) - float(opcion(parte, id).get("atrae", 0.0))) / n}
 
 
 func faltan(lin: String, parte: String) -> Array[int]:
