@@ -1,15 +1,16 @@
 class_name RecorridoVehiculo
 extends RefCounted
-## El vehículo que recorre la línea al final de la inauguración, según la obra: Metro (tres coches), tren (cuatro coches largos con
-## la mitad baja del color de la línea), tranvía (dos coches cortos con pantógrafo) o bus articulado (dos cuerpos oscuros con la franja del color de la
-## línea). Carrocería oscura con franja del color de la línea y ventanas claras. `escala` lo agranda en la vista final para que se
+## El vehículo que recorre la línea al final de la inauguración, según la obra: Metro (seis coches), tren (ocho coches con
+## la mitad baja del color de la línea), tranvía (cuatro coches cortos con pantógrafo) o bus articulado (cuatro tramos oscuros con la franja del color de
+## la línea). Carrocería oscura con franja del color de la línea y ventanas claras. `escala` lo agranda en la vista final para que se
 ## vea (en el video de referencia el tren también va exagerado). Solo presentación.
 
 const FORMAS := {
-	"metro": {"coches": 3, "ancho": 0.9, "alto": 0.7, "largo": 2.4, "hueco": 0.2},
-	"tren": {"coches": 4, "ancho": 1.0, "alto": 0.85, "largo": 2.9, "hueco": 0.25},
-	"tranvia": {"coches": 2, "ancho": 0.8, "alto": 0.7, "largo": 1.9, "hueco": 0.12},
-	"bus": {"coches": 2, "ancho": 0.6, "alto": 0.62, "largo": 1.25, "hueco": 0.06},
+	# coches cortos y más: un coche largo y recto se salía de una curva cerrada (la flecha crece con el cuadrado del largo)
+	"metro": {"coches": 6, "ancho": 0.9, "alto": 0.7, "largo": 1.2, "hueco": 0.1},
+	"tren": {"coches": 8, "ancho": 1.0, "alto": 0.85, "largo": 1.45, "hueco": 0.12},
+	"tranvia": {"coches": 4, "ancho": 0.8, "alto": 0.7, "largo": 0.95, "hueco": 0.06},
+	"bus": {"coches": 4, "ancho": 0.6, "alto": 0.62, "largo": 0.62, "hueco": 0.03},
 }
 
 

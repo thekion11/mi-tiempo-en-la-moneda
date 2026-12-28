@@ -8,19 +8,19 @@ const MIN_S := 10.0  # una línea de dos estaciones no se ve en menos
 const MAX_S := 37.0  # el largo del video de referencia
 
 
-static func paradas(estaciones: Array, largo: float, aro: float, coches: int) -> Array[float]:
+static func paradas(estaciones: Array, largo: float, aro: float, coches: int, aros: Array = []) -> Array[float]:
 	## Dónde está la cabeza del tren (fracción del recorrido) al partir y en cada parada: antes del aro de cada estación.
-	## largo es lo que ocupa un coche y aro el radio de la estación, ambos en fracción del recorrido.
-	var s: Array[float] = []
-	for x in estaciones:
-		s.append(float(x))
-	s.sort()
+	## largo es lo que ocupa un coche y aro el radio de la estación (o aros, uno por estación), en fracción del recorrido.
+	var s: Array[Vector2] = []
+	for i in range(estaciones.size()):
+		s.append(Vector2(float(estaciones[i]), float(aros[i]) if i < aros.size() else aro))
+	s.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.x < b.x)
 	var res: Array[float] = []
 	if s.is_empty():
 		return [0.0, 1.0] as Array[float]
-	res.append(clampf(s[0] + aro + largo * (float(coches) - 0.5), 0.0, 1.0))  # parte con el último coche saliendo del andén
+	res.append(clampf(s[0].x + s[0].y + largo * (float(coches) - 0.5), 0.0, 1.0))  # parte con el último coche saliendo del andén
 	for i in range(1, s.size()):
-		res.append(maxf(res[-1], s[i] - aro - largo * 0.5))
+		res.append(maxf(res[-1], s[i].x - s[i].y - largo * 0.5))
 	if res.size() < 2:
 		res.append(res[0])
 	return res
@@ -66,3 +66,21 @@ static func camara(u: float, p: Array[float]) -> float:
 	for k in range(-4, 5):
 		suma += cabeza(u + float(k) * 0.012, p)
 	return suma / 9.0
+
+
+static func cercano(q: Vector3, camino: Array[Vector3], largos: Array[float], ramales: Array) -> Array:
+	## [punto del dibujo más cercano a q (en planta), fracción del recorrido en que la línea llega ahí].
+	var mejor := INF
+	var res: Array = [q, 0.0]
+	for k in range(camino.size()):
+		var d := Vector2(camino[k].x - q.x, camino[k].z - q.z).length()
+		if d < mejor:
+			mejor = d
+			res = [camino[k], largos[k] / maxf(largos[-1], 0.001)]
+	for r in ramales:
+		for p in r["puntos"]:
+			var d := Vector2(p.x - q.x, p.z - q.z).length()
+			if d < mejor:
+				mejor = d
+				res = [p, r["s"]]
+	return res

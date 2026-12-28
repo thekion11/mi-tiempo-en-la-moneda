@@ -19,6 +19,8 @@ const MARGEN_DATOS := 2.0  # unidades (200 m) de terreno sin calles que se acept
 const FOV := 58.0  # más abierto que el mapa del Comité (36): en pantalla vertical, 36 deja ver muy poco a los lados
 const MIRA_DELANTE := 5.0  # unidades por delante del punto seguido que mira la cámara
 const ANCHO_TREN := 0.85  # el vehículo va dentro del ancho de su línea (el color de la línea asoma a los lados)
+const ALTO_ANDEN := 0.04  # el andén apenas sobre la línea: más alto, su aro tapaba los coches
+const COMBINA_JUNTA := 0.7  # hasta esta distancia (× _lod) la estación con que combina queda dentro de un solo aro
 const TREN_EN_VISTA := 0.06  # en la vista final el vehículo mide esta fracción del alto visible (a 0,12 en vertical se veía como una mancha)
 
 var titulo := ""
@@ -109,6 +111,7 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 		base.append(a)
 	var sep := (ANCHO_EXISTENTE + ANCHO_NUEVA) * grosor_final  # separada también de lejos, donde las líneas se ensanchan
 	var corr := RecorridoTrazado.separacion(base, otras, sep * 0.9, sep * 0.85)  # con el ancho de lejos: en la vista final no se tocan
+	corr = RecorridoTrazado.anclar(corr, base, RecorridoPasillo.combinaciones(linea.get("estaciones", []), previas).map(func(par: Array) -> Array: return [_pos(par[0]), _pos(par[1])]))
 	_camino.clear()
 	_largos.clear()
 	var acum := 0.0
@@ -148,7 +151,8 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 	_escala_tren = minf(maxf(1.0, alto_final * TREN_EN_VISTA / coches), 0.4 * _largos[-1] / maxf(coches, 0.001))  # en una línea corta, a lo más el 40 % de ella
 	_tren = RecorridoVehiculo.armar(_trazado_nodo, tipo, color, grosor_final * _escala_tren, _material, ANCHO_NUEVA * grosor_final * ANCHO_TREN)
 	var l := maxf(_largos[-1], 0.001)
-	_paradas = RecorridoMarcha.paradas(_estaciones_nuevas.map(func(e: Dictionary) -> float: return e["s"]), RecorridoVehiculo.largo_coche(tipo) / l, 1.3 / l, _tren.size())
+	_paradas = RecorridoMarcha.paradas(_estaciones_nuevas.map(func(e: Dictionary) -> float: return e["s"]), RecorridoVehiculo.largo_coche(tipo) / l, 1.3 / l, _tren.size(),
+			_estaciones_nuevas.map(func(e: Dictionary) -> float: return maxf(1.3, float(e["rotulo"]["radio"]) + 0.3) / l))  # una combinación con aro grande, más atrás
 	if _duracion <= 0.0:
 		_duracion = RecorridoMarcha.duracion(_paradas.size() - 1)
 	obstaculos.clear()
@@ -259,7 +263,7 @@ func _estaciones_de(linea: Dictionary, previas: Array) -> void:
 			var dp := _pos(destino)
 			centro = Vector3((centro.x + dp.x) * 0.5, centro.y, (centro.z + dp.z) * 0.5)
 			extra = Vector2(dp.x - cerca[0].x, dp.z - cerca[0].z).length() * 0.5
-		(est_pos if combina.is_empty() else comb_pos).append((cerca[0] as Vector3) + Vector3(0, 0.15, 0))  # el andén nuevo; la píldora lo une al otro
+		(est_pos if combina.is_empty() else comb_pos).append((cerca[0] as Vector3) + Vector3(0, ALTO_ANDEN, 0))  # el andén nuevo, bajo: el tren pasa por encima
 		var nom := String(nombres[i]) if i < nombres.size() else "Estación %d" % (i + 1)
 		var r := {"p": centro, "texto": nom, "tipo": "estacion", "color": color_linea, "visible": false, "banos": banos, "combina": combina}
 		rotulos.append(r)
@@ -277,29 +281,19 @@ func _estaciones_de(linea: Dictionary, previas: Array) -> void:
 		e["mm"] = nodo_c.multimesh if e["comb"] else nodo.multimesh
 		e["aro"] = aro_c.multimesh if e["comb"] else aro.multimesh
 		e["radio"] = 0.8 if e["comb"] else 0.62
-		if e["comb"] and float(e["extra"]) > 0.05:  # con píldora, su andén redondo sobra (quedaba encima, como un ocho)
-			e["radio"] = 0.0
-			e["pasillo"] = RecorridoPasillo.armar(self, Vector3(e["a"].x, e["a"].y + 0.15, e["a"].z), e["b"], 0.62 * _lod, 0.14 * _lod, 0.47)
 		e["rotulo"]["radio"] = ((1.02 if e["comb"] else 0.74) + float(e["extra"])) * _lod  # radio del aro en el mundo: la etiqueta se pone fuera de él
-		e["alto"] = 0.45 if e["comb"] else 0.3
+		if e["comb"] and float(e["extra"]) > 0.05 and float(e["extra"]) * 2.0 <= COMBINA_JUNTA * _lod:  # la otra, al lado: un solo aro centrado en la nueva
+			e["radio"] = 0.8 + float(e["extra"]) * 2.0 / _lod
+			e["rotulo"]["p"] = e["a"]
+			e["rotulo"]["radio"] = (e["radio"] + 0.22) * _lod
+		elif e["comb"] and float(e["extra"]) > 0.05:  # más lejos, píldora; su andén redondo sobra (quedaba encima, como un ocho)
+			e["radio"] = 0.0
+			e["pasillo"] = RecorridoPasillo.armar(self, Vector3(e["a"].x, e["a"].y + ALTO_ANDEN, e["a"].z), e["b"], 0.62 * _lod, 0.14 * _lod, 0.09)
+		e["alto"] = 0.09 if e["comb"] else 0.07  # bajos: el tren va siempre encima de su andén (antes el aro tapaba un coche)
 
 
 func _punto_cercano(q: Vector3) -> Array:
-	## [punto del dibujo más cercano a q (en planta), fracción del recorrido en que la línea llega ahí].
-	var mejor := INF
-	var res: Array = [q, 0.0]
-	for k in range(_camino.size()):
-		var d := Vector2(_camino[k].x - q.x, _camino[k].z - q.z).length()
-		if d < mejor:
-			mejor = d
-			res = [_camino[k], _largos[k] / maxf(_largos[-1], 0.001)]
-	for r in _ramales:
-		for p in r["puntos"]:
-			var d := Vector2(p.x - q.x, p.z - q.z).length()
-			if d < mejor:
-				mejor = d
-				res = [p, r["s"]]
-	return res
+	return RecorridoMarcha.cercano(q, _camino, _largos, _ramales)
 
 
 func _vistas(previas: Array) -> void:
@@ -378,7 +372,7 @@ func ir_a(t: float) -> void:
 		var am: MultiMesh = e["aro"]
 		var ta := am.get_instance_transform(i)
 		var borde := 0.0 if e.has("pasillo") else (0.22 if bool(e["comb"]) else 0.12)
-		ta.basis = Basis().scaled(Vector3((radio + borde) * crece, float(e["alto"]) - 0.04, (radio + borde) * crece) * _lod if llego else Vector3.ONE * 0.0001)
+		ta.basis = Basis().scaled(Vector3((radio + borde) * crece, float(e["alto"]) - 0.03, (radio + borde) * crece) * _lod if llego else Vector3.ONE * 0.0001)
 		am.set_instance_transform(i, ta)
 		e["rotulo"]["visible"] = llego and _t >= T_ENTRADA * 0.9  # sin nombre durante la bajada: cambiaba de forma y de lado
 		if e.has("pasillo"):
@@ -402,7 +396,7 @@ func _mover_tren(cabeza: float, lejos: float) -> void:
 	var g := grosor.actual; var escala := lerpf(1.0, _escala_tren, lejos); var l := maxf(_largos[-1], 0.001)  # de cerca, del largo real
 	var largo := RecorridoVehiculo.largo_coche(tipo) * g * escala / l  # fracción del recorrido que ocupa un coche
 	var fin: Dictionary = {"s": 1.0, "radio": 0.0} if _estaciones_nuevas.is_empty() else _estaciones_nuevas.reduce(func(m: Dictionary, e: Dictionary) -> Dictionary: return e if float(e["s"]) > float(m["s"]) else m)
-	var aro := (float(fin["radio"]) + 0.22) * _lod * g / l  # la cabeza llega al borde del aro de la última, no antes
+	var aro := maxf((float(fin["radio"]) + 0.22) * _lod, 1.1) * g / l  # la cabeza llega al borde del aro de la última, no antes ni encima
 	var primero := cabeza if cabeza < 1.0 else maxf(float(fin["s"]) - aro - largo * 0.5, largo * _tren.size())
 	for k in range(_tren.size()):
 		var v := _tren[k]

@@ -12,6 +12,7 @@ extends RefCounted
 const GIRO_VUELTA := 115.0  # grados: un giro mayor en una estación es entrar y salir por la misma calle (un brazo)
 const LARGO_RUMBO := 0.008  # ~800 m en el plano 0..1 para medir el rumbo con que se llega o se sale de una estación
 const VENTANA := 14  # puntos (~700 m) a cada lado con que entra y sale el corrimiento: con 8 hacía un gancho al girar
+const VENTANA_ANDEN := 7  # puntos (~350 m) en que la línea nueva se junta con la otra al llegar a una combinación
 const COLORES_JUGADOR: Array[Color] = [Color("#D24BC9"), Color("#00D681"), Color("#FF7A1A"), Color("#B8AD14"), Color("#B8146B"), Color("#5F00CC")]
 
 ## Comunas del Gran Santiago dentro del mapa: centros aproximados, puestos a mano, solo para rotular (no son límites).
@@ -164,6 +165,27 @@ static func redondear(base: Array[Vector3], corr: Array[Vector3], pasadas: int) 
 		var antes := res.duplicate()
 		for k in range(1, res.size() - 1):
 			res[k] = (antes[k - 1] + antes[k] * 2.0 + antes[k + 1]) * 0.25
+	return res
+
+
+static func anclar(corr: Array[Vector3], base: Array[Vector3], anclas: Array) -> Array[Vector3]:
+	## En cada combinación [estación nueva, la otra] la línea nueva pasa por la otra estación (entra y sale en VENTANA_ANDEN puntos, sin
+	## su corrimiento): las dos líneas comparten el andén y un solo aro queda centrado en ellas.
+	var res: Array[Vector3] = corr.duplicate()
+	for par in anclas:
+		var q: Vector3 = par[0]
+		var otra: Vector3 = par[1]
+		var mejor := INF
+		var a := -1
+		for k in range(base.size()):
+			var d := Vector2(base[k].x - q.x, base[k].z - q.z).length()
+			if d < mejor:
+				mejor = d
+				a = k
+		var hacia := Vector3(otra.x - base[a].x, 0.0, otra.z - base[a].z)
+		for k in range(maxi(0, a - VENTANA_ANDEN), mini(base.size(), a + VENTANA_ANDEN + 1)):
+			var w := 1.0 - smoothstep(0.0, 1.0, float(absi(k - a)) / VENTANA_ANDEN)
+			res[k] = res[k].lerp(hacia, w)
 	return res
 
 

@@ -13,6 +13,7 @@ const TAM_TITULO := 19
 const TAM_SUBTITULO := 13
 const TAM_FICHA := 12
 const MARGEN_OBS := 7.0  # píxeles libres entre un nombre de calle y una línea o estación
+const DIRECCIONES := 16  # lados que prueba una etiqueta alrededor de su estación (con 24 elegía lugares lejanos con conectores largos)
 const CELDA_OBS := 48.0
 const ESCALA_HORIZONTAL := 1.35  # en horizontal la pantalla lógica es de 1280 de ancho: letreros más grandes para que se lean
 const TITULO_MIN := 14  # el título largo se achica hasta este tamaño y, si aún no cabe, va en dos líneas
@@ -165,8 +166,8 @@ func _buscar(p: Vector2, tam: Vector2, sep: float, rad: float, zona: Rect2, ante
 				and not aros.any(func(a: Dictionary) -> bool: return Vector2(a["c"]) != p and _toca_circulo(c0, a["c"], a["r"])):  # en la pausa final se queda aunque roce una línea
 			return [c0, (c0.get_center() - p).length() * 0.05]
 	for dist in [sep, sep + 16.0, sep + 36.0, sep + 64.0, sep + 100.0, sep + 150.0, sep + 210.0]:  # cerca primero; lejos, con conector
-		for k in range(16):
-			var dir := Vector2.from_angle(TAU * float(k) / 16.0)
+		for k in range(DIRECCIONES):
+			var dir := Vector2.from_angle(TAU * float(k) / DIRECCIONES)
 			var c := Rect2(p + dir * dist - Vector2(tam.x * (0.5 - 0.5 * signf(dir.x) * minf(1.0, absf(dir.x) * 2.0)),
 					tam.y * (0.5 - 0.5 * signf(dir.y) * minf(1.0, absf(dir.y) * 2.0))), tam)
 			c.position = c.position.clamp(zona.position, zona.end - c.size)
