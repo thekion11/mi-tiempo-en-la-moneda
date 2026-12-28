@@ -124,6 +124,14 @@ func _celebrar(_m: MotorTurno, lin: String, ap: float) -> void:
 
 
 # ---------------------------------------------------------------- decisión
+func al_anio(lin: String, parte: String, id: String) -> Dictionary:
+	## Lo que deja esa opción en un año si toda la línea la tiene y ya funciona completa: {caja, ap: aprobación en la región, sin rendimiento}.
+	var mt := (_ref.get_ref() as MotorTurno).mod.metro
+	var op := opcion(parte, id)
+	var k := mt.tamano(lin) * float(mt.cfg()["reglas"]["semanas_anio"])
+	return {"caja": float(op.get("ingreso", 0.0)) * k, "ap": float(op.get("ap_semana", 0.0)) * k * (_ref.get_ref() as MotorTurno).fx.rendimiento()}
+
+
 func faltan(lin: String, parte: String) -> Array[int]:
 	## Estaciones de esa línea que todavía no tienen esa parte.
 	var res: Array[int] = []
@@ -141,25 +149,28 @@ func _celebrado(lin: String, i: int, parte: String) -> float:
 
 func prever(donde: String, que: String) -> Dictionary:
 	## Lo que pasa si pones `que` («m:barrio») en `donde` («P1:2», o «P1»: todas las que no tienen esa parte): {puede, razon, caja (negativo),
-	## ap: aprobación en la región (al abrir o ahora si ya funciona), estaciones: [índices], abiertas: cuántas de ellas ya funcionan}.
+	## ap: aprobación en la región (al abrir o ahora si ya funciona), pierde: lo que ya no se celebrará al abrir
+	## porque lo nuevo gusta menos, estaciones: [índices], abiertas: cuántas de ellas ya funcionan}.
 	var _m: MotorTurno = _ref.get_ref()
 	var p := donde.split(":")
 	var q := que.split(":")
 	var op := opcion(q[0], q[1]) if q.size() == 2 else {}
 	var ln := _linea(p[0])
-	var res := {"puede": false, "razon": "opcion_invalida", "caja": 0.0, "ap": 0.0, "estaciones": [], "abiertas": 0}
+	var res := {"puede": false, "razon": "opcion_invalida", "caja": 0.0, "ap": 0.0, "pierde": 0.0, "estaciones": [], "abiertas": 0}
 	if op.is_empty() or ln.is_empty() or _m.estado.etapa != "gobierno" or not bool(cfg()["reglas"]["activo"]):
 		return res
 	var n := (ln["estaciones"] as Array).size()
-	var cuales: Array[int] = faltan(p[0], q[0]) if p.size() == 1 else ([int(p[1])] as Array[int])
-	if p.size() > 1 and (not p[1].is_valid_int() or int(p[1]) < 0 or int(p[1]) >= n or String(elegido(p[0], int(p[1])).get(q[0], "")) == q[1]):
+	if p.size() > 1 and (p.size() > 2 or p[1].length() > 2 or str(p[1].to_int()) != p[1] or int(p[1]) < 0 or int(p[1]) >= n or String(elegido(p[0], int(p[1])).get(q[0], "")) == q[1]):
 		return res
+	var cuales: Array[int] = faltan(p[0], q[0]) if p.size() == 1 else ([int(p[1])] as Array[int])
 	var abiertas := _abiertas(p[0])
 	var tarde: Dictionary = cfg()["reglas"]["ya_abierta"]
 	for i in cuales:
 		var ya := i < abiertas
 		res["abiertas"] += 1 if ya else 0
 		res["caja"] += float(op["caja"]) * (float(tarde["caja"]) if ya else 1.0)
+		if not ya:
+			res["pierde"] += maxf(0.0, _celebrado(p[0], i, q[0]) - float(op["ap"])) / float(n) * _m.fx.rendimiento()
 		res["ap"] += maxf(0.0, float(op["ap"]) - _celebrado(p[0], i, q[0])) / float(n) * (float(tarde["ap"]) if ya else 1.0) * _m.fx.rendimiento()
 	res["estaciones"] = cuales
 	if cuales.is_empty():

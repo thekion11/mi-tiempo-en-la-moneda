@@ -115,17 +115,25 @@ func corriendo(id: String, idx: int, parte: float) -> int:
 	return maxi(1, ceili(2.0 * float(estado(id)["km"]) * parte / float(mo["velocidad"]) * float(cfg()["reglas"]["minutos_hora"]) / float(mo["minutos"][idx])))
 
 
-func _demanda(id: String, idx: int, semanas: int) -> float:
+func tamano(id: String) -> float:
+	## Tamaño (0 a 1) que tendrá la línea completa y madura, con su frecuencia de hoy: con eso se multiplican la caja y la aprobación de sus estaciones.
+	var s := estado(id)
+	if s.is_empty():
+		return 0.0
+	return minf(1.0, _demanda(id, int(s["i"]), int(cfg()["reglas"]["semanas_madurez"]), 1.0) / float(cfg()["reglas"]["tamano_referencia"]))
+
+
+func _demanda(id: String, idx: int, semanas: int, parte: float = -1.0) -> float:
 	## Viajes al día que la gente querría hacer con esa frecuencia, `semanas` después de abrir, sin contar los de noche.
 	var s := estado(id)
 	var r: Dictionary = cfg()["reglas"]
 	var mo := de_linea(id)
 	var mins: Array = mo["minutos"]
-	var base := float(s["pob"]) * float(r["habitantes_mil"]) * float(mo["viajes_por_habitante"]) * pow(float(s["p"]), float(r["viajes_primer_tramo"]))
+	var base := float(s["pob"]) * float(r["habitantes_mil"]) * float(mo["viajes_por_habitante"]) * pow(float(s["p"]) if parte < 0.0 else parte, float(r["viajes_primer_tramo"]))
 	base = minf(base, float(r["tope_demanda"]) * _cabe(mo, mins.size() - 1) / (float(r["hora_punta"]) * float(r["carga_tramo"]) * _atrae(mo, mins.size() - 1)))
 	var madura := lerpf(float(r["madurez_inicial"]), 1.0, clampf(float(semanas) / float(r["semanas_madurez"]), 0.0, 1.0))
 	madura *= minf(float(r["tope_crece"]), 1.0 + float(r["crece_anual"]) * maxf(0.0, float(semanas - int(r["semanas_madurez"])) / float(r["semanas_anio"])))
-	return base * madura * _atrae(mo, idx) * (1.0 + float((_ref.get_ref() as MotorTurno).mod.estaciones.aporta(id).get("atrae", 0.0)))
+	return base * madura * _atrae(mo, idx)
 
 
 func _cabe(mo: Dictionary, idx: int) -> float:
@@ -167,11 +175,11 @@ func calcular(id: String, idx: int, noche: bool, semanas: int) -> Dictionary:
 		var pierde := 1.0 - float(r["saturacion_castigo"]) * (oc - 1.0) / oc
 		viajes *= pierde
 		oc *= pierde
-	viajes *= 1.0 + (float(r["nocturno_viajes"]) if noche else 0.0)  # los de noche no llenan la hora punta
+	var ident: Dictionary = (_ref.get_ref() as MotorTurno).mod.estaciones.aporta(id)  # el acceso, el comercio y las bibliotecas de sus estaciones
+	viajes *= 1.0 + (float(r["nocturno_viajes"]) if noche else 0.0) + float(ident.get("atrae", 0.0))  # los de noche y los que atrae cada estación no llenan la hora punta
 	var tam := minf(1.0, viajes / float(r["tamano_referencia"]))
 	var caja: Dictionary = r["caja"]
 	var servicio := float(mo["apertura"]) / float(mo["minutos"][idx]) * float(s["p"])
-	var ident: Dictionary = (_ref.get_ref() as MotorTurno).mod.estaciones.aporta(id)  # el comercio y las bibliotecas de sus estaciones
 	return {"viajes": snappedi(viajes, 100), "ocupacion": snappedf(oc, 0.001), "capacidad_hora": roundi(_cabe(mo, idx)), "trenes": trenes_para(id, idx),
 			"caja": viajes * float(caja["ingreso_por_viaje"]) * float(mo["tarifa"]) - servicio * float(caja["servicio"]) * float(mo["costo"]) - (float(caja["nocturno"]) if noche else 0.0) + float(ident.get("ingreso", 0.0)) * tam,
 			"aprobacion": (_segun(r["aprobacion"], oc) + (float(r["aprobacion_nocturno"]) if noche else 0.0) + float(ident.get("ap", 0.0))) * tam, "clave": nivel(oc)}

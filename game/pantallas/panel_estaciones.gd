@@ -5,7 +5,7 @@ extends ColorRect
 ## EstacionesIdentidad.
 
 const PARTES := ["m", "c", "a"]
-const VACIO := {"m": "Todavía sin mural: solo avisos.", "c": "Todavía sin comercio.", "a": "Con el ascensor que trae la obra.", "a_calle": "Con la rampa que trae la obra."}
+const VACIO := {"m": "Todavía sin mural. Los seis cuestan y gustan lo mismo: elige el que quieras.", "c": "Todavía sin comercio.", "a": "Con el ascensor que trae la obra.", "a_calle": "Con la rampa que trae la obra."}
 
 var motor: MotorTurno
 var ln := {}
@@ -246,14 +246,22 @@ func _poner(v: VBoxContainer, parte: String, id: String, todas: bool = false) ->
 			v.add_child(Tema.etiqueta(" ".join(nota), 11, Tema.GRIS_CLARO))
 		return
 	var op := motor.mod.estaciones.opcion(parte, id)
-	if float(op.get("atrae", 0.0)) > 0.0:
-		nota.append(Idioma.t("Atrae %s más de viajes si toda la línea lo tiene.") % Tema.pct_frac(float(op["atrae"])))
-	if float(op.get("ingreso", 0.0)) > 0.0:
-		nota.append(Idioma.t("Con toda la línea, deja cerca de %s de caja al año.") % Tema.dec(float(op["ingreso"]) * float(motor.mod.metro.cfg()["reglas"]["semanas_anio"]), 1))
+	if float(p["pierde"]) >= 0.005:
+		nota.append(Idioma.t("Gusta menos que lo que tenías: %s el día que abra.") % Tema.dec_signo(-float(p["pierde"]), 2))
+	elif motor.mod.estaciones.elegido(lin, _i).has(parte) and float(p["ap"]) < 0.005:
+		nota.append(Idioma.t("Reemplaza lo que ya está, así que no se celebra de nuevo."))
 	if int(p["abiertas"]) > 0:
 		nota.append(Idioma.t("Cuesta más porque la estación ya funciona."))
-	if nota.is_empty():  # cambia uno por otro que gusta igual
-		nota.append(Idioma.t("Cambia el que ya está. No suma aprobación de nuevo."))
+	var anio := motor.mod.estaciones.al_anio(lin, parte, id)
+	var deja: Array[String] = []
+	if float(anio["ap"]) >= 0.05:
+		deja.append(Idioma.t("%s de aprobación al año") % Tema.dec_signo(float(anio["ap"]), 1))
+	if float(op.get("ingreso", 0.0)) > 0.0:
+		deja.append(Idioma.t("%s de caja al año") % (Tema.dec(float(anio["caja"]), 1) if float(anio["caja"]) >= 0.05 else Idioma.t("menos de 0,1")))
+	if float(op.get("atrae", 0.0)) > 0.0:
+		deja.append(Idioma.t("%s más de viajes") % Tema.pct_frac(float(op["atrae"])))
+	if not deja.is_empty():
+		nota.append(Idioma.t("Si toda la línea lo tiene y ya funciona: cerca de %s.") % ", ".join(deja))
 	v.add_child(Tema.etiqueta(" ".join(nota), 11, Tema.GRIS_CLARO))
 
 

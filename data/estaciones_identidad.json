@@ -1,11 +1,11 @@
 {
- "nota": "Identidad de las estaciones de las líneas que crea el jugador (dueño, 26-dic-2026: «Prepara las cinco», idea 2; docs/DECISIONES.md «Estaciones con identidad»). Los lee sim/estaciones_identidad.gd desde leyes › estaciones_identidad. Cifras FICTICIAS. En cada estación se elige un mural, un comercio y el acceso. «caja»: puntos que cuesta por estación; «ap»: lo que celebra la región el día que abre si TODAS las estaciones de la línea lo tienen (cada una aporta su parte); «atrae»: parte de viajes que suma si lo tienen todas las abiertas; «ingreso» y «ap_semana»: por semana, si lo tienen todas las abiertas, en una línea de tamaño de referencia (red_metro.json › tamano_referencia). «ya_abierta»: ponerlo cuando la estación ya funciona cuesta más y se celebra menos. Un ascensor por estación viene con la obra (accesibilidad): lo que se elige es tenerlo en cada acceso. «nombre_calle» y «detalle_calle»: en las paradas de tranvía y buses, que están en la vereda.",
+ "nota": "Identidad de las estaciones de las líneas que crea el jugador (dueño, 26-dic-2026: «Prepara las cinco», idea 2; docs/DECISIONES.md «Estaciones con identidad»). Los lee sim/estaciones_identidad.gd desde leyes › estaciones_identidad. Cifras FICTICIAS. En cada estación se elige un mural, un comercio y el acceso. «caja»: puntos que cuesta por estación; «ap»: lo que celebra la región el día que abre si TODAS las estaciones de la línea lo tienen (cada una aporta su parte); «atrae»: parte de viajes que suma si lo tienen todas las abiertas, fuera de la hora punta (no llenan los trenes); «ingreso» y «ap_semana»: por semana, si lo tienen todas las abiertas, en una línea de tamaño de referencia (red_metro.json › tamano_referencia). «ya_abierta»: ponerlo cuando la estación ya funciona cuesta más y se celebra menos. Un ascensor por estación viene con la obra (accesibilidad): lo que se elige es tenerlo en cada acceso. «nombre_calle» y «detalle_calle»: en las paradas de tranvía y buses, que están en la vereda.",
  "fuente": "fuentes.json#ficticio_2026",
  "reglas": {
   "activo": true,
   "texto_motivo": "cómo quedaron tus estaciones",
   "ya_abierta": {
-   "caja": 1.5,
+   "caja": 1.6,
    "ap": 0.5
   }
  },
@@ -92,12 +92,13 @@
    "opciones": {
     "completo": {
      "nombre": "Ascensor en cada acceso",
-     "detalle": "Con guías en el piso y avisos en voz alta. Se sube más gente.",
+     "detalle": "Con guías en el piso y avisos en voz alta. Suben quienes antes no podían.",
      "caja": -0.35,
      "ap": 1.5,
      "atrae": 0.06,
      "nombre_calle": "Andén a nivel y rampas",
-     "detalle_calle": "Se sube sin escalón, con guías en el piso y avisos en voz alta. Se sube más gente."
+     "detalle_calle": "Se sube sin escalón, con guías en el piso y avisos en voz alta. Suben quienes antes no podían.",
+     "ap_semana": 0.012
     }
    }
   }

@@ -21454,9 +21454,6 @@ msgstr "LINE %s · STATIONS"
 msgid "%d de %d estaciones con identidad"
 msgstr "%d of %d stations with their own identity"
 
-msgid "Todavía sin mural: solo avisos."
-msgstr "No mural yet: just posters."
-
 msgid "Todavía sin comercio."
 msgstr "No shop yet."
 
@@ -21493,12 +21490,6 @@ msgstr "Approval in its region: %s now."
 msgid "Aprobación en su región: %s el día que abra."
 msgstr "Approval in its region: %s on opening day."
 
-msgid "Atrae %s más de viajes si toda la línea lo tiene."
-msgstr "Attracts %s more trips if the whole line has it."
-
-msgid "Con toda la línea, deja cerca de %s de caja al año."
-msgstr "With the whole line, it brings in about %s of treasury a year."
-
 msgid "Cuesta más porque la estación ya funciona."
 msgstr "It costs more because the station is already running."
 
@@ -21520,5 +21511,26 @@ msgstr "Riders, frequency, trains and what the stations of each line are like."
 msgid "Aprobación en su región: %s en total, a medida que abran."
 msgstr "Approval in its region: %s in all, as they open."
 
-msgid "Cambia el que ya está. No suma aprobación de nuevo."
-msgstr "Replaces the current one. It does not add approval again."
+msgid "Todavía sin mural. Los seis cuestan y gustan lo mismo: elige el que quieras."
+msgstr "No mural yet. All six cost the same and are liked the same: pick the one you want."
+
+msgid "Reemplaza lo que ya está, así que no se celebra de nuevo."
+msgstr "It replaces what is already there, so it is not celebrated again."
+
+msgid "Gusta menos que lo que tenías: %s el día que abra."
+msgstr "People like it less than what you had: %s on opening day."
+
+msgid "%s de aprobación al año"
+msgstr "%s approval a year"
+
+msgid "%s de caja al año"
+msgstr "%s of treasury a year"
+
+msgid "menos de 0,1"
+msgstr "less than 0.1"
+
+msgid "%s más de viajes"
+msgstr "%s more trips"
+
+msgid "Si toda la línea lo tiene y ya funciona: cerca de %s."
+msgstr "If the whole line has it and is running: about %s."

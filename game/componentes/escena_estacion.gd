@@ -118,7 +118,7 @@ func _cartel(w: float, anden: float) -> void:
 
 func _accesos(w: float, anden: float) -> void:
 	## La escalera de siempre y un ascensor; con acceso completo, dos ascensores y las guías del piso.
-	var x := w * 0.06
+	var x := w * 0.045
 	if vehiculo != "tren":
 		_rampa(w, anden)
 		return
@@ -127,7 +127,7 @@ func _accesos(w: float, anden: float) -> void:
 	draw_line(Vector2(x, anden - 22.0), Vector2(x + 49.0, anden - 76.0), Color("#5A6066"), 2.0)
 	var completo := String(estacion.get("acceso", "")) == "completo"
 	for k in range(2 if completo else 1):
-		var r := Rect2(x + 54.0 + 26.0 * float(k), anden - 58.0, 22, 58)
+		var r := Rect2(x + 52.0 + 24.0 * float(k), anden - 58.0, 22, 58)
 		draw_rect(r, Color("#CFE6EE"))
 		draw_rect(r, Color("#5A6066"), false, 1.8)
 		var y := anden - 28.0 - (absf(sin(_t * 0.7 + float(k) * 1.6)) * 26.0)
