@@ -8,6 +8,10 @@ extends SceneTree
 
 var _fallos := 0
 var _coma := RegEx.create_from_string("\\d,\\d")
+## Lo que sim/plebiscito.gd escribe a una semana del voto (en español queda así; en inglés, en singular).
+const SEMANA := "Faltan 1 semanas para votar %s. Puedes hacer una acción de campaña por semana en el Congreso."
+## Una opción de época cortada sin traducción propia: en inglés se ve tal cual con el rótulo del medidor traducido.
+const CORTADA := "Llamar a los trabajadores a ocupar las industr… (Polarización +10)"
 
 
 func _check(c: bool, msg: String) -> void:
@@ -28,8 +32,9 @@ func _correr() -> void:
 	var es := _partida(datos)
 	Idioma.aplicar("en")
 	var en := _partida(datos)
+	_falsos_positivos()
 	Idioma.aplicar("es")
-	for k in ["huella", "guardado", "sim_pleb", "sim_fiscal", "sim_hitos", "esc_aylwin", "esc_allende"]:
+	for k in ["huella", "guardado", "sim_pleb", "sim_fiscal", "sim_hitos", "esc_aylwin", "esc_allende", "sim_corrector"]:
 		_check(es[k] == en[k], "«%s» no depende del idioma" % k)
 	_check(String(es["huella"]).length() > 8, "hay huella")
 	_espanol(es)
@@ -80,6 +85,7 @@ func _partida(datos: Dictionary) -> Dictionary:
 				opciones.append(String(o["texto"]))
 	var out := {"huella": e.calcular_huella(), "guardado": e.exportar_json(), "sim_pleb": JSON.stringify(pleb), "sim_fiscal": JSON.stringify(r),
 		"sim_hitos": JSON.stringify(hitos), "esc_aylwin": JSON.stringify(aylwin), "esc_allende": JSON.stringify(allende)}
+	_corrector(m, datos, out)  # después de la huella: fuerza indicadores para que el Corrector de cada carta aplique
 	m.cerrar()
 	# lo que muestra la pantalla, por los mismos caminos que la interfaz
 	var vistos: Array[String] = []
@@ -96,7 +102,95 @@ func _partida(datos: Dictionary) -> Dictionary:
 	out["economia"] = Idioma.t("La economía de la época: %s") % EconomiaEpocaTexto.texto(String(aylwin["economia"]["contexto"]))  # HojasGestion
 	out["economia_es"] = String(aylwin["economia"]["contexto"])
 	out["ui"] = [PanelEquipo._num(0.25), PanelEquipo._num(-1.5), PanelCambioGabinete._num(2.5), FichaEscenario.texto(aylwin, datos)]
+	# una opción de época cortada con «…» (sin traducción propia) y la de un aviso del plebiscito a una semana del voto
+	var base := opciones[0].get_slice(" (Polarización ", 0)
+	out["cortada_es"] = [base.substr(0, base.length() / 2) + "… (Polarización " + opciones[0].get_slice(" (Polarización ", 1), CORTADA]
+	out["cortada"] = (out["cortada_es"] as Array).map(func(t: String) -> String: return Idioma.t(t))
+	out["semana"] = [Idioma.t(SEMANA % "el plebiscito de prueba")]
+	for ev in pleb:
+		if String(ev["descripcion"]).begins_with("Faltan 1 semanas"):
+			out["semana"].append(TextosEvento.descripcion(ev))
 	return out
+
+
+func _corrector(m: MotorTurno, datos: Dictionary, out: Dictionary) -> void:
+	## El Corrector de realismo de cada carta que lo tiene (sim/motor_legal.gd › corregir): lo que arma sim/ y la franja bajo la mano.
+	var e := m.estado
+	e.indicadores["capital"] = 100.0
+	e.indicadores["fiscal"] = 100.0
+	var sim_msg: Array[String] = []
+	var vistos: Array[String] = []
+	var ids: Array[String] = []
+	for c: Dictionary in datos["cartas"]:
+		if not c.get("corrector") is Dictionary:
+			continue
+		if c["corrector"].has("capacidad_ind"):
+			e.indicadores[String(c["corrector"]["capacidad_ind"])] = float(c["corrector"]["meta"]) * 0.73
+		var corr := m.legal.corregir(c, e)
+		ids.append(String(c["id"]))
+		sim_msg.append(String(corr["mensaje"]))
+		e.mano.clear()
+		e.mano.append(c)
+		e.pa_actual = 8
+		vistos.append(LineaCarta.texto(m, datos["leyes"], 0))
+	out["sim_corrector"] = JSON.stringify(sim_msg)
+	out["corrector_ids"] = ids
+	out["corrector"] = sim_msg.map(func(t: String) -> String: return Idioma.t(t))
+	out["corrector_es"] = sim_msg
+	out["corrector_linea"] = vistos
+
+
+func _falsos_positivos() -> void:
+	## En inglés, FrasesSim no reescribe ningún texto de la interfaz (en.po) ni de los datos (la traducción exacta de IdiomaDatos): o no lo
+	## reconoce, o da lo mismo que la traducción exacta. Sus plantillas (con marcas) no las toca: las traduce en.po.
+	var fs := FrasesSim.new()
+	var malos: Array[String] = []
+	var po := _po("res://game/i18n/en.po")
+	for id: String in po:
+		var r := String(fs._get_message(StringName(id), &""))
+		if r != "" and r != String(po[id]):
+			malos.append("%s -> %s" % [id, r])
+	var exacta: Translation = IdiomaDatos._cargados["en"]
+	var lista := exacta.get_message_list()
+	for id in lista:
+		var r := String(fs._get_message(StringName(id), &""))
+		if r != "" and r != String(exacta.get_message(StringName(id))):
+			malos.append("%s -> %s" % [id, r])
+	_check(po.size() > 5000 and lista.size() > 10000, "textos revisados: %d de en.po y %d de datos" % [po.size(), lista.size()])
+	_check(malos.is_empty(), "FrasesSim reescribe %d textos que no son suyos: %s" % [malos.size(), str(malos.slice(0, 5))])
+
+
+static func _po(ruta: String) -> Dictionary:
+	## msgid -> msgstr de un catálogo gettext (sin la cabecera).
+	var out := {}
+	var campo := ""
+	var id := ""
+	var st := ""
+	for linea in FileAccess.get_file_as_string(ruta).split("\n"):
+		if linea.begins_with("msgid "):
+			if id != "":
+				out[id] = st
+			id = _cadena(linea.substr(6))
+			st = ""
+			campo = "id"
+		elif linea.begins_with("msgstr "):
+			st = _cadena(linea.substr(7))
+			campo = "str"
+		elif linea.begins_with("\""):
+			if campo == "id":
+				id += _cadena(linea)
+			elif campo == "str":
+				st += _cadena(linea)
+		else:
+			campo = ""
+	if id != "":
+		out[id] = st
+	return out
+
+
+static func _cadena(t: String) -> String:
+	t = t.strip_edges()
+	return t.substr(1, t.length() - 2).c_unescape()
 
 
 func _espanol(es: Dictionary) -> void:
@@ -112,6 +206,11 @@ func _espanol(es: Dictionary) -> void:
 	_check((es["hitos"] as Array).has("Ganaste la elección con 52,3 % de apoyo.") and (es["hitos"] as Array).has("Pasaste a segunda vuelta con 38,6 %.") and (es["hitos"] as Array).has("Perdiste la elección con 31,6 % de apoyo."), "hitos en español: %s" % str(es["hitos"]))
 	_check(es["opciones"] == es["opciones_es"] and (es["opciones"] as Array).size() > 5, "opciones de época en español, tal cual (%d)" % (es["opciones"] as Array).size())
 	_check(es["economia"] == "La economía de la época: " + String(es["economia_es"]) and String(es["economia_es"]).begins_with("Inflación de 1990: 26,0 %"), "economía de la época en español: %s" % es["economia"])
+	_check(es["corrector"] == es["corrector_es"] and (es["corrector"] as Array).size() == 7, "Corrector de las cartas en español, tal cual (%d)" % (es["corrector"] as Array).size())
+	for i in (es["corrector_linea"] as Array).size():
+		_check(String(es["corrector_linea"][i]).ends_with("[b]Corrector:[/b] " + FichaCarta.caber(String(es["corrector_es"][i]))), "franja del Corrector en español: %s" % es["corrector_linea"][i])
+	_check(es["cortada"] == es["cortada_es"], "opción cortada en español, tal cual: %s" % str(es["cortada"]))
+	_check(es["semana"][0] == SEMANA % "el plebiscito de prueba", "aviso a una semana en español, tal cual: %s" % es["semana"][0])
 	_check(es["ui"][0] == "+0,25" and es["ui"][1] == "−1,50" and es["ui"][2] == "+2,5" and String(es["ui"][3]).contains(" KB") and _coma.search(String(es["ui"][3]).get_slice(" KB", 0).right(6)) != null, "cifras de la interfaz en español: %s" % str((es["ui"] as Array).slice(0, 3)))
 
 
@@ -144,3 +243,30 @@ func _ingles(en: Dictionary) -> void:
 	_check(en["ui"][0] == "+0.25" and en["ui"][1] == "−1.50" and en["ui"][2] == "+2.5", "cifras de la interfaz en inglés: %s" % str((en["ui"] as Array).slice(0, 3)))
 	var kb := String(en["ui"][3]).get_slice(" KB", 0).right(6)
 	_check(_coma.search(kb) == null and RegEx.create_from_string("\\d\\.\\d$").search(kb) != null, "tamaño del escenario con punto decimal: %s" % kb)
+	# Corrector de realismo de las 7 cartas que lo tienen (data/cartas.json)
+	var corr: Array = en["corrector"]
+	_check(corr.size() == 7, "7 cartas con Corrector: %s" % str(en["corrector_ids"]))
+	for i in corr.size():
+		var t := String(corr[i])
+		_check(t.begins_with("The goal calls for ") and t.contains(" and current capacity is ~"), "Corrector de %s en inglés: %s" % [en["corrector_ids"][i], t])
+		_check(t.contains("I offer to build it in stretches: the first one covers ") or t.contains("I propose a viable version ("), "variante del Corrector de %s: %s" % [en["corrector_ids"][i], t])
+		for palabra in [" mil ", "meta", "capacidad", "viviendas", "tramos", "versión"]:
+			_check(not t.contains(palabra), "«%s» en el Corrector en inglés: %s" % [palabra.strip_edges(), t])
+		var linea := String(en["corrector_linea"][i])
+		_check(linea.ends_with(FichaCarta.caber(t)) and not linea.contains("La meta"), "franja del Corrector en inglés, cortada en inglés: %s" % linea)
+	var por_id := {}
+	for i in corr.size():
+		por_id[en["corrector_ids"][i]] = String(corr[i])
+	_check(String(por_id.get("viv_acelerar", "")) == "The goal calls for 75 thousand homes/year and current capacity is ~55 thousand homes/year. I propose a viable version (73 % of the goal).", "Corrector de viviendas en inglés: %s" % por_id.get("viv_acelerar", ""))
+	_check(String(por_id.get("com_metro_suroriente", "")).begins_with("The goal calls for 1900 US$ M and current capacity is ~1100 US$ M. I offer to build it in stretches: the first one covers "), "Corrector por tramos en inglés: %s" % por_id.get("com_metro_suroriente", ""))
+	# opción de época cortada: la opción queda tal cual, el rótulo y la cifra en inglés (nunca a medias por las plantillas de datos)
+	var cort: Array = en["cortada"]
+	for i in cort.size():
+		var orig := String(en["cortada_es"][i])
+		_check(String(cort[i]) == orig.get_slice(" (Polarización ", 0) + " (Polarization " + orig.get_slice(" (Polarización ", 1).replace(",", "."), "opción cortada con la cola en inglés: %s" % cort[i])
+	# a una semana del voto, en singular
+	var sem: Array = en["semana"]
+	_check(sem.size() >= 2, "la partida llega a una semana del voto: %s" % str(sem))
+	for t in sem:
+		_check(String(t).begins_with("1 week left until the vote on ") and not String(t).contains("weeks"), "una semana para votar, en singular: %s" % t)
+	_check(not (en["pleb"] as Array).any(func(t: String) -> bool: return t.begins_with("1 weeks")), "ningún «1 weeks» en el plebiscito: %s" % str(en["pleb"]))

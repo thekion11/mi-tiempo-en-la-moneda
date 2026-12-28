@@ -46,25 +46,44 @@ static func cargar(idioma: String) -> void:
 	_cargados[idioma] = tr
 	_registrar_plantillas(tr, plantillas)
 	TranslationServer.add_translation(tr)
-	var frases := FrasesSim.new()
-	frases.locale = idioma
-	_frases[idioma] = frases
-	TranslationServer.add_translation(frases)  # después de la exacta y antes de las plantillas de datos: sus frases son más precisas
-	TranslationServer.add_translation(huecos)  # después de la exacta: solo se consulta cuando el texto no está tal cual
+	_poner_capas(idioma)
 	var arbol := Engine.get_main_loop() as SceneTree
 	if arbol != null and not arbol.root.tree_exiting.is_connected(soltar):  # al cerrar, antes de que Godot libere los scripts
 		arbol.root.tree_exiting.connect(soltar)
 	_poner_presentacion(idioma)
 
 
+static func exacta(texto: String) -> String:
+	## La traducción de un texto de datos tal cual, en el idioma actual, sin plantillas ("" si no está o si el idioma es el español).
+	var tr: Translation = _cargados.get(Idioma.actual)
+	return "" if tr == null else String(tr.get_message(StringName(texto)))
+
+
+static func _poner_capas(idioma: String) -> void:
+	## FrasesSim y TraduccionPlantillas de un idioma entran siempre juntas y en este orden, FrasesSim primero (después de la exacta): sus
+	## frases son más precisas, y las plantillas de datos solo deben ver lo que FrasesSim no reconoce. soltar() las saca juntas, en el mismo
+	## orden. Ninguna otra parte las agrega ni las quita.
+	var frases := FrasesSim.new()
+	frases.locale = idioma
+	_frases[idioma] = frases
+	TranslationServer.add_translation(frases)
+	TranslationServer.add_translation(_huecos[idioma])
+
+
 static func soltar() -> void:
-	## Saca del servidor de traducciones las de plantillas (tienen script): si quedan registradas al cerrar, Godot aborta al salir.
-	for h: TraduccionPlantillas in _huecos.values():
-		TranslationServer.remove_translation(h)
-	_huecos.clear()
-	for f: FrasesSim in _frases.values():
-		TranslationServer.remove_translation(f)
+	## Saca del servidor de traducciones las que tienen script (si quedan registradas al cerrar, Godot aborta al salir): por idioma,
+	## FrasesSim y luego TraduccionPlantillas, juntas (ver _poner_capas); después la exacta.
+	var idiomas: Array = _frases.keys()
+	for idioma in _huecos.keys():
+		if idioma not in idiomas:
+			idiomas.append(idioma)
+	for idioma in idiomas:
+		if _frases.has(idioma):
+			TranslationServer.remove_translation(_frases[idioma])
+		if _huecos.has(idioma):
+			TranslationServer.remove_translation(_huecos[idioma])
 	_frases.clear()
+	_huecos.clear()
 	for idioma in _cargados.keys():
 		TranslationServer.remove_translation(_cargados[idioma])
 	_cargados.clear()

@@ -21019,3 +21019,23 @@ msgstr "Ministerial scandal."
 #: game/frases_sim.gd:36
 msgid "Cumpliste una meta interna."
 msgstr "You met an internal goal."
+
+#: game/frases_sim.gd:22
+msgid "Faltan 1 semanas para votar %s. Puedes hacer una acción de campaña por semana en el Congreso."
+msgstr "1 week left until the vote on %s. You can take one campaign action per week in Congress."
+
+#: game/frases_sim.gd:44
+msgid "La meta pide %s y la capacidad actual es ~%s. Te ofrezco construirla por tramos: el primero cubre el %d %%."
+msgstr "The goal calls for %s and current capacity is ~%s. I offer to build it in stretches: the first one covers %d %%."
+
+#: game/frases_sim.gd:45
+msgid "La meta pide %s y la capacidad actual es ~%s. Te propongo una versión viable (%d %% de la meta)."
+msgstr "The goal calls for %s and current capacity is ~%s. I propose a viable version (%d %% of the goal)."
+
+#: game/frases_sim.gd:49
+msgid "%d mil %s"
+msgstr "%d thousand %s"
+
+#: game/frases_sim.gd:51
+msgid "viviendas/año"
+msgstr "homes/year"
