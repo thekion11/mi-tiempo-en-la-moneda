@@ -5,9 +5,9 @@ extends Control
 ## color de la línea. Solo presentación; los demás dibujos de la estación pueden usar `mural()` y `local()`.
 
 const ALTO := 150.0
-const ROPA := ["#D9534F", "#3C78A8", "#E3B341", "#5C8A5C", "#8C6BB1", "#D9D4C5"]
+const ROPA := ["#D9534F", "#3C78A8", "#E3B341", "#5C8A5C", "#7A4E57", "#D9D4C5"]
 const PIEL := ["#8D5A3B", "#C68E64", "#E8B98F"]
-const TOLDO := {"quiosco": "#C2553D", "cafe": "#7A4B2F", "artesania": "#C86B85", "biblioteca": "#2F6F8F"}
+const TOLDO := {"quiosco": "#C2553D", "cafe": "#7A4B2F", "artesania": "#C4706A", "biblioteca": "#2F6F8F"}
 
 var estacion := {}  # como EstacionesIdentidad.de_estacion
 var vehiculo := "tren"
@@ -95,7 +95,7 @@ func _calle(w: float, anden: float) -> void:
 	for k in range(int(w / 34.0) + 1):
 		var a := 34.0 + float(Huella.fnv32("ec%d" % k) % 34)
 		var r := Rect2(float(k) * 34.0, anden - a, 31, a)
-		draw_rect(r, [Color("#C9B79C"), Color("#B5C4C1"), Color("#D3A58C"), Color("#BFC9D6")][k % 4])
+		draw_rect(r, [Color("#C9B79C"), Color("#B5C4C1"), Color("#D6AE96"), Color("#BFC9D6")][k % 4])
 		for v in range(int(a / 12.0)):
 			for c in range(2):
 				draw_rect(Rect2(r.position + Vector2(6.0 + 12.0 * float(c), 4.0 + 12.0 * float(v)), Vector2(7, 6)), Color(0.2, 0.28, 0.36, 0.6))
@@ -231,7 +231,7 @@ static func mural(ci: CanvasItem, r: Rect2, id: String) -> void:
 			for k in range(n):
 				var a := (22.0 + float(k * 7 % 12)) * u
 				var c := Rect2(r.position.x + paso * float(k) + 1.0, r.end.y - a, paso - 2.0, a)
-				ci.draw_rect(c, [Color("#D9534F"), Color("#3C78A8"), Color("#5C8A5C"), Color("#8C6BB1"), Color("#E3803A")][k % 5])
+				ci.draw_rect(c, [Color("#D9534F"), Color("#3C78A8"), Color("#5C8A5C"), Color("#7A4E57"), Color("#E3803A")][k % 5])
 				ci.draw_colored_polygon(PackedVector2Array([c.position + Vector2(-1, 0), c.position + Vector2(c.size.x * 0.5, -7.0 * u), c.position + Vector2(c.size.x + 1.0, 0)]), Color("#5A3A2A"))
 				ci.draw_rect(Rect2(c.get_center().x - 4.0 * u, c.position.y + 4.0 * u, 8.0 * u, 9.0 * u), Color("#FFF1C9"))
 				ci.draw_circle(Vector2(c.get_center().x, c.position.y + 9.0 * u), 2.8 * u, Color(String(PIEL[k % 3])))
@@ -301,7 +301,7 @@ static func mural(ci: CanvasItem, r: Rect2, id: String) -> void:
 			var n := maxi(2, int(r.size.x / (24.0 * u)))
 			for k in range(n):
 				var p := Vector2(r.position.x + r.size.x * (float(k) + 0.5) / float(n), r.position.y + (13.0 + float(k * 7 % 11)) * u)
-				var c: Color = [Color("#D9534F"), Color("#F2E05C"), Color("#F2F2EE"), Color("#8C6BB1")][k % 4]
+				var c: Color = [Color("#D9534F"), Color("#F2E05C"), Color("#F2F2EE"), Color("#7A4E57")][k % 4]
 				ci.draw_colored_polygon(PackedVector2Array([p + Vector2(0, -8) * u, p + Vector2(8, 0) * u, p + Vector2(0, 8) * u, p + Vector2(-8, 0) * u]), c)
 				ci.draw_colored_polygon(PackedVector2Array([p + Vector2(0, -8) * u, p + Vector2(8, 0) * u, p]), c.darkened(0.25))
 				ci.draw_line(p + Vector2(0, 8) * u, Vector2(p.x - 5.0 * u, r.end.y - 6.0 * u), Color(1, 1, 1, 0.7), 1.0)
@@ -328,7 +328,7 @@ static func local(ci: CanvasItem, p: Vector2, id: String) -> void:
 				ci.draw_line(q + Vector2(0, -5), q + Vector2(1.5, -9), Color(1, 1, 1, 0.7), 1.2)
 		"artesania":
 			for k in range(4):
-				ci.draw_circle(r.position + Vector2(12.0 + 12.0 * float(k), 24), 4.5, Color(["#E3B341", "#5FA8A0", "#D9534F", "#8C6BB1"][k]))
+				ci.draw_circle(r.position + Vector2(12.0 + 12.0 * float(k), 24), 4.5, Color(["#E3B341", "#5FA8A0", "#D9534F", "#7A4E57"][k]))
 				ci.draw_line(r.position + Vector2(8.0 + 12.0 * float(k), 24), r.position + Vector2(16.0 + 12.0 * float(k), 24), Color.WHITE, 1.2)
 		"biblioteca":
 			for k in range(12):
