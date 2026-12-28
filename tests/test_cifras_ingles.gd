@@ -13,10 +13,14 @@ func _check(c: bool, msg: String) -> void:
 
 
 func _init() -> void:
+	_correr.call_deferred()  # con Idioma.aplicar("en") dentro de _init, Godot aborta al salir (código 134)
+
+
+func _correr() -> void:
 	var datos := Datos.cargar_todo()
 	Idioma.aplicar("es")
 	_check(RelatoDesenlace.miles(1551) == "1.551" and RelatoDesenlace.miles(-15400) == "-15.400", "en español, punto de miles (%s)" % RelatoDesenlace.miles(1551))
-	_check(RelatoDesenlace.cifra(2.5) == "2,5" and RelatoDesenlace.cifra(1551.0) == "1.551", "en español, coma decimal (%s)" % RelatoDesenlace.cifra(2.5))
+	_check(RelatoDesenlace.cifra(2.5) == "2,5" and RelatoDesenlace.cifra(1551.0) == "1.551" and RelatoDesenlace.cifra(1234.5) == "1.234,5", "en español, coma decimal (%s, %s)" % [RelatoDesenlace.cifra(2.5), RelatoDesenlace.cifra(1234.5)])
 	var m := AyudaV2.gobierno(datos, 41)
 	m.mandato.finalizar("fin_mandato")
 	m.estado.resultado_final["puntaje"] = 1551
@@ -24,7 +28,7 @@ func _init() -> void:
 	_check(es.contains("1.551"), "el epílogo en español escribe 1.551")
 	Idioma.aplicar("en")
 	_check(RelatoDesenlace.miles(1551) == "1,551" and RelatoDesenlace.miles(-15400) == "-15,400", "en inglés, coma de miles (%s)" % RelatoDesenlace.miles(1551))
-	_check(RelatoDesenlace.cifra(2.5) == "2.5" and RelatoDesenlace.cifra(1551.0) == "1,551", "en inglés, punto decimal (%s)" % RelatoDesenlace.cifra(2.5))
+	_check(RelatoDesenlace.cifra(2.5) == "2.5" and RelatoDesenlace.cifra(1551.0) == "1,551" and RelatoDesenlace.cifra(-1234.5) == "-1,234.5", "en inglés, punto decimal (%s, %s)" % [RelatoDesenlace.cifra(2.5), RelatoDesenlace.cifra(-1234.5)])
 	_check(RelatoDesenlace.miles(1551) == Tema.miles(1551), "el relato y la insignia de la pantalla escriben igual la cifra")
 	var en := "\n".join(m.mandato.epilogo()["parrafos"])
 	_check(en.contains("1,551") and not en.contains("1.551"), "el epílogo en inglés escribe 1,551")

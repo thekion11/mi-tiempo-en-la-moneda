@@ -42,7 +42,9 @@ static func cifra(v: Variant) -> String:
 	var t := "%.1f" % float(v)
 	if t.ends_with(".0"):
 		return miles(t.to_int())
-	return t if _ingles() else t.replace(".", ",")
+	var entero := t.get_slice(".", 0)  # la parte entera también con su separador de miles: «1.234,5» o «1,234.5»
+	var signo := "-" if entero.begins_with("-") else ""
+	return signo + miles(absi(entero.to_int())) + ("." if _ingles() else ",") + t.get_slice(".", 1)
 
 
 static func conteo(clave: String, n: int) -> String:
