@@ -2466,6 +2466,12 @@ msgid "%d regiones · %d provincias · %d comunas · %d municipios"
 msgstr "%d regions · %d provinces · %d communes · %d municipalities"
 
 #: game/componentes/jefes_estado_ui.gd:38
+msgid "%d corregidores que nombra la Corona"
+msgstr "%d corregidores appointed by the Crown"
+
+msgid "%d intendentes que nombra el Presidente"
+msgstr "%d intendants appointed by the President"
+
 msgid "%d gobernadores regionales electos · %d delegados presidenciales regionales y %d provinciales"
 msgstr "%d elected regional governors · %d regional and %d provincial presidential delegates"
 
