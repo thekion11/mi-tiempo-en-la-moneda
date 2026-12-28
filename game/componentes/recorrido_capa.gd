@@ -23,6 +23,8 @@ var colocados: Array[Dictionary] = []  # letreros dibujados en el último cuadro
 var aros: Array[Dictionary] = []  # aros de estaciones nuevas en pantalla: {c: Vector2, r: float}
 var _antes := {}  # nombre de estación -> dónde quedó su etiqueta (respecto de la estación) en el cuadro anterior: no salta de lugar
 var _obs := {}  # obstáculos en pantalla por celda de CELDA_OBS px: cada letrero mira solo las celdas que cubre
+var _cubos := RecorridoCubos.new()  # proyecta solo los puntos de líneas que caen en la vista
+var _holgura := 2.0  # píxeles que un letrero guarda de un punto de línea
 var _k := 1.0  # escala de los letreros
 var _sz := Vector2.ZERO  # tamaño de la capa en las unidades de los letreros
 
@@ -99,7 +101,9 @@ func _draw() -> void:
 	var alto_ficha := _ficha(f) if mapa.mostrar_ficha else 0.0
 	var zona := Rect2(MARGEN, alto_titulo + 4.0, _sz.x - 2.0 * MARGEN, _sz.y - alto_titulo - alto_ficha - 8.0)
 	_obs.clear()  # líneas y estaciones en pantalla: un nombre de calle no se pone encima
-	for q in mapa.obstaculos:
+	var cerca := _cubos.en_vista(mapa)
+	_holgura = 2.0 * float(_cubos.paso)  # con puntos más ralos, cada letrero guarda más distancia de ellos
+	for q in cerca:
 		var o := _local(q)
 		if o != Vector2.INF and zona.has_point(o):
 			var c := Vector2i((o / CELDA_OBS).floor())
@@ -152,6 +156,12 @@ func _buscar(p: Vector2, tam: Vector2, sep: float, rad: float, zona: Rect2, ante
 	## El lugar de menos choques para una caja de tamaño tam junto a la estación en p: [rectángulo, puntos], INF si no hay ninguno.
 	var mejor := INF
 	var rc := Rect2(p, tam)
+	if antes != null:  # si donde estaba sigue libre, se queda ahí sin buscar (y sin costo en ese cuadro)
+		var c0 := Rect2(p + Vector2(antes), tam)
+		c0.position = c0.position.clamp(zona.position, zona.end - c0.size)
+		if not _toca_circulo(c0, p, rad) and _libre(c0) and _sobre_linea(c0) == 0 \
+				and not aros.any(func(a: Dictionary) -> bool: return Vector2(a["c"]) != p and _toca_circulo(c0, a["c"], a["r"])):
+			return [c0, (c0.get_center() - p).length() * 0.05]
 	for dist in [sep, sep + 16.0, sep + 36.0, sep + 64.0, sep + 100.0, sep + 150.0, sep + 210.0]:  # cerca primero; lejos, con conector
 		for k in range(16):
 			var dir := Vector2.from_angle(TAU * float(k) / 16.0)
@@ -335,7 +345,7 @@ func _sobre_linea(r: Rect2) -> int:
 	for cx in range(c0.x, c1.x + 1):
 		for cy in range(c0.y, c1.y + 1):
 			for o in _obs.get(Vector2i(cx, cy), []):
-				if r.grow(2.0).has_point(o):
+				if r.grow(_holgura).has_point(o):
 					n += 1
 	return n
 
@@ -359,8 +369,8 @@ static func _toca_circulo(c: Rect2, centro: Vector2, radio: float) -> bool:
 func _tapa(p: Vector2, eje: Vector2, w: float) -> bool:
 	## ¿El letrero girado (centro p, largo w a lo largo de eje) cae sobre una línea o una estación?
 	var normal := Vector2(-eje.y, eje.x)
-	var medio := w * 0.5 + MARGEN_OBS
-	var grueso := TAM_CALLE * 0.7 + MARGEN_OBS
+	var medio := w * 0.5 + MARGEN_OBS + _holgura - 2.0
+	var grueso := TAM_CALLE * 0.7 + MARGEN_OBS + _holgura - 2.0
 	var r := medio + grueso  # radio que cubre el letrero girado
 	var c0 := Vector2i(((p - Vector2(r, r)) / CELDA_OBS).floor())
 	var c1 := Vector2i(((p + Vector2(r, r)) / CELDA_OBS).floor())
