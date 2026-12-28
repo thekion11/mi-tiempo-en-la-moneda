@@ -165,7 +165,10 @@ func _sin_huella(datos: Dictionary) -> void:
 	_check(a.eventos._cumple_requisitos(md), "sin candidatura, el ministro puede pedir la suya")
 	a.mod.sede.postular("juvenil", _carpeta(a, "juvenil"))
 	_check(not a.eventos._cumple_requisitos(md), "con la candidatura del jugador, el ministro no pide otra")
-	var fin := int(b._h("duracion_mandato_dias")) / b.estado.dias_por_turno
+	b.estado.eventos_ocurridos["evt_min_deporte"] = b.eventos.semana_abs()
+	_check(String(b.mod.sede.puede_postular()["razon"]) == "en_curso", "la semana en que el ministro pide su candidatura, se decide esa primero")
+	b.estado.eventos_ocurridos.erase("evt_min_deporte")
+	var fin := b.turnos_mandato()
 	b.estado.turno_actual = fin - 20
 	_check(bool(b.mod.sede.puede_postular()["ok"]) and not b.mod.sede.a_tiempo("continental") and b.mod.sede.a_tiempo("juvenil"), "a 20 semanas del final, los Continentales ya no alcanzan a abrir")
 	_check(String(b.mod.sede.postular("continental", _carpeta(b, "continental"))["razon"]) == "tarde", "y no se presentan")

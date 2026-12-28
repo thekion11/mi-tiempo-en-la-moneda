@@ -92,6 +92,8 @@ func puede_postular() -> Dictionary:
 	for p in m.estado.pendientes:
 		if String(p.get("tipo", "")) == "evento" and String(p.get("evento", "")).begins_with("evt_vit_sede"):
 			return {"ok": false, "razon": "en_curso"}
+	if int(m.estado.eventos_ocurridos.get("evt_min_deporte", -1)) == m.eventos.semana_abs():
+		return {"ok": false, "razon": "en_curso"}  # el ministro acaba de pedir su candidatura: se decide primero esa
 	var st: Variant = m.estado.extra.get(CLAVE)
 	var falta := int(st["ultima"]) + int(_sede()["semanas_entre_postulaciones"]) - m.eventos.semana_abs() if st is Dictionary and st.has("ultima") else 0
 	if falta > 0:
@@ -120,7 +122,7 @@ func semanas_que_quedan() -> int:
 	var m: MotorTurno = _ref.get_ref()
 	if not _gobierno():
 		return 0
-	return int(m._h("duracion_mandato_dias")) / m.estado.dias_por_turno - m.estado.turno_actual
+	return m.turnos_mandato() - m.estado.turno_actual  # también en la partida corta
 
 
 func a_tiempo(tipo: String) -> bool:
@@ -221,7 +223,6 @@ func postular(tipo: String, carpeta: Dictionary) -> Dictionary:
 			efs.append_array(_efectos_opciones(t, carpeta).filter(func(x: Dictionary) -> bool: return String(x["ind"]) == "aprobacion"))
 		e.pendientes.append({"tipo": "efecto", "semana": res, "origen": String(sc["origen"]), "titulo": String(gt["titulo"]), "texto": String(gt["texto"]), "efectos": efs})
 		return {"ok": true, "gana": true, "res": res}
-	e.decisiones["evt_vit_sede_carpeta"] = 1 if String(carpeta.get("recintos", "")) == "nuevo" else 0  # el elefante blanco recuerda los recintos nuevos
 	var parte := float(sc["cobro_al_resultado"])
 	e.pendientes.append({"tipo": "evento", "semana": res, "origen": String(sc["origen"]), "evento": String(sc["gana"])})
 	e.pendientes.append({"tipo": "efecto", "semana": res, "origen": String(sc["origen"]), "texto": String(sc["textos"]["primera_parte"]),
