@@ -76,7 +76,7 @@ static func emergencias(m: MotorTurno) -> Dictionary:
 
 
 static func resumen(m: MotorTurno) -> Dictionary:
-	## Ejes del periodo recién cerrado (o en curso), con números y nombres para el relato. Campos numéricos: aprobacion, fiscal, cohesion,
+	## Ejes del periodo recién cerrado (o en curso), con números y nombres para el relato. Campos numéricos: aprobacion, fiscal, ahorro (caja más FEES), cohesion,
 	## capital, crecimiento (valor menos media), legado, promesas, promesas_cumplidas, leyes, rechazos, rechazo_frac, obras, lineas_metro,
 	## empresas, escandalos, escandalos_ano, crisis, crisis_ano (emergencias), rupturas, renuncias, traiciones, region_alta, region_baja,
 	## region_dif, margen_voto, voto, semanas, mandatos, caidas_previas, puntaje, puntaje_carrera. Textos: motivo, tramo, tramo_nombre, dificultad, region, region_fria, nivel_carrera.
@@ -107,6 +107,7 @@ static func resumen(m: MotorTurno) -> Dictionary:
 	r["motivo"] = motivo
 	r["aprobacion"] = e.ind("aprobacion")
 	r["fiscal"] = e.ind("fiscal")
+	r["ahorro"] = r["fiscal"] + float((e.extra.get("fees", {}) as Dictionary).get("monto", 0.0))  # caja más el FEES (logros de ahorro; la regla de ahorro traspasa la caja sobre 28 al fondo)
 	r["cohesion"] = e.ind("cohesion")
 	r["capital"] = e.ind("capital")
 	var vals: Dictionary = e.economia.get("valores", {})  # se lee sin completar el estado económico (MotorEconomia.valor lo crearía)

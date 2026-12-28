@@ -2881,3 +2881,12 @@ Revisión, segunda mejora de la tercera evaluación («difícil castiga demasiad
 - **Por qué esas palancas:** los gobiernos que caían tenían menos capital (21,8 frente a 30), el doble de crisis de gabinete y de renuncias, y aprobaban menos leyes. Bajar solo las crisis o solo los choques dejaba al legislador en 6 a 8 caídas; lo movió el Congreso menos duro junto con el capital.
 - **Difícil sigue siendo más difícil que normal** en aprobación media para los ocho estilos, pero para los estilos que usan todo la distancia queda corta: «sistemas» 66,7 contra 68,9, experto 64,1 contra 67,9. Lo vuelve a mirar la cuarta medición.
 - **Archivos generados:** cambia `muestras/partida_anio3.json`; las huellas de oro (normal) no cambian. Ningún tope cambió.
+
+## Logros de ahorro alcanzables (rama `r33-logros-caja`, 28-dic-2026)
+
+**Origen:** repaso de los finales del mandato (28-dic): «Planilla impecable», «La cuadratura del círculo» y «Caja de acero» pedían caja fiscal sobre 70 u 85, y la regla de ahorro (`exigencia › fiscal › ahorro`, sin tocar) traspasa al FEES parte de la caja sobre 28. Sin unir: Mario decide.
+
+- **Lo que se midió** (main 1ad156c, 20 semillas × 7 estilos de bots, 97 mandatos completos): la caja final no pasó de 33 (mediana 22,5), así que nadie los lograba. La caja más el FEES sí varía: mediana 27,6, percentil 90 62,5, máximo 136.
+- **Cambio:** los tres piden `ahorro_min` sobre `ahorro` = caja fiscal más el saldo del FEES al cierre (`Desenlaces.resumen`). Un gobierno parte con unos 84 de ahorro (caja 65 y FEES 18-19), así que «Caja de acero» pide 100: dejar más de lo que recibiste. Los otros dos siguen en 70 con su segunda condición (5 escándalos o menos; aprobación 60 %). Textos en español e inglés.
+- **Resultado con los mismos bots:** planilla 2, cuadratura 3 y caja de acero 1 de 97 mandatos (antes 0, 0 y 0). Siguen siendo logros raros, pero se pueden lograr.
+- **Prueba:** `tests/test_logros_ahorro.gd` (8 fallos con la versión anterior): resumen trae `ahorro`, se logran con caja baja y FEES grande y no sin el FEES, ningún logro pide una caja muy sobre el umbral de la regla de ahorro, y «Caja de acero» pide más que el ahorro inicial. `logros_carrera` está en `SOLO_PRESENTACION`: no cambian la huella, el oro ni la muestra.

@@ -257,11 +257,11 @@
   "logros": {
     "planilla_impecable": {
       "nombre": "Planilla impecable",
-      "texto": "Termina con la caja sobre {fiscal_min} y {escandalos_max} escándalos o menos."
+      "texto": "Termina con la caja fiscal y el FEES sumando sobre {ahorro_min} y {escandalos_max} escándalos o menos."
     },
     "caja_de_acero": {
       "nombre": "Caja de acero",
-      "texto": "Termina un mandato con la caja fiscal sobre {fiscal_min}."
+      "texto": "Termina un mandato con la caja fiscal y el FEES sumando sobre {ahorro_min}."
     },
     "idolo": {
       "nombre": "Ídolo de multitudes",
@@ -269,7 +269,7 @@
     },
     "cuadratura_del_circulo": {
       "nombre": "La cuadratura del círculo",
-      "texto": "Termina con la caja sobre {fiscal_min} y la aprobación sobre {aprobacion_min} %."
+      "texto": "Termina con la caja fiscal y el FEES sumando sobre {ahorro_min} y la aprobación sobre {aprobacion_min} %."
     },
     "palabra_de_honor": {
       "nombre": "Palabra de honor",
