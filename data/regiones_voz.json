@@ -2163,6 +2163,7 @@
   },
   "cargo_gobernador": "Gobernador regional de {region}",
   "cargo_gobernadora": "Gobernadora regional de {region}",
+  "cargo_antes": [{"hasta": "2021-07-13", "gobernador": "Intendente de {region}", "gobernadora": "Intendenta de {region}", "fuente_hasta": "gobernadores_asumen_2021", "nota": "Hasta el 13-jul-2021 la región la encabezaba un intendente nombrado por el Presidente; el 14-jul-2021 asumieron los primeros gobernadores regionales electos (Ley 21.073)."}],
   "cargo_alcalde": "Alcalde de {comuna}",
   "cargo_alcaldesa": "Alcaldesa de {comuna}",
   "pedido": {

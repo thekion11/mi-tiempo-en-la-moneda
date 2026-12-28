@@ -154,6 +154,10 @@
 - `ambicion(nivel: String) -> Dictionary` — §R13: ambición de las promesas que vienen (AmbicionPromesas). Entrada «ext» del módulo «cmpd».
 - `reproducir(ent: Dictionary) -> void` — Rehace una decisión de campaña (o la ambición de las promesas) al cargar el historial.
 
+## `CargoRegional` (`sim/cargo_regional.gd`)
+
+- `static gobernador(textos: Dictionary, fem: bool, fecha: String) -> String` — «Gobernador regional de {region}» o el cargo de antes que rija en `fecha` (ISO).
+
 ## `CarreraAdp` (`sim/carrera_adp.gd`)
 
 - `static servicio(v: CarreraVida, id: String) -> Dictionary` — Ficha de un servicio del catálogo ({} si no existe).

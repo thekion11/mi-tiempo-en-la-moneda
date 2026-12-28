@@ -48,7 +48,7 @@ func ficha(id: String) -> Dictionary:
 	var rol := ""
 	var lug := ""
 	if k[0] == "g":
-		rol = contraer(String(tx["cargo_gobernadora" if fem else "cargo_gobernador"]).replace("{region}", String(v.datos["regiones"][v.ids[k[1]]]["cargo_de"])))
+		rol = contraer(CargoRegional.gobernador(tx, fem, Time.get_date_string_from_unix_time((_ref.get_ref() as MotorTurno).mod.ley_presupuestos.dia_semana())).replace("{region}", String(v.datos["regiones"][v.ids[k[1]]]["cargo_de"])))
 		lug = lugar(k[1])
 	else:
 		var ag := (_ref.get_ref() as MotorTurno).mod.agendas.personaje(id)
