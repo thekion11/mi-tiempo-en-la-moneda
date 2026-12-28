@@ -188,6 +188,15 @@ func _en_fila(p: PantallaLinea) -> void:
 	p._elegir_linea("P2")
 	p._elegir_linea("")
 	_check(p.mapa.est.is_empty(), "un trazado borrado no revive")
+	p.mapa.restaurar(tenia, Vector2.INF)  # se nombra la última, se quita, se sale y se vuelve: la que se ponga después no hereda su nombre
+	p.nombrar(tenia.size() - 1, "Mi Barrio")
+	p.mapa.quitar()
+	p._guardar_borrador()
+	var otra := PantallaLinea.crear(p.motor)
+	root.add_child(otra)
+	otra.mapa.poner(Vector2(.30, .75))
+	_check(otra.mapa.est.size() == tenia.size() and not (otra.nombres_finales()["estaciones"] as Array).has("Mi Barrio"), "el nombre de una estación quitada pasa a otra al salir y volver")
+	otra.free()
 	p.mapa.restaurar(PackedVector2Array([m.red(p.l.propias())["est"][0]["p"], Vector2(.2, .7), Vector2(.23, .7)]), Vector2.INF)
 	for x in [["Hernando de Magallanes", "Hernando de Magallanes"], ["Universidad de Santiago", "Universidad de Santiago"], ["Presidente Pedro Aguirre Cerda", "Pedro Aguirre Cerda"], ["Departamental Poniente", "Departamental Poniente"], ["San José de la Estrella Oriente", "Estrella Oriente"]]:
 		_check(NombrarLinea._en_letrero(x[0]) == x[1], "el nombre «%s» no se corta mal (%s)" % [x[0], NombrarLinea._en_letrero(x[0])])

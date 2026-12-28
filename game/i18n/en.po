@@ -19349,6 +19349,12 @@ msgstr "decision with money"
 msgid "decisiones con plata"
 msgstr "decisions with money"
 
+msgid "inaugurada"
+msgstr "opened"
+
+msgid "inauguradas"
+msgstr "opened"
+
 msgid "obras inauguradas"
 msgstr "works opened"
 

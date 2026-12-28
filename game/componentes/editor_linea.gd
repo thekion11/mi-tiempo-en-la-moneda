@@ -31,7 +31,7 @@ var ver_zonas := true
 var _arrastre := -1
 var _antes := PackedVector2Array()
 var _historial: Array[Array] = []  # [estaciones, punta, números] antes de cada cambio
-var _otro_id := 1
+static var _otro_id := 1  # no vuelve atrás al reabrir la pantalla: un número nunca pasa a otra estación
 var _existentes: Array = []
 var _calor: ImageTexture
 var _aviso: Label
