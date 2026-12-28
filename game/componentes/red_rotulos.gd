@@ -90,7 +90,7 @@ static func distancia(p: Vector2, caja: Rect2) -> float:
 
 
 func resolver(f: Font, pedidos: Array) -> Array:
-	## `pedidos`: [{p, n (nombre), letra, omitir (cuánto cuesta no ponerlo)}]. Devuelve, en el mismo orden, {} si se omite o
+	## `pedidos`: [{p, n (nombre), letra, omitir (cuánto cuesta no ponerlo), entero (opcional: nunca se acorta)}]. Devuelve, en el mismo orden, {} si se omite o
 	## {caja, texto, letra, guia (¿apartado de su estación?)}.
 	var opciones: Array = pedidos.map(func(x: Dictionary) -> Array: return _opciones(f, x))
 	var res: Array = []
@@ -147,7 +147,7 @@ func _opciones(f: Font, x: Dictionary) -> Array:
 	var nombre := String(x["n"])
 	var letra := int(x["letra"])
 	var formas: Array = [[nombre, letra, 0.0], [nombre, letra - 1, PESO_CHICA]]
-	if nombre.length() > LARGO + 1:
+	if nombre.length() > LARGO + 1 and not bool(x.get("entero", false)):
 		formas.append([nombre.left(LARGO).strip_edges() + "…", letra - 1, PESO_CORTADO])
 	var a := 7.5 * e
 	var res: Array = []
@@ -156,7 +156,7 @@ func _opciones(f: Font, x: Dictionary) -> Array:
 		var h := float(fo[1]) * 1.3
 		_medir(fo, x, _cerca(a, w, h), Vector2(w, h), a, res)
 		if float(x["omitir"]) > 100.0 and _buenos(res) < BASTAN:  # las tuyas también pueden quedar apartadas, con guía
-			_medir(fo, x, _apartados(a, w, h), Vector2(w, h), a, res)
+			_medir(fo, x, _apartados(a, w, h, bool(x.get("entero", false))), Vector2(w, h), a, res)
 		if _buenos(res) >= BASTAN:
 			break
 	res.sort_custom(func(u: Dictionary, v: Dictionary) -> bool: return float(u["costo"]) < float(v["costo"]))
@@ -186,9 +186,9 @@ static func _cerca(a: float, w: float, h: float) -> Array[Vector2]:
 			Vector2(-w * 0.5, -h - a), Vector2(-w * 0.5, a), Vector2(-w * 0.2, -h - a), Vector2(-w * 0.8, -h - a), Vector2(-w * 0.2, a), Vector2(-w * 0.8, a)]
 
 
-static func _apartados(a: float, w: float, h: float) -> Array[Vector2]:
+static func _apartados(a: float, w: float, h: float, mas: bool = false) -> Array[Vector2]:
 	var res: Array[Vector2] = []
-	for radio in [2.4, 3.8, 5.4, 7.6, 10.5]:
+	for radio in [2.4, 3.8, 5.4, 7.6, 10.5] + ([13.5, 17.0, 21.0] if mas else []):
 		for q in range(12):
 			var u := Vector2.from_angle(float(q) * TAU / 12.0)
 			res.append(u * a * float(radio) + Vector2(-w if u.x < -0.3 else (0.0 if u.x > 0.3 else -w * 0.5), -h if u.y < -0.3 else (0.0 if u.y > 0.3 else -h * 0.5)))
