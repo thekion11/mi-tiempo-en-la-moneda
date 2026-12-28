@@ -1391,6 +1391,7 @@
 - `resuelto_solo() -> Dictionary` — El que esta semana resolvió el equipo porque no respondiste: {id, lin, s, datos}, o {}.
 - `de_linea(lin: String) -> Dictionary` — Lo que pasó en la obra de esa línea: {total, semanas, marcas: [{id, est: índice de la estación, texto (sin traducir), abierta}]}.
 - `amanecer() -> void` — Cada semana de gobierno: se celebra lo que conservaron las estaciones que abren, el equipo resuelve lo que no respondiste y, si toca, llega un
+- `static region_barrio(_m: MotorTurno, prop: String) -> String` — La región del barrio que opina: las estaciones del tren a Valparaíso que se ven están en Santiago.
 - `prever(k: int) -> Dictionary` — Lo que implica la opción `k`: {puede, razon, caja (puntos, negativo = gasto), semanas (que se detiene), prob_mal (0 a 1; -1 si no hay azar),
 - `decidir(k: int) -> Dictionary` — Tu respuesta al imprevisto abierto: {ok, bien, texto, ap, caja, semanas, marca: lo que conserva la estación, sin traducir, o ""} o {ok: false, razon}.
 - `reproducir(ent: Dictionary) -> void` — Replay de una respuesta.

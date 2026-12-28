@@ -178,7 +178,7 @@ func _llega(_m: MotorTurno, s: Dictionary, ob: Dictionary, lin: String, av: floa
 	return true
 
 
-static func _region(_m: MotorTurno, prop: String) -> String:
+static func region_barrio(_m: MotorTurno, prop: String) -> String:
 	## La región del barrio que opina: las estaciones del tren a Valparaíso que se ven están en Santiago.
 	return String((_m.catalogo_leyes["imprevistos_obra"]["region_obra"] as Dictionary).get(prop, RedMetro.region(_m, prop)))
 
@@ -189,7 +189,7 @@ func _marcas(_m: MotorTurno, s: Dictionary) -> void:
 		if int(x["v"]) == 1 and _m.mod.metro.funciona(String(x["lin"])) and _m.mod.metro.estaciones_abiertas(String(x["lin"])) > int(x["est"]):
 			x["v"] = 2
 			_m.fx.causa_en_curso = String(cfg()["reglas"]["texto_marca"])
-			_m.fx.aplicar_efecto({"ind": "aprobacion", "delta": float(cfg()["reglas"]["marca_ap"])}, 1.0, _region(_m, String(_linea(_m, String(x["lin"])).get("prop", ""))))
+			_m.fx.aplicar_efecto({"ind": "aprobacion", "delta": float(cfg()["reglas"]["marca_ap"])}, 1.0, region_barrio(_m, String(_linea(_m, String(x["lin"])).get("prop", ""))))
 			_m.fx.causa_en_curso = ""
 			_m.estado.registrar_accion("imprevisto", {"fase": "marca", "id": x["id"], "lin": x["lin"], "est": x["est"]}, true)
 
@@ -263,7 +263,7 @@ func _cerrar(_m: MotorTurno, s: Dictionary, k: int) -> Dictionary:
 	if caja != 0.0:
 		_m.fx.aplicar_efecto({"ind": "fiscal", "delta": caja}, 1.0, "")
 	if ap != 0.0:
-		_m.fx.aplicar_efecto({"ind": "aprobacion", "delta": ap / (_m.fx.rendimiento() if ap > 0.0 else 1.0)}, 1.0, _region(_m, String(a["linea"]["prop"])))
+		_m.fx.aplicar_efecto({"ind": "aprobacion", "delta": ap / (_m.fx.rendimiento() if ap > 0.0 else 1.0)}, 1.0, region_barrio(_m, String(a["linea"]["prop"])))
 	_m.fx.causa_en_curso = ""
 	_m.estado.registrar_accion("imprevisto", {"fase": "cierra", "id": a["id"], "lin": a["lin"], "op": k, "bien": bien}, true)
 	return {"ok": true, "bien": bien, "texto": texto, "ap": ap, "caja": caja, "semanas": semanas, "marca": marca}

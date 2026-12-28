@@ -82,7 +82,7 @@ func _domina(ops: Array) -> bool:
 
 func _reparto(casos: Dictionary) -> void:
 	## Esperar, pagar y arriesgarse convienen cada una en varias situaciones, según cuánto valga la caja para quien juega. Una semana de atraso
-	## vale unos 0,07 puntos de aprobación (medido en una línea de Metro con 208 semanas por delante, 28-dic-2026) y una marca, 1.
+	## vale entre 0,03 (tranvía) y 0,06 (Metro) puntos de aprobación, medido el 28-dic-2026 con 208 semanas por delante, y una marca, 1.
 	var veces := {"espera": {}, "paga": {}, "arriesga": {}}
 	for caja: float in [0.0, 0.5, 1.0, 1.5]:
 		for id: String in casos:
@@ -92,7 +92,7 @@ func _reparto(casos: Dictionary) -> void:
 			for k in range(ops.size()):
 				var o: Dictionary = ops[k]
 				var mal := float(o.get("prob_mal", 0.0))
-				var v := lerpf(float(o["ap"]) * 0.6 - 0.07 * float(o["semanas"]), float(o.get("ap_mal", 0.0)) - 0.07 * float(o.get("semanas_mal", 0)), mal) + caja * float(o.get("caja", 0.0)) + (1.0 if o.has("marca") else 0.0)
+				var v := lerpf(float(o["ap"]) * 0.6 - 0.05 * float(o["semanas"]), float(o.get("ap_mal", 0.0)) - 0.05 * float(o.get("semanas_mal", 0)), mal) + caja * float(o.get("caja", 0.0)) + (1.0 if o.has("marca") else 0.0)
 				if v > mejor:
 					mejor = v
 					cual = "espera" if k == int(casos[id]["calma"]) else ("paga" if float(o.get("caja", 0.0)) < 0.0 else "arriesga")
@@ -107,10 +107,10 @@ func _promesas(d: Dictionary) -> void:
 	var im := m.mod.imprevistos
 	var ob: Dictionary = m.estado.obras_en_curso[0]
 	m.estado.indicadores["fiscal"] = 50.0
-	for x: Array in [[1300, 14, -1.5], [780, 8, -0.9], [100, 8, -0.9], [2600, 17, -1.8]]:
+	for x: Array in [[1300, 14, -1.5, 18], [780, 8, -0.9, 11], [100, 8, -0.9, 11], [2600, 17, -1.8, 22]]:
 		ob["dias_totales"] = x[0]
 		_forzar(m, "vasijas")
-		_check(int(im.prever(0)["semanas"]) == int(x[1]) and is_equal_approx(float(im.prever(1)["caja"]), float(x[2])), "una obra de %d días se detiene %d semanas (%s)" % [x[0], x[1], im.prever(0)["semanas"]])
+		_check(int(im.prever(0)["semanas"]) == int(x[1]) and is_equal_approx(float(im.prever(1)["caja"]), float(x[2])) and int(im.prever(2)["semanas_mal"]) == int(x[3]), "una obra de %d días se detiene %d semanas (%s)" % [x[0], x[1], im.prever(0)["semanas"]])
 	ob["dias_totales"] = 1300
 	var malas := 0
 	for i in range(400):  # vasijas, salida 2: 22 % de que salga mal
@@ -120,7 +120,14 @@ func _promesas(d: Dictionary) -> void:
 		_forzar(m, "vasijas")
 		malas += 0 if bool(im.decidir(2)["bien"]) else 1
 	_check(malas > 60 and malas < 116, "sale mal más o menos lo que anuncia (%d de 400, se anuncian 88)" % malas)
+	malas = 0
+	m.estado.semilla = 77
 	m.estado.ciclo = 1
+	for i in range(200):  # en la misma obra, cada imprevisto tiene su propia suerte
+		m.estado.turno_actual = i
+		_forzar(m, "vasijas")
+		malas += 0 if bool(im.decidir(2)["bien"]) else 1
+	_check(malas > 22 and malas < 66, "en la misma obra no sale siempre igual (%d de 200, se anuncian 44)" % malas)
 	m.estado.turno_actual = 20
 	_forzar(m, "vasijas")
 	var nota := PanelImprevisto.crear(m, func(_t: String) -> void: pass) as PanelImprevisto
