@@ -1,0 +1,146 @@
+extends SceneTree
+## Textos que sim/ arma en español con cifras, vistos en inglés (repaso 28-dic-2026): los avisos del plebiscito, el Corrector de la caja
+## fiscal, los hitos del mandato, la cola del medidor en las opciones de un evento de época, la economía de la época y tres cifras de la
+## interfaz. sim/ los guarda o devuelve en español y así deben quedar (guardado, huella y Desafío no dependen del idioma): la pantalla los
+## traduce (game/frases_sim.gd, game/componentes/economia_epoca_texto.gd) y pone las cifras con punto decimal. Aquí la misma partida se juega
+## en español y en inglés: el estado y la huella son idénticos, lo que se muestra en inglés no trae español ni coma decimal entre dígitos, y
+## en español la pantalla queda tal cual.
+
+var _fallos := 0
+var _coma := RegEx.create_from_string("\\d,\\d")
+
+
+func _check(c: bool, msg: String) -> void:
+	if not c:
+		_fallos += 1
+		print("FALLO TEXTOS_INGLES: ", msg)
+
+
+func _init() -> void:
+	_correr.call_deferred()  # con Idioma.aplicar("en") dentro de _init, Godot aborta al salir (código 134)
+
+
+func _correr() -> void:
+	Tutorial.ruta = "user://preferencias_textos_ingles.json"
+	var datos := Datos.cargar_todo()
+	IdiomaDatos.al_cargar_datos(datos)
+	Idioma.aplicar("es")
+	var es := _partida(datos)
+	Idioma.aplicar("en")
+	var en := _partida(datos)
+	Idioma.aplicar("es")
+	for k in ["huella", "guardado", "sim_pleb", "sim_fiscal", "sim_hitos", "esc_aylwin", "esc_allende"]:
+		_check(es[k] == en[k], "«%s» no depende del idioma" % k)
+	_check(String(es["huella"]).length() > 8, "hay huella")
+	_espanol(es)
+	_ingles(en)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(Tutorial.ruta))
+	print("test_textos_ingles_pantalla: %s" % ("OK" if _fallos == 0 else "%d fallos" % _fallos))
+	quit(1 if _fallos > 0 else 0)
+
+
+func _partida(datos: Dictionary) -> Dictionary:
+	## La misma partida corta (plebiscito, caja fiscal sin fondos, elección) y los mismos escenarios de época; lo que guarda sim/ y lo que
+	## muestra la pantalla en el idioma actual.
+	var m := AyudaV2.gobierno(datos, 35)
+	var e := m.estado
+	var carta: Dictionary = (datos["cartas"] as Array).filter(func(c: Dictionary) -> bool: return c["requisitos"]["ley"] == "reforma_constitucional" and String(c.get("categoria", "")) not in ["", "oposicion"])[0]
+	var cid := String(carta["id"])
+	m.agenda.abrir(carta, 1.0, "", "simple", false)
+	e.cartas_ejecutadas[cid] = true
+	e.indicadores["capital"] = 60.0
+	m.mod.plebiscito.convocar("reforma", cid)
+	var pleb: Array = []
+	var n := 0
+	while m.mod.plebiscito.en_campana() and n < 30:
+		m.fx.delta_aprobacion(62.0 - e.ind("aprobacion"), "")
+		for ev in m.terminar_turno():
+			if String(ev["id"]).begins_with("pleb_"):
+				pleb.append(ev.duplicate())
+		n += 1
+	var r: Dictionary = {}
+	for c in datos["cartas"]:  # una carta con costo fiscal: la caja alcanza para la versión viable (r) y no alcanza (r2)
+		var cf := MotorLegal.costo_fiscal(c["efectos"])
+		if cf >= 4.0:
+			e.indicadores["fiscal"] = cf * 0.55 + 0.25
+			r = m.legal.presupuesto_carta(c, e)
+			e.indicadores["fiscal"] = cf * 0.05 + 0.15
+			r["corto"] = m.legal.presupuesto_carta(c, e)
+			break
+	e.registrar_accion("eleccion_presidencial", {"voto_final": 52.34, "electo": true, "balotaje": false})
+	e.registrar_accion("eleccion_presidencial", {"voto_final": 38.6, "electo": false, "balotaje": true})
+	e.registrar_accion("eleccion_presidencial", {"voto_final": 31.6, "electo": false, "balotaje": false})
+	var hitos := m.mandato.hitos(20)
+	var aylwin := Epoca.a_escenario(datos, Epoca.epoca_de("gob_aylwin_1990"), "gob_aylwin_1990")
+	var allende := Epoca.a_escenario(datos, Epoca.epoca_de("gob_allende_1970"), "gob_allende_1970")
+	var opciones: Array[String] = []
+	for ev in allende["eventos"]:
+		for o in ev.get("opciones", []):
+			if String(o["texto"]).contains("(Polarización "):
+				opciones.append(String(o["texto"]))
+	var out := {"huella": e.calcular_huella(), "guardado": e.exportar_json(), "sim_pleb": JSON.stringify(pleb), "sim_fiscal": JSON.stringify(r),
+		"sim_hitos": JSON.stringify(hitos), "esc_aylwin": JSON.stringify(aylwin), "esc_allende": JSON.stringify(allende)}
+	m.cerrar()
+	# lo que muestra la pantalla, por los mismos caminos que la interfaz
+	var vistos: Array[String] = []
+	for ev in pleb:
+		vistos.append(Idioma.t(String(ev["titulo"])))  # hoja del evento y titulares (OverlaysDia, Noticiero)
+		vistos.append(TextosEvento.descripcion(ev))
+	out["pleb"] = vistos
+	out["cinta"] = Noticiero.cinta_de(pleb)
+	out["fiscal"] = Razones.texto(r)
+	out["fiscal_corto"] = Razones.texto(r["corto"])
+	out["hitos"] = hitos.map(func(h: Dictionary) -> String: return Idioma.t(String(h["texto"])))  # PantallaFin
+	out["opciones"] = opciones.map(func(t: String) -> String: return Idioma.t(t))  # CartaOpcion, OverlaysDia
+	out["opciones_es"] = opciones
+	out["economia"] = Idioma.t("La economía de la época: %s") % EconomiaEpocaTexto.texto(String(aylwin["economia"]["contexto"]))  # HojasGestion
+	out["economia_es"] = String(aylwin["economia"]["contexto"])
+	out["ui"] = [PanelEquipo._num(0.25), PanelEquipo._num(-1.5), PanelCambioGabinete._num(2.5), FichaEscenario.texto(aylwin, datos)]
+	return out
+
+
+func _espanol(es: Dictionary) -> void:
+	## En español la pantalla muestra lo que escribió sim/, byte a byte.
+	var pleb: Array = JSON.parse_string(String(es["sim_pleb"]))
+	_check(not pleb.is_empty(), "el plebiscito publica avisos")
+	for i in pleb.size():
+		_check(es["pleb"][i * 2] == String(pleb[i]["titulo"]) and es["pleb"][i * 2 + 1] == String(pleb[i]["descripcion"]), "en español el aviso queda igual: %s" % pleb[i]["titulo"])
+	_check((es["pleb"] as Array).any(func(t: String) -> bool: return t.begins_with("Gana el ")), "hay resultado del plebiscito")
+	_check((es["pleb"] as Array).any(func(t: String) -> bool: return _coma.search(t) != null and t.contains("el Sí obtiene")), "en español el resultado lleva coma decimal")
+	_check(String(es["fiscal"]).begins_with("La caja fiscal tiene ") and String(es["fiscal"]).contains("Te propongo una versión viable"), "Corrector en español: %s" % es["fiscal"])
+	_check(not String(es["fiscal_corto"]).contains("Te propongo") and String(es["fiscal_corto"]).ends_with("espera a que la caja se recupere."), "Corrector sin versión viable: %s" % es["fiscal_corto"])
+	_check((es["hitos"] as Array).has("Ganaste la elección con 52,3 % de apoyo.") and (es["hitos"] as Array).has("Pasaste a segunda vuelta con 38,6 %.") and (es["hitos"] as Array).has("Perdiste la elección con 31,6 % de apoyo."), "hitos en español: %s" % str(es["hitos"]))
+	_check(es["opciones"] == es["opciones_es"] and (es["opciones"] as Array).size() > 5, "opciones de época en español, tal cual (%d)" % (es["opciones"] as Array).size())
+	_check(es["economia"] == "La economía de la época: " + String(es["economia_es"]) and String(es["economia_es"]).begins_with("Inflación de 1990: 26,0 %"), "economía de la época en español: %s" % es["economia"])
+	_check(es["ui"][0] == "+0,25" and es["ui"][1] == "−1,50" and es["ui"][2] == "+2,5" and String(es["ui"][3]).contains(" KB") and _coma.search(String(es["ui"][3]).get_slice(" KB", 0).right(6)) != null, "cifras de la interfaz en español: %s" % str((es["ui"] as Array).slice(0, 3)))
+
+
+func _ingles(en: Dictionary) -> void:
+	var todos: Array[String] = []
+	for k in ["pleb", "cinta", "hitos", "opciones"]:
+		for t in en[k]:
+			todos.append(String(t))
+	todos.append_array([String(en["fiscal"]), String(en["fiscal_corto"]), String(en["economia"]), String(en["ui"][0]), String(en["ui"][1]), String(en["ui"][2])])
+	for t in todos:
+		_check(_coma.search(t) == null, "sin coma decimal entre dígitos en inglés: %s" % t)
+		for palabra in [" el ", " la ", " de ", " con ", " Sí ", "Gana ", "Faltan ", "caja fiscal", "Ganaste", "Perdiste", "Polarización", "Inflación", "Exportaciones"]:
+			_check(not t.contains(palabra), "«%s» en un texto en inglés: %s" % [palabra.strip_edges(), t])
+	var pleb: Array = en["pleb"]
+	_check(pleb.any(func(t: String) -> bool: return t.begins_with("Yes wins: ") or t.begins_with("No wins: ")), "resultado del plebiscito en inglés: %s" % str(pleb))
+	_check(pleb.any(func(t: String) -> bool: return t.contains(": Yes gets ") and RegEx.create_from_string("Yes gets \\d+\\.\\d %\\.").search(t) != null), "porcentaje del Sí con punto decimal: %s" % str(pleb))
+	_check(pleb.any(func(t: String) -> bool: return t.begins_with("Plebiscite: Yes is at ")), "encuesta del plebiscito en inglés")
+	_check(pleb.any(func(t: String) -> bool: return t.contains(" weeks left until the vote on ")), "semanas para votar en inglés")
+	_check((en["cinta"] as Array).any(func(t: String) -> bool: return String(t).begins_with("Plebiscite: Yes is at ")), "la cinta del noticiero en inglés: %s" % str(en["cinta"]))
+	_check(String(en["fiscal"]).begins_with("The treasury has ") and String(en["fiscal"]).contains(" points and this action needs ") and String(en["fiscal"]).contains("I propose a viable version: ") and String(en["fiscal"]).ends_with("wait for the treasury to recover."), "Corrector en inglés: %s" % en["fiscal"])
+	_check(RegEx.create_from_string("^The treasury has \\d+(\\.\\d)? points and this action needs \\d+(\\.\\d)?\\.").search(String(en["fiscal_corto"])) != null and not String(en["fiscal_corto"]).contains("I propose"), "Corrector sin versión viable en inglés: %s" % en["fiscal_corto"])
+	var h: Array = en["hitos"]
+	_check(h.has("You won the election with 52.3 % support.") and h.has("You went to the runoff with 38.6 %.") and h.has("You lost the election with 31.6 % support."), "hitos en inglés: %s" % str(h))
+	var ops: Array = en["opciones"]
+	var traducidas := ops.filter(func(t: String) -> bool: return t.contains("(Polarization "))
+	_check(traducidas.size() == ops.size() and ops.size() > 5, "opciones de época con su cola en inglés: %d de %d (%s)" % [traducidas.size(), ops.size(), str(ops.filter(func(t: String) -> bool: return not t.contains("(Polarization ")).slice(0, 3))])
+	_check(ops.any(func(t: String) -> bool: return t.ends_with("(Polarization +10)")), "la cifra de la cola se conserva: %s" % str(ops.slice(0, 3)))
+	_check(String(en["economia"]).begins_with("The economy of the era: Inflation in 1990: 26.0 % (World Bank via FRED, annual average); the game represents it with its maximum, 15.0 %."), "economía de la época en inglés: %s" % en["economia"])
+	_check(String(en["economia"]).contains("Main exports: copper, fruit, pulp, fishmeal.") and String(en["economia"]).contains("The economic model was kept with fiscal prudence"), "exportaciones y hechos en inglés: %s" % en["economia"])
+	_check(en["ui"][0] == "+0.25" and en["ui"][1] == "−1.50" and en["ui"][2] == "+2.5", "cifras de la interfaz en inglés: %s" % str((en["ui"] as Array).slice(0, 3)))
+	var kb := String(en["ui"][3]).get_slice(" KB", 0).right(6)
+	_check(_coma.search(kb) == null and RegEx.create_from_string("\\d\\.\\d$").search(kb) != null, "tamaño del escenario con punto decimal: %s" % kb)

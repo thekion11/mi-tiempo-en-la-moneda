@@ -431,8 +431,8 @@ static func texto(r: Dictionary) -> String:
 		var n := int(r["semanas"])
 		t = Idioma.t("El Congreso lo rechazó. Puedes volver a presentarla en %d %s, o reingresar una versión reducida desde «Presentar un proyecto».") % [n, Idioma.t("semana" if n == 1 else "semanas")]
 	if String(r.get("razon", "")) == "fiscal_insuficiente" and r.has("mensaje"):  # el Corrector: cuánto hay, cuánto pide y qué hacer
-		t = "%s %s" % [String(r["mensaje"]), String(r.get("alternativa", t))]
-	var alt := String(r.get("alternativa", ""))  # la salida del Corrector se muestra siempre (#174), sin repetirla
+		t = "%s %s" % [Idioma.t(String(r["mensaje"])), Idioma.t(String(r.get("alternativa", t)))]  # sim/ lo arma en español: FrasesSim
+	var alt := Idioma.t(String(r.get("alternativa", "")))  # la salida del Corrector se muestra siempre (#174), sin repetirla
 	if alt != "" and not t.contains(alt):
 		t = "%s %s" % [t, alt]
 	return t

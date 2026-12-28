@@ -15,6 +15,7 @@ static var _cargados: Dictionary = {}  # idioma -> Translation registrada
 static var _presentacion: Dictionary = {}  # idioma -> {archivo: copia traducida} de los textos que sim/ arma con plantillas
 static var _datos: Dictionary = {}  # los datos de la partida (Main), para las plantillas de las cartas generadas
 static var _huecos: Dictionary = {}  # idioma -> TraduccionPlantillas (textos que sim/ arma llenando {marcas})
+static var _frases: Dictionary = {}  # idioma -> FrasesSim (frases que sim/ arma con cifras: plebiscito, hitos, caja fiscal, opciones de época)
 static var _ID := RegEx.create_from_string("^[A-Za-z0-9_\\-]+$")  # ids que sirven de paso «@id» en una ruta estable
 
 
@@ -45,6 +46,10 @@ static func cargar(idioma: String) -> void:
 	_cargados[idioma] = tr
 	_registrar_plantillas(tr, plantillas)
 	TranslationServer.add_translation(tr)
+	var frases := FrasesSim.new()
+	frases.locale = idioma
+	_frases[idioma] = frases
+	TranslationServer.add_translation(frases)  # después de la exacta y antes de las plantillas de datos: sus frases son más precisas
 	TranslationServer.add_translation(huecos)  # después de la exacta: solo se consulta cuando el texto no está tal cual
 	var arbol := Engine.get_main_loop() as SceneTree
 	if arbol != null and not arbol.root.tree_exiting.is_connected(soltar):  # al cerrar, antes de que Godot libere los scripts
@@ -57,6 +62,9 @@ static func soltar() -> void:
 	for h: TraduccionPlantillas in _huecos.values():
 		TranslationServer.remove_translation(h)
 	_huecos.clear()
+	for f: FrasesSim in _frases.values():
+		TranslationServer.remove_translation(f)
+	_frases.clear()
 	for idioma in _cargados.keys():
 		TranslationServer.remove_translation(_cargados[idioma])
 	_cargados.clear()

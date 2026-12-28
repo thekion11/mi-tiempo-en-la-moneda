@@ -20943,3 +20943,79 @@ msgstr "%s will open on %s."
 
 msgid "%s · abre el %s"
 msgstr "%s · opens on %s"
+
+#: game/frases_sim.gd:15
+msgid "Gana el Sí: %s"
+msgstr "Yes wins: %s"
+
+#: game/frases_sim.gd:16
+msgid "Gana el No: %s"
+msgstr "No wins: %s"
+
+#: game/frases_sim.gd:17
+msgid "%s: el Sí obtiene %s %%. %s"
+msgstr "%s: Yes gets %s %%. %s"
+
+#: game/frases_sim.gd:18
+msgid "Plebiscito: el Sí marca %s %% en las encuestas"
+msgstr "Plebiscite: Yes is at %s %% in the polls"
+
+#: game/frases_sim.gd:19
+msgid "Faltan %d semanas para votar %s. Puedes hacer una acción de campaña por semana en el Congreso."
+msgstr "%d weeks left until the vote on %s. You can take one campaign action per week in Congress."
+
+#: game/frases_sim.gd:20
+msgid "La caja fiscal tiene %s puntos y esta acción pide %s."
+msgstr "The treasury has %s points and this action needs %s."
+
+#: game/frases_sim.gd:21
+msgid "La caja fiscal tiene %s puntos y esta acción pide %s. Te propongo una versión viable: el %d %% de la carta, lo que la caja alcanza a pagar."
+msgstr "The treasury has %s points and this action needs %s. I propose a viable version: %d %% of the card, what the treasury can pay for."
+
+#: game/frases_sim.gd:22
+msgid "Ganaste la elección con %s %% de apoyo."
+msgstr "You won the election with %s %% support."
+
+#: game/frases_sim.gd:23
+msgid "Pasaste a segunda vuelta con %s %%."
+msgstr "You went to the runoff with %s %%."
+
+#: game/frases_sim.gd:24
+msgid "Perdiste la elección con %s %% de apoyo."
+msgstr "You lost the election with %s %% support."
+
+#: game/frases_sim.gd:25
+msgid "Se inauguró: %s."
+msgstr "Inaugurated: %s."
+
+#: game/frases_sim.gd:29
+msgid "Se promulga como reforma constitucional."
+msgstr "It is enacted as a constitutional reform."
+
+#: game/frases_sim.gd:30
+msgid "La ley vuelve al Congreso con el impulso de las urnas."
+msgstr "The bill goes back to Congress with the momentum of the ballot box."
+
+#: game/frases_sim.gd:31
+msgid "La medida se retira y tu capital político lo resiente."
+msgstr "The measure is withdrawn and your political capital suffers."
+
+#: game/frases_sim.gd:32
+msgid "Juega antes cartas sin costo fiscal o que recauden, o espera a que la caja se recupere."
+msgstr "First play cards with no fiscal cost or that raise revenue, or wait for the treasury to recover."
+
+#: game/frases_sim.gd:33
+msgid "Primera ley aprobada en el Congreso."
+msgstr "First law passed in Congress."
+
+#: game/frases_sim.gd:34
+msgid "Un partido aliado rompió con tu gobierno."
+msgstr "An allied party broke with your government."
+
+#: game/frases_sim.gd:35
+msgid "Escándalo ministerial."
+msgstr "Ministerial scandal."
+
+#: game/frases_sim.gd:36
+msgid "Cumpliste una meta interna."
+msgstr "You met an internal goal."
