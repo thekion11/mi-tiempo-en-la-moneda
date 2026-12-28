@@ -20,6 +20,7 @@ LUGARES = ["Plaza de Armas", "Cerro San Cristóbal", "Cerro Santa Lucía", "Esta
            "Costanera Center", "Parque Bicentenario", "Parque O'Higgins", "Estadio Nacional", "Plaza de Maipú", "Torre Entel",
            "Cementerio General", "Mall Plaza Vespucio", "Aeropuerto"]
 MIN_AREA = 110.0
+FIJOS = {"Aeropuerto": [0.0514, 0.0674]}  # Arturo Merino Benítez, 33°23'34"S 70°47'08"W; por nombre se tomaba otro punto, al sur de Maipú
 
 
 def metros(lon, lat):
@@ -84,7 +85,7 @@ def main():
     (ROOT / "data/geo/edificios_santiago.bin").write_bytes(bytes(datos))
     f = ROOT / "data/geo/urbano_real.json"
     d = json.loads(f.read_text(encoding="utf-8"))
-    d["lugares"] = [{"n": k, "p": v} for k, v in lugares.items()]
+    d["lugares"] = [{"n": k, "p": v} for k, v in {**lugares, **FIJOS}.items()]
     f.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"edificios {len(edif)} ({len(datos) // 1024} KB), lugares {len(lugares)}: {sorted(lugares)}")
 
