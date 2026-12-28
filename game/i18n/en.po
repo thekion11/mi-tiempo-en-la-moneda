@@ -20937,3 +20937,12 @@ msgstr "%s: left it undone."
 
 msgid "%s: salió mal y terminó en escándalo (baja tu aprobación y tu capital político)."
 msgstr "%s: it went wrong and ended in a scandal (your approval and political capital drop)."
+
+msgid "adelantada a %s"
+msgstr "brought forward to %s"
+
+msgid "%s abrirá el %s."
+msgstr "%s will open on %s."
+
+msgid "%s · abre el %s"
+msgstr "%s · opens on %s"
