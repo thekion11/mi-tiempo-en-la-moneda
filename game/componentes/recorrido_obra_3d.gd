@@ -20,7 +20,6 @@ const FOV := 58.0  # más abierto que el mapa del Comité (36): en pantalla vert
 const MIRA_DELANTE := 5.0  # unidades por delante del punto seguido que mira la cámara
 const ANCHO_TREN := 0.85  # el vehículo va dentro del ancho de su línea (el color de la línea asoma a los lados)
 const ALTO_ANDEN := 0.04  # el andén apenas sobre la línea: más alto, su aro tapaba los coches
-const COMBINA_JUNTA := 0.7  # hasta esta distancia (× _lod) la estación con que combina queda dentro de un solo aro
 const TREN_EN_VISTA := 0.06  # en la vista final el vehículo mide esta fracción del alto visible (a 0,12 en vertical se veía como una mancha)
 
 var titulo := ""
@@ -111,11 +110,10 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 		base.append(a)
 	var sep := (ANCHO_EXISTENTE + ANCHO_NUEVA) * grosor_final  # separada también de lejos, donde las líneas se ensanchan
 	var corr := RecorridoTrazado.separacion(base, otras, sep * 0.9, sep * 0.85)  # con el ancho de lejos: en la vista final no se tocan
-	corr = RecorridoTrazado.anclar(corr, base, RecorridoPasillo.combinaciones(linea.get("estaciones", []), previas).map(func(par: Array) -> Array: return [_pos(par[0]), _pos(par[1])]))
 	_camino.clear()
 	_largos.clear()
 	var acum := 0.0
-	var suave := RecorridoTrazado.redondear(base, corr, 6)  # codos redondeados (~80 m): el tren los sigue sin quedar en V
+	var suave := RecorridoTrazado.redondear(base, corr, 10)  # codos redondeados (~100 m): el tren los sigue sin quedar en V
 	for k in range(suave.size()):
 		var p := suave[k]
 		if k > 0:
@@ -282,13 +280,10 @@ func _estaciones_de(linea: Dictionary, previas: Array) -> void:
 		e["aro"] = aro_c.multimesh if e["comb"] else aro.multimesh
 		e["radio"] = 0.8 if e["comb"] else 0.62
 		e["rotulo"]["radio"] = ((1.02 if e["comb"] else 0.74) + float(e["extra"])) * _lod  # radio del aro en el mundo: la etiqueta se pone fuera de él
-		if e["comb"] and float(e["extra"]) > 0.05 and float(e["extra"]) * 2.0 <= COMBINA_JUNTA * _lod:  # la otra, al lado: un solo aro centrado en la nueva
-			e["radio"] = 0.8 + float(e["extra"]) * 2.0 / _lod
+		if e["comb"] and float(e["extra"]) > 0.05:  # aro centrado en la línea nueva y un pasillo angosto hasta la otra estación
 			e["rotulo"]["p"] = e["a"]
-			e["rotulo"]["radio"] = (e["radio"] + 0.22) * _lod
-		elif e["comb"] and float(e["extra"]) > 0.05:  # más lejos, píldora; su andén redondo sobra (quedaba encima, como un ocho)
-			e["radio"] = 0.0
-			e["pasillo"] = RecorridoPasillo.armar(self, Vector3(e["a"].x, e["a"].y + ALTO_ANDEN, e["a"].z), e["b"], 0.62 * _lod, 0.14 * _lod, 0.09)
+			e["rotulo"]["radio"] = 1.02 * _lod
+			e["pasillo"] = RecorridoPasillo.armar(self, Vector3(e["a"].x, e["a"].y + ALTO_ANDEN, e["a"].z), e["b"], 0.2 * _lod, 0.08 * _lod, 0.06)
 		e["alto"] = 0.09 if e["comb"] else 0.07  # bajos: el tren va siempre encima de su andén (antes el aro tapaba un coche)
 
 
@@ -371,7 +366,7 @@ func ir_a(t: float) -> void:
 		mm.set_instance_transform(i, tr)
 		var am: MultiMesh = e["aro"]
 		var ta := am.get_instance_transform(i)
-		var borde := 0.0 if e.has("pasillo") else (0.22 if bool(e["comb"]) else 0.12)
+		var borde := 0.22 if bool(e["comb"]) else 0.12
 		ta.basis = Basis().scaled(Vector3((radio + borde) * crece, float(e["alto"]) - 0.03, (radio + borde) * crece) * _lod if llego else Vector3.ONE * 0.0001)
 		am.set_instance_transform(i, ta)
 		e["rotulo"]["visible"] = llego and _t >= T_ENTRADA * 0.9  # sin nombre durante la bajada: cambiaba de forma y de lado

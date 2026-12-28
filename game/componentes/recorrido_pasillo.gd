@@ -29,21 +29,3 @@ static func sin_repetir(combina: Array) -> Array:
 			unicas.append(c)
 	return unicas
 
-
-static func combinaciones(estaciones: Array, previas: Array) -> Array:
-	## [estación nueva, la otra más cercana] de cada estación nueva que tiene otra (del Metro o de una línea del jugador) a menos de
-	## NombresEstacion.COMBINA_M.
-	var otras: Array = []
-	for e in UrbanoBase.datos().get("estaciones", []):
-		otras.append(e["p"])
-	for pv in previas:
-		otras.append_array(pv["linea"].get("estaciones", []))
-	var res: Array = []
-	for p in estaciones:
-		var mejor: Array = []
-		for o in otras:
-			if NombresEstacion.metros(p, o) < NombresEstacion.COMBINA_M and (mejor.is_empty() or NombresEstacion.metros(p, o) < NombresEstacion.metros(p, mejor)):
-				mejor = o
-		if not mejor.is_empty():
-			res.append([p, mejor])
-	return res
