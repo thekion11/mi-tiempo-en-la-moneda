@@ -20,7 +20,7 @@ LUGARES = ["Plaza de Armas", "Cerro San Cristóbal", "Cerro Santa Lucía", "Esta
            "Costanera Center", "Parque Bicentenario", "Parque O'Higgins", "Estadio Nacional", "Plaza de Maipú", "Torre Entel",
            "Cementerio General", "Mall Plaza Vespucio", "Aeropuerto"]
 MIN_AREA = 110.0
-FIJOS = {"Aeropuerto": [0.0514, 0.0674]}  # Arturo Merino Benítez, 33°23'34"S 70°47'08"W; por nombre se tomaba otro punto, al sur de Maipú
+FIJOS = {"Aeropuerto": [0.0507, 0.0684], "Estación Central": [0.4314, 0.3784]}  # por nombre se tomaban otros puntos (el aeropuerto, al sur de Maipú)
 
 
 def metros(lon, lat):

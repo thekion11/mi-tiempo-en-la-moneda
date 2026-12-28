@@ -25,11 +25,17 @@ static func crear(p: PantallaLinea) -> Control:
 		cuerpo.add_child(campo)
 	cuerpo.add_child(Tema.etiqueta("Estaciones, en orden", 12, Tema.TINTA, false, 700))
 	var sug := sugeridos(p)
+	var campos: Array[LineEdit] = []
 	for i in range(p.mapa.est.size()):
 		var lugar := p.mapa.est[i]
-		var c := Tema.campo("%d · %s" % [i + 1, sug[i]], 26, String(p.nombres.get(lugar, "")))
+		var c := Tema.campo("%d · %s" % [i + 1, sug[i]], 26, p.nombre_propio(lugar))
+		campos.append(c)
 		_claro(c)
-		c.text_changed.connect(func(t: String) -> void: p.nombres[lugar] = t)
+		c.text_changed.connect(func(t: String) -> void:
+			p.nombrar(lugar, t)
+			var nuevos := sugeridos(p)  # lo escrito ya no se le sugiere a otra
+			for k in range(campos.size()):
+				campos[k].placeholder_text = "%d · %s" % [k + 1, nuevos[k]])
 		cuerpo.add_child(c)
 	col.add_child(cuerpo)
 	return col
@@ -45,8 +51,8 @@ static func _claro(c: LineEdit) -> void:
 
 
 static func sugeridos(p: PantallaLinea) -> Array[String]:
-	## Nombre sugerido por estación: el de la existente si combina y, si no, el de un lugar cercano. Ninguno se repite en la línea ni es
-	## igual al de una estación real con la que no combina.
+	## Nombre sugerido por estación: el de la existente si combina y, si no, el de un lugar cercano. Ninguno se repite en la línea, con
+	## lo que ya escribió el jugador, ni con una estación real o de otra línea suya con la que no combina.
 	var sug := NombresEstacion.sugerir(LineasLibres._pares(p.mapa.est), true)
 	var primera := 0 if p.linea == "" else 1
 	var combina := {}
@@ -55,20 +61,24 @@ static func sugeridos(p: PantallaLinea) -> Array[String]:
 		if k >= 0 and k < sug.size() and String(p.mapa.combina[i]) != "":
 			sug[k] = String(p.mapa.combina[i])
 			combina[k] = true
-	var reales := {}
+	var ajenas := {}
 	for e in UrbanoBase.datos().get("estaciones", []):
-		reales[_en_letrero(String(e["n"]))] = true
+		ajenas[_en_letrero(String(e["n"]))] = true
 	var usados := {}
-	if p.linea != "":
-		for x in p.l.linea(p.linea)["nombres_estaciones"]:
-			usados[String(x)] = true
+	for ln in p.l.propias():
+		for parte in [ln] + (ln.get("ampliaciones", []) as Array):
+			for x in parte["nombres_estaciones"]:
+				(usados if String(ln["id"]) == p.linea else ajenas)[String(x)] = true
+	for q in p.mapa.est:
+		usados[p.nombre_propio(q)] = true
 	for k in range(sug.size()):
 		var entero := sug[k]
+		var sin_lugar := entero == Idioma.t("Estación %d") % (k + 1)  # sin nada cerca: se cuenta, no se numera dos veces
 		sug[k] = _en_letrero(entero)
-		var n := 2
-		while usados.has(sug[k]) or (reales.has(sug[k]) and not combina.has(k)):
-			sug[k] = "%s %d" % [_en_letrero(entero, 23), n]
+		var n := k + 1 if sin_lugar else 0
+		while usados.has(sug[k]) or (ajenas.has(sug[k]) and not combina.has(k)):
 			n += 1
+			sug[k] = Idioma.t("Estación %d") % n if sin_lugar else _en_letrero(entero, 23) + (" %d" % n if n > 1 else "")
 		usados[sug[k]] = true
 	return sug
 
@@ -81,7 +91,7 @@ static func _en_letrero(t: String, tope: int = 26) -> String:
 	while palabras.size() > 1 and " ".join(palabras).length() > tope:
 		palabras.remove_at(0)
 		quito = true
-	while quito and palabras.size() > 1 and palabras[0].to_lower() in ["de", "del", "la", "las", "los", "el", "y"]:
+	while quito and palabras.size() > 1 and palabras[0] in ["de", "del", "la", "las", "los", "el", "y"]:
 		palabras.remove_at(0)
 	return " ".join(palabras).left(tope)
 

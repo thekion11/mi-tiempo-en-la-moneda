@@ -130,6 +130,22 @@ func _repaso(m: MotorTurno, est: PackedVector2Array, nota: float) -> void:
 	_check(l.verificar({"modo": "metro", "est": cerro})["razon"] != "linea_cerro", "el metro sí, por debajo")
 	var recoleta := l.verificar({"modo": "buses", "est": PackedVector2Array([Vector2(.5487, .285), Vector2(.545, .25), Vector2(.54, .21), Vector2(.535, .17), Vector2(.53, .13)])})
 	_check(recoleta["razon"] != "linea_cerro", "por una avenida al pie del cerro sí se puede (%s)" % recoleta["razon"])
+	var cumbre := PackedVector2Array([Vector2(.5896, .2934), Vector2(.601, .2124), Vector2(.5828, .113)])
+	_check(l.verificar({"modo": "buses", "est": cumbre})["razon"] == "linea_cerro", "una estación arriba del cerro no abre el paso")
+	var chicas_calles := PackedVector2Array([Vector2(.8796, .7211), Vector2(.8947, .7082), Vector2(.9126, .7043), Vector2(.9407, .7014), Vector2(.9691, .7059)])
+	_check(l.verificar({"modo": "buses", "est": chicas_calles})["razon"] != "linea_cerro", "por una calle chica que sube la ladera sí se puede")
+	var an := l.mapa()
+	for k in range(12):  # probar otras variantes antes no cambia el recorrido: al rehacer la partida sale la misma línea
+		var va: String = ["metro", "viaducto", "tranvia", "tren", "buses", "buses"][k % 6]
+		var base := AyudaLineas.proponer(l, va, 6, k * 5)
+		an._tramos.clear()
+		var limpio: Dictionary = an.recorrido(base, va)
+		for j in range(1, base.size() - 1):
+			for d in [Vector2(.01, .012), Vector2(-.012, .008), Vector2(.008, -.014)]:
+				var otra := base.duplicate()
+				otra[j] = LineasLibres.ajustar(base[j] + d)
+				an.recorrido(otra, va)
+		_check(an.recorrido(base, va)["pts"] == limpio["pts"], "%s: el recorrido depende de lo que se probó antes" % va)
 	for k in range(6):  # el dibujo pasa por cada estación
 		var modo: String = ["metro", "viaducto", "tranvia", "tren", "buses", "tren"][k]
 		var a := l.estudiar({"modo": modo, "est": AyudaLineas.proponer(l, modo, 8, k * 9)})

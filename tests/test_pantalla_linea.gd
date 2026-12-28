@@ -104,6 +104,19 @@ func _sexta(m: MotorTurno) -> void:
 	_check(p.mapa.est == antes, "deshacer la devuelve")
 	_raton(p.mapa, p.mapa._px(antes[0]), p.mapa._px(antes[0]) + Vector2(-34, -12))
 	_check(p.mapa.est.size() == antes.size() and p.mapa.est[0] != antes[0] and p.mapa.est[1] == antes[1], "arrastrar mueve solo esa estación")
+	p.mapa.deshacer()
+	p.nombrar(antes[0], "Mi Barrio")  # se arrastra la que tiene nombre y otra ocupa su lugar: el nombre queda en una sola
+	_raton(p.mapa, p.mapa._px(antes[0]), p.mapa._px(antes[0]) + Vector2(-34, -12))
+	p.mapa.est.append(antes[0])
+	var con_barrio: Array = p.nombres_finales()["estaciones"]
+	_check(con_barrio.count("Mi Barrio") == 1 and String(con_barrio[0]) == "Mi Barrio", "un nombre escrito queda en dos estaciones: %s" % [con_barrio])
+	p.mapa.est.remove_at(p.mapa.est.size() - 1)
+	p.mapa.deshacer()
+	_check(String(p.nombres_finales()["estaciones"][0]) == "Mi Barrio", "al deshacer, el nombre vuelve con su estación")
+	p.nombrar(antes[0], NombrarLinea.sugeridos(p)[2])
+	var fin: Array = p.nombres_finales()["estaciones"]
+	_check(fin.count(fin[0]) == 1, "lo escrito no se le sugiere a otra estación: %s" % [fin])
+	p.nombrar(antes[0], "")
 	_en_fila(p)
 	p._elegir_linea("")
 	var largo := UrbanoTrazo.redondear(p.mapa._pantalla(p.mapa.recorrido), 0.0)

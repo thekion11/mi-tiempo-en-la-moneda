@@ -21,6 +21,7 @@ var estudio: Dictionary = {}
 var veredicto: Dictionary = {}  # LineasLibres.verificar del plan en pantalla
 var nombre := ""
 var nombres: Dictionary = {}  # posición de la estación -> nombre que le puso el jugador (así no se corre al intercalar o quitar otra)
+var _se_fue: Dictionary = {}  # lugar anterior -> lugar nuevo de las estaciones con nombre que se arrastraron
 var _chips := {}
 var _bot := {}
 var _tira: HBoxContainer
@@ -87,7 +88,9 @@ func _ready() -> void:
 	mapa.cambiado.connect(_analizar)
 	mapa.movida.connect(func(antes: Vector2, ahora: Vector2) -> void:
 		if nombres.has(antes):
-			nombres[ahora] = nombres[antes])  # el lugar anterior lo conserva, por si se deshace
+			nombres[ahora] = nombres[antes]
+			_se_fue[antes] = ahora  # el lugar anterior lo conserva, por si se deshace
+		_se_fue.erase(ahora))
 	mapa.elegida.connect(func(_i: int) -> void: _pintar_botones())
 	izq.add_child(_herramientas())
 	_tira = HBoxContainer.new()
@@ -203,7 +206,7 @@ func _guardar_borrador() -> void:
 	if mapa.est.is_empty():
 		_borradores.erase("l:" + linea)
 	else:
-		_borradores["l:" + linea] = {"est": mapa.est.duplicate(), "punta": mapa.punta, "modo": modo, "ritmo": ritmo, "nombre": nombre, "nombres": nombres.duplicate()}
+		_borradores["l:" + linea] = {"est": mapa.est.duplicate(), "punta": mapa.punta, "modo": modo, "ritmo": ritmo, "nombre": nombre, "nombres": nombres.duplicate(), "se_fue": _se_fue.duplicate()}
 
 
 func _retomar() -> void:
@@ -214,6 +217,7 @@ func _retomar() -> void:
 	ritmo = b["ritmo"]
 	nombre = b["nombre"]
 	nombres = (b["nombres"] as Dictionary).duplicate()
+	_se_fue = (b["se_fue"] as Dictionary).duplicate()
 	mapa.restaurar(b["est"], b["punta"])
 	mapa.avisar(tr("Aquí sigue el trazado que dejaste a medias."))
 
@@ -225,6 +229,7 @@ func _elegir_linea(id: String) -> void:
 	linea = id
 	nombre = ""
 	nombres = {}
+	_se_fue = {}
 	var puntas := PackedVector2Array()
 	if id != "":
 		var ln := l.linea(id)
@@ -402,13 +407,29 @@ static func _vaciar(caja: Container) -> void:
 
 
 # ---------------------------------------------------------------- aprobar y salir
+func nombre_propio(lugar: Vector2) -> String:
+	## El nombre que escribió el jugador para la estación de ese lugar. Si la que lo tenía se arrastró y sigue en el trazado, se fue con ella.
+	var q := lugar
+	while _se_fue.has(q):
+		q = _se_fue[q]
+		if mapa.est.has(q):
+			return ""
+	return String(nombres.get(lugar, "")).strip_edges()
+
+
+func nombrar(lugar: Vector2, texto: String) -> void:
+	## Guarda el nombre que escribe el jugador.
+	nombres[lugar] = texto
+	_se_fue.erase(lugar)
+
+
 func nombres_finales() -> Dictionary:
 	## Los nombres que escribió el jugador; los vacíos, con la sugerencia que ve en gris.
 	var sug := NombrarLinea.sugeridos(self)
 	var fin: Array = []
 	for i in range(mapa.est.size()):
-		var propio := String(nombres.get(mapa.est[i], ""))
-		fin.append(propio if propio.strip_edges() != "" else sug[i])
+		var propio := nombre_propio(mapa.est[i])
+		fin.append(propio if propio != "" else sug[i])
 	return {"linea": nombre, "estaciones": fin}
 
 

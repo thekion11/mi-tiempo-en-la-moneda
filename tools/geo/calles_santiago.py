@@ -6,7 +6,7 @@ Salida  : data/geo/calles_santiago.json: {pos: «x1 y1 x2 y2 …» en 1/10000 de
           cargar el juego y calcular su huella no se hace más lento.
 Método  : las calles dibujadas están simplificadas y no comparten cruces: se cortan donde se cruzan o donde una llega a menos de UNE_M de otra,
           se juntan los extremos a menos de JUNTA_M y queda solo la parte conectada más grande.
-          Además marca los cerros: celdas de elevacion_santiago.bin con más de PENDIENTE de cuesta, por donde nada va en la superficie.
+          Además marca los cerros: donde elevacion_santiago.bin da más de PENDIENTE de cuesta y no hay calle a LEJOS_M; por ahí nada va en la superficie.
 Uso     : python3 tools/geo/calles_santiago.py
 """
 import collections
@@ -19,6 +19,7 @@ GEO = Path(__file__).resolve().parents[2] / "data" / "geo"
 W, H = 26003.0, 21128.0
 CELDA, UNE_M, JUNTA_M, CLASE_MAX = 250.0, 30.0, 22.0, 3
 PENDIENTE = 0.12
+FINAS, LEJOS_M = 4, 100.0
 
 
 def celdas(a, b):
@@ -47,17 +48,33 @@ def cruce(a, b, c, d):
 
 
 def cerros():
+    """Celdas finas (FINAS por lado de cada celda de elevación) en ladera y a más de LEJOS_M de toda calle dibujada, también las chicas."""
     b = (GEO / "elevacion_santiago.bin").read_bytes()
     w, h = struct.unpack(">HH", b[:4])
     g = struct.unpack(f">{w * h}H", b[4:])
-    celdas = []
+    ladera = set()
     for y in range(h):
         for x in range(w):
             dx = (g[y * w + min(w - 1, x + 1)] - g[y * w + max(0, x - 1)]) / (2 * W / w)
             dy = (g[min(h - 1, y + 1) * w + x] - g[max(0, y - 1) * w + x]) / (2 * H / h)
             if math.hypot(dx, dy) >= PENDIENTE:
-                celdas.append(y * w + x)
-    return {"columnas": w, "filas": h, "celdas": " ".join(map(str, celdas))}
+                ladera |= {(x * FINAS + i, y * FINAS + j) for i in range(FINAS) for j in range(FINAS)}
+    w, h = w * FINAS, h * FINAS
+    tx, ty = W / w, H / h
+    for c in json.loads((GEO / "urbano_real.json").read_text(encoding="utf-8"))["calles"]:
+        p = [(q[0] * W, q[1] * H) for q in c["p"]]
+        for a, z in zip(p, p[1:]):
+            for i in range(int((min(a[0], z[0]) - LEJOS_M) // tx), int((max(a[0], z[0]) + LEJOS_M) // tx) + 1):
+                for j in range(int((min(a[1], z[1]) - LEJOS_M) // ty), int((max(a[1], z[1]) + LEJOS_M) // ty) + 1):
+                    if (i, j) in ladera and proyecta(((i + 0.5) * tx, (j + 0.5) * ty), a, z)[1] <= LEJOS_M:
+                        ladera.discard((i, j))
+    series = []  # filas seguidas de celdas: primera celda y cuántas
+    for n in sorted(j * w + i for i, j in ladera):
+        if series and series[-1][0] + series[-1][1] == n and n % w:
+            series[-1][1] += 1
+        else:
+            series.append([n, 1])
+    return {"columnas": w, "filas": h, "series": " ".join(f"{a} {n}" for a, n in series)}
 
 
 def main():
@@ -142,7 +159,7 @@ def main():
     for (u, v), cl in sorted(aristas.items()):
         if u in orden and v in orden:
             tramos += [orden[u], orden[v], cl]
-    d = {"nota": "Generado por tools/geo/calles_santiago.py desde urbano_real.json (© colaboradores de OpenStreetMap, ODbL). pos: x, y de cada cruce en 1/10000 del plano; tramos: cruce, cruce, clase de calle (0 autopista a 3 calle mayor). cerros: celdas en ladera, según la elevación (AWS Terrain Tiles).", "fuente": "fuentes.json#osm_odbl", "pos": " ".join(map(str, pos)), "tramos": " ".join(map(str, tramos)), "cerros": cerros()}
+    d = {"nota": "Generado por tools/geo/calles_santiago.py desde urbano_real.json (© colaboradores de OpenStreetMap, ODbL). pos: x, y de cada cruce en 1/10000 del plano; tramos: cruce, cruce, clase de calle (0 autopista a 3 calle mayor). cerros: celdas en ladera sin calle cerca, según la elevación (AWS Terrain Tiles); series: primera celda y cuántas seguidas.", "fuente": "fuentes.json#osm_odbl", "pos": " ".join(map(str, pos)), "tramos": " ".join(map(str, tramos)), "cerros": cerros()}
     (GEO / "calles_santiago.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"{len(nodos)} cruces, {len(grande)} conectados, {len(tramos) // 3} tramos, {(GEO / 'calles_santiago.json').stat().st_size // 1024} KB")
 

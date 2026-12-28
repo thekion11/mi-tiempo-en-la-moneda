@@ -16,6 +16,7 @@
     "cerca_linea_m": 400,
     "cruce_m": 1000,
     "cerro_max_m": 450,
+    "paso_cerro_m": 30,
     "pierde_repetida": 0.7,
     "repetida": 0.85,
     "paso_muestra_m": 150,

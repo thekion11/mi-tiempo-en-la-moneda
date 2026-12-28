@@ -120,7 +120,7 @@ static func a_px(p: Array, tam: Vector2, margen: Vector2) -> Vector2:
 
 
 static func preparar(tam: Vector2, margen: Vector2) -> Dictionary:
-	var clave := "%d,%d,%d,%d,%s" % [int(tam.x), int(tam.y), int(margen.x), int(margen.y), fecha_iso]  # «abierta» de las líneas futuras depende de la fecha
+	var clave := "%d,%d,%d,%d,%s,%d" % [int(tam.x), int(tam.y), int(margen.x), int(margen.y), fecha_iso, aperturas.hash()]  # de ahí sale «abierta»
 	if clave == _cache_clave:
 		return _cache
 	if clave == _previa_clave:  # al abrir, el mapa se dibuja primero con su alto mínimo y luego con el final: guardar los dos evita
