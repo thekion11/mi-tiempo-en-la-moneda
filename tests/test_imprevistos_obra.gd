@@ -21,6 +21,7 @@ func _correr() -> void:
 	_datos(d)
 	_llegada(d)
 	_opciones(d)
+	_promesas(d)
 	_marca(d)
 	_replay(d)
 	await _pantalla(d)
@@ -58,6 +59,7 @@ func _datos(d: Dictionary) -> void:
 		_check(ops.any(func(o: Dictionary) -> bool: return float(o.get("caja", 0.0)) < 0.0) and int(ops.map(func(o: Dictionary) -> int: return int(o["semanas"])).max()) >= 7, "%s: se elige entre plazo y costo" % id)
 		for o in ops:
 			_check(o.has("bien") and o.has("prob_mal") == o.has("mal") and o.has("mal") == o.has("ap_mal") and o.has("mal") == o.has("semanas_mal"), "%s: «%s» dice cómo sale" % [id, o["texto"]])
+	_reparto(c["casos"])
 	for p in d["propuestas"]:
 		for v in p["variantes"]:
 			var donde: Array = c["donde"][p["id"]][v["id"]]
@@ -76,6 +78,71 @@ func _domina(ops: Array) -> bool:
 			if x != y and x[0] >= y[0] and x[1] >= y[1] and x[2] >= y[2]:
 				return true
 	return false
+
+
+func _reparto(casos: Dictionary) -> void:
+	## Esperar, pagar y arriesgarse convienen cada una en varias situaciones, según cuánto valga la caja para quien juega. Una semana de atraso
+	## vale unos 0,07 puntos de aprobación (medido en una línea de Metro con 208 semanas por delante, 28-dic-2026) y una marca, 1.
+	var veces := {"espera": {}, "paga": {}, "arriesga": {}}
+	for caja: float in [0.0, 0.5, 1.0, 1.5]:
+		for id: String in casos:
+			var mejor := -INF
+			var cual := ""
+			var ops: Array = casos[id]["opciones"]
+			for k in range(ops.size()):
+				var o: Dictionary = ops[k]
+				var mal := float(o.get("prob_mal", 0.0))
+				var v := lerpf(float(o["ap"]) * 0.6 - 0.07 * float(o["semanas"]), float(o.get("ap_mal", 0.0)) - 0.07 * float(o.get("semanas_mal", 0)), mal) + caja * float(o.get("caja", 0.0)) + (1.0 if o.has("marca") else 0.0)
+				if v > mejor:
+					mejor = v
+					cual = "espera" if k == int(casos[id]["calma"]) else ("paga" if float(o.get("caja", 0.0)) < 0.0 else "arriesga")
+			veces[cual][id] = true
+	for cual: String in veces:
+		_check((veces[cual] as Dictionary).size() >= 4, "%s conviene en varias situaciones (%s)" % [cual, veces[cual].keys()])
+
+
+func _promesas(d: Dictionary) -> void:
+	## Cifras escritas a mano, no las que calcula el mismo código: tamaño de la obra, riesgo, región y lo que dicen la pantalla y la asistente.
+	var m := _obras(d, 1)
+	var im := m.mod.imprevistos
+	var ob: Dictionary = m.estado.obras_en_curso[0]
+	m.estado.indicadores["fiscal"] = 50.0
+	for x: Array in [[1300, 14, -1.5], [780, 8, -0.9], [100, 8, -0.9], [2600, 17, -1.8]]:
+		ob["dias_totales"] = x[0]
+		_forzar(m, "vasijas")
+		_check(int(im.prever(0)["semanas"]) == int(x[1]) and is_equal_approx(float(im.prever(1)["caja"]), float(x[2])), "una obra de %d días se detiene %d semanas (%s)" % [x[0], x[1], im.prever(0)["semanas"]])
+	ob["dias_totales"] = 1300
+	var malas := 0
+	for i in range(400):  # vasijas, salida 2: 22 % de que salga mal
+		m.estado.turno_actual = i % 200
+		m.estado.ciclo = 1 + i / 200
+		m.estado.semilla = 100 + i
+		_forzar(m, "vasijas")
+		malas += 0 if bool(im.decidir(2)["bien"]) else 1
+	_check(malas > 60 and malas < 116, "sale mal más o menos lo que anuncia (%d de 400, se anuncian 88)" % malas)
+	m.estado.ciclo = 1
+	m.estado.turno_actual = 20
+	_forzar(m, "vasijas")
+	var nota := PanelImprevisto.crear(m, func(_t: String) -> void: pass) as PanelImprevisto
+	nota._dia = im.abierto()
+	_check(nota._nota(im.prever(1)).contains("Cuesta 1,5 de caja.") and nota._nota(im.prever(2)).contains("22 % de que salga mal"), "la pantalla dice precio y riesgo (%s)" % nota._nota(im.prever(2)))
+	_check(not nota._nota(im.prever(0)).contains("Ya no alcanzarías"), "con tiempo no asusta")
+	m.estado.turno_actual = m.turnos_mandato() - nota._abre(0) - 2
+	_check(nota._nota(im.prever(0)).contains("Ya no alcanzarías a inaugurarla") and nota._nota(im.prever(2)).contains("Si sale mal, ya no alcanzarías"), "avisa cuando no alcanzas a inaugurar")
+	nota.free()
+	m.estado.turno_actual = 20
+	_forzar(m, "vasijas")
+	for i in range(3):
+		m.estado.turno_actual += 1
+		im.amanecer()
+	_check(int(ob["pausa"]) == 14 and String(PanelImprevisto.linea(m)["texto"]).contains("Nadie respondió") and String(PanelImprevisto.linea(m)["texto"]).contains("17 semanas"), "la asistente cuenta que decidió el equipo, con la espera (%s)" % [PanelImprevisto.linea(m)])
+	var t := _obras(d, 4)  # la cuarta es el tren a Valparaíso: opina el barrio de Santiago
+	for reg in t.estado.aprobacion_regional:
+		t.estado.aprobacion_regional[reg] = 50.0
+	t.estado.indicadores["fiscal"] = 50.0
+	_forzar(t, "viaducto", 3)
+	t.mod.imprevistos.decidir(0)
+	_check(float(t.estado.aprobacion_regional["metropolitana"]) > float(t.estado.aprobacion_regional["valparaiso"]) + 0.3, "en el tren opina el barrio de Santiago (%s)" % [t.estado.aprobacion_regional])
 
 
 func _llegada(d: Dictionary) -> void:

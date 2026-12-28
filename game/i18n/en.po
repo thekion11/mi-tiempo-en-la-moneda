@@ -21447,3 +21447,6 @@ msgstr "If it goes wrong, you would no longer get to open it."
 
 msgid "Detenida: un imprevisto espera tu respuesta"
 msgstr "Stopped: a setback awaits your answer"
+
+msgid "Contando la espera, la obra se detiene %s."
+msgstr "Counting the wait, the works stop for %s."
