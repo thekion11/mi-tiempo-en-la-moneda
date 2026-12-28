@@ -39,6 +39,8 @@ static func miles(n: int) -> String:
 
 static func cifra(v: Variant) -> String:
 	## Número para un texto, redondeado a un decimal: entero con miles si el decimal es cero; si no, un decimal con coma.
+	if not is_finite(float(v)):
+		return str(v)  # inf o nan tal cual (antes salía «0,inf»)
 	var t := "%.1f" % float(v)
 	if t.ends_with(".0"):
 		return miles(t.to_int())
