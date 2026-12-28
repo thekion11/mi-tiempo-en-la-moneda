@@ -21534,3 +21534,6 @@ msgstr "%s more trips"
 
 msgid "Si toda la línea lo tiene y ya funciona: cerca de %s."
 msgstr "If the whole line has it and is running: about %s."
+
+msgid "Contando la espera, la obra se detiene %s."
+msgstr "Counting the wait, the works stop for %s."

@@ -35,7 +35,7 @@ static func linea(m: MotorTurno) -> Dictionary:
 	var solo := m.mod.imprevistos.resuelto_solo()
 	if not solo.is_empty():
 		return Elenco.linea("jefe_gabinete", "%s (%s). %s %s" % [Idioma.t(String(solo["datos"]["titulo"])), solo["lin"], Idioma.t(String(m.catalogo_leyes["imprevistos_obra"]["reglas"]["sin_respuesta"])),
-				Idioma.t("La obra se detiene %s.") % Tema.cuantos(int(solo["s"]), "semana", "semanas")])
+				Idioma.t("Contando la espera, la obra se detiene %s.") % Tema.cuantos(int(solo["s"]), "semana", "semanas")])
 	return {} if titulo(m) == "" else Elenco.linea("jefe_gabinete", Idioma.t("%s. La obra está detenida: toca «Tu línea» en el mapa. %s") % [titulo(m), plazo(m)])
 
 

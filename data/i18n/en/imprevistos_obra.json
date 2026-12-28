@@ -106,7 +106,7 @@
   "casos.colegio.titulo": "The school is right next to the site",
   "casos.colegio.texto": "There is a school thirty meters from {estacion}. With the dust and the noise, three classes are being taught in the back yard.",
   "casos.colegio.opciones.0.texto": "The loudest work, only during holidays",
-  "casos.colegio.opciones.0.bien": "During term you can hear the teacher. In February, only the machines.",
+  "casos.colegio.opciones.0.bien": "During term you can hear the lesson again. In February, only the machines.",
   "casos.colegio.opciones.1.texto": "Double windows and filters for the school",
   "casos.colegio.opciones.1.bien": "Everyone is back in their classroom. The science class measures the dust every Monday.",
   "casos.colegio.opciones.2.texto": "Let them know and carry on",
