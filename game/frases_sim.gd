@@ -123,9 +123,8 @@ static func _cifra(v: String) -> String:
 
 
 static func _urgencia(v: String) -> String:
-	## «discusión inmediata» -> «immediate discussion»: el nombre de datos con mayúscula inicial («Discusión inmediata»), traducido y en minúscula.
-	var t := IdiomaDatos.exacta(v.left(1).to_upper() + v.substr(1))
-	return v if t == "" else t.to_lower()
+	## «discusión inmediata» -> «immediate discussion»: Idioma.ref prueba el nombre tal cual y con mayúscula inicial, y devuelve en minúscula.
+	return Idioma.ref(v)
 
 
 static func _contiene(s: String, fijos: Array[String]) -> bool:

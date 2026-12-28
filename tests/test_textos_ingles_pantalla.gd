@@ -155,6 +155,12 @@ func _falsos_positivos() -> void:
 	## PLANTILLAS, CORRECTOR o AGENDA. Se miran los textos que llegan a reconocerse (FrasesSim._get_message deja fuera los cortos y los que
 	## traen marcas: esos los traduce en.po). FIJAS no se reconocen (las traduce en.po enteras) y CIFRAS solo se aplican a las piezas del
 	## Corrector. Si un texto calza con la cola de una opción de época, la opción tiene traducción exacta (si no, saldría a medias).
+	# el corpus solo trae textos fijos: una plantilla hecha casi solo de marcas y signos («%s (%d %%)») calzaría con textos que se arman
+	# jugando y aquí no aparecen, así que cada plantilla debe tener al menos 6 letras fijas (la más corta de hoy, «Gana el Sí: %s», tiene 8) (tercer repaso 28-dic)
+	for lista: Array[String] in [FrasesSim.PLANTILLAS, FrasesSim.CORRECTOR, FrasesSim.AGENDA]:
+		for p in lista:
+			var letras := RegEx.create_from_string("%[sd%]|[^\\p{L}]").sub(p, "", true).length()
+			_check(letras >= 6, "la plantilla «%s» tiene solo %d letras fijas (mínimo 6)" % [p, letras])
 	var corpus := {}
 	for id: String in _po("res://game/i18n/en.po"):
 		corpus[id] = true
