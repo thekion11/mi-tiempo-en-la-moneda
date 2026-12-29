@@ -2904,6 +2904,16 @@ Revisión, primera mejora de la tercera evaluación (`evaluacion-juego-3.md`; du
 - **Repaso con pasajeros, días difíciles, imprevistos y estaciones ya en main (29-dic-2026, otro revisor; cuatro carreras completas se reproducen igual):** ocho fallas, corregidas. «Tus líneas» perdía nombres y colores con una ampliación en obras; la ampliación anunciaba y abría un «primer tramo» (ahora se entrega completa); el viaducto y el tren se veían bajo tierra (ahora según `imprevistos_obra.json › donde`, también los del Comité); las estaciones de una ampliación no se podían preparar durante la obra (ahora sí, al precio de antes de abrir, y se celebran al abrir); los corredores de buses propios partían cada 1,5 minutos casi vacíos (`abre_desde`: parten cada 10 y pasan más seguido según su gente, y esa pasa a ser su frecuencia de referencia; los del Comité no cambian); los vehículos usados, sin conductor y los andenes cortos no cambiaban cuánta gente cabe; con más de siete estaciones la escena y el recorrido no se leían (ahora se deslizan); y los kilómetros eran distintos en «Tus líneas» y en el análisis.
 - **Segundo repaso (otro revisor):** once fallas, corregidas. La peor: salir mientras caía el timbre dejaba la línea aprobada sin avisar. También: nombres corridos en guardados viejos, el modo de una variante modificada, el lugar repetido del tutorial y las ampliaciones que no salían en «Tus líneas».
 
+### A quién le sirve y reto semanal (29-dic-2026, n.º 41 de la semana)
+
+**Origen:** Mario, 29-dic: «esas 68 tambien agregalas, junto a los puntos de mejoras». La 41 reúne dos ideas de `ideas-de-otros-juegos-2.md`: pintar a quién le sirve la línea mientras se dibuja, y un reto semanal con presupuesto fijo.
+
+- **La gente en el mapa** (`gente_linea.gd`): un punto por cada mil personas a distancia de caminata de la línea; de color si hoy no tienen Metro cerca, gris si ya tenían. Se enciende o se apaga al mover una estación, y el globo dice cuánta gente queda cerca. Es la misma cuenta del análisis (`AnalisisLinea.a_quien`).
+- **Reto de transporte** (`sim/reto_linea.gd`, `pantalla_reto.gd`, en «Desafío de la semana»): cada semana ISO, dos comunas de Gran Santiago, un presupuesto y una regla (cualquier tipo, solo por la calle o sin túneles), iguales para todos. Gana la línea que mueve más viajes al día sin pasarse. Se juega fuera de la partida y no toca nada guardado; tus marcas quedan en `user://retos_linea.json`, sin servidor.
+- **La vara:** una estrella por cumplir, dos por igualar a la mejor línea simple entre los dos centros (recta o en arco, con cualquiera de los tipos que alcance) y tres por superarla en 20 %. Medido con una búsqueda al azar en 24 semanas de 2027: siempre se puede llegar a tres (lo mejor hallado va de 1,22 a 3,35 veces la meta) y la línea recta sola queda en una o dos.
+- **La meta se arma de a poco**, 8 ms por cuadro, para que la pantalla no se detenga.
+- **No se hizo:** tabla entre jugadores. Se puede copiar el resultado para compararlo en un chat.
+
 ## Difícil calibrado (24-dic-2026)
 
 Revisión, segunda mejora de la tercera evaluación («difícil castiga demasiado a quien no usa todo»), encima de «Delegar con criterio». Mismos scripts y semillas (32 semillas, 4 mandatos).

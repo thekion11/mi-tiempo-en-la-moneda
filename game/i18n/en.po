@@ -23038,3 +23038,105 @@ msgstr "Here · %s"
 
 msgid "La que falta · %s"
 msgstr "The one left · %s"
+
+msgid "%d de 3 estrellas"
+msgstr "%d of 3 stars"
+
+msgid "%s M"
+msgstr "%s M"
+
+msgid "%s viajes al día. Te quedan US$ %s M."
+msgstr "%s trips a day. You have US$%s M left."
+
+msgid "COSTÓ (US$)"
+msgstr "COST (US$)"
+
+msgid "Con %s viajes más ganas otra estrella."
+msgstr "%s more trips earn you another star."
+
+msgid "De %s a %s"
+msgstr "From %s to %s"
+
+msgid "Entregar"
+msgstr "Hand it in"
+
+msgid "Falta llegar a %s."
+msgstr "It still has to reach %s."
+
+msgid "La meta"
+msgstr "The goal"
+
+msgid "META"
+msgstr "GOAL"
+
+msgid "Mejorar mi línea"
+msgstr "Improve my line"
+
+msgid "Mejorarla"
+msgstr "Improve it"
+
+msgid "Mi línea"
+msgstr "My line"
+
+msgid "Mueve la mayor cantidad de viajes al día con US$ %s M. %s."
+msgstr "Move as many trips a day as you can with US$%s M. %s."
+
+msgid "Parte en %s o en %s. Lo más rojo es gente sin Metro cerca."
+msgstr "Start in %s or in %s. The reddest areas are people with no Metro nearby."
+
+msgid "Preparando el mapa…"
+msgstr "Preparing the map…"
+
+msgid "RETO"
+msgstr "CHALLENGE"
+
+msgid "RETO DE TRANSPORTE"
+msgstr "TRANSIT CHALLENGE"
+
+msgid "Resultado copiado."
+msgstr "Result copied."
+
+msgid "Reto de transporte %s: de %s a %s con US$ %s M. Mi línea (%s, %s km) mueve %s viajes al día: %d de 3 estrellas. Mis años en la moneda"
+msgstr "Transit challenge %s: from %s to %s with US$%s M. My line (%s, %s km) moves %s trips a day: %d of 3 stars. Mis años en la moneda"
+
+msgid "TU MARCA"
+msgstr "YOUR BEST"
+
+msgid "Te pasas por US$ %s M: acórtala, quita estaciones o cambia de tipo."
+msgstr "You are US$%s M over: shorten it, remove stations or change the type."
+
+msgid "Trazar mi línea"
+msgstr "Draw my line"
+
+msgid "Tres estrellas. Todavía te quedan US$ %s M para subir tu marca."
+msgstr "Three stars. You still have US$%s M left to beat your best."
+
+msgid "Tu marca: %s."
+msgstr "Your best: %s."
+
+msgid "Una punta tiene que quedar en %s."
+msgstr "One end has to be in %s."
+
+msgid "de %s M"
+msgstr "of %s M"
+
+msgid "la primera"
+msgstr "the first"
+
+msgid "lo que mueve una línea simple"
+msgstr "what a simple line moves"
+
+msgid "sigue en pie"
+msgstr "still stands"
+
+msgid "¡nueva!"
+msgstr "new!"
+
+msgid "Con el tipo de línea que quieras"
+msgstr "With any type of line"
+
+msgid "Solo por la calle: tranvía o buses"
+msgstr "Street level only: tram or buses"
+
+msgid "Sin túneles"
+msgstr "No tunnels"

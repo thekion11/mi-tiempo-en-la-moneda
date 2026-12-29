@@ -15,6 +15,11 @@ static func leer() -> Dictionary:
 		for k in v:
 			if v[k] is Dictionary and DesafioSemanal.numero_semana(String(k)) >= 0:
 				res[k] = v[k]
+				for c in ["viajes", "estrellas", "costo", "intentos"]:
+					if (v[k] as Dictionary).has(c) and not (v[k][c] is float or v[k][c] is int):
+						(v[k] as Dictionary).erase(c)
+				if v[k].has("viajes") and not v[k].has("estrellas"):
+					(v[k] as Dictionary).erase("viajes")
 	return res
 
 

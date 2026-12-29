@@ -3,7 +3,7 @@ extends Control
 ## «Desafío de la semana» (idea 8 del dueño, 15-dic-2026; v2 del 24-dic-2026, docs/DECISIONES.md › «Desafío de la semana v2»), capa
 ## sobre el menú: cuenta regresiva al próximo desafío (lunes a las 00:00 de Chile), racha de semanas jugadas, la ficha de la semana (país y
 ## escenario, crisis central, modificador) y sus reglas fijas, el botón para jugarlo, la tabla de la semana (tus intentos y los códigos de
-## amigos, comprobados aquí) y tus semanas anteriores. Sin servidor ni cuentas: todo vive en este dispositivo.
+## amigos, comprobados aquí), el reto de transporte (FichaReto) y tus semanas anteriores. Sin servidor ni cuentas: todo vive en este dispositivo.
 
 signal jugar(partido: Dictionary, semilla: int)
 
@@ -64,6 +64,7 @@ func _ready() -> void:
 	b.name = "JugarDesafio"
 	b.pressed.connect(func() -> void: jugar.emit(DesafioSemanal.partido(cond, datos), int(cond["semilla"])))
 	lista.add_child(b)
+	lista.add_child(FichaReto.crear(datos, clave))
 	_tabla = FilasUI.col(6)
 	_tabla.name = "TablaSemana"
 	lista.add_child(FilasUI.tarjeta(_tabla))

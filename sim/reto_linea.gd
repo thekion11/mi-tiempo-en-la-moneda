@@ -4,6 +4,13 @@ extends RefCounted
 ## el presupuesto y los tipos permitidos salen de la semana ISO (la misma de DesafioSemanal), iguales para todos. Se juega fuera de la partida:
 ## no toca ningún estado guardado. Funciones puras; cifras en data/lineas_libres.json › reto.
 
+var reto: Dictionary = {}  # el reto, completo cuando avanzar() devuelve true
+var _l: LineasLibres
+var _parejas: Array = []
+var _k := 0  # pareja que se prueba: semanas seguidas, lejanas en la lista; con un cerro al medio o sin tipo que alcance, la que sigue
+var _paso := 0  # tipo y arco que se prueban
+
+
 static func centros(a: AnalisisLinea) -> Array:
 	## Las comunas del plano, por nombre: [{i, n, hab, p: centro de su población en el plano 0..1}…].
 	var col := int(a.geo["columnas"])
@@ -18,48 +25,83 @@ static func centros(a: AnalisisLinea) -> Array:
 			res[i]["p"] += Vector2((k % col + 0.5) / col, (k / col + 0.5) / float(a.geo["filas"])) * h
 	for c in res:
 		c["p"] = c["p"] / maxf(1.0, float(c["hab"]))
+		c["d"] = INF
+	for k in range((a.geo["comuna"] as Array).size()):  # en una comuna alargada o partida, el centro puede caer afuera: se toma el lugar poblado más cercano
+		var i := int(a.geo["comuna"][k])
+		if i < 0 or float(a.geo["hab"][k]) <= 0.0:
+			continue
+		var q := Vector2((k % col + 0.5) / col, (k / col + 0.5) / float(a.geo["filas"]))
+		var d := a.metros(q, res[i]["p"])
+		if d < float(res[i]["d"]):
+			res[i]["d"] = d
+			res[i]["dentro"] = q
+	for c in res:
+		c["p"] = c.get("dentro", c["p"])
 	res.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return String(x["n"]) < String(y["n"]))
 	return res
 
 
 static func de_semana(clave: String, l: LineasLibres) -> Dictionary:
-	## El reto de esa semana: {clave, a, b: comunas, tope: US$ millones, regla: {id, nombre, modos}, meta: viajes al día de la línea recta}.
+	## El reto de esa semana: {clave, a, b: comunas, tope: US$ millones, regla: {id, nombre, modos}, meta: viajes al día de la mejor línea simple}.
+	var x := RetoLinea.new(clave, l)
+	while not x.avanzar():
+		pass
+	return x.reto
+
+
+func _init(clave: String, l: LineasLibres) -> void:
+	_l = l
 	var c: Dictionary = l.cfg()["reto"]
-	var a := l.mapa()
-	var grandes := centros(a).filter(func(x: Dictionary) -> bool: return float(x["hab"]) >= float(c["hab_min"]))
-	var parejas: Array = []
+	var grandes := centros(l.mapa()).filter(func(x: Dictionary) -> bool: return float(x["hab"]) >= float(c["hab_min"]))
 	for i in range(grandes.size()):
 		for j in range(i + 1, grandes.size()):
-			var d := a.metros(grandes[i]["p"], grandes[j]["p"])
+			var d := l.mapa().metros(grandes[i]["p"], grandes[j]["p"])
 			if d >= float(c["dist_m"][0]) and d <= float(c["dist_m"][1]):
-				parejas.append([grandes[i], grandes[j], d])
-	var n := DesafioSemanal.numero_semana(clave)
-	var regla: Dictionary = c["reglas"][posmod(n, (c["reglas"] as Array).size())]
+				_parejas.append([grandes[i], grandes[j], d])
+	var regla: Dictionary = c["reglas"][posmod(DesafioSemanal.numero_semana(clave), (c["reglas"] as Array).size())]
+	reto = {"clave": clave, "regla": regla, "meta": 0.0}
+	_pareja()
+
+
+func _pareja() -> void:
+	var c: Dictionary = _l.cfg()["reto"]
+	var par: Array = _parejas[posmod(DesafioSemanal.numero_semana(String(reto["clave"])) * int(c["salto"]) + _k, _parejas.size())]
 	var red := float(c["redondeo"])
-	var r := {"clave": clave, "regla": regla, "meta": 0.0}
-	for k in range(parejas.size()):  # semanas seguidas, parejas lejanas en la lista; con un cerro al medio o sin tipo que alcance, la que sigue
-		var par: Array = parejas[posmod(n * int(c["salto"]) + k, parejas.size())]
-		r.merge({"a": par[0], "b": par[1], "tope": roundf(float(par[2]) / 1000 * float(c["rodeo"]) * float(regla["musd_km"]) / red) * red}, true)
-		r["meta"] = _recta(l, r)
-		if float(r["meta"]) > 0.0:
-			break
-	return r
+	reto.merge({"a": par[0], "b": par[1], "tope": roundf(float(par[2]) / 1000 * float(c["rodeo"]) * float(reto["regla"]["musd_km"]) / red) * red}, true)
 
 
-static func _recta(l: LineasLibres, r: Dictionary) -> float:
-	## Los viajes de la línea recta entre los dos centros, con el mejor tipo que alcanza: la vara con que se dan las estrellas.
-	var mejor := 0.0
-	var a: Vector2 = r["a"]["p"]
-	var b: Vector2 = r["b"]["p"]
-	for modo in r["regla"]["modos"]:
-		var n := maxi(3, roundi(l.mapa().metros(a, b) / float(l.cfg()["reto"]["paso_recta_m"][modo])) + 1)
+func avanzar() -> bool:
+	## Prueba una línea simple más; true si el reto ya está listo. Así la pantalla lo prepara de a poco, sin detenerse.
+	var modos: Array = reto["regla"]["modos"]
+	var arcos: Array = _l.cfg()["reto"]["arcos"]
+	if _paso < modos.size() * arcos.size():
+		reto["meta"] = maxf(float(reto["meta"]), _simple(String(modos[_paso / arcos.size()]), float(arcos[_paso % arcos.size()])))
+		_paso += 1
+		return false
+	if float(reto["meta"]) > 0.0 or _k >= _parejas.size() - 1:
+		return true
+	_k += 1
+	_paso = 0
+	_pareja()
+	return false
+
+
+func _simple(modo: String, arco: float) -> float:
+	## Los viajes de una línea simple entre los dos centros, recta o en arco hacia un lado; 0 si no alcanza o no cumple.
+	var c: Dictionary = _l.cfg()["reto"]
+	var a: Vector2 = reto["a"]["p"]
+	var b: Vector2 = reto["b"]["p"]
+	var medio := a.lerp(b, 0.5) + (b - a).orthogonal() * arco * 2.0
+	for k in c["simple_estaciones"]:  # con todas sus estaciones o, si no alcanza, con menos
+		var n := maxi(3, roundi(_l.mapa().metros(a, b) / float(c["paso_simple_m"][modo]) * float(k)) + 1)
 		var est := PackedVector2Array()
 		for i in range(n):
-			est.append(a.lerp(b, float(i) / (n - 1)))
-		var e := l.estudiar({"modo": modo, "est": est})
-		if not e.is_empty() and float(e["costo"]) <= float(r["tope"]) and not l.mapa().sube_cerro(e):
-			mejor = maxf(mejor, float(e["viajes"]))
-	return mejor
+			var t := float(i) / (n - 1)
+			est.append(a.lerp(medio, t).lerp(medio.lerp(b, t), t))
+		var e := _l.estudiar({"modo": modo, "est": est})
+		if bool(revisar(_l, reto, est, e)["ok"]) and not _l.mapa().sube_cerro(e):
+			return float(e["viajes"])
+	return 0.0
 
 
 static func revisar(l: LineasLibres, r: Dictionary, est: PackedVector2Array, estudio: Dictionary) -> Dictionary:
@@ -81,7 +123,7 @@ static func revisar(l: LineasLibres, r: Dictionary, est: PackedVector2Array, est
 
 
 static func estrellas(l: LineasLibres, r: Dictionary, viajes: float) -> int:
-	## De una a tres: cumplir el reto, igualar a la línea recta y superarla con holgura.
+	## De una a tres: cumplir el reto, igualar a la línea simple y superarla con holgura.
 	var res := 0
 	for x in l.cfg()["reto"]["estrellas"]:
 		res += 1 if viajes >= float(x) * float(r["meta"]) else 0

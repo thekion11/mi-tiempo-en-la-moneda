@@ -33,9 +33,16 @@ static func nombres(m: EditorLinea) -> void:
 		var c: Dictionary = m.metas[k]
 		var lista := puntas.has(int(c["i"]))
 		var w := f.get_string_size(String(c["n"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + (44.0 if lista else 24.0)
-		var r := Rect2(m._px(c["p"]) - Vector2(w * 0.5, 46.0), Vector2(w, 28.0))
-		m.draw_style_box(CajasCompartidas.caja(Tema.OCEANO, 14, Tema.VERDE if lista else Tema.ORO, 2), r)
+		var centro := m._px(c["p"])
+		var q0 := centro - Vector2(w * 0.5, 46.0)
+		var en := Vector2(clampf(q0.x, 60.0, maxf(60.0, m.size.x - 64.0 - w)), clampf(q0.y, 14.0, maxf(14.0, m.size.y - m.abajo - 64.0)))  # sin quedar bajo los botones ni las cartas
+		var r := Rect2(en, Vector2(w, 28.0))
+		if absf(en.y - q0.y) > 30.0 or centro.x < 0.0 or centro.x > m.size.x:  # está fuera de la vista: el nombre queda en el borde y una punta dice hacia dónde
+			var d := (centro - r.get_center()).normalized()
+			var p := r.get_center() + Vector2(d.x * (w * 0.5 + 4.0) if absf(d.x) * 14.0 > absf(d.y) * w * 0.5 else d.x * 14.0, clampf(d.y * 40.0, -18.0, 18.0))
+			m.draw_colored_polygon(PackedVector2Array([p + d * 11.0, p + d.orthogonal() * 8.0, p - d.orthogonal() * 8.0]), Tema.ORO)
+		m.draw_style_box(CajasCompartidas.caja(Tema.OCEANO, 14, Tema.SUBE if lista else Tema.ORO, 2), r)
 		m.draw_string(f, r.position + Vector2(12.0, 19.0), String(c["n"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Tema.TEXTO)
 		if lista:
 			var q := r.position + Vector2(w - 21.0, 14.0)
-			m.draw_polyline(PackedVector2Array([q + Vector2(-5, 0), q + Vector2(-1, 4), q + Vector2(7, -5)]), Tema.VERDE, 3.0, true)
+			m.draw_polyline(PackedVector2Array([q + Vector2(-5, 0), q + Vector2(-1, 4), q + Vector2(7, -5)]), Tema.SUBE, 3.0, true)

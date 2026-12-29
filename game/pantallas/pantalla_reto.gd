@@ -15,7 +15,9 @@ static func crear_reto(datos: Dictionary, clave: String) -> PantallaReto:
 	p.set_meta("reto", true)
 	p.motor = ciudad(datos)
 	p.l = p.motor.mod.lineas
-	p.reto = RetoLinea.de_semana(clave, p.l)
+	p.reto = FichaReto.de(clave)
+	if p.reto.is_empty():
+		p.reto = RetoLinea.de_semana(clave, p.l)
 	p.modo = String(p.reto["regla"]["modos"][0])
 	Tapa.cubrir(p)
 	return p
@@ -43,7 +45,19 @@ func _ready() -> void:
 		modo = p["modo"]
 		mapa.aplicar(p["est"])
 		_ir_a("traza")
-	mapa.encuadrar.call_deferred(PackedVector2Array([reto["a"]["p"], reto["b"]["p"]]))
+	_encuadrar.call_deferred()
+
+
+func _ir_a(f: String) -> void:
+	super(f)
+	if f == "traza" and is_node_ready() and mapa.est.is_empty():
+		_encuadrar.call_deferred()
+
+
+func _encuadrar() -> void:
+	var a: Vector2 = reto["a"]["p"]
+	var b: Vector2 = reto["b"]["p"]
+	mapa.encuadrar(PackedVector2Array([a.lerp(b, -0.25), a.lerp(b, 1.25)]))  # con aire: los nombres no quedan bajo los botones
 
 
 func analizar() -> void:
@@ -94,15 +108,40 @@ func _pintar_traza(_sel: String) -> void:
 	var falta := por_que_no()
 	mapa.resalte = {}
 	if estudio.is_empty():
-		mesa.mostrar({"frase": tr("Parte en %s o en %s. Lo más rojo es gente sin Metro cerca.") % [reto["a"]["n"], reto["b"]["n"]], "cartas": [], "boton": tr("Toca el mapa para partir") if mapa.est.is_empty() else falta, "activo": false})
+		mesa.mostrar({"frase": tr("Parte en %s o en %s. Lo más rojo es gente sin Metro cerca.") % [reto["a"]["n"], reto["b"]["n"]], "cartas": [_meta()], "boton": tr("Toca el mapa para partir") if mapa.est.is_empty() else falta, "activo": false})
 		return
 	var queda := float(reto["tope"]) - float(estudio["costo"])
 	var frase := tr("%s viajes al día. Te quedan US$ %s M.") % [Tema.miles(_redondo(estudio["viajes"])), Tema.miles(floori(queda))]
-	var mejor := RegistroReto.de(String(reto["clave"]))
-	if mejor.has("viajes"):
-		frase += " " + tr("Tu marca: %s.") % Tema.miles(_redondo(mejor["viajes"]))
-	mesa.mostrar({"frase": falta if falta != "" else frase, "malo": falta != "" and String(juicio["razon"]) != "reto_llega", "cartas": [CartasDeLinea.proyecto(estudio, tr("Mi línea"), color_actual())], "sel": "proyecto",
+	frase += " " + proxima_estrella(float(estudio["viajes"]))
+	mesa.mostrar({"frase": falta if falta != "" else frase, "malo": falta != "" and String(juicio["razon"]) != "reto_llega", "cartas": [_mia()], "sel": "proyecto",
 			"boton": tr("Entregar"), "activo": falta == ""})
+
+
+func _mia() -> Dictionary:
+	## La carta de tu línea: en vez de la nota del análisis, las estrellas que lleva.
+	var c := CartasDeLinea.proyecto(estudio, tr("Mi línea"), color_actual())
+	var n := RetoLinea.estrellas(l, reto, float(estudio["viajes"])) if por_que_no() == "" else 0
+	c.merge({"gema": "%d/3" % n, "gema_color": Tema.ORO if n > 0 else Tema.BORDE_CLARO, "cinta": tr("RETO")}, true)
+	return c
+
+
+func _meta() -> Dictionary:
+	## Antes de la primera estación: la carta de lo que hay que igualar.
+	return {"id": "meta", "titulo": tr("La meta"), "dibujo": CartasDeLinea.ARTE % ("modo_" + modo), "color": color_actual(),
+			"fichas": [[tr("US$ %s M") % Tema.miles(roundi(float(reto["tope"]))), 0], [tr("%s viajes/día") % Tema.miles(_redondo(reto["meta"])), 0]]}
+
+
+func proxima_estrella(viajes: float) -> String:
+	## Cuánto falta para la estrella que sigue; vacío si ya tiene las tres.
+	var n := RetoLinea.estrellas(l, reto, viajes)
+	if n >= 3:
+		return ""
+	var pide := float(l.cfg()["reto"]["estrellas"][n]) * float(reto["meta"])
+	return tr("Con %s viajes más ganas otra estrella.") % Tema.miles(maxi(100, ceili((pide - viajes) / 100.0) * 100))
+
+
+func _exit_tree() -> void:
+	LiberarMotor.liberar(motor)
 
 
 static func _redondo(viajes: Variant) -> int:

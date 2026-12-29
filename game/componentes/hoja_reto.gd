@@ -85,19 +85,19 @@ func _carta(a: Dictionary) -> Control:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 6)
 	var tope := float(p.reto["tope"])
-	h.add_child(CartaProyecto.ficha_cifra(tr("COSTÓ"), tr("US$ %s M") % Tema.miles(roundi(float(a["costo"]))), tr("de %s M") % Tema.miles(roundi(tope))))
-	h.add_child(CartaProyecto.ficha_cifra(tr("META"), Tema.miles(PantallaReto._redondo(p.reto["meta"])), tr("lo que mueve la línea recta"), float(a["viajes"]) >= float(p.reto["meta"])))
+	h.add_child(CartaProyecto.ficha_cifra(tr("COSTÓ (US$)"), tr("%s M") % Tema.miles(roundi(float(a["costo"]))), tr("de %s M") % Tema.miles(roundi(tope))))
+	h.add_child(CartaProyecto.ficha_cifra(tr("META"), Tema.miles(PantallaReto._redondo(p.reto["meta"])), tr("lo que mueve una línea simple"), float(a["viajes"]) >= float(p.reto["meta"])))
 	h.add_child(CartaProyecto.ficha_cifra(tr("TU MARCA"), Tema.miles(PantallaReto._redondo(maxf(_antes, float(a["viajes"])))), tr("¡nueva!") if _marca and _antes > 0.0 else (tr("la primera") if _antes <= 0.0 else tr("sigue en pie")), true))
 	v.add_child(h)
 	var f := Tema.etiqueta(_frase(a), 13, Tema.TEXTO, false, 600)
+	f.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(f)
 	return c
 
 
 func _frase(a: Dictionary) -> String:
 	if _n < 3:
-		var pide := float(p.l.cfg()["reto"]["estrellas"][_n]) * float(p.reto["meta"])
-		return tr("Con %s viajes más ganas otra estrella.") % Tema.miles(maxi(100, ceili((pide - float(a["viajes"])) / 100.0) * 100))
+		return p.proxima_estrella(float(a["viajes"]))
 	return tr("Tres estrellas. Todavía te quedan US$ %s M para subir tu marca.") % Tema.miles(floori(float(p.reto["tope"]) - float(a["costo"])))
 
 
@@ -105,7 +105,7 @@ func _process(delta: float) -> void:
 	if _brillo >= float(_n):
 		set_process(false)
 		return
-	_brillo = float(_n) if Ajustes.reducir_movimiento else minf(float(_n), _brillo + delta * 2.6)
+	_brillo = float(_n) if not Movimiento.activo() else minf(float(_n), _brillo + delta * 2.6)
 	(find_child("Estrellas", true, false) as Control).queue_redraw()
 
 
