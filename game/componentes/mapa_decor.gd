@@ -326,6 +326,14 @@ static func color_region(m: MapaChile, id: String) -> Color:
 	return m.colores.get(id, Tema.color_aprobacion(float(m.valores.get(id, 50.0))))
 
 
+static func color_en_juego(m: MapaChile, id: String) -> Color:
+	## color_region, apagado si la región no está en juego (segunda votación, territorio de otra época).
+	var c := color_region(m, id)
+	if not m.atenuadas.has(id):
+		return c
+	return c.lerp(Color("#274A66"), 0.72) if m.colores.is_empty() else Color("#16405F")
+
+
 static func leyenda(ci: CanvasItem, m: MapaChile) -> void:
 	## Escala de color de la aprobación (abajo a la derecha del mapa), movida aquí desde MapaChile para hacerle sitio.
 	if not m.colores.is_empty():  # otra capa: su leyenda va en el riel

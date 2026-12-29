@@ -112,7 +112,7 @@ static func _consecuencias(col: VBoxContainer, ev: Dictionary, voto: Dictionary,
 	var primera_ok: bool = (int(voto["camara"]) >= int(voto["min_camara"])) if orden[0] == "camara" else (int(voto["senado"]) >= int(voto["min_senado"]))
 	var segunda_ok: bool = (int(voto["senado"]) >= int(voto["min_senado"])) if orden[0] == "camara" else (int(voto["camara"]) >= int(voto["min_camara"]))
 	if not primera_ok:
-		texto = Idioma.t("El proyecto cae en %s y no llega %s: pierdes capital político.") % [con_articulo("en", nombres[orden[0]]), con_articulo("a", nombres[orden[1]])]
+		texto = Idioma.t("El proyecto cae %s y no llega %s: pierdes capital político.") % [con_articulo("en", nombres[orden[0]]), con_articulo("a", nombres[orden[1]])]
 	elif not segunda_ok:
 		texto = Idioma.t("Aprobado %s, pero rechazado %s: el proyecto muere y pierdes capital político.") % [con_articulo("en", nombres[orden[0]]), con_articulo("en", nombres[orden[1]])]
 	elif bool(tc["recurso"]) and not bool(tc.get("requerimiento", true)):  # issue #105: solo el control preventivo obligatorio (Art. 93 N° 1)
@@ -134,11 +134,11 @@ static func _consecuencias(col: VBoxContainer, ev: Dictionary, voto: Dictionary,
 	cv.add_child(Tema.etiqueta(texto, 12, Tema.TEXTO))
 	if primera_ok and segunda_ok and not bool(tc.get("cae", false)):
 		cv.add_child(FirmaLey.crear(maxf(1.6, demora + 0.7)))  # issue #101: la firma presidencial se traza al promulgar
-		GolpePrensa.titular_ley(cv, ev)  # ítem 63: portada del diario si la ley es grande
+		GolpePrensa.titular_ley(cv, ev, maxf(2.0, demora + 1.2))  # ítem 63: portada del diario si la ley es grande
 	tarjeta.add_child(cv)
 	if primera_ok and segunda_ok and bool(tc.get("cae", false)):  # mejora #46: la ley que cae en el TC sacude la tarjeta (se apaga con «Reducir movimiento»)
 		var ref: WeakRef = weakref(tarjeta)  # el temporizador del árbol sobrevive a la tarjeta: capturarla directo da «Lambda capture was freed» si se cierra antes de 0,3 s
-		tarjeta.ready.connect(func() -> void: tarjeta.get_tree().create_timer(0.3).timeout.connect(func() -> void:
+		tarjeta.ready.connect(func() -> void: tarjeta.get_tree().create_timer(maxf(0.3, demora + 0.3)).timeout.connect(func() -> void:
 			var viva: Control = ref.get_ref()
 			if viva != null:
 				GolpePrensa.temblar(viva, 6.0)), CONNECT_ONE_SHOT)

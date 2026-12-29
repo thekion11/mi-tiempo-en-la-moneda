@@ -24,12 +24,11 @@ func _cuadros(n: int) -> void:
 		await process_frame
 
 
-func _abrir(cambios: Dictionary, origen: String = "camara", extra: Dictionary = {}) -> Control:
+func _abrir(cambios: Dictionary, origen: String = "camara", tipo: String = "") -> Control:
 	var voto := VOTO.duplicate()
 	voto.merge(cambios, true)
 	var v := {"voto": voto, "tc": {"recurso": false, "cae": false}, "aprobada": true, "origen": origen, "oficialismo": {"camara": 70, "senado": 24}}
-	v.merge(extra, true)
-	var c := OverlaysDia.evento({"id": "x", "titulo": "Ley de prueba", "hora": "VOTACIÓN", "descripcion": "", "efectos": [], "votacion": v}, func() -> void: _seguidas += 1, _nombres)
+	var c := OverlaysDia.evento({"id": "x", "tipo_ley": tipo, "titulo": "Ley de prueba", "hora": "VOTACIÓN", "descripcion": "", "efectos": [], "votacion": v}, func() -> void: _seguidas += 1, _nombres)
 	root.add_child(c)
 	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return c
@@ -54,6 +53,10 @@ func _hemis(n: Node) -> Array:
 	return n.find_children("*", "", true, false).filter(func(x: Node) -> bool: return x is Hemiciclo and not x.is_queued_for_deletion())
 
 
+func _hay_diario() -> bool:
+	return root.find_children("*", "", true, false).any(func(x: Node) -> bool: return x is TitularDiario)
+
+
 func _correr() -> void:
 	var antes := Ajustes.votos_juntos
 	Movimiento.forzado = 0
@@ -74,7 +77,7 @@ func _correr() -> void:
 		_check(int(h[0].total) == 155 and int(h[1].total) == 50, "la cámara de origen va primero")
 		_check(absf(h[0].global_position.y - h[1].global_position.y) < 1.0 and h[1].global_position.x > h[0].global_position.x, "van lado a lado, a la misma altura")
 	var t := _textos(c)
-	_check(t.contains("88 a favor, 55 en contra, 12 se abstienen") and t.contains("sobran 1") and t.contains("27 a favor, 23 en contra\n"), "cada cámara dice sus votos y su margen")
+	_check(t.contains("88 a favor, 55 en contra, 12 abstenciones") and t.contains("sobran 1") and t.contains("27 a favor, 23 en contra\n"), "cada cámara dice sus votos y su margen")
 	_check(t.contains("Se promulga sin reparos"), "debajo dice qué pasó con la ley")
 	_boton(c, "Continuar").pressed.emit()
 	_check(_seguidas == 1, "un solo toque basta para seguir (%d)" % _seguidas)
@@ -98,6 +101,27 @@ func _correr() -> void:
 	_check(h.size() == 2 and h[0].progreso > 0.0 and is_zero_approx(h[1].progreso), "el Senado no empieza hasta que termina la Cámara")
 	var pie := c.find_child("Consecuencias", true, false) as Control
 	_check(pie != null and pie.modulate.a < 0.05, "el resultado no se adelanta a los votos")
+	for x: Control in h:
+		_check(not x.accessibility_name.contains("88") and not x.accessibility_name.contains("27"), "el lector de pantalla tampoco lo adelanta (%s)" % x.accessibility_name)
+	c.queue_free()
+	c = _abrir({"camara": 60, "contra_camara": 83})
+	await _cuadros(4)
+	for l: Label in c.find_children("*", "Label", true, false):
+		if l.text.contains("no llegó"):
+			_check(l.modulate.a < 0.05, "que no llegó al Senado se dice después de contar")
+	c.queue_free()
+	c = _abrir({"abst_camara": 1, "contra_camara": 66})
+	await create_timer(6.5).timeout  # el Senado va ajustado (27 de 26): su cuenta es la lenta
+	_check(_textos(c).contains("una abstención") and (c.find_child("Consecuencias", true, false) as Control).modulate.a > 0.5, "al final se ve todo, y una abstención va en singular")
+	_check((_hemis(c)[0] as Control).accessibility_name.contains("88"), "y el lector de pantalla ya lo dice")
+	c.queue_free()
+	await _cuadros(2)
+	# la portada del diario de una ley grande espera a los dos sellos
+	c = _abrir({"senado": 40, "contra_senado": 10}, "camara", TitularDiario.TIPOS_GRANDES[0])
+	await create_timer(2.6).timeout
+	_check(not _hay_diario(), "la portada no tapa la cuenta del Senado")
+	await create_timer(2.4).timeout
+	_check(_hay_diario(), "y sale después del segundo sello")
 	c.queue_free()
 	await _cuadros(2)
 	# una acusación constitucional sigue en dos páginas

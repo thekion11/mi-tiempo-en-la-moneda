@@ -21,6 +21,7 @@ var seleccion: String = "":
 		if v != seleccion:
 			seleccion = v
 			queue_redraw()
+			MiniMapa.al_dia(self)
 var obras: Dictionary = {}  # id -> cantidad de obras en curso
 var obra_tipo: Dictionary = {}  # id -> ícono de la obra de la región (CapasMapa.tipo_obra, §FB #128)
 var obra_avance: Dictionary = {}  # id -> fracción (0 a 1) de su obra más avanzada: anillo del marcador (ObrasVista, ronda 12)
@@ -125,6 +126,7 @@ func actualizar(p_valores: Dictionary, p_obras: Dictionary = {}, p_propuestas: D
 	obras = p_obras
 	propuestas = p_propuestas
 	queue_redraw()
+	MiniMapa.al_dia(self)
 
 
 func _cam() -> Transform2D:
@@ -222,9 +224,7 @@ func _pintar_base(ci: CanvasItem, base: Transform2D, cam: Transform2D) -> void:
 		ci.draw_multiline(olas, Color(0.55, 0.78, 1.0, 0.10), 1.2)
 	ci.draw_set_transform_matrix(base * cam)
 	for id in _piezas.keys():
-		var col := MapaDecor.color_region(self, id)
-		if atenuadas.has(id):
-			col = col.lerp(Color("#274A66"), 0.72) if colores.is_empty() else Color("#16405F")
+		var col := MapaDecor.color_en_juego(self, id)
 		if id == seleccion:
 			col = col.lightened(0.18)
 		if id == _destello_id and _destello > 0.0:

@@ -32,7 +32,7 @@ static func pagina(col: VBoxContainer, camaras: Array, voto: Dictionary, nombres
 			demora = _camara(lado, camara, voto, nombres, int(oficialismo.get(camara, 0)), demora)
 			sigue = int(voto[camara]) >= int(voto["min_" + camara])
 		else:
-			_no_llego(lado, camara, nombres)
+			_no_llego(lado, camara, nombres, demora)
 	if oficialismo.values().any(func(n: Variant) -> bool: return int(n) > 0):
 		col.add_child(OverlaysDia._centrada("Anillo dorado: los asientos del oficialismo", 11, Tema.TEXTO_SUAVE))
 	return demora
@@ -60,9 +60,13 @@ static func _camara(lado: VBoxContainer, camara: String, voto: Dictionary, nombr
 	lado.add_child(h)
 	var fin := h.animar_votacion(minimo, favor, demora)
 	var margen := (Idioma.t("Requiere %d") % minimo) + (Idioma.t(" · faltaron %d") % (minimo - favor) if favor < minimo else Idioma.t(" · sobran %d") % (favor - minimo))
-	var cuenta := OverlaysDia._centrada("%s\n%s" % [Idioma.t("%d a favor, %d en contra") % [favor, contra] if abst == 0 else Idioma.t("%d a favor, %d en contra, %d se abstienen") % [favor, contra, abst], margen], 11, Tema.TEXTO_SUAVE if favor >= minimo else Tema.mal())
-	Movimiento.aparecer(cuenta, fin, 0.25)  # nunca contradice la cifra que va contando
+	var votos := Idioma.t("%d a favor, %d en contra") % [favor, contra]
+	if abst > 0:
+		votos += Idioma.t(", una abstención") if abst == 1 else Idioma.t(", %d abstenciones") % abst
+	var cuenta := OverlaysDia._centrada("%s\n%s" % [votos, margen], 11, Tema.TEXTO_SUAVE if favor >= minimo else Tema.mal())
 	lado.add_child(cuenta)
+	_despues(cuenta, fin)  # nunca contradice la cifra que va contando
+	_callar(h, fin)
 	var sello := SelloVoto.crear(favor >= minimo, fin + 0.05, LETRA_SELLO)
 	lado.add_child(sello)
 	var golpe := fin + 0.05 + SelloVoto.GOLPE if fin > 0.0 else 0.0
@@ -70,12 +74,13 @@ static func _camara(lado: VBoxContainer, camara: String, voto: Dictionary, nombr
 	return golpe
 
 
-static func _no_llego(lado: VBoxContainer, camara: String, nombres: Dictionary) -> void:
+static func _no_llego(lado: VBoxContainer, camara: String, nombres: Dictionary, demora: float) -> void:
 	_titulo(lado, camara, nombres)
 	var t := OverlaysDia._centrada(Idioma.t("El proyecto no llegó %s") % OverlaysDia.con_articulo("a", nombres[camara]), 12, Tema.TEXTO_SUAVE)
 	t.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lado.add_child(t)
+	_despues(t, demora)  # no se adelanta a la cuenta de la primera
 
 
 static func armar(cuerpo: VBoxContainer, ev: Dictionary, v: Dictionary, nombres: Dictionary, camaras: Array) -> void:
@@ -87,7 +92,36 @@ static func armar(cuerpo: VBoxContainer, ev: Dictionary, v: Dictionary, nombres:
 	pie.add_theme_constant_override("separation", 10)
 	cuerpo.add_child(pie)
 	OverlaysDia._consecuencias(pie, ev, v["voto"], v["tc"], nombres, camaras, golpe)
-	Movimiento.aparecer(pie, golpe, 0.3)
+	_despues(pie, golpe)
+
+
+static func _despues(c: Control, demora: float) -> void:
+	## Aparece cuando corresponde. Mientras tanto ocupa su lugar, pero ni se ve ni lo lee el lector de pantalla.
+	if demora <= 0.0 or not Movimiento.activo():
+		return
+	Movimiento.aparecer(c, demora, 0.25)
+	c.accessibility_name = Idioma.t("Votación en curso")
+	var ocultos: Array[Control] = []
+	for x: Control in [c] + c.find_children("*", "Control", true, false):
+		if x is Label:
+			ocultos.append(x)
+	var textos := ocultos.map(func(l: Label) -> String: return l.accessibility_name)
+	for l: Label in ocultos:
+		l.accessibility_name = Idioma.t("Votación en curso")
+	c.create_tween().tween_callback(func() -> void:
+		c.accessibility_name = ""
+		for k in ocultos.size():
+			if is_instance_valid(ocultos[k]):
+				ocultos[k].accessibility_name = textos[k]).set_delay(demora)
+
+
+static func _callar(h: Hemiciclo, demora: float) -> void:
+	## El nombre del hemiciclo trae los votos: el lector de pantalla los dice al terminar la cuenta, no antes.
+	if demora <= 0.0:
+		return
+	var nombre := h.accessibility_name
+	h.accessibility_name = Idioma.t("Votación en curso")
+	h.create_tween().tween_callback(func() -> void: h.accessibility_name = nombre).set_delay(demora)
 
 
 static func cambiar(al_cambiar: Callable) -> Button:
@@ -97,7 +131,13 @@ static func cambiar(al_cambiar: Callable) -> Button:
 	b.pressed.connect(func() -> void:
 		Ajustes.poner("votos_juntos", not Ajustes.votos_juntos)
 		Ajustes.guardar()
-		al_cambiar.call())
+		var con_foco := b.has_focus()
+		var padre := b.get_viewport()
+		al_cambiar.call()
+		if con_foco:  # con teclado, el foco pasa al botón que lo reemplaza
+			for x: Node in padre.find_children("CambiarVotacion*", "Button", true, false):
+				if not x.is_queued_for_deletion() and x != b:
+					(x as Button).grab_focus())
 	return b
 
 

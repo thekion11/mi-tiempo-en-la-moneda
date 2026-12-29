@@ -8110,8 +8110,8 @@ msgid "al "
 msgstr "to the "
 
 #: game/pantallas/overlays_dia.gd:112
-msgid "El proyecto cae en %s y no llega %s: pierdes capital político."
-msgstr "The bill falls in %s and doesn't reach %s: you lose political capital."
+msgid "El proyecto cae %s y no llega %s: pierdes capital político."
+msgstr "The bill falls %s and doesn't go %s: you lose political capital."
 
 #: game/pantallas/overlays_dia.gd:114
 msgid "Aprobado %s, pero rechazado %s: el proyecto muere y pierdes capital político."
@@ -24199,8 +24199,14 @@ msgstr " · %d to spare"
 msgid "%d a favor, %d en contra"
 msgstr "%d in favour, %d against"
 
-msgid "%d a favor, %d en contra, %d se abstienen"
-msgstr "%d in favour, %d against, %d abstain"
+msgid ", una abstención"
+msgstr ", 1 abstention"
+
+msgid ", %d abstenciones"
+msgstr ", %d abstentions"
+
+msgid "Votación en curso"
+msgstr "Vote in progress"
 
 msgid "El proyecto no llegó %s"
 msgstr "The bill never went %s"

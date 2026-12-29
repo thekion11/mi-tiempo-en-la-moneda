@@ -79,10 +79,31 @@ func _probar(m: MapaChile, donde: String) -> void:
 	var norte := mini.marco()
 	var mv := InputEventMouseMotion.new()
 	mv.position = Vector2(mini.size.x * 0.5, mini.size.y - 8.0)
+	mv.button_mask = MOUSE_BUTTON_MASK_LEFT
 	mini._gui_input(mv)
 	_clic(mini, mv.position, false)
 	_check(not m._zoom.moviendo and is_equal_approx(m._zoom.zoom, z0), "%s: al soltar se repinta, con el mismo acercamiento" % donde)
 	_check(is_equal_approx(m._zoom.pan.y, m.size.y * (1.0 - z0)) and mini.marco().position.y > norte.position.y, "%s: arrastrar abajo va al sur" % donde)
+	# mirando el océano, el marco sigue a la vista
+	for lado: float in [0.0, 1.0]:
+		m._zoom.pan = m.size * (1.0 - z0) * lado
+		var b := mini.marco()
+		_check(Rect2(Vector2.ZERO, mini.size).encloses(b) and b.size.x >= MiniMapa.MARCO_MIN - 0.01 and b.size.y >= MiniMapa.MARCO_MIN - 0.01, "%s: el marco no desaparece en el borde (%s)" % [donde, b])
+	# se repinta al elegir una región o al cambiar la aprobación, y una región fuera de juego va apagada
+	await _cuadros(3)
+	var dibujos := [0]
+	mini.draw.connect(func() -> void: dibujos[0] += 1)
+	m.seleccion = "maule" if m.seleccion != "maule" else "nuble"
+	await _cuadros(2)
+	_check(dibujos[0] == 1, "%s: al elegir una región el mini-mapa se repinta (%d)" % [donde, dibujos[0]])
+	m.actualizar(m.valores, m.obras, m.propuestas)
+	await _cuadros(2)
+	_check(dibujos[0] == 2, "%s: y al cambiar la aprobación (%d)" % [donde, dibujos[0]])
+	await _cuadros(5)
+	_check(dibujos[0] == 2, "%s: quieto no se redibuja" % donde)
+	m.atenuadas["atacama"] = true
+	_check(MapaDecor.color_en_juego(m, "atacama") != MapaDecor.color_region(m, "atacama"), "%s: una región fuera de juego va apagada" % donde)
+	m.atenuadas.erase("atacama")
 	# el punto tocado queda al centro
 	var c := mini._origen() + mini._normal(m.centro("maule")) * mini._escala()
 	mini.ir(c)

@@ -11,6 +11,7 @@ const ALTO_MIN := 72.0  # en un mapa muy bajo no hay sitio: queda solo «Ver tod
 const ESTIRAR := 1.7  # Chile es tan angosto que a esta escala no se reconocería
 const BOTON := Vector2(96.0, 44.0)
 const BORDE := 8.0
+const MARCO_MIN := 6.0
 
 var mapa: MapaChile
 var ver_todo: Button
@@ -72,7 +73,9 @@ func marco() -> Rect2:
 	var inv := mapa._zoom.vista().affine_inverse()
 	var a := _normal(inv * Vector2.ZERO)
 	var b := _normal(inv * mapa.size)
-	return Rect2(_origen() + a * _escala(), (b - a) * _escala()).intersection(Rect2(Vector2.ONE, size - Vector2(2.0, 2.0)))
+	var r := Rect2(_origen() + a * _escala(), (b - a) * _escala())
+	var desde := r.position.clamp(Vector2.ONE, size - Vector2.ONE * (MARCO_MIN + 1.0))  # mirando el océano, el marco queda pegado al borde: nunca desaparece
+	return Rect2(desde, (r.end.clamp(desde + Vector2.ONE * MARCO_MIN, (size - Vector2.ONE).max(desde + Vector2.ONE * MARCO_MIN))) - desde)
 
 
 func _normal(p: Vector2) -> Vector2:
@@ -85,7 +88,7 @@ func _draw() -> void:
 	draw_style_box(Tema.caja(Color(0.04, 0.13, 0.21, 0.88), 8, Color("#2B5D86"), 1), Rect2(Vector2.ZERO, size))
 	draw_set_transform_matrix(Transform2D(0.0, _escala(), 0.0, _origen()))
 	for id: String in mapa._mallas:
-		var c := Tema.ORO if id == mapa.seleccion else MapaDecor.color_region(mapa, id)
+		var c := Tema.ORO if id == mapa.seleccion else MapaDecor.color_en_juego(mapa, id)
 		draw_mesh(mapa._mallas[id], null, Transform2D.IDENTITY, c)
 	draw_set_transform_matrix(Transform2D.IDENTITY)
 	var r := marco()
@@ -108,10 +111,24 @@ func _gui_input(ev: InputEvent) -> void:
 		_arrastra = b.pressed
 		mapa._zoom.moviendo = b.pressed  # mientras se arrastra, el mapa mueve su caché; al soltar se repinta nítido
 		if b.pressed:
+			if mapa._zoom._tween != null:  # una animación en curso («Ver todo», riel) pisaría el toque
+				mapa._zoom._tween.kill()
 			ir(b.position)
 		else:
 			mapa._al_cambiar_vista()
 		accept_event()
-	elif ev is InputEventMouseMotion and _arrastra:
+	elif ev is InputEventMouseMotion and _arrastra and (ev as InputEventMouseMotion).button_mask & MOUSE_BUTTON_MASK_LEFT:
 		ir((ev as InputEventMouseMotion).position)
 		accept_event()
+
+
+func _notification(que: int) -> void:
+	if que == NOTIFICATION_VISIBILITY_CHANGED and _arrastra and not is_visible_in_tree():  # se abrió un panel a mitad del arrastre
+		_arrastra = false
+		mapa._zoom.moviendo = false
+
+
+static func al_dia(m: MapaChile) -> void:
+	## La región elegida, la capa o la aprobación cambiaron sin mover la vista.
+	if m._mini != null and m._mini.visible:
+		m._mini.queue_redraw()
