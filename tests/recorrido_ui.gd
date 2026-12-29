@@ -125,7 +125,7 @@ static func recorrer(arbol: SceneTree, visitar: Callable, alto: int = 844) -> vo
 	dia._abrir_urbano()  # mapa urbano de Gran Santiago (vista a pantalla completa)
 	await paso.call("mapa urbano")
 	if dia.motor.mod.lineas.activo():
-		dia._abrir_linea()  # construcción libre de líneas: el mapa y su análisis
+		PantallaLinea.abrir(dia)  # construcción libre de líneas: el mapa y su análisis
 		await paso.call("trazar línea")
 		var pl: PantallaLinea = dia._capa.find_children("*", "PantallaLinea", true, false)[-1]
 		for q in [Vector2(0.36, 0.12), Vector2(0.38, 0.17), Vector2(0.40, 0.22)]:
