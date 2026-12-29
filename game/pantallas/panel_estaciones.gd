@@ -204,9 +204,10 @@ func _mesa() -> Control:
 func _mostrar(c: CartaMano) -> void:
 	## En un teléfono bajo, la carta tocada y lo que dice quedan a la vista.
 	await get_tree().process_frame
-	if is_instance_valid(c) and is_inside_tree() and _dice_mas.get_child_count() > 0:
-		var hoja := _dice_mas.get_parent().get_parent().get_parent() as ScrollContainer
+	var hoja := _dice_mas.get_parent().get_parent().get_parent() as ScrollContainer
+	if is_inside_tree() and _dice_mas.get_child_count() > 0:
 		hoja.ensure_control_visible(c)
+		await get_tree().process_frame  # que la hoja ya se haya movido
 		hoja.ensure_control_visible(_dice_mas.get_child(0))
 
 
@@ -243,9 +244,8 @@ func _refrescar(entra: bool = false) -> void:
 	_sub.text = (Idioma.t("Ya funciona.") if bool(e["abierta"]) else Idioma.t("En obras: lo que elijas estará listo el día que abra.")) \
 			+ " " + Idioma.t("Tiene %d de 3: mural, locales y acceso.") % motor.mod.estaciones.elegido(String(ln["id"]), _i).size() \
 			+ (" " + Idioma.t(String(e["marca_texto"])) + "." if String(e["marca_texto"]) != "" else "")
-	e["mural"] = String(_prueba.get("m", e["mural"]))
-	e["comercio"] = String(_prueba.get("c", e["comercio"]))
-	e["acceso"] = String(_prueba.get("a", e["acceso"]))
+	for x in [["mural", "m"], ["comercio", "c"], ["acceso", "a"]]:
+		e[x[0]] = String(_prueba.get(x[1], e[x[0]]))
 	if entra:
 		_escena.poner(e)
 	else:

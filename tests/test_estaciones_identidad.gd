@@ -348,12 +348,12 @@ func _cartas(d: Dictionary) -> void:
 	_tocar(p, "Poner_c_aqui")
 	_check(root.gui_get_focus_owner() == p.find_child("Op_c_cafe", true, false), "con teclado, el foco queda en la carta puesta")
 	_check(avisos.size() == 1 and String(avisos[0]).contains(p._dice("c", "cafe", "nombre")) and String(avisos[0]).contains(String(m.estado.lineas_jugador[0]["nombres_estaciones"][0])) and veces[0] == antes_veces + 1 and not chapa.visible, "ponerlo avisa, actualiza la lista y deja de ser prueba (%s)" % [avisos])
-	m.estado.indicadores["fiscal"] = 0.0
+	m.estado.indicadores["fiscal"] = 0.1
 	_tocar(p, "Op_a_completo")
 	var b: Button = p.find_child("Poner_a_aqui", true, false)
-	_check(b.disabled and (p.find_child("CajaHoy", true, false) as Label).text == Idioma.t("No alcanza la caja: tienes %s.") % Tema.dec(0.0, 2), "sin caja no se puede y el motivo está junto al botón, en el idioma de quien juega")
+	_check(b.disabled and (p.find_child("CajaHoy", true, false) as Label).text == Idioma.t("No alcanza la caja: tienes %s.") % Tema.dec(0.1, 2), "sin caja no se puede y el motivo está junto al botón, en el idioma de quien juega")
 	var cara: CartaMano = p.find_child("Op_a_completo", true, false).get_parent()
-	_check(cara._arte.modulate != Color.WHITE and AyudaRed.ficha_caja_mal(cara, es.prever("P1:0", "a:completo"), 0.0) == "" and _nombre(p, "a_completo").contains(Idioma.t("Hoy no se puede")), "y la carta que no alcanzas a pagar lo dice (%s)" % [AyudaRed.fichas(cara)])
+	_check(cara._arte.modulate != Color.WHITE and AyudaRed.ficha_caja_mal(cara, es.prever("P1:0", "a:completo"), 0.1) == "" and _nombre(p, "a_completo").contains(Idioma.t("Hoy no se puede")), "y la carta que no alcanzas a pagar lo dice (%s)" % [AyudaRed.fichas(cara)])
 	p.free()
 	for x in [[0, "nombre", "detalle"], [2, "nombre_calle", "detalle_calle"]]:
 		var q := PanelEstaciones.crear(m, m.estado.lineas_jugador[x[0]], func(_t: String) -> void: pass)
@@ -384,6 +384,7 @@ func _pantalla(d: Dictionary) -> void:
 		(p.find_child("Poner_m_aqui", true, false) as Button).pressed.emit()
 		await process_frame
 		_check(m.mod.estaciones.de_estacion("P1", 2)["mural"] == "mar" and String(dicho[0]) != "", "ponerlo lo deja en la estación que miras")
+		_check(String(dicho[0]).contains(String(m.estado.lineas_jugador[0]["nombres_estaciones"][2])), "y el aviso nombra esa estación (%s)" % dicho[0])
 		(p.find_child("Poner_m_todas", true, false) as Button).pressed.emit()
 		await process_frame
 		_check(m.mod.estaciones.faltan("P1", "m").is_empty() and p.find_child("Poner_m_todas", true, false) == null, "y en todas las que faltan")
