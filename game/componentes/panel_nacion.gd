@@ -2,6 +2,8 @@ class_name PanelNacion
 extends Control
 ## "Chile por regiones": mapa con aprobación por región y lista con líneas guía, como en la maqueta.
 
+const PASO_DOS_LINEAS := 26.0  # con menos alto por región, el nombre y su aprobación no caben en dos líneas
+
 var _mapa: MapaChile
 var _lista: Control
 var _filas: Array[Dictionary] = []
@@ -55,7 +57,13 @@ func _dibujar() -> void:
 		_lista.draw_polyline(PackedVector2Array([c, Vector2(x_lista - 16.0, y)]), Color(1, 1, 1, 0.35), 1.0, true)
 		_lista.draw_circle(c, 2.4, Tema.CREMA)
 		_lista.draw_rect(Rect2(x_lista - 12.0, y - 9.0, 10.0, 18.0), col)
+		var pct := Tema.pct(float(f["valor"]))
+		if paso < PASO_DOS_LINEAS:  # teléfono bajo: nombre y cifra en la misma línea, para que no se pisen
+			_lista.draw_string(fuente, Vector2(x_lista + 6.0, y + 4.0), tr(String(f["nombre"])), HORIZONTAL_ALIGNMENT_LEFT, ancho_col - 38.0, 11, Tema.TEXTO)
+			_lista.draw_string(chico, Vector2(x_lista + ancho_col - 36.0, y + 4.0), pct, HORIZONTAL_ALIGNMENT_RIGHT, 28.0, 11, Tema.TEXTO_SUAVE)
+			continue
 		_lista.draw_string(fuente, Vector2(x_lista + 6.0, y - 1.0), tr(String(f["nombre"])), HORIZONTAL_ALIGNMENT_LEFT, ancho_col - 8.0, 12, Tema.TEXTO)
-		_lista.draw_string(chico, Vector2(x_lista + 6.0, y + 11.0), tr("Aprobación ") + Tema.pct(float(f["valor"])), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)
+		_lista.draw_string(chico, Vector2(x_lista + 6.0, y + 11.0), tr("Aprobación ") + pct, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)
 	var nota := tr("Límites: datos abiertos (ilustrativo)")  # como la maqueta: el mapa no define límites oficiales
-	_lista.draw_string(chico, Vector2(x0 - 12.0, size.y - 1.0), tr(nota), HORIZONTAL_ALIGNMENT_RIGHT, size.x - x0 + 4.0, 10, Tema.TEXTO_SUAVE)
+	var ancho_nota := chico.get_string_size(nota, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+	_lista.draw_string(chico, Vector2(size.x - 8.0 - ancho_nota, size.y - 1.0), nota, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)

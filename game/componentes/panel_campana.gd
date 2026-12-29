@@ -270,6 +270,7 @@ static func seccion_promesas(motor: MotorTurno, rearmar: Callable) -> Control:
 		var b := Tema.boton("%s\n%s" % [Idioma.t(String(nv["nombre"])), Idioma.t("votos ×%s · costo ×%s") % [Tema.dec(float(nv["aprobacion"])), Tema.dec(float(nv["costo"]))]],
 				Tema.ORO if elegido else FilasUI.HONDO, Tema.TINTA if elegido else Tema.TEXTO, 11, 52)
 		b.name = "Ambicion_%s" % k
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # en inglés o a 360 px la cifra baja de línea en vez de sacar la fila de la pantalla
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(func() -> void:
 			motor.mod.campana_dec.ambicion(String(k))

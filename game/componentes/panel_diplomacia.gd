@@ -78,7 +78,7 @@ static func organismos(col: VBoxContainer, motor: MotorTurno, avisar: Callable) 
 		if por_id.has(id) and estado != "miembro" and motor.estado.etapa == "gobierno" and not (g.get("id", "") == id):
 			var c: Dictionary = por_id[id]
 			var ver := dip.verificar_ingreso(id)
-			cuerpo.add_child(_accion(Idioma.t("%s · %d %% de éxito\nCuesta %s de capital y tarda %s. Si resulta: %s") % [String(c["meta"]), roundi(100.0 * dip.prob_ingreso(id)), Tema.dec(float(ing["costo_capital"])), Tema.cuantos(int(ing["semanas_gestion"]), "semana", "semanas"), PanelRedes.texto_efectos(c["efectos"])],
+			cuerpo.add_child(_accion(Idioma.t("%s · %d %% de éxito\nCuesta %s de capital y tarda %s. Si resulta: %s") % [Idioma.t(String(c["meta"])), roundi(100.0 * dip.prob_ingreso(id)), Tema.dec(float(ing["costo_capital"])), Tema.cuantos(int(ing["semanas_gestion"]), "semana", "semanas"), PanelRedes.texto_efectos(c["efectos"])],
 					"ingreso:" + id, bool(ver["ok"]), func() -> void: avisar.call("ingreso", dip.actuar("ingreso", id)), 64.0))
 		var tarjeta := FilasUI.tarjeta(cuerpo)
 		tarjeta.set_meta("organismo", id)

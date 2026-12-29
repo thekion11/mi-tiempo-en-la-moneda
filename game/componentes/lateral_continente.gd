@@ -92,7 +92,7 @@ static func _ficha(nombre: String, relacion: float, tema: String, al_tocar: Call
 	n.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	tx.add_child(n)
 	if tema != "":
-		var t := Tema.etiqueta(tema, 10, Tema.TEXTO_SUAVE)
+		var t := Tema.etiqueta(Idioma.t(tema), 10, Tema.TEXTO_SUAVE)
 		tx.add_child(t)
 	h.add_child(tx)
 	h.add_child(Tema.etiqueta_corta(str(roundi(relacion)), 13, col.lightened(0.25), true))

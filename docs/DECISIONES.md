@@ -2995,3 +2995,10 @@ Quinta de las cinco ideas de metro que eligió el dueño («Prepara las cinco»,
 
 **Pruebas:** `tests/test_sonidos_inauguracion.gd` (familias de `LLEGADA` existen, sonidos registrados y archivos de 0,5 a 4 s).
 
+## Nación y Mundo, también en inglés (29-dic-2026)
+
+- **Pedido:** la evaluación 4 encontró que en inglés «World» abría con 0 países y que el panel Nación se cortaba; entró en el trabajo de la semana que pidió Mario («los puntos de mejoras»).
+- **Mundo:** el continente elegido se guarda siempre en español (la clave de los datos) y solo se traduce al mostrarlo.
+- **Nación:** en campaña la fila tiene cinco botones y en inglés empujaba todo el panel fuera de la pantalla: van con menos relleno y, si no caben, el nombre pasa a dos líneas. Los mapas ceden alto para que el renglón del evento se vea siempre, y en teléfono bajo cada región ocupa una línea.
+- **Textos:** quedaron en inglés los tramos de relación, las visitas de Estado, la vocería, las redes, las potencias, los vecinos y las votaciones del Consejo.
+- `tests/test_nacion_cabe.gd` recorre las cinco vistas en español e inglés, en campaña y gobierno, en tres tamaños y con letra grande.

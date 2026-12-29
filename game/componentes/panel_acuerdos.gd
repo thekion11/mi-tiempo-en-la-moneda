@@ -23,7 +23,7 @@ static func crear(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> vo
 		var cuerpo := FilasUI.col(6)
 		var pp := motor.mod.mundo.pais(String(pr["iso"]))
 		cuerpo.add_child(Tema.etiqueta(Idioma.t("Propuesta de %s") % String(pp.get("nombre_oficial", pp.get("nombre", ""))), 14, Tema.ORO, true))  # nombre oficial (§EF punto 9)
-		cuerpo.add_child(Tema.etiqueta(Idioma.t("%s (acuerdo inventado) · %d %% de éxito si aceptas") % [String(a["nombre"]), roundi(100.0 * ac.prob_exito(String(pr["id"]), float(cfg["propuestas"]["bono_exito"])))], 12, Tema.TEXTO, false, 600))
+		cuerpo.add_child(Tema.etiqueta(Idioma.t("%s (acuerdo inventado) · %d %% de éxito si aceptas") % [Idioma.t(String(a["nombre"])), roundi(100.0 * ac.prob_exito(String(pr["id"]), float(cfg["propuestas"]["bono_exito"])))], 12, Tema.TEXTO, false, 600))
 		var fila := HBoxContainer.new()
 		fila.add_theme_constant_override("separation", 6)
 		for par in [[true, Idioma.t("Aceptar")], [false, Idioma.t("Rechazar")]]:

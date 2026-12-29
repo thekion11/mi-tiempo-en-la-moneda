@@ -3854,7 +3854,7 @@ msgstr "Approval "
 
 #: game/componentes/panel_nacion.gd:59
 msgid "Límites: datos abiertos (ilustrativo)"
-msgstr "Boundaries: open data (illustrative)"
+msgstr "Borders: open data (illustrative)"
 
 #: game/componentes/panel_nacion_completo.gd:107
 msgid "%s (semana %d)"
@@ -22198,3 +22198,219 @@ msgstr "Debate tied"
 
 msgid "No fuiste al debate"
 msgstr "You skipped the debate"
+
+msgid "Aliado cercano"
+msgstr "Close ally"
+
+msgid "Buena relación"
+msgstr "Good relationship"
+
+msgid "Relación correcta"
+msgstr "Proper relationship"
+
+msgid "Relación fría"
+msgstr "Cool relationship"
+
+msgid "Relación tensa"
+msgstr "Tense relationship"
+
+msgid "Abrir mercados"
+msgstr "Open markets"
+
+msgid "Una gira con empresas para vender más y atraer inversión."
+msgstr "A tour with companies to sell more and attract investment."
+
+msgid "La visita a {pais} cerró con anuncios de comercio e inversión."
+msgstr "The visit to {pais} closed with trade and investment announcements."
+
+msgid "La visita a {pais} terminó sin anuncios: las conversaciones siguen."
+msgstr "The visit to {pais} ended with no announcements: talks continue."
+
+msgid "Acuerdo de cooperación"
+msgstr "Cooperation agreement"
+
+msgid "Un acuerdo en ciencia, energía o seguridad que ayuda a ejecutar mejor en casa."
+msgstr "An agreement on science, energy or security that helps you deliver better at home."
+
+msgid "Chile y {pais} firmaron un acuerdo de cooperación."
+msgstr "Chile and {pais} signed a cooperation agreement."
+
+msgid "El acuerdo con {pais} quedó para más adelante."
+msgstr "The agreement with {pais} was left for later."
+
+msgid "Gesto político"
+msgstr "Political gesture"
+
+msgid "Una visita para acercar posiciones: casi siempre mejora la relación, sin anuncios."
+msgstr "A visit to bring positions closer: it almost always improves the relationship, with no announcements."
+
+msgid "La visita a {pais} acercó a los dos gobiernos."
+msgstr "The visit to {pais} brought the two governments closer."
+
+msgid "La visita a {pais} dejó una polémica y pocas fotos."
+msgstr "The visit to {pais} left a controversy and few photos."
+
+msgid "Instalar un mensaje"
+msgstr "Push a message"
+
+msgid "Desmentir una crítica"
+msgstr "Rebut a criticism"
+
+msgid "Defender un logro"
+msgstr "Defend an achievement"
+
+msgid "Vecina de la Villa"
+msgstr "Neighbour from the Villa"
+
+msgid "El Colectivero"
+msgstr "The Shared-Taxi Driver"
+
+msgid "Mamá de Tres"
+msgstr "Mum of Three"
+
+msgid "Estudiante con CAE"
+msgstr "Student with a CAE Loan"
+
+msgid "Panel de Domingo"
+msgstr "Sunday Panel"
+
+msgid "Diputado Opositor"
+msgstr "Opposition Deputy"
+
+msgid "Senadora de Enfrente"
+msgstr "Senator Across the Aisle"
+
+msgid "Militante Fiel"
+msgstr "Loyal Party Member"
+
+msgid "Alcalde Amigo"
+msgstr "Friendly Mayor"
+
+msgid "Memes de La Moneda"
+msgstr "La Moneda Memes"
+
+msgid "El Tío del Asado"
+msgstr "The Barbecue Uncle"
+
+msgid "Responder con datos"
+msgstr "Reply with facts"
+
+msgid "Responder con humor"
+msgstr "Reply with humour"
+
+msgid "Agradecer y compartir"
+msgstr "Thank and share"
+
+msgid "Contestar duro"
+msgstr "Hit back hard"
+
+msgid "Publicar un logro"
+msgstr "Post an achievement"
+
+msgid "Publicar un momento cercano"
+msgstr "Post a personal moment"
+
+msgid "Destacar a tu equipo"
+msgstr "Highlight your team"
+
+msgid "Paso fronterizo Los Libertadores y corredores bioceánicos"
+msgstr "Los Libertadores border crossing and bioceanic corridors"
+
+msgid "Salida al mar y gas: agenda pendiente"
+msgstr "Access to the sea and gas: unfinished business"
+
+msgid "Comercio y migración en la frontera norte"
+msgstr "Trade and migration on the northern border"
+
+msgid "Mayor socio comercial de la región"
+msgstr "The region's largest trading partner"
+
+msgid "Socio estable en el Mercosur"
+msgstr "A stable Mercosur partner"
+
+msgid "Corredor bioceánico por el norte"
+msgstr "Bioceanic corridor in the north"
+
+msgid "Alianza del Pacífico"
+msgstr "Pacific Alliance"
+
+msgid "Alianza del Pacífico y seguridad"
+msgstr "Pacific Alliance and security"
+
+msgid "Migración y relaciones diplomáticas tensas"
+msgstr "Migration and tense diplomatic relations"
+
+msgid "Energía y cooperación emergente"
+msgstr "Energy and emerging cooperation"
+
+msgid "Cooperación limitada"
+msgstr "Limited cooperation"
+
+msgid "Tu país"
+msgstr "Your country"
+
+msgid "Inversión, tecnología y seguridad"
+msgstr "Investment, technology and security"
+
+msgid "Cobre, litio y comercio"
+msgstr "Copper, lithium and trade"
+
+msgid "Acuerdo avanzado y transición verde"
+msgstr "Advanced agreement and green transition"
+
+msgid "EE. UU."
+msgstr "USA"
+
+msgid "Pasar de Estado asociado a miembro pleno"
+msgstr "Go from associate state to full member"
+
+msgid "Pasar de miembro asociado a miembro pleno"
+msgstr "Go from associate member to full member"
+
+msgid "Completar la adhesión"
+msgstr "Complete accession"
+
+msgid "Conseguir un lugar como país invitado"
+msgstr "Secure a place as a guest country"
+
+msgid "Ingresar al grupo"
+msgstr "Join the group"
+
+msgid "Volver al organismo"
+msgstr "Return to the organisation"
+
+msgid "Renovar una misión de paz"
+msgstr "Renew a peacekeeping mission"
+
+msgid "El Consejo vota la renovación de una misión de paz en un país que sale de un conflicto."
+msgstr "The Council votes on renewing a peacekeeping mission in a country emerging from conflict."
+
+msgid "Sanciones económicas"
+msgstr "Economic sanctions"
+
+msgid "Se propone sancionar a un gobierno acusado de violar una resolución anterior."
+msgstr "A proposal to sanction a government accused of breaching an earlier resolution."
+
+msgid "Corredor de ayuda humanitaria"
+msgstr "Humanitarian aid corridor"
+
+msgid "El Consejo vota abrir un corredor para llevar ayuda a la población civil de una zona en guerra."
+msgstr "The Council votes on opening a corridor to bring aid to civilians in a war zone."
+
+msgid "Llamado a un alto el fuego"
+msgstr "Call for a ceasefire"
+
+msgid "Una resolución pide el cese inmediato de las hostilidades entre dos Estados."
+msgstr "A resolution calls for an immediate end to hostilities between two states."
+
+msgid "Seguridad y cambio climático"
+msgstr "Security and climate change"
+
+msgid "Se propone que el Consejo trate el cambio climático como una amenaza para la paz."
+msgstr "A proposal for the Council to treat climate change as a threat to peace."
+
+msgid "Comercio digital"
+msgstr "Digital trade"
+
+msgid "Comercio y género"
+msgstr "Trade and gender"

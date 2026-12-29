@@ -143,7 +143,7 @@ func visitar(iso: String, objetivo: String) -> Dictionary:
 		_m.fx.aplicar_efecto(e2, 1.0, "")
 		hechos.append({"ind": ef["ind"], "delta": float(e2["delta"])})
 	e.registrar_accion("visita_estado", {"pais": iso, "objetivo": objetivo, "exito": exito})
-	return {"ok": true, "exito": exito, "efectos": hechos, "relacion": relacion(iso), "texto": String(o["texto_exito" if exito else "texto_fracaso"]).replace("{pais}", String(pais(iso).get("nombre_oficial", pais(iso)["nombre"])))}
+	return {"ok": true, "exito": exito, "efectos": hechos, "relacion": relacion(iso), "oficial": String(pais(iso).get("nombre_oficial", pais(iso)["nombre"])), "plantilla": String(o["texto_exito" if exito else "texto_fracaso"]), "texto": String(o["texto_exito" if exito else "texto_fracaso"]).replace("{pais}", String(pais(iso).get("nombre_oficial", pais(iso)["nombre"])))}
 
 
 func sumar_relacion(iso: String, delta: float) -> void:

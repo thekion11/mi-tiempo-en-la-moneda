@@ -5,6 +5,8 @@ extends RefCounted
 const RUTA_VECINOS := "res://data/vecinos.json"
 const RUTA_SUDAMERICA := "res://data/geo/sudamerica.json"
 const VISTAS := ["chile", "continente", "redes", "campana", "mundo"]  # claves de las migas (#17), en el orden de la fila
+const ALTO_MAPA := 240.0  # mínimo de los mapas de Chile y del continente: con más, en teléfono bajo o ventana de 720 el renglón del evento quedaba cortado
+const RELLENO_ANGOSTO := 6.0  # a los lados de cada botón cuando la fila tiene cinco (campaña)
 const ALTO_FILA := 48.0  # alto de los botones de la fila Chile/Continente/Redes/Campaña/Mundo (lista de bots #41); lo fija tests/test_fila_nacion_48px.gd
 
 # Pendiente rápida #27: los dos JSON del continente se leen y parsean una sola vez por sesión (solo lectura: nadie los modifica).
@@ -38,7 +40,7 @@ static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_eve
 	## vista_inicial: 0 Chile, 1 Continente, 2 Redes, 3 Campaña, 4 Mundo (el acceso directo del mapa abre Mundo, issue #100).
 	var pn := PanelNacion.new()
 	pn.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	pn.custom_minimum_size = Vector2(0, clampf(Tema.alto_util() - 240.0, 300.0, 470.0))  # crece con EXPAND; el mínimo cede en teléfonos bajos o con barra de gestos
+	pn.custom_minimum_size = Vector2(0, ALTO_MAPA)  # crece con EXPAND hasta llenar la pantalla
 	var vn := VBoxContainer.new()
 	vn.add_theme_constant_override("separation", 8)
 	var migas := Migas.crear([["nacion", Idioma.t("Nación")]])  # #17: «Nación › Continente › Perú»
@@ -59,6 +61,7 @@ static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_eve
 	lin_ev.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	banner.add_child(lin_ev)
 	var mb := MarginContainer.new()
+	mb.name = "EventoNacion"
 	mb.add_theme_constant_override("margin_left", 12)
 	mb.add_theme_constant_override("margin_right", 12)
 	mb.add_child(banner)
@@ -91,14 +94,13 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	b_mundo.visible = Desbloqueos.visible(motor, "mundo")
 	if b_camp.visible:  # cinco botones en 390 px: letra un punto menor para que «Continente» no se corte
 		for b in [b_chile, b_cont, b_redes, b_camp, b_mundo]:
-			b.add_theme_font_size_override("font_size", 12)
-			b.custom_minimum_size.x = Tema.TACTIL  # R1: letra fija de 12: no hace falta el ancho mínimo de la letra grande
+			_apretar(b)
 	for b in [b_chile, b_cont, b_redes, b_camp, b_mundo]:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		fila.add_child(b)
 	var cont := MapaContinente.new()
 	cont.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	cont.custom_minimum_size = Vector2(0, clampf(Tema.alto_util() - 301.0, 300.0, 470.0))  # en teléfono bajo deja sitio a la línea del país y al evento (integración: la cabecera de main es más alta)
+	cont.custom_minimum_size = Vector2(0, ALTO_MAPA)
 	cont.visible = false
 	var vec: Dictionary = datos_vecinos()
 	var preparar_cont := func(_c: Variant = null) -> void:  # oculto al abrir: se prepara en el cuadro siguiente (o al tocar Continente)
@@ -129,7 +131,7 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	cont.carta_soltada.connect(_soltar_exterior.bind(motor, cont, fichas, info, vec, al_cambiar))  # señal: se desconecta sola al liberar el mapa
 	cont.pais_tocado.connect(func(iso: String) -> void:
 		var d: Dictionary = vec["paises"].get(iso, {})
-		info.text = Idioma.t("%s · relación %d/100 · %s%s%s") % [_geo_nombre(cont, iso), roundi(float(cont.relaciones.get(iso, d.get("relacion", 0)))), String(d.get("tema", "")),
+		info.text = Idioma.t("%s · relación %d/100 · %s%s%s") % [_geo_nombre(cont, iso), roundi(float(cont.relaciones.get(iso, d.get("relacion", 0)))), Idioma.t(String(d.get("tema", ""))),
 				(Idioma.t(" · Tu gestión: ") + String(cont.pines[iso])) if cont.pines.has(iso) else "", _texto_tension(motor, iso)]
 		Migas.avisar(caja, "continente", [["pais", _geo_nombre(cont, iso)]]))
 	# Redes, Campaña y Mundo se arman al mostrarlos por primera vez (antes se armaban los tres, ocultos, en cada apertura):
@@ -163,6 +165,8 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 		PrimeraVez.panel(caja, ["", "nacion_continente", "nacion_redes", "nacion_campana", "nacion_mundo"][vista])  # #81: ayuda de primera vez
 		for k in range(botones.size()):
 			Tema.colorear(botones[k], Tema.ORO if k == vista else Tema.PANEL, Tema.TINTA if k == vista else Tema.TEXTO)
+			if b_camp.visible:
+				_apretar(botones[k])
 	b_chile.pressed.connect(mostrar.bind(0))
 	b_cont.pressed.connect(mostrar.bind(1))
 	b_redes.pressed.connect(mostrar.bind(2))
@@ -179,6 +183,20 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	else:
 		Migas.avisar(caja, "nacion", [["chile", Idioma.t("Chile")]])
 	return caja
+
+
+static func _apretar(b: Button) -> void:
+	## Con cinco botones, letra fija de 12 y menos relleno a los lados: «Continente» y «Social media» caben enteros desde 360 px; si no hay
+	## sitio en una línea, el nombre pasa a dos (entre palabras), y el que tiene el texto más largo recibe más ancho.
+	b.add_theme_font_size_override("font_size", 12)
+	for e: String in EstiloBoton.ESTADOS + ["hover_pressed"]:
+		var caja := b.get_theme_stylebox(e).duplicate() as StyleBox  # las cajas se comparten entre botones: se copia
+		caja.content_margin_left = RELLENO_ANGOSTO
+		caja.content_margin_right = RELLENO_ANGOSTO
+		b.add_theme_stylebox_override(e, caja)
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD
+	Tema.ancho_palabras(b, b.text, Tema.fuente_titulo(), 12)
+	b.size_flags_stretch_ratio = Tema.fuente_titulo().get_string_size(Idioma.t(b.text), HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 2.0 * RELLENO_ANGOSTO + 2.0
 
 
 static func _texto_tension(motor: MotorTurno, iso: String) -> String:
