@@ -446,5 +446,5 @@ func nombre(i: int, es: bool = false) -> String:
 
 func lider(i: int) -> Dictionary:
 	## Líder ficticio de la facción `i`: {nombre, genero}, sorteado con la semilla en leyes.json › facciones › lideres (la misma persona toda la carrera).
-	var lista: Array = cfg()["lideres"][lado()][i]
-	return lista[Huella.fnv32("%d:lider:%s" % [(_ref.get_ref() as MotorTurno).estado.semilla, IDS[i]]) % lista.size()] if ReglasGuardado.rige((_ref.get_ref() as MotorTurno).estado, ReglasGuardado.GABINETE) else lista[0]
+	var x: Variant = cfg()["lideres"][lado()][i]  # una partida de antes trae ahí a la persona de siempre (DatosAntes)
+	return x if x is Dictionary else x[Huella.fnv32("%d:lider:%s" % [(_ref.get_ref() as MotorTurno).estado.semilla, IDS[i]]) % (x as Array).size() if ReglasGuardado.rige((_ref.get_ref() as MotorTurno).estado, ReglasGuardado.GABINETE) else 0]
