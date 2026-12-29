@@ -193,8 +193,12 @@ func _asegurar_rasgos() -> void:
 		var p := {"nombre": nombre, "rol": rol}
 		p.merge(pistas, true)
 		var semilla := id if id != "" else nombre
+		if nombre.begins_with(CaraJugador.PREFIJO):
+			semilla = CaraJugador.semilla(nombre.trim_prefix(CaraJugador.PREFIJO))
 		if yo:  # el jugador: su cara sale de su nombre, igual en la ficha y en la televisión
-			semilla = CaraJugador.PREFIJO + Animo.nombre_jugador()
+			semilla = CaraJugador.semilla(Animo.nombre_jugador())
+		if semilla.begins_with(CaraJugador.PREFIJO):
+			p["nombre"] = semilla.trim_prefix(CaraJugador.PREFIJO)  # el mismo en la ficha, la televisión («Tú») y la carrera
 		_rasgos = RostroRasgos.calcular(semilla, p, 0)
 		if semilla.begins_with(CaraJugador.PREFIJO):
 			var elegida: Dictionary = CaraJugador.de_la_partida() if yo else CaraJugador.de(semilla.trim_prefix(CaraJugador.PREFIJO))

@@ -109,7 +109,7 @@ func _archivo() -> void:
 
 func _en_todas_partes(m: MotorTurno) -> void:
 	## La misma cara en la hoja, la ficha, la televisión y la carrera, para muchos nombres (algunos, de personajes del juego).
-	var nombres := ["", "La Pepa", "El Lalo", "Catalina Fuenzalida", String(Elenco.FICHAS["hacienda"]["nombre"])]
+	var nombres := ["", "El Teniente Rojas", "La Doctora", "Ana  Pérez", "La Pepa", "El Lalo", "Catalina Fuenzalida", String(Elenco.FICHAS["hacienda"]["nombre"])]
 	for i in range(60):
 		nombres.append("Persona %d" % i)
 	for n: String in nombres:
@@ -118,6 +118,7 @@ func _en_todas_partes(m: MotorTurno) -> void:
 		root.add_child(h)
 		h.elegir("pelo", "tomate")
 		var ref := _visto(h._busto)
+		var dibujo := str(h._busto.rasgos())
 		_check(String(h._busto.rasgos()["pelo"]) == "tomate" and h.cara.size() >= CaraJugador.OPCIONES.size(), "elegir una cosa fija toda la cara")
 		CaraJugador.guardar(Animo.nombre_jugador(), h.cara)
 		h.free()
@@ -125,7 +126,7 @@ func _en_todas_partes(m: MotorTurno) -> void:
 			var p := PersonajePixel.new()
 			p.id = otro[0]
 			p.nombre = otro[1]
-			_check(_visto(p) == ref, "«%s» se ve igual en todas partes (%s)" % [n, otro[0]])
+			_check(_visto(p) == ref and str(p.rasgos()) == dibujo, "«%s» se ve igual en todas partes (%s)" % [n, otro[0]])
 			p.free()
 
 
@@ -148,6 +149,12 @@ func _epoca(m: MotorTurno) -> void:
 	_check(f.find_child("CambiarCara", true, false) == null, "y su ficha no ofrece cambiarla")
 	f.free()
 	m.estado.partido.erase("escenario")
+	var suyo: Dictionary = m.estado.partido["personaje"]
+	m.estado.partido.erase("personaje")
+	CaraJugador.guardar(Animo.nombre_jugador(), {"pelo": "melena"})
+	_check(CaraJugador.de(Animo.nombre_jugador()).get("pelo") == "melena", "ese nombre tiene una cara guardada")
+	_check(CaraJugador.de_la_partida() == {}, "la partida rápida no hereda la cara de quien usó ese partido")
+	m.estado.partido["personaje"] = suyo
 
 
 func _la_hoja() -> void:
@@ -177,6 +184,16 @@ func _la_hoja() -> void:
 					_check(lleva == [valores[k]] if g[0] == "extras" else lleva == valores[k], "la carta %s %d lleva lo suyo" % [g[0], k])
 					var tiene: Variant = h._busto.rasgos()[g[0]]
 					_check(((c.get_theme_stylebox("normal") as StyleBoxFlat).border_color == Tema.ORO) == ((tiene as Array).has(valores[k]) if g[0] == "extras" else tiene == valores[k]), "el borde dorado marca la puesta")
+		h.elegir("lentes", "")  # sin nada que tape los ojos ni las patillas
+		h.elegir("pelo", "corto")
+		for rasgo: String in ["ojos", "cejas", "boca", "nariz", "forma", "barba"]:
+			var bustos := {}
+			for valor: Variant in CaraJugador.OPCIONES[rasgo]:
+				h.elegir(rasgo, valor)
+				bustos[_firma(h._busto)] = true
+			_check(bustos.size() == CaraJugador.OPCIONES[rasgo].size(), "el busto muestra cada opción de %s (%d)" % [rasgo, bustos.size()])
+		h.elegir("barba", "")
+		h.elegir("pelo", "rizado_largo")
 		_tocar(h, "Op_color_ropa_0")
 		h.elegir("extras", "aros")
 		h.elegir("extras", "aros")
@@ -226,7 +243,14 @@ func _creacion() -> void:
 	_tocar(paso, "ElegirCara")
 	await _cuadros(2)
 	_check(_hoja() != null, "apretar dos veces abre una sola hoja")
-	_check(_hoja().is_ancestor_of(root.gui_get_focus_owner()), "el teclado queda en la hoja")
+	for i in range(45):
+		var tecla := InputEventKey.new()
+		tecla.keycode = KEY_TAB
+		tecla.pressed = true
+		root.push_input(tecla)
+		if not _hoja().is_ancestor_of(root.gui_get_focus_owner()):
+			_check(false, "el teclado queda en la hoja (Tab %d)" % i)
+			break
 	_check(String(_hoja()._busto.rasgos()["pelo"]) == "melena", "la hoja parte de la que se ve")
 	_tocar(_hoja(), "Inicial")
 	_tocar(_hoja(), "Listo")
@@ -259,6 +283,12 @@ func _creacion() -> void:
 	_check(CaraJugador.de("Mi partido") == {"piel": 4}, "sin elegir no se toca la guardada")
 	CaraJugador.al_empezar({"nombre": "Mi partido", "personaje": {"nombre": "", "cara": {}}})
 	_check(CaraJugador.de("Mi partido") == {}, "elegir «La de tu nombre» borra la guardada")
+	var anonimo := PasoPersonaje.crear(datos["leyes"])
+	var dado := []
+	anonimo.listo.connect(func(x: Dictionary) -> void: dado.append(x))
+	anonimo._listo()
+	_check(dado[0].get("cara") == {}, "sin nombre ni cara elegida, no hereda la de otra partida")
+	anonimo.free()
 	var fijo := PasoPersonaje.crear(datos["leyes"], "Gobernante de la época")
 	_check(fijo.find_child("ElegirCara", true, false) == null, "a un gobernante de la época no se le cambia la cara")
 	fijo.free()

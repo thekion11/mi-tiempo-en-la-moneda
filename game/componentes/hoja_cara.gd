@@ -164,7 +164,6 @@ func _ready() -> void:
 func _poner(nueva: Dictionary) -> void:
 	cara = CaraJugador.limpiar(nueva)
 	_busto.pistas = _busto.pistas.merged({"cara": cara}, true)
-	_busto.emocion("contento")
 	_armar()
 
 

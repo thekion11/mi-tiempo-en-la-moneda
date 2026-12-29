@@ -207,6 +207,6 @@ func _listo() -> void:
 		return
 	var out := pj.duplicate(true)
 	out["nombre"] = "" if _nombre == null else _nombre.text.strip_edges()  # con nombre fijo, vacío: manda el del escenario (Animo.nombre_jugador)
-	if _eligio:
-		out["cara"] = _cara  # CaraJugador.al_empezar la guarda con su nombre
+	if _eligio or String(out["nombre"]) == "":  # sin nombre, la que se ve, para que no aparezca la de otra partida
+		out["cara"] = _cara_hoy()  # CaraJugador.al_empezar la guarda con su nombre
 	listo.emit(out)

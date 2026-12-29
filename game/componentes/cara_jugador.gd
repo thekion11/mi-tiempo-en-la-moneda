@@ -16,6 +16,7 @@ const OPCIONES := {
 	"lentes": ["", "redondos", "rectos", "gruesos", "medialuna"], "barba": ["", "bigote", "barba", "candado", "sombra", "bigotazo", "patillas"],
 	"ropa": ["traje", "blusa", "sueter", "camiseta", "chaleco", "bata"], "color_ropa": [0, 1, 2, 3, 4, 5, 6, 7],
 }
+const NO_SE_OFRECE := {"ropa": ["uniforme"]}  # puede venir con el nombre («Teniente…») y se conserva
 const FIJOS := {"separacion": [0, 1], "color_lentes": [0, 1, 2]}  # no se eligen: van con el resto para que la cara sea la misma en todas partes
 const EXTRAS: Array[String] = ["aros", "collar", "pecas", "lunar"]  # se suman: ninguno, uno o varios
 
@@ -38,7 +39,7 @@ static func limpiar(x: Variant) -> Dictionary:
 	if not x is Dictionary:
 		return res
 	for k: String in OPCIONES.keys() + FIJOS.keys():
-		var valores: Array = OPCIONES.get(k, FIJOS.get(k, []))
+		var valores: Array = OPCIONES.get(k, FIJOS.get(k, [])) + NO_SE_OFRECE.get(k, [])
 		var v: Variant = (x as Dictionary).get(k)
 		if v is float:  # así vuelven los números de un JSON
 			v = int(v)
@@ -47,6 +48,10 @@ static func limpiar(x: Variant) -> Dictionary:
 	if (x as Dictionary).get("extras") is Array:
 		res["extras"] = EXTRAS.filter(func(e: String) -> bool: return e in x["extras"])
 	return res
+
+
+static func semilla(nombre: String) -> String:
+	return PREFIJO + _clave(nombre)
 
 
 static func _clave(nombre: String) -> String:
@@ -61,8 +66,9 @@ static func de(nombre: String) -> Dictionary:
 
 static func de_la_partida() -> Dictionary:
 	## La de quien juega la partida abierta. Un gobernante de la época conserva la de su personaje, aunque alguien haya usado ese nombre.
+	## La partida rápida, sin personaje creado, tampoco hereda ninguna.
 	var m := Animo.motor()
-	if m != null and m.estado != null and EscenarioModos.nombre_jugador(m.estado.partido) != "":
+	if m != null and m.estado != null and (EscenarioModos.nombre_jugador(m.estado.partido) != "" or not m.estado.partido.has("personaje")):
 		return {}
 	return de(Animo.nombre_jugador())
 
