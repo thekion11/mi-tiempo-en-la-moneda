@@ -119,5 +119,66 @@ func _mundo(s: PantallaDia, m: MotorTurno, donde: String) -> void:
 				n += 1
 		_check(n > 0 and n == m.mod.mundo.paises(c).size(), "%s: %s muestra %d países" % [donde, c, n])
 	if Idioma.ingles():
-		for t in m.catalogo_leyes["mundo"]["tramos_relacion"]:
-			_check(Idioma.t(String(t["texto"])) != String(t["texto"]), "«%s» no tiene inglés" % t["texto"])
+		await _modos(s, m, donde)
+
+
+func _catalogo(o: Variant, r: Dictionary) -> void:
+	## Los textos de los catálogos de estas vistas que tienen que verse en inglés.
+	if o is Dictionary:
+		for k in (o as Dictionary):
+			if not String(k).begins_with("nota") and not String(k) in ["id", "fuente", "fuentes", "retrato", "usuario"]:
+				_catalogo(o[k], r)
+	elif o is Array:
+		for x in (o as Array):
+			_catalogo(x, r)
+	elif o is String and String(o).length() >= 3 and Idioma.t(String(o)) != String(o):
+		r[String(o)] = true
+
+
+func _modos(s: PantallaDia, m: MotorTurno, donde: String) -> void:
+	## En inglés, los modos de Mundo no dejan ningún texto del catálogo en español, con una resolución en votación.
+	var textos := {}
+	for k in ["mundo", "diplomacia", "exterior", "acuerdos"]:
+		_catalogo(m.catalogo_leyes[k], textos)
+	_catalogo(m.mod.mundo.catalogo["organismos"], textos)
+	_catalogo(m.mod.mundo.catalogo["consejo"], textos)
+	for par in PanelDiplomacia.POSTURAS:
+		textos[String(par[1])] = true
+	_check(textos.size() > 150, "el catálogo trae textos con inglés (%d)" % textos.size())
+	var st: Dictionary = m.estado.extra.get("dip", {}).duplicate(true)
+	if m.estado.etapa == "gobierno":
+		var con_asiento: Dictionary = m.mod.diplomacia._st().duplicate(true)
+		con_asiento["cs"].merge({"fase": "asiento", "desde": m.mod.diplomacia._ahora(), "ultimo_voto": -1000}, true)
+		m.estado.extra["dip"] = con_asiento
+		_check(not m.mod.diplomacia.resolucion_pendiente().is_empty(), "%s: hay una resolución en votación" % donde)
+	_mirar(s, textos, "%s, lista de países" % donde)
+	for modo in ["vecinos", "organismos", "consejo", "acuerdos", "paises"]:
+		for b: Button in s._zona_panel.find_children("*", "Button", true, false):
+			if b.is_visible_in_tree() and String(b.get_meta("modo", "")) == modo:
+				b.pressed.emit()
+				break
+		await _cuadros(2)
+		_mirar(s, textos, "%s, %s" % [donde, modo])
+	for b: Button in s._zona_panel.find_children("*", "Button", true, false):  # la ficha de un país, con las visitas de Estado
+		if b.is_visible_in_tree() and b.has_meta("pais"):
+			b.pressed.emit()
+			break
+	await _cuadros(2)
+	_mirar(s, textos, "%s, ficha de un país" % donde)
+	if st.is_empty():
+		m.estado.extra.erase("dip")
+	else:
+		m.estado.extra["dip"] = st
+
+
+func _mirar(s: PantallaDia, textos: Dictionary, donde: String) -> void:
+	var vistos := 0
+	for c: Control in s._zona_panel.find_children("*", "Control", true, false):
+		if not c.is_visible_in_tree() or not (c is Label or c is Button):
+			continue
+		var t := Idioma.t(String(c.get("text")))
+		vistos += 1
+		for e: String in textos:
+			if (" %s " % t.replace("\n", " ").replace(",", " ").replace(":", " ")).contains(" %s " % e):
+				_check(false, "%s: «%s» sigue en español en «%s»" % [donde, e.left(40), t.left(60)])
+	_check(vistos > 10, "%s: hay textos que mirar (%d)" % [donde, vistos])

@@ -92,9 +92,14 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	var b_mundo := Tema.boton("Mundo", Tema.PANEL, Tema.TEXTO, 13, ALTO_FILA)  # §CX; desde el issue #100 también se ve en campaña (antes lo reemplazaba «Campaña»)
 	b_mundo.name = "BotonMundo"
 	b_mundo.visible = Desbloqueos.visible(motor, "mundo")
+	var una_linea := false
 	if b_camp.visible:  # cinco botones en 390 px: letra un punto menor para que «Continente» no se corte
+		var total := 32.0  # las cuatro separaciones
+		for b: Button in [b_chile, b_cont, b_redes, b_camp, b_mundo]:
+			total += _entero(b.text)
+		una_linea = total <= Disposicion.lienzo().x - 24.0
 		for b in [b_chile, b_cont, b_redes, b_camp, b_mundo]:
-			_apretar(b)
+			_apretar(b, una_linea)
 	for b in [b_chile, b_cont, b_redes, b_camp, b_mundo]:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		fila.add_child(b)
@@ -166,7 +171,7 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 		for k in range(botones.size()):
 			Tema.colorear(botones[k], Tema.ORO if k == vista else Tema.PANEL, Tema.TINTA if k == vista else Tema.TEXTO)
 			if b_camp.visible:
-				_apretar(botones[k])
+				_apretar(botones[k], una_linea)
 	b_chile.pressed.connect(mostrar.bind(0))
 	b_cont.pressed.connect(mostrar.bind(1))
 	b_redes.pressed.connect(mostrar.bind(2))
@@ -185,8 +190,13 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	return caja
 
 
-static func _apretar(b: Button) -> void:
-	## Con cinco botones, letra fija de 12 y menos relleno a los lados: «Continente» y «Social media» caben enteros desde 360 px; si no hay
+static func _entero(texto: String) -> float:
+	## Ancho del botón con su nombre en una sola línea.
+	return Tema.fuente_titulo().get_string_size(Idioma.t(texto), HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 2.0 * RELLENO_ANGOSTO + 2.0
+
+
+static func _apretar(b: Button, una_linea: bool) -> void:
+	## Con cinco botones, letra fija de 12 y menos relleno a los lados: «Continente» y «Social media» caben enteros en el teléfono; si no hay
 	## sitio en una línea, el nombre pasa a dos (entre palabras), y el que tiene el texto más largo recibe más ancho.
 	b.add_theme_font_size_override("font_size", 12)
 	for e: String in EstiloBoton.ESTADOS + ["hover_pressed"]:
@@ -194,9 +204,9 @@ static func _apretar(b: Button) -> void:
 		caja.content_margin_left = RELLENO_ANGOSTO
 		caja.content_margin_right = RELLENO_ANGOSTO
 		b.add_theme_stylebox_override(e, caja)
-	b.autowrap_mode = TextServer.AUTOWRAP_WORD
+	b.autowrap_mode = TextServer.AUTOWRAP_OFF if una_linea else TextServer.AUTOWRAP_WORD
 	Tema.ancho_palabras(b, b.text, Tema.fuente_titulo(), 12)
-	b.size_flags_stretch_ratio = Tema.fuente_titulo().get_string_size(Idioma.t(b.text), HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 2.0 * RELLENO_ANGOSTO + 2.0
+	b.size_flags_stretch_ratio = _entero(b.text)
 
 
 static func _texto_tension(motor: MotorTurno, iso: String) -> String:
@@ -205,7 +215,7 @@ static func _texto_tension(motor: MotorTurno, iso: String) -> String:
 	if ex.cfg().is_empty() or not ex.vecinos().has(iso):
 		return ""
 	var l := ex.lider(iso)
-	return Idioma.t(" · Tensión %d/100 (%s) · %s: %s. Ver Mundo › Vecinos.") % [roundi(ex.tension(iso)), String(ex.cfg()["textos"]["niveles"][ex.nivel(iso)]), String(l["cargo"]), String(l["nombre"])]
+	return Idioma.t(" · Tensión %d/100 (%s) · %s: %s. Ver Mundo › Vecinos.") % [roundi(ex.tension(iso)), Idioma.t(String(ex.cfg()["textos"]["niveles"][ex.nivel(iso)])), Idioma.t(String(l["cargo"])), String(l["nombre"])]
 
 
 static func _geo_nombre(cont: MapaContinente, iso: String) -> String:

@@ -2511,7 +2511,7 @@ msgstr "Powers"
 
 #: game/componentes/lateral_continente.gd:31
 msgid "Vecinos y región"
-msgstr "Neighbors and region"
+msgstr "Neighbours and region"
 
 #: game/componentes/lateral_continente.gd:60
 msgid "Tensa"
@@ -22206,7 +22206,7 @@ msgid "Buena relación"
 msgstr "Good relationship"
 
 msgid "Relación correcta"
-msgstr "Proper relationship"
+msgstr "Cordial relationship"
 
 msgid "Relación fría"
 msgstr "Cool relationship"
@@ -22293,10 +22293,10 @@ msgid "El Tío del Asado"
 msgstr "The Barbecue Uncle"
 
 msgid "Responder con datos"
-msgstr "Reply with facts"
+msgstr "Answer with facts"
 
 msgid "Responder con humor"
-msgstr "Reply with humour"
+msgstr "Answer with humour"
 
 msgid "Agradecer y compartir"
 msgstr "Thank and share"
@@ -22377,7 +22377,7 @@ msgid "Ingresar al grupo"
 msgstr "Join the group"
 
 msgid "Volver al organismo"
-msgstr "Return to the organisation"
+msgstr "Return to the organization"
 
 msgid "Renovar una misión de paz"
 msgstr "Renew a peacekeeping mission"
@@ -22414,3 +22414,84 @@ msgstr "Digital trade"
 
 msgid "Comercio y género"
 msgstr "Trade and gender"
+
+msgid "Los miembros no permanentes los elige la Asamblea General por dos tercios de los miembros presentes y votantes (Carta, artículo 18, párrafo 2)."
+msgstr "Non-permanent members are elected by the General Assembly by two thirds of the members present and voting (Charter, Article 18, paragraph 2)."
+
+msgid "Los miembros salientes no son reelegibles para el periodo siguiente (Carta, artículo 23, párrafo 2)."
+msgstr "Retiring members are not eligible for immediate re-election (Charter, Article 23, paragraph 2)."
+
+msgid "Las decisiones que no son de procedimiento necesitan nueve votos, incluidos los de los cinco miembros permanentes (Carta, artículo 27, párrafo 3)."
+msgstr "Decisions that are not procedural need nine votes, including those of the five permanent members (Charter, Article 27, paragraph 3)."
+
+msgid "Equilibrio"
+msgstr "Balance"
+
+msgid "Firme"
+msgstr "Firm"
+
+msgid "ONU"
+msgstr "UN"
+
+msgid "CDH"
+msgstr "HRC"
+
+msgid "OEA"
+msgstr "OAS"
+
+msgid "OCDE"
+msgstr "OECD"
+
+msgid "AP"
+msgstr "PA"
+
+msgid "OMC"
+msgstr "WTO"
+
+msgid "FMI"
+msgstr "IMF"
+
+msgid "BM"
+msgstr "WB"
+
+msgid "BID"
+msgstr "IDB"
+
+msgid "OMS"
+msgstr "WHO"
+
+msgid "OPS"
+msgstr "PAHO"
+
+msgid "OIT"
+msgstr "ILO"
+
+msgid "Unesco"
+msgstr "UNESCO"
+
+msgid "OIEA"
+msgstr "IAEA"
+
+msgid "CPI"
+msgstr "ICC"
+
+msgid "Corte IDH"
+msgstr "IACtHR"
+
+msgid "STA"
+msgstr "ATS"
+
+msgid "CEPAL"
+msgstr "ECLAC"
+
+msgid "BAII"
+msgstr "AIIB"
+
+msgid "AIE"
+msgstr "IEA"
+
+msgid "OTAN"
+msgstr "NATO"
+
+msgid "OPEP"
+msgstr "OPEC"

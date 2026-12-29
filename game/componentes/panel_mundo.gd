@@ -3,6 +3,7 @@ extends RefCounted
 ## El mundo (docs/DECISIONES.md §CX): los 193 Estados Miembros de la ONU por continente, con la relación de cada uno con Chile, y las visitas
 ## de Estado como misiones con objetivo. Vive en el panel «Nación» (vista «Mundo») y en la hoja «Mundo» de Gestión (HojasGestion). Solo presentación: todo lo decide MotorMundo.
 
+const CON_THE := ["United ", "Netherlands", "Philippines", "Bahamas", "Maldives", "Gambia", "Islands", "Republic", "Congo", "Comoros"]  # nombres que en inglés llevan artículo
 const CONTINENTES := ["América", "Europa", "Asia", "África", "Oceanía"]
 const MODOS := [["paises", "Países"], ["vecinos", "Vecinos"], ["organismos", "Organismos"], ["consejo", "Consejo ONU"], ["acuerdos", "Acuerdos"]]
 
@@ -19,10 +20,18 @@ static func texto_cupo(motor: MotorTurno) -> String:
 	return Idioma.t("Puedes hacer una visita de Estado: cuesta %s y %s de capital. Elige un país.") % [Tema.cuantos(int(v["costo_movimientos"]), "movimiento", "movimientos"), Tema.dec(float(v["costo_capital"]))] if s == 0 else Idioma.t("Próxima visita de Estado en %s.") % Tema.cuantos(s, "semana", "semanas")
 
 
+static func en_frase(p: Dictionary) -> String:
+	## El país dentro de una frase: en español, su nombre oficial (§EF punto 9); en inglés, el corto, con «the» si lo lleva.
+	var corto := Idioma.t(String(p.get("nombre", "")))
+	if not Idioma.ingles():
+		return String(p.get("nombre_oficial", corto))
+	return "the " + corto if CON_THE.any(func(c: String) -> bool: return corto.contains(c)) else corto
+
+
 static func texto_resultado(r: Dictionary) -> String:
 	if not bool(r.get("ok", false)):
 		return Razones.texto(r)
-	return Idioma.t("%s %s · relación %d/100.") % [Idioma.t(String(r["plantilla"])).replace("{pais}", Idioma.t(String(r["oficial"]))), PanelRedes.texto_efectos(r["efectos"]), roundi(float(r["relacion"]))]
+	return Idioma.t("%s %s · relación %d/100.") % [Idioma.t(String(r["plantilla"])).replace("{pais}", en_frase(r["ficha"])), PanelRedes.texto_efectos(r["efectos"]), roundi(float(r["relacion"]))]
 
 
 static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
@@ -126,7 +135,11 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 		var rel := float(p["relacion"])
 		var mostrado := nombre_visible(p, ancho_nombre, 13)
 		var corto := Idioma.t(String(p["nombre"]))  # F37: la lista va por nombre corto; si se ve el oficial, el corto va debajo para ubicarlo
-		var b := FilasUI.fila_boton([[mostrado, 13, Tema.TEXTO, true], [("%s · " % corto if mostrado != corto else "") + "%s · %s" % [Idioma.t(String(p["subregion"])), Idioma.t(motor.mod.mundo.tramo(rel))], 11, Tema.TEXTO_SUAVE]], FilasUI.HONDO, 52.0)
+		var tramo := Idioma.t(motor.mod.mundo.tramo(rel))
+		var detalle := ("%s · " % corto if mostrado != corto else "") + "%s · %s" % [Idioma.t(String(p["subregion"])), tramo]
+		if Tema.fuente_texto(400).get_string_size(detalle, HORIZONTAL_ALIGNMENT_LEFT, -1, roundi(11.0 * Ajustes.escala_texto())).x > ancho_nombre:
+			detalle = "%s · %s" % [corto if mostrado != corto else Idioma.t(String(p["subregion"])), tramo]  # no cabe junto a la cifra: sin la subregión
+		var b := FilasUI.fila_boton([[mostrado, 13, Tema.TEXTO, true], [detalle, 11, Tema.TEXTO_SUAVE]], FilasUI.HONDO, 52.0)
 		b.set_meta("pais", String(p["iso"]))
 		var cifra := Tema.etiqueta_corta("%d" % roundi(rel), 15, color_relacion(rel), true)
 		cifra.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
@@ -191,6 +204,6 @@ static func _ficha(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 
 ## Nombre oficial largo del país (dueño, 8-dic-2026, §EF punto 9: «9 b»); si a ese tamaño no cabe en `ancho` px en una línea, el nombre corto (solo respaldo visual).
 static func nombre_visible(p: Dictionary, ancho: float, tam: int) -> String:
-	var oficial := String(p.get("nombre_oficial", p["nombre"]))
+	var oficial := Idioma.t(String(p.get("nombre_oficial", p["nombre"])))
 	var f := Tema.fuente_titulo()
 	return oficial if f.get_string_size(oficial, HORIZONTAL_ALIGNMENT_LEFT, -1, roundi(float(tam) * Ajustes.escala_texto())).x <= ancho else Idioma.t(String(p["nombre"]))

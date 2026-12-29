@@ -69,7 +69,7 @@ static func organismos(col: VBoxContainer, motor: MotorTurno, avisar: Callable) 
 		var estado := dip.estado_organismo(id)
 		var cuerpo := FilasUI.col(4)
 		var cab := HBoxContainer.new()
-		var nombre := Tema.etiqueta("%s · %s" % [String(o["sigla"]), String(o["nombre"])], 13, Tema.TEXTO, false, 600)
+		var nombre := Tema.etiqueta("%s · %s" % [Idioma.t(String(o["sigla"])), Idioma.t(String(o["nombre"]))], 13, Tema.TEXTO, false, 600)
 		nombre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cab.add_child(nombre)
 		cuerpo.add_child(cab)
@@ -90,7 +90,7 @@ static func organismos(col: VBoxContainer, motor: MotorTurno, avisar: Callable) 
 static func _sigla(motor: MotorTurno, id: String) -> String:
 	for o in motor.mod.mundo.catalogo.get("organismos", []):
 		if String(o["id"]) == id:
-			return String(o["sigla"])
+			return Idioma.t(String(o["sigla"]))
 	return id
 
 
@@ -105,7 +105,7 @@ static func consejo(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> 
 	var periodos: Array[String] = []
 	for p in real["periodos_chile"]:
 		periodos.append("%d-%d" % [int(p[0]), int(p[1])])
-	reglas.add_child(Tema.etiqueta(Idioma.t("%d miembros permanentes y %d no permanentes con mandato de %s. %s %s %s") % [(real["permanentes"] as Array).size(), int(real["no_permanentes"]), Tema.cuantos(int(real["duracion_anios"]), Idioma.t("año"), Idioma.t("años")), String(real["regla_eleccion"]), String(real["regla_reeleccion"]), String(real["regla_veto"])], 11, Tema.TEXTO_SUAVE))
+	reglas.add_child(Tema.etiqueta(Idioma.t("%d miembros permanentes y %d no permanentes con mandato de %s. %s %s %s") % [(real["permanentes"] as Array).size(), int(real["no_permanentes"]), Tema.cuantos(int(real["duracion_anios"]), Idioma.t("año"), Idioma.t("años")), Idioma.t(String(real["regla_eleccion"])), Idioma.t(String(real["regla_reeleccion"])), Idioma.t(String(real["regla_veto"]))], 11, Tema.TEXTO_SUAVE))
 	reglas.add_child(Tema.etiqueta(Idioma.t("Chile fue miembro no permanente en %s.") % ", ".join(periodos), 11, Tema.TEXTO_SUAVE))
 	col.add_child(FilasUI.tarjeta(reglas))
 	var estado := Tema.etiqueta("", 13, Tema.ORO, false, 600)
@@ -135,7 +135,7 @@ static func consejo(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> 
 				caja.add_child(Tema.etiqueta(Idioma.t(String(r["descripcion"])), 12, Tema.TEXTO_SUAVE))
 				for par in POSTURAS:
 					var ef: Array = r["opciones"][par[0]]["efectos"]
-					caja.add_child(_accion("%s%s" % [String(par[1]), "" if ef.is_empty() else "\n" + PanelRedes.texto_efectos(ef)], "voto:" + String(par[0]), gobierno, func() -> void: avisar.call("voto", dip.actuar("voto", String(par[0])))))
+					caja.add_child(_accion("%s%s" % [Idioma.t(String(par[1])), "" if ef.is_empty() else "\n" + PanelRedes.texto_efectos(ef)], "voto:" + String(par[0]), gobierno, func() -> void: avisar.call("voto", dip.actuar("voto", String(par[0])))))
 				caja.add_child(FilasUI.nota("Resolución inventada para el juego. Cada voto mueve la relación con los miembros permanentes."))
 				col.add_child(FilasUI.tarjeta(caja))
 		"espera":
