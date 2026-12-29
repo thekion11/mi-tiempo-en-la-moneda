@@ -29,7 +29,7 @@
   "escenario.economia.texto": "According to the collection of eras: {texto}.",
   "escenario.economia.exportaciones": "Main exports: {lista}.",
   "escenario.economia.moneda": "Currency: {moneda}.",
-  "escenario.economia.sin_informe": "No quarterly economic report: the game's uses the monetary policy rate, the inflation target and today's series, which do not fit the period.",
+  "escenario.economia.sin_informe": "No quarterly economic report: the game's report uses the monetary policy rate, the inflation target and today's series, which do not fit the period.",
   "escenario.propias.cartas.@esc_c_col_cabildo_abierto.carta.titulo": "Call an open cabildo",
   "escenario.propias.cartas.@esc_c_col_real_audiencia.carta.titulo": "Consult the Real Audiencia",
   "escenario.propias.cartas.@esc_c_col_tasa_encomienda.carta.titulo": "Set rates for encomienda labor",

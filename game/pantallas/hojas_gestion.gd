@@ -172,7 +172,7 @@ static func _hacienda(capa: Control, motor: MotorTurno, avisar: Callable, tras: 
 		c.add_child(lh)
 	var ctx := motor.economia.contexto()  # economía de la época con su fuente (escenarios de época; solo texto)
 	if ctx != "":
-		var nc := FilasUI.nota(Idioma.t("La economía de la época: %s") % Idioma.cifras_ingles(ctx))
+		var nc := FilasUI.nota(Idioma.t("La economía de la época: %s") % EconomiaEpocaTexto.texto(ctx))
 		nc.name = "ContextoEconomico"
 		c.add_child(nc)
 	if not hay and inf.visible:

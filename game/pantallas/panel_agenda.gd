@@ -129,7 +129,7 @@ static func presentar(motor: MotorTurno, al_presentar: Callable, abierto_inicial
 			if bool(motor.agenda.reingresar_reducida(rid).get("ok", false)):
 				Feedback.sonar("decision")
 				_recien = rid
-				al_presentar.call(Idioma.t("Versión reducida reingresada: «%s». Lo ves arriba, en la agenda del gobierno.") % motor._cartas_por_id[rid]["titulo"]))
+				al_presentar.call(Idioma.t("Versión reducida reingresada: «%s». Lo ves arriba, en la agenda del gobierno.") % Idioma.t(String(motor._cartas_por_id[rid]["titulo"]))))
 		col.add_child(b)
 	var catalogo := motor.agenda.agenda_catalogo()
 	if catalogo.is_empty():
@@ -276,7 +276,7 @@ static func _enviar(motor: MotorTurno, id: String, urgencia: String, ministro: S
 	if bool(r.get("ok", false)):
 		Feedback.sonar("decision")
 		_recien = id
-		al_presentar.call(Idioma.t("Proyecto presentado: «%s», urgencia %s. Lo ves arriba, en la agenda del gobierno.") % [motor._cartas_por_id[id]["titulo"], String(motor.agenda.urgencia(urgencia)["nombre"]).to_lower()])
+		al_presentar.call(Idioma.t("Proyecto presentado: «%s», urgencia %s. Lo ves arriba, en la agenda del gobierno.") % [Idioma.t(String(motor._cartas_por_id[id]["titulo"])), Idioma.t(String(motor.agenda.urgencia(urgencia)["nombre"])).to_lower()])
 		return
 	for h in respuesta.get_children():
 		h.queue_free()
