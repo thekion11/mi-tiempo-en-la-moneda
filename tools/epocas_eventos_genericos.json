@@ -11,8 +11,8 @@
    "razon": "Subsidios de riego y agua potable: Estado social del siglo XX."
   },
   "evt_terremoto": {
-   "desde": null,
-   "razon": "Terremoto y reconstrucción: atemporal."
+   "desde": 1965,
+   "razon": "«Decretar estado de catástrofe» y desplegar a las Fuerzas Armadas en la zona: la declaración de zona de catástrofe por decreto nace con la Ley 16.282 (julio de 1965), antecedente de la ONEMI. Antes, terremotos propios de cada época (esc_g_terremoto, col_terremoto) y los hechos reales (R1-épocas A-G1, 29-dic-2026)."
   },
   "evt_paro_transporte": {
    "desde": 1950,

@@ -17,6 +17,8 @@
     "prob_semana": 0.45,
     "prob_decision": 0.5,
     "cooldown_evento": 40,
+    "tope_veces_epoca": 3,
+    "nota_tope_veces_epoca": "R1-épocas A-G1 (29-dic-2026): en un gobierno de época (escenario «ep_…» o con su propio calendario) ningún evento al azar sale más de tope_veces_epoca veces en el periodo. Los gobiernos largos (Valdivia 12 años, Prieto y Bulnes 10) con un sorteo de tres eventos repetían cada uno 12 a 16 veces, apenas vencía su descanso. En los mandatos de 4 años de época (1990, 2018) ninguno pasa de 2, así que el tope no los toca; la partida de hoy no lo usa.",
     "cooldown_familia": 6,
     "cooldown_decision": 4,
     "silencio_libre": 2,

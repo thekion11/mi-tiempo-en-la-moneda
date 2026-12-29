@@ -2966,3 +2966,11 @@ Quinta de las cinco ideas de metro que eligió el dueño («Prepara las cinco»,
 
 **Pruebas:** `tests/test_sonidos_inauguracion.gd` (familias de `LLEGADA` existen, sonidos registrados y archivos de 0,5 a 4 s).
 
+
+## Terremotos y repeticiones en las épocas (29-dic-2026)
+
+**Origen:** segundo revisor de épocas, A-G1 y K #317 (237 partidas): «Terremoto en la zona centro» (`evt_terremoto`, «Decretar estado de catástrofe y desplegar a las Fuerzas Armadas») no tenía «desde» y salía en todas las épocas: 16 veces con Valdivia (1541), 13 con Prieto (1831), 12 con Bulnes (1841). En la Colonia y el siglo XIX el sorteo al azar es de tres eventos (terremoto, lluvias, marejadas) y cada uno vuelve apenas vence su descanso de 40 semanas. Aguirre Cerda (1938) recibía además el terremoto genérico de época (`esc_g_terremoto`) junto al de Chillán. La sala de crisis va aparte (#317).
+
+**Qué cambia:** (1) `evt_terremoto` con `desde: 1965` en `tools/epocas_eventos_genericos.json`: el texto habla de decretar la catástrofe por decreto y desplegar a las Fuerzas Armadas en la zona, lo que nace con la Ley 16.282 (julio de 1965, zona de catástrofe; antecedente de la ONEMI). El terremoto genérico de época (`terremoto` en `tools/epocas_eventos_propios.json`) llega ahora hasta 1964, así no van los dos. (2) Tope por gobierno: en una partida de época (escenario «ep_…» o con calendario propio; la misma prueba que la hoja de ruta) ningún evento al azar sale más de `director_eventos.tope_veces_epoca` = 3 veces en el periodo. Las veces las lleva `DirectorEventos` y viajan en la instantánea solo si hay alguna. En los mandatos de época de 4 años (1990, 2018) ningún evento pasaba de 2, así que no cambian; la partida de hoy no usa el tope (huellas de oro iguales). (3) Entrada opcional `salvo_hechos` en los eventos propios de época: ids de hechos reales que ya son el mismo suceso; `EpocaPropias` no suma el evento a un gobierno que trae alguno (Valparaíso 1906, Chillán 1939, Valdivia 1960).
+
+**Resultado (bot experto, semillas 1 y 2, mandato completo):** Valdivia, Prieto y Bulnes sin `evt_terremoto` y con 3 como máximo por evento (antes 13 a 16). **Prueba:** `tests/test_terremotos_epoca.gd`.

@@ -64,6 +64,20 @@ def _rango(x: dict, donde: str, err: list) -> None:
         err.append(f"{donde}: «desde» y «hasta» van como años enteros de {ANIO_MIN} a {ANIO_MAX}, con desde ≤ hasta")
 
 
+_HECHOS: set = set()
+
+
+def hechos() -> set:
+    """Ids de los hechos reales de los gobiernos (data/epocas/<época>.json › gobiernos[].eventos), para «salvo_hechos»."""
+    if _HECHOS:
+        return _HECHOS
+    out = _HECHOS
+    for f in sorted((ve.DATA / "epocas").glob("*.json")):
+        for g in leer(f).get("gobiernos", []):
+            out |= {str(e.get("id")) for e in g.get("eventos", []) if isinstance(e, dict)}
+    return out
+
+
 def evento_escenario(x: dict, dia: int = 1) -> dict:
     """El evento como lo escribe EpocaPropias.eventos (id con prefijo, tipo, etapa y día)."""
     return dict(x, id=PREFIJO_EVENTO + str(x.get("id", "")), tipo="programado", etapa="gobierno", dia_objetivo=dia)
@@ -115,10 +129,14 @@ def revisar(cartas: dict, eventos: dict, ctx: tuple) -> list:
         vistos: set = set()
         for i, x in enumerate(doc[nombre]):
             donde = f"{nombre}[{i}]"
-            if not isinstance(x, dict) or not {"desde", "hasta", clave} <= set(x) <= {"desde", "hasta", clave, "fecha"} or not isinstance(x.get(clave), dict) \
+            if not isinstance(x, dict) or not {"desde", "hasta", clave} <= set(x) <= {"desde", "hasta", clave, "fecha", "salvo_hechos"} or not isinstance(x.get(clave), dict) \
                     or ("fecha" in x and (clave != "evento" or not em._fecha(x["fecha"]) or not x["desde"] <= int(x["fecha"][:4]) <= x["hasta"])):
-                err.append(f"{donde}: cada entrada lleva «desde», «hasta», «{clave}» y, si es un evento, una «fecha» AAAA-MM-DD dentro del rango")
+                err.append(f"{donde}: cada entrada lleva «desde», «hasta», «{clave}» y, si es un evento, una «fecha» AAAA-MM-DD dentro del rango y «salvo_hechos»")
                 continue
+            if "salvo_hechos" in x:  # R1-épocas #317: hechos reales que ya son el mismo suceso (EpocaPropias no suma el evento a su gobierno)
+                sh = x["salvo_hechos"]
+                if clave != "evento" or not isinstance(sh, list) or not sh or len(set(map(str, sh))) != len(sh) or not all(isinstance(h, str) and h in hechos() for h in sh):
+                    err.append(f"{donde}: «salvo_hechos» es solo de eventos: una lista sin repetir de ids de hechos de data/epocas (gobiernos[].eventos)")
             _rango(x, donde, err)
             c = x[clave]
             cid = c.get("id")
@@ -178,6 +196,8 @@ def autoprueba(ctx: tuple) -> list:
         "evento con delta grande": (None, {"eventos": [dict(e0, evento=dict(e0["evento"], opciones=[{"texto": "a", "efectos": [{"ind": "capital", "delta": 20}]}]))]}),
         "entrada con clave desconocida": (None, {"eventos": [dict(e0, otra=1)]}),
         "evento con fecha fuera de su rango": (None, {"eventos": [dict(e0, fecha="2001-01-01")]}),
+        "salvo_hechos con un hecho que no existe": (None, {"eventos": [dict(e0, salvo_hechos=["ev_no_existe"])]}),
+        "salvo_hechos en una carta": ({"cartas": [dict(c0, salvo_hechos=["ev_1960_terremoto"])]}, None),
         "aprobación nacional sobre el tope": ({"cartas": [dict(c0, carta=dict(c0["carta"], efectos=[{"ind": "fiscal", "delta": -1},
                                                                                                    {"ind": "aprobacion", "delta": 2.5, "alcance": "nacional", "campana": 1}]))]}, None),
         "aprobación regional sobre el tope": ({"cartas": [dict(c0, carta=dict(c0["carta"], efectos=[{"ind": "fiscal", "delta": -1},

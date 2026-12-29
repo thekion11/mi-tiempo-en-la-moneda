@@ -9,6 +9,7 @@ extends RefCounted
 ##   real (no son un hecho: pueden volver en otro periodo de la carrera), repartidos a lo largo del mandato (el k-ésimo de n en el día
 ##   1 + (2k + 1) × mandato / (2n)) y corridos una semana si caen en la semana de un hecho del gobierno; hasta reglas.json › max_eventos
 ##   contando los hechos. Una entrada con «fecha» (AAAA-MM-DD; ronda 2) va en su día, comprimido como los hechos (EpocaEventos.eventos).
+##   Una con «salvo_hechos» (ids de hechos reales; R1-épocas #317) no se suma a un gobierno que ya trae alguno de esos hechos.
 ## Determinista, sin azar ni reloj: el escenario lleva todo lo que necesita (el replay no lee data/epocas/).
 
 const PREFIJO_EVENTO := "esc_g_"  # los hechos del gobierno son «esc_» + su id (EpocaEventos): los genéricos llevan su propio prefijo
@@ -47,7 +48,12 @@ static func eventos(datos: Dictionary, cfg: Dictionary, g: Dictionary, inicio: S
 	var ce: Dictionary = cfg.get("eventos", {})
 	var d0 := EpocaEventos._dias(String(g.get("desde", inicio)), ce)
 	var dur_gob := maxi(EpocaEventos._dias(String(g.get("hasta", inicio)), ce) - d0, 1)
+	var propios := {}  # ids de los hechos reales del gobierno: un evento con «salvo_hechos» no va junto al mismo suceso (R1-épocas #317)
+	for ev in g.get("eventos", []):
+		propios[String((ev as Dictionary).get("id", ""))] = true
 	for x in (cfg.get("propias", {}) as Dictionary).get("eventos", []):
+		if (x.get("salvo_hechos", []) as Array).any(func(h: Variant) -> bool: return propios.has(String(h))):
+			continue  # el terremoto genérico no se suma al de Valparaíso (1906), Chillán (1939) o Valdivia (1960)
 		if hechos.size() + sel.size() < int(r.get("max_eventos", 0)) and _en_rango(x, int(a[0]), int(a[1])):
 			if x.get("fecha") is String:
 				var off := maxi(0, EpocaEventos._dias(String(x["fecha"]), ce) - d0)
