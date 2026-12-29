@@ -77,7 +77,7 @@ var ciclo: int = 1  # periodo de la carrera política (1 = primera campaña; sub
 var carrera: Array[Dictionary] = []  # periodos ya cerrados: {ciclo, resultado, puntaje, aprobacion, turnos}
 var pendientes: Array[Dictionary] = []  # consecuencias programadas por decisiones: {tipo: efecto|evento, semana, origen, ...}
 var ultima_eleccion: Dictionary = {}  # detalle de la última votación presidencial (por región); solo salida, se recalcula al reproducir
-var dias_carrera: int = 0  # días jugados en periodos cerrados desde el inicio del mandato (reloj del calendario desde el ciclo 2)
+var dias_carrera: int = 0; var periodos_registro: Array = []  # días jugados en periodos cerrados desde el inicio del mandato (reloj del calendario desde el ciclo 2) y sus marcas en el registro (RelojPeriodos)
 
 
 func configurar(p_semilla: int, p_dias_turno: int = 7, p_leyes: Dictionary = {}) -> void:
@@ -144,7 +144,7 @@ func configurar(p_semilla: int, p_dias_turno: int = 7, p_leyes: Dictionary = {})
 	resultado_final = {}
 	ciclo = 1
 	carrera.clear()
-	dias_carrera = 0
+	dias_carrera = 0; periodos_registro.clear()
 	pendientes.clear()
 
 
