@@ -22226,3 +22226,15 @@ msgstr "tax cuts paid for by the companies"
 
 msgid "se acabó una rebaja de impuestos"
 msgstr "a tax cut ended"
+
+msgid "última semana"
+msgstr "last week"
+
+msgid "quedan %d semanas"
+msgstr "%d weeks left"
+
+msgid "Tus nombres en las Cortes"
+msgstr "Your appointees on the Courts"
+
+msgid "Su primer fallo importante llega en %s."
+msgstr "Their first major ruling comes in %s."

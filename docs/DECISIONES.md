@@ -3003,6 +3003,16 @@ Cambio de la aprobación media del gobierno contra la misma partida sin puntos (
 **Pruebas:** `tests/test_sonidos_inauguracion.gd` (familias de `LLEGADA` existen, sonidos registrados y archivos de 0,5 a 4 s).
 
 
+## Las ternas de jueces tienen nombre y consecuencias (29-dic-2026)
+
+**Origen:** dueño, 29-dic-2026: «esas 68 tambien agregalas» (registro de contenido perdido, entrada 27). La terna de la Corte de Apelaciones llegaba sin nombres, se olvidaba al firmar y no aparecía entre lo pendiente.
+
+- **Contador:** la terna, el reparo de la Contraloría y el informe del Consejo Fiscal cuentan en el número de «Congreso» y en lo que te queda por hacer, con sus semanas de plazo. Solo piden confirmar al terminar la semana cuando es la última. **De paso:** el aviso de los nombramientos directos de la ADP estaba escrito dentro de la etapa previa y nunca salía; ahora sale gobernando.
+- **Nombres:** cada terna trae tres personas ficticias distintas que no se repiten en el gobierno.
+- **Consecuencia:** 12 semanas después llega un fallo de quien nombraste, bueno o malo, como aviso breve: por años de carrera sale bien 7 de 10 veces, por conocer la región 6 de 10 y por recomendación 5 de 10. Se siente sobre todo en su región. «Tus nombres en las Cortes» muestra a quién pusiste y cómo le fue. Cifras ilustrativas; no describen casos reales.
+
+**Pruebas:** `tests/test_terna_apelaciones.gd` (nueva).
+
 ## Tu rasgo gobierna y las regiones cuentan su historia (29-dic-2026)
 
 **Origen:** el dueño, 29-dic-2026: «esas 68 tambien agregalas» (registro de contenido perdido, entradas 30 y 33). Sin mecánicas ni pantallas nuevas: solo datos sobre sistemas que ya existían.

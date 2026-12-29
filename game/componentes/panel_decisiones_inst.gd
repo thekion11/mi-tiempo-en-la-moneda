@@ -10,7 +10,10 @@ static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) ->
 	var col := FilasUI.col(8)
 	col.name = "PanelDecisionesInst"
 	var pend := motor.mod.nom.pendientes()
+	var jz := _jueces(motor)
 	if pend.is_empty():
+		if jz != null:
+			col.add_child(jz)
 		return col
 	col.add_child(Tema.etiqueta_corta(Idioma.t("TE TOCA RESPONDER"), 10, Tema.ORO, true))
 	var ahora := motor.eventos.semana_abs()
@@ -42,4 +45,27 @@ static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) ->
 			v.add_child(b)
 		var t := FilasUI.tarjeta(v)
 		col.add_child(t)
+	if jz != null:
+		col.add_child(jz)
 	return col
+
+
+static func _jueces(motor: MotorTurno) -> Control:
+	## «Tus nombres en las Cortes»: a quién nombraste, dónde y cómo le fue (null si a nadie todavía). Los cuatro últimos.
+	var l := InstitucionesNuevas.jueces(motor.mod.nom)
+	if l.is_empty():
+		return null
+	var ev := InstitucionesNuevas.evento_def(motor, "terna_apelaciones")
+	var v := FilasUI.col(4)
+	v.add_child(Tema.etiqueta(Idioma.t("Tus nombres en las Cortes"), 14, Tema.TEXTO, true))
+	for j in l.slice(-4):
+		var nombre := InstitucionesNuevas.ternados(motor, ev, String(j["id"]))[int(j["op"])]
+		v.add_child(Tema.etiqueta("%s · %s" % [nombre, Bancadas.nombre_region(motor, String(j["region"]))], 12, Tema.TEXTO, false, 600))
+		if j.has("bien"):
+			v.add_child(Tema.etiqueta(Idioma.t(String(ev["fallos"][int(j["op"])]["bien" if bool(j["bien"]) else "mal"]["titulo"])), 11, Tema.bien() if bool(j["bien"]) else Tema.mal()))
+		else:
+			var faltan := maxi(1, int(j["sem"]) - motor.eventos.semana_abs())
+			v.add_child(Tema.etiqueta(Idioma.t("Su primer fallo importante llega en %s.") % Tema.cuantos(faltan, "semana", "semanas"), 11, Tema.TEXTO_SUAVE))
+	var t := FilasUI.tarjeta(v)
+	t.name = "JuecesNombrados"
+	return t
