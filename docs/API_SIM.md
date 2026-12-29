@@ -940,6 +940,7 @@
 - `static nivel(m: MotorTurno, d: Dictionary, pregunta: String) -> String` — Nivel que deja ver la pregunta: «alta» (fortaleza), «media», «baja» (riesgo), «rota» (lealtad de alguien que ya sacaste) o «aliado»
 - `static responder(m: MotorTurno, slot: String, id: String, pregunta: String) -> Dictionary` — Respuesta a una pregunta: {pregunta, texto_pregunta, nivel, respuesta, fortaleza, riesgo, revela}. La respuesta sale del banco de
 - `static resumen(respuestas: Array) -> String` — «Técnica sólida, pero choca con el partido»: fortalezas y riesgos de lo ya preguntado en una línea ("" si aún no se sabe nada).
+- `static minuscula_inicial(s: String) -> String` — Una pieza en medio de la frase: solo su primera letra va en minúscula («Choca con RN» -> «choca con RN»); el resto, con sus siglas
 - `static inyectar(m: MotorTurno, slot: String, id: String) -> void` — Una figura del elenco nombrada ministra entra al catálogo de ministros de este motor con su id y los números de
 - `static reinyectar(m: MotorTurno) -> void` — Repone en el catálogo a las figuras del elenco nombradas en la partida (al restaurar una instantánea, que no rehace las entradas).
 
