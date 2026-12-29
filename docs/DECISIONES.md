@@ -2909,3 +2909,13 @@ Segunda de las cinco ideas de metro que eligió el dueño («Prepara las cinco»
 - **Repaso conjunto (27-dic-2026):** cómo funciona una línea se define por variante, no por propuesta: el «Bus rápido en vía exclusiva» a Valparaíso llevaba trenes de 800 personas; ahora lleva buses. El largo se mide de estación a estación, así que los vehículos que hacen falta son los mismos con los trazados de hoy y con los trazados limpios (que acortan el dibujo entre 9 y 58 %).
 - **La pantalla se rehízo (dueño, 28-dic-2026: «Rehacer la pantalla»; de líneas libres dijo «que sea estilo cartas y que no se vea como un formulario»):** la ficha de una línea es una mesa de juego. Arriba, la línea en corte y viva (`EscenaLinea`): la ciudad, un andén por estación con más o menos gente, los vehículos pasando tan seguido como decides y, de noche, la ciudad encendida. La estación que tocas habla (`VozAnden`). Abajo, tres cartas (`CartaServicio`): cada cuánto pasa, abrir de noche y comprar vehículos. Probar una carta cambia el dibujo y dice qué movería; solo jugarla cambia la partida, y frecuencia y horario se juegan juntos. La línea queda fija mientras se desplazan las cartas. Los números completos siguen, detrás de «Ver los números». Las reglas y las cuentas no cambiaron.
 - **Archivos generados:** cambian las huellas de oro y la partida de muestra, porque la mecánica es nueva. Ningún tope cambió. Pruebas: `tests/test_red_metro.gd`.
+
+## Barcos cargados y bus que llega en el mapa vivo (29-dic-2026)
+
+**Origen:** ítem 61 del plan de la semana del 29-dic: `MEJORAS_PRUEBA_03DIC.md` (punto 12) daba por hechos un barco que sale de los puertos con carga cuando sube la economía y un bus que llega a una región cuando termina una obra de transporte, pero en el mapa había un solo velero que no cambiaba. Solo presentación: `sim/` no cambia.
+
+**Barcos** (`MapaDecor.barcos`, `CapasMapa.barcos_carga`): sin crecimiento (0 % o menos) no zarpa ninguno; con crecimiento, uno, y uno más por cada punto sobre la media de largo plazo, hasta tres. Salen de Antofagasta (cobre), San Antonio (fruta) y Talcahuano (celulosa), mar adentro, y se pierden en el horizonte para volver a salir. Carguero claro con tres contenedores del color de la carga.
+
+**Bus** (`MapaDecor.llegadas`, `CapasMapa.llegadas_transporte`): en la región de cada obra de transporte terminada al cerrar la semana anterior (`ObrasVista.inauguradas`, ícono «train» de `tipo_obra`) un bus oro llega durante 9 s al abrir el mapa. Con «Reducir movimiento» barcos y bus quedan quietos a media salida.
+
+**Pruebas:** `tests/test_mapa_carga.gd`. Captura: `tools/captura_mapa_carga.gd`.

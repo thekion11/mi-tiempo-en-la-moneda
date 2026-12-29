@@ -111,9 +111,31 @@ static func aplicar(mapa: MapaChile, motor: MotorTurno, iso: String) -> void:
 	Ambiente.fiesta(mapa, motor, Feriados.fiesta_semana(iso))  # feriados en el mapa vivo (#112)
 	if mapa._decor != null:
 		(mapa._decor as MapaDecor).incendios = incendios(motor, iso)
+		(mapa._decor as MapaDecor).barcos = barcos_carga(motor)
+		(mapa._decor as MapaDecor).llegadas = llegadas_transporte(motor)
 
 
 static func pulsar(mapa: MapaChile, region: String) -> void:
 	## La región de un evento regional late unos segundos sobre el mapa (#59).
 	if region != "" and mapa._decor != null:
 		(mapa._decor as MapaDecor).pulsar(region)
+
+
+
+static func barcos_carga(motor: MotorTurno) -> int:
+	## Ítem 61: cuántos barcos cargados zarpan (0 a 3) según cuánto crece la economía sobre lo normal (solo presentación).
+	if motor.economia == null or not motor.economia.tiene("crecimiento"):
+		return 0
+	var sobre := motor.economia.valor("crecimiento") - motor.economia.media("crecimiento")
+	return 0 if motor.economia.valor("crecimiento") <= 0.0 else clampi(1 + int(floor(sobre / 1.0)), 1, 3)
+
+
+static func llegadas_transporte(motor: MotorTurno) -> Array:
+	## Ítem 61: regiones de las obras de transporte terminadas al cerrar la semana anterior (ahí llega el bus).
+	var res: Array = []
+	for o in ObrasVista.inauguradas(motor):
+		var r := String(o.get("region", ""))
+		if r != "" and tipo_obra(o, motor) == "train" and not res.has(r):
+			res.append(r)
+	return res
+
