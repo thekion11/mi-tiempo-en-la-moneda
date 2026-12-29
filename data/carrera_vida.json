@@ -1279,7 +1279,7 @@
     "sin_flag": "familia"
    },
    "titulo": "Alguien especial",
-   "texto": "Conoces a una persona con la que quieres compartir la vida.",
+   "texto": "Conoces a {pareja}, y te gustaría que se quedara en tu vida.",
    "opciones": [
     {
      "texto": "Formar familia",
@@ -1288,7 +1288,8 @@
       "ahorros": -1.0
      },
      "flag": "familia",
-     "cronica": "Formaste tu propia familia."
+     "cronica": "Formaste tu propia familia con {pareja}.",
+     "familia": "pareja"
     },
     {
      "texto": "Priorizar la carrera",
@@ -1306,8 +1307,8 @@
     "edad_min": 24,
     "flag": "familia"
    },
-   "titulo": "Llega un hijo",
-   "texto": "Nace tu primer hijo o hija. Todo cambia.",
+   "titulo": "Crece la familia",
+   "texto": "Nace {hijo}. Todo cambia.",
    "opciones": [
     {
      "texto": "Pedir el postnatal parental",
@@ -1316,7 +1317,8 @@
       "ahorros": -1.0,
       "red": -1.0
      },
-     "cronica": "Nació tu primer hijo o hija y te tomaste el tiempo."
+     "cronica": "Nació {hijo} y te tomaste el tiempo.",
+     "familia": "hijo"
     },
     {
      "texto": "Volver pronto al trabajo",
@@ -1324,7 +1326,8 @@
       "ahorros": 0.5,
       "bienestar": -4.0
      },
-     "cronica": "Nació tu primer hijo o hija y volviste pronto al trabajo."
+     "cronica": "Nació {hijo} y volviste pronto al trabajo.",
+     "familia": "hijo"
     }
    ]
   },
@@ -1588,7 +1591,7 @@
     "edad_min": 30
    },
    "titulo": "Tus padres envejecen",
-   "texto": "Tu madre y tu padre ya no pueden vivir solos. Alguien tiene que hacerse cargo.",
+   "texto": "Tu madre, {madre}, y tu padre ya no pueden vivir solos. Alguien tiene que hacerse cargo.",
    "opciones": [
     {
      "texto": "Llevarlos a vivir contigo",
@@ -1598,7 +1601,8 @@
       "reputacion": 1.0
      },
      "cronica": "Llevaste a tus padres a vivir contigo.",
-     "flag": "cuidas_padres"
+     "flag": "cuidas_padres",
+     "familia": "padres_contigo"
     },
     {
      "texto": "Pagar una residencia",
@@ -1606,7 +1610,8 @@
       "ahorros": -3.0,
       "bienestar": -2.0
      },
-     "cronica": "Pagaste una residencia para tus padres."
+     "cronica": "Pagaste una residencia para tus padres.",
+     "familia": "padres_residencia"
     }
    ]
   },
@@ -1614,10 +1619,12 @@
    "id": "hijo_tiempo",
    "cuando": {
     "flag": "familia",
-    "edad_min": 26
+    "edad_min": 26,
+    "hijo_edad_min": 5,
+    "hijo_edad_max": 17
    },
    "titulo": "«¿Vas a venir?»",
-   "texto": "Tu hija o hijo tiene una presentación en el colegio el mismo día de una reunión clave.",
+   "texto": "{hijo} tiene una presentación en el colegio el mismo día de una reunión clave.",
    "opciones": [
     {
      "texto": "Ir a la presentación",
@@ -1625,7 +1632,8 @@
       "bienestar": 6.0,
       "red": -2.0
      },
-     "cronica": "Elegiste estar en la presentación del colegio."
+     "cronica": "Elegiste estar en la presentación del colegio.",
+     "familia": "hijo_antes"
     },
     {
      "texto": "Ir a la reunión",
@@ -1635,7 +1643,8 @@
       "bienestar": -4.0
      },
      "cronica": "Faltaste a una presentación del colegio por una reunión.",
-     "flag": "ausente"
+     "flag": "ausente",
+     "familia": "hijo_antes"
     }
    ]
   },
@@ -1674,7 +1683,7 @@
     "edad_min": 30
    },
    "titulo": "La separación",
-   "texto": "Tu pareja decide separarse. La prensa local se entera.",
+   "texto": "{pareja} decide separarse. La prensa local se entera.",
    "opciones": [
     {
      "texto": "Separarse en silencio y con acuerdo",
@@ -1683,7 +1692,8 @@
       "ahorros": -2.0
      },
      "cronica": "Te separaste con un acuerdo, lejos de la prensa.",
-     "quita_flag": "familia_tensa"
+     "quita_flag": "familia_tensa",
+     "familia": "separacion"
     },
     {
      "texto": "Dar una entrevista",
@@ -1692,7 +1702,8 @@
       "reputacion": -3.0
      },
      "cronica": "Tu separación terminó en las noticias.",
-     "quita_flag": "familia_tensa"
+     "quita_flag": "familia_tensa",
+     "familia": "separacion"
     }
    ]
   },
@@ -3213,6 +3224,123 @@
      },
      "cronica": "Enseñaste a llevar cuentas claras.",
      "quita_flag": "liceo_cuentas_claras"
+    }
+   ]
+  },
+  {
+   "id": "padres_urgencia",
+   "reglas": 2,
+   "cuando": {
+    "flag": "cuidas_padres",
+    "edad_min": 31
+   },
+   "titulo": "Una noche en urgencias",
+   "texto": "Tu padre se cae en el baño a las tres de la mañana. {madre} te despierta sin saber qué hacer.",
+   "opciones": [
+    {
+     "texto": "Pasar la noche con ellos",
+     "efectos": {
+      "bienestar": -3.0,
+      "red": -1.0,
+      "reputacion": 1.0
+     },
+     "cronica": "Pasaste una noche en urgencias con tus padres."
+    },
+    {
+     "texto": "Contratar a alguien para las noches",
+     "efectos": {
+      "ahorros": -2.0,
+      "bienestar": 2.0
+     },
+     "cronica": "Contrataste a alguien que acompañara a tus padres de noche."
+    }
+   ]
+  },
+  {
+   "id": "padres_sobremesa",
+   "reglas": 2,
+   "cuando": {
+    "flag": "cuidas_padres",
+    "edad_min": 33
+   },
+   "titulo": "La sobremesa",
+   "texto": "{madre} y tu padre ya son parte de tu casa. Una noche te preguntan cómo estás, y esperan la respuesta larga.",
+   "opciones": [
+    {
+     "texto": "Contarles la verdad",
+     "efectos": {
+      "bienestar": 6.0,
+      "red": -1.0
+     },
+     "cronica": "Una sobremesa con tus padres te ordenó la cabeza."
+    },
+    {
+     "texto": "Decir que todo va bien",
+     "efectos": {
+      "bienestar": -2.0,
+      "red": 1.0
+     },
+     "cronica": "Les dijiste a tus padres que todo iba bien."
+    }
+   ]
+  },
+  {
+   "id": "promesa_cobrada",
+   "reglas": 2,
+   "cuando": {
+    "flag": "familia_tensa",
+    "edad_min": 28
+   },
+   "titulo": "La nota en el refrigerador",
+   "texto": "{pareja} dejó una nota con la fecha en que prometiste cambiar. Han pasado meses.",
+   "opciones": [
+    {
+     "texto": "Soltar un compromiso de la agenda",
+     "efectos": {
+      "red": -3.0,
+      "bienestar": 7.0
+     },
+     "cronica": "Cumpliste, tarde, lo que habías prometido en casa.",
+     "quita_flag": "familia_tensa",
+     "familia": "al_dia"
+    },
+    {
+     "texto": "Pedir un poco más de tiempo",
+     "efectos": {
+      "red": 1.0,
+      "bienestar": -5.0
+     },
+     "cronica": "Volviste a pedir tiempo en casa."
+    }
+   ]
+  },
+  {
+   "id": "hijo_no_pregunta",
+   "reglas": 2,
+   "cuando": {
+    "flag": "ausente",
+    "hijo_edad_min": 13,
+    "hijo_edad_max": 20
+   },
+   "titulo": "Ya no pregunta",
+   "texto": "{hijo} ya no pregunta si vas a ir. Te cuenta sus cosas cuando ya pasaron.",
+   "opciones": [
+    {
+     "texto": "Guardar un día a la semana para la casa",
+     "efectos": {
+      "red": -3.0,
+      "bienestar": 6.0
+     },
+     "cronica": "Guardaste un día a la semana para tu familia.",
+     "quita_flag": "ausente"
+    },
+    {
+     "texto": "Esperar a que se le pase",
+     "efectos": {
+      "red": 2.0,
+      "bienestar": -3.0
+     },
+     "cronica": "Dejaste pasar el silencio en casa."
     }
    ]
   }
@@ -5006,8 +5134,71 @@
    }
   ]
  },
+ "familia": {
+  "nota": "Tu familia en la Carrera (sim/carrera_familia.gd; dueño, 29-dic-2026: «esas 68 tambien agregalas», entradas 8 y 53). Nombres FICTICIOS, fijos para cada semilla. edad_hijo_antes: años que se le suponen a la hija o el hijo en las vidas guardadas antes de esta regla, que podían tener su presentación del colegio sin haber nacido. madre_edad_max: hasta qué edad tuya sigue tu madre en la familia que llega a La Moneda. La clave «familia» de una opción dice qué cambia en casa; «reglas»: 2, que el evento solo sale en las vidas nuevas. madre_edad_max_cuidas: lo mismo si tus padres viven contigo o en una residencia. de_siempre: la familia de quien gobernó sin jugar la Carrera, con los nombres de data/lineas_personajes.json › noche; edad, la del hijo al asumir.",
+  "nombres_fem": [
+   "Antonia",
+   "Catalina",
+   "Daniela",
+   "Constanza",
+   "Javiera",
+   "Macarena",
+   "Paula",
+   "Rocío",
+   "Sofía",
+   "Valeria",
+   "Josefa",
+   "Marcela"
+  ],
+  "nombres_masc": [
+   "Benjamín",
+   "Cristóbal",
+   "Diego",
+   "Felipe",
+   "Martín",
+   "Matías",
+   "Andrés",
+   "Rodrigo",
+   "Vicente",
+   "Esteban",
+   "Gonzalo",
+   "Simón"
+  ],
+  "nombres_madre": [
+   "Carmen",
+   "Gladys",
+   "Hilda",
+   "Inés",
+   "Luisa",
+   "Marta",
+   "Nelly",
+   "Olga",
+   "Rosa",
+   "Silvia",
+   "Teresa",
+   "Adriana"
+  ],
+  "edad_hijo_antes": 5,
+  "madre_edad_max": 60,
+  "madre_edad_max_cuidas": 70,
+  "de_siempre": {
+   "pareja": {
+    "nombre": "Andrea",
+    "fem": true
+   },
+   "hijo": {
+    "nombre": "Tomás",
+    "fem": false,
+    "edad": 14
+   },
+   "madre": {
+    "nombre": "Elena",
+    "fem": true
+   }
+  }
+ },
  "herencia": {
-  "nota": "Lo que la carrera deja a la partida presidencial (se guarda en el partido de la partida; reproducible): tus contactos y tu rival como figuras de tu entorno, tus marcas abiertas como esqueletos en el clóset, tu reputación, tu rival como contendor en el debate y tu liderazgo en el partido.",
+  "nota": "Lo que la carrera deja a la partida presidencial (se guarda en el partido de la partida; reproducible): tus contactos y tu rival como figuras de tu entorno, tus marcas abiertas como esqueletos en el clóset, tu reputación, tu rival como contendor en el debate y tu liderazgo en el partido. «habilidad»: puntos del árbol de habilidades por el título más alto (o la institución, si da más) más el cargo, el nivel laboral o el de tu empresa, el que dé más; leyes.json › puntos_habilidad › tope_carrera pone el máximo.",
   "figuras": {
    "mentor": "mentor",
    "empresario": "empresario",
@@ -5126,6 +5317,39 @@
     "efectos": {
      "cohesion": -1.0
     }
+   }
+  },
+  "habilidad": {
+   "titulo": {
+    "ninguno": 0,
+    "tecnico": 1,
+    "profesional": 1
+   },
+   "institucion": {
+    "postgrado": 2
+   },
+   "laboral": [
+    0,
+    0,
+    1
+   ],
+   "empresa": [
+    0,
+    0,
+    1,
+    2
+   ],
+   "cargo": {
+    "concejal": 1,
+    "core": 1,
+    "alcalde": 1,
+    "gobernador": 2,
+    "jefe_servicio": 1,
+    "subsecretario": 1,
+    "diputado": 1,
+    "senador": 2,
+    "ministro": 2,
+    "presidente": 2
    }
   }
  }

@@ -40,6 +40,12 @@ func hay() -> bool:
 	return not _cfg().is_empty()
 
 
+func cartas_cuentan() -> bool:
+	## ¿Suben su área las cartas que no son ley? (vitrina › cartas_cuentan, entrada 4). Una partida de la versión 23 no lo trae (DatosAntes):
+	## ahí, como entonces, solo las leyes llegaban con su área a la vitrina y a los índices.
+	return bool(_cfg().get("cartas_cuentan", false))
+
+
 func areas() -> Array[String]:
 	## Ids de las áreas, en el orden de los datos.
 	if _ids.is_empty() and hay():
@@ -73,8 +79,10 @@ func _st() -> Dictionary:
 	if int(st["c"]) != m.estado.ciclo:
 		st["c"] = m.estado.ciclo
 		st["ini"] = (st["n"] as Dictionary).duplicate()
-		for k in ["inv", "cartas", "dec", "obras", "logros", "otros"]:
+		for k in ["inv", "cartas", "dec", "obras", "logros"]:
 			st[k] = _vacio(0.0)
+		if _cfg().has("otras_vias"):  # una partida de la versión 23 (DatosAntes, sin otras_vias) no lleva «otros»: su estado queda como entonces
+			st["otros"] = _vacio(0.0)
 		st["prox"] = {}
 		st["sub"] = {}
 	return st

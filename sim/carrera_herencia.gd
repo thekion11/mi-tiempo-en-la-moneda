@@ -5,7 +5,8 @@ extends RefCounted
 ## la partida se reproduce igual aunque cambien los datos de la carrera. Tus contactos y tu rival pasan a ser las figuras de tu
 ## entorno (MotorPersonaje, V3-18) con su nombre y su vínculo; tus marcas abiertas, esqueletos en el clóset (V3-17); tu reputación,
 ## la reputación inicial de tu personaje; tu rival de generación es tu contendor en el debate presidencial (DebateTelevisado) y tu
-## liderazgo en el partido suma cohesión inicial. Cifras ilustrativas en data/carrera_vida.json › herencia.
+## liderazgo en el partido suma cohesión inicial. Tus estudios y tu cargo o trabajo más alto dan puntos de habilidad (al_crear), y tu
+## familia llega a La Moneda de noche (CarreraFamilia.herencia). Cifras ilustrativas en data/carrera_vida.json › herencia.
 
 
 static func personaje(v: CarreraVida) -> Dictionary:
@@ -61,6 +62,25 @@ static func cohesion(v: CarreraVida) -> float:
 	if bool(v.st["hitos"].get("fundador", false)):
 		x = maxf(x, float(c["fundador"]))
 	return x
+
+
+static func puntos_habilidad(v: CarreraVida, leyes: Dictionary) -> int:
+	## Puntos de habilidad que deja la vida: por el título más alto, más el cargo o el trabajo más alto (el que dé más), hasta
+	## leyes.json › puntos_habilidad › tope_carrera.
+	var h: Dictionary = v.cat["herencia"]["habilidad"]
+	var estudios := int(h["titulo"][v.nivel_titulo()])
+	for ti in v.st["titulos"]:
+		estudios = maxi(estudios, int(h["institucion"].get(String(ti["institucion"]), 0)))
+	var hitos: Dictionary = v.st["hitos"]
+	var oficio := maxi(int(h["laboral"][int(hitos.get("laboral", 0))]), int(h["empresa"][int(hitos.get("empresa", 0))]))
+	return mini(estudios + maxi(int(h["cargo"].get(CarreraPresidencia.cargo_mayor(v), 0)), oficio), int(leyes["puntos_habilidad"]["tope_carrera"]))
+
+
+static func al_crear(m: MotorTurno) -> void:
+	## Al crear la partida (y al reproducirla): fija en el árbol los puntos que trae la Carrera, con el tope vigente. Sin ellos no hace nada.
+	var n := mini(int((m.estado.partido.get("vida", {}) as Dictionary).get("habilidad", 0)), int(m.catalogo_leyes["puntos_habilidad"].get("tope_carrera", 0)))
+	if n > 0:
+		m.mod.habilidad.fijar_externos("carrera", n)
 
 
 static func aplicar(partido: Dictionary, res: Dictionary) -> void:

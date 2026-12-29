@@ -46,7 +46,7 @@ const FRASES_SIM := [
 	"Lealtad 60 · Ambición 40 · Competencia 70 · Rasgo: ambición · con preocupación", "Alcaldía de Maipú", "Ley N° 21.900 (ficticio)",
 	"Puedes volver a presentarla en 3 semanas", "tu decisión en el choque de Ana Rojas y Hugo Peñaloza", "la oposición: interpelación",
 	"Te quedan 3 nombramientos directos de jefes de servicio y 8 semanas para usarlos. Hazlo en «Gabinete» › «Nombramientos».",
-	"Escándalo en el partido: Ana Rojas", "Podrás usar otra en 2 semana(s).", "Ya hay 3 ministerios con presupuesto extra: más sería descontrol.",
+	"Escándalo en el partido: Ana Rojas", "Podrás usar otra en 2 semanas.", "Ya hay 3 ministerios con presupuesto extra: más sería descontrol.",
 ]
 ## Errores de un escenario con medidor, legitimidad y ramas (ErroresEscenario los traduce en el editor).
 const ERRORES := ["«medidor.tramos» n.º 2: «desde» y «hasta» van de 0 a 101, con «desde» menor.", "«medidor.tramos» n.º 1 (aviso) lleva «titulo» y «descripcion».",

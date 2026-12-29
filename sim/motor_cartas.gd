@@ -325,7 +325,7 @@ func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String, f: Arr
 		_programar_diferido(carta)  # la ley ya rige: su efecto a futuro empieza a contar ahora
 	var etapa := _m.estado.etapa
 	if etapa == "gobierno":
-		_m.economia.carta_jugada(f[FichasCartas.CAT], escala, carta if f[FichasCartas.LEY] != null or carta.has("area") else _VACIO)  # solo una ley mira sus efectos y solo una carta con área sube la vitrina (entrada 4: antes recibía _VACIO); lo ejecutado empuja la economía según su categoría (§CL)
+		_m.economia.carta_jugada(f[FichasCartas.CAT], escala, carta if f[FichasCartas.LEY] != null or (carta.has("area") and _m.mod.vitrina.cartas_cuentan()) else _VACIO)  # solo una ley mira sus efectos y solo una carta con área sube la vitrina (entrada 4: antes recibía _VACIO); lo ejecutado empuja la economía según su categoría (§CL)
 	var fx := _m.fx
 	var mult_pos := float(_m.catalogo_leyes["dinamica"].get("mult_aprobacion_positiva_cartas", 1.0))
 	var opo := _m.oposicion if etapa == "oposicion" else null  # fuera de oposición su multiplicador vale 1: no se consulta por cada efecto
@@ -380,14 +380,13 @@ func aprobar_propuesta(prop_id: String, variante_id: String, region_id: String =
 		custom["cobertura"] = snappedf(float(custom.get("cobertura", 0.0)), 0.0001)
 		if not _m.grafo.listo() or not _m.grafo.estaciones_validas(custom.get("estaciones", [])):
 			return {"ok": false, "razon": "trazado_invalido"}
-		variante = _m.grafo.variante_modificada(variante, custom["estaciones"], float(custom.get("ritmo", 0.0)), float(custom.get("cobertura", 0.0)))
+		variante = _m.grafo.variante_modificada(LineasJugador.base_de(variante, custom), custom["estaciones"], float(custom.get("ritmo", 0.0)), float(custom.get("cobertura", 0.0)))
 		variante_id = "M"
 	nombres = LineasJugador.nombres_limpios(nombres)
 	var id_linea := "P%d" % (_m.estado.lineas_jugador.size() + 1)
 	_m.estado.registrar_entrada("aprobar_propuesta", {"prop": prop_id, "variante": variante_id, "region": region_id, "custom": custom, "nombres": nombres})
 	_m.estado.pa_actual -= costo
-	var costo_musd := float(variante["costo_musd"])  # ítem 273: guarda contra una variante sin costo (división por cero)
-	var ratio := 1.0 if costo_musd <= 0.0 else clampf(float(prop["capacidad_musd"]) / costo_musd, float(_m.catalogo_leyes["dinamica"]["ratio_obra_min"]), 1.0)
+	var ratio := LineasJugador.parte_que_alcanza(prop, variante, _m.catalogo_leyes)
 	var region := String(prop.get("region", "")) if String(prop.get("region", "")) != "" else region_id  # la región propia de la propuesta manda sobre la seleccionada en el mapa (prueba 03-dic, punto 2)
 	var final: Array = []
 	for ef in variante["efectos"]:
@@ -397,8 +396,9 @@ func aprobar_propuesta(prop_id: String, variante_id: String, region_id: String =
 			_m.fx.aplicar_efecto(ef, ratio, "")
 	var dias := roundi(float(variante["plazo_anios"]) * 365.0 * ratio)
 	var titulo_obra := String(nombres.get("linea", "")) if String(nombres.get("linea", "")) != "" else String(prop["titulo"])
-	_m.obras.iniciar(_m.estado, "%s · %s" % [titulo_obra, variante["nombre"]], dias, region, "", final, {"propuesta": prop_id, "variante": variante_id, "linea": id_linea})
+	var obra := _m.obras.iniciar(_m.estado, "%s · %s" % [titulo_obra, variante["nombre"]], dias, region, "", final, {"propuesta": prop_id, "variante": variante_id, "linea": id_linea})
 	LineasJugador.registrar(_m, prop, prop_id, variante, variante_id, custom, nombres, id_linea)
+	InstitucionesNuevas.al_aprobar_linea(_m, _m.mod.nom, obra)
 	_m.estado.propuestas_abiertas.erase(prop_id)
 	_m.estado.propuestas_aprobadas.append(prop_id)
 	for id in _m.indices.que_abren(prop_id, _m.catalogo_cartas):  # índice precalculado (antes se recorrían las ~2.000 cartas, §EX)

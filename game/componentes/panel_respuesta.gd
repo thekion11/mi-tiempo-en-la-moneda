@@ -31,6 +31,10 @@ func _antetitulo() -> String:
 	return ""
 
 
+func _ayuda_antetitulo() -> String:
+	return RedCrecimiento.nombre(_dia["linea"])
+
+
 func _marcas() -> Dictionary:
 	## Lo que reemplaza a cada marca {…} de los textos.
 	return {}
@@ -153,7 +157,7 @@ func _armar() -> void:
 		h.queue_free()
 	var t := FilasUI.col(0)
 	var cual := Tema.etiqueta(_antetitulo(), 10, Tema.ORO, true)
-	cual.tooltip_text = RedCrecimiento.nombre(_dia["linea"])
+	cual.tooltip_text = _ayuda_antetitulo()
 	cual.mouse_filter = Control.MOUSE_FILTER_PASS
 	t.add_child(cual)
 	t.add_child(Tema.etiqueta(Idioma.t(String(_dia["datos"]["titulo"])), 19, Tema.TEXTO, true))

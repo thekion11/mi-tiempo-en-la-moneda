@@ -31,7 +31,7 @@ const PLANTILLAS: Array[String] = [
 	# elecciones en los países vecinos (sim/elecciones_vecinas.gd)
 	"%s: gana un gobierno %s a Chile", "Tras %s, la relación con %s %s %d puntos. %s",
 	# trazado propio de una línea (sim/grafo_trazado.gd)
-	"El costo (US$%d M) supera la capacidad fiscal (US$%d M): propongo construirlo por tramos; el primero cubre el %d %%.",
+	"El costo (US$%d M) supera la capacidad fiscal (US$%d M): propongo una versión que alcance a pagarse, el %d %% de la obra.",
 	"%d expropiaciones casi aseguran judicialización: puedo bajar el riesgo si aceptas ceder plazo o mover una estación.",
 	"El trazado cruza el río %d vez(veces): encarece la obra y alarga el plazo.",
 	# ficha de un personaje, alcaldes y la consola de trucos (sim/lineas_personajes.gd, fichas_personajes.gd, motor_trucos.gd)
@@ -41,9 +41,9 @@ const PLANTILLAS: Array[String] = [
 	"%s Cuenta regresiva: %d semanas para resolverla antes de que escale. Si la resuelves esta semana, rinde más.",
 	"%s Ventana de oportunidad: %d semanas.",
 	# los «no» de las facultades y del presupuesto extra (sim/motor_balas.gd, motor_presupuesto.gd) y la agenda (registro_leyes.gd)
-	"En el año %d se habilita el resto de la reserva.", "Podrás usar otra en %d semana(s).", "Te faltan %d puntos de capital político.",
+	"En el año %d se habilita el resto de la reserva.", "Podrás usar otra en %d semanas.", "Te faltan %d puntos de capital político.",
 	"Recupera capital (cumple promesas, negocia) hasta tener al menos %d.", "Te faltan %d puntos de capital: no alcanza para la versión completa.",
-	"Puedes usar una versión reducida al %d %% de sus efectos.", "Podrás darle otro en %d semana(s).",
+	"Puedes usar una versión reducida al %d %% de sus efectos.", "Podrás darle otro en %d semanas.",
 	"Ya hay %d ministerios con presupuesto extra: más sería descontrol.", "Solo puedes priorizar hasta %d proyectos de ese sector.",
 	"La regla fiscal limita los extras a %d puntos de fiscal por año y ya llevas %d.", "Con un nivel «%s» sí alcanza.",
 	"Las arcas no resisten: el fiscal quedaría bajo %d.", "Te faltan %d puntos de capital político para negociar el extra.",

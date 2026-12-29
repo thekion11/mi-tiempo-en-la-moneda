@@ -18,7 +18,7 @@ const QUITAR_LINEA: Array[String] = ["nueva", "nuevo", "construccion", "concesio
 
 static var _datos: Dictionary = {}
 static var _por_id: Dictionary = {}  # id de familia -> familia
-static var _cache: Dictionary = {}  # «id de obra|nombre» -> id de familia
+static var _cache: Dictionary = {}  # «id de obra|nombre|primer tramo» -> id de familia
 
 
 static func datos() -> Dictionary:
@@ -136,7 +136,8 @@ static func _base_m(motor: MotorTurno, prop: String) -> String:
 
 static func de(obra: Dictionary, motor: MotorTurno = null) -> String:
 	## Familia de la obra (con caché por obra).
-	var clave := "%s|%s" % [String(obra.get("id", "")), String(obra.get("nombre", ""))]
+	var tramo := bool(obra.get("primer_tramo", false))
+	var clave := "%s|%s|%s" % [String(obra.get("id", "")), String(obra.get("nombre", "")), tramo]
 	if _cache.has(clave):
 		return _cache[clave]
 	var fid := ""
@@ -150,6 +151,8 @@ static func de(obra: Dictionary, motor: MotorTurno = null) -> String:
 		if cid != "" and motor != null:
 			sectores = sectores_carta(motor._cartas_por_id.get(cid, {}))
 		fid = por_nombre(String(obra.get("nombre", "")), sectores, String(obra.get("sectra", "")) != "")
+	if tramo and fid == "tren_rapido":
+		fid = "tren"  # el primer tramo del tren rápido no llega al mar: esa ceremonia queda para cuando se completa
 	_cache[clave] = fid
 	return fid
 
@@ -168,6 +171,8 @@ static func historico(motor: MotorTurno) -> bool:
 static func para_mostrar(obra: Dictionary, motor: MotorTurno) -> String:
 	## La familia que se muestra: en épocas históricas, la genérica salvo las familias que ya existían.
 	var fid := de(obra, motor)
+	if historico(motor) and fid == "tren_rapido":
+		return "tren"  # el tren sí existía: no cae en la obra genérica
 	if historico(motor) and not DE_EPOCA.has(fid):
 		return "generica"
 	return fid
@@ -256,10 +261,9 @@ static func valores(obra: Dictionary, motor: MotorTurno) -> Dictionary:
 	var est: Array = []
 	if not ln.is_empty():
 		linea = String(ln["nombre"]) if bool(ln.get("nombre_propio", false)) else Idioma.t("Línea %s") % String(ln["id"])
-		est = ln.get("nombres_estaciones", [])
-	var dias_turno := float(motor.estado.dias_por_turno) if motor != null else 7.0
+		est = obra.get("estaciones", ln.get("nombres_estaciones", []))  # de una ampliación, las que suma
 	var ret := int(obra.get("retrasos", 0))
-	var semanas := ceili(float(obra.get("dias_totales", 0)) / maxf(1.0, dias_turno)) + ret
+	var semanas := ObrasVista.semanas_de_obra(motor, obra) if motor != null else ceili(float(obra.get("dias_totales", 0)) / 7.0) + ret
 	var reg := String(obra.get("region", ""))
 	return {"linea": linea, "primera": String(est[0]) if est.size() > 0 else "", "ultima": String(est[est.size() - 1]) if est.size() > 0 else "",
 		"estaciones_n": str(est.size()), "region": NombreRegion.de_id(motor.regiones.catalogo, reg, true) if motor != null else reg,

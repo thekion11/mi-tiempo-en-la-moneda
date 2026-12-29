@@ -91,7 +91,10 @@ static func rama(m: MotorTurno, por_id: Dictionary, id: String) -> Dictionary:
 
 static func _cumple(m: MotorTurno, si: Dictionary) -> bool:
 	## `si`: {ind, bajo | sobre}, {decision: {evento, idx}}, {elefante} o {recintos} (la carpeta de la sede del jugador,
-	## sim/sede_juegos.gd); con «cadena» (jugador o ministro), solo si la sede que corre es de ese origen.
+	## sim/sede_juegos.gd); con «cadena» (jugador o ministro), solo si la sede que corre es de ese origen. Con
+	## `ocurrio`, además ese capítulo tiene que haber llegado en esta misma crisis (así no se hereda lo que elegiste en otro gobierno).
+	if si.has("ocurrio") and not _ocurrio(m, String(si["ocurrio"])):
+		return false
 	if si.has("cadena") and m.mod.sede.cadena_sede() != String(si["cadena"]):
 		return false
 	if si.has("recintos"):
@@ -100,8 +103,18 @@ static func _cumple(m: MotorTurno, si: Dictionary) -> bool:
 		return m.mod.sede.elefante_cadena() == bool(si["elefante"])
 	if si.has("decision"):
 		return int(m.estado.decisiones.get(String(si["decision"]["evento"]), -1)) == int(si["decision"]["idx"])
+	if not si.has("ind"):
+		return true
 	var v := m.estado.ind(String(si["ind"]))
 	return (si.has("bajo") and v < float(si["bajo"])) or (si.has("sobre") and v > float(si["sobre"]))
+
+
+static func _ocurrio(m: MotorTurno, id: String) -> bool:
+	## ¿Ese capítulo llegó desde el último primer aviso de su crisis?
+	var oc := m.estado.eventos_ocurridos
+	var cuando := int(oc.get(id, -1))
+	var c := crisis_de(m, id)
+	return cuando >= 0 and (c.is_empty() or cuando >= int(oc.get(String(c["inicio"]), 0)))
 
 
 static var _de := {}

@@ -27,7 +27,7 @@ static func _octilineal(a: Vector2, b: Vector2) -> PackedVector2Array:
 static func preparar(tam: Vector2, margen: Vector2, propias: Array) -> Dictionary:
 	var clave := "%d,%d,%d,%d,%d,%s" % [int(tam.x), int(tam.y), int(margen.x), int(margen.y), propias.size(), UrbanoBase.fecha_iso]
 	for ln in propias:
-		clave += "|%s%s%d" % [ln["id"], ln["estado"], hash([ln["estaciones"], ln.get("nombres_estaciones", [])])]  # otra partida puede tener la misma línea por otro lado
+		clave += "|%s%s%d" % [ln["id"], ln["estado"], hash([ln["estaciones"], ln.get("nombres_estaciones", []), ln.get("ampliaciones", [])])]  # otra partida puede tener la misma línea por otro lado
 	if clave == _clave:
 		return _cache
 	var d := UrbanoBase.datos()
@@ -75,6 +75,12 @@ static func preparar(tam: Vector2, margen: Vector2, propias: Array) -> Dictionar
 		for q in ln["estaciones"]:
 			pts2.append(a_px.call(Vector2(float(q[0]), float(q[1]))))
 		lineas.append(_linea(String(ln["id"]), UrbanoBase.color_propia(ln), pts2, ln.get("nombres_estaciones", []), [], String(ln["estado"]) == "operativa"))
+		for am in ln.get("ampliaciones", []):  # en obras: discontinua, desde la punta de la que sale
+			var pts3: Array = [pts2[0] if String(am["desde"]) == "ini" else pts2[pts2.size() - 1]]
+			for q in am["estaciones"]:
+				pts3.append(a_px.call(Vector2(float(q[0]), float(q[1]))))
+			lineas.append(_linea(String(ln["id"]), UrbanoBase.color_propia(ln), pts3, [""] + (am["nombres_estaciones"] as Array), [], false))
+			lineas[-1]["ampliacion"] = true  # lleva el id de su línea: lo que va por id (la carga de cada estación) no es de este tramo
 	var rio := PackedVector2Array()
 	for pl in d["rio"]:
 		var rp := PackedVector2Array()

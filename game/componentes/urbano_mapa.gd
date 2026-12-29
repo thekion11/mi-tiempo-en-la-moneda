@@ -105,12 +105,12 @@ func _draw() -> void:
 		reservados.append_array(ultimas_fichas)
 	var mk: Array = datos["marcadores"]
 	for i in range(mini(mk.size(), marcadores.size())):
-		var c := UrbanoBase.a_px(mk[i], size, MARGEN) * zoom + pan
+		var c := UrbanoBase.a_px(marcadores[i].get("p", mk[i]), size, MARGEN) * zoom + pan
 		reservados.append(Rect2(c - Vector2(18, 18), Vector2(36, 36)))
 	if not _en_movimiento:  # al arrastrar o acercar los nombres se omiten (menos detalle, más fluidez) y vuelven al soltar
 		ultimas_etiquetas = UrbanoRotulos.etiquetas(self, size, MARGEN, zoom, pan, reservados)
 	for i in range(mini(mk.size(), marcadores.size())):
-		var c2 := UrbanoBase.a_px(mk[i], size, MARGEN) * zoom + pan
+		var c2 := UrbanoBase.a_px(marcadores[i].get("p", mk[i]), size, MARGEN) * zoom + pan  # la obra de una línea propia, sobre su recorrido
 		var m: Dictionary = marcadores[i]
 		draw_circle(c2, 15.0, Color(1, 1, 1, 0.92))
 		draw_circle(c2, 13.0, m["color"])

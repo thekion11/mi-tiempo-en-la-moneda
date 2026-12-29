@@ -108,7 +108,7 @@ static func paes(p: PantallaCarrera) -> Array:
 	var paes: Dictionary = v.st["liceo"]["paes"]
 	var hijos: Array = [Tema.etiqueta(CarreraLiceoUI.tx("paes.titulo", v), 17, Tema.ORO, true)]
 	if paes.has("postulacion"):
-		return hijos + puntajes(v)
+		return hijos + puntajes(p)
 	if not paes.has("preguntas"):
 		hijos.append(Tema.etiqueta(CarreraLiceoUI.tx("paes.texto", v), 13, Tema.TEXTO))
 		if CarreraLiceo.pendiente(v) != "paes":
@@ -122,7 +122,7 @@ static func paes(p: PantallaCarrera) -> Array:
 		return hijos
 	var u: Dictionary = v.st["liceo"]["ultima"]
 	if (paes["preguntas"] as Array).has(String(u.get("id", ""))) and int(u["idx"]) >= 0:
-		hijos.append_array(CarreraLiceoUI.explicacion(v))
+		hijos.append_array(CarreraLiceoUI.explicacion(v, p.datos))
 	for id in paes["preguntas"]:
 		if (paes["resp"] as Dictionary).has(id):
 			continue
@@ -133,8 +133,9 @@ static func paes(p: PantallaCarrera) -> Array:
 	return hijos
 
 
-static func puntajes(v: CarreraVida) -> Array:
+static func puntajes(p: PantallaCarrera) -> Array:
 	## Los tres puntajes, el de postulación y las siete carreras con su corte.
+	var v := p.vida
 	var paes: Dictionary = v.st["liceo"]["paes"]
 	var hijos: Array = [Tema.etiqueta(CarreraLiceoUI.tx("paes.resultado", v), 14, Tema.TEXTO, true)]
 	for k in CarreraLiceoPaes.PRUEBAS:
@@ -163,4 +164,5 @@ static func puntajes(v: CarreraVida) -> Array:
 		hijos.append(h)
 	hijos.append(Tema.etiqueta(CarreraLiceoUI.tx("paes.puertas", v), 12, Tema.TEXTO_SUAVE))
 	hijos.append(FilasUI.nota(CarreraLiceoUI.tx("paes.nota", v)))
+	hijos.append(CarreraLiceoUI.fuentes(p.datos, v.cat_liceo["paes"]["fuentes"]))
 	return hijos
