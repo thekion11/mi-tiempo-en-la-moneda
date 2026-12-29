@@ -206,7 +206,7 @@ func _correr() -> void:
 	_check(gal.find_child("Ficha_vida_ministro", true, false) != null, "la galería muestra los logros de tu vida")
 	gal.queue_free()
 	var sec := CarreraTarjetasVida.seccion_fin({"vida": CarreraEpilogo.resumen(f3)}, main.datos["carrera_vida"], "fin_mandato", false)
-	_check(sec != null and sec.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text == "Expresidente de la República"), "al terminar el mandato presidencial, el epílogo de la vida dice «Expresidente»")
+	_check(sec != null and sec.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text == "Un retrato en La Moneda"), "al terminar el mandato presidencial, el epílogo de la vida dice «Un retrato en La Moneda»")
 	sec.free()
 	p.vida = vida_orig
 	p.guardar.emit()  # votar guardó la vida del bot: se vuelve a guardar la original

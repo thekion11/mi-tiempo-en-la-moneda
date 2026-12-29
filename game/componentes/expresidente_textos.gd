@@ -11,26 +11,26 @@ static func camino(k: String) -> String:
 static func descripcion(k: String, hechos: int, para_cierre: int) -> String:
 	if k == "mirar":
 		return Idioma.t("No opinas este trimestre: miras qué hace el nuevo gobierno con lo que dejaste. Pierdes algo de influencia.")
-	var base := String({"sucesor": Idioma.t("Sumas influencia acompañando a quien quieres que te suceda."),
+	var base := String({"sucesor": Idioma.t("Sumas influencia acompañando a quien quieres que siga tu proyecto."),
 			"memorias": Idioma.t("Escribes un capítulo sobre tus leyes, tus obras y tus choques de gabinete."),
 			"investigacion": Idioma.t("Te reúnes con abogados y das explicaciones: baja la presión judicial.")}.get(k, ""))
 	return base + " " + Idioma.t("Llevas %d de %d trimestres para cerrar este camino.") % [mini(hechos, para_cierre), para_cierre]
 
 
 static func pregunta_cierre(k: String) -> String:
-	return {"sucesor": Idioma.t("Llega la campaña de tu sucesor: ¿bajas a la cancha?"),
+	return {"sucesor": Idioma.t("Tu delfín busca la candidatura de tu sector a la próxima presidencial: ¿le das tu respaldo en público?"),
 			"memorias": Idioma.t("Tus memorias están listas: ¿cómo las publicas?"),
 			"investigacion": Idioma.t("La investigación pide una respuesta: ¿colaboras o te defiendes?")}.get(k, k)
 
 
 static func opcion(o: String) -> String:
-	return {"campana": Idioma.t("Bajar a la campaña"), "silencio": Idioma.t("Quedarte en silencio"),
+	return {"campana": Idioma.t("Darle tu respaldo en público"), "silencio": Idioma.t("Quedarte en silencio"),
 			"todo": Idioma.t("Publicar con todo"), "prudencia": Idioma.t("Publicar con prudencia"),
 			"colaborar": Idioma.t("Colaborar"), "defenderse": Idioma.t("Defenderte")}.get(o, o)
 
 
 static func efecto_opcion(o: String) -> String:
-	return {"campana": Idioma.t("Tu reputación se presta: si ganan, sumas mucho; si pierden, cae contigo."),
+	return {"campana": Idioma.t("Tu reputación se presta: si tu sector se inclina por tu delfín, sumas mucho; si no, cae contigo."),
 			"silencio": Idioma.t("Ganas respeto y pierdes influencia."),
 			"todo": Idioma.t("Venden y te dan eco, pero cada exministro dolido responde con su propio libro."),
 			"prudencia": Idioma.t("Menos eco, nadie se ofende."),
@@ -49,10 +49,10 @@ static func linea(cfg: Dictionary, resultado: String) -> String:
 
 static func legado(bono: float) -> String:
 	if is_zero_approx(bono):
-		return Idioma.t("Tu paso como expresidente no mueve el legado de tu próxima campaña.")
+		return Idioma.t("Tu paso por La Moneda no mueve el legado de tu próxima campaña.")
 	if bono > 0.0:
-		return Idioma.t("Tu paso como expresidente suma %s puntos de aprobación a tu próxima campaña.") % Tema.dec(bono)
-	return Idioma.t("Tu paso como expresidente resta %s puntos de aprobación a tu próxima campaña.") % Tema.dec(-bono)
+		return Idioma.t("Tu paso por La Moneda suma %s puntos de aprobación a tu próxima campaña.") % Tema.dec(bono)
+	return Idioma.t("Tu paso por La Moneda resta %s puntos de aprobación a tu próxima campaña.") % Tema.dec(-bono)
 
 
 static func gobierno(m: MotorTurno) -> String:
