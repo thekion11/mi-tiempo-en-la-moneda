@@ -65,6 +65,7 @@ var _segs_clave := Vector4(-2, -2, -2, -2)
 var _segs_de: Dictionary = {}  # la tendencia con que se armó la caché (se reasigna al cambiar)
 var _zoom := MapaZoom.new()  # acercar y desplazar (pedido del usuario del 27-nov); se compone con la cámara
 var _ver_todo: Button
+var _mini: MiniMapa  # Chile completo con el marco de lo que se ve, y «Ver todo» debajo
 var nombres: Dictionary = {}  # id -> nombre de la región: se rotulan al acercar
 var _rotulos: Array = []  # [[id, área de toque]] de los nombres dibujados
 var _fuegos: Array[Dictionary] = []  # {pos, inicio, color}: obra terminada (dirección visual v4)
@@ -412,14 +413,11 @@ func _notification(what: int) -> void:
 
 
 func _al_cambiar_vista() -> void:
-	if _ver_todo == null:
-		_ver_todo = Tema.boton_secundario("Ver todo", Tema.CREMA, 44)
-		_ver_todo.custom_minimum_size.y = 44
-		Ajustes.fijar_ancho(_ver_todo, 96.0)
+	if _mini == null:
+		_mini = MiniMapa.crear(self)
+		_ver_todo = _mini.ver_todo
 		_ver_todo.pressed.connect(func() -> void: _zoom.ir_a(1.0, size * 0.5, size, self, _al_cambiar_vista))
-		add_child(_ver_todo)
-	_ver_todo.position = Vector2(8.0, size.y - 52.0)
-	_ver_todo.visible = _zoom.acercado()
+	_mini.acomodar()
 	queue_redraw()
 
 

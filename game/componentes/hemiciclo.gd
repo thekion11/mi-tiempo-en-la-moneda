@@ -51,7 +51,7 @@ func configurar_bloques(p_total: int, p_bloques: Array, p_numero: int = -1, p_te
 	queue_redraw()
 
 
-func animar_votacion(p_minimo: int, favor: int) -> float:
+func animar_votacion(p_minimo: int, favor: int, demora: float = 0.0) -> float:
 	## Votos que caen uno a uno de izquierda a derecha; si la votación es ajustada (±3 del mínimo), el tramo final
 	## va lento para dar suspenso. Devuelve cuánto dura (el sello cae después). Sin animaciones, todo al instante.
 	minimo = p_minimo
@@ -66,13 +66,15 @@ func animar_votacion(p_minimo: int, favor: int) -> float:
 	var n := float(maxi(1, total)) + CAIDA
 	var tw := create_tween()
 	_tw = tw
+	if demora > 0.0:  # la segunda cámara espera a la primera (VotacionJunta)
+		tw.tween_interval(demora)
 	if absi(favor - minimo) <= 3 and minimo > 6:
 		tw.tween_property(self, "progreso", float(minimo - 5) / n, 0.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		tw.tween_property(self, "progreso", float(maxi(favor, minimo) + 2) / n, 1.5)
 		tw.tween_property(self, "progreso", 1.0, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-		return 2.75
+		return demora + 2.75
 	tw.tween_property(self, "progreso", 1.0, 1.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	return 1.3
+	return demora + 1.3
 
 
 func _contados() -> int:
@@ -181,8 +183,13 @@ func _preparar() -> void:
 	_tam_prep = size
 
 
+func _pie_cifra() -> float:
+	## Base de la cifra central: sobre su texto o, si no lleva (VotacionJunta), al pie del arco, donde no pisa asientos.
+	return _centro.y - (20.0 if texto_central != "" else 0.0)
+
+
 func _tam_cifra() -> int:
-	return roundi((54.0 if _grande else 36.0) * _escala)
+	return roundi((54.0 if _grande and texto_central != "" else 36.0) * _escala)
 
 
 func _draw() -> void:
@@ -277,8 +284,8 @@ func _dibujar_votacion() -> void:
 		draw_string(f, pe - Vector2(w * 0.5, -4.0), tr(et), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.ORO if cruzo else Tema.TEXTO_SUAVE)
 	if cruzo and intenso and remate < 1.0:  # la cifra late con el golpe del sello (escala desde su centro)
 		var e := 1.0 + 0.22 * sin(PI * minf(1.0, remate * 2.5))
-		var eje := Vector2(_centro.x, _centro.y - 20.0 - float(_tam_cifra()) * 0.35)
+		var eje := Vector2(_centro.x, _pie_cifra() - float(_tam_cifra()) * 0.35)
 		draw_set_transform(eje * (1.0 - e) + Vector2(vaiven, 0.0), 0.0, Vector2.ONE * e)
-	draw_string(Tema.fuente_titulo(), Vector2(_centro.x - 60.0, _centro.y - 20.0), str(cuenta), HORIZONTAL_ALIGNMENT_CENTER, 120.0, _tam_cifra(), (Tema.mal() if cruce_malo else Tema.bien()) if cruzo else Tema.TEXTO)
+	draw_string(Tema.fuente_titulo(), Vector2(_centro.x - 60.0, _pie_cifra()), str(cuenta), HORIZONTAL_ALIGNMENT_CENTER, 120.0, _tam_cifra(), (Tema.mal() if cruce_malo else Tema.bien()) if cruzo else Tema.TEXTO)
 	draw_set_transform(Vector2(vaiven, 0.0))
 	draw_string(Tema.fuente_texto(500), Vector2(_centro.x - 60.0, _centro.y), tr(texto_central), HORIZONTAL_ALIGNMENT_CENTER, 120.0, 12, Tema.TEXTO_SUAVE)

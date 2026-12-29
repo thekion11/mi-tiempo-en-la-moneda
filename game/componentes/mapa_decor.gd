@@ -170,13 +170,13 @@ static func _lugar(m: MapaChile, pc: Vector2, ancho: float) -> Vector2:
 	## se prueba corrido, a la derecha, un poco más arriba o abajo y bajo el punto. INF si no cabe en ninguno.
 	var izq := Vector2(pc.x - 8.0 - ancho, pc.y + 3.5)
 	var cands: Array[Vector2] = [izq]
-	for z: Rect2 in m.zonas_rotulos:
+	for z: Rect2 in MiniMapa.zonas(m):
 		if z.position.x < pc.x:
 			cands.append(Vector2(maxf(izq.x, z.end.x + 2.0), izq.y))
 	for dy in [0.0, 8.0, -8.0]:
 		cands.append(Vector2(pc.x + 8.0, pc.y + 3.5 + dy))
 	cands.append(Vector2(pc.x - ancho * 0.5, pc.y + 17.0))
-	for z: Rect2 in m.zonas_rotulos:
+	for z: Rect2 in MiniMapa.zonas(m):
 		if z.position.x > pc.x:
 			cands.append(Vector2(minf(pc.x - ancho * 0.5, z.position.x - ancho - 2.0), pc.y + 17.0))
 	for c in cands:
@@ -190,7 +190,7 @@ static func _tapado(m: MapaChile, pos: Vector2, ancho: float) -> bool:
 	var r := Rect2(pos.x - 1.0, pos.y - 10.0, ancho + 2.0, 13.0)
 	if r.end.y > m.size.y:  # bajo el borde del mapa, sobre las cartas
 		return true
-	for z: Rect2 in m.zonas_rotulos:
+	for z: Rect2 in MiniMapa.zonas(m):
 		if z.intersects(r):
 			return true
 	return false

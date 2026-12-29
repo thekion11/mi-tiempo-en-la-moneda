@@ -24178,6 +24178,39 @@ msgstr "You just left it: wait a few weeks before asking for it back."
 msgid " Líneas punteadas: lo que exportas (Aduanas, 2024); doradas, en tensión; rojas, suspendidas."
 msgstr " Dotted lines: your exports (Chilean Customs, 2024); gold, strained; red, suspended."
 
+msgid "Votaciones en una sola página"
+msgstr "Votes on a single page"
+
+msgid "Ver las dos cámaras juntas"
+msgstr "See both chambers together"
+
+msgid "Ver las cámaras de a una"
+msgstr "See the chambers one at a time"
+
+msgid "Anillo dorado: los asientos del oficialismo"
+msgstr "Gold ring: the government's seats"
+
+msgid "Requiere %d"
+msgstr "Needs %d"
+
+msgid " · sobran %d"
+msgstr " · %d to spare"
+
+msgid "%d a favor, %d en contra"
+msgstr "%d in favour, %d against"
+
+msgid "%d a favor, %d en contra, %d se abstienen"
+msgstr "%d in favour, %d against, %d abstain"
+
+msgid "El proyecto no llegó %s"
+msgstr "The bill never went %s"
+
+msgid "Toca aquí para ir a otra parte de Chile"
+msgstr "Tap here to go to another part of Chile"
+
+msgid "Chile completo: toca para ir a otra parte del mapa"
+msgstr "All of Chile: tap to go to another part of the map"
+
 msgid "EE. UU."
 msgstr "U.S."
 

@@ -3207,3 +3207,10 @@ Quinta de las cinco ideas de metro que eligió el dueño («Prepara las cinco»,
 - **Pedido:** entrada 63 del registro de pendientes. Mario, 29-dic: «esas 68 tambien agregalas».
 - **Relieve:** sombreado de elevaciones reales sobre el color de cada país (`tools/geo/relieve_sudamerica.py`).
 - **Rutas:** una línea punteada por mar hacia nueve de los diez mayores compradores de Chile, más gruesa mientras más compra (Aduanas, Anuario Estadístico 2024). Dorada si el acuerdo con ese país está en tensión y roja si se suspendió, para que la regla de los acuerdos se vea en el mapa. No salen en otra época, porque las cifras son de hoy. El trazo es ilustrativo.
+
+## Mini-mapa y votación en una sola página (29-dic-2026)
+
+- **Pedido:** entrada 70 del registro de pendientes («Comodidades»). Mario, 29-dic: «esas 68 tambien agregalas».
+- **Mini-mapa:** al acercar el mapa del día aparece Chile entero en una esquina, con un marco que dice qué parte se ve; tocar o arrastrar sobre él lleva la vista ahí. Usa las mallas que el mapa ya tiene y se dibuja solo cuando la vista cambia. «Ver todo» se corrió a la derecha de los botones redondos, porque tapaba «Buscar».
+- **Votación en una sola página:** las dos cámaras lado a lado y debajo lo que pasó, con un toque menos por ley. La segunda cámara no empieza a contar hasta que cae el sello de la primera, para no perder el suspenso. Parte apagada; se cambia en la misma votación o en Ajustes. La acusación constitucional sigue en dos páginas.
+- **Quedan fuera:** los colores por partido en el hemiciclo, que exigen salir de la paleta congelada (lo decide Mario), y el mando, que solo hace falta si el juego llega a Steam (`docs/INVESTIGACION_PORT_PC.md`).

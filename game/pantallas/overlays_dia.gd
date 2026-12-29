@@ -345,6 +345,10 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 				if i == 1 or not VotacionAcusacion.sigue(v):
 					VotacionAcusacion.consecuencias(cuerpo, ev, v)
 				i = -1  # ya armada: no pasa por las páginas de una ley
+			elif i == 0 and VotacionJunta.toca(v):  # las dos cámaras en una sola página, si así se eligió
+				VotacionJunta.armar(cuerpo, ev, v, nombres, paginas)
+				estado["i"] = 1
+				i = -1
 			if i >= 0 and i < 2:
 				golpe = _pagina_votacion(cuerpo, String(paginas[i]), voto, nombres, int(v.get("oficialismo", {}).get(paginas[i], 0)))
 				Feedback.sonar("mazo")  # ítem 207: el mazo al conocerse la votación de cada cámara
@@ -377,8 +381,10 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 		var b := Barras.boton_jugar()
 		b.custom_minimum_size = Vector2(0, 52)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # «Pasa a la Cámara de Diputadas y Diputados» no cabe en una línea: baja a dos
-		var ultima := v == null or int(estado["i"]) == 1 or not _pasa(v, paginas, int(estado["i"]))
+		var ultima := v == null or int(estado["i"]) == 1 or not VotacionJunta.pasa(v, paginas, int(estado["i"]))
 		b.text = Idioma.t("Continuar") if ultima else Idioma.t("Pasa %s") % con_articulo("a", nombres[paginas[1]])
+		if v != null and not VotacionAcusacion.es(v) and (int(estado["i"]) == 0 or VotacionJunta.toca(v)):
+			cuerpo.add_child(VotacionJunta.cambiar(func() -> void: estado["i"] = 0; estado["armar"].call()))
 		b.pressed.connect(func() -> void:
 			if capa.is_queued_for_deletion(): return  # ítem 272: un segundo toque rápido no llama dos veces a al_continuar
 			if ultima:
@@ -408,15 +414,6 @@ static func _boton_region(ir: Dictionary, region: String) -> Control:
 		ir["si"] = si
 		b.text = (Idioma.t("Al seguir: %s") % region if region.length() <= 22 else Idioma.t("Al seguir: la región")) if si else Idioma.t("Ir a la región"))
 	return b
-
-
-static func _pasa(v: Dictionary, paginas: Array, i: int) -> bool:
-	if VotacionAcusacion.es(v):  # la acusación pasa al Senado solo si la Cámara declaró que ha lugar
-		return i == 0 and VotacionAcusacion.sigue(v)
-	var voto: Dictionary = v["voto"]
-	var fav: int = int(voto["camara"]) if paginas[i] == "camara" else int(voto["senado"])
-	var minimo: int = int(voto["min_camara"]) if paginas[i] == "camara" else int(voto["min_senado"])
-	return fav >= minimo
 
 
 static func eventos_de_votaciones(motor: MotorTurno) -> Array[Dictionary]:
