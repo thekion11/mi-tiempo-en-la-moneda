@@ -23713,13 +23713,11 @@ msgstr "%d of %d with you"
 msgid "%d de %d regiones contigo"
 msgstr "%d of %d regions with you"
 
-
 msgid "Alcaldes"
 msgstr "Mayors"
 
 msgid "Gobernadores"
 msgstr "Governors"
-
 
 msgid "Sin obras"
 msgstr "No works"
@@ -23727,10 +23725,8 @@ msgstr "No works"
 msgid "Contigo"
 msgstr "With you"
 
-
 msgid "Parejo"
 msgstr "Even"
-
 
 msgid "EL MAPA"
 msgstr "THE MAP"
@@ -23746,7 +23742,6 @@ msgstr "Where you are building and where you are not."
 
 msgid "Con qué alcaldías cuentas."
 msgstr "Which town halls you can count on."
-
 
 msgid "Orden: cantidad"
 msgstr "Order: amount"
@@ -23786,6 +23781,165 @@ msgstr "Map of Chile by %s: tap a region or use the region list"
 
 msgid "Ahora: %s"
 msgstr "Now: %s"
+
+msgid "Dejar el acuerdo"
+msgstr "Leave the agreement"
+
+msgid "Lo dejaste tú: hoy no rige."
+msgstr "You left it: it is not in force today."
+
+msgid "Suspendido desde la semana %d."
+msgstr "Suspended since week %d."
+
+msgid "%s y %d más"
+msgstr "%s and %d more"
+
+msgid "El acuerdo «%s» está en tensión: lo suspenden en %s. Responde en Mundo › Acuerdos."
+msgstr "The “%s” agreement is under strain: they will suspend it in %s. Respond in World › Agreements."
+
+msgid "{quien}: «Así no podemos seguir». Amenaza con suspender el acuerdo."
+msgstr "{quien}: “We can't go on like this.” They threaten to suspend the agreement."
+
+msgid "El acuerdo no rige. Si la relación mejora, vuelve."
+msgstr "The agreement is not in force. If relations improve, it comes back."
+
+msgid "DEJAR UN ACUERDO COMERCIAL"
+msgstr "LEAVE A TRADE AGREEMENT"
+
+msgid "ACUERDO SUSPENDIDO"
+msgstr "AGREEMENT SUSPENDED"
+
+msgid "ACUERDO EN TENSIÓN"
+msgstr "AGREEMENT UNDER STRAIN"
+
+msgid "El grupo de países socios"
+msgstr "The group of partner countries"
+
+msgid "Si se cae, pierdes %s de aprobación en %s."
+msgstr "If it falls, you lose %s approval in %s."
+
+msgid "Cuesta %s de capital."
+msgstr "Costs %s capital."
+
+msgid "Con eso basta: el acuerdo sigue."
+msgstr "That is enough: the agreement stands."
+
+msgid "Ayuda, pero todavía no basta."
+msgstr "It helps, but it is not enough yet."
+
+msgid "Relación %s."
+msgstr "Relations %s."
+
+msgid "Relación %s"
+msgstr "Relations %s"
+
+msgid "%s de aprobación donde compiten con ellos: %s."
+msgstr "%s approval where people compete with them: %s."
+
+msgid "El acuerdo se cae: %s de aprobación en %s."
+msgstr "The agreement falls: %s approval in %s."
+
+msgid "Sube %s en %s."
+msgstr "Up %s in %s."
+
+msgid "Capital −%s"
+msgstr "Capital −%s"
+
+msgid "Se suspende"
+msgstr "Suspended"
+
+msgid "Si no, todo sigue igual."
+msgstr "Otherwise, everything stays the same."
+
+msgid "Si no, sigue suspendido."
+msgstr "Otherwise, it stays suspended."
+
+msgid "Si no respondes y nada mejora, lo suspenden."
+msgstr "If you do not respond and nothing improves, they will suspend it."
+
+msgid "Chile dejó el acuerdo. Si cambias de idea, una delegación puede reabrirlo."
+msgstr "Chile left the agreement. If you change your mind, a delegation can reopen it."
+
+msgid "Acuerdo suspendido"
+msgstr "Agreement suspended"
+
+msgid "Acuerdo a salvo"
+msgstr "Agreement safe"
+
+msgid "Falta un poco"
+msgstr "Not quite there"
+
+msgid "Vuelve si mejoras la relación: visitas, cartas de política exterior o una delegación."
+msgstr "It comes back if you improve relations: visits, foreign policy cards or a delegation."
+
+msgid "Puedes responder otra vez en %s."
+msgstr "You can respond again in %s."
+
+msgid "Ese acuerdo está tranquilo: elige otro o sigue con tu semana."
+msgstr "That agreement is fine: choose another or carry on with your week."
+
+msgid "Acabas de responderles: espera unas semanas antes de insistir."
+msgstr "You just responded to them: wait a few weeks before insisting."
+
+msgid "Enviar una delegación"
+msgstr "Send a delegation"
+
+msgid "Ceder en un punto"
+msgstr "Give in on one point"
+
+msgid "No ceder"
+msgstr "Stand firm"
+
+msgid "La Cancillería se sentó a conversar y bajó el tono."
+msgstr "The Foreign Ministry sat down to talk and lowered the tone."
+
+msgid "Aceptaste una de sus exigencias y la conversación se destrabó."
+msgstr "You accepted one of their demands and the talks got moving."
+
+msgid "Te plantaste. Hubo aplausos en casa, y suspendieron el acuerdo de inmediato."
+msgstr "You stood firm. It was applauded at home, and they suspended the agreement at once."
+
+msgid "La relación ya mejoró lo suficiente: el acuerdo se salva en unas semanas."
+msgstr "Relations have improved enough: the agreement will be safe in a few weeks."
+
+msgid "La relación está %d puntos bajo lo normal: lo suspenden en %s si no sube %d o más."
+msgstr "Relations are %d points below normal: they will suspend it in %s unless they rise by %d or more."
+
+msgid "Ganan con él: %s."
+msgstr "Regions that gain: %s."
+
+msgid "Compiten con sus productos: %s."
+msgstr "Regions that compete with its products: %s."
+
+msgid "Lo dejaste tú: solo vuelve si les envías una delegación o cedes en algo."
+msgstr "You left it: it only comes back if you send them a delegation or give in on something."
+
+msgid "Con eso basta: el acuerdo vuelve a regir."
+msgstr "That is enough: the agreement is back in force."
+
+msgid "Ya te aplaudieron este año por plantarte: esta vez no suma."
+msgstr "You were already applauded this year for standing firm: it adds nothing this time."
+
+msgid "Cada año sin él, la inversión pierde cerca de %s, y algo el crecimiento y las exportaciones."
+msgstr "Each year without it, investment loses about %s, and growth and exports lose a little."
+
+msgid "El capítulo que negociabas se cae con él."
+msgstr "The chapter you were negotiating falls with it."
+
+msgid "Las regiones que ganan con el acuerdo respiran tranquilas."
+msgstr "The regions that gain from the agreement can breathe easy."
+
+msgid "Puedes retirar a Chile de este acuerdo. Lo aplauden donde compiten con esos productos y lo sienten las regiones que ganan con él."
+msgstr "You can take Chile out of this agreement. It is cheered where people compete with those products and felt in the regions that gain from it."
+
+msgid "Ese acuerdo hoy no rige: primero haz que vuelva desde «Responder»."
+msgstr "That agreement is not in force today: first bring it back from “Respond”."
+
+msgid "Te plantaste otra vez: suspendieron el acuerdo y ya casi nadie aplaudió."
+msgstr "You stood firm again: they suspended the agreement and hardly anyone applauded."
+
+msgid "Puedes retirar a Chile de este acuerdo. Lo sienten las regiones que ganan con él."
+msgstr "You can take Chile out of this agreement. The regions that gain from it will feel it."
 
 msgid "%d de 3 estrellas"
 msgstr "%d of 3 stars"
@@ -23957,6 +24111,15 @@ msgstr "Cost of the games to the treasury: about %s points in total. Your term p
 
 msgid "Si después no hay quién los use, pueden quedar como elefante blanco."
 msgstr "If nobody uses them afterwards, they can end up as white elephants."
+
+msgid "La relación está tan mal que esto todavía no la mueve."
+msgstr "Relations are so bad that this doesn't move them yet."
+
+msgid "También pone en tensión: %s."
+msgstr "It also strains: %s."
+
+msgid "También vuelve a la normalidad: %s."
+msgstr "Also back to normal: %s."
 
 msgctxt "firma"
 msgid "Presidencia de la República"
