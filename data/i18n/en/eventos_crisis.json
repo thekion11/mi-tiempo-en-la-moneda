@@ -291,6 +291,13 @@
    "opciones.1.texto": "Offer training in tourism and seaweed farming",
    "opciones.1.diferido.texto": "The cove opens its first seaweed farm.",
    "opciones.2.texto": "Say it's part of progress"
+  },
+  "evt_cad_inc_libre": {
+   "titulo": "The same hill is on fire again",
+   "descripcion": "The case is still in court and nobody has answered for it. The fire started metres from where the last one did.",
+   "opciones.0.texto": "Take responsibility and redo the plan",
+   "opciones.1.texto": "Replace the head of emergencies",
+   "opciones.2.texto": "Say it is up to the courts"
   }
  }
 }

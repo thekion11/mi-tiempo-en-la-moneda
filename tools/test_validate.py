@@ -47,6 +47,8 @@ def rotos():
     @f("evento que requiere una decisión inexistente", "requiere una decisión")
     def _(d): d["eventos"][0]["requiere"] = {"decision": {"evento": "evt_fantasma", "idx": 0}}
 
+    @f("evento que requiere un rasgo inexistente", "rasgo inexistente")
+    def _(d): d["eventos"][0]["requiere"] = {"rasgo": "rasgo_fantasma"}
     @f("cadena a un evento inexistente", "cadena a un evento inexistente")
     def _(d): con_decision(d)["opciones"][0]["cadena"] = {"evento": "evt_fantasma", "semanas": 3}
 
@@ -98,6 +100,18 @@ def rotos():
 
     @f("población regional no positiva", "población no positiva")
     def _(d): d["regiones"][0]["poblacion_miles"] = 0
+
+    @f("población regional que no calza con su porcentaje", "no calza")
+    def _(d): d["regiones"][5]["poblacion_miles"] += 90
+
+    @f("pregunta del liceo sin fuente", "sin fuente")
+    def _(d): next(q for q in d["carrera_liceo"]["preguntas"] if q["area"] == "historia").pop("fuente")
+
+    @f("pregunta de ciencias con fuente inventada", "sin fuente")
+    def _(d): next(q for q in d["carrera_liceo"]["preguntas"] if q["id"] == "cie_placas").update({"fuente": "fuentes.json#nada"})
+
+    @f("PAES sin fuentes", "la PAES cita")
+    def _(d): d["carrera_liceo"]["paes"]["fuentes"] = []
 
     @f("evento programado fuera del mandato", "fuera del mandato")
     def _(d): next(e for e in d["eventos"] if e.get("dia_objetivo") is not None).update({"dia_objetivo": 99999})

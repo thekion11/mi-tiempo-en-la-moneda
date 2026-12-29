@@ -19,6 +19,7 @@ const CATEGORIAS := {  # familia -> [ícono (Icono), color, rótulo]
 	"comision": ["people", "#5873A4", "COMISIÓN"],
 	"oposicion": ["down", "#793131", "OPOSICIÓN"],
 	"memoria": ["star", "#5D6E80", "MEMORIA"],
+	"rasgo": ["person", "#9A7A4C", "TU RASGO"],  # §RR: eventos de gobierno que solo salen con un rasgo de tu personaje
 	"partido": ["star", "#9A7A4C", "PARTIDO"],
 	"votacion": ["building", "#C23B2E", "VOTACIÓN"],
 	"informe": ["bars", "#4F8F6B", "INFORME"],

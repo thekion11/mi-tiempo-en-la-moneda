@@ -7,9 +7,17 @@ extends RefCounted
 ## - Abrir un .json: el selector de archivos del sistema (DisplayServer.file_dialog_show; en Android usa el Storage Access Framework y
 ##   devuelve una URI que FileAccess lee). En la web no hay selector nativo: se importa pegando.
 ## - Guardar un .json: en Android y escritorio con el diálogo del sistema; en la web, descarga del navegador (AlmacenEscenarios).
-## Recibir un archivo compartido desde otra app (intent entrante) necesita un filtro en el manifiesto de Android: queda pendiente.
+## - Abrir en Android (semana del 29-dic, ítem 69: «el teléfono no abre un escenario que te mandan»): el selector de Android filtra por tipo
+##   MIME, no por extensión, y la app de mensajería o la carpeta de descargas suele marcar un .json recibido como «application/octet-stream»
+##   o «text/plain» (o lo guarda como .txt): con solo «application/json» el archivo aparecía gris y no se podía elegir. Al abrir, en Android
+##   se aceptan también esos dos tipos; `leer` corta al tamaño máximo y «Revisar e importar» rechaza lo que no sea un escenario. El filtro
+##   de guardar y los de escritorio quedan igual (en el escritorio el filtro por extensión ya deja elegir el .json).
+## Abrir el .json directo desde otra app («Abrir con…» o «Compartir» hacia el juego) necesita un filtro de intent en el manifiesto, y Godot
+## solo lo agrega con la compilación Gradle (export_presets.cfg › gradle_build/use_gradle_build, hoy false; docs/REVISION.md › A1): queda
+## pendiente hasta que se active.
 
 const FILTRO := "*.json;Escenario;application/json"  # i18n: no
+const FILTRO_ABRIR_ANDROID := "*.json,*.txt;Escenario;application/json,text/plain,application/octet-stream"  # i18n: no
 
 static var _al_compartir: JavaScriptObject  # web: las llamadas de vuelta deben seguir vivas mientras el navegador responde
 
@@ -53,12 +61,17 @@ static func hay_selector() -> bool:
 	return not OS.has_feature("web") and DisplayServer.has_feature(DisplayServer.FEATURE_NATIVE_DIALOG_FILE)
 
 
+static func filtros_abrir(android: bool) -> PackedStringArray:
+	## Filtro del selector al abrir: en Android, también los tipos con que llega un .json recibido (ver la cabecera); en el resto, el de siempre.
+	return PackedStringArray([FILTRO_ABRIR_ANDROID if android else FILTRO])
+
+
 static func abrir_json(al_leer: Callable) -> bool:
 	## Abre el selector de archivos del sistema y llama a `al_leer(texto)` con el contenido del archivo elegido ("" si no se pudo leer).
 	if not hay_selector():
 		return false
 	DisplayServer.file_dialog_show(Idioma.t("Abrir escenario"), OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS), "", false, DisplayServer.FILE_DIALOG_MODE_OPEN_FILE,
-		PackedStringArray([FILTRO]), func(ok: bool, rutas: PackedStringArray, _filtro: int) -> void:
+		filtros_abrir(OS.has_feature("android")), func(ok: bool, rutas: PackedStringArray, _filtro: int) -> void:
 			if ok and not rutas.is_empty():
 				al_leer.call(leer(rutas[0])))
 	return true

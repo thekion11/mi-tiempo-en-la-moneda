@@ -31,6 +31,9 @@ extends RefCounted
 ##   eventos programados del juego, que no se quitan (`quitar_eventos`), y días de 1 al largo de la etapa del evento (dias_etapa); a lo
 ##   más tantos como eventos tiene el juego. En la partida corta (a_corta) no se comprimen: van atados al calendario y los que caen después
 ##   del gobierno corto simplemente no llegan.
+##   Un evento al azar de gobierno del juego (aleatorio_semilla) también puede ir: su día es el primero del mandato en que puede salir (en
+##   la copia, requiere.dia_min; MotorEventos._cumple_requisitos). Así un gobierno que cruza el año de «desde» del evento lo recibe desde
+##   ese año (el terremoto de hoy, desde 1965, con Frei Montalva; repaso conjunto 2, R1).
 
 const CAMPO := "eventos"
 const QUITAR_REALES := "quitar_eventos_reales"
@@ -131,8 +134,9 @@ static func _errores_mover(e: Dictionary, datos: Dictionary, out: Array[String])
 		quitados[str(x)] = true
 	for k in (m as Dictionary).keys():
 		var ev: Dictionary = cat.get(k, {}) if k is String else {}
-		if ev.is_empty() or String(ev.get("tipo", "")) != "programado" or quitados.has(String(k)):
-			out.append("No se puede mover el evento «%s»: no es un evento programado del juego o se quita." % str(k))
+		if ev.is_empty() or not (String(ev.get("tipo", "")) in ["programado", "aleatorio_semilla"]) or quitados.has(String(k)) \
+				or (String(ev["tipo"]) != "programado" and String(ev.get("etapa", "")) != "gobierno"):
+			out.append("No se puede mover el evento «%s»: no es un evento programado o al azar de gobierno del juego, o se quita." % str(k))
 			return  # uno basta: el objeto puede ser largo
 		var dur := dias_etapa(datos["leyes"], String(ev.get("etapa", "gobierno")))
 		var d: Variant = m[k]
@@ -176,7 +180,7 @@ static func _errores_evento(ev: Variant, n: int, datos: Dictionary, r: Dictionar
 		out.append("%s: la hora va como HH:MM." % quien)
 	if d.has("votacion") and d["votacion"] != null:
 		out.append("%s: un evento de escenario no lleva votación." % quien)
-	if d.has("meta") and (not (d["meta"] is Dictionary) or (d["meta"] as Dictionary).keys() != ["fecha_real"] or not _calza(PATRON_FECHA, d["meta"]["fecha_real"])):
+	if d.has("meta") and not meta_valida(d["meta"]):
 		out.append("%s: «meta» solo lleva «fecha_real» (AAAA-MM-DD, AAAA-MM, AAAA o AAAA/AAAA)." % quien)
 	for par in [["titulo", "max_titulo_evento", true], ["descripcion", "max_texto_evento", true], ["historia", "max_texto_evento", false], ["fuente", "max_fuente_evento", false]]:
 		var m := Escenario._texto_ok(d.get(par[0]), int(r.get(par[1], 0)), par[2], r, politica)
@@ -201,6 +205,14 @@ static func _errores_evento(ev: Variant, n: int, datos: Dictionary, r: Dictionar
 			if m != "":
 				out.append("%s: el texto de una opción %s." % [quien, m])
 			_errores_efectos(op.get("efectos"), quien, datos, r, out, politica)
+
+
+static func meta_valida(m: Variant) -> bool:
+	## `meta` = {"fecha_real": AAAA-MM-DD, AAAA-MM, AAAA o AAAA/AAAA} y, si la fecha es aproximada, "fecha_aproximada": true (épocas).
+	if not (m is Dictionary) or not (m as Dictionary).has("fecha_real") or not _calza(PATRON_FECHA, m["fecha_real"]):
+		return false
+	var resto := (m as Dictionary).keys().filter(func(k: Variant) -> bool: return String(k) != "fecha_real")
+	return resto.is_empty() or (resto == ["fecha_aproximada"] and m["fecha_aproximada"] is bool and bool(m["fecha_aproximada"]))
 
 
 static func _errores_efectos(efs: Variant, quien: String, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void:
@@ -286,7 +298,10 @@ static func catalogo(datos: Dictionary, e: Dictionary) -> Array:
 			continue
 		if mover.has(String(ev["id"])):  # copia: el evento del juego lo comparten el catálogo normal y el índice compartido (IndiceEventos)
 			var x: Dictionary = (ev as Dictionary).duplicate()
-			x["dia_objetivo"] = int(mover[String(ev["id"])])
+			if String(ev["tipo"]) == "programado":
+				x["dia_objetivo"] = int(mover[String(ev["id"])])
+			else:  # al azar: desde ese día puede salir (MotorEventos._cumple_requisitos, requiere.dia_min)
+				x["requiere"] = ((ev.get("requiere") as Dictionary).duplicate() if ev.get("requiere") is Dictionary else {}).merged({"dia_min": int(mover[String(ev["id"])])})
 			out.append(x)
 			continue
 		out.append(ev)
@@ -321,6 +336,8 @@ static func _evento(ev: Dictionary) -> Dictionary:
 		out["historia"] = String(ev["historia"])
 	if ev.get("meta") is Dictionary:
 		out["meta"] = {"fecha_real": String(ev["meta"]["fecha_real"])}
+		if bool((ev["meta"] as Dictionary).get("fecha_aproximada", false)):
+			out["meta"]["fecha_aproximada"] = true
 	if bool(ev.get("memoria", false)):
 		out["memoria"] = true  # aviso de memoria: MotorEventos lo marca en lo ocurrido y los sistemas de la semana lo dejan fuera
 	return out

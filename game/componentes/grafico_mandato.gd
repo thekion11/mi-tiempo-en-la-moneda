@@ -31,7 +31,8 @@ static func crear(motor: MotorTurno) -> GraficoMandato:
 			g.elecciones.append([i - 1, Idioma.t("Elección")])  # la última semana de campaña es la de la votación
 	for h in motor.mandato.hitos(12):
 		g.hitos_turnos.append(int(h["turno"]))
-	g.umbral = float(motor.catalogo_leyes["hemiciclo"]["umbral_victoria_presidencial"])
+	var ue: Dictionary = motor.estado.ultima_eleccion
+	g.umbral = UmbralEleccion.de_ronda(motor, 1) if ue.has("primarias") else float(ue.get("umbral", UmbralEleccion.de_ronda(motor)))  # el de la elección que se votó
 	g.custom_minimum_size = Vector2(0, 184)
 	return g
 

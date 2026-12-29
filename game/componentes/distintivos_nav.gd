@@ -10,7 +10,7 @@ static func pintar(nav: Control, motor: MotorTurno) -> void:
 	var vistos: Dictionary = motor.get_meta("_distintivos", {})  # lo último que se mostró: solo late cuando hay algo más que antes
 	comite(nav, motor)
 	AtajosPestanas.pistas(nav)  # #29: en Windows, la pista de cada pestaña dice su atajo
-	for par in [["comite", motor.estado.propuestas_abiertas.size() if gob else 0], ["congreso", motor.agenda.en_tramite().size() if gob else 0], ["gabinete", Pendientes.por_pestana(motor, "gabinete")]]:
+	for par in [["comite", motor.estado.propuestas_abiertas.size() if gob else 0], ["congreso", motor.agenda.en_tramite().size() + Pendientes.por_pestana(motor, "congreso") if gob else 0], ["gabinete", Pendientes.por_pestana(motor, "gabinete")]]:
 		var b := nav.find_child("Nav_" + String(par[0]), true, false) as Control
 		if b == null:
 			continue

@@ -94,7 +94,9 @@ static func aplicar(motor: MotorTurno, esc: Variant) -> void:
 static func _gabinete(motor: MotorTurno, g: Dictionary) -> void:
 	## Los sugeridos y, en los demás ministerios, el relleno automático que nunca pisa lo elegido (PR-05).
 	var ids: Array[String] = []
-	for slot in g.keys():
+	var slots := g.keys()
+	slots.sort()  # el guardado en JSON ordena las claves: sin esto la partida rehecha tenía el gabinete en otro orden
+	for slot in slots:
 		ids.append(String(g[slot]))
 	for n in motor.gabinete.rellenar(ids):
 		ids.append(String(n["id"]))
@@ -105,7 +107,7 @@ static func _gobierno(motor: MotorTurno, bancada: Variant) -> void:
 	## Como la deja la elección ganada: quien asume tiene al menos la aprobación que pide ganar en 1ª vuelta (con la dificultad), el Congreso
 	## sale de la elección conjunta (o es la bancada del escenario) y la partida queda en la semana 1 de gobierno con el gabinete por confirmar.
 	var e := motor.estado
-	var umbral := float(motor.catalogo_leyes["hemiciclo"]["umbral_victoria_presidencial"]) + float(motor.mandato.nivel()["umbral_delta"])
+	var umbral := UmbralEleccion.de_ronda(motor, 1)
 	if e.ind("aprobacion") < umbral:
 		var camp: Dictionary = motor.catalogo_leyes.get("campana", {})
 		var bastion := String(e.partido.get("region_bastion", ""))
@@ -122,5 +124,6 @@ static func _gobierno(motor: MotorTurno, bancada: Variant) -> void:
 		for id in e.aprobacion_regional.keys():
 			filas.append({"id": String(id), "voto": float(e.aprobacion_regional[id])})
 		motor.mandato.elegir_congreso(filas)
+	DesafioSemanal.al_asumir(motor)  # «Asumes cuesta arriba»: baja después de subirla al umbral (o se borraría) y antes de la foto con que parte el gobierno
 	motor.mandato.asumir_gobierno()
 	e.registrar_accion("inicio_gobierno", {"aprobacion": snappedf(e.ind("aprobacion"), 0.01), "diputados": int(e.extra.get("congreso", {}).get("diputados", 0))}, true)

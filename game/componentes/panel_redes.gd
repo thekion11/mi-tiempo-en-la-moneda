@@ -7,12 +7,15 @@ const TONOS := {"critica": "Crítica", "apoyo": "Apoyo", "pregunta": "Pregunta",
 const NOMBRES_IND := {"aprobacion": "Aprobación", "capital": "Capital", "cohesion": "Cohesión", "fiscal": "Fiscal", "riesgo_ejecucion": "Riesgo", "tension": "Tensión"}
 
 
-static func texto_efectos(efectos: Array) -> String:
-	## «Aprobación +0,3 · Cohesión +0,3».
+static func texto_efectos(efectos: Array, region: String = "") -> String:
+	## «Aprobación +0,3 · Cohesión +0,3»; con el nombre de una región, lo que solo pasa ahí dice dónde: «Aprobación en Maule +0,8».
 	var partes: Array[String] = []
 	for ef in efectos:
 		var d := float(ef["delta"])
-		partes.append("%s %s%s" % [Idioma.t(String(NOMBRES_IND.get(ef["ind"], ef["ind"]))), "+" if d >= 0.0 else "−", Tema.dec(absf(d))])
+		var ind := Idioma.t(String(NOMBRES_IND.get(ef["ind"], ef["ind"])))
+		if region != "" and String(ef.get("alcance", "")) == "regional":
+			ind = Idioma.t("Aprobación en %s") % region
+		partes.append("%s %s%s" % [ind, "+" if d >= 0.0 else "−", Tema.dec(absf(d))])
 	return " · ".join(partes)
 
 
