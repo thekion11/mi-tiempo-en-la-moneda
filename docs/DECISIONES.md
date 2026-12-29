@@ -3021,6 +3021,8 @@ Cambio de la aprobación media del gobierno contra la misma partida sin puntos (
 
 **Equilibrio** (dificultad normal, 20 gobiernos por caso, mismas semillas, contra no invertir). Invertir bien sin rebajas: −0,8 ± 0,7 de aprobación media (experto) y −0,1 ± 0,4 (sistemas). Con rebajas: +1,2 ± 0,9 y +1,2 ± 0,6. Era la meta: que invertir bien sume entre 1 y 3 puntos dentro del mandato. Con costos más altos (2,6, 1,8 y 1,6 al año) daba −0,3 ± 1,0 y +1,3 ± 0,5: al experto no le convenía.
 
+**Segundo revisor (29-dic-2026):** dos carreras de tres gobiernos, venta de Codelco con una rebaja vigente y abusos (quitar y volver a aprobar, invertir lo mínimo): sin caídas ni ventaja clara. Corregido: la ficha prometía más de lo que rendía cuando ya se había invertido mucho (ahora usa la misma curva que la caja), la tarjeta decía «sin descuidar la caja» junto al aviso de que faltaba plata, y una carrera empezada antes de 1990 no llegaba a ver las rebajas.
+
 **Pruebas:** `tests/test_rebaja_empresas.gd` (nueva).
 
 ## Tu rasgo gobierna y las regiones cuentan su historia (29-dic-2026)

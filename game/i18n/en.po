@@ -22311,8 +22311,11 @@ msgstr "What they earn, in people's pockets"
 msgid "Las empresas pagan %s %% del gasto público de un año."
 msgstr "The companies pay for %s%% of a year's public spending."
 
-msgid "Tu gestión les suma %s al año. Con eso puedes bajar impuestos sin descuidar la caja."
-msgstr "Your management adds %s a year. With that you can cut taxes without neglecting the treasury."
+msgid "Tu gestión les suma %s al año."
+msgstr "Your management adds %s a year."
+
+msgid "Con eso puedes bajar impuestos sin descuidar la caja."
+msgstr "With that you can cut taxes without neglecting the treasury."
 
 msgid "Invierte en las que rinden más (míralo en su ficha) y con eso podrás bajar impuestos."
 msgstr "Invest in the ones that pay off most (see their profile) and you will be able to cut taxes with it."

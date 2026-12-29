@@ -15,7 +15,9 @@ static func crear(motor: MotorTurno, al_cambiar: Callable, aviso: String = "") -
 	v.add_child(parte)
 	var aporte := maxf(0.0, float(me.aporte_anual()["gestion"]))
 	var cuesta := rb.costo_anual()
-	var suma := Idioma.t("Tu gestión les suma %s al año. Con eso puedes bajar impuestos sin descuidar la caja.") % PantallaEmpresas.usd(motor, aporte).trim_prefix("+")
+	var suma := Idioma.t("Tu gestión les suma %s al año.") % PantallaEmpresas.usd(motor, aporte).trim_prefix("+")
+	if rb.descubierto() <= 0.0 and rb.disponibles().any(func(id: String) -> bool: return not rb.activas().has(id) and rb.falta(id) <= 0.0):
+		suma += " " + Idioma.t("Con eso puedes bajar impuestos sin descuidar la caja.")
 	v.add_child(Tema.etiqueta(suma if aporte > 0.0 else Idioma.t("Invierte en las que rinden más (míralo en su ficha) y con eso podrás bajar impuestos."), 12, Tema.TEXTO_SUAVE))
 	if rb.descubierto() > 0.0:
 		var ojo := Tema.etiqueta(Idioma.t("Ojo: tus rebajas cuestan %s al año más de lo que aportan. La diferencia sale de la caja.") % PantallaEmpresas.usd(motor, rb.descubierto()).trim_prefix("+"), 12, Tema.mal(), false, 700)

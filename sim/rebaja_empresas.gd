@@ -9,6 +9,7 @@ extends RefCounted
 
 const ACCIONES: Array[String] = ["rebaja", "quitar_rebaja"]
 const _NADA := {}
+const SEGUNDOS_DIA := 86400
 
 var _ref: WeakRef
 
@@ -50,9 +51,10 @@ func descubierto() -> float:
 
 
 func disponibles() -> Array:
-	## Rebajas que existen en el año del gobierno (en una época anterior al impuesto, no).
+	## Rebajas que existen en el año en que empezó este gobierno (en una época anterior al impuesto, no; una carrera larga llega a verlas).
 	var c := cfg()
-	var anio := int(String((_ref.get_ref() as MotorTurno).catalogo_leyes["calendario"]["fecha_inicio_mandato"]).left(4))
+	var m: MotorTurno = _ref.get_ref()
+	var anio := EpocaPropias.anio(Time.get_date_string_from_unix_time(int(Time.get_unix_time_from_datetime_string(String(m.catalogo_leyes["calendario"]["fecha_inicio_mandato"]) + "T00:00:00")) + m.estado.dias_carrera * SEGUNDOS_DIA))
 	return c.get("orden", []).filter(func(id: String) -> bool: return int(c["tipos"][id].get("desde", 0)) <= anio)
 
 

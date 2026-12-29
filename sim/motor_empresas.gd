@@ -107,9 +107,13 @@ func aporte_anual() -> Dictionary:
 	var per := sem / float(c["cada_semanas"])
 	var tp := float(c["tope_precio_periodo"]) * per
 	var g := float(p["gestion"]) * sem
-	var ge := curva(g * (1.0 + rendimiento()) if g > 0.0 else g)
+	var ge := _con_curva(g)
 	var pr := clampf(float(p["precio"]) * sem, -tp, tp)
 	return {"precio": pr, "gestion_bruta": g, "gestion": ge, "total": pr + ge}
+
+
+func _con_curva(bruta: float) -> float:
+	return curva(bruta * (1.0 + rendimiento()) if bruta > 0.0 else bruta)
 
 
 func resumen() -> Dictionary:
@@ -380,10 +384,12 @@ func costo(accion: String, id: String) -> float:
 
 
 func rinde(accion: String, id: String) -> Dictionary:
-	## Lo que esa inversión le suma al resultado anual y en cuántos años se paga: {anual, anios} (anios INF si no suma nada). Una empresa
-	## chica rinde poco aunque suba el mismo porcentaje.
+	## Lo que esa inversión le suma a la caja al año, hoy, y en cuántos años se paga: {anual, anios} (anios INF si no suma nada). Una empresa
+	## chica rinde poco aunque suba el mismo porcentaje, y con la curva cada inversión rinde menos que la anterior.
 	var cap := float(estado_de(id)["cap"])
 	var anual := absf(float(buscar(id).get("resultado_anual_ilustrativo", 0.0))) * (_crecer(cap, float(_acc()[accion].get("capacidad", 0.0))) - cap)
+	var bruta := float(aporte_anual()["gestion_bruta"])
+	anual = _con_curva(bruta + anual) - _con_curva(bruta)
 	return {"anual": anual, "anios": costo(accion, id) / anual if anual > 0.0 else INF}
 
 
