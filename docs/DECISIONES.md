@@ -3106,6 +3106,18 @@ Quinta de las cinco ideas de metro que eligió el dueño («Prepara las cinco»,
 - **Las salidas son cartas con dibujo**, como en los días difíciles y por la misma razón: `ArteObra` trae un dibujo por salida y las fichas dicen cuánto espera la obra, la caja, la aprobación, el riesgo y si queda algo para siempre.
 - **Cada opción es una carta (28-dic-2026, por lo mismo que los días difíciles):** mural, locales y acceso son tres manos de cartas con su dibujo y su precio en esa estación, sobre una mesa oscura; la estación de arriba cambia al tocar una. Los botones para ponerla aquí o en todas quedan fijos abajo. Los comercios y el acceso eran botones de texto. Las cuentas no cambiaron.
 
+## Barcos cargados y bus que llega en el mapa vivo (29-dic-2026)
+
+**Origen:** ítem 61 del plan de la semana del 29-dic: `MEJORAS_PRUEBA_03DIC.md` (punto 12) daba por hechos un barco que sale de los puertos con carga cuando sube la economía y un bus que llega a una región cuando termina una obra de transporte, pero en el mapa había un solo velero que no cambiaba. Solo presentación: `sim/` no cambia.
+
+**Barcos** (`MapaDecor.barcos`, `CapasMapa.barcos_carga`): sin crecimiento (0 % o menos) no zarpa ninguno; con crecimiento, uno, y uno más por cada punto sobre la media de largo plazo, hasta tres. Salen de Antofagasta (cobre), San Antonio (fruta) y Talcahuano (celulosa), mar adentro, y se pierden en el horizonte para volver a salir. Carguero claro con tres contenedores del color de la carga.
+
+**Bus** (`MapaDecor.llegadas`, `CapasMapa.llegadas_transporte`): en la región de cada obra de transporte terminada al cerrar la semana anterior (`ObrasVista.inauguradas`), según su familia (`CapasMapa.LLEGADA`, la misma tabla que el sonido de llegada de la ceremonia: teleférico, ascensor, barcaza, ciclovía y el resto no traen vehículo) llega durante 9 s al abrir el mapa un bus (corredor o flota de buses) o un tren de dos coches (Metro, tranvía o tren), en oro con borde oscuro. Con «Reducir movimiento» los barcos quedan quietos a media salida y no se dibuja la llegada.
+
+**Costo (29-dic-2026):** cada figura de los barcos y del vehículo era una llamada de dibujo y el mapa se repinta en cada cuadro; con tres barcos y dos llegadas el mapa costaba un 8 a 9 % más que en `main` (medido con `llvmpipe`, 390×844). Ahora `LoteTrazos` junta en una sola lista de triángulos los puertos, el velero y los barcos de carga, y en otra el bus o el tren: mismas figuras, colores y orden (comparado pixel a pixel: unos 50 píxeles de borde de los arcos distintos en todo el mapa). Con eso el mapa con barcos y llegadas cuesta un 10 % menos que el de `main` sin ellos, porque los puertos y el velero ya eran decenas de llamadas.
+
+**Pruebas:** `tests/test_mapa_carga.gd`. Captura: `tools/captura_mapa_carga.gd`.
+
 ## La familia de tu Carrera llega a La Moneda (29-dic-2026)
 
 **Origen:** dueño, 29-dic-2026, sobre las 68 entradas del registro de contenido perdido: «esas 68 tambien agregalas». Entradas 8 (la familia de tu Carrera no llega a La Moneda: de noche siempre esperan Andrea, Tomás y Elena), 12 (lo que estudiaste y trabajaste no da puntos de habilidad; `fijar_externos` existía sin uso) y 53 (cuidar a tus padres o romper una promesa en casa no tiene continuación).
