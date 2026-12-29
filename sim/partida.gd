@@ -51,6 +51,7 @@ static func partido_nuevo(partido: Dictionary, leyes: Dictionary) -> Dictionary:
 
 static func crear(datos: Dictionary, semilla: int, partido: Dictionary, compartir_leyes := false) -> MotorTurno:
 	## Crea una partida lista para jugar: motor armado, partido aplicado y primer turno iniciado (`compartir_leyes`: ver armar).
+	datos = DatosAntes.para(datos, partido)  # una partida de antes sigue con los datos de entonces
 	var esc: Variant = EstadoSimulacion.normalizar(partido.get("escenario"))  # normalizado como el partido del guardado: replay idéntico
 	if partido.has("escenario") and (not Escenario.hay(esc) or not Escenario.errores(esc, datos, false).is_empty()):
 		partido = partido.duplicate()

@@ -146,6 +146,7 @@ func _precios(datos: Dictionary, version: int) -> void:
 		for i in range(3):
 			var c: String = ["costo_km", "plazo_base", "plazo_km"][i]
 			_check(is_equal_approx(float(mo[c]), float(MODOS_ERA[id][i]) if viejo else float(hoy[c])), "línea a mano, %s, versión %d: %s %s" % [id, version, c, mo[c]])
+	_check(String(m.mod.lineas.mapa().referencia("viaducto")["id"]) == "lima_l1", "la obra real con que se compara es la de hoy, versión %d" % version)
 	LiberarMotor.liberar(m)
 
 
@@ -160,7 +161,7 @@ func _desafio(datos: Dictionary) -> void:
 	## Un desafío empezado antes de actualizar también da un código válido, y la marca no se puede cambiar.
 	var hd := Datos.huella(datos)
 	var clave := "2026-W52"
-	var m: MotorTurno = Partida.reproducir(datos, {"version": 21, "huella_datos": hd, "semilla": DesafioSemanal.semilla(clave), "partido": DesafioVerificar.partido_de_semana(clave, datos), "entradas": []})
+	var m: MotorTurno = Partida.reproducir(datos, {"version": 21, "huella_datos": hd, "semilla": DesafioSemanal.semilla(clave), "partido": DesafioVerificar.partido_de_semana(clave, DatosAntes.para(datos, {ReglasGuardado.MARCA: 21})), "entradas": []})
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 6
 	for _i in range(400):

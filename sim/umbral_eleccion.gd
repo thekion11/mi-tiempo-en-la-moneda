@@ -16,4 +16,9 @@ static func gana(m: MotorTurno, voto: float, ronda: int = 0) -> bool:
 	## ¿El voto `voto` gana esa vuelta (0: la que se juega ahora)? 1ª: llega al umbral del juego; 2ª: pasa del 50 %.
 	var r := ronda if ronda > 0 else m.estado.ronda_electoral
 	var u := de_ronda(m, r)
-	return voto > u if r == 2 else voto >= u
+	return voto > u if r == 2 and ReglasGuardado.rige(m.estado, ReglasGuardado.CONTENIDO) else voto >= u
+
+
+static func vuelta(m: MotorTurno) -> int:
+	## La vuelta contra la que se miden la encuesta y los avisos: la que se juega; en una partida empezada antes, siempre la primera.
+	return m.estado.ronda_electoral if ReglasGuardado.rige(m.estado, ReglasGuardado.CONTENIDO) else 1

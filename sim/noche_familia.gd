@@ -33,7 +33,7 @@ static func inicial(m: MotorTurno, c: Dictionary) -> Dictionary:
 	## Cercanía con que empieza cada rol: la de siempre, o la de la Carrera según cómo quedó tu casa y si tus padres viven contigo.
 	var ini: Dictionary = c["familia"]["inicial"]
 	var f := de(m)
-	if f.is_empty():
+	if f.is_empty() or not (c["familia"] as Dictionary).has("carrera"):
 		return ini.duplicate()
 	var k: Dictionary = c["familia"]["carrera"]
 	var out := {}
