@@ -3,7 +3,7 @@ extends SceneTree
 
 ## Huella de referencia: es idéntica en Godot 4.3 y 4.7.2 (Huella escribe los números igual en todas las versiones). Si un cambio de reglas o de datos
 ## es intencional, actualízala con el valor que imprime el fallo.
-const ORO := "dd1146dc9f5837ed1091a73cb46a4aefc7f92010e38e90e2db9a718f9c44b2c9"  # líneas libres (#327): las variantes del Comité combinan con las estaciones que existen; en el estado final solo cambian trazado, estaciones y nombres de las líneas aprobadas
+const ORO := "8dc22606f7103bdaaddced0e26f20e64c91cec389825843bd66be4843573946c"  # entrada 4 de la vitrina unida a epocas/corrientes-epoca 727f0fe8 (29-dic-2026): las cartas de siempre de deporte, ciencia y cultura cuentan y los titulares de gira, rival, foco y noche entran a las ediciones; las dos ramas cambiaban este oro, la suma da uno nuevo
 
 var _fallos: int = 0
 

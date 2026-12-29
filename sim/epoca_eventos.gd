@@ -46,6 +46,8 @@ static func eventos(datos: Dictionary, epoca: Dictionary, g: Dictionary, cfg: Di
 			"titulo": Epoca._texto(Escenario._s(ev.get("titulo")), int(r.get("max_titulo_evento", 0)), r),
 			"descripcion": Epoca._texto(Escenario._s(ev.get("descripcion")), int(r.get("max_texto_evento", 0)), r),
 			"familia": Escenario._s(ev.get("categoria")), "efectos_base": [], "meta": {"fecha_real": String(fecha) if con_fecha else periodo}}
+		if con_fecha and (bool(ev.get("fecha_aproximada", false)) or ev.get("precision_fecha") is String):
+			e["meta"]["fecha_aproximada"] = true  # la interfaz la muestra con «hacia» (FechaHistorica; semana del 29-dic, punto 65)
 		var f: Dictionary = fuentes.get(Escenario._s(ev.get("fuente")), {})
 		if not f.is_empty():
 			e["fuente"] = Epoca._texto(String(ce.get("fuente", "")).format({"institucion": Escenario._s(f.get("institucion")), "titulo": Escenario._s(f.get("titulo"))}), int(r.get("max_fuente_evento", 0)), r)
@@ -94,6 +96,41 @@ static func fechas_fijas(datos: Dictionary, cfg: Dictionary, inicio: String, fue
 		elif dia != int(ev["dia_objetivo"]):
 			mover[id] = dia
 	return [mover, quitar]
+
+
+static func desde_el_fin(datos: Dictionary, dl: Dictionary, cfg: Dictionary, mover: Dictionary, quitar: Array) -> void:
+	## Eventos que se cuentan desde el fin del mandato (indice.json › escenario.eventos_genericos.desde_el_fin; repaso conjunto 2, R1 · E6):
+	## quedan a la misma distancia del fin real (`dl`, con el calendario de la época) que en el juego (`datos`). La elección presidencial
+	## («En cuatro semanas se elige a quien te sucede») ya no cae a los 3,6 años de un mandato de 5, 6 o 10. Los de `quitar` no se mueven;
+	## si no cabe en el mandato, se quita. Cambia `mover` y `quitar` (los de EpocaEventos.fechas_fijas).
+	var hoy := int(datos["leyes"]["hemiciclo"]["duracion_mandato_dias"])
+	var dur := int(dl["leyes"]["hemiciclo"]["duracion_mandato_dias"])
+	var ids: Array = (cfg.get("eventos_genericos", {}) as Dictionary).get("desde_el_fin", [])
+	for ev in datos.get("eventos", []):
+		var id := String(ev["id"])
+		if not ids.has(id) or quitar.has(id):
+			continue
+		var dia := dur - (hoy - int(ev["dia_objetivo"]))
+		if dia < 1:
+			quitar.append(id)
+		elif dia != int(ev["dia_objetivo"]):
+			mover[id] = dia
+
+
+static func en_curso(dl: Dictionary, cfg: Dictionary, inicio: String, mover: Dictionary, quitar: Array, otros: Array) -> void:
+	## Eventos al azar «en_curso» (indice.json › escenario.eventos_genericos.en_curso; repaso conjunto 2, R1): si el gobierno empieza antes
+	## de su «desde» pero sigue en funciones el 1 de enero de ese año, no se quita: va en `mover` con ese día, el primero en que puede salir
+	## (EscenarioEventos.catalogo). El terremoto de hoy (desde 1965) le llega así a Frei Montalva, que asumió en noviembre de 1964. `otros`:
+	## los que se quitan por otra razón (la cáscara), que siguen fuera. Cambia `mover` y `quitar`.
+	var gen: Dictionary = cfg.get("eventos_genericos", {})
+	var dur := int(dl["leyes"]["hemiciclo"]["duracion_mandato_dias"])
+	var d0 := EscenarioCalendario.dias(inicio)
+	for id in gen.get("en_curso", []):
+		var anio := int((gen.get("desde", {}) as Dictionary).get(id, 0))
+		var dia := DesafioSemanal.dias_civiles(anio, 1, 1) - d0 + 1
+		if quitar.has(id) and not otros.has(id) and anio > int(inicio.left(4)) and dia <= dur:
+			quitar.erase(id)
+			mover[String(id)] = dia
 
 
 static func _fecha_fija(ff: Dictionary, d0: int, anio0: int) -> int:

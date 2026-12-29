@@ -5,7 +5,12 @@ extends SceneTree
 ## en.po, y en inglés sale traducido; (5) instantánea a media partida con fuerza por región y con inicio en el gobierno: restaurar y
 ## seguir da lo mismo que la partida sin cortar.
 
-const FUENTES := ["res://sim/escenario.gd", "res://sim/escenario_congreso.gd", "res://sim/inicio_escenario.gd", "res://sim/escenario_eventos.gd", "res://sim/escenario_calendario.gd", "res://sim/escenario_modos.gd", "res://sim/escenario_cartas.gd", "res://sim/escenario_cartas_propias.gd", "res://sim/escenario_camaras.gd", "res://sim/escenario_economia.gd", "res://sim/escenario_cascara.gd", "res://sim/escenario_finales.gd"]
+const FUENTES := ["res://sim/escenario.gd", "res://sim/escenario_congreso.gd", "res://sim/inicio_escenario.gd", "res://sim/escenario_eventos.gd", "res://sim/escenario_calendario.gd", "res://sim/escenario_modos.gd", "res://sim/escenario_cartas.gd", "res://sim/escenario_cartas_propias.gd", "res://sim/escenario_camaras.gd", "res://sim/escenario_economia.gd", "res://sim/escenario_cascara.gd", "res://sim/escenario_finales.gd",
+	"res://sim/escenario_medidor.gd", "res://sim/escenario_legitimidad.gd", "res://sim/escenario_ramas.gd", "res://sim/escenario_ruta.gd", "res://sim/escenario_apoyo.gd"]  # 29-dic-2026: medidor, legitimidad, ramas, ruta y apoyo
+## Plantillas que no salen tal cual de sim/: la variante de otra con su pieza final vacía («%s lleva «titulo» y «descripcion»%s.» sin efectos).
+const VARIANTES := ["%s lleva «titulo» y «descripcion»."]
+## Plantillas cuya traducción al inglés se escribe igual (solo cambia lo que va en las marcas).
+const IGUALES := ["%s: «%s» %s.", "«medidor.%s» %s.", "«medidor.lectura.%s» %s.", "%s: «texto» %s.", "«legitimidad.%s» %s."]
 
 var fallos := 0
 var _datos: Dictionary = {}
@@ -110,7 +115,7 @@ func _traducciones() -> void:
 	_check(de_sim.size() >= 60, "se leyeron los mensajes de sim/ (%d)" % de_sim.size())
 	var faltan := de_sim.filter(func(p: String) -> bool: return not ErroresEscenario.PLANTILLAS.has(p))
 	_check(faltan.is_empty(), "cada mensaje de sim/ tiene plantilla en ErroresEscenario: faltan %s" % str(faltan))
-	var sobran := ErroresEscenario.PLANTILLAS.filter(func(p: String) -> bool: return not de_sim.has(p))
+	var sobran := ErroresEscenario.PLANTILLAS.filter(func(p: String) -> bool: return not de_sim.has(p) and not VARIANTES.has(p))
 	_check(sobran.is_empty(), "ErroresEscenario no guarda plantillas que sim/ ya no usa: %s" % str(sobran))
 	var src := FileAccess.get_file_as_string(FUENTES[0]) + FileAccess.get_file_as_string(FUENTES[3])
 	for pz in ErroresEscenario.PIEZAS:
@@ -120,7 +125,7 @@ func _traducciones() -> void:
 	var po := FileAccess.get_file_as_string("res://game/i18n/en.po")
 	var sin_traduccion: Array[String] = []
 	for p in ErroresEscenario.PLANTILLAS + ErroresEscenario.PIEZAS:
-		if not po.contains("msgid \"%s\"\n" % p.c_escape()) or (TranslationServer.translate(p) == p and p != "%s: «%s» %s."):
+		if not po.contains("msgid \"%s\"\n" % p.c_escape()) or (TranslationServer.translate(p) == p and not IGUALES.has(p)):
 			sin_traduccion.append(p)
 	_check(sin_traduccion.is_empty(), "todas las plantillas y piezas tienen traducción en en.po: %s" % str(sin_traduccion))
 	var casos := {
