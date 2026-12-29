@@ -30,9 +30,9 @@ static func color(estado: String) -> Color:
 	return Tema.ROJO if estado == "suspendido" else (Tema.ORO if estado == "aviso" else Tema.CELESTE)
 
 
-static func nota() -> String:
-	## Qué significan las líneas, para el texto de ayuda del mapa.
-	return Idioma.t(" Líneas punteadas: lo que exportas (Aduanas, 2024); doradas, en tensión; rojas, suspendidas.")
+static func ayuda() -> String:
+	## El texto de ayuda del mapa cuando hay rutas.
+	return Idioma.t("Toca un país para ver la relación. Alfiler: gestión; «!» o dorado: tensión; punteado: exportaciones, rojo si se suspenden.")
 
 
 static func lineas(mapa: MapaContinente, rutas: Array[Dictionary], r: Rect2) -> void:
