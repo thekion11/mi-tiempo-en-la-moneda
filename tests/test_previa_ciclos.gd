@@ -75,6 +75,11 @@ func _carrera(datos: Dictionary, semilla: int, con_previa: bool, sin_salto: bool
 		var gd: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(Datos.huella(datos))))  # guardar a mitad de la etapa corta
 		var rep := Partida.cargar(datos, gd)
 		vis["recarga"] = rep != null and rep.estado.etapa == "previa" and rep.estado.calcular_huella() == m.estado.calcular_huella()
+		if rep != null:  # 29-dic: en la copia cargada, una elección de 2029 con listas que incumplen la cuota de género: el Servel las rechaza
+			var rng2 := RandomNumberGenerator.new()
+			rng2.seed = semilla + 1
+			vis["cuota_hoy"] = _sin_cuota(rep, rng2)
+			rep.cerrar()
 		var lc := m.mod.previa.lista_completa(reg)
 		m.mod.previa.inscribir(reg, int(lc["m"]), int(lc["h"]))
 		while m.estado.etapa == "previa" and guard < 420:
@@ -117,9 +122,37 @@ func _panel_sin_salto(datos: Dictionary, semilla: int) -> Dictionary:
 	return vis
 
 
-func _epoca(datos: Dictionary, gob: String) -> Dictionary:
+func _sin_cuota(m: MotorTurno, rng: RandomNumberGenerator) -> Dictionary:
+	## En la etapa previa corta: inscribe solo hombres en cada región (incumple la cuota del 60 %), mira el panel y los pendientes, y juega
+	## hasta que cierra la inscripción. Devuelve si rige la cuota, si el panel o los pendientes la nombran y si el Servel rechazó las listas.
+	var pv = m.mod.previa
+	for r in pv.regiones():
+		var lc: Dictionary = pv.lista_completa(String(r))
+		pv.inscribir(String(r), 0, int(lc["m"]) + int(lc["h"]))
+	var panel := PanelInscripcion.crear(m, Callable())
+	root.add_child(panel)
+	var textos := ""
+	for l in panel.find_children("", "Label", true, false) + panel.find_children("", "RichTextLabel", true, false):
+		textos += String(l.text) + "\n"
+	var vis := {"rige": PreviaCiclos.rige_cuota(m), "anio": PreviaCiclos.anio_eleccion(m), "incumple": not bool(pv.cuota()["ok"]),
+		"nodo": panel.find_child("Cuota", true, false) != null, "texto": textos.to_lower().contains("cuota"),
+		"pendiente": Pendientes.lista(m).any(func(p: Dictionary) -> bool: return String(p["texto"]).contains("cuota"))}
+	panel.free()
+	var guard := 0
+	while m.estado.etapa == "previa" and not bool(m.estado.extra["previa"]["cerrada"]) and guard < 20:
+		Bots.jugar_turno(m, "experto", rng)
+		m.terminar_turno()
+		guard += 1
+	vis["cerrada"] = bool(m.estado.extra["previa"]["cerrada"])
+	vis["rechazada"] = bool(m.estado.extra["previa"]["rechazada"])
+	return vis
+
+
+func _epoca(datos: Dictionary, gob: String, hacia: String = "") -> Dictionary:
 	## Gobierno de época (Epoca.a_escenario) jugado por el bot hasta el fin del mandato, la carrera seguida con la regla nueva y la oposición
-	## jugada entera. Devuelve si la etapa corta quedó activa y qué etapa vino tras la oposición.
+	## jugada entera. Devuelve si la etapa corta quedó activa y qué etapa vino tras la oposición. hacia: fecha a la que se adelanta el reloj
+	## de la carrera al abrir la oposición, como si hubiera seguido muchos periodos (una carrera de 1910 que llega a 1989 o a 1991); se
+	## anota si activa() cambió de una semana a otra de la oposición. Con etapa previa, prueba también la cuota (_sin_cuota).
 	var resp: Array[Dictionary] = []
 	for p in datos["ideologia"]["preguntas"]:
 		resp.append(p["opciones"][1])
@@ -133,13 +166,26 @@ func _epoca(datos: Dictionary, gob: String) -> Dictionary:
 		Bots.jugar_turno(m, "experto", rng)
 		m.terminar_turno()
 		guard += 1
-	var vis := {"anio": PreviaCiclos.anio_calendario(m), "ok": bool(m.continuar_carrera(true, true)["ok"]), "activa": PreviaCiclos.activa(m)}
+	var vis := {"anio": PreviaCiclos.anio_ciclo(m), "ok": bool(m.continuar_carrera(true, true)["ok"])}
+	if hacia != "":
+		var inicio := EscenarioCalendario.dias(String(m.catalogo_leyes["calendario"]["fecha_inicio_mandato"])) + m.estado.dias_carrera
+		m.estado.dias_carrera += (EscenarioCalendario.dias(hacia) - inicio) / 7 * 7
+	vis["anio_opo"] = PreviaCiclos.anio_ciclo(m)
+	vis["activa"] = PreviaCiclos.activa(m)
+	var vistas := {}
+	var anios := {}
 	m.iniciar_turno()
 	while m.estado.etapa == "oposicion" and guard < 800:
+		vistas[PreviaCiclos.activa(m)] = true
+		anios[EscenarioCalendario.iso(LineasReales.hoy(m)).left(4).to_int()] = true
 		Bots.jugar_turno(m, "experto", rng)
 		m.terminar_turno()
 		guard += 1
+	vis["cambia"] = vistas.size() > 1
+	vis["anios_opo"] = anios.keys()
 	vis["tras"] = m.estado.etapa
+	if m.estado.etapa == "previa":
+		vis["cuota"] = _sin_cuota(m, rng)
 	return vis
 
 
@@ -166,6 +212,9 @@ func _init() -> void:
 		_check(bool((con["previa1"] as Dictionary).get("delegada", false)), "%d: la primera campaña tuvo etapa previa con las listas delegadas (para que lo que sigue pruebe algo)" % semilla)
 		_check(not bool(con.get("delegada", true)), "%d: la etapa corta no hereda la delegación de la primera campaña" % semilla)
 		_check(bool(con.get("recarga", false)), "%d: un guardado hecho en la etapa previa corta se carga igual" % semilla)
+		var ch: Dictionary = con.get("cuota_hoy", {})
+		_check(int(ch.get("anio", 0)) >= 2018 and bool(ch.get("rige", false)) and bool(ch.get("incumple", false)) and bool(ch.get("rechazada", false)), "%d: en una elección de 2018 o después la cuota rige y el Servel rechaza las listas que la incumplen (%s)" % [semilla, ch])
+		_check(bool(ch.get("nodo", false)) and bool(ch.get("texto", false)) and bool(ch.get("pendiente", false)), "%d: desde 2015 el panel y los pendientes muestran la cuota (%s)" % [semilla, ch])
 		_check(int(con["turno_campana"]) == 1, "%d: la campaña parte en su semana 1" % semilla)
 		# El reloj de las líneas reales en la etapa corta va con el de la carrera (no con la fecha de la primera etapa previa, 2025)
 		_check(int(con.get("hoy_previa", -1)) == int(con.get("hoy_barras", -2)), "%d: en la etapa corta, LineasReales.hoy coincide con la cabecera (%s / %s)" % [semilla, con.get("hoy_previa"), con.get("hoy_barras")])
@@ -215,6 +264,19 @@ func _init() -> void:
 	_check(not bool(ep["activa"]) and String(ep["tras"]) == "campana", "en un gobierno de época anterior a %d no hay etapa previa corta: tras la oposición viene la campaña (%s)" % [desde, ep])
 	var ep90 := _epoca(datos, "gob_aylwin_1990")  # desde 1990 sí (para que la prueba anterior pruebe la fecha y no las épocas en general)
 	_check(bool(ep90["activa"]) and String(ep90["tras"]) == "previa", "en un gobierno de época desde %d la etapa previa corta se abre (%s)" % [desde, ep90])
+	# 29-dic: la cuota de género es de la Ley 20.840 (2015): en la elección que prepara la carrera de Aylwin (1995) no se verifica ni se muestra
+	var cuota_desde := int(datos["leyes"]["etapa_previa"].get("cuota_desde_anio", 0))
+	var c90: Dictionary = ep90.get("cuota", {})
+	_check(cuota_desde == 2015 and int(c90.get("anio", 9999)) < cuota_desde and bool(c90.get("incumple", false)), "la carrera de Aylwin prepara una elección anterior a %d con listas que incumplen la cuota (%s)" % [cuota_desde, c90])
+	_check(not bool(c90.get("rige", true)) and bool(c90.get("cerrada", false)) and not bool(c90.get("rechazada", true)), "antes de %d el Servel no rechaza las listas por la cuota de género (%s)" % [cuota_desde, c90])
+	_check(not bool(c90.get("nodo", true)) and not bool(c90.get("texto", true)) and not bool(c90.get("pendiente", true)), "antes de %d ni el panel ni los pendientes hablan de cuota (%s)" % [cuota_desde, c90])
+	# Una carrera que empieza en 1910 y llega a una oposición de 1991 abre la etapa corta en ese ciclo; una que la empieza en 1989 (y la
+	# termina en 1990) no la abre, y activa() no cambia a mitad de la oposición (la etapa corta descuenta semanas de ella: debe ser fija).
+	var ep91 := _epoca(datos, "gob_figueroa_larrain_1910", "1991-03-20")
+	_check(int(ep91["anio_opo"]) == 1991 and bool(ep91["activa"]) and String(ep91["tras"]) == "previa", "una carrera de 1910 que llega a una oposición de 1991 abre la etapa corta (%s)" % [ep91])
+	var ep89 := _epoca(datos, "gob_figueroa_larrain_1910", "1989-09-01")
+	_check(int(ep89["anio_opo"]) == 1989 and ep89["anios_opo"].has(1990) and not bool(ep89["activa"]) and String(ep89["tras"]) == "campana", "una oposición que empieza en 1989 no abre la etapa corta aunque termine en 1990 (%s)" % [ep89])
+	_check(not bool(ep91["cambia"]) and not bool(ep89["cambia"]), "activa() no cambia a mitad de la oposición (%s / %s)" % [ep91["cambia"], ep89["cambia"]])
 	# Aviso de nombramientos directos de la ADP: estaba dentro del bloque de la etapa previa y nunca salía (la ventana es del gobierno).
 	# Sale en las últimas semanas del plazo (Pendientes.SEMANAS_AVISO_ADP), no las 13.
 	var g := AyudaV2.gobierno(datos, 5105)

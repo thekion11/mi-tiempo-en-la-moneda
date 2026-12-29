@@ -7665,6 +7665,7 @@
 "/etapa_previa/ciclos/semana_cierre": "num",
 "/etapa_previa/ciclos/semanas": "num",
 "/etapa_previa/cifras_ilustrativas": "bool",
+"/etapa_previa/cuota_desde_anio": "num",
 "/etapa_previa/cuota_max_sexo": "num",
 "/etapa_previa/delegacion": "dic",
 "/etapa_previa/delegacion/activo": "bool",

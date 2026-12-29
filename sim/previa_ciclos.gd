@@ -32,13 +32,29 @@ static func activa(m: MotorTurno) -> bool:
 	## ¿Esta carrera abre etapa previa antes de cada campaña? (la entrada «continuar» llevó «previa» y los datos la tienen activa).
 	return bool(m.estado.extra.get(CLAVE, false)) and bool(cfg(m).get("activo", false)) and bool(m.catalogo_leyes.get("etapa_previa", {}).get("activo", false)) \
 			and not m.legal.sin_congreso() and bool(m.catalogo_leyes.get("congreso_electo", {}).get("activo", false)) \
-			and anio_calendario(m) >= int(cfg(m).get("desde_anio", 0))  # sin Congreso elegido no hay listas que inscribir; en una época, no la de hoy
+			and anio_ciclo(m) >= int(cfg(m).get("desde_anio", 0))  # sin Congreso elegido no hay listas que inscribir; en una época, no antes de 1990
 
 
-static func anio_calendario(m: MotorTurno) -> int:
-	## Año en que empieza el calendario de la partida (el de hoy, o el de un gobierno de época o un escenario con fecha). La etapa corta
-	## (inscripción ante el Servel con la Ley 18.700, cuota de género) no se abre en una partida que empieza antes de `desde_anio` (1990).
-	return String(m.catalogo_leyes["calendario"]["fecha_inicio_mandato"]).left(4).to_int()
+static func anio_ciclo(m: MotorTurno) -> int:
+	## Año en que empezó el periodo en curso (la oposición): el inicio del calendario más los días de los periodos ya cerrados. La etapa
+	## corta (inscripción ante el Servel con la Ley 18.700) no se abre en una oposición que empieza antes de `desde_anio` (1990). Revisión
+	## del 29-dic-2026: antes se miraba el año en que empezó la partida, y una carrera de época de 1910 nunca la abría, ni llegando a 1990.
+	## dias_carrera no cambia durante la oposición ni al cerrarla (se suma al abrir el periodo siguiente): activa() no cambia a mitad de ella.
+	return EscenarioCalendario.iso(EscenarioCalendario.dias(String(m.catalogo_leyes["calendario"]["fecha_inicio_mandato"])) + m.estado.dias_carrera).left(4).to_int()  # con días negativos antes de 1970
+
+
+static func anio_eleccion(m: MotorTurno) -> int:
+	## En la etapa previa (la primera o una corta): año de la elección que prepara, al terminar sus semanas y las de la campaña. No cambia
+	## de una semana a otra de la etapa (el reloj avanza lo mismo que se acortan las semanas que faltan).
+	var e := m.estado
+	var dia := LineasReales.hoy(m) + (m.mod.previa.semanas() - e.turno_actual + int(m.catalogo_leyes["hemiciclo"]["semanas_campana"])) * e.dias_por_turno
+	return EscenarioCalendario.iso(dia).left(4).to_int()
+
+
+static func rige_cuota(m: MotorTurno) -> bool:
+	## ¿Rige la cuota de género en la elección que prepara la etapa previa? Ley 20.840 (2015; primera elección con cuota, 2017): en una
+	## elección anterior a leyes.json › etapa_previa › cuota_desde_anio se inscribe sin cuota y el Servel no rechaza listas por ella.
+	return anio_eleccion(m) >= int(m.catalogo_leyes["etapa_previa"].get("cuota_desde_anio", 0))
 
 
 static func semanas_antes(m: MotorTurno, dias_libres: int) -> int:

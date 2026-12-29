@@ -28,7 +28,7 @@ static func lista(motor: MotorTurno) -> Array[Dictionary]:
 		if sin > 0:
 			var cierra := Idioma.t("cierra al terminar la semana %d") % motor.mod.previa.ultima_semana_inscripcion() if motor.mod.previa.corta() else Idioma.t("cierra el 18 de agosto")
 			out.append({"pestana": "congreso", "texto": Idioma.t("%d %s sin candidaturas inscritas (%s)") % [sin, Idioma.t("región") if sin == 1 else Idioma.t("regiones"), cierra]})
-		if not bool(motor.mod.previa.cuota()["ok"]):
+		if not bool(motor.mod.previa.cuota()["ok"]) and PreviaCiclos.rige_cuota(motor):  # sin cuota antes de la Ley 20.840
 			out.append({"pestana": "congreso", "texto": Idioma.t("la cuota de género de tus candidaturas (ningún sexo sobre el 60 %)")})
 	if motor.redes.restantes() > 0:
 		out.append({"pestana": "nacion", "texto": Idioma.t("la interacción de la semana en redes sociales")})

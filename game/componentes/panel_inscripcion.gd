@@ -177,9 +177,10 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 	if not bool(v["abierta"]):
 		cierre = Idioma.t("La inscripción ya cerró.") + (Idioma.t(" El Servel rechazó tus candidaturas por no cumplir la cuota de género: tu partido no tendrá escaños propios.") if bool(v["rechazada"]) else Idioma.t(" Tus listas quedaron inscritas."))
 	col.add_child(Tema.etiqueta(Idioma.t("%s Por región puedes inscribir hasta los escaños a elegir más uno por distrito (Ley 18.700). Una región sin candidatos no te da escaños propios; una lista completa suma algo de voto.") % cierre, 11, Tema.TEXTO_SUAVE))
-	var cuota := Tema.etiqueta(texto_cuota(v["cuota"], float(pv.cfg()["cuota_max_sexo"])), 12, Tema.TEXTO if bool(v["cuota"]["ok"]) else Tema.mal())
-	cuota.name = "Cuota"
-	col.add_child(cuota)
+	if bool(v["rige_cuota"]):  # 29-dic: en una elección anterior a la Ley 20.840 (cuota_desde_anio) no hay cuota de género que mostrar
+		var cuota := Tema.etiqueta(texto_cuota(v["cuota"], float(pv.cfg()["cuota_max_sexo"])), 12, Tema.TEXTO if bool(v["cuota"]["ok"]) else Tema.mal())
+		cuota.name = "Cuota"
+		col.add_child(cuota)
 	_cabecera(motor, v, col, aviso)
 	var editar := bool(v["abierta"]) and not bool(v["delegada"])
 	var nombres := _nombres(motor)

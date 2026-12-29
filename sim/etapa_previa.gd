@@ -256,7 +256,7 @@ func tras_cerrar() -> void:
 		_plan_sin_entradas()  # la secretaría general mantiene las listas cada semana mientras la inscripción sigue abierta (R12)
 	if not bool(st["cerrada"]) and e.turno_actual > ultima_semana_inscripcion():
 		st["cerrada"] = true
-		st["rechazada"] = not bool(cuota()["ok"])  # art. 3 bis: se rechazan todas las candidaturas del partido
+		st["rechazada"] = not bool(cuota()["ok"]) and PreviaCiclos.rige_cuota(_m)  # art. 3 bis: se rechazan todas (desde la Ley 20.840)
 		e.registrar_accion("cierre_inscripcion", {"rechazada": st["rechazada"], "cuota": cuota()})
 	if e.turno_actual > semanas():
 		if bool(st.get("corta", false)):
@@ -424,4 +424,4 @@ func _plan_sin_entradas() -> Dictionary:
 func vista() -> Dictionary:
 	## Resumen para la interfaz: semana, cierre, cuota y regiones sin inscribir.
 	return {"semana": (_ref.get_ref() as MotorTurno).estado.turno_actual, "semanas": semanas(), "semana_partido": es_semana_partido(), "ultima_inscripcion": ultima_semana_inscripcion(), "abierta": inscripcion_abierta(),
-		"cuota": cuota(), "sin_inscribir": regiones_sin_inscribir(), "rechazada": bool(_st().get("rechazada", false)), "cerrada": bool(_st().get("cerrada", false)), "delegada": delegada()}
+		"cuota": cuota(), "rige_cuota": PreviaCiclos.rige_cuota(_ref.get_ref() as MotorTurno), "sin_inscribir": regiones_sin_inscribir(), "rechazada": bool(_st().get("rechazada", false)), "cerrada": bool(_st().get("cerrada", false)), "delegada": delegada()}
