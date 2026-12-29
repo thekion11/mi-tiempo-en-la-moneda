@@ -69,7 +69,7 @@ func _init() -> void:
 	_check(bool(m1.continuar_carrera()["ok"]) and m1.estado.etapa == "oposicion", "con tu sector en La Moneda igual puedes pasar a la oposición")
 	_check(is_equal_approx(m1.estado.ind("cohesion"), clampf(coh - float(s["romper_cohesion"]), 0.0, 100.0)), "pasar a la oposición contra tu sector cuesta cohesión")
 	var m2 := _fin(310, alto + 5.0)
-	m2.continuar_carrera(false)
+	m2.continuar_carrera(false, false)  # guardado anterior: sin la regla de fecha ni la etapa previa corta (27-dic)
 	_check(is_equal_approx(m2.estado.ind("cohesion"), coh), "un guardado anterior no cobra la ruptura")
 	var m3 := _fin(311, bajo - 5.0)
 	var coh3 := m3.estado.ind("cohesion")
@@ -86,6 +86,11 @@ func _init() -> void:
 			Bots.jugar_turno(m, "codicioso", rng)
 			m.terminar_turno()
 			t += 1
+		if bool(par[1]):  # 27-dic-2026: con la regla nueva, antes de la campaña hay una etapa previa corta; el aviso de los años sale en su primera semana
+			_check(m.estado.etapa == "previa" and m.estado.turno_actual == 1, "la oposición termina en la etapa previa corta (%s)" % m.estado.etapa)
+			var avp := SucesionCarrera.aviso(m)
+			_check(int(avp.get("anio", 0)) == 2033 and int(avp.get("n", 0)) == 3, "la primera semana de la etapa previa cuenta los años que pasaron (%s)" % str(avp))
+			Bots.jugar_previa(m)
 		_check(m.estado.etapa == "campana", "la oposición termina en campaña")
 		var iso := _iso(m)
 		if bool(par[1]):
@@ -94,10 +99,9 @@ func _init() -> void:
 			var dif := (SucesionCarrera.primera_vuelta(2033) - fin) / 86400.0
 			_check(dif >= 0.0 and dif < 7.0, "la campaña termina la semana de la primera vuelta del 20-nov-2033 (%.0f días antes)" % dif)
 			_check(m.estado.dias_carrera % 7 == 0, "el salto es de semanas enteras")
-			var av := SucesionCarrera.aviso(m)
-			_check(int(av.get("anio", 0)) == 2033 and int(av.get("n", 0)) == 3, "la primera semana de la campaña cuenta los años que pasaron (%s)" % str(av))
+			_check(SucesionCarrera.aviso(m).is_empty(), "el aviso de los años no se repite en la primera semana de la campaña")
 			m.terminar_turno()
-			_check(SucesionCarrera.aviso(m).is_empty(), "el aviso de los años sale solo la primera semana")
+			_check(SucesionCarrera.aviso(m).is_empty(), "el aviso de los años sale solo una vez")
 			m.estado.etapa = "derrota_electoral"  # pierdes la elección de 2033: la oposición siguiente lleva a la de 2037
 			m.estado.resultado_final = {"motivo": "derrota_electoral", "voto_final": 40.0, "puntaje": 0}
 			_check(bool(m.continuar_carrera()["ok"]) and m.estado.etapa == "oposicion", "tras perder la elección la carrera sigue en la oposición")
@@ -108,6 +112,7 @@ func _init() -> void:
 					Bots.jugar_turno(m, "codicioso", rng)
 					m.terminar_turno()
 					t2 += 1
+				Bots.jugar_previa(m)  # etapa previa corta antes de la campaña (27-dic)
 				if m.estado.etapa != "derrota_electoral":
 					break
 				m.continuar_carrera()

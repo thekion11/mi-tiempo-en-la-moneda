@@ -171,7 +171,7 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	col.add_child(Tema.etiqueta(Idioma.t("OBRA APROBADA%s") % ((Idioma.t(" · VARIANTE ") + variante) if variante != "" else ""), 10, Tema.GRIS_CLARO, false, 700))
 	var caja_titulo := MarginContainer.new()  # el título no pasa por debajo del botón de cerrar (×) de la esquina
 	caja_titulo.add_theme_constant_override("margin_right", 44)
-	var titulo := Tema.etiqueta(Idioma.obra(String(obra["nombre"])), 24, Tema.TINTA, true)
+	var titulo := Tema.etiqueta(NombreCompuesto.de_obra(obra, lineas_jugador), 24, Tema.TINTA, true)
 	titulo.name = "TituloHito"
 	caja_titulo.add_child(titulo)
 	col.add_child(caja_titulo)

@@ -141,5 +141,5 @@ func _por_tramos(datos: Dictionary) -> void:
 	_check(is_equal_approx(llega[0], 5.0), "y juntas llega lo prometido")
 	_check(ObrasVista.semanas_de_obra(m, o) == sem, "la ceremonia final también dice las semanas reales (%d y %d)" % [ObrasVista.semanas_de_obra(m, o), sem])
 	Idioma.aplicar("en")
-	_check(Idioma.obra("Tren rápido Santiago–Valparaíso · Trazado propio").ends_with("Your own route"), "la variante a mano se traduce en el nombre de la obra")
+	_check(NombreCompuesto.traducir("Tren rápido Santiago–Valparaíso · Trazado propio").ends_with("Your own route"), "la variante a mano se traduce en el nombre de la obra")
 	Idioma.aplicar("es")

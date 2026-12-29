@@ -56,7 +56,10 @@ static func lista(motor: MotorTurno) -> Array[Dictionary]:
 		"previa":
 			var pv := motor.mod.previa
 			if pv.inscripcion_abierta():
-				out.append(_hito("inscripcion", Idioma.t("el cierre de la inscripción de candidaturas"), pv.ultima_semana_inscripcion() - e.turno_actual, String(pv.cfg()["fecha_limite_inscripcion"])))
+				var cierre := String(pv.cfg()["fecha_limite_inscripcion"])
+				if pv.corta():  # 27-dic: la etapa previa corta cierra al terminar su semana de cierre, no el 18 de agosto de 2025
+					cierre = _iso(ini + (pv.ultima_semana_inscripcion() - e.turno_actual + 1) * dpt * DIA - DIA)
+				out.append(_hito("inscripcion", Idioma.t("el cierre de la inscripción de candidaturas"), pv.ultima_semana_inscripcion() - e.turno_actual, cierre))
 			var falta := pv.semanas() + 1 - e.turno_actual
 			out.append(_hito("campana", Idioma.t("el comienzo de la campaña"), falta, _iso(ini + falta * dpt * DIA)))
 		"campana":

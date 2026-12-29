@@ -41,12 +41,6 @@ static func t(texto: String) -> String:
 	return String(TranslationServer.translate(texto))
 
 
-static func obra(nombre: String) -> String:
-	## Nombre de una obra. Las del Comité son «proyecto · variante» y cada parte tiene su propia traducción.
-	var r := t(nombre)
-	return " · ".join(Array(nombre.split(" · ")).map(func(p: String) -> String: return t(p))) if r == nombre and nombre.contains(" · ") else r
-
-
 static func ref(texto: String) -> String:
 	## Traduce la «ref» que el estado guarda en español. Si va en minúscula dentro de la frase (el tema «seguridad» del foco de la
 	## semana) y no tiene traducción tal cual, prueba con mayúscula inicial y devuelve la traducción también en minúscula.
@@ -59,3 +53,17 @@ static func ref(texto: String) -> String:
 
 static func indice() -> int:
 	return maxi(0, CODIGOS.find(actual))
+
+
+static func cifras_ingles(texto: String) -> String:
+	## En inglés, cambia el punto de miles y la coma decimal de las cifras de un texto armado en español («1.234,5» -> «1,234.5»); en español, tal cual.
+	## Para textos guardados en el estado, que no pueden cambiar con el idioma (p. ej. la economía de la época).
+	if not ingles():
+		return texto
+	var re := RegEx.create_from_string("(?<=\\d)([.,])(?=\\d)")
+	var out := ""
+	var desde := 0
+	for m in re.search_all(texto):
+		out += texto.substr(desde, m.get_start() - desde) + ("," if m.get_string() == "." else ".")
+		desde = m.get_end()
+	return out + texto.substr(desde)
