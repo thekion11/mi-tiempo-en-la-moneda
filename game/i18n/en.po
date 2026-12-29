@@ -1929,6 +1929,10 @@ msgstr "Floor of your core vote here: "
 msgid "Obras"
 msgstr "Public works"
 
+#: game/componentes/ficha_region.gd:68
+msgid "Población en esta época: sin datos"
+msgstr "Population in this era: no data"
+
 #: game/componentes/ficha_region.gd:63
 msgid "Ninguna obra tuya en esta región todavía. Juega una carta de obra con la región elegida."
 msgstr "None of your public works in this region yet. Play a works card with this region selected."
@@ -2462,6 +2466,27 @@ msgid "%d regiones · %d provincias · %d comunas · %d municipios"
 msgstr "%d regions · %d provinces · %d communes · %d municipalities"
 
 #: game/componentes/jefes_estado_ui.gd:38
+msgid "%d corregidores que nombra la Corona"
+msgstr "%d corregidores appointed by the Crown"
+
+msgid "%d intendentes que nombra el Presidente"
+msgstr "%d intendants appointed by the President"
+
+msgid "%d intendentes que nombra la Corona"
+msgstr "%d intendants appointed by the Crown"
+
+msgid "%d intendentes (de la Junta de 1810 a la Constitución de 1833)"
+msgstr "%d intendants (from the 1810 Junta to the 1833 Constitution)"
+
+msgid "Encabeza la región: %s (cargo de la época)"
+msgstr "Head of the region: %s (office of the period)"
+
+msgid "Partida de época: la ficha no muestra a las autoridades de hoy; el cargo sigue la fecha de la partida"
+msgstr "Historical game: this sheet does not show today's authorities; the office follows the game's date"
+
+msgid "Capital, provincias y comunas: BCN"
+msgstr "Capital, provinces and communes: BCN"
+
 msgid "%d gobernadores regionales electos · %d delegados presidenciales regionales y %d provinciales"
 msgstr "%d elected regional governors · %d regional and %d provincial presidential delegates"
 
@@ -5487,6 +5512,13 @@ msgstr "That caucus already votes with you to a person: choose another one to ne
 #: game/componentes/razones.gd:258
 msgid "Ese partido rompió contigo hace poco: primero pide la reconciliación en la Coalición."
 msgstr "That party broke with you recently: first ask for reconciliation in the Coalition."
+
+#: game/pantallas/panel_coalicion.gd
+msgid "Bloque: %s · senadores no electos, votan cada ley pero no entran a la coalición."
+msgstr "Bloc: %s · unelected senators, they vote on every bill but do not join the coalition."
+
+msgid "Los senadores designados y vitalicios no son un partido: votan cada ley, pero no entran a la coalición."
+msgstr "Designated and life senators are not a party: they vote on every bill, but they do not join the coalition."
 
 #: game/componentes/razones.gd:259
 msgid "Elige ceder, negociar o no ceder."
@@ -11722,6 +11754,9 @@ msgstr "%s: unknown region."
 msgid "%s: la ideología lleva «eco» e «inst»."
 msgstr "%s: the ideology needs «eco» and «inst»."
 
+msgid "%s: «%s» lleva ids del juego sin repetir."
+msgstr "%s: «%s» takes game ids, without repeats."
+
 msgid "%s: la ideología va entre -1 y 1 en «eco» e «inst»."
 msgstr "%s: the ideology goes from -1 to 1 in «eco» and «inst»."
 
@@ -11977,8 +12012,8 @@ msgstr "«mover_eventos» must be an object {game event id: day}."
 msgid "«mover_eventos» trae %d eventos y el juego tiene %d."
 msgstr "«mover_eventos» has %d events and the game has %d."
 
-msgid "No se puede mover el evento «%s»: no es un evento programado del juego o se quita."
-msgstr "Cannot move event «%s»: it is not a scheduled game event or it is removed."
+msgid "No se puede mover el evento «%s»: no es un evento programado o al azar de gobierno del juego, o se quita."
+msgstr "Cannot move event «%s»: it is not a scheduled or random government event of the game, or it is removed."
 
 msgid "«mover_eventos»: el día del evento «%s» va de 1 a %d."
 msgstr "«mover_eventos»: the day of event «%s» goes from 1 to %d."
@@ -12673,6 +12708,9 @@ msgstr "The field «%s.nombre» %s."
 msgid "«rival.estilo» %s."
 msgstr "The field «rival.estilo» %s."
 
+msgid "«rival.cargo» %s."
+msgstr "The field «rival.cargo» %s."
+
 msgid "«historia_siguiente» %s."
 msgstr "The field «historia_siguiente» %s."
 
@@ -12696,6 +12734,9 @@ msgstr "Face the real president"
 
 msgid "Empiezas en la campaña y tu rival es %s (%s). Si ganas la elección, cambias la historia."
 msgstr "You start in the campaign and your rival is %s (%s). If you win the election, you change history."
+
+msgid "En la elección real nadie sacó mayoría absoluta y el Congreso Pleno eligió entre las dos primeras mayorías; aquí decide tu votación."
+msgstr "In the real election no one won an absolute majority and the full Congress chose between the two front-runners; here your vote decides."
 
 msgid "Juego libre"
 msgstr "Free play"
@@ -16152,6 +16193,12 @@ msgstr "«finales» must be a list."
 msgid "«finales» admite hasta %d."
 msgstr "«finales» allows up to %d."
 
+msgid "«camino_ruta» va como uno de los caminos de la Hoja de ruta («%s»)."
+msgstr "«camino_ruta» must be one of the Roadmap paths («%s»)."
+
+msgid "«camino_ruta» no sirve en una época (con «calendario» o id «ep_»): la Hoja de ruta está apagada."
+msgstr "«camino_ruta» does not work in a historical era (with «calendario» or an «ep_» id): the Roadmap is off."
+
 msgid "%s: falta el id o está repetido."
 msgstr "%s: the id is missing or repeated."
 
@@ -16164,8 +16211,8 @@ msgstr "%s: «si» needs at least one condition."
 msgid "%s: cada condición es {ind, bajo} con un indicador del juego y un umbral entre %s y %s."
 msgstr "%s: each condition is {ind, bajo} with a game indicator and a threshold between %s and %s."
 
-msgid "%s: «termina» es true o false."
-msgstr "%s: «termina» is true or false."
+msgid "%s: «%s» es true o false."
+msgstr "%s: «%s» is true or false."
 
 msgid "%s: «al_elegir» es una lista de {evento, opcion} con un evento del escenario que trae esa opción."
 msgstr "%s: «al_elegir» is a list of {evento, opcion} with a scenario event that has that option."
@@ -21969,6 +22016,9 @@ msgstr "%s will open on %s."
 msgid "%s · abre el %s"
 msgstr "%s · opens on %s"
 
+msgid "La cartera de proyectos de SECTRA es la de hoy: en un gobierno de época no se ofrece."
+msgstr "The SECTRA project portfolio is today's: it is not offered in a historical government."
+
 #: game/frases_sim.gd:15
 msgid "Gana el Sí: %s"
 msgstr "Yes wins: %s"
@@ -24124,3 +24174,46 @@ msgstr "Also back to normal: %s."
 msgctxt "firma"
 msgid "Presidencia de la República"
 msgstr "President of the Republic"
+
+#: game/componentes/fecha_historica.gd
+msgid "hacia %s"
+msgstr "around %s"
+
+#: game/componentes/base_presupuesto.gd
+msgid "la ley 2026"
+msgstr "the 2026 law"
+
+#: game/componentes/base_presupuesto.gd
+msgid "la ley de presupuestos del año"
+msgstr "that year's budget law"
+
+#: game/componentes/base_presupuesto.gd
+msgid "el presupuesto que aprueba el Congreso"
+msgstr "the budget approved by Congress"
+
+#: game/componentes/base_presupuesto.gd
+msgid "las cuentas de la Real Hacienda"
+msgstr "the Royal Treasury accounts"
+
+#: game/componentes/base_presupuesto.gd
+msgid "las cuentas del gobierno"
+msgstr "the government accounts"
+
+#: game/componentes/base_presupuesto.gd
+msgid "A mano, desde %s"
+msgstr "By hand, starting from %s"
+
+#: game/componentes/base_presupuesto.gd
+msgid "%s: sin cambios frente a %s."
+msgstr "%s: no change from %s."
+
+#: game/componentes/base_presupuesto.gd
+msgid "Con poco apoyo el Congreso recortaría, pero no subiste ninguna partida sobre %s."
+msgstr "With little support Congress would cut, but you didn't raise any item above %s."
+
+#: game/componentes/base_presupuesto.gd
+msgid "Bases: un reparto ilustrativo del juego, no las cifras de la época. Montos en US$ y efectos: %s."
+msgstr "Basis: an illustrative split made for the game, not the figures of the time. Amounts in US$ and effects: %s."
+
+msgid "Jugar el gobierno siguiente (desde %s)"
+msgstr "Play the next government (from %s)"

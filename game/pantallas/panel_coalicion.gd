@@ -65,6 +65,10 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		EscenarioUI.jefe_bancada(cab, p, motor.estado.partido)  # §FD: el jefe de bancada que puso el escenario (el presidente del partido es otra persona)
 		v.add_child(FichaPersonaje.con_figura("coalicion:" + String(pid), cab) if not lider.is_empty() else cab)
 		v.add_child(Tema.etiqueta(Idioma.t("Afinidad ideológica: %d %% · escaños %d sen. / %d dip.") % [roundi(motor.coalicion.afinidad(pid) * 100.0), int(p["escanos_senado"]), int(p["escanos_camara"])], 11, Tema.TEXTO_SUAVE))
+		if EscenarioCamaras.es_institucional(motor.catalogo_leyes["hemiciclo"], pid):  # senadores no electos (1990-2006): su bloque, que dice si la inclinación es aproximada
+			var inst := Tema.etiqueta(Idioma.t("Bloque: %s · senadores no electos, votan cada ley pero no entran a la coalición.") % Idioma.t(String(p.get("alias_bloque", ""))), 11, Tema.TEXTO_SUAVE)
+			inst.name = "BloqueInstitucional"
+			v.add_child(inst)
 		v.add_child(Tema.etiqueta(Idioma.t("Pide: %s, %s y cartas de %s.") % [Tema.cuantos(int(pet["ministerios"]), "ministerio", "ministerios"), Tema.cuantos(int(pet["asesores"]), "asesor", "asesores"), BloqueoCarta.nombre_cat(String(pet["categoria_carta"]))], 11, Tema.TEXTO))
 		v.add_child(_jefatura(p, aliado and not motor.mod.tension.amenaza(pid).is_empty()))
 		if aliado:

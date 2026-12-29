@@ -25,8 +25,12 @@ static func crear(motor: MotorTurno, al_aprobar: Callable, region: String = "", 
 		col.add_child(FilasUI.vacio(Idioma.t("No hay propuestas abiertas. Juega una carta de Comité (Metro, tren) para recibir tres variantes."), "train"))
 	for pid in abiertas:
 		_propuesta(col, motor, String(pid), al_aprobar)
-	if al_impulsar.is_valid():
+	if al_impulsar.is_valid() and motor.sectra.disponible():
 		col.add_child(PanelSectra.crear(motor, region, al_impulsar))
+	elif al_impulsar.is_valid():
+		var ne := FilasUI.nota(Idioma.t("La cartera de proyectos de SECTRA es la de hoy: en un gobierno de época no se ofrece."))
+		ne.name = "SectraEpoca"
+		col.add_child(ne)
 	return _scroll(col)
 
 

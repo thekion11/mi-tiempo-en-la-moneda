@@ -29,16 +29,72 @@
   "indices_vista.gd": "10.0: base decimal del redondeo de presentación (cambio al redondear con los decimales de cada indicador); no es balance.",
   "desafio_v2": "desafio_semanal.gd: 86400, 86400.0 y 3600 (segundos por día y por hora; 7.0, días por semana, para pasar un instante UTC a fecha civil en Chile); desafio_verificar.gd: 0.1 (redondeo de los indicadores del resumen), 12 y 16 (largos de la huella de los datos y de la huella final en el código del resultado), 20000 (tope de entradas de un código: una partida corta tiene unas pocas centenas). Desafío de la semana v2, 24-dic-2026; no son balance.",
   "carrera_liceo": "§R24 «Carrera desde el liceo»: 0.1 redondea las notas de la libreta (escala chilena con un decimal) en carrera_liceo.gd y el porcentaje de votos del centro de estudiantes en carrera_liceo_paes.gd. No son balance: las cifras están en data/carrera_liceo.json",
-  "lineas_libres": "Trazado de líneas propias (trazo_linea.gd, analisis_linea.gd, ficha_linea.gd, mejoras_linea.gd, decisiones_linea.gd): 60 y 3600 (minutos y segundos), 3.0 (coeficientes de la curva de Hermite), 0.0001, 0.001, 0.01 y 0.1 (redondeos y divisiones por cero), 0.9 (holgura para que dos curvas seguidas no se pisen), 0.00001 (25 cm en el plano) y 8.0 (los ocho rumbos hacia donde se prueba correr una estación). Lo que es balance vive en data/lineas_libres.json.",
   "red_metro.gd": "Pasajeros en tus líneas (26-dic-2026): redondeos de presentación (10 viajes por estación, 0.1 km y puntos de caja, 0.001 de la ocupación). No son balance: las cifras están en data/red_metro.json",
   "dias_red.gd": "Días difíciles en tus líneas (27-dic-2026): redondeo a 0.01 de la aprobación anotada en la historia. No es balance: las cifras están en data/dias_red.json",
-  "imprevistos_obra.gd": "Imprevistos en la obra (27-dic-2026): redondeo a 0.001 del momento en que llegan y de la aprobación anotada en la historia. No es balance: las cifras están en data/imprevistos_obra.json"
+  "imprevistos_obra.gd": "Imprevistos en la obra (27-dic-2026): redondeo a 0.001 del momento en que llegan y de la aprobación anotada en la historia. No es balance: las cifras están en data/imprevistos_obra.json",
+  "motor_veto.gd": "7 y 86400: días por semana y segundos por día, para pasar la semana de gobierno de una moción a su fecha (proyectos por época, 27-dic-2026); no son balance.",
+  "lineas_libres": "Trazado de líneas propias (trazo_linea.gd, analisis_linea.gd, ficha_linea.gd, mejoras_linea.gd, decisiones_linea.gd): 60 y 3600 (minutos y segundos), 3.0 (coeficientes de la curva de Hermite), 0.0001, 0.001, 0.01 y 0.1 (redondeos y divisiones por cero), 0.9 (holgura para que dos curvas seguidas no se pisen), 0.00001 (25 cm en el plano) y 8.0 (los ocho rumbos hacia donde se prueba correr una estación). Lo que es balance vive en data/lineas_libres.json."
  },
  "aceptadas": {
-  "red_metro.gd": [
-   "0.001",
+  "arcos_personajes.gd": [
+   "15",
+   "16"
+  ],
+  "bancadas.gd": [
+   "0.01",
+   "50.0"
+  ],
+  "campana_decisiones.gd": [
+   "0.01"
+  ],
+  "carrera_adp.gd": [
+   "0.1"
+  ],
+  "carrera_epilogo.gd": [
+   "0.1"
+  ],
+  "carrera_herencia.gd": [
+   "0.1"
+  ],
+  "carrera_liceo.gd": [
+   "0.1"
+  ],
+  "carrera_liceo_paes.gd": [
+   "0.1"
+  ],
+  "carrera_listas.gd": [
    "0.1",
-   "10"
+   "50.0"
+  ],
+  "carrera_moneda.gd": [
+   "0.01"
+  ],
+  "carrera_partido.gd": [
+   "0.1",
+   "30"
+  ],
+  "carrera_politica.gd": [
+   "0.1"
+  ],
+  "carrera_presidencia.gd": [
+   "0.1"
+  ],
+  "carrera_red.gd": [
+   "0.1"
+  ],
+  "carrera_vida.gd": [
+   "0.1",
+   "4294967296.0"
+  ],
+  "casos_corrupcion.gd": [
+   "6",
+   "0.01"
+  ],
+  "choques_ministros.gd": [
+   "0.01"
+  ],
+  "coalicion_tension.gd": [
+   "1000.0"
   ],
   "datos.gd": [
    "64"
@@ -66,13 +122,50 @@
    "86400.0",
    "9"
   ],
+  "desafio_verificar.gd": [
+   "0.1",
+   "12",
+   "16",
+   "20000"
+  ],
+  "dias_red.gd": [
+   "0.01"
+  ],
   "director_eventos.gd": [
    "52",
    "86400"
   ],
+  "elecciones_vecinas.gd": [
+   "86400"
+  ],
+  "empresas_propiedad.gd": [
+   "30"
+  ],
+  "encuestadoras.gd": [
+   "0.1",
+   "10",
+   "1023",
+   "1023.0"
+  ],
   "encuestas.gd": [
    "0.1",
    "10001"
+  ],
+  "entrevistas_campana.gd": [
+   "0.01"
+  ],
+  "entrevistas_gabinete.gd": [
+   "50.0",
+   "80"
+  ],
+  "epoca.gd": [
+   "32"
+  ],
+  "escenario.gd": [
+   "32"
+  ],
+  "escenario_calendario.gd": [
+   "1001"
   ],
   "estado_simulacion.gd": [
    "1000000.0",
@@ -86,6 +179,13 @@
    "67.0",
    "85.0",
    "90.0"
+  ],
+  "etapa_previa.gd": [
+   "86400",
+   "10001"
+  ],
+  "expresidente.gd": [
+   "0.01"
   ],
   "grafo_trazado.gd": [
    "0.001",
@@ -103,12 +203,46 @@
    "16777619",
    "2166136261"
   ],
+  "imprevistos_obra.gd": [
+   "0.001"
+  ],
+  "indices_cartas.gd": [
+   "-2147483648",
+   "2147483647"
+  ],
+  "indices_vista.gd": [
+   "10.0"
+  ],
+  "informe_economia.gd": [
+   "1000.0"
+  ],
+  "inicio_escenario.gd": [
+   "0.01"
+  ],
+  "instantanea.gd": [
+   "20",
+   "64"
+  ],
   "lineas_jugador.gd": [
    "0.0001",
    "127",
    "26",
    "30",
    "32"
+  ],
+  "listas_parlamentarias.gd": [
+   "1000.0",
+   "12"
+  ],
+  "mazo_nativo.gd": [
+   "62"
+  ],
+  "mesa_gremio.gd": [
+   "0.01",
+   "41"
+  ],
+  "modo_historia.gd": [
+   "0.0001"
   ],
   "motor_cartas.gd": [
    "0.0001",
@@ -128,6 +262,10 @@
   "motor_eventos.gd": [
    "50.0"
   ],
+  "motor_exterior.gd": [
+   "365",
+   "86400"
+  ],
   "motor_intermedias.gd": [
    "86400"
   ],
@@ -137,10 +275,19 @@
    "155",
    "50"
   ],
+  "motor_ley_presupuestos.gd": [
+   "86400",
+   "365.25",
+   "86400.0"
+  ],
   "motor_mandato.gd": [
    "0.01",
    "10001",
    "50.0"
+  ],
+  "motor_mazo.gd": [
+   "1000.0",
+   "16777619"
   ],
   "motor_movimientos.gd": [
    "0.0001",
@@ -149,6 +296,14 @@
   "motor_obras.gd": [
    "5.0"
   ],
+  "motor_oposicion.gd": [
+   "1000"
+  ],
+  "motor_prensa.gd": [
+   "0.01",
+   "0.1",
+   "16"
+  ],
   "motor_sectra.gd": [
    "1.0e6"
   ],
@@ -156,19 +311,56 @@
    "0.01",
    "50.0"
   ],
+  "motor_veto.gd": [
+   "50.0",
+   "7",
+   "86400"
+  ],
+  "movilizaciones.gd": [
+   "0.01",
+   "21",
+   "31"
+  ],
   "piso_ideologico.gd": [
    "10001"
+  ],
+  "plebiscito.gd": [
+   "0.1",
+   "1000.0",
+   "50.0",
+   "86400"
+  ],
+  "primarias_partido.gd": [
+   "0.1",
+   "10001"
+  ],
+  "punto_prensa.gd": [
+   "0.1"
+  ],
+  "red_metro.gd": [
+   "0.001",
+   "0.1",
+   "10"
   ],
   "regiones.gd": [
    "10001",
    "-2"
   ],
-  "voto_regional.gd": [
-   "10001"
+  "rival_nemesis.gd": [
+   "0.01",
+   "0.1"
   ],
-  "reglas_guardado.gd": [
-   "22",
-   "23"
+  "sala_crisis.gd": [
+   "10000",
+   "10000.0",
+   "16"
+  ],
+  "sintonia.gd": [
+   "50.0"
+  ],
+  "sucesion_carrera.gd": [
+   "14",
+   "86400"
   ],
   "validar_guardado.gd": [
    "23",
@@ -183,195 +375,12 @@
    "14",
    "13"
   ],
-  "elecciones_vecinas.gd": [
-   "86400"
-  ],
-  "etapa_previa.gd": [
-   "86400",
+  "voto_regional.gd": [
    "10001"
   ],
-  "motor_oposicion.gd": [
-   "1000"
-  ],
-  "motor_ley_presupuestos.gd": [
-   "86400",
-   "365.25",
-   "86400.0"
-  ],
-  "informe_economia.gd": [
-   "1000.0"
-  ],
-  "sintonia.gd": [
-   "50.0"
-  ],
-  "motor_veto.gd": [
-   "50.0"
-  ],
-  "instantanea.gd": [
-   "20",
-   "64"
-  ],
-  "motor_mazo.gd": [
-   "1000.0",
-   "16777619"
-  ],
-  "empresas_propiedad.gd": [
-   "30"
-  ],
-  "indices_cartas.gd": [
-   "-2147483648",
-   "2147483647"
-  ],
-  "arcos_personajes.gd": [
-   "15",
-   "16"
-  ],
-  "entrevistas_gabinete.gd": [
-   "50.0",
-   "80"
-  ],
-  "encuestadoras.gd": [
-   "0.1",
-   "10",
-   "1023",
-   "1023.0"
-  ],
-  "motor_prensa.gd": [
-   "0.01",
-   "0.1",
-   "16"
-  ],
-  "sala_crisis.gd": [
-   "10000",
-   "10000.0",
-   "16"
-  ],
-  "motor_exterior.gd": [
-   "365",
-   "86400"
-  ],
-  "bancadas.gd": [
-   "0.01",
-   "50.0"
-  ],
-  "coalicion_tension.gd": [
-   "1000.0"
-  ],
-  "plebiscito.gd": [
-   "0.1",
-   "1000.0",
-   "50.0",
-   "86400"
-  ],
-  "mazo_nativo.gd": [
-   "62"
-  ],
-  "carrera_politica.gd": [
-   "0.1"
-  ],
-  "carrera_vida.gd": [
-   "0.1",
-   "4294967296.0"
-  ],
-  "carrera_red.gd": [
-   "0.1"
-  ],
-  "carrera_presidencia.gd": [
-   "0.1"
-  ],
-  "carrera_listas.gd": [
-   "0.1",
-   "50.0"
-  ],
-  "carrera_herencia.gd": [
-   "0.1"
-  ],
-  "carrera_partido.gd": [
-   "0.1",
-   "30"
-  ],
-  "carrera_epilogo.gd": [
-   "0.1"
-  ],
-  "carrera_adp.gd": [
-   "0.1"
-  ],
-  "escenario.gd": [
-   "32"
-  ],
-  "inicio_escenario.gd": [
-   "0.01"
-  ],
-  "epoca.gd": [
-   "32"
-  ],
-  "escenario_calendario.gd": [
-   "1001"
-  ],
-  "modo_historia.gd": [
-   "0.0001"
-  ],
-  "listas_parlamentarias.gd": [
-   "1000.0",
-   "12"
-  ],
-  "choques_ministros.gd": [
-   "0.01"
-  ],
-  "punto_prensa.gd": [
-   "0.1"
-  ],
-  "rival_nemesis.gd": [
-   "0.01",
-   "0.1"
-  ],
-  "movilizaciones.gd": [
-   "0.01",
-   "21",
-   "31"
-  ],
-  "casos_corrupcion.gd": [
-   "6",
-   "0.01"
-  ],
-  "mesa_gremio.gd": [
-   "0.01",
-   "41"
-  ],
-  "campana_decisiones.gd": [
-   "0.01"
-  ],
-  "entrevistas_campana.gd": [
-   "0.01"
-  ],
-  "indices_vista.gd": [
-   "10.0"
-  ],
-  "primarias_partido.gd": [
-   "0.1",
-   "10001"
-  ],
-  "desafio_verificar.gd": [
-   "0.1",
-   "12",
-   "16",
-   "20000"
-  ],
-  "carrera_liceo.gd": [
-   "0.1"
-  ],
-  "carrera_liceo_paes.gd": [
-   "0.1"
-  ],
-  "sucesion_carrera.gd": [
-   "14",
-   "86400"
-  ],
-  "expresidente.gd": [
-   "0.01"
-  ],
-  "carrera_moneda.gd": [
-   "0.01"
+  "reglas_guardado.gd": [
+   "22",
+   "23"
   ],
   "analisis_linea.gd": [
    "0.01",
@@ -395,12 +404,6 @@
    "3.0",
    "3600",
    "60"
-  ],
-  "dias_red.gd": [
-   "0.01"
-  ],
-  "imprevistos_obra.gd": [
-   "0.001"
   ]
  }
 }
