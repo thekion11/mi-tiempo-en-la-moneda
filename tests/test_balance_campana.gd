@@ -5,7 +5,9 @@ extends SceneTree
 
 var _fallos := 0
 var _segundas := 0
+var _res := {}
 var _vistos := {}
+const DIBUJOS := {"spot": "spot", "entrevista": "entrevista", "mazo": "decision", "debate": "debate", "partido": "cabildo", "apoyos": "alianza", "alcalde": "alianza", "incidente": "caravana", "maquinaria": "acto", "oposicion": "debate"}  # y el terreno, el de su acción
 var _esp: Array = []  # lo que se hizo, en orden: {tipo, sem, id, titulo, opcion, region, puntos, mal}
 
 
@@ -189,8 +191,10 @@ func _ver(m: MotorTurno) -> void:
 		var t := _textos(ui.find_child("CartaBalance_" + k, true, false))
 		_check(t.contains(ui.nombre(x[k])) and t.contains(BalanceCampanaUI.puntos(float(x[k]["puntos"]))) and _dice(t, String(x[k]["opcion"])), "la carta «%s» dice lo suyo (%s)" % [k, t.replace("\n", " | ")])
 		_check(t.contains("Salió mal") == bool(x[k]["mal"]), "y si salió mal")
-	var resta := float(x["peor"]["puntos"]) < -0.004
+	var resta := float(x["peor"]["puntos"]) < -0.005
 	_check(_textos(ui).contains("Lo que más te costó") == resta and _textos(ui).contains("Lo que menos te dio") != resta, "«te costó» solo si restó votos")
+	for f in filas:
+		_check(ArteCampana.motivo(f) == String(DIBUJOS.get(f["tipo"], f["id"])), "el dibujo de «%s» es el suyo (%s)" % [f["tipo"], ArteCampana.motivo(f)])
 	var lista: Control = ui.find_child("ListaBalance", true, false)
 	var ver: Button = ui.find_child("VerBalance", true, false)
 	_check(not lista.visible, "la lista parte plegada")
@@ -257,8 +261,17 @@ func _en_la_noche(datos: Dictionary) -> void:
 	## La pantalla de la elección lo trae, deslizando el dedo encima se mueve y al abrir la lista queda a la vista.
 	var m := jugar(datos, 903)
 	var reg: Dictionary = m.estado.aprobacion_regional.duplicate()
-	root.content_scale_size = Vector2i(360, 640)
-	var q := PantallaEleccion.crear(m, m.regiones.catalogo, reg, m.resolver_eleccion_presidencial(), func() -> void: pass)
+	_res = m.resolver_eleccion_presidencial()
+	for tam: Vector2i in [Vector2i(360, 640), Vector2i(1280, 720)]:
+		await _noche(m, reg, tam)
+	m.cerrar()
+
+
+func _noche(m: MotorTurno, reg: Dictionary, tam: Vector2i) -> void:
+	Disposicion.escritorio = tam.x > 700
+	root.content_scale_size = tam
+	root.size = tam
+	var q := PantallaEleccion.crear(m, m.regiones.catalogo, reg, _res, func() -> void: pass)
 	root.add_child(q)
 	for i in range(4):
 		await process_frame
@@ -269,7 +282,17 @@ func _en_la_noche(datos: Dictionary) -> void:
 		if n is Control and (n as Control).mouse_filter == Control.MOUSE_FILTER_STOP:
 			_check(false, "«%s» no deja deslizar" % n.name)
 		n = n.get_parent()
+	for nombre in ["Balance_mejor", "Balance_peor", "CartaBalance_mejor", "CartaBalance_peor", "VerDetalle"]:
+		_check((q.find_child(nombre, true, false) as Control).mouse_filter != Control.MOUSE_FILTER_STOP, "«%s» no deja deslizar" % nombre)
+	var ma: Control = q.find_child("CartaBalance_mejor", true, false)
+	var pe: Control = q.find_child("CartaBalance_peor", true, false)
+	_check(is_equal_approx(ma.global_position.y, pe.global_position.y) and is_equal_approx(ma.size.y, pe.size.y), "las dos cartas quedan parejas")
 	var ver: Button = q.find_child("VerBalance", true, false)
+	var arriba: Node = ver.get_parent()
+	while arriba != null and not arriba is ScrollContainer:
+		arriba = arriba.get_parent()
+	_check(arriba != null, "a %d px la tarjeta se puede desplazar" % tam.x)
+	_check(Disposicion.activa() == (tam.x > 700), "a %d px va la disposición que toca" % tam.x)
 	_check(ver.mouse_filter == Control.MOUSE_FILTER_PASS, "ni el botón frena el dedo")
 	ver.pressed.emit()
 	for i in range(5):
@@ -277,4 +300,4 @@ func _en_la_noche(datos: Dictionary) -> void:
 	var alto: float = (n as Control).get_global_rect().end.y - (q.find_child("ListaBalance", true, false) as Control).global_position.y
 	_check(alto > 60.0, "la lista abierta queda a la vista en una pantalla baja (%.0f px)" % alto)
 	q.free()
-	m.cerrar()
+	Disposicion.escritorio = false

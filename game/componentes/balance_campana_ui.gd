@@ -3,6 +3,8 @@ extends VBoxContainer
 ## Lo que te dio la campaña, en la noche de la elección (docs/DECISIONES.md): dos cartas, la jugada que más votos te dejó y la que más te costó (o
 ## menos te dio), y al tocarlas la lista completa. Las cifras son de BalanceCampana (sim/). Solo presentación.
 
+const CERO := 0.005  # menos que esto se lee como cero
+
 var motor: MotorTurno
 
 
@@ -15,8 +17,10 @@ static func crear(p_motor: MotorTurno) -> BalanceCampanaUI:
 	v.name = "BalanceCampana"
 	v.motor = p_motor
 	v.add_theme_constant_override("separation", 6)
-	var fila := HBoxContainer.new()
-	fila.add_theme_constant_override("separation", 8)
+	var mesa := GridContainer.new()  # los encabezados en una fila y las cartas en otra: quedan parejas aunque uno ocupe dos líneas
+	mesa.columns = x.size()
+	mesa.add_theme_constant_override("h_separation", 8)
+	mesa.add_theme_constant_override("v_separation", 3)
 	var lista := v._lista()
 	var ver := Tema.boton(Idioma.t("Ver todo lo que hiciste"), FilasUI.HONDO, Tema.TEXTO_SUAVE, 12, Tema.TACTIL)
 	ver.name = "VerBalance"
@@ -28,8 +32,11 @@ static func crear(p_motor: MotorTurno) -> BalanceCampanaUI:
 			v._mostrar(ver)
 	for k: String in ["mejor", "peor"]:
 		if x.has(k):
-			fila.add_child(v._carta(k, x[k], alternar))
-	v.add_child(fila)
+			mesa.add_child(v._encabezado(k, x[k]))
+	for k: String in ["mejor", "peor"]:
+		if x.has(k):
+			mesa.add_child(v._carta(k, x[k], alternar))
+	v.add_child(mesa)
 	ver.pressed.connect(alternar)
 	v.add_child(ver)
 	v.add_child(lista)
@@ -49,15 +56,20 @@ func _mostrar(desde: Control) -> void:
 		(n as ScrollContainer).scroll_vertical += int(desde.global_position.y - (n as ScrollContainer).global_position.y)
 
 
-func _carta(k: String, f: Dictionary, al_tocar: Callable) -> Control:
-	var col := FilasUI.col(3)
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var resta := float(f["puntos"]) < -0.004
+func _encabezado(k: String, f: Dictionary) -> Control:
+	var resta := float(f["puntos"]) < -CERO
 	var cab := Idioma.t("Lo que más te dio") if k == "mejor" else (Idioma.t("Lo que más te costó") if resta else Idioma.t("Lo que menos te dio"))
-	col.add_child(Tema.etiqueta(cab, 12, Tema.ORO, true))
+	var l := Tema.etiqueta(cab, 12, Tema.ORO, true)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.size_flags_vertical = Control.SIZE_SHRINK_END
+	return l
+
+
+func _carta(k: String, f: Dictionary, al_tocar: Callable) -> Control:
+	var resta := float(f["puntos"]) < -CERO
 	var que := ArteCampana.motivo(f)
 	var c := CartaMano.crear("Balance_" + k, nombre(f), func(lienzo: Control, t: float) -> void: ArteCampana.dibujar(lienzo, t, que))
-	var fichas := [[puntos(float(f["puntos"])), -1 if resta else (1 if float(f["puntos"]) > 0.004 else 0)]]
+	var fichas := [[puntos(float(f["puntos"])), -1 if resta else (1 if float(f["puntos"]) > CERO else 0)]]
 	if absf(float(f["en_region"])) >= 0.05:
 		fichas.append([Idioma.t("%s en su región") % Tema.dec_signo(float(f["en_region"])), 0])
 	if String(f["opcion"]) != "":
@@ -66,8 +78,7 @@ func _carta(k: String, f: Dictionary, al_tocar: Callable) -> Control:
 	c.poner(fichas, false)
 	c.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	c.tocada.connect(al_tocar)
-	col.add_child(c)
-	return col
+	return c
 
 
 func _lista() -> Control:
@@ -83,7 +94,7 @@ func _lista() -> Control:
 		if bool(f["mal"]):
 			texto += ". " + Idioma.t("Salió mal")
 		if bool(f["tope"]):
-			texto += ". " + Idioma.t("Llegaste al máximo que puede sumar")
+			texto += ". " + Idioma.t("Llegaste al tope de la campaña")
 		v.add_child(_linea(texto, float(f["puntos"]), _cifra(float(f["puntos"]))))
 	var suma := BalanceCampana.total(motor)
 	v.add_child(FilasUI.separador())
@@ -100,7 +111,7 @@ func _linea(texto: String, x: float, cifra: String, fuerte: bool = false) -> Con
 	var l := Tema.etiqueta(texto, 12, Tema.TEXTO, false, 700 if fuerte else 400)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(l)
-	var p := Tema.etiqueta_corta(cifra, 13, Tema.mal() if x < -0.004 else (Tema.bien() if x > 0.004 else Tema.TEXTO_SUAVE), true)
+	var p := Tema.etiqueta_corta(cifra, 13, Tema.mal() if x < -CERO else (Tema.bien() if x > CERO else Tema.TEXTO_SUAVE), true)
 	p.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	h.add_child(p)
 	return h
@@ -125,11 +136,11 @@ func nombre(f: Dictionary) -> String:
 
 
 static func puntos(x: float) -> String:
-	return Idioma.t("No dejó votos") if absf(x) < 0.005 else Idioma.t("%s puntos") % _cifra(x)
+	return Idioma.t("No dejó votos") if absf(x) < CERO else Idioma.t("%s puntos") % _cifra(x)
 
 
 static func _cifra(x: float) -> String:
 	## Con dos decimales si con uno se vería como cero.
-	if absf(x) < 0.005:
+	if absf(x) < CERO:
 		return "0"
 	return Tema.dec_signo(x, 2 if absf(x) < 0.05 else 1)

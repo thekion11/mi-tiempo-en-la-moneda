@@ -21854,8 +21854,8 @@ msgstr "Hide the list"
 msgid "Total de tu campaña"
 msgstr "Your campaign's total"
 
-msgid "Llegaste al máximo que puede sumar"
-msgstr "You hit the most it can add"
+msgid "Llegaste al tope de la campaña"
+msgstr "You hit the campaign's limit"
 
 msgid "Debate ganado"
 msgstr "Debate won"
