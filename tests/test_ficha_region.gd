@@ -38,7 +38,7 @@ func _correr() -> void:
 	_check(String(d["nombre"]) != reg and float(d["poblacion_miles"]) > 0.0, "la ficha lee nombre y población de la región")
 	motor.estado.lineas_jugador.append({"id": "P1", "nombre": "Los Aromos", "nombre_propio": true})
 	for lista in [motor.estado.obras_en_curso, motor.estado.obras_terminadas]:
-		lista.append({"nombre": "Los Aromos · Variante A", "linea": "P1", "region": reg, "dias_totales": 700, "dias_restantes": 350})
+		lista.append({"nombre": "Los Aromos · Variante A", "linea": "P1", "region": reg, "dias_totales": 700, "dias_avanzados": 350.0})
 	var con := FichaRegion.datos_region(motor, reg)
 	_check(str(con).count("Los Aromos") == 2, "nombra la obra en curso y la terminada con el nombre que les pusiste (%s)" % con)
 	for lista in [motor.estado.obras_en_curso, motor.estado.obras_terminadas, motor.estado.lineas_jugador]:
