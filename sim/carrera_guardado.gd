@@ -49,6 +49,9 @@ static func valido(g: Variant) -> bool:
 		return false
 	if g["inicio"].has("desde") and not ["liceo", "adulto"].has(g["inicio"]["desde"]):  # §R24 (versión 5)
 		return false
+	var rg: Variant = g["inicio"].get("reglas", 1)  # CarreraFamilia.REGLAS: con qué eventos se sorteó la vida
+	if not (rg is int or (rg is float and rg == floorf(rg))) or int(rg) < 1 or int(rg) > CarreraFamilia.REGLAS:
+		return false
 	return (g["entradas"] as Array).all(func(e: Variant) -> bool: return entrada_valida(e))
 
 
