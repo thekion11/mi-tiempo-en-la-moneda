@@ -4754,6 +4754,8 @@
 "/desenlaces/nota": "texto",
 "/desenlaces/nota_epoca_condiciones": "texto",
 "/desenlaces/nota_r13": "texto",
+"/desenlaces/nota_r28": "texto",
+"/desenlaces/nota_r28b": "texto",
 "/desenlaces/nota_repaso2": "texto",
 "/desenlaces/prioridad": "lista",
 "/desenlaces/prioridad[0]": "texto",
