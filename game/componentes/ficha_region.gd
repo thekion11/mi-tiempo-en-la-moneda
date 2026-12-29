@@ -31,10 +31,10 @@ static func datos_region(m: MotorTurno, id: String) -> Dictionary:
 	var hechas: Array[String] = []
 	for o in m.estado.obras_en_curso:
 		if String(o.get("region", "")) == id:
-			curso.append(Idioma.t("%s (fase %d de 5)") % [NombreCompuesto.de_obra(o, motor.estado.lineas_jugador), MotorObras.fase_de(o)])
+			curso.append(Idioma.t("%s (fase %d de 5)") % [NombreCompuesto.de_obra(o, m.estado.lineas_jugador), MotorObras.fase_de(o)])
 	for o in m.estado.obras_terminadas:
 		if String(o.get("region", "")) == id:
-			hechas.append(NombreCompuesto.de_obra(o, motor.estado.lineas_jugador))
+			hechas.append(NombreCompuesto.de_obra(o, m.estado.lineas_jugador))
 	return {"nombre": NombreRegion.largo(String(r.get("nombre", id))), "poblacion_miles": float(r.get("poblacion_miles", 0.0)), "pob_pct": float(r.get("pob_pct", 0.0)),
 		"aprobacion": float(m.estado.aprobacion_regional.get(id, 0.0)), "nacional": m.estado.ind("aprobacion"), "piso": m.regiones.piso_de(id),
 		"obras_curso": curso, "obras_hechas": hechas}
