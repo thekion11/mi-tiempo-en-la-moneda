@@ -105,13 +105,13 @@ static func inicio(datos: Dictionary, campo: LineEdit, region: OptionButton, ele
 	out.append(campo)
 	var elegir := Tema.boton("Elegir tu cara", Tema.OCEANO.lightened(0.14), Tema.TEXTO, 14, 48)
 	elegir.name = "ElegirCara"
-	elegir.pressed.connect(func() -> void:
-		HojaCara.abrir(elegir, campo.text, campo.get_meta("_elegida", CaraJugador.de(campo.text)), func(c: Dictionary) -> void:
-			campo.set_meta("_elegida", c)
-			var hoy := int(campo.get_meta("_cara"))
-			if is_instance_id_valid(hoy):
-				var r := instance_from_id(hoy) as PersonajePixel
-				r.pistas = r.pistas.merged({"cara": c}, true)))
+	var poner := func(c: Dictionary) -> void:
+		campo.set_meta("_elegida", c)
+		var hoy := int(campo.get_meta("_cara"))
+		if is_instance_id_valid(hoy):
+			var r := instance_from_id(hoy) as PersonajePixel
+			r.pistas = r.pistas.merged({"cara": c}, true)
+	elegir.pressed.connect(func() -> void: HojaCara.abrir(elegir, campo.text, campo.get_meta("_elegida", CaraJugador.de(campo.text)), poner, 18))
 	out.append(elegir)
 	out.append(CarreraTarjetas.linea("region", Idioma.t("Tu región"), 13, Tema.CREMA))
 	out.append(region)

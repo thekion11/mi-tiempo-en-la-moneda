@@ -9,7 +9,7 @@ const MANOS := [
 	["Ropa", [["ropa", "Prenda"], ["color_ropa", "Color"]]]]
 ## Cómo se llama cada opción (lector de pantalla y ayuda al pasar el ratón).
 const NOMBRES := {
-	"pelo": ["Corto", "Con raya", "Hacia atrás", "Con copete", "Rapado", "Con entradas", "Con coronilla", "Sin pelo", "Rizado", "Despeinado", "Melena", "Largo", "Tomate", "Cola", "Ondulado", "Muy corto con volumen", "Con flequillo", "Rizado largo"],
+	"pelo": ["Corto", "Con raya", "Hacia atrás", "Con copete", "Rapado", "Con entradas", "Calva en la coronilla", "Sin pelo", "Rizado", "Despeinado", "Melena", "Largo", "Tomate", "Cola", "Ondulado", "Muy corto con volumen", "Con flequillo", "Rizado largo"],
 	"color_pelo": ["Negro", "Castaño oscuro", "Castaño", "Castaño claro", "Rubio", "Colorín", "Gris", "Blanco"],
 	"piel": ["Tono 1, el más claro", "Tono 2", "Tono 3", "Tono 4", "Tono 5", "Tono 6, el más oscuro"], "forma": ["Ovalada", "Redonda", "Cuadrada", "Alargada", "Corazón", "Con mofletes"],
 	"ojos": ["De punto", "Almendrados", "Grandes", "Chicos", "Cansados"], "cejas": ["Rectas", "Gruesas", "Finas", "Arqueadas", "Pobladas"],
@@ -17,9 +17,10 @@ const NOMBRES := {
 	"lentes": ["Sin lentes", "Redondos", "Rectos", "Gruesos", "De medialuna"], "barba": ["Sin barba", "Bigote", "Barba completa", "Candado", "De unos días", "Bigote grande", "Patillas"],
 	"ropa": ["Traje", "Blusa", "Suéter", "Camiseta", "Chaleco", "Bata"], "color_ropa": ["Azul", "Rojo oscuro", "Verde agua", "Celeste", "Ocre", "Verde", "Crema", "Gris azulado"],
 	"extras": ["Aros", "Collar", "Pecas", "Lunar"]}
-const CHICAS: Array[String] = ["pelo", "color_pelo", "ropa", "color_ropa"]  # se distinguen de lejos; el resto, más grande
+const CHICAS: Array[String] = ["pelo", "color_pelo"]  # se distinguen de lejos; el resto, más grande
 
 var nombre := ""
+var edad := 0  # la de la carrera; 0: sin dato
 var cara := {}  # lo elegido hasta ahora ({}: la que sale del nombre)
 var al_listo := Callable()  # (cara: Dictionary)
 var _busto: PersonajePixel
@@ -39,22 +40,40 @@ static func crear(p_nombre: String, p_cara: Dictionary, p_al_listo: Callable) ->
 	return h
 
 
-static func abrir(desde: Control, p_nombre: String, p_cara: Dictionary, p_al_listo: Callable) -> void:
-	## Sobre toda la pantalla; se va con quien la abrió.
+static func abrir(desde: Control, p_nombre: String, p_cara: Dictionary, p_al_listo: Callable, p_edad: int = 0) -> void:
+	## Sobre toda la pantalla; se va con quien la abrió. Mientras está, el teclado se queda en ella y al cerrar vuelve al botón.
+	var raiz := desde.get_tree().root
+	if raiz.get_children().any(func(n: Node) -> bool: return n is HojaCara and not n.is_queued_for_deletion()):
+		return
 	var h := crear(p_nombre, p_cara, p_al_listo)
-	desde.get_tree().root.add_child(h)
-	var cerrar := h.queue_free
-	desde.tree_exiting.connect(cerrar)
-	h.tree_exiting.connect(func() -> void:
-		if desde.tree_exiting.is_connected(cerrar):
-			desde.tree_exiting.disconnect(cerrar))
+	h.edad = p_edad
+	var atras: Array[Control] = []
+	for n in raiz.find_children("*", "Control", true, false):
+		var c := n as Control
+		if not c.get_parent() is Control and c.focus_behavior_recursive == Control.FOCUS_BEHAVIOR_INHERITED:
+			c.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
+			atras.append(c)
+	raiz.add_child(h)
+	h._pestanas[0].grab_focus(true)
+	var quien := desde.get_instance_id()
+	desde.tree_exiting.connect(h.queue_free)
+	h.tree_exited.connect(func() -> void: _soltar(atras, quien))
 
 
-static func retrato(p_nombre: String, p_cara: Dictionary, escala: int, encuadre: String, rol: String = "") -> PersonajePixel:
+static func _soltar(atras: Array[Control], quien: int) -> void:
+	for c in atras:
+		if is_instance_valid(c):
+			c.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
+	var b := instance_from_id(quien) as Control if is_instance_id_valid(quien) else null
+	if b != null and b.is_inside_tree() and b.is_visible_in_tree() and b.focus_mode != Control.FOCUS_NONE:
+		b.grab_focus.call_deferred(true)
+
+
+static func retrato(p_nombre: String, p_cara: Dictionary, escala: int, encuadre: String, rol: String = "", p_edad: int = 0) -> PersonajePixel:
 	## La cara de quien juega con lo elegido, aunque todavía no se guarde.
 	var p := PersonajePixel.new()
 	p.nombre = CaraJugador.PREFIJO + p_nombre.strip_edges()
-	p.pistas = {"cara": p_cara}
+	p.pistas = {"cara": p_cara} if p_edad <= 3 else {"cara": p_cara, "retrato": {"edad": p_edad}}
 	p.rol = rol
 	p.escala = escala
 	p.encuadre = encuadre
@@ -74,7 +93,7 @@ func _ready() -> void:
 	col.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var arriba := HBoxContainer.new()
 	arriba.add_theme_constant_override("separation", 12)
-	_busto = retrato(nombre, cara, 3 if Tema.pantalla_baja() else 4, "busto", "presidente")
+	_busto = retrato(nombre, cara, 3 if Tema.pantalla_baja() else 4, "busto", "" if edad > 3 else "presidente", edad)
 	_busto.name = "Busto"
 	_busto.animado = true
 	arriba.add_child(CarreraCabecera.marco(_busto, true))
@@ -144,14 +163,14 @@ func _ready() -> void:
 
 func _poner(nueva: Dictionary) -> void:
 	cara = CaraJugador.limpiar(nueva)
-	_busto.pistas = {"cara": cara}
+	_busto.pistas = _busto.pistas.merged({"cara": cara}, true)
 	_busto.emocion("contento")
 	_armar()
 
 
 func elegir(rasgo: String, valor: Variant) -> void:
 	## Lo de siempre se reemplaza; los detalles («extras») se ponen y se sacan.
-	var nueva := cara.duplicate(true)
+	var nueva := CaraJugador.completa(_rasgos())
 	if rasgo == "extras":
 		var ex: Array = (_rasgos()["extras"] as Array).duplicate()
 		if ex.has(valor):
@@ -178,6 +197,8 @@ func _armar() -> void:
 	var hoy := _rasgos()
 	for grupo: Array in MANOS[_mano][1]:
 		var rasgo := String(grupo[0])
+		if rasgo == "color_ropa" and String(hoy["ropa"]) == "bata":
+			continue  # siempre es clara
 		_cuerpo.add_child(Tema.etiqueta(String(grupo[1]), 12, Tema.ORO, true))
 		var fila := HFlowContainer.new()
 		fila.name = "Fila_" + rasgo
@@ -193,11 +214,11 @@ func _armar() -> void:
 
 func _opcion(rasgo: String, valor: Variant, que: String, puesta: bool, k: int) -> Button:
 	## Tu cara con esa opción puesta, en una carta chica; dorada si es la que llevas.
-	var con := cara.duplicate(true)
+	var con := CaraJugador.completa(_rasgos())
 	con[rasgo] = [valor] if rasgo == "extras" else valor
 	var b := Button.new()
 	b.name = "Op_%s_%d" % [rasgo, k]
-	var r := retrato(nombre, con, 2 if CHICAS.has(rasgo) else 3, "medio" if rasgo in ["ropa", "color_ropa"] else "cara")
+	var r := retrato(nombre, con, 2 if CHICAS.has(rasgo) else 3, "torso" if rasgo in ["ropa", "color_ropa"] else "cara", "", edad)
 	var mide := r.custom_minimum_size
 	b.custom_minimum_size = Vector2.ONE * (58.0 if CHICAS.has(rasgo) else 78.0)
 	r.position = ((b.custom_minimum_size - mide) * 0.5).round()

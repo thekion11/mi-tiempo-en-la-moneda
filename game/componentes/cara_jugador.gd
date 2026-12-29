@@ -16,9 +16,9 @@ const OPCIONES := {
 	"lentes": ["", "redondos", "rectos", "gruesos", "medialuna"], "barba": ["", "bigote", "barba", "candado", "sombra", "bigotazo", "patillas"],
 	"ropa": ["traje", "blusa", "sueter", "camiseta", "chaleco", "bata"], "color_ropa": [0, 1, 2, 3, 4, 5, 6, 7],
 }
+const FIJOS := {"separacion": [0, 1], "color_lentes": [0, 1, 2]}  # no se eligen: van con el resto para que la cara sea la misma en todas partes
 const EXTRAS: Array[String] = ["aros", "collar", "pecas", "lunar"]  # se suman: ninguno, uno o varios
 
-static var en_espera := {}  # la elegida al crear el personaje, hasta que la partida empieza y se sabe con qué nombre
 static var ruta := "user://caras.json"  # solo lo cambian las pruebas
 static var _caras := {}  # nombre -> rasgos elegidos
 static var _leida := ""  # la ruta ya leída
@@ -37,53 +37,77 @@ static func limpiar(x: Variant) -> Dictionary:
 	var res := {}
 	if not x is Dictionary:
 		return res
-	for k: String in OPCIONES:
+	for k: String in OPCIONES.keys() + FIJOS.keys():
+		var valores: Array = OPCIONES.get(k, FIJOS.get(k, []))
 		var v: Variant = (x as Dictionary).get(k)
 		if v is float:  # así vuelven los números de un JSON
 			v = int(v)
-		if v != null and typeof(v) == typeof(OPCIONES[k][0]) and v in OPCIONES[k]:
+		if v != null and typeof(v) == typeof(valores[0]) and v in valores:
 			res[k] = v
 	if (x as Dictionary).get("extras") is Array:
 		res["extras"] = EXTRAS.filter(func(e: String) -> bool: return e in x["extras"])
 	return res
 
 
+static func _clave(nombre: String) -> String:
+	## Como lo limpia el juego: «Ana  Pérez» y «Ana Pérez» son la misma persona.
+	return LineasJugador.limpiar_nombre(nombre, 80)
+
+
 static func de(nombre: String) -> Dictionary:
 	## Lo elegido para ese nombre; {} si su cara sale del nombre.
-	return limpiar(_todas().get(nombre.strip_edges(), {}))
+	return limpiar(_todas().get(_clave(nombre), {}))
+
+
+static func de_la_partida() -> Dictionary:
+	## La de quien juega la partida abierta. Un gobernante de la época conserva la de su personaje, aunque alguien haya usado ese nombre.
+	var m := Animo.motor()
+	if m != null and m.estado != null and EscenarioModos.nombre_jugador(m.estado.partido) != "":
+		return {}
+	return de(Animo.nombre_jugador())
 
 
 static func guardar(nombre: String, cara: Dictionary) -> void:
 	## {} vuelve a la cara que sale del nombre.
 	var t := _todas()
-	var n := nombre.strip_edges()
+	var n := _clave(nombre)
 	t.erase(n)  # al final: la última que se usó
 	var limpia := limpiar(cara)
 	if not limpia.is_empty():
 		t[n] = limpia
 	while t.size() > MAXIMO:
 		t.erase(t.keys()[0])
-	var f := FileAccess.open(ruta, FileAccess.WRITE)
+	var f := FileAccess.open(ruta + ".tmp", FileAccess.WRITE)  # aparte y se renombra: un corte no deja el archivo a medias
 	if f != null:
 		f.store_string(JSON.stringify(t))
+		f.close()
+		DirAccess.rename_absolute(ProjectSettings.globalize_path(ruta + ".tmp"), ProjectSettings.globalize_path(ruta))
 
 
-static func al_empezar(partido: Dictionary, directo: bool) -> void:
-	## Empieza una partida: la cara elegida al crear el personaje queda con su nombre (o el de su partido, si no lo escribió). `directo`:
-	## partida rápida, sin haber creado a nadie.
-	var n := String((partido.get("personaje", {}) as Dictionary).get("nombre", ""))
-	if not directo and not en_espera.is_empty():
-		guardar(n if n.strip_edges() != "" else String(partido.get("nombre", "")), en_espera)
-	en_espera = {}
+static func al_empezar(partido: Dictionary) -> void:
+	## Empieza una partida: la cara elegida al crear el personaje (viaja con él hasta aquí) se guarda con su nombre, o el de su partido si no
+	## lo escribió, y sale de los datos de la partida.
+	var pj: Dictionary = partido.get("personaje", {})
+	if not pj.has("cara"):
+		return
+	var n := _clave(String(pj.get("nombre", "")))
+	guardar(n if n != "" else String(partido.get("nombre", "")), pj["cara"] if pj["cara"] is Dictionary else {})
+	partido["personaje"] = pj.duplicate(true)
+	(partido["personaje"] as Dictionary).erase("cara")
 
 
-static func vestir(rasgos: Dictionary, elegida: Dictionary) -> Dictionary:
-	## Los rasgos con lo elegido encima. Las canas que llegan con la edad (modo carrera) se respetan.
+static func vestir(rasgos: Dictionary, elegida: Dictionary, por_edad: bool) -> Dictionary:
+	## Los rasgos con lo elegido encima. `por_edad`: la edad es la de la partida (modo carrera), así que sus canas se respetan.
 	var r := rasgos.duplicate(true)
 	r.merge(elegida, true)
-	if int(rasgos.get("edad", 1)) == 2 and int(rasgos.get("color_pelo", 0)) >= 6 and not elegida.is_empty():
+	if por_edad and int(rasgos.get("edad", 1)) == 2 and int(rasgos.get("color_pelo", 0)) >= 6 and elegida.has("color_pelo"):
 		r["color_pelo"] = maxi(int(rasgos["color_pelo"]), int(r["color_pelo"]))
 	return r
+
+
+static func completa(rasgos: Dictionary) -> Dictionary:
+	## Todo lo que se ve de una cara: al elegir una cosa se guardan todas, para que sea la misma en cualquier parte del juego.
+	return limpiar(rasgos)
 
 
 static func al_azar() -> Dictionary:

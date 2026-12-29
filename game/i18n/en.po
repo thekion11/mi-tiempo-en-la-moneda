@@ -21491,7 +21491,7 @@ msgstr "Buzz cut"
 msgid "Con entradas"
 msgstr "Receding"
 
-msgid "Con coronilla"
+msgid "Calva en la coronilla"
 msgstr "Bald on top"
 
 msgid "Sin pelo"

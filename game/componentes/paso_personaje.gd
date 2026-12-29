@@ -18,7 +18,8 @@ var _nombre: LineEdit
 var _propuesta: Label
 var _continuar: Button
 var _aviso: Label
-var _cara := {}  # la elegida en HojaCara; {}: la guardada para ese nombre o la que sale de él
+var _cara := {}  # la elegida en HojaCara ({}: la que sale del nombre)
+var _eligio := false  # sin elegir, la guardada para ese nombre
 var _marco: PanelContainer
 
 
@@ -77,7 +78,7 @@ func _construir() -> void:
 		lado.add_child(_nombre)
 		var elegir_cara := Tema.boton("Elegir tu cara", Tema.OCEANO.lightened(0.14), Tema.TEXTO, 14, 48)
 		elegir_cara.name = "ElegirCara"
-		elegir_cara.pressed.connect(_abrir_cara)
+		elegir_cara.pressed.connect(_abrir_cara.bind(elegir_cara))
 		lado.add_child(elegir_cara)
 		fila_cara.add_child(lado)
 		col.add_child(fila_cara)
@@ -124,7 +125,7 @@ func _construir() -> void:
 
 
 func _cara_hoy() -> Dictionary:
-	return _cara if not _cara.is_empty() else CaraJugador.de(_nombre.text)
+	return _cara if _eligio else CaraJugador.de(_nombre.text)
 
 
 func _mostrar_cara() -> void:
@@ -133,9 +134,10 @@ func _mostrar_cara() -> void:
 	p.nombre = CaraJugador.PREFIJO + _nombre.text.strip_edges()
 
 
-func _abrir_cara() -> void:
-	HojaCara.abrir(self, _nombre.text, _cara_hoy(), func(c: Dictionary) -> void:
+func _abrir_cara(boton: Button) -> void:
+	HojaCara.abrir(boton, _nombre.text, _cara_hoy(), func(c: Dictionary) -> void:
 		_cara = c
+		_eligio = true
 		_mostrar_cara())
 
 
@@ -205,5 +207,6 @@ func _listo() -> void:
 		return
 	var out := pj.duplicate(true)
 	out["nombre"] = "" if _nombre == null else _nombre.text.strip_edges()  # con nombre fijo, vacío: manda el del escenario (Animo.nombre_jugador)
-	CaraJugador.en_espera = _cara
+	if _eligio:
+		out["cara"] = _cara  # CaraJugador.al_empezar la guarda con su nombre
 	listo.emit(out)

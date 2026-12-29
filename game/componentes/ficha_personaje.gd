@@ -110,7 +110,7 @@ static func _contenido(col: VBoxContainer, motor: MotorTurno, avisar: Callable, 
 		b_cara.name = "CambiarCara"
 		b_cara.pressed.connect(func() -> void:
 			var quien := Animo.nombre_jugador()
-			HojaCara.abrir(b_cara, quien, CaraJugador.de(quien), func(c: Dictionary) -> void:
+			HojaCara.abrir(b_cara, quien, CaraJugador.de_la_partida(), func(c: Dictionary) -> void:
 				CaraJugador.guardar(quien, c)
 				busto.pistas = {"cara": c}))
 		yo.add_child(b_cara)
