@@ -12,9 +12,11 @@ import json
 import math
 import re
 
+from validar_escenarios_cascara import dias_mandato
+
 CAMPO = "cartas"
 PREFIJO = "esc_c_"
-CLAVES = {"id", "categoria", "costo_pa", "titulo", "sabor", "efectos", "requisitos", "diferido", "riesgo", "dato_real", "fuente"}
+CLAVES = {"id", "categoria", "costo_pa", "titulo", "sabor", "efectos", "requisitos", "diferido", "riesgo", "dato_real", "fuente", "vigencia"}
 CLAVES_EFECTO = {"ind", "delta", "alcance", "campana"}
 ALCANCES = ("nacional", "regional")
 _COTAS: dict = {}
@@ -126,6 +128,9 @@ def _carta(c, quien: str, reglas: dict, leyes: dict, cc: dict, vistos: set, text
             if m:
                 err.append(f"carta «{quien}»: «diferido.texto» {m}")
             _efectos(d["efectos"], quien, reglas, cc, costo, err)
+    v = c.get("vigencia")
+    if "vigencia" in c and not (isinstance(v, list) and len(v) == 2 and all(_entero(x) for x in v) and 1 <= int(v[0]) <= int(v[1])):
+        err.append(f"carta «{quien}»: «vigencia» va como [primer día, último día] del mandato, enteros desde 1 y en orden")
     if "riesgo" in c:
         r = c["riesgo"]
         if not isinstance(r, dict) or set(r) != {"prob", "efectos"} or not _num(r["prob"]) or not 0 < float(r["prob"]) <= cc["prob"] \
@@ -153,9 +158,27 @@ def errores(e: dict, reglas: dict, leyes: dict, juego: dict, texto, err: list) -
     return len(err) == n0
 
 
+def _cubre(vg: list, a: int, leyes: dict, dur: int) -> bool:
+    """= EscenarioCartasPropias._cubre: ¿la vigencia toca todas las semanas del año `a` del mandato? (división entera de GDScript)."""
+    dpt = max(1, int(leyes["hemiciclo"]["dias_por_turno"]))
+    anios = max(1, int(leyes["gabinete"]["anios_mandato"]))
+    y = max(1, dur // anios)
+    return all(not (min(max(1 + (t - 1) * dpt // y, 1), anios) == a and (t * dpt < int(vg[0]) or (t - 1) * dpt + 1 > int(vg[1])))
+               for t in range(1, dur // dpt + 1))
+
+
 def pozos(e: dict, leyes: dict, pozos_de) -> list:
-    """= EscenarioCartasPropias.pozos: los pozos del piso de cada carta propia (con `requisitos` por omisión, como el formato completo)."""
-    return [p for p in (pozos_de(dict({"requisitos": {"ley": None, "quorum": None}}, **c), leyes) for c in e.get(CAMPO, [])) if p]
+    """= EscenarioCartasPropias.pozos: los pozos del piso de cada carta propia (con `requisitos` por omisión, como el formato completo); con
+    «vigencia», solo los años del mandato (con el calendario del escenario) que cubre enteros, y nunca la oposición."""
+    dur = dias_mandato(e, leyes)
+    out = []
+    for c in e.get(CAMPO, []):
+        p = pozos_de(dict({"requisitos": {"ley": None, "quorum": None}}, **c), leyes)
+        if isinstance(c.get("vigencia"), list):
+            p = [a for a in p if a > 0 and _cubre(c["vigencia"], a, leyes, dur)]
+        if p:
+            out.append(p)
+    return out
 
 
 def carta_ejemplo() -> dict:
@@ -184,7 +207,8 @@ def autoprueba(validar, base: dict, args: tuple) -> list:
                    {"requisitos": {"ley": None}}, {"diferido": {"semanas": 0, "efectos": [{"ind": "capital", "delta": 1}]}},
                    {"diferido": {"semanas": cc["semanas"] + 1, "efectos": [{"ind": "capital", "delta": 1}]}}, {"diferido": {"semanas": 4, "efectos": []}},
                    {"riesgo": {"prob": 0, "efectos": [{"ind": "capital", "delta": -1}]}}, {"riesgo": {"prob": cc["prob"] + 0.1, "efectos": [{"ind": "capital", "delta": -1}]}},
-                   {"riesgo": {"prob": 0.3}}, {"obra": {"x": 1}}, {"disponibilidad": {"anio_desde": 1}}, {"abre_propuesta_comite": "prop_x"},
+                   {"riesgo": {"prob": 0.3}}, {"obra": {"x": 1}}, {"vigencia": [0, 5]}, {"vigencia": [9, 3]}, {"vigencia": [1]},
+                   {"vigencia": "1-5"}, {"vigencia": [1.5, 4]}, {"disponibilidad": {"anio_desde": 1}}, {"abre_propuesta_comite": "prop_x"},
                    # revisión de PR #262: la cota es la del mismo costo y alcance (antes, la mayor del indicador en todo el catálogo)
                    {"efectos": [{"ind": "aprobacion", "delta": cota(3, "aprobacion", "regional"), "alcance": "nacional", "campana": 1}]},
                    {"efectos": [{"ind": "aprobacion", "delta": cota(1, "aprobacion", "nacional") + 0.5, "alcance": "nacional", "campana": 1}]},
@@ -193,7 +217,7 @@ def autoprueba(validar, base: dict, args: tuple) -> list:
                    {"efectos": [{"ind": "aprobacion", "delta": 1, "alcance": "regional", "campana": cc["campana"][clave(1, "", "regional")] + 0.5}]},
                    {"efectos": [{"ind": "capital", "delta": cota(3, "capital")}]}]
     malos_raiz = [{"cartas": "x"}, {"cartas": [3]}, {"cartas": [bien, bien]}, {"cartas": [dict(bien, id=f"esc_c_{i}") for i in range(61)]}]
-    buenos = [{"cartas": [bien]}, {"cartas": [dict(bien, requisitos={"ley": "ley_simple", "quorum": "ley_simple"})]},
+    buenos = [{"cartas": [bien]}, {"cartas": [dict(bien, vigencia=[8, 400])]}, {"cartas": [dict(bien, requisitos={"ley": "ley_simple", "quorum": "ley_simple"})]},
               {"cartas": [dict(bien, diferido={"semanas": 4, "texto": "Llega.", "efectos": [{"ind": "cohesion", "delta": 1}]},
                                riesgo={"prob": 0.3, "efectos": [{"ind": "capital", "delta": -1}]})]}]
     fallos = []

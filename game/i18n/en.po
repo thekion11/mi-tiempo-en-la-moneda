@@ -10244,6 +10244,9 @@ msgstr "Your approval fell to %s and the government didn't survive the political
 msgid "Completaste %s con %s %% de aprobación."
 msgstr "You completed %s with %s %% approval."
 
+msgid "Completaste tu gobierno con %s %% de aprobación."
+msgstr "You completed your government with %s %% approval."
+
 #: game/pantallas/pantalla_fin.gd:111
 msgid "los 4 años"
 msgstr "the 4 years"
@@ -15911,6 +15914,9 @@ msgstr "Card «%s»: «diferido» goes as {semanas, texto, efectos}, from 1 to %
 msgid "Carta «%s»: «riesgo» va como {prob, efectos}, con una probabilidad mayor que 0 y hasta %s."
 msgstr "Card «%s»: «riesgo» goes as {prob, efectos}, with a probability above 0 and up to %s."
 
+msgid "Carta «%s»: «vigencia» va como [primer día, último día] del mandato, enteros desde 1 y en orden."
+msgstr "Card «%s»: «vigencia» goes as [first day, last day] of the term, whole numbers from 1 and in order."
+
 msgid "Carta «%s»: más de %d efectos en una lista."
 msgstr "Card «%s»: more than %d effects in a list."
 
@@ -16160,6 +16166,9 @@ msgstr "%s: each condition is {ind, bajo} with a game indicator and a threshold 
 
 msgid "%s: «termina» es true o false."
 msgstr "%s: «termina» is true or false."
+
+msgid "%s: «al_elegir» es una lista de {evento, opcion} con un evento del escenario que trae esa opción."
+msgstr "%s: «al_elegir» is a list of {evento, opcion} with a scenario event that has that option."
 
 msgid "%s: «cartera» y «corto» van juntos (sin los dos, el nombre de hoy)."
 msgstr "%s: «cartera» and «corto» go together (without both, today's name)."
@@ -21934,6 +21943,471 @@ msgstr "%s of construction"
 #: game/componentes/obras_lista.gd
 msgid "Fase %d de 5: %s · faltan ~%s"
 msgstr "Phase %d of 5: %s · ~%s to go"
+
+msgid "Sin promesas de campaña (legado base)"
+msgstr "No campaign promises (base legacy)"
+
+msgid "sin promesas"
+msgstr "no promises"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Medios de comunicación"
+msgstr "The media"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Contraloría"
+msgstr "Comptroller's Office"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Fiscalía"
+msgstr "Public Prosecutor's Office"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Tribunal Constitucional"
+msgstr "Constitutional Court"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Comisión de Educación"
+msgstr "Education committee"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Comisión de Hacienda"
+msgstr "Finance committee"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Comisión de Obras Públicas"
+msgstr "Public Works committee"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Comisión de Salud"
+msgstr "Health committee"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Comisión de Seguridad"
+msgstr "Security committee"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Agricultura"
+msgstr "Ministry: Agriculture"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Ambiente"
+msgstr "Ministry: Environment"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Bienes"
+msgstr "Ministry: National Assets"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Ciencia"
+msgstr "Ministry: Science"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Cultura"
+msgstr "Ministry: Culture"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Defensa"
+msgstr "Ministry: Defense"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Deporte"
+msgstr "Ministry: Sport"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Economía"
+msgstr "Ministry: Economy"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Educación"
+msgstr "Ministry: Education"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Energía"
+msgstr "Ministry: Energy"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Exteriores"
+msgstr "Ministry: Foreign Affairs"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Hacienda"
+msgstr "Ministry: Finance"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Interior"
+msgstr "Ministry: Interior"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Justicia"
+msgstr "Ministry: Justice"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Minería"
+msgstr "Ministry: Mining"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Mujer"
+msgstr "Ministry: Women"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Obras"
+msgstr "Ministry: Public Works"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Salud"
+msgstr "Ministry: Health"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Segegob"
+msgstr "Ministry: Segegob"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Segpres"
+msgstr "Ministry: Segpres"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Seguridad"
+msgstr "Ministry: Security"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Social"
+msgstr "Ministry: Social Development"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Trabajo"
+msgstr "Ministry: Labor"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Transportes"
+msgstr "Ministry: Transport"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Vivienda"
+msgstr "Ministry: Housing"
+msgid "Pelo"
+msgstr "Hair"
+
+msgid "Cara"
+msgstr "Face"
+
+msgid "Mirada"
+msgstr "Eyes"
+
+msgid "Detalles"
+msgstr "Details"
+
+msgid "Ropa"
+msgstr "Clothes"
+
+msgid "Peinado"
+msgstr "Hairstyle"
+
+msgid "Piel"
+msgstr "Skin"
+
+msgid "Forma"
+msgstr "Shape"
+
+msgid "Nariz"
+msgstr "Nose"
+
+msgid "Ojos"
+msgstr "Eyes"
+
+msgid "Cejas"
+msgstr "Eyebrows"
+
+msgid "Boca"
+msgstr "Mouth"
+
+msgid "Lentes"
+msgstr "Glasses"
+
+msgid "Barba"
+msgstr "Beard"
+
+msgid "Otros"
+msgstr "Other"
+
+msgid "Prenda"
+msgstr "Garment"
+
+msgid "Corto"
+msgstr "Short"
+
+msgid "Con raya"
+msgstr "Side part"
+
+msgid "Hacia atrás"
+msgstr "Slicked back"
+
+msgid "Con copete"
+msgstr "Quiff"
+
+msgid "Rapado"
+msgstr "Buzz cut"
+
+msgid "Con entradas"
+msgstr "Receding"
+
+msgid "Calva en la coronilla"
+msgstr "Bald on top"
+
+msgid "Sin pelo"
+msgstr "No hair"
+
+msgid "Rizado"
+msgstr "Curly"
+
+msgid "Despeinado"
+msgstr "Messy"
+
+msgid "Melena"
+msgstr "Bob"
+
+msgid "Largo"
+msgstr "Long"
+
+msgid "Tomate"
+msgstr "Bun"
+
+msgid "Cola"
+msgstr "Ponytail"
+
+msgid "Ondulado"
+msgstr "Wavy"
+
+msgid "Muy corto con volumen"
+msgstr "Pixie cut"
+
+msgid "Con flequillo"
+msgstr "With bangs"
+
+msgid "Rizado largo"
+msgstr "Long and curly"
+
+msgid "Negro"
+msgstr "Black"
+
+msgid "Castaño oscuro"
+msgstr "Dark brown"
+
+msgid "Castaño"
+msgstr "Brown"
+
+msgid "Castaño claro"
+msgstr "Light brown"
+
+msgid "Rubio"
+msgstr "Blond"
+
+msgid "Colorín"
+msgstr "Red"
+
+msgid "Gris"
+msgstr "Gray"
+
+msgid "Blanco"
+msgstr "White"
+
+msgid "Tono 1, el más claro"
+msgstr "Tone 1, the lightest"
+
+msgid "Tono 2"
+msgstr "Tone 2"
+
+msgid "Tono 3"
+msgstr "Tone 3"
+
+msgid "Tono 4"
+msgstr "Tone 4"
+
+msgid "Tono 5"
+msgstr "Tone 5"
+
+msgid "Tono 6, el más oscuro"
+msgstr "Tone 6, the darkest"
+
+msgid "Ovalada"
+msgstr "Oval"
+
+msgid "Redonda"
+msgstr "Round"
+
+msgid "Cuadrada"
+msgstr "Square"
+
+msgid "Alargada"
+msgstr "Long"
+
+msgid "Corazón"
+msgstr "Heart"
+
+msgid "Con mofletes"
+msgstr "Chubby cheeks"
+
+msgid "De punto"
+msgstr "Dots"
+
+msgid "Almendrados"
+msgstr "Almond"
+
+msgid "Grandes"
+msgstr "Big"
+
+msgid "Chicos"
+msgstr "Small"
+
+msgid "Cansados"
+msgstr "Tired"
+
+msgid "Rectas"
+msgstr "Straight"
+
+msgid "Gruesas"
+msgstr "Thick"
+
+msgid "Finas"
+msgstr "Thin"
+
+msgid "Arqueadas"
+msgstr "Arched"
+
+msgid "Pobladas"
+msgstr "Bushy"
+
+msgid "De botón"
+msgstr "Button"
+
+msgid "Recta"
+msgstr "Straight"
+
+msgid "Ancha"
+msgstr "Wide"
+
+msgid "Aguileña"
+msgstr "Aquiline"
+
+msgid "Larga"
+msgstr "Long"
+
+msgid "Mediana"
+msgstr "Medium"
+
+msgid "Fina"
+msgstr "Thin"
+
+msgid "Gruesa"
+msgstr "Full"
+
+msgid "Sin lentes"
+msgstr "No glasses"
+
+msgid "Redondos"
+msgstr "Round"
+
+msgid "Rectos"
+msgstr "Square"
+
+msgid "Gruesos"
+msgstr "Thick"
+
+msgid "De medialuna"
+msgstr "Half-moon"
+
+msgid "Sin barba"
+msgstr "No beard"
+
+msgid "Bigote"
+msgstr "Mustache"
+
+msgid "Barba completa"
+msgstr "Full beard"
+
+msgid "Candado"
+msgstr "Goatee"
+
+msgid "De unos días"
+msgstr "Stubble"
+
+msgid "Bigote grande"
+msgstr "Big mustache"
+
+msgid "Patillas"
+msgstr "Sideburns"
+
+msgid "Traje"
+msgstr "Suit"
+
+msgid "Blusa"
+msgstr "Blouse"
+
+msgid "Suéter"
+msgstr "Sweater"
+
+msgid "Camiseta"
+msgstr "T-shirt"
+
+msgid "Chaleco"
+msgstr "Vest"
+
+msgid "Bata"
+msgstr "Lab coat"
+
+msgid "Azul"
+msgstr "Blue"
+
+msgid "Verde agua"
+msgstr "Teal"
+
+msgid "Celeste"
+msgstr "Light blue"
+
+msgid "Ocre"
+msgstr "Ochre"
+
+msgid "Verde"
+msgstr "Green"
+
+msgid "Crema"
+msgstr "Cream"
+
+msgid "Gris azulado"
+msgstr "Blue gray"
+
+msgid "Aros"
+msgstr "Earrings"
+
+msgid "Collar"
+msgstr "Necklace"
+
+msgid "Pecas"
+msgstr "Freckles"
+
+msgid "Lunar"
+msgstr "Mole"
+
+msgid "Tu cara"
+msgstr "Your face"
+
+msgid "Al azar"
+msgstr "Random"
+
+msgid "La de tu nombre"
+msgstr "From my name"
+
+msgid "Quedarme con esta cara"
+msgstr "Keep this face"
+
+msgid "Elegir tu cara"
+msgstr "Choose your face"
+
+msgid "Cambiar la cara"
+msgstr "Change your face"
+
+msgid "Rojo oscuro"
+msgstr "Dark red"
 
 msgid "Tiene %d de 3: mural, locales y acceso."
 msgstr "It has %d of 3: mural, shops and access."
