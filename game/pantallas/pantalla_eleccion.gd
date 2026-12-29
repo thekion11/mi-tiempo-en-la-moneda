@@ -115,6 +115,9 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 	var aporte := texto_campana(motor)  # §R9: lo que tu campaña dejó y tu rival, a la vista
 	if aporte != "":
 		tarjeta.add_child(Tema.etiqueta(aporte, 12, Tema.TEXTO, false, 600))
+	var balance := BalanceCampanaUI.crear(motor)  # qué te dio cada jugada de la campaña
+	if balance != null:
+		tarjeta.add_child(balance)
 	if res.has("voto_duro_nacional") and not por_region.is_empty():  # piso ideológico: tu base vota igual; el resto es voto blando
 		tarjeta.add_child(Tema.etiqueta(Idioma.t("Voto duro (tu base, el piso ideológico): %s · voto blando: %s") % [Tema.pct(float(res["voto_duro_nacional"])), Tema.pct(float(res["voto_blando_nacional"]))], 12, Tema.TEXTO, false, 600))
 	if res.has("rival_nemesis"):  # el rival con nombre que dejó tu gobierno (r14): cuánto te sumó o restó
@@ -130,12 +133,19 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 	tarjeta.add_child(ver_det)
 	tarjeta.add_child(detalle)
 	var cuerpo := FilasUI.col(8)  # todo lo que sigue al veredicto se desplaza: con letra ×1,5 en 360×640 no cabe entero
-	(v if dos_col else cuerpo).add_child(FilasUI.tarjeta(tarjeta))
+	var marco := FilasUI.tarjeta(tarjeta)
+	marco.name = "TarjetaVoto"
+	for c: Control in [marco, ver_det]:
+		c.mouse_filter = Control.MOUSE_FILTER_PASS  # deslizar el dedo encima mueve la pantalla
+	if dos_col:
+		v.add_child(FilasUI.scroll(marco))  # con la lista o el detalle abiertos no cabe: se desplaza sobre el botón del pie
+	else:
+		cuerpo.add_child(marco)
 	if res["balotaje"]:
-		var av := Tema.etiqueta(Idioma.t("Aviso: no llegaste al umbral, pero superaste el piso. Tienes %d semanas más de campaña para subir tu aprobación; en la segunda vuelta necesitas %.0f %%.") % [int(h["semanas_balotaje"]), umbral], 12, Tema.TINTA, false, 600)
+		var av := Tema.etiqueta(Idioma.t("Aviso: no llegaste al umbral, pero superaste el piso. Tienes %d semanas más de campaña para subir tu aprobación; en la segunda vuelta necesitas más del %.0f %%, sin ajuste por dificultad.") % [int(h["semanas_balotaje"]), UmbralEleccion.de_ronda(motor, 2)], 12, Tema.TINTA, false, 600)
 		cuerpo.add_child(FilasUI.tarjeta(av, Tema.ORO))
 	elif not res["electo"] and ronda == 2:  # en primera vuelta el porqué ya dice el piso y el umbral en una sola frase (§R9)
-		cuerpo.add_child(Tema.etiqueta(Idioma.t("La aprobación quedó bajo %.0f %%.") % umbral, 12, FilasUI.ROJO_TEXTO, false, 600))
+		cuerpo.add_child(Tema.etiqueta(Idioma.t("La aprobación no pasó del %.0f %%.") % umbral, 12, FilasUI.ROJO_TEXTO, false, 600))
 	var lista := FilasUI.col(5)
 	if por_region.is_empty():
 		cuerpo.add_child(FilasUI.titulo("Aprobación por región"))
@@ -347,7 +357,7 @@ static func con_poblacion(motor: MotorTurno, res: Dictionary) -> Dictionary:
 	var lim: Dictionary = motor.catalogo_leyes["limites_indicadores"]
 	var desplaza := float(res["voto_final"]) - motor.estado.ind("aprobacion")
 	var r := res.duplicate()
-	r.merge(VotoRegional.calcular(motor.regiones, motor.estado.aprobacion_regional, desplaza, float(lim["min"]), float(lim["max"]), float(res["umbral"]), 0.0, 0, 1, 1, motor.piso.pisos()))
+	r.merge(VotoRegional.calcular(motor.regiones, motor.estado.aprobacion_regional, desplaza, float(lim["min"]), float(lim["max"]), float(res["umbral"]), 0.0, 0, 1, int(res.get("ronda", 1)), motor.piso.pisos()))
 	return r
 
 
@@ -377,7 +387,7 @@ static func porque(res: Dictionary, piso: float) -> String:
 		return Idioma.t("Te faltaron %s para el umbral de %s, pero pasaste el piso de %s: hay segunda vuelta.%s") % [_puntos(umbral - voto), Tema.pct(umbral), Tema.pct(piso), regiones]
 	if int(res["ronda"]) == 1:  # §R9: un solo relato coherente (antes «necesitabas 38 %» arriba y «umbral 52 %» abajo)
 		return Idioma.t("Sacaste %s: para ganar hacía falta %s y para pasar a segunda vuelta, %s. Te faltaron %s para la segunda vuelta.%s") % [Tema.pct(voto), Tema.pct(umbral), Tema.pct(piso), _puntos(piso - voto), regiones]
-	return Idioma.t("Sacaste %s y necesitabas %s: te faltaron %s.%s") % [Tema.pct(voto), Tema.pct(umbral), _puntos(umbral - voto), regiones]
+	return Idioma.t("Sacaste %s y necesitabas más del %s: te faltaron %s.%s") % [Tema.pct(voto), Tema.pct(umbral), _puntos(umbral - voto), regiones]
 
 
 static func texto_campana(motor: MotorTurno) -> String:

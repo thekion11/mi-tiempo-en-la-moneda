@@ -146,10 +146,11 @@ func candidatos(s: Dictionary, ahora: int) -> void:
 	var cand: Array = []
 	var mes := float(_m.eventos.director.mes_actual())
 	var ciclo := ":" + str(_m.estado.ciclo)
-	for clave in c["crisis"]:  # crisis: la región más molesta de las suyas, una vez por gobierno
+	var anio := int(String(_m.catalogo_leyes["calendario"]["fecha_inicio_mandato"]).left(4))
+	for clave in c["crisis"]:  # crisis: la región más molesta de las suyas, una vez por gobierno y nunca en una época anterior a su «desde»
 		var cr: Dictionary = c["crisis"][clave]
 		var meses: Array = cr["meses"]
-		if (not meses.is_empty() and not meses.has(mes)) or s["cri"].has(clave + ciclo):
+		if (not meses.is_empty() and not meses.has(mes)) or s["cri"].has(clave + ciclo) or int(cr.get("desde", 0)) > anio:
 			continue
 		var mejor := -1
 		for rid in cr["regiones"]:

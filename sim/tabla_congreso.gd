@@ -428,7 +428,7 @@ func verificar(accion: String, cid: String, b: String) -> Dictionary:
 		if int(cfg()["prioridad"].get(_urg(x), 0)) >= int(cfg()["prioridad"][b]): return {"ok": false, "razon": "tabla_ya_urgente"}
 		if _m.estado.ind("capital") < float(u["costo_capital"]): return {"ok": false, "razon": "capital_insuficiente"}
 		return {"ok": true}
-	return {"ok": false, "razon": "tabla_accion_invalida"}
+	return RetiroLey.verificar(self, accion, b)  # «retirar» (b = la manera)
 
 
 func decidir(accion: String, cid: String, b: String = "") -> Dictionary:

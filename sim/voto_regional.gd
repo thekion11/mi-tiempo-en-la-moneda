@@ -26,7 +26,7 @@ static func calcular(regiones: Regiones, aprobacion_regional: Dictionary, despla
 		var eps := ruido(semilla, ciclo, ronda, id, ruido_regional)
 		var duro := float(pisos.get(id, 0.0))
 		var voto := clampf(maxf(float(aprobacion_regional.get(id, 0.0)) + desplazamiento + eps, duro), tope_min, tope_max)  # el piso va después del ruido
-		var gana := voto >= umbral
+		var gana := voto > umbral if ronda == 2 else voto >= umbral  # la misma regla que UmbralEleccion.gana
 		var hab := float(r["poblacion_miles"])
 		nacional += peso * voto
 		habitantes += hab
@@ -38,6 +38,6 @@ static func calcular(regiones: Regiones, aprobacion_regional: Dictionary, despla
 		duro_nac += float(f["peso"]) * float(f["voto_duro"])
 	var nacional_ok := clampf(nacional, tope_min, tope_max)
 	var por_regiones := ganadas * 2 > filas.size()  # mayoría de las regiones
-	var por_poblacion := nacional_ok >= umbral  # mayoría ponderada por habitantes (la que decide)
+	var por_poblacion := nacional_ok > umbral if ronda == 2 else nacional_ok >= umbral  # mayoría ponderada por habitantes (la que decide)
 	var tipo := "ambas" if por_regiones and por_poblacion else ("solo_poblacion" if por_poblacion else ("solo_regiones" if por_regiones else "ninguna"))
 	return {"voto_nacional": nacional_ok, "voto_duro_nacional": duro_nac, "voto_blando_nacional": nacional_ok - duro_nac, "gano_por": tipo, "regiones": filas, "total_habitantes_miles": habitantes, "regiones_ganadas": ganadas, "votos_estimados_miles": votos}
