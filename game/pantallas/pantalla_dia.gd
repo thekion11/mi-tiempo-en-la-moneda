@@ -374,9 +374,7 @@ func _abrir_panel(cual: String) -> void:
 	var antes := _panel_actual; _panel_actual = cual; UltimoPanel.recordar(cual, int(get_meta("vista_nacion", 0)))  # #20: se reabre al continuar la partida
 	Feedback.sonar({"prensa": "pagina", "encuestas": "encuesta"}.get(cual, "panel") as String); AsistenteSemana.cerrar_en(_capa)  # §R11: abrir un panel suena; §R13: el resumen de la semana no tapa el panel nuevo
 	_poner_nav(cual == "nacion", cual)
-	var reusar := CachePanel.reusar(self, cual)  # #236: si nada cambió, el mismo panel (al Mapa queda oculto y en pausa)
-	if not reusar:
-		for h in _zona_panel.get_children(): h.queue_free()
+	var reusar := CachePanel.ordenar(self, cual)  # #236: si nada cambió, el mismo panel; Congreso, Gabinete y Nación quedan guardados ocultos
 	_zona_panel.visible = cual != "mapa"
 	var horizontal := Disposicion.activa()
 	_mapa.get_parent().visible = cual == "mapa" or (cual == "gabinete" and not horizontal)  # el panel opaco tapa la vista: no se dibuja debajo (Gabinete deja ver la fila de botones; en horizontal también la cubre)
@@ -385,8 +383,8 @@ func _abrir_panel(cual: String) -> void:
 		return
 	var pie := (_btn_deleg.get_parent().get_parent() as Control).get_combined_minimum_size().y  # la fila de botones: 66 px, 58 en pantalla baja (con 66 fijos asomaba el Corrector)
 	_zona_panel.offset_bottom = -pie if cual == "gabinete" and not horizontal else 0.0  # con Gabinete, la fila de Jugar/avanzar queda en su sitio
-	if reusar:
-		TransicionVista.panel(_zona_panel.get_child(-1), antes, cual)
+	if reusar != null:
+		TransicionVista.panel(reusar, antes, cual)
 		return
 	var contenido: Control
 	match cual:

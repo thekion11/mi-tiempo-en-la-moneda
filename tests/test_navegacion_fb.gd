@@ -28,7 +28,7 @@ func _vivo(n: Variant) -> bool:
 
 func _migas(n: Node) -> Migas:
 	for m in n.find_children("*", "Label", true, false):
-		if m is Migas and _vivo(m):
+		if m is Migas and _vivo(m) and (not m.is_inside_tree() or m.is_visible_in_tree()):  # no las de un panel guardado oculto
 			return m
 	return null
 
@@ -38,7 +38,8 @@ func _fichas() -> Array:
 
 
 func _panel(dia: PantallaDia) -> Node:
-	var v := dia._zona_panel.get_children().filter(func(h: Node) -> bool: return _vivo(h))
+	## El panel a la vista (Congreso, Gabinete y Nación pueden quedar además guardados ocultos en la zona).
+	var v := dia._zona_panel.get_children().filter(func(h: Node) -> bool: return _vivo(h) and (h as Control).visible)
 	return v[0] if v.size() == 1 else null
 
 
@@ -204,13 +205,36 @@ func _cache(dia: PantallaDia) -> void:
 	print("NAVEGACION: reabrir Congreso sin cambios %.2f ms; rehacerlo %.2f ms" % [us_reusar / 1000.0, us_rehacer / 1000.0])
 	dia._abrir_panel("gabinete")
 	await _cuadros(1)
-	_check(not _vivo(p2), "#236 otra pestaña libera la anterior")
+	var pg := _panel(dia)
+	_check(_vivo(p2) and not (p2 as Control).visible and pg != null and not is_same(pg, p2), "FPS: otra pestaña deja Congreso guardado y oculto")
+	dia._abrir_panel("nacion")
+	await _cuadros(1)
+	var pn0 := _panel(dia)
 	dia._abrir_panel("comite")
 	await _cuadros(1)
 	var pc := _panel(dia)
+	_check(pc != null and _vivo(p2) and _vivo(pg) and _vivo(pn0), "FPS: abrir el Comité no bota los tres guardados")
+	dia._abrir_panel("congreso")
+	await _cuadros(1)
+	_check(is_same(_panel(dia), p2) and not _vivo(pc), "FPS: volver a Congreso sin cambios, tras Gabinete, Nación y Comité, reutiliza el panel y libera el Comité")
+	dia._abrir_panel("gabinete")
+	await _cuadros(1)
+	_check(is_same(_panel(dia), pg) and not (p2 as Control).visible, "FPS: volver a Gabinete sin cambios lo reutiliza")
+	_check(CachePanel.guardados(dia).size() == 3, "FPS: a lo más tres paneles guardados (%d)" % CachePanel.guardados(dia).size())
+	dia._abrir_panel("comite")
+	await _cuadros(1)
+	pc = _panel(dia)
 	dia._abrir_panel("mapa")
 	await _cuadros(1)
 	_check(not _vivo(pc), "#236 el Comité (vista 3D) se libera al ir al Mapa, como antes")
+	_check(_vivo(p2) and _vivo(pg) and _vivo(pn0) and not dia._zona_panel.visible, "FPS: en el Mapa los tres guardados siguen ocultos")
+	dia._on_carta(0)
+	dia._jugar()
+	await _cuadros(2)
+	dia._abrir_panel("gabinete")
+	await _cuadros(1)
+	_check(not _vivo(p2) and not _vivo(pn0) and not _vivo(pg), "FPS: tras una acción los guardados viejos se liberan y no ocupan memoria")
+	_check(_panel(dia) != null and CachePanel.guardados(dia).size() == 1, "FPS: tras una acción Gabinete se rehace con el estado nuevo")
 	dia._abrir_panel("nacion")
 	await _cuadros(1)
 	var pn := _panel(dia)

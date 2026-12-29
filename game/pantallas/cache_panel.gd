@@ -9,8 +9,13 @@ extends RefCounted
 ## cualquier acción mueve: entradas del guardado, registro de acciones, semana, día, etapa, movimientos, mano e indicadores.
 ## Toda acción del jugador queda en `entradas` (guardado por eventos), así que tras cualquier acción el panel se rehace igual que antes.
 ##
-## Al ir al Mapa el panel no se libera: queda oculto (lo que tiene _process se detiene solo) por si se vuelve a él. El Comité
-## no se guarda así (su vista 3D es pesada); se libera como siempre.
+## FPS (29-dic-2026, docs/DECISIONES.md §FPS-paneles): se guardan hasta tres paneles armados a la vez, Congreso, Gabinete y Nación,
+## ocultos en la zona de paneles mientras se mira otro (antes solo uno: pasar de Congreso a Gabinete botaba Congreso y volver
+## costaba armarlo entero, ~300 ms). Lo oculto no se dibuja y lo que tiene _process se detiene solo (ProcesoVisible, #228); no se
+## pausa el nodo, porque un tween de entrada pausado a la mitad quedaría sin terminar (tests/test_animaciones_completas.gd). Un
+## panel guardado cuya huella ya no calza no se volverá a usar: se libera al pasar a otro, para no ocupar memoria de balde
+## (Congreso ~18 MB, Gabinete ~7,5 y Nación ~5,4). El Comité no se guarda así (su vista 3D es pesada); se libera como siempre,
+## igual que cualquier hoja abierta encima de un panel.
 
 const META := "huella_panel"
 const GUARDAR_OCULTO := ["congreso", "gabinete", "nacion"]
@@ -25,27 +30,39 @@ static func huella(d: PantallaDia, cual: String) -> int:
 			e.indicadores.hash(), e.semilla].hash()
 
 
-static func _vigente(d: PantallaDia) -> Control:
-	## El único panel armado que sigue en la zona (o null).
-	var vivos := d._zona_panel.get_children().filter(func(h: Node) -> bool: return not h.is_queued_for_deletion())
-	return vivos[0] if vivos.size() == 1 and (vivos[0] as Node).has_meta(META) else null
+static func _vivos(d: PantallaDia) -> Array:
+	return d._zona_panel.get_children().filter(func(h: Node) -> bool: return not h.is_queued_for_deletion())
 
 
-static func reusar(d: PantallaDia, cual: String) -> bool:
-	## true si el panel que hay sirve tal cual: para el Mapa, si se puede dejar oculto; para otro panel, si su huella es igual.
-	## Con false, quien llama libera la zona y arma el panel de nuevo.
-	var p := _vigente(d)
-	if p == null:
-		return false
-	if cual == "mapa":
-		if not GUARDAR_OCULTO.has(String(p.get_meta("panel", ""))):
-			return false
-		# oculto: lo que tiene _process se detiene solo (ProcesoVisible, #228); no se pausa el nodo, porque un tween de entrada
-		# pausado a la mitad quedaría sin terminar (tests/test_animaciones_completas.gd)
-		return true
-	if String(p.get_meta("panel", "")) != cual or int(p.get_meta(META)) != huella(d, cual):
-		return false
-	return true  # la entrada la pone PantallaDia._abrir_panel (parte entera aunque haya quedado a medio fundir)
+static func guardados(d: PantallaDia) -> Array:
+	## Los paneles armados que siguen en la zona (el visible y los ocultos).
+	return _vivos(d).filter(func(h: Node) -> bool: return h.has_meta(META))
+
+
+static func vigente(d: PantallaDia) -> Control:
+	## El panel que se ve (o null).
+	for h: Node in _vivos(d):
+		if h.has_meta(META) and (h as Control).visible:
+			return h
+	return null
+
+
+static func ordenar(d: PantallaDia, cual: String) -> Control:
+	## Deja la zona lista para abrir `cual`: devuelve el panel guardado que sirve tal cual (a la vista) o null si hay que armarlo.
+	## Los demás de Congreso, Gabinete y Nación cuya huella sigue vigente quedan ocultos; todo lo demás se libera (el Comité,
+	## Internos y otras pestañas de Gestión que no son la guardada, las hojas abiertas encima, los guardados ya viejos).
+	var sirve: Control = null
+	for h: Node in _vivos(d):
+		var nombre := String(h.get_meta("panel", ""))
+		var vigente_aun := h.has_meta(META) and int(h.get_meta(META)) == huella(d, nombre)
+		if nombre == cual and vigente_aun and sirve == null:
+			sirve = h
+			(h as Control).visible = true
+		elif GUARDAR_OCULTO.has(nombre) and vigente_aun and nombre != cual:
+			(h as Control).visible = false
+		else:
+			h.queue_free()
+	return sirve
 
 
 static func marcar(d: PantallaDia, cual: String, panel: Control) -> void:
