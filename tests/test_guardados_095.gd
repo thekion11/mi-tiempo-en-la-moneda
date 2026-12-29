@@ -8,7 +8,8 @@ extends SceneTree
 ## 2) el original queda copiado tal cual en guardado_version_anterior.json y el guardado nuevo es del formato vigente;
 ## 3) el guardado migrado se vuelve a abrir como uno normal (sin otro aviso) y da exactamente la misma partida;
 ## 4) el aviso dice lo que se conservó y lo que cambió, en español y en inglés;
-## 5) la deducción del resultado original de cada elección (segunda vuelta, electo, sin dato).
+## 5) la deducción del resultado original de cada elección (segunda vuelta, electo, derrota, sin dato);
+## 6) EleccionFijada conserva también la derrota; 7) una carrera sintética que perdió y siguió en la oposición sigue perdida.
 ## Uso: godot --headless --path . -s tests/test_guardados_095.gd
 
 const DIR := "res://tests/fixtures/guardados_095/"
@@ -132,6 +133,61 @@ func _deduccion() -> void:
 	_check(Partida._elecciones_originales([el] + c.call(4) + [el] + c.call(1), 4) == {0: "balotaje", 5: "electo"}, "segunda vuelta y luego electo")
 	_check(Partida._elecciones_originales([el] + c.call(4) + [el], 4) == {0: "balotaje"}, "segunda vuelta perdida o recién votada: solo la primera se fija")
 	_check(Partida._elecciones_originales(gob + [{"tipo": "continuar"}] + c.call(9) + [el] + c.call(9), 4) == {0: "electo", 21: "electo"}, "dos campañas separadas por «continuar»")
+	# revisión del 29-dic: derrota, acciones que en 0.9.5 solo existían gobernando y la segunda vuelta en curso
+	var cont := {"tipo": "continuar"}
+	_check(Partida._elecciones_originales([el, cont] + c.call(3), 4) == {0: "derrota"}, "votar y «continuar» sin cierres = derrota (sigue en la oposición)")
+	_check(Partida._elecciones_originales([el] + c.call(4) + [el, cont], 4) == {0: "balotaje", 5: "derrota"}, "segunda vuelta perdida y «continuar» = derrota")
+	for t in ["adp", "bala", "presupuesto", "ley_presupuestos"]:
+		_check(Partida._elecciones_originales([el, {"tipo": t}], 4) == {0: "electo"}, "«%s» (solo gobernando en 0.9.5) = electo" % t)
+	_check(Partida._elecciones_originales([el, {"tipo": "camp"}] + c.call(2), 4) == {0: "balotaje"}, "«camp» tras votar = segunda vuelta en curso")
+
+
+func _fijar() -> void:
+	## 6) EleccionFijada: la derrota también se conserva; sin `fijar` no cambia nada.
+	_check(EleccionFijada.resolver("derrota", 1, true, false) == [false, false, true], "fijar derrota sobre un triunfo nuevo")
+	_check(EleccionFijada.resolver("derrota", 2, true, false) == [false, false, true], "fijar derrota en segunda vuelta")
+	_check(EleccionFijada.resolver("derrota", 1, false, true) == [false, false, true], "fijar derrota sobre una segunda vuelta nueva")
+	_check(EleccionFijada.resolver("derrota", 1, false, false) == [false, false, false], "derrota que igual salió: no se marca")
+	_check(EleccionFijada.resolver("electo", 1, false, false) == [true, false, true], "fijar electo")
+	_check(EleccionFijada.resolver("balotaje", 2, false, false) == [false, false, false], "balotaje en segunda vuelta no aplica")
+	_check(EleccionFijada.resolver("", 1, true, false) == [true, false, false], "sin fijar: lo votado")
+	_check(EleccionFijada.nota({"fijada": true}) == EleccionFijada.NOTA and EleccionFijada.nota({}) == "", "nota del hito")
+	TranslationServer.set_locale("en")
+	_check(TranslationServer.translate(EleccionFijada.NOTA) == "(result kept from your previous version)", "nota del hito en inglés")
+	TranslationServer.set_locale("es")
+
+
+func _derrota_sintetica() -> void:
+	## 7) Una carrera de 0.9.5 que perdió y siguió en la oposición: el guardado A con la elección como derrota (entrada «continuar»
+	## inmediata). Con los datos nuevos esa elección se gana; al migrar debe seguir perdida (sin semanas de oposición jugadas como gobierno).
+	var g: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DIR + "A_rapida_gobierno30.json"))
+	var ents: Array = g["entradas"]
+	var iv := -1
+	for i in range(ents.size()):
+		if String(ents[i]["tipo"]) == "eleccion":
+			iv = i
+			break
+	_check(iv >= 0, "A debe tener una elección")
+	if iv < 0:
+		return
+	g["entradas"] = ents.slice(0, iv + 1) + [{"tipo": "continuar", "fecha": true}]
+	_check(Partida._elecciones_originales(g["entradas"], 4) == {iv: "derrota"}, "la deducción da derrota en el guardado sintético")
+	var datos := Datos.cargar_todo()
+	var r := Partida.migrar(datos, g)
+	_check(not r.is_empty(), "el guardado sintético debe migrar")
+	if r.is_empty():
+		return
+	var m: MotorTurno = r["motor"]
+	_check(m.estado.etapa != "gobierno" and int(r["fijadas"]) == 1, "la derrota se conserva: no gobierna (etapa %s, fijadas %d)" % [m.estado.etapa, int(r["fijadas"])])
+	var fj := ""
+	for e in m.estado.entradas:
+		fj = String(e.get("fijar", fj)) if String(e["tipo"]) == "eleccion" else fj
+	_check(fj == "derrota", "la entrada guarda fijar = derrota (%s)" % fj)
+	var nota := ""
+	for h in m.mandato.hitos(100):
+		nota = String(h["nota"]) if String(h["nota"]) != "" else nota
+	_check(nota == EleccionFijada.NOTA, "el hito de la elección lleva la nota del resultado conservado")
+	m.cerrar()
 
 
 func _correr() -> void:
@@ -141,6 +197,8 @@ func _correr() -> void:
 			respaldo[a] = FileAccess.get_file_as_bytes("user://" + a)
 	TranslationServer.set_locale("es")
 	_deduccion()
+	_fijar()
+	_derrota_sintetica()
 	_avisos()
 	for nombre in CASOS:
 		await _caso(nombre, CASOS[nombre])

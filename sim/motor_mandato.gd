@@ -109,7 +109,7 @@ func finalizar(motivo: String) -> void:
 
 
 func hitos(maximo: int = 8) -> Array[Dictionary]:
-	## Resumen de sesión: hitos del registro de acciones (solo lectura): [{turno, texto}] en orden cronológico, los más recientes si hay muchos.
+	## Resumen de sesión: hitos del registro de acciones (solo lectura): [{turno, texto, nota}] en orden cronológico, los más recientes si hay muchos.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var res: Array[Dictionary] = []
 	var primera_ley := false
@@ -132,7 +132,7 @@ func hitos(maximo: int = 8) -> Array[Dictionary]:
 			"meta":
 				texto = "Cumpliste una meta interna."
 		if texto != "":
-			res.append({"turno": int(a["turno"]), "texto": texto})
+			res.append({"turno": int(a["turno"]), "texto": texto, "nota": EleccionFijada.nota(d)})  # nota: §R9b, resultado conservado
 	return res.slice(maxi(0, res.size() - maximo)) if res.size() > maximo else res
 
 
@@ -354,8 +354,7 @@ func mult_gobierno(clave: String) -> float:
 
 func resolver_eleccion(fijar: String = "") -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
-	## Vota (1ª vuelta: gana quien supera el umbral; si no, 2ª vuelta tras semanas_balotaje); `fijar` («electo»/«balotaje», §R9b) impone ese resultado
-	## solo en un guardado migrado de otra versión de los datos: se vota igual (mismo azar, mismo Congreso) y queda el resultado que tenía.
+	## Vota (1ª vuelta: gana quien supera el umbral; si no, 2ª vuelta tras semanas_balotaje); `fijar` (§R9b, ver EleccionFijada) conserva el de un guardado migrado.
 	var h: Dictionary = _m.catalogo_leyes["hemiciclo"]
 	var umbral := float(h["umbral_victoria_presidencial"]) + float(nivel()["umbral_delta"])
 	if _m.estado.ronda_electoral == 2:  # segunda vuelta: mayoría simple entre dos (revisión 16-dic, C1)
@@ -384,7 +383,8 @@ func resolver_eleccion(fijar: String = "") -> Dictionary:
 	detalle["voto_final"] = voto_final
 	detalle["voto_duro_nacional"] = minf(_m.piso.nacional(), voto_final)  # núcleo duro: el piso nacional; el resto del voto es blando
 	detalle["voto_blando_nacional"] = voto_final - float(detalle["voto_duro_nacional"])
-	detalle["umbral"] = umbral; detalle["ronda"] = ronda
+	detalle["umbral"] = umbral
+	detalle["ronda"] = ronda
 	if _m.mod.nemesis.rival_eleccion() != "":
 		detalle["rival_nemesis"] = efecto_nemesis  # para la pantalla: cuánto pesó tu rival con nombre
 	_m.estado.ultima_eleccion = detalle  # solo salida para la pantalla de la elección
@@ -394,11 +394,11 @@ func resolver_eleccion(fijar: String = "") -> Dictionary:
 			detalle["congreso"] = cong
 			detalle["fondos_partido"] = _m.mod.partido.cobrar_fondos(cong)  # aporte estatal por voto (§EB)
 	var balotaje := ronda == 1 and not electo and voto_final >= float(h["umbral_pasa_balotaje"])
-	if fijar == "electo" or (fijar == "balotaje" and ronda == 1):  # §R9b: el guardado viejo ganó (o fue a 2ª vuelta) y eso se respeta
-		detalle["fijada"] = electo != (fijar == "electo") or balotaje != (fijar == "balotaje"); electo = fijar == "electo"; balotaje = not electo
-	_m.estado.registrar_accion("eleccion_presidencial", {"voto_final": voto_final, "umbral": umbral, "electo": electo,
-			"ronda": ronda, "balotaje": balotaje, "promesas_registradas": _m.estado.promesas_campana.size()})
-	_m.estado.registrar_entrada("eleccion", {"fijar": fijar} if bool(detalle.get("fijada", false)) else {})
+	var fj := EleccionFijada.resolver(fijar, ronda, electo, balotaje)  # §R9b: [electo, balotaje, fijada]; sin `fijar`, lo votado
+	electo = bool(fj[0])
+	balotaje = bool(fj[1])
+	EleccionFijada.registrar(_m.estado, fijar, bool(fj[2]), {"voto_final": voto_final, "umbral": umbral, "electo": electo, "ronda": ronda,
+			"balotaje": balotaje, "promesas_registradas": _m.estado.promesas_campana.size()})
 	if balotaje:
 		_m.estado.ronda_electoral = 2
 	elif electo:

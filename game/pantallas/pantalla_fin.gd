@@ -248,7 +248,8 @@ func _ready() -> void:
 	if not hitos.is_empty():
 		lista.add_child(FilasUI.titulo("Hitos de tu mandato"))
 		for h in hitos:
-			lista.add_child(Tema.etiqueta(tr("· Semana %d: %s") % [int(h["turno"]), Idioma.t(String(h["texto"]))], 12, Tema.TEXTO))
+			var nota := " " + Idioma.t(String(h["nota"])) if String(h.get("nota", "")) != "" else ""  # §R9b: resultado conservado al migrar
+			lista.add_child(Tema.etiqueta(tr("· Semana %d: %s") % [int(h["turno"]), Idioma.t(String(h["texto"])) + nota], 12, Tema.TEXTO))
 	var actores := motor.eventos.relaciones_actores()
 	if not actores.is_empty():
 		lista.add_child(FilasUI.titulo("Tu relación con los actores"))

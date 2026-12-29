@@ -21127,3 +21127,7 @@ msgstr "%d of your %d decisions no longer apply with the new content and were le
 #: game/componentes/migracion_guardado.gd
 msgid "Tu archivo anterior quedó guardado aparte."
 msgstr "Your previous file was saved separately."
+
+#: sim/eleccion_fijada.gd
+msgid "(resultado conservado de tu versión anterior)"
+msgstr "(result kept from your previous version)"

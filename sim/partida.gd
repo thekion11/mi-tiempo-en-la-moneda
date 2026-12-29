@@ -2,7 +2,7 @@ class_name Partida
 extends RefCounted
 ## Fachada: crea una partida lista para jugar y la reproduce desde un guardado por eventos.
 
-const _SOLO_GOBIERNO := ["meta", "sector", "errores", "acelerar", "presentar", "reingresar"]  # entradas que el motor solo acepta gobernando (§R9b)
+const _SOLO_GOBIERNO := ["meta", "sector", "errores", "acelerar", "presentar", "reingresar", "adp", "bala", "presupuesto", "ley_presupuestos"]  # entradas que el motor solo acepta gobernando (§R9b)
 
 
 static func armar(datos_juego: Dictionary, semilla: int, compartir_leyes := false, escenario: Variant = null) -> MotorTurno:
@@ -131,9 +131,11 @@ static func _terminar_reproduccion(motor: MotorTurno) -> void:
 
 static func _elecciones_originales(entradas: Array, semanas_balotaje: int) -> Dictionary:
 	## §R9b: resultado que tuvo cada elección presidencial en la versión que hizo el guardado, deducido de lo que el jugador hizo después:
-	## {índice de la entrada: "electo" | "balotaje"}. Otra votación en la misma campaña (antes de un «continuar») = segunda vuelta; una
-	## acción que solo existe gobernando (meta, sector, errores, acelerar, presentar, reingresar), más cierres que las semanas de la segunda
-	## vuelta o un cierre tras la segunda vuelta = electo. Si no se puede saber (se guardó justo al votar), esa elección no se fija.
+	## {índice de la entrada: "electo" | "balotaje" | "derrota"}. Otra votación en la misma campaña (antes de un «continuar») o una acción
+	## de campaña («camp», en 0.9.5 solo en la etapa de campaña) después de votar = segunda vuelta; una acción que en 0.9.5 solo existía
+	## gobernando (_SOLO_GOBIERNO), más cierres que las semanas de la segunda vuelta o un cierre tras la segunda vuelta = electo; un
+	## «continuar» sin ningún cierre después de votar = derrota (la carrera siguió en la oposición). Si no se puede saber (se guardó justo
+	## al votar), esa elección no se fija.
 	var res := {}
 	var votos: Array[int] = []  # elecciones de la campaña en curso
 	for i in range(entradas.size() + 1):
@@ -146,12 +148,18 @@ static func _elecciones_originales(entradas: Array, semanas_balotaje: int) -> Di
 			var ultima := votos[-1]
 			var cierres := 0
 			var gobierna := false
+			var campana := false
 			for j in range(ultima + 1, i):
 				var t := String(entradas[j]["tipo"])
 				cierres += 1 if t == "cerrar" else 0
 				gobierna = gobierna or t in _SOLO_GOBIERNO
+				campana = campana or t == "camp"
 			if gobierna or cierres > semanas_balotaje or (votos.size() > 1 and cierres > 0):
 				res[ultima] = "electo"
+			elif campana and votos.size() == 1:
+				res[ultima] = "balotaje"  # se guardó en plena segunda vuelta, antes de votarla
+			elif cierres == 0 and i < entradas.size():
+				res[ultima] = "derrota"  # un «continuar» de verdad (no el fin del guardado) justo tras votar
 			votos.clear()
 	return res
 
