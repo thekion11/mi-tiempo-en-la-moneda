@@ -221,7 +221,7 @@ func _opciones(d: Dictionary) -> void:
 				_check(absf(_region(m) - antes - float(p["ap"] if bool(r["bien"]) else p["ap_mal"])) < 0.06, "%s/%d mueve la región lo que dijo (%.2f)" % [id, k, _region(m) - antes])
 				_check(String(im.decidir(k).get("razon", "")) == "imprevisto_cerrado", "%s/%d se responde una vez" % [id, k])
 	_forzar(m, "vasijas")
-	m.estado.indicadores["fiscal"] = 0.1
+	m.estado.indicadores["fiscal"] = 0.0
 	_check(String(im.decidir(1).get("razon", "")) == "fiscal_insuficiente" and bool(im.prever(0)["puede"]), "sin caja se puede esperar")
 	m.estado.internos_actual = 9
 	_check(String(m.acelerar_proyecto(0).get("razon", "")) == "obra_detenida" and m.estado.internos_actual == 9, "una obra detenida no se acelera ni se cobra")
