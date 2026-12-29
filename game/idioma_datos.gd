@@ -29,6 +29,7 @@ static func cargar(idioma: String) -> void:
 	var huecos := TraduccionPlantillas.new()
 	huecos.locale = idioma
 	_huecos[idioma] = huecos
+	TextosSim.agregar_a(huecos, idioma)  # frases que sim/ arma con nombres y cifras (game/textos_sim.gd): antes que las plantillas de data/
 	var plantillas: Dictionary = {}
 	for nombre in DirAccess.get_files_at(RAIZ + idioma):
 		if not nombre.ends_with(".json") or nombre.begins_with("_"):
