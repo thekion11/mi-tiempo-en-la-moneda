@@ -1084,6 +1084,23 @@
 
 - `static errores(e: Dictionary, datos: Dictionary, out: Array[String]) -> void` — Errores de las ramas del escenario `e` (ver la cabecera), agregados a `out`.
 
+## `EstacionesIdentidad` (`sim/estaciones_identidad.gd`)
+
+- `cfg() -> Dictionary` — data/estaciones_identidad.json, dentro de leyes ({} si no existe: el módulo queda apagado).
+- `estado() -> Dictionary` — Estado del módulo (solo lectura; {} si todavía no hay).
+- `elegido(lin: String, i: int) -> Dictionary` — Lo elegido para esa estación: {m: id del mural, c: id del comercio, a: id del acceso}; sin la clave, lo de siempre.
+- `de_estacion(lin: String, i: int) -> Dictionary` — Todo lo que se ve en esa estación: {i, nombre, abierta, mural, comercio, acceso (ids; "" si no tiene), marca: id del imprevisto que dejó
+- `de_linea(lin: String) -> Array[Dictionary]` — de_estacion() de cada estación de la línea, en orden.
+- `opcion(parte: String, id: String) -> Dictionary` — La ficha de esa opción (mural «barrio», comercio «cafe»…); {} si no existe.
+- `aporta(lin: String) -> Dictionary` — Lo que suman las estaciones abiertas a la semana de esa línea: {atrae: parte de viajes de más, ingreso, ap}. Lo lee RedMetro.
+- `amanecer() -> void` — Cada semana de gobierno: la región celebra las estaciones con identidad que acaban de abrir.
+- `al_anio(lin: String, parte: String, id: String) -> Dictionary` — Lo que deja esa opción en un año si toda la línea la tiene y ya funciona completa: {caja, ap: aprobación en la región, sin rendimiento}.
+- `pierde_al_anio(lin: String, i: int, parte: String, id: String) -> Dictionary` — Lo que deja de ganar la línea en un año, ya completa, si en esa estación cambias lo que hay por `id`: {caja, ap, atrae: parte de los viajes} (0 si no se pierde).
+- `faltan(lin: String, parte: String) -> Array[int]` — Estaciones de esa línea que todavía no tienen esa parte.
+- `prever(donde: String, que: String) -> Dictionary` — Lo que pasa si pones `que` («m:barrio») en `donde` («P1:2», o «P1»: todas las que no tienen esa parte): {puede, razon, caja (negativo),
+- `decidir(donde: String, que: String) -> Dictionary` — Pone esa parte en la estación (o en todas las que no la tienen): {ok, caja, ap, estaciones} o {ok: false, razon}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una decisión.
+
 ## `EstadoSimulacion` (`sim/estado_simulacion.gd`)
 
 - `configurar(p_semilla: int, p_dias_turno: int = 7, p_leyes: Dictionary = {}) -> void` — Deja el estado en blanco para una partida nueva con su semilla, días por turno y leyes.
@@ -2723,6 +2740,7 @@
 - `en_taller(id: String) -> int` — Vehículos de reserva en revisión después de usarlos en un día difícil: la línea sigue igual, pero no se puede contar con ellos.
 - `usar_reserva(id: String, n: int, semanas: int) -> void` — Se usaron `n` vehículos de reserva: pasan a revisión esas semanas (se suman a los que ya estaban).
 - `corriendo(id: String, idx: int, parte: float) -> int` — Vehículos en la calle para pasar cada `minutos[idx]`, sin la reserva.
+- `tamano(id: String) -> float` — Tamaño (0 a 1) que tendrá la línea completa y madura, con su frecuencia de hoy: con eso se multiplican la caja y la aprobación de sus estaciones.
 - `apertura(id: String) -> int` — Índice de la frecuencia con que la obra deja andando la línea: la de referencia o la primera más seguida que no se llena al madurar.
 - `calcular(id: String, idx: int, noche: bool, semanas: int) -> Dictionary` — La línea con esa frecuencia y horario, `semanas` después de abrir: {viajes, ocupacion, capacidad_hora, trenes, caja, aprobacion, clave}.
 - `nivel(oc: float) -> String` — Clave de cómo va la línea con esa ocupación: vacia, comoda, llena, apretada o saturada.

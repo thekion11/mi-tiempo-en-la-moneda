@@ -107,6 +107,7 @@ func _armar() -> void:
 	ver.pressed.connect(func() -> void:
 		_numeros.visible = not _numeros.visible
 		ver.text = "Guardar los números" if _numeros.visible else "Ver los números")
+	der.add_child(PanelLinea.boton_estaciones(motor, ln, avisar, func() -> void: al_cambiar.call(); _volver_a_hoy()))
 	der.add_child(ver)
 	der.add_child(_numeros)
 	der.add_child(Tema.etiqueta("Cifras ilustrativas del juego: no hay datos oficiales de líneas que no existen. Los viajes de noche y las horas de punta son promedios.", 10, Tema.GRIS_CLARO))

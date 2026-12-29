@@ -75,6 +75,7 @@ static func cartas(motor: MotorTurno, politica: String) -> void:
 	metro(motor)
 	dia_red(motor)
 	imprevisto(motor)
+	estaciones(motor)
 	var c := motor.mod.ciudadanos
 	for x in c.abiertas():
 		var id := String(x["id"])
@@ -106,6 +107,17 @@ static func metro(motor: MotorTurno) -> void:
 			mt.decidir("servicio", id, str(mejor * 2 + (1 if bool(s["n"]) else 0)))
 		elif (s["ped"] as Array).is_empty() and motor.estado.ind("fiscal") > reserva + 10.0:
 			mt.decidir("trenes", id, "1")
+
+
+static func estaciones(motor: MotorTurno) -> void:
+	## Con caja de sobra, pone en todas las estaciones de una línea un mural, un comercio y buen acceso, de a uno por semana.
+	if motor.estado.ind("fiscal") < 32.0:
+		return
+	for ln in motor.estado.lineas_jugador:
+		for que in ["m:barrio", "a:completo", "c:cafe"]:
+			if motor.mod.estaciones.faltan(String(ln["id"]), que.left(1)).size() > 0:
+				motor.mod.estaciones.decidir(String(ln["id"]), que)
+				return
 
 
 static func imprevisto(motor: MotorTurno) -> void:

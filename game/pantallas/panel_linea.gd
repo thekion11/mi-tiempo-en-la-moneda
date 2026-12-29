@@ -165,6 +165,18 @@ static func cargas(motor: MotorTurno, ln: Dictionary, prueba: Dictionary = {}) -
 	return res
 
 
+static func boton_estaciones(motor: MotorTurno, ln: Dictionary, avisar: Callable, al_cambiar: Callable) -> Button:
+	## Lleva a darles carácter a las estaciones de la línea; se abre sobre esta ficha.
+	var b := PantallaRed.boton_borde("Mural, comercio y acceso")
+	b.name = "Identidad"
+	b.pressed.connect(func() -> void:
+		var n: Node = b
+		while n.get_parent() != null and String(n.name) != "PanelLinea":
+			n = n.get_parent()
+		n.add_child(PanelEstaciones.crear(motor, ln, avisar, al_cambiar)))
+	return b
+
+
 static func marcas(motor: MotorTurno, ln: Dictionary) -> Dictionary:
 	## Lo que cada estación conservó de los imprevistos de su obra: {nombre: texto traducido}.
 	var res := {}
