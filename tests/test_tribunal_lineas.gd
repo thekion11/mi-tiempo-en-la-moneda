@@ -38,7 +38,12 @@ func _lineas(datos: Dictionary) -> void:
 		if ev.is_empty():
 			continue
 		var dias := int(o["dias_totales"])
+		o["dias_avanzados"] = ceili(0.4 * dias)  # recién entrada a una etapa: con más días por delante vuelve a la anterior
+		o["fase"] = MotorObras.fase_de(o)
 		_check(bool(m.eventos.decidir(String(ev["id"]), 0)["ok"]) and int(o["dias_totales"]) == dias + int(amb["opciones"][0]["obra_dias"]), "esperar el fallo atrasa esa línea")
+		_check(int(o["fase"]) == MotorObras.fase_de(o), "y la etapa se cuenta con los días nuevos")
+		o["dias_avanzados"] = ceili(0.4 * int(o["dias_totales"]))
+		o["fase"] = MotorObras.fase_de(o)
 		m.mod.nom.eventos_semana()
 		var avisos: Array = []
 		for _i in int(amb["opciones"][0]["fallo"]["semanas"]):
@@ -51,6 +56,7 @@ func _lineas(datos: Dictionary) -> void:
 			var acoge := int(o["dias_totales"]) > dias + int(amb["opciones"][0]["obra_dias"])
 			_check(acoge == (String(avisos[0]["titulo"]) == String(amb["opciones"][0]["fallo"]["acoge"]["titulo"])), "dice lo que pasó con la obra")
 			vistos[acoge] = true
+			_check(int(o["fase"]) == MotorObras.fase_de(o), "también después del fallo")
 		_check(not InstitucionesNuevas.espera_fallo(m.mod.nom), "no queda otro fallo esperando")
 	_check(vistos.size() == 2, "a veces te da la razón y a veces acoge parte")
 
