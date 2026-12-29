@@ -20,15 +20,15 @@ static func linea(v: CarreraVida, datos: Dictionary, k: String, a: String, b: St
 			var reencuentro := CarreraLiceoUI.reencuentro(v, a)  # §R24: el rival del centro de estudiantes vuelve
 			return CarreraTextos.tr_f("Apareció tu rival de generación: %s, de %s.", [a, CarreraTextos.partido(datos, b)]) + ("" if reencuentro == "" else " " + reencuentro)
 		"duelo_gana":
-			return CarreraTextos.tr_f("Le ganaste a %s en la elección por la %s.", [a, CarreraTextos.nombre_cargo(v, b).to_lower()])
+			return CarreraTextos.tr_f("Le ganaste a %s en la elección por la %s.", [a, CarreraTextos.cargo_frase(v, b)])
 		"duelo_pierde":
-			return CarreraTextos.tr_f("%s te ganó en la elección por la %s.", [a, CarreraTextos.nombre_cargo(v, b).to_lower()])
+			return CarreraTextos.tr_f("%s te ganó en la elección por la %s.", [a, CarreraTextos.cargo_frase(v, b)])
 		"primaria_gana":
-			return CarreraTextos.tr_f("Ganaste la primaria de tu partido para la %s con %s.", [CarreraTextos.nombre_cargo(v, a).to_lower(), CarreraTextos.votos(float(b))])
+			return CarreraTextos.tr_f("Ganaste la primaria de tu partido para la %s con %s.", [CarreraTextos.cargo_frase(v, a), CarreraTextos.votos(float(b))])
 		"primaria_pierde":
-			return CarreraTextos.tr_f("Perdiste la primaria de tu partido para la %s con %s.", [CarreraTextos.nombre_cargo(v, a).to_lower(), CarreraTextos.votos(float(b))])
+			return CarreraTextos.tr_f("Perdiste la primaria de tu partido para la %s con %s.", [CarreraTextos.cargo_frase(v, a), CarreraTextos.votos(float(b))])
 		"segunda_vuelta":
-			return CarreraTextos.tr_f("Pasaste a segunda vuelta por la %s con %s en la primera.", [CarreraTextos.nombre_cargo(v, a).to_lower(), CarreraTextos.votos(float(b))])
+			return CarreraTextos.tr_f("Pasaste a segunda vuelta por la %s con %s en la primera.", [CarreraTextos.cargo_frase(v, a), CarreraTextos.votos(float(b))])
 		"ley_propia":
 			return CarreraTextos.tr_f("Tu moción en la comisión de %s se convirtió en ley.", [CarreraTextos.comision(v, a)]) if a != "" else Idioma.t("Tu moción se convirtió en ley.")
 		"obra":
@@ -40,7 +40,7 @@ static func linea(v: CarreraVida, datos: Dictionary, k: String, a: String, b: St
 		"voto":
 			return CarreraTextos.tr_f("Votaste %s: %s.", [CarreraTextos.voto_txt(b).to_lower(), CarreraTextos.ley_nombre(v, a)])
 		"renuncia_cargo":
-			return CarreraTextos.tr_f("Renunciaste a la %s.", [CarreraTextos.nombre_cargo(v, a).to_lower()])
+			return CarreraTextos.tr_f("Renunciaste a la %s.", [CarreraTextos.cargo_frase(v, a)])
 		"moneda_asume":  # §R23
 			return Idioma.t("Asumiste la Presidencia de la República.")
 		"moneda_sale":
@@ -64,7 +64,7 @@ static func resumen(v: CarreraVida, datos: Dictionary) -> Array[String]:
 	l.append(CarreraTextos.tr_f("%d años, en %s.", [v.edad(), CarreraTextos.region(datos, v.region())]))
 	var titulos: Array = (v.st["titulos"] as Array).map(func(t: Dictionary) -> String: return CarreraTextos.nombre_carrera(v, String(t["carrera"])))
 	l.append(CarreraTextos.tr_f("Títulos: %s.", [", ".join(titulos) if not titulos.is_empty() else Idioma.t("ninguno")]))
-	var cargos: Array = (v.st["cargos"] as Array).map(func(c: Dictionary) -> String: return CarreraTextos.nombre_cargo(v, String(c["cargo"])).to_lower())
+	var cargos: Array = (v.st["cargos"] as Array).map(func(c: Dictionary) -> String: return CarreraTextos.cargo_frase(v, String(c["cargo"])))
 	l.append(CarreraTextos.tr_f("Cargos: %s.", [", ".join(cargos) if not cargos.is_empty() else Idioma.t("ninguno todavía")]))
 	l.append(CarreraTextos.tr_f("Leyes propias: %d · obras inauguradas: %d · votos en sala: %d.", [(v.st["leyes"] as Array).size(), (v.st["obras"] as Array).size(), (v.st["votos"] as Array).size()]))
 	l.append(CarreraTextos.tr_f("Contactos: %d · decisiones difíciles: %d.", [(v.st["contactos"] as Array).size(), (v.st["vistos"] as Array).size()]))

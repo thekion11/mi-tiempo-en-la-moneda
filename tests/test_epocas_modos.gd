@@ -2,7 +2,7 @@ extends SceneTree
 ## Modos de época (§FD; docs/EPOCAS.md «Modos»; dueño, 22-dic-2026: «14 si pero uno decide, asi puedes ganarle al presidente real de la
 ## epoca y cambiar la historia o poder usar personajes reales muertos y poder vivir su historia y quizas cambiarla»). Comprueba:
 ## «Jugar como» Aylwin (1990) empieza en el gobierno, en su partido y con su nombre a la vista; un gobernante sin nombre utilizable (2000)
-## sale como «la figura de la época» y su nombre real nunca aparece; «Enfrentar al presidente real» (1990) empieza en la campaña con
+## sale como «quien gobernaba en esa época» y su nombre real nunca aparece; «Enfrentar al presidente real» (1990) empieza en la campaña con
 ## Aylwin como rival de los debates y los bots llegan a la elección; guardado e instantánea iguales; los campos `jugador`, `rival` e
 ## `historia_siguiente` inválidos se rechazan en GDScript y en Python (y la ficha es la misma en los dos); los logros «Cambiaste la
 ## historia» y «Mejor que el original» solo se dan en su modo; «Cambiar la historia» en la pantalla final; la hoja «Jugar» y la
@@ -370,7 +370,7 @@ func _ui(datos: Dictionary, esc: Dictionary, inf: Dictionary) -> void:
 	HojaInicio.abrir(host2, esc2, func(_c: Dictionary) -> void: pass, EpocaModos.info(datos, p, GOB_2000, esc2))
 	await _cuadros(2)
 	var b2 := host2.find_children("Modo_jugar_como", "Button", true, false)
-	_check(not b2.is_empty() and (b2[0] as Button).text == "Jugar con la figura de la época", "2000: «Jugar con la figura de la época»")
+	_check(not b2.is_empty() and (b2[0] as Button).text == "Jugar en el papel de quien gobernaba", "2000: «Jugar en el papel de quien gobernaba»")
 	for n in host2.find_children("*", "Control", true, false):
 		if (n is Label or n is Button) and not _sin_vetados(String(n.get("text"))):
 			_check(false, "2000: la hoja no muestra un nombre no utilizable: «%s»" % String(n.get("text")))

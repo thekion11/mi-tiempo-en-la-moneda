@@ -79,7 +79,7 @@ static func ocupacion(v: CarreraVida) -> String:
 			return t.substr(0, 1).to_upper() + t.substr(1)
 		return CarreraTextos.nombre_cargo(v, c)
 	if CarreraPolitica.en_campana(v):
-		return CarreraTextos.tr_f("En campaña por la %s", [CarreraTextos.nombre_cargo(v, String(v.st["candidatura"]["cargo"])).to_lower()])
+		return CarreraTextos.tr_f("En campaña por la %s", [CarreraTextos.cargo_frase(v, String(v.st["candidatura"]["cargo"]))])
 	if v.estudiando():
 		return CarreraTextos.tr_f("Estudias %s", [CarreraTextos.nombre_carrera(v, String(v.st["estudio"]["carrera"]))])
 	var w := String(v.st["trabajo"])

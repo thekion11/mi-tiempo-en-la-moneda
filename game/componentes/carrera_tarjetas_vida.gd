@@ -13,10 +13,10 @@ static func oferta(p: PantallaCarrera) -> Array:
 	var pres := CarreraGobierno.presidente_de(v, int(of["k"]))
 	var cargo := CarreraHistoria3.cargo_gobierno(v, String(of["cargo"]), String(of["cartera"]))
 	var hijos: Array = [CarreraTarjetas.titular("telefono", Idioma.t("Llamada de La Moneda"), CarreraTextos.tr_f("Te llama %s desde La Moneda", [String(pres["nombre"])]), Tema.ORO, CarreraCabecera.marco(CarreraCabecera.rostro(String(pres["nombre"]), 58, 2, "cara"), true))]
-	hijos.append(Tema.etiqueta(CarreraTextos.tr_f("Te ofrece la %s. Nombra y remueve ese cargo a su voluntad (art. 32 n.º 7 de la Constitución).", [cargo]), 13, Tema.TEXTO))
+	hijos.append(Tema.etiqueta(CarreraTextos.tr_f("Te ofrece la %s. Nombra y remueve a quien lo ocupa a su voluntad (art. 32 n.º 7 de la Constitución).", [cargo]), 13, Tema.TEXTO))
 	var deja: PackedStringArray = []
 	if String(v.st["cargo"]) != "" and String(v.st["cargo"]) != "subsecretario":
-		deja.append(CarreraTextos.tr_f("la %s", [CarreraTextos.nombre_cargo(v, String(v.st["cargo"])).to_lower()]))
+		deja.append(CarreraTextos.tr_f("la %s", [CarreraTextos.cargo_frase(v, String(v.st["cargo"]))]))
 	if String(v.st["trabajo"]) != "":
 		deja.append(Idioma.t("tu trabajo"))
 	if not deja.is_empty():

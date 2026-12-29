@@ -4565,7 +4565,7 @@ msgid "Tu nombre"
 msgstr "Your name"
 
 #: game/componentes/paso_personaje.gd:54
-msgid "Nombre en la papeleta"
+msgid "Nombre en la cédula"
 msgstr "Name on the ballot"
 
 #: game/componentes/paso_personaje.gd:67
@@ -6979,8 +6979,8 @@ msgid "perdido"
 msgstr "lost"
 
 #: game/componentes/seccion_plebiscito.gd:26
-msgid "Art. 128 y 129 CPR: el Presidente convoca a plebiscito cuando las Cámaras insisten por dos tercios en una reforma que él observó; aquí se simplifica a una reforma tuya en trámite o rechazada. Campaña y encuestas ilustrativas."
-msgstr "Arts. 128 and 129 of the Constitution: the President calls a referendum when both Chambers insist by two thirds on a reform he vetoed; here it's simplified to a reform of yours that's in progress or was rejected. Campaign and polls are illustrative."
+msgid "Art. 128 y 129 CPR: el Presidente convoca a plebiscito cuando las Cámaras insisten por dos tercios en una reforma que el Presidente observó; aquí se simplifica a una reforma tuya en trámite o rechazada. Campaña y encuestas ilustrativas."
+msgstr "Arts. 128 and 129 of the Constitution: the President calls a referendum when both Chambers insist by two thirds on a reform that the President vetoed; here it's simplified to a reform of yours that's in progress or was rejected. Campaign and polls are illustrative."
 
 #: game/componentes/seccion_plebiscito.gd:27
 msgid "La consulta ciudadana sobre una ley es ficticia: el Art. 15 CPR solo permite las votaciones que la Constitución prevé."
@@ -9906,10 +9906,6 @@ msgstr "Regions won: %d of %d · %d %% of the country"
 msgid "DERROTA"
 msgstr "DEFEAT"
 
-#: game/pantallas/pantalla_eleccion.gd:268
-msgid "ELECTO"
-msgstr "ELECTED"
-
 #: game/pantallas/pantalla_eleccion.gd:337
 msgid " Ganas en %d de %d regiones, donde vive el %d %% del país."
 msgstr " You win in %d of %d regions, home to %d %% of the country."
@@ -12677,7 +12673,7 @@ msgstr "Era modes"
 msgid "Jugar como %s"
 msgstr "Play as %s"
 
-msgid "Jugar con la figura de la época"
+msgid "Jugar en el papel de quien gobernaba"
 msgstr "Play as the ruler of the era"
 
 msgid "Empiezas en la primera semana de su gobierno, en su partido (%s). Sus decisiones ahora son tuyas: puedes cambiar la historia."
@@ -12698,7 +12694,7 @@ msgstr "Free play"
 msgid "Juegas como %s"
 msgstr "You play as %s"
 
-msgid "Juegas con la figura de la época"
+msgid "Juegas en el papel de quien gobernaba en esa época"
 msgstr "You play as the ruler of the era"
 
 msgid "Gobernaste como %s."
@@ -12731,7 +12727,7 @@ msgstr "Real history"
 msgid "- Juegas como: %s, en %s"
 msgstr "- You play as: %s, in %s"
 
-msgid "la figura de la época"
+msgid "quien gobernaba en esa época"
 msgstr "the ruler of the era"
 
 msgid "- Rival: %s (%s)"
@@ -12752,7 +12748,7 @@ msgstr "Win the election against the real president of the era, or reach La Mone
 msgid "Mejor que el original"
 msgstr "Better than the original"
 
-msgid "Termina un mandato jugando con la figura de la época con la aprobación que pide ganar en primera vuelta."
+msgid "Termina un mandato jugando en el papel de quien gobernaba en esa época, con la aprobación que pide ganar en primera vuelta."
 msgstr "Finish a term playing as the ruler of the era with the approval needed to win in the first round."
 
 msgid "Personaje histórico: lo que hagas es ficción. Cifras ilustrativas."
@@ -12761,7 +12757,7 @@ msgstr "Historical figure: what you do is fiction. Illustrative figures."
 msgid "Personaje del escenario: lo que hagas es ficción. Cifras ilustrativas."
 msgstr "Scenario character: what you do is fiction. Illustrative figures."
 
-msgid "Juegas con la figura de la época: su nombre ya está puesto. El resto de tu personaje lo eliges tú."
+msgid "Juegas en el papel de quien gobernaba en esa época: su nombre ya está puesto. El resto de tu personaje lo eliges tú."
 msgstr "You play as the ruler of the era: their name is already set. You choose the rest of your character."
 
 msgid "la candidatura que ganó la elección real"
@@ -15213,8 +15209,8 @@ msgid "Fuerza %d · duelos %d · ganaste %d."
 msgstr "Strength %d · showdowns %d · you won %d."
 
 #: game/componentes/carrera (fase 2)
-msgid "Hoy: %s."
-msgstr "Now: %s."
+msgid "Hoy ejerce la %s."
+msgstr "Now serves as %s."
 
 #: game/componentes/carrera (fase 2)
 msgid "Lo que arrastras de tu pasado te resta %s puntos en cada elección."
@@ -15230,7 +15226,7 @@ msgstr "You've lived in %s for %d years. Moving costs %s; you keep part of your 
 
 #: game/componentes/carrera (fase 2)
 msgid "Ejerces la %s."
-msgstr "You are %s."
+msgstr "You serve as %s."
 
 #: game/componentes/carrera (fase 2)
 msgid "%d diputados · %d senadores"
@@ -15797,8 +15793,8 @@ msgid "Sigues tu camino."
 msgstr "You go your own way."
 
 #: game/componentes/carrera (fase 3)
-msgid "Te ofrece la %s. Nombra y remueve ese cargo a su voluntad (art. 32 n.º 7 de la Constitución)."
-msgstr "They offer you the post of %s. The President appoints and removes it at will (art. 32 no. 7 of the Constitution)."
+msgid "Te ofrece la %s. Nombra y remueve a quien lo ocupa a su voluntad (art. 32 n.º 7 de la Constitución)."
+msgstr "They offer you the post of %s. The President appoints and removes whoever holds it at will (art. 32 no. 7 of the Constitution)."
 
 #: game/componentes/carrera (fase 3)
 msgid "Un tercio de los diputados te cita a la sala a responder por el Ministerio de %s (art. 52 n.º 1 letra b de la Constitución)."
@@ -21107,3 +21103,12 @@ msgstr "Phase %d of 5: %s · ~%s to go"
 #: game/componentes/carrera_historia3.gd:27
 msgid "cartera"
 msgstr "minister"
+
+#: game/componentes/carrera_tarjetas.gd:339
+msgid "Ganaste una %s"
+msgstr "You won a seat as %s"
+
+#: game/componentes/firma_ley.gd:60
+msgctxt "firma"
+msgid "Presidencia de la República"
+msgstr "President of the Republic"

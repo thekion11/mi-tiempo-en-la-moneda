@@ -127,7 +127,7 @@ static func _modos(esc: Dictionary, orig: Dictionary, cambiar: Dictionary, agreg
 	var j := EscenarioModos.jugador(esc)
 	if not j.is_empty():
 		var nom := EscenarioModos.nombre_en(esc)
-		out.append(_t("- Juegas como: %s, en %s") % [nom if nom != "" else _t("la figura de la época"), _partido(str(j["partido"]), orig, cambiar, agregar)])
+		out.append(_t("- Juegas como: %s, en %s") % [nom if nom != "" else _t("quien gobernaba en esa época"), _partido(str(j["partido"]), orig, cambiar, agregar)])
 	var rv := EscenarioModos.rival(esc)
 	if not rv.is_empty():
 		var rn := TextosEpoca.nombre(str(rv["nombre"]))  # el rival genérico se traduce; un nombre queda igual

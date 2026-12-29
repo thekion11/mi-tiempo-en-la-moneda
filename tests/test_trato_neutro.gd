@@ -31,6 +31,9 @@ const PATRONES_ES: Array[String] = [
 	"\\brechazaste ser %s\\b", "\\bun escaño de %s\\b", "\\bcampaña a %s\\b", "\\ben la elección a %s\\b",
 	"\\b(ganaste|perdiste) la elección a %s( con|$)",  # la de las épocas, «Le ganaste la elección a %s.», nombra al rival
 	"\\breírte de ti mism[oa]\\b", "\\bel de las memorias\\b", "\\bel que (colaboró|se defendió)\\b",
+	"\\belect[oa]\\b",  # el sello al ganar era «ELECTO»: ahora «TRIUNFO» (como «DERROTA»)
+	"\\blo (esperamos|saludan|acompaño|felicito|apoyé|apoyo|respeto|aplaudieron|bendiga|interrumpa)", "\\blo veo cansad[oa]\\b",
+	"\\bquienes lo apoyamos\\b", "\\bla gente lo escuchó", "\\bcon la figura de la época\\b",
 ]
 ## Inglés: formas que tratan de hombre a quien juega (la capa de datos y en.po).
 const PATRONES_EN: Array[String] = ["\\bmr\\.? president\\b", "\\bmadam president\\b", "\\bsubmit his resignation\\b", "\\binto his council\\b",
@@ -46,6 +49,8 @@ const PERMITIDOS: Array[String] = [
 	"lineas_personajes.json|Bienvenido el gobierno al debate",  # «el gobierno» es el sujeto
 	"leyes.json|Santiago descubrió que existe {region}. Bienvenidos.",  # a la región
 	"debate_memoria.json|Bienvenidas las ideas",  # a las ideas
+	"carrera_vida.json|ejerces un cargo electo",  # «electo» concuerda con «cargo»
+	"|=electo",  # «=»: el literal entero. La clave «electo» del resultado de la elección y el conteo «~1 electo» de una lista
 ]
 ## Carpetas y archivos de data/ que no son textos de pantalla para quien juega (o son épocas con figuras históricas fijas).
 const FUERA: Array[String] = ["bcn/", "fuentes.json", "verificacion/", "proyectos/", "geo/", "schemas/", "i18n/", "epocas/", "cartas_reales.json",
@@ -96,7 +101,9 @@ func _patrones_detectan() -> bool:
 	## Cada forma vieja que se corrigió tiene que seguir siendo atrapada: si alguien relaja un patrón, esto falla.
 	var viejos := ["Presidente, bienvenido. La señora", "Eres Presidente electo", "Reírte de ti mismo en público", "Una encuesta te pone tercero",
 		"Un presidente querido", "El expresidente que eligió sucesor", "Jugar como el gobernante de la época", "Juégala tú mismo o espera.",
-		"Nombre del candidato", "Señor Presidente, la Corte", "Fuiste elegido concejal.", "Te preguntan si eres constructivo"]
+		"Nombre del candidato", "Señor Presidente, la Corte", "Fuiste elegido concejal.", "Te preguntan si eres constructivo", "ELECTO",
+		"Lo esperamos el jueves.", "En Coquimbo lo aplaudieron.", "Que Dios lo bendiga.", "Lo veo cansado. Cuídese.", "La gente lo escuchó.",
+		"Con «{ref}» se olvidó de quienes lo apoyamos.", "Jugar con la figura de la época", "Lo felicito. Es lo correcto"]
 	for t in viejos:
 		if not _es.any(func(r: RegEx) -> bool: return r.search(t) != null):
 			print("  patrón ausente para: ", t)
@@ -139,10 +146,15 @@ func _revisar(t: String, archivo: String, ruta: String, patrones: Array[RegEx]) 
 		var m := r.search(t)
 		if m == null:
 			continue
-		if PERMITIDOS.any(func(p: String) -> bool: return archivo.ends_with(p.get_slice("|", 0)) and t.contains(p.get_slice("|", 1))):
+		if PERMITIDOS.any(func(p: String) -> bool: return archivo.ends_with(p.get_slice("|", 0)) and _permite(t, p.get_slice("|", 1))):
 			return
 		_check(false, "%s%s: «%s» trata con género a quien juega (%s)" % [archivo, ruta, m.get_string(), t.left(90)])
 		return
+
+
+func _permite(t: String, p: String) -> bool:
+	## «=texto»: solo el literal entero (una clave de diccionario); si no, basta con que lo contenga.
+	return t == p.substr(1) if p.begins_with("=") else t.contains(p)
 
 
 func _po() -> void:
@@ -177,3 +189,28 @@ func _cargos() -> void:
 		_check(n.begins_with(n.left(1).to_upper()) and not n.is_empty(), "cargos.%s.nombre no está vacío" % id)
 	for l in (cv["logros"] as Array):
 		_revisar(String(l["nombre"]), "carrera_vida.json", ".logros." + String(l["id"]), _es)
+	_cargos_ingles(cv)
+
+
+func _cargos_ingles(cv: Dictionary) -> void:
+	## En inglés cada cargo se lee de su ruta en la capa (no por el texto en español: «Gobernación regional» y «Presidencia de la
+	## República» también están en en.po como la oficina y la institución), y las frases con el cargo quedan gramaticales.
+	var capa: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/i18n/en/carrera_vida.json"))["textos"]
+	var v := CarreraVida.new()
+	v.cat = cv
+	Idioma.aplicar("en")
+	for id: String in cv["cargos"]:
+		var en := CarreraTextos.nombre_cargo(v, id)
+		_check(en == String(capa.get("cargos.%s.nombre" % id, "")), "en: cargos.%s se traduce «%s», no lo de la capa" % [id, en])
+	var frases := {
+		CarreraTextos.tr_f("Ejerces la %s.", [CarreraTextos.cargo_frase(v, "gobernador")]): "You serve as regional governor.",
+		CarreraTextos.tr_f("En campaña por la %s", [CarreraTextos.cargo_frase(v, "presidente")]): "Running for president of the Republic",
+		CarreraTextos.tr_f("Ganaste una %s", [CarreraTextos.cargo_frase(v, "concejal")]): "You won a seat as councillor",
+		CarreraTextos.tr_f("Hoy ejerce la %s.", [CarreraTextos.cargo_frase(v, "alcalde")]): "Now serves as mayor.",
+		TranslationServer.translate("Presidencia de la República", "firma"): "President of the Republic",
+		Idioma.t("TRIUNFO"): "VICTORY"}
+	for f: String in frases:
+		_check(f == String(frases[f]), "en: «%s» debería leerse «%s»" % [f, frases[f]])
+	Idioma.aplicar("es")
+	_check(CarreraTextos.tr_f("Ejerces la %s.", [CarreraTextos.cargo_frase(v, "gobernador")]) == "Ejerces la gobernación regional.", "es: «Ejerces la gobernación regional.»")
+	_check(TranslationServer.translate("Presidencia de la República", "firma") == "Presidencia de la República", "es: la firma sigue en español")

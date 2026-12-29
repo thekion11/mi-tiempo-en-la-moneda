@@ -952,7 +952,7 @@
    "sueldo": 20.0,
    "compatible_trabajo": false,
    "fuente": "cpr_texto_bcn_2025_10_07",
-   "requisitos": "Nacionalidad chilena, 21 años y los requisitos de ingreso a la Administración Pública (art. 34). El Presidente nombra y remueve el cargo (art. 32 n.º 7); la Cámara puede interpelar (art. 52 n.º 1 letra b) y acusar constitucionalmente (art. 52 n.º 2 letra b)."
+   "requisitos": "Nacionalidad chilena, 21 años y requisitos de ingreso a la Administración Pública (art. 34). El Presidente nombra y remueve a quien ocupa el cargo (art. 32 n.º 7); la Cámara puede interpelarle y acusarle constitucionalmente (art. 52 n.º 1 b y n.º 2 b)."
   },
   "presidente": {
    "nombre": "Presidencia de la República",
@@ -4920,8 +4920,8 @@
     "requisitos": {
      "presidencial": true
     },
-    "titulo": "En la papeleta presidencial",
-    "texto": "Llegaste hasta la papeleta presidencial. Pocos pueden decir lo mismo."
+    "titulo": "En la cédula presidencial",
+    "texto": "Llegaste hasta la cédula presidencial. Pocos pueden decir lo mismo."
    },
    {
     "id": "ministro",
@@ -4995,7 +4995,7 @@
     "requisitos": {
      "cargo": "concejal"
     },
-    "titulo": "El concejo de tu comuna",
+    "titulo": "Un asiento en el concejo de tu comuna",
     "texto": "Fiscalizaste, votaste y escuchaste a tus vecinos. La política local también es política."
    },
    {

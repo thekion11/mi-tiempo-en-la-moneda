@@ -24,7 +24,7 @@ static func empresa(v: CarreraVida, nivel: int) -> String:
 
 static func cargo_gobierno(v: CarreraVida, cargo: String, cartera_id: String) -> String:
 	## «ministro de Salud», «subsecretario de Hacienda».
-	var nombre := Idioma.t("cartera") if cargo == "ministro" else CarreraTextos.nombre_cargo(v, cargo).to_lower()
+	var nombre := Idioma.t("cartera") if cargo == "ministro" else CarreraTextos.cargo_frase(v, cargo)
 	return CarreraTextos.tr_f("%s de %s", [nombre, cartera(v, cartera_id)])
 
 
@@ -90,7 +90,7 @@ static func resumen(v: CarreraVida) -> Array[String]:
 	var l: Array[String] = []
 	var gob: Array = (v.st["cargos"] as Array).filter(func(c: Dictionary) -> bool: return ["subsecretario", "ministro", "jefe_servicio"].has(String(c["cargo"])))
 	if not gob.is_empty():
-		l.append(CarreraTextos.tr_f("En el Estado: %s.", [", ".join(gob.map(func(c: Dictionary) -> String: return CarreraTextos.nombre_cargo(v, String(c["cargo"])).to_lower()))]))
+		l.append(CarreraTextos.tr_f("En el Estado: %s.", [", ".join(gob.map(func(c: Dictionary) -> String: return CarreraTextos.cargo_frase(v, String(c["cargo"]))))]))
 	var h: Dictionary = v.st["hitos"]
 	if String(h.get("lider", "")) != "":
 		l.append(CarreraTextos.tr_f("En tu partido: %s.", [Idioma.t(String(v.cat["partido_interno"]["cargos"][String(h["lider"])]["nombre"])).to_lower()]))
