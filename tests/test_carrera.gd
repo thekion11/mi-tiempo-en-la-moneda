@@ -44,7 +44,13 @@ func _init() -> void:
 	# 2) oposición jugable
 	var semanas_opo := int(datos["leyes"]["oposicion"]["semanas"])
 	var aprob0 := m.estado.ind("aprobacion")
-	for _t in range(semanas_opo):
+	_check(PreviaCiclos.semanas_de_la_oposicion(m) == 0, "tras perder en 2025 el salto a la elección siguiente cubre la etapa previa corta")
+	for _t in range(semanas_opo):  # 27-dic-2026: después viene la etapa previa corta
+		Bots.jugar_turno(m, "codicioso", rng)
+		m.terminar_turno()
+	var sem_previa := int(datos["leyes"]["etapa_previa"]["ciclos"]["semanas"])
+	_check(m.estado.etapa == "previa" and m.estado.ciclo == 3 and m.estado.turno_actual == 1 and m.mod.previa.semanas() == sem_previa, "terminada la oposición viene la etapa previa corta (%s, semana %d)" % [m.estado.etapa, m.estado.turno_actual])
+	for _t in range(sem_previa):
 		Bots.jugar_turno(m, "codicioso", rng)
 		m.terminar_turno()
 	_check(m.estado.etapa == "campana" and m.estado.ciclo == 3 and m.estado.turno_actual == 1, "terminada la oposición empieza una nueva campaña")

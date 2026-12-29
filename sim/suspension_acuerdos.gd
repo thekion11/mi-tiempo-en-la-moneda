@@ -121,17 +121,27 @@ static func _otra_epoca(ac: MotorAcuerdos) -> bool:
 
 
 static func _por_mirar(ac: MotorAcuerdos) -> Array[String]:
-	var movidos := {}
-	for iso in ac.m.mod.mundo._st()["rel"]:
-		if float(ac.m.mod.mundo._st()["rel"][iso]) < 0.0:
-			movidos[String(iso)] = true
-	for iso in ac.m.catalogo_leyes.get("exterior", _NADA).get("vecinos", _NADA):
-		movidos[String(iso)] = true
+	## Los que hoy están tensos o caídos y, si algún país cayó lo suficiente, los acuerdos con él (el promedio de un grupo nunca baja más que
+	## su peor socio, así que sin una caída grande no hay nada que mirar: esto corre en cada partida y casi siempre termina aquí).
 	var r: Array[String] = []
 	var sus: Dictionary = ac._st().get("sus", _NADA)
+	for id in sus:
+		r.append(String(id))
+	var mundo := ac.m.mod.mundo
+	var tope := float(cfg(ac)["caida_max"])
+	var caidos := {}
+	var rel: Dictionary = mundo._st()["rel"]
+	for iso in rel:
+		if float(rel[iso]) < 0.0 and mundo.relacion_base(String(iso)) - mundo.relacion(String(iso)) >= tope:
+			caidos[String(iso)] = true
+	for iso in ac.m.catalogo_leyes.get("exterior", _NADA).get("vecinos", _NADA):
+		if mundo.relacion_base(String(iso)) - mundo.relacion(String(iso)) >= tope:
+			caidos[String(iso)] = true
+	if caidos.is_empty():
+		return r
 	for a in ac.catalogo.get("lista", []):
 		var id := String(a["id"])
-		if sus.has(id) or ((a["socios"] as Array).any(func(x: Variant) -> bool: return movidos.has(String(x))) and ac.vigente(id) and not _va_con_otro(ac, a)):
+		if not sus.has(id) and (a["socios"] as Array).any(func(x: Variant) -> bool: return caidos.has(String(x))) and ac.vigente(id) and not _va_con_otro(ac, a):
 			r.append(id)
 	return r
 
