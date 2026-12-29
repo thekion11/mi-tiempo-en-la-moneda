@@ -91,7 +91,9 @@ func _abierto() -> Dictionary:
 	if _dejar != s.is_empty() or ac.acuerdo(_id).is_empty():
 		return {}
 	var texto := "{quien}: «Así no podemos seguir». Amenaza con suspender el acuerdo."
-	if _dejar:
+	if _dejar and (SuspensionAcuerdos.regiones_de(ac, _id)["cede"] as Array).is_empty():
+		texto = "Puedes retirar a Chile de este acuerdo. Lo sienten las regiones que ganan con él."
+	elif _dejar:
 		texto = "Puedes retirar a Chile de este acuerdo. Lo aplauden donde compiten con esos productos y lo sienten las regiones que ganan con él."
 	elif String(s["f"]) == "suspendido":
 		texto = "Lo dejaste tú: solo vuelve si les envías una delegación o cedes en algo." if bool(s["propia"]) else "El acuerdo no rige. Si la relación mejora, vuelve."

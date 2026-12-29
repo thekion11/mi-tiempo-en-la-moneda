@@ -22969,3 +22969,6 @@ msgstr "That agreement is not in force today: first bring it back from “Respon
 
 msgid "Te plantaste otra vez: suspendieron el acuerdo y ya casi nadie aplaudió."
 msgstr "You stood firm again: they suspended the agreement and hardly anyone applauded."
+
+msgid "Puedes retirar a Chile de este acuerdo. Lo sienten las regiones que ganan con él."
+msgstr "You can take Chile out of this agreement. The regions that gain from it will feel it."
