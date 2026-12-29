@@ -2745,6 +2745,9 @@ msgstr "Musica"
 msgid "Región Metropolitana"
 msgstr "Metropolitan Region"
 
+msgid "todo el país"
+msgstr "the whole country"
+
 #: game/componentes/nombre_region.gd:9
 msgid "RM"
 msgstr "RM"
@@ -6359,7 +6362,6 @@ msgstr "To start it"
 msgid "Cumplido."
 msgstr "Met."
 
-
 msgid " o "
 msgstr " or "
 
@@ -6572,7 +6574,6 @@ msgstr "Far from your party: each finished step costs %s cohesion."
 
 msgid "Llegan a tu mazo: %s"
 msgstr "Into your deck: %s"
-
 
 msgid "Los cuatro se excluyen: al empezar el primer paso de uno, los otros se cierran. Ninguno es el correcto."
 msgstr "The four exclude each other: when you start the first step of one, the others close. None of them is the right one."
@@ -19872,7 +19873,7 @@ msgid "%d a favor de %d necesarios · %d en contra · %d ausentes."
 msgstr "%d in favour of %d needed · %d against · %d absent."
 
 msgid "%d de %d te son favorables. Ante un requerimiento, el Tribunal falla a tu favor %s."
-msgstr "%d of %d lean your way. When a challenge is filed, the Court rules for you %s."
+msgstr "%d of %d are with you. When a challenge is filed, the Court rules for you %s."
 
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -19944,7 +19945,7 @@ msgid "Faltó un voto"
 msgstr "One vote short"
 
 msgid "Favorable"
-msgstr "Leans your way"
+msgstr "With you"
 
 msgid "Ganaste %s."
 msgstr "You gained %s."
@@ -19977,7 +19978,7 @@ msgid "Ni cercano ni del todo independiente"
 msgstr "Neither close nor fully independent"
 
 msgid "No favorable"
-msgstr "Not your way"
+msgstr "Not with you"
 
 msgid "Nombrado por ti: %s"
 msgstr "Appointed by you: %s"
@@ -20815,8 +20816,6 @@ msgstr "Summoned to the floor"
 msgid "Camino a La Moneda"
 msgstr "On the way to La Moneda"
 
-
-
 msgid "Tus equipos ya ejecutan todas las obras que pueden: ningún ministro abre otra hasta que termine alguna. Juégala tú mismo o espera."
 msgstr "Your teams are already running every public work they can: no minister will start another until one finishes. Play it yourself or wait."
 
@@ -20920,6 +20919,291 @@ msgstr "Transition with support"
 msgid "Termina el gobierno de Aylwin (1990-1994) con al menos 50 puntos de aprobación."
 msgstr "Finish Aylwin's government (1990-1994) with at least 50 approval points."
 
+msgid "MI RED DE TRANSPORTE"
+msgstr "MY TRANSPORT NETWORK"
+
+msgid "Santiago, %s"
+msgstr "Santiago, %s"
+
+msgid "línea"
+msgstr "line"
+
+msgid "líneas"
+msgstr "lines"
+
+msgid "estaciones"
+msgstr "stations"
+
+msgid "km en Santiago"
+msgstr "km in Santiago"
+
+msgid "completas"
+msgstr "complete"
+
+msgid "Ver cómo creció"
+msgstr "See how it grew"
+
+msgid "Hoy, %s"
+msgstr "Today, %s"
+
+msgid "Momento de la red"
+msgstr "Moment of the network"
+
+msgid "Trenes de EFE  ›"
+msgstr "EFE trains  ›"
+
+msgid "abierto el primer tramo"
+msgstr "first section open"
+
+msgid "%s: proyecto aprobado"
+msgstr "%s: project approved"
+
+msgid "%s: abre el primer tramo"
+msgstr "%s: first section opens"
+
+msgid "%s: obra completa"
+msgstr "%s: works complete"
+
+msgid "Abre la Línea %s"
+msgstr "Line %s opens"
+
+msgid "Mis Años en La Moneda · red ficticia de una partida, trazos esquemáticos"
+msgstr "Mis Años en La Moneda · fictional network from a game, schematic drawing"
+
+msgid "mapa base © colaboradores de OpenStreetMap"
+msgstr "base map © OpenStreetMap contributors"
+
+msgid "GRAN SANTIAGO"
+msgstr "GREATER SANTIAGO"
+
+msgid "Casi vacía"
+msgstr "Nearly empty"
+
+msgid "Viaje cómodo"
+msgstr "Comfortable ride"
+
+msgid "Llena"
+msgstr "Full"
+
+msgid "Apretada"
+msgstr "Crowded"
+
+msgid "Saturada"
+msgstr "Packed"
+
+msgid "tren"
+msgstr "train"
+
+msgid "trenes"
+msgstr "trains"
+
+msgid "tranvía"
+msgstr "tram"
+
+msgid "tranvías"
+msgstr "trams"
+
+msgid "bus"
+msgstr "bus"
+
+msgid "buses"
+msgstr "buses"
+
+msgid "cada %d s"
+msgstr "every %d s"
+
+msgid "cada %s min"
+msgstr "every %s min"
+
+msgid "%s viajes al día · %s de ocupación"
+msgstr "%s trips a day · %s full"
+
+msgid "Tus líneas todavía están en obras."
+msgstr "Your lines are still under construction."
+
+msgid "%s: %s de ocupación en hora punta."
+msgstr "%s: %s full at rush hour."
+
+msgid "LÍNEA %s · PASAJEROS"
+msgstr "LINE %s · PASSENGERS"
+
+msgid "Cómo va hoy"
+msgstr "How it is doing today"
+
+msgid "viajes al día"
+msgstr "trips a day"
+
+msgid "de ocupación en hora punta"
+msgstr "full at rush hour"
+
+msgid "Vienen en camino: %s, en %s."
+msgstr "On the way: %s, in %s."
+
+msgid "Aprobación en su región: cerca de %s por semana. Caja: %s al año."
+msgstr "Approval in its region: about %s a week. Treasury: %s a year."
+
+msgid "Estación por estación"
+msgstr "Station by station"
+
+msgid "%s suben · %s"
+msgstr "%s board · %s"
+
+msgid "Funciona el primer tramo: faltan %s por abrir."
+msgstr "The first section is running: %s still to open."
+
+msgid "estación"
+msgstr "station"
+
+msgid "Ya no gobiernas: la línea sigue con lo que dejaste."
+msgstr "You no longer govern: the line keeps running as you left it."
+
+msgid "Cambiaste algo hace poco: podrás volver a hacerlo en %s."
+msgstr "You changed something recently: you can do it again in %s."
+
+msgid "Pedido hecho: %s para %s."
+msgstr "Order placed: %s for %s."
+
+msgid "Listo: %s pasa %s%s."
+msgstr "Done: %s runs %s%s."
+
+msgid ", también de noche"
+msgstr ", at night too"
+
+msgid "Cifras ilustrativas del juego: no hay datos oficiales de líneas que no existen. Los viajes de noche y las horas de punta son promedios."
+msgstr "Illustrative game figures: there is no official data for lines that do not exist. Night trips and rush hours are averages."
+
+msgid "Pasajeros de %s"
+msgstr "Passengers on %s"
+
+msgid "Tu red de transporte"
+msgstr "Your transport network"
+
+msgid " Puede pasar más seguido, abrir de noche o pedir más trenes."
+msgstr " It can run more often, open at night or order more trains."
+
+msgid "Ver tu red"
+msgstr "See your network"
+
+msgid "Pasajeros, frecuencia, horario y trenes de cada línea."
+msgstr "Passengers, frequency, hours and trains of each line."
+
+msgid "Esa línea todavía no lleva pasajeros: espera a que abra su primer tramo."
+msgstr "That line is not carrying passengers yet: wait for its first section to open."
+
+msgid "No alcanzan los vehículos para pasar tan seguido: pide más o elige otra frecuencia."
+msgstr "There are not enough vehicles to run that often: order more or pick another frequency."
+
+msgid "Ya hay un pedido en camino para esa línea: espera a que llegue para hacer otro."
+msgstr "There is already an order on the way for that line: wait for it to arrive before placing another."
+
+msgid "Esa línea cambió hace poco: espera unas semanas para ver cómo responde."
+msgstr "That line changed recently: wait a few weeks to see how it responds."
+
+msgid "Ya tiene todos los que le sirven: elige una frecuencia más seguida para usarlos."
+msgstr "It already has all it can use: pick a higher frequency to put them to work."
+
+msgid "Quedaron en camino: %s. Llegan si vuelves a gobernar."
+msgstr "Still on order: %s. They arrive if you govern again."
+
+msgid "En el resto del recorrido, hasta Valparaíso, suben %s."
+msgstr "On the rest of the route, to Valparaíso, %s board."
+
+msgid "No alcanza la caja: tienes %s."
+msgstr "Not enough treasury: you have %s."
+
+msgid "El color de cada estación dice qué tan llena va. Cifras ilustrativas."
+msgstr "Each station's color shows how full it is. Illustrative figures."
+
+msgid "%s. Hay que responder esta semana: toca «Tu línea» en el mapa."
+msgstr "%s. You need to respond this week: tap “Your line” on the map."
+
+msgid "Una de tus líneas tiene un día difícil"
+msgstr "One of your lines is having a hard day"
+
+msgid "DÍA DIFÍCIL · LÍNEA %s"
+msgstr "HARD DAY · LINE %s"
+
+msgid "Hoy va al %s de ocupación en hora punta y tiene %s de reserva."
+msgstr "Today it is %s full at rush hour and has %s in reserve."
+
+msgid "Si no respondes esta semana, sale mal solo (%s)."
+msgstr "If you do not respond this week, it goes badly on its own (%s)."
+
+msgid "Decidir después"
+msgstr "Decide later"
+
+msgid "Cuesta %s de caja."
+msgstr "Costs %s of treasury."
+
+msgid "Necesita %d de reserva; tienes %d."
+msgstr "Needs %d in reserve; you have %d."
+
+msgid "Aprobación en su región: %s."
+msgstr "Approval in its region: %s."
+
+msgid "%s de que salga mal (%s)."
+msgstr "%s chance of going badly (%s)."
+
+msgid "La línea aguanta: sale bien hasta %s de ocupación."
+msgstr "The line can take it: it goes well up to %s full."
+
+msgid "La línea no aguanta: solo sale bien hasta %s de ocupación."
+msgstr "The line cannot take it: it only goes well up to %s full."
+
+msgid "Salió bien"
+msgstr "It went well"
+
+msgid "Salió mal"
+msgstr "It went badly"
+
+msgid "Caja: %s."
+msgstr "Treasury: %s."
+
+msgid "Los vehículos de reserva, una línea que no va llena y el horario nocturno te dan más salidas la próxima vez."
+msgstr "Reserve vehicles, a line that is not full and night service give you more options next time."
+
+msgid "Día difícil en tu red"
+msgstr "Hard day on your network"
+
+msgid "%s. Si no respondes esta semana, sale mal solo."
+msgstr "%s. If you do not respond this week, it goes badly on its own."
+
+msgid ". Mira cuántos vehículos de reserva quedan antes de elegir."
+msgstr ". Check how many reserve vehicles are left before you choose."
+
+msgid "Responder"
+msgstr "Respond"
+
+msgid "Qué pasó, tres salidas y lo que cuesta cada una."
+msgstr "What happened, three options and what each one costs."
+
+msgid "Ese día ya se cerró: suma vehículos de reserva y espera el próximo."
+msgstr "That day is already closed: add reserve vehicles and wait for the next one."
+
+msgid "Faltan vehículos de reserva: pide más en la ficha de la línea o elige otra salida."
+msgstr "Not enough reserve vehicles: order more on the line's page or choose another option."
+
+msgid "la línea %s"
+msgstr "line %s"
+
+msgid "Tu línea"
+msgstr "Your line"
+
+msgid "los andenes"
+msgstr "the platforms"
+
+msgid "las paradas"
+msgstr "the stops"
+
+msgid "los paraderos"
+msgstr "the bus stops"
+
+msgid "Se piden en la ficha de la línea y demoran unas semanas."
+msgstr "Order them on the line's page; they take a few weeks."
+
+msgid "un día difícil en una de tus líneas (si no respondes, sale mal)"
+msgstr "a hard day on one of your lines (if you do not respond, it goes badly)"
+
 msgid "encargo propio"
 msgstr "own errand"
 
@@ -20935,6 +21219,174 @@ msgstr "%s: left it undone."
 msgid "%s: salió mal y terminó en escándalo (baja tu aprobación y tu capital político)."
 msgstr "%s: it went wrong and ended in a scandal (your approval and political capital drop)."
 
+msgid "Suroriente"
+msgstr "Suroriente"
+
+msgid "Surponiente"
+msgstr "Surponiente"
+
+msgid "Norponiente"
+msgstr "Norponiente"
+
+msgid "Nororiente"
+msgstr "Nororiente"
+
+msgid "estaciones abiertas"
+msgstr "open stations"
+
+msgid "Todavía no creabas ninguna línea."
+msgstr "You had not created any line yet."
+
+msgid "estación abierta"
+msgstr "open station"
+
+msgid "Tus líneas"
+msgstr "Your lines"
+
+msgid "Tus líneas  ›"
+msgstr "Your lines  ›"
+
+msgid "Ver tus líneas y cómo crecieron"
+msgstr "See your lines and how they grew"
+
+msgid "línea en obras"
+msgstr "line under construction"
+
+msgid "líneas en obras"
+msgstr "lines under construction"
+
+msgid "estación en obras"
+msgstr "station under construction"
+
+msgid "estaciones en obras"
+msgstr "stations under construction"
+
+msgid "línea funcionando"
+msgstr "line running"
+
+msgid "líneas funcionando"
+msgstr "lines running"
+
+msgid "km"
+msgstr "km"
+
+msgid "parte de una línea"
+msgstr "part of one line"
+
+msgid "parte de %d líneas"
+msgstr "part of %d lines"
+
+msgid "%s y parte de otra"
+msgstr "%s and part of another"
+
+msgid "%s y parte de otras %d"
+msgstr "%s and part of %d more"
+
+msgid "Falta abrir: %s, %s y %s km."
+msgstr "Yet to open: %s, %s and %s km."
+
+msgid "en servicio"
+msgstr "in service"
+
+msgid "en obras o proyecto"
+msgstr "under construction or planned"
+
+msgid "combinación"
+msgstr "transfer"
+
+msgid "En esta época se dibujan solo las líneas que creaste."
+msgstr "In this era only the lines you created are drawn."
+
+msgid "Antes de tu primera línea"
+msgstr "Before your first line"
+
+msgid "en obras desde %s"
+msgstr "under construction since %s"
+
+msgid "primer tramo abierto desde %s"
+msgstr "first section open since %s"
+
+msgid "completa desde %s"
+msgstr "complete since %s"
+
+msgid "Se ve el tramo en Santiago; la vía sigue hasta Valparaíso"
+msgstr "Only the Santiago section is shown; the track goes on to Valparaíso"
+
+msgid "en servicio · %d de reserva"
+msgstr "in service · %d in reserve"
+
+msgid "Días difíciles: %d. Salieron bien: %d."
+msgstr "Hard days: %d. Went well: %d."
+
+msgid "En revisión después de un día difícil: %s, por %s."
+msgstr "Under inspection after a hard day: %s, for %s."
+
+msgid "Después pasan %d semanas en revisión."
+msgstr "Afterwards they spend %d weeks under inspection."
+
+msgid "Tuvo un costo"
+msgstr "It came at a cost"
+
+msgid "Es la última semana para responder."
+msgstr "This is the last week to answer."
+
+msgid "Tienes %d semanas para responder."
+msgstr "You have %d weeks to answer."
+
+msgid "La obra se detiene %s."
+msgstr "Construction stops for %s."
+
+msgid "La obra de una de tus líneas está detenida"
+msgstr "Construction on one of your lines has stopped"
+
+msgid "IMPREVISTO EN LA OBRA · LÍNEA %s"
+msgstr "CONSTRUCTION SETBACK · LINE %s"
+
+msgid "Sin esto, su primer tramo abriría en unas %s."
+msgstr "Without this, its first section would open in about %s."
+
+msgid "Sin esto, se inauguraría en unas %s."
+msgstr "Without this, it would open in about %s."
+
+msgid "A tu gobierno le quedan %s."
+msgstr "Your government has %s left."
+
+msgid "La obra sigue de inmediato."
+msgstr "Construction continues right away."
+
+msgid "Ya no alcanzarías a inaugurarla en tu gobierno."
+msgstr "You would no longer get to open it during your government."
+
+msgid "Si no, el equipo toma la salida más lenta (%s detenida), sin costo ni aplauso."
+msgstr "Otherwise the team takes the slowest way out (%s stopped), with no cost and no applause."
+
+msgid "Las obras bajo tierra encuentran historia; las que van por la calle o en altura, vecinos."
+msgstr "Digging underground, you run into history; building at street level or up high, you run into neighbors."
+
+msgid "Detenida por un imprevisto: %s"
+msgstr "Stopped by a setback: %s"
+
+msgid "un imprevisto en la obra de una de tus líneas (sigue detenida)"
+msgstr "a construction setback on one of your lines (still stopped)"
+
+msgid "Imprevisto en la obra"
+msgstr "Construction setback"
+
+msgid ". Puedes pagar por apurarla, esperar o arriesgarte."
+msgstr ". You can pay to speed it up, wait or take a risk."
+
+msgid "Qué apareció, tres salidas y cuánto detiene la obra cada una."
+msgstr "What came up, three ways out and how long each one stops construction."
+
+msgid "Su obra estuvo detenida %s por imprevistos."
+msgstr "Setbacks stopped its construction for %s."
+
+msgid "Ese imprevisto ya se resolvió: la obra sigue su plazo."
+msgstr "That setback is already settled: construction is on schedule."
+
+msgid "La obra está detenida por un imprevisto: resuélvelo o espera a que se retome para acelerarla."
+msgstr "Construction is stopped by a setback: settle it, or wait until it resumes to speed it up."
+
 msgid "adelantada a %s"
 msgstr "brought forward to %s"
 
@@ -20943,3 +21395,419 @@ msgstr "%s will open on %s."
 
 msgid "%s · abre el %s"
 msgstr "%s · opens on %s"
+
+msgid "con su primer tramo abierto"
+msgstr "first section open"
+
+msgid "%s. La obra está detenida: toca «Tu línea» en el mapa. %s"
+msgstr "%s. Construction has stopped: tap “Your line” on the map. %s"
+
+msgid "Queda en la estación para siempre: %s más el día que abra."
+msgstr "The station keeps it for good: %s more on the day it opens."
+
+msgid "%s de que salga mal (aprobación %s y %s detenida)."
+msgstr "%s chance it goes wrong (approval %s and %s stopped)."
+
+msgid "Si sale mal, ya no alcanzarías a inaugurarla."
+msgstr "If it goes wrong, you would no longer get to open it."
+
+msgid "Detenida: un imprevisto espera tu respuesta"
+msgstr "Stopped: a setback awaits your answer"
+
+msgid "LÍNEA %s · ESTACIONES"
+msgstr "LINE %s · STATIONS"
+
+msgid "%d de %d estaciones con identidad"
+msgstr "%d of %d stations with their own identity"
+
+msgid "Todavía sin comercio."
+msgstr "No shop yet."
+
+msgid "Con el ascensor que trae la obra."
+msgstr "With the lift that comes with the project."
+
+msgid "Ya funciona."
+msgstr "Already running."
+
+msgid "En obras: lo que elijas estará listo el día que abra."
+msgstr "Under construction: whatever you choose will be ready on opening day."
+
+msgid "Ya no gobiernas: tus estaciones quedan como las dejaste."
+msgstr "You are no longer in office: your stations stay as you left them."
+
+msgid "Probar es gratis. Cada estación trae una rampa o un ascensor desde la obra; los precios y efectos son ilustrativos."
+msgstr "Trying things out is free. Every station comes with a ramp or a lift; prices and effects are illustrative."
+
+msgid "Con la rampa que trae la obra."
+msgstr "With the ramp that comes with the project."
+
+msgid "Ya está en esta estación."
+msgstr "Already in this station."
+
+msgid "En las %d que faltan · %s de caja"
+msgstr "In the %d still without · %s of treasury"
+
+msgid "Ponerlo aquí · %s de caja"
+msgstr "Put it here · %s of treasury"
+
+msgid "Cuesta más porque la estación ya funciona."
+msgstr "It costs more because the station is already running."
+
+msgid "%s: listo en %s."
+msgstr "%s: done at %s."
+
+msgid "%s: listo en %d estaciones."
+msgstr "%s: done at %d stations."
+
+msgid "Mural, comercio y acceso"
+msgstr "Mural, shop and access"
+
+msgid "Estaciones de %s"
+msgstr "Stations of %s"
+
+msgid "Pasajeros, frecuencia, trenes y cómo son las estaciones de cada línea."
+msgstr "Riders, frequency, trains and what the stations of each line are like."
+
+msgid "Todavía sin mural. Los seis cuestan y gustan lo mismo: elige el que quieras."
+msgstr "No mural yet. All six cost the same and are liked the same: pick the one you want."
+
+msgid "Reemplaza lo que ya está, así que no se celebra de nuevo."
+msgstr "It replaces what is already there, so it is not celebrated again."
+
+msgid "Gusta menos que lo que tenías: %s el día que abra."
+msgstr "People like it less than what you had: %s on opening day."
+
+msgid "%s de aprobación al año"
+msgstr "%s approval a year"
+
+msgid "%s de caja al año"
+msgstr "%s of treasury a year"
+
+msgid "menos de 0,1"
+msgstr "less than 0.1"
+
+msgid "%s más de viajes"
+msgstr "%s more trips"
+
+msgid "Si toda la línea lo tiene y ya funciona: cerca de %s."
+msgstr "If the whole line has it and is running: about %s."
+
+msgid "Contando la espera, la obra se detiene %s."
+msgstr "Counting the wait, the works stop for %s."
+
+msgid "Aprobación (%s):"
+msgstr "Approval (%s):"
+
+msgid "%d ya funcionan y cuestan más."
+msgstr "%d are already running and cost more."
+
+msgid "Voy con todo el espacio para mi mochila."
+msgstr "I have all the room in the world for my backpack."
+
+msgid "Saludé al subir y me respondió el eco."
+msgstr "I said hello and got an echo back."
+
+msgid "Hay tanto espacio que me cambié tres veces de asiento."
+msgstr "There's so much room I changed seats three times."
+
+msgid "Hoy me senté. En la casa no me creen."
+msgstr "I got a seat today. Nobody at home believes me."
+
+msgid "Leí tres páginas sin que nadie me empujara el codo."
+msgstr "I read three pages without anyone nudging my elbow."
+
+msgid "Llegué con la ropa sin una arruga. Milagro."
+msgstr "I arrived without a crease in my clothes. A miracle."
+
+msgid "Voy de pie, pero respiro. Se agradece."
+msgstr "I'm standing, but I can breathe. Much appreciated."
+
+msgid "Quedaba un espacio y lo ocupó mi bolso."
+msgstr "There was one spot left and my bag took it."
+
+msgid "Si alguien estornuda, se mueve el pasillo entero."
+msgstr "If someone sneezes, the whole aisle moves."
+
+msgid "Ya sé qué almorzó quien va a mi lado."
+msgstr "I now know what the person next to me had for lunch."
+
+msgid "Me bajé una estación después: antes no pude."
+msgstr "I got off one stop late: I couldn't before."
+
+msgid "Creo que mi mochila se bajó antes que yo."
+msgstr "I think my backpack got off before I did."
+
+msgid "Pasaron tres y no cupe en ninguno."
+msgstr "Three went by and I didn't fit in any."
+
+msgid "Hice la fila para llegar a la fila."
+msgstr "I stood in line to get to the line."
+
+msgid "Voy a pedir almuerzo aquí, esto va para largo."
+msgstr "I'll order lunch here, this will take a while."
+
+msgid "Salí del turno a la una y tuve cómo volver."
+msgstr "I finished my shift at one and had a way home."
+
+msgid "A esta hora sobra espacio y nadie se queja."
+msgstr "There's room to spare at this hour and nobody complains."
+
+msgid "Se acabó correr para alcanzar el último."
+msgstr "No more running to catch the last one."
+
+msgid "Todavía no abre, pero ya pasé a mirar."
+msgstr "It isn't open yet, but I came to have a look."
+
+msgid "%s · en obras"
+msgstr "%s · under construction"
+
+msgid "%s · suben %s al día · %s"
+msgstr "%s · %s board a day · %s"
+
+msgid "Que pase menos seguido"
+msgstr "Run less often"
+
+msgid "Que pase más seguido"
+msgstr "Run more often"
+
+msgid "En hora punta"
+msgstr "At rush hour"
+
+msgid "De noche, abierta"
+msgstr "Open at night"
+
+msgid "De noche, cerrada"
+msgstr "Closed at night"
+
+msgid "Toca para cerrarla"
+msgstr "Tap to close it"
+
+msgid "Toca para abrirla"
+msgstr "Tap to open it"
+
+msgid "Llegan en %s"
+msgstr "They arrive in %s"
+
+msgid "Flota completa"
+msgstr "Full fleet"
+
+msgid "Ya tiene todos los que le sirven"
+msgstr "It has all it can use"
+
+msgid "Ver los números"
+msgstr "See the numbers"
+
+msgid "Guardar los números"
+msgstr "Hide the numbers"
+
+msgid "Toca una carta para probarla y mira cómo cambia la línea. Nada pasa hasta que la juegues."
+msgstr "Tap a card to try it and watch the line change. Nothing happens until you play it."
+
+msgid "Tienes %s y hacen falta %s. Compra más con la tercera carta."
+msgstr "You have %s and need %s. Buy more with the third card."
+
+msgid "%s y abrir de noche"
+msgstr "%s and open at night"
+
+msgid "%s y cerrar de noche"
+msgstr "%s and close at night"
+
+msgid "Que pase %s"
+msgstr "Run %s"
+
+msgid "Que abra de noche"
+msgstr "Open at night"
+
+msgid "Que cierre de noche"
+msgstr "Close at night"
+
+msgid "Así va hoy"
+msgstr "This is how it runs today"
+
+msgid "%s viajes al día"
+msgstr "%s trips a day"
+
+msgid "Ocupación: %s a %s"
+msgstr "Occupancy: %s to %s"
+
+msgid "Aprobación regional: cerca de %s por semana"
+msgstr "Regional approval: about %s a week"
+
+msgid "Aprobación: igual"
+msgstr "Approval: no change"
+
+msgid "Caja: %s al año"
+msgstr "Treasury: %s a year"
+
+msgid "Caja: casi igual"
+msgstr "Treasury: almost no change"
+
+msgid "Caja: −%s"
+msgstr "Treasury: −%s"
+
+msgid "Comprar %s"
+msgstr "Buy %s"
+
+msgid "Ya vienen en camino"
+msgstr "Already on the way"
+
+msgid "Podrá pasar %s"
+msgstr "It will be able to run %s"
+
+msgid "Con este pedido todavía no alcanza para pasar más seguido: hará falta otro."
+msgstr "This order isn't enough to run more often yet: you'll need another one."
+
+msgid "En obras"
+msgstr "Under construction"
+
+msgid "%s de caja"
+msgstr "%s of treasury"
+
+msgid "Con el cambio, la línea pierde al año cerca de: %s."
+msgstr "With this change, the line loses about this much a year: %s."
+
+msgid "Con el cambio, cuando la línea esté completa perderá al año cerca de: %s."
+msgstr "With this change, once the whole line is open it will lose about this much a year: %s."
+
+msgid "un %s %% de sus viajes"
+msgstr "%s%% of its trips"
+
+msgid "En la que falta · %s de caja"
+msgstr "In the one still without · %s of treasury"
+
+msgid "Una ya funciona y cuesta más."
+msgstr "One is already running and costs more."
+
+msgid "%s ahora."
+msgstr "%s now."
+
+msgid "%s ahora y %s a medida que abran las demás."
+msgstr "%s now and %s as the rest open."
+
+msgid "%s en total, a medida que abran."
+msgstr "%s in all, as they open."
+
+msgid "%s el día que abra."
+msgstr "%s on opening day."
+
+msgid "Ya pasa lo más seguido que puede."
+msgstr "It already runs as often as it can."
+
+msgid "Hora punta: %s"
+msgstr "Rush hour: %s"
+
+msgid "Hacen falta %s. Ya vienen %s: llegan en %s."
+msgstr "You need %s. %s more are coming: they arrive in %s."
+
+msgid "Servirán cuando abra el resto de la línea."
+msgstr "They'll be useful when the rest of the line opens."
+
+msgid "Elegida"
+msgstr "Selected"
+
+msgid "Ya puedes pasar %s con los que tienes."
+msgstr "You can already run %s with the ones you have."
+
+msgid "Reserva: %d a %d"
+msgstr "Spare: %d to %d"
+
+msgid "Con más de reserva, un día difícil te pilla con qué responder."
+msgstr "With more spares, a hard day finds you ready."
+
+msgid "Jugar esta carta"
+msgstr "Play this card"
+
+msgid "Toca una carta para ver qué pasaría."
+msgstr "Tap a card to see what would happen."
+
+msgid "Caja −%s"
+msgstr "Treasury −%s"
+
+msgid "Usa %d de reserva"
+msgstr "Uses %d spare"
+
+msgid "Falta reserva"
+msgstr "No spares"
+
+msgid "Aprob. %s"
+msgstr "Approval %s"
+
+msgid "Riesgo %s"
+msgstr "Risk %s"
+
+msgid "Sigue ya"
+msgstr "No delay"
+
+msgid "Se conserva"
+msgstr "Preserved"
+
+msgid "Acceso"
+msgstr "Access"
+
+msgid "Ya está"
+msgstr "In place"
+
+msgid "Deja caja"
+msgstr "Earns money"
+
+msgid "Más viajes"
+msgstr "More trips"
+
+msgid "Mural"
+msgstr "Mural"
+
+msgid "Locales"
+msgstr "Shops"
+
+msgid "En todas las que faltan:"
+msgstr "In every one still without:"
+
+msgid "Hoy no se puede"
+msgstr "Not possible today"
+
+msgid "Falta caja: %s"
+msgstr "Short by %s"
+
+msgid "Va muy llena"
+msgstr "Too crowded"
+
+msgid "Después"
+msgstr "Later"
+
+msgid "Probando: %s"
+msgstr "Trying: %s"
+
+msgid "Gusta menos"
+msgstr "Liked less"
+
+msgid "Menos viajes"
+msgstr "Fewer trips"
+
+msgid "Tienes %s de caja."
+msgstr "You have %s of treasury."
+
+msgid "Menos caja"
+msgstr "Less money"
+
+msgid "Gusta más"
+msgstr "Liked more"
+
+#: game/componentes/inauguracion.gd
+msgid "%s de obra"
+msgstr "%s of construction"
+
+#: game/componentes/obras_lista.gd
+msgid "Fase %d de 5: %s · faltan ~%s"
+msgstr "Phase %d of 5: %s · ~%s to go"
+
+msgid "Tiene %d de 3: mural, locales y acceso."
+msgstr "It has %d of 3: mural, shops and access."
+
+msgid "Las %d que faltan · %s"
+msgstr "All %d left · %s"
+
+msgid "Aquí · %s"
+msgstr "Here · %s"
+
+msgid "La que falta · %s"
+msgstr "The one left · %s"
