@@ -24175,3 +24175,27 @@ msgstr "Also back to normal: %s."
 msgctxt "firma"
 msgid "Presidencia de la República"
 msgstr "President of the Republic"
+
+msgid "Marco dorado"
+msgstr "Golden frame"
+
+msgid "Un marco de oro para tu retrato."
+msgstr "A golden frame for your portrait."
+
+msgid "Banda con borde celeste"
+msgstr "Sash with sky-blue trim"
+
+msgid "Tu banda presidencial lleva un ribete celeste."
+msgstr "Your presidential sash gets sky-blue trim."
+
+msgid "Fondo estrellado"
+msgstr "Starry background"
+
+msgid "Tu retrato queda sobre una noche con estrellas."
+msgstr "Your portrait sits against a starry night."
+
+msgid "Premios para tu retrato: %d de %d"
+msgstr "Portrait rewards: %d of %d"
+
+msgid "%d de %d logros"
+msgstr "%d of %d achievements"

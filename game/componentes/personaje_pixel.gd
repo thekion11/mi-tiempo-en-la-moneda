@@ -42,6 +42,11 @@ var pistas: Dictionary = {}:
 	set(v):
 		pistas = v
 		_cambio(true)
+## Premios visuales de tu retrato (PremiosVisuales): {id: true}. El marco y el fondo solo donde se pide; el ribete, en toda banda tuya.
+var premios: Dictionary = {}:
+	set(v):
+		premios = v
+		queue_redraw()
 ## Tamaño de cada pixel de la cuadrícula, en px de pantalla.
 var escala: int = 5:
 	set(v):
@@ -251,7 +256,13 @@ func _draw() -> void:
 		_tex_encuadre = encuadre
 		_tex = _textura(rc)
 	var lado := float(escala)
-	draw_texture_rect(_tex, Rect2(0.0, roundf(_bob * lado * 0.5), rc.size.x * lado, rc.size.y * lado), false)
+	var area := Rect2(0.0, 0.0, rc.size.x * lado, rc.size.y * lado)
+	var origen := Vector2(0.0, roundf(_bob * lado * 0.5))
+	PremiosVisuales.bajo(self, area, lado, premios)
+	draw_texture_rect(_tex, Rect2(origen, area.size), false)
+	if id == "jugador" and _rol_efectivo() == "presidente" and (premios if not premios.is_empty() else PremiosVisuales.puestos()).has("banda_celeste"):
+		PremiosVisuales.ribete(self, _rejilla, rc, origen, lado)
+	PremiosVisuales.sobre(self, area, lado, premios)
 
 
 func _textura(rc: Rect2i) -> ImageTexture:

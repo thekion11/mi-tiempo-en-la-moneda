@@ -16758,7 +16758,6 @@
 "/puntos_habilidad/nodos/hac_2": "dic",
 "/puntos_habilidad/nodos/hac_2/costo": "num",
 "/puntos_habilidad/nodos/hac_2/mods": "dic",
-"/puntos_habilidad/nodos/hac_2/mods/costo_subsidios": "num",
 "/puntos_habilidad/nodos/hac_2/mods/fiscal_regen": "num",
 "/puntos_habilidad/nodos/hac_2/nivel": "num",
 "/puntos_habilidad/nodos/hac_2/nombre": "texto",
