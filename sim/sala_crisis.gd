@@ -4,10 +4,10 @@ extends RefCounted
 ## estallido social— donde las primeras horas pesan mucho»). Cuatro tipos novelizados (leyes.json › sala_crisis › tipos; hechos reales con
 ## fuente en data/fuentes.json, nombres y cifras del juego ficticios). Cada semana de gobierno, desde primera_semana, pasado el enfriamiento y
 ## bajo max_por_gobierno, una crisis estalla con prob_semana (sorteo con la semilla y la semana, sin el azar del motor) entre los tipos posibles
-## (meses y condición). Al estallar: golpe inmediato, choque económico y una carta para responder sube al mazo (hechos_cartas); el aviso va
-## como evento urgente del ritmo compartido (gasta fichas). Luego, cuatro decisiones en horas (H+1, H+6, H+24, H+72): los efectos de cada
-## opción se multiplican por peso_hora de su etapa (las primeras pesan más), algunas dejan un eco semanal, marcas que abren otras opciones
-## (requiere), cambios en la relación del gobernador de la zona y hechos en el ministro a cargo (crisis_bien o crisis_mal). Lo que no se
+## (época «desde»/«hasta», meses y condición). Al estallar: golpe inmediato, choque económico y una carta para responder sube al mazo
+## (hechos_cartas); el aviso va como evento urgente del ritmo compartido (gasta fichas). Luego, cuatro decisiones en horas (H+1, H+6,
+## H+24, H+72): los efectos de cada opción se multiplican por peso_hora de su etapa (las primeras pesan más), algunas dejan un eco
+## semanal, marcas que abren otras opciones (requiere), cambios en la relación del gobernador de la zona y hechos en el ministro a cargo (crisis_bien o crisis_mal). Lo que no se
 ## decide esa semana se resuelve solo al amanecer siguiente con la opción por defecto y el costo sin_conduccion. balance_semanas después llega
 ## un aviso con el balance según el puntaje (suma de calidad × peso). Cada decisión es una entrada «ext» (módulo «sala»).
 ## Estado: estado.extra["sala"] = {c: ciclo, n: crisis del gobierno, ult: semana de la última, act: {tipo, sem, etapa, dec: [índices],
@@ -19,6 +19,7 @@ const _SIN_EVENTOS: Array[Dictionary] = []
 
 var _ref: WeakRef
 var _cfg_c: Dictionary = {}
+var _epoca_c: Array = [null, false]  # [escenario, ¿de época?]: EpocaModos.de_epoca recorre el índice, se consulta una vez por escenario
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -55,6 +56,67 @@ func estado() -> Dictionary:
 func tipo(id: String) -> Dictionary:
 	## Datos de un tipo de crisis ({} si no existe).
 	return cfg().get("tipos", _NADA).get(id, _NADA)
+
+
+func fecha_semana() -> String:
+	## Fecha ISO (AAAA-MM-DD) del primer día de la semana en curso, con el calendario de la partida (el de la época en un escenario histórico).
+	return Time.get_date_string_from_unix_time((_ref.get_ref() as MotorTurno).mod.ley_presupuestos.dia_semana())
+
+
+func vigente(t: String, fecha: String = "") -> bool:
+	## ¿Cabe el tipo `t` en `fecha` (la de esta semana si va vacía)? Entre su «desde» y su «hasta» (leyes.json › sala_crisis › nota_epoca):
+	## una crisis que nombra lo que aún no existía no estalla en un gobierno de otra época.
+	return cabe(tipo(t), fecha if fecha != "" else fecha_semana())
+
+
+static func cabe(c: Dictionary, fecha: String) -> bool:
+	## ¿Cabe el tipo de crisis `c` (sus datos) en `fecha` (ISO)? Entre su «desde» y su «hasta», ambos incluidos; {} nunca cabe.
+	return not c.is_empty() and fecha >= String(c.get("desde", "")) and (not c.has("hasta") or fecha <= String(c["hasta"]))
+
+
+static func equivalente(cfg_sala: Dictionary, t: String, fecha: String) -> String:
+	## El tipo `t` si cabe en `fecha`; si no, el primero de su «familia» que quepa (un terremoto de 1835 por el de hoy) o, sin ninguno, el
+	## primero que quepa en el orden. "" si ninguno cabe. Para la crisis programada del desafío en un gobierno de época.
+	var tipos: Dictionary = cfg_sala.get("tipos", _NADA)
+	if cabe(tipos.get(t, _NADA), fecha):
+		return t
+	var fam := String((tipos.get(t, _NADA) as Dictionary).get("familia", ""))
+	var primero := ""
+	for x in cfg_sala.get("orden", []):
+		var c: Dictionary = tipos.get(String(x), _NADA)
+		if not cabe(c, fecha):
+			continue
+		if fam != "" and String(c.get("familia", "")) == fam:
+			return String(x)
+		if primero == "":
+			primero = String(x)
+	return primero
+
+
+func persona(id: String, fecha: String = "") -> Dictionary:
+	## Persona de la sala con el cargo que tenía en `fecha` (la semana en curso si va vacía): si trae «antes» (de lo más antiguo a lo más
+	## nuevo) y la fecha cae hasta ese «hasta», el cargo con el nombre de la institución de entonces (ONEMI antes de SENAPRED).
+	var p: Dictionary = cfg().get("personas", _NADA).get(id, _NADA)
+	var antes: Array = p.get("antes", [])
+	if antes.is_empty():
+		return p
+	var f := fecha if fecha != "" else fecha_semana()
+	for a in antes:
+		if f <= String(a["hasta"]):
+			var q := p.duplicate()
+			q["cargo"] = String(a["cargo"])
+			return q
+	return p
+
+
+func cargo_gob(fecha: String = "") -> String:
+	## Cargo de quien encabeza la región de la crisis en `fecha` (la semana en curso si va vacía), según sala_crisis › gob_antes: antes
+	## de que asumieran los gobernadores regionales electos (14-jul-2021) era el intendente regional. "" si rige el de hoy.
+	var f := fecha if fecha != "" else fecha_semana()
+	for a in cfg().get("gob_antes", []):
+		if f <= String(a["hasta"]):
+			return String(a["cargo"])
+	return ""
 
 
 func pendiente() -> Dictionary:
@@ -294,8 +356,10 @@ func amanecer() -> void:
 			return
 	var prog := DesafioSemanal.crisis_programada(_m.estado.partido)
 	if not prog.is_empty() and _m.estado.ciclo == 1:  # desafío de la semana (v2): la misma crisis, en la misma semana, para todos; ninguna al azar
-		if _m.estado.turno_actual == int(prog["semana"]) and not tipo(String(prog["tipo"])).is_empty():
-			_abrir(String(prog["tipo"]))
+		if _m.estado.turno_actual == int(prog["semana"]):
+			var tp := equivalente(cfg(), String(prog["tipo"]), fecha_semana())  # en un gobierno de época, una de su familia que quepa
+			if tp != "":
+				_abrir(tp)
 		return
 	if _m.estado.turno_actual < int(cfg()["primera_semana"]):
 		return
@@ -318,13 +382,29 @@ func _garantizada(_m: MotorTurno, s: Variant) -> bool:
 
 
 func _elegir(h: int) -> String:
-	## Tipo de crisis entre los posibles hoy (meses y condición), con su peso.
+	## Tipo de crisis entre los posibles hoy (época, meses y condición), con su peso. "" si ninguno cabe: esa semana no estalla ninguna.
 	var _m: MotorTurno = _ref.get_ref()
-	var mes := int(Time.get_datetime_dict_from_unix_time(_m.mod.ley_presupuestos.dia_semana())["month"])
+	var hoy := fecha_semana()
+	var mes := hoy.substr(5, 2).to_int()
 	var cands: Array = []
 	var total := 0.0
+	var vistos := {}  # en un gobierno de época ninguna crisis se repite (Repaso conjunto, 28-dic-2026); en la partida de hoy, solo las de otra época
+	var esc: Variant = _m.estado.partido.get("escenario")
+	if not is_same(_epoca_c[0], esc):
+		_epoca_c = [esc, EpocaModos.de_epoca(esc)]
+	var inicio := _m.eventos.semana_abs() - _m.estado.turno_actual  # la semana 1 del gobierno es inicio + 1
+	for f in _st()["hist"]:
+		if int(f["sem"]) > inicio:
+			vistos[String(f["tipo"])] = true
+	_m.eventos._indice()
 	for t in cfg()["orden"]:
+		if not vigente(String(t), hoy):
+			continue
 		var c := tipo(String(t))
+		if vistos.has(String(t)) and (bool(_epoca_c[1]) or c.has("hasta")):
+			continue
+		if _m.estado.ciclo == 1 and (c.get("lo_cubren", []) as Array).any(func(id: String) -> bool: return _m.eventos._por_id.has("esc_" + id)):
+			continue  # el primer periodo ya trae ese hecho real (Chillán 1939, Valdivia 1960…); sus eventos no vuelven en el segundo
 		var meses: Array = c.get("meses", [])
 		if not meses.is_empty() and not meses.has(mes):
 			continue
@@ -366,5 +446,5 @@ func eventos_semana() -> Array[Dictionary]:
 		var pts := float(bal["pts"])
 		var clave := "bueno" if pts >= float(b["bueno"]) else ("malo" if pts <= float(b["malo"]) else "medio")
 		res.append({"id": "sala_balance_%s_%d" % [String(bal["tipo"]), int(bal["sem"])], "titulo": String(tb["titulo"]) % String(tipo(String(bal["tipo"]))["nombre"]),
-			"descripcion": String(tb[clave]), "hora": "09:00", "votacion": null, "efectos": [], "menor": true})
+			"descripcion": String(tipo(String(bal["tipo"])).get("textos_balance", tb)[clave]), "hora": "09:00", "votacion": null, "efectos": [], "menor": true})
 	return res

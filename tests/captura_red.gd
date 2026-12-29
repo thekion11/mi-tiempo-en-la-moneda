@@ -38,6 +38,18 @@ func _correr() -> void:
 	var red := PantallaRed.crear(m)
 	root.add_child(red)
 	await _guardar("hoy")
+	var ver: Button = red.find_child("VerP1", true, false)
+	if ver != null:
+		ver.pressed.emit()
+		await _guardar("linea")
+		var pl := red.find_child("PanelLinea", true, false)
+		(pl.find_child("Menos", true, false) as Button).pressed.emit()
+		var sc: ScrollContainer = pl.find_children("*", "ScrollContainer", true, false)[0]
+		await process_frame
+		sc.scroll_vertical = 9999
+		await _guardar("linea_abajo")
+		pl.queue_free()
+		await process_frame
 	var barra: HSlider = red.find_child("Tiempo", true, false)
 	for h in RedCrecimiento.hitos(m):
 		print(">> ", h["iso"], " ", RedCrecimiento.texto(h))

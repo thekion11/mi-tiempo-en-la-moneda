@@ -21,22 +21,32 @@ static func _t(texto: String) -> String:
 	return String(TranslationServer.translate(texto)) if texto != "" else texto
 
 
+static func ingles() -> bool:
+	## Si el juego está en inglés, para las cifras (coma de miles, punto decimal). Lee TranslationServer: la simulación no usa Idioma; en las pruebas sin idioma queda «es».
+	return TranslationServer.get_locale().begins_with("en")
+
+
 static func miles(n: int) -> String:
-	## Entero con punto de miles (formato chileno): 9000 -> «9.000».
+	## Entero con punto de miles (formato chileno): 9000 -> «9.000»; en inglés con coma, «9,000», como Tema.miles en la interfaz.
+	var sep := "," if ingles() else "."
 	var s := str(absi(n))
 	var res := ""
 	while s.length() > 3:
-		res = "." + s.substr(s.length() - 3) + res
+		res = sep + s.substr(s.length() - 3) + res
 		s = s.substr(0, s.length() - 3)
 	return ("-" if n < 0 else "") + s + res
 
 
 static func cifra(v: Variant) -> String:
 	## Número para un texto, redondeado a un decimal: entero con miles si el decimal es cero; si no, un decimal con coma.
+	if not is_finite(float(v)):
+		return str(v)  # inf o nan tal cual (antes salía «0,inf»)
 	var t := "%.1f" % float(v)
 	if t.ends_with(".0"):
 		return miles(t.to_int())
-	return t.replace(".", ",")
+	var entero := t.get_slice(".", 0)  # la parte entera también con su separador de miles: «1.234,5» o «1,234.5»
+	var signo := "-" if entero.begins_with("-") else ""
+	return signo + miles(absi(entero.to_int())) + ("." if ingles() else ",") + t.get_slice(".", 1)
 
 
 static func conteo(clave: String, n: int) -> String:
@@ -46,10 +56,13 @@ static func conteo(clave: String, n: int) -> String:
 
 
 static func _citar(titulos: Array) -> String:
-	var q: Array = titulos.map(func(t: String) -> String: return "«%s»" % t)
+	## Títulos entre comillas y en lista: «A», «B» y «C»; en inglés traducidos, “A”, “B” and “C” (play-review 29-dic: salía «A» y «B» en español),
+	## y las comillas de adentro pasan a simples: “Clean-up plan for ‘sacrifice zones’”.
+	var en := ingles()
+	var q: Array = titulos.map(func(t: String) -> String: return ("“%s”" % _t(t).replace("“", "‘").replace("”", "’")) if en else "«%s»" % _t(t))  # sin “ ” anidadas
 	if q.size() <= 1:
 		return "".join(q)
-	return ", ".join(q.slice(0, q.size() - 1)) + " y " + String(q[q.size() - 1])
+	return ", ".join(q.slice(0, q.size() - 1)) + (" and " if en else " y ") + String(q[q.size() - 1])
 
 
 static func destacadas(m: MotorTurno, r: Dictionary) -> Array:
@@ -106,14 +119,17 @@ static func valores(m: MotorTurno, r: Dictionary) -> Dictionary:
 	v["rupturas_txt"] = conteo("rupturas", int(r["rupturas"]))
 	v["leyes_titulos"] = _citar(destacadas(m, r))
 	var obras := e.obras_terminadas
-	v["obra"] = String(obras[obras.size() - 1].get("nombre", "")) if not obras.is_empty() else ""
+	v["obra"] = NombreCompuesto.de_obra(obras[obras.size() - 1], e.lineas_jugador) if not obras.is_empty() else ""  # «título · variante»: la variante traducida; el nombre propio de la línea, tal cual
 	v["obras_otras"] = conteo("obras", obras.size() - 1)
 	v["empresa"] = ""
 	var creadas: Dictionary = e.extra.get("empresas_prop", {}).get("creadas", {})
 	if not creadas.is_empty():
 		var sec := String(creadas[creadas.keys()[creadas.size() - 1]])
-		v["empresa"] = String(m.mod.empresas.prop.cfg()["sectores"].get(sec, {}).get("nombre", ""))
-	v["linea"] = String(e.lineas_jugador[e.lineas_jugador.size() - 1].get("nombre", "")) if not e.lineas_jugador.is_empty() else ""
+		v["empresa"] = _t(String(m.mod.empresas.prop.cfg()["sectores"].get(sec, {}).get("nombre", "")))
+	v["linea"] = ""
+	if not e.lineas_jugador.is_empty():  # el nombre que escribió el jugador queda tal cual; el título de la propuesta, traducido
+		var lj: Dictionary = e.lineas_jugador[e.lineas_jugador.size() - 1]
+		v["linea"] = String(lj.get("nombre", "")) if bool(lj.get("nombre_propio", false)) else _t(String(lj.get("nombre", "")))
 	v["traicion"] = _t(_nombre(m, String(r.get("traicion_id", ""))))
 	v["leal"] = _t(_nombre(m, _leal(m, r)))
 	return v
@@ -204,7 +220,13 @@ static func _destino(m: MotorTurno, pj: String, clave: String) -> Dictionary:
 	var t := _elegir(m, clave, pj)
 	if b.is_empty() or t == "":
 		return {}
-	return {"id": pj, "nombre": String(b["nombre"]), "cargo": String(b.get("cargo", "")), "texto": t, "clave": clave}
+	var cargo := String(b.get("cargo", ""))
+	if String(b.get("tipo", "")) == "ministro" and not m.estado.gabinete.has(pj) and cargo != "":
+		# repaso 29-dic: quien dejó el gabinete (p. ej. el ministro de Hacienda reemplazado que después te traicionó) no aparece con la
+		# misma cartera que el titular de hoy; la forma es neutra en género (los ministros no traen género en los datos) y sin artículo, porque
+		# las carteras de época no son «Ministerio» («Secretaría de Hacienda», «Real Hacienda», «Maestre de campo general del Reino»)
+		cargo = String(_tx().get("cargos", {}).get("extitular", "{cartera}")).format({"cartera": _t(cargo)})
+	return {"id": pj, "nombre": String(b["nombre"]), "cargo": cargo, "texto": t, "clave": clave}
 
 
 static func destinos(m: MotorTurno, r: Dictionary) -> Array[Dictionary]:
@@ -228,10 +250,13 @@ static func destinos(m: MotorTurno, r: Dictionary) -> Array[Dictionary]:
 		pares.append([_de_grupo(m, "prensa", false), "prensa_" + ("caido" if motivo == "crisis" else String(r["tramo"]))])
 	var res: Array[Dictionary] = []
 	var vistos := {}
+	var traidor := String(r.get("traicion_id", ""))
 	for par in pares:
 		if String(par[0]) == "" or vistos.has(par[0]):
 			continue
-		var d := _destino(m, String(par[0]), String(par[1]))
+		# repaso 29-dic: quien te dio la espalda (el epílogo lo dice) tiene siempre el destino «traicion», aunque ocupe otro lugar de la
+		# lista (tu ministro de Hacienda, la jefatura opositora, la prensa o el partido); si no, su tarjeta contradecía al epílogo
+		var d := _destino(m, String(par[0]), "traicion" if traidor != "" and String(par[0]) == traidor else String(par[1]))
 		if not d.is_empty():
 			vistos[par[0]] = true
 			res.append(d)
@@ -242,8 +267,9 @@ static func _clave_oposicion(m: MotorTurno, r: Dictionary) -> String:
 	## Destino de la jefatura opositora, coherente con la sucesión que anuncia MotorMandato.sucesion (mismos umbrales de leyes.json).
 	if String(r["motivo"]) == "crisis":
 		return "opositor_crisis"
-	if (r["cartas_ejecutadas"] as Dictionary).has("reforma_reeleccion"):
+	if m.mod.reeleccion.podra_postular():  # misma condición con que MotorMandato.sucesion calla la línea de sucesión (con tope o derogada, sí hay sucesión)
 		return "opositor_espera"
+	if not SucesionCarrera.sector_propio(m):  # repaso 28-dic: en la zona reñida la sucesión puede decir «ganó la oposición»; sin esto el destino decía que perdió
+		return "opositor_gana"
 	var c: Dictionary = m.catalogo_leyes["sucesion"]
-	var ap := float(r["aprobacion"])
-	return "opositor_pierde" if ap >= float(c["umbral_gana"]) else ("opositor_renida" if ap >= float(c["umbral_renida"]) else "opositor_gana")
+	return "opositor_pierde" if m.estado.ind("aprobacion") >= float(c["umbral_gana"]) else "opositor_renida"

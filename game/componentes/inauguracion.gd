@@ -21,6 +21,9 @@ var otras: Array[String] = []  # nombres de las que no tienen ceremonia propia (
 var al_seguir: Callable
 var cortada: bool = false
 var _corte: float = 0.0  # 0 = cinta entera, 1 = mitades caídas
+## Sonido de llegada por familia (ítem 50, 29-dic): sin uno propio, teleférico, ascensor, barcaza y ciclovía siguen solo con la fanfarria.
+const LLEGADA := {"metro_viaducto": "tren", "metro_subterraneo": "tren", "tranvia": "tren", "tren_rapido": "tren", "tren": "tren",
+	"terminal_buses": "bus", "corredor_buses": "bus", "buses_electricos": "bus"}
 var con_cinematica: bool = false  # esta es la obra de la semana que lleva cinemática
 var fid: String = "generica"
 var sobria: bool = false
@@ -49,7 +52,7 @@ static func _siguiente(capa: Control, p_motor: MotorTurno, lista: Array[Dictiona
 	var resto: Array[String] = []
 	if i == n - 1:
 		for o in lista.slice(n):
-			resto.append(Idioma.t(String(o["nombre"])))
+			resto.append(NombreCompuesto.de_obra(o, p_motor.estado.lineas_jugador))
 	capa.add_child(crear(p_motor, lista[i], i, n, resto, func() -> void: _siguiente(capa, p_motor, lista, i + 1, fin), i == cine))
 
 
@@ -115,11 +118,11 @@ func _ready() -> void:
 		cab += "  ·  %d / %d" % [indice + 1, total]
 	col.add_child(Tema.etiqueta(cab, 11, Tema.ORO, true))
 	var bautizo := TextosCiudadanos.nombre_de_obra(motor, obra)  # el nombre que tú o los vecinos le pusieron al lugar
-	var tit := Tema.etiqueta("«%s»" % bautizo if bautizo != "" else Idioma.t(String(obra.get("nombre", ""))), 24, Tema.TEXTO, true)
+	var tit := Tema.etiqueta("«%s»" % bautizo if bautizo != "" else NombreCompuesto.de_obra(obra, motor.estado.lineas_jugador), 24, Tema.TEXTO, true)
 	tit.name = "TituloInauguracion"
 	col.add_child(tit)
 	if bautizo != "":
-		col.add_child(Tema.etiqueta(Idioma.t(String(obra.get("nombre", ""))), 14, Tema.CREMA))
+		col.add_child(Tema.etiqueta(NombreCompuesto.de_obra(obra, motor.estado.lineas_jugador), 14, Tema.CREMA))
 	var semanas := ceili(float(obra.get("dias_totales", 0)) / maxf(1.0, float(motor.estado.dias_por_turno)))
 	var ret := int(obra.get("retrasos", 0))
 	var sin_region := String(obra.get("region", "")) == ""  # repaso 29-dic: sin región no se nombra un lugar (un efecto regional cae en una sola región)
@@ -195,10 +198,12 @@ func cortar() -> void:
 	if cortada:
 		return
 	cortada = true
-	Feedback.sonar("pagina" if sobria else "fanfarria")
+	Feedback.sonar("pagina" if sobria else ("campanilla" if fid == "escuela" else "fanfarria"))  # la escuela toca su campana
 	Feedback.vibrar(40)
 	_boton.text = Idioma.t("Siguiente inauguración") if indice < total - 1 else Idioma.t("Seguir")
 	if not Movimiento.activo():
+		if not sobria and LLEGADA.has(fid):
+			Feedback.sonar(String(LLEGADA[fid]))
 		_corte = 1.0
 		_cinta.queue_redraw()
 		return
@@ -206,6 +211,8 @@ func cortar() -> void:
 	tw.tween_method(func(t: float) -> void:
 		_corte = t
 		_cinta.queue_redraw(), 0.0, 1.0, 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	if not sobria and LLEGADA.has(fid):  # el tren o el bus llega cuando cae la cinta
+		tw.tween_callback(Feedback.sonar.bind(String(LLEGADA[fid])))
 	if con_cinematica:  # la cinemática se lleva la maqueta (un solo SubViewport vivo) y al terminar sigue la semana
 		tw.tween_callback(func() -> void:
 			var m := _maqueta

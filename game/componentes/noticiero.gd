@@ -42,11 +42,11 @@ static func cinta_de(eventos: Array) -> Array[String]:
 		if t == "" or bool(ev.get("memoria", false)):
 			continue
 		if bool(ev.get("menor", false)):
-			res.append(t)
+			res.append(Idioma.t(t))  # sim/ los arma en español (el aviso de la encuesta del plebiscito: FrasesSim)
 		else:
 			mayores += 1
 			if mayores > MAX_TITULARES:
-				res.append(t)
+				res.append(Idioma.t(t))
 	return res
 
 

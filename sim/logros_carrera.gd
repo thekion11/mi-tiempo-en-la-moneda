@@ -38,6 +38,8 @@ static func meta(l: Dictionary) -> Dictionary:
 		var clave := String(k)
 		if clave.ends_with("_max") or clave == "tramo_min" or clave == "carta_ejecutada":
 			return {}
+		if clave == "semanas_min":  # pide un mandato completo: condición de entrada, no una marca que mejorar
+			continue
 		if clave.ends_with("_min"):
 			mins.append(clave)
 	if mins.size() != 1:
@@ -81,5 +83,8 @@ static func mejores(previos: Dictionary, r: Dictionary, leyes: Dictionary) -> Di
 		var mt := meta(l)
 		if mt.is_empty() or not (r.get(mt["campo"]) is float or r.get(mt["campo"]) is int):
 			continue
+		var req: Dictionary = l["requisitos"]
+		if (req.has("motivo") and String(req["motivo"]) != String(r.get("motivo", ""))) or float(r.get("semanas", 0)) < float(req.get("semanas_min", 0)):
+			continue  # un periodo que no podía lograrlo (derrota, caída, partida corta) no cuenta como progreso
 		res[mt["campo"]] = maxf(float(res.get(mt["campo"], 0.0)), float(r[mt["campo"]]))
 	return res

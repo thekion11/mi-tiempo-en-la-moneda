@@ -40,7 +40,7 @@ func pendientes() -> Array[Dictionary]:
 	for i in range(e.obras_en_curso.size()):
 		var o: Dictionary = e.obras_en_curso[i]
 		var r := int(o.get("retrasos", 0))
-		if r >= int(cfg["retrasos_aviso"]):
+		if r >= int(cfg["retrasos_aviso"]) and int(o.get("pausa", 0)) <= 0:
 			res.append({"tipo": "obra", "idx": i, "peso": float(r), "texto": "%s lleva %s y va en la fase %d de 5. Acelérala con un movimiento interno («Acelerar»)." % [String(o["nombre"]), ("1 retraso" if r == 1 else "%d retrasos" % r), MotorObras.fase_de(o)]})
 	for p in e.agenda:
 		var faltan := int(p["dia_etapa_fin"]) - e.dia_actual

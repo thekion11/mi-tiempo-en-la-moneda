@@ -292,7 +292,7 @@ const TEXTOS := {
 	"version_invalida": "Esa versión de la reforma no existe: elige una sola reelección o sin límite.",
 	"region_invalida": "Esa región no sirve para esta carta: toca otra región en el mapa.",
 	"fuera_de_previa": "Las candidaturas parlamentarias se inscriben solo en la etapa previa, antes de la campaña.",
-	"inscripcion_cerrada": "La inscripción de candidaturas cerró el 18 de agosto (Servel): sigue preparando tus listas con cartas hasta la campaña.",
+	"inscripcion_cerrada": "La inscripción de candidaturas ya cerró (Servel): sigue preparando tus listas con cartas hasta la campaña.",
 	"partido_invalido": "Ese partido no puede ir en tu pacto: elige otro de la lista.",
 	"ya_en_pacto": "Ya vas en lista común con ese partido: elige otro o deja el pacto.",
 	"pacto_lleno": "Tu pacto ya tiene el máximo de aliados: deja uno antes de sumar otro.",
@@ -408,6 +408,15 @@ const TEXTOS := {
 	"glosa_ya_respondida": "Ya respondiste la glosa de esa bancada este año: espera el próximo debate del presupuesto.",
 	"glosa_sin_oferta": "Esa bancada no pide glosa en este debate: elige una de la lista.",
 	"glosa_accion_invalida": "Elige aceptar o rechazar la glosa.",
+	"metro_no_funciona": "Esa línea todavía no lleva pasajeros: espera a que abra su primer tramo.",
+	"metro_faltan_trenes": "No alcanzan los vehículos para pasar tan seguido: pide más o elige otra frecuencia.",
+	"metro_pedido_en_camino": "Ya hay un pedido en camino para esa línea: espera a que llegue para hacer otro.",
+	"metro_flota_completa": "Ya tiene todos los que le sirven: elige una frecuencia más seguida para usarlos.",
+	"imprevisto_cerrado": "Ese imprevisto ya se resolvió: la obra sigue su plazo.",
+	"obra_detenida": "La obra está detenida por un imprevisto: resuélvelo o espera a que se retome para acelerarla.",
+	"dia_red_cerrado": "Ese día ya se cerró: suma vehículos de reserva y espera el próximo.",
+	"dia_red_sin_reserva": "Faltan vehículos de reserva: pide más en la ficha de la línea o elige otra salida.",
+	"metro_espera": "Esa línea cambió hace poco: espera unas semanas para ver cómo responde.",
 	"indulto_sin_carpeta": "Esa carpeta ya se cerró: la próxima llega en unos meses.",
 	"ciudadanos_cerrada": "Esa carta ya no espera respuesta.",
 	"ciudadanos_sin_opinion": "De eso no hay una opinión tuya que cambiar: primero opina cuando te lo pregunten.",
@@ -431,8 +440,8 @@ static func texto(r: Dictionary) -> String:
 		var n := int(r["semanas"])
 		t = Idioma.t("El Congreso lo rechazó. Puedes volver a presentarla en %d %s, o reingresar una versión reducida desde «Presentar un proyecto».") % [n, Idioma.t("semana" if n == 1 else "semanas")]
 	if String(r.get("razon", "")) == "fiscal_insuficiente" and r.has("mensaje"):  # el Corrector: cuánto hay, cuánto pide y qué hacer
-		t = "%s %s" % [String(r["mensaje"]), String(r.get("alternativa", t))]
-	var alt := String(r.get("alternativa", ""))  # la salida del Corrector se muestra siempre (#174), sin repetirla
+		t = "%s %s" % [Idioma.t(String(r["mensaje"])), Idioma.t(String(r.get("alternativa", t)))]  # sim/ lo arma en español: FrasesSim
+	var alt := Idioma.t(String(r.get("alternativa", "")))  # la salida del Corrector se muestra siempre (#174), sin repetirla
 	if alt != "" and not t.contains(alt):
 		t = "%s %s" % [t, alt]
 	return t

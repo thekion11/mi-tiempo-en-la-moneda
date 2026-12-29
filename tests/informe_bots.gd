@@ -49,6 +49,7 @@ func _init() -> void:
 						Bots.jugar_turno(m, pol, rng)
 						m.terminar_turno()
 						guardia += 1
+					Bots.jugar_previa(m)  # 27-dic-2026: etapa previa corta antes de la segunda campaña
 					if m.estado.etapa == "campana":
 						for _t in range(int(datos["leyes"]["hemiciclo"]["semanas_campana"])):
 							Bots.jugar_turno(m, pol, rng)

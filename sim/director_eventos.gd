@@ -105,7 +105,7 @@ func mes_actual() -> int:
 	var cal: Dictionary = _m.catalogo_leyes["calendario"]
 	var e := _m.estado
 	var base := String(cal["fecha_inicio_mandato"] if (e.etapa == "gobierno" or e.ciclo > 1) else cal["fecha_inicio_campana"])
-	if e.etapa == "previa":
+	if e.etapa == "previa" and e.ciclo == 1:  # desde el ciclo 2 la etapa previa corta va en el reloj de la carrera (PreviaCiclos)
 		base = _m.mod.previa.fecha_inicio()  # con la semana del partido parte 7 días antes (§ER)
 	var dias := (e.dia_actual - 1) if e.etapa == "gobierno" else (e.turno_actual - 1) * e.dias_por_turno
 	var total := dias + (e.dias_carrera if e.ciclo > 1 else 0)
