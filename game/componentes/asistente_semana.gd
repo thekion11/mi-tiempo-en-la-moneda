@@ -36,6 +36,10 @@ static func abrir(d: PantallaDia) -> DialogoPersonaje:
 		ops.append({"texto": Idioma.t("Ir: ") + Idioma.t(String(p["texto"])), "detalle": Idioma.t("Lo dejaste pendiente esta semana."), "accion": func() -> void:
 			if pe == "nacion":
 				Despacho.ir_nacion(d, 2)
+			elif pe == "dia_red":
+				PanelDiaRed.abrir(d)
+			elif pe == "imprevisto":
+				PanelImprevisto.abrir(d)
 			else:
 				d._abrir_panel(pe)})
 	ops.append({"texto": Idioma.t("Hablar con el equipo"), "detalle": Idioma.t("Despacho: cada área te dice lo suyo y te lleva a su menú."), "accion": func() -> void: Despacho.abrir(d)})
@@ -84,6 +88,12 @@ static func lineas(motor: MotorTurno) -> Array:
 	var ind := PanelIndulto.linea(motor)  # §IN: llegó una carpeta de indulto, vence o hay noticias de una cerrada
 	if not ind.is_empty():
 		out.append(ind)
+	var dia := PanelDiaRed.linea(motor)  # un día difícil en una de tus líneas: hay que responder esta semana
+	if not dia.is_empty():
+		out.append(dia)
+	var imp := PanelImprevisto.linea(motor)  # la obra de una de tus líneas está detenida
+	if not imp.is_empty():
+		out.append(imp)
 	var ciu := PanelCiudadanos.linea(motor)  # §VC: una carta nueva, una que vence o algo que pasó con lo que dijiste
 	if not ciu.is_empty():
 		out.append(ciu)
