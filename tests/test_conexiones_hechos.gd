@@ -59,8 +59,12 @@ func _init() -> void:
 			_check(metas.has(String(d["meta"])), "la carta %s espera la meta %s, que no existe" % [id, String(d["meta"])])
 	var cadenas: Array = []
 	_buscar(datos["eventos"], "evento", cadenas)  # opciones › cadena › evento
+	var vacias_en_ramas: Array = []  # una rama de crisis larga con evento vacío significa «ese capítulo no llega» (CrisisLargas.rama)
+	_buscar(datos["eventos"].map(func(e: Dictionary) -> Variant: return e.get("ramas", [])), "evento", vacias_en_ramas)
+	_check(cadenas.count("") == vacias_en_ramas.count(""), "un evento vacío solo vale en una rama de crisis larga")
 	for c in cadenas:
-		_check(eventos.has(c), "una opción encadena el evento %s, que no existe" % c)
+		if c != "":
+			_check(eventos.has(c), "una opción encadena el evento %s, que no existe" % c)
 	var crean: Dictionary = leyes.get("empresas_estado", {}).get("propiedad", {}).get("cartas_crean", {})
 	var sectores: Dictionary = leyes.get("empresas_estado", {}).get("propiedad", {}).get("sectores", {})
 	for cid in crean.keys():
