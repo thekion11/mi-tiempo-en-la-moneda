@@ -101,6 +101,13 @@ func _armar() -> void:
 	_pie.add_child(_cerrar())
 
 
+static func vestir_cara(cara: PersonajePixel, lider: Dictionary) -> void:
+	## La cara de un líder ficticio, con el peinado que corresponde a su género.
+	cara.nombre = String(lider["nombre"])
+	cara.rol = "dirigente"
+	cara.pistas = {"fem": String(lider["genero"]) == "f"}
+
+
 func _tarjeta_faccion(f: Dictionary) -> Control:
 	var fc := motor.mod.facc
 	var i := FaccionesPartido.IDS.find(String(f["id"]))
@@ -109,9 +116,7 @@ func _tarjeta_faccion(f: Dictionary) -> Control:
 	var cab := HBoxContainer.new()
 	cab.add_theme_constant_override("separation", 8)
 	var cara := PersonajePixel.new()
-	cara.nombre = String(lider["nombre"])
-	cara.rol = "dirigente"
-	cara.pistas = {"fem": String(lider["genero"]) == "f"}
+	vestir_cara(cara, lider)
 	cara.escala = 2
 	cara.encuadre = "cara"
 	cara.animado = false

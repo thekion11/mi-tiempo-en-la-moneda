@@ -100,6 +100,11 @@ func _facciones_lideres(datos: Dictionary) -> void:
 		for i in 3:
 			vistos[i][fc.lider(i)["nombre"]] = true
 			_check(fc.lider(i) == fc.lider(i), "estable")
+			var cara := PersonajePixel.new()
+			PanelFacciones.vestir_cara(cara, fc.lider(i))
+			var fem := String(fc.lider(i)["genero"]) == "f"
+			_check(RostroRasgos.presentacion(cara.pistas) == (1 if fem else 0), "el retrato sigue el género del líder")
+			cara.free()
 	_check(vistos.all(func(v: Dictionary) -> bool: return v.size() == 5), "todas las personas pueden salir (%s)" % str(vistos.map(func(v: Dictionary) -> int: return v.size())))
 	m.estado.partido[ReglasGuardado.MARCA] = ReglasGuardado.GABINETE - 1
 	_check(fc.lider(0) == datos["leyes"]["facciones"]["lideres"][fc.lado()][0][0], "una partida de antes conserva a sus líderes")
