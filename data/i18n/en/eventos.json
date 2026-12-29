@@ -2058,7 +2058,7 @@
   },
   "evt_ras_tui_bono": {
    "titulo": "You announced it too soon",
-   "descripcion": "You posted about a winter allowance that Finance was still working out. People are already queuing at the offices and the form doesn't exist.",
+   "descripcion": "You posted about an allowance that Finance was still working out. People are already queuing at the offices and the form doesn't exist.",
    "opciones.0.texto": "Pay it exactly as you wrote it",
    "opciones.1.texto": "Pay it only to those who need it most",
    "opciones.2.texto": "Withdraw the announcement and explain"

@@ -2999,6 +2999,8 @@ Quinta de las cinco ideas de metro que eligió el dueño («Prepara las cinco»,
 
 **Épocas:** los quince eventos piden 1990 o 2010 (`tools/epocas_eventos_genericos.json`); la Colonia quita ahora 358 de 361.
 
+**Segundo revisor (29-dic-2026):** jugó 69 gobiernos con dos rasgos; textos, traducciones y repeticiones bien. Corregido: «Restringir autos» era mejor en todo que «Llamar a no encender la leña» (ahora cuesta 1 de capital), Chacalluta desde 2022 (la gente varada queriendo salir es de 2023), la emergencia ambiental desde 2010 (el recambio de estufas parte en 2011) y el bono ya no es «de invierno» porque salía en cualquier mes. La prueba revisa ahora también que ninguna opción de las once crisis regionales sobre.
+
 **Pruebas:** `tests/test_eventos_rasgo_region.gd` (nueva); las 449 `tests/test_*.gd` en verde en la rama. `test_regiones_voz` sube de 55 a 75 la relación de las regiones que no miran el pedido, para que ninguna crisis se le adelante; sus comprobaciones no cambian. Huellas y partida de muestra regeneradas; capa en inglés sellada.
 
 **También corregido:** las cinco crisis regionales de antes salían en cualquier época («Contaminación industrial» en 1891). Ahora llevan `desde`: escasez hídrica 1981 (Código de Aguas), paro portuario 1990, movimiento austral 2000, zona contaminada 1994 (Ley 19.300) y temporal 1932. El gobierno de hoy no cambia.

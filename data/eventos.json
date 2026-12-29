@@ -17823,7 +17823,7 @@
     "hora_etiqueta": "09:00",
     "peso_sorteo": 0.1,
     "titulo": "Lo anunciaste antes de tiempo",
-    "descripcion": "Publicaste un bono de invierno que Hacienda todavía estaba calculando. Ya hay fila en las oficinas y el formulario no existe.",
+    "descripcion": "Publicaste un bono que Hacienda todavía estaba calculando. Ya hay fila en las oficinas y el formulario no existe.",
     "votacion": null,
     "efectos_base": [],
     "etapa": "gobierno",

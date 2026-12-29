@@ -82,6 +82,16 @@ func _contenido() -> void:
 		for i in range(ops.size()):
 			for j in range(ops.size()):
 				_check(i == j or not _domina(ops[i], ops[j]), "%s: la opción %d no deja sin sentido a la %d" % [e["id"], i, j])
+	var crisis: Dictionary = datos["leyes"]["regiones_voz"]["crisis"]
+	for k in crisis:  # las crisis regionales: la relación con la región también cuenta
+		var lista: Array = []
+		for op in (crisis[k]["opciones"] as Dictionary).values():
+			var o: Dictionary = (op as Dictionary).duplicate(true)
+			o["efectos"].append({"ind": "relacion", "delta": op.get("relacion", 0)})
+			lista.append(o)
+		for i in range(lista.size()):
+			for j in range(lista.size()):
+				_check(i == j or not _domina(lista[i], lista[j]), "%s: la opción %d no deja sin sentido a la %d" % [k, i, j])
 	for r in datos["leyes"]["personaje"]["rasgos"]:
 		_check(int(por_rasgo.get(r, 0)) >= 2, "«%s» tiene al menos dos eventos de gobierno (%d)" % [r, int(por_rasgo.get(r, 0))])
 
