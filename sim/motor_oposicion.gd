@@ -206,7 +206,7 @@ func amanecer() -> void:
 func vista() -> Dictionary:
 	## Para la interfaz (solo lectura): {postura, semanas, semanas_restantes, comisiones, mesas_restantes, prob_negociar, usada: {negociar, criticar, bancada}}.
 	var st := _st()
-	return {"postura": String(st["postura"]), "semanas": semanas(), "semanas_restantes": maxi(0, semanas() - (_ref.get_ref() as MotorTurno).estado.turno_actual + 1), "comisiones": (st["comisiones"] as Array).duplicate(),
+	return {"postura": String(st["postura"]), "semanas": PreviaCiclos.semanas_oposicion(_ref.get_ref()), "semanas_restantes": maxi(0, PreviaCiclos.semanas_oposicion(_ref.get_ref()) - (_ref.get_ref() as MotorTurno).estado.turno_actual + 1), "comisiones": (st["comisiones"] as Array).duplicate(),
 			"mesas_restantes": maxi(0, int(_cfg()["mesa"]["max_por_periodo"]) - int(st["mesas"])), "prob_negociar": prob_negociar(),
 			"usada": {"negociar": _usada("negociar"), "criticar": _usada("criticar"), "bancada": _usada("bancada")},
 			"ofensiva": OposicionOfensiva.vista(_ref.get_ref() as MotorTurno, st) if not OposicionOfensiva.cfg(_ref.get_ref() as MotorTurno).is_empty() else {}}

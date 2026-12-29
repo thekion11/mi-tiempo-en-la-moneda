@@ -77,7 +77,7 @@ static func situacion(p: PantallaCarrera) -> Array:
 	hijos.append(linea("region", CarreraTextos.tr_f("Vives en %s (distrito %d) hace %d años.", [CarreraTextos.region(p.datos, v.region()), int(CarreraListas.distrito(v)[0]), anios])))
 	var c := String(v.st["cargo"])
 	if c != "":
-		hijos.append(linea("gobierno", CarreraTextos.tr_f("Eres %s hasta los %d años.", [CarreraTextos.nombre_cargo(v, c).to_lower(), v.edad(int(v.st["cargo_hasta"]))])))
+		hijos.append(linea("gobierno", CarreraTextos.tr_f("Ejerces la %s hasta los %d años.", [CarreraTextos.cargo_frase(v, c), v.edad(int(v.st["cargo_hasta"]))])))
 	var r: Dictionary = v.st["rival"]
 	hijos.append(linea("red", CarreraTextos.tr_f("Contactos: %d de %d.", [(v.st["contactos"] as Array).size(), int(v.cat["contactos"]["max"])]) + ("" if r.is_empty() else " " + CarreraTextos.tr_f("Tu rival: %s.", [String(r["nombre"])]))))
 	var grilla := GridContainer.new()
@@ -271,7 +271,7 @@ static func campana(p: PantallaCarrera) -> Array:
 	var vuelta2 := int(cand.get("vuelta", 1)) == 2
 	var sem := int(cand["semana"])
 	var tot := CarreraPolitica.semanas(v)
-	var hijos: Array = [titular("candidaturas", CarreraTextos.tr_f("Semana %d de %d", [sem + 1, tot]), CarreraTextos.tr_f("Segunda vuelta a %s" if vuelta2 else "Campaña a %s", [CarreraTextos.nombre_cargo(v, cargo).to_lower()])), CarreraVotos.semanas(sem, tot)]
+	var hijos: Array = [titular("candidaturas", CarreraTextos.tr_f("Semana %d de %d", [sem + 1, tot]), CarreraTextos.tr_f("Segunda vuelta por la %s" if vuelta2 else "Campaña por la %s", [CarreraTextos.cargo_frase(v, cargo)])), CarreraVotos.semanas(sem, tot)]
 	var id := "campana_%s_%d_%d" % [cargo, int(v.st["t"]), 2 if vuelta2 else 1]
 	var caras := CarreraVotos.rostros(v)
 	var tu := Idioma.t("Tú")
@@ -334,9 +334,9 @@ static func campana(p: PantallaCarrera) -> Array:
 
 static func resultado(p: PantallaCarrera, res: Dictionary) -> Array:
 	var v := p.vida
-	var cargo := CarreraTextos.nombre_cargo(v, String(res["cargo"])).to_lower()
+	var cargo := CarreraTextos.cargo_frase(v, String(res["cargo"]))
 	var gano := bool(res["gano"])
-	var titulo := CarreraTextos.tr_f("Ganaste: eres %s" if gano else "Perdiste la elección a %s", [cargo])
+	var titulo := CarreraTextos.tr_f(("Ganaste una %s" if CarreraPolitica.modo(v, String(res["cargo"])) == "lista" else "Ganaste la %s") if gano else "Perdiste la elección por la %s", [cargo])
 	var det := ""
 	match String(res.get("modo", "")):
 		"lista":
