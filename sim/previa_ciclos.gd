@@ -31,7 +31,14 @@ static func al_continuar(m: MotorTurno, con_fecha: bool, con_previa: bool) -> vo
 static func activa(m: MotorTurno) -> bool:
 	## ¿Esta carrera abre etapa previa antes de cada campaña? (la entrada «continuar» llevó «previa» y los datos la tienen activa).
 	return bool(m.estado.extra.get(CLAVE, false)) and bool(cfg(m).get("activo", false)) and bool(m.catalogo_leyes.get("etapa_previa", {}).get("activo", false)) \
-			and not m.legal.sin_congreso() and bool(m.catalogo_leyes.get("congreso_electo", {}).get("activo", false))  # sin Congreso elegido no hay listas que inscribir
+			and not m.legal.sin_congreso() and bool(m.catalogo_leyes.get("congreso_electo", {}).get("activo", false)) \
+			and anio_calendario(m) >= int(cfg(m).get("desde_anio", 0))  # sin Congreso elegido no hay listas que inscribir; en una época, no la de hoy
+
+
+static func anio_calendario(m: MotorTurno) -> int:
+	## Año en que empieza el calendario de la partida (el de hoy, o el de un gobierno de época o un escenario con fecha). La etapa corta
+	## (inscripción ante el Servel con la Ley 18.700, cuota de género) no se abre en una partida que empieza antes de `desde_anio` (1990).
+	return String(m.catalogo_leyes["calendario"]["fecha_inicio_mandato"]).left(4).to_int()
 
 
 static func semanas_antes(m: MotorTurno, dias_libres: int) -> int:
@@ -41,18 +48,20 @@ static func semanas_antes(m: MotorTurno, dias_libres: int) -> int:
 	return clampi(dias_libres / m.estado.dias_por_turno, 0, int(cfg(m).get("semanas", 3)))
 
 
-static func semanas_de_la_oposicion(m: MotorTurno) -> int:
+static func semanas_de_la_oposicion(m: MotorTurno, elegidas: int = -1) -> int:
 	## Semanas que la etapa previa corta toma del final de la oposición porque el salto de calendario no las cubre (0 sin la regla nueva).
+	## elegidas: la duración de la oposición a suponer (por omisión, la elegida; el panel la pide para cada opción).
 	if not activa(m):
 		return 0
 	var n := int(cfg(m).get("semanas", 3))
-	var completa := m.oposicion.semanas() * m.estado.dias_por_turno  # el salto que habría con la oposición entera
+	var completa := (m.oposicion.semanas() if elegidas < 0 else elegidas) * m.estado.dias_por_turno  # el salto que habría con la oposición entera
 	return maxi(0, n - SucesionCarrera.salto(m, completa) / m.estado.dias_por_turno)
 
 
-static func semanas_oposicion(m: MotorTurno) -> int:
-	## Semanas que se juegan de oposición: las elegidas, menos las que pasan a la etapa previa corta.
-	return maxi(m.oposicion.semanas() - semanas_de_la_oposicion(m), int(m.catalogo_leyes.get("oposicion_activa", {}).get("semanas_para_elegir_duracion", 1)) + 1)
+static func semanas_oposicion(m: MotorTurno, elegidas: int = -1) -> int:
+	## Semanas que se juegan de oposición: las elegidas (o `elegidas`, para mostrar una opción), menos las que pasan a la etapa previa corta.
+	var s := m.oposicion.semanas() if elegidas < 0 else elegidas
+	return maxi(s - semanas_de_la_oposicion(m, s), int(m.catalogo_leyes.get("oposicion_activa", {}).get("semanas_para_elegir_duracion", 1)) + 1)
 
 
 static func abrir_campana(m: MotorTurno, dias_oposicion: int, salto: int) -> void:

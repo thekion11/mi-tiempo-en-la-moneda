@@ -7660,6 +7660,7 @@
 "/etapa_previa/calidad_por_carta": "num",
 "/etapa_previa/ciclos": "dic",
 "/etapa_previa/ciclos/activo": "bool",
+"/etapa_previa/ciclos/desde_anio": "num",
 "/etapa_previa/ciclos/nota": "texto",
 "/etapa_previa/ciclos/semana_cierre": "num",
 "/etapa_previa/ciclos/semanas": "num",

@@ -51,10 +51,13 @@ func _carrera(datos: Dictionary, semilla: int, con_previa: bool, sin_salto: bool
 	vis["a_previa"] = PreviaCiclos.semanas_de_la_oposicion(m)
 	m.iniciar_turno()
 	var guard := 0
+	var hoy_opo := -1
 	while m.estado.etapa == "oposicion" and guard < 400:
+		hoy_opo = LineasReales.hoy(m)
 		Bots.jugar_turno(m, "experto", rng)
 		m.terminar_turno()
 		guard += 1
+	vis["hoy_opo"] = hoy_opo
 	vis["semanas_oposicion"] = guard
 	vis["etapa_tras_oposicion"] = m.estado.etapa
 	if m.estado.etapa == "previa":
@@ -65,6 +68,8 @@ func _carrera(datos: Dictionary, semilla: int, con_previa: bool, sin_salto: bool
 		vis["semana_partido"] = m.mod.previa.es_semana_partido()
 		vis["delegada"] = m.mod.previa.delegada()
 		vis["fecha_previa"] = Barras.fecha_iso(m.catalogo_leyes, m.estado.etapa, m.estado.turno_actual, m.estado.dia_actual, m.estado.ciclo, m.estado.dias_carrera)
+		vis["hoy_previa"] = LineasReales.hoy(m)  # el reloj de las líneas reales: último día de la semana que muestra la cabecera
+		vis["hoy_barras"] = EscenarioCalendario.dias(String(vis["fecha_previa"])) + m.estado.dias_por_turno - 1
 		var reg := String(m.mod.previa.regiones()[0])
 		vis["cambia"] = bool(m.mod.previa.inscribir(reg, 1, 1)["ok"]) and int(m.mod.previa.lista(reg)["m"]) == 1
 		var gd: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(Datos.huella(datos))))  # guardar a mitad de la etapa corta
@@ -82,6 +87,59 @@ func _carrera(datos: Dictionary, semilla: int, con_previa: bool, sin_salto: bool
 	vis["turno_campana"] = m.estado.turno_actual
 	vis["fecha_campana"] = Barras.fecha_iso(m.catalogo_leyes, m.estado.etapa, m.estado.turno_actual, m.estado.dia_actual, m.estado.ciclo, m.estado.dias_carrera)
 	vis["listas"] = m.mod.previa.listas_para_eleccion()
+	return vis
+
+
+func _botones_duracion(m: MotorTurno) -> Dictionary:
+	## {id de la duración: [marcado, texto]} de los botones de duración del panel de oposición.
+	var panel := PanelOposicion.crear(m, func(_t: String) -> void: pass)
+	root.add_child(panel)
+	var out := {}
+	for b in panel.find_children("", "Button", true, false):
+		var acc := String(b.get_meta("accion", ""))
+		if acc.begins_with("duracion:"):
+			out[acc.trim_prefix("duracion:")] = [bool(b.get_meta("marcado", false)), (b as Button).text]
+	panel.free()
+	return out
+
+
+func _panel_sin_salto(datos: Dictionary, semilla: int) -> Dictionary:
+	## Panel de oposición en una carrera sin salto de calendario (la etapa corta toma semanas de la oposición): la duración elegida (o la
+	## de por omisión) sale marcada y cada opción dice cuántas semanas son de oposición y cuántas de etapa previa.
+	var m := _primer_periodo(datos, semilla)
+	var r := m.continuar_carrera(true, true)
+	m.estado.extra.erase(SucesionCarrera.CLAVE)
+	m.iniciar_turno()
+	var vis := {"ok": bool(r["ok"]) and m.estado.etapa == "oposicion", "antes": _botones_duracion(m)}
+	vis["elige"] = bool(m.oposicion.actuar("duracion", "larga")["ok"])
+	vis["despues"] = _botones_duracion(m)
+	m.cerrar()
+	return vis
+
+
+func _epoca(datos: Dictionary, gob: String) -> Dictionary:
+	## Gobierno de época (Epoca.a_escenario) jugado por el bot hasta el fin del mandato, la carrera seguida con la regla nueva y la oposición
+	## jugada entera. Devuelve si la etapa corta quedó activa y qué etapa vino tras la oposición.
+	var resp: Array[Dictionary] = []
+	for p in datos["ideologia"]["preguntas"]:
+		resp.append(p["opciones"][1])
+	var partido := Partida.partido_nuevo(GeneradorPartido.construir_partido("Partido Prueba", "PRU", "metropolitana", resp, datos["ideologia"]), datos["leyes"])
+	partido["escenario"] = Epoca.a_escenario(datos, Epoca.epoca_de(gob), gob)
+	var m := Partida.crear(datos, 77, partido)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	var guard := 0
+	while m.estado.etapa == "gobierno" and guard < 400:
+		Bots.jugar_turno(m, "experto", rng)
+		m.terminar_turno()
+		guard += 1
+	var vis := {"anio": PreviaCiclos.anio_calendario(m), "ok": bool(m.continuar_carrera(true, true)["ok"]), "activa": PreviaCiclos.activa(m)}
+	m.iniciar_turno()
+	while m.estado.etapa == "oposicion" and guard < 800:
+		Bots.jugar_turno(m, "experto", rng)
+		m.terminar_turno()
+		guard += 1
+	vis["tras"] = m.estado.etapa
 	return vis
 
 
@@ -109,12 +167,16 @@ func _init() -> void:
 		_check(not bool(con.get("delegada", true)), "%d: la etapa corta no hereda la delegación de la primera campaña" % semilla)
 		_check(bool(con.get("recarga", false)), "%d: un guardado hecho en la etapa previa corta se carga igual" % semilla)
 		_check(int(con["turno_campana"]) == 1, "%d: la campaña parte en su semana 1" % semilla)
+		# El reloj de las líneas reales en la etapa corta va con el de la carrera (no con la fecha de la primera etapa previa, 2025)
+		_check(int(con.get("hoy_previa", -1)) == int(con.get("hoy_barras", -2)), "%d: en la etapa corta, LineasReales.hoy coincide con la cabecera (%s / %s)" % [semilla, con.get("hoy_previa"), con.get("hoy_barras")])
+		_check(int(con.get("hoy_previa", -1)) > int(con["hoy_opo"]), "%d: el reloj de las líneas reales no retrocede al pasar de la oposición a la etapa corta (%s → %s)" % [semilla, con["hoy_opo"], con.get("hoy_previa")])
 		# Sin salto de calendario (épocas, escenarios, modo historia): la oposición termina antes y la etapa previa ocupa sus últimas semanas
 		var sf := _carrera(datos, semilla, true, true)
 		var sf0 := _carrera(datos, semilla, false, true)
 		if String(sf["ciclo1"]) == "oposicion" and String(sf["etapa_tras_oposicion"]) == "previa":
 			_check(int(sf["a_previa"]) == int(cfg["semanas"]) and int(sf["semanas_oposicion"]) == int(sf0["semanas_oposicion"]) - int(cfg["semanas"]), "%d: sin salto, la oposición dura %d semanas menos (%d contra %d)" % [semilla, int(cfg["semanas"]), sf["semanas_oposicion"], sf0["semanas_oposicion"]])
 			_check(String(sf["fecha_campana"]) == String(sf0["fecha_campana"]), "%d: sin salto, la campaña parte el mismo día (%s / %s)" % [semilla, sf["fecha_campana"], sf0["fecha_campana"]])
+			_check(int(sf.get("hoy_previa", -1)) == int(sf["hoy_opo"]) + (sf["m"] as MotorTurno).estado.dias_por_turno, "%d: sin salto, el reloj de las líneas reales sigue de corrido de la oposición a la etapa corta (%s → %s)" % [semilla, sf["hoy_opo"], sf.get("hoy_previa")])
 			_check(not (sf["m"] as MotorTurno).estado.extra.has("salto_aviso"), "%d: sin salto no hay aviso de años que pasaron (las semanas de la etapa previa no son un salto)" % semilla)
 		elif String(sf["ciclo1"]) == "oposicion" and String(sf["etapa_tras_oposicion"]) != "derrota_electoral":  # perder las primarias no prueba esto
 			_check(false, "%d: sin salto igual hay etapa previa corta (%s)" % [semilla, sf["etapa_tras_oposicion"]])
@@ -129,6 +191,30 @@ func _init() -> void:
 		if hechos >= 2:
 			break
 	_check(hechos >= 1, "al menos una semilla llega a la oposición")
+	# Panel de oposición sin salto: la duración marcada es la elegida, no la que compara 26 o 52 con las semanas jugadas (23 o 49)
+	var panel_visto := false
+	for semilla in [5101, 5102, 5103, 5104]:
+		var pn := _panel_sin_salto(datos, semilla)
+		if not bool(pn["ok"]):
+			continue
+		var n := int(cfg["semanas"])
+		var dur: Dictionary = datos["leyes"]["oposicion_activa"]["duraciones"]
+		var a: Dictionary = pn["antes"]
+		var d: Dictionary = pn["despues"]
+		_check(a.has("corta") and bool(a["corta"][0]) and not bool(a["larga"][0]), "%d: sin elegir, el panel marca la oposición breve (la de por omisión) (%s)" % [semilla, a])
+		_check(bool(pn["elige"]) and d.has("larga") and bool(d["larga"][0]) and not bool(d["corta"][0]), "%d: tras elegir la larga, el panel la marca a ella (%s)" % [semilla, d])
+		var txt := Idioma.t("%d semanas de oposición + %d de etapa previa antes de la próxima campaña") % [int(dur["corta"]["semanas"]) - n, n]
+		_check(String(a["corta"][1]).contains(txt), "%d: la opción dice «%s» (%s)" % [semilla, txt, a["corta"][1]])
+		panel_visto = true
+		break
+	_check(panel_visto, "al menos una semilla llega a la oposición para mirar el panel")
+	# Gobierno de época anterior a 1990 (desde_anio): la etapa corta (Ley 18.700, Servel, cuota de género) no se abre; en 1911 se abría.
+	var desde := int(cfg.get("desde_anio", 0))
+	var ep := _epoca(datos, "gob_figueroa_larrain_1910")
+	_check(desde == 1990 and int(ep["anio"]) < desde and bool(ep["ok"]), "la época de prueba empieza antes de %d y la carrera sigue (%s)" % [desde, ep])
+	_check(not bool(ep["activa"]) and String(ep["tras"]) == "campana", "en un gobierno de época anterior a %d no hay etapa previa corta: tras la oposición viene la campaña (%s)" % [desde, ep])
+	var ep90 := _epoca(datos, "gob_aylwin_1990")  # desde 1990 sí (para que la prueba anterior pruebe la fecha y no las épocas en general)
+	_check(bool(ep90["activa"]) and String(ep90["tras"]) == "previa", "en un gobierno de época desde %d la etapa previa corta se abre (%s)" % [desde, ep90])
 	# Aviso de nombramientos directos de la ADP: estaba dentro del bloque de la etapa previa y nunca salía (la ventana es del gobierno).
 	# Sale en las últimas semanas del plazo (Pendientes.SEMANAS_AVISO_ADP), no las 13.
 	var g := AyudaV2.gobierno(datos, 5105)
@@ -143,5 +229,18 @@ func _init() -> void:
 	var ok_adp: bool = adp.activa() and adp.en_plazo() and adp.cupos_restantes() > 0
 	_check(not ok_adp or con_aviso.call(), "al final del plazo, con nombramientos directos de la ADP pendientes, el aviso de pendientes lo dice (%s)" % [Pendientes.lista(g)])
 	_check(ok_adp, "al final del plazo sigue abierta la ventana de la ADP con cupos (para que la prueba anterior pruebe algo)")
+	# En la última semana del plazo, número y palabra concuerdan: «(queda 1 semana)», nunca «1 semanas» ni «1 nombramientos».
+	while adp.semanas_restantes() > 1 and guard < 40:
+		g.terminar_turno()
+		g.iniciar_turno()
+		guard += 1
+	var txt_adp := ""
+	for p in Pendientes.lista(g):
+		if String(p["texto"]).contains("ADP"):
+			txt_adp = String(p["texto"])
+	var esperado := "%s de la ADP (queda 1 semana)" % Tema.cuantos(adp.cupos_restantes(), "nombramiento directo", "nombramientos directos")
+	_check(not adp.en_plazo() or adp.cupos_restantes() == 0 or txt_adp == esperado, "en la última semana el aviso dice «%s» (%s)" % [esperado, txt_adp])
+	_check(not txt_adp.contains("1 semanas") and not txt_adp.contains(" 1 nombramientos"), "el aviso de la ADP no dice «1 semanas» ni «1 nombramientos» (%s)" % txt_adp)
+	_check(adp.semanas_restantes() == 1 and txt_adp != "", "se llegó a la última semana del plazo con el aviso a la vista (%d, %s)" % [adp.semanas_restantes(), txt_adp])
 	print("test_previa_ciclos: %s (%d carreras)" % ["OK" if _fallos == 0 else "%d fallos" % _fallos, hechos])
 	quit(1 if _fallos > 0 else 0)

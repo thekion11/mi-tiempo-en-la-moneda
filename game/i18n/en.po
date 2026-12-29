@@ -4021,6 +4021,9 @@ msgstr "DURATION"
 msgid "%d semanas antes de la próxima campaña"
 msgstr "%d weeks before the next campaign"
 
+msgid "%d semanas de oposición + %d de etapa previa antes de la próxima campaña"
+msgstr "%d weeks in opposition + %d in the pre-campaign stage before the next campaign"
+
 #: game/componentes/panel_oposicion.gd:78
 msgid "COMISIONES (%d DE %d)"
 msgstr "COMMITTEES (%d OF %d)"
@@ -4618,8 +4621,17 @@ msgid "la cuota de género de tus candidaturas (ningún sexo sobre el 60 %)"
 msgstr "the gender quota for your candidacies (no sex above 60 %)"
 
 #: game/componentes/pendientes.gd:27
-msgid "%d nombramientos directos de la ADP (quedan %d semanas)"
-msgstr "%d direct ADP appointments (%d weeks left)"
+msgid "%s de la ADP (queda %s)"
+msgstr "%s through the ADP (%s left)"
+
+msgid "%s de la ADP (quedan %s)"
+msgstr "%s through the ADP (%s left)"
+
+msgid "nombramiento directo"
+msgstr "direct appointment"
+
+msgid "nombramientos directos"
+msgstr "direct appointments"
 
 #: game/componentes/pendientes.gd:29
 msgid "la interacción de la semana en redes sociales"

@@ -2634,9 +2634,10 @@
 - `static cfg(m: MotorTurno) -> Dictionary` — Sección leyes.json › etapa_previa › ciclos ({} si no existe).
 - `static al_continuar(m: MotorTurno, con_fecha: bool, con_previa: bool) -> void` — Lo llama MotorMandato.continuar_carrera: registra la entrada «continuar» (con «fecha» y, con la regla nueva, «previa») y, con la regla
 - `static activa(m: MotorTurno) -> bool` — ¿Esta carrera abre etapa previa antes de cada campaña? (la entrada «continuar» llevó «previa» y los datos la tienen activa).
+- `static anio_calendario(m: MotorTurno) -> int` — Año en que empieza el calendario de la partida (el de hoy, o el de un gobierno de época o un escenario con fecha). La etapa corta
 - `static semanas_antes(m: MotorTurno, dias_libres: int) -> int` — Semanas de etapa previa que caben en los días que faltan para la campaña (0 = sin etapa previa).
-- `static semanas_de_la_oposicion(m: MotorTurno) -> int` — Semanas que la etapa previa corta toma del final de la oposición porque el salto de calendario no las cubre (0 sin la regla nueva).
-- `static semanas_oposicion(m: MotorTurno) -> int` — Semanas que se juegan de oposición: las elegidas, menos las que pasan a la etapa previa corta.
+- `static semanas_de_la_oposicion(m: MotorTurno, elegidas: int = -1) -> int` — Semanas que la etapa previa corta toma del final de la oposición porque el salto de calendario no las cubre (0 sin la regla nueva).
+- `static semanas_oposicion(m: MotorTurno, elegidas: int = -1) -> int` — Semanas que se juegan de oposición: las elegidas (o `elegidas`, para mostrar una opción), menos las que pasan a la etapa previa corta.
 - `static abrir_campana(m: MotorTurno, dias_oposicion: int, salto: int) -> void` — Lo llama MotorMandato.cerrar_oposicion: abre el periodo de la campaña siguiente y, si caben semanas antes de su fecha, lo deja en una
 - `static abrir(m: MotorTurno, semanas: int) -> void` — Pasa el periodo recién abierto a etapa «previa» y arma su estado con listas completas inscritas en cada región (sin entradas: se
 - `static al_terminar(m: MotorTurno) -> void` — Lo llama EtapaPrevia.tras_cerrar al pasar a la campaña: las semanas de la etapa corta se suman al reloj de la carrera, así la campaña
