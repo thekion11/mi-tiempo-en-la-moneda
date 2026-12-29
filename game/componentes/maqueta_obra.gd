@@ -27,11 +27,11 @@ var fase: float = 5.0:
 var _base: Array[Transform3D] = []
 var _orden: PackedInt32Array = []  # turno de cada caja de la obra (0 = la más baja); -1 = lo que ya existía, siempre a la vista
 var _n_obra := 0  # cajas de la obra (las que se levantan)
-var _hechas := -1.0
+var _hechas := -1.0  # cajas de la obra que se ven (enteras o a medias) a la fase actual; -1 sin calcular
 var _vol := 1.0  # parte de la obra ya construida (0 a 1), pesada por el alto de cada caja
 var _inicio := PackedFloat32Array()  # por caja de la obra: desde qué parte del total empieza a levantarse
 var _peso := PackedFloat32Array()  # y cuánto toma (su alto: un edificio alto sube piso a piso)
-var _total := 0.0  # cajas levantadas (con fracción) a la fase actual; -1 sin calcular
+var _total := 0.0  # suma de los pesos de la obra
 
 
 static func crear(fid: String, p_color: Color = UrbanoBase.COLOR_PROPIA) -> MaquetaObra:
