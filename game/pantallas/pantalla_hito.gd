@@ -187,6 +187,7 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 		iso = Obra3D.new()
 	else:
 		(iso as MaquetaObra).girar_solo = true
+		(iso as MaquetaObra).a_pedido = true  # se pinta solo cuando algo cambia (la ceremonia y la cinemática pintan cada cuadro)
 	iso.fase = ObrasVista.fase_continua(obra)  # ronda 12: la maqueta muestra lo construido dentro de la etapa, no solo la etapa entera
 	var previa := ObrasVista.previa(obra, motor) if motor != null else {}
 	if not previa.is_empty() and Movimiento.activo():  # lo de esta semana se levanta al abrir la ficha

@@ -8,6 +8,12 @@ extends SubViewportContainer
 
 var piezas: MaquetaPiezas
 var girar_solo := false  # en la ceremonia, con animaciones, gira despacio
+## Pantalla de la obra en curso: el SubViewport se pinta solo cuando algo cambia (cámara, fase, avance, tamaño), no en cada cuadro.
+var a_pedido := false:
+	set(v):
+		a_pedido = v
+		_vp.render_target_update_mode = SubViewport.UPDATE_DISABLED if v else SubViewport.UPDATE_WHEN_VISIBLE
+		_repintar()
 var _vp: SubViewport
 var _cam: Camera3D
 var _env: Environment
@@ -77,6 +83,13 @@ func _init() -> void:
 	_cam.near = 0.1
 	_cam.far = 400.0
 	_vp.add_child(_cam)
+	resized.connect(_repintar)
+	visibility_changed.connect(_repintar)
+
+
+func _repintar() -> void:
+	if a_pedido:
+		_vp.render_target_update_mode = SubViewport.UPDATE_ONCE  # Godot lo vuelve a UPDATE_DISABLED tras pintarlo
 
 
 func armar(p: MaquetaPiezas) -> void:
@@ -184,6 +197,7 @@ func poner_t(t: float) -> void:
 	if piezas.cielo_fin.a > 0.0:
 		var f := clampf((t - piezas.t_cielo.x) / maxf(0.001, piezas.t_cielo.y - piezas.t_cielo.x), 0.0, 1.0)
 		_env.background_color = piezas.cielo.lerp(Color(piezas.cielo_fin, 1.0), f)
+	_repintar()
 
 
 func camara_toma(clave: String, f: float) -> void:
@@ -206,6 +220,7 @@ func camara_toma(clave: String, f: float) -> void:
 	if pos.is_equal_approx(mira):
 		mira += Vector3(0.0, 0.0, -1.0)
 	_cam.look_at_from_position(pos, mira, Vector3.UP)
+	_repintar()
 
 
 func detalle(dur := 4.0) -> void:
@@ -232,6 +247,7 @@ func _poner_orbita() -> void:
 		return
 	var dir := Vector3(sin(_giro) * cos(_alzada), sin(_alzada), cos(_giro) * cos(_alzada))
 	_cam.look_at_from_position(piezas.centro + dir * _dist, piezas.centro, Vector3.UP)
+	_repintar()
 
 
 func _process(delta: float) -> void:
@@ -247,6 +263,8 @@ func _gui_input(ev: InputEvent) -> void:
 		var mb := ev as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_LEFT:
 			_arrastre = mb.pressed
+			if a_pedido:
+				girar_solo = false  # como Obra3D en main: tras el primer toque la maqueta queda donde la dejó el jugador
 		elif mb.pressed and mb.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 			_acercar(0.9 if mb.button_index == MOUSE_BUTTON_WHEEL_UP else 1.1)
 		accept_event()
@@ -254,6 +272,7 @@ func _gui_input(ev: InputEvent) -> void:
 		_girar((ev as InputEventMouseMotion).relative)
 		accept_event()
 	elif ev is InputEventScreenDrag and (ev as InputEventScreenDrag).index == 0:
+		girar_solo = girar_solo and not a_pedido
 		_girar((ev as InputEventScreenDrag).relative)
 		accept_event()
 	elif ev is InputEventMagnifyGesture:
@@ -322,6 +341,7 @@ func _levantar() -> void:
 		var t := _t
 		_t = -1.0
 		poner_t(t)
+	_repintar()
 
 
 func levantadas() -> int:
