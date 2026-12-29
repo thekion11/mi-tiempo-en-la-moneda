@@ -65,6 +65,11 @@ func aplicar_efecto(ef: Dictionary, escala: float, region: String) -> void:
 		_motivos[k] = float(_motivos.get(k, 0.0)) + float(ind.get(nombre, 0.0)) - antes
 
 
+func rendimiento() -> float:
+	## Parte de una subida de aprobación que de verdad se suma hoy: mientras más alta la aprobación, menos (las bajas van enteras).
+	return maxf(_piso, 1.0 - float(estado.indicadores.get("aprobacion", 0.0)) / _rend)
+
+
 func delta_aprobacion(delta: float, region: String, decreciente: bool = false) -> void:
 	## Cambia la aprobación (nacional o de una región) con rendimientos decrecientes al subir cuando es alta.
 	if decreciente and delta > 0.0:

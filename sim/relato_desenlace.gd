@@ -108,14 +108,16 @@ static func valores(m: MotorTurno, r: Dictionary) -> Dictionary:
 	var obras := e.obras_terminadas
 	v["obra"] = String(obras[obras.size() - 1].get("nombre", "")) if not obras.is_empty() else ""
 	v["obras_otras"] = conteo("obras", obras.size() - 1)
+	v["obras_txt"] = conteo("obras", int(r["obras"]))
 	v["empresa"] = ""
 	var creadas: Dictionary = e.extra.get("empresas_prop", {}).get("creadas", {})
 	if not creadas.is_empty():
 		var sec := String(creadas[creadas.keys()[creadas.size() - 1]])
 		v["empresa"] = String(m.mod.empresas.prop.cfg()["sectores"].get(sec, {}).get("nombre", ""))
 	v["linea"] = String(e.lineas_jugador[e.lineas_jugador.size() - 1].get("nombre", "")) if not e.lineas_jugador.is_empty() else ""
-	v["traicion"] = _t(_nombre(m, String(r.get("traicion_id", ""))))
-	v["leal"] = _t(_nombre(m, _leal(m, r)))
+	var antigua := bool(r.get("epoca_antigua", false))  # repaso del 29-dic: antes de 1990 el gabinete lleva los apodos de hoy («Ex Alcalde de…»)
+	v["traicion"] = "" if antigua else _t(_nombre(m, String(r.get("traicion_id", ""))))
+	v["leal"] = "" if antigua else _t(_nombre(m, _leal(m, r)))
 	return v
 
 
@@ -135,7 +137,9 @@ static func parrafos(m: MotorTurno, id: String, r: Dictionary) -> Array[String]:
 	var tx := _tx()
 	var v := valores(m, r)
 	var motivo := String(r["motivo"])
-	var res: Array[String] = [String(tx["finales"][id]["apertura"]).format(v)]
+	var fin: Dictionary = tx["finales"][id]
+	var sin_prom := bool(r.get("epoca", false)) and int(r["promesas"]) == 0 and fin.has("apertura_sin_promesas")  # repaso del 29-dic: sin campaña
+	var res: Array[String] = [String(fin["apertura_sin_promesas" if sin_prom else "apertura"]).format(v)]
 	var h: Dictionary = tx["hechos"]
 	var hechos: Array[String] = []
 	if motivo == "derrota_electoral":
@@ -143,12 +147,16 @@ static func parrafos(m: MotorTurno, id: String, r: Dictionary) -> Array[String]:
 			hechos.append(String(h["campana"]).format(v))
 	else:
 		hechos.append(String(h["leyes_varias" if int(r["leyes"]) > 1 else ("leyes_una" if int(r["leyes"]) == 1 else "leyes_ninguna")]).format(v))
-		if String(v["obra"]) != "":
-			hechos.append(String(h["obras_varias" if int(r["obras"]) > 1 else "obra"]).format(v))
-		if String(v["empresa"]) != "":
-			hechos.append(String(h["empresa"]).format(v))
-		elif String(v["linea"]) != "":
-			hechos.append(String(h["metro"]).format(v))
+		if bool(r.get("epoca_antigua", false)):  # repaso 2 (G-G3): antes de 1990 no se nombran obras, empresas ni líneas del Chile de hoy
+			if int(r["obras"]) > 0:
+				hechos.append(String(h.get("obras_epoca", "")).format(v))
+		else:
+			if String(v["obra"]) != "":
+				hechos.append(String(h["obras_varias" if int(r["obras"]) > 1 else "obra"]).format(v))
+			if String(v["empresa"]) != "":
+				hechos.append(String(h["empresa"]).format(v))
+			elif String(v["linea"]) != "":
+				hechos.append(String(h["metro"]).format(v))
 	_juntar(res, hechos, int(m.catalogo_leyes["desenlaces"]["largo_parrafo"]))
 	var p: Dictionary = tx["personas"]
 	var gente: Array[String] = []
@@ -171,6 +179,8 @@ static func parrafos(m: MotorTurno, id: String, r: Dictionary) -> Array[String]:
 		if c or s:
 			res.append(String(tr["ambos" if c and s else ("crisis" if c else "escandalos")]).format(v))
 	var clave := "derrota" if motivo == "derrota_electoral" else ("caido" if motivo == "crisis" else String(r["tramo"]))
+	if bool(r.get("epoca_antigua", false)) and (tx["legado"] as Dictionary).has(clave + "_epoca"):
+		clave += "_epoca"  # sin «tu próxima campaña» después de un gobierno de época (G-G3)
 	res.append(String(tx["legado"].get(clave, "")).format(v))
 	return res
 
@@ -185,8 +195,9 @@ static func _elegir(m: MotorTurno, clave: String, pj: String) -> String:
 static func _de_grupo(m: MotorTurno, grupo: String, menor_relacion: bool) -> String:
 	## Personaje del elenco ampliado de ese grupo: el de peor relación contigo (oposición) o uno fijo según la semilla (prensa, partido).
 	var ids: Array = []
+	var quitados := FinEpoca.fuera_del_elenco(m)  # repaso 2 (G-G3): sin quien aún no existía en la época (Fiscal Nacional antes de 1999…)
 	for p in FichasPersonajes.ampliado():
-		if String(p.get("grupo", "")) == grupo:
+		if String(p.get("grupo", "")) == grupo and not quitados.has(String(p.get("id", ""))):
 			ids.append(String(p["id"]))
 	if ids.is_empty():
 		return ""
@@ -213,6 +224,8 @@ static func destinos(m: MotorTurno, r: Dictionary) -> Array[Dictionary]:
 	var e := m.estado
 	var motivo := String(r["motivo"])
 	var pares: Array = []
+	if bool(r.get("epoca_antigua", false)):
+		return []  # repaso 2 (G-G3): los destinos son del Chile de hoy (directorios de bancos, Senado, columnas dominicales)
 	if motivo == "derrota_electoral":
 		pares = [[_de_grupo(m, "partido", false), "partido_derrota"], [_de_grupo(m, "asesores", false), "asesor_derrota"], [_de_grupo(m, "prensa", false), "prensa_derrota"]]
 	else:

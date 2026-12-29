@@ -125,7 +125,7 @@ func hitos(maximo: int = 8) -> Array[Dictionary]:
 					primera_ley = true
 					texto = "Primera ley aprobada en el Congreso."
 			"obra_terminada":
-				texto = "Se inauguró: %s." % String(d["nombre"])
+				texto = "" if FinEpoca.antigua(_m) else "Se inauguró: %s." % String(d["nombre"])  # antes de 1990, sin obras con nombre de hoy
 			"coalicion_ruptura":
 				texto = "Un partido aliado rompió con tu gobierno."
 			"escandalo_ministro":
@@ -141,7 +141,7 @@ func sucesion() -> String:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Texto de la sucesión presidencial (solo mandato completo): depende de la aprobación final; umbrales en data/leyes.json «sucesion».
 	## Con la reforma de reelección aprobada no hay sucesión que anunciar: la decide tu campaña de reelección o tu segundo mandato.
-	if _m.estado.etapa != "fin_mandato" or _m.mod.reeleccion.podra_postular():
+	if _m.estado.etapa != "fin_mandato" or _m.mod.reeleccion.podra_postular() or FinEpoca.antigua(_m):  # época antes de 1990: sin sucesión de hoy
 		return ""
 	var c: Dictionary = _m.catalogo_leyes["sucesion"]  # §R22: en la zona reñida el resultado ya no queda abierto (SucesionCarrera)
 	var ap := _m.estado.ind("aprobacion")
@@ -293,7 +293,7 @@ func _abrir_periodo(etapa: String, dias_cerrados: int) -> void:
 	e.etapa = etapa
 	e.turno_actual = 1
 	e.dia_actual = 1
-	e.resultado_final = {}
+	e.resultado_final = {}; RelojPeriodos.marcar(e)
 	e.encuestas.clear()  # cada periodo parte con su propio historial de encuestas
 	e.ronda_electoral = 1
 	e.promesas_campana.clear()
@@ -441,7 +441,7 @@ func asumir_gobierno() -> void:
 		e.dias_carrera += e_dias_oposicion()
 	e.etapa = "gobierno"
 	e.turno_actual = 1
-	e.dia_actual = 1; LegadoGobierno.al_asumir(_ref.get_ref() as MotorTurno); (_ref.get_ref() as MotorTurno).mod.reeleccion.al_asumir()  # §R14b deuda heredada; §R19 racha
+	e.dia_actual = 1; RelojPeriodos.marcar(e); LegadoGobierno.al_asumir(_ref.get_ref() as MotorTurno); (_ref.get_ref() as MotorTurno).mod.reeleccion.al_asumir()  # §R14b deuda heredada; §R19 racha
 
 
 func _dec(v) -> String:

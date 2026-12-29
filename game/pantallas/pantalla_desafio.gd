@@ -119,7 +119,7 @@ func _ficha(cond: Dictionary) -> Control:
 	v.add_child(Tema.etiqueta(Idioma.t("LA SEMANA"), 10, Tema.ORO, true))
 	_fila(v, Idioma.t("País"), Idioma.t("Chile"))
 	_fila(v, Idioma.t("Escenario"), CodigoDesafio.titulo_escenario(String(cond["clave"]), datos))
-	var cr: Dictionary = cond.get("crisis", {})
+	var cr := DesafioSemanal.crisis_de_la_semana(cond, datos, DesafioSemanal.escenario(cond, datos))  # la que cabe en la época
 	if not cr.is_empty():
 		_fila(v, Idioma.t("Crisis"), Idioma.t("%s, en la semana %d de gobierno") % [CodigoDesafio.nombre_crisis(String(cr["tipo"]), datos["leyes"]), int(cr["semana"])])
 	var mod: Dictionary = cond["modificador"]

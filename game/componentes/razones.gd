@@ -3,6 +3,9 @@ extends RefCounted
 ## Motivos de rechazo del motor (campo `razon`) en lenguaje claro para la interfaz.
 
 const TEXTOS := {
+	"sede_no_gobierno": "A ser sede se postula desde el gobierno: vuelve cuando estés en La Moneda.", "sede_epoca": "En un gobierno de época no se postula a ser sede: juégala en un gobierno de hoy.", "sede_ya_ganada": "Ya ganaste una sede en este gobierno: la próxima toca al siguiente mandato.",
+	"sede_en_curso": "Ya hay una candidatura en marcha: espera el resultado de la comisión.", "sede_espera": "Hace poco postulaste: espera el plazo para volver a presentar una carpeta.", "sede_tarde": "Estos juegos no alcanzan a abrir antes de que termine tu mandato: elige otros más cortos o déjalo al siguiente gobierno.",
+	"sede_carpeta_invalida": "La carpeta tiene opciones que no existen: elige una opción por pregunta.", "sede_capital": "Te falta capital político para postular: junta más y vuelve a intentarlo.",  # ser sede (sim/sede_juegos.gd)
 	"adp_fuera_de_etapa": "Los jefes de servicio solo se nombran desde el gobierno: vuelve cuando estés en La Moneda.",
 	"adp_servicio_invalido": "Ese servicio no está en la lista: elige uno de la hoja «Nombramientos».",
 	"adp_en_concurso": "Ese cargo ya está en concurso: espera a que termine y asuma el elegido.",
@@ -408,6 +411,15 @@ const TEXTOS := {
 	"glosa_ya_respondida": "Ya respondiste la glosa de esa bancada este año: espera el próximo debate del presupuesto.",
 	"glosa_sin_oferta": "Esa bancada no pide glosa en este debate: elige una de la lista.",
 	"glosa_accion_invalida": "Elige aceptar o rechazar la glosa.",
+	"metro_no_funciona": "Esa línea todavía no lleva pasajeros: espera a que abra su primer tramo.",
+	"metro_faltan_trenes": "No alcanzan los vehículos para pasar tan seguido: pide más o elige otra frecuencia.",
+	"metro_pedido_en_camino": "Ya hay un pedido en camino para esa línea: espera a que llegue para hacer otro.",
+	"metro_flota_completa": "Ya tiene todos los que le sirven: elige una frecuencia más seguida para usarlos.",
+	"imprevisto_cerrado": "Ese imprevisto ya se resolvió: la obra sigue su plazo.",
+	"obra_detenida": "La obra está detenida por un imprevisto: resuélvelo o espera a que se retome para acelerarla.",
+	"dia_red_cerrado": "Ese día ya se cerró: suma vehículos de reserva y espera el próximo.",
+	"dia_red_sin_reserva": "Faltan vehículos de reserva: pide más en la ficha de la línea o elige otra salida.",
+	"metro_espera": "Esa línea cambió hace poco: espera unas semanas para ver cómo responde.",
 	"indulto_sin_carpeta": "Esa carpeta ya se cerró: la próxima llega en unos meses.",
 	"ciudadanos_cerrada": "Esa carta ya no espera respuesta.",
 	"ciudadanos_sin_opinion": "De eso no hay una opinión tuya que cambiar: primero opina cuando te lo pregunten.",
