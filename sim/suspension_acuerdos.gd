@@ -11,6 +11,7 @@ const _NADA := {}
 
 
 static func cfg(ac: MotorAcuerdos) -> Dictionary:
+	## Las cifras, en leyes.json › acuerdos › suspension.
 	return ac._cfg().get("suspension", _NADA)
 
 
@@ -20,6 +21,7 @@ static func situacion(ac: MotorAcuerdos, id: String) -> Dictionary:
 
 
 static func suspendido(ac: MotorAcuerdos, id: String) -> bool:
+	## ¿Hoy no rige, porque lo suspendieron o porque lo dejaste?
 	return String(situacion(ac, id).get("f", "")) == "suspendido"
 
 
@@ -220,6 +222,7 @@ static func hacer(ac: MotorAcuerdos, accion: String, id: String, op: String = ""
 
 
 static func aplicar(ac: MotorAcuerdos, accion: String, id: String, op: String) -> Dictionary:
+	## Aplica una respuesta ya verificada (lo usan el botón y la repetición de partidas).
 	var m := ac.m
 	var motivo := String(ac._cfg()["texto_motivo"])
 	if accion == "dejar":
