@@ -23896,7 +23896,7 @@ msgstr "The Foreign Ministry sat down to talk and lowered the tone."
 msgid "Aceptaste una de sus exigencias y la conversación se destrabó."
 msgstr "You accepted one of their demands and the talks got moving."
 
-msgid "Te plantaste. Lo aplaudieron en casa, y suspendieron el acuerdo de inmediato."
+msgid "Te plantaste. Hubo aplausos en casa, y suspendieron el acuerdo de inmediato."
 msgstr "You stood firm. It was applauded at home, and they suspended the agreement at once."
 
 msgid "La relación ya mejoró lo suficiente: el acuerdo se salva en unas semanas."
