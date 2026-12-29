@@ -247,13 +247,13 @@ static func muletilla(p: Dictionary, h: int) -> Dictionary:
 	var hueco := int(v[0]) - int(v[1])
 	if hueco < MULETILLA_CADA or (hueco < MULETILLA_CADA + 2 and h % 2 == 1):
 		return {}
-	var es := String(l[int(v[2]) % l.size()])
-	var al_inicio := (datos().get("generador", {}).get("muletillas_al_inicio", []) as Array).has(es)
+	var frase := String(l[int(v[2]) % l.size()])
+	var al_inicio := (datos().get("generador", {}).get("muletillas_al_inicio", []) as Array).has(frase)
 	if not al_inicio:  # la forma neutra de una frase de inicio también va al inicio
 		for par in datos().get("generador", {}).get("muletillas_neutras", []):
-			if String(par[1]) == es and (datos().get("generador", {}).get("muletillas_al_inicio", []) as Array).has(String(par[0])):
+			if String(par[1]) == frase and (datos().get("generador", {}).get("muletillas_al_inicio", []) as Array).has(String(par[0])):
 				al_inicio = true
-	return {"texto": Idioma.t(es), "al_inicio": al_inicio}
+	return {"texto": Idioma.t(frase), "al_inicio": al_inicio}
 
 
 static func muletilla_dicha(p: Dictionary) -> void:
