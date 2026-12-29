@@ -209,6 +209,9 @@ func _vida() -> void:
 			Feedback.sonar("urna")
 			if gano and not vida.terminada():
 				Particulas.lanzar(get_tree(), "eleccion", 70, 2.2)
+	var guia := CarreraGuia.tarjeta(self)  # un paso a la vez, debajo de lo que hoy hay que decidir
+	if not guia.is_empty():
+		_tarjeta(guia)
 	if CarreraPolitica.en_campana(vida) and String(vida.st["pendiente"]) == "":
 		_tarjeta(CarreraTarjetas.campana(self), Tema.ORO, "campana", "%d_%d" % [t, int(vida.st["candidatura"].get("vuelta", 1))])
 	if CarreraMoneda.activa(vida) and CarreraGobierno.ciclo(vida) == CarreraGobierno.ciclo(vida, int(vida.st[CarreraMoneda.CLAVE]["t"])):  # §R23: mientras gobierna quien te sucedió
