@@ -66,8 +66,32 @@ func _correr() -> void:
 			_check(rv.position.y >= rm.end.y - 2.0, "en vertical las variantes quedan bajo el mapa (una columna)")
 			_check(rm.size.y < 300.0, "en vertical el mapa conserva su alto de teléfono (%s)" % rm.size.y)
 		_check(aprobar.is_empty() or (aprobar[0] as Button).get_global_rect().size.y >= 44.0, "el botón de aprobar mantiene la zona táctil de 44 px")
+	await _nombres_escritos(m)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Tutorial.ruta))
 	Disposicion.escritorio = false
 	if _fallos == 0:
 		print("COMITE HORIZONTAL OK")
 	quit(1 if _fallos > 0 else 0)
+
+
+func _nombres_escritos(m: MotorTurno) -> void:
+	## Lo que se escribe después de abrir la ficha llega a la obra al aprobar (se perdía: los nombres se juntaban al dibujarla).
+	var llega := {}
+	var panel := PanelComite.crear(m, func(_p: String, _v: String, _c: Dictionary, nombres: Dictionary) -> void: llega.merge(nombres, true))
+	root.add_child(panel)
+	await _cuadros(3)
+	m.estado.pa_actual = 99
+	var campos := panel.find_children("*", "LineEdit", true, false)
+	_check(campos.size() > 2, "la ficha trae los campos de nombre")
+	campos[0].text = "Línea del Sur"
+	campos[0].text_changed.emit("Línea del Sur")
+	campos[2].text = "Plaza Uno"
+	campos[2].text_changed.emit("Plaza Uno")
+	for b in panel.find_children("*", "Button", true, false):
+		if (b as Button).text.begins_with("Aprobar"):
+			(b as Button).pressed.emit()
+	var est: Array = llega.get("estaciones", [])
+	_check(String(llega.get("linea", "")) == "Línea del Sur" and est.size() == campos.size() - 1, "al aprobar llega el nombre de la línea (%s)" % llega)
+	_check(est.size() > 1 and est[1] == "Plaza Uno" and est[0] == (campos[1] as LineEdit).placeholder_text, "y los de las estaciones; la vacía toma la sugerida (%s)" % str(est))
+	panel.queue_free()
+	await _cuadros(2)

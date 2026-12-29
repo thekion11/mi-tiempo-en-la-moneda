@@ -21,7 +21,7 @@ static func marcar(partido: Dictionary, version: int) -> Dictionary:
 static func catalogo(m: MotorTurno) -> void:
 	## En una partida de antes, las propuestas del Comité con sus estaciones de entonces (`estaciones_antes`), para el panel y para la obra: el
 	## mismo mapa que se ve es el que se construye. Copia lo que cambia; los datos compartidos no se tocan.
-	if rige(m.estado, TRANSPORTE) or not m.grafo.listo():
+	if rige(m.estado, TRANSPORTE) or not m.grafo.listo() or m.grafo.demanda().is_empty():
 		return
 	for id in m.catalogo_propuestas:
 		var p: Dictionary = m.catalogo_propuestas[id]

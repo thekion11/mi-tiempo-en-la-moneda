@@ -287,15 +287,7 @@ static func _ficha(detalle: VBoxContainer, pid: String, v: Dictionary, prop: Dic
 	ok.add_theme_font_size_override("font_size", 14)
 	ok.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ok.disabled = int(prop["costo_pa"]) > motor.estado.pa_actual
-	var nombres_linea := {"linea": "", "estaciones": []}
-	if not estado.is_empty():
-		var sug := NombresEstacion.sugerir(posiciones)
-		var fin: Array = []
-		for i in range(n_est):  # lo que el jugador dejó vacío toma la sugerencia (la que ve en gris)
-			var t := String((estado["est"] as Array)[i]) if i < (estado["est"] as Array).size() else ""
-			fin.append(t if t.strip_edges() != "" else (sug[i] if i < sug.size() else ""))
-		nombres_linea = {"linea": String(estado["nombre"]), "estaciones": fin}
-	ok.pressed.connect(func() -> void: al_aprobar.call(pid, String(v["id"]), custom, nombres_linea))
+	ok.pressed.connect(func() -> void: al_aprobar.call(pid, String(v["id"]), custom, _nombres(estado, n_est, posiciones)))  # al pulsar, no al dibujar: si no, lo que se escribe después se pierde
 	fila.add_child(ok)
 	detalle.add_child(fila)
 
@@ -311,6 +303,19 @@ static func lo_que_llega(motor: MotorTurno, prop: Dictionary, pid: String, v: Di
 			riesgo += float(ef["delta"])
 	var region := String(prop.get("region", ""))
 	return {"parte": parte, "efectos": efectos, "obra": TextosLinea.apertura_obra(motor, roundi(float(v["plazo_anios"]) * 365.0 * parte), region, riesgo, pid)}
+
+
+static func _nombres(estado: Dictionary, n_est: int, posiciones: Array) -> Dictionary:
+	## {linea, estaciones} como están escritos ahora; la estación que se dejó vacía toma la sugerencia (la que se ve en gris).
+	if estado.is_empty():
+		return {"linea": "", "estaciones": []}
+	var sug := NombresEstacion.sugerir(posiciones)
+	var est: Array = estado["est"]
+	var fin: Array = []
+	for i in range(n_est):
+		var t := String(est[i]) if i < est.size() else ""
+		fin.append(t if t.strip_edges() != "" else (sug[i] if i < sug.size() else ""))
+	return {"linea": String(estado["nombre"]), "estaciones": fin}
 
 
 static func _nombrar(estado: Dictionary, prop: Dictionary, n_est: int, posiciones: Array = []) -> Control:
