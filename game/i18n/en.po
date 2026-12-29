@@ -22152,6 +22152,30 @@ msgstr "%s of construction"
 msgid "Fase %d de 5: %s · faltan ~%s"
 msgstr "Phase %d of 5: %s · ~%s to go"
 
+#: game/componentes/migracion_guardado.gd
+msgid "El juego se actualizó y tu partida sigue: se mantuvo el resultado de tu elección y sigues gobernando (semana %d)."
+msgstr "The game was updated and your save carries on: your election result was kept and you are still in government (week %d)."
+
+#: game/componentes/migracion_guardado.gd
+msgid "El juego se actualizó y tu partida sigue: se mantuvo el resultado de tu elección."
+msgstr "The game was updated and your save carries on: your election result was kept."
+
+#: game/componentes/migracion_guardado.gd
+msgid "Con el contenido nuevo, la elección presidencial habría salido distinta."
+msgstr "With the new content, the presidential election would have turned out differently."
+
+#: game/componentes/migracion_guardado.gd
+msgid "%d de tus %d decisiones ya no aplican con el contenido nuevo y quedaron fuera."
+msgstr "%d of your %d decisions no longer apply with the new content and were left out."
+
+#: game/componentes/migracion_guardado.gd
+msgid "Tu archivo anterior quedó guardado aparte."
+msgstr "Your previous file was saved separately."
+
+#: sim/eleccion_fijada.gd
+msgid "(resultado conservado de tu versión anterior)"
+msgstr "(result kept from your previous version)"
+
 #: game/componentes/carrera_historia3.gd:27
 msgid "cartera"
 msgstr "minister"
