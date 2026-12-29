@@ -23537,3 +23537,6 @@ msgstr "If nobody uses them afterwards, they can end up as white elephants."
 msgctxt "firma"
 msgid "Presidencia de la República"
 msgstr "President of the Republic"
+
+msgid "Jugar el gobierno siguiente (desde %s)"
+msgstr "Play the next government (from %s)"

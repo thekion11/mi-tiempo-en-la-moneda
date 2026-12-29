@@ -328,6 +328,7 @@ func mostrar_fin() -> void:
 			mostrar_dia())
 	f.vida_publica.connect(func() -> void: PantallaExpresidente.abrir(self))  # §R21: «Después de La Moneda»
 	f.otro_cargo.connect(func() -> void: FlujoCarrera.desde_moneda(self))  # §R23: «Buscar otro cargo público»
+	f.jugar_siguiente.connect(func(esc: Dictionary) -> void: DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO)); FlujoEscenarios.jugar(self, esc))  # el gobierno siguiente de la época: partida nueva, como desde la lista
 	f.reintentar.connect(func() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO))
 		FlujoEscenarios.desde_partido(motor.estado.partido, datos); FlujoEscenarios.reintentar(self))  # §FD: se repite el escenario de la partida
