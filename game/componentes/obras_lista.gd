@@ -78,8 +78,10 @@ static func fila(motor: MotorTurno, o: Dictionary, al_abrir_obra: Callable) -> B
 	var est := ObrasVista.estimacion(motor, o)
 	var fase := MotorObras.fase_de(o)
 	var reg := NombreRegion.de_id(motor.regiones.catalogo, String(o["region"]), true)
-	var l3 := Tema.etiqueta_corta(Idioma.t("Fase %d de 5: %s · %s · faltan ~%s") % [fase, Idioma.t(ObrasVista.CORTAS[fase - 1]), reg,
-			Tema.cuantos(int(est["semanas"]), "semana", "semanas")], 11, Tema.TEXTO_SUAVE)
+	var faltan := Tema.cuantos(int(est["semanas"]), "semana", "semanas")
+	var txt3 := Idioma.t("Fase %d de 5: %s · faltan ~%s") % [fase, Idioma.t(ObrasVista.CORTAS[fase - 1]), faltan] if String(o["region"]) == "" \
+			else Idioma.t("Fase %d de 5: %s · %s · faltan ~%s") % [fase, Idioma.t(ObrasVista.CORTAS[fase - 1]), reg, faltan]  # sin región no se nombra un lugar (repaso 29-dic)
+	var l3 := Tema.etiqueta_corta(txt3, 11, Tema.TEXTO_SUAVE)
 	l3.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	l3.custom_minimum_size = Vector2(10, 0)
 	v.add_child(l3)
