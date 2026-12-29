@@ -287,8 +287,8 @@ func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: Strin
 			_m.estado.propuestas_abiertas.append(String(prop))
 		res["propuesta"] = prop
 	elif _m.mod.nom.al_dictar(carta, escala, region_id, f[FichasCartas.OBRA] != null, f[FichasCartas.RIESGO]): res["representado"] = true  # §IN: la Contraloría representó el decreto (rige después según lo que decidas); una obra puede ir al Tribunal Ambiental
-	else:
-		_ejecutar_carta(carta, escala, region_id, f)
+	else:  # un decreto que rige: con un fallo de la Suprema en espera, se mide lo que cambió (FalloSuprema.medir)
+		FalloSuprema.medir(_m, carta, region_id, func() -> void: _ejecutar_carta(carta, escala, region_id, f))
 	if f[FichasCartas.RIESGO] or f[FichasCartas.DIFERIDO]:  # la mayoría de las cartas no tiene ni riesgo ni diferido (§EX)
 		_consecuencias_carta(carta, res)
 	return res

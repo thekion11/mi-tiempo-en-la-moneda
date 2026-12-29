@@ -36,7 +36,7 @@ static func crear(motor: MotorTurno, al_abrir_obra: Callable = Callable(), titul
 	if hechas > 0:
 		var nombres: Array[String] = []
 		for o in e.obras_terminadas.slice(maxi(0, hechas - MAX_INAUGURADAS)):
-			nombres.push_front(Idioma.t(String(o["nombre"])))
+			nombres.push_front(NombreCompuesto.de_obra(o, e.lineas_jugador))
 		var li := Tema.etiqueta(Idioma.t("Inauguradas: %s%s") % [", ".join(nombres), Idioma.t(" y %d más") % (hechas - nombres.size()) if hechas > nombres.size() else ""], 11, Tema.TEXTO_SUAVE)
 		li.name = "ObrasInauguradas"
 		col.add_child(li)
@@ -66,7 +66,7 @@ static func fila(motor: MotorTurno, o: Dictionary, al_abrir_obra: Callable) -> B
 	var ic := Icono.crear(CapasMapa.tipo_obra(o, motor), Tema.ORO, 18.0)
 	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	f1.add_child(ic)
-	var nom := Tema.etiqueta_corta(Idioma.t(String(o["nombre"])), 13, Tema.TEXTO, true)
+	var nom := Tema.etiqueta_corta(NombreCompuesto.de_obra(o, motor.estado.lineas_jugador), 13, Tema.TEXTO, true)
 	nom.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	nom.custom_minimum_size = Vector2(10, 0)
 	nom.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -116,8 +116,12 @@ static func espera_respuesta(motor: MotorTurno, o: Dictionary) -> bool:
 
 
 static func detenida(motor: MotorTurno, o: Dictionary) -> String:
-	## Por qué no avanza una obra con `pausa`: espera tu respuesta o cuánto le falta.
-	return Idioma.t("Detenida: un imprevisto espera tu respuesta") if espera_respuesta(motor, o) else Idioma.t("Detenida por un imprevisto: %s") % Tema.cuantos(int(o["pausa"]), "semana más", "semanas más")
+	## Por qué no avanza una obra con `pausa`: la detuvo la Corte Suprema (pausa_por = "suprema"), un imprevisto espera tu respuesta o
+	## cuánto le falta al imprevisto.
+	var falta := Tema.cuantos(int(o["pausa"]), "semana más", "semanas más")
+	if String(o.get("pausa_por", "")) == "suprema":
+		return Idioma.t("Detenida por la Corte Suprema: %s") % falta
+	return Idioma.t("Detenida: un imprevisto espera tu respuesta") if espera_respuesta(motor, o) else Idioma.t("Detenida por un imprevisto: %s") % falta
 
 
 static func barra(motor: MotorTurno, o: Dictionary) -> Control:

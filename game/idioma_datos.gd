@@ -14,7 +14,12 @@ const RAIZ_DATOS := "res://data/"
 static var _cargados: Dictionary = {}  # idioma -> Translation registrada
 static var _presentacion: Dictionary = {}  # idioma -> {archivo: copia traducida} de los textos que sim/ arma con plantillas
 static var _datos: Dictionary = {}  # los datos de la partida (Main), para las plantillas de las cartas generadas
+## Rutas cuya traducción también queda con un contexto (Idioma.en_contexto): el mismo texto en español se traduce distinto en otro
+## lugar y la traducción sin contexto es una sola. «Técnico» como tono de la cadena nacional es «Technical»; como perfil, «Technocrat».
+const CONTEXTOS := {"leyes.json": {"cadena_debates.cadena.tonos.": "tono_cadena"}}
+static var _plantillas: Dictionary = {}  # idioma -> plantillas de todas sus capas, sumadas (unir_plantillas)
 static var _huecos: Dictionary = {}  # idioma -> TraduccionPlantillas (textos que sim/ arma llenando {marcas})
+static var _frases: Dictionary = {}  # idioma -> FrasesSim (frases que sim/ arma con cifras: plebiscito, hitos, caja fiscal, opciones de época)
 static var _ID := RegEx.create_from_string("^[A-Za-z0-9_\\-]+$")  # ids que sirven de paso «@id» en una ruta estable
 
 
@@ -29,6 +34,7 @@ static func cargar(idioma: String) -> void:
 	var huecos := TraduccionPlantillas.new()
 	huecos.locale = idioma
 	_huecos[idioma] = huecos
+	TextosSim.agregar_a(huecos, idioma)  # frases que sim/ arma con nombres y cifras (game/textos_sim.gd): antes que las plantillas de data/
 	var plantillas: Dictionary = {}
 	for nombre in DirAccess.get_files_at(RAIZ + idioma):
 		if not nombre.ends_with(".json") or nombre.begins_with("_"):
@@ -37,29 +43,57 @@ static func cargar(idioma: String) -> void:
 		if not capa is Dictionary:
 			continue
 		if capa.has("plantillas"):
-			plantillas = capa["plantillas"]
+			unir_plantillas(plantillas, capa["plantillas"])  # varias capas pueden traer plantillas: se suman, no se pisan
 		if capa.has("archivo"):
 			registrar(tr, capa)
 			if String(capa["archivo"]) in PRESENTACION:
 				_presentacion.get_or_add(idioma, {})[String(capa["archivo"])] = copia_traducida(capa)
 	_cargados[idioma] = tr
+	_plantillas[idioma] = plantillas
 	_registrar_plantillas(tr, plantillas)
 	TranslationServer.add_translation(tr)
-	TranslationServer.add_translation(huecos)  # después de la exacta: solo se consulta cuando el texto no está tal cual
+	_poner_capas(idioma)
 	var arbol := Engine.get_main_loop() as SceneTree
 	if arbol != null and not arbol.root.tree_exiting.is_connected(soltar):  # al cerrar, antes de que Godot libere los scripts
 		arbol.root.tree_exiting.connect(soltar)
 	_poner_presentacion(idioma)
 
 
+static func exacta(texto: String) -> String:
+	## La traducción de un texto de datos tal cual, en el idioma actual, sin plantillas ("" si no está o si el idioma es el español).
+	var tr: Translation = _cargados.get(Idioma.actual)
+	return "" if tr == null else String(tr.get_message(StringName(texto)))
+
+
+static func _poner_capas(idioma: String) -> void:
+	## FrasesSim y TraduccionPlantillas de un idioma entran siempre juntas y en este orden, FrasesSim primero (después de la exacta): sus
+	## frases son más precisas, y las plantillas de datos solo deben ver lo que FrasesSim no reconoce. soltar() las saca juntas, en el mismo
+	## orden. Ninguna otra parte las agrega ni las quita.
+	var frases := FrasesSim.new()
+	frases.locale = idioma
+	_frases[idioma] = frases
+	TranslationServer.add_translation(frases)
+	TranslationServer.add_translation(_huecos[idioma])
+
+
 static func soltar() -> void:
-	## Saca del servidor de traducciones las de plantillas (tienen script): si quedan registradas al cerrar, Godot aborta al salir.
-	for h: TraduccionPlantillas in _huecos.values():
-		TranslationServer.remove_translation(h)
+	## Saca del servidor de traducciones las que tienen script (si quedan registradas al cerrar, Godot aborta al salir): por idioma,
+	## FrasesSim y luego TraduccionPlantillas, juntas (ver _poner_capas); después la exacta.
+	var idiomas: Array = _frases.keys()
+	for idioma in _huecos.keys():
+		if idioma not in idiomas:
+			idiomas.append(idioma)
+	for idioma in idiomas:
+		if _frases.has(idioma):
+			TranslationServer.remove_translation(_frases[idioma])
+		if _huecos.has(idioma):
+			TranslationServer.remove_translation(_huecos[idioma])
+	_frases.clear()
 	_huecos.clear()
 	for idioma in _cargados.keys():
 		TranslationServer.remove_translation(_cargados[idioma])
 	_cargados.clear()
+	_plantillas.clear()
 
 
 ## Textos de solo presentación que sim/ arma con plantillas ({ref}, {tema}, {n}…) desde su propia copia en memoria: la
@@ -101,8 +135,13 @@ static func registrar(tr: Translation, capa: Dictionary) -> int:
 	var n := 0
 	if clave == "":
 		var cache := {}  # índices por id de las listas ya recorridas (rutas estables de las épocas)
+		var ctx: Dictionary = CONTEXTOS.get(String(capa["archivo"]), {})
 		for ruta in textos:
-			n += _par(tr, _en_ruta(origen, String(ruta), cache), textos[ruta])
+			var o: Variant = _en_ruta(origen, String(ruta), cache)
+			n += _par(tr, o, textos[ruta])
+			for pre in ctx:  # el mismo español con otra traducción según dónde se muestra («Técnico»: tono o perfil)
+				if String(ruta).begins_with(String(pre)) and o is String and String(textos[ruta]) != "":
+					tr.add_message(String(o), String(textos[ruta]), StringName(ctx[pre]))
 		return n
 	var lista: Variant = _en_ruta(origen, String(capa.get("lista", "")))
 	if not lista is Array:
@@ -190,11 +229,16 @@ static func al_cargar_datos(datos: Dictionary) -> void:
 	## Main entrega los datos al cargarlos: las cartas generadas de proyectos reales se traducen por plantilla.
 	_datos = datos
 	for idioma in _cargados:
-		if not FileAccess.file_exists(RAIZ + idioma + "/plantillas.json"):
-			continue
-		var capa: Variant = Datos.leer_json(RAIZ + idioma + "/plantillas.json")
-		if capa is Dictionary:
-			_registrar_plantillas(_cargados[idioma], capa.get("plantillas", {}))
+		_registrar_plantillas(_cargados[idioma], _plantillas.get(idioma, {}))  # las de todas las capas, ya sumadas al cargar
+
+
+static func unir_plantillas(a: Dictionary, b: Dictionary) -> void:
+	## Suma a `a` las plantillas de otra capa: un grupo que ya existe («prefijos») se completa; lo nuevo se agrega.
+	for k in b:
+		if a.get(k) is Dictionary and b[k] is Dictionary:
+			(a[k] as Dictionary).merge(b[k])
+		else:
+			a[k] = b[k].duplicate(true) if b[k] is Dictionary or b[k] is Array else b[k]
 
 
 static func _registrar_plantillas(tr: Translation, plantillas: Dictionary) -> void:
