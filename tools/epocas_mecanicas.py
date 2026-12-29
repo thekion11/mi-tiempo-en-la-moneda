@@ -124,7 +124,9 @@ def revisar_mecanicas(doc: dict, ctx: tuple, base: dict, gobs: dict, eventos: li
         for dx in m.get("decisiones", []) if isinstance(m.get("decisiones"), list) else []:
             eid = dx.get("evento", "") if isinstance(dx, dict) else ""
             if eid.startswith(PREFIJO_PROPIO):
-                ok = any(e["evento"]["id"] == eid[len(PREFIJO_PROPIO):] and any(e["desde"] <= int(gobs[g][1][:4]) and e["hasta"] >= int(gobs[g][0][:4])
+                import epocas_propias as ep  # noqa: PLC0415  (ep importa este módulo: aquí, no arriba)
+                ce = leer(ve.DATA / "epocas" / "indice.json").get("escenario", {}).get("eventos", {})
+                ok = any(e["evento"]["id"] == eid[len(PREFIJO_PROPIO):] and any(ep.toca(e, g, gobs[g][0], gobs[g][1], ce)
                          for g in x["gobiernos"] if g in gobs) for e in eventos)
             else:
                 ok = any(gobs[g][2].get(eid, 0) >= len(dx.get("deltas") or []) for g in x["gobiernos"] if g in gobs)

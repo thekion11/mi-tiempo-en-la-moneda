@@ -1,0 +1,210 @@
+extends SceneTree
+## Cartas y eventos propios de época con fechas y bandos (repaso conjunto 2, R1 · C-G1, C-G2, D-G1/E2, E1, E3; 29-dic-2026). Antes cada
+## entrada entraba si su rango de años enteros tocaba el gobierno y los eventos se repartían por todo el mandato en el orden del archivo:
+## realistas con cartas patriotas y al revés, la guerra del Pacífico hasta 1886, la Unidad Popular en 1974-1976 y en la Junta, cartas del
+## régimen militar con Allende, 1989 en la Apertura y 112 de 882 eventos fuera de su propia ventana. (1) Bandos de la Independencia;
+## (2) guerra del Pacífico; (3) 1973 con mes y día: Allende hasta el 1973-09-11 y la Junta desde ese día; (4) la Apertura sin la
+## transición; (5) los 79 gobiernos: ningún evento propio fuera de su ventana, calculada aquí desde los datos, sin el código que la coloca;
+## (6) el mazo de los gobiernos cortos sigue lleno. La ventana se calcula aquí a mano a propósito: así la prueba falla con el código viejo.
+
+const REALISTAS := ["gob_osorio_1814", "gob_marco_del_pont_1815"]
+const PATRIOTAS := ["gob_primera_junta_1810", "gob_carrera_1811", "gob_junta_1813", "gob_lastra_1814", "gob_carrera_1814", "gob_ohiggins_1817"]
+const DE_PATRIOTAS := ["esc_c_ind_congreso", "esc_c_ind_periodico", "esc_c_ind_instituto", "esc_c_ind_biblioteca", "esc_c_ind_libertad_vientres",
+	"esc_c_ind_reglamento", "esc_c_ind_aduana_talcahuano", "esc_c_ind_agente_buenos_aires", "esc_c_ind_escuadra", "esc_c_ind_legion_merito",
+	"esc_c_ind_titulos_nobleza", "esc_c_ind_academia_militar", "esc_c_ind_libertad_imprenta", "esc_c_ind_escuelas_pueblos", "esc_c_ind_batallones",
+	"esc_c_ind_ejercito", "esc_c_ind_aduana", "esc_g_ind_corsarios"]
+const DE_REALISTAS := ["esc_c_ind_vindicacion", "esc_c_ind_audiencia_restablecida", "esc_c_ind_cerrar_instituto", "esc_g_ind_montoneras"]
+const UP := ["esc_g_up_desabastecimiento", "esc_g_up_jap", "esc_g_up_mercado_negro", "esc_g_up_cordones", "esc_g_up_dialogo_dc", "esc_g_up_emision",
+	"esc_g_up_tomas_fundos"]
+const GUERRA := ["esc_g_gp_bloqueo", "esc_g_gp_enrolamiento", "esc_g_gp_salitreras", "esc_g_gp_ocupacion_lima", "esc_g_rep_guerra_finanzas"]
+const CORTOS := ["gob_lastra_1814", "gob_carrera_1814", "gob_osorio_1814", "gob_marco_del_pont_1815", "gob_blanco_encalada_1826", "gob_junta_1973",
+	"gob_alessandri_1924", "gob_republica_socialista_1932", "gob_plebiscito_1988"]
+
+var fallos := 0
+var _cache := {}
+
+
+func _check(cond: bool, msg: String) -> void:
+	if not cond:
+		fallos += 1
+		print("FALLO: ", msg)
+
+
+func _esc(datos: Dictionary, gob: String) -> Dictionary:
+	if not _cache.has(gob):
+		_cache[gob] = Epoca.a_escenario(datos, Epoca.epoca_de(gob), gob)
+	return _cache[gob]
+
+
+func _ids(esc: Dictionary) -> Array:
+	var out: Array = []
+	for c in esc.get("cartas", []):
+		out.append(String(c["id"]))
+	for ev in esc.get("eventos", []):
+		out.append(String(ev["id"]))
+	return out
+
+
+func _ninguno(datos: Dictionary, gob: String, prohibidos: Array, que: String) -> void:
+	var hay := _ids(_esc(datos, gob)).filter(func(id: String) -> bool: return prohibidos.has(id))
+	_check(hay.is_empty(), "%s no recibe %s: %s" % [gob, que, str(hay)])
+
+
+func _dia_de(datos: Dictionary, gob: String, id: String) -> int:
+	for ev in _esc(datos, gob).get("eventos", []):
+		if String(ev["id"]) == id:
+			return int(ev["dia_objetivo"])
+	return 0
+
+
+func _dias(f: String) -> int:
+	return EpocaEventos._dias(f, (Epoca.indice()["escenario"] as Dictionary).get("eventos", {}))
+
+
+func _g(gob: String) -> Dictionary:
+	return Epoca.gobierno(Epoca.epoca_de(gob), gob)
+
+
+func _bandos(datos: Dictionary) -> void:
+	## (1) Realistas sin lo patriota y patriotas sin lo realista; la Reconquista sí tiene lo suyo.
+	for gob in REALISTAS:
+		_ninguno(datos, gob, DE_PATRIOTAS, "cartas ni eventos patriotas")
+	for gob in PATRIOTAS:
+		_ninguno(datos, gob, DE_REALISTAS, "cartas ni eventos realistas")
+	_check(_ids(_esc(datos, "gob_osorio_1814")).has("esc_c_ind_vindicacion") and _ids(_esc(datos, "gob_marco_del_pont_1815")).has("esc_c_ind_cerrar_instituto"),
+		"la Reconquista conserva sus cartas")
+	_check(_ids(_esc(datos, "gob_ohiggins_1817")).has("esc_c_ind_escuadra") and _ids(_esc(datos, "gob_ohiggins_1817")).has("esc_c_ind_instituto"),
+		"O'Higgins conserva las suyas")
+	_ninguno(datos, "gob_garcia_carrasco_1808", ["esc_c_ind_congreso", "esc_c_ind_comercio_libre"], "cartas de la Junta de 1810")
+	_ninguno(datos, "gob_primera_junta_1810", ["esc_c_col_socorro_virrey", "esc_c_col_real_audiencia", "esc_g_col_pleito"], "cartas ni eventos de la Corona")
+	_ninguno(datos, "gob_prieto_1831", ["esc_c_ind_congreso", "esc_g_ind_reclutamiento"], "cartas ni eventos de la Independencia")
+
+
+func _guerra(datos: Dictionary) -> void:
+	## (2) Santa María sin bloqueo ni enrolamiento, y lo que le queda de la guerra antes del Tratado de Ancón (1883-10-20). La ocupación de
+	## Lima (17-ene-1881 a Ancón) sigue con él: su medidor «Frente de guerra» la nombra («Lima está ocupada…»).
+	_ninguno(datos, "gob_santa_maria_1881", ["esc_g_gp_bloqueo", "esc_g_gp_enrolamiento"], "el bloqueo ni el enrolamiento")
+	var g := _g("gob_santa_maria_1881")
+	var ancon := _dias("1883-10-20") - _dias(String(g["desde"])) + 1
+	for id in GUERRA:
+		var d := _dia_de(datos, "gob_santa_maria_1881", id)
+		_check(d <= ancon, "Santa María: %s antes de Ancón (día %d de %d)" % [id, d, ancon])
+	var p := _g("gob_pinto_1876")
+	var lima := _dia_de(datos, "gob_pinto_1876", "esc_g_gp_ocupacion_lima")
+	_check(lima == 0 or lima >= _dias("1881-01-17") - _dias(String(p["desde"])) + 1, "Pinto: la ocupación de Lima después de su toma (día %d)" % lima)
+
+
+func _golpe_1973(datos: Dictionary) -> void:
+	## (3) Allende sin el régimen y con la Unidad Popular antes del 11-sep-1973; la Junta sin la Unidad Popular.
+	_ninguno(datos, "gob_junta_1973", UP, "los eventos de la Unidad Popular")
+	var rm := _ids(_esc(datos, "gob_allende_1970")).filter(func(id: String) -> bool: return id.begins_with("esc_c_rm_") or id.begins_with("esc_g_rm_"))
+	_check(rm.is_empty(), "Allende no recibe cartas ni eventos del régimen militar: %s" % str(rm))
+	var golpe := _dias("1973-09-11") - _dias(String(_g("gob_allende_1970")["desde"])) + 1
+	var vistos := 0
+	for id in UP:
+		var d := _dia_de(datos, "gob_allende_1970", id)
+		vistos += 1 if d > 0 else 0
+		_check(d < golpe, "Allende: %s antes del 11-sep-1973 (día %d, golpe el %d)" % [id, d, golpe])
+	_check(vistos == UP.size(), "Allende recibe los 7 eventos de la Unidad Popular (%d)" % vistos)
+	_ninguno(datos, "gob_frei_1964", ["esc_c_up_area_social", "esc_c_up_cut", "esc_c_up_nacionalizacion"], "cartas de la Unidad Popular")
+	_check(_ids(_esc(datos, "gob_junta_1973")).has("esc_c_rm_libertad_precios"), "la Junta conserva las cartas del régimen")
+
+
+func _apertura(datos: Dictionary) -> void:
+	## (4) La Apertura (1985-1990) sin los eventos ni las cartas de la transición, que siguen en 1990.
+	_ninguno(datos, "gob_apertura_1985", ["esc_g_tr_huelga_hambre", "esc_g_tr_retorno", "esc_c_tr_fosis", "esc_c_tr_indultos", "esc_c_tr_p900", "esc_c_tr_reforma_laboral"],
+		"la transición")
+	var ids := _ids(_esc(datos, "gob_aylwin_1990"))
+	_check(ids.has("esc_g_tr_retorno") and ids.has("esc_c_tr_fosis"), "1990 conserva la transición")
+
+
+func _limite(v: Variant, fin: bool) -> int:
+	if v is String:
+		return _dias(String(v))
+	return _dias("%d-%s" % [int(v), "12-31" if fin else "01-01"])
+
+
+func _ventanas(datos: Dictionary) -> void:
+	## (5) Cada evento propio de los 79 gobiernos cae en el cruce de su rango con el período real del gobierno, [desde, hasta).
+	var por_id := {}
+	for x in (Epoca.indice()["escenario"]["propias"] as Dictionary)["eventos"]:
+		por_id[EpocaPropias.PREFIJO_EVENTO + String(x["evento"]["id"])] = x
+	var total := 0
+	var fuera: Array = []
+	for ep in Epoca.indice()["epocas"]:
+		for g0 in ep["gobiernos"]:
+			var gob := String(g0["id"])
+			var esc := _esc(datos, gob)
+			var g := _g(gob)
+			var d0 := _dias(String(g["desde"]))
+			var fin := _dias(String(g["hasta"]))
+			var dur := EscenarioCalendario.dias_mandato(esc, datos["leyes"])
+			var dur_gob := maxi(fin - d0, 1)
+			for ev in esc.get("eventos", []):
+				var x: Dictionary = por_id.get(String(ev["id"]), {})
+				if x.is_empty():
+					continue
+				total += 1
+				var a := maxi(_limite(x["desde"], false), d0)
+				var b := mini(_limite(x["hasta"], true), maxi(fin - 1, d0))
+				var lo := a - d0
+				var hi := b - d0
+				if dur_gob >= dur:
+					lo = lo * (dur - 1) / dur_gob
+					hi = hi * (dur - 1) / dur_gob
+				var dia := int(ev["dia_objetivo"])
+				if a > b or dia < lo + 1 or dia > hi + 1:
+					fuera.append("%s en %s (día %d, ventana %d-%d)" % [ev["id"], gob, dia, lo + 1, hi + 1])
+	_check(total >= 300, "eventos propios colocados en los 79 gobiernos (%d)" % total)
+	_check(fuera.is_empty(), "%d de %d eventos propios fuera de su ventana: %s" % [fuera.size(), total, str(fuera.slice(0, 6))])
+	print("eventos propios colocados: %d; fuera de su ventana: %d" % [total, fuera.size()])
+
+
+func _mazo(datos: Dictionary) -> void:
+	## (6) Los gobiernos cortos, que pierden cartas del bando contrario, siguen con la mano llena: el piso del mazo (EscenarioCartas.reservar).
+	var tamano := int(datos["leyes"]["mano"]["tamano"])
+	for gob in CORTOS:
+		var m := Partida.crear(datos, 7, _partido(datos, _esc(datos, gob)))
+		var e := m.estado
+		m.elegir_gabinete(e.gabinete.duplicate())
+		var cortas := 0
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 7
+		for _s in range(12):
+			if not (e.etapa in MotorTurno.ETAPAS_JUEGO):
+				break
+			cortas += 1 if e.mano.size() < tamano else 0
+			Bots.jugar_turno(m, "experto", rng)
+			m.terminar_turno()
+		_check(cortas == 0 and m.catalogo_cartas.size() >= tamano * 2, "%s: mano llena (%d semanas cortas, %d cartas)" % [gob, cortas, m.catalogo_cartas.size()])
+
+
+func _partido(datos: Dictionary, esc: Dictionary) -> Dictionary:
+	var respuestas: Array[Dictionary] = []
+	for p in datos["ideologia"]["preguntas"]:
+		respuestas.append(p["opciones"][1])
+	var partido := GeneradorPartido.construir_partido("Partido Prueba", "PRU", "metropolitana", respuestas, datos["ideologia"])
+	partido["previa"] = true
+	partido["semana_partido"] = true
+	partido["escenario"] = esc
+	return partido
+
+
+func _init() -> void:
+	_correr.call_deferred()
+
+
+func _correr() -> void:
+	var datos := Datos.cargar_todo()
+	_bandos(datos)
+	_guerra(datos)
+	_golpe_1973(datos)
+	_apertura(datos)
+	_ventanas(datos)
+	_mazo(datos)
+	if fallos > 0:
+		print("test_epoca_propias_fechas: %d fallos" % fallos)
+		quit(1)
+		return
+	print("test_epoca_propias_fechas OK")
+	quit(0)
