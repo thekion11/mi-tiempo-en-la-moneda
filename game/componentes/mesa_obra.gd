@@ -97,6 +97,7 @@ func mostrar(x: Dictionary) -> void:
 	_titulo.text = String(x.get("titulo", ""))
 	_titulo.visible = _titulo.text != ""
 	frase.text = String(x.get("frase", ""))
+	frase.visible = frase.text != "" or not bool(x.get("en_mesa", false))
 	frase.custom_minimum_size = Vector2(0, 40.0 * Ajustes.escala_texto())
 	frase.add_theme_color_override("font_color", Tema.BAJA_TEXTO if bool(x.get("malo", false)) else Tema.TEXTO_SUAVE)
 	var hace := String(x.get("paso", "")) + String(x.get("boton", ""))

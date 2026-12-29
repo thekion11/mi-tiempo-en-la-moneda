@@ -109,6 +109,7 @@ func _sexta(m: MotorTurno) -> void:
 	_raton(p.mapa, p.mapa._px(antes[0]), p.mapa._px(antes[0]) + Vector2(-34, -12))
 	_check(p.mapa.est.size() == antes.size() and p.mapa.est[0] != antes[0] and p.mapa.est[1] == antes[1], "arrastrar mueve solo esa estación")
 	p.mapa.deshacer()
+	await _al_borde(p)
 	p.nombrar(0, "Mi Barrio")  # se arrastra la que tiene nombre y otra ocupa su lugar: el nombre queda en una sola
 	_raton(p.mapa, p.mapa._px(antes[0]), p.mapa._px(antes[0]) + Vector2(-34, -12))
 	_raton(p.mapa, p.mapa._px(antes[1]), p.mapa._px(antes[0]))  # otra, sin nombre, se arrastra a su lugar anterior
@@ -170,6 +171,41 @@ func _sexta(m: MotorTurno) -> void:
 	_check(m.estado.lineas_jugador.size() == 6 and String(m.estado.lineas_jugador[5]["nombre"]) == "Línea Norte", "la sexta queda aprobada con su nombre")
 	_check((m.estado.lineas_jugador[5]["nombres_estaciones"] as Array).has("Plaza Ñuble"), "y sus estaciones con los suyos")
 	await process_frame
+
+
+func _al_borde(p: PantallaLinea) -> void:
+	## Llevar una estación al borde corre el mapa; al medio, no.
+	var zoom := p.mapa.zoom
+	var pan := p.mapa.pan
+	p.mapa._movio = true
+	p.mapa.zoom = 3.5
+	p.mapa.pan = p.mapa._libre().get_center() - UrbanoBase.a_px([p.mapa.est[2].x, p.mapa.est[2].y], p.mapa.size, EditorLinea.MARGEN) * 3.5
+	p.mapa._limitar()
+	var antes := p.mapa.est.duplicate()
+	var aqui := p.mapa._px(antes[2])
+	for lugar in [p.mapa._libre().get_center() + Vector2(14, 14), Vector2(6, aqui.y)]:
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.pressed = true
+		e.position = p.mapa._px(p.mapa.est[2])
+		p.mapa._gui_input(e)
+		var mv := InputEventMouseMotion.new()
+		mv.position = lugar
+		mv.relative = lugar - e.position
+		p.mapa._gui_input(mv)
+		var quieto := p.mapa.pan
+		for _i in range(12):
+			await process_frame
+		_check((p.mapa.pan == quieto) == (lugar.x > 100.0), "el mapa se corre solo en el borde (%s: %s → %s)" % [lugar, quieto, p.mapa.pan])
+		var s := e.duplicate() as InputEventMouseButton
+		s.pressed = false
+		s.position = lugar
+		p.mapa._gui_input(s)
+	while p.mapa.est != antes:
+		p.mapa.deshacer()
+	p.mapa.zoom = zoom
+	p.mapa.pan = pan
+	p.mapa._limitar()
 
 
 func _bautizar(p: PantallaLinea, h: HojaProyecto) -> void:

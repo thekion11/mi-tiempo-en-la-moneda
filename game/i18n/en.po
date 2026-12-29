@@ -21503,3 +21503,432 @@ msgstr "%s · opens on %s"
 
 msgid "con su primer tramo abierto"
 msgstr "first section open"
+
+msgid "Rehacer"
+msgstr "Redo"
+
+msgid "Ver dónde falta Metro"
+msgstr "Show where Metro is missing"
+
+msgid "Cómo se traza una línea"
+msgstr "How to draw a line"
+
+msgid "Quitar la estación %d"
+msgstr "Remove station %d"
+
+msgid "%s km · %s · %d min de punta a punta"
+msgstr "%s km · %s · %d min end to end"
+
+msgid "en tu mandato"
+msgstr "in your term"
+
+msgid "ya sin ti"
+msgstr "after you leave"
+
+msgid "primer tramo %s"
+msgstr "first section %s"
+
+msgid "baja %s la caja"
+msgstr "treasury drops %s"
+
+msgid "SIRVE A"
+msgstr "SERVES"
+
+msgid "sin Metro cerca hoy"
+msgstr "with no Metro nearby today"
+
+msgid "Combina con"
+msgstr "Connects with"
+
+msgid "No combina con ninguna línea"
+msgstr "Connects with no line"
+
+msgid "Va bajo tierra: casi no bota casas y pasa por debajo de los cerros. Es el más caro y el que más demora."
+msgstr "It runs underground: it knocks down almost no homes and passes under the hills. The most expensive and the slowest to build."
+
+msgid "El mismo tren, pero en altura. Cuesta casi la mitad y pide casas por donde pasa."
+msgstr "The same train, but elevated. It costs almost half and takes homes along its way."
+
+msgid "Va por la calle, dobla cerrado y para seguido. Es barato y lento."
+msgstr "It runs on the street, turns tightly and stops often. Cheap and slow."
+
+msgid "Rápido y para ir lejos. Necesita curvas amplias y estaciones separadas."
+msgstr "Fast, for long trips. It needs wide curves and stations far apart."
+
+msgid "El más barato y el primero en abrir. Caben menos y no llega tan rápido."
+msgstr "The cheapest and the first to open. It carries fewer people and is not as fast."
+
+msgid "Rinde más por lo que cuesta: la nota queda en %s."
+msgstr "Better value for its cost: the grade goes to %s."
+
+msgid "Ya no corre pegada a otra línea: la nota queda en %s."
+msgstr "It no longer runs right beside another line: the grade goes to %s."
+
+msgid "Pide menos casas: la nota queda en %s."
+msgstr "It takes fewer homes: the grade goes to %s."
+
+msgid "La línea ya no se devuelve: la nota queda en %s."
+msgstr "The line no longer doubles back: the grade goes to %s."
+
+msgid "Las estaciones quedan mejor separadas: la nota queda en %s."
+msgstr "The stations are better spaced: the grade goes to %s."
+
+msgid "Combina mejor: la nota queda en %s."
+msgstr "Better connections: the grade goes to %s."
+
+msgid "Ya no dobla tan cerrado: la nota queda en %s."
+msgstr "It no longer turns so tightly: the grade goes to %s."
+
+msgid "Llega a más gente sin Metro: la nota queda en %s."
+msgstr "It reaches more people without Metro: the grade goes to %s."
+
+msgid "Ya no cruza el cerro: la nota queda en %s."
+msgstr "It no longer crosses the hill: the grade goes to %s."
+
+msgid "En conjunto queda mejor: la nota queda en %s."
+msgstr "Better overall: the grade goes to %s."
+
+msgid "al norte"
+msgstr "north"
+
+msgid "al nororiente"
+msgstr "northeast"
+
+msgid "al oriente"
+msgstr "east"
+
+msgid "al suroriente"
+msgstr "southeast"
+
+msgid "al sur"
+msgstr "south"
+
+msgid "al surponiente"
+msgstr "southwest"
+
+msgid "al poniente"
+msgstr "west"
+
+msgid "al norponiente"
+msgstr "northwest"
+
+msgid "%s mil pers./h"
+msgstr "%sk people/h"
+
+msgid "Ampliar una mía"
+msgstr "Extend one of mine"
+
+msgid "%s viajes/día"
+msgstr "%s trips/day"
+
+msgid "%s viajes"
+msgstr "%s trips"
+
+msgid "Combina en %s"
+msgstr "Connect at %s"
+
+msgid "Corre la estación %d"
+msgstr "Move station %d"
+
+msgid "Agrega una estación"
+msgstr "Add a station"
+
+msgid "Quita la estación %d"
+msgstr "Remove station %d"
+
+msgid "Ordena las estaciones"
+msgstr "Reorder the stations"
+
+msgid "Hazla en %s"
+msgstr "Build it as %s"
+
+msgid "Vuelve al ritmo normal"
+msgstr "Back to normal pace"
+
+msgid "Corre la estación %d a %s y combina con %s."
+msgstr "Move station %d to %s and it connects with %s."
+
+msgid "Para en %s, por donde ya pasas, y combina con %s."
+msgstr "Stop at %s, which you already pass, and it connects with %s."
+
+msgid "La nota queda en %s."
+msgstr "The grade goes to %s."
+
+msgid "La corre unos %d m %s."
+msgstr "Moves it about %d m %s."
+
+msgid "Entre la %d y la %d hay un hueco muy largo."
+msgstr "There is a very long gap between %d and %d."
+
+msgid "Entre la punta y la 1 hay un hueco muy largo."
+msgstr "There is a very long gap between the end and station 1."
+
+msgid "Las mismas estaciones, en otro orden."
+msgstr "The same stations, in another order."
+
+msgid "El mismo recorrido, por US$ %s millones."
+msgstr "The same route, for US$ %s million."
+
+msgid "Con esto ya se puede aprobar."
+msgstr "With this, it can be approved."
+
+msgid "A qué ritmo se construye"
+msgstr "How fast to build"
+
+msgid "Una obra lenta la inaugura otro. Una apurada sale cara."
+msgstr "Someone else opens a slow project. A rushed one is expensive."
+
+msgid "Sin apuro"
+msgstr "No rush"
+
+msgid "Un turno al día. Cuesta lo justo y falla menos."
+msgstr "One shift a day. It costs what it should and fails less."
+
+msgid "Tres turnos, también de noche. Más caro y con más riesgo."
+msgstr "Three shifts, nights too. More expensive and riskier."
+
+msgid "%d cuotas de %s"
+msgstr "%d payments of %s"
+
+msgid "Caja hoy %s"
+msgstr "Treasury today %s"
+
+msgid "%s casas"
+msgstr "%s homes"
+
+msgid "Caben %s %%"
+msgstr "Capacity %s %%"
+
+msgid "Riesgo %s"
+msgstr "Risk %s"
+
+msgid "Ponle nombre"
+msgstr "Name it"
+
+msgid "Tu proyecto"
+msgstr "Your project"
+
+msgid "Por qué esa nota"
+msgstr "Why that grade"
+
+msgid "Volver a la carta"
+msgstr "Back to the card"
+
+msgid "Ponerle nombre"
+msgstr "Name it"
+
+msgid "Aprobar · %s"
+msgstr "Approve · %s"
+
+msgid " y %d de capital"
+msgstr " and %d capital"
+
+msgid "El análisis"
+msgstr "The analysis"
+
+msgid "La anterior"
+msgstr "Previous"
+
+msgid "La que sigue"
+msgstr "Next"
+
+msgid "LA LÍNEA"
+msgstr "THE LINE"
+
+msgid "ESTACIÓN %d DE %d"
+msgstr "STATION %d OF %d"
+
+msgid "con su primer tramo abierto: %s"
+msgstr "with the first section open: %s"
+
+msgid "DECISIÓN %d DE %d"
+msgstr "DECISION %d OF %d"
+
+msgid "Elegir esta"
+msgstr "Choose this one"
+
+msgid "Ritmo rápido"
+msgstr "Fast pace"
+
+msgid "Cuesta mucho para los viajes que hace"
+msgstr "Costly for the trips it carries"
+
+msgid "Corre pegada a otra línea"
+msgstr "Runs right beside another line"
+
+msgid "Pide botar casas"
+msgstr "Takes down homes"
+
+msgid "Se devuelve sobre sí misma"
+msgstr "Doubles back on itself"
+
+msgid "Hay estaciones mal separadas"
+msgstr "Some stations are badly spaced"
+
+msgid "Le faltan combinaciones"
+msgstr "It lacks connections"
+
+msgid "Tiene curvas muy cerradas"
+msgstr "Has very tight curves"
+
+msgid "Casi todos ya tenían Metro cerca"
+msgstr "Almost everyone already had Metro nearby"
+
+msgid "Sube el cerro"
+msgstr "Climbs the hill"
+
+msgid "Nada le baja la nota."
+msgstr "Nothing lowers its grade."
+
+msgid "Todo el análisis y sus fuentes"
+msgstr "Full analysis and sources"
+
+msgid "Por qué tiene un %s"
+msgstr "Why it gets a %s"
+
+msgid "Lo que más la subiría: %s."
+msgstr "What would raise it most: %s."
+
+msgid "VIAJES AL DÍA"
+msgstr "TRIPS PER DAY"
+
+msgid "va al %d %% en la hora punta"
+msgstr "%d %% full at rush hour"
+
+msgid "CASAS QUE PIDE"
+msgstr "HOMES IT TAKES"
+
+msgid "CADA KILÓMETRO"
+msgstr "EACH KILOMETER"
+
+msgid "AL ABRIR"
+msgstr "WHEN IT OPENS"
+
+msgid "%s en Santiago"
+msgstr "%s in Santiago"
+
+msgid "La estación %d quedó a %s m de %s: ponla ahí y combina con %s."
+msgstr "Station %d is %s m from %s: put it there and it connects with %s."
+
+msgid "Pasa a %s m de %s y no para: con una estación ahí combina con %s."
+msgstr "It passes %s m from %s without stopping: with a station there it connects with %s."
+
+msgid "Dobla muy cerrado cerca de la estación %d: ahí el recorrido frena."
+msgstr "It turns very tightly near station %d: the train slows down there."
+
+msgid "Sube %s km de cuesta fuerte para este tipo: cuesta más. Rodéala o elige otro."
+msgstr "It climbs %s km too steep for this type: it costs more. Go around or choose another type."
+
+msgid "Se llena: caben %s viajes al día y la querrían %s. Elige un tipo con más capacidad."
+msgstr "It fills up: it fits %s trips a day and %s want to ride. Choose a type with more capacity."
+
+msgid "La estación %d queda en un cerro, lejos de toda calle: ponla en otra parte."
+msgstr "Station %d is on a hill, far from any street: put it somewhere else."
+
+msgid "Cruza un cerro por arriba: rodéalo."
+msgstr "It crosses over a hill: go around it."
+
+msgid "Nota %s"
+msgstr "Grade %s"
+
+msgid "Falta poner %s."
+msgstr "Still missing: %s."
+
+msgid "Ampliación de %s"
+msgstr "Extension of %s"
+
+msgid "Precio por kilómetro; las estaciones van aparte. No hay tope de líneas: limitan la caja y las obras a la vez."
+msgstr "Price per kilometer; stations cost extra. There is no cap on lines: your treasury and works at the same time are the limit."
+
+msgid "Sigue una línea tuya desde cualquiera de sus puntas."
+msgstr "Continue one of your lines from either end."
+
+msgid "¿Qué vas a construir?"
+msgstr "What will you build?"
+
+msgid "Elegir cuál"
+msgstr "Choose which"
+
+msgid "Trazar en el mapa"
+msgstr "Draw on the map"
+
+msgid "¿Cuál vas a ampliar?"
+msgstr "Which one will you extend?"
+
+msgid "La ampliación sigue con el mismo tipo de línea."
+msgstr "The extension keeps the same type of line."
+
+msgid "Toca el mapa para partir"
+msgstr "Tap the map to start"
+
+msgid "Jugar esta carta"
+msgstr "Play this card"
+
+msgid "Presentar el proyecto"
+msgstr "Present the project"
+
+msgid "Bien. Ahora la siguiente: el recorrido busca solo las calles."
+msgstr "Good. Now the next one: the route finds the streets by itself."
+
+msgid "Toca el mapa y pon la primera estación. Lo más rojo es gente sin Metro cerca."
+msgstr "Tap the map to place the first station. The reddest areas are people with no Metro nearby."
+
+msgid "Elige primero una carta."
+msgstr "Choose a card first."
+
+msgid "Traza una línea  ›"
+msgstr "Draw a line  ›"
+
+msgid "Trenes  ›"
+msgstr "Trains  ›"
+
+msgid "Sigue"
+msgstr "Next"
+
+msgid "Elige una carta: dice cuánto cuesta y cuánta gente lleva."
+msgstr "Choose a card: it says what it costs and how many people it carries."
+
+msgid "Toca donde late. Ahí vive mucha gente sin Metro cerca."
+msgstr "Tap where it pulses. Many people live there with no Metro nearby."
+
+msgid "Ahora aquí. La línea busca sola las calles."
+msgstr "Now here. The line finds the streets by itself."
+
+msgid "Llega hasta %s: ahí la gente se cambia de línea."
+msgstr "Go as far as %s: people change lines there."
+
+msgid "Una más: con tres ya la puedes presentar."
+msgstr "One more: with three you can present it."
+
+msgid "Arrastra una estación y mira cómo cambia la nota. Si solo la tocas, la puedes quitar."
+msgstr "Drag a station and watch the grade change. If you just tap it, you can remove it."
+
+msgid "El número es la nota, de 1 a 7. Toca una carta de consejo y juégala para subirla."
+msgstr "The number is the grade, from 1 to 7. Tap an advice card and play it to raise it."
+
+msgid "Cuando te guste, preséntala. Hasta ahora no has gastado nada."
+msgstr "When you like it, present it. You have spent nothing so far."
+
+msgid "Unas decisiones se pagan hoy y otras más adelante. Al final, da vuelta la carta: dice de dónde sale la nota."
+msgstr "You pay for some decisions today and for others later. At the end, flip the card: it says where the grade comes from."
+
+msgid "mes"
+msgstr "month"
+
+msgid "meses"
+msgstr "months"
+
+msgid "Trenes"
+msgstr "Trains"
+
+msgid "PROYECTO"
+msgstr "PROJECT"
+
+msgid "CONSEJO"
+msgstr "ADVICE"
+
+msgid "CUESTA"
+msgstr "COST"
+
+msgid "ABRE"
+msgstr "OPENS"

@@ -29,6 +29,7 @@ var _busca: MejorasLinea
 var _quieto := 0.0
 var _botones: BotonesLinea
 var _ancha := false
+var guia: GuiaLinea  # el tutorial, mientras está en pantalla
 var _hoja: HojaProyecto  # la carta final, encima de todo
 var presenta: PresentarLinea
 var _abierta := false  # ya se mostró un trazado: al cambiar de línea hay que guardarlo
@@ -78,10 +79,15 @@ func _ready() -> void:
 	mapa.repuesto.connect(func(x: Dictionary) -> void: modo = x.get("modo", modo))
 	_elegir_linea(linea)
 	_ir_a("traza" if linea != "" or not mapa.est.is_empty() else "tipo")
+	if GuiaLinea.toca() and linea == "":
+		GuiaLinea.alternar(self)
 
 
 func _tapar() -> void:
-	mapa.tapar(Tema.margen_superior() + 56.0, 0.0 if _ancha else mesa.size.y)
+	var abajo := (0.0 if _ancha else mesa.size.y) + (guia.alto() if guia != null else 0.0)
+	mapa.tapar(Tema.margen_superior() + 56.0, abajo)
+	if _botones != null and mapa.size.y > 0.0:
+		_botones.acomodar(mapa.size.y - (0.0 if _ancha else abajo))
 
 
 func _ir_a(f: String) -> void:
@@ -205,6 +211,8 @@ func _pintar() -> void:
 				frase = tr("Sigue una línea tuya desde cualquiera de sus puntas.")
 			elif CartasDeLinea.TIPOS.has(sel):
 				frase = tr(String(CartasDeLinea.TIPOS[sel]))
+			if sel == "" and guia != null:
+				frase = ""  # ya habla el tutorial, y en un teléfono chico falta el lugar
 			mesa.mostrar({"titulo": tr("¿Qué vas a construir?"), "frase": frase, "cartas": CartasDeLinea.tipos(l, color_actual()), "sel": sel, "en_mesa": true,
 					"boton": tr("Elige una carta") if sel == "" else (tr("Elegir cuál") if sel == "ampliar" else tr("Trazar en el mapa")), "activo": sel != ""})
 		"mias":
@@ -248,6 +256,8 @@ func _pintar_traza(sel: String) -> void:
 
 
 func _guia() -> String:
+	if guia != null:
+		return ""  # ya lo dice el tutorial
 	if mapa.est.size() == 1 and linea == "":
 		return tr("Bien. Ahora la siguiente: el recorrido busca solo las calles.")
 	if linea != "":
@@ -305,6 +315,8 @@ func _cambiar_tipo(id: String) -> void:
 func _jugar(c: Dictionary) -> void:
 	## Aplica un consejo: cambia el trazado o el tipo, y se puede deshacer.
 	var pl: Dictionary = c["plan"]
+	if guia != null:
+		guia.jugo_consejo()
 	Feedback.vibrar(20)
 	if String(pl["modo"]) != modo:
 		_cambiar_tipo(String(pl["modo"]))

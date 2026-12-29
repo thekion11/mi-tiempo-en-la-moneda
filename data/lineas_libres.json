@@ -119,6 +119,7 @@
     "prop_buses_maipu": {"A": "buses", "B": "buses", "C": "buses", "M": "buses"},
     "prop_tranvia_oriente": {"A": "tranvia", "B": "tranvia", "C": "tranvia", "M": "tranvia"}
   },
+  "guia": {"puntos": [[0.3529, 0.5304], [0.3792, 0.4659], [0.4054, 0.3834]]},
   "obras": {"sin_recargo": 2, "costo_extra": 0.08, "plazo_extra": 0.12, "cuenta_musd": 500},
   "aprobacion": {"tope": 15.0, "viajes_escala": 110000, "por_linea_previa": 0.9, "piso": 0.5},
   "veredicto": {"usd_viaje_bueno": 11000, "usd_viaje_malo": 30000, "superpuesta": 0.35, "nota_max": 7.0, "nota_min": 1.0, "baja_costo": 3.5, "baja_superpuesta": 3.0,

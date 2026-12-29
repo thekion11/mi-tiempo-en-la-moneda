@@ -16,6 +16,8 @@ const RADIO_MIN := 11.0
 const TOMAR_M := 420.0  # con el mapa alejado, un toque a más de esto de una estación propia pone otra en vez de tomarla
 const RADIO_RECORRIDO := 14.0  # px para intercalar una estación en el recorrido…
 const RECORRIDO_M := 260.0  # …y no más que esto en metros, para que con el mapa alejado un toque al lado siga la línea y no la corte
+const ORILLA := 44.0  # px: arrastrando una estación hasta el borde, el mapa se corre solo
+const CORRE := 330.0  # px por segundo
 const CADA_MS := 90  # entre un estudio y otro mientras se arrastra
 
 var lineas: LineasLibres
@@ -41,6 +43,7 @@ var _antes := PackedVector2Array()
 var _historial: Array[Array] = []  # [estaciones, punta, números, extra] antes de cada cambio
 var _futuro: Array[Array] = []  # lo deshecho, para rehacer
 var _ultimo_ms := 0
+var _dedo := Vector2.ZERO  # dónde va el arrastre
 static var _otro_id := 1  # no vuelve atrás al reabrir la pantalla: un número nunca pasa a otra estación
 var _existentes: Array = []
 
@@ -202,13 +205,21 @@ func ajustada(p: Vector2, radio_px: float) -> Vector2:
 	## Dónde queda una estación tocada en `p`: junto a una existente si el toque cae a su lado, y si no en la calle más cercana.
 	var tope := float(lineas.cfg()["reglas"]["combina_m"]) * 1.2
 	var mejor := radio_px
-	var res := p
+	var res := Vector2.INF
 	for e in _existentes:
 		var d := _px(e["p"]).distance_to(_px(p))
 		if d < mejor and lineas.mapa().metros(e["p"], p) < tope:
 			mejor = d
 			res = e["p"]
-	return LineasLibres.ajustar(res if res != p else CallesCerca.punto(p))
+	return LineasLibres.ajustar(res if res != Vector2.INF else CallesCerca.punto(p))
+
+
+func nombre_en(q: Vector2) -> String:
+	## Nombre de la estación existente que está justo en ese punto; vacío si no hay.
+	for e in _existentes:
+		if LineasLibres.ajustar(e["p"]) == q:
+			return String(e["n"])
+	return ""
 
 
 func poner(p: Vector2) -> bool:
@@ -320,6 +331,7 @@ func _vista_empieza(pos: Vector2) -> bool:
 	if fijo:
 		return false
 	_arrastre = _estacion_en(pos)
+	_movido = false
 	_antes = est.duplicate()
 	return _arrastre >= 0
 
@@ -328,7 +340,30 @@ func _vista_mueve(event: InputEventMouseMotion) -> void:
 	if event.position.distance_to(_origen) < UMBRAL_ARRASTRE and est == _antes:
 		return
 	_movido = true
-	est[_arrastre] = ajustada(plano(event.position), RADIO_TOQUE * 0.8)  # ya se ve pegada a la calle o a la estación donde quedaría
+	_dedo = event.position
+	_llevar()
+
+
+func _process(delta: float) -> void:
+	## Con el mapa acercado, llevar una estación hasta el borde corre el mapa: se puede dejar lejos sin soltarla.
+	if _arrastre < 0 or not _movido:
+		return
+	var libre := _libre()
+	var va := Vector2.ZERO
+	for k in range(2):
+		va[k] = clampf((libre.position[k] + ORILLA - _dedo[k]) / ORILLA, 0.0, 1.0) - clampf((_dedo[k] - libre.end[k] + ORILLA) / ORILLA, 0.0, 1.0)
+	if va == Vector2.ZERO:
+		return
+	var antes := pan
+	pan += va * CORRE * delta
+	_limitar()
+	if pan != antes:
+		_llevar()
+
+
+func _llevar() -> void:
+	## La estación que se arrastra, bajo el dedo: ya se ve pegada a la calle o a la estación donde quedaría.
+	est[_arrastre] = ajustada(plano(_dedo), RADIO_TOQUE * 0.8)
 	var ahora := Time.get_ticks_msec()
 	if ahora - _ultimo_ms >= CADA_MS:
 		arrastrando.emit()

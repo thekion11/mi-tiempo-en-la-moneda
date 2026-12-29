@@ -8,6 +8,8 @@ var _salir: BotonMapa
 var _quitar: Button
 var _bot: Dictionary = {}
 var _mazo: MazoLinea
+var _lado := VBoxContainer.new()  # la columna de las herramientas…
+var _otra := VBoxContainer.new()  # …y una segunda a su izquierda cuando no caben
 var _desde := Vector2.INF
 
 
@@ -36,23 +38,28 @@ func _armar(mapa: EditorLinea) -> void:
 	_mazo = MazoLinea.new()
 	_mazo.position = Vector2(14, alto - 2.0)
 	add_child(_mazo)
-	var lado := VBoxContainer.new()
-	lado.add_theme_constant_override("separation", 7)
-	lado.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	lado.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	lado.offset_top = alto
-	lado.offset_right = -10.0
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 7)
+	fila.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	fila.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	fila.offset_top = alto
+	fila.offset_right = -10.0
+	fila.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for v in [_otra, _lado]:
+		v.add_theme_constant_override("separation", 7)
+		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		fila.add_child(v)
 	_salir = BotonMapa.crear("salir", tr("Salir"), p._atras)
-	lado.add_child(_salir)
+	_lado.add_child(_salir)
 	var zonas := func() -> void:
 		mapa.ver_zonas = not mapa.ver_zonas
 		mapa.queue_redraw()
 		pintar()
-	for x in [["deshacer", tr("Deshacer"), mapa.deshacer], ["rehacer", tr("Rehacer"), mapa.rehacer], ["zonas", tr("Ver dónde falta Metro"), zonas], ["borrar", tr("Borrar todo"), mapa.borrar]]:
+	for x in [["deshacer", tr("Deshacer"), mapa.deshacer], ["rehacer", tr("Rehacer"), mapa.rehacer], ["zonas", tr("Ver dónde falta Metro"), zonas], ["borrar", tr("Borrar todo"), mapa.borrar], ["ayuda", tr("Cómo se traza una línea"), GuiaLinea.alternar.bind(p)]]:
 		var b := BotonMapa.crear(x[0], x[1], x[2])
 		_bot[x[0]] = b
-		lado.add_child(b)
-	add_child(lado)
+		_lado.add_child(b)
+	add_child(fila)
 	_quitar = Tema.boton("", Tema.ROJO, Tema.TEXTO, 13, 44)
 	_quitar.name = "QuitarEstacion"
 	_quitar.focus_mode = Control.FOCUS_NONE
@@ -61,6 +68,15 @@ func _armar(mapa: EditorLinea) -> void:
 	_quitar.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_quitar.offset_top = alto + 54.0
 	add_child(_quitar)
+
+
+func acomodar(libre: float) -> void:
+	## `libre`: hasta dónde llega el mapa destapado. Si las herramientas no caben en una columna (teléfono chico, letra grande), van en dos.
+	var caben := (_lado.get_parent() as Control).offset_top + 53.0 * float(_bot.size() + 1) <= libre
+	for k in ["zonas", "borrar", "ayuda"]:
+		var va := _lado if caben else _otra
+		if _bot[k].get_parent() != va:
+			_bot[k].reparent(va, false)
 
 
 func vuela(desde: Vector2) -> void:
@@ -85,11 +101,12 @@ func pintar() -> void:
 	for c in ["font_color", "font_hover_color", "font_pressed_color"]:
 		_tipo.add_theme_color_override(c, ColoresLinea.tinta(col))
 	for k in _bot:
-		(_bot[k] as Button).visible = traza
+		(_bot[k] as Button).visible = traza or (k == "ayuda" and p.fase == "tipo")
 	var m := p.mapa
 	(_bot["deshacer"] as Button).disabled = not m.puede_deshacer()
 	(_bot["rehacer"] as Button).disabled = not m.puede_rehacer()
 	(_bot["borrar"] as Button).disabled = m.est.is_empty()
 	(_bot["zonas"] as BotonMapa).marcado = m.ver_zonas
+	(_bot["ayuda"] as BotonMapa).marcado = p.guia != null
 	_quitar.visible = traza and m.seleccion >= 0
 	_quitar.text = tr("Quitar la estación %d") % (m.seleccion + 1)
