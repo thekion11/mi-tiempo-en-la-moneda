@@ -47,7 +47,7 @@ static func largo_coche(tipo: String) -> float:
 	return float(f["largo"]) + float(f["hueco"])
 
 
-static func armar(padre: Node3D, tipo: String, color: Color, escala: float, _mat: Callable, ancho := 0.0, detalle := true) -> Array[MeshInstance3D]:
+static func armar(padre: Node3D, tipo: String, color: Color, escala: float, _mat: Callable, ancho := 0.0, detalle := true, coches := 0) -> Array[MeshInstance3D]:
 	## `escala` agranda el largo; `ancho` (si no es 0) fija el ancho y el alto, para que el vehículo vaya en proporción con la
 	## línea aunque se alargue para verse en la vista final. Devuelve los coches, ocultos (el primero va adelante, hacia -Z).
 	var f: Dictionary = FORMAS.get(tipo, FORMAS["metro"])
@@ -56,7 +56,7 @@ static func armar(padre: Node3D, tipo: String, color: Color, escala: float, _mat
 	var h := w * float(f["alto"]) / float(f["ancho"]) * 0.45  # algo bajo: con la cámara inclinada un coche alto parecía salirse de la línea
 	var l := float(f["largo"]) * escala
 	var hueco := float(f["hueco"]) * escala
-	var n := int(f["coches"])
+	var n := coches if coches > 0 else int(f["coches"])  # la ficha de la línea puede traer cuántos coches tiene
 	var modelo := _mallas(tipo, detalle)
 	if not modelo.is_empty():  # el modelo de Blender: cada coche es un nodo vacío con la malla dentro, a su medida
 		var linea := StandardMaterial3D.new()

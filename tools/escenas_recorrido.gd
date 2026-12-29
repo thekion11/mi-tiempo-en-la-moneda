@@ -25,6 +25,8 @@ const ESCENAS := {
 		"propias": [[0.3000, 0.6300], [0.4000, 0.6350], [0.5000, 0.6400], [0.6000, 0.6450], [0.7000, 0.6500]]},
 	"piloto": {"prop": "prop_metro_suroriente", "var": "A", "linea": "Línea Suroriente", "banos": 2, "color": 2, "fecha": "2031-03-01",
 		"previas": ["norte_a", "segunda", "buses", "tren", "transversal"]},  # la sexta línea del jugador, con sus cinco anteriores abiertas
+	"mixta": {"prop": "prop_metro_norte", "var": "A", "linea": "Línea Recoleta Mixta", "banos": 1, "color": 1, "fecha": "2031-09-01",
+		"previas": ["sur_a", "segunda", "buses", "tren", "transversal"], "niveles": ["subterraneo", "viaducto", "superficie"]},  # por la ficha
 }
 
 
@@ -37,7 +39,10 @@ static func armar(cual: String) -> Dictionary:
 	var previas: Array = []
 	for p in esc.get("previas", []):
 		previas.append({"linea": linea(ESCENAS[p], grafo, props), "color": RecorridoTrazado.color_de(int(ESCENAS[p]["color"]))})
-	return {"linea": linea(esc, grafo, props), "previas": previas, "color": RecorridoTrazado.color_de(int(esc["color"])), "fecha": String(esc["fecha"]),
+	var nueva := linea(esc, grafo, props)
+	if esc.has("niveles"):  # como lo entregará Líneas libres: la ficha (formato 1) con un nivel por tercio del trazado
+		nueva = _por_ficha(nueva, esc["niveles"])
+	return {"linea": nueva, "previas": previas, "color": RecorridoTrazado.color_de(int(esc["color"])), "fecha": String(esc["fecha"]),
 		"banos": int(esc["banos"])}
 
 
@@ -89,3 +94,21 @@ static func _anios_reales(prop: Dictionary, variante: Dictionary) -> float:
 	var costo := float(variante["costo_musd"])
 	var ratio := 1.0 if costo <= 0.0 else clampf(float(prop["capacidad_musd"]) / costo, float(leyes["dinamica"]["ratio_obra_min"]), 1.0)
 	return float(roundi(float(variante["plazo_anios"]) * 365.0 * ratio)) / 365.0
+
+
+static func _por_ficha(l: Dictionary, niveles: Array) -> Dictionary:
+	## La línea pasada por RecorridoFicha, como si viniera de FichaLinea.de: tramos con nivel propio y coches de la ficha.
+	var n: int = (l["trazado"] as Array).size()
+	var cortes: Array = []
+	for i in range(niveles.size()):
+		cortes.append({"desde": n * i / niveles.size(), "nivel": niveles[i]})
+	var ests: Array = []
+	for i in range((l["estaciones"] as Array).size()):
+		ests.append({"pos": l["estaciones"][i], "nombre": l["nombres_estaciones"][i]})
+	var r := RecorridoFicha.linea({"version": 1, "nombre": l["nombre"], "vehiculo": "metro", "niveles": cortes, "trazado": l["trazado"],
+			"estaciones": ests, "material": {"modelo": "inventado", "inventado": true, "coches": 5}})
+	r.erase("combina")  # sin combinaciones en la ficha de prueba: las da la distancia, como siempre
+	r.erase("ya_suave")  # el trazado del Comité viene sin suavizar
+	for k in ["subtitulo", "ficha"]:
+		r[k] = l[k]
+	return r

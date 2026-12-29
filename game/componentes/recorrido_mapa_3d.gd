@@ -12,7 +12,7 @@ const CERRO_SUAVE_M := 900.0  # metros sobre el mar desde los que el relieve se 
 const APLANA_CORDILLERA := 0.1
 var rotulos: Array[Dictionary] = []  # {p: Vector3, texto, tipo: estacion|linea|previa|comuna|calle|existente|lugar, color, visible, banos, combina}
 var _est_existentes: Array[Vector3] = []  # estaciones abiertas dibujadas (para que los nombres de calle no las tapen)
-const COMUNA_ALTO := 3.0  # alto de las letras del nombre de comuna en el suelo (unidades: 300 m)
+const COMUNA_ALTO := 2.4  # alto de las letras del nombre de comuna en el suelo (unidades: 240 m)
 var grosor := RecorridoGrosor.new()  # ancho de líneas y estaciones que sigue a la cámara (1 de cerca, grosor_final de lejos)
 var grosor_final := 1.0
 var otras_lineas: Array[Vector3] = []  # puntos (cada ~30 m) del Metro abierto y de las líneas previas del jugador  # el de antes (_lod): las líneas se leen en la vista de la ciudad y en la final
@@ -203,7 +203,7 @@ func _metro_existente(d: Dictionary) -> void:
 			et.pixel_size = COMUNA_ALTO / 64.0
 			et.outline_size = 0
 			et.modulate = Tema.CREMA.lerp(Tema.GRIS_CLARO, 0.42)
-			et.alpha_cut = Label3D.ALPHA_CUT_DISCARD  # opaco: no se ordena con las líneas transparentes
+			et.render_priority = -20  # antes que las líneas y las calles (transparentes): quedan encima del nombre, como en el video
 			et.shaded = false
 			et.rotation_degrees.x = -90.0
 			et.position = _pos(q, 0.04)

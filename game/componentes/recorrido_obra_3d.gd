@@ -98,15 +98,21 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 	var base: Array[Vector3] = []
 	var prin: Array = partes["principal"]
 	var indice_prin: Array[int] = []  # dónde quedó cada punto original del recorrido principal entre los puntos densificados
+	var niveles: Array = linea.get("niveles", [])  # por tramo (RecorridoFicha): en alto solo el viaducto y los puentes
+	var indice := {}
+	for k in range(traz.size()):
+		indice[str(traz[k])] = k
+	var altos: Array[float] = []
 	for k in range(prin.size()):  # puntos cada ~50 m: la separación y el relieve se aplican también a mitad de cada tramo
-		var a := _pos(prin[k], alto)
+		altos.append(alto if niveles.is_empty() else (ALTO_VIADUCTO if RecorridoFicha.elevado_en(niveles, int(indice.get(str(prin[k]), 0))) else 0.55))
+		var a := _pos(prin[k], altos[k])
 		if k > 0:
 			var prev := base[-1]
 			var pasos := ceili(prev.distance_to(a) / 0.5)
 			for j in range(1, pasos):
 				var u := float(j) / pasos
 				var q := [lerpf(float(prin[k - 1][0]), float(prin[k][0]), u), lerpf(float(prin[k - 1][1]), float(prin[k][1]), u)]
-				base.append(_pos(q, alto))
+				base.append(_pos(q, lerpf(altos[k - 1], altos[k], u)))  # rampa entre un nivel y otro
 		indice_prin.append(base.size())
 		base.append(a)
 	var sep := (ANCHO_EXISTENTE + ANCHO_NUEVA) * grosor_final  # separada también de lejos, donde las líneas se ensanchan
@@ -114,7 +120,7 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 	_camino.clear()
 	_largos.clear()
 	var acum := 0.0
-	var suave := RecorridoTrazado.redondear(base, corr, 2.0)  # codos redondeados (~200 m, por distancia): también en la vista entera: el tren los sigue sin quedar en V
+	var suave := RecorridoTrazado.redondear(base, corr, 2.0) if not linea.get("ya_suave", false) else Array(range(base.size()).map(func(i: int) -> Vector3: return base[i] + corr[i]), TYPE_VECTOR3, "", null)  # codos redondeados (~200 m, por distancia): también en la vista entera: el tren los sigue sin quedar en V
 	for k in range(suave.size()):
 		var p := suave[k]
 		if k > 0:
@@ -137,7 +143,7 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 	_trazado_nodo.add_child(nodo_uni)
 	_ramales_de(partes, indice_prin, corr, alto, ancho, grueso, [mat, mat_d])
 	if elevada:
-		_pilares(traz)
+		RecorridoPilares.armar(self, traz, niveles)
 	_estaciones_de(linea, previas)
 	_vistas(previas)
 	var d_ini := _vista_ciudad_mira - _vista_ciudad_pos
@@ -146,9 +152,10 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 	var esq := _xz([0.0, 0.0])  # los datos del mapa en el mundo; un poco de terreno vacío en el borde se tolera
 	_camara.preparar_borde(ATRAS, _altura, MIRA_DELANTE, Rect2(esq, _xz([1.0, 1.0]) - esq).abs().grow(MARGEN_DATOS), size.x / maxf(size.y, 1.0), FOV)
 	var alto_final := _vista_final_pos.distance_to(_vista_final_mira) * 2.0 * tan(deg_to_rad(FOV) * 0.5)
-	var coches := RecorridoVehiculo.largo_coche(tipo) * float(RecorridoVehiculo.FORMAS.get(tipo, RecorridoVehiculo.FORMAS["metro"])["coches"]) * grosor_final
+	var n_coches := int(linea.get("coches", RecorridoVehiculo.FORMAS.get(tipo, RecorridoVehiculo.FORMAS["metro"])["coches"]))  # de la ficha, si lo trae
+	var coches := RecorridoVehiculo.largo_coche(tipo) * n_coches * grosor_final
 	_escala_tren = minf(maxf(1.0, alto_final * TREN_EN_VISTA / coches), 0.4 * _largos[-1] / maxf(coches, 0.001))  # en una línea corta, a lo más el 40 % de ella
-	_tren = RecorridoVehiculo.armar(_trazado_nodo, tipo, color, grosor_final * _escala_tren, _material, ANCHO_NUEVA * grosor_final * ANCHO_TREN, detalle_tren)
+	_tren = RecorridoVehiculo.armar(_trazado_nodo, tipo, color, grosor_final * _escala_tren, _material, ANCHO_NUEVA * grosor_final * ANCHO_TREN, detalle_tren, n_coches)
 	var l := maxf(_largos[-1], 0.001)
 	_paradas = RecorridoMarcha.paradas(_estaciones_nuevas.map(func(e: Dictionary) -> float: return e["s"]), RecorridoVehiculo.largo_coche(tipo) / l, 1.3 / l, _tren.size(),
 			_estaciones_nuevas.map(func(e: Dictionary) -> float: return maxf(1.6, float(e["rotulo"]["radio"]) + 0.5) / l))  # una combinación con aro grande, más atrás
@@ -183,22 +190,6 @@ func _ramales_de(partes: Dictionary, indice_prin: Array[int], corr: Array[Vector
 		n.visible = false
 		_trazado_nodo.add_child(n)
 		_ramales.append({"s": _largos[ancla] / maxf(_largos[-1], 0.001), "nodo": n, "puntos": pts})
-
-
-func _pilares(traz: Array) -> void:
-	var pil: Array[Transform3D] = []
-	var d := 0.0
-	while d < _largos[-1]:
-		var p := _en(d / _largos[-1])
-		var suelo := _alto(_centro.x + p.x * M_POR_U / REAL_W_M, _centro.y + p.z * M_POR_U / REAL_H_M)
-		var h := p.y - suelo
-		pil.append(Transform3D(Basis().scaled(Vector3(0.4 * _lod, h, 0.4 * _lod)), Vector3(p.x, suelo + h * 0.5, p.z)))
-		d += 4.0 * _lod
-	_trazado_nodo.add_child(_multi(pil, grosor.material(Tema.GRIS_CLARO, true)))
-	var sombra: Array[Transform3D] = []  # la huella del viaducto en el suelo
-	for k in range(traz.size() - 1):
-		sombra.append(_tramo(_pos(traz[k], 0.1), _pos(traz[k + 1], 0.1), ANCHO_NUEVA * _lod, 0.02))
-	_trazado_nodo.add_child(_multi(sombra, grosor.material(Tema.BORDE_CLARO.darkened(0.25), false), [], true))
 
 
 func _en_ciudad(pts: Array[Vector3]) -> Array[Vector3]:
@@ -262,6 +253,9 @@ func _estaciones_de(linea: Dictionary, previas: Array) -> void:
 					combina.append({"texto": String(id).substr(1), "color": Color(String(l["color"]))})
 				elif l.is_empty():  # línea del jugador: su nombre sin «Línea» («Independencia»), para que la etiqueta no tape medio mapa
 					combina.append({"texto": String(id).trim_prefix("Línea ").trim_prefix("Linea "), "color": e.get("color", Tema.GRIS_CLARO)})
+		if i < (linea.get("combina", []) as Array).size():  # la ficha (FichaLinea) dice con qué combina: manda sobre la distancia
+			combina = RecorridoFicha.insignias(linea["combina"][i], previas)
+			destino = destino if not combina.is_empty() else []
 		combina = RecorridoPasillo.sin_repetir(combina)
 		var cerca := _punto_cercano(_pos(p))
 		var centro: Vector3 = cerca[0]
