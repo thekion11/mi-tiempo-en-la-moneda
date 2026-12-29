@@ -5,6 +5,7 @@ extends RefCounted
 ## está revisando, si hay. Vive en la pestaña de instituciones. Solo presentación: todo lo decide SillasTC (y TomaRazon).
 
 const COLUMNAS := 5
+const COLUMNAS_VERTICAL := 3  # 27-dic-2026: en el teléfono 5 columnas medían 443 px (más en inglés) y ensanchaban la pestaña Congreso
 const LADO := Vector2(62, 46)
 
 
@@ -25,7 +26,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) ->
 	col.add_child(l)
 	var g := GridContainer.new()
 	g.name = "SillasTC"
-	g.columns = COLUMNAS
+	g.columns = COLUMNAS if Disposicion.activa() else COLUMNAS_VERTICAL
 	g.add_theme_constant_override("h_separation", 6)
 	g.add_theme_constant_override("v_separation", 6)
 	var nombres: Dictionary = c["textos"]["origenes"]
@@ -36,8 +37,12 @@ static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) ->
 		var f := bool(x["favorable"])
 		caja.add_theme_stylebox_override("panel", Tema.caja(FilasUI.HONDO, 8, Tema.bien() if f else Tema.TEXTO_SUAVE, 2))
 		var v := FilasUI.col(0)
-		v.add_child(Tema.etiqueta_corta(Idioma.t("Favorable") if f else Idioma.t("No favorable"), 10, Tema.bien() if f else Tema.TEXTO_SUAVE, true))
-		v.add_child(Tema.etiqueta_corta(Idioma.t({"presidente": "Presidente", "congreso": "Congreso", "suprema": "Suprema"}.get(String(x["origen"]), String(x["origen"]))), 10, Tema.TEXTO))
+		for t in [Tema.etiqueta_corta(Idioma.t("Favorable") if f else Idioma.t("No favorable"), 10, Tema.bien() if f else Tema.TEXTO_SUAVE, true),
+				Tema.etiqueta_corta(Idioma.t({"presidente": "Presidente", "congreso": "Congreso", "suprema": "Suprema"}.get(String(x["origen"]), String(x["origen"]))), 10, Tema.TEXTO)]:
+			if not Disposicion.activa():  # solo en el teléfono la caja no crece con un texto largo; en horizontal cabe entero («Supreme Court»)
+				(t as Label).clip_text = true
+				(t as Label).text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			v.add_child(t)
 		if int(x["renueva"]) > 0:
 			v.add_child(Tema.etiqueta_corta(Idioma.t("Sem. %d") % int(x["renueva"]), 10, Tema.ORO))
 		caja.add_child(v)
