@@ -36,13 +36,14 @@ func _correr() -> void:
 	var e := motor.estado
 	for o in [{"id": "t_bus", "nombre": "Corredor de buses Gran Avenida", "region": "metropolitana"},
 			{"id": "t_tren", "nombre": "Tren Santiago-Valparaíso", "region": "valparaiso"},
-			{"id": "t_hosp", "nombre": "Hospital regional", "region": "biobio"}]:
+			{"id": "t_hosp", "nombre": "Hospital regional", "region": "biobio"},
+			{"id": "t_tele", "nombre": "Teleférico Bicentenario", "region": "ohiggins"}]:
 		e.obras_terminadas.append(o)
 		e.registro_acciones.append({"turno": e.turno_actual - 1, "tipo": "obra_terminada", "detalle": {"obra": o["id"]}})
 	var ll := CapasMapa.llegadas_transporte(motor)
 	_check(ll.has(["metropolitana", "bus"]), "al terminar un corredor llega un bus (%s)" % [ll])
 	_check(ll.has(["valparaiso", "tren"]), "al terminar un tren llega un tren (%s)" % [ll])
-	_check(ll.size() == 2, "un hospital no trae bus ni tren (%s)" % [ll])
+	_check(ll.size() == 2, "un hospital y un teleférico no traen bus ni tren (%s)" % [ll])
 	var mapa := MapaChile.new()
 	mapa.cargar_geo(Datos.leer_json("res://data/geo/regiones_mapa.json"))
 	mapa.size = Vector2(390, 700)

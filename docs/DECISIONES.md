@@ -2916,6 +2916,6 @@ Segunda de las cinco ideas de metro que eligió el dueño («Prepara las cinco»
 
 **Barcos** (`MapaDecor.barcos`, `CapasMapa.barcos_carga`): sin crecimiento (0 % o menos) no zarpa ninguno; con crecimiento, uno, y uno más por cada punto sobre la media de largo plazo, hasta tres. Salen de Antofagasta (cobre), San Antonio (fruta) y Talcahuano (celulosa), mar adentro, y se pierden en el horizonte para volver a salir. Carguero claro con tres contenedores del color de la carga.
 
-**Bus** (`MapaDecor.llegadas`, `CapasMapa.llegadas_transporte`): en la región de cada obra de transporte terminada al cerrar la semana anterior (`ObrasVista.inauguradas`, ícono «train» de `tipo_obra`) llega durante 9 s al abrir el mapa un bus (corredor o flota de buses) o un tren de dos coches (Metro, tranvía o tren), en oro con borde oscuro. Con «Reducir movimiento» los barcos quedan quietos a media salida y no se dibuja la llegada.
+**Bus** (`MapaDecor.llegadas`, `CapasMapa.llegadas_transporte`): en la región de cada obra de transporte terminada al cerrar la semana anterior (`ObrasVista.inauguradas`), según su familia (`CapasMapa.LLEGADA`, la misma tabla que el sonido de llegada de la ceremonia: teleférico, ascensor, barcaza, ciclovía y el resto no traen vehículo) llega durante 9 s al abrir el mapa un bus (corredor o flota de buses) o un tren de dos coches (Metro, tranvía o tren), en oro con borde oscuro. Con «Reducir movimiento» los barcos quedan quietos a media salida y no se dibuja la llegada.
 
 **Pruebas:** `tests/test_mapa_carga.gd`. Captura: `tools/captura_mapa_carga.gd`.

@@ -68,6 +68,7 @@ func _actualizar_modo() -> void:
 	_animado = nuevo
 	set_process(_animado)
 	if not _animado:
+		_llegada_desde = -LLEGADA_S  # la llegada ya pasó: al volver a animar no se repite
 		_t = 0.0
 		_acum = 0.0
 		queue_redraw()

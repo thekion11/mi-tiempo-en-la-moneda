@@ -27,6 +27,9 @@ const PALABRAS_OBRA := [
 	["home", ["vivienda", "barrio", "campamento", "habitacional"]],
 	["bolt", ["energia", "electric", "solar", "hidrogeno", "transmision", "eolic"]],
 ]
+## Vehículo que llega al mapa por familia de obra (FamiliaObra): el mismo criterio que el sonido de llegada de la ceremonia.
+const LLEGADA := {"metro_viaducto": "tren", "metro_subterraneo": "tren", "tranvia": "tren", "tren_rapido": "tren", "tren": "tren",
+	"terminal_buses": "bus", "corredor_buses": "bus", "buses_electricos": "bus"}
 const POR_CATEGORIA := {"transportes": "train", "salud": "salud", "educacion": "escuela", "vivienda": "home", "energia": "bolt"}
 
 static var _patron: RegEx
@@ -131,14 +134,15 @@ static func barcos_carga(motor: MotorTurno) -> int:
 
 
 static func llegadas_transporte(motor: MotorTurno) -> Array:
-	## Ítem 61: [región, "bus" o "tren"] de las obras de transporte terminadas al cerrar la semana anterior: un corredor o una flota
-	## de buses trae un bus; un Metro, tranvía o tren, un tren.
+	## Ítem 61: [región, "bus" o "tren"] de las obras terminadas al cerrar la semana anterior cuya familia trae un vehículo (la misma
+	## tabla que el sonido de llegada de la ceremonia): un corredor, terminal o flota de buses trae un bus; un Metro, tranvía o tren, un
+	## tren. Teleférico, ascensor, barcaza, ciclovía, puentes y el resto no traen ninguno.
 	var res: Array = []
 	var vistas: Dictionary = {}
 	for o in ObrasVista.inauguradas(motor):
 		var r := String(o.get("region", ""))
-		if r != "" and tipo_obra(o, motor) == "train" and not vistas.has(r):
+		var v := String(LLEGADA.get(FamiliaObra.para_mostrar(o, motor), ""))
+		if r != "" and v != "" and not vistas.has(r):
 			vistas[r] = true
-			var n := _normal(String(o.get("nombre", "")))
-			res.append([r, "bus" if n.contains("bus") or n.contains("corredor") else "tren"])
+			res.append([r, v])
 	return res
