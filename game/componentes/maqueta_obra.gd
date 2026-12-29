@@ -1,7 +1,8 @@
 class_name MaquetaObra
 extends SubViewportContainer
 ## Maqueta 3D de una obra que se inaugura (docs/DECISIONES.md § Inauguraciones con detalle): las piezas de su familia (MaquetaPiezas)
-## en dos MultiMesh, una fija y otra con lo que se mueve (trenes, buses, cabinas), sin sombras y con un solo SubViewport. La
+## en una malla horneada (MaquetaHorneada: lo quieto y la obra que se levanta), una MultiMesh con las luces y otra con lo que se
+## mueve (trenes, buses, cabinas), sin sombras y con un solo SubViewport. La
 ## ceremonia la muestra quieta, girando despacio; «Ver a detalle» la gira y la acerca; la cinemática (CinematicaObra) mueve el avance
 ## `t` y la cámara toma por toma. Se arma al abrir y se libera con el nodo. Arrastrar gira y la rueda o el pellizco acercan.
 
@@ -32,6 +33,8 @@ var _vol := 1.0  # parte de la obra ya construida (0 a 1), pesada por el alto de
 var _inicio := PackedFloat32Array()  # por caja de la obra: desde qué parte del total empieza a levantarse
 var _peso := PackedFloat32Array()  # y cuánto toma (su alto: un edificio alto sube piso a piso)
 var _total := 0.0  # suma de los pesos de la obra
+var _slot := PackedInt32Array()  # por caja: su lugar en `_fija` (las luces) o -1 si va horneada
+var _horno: ShaderMaterial  # el de la malla horneada: recibe `hecho` (MaquetaHorneada)
 
 
 static func crear(fid: String, p_color: Color = UrbanoBase.COLOR_PROPIA) -> MaquetaObra:
@@ -77,12 +80,9 @@ func _init() -> void:
 
 
 func armar(p: MaquetaPiezas) -> void:
+	## Las cajas van horneadas en una sola malla (MaquetaHorneada) que levanta la obra con un número; las luces, en la MultiMesh `_fija`.
 	piezas = p
 	_env.background_color = p.cielo
-	_fija = _malla(p.cajas.size())
-	for i in p.cajas.size():
-		_fija.set_instance_transform(i, p.cajas[i][0])
-		_fija.set_instance_color(i, p.cajas[i][1])
 	var n := 0
 	for m in p.moviles:
 		n += (m["cajas"] as Array).size()
@@ -95,7 +95,6 @@ func armar(p: MaquetaPiezas) -> void:
 				i += 1
 	_base.clear()
 	var bajos: Array = []  # solo la obra: el suelo, las calles y la ciudad que ya existían quedan siempre (MaquetaPiezas.contexto)
-	_n_obra = 0
 	for i in p.cajas.size():
 		var tr: Transform3D = p.cajas[i][0]
 		_base.append(tr)
@@ -117,10 +116,32 @@ func armar(p: MaquetaPiezas) -> void:
 		_inicio[i] = _total
 		_peso[i] = maxf(tr.basis.get_scale().y, 0.3)
 		_total += _peso[i]
+	var luz := {}  # las luces cambian de color con la cinemática: van en `_fija`; el resto, horneado en una malla
+	for l in p.luces:
+		luz[int(l[0])] = true
+	var en_fija: Array[int] = []
+	var horno: Array[int] = []
+	for i in p.cajas.size():
+		(en_fija if luz.has(i) else horno).append(i)
+	_slot.resize(p.cajas.size())
+	_slot.fill(-1)
+	_fija = _malla(en_fija.size())
+	for k in en_fija.size():
+		_slot[en_fija[k]] = k
+		_fija.set_instance_transform(k, _base[en_fija[k]])
+		_fija.set_instance_color(k, p.cajas[en_fija[k]][1])
+	_horno = MaquetaHorneada.poner(_vp, p, horno, _inicio, _peso, _orden)
 	_dist = p.radio
 	_alzada = p.alzada
 	_poner_orbita()
 	poner_t(p.t_ceremonia)
+
+
+func _material() -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo = true
+	mat.roughness = 0.85
+	return mat
 
 
 func _malla(n: int) -> MultiMesh:
@@ -129,22 +150,19 @@ func _malla(n: int) -> MultiMesh:
 	mm.use_colors = true
 	mm.mesh = BoxMesh.new()
 	mm.instance_count = n
-	var mat := StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo = true
-	mat.roughness = 0.85
 	var mi := MultiMeshInstance3D.new()
 	mi.multimesh = mm
-	mi.material_override = mat
+	mi.material_override = _material()
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_vp.add_child(mi)
 	return mm
 
 
 func llamadas() -> int:
-	## Llamadas de dibujo de la maqueta (una por MultiMesh): la ceremonia y las pruebas cuidan el tope de 12.
+	## Llamadas de dibujo de la maqueta (una por malla): la ceremonia y las pruebas cuidan el tope de 12.
 	var n := 0
 	for h in _vp.get_children():
-		if h is MultiMeshInstance3D or h is Label3D:
+		if h is GeometryInstance3D:
 			n += 1
 	return n
 
@@ -162,7 +180,7 @@ func poner_t(t: float) -> void:
 				_movil.set_instance_transform(i, pose * (c[0] as Transform3D))
 				i += 1
 	for l in piezas.luces:
-		_fija.set_instance_color(int(l[0]), l[2] if t >= float(l[1]) else MaquetaPiezas.APAGADA)
+		_fija.set_instance_color(_slot[int(l[0])], l[2] if t >= float(l[1]) else MaquetaPiezas.APAGADA)
 	if piezas.cielo_fin.a > 0.0:
 		var f := clampf((t - piezas.t_cielo.x) / maxf(0.001, piezas.t_cielo.y - piezas.t_cielo.x), 0.0, 1.0)
 		_env.background_color = piezas.cielo.lerp(Color(piezas.cielo_fin, 1.0), f)
@@ -279,24 +297,27 @@ func _levantar() -> void:
 	_vol = 0.0
 	var vol_total := 0.0
 	for i in _base.size():
-		var tr := _base[i]
-		if _orden[i] >= 0:
+		if _orden[i] < 0:  # lo que ya existía no cambia
+			continue
+		var f := clampf((hecho - _inicio[i]) / _peso[i], 0.0, 1.0)
+		vol_total += _peso[i]
+		_vol += _peso[i] * f
+		if f > 0.0:
+			_hechas += 1.0
+		if _slot[i] >= 0:  # una luz de la obra: crece desde su base; la que falta no se ve (el resto lo hace el sombreador)
+			var tr := _base[i]
 			var alto := maxf(tr.basis.get_scale().y, 0.001)
-			var f := clampf((hecho - _inicio[i]) / _peso[i], 0.0, 1.0)
-			vol_total += _peso[i]
-			_vol += _peso[i] * f
-			if f > 0.0:
-				_hechas += 1.0
-			if f < 1.0:  # la caja que se está construyendo crece desde su base; la que falta no se ve
+			if f < 1.0:
 				tr.basis = tr.basis.scaled_local(Vector3(1.0, f, 1.0)) if f > 0.0 else Basis.from_scale(Vector3(0.0001, 0.0001, 0.0001))
 				tr.origin.y -= 0.5 * alto * (1.0 - f)
-		_fija.set_instance_transform(i, tr)
+			_fija.set_instance_transform(_slot[i], tr)
+	_horno.set_shader_parameter("hecho", minf(hecho, 1e30))
 	_vol = _vol / vol_total if vol_total > 0.0 else 1.0
 	if _movil != null:
 		_movil.visible_instance_count = -1 if fase >= 4.99 else 0
 	if fase < 4.99:
 		for l in piezas.luces:
-			_fija.set_instance_color(int(l[0]), MaquetaPiezas.APAGADA)
+			_fija.set_instance_color(_slot[int(l[0])], MaquetaPiezas.APAGADA)
 	elif _t >= 0.0:  # terminada: vuelven las luces y los móviles a su avance
 		var t := _t
 		_t = -1.0
