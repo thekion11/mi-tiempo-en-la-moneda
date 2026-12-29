@@ -2472,6 +2472,18 @@ msgstr "%d corregidores appointed by the Crown"
 msgid "%d intendentes que nombra el Presidente"
 msgstr "%d intendants appointed by the President"
 
+msgid "%d intendentes que nombra la Corona"
+msgstr "%d intendants appointed by the Crown"
+
+msgid "%d intendentes (de la Junta de 1810 a la Constitución de 1833)"
+msgstr "%d intendants (from the 1810 Junta to the 1833 Constitution)"
+
+msgid "Encabeza la región: %s (cargo de la época)"
+msgstr "Head of the region: %s (office of the period)"
+
+msgid "Partida de época: la ficha no muestra a las autoridades de hoy; el cargo sigue la fecha de la partida"
+msgstr "Historical game: this sheet does not show today's authorities; the office follows the game's date"
+
 msgid "%d gobernadores regionales electos · %d delegados presidenciales regionales y %d provinciales"
 msgstr "%d elected regional governors · %d regional and %d provincial presidential delegates"
 

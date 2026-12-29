@@ -156,7 +156,11 @@
 
 ## `CargoRegional` (`sim/cargo_regional.gd`)
 
-- `static gobernador(textos: Dictionary, fem: bool, fecha: String) -> String` — «Gobernador regional de {region}» o el cargo de antes que rija en `fecha` (ISO).
+- `static fecha(m: MotorTurno) -> String` — Fecha ISO de la semana en curso de la partida.
+- `static gobernador(textos: Dictionary, fem: bool, fecha_iso: String) -> String` — «Gobernador regional de {region}» o el cargo de antes que rija en `fecha_iso` (ISO).
+- `static nombra(textos: Dictionary, fecha_iso: String) -> String` — Quién pone al que encabeza la región en `fecha_iso`: «corona», «transicion» o «presidente»; "" con el gobernador electo.
+- `static gobernador_electo(textos: Dictionary, fecha_iso: String) -> bool` — true desde que la región la encabeza el gobernador regional electo (o si los datos no traen cargos de antes).
+- `static personas_de_hoy(textos: Dictionary, fecha_iso: String) -> bool` — true si la ficha de la región puede mostrar a los personajes de hoy (delegado, alcaldes, declaraciones) en `fecha_iso`.
 
 ## `CarreraAdp` (`sim/carrera_adp.gd`)
 

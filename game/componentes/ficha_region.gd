@@ -75,7 +75,8 @@ func _ready() -> void:
 	var alc := AlcaldiasTexto.linea(motor, region_id)
 	if alc != "":
 		col.add_child(Tema.etiqueta(alc, 12, Tema.TEXTO_SUAVE))
-	var gob := AlcaldiasTexto.gobernador(motor, region_id)  # mejora #137
+	var tx: Dictionary = motor.mod.voz.datos.get("textos", {})
+	var gob := AlcaldiasTexto.gobernador(motor, region_id) if CargoRegional.gobernador_electo(tx, CargoRegional.fecha(motor)) else ""  # mejora #137; sin gobernación electa en una partida de época
 	if gob != "":
 		col.add_child(Tema.etiqueta(gob, 12, Tema.TEXTO_SUAVE))
 	var voz := VozRegionUI.crear(motor, region_id)  # voces regionales (14-dic-2026): gobernador y alcaldes con cara, ánimo y declaraciones
@@ -84,7 +85,7 @@ func _ready() -> void:
 	else:
 		var nombres := AlcaldiasTexto.alcaldes(region_id)  # lista de bots #8: alcaldes ilustrativos (fix/rapidas-2)
 		voz.queue_free()
-		if nombres != "":
+		if nombres != "" and CargoRegional.personas_de_hoy(tx, CargoRegional.fecha(motor)):
 			col.add_child(Tema.etiqueta(nombres, 12, Tema.TEXTO_SUAVE))
 			col.add_child(FilasUI.nota("Alcaldes: personajes ficticios"))  # #196: rótulo al pie, no dentro de la línea
 	col.add_child(Tema.etiqueta("La región queda elegida: tu próxima carta regional se dirige aquí.", 11, Tema.ORO))

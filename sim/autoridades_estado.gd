@@ -175,7 +175,7 @@ func vista() -> Array[Dictionary]:
 func cifras() -> Dictionary:
 	## Solo salida: la escala real del Estado que modela la partida, contada desde los datos (para la vista «Instituciones» y las
 	## pruebas): {regiones, provincias, comunas, municipios, gobernadores, delegados, delegados_provinciales, diputados, distritos,
-	## senadores, circunscripciones, jefes, cargo_region}. Provincias y comunas: data/regiones_voz.json (BCN); municipios: leyes.json › intermedias.
+	## senadores, circunscripciones, jefes, cargo_region, cargo_nombra}. Provincias y comunas: data/regiones_voz.json (BCN); municipios: leyes.json › intermedias.
 	var _m: MotorTurno = _ref.get_ref()
 	var regs: Dictionary = _m.mod.voz.datos.get("regiones", _NADA)
 	var prov := 0
@@ -193,4 +193,5 @@ func cifras() -> Dictionary:
 		"diputados": int(_m.catalogo_leyes["hemiciclo"]["total_diputados"]), "senadores": int(_m.catalogo_leyes["hemiciclo"]["total_senadores"]),
 		"distritos": (_m.catalogo_leyes.get("distritos_electorales", _NADA).get("distritos", []) as Array).size() if bool(_m.catalogo_leyes.get("distritos_electorales", _NADA).get("activo", true)) else 0,  # apagados en un Congreso de la época
 		"circunscripciones": (ce.get("senadores_por_region", _NADA) as Dictionary).size(), "jefes": jefes().size(), "sin_congreso": _m.legal.sin_congreso(),
-		"cargo_region": CargoRegional.gobernador(_m.mod.voz.datos.get("textos", _NADA), false, Time.get_date_string_from_unix_time(_m.mod.ley_presupuestos.dia_semana()))}  # «Intendente de {region}» antes de 2021
+		"cargo_region": CargoRegional.gobernador(_m.mod.voz.datos.get("textos", _NADA), false, CargoRegional.fecha(_m)),  # «Intendente de {region}» antes de 2021
+		"cargo_nombra": CargoRegional.nombra(_m.mod.voz.datos.get("textos", _NADA), CargoRegional.fecha(_m))}
