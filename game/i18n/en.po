@@ -17538,8 +17538,11 @@ msgstr "You have no powers left for now."
 msgid "Usaste una facultad hace poco: el país necesita respirar."
 msgstr "You used a power recently: the country needs a breather."
 
-msgid "Podrás usar otra en %d semana(s)."
-msgstr "You can use another in %d week(s)."
+msgid "Podrás usar otra en %d semanas."
+msgstr "You can use another in %d weeks."
+
+msgid "Podrás usar otra en una semana."
+msgstr "You can use another in one week."
 
 msgid "Tus proyectos en trámite ya van con discusión inmediata, se votan esta semana o no admiten esta facultad."
 msgstr "Your bills in Congress are already under immediate discussion, get voted on this week, or don't allow this power."
@@ -17670,8 +17673,11 @@ msgstr "Wait for the season to end."
 msgid "Ese ministerio acaba de ejecutar un extra y debe rendir cuentas."
 msgstr "That ministry just spent a top-up and has to account for it."
 
-msgid "Podrás darle otro en %d semana(s)."
-msgstr "You can give it another in %d week(s)."
+msgid "Podrás darle otro en %d semanas."
+msgstr "You can give it another in %d weeks."
+
+msgid "Podrás darle otro en una semana."
+msgstr "You can give it another in one week."
 
 msgid "Ya hay %d ministerios con presupuesto extra: más sería descontrol."
 msgstr "%d ministries already have extra budget: any more would be chaos."
