@@ -117,8 +117,8 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 				base.append(_pos(q, lerpf(altos[k - 1], altos[k], u)))  # rampa entre un nivel y otro
 		indice_prin.append(base.size())
 		base.append(a)
-	var sep := (ANCHO_EXISTENTE + ANCHO_NUEVA) * grosor_final  # separada también de lejos, donde las líneas se ensanchan
-	var corr := RecorridoTrazado.separacion(base, otras, sep * 0.9, sep * 0.85)  # con el ancho de lejos: en la vista final no se tocan
+	var sep := (ANCHO_EXISTENTE + ANCHO_NUEVA) * grosor_final  # de lejos, sin tocarse (0,65); antes 0,85: se apartaba de su calle
+	var corr := RecorridoTrazado.separacion(base, otras, sep * 0.9, sep * 0.65)  # hasta ~200 m y el sexto repaso la veía «al lado de la avenida»
 	_camino.clear()
 	_largos.clear()
 	var acum := 0.0
@@ -312,7 +312,7 @@ func _vistas(previas: Array) -> void:
 	var vc := RecorridoCamara.encuadre(red, aspecto, FOV, 0.62 if aspecto < 0.8 else 1.0)
 	_vista_ciudad_mira = vc[1]
 	_vista_ciudad_pos = vc[0]
-	var vf := RecorridoCamara.dentro(RecorridoCamara.encuadre_eje(nueva, aspecto, FOV, _en(1.0) - _en(0.96)), nueva, red, aspecto, FOV)  # la línea entera, a lo largo
+	var vf := RecorridoCamara.dentro(RecorridoCamara.encuadre_eje(nueva, aspecto, FOV), nueva, red, aspecto, FOV)  # la línea entera, a lo largo
 	_vista_final_mira = vf[1]
 	_vista_final_pos = vf[0]
 

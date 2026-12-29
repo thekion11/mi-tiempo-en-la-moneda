@@ -201,10 +201,10 @@ func cortar() -> void:
 			var m := _maqueta
 			_maqueta = null
 			var padre: Control = get_parent() if get_parent() != null else self
-			if InauguracionRecorrido.mostrar(padre, motor, obra, seguir):  # una línea del Comité: su recorrido real sobre el mapa
-				if m != null:
+			var quitar := func() -> void:  # la maqueta se va cuando el recorrido ya se ve: sin cuadro vacío entre medio
+				if is_instance_valid(m):
 					m.queue_free()
-			else:
+			if not InauguracionRecorrido.mostrar(padre, motor, obra, seguir, quitar):  # una línea del Comité: su recorrido real sobre el mapa
 				CinematicaObra.mostrar(padre, motor, obra, seguir, m))
 	if sobria:
 		return

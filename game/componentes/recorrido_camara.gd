@@ -15,6 +15,7 @@ const CERCA_ALTO := 0.27
 const CERCA_DELANTE := 0.0
 const CERCA_LADO := 0.3
 const MEDIO := 0.18  # en el medio del recorrido, cuánto se aleja hacia la altura del seguimiento (0 = siempre cerca)
+const GIRO_FINAL := 0.5236  # 30°: cuánto puede girar la vista final respecto del norte arriba
 const MEZCLA_MAX := 100.0  # grados: más que esto, el seguimiento no se tuerce hacia la vista de la ciudad o la final
 
 var _centros: Array[Vector3] = []
@@ -202,11 +203,10 @@ static func encuadre(puntos: Array[Vector3], aspecto: float, fov: float, recorte
 	return [mira + Vector3(0, alto_vis, alto_vis * 0.18), mira]
 
 
-static func encuadre_eje(puntos: Array[Vector3], aspecto: float, fov: float, dir_fin: Vector3) -> Array:
+static func encuadre_eje(puntos: Array[Vector3], aspecto: float, fov: float) -> Array:
 	## Como encuadre(), pero en pantalla vertical gira la vista para que el eje largo de la línea quede de arriba abajo (quinto repaso:
-	## un tranvía de este a oeste ocupaba una franja y dejaba media pantalla vacía). De los dos sentidos del eje, el que deja el norte
-	## más arriba (un mapa de Santiago al revés desorienta); si el eje va casi de este a oeste, el más cercano a dir_fin (hacia donde
-	## va el seguimiento al terminar), para que la subida gire poco.
+	## un tranvía de este a oeste ocupaba una franja y dejaba media pantalla vacía), pero a lo más GIRO_FINAL: girado 60 o 90° el mapa
+	## de Santiago desorientaba (sexto repaso). La capa dibuja la flecha del norte.
 	if aspecto >= 0.8 or puntos.size() < 2:
 		return encuadre(puntos, aspecto, fov)
 	var c := Vector3.ZERO
@@ -222,11 +222,9 @@ static func encuadre_eje(puntos: Array[Vector3], aspecto: float, fov: float, dir
 		sxz += (p.x - c.x) * (p.z - c.z)
 	var th := 0.5 * atan2(2.0 * sxz, sxx - szz)  # eje largo: (cos th, 0, sin th)
 	var a := atan2(cos(th), sin(th))
-	var norte := absf(angle_difference(a, PI))  # rumbo PI: mirar hacia el norte (-z), como la vista de la ciudad
-	if absf(norte - PI * 0.5) < PI / 9.0:
-		a = a if absf(angle_difference(a, atan2(dir_fin.x, dir_fin.z))) <= PI * 0.5 else a + PI
-	elif norte > PI * 0.5:
+	if absf(angle_difference(a, PI)) > PI * 0.5:  # de los dos sentidos del eje, el que deja el norte más arriba
 		a += PI
+	a = PI + clampf(angle_difference(PI, a), -GIRO_FINAL, GIRO_FINAL)  # girar poco: el mapa de Santiago sigue reconocible
 	var f := Vector3(sin(a), 0.0, cos(a))  # arriba en pantalla, sobre el suelo
 	var r := f.cross(Vector3.UP)  # derecha en pantalla
 	var u0 := INF

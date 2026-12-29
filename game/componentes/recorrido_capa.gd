@@ -106,6 +106,8 @@ func _draw() -> void:
 	var f := get_theme_default_font()
 	var alto_titulo := _titulo(f)
 	var alto_ficha := _ficha(f) if mapa.mostrar_ficha else 0.0
+	if mapa.mostrar_ficha:
+		_norte(f, Vector2(_sz.x - MARGEN - 16.0, alto_titulo + 22.0))
 	var zona := Rect2(MARGEN, alto_titulo + 4.0, _sz.x - 2.0 * MARGEN, _sz.y - alto_titulo - alto_ficha - 8.0)
 	_obs.clear()  # líneas y estaciones en pantalla: un nombre de calle no se pone encima
 	var cerca := _cubos.en_vista(mapa)
@@ -429,3 +431,16 @@ func _ficha(f: Font) -> float:
 		draw_string(f, Vector2(x, y), mapa.ficha[i], HORIZONTAL_ALIGNMENT_LEFT, rc.end.x - x - 8.0, TAM_FICHA, Tema.TINTA)
 	_ocupado.append(rc)
 	return alto_final
+
+
+func _norte(f: Font, c: Vector2) -> void:
+	## Flecha del norte en la vista final, que puede ir girada (RecorridoCamara.encuadre_eje, sexto repaso).
+	var m: Vector3 = mapa.get("_vista_final_mira")
+	var a := _local(m)
+	var b := _local(m + Vector3(0, 0, -5.0))  # el norte del mapa es -z
+	if a == Vector2.INF or b == Vector2.INF or a.distance_to(b) < 0.01:
+		return
+	var d := (b - a).normalized()
+	draw_circle(c, 13.0, Color(Tema.CREMA, 0.94))
+	draw_colored_polygon(PackedVector2Array([c + d * 10.0, c - d * 6.0 + d.orthogonal() * 5.0, c - d * 3.0, c - d * 6.0 - d.orthogonal() * 5.0]), Tema.TINTA)
+	draw_string(f, c + d * 21.0 + Vector2(-4.0, 4.0), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Tema.TINTA)

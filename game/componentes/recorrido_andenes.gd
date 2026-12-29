@@ -6,11 +6,13 @@ extends RefCounted
 
 const LARGO := 2.6  # unidades (el tren de seis coches mide ~2,9): el tren se detiene entre los dos andenes
 const ANCHO := 0.16
-const ALTO := 0.08  # con algo de altura se lee como andén, no como pintura
+const ALTO := 0.1  # con algo de altura se lee como andén, no como pintura
+const ACCESO := Vector3(0.45, 0.5, 0.7)  # caseta de acceso junto al andén: ancho, alto y largo
 
 
 static func armar(o: Node, estaciones: Array) -> MultiMesh:
-	## Un MultiMesh con dos andenes por estación (en el orden de `estaciones`, instancias 2k y 2k + 1), ocultos hasta que llega la línea.
+	## Un MultiMesh con dos andenes y un acceso por estación (en el orden de `estaciones`, instancias 3k a 3k + 2), ocultos hasta que
+	## llega la línea.
 	## Quinto repaso: del color de la línea (crema sobre crema no se veían), sin pasar del fin de la línea, más cortos en las curvas
 	## (un andén recto sobresalía de la vía) y en las combinaciones (cruzaban la otra línea).
 	var lod: float = o.get("_lod")
@@ -37,6 +39,8 @@ static func armar(o: Node, estaciones: Array) -> MultiMesh:
 		var base := Basis.looking_at(dir, Vector3.UP)
 		for k in [-1.0, 1.0]:
 			tr.append(Transform3D(base.scaled_local(Vector3(ANCHO * lod, ALTO * lod, maxf(l, 0.01))), p + lado * k + Vector3(0, ALTO * lod * 0.5, 0)))
+		var acceso := Vector3(ACCESO.x, ACCESO.y, ACCESO.z) * lod  # sexto repaso: sin volumen, la estación no se leía; un acceso con altura
+		tr.append(Transform3D(base.scaled_local(acceso), p + lado * 1.6 + lado.normalized() * acceso.x * 0.5 + Vector3(0, acceso.y * 0.5, 0)))
 	var grosor: RecorridoGrosor = o.get("grosor")
 	var color := Color(o.get("color_linea")).lerp(Tema.CREMA, 0.5)  # más claro que la vía: se distingue de ella
 	var nodo: MultiMeshInstance3D = o.call("_multi", tr, grosor.material(color, false), Array([], TYPE_COLOR, "", null), false)
@@ -49,8 +53,8 @@ static func armar(o: Node, estaciones: Array) -> MultiMesh:
 
 
 static func poner(mm: MultiMesh, k: int, visible: bool) -> void:
-	## Muestra u oculta los dos andenes de la estación k.
+	## Muestra u oculta los andenes y el acceso de la estación k.
 	var tr: Array = (mm.get_meta("andenes") if mm.has_meta("andenes") else [])
-	for j in [2 * k, 2 * k + 1]:
+	for j in [3 * k, 3 * k + 1, 3 * k + 2]:
 		if j < mm.instance_count and j < tr.size():
 			mm.set_instance_transform(j, tr[j] if visible else Transform3D(Basis.from_scale(Vector3.ONE * 0.0001), (tr[j] as Transform3D).origin))

@@ -13,10 +13,12 @@ var capa: RecorridoCapa
 var al_terminar: Callable
 var _fin := 0.0
 var _hecho := false
+var _al_verse := Callable()
 
 
-static func mostrar(padre: Control, motor: MotorTurno, obra: Dictionary, fin: Callable) -> bool:
+static func mostrar(padre: Control, motor: MotorTurno, obra: Dictionary, fin: Callable, al_verse := Callable()) -> bool:
 	## La pone sobre `padre` si la obra es una línea del jugador y hay animaciones; devuelve falso si no (y no llama a `fin`).
+	## al_verse: se llama cuando el recorrido ya se ve (la ceremonia quita su maqueta recién ahí, sin cuadros vacíos entre medio).
 	var datos := linea_de(motor, obra)
 	if datos.is_empty() or not Movimiento.activo():
 		return false
@@ -26,6 +28,7 @@ static func mostrar(padre: Control, motor: MotorTurno, obra: Dictionary, fin: Ca
 	var c := InauguracionRecorrido.new()
 	c.name = "InauguracionRecorrido"
 	c.al_terminar = fin
+	c._al_verse = al_verse
 	padre.add_child(c)
 	c._poner(datos)
 	return true
@@ -82,7 +85,11 @@ func _poner(d: Dictionary) -> void:
 	await get_tree().process_frame  # con el tamaño ya puesto: el encuadre depende de la forma de la pantalla
 	mapa.poner_linea(d["linea"], d["color"], bool(d["linea"]["elevada"]), d["previas"], d["info"])
 	mapa.empezar()
+	for _i in range(2):  # el SubViewport del mapa pinta su primer cuadro un cuadro después: antes se veía oscuro (sexto repaso)
+		await get_tree().process_frame
 	modulate.a = 1.0
+	if _al_verse.is_valid():
+		_al_verse.call()
 
 
 func _process(delta: float) -> void:
