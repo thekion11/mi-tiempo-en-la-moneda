@@ -97,7 +97,7 @@ func _desafio(datos: Dictionary) -> void:
 	## Un desafío empezado antes de actualizar también da un código válido, y la marca no se puede cambiar.
 	var hd := Datos.huella(datos)
 	var clave := "2026-W52"
-	var m: MotorTurno = Partida.reproducir(datos, {"version": 21, "huella_datos": hd, "semilla": DesafioSemanal.semilla(clave), "partido": DesafioVerificar.partido_de_semana(clave, datos), "entradas": []})
+	var m: MotorTurno = Partida.reproducir(datos, {"version": 21, "huella_datos": hd, "semilla": DesafioSemanal.semilla(clave), "partido": DesafioVerificar.partido_de_semana(clave, DatosAntes.para(datos, {ReglasGuardado.MARCA: 21})), "entradas": []})
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 6
 	for _i in range(400):

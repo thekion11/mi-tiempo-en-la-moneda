@@ -3149,6 +3149,19 @@ Cambio de la aprobación media del gobierno contra la misma partida sin puntos (
 **Pruebas:** `tests/test_sonidos_inauguracion.gd` (familias de `LLEGADA` existen, sonidos registrados y archivos de 0,5 a 4 s).
 
 
+## Las regiones usan el Censo 2024 y el liceo cita sus fuentes (29-dic-2026)
+
+**Origen:** dueño, 29-dic-2026: «esas 68 tambien agregalas» (registro de contenido perdido, entrada 67). La población por región era la del Censo 2017 escrita de memoria, y las preguntas de ciudadanía e historia del liceo no decían de dónde salían.
+
+- **Regiones** (`data/regiones.json`): población censada en 2024, en miles; las 16 suman 18.480, el total oficial del INE. Las 16 se contrastaron con dos fuentes que reproducen los resultados del INE; la tabla regional no se encontró en ine.gob.cl. La Región Metropolitana baja de 40,5 % a 40,05 % y crecen Coquimbo, Maule, Ñuble y Tarapacá. Cambia el peso de cada región en la aprobación y en el voto. **Las épocas pasadas usan estos mismos pesos**, como antes con los de 2017.
+- **Liceo** (`data/carrera_liceo.json`): las 13 preguntas de ciudadanía e historia, la de los terremotos y la escala de la PAES citan su fuente, y la pantalla la muestra al pie de la explicación. Nueve fuentes nuevas en `data/fuentes.json`. `tools/validate_referencias.py` falla si una pregunta de esas áreas queda sin fuente o cita una que no existe y si el porcentaje de una región no calza con su población.
+
+**Equilibrio** (mismas semillas antes y después, 24 por estilo): la aprobación media cambia +0,04 ± 0,10 (experto, normal), −0,06 ± 0,01 (humano, normal) y +0,10 ± 0,15 (legislador, difícil); terminan el mandato casi los mismos gobiernos.
+
+**Segundo revisor (29-dic-2026):** las 16 cifras y las 14 respuestas son correctas y ninguna partida guardada pierde decisiones. Corregido: la pantalla de la PAES no abría, una prueba de oro quedaba vieja, la prueba y el validador no veían una fuente vacía o inventada, y tres explicaciones decían más que su fuente.
+
+**Pruebas:** `tests/test_carrera_liceo_ui.gd` (muestra la fuente) y `tools/test_validate.py` (pregunta sin fuente, con fuente inventada y PAES sin fuentes).
+
 ## Una guía para la Carrera (29-dic-2026)
 
 **Origen:** dueño, 29-dic-2026: «esas 68 tambien agregalas» (registro de contenido perdido, entrada 29: ser ministro pasa por semestres, no hay tutorial ni dibujos propios; «el tutorial primero, por barato»). La Carrera partía a los 18 años con seis hojas abiertas y ninguna indicación.
@@ -3273,3 +3286,13 @@ Cambio de la aprobación media del gobierno contra la misma partida sin puntos (
 **Resultado (bot experto, semillas 1 y 2, mandato completo):** Valdivia, Prieto y Bulnes sin `evt_terremoto` y con 3 como máximo por evento (antes 13 a 16). **Prueba:** `tests/test_terremotos_epoca.gd`.
 
 **(4) Tope que crece con el gobierno (revisión del mismo día):** el tope fijo de 3 vaciaba el sorteo en los gobiernos largos. Valdivia pasaba de 32 eventos al azar en el mandato a 6, y su tramo más largo sin ninguno de 36-42 semanas a 553-562 (120 sin ningún evento de ningún tipo); Prieto, a 412-433; Bulnes, a 374-379. Ahora el tope se mide hasta la semana en curso: `tope_veces_epoca` (3) al empezar y 3 más por cada `semanas_tope_veces_epoca` (208, un mandato de 4 años) de gobierno; y si ya pasaron `semanas_sin_azar_epoca` (30) semanas sin ningún evento al azar, vale una vez más, para que los eventos al día se turnen y no se junten. En un gobierno de 4 años el tope pasa de 3 a 5 a lo largo del mandato y ningún evento lo alcanza (se repiten 1 a 4 veces), así que se juega como sin tope; Valdivia (655 semanas) llega a 13 como máximo. Resultado (bot experto, semillas 1 a 3; antes sin tope → ahora): Valdivia 32-33 eventos al azar → 25, 16-17 por evento → 12-13, tramo más largo sin ninguno 36-42 → 36-42 semanas; Prieto 25-26 → 21-22, 12-13 → 10-11, 34-39 → 34-39; Bulnes 47-49 → 40, 11-13 → 10, 22-33 → 30-33. Aylwin (1990) y Pedro Montt (1906), de 4 años, quedan como sin tope. La prueba exige además que ningún gobierno largo pase 52 semanas seguidas sin evento al azar ni sin ningún evento.
+
+## Las partidas ya empezadas siguen con los datos de su versión (29-dic-2026)
+
+**Origen:** al subir el trabajo de la semana, los guardados de prueba de main (32 partidas de la versión 21) perdían 3.491 decisiones en 25 de ellas: con eventos nuevos en el sorteo, el historial se rehacía distinto. `ReglasGuardado` cubre cambios de reglas, no de contenido.
+
+- **`data/antes/N.json`** guarda lo que cambió en los datos después de la versión N del guardado (20 KB para la 23) y `DatosAntes.para` lo deshace, sobre copias, solo en una partida que trae la marca de esa versión o de una anterior. Una partida nueva no copia nada. Los textos y las notas no entran: se ven con la redacción de hoy.
+- **Lo escribe `tools/generar_antes.gd`** comparando con los datos de main de esa versión. Quien sume eventos, cartas o cifras en otra versión sube `ValidarGuardado.VERSION` a N+1 y genera `data/antes/N.json`; si cambia datos sin subirla, lo vuelve a generar para la última.
+- **Resultado:** los 76 guardados de prueba (versión 21) cargan sin perder decisiones, y los 32 que se compararon quedan con el mismo estado que en main, indicador por indicador.
+- **Segundo revisor:** halló que la ficha de cada empresa del Estado se rompía en una partida de antes (el parche quitaba dos cifras que solo lee la pantalla), que la segunda vuelta de una de antes se medía con el umbral nuevo y que una marca negativa en un código pegado podía detener el juego. Corregido, con su prueba. Queda sin cubrir, a sabiendas: un desafío «cuesta arriba» empezado en la versión 23 da un código que el juego rechaza (esa versión no se publicó).
+- **Prueba:** `tests/test_datos_antes.gd` rehace dos partidas jugadas con la versión 23 (`tests/oro/partidas_v23.json`) y exige la misma huella que tenían allá.

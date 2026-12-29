@@ -645,6 +645,13 @@
 - `static clave_archivos(base: String = "res://data/") -> String` — SHA-256 nativo (milisegundos) de los archivos de los que sale `cargar_todo`: identifica una versión exacta de los datos.
 - `static huella_rapida(d: Dictionary, cache: String = "user://huella_datos.json", base: String = "res://data/") -> String` — Igual que `huella(d)` para datos recién cargados, pero la primera vez la guarda junto a la clave de los archivos: los arranques
 
+## `DatosAntes` (`sim/datos_antes.gd`)
+
+- `static para(datos: Dictionary, partido: Dictionary) -> Dictionary` — Los datos de la partida: los mismos si es de hoy; si trae la marca de una versión anterior, con los cambios de después deshechos.
+- `static aplicar(x: Variant, p: Dictionary) -> Variant` — `x` (diccionario o lista de objetos con id) con el parche aplicado: una copia que comparte lo que no cambia.
+- `static diferencia(hoy: Variant, antes: Variant) -> Dictionary` — Parche que lleva de `hoy` a `antes` ({} si son iguales, sin contar notas ni textos). Lo usan tools/generar_antes.gd y su prueba.
+- `static igual(a: Variant, b: Variant) -> bool` — ¿Valen lo mismo? (5 y 5.0 son iguales: así vienen del JSON.)
+
 ## `DebateMemoria` (`sim/debate_memoria.gd`)
 
 - `static cfg(m: MotorTurno) -> Dictionary` — Datos de las preguntas ({} si no están: el debate queda con sus temas fijos).
@@ -3340,6 +3347,7 @@
 
 - `static de_ronda(m: MotorTurno, ronda: int = 0) -> float` — Umbral de la vuelta `ronda` (1 o 2); con 0, el de la vuelta que se juega ahora.
 - `static gana(m: MotorTurno, voto: float, ronda: int = 0) -> bool` — ¿El voto `voto` gana esa vuelta (0: la que se juega ahora)? 1ª: llega al umbral del juego; 2ª: pasa del 50 %.
+- `static vuelta(m: MotorTurno) -> int` — La vuelta contra la que se miden la encuesta y los avisos: la que se juega; en una partida empezada antes, siempre la primera.
 
 ## `UnidadFiscal` (`sim/unidad_fiscal.gd`)
 
