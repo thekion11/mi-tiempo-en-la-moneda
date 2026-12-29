@@ -3,7 +3,7 @@ extends RefCounted
 ## Validación estructural previa a reproducir un guardado por eventos (GDScript no captura errores en ejecución): semilla, partido y entradas con las claves y tipos
 ## que usa Partida.reproducir. La tabla ENTRADAS documenta además el formato del guardado. Un guardado que no pasa se descarta antes de tocar el motor.
 
-const VERSION := 23  # última subida: 23 (29-dic-2026), acuerdos que se suspenden (ReglasGuardado.EXTERIOR; el formato no cambia); 22 (29-dic-2026), marca «reglas» del partido: una partida de antes sigue con sus reglas (ReglasGuardado); 21, unión de r14 y main (22-dic-2026): 20 lo usaron dos ramas a la vez (entrada «listas» de R12 y escenario del editor §FD), la unión sube a 21 y lee ambas; 20, entrada «listas» (plan recomendado y listas delegadas, R12) o escenario del editor en partido.escenario (§FD); 19, entrada «reingresar» (versión reducida de una ley rechazada, §EW); 18, marca «semana_partido» del partido y entrada partido_org «cargo» (§ER); 17, entrada «ext» mundo/destino (§EE); 16: entrada «ext» del módulo «remocion» (§EG); 15: partido estructurado. versión del formato del guardado: subirla al cambiar claves del archivo o de las entradas (tests/test_formato_guardado.gd lo exige)
+const VERSION := 25  # última subida: 25 (29-dic-2026), lo que le pides a un ministro mueve su lealtad, líderes de corrientes por partida y presupuesto que acelera investigaciones (ReglasGuardado.GABINETE; los datos de antes, en data/antes/24.json; el formato no cambia); 24 (29-dic-2026), contenido nuevo de la semana: una partida de antes sigue con sus datos (DatosAntes, data/antes/23.json); 23 (29-dic-2026), acuerdos que se suspenden (ReglasGuardado.EXTERIOR; el formato no cambia); 22 (29-dic-2026), marca «reglas» del partido: una partida de antes sigue con sus reglas (ReglasGuardado); 21, unión de r14 y main (22-dic-2026): 20 lo usaron dos ramas a la vez (entrada «listas» de R12 y escenario del editor §FD), la unión sube a 21 y lee ambas; 20, entrada «listas» (plan recomendado y listas delegadas, R12) o escenario del editor en partido.escenario (§FD); 19, entrada «reingresar» (versión reducida de una ley rechazada, §EW); 18, marca «semana_partido» del partido y entrada partido_org «cargo» (§ER); 17, entrada «ext» mundo/destino (§EE); 16: entrada «ext» del módulo «remocion» (§EG); 15: partido estructurado. versión del formato del guardado: subirla al cambiar claves del archivo o de las entradas (tests/test_formato_guardado.gd lo exige)
 const VERSION_SEMANA_PARTIDO := 18  # primera versión con la semana del partido (§ER): antes la marca se descarta al cargar
 const VERSION_ETAPA_PREVIA := 13  # primera versión con etapa previa (§DZ); si otra rama sube VERSION antes, se reajusta solo este número
 const INDICADORES := ["aprobacion", "capital", "cohesion", "fiscal", "riesgo_ejecucion", "viviendas_anio"]
@@ -55,7 +55,33 @@ static func partido_valido(p: Variant) -> bool:
 	var esc: Variant = p.get("escenario")
 	if esc != null and not (esc is Dictionary and (esc as Dictionary).is_empty()) and not Escenario.forma_valida(esc):
 		return false  # escenario del editor (§FD) con otra forma: el guardado se descarta antes de tocar el motor
+	if p.has("vida") and not _vida_valida(p["vida"]):
+		return false
 	return (not p.has("desafio") or _desafio_valido(p["desafio"])) and (not p.has("historia") or _historia_valida(p["historia"]))
+
+
+static func _vida_valida(v: Variant) -> bool:
+	## Lo que dejó el modo Carrera (partido.vida): «habilidad», entero no negativo; «familia» (CarreraFamilia.herencia), con sus roles
+	## conocidos ({nombre, fem} y, en la hija o el hijo, su edad), «separado», «padres» y «tensa». Sin esas claves (guardados de antes) vale igual.
+	if not (v is Dictionary):
+		return false
+	if v.has("habilidad") and not (_es(v["habilidad"], I) and float(v["habilidad"]) >= 0.0 and float(v["habilidad"]) <= 100.0):
+		return false
+	if not v.has("familia"):
+		return true
+	var f: Variant = v["familia"]
+	if not (f is Dictionary) or not (f.get("roles") is Dictionary) or not (f.get("separado") is bool) or not (f.get("padres") is String) \
+			or not ["", "contigo", "residencia"].has(f["padres"]) or not _es(f.get("tensa"), I) or int(f["tensa"]) < 0 or int(f["tensa"]) > 2:
+		return false
+	for r in f["roles"]:
+		var x: Variant = f["roles"][r]
+		if not (r is String) or not NocheFamilia.ORDEN.has(r) or not (x is Dictionary) or not (x.get("nombre") is String) or not (x.get("fem") is bool):
+			return false
+		var nom := String(x["nombre"]).strip_edges()
+		if nom == "" or nom.length() > 40 or nom.contains("{") or nom.contains("["):
+			return false
+	var h: Variant = f["roles"].get("hijo")
+	return h == null or (_es(h.get("edad"), I) and float(h["edad"]) >= 0.0 and float(h["edad"]) <= 100.0)
 
 
 static func _desafio_valido(d: Variant) -> bool:
@@ -66,8 +92,8 @@ static func _desafio_valido(d: Variant) -> bool:
 	var cr: Variant = d.get("crisis", {})  # v2: crisis central {tipo, semana}
 	if not (cr is Dictionary) or (not (cr as Dictionary).is_empty() and not (cr.get("tipo") is String and _numero(cr.get("semana")) and is_finite(float(cr["semana"])))):
 		return false
-	if d.has("escenario") and not (d["escenario"] is String):
-		return false
+	if (d.has("escenario") and not (d["escenario"] is String)) or not _numero(d.get("aprobacion_al_asumir", 0.0)) or not (absf(float(d.get("aprobacion_al_asumir", 0.0))) <= 100.0 and float(d.get("aprobacion_al_asumir", 0.0)) <= 0.0):
+		return false  # «aprobacion_al_asumir»: castigo entre −100 y 0 que se resta al asumir (DesafioSemanal.al_asumir)
 	var eco: Variant = d.get("economia", {})
 	return eco is Dictionary and (eco as Dictionary).values().all(func(v: Variant) -> bool: return _numero(v) and is_finite(float(v)))
 

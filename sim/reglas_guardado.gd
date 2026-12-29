@@ -2,13 +2,15 @@ class_name ReglasGuardado
 extends RefCounted
 ## Con qué reglas sigue una partida. Una empezada antes de un cambio de reglas termina con las de antes, y así su historial se rehace sin perder
 ## decisiones: al cargarla queda en el partido `reglas` = la versión del guardado en que partió (Partida._crear_para_reproducir). Una partida
-## nueva no lleva la marca y juega con las de hoy. Para sumar un cambio: subir ValidarGuardado.VERSION y preguntar aquí por esa versión.
+## nueva no lleva la marca y juega con las de hoy. Para sumar un cambio: subir ValidarGuardado.VERSION y preguntar aquí por esa versión. Si lo que
+## cambia son datos (eventos, cartas, cifras), no hace falta preguntar: DatosAntes los deshace con data/antes/N.json.
 
 const MARCA := "reglas"
 const TRANSPORTE := 22  # 29-dic-2026: el Tribunal Ambiental revisa líneas y dicta su fallo, el tren a Valparaíso abre por tramos y once variantes del Comité suman estaciones
 
 const EXTERIOR := 23  # 29-dic-2026: los acuerdos comerciales se suspenden si la relación cae (SuspensionAcuerdos)
-const GABINETE := 23  # 29-dic-2026: lo que le pides a un ministro mueve su lealtad, y quien asume una cartera no hereda la del anterior
+const CONTENIDO := 24  # 29-dic-2026: contenido nuevo (sus datos los deshace DatosAntes) y la segunda vuelta medida con su propio umbral
+const GABINETE := 25  # 29-dic-2026: lo que le pides a un ministro mueve su lealtad, y quien asume una cartera no hereda la del anterior
 
 
 static func rige(e: EstadoSimulacion, version: int) -> bool:

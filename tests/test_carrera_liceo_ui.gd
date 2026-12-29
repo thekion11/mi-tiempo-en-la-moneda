@@ -46,6 +46,14 @@ func _tocar(p: Node, nombre: String) -> bool:
 	return true
 
 
+func _cita(p: PantallaCarrera, vistas: Dictionary, clave: String, ctx: String) -> void:
+	## La nota al pie nombra instituciones de verdad (no queda «Fuente: » vacía).
+	var l := p.find_child("Fuente", true, false) as Label
+	var de := l.text.get_slice(": ", 1).split(";") if l != null else PackedStringArray([""])
+	_check(not Array(de).any(func(x: String) -> bool: return x.strip_edges().length() < 5), "%s: %s sin institución: %s" % [ctx, clave, l.text if l != null else "no está"])
+	vistas[clave] = true
+
+
 func _correr() -> void:
 	Movimiento.forzado = 0
 	Tutorial.marcar_visto()
@@ -126,14 +134,17 @@ func _jugar(main: Node, ctx: String) -> void:
 				if not vistas.has("explicacion") and p.find_child("Explicacion", true, false) != null:
 					vistas["explicacion"] = true
 					_cabe(p, ctx + " explicación")
+				if p.find_child("Fuente", true, false) != null and p.find_child("Explicacion", true, false) != null:
+					_cita(p, vistas, "fuente", ctx)
 				if not vistas.has("resultado") and p.find_child("PaesPostulacion", true, false) != null:
 					vistas["resultado"] = true
 					_cabe(p, ctx + " resultado de la PAES")
+					_cita(p, vistas, "fuente de la PAES", ctx)
 				_tocar(p, "Foco_estudiar" if guardia % 2 == 0 else "Foco_debate")
 				await _cuadros(1)
 				p._pie.pressed.emit()
 		await _cuadros(2)
-	for k in ["infancia", "evento", "pregunta", "ceal", "paes", "graduacion", "anuario", "explicacion", "resultado"]:
+	for k in ["infancia", "evento", "pregunta", "ceal", "paes", "graduacion", "anuario", "explicacion", "fuente", "resultado", "fuente de la PAES"]:
 		_check(vistas.has(k), "%s: se vio «%s»" % [ctx, k])
 	_check(not CarreraLiceo.en_liceo(p.vida) and int(p.vida.st["t"]) == 0 and p.vida.edad() == 18, "%s: «Cumplir 18 años» abre la Carrera de siempre" % ctx)
 	_check(p.find_child("Pestana_vida", true, false) != null and p.find_child("Hoja_estudios", true, false) != null, "%s: a los 18, la pantalla de la vida adulta" % ctx)

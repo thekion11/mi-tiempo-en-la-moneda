@@ -40,6 +40,8 @@ var t_cielo := Vector2(0.3, 0.6)
 var t_ceremonia := 1.0  # el avance en que se muestra la maqueta quieta de la ceremonia
 var color_linea := UrbanoBase.COLOR_PROPIA
 var _movil: int = -1  # móvil que se está armando (las cajas de `caja` van a él)
+var contexto := PackedByteArray()  # por caja: 1 si es lo que ya existía (suelo, calles, ciudad, árboles, gente, autos, cerros), 0 si es la obra
+var _ctx := 0  # > 0 mientras una ayuda de contexto arma sus cajas
 
 
 static func construir(fid: String, p_color: Color = UrbanoBase.COLOR_PROPIA) -> MaquetaPiezas:
@@ -72,6 +74,7 @@ func caja(pos: Vector3, tam: Vector3, color: Color, giro := Vector3.ZERO) -> int
 		(moviles[_movil]["cajas"] as Array).append([tr, color])
 		return -1
 	cajas.append([tr, color])
+	contexto.append(1 if _ctx > 0 else 0)
 	return cajas.size() - 1
 
 
@@ -117,11 +120,14 @@ static func pose(m: Dictionary, t: float) -> Transform3D:
 
 
 func suelo(ancho: float, fondo: float, color: Color, y := 0.0) -> void:
+	_ctx += 1
 	caja(Vector3(0.0, y - 0.15, 0.0), Vector3(ancho, 0.3, fondo), color)
+	_ctx -= 1
 
 
 func calle(x0: float, x1: float, z: float, ancho: float, con_lineas := true) -> void:
 	## Calzada a lo largo de x con veredas y línea central discontinua.
+	_ctx += 1
 	var largo := x1 - x0
 	var cx := (x0 + x1) * 0.5
 	caja(Vector3(cx, 0.02, z), Vector3(largo, 0.06, ancho), ASFALTO)
@@ -132,6 +138,7 @@ func calle(x0: float, x1: float, z: float, ancho: float, con_lineas := true) -> 
 		while x < x1 - 1.0:
 			caja(Vector3(x, 0.06, z), Vector3(1.2, 0.02, 0.12), Tema.CREMA)
 			x += 3.0
+	_ctx -= 1
 
 
 func edificio(pos: Vector3, ancho: float, fondo: float, pisos: int, color: Color, ventanas := true) -> void:
@@ -144,18 +151,24 @@ func edificio(pos: Vector3, ancho: float, fondo: float, pisos: int, color: Color
 
 
 func arbol(pos: Vector3, alto := 1.6) -> void:
+	_ctx += 1
 	caja(pos + Vector3(0.0, alto * 0.3, 0.0), Vector3(0.18, alto * 0.6, 0.18), TRONCO)
 	caja(pos + Vector3(0.0, alto * 0.75, 0.0), Vector3(alto * 0.55, alto * 0.55, alto * 0.55), COPA, Vector3(0.0, 45.0, 0.0))
+	_ctx -= 1
 
 
 func persona(pos: Vector3, color: Color) -> void:
+	_ctx += 1
 	caja(pos + Vector3(0.0, 0.45, 0.0), Vector3(0.32, 0.7, 0.24), color)
 	caja(pos + Vector3(0.0, 0.92, 0.0), Vector3(0.22, 0.22, 0.22), Tema.CREMA.darkened(0.3))
+	_ctx -= 1
 
 
 func auto(pos: Vector3, color: Color, giro := 0.0) -> void:
+	_ctx += 1
 	caja(pos + Vector3(0.0, 0.3, 0.0), Vector3(1.8, 0.45, 0.9), color, Vector3(0.0, giro, 0.0))
 	caja(pos + Vector3(0.0, 0.7, 0.0), Vector3(1.0, 0.35, 0.82), VIDRIO, Vector3(0.0, giro, 0.0))
+	_ctx -= 1
 
 
 func bus(pos: Vector3, color: Color, largo := 5.0, giro := 0.0) -> void:
@@ -183,13 +196,16 @@ func tren(coches: int, largo_coche: float, color: Color, alto := 1.4, nariz := f
 
 func cerro(pos: Vector3, ancho: float, alto: float, color: Color = CERRO) -> void:
 	## Cerro escalonado: tres capas que se angostan.
+	_ctx += 1
 	for k in range(3):
 		var f := 1.0 - 0.3 * float(k)
 		caja(pos + Vector3(0.0, alto * (0.165 + 0.33 * float(k)), 0.0), Vector3(ancho * f, alto * 0.34, ancho * 0.6 * f), color.lightened(0.04 * float(k)), Vector3(0.0, 12.0 * float(k), 0.0))
+	_ctx -= 1
 
 
 func ciudad(z: float, x0: float, x1: float, semilla: int, alto_max := 6) -> void:
 	## Fila de edificios de fondo con alturas variadas (deterministas por `semilla`).
+	_ctx += 1
 	var x := x0
 	var i := semilla
 	var tonos := [MURO, HORMIGON, Tema.CREMA.lerp(Tema.ORO, 0.25), Tema.TEXTO_SUAVE.lightened(0.2)]
@@ -198,10 +214,12 @@ func ciudad(z: float, x0: float, x1: float, semilla: int, alto_max := 6) -> void
 		edificio(Vector3(x + w * 0.5, 0.0, z), w, 2.4, 2 + (i * 5) % alto_max, tonos[i % tonos.size()])
 		x += w + 0.6
 		i += 1
+	_ctx -= 1
 
 
 func fila_autos(z: float, x0: float, x1: float, paso := 3.2) -> void:
 	## Autos detenidos (el taco).
+	_ctx += 1
 	var tonos := [ROJO.darkened(0.1), Tema.TEXTO_SUAVE, ORO.darkened(0.2), Tema.PANEL.lightened(0.4), Tema.CREMA.darkened(0.1)]
 	var x := x0
 	var i := 0
@@ -209,3 +227,4 @@ func fila_autos(z: float, x0: float, x1: float, paso := 3.2) -> void:
 		auto(Vector3(x, 0.0, z), tonos[i % tonos.size()])
 		x += paso
 		i += 1
+	_ctx -= 1

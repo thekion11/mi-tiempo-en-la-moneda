@@ -6,10 +6,11 @@ extends RefCounted
 ## pantalla final no leen data/epocas):
 ## - `jugador`: {partido, nombre?}. Juegas en ese partido del escenario (la afiliación «entrar a un partido» con él; la interfaz lo fija) y,
 ##   con `nombre`, la interfaz te muestra con ese nombre (Animo.nombre_jugador, tu ficha). Sin `nombre`, juegas con el tuyo.
-## - `rival`: {nombre, partido?, estilo?}. El rival de la campaña (el de los debates, leyes.json › cadena_debates.debate.rival_campana)
+## - `rival`: {nombre, partido?, estilo?, cargo?}. El rival de la campaña (el de los debates, leyes.json › cadena_debates.debate.rival_campana)
 ##   pasa a llamarse así, con el nombre de su partido como cargo; se aplica sobre la COPIA de las leyes (Escenario.aplicar). Solo en la
 ##   primera campaña (estado.ciclo 1): en las de la carrera que siguen vuelve el rival del juego (rival_campana.original). La elección
 ##   sigue siendo tu voto contra el umbral (el juego no modela un voto por candidato). `estilo` es texto: cómo gobernó o hizo campaña.
+##   `cargo` (opcional) reemplaza el nombre del partido como cargo: cómo se presentó (1958: «Independiente, apoyado por...»).
 ## - `historia_siguiente`: texto de lo que vino después en la historia real; la pantalla final lo compara con tu resultado.
 ## - `jugador.cargo` y `jugador.resena` (opcionales, figuras de las épocas: EpocaFiguras): quién era la persona que encarnas al empezar
 ##   («Senador socialista») y una o dos frases sobre ella; la ficha, la afiliación y la pantalla final los muestran. Largos en reglas.json.
@@ -21,7 +22,7 @@ const JUGADOR := "jugador"
 const RIVAL := "rival"
 const HISTORIA := "historia_siguiente"
 const CLAVES_JUGADOR := ["partido", "nombre", "cargo", "resena"]
-const CLAVES_RIVAL := ["nombre", "partido", "estilo"]
+const CLAVES_RIVAL := ["nombre", "partido", "estilo", "cargo"]
 
 
 static func jugador(esc: Variant) -> Dictionary:
@@ -96,6 +97,9 @@ static func errores(e: Dictionary, final: Array, r: Dictionary, out: Array[Strin
 			m = Escenario._texto_ok((c as Dictionary).get("estilo"), int(r.get("max_texto_evento", 0)), false, r, politica)
 			if m != "":
 				out.append("«rival.estilo» %s." % m)
+			m = Escenario._texto_ok((c as Dictionary).get("cargo"), int(r.get("max_cargo_jugador", 0)), (c as Dictionary).get("cargo") != null, r, politica)
+			if m != "":
+				out.append("«rival.cargo» %s." % m)
 	if e.has(HISTORIA):
 		var m := Escenario._texto_ok(e[HISTORIA], int(r.get("max_historia_siguiente", 0)), true, r, politica)
 		if m != "":
@@ -117,6 +121,8 @@ static func leyes(leyes_d: Dictionary, e: Dictionary, final: Array) -> Dictionar
 	for p in final:
 		if String(p["id"]) == Escenario._s(rv.get("partido")):
 			rc["cargo"] = String(p.get("nombre", rc.get("cargo", "")))
+	if Escenario._s(rv.get("cargo")) != "":  # cómo se presentó, si no como militante de su partido (1958: Alessandri, independiente)
+		rc["cargo"] = Escenario._s(rv["cargo"])
 	deb["rival_campana"] = rc
 	c["debate"] = deb
 	l["cadena_debates"] = c

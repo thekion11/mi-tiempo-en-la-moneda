@@ -6,6 +6,7 @@ extends RefCounted
 
 const RUTA := "res://data/prensa.json"
 const _NADA := {}
+const SEP_LISTA := "|"  # separa los nombres de una «ref» que es una lista (las regiones de una gira)
 
 static var _datos: Dictionary = {}
 static var _datos_es: Dictionary = {}  # el original en español (IdiomaDatos cambia _datos por su copia traducida)
@@ -45,8 +46,18 @@ static func tono(t: String) -> String:
 
 
 static func ref(r: String) -> String:
-	## Texto de una referencia: tal cual, o el de data/prensa.json › refs si es una clave «@…».
-	return String(datos().get("refs", _NADA).get(r.substr(1), "")) if r.begins_with("@") else r
+	## Texto de una referencia: tal cual, el de data/prensa.json › refs si es una clave «@…», o una lista «A|B|C» unida como «A, B y C»
+	## («A, B and C» en inglés).
+	if r.begins_with("@"):
+		return String(datos().get("refs", _NADA).get(r.substr(1), ""))
+	return lista(Array(r.split(SEP_LISTA))) if SEP_LISTA in r else r
+
+
+static func lista(partes: Array) -> String:
+	## «A», «A y B», «A, B y C» («and» en inglés): el último nombre va con la conjunción, los demás con coma.
+	if partes.size() <= 1:
+		return "".join(partes)
+	return ", ".join(partes.slice(0, partes.size() - 1)) + (" and " if RelatoDesenlace.ingles() else " y ") + String(partes[partes.size() - 1])
 
 
 static func cifra(x: float, r: String = "") -> String:

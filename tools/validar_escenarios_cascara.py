@@ -13,9 +13,9 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parent.parent / "data"
 CLAVES = {"ministerios", "absorbe", "regiones_fuera", "ocultar", "quitar_elenco"}
 CLAVES_MIN = {"id", "cartera", "corto"}
-OCULTABLES = {"continente", "mundo", "empresas", "ciencia", "comite", "instituciones", "nombramientos", "fees", "redes"}
+OCULTABLES = {"continente", "mundo", "empresas", "ciencia", "comite", "instituciones", "nombramientos", "fees", "redes", "obras_voz"}
 OBLIGATORIOS = ("min_interior", "min_hacienda")
-CLAVES_FINAL = {"id", "semana", "si", "titulo", "texto", "evitado", "fuente", "termina", "al_elegir"}
+CLAVES_FINAL = {"id", "semana", "si", "titulo", "texto", "evitado", "fuente", "termina", "al_elegir", "al_amanecer"}
 
 
 def _fecha(f) -> bool:
@@ -160,8 +160,7 @@ def _finales(e: dict, reglas: dict, leyes: dict, texto, err: list) -> None:
             err.append(f"{q}: «si» lleva al menos una condición")
         elif any(not isinstance(x, dict) or len(x) != 2 or x.get("ind") not in inds or not _num(x.get("bajo")) or not lim["min"] < x["bajo"] <= lim["max"] for x in si):
             err.append(f"{q}: cada condición es {{ind, bajo}} con un indicador del juego y un umbral entre {lim['min']} y {lim['max']}")
-        if "termina" in f and not isinstance(f["termina"], bool):
-            err.append(f"{q}: «termina» es true o false")
+        err += [f"{q}: «{k}» es true o false" for k in ("termina", "al_amanecer") if k in f and not isinstance(f[k], bool)]
         for k, m in (("titulo", "max_titulo_evento"), ("texto", "max_texto_final"), ("evitado", "max_texto_final"), ("fuente", "max_fuente_evento")):
             msg = texto(f.get(k), reglas[m], reglas)
             if msg:
