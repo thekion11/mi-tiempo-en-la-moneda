@@ -3249,7 +3249,8 @@
 - `static medio(id: String) -> Dictionary` — {nombre, linea, tipo, descripcion} del medio.
 - `static nombre_medio(id: String) -> String` — Nombre del medio («El Vocero Nacional»).
 - `static tono(t: String) -> String` — «A favor», «Neutral» o «En contra».
-- `static ref(r: String) -> String` — Texto de una referencia: tal cual, o el de data/prensa.json › refs si es una clave «@…».
+- `static ref(r: String) -> String` — Texto de una referencia: tal cual, el de data/prensa.json › refs si es una clave «@…», o una lista «A|B|C» unida como «A, B y C»
+- `static lista(partes: Array) -> String` — «A», «A y B», «A, B y C» («and» en inglés): el último nombre va con la conjunción, los demás con coma.
 - `static cifra(x: float, r: String = "") -> String` — Número con coma decimal (punto en inglés; un decimal si no es entero) y la unidad del indicador si la tiene.
 - `static titular(t: Dictionary, estilo: String) -> String` — Titular de un medio: plantilla de su estilo (o la base) para el hecho y el tono, con la referencia y la cifra puestas.
 - `static columna(c: Dictionary) -> Dictionary` — {titulo, cuerpo, tema} de una columna de opinión (vacío si no hay).
