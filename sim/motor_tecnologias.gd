@@ -27,7 +27,6 @@ func _cfg() -> Dictionary:
 	return _cfg_c
 
 
-const DIAS_SEMANA := 7.0
 const _SIN_TEC := {"activos": {}, "completas": []}  # = estado.extra.tec antes del primer programa (solo lectura)
 
 
@@ -214,15 +213,16 @@ func dias_impulso(id: String) -> float:
 
 
 func impulsar(id: String, dias: float) -> void:
-	## Suma días de avance a un programa en curso (con tope semanal); cada 7 completan una semana, y puede terminarlo.
+	## Suma días de avance a un programa en curso (con tope semanal); los que completan una semana la suman, y puede terminarlo.
 	if dias <= 0.0 or not activos().has(id):
 		return
 	var est := _est_rw()
 	var imp: Dictionary = est.get_or_add("impulso", {})
 	imp[id] = float(imp.get(id, 0.0)) + minf(dias, float(_cfg()["impulso"]["max_dias_semana"]))
-	if float(imp[id]) < DIAS_SEMANA:
+	var semana := float((_ref.get_ref() as MotorTurno).estado.dias_por_turno)
+	if float(imp[id]) < semana:
 		return
-	imp[id] = float(imp[id]) - DIAS_SEMANA
+	imp[id] = float(imp[id]) - semana
 	est["activos"][id] = int(est["activos"][id]) + 1
 	if semanas_restantes(id) <= 0:
 		_completar(definicion(id))

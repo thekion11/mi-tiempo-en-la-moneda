@@ -16,7 +16,7 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 		col.add_child(SeccionLeyPresupuestos.crear(motor, avisar, al_cambio))  # Ley de Presupuestos anual (sistemas v3, G)
 		col.add_child(SeccionSubsidios.crear(motor, avisar, al_cambio))  # gasto permanente en subsidios (sistemas v3, E)
 	col.add_child(Tema.etiqueta("Presupuesto extra a ministerios", 15, Tema.TEXTO, true))
-	col.add_child(Tema.etiqueta(Idioma.t("Recursos extra a un ministerio por %d semanas: acelera sus obras y leyes, sobre todo tus prioridades. Tiene autonomía: parte va a su propia agenda.") % int(p["duracion_semanas"]), 11, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(Idioma.t("Recursos extra a un ministerio por %d semanas: acelera sus obras, leyes e investigaciones, sobre todo tus prioridades. Tiene autonomía: parte va a su propia agenda.") % int(p["duracion_semanas"]), 11, Tema.TEXTO_SUAVE))
 	col.add_child(Tema.etiqueta(Idioma.t("Este año: %s de %s de fiscal usados · %d de %d ministerios con extra · el fiscal no puede bajar de %s") % [Tema.dec(float(p["gastado_anio"]), 0), Tema.dec(float(p["tope_anual"]), 0), int(p["simultaneos"]), int(p["max_simultaneos"]), Tema.dec(float(p["piso_fiscal"]), 0)], 11, Tema.ORO, false, 600))
 	col.add_child(FilasUI.nota("Cifras ilustrativas"))
 	var filas: Array = p["ministerios"]

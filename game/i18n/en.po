@@ -9090,8 +9090,8 @@ msgid "Presupuesto extra a ministerios"
 msgstr "Extra budget for ministries"
 
 #: game/pantallas/panel_presupuesto.gd:19
-msgid "Recursos extra a un ministerio por %d semanas: acelera sus obras y leyes, sobre todo tus prioridades. Tiene autonomía: parte va a su propia agenda."
-msgstr "Extra resources for a ministry for %d weeks: speeds up its works and laws, especially your priorities. It has autonomy: part goes to its own agenda."
+msgid "Recursos extra a un ministerio por %d semanas: acelera sus obras, leyes e investigaciones, sobre todo tus prioridades. Tiene autonomía: parte va a su propia agenda."
+msgstr "Extra resources for a ministry for %d weeks: speeds up its works, laws and research, especially your priorities. It has autonomy: part goes to its own agenda."
 
 #: game/pantallas/panel_presupuesto.gd:20
 msgid "Este año: %s de %s de fiscal usados · %d de %d ministerios con extra · el fiscal no puede bajar de %s"
