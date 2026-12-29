@@ -114,13 +114,14 @@ static func armar(v: CarreraVida) -> void:
 	if previa.is_empty():
 		t0 = (int(cfg["edad_sin_carrera"]) - int(v.cat["edad_inicio"])) * spa - periodo
 		_sin_carrera(v, mon)
+		CarreraFamilia.de_siempre(v, t0)
 	else:
 		var base := v.st
 		v.st = previa.duplicate(true)
 		for k in base:
 			if not v.st.has(k):
 				v.st[k] = base[k]
-		if not previa.has("familia"):
+		if not CarreraFamilia.valida(previa.get("familia")):  # copia de antes de esa clave, o dañada
 			CarreraFamilia.rehacer(v)
 		t0 = CarreraGobierno.inicio(v, CarreraGobierno.ciclo(v) + 1)
 	var st := v.st

@@ -21822,8 +21822,8 @@ msgstr "skill point"
 msgid "puntos de habilidad"
 msgstr "skill points"
 
-msgid "%s por tu carrera antes de La Moneda"
-msgstr "%s from your career before La Moneda"
+msgid "De ellos, %s por tu vida antes de La Moneda"
+msgstr "Of those, %s from your life before La Moneda"
 
 msgid "Tu gente en La Moneda, de noche: %s."
 msgstr "Your people at La Moneda, at night: %s."

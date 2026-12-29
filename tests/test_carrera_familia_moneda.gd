@@ -206,8 +206,10 @@ func _otras_casas() -> void:
 	el = _elegibles(_gob({"familia": h}))
 	_check(String(h["padres"]) == "residencia" and el.has("f_madre_control") and not el.has("f_madre_recortes") and not el.has("f_padres_casa"), "desde una residencia te llama, pero no te invita a su casa")
 	res.st["t"] = 100
+	_check(CarreraFamilia.herencia(res)["roles"].has("madre"), "a los 68 sigue, porque cuidas de tus padres")
+	res.st["t"] = 106
 	h = CarreraFamilia.herencia(res)
-	_check(not h["roles"].has("madre") and String(h["padres"]) == "", "a los 68 tu madre ya no está")
+	_check(not h["roles"].has("madre") and String(h["padres"]) == "", "a los 71 tu madre ya no está")
 	# Sexo de cada quien: nunca sale del de quien juega (no existe en la vida) y hay de los dos
 	var fems := {}
 	for s in range(40):
@@ -220,6 +222,7 @@ func _vida_de_antes() -> void:
 	de_antes["eventos"] = (de_antes["eventos"] as Array).filter(func(e: Dictionary) -> bool: return not e.has("reglas"))
 	for e in de_antes["eventos"]:
 		(e["cuando"] as Dictionary).erase("hijo_edad_min")
+		(e["cuando"] as Dictionary).erase("hijo_edad_max")
 	var otro_cargo: GDScript = load("res://tests/test_otro_cargo.gd")
 	var con_familia := 0
 	for s in range(20, 32):
@@ -436,7 +439,7 @@ func _interfaz() -> void:
 			await process_frame
 	var m2 := Partida.crear(_d, 99, _partido({"habilidad": 2}))
 	var cab := SeccionHabilidades._cabecera(m2)
-	_check(cab.find_child("PuntosCarrera", true, false) != null and (cab.find_child("PuntosCarrera", true, false) as Label).text == "2 puntos por tu carrera antes de La Moneda", "el árbol dice de dónde salen los puntos")
+	_check(cab.find_child("PuntosCarrera", true, false) != null and (cab.find_child("PuntosCarrera", true, false) as Label).text == "De ellos, 2 puntos por tu vida antes de La Moneda", "el árbol dice de dónde salen los puntos")
 	cab.free()
 	var v := _vida(77)
 	v.st["titulos"].append({"carrera": "derecho", "institucion": "universidad"})

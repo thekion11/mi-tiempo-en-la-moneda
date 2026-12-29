@@ -1620,7 +1620,8 @@
    "cuando": {
     "flag": "familia",
     "edad_min": 26,
-    "hijo_edad_min": 5
+    "hijo_edad_min": 5,
+    "hijo_edad_max": 17
    },
    "titulo": "«¿Vas a venir?»",
    "texto": "{hijo} tiene una presentación en el colegio el mismo día de una reunión clave.",
@@ -3300,7 +3301,8 @@
       "bienestar": 7.0
      },
      "cronica": "Cumpliste, tarde, lo que habías prometido en casa.",
-     "quita_flag": "familia_tensa"
+     "quita_flag": "familia_tensa",
+     "familia": "al_dia"
     },
     {
      "texto": "Pedir un poco más de tiempo",
@@ -3317,7 +3319,8 @@
    "reglas": 2,
    "cuando": {
     "flag": "ausente",
-    "hijo_edad_min": 13
+    "hijo_edad_min": 13,
+    "hijo_edad_max": 20
    },
    "titulo": "Ya no pregunta",
    "texto": "{hijo} ya no pregunta si vas a ir. Te cuenta sus cosas cuando ya pasaron.",
@@ -5132,7 +5135,7 @@
   ]
  },
  "familia": {
-  "nota": "Tu familia en la Carrera (sim/carrera_familia.gd; dueño, 29-dic-2026: «esas 68 tambien agregalas», entradas 8 y 53). Nombres FICTICIOS, fijos para cada semilla. edad_hijo_antes: años que se le suponen a la hija o el hijo en las vidas guardadas antes de esta regla, que podían tener su presentación del colegio sin haber nacido. madre_edad_max: hasta qué edad tuya sigue tu madre en la familia que llega a La Moneda. La clave «familia» de una opción dice qué cambia en casa; «reglas»: 2, que el evento solo sale en las vidas nuevas.",
+  "nota": "Tu familia en la Carrera (sim/carrera_familia.gd; dueño, 29-dic-2026: «esas 68 tambien agregalas», entradas 8 y 53). Nombres FICTICIOS, fijos para cada semilla. edad_hijo_antes: años que se le suponen a la hija o el hijo en las vidas guardadas antes de esta regla, que podían tener su presentación del colegio sin haber nacido. madre_edad_max: hasta qué edad tuya sigue tu madre en la familia que llega a La Moneda. La clave «familia» de una opción dice qué cambia en casa; «reglas»: 2, que el evento solo sale en las vidas nuevas. madre_edad_max_cuidas: lo mismo si tus padres viven contigo o en una residencia. de_siempre: la familia de quien gobernó sin jugar la Carrera, con los nombres de data/lineas_personajes.json › noche; edad, la del hijo al asumir.",
   "nombres_fem": [
    "Antonia",
    "Catalina",
@@ -5176,7 +5179,23 @@
    "Adriana"
   ],
   "edad_hijo_antes": 5,
-  "madre_edad_max": 60
+  "madre_edad_max": 60,
+  "madre_edad_max_cuidas": 70,
+  "de_siempre": {
+   "pareja": {
+    "nombre": "Andrea",
+    "fem": true
+   },
+   "hijo": {
+    "nombre": "Tomás",
+    "fem": false,
+    "edad": 14
+   },
+   "madre": {
+    "nombre": "Elena",
+    "fem": true
+   }
+  }
  },
  "herencia": {
   "nota": "Lo que la carrera deja a la partida presidencial (se guarda en el partido de la partida; reproducible): tus contactos y tu rival como figuras de tu entorno, tus marcas abiertas como esqueletos en el clóset, tu reputación, tu rival como contendor en el debate y tu liderazgo en el partido. «habilidad»: puntos del árbol de habilidades por el título más alto (o la institución, si da más) más el cargo, el nivel laboral o el de tu empresa, el que dé más; leyes.json › puntos_habilidad › tope_carrera pone el máximo.",
@@ -5323,11 +5342,11 @@
    "cargo": {
     "concejal": 1,
     "core": 1,
-    "alcalde": 2,
+    "alcalde": 1,
     "gobernador": 2,
     "jefe_servicio": 1,
-    "subsecretario": 2,
-    "diputado": 2,
+    "subsecretario": 1,
+    "diputado": 1,
     "senador": 2,
     "ministro": 2,
     "presidente": 2

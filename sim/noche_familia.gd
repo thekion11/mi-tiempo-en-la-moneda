@@ -77,6 +77,10 @@ static func cumple(m: MotorTurno, cond: String, sem: int, c: Dictionary) -> bool
 
 static func en_publico(m: MotorTurno, rol: String, sem: int, c: Dictionary) -> bool:
 	## ¿Ese rol puede salir en las escenas que valen para cualquiera de la familia (la revista, la once)? Una hija o un hijo chico, no.
-	if rol != "hijo" or de(m).is_empty():
+	if de(m).is_empty():
+		return true
+	if rol == "madre":
+		return String(de(m)["padres"]) != "residencia"  # esas escenas son en tu casa
+	if rol != "hijo":
 		return true
 	return edad_hijo(m, sem, c) >= int(c["familia"]["carrera"]["hijo_publico_edad"])

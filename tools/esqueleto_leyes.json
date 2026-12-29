@@ -13946,7 +13946,6 @@
 "/noche_moneda/escenas_carrera[2]/op[2]": "dic",
 "/noche_moneda/escenas_carrera[2]/op[2]/cerca": "num",
 "/noche_moneda/escenas_carrera[2]/quien": "texto",
-"/noche_moneda/escenas_carrera[2]/repite": "bool",
 "/noche_moneda/escenas_carrera[2]/si": "lista",
 "/noche_moneda/escenas_carrera[2]/si[0]": "texto",
 "/noche_moneda/escenas_carrera[3]": "dic",

@@ -4,7 +4,7 @@ extends RefCounted
 ## ficticios fijos para la semilla, con Huella.fnv32: no consumen ningún sorteo) y en qué está cada uno. `st.familia` = {pareja, hijo, ex,
 ## padres}: pareja, hijo y ex son {} o {nombre, fem} (el hijo o la hija, además, «t»: el semestre en que nació); padres, "", «contigo» o
 ## «residencia». La escribe la clave «familia» de cada opción de data/carrera_vida.json › eventos: pareja, hijo, hijo_antes (ya había nacido:
-## vidas de antes de esta regla), separacion, padres_contigo y padres_residencia. Tras separarte, la marca «familia» sigue: la hija o el
+## vidas de antes de esta regla), separacion, padres_contigo, padres_residencia y al_dia. Tras separarte, la marca «familia» sigue: la hija o el
 ## hijo sigue a tu cargo (a la separación solo se llega con uno); quien deja de estar es la pareja.
 ## «reglas» (inicio.reglas) separa las vidas nuevas de las guardadas antes: los eventos y las condiciones nuevas solo valen desde REGLAS,
 ## así un guardado viejo sortea lo mismo que ayer y se reproduce entero. No sabe nada del género de quien juega. Cifras en data › familia.
@@ -50,7 +50,7 @@ static func nombres(v: CarreraVida) -> Dictionary:
 		var p: Dictionary = fam.get(rol, {})
 		if p.is_empty() and rol == "pareja":
 			p = fam.get("ex", {})
-		out[rol] = String((persona(v, rol) if p.is_empty() else p)["nombre"])
+		out[rol] = String(_o(p, v, rol)["nombre"])
 	return out
 
 
@@ -61,8 +61,8 @@ static func edad_hijo(v: CarreraVida) -> int:
 
 
 static func cumple(v: CarreraVida, c: Dictionary) -> bool:
-	## Condición «hijo_edad_min» de un evento (vidas con las reglas de antes: no se mira, sortean lo mismo que siempre).
-	return reglas(v) < REGLAS or edad_hijo(v) >= int(c["hijo_edad_min"])
+	## Condiciones «hijo_edad_min» y «hijo_edad_max» de un evento (vidas con las reglas de antes: no se mira, sortean lo mismo que siempre).
+	return reglas(v) < REGLAS or (edad_hijo(v) >= int(c["hijo_edad_min"]) and edad_hijo(v) <= int(c.get("hijo_edad_max", edad_hijo(v))))
 
 
 static func al_decidir(v: CarreraVida, que: String, t: int) -> void:
@@ -80,6 +80,35 @@ static func al_decidir(v: CarreraVida, que: String, t: int) -> void:
 			f["pareja"] = {}
 		"padres_contigo", "padres_residencia":
 			f["padres"] = que.trim_prefix("padres_")
+		"al_dia":  # cumpliste en casa: tampoco quedan las ausencias
+			(v.st["flags"] as Array).erase("ausente")
+
+
+static func valida(f: Variant) -> bool:
+	## ¿`f` tiene la forma de st.familia? Una copia dañada se rehace desde «Tu historia» (CarreraMoneda.armar).
+	if not (f is Dictionary) or not ["", "contigo", "residencia"].has(f.get("padres")):
+		return false
+	for r in ["pareja", "hijo", "ex", "madre"]:
+		var p: Variant = f.get(r, {} if r == "madre" else null)
+		if not (p is Dictionary) or not ((p as Dictionary).is_empty() or (p.get("nombre") is String and p.get("fem") is bool)):
+			return false
+	var h: Dictionary = f["hijo"]
+	return h.is_empty() or h.get("t") is int or h.get("t") is float
+
+
+static func de_siempre(v: CarreraVida, t0: int) -> void:
+	## Gobernaste sin haber jugado la Carrera: al volver a tu vida sigue la familia que te esperaba en La Moneda (data › familia › de_siempre),
+	## y ya no puedes formarla de nuevo. Vidas guardadas antes de esta regla: nada, se reproducen igual. `t0`: semestre en que asumiste.
+	if reglas(v) < REGLAS:
+		return
+	var d: Dictionary = v.cat["familia"]["de_siempre"]
+	var f := estado_inicial()
+	for rol in d:
+		f[rol] = _limpia(d[rol])
+	f["hijo"]["t"] = t0 - int(d["hijo"]["edad"]) * int(v.cat["semestres_por_anio"])
+	v.st["familia"] = f
+	v.st["flags"].append("familia")
+	v.st["vistos"].append_array(["pareja", "hijo"])
 
 
 static func rehacer(v: CarreraVida) -> void:
@@ -106,13 +135,17 @@ static func herencia(v: CarreraVida) -> Dictionary:
 	if not (f["hijo"] as Dictionary).is_empty():
 		roles["hijo"] = _limpia(f["hijo"])
 		roles["hijo"]["edad"] = maxi(0, edad_hijo(v))
-	var con_madre := v.edad() <= int(c["madre_edad_max"])
+	var con_madre := v.edad() <= int(c["madre_edad_max" if String(f["padres"]) == "" else "madre_edad_max_cuidas"])
 	if con_madre:
-		roles["madre"] = _limpia(persona(v, "madre"))
+		roles["madre"] = _limpia(_o(f.get("madre", {}), v, "madre"))
 	if not roles.has("pareja"):
 		roles["amistad"] = _limpia(persona(v, "amistad"))
 	return {"roles": roles, "separado": not (f["ex"] as Dictionary).is_empty(), "padres": String(f["padres"]) if con_madre else "",
 		"tensa": 0 if not flags.has("familia") else (2 if flags.has("familia_tensa") else (1 if flags.has("ausente") else 0))}
+
+
+static func _o(p: Dictionary, v: CarreraVida, rol: String) -> Dictionary:
+	return persona(v, rol) if p.is_empty() else p
 
 
 static func _limpia(p: Dictionary) -> Dictionary:
