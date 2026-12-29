@@ -188,6 +188,8 @@ const TEXTOS := {
 	"empresa_obra_en_curso": "Ya hay una modernización en marcha en esta empresa: espera a que termine.",
 	"empresa_tope": "La empresa ya llegó al límite de esa decisión: elige otra mejora.",
 	"empresa_sin_capital": "Una ley de empresas cuesta capital político: espera a recuperarlo o usa otra decisión.",
+	"rebaja_sin_aporte": "Lo que ganan tus empresas todavía no alcanza para pagar esta rebaja: hazlas rendir más primero.",
+	"rebaja_espera": "El Congreso acaba de votar un cambio de impuestos: espera unas semanas antes de pedir otro.",
 	"empresa_ya_creada": "Ya creaste una empresa en ese sector: elige otro sector.",
 	"cola_llena": "Esa empresa ya tiene la fila de decisiones llena: espera a que se ejecute alguna o quita una.",
 	"empresa_ya_existe": "Esa empresa del Estado ya existe: elige otra carta o mejórala desde Empresas.",

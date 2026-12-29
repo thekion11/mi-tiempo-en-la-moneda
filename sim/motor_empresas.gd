@@ -18,6 +18,7 @@ var _ref: WeakRef
 var _azar := RandomNumberGenerator.new()
 var prop: EmpresasPropiedad  # crear, privatizar, cerrar, modelo y retiro anual (V3-09, V3-10, P07-09)
 var epi: EmpresasEpisodios  # huelgas y escándalos con decisión, empleo regional (r12, §R12-EMP)
+var rebaja: RebajaEmpresas  # bajar impuestos con lo que ganan (registro, entrada 31)
 var m: MotorTurno:
 	get:
 		return _ref.get_ref() as MotorTurno
@@ -27,6 +28,7 @@ func _init(p_motor: MotorTurno) -> void:
 	_ref = weakref(p_motor)
 	prop = EmpresasPropiedad.new(p_motor)
 	epi = EmpresasEpisodios.new(p_motor)
+	rebaja = RebajaEmpresas.new(p_motor)
 
 
 var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se reemplazan durante la partida; solo se ajustan en su lugar)
@@ -138,6 +140,7 @@ func amanecer() -> void:
 	if _m.estado.turno_actual % int(c["cada_semanas"]) != 0:
 		return
 	prop.periodo()
+	rebaja.periodo(float(c["cada_semanas"]) / float(c["semanas_por_anio"]))
 	var d := float(aporte_anual()["total"]) * float(c["cada_semanas"]) / float(c["semanas_por_anio"])
 	d += _periodo_acciones()
 	if not is_zero_approx(d):
@@ -202,6 +205,8 @@ func verificar(accion: String, id: String, b: String) -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	if accion in EmpresasPropiedad.ACCIONES:
 		return prop.verificar(accion, id, b)
+	if accion in RebajaEmpresas.ACCIONES:
+		return rebaja.verificar(accion, id)
 	if accion == "episodio":
 		return epi.verificar(id, b) if _m.estado.etapa == "gobierno" else {"ok": false, "razon": "empresa_sin_gobierno"}
 	var a := _acc()
@@ -257,6 +262,8 @@ func reproducir(ent: Dictionary) -> void:
 
 
 func _ejecutar(accion: String, id: String, b: String) -> String:
+	if accion in RebajaEmpresas.ACCIONES:
+		return rebaja.aplicar(accion, id)
 	if accion == "episodio":
 		return epi.resolver(id, b)
 	if accion in EmpresasPropiedad.ACCIONES:
@@ -370,6 +377,14 @@ func costo(accion: String, id: String) -> float:
 	if a.has("costo_creciente"):
 		c *= 1.0 + float(a["costo_creciente"]) * float(int(estado_de(id)["exp"]))
 	return c
+
+
+func rinde(accion: String, id: String) -> Dictionary:
+	## Lo que esa inversión le suma al resultado anual y en cuántos años se paga: {anual, anios} (anios INF si no suma nada). Una empresa
+	## chica rinde poco aunque suba el mismo porcentaje.
+	var cap := float(estado_de(id)["cap"])
+	var anual := absf(float(buscar(id).get("resultado_anual_ilustrativo", 0.0))) * (_crecer(cap, float(_acc()[accion].get("capacidad", 0.0))) - cap)
+	return {"anual": anual, "anios": costo(accion, id) / anual if anual > 0.0 else INF}
 
 
 func _guardar(id: String, s: Dictionary) -> void:
