@@ -153,8 +153,9 @@ func _partir(regs: Array, semanas: int) -> void:
 
 
 static func _nombres(_m: MotorTurno, regs: Array) -> String:
-	## Las regiones de la gira por su nombre, separadas por coma: el titular corto que lee la prensa (HechosPrensa, «prensa» y «ref»).
-	return ", ".join(regs.map(func(r: Variant) -> String: return Bancadas.nombre_region(_m, String(r))))
+	## Las regiones de la gira por su nombre: el titular corto que lee la prensa (HechosPrensa, «prensa» y «ref»). Varias van separadas por
+	## «|» (una región puede llevar «y» en el nombre, «Arica y Parinacota»): TextosPrensa.ref las une al mostrarlas, «A, B y C» o «A, B and C».
+	return TextosPrensa.SEP_LISTA.join(regs.map(func(r: Variant) -> String: return Bancadas.nombre_region(_m, String(r))))
 
 
 func _semana(_m: MotorTurno, act: Dictionary) -> void:

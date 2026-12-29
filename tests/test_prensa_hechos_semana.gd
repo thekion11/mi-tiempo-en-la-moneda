@@ -34,13 +34,22 @@ func _textos(datos: Dictionary) -> void:
 		for tipo in NUEVOS:
 			for tono in ["favorable", "neutral", "hostil"]:
 				for h in range(6):
-					var ref := "@tema_salud" if tipo.begins_with("foco") else ("@noche_filtra" if tipo == "noche" else ("Biobío, Ñuble" if tipo.begins_with("gira") else "Ana Rivas Toro"))
+					var ref := "@tema_salud" if tipo.begins_with("foco") else ("@noche_filtra" if tipo == "noche" else ("Biobío|Arica y Parinacota|Ñuble" if tipo.begins_with("gira") else "Ana Rivas Toro"))
 					var s := TextosPrensa.titular({"tipo": tipo, "tono": tono, "ref": ref, "cifra": 0.0, "h": h}, String(md["estilo"]))
 					var ini := s.trim_prefix("¡").left(1)
 					_check(s != "" and not "{" in s and ini == ini.to_upper(), "titular bien armado: %s" % s)
 					_check(not "@" in s, "la referencia se cambia por su texto: %s" % s)
 					vistos[s] = true
 	print("titulares distintos armados para los tipos nuevos: %d" % vistos.size())
+	# Las regiones de una gira se unen con «y» antes de la última (también si una lleva «y» en el nombre), y con «and» en inglés.
+	_check(TextosPrensa.ref("Biobío|Arica y Parinacota|Ñuble") == "Biobío, Arica y Parinacota y Ñuble", "lista de regiones: %s" % TextosPrensa.ref("Biobío|Arica y Parinacota|Ñuble"))
+	_check(TextosPrensa.ref("Biobío|Ñuble") == "Biobío y Ñuble" and TextosPrensa.ref("Ñuble") == "Ñuble", "dos regiones y una sola")
+	_check(not "|" in TextosPrensa.titular({"tipo": "gira", "tono": "neutral", "ref": "Biobío|Ñuble", "cifra": 0.0, "h": 0}, "sobrio"), "el titular no muestra el separador")
+	var loc := TranslationServer.get_locale()
+	TranslationServer.set_locale("en")
+	_check(TextosPrensa.ref("Biobío|Maule|Ñuble") == "Biobío, Maule and Ñuble", "en inglés: %s" % TextosPrensa.ref("Biobío|Maule|Ñuble"))
+	_check(Idioma.ref("Biobío|Ñuble") == "Biobío and Ñuble", "Idioma.ref en inglés: %s" % Idioma.ref("Biobío|Ñuble"))
+	TranslationServer.set_locale(loc)
 
 
 func _semana(m: MotorTurno) -> void:
@@ -92,6 +101,7 @@ func _init() -> void:
 	for ed in g["eds"]:
 		for h in ed["hechos"]:
 			_check(String(h["tipo"]) != "noche" or String(h["ref"]) == "@noche_filtra", "una secuela sin efecto público no es noticia")
+			_check(not String(h["tipo"]).begins_with("gira") or not ", " in String(h["ref"]), "la gira guarda sus regiones como lista: %s" % h["ref"])
 	Nativo.forzar_gdscript = false  # si no, disponible() responde que no hay núcleo C++
 	if Nativo.disponible("NucleoPrensa"):
 		var n := _jugar(datos, false)
