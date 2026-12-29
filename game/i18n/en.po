@@ -6138,7 +6138,7 @@ msgstr "Order: name"
 
 #: game/componentes/riel_regiones.gd:22
 msgid "Orden: norte a sur"
-msgstr "Order: north to south"
+msgstr "Order: north-south"
 
 #: game/componentes/riel_regiones.gd:44
 msgid "Toca para cambiar el orden: norte a sur, por aprobación o por nombre"
@@ -22582,3 +22582,72 @@ msgstr "You have no allies to settle it with: withdraw it quietly or explain it.
 
 msgid "Podrás retirarlo desde la próxima semana."
 msgstr "You can withdraw it from next week."
+
+msgid "%s en el país"
+msgstr "%s nationwide"
+
+msgid "%d de %d contigo"
+msgstr "%d of %d with you"
+
+msgid "%d de %d regiones contigo"
+msgstr "%d of %d regions with you"
+
+msgid "%d de %d de tu sector"
+msgstr "%d of %d from your side"
+
+msgid "Alcaldes"
+msgstr "Mayors"
+
+msgid "Gobernadores"
+msgstr "Governors"
+
+msgid "En construcción"
+msgstr "Under construction"
+
+msgid "Terminadas"
+msgstr "Finished"
+
+msgid "Sin obras"
+msgstr "No works"
+
+msgid "Contigo"
+msgstr "With you"
+
+msgid "Ni contigo ni en contra"
+msgstr "Neither with nor against you"
+
+msgid "La mayoría es de tu sector"
+msgstr "Mostly your side"
+
+msgid "Parejo"
+msgstr "Even"
+
+msgid "La mayoría es opositora"
+msgstr "Mostly opposition"
+
+msgid "EL MAPA"
+msgstr "THE MAP"
+
+msgid "¿Qué quieres ver?"
+msgstr "What do you want to see?"
+
+msgid "Volver al mapa"
+msgstr "Back to the map"
+
+msgid "Cuánto te apoya cada región."
+msgstr "How much each region backs you."
+
+msgid "Dónde construyes y dónde falta."
+msgstr "Where you are building and where you are not."
+
+msgid "Con qué alcaldías cuentas."
+msgstr "Which town halls you can count on."
+
+msgid "Quién te ayuda y quién te frena las obras."
+msgstr "Who speeds up your works and who slows them down."
+
+msgid "Orden: de más a menos"
+msgstr "Order: most to least"
+
+msgid "Qué se pinta en el mapa: aprobación, obras, alcaldes o gobernadores"
+msgstr "What the map shows: approval, works, mayors or governors"

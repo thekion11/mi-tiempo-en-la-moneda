@@ -3011,3 +3011,11 @@ Quinta de las cinco ideas de metro que eligió el dueño («Prepara las cinco»,
 - **Aliados:** baja la satisfacción de quienes piden esa área y sube la de quienes la rechazan; la bancada que lo trababa en la comisión también lo agradece.
 - **Aviso:** si un proyecto que se vota esta semana tiene menos de 35 %, la asistente lo dice y el botón se pinta en oro.
 - El capital que vuelve sale de lo que pagaste en urgencias, así que retirar nunca da más de lo que pusiste, y presentar y retirar en ciclo tampoco deja aliados más contentos. Retirar una versión reducida no borra la espera del último rechazo. Los bots no lo usan: el equilibrio medido no cambia. `sim/retiro_ley.gd`, `game/componentes/panel_retiro.gd` y `tests/test_retiro_ley.gd`.
+
+## Pintar el mapa por obras, alcaldes o gobernadores (29-dic-2026)
+
+- **Pedido:** entrada 36 del registro de pendientes (antes, el punto 127 de la prueba del 3-dic, que esperaba la decisión del dueño). Mario, 29-dic: «esas 68 tambien agregalas».
+- Un botón junto al orden del riel abre cuatro cartas, cada una con Chile ya pintado y su cifra. Se comparan antes de elegir; tocar una la deja puesta en el mapa grande y el riel muestra su número y su leyenda. Se recuerda mientras la app está abierta y solo existe gobernando: en campaña el mapa vuelve a la aprobación.
+- **Obras:** dorado si hay alguna en construcción, verde si ya terminaste alguna, apagado si no hay ninguna.
+- **Gobernadores:** su relación contigo, la misma que acelera o frena las obras de su región. **Alcaldes:** el trato promedio de sus alcaldías; después de las municipales de tu gobierno, cuántas ganó tu sector.
+- Todo es lectura de lo que ya existía (`VozRegional`, `MotorIntermedias`, obras del estado): no cambia ninguna cifra del juego. En épocas sin autoridades regionales quedan solo aprobación y obras. `game/componentes/capas_pintura.gd`, `game/componentes/selector_capas.gd` y `tests/test_capas_mapa_pintura.gd`.

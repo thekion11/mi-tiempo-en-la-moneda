@@ -14,6 +14,7 @@ var _mallas: Dictionary = {}  # id -> ArrayMesh pretriangulada
 var _banda_y: Dictionary = {}  # id -> Vector2(y_min, y_max)
 var _ancho_rel: float = 0.2
 var valores: Dictionary = {}
+var colores: Dictionary = {}  # id -> Color: otra capa sobre la aprobación (CapasPintura: obras, alcaldes o gobernadores); vacío, manda `valores`
 var atenuadas: Dictionary = {}  # id -> true: región que no está en juego (segunda votación de gobernadores), en tono apagado
 var seleccion: String = "":
 	set(v):
@@ -220,7 +221,7 @@ func _pintar_base(ci: CanvasItem, base: Transform2D, cam: Transform2D) -> void:
 		ci.draw_multiline(olas, Color(0.55, 0.78, 1.0, 0.10), 1.2)
 	ci.draw_set_transform_matrix(base * cam)
 	for id in _piezas.keys():
-		var col := Tema.color_aprobacion(float(valores.get(id, 50.0)))
+		var col := MapaDecor.color_region(self, id)
 		if atenuadas.has(id):
 			col = col.lerp(Color("#274A66"), 0.72)
 		if id == seleccion:
@@ -276,7 +277,7 @@ func _base_en_cache() -> void:
 		_textura_base = UrbanoCache.new()
 		add_child(_textura_base)
 	var s := clampf(get_viewport().get_final_transform().get_scale().x, 1.0, 4.0)  # escala real de la pantalla: nítido en el teléfono
-	var clave := "%d|%s|%.3f|%.3f|%s|%s|%.2f|%.3f|%s|%s|%s" % [hash(valores), seleccion, estirar_x, x_centro_rel, ciudades_visibles, _relieve != null, s, _zoom.zoom, _zoom.pan.round(), invierno, zonas_rotulos]
+	var clave := "%d|%s|%.3f|%.3f|%s|%s|%.2f|%.3f|%s|%s|%s" % [hash([valores, colores]), seleccion, estirar_x, x_centro_rel, ciudades_visibles, _relieve != null, s, _zoom.zoom, _zoom.pan.round(), invierno, zonas_rotulos]
 	var vista := _zoom.vista()  # la caché se repinta solo cuando cambian el zoom o el encuadre
 	_vista_cache = vista
 	_textura_base.pintar = func(ci: CanvasItem) -> void: _pintar_base(ci, Transform2D(0.0, Vector2(s, s), 0.0, Vector2.ZERO), vista)

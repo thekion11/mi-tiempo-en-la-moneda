@@ -162,6 +162,10 @@ func _trazar(ci: CanvasItem, tam: Vector2, desde: Vector2 = Vector2.ZERO) -> voi
 			ci.draw_polyline(pl, color, w, true)
 			ci.draw_line(P.call(9, 4), P.call(9, 18), color, w, true)
 			ci.draw_line(P.call(15, 6), P.call(15, 20), color, w, true)
+		"layers":  # capas del mapa: tres hojas apiladas
+			for y in [0.0, 5.0, 10.0]:
+				var hoja := PackedVector2Array([P.call(3, 8.0 + y), P.call(12, 3.0 + y), P.call(21, 8.0 + y), P.call(12, 13.0 + y), P.call(3, 8.0 + y)])
+				ci.draw_polyline(hoja if y == 0.0 else PackedVector2Array([hoja[0], hoja[3], hoja[2]]), color, w, true)
 		"bars":
 			ci.draw_line(P.call(4, 20), P.call(20, 20), color, w, true)
 			for x in [6.0, 10.0, 14.0, 18.0]:

@@ -6,6 +6,7 @@ extends ScrollContainer
 
 signal elegida(id: String)
 signal detalle(id: String)
+signal cambiar_capa
 
 var _botones: Dictionary = {}  # id -> Button
 var _valores: Dictionary = {}  # id -> Label del porcentaje
@@ -24,6 +25,9 @@ static var orden := "norte_sur"  # #19 (dueño, 9-dic-2026): norte-sur por defec
 
 
 var huella: Dictionary = {}  # §R13: región -> puntos de voto que tu campaña ya dejó ahí (CampanaDecisiones.regional); vacío fuera de campaña
+var capa: Dictionary = {}  # otra capa en vez de la aprobación (CapasPintura.datos): cifras, colores y leyenda; {} es la aprobación
+var boton_capa: Button  # elige qué se pinta en el mapa (SelectorCapas)
+var _leyenda: VBoxContainer
 var _huellas: Dictionary = {}  # id -> Label con «▲ +1,2» (la huella de campaña de la región)
 
 
@@ -42,12 +46,38 @@ func construir(regiones: Array) -> void:
 	cabecera.add_theme_color_override("font_color", Tema.ORO)
 	cabecera.add_theme_color_override("font_hover_color", Tema.ORO)
 	cabecera.add_theme_color_override("font_pressed_color", Tema.ORO)
+	var caja_orden := Tema.caja(Color(0.04, 0.13, 0.21, 0.92), 12, Color("#2B5D86"), 1)
+	caja_orden.content_margin_left = 4.0  # comparte la fila con el botón de capas
+	caja_orden.content_margin_right = 4.0
 	for e in ["normal", "hover", "pressed"]:
-		cabecera.add_theme_stylebox_override(e, Tema.caja(Color(0.04, 0.13, 0.21, 0.92), 12, Color("#2B5D86"), 1))
+		cabecera.add_theme_stylebox_override(e, caja_orden)
 	cabecera.add_theme_stylebox_override("focus", Tema.foco())  # ronda 6: foco de teclado visible en escritorio
 	cabecera.tooltip_text = "Toca para cambiar el orden: norte a sur, por aprobación o por nombre"
 	cabecera.pressed.connect(alternar_orden)
-	col.add_child(cabecera)
+	cabecera.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cabecera.clip_text = true
+	var arriba := HBoxContainer.new()
+	arriba.add_theme_constant_override("separation", 6)
+	arriba.add_child(cabecera)
+	boton_capa = Button.new()
+	boton_capa.name = "CapaMapa"
+	boton_capa.custom_minimum_size = Vector2(48.0, Tema.TACTIL)
+	boton_capa.tooltip_text = "Qué se pinta en el mapa: aprobación, obras, alcaldes o gobernadores"
+	boton_capa.accessibility_name = boton_capa.tooltip_text
+	boton_capa.add_theme_stylebox_override("focus", Tema.foco())
+	var ic := Icono.crear("layers", Tema.ORO, 22.0)
+	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var centro := CenterContainer.new()
+	centro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	centro.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	centro.add_child(ic)
+	boton_capa.add_child(centro)
+	boton_capa.pressed.connect(func() -> void: cambiar_capa.emit())
+	arriba.add_child(boton_capa)
+	col.add_child(arriba)
+	_leyenda = FilasUI.col(1)
+	_leyenda.name = "LeyendaCapa"
+	col.add_child(_leyenda)
 	for r in regiones:
 		var id := String(r["id"])
 		_norte_sur.append(id)
@@ -96,8 +126,9 @@ func pintar(aprobacion: Dictionary, seleccion: String) -> void:
 	## Porcentaje y color de cada región; la elegida con borde dorado y siempre a la vista en el riel.
 	var cambio := seleccion != _seleccion
 	_seleccion = seleccion
-	_aprob = aprobacion.duplicate()
+	_aprob = (capa["valores"] if not capa.is_empty() else aprobacion).duplicate()
 	_ordenar()
+	_pintar_leyenda()
 	for id in _botones.keys():
 		var v := float(aprobacion.get(id, 0.0))
 		var antes: float = _previos.get(id, v)
@@ -108,13 +139,17 @@ func pintar(aprobacion: Dictionary, seleccion: String) -> void:
 			flecha.color = Tema.bien() if v > antes else FilasUI.ROJO_TEXTO
 			flecha.visible = true
 			flecha.queue_redraw()
-			if Movimiento.activo():
+			if Movimiento.activo() and capa.is_empty():
 				Movimiento.contar(_valores[id], v, func(x: float) -> String: return Tema.pct(x), antes)
 			else:
 				(_valores[id] as Label).text = Tema.pct(v)
 		else:
 			(_valores[id] as Label).text = Tema.pct(v)
 		(_valores[id] as Label).add_theme_color_override("font_color", Tema.color_aprobacion(v + 12.0))
+		if not capa.is_empty():
+			(_flechas[id] as Icono).visible = false
+			(_valores[id] as Label).text = String(capa["textos"].get(id, ""))
+			(_valores[id] as Label).add_theme_color_override("font_color", capa["colores"].get(id, Tema.TEXTO) if capa["colores"].get(id) != CapasPintura.SIN_DATO else Tema.TEXTO_SUAVE)
 		var h := float(huella.get(id, 0.0))  # §R13: dónde ya dejaste huella de campaña (dorado: suma; gris: resta)
 		(_huellas[id] as Label).visible = absf(h) >= 0.05
 		(_huellas[id] as Label).text = Tema.dec_signo(h)
@@ -126,6 +161,29 @@ func pintar(aprobacion: Dictionary, seleccion: String) -> void:
 			(_botones[id] as Button).add_theme_stylebox_override(e, caja)
 	if cambio and _botones.has(seleccion):
 		ensure_control_visible.call_deferred(_botones[seleccion])
+
+
+func _pintar_leyenda() -> void:
+	## Qué significa cada color cuando el mapa no muestra la aprobación.
+	for h in _leyenda.get_children():
+		_leyenda.remove_child(h)
+		h.queue_free()
+	_leyenda.visible = not capa.is_empty()
+	var borde := Tema.caja(Color(0.04, 0.13, 0.21, 0.92) if capa.is_empty() else Tema.PANEL, 12, Color("#2B5D86") if capa.is_empty() else Tema.ORO, 1 if capa.is_empty() else 2)
+	for e in ["normal", "hover", "pressed"]:
+		boton_capa.add_theme_stylebox_override(e, borde)
+	for par: Array in capa.get("leyenda", []):
+		var fila := HBoxContainer.new()
+		fila.add_theme_constant_override("separation", 6)
+		var punto := ColorRect.new()
+		punto.color = par[0]
+		punto.custom_minimum_size = Vector2(10.0, 10.0)
+		punto.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		fila.add_child(punto)
+		var t := Tema.etiqueta(String(par[1]), 10, Tema.TEXTO)
+		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		fila.add_child(t)
+		_leyenda.add_child(fila)
 
 
 func boton(id: String) -> Control:
@@ -166,8 +224,8 @@ func orden_visible() -> Array[String]:
 func _ordenar() -> void:
 	if _col == null:
 		return
-	cabecera.text = tr(String(TEXTO_ORDEN.get(orden, TEXTO_ORDEN["norte_sur"])))
-	var i := 1  # la cabecera va siempre primero
+	cabecera.text = tr("Orden: de más a menos" if orden == "aprobacion" and not capa.is_empty() else String(TEXTO_ORDEN.get(orden, TEXTO_ORDEN["norte_sur"])))
+	var i := 2  # la cabecera y la leyenda van siempre primero
 	for id in ordenar_ids(_norte_sur, orden, _aprob, _nombres):
 		_col.move_child(_botones[id], i)
 		i += 1
