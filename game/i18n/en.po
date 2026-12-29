@@ -8144,8 +8144,8 @@ msgid "al "
 msgstr "to the "
 
 #: game/pantallas/overlays_dia.gd:112
-msgid "El proyecto cae en %s y no llega %s: pierdes capital político."
-msgstr "The bill falls in %s and doesn't reach %s: you lose political capital."
+msgid "El proyecto cae %s y no llega %s: pierdes capital político."
+msgstr "The bill falls %s and doesn't go %s: you lose political capital."
 
 #: game/pantallas/overlays_dia.gd:114
 msgid "Aprobado %s, pero rechazado %s: el proyecto muere y pierdes capital político."
@@ -18593,6 +18593,21 @@ msgstr "Scenario parties. Tap one to see what it offers and what it asks."
 msgid "Partidos ficticios, con cifras ilustrativas. Toca uno para ver qué ofrece y qué pide."
 msgstr "Fictional parties, with illustrative figures. Tap one to see what it offers and what it asks."
 
+msgid "Mapa de Chile: quién gana en cada región"
+msgstr "Map of Chile: who wins in each region"
+
+msgid "Mapa del Chile que dejaste"
+msgstr "Map of the Chile you left"
+
+msgid "Votación: %d acusan, %d se abstiene y %d están con el gobierno, de %d"
+msgstr "Vote: %d for impeachment, %d abstaining and %d with the government, out of %d"
+
+msgid "Votación: %d acusan, %d se abstienen y %d están con el gobierno, de %d"
+msgstr "Vote: %d for impeachment, %d abstaining and %d with the government, out of %d"
+
+msgid "Votación: %d a favor, %d abstención y %d en contra, de %d"
+msgstr "Vote: %d in favor, %d abstention and %d against, out of %d"
+
 msgid "Votación: %d a favor, %d abstenciones y %d en contra, de %d"
 msgstr "Vote: %d in favor, %d abstentions and %d against, out of %d"
 
@@ -25239,6 +25254,45 @@ msgstr "You just left it: wait a few weeks before asking for it back."
 
 msgid "Toca un país para ver la relación. Alfiler: gestión; «!» o dorado: tensión; punteado: exportaciones, rojo si se suspenden."
 msgstr "Tap a country to see the relationship. Pin: dealings; «!» or gold: tension; dotted: exports, red if suspended."
+
+msgid "Votaciones en una sola página"
+msgstr "Votes on a single page"
+
+msgid "Ver las dos cámaras juntas"
+msgstr "See both chambers together"
+
+msgid "Ver las cámaras de a una"
+msgstr "See the chambers one at a time"
+
+msgid "Anillo dorado: los asientos del oficialismo"
+msgstr "Gold ring: the government's seats"
+
+msgid "Requiere %d"
+msgstr "Needs %d"
+
+msgid " · sobran %d"
+msgstr " · %d to spare"
+
+msgid "%d a favor, %d en contra"
+msgstr "%d in favor, %d against"
+
+msgid ", una abstención"
+msgstr ", 1 abstention"
+
+msgid ", %d abstenciones"
+msgstr ", %d abstentions"
+
+msgid "Votación en curso"
+msgstr "Vote in progress"
+
+msgid "El proyecto no llegó %s"
+msgstr "The bill never went %s"
+
+msgid "Toca aquí para ir a otra parte de Chile"
+msgstr "Tap here to go to another part of Chile"
+
+msgid "Chile completo: toca para ir a otra parte del mapa"
+msgstr "All of Chile: tap to go to another part of the map"
 
 msgid "EE. UU."
 msgstr "U.S."

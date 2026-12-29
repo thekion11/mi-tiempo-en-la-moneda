@@ -20,6 +20,7 @@ static var daltonico: bool = false  # escala de aprobación azul-naranja (Okabe-
 static var musica: bool = musica_por_defecto(OS.get_name())  # música ambiente por etapa (Musica); en Android parte apagada
 static var avisos_largos: bool = false  # los avisos breves (Toast) duran el doble (#219)
 static var rapidas: bool = false  # animaciones rápidas: el telón y el noticiero entre semanas corren al doble de velocidad (dueño, 8-dic-2026: «solo las de animaciones rapidas»)
+static var votos_juntos: bool = false  # las dos cámaras de una ley en una sola página (VotacionJunta)
 static var reducir: bool = false  # reducir movimiento: sin temblores, golpes de cámara, destellos ni partículas
 static var reducir_elegido: bool = false  # el jugador tocó «Reducir movimiento»: desde ahí manda su elección y no la del sistema
 static var mostrar_todo: bool = false  # tutorial progresivo apagado: todas las pestañas desde la semana 1 (§DV)
@@ -97,6 +98,7 @@ static func cargar() -> void:
 		reducir = bool(d.get("reducir", false)) or (not reducir_elegido and reducir_del_sistema())
 		avisos_largos = bool(d.get("avisos_largos", false))
 		rapidas = bool(d.get("rapidas", false))
+		votos_juntos = bool(d.get("votos_juntos", false))
 		mostrar_todo = bool(d.get("mostrar_todo", false))
 		modo_simple = bool(d.get("modo_simple", false))
 		metricas = bool(d.get("metricas", false))
@@ -123,7 +125,7 @@ static func aplicar_ahorro() -> void:
 static func guardar() -> void:
 	var f := FileAccess.open(RUTA, FileAccess.WRITE)
 	if f != null:
-		f.store_string(JSON.stringify({"sonido": sonido, "vibracion": vibracion, "animaciones": animaciones, "texto_grande": texto_grande, "daltonico": daltonico, "musica": musica, "reducir": reducir, "reducir_elegido": reducir_elegido, "avisos_largos": avisos_largos, "rapidas": rapidas, "mostrar_todo": mostrar_todo, "modo_simple": modo_simple, "metricas": metricas, "compartir_estadisticas": compartir_estadisticas, "asistente": asistente, "voces": voces, "musica_ofrecida": musica_ofrecida, "voces_en": voces_en,
+		f.store_string(JSON.stringify({"sonido": sonido, "vibracion": vibracion, "animaciones": animaciones, "texto_grande": texto_grande, "daltonico": daltonico, "musica": musica, "reducir": reducir, "reducir_elegido": reducir_elegido, "avisos_largos": avisos_largos, "rapidas": rapidas, "votos_juntos": votos_juntos, "mostrar_todo": mostrar_todo, "modo_simple": modo_simple, "metricas": metricas, "compartir_estadisticas": compartir_estadisticas, "asistente": asistente, "voces": voces, "musica_ofrecida": musica_ofrecida, "voces_en": voces_en,
 			"tamano_letra": tamano_letra, "dislexia": dislexia, "ahorro": ahorro, "ranura": ranura, "idioma": idioma}))
 
 
@@ -144,6 +146,7 @@ static func leer(clave: String) -> bool:
 		"reducir": return reducir
 		"avisos_largos": return avisos_largos
 		"rapidas": return rapidas
+		"votos_juntos": return votos_juntos
 		"mostrar_todo": return mostrar_todo
 		"modo_simple": return modo_simple
 		"metricas": return metricas
@@ -172,6 +175,7 @@ static func poner(clave: String, valor: bool) -> void:
 			reducir_elegido = true
 		"avisos_largos": avisos_largos = valor
 		"rapidas": rapidas = valor
+		"votos_juntos": votos_juntos = valor
 		"mostrar_todo": mostrar_todo = valor
 		"modo_simple": modo_simple = valor
 		"metricas": metricas = valor
