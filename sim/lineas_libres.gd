@@ -375,7 +375,8 @@ func _aplicar(p: Dictionary, a: Dictionary, nombres: Dictionary) -> Dictionary:
 		extra["km"] = a["km"]
 		extra["desde"] = p["desde"]
 		extra["estaciones"] = (ln["ampliaciones"][0]["nombres_estaciones"] as Array).duplicate()
-	_m.obras.iniciar(e, String(c["textos"]["ampliacion"] if amplia else mo["obra"]).format({"linea": ln["nombre"]}), dias, String(c["region"]), "", [{"ind": "aprobacion", "delta": a["aprobacion"]}], extra)
+	var obra := _m.obras.iniciar(e, String(c["textos"]["ampliacion"] if amplia else mo["obra"]).format({"linea": ln["nombre"]}), dias, String(c["region"]), "", [{"ind": "aprobacion", "delta": a["aprobacion"]}], extra)
+	InstitucionesNuevas.al_aprobar_linea(_m, _m.mod.nom, obra)
 	e.registrar_accion("linea_libre", {"linea": id, "modo": p["modo"], "km": a["km"], "costo": a["costo"], "ampliacion": amplia})
 	return {"ok": true, "razon": "", "linea": id, "dias": dias, "costo": int(c["costo_mov"]), "estudio": a}
 

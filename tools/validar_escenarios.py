@@ -29,6 +29,7 @@ NO_ESCENARIOS = {"reglas.json", "logros.json", "medidas.json"}  # archivos de da
 INICIOS = {"campana", "gobierno"}
 CAMPOS = {"nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"}
 TEXTOS = {"nombre", "alias_bloque", "lider_nombre"}
+LISTAS = ("categorias_pedidas", "categorias_rechazadas", "ministerios_pedidos")  # Escenario.LISTAS: lo que pide y rechaza (épocas: cada bando lo suyo)
 SIN_MILITANCIA = "independiente"
 # Eventos propios del escenario (sim/escenario_eventos.gd › EscenarioEventos): mismas claves, prefijo, patrones y etapas.
 PREFIJO_EVENTO = "esc_"
@@ -192,10 +193,20 @@ def _texto(t, maximo: int, reglas: dict, obligatorio: bool = True) -> str:
     return ""
 
 
-def _campos(c: dict, quien: str, reglas: dict, regiones: set, hc: dict, extra: set, err: list) -> None:
+def ids_listas(coalicion: list, ministros: list) -> dict:
+    """Ids válidos de cada una de LISTAS (Escenario.ids_lista): cargos de data/ministros.json, o categorías de las cartas y de los partidos."""
+    cats = {c.get("categoria", "") for c in catalogo_juego()["cartas"]} | {x for p in coalicion for x in p["categorias_pedidas"] + p["categorias_rechazadas"]}
+    cats.discard("")
+    return {"categorias_pedidas": cats, "categorias_rechazadas": cats, "ministerios_pedidos": {m.get("ministerio", m["id"]) for m in ministros}}
+
+
+def _campos(c: dict, quien: str, reglas: dict, regiones: set, hc: dict, extra: set, err: list, listas: dict = None) -> None:
     for k, v in c.items():
-        if k not in CAMPOS and k not in extra:
+        if k not in CAMPOS and k not in extra and k not in LISTAS:
             err.append(f"{quien}: campo desconocido «{k}»")
+        elif k in LISTAS:
+            if not isinstance(v, list) or any(not isinstance(x, str) or x not in (listas or {}).get(k, set()) or v.count(x) > 1 for x in v):
+                err.append(f"{quien}: «{k}» lleva ids del juego sin repetir")
         elif k in TEXTOS:
             m = _texto(v, reglas["max_alias" if k == "lider_nombre" else "max_nombre"], reglas)
             if m:
@@ -286,6 +297,7 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
     if err:
         return err
     orig = {p["id"]: p for p in coalicion}
+    listas = ids_listas(coalicion, ministros) if any(k in LISTAS for c in [*ps.get("cambiar", {}).values(), *ps.get("agregar", [])] if isinstance(c, dict) for k in c) else {}
     quitar = ps.get("quitar", [])
     if any(not isinstance(q, str) for q in quitar):
         return ["«quitar» debe ser una lista de ids"]
@@ -300,7 +312,7 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
         if not isinstance(cambio, dict):
             err.append(f"partido «{pid}»: debe ser un objeto")
             continue
-        _campos(cambio, f"partido «{pid}»", reglas, regiones, hc, set(), err)
+        _campos(cambio, f"partido «{pid}»", reglas, regiones, hc, set(), err, listas)
         q.update({k: v for k, v in cambio.items() if k not in ("ideologia", "lider_nombre")})
         final[pid] = q
     err += [f"no se puede cambiar «{k}»" for k in ps.get("cambiar", {}) if k not in orig or k in quitar]
@@ -315,7 +327,7 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
             err.append(f"«{pid}» debe basarse en un partido existente")
         if not isinstance(a.get("nombre"), str) or not isinstance(a.get("sigla"), str):
             err.append(f"«{pid}» necesita nombre y sigla")
-        _campos(a, f"partido «{pid}»", reglas, regiones, hc, {"id", "basado_en"}, err)
+        _campos(a, f"partido «{pid}»", reglas, regiones, hc, {"id", "basado_en"}, err, listas)
         base = orig.get(a.get("basado_en")) if isinstance(a.get("basado_en"), str) else None
         q = dict(base or {}, escanos_senado=0, escanos_camara=0)
         q.update(a)
@@ -371,6 +383,17 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
     return err
 
 
+def autoprueba_listas(base: dict, args: tuple) -> list:
+    """Listas de lo que pide y rechaza un partido (como tests/test_bandos_exigencias.gd): ids del juego, sin repetir, en una lista."""
+    pid = args[1][0]["id"]
+    fallos = []
+    for val, ok in ((["tema_fantasma"], False), (["economia", "economia"], False), ("economia", False), ([7], False), (["obras"], True), ([], True)):
+        e = dict(base, partidos={"cambiar": {pid: {"categorias_pedidas": val, "categorias_rechazadas": [], "ministerios_pedidos": ["min_obras"]}}})
+        if bool(validar(e, *args)) == ok:
+            fallos.append(f"autoprueba de listas: {val!r} {'se rechaza' if ok else 'no se rechaza'}")
+    return fallos
+
+
 def main() -> int:
     reglas = json.loads((DATA / "escenarios" / "reglas.json").read_text(encoding="utf-8"))
     coalicion = json.loads((DATA / "coalicion.json").read_text(encoding="utf-8"))
@@ -393,7 +416,7 @@ def main() -> int:
     args = (reglas, coalicion, ministros, regiones, hc, leyes, juego)
     for x in prueba_esc.autoprueba(validar, DATA, reglas, coalicion, ministros, regiones, leyes, juego) + autoprueba_modos(validar, base, args) + catalogo.autoprueba(validar, base, args) \
             + cartas_esc.autoprueba(validar, base, args) + congreso.autoprueba(validar, base, args) + economia_esc.autoprueba(validar, base, args) + legitimidad_esc.autoprueba(validar, base, args) \
-            + medidor_esc.autoprueba(validar, base, args) + cascara_esc.autoprueba(validar, base, args):
+            + medidor_esc.autoprueba(validar, base, args) + cascara_esc.autoprueba(validar, base, args) + autoprueba_listas(base, args):
         print("ERROR", x)
         fallos += 1
     if not fallos:

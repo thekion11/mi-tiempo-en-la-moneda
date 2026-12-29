@@ -2,7 +2,7 @@ class_name Icono
 extends Control
 ## Íconos de línea vectoriales (sin emojis). Se dibujan en un cuadrado de `size`.
 
-const TIPOS := ["star", "bolt", "play", "person", "people", "map", "bars", "building", "up", "down", "train", "home", "grid", "dot", "card", "baul", "capital", "salud", "escuela", "luna"]
+const TIPOS := ["star", "bolt", "play", "person", "people", "map", "bars", "building", "up", "down", "train", "home", "grid", "dot", "card", "baul", "capital", "salud", "escuela", "luna", "layers"]
 ## Capital político (decisión del usuario del 30-nov-2026): una columna con su capitel, relleno, para no confundirlo con el
 ## rayo de los movimientos. Rectángulos [x, y, ancho, alto] y círculos [x, y, radio] en la cuadrícula de 24.
 const CAPITAL_RECTS := [[4.0, 3.5, 16.0, 2.6], [7.5, 7.6, 9.0, 1.6], [8.4, 9.2, 7.2, 9.0], [6.0, 18.2, 12.0, 1.6], [4.5, 19.8, 15.0, 2.2]]
@@ -162,6 +162,10 @@ func _trazar(ci: CanvasItem, tam: Vector2, desde: Vector2 = Vector2.ZERO) -> voi
 			ci.draw_polyline(pl, color, w, true)
 			ci.draw_line(P.call(9, 4), P.call(9, 18), color, w, true)
 			ci.draw_line(P.call(15, 6), P.call(15, 20), color, w, true)
+		"layers":  # capas del mapa: tres hojas apiladas
+			for y in [0.0, 5.0, 10.0]:
+				var hoja := PackedVector2Array([P.call(3, 8.0 + y), P.call(12, 3.0 + y), P.call(21, 8.0 + y), P.call(12, 13.0 + y), P.call(3, 8.0 + y)])
+				ci.draw_polyline(hoja if y == 0.0 else PackedVector2Array([hoja[0], hoja[3], hoja[2]]), color, w, true)
 		"bars":
 			ci.draw_line(P.call(4, 20), P.call(20, 20), color, w, true)
 			for x in [6.0, 10.0, 14.0, 18.0]:

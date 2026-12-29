@@ -8,6 +8,7 @@ signal continuar  # la carrera sigue: oposición o campaña de reelección (carr
 signal reintentar  # solo tras una derrota electoral: nueva partida directa
 signal vida_publica  # §R21: etapa de expresidente («Después de La Moneda»)
 signal otro_cargo  # §R23: «Buscar otro cargo público», volver a la Carrera por semestres
+signal jugar_siguiente(escenario: Dictionary)  # semana del 29-dic, ítem 10: el gobierno siguiente de la época como partida nueva
 
 ## Ítem 189 (MEJORAS_PRUEBA_03DIC): Art. 25 CPR, mandato de 4 años sin reelección para el periodo siguiente
 ## (fuentes.json#cpr_leychile_2026). Si el jugador aprobó la reforma de reelección del juego, se dice que es ficción.
@@ -191,7 +192,7 @@ func _ready() -> void:
 	var vida_sec := CarreraTarjetasVida.seccion_fin(est.partido, datos.get("carrera_vida", {}), est.etapa, not motor.mod.trucos.con_trucos())  # §R15c
 	if vida_sec != null:
 		lista.add_child(vida_sec)
-	var historia := SeccionHistoria.crear(motor)  # §FD, «Cambiar la historia»: tu resultado frente a lo que vino después en la historia real
+	var historia := SeccionHistoria.crear(motor, _jugar_siguiente)  # §FD, «Cambiar la historia»: tu resultado frente a lo que vino después en la historia real
 	if historia != null:
 		lista.add_child(historia)
 	if not est.carrera.is_empty():
@@ -358,6 +359,11 @@ static func _secundario(b: Button) -> Button:
 		b.add_theme_color_override(c, Tema.TEXTO)
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return b
+
+
+func _jugar_siguiente(gid: String) -> void:
+	## La misma hoja que «Jugar» en la lista de épocas, sobre esta pantalla; «Cancelar» vuelve aquí.
+	ListaEpocas.jugar_gobierno(self, datos, Epoca.epoca_de(gid), gid, func(c: Dictionary) -> void: jugar_siguiente.emit(c), _avisar)
 
 
 func _avisar(t: String) -> void:

@@ -13,8 +13,8 @@ from pathlib import Path
 RAIZ_REPO = Path(__file__).resolve().parent.parent
 ARCHIVO = Path(__file__).resolve().parent / "epocas_cascara.json"
 INDICE = RAIZ_REPO / "data" / "epocas" / "indice.json"
-SISTEMAS = {"continente", "mundo", "empresas", "ciencia", "comite", "instituciones", "nombramientos", "fees", "redes"}  # EscenarioCascara.OCULTABLES
-CLAVES_FINAL = {"id", "fecha", "fin_constitucional", "si", "titulo", "texto", "evitado", "fuente", "termina", "al_elegir"}
+SISTEMAS = {"continente", "mundo", "empresas", "ciencia", "comite", "instituciones", "nombramientos", "fees", "redes", "obras_voz"}  # EscenarioCascara.OCULTABLES
+CLAVES_FINAL = {"id", "fecha", "fin_constitucional", "si", "titulo", "texto", "evitado", "fuente", "termina", "al_elegir", "al_amanecer"}
 OBLIGATORIOS = ("min_interior", "min_hacienda")  # EscenarioCascara.OBLIGATORIOS: los usan la sala de crisis y la ejecución del presupuesto
 
 
@@ -120,8 +120,7 @@ def revisar(d: dict) -> list:
                                                                                or not x["evento"].startswith("esc_") or not isinstance(x["opcion"], int) or isinstance(x["opcion"], bool)
                                                                                or x["opcion"] < 0 for x in ae)):
                 err.append(f"{q}: «al_elegir» es una lista de {{evento: \"esc_…\", opcion: n}} (repaso 2, D-G2: elegir renunciar termina el gobierno)")
-            if "termina" in f and not isinstance(f["termina"], bool):
-                err.append(f"{q}: «termina» es true o false")
+            err += [f"{q}: «{k}» es true o false" for k in ("termina", "al_amanecer") if k in f and not isinstance(f[k], bool)]
             if any(not isinstance(f.get(k), str) or not f[k].strip() for k in ("titulo", "texto", "evitado")) or f.get("fuente") not in fuentes:
                 err.append(f"{q}: titulo, texto, evitado y fuente conocida")
     return err
