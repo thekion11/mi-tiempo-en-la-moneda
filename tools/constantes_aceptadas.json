@@ -32,7 +32,8 @@
   "red_metro.gd": "Pasajeros en tus líneas (26-dic-2026): redondeos de presentación (10 viajes por estación, 0.1 km y puntos de caja, 0.001 de la ocupación). No son balance: las cifras están en data/red_metro.json",
   "dias_red.gd": "Días difíciles en tus líneas (27-dic-2026): redondeo a 0.01 de la aprobación anotada en la historia. No es balance: las cifras están en data/dias_red.json",
   "imprevistos_obra.gd": "Imprevistos en la obra (27-dic-2026): redondeo a 0.001 del momento en que llegan y de la aprobación anotada en la historia. No es balance: las cifras están en data/imprevistos_obra.json",
-  "jefaturas.gd": "52: semanas por año, para pasar la semana de la partida al año del calendario y compararlo con el «desde» del cargo (Jefaturas.existe); como en los demás archivos que cuentan años."
+  "jefaturas.gd": "52: semanas por año, para pasar la semana de la partida al año del calendario y compararlo con el «desde» del cargo (Jefaturas.existe); como en los demás archivos que cuentan años.",
+  "fallo_suprema.gd": "0.0001: redondeo del cambio medido al dictar un decreto, que queda en el guardado (huella estable); 0.01: redondeo de presentación del cambio que muestra la hoja del fallo; 24: MAX_REGISTRO, cuántos decretos que rigieron quedan anotados en Nombramientos › rigen para que el fallo elija sobre cuál caer (tamaño del guardado, no balance)."
  },
  "aceptadas": {
   "arcos_personajes.gd": [
@@ -185,6 +186,11 @@
   ],
   "expresidente.gd": [
    "0.01"
+  ],
+  "fallo_suprema.gd": [
+   "0.0001",
+   "0.01",
+   "24"
   ],
   "grafo_trazado.gd": [
    "0.001",
