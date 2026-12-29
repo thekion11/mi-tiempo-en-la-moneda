@@ -46,13 +46,8 @@ static func poner(vp: Node, p: MaquetaPiezas, cajas: Array[int], inicio: PackedF
 	mat.shader = _sombreador
 	if cajas.is_empty():
 		return mat
-	var tope := func(i: int) -> float:
-		var tr: Transform3D = p.cajas[i][0]
-		return tr.origin.y + 0.5 * tr.basis.get_scale().y
-	var orden := cajas.duplicate()
-	orden.sort_custom(func(a: int, b: int) -> bool: return tope.call(a) > tope.call(b) or (tope.call(a) == tope.call(b) and a < b))
 	var h := MaquetaHorneada.new()
-	for i: int in orden:
+	for i: int in cajas:  # en el orden de p.cajas, como la MultiMesh de antes: con otro orden las caras pegadas pelean (z-fighting)
 		var tr: Transform3D = p.cajas[i][0]
 		var c: Color = p.cajas[i][1]
 		var se_levanta := obra[i] >= 0
