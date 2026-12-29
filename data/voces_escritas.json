@@ -2398,6 +2398,199 @@
    "Presi, una cosa.",
    "Ya, Presi."
   ],
+  "oficios_profesion": [
+   [
+    "agrónom",
+    "campo"
+   ],
+   [
+    "agricultor",
+    "campo"
+   ],
+   [
+    "técnica agrícola",
+    "campo"
+   ],
+   [
+    "enólog",
+    "campo"
+   ],
+   [
+    "guardaparques",
+    "cientifico"
+   ],
+   [
+    "biólog",
+    "cientifico"
+   ],
+   [
+    "astrónom",
+    "cientifico"
+   ],
+   [
+    "geógraf",
+    "cientifico"
+   ],
+   [
+    "sociólog",
+    "academico"
+   ],
+   [
+    "párvulos",
+    "academico"
+   ],
+   [
+    "administrador educacional",
+    "academico"
+   ],
+   [
+    "enfermería",
+    "medico"
+   ],
+   [
+    "arquitect",
+    "ingeniero"
+   ],
+   [
+    "topógraf",
+    "ingeniero"
+   ],
+   [
+    "operador de planta",
+    "ingeniero"
+   ],
+   [
+    "futbolista",
+    "deportista"
+   ],
+   [
+    "atleta",
+    "deportista"
+   ],
+   [
+    "oficial de",
+    "militar"
+   ],
+   [
+    "carabineros",
+    "militar"
+   ],
+   [
+    "relacionadora pública",
+    "comunicador"
+   ],
+   [
+    "locutor",
+    "comunicador"
+   ],
+   [
+    "publicista",
+    "comunicador"
+   ],
+   [
+    "comerciante",
+    "empresario"
+   ],
+   [
+    "transportista",
+    "empresario"
+   ],
+   [
+    "contador",
+    "economista"
+   ],
+   [
+    "pirquiner",
+    "minero"
+   ],
+   [
+    "estibador",
+    "dirigente"
+   ],
+   [
+    "asistente social",
+    "territorial"
+   ],
+   [
+    "trabajador social",
+    "territorial"
+   ],
+   [
+    "trabajadora social",
+    "territorial"
+   ],
+   [
+    "concejal",
+    "territorial"
+   ],
+   [
+    "administrador público",
+    "territorial"
+   ],
+   [
+    "cantautor",
+    "artista"
+   ]
+  ],
+  "muletillas_al_inicio": [
+   "Mire, se lo digo claro.",
+   "Vamos por partes.",
+   "Permítame una precisión.",
+   "Según el último informe…",
+   "En honor a la verdad…",
+   "Mire, Presidente…",
+   "Le hablo con franqueza.",
+   "Con todo respeto.",
+   "Con todo respeto, Presidente.",
+   "Primero el diagnóstico.",
+   "Le cuento lo que dicen en la calle.",
+   "Conversemos, Presidente.",
+   "Le traigo el dato.",
+   "Le traigo el dato, no la opinión."
+  ],
+  "muletillas_nota": "Frases típicas de la ficha de habla (data/ministros.json, asesores.json, figuras_entorno.json; esos archivos no se tocan: ministros.json entra en la huella). VozPerfiles._ficha las ajusta al armar el perfil: muletillas_neutras cambia la que trata al jugador con género («Tranquilo») por una neutra (dueño: trato neutro; el vocativo «Presidente» se mantiene); muletillas_trato quita la que pide usted a quien tutea (o al revés); muletillas_quien deja una frase solo a los ids que empiezan así (la directiva es de un partido o una coalición, no del canciller ni del jefe de la oposición); muletillas_tu da, a quien tutea, la forma con tú de una frase que perdería por el trato o por muletillas_quien (repaso 29-dic: el mentor, que tutea y no es de la directiva, se quedaba sin sus dos frases).",
+  "muletillas_neutras": [
+   [
+    "Tranquilo, que esto sale.",
+    "Calma, que esto sale."
+   ]
+  ],
+  "muletillas_trato": {
+   "usted": [
+    "Mire, se lo digo claro.",
+    "Permítame una precisión.",
+    "Mire, Presidente…",
+    "Le hablo con franqueza.",
+    "Con todo respeto.",
+    "Con todo respeto, Presidente.",
+    "Le cuento lo que dicen en la calle.",
+    "Le traigo el dato.",
+    "Le traigo el dato, no la opinión.",
+    "Le dejo la minuta.",
+    "Déjeme hablar con la bancada.",
+    "Esto prende, se lo digo.",
+    "Mida el tiempo de viaje.",
+    "Mire el grupo que se le está yendo.",
+    "Pregúntele a un alcalde."
+   ],
+   "tu": []
+  },
+  "muletillas_tu": [
+   [
+    "Con todo respeto.",
+    "Te lo digo con cariño."
+   ],
+   [
+    "Lo resolvió la directiva.",
+    "Escucha a la gente, no a la directiva."
+   ]
+  ],
+  "muletillas_quien": {
+   "Lo resolvió la directiva.": [
+    "coalicion:",
+    "partido:"
+   ]
+  },
   "origen": [
    "Allá en {origen} esto se entiende distinto.",
    "En {origen} me lo preguntan en la calle.",
