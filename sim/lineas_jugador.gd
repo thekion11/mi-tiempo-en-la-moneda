@@ -14,7 +14,8 @@ static func registrar(_m: MotorTurno, prop: Dictionary, prop_id: String, variant
 			if _m.grafo.pos.has(id):
 				estaciones.append([snappedf(_m.grafo.pos[id].x, 0.0001), snappedf(_m.grafo.pos[id].y, 0.0001)])
 	var trazado: Array = []
-	for q in variante["trazado"]:
+	var propio: Array = _m.mod.lineas.trazado_comite(prop_id, variante_id, custom["estaciones"]) if not custom.is_empty() and _m.grafo.listo() else []
+	for q in propio if not propio.is_empty() else variante["trazado"]:
 		trazado.append([snappedf(float(q[0]), 0.0001), snappedf(float(q[1]), 0.0001)])
 	var nom_est: Array = []
 	var dados: Array = nombres.get("estaciones", [])

@@ -16,6 +16,7 @@ static var _previa_clave: String = ""  # la vista anterior (otro tamaño): ver p
 static var _previa: Dictionary = {}
 const COLOR_PROPIA := Color("#00A99D")  # lo que es del jugador sin ser una línea en particular; cada línea suya tiene su color en ColoresLinea
 static var propias: Array = []  # estado.lineas_jugador de la partida abierta (las pantallas lo asignan antes de dibujar)
+static var por_tramo: Array = []  # ids de las que ya abrieron su primer tramo y siguen en obras (RedCrecimiento.con_tramo)
 static var fecha_iso: String = "2026-03-11"  # fecha de la partida (la fija cada pantalla que dibuja el mapa)
 static var aperturas: Dictionary = {}  # {id: AAAA-MM-DD} de las líneas reales en esta partida (LineasReales.aperturas): la carta las adelanta
 static var ocultas: Dictionary = {}  # ids de líneas de Metro ocultas (se comparte entre los mapas de la partida)
@@ -205,9 +206,23 @@ static func reiniciar() -> void:
 
 static func tinta_sobre(id: String) -> Color:
 	## Color de texto legible (contraste ≥ 4,5) sobre la ficha de una línea: tinta sobre el amarillo de L2 y el celeste de L4A.
+	for ln in propias:
+		if String(ln["id"]) == id:
+			return tinta_de(color_propia(ln))
 	if id.begins_with("P"):
-		return ColoresLinea.tinta(ColoresLinea.de(id))
+		return tinta_de(ColoresLinea.de(id))
 	return Tema.TINTA if id in ["L2", "L4A", "L7", "L8", "L9"] else Color.WHITE
+
+
+static func tinta_de(fondo: Color) -> Color:
+	## Color del número sobre ese fondo: el que más contraste.
+	var l := fondo.srgb_to_linear().get_luminance()
+	return Color.WHITE if 1.05 / (l + 0.05) > (l + 0.05) / (Tema.TINTA.srgb_to_linear().get_luminance() + 0.05) else Tema.TINTA
+
+
+static func color_propia(ln: Dictionary) -> Color:
+	## Color de una línea del jugador en todos los mapas: el que tenga guardado («#RRGGBB») o el que le toca por su número.
+	return Color(String(ln["color"])) if String(ln.get("color", "")).is_valid_html_color() else ColoresLinea.de(String(ln["id"]))
 
 
 static func nombre_corto(id: String) -> String:
@@ -226,7 +241,7 @@ static func ids_lineas() -> Array:
 	for l in datos().get("metro", []):
 		res.append({"id": String(l["id"]), "color": Color(String(l["color"]))})
 	for ln in propias:
-		res.append({"id": String(ln["id"]), "color": ColoresLinea.de(String(ln["id"]))})
+		res.append({"id": String(ln["id"]), "color": color_propia(ln)})
 	return res
 
 
@@ -247,7 +262,7 @@ static func _propias_px(c: Dictionary) -> Array:
 			var e1 := UrbanoTrazo.mas_cercano(e0, pts)
 			est.append(e1 if e1 != Vector2.INF and e1.distance_to(e0) < 14.0 else e0)
 		res.append({"id": String(ln["id"]), "pts": pts, "est": est, "nombres": ln.get("nombres_estaciones", []), "operativa": String(ln["estado"]) == "operativa",
-				"color": ColoresLinea.de(String(ln["id"])), "amplia": _ampliaciones_px(ln, c)})
+				"color": color_propia(ln), "amplia": _ampliaciones_px(ln, c)})
 	return res
 
 

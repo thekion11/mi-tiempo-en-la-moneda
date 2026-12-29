@@ -3,8 +3,11 @@ extends SceneTree
 ## (océano, panel, oro, rojo, crema, escala de aprobación y su versión Okabe-Ito para daltonismo) o una mezcla de dos
 ## de ellos o con negro o blanco: tonos, sombras y degradados entre colores de la paleta. Se acepta una diferencia
 ## perceptual de hasta ΔE 8 (CIELAB) con la mezcla más cercana. Lee los Color("#RRGGBB") y Color(r, g, b) del código.
-## Excepciones (datos reales, no diseño): los colores de las líneas de Metro y la cartografía vienen de data/;
-## los de las líneas del jugador (game/componentes/colores_linea.gd) deben distinguirse de esas diez.
+## Excepciones (datos reales, no diseño): los colores de las líneas de Metro y la cartografía vienen de data/.
+## Única excepción de diseño: los colores de las líneas del jugador (RecorridoTrazado.COLORES_JUGADOR, solo en ese archivo). El dueño
+## pidió el 26-dic-2026 que sean «sí o sí distintos a los de las demás líneas»; con tonos de la paleta no se logra (ver ese archivo).
+
+const EXCEPCION_ARCHIVO := "res://game/componentes/recorrido_trazado.gd"
 
 const DELTA_MAX := 8.0
 const PASOS := 40
@@ -92,6 +95,8 @@ func _correr() -> void:
 					colores.append(c)
 			for c in colores:
 				vistos += 1
+				if ruta == EXCEPCION_ARCHIVO and RecorridoTrazado.COLORES_JUGADOR.has(c):
+					continue
 				var clave := c.to_html(false)
 				if not cache.has(clave):
 					cache[clave] = distancia(c)

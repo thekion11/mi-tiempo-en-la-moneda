@@ -35,6 +35,7 @@ func _init() -> void:
 	_decisiones()
 	_despues()
 	_reproduce()
+	_crecimiento()
 	if _fallos == 0:
 		print("MOTOR LINEAS OK")
 	quit(0 if _fallos == 0 else 1)
@@ -237,3 +238,20 @@ func _reproduce() -> void:
 	var rep := Partida.reproducir(_datos, g)
 	_check(rep != null and rep.estado.calcular_huella() == m.estado.calcular_huella(), "el guardado con decisiones se reproduce idéntico")
 	_check(rep != null and JSON.stringify(rep.estado.lineas_jugador) == JSON.stringify(m.estado.lineas_jugador) and JSON.stringify(rep.estado.extra.get("lineas_luego", [])) == JSON.stringify(m.estado.extra.get("lineas_luego", [])), "con sus líneas y lo que se debe")
+
+
+func _crecimiento() -> void:
+	## «Tus líneas» cuenta igual las trazadas a mano y las del Comité (repaso conjunto, 29-dic-2026): cada una con su aprobación, y una ampliación no
+	## devuelve a obras a la que ya funciona.
+	var m := _motor()
+	Cap.con_cinco(m)
+	_llenar(m)
+	m.estado.propuestas_abiertas.append("prop_buses_maipu")
+	var r := m.aprobar_propuesta("prop_buses_maipu", "C")
+	_check(bool(r["ok"]) and String(m.estado.lineas_jugador[-1]["id"]) == "P6", "la del Comité es la sexta: %s" % str(r))
+	var marcas := RedCrecimiento.hitos(m).filter(func(h: Dictionary) -> bool: return h["tipo"] == "aprobada")
+	_check(marcas.map(func(h: Dictionary) -> String: return String(h["id"])) == ["P1", "P2", "P3", "P4", "P5", "P6"], "cada línea con su aprobación: %s" % [marcas.map(func(h: Dictionary) -> String: return String(h["id"]))])
+	_check(RedCrecimiento.lineas(m, RedCrecimiento.hoy(m), RedCrecimiento.hitos(m)).size() == 6, "las seis salen en el mapa para compartir")
+	m.estado.obras_en_curso.append({"id": "obra_x", "linea": "P1", "ampliacion": true, "tramo": 1})
+	m.estado.registrar_accion("obra_tramo", {"obra": "obra_x"})
+	_check(RedCrecimiento.hitos(m).all(func(h: Dictionary) -> bool: return h["tipo"] != "tramo") and RedCrecimiento.con_tramo(m).is_empty(), "el tramo de una ampliación no es de la línea")

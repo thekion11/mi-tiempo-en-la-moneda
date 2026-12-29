@@ -249,7 +249,7 @@ func _cartas(datos: Dictionary, partido: Dictionary) -> void:
 	# doble toque: el botón descansa al cambiar lo que hace
 	p.mesa._pedir()
 	_check(p.fase == "traza", "un toque pegado al anterior no presenta el proyecto")
-	await create_timer(MesaLinea.PAUSA_MS / 1000.0 + 0.1).timeout
+	await create_timer(MesaObra.PAUSA_MS / 1000.0 + 0.1).timeout
 	p.mesa._pedir()
 	_check(p.fase == "decide", "un momento después sí")
 	# el mapa se mira, no se cambia
@@ -372,7 +372,7 @@ func _en_fila(p: PantallaLinea) -> void:
 	otra.free()
 	p.mapa.restaurar(PackedVector2Array([m.red(p.l.propias())["est"][0]["p"], Vector2(.2, .7), Vector2(.23, .7)]), Vector2.INF)
 	for x in [["Hernando de Magallanes", "Hernando de Magallanes"], ["Universidad de Santiago", "Universidad de Santiago"], ["Presidente Pedro Aguirre Cerda", "Pedro Aguirre Cerda"], ["Departamental Poniente", "Departamental Poniente"], ["San José de la Estrella Oriente", "Estrella Oriente"]]:
-		_check(NombresEstacion.en_letrero(x[0]) == x[1], "el nombre «%s» no se corta mal (%s)" % [x[0], NombresEstacion.en_letrero(x[0])])
+		_check(NombresEstacion.acortar(x[0], 26) == x[1], "el nombre «%s» no se corta mal (%s)" % [x[0], NombresEstacion.acortar(x[0], 26)])
 	var reales := {}
 	for e in m.red([])["est"]:
 		reales[String(e["n"])] = true

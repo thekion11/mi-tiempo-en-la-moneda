@@ -13,7 +13,7 @@ static func sugeridos(p: PantallaLinea) -> Array[String]:
 			combina[int(i) - primera] = String(p.mapa.combina[i])
 	var ajenas := {}
 	for e in UrbanoBase.datos().get("estaciones", []):
-		ajenas[NombresEstacion.en_letrero(String(e["n"])).to_lower()] = true
+		ajenas[NombresEstacion.acortar(String(e["n"]), 26).to_lower()] = true
 	var usados := {}
 	for ln in p.l.propias():
 		for parte in [ln] + (ln.get("ampliaciones", []) as Array):
@@ -29,12 +29,12 @@ static func sugeridos(p: PantallaLinea) -> Array[String]:
 			opciones.assign([combina[k]])
 		var este := ""
 		for o in opciones:  # el primero que nadie usa, en vez de numerar el más cercano
-			var corto := NombresEstacion.en_letrero(o)
+			var corto := NombresEstacion.acortar(o, 26)
 			if este == "" and not usados.has(corto.to_lower()) and (combina.has(k) or not ajenas.has(corto.to_lower())):
 				este = corto
 		var n := k + 1 if opciones.is_empty() else 2
 		while este == "":
-			var x := Idioma.t("Estación %d") % n if opciones.is_empty() else "%s %d" % [NombresEstacion.en_letrero(opciones[0], 23), n]
+			var x := Idioma.t("Estación %d") % n if opciones.is_empty() else "%s %d" % [NombresEstacion.acortar(opciones[0], 23), n]
 			if not usados.has(x.to_lower()) and not ajenas.has(x.to_lower()):
 				este = x
 			n += 1

@@ -45,6 +45,27 @@ func modo_de(ln: Dictionary) -> String:
 	return String(ln["modo"]) if ln.has("modo") else String(cfg().get("modo_de_propuesta", _NADA).get(String(ln["prop"]), _NADA).get(String(ln["variante"]), ""))
 
 
+func modo_comite(prop: String, variante: String) -> String:
+	## Con qué tipo de línea se construye una variante del Comité, también las que siguen fuera del plano de Santiago.
+	var c := cfg()
+	return String(c.get("modo_de_propuesta", _NADA).get(prop, _NADA).get(variante, c.get("modo_fuera_del_plano", _NADA).get(prop, _NADA).get(variante, "tren")))
+
+
+func trazado_comite(prop: String, variante: String, estaciones: Array) -> Array:
+	## El recorrido de una línea del Comité por esas estaciones (ids del grafo), dibujado igual que una línea propia: por las calles y con las curvas de
+	## su tipo. Con las estaciones de la variante da su mismo trazado.
+	var g: GrafoTrazado = (_ref.get_ref() as MotorTurno).grafo
+	var ps := PackedVector2Array()
+	for id in estaciones:
+		if g.pos.has(id):
+			ps.append(g.pos[id])
+	var res: Array = []
+	for q in _pares(mapa().recorrido(ps, modo_comite(prop, variante))["pts"]) if ps.size() > 1 else []:
+		if res.is_empty() or res[-1] != q:  # al redondear, dos puntos de una curva pueden quedar en el mismo lugar
+			res.append(q)
+	return res
+
+
 func propias() -> Array:
 	## Las líneas del jugador dentro de Gran Santiago, con su modo, como las lee AnalisisLinea.red.
 	var res: Array = []

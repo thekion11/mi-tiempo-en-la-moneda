@@ -1540,6 +1540,8 @@
 - `activo() -> bool` — ¿Se puede construir libremente en esta partida? No en las épocas históricas ni sin el mapa de Santiago.
 - `mapa() -> AnalisisLinea` — El analizador de recorridos, compartido entre partidas con los mismos datos.
 - `modo_de(ln: Dictionary) -> String` — Modo de una línea del jugador: el elegido en las libres, el de su variante en las del Comité («» si no es de Gran Santiago).
+- `modo_comite(prop: String, variante: String) -> String` — Con qué tipo de línea se construye una variante del Comité, también las que siguen fuera del plano de Santiago.
+- `trazado_comite(prop: String, variante: String, estaciones: Array) -> Array` — El recorrido de una línea del Comité por esas estaciones (ids del grafo), dibujado igual que una línea propia: por las calles y con las curvas de
 - `propias() -> Array` — Las líneas del jugador dentro de Gran Santiago, con su modo, como las lee AnalisisLinea.red.
 - `linea(id: String) -> Dictionary` — La línea propia de Gran Santiago con ese id; {} si no hay.
 - `ampliables() -> Array` — Líneas propias ya abiertas y sin otra ampliación en obras: las que se pueden extender desde una punta.
@@ -2852,6 +2854,11 @@
 - `static reproducir(m: MotorTurno, ent: Dictionary) -> void` — Replay de la entrada «ext» del módulo «relleno»: cobro o devolución agendada.
 - `static amanecer(m: MotorTurno) -> void` — Paga una cuota de cada devolución pendiente; las terminadas salen de la lista.
 - `static vueltas(m: MotorTurno, claves: Array, base: PackedFloat64Array, cats: PackedStringArray, cargos: PackedStringArray, w_cob: float, actuales: Array[String], slots: Dictionary, cubiertas: Dictionary, tam: int) -> Array[Dictionary]` — Vueltas de MotorGabinete.rellenar: en cada una entra el candidato de mayor puntaje (base + cobertura si su área no tiene ministro) de
+
+## `RelojPeriodos` (`sim/reloj_periodos.gd`)
+
+- `static marcar(e: EstadoSimulacion) -> void` — El periodo que empieza: posición en el registro y días de carrera cerrados.
+- `static base(e: EstadoSimulacion, i: int) -> int` — Días de carrera ya cerrados al hacer la entrada `i` del registro.
 
 ## `ResumenEstado` (`sim/resumen_estado.gd`)
 

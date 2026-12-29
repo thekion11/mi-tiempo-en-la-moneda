@@ -195,7 +195,7 @@ static func fichas(ci: CanvasItem, tam: Vector2, margen: Vector2, zoom: float, p
 			var q2 := _sin_choque(p2, Vector2.ZERO, tam, usados + evitar)
 			ci.draw_circle(q2, 10.0, Color.WHITE)
 			ci.draw_circle(q2, 8.4, pl["color"])
-			ci.draw_string(f, q2 + Vector2(-8, 4.2), Idioma.t(String(pl["id"])), HORIZONTAL_ALIGNMENT_CENTER, 16.0, 10, ColoresLinea.tinta(pl["color"]))
+			ci.draw_string(f, q2 + Vector2(-8, 4.2), Idioma.t(String(pl["id"])), HORIZONTAL_ALIGNMENT_CENTER, 16.0, 10, UrbanoBase.tinta_de(pl["color"]))
 			usados.append(Rect2(q2 - Vector2(11, 11), Vector2(22, 22)))
 	return usados
 

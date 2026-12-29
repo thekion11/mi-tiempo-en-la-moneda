@@ -87,22 +87,29 @@ static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al
 	for e in ["normal", "hover", "pressed"]:
 		trenes.add_theme_stylebox_override(e, Tema.caja(Color.WHITE, 12, Color("#C9C2B0"), 1))
 	trenes.pressed.connect(func() -> void: capa.add_child(PantallaTrenes.crear()))
-	var trazar: Button = null
+	var accesos := HFlowContainer.new()  # si no caben en una fila (letra grande, celular angosto), pasan a otra: el mapa no se sale
+	accesos.add_theme_constant_override("h_separation", 8)
+	accesos.add_theme_constant_override("v_separation", 6)
+	var atajos: Array[Button] = []
 	if al_trazar.is_valid() and motor.estado.etapa == "gobierno" and motor.mod.lineas.activo():
-		trazar = Tema.boton("Traza tu propia línea  ›", Tema.ORO, Tema.TINTA, 13, 44)
+		var trazar := Tema.boton("Traza una línea  ›", Tema.ORO, Tema.TINTA, 13, 44)
 		trazar.name = "TrazarLinea"
 		trazar.pressed.connect(func() -> void:
 			capa.queue_free()
 			al_trazar.call())
-	if not Disposicion.activa():  # teléfono: los dos en una fila, bajo los filtros; escritorio: arriba de la columna de obras (el mapa conserva su alto)
-		var accesos := HBoxContainer.new()
-		accesos.add_theme_constant_override("separation", 8)
-		if trazar != null:
-			trenes.text = Idioma.t("Trenes de EFE  ›")
-			trazar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			accesos.add_child(trazar)
-		trenes.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		accesos.add_child(trenes)
+		atajos.append(trazar)
+	if PantallaRed.hay(motor):  # «Tus líneas» solo aparece cuando ya creaste una línea (idea 3 de «Prepara las cinco», 26-dic-2026)
+		var red := Tema.boton("Tus líneas  ›", Tema.ORO, Tema.TINTA, 13, 44)
+		red.name = "BotonTuRed"
+		red.pressed.connect(func() -> void: capa.add_child(PantallaRed.crear(motor)))
+		atajos.append(red)
+	if not atajos.is_empty():
+		trenes.text = Idioma.t("Trenes  ›") if atajos.size() == 2 else Idioma.t("Trenes de EFE  ›")
+	atajos.append(trenes)
+	for b in atajos:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		accesos.add_child(b)
+	if not Disposicion.activa():  # teléfono: bajo los filtros; escritorio: arriba de la columna de obras (el mapa conserva su alto)
 		col.add_child(accesos)
 	var izq: BoxContainer = col  # el mapa con su leyenda y notas
 	var der: BoxContainer = col  # el panel de obras
@@ -120,6 +127,7 @@ static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al
 		cuerpo.add_child(der)
 		col.add_child(cuerpo)
 	UrbanoBase.propias = motor.estado.lineas_jugador
+	UrbanoBase.por_tramo = RedCrecimiento.con_tramo(motor)
 	UrbanoBase.fecha_iso = Barras.fecha_iso(motor.catalogo_leyes, motor.estado.etapa, motor.estado.turno_actual, motor.estado.dia_actual, motor.estado.ciclo, motor.estado.dias_carrera, bool(motor.estado.partido.get("semana_partido", false)))
 	UrbanoBase.aperturas = LineasReales.aperturas(motor)
 	var leyenda := LeyendaMetro.new()
@@ -144,11 +152,8 @@ static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al
 	panel.add_child(sc_hoja)
 	der.add_child(panel)
 	if horizontal:
-		der.add_child(trenes)
-		der.move_child(trenes, 0)
-		if trazar != null:
-			der.add_child(trazar)
-			der.move_child(trazar, 0)
+		der.add_child(accesos)
+		der.move_child(accesos, 0)
 	var ajustar_alto := func() -> void:
 		sc_hoja.custom_minimum_size.y = 0.0 if horizontal else minf(hoja.get_combined_minimum_size().y, Tema.alto_util() * 0.34)
 	hoja.minimum_size_changed.connect(ajustar_alto)

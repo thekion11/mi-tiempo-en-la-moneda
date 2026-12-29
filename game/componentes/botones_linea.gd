@@ -17,7 +17,7 @@ static func crear(pantalla: PantallaLinea) -> BotonesLinea:
 	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	if Disposicion.activa():
-		b.offset_right = -MesaLinea.ANCHO
+		b.offset_right = -MesaObra.ANCHO
 	b._armar(pantalla.mapa)
 	return b
 

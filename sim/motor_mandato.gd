@@ -293,7 +293,7 @@ func _abrir_periodo(etapa: String, dias_cerrados: int) -> void:
 	e.etapa = etapa
 	e.turno_actual = 1
 	e.dia_actual = 1
-	e.resultado_final = {}
+	e.resultado_final = {}; RelojPeriodos.marcar(e)
 	e.encuestas.clear()  # cada periodo parte con su propio historial de encuestas
 	e.ronda_electoral = 1
 	e.promesas_campana.clear()
@@ -441,7 +441,7 @@ func asumir_gobierno() -> void:
 		e.dias_carrera += e_dias_oposicion()
 	e.etapa = "gobierno"
 	e.turno_actual = 1
-	e.dia_actual = 1; LegadoGobierno.al_asumir(_ref.get_ref() as MotorTurno); (_ref.get_ref() as MotorTurno).mod.reeleccion.al_asumir()  # §R14b deuda heredada; §R19 racha
+	e.dia_actual = 1; RelojPeriodos.marcar(e); LegadoGobierno.al_asumir(_ref.get_ref() as MotorTurno); (_ref.get_ref() as MotorTurno).mod.reeleccion.al_asumir()  # §R14b deuda heredada; §R19 racha
 
 
 func _dec(v) -> String:

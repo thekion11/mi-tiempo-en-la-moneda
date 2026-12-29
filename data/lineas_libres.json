@@ -112,6 +112,7 @@
     {"id": "rapido", "nombre": "Ritmo rápido", "costo": 1.25, "plazo": 0.72, "riesgo": 2}
   ],
   "rechazo": {"medio": 120, "alto": 200, "capital": {"Bajo": 1, "Medio": 3, "Alto": 6}, "riesgo_por_expropiacion": 0.015, "tope_riesgo": 12},
+  "modo_fuera_del_plano": {"prop_tren_valparaiso": {"A": "tren", "B": "tren", "C": "buses", "M": "tren"}},
   "modo_de_propuesta": {
     "prop_metro_suroriente": {"A": "metro", "B": "viaducto", "C": "metro", "M": "metro"},
     "prop_metro_norte": {"A": "metro", "B": "viaducto", "C": "metro", "M": "metro"},

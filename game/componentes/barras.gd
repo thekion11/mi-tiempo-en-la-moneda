@@ -8,6 +8,8 @@ const MESES := ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "
 
 static func _fecha(leyes: Dictionary, etapa: String, turno: int, dia: int, ciclo: int = 1, dias_carrera: int = 0, semana_partido: bool = false) -> Dictionary:
 	## Desde el ciclo 2 de la carrera hay un solo reloj: inicio del mandato + días de los periodos cerrados + días del periodo actual.
+	if etapa in ["fin_mandato", "crisis"]:
+		etapa = "gobierno"  # recién terminado el gobierno, la fecha es la de su última semana (antes contaba desde la campaña: seis meses menos en «Tu legado»)
 	var cal: Dictionary = leyes["calendario"]
 	var base := String(cal["fecha_inicio_mandato"] if (etapa == "gobierno" or ciclo > 1) else cal["fecha_inicio_campana"])
 	if etapa == "previa":

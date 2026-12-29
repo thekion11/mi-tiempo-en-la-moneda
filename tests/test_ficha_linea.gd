@@ -119,6 +119,15 @@ func _comite() -> void:
 				_check(not vistos.has(pts[i]), "%s: el recorrido no vuelve sobre sus pasos" % quien)
 				vistos[pts[i]] = true
 			_cruces(v, quien)
+			var recta := 0.0
+			for i in range(1, v["estaciones"].size()):
+				recta += _m.mod.lineas.mapa().metros(_m.grafo.pos[v["estaciones"][i - 1]], _m.grafo.pos[v["estaciones"][i]]) / 1000.0
+			_check(float(f["largo_km"]) <= recta * 1.3, "%s: %.1f km para %.1f en línea recta" % [quien, f["largo_km"], recta])
+			_check(_iguales(_m.mod.lineas.trazado_comite(p["id"], v["id"], v["estaciones"]), v["trazado"]), "%s: al editarla sin cambios queda igual" % quien)
+
+
+func _iguales(a: Array, b: Array) -> bool:
+	return a.size() == b.size() and range(a.size()).all(func(i: int) -> bool: return absf(a[i][0] - b[i][0]) + absf(a[i][1] - b[i][1]) < 0.00001)
 
 
 func _cruces(v: Dictionary, quien: String) -> void:

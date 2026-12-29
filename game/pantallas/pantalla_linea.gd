@@ -13,7 +13,7 @@ const ESPERA_CONSEJOS := 0.25  # segundos quieto antes de buscar qué la mejorar
 var motor: MotorTurno
 var l: LineasLibres
 var mapa: EditorLinea
-var mesa: MesaLinea
+var mesa: MesaObra
 var modo := "metro"
 var ritmo := "normal"
 var dec: Dictionary = {}  # lo decidido al presentarla: {decisión: opción}
@@ -61,9 +61,9 @@ func _ready() -> void:
 	mapa.extra = func() -> Dictionary: return {"modo": modo}
 	mapa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	if _ancha:
-		mapa.offset_right = -MesaLinea.ANCHO
+		mapa.offset_right = -MesaObra.ANCHO
 	add_child(mapa)
-	mesa = MesaLinea.crear(_ancha)
+	mesa = MesaObra.crear(_ancha)
 	mesa.poner(self)
 	mesa.seguir.connect(_seguir)
 	mesa.elegida.connect(_al_elegir_carta)

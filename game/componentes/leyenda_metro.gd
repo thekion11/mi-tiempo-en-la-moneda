@@ -89,10 +89,12 @@ func _ready() -> void:
 			destino.add_child(_nota_plegable(detalle))
 		destino.add_child(detalle)
 	var propias: Array[String] = []  # estado de las líneas creadas por el jugador, en una sola fila: con varias líneas y letra grande, una fila por línea empujaba la pantalla fuera del alto
-	for abierta in [true, false]:
-		var ids: Array = UrbanoBase.propias.filter(func(x: Dictionary) -> bool: return (x["estado"] == "operativa") == abierta).map(func(x: Dictionary) -> String: return String(x["id"]))
+	for grupo in [[tr("abiertas %s"), func(x: Dictionary) -> bool: return x["estado"] == "operativa"],
+			[tr("con su primer tramo abierto: %s"), func(x: Dictionary) -> bool: return x["estado"] != "operativa" and UrbanoBase.por_tramo.has(String(x["id"]))],
+			[tr("en obras %s"), func(x: Dictionary) -> bool: return x["estado"] != "operativa" and not UrbanoBase.por_tramo.has(String(x["id"]))]]:
+		var ids: Array = UrbanoBase.propias.filter(grupo[1]).map(func(x: Dictionary) -> String: return String(x["id"]))
 		if not ids.is_empty():
-			propias.append((tr("abiertas %s") if abierta else tr("en obras %s")) % (", ".join(ids) if ids.size() <= 8 else str(ids.size())))
+			propias.append(String(grupo[0]) % (", ".join(ids) if ids.size() <= 8 else str(ids.size())))
 	if not propias.is_empty():
 		var et := Tema.etiqueta_corta(tr("Tus líneas: ") + " · ".join(propias), 10, Tema.TEXTO_SUAVE if oscuro else Tema.GRIS_CLARO, false, 600)
 		et.clip_text = true

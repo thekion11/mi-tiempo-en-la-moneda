@@ -57,7 +57,7 @@ func _carta(o: Dictionary) -> Dictionary:
 
 
 func mesa(sel: String) -> Dictionary:
-	## Lo que va en la mesa (MesaLinea.mostrar) con esta decisión.
+	## Lo que va en la mesa (MesaObra.mostrar) con esta decisión.
 	var d: Dictionary = pasos[paso]
 	var frase := CartasDeLinea.texto_decision(d, String(d["texto"]))
 	var cartas: Array = []

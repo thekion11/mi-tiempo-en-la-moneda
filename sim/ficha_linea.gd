@@ -36,7 +36,7 @@ static func _propia(m: MotorTurno, ln: Dictionary) -> Dictionary:
 	var f := {"version": VERSION, "id": id, "nombre": String(ln["nombre"]), "info": "libre" if ln.has("libre") else "comite", "color": String(ln.get("color", color(id)))}
 	if modo == "":  # el tren a Valparaíso: sale del plano de Santiago
 		f["fuera_del_mapa"] = true
-		modo = "tren"
+		modo = l.modo_comite(String(ln["prop"]), String(ln["variante"]))
 	f["modo"] = modo
 	var nombres: Array = (ln["nombres_estaciones"] as Array).duplicate()
 	var est := AnalisisLinea.puntos_de(ln["estaciones"])

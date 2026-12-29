@@ -74,6 +74,7 @@ static func _propuesta(col: VBoxContainer, motor: MotorTurno, pid: String, al_ap
 		dos.add_child(der)
 		col.add_child(dos)
 	var mapa := ComiteMapa.new()
+	mapa.trazar = func(ids: Array) -> Array: return motor.mod.lineas.trazado_comite(pid, "M", ids)
 	mapa.semilla = hash(pid) % 1000
 	var pila := Control.new()
 	pila.custom_minimum_size = Vector2(0, 430 if ancho else 270)
@@ -95,6 +96,7 @@ static func _propuesta(col: VBoxContainer, motor: MotorTurno, pid: String, al_ap
 	b2.custom_minimum_size = Vector2(48, 44)
 	b3.custom_minimum_size = Vector2(48, 44)
 	UrbanoBase.propias = motor.estado.lineas_jugador
+	UrbanoBase.por_tramo = RedCrecimiento.con_tramo(motor)
 	UrbanoBase.fecha_iso = Barras.fecha_iso(motor.catalogo_leyes, motor.estado.etapa, motor.estado.turno_actual, motor.estado.dia_actual, motor.estado.ciclo, motor.estado.dias_carrera, bool(motor.estado.partido.get("semana_partido", false)))
 	UrbanoBase.aperturas = LineasReales.aperturas(motor)
 	var leyenda := LeyendaMetro.new()

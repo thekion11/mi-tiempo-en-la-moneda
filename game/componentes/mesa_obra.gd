@@ -1,4 +1,4 @@
-class_name MesaLinea
+class_name MesaObra
 extends PanelContainer
 ## La mesa bajo el mapa donde se construye una línea: un título, una frase, la mano de cartas y un solo botón. En el computador va al costado y
 ## encima de la mano muestra la carta del proyecto. No decide nada: la pantalla le dice qué mostrar y escucha.
@@ -21,8 +21,8 @@ var _hace := ""
 var _listo_ms := 0
 
 
-static func crear(ancha: bool) -> MesaLinea:
-	var m := MesaLinea.new()
+static func crear(ancha: bool) -> MesaObra:
+	var m := MesaObra.new()
 	m.name = "Mesa"
 	m._ancha = ancha
 	m.mouse_filter = Control.MOUSE_FILTER_STOP
