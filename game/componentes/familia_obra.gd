@@ -18,7 +18,7 @@ const QUITAR_LINEA: Array[String] = ["nueva", "nuevo", "construccion", "concesio
 
 static var _datos: Dictionary = {}
 static var _por_id: Dictionary = {}  # id de familia -> familia
-static var _cache: Dictionary = {}  # «id de obra|nombre» -> id de familia
+static var _cache: Dictionary = {}  # «id de obra|nombre|primer tramo» -> id de familia
 
 
 static func datos() -> Dictionary:
@@ -136,7 +136,8 @@ static func _base_m(motor: MotorTurno, prop: String) -> String:
 
 static func de(obra: Dictionary, motor: MotorTurno = null) -> String:
 	## Familia de la obra (con caché por obra).
-	var clave := "%s|%s" % [String(obra.get("id", "")), String(obra.get("nombre", ""))]
+	var tramo := bool(obra.get("primer_tramo", false))
+	var clave := "%s|%s|%s" % [String(obra.get("id", "")), String(obra.get("nombre", "")), tramo]
 	if _cache.has(clave):
 		return _cache[clave]
 	var fid := ""
@@ -150,6 +151,8 @@ static func de(obra: Dictionary, motor: MotorTurno = null) -> String:
 		if cid != "" and motor != null:
 			sectores = sectores_carta(motor._cartas_por_id.get(cid, {}))
 		fid = por_nombre(String(obra.get("nombre", "")), sectores, String(obra.get("sectra", "")) != "")
+	if tramo and fid == "tren_rapido":
+		fid = "tren"  # el primer tramo del tren rápido no llega al mar: esa ceremonia queda para cuando se completa
 	_cache[clave] = fid
 	return fid
 

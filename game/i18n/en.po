@@ -8654,8 +8654,8 @@ msgid "Expropiaciones: %d predios · Rechazo vecinal: %s"
 msgstr "Expropriations: %d plots · Neighborhood opposition: %s"
 
 #: game/pantallas/panel_comite.gd:239
-msgid " (Capacidad fiscal disponible: US$%s M; se construye el %d %% en el primer tramo.)"
-msgstr " (Available fiscal capacity: US$%s M; %d %% is built in the first stretch.)"
+msgid " (La caja alcanza para US$%s M, el %d %% del proyecto: el plazo, la aprobación y lo demás de arriba ya son los de esa versión.)"
+msgstr " (The treasury can pay US$%s M, %d %% of the project: the time, approval and other figures above are already for that version.)"
 
 #: game/pantallas/panel_comite.gd:240
 msgid "Corrector de realismo: "
@@ -21991,3 +21991,15 @@ msgstr "%s of construction"
 #: game/componentes/obras_lista.gd
 msgid "Fase %d de 5: %s · faltan ~%s"
 msgstr "Phase %d of 5: %s · ~%s to go"
+
+msgid "El costo (US$%d M) supera la capacidad fiscal (US$%d M): propongo una versión que alcance a pagarse, el %d %% de la obra."
+msgstr "The cost (US$%d M) exceeds fiscal capacity (US$%d M): I propose a version the treasury can pay for, %d %% of the works."
+
+msgid "%d expropiaciones casi aseguran judicialización: puedo bajar el riesgo si aceptas ceder plazo o mover una estación."
+msgstr "%d expropriations all but guarantee a court case: I can lower the risk if you accept a longer timeline or move a station."
+
+msgid "El trazado cruza el río %d vez(veces): encarece la obra y alarga el plazo."
+msgstr "The route crosses the river %d time(s): it makes the works costlier and longer."
+
+msgid "El trazado es viable con la capacidad actual."
+msgstr "The route is viable with current capacity."

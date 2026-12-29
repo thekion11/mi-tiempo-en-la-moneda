@@ -386,8 +386,7 @@ func aprobar_propuesta(prop_id: String, variante_id: String, region_id: String =
 	var id_linea := "P%d" % (_m.estado.lineas_jugador.size() + 1)
 	_m.estado.registrar_entrada("aprobar_propuesta", {"prop": prop_id, "variante": variante_id, "region": region_id, "custom": custom, "nombres": nombres})
 	_m.estado.pa_actual -= costo
-	var costo_musd := float(variante["costo_musd"])  # ítem 273: guarda contra una variante sin costo (división por cero)
-	var ratio := 1.0 if costo_musd <= 0.0 else clampf(float(prop["capacidad_musd"]) / costo_musd, float(_m.catalogo_leyes["dinamica"]["ratio_obra_min"]), 1.0)
+	var ratio := LineasJugador.parte_que_alcanza(prop, variante, _m.catalogo_leyes)
 	var region := String(prop.get("region", "")) if String(prop.get("region", "")) != "" else region_id  # la región propia de la propuesta manda sobre la seleccionada en el mapa (prueba 03-dic, punto 2)
 	var final: Array = []
 	for ef in variante["efectos"]:

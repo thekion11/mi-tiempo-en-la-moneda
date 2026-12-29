@@ -73,3 +73,9 @@ static func nombres_limpios(nombres: Dictionary) -> Dictionary:
 	for n in nombres.get("estaciones", []):
 		est.append(limpiar_nombre(String(n), 26))
 	return {"linea": limpiar_nombre(String(nombres.get("linea", "")), 30), "estaciones": est}
+
+
+static func parte_que_alcanza(prop: Dictionary, variante: Dictionary, leyes: Dictionary) -> float:
+	## Qué parte de una variante del Comité alcanza a pagar la caja (0 a 1): por ella se multiplican su plazo y sus efectos.
+	var costo_musd := float(variante["costo_musd"])  # ítem 273: guarda contra una variante sin costo (división por cero)
+	return 1.0 if costo_musd <= 0.0 else clampf(float(prop["capacidad_musd"]) / costo_musd, float(leyes["dinamica"]["ratio_obra_min"]), 1.0)

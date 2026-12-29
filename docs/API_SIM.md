@@ -1340,7 +1340,7 @@
 - `estaciones_de(trazado: Array) -> Array[String]` — Ajusta (snap) los vértices de un trazado precalculado a los nodos más cercanos, sin repetir consecutivos.
 - `estaciones_validas(estaciones: Array) -> bool` — true si las estaciones existen en el grafo, son consecutivas distintas y su número está en el rango permitido.
 - `variante_modificada(base: Dictionary, estaciones: Array, ritmo: float, cobertura: float) -> Dictionary` — Variante propia: métricas de la base escaladas por la razón entre el trazado nuevo y el de la base (mismo modo constructivo).
-- `advertencias(v: Dictionary, prop: Dictionary) -> Array[String]` — Corrector de Realismo del trazado: nunca un "no" seco; propone por tramos o ceder plazo.
+- `advertencias(v: Dictionary, prop: Dictionary, traducir := func(x: String) -> String` — Corrector de Realismo del trazado: nunca un "no" seco; propone lo que alcanza a pagarse o ceder plazo. `traducir`: cada frase antes de llenarla.
 
 ## `HabilidadMaestria` (`sim/habilidad_maestria.gd`)
 
@@ -1534,6 +1534,7 @@
 - `static base_de(variante: Dictionary, custom: Dictionary) -> Dictionary` — La variante contra la que se mide un trazado propio. En las partidas de antes del 29-dic-2026, con las estaciones que tenía entonces
 - `static limpiar_nombre(texto: String, maximo: int) -> String` — Nombre elegido por el jugador: sin saltos ni caracteres de control, espacios colapsados y con largo máximo.
 - `static nombres_limpios(nombres: Dictionary) -> Dictionary` — Nombres de la línea y sus estaciones, limpios y con largo máximo.
+- `static parte_que_alcanza(prop: Dictionary, variante: Dictionary, leyes: Dictionary) -> float` — Qué parte de una variante del Comité alcanza a pagar la caja (0 a 1): por ella se multiplican su plazo y sus efectos.
 
 ## `LineasLibres` (`sim/lineas_libres.gd`)
 

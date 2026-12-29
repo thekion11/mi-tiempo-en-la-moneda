@@ -140,18 +140,23 @@ static func situacion(l: LineasLibres) -> String:
 static func obra(motor: MotorTurno, a: Dictionary) -> Dictionary:
 	## Cuándo abriría de verdad si se aprueba hoy, al ritmo de las obras y con sus retrasos probables: {semanas, fecha, anios, tramo_semanas,
 	## tramo_fecha («» si abre de una vez), en_mandato, tramo_en_mandato}. Es la misma cuenta que muestra después la ficha de la obra.
+	return apertura_obra(motor, int(a["dias"]), String(motor.mod.lineas.cfg()["region"]), float(a["riesgo"]), "libre_" + String(a["modo"]))
+
+
+static func apertura_obra(motor: MotorTurno, dias: int, region: String, sube_riesgo: float, propuesta: String) -> Dictionary:
+	## La cuenta de `obra` para cualquier línea: también las variantes del Comité.
 	var ob: Dictionary = motor.obras.leyes["obras"]
-	var o := {"region": String(motor.mod.lineas.cfg()["region"]), "dias_totales": int(a["dias"]), "dias_avanzados": 0}
+	var o := {"region": region, "dias_totales": dias, "dias_avanzados": 0}
 	var p := ObrasVista.prob_semana(motor, o)
-	var riesgo := minf(0.95, p + float(a["riesgo"]) * float(ob["prob_retraso_por_riesgo"]))  # aprobarla ya sube el riesgo
+	var riesgo := minf(0.95, p + sube_riesgo * float(ob["prob_retraso_por_riesgo"]))  # aprobarla ya sube el riesgo
 	var rit := ObrasVista.ritmo(motor, o) * (1.0 - riesgo) / maxf(0.05, 1.0 - p)
-	var sem := maxi(1, ceili(float(a["dias"]) / rit))
+	var sem := maxi(1, ceili(float(dias) / rit))
 	var h: Dictionary = motor.catalogo_leyes["hemiciclo"]
 	var quedan := int(h["duracion_mandato_dias"]) / maxi(1, int(h["dias_por_turno"])) - motor.estado.turno_actual
 	var r := {"semanas": sem, "anios": sem * 7.0 / 365.0, "fecha": _fecha(motor, sem), "tramo_fecha": "", "tramo_semanas": 0, "en_mandato": sem <= quedan, "tramo_en_mandato": false}
 	var tr: Dictionary = ob.get("tramos", {})
-	if (tr.get("propuestas", []) as Array).has("libre_" + String(a["modo"])):
-		r["tramo_semanas"] = ceili(float(tr["umbral"]) * float(a["dias"]) / rit)
+	if (tr.get("propuestas", []) as Array).has(propuesta):
+		r["tramo_semanas"] = ceili(float(tr["umbral"]) * float(dias) / rit)
 		r["tramo_fecha"] = _fecha(motor, r["tramo_semanas"])
 		r["tramo_en_mandato"] = int(r["tramo_semanas"]) <= quedan
 	return r
@@ -168,7 +173,11 @@ static func _fecha(motor: MotorTurno, semanas: int) -> String:
 
 static func cuando(motor: MotorTurno, a: Dictionary) -> String:
 	## Cuándo abre, en una frase, y si alcanza en este mandato.
-	var o := obra(motor, a)
+	return cuando_abre(obra(motor, a))
+
+
+static func cuando_abre(o: Dictionary) -> String:
+	## La misma frase, desde la cuenta de `obra` o de `apertura_obra`.
 	if String(o["tramo_fecha"]) != "" and not bool(o["en_mandato"]):
 		return Idioma.t("El primer tramo abriría hacia %s%s; completa, hacia %s, después de tu mandato.") % [o["tramo_fecha"], "" if bool(o["tramo_en_mandato"]) else Idioma.t(" (también después)"), o["fecha"]]
 	if String(o["tramo_fecha"]) != "":

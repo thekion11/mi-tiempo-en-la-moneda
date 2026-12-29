@@ -192,7 +192,7 @@ static func _activar_edicion(mapa: ComiteMapa, edicion: VBoxContainer, detalle: 
 		estado["custom"] = custom
 		if motor.grafo.estaciones_validas(custom["estaciones"]):
 			var vm := motor.grafo.variante_modificada(base, custom["estaciones"], custom["ritmo"], custom["cobertura"])
-			vm["corrector_texto"] = " ".join(motor.grafo.advertencias(vm, prop))
+			vm["corrector_texto"] = " ".join(motor.grafo.advertencias(vm, prop, Idioma.t))
 			_ficha(detalle, pid, vm, prop, motor, al_aprobar, custom, Callable(), estado)
 	for par in [["ritmo", Idioma.t("Ritmo de construcción"), Idioma.t("más lento y barato"), Idioma.t("más rápido y caro")], ["cobertura", Idioma.t("Cobertura"), Idioma.t("menos población y conflicto"), Idioma.t("más población y expropiaciones")]]:
 		var cab := HBoxContainer.new()
@@ -238,24 +238,26 @@ static func _ficha(detalle: VBoxContainer, pid: String, v: Dictionary, prop: Dic
 		h.queue_free()
 	detalle.add_theme_constant_override("separation", 8)
 	detalle.add_child(Tema.etiqueta(Idioma.t("Variante %s · %s") % [v["id"], Idioma.t(String(v["nombre"]))], 16, Tema.TEXTO, true))
+	var llega := lo_que_llega(motor, prop, pid, v)
 	var cifras := HBoxContainer.new()
 	cifras.add_child(PanelesDia._chip("Costo", Idioma.t("US$%s M") % Tema.miles(roundi(float(v["costo_musd"]))), Tema.CREMA))
-	cifras.add_child(PanelesDia._chip("Plazo", Idioma.t("%s años") % Tema.dec(float(v["plazo_anios"]), 0 if is_equal_approx(fmod(float(v["plazo_anios"]), 1.0), 0.0) else 1), Tema.CREMA))
+	cifras.add_child(PanelesDia._chip("Plazo", TextosLinea.plazo(float(llega["obra"]["anios"])), Tema.CREMA))
 	cifras.add_child(PanelesDia._chip("Población servida", Idioma.t("%d mil") % int(v["poblacion_miles"]), Tema.CREMA))
 	detalle.add_child(cifras)
+	if String(llega["obra"]["fecha"]) != "":
+		detalle.add_child(Tema.etiqueta(TextosLinea.cuando_abre(llega["obra"]), 13, Tema.TEXTO if bool(llega["obra"]["en_mandato"]) or bool(llega["obra"]["tramo_en_mandato"]) else Tema.BAJA_TEXTO, false, 600))
 	var efectos := HBoxContainer.new()
 	var nombres := {"aprobacion": Idioma.t("Aprobación regional"), "fiscal": Idioma.t("Credibilidad fiscal"), "riesgo_ejecucion": Idioma.t("Riesgo de ejecución")}
 	var fondos := {"aprobacion": Color("#DDF1E6"), "fiscal": Color("#FBEFD2"), "riesgo_ejecucion": Color("#F7D9D5")}
-	for ef in v["efectos"]:
-		efectos.add_child(PanelesDia._chip(nombres[ef["ind"]], Tema.signo(float(ef["delta"])), fondos[ef["ind"]]))
+	for ef in llega["efectos"]:
+		efectos.add_child(PanelesDia._chip(nombres[ef["ind"]], Tema.dec_signo(float(ef["delta"]), 1), fondos[ef["ind"]]))
 	detalle.add_child(efectos)
-	detalle.add_child(Tema.etiqueta(Idioma.t("Expropiaciones: %d predios · Rechazo vecinal: %s") % [int(v["expropiaciones"]), v["rechazo_vecinal"]], 12, Tema.TEXTO_SUAVE))
+	detalle.add_child(Tema.etiqueta(Idioma.t("Expropiaciones: %d predios · Rechazo vecinal: %s") % [int(v["expropiaciones"]), Idioma.t(String(v["rechazo_vecinal"]))], 12, Tema.TEXTO_SUAVE))
 	var corr := PanelContainer.new()
 	corr.add_theme_stylebox_override("panel", Tema.caja(Color("#FBEFD2"), 10))
-	var txt := String(v["corrector_texto"])
-	var ratio := float(prop["capacidad_musd"]) / float(v["costo_musd"])
-	if custom.is_empty() and ratio < 1.0:
-		txt += Idioma.t(" (Capacidad fiscal disponible: US$%s M; se construye el %d %% en el primer tramo.)") % [Tema.miles(roundi(float(prop["capacidad_musd"]))), roundi(ratio * 100.0)]
+	var txt := Idioma.t(String(v["corrector_texto"]))  # el del trazado propio ya viene traducido
+	if float(llega["parte"]) < 0.995:
+		txt += Idioma.t(" (La caja alcanza para US$%s M, el %d %% del proyecto: el plazo, la aprobación y lo demás de arriba ya son los de esa versión.)") % [Tema.miles(roundi(float(prop["capacidad_musd"]))), roundi(float(llega["parte"]) * 100.0)]
 	corr.add_child(Tema.etiqueta(Idioma.t("Corrector de realismo: ") + txt, 12, Tema.TINTA))
 	detalle.add_child(corr)
 	var n_est := 0
@@ -296,6 +298,19 @@ static func _ficha(detalle: VBoxContainer, pid: String, v: Dictionary, prop: Dic
 	ok.pressed.connect(func() -> void: al_aprobar.call(pid, String(v["id"]), custom, nombres_linea))
 	fila.add_child(ok)
 	detalle.add_child(fila)
+
+
+static func lo_que_llega(motor: MotorTurno, prop: Dictionary, pid: String, v: Dictionary) -> Dictionary:
+	## Lo que de verdad pasa si se aprueba esa variante hoy, con la misma cuenta de MotorCartas.aprobar_propuesta: {parte (0 a 1, lo que la caja
+	## alcanza a construir), efectos (ya recortados a esa parte), obra (TextosLinea.apertura_obra: plazo y fecha con el ritmo de las obras)}.
+	var parte := LineasJugador.parte_que_alcanza(prop, v, motor.catalogo_leyes)
+	var efectos: Array = v["efectos"].map(func(ef: Dictionary) -> Dictionary: return ef.merged({"delta": float(ef["delta"]) * parte}, true))
+	var riesgo := 0.0
+	for ef in efectos:
+		if ef["ind"] == "riesgo_ejecucion":
+			riesgo += float(ef["delta"])
+	var region := String(prop.get("region", ""))
+	return {"parte": parte, "efectos": efectos, "obra": TextosLinea.apertura_obra(motor, roundi(float(v["plazo_anios"]) * 365.0 * parte), region, riesgo, pid)}
 
 
 static func _nombrar(estado: Dictionary, prop: Dictionary, n_est: int, posiciones: Array = []) -> Control:
