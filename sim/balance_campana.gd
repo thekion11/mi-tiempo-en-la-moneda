@@ -16,11 +16,13 @@ static func filas(m: MotorTurno) -> Array[Dictionary]:
 		return res
 	var registro := _registro(m)
 	var topes: Dictionary = m.mod.campana_dec.cfg()["huella"]
+	var error := 0.0  # el historial guarda cada cosa redondeada a centésimas
 	var suma := {}  # "" → país; región → lo acumulado allí
 	for h: Dictionary in m.mod.campana_dec.historial():
 		var fuente := String(h["fuente"])
 		var region := String(h["region"])
 		var puntos := float(h["nac"]) + float(h["reg"]) * float(m.regiones.pesos.get(region, 0.0))
+		error += 0.5 / 100.0
 		suma[""] = float(suma.get("", 0.0)) + float(h["nac"])
 		if region != "":
 			suma[region] = float(suma.get(region, 0.0)) + float(h["reg"])
@@ -31,7 +33,7 @@ static func filas(m: MotorTurno) -> Array[Dictionary]:
 		var cola: Array = registro.get(tipo, [])
 		var d: Dictionary = cola.pop_front() if not cola.is_empty() else {}
 		var regional := region != "" and float(h["nac"]) == 0.0
-		var tope: bool = absf(float(suma[region if regional else ""])) >= float(topes["tope_region" if regional else "tope_nacional"]) - 0.05
+		var tope: bool = absf(float(suma[region if regional else ""])) >= float(topes["tope_region" if regional else "tope_nacional"]) - error
 		res.append({"tipo": tipo, "sem": int(h["sem"]), "region": region, "puntos": puntos, "en_region": float(h["reg"]), "mal": fuente != tipo, "tope": tope,
 			"id": String(d.get("accion", d.get("mensaje", d.get("resultado", "")))), "titulo": String(d.get("titulo", "")), "opcion": String(d.get("opcion", "")),
 			"propia": not DE_PARTIDA.has(tipo)})
@@ -51,7 +53,7 @@ static func extremos(m: MotorTurno) -> Dictionary:
 		if not bool(f["propia"]):
 			continue
 		n += 1
-		if float(f["puntos"]) > float(res.get("mejor", {"puntos": 0.004})["puntos"]):
+		if float(f["puntos"]) > float(res.get("mejor", {"puntos": 0.5 / 100.0})["puntos"]):
 			res["mejor"] = f
 		if not res.has("peor") or float(f["puntos"]) <= float(res["peor"]["puntos"]):
 			res["peor"] = f
