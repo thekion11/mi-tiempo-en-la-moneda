@@ -62,9 +62,9 @@ func _construir() -> void:
 		nf.name = "NombreFijo"
 		nf.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(nf)
-		col.add_child(FilasUI.nota("Juegas como el gobernante de la época: su nombre ya está puesto. El resto de tu personaje lo eliges tú."))
+		col.add_child(FilasUI.nota("Juegas en el papel de quien gobernaba en esa época: su nombre ya está puesto. El resto de tu personaje lo eliges tú."))
 	else:
-		_nombre = Tema.campo(tr("Nombre del candidato"), int(_cfg()["largo_nombre_max"]))
+		_nombre = Tema.campo(tr("Nombre en la cédula"), int(_cfg()["largo_nombre_max"]))
 		_nombre.custom_minimum_size.y = maxf(_nombre.custom_minimum_size.y, Tema.TACTIL)
 		_nombre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_nombre.text_changed.connect(func(_t: String) -> void: _mostrar_cara())

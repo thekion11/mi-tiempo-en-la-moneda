@@ -199,7 +199,8 @@ def textos_ui(carpeta: str = "game") -> dict[str, list[str]]:
 
 
 def leer_po(ruta: pathlib.Path = PO) -> tuple[dict[str, str], list[str]]:
-    ## msgid -> msgstr del catálogo; también la lista de msgid repetidos.
+    ## msgid -> msgstr del catálogo; también la lista de msgid repetidos. Una entrada con msgctxt (el mismo español con
+    ## otro sentido, p. ej. «Presidencia de la República» bajo la firma) queda como «contexto\x04msgid», como en gettext.
     pares: dict[str, str] = {}
     repetidos: list[str] = []
     if not ruta.exists():
@@ -210,15 +211,19 @@ def leer_po(ruta: pathlib.Path = PO) -> tuple[dict[str, str], list[str]]:
         if campo:
             actual[campo] = buf
 
+    def guardar() -> None:
+        if actual.get("msgid"):
+            clave = (actual["msgctxt"] + "\x04" if actual.get("msgctxt") else "") + actual["msgid"]
+            if clave in pares:
+                repetidos.append(clave)
+            pares[clave] = actual.get("msgstr", "")
+
     for linea in ruta.read_text(encoding="utf-8").splitlines() + [""]:
         s = linea.strip()
-        if s.startswith(("msgid ", "msgstr ")):
+        if s.startswith(("msgctxt ", "msgid ", "msgstr ")):
             cerrar()
-            if s.startswith("msgid ") and "msgid" in actual:
-                if actual["msgid"]:
-                    if actual["msgid"] in pares:
-                        repetidos.append(actual["msgid"])
-                    pares[actual["msgid"]] = actual.get("msgstr", "")
+            if s.startswith(("msgctxt ", "msgid ")) and "msgid" in actual:
+                guardar()
                 actual = {}
             campo, buf = s.split(" ", 1)[0], desescapar(s.split(" ", 1)[1][1:-1])
         elif s.startswith('"') and campo:
@@ -226,10 +231,7 @@ def leer_po(ruta: pathlib.Path = PO) -> tuple[dict[str, str], list[str]]:
         elif not s:
             cerrar()
             campo = None
-            if actual.get("msgid"):
-                if actual["msgid"] in pares:
-                    repetidos.append(actual["msgid"])
-                pares[actual["msgid"]] = actual.get("msgstr", "")
+            guardar()
             actual = {}
     return pares, repetidos
 

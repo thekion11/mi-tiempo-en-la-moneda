@@ -27,7 +27,7 @@ func _paso(m: MotorTurno, rng: RandomNumberGenerator) -> void:
 			if bool(m.continuar_carrera().get("ok", false)):
 				m.iniciar_turno()
 			return
-		"campana", "gobierno", "oposicion":
+		"campana", "gobierno", "oposicion", "previa":  # 27-dic-2026: la etapa previa corta antes de cada campaña siguiente
 			if rng.randf() < 0.5:
 				Bots.jugar_turno(m, "codicioso", rng)
 			for _a in range(rng.randi_range(0, 8)):
@@ -53,7 +53,7 @@ func _encuestas(m: MotorTurno, ctx: String) -> void:
 		_check(claves == ["etapa", "intencion", "margen", "regiones", "rival", "semana", "turno", "umbral"], "%s: claves de la encuesta %s" % [ctx, str(claves)])
 		_check(typeof(q["semana"]) == TYPE_INT and int(q["semana"]) > semana_prev, "%s: una encuesta por semana, con semanas crecientes (%s tras %d)" % [ctx, str(q["semana"]), semana_prev])
 		semana_prev = int(q["semana"])
-		_check(["campana", "oposicion"].has(String(q["etapa"])), "%s: etapa de encuesta «%s»" % [ctx, q["etapa"]])
+		_check(["campana", "oposicion", "previa"].has(String(q["etapa"])), "%s: etapa de encuesta «%s»" % [ctx, q["etapa"]])  # 27-dic: también la etapa previa corta
 		_check(is_finite(float(q["intencion"])) and float(q["intencion"]) >= 0.0 and float(q["intencion"]) <= 100.0, "%s: intención fuera de 0..100 (%s)" % [ctx, str(q["intencion"])])
 		_check(float(q["margen"]) >= float(cfg["margen_final"]) - 0.06 and float(q["margen"]) <= float(cfg["margen_inicial"]) + 0.06, "%s: margen fuera de límites (%s)" % [ctx, str(q["margen"])])
 		_check(q["umbral"] == null or (float(q["umbral"]) > 0.0 and float(q["umbral"]) <= 100.0), "%s: umbral inválido" % ctx)
@@ -151,7 +151,7 @@ func _init() -> void:
 			if rng.randf() < 0.012 and MotorTurno.ETAPAS_JUEGO.has(m.estado.etapa):
 				_snapshot(m, "%s paso %d (%s)" % [ctx, pasos, m.estado.etapa])
 				_dañar(m, rng, ctx)
-			_check(["campana", "gobierno", "oposicion", "fin_mandato", "crisis", "derrota_electoral"].has(m.estado.etapa), "%s: etapa inesperada «%s»" % [ctx, m.estado.etapa])
+			_check(["previa", "campana", "gobierno", "oposicion", "fin_mandato", "crisis", "derrota_electoral"].has(m.estado.etapa), "%s: etapa inesperada «%s»" % [ctx, m.estado.etapa])
 			_check(m.estado.ciclo >= ciclo_prev and m.estado.dias_carrera >= dias_prev, "%s: ciclo o dias_carrera retrocedieron (ciclo %d -> %d, días %d -> %d)" % [ctx, ciclo_prev, m.estado.ciclo, dias_prev, m.estado.dias_carrera])
 			ciclo_prev = m.estado.ciclo
 			_encuestas(m, ctx)

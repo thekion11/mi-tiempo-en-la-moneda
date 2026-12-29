@@ -1998,7 +1998,7 @@
    "apoyo": [
     "Esta vez cumplió. Lo reconozco, y eso que no me cuesta poco.",
     "Bien. En {lugar} esto se celebra, pero seguimos atentos.",
-    "Lo apoyo en esto, y que conste que no es costumbre.",
+    "En esto cuente conmigo, y que conste que no es costumbre.",
     "Así sí, Presidente. Siga así y nos vamos a entender.",
     "Para ser honesto, no lo esperaba. Bien hecho.",
     "Esto se lo reconocen en {lugar}. Ahora no lo arruine.",
@@ -2099,13 +2099,13 @@
   },
   "caudillo": {
    "saludo": [
-    "¡Presidente! En {lugar} lo esperan con asado, no se me haga el difícil.",
+    "¡Presidente! En {lugar} hay asado esperando, no se me ponga difícil.",
     "Buenos días. Vengo en nombre de toda la gente de {lugar}, que es mucha.",
     "Aquí me tiene. Usted sabe que en {lugar} mando yo, ¿no?",
     "Presidente, un abrazo. Ahora, hablemos de lo nuestro.",
     "¡Presidente! Le traje saludos de medio {lugar}. La otra mitad viene la próxima vez.",
     "Usted y yo nos entendemos. Siempre lo he dicho en {lugar}.",
-    "Buenos días, Presidente. Pasaba por Santiago y dije: vamos a verlo."
+    "Buenos días, Presidente. Pasaba por Santiago y dije: vamos a saludar."
    ],
    "apoyo": [
     "¡Eso es, Presidente! En {lugar} se lo vamos a agradecer en grande.",
@@ -2118,7 +2118,7 @@
    ],
    "critica": [
     "En {lugar} ya preguntan si usted sabe dónde queda.",
-    "Yo lo apoyé y ahora me deja mal parado con mi gente.",
+    "Yo le di mi apoyo y ahora me deja mal parado con mi gente.",
     "Así no se trata a {lugar}, Presidente.",
     "Me prometieron mucho y me cumplieron poco.",
     "Usted no conoce {lugar} como yo, y se nota.",

@@ -92,7 +92,7 @@ const TEXTOS := {
 	"lp_subdecision_no_disponible": "Retiros de empresas y ajustes de subsidios llegarán más adelante: elige solo la orientación.",
 	"lp_fuera_de_plazo": "El plazo de la Ley de Presupuestos se abre la semana del 30 de septiembre: espera esa semana.",
 	"lp_ya_presentada": "La ley de este año ya se presentó: vuelve el próximo septiembre.",
-	"lp_en_debate": "El proyecto ya está en debate en el Congreso: responde las demandas y usa «Pedir la votación» cuando estés listo.",
+	"lp_en_debate": "El proyecto ya está en debate en el Congreso: responde las demandas y usa «Pedir la votación» cuando quieras.",
 	"lpd_modo_invalido": "Ese modo de reparto no existe: elige recomendaciones, automático o manual.",
 	"lpd_sin_debate": "No hay un proyecto de presupuesto en debate: ingrésalo primero en el plazo del 30 de septiembre.",
 	"lpd_partida_invalida": "Esa partida no existe o es la misma: elige dos partidas distintas del reparto.",
@@ -275,8 +275,8 @@ const TEXTOS := {
 	"proyecto_no_en_tramite": "Ese proyecto no está en trámite en el Congreso: preséntalo primero.",
 	"limite_delegaciones": "Ya delegaste el máximo de cartas esta semana; se renueva la próxima.",
 	"encargo_en_espera": "Ese ministro ya hizo su encargo hace poco: vuelve a estar listo en unas semanas.",
-	"capacidad_obras": "Tus equipos ya ejecutan todas las obras que pueden: ningún ministro abre otra hasta que termine alguna. Juégala tú mismo o espera.",
-	"sin_visto_bueno_hacienda": "Hacienda no da el visto bueno: este encargo dejaría la caja casi vacía. Juégala tú mismo o espera a que la caja se recupere.",
+	"capacidad_obras": "Tus equipos ya ejecutan todas las obras que pueden: ningún ministro abre otra hasta que termine alguna. Juégala por tu cuenta o espera.",
+	"sin_visto_bueno_hacienda": "Hacienda no da el visto bueno: este encargo dejaría la caja casi vacía. Juégala por tu cuenta o espera a que la caja se recupere.",
 	"ministro_fuera_del_gabinete": "Ese ministro no está en tu gabinete: delega en uno de los que aparecen en la lista.",
 	"ministro_no_disponible": "Delegar solo se puede en gobierno: en campaña juega la carta con tus movimientos.",
 	"fiscal_insuficiente": "No alcanza la caja fiscal: juega cartas sin costo fiscal o que recauden, o espera a que la caja se recupere.",
@@ -295,7 +295,7 @@ const TEXTOS := {
 	"version_invalida": "Esa versión de la reforma no existe: elige una sola reelección o sin límite.",
 	"region_invalida": "Esa región no sirve para esta carta: toca otra región en el mapa.",
 	"fuera_de_previa": "Las candidaturas parlamentarias se inscriben solo en la etapa previa, antes de la campaña.",
-	"inscripcion_cerrada": "La inscripción de candidaturas cerró el 18 de agosto (Servel): sigue preparando tus listas con cartas hasta la campaña.",
+	"inscripcion_cerrada": "La inscripción de candidaturas ya cerró (Servel): sigue preparando tus listas con cartas hasta la campaña.",
 	"partido_invalido": "Ese partido no puede ir en tu pacto: elige otro de la lista.",
 	"ya_en_pacto": "Ya vas en lista común con ese partido: elige otro o deja el pacto.",
 	"pacto_lleno": "Tu pacto ya tiene el máximo de aliados: deja uno antes de sumar otro.",
@@ -443,8 +443,8 @@ static func texto(r: Dictionary) -> String:
 		var n := int(r["semanas"])
 		t = Idioma.t("El Congreso lo rechazó. Puedes volver a presentarla en %d %s, o reingresar una versión reducida desde «Presentar un proyecto».") % [n, Idioma.t("semana" if n == 1 else "semanas")]
 	if String(r.get("razon", "")) == "fiscal_insuficiente" and r.has("mensaje"):  # el Corrector: cuánto hay, cuánto pide y qué hacer
-		t = "%s %s" % [String(r["mensaje"]), String(r.get("alternativa", t))]
-	var alt := String(r.get("alternativa", ""))  # la salida del Corrector se muestra siempre (#174), sin repetirla
+		t = "%s %s" % [Idioma.t(String(r["mensaje"])), Idioma.t(String(r.get("alternativa", t)))]  # sim/ lo arma en español: FrasesSim
+	var alt := Idioma.t(String(r.get("alternativa", "")))  # la salida del Corrector se muestra siempre (#174), sin repetirla
 	if alt != "" and not t.contains(alt):
 		t = "%s %s" % [t, alt]
 	return t
