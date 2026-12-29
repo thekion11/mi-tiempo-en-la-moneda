@@ -87,6 +87,8 @@ static func inicio(datos: Dictionary, campo: LineEdit, region: OptionButton, ele
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 14)
 	var cara := CarreraCabecera.rostro("jugador|" + campo.text, 18, 3, "medio", "contento")
+	if campo.has_meta("_elegida"):
+		cara.pistas = cara.pistas.merged({"cara": campo.get_meta("_elegida")})
 	cara.name = "RostroInicio"
 	h.add_child(CarreraCabecera.marco(cara, true))
 	campo.set_meta("_cara", cara.get_instance_id())  # al redibujar hay otra cara: el campo recuerda la vigente
@@ -101,6 +103,16 @@ static func inicio(datos: Dictionary, campo: LineEdit, region: OptionButton, ele
 	out.append(h)
 	out.append(CarreraTarjetas.linea("personas", Idioma.t("Tu nombre"), 13, Tema.CREMA))
 	out.append(campo)
+	var elegir := Tema.boton("Elegir tu cara", Tema.OCEANO.lightened(0.14), Tema.TEXTO, 14, 48)
+	elegir.name = "ElegirCara"
+	var poner := func(c: Dictionary) -> void:
+		campo.set_meta("_elegida", c)
+		var hoy := int(campo.get_meta("_cara"))
+		if is_instance_id_valid(hoy):
+			var r := instance_from_id(hoy) as PersonajePixel
+			r.pistas = r.pistas.merged({"cara": c}, true)
+	elegir.pressed.connect(func() -> void: HojaCara.abrir(elegir, campo.text, campo.get_meta("_elegida", CaraJugador.de(campo.text)), poner, 18))
+	out.append(elegir)
 	out.append(CarreraTarjetas.linea("region", Idioma.t("Tu región"), 13, Tema.CREMA))
 	out.append(region)
 	out.append(CarreraTarjetas.linea("hogar", Idioma.t("Tu familia"), 13, Tema.CREMA))
