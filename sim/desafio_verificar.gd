@@ -47,12 +47,14 @@ static func carga(motor: MotorTurno, datos: Dictionary, huella_datos: String) ->
 
 static func sin_textos(entradas: Array) -> Array:
 	## Copia de las entradas sin lo que escribió el jugador: el único texto libre del guardado son los nombres de una línea de Metro
-	## y sus estaciones («aprobar_propuesta» › «nombres»); queda el marcador fijo {} (= sin nombres propios: los de siempre). El partido
+	## y sus estaciones («aprobar_propuesta» › «nombres», o «b» en una línea libre); queda el marcador fijo {} (= sin nombres propios: los de siempre). El partido
 	## (con el nombre del partido o del personaje) no viaja en el código: se rearma con la semana.
 	var out := entradas.duplicate(true)
 	for e in out:
 		if e is Dictionary and str(e.get("tipo")) == "aprobar_propuesta" and e.has("nombres"):
 			e["nombres"] = {}
+		elif e is Dictionary and str(e.get("tipo")) == "ext" and str(e.get("modulo")) == LineasLibres.MODULO:
+			e["b"] = ""  # líneas libres: ahí van los nombres (sim/lineas_libres.gd)
 	return out
 
 
@@ -63,6 +65,8 @@ static func con_textos(entradas: Array) -> bool:
 			var n := LineasJugador.nombres_limpios(e["nombres"])
 			if String(n["linea"]) != "" or (n["estaciones"] as Array).any(func(x: Variant) -> bool: return String(x) != ""):
 				return true
+		if e is Dictionary and str(e.get("tipo")) == "ext" and str(e.get("modulo")) == LineasLibres.MODULO and str(e.get("b", "")) != "":
+			return true
 	return false
 
 

@@ -159,6 +159,8 @@ FUENTES = {
     "imprevistos_obra.json": ("", "", ["reglas.texto_motivo", "reglas.texto_marca", "reglas.sin_respuesta", "casos.*.titulo", "casos.*.texto", "casos.*.opciones.*.texto", "casos.*.opciones.*.bien", "casos.*.opciones.*.mal", "casos.*.opciones.*.marca"]),
     "dias_red.json": ("", "", ["reglas.texto_motivo", "reglas.sin_respuesta.mal", "dias.*.titulo", "dias.*.texto", "dias.*.opciones.*.texto", "dias.*.opciones.*.bien", "dias.*.opciones.*.mal"]),
     "voz_ciudadana.json": ("", "", [f"{g}.*.{c}" for g in ("concretas", "nombres", "ambiguas") for c in ("firma", "texto", "cumplido", "lugar", "fondo", "opciones.*.texto", "opciones.*.propone", "opciones.*.remate")] + ["contingencias.*.titulo", "contingencias.*.pregunta", "contingencias.*.posturas.*.texto"]),
+    "lineas_libres.json": ("", "", ["modos.*.nombre", "modos.*.obra", "textos.*", "ritmos.*.nombre", "referencias.*.nombre", "decisiones.lista.*.titulo", "decisiones.lista.*.texto",
+                                    "decisiones.lista.*.opciones.*.texto", "decisiones.lista.*.opciones.*.nota", "decisiones.lista.*.opciones.*.ventaja", "decisiones.lista.*.opciones.*.corto"]),  # construcción libre de líneas
     "campana_mazo.json": ("eventos", "id", ["titulo", "descripcion", "opciones.*.texto"]),
     # §R15: versiones alternativas de los eventos fijos de la campaña
     "campana_variantes.json": ("variantes", "id", ["titulo", "descripcion", "opciones.*.texto"]),

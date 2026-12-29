@@ -30,7 +30,8 @@ static func _recorrido(linea: Dictionary) -> Control:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 2)
 	var estado := Idioma.t("operativa") if String(linea["estado"]) == "operativa" else Idioma.t("en construcción")
-	v.add_child(Tema.etiqueta_corta("%s · %s · %s" % [linea["id"], Idioma.t(String(linea["nombre"])), estado], 11, Tema.GRIS_CLARO, false, 700))
+	var color := ColoresLinea.de(String(linea["id"]))  # el mismo del mapa
+	v.add_child(Tema.etiqueta_corta("%s · %s · %s" % [linea["id"], TextosLinea.propia(linea), estado], 11, Tema.GRIS_CLARO, false, 700))
 	var sc := ScrollContainer.new()
 	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER  # se desliza sin barra (la barra invisible quitaba alto a la tira)
@@ -41,12 +42,12 @@ static func _recorrido(linea: Dictionary) -> Control:
 	for i in range(nombres.size()):
 		if i > 0:
 			var tramo := ColorRect.new()
-			tramo.color = UrbanoBase.COLOR_PROPIA
+			tramo.color = color
 			tramo.custom_minimum_size = Vector2(18, 4)
 			tramo.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			fila.add_child(tramo)
 		var punto := PanelContainer.new()
-		var sb := Tema.caja(Color.WHITE, 8, UrbanoBase.COLOR_PROPIA, 3)
+		var sb := Tema.caja(Color.WHITE, 8, color, 3)
 		sb.content_margin_left = 0
 		sb.content_margin_right = 0
 		sb.content_margin_top = 0
@@ -79,7 +80,7 @@ static func _recorrido(linea: Dictionary) -> Control:
 	borde.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	borde.offset_left = -48.0
 	marco.add_child(borde)
-	var flecha := Tema.etiqueta_corta("›", 18, UrbanoBase.COLOR_PROPIA, true)
+	var flecha := Tema.etiqueta_corta("›", 18, color, true)
 	flecha.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	flecha.offset_left = -14.0
 	flecha.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -166,7 +167,7 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	col.offset_bottom = -22
 	col.add_theme_constant_override("separation", 10)
 	capa.add_child(col)
-	var variante := String(obra.get("variante", ""))
+	var variante := "" if String(obra.get("propuesta", "")).begins_with("libre_") else String(obra.get("variante", ""))
 	col.add_child(Tema.etiqueta(Idioma.t("OBRA APROBADA%s") % ((Idioma.t(" · VARIANTE ") + variante) if variante != "" else ""), 10, Tema.GRIS_CLARO, false, 700))
 	var caja_titulo := MarginContainer.new()  # el título no pasa por debajo del botón de cerrar (×) de la esquina
 	caja_titulo.add_theme_constant_override("margin_right", 44)
@@ -192,7 +193,7 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	pila.custom_minimum_size = Vector2(0, 250)
 	tarjeta.add_child(pila)
 	pila.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var dia := _pildora(Idioma.t("Semana %d de %d") % [ceili(float(obra["dias_avanzados"]) / 7.0), ceili(float(obra["dias_totales"]) / 7.0)], Color.WHITE, Tema.TINTA)  # F11
+	var dia := _pildora(Idioma.t("Avance: %d %%") % int(100.0 * float(obra["dias_avanzados"]) / maxf(1.0, float(obra["dias_totales"]))) if String(obra.get("propuesta", "")).begins_with("libre_") else Idioma.t("Semana %d de %d") % [ceili(float(obra["dias_avanzados"]) / 7.0), ceili(float(obra["dias_totales"]) / 7.0)], Color.WHITE, Tema.TINTA)  # F11
 	dia.position = Vector2(12, 10)
 	pila.add_child(dia)
 	var fase_pill := _pildora("", Tema.TINTA, Tema.TEXTO)
@@ -216,7 +217,7 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	izq.add_child(tarjeta)
 	for ln in lineas_jugador:  # obra de una línea del jugador: muestra su recorrido
 		if ln["id"] == String(obra.get("linea", "")):
-			var rec := _recorrido(ln)
+			var rec := _recorrido(ln.merged({"nombres_estaciones": obra["estaciones"], "estado": "en_construccion"}, true) if obra.has("estaciones") else ln)  # de una ampliación, solo lo nuevo
 			rec.name = "RecorridoLinea"
 			izq.add_child(rec)
 	var info := Tema.etiqueta("", 12, Color("#3C4A5A"))

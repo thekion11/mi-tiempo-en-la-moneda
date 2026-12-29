@@ -13,6 +13,15 @@ static func _categoria_de(motor: MotorTurno, obra: Dictionary) -> String:
 	return String(motor._cartas_por_id[id]["categoria"]) if motor._cartas_por_id.has(id) else ""
 
 
+static func _trazado_de(motor: MotorTurno, obra: Dictionary) -> Array:
+	## Recorrido de la línea (o de la ampliación) que construye la obra; [] si no es una línea del jugador.
+	for ln in motor.estado.lineas_jugador:
+		if String(obra.get("linea", "")) != "" and String(ln["id"]) == String(obra["linea"]):
+			var amplia: Array = ln.get("ampliaciones", [])
+			return amplia[0]["trazado"] if obra.has("ampliacion") and not amplia.is_empty() else ln["trazado"]
+	return []
+
+
 static func _trazado_propuesta(motor: MotorTurno) -> Array:
 	## Vista previa de una propuesta abierta (aún sin aprobar). Las líneas ya aprobadas se dibujan como líneas del jugador.
 	for pid in motor.estado.propuestas_abiertas:
@@ -20,7 +29,7 @@ static func _trazado_propuesta(motor: MotorTurno) -> Array:
 	return []
 
 
-static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al_abrir_obra: Callable) -> Control:
+static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al_abrir_obra: Callable, al_trazar: Callable = Callable()) -> Control:
 	var capa := ColorRect.new()
 	capa.color = Tema.FONDO_CLARO
 	capa.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -78,17 +87,28 @@ static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al
 	for e in ["normal", "hover", "pressed"]:
 		trenes.add_theme_stylebox_override(e, Tema.caja(Color.WHITE, 12, Color("#C9C2B0"), 1))
 	trenes.pressed.connect(func() -> void: capa.add_child(PantallaTrenes.crear()))
-	var accesos := HBoxContainer.new()  # «Tus líneas» solo aparece cuando ya creaste una línea (idea 3 de «Prepara las cinco», 26-dic-2026)
-	accesos.add_theme_constant_override("separation", 8)
-	if PantallaRed.hay(motor):
+	var accesos := HFlowContainer.new()  # si no caben en una fila (letra grande, celular angosto), pasan a otra: el mapa no se sale
+	accesos.add_theme_constant_override("h_separation", 8)
+	accesos.add_theme_constant_override("v_separation", 6)
+	var atajos: Array[Button] = []
+	if al_trazar.is_valid() and motor.estado.etapa == "gobierno" and motor.mod.lineas.activo():
+		var trazar := Tema.boton("Traza una línea  ›", Tema.ORO, Tema.TINTA, 13, 44)
+		trazar.name = "TrazarLinea"
+		trazar.pressed.connect(func() -> void:
+			capa.queue_free()
+			al_trazar.call())
+		atajos.append(trazar)
+	if PantallaRed.hay(motor):  # «Tus líneas» solo aparece cuando ya creaste una línea (idea 3 de «Prepara las cinco», 26-dic-2026)
 		var red := Tema.boton("Tus líneas  ›", Tema.ORO, Tema.TINTA, 13, 44)
 		red.name = "BotonTuRed"
 		red.pressed.connect(func() -> void: capa.add_child(PantallaRed.crear(motor)))
-		accesos.add_child(red)
-		trenes.text = "Trenes de EFE  ›"
-	for b in [trenes] + accesos.get_children():
+		atajos.append(red)
+	if not atajos.is_empty():
+		trenes.text = Idioma.t("Trenes  ›") if atajos.size() == 2 else Idioma.t("Trenes de EFE  ›")
+	atajos.append(trenes)
+	for b in atajos:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	accesos.add_child(trenes)
+		accesos.add_child(b)
 	if not Disposicion.activa():  # teléfono: bajo los filtros; escritorio: arriba de la columna de obras (el mapa conserva su alto)
 		col.add_child(accesos)
 	var izq: BoxContainer = col  # el mapa con su leyenda y notas
@@ -168,7 +188,11 @@ static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al
 				lista.append(o)
 		var mk: Array = []
 		for o in lista:
-			mk.append({"pct": roundi(100.0 * float(o["dias_avanzados"]) / float(o["dias_totales"])), "color": Tema.ROJO if int(estado["filtro"]) == 0 else f[2]})
+			var marca := {"pct": roundi(100.0 * float(o["dias_avanzados"]) / float(o["dias_totales"])), "color": Tema.ROJO if int(estado["filtro"]) == 0 else f[2]}
+			var tr_linea := _trazado_de(motor, o)
+			if not tr_linea.is_empty():
+				marca["p"] = tr_linea[tr_linea.size() / 2]
+			mk.append(marca)
 		mapa.marcadores = mk
 		var cab2 := HBoxContainer.new()
 		cab2.add_child(Tema.etiqueta_corta("Obras en curso", 16, Tema.TINTA, true))

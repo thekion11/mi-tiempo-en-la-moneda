@@ -25,6 +25,21 @@
    "A": "tranvia",
    "B": "tranvia",
    "C": "tranvia"
+  },
+  "libre_metro": {
+   "A": "metro_subterraneo"
+  },
+  "libre_viaducto": {
+   "A": "metro_viaducto"
+  },
+  "libre_tranvia": {
+   "A": "tranvia"
+  },
+  "libre_tren": {
+   "A": "tren"
+  },
+  "libre_buses": {
+   "A": "corredor_buses"
   }
  },
  "orden_remates": [

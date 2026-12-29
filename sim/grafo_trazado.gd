@@ -89,6 +89,16 @@ func listo() -> bool:
 	return not (_crudo.get("nodos", []) as Array).is_empty()
 
 
+func demanda() -> Dictionary:
+	## Habitantes, destinos y red real por zona (data/geo/demanda_santiago.json), para analizar las líneas libres; {} si los datos no la traen.
+	return _crudo.get("demanda", {})
+
+
+func calles() -> Dictionary:
+	## Red de calles mayores para trazar líneas libres (data/geo/calles_santiago.json); {} si los datos no la traen.
+	return _crudo.get("calles", {})
+
+
 func nodo_cercano(p: Vector2) -> String:
 	## Id del nodo del grafo más cercano a un punto del mapa.
 	var mejor := ""

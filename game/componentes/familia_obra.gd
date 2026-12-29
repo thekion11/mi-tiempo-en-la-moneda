@@ -256,7 +256,7 @@ static func valores(obra: Dictionary, motor: MotorTurno) -> Dictionary:
 	var est: Array = []
 	if not ln.is_empty():
 		linea = String(ln["nombre"]) if bool(ln.get("nombre_propio", false)) else Idioma.t("Línea %s") % String(ln["id"])
-		est = ln.get("nombres_estaciones", [])
+		est = obra.get("estaciones", ln.get("nombres_estaciones", []))  # de una ampliación, las que suma
 	var dias_turno := float(motor.estado.dias_por_turno) if motor != null else 7.0
 	var ret := int(obra.get("retrasos", 0))
 	var semanas := ceili(float(obra.get("dias_totales", 0)) / maxf(1.0, dias_turno)) + ret

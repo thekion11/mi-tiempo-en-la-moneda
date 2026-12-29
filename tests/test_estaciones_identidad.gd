@@ -18,6 +18,9 @@ func _init() -> void:
 func _correr() -> void:
 	Idioma.aplicar("es")
 	var d := Datos.cargar_todo()
+	for p in d["propuestas"]:  # la prueba cuenta con las cinco estaciones que tenía cada variante antes de combinar con la red
+		for x in p["variantes"]:
+			x["estaciones"] = x.get("estaciones_antes", x["estaciones"])
 	_poner(d)
 	_abrir(d)
 	_semana(d)
