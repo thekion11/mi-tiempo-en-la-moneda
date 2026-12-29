@@ -1358,7 +1358,7 @@
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo.
 - `amanecer() -> void` — Cada semana de gobierno: lee lo nuevo del registro, mueve la lealtad de cada facción, revisa demandas y quiebres y recalcula los díscolos.
 - `nombre(i: int, es: bool = false) -> String` — Nombre de la facción `i` (texto de data/lineas_personajes.json › facciones › nombres; `es`: el original, para el registro).
-- `lider(i: int) -> Dictionary` — Líder ficticio de la facción `i`: {nombre, genero} (leyes.json › facciones › lideres, uno por lado ideológico); son de hoy, así que en una época anterior a 1990 (FinEpoca.antigua, como el elenco de la pantalla final) el ala es genérica y va sin nombre («»).
+- `lider(i: int) -> Dictionary` — Líder ficticio de la facción `i`: {nombre, genero}, sorteado con la semilla en leyes.json › facciones › lideres (la misma persona toda la carrera). Son de hoy: en una época anterior a 1990 (FinEpoca.antigua) el ala va sin nombre («»).
 
 ## `FalloSuprema` (`sim/fallo_suprema.gd`)
 
@@ -2022,6 +2022,11 @@
 - `pendiente() -> Dictionary` — Consulta abierta ahora: {inicio, ministro, cartera, vence} o {} si no hay ninguna.
 - `lealtad(cartera: String) -> float` — Puntos de lealtad que suman las respuestas a las consultas de esa cartera (acotados a ± lealtad_tope).
 - `golpe_delegacion(ministro_id: String) -> void` — §R7: un encargo delegado que fracasa daña la relación con ese ministro: baja la lealtad de su cartera (leyes.json › delegacion ›
+- `tope() -> float` — Cuánto puede subir o bajar la lealtad de una cartera (0 si la sección no existe).
+- `nuevo_ministro(cartera: String, sale: String, entra: String) -> void` — Cambió quien ocupa esa cartera: empieza sin historia contigo (ni decisiones ni lealtad). La lealtad de quien se fue queda guardada con
+- `relevo(antes: Array, ahora: Array) -> void` — Al nombrar otro gabinete: cada cartera que cambió de manos empieza de cero (o como quedó con esa persona, si ya había estado).
+- `dolidos() -> int` — Ministros y exministros que terminaron mal contigo (lealtad de dolido_bajo o menos).
+- `sumar_lealtad(cartera: String, delta: float) -> void` — Mueve la lealtad de una cartera, dentro de ± lealtad_tope.
 - `recargo_delegacion(ministro_id: String) -> float` — §R7: probabilidad de fallo extra al delegar en un ministro resentido (lealtad negativa de su cartera × recargo_por_deslealtad).
 - `responder(id: String) -> Dictionary` — Responde la consulta abierta. {ok, cartera, lealtad} o {ok:false, razon} sin cambiar nada.
 - `amanecer() -> void` — Si la consulta del periodo venció sin respuesta, cuenta como posponer.
@@ -2449,6 +2454,8 @@
 - `asignar(slot: String, nivel: String, prioridades: Array = []) -> Dictionary` — Asigna presupuesto extra a un ministerio por una temporada. prioridades: ids de cartas (obras, leyes o promesas de su sector; vacío = automático).
 - `fijar_prioridades(slot: String, prioridades: Array) -> Dictionary` — Cambia las prioridades de un ministerio con extra en curso (mismo máximo).
 - `amanecer() -> void` — Cada semana de gobierno: cada ministerio con extra acelera obras y leyes de su sector (más las prioritarias, menos su agenda propia) y baja el riesgo de ejecución;
+- `dias_investigacion(tec: String) -> float` — Días por semana que hoy le suma el presupuesto extra a una investigación en curso, antes del tope (0 si Ciencia no tiene extra).
+- `dias_investigacion_nivel(slot: String, nivel: String) -> float` — Días por semana que un refuerzo de ese nivel le sumaría hoy a una investigación priorizada, ya con su tope (para elegir antes de pagar).
 
 ## `MotorRecompensa` (`sim/motor_recompensa.gd`)
 
@@ -2526,6 +2533,14 @@
 - `cancelar(id: String) -> Dictionary` — Cancela un programa en curso: lo gastado no se devuelve. {ok} o {ok:false, razon}.
 - `recurrente(clave: String) -> float` — Suma de bono.recurrente[clave] de las tecnologías completadas (§DU: fiscal_semanal, rendimiento_empresas). Siguen en otros gobiernos.
 - `amanecer() -> void` — Paso semanal en gobierno: suma el aporte recurrente a la caja, cobra el costo de cada programa, avanza (salvo retraso) y completa los que llegan a su plazo.
+- `para_presupuesto() -> Dictionary` — {ministerio: [{carta_id, titulo, tipo, tec}]}: las investigaciones en curso como proyectos que el presupuesto extra puede acelerar
+- `dias_impulso(id: String) -> float` — Días por semana que hoy adelanta el presupuesto extra, ya con el tope (para la interfaz).
+- `tope_impulso() -> float` — Lo más que el presupuesto extra adelanta una investigación en una semana, en días.
+- `dias_posibles() -> float` — Lo más que hoy podría adelantar una investigación por semana el mejor refuerzo que se le puede dar a su ministerio.
+- `con_caja(id: String) -> bool` — La caja de hoy alcanza para el costo semanal del programa; si al empezar la semana no alcanza, queda en pausa (como en amanecer).
+- `aviso_impulso(id: String) -> String` — Qué decir hoy de su avance con presupuesto extra: «gana» (días por semana), «sin_caja» (puede quedar en pausa), «puede» (se le puede dar extra a
+- `anotar_extra(id: String, dias: float) -> void` — Anota los días que el presupuesto extra le da esta semana a un programa; se suman en amanecer, si la semana se paga.
+- `impulsar(id: String, dias: float) -> void` — Suma días de avance a un programa en curso (con tope semanal); los que completan una semana la suman, y puede terminarlo.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo tec.
 - `cartas_permanentes() -> Array` — Ids de las cartas permanentes (una por tecnología completada, en orden de completado).
 - `recarga_restante(id: String) -> int` — Semanas que faltan para volver a jugar la carta permanente `id` (0 si está lista).
@@ -3419,6 +3434,14 @@
 - `postura(post: String) -> Dictionary` — Cambia la postura de la ronda en curso. {ok} o {ok:false, razon}.
 - `amanecer() -> void` — Cierra la ronda que vence: la postura aplica su efecto, la ronda resulta o no, y con todas cerradas vota el Congreso.
 - `reproducir(ent: Dictionary) -> void` — Replay de las entradas «tratado» y «postura» del módulo «exterior».
+
+## `TratoMinistros` (`sim/trato_ministros.gd`)
+
+- `static cfg(m: MotorTurno, accion: String) -> Dictionary` — {lealtad, partido} de una acción: meta, subir, bajar, errores o acelerar ({} si la sección no existe).
+- `static quien(m: MotorTurno, accion: String, cual: Variant = null) -> String` — Ministro que lo ejecuta ("" si no hay): el titular del sector de la meta o del índice, el de la carta de la obra, o quien peor ejecuta.
+- `static aliado_de(m: MotorTurno, slot: String) -> String` — Partido de tu coalición que tiene ese ministerio como cuota ("" si ninguno).
+- `static prever(m: MotorTurno, accion: String, cual: Variant = null) -> Dictionary` — Lo que de verdad cambiaría (solo lectura): {ministro, cartera, hoy, lealtad, aliado, partido}; {} si nadie lo ejecuta.
+- `static aplicar(m: MotorTurno, accion: String, cual: Variant = null) -> Dictionary` — Aplica el cambio de trato de un movimiento ya pagado y devuelve lo que cambió (lo de prever).
 
 ## `TrazoLinea` (`sim/trazo_linea.gd`)
 

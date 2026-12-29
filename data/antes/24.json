@@ -1,0 +1,80 @@
+{
+ "nota": "Generado por tools/generar_antes.gd: lo que cambió en los datos después de la versión 24 del guardado (sim/datos_antes.gd). No editar a mano.",
+ "parche": {
+  "entra": {
+   "leyes": {
+    "entra": {
+     "consultas_ministros": {
+      "quita": [
+       "dolido_bajo"
+      ]
+     },
+     "facciones": {
+      "entra": {
+       "lideres": {
+        "pone": {
+         "derecha": [
+          {
+           "genero": "m",
+           "nombre": "Gonzalo Larraín Vial"
+          },
+          {
+           "genero": "f",
+           "nombre": "Patricia Echaurren Silva"
+          },
+          {
+           "genero": "m",
+           "nombre": "Héctor Cayupán Mora"
+          }
+         ],
+         "izquierda": [
+          {
+           "genero": "f",
+           "nombre": "Ximena Cuevas Lagos"
+          },
+          {
+           "genero": "m",
+           "nombre": "Rodrigo Saavedra Pinto"
+          },
+          {
+           "genero": "f",
+           "nombre": "Juana Millanao Ríos"
+          }
+         ]
+        }
+       }
+      }
+     },
+     "movimientos_internos": {
+      "quita": [
+       "personas"
+      ]
+     },
+     "puntos_habilidad": {
+      "entra": {
+       "nodos": {
+        "entra": {
+         "hac_2": {
+          "entra": {
+           "mods": {
+            "pone": {
+             "costo_subsidios": -0.1
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "tecnologias": {
+      "quita": [
+       "impulso"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "version": 24
+}

@@ -122,6 +122,8 @@ func _correr() -> void:
 	var c := CinematicaLegado.mostrar(raiz, m, func() -> void: llamado[0] = true)
 	_check(c != null, "con animaciones aparece la cinemática")
 	_check(c.despedida == CinematicaLegado.deja_la_moneda(m), "la despedida la decide la partida")
+	c._llenar_mapa(1.0)
+	_check(c._mapa.accessibility_name.contains("que dejaste") and not c._mapa.accessibility_name.contains("toca"), "el mapa de la cinemática conserva su nombre al llenarse (%s)" % c._mapa.accessibility_name)
 	c.salir()
 	await create_timer(0.6).timeout
 	_check(llamado[0], "saltarla sigue al balance")

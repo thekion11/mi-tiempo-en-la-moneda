@@ -35,6 +35,17 @@ func _correr() -> void:
 	h.configurar_votos(50, 30, 2, 18)
 	_check(h.accessibility_name.contains("30") and h.accessibility_name.contains("18"), "votación: a favor y en contra")
 	h.queue_free()
+	# 3b) Mapas: el que se toca lo dice; el que solo se mira conserva el nombre que le puso quien lo creó, también al volver a pintarse.
+	var geo: Dictionary = Datos.leer_json("res://data/geo/regiones_mapa.json")
+	var tocable := MapaChile.new()
+	tocable.cargar_geo(geo)
+	tocable.actualizar(aprob)
+	_check(tocable.accessibility_name.contains("toca una región"), "el mapa del día dice que se toca")
+	var mirado := PantallaEleccion._mapa_ganador(geo, datos["regiones"], [])
+	mirado.actualizar(aprob)
+	_check(mirado.accessibility_name.contains("quién gana") and not mirado.accessibility_name.contains("toca"), "el mapa de la elección y de las intermedias dice qué muestra, también tras el recuento (%s)" % mirado.accessibility_name)
+	tocable.free()
+	mirado.free()
 	# 4) Botón de ícono: el nombre sale de su pista.
 	var b := Button.new()
 	b.tooltip_text = "Buscar cartas"

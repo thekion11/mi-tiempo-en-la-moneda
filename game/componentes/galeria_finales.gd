@@ -60,6 +60,9 @@ func _ready() -> void:
 	col.add_child(Tema.etiqueta("TU COLECCIÓN", 10, Tema.ORO, true))
 	col.add_child(Tema.etiqueta("Finales y logros", FilasUI.TAM_TITULO_PANTALLA, Tema.TEXTO, true))
 	col.add_child(Tema.etiqueta("Se guardan entre partidas. Las partidas con trucos no suman.", 11, Tema.TEXTO_SUAVE))
+	var premios := FilasUI.col(0)
+	_premios(premios)
+	col.add_child(premios)
 	col.add_child(FilasUI.titulo(tr("Finales: %d de %d") % [d["n_finales"], d["finales"].size()]))
 	for f in d["finales"]:
 		col.add_child(_ficha(f))
@@ -110,6 +113,13 @@ func _ready() -> void:
 	tarjeta.offset_top = Tema.margen_superior(24.0)
 	tarjeta.offset_bottom = -maxf(12.0, Tema.margen_inferior(12.0))
 	add_child(tarjeta)
+
+
+func _premios(caja: Control) -> void:
+	## Los premios visuales; al usar o quitar uno se rehacen en su lugar.
+	for h in caja.get_children():
+		h.queue_free()
+	caja.add_child(PremiosVisuales.seccion(func() -> void: _premios(caja)))
 
 
 func _ficha(f: Dictionary) -> Control:

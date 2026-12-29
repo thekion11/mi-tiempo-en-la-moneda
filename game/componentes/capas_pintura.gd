@@ -52,6 +52,7 @@ static func pintar(mapa: MapaChile, riel: RielRegiones, m: MotorTurno) -> void:
 	mapa.accessibility_name = Idioma.t("Mapa de Chile por %s: toca una región o usa la lista de regiones") % Idioma.t(String(TITULOS[actual(m)])).to_lower()
 	riel.boton_capa.accessibility_description = Idioma.t("Ahora: %s") % Idioma.t(String(TITULOS[actual(m)]))
 	mapa.queue_redraw()
+	MiniMapa.al_dia(mapa)
 	if mapa._vivo != null:
 		mapa._vivo.queue_redraw()
 

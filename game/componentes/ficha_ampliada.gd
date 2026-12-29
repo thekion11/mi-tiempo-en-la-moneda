@@ -8,6 +8,7 @@ var carta: Dictionary = {}
 var costo: int = 0
 var leyes: Dictionary = {}
 var aviso: String = ""  # §FB #112: «Puedes volver a presentarla en N semanas» si la ley fue rechazada hace poco
+var version: String = ""  # reforma de reelección: qué versión elegiste o que falta elegirla (ReeleccionTextos)
 var _arte: Control
 var _sabor: Label
 var _dato: Label  # #148: línea «Dato real» con su fuente
@@ -93,6 +94,10 @@ func _ready() -> void:
 		v.add_child(Tema.etiqueta(marcas, 12, Tema.GRIS_CLARO, false, 600))
 	if aviso != "":  # §FB #112: ley rechazada hace poco (Art. 68 si cayó en la cámara de origen)
 		v.add_child(Tema.etiqueta(aviso, 12, Tema.mal_tinta(), false, 600))
+	if version != "":
+		var lv := Tema.etiqueta(version, 12, Tema.TINTA, false, 700)
+		lv.name = "Version"
+		v.add_child(lv)
 	var efectos := VBoxContainer.new()
 	efectos.add_theme_constant_override("separation", 4)
 	for ef in carta.get("efectos", []):

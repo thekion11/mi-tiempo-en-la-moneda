@@ -176,7 +176,7 @@ static func rotular(ci: CanvasItem, nombres: Dictionary, ids: Array, zoom: float
 		return tocables
 	var f := Tema.fuente_texto(600)
 	var vista := Rect2(Vector2.ZERO, (ci as Control).size)
-	var puestos: Array[Rect2] = []
+	var puestos: Array[Rect2] = MiniMapa.zonas(ci as MapaChile) if ci is MapaChile else [] as Array[Rect2]  # ni sobre los botones ni sobre el mini-mapa
 	for id in ids:
 		var p: Vector2 = a_pantalla.call(String(id))
 		var nombre := String(nombres.get(id, ""))

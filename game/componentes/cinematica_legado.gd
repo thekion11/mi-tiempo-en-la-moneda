@@ -132,6 +132,7 @@ func _armar_mapa() -> void:
 	_mapa.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_mapa.cargar_geo(Datos.leer_json("res://data/geo/regiones_mapa.json"))
 	_mapa.actualizar({})
+	_mapa.accessibility_name = Idioma.t("Mapa del Chile que dejaste")  # aquí no se toca
 	_mapa.modulate.a = 0.0
 	add_child(_mapa)
 	var marco := Panel.new()  # el mapa enmarcado como un cuadro, con filo dorado (sobrio: crema)

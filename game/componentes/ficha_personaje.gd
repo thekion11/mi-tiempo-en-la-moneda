@@ -105,6 +105,7 @@ static func _contenido(col: VBoxContainer, motor: MotorTurno, avisar: Callable, 
 	var gob := motor.estado.etapa == "gobierno"
 	yo.add_child(Tema.etiqueta(Idioma.t("Presidencia de la República") if gob else Idioma.t("Candidatura presidencial"), 12, Tema.TEXTO_SUAVE))
 	var busto := cara("jugador", nombre, "presidente" if gob else "", 3, "busto")
+	busto.premios = PremiosVisuales.puestos()
 	if EscenarioModos.nombre_jugador(motor.estado.partido) == "":  # la de un gobernante de la época no se cambia
 		var b_cara := Tema.boton("Cambiar la cara", Tema.OCEANO.lightened(0.14), Tema.TEXTO, 13, 44)
 		b_cara.name = "CambiarCara"

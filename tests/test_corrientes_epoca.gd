@@ -39,8 +39,9 @@ func _nombres(datos: Dictionary) -> PackedStringArray:
 	## Todos los líderes de las facciones (los dos lados ideológicos).
 	var res := PackedStringArray()
 	for lado in datos["leyes"]["facciones"]["lideres"]:
-		for l in datos["leyes"]["facciones"]["lideres"][lado]:
-			res.append(String(l["nombre"]))
+		for ala: Array in datos["leyes"]["facciones"]["lideres"][lado]:  # quienes pueden encabezar cada ala
+			for l: Dictionary in ala:
+				res.append(String(l["nombre"]))
 	return res
 
 
@@ -110,8 +111,8 @@ func _con_lideres(datos: Dictionary, m: MotorTurno, quien: String, nombres: Pack
 	_check(not FinEpoca.antigua(m) and fc.activo(), "%s: facciones activas" % quien)
 	var lado := fc.lado()
 	for i in range(FaccionesPartido.IDS.size()):
-		var esperado := String(datos["leyes"]["facciones"]["lideres"][lado][i]["nombre"])
-		_check(String(fc.lider(i)["nombre"]) == esperado and esperado in nombres, "%s: el ala %d tiene su líder (%s)" % [quien, i, fc.lider(i)["nombre"]])
+		var posibles: Array = (datos["leyes"]["facciones"]["lideres"][lado][i] as Array).map(func(l: Dictionary) -> String: return l["nombre"])
+		_check(String(fc.lider(i)["nombre"]) in posibles and String(fc.lider(i)["nombre"]) in nombres, "%s: el ala %d tiene su líder (%s)" % [quien, i, fc.lider(i)["nombre"]])
 	if fc.estado().is_empty():
 		m.terminar_turno()
 	var hoja := await _hoja(m)
