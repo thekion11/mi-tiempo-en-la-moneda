@@ -106,7 +106,7 @@ static func resolver(m: MotorTurno, n: NocheMoneda, st: Dictionary, sem: int) ->
 		var acc := {"accion": "secuela", "t": t, "k": k, "pj": pj}
 		var pr_ref := String(c.get("prensa", _NADA).get(k, ""))  # las secuelas que trascienden son noticia (leyes.json › noche_moneda › prensa; HechosPrensa)
 		if pr_ref != "":
-			acc.merge({"prensa": "noche", "ref": pr_ref})
+			HechosPrensa.con_prensa(m.estado, acc, "noche", pr_ref)
 		m.estado.registrar_accion("noche", acc, true)
 	while sec.size() > 4:
 		sec.pop_front()

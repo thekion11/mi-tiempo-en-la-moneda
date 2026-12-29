@@ -1504,6 +1504,7 @@
 
 ## `HechosPrensa` (`sim/hechos_prensa.gd`)
 
+- `static con_prensa(e: EstadoSimulacion, detalle: Dictionary, prensa: String, ref: String) -> Dictionary` — El detalle de una acción con su tipo de hecho y su titular corto («prensa» y «ref», que leen leer() y el núcleo C++). Una partida
 - `static leer(m: MotorTurno, desde: int, cats: Dictionary) -> Array[Dictionary]` — Hechos de las acciones de gobierno del registro desde `desde`. `cats` recibe {categoría: cartas jugadas}. Los hechos sin nombre
 
 ## `HojaDeRuta` (`sim/hoja_de_ruta.gd`)
@@ -2332,6 +2333,7 @@
 - `excluida_por(meta_id: String) -> String` — §R8: id de la meta rival ya cumplida que cierra esta ("" si ninguna).
 - `buscar_meta(meta_id: String) -> Dictionary` — Movimiento interno: cumple una meta (aplica sus efectos y desbloquea cartas); devuelve {ok, razon}.
 - `cartas_de_meta(meta_id: String) -> Array[String]` — Read-only: the cards that fulfilling this goal really opens, taken from the same two sources `buscar_meta` grants from (the
+- `cartas_de_meta_ya(meta_id: String) -> Array[String]` — Read-only: of `cartas_de_meta`, the ones that would enter the deck right now if the goal were fulfilled today (the same
 - `ajustar_sector(sector: String, direccion: int) -> Dictionary` — Movimiento interno: sube o baja el énfasis de un sector (dirección ±1); devuelve {ok, razon}.
 - `reducir_errores() -> Dictionary` — Movimiento interno: baja el riesgo de ejecución; devuelve {ok, razon}.
 - `acelerar_proyecto(idx: int) -> Dictionary` — Movimiento interno: adelanta la obra en curso indicada; devuelve {ok, razon}.
@@ -3357,7 +3359,8 @@
 - `static medio(id: String) -> Dictionary` — {nombre, linea, tipo, descripcion} del medio.
 - `static nombre_medio(id: String) -> String` — Nombre del medio («El Vocero Nacional»).
 - `static tono(t: String) -> String` — «A favor», «Neutral» o «En contra».
-- `static ref(r: String) -> String` — Texto de una referencia: tal cual, o el de data/prensa.json › refs si es una clave «@…».
+- `static ref(r: String) -> String` — Texto de una referencia: tal cual, el de data/prensa.json › refs si es una clave «@…», o una lista «A|B|C» unida como «A, B y C»
+- `static lista(partes: Array) -> String` — «A», «A y B», «A, B y C» («and» en inglés): el último nombre va con la conjunción, los demás con coma.
 - `static cifra(x: float, r: String = "") -> String` — Número con coma decimal (punto en inglés; un decimal si no es entero) y la unidad del indicador si la tiene.
 - `static titular(t: Dictionary, estilo: String) -> String` — Titular de un medio: plantilla de su estilo (o la base) para el hecho y el tono, con la referencia y la cifra puestas.
 - `static columna(c: Dictionary) -> Dictionary` — {titulo, cuerpo, tema} de una columna de opinión (vacío si no hay).

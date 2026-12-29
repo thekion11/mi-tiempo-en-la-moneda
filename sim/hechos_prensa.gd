@@ -13,6 +13,14 @@ const _TIPOS := {"carta": true, "votacion": true, "presentar": true, "veto": tru
 	"noche": true}  # acciones que pueden ser noticia (las demás se saltan)
 
 
+static func con_prensa(e: EstadoSimulacion, detalle: Dictionary, prensa: String, ref: String) -> Dictionary:
+	## El detalle de una acción con su tipo de hecho y su titular corto («prensa» y «ref», que leen leer() y el núcleo C++). Una partida
+	## empezada antes del contenido de la versión 24 (ReglasGuardado.CONTENIDO) lo registra como entonces, sin ellos: así se rehace igual.
+	if ReglasGuardado.rige(e, ReglasGuardado.CONTENIDO):
+		detalle.merge({"prensa": prensa, "ref": ref})
+	return detalle
+
+
 static func _hecho(tipo: String, ref: String = "", cat: String = "", cifra: float = 0.0) -> Dictionary:
 	return {"tipo": tipo, "ref": ref, "cat": cat, "cifra": cifra}
 

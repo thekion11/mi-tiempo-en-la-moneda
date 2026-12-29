@@ -148,7 +148,7 @@ func _partir(regs: Array, semanas: int) -> void:
 	st["act"] = {"regs": regs, "semanas": semanas, "hechas": 0, "pend": 0.0, "sem": _m.eventos.semana_abs()}
 	st["ciclo"] = _m.estado.ciclo
 	st["n"] = int(st["n"]) + 1
-	_m.estado.registrar_accion("gira", {"fase": "inicio", "regs": regs.duplicate(), "semanas": semanas, "prensa": "gira", "ref": _nombres(_m, regs)}, true)
+	_m.estado.registrar_accion("gira", HechosPrensa.con_prensa(_m.estado, {"fase": "inicio", "regs": regs.duplicate(), "semanas": semanas}, "gira", _nombres(_m, regs)), true)
 	_semana(_m, st["act"])
 
 
@@ -203,8 +203,8 @@ func _volver(antes: bool) -> Dictionary:
 		(st["hist"] as Array).remove_at(0)
 	st["act"] = {}
 	st["ult_fin"] = _m.eventos.semana_abs()
-	_m.estado.registrar_accion("gira", {"fase": "vuelta", "regs": act["regs"], "semanas": int(act["hechas"]), "pend": pend, "antes": antes, "prensa": "gira_vuelta",
-		"ref": _nombres(_m, act["regs"])}, true)
+	_m.estado.registrar_accion("gira", HechosPrensa.con_prensa(_m.estado, {"fase": "vuelta", "regs": act["regs"], "semanas": int(act["hechas"]), "pend": pend, "antes": antes},
+		"gira_vuelta", _nombres(_m, act["regs"])), true)
 	return {"ok": true, "pendientes": pend, "capital": float(al["capital"]) * pend, "cohesion": float(al["cohesion"]) * pend}
 
 
