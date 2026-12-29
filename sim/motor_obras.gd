@@ -89,13 +89,17 @@ func avanzar(estado: EstadoSimulacion, dias: int, aplicar_efecto: Callable, marc
 	for obra in estado.obras_en_curso:
 		var reg := String(obra["region"])
 		var riesgo := float(ind.get("riesgo_ejecucion", 0.0)) + float(gobernadores.get(reg, 0.0))  # = prob_retraso(estado, región), en línea
-		if rng.randf() < clampf(riesgo * k_retraso, 0.0, tope) * (1.0 - _calidad):
+		var se_retrasa := rng.randf() < clampf(riesgo * k_retraso, 0.0, tope) * (1.0 - _calidad)
+		if int(obra.get("pausa", 0)) > 0:  # detenida por un imprevisto (ImprevistosObra): no avanza ni suma retrasos por azar
+			obra["pausa"] = int(obra["pausa"]) - 1
+		elif se_retrasa:
 			obra["retrasos"] = int(obra["retrasos"]) + 1
 		else:
 			obra["dias_avanzados"] = int(obra["dias_avanzados"]) + int(round(float(dias) * (ritmo + float(cp.get(reg, 0.0)))))  # §R7: ritmo < 1 = obras más largas
 		obra["fase"] = fase_de(obra)
 		if not tr_props.is_empty() and not obra.has("tramo") and tr_props.has(String(obra.get("propuesta", ""))) \
-				and float(obra["dias_avanzados"]) >= float(tr["umbral"]) * float(obra["dias_totales"]) and int(obra["dias_avanzados"]) < int(obra["dias_totales"]):
+				and float(obra["dias_avanzados"]) >= float(tr["umbral"]) * float(obra["dias_totales"]) and int(obra["dias_avanzados"]) < int(obra["dias_totales"]) \
+				and not obra.has("ampliacion"):  # una ampliación se entrega completa: la línea ya funciona
 			_abrir_tramo(estado, obra, float(tr["fraccion"]), aplicar_efecto)
 		if int(obra["dias_avanzados"]) >= int(obra["dias_totales"]):
 			obra["fase"] = 5

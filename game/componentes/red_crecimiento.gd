@@ -41,7 +41,7 @@ static func con_tramo(motor: MotorTurno) -> Array[String]:
 
 static func hitos(motor: MotorTurno) -> Array[Dictionary]:
 	## Hitos de la red, del más antiguo al más nuevo: {dia, iso, id, nombre, tipo} con tipo «aprobada», «tramo», «abierta», «ampliada» (con
-	## `suma`, cuántas estaciones, y `desde`, en qué punta) o «real» (una línea real en construcción que abrió durante la partida).
+	## `suma`, cuántas estaciones, `km` y `desde`, en qué punta) o «real» (una línea real en construcción que abrió durante la partida).
 	var e := motor.estado
 	var linea_de := {}  # obra -> línea del jugador (sin las ampliaciones: esa línea ya estaba abierta)
 	var amplia := {}  # obra de ampliación terminada
@@ -72,7 +72,7 @@ static func hitos(motor: MotorTurno) -> Array[Dictionary]:
 		var am: Dictionary = amplia.get(String(det.get("obra", "")), {})
 		if tipo == "abierta" and nombres.has(String(am.get("linea", ""))):
 			id = String(am["linea"])
-			res.append({"dia": dia, "iso": iso(motor, dia), "id": id, "nombre": nombres[id], "tipo": "ampliada", "suma": (am["estaciones"] as Array).size(), "desde": am["desde"]})
+			res.append({"dia": dia, "iso": iso(motor, dia), "id": id, "nombre": nombres[id], "tipo": "ampliada", "suma": (am["estaciones"] as Array).size(), "desde": am["desde"], "km": float(am.get("km", 0.0))})
 		if not nombres.has(id) or not am.is_empty():
 			continue
 		res.append({"dia": dia, "iso": iso(motor, dia), "id": id, "nombre": nombres[id], "tipo": tipo})
@@ -112,6 +112,8 @@ static func lineas(motor: MotorTurno, dia: int, marcas: Array[Dictionary]) -> Ar
 			var h := marcas[k]
 			if int(h["dia"]) > dia and h["tipo"] == "ampliada" and h["id"] == ln["id"]:
 				_recortar(c, int(h["suma"]), String(h["desde"]) == "ini")
+				if c.has("km"):  # las del Comité no lo traen: se miden de estación a estación
+					c["km"] = float(c["km"]) - float(h["km"])
 		c["primer_tramo"] = float(motor.catalogo_leyes["obras"]["tramos"]["umbral"]) if t == "tramo" else 0.0  # parte de la línea que ya funciona
 		res.append(c)
 	return res
@@ -135,6 +137,8 @@ static func km(ln: Dictionary, hasta: int = -1) -> float:
 	## Kilómetros de la línea (o hasta su estación número `hasta`), de estación a estación. No se mide el trazado guardado: en algunas
 	## propuestas entra y sale de una estación por la misma calle y lo contaba dos veces.
 	var t: Array = ln["estaciones"]
+	if ln.has("km") and (hasta < 0 or hasta >= t.size() - 1):  # una trazada a mano ya midió su recorrido por las calles
+		return float(ln["km"])
 	var m := 0.0
 	for i in range(1, t.size() if hasta < 0 else mini(t.size(), hasta + 1)):
 		var d := Vector2(float(t[i][0]) - float(t[i - 1][0]), float(t[i][1]) - float(t[i - 1][1]))

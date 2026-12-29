@@ -107,6 +107,7 @@ func _armar() -> void:
 	ver.pressed.connect(func() -> void:
 		_numeros.visible = not _numeros.visible
 		ver.text = "Guardar los números" if _numeros.visible else "Ver los números")
+	der.add_child(PanelLinea.boton_estaciones(motor, ln, avisar, func() -> void: al_cambiar.call(); _volver_a_hoy()))
 	der.add_child(ver)
 	der.add_child(_numeros)
 	der.add_child(Tema.etiqueta("Cifras ilustrativas del juego: no hay datos oficiales de líneas que no existen. Los viajes de noche y las horas de punta son promedios.", 10, Tema.GRIS_CLARO))
@@ -115,13 +116,13 @@ func _armar() -> void:
 func _armar_linea(padre: Control) -> void:
 	var marco := PanelContainer.new()
 	marco.add_theme_stylebox_override("panel", _sin_margen(Tema.caja(Tema.PANEL, 6, Tema.TINTA, 2), 2.0))
-	_escena = EscenaLinea.crear(_vehiculo(), _vehiculo() == "tren" and _metro().fuera_de_santiago(_id, 1000) == 0, RedVista.color_de(ln))
+	_escena = EscenaLinea.crear(_vehiculo(), motor.mod.imprevistos.por_donde(motor, ln)[0] == "subterranea", RedVista.color_de(ln))
 	_escena.tocada.connect(func(i: int) -> void:
 		_escena.elegir(i)
 		_hablar()
 		if not Disposicion.activa():
 			_baja.ensure_control_visible(_globo))
-	marco.add_child(_escena)
+	marco.add_child(_escena.en_franja())
 	var arriba := MarginContainer.new()
 	arriba.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	arriba.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
@@ -292,6 +293,9 @@ func _hablar() -> void:
 	else:
 		_voz.text = VozAnden.frase(String(e["clave"]), String(e["n"]), _ve_noche)
 		_de.text = Idioma.t("%s · suben %s al día · %s") % [e["n"], Tema.miles(int(e["v"])), Idioma.t(String(PanelLinea.NIVELES[e["clave"]])).to_lower()]
+	var marca := String(PanelLinea.marcas(motor, ln).get(String(e["n"]), ""))
+	if marca != "":  # lo que quedó de su obra
+		_de.text += "\n" + marca + "."
 	_cara.queue_redraw()
 
 

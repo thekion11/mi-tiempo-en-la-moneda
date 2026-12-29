@@ -1,6 +1,6 @@
 class_name PanelRespuesta
 extends Control
-## Hoja para responder algo que pasa en una de tus líneas (PanelDiaRed): qué pasó, cómo está y tres salidas en cartas con su dibujo y lo que
+## Hoja para responder algo que pasa en una de tus líneas (PanelDiaRed, PanelImprevisto): qué pasó, cómo está y tres salidas en cartas con su dibujo y lo que
 ## mueven; tocas una para ver qué pasaría y la juegas; después, cómo salió. Quien hereda dice de dónde sale cada dato. Solo presentación.
 
 var motor: MotorTurno
@@ -63,12 +63,17 @@ static func caja_corta(p: Dictionary) -> String:
 	return Tema.dec(-float(p["caja"]), 2 if -float(p["caja"]) < 0.05 or String(p["razon"]) == "fiscal_insuficiente" else 1)
 
 
+static func falta_caja(p: Dictionary, m: MotorTurno) -> Array:
+	## La ficha de una carta que hoy no alcanzas a pagar: cuánto te falta.
+	return [Idioma.t("Falta caja: %s") % Tema.dec(maxf(0.01, ceilf((-float(p["caja"]) - m.estado.ind("fiscal")) * 100.0) / 100.0), 2), -1]
+
+
 func _ficha_caja(p: Dictionary) -> Array:
 	## [] si no cuesta nada; si no alcanza, cuánto te falta.
 	if float(p["caja"]) > -0.005:
 		return []
 	if String(p["razon"]) == "fiscal_insuficiente":
-		return [[Idioma.t("Falta caja: %s") % Tema.dec(maxf(0.01, ceilf((-float(p["caja"]) - motor.estado.ind("fiscal")) * 100.0) / 100.0), 2), -1]]
+		return [falta_caja(p, motor)]
 	return [[Idioma.t("Caja −%s") % caja_corta(p), -1]]
 
 

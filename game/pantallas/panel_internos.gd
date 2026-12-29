@@ -105,6 +105,10 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		var o: Dictionary = est.obras_en_curso[i]
 		var vo := FilasUI.col(4)
 		vo.add_child(Tema.etiqueta(Idioma.t("%s · fase %d de 5 · %d %%") % [Idioma.obra(String(o["nombre"])), MotorObras.fase_de(o), roundi(100.0 * float(o["dias_avanzados"]) / float(o["dias_totales"]))], 12, Tema.TEXTO))
+		if int(o.get("pausa", 0)) > 0:
+			vo.add_child(Tema.etiqueta(ObrasLista.detenida(motor, o) + ".", 12, Tema.ORO, false, 600))
+			col.add_child(FilasUI.tarjeta(vo))
+			continue
 		vo.add_child(_boton(Idioma.t("Acelerar +%d días · %d mov.") % [int(cfg["acelerar_proyecto"]["dias"]), int(cfg["acelerar_proyecto"]["costo"])], Tema.ROJO, func() -> void: ejecutar.call(motor.acelerar_proyecto(i), Idioma.t("Obra acelerada."))))
 		col.add_child(FilasUI.tarjeta(vo))
 	return FilasUI.scroll(col)

@@ -101,14 +101,26 @@ static func obras_aparte(e: EstadoSimulacion) -> int:
 	## Obras de líneas libres en curso. No ocupan los equipos de obras del Estado (dinamica.max_obras_concurrentes): las llevan las empresas de
 	## transporte, y su propio recargo por obras a la vez está en `obras`.
 	var n := 0
+	if not _hay(e):
+		return n
 	for o in e.obras_en_curso:
 		n += 1 if String(o.get("propuesta", "")).begins_with("libre_") else 0
 	return n
 
 
+static func _hay(e: EstadoSimulacion) -> bool:
+	## ¿Hay alguna línea trazada a mano? Casi nunca: evita recorrer todas las obras varias veces por semana.
+	for ln in e.lineas_jugador:
+		if ln.has("libre"):
+			return true
+	return false
+
+
 static func obras_menores(e: EstadoSimulacion, desde: int) -> int:
 	## Obras de líneas libres terminadas (desde ese lugar de la lista) que no suman al puntaje ni a los logros: las chicas se juntan hasta
 	## completar cuenta_musd, para que una línea troceada no valga por muchas obras.
+	if not _hay(e):
+		return 0
 	var n := 0
 	var suma := 0.0
 	for i in range(desde, e.obras_terminadas.size()):
@@ -188,7 +200,7 @@ func _estudiar(p: Dictionary) -> Dictionary:
 	a["linea"] = p["linea"]
 	a["est"] = p["est"]
 	if String(p["linea"]) != "":  # los andenes de la línea que se amplía ya están hechos
-		mapa_.caben(a, float(a["cap_hora"]) * float(DecisionesLinea.opcion(self, linea(p["linea"]).get("dec", _NADA), "andenes").get("cupo", 1.0)))
+		mapa_.caben(a, float(a["cap_hora"]) * DecisionesLinea.cupo(self, linea(p["linea"]).get("dec", _NADA)))
 	DecisionesLinea.aplicar(self, a, p["dec"])
 	a["dias"] = roundi(float(a["plazo"]) * float(c["dias_anio"]) * float((_ref.get_ref() as MotorTurno).catalogo_leyes["obras"].get("ritmo", 1.0)))  # el plazo es de calendario: las obras avanzan `ritmo` días por día
 	a["fiscal"] = float(a["costo"]) / float(c["reglas"]["musd_por_punto"]) * float(a["caja"])
@@ -360,6 +372,7 @@ func _aplicar(p: Dictionary, a: Dictionary, nombres: Dictionary) -> Dictionary:
 	var extra := {"propuesta": prop, "variante": "A", "linea": id, "cuenta": minf(1.0, float(a["costo"]) / float(c["obras"]["cuenta_musd"]))}
 	if amplia:
 		extra["ampliacion"] = true
+		extra["km"] = a["km"]
 		extra["desde"] = p["desde"]
 		extra["estaciones"] = (ln["ampliaciones"][0]["nombres_estaciones"] as Array).duplicate()
 	var obra := _m.obras.iniciar(e, String(c["textos"]["ampliacion"] if amplia else mo["obra"]).format({"linea": ln["nombre"]}), dias, String(c["region"]), "", [{"ind": "aprobacion", "delta": a["aprobacion"]}], extra)
@@ -403,8 +416,10 @@ static func unir_ampliacion(e: EstadoSimulacion, obra: Dictionary) -> void:
 				else:
 					ln[k] = (ln[k] as Array) + nuevos
 			RedMetro.crecer(e, String(ln["id"]), float(am["gente"]), float(am["km"]))
-			if String(am["desde"]) == "ini":  # las estaciones que ya estaban se corren
+			if String(am["desde"]) == "ini":  # las estaciones que ya estaban se corren: lo elegido y lo hallado en cada una va con ella
 				ln["corrido"] = int(ln.get("corrido", 0)) + (am["estaciones"] as Array).size()
+				EstacionesIdentidad.correr(e, String(ln["id"]), (am["estaciones"] as Array).size())
+				ImprevistosObra.correr(e, String(ln["id"]), (am["estaciones"] as Array).size())
 			for k in ["km", "hab", "viajes", "musd", "casas"]:
 				if ln.has(k):
 					ln[k] = float(ln[k]) + float(am[k])
