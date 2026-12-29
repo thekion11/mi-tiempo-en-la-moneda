@@ -49,7 +49,7 @@ static func _nombre_partido(esc: Dictionary, pid: String) -> String:
 
 static func info(datos: Dictionary, epoca: Dictionary, gob_id: String, esc: Dictionary) -> Dictionary:
 	## Modos que ofrece el gobierno `gob_id` para su escenario `esc` (el de Epoca.a_escenario): {jugar_como: {nombre ("" si no es
-	## utilizable), partido, partido_nombre} o {}, enfrentar: {nombre, real, partido, partido_nombre, congreso, estilo} o {}}.
+	## utilizable), partido, partido_nombre} o {}, enfrentar: {nombre, real, partido, partido_nombre (o `eleccion.candidatura`), candidatura, congreso, estilo} o {}}.
 	var out := {JUGAR_COMO: {}, ENFRENTAR: {}}
 	var g := Epoca.gobierno(epoca, gob_id)
 	var pid := partido_gobernante(esc, g)
@@ -65,8 +65,9 @@ static func info(datos: Dictionary, epoca: Dictionary, gob_id: String, esc: Dict
 	var pr: Variant = (g.get("rival_historico", {}) as Dictionary).get("presidente_real")
 	var prd: Dictionary = pr if pr is Dictionary else {}
 	var real_pr := real and bool(prd.get("real", false))
+	var cand: Variant = (g["eleccion"] as Dictionary).get("candidatura")  # 1958: Alessandri fue independiente, no militante de su bando
 	out[ENFRENTAR] = {"nombre": Epoca._texto(String(prd.get("nombre", "")) if real_pr else String(_cfg().get("rival_generico", "")), int(r.get("max_alias", 0)), r),
-		"real": real_pr, "partido": pid, "partido_nombre": pn, "congreso": (g["eleccion"] as Dictionary).get("congreso_pleno") is Dictionary,
+		"real": real_pr, "partido": pid, "partido_nombre": String(cand) if cand is String and String(cand) != "" else pn, "candidatura": String(cand) if cand is String else "", "congreso": (g["eleccion"] as Dictionary).get("congreso_pleno") is Dictionary,
 		"estilo": Epoca._texto(sin_notas(String(prd.get("estilo", ""))), int(r.get("max_texto_evento", 0)), r) if real_pr else ""}  # sin nombre, sin su estilo
 	return out
 
@@ -102,6 +103,8 @@ static func con_modo(esc: Dictionary, modo: String, inf: Dictionary) -> Dictiona
 		var rv := {"nombre": String(m["nombre"]), "partido": String(m["partido"])}
 		if String(m.get("estilo", "")) != "":
 			rv["estilo"] = String(m["estilo"])
+		if String(m.get("candidatura", "")) != "":
+			rv["cargo"] = String(m["candidatura"])  # en los debates, cómo se presentó en vez del nombre de su bando (EscenarioModos.leyes)
 		c[EscenarioModos.RIVAL] = rv
 	return c
 

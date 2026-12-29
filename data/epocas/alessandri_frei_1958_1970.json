@@ -668,8 +668,10 @@
     "fecha": "1958-09-04",
     "resultado": "Jorge Alessandri Rodríguez 31,2 % (389.909 votos); Salvador Allende Gossens 28,5 %; Eduardo Frei Montalva 20,5 %; Luis Bossay Leiva 15,4 %; Antonio Zamorano Herrera 3,3 %. Sin mayoría absoluta.",
     "fuentes": [
-     "bcn_elec_pres_1958"
+     "bcn_elec_pres_1958",
+     "bcn_bio_alessandri_rodriguez"
     ],
+    "candidatura": "Independiente, apoyado por los partidos Liberal y Conservador",
     "congreso_pleno": {
      "fecha": "1958-10-24",
      "resultado": "Jorge Alessandri Rodríguez 147 votos; Salvador Allende Gossens 26; 14 en blanco.",

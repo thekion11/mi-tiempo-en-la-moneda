@@ -10,7 +10,7 @@ extends SceneTree
 ## gobierno: [época, ganador real, fecha de la elección, fecha del Congreso Pleno ("" si hubo mayoría absoluta)]. Fuentes: 1932 Wikipedia
 ## «1932 Chilean general election» y BCN (reseña de Arturo Alessandri Palma: «En octubre de 1932»); 1938 BCN (reseña de Pedro Aguirre
 ## Cerda: «electo presidente el 25 de octubre de 1938»); 1942 Wikipedia «1942 Chilean presidential election»; 1946 BCN (reseña de Gabriel
-## González Videla: urnas el 4 de septiembre y «136 votos contra 46 [...] el 24 de octubre de 1946»); 1952, 1958, 1964 y 1970 BCN,
+## González Videla: urnas el 4 de septiembre y «136 votos contra 46 [...] el 24 de octubre de 1946»; la Wikipedia en inglés da 138); 1952, 1958, 1964 y 1970 BCN,
 ## procesos eleccionarios (elección presidencial de 04-09); Congreso Pleno: 1952 Wikipedia (24-oct-1952, 132 a 12), 1958 FRUS 1958-1960
 ## vol. V supl., Chile, doc. CH-8 («joint session on October 24»), 1970 BCN (reseña de Salvador Allende: 24-oct-1970, 153 a 35).
 const ELECCIONES := {
@@ -88,6 +88,11 @@ func _gobierno(datos: Dictionary, gid: String, fila: Array, curado: Dictionary) 
 	_check(Escenario.errores(c, datos).is_empty() and String(c[EscenarioModos.RIVAL]["nombre"]) == String(fila[1]), "%s: la copia es válida y trae al ganador como rival" % gid)
 	var hoja := _textos_hoja(esc, inf)
 	_check(hoja.contains(String(fila[1])) and hoja.contains(CONGRESO) == (String(fila[3]) != ""), "%s: la hoja nombra al rival y dice si decidió el Congreso Pleno" % gid)
+	if gid == "gob_alessandri_rodriguez_1958":  # se presentó como independiente (reseña de la BCN), no como militante liberal
+		_check(String(en.get("partido_nombre", "")).begins_with("Independiente") and hoja.contains("tu rival es %s (Independiente" % fila[1]) and not hoja.contains("%s (Partido Liberal)" % fila[1]), "1958: Alessandri figura como independiente (%s)" % str(en.get("partido_nombre")))
+		var m58 := Partida.crear(datos, 58, _partido(datos, c))
+		_check(String(m58.catalogo_leyes["cadena_debates"]["debate"]["rival_campana"]["cargo"]).begins_with("Independiente"), "1958: en los debates también figura como independiente")
+		m58.cerrar()
 	if gid == "gob_gonzalez_videla_1946":  # una partida de punta a punta: empieza en la campaña con el ganador en los debates
 		var m := Partida.crear(datos, 46, _partido(datos, c))
 		var rc: Dictionary = m.catalogo_leyes["cadena_debates"]["debate"]["rival_campana"]

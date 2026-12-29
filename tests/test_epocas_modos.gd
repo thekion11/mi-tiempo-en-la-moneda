@@ -276,7 +276,7 @@ func _invalidos(datos: Dictionary, esc: Dictionary, inf: Dictionary) -> Array:
 		[{"jugador": {"partido": PDC, "nombre": 5}}, "«jugador.nombre» debe ser texto."], [{"rival": []}, "«rival» debe ser un objeto."],
 		[{"rival": {}}, "«rival.nombre» debe ser texto."], [{"rival": {"nombre": ""}}, "«rival.nombre» no puede quedar vacío."],
 		[{"rival": {"nombre": "Ana", "partido": "no_existe"}}, "«rival.partido»"], [{"rival": {"nombre": "Ana", "estilo": "x".repeat(321)}}, "«rival.estilo» tiene más de"],
-		[{"rival": {"nombre": "Ana", "voto": 40}}, "«rival»: campo desconocido «voto»."], [{"historia_siguiente": ""}, "«historia_siguiente» no puede quedar vacío."],
+		[{"rival": {"nombre": "Ana", "voto": 40}}, "«rival»: campo desconocido «voto»."], [{"rival": {"nombre": "Ana", "cargo": "x".repeat(81)}}, "«rival.cargo» tiene más de"], [{"historia_siguiente": ""}, "«historia_siguiente» no puede quedar vacío."],
 		[{"historia_siguiente": 3}, "«historia_siguiente» debe ser texto."], [{"historia_siguiente": "ver [aquí]"}, "«historia_siguiente» no puede llevar"],
 	]
 	for c in casos:

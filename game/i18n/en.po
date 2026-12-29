@@ -12673,6 +12673,9 @@ msgstr "The field «%s.nombre» %s."
 msgid "«rival.estilo» %s."
 msgstr "The field «rival.estilo» %s."
 
+msgid "«rival.cargo» %s."
+msgstr "The field «rival.cargo» %s."
+
 msgid "«historia_siguiente» %s."
 msgstr "The field «historia_siguiente» %s."
 

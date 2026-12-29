@@ -2,7 +2,8 @@
 """Elecciones presidenciales de 1932 a 1970 (tools/epocas_elecciones.json; docs/EPOCAS.md › «Modos»). Lo usa tools/importar_epocas.py:
 `aplicar` pone `eleccion` en los gobiernos que nombra el archivo (el dataset solo la trae en la transición) y `revisar` lo exige en
 --verificar. Con `eleccion.fecha`, sim/epoca_modos.gd ofrece «Enfrentar al presidente real» en ese gobierno; con `eleccion.congreso_pleno`
-la hoja de inicio dice que en la historia real decidió el Congreso Pleno.
+la hoja de inicio dice que en la historia real decidió el Congreso Pleno; con `eleccion.candidatura`, el rival lleva esa candidatura entre
+paréntesis en vez del nombre de su bando (1958: Alessandri, independiente).
 
 Cada fecha y resultado trae sus fuentes: ids de la lista de fuentes de la época o de «fuentes» de este archivo (que se suman al paquete).
 Reglas que revisa: fechas ISO completas; la elección antes del inicio del gobierno y el Congreso Pleno entre ambos; fuentes conocidas; el
@@ -23,6 +24,8 @@ def leer() -> dict:
 
 def _bloque(x: dict) -> dict:
     out = {"fecha": x["fecha"], "resultado": x["resultado"], "fuentes": list(x["fuentes"])}
+    if "candidatura" in x:  # cómo se presentó el ganador, si no fue como militante de su bando (EpocaModos.info › enfrentar.partido_nombre)
+        out["candidatura"] = x["candidatura"]
     if isinstance(x.get("congreso_pleno"), dict):
         out["congreso_pleno"] = _bloque(x["congreso_pleno"])
     return out
@@ -85,6 +88,8 @@ def revisar(paquetes: list = None, contenido: dict = None) -> list:
                 err.append(f"{gid}: fuente «{fid}» de la elección que no está en la época o en el gobierno")
         cp = el.get("congreso_pleno") or {}
         fechas = [el["fecha"]] + ([cp["fecha"]] if cp else [])
+        if "candidatura" in el and not (isinstance(el["candidatura"], str) and el["candidatura"].strip()):
+            err.append(f"{gid}: «candidatura» debe ser un texto")
         if not all(FECHA.match(f) for f in fechas) or not el["resultado"] or (cp and not cp["resultado"]):
             err.append(f"{gid}: elección sin fecha completa o sin resultado")
         elif not (fechas == sorted(fechas) and fechas[-1] < g["desde"]):
