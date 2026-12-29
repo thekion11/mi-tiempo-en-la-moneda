@@ -21,6 +21,8 @@ func _ir() -> void:
 	for id in ["silencio", "explicar", "acordar"]:
 		_agenda(datos, id)
 	_mano(datos)
+	_sin_trampas(datos)
+	_comision_y_noticia(datos)
 	_replay(datos)
 	_aviso(datos)
 	for tam: Vector2i in [Vector2i(390, 693), Vector2i(390, 844), Vector2i(1280, 720)]:
@@ -126,6 +128,86 @@ func _mano(datos: Dictionary) -> void:
 	_check(bool(m.mod.tabla.decidir("retirar", cid, "silencio")["ok"]) and m.estado.proyectos_ley.is_empty(), "una ley de la mano también se retira")
 
 
+func _sin_trampas(datos: Dictionary) -> void:
+	## Ni capital infinito, ni atajo para el año del Art. 68, ni aliados contentos por presentar y retirar en ciclo.
+	var m := _gob(datos)
+	var cid := _presentar(m, "inmediata")
+	_semana(m)
+	_check(RetiroLey.pagado(m, cid) > 0.0, "la discusión inmediata se pagó")
+	m.mod.tabla.decidir("retirar", cid, "silencio")
+	m.estado.registrar_accion("carta", {"id": cid, "costo": 2, "ministro": "", "region": "", "delegada": false})  # la misma ley, ahora desde la mano: no se le puso urgencia
+	_check(RetiroLey.pagado(m, cid) == 0.0, "jugarla desde la mano parte la cuenta de cero")
+	m.estado.registrar_accion("reingresar", {"id": cid, "urgencia": "suma", "costo": 1})
+	_check(is_equal_approx(RetiroLey.pagado(m, cid), float(m.agenda.urgencia("suma")["costo_capital"]) * float(datos["leyes"]["agenda"]["reingreso_reducido"]["factor_costo"])), "la versión reducida cuenta lo que costó")
+	var r := _gob(datos)
+	var c2 := _presentar(r, "simple")
+	r.agenda._rechazar(r.estado.agenda[0], {}, {"recurso": false})
+	r.estado.agenda.clear()
+	var falta := RegistroLeyes.semanas_espera(r, c2)
+	r.estado.pa_actual = 10
+	_check(falta == int(datos["leyes"]["agenda"]["semanas_art68_origen"]) and bool(r.agenda.reingresar_reducida(c2).get("ok", false)), "rechazada en su cámara de origen, vuelve reducida")
+	_semana(r)
+	_check(bool(r.mod.tabla.decidir("retirar", c2, "silencio").get("ok", false)) and RegistroLeyes.semanas_espera(r, c2) == falta - 1, "retirar la reducida no borra el año del Art. 68 (%d)" % RegistroLeyes.semanas_espera(r, c2))
+	var co: Dictionary = datos["leyes"]["coalicion"]
+	for o in RetiroLey.cfg(m.mod.tabla)["opciones"]:
+		_check(float(co["bono_carta_afin"]) + float(o["pide"]) <= 0.0 and float(o["rechaza"]) - float(co["penal_carta_rechazada"]) <= 0.0, "%s: presentar y retirar no deja aliados más contentos" % o["id"])
+	m.estado.coalicion.clear()
+	m.estado.pa_actual = 10
+	var c3 := _presentar(m, "simple")
+	_semana(m)
+	m.estado.coalicion.clear()
+	_check(String(m.mod.tabla.verificar("retirar", c3, "acordar").get("razon", "")) == "retiro_sin_aliados", "sin coalición no hay con quién acordarlo")
+
+
+func _comision_y_noticia(datos: Dictionary) -> void:
+	## La probabilidad cuenta el informe de la comisión, la bancada que lo trababa lo agradece, el silencio es noticia y los botones están.
+	var m := _gob(datos)
+	var cid := _presentar(m, "simple")
+	_semana(m)
+	m.estado.pa_actual = 5
+	m.estado.indicadores["capital"] = 60.0
+	_check(bool(m.mod.tabla.decidir("urgencia", cid, "suma").get("ok", false)) and is_equal_approx(RetiroLey.pagado(m, cid), float(m.agenda.urgencia("suma")["costo_capital"])), "cuenta la urgencia puesta desde la Tabla")
+	var en: Dictionary = m.mod.tabla._st()["p"][cid]
+	en["inf"] = "fav"
+	m.estado.indicadores["cohesion"] = 40.0
+	for x in range(100, -1, -5):  # baja el apoyo hasta que la votación quede en duda
+		m.estado.indicadores["capital"] = float(x)
+		if RetiroLey.prob(m, cid) < 0.98:
+			break
+	var antes := RetiroLey.prob(m, cid)
+	for pid in m.coalicion.partidos:
+		en["b"] = pid
+		break
+	en["inf"] = "desf"
+	en["h"] = 1.0
+	_check(RetiroLey.prob(m, cid) < antes, "un informe en contra baja la probabilidad (%.2f a %.2f)" % [antes, RetiroLey.prob(m, cid)])
+	_check(is_equal_approx(float(m.agenda.en_tramite()[0]["prob_aprobacion"]), RetiroLey.prob(m, cid)), "la agenda y la hoja dicen la misma probabilidad")
+	var col := PanelAgenda.tramite(m)
+	_check((col.find_child("Retirar_" + cid, true, false) != null) == (RetiroLey.prob(m, cid) < PanelAgenda.OFRECE_RETIRAR), "la agenda ofrece retirar el que va mal")
+	col.free()
+	var t := PanelTabla.crear(m, Callable())
+	root.add_child(t)
+	_check(t.find_child("Retirar_" + cid, true, false) != null, "la Tabla ofrece retirarlo siempre")
+	t.queue_free()
+	var ini := float(m.mod.bancadas.cfg()["confianza_inicial"])
+	var conf := float((m.mod.bancadas._st()["b"] as Dictionary).get(en["b"], {"conf": ini})["conf"])
+	var quien := String(en["b"])
+	_check(bool(RetiroLey.prever(m, cid, "silencio")["noticia"]) and bool(m.mod.tabla.decidir("retirar", cid, "silencio").get("ok", false)), "retirarlo en silencio avisa que será noticia")
+	_check(float((m.mod.bancadas._st()["b"] as Dictionary)[quien]["conf"]) > conf, "la bancada que lo trababa lo agradece")
+	_check(String((m.estado.registro_acciones[-1]["detalle"] as Dictionary).get("prensa", "")) != "", "y sale en la prensa")
+	_check(RetiroLey.fue_retirada(m, cid), "se sabe que la retiraste y no que la rechazaron")
+	var pl: MotorPlebiscito = m.mod.plebiscito
+	for x in m._cartas_por_id:  # una reforma que sí podría ir a plebiscito tras un rechazo
+		var tp := pl._tipo_de(m._cartas_por_id[x])
+		if tp in ["", "consulta"] or m.agenda.en_espera(String(x)):
+			continue
+		m.estado.agenda_rechazos[x] = 99999
+		var con := pl.candidatos().any(func(c: Dictionary) -> bool: return String(c["carta_id"]) == String(x))
+		m.estado.registrar_accion("tabla", {"accion": "retirar", "carta": x, "opcion": "silencio"})
+		_check(con and not pl.candidatos().any(func(c: Dictionary) -> bool: return String(c["carta_id"]) == String(x)), "una reforma que retiraste no figura como rechazada en el plebiscito")
+		break
+
+
 func _replay(datos: Dictionary) -> void:
 	## Partida jugada de verdad (campaña, elección y gobierno) que retira proyectos de las tres maneras: el guardado se reproduce idéntico.
 	var resp: Array[Dictionary] = []
@@ -151,10 +233,12 @@ func _replay(datos: Dictionary) -> void:
 	for _i in range(60):
 		if m.estado.etapa != "gobierno" or n >= 6:
 			break
+		var hubo := false
 		for x in m.mod.tabla.en_comision():
-			if n < 6 and bool(m.mod.tabla.decidir("retirar", String(x["carta_id"]), maneras[n % 3])["ok"]):
-				n += 1
-				break
+			for k in range(3):  # sin aliados no se puede acordar: prueba con la siguiente
+				if not hubo and bool(m.mod.tabla.decidir("retirar", String(x["carta_id"]), maneras[(n + k) % 3])["ok"]):
+					n += 1
+					hubo = true
 		Bots.jugar_turno(m, "codicioso", rng)
 		m.terminar_turno()
 	_check(n >= 3, "la partida retiró proyectos (%d)" % n)

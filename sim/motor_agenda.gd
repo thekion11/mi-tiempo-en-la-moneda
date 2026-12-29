@@ -184,8 +184,17 @@ func en_tramite() -> Array[Dictionary]:
 				"categoria": String(_m._cartas_por_id[p["carta_id"]].get("categoria", "")), "tipo_ley": p["tipo_ley"], "urgencia": p["urgencia"],
 				"etapa": p["etapa"], "etapa_nombre": NOMBRES_ETAPA[p["etapa"]], "camara": _camara_de(p) if voto else "", "dia_etapa_fin": p["dia_etapa_fin"],
 				"semanas_restantes": maxi(1, ceili(float(dias) / float(_m.estado.dias_por_turno))), "delegada": p["delegada"],
-				"prob_aprobacion": prob_estimada(String(p["tipo_ley"]), urgencia(String(p["urgencia"])), String(p["etapa"]), p.get("neg", {}), String(p.get("origen", "camara")))})
+				"prob_aprobacion": prob_hoy(p, true)})
 	return res
+
+
+func prob_hoy(p: Dictionary, agenda: bool) -> float:
+	## Probabilidad de un proyecto en trámite con lo que de verdad pesa al votar: su urgencia, los votos negociados, el informe de la comisión y
+	## el bono de la versión reducida. `agenda`: del Ejecutivo; si no, una ley jugada desde la mano. Solo lectura.
+	var _m: MotorTurno = _ref.get_ref()
+	var u := urgencia(String(p["urgencia"]) if agenda else "simple").duplicate()
+	u["recargo_votos"] = float(u.get("recargo_votos", 0.0)) + float(p.get("recargo_extra", 0.0)) + (_m.mod.tabla.recargo_de(String(p["carta_id"]), agenda) if _m.mod.tabla.activo() else 0.0)
+	return prob_estimada(String(p["tipo_ley"]), u, String(p["etapa"]) if agenda else "primer_tramite", p.get("neg", {}), String(p.get("origen", "camara")))
 
 
 func presentar(carta_id: String, urgencia_id: String = "simple", ministro_id: String = "", delegar: bool = false, region_id: String = "") -> Dictionary:

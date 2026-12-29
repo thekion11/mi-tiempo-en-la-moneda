@@ -65,6 +65,8 @@ static func tramite(motor: MotorTurno, al_cambio: Callable = Callable()) -> VBox
 		var retirar := PanelRetiro.boton(motor, String(p["carta_id"]), al_cambio) if prob < OFRECE_RETIRAR else null  # n.º 35; los demás se retiran desde «Tabla y comisiones»
 		if retirar != null:
 			v.add_child(retirar)
+		elif prob < OFRECE_RETIRAR and MotorAgenda.ETAPAS_VOTO.has(p["etapa"]):  # recién presentado: la comisión lo recibe al cerrar la semana
+			v.add_child(Tema.etiqueta("Podrás retirarlo desde la próxima semana.", 11, Tema.TEXTO_SUAVE))
 		var t := FilasUI.tarjeta(v, Tema.PANEL, Tema.ORO if nuevo else Color(0, 0, 0, 0))
 		col.add_child(t)
 		if nuevo and Movimiento.activo():  # el proyecto llega a la agenda: entra y late

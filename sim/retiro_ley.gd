@@ -1,7 +1,7 @@
 class_name RetiroLey
 extends RefCounted
 ## Retirar un proyecto de ley antes de que se vote (registro de pendientes n.º 35; dueño, 29-dic-2026: «esas 68 tambien agregalas»). El
-## reglamento de la Cámara deja que su autor lo retire mientras no se haya votado: así no queda «desechado» y no espera el año del Art. 68.
+## reglamento de la Cámara deja que su autor lo retire antes de que se vote: así no queda «desechado» y no espera el año del Art. 68. En el juego vale hasta la última votación (simplificación).
 ## Tres maneras (data/leyes.json › tabla_congreso › retiro): en silencio, explicándolo o acordándolo con tus aliados. A cambio vuelve parte
 ## del capital de sus urgencias, a los aliados que lo pedían les molesta y los que no lo querían lo agradecen. Sin azar ni estado propio.
 
@@ -28,6 +28,8 @@ static func verificar(t: TablaCongreso, accion: String, id: String) -> Dictionar
 	var o := opcion(t, id)
 	if o.is_empty():
 		return {"ok": false, "razon": "tabla_accion_invalida"}
+	if bool(o.get("con_aliados", false)) and (t._ref.get_ref() as MotorTurno).estado.coalicion.is_empty():
+		return {"ok": false, "razon": "retiro_sin_aliados"}
 	if (t._ref.get_ref() as MotorTurno).estado.pa_actual < int(o["movimientos"]):
 		return {"ok": false, "razon": "pa_insuficiente"}
 	return {"ok": true}
@@ -38,8 +40,10 @@ static func pagado(m: MotorTurno, cid: String) -> float:
 	var total := 0.0
 	for a in m.estado.registro_acciones:
 		var d: Dictionary = a["detalle"]
-		if String(a["tipo"]) == "presentar" and String(d.get("id", "")) == cid:
-			total = float(m.agenda.urgencia(String(d.get("urgencia", ""))).get("costo_capital", 0.0))
+		if String(a["tipo"]) in ["carta", "presentar", "reingresar"] and String(d.get("id", "")) == cid:  # cada vez que la juegas, la cuenta parte de nuevo
+			total = float(m.agenda.urgencia(String(d.get("urgencia", ""))).get("costo_capital", 0.0)) if d.has("urgencia") else 0.0
+			if String(a["tipo"]) == "reingresar":
+				total *= float(m.catalogo_leyes["agenda"]["reingreso_reducido"]["factor_costo"])
 		elif String(a["tipo"]) == "tabla" and String(d.get("carta", "")) == cid and String(d.get("accion", "")) == "urgencia":
 			total += float(m.agenda.urgencia(String(d.get("urgencia", ""))).get("costo_capital", 0.0))
 	return total
@@ -57,15 +61,44 @@ static func aliados(m: MotorTurno, cid: String) -> Dictionary:
 	return res
 
 
+static func espera(m: MotorTurno, cid: String, o: Dictionary) -> int:
+	## Semanas para volver a presentarlo: las de la manera elegida, o las que falten de su último rechazo (retirar una versión reducida no
+	## borra el año del Art. 68).
+	var n := int(o.get("espera_semanas", cfg(m.mod.tabla)["espera_semanas"]))
+	var reg := m.estado.registro_acciones
+	for i in range(reg.size() - 1, -1, -1):
+		var d: Dictionary = reg[i]["detalle"]
+		if String(reg[i]["etapa"]) != "gobierno":  # de un gobierno anterior: esa espera ya se contó aparte
+			break
+		if String(reg[i]["tipo"]) != "votacion" or String(d.get("carta", "")) != cid:
+			continue
+		if not bool(d.get("aprobada", true)):
+			var ag: Dictionary = m.catalogo_leyes["agenda"]
+			var origen := String(d.get("razon", "")) == "origen" or String(d.get("etapa", "")) == "primer_tramite"
+			n = maxi(n, int(ag["semanas_art68_origen" if origen else "cooldown_rechazo_semanas"]) - (m.estado.turno_actual - int(reg[i]["turno"])))
+		break
+	return n
+
+
+static func fue_retirada(m: MotorTurno, cid: String) -> bool:
+	## Lo último que le pasó en el Congreso fue que la retiraste (no que la rechazaran).
+	var reg := m.estado.registro_acciones
+	for i in range(reg.size() - 1, -1, -1):
+		var d: Dictionary = reg[i]["detalle"]
+		if String(d.get("carta", "")) == cid:
+			if String(reg[i]["tipo"]) == "votacion":
+				return false
+			if String(reg[i]["tipo"]) == "ley_retirada" or (String(reg[i]["tipo"]) == "tabla" and String(d.get("accion", "")) == "retirar"):
+				return true
+	return false
+
+
 static func prob(m: MotorTurno, cid: String) -> float:
 	## Probabilidad de que se apruebe si sigue en trámite (0 a 1); -1 si ya no está.
 	var x := m.mod.tabla._buscar(cid)
 	if x.is_empty():
 		return -1.0
-	var p: Dictionary = x["p"]
-	var en_agenda := bool(x["agenda"])
-	return m.agenda.prob_estimada(String(p["tipo_ley"]), m.agenda.urgencia(String(p["urgencia"]) if en_agenda else "simple"),
-			String(p["etapa"]) if en_agenda else "primer_tramite", p.get("neg", {}), String(p.get("origen", "camara")))
+	return m.agenda.prob_hoy(x["p"], bool(x["agenda"]))
 
 
 static func prever(m: MotorTurno, cid: String, id: String) -> Dictionary:
@@ -73,7 +106,7 @@ static func prever(m: MotorTurno, cid: String, id: String) -> Dictionary:
 	var o := opcion(m.mod.tabla, id)
 	var v := m.mod.tabla.verificar("retirar", cid, id)
 	return {"puede": bool(v["ok"]), "razon": String(v.get("razon", "")), "movimientos": int(o["movimientos"]), "capital": pagado(m, cid) * float(o["devuelve"]), "aprobacion": float(o["aprobacion"]),
-			"pide": float(o["pide"]), "rechaza": float(o["rechaza"]), "aliados": aliados(m, cid), "espera": int(o.get("espera_semanas", cfg(m.mod.tabla)["espera_semanas"]))}
+			"pide": float(o["pide"]), "rechaza": float(o["rechaza"]), "aliados": aliados(m, cid), "espera": espera(m, cid, o), "noticia": bool(o.get("noticia", false))}
 
 
 static func aplicar(t: TablaCongreso, cid: String, id: String) -> Dictionary:

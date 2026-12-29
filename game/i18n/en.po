@@ -5653,7 +5653,7 @@ msgid "Esta carta cuesta %d %s. %s"
 msgstr "This card costs %d %s. %s"
 
 #: game/componentes/razones.gd:309
-msgid "Está en espera porque el Congreso lo rechazó o porque lo retiraste. Puedes volver a presentarla en %d %s, o reingresar una versión reducida desde «Presentar un proyecto»."
+msgid "Está en espera porque el Congreso lo rechazó o porque lo retiraste. Puedes volver a presentarlo en %d %s, o reingresar una versión reducida desde «Presentar un proyecto»."
 msgstr "It is on hold because Congress rejected it or because you withdrew it. You can submit it again in %d %s, or resubmit a reduced version from “Submit a bill”."
 
 #: game/componentes/razones.gd:31
@@ -22503,7 +22503,7 @@ msgid "Explicar por qué lo retiras"
 msgstr "Explain why you withdraw it"
 
 msgid "Acordarlo con tus aliados"
-msgstr "Agree it with your allies"
+msgstr "Settle it with your allies"
 
 msgid "El proyecto salió de la tabla sin explicaciones y la prensa lo notó."
 msgstr "The bill left the agenda with no explanation, and the press noticed."
@@ -22514,8 +22514,8 @@ msgstr "You said the votes are not there today and that it will return with broa
 msgid "Tu coalición lo supo antes que nadie y nadie quedó mal parado."
 msgstr "Your coalition knew before anyone else, and nobody was left looking bad."
 
-msgid "El reglamento deja retirar un proyecto antes de que se vote: no queda rechazado y puede volver."
-msgstr "The rules let you withdraw a bill before it is voted on: it is not rejected and it can come back."
+msgid "Mientras el Congreso no termine de votarlo puedes retirarlo: no queda rechazado y puede volver."
+msgstr "Until Congress finishes voting on it, you can withdraw it: it is not rejected and it can come back."
 
 msgid "RETIRAR UN PROYECTO DE LEY"
 msgstr "WITHDRAW A BILL"
@@ -22565,8 +22565,20 @@ msgstr "You can submit it again in %s, with more votes or in a reduced version."
 msgid "retiraste un proyecto de ley"
 msgstr "you withdrew a bill"
 
-msgid "lo retiraste antes de que se votara"
-msgstr "you withdrew it before the vote"
+msgid "lo retiraste antes de que terminara de votarse"
+msgstr "you withdrew it before voting was over"
 
 msgid "«%s» se vota esta semana y tiene %s de aprobarse. Todavía puedes retirarlo en Congreso › Tabla y comisiones."
 msgstr "“%s” is voted on this week and has a %s chance of passing. You can still withdraw it in Congress › Floor and committees."
+
+msgid "La prensa lo va a notar y puede costarte algo más en las redes."
+msgstr "The press will notice, and it may cost you a bit more on social media."
+
+msgid "Sale en la prensa"
+msgstr "Makes the news"
+
+msgid "No tienes aliados con quienes acordarlo: retíralo en silencio o explícalo."
+msgstr "You have no allies to settle it with: withdraw it quietly or explain it."
+
+msgid "Podrás retirarlo desde la próxima semana."
+msgstr "You can withdraw it from next week."

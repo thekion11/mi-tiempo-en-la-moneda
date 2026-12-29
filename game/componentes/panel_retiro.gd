@@ -43,7 +43,7 @@ func _abierto() -> Dictionary:
 	if not bool(motor.mod.tabla.verificar("retirar", _cid, "")["ok"]):
 		return {}
 	_prob = RetiroLey.prob(motor, _cid)
-	return {"id": _cid, "datos": {"titulo": String(motor._cartas_por_id[_cid]["titulo"]), "texto": "El reglamento deja retirar un proyecto antes de que se vote: no queda rechazado y puede volver.",
+	return {"id": _cid, "datos": {"titulo": String(motor._cartas_por_id[_cid]["titulo"]), "texto": "Mientras el Congreso no termine de votarlo puedes retirarlo: no queda rechazado y puede volver.",
 			"opciones": RetiroLey.cfg(motor.mod.tabla)["opciones"]}}
 
 
@@ -82,6 +82,8 @@ func _nota(p: Dictionary) -> String:
 	if int(p["movimientos"]) > 0:
 		n.append(Idioma.t("Usa %s.") % Tema.cuantos(int(p["movimientos"]), "movimiento", "movimientos"))
 	n.append_array(_efectos(p))
+	if bool(p["noticia"]):
+		n.append(Idioma.t("La prensa lo va a notar y puede costarte algo más en las redes."))
 	n.append(Idioma.t("Puedes volver a presentarlo en %s.") % Tema.cuantos(int(p["espera"]), "semana", "semanas"))
 	if String(p["razon"]) != "":
 		n.append(Razones.texto({"razon": p["razon"]}))
@@ -112,6 +114,8 @@ func _fichas(p: Dictionary) -> Array:
 		f.append([Idioma.t("Capital +%s") % Tema.dec(float(p["capital"])), 1])
 	if int(p["espera"]) < int(RetiroLey.cfg(motor.mod.tabla)["espera_semanas"]):
 		f.append([Idioma.t("Vuelve en %d sem") % int(p["espera"]), 1])
+	if bool(p["noticia"]):
+		f.append([Idioma.t("Sale en la prensa"), -1])
 	f.append([Idioma.t("Aprob. %s") % Tema.dec_signo(float(p["aprobacion"]), 1), -1])
 	if not (p["aliados"]["pide"] as Array).is_empty():
 		f.append([Idioma.t("Aliados %s") % Tema.dec_signo(float(p["pide"]), 0), -1])
