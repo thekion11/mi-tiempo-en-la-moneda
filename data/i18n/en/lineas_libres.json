@@ -81,6 +81,9 @@
   "decisiones.lista.5.opciones.0.ventaja": "No debt",
   "decisiones.lista.5.opciones.1.texto": "A concession",
   "decisiones.lista.5.opciones.1.nota": "You pay half today. The rest goes in {cuotas} payments, one every three months, with a {recargo} % surcharge.",
-  "decisiones.lista.5.opciones.1.corto": "Concession"
+  "decisiones.lista.5.opciones.1.corto": "Concession",
+  "reto.reglas.libre.nombre": "With any type of line",
+  "reto.reglas.calle.nombre": "Street level only: tram or buses",
+  "reto.reglas.sin_tunel.nombre": "No tunnels"
  }
 }
