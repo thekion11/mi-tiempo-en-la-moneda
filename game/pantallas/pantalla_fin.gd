@@ -105,7 +105,7 @@ func _ready() -> void:
 	RotuloIndicador.fijar(est.partido.get("escenario"))
 	if bool(r.get("primarias", false)):
 		titulos["derrota_electoral"] = tr("Derrota en las primarias")
-	var epi := {"id": "", "titulo": "", "texto": ""} if sobrio else motor.mandato.epilogo()
+	var epi := {"id": "", "titulo": "", "texto": ""} if sobrio or FinEpoca.termina(motor) else motor.mandato.epilogo()  # final histórico: solo su texto (G-G3)
 	var fh := EscenarioFinales.historico(motor)  # R2: final histórico de la época (golpe, guerra civil, renuncia, plebiscito)
 	var titular := Tema.etiqueta(Idioma.t(String(fh["titulo"])) if not fh.is_empty() else String(titulos.get(est.etapa, "Fin")), 22 if not fh.is_empty() else 30, Tema.TEXTO, true)
 	titular.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -134,6 +134,8 @@ func _ready() -> void:
 			detalle = tr("Tu aprobación cayó a %s y el gobierno no resistió la crisis política en la semana %d.") % [Tema.pct(est.ind("aprobacion")), est.turno_actual]
 		_ when ModoHistoria.id_de(est) != "":  # modo historia: el escenario es un año fijo; la nota del Art. 25 no viene al caso
 			detalle = tr("Completaste el año del escenario «%s» con %s %% de aprobación.") % [Idioma.t(String(ModoHistoria.escenario(datos["leyes"], ModoHistoria.id_de(est)).get("nombre", ""))), Tema.dec(float(r.get("aprobacion", 0.0)))]
+		_ when FinEpoca.antigua(motor):  # repaso 2 (G-G3): antes de 1990 no rige el art. 25 de hoy ni hay sucesión que anunciar
+			detalle = tr("Completaste tu gobierno con %s %% de aprobación.") % Tema.dec(float(r.get("aprobacion", 0.0)))
 		_:
 			detalle = tr("Completaste %s con %s %% de aprobación.") % [tr("tu año de gobierno (partida corta)") if motor.mandato.es_corta() else (tr("los 4 años") if motor.mandato.turnos_mandato() == 208 else tr("tu mandato")), Tema.dec(float(r.get("aprobacion", 0.0)))]
 			detalle += " " + nota_mandato(motor.mod.reeleccion.vigente()) + ReeleccionTextos.nota_fin(motor)  # §R19: tope y derogación
@@ -155,16 +157,17 @@ func _ready() -> void:
 	var lista := FilasUI.col(8)
 	var reelige := est.etapa == "fin_mandato" and motor.mod.reeleccion.podra_postular()  # §R19: no si llegaste al tope o te la derogan
 	var en_historia := ModoHistoria.id_de(est) != ""  # modo historia (ronda 13): el escenario termina con su año, sin carrera que seguir
+	var cierra := en_historia or FinEpoca.antigua(motor) or FinEpoca.termina(motor)  # repaso 2 (G-G3): la época o su final histórico cierran la partida
 	var a_carrera := motor.mod.expres.a_carrera()  # 27-dic: elegiste «Buscar otro cargo público» tras mirar desde fuera
 	var retirado := motor.mod.expres.terminada() and not motor.mod.expres.vuelve() and not a_carrera  # §R21: elegiste qué ser fuera de la política
 	var texto_principal := tr("Postularte a la reelección") if reelige else tr("Seguir tu carrera: pasar a la oposición")  # §R13: el único botón principal (el pie)
 	if SucesionCarrera.rompe(motor):  # §R22: tu sector sigue en La Moneda: pasar a la oposición es romper con él
 		texto_principal = tr("Seguir tu carrera: romper con tu sector")
-	if en_historia or retirado:
+	if cierra or retirado:
 		texto_principal = tr("Volver al inicio")
 	elif a_carrera:  # el pie lleva a la Carrera elegida; «Volver al inicio» (que borra la partida) queda como secundario
 		texto_principal = tr("Buscar otro cargo público")
-	if motor.mandato.puede_segundo_mandato() and not en_historia and motor.mod.expres.estado().is_empty():  # §EF punto 1: reforma aprobada y aprobación alta: seguir gobernando sin campaña
+	if motor.mandato.puede_segundo_mandato() and not cierra and motor.mod.expres.estado().is_empty():  # §EF punto 1: reforma aprobada y aprobación alta: seguir gobernando sin campaña
 		var bs := _secundario(Tema.boton("Seguir gobernando: segundo mandato", Tema.ORO, Tema.TINTA, 14, 48))
 		bs.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		bs.name = "SegundoMandato"
@@ -195,13 +198,15 @@ func _ready() -> void:
 		lista.add_child(FilasUI.titulo("Tu carrera política"))
 		for c in est.carrera:
 			lista.add_child(Tema.etiqueta(tr("· Periodo %d: %s (aprobación %.0f %%)") % [int(c["ciclo"]), String({"fin_mandato": tr("mandato completo"), "crisis": tr("gobierno caído"), "derrota_electoral": tr("derrota electoral")}.get(c["resultado"], c["resultado"])), float(c["aprobacion"])], 12, Tema.TEXTO))
-	var leg := TarjetaLegado.fin(motor)  # §R15: «El Chile que dejaste», lo que hereda tu próximo gobierno y el sello del legado
+	var leg := TarjetaLegado.fin(motor) if en_historia or not cierra else Control.new()  # §R15: «El Chile que dejaste», lo que hereda tu próximo gobierno y el sello del legado
 	if leg.get_child_count() > 0:
 		lista.add_child(leg)
-	else:
+	elif not cierra or en_historia:  # una época cerrada no tiene próximo gobierno ni próxima campaña (G-G3)
 		for linea in lineas_legado(motor):
 			lista.add_child(Tema.etiqueta(linea, 12, Tema.ORO))
-	if not motor.mod.habilidad.arbol().is_empty():  # V3-22: entre gobiernos se gastan o se olvidan los puntos de habilidad
+	else:
+		leg.free()
+	if not motor.mod.habilidad.arbol().is_empty() and (en_historia or not cierra):  # V3-22: entre gobiernos se gastan o se olvidan los puntos de habilidad
 		lista.add_child(SeccionHabilidades.crear(motor, est.etapa != "gobierno", false))
 	var total_prom := est.promesas_campana.size()
 	var leyes := leyes_aprobadas()
@@ -300,22 +305,22 @@ func _ready() -> void:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.add_theme_font_size_override("font_size", 16)
 	b.pressed.connect(func() -> void:
-		if a_carrera and not en_historia:
+		if a_carrera and not cierra:
 			otro_cargo.emit()
-		elif not (en_historia or retirado) and HojaQueSer.aplica(motor):  # dejas La Moneda de verdad: «¿Qué quieres ser ahora?»
+		elif not (cierra or retirado) and HojaQueSer.aplica(motor):  # dejas La Moneda de verdad: «¿Qué quieres ser ahora?»
 			var caminos := {"oposicion": continuar.emit, "mirar": vida_publica.emit, "inicio": otra_vez.emit}
 			if CarreraMoneda.ofrece(motor):
 				caminos["cargo"] = otro_cargo.emit
 			add_child(HojaQueSer.crear(motor, caminos))
 		else:
-			(otra_vez if en_historia or retirado else continuar).emit())
+			(otra_vez if cierra or retirado else continuar).emit())
 	add_child(b)
 	if horizontal:  # escritorio: el botón queda bajo la columna del titular y el resumen baja hasta el pie (antes, un botón de 1240 px)
 		b.anchor_right = 0.4
 		b.offset_left = 20.0
 		b.offset_right = -12.0
 		resumen.offset_bottom = -53.0
-	if en_historia:
+	if cierra:
 		return  # el pie ya vuelve al inicio: sin fila de secundarios
 	marco.offset_bottom = -163.0
 	var fila := HBoxContainer.new()  # los secundarios, discretos y lado a lado sobre el pie

@@ -10246,6 +10246,9 @@ msgstr "Your approval fell to %s and the government didn't survive the political
 msgid "Completaste %s con %s %% de aprobación."
 msgstr "You completed %s with %s %% approval."
 
+msgid "Completaste tu gobierno con %s %% de aprobación."
+msgstr "You completed your government with %s %% approval."
+
 #: game/pantallas/pantalla_fin.gd:111
 msgid "los 4 años"
 msgstr "the 4 years"
@@ -16162,6 +16165,9 @@ msgstr "%s: each condition is {ind, bajo} with a game indicator and a threshold 
 
 msgid "%s: «termina» es true o false."
 msgstr "%s: «termina» is true or false."
+
+msgid "%s: «al_elegir» es una lista de {evento, opcion} con un evento del escenario que trae esa opción."
+msgstr "%s: «al_elegir» is a list of {evento, opcion} with a scenario event that has that option."
 
 msgid "%s: «cartera» y «corto» van juntos (sin los dos, el nombre de hoy)."
 msgstr "%s: «cartera» and «corto» go together (without both, today's name)."

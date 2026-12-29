@@ -31,7 +31,8 @@
     "tricel_1988": {"institucion": "Tribunal Calificador de Elecciones", "titulo": "Actas del plebiscito del 5 de octubre de 1988", "url": "https://tribunalcalificador.cl/wp-content/uploads/2020/11/SENTENCIA-PLEBISCITO-1988.pdf", "consultado": "2026-12-23"},
     "bcn_bio_allende": {"institucion": "Biblioteca del Congreso Nacional", "titulo": "Reseña biográfica: Salvador Allende Gossens", "url": "https://www.bcn.cl/historiapolitica/resenas_biograficas/wiki/Salvador_Allende_Gossens", "consultado": "2026-12-23"},
     "bcn_alessandri": {"institucion": "Biblioteca del Congreso Nacional", "titulo": "Reseña biográfica: Arturo Alessandri Palma", "url": "https://www.bcn.cl/historiapolitica/resenas_biograficas/wiki/Arturo_Alessandri_Palma", "consultado": "2026-12-23"},
-    "mc_balmaceda": {"institucion": "Memoria Chilena", "titulo": "José Manuel Balmaceda", "url": "https://www.memoriachilena.gob.cl/602/w3-article-662.html", "consultado": "2026-12-23"}
+    "mc_balmaceda": {"institucion": "Memoria Chilena", "titulo": "José Manuel Balmaceda", "url": "https://www.memoriachilena.gob.cl/602/w3-article-662.html", "consultado": "2026-12-23"},
+    "wiki_en_blanche": {"institucion": "Wikipedia (inglés)", "titulo": "Bartolomé Blanche", "url": "https://en.wikipedia.org/wiki/Bartolom%C3%A9_Blanche", "consultado": "2026-12-22"}
   },
   "ministerios": {
     "min_interior": {"si_falta": [], "nombres": [
@@ -260,7 +261,12 @@
       "titulo": "Renuncia de julio de 1931",
       "texto": "La Gran Depresión derrumbó el salitre y el cobre, las exportaciones cayeron y el desempleo subió. Las protestas de estudiantes y colegios profesionales llenaron las calles y el 26 de julio de 1931 renunciaste y partiste al exilio en Argentina.",
       "evitado": "Tu gobierno resistió la crisis de 1931 y siguió hasta el fin del periodo constitucional. En la historia real, Carlos Ibáñez del Campo renunció el 26 de julio de 1931.",
-      "fuente": "bcn_bio_ibanez"}],
+      "fuente": "bcn_bio_ibanez", "al_elegir": [{"evento": "esc_ev_1931_caida_ibanez", "opcion": 2}, {"evento": "esc_r_h1931_sitio", "opcion": 0}]}],
+    "gob_blanche_1932": [{"id": "entrega_1932", "fecha": "1932-10-02", "si": [], "al_elegir": [{"evento": "esc_ev_1932_antofagasta", "opcion": 0}],
+      "titulo": "Entrega del mando de octubre de 1932",
+      "texto": "Las guarniciones de Antofagasta y Concepción exigieron un gobierno civil. Entregaste el poder y el 2 de octubre de 1932 asumió el presidente de la Corte Suprema, Abraham Oyanedel, que condujo las elecciones de ese año.",
+      "evitado": "Reprimiste la sublevación y seguiste en el gobierno. En la historia real, Bartolomé Blanche renunció y el 2 de octubre de 1932 asumió el presidente de la Corte Suprema, Abraham Oyanedel.",
+      "fuente": "wiki_en_blanche"}],
     "gob_allende_1970": [{"id": "golpe_1973", "fecha": "1973-09-11", "fin_constitucional": "1976-11-03", "si": [{"ind": "aprobacion", "bajo": 50}, {"ind": "cohesion", "bajo": 40}],
       "titulo": "Golpe de Estado del 11 de septiembre de 1973",
       "texto": "Las Fuerzas Armadas y Carabineros derrocaron al gobierno. La Moneda fue bombardeada y el Presidente Salvador Allende murió en el palacio. Una Junta Militar disolvió el Congreso y gobernó hasta 1990. Lo que siguió incluyó graves violaciones a los derechos humanos, documentadas por las comisiones Rettig y Valech.",

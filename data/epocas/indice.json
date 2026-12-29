@@ -18633,6 +18633,38 @@
        "historia": "El movimiento de 2006 llevó a crear un consejo asesor presidencial para la educación."
       }
      ]
+    },
+    {
+     "evento": "esc_ev_1924_renuncia",
+     "opciones": [
+      {
+       "texto": "Ofrecer la renuncia (el Congreso no la acepta)",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        }
+       ]
+      },
+      {
+       "texto": "Resistir y llamar a la ciudadanía",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 7
+        },
+        {
+         "ind": "cohesion",
+         "delta": -5
+        }
+       ]
+      }
+     ],
+     "siguientes": []
     }
    ],
    "mecanicas": [
@@ -21234,7 +21266,34 @@
       "titulo": "Renuncia de julio de 1931",
       "texto": "La Gran Depresión derrumbó el salitre y el cobre, las exportaciones cayeron y el desempleo subió. Las protestas de estudiantes y colegios profesionales llenaron las calles y el 26 de julio de 1931 renunciaste y partiste al exilio en Argentina.",
       "evitado": "Tu gobierno resistió la crisis de 1931 y siguió hasta el fin del periodo constitucional. En la historia real, Carlos Ibáñez del Campo renunció el 26 de julio de 1931.",
+      "al_elegir": [
+       {
+        "evento": "esc_ev_1931_caida_ibanez",
+        "opcion": 2
+       },
+       {
+        "evento": "esc_r_h1931_sitio",
+        "opcion": 0
+       }
+      ],
       "fuente": "Biblioteca del Congreso Nacional: Reseña biográfica: Carlos Ibáñez del Campo"
+     }
+    ],
+    "gob_blanche_1932": [
+     {
+      "id": "entrega_1932",
+      "fecha": "1932-10-02",
+      "si": [],
+      "al_elegir": [
+       {
+        "evento": "esc_ev_1932_antofagasta",
+        "opcion": 0
+       }
+      ],
+      "titulo": "Entrega del mando de octubre de 1932",
+      "texto": "Las guarniciones de Antofagasta y Concepción exigieron un gobierno civil. Entregaste el poder y el 2 de octubre de 1932 asumió el presidente de la Corte Suprema, Abraham Oyanedel, que condujo las elecciones de ese año.",
+      "evitado": "Reprimiste la sublevación y seguiste en el gobierno. En la historia real, Bartolomé Blanche renunció y el 2 de octubre de 1932 asumió el presidente de la Corte Suprema, Abraham Oyanedel.",
+      "fuente": "Wikipedia (inglés): Bartolomé Blanche"
      }
     ],
     "gob_allende_1970": [
