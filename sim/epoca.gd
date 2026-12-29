@@ -93,8 +93,12 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 	var esc_cam := _repartir(cam, int(tp["camara"]))
 	var agregar: Array = []
 	var usados := {"id": {}, "sigla": {}, "nombre": {}}
+	var apoyo := {}  # bandos del gobierno histórico más contentos al entrar a tu coalición, los de oposición menos (EscenarioApoyo)
 	for i in range(bandos.size()):
 		agregar.append(_partido(datos, bandos[i], i, esc_sen[i], esc_cam[i], usados, cfg, r, nombres_reales))
+		var pts := float((cfg.get("apoyo_posicion", {}) as Dictionary).get(String(bandos[i].get("posicion", "")), 0.0))
+		if pts != 0.0:
+			apoyo[String(agregar[i]["id"])] = pts
 	var desde := String(g["desde"]).left(4)
 	var hasta := String(g["hasta"]).left(4)
 	var vals := {"gobernante": String(g["gobernante"]["nombre"]), "periodo": desde if desde == hasta else desde + "-" + hasta,
@@ -110,6 +114,8 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 		"partidos": {"quitar": quitar, "agregar": agregar},
 		"quitar_eventos_reales": true,  # las leyes y hechos con fecha de 2025-2026 no caben en otra época (EscenarioEventos)
 	}
+	if not apoyo.is_empty():
+		esc[EscenarioApoyo.CAMPO] = apoyo
 	esc.merge(camaras)  # «congreso» o «sin_congreso» (EscenarioCamaras); nada si las cámaras son las de hoy
 	if cfg.get("inicio") is String:
 		esc["inicio"] = String(cfg["inicio"])  # se vive el gobierno desde La Moneda (InicioEscenario, Fase 4)

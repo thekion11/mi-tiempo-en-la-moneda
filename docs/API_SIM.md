@@ -988,6 +988,13 @@
 - `static catalogo_partidos(datos: Dictionary, e: Dictionary) -> Array` — Partidos de la partida con el escenario `e` aplicado (copia; `datos` no cambia). Supone el escenario ya validado. Lo usa el editor
 - `static aplicar(datos: Dictionary, esc: Variant) -> Dictionary` — Datos con el escenario aplicado: copia de primer nivel de `datos` con coalición, ministros, voces regionales, eventos y cartas copiados y cambiados.
 
+## `EscenarioApoyo` (`sim/escenario_apoyo.gd`)
+
+- `static forma_valida(e: Dictionary) -> bool` — Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static errores(e: Dictionary, datos: Dictionary, final: Array, out: Array[String]) -> void` — Ids que son partidos del escenario y puntos con los que la satisfacción inicial queda entre 0 y 100.
+- `static marcar(final: Array, e: Dictionary) -> void` — Pone MARCA en las copias de `final` que nombra el escenario (ya validado).
+- `static de(partido: Dictionary) -> float` — Puntos de apoyo inicial del partido del catálogo (0 sin escenario o sin la marca).
+
 ## `EscenarioBloques` (`sim/escenario_bloques.gd`)
 
 - `static marcar(final: Array, e: Dictionary) -> void` — Marca con CAMPO los partidos de `final` (copias) cuyo bloque declaró el escenario `e` y que tienen al menos un compañero.

@@ -50,7 +50,12 @@ func adoptar_partido_propio(id: String) -> void:
 	for mid in partidos[id]["ministerios_pedidos"]:
 		if _m.gabinete.tiene_ministerio(String(mid)) and mins.size() < int(pet["ministerios"]):
 			mins.append(mid)  # las cuotas se guardan por ministerio (cargo), no por persona
-	_m.estado.coalicion[id] = {"satisfaccion": float(_cfg()["satisfaccion_inicial"]), "ministros": mins, "asesores": [], "propio": true}
+	_m.estado.coalicion[id] = {"satisfaccion": _sat_inicial(id), "ministros": mins, "asesores": [], "propio": true}
+
+
+func _sat_inicial(id: String) -> float:
+	## Satisfacción con que parte un partido al entrar: la de leyes.json más su apoyo inicial del escenario (sim/escenario_apoyo.gd; 0 sin él).
+	return float(_cfg()["satisfaccion_inicial"]) + EscenarioApoyo.de(partidos[id])
 
 
 func _n_aliados() -> int:
@@ -71,7 +76,7 @@ func unirse(id: String) -> Dictionary:
 	if est.etapa == "gobierno" and (_ref.get_ref() as MotorTurno).mod.tension.bloquea_union(id):
 		return {"ok": false, "razon": "rencor_coalicion"}  # rompió contigo: vuelve solo reconciliándose
 	est.registrar_entrada("coalicion", {"accion": "unirse", "id": id})
-	est.coalicion[id] = {"satisfaccion": float(_cfg()["satisfaccion_inicial"]), "ministros": [], "asesores": []}
+	est.coalicion[id] = {"satisfaccion": _sat_inicial(id), "ministros": [], "asesores": []}
 	_recalcular_apoyo()
 	est.registrar_accion("coalicion_unirse", {"id": id, "afinidad": snappedf(afinidad(id), 0.01)})
 	return {"ok": true, "afinidad": afinidad(id)}

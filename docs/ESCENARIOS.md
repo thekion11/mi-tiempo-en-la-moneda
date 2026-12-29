@@ -181,6 +181,9 @@ Campos opcionales de la raíz, autocontenidos (`sim/escenario_cascara.gd`, `sim/
 - **Ramas** (`sim/escenario_ramas.gd › EscenarioRamas`): una opción puede llevar `cadena` `{"evento": id, "semanas": n}` hacia un evento del escenario de tipo `cadena` (sin `dia_objetivo`), que llega n semanas después de elegirla (MotorEventos.decidir). Seguridad: el evento existe y es `cadena`, n de 1 a las semanas del mandato, y todo evento `cadena` lo pide alguna opción.
 - `economia.indicadores.<id>.max` (ronda 2): techo propio del indicador en el escenario, hasta el techo de seguridad (`EscenarioEconomia.techo_libre`; inflación 103).
 
+## Apoyo inicial por partido (épocas, semana del 29-dic-2026)
+- **`apoyo_inicial`** (`sim/escenario_apoyo.gd › EscenarioApoyo`, `tools/validar_escenarios.py › _apoyo`): `{"id de partido del escenario": puntos}`. Los puntos se suman a `coalicion.satisfaccion_inicial` (data/leyes.json) cuando ese partido entra a tu coalición o es tu partido; después converge como siempre (cuotas y afinidad), así que solo inclina el comienzo. Seguridad: objeto, ids de partidos del escenario y una satisfacción inicial de 0 a 100. Epoca.a_escenario lo arma con la posición de cada bando (`escenario.apoyo_posicion` de data/epocas/indice.json: gobierno +8, oposición −8, dividido igual). Sin el campo, todo parte igual que siempre.
+
 ## Galería
 Decisión del dueño: compartir por archivo y texto «con galería mía», curada por él en el devlog de itch.io. Cada escenario elegido para la galería va con su **ficha**: una tarjeta corta en Markdown que se lee bien como texto plano.
 - `python3 tools/ficha_escenario.py archivo.json [más.json | carpeta]`: imprime la ficha de cada escenario. Antes lo valida con las funciones de `tools/validar_escenarios.py` (se importan, no se copian) y **se niega** con un escenario que tiene errores (los lista y sale con 1).

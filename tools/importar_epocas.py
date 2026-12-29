@@ -369,10 +369,10 @@ def verificar() -> int:
     if archivos != listados:
         err.append(f"indice.json no lista exactamente los paquetes: sobran {sorted(archivos - listados)}, faltan {sorted(listados - archivos)}")
     esc = ind.get("escenario", {})
-    for k in ("alias_bloque", "generico", "otros", "lider_neutro", "autor", "descripcion", "nombre_generico", "sigla_generica", "titulo", "largo_id", "descripcion_sin_congreso", "congreso", "inicio", "eventos", "eventos_genericos", "modos", "cartas", "economia", "propias", "legitimidad", "cascara"):
+    for k in ("alias_bloque", "apoyo_posicion", "generico", "otros", "lider_neutro", "autor", "descripcion", "nombre_generico", "sigla_generica", "titulo", "largo_id", "descripcion_sin_congreso", "congreso", "inicio", "eventos", "eventos_genericos", "modos", "cartas", "economia", "propias", "legitimidad", "cascara"):
         if k not in esc:
             err.append(f"indice.json: falta escenario.{k}")
-    err += ec.revisar_corte(esc.get("eventos", {}).get("fecha_corte"), ind.get("corte_personajes"))
+    err += ec.revisar_corte(esc.get("eventos", {}).get("fecha_corte"), ind.get("corte_personajes")) + [f"indice.json: escenario.apoyo_posicion.{k} debe ser una cifra de una posición de alias_bloque" for k, v in esc.get("apoyo_posicion", {}).items() if not isinstance(v, (int, float)) or isinstance(v, bool) or k not in esc.get("alias_bloque", {})]
     clasif = eg.leer(eg.CLASIFICACION)
     err += [f"tools/epocas_eventos_genericos.json: {x}" for x in eg.revisar(clasif, eg.eventos_juego())]
     err += ecar.errores_indice(esc.get("cartas", {}), clasif["eventos"]) + ep.errores_indice(esc.get("propias", {})) + el.errores_indice(esc.get("legitimidad", {})) + eca.errores_indice(esc.get("cascara", {}))

@@ -9,6 +9,10 @@
    "oposicion": "Oposición",
    "dividido": "Dividido"
   },
+  "apoyo_posicion": {
+   "gobierno": 8.0,
+   "oposicion": -8.0
+  },
   "lider_neutro": "Jefatura de bancada {sigla}",
   "nombre_generico": "Bancada {n} ({bloque})",
   "sigla_generica": "B{n}",

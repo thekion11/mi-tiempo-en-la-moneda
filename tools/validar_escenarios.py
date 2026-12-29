@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 RAIZ = {"formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido",
         "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas",
-        "conservar_cartas", "congreso", "sin_congreso", "economia", "cartas", "legitimidad", "cascara", "finales", "medidor"}  # jugador, rival e historia: _modos.py; quitar_cartas, conservar_cartas y cartas: _cartas.py
+        "conservar_cartas", "congreso", "sin_congreso", "economia", "cartas", "legitimidad", "cascara", "finales", "medidor", "apoyo_inicial"}  # jugador, rival e historia: _modos.py; quitar_cartas, conservar_cartas y cartas: _cartas.py
 NO_ESCENARIOS = {"reglas.json", "logros.json", "medidas.json"}  # archivos de data/escenarios/ que no son escenarios (Escenario.NO_ESCENARIOS)
 INICIOS = {"campana", "gobierno"}
 CAMPOS = {"nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"}
@@ -256,6 +256,35 @@ def _calendario(e: dict, reglas: dict, leyes: dict, err: list) -> None:
         err.append(f"«calendario.inicio_mandato» va como AAAA-MM-DD: una fecha que exista, desde el año {minimo} y no después del {hoy}")
 
 
+def _apoyo(a, final: dict, leyes, err: list) -> None:
+    """«apoyo_inicial» (sim/escenario_apoyo.gd › EscenarioApoyo): {id de partido del escenario: puntos}, con la satisfacción inicial
+    (leyes.json › coalicion.satisfaccion_inicial) más los puntos entre 0 y 100."""
+    if a is None:
+        return
+    if not isinstance(a, dict):
+        err.append("«apoyo_inicial» debe ser un objeto")
+        return
+    s0 = float((leyes or json.loads((DATA / "leyes.json").read_text(encoding="utf-8")))["coalicion"]["satisfaccion_inicial"])
+    for pid, v in a.items():
+        if pid not in final:
+            err.append(f"«apoyo_inicial»: «{pid}» no es un partido del escenario")
+        elif not _num(v) or not 0 <= s0 + v <= 100:
+            err.append(f"«apoyo_inicial» de «{pid}» va de {-round(s0)} a {round(100 - s0)}")
+
+
+def autoprueba_apoyo(validar, base: dict, args: tuple) -> list:
+    """Casos malos y buenos de «apoyo_inicial» (como tests/test_epocas_apoyo.gd)."""
+    pid = base["partidos"]["agregar"][0]["id"] if base.get("partidos", {}).get("agregar") else next(p["id"] for p in args[1] if p["id"] not in base.get("partidos", {}).get("quitar", []))
+    malos = [{"apoyo_inicial": []}, {"apoyo_inicial": {"nadie": 5}}, {"apoyo_inicial": {pid: "5"}}, {"apoyo_inicial": {pid: True}},
+             {"apoyo_inicial": {pid: float("nan")}}, {"apoyo_inicial": {pid: 1000}}, {"apoyo_inicial": {pid: -1000}}]
+    fallos = [f"autoprueba de apoyo_inicial: {str(c)[:80]} no se rechaza" for c in malos if not validar(dict(base, **c), *args)]
+    for c in ({"apoyo_inicial": {}}, {"apoyo_inicial": {pid: 8}}, {"apoyo_inicial": {pid: -8.5}}):
+        err = validar(dict(base, **c), *args)
+        if err:
+            fallos.append(f"autoprueba de apoyo_inicial: {str(c)[:80]} se rechaza: {err}")
+    return fallos
+
+
 def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc: dict, leyes: dict = None, juego: dict = None) -> list:
     err: list = []
     if not isinstance(e, dict):
@@ -340,6 +369,7 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
                         err.append(f"«fuerza_regional» en «{reg}»: la fuerza de «{pid}» va de 0 a 100")
                 if sum(v for v in fila.values() if _num(v)) <= 0:
                     err.append(f"«fuerza_regional» en «{reg}»: algún partido debe tener fuerza")
+    _apoyo(e.get("apoyo_inicial"), final, leyes, err)
     for clave, total in (("escanos_senado", hc["total_senadores"]), ("escanos_camara", hc["total_diputados"])):
         if fz:  # con fuerza por región los escaños se recalculan y suman lo mismo que los partidos del juego
             break
@@ -392,7 +422,7 @@ def main() -> int:
     args = (reglas, coalicion, ministros, regiones, hc, leyes, juego)
     for x in prueba_esc.autoprueba(validar, DATA, reglas, coalicion, ministros, regiones, leyes, juego) + autoprueba_modos(validar, base, args) + catalogo.autoprueba(validar, base, args) \
             + cartas_esc.autoprueba(validar, base, args) + congreso.autoprueba(validar, base, args) + economia_esc.autoprueba(validar, base, args) + legitimidad_esc.autoprueba(validar, base, args) \
-            + medidor_esc.autoprueba(validar, base, args) + cascara_esc.autoprueba(validar, base, args):
+            + medidor_esc.autoprueba(validar, base, args) + cascara_esc.autoprueba(validar, base, args) + autoprueba_apoyo(validar, base, args):
         print("ERROR", x)
         fallos += 1
     if not fallos:

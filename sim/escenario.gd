@@ -9,7 +9,7 @@ extends RefCounted
 ## exigen la seguridad (tipos, ids que existen, rangos y sumas que fija leyes.json), que no depende de reglas.json: cambiar esas reglas no
 ## cambia cómo se reproduce un guardado ya hecho. Un escenario que no pasa la seguridad no se aplica y Partida.crear lo quita del partido.
 
-const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido", "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas", "conservar_cartas", "congreso", "sin_congreso", "economia", "cartas", "legitimidad", "cascara", "finales", "medidor"]  # medidor: EscenarioMedidor; cascara: EscenarioCascara; finales: EscenarioFinales; inicio, bancada y gabinete: InicioEscenario; eventos, quitar y mover: EscenarioEventos; calendario: EscenarioCalendario; jugador, rival e historia: EscenarioModos; quitar_cartas y conservar_cartas: EscenarioCartas; cartas: EscenarioCartasPropias; congreso y sin_congreso: EscenarioCamaras; economia: EscenarioEconomia; legitimidad: EscenarioLegitimidad
+const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido", "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas", "conservar_cartas", "congreso", "sin_congreso", "economia", "cartas", "legitimidad", "cascara", "finales", "medidor", "apoyo_inicial"]  # apoyo_inicial: EscenarioApoyo; medidor: EscenarioMedidor; cascara: EscenarioCascara; finales: EscenarioFinales; inicio, bancada y gabinete: InicioEscenario; eventos, quitar y mover: EscenarioEventos; calendario: EscenarioCalendario; jugador, rival e historia: EscenarioModos; quitar_cartas y conservar_cartas: EscenarioCartas; cartas: EscenarioCartasPropias; congreso y sin_congreso: EscenarioCamaras; economia: EscenarioEconomia; legitimidad: EscenarioLegitimidad
 const NO_ESCENARIOS := ["reglas.json", "logros.json", "medidas.json"]  # archivos de data/escenarios/ que no son escenarios (reglas del formato, logros de escenario y dificultad medida con bots)
 const SECCIONES_PARTIDOS := ["quitar", "cambiar", "agregar"]
 const CAMPOS := ["nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"]
@@ -113,7 +113,8 @@ static func forma_valida(esc: Variant) -> bool:
 		return false
 	if not InicioEscenario.forma_valida(e) or not EscenarioEventos.forma_valida(e) or not EscenarioCalendario.forma_valida(e) or not EscenarioModos.forma_valida(e) \
 			or not EscenarioCartas.forma_valida(e) or not EscenarioCartasPropias.forma_valida(e) or not EscenarioCamaras.forma_valida(e) \
-			or not EscenarioEconomia.forma_valida(e) or not EscenarioLegitimidad.forma_valida(e) or not EscenarioCascara.forma_valida(e) or not EscenarioFinales.forma_valida(e) or not EscenarioMedidor.forma_valida(e):
+			or not EscenarioEconomia.forma_valida(e) or not EscenarioLegitimidad.forma_valida(e) or not EscenarioCascara.forma_valida(e) or not EscenarioFinales.forma_valida(e) or not EscenarioMedidor.forma_valida(e) \
+			or not EscenarioApoyo.forma_valida(e):
 		return false
 	return JSON.stringify(e).length() <= int(r.get("max_bytes", 0))
 
@@ -285,6 +286,7 @@ static func _errores_finales(e: Dictionary, datos: Dictionary, r: Dictionary, ou
 		out.append("Los partidos suman %d diputados y la Cámara tiene %d." % [cam, int(hc["total_diputados"])])
 	InicioEscenario.errores(e, dt, final, out)  # inicio en el gobierno, bancada propia y gabinete sugerido (Fase 4)
 	EscenarioModos.errores(e, final, r, out, politica)  # modos de época: jugar como, rival real e historia siguiente
+	EscenarioApoyo.errores(e, datos, final, out)  # apoyo inicial de los bandos de gobierno y de oposición (épocas)
 	var mins: Variant = e.get("ministros", {})
 	if not (mins is Dictionary):
 		out.append("«ministros» debe ser un objeto.")
@@ -367,6 +369,7 @@ static func _catalogo(datos: Dictionary, e: Dictionary) -> Array:
 		c.erase("basado_en")
 		_poner(q, c)
 		final.append(q)
+	EscenarioApoyo.marcar(final, e)  # apoyo inicial por partido (sim/escenario_apoyo.gd)
 	EscenarioBloques.marcar(final, e)  # bloques que votan unidos (sim/escenario_bloques.gd)
 	if EscenarioCongreso.hay(e):  # Congreso «elegido»: los escaños salen de la fuerza por región (sim/escenario_congreso.gd)
 		EscenarioCongreso.aplicar(datos, final, e[EscenarioCongreso.CAMPO], e)
