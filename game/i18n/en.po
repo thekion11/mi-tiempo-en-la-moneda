@@ -25237,6 +25237,12 @@ msgstr " to %d"
 msgid "Acabas de dejarlo: espera unas semanas antes de pedir que vuelva."
 msgstr "You just left it: wait a few weeks before asking for it back."
 
+msgid "Toca un país para ver la relación. Alfiler: gestión; «!» o dorado: tensión; punteado: exportaciones, rojo si se suspenden."
+msgstr "Tap a country to see the relationship. Pin: dealings; «!» or gold: tension; dotted: exports, red if suspended."
+
+msgid "EE. UU."
+msgstr "U.S."
+
 msgid "Relación sin cambio."
 msgstr "Relations unchanged."
 

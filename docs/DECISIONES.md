@@ -3339,6 +3339,18 @@ Cambio de la aprobación media del gobierno contra la misma partida sin puntos (
 - **Pedido:** entrada 52 del registro de pendientes: los tres líderes eran siempre los mismos. Mario, 29-dic: «esas 68 tambien agregalas».
 - **Regla:** hay cinco personas ficticias por corriente y lado ideológico (30 en total, mitad y mitad entre mujeres y hombres); la semilla de la partida sortea una por corriente. Son las mismas toda la carrera y cambian en la partida siguiente. Solo presentación. Una partida empezada antes conserva a sus líderes.
 
+## Lo que cada personaje lleva puesto (29-dic-2026)
+
+- **Pedido:** entrada 60 del registro de pendientes: 146 fichas describían ropa u objetos que el retrato no dibujaba. Mario, 29-dic: «esas 68 tambien agregalas».
+- **Regla:** el retrato lee `rasgo_visual` (`RostroVestuario`) y dibuja 35 objetos y cuatro prendas nuevas: poncho, manta, aguayo, chal, gorro, jockey, sombrero, boina, trarilonco, casco puesto o en la mano, bufanda, pañuelo, delantal, chaleco reflectante, mochila, carpeta, planos, celular y otros. El color sale del mismo texto («parka roja»). Se dibujan 141 de 146: quedan fuera las botas, la placa al cinturón y lo que va en los bolsillos, que no caben en un busto.
+- **La cara no cambia:** se viste después de elegirla, así que nadie que ya conocías queda distinto. Solo presentación.
+
+## Relieve y rutas de exportación en el mapa del continente (29-dic-2026)
+
+- **Pedido:** entrada 63 del registro de pendientes. Mario, 29-dic: «esas 68 tambien agregalas».
+- **Relieve:** sombreado de elevaciones reales sobre el color de cada país (`tools/geo/relieve_sudamerica.py`).
+- **Rutas:** una línea punteada por mar hacia nueve de los diez mayores compradores de Chile, más gruesa mientras más compra (Aduanas, Anuario Estadístico 2024). Dorada si el acuerdo con ese país está en tensión y roja si se suspendió, para que la regla de los acuerdos se vea en el mapa. No salen en otra época, porque las cifras son de hoy. El trazo es ilustrativo.
+
 ## Jugar el gobierno siguiente (29-dic-2026)
 
 **Origen:** ítem 10 del plan de la semana del 29-dic (registro de pendientes) y `docs/EPOCAS.md` «Lo que falta», punto 6: al terminar un gobierno de época, «La historia real» decía quién vino después, pero no había cómo jugarlo.
