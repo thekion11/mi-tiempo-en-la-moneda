@@ -83,4 +83,5 @@ static func en_publico(m: MotorTurno, rol: String, sem: int, c: Dictionary) -> b
 		return String(de(m)["padres"]) != "residencia"  # esas escenas son en tu casa
 	if rol != "hijo":
 		return true
-	return edad_hijo(m, sem, c) >= int(c["familia"]["carrera"]["hijo_publico_edad"])
+	var k: Dictionary = (c["familia"] as Dictionary).get("carrera", _NADA)  # sin eso, una partida empezada antes: el hijo es de siempre
+	return k.is_empty() or edad_hijo(m, sem, c) >= int(k["hijo_publico_edad"])

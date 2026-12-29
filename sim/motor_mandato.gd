@@ -374,7 +374,7 @@ func resolver_eleccion(fijar: String = "") -> Dictionary:
 	if not _m.regiones.pesos.is_empty():  # desglose por región (peso = población); el voto nacional decide igual que antes: aprobación nacional + desplazamiento (= Σ peso · voto salvo topes por región)
 		var ajuste_nacional := _m.estado.ind("aprobacion") - _m.regiones.promedio(_m.estado)  # lo que la aprobación nacional se aparte del promedio regional (en juego normal es 0) se reparte por igual
 		var r_reg := float(camp.get("ruido_eleccion_regional", 0.0))  # 0 si la fila no existe en leyes.json (data/ congelado)
-		detalle = VotoRegional.calcular(_m.regiones, cd.aprobacion_con_huella(_m.estado.aprobacion_regional), desplaza + ajuste_nacional, float(lim["min"]), float(lim["max"]), umbral, r_reg, _m.estado.semilla, _m.estado.ciclo, _m.estado.ronda_electoral, pisos)
+		detalle = VotoRegional.calcular(_m.regiones, cd.aprobacion_con_huella(_m.estado.aprobacion_regional), desplaza + ajuste_nacional, float(lim["min"]), float(lim["max"]), umbral, r_reg, _m.estado.semilla, _m.estado.ciclo, _m.estado.ronda_electoral, pisos, ReglasGuardado.rige(_m.estado, ReglasGuardado.CONTENIDO))
 		if r_reg > 0.0:
 			voto_final = float(detalle["voto_nacional"])  # con ruido regional el voto es la suma ponderada por población; con 0 sigue el cálculo de siempre (idéntico bit a bit)
 	var ronda := _m.estado.ronda_electoral

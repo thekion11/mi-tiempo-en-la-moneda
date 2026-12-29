@@ -3366,7 +3366,7 @@
 ## `VotoRegional` (`sim/voto_regional.gd`)
 
 - `static ruido(semilla: int, ciclo: int, ronda: int, id: String, r: float) -> float` — eps_i de una región: uniforme en [−r, r] y fijo para esa semilla, ciclo, vuelta y región.
-- `static calcular(regiones: Regiones, aprobacion_regional: Dictionary, desplazamiento: float, tope_min: float, tope_max: float, umbral: float, ruido_regional: float = 0.0, semilla: int = 0, ciclo: int = 1, ronda: int = 1, pisos: Dictionary = {}) -> Dictionary` — `desplazamiento` = choque nacional − penalización + efecto rival (el mismo para todas las regiones). Devuelve el voto nacional ponderado y el detalle por región.
+- `static calcular(regiones: Regiones, aprobacion_regional: Dictionary, desplazamiento: float, tope_min: float, tope_max: float, umbral: float, ruido_regional: float = 0.0, semilla: int = 0, ciclo: int = 1, ronda: int = 1, pisos: Dictionary = {}, mas_de: bool = true) -> Dictionary` — `mas_de`: en la 2ª vuelta se gana con más del umbral (en una partida de antes de ReglasGuardado.CONTENIDO bastaba con llegar), como en UmbralEleccion.gana.
 
 ## `VozBases` (`sim/voz_bases.gd`)
 

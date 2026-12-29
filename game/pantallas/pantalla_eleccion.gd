@@ -357,7 +357,7 @@ static func con_poblacion(motor: MotorTurno, res: Dictionary) -> Dictionary:
 	var lim: Dictionary = motor.catalogo_leyes["limites_indicadores"]
 	var desplaza := float(res["voto_final"]) - motor.estado.ind("aprobacion")
 	var r := res.duplicate()
-	r.merge(VotoRegional.calcular(motor.regiones, motor.estado.aprobacion_regional, desplaza, float(lim["min"]), float(lim["max"]), float(res["umbral"]), 0.0, 0, 1, int(res.get("ronda", 1)), motor.piso.pisos()))
+	r.merge(VotoRegional.calcular(motor.regiones, motor.estado.aprobacion_regional, desplaza, float(lim["min"]), float(lim["max"]), float(res["umbral"]), 0.0, 0, 1, int(res.get("ronda", 1)), motor.piso.pisos(), ReglasGuardado.rige(motor.estado, ReglasGuardado.CONTENIDO)))
 	return r
 
 
