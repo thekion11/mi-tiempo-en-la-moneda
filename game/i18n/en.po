@@ -21971,6 +21971,330 @@ msgstr "%s of construction"
 msgid "Fase %d de 5: %s · faltan ~%s"
 msgstr "Phase %d of 5: %s · ~%s to go"
 
+msgid "Pelo"
+msgstr "Hair"
+
+msgid "Cara"
+msgstr "Face"
+
+msgid "Mirada"
+msgstr "Eyes"
+
+msgid "Detalles"
+msgstr "Details"
+
+msgid "Ropa"
+msgstr "Clothes"
+
+msgid "Peinado"
+msgstr "Hairstyle"
+
+msgid "Piel"
+msgstr "Skin"
+
+msgid "Forma"
+msgstr "Shape"
+
+msgid "Nariz"
+msgstr "Nose"
+
+msgid "Ojos"
+msgstr "Eyes"
+
+msgid "Cejas"
+msgstr "Eyebrows"
+
+msgid "Boca"
+msgstr "Mouth"
+
+msgid "Lentes"
+msgstr "Glasses"
+
+msgid "Barba"
+msgstr "Beard"
+
+msgid "Otros"
+msgstr "Other"
+
+msgid "Prenda"
+msgstr "Garment"
+
+msgid "Corto"
+msgstr "Short"
+
+msgid "Con raya"
+msgstr "Side part"
+
+msgid "Hacia atrás"
+msgstr "Slicked back"
+
+msgid "Con copete"
+msgstr "Quiff"
+
+msgid "Rapado"
+msgstr "Buzz cut"
+
+msgid "Con entradas"
+msgstr "Receding"
+
+msgid "Calva en la coronilla"
+msgstr "Bald on top"
+
+msgid "Sin pelo"
+msgstr "No hair"
+
+msgid "Rizado"
+msgstr "Curly"
+
+msgid "Despeinado"
+msgstr "Messy"
+
+msgid "Melena"
+msgstr "Bob"
+
+msgid "Largo"
+msgstr "Long"
+
+msgid "Tomate"
+msgstr "Bun"
+
+msgid "Cola"
+msgstr "Ponytail"
+
+msgid "Ondulado"
+msgstr "Wavy"
+
+msgid "Muy corto con volumen"
+msgstr "Pixie cut"
+
+msgid "Con flequillo"
+msgstr "With bangs"
+
+msgid "Rizado largo"
+msgstr "Long and curly"
+
+msgid "Negro"
+msgstr "Black"
+
+msgid "Castaño oscuro"
+msgstr "Dark brown"
+
+msgid "Castaño"
+msgstr "Brown"
+
+msgid "Castaño claro"
+msgstr "Light brown"
+
+msgid "Rubio"
+msgstr "Blond"
+
+msgid "Colorín"
+msgstr "Red"
+
+msgid "Gris"
+msgstr "Gray"
+
+msgid "Blanco"
+msgstr "White"
+
+msgid "Tono 1, el más claro"
+msgstr "Tone 1, the lightest"
+
+msgid "Tono 2"
+msgstr "Tone 2"
+
+msgid "Tono 3"
+msgstr "Tone 3"
+
+msgid "Tono 4"
+msgstr "Tone 4"
+
+msgid "Tono 5"
+msgstr "Tone 5"
+
+msgid "Tono 6, el más oscuro"
+msgstr "Tone 6, the darkest"
+
+msgid "Ovalada"
+msgstr "Oval"
+
+msgid "Redonda"
+msgstr "Round"
+
+msgid "Cuadrada"
+msgstr "Square"
+
+msgid "Alargada"
+msgstr "Long"
+
+msgid "Corazón"
+msgstr "Heart"
+
+msgid "Con mofletes"
+msgstr "Chubby cheeks"
+
+msgid "De punto"
+msgstr "Dots"
+
+msgid "Almendrados"
+msgstr "Almond"
+
+msgid "Grandes"
+msgstr "Big"
+
+msgid "Chicos"
+msgstr "Small"
+
+msgid "Cansados"
+msgstr "Tired"
+
+msgid "Rectas"
+msgstr "Straight"
+
+msgid "Gruesas"
+msgstr "Thick"
+
+msgid "Finas"
+msgstr "Thin"
+
+msgid "Arqueadas"
+msgstr "Arched"
+
+msgid "Pobladas"
+msgstr "Bushy"
+
+msgid "De botón"
+msgstr "Button"
+
+msgid "Recta"
+msgstr "Straight"
+
+msgid "Ancha"
+msgstr "Wide"
+
+msgid "Aguileña"
+msgstr "Aquiline"
+
+msgid "Larga"
+msgstr "Long"
+
+msgid "Mediana"
+msgstr "Medium"
+
+msgid "Fina"
+msgstr "Thin"
+
+msgid "Gruesa"
+msgstr "Full"
+
+msgid "Sin lentes"
+msgstr "No glasses"
+
+msgid "Redondos"
+msgstr "Round"
+
+msgid "Rectos"
+msgstr "Square"
+
+msgid "Gruesos"
+msgstr "Thick"
+
+msgid "De medialuna"
+msgstr "Half-moon"
+
+msgid "Sin barba"
+msgstr "No beard"
+
+msgid "Bigote"
+msgstr "Mustache"
+
+msgid "Barba completa"
+msgstr "Full beard"
+
+msgid "Candado"
+msgstr "Goatee"
+
+msgid "De unos días"
+msgstr "Stubble"
+
+msgid "Bigote grande"
+msgstr "Big mustache"
+
+msgid "Patillas"
+msgstr "Sideburns"
+
+msgid "Traje"
+msgstr "Suit"
+
+msgid "Blusa"
+msgstr "Blouse"
+
+msgid "Suéter"
+msgstr "Sweater"
+
+msgid "Camiseta"
+msgstr "T-shirt"
+
+msgid "Chaleco"
+msgstr "Vest"
+
+msgid "Bata"
+msgstr "Lab coat"
+
+msgid "Azul"
+msgstr "Blue"
+
+msgid "Verde agua"
+msgstr "Teal"
+
+msgid "Celeste"
+msgstr "Light blue"
+
+msgid "Ocre"
+msgstr "Ochre"
+
+msgid "Verde"
+msgstr "Green"
+
+msgid "Crema"
+msgstr "Cream"
+
+msgid "Gris azulado"
+msgstr "Blue gray"
+
+msgid "Aros"
+msgstr "Earrings"
+
+msgid "Collar"
+msgstr "Necklace"
+
+msgid "Pecas"
+msgstr "Freckles"
+
+msgid "Lunar"
+msgstr "Mole"
+
+msgid "Tu cara"
+msgstr "Your face"
+
+msgid "Al azar"
+msgstr "Random"
+
+msgid "La de tu nombre"
+msgstr "From my name"
+
+msgid "Quedarme con esta cara"
+msgstr "Keep this face"
+
+msgid "Elegir tu cara"
+msgstr "Choose your face"
+
+msgid "Cambiar la cara"
+msgstr "Change your face"
+
+msgid "Rojo oscuro"
+msgstr "Dark red"
+
 msgid "Tiene %d de 3: mural, locales y acceso."
 msgstr "It has %d of 3: mural, shops and access."
 
