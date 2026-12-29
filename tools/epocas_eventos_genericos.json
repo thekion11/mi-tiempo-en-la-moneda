@@ -1,5 +1,5 @@
 {
- "nota": "Clasificación curada de los eventos genéricos de data/eventos.json para el motor de épocas (docs/EPOCAS.md, «Eventos genéricos de hoy»; §FD). Por evento: «desde», el primer año en que el hecho tiene sentido (null = atemporal: vale también en la Colonia), y una razón de una línea. Un gobierno de época que empieza antes de «desde» quita el evento de su partida (Epoca.a_escenario lo escribe en el campo «quitar_eventos» del escenario, que viaja en el guardado). Criterio conservador: lo que no tiene una fecha segura queda para la era moderna (1990). Las cadenas (opción con «cadena», «plazo», «requiere» con decisión y escenas de varias rondas) llevan el mismo «desde» en todos sus eventos: se quitan enteras o se quedan enteras. Lo revisa tools/epocas_eventos_genericos.py y lo copia tools/importar_epocas.py a data/epocas/indice.json › escenario.eventos_genericos. Escrito a mano el 22-dic-2026 leyendo cada texto. Campos opcionales: «fecha_fija» ({dia: MM-DD, vez: k, por_anio: {AAAA: MM-DD}}) marca un evento anclado a una fecha civil (Fiestas Patrias, Cuenta Pública, presupuesto, aniversarios…): en un gobierno de época con otro inicio cae en la k-ésima vez que llega esa fecha desde el inicio del mandato (por_anio: la fecha cambia desde ese año); «mandato_anios» deja el evento solo en los gobiernos de ese largo en años. «con_congreso» (R1-dictadura, 22-dic-2026): el evento supone un Congreso en funciones (debate y votación de la Ley de Presupuestos, elección presidencial al final del mandato); Epoca.a_escenario lo quita, y no lo mueve, en los gobiernos sin Congreso (la Colonia, las juntas, el régimen militar).",
+ "nota": "Clasificación curada de los eventos genéricos de data/eventos.json para el motor de épocas (docs/EPOCAS.md, «Eventos genéricos de hoy»; §FD). Por evento: «desde», el primer año en que el hecho tiene sentido (null = atemporal: vale también en la Colonia), y una razón de una línea. Un gobierno de época que empieza antes de «desde» quita el evento de su partida (Epoca.a_escenario lo escribe en el campo «quitar_eventos» del escenario, que viaja en el guardado). Criterio conservador: lo que no tiene una fecha segura queda para la era moderna (1990). Las cadenas (opción con «cadena», «plazo», «requiere» con decisión y escenas de varias rondas) llevan el mismo «desde» en todos sus eventos: se quitan enteras o se quedan enteras. Lo revisa tools/epocas_eventos_genericos.py y lo copia tools/importar_epocas.py a data/epocas/indice.json › escenario.eventos_genericos. Escrito a mano el 22-dic-2026 leyendo cada texto. Campos opcionales: «fecha_fija» ({dia: MM-DD, vez: k, por_anio: {AAAA: MM-DD}}) marca un evento anclado a una fecha civil (Fiestas Patrias, Cuenta Pública, presupuesto, aniversarios…): en un gobierno de época con otro inicio cae en la k-ésima vez que llega esa fecha desde el inicio del mandato (por_anio: la fecha cambia desde ese año); «mandato_anios» deja el evento solo en los gobiernos de ese largo en años. «con_congreso» (R1-dictadura, 22-dic-2026): el evento supone un Congreso en funciones (debate y votación de la Ley de Presupuestos, elección presidencial al final del mandato); Epoca.a_escenario lo quita, y no lo mueve, en los gobiernos sin Congreso (la Colonia, las juntas, el régimen militar). «desde_el_fin» (repaso conjunto 2, R1 · E6, 29-dic-2026): el evento se cuenta desde el fin real del mandato, no desde su inicio: queda a la misma distancia del fin que en el juego (la elección presidencial, «En cuatro semanas se elige a quien te sucede», en mandatos de 5, 6 o 10 años). «en_curso» (repaso conjunto 2, R1): un evento al azar de gobierno que un gobierno en funciones el 1 de enero de su «desde» recibe desde ese día, en vez de quedarse sin él todo el mandato (Epoca.a_escenario lo pone en «mover_eventos» con el día desde el que puede salir). Repaso conjunto 2 (29-dic-2026): también la Cuenta Pública ante el Congreso Pleno, la decisión del presupuesto («El Congreso solo podrá reducirlo»), la Comisión de Hacienda que pide negociar y la acusación constitucional llevan «con_congreso»: en 1973-1990 y en las juntas de 1924-25 y 1932 no hubo Congreso.",
  "anio_desconocido": 1990,
  "eventos": {
   "evt_senado_energia_d36": {
@@ -12,7 +12,8 @@
   },
   "evt_terremoto": {
    "desde": 1965,
-   "razon": "«Decretar estado de catástrofe» y desplegar a las Fuerzas Armadas en la zona: fecha aproximada. La Ley 16.282 (julio de 1965) permite declarar zona de catástrofe por decreto; el estado de catástrofe constitucional con un jefe de la Defensa Nacional a cargo es de la Constitución de 1980 (Ley 18.415, 1985). 1965 es el primer año en que el texto encaja a grandes rasgos. Antes, terremotos propios de cada época (esc_g_terremoto, col_terremoto) y los hechos reales (R1-épocas A-G1, 29-dic-2026)."
+   "razon": "«Decretar estado de catástrofe» y desplegar a las Fuerzas Armadas en la zona: fecha aproximada. La Ley 16.282 (julio de 1965) permite declarar zona de catástrofe por decreto; el estado de catástrofe constitucional con un jefe de la Defensa Nacional a cargo es de la Constitución de 1980 (Ley 18.415, 1985). 1965 es el primer año en que el texto encaja a grandes rasgos. Antes, terremotos propios de cada época (esc_g_terremoto, col_terremoto) y los hechos reales (R1-épocas A-G1, 29-dic-2026). «en_curso»: Frei Montalva (1964-1970) lo recibe desde el 1 de enero de 1965 (repaso conjunto 2).",
+   "en_curso": true
   },
   "evt_paro_transporte": {
    "desde": 1950,
@@ -36,7 +37,8 @@
      "1925": "05-21",
      "2017": "06-01"
     }
-   }
+   },
+   "con_congreso": true
   },
   "evt_presupuesto_a1": {
    "desde": 1833,
@@ -57,7 +59,8 @@
      "1925": "05-21",
      "2017": "06-01"
     }
-   }
+   },
+   "con_congreso": true
   },
   "evt_presupuesto_a2": {
    "desde": 1833,
@@ -78,7 +81,8 @@
      "1925": "05-21",
      "2017": "06-01"
     }
-   }
+   },
+   "con_congreso": true
   },
   "evt_presupuesto_a3": {
    "desde": 1833,
@@ -108,7 +112,8 @@
      "1925": "05-21",
      "2017": "06-01"
     }
-   }
+   },
+   "con_congreso": true
   },
   "evt_franja": {
    "desde": 1988,
@@ -156,7 +161,8 @@
   },
   "evt_acusacion": {
    "desde": 1833,
-   "razon": "Acusación de un ministro ante el Congreso: desde la Constitución de 1833."
+   "razon": "Acusación de un ministro ante el Congreso: desde la Constitución de 1833.",
+   "con_congreso": true
   },
   "evt_cumbre": {
    "desde": 1945,
@@ -324,7 +330,8 @@
    "fecha_fija": {
     "dia": "10-06",
     "vez": 1
-   }
+   },
+   "con_congreso": true
   },
   "evt_presup_decision_a2": {
    "desde": 1925,
@@ -332,7 +339,8 @@
    "fecha_fija": {
     "dia": "10-06",
     "vez": 2
-   }
+   },
+   "con_congreso": true
   },
   "evt_presup_decision_a3": {
    "desde": 1925,
@@ -340,7 +348,8 @@
    "fecha_fija": {
     "dia": "10-06",
     "vez": 3
-   }
+   },
+   "con_congreso": true
   },
   "evt_presup_decision_a4": {
    "desde": 1925,
@@ -348,7 +357,8 @@
    "fecha_fija": {
     "dia": "10-06",
     "vez": 4
-   }
+   },
+   "con_congreso": true
   },
   "evt_elecciones_a2": {
    "desde": 2021,
@@ -357,11 +367,13 @@
   "evt_elecciones_a4": {
    "desde": 1833,
    "razon": "Elección presidencial al final del mandato: República.",
-   "con_congreso": true
+   "con_congreso": true,
+   "desde_el_fin": true
   },
   "evt_comision_hacienda": {
    "desde": 1925,
-   "razon": "Comisión de Hacienda que condiciona votos: sin fecha segura, desde la Constitución de 1925."
+   "razon": "Comisión de Hacienda que condiciona votos: sin fecha segura, desde la Constitución de 1925.",
+   "con_congreso": true
   },
   "evt_comision_salud": {
    "desde": 1990,

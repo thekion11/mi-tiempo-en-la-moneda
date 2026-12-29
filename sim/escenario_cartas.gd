@@ -231,13 +231,14 @@ static func lista_corta(datos: Dictionary, quitar: Array) -> Array:
 	return [CONSERVAR, quedan] if quedan.size() < quitar.size() else [CAMPO, quitar]
 
 
-static func reservar(datos: Dictionary, quitar: Array, desde: Dictionary, extra: Array = []) -> Array:
+static func reservar(datos: Dictionary, quitar: Array, desde: Dictionary, extra: Array = [], fijas: Dictionary = {}) -> Array:
 	## `quitar` sin las cartas que hacen falta para el piso: para el primer pozo corto, las cartas quitadas de ese pozo de «desde» menor (las
 	## más cercanas a la época; empates por orden del catálogo) hasta llegar al mínimo, y otra vez con el pozo siguiente que siga corto (una
 	## carta que vuelve suma en todos sus pozos). Un pozo que no se puede llenar (el juego no tiene cartas suficientes) se salta y se sigue
 	## con los demás; queda como quede (Escenario.errores lo dirá). Conserva el orden de `quitar`. Determinista. `extra`: pozos de las
 	## cartas propias del escenario (ronda 2): cuentan antes de devolver cartas del juego, así una época con cartas propias suficientes no
-	## recibe cartas de otra época (la Colonia recibía diez de 1818-1833).
+	## recibe cartas de otra época (la Colonia recibía diez de 1818-1833). `fijas`: ids que no vuelven nunca (las cartas que suponen un
+	## Congreso en un gobierno sin Congreso).
 	var leyes: Dictionary = datos["leyes"]
 	var actual: Array = quitar
 	var imposibles := {}
@@ -256,7 +257,7 @@ static func reservar(datos: Dictionary, quitar: Array, desde: Dictionary, extra:
 		var i := 0
 		for c in datos.get("cartas", []):
 			var id := String(c["id"])
-			if fuera.has(id) and _pozos(c, leyes).has(f[0]):
+			if fuera.has(id) and not fijas.has(id) and _pozos(c, leyes).has(f[0]):
 				cand.append([int(desde.get(id, 0)), i, id])
 			i += 1
 		cand.sort_custom(func(a: Array, b: Array) -> bool: return int(a[0]) < int(b[0]) or (int(a[0]) == int(b[0]) and int(a[1]) < int(b[1])))
@@ -272,6 +273,25 @@ static func reservar(datos: Dictionary, quitar: Array, desde: Dictionary, extra:
 				sigue.append(x)
 		actual = sigue
 	return actual
+
+
+static func temas(datos: Dictionary, e: Dictionary) -> Dictionary:
+	## Temas (categorías) de las cartas que pueden circular en el gobierno con el escenario `e`: las del juego que deja su mazo y las
+	## propias, sin las de la oposición. Es lo que un partido puede pedir como «cartas de» (Escenario._poner). Supone la forma ya revisada.
+	var cp := campo(e)
+	var marcadas := {}
+	for x in (e[cp] if cp != "" and e[cp] is Array else []):
+		marcadas[String(x)] = true
+	var conservar := cp == CONSERVAR
+	var out := {}
+	for c in datos.get("cartas", []):
+		if marcadas.has(String(c["id"])) == conservar:
+			out[String(c["categoria"])] = true
+	for c in e.get(EscenarioCartasPropias.CAMPO, []):  # sin normalizar: _catalogo también corre antes de revisar las cartas propias
+		if c is Dictionary:
+			out[str(c.get("categoria", ""))] = true
+	out.erase(OPOSICION)
+	return out
 
 
 static func armar(datos: Dictionary, e: Dictionary) -> Array:

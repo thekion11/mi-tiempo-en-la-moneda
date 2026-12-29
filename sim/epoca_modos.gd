@@ -117,20 +117,13 @@ static func historia_siguiente(datos: Dictionary, epoca: Dictionary, g: Dictiona
 	if bool(g.get("en_curso", false)):
 		return Epoca._texto(String(cfg.get("historia_en_curso", "")), int(r.get("max_historia_siguiente", 0)), r)
 	var tol := int(cfg.get("tolerancia_dias", 0))
-	var desde := EpocaEventos._dias(String(g["desde"]), ce)
 	var fin := EpocaEventos._dias(String(g["hasta"]), ce)
-	var sig := {}
-	var ep_sig := {}
-	var dia_sig := 0
-	for e in Epoca.indice().get("epocas", []):
-		for x in e.get("gobiernos", []):
-			var d := EpocaEventos._dias(String(x["desde"]), ce)
-			if d > desde and d >= fin - tol and (sig.is_empty() or d < dia_sig):
-				sig = x
-				ep_sig = e
-				dia_sig = d
-	if sig.is_empty():
+	var s := siguiente(g)
+	if s.is_empty():
 		return ""
+	var sig: Dictionary = s["gobierno"]
+	var ep_sig: Dictionary = s["epoca"]
+	var dia_sig := int(s["dia"])
 	var gs := Epoca.gobierno(Epoca.cargar(String(ep_sig["id"])), String(sig["id"]))
 	var como: Dictionary = cfg.get("como_llego", {})
 	var t := String(cfg.get("historia_salto" if _hueco(fin, dia_sig, tol, ce) else "historia", "")).format({"siguiente": _siguiente(cfg, sig, gs),
@@ -138,6 +131,33 @@ static func historia_siguiente(datos: Dictionary, epoca: Dictionary, g: Dictiona
 	if String(ep_sig["id"]) != String(epoca.get("id", "")):
 		t += String(cfg.get("historia_otra_epoca", "")).format({"epoca": String(ep_sig.get("titulo", ""))})
 	return Epoca._texto(t, int(r.get("max_historia_siguiente", 0)), r)
+
+
+static func siguiente(g: Dictionary) -> Dictionary:
+	## El primer gobierno del índice que empieza cuando `g` termina (con la tolerancia de escenario.modos.tolerancia_dias):
+	## {gobierno: su entrada del índice, epoca: la entrada de su época, dia}; {} sin uno (el gobierno en curso, el último de la colección).
+	## Lo usan el texto de lo que vino después y «Jugar el gobierno siguiente» de la pantalla final: siempre el mismo gobierno.
+	if bool(g.get("en_curso", false)) or not g.has("desde") or not g.has("hasta"):
+		return {}
+	var ce: Dictionary = (Epoca.indice().get("escenario", {}) as Dictionary).get("eventos", {})
+	var tol := int(_cfg().get("tolerancia_dias", 0))
+	var desde := EpocaEventos._dias(String(g["desde"]), ce)
+	var fin := EpocaEventos._dias(String(g["hasta"]), ce)
+	var out := {}
+	for e in Epoca.indice().get("epocas", []):
+		for x in e.get("gobiernos", []):
+			var d := EpocaEventos._dias(String(x["desde"]), ce)
+			if d > desde and d >= fin - tol and (out.is_empty() or d < int(out["dia"])):
+				out = {"gobierno": x, "epoca": e, "dia": d}
+	return out
+
+
+static func gobierno_siguiente(gob_id: String) -> String:
+	## Id del gobierno que sigue a `gob_id` en la historia real (siguiente); "" si no hay (hoy) o `gob_id` no es de las épocas.
+	if gob_id == "":
+		return ""
+	var s := siguiente(Epoca.gobierno(Epoca.epoca_de(gob_id), gob_id))
+	return "" if s.is_empty() else String((s["gobierno"] as Dictionary).get("id", ""))
 
 
 static func _siguiente(cfg: Dictionary, x: Dictionary, gs: Dictionary) -> String:

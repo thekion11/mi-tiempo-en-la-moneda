@@ -302,15 +302,13 @@ def indice(paquetes: list, neutros: dict) -> dict:
 
 
 def genericos() -> dict:
-    """Años de tools/epocas_eventos_genericos.json (clasificación curada de los eventos de data/eventos.json): Epoca.a_escenario quita de
-    un gobierno los eventos cuyo «desde» es posterior al año en que empieza. Solo los que tienen año: los atemporales no van."""
-    clasif = eg.leer(eg.CLASIFICACION)
+    """Copia de tools/epocas_eventos_genericos.json (clasificación curada de los eventos de data/eventos.json) para indice.json."""
     return {"nota": "Copia de tools/epocas_eventos_genericos.json (clasificación a mano con su razón; ver ese archivo). «desde»: primer año "
-                    "en que el evento genérico tiene sentido; Epoca.a_escenario lo quita de los gobiernos que empiezan antes (campo "
-                    "«quitar_eventos» del escenario). Los eventos que no están aquí son atemporales. «fecha_fija»: eventos anclados a "
-                    "una fecha civil que Epoca.a_escenario mueve a esa fecha de la época (campo «mover_eventos»). «mandato_anios»: eventos "
-                    "que solo quedan en los gobiernos de ese largo.",
-            "desde": eg.desde_por_id(clasif), "fecha_fija": eg.fechas_por_id(clasif), "mandato_anios": eg.mandato_por_id(clasif), "con_congreso": eg.congreso_por_id(clasif)}
+                    "en que el evento genérico tiene sentido; Epoca.a_escenario lo quita de los gobiernos que empiezan antes («quitar_eventos»); "
+                    "los que no están aquí son atemporales. «fecha_fija»: anclados a una fecha civil, van a esa fecha de la época («mover_eventos»). "
+                    "«mandato_anios»: solo en gobiernos de ese largo. «desde_el_fin»: a la misma distancia del fin real del mandato que en el juego "
+                    "(la elección presidencial). «en_curso»: al azar, desde el 1 de enero de su «desde» si el gobierno sigue en funciones.",
+            **eg.copia_indice(eg.leer(eg.CLASIFICACION))}
 
 
 def importar(fuente: Path) -> int:
@@ -377,7 +375,7 @@ def verificar() -> int:
     err += [f"tools/epocas_eventos_genericos.json: {x}" for x in eg.revisar(clasif, eg.eventos_juego())]
     err += ecar.errores_indice(esc.get("cartas", {}), clasif["eventos"]) + ep.errores_indice(esc.get("propias", {})) + el.errores_indice(esc.get("legitimidad", {})) + eca.errores_indice(esc.get("cascara", {}))
     gen = esc.get("eventos_genericos", {})
-    if gen.get("desde") != eg.desde_por_id(clasif) or gen.get("fecha_fija") != eg.fechas_por_id(clasif) or gen.get("mandato_anios") != eg.mandato_por_id(clasif) or gen.get("con_congreso") != eg.congreso_por_id(clasif):
+    if any(gen.get(k) != v for k, v in eg.copia_indice(clasif).items()):
         err.append("indice.json: escenario.eventos_genericos no coincide con tools/epocas_eventos_genericos.json (vuelve a importar)")
     total_gob = 0
     por_id = {}
