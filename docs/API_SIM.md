@@ -62,7 +62,7 @@
 ## `BalanceCampana` (`sim/balance_campana.gd`)
 
 - `static filas(m: MotorTurno) -> Array[Dictionary]` — En orden: {tipo, sem, region, puntos, en_region, mal, id, publico, titulo, opcion, propia}. `tipo`: «spot», «terreno», «debate», «maquinaria», «oposicion»
-- `static total(m: MotorTurno) -> float` — (sin documentar)
+- `static total(m: MotorTurno) -> float` — La suma de todas las filas: lo que tu campaña dejó para el día de la elección.
 - `static extremos(m: MotorTurno) -> Dictionary` — {mejor, peor} entre lo que decidiste en la campaña ({} si no hiciste nada). «peor» falta si hiciste una sola cosa.
 
 ## `Bancadas` (`sim/bancadas.gd`)

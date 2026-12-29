@@ -30,6 +30,7 @@ static func filas(m: MotorTurno) -> Array[Dictionary]:
 
 
 static func total(m: MotorTurno) -> float:
+	## La suma de todas las filas: lo que tu campaña dejó para el día de la elección.
 	var t := 0.0
 	for f in filas(m):
 		t += float(f["puntos"])
