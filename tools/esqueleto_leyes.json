@@ -22362,6 +22362,7 @@
 "/vitrina/sede/carpeta/recintos/opciones/desmontables/voto": "num",
 "/vitrina/sede/carpeta/recintos/opciones/nuevos": "dic",
 "/vitrina/sede/carpeta/recintos/opciones/nuevos/costo": "num",
+"/vitrina/sede/carpeta/recintos/opciones/nuevos/elefante": "bool",
 "/vitrina/sede/carpeta/recintos/opciones/nuevos/nombre": "texto",
 "/vitrina/sede/carpeta/recintos/opciones/nuevos/riesgo": "num",
 "/vitrina/sede/carpeta/recintos/opciones/nuevos/voto": "num",

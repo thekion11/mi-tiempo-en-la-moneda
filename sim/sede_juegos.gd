@@ -155,7 +155,8 @@ func _carpeta_valida(tipo: String, carpeta: Dictionary) -> bool:
 
 
 func sede_previa(tipo: String, carpeta: Dictionary) -> Dictionary:
-	## Lo que costaría y cuánto votos tendría la carpeta, sin el azar (para la hoja): {gasto, capital, riesgo, voto, umbral, ruido, prob}.
+	## Lo que costaría y cuánto votos tendría la carpeta, sin el azar (para la hoja): {gasto, gasto_mandato, capital, riesgo, voto, umbral,
+	## ruido, prob}. gasto_mandato es la parte que paga este gobierno: en los Universales, solo las primeras obras (cobro_mandato).
 	var t: Dictionary = _sede()["tipos"][tipo]
 	var c: Dictionary = _sede()["carpeta"]
 	var gasto := float(t["costo_fiscal"])
@@ -173,7 +174,8 @@ func sede_previa(tipo: String, carpeta: Dictionary) -> Dictionary:
 	voto += float(vc["por_nivel"]) * ((_ref.get_ref() as MotorTurno).mod.vitrina.nivel("deporte") - cen) + float(vc["por_relacion_media"]) * (_rel_media() - cen)
 	var ruido := float(vc["ruido"])
 	var prob := clampf((voto + ruido - float(vc["umbral"])) / (2.0 * ruido), 0.0, 1.0)
-	return {"gasto": gasto, "capital": maxf(0.0, capital), "riesgo": riesgo, "voto": voto, "umbral": float(vc["umbral"]), "ruido": ruido, "prob": prob}
+	var mandato := gasto * (1.0 if bool(t["cadena"]) else float(t.get("cobro_mandato", 1.0)))  # lo que cobra este gobierno (sin el sobrecosto)
+	return {"gasto": gasto, "gasto_mandato": mandato, "capital": maxf(0.0, capital), "riesgo": riesgo, "voto": voto, "umbral": float(vc["umbral"]), "ruido": ruido, "prob": prob}
 
 
 func postular(tipo: String, carpeta: Dictionary) -> Dictionary:
@@ -251,6 +253,31 @@ func _efectos_opciones(t: Dictionary, carpeta: Dictionary) -> Array:
 		if o.has("viviendas"):
 			out.append({"ind": "viviendas_anio", "delta": float(o["viviendas"])})
 	return out
+
+
+func cadena_sede() -> String:
+	## De quién es la cadena de sede que corre (para las ramas de evt_vit_sede_medias): «jugador» si la última sede ganada fue la de su
+	## carpeta (evt_vit_sede_gana_j), «ministro» si fue la que pidió el ministro (evt_vit_sede_gana), "" si no ganó ninguna.
+	var m: MotorTurno = _ref.get_ref()
+	var oc := m.estado.eventos_ocurridos
+	var j := int(oc.get(String(_sede().get("gana", "")), -1))
+	var mi := int(oc.get(String(m.catalogo_leyes.get(MotorVitrina.CLAVE, {}).get("temporadas", {}).get("sede", "")), -1))
+	if j < 0 and mi < 0:
+		return ""
+	return "jugador" if j > mi else "ministro"
+
+
+func elefante_cadena() -> bool:
+	## ¿Eligió la última sede ganada por el jugador (con cadena) recintos que pueden quedar como elefante blanco? (opción con «elefante»).
+	var st: Variant = (_ref.get_ref() as MotorTurno).estado.extra.get(CLAVE)
+	if not st is Dictionary:
+		return false
+	for i in range((st["lista"] as Array).size() - 1, -1, -1):
+		var x: Dictionary = st["lista"][i]
+		if bool(x["gana"]) and bool(_sede()["tipos"][String(x["tipo"])].get("cadena", false)):
+			var c: Dictionary = x.get("carpeta", {})
+			return bool(_sede()["carpeta"]["recintos"]["opciones"].get(String(c.get("recintos", "")), {}).get("elefante", false))
+	return false
 
 
 func _obra(tipo: String, carpeta: Dictionary) -> Dictionary:

@@ -3,14 +3,9 @@ extends RefCounted
 ## Motivos de rechazo del motor (campo `razon`) en lenguaje claro para la interfaz.
 
 const TEXTOS := {
-	"sede_no_gobierno": "A ser sede se postula desde el gobierno: vuelve cuando estés en La Moneda.",
-	"sede_epoca": "En un gobierno de época no se postula a ser sede: juégala en un gobierno de hoy.",
-	"sede_ya_ganada": "Ya ganaste una sede en este gobierno: la próxima toca al siguiente mandato.",
-	"sede_en_curso": "Ya hay una candidatura en marcha: espera el resultado de la comisión.",
-	"sede_espera": "Hace poco postulaste: espera el plazo para volver a presentar una carpeta.",
-	"sede_tarde": "Estos juegos no alcanzan a abrir antes de que termine tu mandato: elige otros más cortos o déjalo al siguiente gobierno.",
-	"sede_carpeta_invalida": "La carpeta tiene opciones que no existen: elige una opción por pregunta.",
-	"sede_capital": "Te falta capital político para postular: junta más y vuelve a intentarlo.",
+	"sede_no_gobierno": "A ser sede se postula desde el gobierno: vuelve cuando estés en La Moneda.", "sede_epoca": "En un gobierno de época no se postula a ser sede: juégala en un gobierno de hoy.", "sede_ya_ganada": "Ya ganaste una sede en este gobierno: la próxima toca al siguiente mandato.",
+	"sede_en_curso": "Ya hay una candidatura en marcha: espera el resultado de la comisión.", "sede_espera": "Hace poco postulaste: espera el plazo para volver a presentar una carpeta.", "sede_tarde": "Estos juegos no alcanzan a abrir antes de que termine tu mandato: elige otros más cortos o déjalo al siguiente gobierno.",
+	"sede_carpeta_invalida": "La carpeta tiene opciones que no existen: elige una opción por pregunta.", "sede_capital": "Te falta capital político para postular: junta más y vuelve a intentarlo.",  # ser sede (sim/sede_juegos.gd)
 	"adp_fuera_de_etapa": "Los jefes de servicio solo se nombran desde el gobierno: vuelve cuando estés en La Moneda.",
 	"adp_servicio_invalido": "Ese servicio no está en la lista: elige uno de la hoja «Nombramientos».",
 	"adp_en_concurso": "Ese cargo ya está en concurso: espera a que termine y asuma el elegido.",

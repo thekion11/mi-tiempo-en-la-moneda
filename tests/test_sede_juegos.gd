@@ -73,6 +73,12 @@ func _datos(datos: Dictionary) -> void:
 			_check(s["carpeta"].has(q) and not (s["carpeta"][q]["orden"] as Array).is_empty(), "%s: la pregunta %s tiene opciones" % [id, q])
 			_check(s["preguntas"].has(q), "%s: la pregunta %s tiene nombre" % [id, q])
 	_check(not (s["tipos"]["juvenil"]["pregunta"] as Array).has("villa"), "el mundial juvenil no pide villa")
+	var juv: Dictionary = s["tipos"]["juvenil"]
+	if (juv["pregunta"] as Array).has("recintos"):  # se puede elegir construir todo nuevo: el texto no promete estadios que ya existen
+		_check(not String(juv["texto"]).contains("ya existen") and not String(juv["gana_texto"]["texto"]).contains("ya existen"), "el juvenil no dice «estadios que ya existen» si la carpeta deja construir")
+	for e in datos["eventos"]:
+		if String(e["id"]) == String(s["gana"]):  # la villa puede ir a la venta o ser residencias: la cadena del jugador no da su destino
+			_check(not (e["opciones"] as Array).any(func(o: Dictionary) -> bool: return String(o["texto"]).contains("vivienda social")), "la cadena del jugador no promete vivienda social")
 	var cfg: Dictionary = s
 	_check(float(cfg["voto"]["umbral"]) == 55.0 and float(cfg["vuelve_en_impuestos"]) == 0.11, "umbral 55 y 11 % de vuelta, como el diseño")
 
@@ -141,8 +147,17 @@ func _ganar(datos: Dictionary) -> void:
 	LiberarMotor.liberar(mc)
 	var m2 := _gobierno(datos, SEMILLA + 2)
 	m2.catalogo_leyes["vitrina"]["sede"]["voto"]["umbral"] = -1000.0
+	var pv2 := m2.mod.sede.sede_previa("universal", _carpeta(m2, "universal"))
 	var r2 := m2.mod.sede.postular("universal", _carpeta(m2, "universal"))
 	_check(bool(r2["ok"]) and bool(r2["gana"]), "los Universales también se pueden ganar")
+	var u2: Dictionary = m2.mod.sede.sede_en_curso()
+	var cobro := 0.0
+	for p in m2.estado.pendientes:
+		if String(p.get("tipo", "")) == "efecto" and String(p.get("titulo", "")) == String(datos["leyes"]["vitrina"]["sede"]["tipos"]["universal"]["gana_texto"]["titulo"]):
+			for x in p["efectos"]:
+				cobro += -float(x["delta"]) if String(x["ind"]) == "fiscal" else 0.0
+	var mostrado := float(pv2.get("gasto_mandato", pv2["gasto"]))
+	_check(cobro > 0.0 and absf(cobro - mostrado * (1.0 + float(u2["sobrecosto"]))) < 0.01 and mostrado < float(pv2["gasto"]), "Universales: la hoja muestra lo que cobra este gobierno (%.2f mostrado, %.2f cobrado, %.2f en total)" % [mostrado, cobro, float(pv2["gasto"])])
 	_check(not m2.estado.pendientes.any(func(p: Dictionary) -> bool: return String(p.get("evento", "")).begins_with("evt_vit_sede")), "los Universales no abren la cadena: los inaugura otro")
 	_jugar(m2, 8, SEMILLA)
 	_check(m2.mod.sede.linea_legado(m2.estado.ciclo).begins_with(String(datos["leyes"]["vitrina"]["sede"]["legado"]["lejana"])), "el legado dice que los inaugura otro")
@@ -176,6 +191,34 @@ func _sin_huella(datos: Dictionary) -> void:
 	_check(String(b.mod.sede.puede_postular()["razon"]) == "sede_tarde", "a 3 semanas del final, no hay tiempo ni para el resultado")
 	LiberarMotor.liberar(a)
 	LiberarMotor.liberar(b)
+
+
+func _elefante(datos: Dictionary) -> void:
+	## Construir todo nuevo deja el riesgo de elefante blanco (evt_vit_sede_medias › ramas) por la carpeta de la sede del jugador; una
+	## decisión vieja de la candidatura del ministro no lo decide; en la cadena del ministro, sí su carpeta.
+	for caso in [["nuevos", -1, "evt_vit_sede_elefante"], ["remodelar", 1, "evt_vit_sede_medias"], ["desmontables", -1, "evt_vit_sede_medias"]]:
+		var m := _gobierno(datos, SEMILLA + 7)
+		m.catalogo_leyes["vitrina"]["sede"]["voto"]["umbral"] = -1000.0
+		if int(caso[1]) >= 0:  # antes, el ministro perdió su candidatura con «Construir todo nuevo»
+			m.estado.decisiones["evt_vit_sede_carpeta"] = int(caso[1])
+		var c := _carpeta(m, "continental")
+		c["recintos"] = String(caso[0])
+		_check(bool(m.mod.sede.postular("continental", c)["gana"]), "%s: se gana" % caso[0])
+		m.estado.eventos_ocurridos["evt_vit_sede_gana_j"] = m.eventos.semana_abs()
+		m.eventos._indice()
+		var llega := String(CrisisLargas.rama(m, m.eventos._por_id, "evt_vit_sede_medias")["id"])
+		_check(llega == String(caso[2]), "recintos %s: a los municipios llega %s (%s)" % [caso[0], caso[2], llega])
+		LiberarMotor.liberar(m)
+	for idx in [1, 0]:
+		var mm := _gobierno(datos, SEMILLA + 8)
+		mm.estado.decisiones["evt_vit_sede_carpeta"] = idx
+		mm.estado.eventos_ocurridos["evt_vit_sede_gana"] = mm.eventos.semana_abs()
+		mm.eventos._indice()
+		var esperado := "evt_vit_sede_elefante" if idx == 1 else "evt_vit_sede_medias"
+		_check(String(CrisisLargas.rama(mm, mm.eventos._por_id, "evt_vit_sede_medias")["id"]) == esperado, "cadena del ministro, carpeta %d: %s" % [idx, esperado])
+		LiberarMotor.liberar(mm)
+	var nuevos: Dictionary = datos["leyes"]["vitrina"]["sede"]["carpeta"]["recintos"]["opciones"]["nuevos"]
+	_check(HojaSede._detalle(nuevos, true).contains("elefante blanco") and not HojaSede._detalle(nuevos, false).contains("elefante blanco"), "la hoja avisa del elefante blanco cuando los juegos se abren en el mandato")
 
 
 func _no_se_puede(datos: Dictionary) -> void:
@@ -235,6 +278,9 @@ func _ui(datos: Dictionary) -> void:
 				ub.pressed.emit()
 				await process_frame
 				_check(h.find_child("Opcion_villa_vivienda_social", true, false) != null, "%s %s: los Universales preguntan por la villa" % [idioma, tam])
+				var pu := m.mod.sede.sede_previa("universal", _carpeta(m, "universal"))
+				var ru := h.find_child("Resumen", true, false) as Label
+				_check(ru != null and ru.text.contains(Tema.dec(float(pu.get("gasto_mandato", -1.0)), 1)) and not ru.text.contains(Tema.dec(float(pu["gasto"]), 1) + " "), "%s %s: los Universales muestran lo que paga tu mandato (%s)" % [idioma, tam, ru.text if ru else ""])
 				var j := h.find_child("Tipo_juvenil", true, false) as Button
 				j.pressed.emit()
 				await process_frame
@@ -265,6 +311,7 @@ func _correr() -> void:
 	_ganar(datos)
 	_no_se_puede(datos)
 	_sin_huella(datos)
+	_elefante(datos)
 	var m := _replay(datos)
 	await _ui(datos)
 	LiberarMotor.liberar(m)

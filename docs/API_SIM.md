@@ -2924,8 +2924,10 @@
 - `bloquea_ministro() -> bool` — El ministro de Deporte no pide su propia candidatura (evt_min_deporte) mientras hay una del jugador en curso o ya ganó una.
 - `semanas_que_quedan() -> int` — Semanas que le quedan al mandato (0 fuera del gobierno).
 - `a_tiempo(tipo: String) -> bool` — ¿Alcanza a conocerse el resultado (y, con la cadena, abrir los juegos) antes de que termine el mandato?
-- `sede_previa(tipo: String, carpeta: Dictionary) -> Dictionary` — Lo que costaría y cuánto votos tendría la carpeta, sin el azar (para la hoja): {gasto, capital, riesgo, voto, umbral, ruido, prob}.
+- `sede_previa(tipo: String, carpeta: Dictionary) -> Dictionary` — Lo que costaría y cuánto votos tendría la carpeta, sin el azar (para la hoja): {gasto, gasto_mandato, capital, riesgo, voto, umbral,
 - `postular(tipo: String, carpeta: Dictionary) -> Dictionary` — Presenta la candidatura: cobra el capital, decide el voto (con el azar propio de la partida) y deja programado el resultado a las
+- `cadena_sede() -> String` — De quién es la cadena de sede que corre (para las ramas de evt_vit_sede_medias): «jugador» si la última sede ganada fue la de su
+- `elefante_cadena() -> bool` — ¿Eligió la última sede ganada por el jugador (con cadena) recintos que pueden quedar como elefante blanco? (opción con «elefante»).
 - `sedes_de(ciclo: int) -> Array` — Postulaciones de un gobierno (para el legado y el mapa de obras).
 - `linea_legado(ciclo: int) -> String` — Una línea para el informe del legado («Ganaste la sede de los Juegos Continentales.», con el nombre y su artículo aparte), con la última postulación ya resuelta del
 - `reproducir(ent: Dictionary) -> void` — Replay de una postulación.

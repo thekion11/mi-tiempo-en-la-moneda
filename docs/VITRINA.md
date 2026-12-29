@@ -16,6 +16,10 @@ Medición: `godot --headless --path . -s tools/medir_vitrina.gd -- 4`. Capturas:
 - **La sede:** el ministro de Deporte pide respaldar una candidatura (evento de siempre). Respaldarla abre la carpeta y, por capítulos, el
   voto, las obras, la apertura, la medalla, las cuentas y lo que queda a las 26 semanas (parque vivo, a medias o elefante blanco).
   Declinarla puede traer «la cancha con candado».
+- **La carpeta del jugador** (`sim/sede_juegos.gd`, repaso del 29-dic-2026): «Construir todo nuevo» (`elefante: true`) lleva al elefante
+  blanco si después los recintos pasan a los municipios (`evt_vit_sede_medias › ramas`, con `cadena: jugador`); la carpeta del ministro
+  sigue mirando su propia decisión (`cadena: ministro`). En los Juegos Universales la hoja muestra lo que paga tu mandato
+  (`cobro_mandato`) y aparte lo que paga el gobierno que los inaugura.
 - **Fechas reales** (solo en el primer gobierno de 2026): eclipse anular del 6-feb-2027, Juegos Mundiales de Olimpiadas Especiales
   Santiago 2027, Chile invitado de honor en Frankfurt 2027 y las primeras observaciones de prueba del ELT en 2029. Cada una con su fuente.
 - **Sueltos:** la clasificación, la campeona que vende completos, la investigadora que se va, la puerta de la Antártica, el humorista,

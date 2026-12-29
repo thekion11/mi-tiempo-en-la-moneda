@@ -89,7 +89,12 @@ static func rama(m: MotorTurno, por_id: Dictionary, id: String) -> Dictionary:
 
 
 static func _cumple(m: MotorTurno, si: Dictionary) -> bool:
-	## `si`: {ind, bajo | sobre} o {decision: {evento, idx}}.
+	## `si`: {ind, bajo | sobre}, {decision: {evento, idx}} o {elefante} (la carpeta de la sede del jugador, sim/sede_juegos.gd); con
+	## «cadena» (jugador o ministro), solo si la sede que corre es de ese origen.
+	if si.has("cadena") and m.mod.sede.cadena_sede() != String(si["cadena"]):
+		return false
+	if si.has("elefante"):
+		return m.mod.sede.elefante_cadena() == bool(si["elefante"])
 	if si.has("decision"):
 		return int(m.estado.decisiones.get(String(si["decision"]["evento"]), -1)) == int(si["decision"]["idx"])
 	var v := m.estado.ind(String(si["ind"]))

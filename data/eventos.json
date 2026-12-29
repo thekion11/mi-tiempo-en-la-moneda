@@ -15983,7 +15983,7 @@
         }
       },
       {
-        "texto": "Partir por la villa, que después será vivienda social",
+        "texto": "Partir por el alojamiento de los deportistas",
         "efectos": [
           {
             "ind": "aprobacion",
@@ -16551,6 +16551,14 @@
       {
         "evento": "evt_vit_sede_elefante",
         "si": {
+          "cadena": "jugador",
+          "elefante": true
+        }
+      },
+      {
+        "evento": "evt_vit_sede_elefante",
+        "si": {
+          "cadena": "ministro",
           "decision": {
             "evento": "evt_vit_sede_carpeta",
             "idx": 1

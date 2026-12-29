@@ -98,12 +98,15 @@ func _armar() -> void:
 	for q in tipo_sel.get("pregunta", []):
 		_cuerpo.add_child(_titulo(Idioma.t(String(preguntas[q]))))
 		for o in vit.sede_opciones(String(q)):
-			_cuerpo.add_child(_opcion("Opcion_" + String(q) + "_" + String(o["id"]), Idioma.t(String(o["nombre"])), _detalle(o), String(_carpeta.get(q, "")) == String(o["id"]), elegir.bind(String(q), String(o["id"]))))
+			_cuerpo.add_child(_opcion("Opcion_" + String(q) + "_" + String(o["id"]), Idioma.t(String(o["nombre"])), _detalle(o, bool(tipo_sel.get("cadena", false))), String(_carpeta.get(q, "")) == String(o["id"]), elegir.bind(String(q), String(o["id"]))))
 	var pv := vit.sede_previa(_tipo, _carpeta)
 	var pp := vit.puede_postular()
 	var cap_ok := motor.estado.ind("capital") >= float(pv["capital"])
 	_resumen.text = Idioma.t("Costo estimado para la caja: %s puntos, más lo que se pase del presupuesto. Cuesta ahora %s de capital político. Ganar es %s.") % [
 		Tema.dec(float(pv["gasto"]), 1), Tema.dec(float(pv["capital"]), 0), _chance(float(pv["prob"]))]
+	if float(pv["gasto_mandato"]) < float(pv["gasto"]):  # los Universales: tu gobierno paga las primeras obras, el resto el que los inaugura
+		_resumen.text = Idioma.t("Costo estimado para la caja en tu mandato: %s puntos, más lo que se pase del presupuesto; el resto, unos %s, lo paga el gobierno que los inaugura. Cuesta ahora %s de capital político. Ganar es %s.") % [
+			Tema.dec(float(pv["gasto_mandato"]), 1), Tema.dec(float(pv["gasto"]) - float(pv["gasto_mandato"]), 1), Tema.dec(float(pv["capital"]), 0), _chance(float(pv["prob"]))]
 	var a_tiempo := vit.a_tiempo(_tipo)
 	_presentar.disabled = not bool(pp["ok"]) or not cap_ok or not a_tiempo
 	if not cap_ok:
@@ -125,8 +128,9 @@ static func _chance(p: float) -> String:
 	return Idioma.t("casi imposible")
 
 
-static func _detalle(o: Dictionary) -> String:
-	## «Más votos, cuesta 30 % más y sube el riesgo de las obras.» a partir de los números de la opción.
+static func _detalle(o: Dictionary, cadena: bool = false) -> String:
+	## «Más votos, cuesta 30 % más y sube el riesgo de las obras.» a partir de los números de la opción. Con la cadena (los juegos se
+	## abren en tu mandato), avisa si los recintos pueden quedar como elefante blanco.
 	var partes: Array[String] = []
 	var v := float(o.get("voto", 0.0))
 	if v > 0.0:
@@ -140,6 +144,8 @@ static func _detalle(o: Dictionary) -> String:
 		partes.append(Idioma.t("cuesta %d %% menos") % roundi((1.0 - c) * 100.0))
 	if float(o.get("riesgo", 0.0)) > 0.0:
 		partes.append(Idioma.t("más riesgo de atrasos y sobrecostos"))
+	if cadena and bool(o.get("elefante", false)):
+		partes.append(Idioma.t("si después no hay quién los use, pueden quedar como elefante blanco"))
 	if o.has("viviendas"):
 		partes.append(Idioma.t("después suma %s viviendas") % Tema.miles(int(o["viviendas"])))
 	if float(o.get("aprobacion", 0.0)) > 0.0:
