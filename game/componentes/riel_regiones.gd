@@ -27,7 +27,7 @@ static var orden := "norte_sur"  # #19 (dueño, 9-dic-2026): norte-sur por defec
 var huella: Dictionary = {}  # §R13: región -> puntos de voto que tu campaña ya dejó ahí (CampanaDecisiones.regional); vacío fuera de campaña
 var capa: Dictionary = {}  # otra capa en vez de la aprobación (CapasPintura.datos): cifras, colores y leyenda; {} es la aprobación
 var boton_capa: Button  # elige qué se pinta en el mapa (SelectorCapas)
-var _leyenda: VBoxContainer
+var _leyenda: HFlowContainer  # una línea; con letra grande baja
 var _huellas: Dictionary = {}  # id -> Label con «▲ +1,2» (la huella de campaña de la región)
 
 
@@ -75,7 +75,9 @@ func construir(regiones: Array) -> void:
 	boton_capa.pressed.connect(func() -> void: cambiar_capa.emit())
 	arriba.add_child(boton_capa)
 	col.add_child(arriba)
-	_leyenda = FilasUI.col(1)
+	_leyenda = HFlowContainer.new()
+	_leyenda.add_theme_constant_override("h_separation", 7)
+	_leyenda.add_theme_constant_override("v_separation", 1)
 	_leyenda.name = "LeyendaCapa"
 	col.add_child(_leyenda)
 	for r in regiones:
@@ -146,8 +148,13 @@ func pintar(aprobacion: Dictionary, seleccion: String) -> void:
 		else:
 			(_valores[id] as Label).text = Tema.pct(v)
 		(_valores[id] as Label).add_theme_color_override("font_color", Tema.color_aprobacion(v + 12.0))
+		if flecha.visible and not capa.is_empty():  # la flecha es de la aprobación: vuelve con ella
+			flecha.visible = false
+			flecha.set_meta("vuelve", true)
+		elif capa.is_empty() and flecha.has_meta("vuelve"):
+			flecha.visible = true
+			flecha.remove_meta("vuelve")
 		if not capa.is_empty():
-			(_flechas[id] as Icono).visible = false
 			(_valores[id] as Label).text = String(capa["textos"].get(id, ""))
 			(_valores[id] as Label).add_theme_color_override("font_color", capa["colores"].get(id, Tema.TEXTO) if capa["colores"].get(id) != CapasPintura.SIN_DATO else Tema.TEXTO_SUAVE)
 		var h := float(huella.get(id, 0.0))  # §R13: dónde ya dejaste huella de campaña (dorado: suma; gris: resta)
@@ -174,15 +181,13 @@ func _pintar_leyenda() -> void:
 		boton_capa.add_theme_stylebox_override(e, borde)
 	for par: Array in capa.get("leyenda", []):
 		var fila := HBoxContainer.new()
-		fila.add_theme_constant_override("separation", 6)
+		fila.add_theme_constant_override("separation", 3)
 		var punto := ColorRect.new()
 		punto.color = par[0]
-		punto.custom_minimum_size = Vector2(10.0, 10.0)
+		punto.custom_minimum_size = Vector2(9.0, 9.0)
 		punto.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		fila.add_child(punto)
-		var t := Tema.etiqueta(String(par[1]), 10, Tema.TEXTO)
-		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		fila.add_child(t)
+		fila.add_child(Tema.etiqueta_corta(String(par[1]), 10, Tema.TEXTO))
 		_leyenda.add_child(fila)
 
 

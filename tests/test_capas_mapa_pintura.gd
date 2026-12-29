@@ -53,6 +53,11 @@ func _datos(datos: Dictionary) -> void:
 	_check(ob["textos"]["biobio"] == "2" and ob["colores"]["biobio"] == Tema.ORO, "Biobío: dos obras en construcción")
 	_check(ob["textos"]["maule"] == "1" and ob["colores"]["maule"] == Tema.bien(), "Maule: una terminada")
 	_check(ob["textos"]["aysen"] == "0" and ob["colores"]["aysen"] == CapasPintura.SIN_DATO, "Aysén: ninguna, apagada")
+	_check(ob["resumen"] == "2 en curso", "la carta cuenta solo lo que está en construcción (%s)" % ob["resumen"])
+	_check(ob["leyenda"][0][0] == ob["colores"]["biobio"] and ob["leyenda"][1][0] == ob["colores"]["maule"] and ob["leyenda"][2][0] == ob["colores"]["aysen"] and String(ob["leyenda"][1][1]) == "Listas", "la leyenda usa los colores del mapa")
+	m.obras.iniciar(m.estado, "Posta", 300, "", "", [])
+	_check(CapasPintura.resumen(m, "obras") == "2 en curso · 1 sin región", "una obra sin región se dice (%s)" % CapasPintura.resumen(m, "obras"))
+	m.estado.obras_en_curso.pop_back()
 	var s: Dictionary = m.mod.voz.st()
 	var i: int = m.mod.voz.ids.find("nuble")
 	s["g"][i] = 90.0
@@ -71,19 +76,24 @@ func _datos(datos: Dictionary) -> void:
 	for r in m.mod.voz.ids:
 		contigo += 1 if m.mod.voz.relacion(String(m.mod.voz.gobernador(m.mod.voz.ids.find(r))["id"])) >= float(m.mod.voz.cfg()["animo"]["contento"]) else 0
 	_check(String(g["resumen"]) == "%d de 16 contigo" % contigo, "la cifra de la carta cuenta a quienes están contigo (%s)" % g["resumen"])
+	_check(g["leyenda"][0][0] == g["colores"]["nuble"] and g["leyenda"][2][0] == g["colores"]["arica"] and String(g["leyenda"][0][1]) == "Contigo", "la leyenda de gobernadores usa los colores del mapa")
+	s["g"][m.mod.voz.ids.find("maule")] = 64.7
+	_check(CapasPintura.datos(m, "gobernadores")["textos"]["maule"] == "64", "64,7 no se muestra como 65, que ya sería verde")
 	var a := CapasPintura.datos(m, "alcaldes")
 	_check(is_equal_approx(float(a["valores"]["nuble"]), 80.0 - 5.0 * float(m.mod.voz.na - 1)), "alcaldes antes de votar: el trato promedio (%s)" % str(a["valores"]["nuble"]))
 	m.intermedias._primera(m.intermedias._entrada())
 	var fila: Dictionary = (m.estado.intermedias["regiones"] as Array).filter(func(f: Dictionary) -> bool: return f["id"] == "nuble")[0]
 	a = CapasPintura.datos(m, "alcaldes")
 	_check(a["textos"]["nuble"] == "%d/%d" % [int(fila["alcaldias_oficialismo"]), int(fila["alcaldias_total"])], "después de las municipales: cuántas ganó tu sector (%s)" % a["textos"]["nuble"])
-	_check(String(a["resumen"]).begins_with(str(int(m.estado.intermedias["alcaldias_oficialismo"]))) and String(a["leyenda"][0][1]).contains("sector"), "y la cifra y la leyenda lo dicen (%s)" % a["resumen"])
+	_check(String(a["resumen"]).begins_with(str(int(m.estado.intermedias["alcaldias_oficialismo"]))) and String(a["leyenda"][0][1]) == "Mayoría", "y la cifra y la leyenda lo dicen (%s)" % a["resumen"])
 	CapasPintura.capa = "gobernadores"
 	m.estado.etapa = "campana"
 	_check(CapasPintura.actual(m) == "aprobacion" and CapasPintura.disponibles(m).size() == 1, "en campaña el mapa vuelve a la aprobación")
 	m.estado.etapa = "gobierno"
-	var sin := AyudaV2.gobierno(datos, 7)  # una época sin autoridades regionales
-	_check(CapasPintura.disponibles(sin) == ["aprobacion", "obras"], "sin autoridades regionales quedan aprobación y obras")
+	m.estado.partido["escenario"] = {"calendario": {"inicio_mandato": "1938-12-24"}, "cascara": {"regiones_fuera": ["arica", "magallanes"]}}
+	_check(CapasPintura.disponibles(m) == ["aprobacion", "obras"], "en otra época no hay autoridades regionales votadas (%s)" % str(CapasPintura.disponibles(m)))
+	_check(not (CapasPintura.datos(m, "obras")["colores"] as Dictionary).has("arica") and (CapasPintura.datos(m, "obras")["colores"] as Dictionary).size() == 14, "lo que no era parte del país no se cuenta")
+	m.estado.partido.erase("escenario")
 	CapasPintura.capa = "aprobacion"
 
 
@@ -116,7 +126,11 @@ func _pantalla(datos: Dictionary, caso: Array) -> void:
 			var an := riel.cabecera.get_theme_font("font").get_string_size(riel.tr(o), HORIZONTAL_ALIGNMENT_LEFT, -1, riel.cabecera.get_theme_font_size("font_size")).x
 			_check(an <= riel.cabecera.size.x - 8.0, "%s: «%s» se lee entero (%.0f en %.0f)" % [donde, riel.tr(o), an, riel.cabecera.size.x])
 	_check((riel.cabecera.get_parent() as Control).size.x <= fila + 1.0, "%s: el orden y el botón caben en el ancho del riel" % donde)
+	dia._mapa._tendencia = {"maule": 1}
+	(riel._flechas["maule"] as Icono).visible = true
+	riel.boton_capa.grab_focus()
 	riel.boton_capa.pressed.emit()
+	riel.boton_capa.pressed.emit()  # Enter dos veces
 	for k in 8:
 		await process_frame
 	var sel := dia._capa.get_node_or_null("SelectorCapas") as SelectorCapas
@@ -124,6 +138,8 @@ func _pantalla(datos: Dictionary, caso: Array) -> void:
 	if sel == null:
 		dia.queue_free()
 		return
+	_check(dia._capa.get_children().filter(func(h: Node) -> bool: return h is SelectorCapas).size() == 1, "%s: un segundo toque no abre otro encima" % donde)
+	_check(root.gui_get_focus_owner() == sel.find_child("Capa_aprobacion", true, false), "%s: el teclado entra a la carta puesta" % donde)
 	var hoja := sel.get_node("Tarjeta") as Control
 	var vista := sel.size
 	_check(hoja.position.x >= 0.0 and hoja.position.x + hoja.size.x <= vista.x + 1.0 and hoja.position.y >= 0.0 and hoja.position.y + hoja.size.y <= vista.y + 1.0, "%s: la hoja cabe (%s en %s)" % [donde, hoja.get_rect(), vista])
@@ -147,6 +163,13 @@ func _pantalla(datos: Dictionary, caso: Array) -> void:
 	_check(dia._capa.get_node_or_null("SelectorCapas") == null and CapasPintura.capa == "obras", "%s: elegir cierra y la deja puesta" % donde)
 	_check(MapaDecor.color_region(dia._mapa, "maule") == Tema.bien() and dia._mapa.colores.get("biobio") == Tema.ORO, "%s: el mapa se pinta con las obras" % donde)
 	_check((riel._valores["biobio"] as Label).text == "2" and riel._leyenda.visible and riel._leyenda.get_child_count() == 3, "%s: el riel muestra la cifra y la leyenda" % donde)
+	_check(root.gui_get_focus_owner() == riel.boton_capa, "%s: al cerrar, el teclado vuelve al botón" % donde)
+	if caso[2] == 1.0:
+		_check(riel._leyenda.size.y <= 20.0, "%s: la leyenda es una línea (%s)" % [donde, riel._leyenda.size])
+	_check(riel._leyenda.size.x <= fila + 1.0, "%s: la leyenda cabe en el riel" % donde)
+	_check(not dia._mapa.accessibility_name.to_lower().contains("aprob") and not dia._mapa.accessibility_name.to_lower().contains("approv") and dia._mapa.accessibility_description.contains(" 2,") , "%s: el lector de pantalla dice la capa puesta (%s · %s)" % [donde, dia._mapa.accessibility_name, dia._mapa.accessibility_description])
+	_check(dia._mapa._segs_pendientes.is_empty() and dia._mapa._trazos.values().all(func(t: Node) -> bool: return not t.visible), "%s: el latido de la aprobación se apaga" % donde)
+	_check(not (riel._flechas["maule"] as Icono).visible, "%s: y su flecha también" % donde)
 	RielRegiones.orden = "aprobacion"
 	riel._ordenar()
 	_check(riel.orden_visible()[0] == "biobio" and riel._col.get_child(0) == riel.cabecera.get_parent(), "%s: el orden sigue a la capa y la cabecera queda arriba" % donde)
@@ -155,7 +178,7 @@ func _pantalla(datos: Dictionary, caso: Array) -> void:
 	_check((riel._valores["biobio"] as Label).text == "2", "%s: al refrescar la pantalla la capa sigue" % donde)
 	CapasPintura.capa = "aprobacion"
 	dia._refrescar()
-	_check(dia._mapa.colores.is_empty() and (riel._valores["biobio"] as Label).text.contains("%") and not riel._leyenda.visible, "%s: y se puede volver a la aprobación" % donde)
+	_check(dia._mapa.colores.is_empty() and (riel._valores["biobio"] as Label).text.contains("%") and not riel._leyenda.visible and (riel._flechas["maule"] as Icono).visible, "%s: y se puede volver a la aprobación" % donde)
 	_check(str(m.estado.indicadores, m.estado.extra, m.estado.aprobacion_regional) == antes, "%s: mirar no cambia la partida" % donde)
 	dia.queue_free()
 	await process_frame

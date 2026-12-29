@@ -223,7 +223,7 @@ func _pintar_base(ci: CanvasItem, base: Transform2D, cam: Transform2D) -> void:
 	for id in _piezas.keys():
 		var col := MapaDecor.color_region(self, id)
 		if atenuadas.has(id):
-			col = col.lerp(Color("#274A66"), 0.72)
+			col = col.lerp(Color("#274A66"), 0.72) if colores.is_empty() else Color("#16405F")
 		if id == seleccion:
 			col = col.lightened(0.18)
 		if id == _destello_id and _destello > 0.0:

@@ -22592,8 +22592,6 @@ msgstr "%d of %d with you"
 msgid "%d de %d regiones contigo"
 msgstr "%d of %d regions with you"
 
-msgid "%d de %d de tu sector"
-msgstr "%d of %d from your side"
 
 msgid "Alcaldes"
 msgstr "Mayors"
@@ -22601,11 +22599,6 @@ msgstr "Mayors"
 msgid "Gobernadores"
 msgstr "Governors"
 
-msgid "En construcción"
-msgstr "Under construction"
-
-msgid "Terminadas"
-msgstr "Finished"
 
 msgid "Sin obras"
 msgstr "No works"
@@ -22613,17 +22606,10 @@ msgstr "No works"
 msgid "Contigo"
 msgstr "With you"
 
-msgid "Ni contigo ni en contra"
-msgstr "Neither with nor against you"
-
-msgid "La mayoría es de tu sector"
-msgstr "Mostly your side"
 
 msgid "Parejo"
 msgstr "Even"
 
-msgid "La mayoría es opositora"
-msgstr "Mostly opposition"
 
 msgid "EL MAPA"
 msgstr "THE MAP"
@@ -22643,11 +22629,42 @@ msgstr "Where you are building and where you are not."
 msgid "Con qué alcaldías cuentas."
 msgstr "Which town halls you can count on."
 
-msgid "Quién te ayuda y quién te frena las obras."
-msgstr "Who speeds up your works and who slows them down."
 
 msgid "Orden: cantidad"
 msgstr "Order: amount"
 
 msgid "Qué se pinta en el mapa: aprobación, obras, alcaldes o gobernadores"
 msgstr "What the map shows: approval, works, mayors or governors"
+
+msgid "En obra"
+msgstr "Building"
+
+msgid "Listas"
+msgstr "Done"
+
+msgid "Neutral"
+msgstr "Neutral"
+
+msgid "En tu contra"
+msgstr "Against you"
+
+msgid "Mayoría"
+msgstr "Majority"
+
+msgid "Minoría"
+msgstr "Minority"
+
+msgid "%d de %d de tu sector"
+msgstr "%d of %d on your side"
+
+msgid " · %d sin región"
+msgstr " · %d with no region"
+
+msgid "Cómo se llevan contigo: acelera o frena sus obras."
+msgstr "How they get along with you: it speeds up or slows down their works."
+
+msgid "Mapa de Chile por %s: toca una región o usa la lista de regiones"
+msgstr "Map of Chile by %s: tap a region or use the region list"
+
+msgid "Ahora: %s"
+msgstr "Now: %s"

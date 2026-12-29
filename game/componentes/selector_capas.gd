@@ -7,12 +7,18 @@ const QUE_ES := {
 	"aprobacion": "Cuánto te apoya cada región.",
 	"obras": "Dónde construyes y dónde falta.",
 	"alcaldes": "Con qué alcaldías cuentas.",
-	"gobernadores": "Quién te ayuda y quién te frena las obras.",
+	"gobernadores": "Cómo se llevan contigo: acelera o frena sus obras.",
 }
 
 var motor: MotorTurno
 var mapa: MapaChile
 var al_elegir := Callable()
+
+
+static func abrir(d: PantallaDia) -> void:
+	## Sobre la pantalla del día; con teclado, un segundo Enter no abre otra encima.
+	if d._capa.get_node_or_null("SelectorCapas") == null:
+		d._capa.add_child(crear(d.motor, d._mapa, d._actualizar_region))
 
 
 static func crear(p_motor: MotorTurno, p_mapa: MapaChile, p_al_elegir: Callable) -> SelectorCapas:
@@ -32,7 +38,7 @@ func _ready() -> void:
 	velo.color = Color(0.02, 0.07, 0.12, 0.86)
 	velo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	velo.gui_input.connect(func(ev: InputEvent) -> void:
-		if ev is InputEventMouseButton and ev.pressed:
+		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 			queue_free())
 	add_child(velo)
 	var col := FilasUI.col(10)
@@ -60,6 +66,11 @@ func _ready() -> void:
 	HojaCentrada.ubicar(tarjeta)
 	add_child(tarjeta)
 	HojaCentrada.ajustar_alto(tarjeta, col)
+	var antes := get_viewport().gui_get_focus_owner()  # el teclado entra a la carta puesta y al cerrar vuelve a donde estaba
+	(rejilla.find_child("Capa_" + CapasPintura.actual(motor), true, false) as Button).grab_focus(true)
+	tree_exiting.connect(func() -> void:
+		if is_instance_valid(antes) and antes.is_inside_tree():
+			antes.grab_focus.call_deferred(true))
 
 
 func _carta(cual: String) -> Button:
@@ -109,6 +120,8 @@ func _mini(ci: Control, colores: Dictionary) -> void:
 	for paso in 2:  # primero la sombra de todas, para que ninguna caiga sobre su vecina
 		for id: String in mapa._mallas:
 			var color: Color = colores.get(id, Tema.color_aprobacion(float(mapa.valores.get(id, 50.0))))
+			if mapa.atenuadas.has(id):  # fuera del territorio de la época
+				color = Color("#16405F")
 			ci.draw_set_transform_matrix(en.translated(Vector2(2.0, 2.5)) if paso == 0 else en)
 			ci.draw_mesh(mapa._mallas[id], null, Transform2D.IDENTITY, Color(0, 0, 0, 0.35) if paso == 0 else color)
 	ci.draw_set_transform_matrix(Transform2D.IDENTITY)
