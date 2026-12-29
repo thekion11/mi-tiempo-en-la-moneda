@@ -10,7 +10,7 @@ const TRANSPORTE := 22  # 29-dic-2026: el Tribunal Ambiental revisa líneas y di
 
 const EXTERIOR := 23  # 29-dic-2026: los acuerdos comerciales se suspenden si la relación cae (SuspensionAcuerdos)
 const CONTENIDO := 24  # 29-dic-2026: contenido nuevo (sus datos los deshace DatosAntes) y la segunda vuelta medida con su propio umbral
-const GABINETE := 25  # 29-dic-2026: lo que le pides a un ministro mueve su lealtad, y quien asume una cartera no hereda la del anterior
+const GABINETE := 25  # 29-dic-2026: lo que le pides a un ministro mueve su lealtad, y quien asume una cartera no hereda la del anterior; el presupuesto extra acelera investigaciones y sigue con las demás al terminar lo marcado
 
 
 static func rige(e: EstadoSimulacion, version: int) -> bool:
