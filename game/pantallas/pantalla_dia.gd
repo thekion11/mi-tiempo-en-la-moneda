@@ -392,7 +392,7 @@ func _abrir_panel(cual: String) -> void:
 			contenido = PanelComite.crear(motor, _aprobar, _region, func(pid: String) -> void:
 					motor.impulsar_proyecto(pid)
 					_refrescar()
-					_abrir_panel("comite"), _abrir_hito, PantallaLinea.abrir.bind(self))  # ronda 12: obras del Estado arriba del Comité
+					_abrir_panel("comite"), _abrir_hito, PantallaLinea.abrir.bind(self), _zona_panel.size.y)  # ronda 12: obras del Estado arriba del Comité
 		"nacion":
 			contenido = PanelNacionCompleto.crear(motor, geo, datos["regiones"], "%s · %s" % [_r["ev_hora"].text.replace("• ", ""), _r["ev_titulo"].text],
 					func() -> void:
@@ -406,11 +406,11 @@ func _abrir_panel(cual: String) -> void:
 					if msg != "": _avisar(msg)  # "" = solo refrescar (abrir o cerrar una sección)
 					accion_hecha.emit()
 					_refrescar()
-					_abrir_panel("congreso"), String(motor.estado.mano[_sel]["id"]) if _mano_tocada and _sel < motor.estado.mano.size() else "", func(cid: String) -> void: AccionesRapidas.ir_a_promesa(self, cid))
+					_abrir_panel("congreso"), String(motor.estado.mano[_sel]["id"]) if _mano_tocada and _sel < motor.estado.mano.size() else "", func(cid: String) -> void: AccionesRapidas.ir_a_promesa(self, cid), _zona_panel.size.y)  # lo que no cabe a la vista, en los cuadros siguientes
 		_:
 			contenido = PanelGestion.crear(motor, _avisar, func() -> void:
 					accion_hecha.emit()
-					_refrescar())
+					_refrescar(), true)
 	var m := MarcoPanel.crear(contenido, cual, horizontal, get_viewport_rect().size.x)
 	_zona_panel.add_child(m); CachePanel.marcar(self, cual, m)
 	var av := AvisoPersonaje.actual(_capa)  # §R9: la burbuja del panel anterior no tapa el nuevo

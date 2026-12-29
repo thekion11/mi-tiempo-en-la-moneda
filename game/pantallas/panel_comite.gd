@@ -12,22 +12,28 @@ static func _scroll(contenido: VBoxContainer) -> ScrollContainer:
 	return sc
 
 
-static func crear(motor: MotorTurno, al_aprobar: Callable, region: String = "", al_impulsar: Callable = Callable(), al_abrir_obra: Callable = Callable(), al_trazar: Callable = Callable()) -> Control:
+static func crear(motor: MotorTurno, al_aprobar: Callable, region: String = "", al_impulsar: Callable = Callable(), al_abrir_obra: Callable = Callable(), al_trazar: Callable = Callable(), pliegue: float = 0.0) -> Control:
+	## pliegue: alto visible; lo que cae debajo se arma en los cuadros siguientes (ArmadoPorPartes, FPS 29-dic-2026). 0 = todo en el acto.
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 10)
+	var a := ArmadoPorPartes.new(pliegue, [col])
 	if motor.estado.etapa == "gobierno":  # ronda 12: las obras del Estado, con su avance, en la pestaña de la infraestructura
-		col.add_child(ObrasLista.crear(motor, al_abrir_obra))
+		a.poner(col, func() -> Node: return ObrasLista.crear(motor, al_abrir_obra))
 	if al_trazar.is_valid() and motor.estado.etapa == "gobierno" and motor.mod.lineas.activo():
-		col.add_child(_trazar(motor, al_trazar))
-	col.add_child(Tema.etiqueta("COMITÉ DE PLANIFICACIÓN", 10, Tema.ORO, true))
+		a.poner(col, func() -> Node: return _trazar(motor, al_trazar))
+	a.poner(col, func() -> Node: return Tema.etiqueta("COMITÉ DE PLANIFICACIÓN", 10, Tema.ORO, true))
 	var abiertas := motor.estado.propuestas_abiertas
 	if abiertas.is_empty():
-		col.add_child(FilasUI.vacio(Idioma.t("No hay propuestas abiertas. Juega una carta de Comité (Metro, tren) para recibir tres variantes."), "train"))
+		a.poner(col, func() -> Node: return FilasUI.vacio(Idioma.t("No hay propuestas abiertas. Juega una carta de Comité (Metro, tren) para recibir tres variantes."), "train"))
 	for pid in abiertas:
-		_propuesta(col, motor, String(pid), al_aprobar)
+		a.poner(col, func() -> Node:
+			_propuesta(col, motor, String(pid), al_aprobar)  # agrega sus piezas a la columna
+			return null)
 	if al_impulsar.is_valid():
-		col.add_child(PanelSectra.crear(motor, region, al_impulsar))
-	return _scroll(col)
+		a.poner(col, func() -> Node: return PanelSectra.crear(motor, region, al_impulsar))
+	var sc := _scroll(col)
+	a.seguir(sc)
+	return sc
 
 
 static func _trazar(motor: MotorTurno, al_trazar: Callable) -> Control:

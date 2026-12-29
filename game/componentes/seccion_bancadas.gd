@@ -10,8 +10,9 @@ static var abierto: String = ""  # proyecto con las bancadas desplegadas
 const FILAS_MAX := 5  # bancadas negociables que se muestran por proyecto
 
 
-static func crear(motor: MotorTurno, cambio: Callable) -> Control:
-	## Tarjeta de bancadas y negociación (null si no aplica: fuera del gobierno o sin la sección en los datos).
+static func crear(motor: MotorTurno, cambio: Callable, a: ArmadoPorPartes = null) -> Control:
+	## Tarjeta de bancadas y negociación (null si no aplica: fuera del gobierno o sin la sección en los datos). Con `a`, las caras y
+	## cada proyecto son piezas del armado por partes del Congreso (FPS 29-dic-2026).
 	var bc := motor.mod.bancadas
 	if not bc.activo() or motor.estado.etapa != "gobierno":
 		return null
@@ -19,17 +20,17 @@ static func crear(motor: MotorTurno, cambio: Callable) -> Control:
 	col.name = "SeccionBancadas"
 	col.add_child(Tema.etiqueta(Idioma.t("BANCADAS DEL CONGRESO"), 10, Tema.ORO, true))
 	col.add_child(Tema.etiqueta(Idioma.t("Cada bancada vota según su línea, lo que pide y lo que recuerda de ti. Antes de una votación puedes negociar con su jefatura."), 12, Tema.TEXTO_SUAVE))
-	col.add_child(_caras(motor))
+	ArmadoPorPartes.en(a, col, func() -> Node: return _caras(motor))
 	var lista := bc.negociables()
 	if lista.is_empty():
-		col.add_child(Tema.etiqueta(Idioma.t("No hay proyectos por votar: cuando presentes uno podrás negociar sus votos aquí."), 12, Tema.TEXTO_SUAVE))
+		ArmadoPorPartes.en(a, col, func() -> Node: return Tema.etiqueta(Idioma.t("No hay proyectos por votar: cuando presentes uno podrás negociar sus votos aquí."), 12, Tema.TEXTO_SUAVE))
 	for x in lista:
-		col.add_child(_proyecto(motor, x, cambio))
+		ArmadoPorPartes.en(a, col, func() -> Node: return _proyecto(motor, x, cambio))
 	var prom := bc.promesas()
 	if not prom.is_empty():
-		col.add_child(Tema.etiqueta(Idioma.t("Obras prometidas: %s") % ", ".join(prom.map(func(p: Dictionary) -> String:
+		ArmadoPorPartes.en(a, col, func() -> Node: return Tema.etiqueta(Idioma.t("Obras prometidas: %s") % ", ".join(prom.map(func(p: Dictionary) -> String:
 			return Idioma.t("%s en %s (vence en %d sem.)") % [String(motor.coalicion.partidos[p["b"]]["sigla"]), Bancadas.nombre_region(motor, String(p["region"])), maxi(0, int(p["vence"]) - motor.eventos.semana_abs())])), 11, Tema.ORO, false, 600))
-	col.add_child(FilasUI.nota(Idioma.t("Partidos y jefaturas de bancada ficticios; votos, cargos y costos ilustrativos.")))
+	ArmadoPorPartes.en(a, col, func() -> Node: return FilasUI.nota(Idioma.t("Partidos y jefaturas de bancada ficticios; votos, cargos y costos ilustrativos.")))
 	return FilasUI.tarjeta(col, Tema.PANEL)
 
 

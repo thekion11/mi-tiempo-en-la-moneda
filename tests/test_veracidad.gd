@@ -42,6 +42,16 @@ func _abrir_hacienda(dia: PantallaDia) -> Control:
 	return dia._capa.find_child("HojaHacienda", false, false) as Control
 
 
+func _armado(_dia: PantallaDia) -> void:
+	## Congreso arma lo de abajo (la agenda, entre otras cosas) en los cuadros siguientes (ArmadoPorPartes, FPS 29-dic-2026).
+	await _cuadros(2)
+	for i in range(300):
+		if not ArmadoPorPartes.ocupado():
+			break
+		await process_frame
+	await _cuadros(2)
+
+
 func _hay(raiz: Node, texto: String) -> bool:
 	return raiz.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text.contains(texto) and not l.is_queued_for_deletion())
 
@@ -207,7 +217,7 @@ func _correr() -> void:
 	PanelPresupuesto._abierto = ""
 	# agenda legislativa (pestaña Congreso): el contador y la lista dicen lo del motor, y presentar desde la pantalla la agrega
 	dia._abrir_panel("congreso")
-	await _cuadros(2)
+	await _armado(dia)
 	var ea := motor.agenda.estado_agenda()
 	var ids_cat := motor.agenda.agenda_catalogo().map(func(e: Dictionary) -> String: return String(e["carta_id"]))
 	var ley_mano := motor.estado.mano.filter(func(c: Dictionary) -> bool: return ids_cat.has(String(c["id"])))
@@ -249,6 +259,7 @@ func _correr() -> void:
 		_check(not linea_ahorro.is_empty() and linea_ahorro[0].text.begins_with("Guardaste %d " % guarda) and linea_ahorro[0].text.ends_with("tienes %d." % motor.estado.pa_actual), "telón: «Guardaste N … tienes M» dice lo del motor")
 	else:
 		_check(linea_ahorro.is_empty(), "telón: sin movimientos guardados no hay línea de ahorro")
+	await _armado(dia)
 	var ea2 := motor.agenda.estado_agenda()
 	_check(dia._panel_actual == "congreso" and _hay(dia._zona_panel, PanelAgenda.texto_contador(ea2)), "agenda: tras terminar la semana el contador sigue igual al motor")
 	for h in dia._capa.get_children():

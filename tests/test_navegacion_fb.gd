@@ -369,6 +369,11 @@ func _contextos(main: Node) -> void:
 	bus.queue_free()
 	dia._abrir_panel("congreso")
 	await _cuadros(2)
+	for i in range(300):  # la agenda va bajo la vista: se arma en los cuadros siguientes (ArmadoPorPartes)
+		if not ArmadoPorPartes.ocupado():
+			break
+		await process_frame
+	await _cuadros(2)
 	_check(dia._zona_panel.find_children("PulsacionLarga", "Node", true, false).size() > 0, "#24 agenda legislativa del Congreso")
 	PanelBalas.abrir(dia._capa, dia._r["baul"], m, func(_t: String) -> void: pass, func() -> void: pass)
 	await _cuadros(2)

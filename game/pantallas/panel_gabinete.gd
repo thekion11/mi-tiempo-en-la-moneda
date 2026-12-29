@@ -80,7 +80,7 @@ static func _agregar_relleno(raiz: VBoxContainer, motor: MotorTurno, elegidos: A
 	raiz.add_child(motivos)
 
 
-static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable, al_error: Callable = Callable(), con_bloqueadas: bool = false) -> Control:
+static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable, al_error: Callable = Callable(), con_bloqueadas: bool = false, por_partes: bool = false) -> Control:
 	## Tablero de los 25 ministerios y baraja de candidatos (opción A elegida por el usuario el 27-nov-2026). Tocar un
 	## puesto muestra sus candidatos (filtrables); tocar una carta anticipa su efecto y tocarla otra vez (o arrastrarla
 	## al puesto) la nombra. El relleno automático completa los vacíos sin pisar lo elegido y se ve punteado.
@@ -170,6 +170,8 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 			var actual: String = del_cargo.call(slot)
 			(puestos[slot] as TableroGabinete.Puesto).pintar("vacio" if actual == "" else ("auto" if auto.has(actual) else "elegido"), slot == estado["slot"], actual,
 					String(motor.catalogo_ministros.get(actual, {}).get("alias", "")))
+		acciones["baraja"].call()
+	acciones["baraja"] = func() -> void:  # la ficha del puesto elegido: sus candidatos y los filtros (dentro de la ficha oculta)
 		for h in baraja.get_children():
 			h.queue_free()
 		var s_slot := String(estado["slot"])
@@ -306,7 +308,20 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 	var sc := FilasUI.scroll(contenido)
 	raiz.add_child(sc)
 	raiz.add_child(boton)
-	raiz.add_child(velo)  # al final: encima de todo, también del botón principal
-	acciones["refrescar"].call()
+	if por_partes and not ArmadoPorPartes.de_una:  # la ficha está oculta hasta tocar un puesto: sus candidatos y ella entran en el cuadro siguiente al de la apertura (FPS 29-dic-2026)
+		var baraja_ahora: Callable = acciones["baraja"]
+		acciones["baraja"] = func() -> void: pass
+		acciones["refrescar"].call()
+		acciones["baraja"] = baraja_ahora
+		Diferido.luego(raiz, func(r: Control) -> void:
+			if acciones.has("baraja"):
+				acciones["baraja"].call()
+			r.add_child(velo))  # al final: encima de todo, también del botón principal
+		raiz.tree_exited.connect(func() -> void:
+			if is_instance_valid(velo) and velo.get_parent() == null:
+				velo.queue_free())  # cerrado antes de que entrara: no queda suelta
+	else:
+		raiz.add_child(velo)  # al final: encima de todo, también del botón principal
+		acciones["refrescar"].call()
 	raiz.tree_exited.connect(func() -> void: acciones.clear())  # las lambdas se llaman entre sí por `acciones` (ciclo de referencias): al cerrar el panel se rompe
 	return raiz

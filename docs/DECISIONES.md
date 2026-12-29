@@ -3090,3 +3090,32 @@ Quinta de las cinco ideas de metro que eligió el dueño («Prepara las cinco»,
 **Resultado (bot experto, semillas 1 y 2, mandato completo):** Valdivia, Prieto y Bulnes sin `evt_terremoto` y con 3 como máximo por evento (antes 13 a 16). **Prueba:** `tests/test_terremotos_epoca.gd`.
 
 **(4) Tope que crece con el gobierno (revisión del mismo día):** el tope fijo de 3 vaciaba el sorteo en los gobiernos largos. Valdivia pasaba de 32 eventos al azar en el mandato a 6, y su tramo más largo sin ninguno de 36-42 semanas a 553-562 (120 sin ningún evento de ningún tipo); Prieto, a 412-433; Bulnes, a 374-379. Ahora el tope se mide hasta la semana en curso: `tope_veces_epoca` (3) al empezar y 3 más por cada `semanas_tope_veces_epoca` (208, un mandato de 4 años) de gobierno; y si ya pasaron `semanas_sin_azar_epoca` (30) semanas sin ningún evento al azar, vale una vez más, para que los eventos al día se turnen y no se junten. En un gobierno de 4 años el tope pasa de 3 a 5 a lo largo del mandato y ningún evento lo alcanza (se repiten 1 a 4 veces), así que se juega como sin tope; Valdivia (655 semanas) llega a 13 como máximo. Resultado (bot experto, semillas 1 a 3; antes sin tope → ahora): Valdivia 32-33 eventos al azar → 25, 16-17 por evento → 12-13, tramo más largo sin ninguno 36-42 → 36-42 semanas; Prieto 25-26 → 21-22, 12-13 → 10-11, 34-39 → 34-39; Bulnes 47-49 → 40, 11-13 → 10, 22-33 → 30-33. Aylwin (1990) y Pedro Montt (1906), de 4 años, quedan como sin tope. La prueba exige además que ningún gobierno largo pase 52 semanas seguidas sin evento al azar ni sin ningún evento.
+
+## FPS-paneles: menos tirones al abrir paneles (rama `fps/paneles`, 29-dic-2026)
+
+**Origen:** `fps/plan.md` (medición del 29-dic), arreglos 1 y 2: el juego no va lento, se pega; al abrir un panel arma todo de nuevo (Congreso, ~830 piezas, de las que se ven ~30). Solo presentación: `sim/` no se toca; no cambian efectos, azar, guardado ni huellas de oro.
+
+**Arreglo 2, tres paneles guardados (`CachePanel`):** Congreso, Gabinete y Nación quedan armados y ocultos en la zona de paneles mientras se mira otro (antes, uno solo: pasar de Congreso a Gabinete botaba Congreso). La huella no cambia: tras cualquier acción, semana nueva u otra opción, el panel se rehace igual que antes, y un guardado cuya huella ya no calza se libera al pasar a otro. El Comité no se guarda (vista 3D pesada) y las hojas abiertas encima se cierran, como antes. Memoria: los tres guardados ocupan 30,4 MB (1.360 nodos); antes había a lo más uno (Congreso 18,4 MB, Gabinete 7,0, Nación 5,0). Como al ir al Mapa, el panel guardado vuelve donde quedó (desplazamiento, vista interna de Nación, cámaras abiertas).
+
+**Arreglo 1, armar primero lo que se ve (`ArmadoPorPartes`):** Congreso (y lo que arma: Congreso electo, bancadas, instituciones, jefes, quina, obras) y la lista del Comité arman en el acto lo que cabe en la vista (el alto de la zona de paneles, estimado con el ancho provisional de las etiquetas) y el resto en los cuadros siguientes, 8 ms de armado por cuadro, en el mismo orden. En el escritorio ancho cada columna tiene su pliegue. En Gabinete se ve casi todo al abrir: solo la ficha oculta del puesto y sus candidatos entran un cuadro después. El árbol final es el mismo pieza por pieza (orden, y con él teclado y accesibilidad; textos, visibilidad, foco, ratón); las siglas tocables de lo que llega después se marcan al entrar (lo que ya se armaba en un cuadro posterior, la agenda, sigue como estaba). Si el panel se cierra a medio armar no se arma más ni quedan piezas sueltas. Sin pliegue (otras pantallas y pruebas que llaman `PanelesDia.congreso`) todo sigue en el acto.
+
+**Medición** (máquina de 4 núcleos sin tarjeta gráfica, ~2 veces más lenta que la del plan; partida de 150 semanas; cuadro más largo en ms, mediana de 3 corridas alternadas antes/después; tamaño 390×844 → 1080×2338):
+
+| Acción | 390×844 antes → después | 1080×2338 antes → después |
+|---|---|---|
+| Abrir Congreso, primera vez | 525 → 87 | 723 → 168 |
+| Abrir Gabinete, primera vez | 216 → 212 | 370 → 305 |
+| Abrir Comité, primera vez | 417 → 307 | 547 → 312 |
+| Volver a Congreso sin cambios (tras Gabinete, Nación y Comité) | 518 → 58 | 634 → 149 |
+| Volver a Gabinete sin cambios | 178 → 60 | 286 → 157 |
+| Volver a Congreso desde el Mapa (antes guardado solo si era el último) | 412 → 38 | 626 → 88 |
+| Jugar una carta y volver a Congreso | 564 → 153 | 625 → 173 |
+| Terminar la semana con Congreso abierto | 724 → 229 · 545 → 207 | 782 → 334 · 752 → 278 |
+| Terminar la semana sin Congreso | 245 → 324 · 239 → 203 (ruido) | 375 → 383 · 330 → 340 |
+
+- Lo que queda en el Comité es el dibujo de la primera vez (arreglo 5 del plan) y en Gabinete el tablero, que se ve entero al abrir.
+- A 1080×2338 un cuadro quieto ya cuesta 65-100 ms en esta máquina: los cuadros que siguen a abrir Congreso (75-130 ms) suman ahí algunos sobre 100 ms donde antes había uno de 600-800.
+- Terminar la semana sin Congreso no cambia: con los tres guardados ocultos o sin ellos dio 207 y 214 ms (mediana de 4).
+- Capturas (Congreso, Gabinete, Comité y Nación, arriba y desplazados): a 390×844 iguales píxel a píxel; a 1080×2338 y en horizontal difieren 1 a 11 píxeles en 1/255 por el orden en que se dibujan las letras por primera vez (armando todo de una vez, iguales).
+
+**Pruebas:** `tests/test_armado_por_partes.gd` (el armador; Congreso, Comité y Gabinete por partes iguales al armado de una vez; en la apertura se arma menos de un tercio de Congreso; sin piezas sueltas al cerrar a medio armar) y `tests/test_navegacion_fb.gd` (#236 y los tres guardados: volver sin cambios reutiliza, el Comité se libera, tras una acción los viejos se liberan). `test_veracidad` y la agenda de `test_navegacion_fb` esperan a `ArmadoPorPartes.ocupado()`.

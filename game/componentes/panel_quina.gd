@@ -13,8 +13,9 @@ const PERFILES := {"independiente": "Independiente del gobierno", "cercano": "Ce
 static var _contados: Dictionary = {}  # votaciones ya contadas voto a voto (la animación se ve una vez)
 
 
-static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) -> Control:
-	## Una tarjeta por vacante de quina abierta (vacío si no hay ninguna).
+static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable, a: ArmadoPorPartes = null) -> Control:
+	## Una tarjeta por vacante de quina abierta (vacío si no hay ninguna). Con `a`, cada candidatura es una pieza del armado por
+	## partes del Congreso (FPS 29-dic-2026).
 	var col := FilasUI.col(8)
 	col.name = "PanelQuina"
 	var nom := motor.mod.nom
@@ -25,7 +26,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) ->
 		if bool(u.get("aprobada", false)) and int(u["sem"]) == sem and int(u["total"]) > 0:
 			col.add_child(_aprobado(motor, String(cid), d, u))
 	for v in nom.vacantes():
-		col.add_child(_vacante(motor, v, al_cambiar, rearmar))
+		col.add_child(_vacante(motor, v, al_cambiar, rearmar, a))
 	return col
 
 
@@ -49,7 +50,7 @@ static func _aprobado(motor: MotorTurno, cid: String, d: Dictionary, u: Dictiona
 	return FilasUI.tarjeta(c, FilasUI.HONDO, Tema.bien())
 
 
-static func _vacante(motor: MotorTurno, v: Dictionary, al_cambiar: Callable, rearmar: Callable) -> Control:
+static func _vacante(motor: MotorTurno, v: Dictionary, al_cambiar: Callable, rearmar: Callable, a: ArmadoPorPartes = null) -> Control:
 	var nom := motor.mod.nom
 	var c := nom.cfg()
 	var cargo := Jefaturas.cargo(motor, String(v["cargo"]))
@@ -87,8 +88,8 @@ static func _vacante(motor: MotorTurno, v: Dictionary, al_cambiar: Callable, rea
 		if int(d.get("espera", -1)) > sem:
 			cuerpo.add_child(Tema.etiqueta(Idioma.t("La Corte completa la quina: podrás proponer en %s.") % Tema.cuantos(int(d["espera"]) - sem, "semana", "semanas"), 12, Tema.ORO))
 		for x in q:
-			cuerpo.add_child(_candidato(motor, v, x, al_cambiar, rearmar))
-	cuerpo.add_child(FilasUI.nota(Idioma.t("Regla real: art. 78 y art. 85 de la Constitución. Personas ficticias; votos, gestiones y efectos ilustrativos del juego.")))
+			ArmadoPorPartes.en(a, cuerpo, func() -> Node: return _candidato(motor, v, x, al_cambiar, rearmar))
+	ArmadoPorPartes.en(a, cuerpo, func() -> Node: return FilasUI.nota(Idioma.t("Regla real: art. 78 y art. 85 de la Constitución. Personas ficticias; votos, gestiones y efectos ilustrativos del juego.")))
 	return FilasUI.tarjeta(cuerpo)
 
 

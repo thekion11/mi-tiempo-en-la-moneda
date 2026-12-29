@@ -85,29 +85,13 @@ static func _sin_congreso() -> PanelContainer:
 	return _tarjeta(v)
 
 
-static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al_cartera: Callable = Callable(), al_presentar: Callable = Callable(), abierto: String = "", al_promesa: Callable = Callable()) -> Control:
+static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al_cartera: Callable = Callable(), al_presentar: Callable = Callable(), abierto: String = "", al_promesa: Callable = Callable(), pliegue: float = 0.0) -> Control:
+	## pliegue: alto visible del panel. Con él, lo que cae bajo la vista se arma en los cuadros siguientes (ArmadoPorPartes, FPS
+	## 29-dic-2026); sin él (0), todo en el acto. El árbol final es el mismo.
 	var est := motor.estado
 	var nombres: Dictionary = motor.catalogo_leyes["congreso"]["nombres"]
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 10)
-	if est.etapa == "previa":  # etapa previa (§DZ): inscripción de candidaturas parlamentarias por región
-		col.add_child(PanelInscripcion.crear(motor, al_presentar))
-		col.add_child(PanelPactos.crear(motor, al_presentar))
-		col.add_child(PanelPartido.crear(motor, al_presentar))
-		col.add_child(PanelCargos.crear(motor, al_presentar))  # cargos de la semana del partido (§ER)
-	if est.etapa == "oposicion":  # oposición activa (§CS): postura, comisiones, mesa con el gobierno, crítica y bancada
-		col.add_child(PanelOposicion.crear(motor, al_presentar))
-	if est.etapa == "gobierno" and motor.catalogo_leyes.has("veto"):  # veto presidencial: proyecto del Congreso por firmar
-		var sv := SeccionVeto.crear(motor, al_presentar)
-		if sv != null:
-			col.add_child(sv)
-	var opo := SeccionOposicion.crear(motor)  # la oposición que actúa cuando gobiernas (§C5-2): su fuerza, lo que tiene en marcha y lo que hizo
-	if opo != null:
-		col.add_child(opo)
-	if est.etapa == "gobierno":  # facultades presidenciales (balas de plata): el baúl junto a la fecha, también desde el Congreso
-		col.add_child(_boton_facultades(motor))
-		if not motor.legal.sin_congreso():
-			col.add_child(SeccionTC.crear(motor, al_presentar))  # §R8: preparación ante el Tribunal Constitucional
 	var der := col  # lo que va después de las cámaras: en el teléfono sigue en la misma columna
 	var raiz: BoxContainer = col
 	if Disposicion.activa():  # escritorio ancho: las cámaras a la izquierda y la tramitación, las obras y el legado a la derecha
@@ -121,95 +105,123 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 		dos.add_child(col)
 		dos.add_child(der)
 		raiz = dos
+	var a := ArmadoPorPartes.new(pliegue, [col, der])
+	if est.etapa == "previa":  # etapa previa (§DZ): inscripción de candidaturas parlamentarias por región
+		a.poner(col, func() -> Node: return PanelInscripcion.crear(motor, al_presentar))
+		a.poner(col, func() -> Node: return PanelPactos.crear(motor, al_presentar))
+		a.poner(col, func() -> Node: return PanelPartido.crear(motor, al_presentar))
+		a.poner(col, func() -> Node: return PanelCargos.crear(motor, al_presentar))  # cargos de la semana del partido (§ER)
+	if est.etapa == "oposicion":  # oposición activa (§CS): postura, comisiones, mesa con el gobierno, crítica y bancada
+		a.poner(col, func() -> Node: return PanelOposicion.crear(motor, al_presentar))
+	if est.etapa == "gobierno" and motor.catalogo_leyes.has("veto"):  # veto presidencial: proyecto del Congreso por firmar
+		a.poner(col, func() -> Node: return SeccionVeto.crear(motor, al_presentar))
+	a.poner(col, func() -> Node: return SeccionOposicion.crear(motor))  # la oposición que actúa cuando gobiernas (§C5-2): su fuerza, lo que tiene en marcha y lo que hizo
+	if est.etapa == "gobierno":  # facultades presidenciales (balas de plata): el baúl junto a la fecha, también desde el Congreso
+		a.poner(col, func() -> Node: return _boton_facultades(motor))
+		if not motor.legal.sin_congreso():
+			a.poner(col, func() -> Node: return SeccionTC.crear(motor, al_presentar))  # §R8: preparación ante el Tribunal Constitucional
 	var decreto := motor.legal.sin_congreso()  # escenario sin Congreso (EscenarioCamaras): se gobierna por decreto
 	if decreto:
-		col.add_child(_sin_congreso())
+		a.poner(col, func() -> Node: return _sin_congreso())
 	else:
-		col.add_child(Tema.etiqueta("CONGRESO NACIONAL · BICAMERAL", 10, Tema.ORO, true))
-		var pres := SeccionMisLeyes.presidencias(motor)  # §FB #100: presidencias de cada cámara (nombres ficticios)
-		if pres != null:
-			col.add_child(pres)
-		col.add_child(_resumen_semana(motor))  # §R9: arriba, lo que se puede hacer esta semana
-		var camaras := FilasUI.col(10)  # §R9: hemiciclos plegables (en el teléfono ocupaban media pantalla antes de lo accionable)
-		camaras.name = "Camaras"
-		camaras.visible = Disposicion.activa()
-		var ver := Tema.boton(Idioma.t("Ver las dos cámaras"), FilasUI.HONDO, Tema.TEXTO, 13, Tema.TACTIL)
-		ver.name = "VerCamaras"
-		ver.pressed.connect(func() -> void:
-			camaras.visible = not camaras.visible
-			ver.text = Idioma.t("Ocultar las cámaras") if camaras.visible else Idioma.t("Ver las dos cámaras"))
-		if not Disposicion.activa():
-			col.add_child(ver)
-		col.add_child(camaras)
-		_camara_bloques(motor, true, Idioma.t(String(nombres["camara"])), camaras)
-		_camara_bloques(motor, false, Idioma.t(String(nombres["senado"])), camaras)
-	var electo := PantallaCongresoElecto.vista(motor, true) if not decreto else null  # §DR: resultado de la elección parlamentaria, regiones tocables
-	if electo != null:
-		col.add_child(_tarjeta(electo))
-	var bancadas := SeccionBancadas.crear(motor, al_presentar) if al_presentar.is_valid() and not decreto else null  # bancadas y negociación de votos (15-dic-2026)
-	if bancadas != null:
-		col.add_child(bancadas)
+		a.poner(col, func() -> Node: return Tema.etiqueta("CONGRESO NACIONAL · BICAMERAL", 10, Tema.ORO, true))
+		a.poner(col, func() -> Node: return SeccionMisLeyes.presidencias(motor))  # §FB #100: presidencias de cada cámara (nombres ficticios)
+		a.poner(col, func() -> Node: return _resumen_semana(motor))  # §R9: arriba, lo que se puede hacer esta semana
+		a.poner(col, func() -> Node:  # el botón (en el teléfono) y las cámaras van juntos: el botón las muestra
+			var camaras := FilasUI.col(10)  # §R9: hemiciclos plegables (en el teléfono ocupaban media pantalla antes de lo accionable)
+			camaras.name = "Camaras"
+			camaras.visible = Disposicion.activa()
+			if not Disposicion.activa():
+				var ver := Tema.boton(Idioma.t("Ver las dos cámaras"), FilasUI.HONDO, Tema.TEXTO, 13, Tema.TACTIL)
+				ver.name = "VerCamaras"
+				ver.pressed.connect(func() -> void:
+					camaras.visible = not camaras.visible
+					ver.text = Idioma.t("Ocultar las cámaras") if camaras.visible else Idioma.t("Ver las dos cámaras"))
+				col.add_child(ver)
+			_camara_bloques(motor, true, Idioma.t(String(nombres["camara"])), camaras)
+			_camara_bloques(motor, false, Idioma.t(String(nombres["senado"])), camaras)
+			return camaras)
+	if not decreto:  # §DR: resultado de la elección parlamentaria, regiones tocables
+		a.poner(col, func() -> Node:
+			var electo := PantallaCongresoElecto.vista(motor, true, a)
+			return _tarjeta(electo) if electo != null else null)
+	if al_presentar.is_valid() and not decreto:  # bancadas y negociación de votos (15-dic-2026)
+		a.poner(col, func() -> Node: return SeccionBancadas.crear(motor, al_presentar, a))
 	if est.etapa == "gobierno" and motor.mod.facc.activo() and not motor.mod.facc.estado().is_empty():  # r16: facciones de tu bancada
-		col.add_child(_boton_facciones(motor))
+		a.poner(col, func() -> Node: return _boton_facciones(motor))
 	if est.etapa == "gobierno" and motor.mod.tabla.activo():  # r17: tabla de la sala y comisiones
-		col.add_child(_boton_tabla(motor))
-	der.add_child(Tema.etiqueta("Proyectos en tramitación", 15, Tema.TEXTO, true))
+		a.poner(col, func() -> Node: return _boton_tabla(motor))
+	a.poner(der, func() -> Node: return Tema.etiqueta("Proyectos en tramitación", 15, Tema.TEXTO, true))
 	if est.proyectos_ley.is_empty():
-		der.add_child(Tema.etiqueta("Ninguno. Las cartas con ley entran por una cámara, pasan a la otra y se votan en ambas; luego puede intervenir el Tribunal Constitucional.", 12, Tema.TEXTO_SUAVE))
+		a.poner(der, func() -> Node: return Tema.etiqueta("Ninguno. Las cartas con ley entran por una cámara, pasan a la otra y se votan en ambas; luego puede intervenir el Tribunal Constitucional.", 12, Tema.TEXTO_SUAVE))
 	for p in est.proyectos_ley:
-		var c: Dictionary = motor._cartas_por_id[p["carta_id"]]
-		var t := motor.legal.tipo(String(p["tipo_ley"]))
-		var total := maxi(1, int(p["dia_votacion"]) - int(p["dia_ingreso"]))
-		var frac := float(est.dia_actual - int(p["dia_ingreso"])) / float(total)
-		var origen := String(p["origen"])
-		var revisora := "senado" if origen == "camara" else "camara"
-		var donde := Idioma.t(String(nombres[origen]) if frac < 0.5 else String(nombres[revisora]))
-		var barra := ProgressBar.new()
-		barra.show_percentage = false
-		barra.custom_minimum_size = Vector2(0, 6)
-		barra.value = clampf(frac, 0.0, 1.0) * 100.0
-		barra.add_theme_stylebox_override("background", Tema.caja(Color("#274A66"), 3))
-		barra.add_theme_stylebox_override("fill", Tema.caja(Tema.ORO, 3))
-		var v := VBoxContainer.new()
-		v.add_child(Tema.etiqueta("%s\n%s · %s → %s" % [Idioma.t(String(c["titulo"])), Idioma.t(String(t["nombre"])), Idioma.t(String(nombres[origen])), Idioma.t(String(nombres[revisora]))], 12, Tema.TEXTO))
-		v.add_child(barra)
-		v.add_child(Tema.etiqueta(Idioma.t("Decreto · se promulga el día %d") % int(p["dia_votacion"]) if decreto else Idioma.t("Hoy en la %s · votación %s · mínimo %d senadores y %d diputados") % [donde, _cuando_vota(motor, int(p["dia_votacion"])), int(t["votos_minimos"]), int(t.get("votos_minimos_camara", 0))], 11, Tema.TEXTO_SUAVE))
-		der.add_child(_tarjeta(v))
-	var mis := SeccionMisLeyes.crear(motor)  # §FB #113 y #96: «Mis leyes» y los proyectos que cayeron, con su razón
-	if mis != null:
-		der.add_child(mis)
+		a.poner(der, func() -> Node: return _proyecto(motor, p, nombres, decreto))
+	a.poner(der, func() -> Node: return SeccionMisLeyes.crear(motor))  # §FB #113 y #96: «Mis leyes» y los proyectos que cayeron, con su razón
 	if est.etapa == "gobierno" and al_presentar.is_valid():  # agenda legislativa del gobierno (docs/DECISIONES.md §BM)
-		var agenda := FilasUI.col(10)  # bajo las cámaras (fuera de la vista al abrir en el teléfono): se arma en el cuadro siguiente
-		der.add_child(agenda)
-		Diferido.luego(agenda, func(a: Control) -> void:
-			a.add_child(PanelAgenda.tramite(motor))
-			a.add_child(PanelAgenda.presentar(motor, al_presentar, abierto)))
-	var pleb := SeccionPlebiscito.crear(motor, al_presentar) if al_presentar.is_valid() else null  # plebiscito con campaña y encuestas (15-dic-2026)
-	if pleb != null:
-		der.add_child(pleb)
-	der.add_child(Tema.etiqueta("Obras en curso", 15, Tema.TEXTO, true))
-	der.add_child(ObrasLista.crear(motor, al_abrir_obra, false))  # ronda 12: barra, etapa, avance de la semana e inauguración estimada (antes, botones de texto)
-	if not est.promesas_campana.is_empty():
-		der.add_child(Tema.etiqueta("Metas de legado (promesas de campaña)", 15, Tema.TEXTO, true))
+		a.poner(der, func() -> Node:
+			var agenda := FilasUI.col(10)  # bajo las cámaras (fuera de la vista al abrir en el teléfono): se arma en el cuadro siguiente
+			Diferido.luego(agenda, func(ag: Control) -> void:
+				ag.add_child(PanelAgenda.tramite(motor))
+				ag.add_child(PanelAgenda.presentar(motor, al_presentar, abierto)))
+			return agenda)
+	if al_presentar.is_valid():  # plebiscito con campaña y encuestas (15-dic-2026)
+		a.poner(der, func() -> Node: return SeccionPlebiscito.crear(motor, al_presentar))
+	a.poner(der, func() -> Node: return Tema.etiqueta("Obras en curso", 15, Tema.TEXTO, true))
+	a.poner(der, func() -> Node: return ObrasLista.crear(motor, al_abrir_obra, false, a))  # ronda 12: barra, etapa, avance de la semana e inauguración estimada (antes, botones de texto)
+	_legado(a, der, motor, al_promesa)
+	if al_cartera.is_valid():
+		a.poner(der, func() -> Node:
+			var bc := Tema.boton("Cartera de proyectos reales", Tema.PANEL.lightened(0.1), Tema.TEXTO, 13, 48)
+			bc.pressed.connect(al_cartera)
+			return bc)
+	if not motor.mod.instituciones.catalogo.is_empty() and Desbloqueos.visible(motor, "instituciones"):  # «Modo simple» la oculta (§EG); instituciones del Estado y sus reformas (docs/DECISIONES.md §CZ)
+		PanelInstituciones.crear_en(a, der, motor, al_presentar)
+	var sc := _scroll(raiz)
+	a.seguir(sc)
+	return sc
+
+
+static func _proyecto(motor: MotorTurno, p: Dictionary, nombres: Dictionary, decreto: bool) -> Control:
+	## Tarjeta de un proyecto en tramitación: título, tipo, cámaras, barra de avance y cuándo se vota.
+	var est := motor.estado
+	var c: Dictionary = motor._cartas_por_id[p["carta_id"]]
+	var t := motor.legal.tipo(String(p["tipo_ley"]))
+	var total := maxi(1, int(p["dia_votacion"]) - int(p["dia_ingreso"]))
+	var frac := float(est.dia_actual - int(p["dia_ingreso"])) / float(total)
+	var origen := String(p["origen"])
+	var revisora := "senado" if origen == "camara" else "camara"
+	var donde := Idioma.t(String(nombres[origen]) if frac < 0.5 else String(nombres[revisora]))
+	var barra := ProgressBar.new()
+	barra.show_percentage = false
+	barra.custom_minimum_size = Vector2(0, 6)
+	barra.value = clampf(frac, 0.0, 1.0) * 100.0
+	barra.add_theme_stylebox_override("background", Tema.caja(Color("#274A66"), 3))
+	barra.add_theme_stylebox_override("fill", Tema.caja(Tema.ORO, 3))
+	var v := VBoxContainer.new()
+	v.add_child(Tema.etiqueta("%s\n%s · %s → %s" % [Idioma.t(String(c["titulo"])), Idioma.t(String(t["nombre"])), Idioma.t(String(nombres[origen])), Idioma.t(String(nombres[revisora]))], 12, Tema.TEXTO))
+	v.add_child(barra)
+	v.add_child(Tema.etiqueta(Idioma.t("Decreto · se promulga el día %d") % int(p["dia_votacion"]) if decreto else Idioma.t("Hoy en la %s · votación %s · mínimo %d senadores y %d diputados") % [donde, _cuando_vota(motor, int(p["dia_votacion"])), int(t["votos_minimos"]), int(t.get("votos_minimos_camara", 0))], 11, Tema.TEXTO_SUAVE))
+	return _tarjeta(v)
+
+
+static func _legado(a: ArmadoPorPartes, der: VBoxContainer, motor: MotorTurno, al_promesa: Callable) -> void:
+	## Metas de legado (promesas de campaña): cumplidas y pendientes; una pendiente se toca para ir a donde se cumple (§DF).
+	var est := motor.estado
+	if est.promesas_campana.is_empty():
+		return
+	a.poner(der, func() -> Node: return Tema.etiqueta("Metas de legado (promesas de campaña)", 15, Tema.TEXTO, true))
+	a.poner(der, func() -> Node:
 		var corte := Barras.legado(est, motor.catalogo_leyes["legado"])  # cuánto cuestan las pendientes en el próximo corte
-		if not corte.is_empty():
-			der.add_child(Tema.etiqueta(Idioma.t(String(corte["texto"])), 12, Tema.mal() if int(corte["faltan"]) <= 8 else Tema.TEXTO_SUAVE, false, 600))
-		for pr in est.promesas_campana:
+		return null if corte.is_empty() else Tema.etiqueta(Idioma.t(String(corte["texto"])), 12, Tema.mal() if int(corte["faltan"]) <= 8 else Tema.TEXTO_SUAVE, false, 600))
+	for pr in est.promesas_campana:
+		a.poner(der, func() -> Node:
 			if pr["cumplida"] or not al_promesa.is_valid():
-				der.add_child(Tema.etiqueta((Idioma.t("Cumplida · ") if pr["cumplida"] else Idioma.t("Pendiente · ")) + Idioma.t(String(pr["titulo"])), 12, Tema.bien() if pr["cumplida"] else Tema.TEXTO))
-				continue
+				return Tema.etiqueta((Idioma.t("Cumplida · ") if pr["cumplida"] else Idioma.t("Pendiente · ")) + Idioma.t(String(pr["titulo"])), 12, Tema.bien() if pr["cumplida"] else Tema.TEXTO)
 			var bp := Tema.boton(Idioma.t("Pendiente · %s  ›") % Idioma.t(String(pr["titulo"])), Tema.PANEL, Tema.TEXTO, 12, 44)  # tocarla lleva a donde se cumple (§DF)
 			bp.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			bp.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # un título largo ensanchaba todo el panel del Congreso más allá de la pantalla
 			bp.pressed.connect(al_promesa.bind(String(pr["carta_id"])))
-			der.add_child(bp)
-	if al_cartera.is_valid():
-		var bc := Tema.boton("Cartera de proyectos reales", Tema.PANEL.lightened(0.1), Tema.TEXTO, 13, 48)
-		bc.pressed.connect(al_cartera)
-		der.add_child(bc)
-	if not motor.mod.instituciones.catalogo.is_empty() and Desbloqueos.visible(motor, "instituciones"):  # «Modo simple» la oculta (§EG); instituciones del Estado y sus reformas (docs/DECISIONES.md §CZ)
-		der.add_child(PanelInstituciones.crear(motor, al_presentar))
-	return _scroll(raiz)
+			return bp)
 
 
 static func pintar_region(_r: Dictionary, motor: MotorTurno, datos: Dictionary, _region: String) -> void:

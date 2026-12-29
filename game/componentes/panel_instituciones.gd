@@ -24,50 +24,66 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 	return col
 
 
-static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, sel: Dictionary) -> void:
+static func crear_en(a: ArmadoPorPartes, padre: Node, motor: MotorTurno, al_cambiar: Callable) -> void:
+	## Lo mismo que crear(), pero pieza por pieza con el armado del Congreso: bajo la vista, en los cuadros siguientes (FPS 29-dic-2026).
+	a.poner(padre, func() -> Node:
+		var col := FilasUI.col(8)
+		col.name = "PanelInstituciones"
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_armar(col, motor, al_cambiar, {"abierta": ""}, a)
+		return col)
+
+
+static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, sel: Dictionary, a: ArmadoPorPartes = null) -> void:
+	## Con `a`, cada pieza pasa por el armado por partes; sin él (al rearmar tras un toque), todo en el acto.
 	for h in col.get_children():
 		col.remove_child(h)
 		h.queue_free()
+	var poner := func(crear: Callable) -> void: ArmadoPorPartes.en(a, col, crear)
 	var inst := motor.mod.instituciones
 	var cfg: Dictionary = motor.catalogo_leyes["instituciones"]
 	var rearmar := func() -> void: _armar(col, motor, al_cambiar, sel)
-	col.add_child(FilasUI.titulo("Instituciones del Estado"))
-	col.add_child(JefesEstadoUI.crear(motor))  # escala de Chile (15-dic-2026): cifras reales y jefes de cada institución con su cara
+	poner.call(func() -> Node: return FilasUI.titulo("Instituciones del Estado"))
+	poner.call(func() -> Node: return JefesEstadoUI.crear(motor, a))  # escala de Chile (15-dic-2026): cifras reales y jefes de cada institución con su cara
 	var gobierno := motor.estado.etapa == "gobierno"
-	var espera := inst.semanas_para_reforma()
-	var cupo := Tema.etiqueta(Idioma.t("Las reformas se proponen desde el gobierno.") if not gobierno else (Idioma.t("Puedes proponer una reforma: cuesta %s y %s de capital, y se vota en el Congreso.") % [Tema.cuantos(int(cfg["costo_movimientos"]), "movimiento", "movimientos"), Tema.dec(float(cfg["costo_capital"]))] if espera == 0 else Idioma.t("Próxima reforma institucional en %s.") % Tema.cuantos(espera, "semana", "semanas")), 12, Tema.ORO if gobierno and espera == 0 else Tema.TEXTO_SUAVE, false, 600)
-	cupo.name = "CupoInstituciones"
-	col.add_child(cupo)
-	var mo := inst.modernizacion()
-	if int(mo["total"]) > 0:  # P07-10: avance de la modernización del Estado (sus etapas están en la ficha de la Presidencia)
-		var t_mo := Idioma.t("Modernización del Estado: %d de %d etapas.") % [int(mo["hechas"]), int(mo["total"])]
+	poner.call(func() -> Node:
+		var espera := inst.semanas_para_reforma()
+		var cupo := Tema.etiqueta(Idioma.t("Las reformas se proponen desde el gobierno.") if not gobierno else (Idioma.t("Puedes proponer una reforma: cuesta %s y %s de capital, y se vota en el Congreso.") % [Tema.cuantos(int(cfg["costo_movimientos"]), "movimiento", "movimientos"), Tema.dec(float(cfg["costo_capital"]))] if espera == 0 else Idioma.t("Próxima reforma institucional en %s.") % Tema.cuantos(espera, "semana", "semanas")), 12, Tema.ORO if gobierno and espera == 0 else Tema.TEXTO_SUAVE, false, 600)
+		cupo.name = "CupoInstituciones"
+		return cupo)
+	poner.call(func() -> Node:
+		var mo := inst.modernizacion()
+		if int(mo["total"]) <= 0:
+			return null
+		var t_mo := Idioma.t("Modernización del Estado: %d de %d etapas.") % [int(mo["hechas"]), int(mo["total"])]  # P07-10: avance de la modernización del Estado (sus etapas están en la ficha de la Presidencia)
 		t_mo += Idioma.t(" Siguiente: %s (ficha de la Presidencia).") % Idioma.t(String(inst.reforma(String(mo["siguiente"]))["nombre"])) if String(mo["siguiente"]) != "" else Idioma.t(" Completa.")
 		var et_mo := Tema.etiqueta(t_mo, 12, Tema.TEXTO, false, 600)
 		et_mo.name = "AvanceModernizacion"
-		col.add_child(et_mo)
+		return et_mo)
 	if gobierno:
-		col.add_child(PanelDecisionesInst.crear(motor, al_cambiar, rearmar))  # §IN: reparos, ternas e informes que esperan respuesta (ritmo)
-		col.add_child(PanelQuina.crear(motor, al_cambiar, rearmar))  # §IN: la quina de la Corte Suprema (Suprema y Fiscal Nacional)
-		col.add_child(PanelSillasTC.crear(motor, al_cambiar, rearmar))  # §IN paso 2: las diez sillas del Tribunal y el decreto en revisión
-		col.add_child(PanelJefaturas.crear(motor, al_cambiar, rearmar))  # §EF punto 4: vacantes de jefes de instituciones
+		poner.call(func() -> Node: return PanelDecisionesInst.crear(motor, al_cambiar, rearmar))  # §IN: reparos, ternas e informes que esperan respuesta (ritmo)
+		poner.call(func() -> Node: return PanelQuina.crear(motor, al_cambiar, rearmar, a))  # §IN: la quina de la Corte Suprema (Suprema y Fiscal Nacional)
+		poner.call(func() -> Node: return PanelSillasTC.crear(motor, al_cambiar, rearmar))  # §IN paso 2: las diez sillas del Tribunal y el decreto en revisión
+		poner.call(func() -> Node: return PanelJefaturas.crear(motor, al_cambiar, rearmar))  # §EF punto 4: vacantes de jefes de instituciones
 	for par in PODERES:
 		var del_poder: Array = inst.catalogo.filter(func(i: Dictionary) -> bool: return String(i["poder"]) == String(par[0]))
 		if del_poder.is_empty():
 			continue
-		col.add_child(Tema.etiqueta_corta(Idioma.t(String(par[1])).to_upper(), 10, Tema.ORO, true))
+		poner.call(func() -> Node: return Tema.etiqueta_corta(Idioma.t(String(par[1])).to_upper(), 10, Tema.ORO, true))
 		for i in del_poder:
 			var id := String(i["id"])
 			var abierta: bool = String(sel["abierta"]) == id
-			var n_vig := inst.reformas_de(id).filter(func(r: Dictionary) -> bool: return bool(r["vigente"])).size()
-			var b := FilasUI.fila_boton([[_corto(Idioma.t(String(i["nombre"]))), 13, Tema.TEXTO, true], ["%s%s" % [Idioma.t(String(i["cabeza"])), "" if n_vig == 0 else " · %s" % Tema.cuantos(n_vig, Idioma.t("reforma vigente"), Idioma.t("reformas vigentes"))], 11, Tema.ORO if n_vig > 0 else Tema.TEXTO_SUAVE]], FilasUI.HONDO if not abierta else Tema.PANEL, 52.0)
-			b.set_meta("institucion", id)
-			b.pressed.connect(func() -> void:
-				sel["abierta"] = "" if abierta else id
-				rearmar.call())
-			col.add_child(b)
+			poner.call(func() -> Node:
+				var n_vig := inst.reformas_de(id).filter(func(r: Dictionary) -> bool: return bool(r["vigente"])).size()
+				var b := FilasUI.fila_boton([[_corto(Idioma.t(String(i["nombre"]))), 13, Tema.TEXTO, true], ["%s%s" % [Idioma.t(String(i["cabeza"])), "" if n_vig == 0 else " · %s" % Tema.cuantos(n_vig, Idioma.t("reforma vigente"), Idioma.t("reformas vigentes"))], 11, Tema.ORO if n_vig > 0 else Tema.TEXTO_SUAVE]], FilasUI.HONDO if not abierta else Tema.PANEL, 52.0)
+				b.set_meta("institucion", id)
+				b.pressed.connect(func() -> void:
+					sel["abierta"] = "" if abierta else id
+					rearmar.call())
+				return b)
 			if abierta:
-				col.add_child(_ficha(motor, i, al_cambiar, rearmar))
-	col.add_child(FilasUI.nota("Funciones y nombramientos: Constitución y leyes vigentes (corte 2-dic-2026). Las reformas y sus efectos son ilustrativos del juego."))
+				poner.call(func() -> Node: return _ficha(motor, i, al_cambiar, rearmar))
+	poner.call(func() -> Node: return FilasUI.nota("Funciones y nombramientos: Constitución y leyes vigentes (corte 2-dic-2026). Las reformas y sus efectos son ilustrativos del juego."))
 
 
 static func _corto(nombre: String) -> String:

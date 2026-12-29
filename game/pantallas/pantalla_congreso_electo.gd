@@ -212,8 +212,9 @@ static func _fila_region(f: Dictionary, listas: Array = LISTAS) -> VBoxContainer
 	return caja
 
 
-static func vista(motor: MotorTurno, compacto: bool = false) -> VBoxContainer:
-	## Contenido de la elección parlamentaria: cámaras por lista, mayoría y regiones tocables. Null si no hubo elección.
+static func vista(motor: MotorTurno, compacto: bool = false, a: ArmadoPorPartes = null) -> VBoxContainer:
+	## Contenido de la elección parlamentaria: cámaras por lista, mayoría y regiones tocables. Null si no hubo elección. Con `a`, cada
+	## región es una pieza del armado por partes del Congreso (FPS 29-dic-2026).
 	var r := resumen(motor)
 	if r.is_empty():
 		return null
@@ -241,7 +242,7 @@ static func vista(motor: MotorTurno, compacto: bool = false) -> VBoxContainer:
 	var lista := FilasUI.col(6)
 	lista.name = "Regiones"
 	for f in r["regiones"]:
-		lista.add_child(_fila_region(f, listas))
+		ArmadoPorPartes.en(a, lista, func() -> Node: return _fila_region(f, listas))
 	col.add_child(lista)
 	col.add_child(FilasUI.nota("Partidos ficticios o del escenario; el reparto entre listas rivales es ilustrativo."))
 	return col

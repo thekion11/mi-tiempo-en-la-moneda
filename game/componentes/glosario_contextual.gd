@@ -34,6 +34,7 @@ const TERMINOS := [
 	["royalty", "Pago de las mineras al Estado por explotar el cobre."],
 ]
 static var _hallados: Dictionary = {}  # "idioma|texto" -> términos
+const META_RAIZ := "glosario_raiz"  # en la raíz ya marcada: lo que se arme después dentro (ArmadoPorPartes) se marca al entrar
 const ZONA_TOQUE := 6.0  # holgura alrededor del término al tocarlo (px)
 const MOVIMIENTO_MAX := 12.0  # un toque que se movió más que esto es un deslizamiento, no abre nada
 
@@ -101,7 +102,11 @@ static func marcar(raiz: Node) -> int:
 	if raiz == null or not is_instance_valid(raiz):
 		return 0
 	var n := 0
-	for l: Label in raiz.find_children("*", "Label", true, false):
+	raiz.set_meta(META_RAIZ, true)
+	var etiquetas: Array = raiz.find_children("*", "Label", true, false)
+	if raiz is Label:  # una etiqueta suelta que entra después (ArmadoPorPartes)
+		etiquetas.push_front(raiz)
+	for l: Label in etiquetas:
 		if l.has_meta("glosario") or _en_boton(l) or terminos_en(Idioma.t(l.text)).is_empty():
 			continue
 		l.set_meta("glosario", true)

@@ -9,7 +9,8 @@ const ALTO_FILA := 86.0
 const MAX_INAUGURADAS := 4
 
 
-static func crear(motor: MotorTurno, al_abrir_obra: Callable = Callable(), titulo: bool = true) -> Control:
+static func crear(motor: MotorTurno, al_abrir_obra: Callable = Callable(), titulo: bool = true, a: ArmadoPorPartes = null) -> Control:
+	## Con `a`, cada obra es una pieza del armado por partes del Congreso (FPS 29-dic-2026).
 	var e := motor.estado
 	var col := FilasUI.col(8)
 	col.name = "ObrasDelEstado"
@@ -28,18 +29,20 @@ static func crear(motor: MotorTurno, al_abrir_obra: Callable = Callable(), titul
 	var lista: Array = e.obras_en_curso.duplicate()
 	lista.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return ObrasVista.avance(a) > ObrasVista.avance(b))  # la próxima en inaugurarse arriba
 	for o in lista:
-		col.add_child(fila(motor, o, al_abrir_obra))
+		ArmadoPorPartes.en(a, col, func() -> Node: return fila(motor, o, al_abrir_obra))
 	for p in LineasReales.pendientes(motor):  # Metro real impulsado: abre en su fecha (adelantada si la aceleraste), sin barra de obra
-		var lp := Tema.etiqueta(Idioma.t("%s · abre el %s") % [Idioma.t(String(p["nombre"])), Hitos.fecha_corta(String(p["apertura"]))], 12, Tema.TEXTO)
-		lp.name = "LineaReal_%s" % String(p["linea"])
-		col.add_child(lp)
+		ArmadoPorPartes.en(a, col, func() -> Node:
+			var lp := Tema.etiqueta(Idioma.t("%s · abre el %s") % [Idioma.t(String(p["nombre"])), Hitos.fecha_corta(String(p["apertura"]))], 12, Tema.TEXTO)
+			lp.name = "LineaReal_%s" % String(p["linea"])
+			return lp)
 	if hechas > 0:
 		var nombres: Array[String] = []
 		for o in e.obras_terminadas.slice(maxi(0, hechas - MAX_INAUGURADAS)):
 			nombres.push_front(NombreCompuesto.de_obra(o, e.lineas_jugador))
-		var li := Tema.etiqueta(Idioma.t("Inauguradas: %s%s") % [", ".join(nombres), Idioma.t(" y %d más") % (hechas - nombres.size()) if hechas > nombres.size() else ""], 11, Tema.TEXTO_SUAVE)
-		li.name = "ObrasInauguradas"
-		col.add_child(li)
+		ArmadoPorPartes.en(a, col, func() -> Node:
+			var li := Tema.etiqueta(Idioma.t("Inauguradas: %s%s") % [", ".join(nombres), Idioma.t(" y %d más") % (hechas - nombres.size()) if hechas > nombres.size() else ""], 11, Tema.TEXTO_SUAVE)
+			li.name = "ObrasInauguradas"
+			return li)
 	return col
 
 

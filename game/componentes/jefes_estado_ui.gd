@@ -11,8 +11,9 @@ const ANIMOS := {"contento": "Conforme con el gobierno", "molesto": "Molesto con
 const RASGOS := {"leal": "leal", "ambicioso": "ambicioso", "tecnico": "técnico", "polemico": "polémico", "conciliador": "conciliador", "filtrador": "filtrador"}
 
 
-static func crear(motor: MotorTurno) -> Control:
-	## Columna con las cifras del Estado y los jefes de institución (vacía si el elenco no trae jefes).
+static func crear(motor: MotorTurno, a: ArmadoPorPartes = null) -> Control:
+	## Columna con las cifras del Estado y los jefes de institución (vacía si el elenco no trae jefes). Con `a`, cada jefe es una
+	## pieza del armado por partes del Congreso (FPS 29-dic-2026).
 	var col := FilasUI.col(6)
 	col.name = "JefesEstado"
 	var au := motor.mod.autoridades
@@ -26,8 +27,8 @@ static func crear(motor: MotorTurno) -> Control:
 	if not jefes.is_empty():
 		col.add_child(Tema.etiqueta(Idioma.t("QUIÉN ENCABEZA CADA INSTITUCIÓN"), 10, Tema.ORO, true))
 		for j in jefes:
-			col.add_child(_fila(j))
-	col.add_child(FilasUI.nota(Idioma.t("Cifras: BCN, Servel, Ley 20.990 y Ley 20.840 (consulta 15-dic-2026). Jefes de institución: personajes ficticios")))
+			ArmadoPorPartes.en(a, col, func() -> Node: return _fila(j))
+	ArmadoPorPartes.en(a, col, func() -> Node: return FilasUI.nota(Idioma.t("Cifras: BCN, Servel, Ley 20.990 y Ley 20.840 (consulta 15-dic-2026). Jefes de institución: personajes ficticios")))
 	return col
 
 
