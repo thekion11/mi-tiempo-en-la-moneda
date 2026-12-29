@@ -5,7 +5,7 @@ extends RefCounted
 ## tramo de legado (el mismo tramo que la pantalla de fin muestra al lado), y los destinos de 3 o 4 personajes después del gobierno
 ## (tu ministro de Hacienda, quien te traicionó o te fue leal, la jefatura de la oposición y la prensa). Textos con marcas {campo} en
 ## data/desenlaces.json; umbrales en leyes.json › desenlaces › destinos y › sucesion. Determinista: las variantes se eligen con
-## Huella.fnv32 de la semilla, el periodo y el personaje.
+## Huella.fnv32 de la semilla, el periodo y el personaje. Con la reelección a la mano, un párrafo la cuenta antes del legado (repaso 29-dic).
 
 ## Finales cuyo primer párrafo ya habla de las emergencias o los escándalos: no se repiten en el párrafo de tropiezos.
 const YA_CUENTAN_TROPIEZOS := ["acusacion_en_puerta", "caida_emergencias", "sobreviviente"]
@@ -131,7 +131,8 @@ static func _juntar(res: Array[String], frases: Array[String], largo: int) -> vo
 
 
 static func parrafos(m: MotorTurno, id: String, r: Dictionary) -> Array[String]:
-	## De 3 a 5 párrafos: apertura del final, lo que hiciste, la gente y las regiones, los tropiezos (si los hubo) y el legado.
+	## De 3 a 5 párrafos: apertura del final, lo que hiciste, la gente y las regiones, los tropiezos (si los hubo) y el legado; uno más
+	## antes del legado si `r.reeleccion` trae la línea de reelección (Desenlaces.secundario).
 	var tx := _tx()
 	var v := valores(m, r)
 	var motivo := String(r["motivo"])
@@ -170,9 +171,17 @@ static func parrafos(m: MotorTurno, id: String, r: Dictionary) -> Array[String]:
 		var s := int(r["escandalos"]) > 0
 		if c or s:
 			res.append(String(tr["ambos" if c and s else ("crisis" if c else "escandalos")]).format(v))
+	if String(r.get("reeleccion", "")) != "":  # repaso 29-dic (G-G1): la reelección es una línea aparte, no el final
+		res.append(String(tx["finales"][String(r["reeleccion"])]["apertura"]).format(v))
 	var clave := "derrota" if motivo == "derrota_electoral" else ("caido" if motivo == "crisis" else String(r["tramo"]))
 	res.append(String(tx["legado"].get(clave, "")).format(v))
 	return res
+
+
+static func linea_reeleccion(m: MotorTurno, r: Dictionary) -> String:
+	## Texto de la línea de reelección del epílogo (Desenlaces.secundario), con sus marcas llenas; "" si no hay.
+	var id := String(r.get("reeleccion", ""))
+	return String(_tx()["finales"][id]["apertura"]).format(valores(m, r)) if id != "" else ""
 
 
 static func _elegir(m: MotorTurno, clave: String, pj: String) -> String:

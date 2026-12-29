@@ -57,9 +57,9 @@
       "pista": "Terminar con buen respaldo cuando la reelección está permitida."
     },
     "reeleccion_fallida": {
-      "titulo": "Quisiste quedarte y no te acompañaron",
-      "apertura": "La reelección estaba permitida, pero cerraste con {aprobacion} %: el respaldo no alcanzó para seguir.",
-      "pista": "Terminar sin el respaldo de la gente cuando la reelección está permitida."
+      "titulo": "Una reelección cuesta arriba",
+      "apertura": "La reelección está permitida y puedes volver a postular, pero cerraste con {aprobacion} %: esa campaña partirá cuesta arriba.",
+      "pista": "Terminar con poco respaldo cuando puedes ir a la reelección."
     },
     "estadista": {
       "titulo": "El mandato del estadista",
