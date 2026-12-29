@@ -89,6 +89,17 @@ func _codigo(datos: Dictionary) -> void:
 	var r := AlmacenEscenarios.importar(cod, datos)
 	_check(bool(r["ok"]) and AlmacenEscenarios.propios("importados").size() == 1, "importar un código lo deja en «Importados»")
 	_limpiar()
+	# Ítem 69: en Android el selector filtra por MIME; un .json recibido suele llegar como octet-stream o text/plain (o como .txt).
+	var fa := CompartirEscenario.filtros_abrir(true)
+	_check(fa.size() == 1 and fa[0].begins_with("*.json") and Array(fa[0].get_slice(";", 2).split(",")) == ["application/json", "text/plain", "application/octet-stream"],
+		"Android: al abrir se aceptan también text/plain y octet-stream (%s)" % str(fa))
+	_check(CompartirEscenario.filtros_abrir(false) == PackedStringArray([CompartirEscenario.FILTRO]), "escritorio: el filtro de abrir no cambia")
+	var txt := "user://escenario_recibido.txt"
+	var f := FileAccess.open(txt, FileAccess.WRITE)
+	f.store_string("Te mando mi escenario:\n" + cod + "\n")
+	f.close()
+	_check(AlmacenEscenarios.desde_texto(CompartirEscenario.leer(txt)) is Dictionary, "un .txt recibido con el código se lee como escenario")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(txt))
 
 
 func _bloques(datos: Dictionary) -> void:

@@ -103,7 +103,11 @@ static func resolver(m: MotorTurno, n: NocheMoneda, st: Dictionary, sem: int) ->
 		var r := {"s": sem, "t": t, "pj": pj, "k": k}
 		sec.append(r)
 		anotar_diario(st, {"s": sem, "sec": k, "pj": pj}, int(c["diario_max"]))
-		m.estado.registrar_accion("noche", {"accion": "secuela", "t": t, "k": k, "pj": pj}, true)
+		var acc := {"accion": "secuela", "t": t, "k": k, "pj": pj}
+		var pr_ref := String(c.get("prensa", _NADA).get(k, ""))  # las secuelas que trascienden son noticia (leyes.json › noche_moneda › prensa; HechosPrensa)
+		if pr_ref != "":
+			HechosPrensa.con_prensa(m.estado, acc, "noche", pr_ref)
+		m.estado.registrar_accion("noche", acc, true)
 	while sec.size() > 4:
 		sec.pop_front()
 

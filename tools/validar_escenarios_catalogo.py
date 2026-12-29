@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Campos de un escenario que cambian el catálogo de eventos del juego (sim/escenario_eventos.gd › EscenarioEventos; docs/ESCENARIOS.md y
 docs/EPOCAS.md): «quitar_eventos» (lista de ids del juego, sin repetir, a lo más tantos como eventos tiene el juego) y «mover_eventos»
-({id de un evento programado del juego que no se quita: día de 1 al largo de su etapa}). Mismas reglas que GDScript, para
+({id de un evento programado del juego que no se quita: día de 1 al largo de su etapa}; un evento al azar de gobierno también: su día es el
+primero en que puede salir, repaso conjunto 2, R1). Mismas reglas que GDScript, para
 tools/validar_escenarios.py (que lo importa; se separó por el límite de 450 líneas). `juego` es validar_escenarios.catalogo_juego().
 """
 from validar_escenarios_modos import dias_etapa
@@ -41,8 +42,8 @@ def mover(e: dict, leyes: dict, juego: dict, err: list) -> None:
     quitados = {x for x in q if isinstance(x, str)} if isinstance(q, list) else set()
     for k, d in m.items():
         tipo, etapa = juego["tipos"].get(k, (None, None))
-        if tipo != "programado" or k in quitados:
-            err.append(f"no se puede mover el evento «{k}»: no es un evento programado del juego o se quita")
+        if not (tipo == "programado" or (tipo == "aleatorio_semilla" and etapa == "gobierno")) or k in quitados:
+            err.append(f"no se puede mover el evento «{k}»: no es un evento programado o al azar de gobierno del juego, o se quita")
             return
         dur = dias_etapa(leyes, etapa)
         entero = isinstance(d, int) and not isinstance(d, bool) or (isinstance(d, float) and d.is_integer())
@@ -56,13 +57,14 @@ def autoprueba(validar, base: dict, args: tuple) -> list:
     leyes, juego = args[5], args[6]
     ids = sorted(juego["ids"])
     prog = sorted(i for i, (t, et) in juego["tipos"].items() if t == "programado" and et == "gobierno")
-    alea = next(i for i, (t, _et) in sorted(juego["tipos"].items()) if t != "programado")
+    alea = next(i for i, (t, _et) in sorted(juego["tipos"].items()) if t == "cadena")
+    azar = next(i for i, (t, et) in sorted(juego["tipos"].items()) if t == "aleatorio_semilla" and et == "gobierno")
     dur = dias_etapa(leyes, "gobierno")
     malos = [{"quitar_eventos": "x"}, {"quitar_eventos": ["evt_no_existe"]}, {"quitar_eventos": [ids[0], ids[0]]}, {"quitar_eventos": [3]},
              {"quitar_eventos": ids + [ids[0]]}, {"mover_eventos": []}, {"mover_eventos": {"evt_no_existe": 10}}, {"mover_eventos": {alea: 10}},
              {"mover_eventos": {"esc_x": 10}}, {"mover_eventos": {prog[0]: 0}}, {"mover_eventos": {prog[0]: dur + 1}}, {"mover_eventos": {prog[0]: 2.5}},
              {"mover_eventos": {prog[0]: "10"}}, {"mover_eventos": {prog[0]: True}}, {"mover_eventos": {prog[0]: 10}, "quitar_eventos": [prog[0]]}]
-    buenos = [{"quitar_eventos": [ids[0]]}, {"quitar_eventos": ids}, {"mover_eventos": {prog[0]: 1, prog[1]: dur}}, {"mover_eventos": {prog[0]: 10.0}}]
+    buenos = [{"quitar_eventos": [ids[0]]}, {"quitar_eventos": ids}, {"mover_eventos": {prog[0]: 1, prog[1]: dur}}, {"mover_eventos": {prog[0]: 10.0}}, {"mover_eventos": {azar: 60}}]
     fallos = []
     for c in malos:
         if not validar(dict(base, **c), *args):

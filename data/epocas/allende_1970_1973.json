@@ -922,6 +922,21 @@
      "El gobierno terminó con el golpe de Estado del 11-09-1973."
     ]
    },
+   "eleccion": {
+    "fecha": "1970-09-04",
+    "resultado": "Salvador Allende Gossens 36,2 % (1.070.334 votos); Jorge Alessandri Rodríguez 34,9 % (1.031.159); Radomiro Tomic Romero 27,8 % (821.801). Sin mayoría absoluta.",
+    "fuentes": [
+     "bcn_elec_pres_1970"
+    ],
+    "congreso_pleno": {
+     "fecha": "1970-10-24",
+     "resultado": "Salvador Allende Gossens 153 votos; Jorge Alessandri Rodríguez 35; 7 en blanco.",
+     "fuentes": [
+      "bcn_bio_allende",
+      "bcn_elec_pres_1970"
+     ]
+    }
+   },
    "fuentes": [
     "bcn_bio_allende",
     "bcn_elec_pres_1970",

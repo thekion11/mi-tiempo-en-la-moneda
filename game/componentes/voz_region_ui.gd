@@ -38,15 +38,29 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, region: String, sel: D
 	var ident := String((motor.mod.voz.datos.get("regiones", {}) as Dictionary).get(region, {}).get("identidad", ""))  # §R10: perfil escrito de la región
 	if ident != "":
 		col.add_child(Tema.etiqueta(Idioma.t(ident), 11, Tema.TEXTO, false, 600))
-	_delegado(col, motor, region, sel)
-	col.add_child(_fila(motor, v["gobernador"], "ministro"))
-	for a in v["alcaldes"]:
-		col.add_child(_fila(motor, a, "congreso"))
+	var tx: Dictionary = motor.mod.voz.datos.get("textos", {})
+	var hoy := CargoRegional.fecha(motor)
+	var con_gob := CargoRegional.gobernador_electo(tx, hoy)  # repaso 28-dic-2026: en una partida de época, sin las autoridades de hoy
+	var con_gente := CargoRegional.personas_de_hoy(tx, hoy)
+	if con_gente:
+		_delegado(col, motor, region, sel)
+	if con_gob:
+		col.add_child(_fila(motor, v["gobernador"], "ministro"))
+	else:
+		var ep := Tema.etiqueta(Idioma.t("Encabeza la región: %s (cargo de la época)") % String(v["gobernador"]["rol"]), 12, Tema.TEXTO, true)
+		ep.name = "CargoEpoca"
+		ep.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		col.add_child(ep)
+	if con_gente:
+		for a in v["alcaldes"]:
+			col.add_child(_fila(motor, a, "congreso"))
 	var coop := float(v["cooperacion"])
-	if absf(coop) >= 0.01:
+	if absf(coop) >= 0.01 and con_gente:  # antes de 1990 no hay gobernación ni delegación de hoy
 		var txt := Idioma.t("Gobernación y delegación %s tus obras aquí: %s %d %% de avance por semana") % [Idioma.t("aceleran") if coop > 0.0 else Idioma.t("frenan"), "+" if coop > 0.0 else "−", absi(roundi(coop * 100.0))]
 		col.add_child(Tema.etiqueta(txt, 11, Tema.bien() if coop > 0.0 else Tema.mal()))
-	var decl: Array = v["declaraciones"]
+	var decl: Array = []
+	if con_gente:  # 1990-2021: sin las declaraciones del gobernador de hoy; sin ninguna, tampoco el título
+		decl = v["declaraciones"] if con_gob else (v["declaraciones"] as Array).filter(func(d: Dictionary) -> bool: return not String(d.get("id", "")).begins_with("g"))
 	if not decl.is_empty():
 		col.add_child(Tema.etiqueta("Declaraciones recientes", 12, Tema.TEXTO, true))
 		for d in decl.slice(0, 3):
@@ -58,7 +72,12 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, region: String, sel: D
 				Tema.bien() if String(d["situacion"]) == "apoyo" else (Tema.mal() if String(d["situacion"]) in ["critica", "amenaza"] else Tema.TEXTO_SUAVE))
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			col.add_child(l)
-	col.add_child(FilasUI.nota(Idioma.t("Delegados, gobernadores, alcaldes y obras pedidas: personajes y cifras ficticios; capital, provincias y comunas: BCN")))
+	if not con_gente or not con_gob:
+		col.add_child(FilasUI.nota(Idioma.t("Partida de época: la ficha no muestra a las autoridades de hoy; el cargo sigue la fecha de la partida")))
+	if con_gente:
+		col.add_child(FilasUI.nota(Idioma.t("Delegados, gobernadores, alcaldes y obras pedidas: personajes y cifras ficticios; capital, provincias y comunas: BCN")))
+	else:  # antes de 1990 no aparecen esos personajes; queda la fuente de la estructura
+		col.add_child(FilasUI.nota(Idioma.t("Capital, provincias y comunas: BCN")))
 
 
 static func estructura(motor: MotorTurno, region: String) -> String:
