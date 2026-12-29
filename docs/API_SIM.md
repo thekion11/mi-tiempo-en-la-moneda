@@ -2382,14 +2382,18 @@
 - `area_def(id: String) -> Dictionary` — Datos del área ({id, nombre, ministerio, indice, logros, desfase}) o {} si no existe.
 - `nivel(area: String) -> float` — Nivel del área (su inicial si la partida aún no lo mueve).
 - `tramo(x: float) -> Dictionary` — Tramo del nivel ({desde, id, nombre}): el último cuyo «desde» no supera x.
-- `carta_jugada(carta: Dictionary, escala: float) -> void` — Una carta del área ejecutada en el gobierno sube su nivel y suma lo que costó a la caja.
+- `carta_jugada(carta: Dictionary, escala: float) -> void` — Una carta del área ejecutada en el gobierno sube su nivel (por_carta × area_peso) y suma lo que costó a la caja.
 - `decision(evt: Dictionary, op: Dictionary) -> void` — Respondiste un evento del área con una opción que pone plata: sube el nivel y cuenta como inversión.
+- `encargo(ministerio: String, escala: float) -> void` — El ministro del área hizo su encargo propio (EncargosMinistros): sube como otras_vias › encargo cartas, por la escala con que rindió.
+- `presupuesto(partidas: Dictionary, deltas: Dictionary) -> void` — Se votó la Ley de Presupuestos (EjecucionPresupuesto.aplicar_ley): cada punto sobre o bajo la base de la partida que financia al
+- `paso_ruta(paso: Dictionary) -> void` — Terminó un paso de la Hoja de ruta con campo «vitrina» ({área: cartas}): cada área sube como esas cartas.
 - `semana(ocurridos: Array = []) -> Array[Dictionary]` — Paso semanal de gobierno: olvido, presupuesto extra del ministerio, obras del área inauguradas y, cuando toca, la temporada de cada
 - `se_nota(area: String) -> bool` — ¿El área está en el tramo «Se nota» o más? Los hechos con fecha real de la vitrina salen como pantalla con decisión solo así.
 - `sin_inversion(evt: Dictionary, ocurridos: Array[Dictionary]) -> bool` — Hecho con fecha real de un área que no se nota (vitrina › sin_inversion): ocurre igual, pero llega como aviso breve sin efecto, que se
 - `es_sede() -> bool` — ¿Está el país organizando unos juegos? (ganó la sede hace menos de localia_semanas, en este gobierno).
 - `texto_hito(h: Dictionary) -> Dictionary` — Título y texto de un hito guardado (para la interfaz).
 - `vista() -> Dictionary` — Lo invertido y lo que dejó, por área, para Gestión › «Vitrina» (no escribe en la partida). {epoca, gobierno, areas: [...]}
+- `static marcar_datos(d: Dictionary, base: String) -> void` — Entrada 4: pone «area» (y en las cartas «area_peso») a las cartas y eventos de data/vitrina_areas.json que no lo traen; los eventos
 
 ## `MotorVoceria` (`sim/motor_voceria.gd`)
 

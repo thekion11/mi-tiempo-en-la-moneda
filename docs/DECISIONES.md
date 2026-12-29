@@ -2966,3 +2966,25 @@ Quinta de las cinco ideas de metro que eligió el dueño («Prepara las cinco»,
 
 **Pruebas:** `tests/test_sonidos_inauguracion.gd` (familias de `LLEGADA` existen, sonidos registrados y archivos de 0,5 a 4 s).
 
+
+## Las cartas de siempre cuentan en la vitrina (entrada 4, 29-dic-2026)
+
+Registro de la semana del 29-dic, entrada 4 (escrita el 26-dic sobre `d51de34e`; vuelta a comprobar sobre `d64a57fe`): inaugurar un estadio o financiar la ciencia no movía el nivel del área. Detalle en `docs/VITRINA.md` › «Entrada 4».
+
+- **Causa de fondo:** desde `9fa297e9` (24-dic, rendimiento) `MotorCartas._ejecutar_carta` pasaba una carta vacía a `MotorEconomia.carta_jugada` salvo en las leyes, y ahí la vitrina y el índice leen el `area`. Ninguna carta sin ley contaba, ni las doce `vit_*`. Ahora pasa la carta también si trae `area` (velocidad: +1,4 % por semana frente a main, dentro del 4 %).
+- **Marcas:** `data/vitrina_areas.json` (de `tools/marcar_areas_vitrina.py`; reglas: obras con estadio, polideportivo, velódromo o gimnasio → deporte; museo, biblioteca, centro cultural o teatro → cultura; proyectos de la materia 29 Deportes → deporte; más una lista curada y otra de exclusiones, cada una con su razón). 44 cartas (deporte 20, ciencia 3, cultura 21; 15 de peso 1 y 29 leyes de peso 0,5) y 5 eventos (`evt_min_deporte`, `evt_min_ciencia`, `evt_min_cultura`, `evt_hr_vida`, `evt_real_20260917_085`). Se aplican al cargar (`MotorVitrina.marcar_datos`), sin regenerar `cartas_reales.json` (D18). Los eventos marcados no gastan ficha del cupo (`area_lista`): ya estaban en el sorteo.
+- **Otras vías** (`vitrina › otras_vias`): encargo del ministro del área (0,25 cartas), Ley de Presupuestos (0,25 por punto de la partida que lo financia, tope ±1,5 por ley) y el paso `vid_3` de la Hoja de ruta (una carta en deporte y otra en cultura).
+- **Cifra cambiada:** `vitrina › nivel › por_carta` de 4 a 2. Con 4 y las cartas contando, el bot sin enfoque terminaba con las tres áreas en 96-100.
+- **Medición** (`tools/medir_vitrina.gd -- 20`, 19 partidas por estrategia, primer gobierno; nivel final de deporte / ciencia / cultura):
+
+| Estrategia | main: nivel | ahora: nivel | main: aprobación | ahora: aprobación | caja main → ahora | terminan |
+|---|---|---|---|---|---|---|
+| codicioso | 31 / 31 / 31 | 60 / 64 / 74 | 61,4 | 61,6 | 21,7 → 18,7 | 19 de 19 |
+| área deporte | 40 / 31 / 31 | 79 / 66 / 71 | 63,6 | 64,6 | 20,9 → 21,2 | 19 de 19 |
+| área ciencia | 31 / 40 / 30 | 61 / 81 / 72 | 62,7 | 62,4 | 21,6 → 21,8 | 19 de 19 |
+| área cultura | 30 / 32 / 40 | 60 / 65 / 89 | 62,5 | 61,2 | 20,6 → 21,5 | 19 de 19 |
+| Hoja de ruta «vida» | 31 / 31 / 31 | 66 / 64 / 76 | 60,5 | 63,5 | 21,5 → 21,4 | 19 de 19 |
+
+  Lo medido al diseñar la vitrina (24-dic, antes de `9fa297e9`) era 59-79 sin enfoque y 82-93 con enfoque. Ahora, sin enfoque: medianas 60, 62 y 71, nadie en 100 (máximo 87); con enfoque: 78-89 de mediana en el área elegida. Los índices del área al final del mandato (codicioso): actividad física +0,93 → +3,34 puntos, I+D +0,000 → +0,053 % del PIB, participación cultural +2,62 → +6,32.
+- **`test_vitrina_inversion`:** «quien no invierte» era el bot «humano» con todas sus cartas, que nunca llegaba a «Se nota» solo porque ninguna carta contaba. Ahora es el «humano» sin cartas de las tres áreas y sin poner plata en sus eventos (`BotsSistemas.sin_areas`); sigue viendo solo avisos (0 pantallas, 48 avisos). El «humano» con todas sus cartas se mide aparte («casual»: 13 pantallas y 35 avisos de 48, 12,5 agendas por mandato en promedio, mínimo 10).
+- **Huellas:** cambian las de oro de las semillas 11, 13 y 14 (`tests/oro/huellas.json`), la partida de muestra y el `ORO` de `test_prueba_oro_30_dias`, `test_prueba_oro_4_semanas` y `test_prueba_oro_completa`. Comprobado que es solo esto: con `vitrina_areas.json` fuera, el arreglo de `_ejecutar_carta` deshecho, `por_carta` 4, las otras vías en 0 y sin la clave `otros`, las cuatro huellas de `test_determinismo` y las tres pruebas de oro vuelven a dar las de main.

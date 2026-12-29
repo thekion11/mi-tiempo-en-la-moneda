@@ -51,6 +51,7 @@ static func cargar_todo(base: String = "res://data/") -> Dictionary:
 	if d["carrera_vida"] is Dictionary and d["carrera_liceo"] is Dictionary:  # §R24: los logros del liceo entran a la colección de logros de la vida
 		d["carrera_vida"]["logros"] = Array(d["carrera_vida"]["logros"]) + Array(d["carrera_liceo"]["logros"])
 	CrisisLargas.sumar(d, base)  # capítulos de las crisis largas y sus enlaces con los eventos de siempre (§C5-3)
+	MotorVitrina.marcar_datos(d, base)  # entrada 4 (29-dic-2026): cartas y eventos de siempre de deporte, ciencia y cultura (data/vitrina_areas.json)
 	d["grafo"] = leer_json(base + "geo/grafo_urbano.json")
 	d["sectra"] = leer_json(base + "sectra_planes.json")
 	var reglas_esc: Variant = leer_json(base + "escenarios/reglas.json") if FileAccess.file_exists(base + "escenarios/reglas.json") else null
@@ -79,7 +80,7 @@ const SOLO_PRESENTACION: Array[String] = ["tutorial_progresivo", "desenlaces", "
 
 
 const VERSION_HUELLA := "1"  ## Súbela al cambiar `huella` o lo que entra en ella: invalida user://huella_datos.json.
-const EXTRAS: Array[String] = ["cartas_reales.json", "cartas_curadas.json", "juego_eventos_reales.json", "geo/grafo_urbano.json", "sectra_planes.json", "campana_mazo.json", "campana_variantes.json", "debate_memoria.json", "oposicion_gobierno.json", "crisis_largas.json", "eventos_crisis.json", "indultos.json", "voz_ciudadana.json", "red_metro.json", "dias_red.json", "imprevistos_obra.json", "estaciones_identidad.json"]
+const EXTRAS: Array[String] = ["cartas_reales.json", "cartas_curadas.json", "juego_eventos_reales.json", "geo/grafo_urbano.json", "sectra_planes.json", "campana_mazo.json", "campana_variantes.json", "debate_memoria.json", "oposicion_gobierno.json", "crisis_largas.json", "eventos_crisis.json", "indultos.json", "voz_ciudadana.json", "red_metro.json", "dias_red.json", "imprevistos_obra.json", "estaciones_identidad.json", "vitrina_areas.json"]
 
 
 static func clave_archivos(base: String = "res://data/") -> String:
