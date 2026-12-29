@@ -64,6 +64,14 @@ func _reglas(datos: Dictionary) -> void:
 	# lo que rinde una inversión: Codelco se paga en pocos años; una empresa chica, no
 	var bueno := me.rinde("modernizar", "codelco")
 	var malo := me.rinde("modernizar", "polla")
+	for cap in [0.0, 0.8, 2.0]:  # lo que promete la ficha es lo que cambia el aporte, también con la curva
+		_aporte(m, cap)
+		var antes := float(me.aporte_anual()["gestion"])
+		var promete := float(me.rinde("modernizar", "codelco")["anual"])
+		var s := me.estado_de("codelco")
+		s["cap"] = me._crecer(cap, float(datos["leyes"]["empresas_estado"]["acciones"]["modernizar"]["capacidad"]))
+		m.estado.extra["empresas"]["codelco"] = s
+		_check(is_equal_approx(float(me.aporte_anual()["gestion"]) - antes, promete), "capacidad %.1f: la ficha promete %.2f y rinde %.2f" % [cap, promete, float(me.aporte_anual()["gestion"]) - antes])
 	_check(float(bueno["anios"]) < 4.0 and float(malo["anios"]) > 20.0, "rinde distinto: Codelco %.1f años, Polla %.1f" % [bueno["anios"], malo["anios"]])
 
 
@@ -73,7 +81,10 @@ func _epoca(datos: Dictionary) -> void:
 	_check(not d.is_empty(), "existe un gobierno anterior a 1990")
 	var viejo := MotorTurno.new()
 	viejo.catalogo_leyes = d["leyes"]
+	viejo.estado = EstadoSimulacion.new()
 	_check(RebajaEmpresas.new(viejo).disponibles().is_empty(), "antes de 1990 no hay estas rebajas")
+	viejo.estado.dias_carrera = 40 * 366
+	_check(not RebajaEmpresas.new(viejo).disponibles().is_empty(), "una carrera que pasa de 1990 sí las ve")
 
 
 func _pantalla(datos: Dictionary) -> void:
