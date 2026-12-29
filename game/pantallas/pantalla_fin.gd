@@ -117,7 +117,7 @@ func _ready() -> void:
 		col.add_child(Tema.etiqueta(Idioma.t(String(epi["titulo"])), 16, Tema.ORO, true))
 	if Coleccion.texto_nuevos(nuevos, String(epi.get("titulo", ""))) != "":
 		col.add_child(Tema.etiqueta(Coleccion.texto_nuevos(nuevos, String(epi.get("titulo", ""))), 12, Tema.CREMA, false, 600))
-	var umbral := float(motor.catalogo_leyes["hemiciclo"]["umbral_victoria_presidencial"]) + float(motor.mandato.nivel()["umbral_delta"])
+	var umbral := float(est.ultima_eleccion.get("umbral", UmbralEleccion.de_ronda(motor)))  # el de la vuelta que se perdió
 	var detalle := ""
 	match est.etapa:
 		"derrota_electoral" when bool(r.get("primarias", false)):  # §R13: perdiste las primarias internas de tu partido
@@ -231,10 +231,10 @@ func _ready() -> void:
 		if leyes.size() > 8:
 			lista.add_child(Tema.etiqueta(tr("y %d más.") % (leyes.size() - 8), 11, Tema.TEXTO_SUAVE))
 	if not est.lineas_jugador.is_empty() and not FinEpoca.antigua(motor):  # antes de 1990 el relato tampoco nombra el Metro (repaso del 29-dic)
-		lista.add_child(FilasUI.titulo("Líneas de Metro que creaste"))
+		lista.add_child(FilasUI.titulo("Líneas que creaste"))
 		for ln in est.lineas_jugador:
 			var v2 := FilasUI.col(1)
-			v2.add_child(Tema.etiqueta("%s · %s" % [ln["id"], Idioma.t(String(ln["nombre"]))], 12, Tema.TEXTO, false, 600))
+			v2.add_child(Tema.etiqueta("%s · %s" % [ln["id"], TextosLinea.propia(ln)], 12, Tema.TEXTO, false, 600))
 			v2.add_child(Tema.etiqueta(tr("%d estaciones · %s") % [(ln["nombres_estaciones"] as Array).size(), tr("operativa") if ln["estado"] == "operativa" else tr("en construcción al terminar el mandato")], 10, Tema.TEXTO_SUAVE))
 			lista.add_child(FilasUI.tarjeta(v2, Tema.PANEL))
 		var red := Tema.boton("Ver tus líneas y cómo crecieron", Tema.CREMA, Tema.TINTA, 14, 48)

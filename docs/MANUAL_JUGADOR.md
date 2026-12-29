@@ -33,6 +33,7 @@ Manual breve de los sistemas que ya existen en el juego. Obra de ficción y sát
 - **Eventos:** más de 200 eventos inspirados en hechos reales que exigen una decisión.
 - **Elecciones intermedias:** regionales y municipales a mitad de mandato.
 - **Comité de Planificación:** obras de transporte sobre el mapa real de Santiago, con vista 3D, variantes a comparar y cinco fases de construcción. Revisa su avance en la **Cartera de proyectos** (menú principal).
+- **Traza tu propia línea:** en el Comité o en el mapa de Gran Santiago. Elige el tipo, toca el mapa para poner estaciones y mira el análisis antes de aprobar. No hay tope de líneas: te limitan la caja, el capital político y las obras a la vez. Una línea tuya ya abierta se puede ampliar.
 
 ## Controles en Windows
 `Esc` = Atrás · `F11` o `Alt+Enter` = pantalla completa · en el día: `1`–`5` eligen carta, `←`/`→` la cambian, `Enter` la juega, `D` la delega, `Espacio` termina la semana.

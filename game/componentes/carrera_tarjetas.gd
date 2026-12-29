@@ -180,7 +180,7 @@ static func evento(p: PantallaCarrera) -> Array:
 	var id := String(v.st["pendiente"])
 	var hijos: Array = [titular("pregunta", Idioma.t("Tienes que decidir"), CarreraTextos.evento_txt(v, id, "titulo")), Tema.etiqueta(CarreraTextos.evento_txt(v, id, "texto"), 13, Tema.TEXTO)]
 	var ops: Array = v.evento(id)["opciones"]
-	var nom := CarreraEventos.nombres(v)
+	var nom := CarreraTextos.con_familia(v, CarreraEventos.nombres(v))
 	for i in range(ops.size()):
 		var lineas: Array = [[CarreraTextos.rellenar(Idioma.t(String(ops[i]["texto"])), nom), 14, Tema.TEXTO, true]]
 		var extra := _extra_opcion(v, ops[i])

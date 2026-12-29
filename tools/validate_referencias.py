@@ -15,7 +15,8 @@ def cargar_datos() -> dict:
         return json.loads((DATA / n).read_text(encoding="utf-8"))
     return {"cartas": j("cartas.json") + j("cartas_reales.json") + j("cartas_curadas.json"), "eventos": j("eventos.json") + j("juego_eventos_reales.json") + j("eventos_crisis.json"),
             "ministros": j("ministros.json"), "metas": j("metas.json"), "coalicion": j("coalicion.json"), "propuestas": j("propuestas.json"),
-            "regiones": j("regiones.json"), "fuentes": j("fuentes.json"), "leyes": j("leyes.json"), "asesores": j("asesores.json")}
+            "regiones": j("regiones.json"), "fuentes": j("fuentes.json"), "leyes": j("leyes.json"), "asesores": j("asesores.json"),
+            "carrera_liceo": j("carrera_liceo.json")}
 
 
 def _ids(lista: list, ctx: str) -> set:
@@ -47,6 +48,13 @@ def validar_referencias(d: dict) -> None:
             f = x.get("fuente")
             if f and f.split("#")[-1] not in fuentes:
                 raise ValueError(f"{tipo} {x['id']}: la fuente '{f}' no existe en fuentes.json")
+    # el liceo cita sus datos reales: preguntas de ciudadanía e historia, y la PAES
+    liceo = d["carrera_liceo"]
+    for q in liceo["preguntas"]:
+        if (q["area"] in ("ciudadania", "historia") or "fuente" in q) and q.get("fuente", "").split("#")[-1] not in fuentes:
+            raise ValueError(f"liceo {q['id']}: sin fuente en fuentes.json")
+    if not liceo["paes"].get("fuentes") or any(f.split("#")[-1] not in fuentes for f in liceo["paes"]["fuentes"]):
+        raise ValueError("liceo: la PAES cita una fuente que no existe en fuentes.json")
     # cartas
     for c in d["cartas"]:
         ab = c.get("abre_propuesta_comite")
@@ -72,6 +80,8 @@ def validar_referencias(d: dict) -> None:
         rq = e.get("requiere") or {}
         if rq.get("decision") and rq["decision"]["evento"] not in eventos:
             raise ValueError(f"evento {e['id']}: requiere una decisión de un evento inexistente '{rq['decision']['evento']}'")
+        if "rasgo" in rq and rq["rasgo"] not in d["leyes"]["personaje"]["rasgos"]:
+            raise ValueError(f"evento {e['id']}: requiere un rasgo inexistente '{rq['rasgo']}'")
         for i, op in enumerate(_opciones(e)):
             ca = op.get("cadena")
             if ca and ca["evento"] not in eventos:
@@ -236,6 +246,8 @@ def validar_numeros(d: dict) -> None:
     for r in d["regiones"]:
         if r["poblacion_miles"] <= 0:
             raise ValueError(f"región {r['id']}: población no positiva")
+        if abs(r["pob_pct"] - 100.0 * r["poblacion_miles"] / sum(x["poblacion_miles"] for x in d["regiones"])) > 0.02:
+            raise ValueError(f"region {r['id']}: pob_pct {r['pob_pct']} no calza con poblacion_miles")
     duracion = d["leyes"]["hemiciclo"]["duracion_mandato_dias"]
     for e in d["eventos"]:
         if e.get("dia_objetivo") is not None and e["dia_objetivo"] > duracion:

@@ -141,3 +141,21 @@ static func seccion_fin(partido: Dictionary, cat: Dictionary, etapa: String, reg
 	for h in epilogo(r, cat, registrar_logros(r, cat) if registrar else []):
 		col.add_child(h)
 	return FilasUI.tarjeta(CarreraHojas._margen(col), Tema.PANEL, Tema.ORO)
+
+
+static func herencia(v: CarreraVida, leyes: Dictionary) -> Array:
+	## Lo que te llevas a La Moneda además de los bonos, al inscribir la candidatura presidencial: los puntos de habilidad por tus estudios y
+	## tu trayectoria (si hay) y quién te esperará de noche (CarreraFamilia.herencia).
+	var out: Array = []
+	var n := CarreraHerencia.puntos_habilidad(v, leyes)
+	if n > 0:
+		var p := CarreraTarjetas.linea("estudios", CarreraTextos.tr_f("Por tus estudios y tu trayectoria: %s.", [Tema.cuantos(n, "punto de habilidad", "puntos de habilidad")]), 13, Tema.ORO)
+		p.name = "PuntosCarrera"
+		out.append(p)
+	var roles: Dictionary = CarreraFamilia.herencia(v)["roles"]
+	var nombres: Array = NocheFamilia.ORDEN.filter(func(r: String) -> bool: return roles.has(r)).map(func(r: String) -> String: return String(roles[r]["nombre"]))
+	if not nombres.is_empty():
+		var g := CarreraTarjetas.linea("personas", CarreraTextos.tr_f("Tu gente en La Moneda, de noche: %s.", [", ".join(nombres)]))
+		g.name = "GenteMoneda"
+		out.append(g)
+	return out

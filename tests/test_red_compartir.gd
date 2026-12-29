@@ -131,7 +131,7 @@ func _leyenda(d: Dictionary) -> void:
 	UrbanoBase.por_tramo = RedCrecimiento.con_tramo(m)
 	var ley := LeyendaMetro.new()
 	root.add_child(ley)
-	_check(ley.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text.contains("P1 con su primer tramo abierto")), "la leyenda del mapa lo dice")
+	_check(ley.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text.contains("con su primer tramo abierto: P1")), "la leyenda del mapa lo dice")
 	ley.free()
 
 

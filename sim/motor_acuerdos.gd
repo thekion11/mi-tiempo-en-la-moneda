@@ -117,6 +117,8 @@ func verificar(accion: String, id: String, cap: String = "", sin_costo_pa: bool 
 	if accion == "modernizar":
 		if not vigente(id):
 			return {"ok": false, "razon": "acuerdo_no_vigente"}
+		if SuspensionAcuerdos.suspendido(self, id):
+			return {"ok": false, "razon": "acuerdo_suspendido"}
 		if not _capitulo_valido(cap):
 			return {"ok": false, "razon": "acuerdo_invalido"}
 		if capitulos_de(id).has(cap):
@@ -217,24 +219,28 @@ func _responder(pr: Dictionary, aceptar: bool, bono: float) -> Dictionary:
 
 
 func efecto_semanal() -> Dictionary:
-	## Empuje semanal a la economía de los acuerdos nuevos y capítulos modernizados: {inversion, crecimiento}, con tope.
+	## Empuje semanal a la economía de los acuerdos nuevos y capítulos modernizados, menos los reales suspendidos: {inversion, crecimiento}, con tope.
 	var c := _cfg()
 	var peso := 0.0
 	var st := _st()
 	for id in st["vig"]:
-		peso += float(acuerdo(String(id)).get("peso", 0.0))
+		peso += 0.0 if SuspensionAcuerdos.suspendido(self, String(id)) else float(acuerdo(String(id)).get("peso", 0.0))
 	for id in st["caps"]:
-		peso += float(acuerdo(String(id)).get("peso", 0.0)) * float(c["peso_capitulo"]) * float((st["caps"][id] as Array).size())
+		peso += 0.0 if SuspensionAcuerdos.suspendido(self, String(id)) else float(acuerdo(String(id)).get("peso", 0.0)) * float(c["peso_capitulo"]) * float((st["caps"][id] as Array).size())
+	peso -= SuspensionAcuerdos.peso_suspendido(self)
 	var out := {}
 	for k in c["efecto_semanal"]:
-		out[k] = minf(peso * float(c["efecto_semanal"][k]), float(c["tope_semanal"][k]))
+		out[k] = clampf(peso * float(c["efecto_semanal"][k]), -float(c["tope_semanal"][k]), float(c["tope_semanal"][k]))
 	return out
 
 
 func amanecer() -> void:
 	## Cierra la negociación que vence (resultado y ratificación) y aplica el empuje semanal a la economía.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
-	if _cfg().is_empty() or _m.estado.etapa != "gobierno" or not _m.estado.extra.has("acuerdos"):
+	if _cfg().is_empty() or _m.estado.etapa != "gobierno":
+		return
+	SuspensionAcuerdos.semana(self)
+	if not _m.estado.extra.has("acuerdos"):
 		return
 	var st := _st_rw()
 	var neg: Dictionary = st["neg"]
@@ -267,6 +273,7 @@ func _cerrar(neg: Dictionary) -> void:
 	if ratificado:
 		if cap == "":
 			st["vig"][id] = _m.eventos.semana_abs()
+			SuspensionAcuerdos.al_firmar(self, id)
 		else:
 			var caps: Array = (st["caps"] as Dictionary).get(id, []).duplicate()
 			caps.append(cap)
@@ -283,6 +290,9 @@ func reproducir(ent: Dictionary) -> void:
 		var v := verificar(accion, String(ent["a"]), String(ent["b"]))
 		if bool(v["ok"]):
 			_iniciar(accion, String(ent["a"]), String(ent["b"]), v, 0.0)
+	elif accion == "responder" or accion == "dejar":
+		if bool(SuspensionAcuerdos.verificar(self, accion, String(ent["a"]), String(ent["b"]))["ok"]):
+			SuspensionAcuerdos.aplicar(self, accion, String(ent["a"]), String(ent["b"]))
 	elif accion == "aceptar" or accion == "rechazar":
 		var pr := propuesta()
 		if not pr.is_empty() and String(pr["id"]) == String(ent["a"]):

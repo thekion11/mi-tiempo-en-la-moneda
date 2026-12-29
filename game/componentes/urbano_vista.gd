@@ -84,7 +84,7 @@ func _dibujar_base(con_metro: bool, escala_linea: float, suave: float, radio: in
 		_cache = UrbanoCache.new()
 		add_child(_cache)
 	var s := clampf(get_viewport().get_final_transform().get_scale().x, 1.0, 4.0)  # escala real de la pantalla
-	var clave := "%s|%.3f|%.3f|%.4f|%.1f,%.1f|%s|%d|%s|%.2f" % [con_metro, escala_linea, suave, zoom, pan.x, pan.y, str(UrbanoBase.ocultas.keys()), hash(UrbanoBase.propias), UrbanoBase.fecha_iso, s]
+	var clave := "%s|%.3f|%.3f|%.4f|%.1f,%.1f|%s|%d|%s|%d|%.2f" % [con_metro, escala_linea, suave, zoom, pan.x, pan.y, str(UrbanoBase.ocultas.keys()), hash(UrbanoBase.propias), UrbanoBase.fecha_iso, UrbanoBase.aperturas.hash(), s]
 	var tam := size
 	var p := pan
 	var z := zoom

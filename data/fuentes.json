@@ -28,15 +28,6 @@
     "es_ilustrativa": true
   },
   {
-    "id": "ine_censo_2017",
-    "institucion": "Instituto Nacional de Estadísticas (INE)",
-    "titulo": "Censo 2017 - Población por región (cifras redondeadas, a verificar)",
-    "url": "https://www.ine.gob.cl/",
-    "fecha_corte": "2017-04-19",
-    "vigencia_dias": 36500,
-    "es_ilustrativa": true
-  },
-  {
     "id": "ficticio_2026",
     "institucion": "Diseño del juego",
     "titulo": "Contenido inventado para el juego (no representa hechos reales)",
@@ -1488,11 +1479,12 @@
   {
     "id": "ine_censo_2024",
     "institucion": "Instituto Nacional de Estadísticas (INE)",
-    "titulo": "Censo de Población y Vivienda 2024: primeros resultados (18.480.432 personas censadas)",
+    "titulo": "Censo de Población y Vivienda 2024: población censada por región (18.480.432 personas)",
     "url": "https://censo2024.ine.gob.cl/",
     "fecha_corte": "2025-03-27",
     "vigencia_dias": 3650,
-    "es_ilustrativa": false
+    "es_ilustrativa": false,
+    "nota": "Nueve regiones (Metropolitana, Valparaíso, Biobío, Los Ríos, Tarapacá, Atacama, Arica y Parinacota, Magallanes y Aysén) contrastadas con la prensa del 27-mar-2025; las otras siete, con la tabla «Población censada por regiones» de la presentación de resultados nacionales (copia en musicaynoticias.cl). Las 16 suman exactamente el total oficial. No se encontró la tabla regional en ine.gob.cl."
   },
   {
     "id": "ley_21830_ingreso_minimo",
@@ -1722,8 +1714,8 @@
   {"id": "cij_silala_2022", "institucion": "Corte Internacional de Justicia", "titulo": "Disputa sobre el estatus y uso de las aguas del Silala (Chile c. Bolivia), sentencia del 1-dic-2022: las partes coinciden en que el Silala es un curso de agua internacional regido por el derecho consuetudinario; contexto del tratado ficticio de aguas compartidas", "url": "https://api.icj-cij.org/sites/default/files/case-related/162/162-20221201-SUM-01-00-EN.pdf", "fecha_corte": "2026-12-15", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-15"},
   {"id": "cpr_art128_129_plebiscito", "institucion": "Biblioteca del Congreso Nacional (BCN Ley Chile)", "titulo": "Constitución Política, Art. 128 (veto e insistencia por dos tercios en una reforma: el Presidente promulga salvo que consulte a la ciudadanía mediante plebiscito), Art. 129 (convocatoria dentro de 30 días, votación 120 días después del decreto o el domingo siguiente; el Tribunal Calificador comunica el resultado y se promulga en 5 días) y Art. 15 (voto obligatorio en plebiscitos; solo las votaciones que la Constitución prevé). Leído en Ley Chile el 15-dic-2026", "url": "https://www.bcn.cl/leychile/navegar?idNorma=242302&idParte=10350029", "fecha_corte": "2026-12-15", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-15"},
   {"id": "loc_18700_art1_plebiscitos", "institucion": "Biblioteca del Congreso Nacional (BCN Ley Chile)", "titulo": "DFL 2 (2017), texto refundido de la Ley 18.700 Orgánica Constitucional sobre Votaciones Populares y Escrutinios, art. 1: regula la preparación, realización, escrutinio y calificación de los plebiscitos. Leído en Ley Chile el 15-dic-2026; la campaña, las encuestas y los efectos del juego son ilustrativos", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1108229", "fecha_corte": "2026-12-15", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-15"},
-  {"id": "ley_18695_concejal_alcalde", "institucion": "Biblioteca del Congreso Nacional (Ley Chile), texto leído en iura.cl", "titulo": "DFL 1 (2006), texto refundido de la Ley 18.695 Orgánica Constitucional de Municipalidades: art. 57 (alcalde: sufragio universal, cuatro años, enseñanza media) y art. 73 (concejal: ciudadano, enseñanza media, dos años de residencia en la región, situación militar al día). Leído el 22-dic-2026 (modo carrera, §R15). Leído en iura.cl, que reproduce Ley Chile; falta contrastarlo en bcn.cl", "url": "https://www.bcn.cl/leychile/navegar?idNorma=251693", "fecha_corte": "2026-12-22", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": false},
-  {"id": "ley_19175_gore_core", "institucion": "Biblioteca del Congreso Nacional (Ley Chile), texto leído en iura.cl", "titulo": "DFL 1 (2005), texto refundido de la Ley 19.175 sobre Gobierno y Administración Regional: art. 23 bis (gobernador regional) y art. 31 (consejero regional): ciudadano con derecho a sufragio, enseñanza media y dos años de residencia en la región. Leído el 22-dic-2026 (§R15). Leído en iura.cl, que reproduce Ley Chile; falta contrastarlo en bcn.cl", "url": "https://www.bcn.cl/leychile/navegar?idLey=19175", "fecha_corte": "2026-12-22", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": false},
+  {"id": "ley_18695_concejal_alcalde", "institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "DFL 1 (2006), texto refundido de la Ley 18.695 Orgánica Constitucional de Municipalidades: art. 57 (alcalde: sufragio universal, cuatro años, enseñanza media) y art. 73 (concejal: ciudadano, enseñanza media, dos años de residencia en la región, situación militar al día). Leído el 22-dic-2026 (modo carrera, §R15). Leído en iura.cl, que reproduce Ley Chile; falta contrastarlo en bcn.cl", "url": "https://www.bcn.cl/leychile/navegar?idNorma=251693", "fecha_corte": "2026-12-22", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": false},
+  {"id": "ley_19175_gore_core", "institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "DFL 1 (2005), texto refundido de la Ley 19.175 sobre Gobierno y Administración Regional: art. 23 bis (gobernador regional) y art. 31 (consejero regional): ciudadano con derecho a sufragio, enseñanza media y dos años de residencia en la región. Leído el 22-dic-2026 (§R15). Leído en iura.cl, que reproduce Ley Chile; falta contrastarlo en bcn.cl", "url": "https://www.bcn.cl/leychile/navegar?idLey=19175", "fecha_corte": "2026-12-22", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": false},
   {"id": "ley_21238_reeleccion", "institucion": "Biblioteca del Congreso Nacional (Ley Chile); resumen en Emol (3-jul-2020) y Cámara de Diputadas y Diputados", "titulo": "Ley 21.238 (2020): límite a la reelección: diputados hasta dos periodos sucesivos más, senadores uno, alcaldes y concejales hasta dos periodos sucesivos más. Contrastar con el texto vigente (§R15)", "url": "https://www.bcn.cl/leychile/navegar?idLey=21238", "fecha_corte": "2026-12-22", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": false},
   {"id": "ley_21091_gratuidad", "institucion": "Ley 21.091 sobre Educación Superior; resumen de la Unidad de Financiamiento Estudiantil de la Universidad del Bío-Bío (mayo de 2026)", "titulo": "Gratuidad: estudiantes de hogares del 60 % de menores ingresos del país, en instituciones adscritas, por la duración nominal de la carrera (§R15)", "url": "https://ufe.ubiobio.cl/wp-content/uploads/2026/05/Gratuidad.pdf", "fecha_corte": "2026-12-22", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": false},
   {"id": "cpr_art57_inhabilidades", "institucion": "Constitución Política de la República, art. 57 (Biblioteca del Congreso Nacional, Ley Chile)", "titulo": "Art. 57: no pueden ser candidatos a diputado ni a senador, entre otros, los gobernadores regionales, alcaldes, consejeros regionales y concejales; la inhabilidad alcanza a quien tuvo el cargo dentro del año anterior a la elección (modo carrera, §R15). Por contrastar con el texto vigente: bcn.cl no estuvo al alcance del agente el 22-dic-2026", "url": "https://www.bcn.cl/leychile/navegar?idNorma=242302", "fecha_corte": "2026-12-22", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": false},
@@ -2164,6 +2156,15 @@
     "es_ilustrativa": false,
     "fecha_consulta": "2026-12-24"
   },
+  {"id": "metro_memoria_2024", "institucion": "Metro S.A.", "titulo": "Resumen de la Memoria Integrada 2024: 640 millones de viajes, 149 km y 143 estaciones", "url": "https://www.metro.cl/documentos/resumen_memoria_integrada_metro_2024.pdf", "fecha_corte": "2024-12-31", "vigencia_dias": 730, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-27"},
+  {"id": "l7_inversion_2022", "institucion": "24 Horas (TVN), inicio de obras de la Línea 7", "titulo": "Línea 7: US$2.528 millones, 26 km, 19 estaciones y seis años de construcción", "url": "https://www.24horas.cl/nacional/unira-siete-comunas-de-la-rm-presidente-pinera-da-inicio-a-obras-de-la-linea-7-del-metro-5189914", "fecha_corte": "2022-02-24", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-27"},
+  {"id": "metro_plan_9300_2025", "institucion": "Diario Financiero", "titulo": "Metro contempla invertir US$9.300 millones: Línea 9, US$2.733 millones y 27 km; Línea 7, US$2.700 millones y 26 km", "url": "https://www.df.cl/empresas/industria/metro-contempla-invertir-us-9-300-millones-en-tres-nuevas-lineas-y", "fecha_corte": "2025-05-22", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-27"},
+  {"id": "estaciones_costo_2019", "institucion": "Radio Pauta (Louis de Grange, entonces presidente de Metro)", "titulo": "Una estación puede costar US$20 millones y una de combinación US$40 a 50 millones", "url": "https://www.pauta.cl/actualidad/2019/04/04/las-lineas-y-los-costos-del-metro-de-santiago-en-voz-de-de-grange.html", "fecha_corte": "2019-04-04", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-27"},
+  {"id": "tren_melipilla_2025", "institucion": "CNN Chile", "titulo": "Tren Alameda–Melipilla: más de US$1.900 millones, 61 km y 11 estaciones", "url": "https://www.cnnchile.com/pais/comienzan-obras-tren-alameda-melipilla_20251112/", "fecha_corte": "2025-11-12", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-27"},
+  {"id": "tranvia_las_condes_2018", "institucion": "Diario Financiero", "titulo": "Tranvía de Las Condes (proyecto no construido): US$250 millones, unos 8,8 km y 11 estaciones", "url": "https://www.df.cl/empresas/infraestructura-inmobiliaria/no-estaba-muerto-el-nuevo-aire-del-tranvia-de-las-condes", "fecha_corte": "2018-07-13", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-27"},
+  {"id": "corredores_costo_2017", "institucion": "Diario Financiero, columna de Carlos Cruz", "titulo": "Corredores de transporte público de Santiago: unos US$8,8 millones por km, más expropiaciones", "url": "https://www.df.cl/opinion/columnistas/corredores-pieza-clave-en-mejora-del-transporte-publico", "fecha_corte": "2017-10-30", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-27"},
+  {"id": "censo_2024_comunas_rm", "institucion": "Portal Innova, tabla del Censo 2024 (INE)", "titulo": "Población censada por comuna de la Región Metropolitana, Censo 2024", "url": "https://portalinnova.cl/cuantas-personas-viven-en-tu-comuna-censo-2024/", "fecha_corte": "2025-03-27", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": false, "fecha_consulta": "2026-12-27"},
+  {"id": "bcn_comunas_vectorial", "institucion": "Biblioteca del Congreso Nacional, mapas vectoriales (copia en GeoJSON: github.com/caracena/chile-geojson)", "titulo": "Límites de las comunas de la Región Metropolitana, usados para repartir la población por zonas", "url": "https://www.bcn.cl/siit/mapas_vectoriales", "fecha_corte": "2026-12-27", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": false, "fecha_consulta": "2026-12-27"},
   {
     "id": "ley_17288",
     "institucion": "Biblioteca del Congreso Nacional (BCN Ley Chile), texto leído en iura.cl",
@@ -2173,6 +2174,66 @@
     "vigencia_dias": 730,
     "es_ilustrativa": false,
     "fecha_consulta": "2026-12-26"
+  },
+  {
+    "id": "marea_roja_loslagos_2016",
+    "institucion": "Ministerio de Salud",
+    "titulo": "Ministerio de Salud decreta Alerta Sanitaria por Marea Roja en la Región de Los Lagos (21-abr-2016): cierre preventivo del borde costero oceánico",
+    "url": "https://www.minsal.cl/?p=8197",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-29"
+  },
+  {
+    "id": "huachipato_plan_2024",
+    "institucion": "Ministerio de Economía, Fomento y Turismo",
+    "titulo": "Plan de Fortalecimiento Industrial del Biobío (septiembre de 2024): 32 medidas tras el cierre de la siderúrgica de Huachipato",
+    "url": "https://economia.gob.cl/wp-content/uploads/2024/09/resumen-plan-de-fortalecimiento-industrial-del-biobio.pdf",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-29"
+  },
+  {
+    "id": "chacalluta_corredor_2023",
+    "institucion": "24 Horas (TVN)",
+    "titulo": "Gobierno se abre a corredor humanitario en frontera con Perú (28-abr-2023): personas varadas junto al Paso Fronterizo Chacalluta",
+    "url": "https://www.24horas.cl/regiones/zona-norte/arica/gobierno-se-abre-a-corredor-humanitario-en-frontera-con-peru",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-29"
+  },
+  {
+    "id": "aluvion_atacama_2015",
+    "institucion": "Ministerio de Vivienda y Urbanismo",
+    "titulo": "Aluvión Antofagasta - Atacama 2015: plan de reconstrucción 2015-2020, viviendas en zonas seguras e instrumentos de planificación actualizados",
+    "url": "https://www.minvu.gob.cl/reconstruccion/aluvion-antofagasta-atacama-2015/",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-29"
+  },
+  {
+    "id": "heladas_ohiggins_2013",
+    "institucion": "Cooperativa.cl",
+    "titulo": "Minagri decretó emergencia agrícola para la Región de O'Higgins (3-oct-2013) por las heladas",
+    "url": "https://cooperativa.cl/noticias/economia/sectores-productivos/agricultura/minagri-decreto-emergencia-agricola-para-la-region-de-o-higg/2013-10-03/113430.html",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-29"
+  },
+  {
+    "id": "emergencia_ambiental_rm_2015",
+    "institucion": "Seremi del Medio Ambiente de la Región Metropolitana",
+    "titulo": "Informe final para la gestión de episodios críticos de contaminación atmosférica, período 2015: una emergencia por MP2,5 el 22-jun-2015",
+    "url": "https://mma.gob.cl/wp-content/uploads/2015/12/INFORME-_GEC_Fin-2015_EFA_21-12-2015.pdf",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-29"
   },
   {
     "id": "ley18415_1985_excepcion",
@@ -2416,5 +2477,104 @@
     "verificado_contra_texto": false,
     "fecha_consulta": "2026-12-27",
     "nota": "Leído solo el resumen de la búsqueda; la fecha de asunción (14-jul-2021) también figura en es.wikipedia.org/wiki/Gobernador_regional_de_Chile."
+  },
+  {
+    "id": "mc_sufragio_mujeres_1949",
+    "institucion": "Memoria Chilena, Biblioteca Nacional de Chile",
+    "titulo": "El sufragio de las mujeres en Chile (1865-1952): Ley 9.292 del 8 de enero de 1949 y primera votación presidencial en 1952",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-686839.html",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-29"
+  },
+  {
+    "id": "mc_nacionalizacion_cobre_1971",
+    "institucion": "Memoria Chilena, Biblioteca Nacional de Chile",
+    "titulo": "La nacionalización de la gran minería del cobre (1964-1971): el Congreso aprobó la reforma constitucional el 11 de julio de 1971 (Ley 17.450)",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-3622.html",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-29"
+  },
+  {
+    "id": "mc_constitucion_1925",
+    "institucion": "Memoria Chilena, Biblioteca Nacional de Chile",
+    "titulo": "Constitución de 1925: separó la Iglesia del Estado",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-96990.html",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-29"
+  },
+  {
+    "id": "mc_plebiscito_1988",
+    "institucion": "Memoria Chilena, Biblioteca Nacional de Chile",
+    "titulo": "Plebiscito de 1988: aprobar o rechazar un nuevo período presidencial (1989-1997) para el candidato propuesto; ganó el No con 54,7 %",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-92412.html",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-29"
+  },
+  {
+    "id": "mc_gabriela_mistral",
+    "institucion": "Memoria Chilena, Biblioteca Nacional de Chile",
+    "titulo": "Gabriela Mistral (1889-1957): Premio Nobel de Literatura en 1945, el primero para las letras latinoamericanas",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-3429.html",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-29"
+  },
+  {
+    "id": "csn_preguntas_frecuentes",
+    "institucion": "Centro Sismológico Nacional, Universidad de Chile",
+    "titulo": "Preguntas frecuentes: la placa de Nazca se desliza por debajo de la placa Sudamericana",
+    "url": "https://www.csn.uchile.cl/sismologia/preguntas-frecuentes/",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-29"
+  },
+  {
+    "id": "mineduc_paes_2027",
+    "institucion": "Subsecretaría de Educación Superior, Ministerio de Educación",
+    "titulo": "Instrumentos de acceso, especificaciones y procedimientos, admisión 2027: escala de 100 a 1.000; obligatorias Competencia Lectora y Matemática 1; electivas Ciencias o Historia",
+    "url": "https://acceso.mineduc.cl/wp-content/uploads/2026/03/INSTRUMENTOS-ACCESO-MARZO-2027.pdf",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-29"
+  },
+  {
+    "id": "demre_oferta_2027",
+    "institucion": "DEMRE, Universidad de Chile",
+    "titulo": "Oferta definitiva de carreras, admisión 2027: promedio mínimo de 458 puntos entre las pruebas obligatorias, o estar en el 10 % superior de notas",
+    "url": "https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-29"
+  },
+  {
+    "id": "bcn_region_nuble_2018",
+    "institucion": "Biblioteca del Congreso Nacional",
+    "titulo": "Creación de la XVI Región de Ñuble: ley publicada el 5 de septiembre de 2017, vigente un año después",
+    "url": "https://www.bcn.cl/siit/actualidad-territorial/nueva-region-de-nuble",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-29"
   }
 ]
