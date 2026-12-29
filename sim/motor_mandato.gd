@@ -357,9 +357,7 @@ func resolver_eleccion() -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## 1ª vuelta: gana quien supera el umbral; si no, pasa a la 2ª vuelta (semanas_balotaje más de campaña) con el piso configurado.
 	var h: Dictionary = _m.catalogo_leyes["hemiciclo"]
-	var umbral := float(h["umbral_victoria_presidencial"]) + float(nivel()["umbral_delta"])
-	if _m.estado.ronda_electoral == 2:  # segunda vuelta: mayoría simple entre dos (revisión 16-dic, C1)
-		umbral = float(h.get("umbral_victoria_balotaje", umbral))
+	var umbral := UmbralEleccion.de(_m)  # segunda vuelta: mayoría simple entre dos (revisión 16-dic, C1)
 	if not _m.estado.eleccion_pendiente(int(h["semanas_campana"])):  # solo se vota cuando la campaña terminó (nada se registra ni cambia)
 		return {"ok": false, "electo": false, "balotaje": false, "ronda": _m.estado.ronda_electoral, "voto_final": 0.0, "umbral": umbral}
 	var ruido := float(_m.catalogo_leyes["campana"]["ruido_eleccion"])

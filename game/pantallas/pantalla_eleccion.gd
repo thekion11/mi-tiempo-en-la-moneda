@@ -132,7 +132,7 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 	var cuerpo := FilasUI.col(8)  # todo lo que sigue al veredicto se desplaza: con letra ×1,5 en 360×640 no cabe entero
 	(v if dos_col else cuerpo).add_child(FilasUI.tarjeta(tarjeta))
 	if res["balotaje"]:
-		var av := Tema.etiqueta(Idioma.t("Aviso: no llegaste al umbral, pero superaste el piso. Tienes %d semanas más de campaña para subir tu aprobación; en la segunda vuelta necesitas %.0f %%.") % [int(h["semanas_balotaje"]), umbral], 12, Tema.TINTA, false, 600)
+		var av := Tema.etiqueta(Idioma.t("Aviso: no llegaste al umbral, pero superaste el piso. Tienes %d semanas más de campaña para subir tu aprobación; en la segunda vuelta necesitas %.0f %%.") % [int(h["semanas_balotaje"]), UmbralEleccion.de(motor, 2)], 12, Tema.TINTA, false, 600)
 		cuerpo.add_child(FilasUI.tarjeta(av, Tema.ORO))
 	elif not res["electo"] and ronda == 2:  # en primera vuelta el porqué ya dice el piso y el umbral en una sola frase (§R9)
 		cuerpo.add_child(Tema.etiqueta(Idioma.t("La aprobación quedó bajo %.0f %%.") % umbral, 12, FilasUI.ROJO_TEXTO, false, 600))

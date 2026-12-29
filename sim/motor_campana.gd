@@ -57,7 +57,7 @@ func momento() -> Dictionary:
 	var intencion := e.ind("aprobacion")
 	if not e.encuestas.is_empty() and String(e.encuestas.back()["etapa"]) == e.etapa:
 		intencion = float(e.encuestas.back()["intencion"])
-	var umbral := float(_m.catalogo_leyes["hemiciclo"]["umbral_victoria_presidencial"]) + float(_m.mandato.nivel()["umbral_delta"])
+	var umbral := UmbralEleccion.de(_m)
 	var sit := "detras" if intencion < umbral else "adelante"
 	var mult: Dictionary = (cfg[sit] as Dictionary).duplicate()
 	var cb: Dictionary = cfg["cohesion_baja"]

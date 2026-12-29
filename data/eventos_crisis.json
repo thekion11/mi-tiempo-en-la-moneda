@@ -1981,7 +1981,7 @@
    {
     "si": {
      "decision": {
-      "evento": "evt_cad_inc_culpa",
+      "evento": "evt_cad_inc_volver",
       "idx": 2
      }
     },
@@ -1990,11 +1990,11 @@
    {
     "si": {
      "decision": {
-      "evento": "evt_cad_inc_volver",
+      "evento": "evt_cad_inc_culpa",
       "idx": 2
      }
     },
-    "evento": "evt_cad_inc_repite"
+    "evento": "evt_cad_inc_libre"
    }
   ]
  },
@@ -2044,6 +2044,65 @@
    },
    {
     "texto": "Culpar a los municipios por los permisos",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -3
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "evt_cad_inc_libre",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Vuelve a arder el mismo cerro",
+  "descripcion": "El caso sigue en tribunales y nadie ha respondido. El fuego partió a metros de donde empezó el anterior.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "familia": "naturaleza",
+  "opciones": [
+   {
+    "texto": "Asumir la responsabilidad y rehacer el plan",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     },
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Cambiar a quien dirige las emergencias",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     },
+     {
+      "ind": "capital",
+      "delta": -2
+     }
+    ]
+   },
+   {
+    "texto": "Decir que le toca a la justicia",
     "efectos": [
      {
       "ind": "aprobacion",
