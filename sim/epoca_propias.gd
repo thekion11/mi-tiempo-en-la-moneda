@@ -10,7 +10,8 @@ extends RefCounted
 ##   comparten: el k-ésimo de n en lo + (2k + 1) × largo / (2n)) y corridos una semana, sin salir de ella, si caen en la semana de un hecho
 ##   del gobierno o de otro evento; el que no cabe en su ventana queda fuera, nunca se coloca igual. Hasta reglas.json › max_eventos contando
 ##   los hechos; se colocan primero los de fecha fija y las decisiones de la mecánica del gobierno, y después los de ventana más corta. Una entrada con «fecha» (AAAA-MM-DD; ronda 2) va
-##   en su día si cae dentro de la ventana. Días comprimidos como los hechos (EpocaEventos.eventos).
+##   en su día si cae dentro de la ventana. Días comprimidos como los hechos (EpocaEventos.eventos). Una con «salvo_hechos» (ids de
+##   hechos reales; R1-épocas #317) no se suma a un gobierno que ya trae alguno de esos hechos.
 ## Ventana (repaso conjunto 2, R1 · C-G1, C-G2, D-G1, E1, E3; 29-dic-2026): el cruce del rango «desde»/«hasta» de la entrada (un año entero
 ## = su 1 de enero o su 31 de diciembre; o una fecha AAAA-MM-DD) con el período real del gobierno, [desde, hasta): el día del relevo es del
 ## gobierno que entra (1973-09-11 es de la Junta, no de Allende). No se alarga con el fin constitucional: un gobierno que evita su final
@@ -84,11 +85,14 @@ static func eventos(datos: Dictionary, cfg: Dictionary, g: Dictionary, inicio: S
 		if (mc["gobiernos"] as Array).has(String(g.get("id", ""))):
 			for dx in (mc["medidor"] as Dictionary).get("decisiones", []):
 				decide[String(dx["evento"]).trim_prefix(PREFIJO_EVENTO)] = true
+	var propios := {}  # ids de los hechos reales del gobierno: un evento con «salvo_hechos» no va junto al mismo suceso (R1-épocas #317)
+	for ev in g.get("eventos", []):
+		propios[String((ev as Dictionary).get("id", ""))] = true
 	for i in range(lista.size()):
 		var x: Dictionary = lista[i]
 		var v := ventana(x, g, ce)
-		if v.is_empty():
-			continue
+		if v.is_empty() or (x.get("salvo_hechos", []) as Array).any(func(hh: Variant) -> bool: return propios.has(String(hh))):
+			continue  # el terremoto genérico no se suma al de Valparaíso (1906), Chillán (1939) o Valdivia (1960)
 		var lo := _dia(int(v[0]), d0, dur, dur_gob)
 		var hi := _dia(int(v[1]), d0, dur, dur_gob)
 		var dia := 0

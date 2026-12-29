@@ -10,7 +10,7 @@ período real, [desde, hasta), toca ese rango (`toca`, = EpocaPropias.ventana): 
 
 Revisión: cada carta y cada evento debe pasar el validador de escenarios (tools/validar_escenarios.py: el mismo formato y las mismas
 cotas que GDScript) dentro de un escenario de prueba; años enteros o fechas AAAA-MM-DD de 1541 a 2030 con desde ≤ hasta; «gobiernos» o
-«no_gobiernos» (no los dos) con gobiernos que existen, sin repetir; ids únicos; dato real y fuente en
+«no_gobiernos» (no los dos) con gobiernos que existen, sin repetir; «salvo_hechos» solo en eventos, con hechos que existen; ids únicos; dato real y fuente en
 cada carta y fuente en cada evento; sin enlaces. Balance de las épocas (revisión de PR #262; las cotas del validador son de seguridad y
 quedan por encima): la aprobación que suma una carta propia no pasa de los topes de abajo, porque en los mazos chicos de las épocas cada
 carta vuelve decenas de veces por mandato (el bot experto llegaba a 80-87 en 1541 y 91-96 en 1831, frente a 69-80 en una partida normal);
@@ -100,9 +100,31 @@ def _fecha_gob(f: str, ce: dict) -> str:
     return f"{f}-{int(ce.get('mes_mitad_anio', 1)):02d}-{int(ce.get('dia_mitad_anio', 1)):02d}"
 
 
-def toca(x: dict, gid: str, desde: str, hasta: str, ce: dict) -> bool:
-    """¿La entrada vale para el gobierno `gid` de [desde, hasta)? (= EpocaPropias.ventana no vacía)."""
+_HECHOS: dict = {}
+
+
+def hechos_por_gobierno() -> dict:
+    """Ids de los hechos reales de cada gobierno (data/epocas/<época>.json › gobiernos[].eventos), para «salvo_hechos»."""
+    if _HECHOS:
+        return _HECHOS
+    for f in sorted((ve.DATA / "epocas").glob("*.json")):
+        for g in leer(f).get("gobiernos", []):
+            if isinstance(g, dict) and "id" in g:
+                _HECHOS[str(g["id"])] = {str(e.get("id")) for e in g.get("eventos", []) if isinstance(e, dict)}
+    return _HECHOS
+
+
+def hechos() -> set:
+    """Ids de todos los hechos reales de los gobiernos, para revisar «salvo_hechos»."""
+    return set().union(*hechos_por_gobierno().values())
+
+
+def toca(x: dict, gid: str, desde: str, hasta: str, ce: dict, propios: set | None = None) -> bool:
+    """¿La entrada vale para el gobierno `gid` de [desde, hasta)? (= EpocaPropias.ventana no vacía). Con `propios` (ids de los hechos
+    reales del gobierno), un evento con «salvo_hechos» que nombra alguno no vale (R1-épocas #317, como EpocaPropias.eventos)."""
     if ("gobiernos" in x and gid not in x["gobiernos"]) or gid in x.get("no_gobiernos", []):
+        return False
+    if propios is not None and any(h in propios for h in x.get("salvo_hechos", [])):
         return False
     g0, g1 = _fecha_gob(desde, ce), _fecha_gob(hasta, ce)
     ultimo = max(g0, (date.fromisoformat(g1) - timedelta(days=1)).isoformat())
@@ -161,11 +183,15 @@ def revisar(cartas: dict, eventos: dict, ctx: tuple) -> list:
         vistos: set = set()
         for i, x in enumerate(doc[nombre]):
             donde = f"{nombre}[{i}]"
-            if not isinstance(x, dict) or not {"desde", "hasta", clave} <= set(x) <= {"desde", "hasta", clave, "fecha", "gobiernos", "no_gobiernos"} \
+            if not isinstance(x, dict) or not {"desde", "hasta", clave} <= set(x) <= {"desde", "hasta", clave, "fecha", "gobiernos", "no_gobiernos", "salvo_hechos"} \
                     or not isinstance(x.get(clave), dict) or not (_limite_ok(x.get("desde")) and _limite_ok(x.get("hasta"))) \
                     or ("fecha" in x and (clave != "evento" or not em._fecha(x["fecha"]) or not limite(x["desde"], False) <= x["fecha"] <= limite(x["hasta"], True))):
-                err.append(f"{donde}: cada entrada lleva «desde», «hasta», «{clave}», quizá «gobiernos» o «no_gobiernos» y, si es un evento, una «fecha» AAAA-MM-DD dentro del rango")
+                err.append(f"{donde}: cada entrada lleva «desde», «hasta», «{clave}», quizá «gobiernos» o «no_gobiernos» y, si es un evento, una «fecha» AAAA-MM-DD dentro del rango y «salvo_hechos»")
                 continue
+            if "salvo_hechos" in x:  # R1-épocas #317: hechos reales que ya son el mismo suceso (EpocaPropias no suma el evento a su gobierno)
+                sh = x["salvo_hechos"]
+                if clave != "evento" or not isinstance(sh, list) or not sh or len(set(map(str, sh))) != len(sh) or not all(isinstance(h, str) and h in hechos() for h in sh):
+                    err.append(f"{donde}: «salvo_hechos» es solo de eventos: una lista sin repetir de ids de hechos de data/epocas (gobiernos[].eventos)")
             _rango(x, donde, err, gobs)
             c = x[clave]
             cid = c.get("id")
@@ -225,6 +251,8 @@ def autoprueba(ctx: tuple) -> list:
         "evento con delta grande": (None, {"eventos": [dict(e0, evento=dict(e0["evento"], opciones=[{"texto": "a", "efectos": [{"ind": "capital", "delta": 20}]}]))]}),
         "entrada con clave desconocida": (None, {"eventos": [dict(e0, otra=1)]}),
         "evento con fecha fuera de su rango": (None, {"eventos": [dict(e0, fecha="2001-01-01")]}),
+        "salvo_hechos con un hecho que no existe": (None, {"eventos": [dict(e0, salvo_hechos=["ev_no_existe"])]}),
+        "salvo_hechos en una carta": ({"cartas": [dict(c0, salvo_hechos=["ev_1960_terremoto"])]}, None),
         "fecha que no existe": ({"cartas": [dict(c0, hasta="1810-02-30")]}, None),
         "fecha antes del rango": ({"cartas": [dict(c0, desde="1810-09-18", hasta=1809)]}, None),
         "gobierno que no existe": ({"cartas": [dict(c0, gobiernos=["gob_nadie_1700"])]}, None),
@@ -261,8 +289,9 @@ def resumen() -> None:
     for a in MUESTRA:
         d, h = f"{a}-01-01", f"{a + 1}-01-01"
         print(f"un gobierno de todo {a}: {sum(toca(x, '', d, h, ce) for x in cartas)} cartas y {sum(toca(x, '', d, h, ce) for x in eventos)} eventos propios")
+    hp = hechos_por_gobierno()
     for gid, d, h in _gobiernos():
-        print(f"{gid} ({d} a {h}): {sum(toca(x, gid, d, h, ce) for x in cartas)} cartas, {sum(toca(x, gid, d, h, ce) for x in eventos)} eventos")
+        print(f"{gid} ({d} a {h}): {sum(toca(x, gid, d, h, ce) for x in cartas)} cartas, {sum(toca(x, gid, d, h, ce, hp.get(gid, set())) for x in eventos)} eventos")
 
 
 def main() -> int:
