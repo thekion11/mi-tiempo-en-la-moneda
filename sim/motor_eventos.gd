@@ -146,11 +146,11 @@ func _cumple_requisitos(evt: Dictionary) -> bool:
 	if rq.has("rasgo") and not (_ref.get_ref() as MotorTurno).estado.partido.get("personaje", _NADA).get("rasgos", []).has(rq["rasgo"]): return false
 	if rq.has("decision") and int((_ref.get_ref() as MotorTurno).estado.decisiones.get(String(rq["decision"]["evento"]), -1)) != int(rq["decision"]["idx"]):
 		return false
+	if rq.has("sin_sede_jugador") and (_ref.get_ref() as MotorTurno).mod.sede.bloquea_ministro(): return false  # el ministro no pide su candidatura si el jugador ya postuló
 	if rq.has("relacion"):
 		var rel := relacion_actor(String(rq["relacion"]["actor"]))
 		if rq["relacion"].has("max") and rel > float(rq["relacion"]["max"]): return false
-		if rq["relacion"].has("min") and rel < float(rq["relacion"]["min"]):
-			return false
+		if rq["relacion"].has("min") and rel < float(rq["relacion"]["min"]): return false
 	return true
 
 
@@ -180,14 +180,14 @@ func _cumplir_pendientes() -> Array[Dictionary]:
 				fx.aplicar_efecto(ef, 1.0, "")
 			var origen := String(p["origen"])
 			var de_carta := bool(p.get("carta", false))
-			res.append({"id": "dif_" + origen, "titulo": ecos.titulo(origen), "descripcion": ecos.texto(p) if de_carta else String(p.get("texto", "")), "hora": "09:00", "votacion": null, "efectos": efs, "menor": de_carta})
+			res.append({"id": "dif_" + origen, "titulo": String(p["titulo"]) if p.has("titulo") else ecos.titulo(origen), "descripcion": ecos.texto(p) if de_carta else String(p.get("texto", "")), "hora": "09:00", "votacion": null, "efectos": efs, "menor": de_carta})
 			est.registrar_accion("consecuencia", {"origen": p["origen"]}, true)
 		else:
 			_indice()
 			if String(p["tipo"]) == "plazo" and _resuelta(p):
 				continue  # cuenta regresiva desactivada: respondiste con una opción que resuelve la crisis
-			if _por_id.has(String(p["evento"])):
-				var evt: Dictionary = CrisisLargas.rama(_m, _por_id, String(p["evento"]))  # el capítulo puede cambiar según cómo estés (§C5-3)
+			var evt: Dictionary = CrisisLargas.rama(_m, _por_id, String(p["evento"])) if _por_id.has(String(p["evento"])) else {}  # el capítulo puede cambiar según cómo estés (§C5-3)
+			if not evt.is_empty():  # vacío: el evento no está o una rama dice que ese capítulo no llega
 				_m.estado.decisiones.erase(String(evt["id"]))  # un seguimiento puede repetirse en otro periodo
 				res.append(aplicar_evento(evt))
 	_m.estado.pendientes = quedan
