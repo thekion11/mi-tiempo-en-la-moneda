@@ -30,6 +30,15 @@ static func lista() -> Array[Dictionary]:
 	return res
 
 
+static func recien(antes: int, ahora: int) -> Array[String]:
+	## Nombres de los que se ganan al pasar de `antes` a `ahora` logros: van en «Nuevo en tu colección».
+	var r: Array[String] = []
+	for p: Dictionary in catalogo():
+		if antes < int(p["logros"]) and ahora >= int(p["logros"]):
+			r.append(Idioma.t(String(p["nombre"])))
+	return r
+
+
 static func puestos() -> Dictionary:
 	## Los que hoy se ven en tu retrato: {id: true}.
 	if _puestos == null:
@@ -109,8 +118,11 @@ static func _carta(p: Dictionary, al_cambiar: Callable) -> Control:
 	v.add_child(cara)
 	var nom := Tema.etiqueta(Idioma.t(String(p["nombre"])), 12, Tema.ORO if ok else Tema.TEXTO_SUAVE, true)
 	nom.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	nom.size_flags_vertical = Control.SIZE_EXPAND_FILL  # los botones de las tres quedan a la misma altura
 	v.add_child(nom)
+	var que := Tema.etiqueta(Idioma.t(String(p["texto"])), 11, Tema.TEXTO_SUAVE)
+	que.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	que.size_flags_vertical = Control.SIZE_EXPAND_FILL  # los botones de las tres quedan a la misma altura
+	v.add_child(que)
 	if ok:
 		var b := Tema.boton_secundario("Quitar" if bool(p["puesto"]) else "Usar", Tema.ORO, Tema.TACTIL)
 		b.name = "Premio_" + String(p["id"])
@@ -123,7 +135,6 @@ static func _carta(p: Dictionary, al_cambiar: Callable) -> Control:
 		falta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(falta)
 	var t := FilasUI.tarjeta(v, FilasUI.HONDO if ok else Tema.OCEANO, Tema.ORO if bool(p["puesto"]) else Color(0, 0, 0, 0))
-	t.tooltip_text = Idioma.t(String(p["texto"]))
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	t.custom_minimum_size.x = ANCHO * Ajustes.escala_texto()
 	return t

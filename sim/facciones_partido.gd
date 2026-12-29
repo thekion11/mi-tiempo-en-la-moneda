@@ -445,5 +445,6 @@ func nombre(i: int, es: bool = false) -> String:
 
 
 func lider(i: int) -> Dictionary:
-	## Líder ficticio de la facción `i`: {nombre, genero} (leyes.json › facciones › lideres, uno por lado ideológico); son de hoy, así que en una época anterior a 1990 (FinEpoca.antigua, como el elenco de la pantalla final) el ala es genérica y va sin nombre («»).
-	return cfg()["lideres"][lado()][i].merged({"nombre": ""}, true) if FinEpoca.antigua(_ref.get_ref() as MotorTurno) else cfg()["lideres"][lado()][i]
+	## Líder ficticio de la facción `i`: {nombre, genero}, sorteado con la semilla en leyes.json › facciones › lideres (la misma persona toda la carrera). Son de hoy: en una época anterior a 1990 (FinEpoca.antigua) el ala va sin nombre («»).
+	var x: Variant = cfg()["lideres"][lado()][i]  # una partida de antes trae ahí a la persona de siempre (DatosAntes)
+	return (x if x is Dictionary else x[Huella.fnv32("%d:lider:%s" % [(_ref.get_ref() as MotorTurno).estado.semilla, IDS[i]]) % (x as Array).size() if ReglasGuardado.rige((_ref.get_ref() as MotorTurno).estado, ReglasGuardado.GABINETE) else 0]).merged({"nombre": ""} if FinEpoca.antigua((_ref.get_ref() as MotorTurno)) else {}, true)

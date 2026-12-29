@@ -9,6 +9,42 @@
        "dolido_bajo"
       ]
      },
+     "facciones": {
+      "entra": {
+       "lideres": {
+        "pone": {
+         "derecha": [
+          {
+           "genero": "m",
+           "nombre": "Gonzalo Larraín Vial"
+          },
+          {
+           "genero": "f",
+           "nombre": "Patricia Echaurren Silva"
+          },
+          {
+           "genero": "m",
+           "nombre": "Héctor Cayupán Mora"
+          }
+         ],
+         "izquierda": [
+          {
+           "genero": "f",
+           "nombre": "Ximena Cuevas Lagos"
+          },
+          {
+           "genero": "m",
+           "nombre": "Rodrigo Saavedra Pinto"
+          },
+          {
+           "genero": "f",
+           "nombre": "Juana Millanao Ríos"
+          }
+         ]
+        }
+       }
+      }
+     },
      "movimientos_internos": {
       "quita": [
        "personas"

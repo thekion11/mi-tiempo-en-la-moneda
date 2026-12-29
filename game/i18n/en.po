@@ -25228,8 +25228,26 @@ msgstr "Days a week gained by a prioritized research program: %s (maximum %s)."
 msgid "La relación está tan mal que esto todavía no la mueve."
 msgstr "Relations are so bad that this doesn't move them yet."
 
-msgid "También pone en tensión: %s."
-msgstr "It also strains: %s."
+msgid "También pone en tensión estos acuerdos: %s."
+msgstr "It also strains these agreements: %s."
+
+msgid " a %d"
+msgstr " to %d"
+
+msgid "Acabas de dejarlo: espera unas semanas antes de pedir que vuelva."
+msgstr "You just left it: wait a few weeks before asking for it back."
+
+msgid "Relación sin cambio."
+msgstr "Relations unchanged."
+
+msgid "Relación igual"
+msgstr "Same relations"
+
+msgid "premio para tu retrato: %s"
+msgstr "portrait award: %s"
+
+msgid "Historia real. "
+msgstr "Real history. "
 
 msgid "También vuelve a la normalidad: %s."
 msgstr "Also back to normal: %s."

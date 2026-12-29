@@ -23,6 +23,8 @@ func _c() -> void:
 	await _premios(datos)
 	await _crisis(datos)
 	await _version(datos)
+	_check(PremiosVisuales.recien(2, 3) == ["Marco dorado"] and PremiosVisuales.recien(3, 7).is_empty() and PremiosVisuales.recien(0, 15).size() == 3, "se sabe qué premios se acaban de ganar")
+	_check(Coleccion.texto_nuevos({"finales": [], "logros": ["x"], "premios": ["Marco dorado"]}, "").contains("Marco dorado"), "y la pantalla final lo dice")
 	for n in datos["leyes"]["puntos_habilidad"]["nodos"].values():
 		_check(not (n.get("mods", {}) as Dictionary).has("costo_subsidios"), "nadie promete abaratar subsidios")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Coleccion.ruta()))

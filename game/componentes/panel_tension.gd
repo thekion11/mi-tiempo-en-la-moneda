@@ -164,7 +164,7 @@ func _nota(p: Dictionary) -> String:
 
 
 func _efectos(p: Dictionary) -> Array[String]:
-	var n: Array[String] = [Idioma.t("Relación %s.") % Tema.dec_signo(float(p["relacion"]), 0)]
+	var n: Array[String] = [Idioma.t("Relación sin cambio.") if roundi(float(p["relacion"])) == 0 else Idioma.t("Relación %s.") % Tema.dec_signo(float(p["relacion"]), 0)]
 	if float(p["aprobacion"]) != 0.0:
 		n.append(Idioma.t("Aprobación %s.") % Tema.dec_signo(float(p["aprobacion"]), 1))
 	if bool(p["ya_aplaudido"]):
@@ -182,7 +182,7 @@ func _efectos(p: Dictionary) -> Array[String]:
 		if bool(p["negociaba"]):
 			n.append(Idioma.t("El capítulo que negociabas se cae con él."))
 	if not (p["arrastra"] as Array).is_empty():
-		n.append(Idioma.t("También pone en tensión: %s.") % _nombres_acuerdos(p["arrastra"]))
+		n.append(Idioma.t("También pone en tensión estos acuerdos: %s.") % _nombres_acuerdos(p["arrastra"]))
 	if not (p["levanta"] as Array).is_empty():
 		n.append(Idioma.t("También vuelve a la normalidad: %s.") % _nombres_acuerdos(p["levanta"]))
 	return n
@@ -204,7 +204,7 @@ func _fichas(p: Dictionary) -> Array:
 		f.append([Tema.cuantos(int(p["movimientos"]), "movimiento", "movimientos"), 0])
 	if float(p["capital"]) > 0.0:
 		f.append([Idioma.t("Capital −%s") % Tema.dec(float(p["capital"])), -1])
-	f.append([Idioma.t("Relación %s") % Tema.dec_signo(float(p["relacion"]), 0), signi(roundi(float(p["relacion"])))])
+	f.append([Idioma.t("Relación igual") if roundi(float(p["relacion"])) == 0 else Idioma.t("Relación %s") % Tema.dec_signo(float(p["relacion"]), 0), signi(roundi(float(p["relacion"])))])
 	if float(p["aprobacion"]) != 0.0:
 		f.append([Idioma.t("Aprob. %s") % Tema.dec_signo(float(p["aprobacion"]), 1), 1 if float(p["aprobacion"]) > 0.0 else -1])
 	if bool(p["suspende"]):

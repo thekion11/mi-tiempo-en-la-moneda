@@ -60,7 +60,7 @@ static func etapa(carta: Dictionary) -> String:
 	var hasta: Variant = d.get("anio_hasta", null) if d is Dictionary else null
 	if desde != null and int(desde) > 1:
 		if hasta != null and int(hasta) >= int(desde):
-			return Idioma.t("se juega en el gobierno, año %d%s") % [int(desde), "" if int(hasta) == int(desde) else " a %d" % int(hasta)]
+			return Idioma.t("se juega en el gobierno, año %d%s") % [int(desde), "" if int(hasta) == int(desde) else Idioma.t(" a %d") % int(hasta)]
 		return Idioma.t("se juega en el gobierno, desde el año %d") % int(desde)
 	if hasta != null:
 		return Idioma.t("se juega en campaña y en el gobierno hasta el año %d") % maxi(1, int(hasta))
