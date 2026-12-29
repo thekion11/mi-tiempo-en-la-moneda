@@ -21551,8 +21551,14 @@ msgstr "%s: US$ %s M over %s km"
 msgid "Con fuente: el costo total por km (%s), la gente por comuna (Censo 2024) y los límites de comunas (Biblioteca del Congreso). El mapa y las calles son de OpenStreetMap."
 msgstr "Sourced: the total cost per km (%s), the people in each municipality (2024 Census) and the municipal boundaries (Library of Congress of Chile). The map and streets are from OpenStreetMap."
 
-msgid "Supuestos del juego: cuánto de ese costo es por estación, combinación o cruce del río, y los recargos por obras a la vez; cómo se reparte la gente dentro de cada comuna, cuánto camina y cuánto viaja (ajustado a los 640 millones de viajes del Metro en 2024); las expropiaciones y los efectos en tu gobierno. El plazo se ajustó a obras parecidas que ya abrieron."
-msgstr "Game assumptions: how much of that cost is per station, connection or river crossing, and the surcharges for simultaneous works; how people are spread within each municipality, how far they walk and how much they travel (adjusted to the Metro's 640 million trips in 2024); expropriations and the effects on your government. Construction time was fitted to similar works that have already opened."
+msgid "Supuestos del juego: cuánto de ese costo es por estación, combinación o cruce del río, y los recargos por obras a la vez; cómo se reparte la gente dentro de cada comuna, cuánto camina y cuánto viaja (ajustado a los 640 millones de viajes del Metro en 2024); las expropiaciones y los efectos en tu gobierno."
+msgstr "Game assumptions: how much of that cost is per station, connection or river crossing, and the surcharges for simultaneous works; how people are spread within each municipality, how far they walk and how much they travel (adjusted to the Metro's 640 million trips in 2024); expropriations and the effects on your government."
+
+msgid "El plazo se ajustó a obras parecidas que ya abrieron."
+msgstr "The construction time was adjusted to similar projects that have already opened."
+
+msgid "El plazo es un supuesto del juego."
+msgstr "The construction time is a game assumption."
 
 msgid "Borrar todo"
 msgstr "Clear all"

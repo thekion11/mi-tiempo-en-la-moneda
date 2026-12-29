@@ -32,8 +32,6 @@
     ],
     "corrector_texto": "Cuesta más de lo que alcanza a pagar la caja. Te ofrezco construirla por tramos, para que el primero abra antes.",
     "antes": {
-     "costo_musd": 1900,
-     "plazo_anios": 7.5,
      "corrector_texto": "El costo ocupa casi todo el espacio fiscal del año. Te ofrezco construirla por tramos, para que el primero abra antes."
     },
     "trazado": [
@@ -287,10 +285,6 @@
      }
     ],
     "corrector_texto": "Un viaducto con 210 expropiaciones casi seguro se judicializa. Puedo bajar el riesgo si aceptas ceder un poquito en el plazo.",
-    "antes": {
-     "costo_musd": 1100,
-     "plazo_anios": 4.5
-    },
     "trazado": [
      [
       0.534,
@@ -625,9 +619,6 @@
      }
     ],
     "corrector_texto": "Combina tramos subterráneos y elevados; equilibra costo y conflicto.",
-    "antes": {
-     "plazo_anios": 6.0
-    },
     "trazado": [
      [
       0.534,
@@ -1717,9 +1708,6 @@
     ],
     "corrector_texto": "Con vía exclusiva y paraderos de alto estándar es lo más eficaz, y cabe en el espacio fiscal; a cambio, es la que más demora y la que pide más expropiaciones.",
     "antes": {
-     "costo_musd": 900,
-     "plazo_anios": 3.5,
-     "fiscal": -3,
      "corrector_texto": "Con vía exclusiva y paraderos de alto estándar es lo más eficaz, pero supera el espacio fiscal: propongo una versión que alcance a pagarse."
     },
     "elevada": false,
@@ -2050,11 +2038,6 @@
      }
     ],
     "corrector_texto": "La opción más rápida y barata; mejora menos los tiempos de viaje.",
-    "antes": {
-     "costo_musd": 350,
-     "plazo_anios": 1.5,
-     "fiscal": -1
-    },
     "elevada": false,
     "trazado": [
      [
@@ -2449,9 +2432,6 @@
     ],
     "corrector_texto": "Cuesta casi lo mismo que la vía completa y se termina antes, pero sirve a menos gente; hay algo de conflicto vecinal en tres cruces.",
     "antes": {
-     "costo_musd": 650,
-     "plazo_anios": 2.8,
-     "fiscal": -2,
      "corrector_texto": "Equilibra costo y rapidez; hay algo de conflicto vecinal en tres cruces."
     },
     "elevada": true,
@@ -2718,9 +2698,6 @@
     ],
     "corrector_texto": "Cabe en el espacio fiscal y es la que sirve a más gente, pero también la que más demora: te ofrezco abrirla por tramos.",
     "antes": {
-     "costo_musd": 1700,
-     "plazo_anios": 6.5,
-     "fiscal": -4,
      "corrector_texto": "El costo ocupa casi todo el espacio fiscal: te ofrezco construirla por tramos."
     },
     "elevada": false,
@@ -2916,11 +2893,6 @@
      }
     ],
     "corrector_texto": "Un viaducto con casi 190 expropiaciones se judicializa fácilmente. Puedo bajar el riesgo si aceptas ceder plazo.",
-    "antes": {
-     "costo_musd": 1000,
-     "plazo_anios": 4.0,
-     "fiscal": -2
-    },
     "elevada": true,
     "trazado": [
      [
@@ -3094,11 +3066,6 @@
      }
     ],
     "corrector_texto": "Combina tramos subterráneos y a nivel; equilibra costo y conflicto.",
-    "antes": {
-     "costo_musd": 1350,
-     "plazo_anios": 5.2,
-     "fiscal": -3
-    },
     "elevada": false,
     "trazado": [
      [
@@ -3264,9 +3231,6 @@
     ],
     "corrector_texto": "Cabe en el espacio fiscal y corre por su propia vía, fuera de los tacos; a cambio, es la que pide más expropiaciones.",
     "antes": {
-     "costo_musd": 700,
-     "plazo_anios": 3.0,
-     "fiscal": -2,
      "corrector_texto": "Supera algo la capacidad fiscal: propongo una versión que alcance a pagarse."
     },
     "elevada": false,
@@ -3594,11 +3558,6 @@
      }
     ],
     "corrector_texto": "La opción más barata y rápida, con menos beneficio para el tiempo de viaje.",
-    "antes": {
-     "costo_musd": 380,
-     "plazo_anios": 1.8,
-     "fiscal": -1
-    },
     "elevada": false,
     "trazado": [
      [
@@ -3939,11 +3898,6 @@
      }
     ],
     "corrector_texto": "Reduce el conflicto vecinal en el tramo más denso a cambio de costo.",
-    "antes": {
-     "costo_musd": 620,
-     "plazo_anios": 3.4,
-     "fiscal": -2
-    },
     "elevada": false,
     "trazado": [
      [
