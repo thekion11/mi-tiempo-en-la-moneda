@@ -249,7 +249,8 @@ static func _en_tramo(tramo: String, limite: String, es_min: bool, cfg: Dictiona
 
 static func elegir(r: Dictionary, leyes: Dictionary) -> String:
 	## Final de leyes.json › desenlaces › lista que el resumen cumple ("" si ninguno: no debería pasar). Derrota y caída: el primero de
-	## la lista. Fin de mandato (§R13): uno de `prioridad` si se cumple; si no, el más destacado (_destaca); empate, el primero.
+	## la lista. Fin de mandato (§R13): uno de `prioridad` si se cumple; si no, el más destacado (_destaca); empate, el primero. En un gobierno
+	## de época también rigen desenlaces › epoca_condiciones (sin sumar al bono de _destaca).
 	var cfg: Dictionary = leyes["desenlaces"]
 	var mejor := ""
 	var mejor_v := -INF
@@ -258,6 +259,8 @@ static func elegir(r: Dictionary, leyes: Dictionary) -> String:
 			continue  # modo historia (ronda 13) y épocas (repaso 2, G-G2): sin campaña no hubo promesas que juzgar
 		if String(f["motivo"]) != String(r["motivo"]) or not cumple(f, r, leyes["legado_carrera"]):
 			continue
+		if bool(r.get("epoca", false)) and not cumple(cfg.get("epoca_condiciones", {}).get(String(f["id"]), {}), r, leyes["legado_carrera"]):
+			continue  # repaso del 29-dic: en las épocas, condiciones extra (techo de aprobación y largo mínimo de «sobreviviente»)
 		if String(r["motivo"]) != "fin_mandato" or (cfg.get("prioridad", []) as Array).has(String(f["id"])):
 			return String(f["id"])
 		var v := _destaca(f, r, cfg.get("escalas", {}), float(cfg.get("bono_condicion", 0.0)))

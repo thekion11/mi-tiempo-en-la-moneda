@@ -21113,3 +21113,9 @@ msgstr "%s of construction"
 #: game/componentes/obras_lista.gd
 msgid "Fase %d de 5: %s · faltan ~%s"
 msgstr "Phase %d of 5: %s · ~%s to go"
+
+msgid "Sin promesas de campaña (legado base)"
+msgstr "No campaign promises (base legacy)"
+
+msgid "sin promesas"
+msgstr "no promises"

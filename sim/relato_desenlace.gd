@@ -115,8 +115,9 @@ static func valores(m: MotorTurno, r: Dictionary) -> Dictionary:
 		var sec := String(creadas[creadas.keys()[creadas.size() - 1]])
 		v["empresa"] = String(m.mod.empresas.prop.cfg()["sectores"].get(sec, {}).get("nombre", ""))
 	v["linea"] = String(e.lineas_jugador[e.lineas_jugador.size() - 1].get("nombre", "")) if not e.lineas_jugador.is_empty() else ""
-	v["traicion"] = _t(_nombre(m, String(r.get("traicion_id", ""))))
-	v["leal"] = _t(_nombre(m, _leal(m, r)))
+	var antigua := bool(r.get("epoca_antigua", false))  # repaso del 29-dic: antes de 1990 el gabinete lleva los apodos de hoy («Ex Alcalde de…»)
+	v["traicion"] = "" if antigua else _t(_nombre(m, String(r.get("traicion_id", ""))))
+	v["leal"] = "" if antigua else _t(_nombre(m, _leal(m, r)))
 	return v
 
 
@@ -147,12 +148,13 @@ static func parrafos(m: MotorTurno, id: String, r: Dictionary) -> Array[String]:
 		if bool(r.get("epoca_antigua", false)):  # repaso 2 (G-G3): antes de 1990 no se nombran obras, empresas ni líneas del Chile de hoy
 			if int(r["obras"]) > 0:
 				hechos.append(String(h.get("obras_epoca", "")).format(v))
-		elif String(v["obra"]) != "":
-			hechos.append(String(h["obras_varias" if int(r["obras"]) > 1 else "obra"]).format(v))
-		if String(v["empresa"]) != "":
-			hechos.append(String(h["empresa"]).format(v))
-		elif String(v["linea"]) != "":
-			hechos.append(String(h["metro"]).format(v))
+		else:
+			if String(v["obra"]) != "":
+				hechos.append(String(h["obras_varias" if int(r["obras"]) > 1 else "obra"]).format(v))
+			if String(v["empresa"]) != "":
+				hechos.append(String(h["empresa"]).format(v))
+			elif String(v["linea"]) != "":
+				hechos.append(String(h["metro"]).format(v))
 	_juntar(res, hechos, int(m.catalogo_leyes["desenlaces"]["largo_parrafo"]))
 	var p: Dictionary = tx["personas"]
 	var gente: Array[String] = []

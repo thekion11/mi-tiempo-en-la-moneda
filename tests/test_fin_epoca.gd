@@ -227,6 +227,70 @@ func _renuncia(datos: Dictionary) -> void:
 	al.cerrar()
 
 
+func _allende_1976(datos: Dictionary) -> void:
+	## Repaso del 29-dic: un gobierno de 1970 que termina el periodo no nombra la línea de Metro, la empresa, la obra ni a sus ministros de
+	## hoy (antes: «Tu línea de Metro, «Nueva línea de Metro suroriente–centro», quedó en el mapa» en 3 de 4 partidas).
+	var m := _motor(datos, "gob_allende_1970")
+	var e := m.estado
+	_check(FinEpoca.antigua(m), "1970 es una época anterior a 1990")
+	e.lineas_jugador.append({"id": "L7", "nombre": "Nueva línea de Metro suroriente–centro", "estado": "operativa", "nombres_estaciones": []})
+	var sectores: Dictionary = m.mod.empresas.prop.cfg()["sectores"]
+	var sec := String(sectores.keys()[0])
+	e.extra["empresas_prop"] = {"creadas": {"emp_prueba": sec}}
+	e.obras_terminadas.append({"id": "o_hoy", "nombre": "Desaladora para Copiapó"})
+	e.registrar_accion("obra_terminada", {"nombre": "Desaladora para Copiapó"})
+	for id in e.gabinete:
+		if m.mod.profundidad.activo():
+			m.mod.profundidad.estado_de(id, true)["relacion"] = 95.0
+	e.turno_actual = m.mandato.turnos_mandato()
+	_aprobacion(m, 55.0)
+	m.mandato.finalizar("fin_mandato")
+	var relato := " ".join(m.mandato.epilogo()["parrafos"])
+	var empresa := String(sectores[sec].get("nombre", ""))
+	_check(not relato.contains("Metro") and not relato.contains("suroriente"), "1970: el relato no nombra la línea de Metro (%s)" % relato.left(240))
+	_check(empresa == "" or not relato.contains(empresa), "1970: el relato no nombra la empresa «%s» (%s)" % [empresa, relato.left(240)])
+	_check(not relato.contains("Desaladora") and not relato.contains("estuvo a tu lado"), "1970: sin obra ni ministro leal con nombre de hoy (%s)" % relato.left(240))
+	e.extra["empresas_prop"] = {"creadas": {}}  # sin empresa, el relato de antes nombraba la línea
+	var sin_emp := " ".join(m.mandato.epilogo()["parrafos"])
+	_check(not sin_emp.contains("Metro") and not sin_emp.contains("suroriente"), "1970 sin empresa: el relato no nombra la línea de Metro (%s)" % sin_emp.left(240))
+	for h in m.mandato.hitos(1000):
+		_check(not String(h["texto"]).contains("Desaladora"), "1970: «Hitos» no nombra la obra de hoy (%s)" % h["texto"])
+	var hoy := AyudaV2.gobierno(datos, 13)  # hoy el relato sí nombra la línea
+	hoy.estado.lineas_jugador.append({"id": "L7", "nombre": "Línea de prueba", "estado": "operativa", "nombres_estaciones": []})
+	for i in range(2):
+		hoy.estado.promesas_campana.append({"carta_id": "p%d" % i, "titulo": "p%d" % i, "cumplida": true})
+	_fin(hoy, 55.0)
+	_check(" ".join(hoy.mandato.epilogo()["parrafos"]).contains("Línea de prueba"), "hoy: el relato sigue nombrando tu línea de Metro")
+	hoy.cerrar()
+	m.cerrar()
+
+
+func _sobreviviente(datos: Dictionary) -> void:
+	## Repaso del 29-dic: en las épocas «sobreviviente» pide aprobación bajo el techo y un gobierno de al menos un año
+	## (leyes.json › desenlaces › epoca_condiciones); hoy no cambia.
+	var m := _motor(datos, "gob_prieto_1831")
+	m.estado.turno_actual = m.mandato.turnos_mandato()
+	m.mandato.finalizar("fin_mandato")
+	var r := Desenlaces.resumen(m)
+	var cond: Dictionary = datos["leyes"]["desenlaces"]["epoca_condiciones"]["sobreviviente"]
+	for k in ["obras", "empresas", "traiciones", "rupturas", "rechazos", "region_dif"]:
+		r[k] = 0
+	r["crisis_ano"] = 6.5
+	r["semanas"] = 523
+	r["aprobacion"] = float(cond["aprobacion_max"]) - 10.0
+	_check(Desenlaces.elegir(r, datos["leyes"]) == "sobreviviente", "1831: muchas emergencias y aprobación baja: «sobreviviente» (%s)" % Desenlaces.elegir(r, datos["leyes"]))
+	r["aprobacion"] = 70.0
+	_check(Desenlaces.elegir(r, datos["leyes"]) != "sobreviviente", "1831 con 70 %%: no «sobreviviente» (%s)" % Desenlaces.elegir(r, datos["leyes"]))
+	r["aprobacion"] = float(cond["aprobacion_max"]) - 10.0
+	r["semanas"] = int(cond["semanas_min"]) - 44
+	_check(Desenlaces.elegir(r, datos["leyes"]) != "sobreviviente", "8 semanas con una emergencia: no «sobreviviente» (%s)" % Desenlaces.elegir(r, datos["leyes"]))
+	r["epoca"] = false
+	r["promesas"] = 2  # hoy hubo campaña (sin promesas gana «intrascendente»)
+	r["aprobacion"] = 70.0
+	_check(Desenlaces.elegir(r, datos["leyes"]) == "sobreviviente", "hoy no cambia: con 70 %% y muchas emergencias sigue «sobreviviente» (%s)" % Desenlaces.elegir(r, datos["leyes"]))
+	m.cerrar()
+
+
 func _init() -> void:
 	_correr.call_deferred()
 
@@ -237,6 +301,8 @@ func _correr() -> void:
 	await _golpe_1973(datos)
 	_reeleccion(datos)
 	_renuncia(datos)
+	_allende_1976(datos)
+	_sobreviviente(datos)
 	_distribucion(datos)
 	if fallos > 0:
 		print("test_fin_epoca: %d fallos" % fallos)

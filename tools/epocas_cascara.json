@@ -265,7 +265,7 @@
     "gob_blanche_1932": [{"id": "entrega_1932", "fecha": "1932-10-02", "si": [], "al_elegir": [{"evento": "esc_ev_1932_antofagasta", "opcion": 0}],
       "titulo": "Entrega del mando de octubre de 1932",
       "texto": "Las guarniciones de Antofagasta y Concepción exigieron un gobierno civil. Entregaste el poder y el 2 de octubre de 1932 asumió el presidente de la Corte Suprema, Abraham Oyanedel, que condujo las elecciones de ese año.",
-      "evitado": "Reprimiste la sublevación y seguiste en el gobierno. En la historia real, Bartolomé Blanche renunció y el 2 de octubre de 1932 asumió el presidente de la Corte Suprema, Abraham Oyanedel.",
+      "evitado": "No entregaste el poder y seguiste en el gobierno. En la historia real, Bartolomé Blanche renunció y el 2 de octubre de 1932 asumió el presidente de la Corte Suprema, Abraham Oyanedel.",
       "fuente": "wiki_en_blanche"}],
     "gob_allende_1970": [{"id": "golpe_1973", "fecha": "1973-09-11", "fin_constitucional": "1976-11-03", "si": [{"ind": "aprobacion", "bajo": 50}, {"ind": "cohesion", "bajo": 40}],
       "titulo": "Golpe de Estado del 11 de septiembre de 1973",

@@ -214,7 +214,7 @@ func _ready() -> void:
 	fila1.add_theme_constant_override("separation", 8)
 	fila1.add_child(_dato("Puntaje final", Tema.miles(int(r.get("puntaje", 0)))))
 	var rh := ModoHistoria.resultado(motor, datos["leyes"]) if ModoHistoria.id_de(est) != "" else {}  # modo historia: sin campaña no hay promesas
-	fila1.add_child(_dato("Promesas cumplidas", tr("%d de %d") % [total_prom - est.promesas_pendientes().size(), total_prom]) if rh.is_empty() else _dato(Idioma.t("Objetivos cumplidos"), tr("%d de %d") % [int(rh["cumplidos"]), int(rh["total"])]))
+	fila1.add_child(_dato("Promesas cumplidas", tr("%d de %d") % [total_prom - est.promesas_pendientes().size(), total_prom] if total_prom > 0 else tr("sin promesas")) if rh.is_empty() else _dato(Idioma.t("Objetivos cumplidos"), tr("%d de %d") % [int(rh["cumplidos"]), int(rh["total"])]))
 	lista.add_child(fila1)
 	var fila2 := HBoxContainer.new()
 	fila2.add_theme_constant_override("separation", 8)
@@ -255,7 +255,7 @@ func _ready() -> void:
 		for h in hitos:
 			lista.add_child(Tema.etiqueta(tr("· Semana %d: %s") % [int(h["turno"]), Idioma.t(String(h["texto"]))], 12, Tema.TEXTO))
 	var actores := motor.eventos.relaciones_actores()
-	if not actores.is_empty():
+	if not actores.is_empty() and not FinEpoca.antigua(motor):  # antes de 1990 los actores son los de hoy (repaso del 29-dic)
 		lista.add_child(FilasUI.titulo("Tu relación con los actores"))
 		for a in actores.slice(0, 6):
 			lista.add_child(Tema.etiqueta("· %s: %d/100" % [String(a["nombre"]), roundi(float(a["relacion"]))], 12, Tema.TEXTO))

@@ -125,7 +125,7 @@ func hitos(maximo: int = 8) -> Array[Dictionary]:
 					primera_ley = true
 					texto = "Primera ley aprobada en el Congreso."
 			"obra_terminada":
-				texto = "Se inauguró: %s." % String(d["nombre"])
+				texto = "" if FinEpoca.antigua(_m) else "Se inauguró: %s." % String(d["nombre"])  # antes de 1990, sin obras con nombre de hoy
 			"coalicion_ruptura":
 				texto = "Un partido aliado rompió con tu gobierno."
 			"escandalo_ministro":

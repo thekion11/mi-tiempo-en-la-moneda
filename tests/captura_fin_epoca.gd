@@ -2,10 +2,11 @@ extends SceneTree
 ## Capturas de la pantalla final de dos gobiernos de época (repaso 2 del 28-dic-2026, G-G3; tests/test_fin_epoca.gd): Hurtado de
 ## Mendoza al cerrar en 1561 y el golpe de 1973 con Allende. Herramienta de revisión visual, no una prueba.
 ## Uso: XDG_DATA_HOME=$(mktemp -d) xvfb-run -a godot --path . --rendering-method gl_compatibility --resolution 390x844 -s tests/captura_fin_epoca.gd -- /tmp/capturas
-## (en horizontal: --resolution 1280x720 y «horizontal» después de la carpeta).
+## (en horizontal: --resolution 1280x720 y «horizontal» después de la carpeta; en inglés, «en» al final: las capturas llevan «_en»).
 
 var _dir := "/tmp"
 var _sufijo := "390"
+var _ingles := false
 
 
 func _init() -> void:
@@ -14,6 +15,9 @@ func _init() -> void:
 		_dir = a[0]
 	Disposicion.escritorio = a.size() > 1 and a[1] == "horizontal"
 	_sufijo = "1280" if Disposicion.escritorio else "390"
+	_ingles = a.has("en")
+	if _ingles:
+		_sufijo += "_en"
 	_correr.call_deferred()
 
 
@@ -51,6 +55,7 @@ func _correr() -> void:
 	var main: Node = load("res://game/main.tscn").instantiate()  # arma el lienzo (vertical u horizontal) como en el juego
 	root.add_child(main)
 	await process_frame
+	Idioma.aplicar("en" if _ingles else "es")  # Main aplica el idioma de Ajustes (o el del sistema) al arrancar
 	var datos: Dictionary = main.datos
 	var h := _motor(datos, "gob_hurtado_1557")
 	var rng := RandomNumberGenerator.new()
