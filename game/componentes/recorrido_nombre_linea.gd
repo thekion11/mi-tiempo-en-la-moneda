@@ -4,9 +4,13 @@ extends RefCounted
 ## línea, en el primer punto libre de sus candidatos, sin pisar otra etiqueta ni el conector de una estación. No saltan: siguen
 ## en el punto que tenían mientras quepa; si ahí ya no cabe, desaparecen ese cuadro y reaparecen de a poco en otro punto (antes
 ## cruzaban la pantalla en un cuadro). Sirve para cualquier trazado: los candidatos vienen repartidos a lo largo de cada línea.
+## También decide cuándo se ven las etiquetas de estación (aparecen de a poco y no saltan) y apaga todas mientras la cámara
+## se aleja a la vista final.
 
 const CORRIDOS: Array[Vector2] = [Vector2.ZERO, Vector2(-0.35, 0), Vector2(0.35, 0), Vector2(0, 20), Vector2(0, -20)]
 const CERCA := 28.0  # px: a la vista, un nombre puede pasar a un punto así de cerca de donde estaba (se desliza, no salta)
+const SALTO_ESTACION := 60.0  # px: más lejos que esto de donde estaba, la etiqueta de estación no salta: se oculta un momento
+const ESPERA_ESTACION := 0.6  # segundos de animación que queda oculta antes de aparecer en su lugar nuevo
 const APARECE := 0.15  # segundos de la animación en que un nombre aparece del todo
 const ESPERA := 1.0  # segundos que un nombre queda oculto antes de reaparecer, con la cámara en movimiento: no salta ni parpadea
 const ESPERA_QUIETA := 0.2  # en la vista final quieta nada se mueve: vuelve pronto, antes de que termine el video
@@ -22,6 +26,7 @@ var _antes_cand := {}  # lo mismo al terminar el cuadro anterior: si la capa se 
 var _antes_alfa := {}
 var _antes_espera := {}
 var _antes_corre := {}
+var estaciones := {}  # nombre de estación -> {cuadro, alfa, espera}
 var _cuadro := -1
 var _t := -1.0
 var _seg := 0.0  # segundos de animación desde el cuadro anterior (al final, quieta, como a 60 cuadros por segundo)
@@ -48,6 +53,11 @@ func poner(capa: RecorridoCapa, f: Font, r: Dictionary, zona: Rect2, guias: Arra
 	var w := maxf(f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, RecorridoCapa.TAM_COMBINA).x, 9.0) + 9.0
 	var cands: Array = r.get("cands", [r["p"]])
 	_nuevo_cuadro(capa)
+	if capa.velo <= 0.0:  # la cámara se aleja: oculto, y al volver aparece de nuevo donde mejor quepa
+		_cand[texto] = -1
+		_alfa[texto] = 0.0
+		_espera[texto] = 0.0
+		return
 	var previo := int(_antes_cand.get(texto, -1))
 	var visto := float(_antes_alfa.get(texto, 0.0)) > 0.0
 	var espera := maxf(0.0, float(_antes_espera.get(texto, 0.0)) - _seg)
@@ -97,7 +107,7 @@ func poner(capa: RecorridoCapa, f: Font, r: Dictionary, zona: Rect2, guias: Arra
 		_rect[texto] = mejor_rc
 		_alfa[texto] = alfa
 		_espera[texto] = 0.0
-		capa._insignia(f, mejor_rc.position, texto, r["color"], alfa)
+		capa._insignia(f, mejor_rc.position, texto, r["color"], alfa * capa.velo)
 		capa._ocupado.append(mejor_rc)
 		capa.colocados.append({"r": mejor_rc, "tipo": "linea", "texto": texto, "cand": mejor, "alfa": alfa})
 		return
@@ -105,7 +115,7 @@ func poner(capa: RecorridoCapa, f: Font, r: Dictionary, zona: Rect2, guias: Arra
 	if visto and queda > 0.0 and _rect.has(texto) and zona.encloses(_rect[texto]):  # se apaga de a poco donde estaba, no de golpe
 		_cand[texto] = previo
 		_alfa[texto] = queda
-		capa._insignia(f, (_rect[texto] as Rect2).position, texto, r["color"], queda)
+		capa._insignia(f, (_rect[texto] as Rect2).position, texto, r["color"], queda * capa.velo)
 		capa._ocupado.append(_rect[texto])
 		capa.colocados.append({"r": _rect[texto], "tipo": "linea", "texto": texto, "cand": previo, "alfa": queda, "apagando": true})
 		return
@@ -131,6 +141,35 @@ func orden(capa: RecorridoCapa, rotulos: Array, zona: Rect2) -> Array:
 		var vb := float(_antes_alfa.get(b["texto"], 0.0)) > 0.0
 		return va and not vb or va == vb and int(cuenta[a["texto"]]) < int(cuenta[b["texto"]]))
 	return res
+
+
+func alfa_estacion(texto: String, off: Vector2, antes: Dictionary) -> float:
+	## Opacidad de la etiqueta de una estación (RecorridoCapa) en este cuadro: aparece de a poco; la que iba a saltar lejos de su lugar se oculta
+	## ESPERA_ESTACION y aparece en el nuevo. Decide una vez por cuadro, aunque la capa se dibuje dos veces.
+	var st: Dictionary = estaciones.get(texto, {"cuadro": -1, "alfa": 0.0, "espera": 0.0})
+	var cuadro := Engine.get_process_frames()
+	if int(st["cuadro"]) != cuadro:
+		var lejos := antes.has(texto) and off.distance_to(Vector2(antes[texto])) > SALTO_ESTACION
+		var espera := maxf(0.0, float(st["espera"]) - _seg)
+		if float(st["alfa"]) > 0.0 and lejos:
+			espera = ESPERA_ESTACION
+			antes.erase(texto)  # al volver busca el mejor lugar, no el que dejó
+		var alfa := 0.0 if espera > 0.0 else minf(1.0, float(st["alfa"]) + _seg / APARECE)
+		st = {"cuadro": cuadro, "alfa": alfa, "espera": espera}
+		estaciones[texto] = st
+	return float(st["alfa"])
+
+
+static func velo(mapa: RecorridoObra3D) -> float:
+	## 1 = etiquetas a la vista. Al empezar a alejarse la cámara se apagan en ~0,15 s y vuelven en ~0,3 s poco después de
+	## llegar a la vista final: así ninguna salta ni parpadea mientras todo se mueve.
+	var t: float = mapa.get("_t")
+	var dur: float = maxf(float(mapa.get("_duracion")), 0.001)
+	if t < RecorridoObra3D.T_SALIDA:
+		return 1.0
+	if t < RecorridoObra3D.T_TREN + 0.3 / dur:
+		return clampf(1.0 - (t - RecorridoObra3D.T_SALIDA) * dur / 0.15, 0.0, 1.0)
+	return clampf((t - RecorridoObra3D.T_TREN - 0.3 / dur) * dur / 0.3, 0.0, 1.0)
 
 
 static func cruza(rc: Rect2, guias: Array) -> bool:

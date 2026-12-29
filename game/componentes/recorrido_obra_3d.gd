@@ -353,7 +353,7 @@ func ir_a(t: float) -> void:
 		s = 1.0
 		var u := smoothstep(0.0, 1.0, clampf((_t - T_SALIDA) / (T_TREN - T_SALIDA), 0.0, 1.0))
 		var c: Array = _seguir(RecorridoMarcha.camara(1.0, _paradas))
-		pos = (c[0] as Vector3).lerp(_vista_final_pos, u).lerp(_vista_final_mira, 0.06 * clampf((_t - T_TREN) / (1.0 - T_TREN), 0.0, 1.0))  # al final, acerca suave
+		pos = (c[0] as Vector3).lerp(_vista_final_pos, u)  # al final, quieta: con la cámara detenida ninguna etiqueta se mueve
 		mira = (c[1] as Vector3).lerp(_vista_final_mira, u)
 		giro = RecorridoCamara.mirar(c[0], c[1]).slerp(RecorridoCamara.mirar(_vista_final_pos, _vista_final_mira), u)
 		con_giro = true

@@ -65,7 +65,7 @@ func _escena(cual: String, tam: Vector2) -> void:
 			if c["tipo"] == "estacion":  # la etiqueta de una estación tampoco salta lejos de su lugar
 				var off: Vector2 = (c["r"] as Rect2).position - Vector2(c["c"])
 				est_ahora[c["texto"]] = off
-				_check(not est_antes.has(c["texto"]) or Vector2(est_antes[c["texto"]]).distance_to(off) <= RecorridoCapa.SALTO_ESTACION + 10.0,
+				_check(not est_antes.has(c["texto"]) or Vector2(est_antes[c["texto"]]).distance_to(off) <= RecorridoNombreLinea.SALTO_ESTACION + 10.0,
 						"%s t=%.3f: la etiqueta de «%s» salta" % [donde, t, c["texto"]])
 			if c["tipo"] != "linea":
 				continue
