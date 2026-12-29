@@ -134,7 +134,8 @@ func _init() -> void:
 		e.opo["pri"] = 7.0
 		e.extra["castigo_derrota"] = 0.0  # integración 12-14: con la oposición de main la derrota anterior dejaba el voto en 49,8 (umbral 50)
 		m.terminar_turno()
-	_check(e.etapa == "campana", "después de la oposición viene la campaña")
+	Bots.jugar_previa(m)  # 27-dic-2026: etapa previa corta antes de la campaña siguiente
+	_check(e.etapa == "campana", "después de la oposición (y la etapa previa corta) viene la campaña")
 	m.mod.campana_dec.eventos_semana()
 	m.mod.campana_dec.eventos_semana()
 	var de_opo := m.mod.campana_dec.historial().filter(func(x: Dictionary) -> bool: return String(x["fuente"]) == "oposicion")

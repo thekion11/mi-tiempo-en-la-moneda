@@ -78,6 +78,7 @@ var ruta: HojaDeRuta  # §HR: hoja de ruta, metas de gobierno encadenadas (antes
 var reglas: ReglasVigentes  # §R8: reglas que dejan reformas, habilidades y tecnologías
 var sistemas: SistemasR8  # §R8: preparación ante el TC, combinaciones de cartas, comercio y vecinos
 var indultos: Indultos  # carpetas de indulto (24-dic-2026, §IN)
+var lineas: LineasLibres  # líneas de transporte trazadas desde cero, sin tope (27-dic-2026)
 var ciudadanos: VozCiudadana  # cartas de vecinos y contingencias (24-dic-2026, §VC)
 var metro: RedMetro  # pasajeros en las líneas que crea el jugador (26-dic-2026)
 var imprevistos: ImprevistosObra  # hallazgos y vecinos en contra en la obra de esas líneas (27-dic-2026)
@@ -86,6 +87,7 @@ var dias_red: DiasRed  # días difíciles en esas líneas (27-dic-2026)
 var reeleccion: ReformaReeleccion  # §R19: la reforma de reelección como carta interactiva, su versión, la racha y el tope de mandatos
 var opos_gob: OposicionGobierno  # oposición que actúa cuando gobiernas (23-dic-2026, §C5-2)
 var vitrina: MotorVitrina  # deporte, ciencia y cultura que se notan (docs/VITRINA.md)
+var sede: SedeJuegos  # ser sede de unos juegos desde Gestión › Vitrina (docs/VITRINA.md › «Ser sede»)
 var indices: MotorIndices  # índices sociales con fuente oficial y foto de los indicadores por gobierno (docs/INDICES_SOCIALES.md)
 var reg_idx := IndiceRegistro.new()  # índice por tipo del registro de acciones, para los lectores semanales (no es estado)
 
@@ -170,12 +172,14 @@ func _init(p_motor: MotorTurno) -> void:
 	opos_gob = OposicionGobierno.new(p_motor)
 	indultos = Indultos.new(p_motor)
 	ciudadanos = VozCiudadana.new(p_motor)
+	lineas = LineasLibres.new(p_motor)
 	metro = RedMetro.new(p_motor)
 	dias_red = DiasRed.new(p_motor)
 	imprevistos = ImprevistosObra.new(p_motor)
 	estaciones = EstacionesIdentidad.new(p_motor)
 	indices = MotorIndices.new(p_motor)
 	vitrina = MotorVitrina.new(p_motor)
+	sede = SedeJuegos.new(p_motor)
 	p_motor.obras.bono = construccion.bono_obras  # §FB: las constructoras del Estado aceleran las obras
 	p_motor.obras.coop = voz.cooperacion  # la relación con el gobernador acelera o frena las obras de su región
 	reglas.enlazar()  # §R8: velocidad de obras por reformas
@@ -314,6 +318,8 @@ func reproducir(ent: Dictionary) -> void:
 		encargos.reproducir(ent)
 	elif mo == "sala":
 		sala.reproducir(ent)
+	elif mo == SedeJuegos.ENTRADA:
+		sede.reproducir(ent)
 	elif mo == "tendencia":
 		tendencia.reproducir(ent)
 	elif mo == "exterior":
@@ -354,6 +360,8 @@ func reproducir(ent: Dictionary) -> void:
 		indultos.reproducir(ent)
 	elif String(ent["modulo"]) == VozCiudadana.MODULO:
 		ciudadanos.reproducir(ent)
+	elif mo == LineasLibres.MODULO:
+		lineas.reproducir(ent)
 	elif mo == RedMetro.MODULO:
 		metro.reproducir(ent)
 	elif mo == DiasRed.MODULO:

@@ -302,7 +302,7 @@ static func _animar_recuento(raiz: Control, mapa: MapaChile, conteo: Label, por_
 			conteo.text = _texto_conteo(int(paso["g"]), orden.size(), float(paso["h"]) / maxf(1.0, total_hab) * 100.0)
 			Feedback.sonar("toque"))
 		tw.tween_interval(0.09)
-	var palabra := Idioma.t("ELECTO") if String(ver[2]) == Idioma.t("Asumir el gobierno") else (Idioma.t("SEGUNDA VUELTA") if String(ver[2]) == Idioma.t("Ir a la segunda vuelta") else Idioma.t("DERROTA"))
+	var palabra := Idioma.t("TRIUNFO") if String(ver[2]) == Idioma.t("Asumir el gobierno") else (Idioma.t("SEGUNDA VUELTA") if String(ver[2]) == Idioma.t("Ir a la segunda vuelta") else Idioma.t("DERROTA"))
 	tw.tween_callback(func() -> void: _sello(raiz, mapa, palabra, ver[1]))
 
 

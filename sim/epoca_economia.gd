@@ -89,5 +89,6 @@ static func _indicador(datos: Dictionary, id: String) -> Dictionary:
 
 static func _cifra(x: float) -> String:
 	## Cifra con coma decimal y al menos un decimal, como en los textos del paquete y en Tema («352,8», «26,0»; «2,22» conserva los dos).
+	## Siempre con coma: el texto va en el escenario y entra en la huella, así que no puede depender del idioma (la pantalla lo convierte).
 	var t := String.num(x)
 	return (t if t.contains(".") else "%.1f" % x).replace(".", ",")

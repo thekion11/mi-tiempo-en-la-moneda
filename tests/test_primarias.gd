@@ -91,6 +91,7 @@ func _init() -> void:
 	var m2 := _en_oposicion(datos, 410)
 	if m2 != null:
 		_hasta_el_fin(m2, 100.0, float(c["tope_oposicion"]), 70.0)
+		Bots.jugar_previa(m2)  # 27-dic-2026: ganadas las primarias, etapa previa corta antes de la campaña
 		_check(m2.estado.etapa == "campana" and bool(m2.estado.extra.get("primarias", {}).get("gana", false)), "con todo a favor se ganan las primarias (%s, %s)" % [m2.estado.etapa, str(m2.estado.extra.get("primarias", {}))])
 		# 6) La pestaña de la oposición: tarjeta de primarias con nivel en palabras y cuatro pestañas.
 		m2.cerrar()
