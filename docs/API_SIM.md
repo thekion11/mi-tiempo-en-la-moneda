@@ -2016,6 +2016,7 @@
 - `marcar_semana(id: String) -> void` — Anota que la empresa ya tuvo su decisión de esta semana.
 - `fijar_retiros_ley(anio: int, retiros: Variant) -> Dictionary` — Gancho de V3-10 para la Ley de Presupuestos: retiros {id: porcentaje} del año `anio` (ver EmpresasPropiedad.fijar_retiros_ley).
 - `costo(accion: String, id: String) -> float` — Caja que cuesta la acción hoy (la expansión sube con cada expansión hecha).
+- `rinde(accion: String, id: String) -> Dictionary` — Lo que esa inversión le suma a la caja al año, hoy, y en cuántos años se paga: {anual, anios} (anios INF si no suma nada). Una empresa
 
 ## `MotorEquipo` (`sim/motor_equipo.gd`)
 
@@ -2894,6 +2895,20 @@
 - `vista(i: int, resp: String) -> Dictionary` — Lo que se espera de responder la pregunta `i` con `resp`: {ok, aprob, riesgo, mal, relacion, postura} o {ok: false, razon}.
 - `responder(i: int, resp: String) -> Dictionary` — Responde la pregunta `i` (la próxima sin responder). {ok, viral, delta, relacion, fin} o {ok: false, razon} sin cambiar nada.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «punto».
+
+## `RebajaEmpresas` (`sim/rebaja_empresas.gd`)
+
+- `cfg() -> Dictionary` — Reglas de las rebajas (data/leyes.json › empresas_estado › rebaja).
+- `activas() -> Dictionary` — Rebajas vigentes en este gobierno: {id: semana en que partió}.
+- `costo_anual() -> float` — Lo que cuestan al año, en puntos de caja, las rebajas que rigen.
+- `pagan() -> float` — Parte del gasto público del año que cubre hoy el resultado de las empresas (0 a 1; cifra ilustrativa).
+- `falta(id: String) -> float` — Aporte de gestión que falta para poder aprobar esa rebaja (0 si alcanza).
+- `descubierto() -> float` — Puntos de caja al año que las rebajas cuestan por sobre lo que aporta hoy tu gestión.
+- `disponibles() -> Array` — Rebajas que existen en el año en que empezó este gobierno (en una época anterior al impuesto, no; una carrera larga llega a verlas).
+- `espera() -> int` — Semanas que faltan para poder pedir otro cambio de impuestos (0 si ya se puede).
+- `verificar(accion: String, id: String) -> Dictionary` — ¿Se puede dar o quitar esta rebaja hoy? {ok, razon}.
+- `aplicar(accion: String, id: String) -> String` — Ya verificada (MotorEmpresas.actuar o el replay).
+- `periodo(semanas: float) -> void` — Cada periodo de las empresas: la rebaja cuesta caja y la gente la nota.
 
 ## `RedCalles` (`sim/red_calles.gd`)
 

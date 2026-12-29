@@ -3149,6 +3149,21 @@ Cambio de la aprobación media del gobierno contra la misma partida sin puntos (
 **Pruebas:** `tests/test_sonidos_inauguracion.gd` (familias de `LLEGADA` existen, sonidos registrados y archivos de 0,5 a 4 s).
 
 
+## Las empresas del Estado permiten bajar impuestos (29-dic-2026)
+
+**Origen:** dueño, 7-dic-2026: «estas pueden ser rentables con el enfoque de un Estado empresario y no depender de impuestos»; 29-dic-2026: «esas 68 tambien agregalas» (registro de contenido perdido, entrada 31). Faltaba lo segundo: ganar plata con las empresas no cambiaba nada para la gente.
+
+- **Tres rebajas** (`sim/rebaja_empresas.gd`, `data/leyes.json › empresas_estado › rebaja`): menos IVA en la mesa, bencina de trabajo más barata y menos impuesto a las pymes. Solo se aprueban si lo que tu gestión les suma a las empresas las cubre 1,25 veces, junto con las que ya rigen; cuestan 3 de capital y piden 10 semanas entre una y otra. Después cuestan caja y suben la aprobación cada mes, con su motivo en la semana. Si las empresas bajan, la rebaja sigue, la paga la caja y la pantalla lo avisa. Quitarla baja 2,5 la aprobación. Tu próximo gobierno las hereda.
+- **La pantalla dice qué parte del gasto público pagan las empresas**, cuánto suma tu gestión y cuánto falta para cada rebaja. La ficha de cada empresa dice, antes de invertir, cuánto rinde al año y en cuántos años se paga, o que casi no rinde: antes decía «+40 %» también para una empresa chica, donde es casi nada.
+- **Épocas:** desde 1990. **Guardado:** entradas «ext» del módulo empresas; sin rebajas no hay clave nueva y la partida es la misma.
+- **Cifras ilustrativas.** El gasto público del año (240 puntos, 24 % del PIB) es un orden de magnitud: la fuente de Hacienda no se pudo leer.
+
+**Equilibrio** (dificultad normal, 20 gobiernos por caso, mismas semillas, contra no invertir). Invertir bien sin rebajas: −0,8 ± 0,7 de aprobación media (experto) y −0,1 ± 0,4 (sistemas). Con rebajas: +1,2 ± 0,9 y +1,2 ± 0,6. Era la meta: que invertir bien sume entre 1 y 3 puntos dentro del mandato. Con costos más altos (2,6, 1,8 y 1,6 al año) daba −0,3 ± 1,0 y +1,3 ± 0,5: al experto no le convenía.
+
+**Segundo revisor (29-dic-2026):** dos carreras de tres gobiernos, venta de Codelco con una rebaja vigente y abusos (quitar y volver a aprobar, invertir lo mínimo): sin caídas ni ventaja clara. Corregido: la ficha prometía más de lo que rendía cuando ya se había invertido mucho (ahora usa la misma curva que la caja), la tarjeta decía «sin descuidar la caja» junto al aviso de que faltaba plata, y una carrera empezada antes de 1990 no llegaba a ver las rebajas.
+
+**Pruebas:** `tests/test_rebaja_empresas.gd` (nueva).
+
 ## Tu rasgo gobierna y las regiones cuentan su historia (29-dic-2026)
 
 **Origen:** el dueño, 29-dic-2026: «esas 68 tambien agregalas» (registro de contenido perdido, entradas 30 y 33). Sin mecánicas ni pantallas nuevas: solo datos sobre sistemas que ya existían.

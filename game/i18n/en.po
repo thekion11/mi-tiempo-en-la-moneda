@@ -23608,6 +23608,54 @@ msgstr "Of those, %s from your life before La Moneda"
 msgid "Tu gente en La Moneda, de noche: %s."
 msgstr "Your people at La Moneda, at night: %s."
 
+msgid "Lo que ganan, para tu bolsillo"
+msgstr "What they earn, in people's pockets"
+
+msgid "Las empresas pagan %s %% del gasto público de un año."
+msgstr "The companies pay for %s%% of a year's public spending."
+
+msgid "Tu gestión les suma %s al año."
+msgstr "Your management adds %s a year."
+
+msgid "Con eso puedes bajar impuestos sin descuidar la caja."
+msgstr "With that you can cut taxes without neglecting the treasury."
+
+msgid "Invierte en las que rinden más (míralo en su ficha) y con eso podrás bajar impuestos."
+msgstr "Invest in the ones that pay off most (see their profile) and you will be able to cut taxes with it."
+
+msgid "Ojo: tus rebajas cuestan %s al año más de lo que aportan. La diferencia sale de la caja."
+msgstr "Careful: your tax cuts cost %s a year more than the companies bring in. The difference comes out of the treasury."
+
+msgid "Las rebajas que rigen cuestan %s al año y están cubiertas."
+msgstr "The tax cuts in force cost %s a year and are covered."
+
+msgid "Próximo cambio de impuestos: en %s."
+msgstr "Next tax change: in %s."
+
+msgid "Falta que tus empresas aporten %s más al año."
+msgstr "Your companies need to bring in %s more a year."
+
+msgid "Rige desde hace %s."
+msgstr "In force for %s."
+
+msgid "Rige desde esta semana."
+msgstr "In force since this week."
+
+msgid "Caja %s al año"
+msgstr "Treasury %s a year"
+
+msgid "Aprobación +%s al mes"
+msgstr "Approval +%s a month"
+
+msgid "Quitarla: aprobación %s"
+msgstr "Repeal it: approval %s"
+
+msgid "Más inversión"
+msgstr "More investment"
+
+msgid "Precios más bajos"
+msgstr "Lower prices"
+
 msgid "%d sem"
 msgstr "%d wks"
 
@@ -23863,6 +23911,27 @@ msgstr "Up %s in %s."
 
 msgid "Capital −%s"
 msgstr "Capital −%s"
+
+msgid "Casi no rinde: no se paga en %d años"
+msgstr "Hardly pays off: not recovered in %d years"
+
+msgid "%s al año · se paga en %s"
+msgstr "%s a year · pays for itself in %s"
+
+msgid "Aprobar"
+msgstr "Approve"
+
+msgid "Lo que ganan tus empresas todavía no alcanza para pagar esta rebaja: hazlas rendir más primero."
+msgstr "What your companies earn is not yet enough to pay for this tax cut: make them pay off more first."
+
+msgid "El Congreso acaba de votar un cambio de impuestos: espera unas semanas antes de pedir otro."
+msgstr "Congress has just voted a tax change: wait a few weeks before asking for another."
+
+msgid "rebajas de impuestos pagadas con las empresas"
+msgstr "tax cuts paid for by the companies"
+
+msgid "se acabó una rebaja de impuestos"
+msgstr "a tax cut ended"
 
 msgid "Se suspende"
 msgstr "Suspended"
