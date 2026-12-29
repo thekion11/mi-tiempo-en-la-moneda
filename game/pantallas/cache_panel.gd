@@ -14,7 +14,7 @@ extends RefCounted
 ## costaba armarlo entero, ~300 ms). Lo oculto no se dibuja y lo que tiene _process se detiene solo (ProcesoVisible, #228); no se
 ## pausa el nodo, porque un tween de entrada pausado a la mitad quedaría sin terminar (tests/test_animaciones_completas.gd). Un
 ## panel guardado cuya huella ya no calza no se volverá a usar: se libera al pasar a otro, para no ocupar memoria de balde
-## (Congreso ~18 MB, Gabinete ~7,5 y Nación ~5,4). El Comité no se guarda así (su vista 3D es pesada); se libera como siempre,
+## (Congreso ~19 MB, Gabinete ~7 y Nación ~5; los tres, ~31). El Comité no se guarda así (su vista 3D es pesada); se libera como siempre,
 ## igual que cualquier hoja abierta encima de un panel.
 
 const META := "huella_panel"
