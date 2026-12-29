@@ -24120,3 +24120,7 @@ msgstr "It also strains: %s."
 
 msgid "También vuelve a la normalidad: %s."
 msgstr "Also back to normal: %s."
+
+msgctxt "firma"
+msgid "Presidencia de la República"
+msgstr "President of the Republic"
