@@ -7,6 +7,7 @@ extends RefCounted
 
 const ANCHO_DERECHA := 178.0  # el riel de regiones y, en vertical, los accesos del equipo encima
 const LIBRE_IZQ := 58.0  # hasta dónde llegan, al menos, los accesos de la izquierda en vertical
+const ANCHO_PASTILLAS := 1100.0  # en horizontal, desde este ancho las pastillas con nombre caben sin pisar Chile
 const COLUMNA_H := 520  # ancho de la columna derecha en el formato horizontal
 const ALTO_COMPACTO := 700.0  # en horizontal, por debajo de este alto lógico la columna usa la disposición compacta (sin la fila «Tu mano», mano y Corrector más bajos)
 const ALTO_MANO_BAJA := 168.0  # alto de la mano en pantalla baja (antes 198): el mapa gana ~30 px (§EF punto 6)
@@ -87,25 +88,28 @@ static func construir(d: PantallaDia) -> Control:
 			d.add_child(FichaRegion.crear(d.motor, id, func() -> void: d._abrir_panel("nacion"), func(t: String) -> void: PanelGira.tras_gira(d, t))))
 	var accesos := _accesos(d, corto)
 	d._mapa.add_child(accesos)
-	var equipo := _equipo(d, horizontal)
-	(d._mapa if horizontal else derecha).add_child(equipo)
+	var ancho := horizontal and Disposicion.lienzo().x >= ANCHO_PASTILLAS  # una ventana de 1024 también usa las fichas: ahí las pastillas caen sobre el norte
+	var equipo := _equipo(d, ancho)
+	(d._mapa if ancho else derecha).add_child(equipo)
 	derecha.add_child(d._riel)
+	d._riel.get_v_scroll_bar().value_changed.connect(func(_v: float) -> void: d._mapa.queue_redraw())  # la línea punteada sigue a la fila elegida
 	d._mapa.add_child(derecha)
-	if not horizontal:
+	if not ancho:
 		var encajar := func() -> void: _encajar(d._mapa, accesos)
 		d._mapa.resized.connect(encajar)
 		accesos.item_rect_changed.connect(encajar)  # en inglés «Neighbours» ensancha la columna
 		encajar.call()
 	var zonas := func() -> void:  # los nombres de ciudad no quedan bajo los botones redondos de las dos columnas
 		var z: Array[Rect2] = []
-		for c: Control in [accesos, equipo if horizontal else derecha]:
+		for c: Control in [accesos, derecha, equipo] if ancho else [accesos, derecha]:
 			if c.size.y > 0.0:
 				z.append(Rect2(c.position, c.size).grow(2.0))
 		if z != d._mapa.zonas_rotulos:
 			d._mapa.zonas_rotulos = z
 			d._mapa.queue_redraw()
 	accesos.item_rect_changed.connect(zonas)
-	(equipo if horizontal else derecha).item_rect_changed.connect(zonas)
+	derecha.item_rect_changed.connect(zonas)
+	equipo.item_rect_changed.connect(zonas)
 	d.add_child(DeslizarPestanas.crear(d))  # #27: deslizar sobre la barra o la cabecera cambia de pestaña (nunca sobre el mapa ni la mano)
 	var cab_mano := HBoxContainer.new()
 	var mm := MarginContainer.new()

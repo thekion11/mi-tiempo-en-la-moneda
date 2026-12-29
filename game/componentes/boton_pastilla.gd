@@ -4,7 +4,7 @@ extends RefCounted
 
 
 const ANCHO_FICHA := 44.5  # cuatro por fila sobre el riel (178 px)
-const CORTO := {"Social media": "Social", "Objetivos": "Metas", "Objectives": "Goals"}  # nombres que no caben en la ficha
+const CORTO := {"Social media": "Social", "Objetivos": "Metas", "Objectives": "Goals", "Roadmap": "Plan", "Your line": "Line"}  # nombres que no caben en la ficha
 static var compacta := false  # el teléfono en vertical usa fichas chicas (CuerpoDia._equipo lo fija al armar el día)
 
 
@@ -93,11 +93,7 @@ static func nombrar(b: Button, texto: String) -> void:
 	l.text = texto
 	if compacta:
 		l.text = String(CORTO.get(texto, texto))
-		var f := l.get_theme_font("font")
-		var t := 10
-		while t > 8 and f.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, t).x > ANCHO_FICHA - 2.0:
-			t -= 1
-		l.add_theme_font_size_override("font_size", t)
+		l.add_theme_font_size_override("font_size", 10)
 	else:
 		_ancho(b)
 

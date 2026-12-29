@@ -21,7 +21,7 @@ func _ir() -> void:
 	var m := AyudaV2.gobierno(datos, 7)
 	for i in range(30):
 		m.terminar_turno()
-	for tam: Vector2i in [Vector2i(390, 844), Vector2i(390, 693), Vector2i(430, 932), Vector2i(1280, 720), Vector2i(1920, 1080)]:
+	for tam: Vector2i in [Vector2i(390, 844), Vector2i(390, 693), Vector2i(430, 932), Vector2i(1024, 768), Vector2i(1280, 720), Vector2i(1920, 1080)]:
 		for idioma in ["es", "en"]:
 			Idioma.aplicar(idioma)
 			Disposicion.escritorio = tam.x > 700
@@ -36,13 +36,16 @@ func _ir() -> void:
 			d.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 			await _cuadros(4)
 			_mirar(d, "%s %s" % [tam, idioma], 0)
+			_ciudades(d, "%s %s" % [tam, idioma])
+			if idioma == "es":
+				await _linea(d, "%s" % tam)
 			for b: Button in d._mapa.find_children("Acceso*", "Button", true, false):
 				if b.name != "AccesoDespacho":
 					BotonPastilla.aviso(b, 12)
 				b.visible = true
 			BotonPastilla.nombrar(d._mapa.find_child("AccesoRuta", true, false), Idioma.t("%d sem" if BotonPastilla.compacta else "Ruta · %d sem") % 88)
 			await _cuadros(4)
-			_mirar(d, "%s %s, con todas" % [tam, idioma], 40 if tam.x > 700 else 0)
+			_mirar(d, "%s %s, con todas" % [tam, idioma], 40 if tam.x > 1100 else 0)
 			d.queue_free()
 			await _cuadros(2)
 	Idioma.aplicar("es")
@@ -92,8 +95,40 @@ func _nombre(b: Button, donde: String) -> void:
 	if l == null:
 		return
 	var ancho := l.get_theme_font("font").get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x
+	_check(l.get_theme_font_size("font_size") >= 10, "%s: «%s» va con letra bajo 10" % [donde, l.text])
 	_check(ancho <= b.size.x + 0.5 and l.text != "", "%s: el nombre «%s» no cabe en su ficha (%.0f de %.0f)" % [donde, l.text, ancho, b.size.x])
 	if g != null and g.visible:
 		_check(b.get_global_rect().grow(3.0).encloses(g.get_global_rect()) and not g.get_global_rect().intersects(l.get_global_rect()), "%s: el globo de «%s» tapa el nombre o se sale" % [donde, l.text])
 		for i: Icono in b.find_children("*", "Icono", true, false):
 			_check(not g.get_global_rect().grow(-2.0).intersects(i.get_global_rect()), "%s: el globo de «%s» tapa el ícono" % [donde, l.text])
+
+
+func _ciudades(d: PantallaDia, donde: String) -> void:
+	## Las dos columnas están avisadas al mapa: ningún nombre de ciudad cae bajo un botón, bajo la lista ni fuera del mapa.
+	var m := d._mapa
+	for c: Control in [d._riel] + m.find_children("Acceso*", "Button", true, false):
+		if c.is_visible_in_tree():
+			var r := m.get_global_transform().affine_inverse() * c.get_global_rect()
+			_check(m.zonas_rotulos.any(func(z: Rect2) -> bool: return z.grow(1.0).encloses(r)), "%s: el mapa no sabe que «%s» tapa sus nombres" % [donde, c.name])
+	_check(MapaDecor._tapado(m, Vector2(m.size.x * 0.5, m.size.y + 5.0), 20.0), "%s: un nombre puede quedar bajo el borde del mapa" % donde)
+
+
+func _linea(d: PantallaDia, donde: String) -> void:
+	## La línea punteada se vuelve a dibujar cuando la lista se desplaza: no apunta a donde la fila estaba antes.
+	var barra := d._riel.get_v_scroll_bar()
+	if barra.max_value <= barra.page:
+		return
+	await _cuadros(2)
+	var veces := [0]
+	d._mapa.draw.connect(func() -> void: veces[0] += 1)
+	var antes := d._riel.scroll_vertical
+	d._mapa.set_process(false)
+	await _cuadros(3)
+	veces[0] = 0
+	await _cuadros(3)
+	var quieto: int = veces[0]
+	d._riel.scroll_vertical = 40
+	await _cuadros(3)
+	_check(quieto > 0 or veces[0] > 0, "%s: al mover la lista, la línea punteada no se vuelve a dibujar" % donde)
+	d._riel.scroll_vertical = antes
+	d._mapa.set_process(true)
