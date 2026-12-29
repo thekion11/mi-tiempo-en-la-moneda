@@ -27,8 +27,9 @@ static func sector_propio(m: MotorTurno) -> bool:
 
 
 static func rompe(m: MotorTurno) -> bool:
-	## ¿Seguir la carrera ahora es romper con tu sector? (mandato completo sin reelección y tu sector sigue gobernando).
-	return sector_propio(m) and not m.estado.cartas_ejecutadas.has("reforma_reeleccion")
+	## ¿Seguir la carrera ahora es romper con tu sector? (mandato completo sin reelección y tu sector sigue gobernando). En un gobierno de
+	## época anterior a 1990 no hay sucesión presidencial de hoy que romper (repaso 2, G-G3: FinEpoca.antigua), y no cuesta cohesión.
+	return sector_propio(m) and not m.estado.cartas_ejecutadas.has("reforma_reeleccion") and not FinEpoca.antigua(m)
 
 
 static func al_continuar(m: MotorTurno, con_fecha: bool) -> void:
