@@ -10,7 +10,7 @@
     "semanas_balotaje": 4,
     "umbral_pasa_balotaje": 38.0,
     "umbral_victoria_balotaje": 50.0,
-    "nota_balotaje": "Revisión 16-dic-2026 (pedido del dueño: «buscas todas las mejoras … y despues la arreglas»): en la segunda vuelta gana la mayoría simple de votos válidos entre dos candidaturas (Art. 26 CPR), así que el umbral es 50 y no se le suma el ajuste de dificultad; antes seguía en 52 (54,2 en difícil) y solo se ganaban 3 de 76 segundas vueltas."
+    "nota_balotaje": "Revisión 16-dic-2026 (pedido del dueño: «buscas todas las mejoras … y despues la arreglas»): en la segunda vuelta gana quien pasa de la mitad de los votos válidos (Art. 26 CPR), así que el umbral es 50 y no se le suma el ajuste de dificultad; antes seguía en 52 (54,2 en difícil) y solo se ganaban 3 de 76 segundas vueltas."
   },
   "director_eventos": {
     "nota": "Director de eventos: peso_sorteo es RELATIVO (no una probabilidad). Cada semana, con prob_semana ocurre como máximo un evento aleatorio; prob_decision es la parte de esos que pide una decisión. Ningún evento se repite antes de cooldown_evento semanas, ninguno de su misma familia antes de cooldown_familia, y entre decisiones pasan al menos cooldown_decision semanas. Los eventos programados no pasan por el director.",

@@ -135,7 +135,7 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 		var av := Tema.etiqueta(Idioma.t("Aviso: no llegaste al umbral, pero superaste el piso. Tienes %d semanas más de campaña para subir tu aprobación; en la segunda vuelta necesitas más del %.0f %%, sin ajuste por dificultad.") % [int(h["semanas_balotaje"]), UmbralEleccion.de_ronda(motor, 2)], 12, Tema.TINTA, false, 600)
 		cuerpo.add_child(FilasUI.tarjeta(av, Tema.ORO))
 	elif not res["electo"] and ronda == 2:  # en primera vuelta el porqué ya dice el piso y el umbral en una sola frase (§R9)
-		cuerpo.add_child(Tema.etiqueta(Idioma.t("La aprobación quedó bajo %.0f %%.") % umbral, 12, FilasUI.ROJO_TEXTO, false, 600))
+		cuerpo.add_child(Tema.etiqueta(Idioma.t("La aprobación no pasó del %.0f %%.") % umbral, 12, FilasUI.ROJO_TEXTO, false, 600))
 	var lista := FilasUI.col(5)
 	if por_region.is_empty():
 		cuerpo.add_child(FilasUI.titulo("Aprobación por región"))
@@ -347,7 +347,7 @@ static func con_poblacion(motor: MotorTurno, res: Dictionary) -> Dictionary:
 	var lim: Dictionary = motor.catalogo_leyes["limites_indicadores"]
 	var desplaza := float(res["voto_final"]) - motor.estado.ind("aprobacion")
 	var r := res.duplicate()
-	r.merge(VotoRegional.calcular(motor.regiones, motor.estado.aprobacion_regional, desplaza, float(lim["min"]), float(lim["max"]), float(res["umbral"]), 0.0, 0, 1, 1, motor.piso.pisos()))
+	r.merge(VotoRegional.calcular(motor.regiones, motor.estado.aprobacion_regional, desplaza, float(lim["min"]), float(lim["max"]), float(res["umbral"]), 0.0, 0, 1, int(res.get("ronda", 1)), motor.piso.pisos()))
 	return r
 
 
@@ -377,7 +377,7 @@ static func porque(res: Dictionary, piso: float) -> String:
 		return Idioma.t("Te faltaron %s para el umbral de %s, pero pasaste el piso de %s: hay segunda vuelta.%s") % [_puntos(umbral - voto), Tema.pct(umbral), Tema.pct(piso), regiones]
 	if int(res["ronda"]) == 1:  # §R9: un solo relato coherente (antes «necesitabas 38 %» arriba y «umbral 52 %» abajo)
 		return Idioma.t("Sacaste %s: para ganar hacía falta %s y para pasar a segunda vuelta, %s. Te faltaron %s para la segunda vuelta.%s") % [Tema.pct(voto), Tema.pct(umbral), Tema.pct(piso), _puntos(piso - voto), regiones]
-	return Idioma.t("Sacaste %s y necesitabas %s: te faltaron %s.%s") % [Tema.pct(voto), Tema.pct(umbral), _puntos(umbral - voto), regiones]
+	return Idioma.t("Sacaste %s y necesitabas más del %s: te faltaron %s.%s") % [Tema.pct(voto), Tema.pct(umbral), _puntos(umbral - voto), regiones]
 
 
 static func texto_campana(motor: MotorTurno) -> String:

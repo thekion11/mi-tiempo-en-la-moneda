@@ -95,6 +95,8 @@ static func _cumple(m: MotorTurno, si: Dictionary) -> bool:
 		return false
 	if si.has("decision"):
 		return int(m.estado.decisiones.get(String(si["decision"]["evento"]), -1)) == int(si["decision"]["idx"])
+	if not si.has("ind"):
+		return true
 	var v := m.estado.ind(String(si["ind"]))
 	return (si.has("bajo") and v < float(si["bajo"])) or (si.has("sobre") and v > float(si["sobre"]))
 
