@@ -58,7 +58,7 @@ static func partido_valido(p: Variant) -> bool:
 
 static func _desafio_valido(d: Variant) -> bool:
 	## Desafío de la semana (DesafioSemanal.partido): semana y modificador como texto; «economia», si está, con números finitos; «crisis»,
-	## si está, {tipo, semana} (v2), y «escenario», el id de la rotación.
+	## si está, {tipo, semana} (v2), «escenario», el id de la rotación, y «aprobacion_al_asumir», si está, un número entre −100 y 0.
 	if not (d is Dictionary) or not (d.get("semana") is String) or not (d.get("modificador") is String):
 		return false
 	var cr: Variant = d.get("crisis", {})  # v2: crisis central {tipo, semana}
@@ -66,6 +66,8 @@ static func _desafio_valido(d: Variant) -> bool:
 		return false
 	if d.has("escenario") and not (d["escenario"] is String):
 		return false
+	if d.has("aprobacion_al_asumir") and not (_numero(d["aprobacion_al_asumir"]) and float(d["aprobacion_al_asumir"]) <= 0.0 and float(d["aprobacion_al_asumir"]) >= -100.0):
+		return false  # castigo de aprobación al asumir («cuesta arriba»): un número entre −100 y 0
 	var eco: Variant = d.get("economia", {})
 	return eco is Dictionary and (eco as Dictionary).values().all(func(v: Variant) -> bool: return _numero(v) and is_finite(float(v)))
 

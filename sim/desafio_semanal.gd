@@ -185,8 +185,9 @@ static func escenario(cond: Dictionary, datos: Dictionary) -> Dictionary:
 
 static func partido(cond: Dictionary, datos: Dictionary) -> Dictionary:
 	## Partido inicial del desafío: el de un partido propio con las condiciones de la semana y el modificador ya aplicado a los
-	## indicadores. Lleva «desafio» {semana, modificador, economia, crisis, escenario} para el ranking, el empuje económico al crear la
-	## partida y la crisis programada; y, en la v2, el escenario de la semana (empieza en el gobierno).
+	## indicadores. Lleva «desafio» {semana, modificador, economia, aprobacion_al_asumir, crisis, escenario} para el ranking, el empuje
+	## económico y el castigo de aprobación al crear la partida (escritos en el partido: leyes.json › desafio_semanal no entra en la huella
+	## de los datos) y la crisis programada; y, en la v2, el escenario de la semana (empieza en el gobierno).
 	var leyes: Dictionary = datos["leyes"]
 	var resp: Array[Dictionary] = []
 	for i in range((cond["respuestas"] as Array).size()):
@@ -205,6 +206,8 @@ static func partido(cond: Dictionary, datos: Dictionary) -> Dictionary:
 	var meta := {"semana": String(cond["clave"]), "modificador": String(mod["id"])}
 	if not (mod.get("economia", {}) as Dictionary).is_empty():
 		meta["economia"] = (mod["economia"] as Dictionary).duplicate()
+	if float((mod.get("indicadores", {}) as Dictionary).get("aprobacion", 0.0)) < 0.0:  # castigo que se aplica al asumir (cuesta_al_asumir)
+		meta["aprobacion_al_asumir"] = float(mod["indicadores"]["aprobacion"])
 	if cond.get("crisis") is Dictionary:
 		meta["crisis"] = (cond["crisis"] as Dictionary).duplicate()
 	var esc := escenario(cond, datos)
@@ -240,7 +243,10 @@ static func cuesta_al_asumir(motor: MotorTurno, d: Dictionary, aprobacion_antes:
 	## (InicioEscenario._gobierno), lo que borraba el castigo de aprobación del modificador («Asumes cuesta arriba», −7): la semana
 	## quedaba igual que sin él. Aquí, ya asumido, se devuelve el castigo: la aprobación queda `delta` más abajo que la misma partida sin
 	## modificador (o la del partido, si ya estaba más abajo que eso). Solo castigos (delta < 0), solo si la partida ya está en el gobierno.
-	var delta := float((modificador(motor.catalogo_leyes, String(d.get("modificador", ""))).get("indicadores", {}) as Dictionary).get("aprobacion", 0.0))
+	## `delta` sale del partido guardado («aprobacion_al_asumir», escrito por `partido`), no de leyes.json, que está fuera de la huella de
+	## los datos: cambiar esa cifra no cambia cómo se reproduce un guardado, y uno sin el dato (hecho antes) se reproduce como se jugó.
+	var v: Variant = d.get("aprobacion_al_asumir", 0.0)
+	var delta := float(v) if (v is float or v is int) else 0.0
 	if delta >= 0.0 or not is_finite(aprobacion_antes) or motor.estado.etapa != "gobierno":
 		return
 	var paso := maxf(aprobacion_antes - motor.estado.ind("aprobacion"), delta)  # lo que el piso de asumir le quitó al castigo, hasta delta
