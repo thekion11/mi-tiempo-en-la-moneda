@@ -1448,6 +1448,10 @@
    "desde": 2013,
    "razon": "Vitrina del deporte (docs/VITRINA.md): sigue a la cadena del Ministerio del Deporte, creado en 2013."
   },
+  "evt_vit_sede_gana_j": {
+   "desde": 2013,
+   "razon": "Vitrina del deporte (docs/VITRINA.md): la sede que pide el jugador; no se postula en gobiernos de época."
+  },
   "evt_vit_sede_pierde": {
    "desde": 2013,
    "razon": "Vitrina del deporte (docs/VITRINA.md): sigue a la cadena del Ministerio del Deporte, creado en 2013."
