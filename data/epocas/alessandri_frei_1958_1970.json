@@ -664,6 +664,21 @@
      "Terremoto de 1960 obliga a reasignar el presupuesto."
     ]
    },
+   "eleccion": {
+    "fecha": "1958-09-04",
+    "resultado": "Jorge Alessandri Rodríguez 31,2 % (389.909 votos); Salvador Allende Gossens 28,5 %; Eduardo Frei Montalva 20,5 %; Luis Bossay Leiva 15,4 %; Antonio Zamorano Herrera 3,3 %. Sin mayoría absoluta.",
+    "fuentes": [
+     "bcn_elec_pres_1958"
+    ],
+    "congreso_pleno": {
+     "fecha": "1958-10-24",
+     "resultado": "Jorge Alessandri Rodríguez 147 votos; Salvador Allende Gossens 26; 14 en blanco.",
+     "fuentes": [
+      "frus_1958_60_chile",
+      "bcn_elec_pres_1958"
+     ]
+    }
+   },
    "fuentes": [
     "bcn_bio_alessandri_rodriguez",
     "bcn_elec_pres_1958",
@@ -674,7 +689,8 @@
     "wiki_en_elec_1961",
     "wiki_en_elec_1957",
     "bcn_bio_duran",
-    "bcn_elec_1961"
+    "bcn_elec_1961",
+    "frus_1958_60_chile"
    ]
   },
   {
@@ -1348,6 +1364,13 @@
      "Exportaciones récord en 1969."
     ]
    },
+   "eleccion": {
+    "fecha": "1964-09-04",
+    "resultado": "Eduardo Frei Montalva 55,7 % (1.409.012 votos); Salvador Allende Gossens 38,6 %; Julio Durán Neumann 5,0 %. Mayoría absoluta: no necesitó al Congreso Pleno.",
+    "fuentes": [
+     "bcn_elec_pres_1964"
+    ]
+   },
    "fuentes": [
     "bcn_bio_frei",
     "bcn_elec_pres_1964",
@@ -1588,6 +1611,14 @@
    "url": "https://www.biobiochile.cl/noticias/nacional/region-de-los-lagos/2021/03/09/52-anos-de-la-matanza-de-pampa-irigoin.shtml",
    "consultado": "2026-12-22",
    "tipo": "secundaria"
+  },
+  {
+   "id": "frus_1958_60_chile",
+   "institucion": "Office of the Historian (Departamento de Estado de Estados Unidos)",
+   "titulo": "Foreign Relations of the United States, 1958-1960, vol. V, Microfiche Supplement, Chile, doc. CH-8 (Editorial Note)",
+   "url": "https://history.state.gov/historicaldocuments/frus1958-60v05mSupp/ch_d8",
+   "consultado": "2026-12-29",
+   "tipo": "primaria"
   }
  ]
 }

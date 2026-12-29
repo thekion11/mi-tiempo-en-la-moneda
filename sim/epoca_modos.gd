@@ -7,7 +7,9 @@ extends RefCounted
 ## - «Jugar como»: empieza en el gobierno con `jugador` = {partido: el bando del gobernante (gobernante.bando, que resuelve
 ##   tools/importar_epocas.py), nombre: el gobernante si su nombre es utilizable (gobernante.real)}; si no es utilizable, sin nombre: juegas
 ##   con el tuyo y la interfaz dice «el gobernante de la época». Sin bando conocido (un gobierno) no se ofrece.
-## - «Enfrentar al presidente real»: solo los gobiernos que traen `eleccion` (la fecha de la elección real: los 9 de la transición). Empieza
+## - «Enfrentar al presidente real»: solo los gobiernos que traen `eleccion` (la fecha de la elección real: los 9 de la transición y, de
+##   tools/epocas_elecciones.json, las 8 elecciones de 1932 a 1970; `congreso` es true si en la historia real decidió el Congreso Pleno,
+##   en 1946, 1952, 1958 y 1970: la hoja de inicio lo dice, y el juego sigue decidiendo por tu votación contra el umbral). Empieza
 ##   en la campaña con `rival` = {nombre: el presidente real si es utilizable, si no indice.json › escenario.modos.rival_generico («la
 ##   candidatura que ganó la elección real»: en 2010-2026 ganó la oposición, así que no se dice «oficialista»); partido: su bando; estilo:
 ##   rival_historico.presidente_real.estilo, solo si el nombre es utilizable (el estilo describe a la persona)}.
@@ -47,7 +49,7 @@ static func _nombre_partido(esc: Dictionary, pid: String) -> String:
 
 static func info(datos: Dictionary, epoca: Dictionary, gob_id: String, esc: Dictionary) -> Dictionary:
 	## Modos que ofrece el gobierno `gob_id` para su escenario `esc` (el de Epoca.a_escenario): {jugar_como: {nombre ("" si no es
-	## utilizable), partido, partido_nombre} o {}, enfrentar: {nombre, real, partido, partido_nombre, estilo} o {}}.
+	## utilizable), partido, partido_nombre} o {}, enfrentar: {nombre, real, partido, partido_nombre, congreso, estilo} o {}}.
 	var out := {JUGAR_COMO: {}, ENFRENTAR: {}}
 	var g := Epoca.gobierno(epoca, gob_id)
 	var pid := partido_gobernante(esc, g)
@@ -64,7 +66,7 @@ static func info(datos: Dictionary, epoca: Dictionary, gob_id: String, esc: Dict
 	var prd: Dictionary = pr if pr is Dictionary else {}
 	var real_pr := real and bool(prd.get("real", false))
 	out[ENFRENTAR] = {"nombre": Epoca._texto(String(prd.get("nombre", "")) if real_pr else String(_cfg().get("rival_generico", "")), int(r.get("max_alias", 0)), r),
-		"real": real_pr, "partido": pid, "partido_nombre": pn,
+		"real": real_pr, "partido": pid, "partido_nombre": pn, "congreso": (g["eleccion"] as Dictionary).get("congreso_pleno") is Dictionary,
 		"estilo": Epoca._texto(sin_notas(String(prd.get("estilo", ""))), int(r.get("max_texto_evento", 0)), r) if real_pr else ""}  # sin nombre, sin su estilo
 	return out
 

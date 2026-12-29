@@ -12697,6 +12697,9 @@ msgstr "Face the real president"
 msgid "Empiezas en la campaña y tu rival es %s (%s). Si ganas la elección, cambias la historia."
 msgstr "You start in the campaign and your rival is %s (%s). If you win the election, you change history."
 
+msgid "En la elección real nadie sacó mayoría absoluta y el Congreso Pleno eligió entre las dos primeras mayorías; aquí decide tu votación."
+msgstr "In the real election no one won an absolute majority and the full Congress chose between the two front-runners; here your vote decides."
+
 msgid "Juego libre"
 msgstr "Free play"
 

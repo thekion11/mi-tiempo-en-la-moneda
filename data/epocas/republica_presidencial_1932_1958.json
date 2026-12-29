@@ -575,6 +575,14 @@
      "Obras: Estadio Nacional y Barrio Cívico."
     ]
    },
+   "eleccion": {
+    "fecha": "1932-10-30",
+    "resultado": "Arturo Alessandri Palma 55,05 %; Marmaduke Grove Vallejo 17,64 %; Héctor Rodríguez de la Sotta 13,68 %; Enrique Zañartu Prieto 12,43 %; Elías Lafertte Gaviño 1,20 %. Mayoría absoluta.",
+    "fuentes": [
+     "wiki_en_elec_1932",
+     "bcn_bio_alessandri_palma"
+    ]
+   },
    "fuentes": [
     "bcn_bio_alessandri_palma",
     "mc_ross",
@@ -1144,6 +1152,14 @@
     "hechos": [
      "CORFO creada en 1939 con impuestos adicionales al cobre.",
      "Industrialización por sustitución de importaciones."
+    ]
+   },
+   "eleccion": {
+    "fecha": "1938-10-25",
+    "resultado": "Pedro Aguirre Cerda 50,45 % (222.720 votos); Gustavo Ross Santa María 49,52 % (218.609). Mayoría absoluta.",
+    "fuentes": [
+     "wiki_en_pres_1938",
+     "bcn_bio_aguirre_cerda"
     ]
    },
    "fuentes": [
@@ -1911,6 +1927,14 @@
     "hechos": [
      "ENDESA fundada en diciembre de 1943.",
      "CORFO descubre petróleo en Magallanes (29-12-1945)."
+    ]
+   },
+   "eleccion": {
+    "fecha": "1942-02-01",
+    "resultado": "Juan Antonio Ríos Morales 55,95 % (260.034 votos); Carlos Ibáñez del Campo 44,03 % (204.635). Mayoría absoluta.",
+    "fuentes": [
+     "wiki_en_pres_1942",
+     "bcn_bio_rios"
     ]
    },
    "fuentes": [
@@ -2825,6 +2849,22 @@
      "Inflación persistente; descontento en 1950."
     ]
    },
+   "eleccion": {
+    "fecha": "1946-09-04",
+    "resultado": "Gabriel González Videla 40,23 %; Eduardo Cruz-Coke Lassabe 29,81 %; Fernando Alessandri Rodríguez 27,42 %; Bernardo Ibáñez Águila 2,54 %. Sin mayoría absoluta.",
+    "fuentes": [
+     "wiki_en_pres_1946",
+     "bcn_bio_gonzalez_videla"
+    ],
+    "congreso_pleno": {
+     "fecha": "1946-10-24",
+     "resultado": "Gabriel González Videla 136 votos; Eduardo Cruz-Coke Lassabe 46.",
+     "fuentes": [
+      "bcn_bio_gonzalez_videla",
+      "wiki_en_pres_1946"
+     ]
+    }
+   },
    "fuentes": [
     "bcn_bio_gonzalez_videla",
     "mc_ley_defensa",
@@ -3442,6 +3482,22 @@
      "Misión Klein-Saks 1955-1958.",
      "Reforma simplifica controles de cambio a mediados de los 50."
     ]
+   },
+   "eleccion": {
+    "fecha": "1952-09-04",
+    "resultado": "Carlos Ibáñez del Campo 46,79 %; Arturo Matte Larraín 27,81 %; Pedro Enrique Alfonso Barrios 19,95 %; Salvador Allende Gossens 5,45 %. Sin mayoría absoluta.",
+    "fuentes": [
+     "bcn_elec_pres_1952",
+     "wiki_en_pres_1952"
+    ],
+    "congreso_pleno": {
+     "fecha": "1952-10-24",
+     "resultado": "Carlos Ibáñez del Campo 132 votos; Arturo Matte Larraín 12.",
+     "fuentes": [
+      "wiki_en_pres_1952",
+      "bcn_elec_pres_1952"
+     ]
+    }
    },
    "fuentes": [
     "bcn_bio_ibanez",

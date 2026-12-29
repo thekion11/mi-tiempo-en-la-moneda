@@ -136,7 +136,7 @@ func _todos(datos: Dictionary) -> void:
 				_check(_sin_vetados(JSON.stringify(c)), "%s/%s: sin nombres de personas no utilizables" % [gid, modo])
 				if not bool(g["gobernante"].get("real", false)):
 					_check(not (c.get("jugador", {}) as Dictionary).has("nombre"), "%s: un gobernante no utilizable no da nombre al jugador" % gid)
-	_check(como == 78 and enfr == 9 and historia == 79, "78 gobiernos con «Jugar como», 9 con «Enfrentar» y los 79 con lo que vino después (%d, %d, %d)" % [como, enfr, historia])
+	_check(como == 78 and enfr == 17 and historia == 79, "78 gobiernos con «Jugar como», 17 con «Enfrentar» (9 de la transición y 8 de 1932-1970, tools/epocas_elecciones.json) y los 79 con lo que vino después (%d, %d, %d)" % [como, enfr, historia])
 
 
 func _jugar_como(datos: Dictionary, esc: Dictionary, inf: Dictionary) -> MotorTurno:

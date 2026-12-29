@@ -18,7 +18,7 @@ from pathlib import Path
 import epocas_comun as ec
 import epocas_figuras as ef  # figuras jugables
 import epocas_cartas as ecar
-import epocas_ddhh as ddhh
+import epocas_ddhh as ddhh, epocas_elecciones as eel  # eel: elecciones presidenciales 1932-1970 (modo «Enfrentar al presidente real»)
 import epocas_eventos_genericos as eg
 import epocas_propias as ep, epocas_legitimidad as el, epocas_cascara as eca  # cartas y eventos de las épocas (escenario.propias); legitimidad; cáscara (escenario.cascara)
 FUENTE = Path("/mnt/project-files/mi-tiempo-en-la-moneda/epocas")
@@ -329,7 +329,7 @@ def importar(fuente: Path) -> int:
     cuenta = {k: 0 for k in ("gobernantes_neutros", "lideres_omitidos", "figuras_omitidas", "contrincantes_omitidos", "fuentes_neutralizadas")}
     ids = Ids(neutros)
     paquetes = [paquete(e, reg, limpiar, validos, ids, regex, cuenta, avisos) for e in epocas]
-    avisos += ddhh.aplicar(paquetes)  # hechos documentados de derechos humanos, economía y sociedad (tools/epocas_contenido_ddhh.json)
+    avisos += ddhh.aplicar(paquetes) + eel.aplicar(paquetes)  # hechos documentados de DD.HH., economía y sociedad (tools/epocas_contenido_ddhh.json); elecciones 1932-1970 (tools/epocas_elecciones.json)
     ec.SALIDA.mkdir(parents=True, exist_ok=True)
     for viejo in ec.SALIDA.glob("*.json"):
         viejo.unlink()
@@ -391,7 +391,7 @@ def verificar() -> int:
             err.append(f"{e['archivo']}: los gobiernos no coinciden con indice.json")
         err += [f"{e['archivo']}: {x}" for x in ec.revisar_paquete(p, validos, regex, vetados_id)]
         err += [f"{e['archivo']}: {x}" for g in p.get("gobiernos", []) for x in ec.revisar_inflacion(g, esc.get("economia", {}))]
-    err += ec.revisar_bando_curado(neutros.get("bando_gobernante", {}), por_id)
+    err += eel.revisar() + ec.revisar_bando_curado(neutros.get("bando_gobernante", {}), por_id)
     err += [f"indice.json: escenario.congreso.sin_congreso_gobiernos nombra «{g}», que no es un gobierno" for g in esc.get("congreso", {}).get("sin_congreso_gobiernos", []) if g not in por_id]
     for ruta, texto in ec.recorrer_textos(ind):
         err += [f"indice.json: nombre no utilizable «{f}» en {ruta}" for f, _p, _a, _b in ec.menciones(texto, regex)]
