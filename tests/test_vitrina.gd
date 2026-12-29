@@ -1,7 +1,7 @@
 extends SceneTree
 ## Que se note la inversión en deporte, ciencia y cultura (docs/VITRINA.md; dueño, 23-dic-2026: «la inversion de deporte, ciencias y cultura
 ## debe notarse, eventos de eso, campeonatos de deportes, poder ser sede con todo lo que conlleva»). Comprueba: los datos (12 cartas con área,
-## 26 eventos, los cuatro con fecha real con su fuente y meta.fecha_real, la candidatura del ministro que lleva a la carpeta); una carta del
+## 27 eventos (con la sede que pide el jugador), los cuatro con fecha real con su fuente y meta.fecha_real, la candidatura del ministro que lleva a la carpeta); una carta del
 ## área sube su nivel al tiro y su índice recién tras el rezago; el nivel se olvida hasta su piso; las temporadas rinden más con más nivel
 ## y salen como aviso breve (no ocupan el cupo de eventos); respaldar la candidatura abre la carpeta de la sede; dos partidas iguales y el
 ## replay dan lo mismo; un gobierno de época no trae temporadas ni los eventos con fecha de hoy; y Gestión › «Vitrina» se arma a 390 px y
@@ -66,7 +66,7 @@ func _datos(datos: Dictionary) -> void:
 	for e in datos["eventos"]:
 		if e.has("area"):
 			evs[String(e["id"])] = e
-	_check(evs.size() == 26, "26 eventos de las tres áreas (%d)" % evs.size())
+	_check(evs.size() == 27, "27 eventos de las tres áreas (%d)" % evs.size())
 	var fuentes := {}
 	for f in datos["fuentes"] if datos.has("fuentes") else Datos.leer_json("res://data/fuentes.json"):
 		fuentes[String(f["id"])] = f

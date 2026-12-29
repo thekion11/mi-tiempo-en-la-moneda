@@ -39,5 +39,5 @@ static func pista(est: EstadoSimulacion) -> String:
 			break
 		cayendo += 1
 	if cayendo == SEMANAS_CAYENDO and est.etapa == "gobierno":
-		return Idioma.t("Tu aprobación cae hace %d semanas: prueba con cartas regionales donde estás más bajo.") % SEMANAS_CAYENDO
+		return Idioma.t("Tu aprobación cae hace %d semanas: prueba con cartas regionales donde vas más abajo.") % SEMANAS_CAYENDO
 	return ""

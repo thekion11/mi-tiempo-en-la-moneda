@@ -70,7 +70,7 @@ FUENTES = {
                             "actores.consecuencias.por_actor.*.texto_aliado", "actores.consecuencias.por_actor.*.texto_hostil",
                             "indices_sociales.nucleo.*.nombre", "indices_sociales.nucleo.*.unidad", "indices_sociales.indices.*.nombre", "indices_sociales.indices.*.unidad",
                             "indices_sociales.panel.*.nombre", "indices_sociales.panel.*.texto", "vitrina.areas.*.nombre", "vitrina.areas.*.logros", "vitrina.nivel.tramos.*.nombre", "vitrina.temporadas.tramos.*.*.titulo", "vitrina.temporadas.tramos.*.*.texto",
-                            "vitrina.subida.textos.*.titulo", "vitrina.subida.textos.*.texto", "vitrina.sin_inversion.textos.*.titulo", "vitrina.sin_inversion.textos.*.texto", "economia.titulo_informe", "economia.texto_ilustrativo", "economia.texto_motivo", "economia.texto_motivo_fiscal", "economia.grupos.*.nombre", "economia.textos_estado.*", "economia.indicadores.*.nombre", "economia.indicadores.*.unidad",
+                            "vitrina.subida.textos.*.titulo", "vitrina.subida.textos.*.texto", "vitrina.sin_inversion.textos.*.titulo", "vitrina.sin_inversion.textos.*.texto", "vitrina.sede.tipos.*.nombre", "vitrina.sede.tipos.*.texto", "vitrina.sede.tipos.*.gana_texto.titulo", "vitrina.sede.tipos.*.gana_texto.texto", "vitrina.sede.preguntas.*", "vitrina.sede.carpeta.*.opciones.*.nombre", "vitrina.sede.textos.*", "vitrina.sede.legado.*", "economia.titulo_informe", "economia.texto_ilustrativo", "economia.texto_motivo", "economia.texto_motivo_fiscal", "economia.grupos.*.nombre", "economia.textos_estado.*", "economia.indicadores.*.nombre", "economia.indicadores.*.unidad",
                             "economia.indicadores.*.sectores.titulo", "economia.indicadores.*.sectores.texto_fuente", "economia.indicadores.*.sectores.partes.*.nombre", "economia.comunicados.*.*",
                             "economia.informe_real.escenarios.*.nombre", "economia.informe_real.escenarios.*.texto", "economia.informe_real.riesgos.textos.*", "economia.informe_real.resumen.*.titulo", "economia.informe_real.resumen.fiscal.texto",
                             "economia.informe_real.resumen.temas.*.titulo", "economia.informe_real.resumen.temas.*.textos.*", "economia.informe_real.resumen.politica.*.*",
@@ -78,9 +78,9 @@ FUENTES = {
                             "plebiscito.tipos.*.titulo", "plebiscito.acciones.*.titulo", "plebiscito.acciones.*.detalle", "plebiscito.texto_motivo", "medios_accion.*.texto_motivo", "medios_accion.filtracion.texto_revelado", "medios_accion.avisaje.escrutinio.texto_motivo",
                             "bancadas.texto_motivo", "redes.plantillas.*.texto", "bancadas.ofertas.*.titulo", "bancadas.ofertas.*.detalle",
                             "tabla_congreso.comisiones.*.nombre", "expresidente.destinos.*.nombre", "expresidente.destinos.*.texto", "expresidente.titulos.*", "expresidente.lineas.*", "expresidente.noticias.*.*", "tabla_congreso.texto_archivo", "foco_semana.texto_motivo", "agenda.urgencias.*.nombre",
-                            "sala_crisis.personas.*.cargo", "sala_crisis.tipos.*.titulo", "sala_crisis.tipos.*.descripcion",
+                            "sala_crisis.personas.*.cargo", "sala_crisis.personas.*.antes.*.cargo", "sala_crisis.gob_antes.*.cargo", "sala_crisis.tipos.*.titulo", "sala_crisis.tipos.*.descripcion",
                             "sala_crisis.tipos.*.inspirado", "sala_crisis.tipos.*.nombre", "sala_crisis.tipos.*.etapas.*.texto",
-                            "sala_crisis.tipos.*.etapas.*.opciones.*.texto", "sala_crisis.tipos.*.etapas.*.opciones.*.detalle",
+                            "sala_crisis.tipos.*.etapas.*.opciones.*.texto", "sala_crisis.tipos.*.etapas.*.opciones.*.detalle", "sala_crisis.tipos.*.textos_balance.*",
                             "sala_crisis.tipos.*.etapas.*.opciones.*.reaccion.texto", "sala_crisis.textos_balance.*", "sala_crisis.sin_respuesta",
                             "exterior.vecinos.*.lideres.*.cargo", "exterior.incidentes.lista.*.*.titulo", "exterior.incidentes.lista.*.*.descripcion",
                             "exterior.texto_motivo", "exterior.textos.niveles.*", "exterior.textos.gestos.*", "exterior.textos.gestos_desc.*",
@@ -204,7 +204,8 @@ def textos_ui(carpeta: str = "game") -> dict[str, list[str]]:
 
 
 def leer_po(ruta: pathlib.Path = PO) -> tuple[dict[str, str], list[str]]:
-    ## msgid -> msgstr del catálogo; también la lista de msgid repetidos.
+    ## msgid -> msgstr del catálogo; también la lista de msgid repetidos. Una entrada con msgctxt (el mismo español con
+    ## otro sentido, p. ej. «Presidencia de la República» bajo la firma) queda como «contexto\x04msgid», como en gettext.
     pares: dict[str, str] = {}
     repetidos: list[str] = []
     if not ruta.exists():
@@ -215,15 +216,19 @@ def leer_po(ruta: pathlib.Path = PO) -> tuple[dict[str, str], list[str]]:
         if campo:
             actual[campo] = buf
 
+    def guardar() -> None:
+        if actual.get("msgid"):
+            clave = (actual["msgctxt"] + "\x04" if actual.get("msgctxt") else "") + actual["msgid"]
+            if clave in pares:
+                repetidos.append(clave)
+            pares[clave] = actual.get("msgstr", "")
+
     for linea in ruta.read_text(encoding="utf-8").splitlines() + [""]:
         s = linea.strip()
-        if s.startswith(("msgid ", "msgstr ")):
+        if s.startswith(("msgctxt ", "msgid ", "msgstr ")):
             cerrar()
-            if s.startswith("msgid ") and "msgid" in actual:
-                if actual["msgid"]:
-                    if actual["msgid"] in pares:
-                        repetidos.append(actual["msgid"])
-                    pares[actual["msgid"]] = actual.get("msgstr", "")
+            if s.startswith(("msgctxt ", "msgid ")) and "msgid" in actual:
+                guardar()
                 actual = {}
             campo, buf = s.split(" ", 1)[0], desescapar(s.split(" ", 1)[1][1:-1])
         elif s.startswith('"') and campo:
@@ -231,10 +236,7 @@ def leer_po(ruta: pathlib.Path = PO) -> tuple[dict[str, str], list[str]]:
         elif not s:
             cerrar()
             campo = None
-            if actual.get("msgid"):
-                if actual["msgid"] in pares:
-                    repetidos.append(actual["msgid"])
-                pares[actual["msgid"]] = actual.get("msgstr", "")
+            guardar()
             actual = {}
     return pares, repetidos
 
@@ -360,10 +362,9 @@ def main() -> int:
                 for t, lugares in sorted(ui.items()):
                     if not po.get(t) and any(lg.startswith(archivo + ":") for lg in lugares):
                         print(f"        falta: {t!r}")
-    sim_ok, sim_faltan, en_334 = i18n_resto.sim(textos_ui, po, ui)
-    pr = f"; {en_334} más los traduce game/frases_sim.gd (PR #334)" if en_334 else ""
+    sim_ok, sim_faltan = i18n_resto.sim(textos_ui, po, ui)
     print(f"FRASES DE sim/ EN PANTALLA: {len(sim_ok)}/{len(sim_ok) + len(sim_faltan)} traducidas "
-          f"({100.0 * len(sim_ok) / max(1, len(sim_ok) + len(sim_faltan)):.1f} %){pr}")
+          f"({100.0 * len(sim_ok) / max(1, len(sim_ok) + len(sim_faltan)):.1f} %)")
     for t, lugares in sorted(sim_faltan.items(), key=lambda x: x[1][0]):
         if "--verificar" in args:  # una frase de sim/ que llega a la pantalla en español también falla la verificación
             print(f"  FRASE DE sim/ SIN TRADUCIR: {lugares[0]} {t!r}")

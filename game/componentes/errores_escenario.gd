@@ -69,6 +69,7 @@ const PLANTILLAS: Array[String] = [
 	"Carta «%s»: «requisitos» va como {ley, quorum} con el mismo tipo de ley del juego (o null).",
 	"Carta «%s»: «diferido» va como {semanas, texto, efectos}, de 1 a %d semanas.",
 	"Carta «%s»: «riesgo» va como {prob, efectos}, con una probabilidad mayor que 0 y hasta %s.",
+	"Carta «%s»: «vigencia» va como [primer día, último día] del mandato, enteros desde 1 y en orden.",
 	"Carta «%s»: más de %d efectos en una lista.",
 	"Carta «%s»: cada efecto va como {ind, delta} con un indicador de las cartas del juego y un delta no mayor que el de la carta más fuerte (alcance y campana solo en la aprobación).",
 	# medidor de la época, legitimidad y ramas de eventos (sim/escenario_medidor.gd, escenario_legitimidad.gd, escenario_ramas.gd; 29-dic-2026)
@@ -115,11 +116,13 @@ const PLANTILLAS: Array[String] = [
 	"%s: «si» lleva al menos una condición.",
 	"%s: cada condición es {ind, bajo} con un indicador del juego y un umbral entre %s y %s.",
 	"%s: «termina» es true o false.",
+	"%s: «al_elegir» es una lista de {evento, opcion} con un evento del escenario que trae esa opción.",
 ]
 ## Trozos que sim/ pone dentro de una plantilla: motivo de un texto (Escenario._texto_ok), campo de la raíz, cámara y quién falla.
 const PIEZAS: Array[String] = ["debe ser texto", "no puede quedar vacío", "tiene más de %d caracteres", "no puede llevar «%s»",
 	"tiene un carácter no permitido", "título", "autor", "descripción", "senadores", "diputados", "Partido «%s»", "Evento %d", "Evento «%s»"]
 
+static var _CIFRA := RegEx.create_from_string("^[-−+]?\\d[\\d.,]*$")  # una cifra sola, como la escribe sim/ («52,3», «1.234»)
 static var _compiladas: Dictionary = {}  # id de la lista -> [[RegEx, plantilla, tipos de marca, se traduce cada marca]]
 
 
@@ -135,12 +138,13 @@ static func lista(errs: Array) -> Array[String]:
 	return out
 
 
-static func traducir(msg: String, plantillas: Array[String], piezas: Array[String]) -> String:
-	## El mismo mecanismo con otra lista de plantillas y piezas (TextosEpoca: lo que vino después en la historia real).
-	return _traducir(msg, plantillas, piezas)
+static func traducir(msg: String, plantillas: Array[String], piezas: Array[String], cifras: bool = false) -> String:
+	## El mismo mecanismo con otra lista de plantillas y piezas (TextosEpoca: lo que vino después en la historia real). Con `cifras`, una
+	## marca que es solo una cifra escrita en español («52,3») sale con el formato del idioma (FrasesSim: textos de sim/ con cifras).
+	return _traducir(msg, plantillas, piezas, cifras)
 
 
-static func _traducir(msg: String, plantillas: Array[String], piezas: Array[String] = PIEZAS) -> String:
+static func _traducir(msg: String, plantillas: Array[String], piezas: Array[String] = PIEZAS, cifras: bool = false) -> String:
 	if Idioma.actual == "es":
 		return msg
 	var exacto := Idioma.t(msg)
@@ -156,6 +160,8 @@ static func _traducir(msg: String, plantillas: Array[String], piezas: Array[Stri
 			var v := m.get_string(i + 1)
 			if String(c[2][i]) == "d":
 				args.append(int(v))
+			elif cifras and _CIFRA.search(v) != null:
+				args.append(Idioma.cifras_ingles(v))
 			else:
 				args.append(_traducir(v, piezas, piezas) if bool(c[3][i]) else v)
 		return destino % args
@@ -183,6 +189,7 @@ static func _lista(plantillas: Array[String]) -> Array:
 			traducir.append(tipo == "s" and antes != "«" and antes != ".")
 			desde = m.get_end()
 		patron += _escapar(p.substr(desde)) + "$"
+		patron = patron.replace("%%", "%")  # «%s %%» en la plantilla es un «%» en el texto que arma sim/
 		res.append([RegEx.create_from_string(patron), p, tipos, traducir, marca.sub(p, "", true).length()])
 	res.sort_custom(func(a: Array, b: Array) -> bool: return int(a[4]) > int(b[4]) or (int(a[4]) == int(b[4]) and String(a[1]) < String(b[1])))  # sort_custom no es estable: la plantilla desempata
 	_compiladas[clave] = res

@@ -69,29 +69,24 @@ INTERNOS = {
     "%s, pero %s": "entrevistas_gabinete.resumen junta fortalezas y riesgos de datos (game/textos_sim.gd lo arma de nuevo en el idioma)",
     "la agenda del gobierno": "textos_prensa: respaldo si data/prensa.json no trae el tema; en inglés la copia traducida trae los suyos",
     "cada %d semanas": "ídem, respaldo de las cadencias de data/prensa.json",
+    " and ": "relato_desenlace._citar: el conector ya en inglés (solo se usa jugando en inglés)",
 }
-# Frases de sim/ que traduce game/frases_sim.gd (PR #334, rama r34-cifras-pantalla) con su propia entrada en en.po. Mientras ese PR no
-# esté en main se cuentan aparte para no duplicar sus msgid; cuando entre, la lista sobra (y se ignora: el archivo existe).
-EN_PR_334 = {
-    "Gana el Sí: %s", "Gana el No: %s", "%s: el Sí obtiene %s %%. %s", "Plebiscito: el Sí marca %s %% en las encuestas",
-    "Faltan %d semanas para votar %s. Puedes hacer una acción de campaña por semana en el Congreso.",
-    "La caja fiscal tiene %s puntos y esta acción pide %s.", "Ganaste la elección con %s %% de apoyo.", "Pasaste a segunda vuelta con %s %%.",
-    "Perdiste la elección con %s %% de apoyo.", "Se inauguró: %s.", "Se promulga como reforma constitucional.",
-    "La ley vuelve al Congreso con el impulso de las urnas.", "La medida se retira y tu capital político lo resiente.",
-    "Juega antes cartas sin costo fiscal o que recauden, o espera a que la caja se recupere.", "Primera ley aprobada en el Congreso.",
-    "Un partido aliado rompió con tu gobierno.", "Escándalo ministerial.", "Cumpliste una meta interna.",
-    "Espera a tener más capital político y cohesión: el apoyo del Congreso sube con ambos.",
-    "Prueba con urgencia %s (%d %% de aprobación estimada).", "Consecuencia: «%s»", "Consecuencia de tu decisión", "%s rompe con tu gobierno",
-    "%s amenaza con irse", "Cumpliste la obra prometida a %s", "%s recuerda una promesa rota",
-    "%s deja tu coalición: pierdes sus votos en el Congreso y su rencor pesará en las votaciones. Podrás reconciliarte más adelante en la Coalición.",
-    "%s te da %d semanas para responder en la Coalición: ceder, negociar o no ceder. Si no se calman, se van.",
-    "La obra en %s partió y la bancada lo agradece.", "La caja no alcanzó para la obra en %s. La bancada no lo olvidará en la próxima votación.",
-    "Cumplió con %s. Así se puede conversar.", "Nos prometió una obra en %s y no cumplió. Lo vamos a recordar.",
-    "Nos vamos. Nadie nos escuchó en este gobierno.", "El gobierno se aleja de lo que prometimos juntos. Así no podemos seguir.",
-    "Le pedimos cargos en el gabinete y en las regiones y no llegan. Esto tiene plazo.", "Nuestra gente está molesta. Si no hay gestos, nos vamos.",
-    # el Corrector de realismo (sim/motor_legal.gd › corregir) en trozos: FrasesSim traduce la frase entera
-    "La meta pide %s y la capacidad actual es ~%s. ", "Te ofrezco construirla por tramos: el primero cubre el %d %%.",
-    "Te propongo una versión viable (%d %% de la meta).", " Te propongo una versión viable: el %d %% de la carta, lo que la caja alcanza a pagar.",
+# Trozos del Corrector de realismo (sim/motor_legal.gd › corregir) que sim/ pega en una sola frase: game/frases_sim.gd (FrasesSim, #334)
+# traduce la frase entera. Cada trozo cuenta como traducido si su frase entera está en en.po y en FrasesSim.
+FRASES_ENTERAS = {
+    "La meta pide %s y la capacidad actual es ~%s. ": [
+        "La meta pide %s y la capacidad actual es ~%s. Te ofrezco construirla por tramos: el primero cubre el %d %%.",
+        "La meta pide %s y la capacidad actual es ~%s. Te propongo una versión viable (%d %% de la meta)."],
+    "Te ofrezco construirla por tramos: el primero cubre el %d %%.": [
+        "La meta pide %s y la capacidad actual es ~%s. Te ofrezco construirla por tramos: el primero cubre el %d %%."],
+    "Te propongo una versión viable (%d %% de la meta).": [
+        "La meta pide %s y la capacidad actual es ~%s. Te propongo una versión viable (%d %% de la meta)."],
+    " Te propongo una versión viable: el %d %% de la carta, lo que la caja alcanza a pagar.": [
+        "La caja fiscal tiene %s puntos y esta acción pide %s. Te propongo una versión viable: el %d %% de la carta, lo que la caja alcanza a pagar."],
+}
+# Plantillas de sim/ que la pantalla traduce tal cual con Idioma.t() y llena después (no están escritas en game/): basta su entrada en en.po.
+LLENA_LA_PANTALLA = {
+    "Postulaste a ser sede: %s": "sim/motor_vitrina.gd › texto_hito; game/componentes/panel_vitrina.gd › _hitos: Idioma.t(titulo) % Idioma.t(nombre)",
 }
 _PREFIJO = re.compile(r"(\s|: |de |«)$")  # «Alcaldía de » + nombre, «facultad: » + título: sim/ completa el texto
 
@@ -101,21 +96,19 @@ def plantilla(t: str) -> str:
     return t + "%s" if "%" not in t and _PREFIJO.search(t) else t
 
 
-def sim(textos_ui, po: dict[str, str], ui: dict[str, list[str]]) -> tuple[dict[str, list[str]], dict[str, list[str]], int]:
-    ## (traducidos, faltan, en el PR #334) de los textos de sim/ que llegan a la pantalla: texto -> lugares. `ui`: los de game/.
-    con_334 = (RAIZ / "game/frases_sim.gd").exists()
+def sim(textos_ui, po: dict[str, str], ui: dict[str, list[str]]) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+    ## (traducidos, faltan) de los textos de sim/ que llegan a la pantalla: texto -> lugares. `ui`: los de game/.
     ok: dict[str, list[str]] = {}
     faltan: dict[str, list[str]] = {}
-    pr = 0
     for t, lugares in textos_ui("sim").items():
         if t in INTERNOS:
             continue
-        if t in EN_PR_334 and not con_334:
-            pr += 1
-            continue
-        p = plantilla(t)
-        hecho = bool(po.get(p))
-        if hecho and "%" in p:
-            hecho = p in ui
+        if t in FRASES_ENTERAS:
+            hecho = all(po.get(f) and f in ui for f in FRASES_ENTERAS[t])
+        else:
+            p = plantilla(t)
+            hecho = bool(po.get(p))
+            if hecho and "%" in p and p not in LLENA_LA_PANTALLA:
+                hecho = p in ui
         (ok if hecho else faltan)[t] = lugares
-    return ok, faltan, pr
+    return ok, faltan

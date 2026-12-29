@@ -35,11 +35,11 @@ def cifra(v, idioma: str) -> str:
     """Como RelatoDesenlace.cifra: entero con miles si no hay decimales; en español «9.000» y «0,5», en inglés «9,000» y «0.5»."""
     if isinstance(v, bool) or not isinstance(v, (int, float)):
         return str(v)
-    t = f"{float(v):.1f}"
+    x = float(v) + 0.0 if round(float(v), 1) != 0 else 0.0  # sin «-0», como el juego
+    t = f"{x:,.1f}"  # miles también con decimal, como RelatoDesenlace.cifra («1.234,5» / «1,234.5»)
     if t.endswith(".0"):
-        n = f"{int(round(float(v))):,}"
-        return n.replace(",", ".") if idioma == "es" else n
-    return t.replace(".", ",") if idioma == "es" else t
+        t = t[:-2]
+    return t.translate(str.maketrans(",.", ".,")) if idioma == "es" else t
 
 
 def llenar(texto: str, requisitos: dict, idioma: str) -> str:

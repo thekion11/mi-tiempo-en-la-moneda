@@ -250,7 +250,8 @@ static func _respuesta(r: Dictionary) -> Control:
 
 
 static func _num(x: float) -> String:
-	return ("%+.1f" % x).replace(".", ",")
+	var t := "%+.1f" % x
+	return t if Idioma.ingles() else t.replace(".", ",")  # coma decimal en español, punto en inglés
 
 
 static func _texto_confirmado(motor: MotorTurno, r: Dictionary) -> String:
