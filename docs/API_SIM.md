@@ -3000,9 +3000,9 @@
 
 ## `SuspensionAcuerdos` (`sim/suspension_acuerdos.gd`)
 
-- `static cfg(ac: MotorAcuerdos) -> Dictionary` — (sin documentar)
+- `static cfg(ac: MotorAcuerdos) -> Dictionary` — Las cifras, en leyes.json › acuerdos › suspension.
 - `static situacion(ac: MotorAcuerdos, id: String) -> Dictionary` — {} si está normal; si no {f, t, propia, resp}.
-- `static suspendido(ac: MotorAcuerdos, id: String) -> bool` — (sin documentar)
+- `static suspendido(ac: MotorAcuerdos, id: String) -> bool` — ¿Hoy no rige, porque lo suspendieron o porque lo dejaste?
 - `static caida(ac: MotorAcuerdos, id: String) -> float` — Cuántos puntos bajó la relación media con sus socios desde la de siempre (negativo si mejoró).
 - `static regiones_de(ac: MotorAcuerdos, id: String) -> Dictionary` — {gana: regiones que venden a esos países, cede: regiones cuyos productores compiten con ellos}, según su perfil productivo.
 - `static golpe(ac: MotorAcuerdos, id: String) -> float` — Puntos de aprobación que pierde cada región que vende a esos países si el acuerdo se cae.
@@ -3013,7 +3013,7 @@
 - `static verificar(ac: MotorAcuerdos, accion: String, id: String, op: String = "") -> Dictionary` — ¿Se puede responder a la tensión («responder», con opción) o dejar el acuerdo («dejar»)? {ok} o {ok: false, razon}.
 - `static prever(ac: MotorAcuerdos, id: String, op: String) -> Dictionary` — Qué pasaría al responder (solo lectura): {puede, razon, movimientos, capital, relacion, aprobacion, cede, queda, vuelve, suspende, regiones}.
 - `static hacer(ac: MotorAcuerdos, accion: String, id: String, op: String = "") -> Dictionary` — Responde a una tensión o deja un acuerdo, y lo guarda para el replay. {ok, …} o {ok: false, razon} sin cambiar nada.
-- `static aplicar(ac: MotorAcuerdos, accion: String, id: String, op: String) -> Dictionary` — (sin documentar)
+- `static aplicar(ac: MotorAcuerdos, accion: String, id: String, op: String) -> Dictionary` — Aplica una respuesta ya verificada (lo usan el botón y la repetición de partidas).
 
 ## `TablaCongreso` (`sim/tabla_congreso.gd`)
 
