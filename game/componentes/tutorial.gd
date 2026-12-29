@@ -7,7 +7,7 @@ extends Control
 
 static var ruta: String = "user://preferencias.json"
 
-const CLAVES := ["tutorial_visto", "ayuda_gobierno"]
+const CLAVES := ["tutorial_visto", "ayuda_gobierno", GuiaLinea.CLAVE]
 
 ## Recorrido de la primera semana (ronda 9, Fondo Audiovisual, punto 7: «que alguien que nunca lo jugó entienda la primera semana
 ## en menos de 2 minutos»): 6 pasos, una frase corta cada uno que dice qué tocar y para qué. Antes eran 8 pasos más largos (§EP);
