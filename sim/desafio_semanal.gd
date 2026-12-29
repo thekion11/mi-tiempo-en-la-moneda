@@ -224,12 +224,28 @@ static func crisis_programada(partido_ini: Dictionary) -> Dictionary:
 	return c if c.get("tipo") is String and ((c.get("semana") is int) or (c.get("semana") is float)) else {}
 
 
-static func aplicar_choque(motor: MotorTurno, partido_ini: Dictionary) -> void:
+static func aplicar_choque(motor: MotorTurno, partido_ini: Dictionary, aprobacion_antes: float = NAN) -> void:
 	## Empuje único a la economía de una partida de desafío (p. ej. «Cobre a la baja»), leído del partido guardado: sin desafío,
 	## o sin «economia», no hace nada (las partidas normales y las pruebas de oro no cambian). Ids desconocidos se ignoran.
+	## `aprobacion_antes`: la aprobación del partido antes de asumir (Partida.crear); con ella el castigo de aprobación del modificador
+	## sobrevive al asumir (ver cuesta_al_asumir).
 	var d: Variant = partido_ini.get("desafio")
 	if d is Dictionary:
 		empujar(motor, (d as Dictionary).get("economia"))
+		cuesta_al_asumir(motor, d, aprobacion_antes)
+
+
+static func cuesta_al_asumir(motor: MotorTurno, d: Dictionary, aprobacion_antes: float) -> void:
+	## Repaso conjunto 2, J-G2: el desafío empieza en el gobierno y quien asume sube al menos a la aprobación que pide ganar
+	## (InicioEscenario._gobierno), lo que borraba el castigo de aprobación del modificador («Asumes cuesta arriba», −7): la semana
+	## quedaba igual que sin él. Aquí, ya asumido, se devuelve el castigo: la aprobación queda `delta` más abajo que la misma partida sin
+	## modificador (o la del partido, si ya estaba más abajo que eso). Solo castigos (delta < 0), solo si la partida ya está en el gobierno.
+	var delta := float((modificador(motor.catalogo_leyes, String(d.get("modificador", ""))).get("indicadores", {}) as Dictionary).get("aprobacion", 0.0))
+	if delta >= 0.0 or not is_finite(aprobacion_antes) or motor.estado.etapa != "gobierno":
+		return
+	var paso := maxf(aprobacion_antes - motor.estado.ind("aprobacion"), delta)  # lo que el piso de asumir le quitó al castigo, hasta delta
+	if paso < 0.0:
+		motor.fx.aplicar_efecto({"ind": "aprobacion", "delta": paso, "alcance": "nacional"}, 1.0, "")
 
 
 static func empujar(motor: MotorTurno, eco: Variant) -> void:
