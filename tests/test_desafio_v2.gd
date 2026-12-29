@@ -68,7 +68,11 @@ func _rotacion() -> void:
 		var rango: Array = datos["leyes"]["desafio_semanal"]["crisis_semanas"]
 		_check(int(cr["semana"]) >= int(rango[0]) and int(cr["semana"]) <= int(rango[1]) and (datos["leyes"]["sala_crisis"]["tipos"] as Dictionary).has(String(cr["tipo"])), "crisis de %s en rango: %s" % [clave, cr])
 		var p := DesafioSemanal.partido(c, datos)
-		_check(p.has("escenario") and String(p["escenario"].get("inicio", "")) == "gobierno" and p["duracion"] == "corta" and p["desafio"]["crisis"] == cr, "el partido de %s lleva el escenario (desde el gobierno), la partida corta y la crisis" % clave)
+		# la crisis del partido es la sorteada o, en un gobierno de época donde no existía, una de su familia que sí cabe (SalaCrisis.equivalente)
+		var cr_p := DesafioSemanal.crisis_de_la_semana(c, datos, p.get("escenario", {}))
+		_check(p.has("escenario") and String(p["escenario"].get("inicio", "")) == "gobierno" and p["duracion"] == "corta" and p["desafio"]["crisis"] == cr_p and int(cr_p["semana"]) == int(cr["semana"]), "el partido de %s lleva el escenario (desde el gobierno), la partida corta y la crisis" % clave)
+		if String(cr_p["tipo"]) != String(cr["tipo"]):
+			print("%s (%s): la crisis %s no existía; va %s" % [clave, id, cr["tipo"], cr_p["tipo"]])
 		_check(ValidarGuardado.partido_valido(Partida.partido_nuevo(p, datos["leyes"])), "el partido de %s es válido para el guardado" % clave)
 		_check(Escenario.errores(p["escenario"], datos, false).is_empty(), "el escenario %s pasa la seguridad" % id)
 		previo = id
