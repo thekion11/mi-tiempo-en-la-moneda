@@ -24,7 +24,7 @@ static func cartas(motor: MotorTurno, a: Dictionary, color: Color) -> Array:
 		["combina", Idioma.t("Combina"), Idioma.t("Combinaciones y líneas cercanas"), "combina_directa", Tema.cuantos((a["lineas"] as Array).size(), "línea", "líneas"), _conexiones.bind(a)],
 		["estaciones", Idioma.t("Estaciones"), Idioma.t("Estaciones"), "andenes_largos", Idioma.t("%s km") % Tema.dec(float(a["km"]), 1), _estaciones.bind(l, a)],
 		["vecinos", Idioma.t("Vecinos"), Idioma.t("Vecinos y terreno"), "casas_justo", Tema.cuantos(int(a["expropiaciones"]), "casa", "casas"), _conflicto.bind(a)],
-		["fuentes", Idioma.t("Fuentes"), Idioma.t("De dónde salen las cifras"), "casas_ley", "", _origen.bind(l, a)],
+		["fuentes", Idioma.t("Fuentes"), Idioma.t("De dónde salen las cifras"), "casas_ley", "", _origen.bind(l, a, ReglasGuardado.rige(motor.estado, ReglasGuardado.COSTOS))],
 	]
 	return lista.map(func(x: Array) -> Dictionary: return {"id": x[0], "titulo": x[1], "largo": x[2], "dibujo": CartasDeLinea.ARTE % x[3], "color": color, "fichas": [] if x[4] == "" else [[x[4], 0]], "cuerpo": x[5]})
 
@@ -208,12 +208,12 @@ static func _conflicto(a: Dictionary) -> VBoxContainer:
 	return v
 
 
-static func _origen(l: LineasLibres, a: Dictionary) -> VBoxContainer:
-	## De dónde sale cada cifra: lo real con su fuente y lo que es supuesto del juego.
+static func _origen(l: LineasLibres, a: Dictionary, real: bool) -> VBoxContainer:
+	## De dónde sale cada cifra: lo real con su fuente y lo que es supuesto del juego. `real`: el plazo es el de obras reales (ReglasGuardado.COSTOS).
 	var v := _columna()
 	var r := l.mapa().referencia(String(a["modo"]))
 	var ref := Idioma.t("%s: US$ %s M en %s km") % [Idioma.t(String(r["nombre"])), Tema.dec(float(r["musd"]), 1) if float(r["musd"]) < 20.0 else Tema.miles(roundi(float(r["musd"]))), Tema.dec(float(r["km"]), 0 if is_equal_approx(fmod(float(r["km"]), 1.0), 0.0) else 1)]
 	v.add_child(Tema.etiqueta(Idioma.t("Con fuente: el costo total por km (%s), la gente por comuna (Censo 2024) y los límites de comunas (Biblioteca del Congreso). El mapa y las calles son de OpenStreetMap.") % ref, 12, Tema.TEXTO))
 	v.add_child(Tema.etiqueta("Supuestos del juego: cuánto de ese costo es por estación, combinación o cruce del río, y los recargos por obras a la vez; cómo se reparte la gente dentro de cada comuna, cuánto camina y cuánto viaja (ajustado a los 640 millones de viajes del Metro en 2024); las expropiaciones y los efectos en tu gobierno.", 12, Tema.TEXTO_SUAVE))
-	v.add_child(Tema.etiqueta("El plazo se ajustó a obras parecidas que ya abrieron." if ["metro", "tranvia", "buses"].has(String(a["modo"])) else "El plazo es un supuesto del juego.", 12, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.etiqueta("El plazo se ajustó a obras parecidas que ya abrieron." if real and ["metro", "tranvia", "buses"].has(String(a["modo"])) else "El plazo es un supuesto del juego.", 12, Tema.TEXTO_SUAVE))
 	return v

@@ -21767,8 +21767,8 @@ msgstr "Connects with no line"
 msgid "Va bajo tierra: casi no bota casas y pasa por debajo de los cerros. Es el más caro y el que más demora."
 msgstr "It runs underground: it knocks down almost no homes and passes under the hills. The most expensive and the slowest to build."
 
-msgid "El mismo tren, pero en altura. Cuesta cerca de un cuarto menos y pide casas por donde pasa."
-msgstr "The same train, but elevated. It costs about a quarter less, but it takes homes along its way."
+msgid "El mismo tren, pero en altura. Cuesta bastante menos y pide casas por donde pasa."
+msgstr "The same train, but elevated. It costs a good deal less, but it takes homes along its way."
 
 msgid "Va por la calle, dobla cerrado y para seguido. Es barato y lento."
 msgstr "It runs on the street, turns tightly and stops often. Cheap and slow."

@@ -259,7 +259,7 @@ static func _ficha(detalle: VBoxContainer, pid: String, v: Dictionary, prop: Dic
 	corr.add_theme_stylebox_override("panel", Tema.caja(Color("#FBEFD2"), 10))
 	var txt := Idioma.t(String(v["corrector_texto"]))  # el del trazado propio ya viene traducido
 	if float(llega["parte"]) < 0.995:
-		var frase := Idioma.t(" La caja alcanza para US$%s M, el %d %% del proyecto. La aprobación, la caja y el riesgo de arriba ya son los de esa parte; el costo, el plazo, la gente y las expropiaciones son los del proyecto completo.") if ReglasGuardado.rige(motor.estado, ReglasGuardado.TRANSPORTE) \
+		var frase := Idioma.t(" La caja alcanza para US$%s M, el %d %% del proyecto. La aprobación, la caja y el riesgo de arriba ya son los de esa parte; el costo, el plazo, la gente y las expropiaciones son los del proyecto completo.") if ReglasGuardado.rige(motor.estado, ReglasGuardado.COSTOS) \
 			else Idioma.t(" La caja alcanza para US$%s M, el %d %% del proyecto. El plazo, la aprobación, la caja y el riesgo de arriba ya son los de esa parte; el costo, la gente y las expropiaciones son los del proyecto completo.")
 		txt += frase % [Tema.miles(roundi(float(prop["capacidad_musd"]))), roundi(float(llega["parte"]) * 100.0)]
 	corr.add_child(Tema.etiqueta(Idioma.t("Corrector de realismo: ") + txt, 12, Tema.TINTA))
