@@ -21,6 +21,7 @@ static func crear(p_motor: MotorTurno, p_ln: Dictionary) -> RecorridoEstaciones:
 	r._ln = p_ln
 	r._orden = p_motor.mod.estaciones.indices(String(p_ln["id"]))
 	r.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	r.follow_focus = true  # con teclado, el recorrido sigue a la estación
 	r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	r._armar()
 	return r

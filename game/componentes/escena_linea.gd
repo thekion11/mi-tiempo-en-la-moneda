@@ -50,6 +50,7 @@ func en_franja() -> ScrollContainer:
 	## La escena dentro de una franja que se desliza de lado cuando la línea es larga.
 	var f := ScrollContainer.new()
 	f.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	f.follow_focus = true  # con teclado, la franja sigue a la estación
 	f.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	f.add_child(self)
 	return f

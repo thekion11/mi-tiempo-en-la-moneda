@@ -19,9 +19,10 @@ func _init() -> void:
 	for modo in ["metro", "viaducto", "tranvia", "tren", "buses"]:
 		_una(modo)
 	_decisiones()
+	_buses_que_crecen()
 	_ampliar("fin")
 	_ampliar("ini")
-	_check(_hechos == 8, "se jugaron los ocho casos (%d)" % _hechos)
+	_check(_hechos == 9, "se jugaron los nueve casos (%d)" % _hechos)
 	if _fallos == 0:
 		print("LINEAS CON PASAJEROS OK")
 	quit(0 if _fallos == 0 else 1)
@@ -81,6 +82,21 @@ func _decisiones() -> void:
 		_abrir(m)
 		caben[op] = float(m.mod.metro.de_linea("P1")["capacidad"])
 	_check(is_equal_approx(caben["cortos"], caben["largos"] * 0.5), "los andenes cortos llevan la mitad (%s)" % caben)
+	_hechos += 1
+
+
+func _buses_que_crecen() -> void:
+	## Una línea de buses que se amplía varias veces pasa más seguido, en vez de ir cada vez más llena.
+	var m := _motor()
+	_llenar(m)
+	m.mod.lineas.aprobar({"modo": "buses", "est": Cap.puntos(Cap.SEXTA)})
+	_abrir(m)
+	var antes := int(m.mod.metro.estado("P1")["i"])
+	RedMetro.crecer(m.estado, "P1", float(m.mod.metro.estado("P1")["pob"]) * 2.0, 5.0)
+	m.mod.metro.amanecer()
+	var s := m.mod.metro.estado("P1")
+	var c := m.mod.metro.calcular("P1", int(s["i"]), false, int(m.mod.metro.cfg()["reglas"]["semanas_madurez"]))
+	_check(int(s["i"]) > antes and float(c["ocupacion"]) < 0.95 and int(s["f"]) >= m.mod.metro.trenes_para("P1", int(s["i"])), "los buses crecen con su gente (%.2f)" % c["ocupacion"])
 	_hechos += 1
 
 

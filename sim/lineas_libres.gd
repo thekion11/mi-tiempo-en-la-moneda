@@ -200,7 +200,7 @@ func _estudiar(p: Dictionary) -> Dictionary:
 	a["linea"] = p["linea"]
 	a["est"] = p["est"]
 	if String(p["linea"]) != "":  # los andenes de la línea que se amplía ya están hechos
-		mapa_.caben(a, float(a["cap_hora"]) * float(DecisionesLinea.opcion(self, linea(p["linea"]).get("dec", _NADA), "andenes").get("cupo", 1.0)))
+		mapa_.caben(a, float(a["cap_hora"]) * DecisionesLinea.cupo(self, linea(p["linea"]).get("dec", _NADA)))
 	DecisionesLinea.aplicar(self, a, p["dec"])
 	a["dias"] = roundi(float(a["plazo"]) * float(c["dias_anio"]) * float((_ref.get_ref() as MotorTurno).catalogo_leyes["obras"].get("ritmo", 1.0)))  # el plazo es de calendario: las obras avanzan `ritmo` días por día
 	a["fiscal"] = float(a["costo"]) / float(c["reglas"]["musd_por_punto"]) * float(a["caja"])

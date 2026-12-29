@@ -279,6 +279,8 @@ func amanecer() -> void:
 			continue
 		if s.has("crece"):
 			s.erase("crece")
+			if int(s["ult"]) < 0:  # todavía no la has cambiado tú: pasa tan seguido como pide la gente que se suma
+				s["i"] = maxi(int(s["i"]), apertura(id))
 			s["f"] = maxi(int(s["f"]), trenes_para(id, int(s["i"])))
 		for x in (s["ped"] as Array).duplicate():
 			if sem >= int(x[0]):
@@ -301,7 +303,7 @@ func gente_para(prop: String, viajes: float) -> float:
 
 
 static func crecer(e: EstadoSimulacion, id: String, pob: float, km: float) -> void:
-	## Se terminó una ampliación: la línea atiende a más gente y es más larga. La obra trae los vehículos para no bajar la frecuencia (amanecer).
+	## Se terminó una ampliación: la línea atiende a más gente y es más larga. La obra trae los vehículos que eso pide (amanecer).
 	var s: Dictionary = e.extra.get(MODULO, _NADA).get(id, _NADA)
 	if s.is_empty():
 		return

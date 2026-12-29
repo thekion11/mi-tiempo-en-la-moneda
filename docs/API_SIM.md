@@ -2844,7 +2844,7 @@
 - `fuera_de_santiago(id: String, viajes: int) -> int` — De los viajes del día, los que suben fuera del plano de Gran Santiago (0 en las líneas urbanas).
 - `amanecer() -> void` — Cada semana de gobierno: abre lo que se inauguró, llegan los trenes pedidos y la línea mueve la aprobación de su región y la caja.
 - `gente_para(prop: String, viajes: float) -> float` — Miles de habitantes con que esa línea, ya madura, lleva esos viajes al día: así una trazada a mano mueve lo que prometió su análisis.
-- `static crecer(e: EstadoSimulacion, id: String, pob: float, km: float) -> void` — Se terminó una ampliación: la línea atiende a más gente y es más larga. La obra trae los vehículos para no bajar la frecuencia (amanecer).
+- `static crecer(e: EstadoSimulacion, id: String, pob: float, km: float) -> void` — Se terminó una ampliación: la línea atiende a más gente y es más larga. La obra trae los vehículos que eso pide (amanecer).
 - `static region(_m: MotorTurno, prop: String) -> String` — La región donde está esa propuesta del Comité, o la de las líneas trazadas a mano.
 - `espera(id: String) -> int` — Semanas que faltan para volver a cambiar la frecuencia o el horario de esa línea.
 - `decidir(accion: String, id: String, valor: String) -> Dictionary` — Tu decisión sobre una línea que ya funciona: «servicio» (índice de minutos × 2, más 1 si abre de noche) o «trenes» (pide un lote). {ok} o {ok: false, razon}.

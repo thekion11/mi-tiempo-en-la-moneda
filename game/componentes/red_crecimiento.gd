@@ -112,7 +112,8 @@ static func lineas(motor: MotorTurno, dia: int, marcas: Array[Dictionary]) -> Ar
 			var h := marcas[k]
 			if int(h["dia"]) > dia and h["tipo"] == "ampliada" and h["id"] == ln["id"]:
 				_recortar(c, int(h["suma"]), String(h["desde"]) == "ini")
-				c["km"] = float(c["km"]) - float(h["km"])
+				if c.has("km"):  # las del Comité no lo traen: se miden de estación a estación
+					c["km"] = float(c["km"]) - float(h["km"])
 		c["primer_tramo"] = float(motor.catalogo_leyes["obras"]["tramos"]["umbral"]) if t == "tramo" else 0.0  # parte de la línea que ya funciona
 		res.append(c)
 	return res

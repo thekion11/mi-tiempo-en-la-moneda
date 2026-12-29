@@ -256,19 +256,21 @@ func _crecimiento() -> void:
 	m.estado.registrar_accion("obra_tramo", {"obra": "obra_x"})
 	_check(RedCrecimiento.hitos(m).all(func(h: Dictionary) -> bool: return h["tipo"] != "tramo") and RedCrecimiento.con_tramo(m).is_empty(), "el tramo de una ampliación no es de la línea")
 	m.estado.obras_en_curso.pop_back()
-	_ampliada(m)
+	_ampliada(m, "P2")
+	m.estado.lineas_jugador[-1]["estado"] = "operativa"
+	_ampliada(m, "P6")  # una del Comité, que no trae sus kilómetros
 
 
-func _ampliada(m: MotorTurno) -> void:
+func _ampliada(m: MotorTurno, id: String) -> void:
 	## Cada día muestra la línea como estaba ese día: sin las estaciones que se le sumaron después.
-	var ln: Dictionary = m.mod.lineas.linea("P2")
-	m.estado.obras_terminadas.append({"id": "obra_p2", "linea": "P2"})
-	m.estado.registrar_accion("obra_terminada", {"obra": "obra_p2"}, true)
+	var ln: Dictionary = m.mod.lineas.linea(id)
+	m.estado.obras_terminadas.append({"id": "obra_" + id, "linea": id})
+	m.estado.registrar_accion("obra_terminada", {"obra": "obra_" + id}, true)
 	var antes := (ln["estaciones"] as Array).duplicate()
 	var km := RedCrecimiento.km(ln)
 	var cabo := Vector2(antes[0][0], antes[0][1])
 	_llenar(m)
-	var r := m.mod.lineas.aprobar({"modo": "", "linea": "P2", "desde": "ini", "est": PackedVector2Array([cabo + Vector2(-0.03, 0.035), cabo + Vector2(-0.06, 0.05)])})
+	var r := m.mod.lineas.aprobar({"modo": "", "linea": id, "desde": "ini", "est": PackedVector2Array([cabo + Vector2(-0.03, 0.035), cabo + Vector2(-0.06, 0.05)])})
 	_check(bool(r["ok"]), "se amplía por el inicio: %s" % r.get("razon"))
 	if not bool(r["ok"]):
 		return
@@ -282,9 +284,9 @@ func _ampliada(m: MotorTurno) -> void:
 	var hs := RedCrecimiento.hitos(m)
 	_check(hs[-1]["tipo"] == "ampliada" and int(hs[-1]["suma"]) == 2 and RedCrecimiento.texto(hs[-1]).contains("2"), "la ampliación es un hito: %s" % hs[-1])
 	for par in [[ayer, antes.size()], [RedCrecimiento.hoy(m), antes.size() + 2]]:
-		var esa: Dictionary = RedCrecimiento.lineas(m, par[0], hs)[1]
+		var esa: Dictionary = RedCrecimiento.lineas(m, par[0], hs)[int(id.trim_prefix("P")) - 1]
 		_check((esa["estaciones"] as Array).size() == par[1] and (esa["nombres_estaciones"] as Array).size() == par[1], "el día %d tiene %d estaciones" % par)
 		_check(String(esa["estado"]) == String(ln["estado"]), "y sigue funcionando")
-	var era: Dictionary = RedCrecimiento.lineas(m, ayer, hs)[1]
+	var era: Dictionary = RedCrecimiento.lineas(m, ayer, hs)[int(id.trim_prefix("P")) - 1]
 	_check(era["estaciones"] == antes and is_equal_approx(RedCrecimiento.km(era), km), "y son las de entonces")
 	_check(m.mod.lineas.mapa().metros(AnalisisLinea.puntos_de(era["trazado"])[0], cabo) < 60.0, "el recorrido también parte donde partía")
