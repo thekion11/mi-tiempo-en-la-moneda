@@ -30,7 +30,7 @@ LEYES = [
     "empresas_estado.propiedad.texto_motivo", "empresas_estado.propiedad.modelos.*.nombre", "empresas_estado.propiedad.modelos.*.texto",
     "empresas_estado.propiedad.sectores.*.nombre",
     "facciones.texto_motivo", "fases_obra.*.titulo", "fases_obra.*.descripcion",
-    "fondo_estabilizacion.nombre", "fondo_estabilizacion.texto_motivo", "fondo_estabilizacion.texto_deposito",
+    "fondo_estabilizacion.nombre", "fondo_estabilizacion.texto_motivo",
     "fondo_estabilizacion.deuda.riesgo_pais.texto_motivo", "gabinete.relleno.modos.*.nombre",
     "giras.ausencia.texto_motivo", "giras.beneficio.texto_motivo", "hechos_cartas.texto", "intermedias.texto_motivo", "intermedias.texto_riesgo",
     "legado_carrera.texto_motivo", "ley_presupuestos.sin_presentar.texto_motivo", "logros.texto_motivo", "luna_de_miel.texto_motivo",
