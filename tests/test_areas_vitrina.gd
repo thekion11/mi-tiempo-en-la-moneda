@@ -5,6 +5,8 @@ extends SceneTree
 ## sube su nivel (antes recibía una carta vacía y no contaba), una ley marcada sube la mitad; inaugurar un estadio de siempre sube el
 ## deporte; la petición del ministerio con plata sube su área; el encargo propio del ministro, la Ley de Presupuestos y el paso «El
 ## gimnasio abre de noche» de la Hoja de ruta también suben (y se anotan en «otros»); los eventos marcados no gastan ficha del cupo.
+## Revisión: el índice del área también pesa area_peso (una ley marcada deja la mitad, menos que un estadio); el informe del legado cuenta
+## lo del área; la Ley de Presupuestos pesa la parte del ministerio en su partida; las leyes de fiscalización o penales no se marcan.
 
 const SEMILLA := 41
 
@@ -64,6 +66,8 @@ func _datos(datos: Dictionary) -> void:
 		_check(String((eventos.get(par[0], {}) as Dictionary).get("area", "")) == par[1], "la petición %s es de %s" % par)
 	_check(not (cartas["real_ley_18827_11"] as Dictionary).has("area") and not (cartas["real_ley_16223_29"] as Dictionary).has("area"), "el tabaco y el orden en los estadios no son deporte")
 	_check(not (cartas["vit_dep_estadio"] as Dictionary).has("area_peso"), "las cartas de la vitrina conservan su área propia")
+	for id in ["real_ley_18284_29", "real_ley_14818_29", "real_ley_18229_11", "real_ley_18403_24"]:
+		_check(not (cartas[id] as Dictionary).has("area"), "%s (fiscalización, salud o ley penal) no se marca" % id)
 	var ruta: Array = datos["leyes"]["hoja_de_ruta"]["pasos"].filter(func(p: Dictionary) -> bool: return String(p["id"]) == "vid_3")
 	_check(ruta.size() == 1 and (ruta[0] as Dictionary).get("vitrina", {}).has("deporte") and (ruta[0] as Dictionary).get("vitrina", {}).has("cultura"), "el gimnasio que abre de noche es deporte y cultura")
 
@@ -88,6 +92,8 @@ func _motor(datos: Dictionary) -> void:
 	_check(is_equal_approx(vt.nivel("cultura"), 50.0 + por), "una carta de la vitrina sin ley sube la cultura (%.2f)" % vt.nivel("cultura"))
 	vt.carta_jugada(cartas["real_ley_18466_37"], 1.0)
 	_check(is_equal_approx(vt.nivel("cultura"), 50.0 + por * 1.5), "una ley marcada sube la mitad (%.2f)" % vt.nivel("cultura"))
+	# El índice del área pesa area_peso, como el nivel: una ley marcada deja la mitad (con factor_ley), menos que un estadio.
+	_indices_peso(m, datos, cartas)
 	# Inaugurar un estadio de siempre.
 	var d0 := vt.nivel("deporte")
 	m.estado.obras_terminadas.append({"carta_id": "real_obra_cur_metropolitana_estadio_la_montura_san_miguel"})
@@ -113,9 +119,23 @@ func _motor(datos: Dictionary) -> void:
 	var k0 := vt.nivel("cultura")
 	d0 = vt.nivel("deporte")
 	m.mod.ejecucion_lp.aplicar_ley(2027, {"reparto": rep})
-	_check(is_equal_approx(vt.nivel("ciencia"), c0 + 2.0 * float(ov["presupuesto_por_punto"])), "dos puntos más a Educación (que financia Ciencia) suben la ciencia (%.2f)" % vt.nivel("ciencia"))
-	_check(is_equal_approx(vt.nivel("cultura"), k0 - float(ov["presupuesto_tope"])), "un recorte grande al resto baja la cultura, con tope (%.2f)" % vt.nivel("cultura"))
-	_check(is_equal_approx(vt.nivel("deporte"), d0 - float(ov["presupuesto_tope"])), "y el deporte, con el mismo tope")
+	var pp := float(ov["presupuesto_por_punto"])
+	var parte := func(partida: String, mi: String) -> float:
+		var mp: Dictionary = deb["partidas"][partida]["ministerios_peso"]
+		var t := 0.0
+		for k in mp:
+			t += float(mp[k])
+		return float(mp[mi]) / t
+	var sc: float = 2.0 * pp * parte.call("educacion", "min_ciencia")
+	_check(is_equal_approx(vt.nivel("ciencia"), c0 + sc) and sc < 0.1, "dos puntos más a Educación suben la ciencia solo por su parte de la partida (%.4f, esperado +%.4f)" % [vt.nivel("ciencia") - c0, sc])
+	var sk: float = -20.0 * pp * parte.call("resto", "min_cultura")
+	var sd: float = -20.0 * pp * parte.call("resto", "min_deporte")
+	_check(is_equal_approx(vt.nivel("cultura"), k0 + sk) and sk > -float(ov["presupuesto_tope"]), "un recorte grande al resto baja la cultura por su parte (%.3f, esperado %.3f)" % [vt.nivel("cultura") - k0, sk])
+	_check(is_equal_approx(vt.nivel("deporte"), d0 + sd) and sd > sk, "y el deporte por la suya, más chica (%.3f, esperado %.3f)" % [vt.nivel("deporte") - d0, sd])
+	rep["resto"] = int(deb["partidas"]["resto"]["base"]) - 400
+	k0 = vt.nivel("cultura")
+	m.mod.ejecucion_lp.aplicar_ley(2028, {"reparto": rep})
+	_check(is_equal_approx(vt.nivel("cultura"), k0 - float(ov["presupuesto_tope"])), "un recorte enorme queda en el tope (%.2f)" % (vt.nivel("cultura") - k0))
 	d0 = vt.nivel("deporte")
 	k0 = vt.nivel("cultura")
 	m.mod.ruta._completar(m.mod.ruta._est_rw(), "vid_3")
@@ -130,6 +150,36 @@ func _motor(datos: Dictionary) -> void:
 	vt.semana([{"id": "evt_vit_dep_rifa"}])
 	_check(float(r["f"]) < 5.0, "un evento propio de la vitrina sí la gasta")
 	m.cerrar()
+
+
+func _indices_peso(m: MotorTurno, datos: Dictionary, cartas: Dictionary) -> void:
+	var ix := m.mod.indices
+	if not ix.activo():
+		_check(false, "la partida calcula índices sociales")
+		return
+	var fl := float(datos["leyes"]["indices_sociales"]["factor_ley"])
+	var base := float(datos["leyes"]["vitrina"]["indices_por_area"]["deporte"]["actividad_fisica"])
+	var ley: Dictionary = cartas["real_ley_17981_35"]
+	var estadio: Dictionary = cartas["real_obra_cur_metropolitana_estadio_la_montura_san_miguel"]
+	_check(is_equal_approx(float(ley["area_peso"]), 0.5) and is_equal_approx(float(estadio["area_peso"]), 1.0), "la ley pesa 0,5 y el estadio 1")
+	var empuje := func(c: Dictionary, es_ley: bool) -> float:
+		for ef in ix.efectos_carta(String(c["categoria"]), es_ley, String(c["area"]), float(c["area_peso"])):
+			if String(ef["ind"]) == "actividad_fisica":
+				return float(ef["delta"])
+		return 0.0
+	var e_ley: float = empuje.call(ley, true)
+	var e_est: float = empuje.call(estadio, false)
+	_check(is_equal_approx(e_ley, base * 0.5 * fl), "la ley del deporte deja media carta en actividad física × factor_ley (%.4f)" % e_ley)
+	_check(e_ley < e_est, "una ley marcada mueve la actividad física menos que un estadio (%.4f < %.4f)" % [e_ley, e_est])
+	# Por el camino de siempre (MotorEconomia.carta_jugada → índices): lo encolado es lo mismo.
+	var c0 := ix.en_camino("actividad_fisica")
+	m.economia.carta_jugada(String(ley["categoria"]), 1.0, ley)
+	_check(is_equal_approx(ix.en_camino("actividad_fisica") - c0, e_ley), "la economía pasa el area_peso a los índices (%.4f)" % (ix.en_camino("actividad_fisica") - c0))
+	# El informe del legado cuenta lo del área con su peso.
+	m.estado.registrar_accion("carta", {"id": String(ley["id"])})
+	var mot := BitacoraLegado._motores(m, {})
+	var af: Dictionary = mot.get("actividad_fisica", {})
+	_check(is_equal_approx(float(af.get("carta:" + String(ley["id"]), 0.0)), e_ley), "el legado atribuye a la ley su empuje del área (%s)" % af)
 
 
 func _correr() -> void:

@@ -37,7 +37,6 @@ INCLUIR = {  # id: (área, peso, razón)
     "real_obra_cur_tarapaca_restauracion_ex_carcel_de_pisagua_para_el_centro_de_interpretacion_his": ("cultura", PESO_OBRA, "Restauración patrimonial para un centro de interpretación histórica."),
     "real_ley_17981_35": ("deporte", PESO_LEY, "Modifica la Ley del Deporte (discapacidad en el deporte)."),
     "real_ley_18176_35": ("deporte", PESO_LEY, "Modifica la Ley del Deporte (inclusión de personas con discapacidad)."),
-    "real_ley_18229_11": ("deporte", PESO_LEY, "Seguridad en el fútbol no profesional (desfibriladores en los partidos)."),
     "real_ley_18325_06": ("deporte", PESO_LEY, "Régimen para nacionalizar deportistas de alto rendimiento."),
     "real_ley_18070_37": ("deporte", PESO_LEY, "Responsabilidad social de las sociedades anónimas deportivas."),
     "real_ley_16441_19": ("ciencia", PESO_LEY, "Institucionalidad de prospectiva basada en conocimiento (modifica la ley del Ministerio de Ciencia)."),
@@ -51,7 +50,6 @@ INCLUIR = {  # id: (área, peso, razón)
     "real_ley_18031_24": ("cultura", PESO_LEY, "Fomento a las artes de la visualidad."),
     "real_ley_18094_24": ("cultura", PESO_LEY, "Difusión del folclore y de las expresiones artísticas autóctonas."),
     "real_ley_18267_24": ("cultura", PESO_LEY, "Modifica la ley de fomento de la música chilena (teloneros)."),
-    "real_ley_18403_24": ("cultura", PESO_LEY, "Protección penal de los monumentos nacionales."),
     "real_ley_18466_37": ("cultura", PESO_LEY, "Fondo del Libro: acceso a la lectura y al libro."),
     "real_ley_18622_24": ("cultura", PESO_LEY, "Reglas de los fondos públicos de cultura (elegibilidad)."),
     "real_ley_18688_24": ("cultura", PESO_LEY, "Reglas de los fondos públicos de cultura (igualdad y libertad de creación)."),
@@ -64,6 +62,10 @@ EXCLUIR = {  # id: razón (lo atrapa una regla o un buscador de palabras y no es
     "real_ley_17965_29": "Espectáculos de fútbol profesional: deber de orden y limpieza del público.",
     "real_ley_18375_29": "Ruido de las instalaciones deportivas: protege a los vecinos, restringe el recinto.",
     "real_ley_18347_29": "Control de drogas al personal técnico de clubes profesionales: fiscalización, no fomento.",
+    "real_ley_18284_29": "Integridad deportiva y apuestas en línea no autorizadas: fiscalización de apuestas, no fomento.",
+    "real_ley_14818_29": "Integridad competitiva en el deporte: sanciona el amaño, fiscalización, no fomento.",
+    "real_ley_18229_11": "Desfibriladores obligatorios en el fútbol no profesional: es salud pública, como el tabaco en recintos deportivos.",
+    "real_ley_18403_24": "Aumenta penas por delitos contra monumentos nacionales: ley penal, no programa cultural.",
 }
 
 NO_MARCADAS = {  # aparecen al buscar por palabras y quedan fuera (para el informe; no las toca ninguna regla)

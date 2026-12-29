@@ -166,13 +166,21 @@ func encargo(ministerio: String, escala: float) -> void:
 
 func presupuesto(partidas: Dictionary, deltas: Dictionary) -> void:
 	## Se votó la Ley de Presupuestos (EjecucionPresupuesto.aplicar_ley): cada punto sobre o bajo la base de la partida que financia al
-	## ministerio del área (ministerios_peso) mueve su nivel presupuesto_por_punto, hasta ± presupuesto_tope por ley.
+	## ministerio del área mueve su nivel presupuesto_por_punto × la parte de ese ministerio en la partida (ministerios_peso: Ciencia es
+	## una fracción pequeña de Educación; Deporte y Culturas, del Resto del Estado), hasta ± presupuesto_tope por ley.
 	areas()
 	var tope := _via("presupuesto_tope")
 	for id in deltas:
-		for mi in (partidas[id] as Dictionary).get("ministerios_peso", {}):
+		var mp: Dictionary = (partidas[id] as Dictionary).get("ministerios_peso", {})
+		var total := 0.0
+		for mi in mp:
+			total += float(mp[mi])
+		if total <= 0.0:
+			continue
+		for mi in mp:
 			if _por_ministerio.has(String(mi)):
-				_otra_via(String(_por_ministerio[String(mi)]), clampf(_via("presupuesto_por_punto") * float(deltas[id]), -tope, tope))
+				var d := _via("presupuesto_por_punto") * float(deltas[id]) * float(mp[mi]) / total
+				_otra_via(String(_por_ministerio[String(mi)]), clampf(d, -tope, tope))
 
 
 func paso_ruta(paso: Dictionary) -> void:

@@ -19356,7 +19356,7 @@ msgid "obras inauguradas"
 msgstr "works opened"
 
 msgid "Encargos de su ministro, Ley de Presupuestos y Hoja de ruta: %s de nivel."
-msgstr "Its minister's errands, the Budget Law and the Roadmap: %s level."
+msgstr "Level from its minister's errands, the Budget Law and the Roadmap: %s."
 
 msgid "Lo que dejó"
 msgstr "What it left"

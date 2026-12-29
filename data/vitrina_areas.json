@@ -86,13 +86,6 @@
    "razon": "Declara patrimonio cultural inmaterial (oficio de las descoladoras)."
   },
   {
-   "id": "real_ley_18403_24",
-   "area": "cultura",
-   "peso": 0.5,
-   "titulo": "Aumenta penas por delitos contra monumentos nacionales",
-   "razon": "Protección penal de los monumentos nacionales."
-  },
-  {
    "id": "real_ley_18466_37",
    "area": "cultura",
    "peso": 0.5,
@@ -170,13 +163,6 @@
    "razon": "Programa de cultura y patrimonio."
   },
   {
-   "id": "real_ley_14818_29",
-   "area": "deporte",
-   "peso": 0.5,
-   "titulo": "Resguarda la integridad competitiva en el deporte",
-   "razon": "Proyecto de ley de la materia Deportes (regla 2)."
-  },
-  {
    "id": "real_ley_17981_35",
    "area": "deporte",
    "peso": 0.5,
@@ -202,20 +188,6 @@
    "area": "deporte",
    "peso": 0.5,
    "titulo": "Reconoce al fútbol amateur como de interés público",
-   "razon": "Proyecto de ley de la materia Deportes (regla 2)."
-  },
-  {
-   "id": "real_ley_18229_11",
-   "area": "deporte",
-   "peso": 0.5,
-   "titulo": "Desfibriladores obligatorios en fútbol no profesional",
-   "razon": "Seguridad en el fútbol no profesional (desfibriladores en los partidos)."
-  },
-  {
-   "id": "real_ley_18284_29",
-   "area": "deporte",
-   "peso": 0.5,
-   "titulo": "Integridad deportiva y apuestas en línea no autorizadas",
    "razon": "Proyecto de ley de la materia Deportes (regla 2)."
   },
   {

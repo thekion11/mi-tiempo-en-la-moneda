@@ -33,7 +33,8 @@ promedios y el reparto del nivel final). Capturas: `tests/captura_vitrina.gd`. P
   por semana hasta 30. Tramos: Olvidado, Se las arregla (35),
   Se nota (55), Orgullo nacional (75). Al cruzar «Se nota» por primera vez en el mandato sale un aviso breve.
 - `indices_por_area`: cada carta del área deja ese impulso en su índice (actividad física 0,35 puntos; gasto en I+D 0,008 % del PIB;
-  participación cultural 0,3 puntos), con el rezago y el desgaste del índice (20 y 26 semanas). No se suma dos veces con la categoría.
+  participación cultural 0,3 puntos) por su `area_peso` (una ley marcada, la mitad, y luego × `factor_ley` como toda ley: 0,26 en
+  actividad física, menos que un estadio), con el rezago y el desgaste del índice (20 y 26 semanas). No se suma dos veces con la categoría.
 - `temporadas`: resultado = nivel + 10 (deporte, si se ganó la sede hace menos de 78 semanas) ± 15. Cada tramo da aprobación (de −0,5 a
   +2,5) y logros (0 a 3). Los tramos con `aviso` salen como aviso breve.
 - `fichas_por_pantalla`: cada pantalla de un evento de estas áreas gasta 1 ficha del cupo compartido (sim/ritmo_eventos.gd), para no
@@ -49,26 +50,28 @@ Registro de la semana del 29-dic, entrada 4: inaugurar un estadio o financiar la
   `MotorEconomia.carta_jugada` una carta vacía salvo que fuera ley; la vitrina y el índice del área leían ahí el `area`. Ni las doce cartas
   `vit_*` contaban (en la medición, «cartas 0» y el nivel en su piso de 30). Ahora también pasa la carta si trae `area`.
 - **Solo 12 cartas y 26 eventos tenían `area`.** `data/vitrina_areas.json` (lo arma `tools/marcar_areas_vitrina.py`, con reglas y la razón de
-  cada una; `cartas_reales.json` no se regenera, D18) marca 44 cartas de siempre (20 de deporte, 3 de ciencia, 21 de cultura: los estadios,
+  cada una; `cartas_reales.json` no se regenera, D18) marca 40 cartas de siempre (17 de deporte, 3 de ciencia, 20 de cultura: los estadios,
   el velódromo y el polideportivo, museos, la biblioteca regional, el GAM, la ex cárcel de Pisagua, las leyes de la materia Deportes, el
-  fomento del libro, del audiovisual y de la música, los sitios de memoria, `soc_deporte`, `soc_cultura` y `eco_ciencia`) y 5 eventos (la
+  fomento del libro, del audiovisual y de la música, los sitios de memoria, `soc_deporte`, `soc_cultura` y `eco_ciencia`; quedan fuera, como
+  las de drogas y tabaco, las de fiscalización o penales: apuestas, amaño, desfibriladores y penas por dañar monumentos) y 5 eventos (la
   petición de cada ministerio, la carta de la apoderada del gimnasio y la ley de transferencia tecnológica). `MotorVitrina.marcar_datos` les
   pone `area` al cargar; las cartas llevan `area_peso` (obras y programas 1, leyes 0,5) y los eventos `area_lista`: ya estaban en el sorteo de
   siempre, así que no gastan ficha del cupo.
 - **Otras vías sin carta** (`vitrina › otras_vias`): el encargo propio del ministro del área sube 0,25 cartas por la escala con que rindió;
   al votarse la Ley de Presupuestos, cada punto sobre o bajo la base de la partida que financia al ministerio (Educación para Ciencia; Resto
-  del Estado para Deporte y Culturas) mueve 0,25, hasta ±1,5 por ley; el paso «El gimnasio abre de noche» de la Hoja de ruta (campo
+  del Estado para Deporte y Culturas) mueve 0,25 × la parte del ministerio en esa partida (`ministerios_peso`: Ciencia, 3 % de Educación;
+  Culturas, 8 %, y Deporte, 3 %, del Resto), hasta ±1,5 por ley; el paso «El gimnasio abre de noche» de la Hoja de ruta (campo
   `vitrina`) sube una carta en deporte y otra en cultura. Lo que dejaron se ve en «Vitrina» («Encargos de su ministro, Ley de Presupuestos y
   Hoja de ruta») y en `vista()["areas"][i]["otros"]`.
 - **Equilibrio:** con las cartas contando de verdad, 4 por carta dejaba las tres áreas en 96-100 al final del mandato del bot sin enfoque.
-  Con 2 por carta queda como lo medido al diseñar (24-dic, antes de la optimización): sin enfoque, medianas de 60 a 71; con enfoque, 78 a 89.
+  Con 2 por carta queda como lo medido al diseñar (24-dic, antes de la optimización): sin enfoque, medianas de 59 a 71; con enfoque, 77 a 89.
   Detalle y tabla en `docs/DECISIONES.md` («Las cartas de siempre cuentan en la vitrina»).
 
 ## Contrato con el informe del legado
 
 Los ocho ids y las firmas de `docs/INDICES_SOCIALES.md` no cambian. Hay dos índices más con el mismo formato (`actividad_fisica`,
-`gasto_id`). `motor.mod.indices.efectos_carta(categoria, es_ley, area = "")`: con el `area` de la carta (campo `area` de la carta) incluye lo
-de su área. `motor.mod.indices.en_camino(id)`: impulso que todavía no llega. `motor.mod.vitrina.vista()`: por área, nivel, tramo, inicio,
+`gasto_id`). `motor.mod.indices.efectos_carta(categoria, es_ley, area = "", area_peso = 1.0)`: con el `area` de la carta (campos `area` y
+`area_peso` de la carta) incluye lo de su área, por su peso; el informe del legado los pasa. `motor.mod.indices.en_camino(id)`: impulso que todavía no llega. `motor.mod.vitrina.vista()`: por área, nivel, tramo, inicio,
 cartas, decisiones, obras, caja usada, logros, índice, impulso en camino e hitos del gobierno en curso.
 
 ## Pendiente (etapa 2 del diseño)
