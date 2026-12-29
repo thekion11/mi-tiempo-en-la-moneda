@@ -69,8 +69,28 @@ const PLANTILLAS: Array[String] = [
 	"Carta «%s»: «requisitos» va como {ley, quorum} con el mismo tipo de ley del juego (o null).",
 	"Carta «%s»: «diferido» va como {semanas, texto, efectos}, de 1 a %d semanas.",
 	"Carta «%s»: «riesgo» va como {prob, efectos}, con una probabilidad mayor que 0 y hasta %s.",
+	"Carta «%s»: «vigencia» va como [primer día, último día] del mandato, enteros desde 1 y en orden.",
 	"Carta «%s»: más de %d efectos en una lista.",
 	"Carta «%s»: cada efecto va como {ind, delta} con un indicador de las cartas del juego y un delta no mayor que el de la carta más fuerte (alcance y campana solo en la aprobación).",
+	# medidor de la época, legitimidad y ramas de eventos (sim/escenario_medidor.gd, escenario_legitimidad.gd, escenario_ramas.gd; 29-dic-2026)
+	"«medidor» debe ser un objeto.", "«medidor»: campo desconocido «%s».", "«medidor»: falta el id.", "«medidor.%s» %s.",
+	"«medidor.inicial» va de 0 a %d.", "«medidor.semanal» va de -%s a %s.", "«medidor.rebote» va de 0 a %d.",
+	"«medidor»: «desde» y «hasta» son semanas del mandato, de 1 a %d.",
+	"«medidor.sigue» lleva {ind, peso}: un indicador del juego y un peso de -%s a %s.", "«medidor.tramos» es una lista de hasta %d tramos.",
+	"«medidor.votacion» lleva {semana, umbral, si, no}: una semana del mandato y un umbral de 0 a %d.",
+	"«medidor.lectura» lleva {cada, titulo, descripcion, normal}: «cada» va de 1 a %d semanas.", "«medidor.lectura.%s» %s.",
+	"«medidor.decisiones» es una lista de eventos del escenario con opciones.",
+	"«medidor.decisiones»: «%s» debe ser un evento del escenario con opciones, sin repetir, con un delta de -%s a %s por opción.",
+	"«medidor.carteras» es una lista de ministerios del juego.", "%s: «desde» y «hasta» van de 0 a %d, con «desde» menor.", "%s: «texto» %s.",
+	"%s: «censura» debe ser verdadero o falso.", "%s: «economia» es un objeto {indicador económico: empuje semanal}.",
+	"%s lleva «titulo» y «descripcion»%s.", "%s lleva «titulo» y «descripcion».",
+	"%s: los efectos van como {ind, delta} con un indicador del juego y un delta de -%s a %s.", "«legitimidad»: campo desconocido «%s».",
+	"«legitimidad.rotulo» debe ser uno de: %s.", "«legitimidad.deriva_semanal» va de 0 a %s.", "«legitimidad.%s» %s.",
+	"«legitimidad.presiones» debe ser una lista.", "«legitimidad.presiones» admite hasta %d.", "%s: falta el id.",
+	"%s: «desde» y «hasta» son semanas del mandato, de 1 a %d, y «desde» no pasa de «hasta».", "%s: «semanal» va de 0 a %s.",
+	"Evento «%s»: un evento «cadena» no lleva «dia_objetivo» (llega por una opción).",
+	"Evento «%s»: «cadena» lleva {evento, semanas} con un evento «cadena» del escenario y de 1 a %d semanas.",
+	"Evento «%s»: ninguna opción lo pide con «cadena», así que nunca llegaría.",
 	# R2-epocas_cascara: calendario.fin_mandato, cascara y finales
 	"«calendario.fin_mandato» va como AAAA-MM-DD: una fecha que exista y posterior al inicio del mandato.",
 	"«calendario.fin_mandato»: el mandato dura a lo más %d días.",
@@ -96,17 +116,19 @@ const PLANTILLAS: Array[String] = [
 	"%s: «si» lleva al menos una condición.",
 	"%s: cada condición es {ind, bajo} con un indicador del juego y un umbral entre %s y %s.",
 	"%s: «termina» es true o false.",
+	"%s: «al_elegir» es una lista de {evento, opcion} con un evento del escenario que trae esa opción.",
 ]
 ## Trozos que sim/ pone dentro de una plantilla: motivo de un texto (Escenario._texto_ok), campo de la raíz, cámara y quién falla.
 const PIEZAS: Array[String] = ["debe ser texto", "no puede quedar vacío", "tiene más de %d caracteres", "no puede llevar «%s»",
 	"tiene un carácter no permitido", "título", "autor", "descripción", "senadores", "diputados", "Partido «%s»", "Evento %d", "Evento «%s»"]
 
+static var _CIFRA := RegEx.create_from_string("^[-−+]?\\d[\\d.,]*$")  # una cifra sola, como la escribe sim/ («52,3», «1.234»)
 static var _compiladas: Dictionary = {}  # id de la lista -> [[RegEx, plantilla, tipos de marca, se traduce cada marca]]
 
 
 static func texto(msg: String) -> String:
 	## El mensaje en el idioma de la interfaz (en español, tal cual).
-	return _traducir(msg, PLANTILLAS)
+	return _traducir(msg, PLANTILLAS, PIEZAS + PIEZAS_MEDIDOR)
 
 
 static func lista(errs: Array) -> Array[String]:
@@ -116,12 +138,13 @@ static func lista(errs: Array) -> Array[String]:
 	return out
 
 
-static func traducir(msg: String, plantillas: Array[String], piezas: Array[String]) -> String:
-	## El mismo mecanismo con otra lista de plantillas y piezas (TextosEpoca: lo que vino después en la historia real).
-	return _traducir(msg, plantillas, piezas)
+static func traducir(msg: String, plantillas: Array[String], piezas: Array[String], cifras: bool = false) -> String:
+	## El mismo mecanismo con otra lista de plantillas y piezas (TextosEpoca: lo que vino después en la historia real). Con `cifras`, una
+	## marca que es solo una cifra escrita en español («52,3») sale con el formato del idioma (FrasesSim: textos de sim/ con cifras).
+	return _traducir(msg, plantillas, piezas, cifras)
 
 
-static func _traducir(msg: String, plantillas: Array[String], piezas: Array[String] = PIEZAS) -> String:
+static func _traducir(msg: String, plantillas: Array[String], piezas: Array[String] = PIEZAS, cifras: bool = false) -> String:
 	if Idioma.actual == "es":
 		return msg
 	var exacto := Idioma.t(msg)
@@ -137,6 +160,8 @@ static func _traducir(msg: String, plantillas: Array[String], piezas: Array[Stri
 			var v := m.get_string(i + 1)
 			if String(c[2][i]) == "d":
 				args.append(int(v))
+			elif cifras and _CIFRA.search(v) != null:
+				args.append(Idioma.cifras_ingles(v))
 			else:
 				args.append(_traducir(v, piezas, piezas) if bool(c[3][i]) else v)
 		return destino % args
@@ -164,6 +189,7 @@ static func _lista(plantillas: Array[String]) -> Array:
 			traducir.append(tipo == "s" and antes != "«" and antes != ".")
 			desde = m.get_end()
 		patron += _escapar(p.substr(desde)) + "$"
+		patron = patron.replace("%%", "%")  # «%s %%» en la plantilla es un «%» en el texto que arma sim/
 		res.append([RegEx.create_from_string(patron), p, tipos, traducir, marca.sub(p, "", true).length()])
 	res.sort_custom(func(a: Array, b: Array) -> bool: return int(a[4]) > int(b[4]) or (int(a[4]) == int(b[4]) and String(a[1]) < String(b[1])))  # sort_custom no es estable: la plantilla desempata
 	_compiladas[clave] = res
@@ -175,3 +201,7 @@ static func _escapar(t: String) -> String:
 	for ch in t:
 		out += ("\\" + ch) if ch in ".^$*+?()[]{}|\\/" else ch
 	return out
+
+
+## Más trozos de «quién falla» (sim/escenario_medidor.gd, escenario_legitimidad.gd, escenario_cascara.gd y escenario_finales.gd).
+const PIEZAS_MEDIDOR: Array[String] = ["«cascara.ministerios» n.º %d", "«finales» n.º %d", "«legitimidad.presiones» n.º %d", "«medidor.tramos» n.º %d", "«medidor.votacion.%s»", "%s (aviso)"]

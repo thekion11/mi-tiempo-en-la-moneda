@@ -6,7 +6,8 @@ const IND := {"aprobacion": "Aprobación", "capital": "Capital político", "cohe
 
 
 static func _num(v: float) -> String:
-	return ("%+.2f" % v).replace(".", ",").replace("-", "−")
+	var t := "%+.2f" % v
+	return (t if Idioma.ingles() else t.replace(".", ",")).replace("-", "−")  # coma decimal en español, punto en inglés
 
 
 static func texto_efecto(ef: Dictionary, factor: float = 1.0) -> String:

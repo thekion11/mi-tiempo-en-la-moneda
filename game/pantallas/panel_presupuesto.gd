@@ -131,7 +131,7 @@ static func _detalle(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Ca
 		var asignar := func() -> void:
 			var r := motor.presupuesto.asignar(slot, String(nivel), elegidas)
 			if not bool(r.get("ok", false)):
-				respuesta.text = "%s %s" % [String(r.get("mensaje", Razones.texto(r))), Idioma.t(String(r.get("alternativa", "Revisa las condiciones del ministerio e inténtalo con otro nivel.")))]  # la alternativa siempre (#174)
+				respuesta.text = "%s %s" % [Idioma.t(String(r.get("mensaje", Razones.texto(r)))), Idioma.t(String(r.get("alternativa", "Revisa las condiciones del ministerio e inténtalo con otro nivel.")))]  # la alternativa siempre (#174)
 				return
 			Feedback.sonar("monedas")  # §R11: la plata se mueve
 			_abierto = slot

@@ -170,7 +170,7 @@ func _armar() -> void:
 	var ops: Array = _dia["datos"]["opciones"]
 	_mano = []
 	for k in range(ops.size()):
-		var carta := CartaMano.crear("Opcion%d" % k, _t(String(ops[k]["texto"])), _dibujo(k))
+		var carta := CartaMano.crear("Opcion%d" % k, _t(String(ops[k]["texto"])), _dibujo(k))  # i18n: no (id o nombre de nodo)
 		carta.tocada.connect(_elegir.bind(k))
 		_mano.append(carta)
 		fila.add_child(carta)

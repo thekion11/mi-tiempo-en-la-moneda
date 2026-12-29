@@ -109,7 +109,7 @@ static func _tono(d: PantallaDia, elegidos: Array, fin: Callable) -> void:
 		var tid := String(to["id"])
 		var vi := motor.mod.cuenta.vista(elegidos, tid, "breve")
 		var extra := Idioma.t(" Va con la Cuenta.") if afines.has(tid) else ""
-		ops.append({"texto": Idioma.t(String(to["texto"])), "detalle": Idioma.t("%s%s Aprobación %s, %d %% de riesgo.") % [Idioma.t(String(to["detalle"])), extra, CadenaDebateUI._signo(float(vi["aprob"])), roundi(100.0 * float(vi["riesgo"]))],
+		ops.append({"texto": Idioma.en_contexto(String(to["texto"]), "tono_cadena"), "detalle": Idioma.t("%s%s Aprobación %s, %d %% de riesgo.") % [Idioma.t(String(to["detalle"])), extra, CadenaDebateUI._signo(float(vi["aprob"])), roundi(100.0 * float(vi["riesgo"]))],
 			"accion": func() -> void: _cierre(d, elegidos, tid, fin)})
 	CadenaDebateUI._paso(d, [CadenaDebateUI._vocera(Idioma.t("Los anuncios están. ¿Con qué tono los dice? Cada sector lo escucha distinto."))], ops, fin)
 
