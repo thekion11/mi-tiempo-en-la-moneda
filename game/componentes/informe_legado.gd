@@ -78,6 +78,12 @@ static func _vision(motor: MotorTurno, acta: Dictionary, v: Dictionary) -> Contr
 		c.add_child(Tema.etiqueta(Idioma.t("Cumpliste %d de %d promesas de campaña.") % [int(v["cumplidas"]), int(v["promesas"])], 13, Tema.TEXTO))
 		var barra := FilasUI.chip_barra(float(v["cumplidas"]) / float(v["promesas"]) * 100.0, Tema.ORO)
 		c.add_child(barra)
+	var sede := motor.mod.sede.linea_legado(int(acta.get("ciclo", motor.estado.ciclo)))  # ser sede: «Ganaste la sede de los …»
+	if sede != "":
+		var p := sede.split("|")
+		var ls := Tema.etiqueta(Idioma.t(p[0]) % Idioma.t(p[1]), 12, Tema.TEXTO)
+		ls.name = "LegadoSede"
+		c.add_child(ls)
 	for linea in TarjetaLegado.lineas_acta(acta, motor):  # con el motor: la hoja de ruta (§HR) dice el nombre del camino
 		c.add_child(Tema.etiqueta(linea, 12, Tema.TEXTO_SUAVE))
 	return FilasUI.tarjeta(c, Tema.PANEL, Color(Tema.ORO, 0.4))
