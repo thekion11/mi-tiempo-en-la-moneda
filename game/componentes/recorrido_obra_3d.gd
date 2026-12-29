@@ -312,7 +312,7 @@ func _vistas(previas: Array) -> void:
 	var vc := RecorridoCamara.encuadre(red, aspecto, FOV, 0.62 if aspecto < 0.8 else 1.0)
 	_vista_ciudad_mira = vc[1]
 	_vista_ciudad_pos = vc[0]
-	var vf := RecorridoCamara.dentro(RecorridoCamara.encuadre(nueva, aspecto, FOV), nueva, red, aspecto, FOV)  # la línea entera; a los lados, la red
+	var vf := RecorridoCamara.dentro(RecorridoCamara.encuadre_eje(nueva, aspecto, FOV, _en(1.0) - _en(0.96)), nueva, red, aspecto, FOV)  # la línea entera, a lo largo
 	_vista_final_mira = vf[1]
 	_vista_final_pos = vf[0]
 

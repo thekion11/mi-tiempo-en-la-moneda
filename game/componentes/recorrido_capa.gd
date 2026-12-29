@@ -420,6 +420,7 @@ func _ficha(f: Font) -> float:
 	var sube := smoothstep(0.0, 1.0, (float(mapa.get("_t")) - RecorridoObra3D.T_SALIDA - 0.04) / 0.035)  # entra desde abajo, no de golpe
 	var alto_final := _sz.y - rc.position.y + MARGEN
 	rc.position.y += (1.0 - sube) * (h + MARGEN + 4.0)
+	_caja(rc, Color(Tema.CREMA, 0.94), mapa.color_linea)  # como el título: se lee encima de las líneas (quinto repaso)
 	for i in range(mapa.ficha.size()):
 		var y := rc.position.y + 8.0 + TAM_FICHA + i * (TAM_FICHA + 6.0)
 		var x := rc.position.x + 12.0

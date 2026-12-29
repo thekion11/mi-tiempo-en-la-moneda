@@ -78,9 +78,11 @@ func _poner(d: Dictionary) -> void:
 	capa.mapa = mapa
 	add_child(capa)
 	set_meta("atras", terminar)  # botón Atrás de Android: salta el recorrido
+	modulate.a = 0.0  # sin línea todavía se vería un cuadro oscuro con la ficha vacía: se muestra ya armado
 	await get_tree().process_frame  # con el tamaño ya puesto: el encuadre depende de la forma de la pantalla
 	mapa.poner_linea(d["linea"], d["color"], bool(d["linea"]["elevada"]), d["previas"], d["info"])
 	mapa.empezar()
+	modulate.a = 1.0
 
 
 func _process(delta: float) -> void:

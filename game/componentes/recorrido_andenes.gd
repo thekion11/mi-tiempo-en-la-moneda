@@ -6,26 +6,40 @@ extends RefCounted
 
 const LARGO := 2.6  # unidades (el tren de seis coches mide ~2,9): el tren se detiene entre los dos andenes
 const ANCHO := 0.16
-const ALTO := 0.05
+const ALTO := 0.08  # con algo de altura se lee como andén, no como pintura
 
 
 static func armar(o: Node, estaciones: Array) -> MultiMesh:
 	## Un MultiMesh con dos andenes por estación (en el orden de `estaciones`, instancias 2k y 2k + 1), ocultos hasta que llega la línea.
+	## Quinto repaso: del color de la línea (crema sobre crema no se veían), sin pasar del fin de la línea, más cortos en las curvas
+	## (un andén recto sobresalía de la vía) y en las combinaciones (cruzaban la otra línea).
 	var lod: float = o.get("_lod")
+	var total: float = maxf((o.get("_largos") as Array)[-1], 0.001)
 	var tr: Array[Transform3D] = []
 	for e in estaciones:
-		var s := float(e["s"])
-		var a: Vector3 = o.call("_en", maxf(s - 0.004, 0.0))
-		var b: Vector3 = o.call("_en", minf(s + 0.004, 1.0))
-		var p: Vector3 = o.call("_en", s)
-		var dir := (b - a) * Vector3(1, 0, 1)
-		dir = dir.normalized() if dir.length() > 0.0001 else Vector3.FORWARD
-		var lado := dir.cross(Vector3.UP).normalized() * (float(o.get("ANCHO_NUEVA")) * lod * 0.5 + ANCHO * 0.5 + 0.03)
+		var largo := LARGO * lod * (0.6 if bool(e.get("comb", false)) else 1.0)
+		var h := 0.5 * largo / total  # medio andén en fracción del recorrido
+		for _i in range(3):  # en una curva, más corto: el centro del andén no se aparta de la vía más que un cuarto de su ancho
+			var a: Vector3 = o.call("_en", maxf(float(e["s"]) - h, 0.0))
+			var b: Vector3 = o.call("_en", minf(float(e["s"]) + h, 1.0))
+			var m: Vector3 = o.call("_en", float(e["s"]))
+			if (m - (a + b) * 0.5).length() <= ANCHO * lod * 0.25:
+				break
+			h *= 0.7
+		var s := clampf(float(e["s"]), minf(h, 0.5), maxf(1.0 - h, 0.5))  # en una terminal, el andén queda dentro de la línea
+		var a2: Vector3 = o.call("_en", maxf(s - h, 0.0))
+		var b2: Vector3 = o.call("_en", minf(s + h, 1.0))
+		var dir := (b2 - a2) * Vector3(1, 0, 1)
+		var l := dir.length()
+		dir = dir / l if l > 0.0001 else Vector3.FORWARD
+		var p := (a2 + b2) * 0.5
+		var lado := dir.cross(Vector3.UP).normalized() * (float(o.get("ANCHO_NUEVA")) * lod * 0.5 + ANCHO * lod * 0.5 + 0.03)
 		var base := Basis.looking_at(dir, Vector3.UP)
 		for k in [-1.0, 1.0]:
-			tr.append(Transform3D(base.scaled_local(Vector3(ANCHO, ALTO, LARGO) * lod), p + lado * k + Vector3(0, ALTO * 0.5, 0)))
+			tr.append(Transform3D(base.scaled_local(Vector3(ANCHO * lod, ALTO * lod, maxf(l, 0.01))), p + lado * k + Vector3(0, ALTO * lod * 0.5, 0)))
 	var grosor: RecorridoGrosor = o.get("grosor")
-	var nodo: MultiMeshInstance3D = o.call("_multi", tr, grosor.material(Tema.CREMA.darkened(0.06), false), Array([], TYPE_COLOR, "", null), false)
+	var color := Color(o.get("color_linea")).lerp(Tema.CREMA, 0.5)  # más claro que la vía: se distingue de ella
+	var nodo: MultiMeshInstance3D = o.call("_multi", tr, grosor.material(color, false), Array([], TYPE_COLOR, "", null), false)
 	(o.get("_trazado_nodo") as Node).add_child(nodo)
 	var mm := nodo.multimesh
 	for i in mm.instance_count:

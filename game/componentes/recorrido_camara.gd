@@ -117,15 +117,14 @@ func en(s: float, atras: float, altura: float, delante: float) -> Array:
 func con_acercamiento(s: float, atras: float, altura: float, delante: float, paradas: Array[float]) -> Array:
 	## Como en_borde(), pero baja y cerca, detrás del vehículo y algo de costado, casi todo el recorrido (tercer repaso del 29-dic:
 	## dos tercios del recorrido iban desde arriba y el tren se veía plano). Entre el segundo y el cuarto andén se aleja apenas, a
-	## MEDIO del camino hacia la altura del seguimiento, para que se lean las calles y las combinaciones; y en el último tramo sube a
-	## esa altura, para empalmar con la vista final sin un salto.
+	## MEDIO del camino hacia la altura del seguimiento, para que se lean las calles y las combinaciones; en el último tramo vuelve
+	## a bajar: la subida a la vista final (subida()) parte desde cerca.
 	var lejos := en_borde(s, atras, altura, delante)
 	if paradas.size() < 2:
 		return lejos
 	var n := paradas.size()
 	var f := MEDIO * smoothstep(paradas[1] if n >= 3 else paradas[0], paradas[mini(3, n - 1)] if n >= 3 else lerpf(paradas[0], paradas[1], 0.6), s)
-	var desde_fin := lerpf(paradas[n - 2], 1.0, 0.65)  # sube recién en el último tramo (cuarto repaso: desde el penúltimo andén se veía desde arriba)
-	f = lerpf(f, 1.0, smoothstep(desde_fin, 1.0, s))
+	f *= 1.0 - smoothstep(paradas[n - 2], 1.0, s)  # llega bajo y cerca al último andén; sube solo la subida (quinto repaso: ~1 s desde arriba antes)
 	if f >= 1.0:
 		return lejos
 	var cerca := en(s, atras * CERCA_ATRAS, altura * CERCA_ALTO, delante * CERCA_DELANTE)
@@ -201,6 +200,49 @@ static func encuadre(puntos: Array[Vector3], aspecto: float, fov: float, recorte
 	var alto_vis := maxf((hi.z - lo.z) * 0.5 / (tv * 0.56), (hi.x - lo.x) * 0.5 / (tv * aspecto * 0.62) * recorte) * 1.08  # margen a los lados para los nombres
 	var mira := (lo + hi) * 0.5 + Vector3(0, 0, (hi.z - lo.z) * 0.05)
 	return [mira + Vector3(0, alto_vis, alto_vis * 0.18), mira]
+
+
+static func encuadre_eje(puntos: Array[Vector3], aspecto: float, fov: float, dir_fin: Vector3) -> Array:
+	## Como encuadre(), pero en pantalla vertical gira la vista para que el eje largo de la línea quede de arriba abajo (quinto repaso:
+	## un tranvía de este a oeste ocupaba una franja y dejaba media pantalla vacía). De los dos sentidos del eje, el que deja el norte
+	## más arriba (un mapa de Santiago al revés desorienta); si el eje va casi de este a oeste, el más cercano a dir_fin (hacia donde
+	## va el seguimiento al terminar), para que la subida gire poco.
+	if aspecto >= 0.8 or puntos.size() < 2:
+		return encuadre(puntos, aspecto, fov)
+	var c := Vector3.ZERO
+	for p in puntos:
+		c += p
+	c /= float(puntos.size())
+	var sxx := 0.0
+	var szz := 0.0
+	var sxz := 0.0
+	for p in puntos:
+		sxx += (p.x - c.x) * (p.x - c.x)
+		szz += (p.z - c.z) * (p.z - c.z)
+		sxz += (p.x - c.x) * (p.z - c.z)
+	var th := 0.5 * atan2(2.0 * sxz, sxx - szz)  # eje largo: (cos th, 0, sin th)
+	var a := atan2(cos(th), sin(th))
+	var norte := absf(angle_difference(a, PI))  # rumbo PI: mirar hacia el norte (-z), como la vista de la ciudad
+	if absf(norte - PI * 0.5) < PI / 9.0:
+		a = a if absf(angle_difference(a, atan2(dir_fin.x, dir_fin.z))) <= PI * 0.5 else a + PI
+	elif norte > PI * 0.5:
+		a += PI
+	var f := Vector3(sin(a), 0.0, cos(a))  # arriba en pantalla, sobre el suelo
+	var r := f.cross(Vector3.UP)  # derecha en pantalla
+	var u0 := INF
+	var u1 := -INF
+	var v0 := INF
+	var v1 := -INF
+	for p in puntos:
+		u0 = minf(u0, p.dot(r))
+		u1 = maxf(u1, p.dot(r))
+		v0 = minf(v0, p.dot(f))
+		v1 = maxf(v1, p.dot(f))
+	var tv := tan(deg_to_rad(fov) * 0.5)
+	var alto_vis := maxf((v1 - v0) * 0.5 / (tv * 0.56), (u1 - u0) * 0.5 / (tv * aspecto * 0.62)) * 1.08
+	var mira := r * (u0 + u1) * 0.5 + f * ((v0 + v1) * 0.5 - (v1 - v0) * 0.05)
+	mira.y = c.y
+	return [mira + Vector3(0, alto_vis, 0) - f * alto_vis * 0.18, mira]
 
 
 static func bajada(desde: Vector3, hasta: Vector3, x: float) -> Vector3:
