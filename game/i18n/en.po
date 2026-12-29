@@ -3553,6 +3553,14 @@ msgstr " Servel rejected your candidacies for not meeting the gender quota: your
 msgid " Tus listas quedaron inscritas."
 msgstr " Your lists were registered."
 
+#: game/componentes/panel_inscripcion.gd:182
+msgid " No quedó ninguna lista inscrita: tu partido no tendrá escaños propios."
+msgstr " No list was registered: your party won't have its own seats."
+
+#: game/componentes/panel_inscripcion.gd:184
+msgid " Quedaron inscritas tus listas en %d de %d regiones; en las demás no tendrás escaños propios."
+msgstr " Your lists were registered in %d of %d regions; in the rest you won't have your own seats."
+
 #: game/componentes/panel_inscripcion.gd:36
 msgid "La inscripción ya cerró."
 msgstr "Registration has closed."
@@ -11041,6 +11049,9 @@ msgid "Curicó"
 msgstr "Curicó"
 
 msgid "Cámara de Diputadas y Diputados"
+msgstr "Chamber of Deputies"
+
+msgid "Cámara de Diputados"
 msgstr "Chamber of Deputies"
 
 msgid "DESCENTRALIZACION"

@@ -56,6 +56,14 @@ func _abrir() -> Node:
 	return main
 
 
+static func _aviso(main: Node) -> String:
+	## El aviso de la migración: con el día a la vista lo dice la asistente (M1 de la revisión de 0.10.0); si no, el toast de siempre.
+	if main._pantalla is PantallaDia:
+		var dlg := ((main._pantalla as PantallaDia)._capa).find_children("*", "DialogoPersonaje", true, false)
+		return String((dlg[0] as DialogoPersonaje)._lineas[0]["texto"]) if dlg.size() == 1 else ""
+	return String(main._aviso_atras.text) if main._aviso_atras != null else ""
+
+
 func _cerrar(main: Node) -> void:
 	main.queue_free()
 	for _i in range(2):
@@ -83,7 +91,7 @@ func _caso(nombre: String, esperado: Array) -> void:
 		for e in g2["entradas"]:
 			fijada = fijada or (String(e["tipo"]) == "eleccion" and e.has("fijar"))
 	_check(fijada == bool(esperado[2]), "%s: elección fijada en el guardado nuevo: %s (se esperaba %s)" % [nombre, str(fijada), str(esperado[2])])
-	var aviso := String(main._aviso_atras.text) if main._aviso_atras != null else ""
+	var aviso := _aviso(main)
 	if bool(esperado[2]):
 		_check(aviso.begins_with("El juego se actualizó y tu partida sigue: se mantuvo el resultado de tu elección y sigues gobernando (semana %d)." % semana), "%s: el aviso debe decir que se mantuvo la elección y la semana (%s)" % [nombre, aviso])
 		_check(aviso.contains("habría salido distinta") and aviso.contains("Tu archivo anterior quedó guardado aparte."), "%s: el aviso debe decir qué cambió (%s)" % [nombre, aviso])

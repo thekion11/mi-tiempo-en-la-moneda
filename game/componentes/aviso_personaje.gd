@@ -197,7 +197,7 @@ func _poner(l: Dictionary, g: String) -> void:
 		_busto.emocion_de_estado()  # sin gesto ni emoción en la línea: el ánimo del personaje en la partida
 	else:
 		_busto.emocion(emo)
-	var cargo := String(l.get("cargo", ""))
+	var cargo := Idioma.t(String(l.get("cargo", "")))  # revisión 0.10.0: en inglés el cargo también se traduce
 	_nombre.text = String(l.get("quien", "")) + (" · " + cargo if cargo != "" else "")
 	_texto.text = String(l.get("texto", ""))
 	accessibility_name = "%s: %s" % [_nombre.text, _texto.text]  # R2-interfaz: el lector de pantalla lee quién habla y qué dice
