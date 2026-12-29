@@ -146,17 +146,19 @@ static func obra(motor: MotorTurno, a: Dictionary) -> Dictionary:
 static func apertura_obra(motor: MotorTurno, dias: int, region: String, sube_riesgo: float, propuesta: String) -> Dictionary:
 	## La cuenta de `obra` para cualquier línea: también las variantes del Comité.
 	var ob: Dictionary = motor.obras.leyes["obras"]
-	var o := {"region": region, "dias_totales": dias, "dias_avanzados": 0}
-	var p := ObrasVista.prob_semana(motor, o)
-	var riesgo := minf(0.95, p + sube_riesgo * float(ob["prob_retraso_por_riesgo"]))  # aprobarla ya sube el riesgo
-	var rit := ObrasVista.ritmo(motor, o) * (1.0 - riesgo) / maxf(0.05, 1.0 - p)
-	var sem := maxi(1, ceili(float(dias) / rit))
+	var o := {"region": region, "dias_totales": dias, "dias_avanzados": 0, "propuesta": propuesta}
+	var tr: Dictionary = ob.get("tramos", {})
+	var con_tramo := (tr.get("propuestas", []) as Array).has(propuesta)
+	var hitos := ObrasVista.semanas_hasta(motor, o, [float(tr["umbral"]) * float(dias) if con_tramo else 0.0, float(dias)], sube_riesgo)  # aprobarla ya sube el riesgo
+	var sem := maxi(1, hitos[1])
 	var h: Dictionary = motor.catalogo_leyes["hemiciclo"]
 	var quedan := int(h["duracion_mandato_dias"]) / maxi(1, int(h["dias_por_turno"])) - motor.estado.turno_actual
-	var r := {"semanas": sem, "anios": sem * 7.0 / 365.0, "fecha": _fecha(motor, sem), "tramo_fecha": "", "tramo_semanas": 0, "en_mandato": sem <= quedan, "tramo_en_mandato": false}
-	var tr: Dictionary = ob.get("tramos", {})
-	if (tr.get("propuestas", []) as Array).has(propuesta):
-		r["tramo_semanas"] = ceili(float(tr["umbral"]) * float(dias) / rit)
+	var r := {"semanas": sem, "anios": sem * 7.0 / 365.0, "fecha": _fecha(motor, sem), "tramo_fecha": "", "tramo_semanas": 0, "a_la_vez": 0, "en_mandato": sem <= quedan, "tramo_en_mandato": false}
+	var juntas := motor.estado.obras_en_curso.filter(func(x: Dictionary) -> bool: return not ObrasVista.aparte(x)).size() + 1
+	if not ObrasVista.aparte(o) and juntas > int(motor.catalogo_leyes["dinamica"]["max_obras_concurrentes"]) + motor.mod.construccion.obras_extra():
+		r["a_la_vez"] = juntas
+	if con_tramo:
+		r["tramo_semanas"] = hitos[0]
 		r["tramo_fecha"] = _fecha(motor, r["tramo_semanas"])
 		r["tramo_en_mandato"] = int(r["tramo_semanas"]) <= quedan
 	return r
@@ -177,7 +179,11 @@ static func cuando(motor: MotorTurno, a: Dictionary) -> String:
 
 
 static func cuando_abre(o: Dictionary) -> String:
-	## La misma frase, desde la cuenta de `obra` o de `apertura_obra`.
+	## La misma frase, desde la cuenta de `obra` o de `apertura_obra`, y si con ella se juntan más obras que equipos.
+	return _cuando(o) + ("" if int(o.get("a_la_vez", 0)) == 0 else Idioma.t(" Con esta serían %d obras a la vez: faltan equipos y todas se atrasan.") % int(o["a_la_vez"]))
+
+
+static func _cuando(o: Dictionary) -> String:
 	if String(o["tramo_fecha"]) != "" and not bool(o["en_mandato"]):
 		return Idioma.t("El primer tramo abriría hacia %s%s; completa, hacia %s, después de tu mandato.") % [o["tramo_fecha"], "" if bool(o["tramo_en_mandato"]) else Idioma.t(" (también después)"), o["fecha"]]
 	if String(o["tramo_fecha"]) != "":

@@ -8654,8 +8654,11 @@ msgid "Expropiaciones: %d predios · Rechazo vecinal: %s"
 msgstr "Expropriations: %d plots · Neighborhood opposition: %s"
 
 #: game/pantallas/panel_comite.gd:239
-msgid " (La caja alcanza para US$%s M, el %d %% del proyecto: el plazo, la aprobación y lo demás de arriba ya son los de esa versión.)"
-msgstr " (The treasury can pay US$%s M, %d %% of the project: the time, approval and other figures above are already for that version.)"
+msgid " La caja alcanza para US$%s M, el %d %% del proyecto. El plazo, la aprobación, la caja y el riesgo de arriba ya son los de esa parte; el costo, la gente y las expropiaciones son los del proyecto completo."
+msgstr " The treasury can pay for US$%s M, %d%% of the project. The timeline, approval, cash and risk above are already those of that part; the cost, people and expropriations are those of the full project."
+
+msgid " Con esta serían %d obras a la vez: faltan equipos y todas se atrasan."
+msgstr " With this one there would be %d projects at once: crews run short and all of them fall behind."
 
 #: game/pantallas/panel_comite.gd:240
 msgid "Corrector de realismo: "
@@ -22321,3 +22324,6 @@ msgstr "The route crosses the river %d time(s): it makes the works costlier and 
 
 msgid "El trazado es viable con la capacidad actual."
 msgstr "The route is viable with current capacity."
+
+msgid "Trazado propio"
+msgstr "Your own route"

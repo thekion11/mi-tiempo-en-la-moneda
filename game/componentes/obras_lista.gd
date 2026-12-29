@@ -36,7 +36,7 @@ static func crear(motor: MotorTurno, al_abrir_obra: Callable = Callable(), titul
 	if hechas > 0:
 		var nombres: Array[String] = []
 		for o in e.obras_terminadas.slice(maxi(0, hechas - MAX_INAUGURADAS)):
-			nombres.push_front(Idioma.t(String(o["nombre"])))
+			nombres.push_front(Idioma.obra(String(o["nombre"])))
 		var li := Tema.etiqueta(Idioma.t("Inauguradas: %s%s") % [", ".join(nombres), Idioma.t(" y %d más") % (hechas - nombres.size()) if hechas > nombres.size() else ""], 11, Tema.TEXTO_SUAVE)
 		li.name = "ObrasInauguradas"
 		col.add_child(li)
@@ -66,7 +66,7 @@ static func fila(motor: MotorTurno, o: Dictionary, al_abrir_obra: Callable) -> B
 	var ic := Icono.crear(CapasMapa.tipo_obra(o, motor), Tema.ORO, 18.0)
 	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	f1.add_child(ic)
-	var nom := Tema.etiqueta_corta(Idioma.t(String(o["nombre"])), 13, Tema.TEXTO, true)
+	var nom := Tema.etiqueta_corta(Idioma.obra(String(o["nombre"])), 13, Tema.TEXTO, true)
 	nom.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	nom.custom_minimum_size = Vector2(10, 0)
 	nom.size_flags_horizontal = Control.SIZE_EXPAND_FILL

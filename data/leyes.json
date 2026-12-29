@@ -2886,15 +2886,16 @@
           "id": "reclamo_ambiental",
           "institucion": "tribunalesambientales",
           "al_iniciar_obra": true,
+          "desde": "2013-03-08",
           "prob": 0.12,
           "max_por_gobierno": 2,
           "titulo": "Un tribunal ambiental revisa tu obra",
           "texto": "Una junta de vecinos y una empresa rival firmaron el mismo reclamo contra «{obra}». No sabes cuál de las dos lo escribió.",
           "opciones": [
             {
-              "texto": "Esperar el fallo",
+              "texto": "Esperar el fallo: ocho semanas de atraso y, si pierdes, cuatro más y mitigaciones",
               "efectos": [],
-              "obra_dias": 56,
+              "obra_dias": 40,
               "fallo": {
                 "semanas": 8,
                 "prob_rechaza": 0.65,
@@ -2905,8 +2906,8 @@
                 },
                 "acoge": {
                   "titulo": "El tribunal ambiental acoge parte del reclamo",
-                  "texto": "Ordenó más mitigaciones en «{obra}». La obra las paga y se atrasa cuatro semanas más.",
-                  "obra_dias": 28,
+                  "texto": "Ordenó más mitigaciones en «{obra}». La obra las paga y se atrasa otras cuatro semanas.",
+                  "obra_dias": 20,
                   "efectos": [
                     {
                       "ind": "fiscal",
@@ -2932,7 +2933,7 @@
               "regional": true
             },
             {
-              "texto": "Cambiar el proyecto",
+              "texto": "Cambiar el proyecto: al abrir suma un 20 % menos",
               "efectos": [
                 {
                   "ind": "capital",

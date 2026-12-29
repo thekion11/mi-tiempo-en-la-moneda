@@ -2517,6 +2517,7 @@
 - `activo() -> bool` — ¿La quina corre en esta partida? (sección activa, con Congreso y desde anio_minimo)
 - `es_quina(cid: String) -> bool` — ¿Este cargo se nombra por quina en esta partida?
 - `leer() -> Dictionary` — Estado sin crearlo (solo lectura).
+- `ciclo() -> int` — El periodo en curso de la partida (cambia al empezar otro gobierno, la oposición o una campaña).
 - `st() -> Dictionary` — Estado, creado al primer uso.
 - `azar(clave: String) -> float` — Sorteo determinista 0..1 de la semilla y una clave (no toca el azar de la partida).
 - `rng(clave: String) -> RandomNumberGenerator` — Generador propio sembrado con una clave (la votación del Senado).

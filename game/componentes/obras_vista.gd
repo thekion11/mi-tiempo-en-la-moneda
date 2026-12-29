@@ -95,9 +95,9 @@ static func linea(motor: MotorTurno) -> String:
 	var s := semana(motor)
 	var partes: Array[String] = []
 	for o in s["inauguradas"]:
-		partes.append(Idioma.t("inauguraste %s") % Idioma.t(String(o["nombre"])))
+		partes.append(Idioma.t("inauguraste %s") % Idioma.obra(String(o["nombre"])))
 	for f in (s["etapas"] as Array).slice(0, 2):
-		partes.append(Idioma.t("%s pasó a %s") % [Idioma.t(String(f["obra"]["nombre"])), Idioma.t(CORTAS[int(f["fase"]) - 1]).to_lower()])
+		partes.append(Idioma.t("%s pasó a %s") % [Idioma.obra(String(f["obra"]["nombre"])), Idioma.t(CORTAS[int(f["fase"]) - 1]).to_lower()])
 	var n := (s["avanzaron"] as Array).size()
 	if n > 0:
 		partes.append(Idioma.t("%s avanzaron") % Tema.cuantos(n, "obra", "obras") if n > 1 else Idioma.t("1 obra avanzó"))
@@ -128,23 +128,68 @@ static func prob_semana(motor: MotorTurno, obra: Dictionary) -> float:
 	return clampf(motor.obras.prob_retraso(motor.estado, String(obra.get("region", ""))) * (1.0 - float(b.get("calidad", 0.0))), 0.0, 1.0)
 
 
+static func semanas_hasta(motor: MotorTurno, obra: Dictionary, umbrales: Array, sube_riesgo := 0.0) -> Array[int]:
+	## Semanas que faltan para pasar cada uno de esos días de obra (de menor a mayor). Sigue el riesgo semana a semana, como
+	## MotorTurno: baja solo con el tiempo, y sube mientras haya más obras a la vez que equipos. `obra` puede no haber partido todavía.
+	var d: Dictionary = motor.catalogo_leyes["dinamica"]
+	var ob: Dictionary = motor.obras.leyes["obras"]
+	var reg := String(obra.get("region", ""))
+	var b: Dictionary = motor.obras.bono.call() if motor.obras.bono.is_valid() else {}
+	var cp: Dictionary = motor.obras.coop.call() if motor.obras.coop.is_valid() else {}
+	var por_semana := maxf(1.0, roundf(float(motor.estado.dias_por_turno) * (float(ob.get("ritmo", 1.0)) + float(b.get("velocidad", 0.0)) + float(cp.get(reg, 0.0)))))
+	var calidad := 1.0 - float(b.get("calidad", 0.0))
+	var ajuste := motor.obras.ajuste_gobernador(motor.estado, reg)
+	var libres := int(d["max_obras_concurrentes"]) + motor.mod.construccion.obras_extra()
+	if not aparte(obra):
+		libres -= 1
+	var otras: Array[float] = []  # semanas que le quedan a cada una de las demás
+	for o in motor.estado.obras_en_curso:
+		if not is_same(o, obra) and not aparte(o):
+			otras.append((float(o["dias_totales"]) - float(o["dias_avanzados"])) / ritmo(motor, o))
+	otras.sort()
+	var riesgo := float(motor.estado.indicadores.get("riesgo_ejecucion", 0.0)) + sube_riesgo
+	var hecho := float(obra["dias_avanzados"])
+	var res: Array[int] = []
+	var sem := 0
+	var primera := 0  # la primera de las demás que sigue en obras
+	while res.size() < umbrales.size():
+		if hecho >= float(umbrales[res.size()]):
+			res.append(sem)
+			continue
+		while primera < otras.size() and otras[primera] <= float(sem):
+			primera += 1
+		var p := clampf((riesgo + ajuste) * float(ob["prob_retraso_por_riesgo"]), 0.0, float(ob["tope_prob_retraso"])) * calidad
+		hecho += por_semana * (1.0 - clampf(p, 0.0, 0.95))
+		riesgo = clampf(riesgo + float(maxi(0, otras.size() - primera - libres)) * float(d["riesgo_por_obra_extra"]) - float(d["riesgo_regen_semanal"]), 0.0, 100.0)
+		sem += 1
+	return res
+
+
+static func aparte(o: Dictionary) -> bool:
+	## ¿La llevan las empresas de transporte, sin ocupar los equipos del Estado? (líneas trazadas a mano; LineasLibres.obras_aparte)
+	return String(o.get("propuesta", "")).begins_with("libre_")
+
+
+static func semanas_de_obra(motor: MotorTurno, o: Dictionary) -> int:
+	## Cuántas semanas tomó de verdad lo que lleva hecho: las que avanzó, al ritmo de las obras, más las de retraso.
+	var rit := float((motor.obras.leyes["obras"] as Dictionary).get("ritmo", 1.0))
+	return maxi(1, ceili(float(o.get("dias_avanzados", 0)) / maxf(1.0, roundf(float(motor.estado.dias_por_turno) * rit)))) + int(o.get("retrasos", 0))
+
+
 static func estimacion(motor: MotorTurno, obra: Dictionary) -> Dictionary:
 	## {semanas, fecha_iso, ritmo, etapas: [{nombre, estado («hecha», «actual», «futura»), semanas, fecha_iso}]}: cuándo empieza cada
-	## etapa que falta y cuándo se inaugura, al ritmo de hoy. Fecha desde el primer día de la semana en juego (como la cabecera).
+	## etapa que falta y cuándo se inaugura, con las obras y el riesgo de hoy. Fecha desde el primer día de la semana en juego (como la cabecera).
 	var total := maxf(1.0, float(obra["dias_totales"]))
-	var hecho := float(obra["dias_avanzados"])
-	var rit := ritmo(motor, obra)
 	var hoy := Hitos.inicio_semana(motor)
 	var u0 := int(Time.get_unix_time_from_datetime_string(hoy.substr(0, 10) + "T00:00:00")) if hoy != "" else 0
 	var actual := MotorObras.fase_de(obra)
+	var faltan := semanas_hasta(motor, obra, range(6).map(func(i: int) -> float: return total * float(i) / 5.0))  # la etapa i+1 empieza al pasar ese día de obra
 	var etapas: Array = []
 	for i in range(5):
-		var umbral := total * float(i) / 5.0  # la etapa i+1 empieza al pasar este día de obra
-		var faltan := maxi(0, ceili((umbral - hecho) / rit))
 		var est := "hecha" if i + 1 < actual else ("actual" if i + 1 == actual else "futura")
-		etapas.append({"nombre": CORTAS[i], "estado": est, "semanas": faltan, "fecha_iso": Time.get_date_string_from_unix_time(u0 + faltan * 7 * Hitos.DIA) if u0 > 0 else ""})
-	var sem := maxi(1, ceili((total - hecho) / rit))
-	return {"semanas": sem, "ritmo": rit, "etapas": etapas, "fecha_iso": Time.get_date_string_from_unix_time(u0 + sem * 7 * Hitos.DIA) if u0 > 0 else ""}
+		etapas.append({"nombre": CORTAS[i], "estado": est, "semanas": faltan[i], "fecha_iso": Time.get_date_string_from_unix_time(u0 + faltan[i] * 7 * Hitos.DIA) if u0 > 0 else ""})
+	var sem := maxi(1, faltan[5])
+	return {"semanas": sem, "ritmo": ritmo(motor, obra), "etapas": etapas, "fecha_iso": Time.get_date_string_from_unix_time(u0 + sem * 7 * Hitos.DIA) if u0 > 0 else ""}
 
 
 static func texto_estimado(est: Dictionary) -> String:

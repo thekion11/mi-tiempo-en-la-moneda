@@ -12,6 +12,10 @@ func _check(c: bool, m: String) -> void:
 
 
 func _init() -> void:
+	_correr.call_deferred()
+
+
+func _correr() -> void:
 	var datos := Datos.cargar_todo()
 	var resp: Array[Dictionary] = []
 	for p in datos["ideologia"]["preguntas"]:
@@ -52,7 +56,62 @@ func _init() -> void:
 			print("%s: %.1f años en la carpeta, %.1f de verdad; %s" % [quien, v["plazo_anios"], dice["obra"]["anios"], frase])
 	var tren := {"id": "obra_x", "nombre": "Tren rápido Santiago–Valparaíso · Alta velocidad completa", "propuesta": "prop_tren_valparaiso", "variante": "A"}
 	_check(FamiliaObra.de(tren) == "tren_rapido" and FamiliaObra.de(tren.merged({"primer_tramo": true})) == "tren", "el primer tramo del tren no celebra la llegada al mar")
+	_muchas_obras(datos, partido)
+	_por_tramos(datos)
 	_check(n == 15, "se revisaron las 15 variantes")
 	if _fallos == 0:
 		print("COMITE PLAZOS OK")
 	quit(0 if _fallos == 0 else 1)
+
+
+func _muchas_obras(datos: Dictionary, partido: Dictionary) -> void:
+	## Con más obras que equipos el riesgo crece cada semana: la fecha que dice la ficha lo cuenta (promedio de 12 partidas).
+	var m := Partida.crear(datos, 9, partido)
+	m.estado.etapa = "gobierno"
+	var d: Dictionary = m.catalogo_leyes["dinamica"]
+	var tranquila := int(TextosLinea.apertura_obra(m, 900, "metropolitana", 0.0, "prop_x")["semanas"])
+	for i in 5:
+		m.obras.iniciar(m.estado, "Obra %d" % i, 1500, "biobio", "", [])
+	var dice := TextosLinea.apertura_obra(m, 900, "metropolitana", 0.0, "prop_x")
+	_check(int(dice["a_la_vez"]) == 6 and TextosLinea.cuando_abre(dice).contains("6 obras a la vez"), "avisa que faltan equipos")
+	_check(int(dice["semanas"]) > tranquila, "con seis obras a la vez tarda más (%d y %d semanas)" % [dice["semanas"], tranquila])
+	_check(int(TextosLinea.apertura_obra(m, 900, "metropolitana", 0.0, "libre_metro")["a_la_vez"]) == 0, "las líneas trazadas a mano no ocupan esos equipos")
+	var suma := 0
+	for sd in 12:
+		var x := Partida.crear(datos, 9, partido)
+		x.estado.etapa = "gobierno"
+		x.obras.rng.seed = 700 + sd
+		for i in 5:
+			x.obras.iniciar(x.estado, "Obra %d" % i, 1500, "biobio", "", [])
+		var o := x.obras.iniciar(x.estado, "Línea", 900, "metropolitana", "", [])
+		var sem := 0
+		while x.estado.obras_en_curso.has(o) and sem < 900:
+			x.obras.avanzar(x.estado, x.estado.dias_por_turno, func(_a: Variant, _b: Variant, _c: Variant) -> void: pass, func(_a: Variant) -> void: pass)
+			var extra := maxi(0, x.estado.obras_en_curso.size() - int(d["max_obras_concurrentes"]))
+			x.estado.indicadores["riesgo_ejecucion"] = clampf(x.estado.ind("riesgo_ejecucion") + extra * float(d["riesgo_por_obra_extra"]) - float(d["riesgo_regen_semanal"]), 0.0, 100.0)
+			sem += 1
+		suma += sem
+	_check(absf(suma / 12.0 - float(dice["semanas"])) < 0.08 * float(dice["semanas"]), "dice %d semanas y tarda %.0f" % [dice["semanas"], suma / 12.0])
+
+
+func _por_tramos(datos: Dictionary) -> void:
+	## Las dos ceremonias de una obra por tramos suman lo prometido, y dicen las semanas que pasaron.
+	var m := AyudaV2.gobierno(datos, 77)
+	var o := m.obras.iniciar(m.estado, "Tren", 700, "valparaiso", "", [{"ind": "aprobacion", "delta": 5.0}], {"propuesta": "prop_tren_valparaiso", "variante": "C"})
+	var llega := [0.0]
+	var frases: Array[String] = []
+	var sem := 0
+	while m.estado.obras_en_curso.has(o):
+		m.obras.avanzar(m.estado, m.estado.dias_por_turno, func(ef: Dictionary, k: float, _r: String) -> void: llega[0] += float(ef["delta"]) * k, func(_a: Variant) -> void: pass)
+		sem += 1
+		if o.has("tramo") and frases.is_empty():
+			frases.append(Inauguracion.detalles(m, o.merged({"primer_tramo": true}))[0])
+			_check(absi(ObrasVista.semanas_de_obra(m, o) - sem) <= 1, "el primer tramo dice las semanas que tomó (%d y %d)" % [ObrasVista.semanas_de_obra(m, o), sem])
+	frases.append(Inauguracion.detalles(m, o)[0])
+	_check(frases[0].contains("+2 ") or frases[0].contains("+2,0"), "el primer tramo celebra el 40 %% (%s)" % frases[0])
+	_check(frases[1].contains("+3 ") or frases[1].contains("+3,0"), "al completarla, el resto (%s)" % frases[1])
+	_check(is_equal_approx(llega[0], 5.0), "y juntas llega lo prometido")
+	_check(absi(ObrasVista.semanas_de_obra(m, o) - sem) <= 1, "la ceremonia final también dice las semanas reales (%d y %d)" % [ObrasVista.semanas_de_obra(m, o), sem])
+	Idioma.aplicar("en")
+	_check(Idioma.obra("Tren rápido Santiago–Valparaíso · Trazado propio").ends_with("Your own route"), "la variante a mano se traduce en el nombre de la obra")
+	Idioma.aplicar("es")

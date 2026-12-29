@@ -66,6 +66,11 @@ func leer() -> Dictionary:
 	return (_ref.get_ref() as MotorTurno).estado.extra.get("nom", _NADA)
 
 
+func ciclo() -> int:
+	## El periodo en curso de la partida (cambia al empezar otro gobierno, la oposición o una campaña).
+	return (_ref.get_ref() as MotorTurno).estado.ciclo
+
+
 func st() -> Dictionary:
 	## Estado, creado al primer uso.
 	var e := (_ref.get_ref() as MotorTurno).estado
