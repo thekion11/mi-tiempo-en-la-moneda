@@ -122,12 +122,18 @@ func _ready() -> void:
 		col.add_child(Tema.etiqueta(Idioma.t(String(obra.get("nombre", ""))), 14, Tema.CREMA))
 	var semanas := ceili(float(obra.get("dias_totales", 0)) / maxf(1.0, float(motor.estado.dias_por_turno)))
 	var ret := int(obra.get("retrasos", 0))
+	var sin_region := String(obra.get("region", "")) == ""  # repaso 29-dic: sin región no se nombra un lugar (un efecto regional cae en una sola región)
 	var donde := NombreRegion.de_id(motor.regiones.catalogo, String(obra.get("region", "")), false)
-	donde = donde.left(1).to_upper() + donde.substr(1)  # «Todo el país» cuando la obra no tiene región
-	var sub := donde if bool(obra.get("sin_duracion", false)) else Idioma.t("%s · %s de obra") % [donde, Tema.cuantos(semanas + ret, "semana", "semanas")]
+	var dur := Idioma.t("%s de obra") % Tema.cuantos(semanas + ret, "semana", "semanas")
+	var sub := ""
+	if bool(obra.get("sin_duracion", false)):
+		sub = "" if sin_region else donde
+	else:
+		sub = dur.left(1).to_upper() + dur.substr(1) if sin_region else Idioma.t("%s · %s de obra") % [donde, Tema.cuantos(semanas + ret, "semana", "semanas")]
 	if ret > 0:
 		sub += Idioma.t(" (%s)") % Tema.cuantos(ret, "semana de retraso", "semanas de retraso")
-	col.add_child(Tema.etiqueta(sub, 13, Tema.TEXTO_SUAVE))
+	if sub != "":
+		col.add_child(Tema.etiqueta(sub, 13, Tema.TEXTO_SUAVE))
 	var corto := Tema.etiqueta(FamiliaObra.corto(fid, FamiliaObra.valores(obra, motor)), 14, Tema.CREMA)
 	corto.name = "TextoCorto"
 	corto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

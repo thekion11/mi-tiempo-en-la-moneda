@@ -20946,3 +20946,11 @@ msgstr "%s will open on %s."
 
 msgid "%s · abre el %s"
 msgstr "%s · opens on %s"
+
+#: game/componentes/inauguracion.gd
+msgid "%s de obra"
+msgstr "%s of construction"
+
+#: game/componentes/obras_lista.gd
+msgid "Fase %d de 5: %s · faltan ~%s"
+msgstr "Phase %d of 5: %s · ~%s to go"
