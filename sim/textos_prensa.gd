@@ -50,8 +50,8 @@ static func ref(r: String) -> String:
 
 
 static func cifra(x: float, r: String = "") -> String:
-	## Número con coma decimal (un decimal si no es entero) y la unidad del indicador si la tiene.
-	var s := str(int(x)) if is_equal_approx(x, roundf(x)) else String.num(x, 1).replace(".", ",")
+	## Número con coma decimal (punto en inglés; un decimal si no es entero) y la unidad del indicador si la tiene.
+	var s := str(int(x)) if is_equal_approx(x, roundf(x)) else String.num(x, 1).replace(".", "." if RelatoDesenlace.ingles() else ",")
 	var u := String(datos().get("unidades", _NADA).get(r.substr(1), "")) if r.begins_with("@") else ""
 	return s if u == "" else s + " " + u
 

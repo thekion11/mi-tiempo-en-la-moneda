@@ -215,7 +215,7 @@ func _repetir_ultima() -> void:
 
 func _iniciar_campana(partido: Dictionary, directo: bool = false, semilla_fija: int = -1) -> void:
 	## El gabinete se elige tras ganar (27-nov-2026: «la elección del gabinete es después de las elecciones»).
-	partido = FlujoEscenarios.al_iniciar(partido)  # §FD: el escenario elegido viaja en el partido (guardado, replay y «como la última vez»)
+	CaraJugador.al_empezar(partido); partido = FlujoEscenarios.al_iniciar(partido)  # §FD: el escenario elegido viaja en el partido (guardado, replay y «como la última vez»)
 	for r in [RUTA_RESPALDO, RUTA_GUARDADO, FlujoCarrera.ruta(Ajustes.ranura), FlujoCarrera.ruta(Ajustes.ranura) + ".bak"]: DirAccess.remove_absolute(ProjectSettings.globalize_path(r))  # partida nueva: ni el respaldo ni el guardado de la anterior quedan como respaldo
 	var tmp := RUTA_ULTIMA + ".tmp"; var f := FileAccess.open(tmp, FileAccess.WRITE) if not (partido.has("desafio") or partido.has("historia")) else null  # como el guardado: aparte y se renombra (ni el desafío ni el modo historia son «la última configuración»)
 	if f != null:

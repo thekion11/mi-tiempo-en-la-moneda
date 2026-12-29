@@ -39,7 +39,7 @@ static func linea(ref: String) -> String:
 	var p := String(f["fecha_corte"]).split("-")
 	var inst := String(f["institucion"])
 	if Idioma.ingles():  # «Medio, con datos de la Institución»: el nexo se traduce y los nombres propios quedan como están
-		for par: Array in [[", con datos de la ", ", with data from the "], [", con datos del ", ", with data from the "], [", con datos de ", ", with data from "]]:
+		for par: Array in [[", con datos de la ", ", with data from the "], [", con datos del ", ", with data from the "], [", con datos de ", ", with data from "]]:  # i18n: no (el nexo se cambia aquí mismo)
 			inst = inst.replace(String(par[0]), String(par[1]))
 	return Idioma.t("Fuente: %s · dato al %s") % [inst, "%s-%s-%s" % [p[2], p[1], p[0]]]
 

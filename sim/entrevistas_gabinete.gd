@@ -149,13 +149,22 @@ static func resumen(respuestas: Array) -> String:
 	var r: Array[String] = []
 	for x in respuestas:
 		if String(x["fortaleza"]) != "":
-			f.append(String(x["fortaleza"]).to_lower())
+			f.append(minuscula_inicial(String(x["fortaleza"])))
 		if String(x["riesgo"]) != "":
-			r.append(String(x["riesgo"]).to_lower())
+			r.append(minuscula_inicial(String(x["riesgo"])))
 	var s := ", ".join(f)
 	if not r.is_empty():
 		s = ("%s, pero %s" % [s, " y ".join(r)]) if s != "" else " y ".join(r)
 	return s.left(1).to_upper() + s.substr(1)
+
+
+static func minuscula_inicial(s: String) -> String:
+	## Una pieza en medio de la frase: solo su primera letra va en minúscula («Choca con RN» -> «choca con RN»); el resto, con sus siglas
+	## y nombres propios, queda igual, y una pieza que parte con una sigla («PS…») no se toca.
+	var w := s.get_slice(" ", 0)
+	if w.length() > 1 and w == w.to_upper() and w != w.to_lower():
+		return s
+	return s.left(1).to_lower() + s.substr(1)
 
 
 static func inyectar(m: MotorTurno, slot: String, id: String) -> void:

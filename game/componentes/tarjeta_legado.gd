@@ -64,9 +64,10 @@ static func lineas_acta(acta: Dictionary, motor: MotorTurno = null) -> Array[Str
 	if float(acta["deuda_fin"]) >= 0.0:
 		res.append(Idioma.t("Deuda: la tomaste en %s %% del PIB y la dejas en %s %%") % [Tema.dec(float(acta["deuda_inicio"])) if float(acta["deuda_inicio"]) >= 0.0 else "—", Tema.dec(float(acta["deuda_fin"]))])
 	res.append(Idioma.t("%s aprobadas · %s vigentes") % [Tema.cuantos((acta["leyes"] as Array).size(), Idioma.t("ley"), Idioma.t("leyes")), Tema.cuantos((acta["reformas"] as Array).size(), Idioma.t("reforma"), Idioma.t("reformas"))])
-	if not (acta["aliados"] as Array).is_empty():
+	var actores := motor == null or not FinEpoca.antigua(motor)  # antes de 1990 los actores son los de hoy, como «Tu relación con los actores»
+	if actores and not (acta["aliados"] as Array).is_empty():
 		res.append(Idioma.t("Aliados: %s") % ", ".join(_nombres(acta["aliados"])))
-	if not (acta["enemigos"] as Array).is_empty():
+	if actores and not (acta["enemigos"] as Array).is_empty():
 		res.append(Idioma.t("Enemigos: %s") % ", ".join(_nombres(acta["enemigos"])))
 	if acta.has("ruta"):  # §HR: el camino que elegiste y hasta dónde llegaste
 		res.append(_linea_ruta(acta["ruta"], motor))
@@ -84,7 +85,7 @@ static func herencia(motor: MotorTurno, tramo: String, acta: Dictionary) -> Arra
 		res.append(Idioma.t("Tu aprobación tiende a %s%s puntos más cada semana de gobierno.") % ["+" if ancla > 0.0 else "−", Tema.dec(absf(ancla))])
 	if not ActaLegado.obras_por_region(acta).is_empty():
 		res.append(Idioma.t("Las regiones donde terminaste obras te recuerdan: parten con más aprobación."))
-	if not (acta["aliados"] as Array).is_empty() or not (acta["enemigos"] as Array).is_empty():
+	if not FinEpoca.antigua(motor) and (not (acta["aliados"] as Array).is_empty() or not (acta["enemigos"] as Array).is_empty()):  # antes de 1990 no se nombran los actores de hoy
 		res.append(Idioma.t("Tus aliados te ayudan y tus enemigos te estorban las primeras %s.") % Tema.cuantos(int(cfg["memoria_actores"]["semanas"]), "semana", "semanas"))
 	if bool((acta.get("ruta", {}) as Dictionary).get("completo", false)):
 		res.append(Idioma.t("La huella de «%s» sigue en tus próximos gobiernos.") % TextosRuta.nombre_camino(motor, String(acta["ruta"]["camino"])))

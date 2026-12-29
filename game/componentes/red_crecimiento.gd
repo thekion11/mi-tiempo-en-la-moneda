@@ -161,7 +161,7 @@ static func nombre(ln: Dictionary) -> String:
 
 static func estacion(n: String) -> String:
 	## «Estación 3» (sin nombre propio) en el idioma actual; los nombres del jugador, tal cual.
-	var k := n.trim_prefix("Estación ")
+	var k := n.trim_prefix("Estación ")  # i18n: no (prefijo que se reconoce)
 	return Idioma.t("Estación %d") % int(k) if n.begins_with("Estación ") and k.is_valid_int() else n
 
 

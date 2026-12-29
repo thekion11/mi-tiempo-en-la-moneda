@@ -41,9 +41,9 @@ func _epilogos(datos: Dictionary) -> void:
 	for t in cfg["tramos"]:
 		if String(t["id"]) == "correcto":
 			correcto = int(t["min_puntaje"])
-	_fin_mandato(m, 65.0, 3, correcto - 623)  # el caso de la prueba: estadista con 1.377 puntos
+	_fin_mandato(m, 65.0, 3, correcto - 623)  # el caso de la prueba: estadista 623 puntos bajo «correcto» (1.377 con el umbral de entonces)
 	var tramo := LegadoCarrera.tramo({"resultado": "fin_mandato", "puntaje": correcto - 623}, cfg)
-	_check(String(tramo["id"]) == "sin_huella", "1.377 puntos es «sin huella»")
+	_check(String(tramo["id"]) == "sin_huella", "%d puntos (623 bajo «correcto») es «sin huella»" % (correcto - 623))
 	_check(String(m.mandato.epilogo()["id"]) != "estadista", "sin huella no hay «El mandato del estadista»")
 	_fin_mandato(m, 65.0, 3, correcto + 1)
 	_check(String(m.mandato.epilogo()["id"]) == "estadista", "con un gobierno correcto sí hay epílogo de estadista")
@@ -121,7 +121,7 @@ func _sucesion(datos: Dictionary) -> void:
 	_check(m.mandato.sucesion() != "", "sin reforma, el fin de mandato anuncia la sucesión")
 	m.estado.cartas_ejecutadas["reforma_reeleccion"] = true
 	_check(m.mandato.sucesion() == "", "con la reforma de reelección no hay sucesión anunciada (%s)" % m.mandato.sucesion())
-	_check(String(m.mandato.epilogo()["id"]) in ["reelegido", "reeleccion_fallida"], "el epílogo habla de la reelección")
+	_check(String((m.mandato.epilogo()["reeleccion"] as Dictionary).get("id", "")) in ["reelegido", "reeleccion_fallida"], "el epílogo habla de la reelección (línea aparte, repaso 29-dic)")
 
 
 func _init() -> void:

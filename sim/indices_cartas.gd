@@ -29,11 +29,14 @@ var k_cat := PackedInt32Array()  # por clase: índice de la categoría en `cats`
 var k_desde := PackedInt32Array()  # por clase: disponibilidad.anio_desde (o el mínimo entero si no tiene)
 var k_hasta := PackedInt32Array()  # por clase: disponibilidad.anio_hasta (o el máximo entero si no tiene)
 var _k_de: Dictionary = {}  # Vector3i(categoría, desde, hasta) -> clase (solo al construir)
-var d_rara := PackedInt32Array()  # -1, o posición en d_marca/d_ev/d_fmin/d_meta si pide evento, fiscal mínimo o meta
-var d_marca := PackedByteArray()  # 1 evento, 2 fiscal_min, 4 meta
+var d_rara := PackedInt32Array()  # -1, o posición en d_marca/d_ev/d_fmin/d_meta/d_vlo/d_vhi si pide evento, fiscal mínimo, meta o vigencia
+var d_marca := PackedByteArray()  # 1 evento, 2 fiscal_min, 4 meta, 8 vigencia
 var d_ev := PackedStringArray()
 var d_fmin := PackedFloat64Array()
 var d_meta := PackedStringArray()
+var d_vlo := PackedInt32Array()  # «vigencia» de una carta propia de escenario (EscenarioCartasPropias): primer y último día del mandato
+var d_vhi := PackedInt32Array()
+var vigencia := false  # alguna carta trae «vigencia»: la ruta nativa del mazo no la conoce (MazoNativo.listo sigue por GDScript)
 var ids_disp: Dictionary = {}  # caché de MotorMazo.ids_con_disponibilidad: clave -> valor -> [ids, ids sin las cartas reales]
 var fichas: Dictionary = {}  # id -> ficha compilada de la carta (FichasCartas): se comparte entre partidas como el resto de los índices
 
@@ -131,14 +134,18 @@ func _precalcular_disp(c: Dictionary, id: String, icat: int) -> void:
 	var ev: Variant = dd.get("evento", null)
 	var fmin: Variant = dd.get("fiscal_min", null)
 	var meta: Variant = dd.get("meta", null)
-	if ev == null and fmin == null and meta == null:
+	var vg: Variant = c.get("vigencia", null)  # días del mandato en que circula una carta propia de época (DisponibilidadMazo._rara)
+	if ev == null and fmin == null and meta == null and not (vg is Array):
 		d_rara.append(-1)
 		return
 	d_rara.append(d_marca.size())
-	d_marca.append((1 if ev != null else 0) | (2 if fmin != null else 0) | (4 if meta != null else 0))
+	d_marca.append((1 if ev != null else 0) | (2 if fmin != null else 0) | (4 if meta != null else 0) | (8 if vg is Array else 0))
 	d_ev.append(String(ev) if ev != null else "")
 	d_fmin.append(float(fmin) if fmin != null else 0.0)
 	d_meta.append(String(meta) if meta != null else "")
+	d_vlo.append(int(vg[0]) if vg is Array else 0)
+	d_vhi.append(int(vg[1]) if vg is Array else 0)
+	vigencia = vigencia or vg is Array
 
 
 func ids_con(clave_disp: String, valor: Variant, solo_no_reales: bool) -> Array[String]:
