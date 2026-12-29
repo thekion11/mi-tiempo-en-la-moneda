@@ -138,6 +138,12 @@ func _precios(datos: Dictionary, version: int) -> void:
 			var r := m.aprobar_propuesta(p["id"], dato["id"])
 			var esperado := float(v["plazo_anios"]) * 365.0 * (float(dice["parte"]) if viejo else float(datos["leyes"]["obras"]["ritmo"]))
 			_check(bool(r["ok"]) and absf(float(r["dias"]) - esperado) <= 1.0, "%s: %s días de obra, y no %.0f" % [quien, r.get("dias", r), esperado])
+	var corta: Dictionary = (m.catalogo_propuestas["prop_metro_norte"] as Dictionary).merged({"capacidad_musd": 270}, true)
+	var ficha := VBoxContainer.new()
+	PanelComite._ficha(ficha, "prop_metro_norte", corta["variantes"][0], corta, m, Callable(), {}, Callable())
+	var dice_ficha := " ".join(ficha.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text))
+	_check(dice_ficha.contains("La caja alcanza para") and dice_ficha.contains("el costo, el plazo, la gente") != viejo, "con poca caja, el Corrector dice de qué es el plazo, versión %d" % version)
+	ficha.free()
 	_check(n == ERA.size(), "son las doce variantes que cambiaron de precio o plazo (%d)" % n)
 	var modos: Dictionary = m.mod.lineas.cfg()["modos"]
 	for id in MODOS_ERA:

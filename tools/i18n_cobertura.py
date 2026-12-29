@@ -13,7 +13,7 @@ Uso:
   python3 tools/i18n_cobertura.py --faltan game/pantallas/pantalla_fin.gd
   python3 tools/i18n_cobertura.py --pot salida.po # escribe las claves de la interfaz que faltan como plantilla .po
   python3 tools/i18n_cobertura.py --sellar        # guarda la huella del español traducido (data/i18n/en/_origen.json)
-  python3 tools/i18n_cobertura.py --verificar     # sale con 1 si hay marcadores rotos o claves duplicadas en en.po
+  python3 tools/i18n_cobertura.py --verificar     # sale con 1 si hay marcadores rotos, claves duplicadas en en.po o rutas de datos sin origen (--estricto es lo mismo)
 """
 import hashlib
 import json
@@ -315,6 +315,18 @@ def traducciones(archivo: str) -> dict[str, dict[str, str]]:
     return {"": c.get("textos", {})} if FUENTES[archivo][1] == "" else c.get("textos", {})
 
 
+def sin_origen(archivo: str) -> list[str]:
+    ## Traducciones de la capa cuya ruta ya no existe en el JSON en español: nadie las muestra (se borró o se movió el texto).
+    lista, clave, _pat = FUENTES[archivo]
+    raiz = json.loads((RAIZ / "data" / archivo).read_text(encoding="utf-8"))
+    es = textos_datos(archivo)
+    for p in filter(None, lista.split(".")):
+        raiz = raiz[p]
+    por_id = {str(it[clave]): it for it in raiz} if clave else {"": raiz}
+    return [f"{id_}.{campo}".lstrip(".") for id_, campos in traducciones(archivo).items() for campo in campos
+            if campo not in es.get(id_, {}) and not any(_rutas(por_id.get(id_), campo.split(".")))]
+
+
 LLAVES = re.compile(r"\{[a-z_0-9]+\}")
 
 
@@ -380,6 +392,9 @@ def main() -> int:
                         errores += 1
                 elif faltan and (not filtro or filtro == archivo):
                     print(f"        falta: {archivo} {id_ or '(raíz)'} {campo}: {t[:70]!r}")
+        for ruta in sin_origen(archivo):
+            print(f"  SIN ORIGEN en data/{archivo}: {ruta} (bórrala o corrige la ruta)")
+            errores += 1
         extra = f", {viejos} con el español cambiado (revisar y --sellar)" if viejos else ""
         print(f"  {ok:5d}/{n:<5d} {100.0 * ok / max(1, n):5.1f} %  {archivo}{extra}")
     errores += i18n_epocas.cobertura(origen, sello, faltan, huella, marcas_rotas)
@@ -395,7 +410,7 @@ def main() -> int:
         salida = pathlib.Path(args[args.index("--pot") + 1])
         escribir_po({t: "" for t in ui if not po.get(t)}, salida, ui)
         print(f"plantilla con {sum(1 for t in ui if not po.get(t))} claves -> {salida}")
-    return 1 if errores and "--verificar" in args else 0
+    return 1 if errores and {"--verificar", "--estricto"} & set(args) else 0
 
 
 if __name__ == "__main__":

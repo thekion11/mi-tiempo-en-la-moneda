@@ -20,6 +20,8 @@ var _sigla: LineEdit
 var _region: OptionButton
 var _dificultad: OptionButton
 var _duracion: OptionButton  # partida corta o completa (SelectorDuracion)
+var con_recuerdo: bool = false  # ofrecer «Recuerdo de otro gobierno» (SelectorRecuerdo); la Carrera no lo enciende
+var _recuerdo: OptionButton  # null si no hay gobiernos terminados en este aparato
 var _habilidad: OptionButton
 var personaje: Dictionary = {}  # V3-20: paso «Tu personaje» de la afiliación (trae la habilidad elegida)
 var _color: String = ""
@@ -338,6 +340,7 @@ func _mostrar_fundacion() -> void:
 	_mostrar.call()
 	form.add_child(desc)
 	_duracion = SelectorDuracion.agregar(form, datos["leyes"])
+	_recuerdo = SelectorRecuerdo.agregar(form, datos["leyes"]) if con_recuerdo else null
 	var ir := Tema.boton(tr("Iniciar Campaña"), Tema.ROJO)  # sin «· 8 Semanas»: antes vienen la semana del partido y la etapa previa (revisión 16-dic, F7)
 	ir.pressed.connect(_fundar)
 	_contenido.add_child(ir)
@@ -361,6 +364,7 @@ func _fundar() -> void:
 	var partido := GeneradorPartido.construir_partido_afiliado(afiliacion, base, nombre, sigla, region, _respuestas, datos["ideologia"], datos["leyes"]["afiliacion"], int(datos["leyes"]["hemiciclo"]["total_senadores"]))
 	partido["dificultad"] = String(_dificultad.get_item_metadata(_dificultad.selected))
 	SelectorDuracion.aplicar(partido, _duracion)
+	SelectorRecuerdo.aplicar(partido, _recuerdo)
 	GeneradorPartido.aplicar_habilidad(partido, String(_habilidad.get_item_metadata(_habilidad.selected)), _color, datos["leyes"]["habilidades"])
 	if not personaje.is_empty():
 		var hecho := MotorPersonaje.crear(partido, personaje, datos["leyes"])

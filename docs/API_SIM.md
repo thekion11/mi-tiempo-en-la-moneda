@@ -2921,6 +2921,16 @@
 - `aplicar(accion: String, id: String) -> String` — Ya verificada (MotorEmpresas.actuar o el replay).
 - `periodo(semanas: float) -> void` — Cada periodo de las empresas: la rebaja cuesta caja y la gente la nota.
 
+## `RecuerdoLegado` (`sim/recuerdo_legado.gd`)
+
+- `static permitido(partido: Dictionary) -> bool` — ¿Es una partida normal, donde el recuerdo vale? (Una clave vacía o nula no cuenta.)
+- `static forma_valida(r: Variant) -> bool` — ¿{nombre, tramo} con textos cortos y nada más? (ValidarGuardado: otra forma descarta el archivo antes de tocar el motor.)
+- `static bono_tramo(tramo: String, leyes: Dictionary) -> float` — Puntos de aprobación que da el recuerdo de un gobierno de ese tramo (0 si el tramo no se ofrece: «caido» o desconocido).
+- `static bono(partido: Dictionary, leyes: Dictionary) -> float` — Puntos que suma el partido al empezar la partida: 0 sin recuerdo, con uno de otra forma o donde no vale.
+- `static sin(partido: Dictionary) -> Dictionary` — El partido sin el recuerdo (el mismo si no trae): «Partida rápida (como la última)» no lo repite, porque se elige cada vez.
+- `static ficha(m: MotorTurno) -> Dictionary` — Lo que se anota en el aparato al terminar un gobierno: {nombre, tramo, puntaje, clave}. {} si no fue un gobierno completo de una partida
+- `static ofrecidos(gobiernos: Variant, leyes: Dictionary) -> Array[Dictionary]` — De lo anotado en el aparato (un archivo que se puede dañar), los de mejor puntaje hasta max_opciones; a igual puntaje, el más reciente.
+
 ## `RedCalles` (`sim/red_calles.gd`)
 
 - `altura(q: Vector2) -> float` — Metros sobre el mar en un punto del plano, entre los cuatro valores de la malla que lo rodean.

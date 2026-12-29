@@ -7,6 +7,8 @@ extends RefCounted
 ## 14-dic-2026: también guarda los logros para rejugar (LogrosCarrera; en «logros», con ids que no chocan con los del gobierno) y su
 ## progreso en «progreso» = {partidas, mandatos, mejores: {campo: mejor marca}, contados: {semilla:ciclo:etapa: true}}. Un archivo viejo
 ## sin «progreso» se lee igual (parte de cero); cada fin de periodo cuenta una sola vez aunque la pantalla se abra de nuevo.
+## 29-dic-2026: «progreso» guarda también tus mejores gobiernos terminados en «gobiernos» = [{nombre, tramo, puntaje, clave}], para elegir uno
+## como recuerdo al empezar otra partida (RecuerdoLegado).
 ## 22-dic-2026 (§FD): una partida con escenario no suma aquí; tiene sus logros aparte (LogrosEscenario).
 
 const ARCHIVO := "coleccion.json"
@@ -21,7 +23,7 @@ static func ruta() -> String:
 
 static func cargar() -> Dictionary:
 	## {finales: {id: fecha}, logros: {id: fecha}, progreso: {partidas, mandatos, mejores, contados}}; vacía si no existe o está dañada.
-	var base := {"finales": {}, "logros": {}, "progreso": {"partidas": 0, "mandatos": 0, "mejores": {}, "contados": {}}}
+	var base := {"finales": {}, "logros": {}, "progreso": {"partidas": 0, "mandatos": 0, "mejores": {}, "contados": {}, "gobiernos": []}}
 	if not FileAccess.file_exists(ruta()):
 		return base
 	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(ruta()))
@@ -38,6 +40,8 @@ static func cargar() -> Dictionary:
 		for k in ["mejores", "contados"]:
 			if p.get(k) is Dictionary:
 				base["progreso"][k] = p[k]
+		if p.get("gobiernos") is Array:
+			base["progreso"]["gobiernos"] = p["gobiernos"]
 	return base
 
 
@@ -96,6 +100,7 @@ static func registrar_partida(motor: MotorTurno) -> Dictionary:
 		pr["mandatos"] = int(pr["mandatos"]) + (1 if e.etapa == "fin_mandato" else 0)
 		while (pr["contados"] as Dictionary).size() > MAX_CONTADOS:
 			pr["contados"].erase(pr["contados"].keys()[0])
+	pr["gobiernos"] = con_gobierno(pr["gobiernos"], RecuerdoLegado.ficha(motor), leyes)
 	var carrera: Array[String] = []
 	if not r.is_empty():
 		var vistos: int = (c["finales"] as Dictionary).size() + (0 if final_id == "" or (c["finales"] as Dictionary).has(final_id) else 1) + (0 if sec_id == "" or (c["finales"] as Dictionary).has(sec_id) else 1)
@@ -107,6 +112,20 @@ static func registrar_partida(motor: MotorTurno) -> Dictionary:
 		registrar(sec_id, [], "", c)  # no entra en el aviso «Nuevo en tu colección: final …», que nombra el final principal
 	res["carrera"] = carrera
 	res["periodo_nuevo"] = periodo_nuevo  # Estadisticas cuenta cada fin de periodo una sola vez
+	return res
+
+
+static func con_gobierno(gobiernos: Array, ficha: Dictionary, leyes: Dictionary) -> Array[Dictionary]:
+	## La lista de tus mejores gobiernos con el de `ficha` (RecuerdoLegado.ficha; {} = ninguno). El mismo fin de periodo no entra dos veces.
+	if not leyes.has("recuerdo_legado"):  # una partida empezada antes, con sus datos: no toca lo que ya hay anotado
+		var igual: Array[Dictionary] = []
+		igual.assign(gobiernos.filter(func(g: Variant) -> bool: return g is Dictionary))
+		return igual
+	var lista := gobiernos.filter(func(g: Variant) -> bool: return not (g is Dictionary) or g.get("clave") != ficha.get("clave", ""))
+	if not ficha.is_empty():
+		lista.append(ficha)
+	var res := RecuerdoLegado.ofrecidos(lista, leyes)
+	res.reverse()  # del peor al mejor: a igual puntaje, el más reciente queda al final
 	return res
 
 
