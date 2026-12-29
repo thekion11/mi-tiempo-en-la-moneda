@@ -32,6 +32,7 @@ func _correr() -> void:
 	var es := _partida(datos)
 	Idioma.aplicar("en")
 	var en := _partida(datos)
+	_cortes_ambiguos(datos)
 	_falsos_positivos()
 	Idioma.aplicar("es")
 	for k in ["huella", "guardado", "sim_pleb", "sim_fiscal", "sim_hitos", "esc_aylwin", "esc_allende", "sim_corrector", "sim_agenda", "sim_avisos"]:
@@ -188,6 +189,43 @@ func _avisos(m: MotorTurno, datos: Dictionary, out: Dictionary) -> void:
 	out["sim_avisos"] = JSON.stringify(sim_a)
 	out["avisos_es"] = sim_a
 	out["avisos"] = vistos
+
+
+func _cortes_ambiguos(datos: Dictionary) -> void:
+	## Repaso del 29-dic: títulos de datos distintos que sim/ corta igual («Rehabilita la nacionalidad chilena…» es el corte de 18 leyes
+	## (I), (II)…; «Plataformas digitales deberán fijar domicilio…» el de dos). Antes se tomaba el primero de get_message_list(), sin orden.
+	## Ahora: si todas sus traducciones se cortan igual, ese corte; si no, lo que comparten con «…»; si nada, el español tal cual. Y las
+	## comillas del título dentro de las de «Consequence: “%s”» pasan a simples.
+	var n := int(datos["leyes"]["director_eventos"]["largo_titulo_consecuencia"])
+	var tr: Translation = IdiomaDatos._cargados.get("en")
+	var grupos := {}
+	for id in tr.get_message_list():
+		if id.length() > n and not id.contains("%s") and not id.contains("%d"):  # con marcas es una plantilla: sim/ la llena antes de cortar
+			(grupos.get_or_add(TextoEs.recortar(id, n), []) as Array).append(IdiomaDatos.exacta(id))
+	var ambiguos := 0
+	for corte in grupos:
+		var trad: Array = grupos[corte]
+		var cortes := {}
+		for x in trad:
+			cortes[TextoEs.recortar(String(x), n)] = true
+		var visto := Idioma.t("Consecuencia: «%s»" % corte).trim_prefix("Consequence: “").trim_suffix("”")
+		if cortes.size() == 1:
+			_check(visto == String(cortes.keys()[0]).replace("“", "‘").replace("”", "’"), "corte único en inglés: %s -> %s" % [corte, visto])
+			continue
+		ambiguos += 1
+		var comun := visto.trim_suffix("…")
+		_check(visto == corte or (visto.ends_with("…") and visto.length() <= n and trad.all(func(x: String) -> bool: return x.begins_with(comun) and _fin_de_palabra(x, comun.length()))), "corte ambiguo %s (%d títulos): «%s» debe ser lo que comparten sus traducciones" % [corte, trad.size(), visto])
+	_check(ambiguos >= 2, "hay títulos distintos que se cortan igual (%d)" % ambiguos)
+	_check(Idioma.t("Consecuencia: «Rehabilita la nacionalidad chilena…»") == "Consequence: “Restores one person's Chilean nationality…”", "18 leyes con el mismo corte: %s" % Idioma.t("Consecuencia: «Rehabilita la nacionalidad chilena…»"))
+	_check(Idioma.t("Consecuencia: «Plataformas digitales deberán fijar domicilio…»") == "Consequence: “Digital platforms must have an address in Chile…”", "dos leyes con el mismo corte: %s" % Idioma.t("Consecuencia: «Plataformas digitales deberán fijar domicilio…»"))
+	var cita := "«Quiero trabajar por la gente»"
+	var con_cita := Idioma.t("Consecuencia: «%s»" % cita)
+	_check(con_cita == "Consequence: “%s”" % IdiomaDatos.exacta(cita).replace("“", "‘").replace("”", "’") and con_cita.count("“") == 1 and con_cita.contains("‘"), "comillas dentro de comillas: %s" % con_cita)
+
+
+static func _fin_de_palabra(x: String, k: int) -> bool:
+	## ¿Termina una palabra en la posición k de x? (fin del texto, espacio o signo, no una letra ni un dígito)
+	return k >= x.length() or RegEx.create_from_string("^[^\\p{L}\\p{N}'’]").search(x.substr(k, 1)) != null
 
 
 func _falsos_positivos() -> void:

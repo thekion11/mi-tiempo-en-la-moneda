@@ -80,7 +80,10 @@ static var _fijos: Array[String] = []  # el trozo fijo más largo de cada planti
 static var _fijos_corrector: Array[String] = []  # lo mismo para CORRECTOR
 static var _fijos_agenda: Array[String] = []  # y para AGENDA
 static var _fijos_siglas: Array[String] = []  # y para SIGLAS
-static var _enteros: Dictionary = {}  # caché: idioma + título cortado -> título entero de los datos ("" si no se halla)
+static var _enteros: Dictionary = {}  # caché: idioma + título cortado -> su corte en el idioma (el mismo título si no se halla)
+## Palabras que no cierran un corte en inglés (como TextoEs._DEBILES en español): «Restores one person's Chilean nationality…», no «… of…».
+const _DEBILES_EN: Array[String] = ["a", "an", "the", "of", "to", "in", "on", "at", "by", "for", "from", "with", "and", "or", "as", "into", "its", "their"]
+static var _letra := RegEx.create_from_string("^[\\p{L}\\p{N}'’]")  # sigue la palabra (no un espacio ni un signo)
 static var _cola := RegEx.create_from_string("^(.+) \\(([^()]+) ([+−])(\\d+(?:,\\d+)?)\\)$")  # «texto (Rótulo −1,5)»
 
 
@@ -101,7 +104,11 @@ static func _frase(s: String) -> String:
 		_fijos_agenda = _trozos(AGENDA)
 		_fijos_siglas = _trozos(SIGLAS)
 	if s.begins_with("Consecuencia: «") and s.ends_with("»"):
-		return Idioma.t(CONSECUENCIA) % _titulo(s.substr(15, s.length() - 16))
+		var marco := Idioma.t(CONSECUENCIA)
+		var titulo := _titulo(s.substr(15, s.length() - 16))
+		if marco.contains("“"):  # comillas dentro de comillas: las del título pasan a simples (Consequence: “‘I want…’”)
+			titulo = titulo.replace("“", "‘").replace("”", "’")
+		return marco % titulo
 	if _contiene(s, _fijos_siglas):
 		for c in ErroresEscenario._lista(SIGLAS):
 			var m := (c[0] as RegEx).search(s)
@@ -137,11 +144,17 @@ static func _llenar(s: String, plantillas: Array[String], pieza: Callable) -> St
 
 
 static func _titulo(t: String) -> String:
-	## El título de una carta o evento en el idioma actual. Si sim/ lo cortó («…»), se busca el entero entre los textos de datos (el que
-	## TextoEs.recortar deja así), se traduce y se corta igual en inglés. Si no se halla, queda tal cual.
-	var r := Idioma.t(t)
-	if r != t or not t.ends_with("…"):
-		return r
+	## El título de una carta o evento en el idioma actual. Si sim/ lo cortó («…»), se buscan los enteros entre los textos de datos (los que
+	## TextoEs.recortar deja así), se traducen y se cortan igual en inglés. Varios títulos comparten el mismo corte («Rehabilita la
+	## nacionalidad chilena…» es el de 18 leyes (I), (II)…) y get_message_list() no tiene orden: si todos dan el mismo corte en inglés, ese;
+	## si no, el comienzo que comparten sus traducciones, con «…»; si no comparten nada o no se halla, queda tal cual (repaso del 29-dic-2026).
+	## Un título cortado no pasa por las plantillas de datos: con la mitad de la frase, «Mejora la calidad del aire…» salía «calidad del
+	## aire… improves».
+	if not t.ends_with("…"):
+		return Idioma.t(t)
+	var exacta := IdiomaDatos.exacta(t)  # un texto de datos que ya termina en «…»
+	if exacta != "" and exacta != t:
+		return exacta
 	var n := int(IdiomaDatos._datos.get("leyes", {}).get("director_eventos", {}).get("largo_titulo_consecuencia", 0))
 	var tr: Translation = IdiomaDatos._cargados.get(Idioma.actual)
 	if n <= 0 or tr == null:
@@ -149,13 +162,37 @@ static func _titulo(t: String) -> String:
 	var clave := Idioma.actual + "|" + t
 	if not _enteros.has(clave):
 		var inicio := t.trim_suffix("…")
-		_enteros[clave] = ""
+		var traducidos: Array[String] = []
 		for id in tr.get_message_list():
 			if id.length() > n and id.begins_with(inicio) and TextoEs.recortar(id, n) == t:
-				_enteros[clave] = id
-				break
-	var entero := String(_enteros[clave])
-	return t if entero == "" else TextoEs.recortar(IdiomaDatos.exacta(entero), n)
+				traducidos.append(IdiomaDatos.exacta(id))
+		var corte := _corte_comun(traducidos, n) if not traducidos.is_empty() else ""
+		_enteros[clave] = corte if corte != "" else t
+	return String(_enteros[clave])
+
+
+static func _corte_comun(traducidos: Array[String], n: int) -> String:
+	## El corte en el idioma de unos títulos que en español se cortan igual: el de todos si coincide; si no, lo que comparten sus
+	## traducciones hasta el fin de una palabra (sin preposición, artículo ni puntuación al final) con «…»; "" si no comparten nada.
+	var cortes := {}
+	var comun := traducidos[0]
+	for x in traducidos:
+		cortes[TextoEs.recortar(x, n)] = true
+		while not x.begins_with(comun):
+			comun = comun.left(comun.length() - 1)
+	if cortes.size() == 1:
+		return String(cortes.keys()[0])
+	if traducidos.any(func(x: String) -> bool: return x.length() > comun.length() and _letra.search(x[comun.length()]) != null):
+		comun = comun.left(maxi(0, comun.rfind(" ")))  # la última palabra quedó a medias en alguna
+	var palabras := comun.strip_edges().split(" ", false)
+	while not palabras.is_empty():
+		var ultima := palabras[palabras.size() - 1].rstrip(",;:(-–—")
+		var largo := " ".join(palabras).length() - palabras[palabras.size() - 1].length() + ultima.length()  # con «…», a lo más n
+		if ultima != "" and not _DEBILES_EN.has(ultima.to_lower()) and largo < n:
+			palabras[palabras.size() - 1] = ultima
+			break
+		palabras.remove_at(palabras.size() - 1)  # palabra débil, signo suelto o más largo que el corte
+	return "" if palabras.is_empty() else " ".join(palabras) + "…"
 
 
 static func _cifra(v: String) -> String:
