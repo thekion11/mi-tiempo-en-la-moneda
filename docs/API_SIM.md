@@ -1037,6 +1037,7 @@
 - `static quitadas(datos: Dictionary, e: Dictionary) -> Array` — Ids de las cartas del juego que el escenario deja fuera (con cualquiera de los dos campos), en el orden del catálogo.
 - `static lista_corta(datos: Dictionary, quitar: Array) -> Array` — [campo, lista] más corta para quitar `quitar` (ids del juego, sin repetir): [CAMPO, quitar] o [CONSERVAR, las demás en el orden del
 - `static reservar(datos: Dictionary, quitar: Array, desde: Dictionary, extra: Array = []) -> Array` — `quitar` sin las cartas que hacen falta para el piso: para el primer pozo corto, las cartas quitadas de ese pozo de «desde» menor (las
+- `static temas(datos: Dictionary, e: Dictionary) -> Dictionary` — Temas (categorías) de las cartas que pueden circular en el gobierno con el escenario `e`: las del juego que deja su mazo y las
 - `static armar(datos: Dictionary, e: Dictionary) -> Array` — [cartas, índices] de la partida con el escenario (supone el escenario ya validado): copia de la lista sin las quitadas (o solo con
 
 ## `EscenarioCartasPropias` (`sim/escenario_cartas_propias.gd`)

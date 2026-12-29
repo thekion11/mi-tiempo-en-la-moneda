@@ -2,6 +2,7 @@ extends SceneTree
 ## Lo que piden los bandos de las épocas (29-dic-2026; sim/epoca.gd › _partido, sim/escenario.gd › LISTAS; docs/EPOCAS.md):
 ## - en los 79 gobiernos, cada bando llega a la partida con sus propias `categorias_pedidas`, `categorias_rechazadas` y
 ##   `ministerios_pedidos` (no las del partido de hoy en que se basa): ninguno pide lo que rechaza ni rechaza lo que pide;
+## - las cartas que pide son de su primer tema con cartas de gobierno en el mazo de la época (nunca las de la oposición), si tiene alguno;
 ## - los encomenderos de 1541 piden economía y seguridad (antes, educación, salud y social), también dentro del motor;
 ## - la seguridad del escenario rechaza listas con ids que el juego no tiene, repetidos o que no son listas.
 
@@ -43,6 +44,7 @@ func _todos(datos: Dictionary) -> void:
 	_check(gobs.size() >= 79, "están los 79 gobiernos (hay %d)" % gobs.size())
 	var bandos := 0
 	var malos: Array = []
+	var sin_cartas: Array = []
 	for gid in gobs:
 		var esc := Epoca.a_escenario(datos, Epoca.epoca_de(gid), gid)
 		_check(Escenario.errores(esc, datos).is_empty(), "%s: el escenario pasa la revisión (%s)" % [gid, str(Escenario.errores(esc, datos))])
@@ -51,6 +53,7 @@ func _todos(datos: Dictionary) -> void:
 			cat[String(p["id"])] = p
 		var g := Epoca.gobierno(Epoca.epoca_de(gid), gid)
 		var agregar: Array = esc["partidos"]["agregar"]
+		var temas := EscenarioCartas.temas(datos, esc)
 		for i in (g.get("bandos", []) as Array).size():
 			var b: Dictionary = g["bandos"][i]
 			var q: Dictionary = cat.get(String(agregar[i]["id"]), {})
@@ -61,8 +64,12 @@ func _todos(datos: Dictionary) -> void:
 					or _cruza(pide, b["categorias_rechazadas"]) or _cruza(rechaza, b["categorias_pedidas"]) or not _cruza(pide, b["categorias_pedidas"]) \
 					or not (b["categorias_pedidas"] as Array).has(String(q.get("peticion", {}).get("categoria_carta", ""))):
 				malos.append("%s/%s" % [gid, String(b["id"])])
+			var con_cartas: Array = (b["categorias_pedidas"] as Array).filter(func(x: Variant) -> bool: return temas.has(String(x)))
+			if not con_cartas.is_empty() and String(q.get("peticion", {}).get("categoria_carta", "")) != String(con_cartas[0]):
+				sin_cartas.append("%s/%s" % [gid, String(b["id"])])
 	_check(bandos >= 488, "se revisan los 488 bandos (%d)" % bandos)
 	_check(malos.is_empty(), "%d bandos con exigencias que no son las suyas: %s" % [malos.size(), str(malos.slice(0, 8))])
+	_check(sin_cartas.is_empty(), "%d bandos piden cartas de un tema sin cartas de gobierno: %s" % [sin_cartas.size(), str(sin_cartas.slice(0, 8))])
 
 
 func _encomenderos(datos: Dictionary) -> void:
@@ -75,6 +82,11 @@ func _encomenderos(datos: Dictionary) -> void:
 	_check(pide.has("economia") and pide.has("seguridad"), "1541: los encomenderos piden economía y seguridad (%s)" % str(pide))
 	_check(not pide.has("educacion") and not pide.has("salud"), "1541: los encomenderos ya no piden educación ni salud (%s)" % str(pide))
 	_check(String(p.get("peticion", {}).get("categoria_carta", "")) in ["seguridad", "economia"], "1541: piden cartas de su tema")
+	gid = "gob_balmaceda_1886"
+	esc = Epoca.a_escenario(datos, Epoca.epoca_de(gid), gid)
+	for q in Escenario.catalogo_partidos(datos, esc):
+		if String(q["id"]) == "ep_liberal_opositor_1886":
+			_check(String(q["peticion"]["categoria_carta"]) == "politica", "1886: los liberales opositores piden cartas de política, no de oposición (%s)" % str(q["peticion"]))
 
 
 func _seguridad(datos: Dictionary) -> void:

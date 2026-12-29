@@ -335,8 +335,8 @@ static func _errores_finales(e: Dictionary, datos: Dictionary, r: Dictionary, ou
 			out.append("Ministro «%s»: el partido «%s» no está en el escenario." % [String(mid), str(c["partido"])])
 
 
-static func _poner(p: Dictionary, c: Dictionary) -> void:
-	## Copia en el partido `p` los campos permitidos de `c` (ya validados).
+static func _poner(p: Dictionary, c: Dictionary, temas: Dictionary) -> void:
+	## Copia en el partido `p` los campos permitidos de `c` (ya validados). `temas`: los de las cartas de gobierno (EscenarioCartas.temas).
 	for k in c.keys():
 		var campo := String(k)
 		if campo == "ideologia":
@@ -353,9 +353,8 @@ static func _poner(p: Dictionary, c: Dictionary) -> void:
 		elif campo in LISTAS:
 			p[campo] = (c[k] as Array).map(func(x: Variant) -> String: return String(x))
 			if campo == "categorias_pedidas" and not (c[k] as Array).is_empty() and p.get("peticion") is Dictionary:
-				var pet: Dictionary = (p["peticion"] as Dictionary).duplicate()
-				pet["categoria_carta"] = String(c[k][0])  # las cartas que pide: su primer tema
-				p["peticion"] = pet
+				var con_cartas: Array = (c[k] as Array).filter(func(x: Variant) -> bool: return temas.has(String(x)))  # temas con cartas de gobierno
+				p["peticion"] = (p["peticion"] as Dictionary).merged({"categoria_carta": String((con_cartas if not con_cartas.is_empty() else c[k]).front())}, true)
 		elif campo in CAMPOS:
 			p[campo] = String(c[k])
 
@@ -372,6 +371,7 @@ static func _catalogo(datos: Dictionary, e: Dictionary) -> Array:
 	var quitar: Array = ps.get("quitar", [])
 	var cambiar: Dictionary = ps.get("cambiar", {})
 	var orig := _originales(datos)
+	var temas := EscenarioCartas.temas(datos, e)
 	var final: Array = []
 	for p in datos.get("coalicion", []):
 		var id := String(p["id"])
@@ -379,7 +379,7 @@ static func _catalogo(datos: Dictionary, e: Dictionary) -> Array:
 			continue
 		var q: Dictionary = (p as Dictionary).duplicate(true)
 		if cambiar.has(id):
-			_poner(q, cambiar[id])
+			_poner(q, cambiar[id], temas)
 		final.append(q)
 	for a in ps.get("agregar", []):
 		var base: Dictionary = orig[String(a["basado_en"])]
@@ -395,7 +395,7 @@ static func _catalogo(datos: Dictionary, e: Dictionary) -> Array:
 		var c: Dictionary = (a as Dictionary).duplicate()
 		c.erase("id")
 		c.erase("basado_en")
-		_poner(q, c)
+		_poner(q, c, temas)
 		final.append(q)
 	EscenarioBloques.marcar(final, e)  # bloques que votan unidos (sim/escenario_bloques.gd)
 	if EscenarioCongreso.hay(e):  # Congreso «elegido»: los escaños salen de la fuerza por región (sim/escenario_congreso.gd)

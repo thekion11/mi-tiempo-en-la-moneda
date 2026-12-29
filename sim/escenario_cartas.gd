@@ -274,6 +274,25 @@ static func reservar(datos: Dictionary, quitar: Array, desde: Dictionary, extra:
 	return actual
 
 
+static func temas(datos: Dictionary, e: Dictionary) -> Dictionary:
+	## Temas (categorías) de las cartas que pueden circular en el gobierno con el escenario `e`: las del juego que deja su mazo y las
+	## propias, sin las de la oposición. Es lo que un partido puede pedir como «cartas de» (Escenario._poner). Supone la forma ya revisada.
+	var cp := campo(e)
+	var marcadas := {}
+	for x in (e[cp] if cp != "" and e[cp] is Array else []):
+		marcadas[String(x)] = true
+	var conservar := cp == CONSERVAR
+	var out := {}
+	for c in datos.get("cartas", []):
+		if marcadas.has(String(c["id"])) == conservar:
+			out[String(c["categoria"])] = true
+	for c in e.get(EscenarioCartasPropias.CAMPO, []):  # sin normalizar: _catalogo también corre antes de revisar las cartas propias
+		if c is Dictionary:
+			out[str(c.get("categoria", ""))] = true
+	out.erase(OPOSICION)
+	return out
+
+
 static func armar(datos: Dictionary, e: Dictionary) -> Array:
 	## [cartas, índices] de la partida con el escenario (supone el escenario ya validado): copia de la lista sin las quitadas (o solo con
 	## las conservadas), en el orden del catálogo, con las cartas propias del escenario al final (EscenarioCartasPropias), y sus índices, que comparten las fichas compiladas de los índices de `datos` (una ficha
