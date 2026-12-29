@@ -2271,6 +2271,9 @@
   "escenario.cascara.ministerios.min_economia.nombres.2.cartera": "Ministry of Economy, Development and Reconstruction",
   "escenario.cascara.ministerios.min_economia.nombres.2.corto": "Economy",
   "escenario.cascara.ministerios.min_economia.nombres.3.cartera": "Ministry of Economy, Development and Tourism",
-  "escenario.cascara.ministerios.min_economia.nombres.3.corto": "Economy"
+  "escenario.cascara.ministerios.min_economia.nombres.3.corto": "Economy",
+  "escenario.cascara.institucionales.bloques.designados.nombre": "Designated senators",
+  "escenario.cascara.institucionales.bloques.regimen.nombre": "Designated (CSN, Supreme Court), life",
+  "escenario.cascara.institucionales.bloques.presidente.nombre": "Presidential designees and life senator"
  }
 }

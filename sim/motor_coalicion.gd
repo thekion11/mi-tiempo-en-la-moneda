@@ -66,6 +66,8 @@ func unirse(id: String) -> Dictionary:
 		return {"ok": false, "razon": "partido_inexistente"}
 	if est.coalicion.has(id):
 		return {"ok": false, "razon": "ya_aliado"}
+	if EscenarioCamaras.es_institucional((_ref.get_ref() as MotorTurno).catalogo_leyes["hemiciclo"], id):
+		return {"ok": false, "razon": "institucional"}  # senadores designados y vitalicios (1990-2006): votan, no se alían
 	if _n_aliados() >= int(_cfg()["max_aliados"]):
 		return {"ok": false, "razon": "limite_aliados"}
 	if est.etapa == "gobierno" and (_ref.get_ref() as MotorTurno).mod.tension.bloquea_union(id):
@@ -286,10 +288,10 @@ func _recalcular_apoyo() -> void:
 		var tot_s := 0.0
 		var tot_c := 0.0
 		for pid in partidos:
-			tot_s += float(partidos[pid]["escanos_senado"])
+			tot_s += 0.0 if EscenarioCamaras.es_institucional(h, pid) else float(partidos[pid]["escanos_senado"])  # los no electos no se reparten
 			tot_c += float(partidos[pid]["escanos_camara"])
 		var resto_c := float(maxi(0, int(h["total_diputados"]) - int(electo["diputados"]) - int(electo.get("pacto_diputados", 0))))
-		var resto_s := float(maxi(0, int(h["total_senadores"]) - int(electo["senadores"]) - int(electo.get("pacto_senadores", 0))))
+		var resto_s := float(maxi(0, int(h["total_senadores"]) - EscenarioCamaras.institucionales(h) - int(electo["senadores"]) - int(electo.get("pacto_senadores", 0))))
 		cam *= minf(1.0, resto_c / maxf(1.0, tot_c))
 		sen *= minf(1.0, resto_s / maxf(1.0, tot_s))
 	_m.estado.apoyo_coalicion = {"senado": roundi(sen), "camara": roundi(cam)}

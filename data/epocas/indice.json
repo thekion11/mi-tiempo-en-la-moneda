@@ -21387,6 +21387,80 @@
       "fuente": "Tribunal Calificador de Elecciones: Actas del plebiscito del 5 de octubre de 1988"
      }
     ]
+   },
+   "institucionales": {
+    "tramos": [
+     {
+      "tipo": "designados",
+      "desde": "1990-03-11",
+      "hasta": "1998-03-11",
+      "senadores": 9
+     },
+     {
+      "tipo": "designados",
+      "desde": "1998-03-11",
+      "hasta": "2006-03-11",
+      "senadores": 9
+     },
+     {
+      "tipo": "vitalicios",
+      "desde": "1998-03-11",
+      "hasta": "2002-07-04",
+      "senadores": 1
+     },
+     {
+      "tipo": "vitalicios",
+      "desde": "2000-03-11",
+      "hasta": "2006-03-11",
+      "senadores": 1
+     }
+    ],
+    "bloques": {
+     "designados": {
+      "nombre": "Senadores designados",
+      "sigla": "DESIG"
+     },
+     "regimen": {
+      "nombre": "Designados (CSN, Suprema) y vitalicio",
+      "sigla": "DESIG"
+     },
+     "presidente": {
+      "nombre": "Designados por el Presidente y vitalicio",
+      "sigla": "DPRES"
+     }
+    },
+    "gobiernos": {
+     "gob_aylwin_1990": [
+      {
+       "bloque": "designados",
+       "de": {
+        "ind_d_aylwin": 9
+       }
+      }
+     ],
+     "gob_presidencia_1994": [
+      {
+       "bloque": "designados",
+       "de": {
+        "ind_d_1994": 9
+       }
+      }
+     ],
+     "gob_presidencia_2000": [
+      {
+       "bloque": "regimen",
+       "de": {
+        "ind_d_2000": 8
+       }
+      },
+      {
+       "bloque": "presidente",
+       "de": {
+        "pdc_2000": 3
+       }
+      }
+     ]
+    }
    }
   }
  },

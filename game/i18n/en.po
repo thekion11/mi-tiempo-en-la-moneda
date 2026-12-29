@@ -5488,6 +5488,9 @@ msgstr "That caucus already votes with you to a person: choose another one to ne
 msgid "Ese partido rompió contigo hace poco: primero pide la reconciliación en la Coalición."
 msgstr "That party broke with you recently: first ask for reconciliation in the Coalition."
 
+msgid "Los senadores designados y vitalicios no son un partido: votan cada ley, pero no entran a la coalición."
+msgstr "Designated and life senators are not a party: they vote on every bill, but they do not join the coalition."
+
 #: game/componentes/razones.gd:259
 msgid "Elige ceder, negociar o no ceder."
 msgstr "Choose to give way, negotiate or stand firm."

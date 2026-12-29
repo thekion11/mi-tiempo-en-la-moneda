@@ -78,6 +78,7 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 	while bandos.size() < int(r.get("min_partidos", 0)):
 		bandos.append(_generico(cfg, genericos))
 		genericos += 1  # un gobierno con un solo bando suma «Independientes» sin escaños (docs/EPOCAS.md)
+	var inst := EpocaDesignados.separar(cfg, g, bandos)  # senadores designados y vitalicios (1990-2006): bandos propios con escaños fijos
 	var cam := _pesos(bandos, "escanos_camara", [])
 	var sen := _pesos(bandos, "escanos_senado", cam)
 	var unidos := _recortar(bandos, cam, sen, int(r.get("max_partidos", 0)), cfg)
@@ -89,7 +90,8 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 		quitar.append(String(p["id"]))
 	var camaras := EscenarioCamaras.de_epoca(datos, cfg, epoca, g)  # Congreso de la época: cámaras del régimen o sin Congreso (decreto)
 	var tp := EscenarioCamaras.totales_partidos(datos, camaras)  # lo que reparten los bandos: la fracción de hoy de cada cámara
-	var esc_sen := _repartir(sen, int(tp["senado"]))
+	var esc_sen := _repartir(EpocaDesignados.electos(bandos, sen), int(tp["senado"]) - inst)  # los electos se reparten lo que no es fijo
+	EpocaDesignados.fijar(bandos, esc_sen)
 	var esc_cam := _repartir(cam, int(tp["camara"]))
 	var agregar: Array = []
 	var usados := {"id": {}, "sigla": {}, "nombre": {}}
@@ -110,6 +112,7 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 		"partidos": {"quitar": quitar, "agregar": agregar},
 		"quitar_eventos_reales": true,  # las leyes y hechos con fecha de 2025-2026 no caben en otra época (EscenarioEventos)
 	}
+	EpocaDesignados.campo(bandos, agregar, camaras, inst)  # congreso.institucionales: no se eligen ni entran a la coalición
 	esc.merge(camaras)  # «congreso» o «sin_congreso» (EscenarioCamaras); nada si las cámaras son las de hoy
 	if cfg.get("inicio") is String:
 		esc["inicio"] = String(cfg["inicio"])  # se vive el gobierno desde La Moneda (InicioEscenario, Fase 4)

@@ -10,6 +10,8 @@ import sys
 from datetime import date
 from pathlib import Path
 
+import epocas_designados as edes  # senadores designados y vitalicios 1990-2006 (congreso.institucionales)
+
 RAIZ_REPO = Path(__file__).resolve().parent.parent
 ARCHIVO = Path(__file__).resolve().parent / "epocas_cascara.json"
 INDICE = RAIZ_REPO / "data" / "epocas" / "indice.json"
@@ -105,6 +107,7 @@ def revisar(d: dict) -> list:
     for gid, c in d.get("congreso", {}).get("gobiernos", {}).items():
         if not all(isinstance(c.get(k), int) and c[k] >= 1 for k in ("senadores", "diputados")) or c.get("fuente") not in fuentes:
             err.append(f"congreso.{gid}: senadores y diputados enteros y fuente conocida")
+    err += edes.revisar(d.get("congreso", {}).get("institucionales", {}), fuentes)
     indicadores = set(_datos("leyes")["indicadores_iniciales"])
     for gid, fs in d.get("finales", {}).items():
         for f in fs:
@@ -145,7 +148,8 @@ def copia_indice() -> dict:
                     "históricos por época (sim/epoca_cascara.gd). Generado por tools/importar_epocas.py.",
             "ministerios": mins, "regiones": {r: anios(c) for r, c in d["regiones"].items()}, "sistemas": {k: anios(c) for k, c in d["sistemas"].items()},
             "elenco": {p: anios(c) for p, c in d["elenco"].items()}, "elenco_grupos": {g: anios(c) for g, c in d["elenco_grupos"].items()},
-            "elenco_sin_congreso": d["elenco_sin_congreso"], "min_semanas": d["duracion"]["min_semanas"], "congreso": congreso, "finales": finales}
+            "elenco_sin_congreso": d["elenco_sin_congreso"], "min_semanas": d["duracion"]["min_semanas"], "congreso": congreso, "finales": finales,
+            "institucionales": edes.copia(d["congreso"]["institucionales"])}
 
 
 def errores_indice(c: dict) -> list:

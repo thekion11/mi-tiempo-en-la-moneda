@@ -99,7 +99,7 @@ func _todos(datos: Dictionary) -> void:
 	_check(con == 7 + 3 + 5 + 9 + 7 + 7 + 2 + 1 + 7, "con cámaras propias: Organización (7), 1833 (3), República liberal (5, R2), parlamentaria (9), 1924-1932 (13 - 6 = 7), 1932-1958 (7), 1958-1970 (2), 1970 (1) y transición 1990-2018 (7, BCN: 120 diputados) (hay %d)" % con)
 	var e38 := _esc(datos, GOB_1938)
 	_check(e38.get("congreso") == {"senadores": 45, "diputados": 143}, "1938: 45 senadores y 143 diputados (BCN: 143 hasta 1941)")
-	_check(_esc(datos, "gob_aylwin_1990").get("congreso") == {"senadores": 47, "diputados": 120} and not _esc(datos, "gob_presidencia_2026").has("congreso"), "1990: 47 senadores (38 electos y 9 designados) y 120 diputados; 2026 usa las cámaras de hoy (sin campo)")
+	_check(_esc(datos, "gob_aylwin_1990").get("congreso") == {"senadores": 47, "diputados": 120, "institucionales": {"senadores": 9, "partidos": ["ep_inst_designados"]}} and not _esc(datos, "gob_presidencia_2026").has("congreso"), "1990: 47 senadores (38 electos y 9 designados) y 120 diputados; 2026 usa las cámaras de hoy (sin campo)")
 
 
 func _ui_camaras(m: MotorTurno) -> String:

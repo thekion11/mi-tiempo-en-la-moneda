@@ -923,6 +923,14 @@
 - `static calendario(datos: Dictionary, cfg: Dictionary, g: Dictionary, inicio: String) -> Dictionary` — El campo «calendario» de un gobierno de época: su inicio y su fin real (al menos min_semanas; con un final histórico evitable,
 - `static finales(dl: Dictionary, cfg: Dictionary, g: Dictionary, inicio: String, r: Dictionary) -> Array` — Los finales históricos del gobierno, con la fecha pasada a la semana del mandato que la contiene (`dl`: datos con el calendario).
 
+## `EpocaDesignados` (`sim/epoca_designados.gd`)
+
+- `static en_fecha(cfg: Dictionary, fecha: String) -> Dictionary` — {designados, vitalicios, total} en ejercicio el día `fecha` (AAAA-MM-DD; desde ≤ fecha < hasta). `cfg` es indice.json › escenario.
+- `static separar(cfg: Dictionary, g: Dictionary, bandos: Array) -> int` — Saca de los bandos del gobierno `g` los senadores no electos y los agrega como bandos propios (al final, con la ideología y la
+- `static electos(bandos: Array, pesos: Array) -> Array` — Pesos del Senado con los bandos no electos en 0 (los electos se reparten los escaños de los partidos sin ellos).
+- `static fijar(bandos: Array, esc_sen: Array) -> void` — Escaños fijos de los bandos no electos (los suyos, sin escalar).
+- `static campo(bandos: Array, agregar: Array, camaras: Dictionary, n: int) -> void` — `congreso.institucionales` del escenario: cuántos y los ids de sus partidos. Nada si no hay o si el Senado es el de hoy.
+
 ## `EpocaEconomia` (`sim/epoca_economia.gd`)
 
 - `static campo(datos: Dictionary, epoca: Dictionary, g: Dictionary, cfg_esc: Dictionary, r: Dictionary, anio: int) -> Dictionary` — Campo «economia» del escenario del gobierno `g` que empieza el año `anio` ({} si no hay datos).
@@ -1021,6 +1029,8 @@
 - `static partidos(total_partidos: int, total_hoy: int, total_epoca: int) -> int` — Escaños que reparten los partidos en una cámara de `total_epoca`: la misma fracción que hoy (los partidos del juego suman 44 de 50
 - `static totales_partidos(datos: Dictionary, e: Dictionary) -> Dictionary` — {senado, camara}: escaños que reparten los partidos del escenario (los del juego en una partida normal o sin `congreso`).
 - `static leyes(l: Dictionary, e: Dictionary) -> Dictionary` — Leyes de la partida con el Congreso del escenario (copia; `l` no cambia). Sin los campos, las mismas leyes.
+- `static institucionales(hc: Dictionary) -> int` — Senadores no electos de la partida (0 en una partida normal y fuera de 1990-2006).
+- `static es_institucional(hc: Dictionary, partido_id: String) -> bool` — true si el partido es un bloque de senadores no electos (no entra a la coalición).
 - `static firmes(votos: int, hc: Dictionary, camara: String = "senadores") -> int` — Votos firmes de un evento de los datos (votos_firmes_base, pensados para el Senado de hoy) en la cámara de la partida: llevados a la
 - `static eventos_con_congreso(datos: Dictionary) -> Array` — Ids de los eventos del juego que solo tienen sentido con un Congreso (en el orden del catálogo): acusaciones constitucionales
 - `static de_epoca(datos: Dictionary, cfg: Dictionary, epoca: Dictionary, g: Dictionary) -> Dictionary` — Campos del Congreso para un gobierno de una época: {"sin_congreso": true} si la época o el gobierno no tienen Congreso

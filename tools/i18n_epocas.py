@@ -55,7 +55,7 @@ INDICE = ["epocas.*.titulo", "escenario.titulo", "escenario.descripcion", "escen
           _P + "mecanicas.*.medidor.votacion.*.descripcion",
           "escenario.cascara.ministerios.*.nombres.*.cartera", "escenario.cascara.ministerios.*.nombres.*.corto",
           "escenario.cascara.finales.*.*.titulo", "escenario.cascara.finales.*.*.texto", "escenario.cascara.finales.*.*.evitado",
-          "escenario.cascara.finales.*.*.fuente",
+          "escenario.cascara.finales.*.*.fuente", "escenario.cascara.institucionales.bloques.*.nombre",
           "escenario.legitimidad.por_regimen.*.rotulo", "escenario.legitimidad.por_regimen.*.texto_deriva",
           "escenario.legitimidad.por_regimen.*.fuente_deriva", "escenario.legitimidad.por_regimen.*.epilogo",
           "escenario.legitimidad.por_regimen.*.presiones.*.texto", "escenario.legitimidad.por_regimen.*.presiones.*.fuente"]
