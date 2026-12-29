@@ -269,8 +269,7 @@ func _avisar(txt: String, destino: Callable = Callable()) -> void:
 
 func _aviso_salto() -> bool:
 	var sa := SucesionCarrera.aviso(motor)  # §R22: {} si no es la primera semana tras un salto de calendario
-	if not sa.is_empty():
-		_avisar(Idioma.t(String(sa["texto"])).replace("{n}", str(sa["n"])).replace("{anio}", str(sa["anio"])))
+	if not sa.is_empty(): _avisar(Idioma.t(String(sa["texto"])).replace("{n}", str(sa["n"])).replace("{anio}", str(sa["anio"])))
 	return not sa.is_empty()
 
 
@@ -435,10 +434,8 @@ func _abrir_cartera() -> void:
 
 
 func _abrir_hito(obra: Dictionary) -> void:
-	if ObrasLista.espera_respuesta(motor, obra):  # detenida por un imprevisto: lo primero es responderlo
-		PanelImprevisto.abrir(self)
-		return
-	_capa.add_child(PantallaHito.crear(obra, datos["leyes"]["fases_obra"], _refrescar, _abrir_urbano, motor.estado.lineas_jugador, motor.obras.ajuste_gobernador(motor.estado, String(obra.get("region", ""))), motor))
+	if ObrasLista.espera_respuesta(motor, obra): PanelImprevisto.abrir(self)  # detenida por un imprevisto: lo primero es responderlo
+	else: _capa.add_child(PantallaHito.crear(obra, datos["leyes"]["fases_obra"], _refrescar, _abrir_urbano, motor.estado.lineas_jugador, motor.obras.ajuste_gobernador(motor.estado, String(obra.get("region", ""))), motor))
 
 
 func _abrir_urbano() -> void:
