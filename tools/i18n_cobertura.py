@@ -70,7 +70,7 @@ FUENTES = {
                             "actores.consecuencias.por_actor.*.texto_aliado", "actores.consecuencias.por_actor.*.texto_hostil",
                             "indices_sociales.nucleo.*.nombre", "indices_sociales.nucleo.*.unidad", "indices_sociales.indices.*.nombre", "indices_sociales.indices.*.unidad",
                             "indices_sociales.panel.*.nombre", "indices_sociales.panel.*.texto", "vitrina.areas.*.nombre", "vitrina.areas.*.logros", "vitrina.nivel.tramos.*.nombre", "vitrina.temporadas.tramos.*.*.titulo", "vitrina.temporadas.tramos.*.*.texto",
-                            "vitrina.subida.textos.*.titulo", "vitrina.subida.textos.*.texto", "vitrina.sin_inversion.textos.*.titulo", "vitrina.sin_inversion.textos.*.texto", "economia.titulo_informe", "economia.texto_ilustrativo", "economia.texto_motivo", "economia.texto_motivo_fiscal", "economia.grupos.*.nombre", "economia.textos_estado.*", "economia.indicadores.*.nombre", "economia.indicadores.*.unidad",
+                            "vitrina.subida.textos.*.titulo", "vitrina.subida.textos.*.texto", "vitrina.sin_inversion.textos.*.titulo", "vitrina.sin_inversion.textos.*.texto", "vitrina.sede.tipos.*.nombre", "vitrina.sede.tipos.*.texto", "vitrina.sede.tipos.*.gana_texto.titulo", "vitrina.sede.tipos.*.gana_texto.texto", "vitrina.sede.preguntas.*", "vitrina.sede.carpeta.*.opciones.*.nombre", "vitrina.sede.textos.*", "vitrina.sede.legado.*", "economia.titulo_informe", "economia.texto_ilustrativo", "economia.texto_motivo", "economia.texto_motivo_fiscal", "economia.grupos.*.nombre", "economia.textos_estado.*", "economia.indicadores.*.nombre", "economia.indicadores.*.unidad",
                             "economia.indicadores.*.sectores.titulo", "economia.indicadores.*.sectores.texto_fuente", "economia.indicadores.*.sectores.partes.*.nombre", "economia.comunicados.*.*",
                             "economia.informe_real.escenarios.*.nombre", "economia.informe_real.escenarios.*.texto", "economia.informe_real.riesgos.textos.*", "economia.informe_real.resumen.*.titulo", "economia.informe_real.resumen.fiscal.texto",
                             "economia.informe_real.resumen.temas.*.titulo", "economia.informe_real.resumen.temas.*.textos.*", "economia.informe_real.resumen.politica.*.*",
@@ -131,7 +131,7 @@ FUENTES = {
                             "sala_crisis.resultado.texto_motivo", "ley_presupuestos.rechazo.texto_motivo", "agenda.texto_premio",
                             "primarias_partido.retadores.*.perfil", "promesas_ambicion.niveles.*.nombre", "promesas_ambicion.niveles.*.descripcion",  # §R13: retadores de las primarias internas
                             "legado_gobierno.sellos.lista.*.nombre", "legado_gobierno.sellos.lista.*.texto", "legado_gobierno.memoria_actores.texto_motivo",  # §R15: sellos del legado y la memoria de aliados y enemigos
-                            "legado_informe.estado.*.nombre", "legado_informe.estado.*.unidad", "legado_informe.areas.*.nombre", "legado_informe.areas.*.texto", "instituciones.quina.candidatos.*.cargo", "instituciones.quina.candidatos.*.frase", "instituciones.quina.candidatos.*.sombra", "instituciones.quina.gestiones.*.titulo", "instituciones.quina.gestiones.*.detalle", "instituciones.quina.gestiones.*.ofertas.*.titulo", "instituciones.quina.reaccion_un_voto.*.texto", "instituciones.quina.eventos.*.titulo", "instituciones.quina.eventos.*.texto", "instituciones.quina.eventos.*.opciones.*.texto", "instituciones.quina.textos.*", "instituciones.quina.textos.*.*", "instituciones.tc_sillas.opciones_presidente.*.titulo", "instituciones.tc_sillas.opciones_presidente.*.detalle", "instituciones.tc_sillas.textos.*", "instituciones.tc_sillas.textos.*.*", "instituciones.toma_razon.evento.titulo", "instituciones.toma_razon.evento.texto", "instituciones.toma_razon.evento.texto_constitucional", "instituciones.toma_razon.evento.opciones.*", "instituciones.toma_razon.textos.*", "instituciones.nuevas.eventos.*.titulo", "instituciones.nuevas.eventos.*.texto", "instituciones.nuevas.eventos.*.opciones.*.texto", "instituciones.nuevas.aviso_panel_texto"]),  # informe del legado
+                            "legado_informe.estado.*.nombre", "legado_informe.estado.*.unidad", "legado_informe.areas.*.nombre", "legado_informe.areas.*.texto", "instituciones.quina.candidatos.*.cargo", "instituciones.quina.candidatos.*.frase", "instituciones.quina.candidatos.*.sombra", "instituciones.quina.gestiones.*.titulo", "instituciones.quina.gestiones.*.detalle", "instituciones.quina.gestiones.*.ofertas.*.titulo", "instituciones.quina.reaccion_un_voto.*.texto", "instituciones.quina.eventos.*.titulo", "instituciones.quina.eventos.*.texto", "instituciones.quina.eventos.*.opciones.*.texto", "instituciones.quina.textos.*", "instituciones.quina.textos.*.*", "instituciones.tc_sillas.opciones_presidente.*.titulo", "instituciones.tc_sillas.opciones_presidente.*.detalle", "instituciones.tc_sillas.textos.*", "instituciones.tc_sillas.textos.*.*", "instituciones.toma_razon.evento.titulo", "instituciones.toma_razon.evento.texto", "instituciones.toma_razon.evento.texto_constitucional", "instituciones.toma_razon.evento.opciones.*", "instituciones.toma_razon.textos.*", "instituciones.nuevas.eventos.*.titulo", "instituciones.nuevas.eventos.*.texto", "instituciones.nuevas.eventos.*.opciones.*.texto", "instituciones.nuevas.eventos.*.opciones.*.antes.texto", "instituciones.nuevas.aviso_panel_texto"]),  # informe del legado
     # r12: identidad de las empresas del Estado (solo presentación; gerencias ficticias).
     "empresas_perfil.json": ("", "", ["empresas.*.corto", "empresas.*.que_hace", "empresas.*.dato", "sectores.*.que_hace", "perfiles.*.titulo", "perfiles.*.cv"]),
     "inauguraciones.json": ("", "", ["familias.*.nombre", "familias.*.boton", "familias.*.corto", "familias.*.tomas.*.texto", "familias.*.tomas.*.sin_estaciones", "remates.*"]),  # inauguraciones con detalle (solo presentación)
@@ -159,6 +159,8 @@ FUENTES = {
     "imprevistos_obra.json": ("", "", ["reglas.texto_motivo", "reglas.texto_marca", "reglas.sin_respuesta", "casos.*.titulo", "casos.*.texto", "casos.*.opciones.*.texto", "casos.*.opciones.*.bien", "casos.*.opciones.*.mal", "casos.*.opciones.*.marca"]),
     "dias_red.json": ("", "", ["reglas.texto_motivo", "reglas.sin_respuesta.mal", "dias.*.titulo", "dias.*.texto", "dias.*.opciones.*.texto", "dias.*.opciones.*.bien", "dias.*.opciones.*.mal"]),
     "voz_ciudadana.json": ("", "", [f"{g}.*.{c}" for g in ("concretas", "nombres", "ambiguas") for c in ("firma", "texto", "cumplido", "lugar", "fondo", "opciones.*.texto", "opciones.*.propone", "opciones.*.remate")] + ["contingencias.*.titulo", "contingencias.*.pregunta", "contingencias.*.posturas.*.texto"]),
+    "lineas_libres.json": ("", "", ["modos.*.nombre", "modos.*.obra", "textos.*", "ritmos.*.nombre", "reto.reglas.*.nombre", "referencias.*.nombre", "decisiones.lista.*.titulo", "decisiones.lista.*.texto",
+                                    "decisiones.lista.*.opciones.*.texto", "decisiones.lista.*.opciones.*.nota", "decisiones.lista.*.opciones.*.ventaja", "decisiones.lista.*.opciones.*.corto"]),  # construcción libre de líneas
     "campana_mazo.json": ("eventos", "id", ["titulo", "descripcion", "opciones.*.texto"]),
     # §R15: versiones alternativas de los eventos fijos de la campaña
     "campana_variantes.json": ("variantes", "id", ["titulo", "descripcion", "opciones.*.texto"]),
@@ -199,7 +201,8 @@ def textos_ui(carpeta: str = "game") -> dict[str, list[str]]:
 
 
 def leer_po(ruta: pathlib.Path = PO) -> tuple[dict[str, str], list[str]]:
-    ## msgid -> msgstr del catálogo; también la lista de msgid repetidos.
+    ## msgid -> msgstr del catálogo; también la lista de msgid repetidos. Una entrada con msgctxt (el mismo español con
+    ## otro sentido, p. ej. «Presidencia de la República» bajo la firma) queda como «contexto\x04msgid», como en gettext.
     pares: dict[str, str] = {}
     repetidos: list[str] = []
     if not ruta.exists():
@@ -210,15 +213,19 @@ def leer_po(ruta: pathlib.Path = PO) -> tuple[dict[str, str], list[str]]:
         if campo:
             actual[campo] = buf
 
+    def guardar() -> None:
+        if actual.get("msgid"):
+            clave = (actual["msgctxt"] + "\x04" if actual.get("msgctxt") else "") + actual["msgid"]
+            if clave in pares:
+                repetidos.append(clave)
+            pares[clave] = actual.get("msgstr", "")
+
     for linea in ruta.read_text(encoding="utf-8").splitlines() + [""]:
         s = linea.strip()
-        if s.startswith(("msgid ", "msgstr ")):
+        if s.startswith(("msgctxt ", "msgid ", "msgstr ")):
             cerrar()
-            if s.startswith("msgid ") and "msgid" in actual:
-                if actual["msgid"]:
-                    if actual["msgid"] in pares:
-                        repetidos.append(actual["msgid"])
-                    pares[actual["msgid"]] = actual.get("msgstr", "")
+            if s.startswith(("msgctxt ", "msgid ")) and "msgid" in actual:
+                guardar()
                 actual = {}
             campo, buf = s.split(" ", 1)[0], desescapar(s.split(" ", 1)[1][1:-1])
         elif s.startswith('"') and campo:
@@ -226,10 +233,7 @@ def leer_po(ruta: pathlib.Path = PO) -> tuple[dict[str, str], list[str]]:
         elif not s:
             cerrar()
             campo = None
-            if actual.get("msgid"):
-                if actual["msgid"] in pares:
-                    repetidos.append(actual["msgid"])
-                pares[actual["msgid"]] = actual.get("msgstr", "")
+            guardar()
             actual = {}
     return pares, repetidos
 

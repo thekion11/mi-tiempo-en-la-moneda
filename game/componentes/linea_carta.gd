@@ -35,7 +35,7 @@ static func texto(motor: MotorTurno, leyes: Dictionary, sel: int) -> String:
 	if hace >= 0:
 		return cabeza + Idioma.t("[b]Tu palabra:[/b] dijiste lo contrario hace %d semanas. Si la juegas, te lo van a recordar.") % hace
 	if v["corrector"]["aplica"]:
-		return cabeza + Idioma.t("[b]Corrector:[/b] ") + FichaCarta.caber(String(v["corrector"]["mensaje"]))
+		return cabeza + Idioma.t("[b]Corrector:[/b] ") + FichaCarta.caber(Idioma.t(String(v["corrector"]["mensaje"])))  # sim/ lo arma en español (MotorLegal.corregir): FrasesSim lo traduce y se corta ya en el idioma
 	return Idioma.t("[b]%s[/b]\ncuesta %s · %s · mantén presionada la carta para ver su ficha.") % [tit if tit.length() <= 56 else tit.substr(0, 55) + "…", _costo_txt(c, costo), FichaCarta.linea(c, leyes)]
 
 

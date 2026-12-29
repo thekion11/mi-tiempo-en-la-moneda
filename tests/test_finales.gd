@@ -19,9 +19,9 @@ func _init() -> void:
 	var mr := Bots.partida_completa(datos, 61, "codicioso>codicioso")
 	if mr.estado.etapa == "fin_mandato":
 		mr.estado.cartas_ejecutadas["reforma_reeleccion"] = true
-		var er := String(mr.mandato.epilogo()["id"])
+		var er := String((mr.mandato.epilogo()["reeleccion"] as Dictionary).get("id", ""))  # repaso 29-dic: línea aparte del epílogo
 		if er != "reelegido" and er != "reeleccion_fallida":
-			print("FALLO: la reforma de reelección debe dar su epílogo (%s)" % er); fallos += 1
+			print("FALLO: la reforma de reelección debe dar su línea en el epílogo (%s)" % er); fallos += 1
 	mr.estado.promesas_campana.clear()  # §ED «1 reducido»: sin promesas el legado no es cero ni completo
 	var fr := mr.mandato.fraccion_legado()
 	if not (fr > 0.0 and fr < 1.0 and is_equal_approx(fr, float(datos["leyes"]["legado"]["fraccion_sin_promesas"]))):

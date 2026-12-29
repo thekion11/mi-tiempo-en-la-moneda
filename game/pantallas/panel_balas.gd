@@ -179,7 +179,7 @@ static func _tarjeta(motor: MotorTurno, it: Dictionary, confirmar: Dictionary, a
 				return
 			var r := motor.balas.usar(String(it["id"]), -1, reducida)
 			if not bool(r.get("ok", false)):
-				respuesta.text = "%s %s" % [String(r.get("mensaje", Razones.texto(r))), String(r.get("alternativa", ""))]
+				respuesta.text = "%s %s" % [Idioma.t(String(r.get("mensaje", Razones.texto(r)))), Idioma.t(String(r.get("alternativa", "")))]
 				return
 			Feedback.sonar("decision")
 			var capa_dia: Node = hoja_raiz(usar)
