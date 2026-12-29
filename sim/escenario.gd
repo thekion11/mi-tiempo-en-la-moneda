@@ -14,6 +14,9 @@ const NO_ESCENARIOS := ["reglas.json", "logros.json", "medidas.json"]  # archivo
 const SECCIONES_PARTIDOS := ["quitar", "cambiar", "agregar"]
 const CAMPOS := ["nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"]
 const CAMPOS_NUEVO := ["id", "basado_en"]
+## Lo que pide y rechaza un partido (épocas: cada bando trae los suyos; sin ellos copia los del partido en que se basa). Listas de ids
+## sin repetir: categorías de las cartas o de los partidos del juego, y cargos de data/ministros.json (`ministerio`).
+const LISTAS := ["categorias_pedidas", "categorias_rechazadas", "ministerios_pedidos"]
 const CAMPOS_MINISTRO := ["alias", "partido"]
 const TEXTOS := ["nombre", "alias_bloque", "lider_nombre"]
 const RUTA_REGLAS := "res://data/escenarios/reglas.json"
@@ -182,8 +185,12 @@ static func _errores_campos(c: Variant, quien: String, datos: Dictionary, r: Dic
 	for k in (c as Dictionary).keys():
 		var campo := String(k)
 		var v: Variant = c[k]
-		if not (campo in CAMPOS) and not (campo in extra):
+		if not (campo in CAMPOS) and not (campo in extra) and not (campo in LISTAS):
 			out.append("%s: campo desconocido «%s»." % [quien, campo])
+		elif campo in LISTAS:
+			var validos := ids_lista(datos, campo)
+			if not (v is Array) or (v as Array).any(func(x: Variant) -> bool: return not (x is String) or not validos.has(x) or (v as Array).count(x) > 1):
+				out.append("%s: «%s» lleva ids del juego sin repetir." % [quien, campo])
 		elif campo in TEXTOS:
 			var m := _texto_ok(v, int(r.get("max_alias" if campo == "lider_nombre" else "max_nombre", 0)), true, r, politica)
 			if m != "":
@@ -207,6 +214,23 @@ static func _errores_campos(c: Variant, quien: String, datos: Dictionary, r: Dic
 			var tope := int(hc["total_senadores" if campo == "escanos_senado" else "total_diputados"])
 			if not _entero(v) or int(v) < 0 or int(v) > tope:
 				out.append("%s: «%s» va de 0 a %d." % [quien, campo, tope])
+
+
+static func ids_lista(datos: Dictionary, campo: String) -> Dictionary:
+	## Ids válidos para una de LISTAS: ministerios (cargos) de data/ministros.json, o categorías de las cartas y de los partidos del juego.
+	var ids := {}
+	if campo == "ministerios_pedidos":
+		for m in datos.get("ministros", []):
+			ids[String(m.get("ministerio", m["id"]))] = true
+		return ids
+	for c in datos.get("cartas", []):
+		ids[String(c.get("categoria", ""))] = true
+	for p in datos.get("coalicion", []):
+		for k in ["categorias_pedidas", "categorias_rechazadas"]:
+			for x in p.get(k, []):
+				ids[String(x)] = true
+	ids.erase("")
+	return ids
 
 
 static func _errores_partidos(ps: Variant, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void:
@@ -326,6 +350,12 @@ static func _poner(p: Dictionary, c: Dictionary) -> void:
 			p["lider"] = lider
 		elif campo in ["escanos_senado", "escanos_camara"]:
 			p[campo] = int(c[k])
+		elif campo in LISTAS:
+			p[campo] = (c[k] as Array).map(func(x: Variant) -> String: return String(x))
+			if campo == "categorias_pedidas" and not (c[k] as Array).is_empty() and p.get("peticion") is Dictionary:
+				var pet: Dictionary = (p["peticion"] as Dictionary).duplicate()
+				pet["categoria_carta"] = String(c[k][0])  # las cartas que pide: su primer tema
+				p["peticion"] = pet
 		elif campo in CAMPOS:
 			p[campo] = String(c[k])
 

@@ -10,7 +10,7 @@ const PLANTILLAS: Array[String] = [
 	"El escenario no es un objeto JSON.", "El escenario pesa más de %d bytes.", "No es un escenario de Mis Años en La Moneda (campo «formato»).",
 	"Versión de escenario desconocida (se espera la %d).", "Campo desconocido: «%s».",
 	"El id debe ir en minúsculas, sin espacios ni tildes (3 a 31 caracteres).", "El %s %s.", "«ficcion» debe ser verdadero o falso.",
-	"%s: debe ser un objeto.", "%s: campo desconocido «%s».", "%s: «%s» %s.", "%s: la sigla va en mayúsculas, de 2 a %d letras o números.",
+	"%s: debe ser un objeto.", "%s: campo desconocido «%s».", "%s: «%s» lleva ids del juego sin repetir.", "%s: «%s» %s.", "%s: la sigla va en mayúsculas, de 2 a %d letras o números.",
 	"%s: el color va como #RRGGBB.", "%s: región desconocida.", "%s: la ideología lleva «eco» e «inst».",
 	"%s: la ideología va entre -1 y 1 en «eco» e «inst».", "%s: «%s» va de 0 a %d.", "«partidos» debe ser un objeto.",
 	"«partidos»: sección desconocida «%s».", "«partidos.quitar» debe ser una lista de ids.", "No se puede quitar «%s»: no existe o está repetido.",

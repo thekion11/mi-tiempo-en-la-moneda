@@ -350,9 +350,18 @@ static func _partido(datos: Dictionary, b: Dictionary, i: int, sen: int, cam: in
 		regiones[String(reg["id"])] = true
 	if not regiones.has(region):
 		region = String((cfg.get("generico", {}) as Dictionary).get("region_fuerte", ""))
-	return {"id": _id(PREFIJO + String(b.get("id", "")), usados["id"], cfg), "basado_en": _base_cercana(datos, ide), "nombre": nombre, "sigla": sigla,
+	var p := {"id": _id(PREFIJO + String(b.get("id", "")), usados["id"], cfg), "basado_en": _base_cercana(datos, ide), "nombre": nombre, "sigla": sigla,
 		"alias_bloque": _texto(bloque, int(r.get("max_nombre", 0)), r), "ideologia": ide, "region_fuerte": region, "lider_nombre": lider_txt,
 		"escanos_senado": sen, "escanos_camara": cam}
+	for campo in Escenario.LISTAS:  # lo que el bando pide y rechaza, no lo del partido de hoy en que se basa (ids que el juego no tiene, fuera)
+		if b.get(campo) is Array:
+			var validos := Escenario.ids_lista(datos, campo)
+			var lista: Array = []
+			for x in b[campo]:
+				if x is String and validos.has(x) and not lista.has(x):
+					lista.append(x)
+			p[campo] = lista
+	return p
 
 
 static func _id(bruto: String, usados: Dictionary, cfg: Dictionary) -> String:

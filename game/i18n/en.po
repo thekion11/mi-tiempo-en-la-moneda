@@ -11722,6 +11722,9 @@ msgstr "%s: unknown region."
 msgid "%s: la ideología lleva «eco» e «inst»."
 msgstr "%s: the ideology needs «eco» and «inst»."
 
+msgid "%s: «%s» lleva ids del juego sin repetir."
+msgstr "%s: «%s» takes game ids, without repeats."
+
 msgid "%s: la ideología va entre -1 y 1 en «eco» e «inst»."
 msgstr "%s: the ideology goes from -1 to 1 in «eco» and «inst»."
 
