@@ -4620,10 +4620,6 @@ msgstr "region"
 msgid "la cuota de género de tus candidaturas (ningún sexo sobre el 60 %)"
 msgstr "the gender quota for your candidacies (no sex above 60 %)"
 
-#: game/componentes/pendientes.gd:27
-msgid "%d nombramientos directos de la ADP (quedan %d semanas)"
-msgstr "%d direct ADP appointments (%d weeks left)"
-
 #: game/componentes/pendientes.gd:29
 msgid "la interacción de la semana en redes sociales"
 msgstr "this week's social media interaction"
@@ -22385,3 +22381,12 @@ msgstr "Your appointees on the Courts"
 
 msgid "Su primer fallo importante llega en %s."
 msgstr "Their first major ruling comes in %s."
+
+msgid "Aprobación en %s"
+msgstr "Approval in %s"
+
+msgid "nombramiento directo de la ADP"
+msgstr "direct senior appointment"
+
+msgid "nombramientos directos de la ADP"
+msgstr "direct senior appointments"

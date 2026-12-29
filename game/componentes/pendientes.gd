@@ -5,8 +5,10 @@ extends RefCounted
 ## le pidan confirmacion para terminar el turno»). Solo lee el motor. Los movimientos normales no cuentan: se ahorran (BL).
 
 
+const AVISO_ADP := 3  ## semanas finales en que avisa la ventana de la ADP
+
 static func lista(motor: MotorTurno) -> Array[Dictionary]:
-	## [{pestana, texto, puede_esperar?}] en orden de importancia; vacía si no queda nada que valga la pena revisar.
+	## [{pestana, texto, puede_esperar?, vence_ya?}] en orden de importancia; vacía si no queda nada que valga la pena revisar.
 	var est := motor.estado
 	var out: Array[Dictionary] = []
 	if est.etapa == "gobierno":
@@ -18,15 +20,17 @@ static func lista(motor: MotorTurno) -> Array[Dictionary]:
 			out.append({"pestana": "gabinete", "texto": Idioma.t("%d %s de la coalición sin usar (se pierden)") % [est.internos_actual, Idioma.t("movimiento interno") if est.internos_actual == 1 else Idioma.t("movimientos internos")]})
 		if not est.propuestas_abiertas.is_empty():
 			out.append({"pestana": "comite", "texto": Idioma.t("%d %s del Comité por aprobar") % [est.propuestas_abiertas.size(), Idioma.t("propuesta" if est.propuestas_abiertas.size() == 1 else "propuestas")]})
-		if investigacion_libre(motor):
+		if Desbloqueos.visible(motor, "ciencia") and investigacion_libre(motor):  # «Modo simple» oculta Ciencia e instituciones: no se pide lo que no se ve
 			out.append({"pestana": "gabinete", "texto": Idioma.t("un cupo de investigación libre en Ciencia")})
-		for e in motor.mod.nom.pendientes():  # terna, reparo de la Contraloría, informe: se responden en Congreso, con plazo
+		for e in motor.mod.nom.pendientes() if Desbloqueos.visible(motor, "instituciones") else []:  # terna, reparo de la Contraloría, informe: se responden en Congreso, con plazo
 			var quedan := maxi(1, int(e["vence"]) - motor.eventos.semana_abs() + 1)
-			var cuanto := Idioma.t("última semana") if quedan == 1 else Idioma.t("quedan %d semanas") % quedan
-			out.append({"pestana": "congreso", "texto": "%s (%s)" % [Idioma.t(String(e["titulo"])), cuanto], "puede_esperar": quedan > 1})
-		var adp = motor.mod.adp  # §DS: nombramientos directos dentro del plazo de la ley
-		if adp != null and adp.activa() and adp.en_plazo() and adp.cupos_restantes() > 0:
-			out.append({"pestana": "gabinete", "texto": Idioma.t("%d nombramientos directos de la ADP (quedan %d semanas)") % [adp.cupos_restantes(), adp.semanas_restantes()], "puede_esperar": adp.semanas_restantes() > 1})
+			out.append({"pestana": "congreso", "texto": "%s (%s)" % [Idioma.t(String(e["titulo"])), _plazo(quedan)], "puede_esperar": quedan > 1, "vence_ya": quedan == 1})
+		var adp = motor.mod.adp  # §DS: nombramientos directos dentro del plazo de la ley; avisa al empezar y al final, no cada semana
+		if adp != null and adp.activa() and adp.en_plazo() and adp.cupos_restantes() > 0 and (adp.semana_gobierno() == 1 or adp.semanas_restantes() <= AVISO_ADP):
+			var n: int = adp.cupos_restantes()
+			var q: int = adp.semanas_restantes()
+			var que := Tema.cuantos(n, "nombramiento directo de la ADP", "nombramientos directos de la ADP")
+			out.append({"pestana": "gabinete", "texto": "%s (%s)" % [que, _plazo(q)], "puede_esperar": q > 1, "vence_ya": q == 1})
 	if est.etapa == "previa" and motor.mod.previa.inscripcion_abierta():  # etapa previa (§DZ): regiones sin candidaturas y cuota de género
 		var sin: int = motor.mod.previa.regiones_sin_inscribir().size()
 		if sin > 0:
@@ -36,6 +40,10 @@ static func lista(motor: MotorTurno) -> Array[Dictionary]:
 	if motor.redes.restantes() > 0:
 		out.append({"pestana": "nacion", "texto": Idioma.t("la interacción de la semana en redes sociales")})
 	return out
+
+
+static func _plazo(quedan: int) -> String:
+	return Idioma.t("última semana") if quedan <= 1 else Idioma.t("quedan %d semanas") % quedan
 
 
 static func investigacion_libre(motor: MotorTurno) -> bool:
@@ -60,7 +68,9 @@ static func por_pestana(motor: MotorTurno, pestana: String) -> int:
 
 static func resumen(motor: MotorTurno) -> String:
 	## Frase de confirmación al terminar la semana; '' si no queda nada. Lo que todavía tiene plazo no frena la semana.
-	var l := lista(motor).filter(func(p: Dictionary) -> bool: return not bool(p.get("puede_esperar", false)))
+	var todo := lista(motor)
+	var l := todo.filter(func(p: Dictionary) -> bool: return bool(p.get("vence_ya", false)))  # primero lo que se pierde esta semana
+	l.append_array(todo.filter(func(p: Dictionary) -> bool: return not bool(p.get("puede_esperar", false)) and not bool(p.get("vence_ya", false))))
 	if l.is_empty():
 		return ""
 	var partes: Array[String] = []

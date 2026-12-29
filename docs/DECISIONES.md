@@ -3014,9 +3014,11 @@ Cambio de la aprobación media del gobierno contra la misma partida sin puntos (
 
 **Origen:** dueño, 29-dic-2026: «esas 68 tambien agregalas» (registro de contenido perdido, entrada 27). La terna de la Corte de Apelaciones llegaba sin nombres, se olvidaba al firmar y no aparecía entre lo pendiente.
 
-- **Contador:** la terna, el reparo de la Contraloría y el informe del Consejo Fiscal cuentan en el número de «Congreso» y en lo que te queda por hacer, con sus semanas de plazo. Solo piden confirmar al terminar la semana cuando es la última. **De paso:** el aviso de los nombramientos directos de la ADP estaba escrito dentro de la etapa previa y nunca salía; ahora sale gobernando.
-- **Nombres:** cada terna trae tres personas ficticias distintas que no se repiten en el gobierno.
+- **Contador:** la terna, el reparo de la Contraloría y el informe del Consejo Fiscal cuentan en el número de «Congreso» y en lo que te queda por hacer, con sus semanas de plazo. Solo piden confirmar al terminar la semana cuando es la última. **De paso:** el aviso de los nombramientos directos de la ADP estaba escrito dentro de la etapa previa y nunca salía; ahora sale gobernando, la primera semana y las tres últimas de su plazo.
+- **Nombres:** cada terna trae tres personas ficticias; son 36 y ninguna vuelve en tres gobiernos.
 - **Consecuencia:** 12 semanas después llega un fallo de quien nombraste, bueno o malo, como aviso breve: por años de carrera sale bien 7 de 10 veces, por conocer la región 6 de 10 y por recomendación 5 de 10. Se siente sobre todo en su región. «Tus nombres en las Cortes» muestra a quién pusiste y cómo le fue. Cifras ilustrativas; no describen casos reales.
+
+**Segundo revisor (29-dic-2026):** replay e instantánea iguales en dos carreras de tres gobiernos y el artículo 78 bien contado. Corregido: «Modo simple» pedía responder una terna que oculta (y lo mismo con Ciencia), los nombres volvían en el segundo gobierno, el fallo movía indicadores sin decir por qué, la misma terna daba tres plazos distintos, la confirmación de la última semana podía no nombrarla y la aprobación de una región se leía como la del país.
 
 **Pruebas:** `tests/test_terna_apelaciones.gd` (nueva).
 

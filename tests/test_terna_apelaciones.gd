@@ -35,7 +35,7 @@ func _reglas(datos: Dictionary) -> void:
 			_check(not t.is_empty(), "%d: llega la terna %d" % [semilla, k])
 			if t.is_empty():
 				continue
-			for n in InstitucionesNuevas.ternados(m, ev, String(t["id"])):
+			for n in InstitucionesNuevas.ternados(m, ev, int(m.mod.nom.leer()["nue"]["pend"]["k"])):
 				_check(not vistos.has(n), "%d: %s no se repite en el gobierno" % [semilla, n])
 				vistos[n] = true
 				_check((t["opciones"] as Array).any(func(o: Dictionary) -> bool: return String(o["texto"]).begins_with(n + ":")), "la opción trae el nombre")
@@ -47,6 +47,8 @@ func _reglas(datos: Dictionary) -> void:
 			m.estado.turno_actual = int(j["sem"]) - m.estado.dias_carrera / m.estado.dias_por_turno
 			m.mod.nom.eventos_semana()
 			m.mod.nom.amanecer()
+			var titulo := String(ev["fallos"][op]["bien" if bool(j.get("bien", false)) else "mal"]["titulo"])
+			_check(m.fx._motivos.keys().any(func(c: String) -> bool: return c.contains(titulo)) and m.fx.causa_en_curso == "", "el cambio queda con su motivo")
 			_check(j.has("bien"), "a las %d semanas llega su fallo" % int(ev["fallo_semanas"]))
 			_check(JSON.stringify(m.estado.indicadores) + JSON.stringify(m.estado.aprobacion_regional) != antes, "el fallo se siente")
 			var avisos := m.mod.nom.eventos_semana().filter(func(e: Dictionary) -> bool: return String(e["id"]).begins_with("nom_fallo"))
@@ -66,13 +68,43 @@ func _pendientes(datos: Dictionary) -> void:
 	_check(bool(de_congreso.call()[0]["puede_esperar"]) and not Pendientes.resumen(m).contains(String(t["titulo"])), "con plazo por delante no frena la semana")
 	m.estado.turno_actual = int(t["vence"])
 	_check(not bool(de_congreso.call()[0]["puede_esperar"]) and Pendientes.resumen(m).contains(String(t["titulo"])), "la última semana sí pide confirmar")
+	m.estado.propuestas_abiertas.append({"id": "x"})
+	m.estado.internos_actual = 1
+	_check(Pendientes.resumen(m).contains(String(t["titulo"])), "lo que vence esta semana se nombra primero")
+	m.estado.propuestas_abiertas.clear()
+	var simple := Ajustes.leer("modo_simple")
+	Ajustes.poner("modo_simple", true)
+	_check((de_congreso.call() as Array).is_empty(), "«Modo simple» no pide lo que oculta")
+	Ajustes.poner("modo_simple", simple)
 	m.eventos.decidir(String(t["id"]), 0)
 	_check((de_congreso.call() as Array).is_empty(), "respondida, deja de contar")
-	m.estado.turno_actual = 2
-	if m.mod.adp.activa() and m.mod.adp.en_plazo() and m.mod.adp.cupos_restantes() > 0:
-		_check(Pendientes.lista(m).any(func(p: Dictionary) -> bool: return String(p["texto"]).contains("ADP")), "la ventana de la ADP también avisa")
-	else:
-		_check(false, "la semana 2 está dentro de la ventana de la ADP")
+	var con_adp: Array[int] = []
+	for w in range(1, 20):
+		m.estado.turno_actual = w
+		for p in Pendientes.lista(m):
+			if String(p["texto"]).contains("ADP"):
+				con_adp.append(w)
+				_check(not String(p["texto"]).contains("1 semanas"), "sin «1 semanas»")
+	_check(con_adp == [1, 11, 12, 13], "la ventana de la ADP avisa al empezar y las tres últimas semanas (%s)" % str(con_adp)) 
+
+
+func _carrera(datos: Dictionary) -> void:
+	## En tres gobiernos no vuelve ningún nombre.
+	var ns: Array = datos["leyes"]["instituciones"]["nuevas"]["eventos"][0]["nombres"]
+	var unicos := {}
+	for n in ns:
+		unicos[n] = true
+	_check(unicos.size() == ns.size() and ns.size() >= 36, "36 nombres distintos")
+	var m := AyudaV2.gobierno(datos, 8304)
+	var vistos := {}
+	for g in range(3):
+		for k in range(4):
+			var t := _abrir(m, k)
+			m.eventos.decidir(String(t["id"]), k % 3)
+			for n in InstitucionesNuevas.ternados(m, InstitucionesNuevas.evento_def(m, "terna_apelaciones"), int(InstitucionesNuevas.jueces(m.mod.nom).back()["k"])):
+				_check(not vistos.has(n), "%s no vuelve en la carrera" % n)
+				vistos[n] = true
+		m.estado.dias_carrera += 208 * m.estado.dias_por_turno
 
 
 func _panel(datos: Dictionary) -> void:
@@ -111,6 +143,7 @@ func _correr() -> void:
 	var datos := Datos.cargar_todo()
 	_reglas(datos)
 	_pendientes(datos)
+	_carrera(datos)
 	await _panel(datos)
 	_instantanea(datos)
 	if _fallos == 0:

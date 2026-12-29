@@ -103,9 +103,12 @@ static func _abrir(m: MotorTurno, nom: Nombramientos, ev: Dictionary, region: St
 	var panel := bool(ev.get("en_panel", false))  # ritmo: se responde en la pestaña de instituciones y llega solo un aviso breve
 	var plazo := int(cfg(m)["plazo_panel_semanas" if panel else "plazo_semanas"])
 	nue["pend"] = {"id": id, "tipo": tipo, "vence": sem + plazo, "region": region, "carta": carta}
+	if ev.has("nombres"):
+		nue["ternas"] = int(nue.get("ternas", -1)) + 1
+		nue["pend"]["k"] = nue["ternas"]
 	var e := _armar(m, nue["pend"])
 	if panel:
-		nom.aviso_texto(tipo, String(e["titulo"]), Nombramientos.texto_de(String(cfg(m)["aviso_panel_texto"]), {"semanas": str(plazo)}))
+		nom.aviso_texto(tipo, String(e["titulo"]), Nombramientos.texto_de(String(cfg(m)["aviso_panel_texto"]), {"semanas": str(plazo + 1)}))
 	else:
 		nom.encolar(e)
 	m.estado.registrar_accion("institucion", {"tipo": tipo, "fase": "abre", "region": region}, true)
@@ -116,7 +119,7 @@ static func _armar(m: MotorTurno, p: Dictionary) -> Dictionary:
 	var ev := evento_def(m, String(p["tipo"]))
 	var region := String(p["region"])
 	var carta := String(p["carta"])
-	var ns := ternados(m, ev, String(p["id"]))
+	var ns := ternados(m, ev, int(p.get("k", 0)))
 	var vals := {"region": Bancadas.nombre_region(m, region) if region != "" else "", "obra": String(m._cartas_por_id.get(carta, _NADA).get("titulo", carta))}
 	var ops: Array = []
 	for o in ev["opciones"]:
@@ -129,22 +132,21 @@ static func _armar(m: MotorTurno, p: Dictionary) -> Dictionary:
 	return e
 
 
-static func ternados(m: MotorTurno, ev: Dictionary, id: String) -> Array[String]:
-	## Los tres nombres de esa terna ([] si el evento no lleva nombres). El id termina en la semana absoluta en que se abrió: ternas
-	## seguidas toman tríos seguidos de la lista, así que en un gobierno nadie se repite.
+static func ternados(m: MotorTurno, ev: Dictionary, k: int) -> Array[String]:
+	## Los tres nombres de la terna número `k` de la carrera ([] si el evento no lleva nombres): ternas seguidas toman tríos seguidos de la
+	## lista, así que nadie se repite en tres gobiernos.
 	var res: Array[String] = []
 	var ns: Array = ev.get("nombres", _VACIA)
 	if ns.is_empty():
 		return res
-	var sem := int(id.get_slice("_", id.get_slice_count("_") - 1))
-	var trio := posmod(Huella.fnv32("%d:ternados" % m.estado.semilla), ns.size()) + sem / (int(ev["semanas"][1]) - int(ev["semanas"][0])) * 3
+	var trio := posmod(Huella.fnv32("%d:ternados" % m.estado.semilla), ns.size()) + k * 3
 	for i in range(3):
 		res.append(String(ns[(trio + i) % ns.size()]))
 	return res
 
 
 static func jueces(nom: Nombramientos) -> Array:
-	## A quiénes nombraste en las Cortes de Apelaciones: [{id, region, op, sem (de su fallo), bien (si ya falló)}].
+	## A quiénes nombraste en las Cortes de Apelaciones: [{id, k (número de terna), region, op, sem (de su fallo), bien (si ya falló)}].
 	return nom.leer().get("nue", _NADA).get("jueces", _VACIA)
 
 
@@ -157,9 +159,11 @@ static func fallos(m: MotorTurno, nom: Nombramientos, sem: int) -> void:
 		var f: Dictionary = ev["fallos"][int(j["op"])]
 		j["bien"] = nom.azar("fallo:" + String(j["id"])) < float(f["prob_bien"])
 		var r: Dictionary = f["bien" if bool(j["bien"]) else "mal"]
+		m.fx.causa_en_curso = String(r["titulo"])
 		for x in r["efectos"]:
 			m.fx.aplicar_efecto(x, 1.0, String(j["region"]) if String(x.get("alcance", "")) == "regional" else "")
-		var vals := {"nombre": ternados(m, ev, String(j["id"]))[int(j["op"])], "region": Bancadas.nombre_region(m, String(j["region"]))}
+		m.fx.causa_en_curso = ""
+		var vals := {"nombre": ternados(m, ev, int(j["k"]))[int(j["op"])], "region": Bancadas.nombre_region(m, String(j["region"]))}
 		nom.aviso_texto("fallo", Nombramientos.texto_de(String(r["titulo"]), vals), Nombramientos.texto_de(String(r["texto"]), vals))
 		m.estado.registrar_accion("institucion", {"tipo": "fallo_apelaciones", "region": String(j["region"]), "bien": j["bien"]}, true)
 
@@ -204,6 +208,6 @@ static func decidir(m: MotorTurno, nom: Nombramientos, idx: int) -> Dictionary:
 	m.estado.registrar_accion("institucion", {"tipo": String(p["tipo"]), "fase": "decide", "opcion": idx}, true)
 	var ev := evento_def(m, String(p["tipo"]))
 	if ev.has("fallos"):  # quien nombraste queda en su Corte y, unas semanas después, se ve cómo falla
-		(nue.get_or_add("jueces", []) as Array).append({"id": String(p["id"]), "region": String(p["region"]), "op": idx, "sem": m.eventos.semana_abs() + int(ev["fallo_semanas"])})
+		(nue.get_or_add("jueces", []) as Array).append({"id": String(p["id"]), "k": int(p.get("k", 0)), "region": String(p["region"]), "op": idx, "sem": m.eventos.semana_abs() + int(ev["fallo_semanas"])})
 	nue.erase("pend")
 	return {"ok": true, "renuncia": {}, "efectos": ef, "salio_mal": false, "efectos_riesgo": [], "futuro": 0, "congreso": false, "rapida": []}
