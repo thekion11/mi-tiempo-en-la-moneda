@@ -40,17 +40,21 @@ func _datos(datos: Dictionary) -> void:
 		var d := String(mo.get("desde", ""))
 		_check(d.length() == 10 and d.substr(4, 1) == "-", "%s trae «desde» como fecha ISO" % mo["id"])
 		_check(ids.has(String(mo.get("fuente_desde", ""))), "%s: la fuente de su «desde» existe" % mo["id"])
-		if d > maximo:
+		if mo.has("hasta"):  # las del siglo XIX que después fueron ley: llegan hasta el día antes, con fuente
+			_check(String(mo["hasta"]) > d and ids.has(String(mo.get("fuente_hasta", ""))), "%s: «hasta» después de «desde», con fuente" % mo["id"])
+		elif d > maximo:
 			maximo = d
-	_check(String(v["todas_desde"]) == maximo, "todas_desde es la última fecha (%s)" % maximo)
+		for va in mo.get("variantes", []):
+			_check(ids.has(String(va.get("fuente", ""))) and (va.has("desde") or va.has("hasta")), "%s: cada variante trae fecha y fuente" % mo["id"])
+	_check(String(v["todas_desde"]) == maximo, "todas_desde es la última fecha «desde» de las mociones de hoy (%s)" % maximo)
 
 
 func _hoy(datos: Dictionary) -> void:
-	## Una partida de hoy: caben todas, así que el sorteo de cada periodo es el de siempre.
+	## Una partida de hoy: caben todas las de hoy (sin «hasta»; las del siglo XIX ya son ley), así que el sorteo es el de siempre.
 	var m := Partida.crear(datos, 9, _partido(datos, null))
 	var vt := m.mod.veto
-	var lista: Array = datos["leyes"]["veto"]["mociones"]
-	_check(vt._vigentes(3).size() == lista.size(), "hoy caben las %d mociones" % lista.size())
+	var hoy: Array = (datos["leyes"]["veto"]["mociones"] as Array).filter(func(mo: Dictionary) -> bool: return not mo.has("hasta"))
+	_check(vt._vigentes(3) == hoy, "hoy caben las %d mociones de hoy, en su orden" % hoy.size())
 	_check(m.sectra.disponible(), "hoy el Comité ofrece la cartera de SECTRA")
 	LiberarMotor.liberar(m)
 
@@ -74,6 +78,7 @@ func _gobierno(datos: Dictionary, gob: String, semanas: int) -> Dictionary:
 			var f: String = m.mod.veto._fecha(int(p["inicio"]))
 			_check(not sin, "%s: sin Congreso no llega la moción %s" % [gob, mo["id"]])
 			_check(f >= String(mo["desde"]), "%s: %s llega el %s, antes de su «desde» (%s)" % [gob, mo["id"], f, mo["desde"]])
+			_check(not mo.has("hasta") or f <= String(mo["hasta"]), "%s: %s llega el %s, cuando ya era ley (%s)" % [gob, mo["id"], f, mo.get("hasta", "")])
 		Bots.jugar_turno(m, "experto", rng)
 		m.terminar_turno()
 	if m.mod.indices.epoca():

@@ -738,19 +738,29 @@
     "evt_mitad_mandato_a3": 4
    },
    "con_congreso": [
+    "evt_cuenta_publica_a1",
     "evt_presupuesto_a1",
+    "evt_cuenta_publica_a2",
     "evt_presupuesto_a2",
+    "evt_cuenta_publica_a3",
     "evt_presupuesto_a3",
     "evt_presupuesto_a4",
+    "evt_cuenta_publica_a4",
+    "evt_acusacion",
     "evt_vota_presupuesto_a1",
     "evt_vota_presupuesto_a2",
     "evt_vota_presupuesto_a3",
     "evt_vota_presupuesto_a4",
-    "evt_elecciones_a4"
+    "evt_presup_decision_a1",
+    "evt_presup_decision_a2",
+    "evt_presup_decision_a3",
+    "evt_presup_decision_a4",
+    "evt_elecciones_a4",
+    "evt_comision_hacienda"
    ]
   },
   "cartas": {
-   "nota": "Copia de tools/epocas_cartas.json (clasificación con su método y razón; ver ese archivo). «desde»: primer año en que la carta tiene sentido; Epoca.a_escenario la quita de los gobiernos que empiezan antes (campo «quitar_cartas» del escenario), junto con las que se desbloquean con un evento que se quita, y deja las necesarias para el piso del mazo (EscenarioCartas.reservar). Las cartas que no están aquí son atemporales.",
+   "nota": "Copia de tools/epocas_cartas.json (clasificación con su método y razón; ver ese archivo). «desde»: primer año en que la carta tiene sentido; Epoca.a_escenario la quita de los gobiernos que empiezan antes (campo «quitar_cartas» del escenario), junto con las que se desbloquean con un evento que se quita, y deja las necesarias para el piso del mazo (EscenarioCartas.reservar). Las cartas que no están aquí son atemporales. «con_congreso»: las que suponen un Congreso en funciones; se quitan de los gobiernos sin Congreso y el piso del mazo no las devuelve.",
    "desde": {
     "viv_acelerar": 1953,
     "com_metro_suroriente": 1968,
@@ -2802,7 +2812,15 @@
     "vit_cul_gira": 2018,
     "vit_cul_bibliotecas": 2018,
     "vit_cul_patrimonio": 2018
-   }
+   },
+   "con_congreso": [
+    "pol_acuerdo",
+    "cur_politica_mesa_oposicion",
+    "cur_politica_protocolo_comites",
+    "cur_politica_agenda_senado",
+    "cur_politica_acuerdo_legislatura",
+    "cur_social_pensiones_aporte"
+   ]
   },
   "propias": {
    "nota": "Copia de tools/epocas_cartas_propias.json y tools/epocas_eventos_propios.json (contenido curado con su fuente; ver esos archivos). Epoca.a_escenario lleva al escenario de cada gobierno las cartas («cartas») y los eventos genéricos («eventos», id «esc_g_…») cuyo rango de años toca el período del gobierno (sim/epoca_propias.gd); «ramas» (tools/epocas_ramas.json, sim/epoca_ramas.gd) y «mecanicas» (tools/epocas_mecanicas.json, sim/epoca_mecanica.gd).",
