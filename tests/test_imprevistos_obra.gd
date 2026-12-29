@@ -221,7 +221,7 @@ func _opciones(d: Dictionary) -> void:
 				_check(absf(_region(m) - antes - float(p["ap"] if bool(r["bien"]) else p["ap_mal"])) < 0.06, "%s/%d mueve la región lo que dijo (%.2f)" % [id, k, _region(m) - antes])
 				_check(String(im.decidir(k).get("razon", "")) == "imprevisto_cerrado", "%s/%d se responde una vez" % [id, k])
 	_forzar(m, "vasijas")
-	m.estado.indicadores["fiscal"] = 0.0
+	m.estado.indicadores["fiscal"] = 0.1
 	_check(String(im.decidir(1).get("razon", "")) == "fiscal_insuficiente" and bool(im.prever(0)["puede"]), "sin caja se puede esperar")
 	m.estado.internos_actual = 9
 	_check(String(m.acelerar_proyecto(0).get("razon", "")) == "obra_detenida" and m.estado.internos_actual == 9, "una obra detenida no se acelera ni se cobra")
@@ -339,7 +339,7 @@ func _mano(m: MotorTurno, p: PanelImprevisto, id: String) -> void:
 		_check(p._detalle.text == p._nota(x) and c.elegida, "%s/%d explica la carta tocada" % [id, k])
 		_check(p._detalle.text.contains(Idioma.t("La obra se detiene %s.") % Tema.cuantos(sem, "semana", "semanas") if sem > 0 else Idioma.t("La obra sigue de inmediato.")), "%s/%d: el detalle dice las semanas (%s)" % [id, k, p._detalle.text])
 		_check(c.mouse_filter == Control.MOUSE_FILTER_PASS and c._boton.mouse_filter == Control.MOUSE_FILTER_PASS, "deslizar sobre la carta mueve la hoja")
-	m.estado.indicadores["fiscal"] = 0.0
+	m.estado.indicadores["fiscal"] = 0.1
 	p._elegir(0)
 	for k in range(3):
 		var x := m.mod.imprevistos.prever(k)
