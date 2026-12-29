@@ -30,6 +30,7 @@ static func registrar(_m: MotorTurno, prop: Dictionary, prop_id: String, variant
 			"estado": "en_construccion", "dia_aprobacion": _m.estado.dia_actual})
 	if not custom.is_empty():  # con qué tipo de línea se hace: el de la variante que se modificó
 		_m.estado.lineas_jugador[-1]["base"] = String(custom["base"])
+	_m.mod.metro.al_aprobar(_m.estado.lineas_jugador[-1], variante)
 
 
 static func base_de(variante: Dictionary, custom: Dictionary) -> Dictionary:

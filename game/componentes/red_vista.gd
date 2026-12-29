@@ -14,6 +14,7 @@ const SIEMPRE := 6000.0  # con_todos: mejor muy apartado que sin nombre
 const RIO := Color("#CFE3EE")
 
 var lineas: Array = []
+var cargas: Dictionary = {}  # {id de línea: [color de cada estación abierta]}: el centro de la estación dice qué tan llena está
 var fecha: String = "2026-03-11"
 var margen := Vector2(10, 10)
 var tam_letra: int = 11
@@ -284,13 +285,19 @@ func _draw() -> void:
 	UrbanoTrazo.circulos(self, mios)
 	for par in _uniones(propias, e):
 		draw_line(par[0], par[1], Color.WHITE, 3.0 * e, true)
+	var llenas: Array = []  # el centro de cada estación abierta: qué tan llena va
+	for l in propias:
+		var cs: Array = cargas.get(String(l["id"]), [])
+		for i in range(cs.size()):
+			llenas.append([l["estaciones"][i], 3.0 * e, cs[i]])
+	UrbanoTrazo.circulos(self, llenas)
 	_escribir(rotular(c), e)
 
 
 func _mis_estaciones(l: Dictionary, e: float) -> Array:
 	var res: Array = []
 	for p in l["estaciones"]:
-		res.append_array([[p, 5.4 * e, Tema.TINTA], [p, 3.6 * e, Color.WHITE]])
+		res.append_array([[p, 5.4 * e, Tema.TINTA], [p, 4.0 * e, Color.WHITE]])
 	return res
 
 

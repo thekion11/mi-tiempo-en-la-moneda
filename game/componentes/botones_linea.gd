@@ -34,6 +34,9 @@ func _armar(mapa: EditorLinea) -> void:
 	_tipo.custom_minimum_size = Vector2(0, 46)
 	_tipo.position = Vector2(10, alto)
 	_tipo.pressed.connect(func() -> void: p._ir_a("tipo"))
+	_tipo.draw.connect(func() -> void:  # la punta hacia abajo dibujada: la letra del juego no la trae
+		var c := Vector2(_tipo.size.x - 20.0, _tipo.size.y * 0.5 + 1.0)
+		_tipo.draw_colored_polygon(PackedVector2Array([c + Vector2(-5, -3), c + Vector2(5, -3), c + Vector2(0, 4)]), _tipo.get_theme_color("font_color")))
 	add_child(_tipo)
 	_mazo = MazoLinea.new()
 	_mazo.position = Vector2(14, alto - 2.0)
@@ -94,7 +97,7 @@ func pintar() -> void:
 	_mazo.pintar(p.presenta.mazo, _desde)
 	_desde = Vector2.INF
 	_tipo.visible = traza
-	_tipo.text = "  %s ▾  " % (CartasDeLinea.corto(p.modo) if p.linea == "" else tr("Ampliar %s") % p.linea)
+	_tipo.text = "  %s       " % (CartasDeLinea.corto(p.modo) if p.linea == "" else tr("Ampliar %s") % p.linea)
 	var col := p.color_actual()
 	for e in ["normal", "hover", "pressed"]:
 		_tipo.add_theme_stylebox_override(e, Tema.caja(col if e == "normal" else col.lightened(0.12), 23, Color.WHITE, 2))
