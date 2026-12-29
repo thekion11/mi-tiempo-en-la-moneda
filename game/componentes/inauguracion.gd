@@ -76,11 +76,13 @@ static func crear(p_motor: MotorTurno, p_obra: Dictionary, p_indice: int = 0, p_
 static func detalles(p_motor: MotorTurno, o: Dictionary) -> Array[String]:
 	## Lo que deja la obra, en frases cortas: aprobación, promesa de campaña cumplida y línea de Metro que abre.
 	var res: Array[String] = []
+	var parte := float(o.get("tramo_fraccion", 0.0))  # con primer tramo, cada ceremonia celebra solo lo que llegó ese día
+	parte = parte if bool(o.get("primer_tramo", false)) else 1.0 - parte
 	var ap := 0.0
 	var regional := false
 	for ef in o.get("efectos_final", []):
 		if String(ef.get("ind", "")) == "aprobacion":
-			ap += float(ef["delta"])
+			ap += float(ef["delta"]) * parte
 			regional = regional or String(ef.get("alcance", "")) == "regional"
 	if not is_zero_approx(ap) and String(o["region"]) == "" and regional:  # 27-dic: sin región, un efecto regional cae en una región que elige la simulación al inaugurar, no en todo el país
 		res.append(Idioma.t("Aprobación %s") % Tema.dec_signo(ap))
@@ -123,16 +125,16 @@ func _ready() -> void:
 	col.add_child(tit)
 	if bautizo != "":
 		col.add_child(Tema.etiqueta(NombreCompuesto.de_obra(obra, motor.estado.lineas_jugador), 14, Tema.CREMA))
-	var semanas := ceili(float(obra.get("dias_totales", 0)) / maxf(1.0, float(motor.estado.dias_por_turno)))
+	var semanas := ObrasVista.semanas_de_obra(motor, obra)
 	var ret := int(obra.get("retrasos", 0))
 	var sin_region := String(obra.get("region", "")) == ""  # repaso 29-dic: sin región no se nombra un lugar (un efecto regional cae en una sola región)
 	var donde := NombreRegion.de_id(motor.regiones.catalogo, String(obra.get("region", "")), false)
-	var dur := Idioma.t("%s de obra") % Tema.cuantos(semanas + ret, "semana", "semanas")
+	var dur := Idioma.t("%s de obra") % Tema.cuantos(semanas, "semana", "semanas")
 	var sub := ""
 	if bool(obra.get("sin_duracion", false)):
 		sub = "" if sin_region else donde
 	else:
-		sub = dur.left(1).to_upper() + dur.substr(1) if sin_region else Idioma.t("%s · %s de obra") % [donde, Tema.cuantos(semanas + ret, "semana", "semanas")]
+		sub = dur.left(1).to_upper() + dur.substr(1) if sin_region else Idioma.t("%s · %s de obra") % [donde, Tema.cuantos(semanas, "semana", "semanas")]
 	if ret > 0:
 		sub += Idioma.t(" (%s)") % Tema.cuantos(ret, "semana de retraso", "semanas de retraso")
 	if sub != "":

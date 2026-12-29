@@ -47,6 +47,7 @@
 - `caben(a: Dictionary, cap_hora: float) -> void` — Viajes al día según cuánta gente cabe en la hora punta: con más demanda que cupo, el resto se queda abajo.
 - `rechazo(expro: int) -> String` — Cuánto se oponen los vecinos a esas expropiaciones.
 - `sube_cerro(a: Dictionary) -> bool` — ¿Pasa por arriba de un cerro un tipo que va en la superficie, o deja ahí una estación (desde donde otra línea o una ampliación seguiría)?
+- `a_quien(ps: PackedVector2Array, modo: String, cubre: PackedFloat32Array) -> Dictionary` — A quién le sirve, para pintarlo en el mapa: {celda: Vector2(habitantes sin otra estación cerca, habitantes que ya tenían)}.
 - `comuna_en(q: Vector2) -> int` — Índice de la comuna de ese punto en geo › comunas; -1 fuera de todas.
 - `tramo_de(pts: PackedVector2Array, est: PackedVector2Array, p: Vector2) -> int` — Entre qué estaciones seguidas queda un punto del recorrido: 0 es entre la primera y la segunda.
 - `atrae(p: Vector2, radio: float, cubre: PackedFloat32Array) -> float` — Viajes al día que saldrían de una estación ahí, contando solo a quien no tiene otra cerca.
@@ -1396,7 +1397,7 @@
 - `estaciones_de(trazado: Array) -> Array[String]` — Ajusta (snap) los vértices de un trazado precalculado a los nodos más cercanos, sin repetir consecutivos.
 - `estaciones_validas(estaciones: Array) -> bool` — true si las estaciones existen en el grafo, son consecutivas distintas y su número está en el rango permitido.
 - `variante_modificada(base: Dictionary, estaciones: Array, ritmo: float, cobertura: float) -> Dictionary` — Variante propia: métricas de la base escaladas por la razón entre el trazado nuevo y el de la base (mismo modo constructivo).
-- `advertencias(v: Dictionary, prop: Dictionary) -> Array[String]` — Corrector de Realismo del trazado: nunca un "no" seco; propone por tramos o ceder plazo.
+- `advertencias(v: Dictionary, prop: Dictionary, traducir := func(x: String) -> String` — Corrector de Realismo del trazado: nunca un "no" seco; propone lo que alcanza a pagarse o ceder plazo. `traducir`: cada frase antes de llenarla.
 
 ## `HabilidadMaestria` (`sim/habilidad_maestria.gd`)
 
@@ -1557,6 +1558,8 @@
 - `static pendiente(nom: Nombramientos) -> Dictionary` — El evento que espera tu respuesta ({} si no hay).
 - `static semana(m: MotorTurno, nom: Nombramientos, sg: int) -> void` — Los eventos fijos de esta semana del mandato (uno a la vez) y el que venció sin respuesta.
 - `static al_iniciar_obra(m: MotorTurno, nom: Nombramientos, carta: Dictionary, region: String) -> void` — Lo llama Nombramientos.al_dictar al jugar una carta con obra: un reclamo ante el Tribunal Ambiental, a veces (con tope por gobierno).
+- `static al_aprobar_linea(m: MotorTurno, nom: Nombramientos, obra: Dictionary) -> void` — Lo mismo para una línea del Comité o trazada a mano (Metro, tren, corredor), que no nace de una carta.
+- `static espera_fallo(nom: Nombramientos) -> bool` — ¿Hay un fallo del Tribunal Ambiental por llegar?
 - `static evento_pendiente(m: MotorTurno, nom: Nombramientos) -> Dictionary` — El evento que espera tu respuesta, armado para la pestaña de instituciones ({} si no hay).
 - `static verificar(nom: Nombramientos, m: MotorTurno, evento_id: String, idx: int) -> Dictionary` — ¿Se puede responder ese evento con esa opción? {ok} o {ok:false, razon}.
 - `static decidir(m: MotorTurno, nom: Nombramientos, idx: int) -> Dictionary` — Tu respuesta (ya verificada y registrada por NombramientosSenado.actuar).
@@ -1607,6 +1610,7 @@
 - `static base_de(variante: Dictionary, custom: Dictionary) -> Dictionary` — La variante contra la que se mide un trazado propio. En las partidas de antes del 29-dic-2026, con las estaciones que tenía entonces
 - `static limpiar_nombre(texto: String, maximo: int) -> String` — Nombre elegido por el jugador: sin saltos ni caracteres de control, espacios colapsados y con largo máximo.
 - `static nombres_limpios(nombres: Dictionary) -> Dictionary` — Nombres de la línea y sus estaciones, limpios y con largo máximo.
+- `static parte_que_alcanza(prop: Dictionary, variante: Dictionary, leyes: Dictionary) -> float` — Qué parte de una variante del Comité alcanza a pagar la caja (0 a 1): por ella se multiplican su plazo y sus efectos.
 
 ## `LineasLibres` (`sim/lineas_libres.gd`)
 
@@ -2262,6 +2266,7 @@
 - `configurar(p_leyes: Dictionary, p_rng: RandomNumberGenerator, p_regiones: Regiones) -> void` — Enlaza leyes, azar y regiones para las obras.
 - `static fase_de(obra: Dictionary) -> int` — Fase de la obra (1 a 5) según sus días avanzados sobre los totales.
 - `iniciar(estado: EstadoSimulacion, nombre: String, dias_totales: int, region: String, carta_id: String, efectos_final: Array, extra: Dictionary = {}) -> Dictionary` — Abre una obra en curso con sus días y efectos finales; devuelve la obra creada.
+- `por_tramos(estado: EstadoSimulacion) -> Array` — Las propuestas que abren un primer tramo. Las de `desde_version` no, en una partida empezada antes de esa versión (ReglasGuardado).
 - `ajuste_gobernador(estado: EstadoSimulacion, region: String) -> float` — Puntos de riesgo de ejecución que el gobernador de la región suma o resta a las obras de esa región tras las elecciones de mitad de mandato del periodo en curso (V3).
 - `prob_retraso(estado: EstadoSimulacion, region: String) -> float` — Probabilidad de que una obra de esa región se retrase esta semana: riesgo nacional más el ajuste de su gobernador.
 - `avanzar(estado: EstadoSimulacion, dias: int, aplicar_efecto: Callable, marcar_cumplida: Callable) -> Array[Dictionary]` — Avanza todas las obras los días dados; devuelve las terminadas y aplica sus efectos.
@@ -2588,6 +2593,7 @@
 - `activo() -> bool` — ¿La quina corre en esta partida? (sección activa, con Congreso y desde anio_minimo)
 - `es_quina(cid: String) -> bool` — ¿Este cargo se nombra por quina en esta partida?
 - `leer() -> Dictionary` — Estado sin crearlo (solo lectura).
+- `ciclo() -> int` — El periodo en curso de la partida (cambia al empezar otro gobierno, la oposición o una campaña).
 - `st() -> Dictionary` — Estado, creado al primer uso.
 - `azar(clave: String) -> float` — Sorteo determinista 0..1 de la semilla y una clave (no toca el azar de la partida).
 - `rng(clave: String) -> RandomNumberGenerator` — Generador propio sembrado con una clave (la votación del Senado).
@@ -2940,6 +2946,12 @@
 - `static aviso_espera(motor: MotorTurno, carta_id: String) -> String` — «Puedes volver a presentarla en N semanas» para una ley rechazada que todavía espera; vacío si no espera.
 - `static presidentes(motor: MotorTurno) -> Dictionary` — Presidencias ficticias (#100) de la Cámara y del Senado, fijas por partida y gobierno: {camara, senado} ('' si no hay lista).
 
+## `ReglasGuardado` (`sim/reglas_guardado.gd`)
+
+- `static rige(e: EstadoSimulacion, version: int) -> bool` — ¿Vale en esta partida lo que cambió en esa versión?
+- `static marcar(partido: Dictionary, version: int) -> Dictionary` — El partido de un guardado, con la marca si viene de antes (una copia; el mismo si no hace falta).
+- `static catalogo(m: MotorTurno) -> void` — En una partida de antes, las propuestas del Comité con sus estaciones de entonces (`estaciones_antes`), para el panel y para la obra: el
+
 ## `ReglasVigentes` (`sim/reglas_vigentes.gd`)
 
 - `invalidar() -> void` — Los nodos comprados o las tecnologías completas cambiaron en su lugar: la próxima consulta vuelve a comparar las fuentes.
@@ -2992,6 +3004,14 @@
 ## `ResumenEstado` (`sim/resumen_estado.gd`)
 
 - `static de(e: EstadoSimulacion) -> Dictionary` — Diccionario resumen de un estado para informes y la interfaz.
+
+## `RetoLinea` (`sim/reto_linea.gd`)
+
+- `static centros(a: AnalisisLinea) -> Array` — Las comunas del plano, por nombre: [{i, n, hab, p: centro de su población en el plano 0..1}…].
+- `static de_semana(clave: String, l: LineasLibres) -> Dictionary` — El reto de esa semana: {clave, a, b: comunas, tope: US$ millones, regla: {id, nombre, modos}, meta: viajes al día de la mejor línea simple}.
+- `avanzar() -> bool` — Prueba una línea simple más; true si el reto ya está listo. Así la pantalla lo prepara de a poco, sin detenerse.
+- `static revisar(l: LineasLibres, r: Dictionary, est: PackedVector2Array, estudio: Dictionary) -> Dictionary` — ¿Cumple el reto? {ok, razon («reto_sale» y «reto_llega», con la comuna que falta; «reto_tipo»; «reto_caro», con cuánto se pasa), …}.
+- `static estrellas(l: LineasLibres, r: Dictionary, viajes: float) -> int` — De una a tres: cumplir el reto, igualar a la línea simple y superarla con holgura.
 
 ## `RitmoEventos` (`sim/ritmo_eventos.gd`)
 

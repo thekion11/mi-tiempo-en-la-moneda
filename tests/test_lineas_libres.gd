@@ -111,7 +111,9 @@ func _repaso(m: MotorTurno, est: PackedVector2Array, nota: float) -> void:
 	var dice := int(TextosLinea.obra(m, v2["estudio"])["semanas"])
 	_check(bool(l.aprobar(v2["plan"])["ok"]), "se aprueba para medir su plazo")
 	var suma := 0
-	for k in range(20):  # la misma obra con 20 suertes distintas: el promedio es lo que se prometió
+	var riesgo := float(m.estado.indicadores["riesgo_ejecucion"])
+	for k in range(20):  # la misma obra con 20 suertes distintas: el promedio es lo que se prometió. El riesgo baja cada semana, como en MotorTurno
+		m.estado.indicadores["riesgo_ejecucion"] = riesgo
 		var o: Dictionary = m.estado.obras_en_curso[m.estado.obras_en_curso.size() - 1].duplicate()
 		var rng := RandomNumberGenerator.new()
 		rng.seed = k
@@ -119,6 +121,8 @@ func _repaso(m: MotorTurno, est: PackedVector2Array, nota: float) -> void:
 			suma += 1
 			if rng.randf() >= ObrasVista.prob_semana(m, o):
 				o["dias_avanzados"] = int(o["dias_avanzados"]) + roundi(7.0 * float(m.obras.leyes["obras"]["ritmo"]))
+			m.estado.indicadores["riesgo_ejecucion"] = maxf(0.0, float(m.estado.indicadores["riesgo_ejecucion"]) - float(m.catalogo_leyes["dinamica"]["riesgo_regen_semanal"]))
+	m.estado.indicadores["riesgo_ejecucion"] = riesgo
 	_check(absf(suma / 20.0 - dice) <= 0.06 * dice, "el plazo prometido es el que se cumple (%d semanas; en promedio %.1f)" % [dice, suma / 20.0])
 	var chicas := EstadoSimulacion.new()
 	chicas.lineas_jugador.append({"id": "P1", "libre": true})

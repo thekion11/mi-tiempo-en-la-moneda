@@ -104,7 +104,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	for i in range(est.obras_en_curso.size()):
 		var o: Dictionary = est.obras_en_curso[i]
 		var vo := FilasUI.col(4)
-		vo.add_child(Tema.etiqueta(Idioma.t("%s · fase %d de 5 · %d %%") % [Idioma.t(String(o["nombre"])), MotorObras.fase_de(o), roundi(100.0 * float(o["dias_avanzados"]) / float(o["dias_totales"]))], 12, Tema.TEXTO))
+		vo.add_child(Tema.etiqueta(Idioma.t("%s · fase %d de 5 · %d %%") % [NombreCompuesto.de_obra(o, motor.estado.lineas_jugador), MotorObras.fase_de(o), roundi(100.0 * float(o["dias_avanzados"]) / float(o["dias_totales"]))], 12, Tema.TEXTO))
 		if int(o.get("pausa", 0)) > 0:
 			vo.add_child(Tema.etiqueta(ObrasLista.detenida(motor, o) + ".", 12, Tema.ORO, false, 600))
 			col.add_child(FilasUI.tarjeta(vo))
