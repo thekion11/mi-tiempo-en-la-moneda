@@ -424,7 +424,7 @@
   {
    "id": "cm_alcaldesa",
    "titulo": "La alcaldesa de otro sector",
-   "descripcion": "La alcaldesa de una comuna de {region}, de otro sector, te ofrece recorrer juntas una obra. Tu comando duda.",
+   "descripcion": "La alcaldesa de una comuna de {region}, de otro sector, te ofrece recorrer una obra con ella. Tu comando duda.",
    "region": true,
    "ronda": 1,
    "opciones": [
@@ -439,7 +439,7 @@
      "huella_region": 1.2
     },
     {
-     "texto": "Ir, pero sin foto juntas",
+     "texto": "Ir, pero sin foto con ella",
      "efectos": [],
      "huella_region": 0.4
     },
@@ -813,8 +813,8 @@
   },
   {
    "id": "cm_encuesta_mala",
-   "titulo": "Una encuesta te pone tercero",
-   "descripcion": "Una encuesta poco conocida te pone tercero. Los diarios la destacan y tu comando se pone nervioso.",
+   "titulo": "Una encuesta te deja en tercer lugar",
+   "descripcion": "Una encuesta poco conocida te deja en tercer lugar. Los diarios la destacan y tu comando se pone nervioso.",
    "region": false,
    "ronda": 1,
    "opciones": [
@@ -911,7 +911,7 @@
    "ronda": 1,
    "opciones": [
     {
-     "texto": "Agradecer y hacer un video juntas",
+     "texto": "Agradecer y grabar un video con ella",
      "efectos": [],
      "huella": 0.7,
      "riesgo": 0.4,
@@ -1141,7 +1141,7 @@
    "ronda": 1,
    "opciones": [
     {
-     "texto": "Mostrar que fuiste primero",
+     "texto": "Mostrar que la propusiste antes",
      "efectos": [],
      "huella": 0.3
     },

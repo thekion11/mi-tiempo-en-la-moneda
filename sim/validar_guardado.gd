@@ -3,7 +3,7 @@ extends RefCounted
 ## Validación estructural previa a reproducir un guardado por eventos (GDScript no captura errores en ejecución): semilla, partido y entradas con las claves y tipos
 ## que usa Partida.reproducir. La tabla ENTRADAS documenta además el formato del guardado. Un guardado que no pasa se descarta antes de tocar el motor.
 
-const VERSION := 21  # última subida: 21, unión de r14 y main (22-dic-2026): 20 lo usaron dos ramas a la vez (entrada «listas» de R12 y escenario del editor §FD), la unión sube a 21 y lee ambas; 20, entrada «listas» (plan recomendado y listas delegadas, R12) o escenario del editor en partido.escenario (§FD); 19, entrada «reingresar» (versión reducida de una ley rechazada, §EW); 18, marca «semana_partido» del partido y entrada partido_org «cargo» (§ER); 17, entrada «ext» mundo/destino (§EE); 16: entrada «ext» del módulo «remocion» (§EG); 15: partido estructurado. versión del formato del guardado: subirla al cambiar claves del archivo o de las entradas (tests/test_formato_guardado.gd lo exige)
+const VERSION := 22  # última subida: 22 (29-dic-2026), marca «reglas» del partido: una partida de antes sigue con sus reglas (ReglasGuardado); 21, unión de r14 y main (22-dic-2026): 20 lo usaron dos ramas a la vez (entrada «listas» de R12 y escenario del editor §FD), la unión sube a 21 y lee ambas; 20, entrada «listas» (plan recomendado y listas delegadas, R12) o escenario del editor en partido.escenario (§FD); 19, entrada «reingresar» (versión reducida de una ley rechazada, §EW); 18, marca «semana_partido» del partido y entrada partido_org «cargo» (§ER); 17, entrada «ext» mundo/destino (§EE); 16: entrada «ext» del módulo «remocion» (§EG); 15: partido estructurado. versión del formato del guardado: subirla al cambiar claves del archivo o de las entradas (tests/test_formato_guardado.gd lo exige)
 const VERSION_SEMANA_PARTIDO := 18  # primera versión con la semana del partido (§ER): antes la marca se descarta al cargar
 const VERSION_ETAPA_PREVIA := 13  # primera versión con etapa previa (§DZ); si otra rama sube VERSION antes, se reajusta solo este número
 const INDICADORES := ["aprobacion", "capital", "cohesion", "fiscal", "riesgo_ejecucion", "viviendas_anio"]
@@ -45,6 +45,8 @@ static func partido_valido(p: Variant) -> bool:
 	for k in ["previa", "semana_partido"]:
 		if p.has(k) and not (p[k] is bool):
 			return false
+	if p.has("reglas") and (not _es(p["reglas"], I) or int(p["reglas"]) < 1):
+		return false
 	if p.has("escanos_propios") and (not _numero(p["escanos_propios"]) or float(p["escanos_propios"]) < 0.0):
 		return false
 	for k in ["region_bastion", "partido_base", "dificultad", "simbolo", "lema", "base_social"]:

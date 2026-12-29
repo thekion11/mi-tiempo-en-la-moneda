@@ -9,7 +9,7 @@ extends RefCounted
 ## deuteranopía, protanopía y tritanopía (Machado 2009); el verde queda a 0,33 de la L5. Hay 5 propuestas en el Comité: sobran
 ## colores. Son la única excepción de diseño a la paleta congelada (tests/test_paleta.gd): con solo tonos de la paleta la
 ## distancia a las líneas del Metro baja a 0,079 (0,049 con daltonismo), y el dueño pidió que se distingan «sí o sí».
-const COLORES_JUGADOR: Array[Color] = [Color("#D24BC9"), Color("#00D681"), Color("#1F4BFF"), Color("#B8AD14"), Color("#B8146B"), Color("#5F00CC")]
+static var COLORES_JUGADOR: Array = ColoresLinea.LISTA  # la lista completa vive en el motor (FichaLinea.COLORES): 24, con estos seis primero
 
 ## Comunas del Gran Santiago dentro del mapa: centros aproximados, puestos a mano, solo para rotular (no son límites).
 const COMUNAS := [
@@ -27,4 +27,4 @@ const SIGUE_FUERA := {"prop_tren_valparaiso": "Se ve el tramo en Santiago; la v�
 
 static func color_de(indice: int) -> Color:
 	## Color de la línea número `indice` del jugador, de la lista de tonos distintos de las líneas existentes.
-	return COLORES_JUGADOR[indice % COLORES_JUGADOR.size()]
+	return ColoresLinea.de("P%d" % (indice + 1))

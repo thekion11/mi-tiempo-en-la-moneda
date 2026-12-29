@@ -155,7 +155,7 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 124. [S] Islas: Rapa Nui y Juan Fernández como recuadros (verificar si `data/geo` las incluye). **PENDIENTE: verificar `data/geo`; posible cambio de datos.** **HECHO (12-dic-2026, §FB): Rapa Nui y Juan Fernández en recuadros en Nación › Chile y en horizontal; en el mapa del teléfono no caben.**
 125. [S] Territorio Chileno Antártico como recuadro (verificar los datos y la nota de reclamación). **DECISIÓN DEL DUEÑO: rótulo de la reclamación antártica.**
 126. [S] Leyenda de colores de aprobación accesible desde el mapa (hoy `leyenda = false` en `cuerpo_dia.gd`). **DECISIÓN DEL DUEÑO: `leyenda = false` es a propósito (el riel ya muestra porcentaje y color, `cuerpo_dia.gd`).**
-127. [S] Selector de capa: aprobación, obras, alcaldías, gobernadores. **DECISIÓN DEL DUEÑO: selector de capas nuevo.**
+127. [S] Selector de capa: aprobación, obras, alcaldías, gobernadores. **DECISIÓN DEL DUEÑO: selector de capas nuevo.** **HECHO (29-dic-2026): botón de capas en el riel del mapa, `game/componentes/selector_capas.gd`.**
 128. [S] Íconos de obra según el tipo (tren, hospital, escuela). **PENDIENTE: íconos nuevos por tipo de obra.** **HECHO (12-dic-2026, §FB): íconos de obra por tipo (tren, hospital, escuela…).**
 129. [V] Barcos ya en `mapa_decor.gd`: agregar puertos reales (Valparaíso, San Antonio, Antofagasta, Iquique, Talcahuano). **HECHO (lista de bots, Bloque 1: puertos reales en `mapa_decor.gd`, con fuente; verificado el 8-dic-2026).**
 130. [S] Nieve en la cordillera en invierno (junio–agosto). **PENDIENTE: decoración estacional en `mapa_decor.gd`, sin verificar.** **HECHO (12-dic-2026, §FB): nieve en la cordillera de junio a agosto.**

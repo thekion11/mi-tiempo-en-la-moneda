@@ -11,6 +11,7 @@ extends RefCounted
 
 const MODULO := "estaciones"
 const _NADA := {}
+const _SIN := []
 
 var _ref: WeakRef
 
@@ -46,10 +47,10 @@ func de_estacion(lin: String, i: int) -> Dictionary:
 	## algo en ella o "", marca_texto (sin traducir)}. {} si no existe.
 	var _m: MotorTurno = _ref.get_ref()
 	var ln := _linea(lin)
-	if ln.is_empty() or i < 0 or i >= (ln["estaciones"] as Array).size():
+	if ln.is_empty() or not indices(lin).has(i):
 		return {}
 	var x := elegido(lin, i)
-	var res := {"i": i, "nombre": String((ln["nombres_estaciones"] as Array)[i]), "abierta": _abiertas(lin) > i,
+	var res := {"i": i, "nombre": ImprevistosObra.nombre_estacion(ln, i), "abierta": abierta(lin, i),
 			"mural": String(x.get("m", "")), "comercio": String(x.get("c", "")), "acceso": String(x.get("a", "")), "marca": "", "marca_texto": ""}
 	for q in _m.mod.imprevistos.de_linea(lin)["marcas"]:
 		if int(q["est"]) == i:
@@ -61,9 +62,27 @@ func de_estacion(lin: String, i: int) -> Dictionary:
 func de_linea(lin: String) -> Array[Dictionary]:
 	## de_estacion() de cada estación de la línea, en orden.
 	var res: Array[Dictionary] = []
-	for i in range((_linea(lin).get("estaciones", []) as Array).size()):
+	for i in indices(lin):
 		res.append(de_estacion(lin, i))
 	return res
+
+
+func indices(lin: String) -> Array[int]:
+	## Números de sus estaciones, de una punta a la otra, con las de una ampliación en obras: siguen después de la última o, si crece por el
+	## inicio, van en negativo (como en ImprevistosObra.nombre_estacion).
+	var ln := _linea(lin)
+	var n := (ln.get("estaciones", _SIN) as Array).size()
+	var res: Array[int] = []
+	res.assign(range(n))
+	for am in ln.get("ampliaciones", _SIN):
+		var k := (am["estaciones"] as Array).size()
+		res.assign(range(-k, n) if String(am["desde"]) == "ini" else range(n + k))
+	return res
+
+
+func abierta(lin: String, i: int) -> bool:
+	## ¿Ya funciona esa estación?
+	return i >= 0 and _abiertas(lin) > i
 
 
 func _abiertas(lin: String) -> int:
@@ -99,6 +118,25 @@ func aporta(lin: String) -> Dictionary:
 
 
 # ---------------------------------------------------------------- semana
+static func correr(e: EstadoSimulacion, lin: String, suma: int) -> void:
+	## Se agregaron `suma` estaciones antes de la primera: lo elegido en cada una sigue en la suya.
+	var s: Dictionary = e.extra.get(MODULO, _NADA).get(lin, _NADA)
+	if s.is_empty():
+		return
+	for i in s["e"]:  # las que se prepararon durante la obra se celebran al abrir
+		if int(i) < 0:
+			s["nuevas"] = suma
+	for k in ["e", "g"]:
+		var nuevo := {}
+		for i in s.get(k, _NADA):
+			var partes := String(i).split(":")
+			partes[0] = str(int(partes[0]) + suma)
+			nuevo[":".join(partes)] = s[k][i]
+		if s.has(k):
+			s[k] = nuevo
+	s["ab"] = int(s["ab"]) + suma
+
+
 func amanecer() -> void:
 	## Cada semana de gobierno: la región celebra las estaciones con identidad que acaban de abrir.
 	var _m: MotorTurno = _ref.get_ref()
@@ -108,6 +146,10 @@ func amanecer() -> void:
 	for lin in todo:
 		var s: Dictionary = todo[lin]
 		var n := _abiertas(String(lin))
+		if s.has("nuevas"):
+			var hasta := int(s["nuevas"])
+			s.erase("nuevas")
+			_celebrar(_m, String(lin), _suma(String(lin), "ap", 0, hasta) / float(n))
 		if n <= int(s["ab"]):
 			continue
 		var ap := _suma(String(lin), "ap", int(s["ab"]), n) / float(maxi(1, (_linea(String(lin))["estaciones"] as Array).size()))
@@ -147,7 +189,7 @@ func pierde_al_anio(lin: String, i: int, parte: String, id: String) -> Dictionar
 func faltan(lin: String, parte: String) -> Array[int]:
 	## Estaciones de esa línea que todavía no tienen esa parte.
 	var res: Array[int] = []
-	for i in range((_linea(lin).get("estaciones", []) as Array).size()):
+	for i in indices(lin):
 		if not elegido(lin, i).has(parte):
 			res.append(i)
 	return res
@@ -171,14 +213,15 @@ func prever(donde: String, que: String) -> Dictionary:
 	var res := {"puede": false, "razon": "opcion_invalida", "caja": 0.0, "ap": 0.0, "ahora": 0.0, "pierde": 0.0, "estaciones": [], "abiertas": 0}
 	if op.is_empty() or ln.is_empty() or _m.estado.etapa != "gobierno" or not bool(cfg()["reglas"]["activo"]):
 		return res
-	var n := (ln["estaciones"] as Array).size()
-	if p.size() > 1 and (p.size() > 2 or p[1].length() > 2 or str(p[1].to_int()) != p[1] or int(p[1]) < 0 or int(p[1]) >= n or String(elegido(p[0], int(p[1])).get(q[0], "")) == q[1]):
+	var todas := indices(p[0])
+	if p.size() > 1 and (p.size() > 2 or p[1].length() > 3 or str(p[1].to_int()) != p[1] or not todas.has(int(p[1])) or String(elegido(p[0], int(p[1])).get(q[0], "")) == q[1]):
 		return res
 	var cuales: Array[int] = faltan(p[0], q[0]) if p.size() == 1 else ([int(p[1])] as Array[int])
 	var abiertas := _abiertas(p[0])
 	var tarde: Dictionary = cfg()["reglas"]["ya_abierta"]
 	for i in cuales:
-		var ya := i < abiertas
+		var ya := i >= 0 and i < abiertas
+		var n := (ln["estaciones"] as Array).size() if ya else todas.size()  # entre cuántas se reparte el día que se celebra
 		res["abiertas"] += 1 if ya else 0
 		res["caja"] += float(op["caja"]) * (float(tarde["caja"]) if ya else 1.0)
 		if not ya:
@@ -223,7 +266,7 @@ func _aplicar(donde: String, que: String, p: Dictionary) -> void:
 	var s: Dictionary = _m.estado.extra[MODULO][lin]
 	var ahora := 0.0
 	for i: int in p["estaciones"]:
-		if i < int(s["ab"]):  # ya funciona: se celebra ahora, y menos
+		if i >= 0 and i < int(s["ab"]):  # ya funciona: se celebra ahora, y menos
 			var antes := _celebrado(lin, i, parte)
 			ahora += maxf(0.0, float(opcion(parte, que.get_slice(":", 1))["ap"]) - antes)
 			if antes > float(opcion(parte, que.get_slice(":", 1))["ap"]):  # baja: se recuerda, para no celebrar de nuevo si vuelve

@@ -5736,7 +5736,7 @@
     "hora_etiqueta": "09:00",
     "peso_sorteo": 1.0,
     "titulo": "Entrevista a fondo sobre tu rol de oposición",
-    "descripcion": "Te preguntan si eres constructivo u obstruccionista.",
+    "descripcion": "Te preguntan si tu oposición será constructiva u obstruccionista.",
     "votacion": null,
     "efectos_base": [],
     "etapa": "oposicion",
@@ -5983,7 +5983,7 @@
     "dia_objetivo": 154,
     "hora_etiqueta": "09:00",
     "peso_sorteo": 1.0,
-    "titulo": "Una encuesta te muestra estancado",
+    "titulo": "Una encuesta muestra tu liderazgo estancado",
     "descripcion": "Los medios hablan de tu liderazgo.",
     "votacion": null,
     "efectos_base": [],
@@ -7999,7 +7999,7 @@
     "hora_etiqueta": "09:00",
     "peso_sorteo": 0.4,
     "titulo": "Tus aliados piden definir la candidatura única",
-    "descripcion": "Los partidos de oposición exigen un solo candidato.",
+    "descripcion": "Los partidos de oposición exigen una sola candidatura.",
     "votacion": null,
     "efectos_base": [],
     "etapa": "oposicion",
@@ -8007,7 +8007,7 @@
     "familia": "partido",
     "opciones": [
       {
-        "texto": "Proponerte como candidato",
+        "texto": "Proponer tu candidatura",
         "efectos": [
           {
             "ind": "cohesion",

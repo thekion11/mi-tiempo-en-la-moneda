@@ -76,7 +76,7 @@ static func _modos(c: VBoxContainer, capa: Control, esc: Dictionary, modos: Dict
 	var filas: Array = []
 	if not jc.is_empty():
 		var nom := String(jc.get("nombre", ""))
-		filas.append([EpocaModos.JUGAR_COMO, Idioma.t("Jugar como %s") % nom if nom != "" else Idioma.t("Jugar como el gobernante de la época"),
+		filas.append([EpocaModos.JUGAR_COMO, Idioma.t("Jugar como %s") % nom if nom != "" else Idioma.t("Jugar en el papel de quien gobernaba"),
 			(Idioma.t("Empiezas en la primera semana de su gobierno, en su partido (%s). Sus decisiones ahora son tuyas: puedes cambiar la historia.") if nom != ""
 			else Idioma.t("Empiezas en la primera semana de ese gobierno, en su partido (%s), con tu propio nombre: el juego solo nombra a personas fallecidas hace al menos 5 años.")) % AvisoTextos.sin_parentesis(Idioma.t(String(jc.get("partido_nombre", ""))))])
 	if not en.is_empty():
@@ -105,7 +105,7 @@ static func _modos(c: VBoxContainer, capa: Control, esc: Dictionary, modos: Dict
 			capa.queue_free()
 			al_elegir.call(copia)))
 		c.add_child(bf)
-		c.add_child(Tema.etiqueta("Un candidato, ministro, parlamentario, alcalde o dirigente de ese tiempo, desde la campaña.", 11, Tema.TEXTO_SUAVE))
+		c.add_child(Tema.etiqueta("Alguien de ese tiempo con candidatura, ministerio, escaño, alcaldía o cargo en su partido, desde la campaña.", 11, Tema.TEXTO_SUAVE))
 	c.add_child(Tema.etiqueta("Juego libre", 13, Tema.ORO, true))
 
 
