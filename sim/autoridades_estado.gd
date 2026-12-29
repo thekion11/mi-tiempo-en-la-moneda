@@ -11,6 +11,7 @@ extends RefCounted
 
 var _ref: WeakRef
 const _NADA := {}
+const _VACIA: Array = []
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -37,6 +38,56 @@ func jefe_de(institucion: String) -> Dictionary:
 		if String(p.get("institucion", "")) == institucion:
 			return p
 	return {}
+
+
+func vestir(r: Dictionary) -> void:
+	## Evento de agenda ya armado (AgendasElenco.disparar): si nombraste a otra persona al frente de la institución del jefe
+	## (autoridades_estado › voz_nombrado), lo firma ella: cara, nombre y cargo en `personaje`, título, descripción y su frase en `linea`.
+	var t := _titular(r["personaje"])
+	if t.is_empty():
+		return
+	var pj: Dictionary = r["personaje"]
+	r["titulo"] = titulo(r)
+	r["descripcion"] = String(t["rol"]) + String(r["descripcion"]).trim_prefix(String(pj["rol"]))
+	r["personaje"] = t
+	r["linea"] = String(t["frase"])
+
+
+func titulo(evt: Dictionary) -> String:
+	## Título del evento de agenda con el nombre de quien hoy encabeza la institución (el del catálogo si sigue el del elenco). Lo usa
+	## también «¿Por qué pasó esto?» al decidir (MotorEventos.decidir), así la causa nombra a quien firmó el evento.
+	var t := _titular(evt.get("personaje", _NADA)) if evt.get("personaje") is Dictionary else _NADA
+	if t.is_empty():
+		return String(evt.get("titulo", evt.get("id", "")))
+	return String(evt["titulo"]).replace(AgendasElenco.nombre_corto(String(evt["personaje"]["nombre"])), AgendasElenco.nombre_corto(String(t["nombre"])))
+
+
+func vestir_reaccion(re: Dictionary, sit: String) -> void:
+	## La reacción tras tu respuesta (AgendasElenco.reaccion) también la dice quien nombraste, con la línea de voz_nombrado › reaccion.
+	var t := _titular({"id": re["personaje"]})
+	if not t.is_empty():
+		re.merge({"quien": t["nombre"], "cargo": t["rol"], "retrato": t["retrato"], "personaje": t["id"],
+			"texto": String(cfg()["voz_nombrado"]["reaccion"].get(sit, ""))}, true)
+
+
+func _titular(pj: Dictionary) -> Dictionary:
+	## Ficha {id, nombre, rol, grupo, retrato, frase} de quien nombraste al frente de la institución del jefe `pj`; {} si sigue el del elenco.
+	var v: Dictionary = cfg().get("voz_nombrado", _NADA)
+	var _m: MotorTurno = _ref.get_ref()
+	var inst := String(_m.mod.agendas.personaje(String(pj["id"])).get("institucion", ""))
+	if v.is_empty() or not (v["instituciones"] as Array).has(inst):
+		return _NADA
+	var cr := _m.mod.nom.cara(inst)
+	if cr.is_empty():
+		return _NADA
+	return {"id": String(cr["id"]), "nombre": String(cr["nombre"]), "rol": String(cr["cargo"]), "grupo": "instituciones",
+		"retrato": cr["retrato"], "frase": frase(cr)}
+
+
+func frase(cr: Dictionary) -> String:
+	## Lo que dice quien nombraste (Nombramientos.cara): la frase de su ficha de la quina o, por perfil, la de voz_nombrado › frases.
+	var f := String((_ref.get_ref() as MotorTurno).mod.nom.candidato(String(cr["id"])).get("frase", ""))
+	return f if f != "" else String(cfg().get("voz_nombrado", _NADA).get("frases", _NADA).get(String(cr["perfil"]), ""))
 
 
 func amanecer() -> void:
@@ -162,12 +213,12 @@ func vista() -> Array[Dictionary]:
 			"retrato": p.get("retrato", {}), "animo": animo, "relacion": float(f.get("relacion", 0.0)), "lealtad": float(f.get("lealtad", p["lealtad"])),
 			"competencia": float(f.get("competencia", p["competencia"])), "rasgo": String(f.get("rasgo", "")), "situacion": sit,
 			"linea": _m.mod.agendas.linea(id, sit, "inst:%d" % _m.eventos.semana_abs())}
-		var cr := _m.mod.nom.cara(String(fila["institucion"]))  # §IN: quien nombraste encabeza la ficha (en la Suprema, junto a su presidencia)
-		if not cr.is_empty() and String(fila["institucion"]) == "cortesuprema":
-			res.append(fila)
+		var cr := _m.mod.nom.cara(String(fila["institucion"]))  # §IN: quien nombraste encabeza la ficha si nombraste a quien la encabeza
+		if not cr.is_empty() and not (cfg().get("voz_nombrado", _NADA).get("instituciones", _VACIA) as Array).has(String(fila["institucion"])):
+			res.append(fila)  # Suprema, Banco Central, Servel, CPLT: nombraste a un ministro o consejero; quien preside sigue y va al lado
 			fila = fila.duplicate()
 		if not cr.is_empty():
-			fila.merge({"id": String(cr["id"]), "nombre": String(cr["nombre"]), "rol": String(cr["cargo"]), "retrato": cr["retrato"], "nombrado": true, "perfil": String(cr["perfil"]), "linea": ""}, true)
+			fila.merge({"id": String(cr["id"]), "nombre": String(cr["nombre"]), "rol": String(cr["cargo"]), "retrato": cr["retrato"], "nombrado": true, "perfil": String(cr["perfil"]), "linea": frase(cr)}, true)
 		res.append(fila)
 	return res
 
@@ -175,7 +226,7 @@ func vista() -> Array[Dictionary]:
 func cifras() -> Dictionary:
 	## Solo salida: la escala real del Estado que modela la partida, contada desde los datos (para la vista «Instituciones» y las
 	## pruebas): {regiones, provincias, comunas, municipios, gobernadores, delegados, delegados_provinciales, diputados, distritos,
-	## senadores, circunscripciones, jefes}. Provincias y comunas: data/regiones_voz.json (BCN); municipios: leyes.json › intermedias.
+	## senadores, circunscripciones, jefes, cargo_region, cargo_nombra}. Provincias y comunas: data/regiones_voz.json (BCN); municipios: leyes.json › intermedias.
 	var _m: MotorTurno = _ref.get_ref()
 	var regs: Dictionary = _m.mod.voz.datos.get("regiones", _NADA)
 	var prov := 0
@@ -192,4 +243,6 @@ func cifras() -> Dictionary:
 		"gobernadores": _m.mod.voz.gob.size(), "delegados": _m.mod.delegados.iniciales.size(), "delegados_provinciales": prov - regs.size(),
 		"diputados": int(_m.catalogo_leyes["hemiciclo"]["total_diputados"]), "senadores": int(_m.catalogo_leyes["hemiciclo"]["total_senadores"]),
 		"distritos": (_m.catalogo_leyes.get("distritos_electorales", _NADA).get("distritos", []) as Array).size() if bool(_m.catalogo_leyes.get("distritos_electorales", _NADA).get("activo", true)) else 0,  # apagados en un Congreso de la época
-		"circunscripciones": (ce.get("senadores_por_region", _NADA) as Dictionary).size(), "jefes": jefes().size(), "sin_congreso": _m.legal.sin_congreso()}
+		"circunscripciones": (ce.get("senadores_por_region", _NADA) as Dictionary).size(), "jefes": jefes().size(), "sin_congreso": _m.legal.sin_congreso(),
+		"cargo_region": CargoRegional.gobernador(_m.mod.voz.datos.get("textos", _NADA), false, CargoRegional.fecha(_m)),  # «Intendente de {region}» antes de 2021
+		"cargo_nombra": CargoRegional.nombra(_m.mod.voz.datos.get("textos", _NADA), CargoRegional.fecha(_m))}

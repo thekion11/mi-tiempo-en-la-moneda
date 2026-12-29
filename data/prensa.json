@@ -91,7 +91,17 @@
   "bc_ancla_rota": "el ancla fiscal",
   "bc_sube": "la tasa de interés",
   "bc_baja": "la tasa de interés",
-  "bc_consejero": "el Consejo del Banco Central"
+  "bc_consejero": "el Consejo del Banco Central",
+  "tema_seguridad": "la seguridad",
+  "tema_economia": "la economía",
+  "tema_costo_vida": "el costo de la vida",
+  "tema_salud": "la salud",
+  "tema_educacion": "la educación",
+  "noche_filtra": "se filtra una conversación reservada de madrugada",
+  "noche_familia": "la familia presidencial habla de la distancia con La Moneda",
+  "noche_agotamiento": "el cansancio empieza a notarse en el segundo piso",
+  "noche_polemico": "alguien del gabinete desafía en público la línea oficial",
+  "noche_ambicion": "alguien del gabinete ya se mueve con aire de candidatura"
  },
  "unidades": {
   "crecimiento": "%",
@@ -511,6 +521,125 @@
      "Furia en redes por {ref} golpea al gobierno",
      "Lo de {ref} se volvió viral y La Moneda no sabe cómo apagarlo"
     ]
+   },
+   "gira": {
+    "favorable": [
+     "La Moneda se instala en {ref}: gira con agenda llena",
+     "El gobierno sale a terreno y recorre {ref}",
+     "Gira por {ref}: alcaldes y vecinos reciben a La Moneda"
+    ],
+    "neutral": [
+     "Comienza la gira del gobierno por {ref}",
+     "La Moneda parte de gira: {ref}",
+     "Agenda en regiones: el Ejecutivo viaja a {ref}"
+    ],
+    "hostil": [
+     "Gira por {ref} mientras en Santiago se acumulan los pendientes",
+     "La Moneda se va a {ref} y deja la agenda en pausa",
+     "¿Gira o escapada? El gobierno parte a {ref}"
+    ]
+   },
+   "gira_vuelta": {
+    "favorable": [
+     "De vuelta de {ref}, el gobierno trae compromisos firmados",
+     "Termina la gira por {ref}: balance positivo en regiones",
+     "La Moneda vuelve de {ref} con aire renovado"
+    ],
+    "neutral": [
+     "Fin de la gira por {ref}: el gobierno retoma la agenda en Santiago",
+     "El Ejecutivo regresa de {ref}",
+     "Tras recorrer {ref}, La Moneda vuelve a la capital"
+    ],
+    "hostil": [
+     "Vuelve la comitiva de {ref} y en La Moneda esperan los papeles atrasados",
+     "Regreso de {ref}: la agenda que quedó botada",
+     "De {ref} a la realidad: los pendientes no se movieron"
+    ]
+   },
+   "rival_ataca": {
+    "favorable": [
+     "{ref} critica al gobierno, pero La Moneda no se inmuta",
+     "Ofensiva de {ref}: el oficialismo responde con cifras",
+     "{ref} levanta la voz y en Palacio prefieren no polemizar"
+    ],
+    "neutral": [
+     "{ref} sale al ataque contra el gobierno",
+     "La oposición se ordena detrás de {ref}",
+     "Dura declaración de {ref} contra La Moneda"
+    ],
+    "hostil": [
+     "{ref} capitaliza los errores del gobierno",
+     "{ref} gana terreno y La Moneda no encuentra respuesta",
+     "La oposición huele sangre: {ref} se agranda"
+    ]
+   },
+   "rival_retrocede": {
+    "favorable": [
+     "{ref} pierde la iniciativa ante un gobierno que se afirma",
+     "Mala semana para {ref}: el oficialismo toma aire",
+     "La ofensiva de {ref} se desinfla"
+    ],
+    "neutral": [
+     "{ref} baja el tono frente al gobierno",
+     "Semana discreta para {ref} en la oposición",
+     "{ref} cambia de estrategia tras los anuncios de La Moneda"
+    ],
+    "hostil": [
+     "{ref} retrocede, pero el gobierno no logra sacar ventaja",
+     "Pese al traspié de {ref}, la oposición sigue en pie",
+     "{ref} se repliega y el gobierno celebra antes de tiempo"
+    ]
+   },
+   "foco": {
+    "favorable": [
+     "El gobierno pone el foco en {ref}",
+     "Semana de {ref} en La Moneda: anuncios y terreno",
+     "La Moneda prioriza {ref} y ordena su agenda"
+    ],
+    "neutral": [
+     "La agenda de la semana: {ref}",
+     "El Ejecutivo centra su discurso en {ref}",
+     "{ref}, el tema que eligió La Moneda esta semana"
+    ],
+    "hostil": [
+     "La Moneda habla de {ref}, pero ¿era lo urgente?",
+     "Foco en {ref}: la apuesta del gobierno no convence",
+     "Mucho anuncio sobre {ref} y pocas medidas"
+    ]
+   },
+   "foco_descuido": {
+    "favorable": [
+     "El gobierno promete volver a {ref} tras semanas de críticas",
+     "La Moneda reconoce que {ref} quedó atrás en su agenda",
+     "Tras el reclamo por {ref}, el oficialismo anuncia cambios"
+    ],
+    "neutral": [
+     "La oposición acusa abandono de {ref}",
+     "Semanas sin hablar de {ref}: crece el reclamo",
+     "{ref} sigue esperando un lugar en la agenda del gobierno"
+    ],
+    "hostil": [
+     "El gobierno le da la espalda a {ref}",
+     "Abandono: La Moneda sigue sin hablar de {ref}",
+     "{ref} sigue fuera de la agenda oficial y la oposición lo aprovecha"
+    ]
+   },
+   "noche": {
+    "favorable": [
+     "La Moneda le resta importancia: {ref}",
+     "{ref}, pero el gobierno sigue con su agenda",
+     "Palacio baja el perfil al trascendido: {ref}"
+    ],
+    "neutral": [
+     "Puertas adentro en La Moneda: {ref}",
+     "Trascendidos de Palacio: {ref}",
+     "Ruido interno: {ref}"
+    ],
+    "hostil": [
+     "Grietas en La Moneda: {ref}",
+     "Mal clima en Palacio: {ref}",
+     "Se nota el desgaste: {ref}"
+    ]
    }
   },
   "sobrio": {
@@ -810,6 +939,25 @@
     "hostil": [
      "¡Se les quemó el arroz en redes con {ref}!"
     ]
+   },
+   "noche": {
+    "neutral": [
+     "Copuchas de Palacio: {ref}"
+    ],
+    "hostil": [
+     "¡Se armó en La Moneda: {ref}!"
+    ]
+   },
+   "rival_ataca": {
+    "favorable": [
+     "¡{ref} grita, pero La Moneda ni pestañea!"
+    ],
+    "neutral": [
+     "¡{ref} no perdona!"
+    ],
+    "hostil": [
+     "¡{ref} los dejó en el suelo!"
+    ]
    }
   },
   "economico": {
@@ -1020,6 +1168,17 @@
     "hostil": [
      "Santiago descansa y el sur espera"
     ]
+   },
+   "gira": {
+    "favorable": [
+     "Las regiones reciben a La Moneda: gira por {ref}"
+    ],
+    "neutral": [
+     "La Moneda llega a {ref}: qué piden las regiones"
+    ],
+    "hostil": [
+     "Gira por {ref}: mucha foto y pocos compromisos"
+    ]
    }
   }
  },
@@ -1170,7 +1329,14 @@
    "economia_mala": "la economía",
    "sin_caja": "la caja fiscal",
    "asume": "el nuevo gobierno",
-   "tranquila": "la agenda del gobierno"
+   "tranquila": "la agenda del gobierno",
+   "gira": "las giras a regiones",
+   "gira_vuelta": "las giras a regiones",
+   "rival_ataca": "la oposición",
+   "rival_retrocede": "la oposición",
+   "foco": "las prioridades del gobierno",
+   "foco_descuido": "las prioridades del gobierno",
+   "noche": "el clima en La Moneda"
   }
  },
  "encuestadoras": {

@@ -173,6 +173,7 @@ func elegir(ids: Array) -> Dictionary:
 		nuevo.append(String(id))
 		slots[slot_de(String(id))] = true
 	est.registrar_entrada("gabinete", {"ids": nuevo})
+	_m.mod.consultas.relevo(est.gabinete, nuevo)
 	est.gabinete = nuevo
 	est.registrar_accion("gabinete", {"ids": nuevo})
 	_m.mazo.refiltrar_mano()
@@ -388,9 +389,7 @@ func revisar_renuncia(actor_id: String, forzar: bool = false) -> Dictionary:
 	if mejor == "":
 		return {}
 	_m.estado.gabinete[_m.estado.gabinete.find(actual)] = mejor
-	for evt in _m.catalogo_eventos:  # el nuevo ministro empieza sin historia contigo
-		if evt.has("actor") and String(evt["actor"]["id"]) == actor_id:
-			_m.estado.decisiones.erase(String(evt["id"]))
+	_m.mod.consultas.nuevo_ministro(actor_id, actual, mejor)  # el nuevo ministro empieza sin historia contigo
 	_m.estado.registrar_accion("renuncia", {"ministro": actual, "nuevo": mejor}, true)
 	return {"ministro": String(_m.catalogo_ministros[actual]["alias"]), "nuevo": String(_m.catalogo_ministros[mejor]["alias"])}
 

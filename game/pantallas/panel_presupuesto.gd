@@ -16,7 +16,7 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 		col.add_child(SeccionLeyPresupuestos.crear(motor, avisar, al_cambio))  # Ley de Presupuestos anual (sistemas v3, G)
 		col.add_child(SeccionSubsidios.crear(motor, avisar, al_cambio))  # gasto permanente en subsidios (sistemas v3, E)
 	col.add_child(Tema.etiqueta("Presupuesto extra a ministerios", 15, Tema.TEXTO, true))
-	col.add_child(Tema.etiqueta(Idioma.t("Recursos extra a un ministerio por %d semanas: acelera sus obras y leyes, sobre todo tus prioridades. Tiene autonomía: parte va a su propia agenda.") % int(p["duracion_semanas"]), 11, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta(Idioma.t("Recursos extra a un ministerio por %d semanas: acelera sus obras, leyes e investigaciones, sobre todo tus prioridades. Tiene autonomía: parte va a su propia agenda.") % int(p["duracion_semanas"]), 11, Tema.TEXTO_SUAVE))
 	col.add_child(Tema.etiqueta(Idioma.t("Este año: %s de %s de fiscal usados · %d de %d ministerios con extra · el fiscal no puede bajar de %s") % [Tema.dec(float(p["gastado_anio"]), 0), Tema.dec(float(p["tope_anual"]), 0), int(p["simultaneos"]), int(p["max_simultaneos"]), Tema.dec(float(p["piso_fiscal"]), 0)], 11, Tema.ORO, false, 600))
 	col.add_child(FilasUI.nota("Cifras ilustrativas"))
 	var filas: Array = p["ministerios"]
@@ -81,12 +81,18 @@ static func _fila(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Calla
 	return FilasUI.tarjeta(v, Tema.PANEL, Tema.ORO if abierta else Color(0, 0, 0, 0))
 
 
+static func _titulo(c: Dictionary) -> String:
+	## El proyecto como se lee en la lista; una investigación en curso lo dice.
+	var t := Idioma.t(String(c["titulo"]))
+	return Idioma.t("Investigación: %s") % t if String(c.get("tipo", "")) == "investigacion" else t
+
+
 static func _detalle(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Callable, al_cambio: Callable) -> Control:
 	var slot := String(m["slot"])
 	var v := FilasUI.col(6)
 	v.add_child(_alineada(float(m["fraccion_alineada"]), float(m["riesgo_desvio"])))
 	if bool(m["activo"]):
-		var nombres: Array = m["candidatos"].filter(func(c: Dictionary) -> bool: return (m["prioridades"] as Array).has(c["carta_id"])).map(func(c: Dictionary) -> String: return String(c["titulo"]))
+		var nombres: Array = m["candidatos"].filter(func(c: Dictionary) -> bool: return (m["prioridades"] as Array).has(c["carta_id"])).map(func(c: Dictionary) -> String: return _titulo(c))
 		v.add_child(Tema.etiqueta(Idioma.t("Prioridades: %s") % (", ".join(nombres) if not nombres.is_empty() else Idioma.t("las del sector, en orden")), 11, Tema.TEXTO_SUAVE))
 		return v
 	if not bool(m["puede_asignar"]):
@@ -101,7 +107,7 @@ static func _detalle(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Ca
 		for c: Dictionary in cands.slice(0, 6):
 			var chk := CheckButton.new()
 			Interruptor.aplicar(chk)
-			chk.text = Idioma.t(String(c["titulo"]))
+			chk.text = _titulo(c)
 			chk.custom_minimum_size = Vector2(0, Tema.TACTIL)
 			chk.add_theme_font_size_override("font_size", 12)
 			chk.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -145,6 +151,16 @@ static func _detalle(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Ca
 				return
 			asignar.call())
 		niveles.add_child(b)
+	if cands.any(func(c: Dictionary) -> bool: return String(c["tipo"]) == "investigacion"):
+		v.add_child(_dias_por_nivel(motor, slot, p, m["niveles_posibles"]))
 	v.add_child(confirmar)
 	v.add_child(respuesta)
 	return v
+
+
+static func _dias_por_nivel(motor: MotorTurno, slot: String, p: Dictionary, posibles: Array) -> Label:
+	## Lo que cada refuerzo adelanta una investigación, antes de pagarlo: el grande puede dar lo mismo que el medio, porque hay un tope semanal.
+	var partes := posibles.map(func(n: String) -> String: return "%s +%s" % [Idioma.t(String(p["niveles"][n]["nombre"]).replace("Refuerzo ", "")), Tema.dec(motor.presupuesto.dias_investigacion_nivel(slot, n), 1)])
+	var l := Tema.etiqueta(Idioma.t("Días por semana que gana una investigación con prioridad: %s (máximo %s).") % [" · ".join(partes), Tema.dec(motor.mod.tecnologias.tope_impulso(), 1)], 11, Tema.TEXTO_SUAVE)
+	l.name = "DiasPorNivel"
+	return l

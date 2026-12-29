@@ -11,6 +11,7 @@ extends RefCounted
 ## azar propio sembrado con la semilla y la semana.
 
 const ACCIONES := ["promulgar", "vetar", "parcial", "aditivo"]
+const DIAS_SEMANA := 7
 var _ref: WeakRef
 var m: MotorTurno:
 	get:
@@ -56,7 +57,9 @@ func _peso_gasto() -> int:
 func mocion_de(inicio: int) -> Dictionary:
 	## Moción que despacha el Congreso en el periodo que empieza en la semana de gobierno `inicio` (sorteo ponderado con un hash fijo).
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
-	var lista: Array = _cfg()["mociones"]
+	var lista := _vigentes(inicio)
+	if lista.is_empty():
+		return {}
 	var total := 0
 	var pg := _peso_gasto()  # el mismo para todas las de gasto del sorteo
 	for mo in lista:
@@ -65,19 +68,71 @@ func mocion_de(inicio: int) -> Dictionary:
 	for mo in lista:
 		h -= pg if mo.get("gasto", false) else 1
 		if h < 0:
-			return mo
-	return lista[0]
+			return _con_variante(mo, _fecha(inicio))
+	return _con_variante(lista[0], _fecha(inicio))
+
+
+static func _con_variante(mo: Dictionary, f: String) -> Dictionary:
+	## La moción con el texto de su variante para la fecha `f` (leyes.json › veto › mociones › variantes: desde o hasta una fecha, con
+	## fuente), cuando lo que pide ya es ley o una palabra aún no existía. Cambia el texto de la tarjeta, no los efectos ni el sorteo
+	## (la prensa sigue con el título del catálogo: su texto entra en el azar de los titulares).
+	for va in mo.get("variantes", []):
+		if f >= String(va.get("desde", "")) and (not va.has("hasta") or f <= String(va["hasta"])):
+			var out := mo.duplicate()
+			for k in ["titulo", "detalle"]:
+				if va.has(k):
+					out[k] = va[k]
+			for k in ["parcial", "aditivo"]:
+				if va.has(k):
+					var sub: Dictionary = (out[k] as Dictionary).duplicate()
+					sub["texto"] = va[k]
+					out[k] = sub
+			return out
+	return mo
+
+
+func _fecha(inicio: int) -> String:
+	## Fecha (ISO) del primer día de la semana de gobierno `inicio`, contada desde la semana en curso.
+	var _m: MotorTurno = _ref.get_ref()
+	return Time.get_date_string_from_unix_time(_m.mod.ley_presupuestos.dia_semana() - (_m.estado.turno_actual - inicio) * DIAS_SEMANA * 86400)
+
+
+func _vigentes(inicio: int) -> Array:
+	## Mociones que caben en la fecha de la semana `inicio`: «desde» y, si trae, «hasta» (el día antes de su ley), con sus fuentes en
+	## leyes.json › veto › mociones. Antes de «todas_desde» caben pocas y una moción ya resuelta en este gobierno no vuelve (el feriado se
+	## repetía unas 85 veces entre 1831 y 1851); si no queda ninguna, esa vez no llega nada. En una partida de hoy caben todas las de hoy
+	## (las del siglo XIX ya son ley), en el mismo orden, y el sorteo es el de siempre.
+	var f := _fecha(inicio)
+	var vistas := _vistas(inicio) if f < String(_cfg().get("todas_desde", "")) else {}
+	return (_cfg()["mociones"] as Array).filter(func(mo: Dictionary) -> bool:
+		return f >= String(mo.get("desde", "")) and (not mo.has("hasta") or f <= String(mo["hasta"])) and not vistas.has(String(mo["id"])))
+
+
+func _vistas(inicio: int) -> Dictionary:
+	## Ids de las mociones resueltas en este gobierno antes de la semana `inicio` (estado.extra.veto.ids: «ciclo:semana» -> id).
+	var _m: MotorTurno = _ref.get_ref()
+	var out := {}
+	var ids: Dictionary = _m.estado.extra.get("veto", _SIN_ST).get("ids", {})
+	for k in ids:
+		var p := String(k).split(":")
+		if int(p[0]) == _m.estado.ciclo and int(p[1]) < inicio:
+			out[ids[k]] = true
+	return out
 
 
 func pendiente() -> Dictionary:
 	## Moción en tu escritorio: {inicio, mocion, vence, prob_insistencia} o {} si no hay.
-	if _cfg().is_empty() or (_ref.get_ref() as MotorTurno).estado.etapa != "gobierno":
+	var _m: MotorTurno = _ref.get_ref()
+	if _cfg().is_empty() or _m.estado.etapa != "gobierno" or _m.legal.sin_congreso():  # sin Congreso no hay mociones que vetar
 		return {}
 	var sem := _semana_gob()
 	var ini := _inicio(sem)
 	if ini < 0 or sem - ini >= int(_cfg()["plazo_semanas"]) or _res().has(str(ini)):
 		return {}
-	return {"inicio": ini, "mocion": mocion_de(ini), "vence": ini + int(_cfg()["plazo_semanas"]), "prob_insistencia": prob_insistencia()}
+	var mo := mocion_de(ini)
+	if mo.is_empty():  # ninguna moción cabe en la fecha de esa semana
+		return {}
+	return {"inicio": ini, "mocion": mo, "vence": ini + int(_cfg()["plazo_semanas"]), "prob_insistencia": prob_insistencia()}
 
 
 func prob_insistencia() -> float:
@@ -269,19 +324,25 @@ func _aplicar(p: Dictionary, accion: String) -> String:
 	if not _m.estado.extra.has("veto"):
 		_m.estado.extra["veto"] = {"res": {}}
 	_m.estado.extra["veto"]["res"][str(int(p["inicio"]))] = resultado
+	if _fecha(int(p["inicio"])) < String(c.get("todas_desde", "")):  # antes de todas_desde una moción resuelta no vuelve en el gobierno
+		var ids: Dictionary = _m.estado.extra["veto"].get_or_add("ids", {})
+		ids["%d:%d" % [_m.estado.ciclo, int(p["inicio"])]] = String(mo["id"])
 	_m.estado.registrar_accion("veto", {"mocion": mo["id"], "resultado": resultado})
 	return resultado
 
 
 func amanecer() -> void:
 	## Si la moción venció sin decisión, se promulga sola (art. 75 CPR).
-	if _cfg().is_empty() or (_ref.get_ref() as MotorTurno).estado.etapa != "gobierno":
+	var _m: MotorTurno = _ref.get_ref()
+	if _cfg().is_empty() or _m.estado.etapa != "gobierno" or _m.legal.sin_congreso():  # sin Congreso nada se promulga solo
 		return
 	var sem := _semana_gob()
 	var ini := _inicio(sem)
 	if ini < 0 or sem - ini != int(_cfg()["plazo_semanas"]) or _res().has(str(ini)):
 		return
-	_aplicar({"inicio": ini, "mocion": mocion_de(ini), "prob_insistencia": 0.0}, "tacita")
+	var mo := mocion_de(ini)
+	if not mo.is_empty():
+		_aplicar({"inicio": ini, "mocion": mo, "prob_insistencia": 0.0}, "tacita")
 
 
 func reproducir(ent: Dictionary) -> void:

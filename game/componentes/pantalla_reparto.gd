@@ -4,7 +4,7 @@ extends RefCounted
 ## efecto en el ánimo de los ministros y las regiones»). Pantalla propia que se abre con el aviso de la Ley de Presupuestos, desde la tarjeta de
 ## Hacienda o desde el Despacho. Arriba, el marco fiscal de la orientación y cuánto llevas repartido (barra contra el 100 %: sobre el marco
 ## cuesta caja, bajo él la ahorra). Una fila por partida con la cara del ministro a cargo, su porcentaje y su monto en US$, el reparto entre
-## sus ministerios, la diferencia con la ley real de 2026 y lo que dirá el ministro; «−» y «+» mueven solo esa partida. Debajo, la demanda de
+## sus ministerios, la diferencia con la ley real de 2026 (en una época, con su base: BasePresupuesto) y lo que dirá el ministro; «−» y «+» mueven solo esa partida. Debajo, la demanda de
 ## la semana con su cara (Ceder o Mantener), el despacho probable con el aviso de recorte del Congreso (Art. 67 CPR) y «Pedir la votación».
 ## Votada la ley, muestra el resultado: recortes, ministros contentos o molestos y gobernadores que reaccionan. Solo presentación: llama a
 ## motor.mod.debate_lp y motor.mod.ley_presupuestos; lo que pasa lo deciden ellos.
@@ -99,13 +99,15 @@ static func crear(motor: MotorTurno) -> Control:
 	cuerpo.add_theme_constant_override("separation", 8)
 	scroll.add_child(cuerpo)
 	col.add_child(scroll)
-	var refs := {}
-	refs["pintar"] = func(aviso: String) -> void:
+	# La función de repintar vive en un metadato de la capa (un nodo, no un RefCounted): antes se guardaba en un diccionario que ella misma
+	# capturaba, y ese ciclo dejaba en memoria el motor entero al cerrar la pantalla (revisión del 29-dic). Al liberar la capa se va con ella.
+	var pintar := func(aviso: String) -> void:
 		for h in cuerpo.get_children():
 			cuerpo.remove_child(h)
 			h.queue_free()
-		_pintar(cuerpo, titulo, motor, refs["pintar"], aviso)
-	refs["pintar"].call("")
+		_pintar(cuerpo, titulo, motor, capa.get_meta(&"pintar"), aviso)
+	capa.set_meta(&"pintar", pintar)
+	pintar.call("")
 	return capa
 
 
@@ -146,7 +148,7 @@ static func _pintar(cuerpo: VBoxContainer, titulo: Label, motor: MotorTurno, pin
 
 
 static func _pie(cuerpo: VBoxContainer, motor: MotorTurno) -> void:
-	cuerpo.add_child(FilasUI.nota(Idioma.t("Bases: Ley de Presupuestos 2026 por partida (BCN, montos de la DIPRES, sin el Tesoro Público). Montos en US$ y efectos: %s.") % Idioma.t(UnidadFiscal.rotulo(motor.catalogo_leyes))))
+	cuerpo.add_child(FilasUI.nota(BasePresupuesto.nota_bases(motor)))  # en una época no cita la ley 2026 (BasePresupuesto)
 
 
 static func _ingreso(cuerpo: VBoxContainer, motor: MotorTurno, pintar: Callable) -> void:
@@ -171,7 +173,7 @@ static func _ingreso(cuerpo: VBoxContainer, motor: MotorTurno, pintar: Callable)
 	cuerpo.add_child(Tema.etiqueta(Idioma.t("¿Cómo partes el reparto?"), 14, Tema.TEXTO, true))
 	for md in MODOS:
 		var modo := String(md[0])
-		var b := Tema.boton(String(md[1]), Tema.PANEL.lightened(0.12), Tema.ORO, 13, 48)
+		var b := Tema.boton(BasePresupuesto.modo_manual(motor) if modo == "manual" else String(md[1]), Tema.PANEL.lightened(0.12), Tema.ORO, 13, 48)
 		b.name = "Ingresar_" + modo
 		b.pressed.connect(func() -> void:
 			var r := motor.mod.debate_lp.decidir("abrir", _orientacion, modo)
@@ -236,7 +238,7 @@ static func _fila(motor: MotorTurno, id: String, r: Dictionary, pintar: Callable
 	v.add_child(bar)
 	var umbral := int(c["consecuencias"]["umbral_puntos"])
 	var quien := alias if alias != "" else Idioma.t("El ministerio")
-	var dice := Idioma.t("%s: sin cambios frente a la ley 2026.") % quien
+	var dice := BasePresupuesto.sin_cambios(motor, quien)
 	if dl >= umbral:
 		dice = Idioma.t("%s lo agradecerá y su sector mejorará durante el año.") % quien
 	elif dl <= -umbral:
@@ -327,7 +329,7 @@ static func _votacion(cuerpo: VBoxContainer, motor: MotorTurno, pintar: Callable
 		l.name = "AvisoRecorte"
 		cuerpo.add_child(l)
 	elif prob < float(c["congreso_recorte"]["umbral_prob"]):
-		cuerpo.add_child(Tema.etiqueta(Idioma.t("Con poco apoyo el Congreso recortaría, pero no subiste ninguna partida sobre la ley 2026."), 11, Tema.TEXTO_SUAVE))
+		cuerpo.add_child(Tema.etiqueta(BasePresupuesto.sin_subidas(motor), 11, Tema.TEXTO_SUAVE))
 	var bv := Tema.boton(Idioma.t("Pedir la votación"), Tema.ORO, Tema.TINTA, 15, 52)
 	bv.name = "PedirVotacion"
 	bv.pressed.connect(func() -> void:

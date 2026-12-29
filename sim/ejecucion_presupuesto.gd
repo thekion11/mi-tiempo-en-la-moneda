@@ -54,6 +54,7 @@ func aplicar_ley(anio: int, r: Dictionary) -> Dictionary:
 				continue
 			res["ministros"][mid] = dl
 			prof.hecho(mid, "presupuesto_alza" if dl > 0 else "presupuesto_recorte", String(p["nombre"]), true, absf(float(dl)) / paso)
+	_m.mod.vitrina.presupuesto(c["partidas"], deltas)  # entrada 4: la partida que financia Deporte, Ciencia o Culturas mueve su nivel
 	var exceso := int(r.get("exceso", 0))
 	if exceso > 0:
 		var hac := _m.gabinete.de_ministerio("min_hacienda")

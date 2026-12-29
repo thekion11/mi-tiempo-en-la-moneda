@@ -101,6 +101,13 @@ func _armar() -> void:
 	_pie.add_child(_cerrar())
 
 
+static func vestir_cara(cara: PersonajePixel, lider: Dictionary) -> void:
+	## La cara de un líder ficticio, con el peinado que corresponde a su género.
+	cara.nombre = String(lider["nombre"])
+	cara.rol = "dirigente"
+	cara.pistas = {"fem": String(lider["genero"]) == "f"}
+
+
 func _tarjeta_faccion(f: Dictionary) -> Control:
 	var fc := motor.mod.facc
 	var i := FaccionesPartido.IDS.find(String(f["id"]))
@@ -109,20 +116,21 @@ func _tarjeta_faccion(f: Dictionary) -> Control:
 	var cab := HBoxContainer.new()
 	cab.add_theme_constant_override("separation", 8)
 	var cara := PersonajePixel.new()
-	cara.nombre = String(lider["nombre"])
-	cara.rol = "dirigente"
+	vestir_cara(cara, lider)
 	cara.escala = 2
 	cara.encuadre = "cara"
 	cara.animado = false
 	cara.emocion("contento" if float(f["l"]) >= 60.0 else ("molesto" if float(f["l"]) < 45.0 or int(f["quiebre"]) > 0 else "neutral"))
 	cara.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	cara.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cara.visible = String(lider["nombre"]) != ""  # en una época anterior a 1990 el ala no tiene líder con nombre ni cara (FaccionesPartido.lider)
 	cab.add_child(cara)
 	var tit := FilasUI.col(0)
 	tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tit.add_child(Tema.etiqueta(Idioma.t(fc.nombre(i)), 14, Tema.TEXTO, true))
 	var esc: PackedInt32Array = f["escanos"]
-	tit.add_child(Tema.etiqueta("%s · %s" % [String(lider["nombre"]), Idioma.t("%d dip. y %d sen.") % [esc[0], esc[1]]], 11, Tema.TEXTO_SUAVE))
+	var asientos := Idioma.t("%d dip. y %d sen.") % [esc[0], esc[1]]
+	tit.add_child(Tema.etiqueta("%s · %s" % [String(lider["nombre"]), asientos] if String(lider["nombre"]) != "" else asientos, 11, Tema.TEXTO_SUAVE))
 	cab.add_child(tit)
 	var lv := Tema.etiqueta(Tema.dec(float(f["l"]), 0), 18, color_lealtad(float(f["l"])), true)
 	lv.name = "Lealtad_" + String(f["id"])

@@ -17,6 +17,7 @@ func _check(c: bool, msg: String) -> void:
 func _init() -> void:
 	var datos := Datos.cargar_todo()
 	_facciones_basico(datos)
+	_facciones_lideres(datos)
 	_facciones_discolos(datos)
 	_facciones_decisiones(datos)
 	_facciones_quiebre(datos)
@@ -80,6 +81,33 @@ func _facciones_basico(datos: Dictionary) -> void:
 	m.estado.registrar_accion("votacion", {"carta": c_bien["id"], "aprobada": false})
 	m.terminar_turno()
 	_check(float(fc.estado()["f"][1]["l"]) < p0, "la pragmática baja con leyes rechazadas")
+
+
+func _facciones_lideres(datos: Dictionary) -> void:
+	## n.º 52: los líderes salen por sorteo con la semilla; estables en la partida, distintos entre partidas y sin repetir a nadie.
+	var nombres := {}
+	for l in datos["leyes"]["facciones"]["lideres"].values():
+		for f in l:
+			_check((f as Array).size() >= 5 and (f as Array).filter(func(x: Dictionary) -> bool: return x["genero"] == "f").size() in [2, 3], "varias personas por facción, parejo entre mujeres y hombres")
+			for x in f:
+				_check(not nombres.has(x["nombre"]), "%s sale una sola vez" % x["nombre"])
+				nombres[x["nombre"]] = true
+	var m := _gob(datos, 1601, 1)
+	var fc := m.mod.facc
+	var vistos: Array[Dictionary] = [{}, {}, {}]
+	for semilla in 60:
+		m.estado.semilla = semilla
+		for i in 3:
+			vistos[i][fc.lider(i)["nombre"]] = true
+			_check(fc.lider(i) == fc.lider(i), "estable")
+			var cara := PersonajePixel.new()
+			PanelFacciones.vestir_cara(cara, fc.lider(i))
+			var fem := String(fc.lider(i)["genero"]) == "f"
+			_check(RostroRasgos.presentacion(cara.pistas) == (1 if fem else 0), "el retrato sigue el género del líder")
+			cara.free()
+	_check(vistos.all(func(v: Dictionary) -> bool: return v.size() == 5), "todas las personas pueden salir (%s)" % str(vistos.map(func(v: Dictionary) -> int: return v.size())))
+	m.estado.partido[ReglasGuardado.MARCA] = ReglasGuardado.GABINETE - 1
+	_check(fc.lider(0) == datos["leyes"]["facciones"]["lideres"][fc.lado()][0][0], "una partida de antes conserva a sus líderes")
 
 
 func _facciones_discolos(datos: Dictionary) -> void:

@@ -84,6 +84,11 @@ func _sectores() -> Dictionary:
 				if not por.has(sl):
 					por[sl] = []
 				por[sl].append({"carta_id": cid, "titulo": _titulo(cid, x), "tipo": String(par[0])})
+	var invest := _m.mod.tecnologias.para_presupuesto() if _m.mod != null else {}  # n.º 40: las investigaciones en curso son proyectos de Ciencia
+	for slot in invest:
+		if not por.has(slot):
+			por[slot] = []
+		(por[slot] as Array).append_array(invest[slot])
 	for p in e.promesas_pendientes():
 		var cid := String(p["carta_id"])
 		var sl := _slot_de_carta(cid)
@@ -119,10 +124,13 @@ func _es_del_sector(carta_id: String, slot: String) -> bool:
 
 
 func _prioritarios(slot: String, a: Dictionary) -> Array:
-	## Ids de las propuestas prioritarias: las que marcó el jugador (y siguen vivas) o, si no marcó ninguna, las primeras del sector hasta el máximo.
+	## Ids de las propuestas prioritarias: las que marcaste (y siguen vivas) o, si no marcaste ninguna o ya terminaron todas, las primeras del
+	## sector hasta el máximo.
 	var vivos: Array = _sector(slot).map(func(x: Dictionary) -> String: return String(x["carta_id"]))
 	var elegidas: Array = (a["prio"] as Array).filter(func(id: String) -> bool: return vivos.has(id))
-	return elegidas if not (a["prio"] as Array).is_empty() else vivos.slice(0, int(_cfg()["max_prioridades"]))
+	if not elegidas.is_empty() or not (a["prio"] as Array).is_empty() and not ReglasGuardado.rige((_ref.get_ref() as MotorTurno).estado, ReglasGuardado.GABINETE):
+		return elegidas
+	return vivos.slice(0, int(_cfg()["max_prioridades"]))
 
 
 func _efecto(nivel: String, f: float) -> Dictionary:
@@ -149,7 +157,7 @@ func _verificar(slot: String, nivel: String, prio: Array) -> Dictionary:
 		return {"ok": false, "razon": "ya_activo", "mensaje": "Ese ministerio ya tiene presupuesto extra en curso.", "alternativa": "Espera a que termine la temporada."}
 	var espera := semanas_libre(slot)
 	if espera > 0:
-		return {"ok": false, "razon": "enfriamiento_presupuesto", "mensaje": "Ese ministerio acaba de ejecutar un extra y debe rendir cuentas.", "alternativa": "Podrás darle otro en %d semana(s)." % espera, "semanas": espera}
+		return {"ok": false, "razon": "enfriamiento_presupuesto", "mensaje": "Ese ministerio acaba de ejecutar un extra y debe rendir cuentas.", "alternativa": "Podrás darle otro en una semana." if espera == 1 else "Podrás darle otro en %d semanas." % espera, "semanas": espera}
 	if _activos().size() >= int(c["max_simultaneos"]):
 		return {"ok": false, "razon": "max_simultaneos", "mensaje": "Ya hay %d ministerios con presupuesto extra: más sería descontrol." % int(c["max_simultaneos"]), "alternativa": "Espera a que termine la temporada de alguno."}
 	var items := _sector(slot)
@@ -307,9 +315,30 @@ func amanecer() -> void:
 			if String(p["etapa"]) != "" and _es_del_sector(String(p["carta_id"]), String(slot)):
 				var da: int = int(ef["dias_ley_prioridad"]) if prio.has(String(p["carta_id"])) else int(ef["dias_ley_propia"])
 				p["dia_etapa_fin"] = maxi(e.dia_actual, int(p["dia_etapa_fin"]) - da)
+		for x in _m.mod.tecnologias.para_presupuesto().get(String(slot), []):  # n.º 40: el extra a Ciencia acelera sus investigaciones
+			_m.mod.tecnologias.anotar_extra(String(x["tec"]), float(ef["dias_obra_prioridad"] if prio.has(String(x["carta_id"])) else ef["dias_obra_propia"]))
 		_m.fx.sumar_ind("riesgo_ejecucion", float(ef["riesgo_ejecucion"]), "presupuesto extra bien dirigido")
 		if _m.rng.randf() < (1.0 - f) * float(c["desvio"]["prob_base"]):
 			_incidente(String(slot), f)
+
+
+func dias_investigacion(tec: String) -> float:
+	## Días por semana que hoy le suma el presupuesto extra a una investigación en curso, antes del tope (0 si Ciencia no tiene extra).
+	var inv: Dictionary = (_ref.get_ref() as MotorTurno).mod.tecnologias.para_presupuesto()
+	for slot in inv:
+		for x in inv[slot]:
+			if String(x["tec"]) == tec and _activos().has(slot):
+				var act: Dictionary = _activos()[slot]
+				if (_ref.get_ref() as MotorTurno).estado.turno_actual + 1 >= int(act["hasta"]):
+					return 0.0  # al empezar la próxima semana la temporada ya terminó
+				var ef := _efecto(String(act["nivel"]), fraccion_alineada(String(slot)))
+				return float(ef["dias_obra_prioridad"] if _prioritarios(String(slot), act).has(String(x["carta_id"])) else ef["dias_obra_propia"])
+	return 0.0
+
+
+func dias_investigacion_nivel(slot: String, nivel: String) -> float:
+	## Días por semana que un refuerzo de ese nivel le sumaría hoy a una investigación priorizada, ya con su tope (para elegir antes de pagar).
+	return minf(float(_efecto(nivel, fraccion_alineada(slot))["dias_obra_prioridad"]), (_ref.get_ref() as MotorTurno).mod.tecnologias.tope_impulso())
 
 
 func _incidente(slot: String, f: float) -> void:

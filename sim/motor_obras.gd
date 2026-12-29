@@ -103,6 +103,8 @@ func avanzar(estado: EstadoSimulacion, dias: int, aplicar_efecto: Callable, marc
 		var se_retrasa := rng.randf() < clampf(riesgo * k_retraso, 0.0, tope) * (1.0 - _calidad)
 		if int(obra.get("pausa", 0)) > 0:  # detenida por un imprevisto (ImprevistosObra): no avanza ni suma retrasos por azar
 			obra["pausa"] = int(obra["pausa"]) - 1
+			if int(obra["pausa"]) <= 0:
+				obra.erase("pausa_por")  # la marca de quién la detuvo (FalloSuprema) dura lo que dura la pausa
 		elif se_retrasa:
 			obra["retrasos"] = int(obra["retrasos"]) + 1
 		else:

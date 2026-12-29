@@ -5,7 +5,7 @@ extends RefCounted
 ## empuja una vez la economía (MotorEconomia.ajustar), aplica sus efectos y un titular de aprobación. Hay `cupos_base` programas a la vez (uno más con el nodo «Ciencia» de C, V3-25); cada
 ## semana un programa puede retrasarse (`prob_retraso_semanal`, azar propio sembrado con la semilla, el ciclo, la semana y el id). Cancelar no
 ## devuelve lo gastado. Cifras ilustrativas en data/leyes.json › tecnologias.
-## Estado: estado.extra["tec"] = {activos: {id: semanas_avanzadas}, completas: [ids]}. Cada decisión es una entrada «ext» (módulo «tec»).
+## Estado: estado.extra["tec"] = {activos: {id: semanas_avanzadas}, completas: [ids], impulso: {id: días sueltos ganados con presupuesto extra}}. Cada decisión es una entrada «ext» (módulo «tec»).
 
 var _ref: WeakRef
 var m: MotorTurno:
@@ -157,6 +157,7 @@ func _iniciar(id: String) -> void:
 
 func _cancelar(id: String) -> void:
 	_est_rw()["activos"].erase(id)
+	(_est_rw().get("impulso", {}) as Dictionary).erase(id)
 	(_ref.get_ref() as MotorTurno).estado.registrar_accion("tec", {"id": id, "accion": "cancelar"})
 
 
@@ -178,6 +179,7 @@ func amanecer() -> void:
 	if rec != 0.0:
 		_m.fx.sumar_ind("fiscal", rec, String(c["texto_motivo"]))
 	if activos().is_empty():
+		_extra = {}
 		return
 	var ids: Array = activos().keys()
 	ids.sort()
@@ -186,6 +188,9 @@ func amanecer() -> void:
 		if _m.estado.ind("fiscal") < float(t["costo_fiscal_semanal"]):
 			continue  # revisión 16-dic (A3): sin caja para la semana, el programa se pausa (no avanza gratis)
 		_m.fx.sumar_ind("fiscal", -float(t["costo_fiscal_semanal"]), String(c["texto_motivo"]))
+		impulsar(String(id), float(_extra.get(String(id), 0.0)))  # n.º 40: el extra acelera solo lo que esta semana se pagó
+		if not activos().has(id):
+			continue
 		_azar.seed = Huella.fnv32("%d:%d:%d:%s:tec" % [_m.estado.semilla, _m.estado.ciclo, _m.estado.turno_actual, String(id)])
 		if _azar.randf() < float(c["prob_retraso_semanal"]):
 			continue
@@ -193,6 +198,77 @@ func amanecer() -> void:
 		est["activos"][id] = int(est["activos"][id]) + 1
 		if int(est["activos"][id]) >= int(t["semanas"]):
 			_completar(t)
+	_extra = {}
+
+
+func para_presupuesto() -> Dictionary:
+	## {ministerio: [{carta_id, titulo, tipo, tec}]}: las investigaciones en curso como proyectos que el presupuesto extra puede acelerar
+	## (registro de pendientes n.º 40; docs/DISENO_SISTEMAS_V3.md §B: «puede acelerarse con presupuesto ministerial del sector»).
+	var c: Dictionary = _cfg().get("impulso", _SIN_TEC)
+	if activos().is_empty() or not c.has("ministerio") or not ReglasGuardado.rige((_ref.get_ref() as MotorTurno).estado, ReglasGuardado.GABINETE):
+		return {}
+	var ids: Array = activos().keys()
+	ids.sort()
+	return {String(c["ministerio"]): ids.map(func(id: Variant) -> Dictionary: return {"carta_id": "tec:" + String(id), "titulo": String(definicion(String(id))["nombre"]), "tipo": "investigacion", "tec": String(id)})}
+
+
+func dias_impulso(id: String) -> float:
+	## Días por semana que hoy adelanta el presupuesto extra, ya con el tope (para la interfaz).
+	return minf((_ref.get_ref() as MotorTurno).presupuesto.dias_investigacion(id), tope_impulso())
+
+
+func tope_impulso() -> float:
+	## Lo más que el presupuesto extra adelanta una investigación en una semana, en días.
+	return float(_cfg().get("impulso", {}).get("max_dias_semana", 0.0))
+
+
+func dias_posibles() -> float:
+	## Lo más que hoy podría adelantar una investigación por semana el mejor refuerzo que se le puede dar a su ministerio.
+	var pre := (_ref.get_ref() as MotorTurno).presupuesto
+	var slot := String(_cfg().get("impulso", _SIN_TEC).get("ministerio", ""))
+	return pre.niveles_posibles(slot).reduce(func(s: float, n: String) -> float: return maxf(s, pre.dias_investigacion_nivel(slot, n)), 0.0)
+
+
+func con_caja(id: String) -> bool:
+	## La caja de hoy alcanza para el costo semanal del programa; si al empezar la semana no alcanza, queda en pausa (como en amanecer).
+	return (_ref.get_ref() as MotorTurno).estado.ind("fiscal") >= float(definicion(id).get("costo_fiscal_semanal", 0.0))
+
+
+func aviso_impulso(id: String) -> String:
+	## Qué decir hoy de su avance con presupuesto extra: «gana» (días por semana), «sin_caja» (puede quedar en pausa), «puede» (se le puede dar extra a
+	## Ciencia) o "" (no se puede: sin ese ministerio, con el extra recién terminado, sin fondos).
+	if not activos().has(id):
+		return ""
+	if not con_caja(id):
+		return "sin_caja"
+	if dias_impulso(id) > 0.0:
+		return "gana"
+	var slot := String(_cfg().get("impulso", _SIN_TEC).get("ministerio", ""))
+	return "puede" if slot != "" and not (_ref.get_ref() as MotorTurno).presupuesto.niveles_posibles(slot).is_empty() else ""
+
+
+var _extra: Dictionary = {}  # días que el presupuesto extra da esta semana a cada programa: los anota MotorPresupuesto y los usa amanecer
+
+
+func anotar_extra(id: String, dias: float) -> void:
+	## Anota los días que el presupuesto extra le da esta semana a un programa; se suman en amanecer, si la semana se paga.
+	_extra[id] = dias
+
+
+func impulsar(id: String, dias: float) -> void:
+	## Suma días de avance a un programa en curso (con tope semanal); los que completan una semana la suman, y puede terminarlo.
+	if dias <= 0.0 or not activos().has(id):
+		return
+	var est := _est_rw()
+	var imp: Dictionary = est.get_or_add("impulso", {})
+	imp[id] = float(imp.get(id, 0.0)) + minf(dias, tope_impulso())
+	var semana := float((_ref.get_ref() as MotorTurno).estado.dias_por_turno)
+	if float(imp[id]) < semana:
+		return
+	imp[id] = float(imp[id]) - semana
+	est["activos"][id] = int(est["activos"][id]) + 1
+	if semanas_restantes(id) <= 0:
+		_completar(definicion(id))
 
 
 func _completar(t: Dictionary) -> void:
@@ -200,6 +276,7 @@ func _completar(t: Dictionary) -> void:
 	var id := String(t["id"])
 	var est := _est_rw()
 	est["activos"].erase(id)
+	(est.get("impulso", {}) as Dictionary).erase(id)
 	est["completas"].append(id)
 	if _m.mod != null and _m.mod.reglas != null:
 		_m.mod.reglas.invalidar()  # ReglasVigentes: la tecnología cambia en su lugar

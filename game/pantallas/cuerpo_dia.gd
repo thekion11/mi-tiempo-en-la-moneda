@@ -107,6 +107,8 @@ static func construir(d: PantallaDia) -> Control:
 				z.append(Rect2(c.position, c.size).grow(2.0))
 		if z != d._mapa.zonas_rotulos:
 			d._mapa.zonas_rotulos = z
+			if d._mapa._mini != null:
+				d._mapa._mini.acomodar()
 			d._mapa.queue_redraw()
 	accesos.item_rect_changed.connect(zonas)
 	derecha.item_rect_changed.connect(zonas)

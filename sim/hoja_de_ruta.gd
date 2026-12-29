@@ -40,7 +40,7 @@ func _cfg() -> Dictionary:
 
 
 func _nuevo(huellas: Dictionary) -> Dictionary:
-	return {"ciclo": (_ref.get_ref() as MotorTurno).estado.ciclo, "camino": "", "act": "", "prog": {}, "dur": {}, "hechos": [], "perdidos": [],
+	return {"ciclo": (_ref.get_ref() as MotorTurno).estado.ciclo, "camino": EscenarioRuta.inicial(_ref.get_ref() as MotorTurno, _cfg()), "act": "", "prog": {}, "dur": {}, "hechos": [], "perdidos": [],
 		"excl": [], "cambios": 0, "espera": 0, "pausa": false, "huellas": huellas}
 
 
@@ -268,6 +268,8 @@ func verificar_cambio(nuevo: String) -> Dictionary:
 	var cam: Dictionary = _cfg().get("caminos", {})
 	if historico() or _m.estado.etapa != "gobierno":
 		return {"ok": false, "razon": "ruta_solo_gobierno"}
+	if not abierta():  # con un camino del escenario (EscenarioRuta) hay camino antes de abrir: la espera no corre antes de jugar
+		return {"ok": false, "razon": "ruta_aun_no"}
 	if not cam.has(nuevo) or String(cam[nuevo]["tipo"]) != "camino":
 		return {"ok": false, "razon": "ruta_camino_desconocido"}
 	if camino() == "":
@@ -410,6 +412,7 @@ func _completar(e: Dictionary, id: String) -> void:
 	if afinidad(String(p["camino"])) == "lejos":
 		_m.fx.sumar_ind("cohesion", float(c["afinidad"]["cohesion_por_paso_lejos"]), motivo)
 	_m.fx.delta_aprobacion(float(c["aprobacion_titular"]), "")
+	_m.mod.vitrina.paso_ruta(p)  # entrada 4: pasos con «vitrina» (el gimnasio que abre de noche) suben deporte y cultura
 	var nuevas := _m.mazo.incorporar(p.get("desbloquea", []))
 	if p.has("evento"):
 		_m.estado.pendientes.append({"tipo": "evento", "semana": _m.eventos.semana_abs() + 1, "origen": "ruta_" + id, "evento": String(p["evento"])})

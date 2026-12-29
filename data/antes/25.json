@@ -1,0 +1,411 @@
+{
+ "nota": "Generado por tools/generar_antes.gd: lo que cambió en los datos después de la versión 25 del guardado (sim/datos_antes.gd). No editar a mano.",
+ "parche": {
+  "entra": {
+   "cartas": {
+    "entra": {
+     "com_buses_maipu": {
+      "entra": {
+       "corrector": {
+        "pone": {
+         "meta": 900.0
+        }
+       }
+      }
+     },
+     "com_metro_norte": {
+      "entra": {
+       "corrector": {
+        "pone": {
+         "meta": 1700.0
+        }
+       }
+      }
+     },
+     "com_metro_suroriente": {
+      "entra": {
+       "corrector": {
+        "pone": {
+         "meta": 1900.0
+        }
+       }
+      }
+     },
+     "com_tranvia_oriente": {
+      "entra": {
+       "corrector": {
+        "pone": {
+         "meta": 700.0
+        }
+       }
+      }
+     }
+    }
+   },
+   "leyes": {
+    "entra": {
+     "lineas_libres": {
+      "entra": {
+       "guia": {
+        "pone": {
+         "lugares": [
+          [
+           [
+            0.3529,
+            0.5304
+           ],
+           [
+            0.3792,
+            0.4659
+           ],
+           [
+            0.4054,
+            0.3834
+           ]
+          ],
+          [
+           [
+            0.2283,
+            0.7179
+           ],
+           [
+            0.1923,
+            0.6544
+           ],
+           [
+            0.152,
+            0.6118
+           ]
+          ],
+          [
+           [
+            0.8203,
+            0.2692
+           ],
+           [
+            0.8576,
+            0.2169
+           ],
+           [
+            0.9107,
+            0.1468
+           ]
+          ],
+          [
+           [
+            0.8469,
+            0.7106
+           ],
+           [
+            0.8213,
+            0.6501
+           ],
+           [
+            0.7842,
+            0.5698
+           ]
+          ]
+         ]
+        }
+       },
+       "modos": {
+        "entra": {
+         "buses": {
+          "pone": {
+           "costo_km": 8.8,
+           "plazo_base": 0.6,
+           "plazo_km": 0.06
+          }
+         },
+         "metro": {
+          "pone": {
+           "plazo_base": 2.6,
+           "plazo_km": 0.13
+          }
+         },
+         "tranvia": {
+          "pone": {
+           "plazo_base": 1.3
+          }
+         },
+         "viaducto": {
+          "pone": {
+           "costo_km": 49.0
+          }
+         }
+        }
+       },
+       "reto": {
+        "entra": {
+         "reglas": {
+          "entra": {
+           "sin_tunel": {
+            "pone": {
+             "musd_km": 55.0
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "propuestas": {
+    "entra": {
+     "prop_buses_maipu": {
+      "entra": {
+       "variantes": {
+        "entra": {
+         "A": {
+          "pone": {
+           "corrector_texto": "Con vía exclusiva y paraderos de alto estándar es lo más eficaz, pero supera el espacio fiscal: propongo una versión que alcance a pagarse.",
+           "costo_musd": 900.0,
+           "efectos": [
+            {
+             "delta": 5.0,
+             "ind": "aprobacion"
+            },
+            {
+             "delta": -3.0,
+             "ind": "fiscal"
+            },
+            {
+             "delta": 5.0,
+             "ind": "riesgo_ejecucion"
+            }
+           ],
+           "plazo_anios": 3.5
+          },
+          "quita": [
+           "antes"
+          ]
+         },
+         "B": {
+          "pone": {
+           "costo_musd": 350.0,
+           "efectos": [
+            {
+             "delta": 3.0,
+             "ind": "aprobacion"
+            },
+            {
+             "delta": -1.0,
+             "ind": "fiscal"
+            },
+            {
+             "delta": 2.0,
+             "ind": "riesgo_ejecucion"
+            }
+           ],
+           "plazo_anios": 1.5
+          }
+         },
+         "C": {
+          "pone": {
+           "corrector_texto": "Equilibra costo y rapidez; hay algo de conflicto vecinal en tres cruces.",
+           "costo_musd": 650.0,
+           "efectos": [
+            {
+             "delta": 4.0,
+             "ind": "aprobacion"
+            },
+            {
+             "delta": -2.0,
+             "ind": "fiscal"
+            },
+            {
+             "delta": 4.0,
+             "ind": "riesgo_ejecucion"
+            }
+           ],
+           "plazo_anios": 2.8
+          },
+          "quita": [
+           "antes"
+          ]
+         }
+        }
+       }
+      }
+     },
+     "prop_metro_norte": {
+      "entra": {
+       "variantes": {
+        "entra": {
+         "A": {
+          "pone": {
+           "corrector_texto": "El costo ocupa casi todo el espacio fiscal: te ofrezco construirla por tramos.",
+           "costo_musd": 1700.0,
+           "efectos": [
+            {
+             "delta": 6.0,
+             "ind": "aprobacion"
+            },
+            {
+             "delta": -4.0,
+             "ind": "fiscal"
+            },
+            {
+             "delta": 4.0,
+             "ind": "riesgo_ejecucion"
+            }
+           ],
+           "plazo_anios": 6.5
+          },
+          "quita": [
+           "antes"
+          ]
+         },
+         "B": {
+          "pone": {
+           "costo_musd": 1000.0,
+           "efectos": [
+            {
+             "delta": 4.0,
+             "ind": "aprobacion"
+            },
+            {
+             "delta": -2.0,
+             "ind": "fiscal"
+            },
+            {
+             "delta": 8.0,
+             "ind": "riesgo_ejecucion"
+            }
+           ],
+           "plazo_anios": 4.0
+          }
+         },
+         "C": {
+          "pone": {
+           "costo_musd": 1350.0,
+           "efectos": [
+            {
+             "delta": 5.0,
+             "ind": "aprobacion"
+            },
+            {
+             "delta": -3.0,
+             "ind": "fiscal"
+            },
+            {
+             "delta": 6.0,
+             "ind": "riesgo_ejecucion"
+            }
+           ],
+           "plazo_anios": 5.2
+          }
+         }
+        }
+       }
+      }
+     },
+     "prop_metro_suroriente": {
+      "entra": {
+       "variantes": {
+        "entra": {
+         "A": {
+          "pone": {
+           "corrector_texto": "El costo ocupa casi todo el espacio fiscal del año. Te ofrezco construirla por tramos, para que el primero abra antes.",
+           "costo_musd": 1900.0,
+           "plazo_anios": 7.5
+          },
+          "quita": [
+           "antes"
+          ]
+         },
+         "B": {
+          "pone": {
+           "costo_musd": 1100.0,
+           "plazo_anios": 4.5
+          }
+         },
+         "C": {
+          "pone": {
+           "plazo_anios": 6.0
+          }
+         }
+        }
+       }
+      }
+     },
+     "prop_tranvia_oriente": {
+      "entra": {
+       "variantes": {
+        "entra": {
+         "A": {
+          "pone": {
+           "corrector_texto": "Supera algo la capacidad fiscal: propongo una versión que alcance a pagarse.",
+           "costo_musd": 700.0,
+           "efectos": [
+            {
+             "delta": 4.0,
+             "ind": "aprobacion"
+            },
+            {
+             "delta": -2.0,
+             "ind": "fiscal"
+            },
+            {
+             "delta": 4.0,
+             "ind": "riesgo_ejecucion"
+            }
+           ],
+           "plazo_anios": 3.0
+          },
+          "quita": [
+           "antes"
+          ]
+         },
+         "B": {
+          "pone": {
+           "costo_musd": 380.0,
+           "efectos": [
+            {
+             "delta": 3.0,
+             "ind": "aprobacion"
+            },
+            {
+             "delta": -1.0,
+             "ind": "fiscal"
+            },
+            {
+             "delta": 2.0,
+             "ind": "riesgo_ejecucion"
+            }
+           ],
+           "plazo_anios": 1.8
+          }
+         },
+         "C": {
+          "pone": {
+           "costo_musd": 620.0,
+           "efectos": [
+            {
+             "delta": 5.0,
+             "ind": "aprobacion"
+            },
+            {
+             "delta": -2.0,
+             "ind": "fiscal"
+            },
+            {
+             "delta": 4.0,
+             "ind": "riesgo_ejecucion"
+            }
+           ],
+           "plazo_anios": 3.4
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "version": 25
+}

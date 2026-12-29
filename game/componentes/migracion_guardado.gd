@@ -47,7 +47,7 @@ static func continuar(main: Node, g: Variant) -> bool:
 	main.set("motor", r["motor"])
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(String(main.get("RUTA_CACHE"))))  # la instantánea era de los datos viejos
 	main.call("guardar")
-	UrbanoBase.reiniciar()
+	UrbanoBase.reiniciar(); VozEscrita.olvidar()
 	main.call("mostrar_dia")
 	if anterior != null:
 		anterior.cerrar.call_deferred()
