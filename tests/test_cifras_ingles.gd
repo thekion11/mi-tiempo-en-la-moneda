@@ -4,7 +4,9 @@ extends SceneTree
 ## y coma decimal en español, coma de miles y punto decimal en inglés. Play-review 29-dic: en inglés las leyes más recordadas salían en
 ## español, entre «» y unidas con « y », y las obras decían «and 23 public works more».
 
-const MD5_ES_JUGADO := "a1deecd45b9e0d1711552e65e4f20f12"  # epílogo en español de _jugado() en 638f64e3, antes del arreglo
+const MD5_ES_JUGADO := "e16e20fceb8223f084027c774b8c37ca"  # epílogo en español de _jugado() en 638f64e3, antes del arreglo,
+# con el tramo de legado de #331: con 1.675 puntos el cierre pasa de «un gobierno correcto» a «entre los recordados»
+# (tramos 1.300 y 1.550, b3d183d6); el resto del texto es el mismo byte a byte (antes a1deecd45b9e0d1711552e65e4f20f12)
 
 var _fallos := 0
 
