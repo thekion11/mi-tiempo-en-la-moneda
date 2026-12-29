@@ -52,7 +52,7 @@ static func anio_eleccion(m: MotorTurno) -> int:
 
 
 static func rige_cuota(m: MotorTurno) -> bool:
-	## ¿Rige la cuota de género en la elección que prepara la etapa previa? Ley 20.840 (2015; primera elección con cuota, 2017): en una
+	## ¿Rige la cuota de género en la elección que prepara la etapa previa? Ley 20.840 (2015; su art. 2 transitorio la aplica desde la elección de 2017): en una
 	## elección anterior a leyes.json › etapa_previa › cuota_desde_anio se inscribe sin cuota y el Servel no rechaza listas por ella.
 	return anio_eleccion(m) >= int(m.catalogo_leyes["etapa_previa"].get("cuota_desde_anio", 0))
 

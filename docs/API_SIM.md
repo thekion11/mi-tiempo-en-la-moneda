@@ -2636,7 +2636,7 @@
 - `static activa(m: MotorTurno) -> bool` — ¿Esta carrera abre etapa previa antes de cada campaña? (la entrada «continuar» llevó «previa» y los datos la tienen activa).
 - `static anio_ciclo(m: MotorTurno) -> int` — Año en que empezó el periodo en curso (la oposición): el inicio del calendario más los días de los periodos ya cerrados. La etapa
 - `static anio_eleccion(m: MotorTurno) -> int` — En la etapa previa (la primera o una corta): año de la elección que prepara, al terminar sus semanas y las de la campaña. No cambia
-- `static rige_cuota(m: MotorTurno) -> bool` — ¿Rige la cuota de género en la elección que prepara la etapa previa? Ley 20.840 (2015; primera elección con cuota, 2017): en una
+- `static rige_cuota(m: MotorTurno) -> bool` — ¿Rige la cuota de género en la elección que prepara la etapa previa? Ley 20.840 (2015; su art. 2 transitorio la aplica desde la elección de 2017): en una
 - `static semanas_antes(m: MotorTurno, dias_libres: int) -> int` — Semanas de etapa previa que caben en los días que faltan para la campaña (0 = sin etapa previa).
 - `static semanas_de_la_oposicion(m: MotorTurno, elegidas: int = -1) -> int` — Semanas que la etapa previa corta toma del final de la oposición porque el salto de calendario no las cubre (0 sin la regla nueva).
 - `static semanas_oposicion(m: MotorTurno, elegidas: int = -1) -> int` — Semanas que se juegan de oposición: las elegidas (o `elegidas`, para mostrar una opción), menos las que pasan a la etapa previa corta.

@@ -126,6 +126,7 @@ func _sin_cuota(m: MotorTurno, rng: RandomNumberGenerator) -> Dictionary:
 	## En la etapa previa corta: inscribe solo hombres en cada región (incumple la cuota del 60 %), mira el panel y los pendientes, y juega
 	## hasta que cierra la inscripción. Devuelve si rige la cuota, si el panel o los pendientes la nombran y si el Servel rechazó las listas.
 	var pv = m.mod.previa
+	var umbral := _umbral_cuota(m)
 	for r in pv.regiones():
 		var lc: Dictionary = pv.lista_completa(String(r))
 		pv.inscribir(String(r), 0, int(lc["m"]) + int(lc["h"]))
@@ -136,7 +137,7 @@ func _sin_cuota(m: MotorTurno, rng: RandomNumberGenerator) -> Dictionary:
 		textos += String(l.text) + "\n"
 	var vis := {"rige": PreviaCiclos.rige_cuota(m), "anio": PreviaCiclos.anio_eleccion(m), "incumple": not bool(pv.cuota()["ok"]),
 		"nodo": panel.find_child("Cuota", true, false) != null, "texto": textos.to_lower().contains("cuota"),
-		"pendiente": Pendientes.lista(m).any(func(p: Dictionary) -> bool: return String(p["texto"]).contains("cuota"))}
+		"pendiente": Pendientes.lista(m).any(func(p: Dictionary) -> bool: return String(p["texto"]).contains("cuota")), "umbral": umbral}
 	panel.free()
 	var guard := 0
 	while m.estado.etapa == "previa" and not bool(m.estado.extra["previa"]["cerrada"]) and guard < 20:
@@ -146,6 +147,24 @@ func _sin_cuota(m: MotorTurno, rng: RandomNumberGenerator) -> Dictionary:
 	vis["cerrada"] = bool(m.estado.extra["previa"]["cerrada"])
 	vis["rechazada"] = bool(m.estado.extra["previa"]["rechazada"])
 	return vis
+
+
+func _umbral_cuota(m: MotorTurno) -> Dictionary:
+	## 29-dic: mueve el reloj de la carrera (semanas enteras) para que la elección que prepara la etapa previa caiga en 2015, 2016 y 2017,
+	## anota si rige la cuota en cada año y deja el reloj como estaba. Ley 20.840, art. 2 transitorio: la cuota rige desde la elección de 2017.
+	var antes: int = m.estado.dias_carrera
+	var res := {}
+	for anio in [2015, 2016, 2017]:
+		m.estado.dias_carrera = antes
+		m.estado.dias_carrera += (anio - PreviaCiclos.anio_eleccion(m)) * 52 * 7
+		var guard := 0
+		while PreviaCiclos.anio_eleccion(m) != anio and guard < 10:
+			m.estado.dias_carrera += 7 if PreviaCiclos.anio_eleccion(m) < anio else -7
+			guard += 1
+		if PreviaCiclos.anio_eleccion(m) == anio:  # sin entrada si el reloj no llegó a ese año (la prueba lo nota)
+			res[anio] = PreviaCiclos.rige_cuota(m)
+	m.estado.dias_carrera = antes
+	return res
 
 
 func _epoca(datos: Dictionary, gob: String, hacia: String = "") -> Dictionary:
@@ -264,12 +283,16 @@ func _init() -> void:
 	_check(not bool(ep["activa"]) and String(ep["tras"]) == "campana", "en un gobierno de época anterior a %d no hay etapa previa corta: tras la oposición viene la campaña (%s)" % [desde, ep])
 	var ep90 := _epoca(datos, "gob_aylwin_1990")  # desde 1990 sí (para que la prueba anterior pruebe la fecha y no las épocas en general)
 	_check(bool(ep90["activa"]) and String(ep90["tras"]) == "previa", "en un gobierno de época desde %d la etapa previa corta se abre (%s)" % [desde, ep90])
-	# 29-dic: la cuota de género es de la Ley 20.840 (2015): en la elección que prepara la carrera de Aylwin (1995) no se verifica ni se muestra
+	# 29-dic: la cuota de género es de la Ley 20.840 (2015; art. 2 transitorio: desde la elección de 2017): en la elección que prepara la
+	# carrera de Aylwin (la de 1994) no se verifica ni se muestra
 	var cuota_desde := int(datos["leyes"]["etapa_previa"].get("cuota_desde_anio", 0))
 	var c90: Dictionary = ep90.get("cuota", {})
-	_check(cuota_desde == 2015 and int(c90.get("anio", 9999)) < cuota_desde and bool(c90.get("incumple", false)), "la carrera de Aylwin prepara una elección anterior a %d con listas que incumplen la cuota (%s)" % [cuota_desde, c90])
+	_check(cuota_desde == 2017 and int(c90.get("anio", 9999)) < cuota_desde and bool(c90.get("incumple", false)), "la carrera de Aylwin prepara una elección anterior a %d con listas que incumplen la cuota (%s)" % [cuota_desde, c90])
 	_check(not bool(c90.get("rige", true)) and bool(c90.get("cerrada", false)) and not bool(c90.get("rechazada", true)), "antes de %d el Servel no rechaza las listas por la cuota de género (%s)" % [cuota_desde, c90])
 	_check(not bool(c90.get("nodo", true)) and not bool(c90.get("texto", true)) and not bool(c90.get("pendiente", true)), "antes de %d ni el panel ni los pendientes hablan de cuota (%s)" % [cuota_desde, c90])
+	var umbral: Dictionary = c90.get("umbral", {})
+	_check(umbral.has(2015) and umbral.has(2016) and not bool(umbral[2015]) and not bool(umbral[2016]), "en una elección de 2015 o 2016 no rige la cuota de género (la ley es de 2015, pero rige desde la de 2017) (%s)" % [umbral])
+	_check(umbral.has(2017) and bool(umbral[2017]), "en la elección de 2017 rige la cuota de género (%s)" % [umbral])
 	# Una carrera que empieza en 1910 y llega a una oposición de 1991 abre la etapa corta en ese ciclo; una que la empieza en 1989 (y la
 	# termina en 1990) no la abre, y activa() no cambia a mitad de la oposición (la etapa corta descuenta semanas de ella: debe ser fija).
 	var ep91 := _epoca(datos, "gob_figueroa_larrain_1910", "1991-03-20")
