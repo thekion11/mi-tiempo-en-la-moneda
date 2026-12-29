@@ -33,7 +33,7 @@ static func carga(motor: MotorTurno, datos: Dictionary, huella_datos: String) ->
 	if not (d is Dictionary):
 		return {}
 	var semana := String(d["semana"])
-	var partido := partido_de_semana(semana, datos)
+	var partido := partido_de_semana(semana, DatosAntes.para(datos, est.partido))  # el de una empezada antes, con los datos de entonces
 	var huella := huella_partido(partido)
 	partido.merge(_reglas(est.partido))
 	var entradas := sin_textos(est.entradas)
@@ -102,7 +102,7 @@ static func validar(datos: Dictionary, c: Variant, huella_datos: String, semana:
 		return {"ok": false, "motivo": "formato", "resumen": {}}
 	if int(x["semilla"]) != DesafioSemanal.semilla(String(x["semana"])):
 		return {"ok": false, "motivo": "alterado", "resumen": {}}  # la semilla sale de la semana: otra semilla es una semana cambiada a mano
-	var partido := partido_de_semana(String(x["semana"]), datos)
+	var partido := partido_de_semana(String(x["semana"]), DatosAntes.para(datos, x))
 	if String(x["datos"]) != huella_datos.left(LARGO_DATOS) or String(x["partido"]) != huella_partido(partido):
 		return {"ok": false, "motivo": "otra_version", "resumen": {}}
 	partido.merge(_reglas(x))
