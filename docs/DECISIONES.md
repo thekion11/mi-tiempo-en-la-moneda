@@ -2976,3 +2976,14 @@ Quinta de las cinco ideas de metro que eligió el dueño («Prepara las cinco»,
 - **Las salidas son cartas con dibujo (dueño, 28-dic-2026, sobre líneas libres: «que sea estilo cartas y que no se vea como un formulario»; ya lo había pedido el 12-dic):** cada salida es una `CartaMano` con el marco de las cartas de la mano, un dibujo propio (`ArteSalida`) y fichas cortas con lo que mueve. Tocar una carta la elige y explica qué pasaría; «Jugar esta carta» decide. Antes bastaba un toque y se podía decidir por error. Una salida que hoy no alcanza se puede tocar para saber por qué.
 - **Las salidas son cartas con dibujo**, como en los días difíciles y por la misma razón: `ArteObra` trae un dibujo por salida y las fichas dicen cuánto espera la obra, la caja, la aprobación, el riesgo y si queda algo para siempre.
 - **Cada opción es una carta (28-dic-2026, por lo mismo que los días difíciles):** mural, locales y acceso son tres manos de cartas con su dibujo y su precio en esa estación, sobre una mesa oscura; la estación de arriba cambia al tocar una. Los botones para ponerla aquí o en todas quedan fijos abajo. Los comercios y el acceso eran botones de texto. Las cuentas no cambiaron.
+
+## Sonidos propios de las inauguraciones (29-dic-2026)
+
+**Origen:** ítem 50 del plan de la semana del 29-dic (registro de pendientes): las inauguraciones no tenían sonidos propios. Solo presentación: `sim/` no se toca; no cambian efectos, azar, guardado ni huellas de oro.
+
+**Qué suena:** al cortar la cinta, la escuela toca su `campanilla` en lugar de la fanfarria (su botón es «Tocar la campana»). Las familias de Metro, tranvía y trenes suman `tren` y las de buses suman `bus`, cuando cae la cinta (`Inauguracion.LLEGADA`). Teleférico, ascensor, barcaza y ciclovía siguen solo con la fanfarria. En tono sobrio (crisis, dictadura, cementerio) no suena la llegada. Con movimiento reducido el sonido de llegada suena igual, sin la animación.
+
+**Síntesis** (`tools/audio/generar_sonidos.py campanilla tren bus`, sin muestras de terceros): campana de mano con parciales inarmónicos; tren con zumbido del motor que baja, golpes de ruedas en las juntas cada vez más espaciados y un aviso genérico de dos tonos (no el de ninguna red real); bus con motor que baja de vueltas (armónicos de unos 160 a 575 Hz y latido de pistones, para que se oiga en el parlante de un teléfono), soplo del freno de aire y dos toques de bocina. Volumen -8 dB en `Feedback.VOLUMENES`.
+
+**Pruebas:** `tests/test_sonidos_inauguracion.gd` (familias de `LLEGADA` existen, sonidos registrados y archivos de 0,5 a 4 s).
+
