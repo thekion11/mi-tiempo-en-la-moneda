@@ -150,6 +150,13 @@ class FilaAscensor extends Control:
 	func _ready() -> void:
 		custom_minimum_size = Vector2(0, 44)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		accessibility_name = _nombre() + ": " + _va()
+
+	func _nombre() -> String:
+		return Idioma.t(String(datos["n"])) + ("" if bool(datos["funciona"]) else " · " + Idioma.t("en reparación"))
+
+	func _va() -> String:
+		return Idioma.t("%s a %s") % [Idioma.t(String(datos["abajo"])), Idioma.t(String(datos["arriba"]))]
 
 	func _draw() -> void:
 		var abajo := Vector2(8, 38)
@@ -162,10 +169,9 @@ class FilaAscensor extends Control:
 		draw_rect(Rect2(c - Vector2(5, 5), Vector2(10, 4)), Color.WHITE)
 		draw_rect(Rect2(abajo - Vector2(6, 1), Vector2(12, 3)), color)
 		draw_rect(Rect2(arriba - Vector2(6, 1), Vector2(12, 3)), color)
-		var nombre := Idioma.t(String(datos["n"])) + ("" if bool(datos["funciona"]) else " · " + Idioma.t("en reparación"))
-		draw_string(Tema.fuente_texto(700), Vector2(50, 18), nombre, HORIZONTAL_ALIGNMENT_LEFT, size.x - 52, 13, Tema.TINTA)
+		draw_string(Tema.fuente_texto(700), Vector2(50, 18), _nombre(), HORIZONTAL_ALIGNMENT_LEFT, size.x - 52, 13, Tema.TINTA)
 		var fuente := Tema.fuente_texto(400)
-		var va := Idioma.t("%s a %s") % [Idioma.t(String(datos["abajo"])), Idioma.t(String(datos["arriba"]))]
+		var va := _va()
 		var letra := 12
 		while letra > 10 and fuente.get_string_size(va, HORIZONTAL_ALIGNMENT_LEFT, -1, letra).x > size.x - 52:
 			letra -= 1

@@ -162,7 +162,7 @@ func _guardar() -> void:
 
 
 func _notification(que: int) -> void:
-	if que in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_CLOSE_REQUEST]:
+	if que in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_APPLICATION_FOCUS_OUT]:
 		_guardar()
 
 

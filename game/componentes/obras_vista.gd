@@ -183,8 +183,20 @@ static func aparte(o: Dictionary) -> bool:
 
 
 static func semanas_de_obra(motor: MotorTurno, o: Dictionary) -> int:
-	## Cuántas semanas tomó de verdad lo que lleva hecho: las que avanzó, al ritmo de las obras, más las de retraso y las que la
-	## detuvo un imprevisto.
+	## Cuántas semanas tomó de verdad: las que pasaron en el registro desde que partió hasta que abrió (o hasta su primer tramo, si se
+	## celebra ese). Cuentan los retrasos, los imprevistos y lo que se ganó acelerando. Una obra sin registro (muestras) se estima por lo avanzado.
+	var e := motor.estado
+	var dia := func(tipo: String) -> int:  # día de la carrera de su última entrada de ese tipo; -1 si no hay
+		var pos: Array = motor.mod.reg_idx.posiciones(e.registro_acciones, tipo)
+		for k in range(pos.size() - 1, -1, -1):
+			var a: Dictionary = e.registro_acciones[pos[k]]
+			if String(a["detalle"].get("obra", "")) == String(o.get("id", "-")):
+				return RelojPeriodos.base(e, int(pos[k])) + int(a["dia"])
+		return -1
+	var parte: int = dia.call("obra_iniciada")
+	var abre: int = dia.call("obra_tramo" if bool(o.get("primer_tramo", false)) else "obra_terminada")
+	if parte >= 0 and abre >= parte:
+		return (abre - parte) / maxi(1, e.dias_por_turno) + 1
 	var rit := float((motor.obras.leyes["obras"] as Dictionary).get("ritmo", 1.0))
 	return maxi(1, ceili(float(o.get("dias_avanzados", 0)) / maxf(1.0, roundf(float(motor.estado.dias_por_turno) * rit)))) + int(o.get("retrasos", 0)) \
 			+ (int(motor.mod.imprevistos.de_linea(String(o["linea"]))["semanas"]) if o.has("linea") and not o.has("ampliacion") else 0)

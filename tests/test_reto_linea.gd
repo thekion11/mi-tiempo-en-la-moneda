@@ -70,7 +70,7 @@ func _revisar() -> void:
 	cara["costo"] = float(r["tope"]) + 5.0
 	_check(RetoLinea.revisar(l, r, est, cara)["razon"] == "reto_caro", "si se pasa del presupuesto, lo dice")
 	var meta := float(r["meta"])
-	_check([RetoLinea.estrellas(l, r, meta * 0.5), RetoLinea.estrellas(l, r, meta), RetoLinea.estrellas(l, r, meta * 1.2 + 1.0)] == [1, 2, 3], "una, dos y tres estrellas")
+	_check([RetoLinea.estrellas(l, r, meta * 0.5), RetoLinea.estrellas(l, r, meta), RetoLinea.estrellas(l, r, meta * 1.14), RetoLinea.estrellas(l, r, meta * 1.16)] == [1, 2, 2, 3], "una, dos y tres estrellas")
 	LiberarMotor.liberar(m)
 
 
@@ -105,6 +105,9 @@ func _pantalla() -> void:
 	p.mapa.aplicar(_recta(p.reto, 8))
 	await process_frame
 	_check(bool(p.juicio["ok"]) and p.por_que_no() == "", "la línea cumple (%s)" % p.juicio)
+	var av := HojaReto.avance(p)
+	_check(av.find_children("*", "Label", true, false).any(func(x: Label) -> bool: return x.text == Tema.miles(PantallaReto._redondo(p.estudio["viajes"]))), "en el computador, la carta de avance dice los viajes")
+	av.free()
 	p._presentar()
 	await process_frame
 	var h := p.find_child("HojaReto", true, false)

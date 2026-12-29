@@ -23185,3 +23185,6 @@ msgstr "España avenue"
 
 msgid "Av. Diego Portales"
 msgstr "Diego Portales avenue"
+
+msgid " Un imprevisto puede sumar semanas."
+msgstr " A setback can add weeks."

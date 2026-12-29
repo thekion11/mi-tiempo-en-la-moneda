@@ -58,6 +58,7 @@ func _correr() -> void:
 	_check(FamiliaObra.de(tren) == "tren_rapido" and FamiliaObra.de(tren.merged({"primer_tramo": true})) == "tren", "el primer tramo del tren no celebra la llegada al mar")
 	_muchas_obras(datos, partido)
 	_por_tramos(datos)
+	_corta(datos, partido)
 	_check(n == 15, "se revisaron las 15 variantes")
 	if _fallos == 0:
 		print("COMITE PLAZOS OK")
@@ -94,6 +95,14 @@ func _muchas_obras(datos: Dictionary, partido: Dictionary) -> void:
 	_check(absf(suma / 12.0 - float(dice["semanas"])) < 0.08 * float(dice["semanas"]), "dice %d semanas y tarda %.0f" % [dice["semanas"], suma / 12.0])
 
 
+func _corta(datos: Dictionary, partido: Dictionary) -> void:
+	## En una partida corta (52 semanas) no se promete «en tu mandato» lo que tarda dos años.
+	var m := Partida.crear(datos, 5, partido.merged({"duracion": "corta"}))
+	m.estado.etapa = "gobierno"
+	var o := TextosLinea.apertura_obra(m, 550, "metropolitana", 0.0, "prop_buses_maipu")
+	_check(int(o["semanas"]) > m.turnos_mandato() and not bool(o["en_mandato"]), "partida corta: %d semanas no caben en %d" % [o["semanas"], m.turnos_mandato()])
+
+
 func _por_tramos(datos: Dictionary) -> void:
 	## Las dos ceremonias de una obra por tramos suman lo prometido, y dicen las semanas que pasaron.
 	var m := AyudaV2.gobierno(datos, 77)
@@ -104,14 +113,18 @@ func _por_tramos(datos: Dictionary) -> void:
 	while m.estado.obras_en_curso.has(o):
 		m.obras.avanzar(m.estado, m.estado.dias_por_turno, func(ef: Dictionary, k: float, _r: String) -> void: llega[0] += float(ef["delta"]) * k, func(_a: Variant) -> void: pass)
 		sem += 1
+		m.estado.turno_actual += 1  # pasa la semana, como en MotorTurno
+		m.estado.dia_actual += m.estado.dias_por_turno
 		if o.has("tramo") and frases.is_empty():
-			frases.append(Inauguracion.detalles(m, o.merged({"primer_tramo": true}))[0])
-			_check(absi(ObrasVista.semanas_de_obra(m, o) - sem) <= 1, "el primer tramo dice las semanas que tomó (%d y %d)" % [ObrasVista.semanas_de_obra(m, o), sem])
+			var prim := o.merged({"primer_tramo": true})
+			frases.append(Inauguracion.detalles(m, prim)[0])
+			_check(ObrasVista.semanas_de_obra(m, prim) == sem, "el primer tramo dice las semanas que tomó (%d y %d)" % [ObrasVista.semanas_de_obra(m, prim), sem])
+			o["dias_avanzados"] = int(o["dias_avanzados"]) + 100  # acelerada: tarda menos y la ceremonia lo dice
 	frases.append(Inauguracion.detalles(m, o)[0])
 	_check(frases[0].contains("+2 ") or frases[0].contains("+2,0"), "el primer tramo celebra el 40 %% (%s)" % frases[0])
 	_check(frases[1].contains("+3 ") or frases[1].contains("+3,0"), "al completarla, el resto (%s)" % frases[1])
 	_check(is_equal_approx(llega[0], 5.0), "y juntas llega lo prometido")
-	_check(absi(ObrasVista.semanas_de_obra(m, o) - sem) <= 1, "la ceremonia final también dice las semanas reales (%d y %d)" % [ObrasVista.semanas_de_obra(m, o), sem])
+	_check(ObrasVista.semanas_de_obra(m, o) == sem, "la ceremonia final también dice las semanas reales (%d y %d)" % [ObrasVista.semanas_de_obra(m, o), sem])
 	Idioma.aplicar("en")
 	_check(Idioma.obra("Tren rápido Santiago–Valparaíso · Trazado propio").ends_with("Your own route"), "la variante a mano se traduce en el nombre de la obra")
 	Idioma.aplicar("es")
