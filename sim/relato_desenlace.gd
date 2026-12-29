@@ -21,22 +21,32 @@ static func _t(texto: String) -> String:
 	return String(TranslationServer.translate(texto)) if texto != "" else texto
 
 
+static func ingles() -> bool:
+	## Si el juego está en inglés, para las cifras (coma de miles, punto decimal). Lee TranslationServer: la simulación no usa Idioma; en las pruebas sin idioma queda «es».
+	return TranslationServer.get_locale().begins_with("en")
+
+
 static func miles(n: int) -> String:
-	## Entero con punto de miles (formato chileno): 9000 -> «9.000».
+	## Entero con punto de miles (formato chileno): 9000 -> «9.000»; en inglés con coma, «9,000», como Tema.miles en la interfaz.
+	var sep := "," if ingles() else "."
 	var s := str(absi(n))
 	var res := ""
 	while s.length() > 3:
-		res = "." + s.substr(s.length() - 3) + res
+		res = sep + s.substr(s.length() - 3) + res
 		s = s.substr(0, s.length() - 3)
 	return ("-" if n < 0 else "") + s + res
 
 
 static func cifra(v: Variant) -> String:
 	## Número para un texto, redondeado a un decimal: entero con miles si el decimal es cero; si no, un decimal con coma.
+	if not is_finite(float(v)):
+		return str(v)  # inf o nan tal cual (antes salía «0,inf»)
 	var t := "%.1f" % float(v)
 	if t.ends_with(".0"):
 		return miles(t.to_int())
-	return t.replace(".", ",")
+	var entero := t.get_slice(".", 0)  # la parte entera también con su separador de miles: «1.234,5» o «1,234.5»
+	var signo := "-" if entero.begins_with("-") else ""
+	return signo + miles(absi(entero.to_int())) + ("." if ingles() else ",") + t.get_slice(".", 1)
 
 
 static func conteo(clave: String, n: int) -> String:
@@ -46,10 +56,13 @@ static func conteo(clave: String, n: int) -> String:
 
 
 static func _citar(titulos: Array) -> String:
-	var q: Array = titulos.map(func(t: String) -> String: return "«%s»" % t)
+	## Títulos entre comillas y en lista: «A», «B» y «C»; en inglés traducidos, “A”, “B” and “C” (play-review 29-dic: salía «A» y «B» en español),
+	## y las comillas de adentro pasan a simples: “Clean-up plan for ‘sacrifice zones’”.
+	var en := ingles()
+	var q: Array = titulos.map(func(t: String) -> String: return ("“%s”" % _t(t).replace("“", "‘").replace("”", "’")) if en else "«%s»" % _t(t))  # sin “ ” anidadas
 	if q.size() <= 1:
 		return "".join(q)
-	return ", ".join(q.slice(0, q.size() - 1)) + " y " + String(q[q.size() - 1])
+	return ", ".join(q.slice(0, q.size() - 1)) + (" and " if en else " y ") + String(q[q.size() - 1])
 
 
 static func destacadas(m: MotorTurno, r: Dictionary) -> Array:
@@ -106,15 +119,18 @@ static func valores(m: MotorTurno, r: Dictionary) -> Dictionary:
 	v["rupturas_txt"] = conteo("rupturas", int(r["rupturas"]))
 	v["leyes_titulos"] = _citar(destacadas(m, r))
 	var obras := e.obras_terminadas
-	v["obra"] = String(obras[obras.size() - 1].get("nombre", "")) if not obras.is_empty() else ""
+	v["obra"] = NombreCompuesto.de_obra(obras[obras.size() - 1], e.lineas_jugador) if not obras.is_empty() else ""  # «título · variante»: la variante traducida; el nombre propio de la línea, tal cual
 	v["obras_otras"] = conteo("obras", obras.size() - 1)
 	v["obras_txt"] = conteo("obras", int(r["obras"]))
 	v["empresa"] = ""
 	var creadas: Dictionary = e.extra.get("empresas_prop", {}).get("creadas", {})
 	if not creadas.is_empty():
 		var sec := String(creadas[creadas.keys()[creadas.size() - 1]])
-		v["empresa"] = String(m.mod.empresas.prop.cfg()["sectores"].get(sec, {}).get("nombre", ""))
-	v["linea"] = String(e.lineas_jugador[e.lineas_jugador.size() - 1].get("nombre", "")) if not e.lineas_jugador.is_empty() else ""
+		v["empresa"] = _t(String(m.mod.empresas.prop.cfg()["sectores"].get(sec, {}).get("nombre", "")))
+	v["linea"] = ""
+	if not e.lineas_jugador.is_empty():  # el nombre que escribió el jugador queda tal cual; el título de la propuesta, traducido
+		var lj: Dictionary = e.lineas_jugador[e.lineas_jugador.size() - 1]
+		v["linea"] = String(lj.get("nombre", "")) if bool(lj.get("nombre_propio", false)) else _t(String(lj.get("nombre", "")))
 	var antigua := bool(r.get("epoca_antigua", false))  # repaso del 29-dic: antes de 1990 el gabinete lleva los apodos de hoy («Ex Alcalde de…»)
 	v["traicion"] = "" if antigua else _t(_nombre(m, String(r.get("traicion_id", ""))))
 	v["leal"] = "" if antigua else _t(_nombre(m, _leal(m, r)))
