@@ -20920,6 +20920,18 @@ msgstr "Transition with support"
 msgid "Termina el gobierno de Aylwin (1990-1994) con al menos 50 puntos de aprobación."
 msgstr "Finish Aylwin's government (1990-1994) with at least 50 approval points."
 
+msgid "Suroriente"
+msgstr "Suroriente"
+
+msgid "Surponiente"
+msgstr "Surponiente"
+
+msgid "Norponiente"
+msgstr "Norponiente"
+
+msgid "Nororiente"
+msgstr "Nororiente"
+
 msgid "encargo propio"
 msgstr "own errand"
 
