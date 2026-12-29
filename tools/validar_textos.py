@@ -63,10 +63,15 @@ def revisar(nombre: str, datos) -> list:
     return errores
 
 
+# Claves de los bancos de líneas que no son frases de un personaje: notas para quien edita y prefijos de ids
+# (voces_escritas.json › generador › muletillas_quien: «coalicion:», «partido:»).
+NO_SON_FRASES = {"nota", "muletillas_nota", "muletillas_quien"}
+
+
 def revisar_lineas(obj, ruta="lineas_personajes.json") -> list:
     """Bancos de líneas de los personajes: cada frase (cualquier texto del archivo salvo la nota) con las mismas reglas que los demás textos."""
     if isinstance(obj, dict):
-        return [e for k, v in obj.items() if k != "nota" for e in revisar_lineas(v, f"{ruta}/{k}")]
+        return [e for k, v in obj.items() if k not in NO_SON_FRASES for e in revisar_lineas(v, f"{ruta}/{k}")]
     if isinstance(obj, list):
         return [e for i, v in enumerate(obj) for e in revisar_lineas(v, f"{ruta}[{i}]")]
     return revisar("lineas", {"id": ruta, "descripcion": obj}) if isinstance(obj, str) else []
