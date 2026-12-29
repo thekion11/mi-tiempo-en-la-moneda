@@ -112,6 +112,12 @@ func _carta(cual: String) -> Button:
 	return b
 
 
+func color_mini(colores: Dictionary, id: String) -> Color:
+	if mapa.atenuadas.has(id):  # fuera del territorio de la época
+		return Color("#16405F")
+	return colores.get(id, Tema.color_aprobacion(float(mapa.valores.get(id, 50.0))))
+
+
 func _mini(ci: Control, colores: Dictionary) -> void:
 	## Chile chico con los mismos polígonos del mapa: el dibujo de la carta es la capa de verdad, no un ícono.
 	var h := ci.size.y - 4.0
@@ -119,9 +125,7 @@ func _mini(ci: Control, colores: Dictionary) -> void:
 	var en := Transform2D(0.0, Vector2(h * mapa.estirar_x, h), 0.0, Vector2((ci.size.x - ancho) * 0.5, 2.0))
 	for paso in 2:  # primero la sombra de todas, para que ninguna caiga sobre su vecina
 		for id: String in mapa._mallas:
-			var color: Color = colores.get(id, Tema.color_aprobacion(float(mapa.valores.get(id, 50.0))))
-			if mapa.atenuadas.has(id):  # fuera del territorio de la época
-				color = Color("#16405F")
+			var color := color_mini(colores, id)
 			ci.draw_set_transform_matrix(en.translated(Vector2(2.0, 2.5)) if paso == 0 else en)
 			ci.draw_mesh(mapa._mallas[id], null, Transform2D.IDENTITY, Color(0, 0, 0, 0.35) if paso == 0 else color)
 	ci.draw_set_transform_matrix(Transform2D.IDENTITY)

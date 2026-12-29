@@ -17,7 +17,7 @@ static func disponibles(m: MotorTurno) -> Array[String]:
 	if m.estado.etapa != "gobierno":
 		return r
 	r.append("obras")
-	if m.mod.voz.activo() and not EscenarioCalendario.otro_tiempo(m.estado.partido.get("escenario")):  # se eligen por votación desde 2021 (Ley 21.073)
+	if m.mod.voz.activo() and not EscenarioCalendario.otro_tiempo(m.estado.partido.get("escenario")):  # las del catálogo son las de hoy: en otra época no van
 		r.append_array(["alcaldes", "gobernadores"])
 	return r
 
@@ -98,7 +98,7 @@ static func _obras(m: MotorTurno) -> Dictionary:
 		_poner(c, id, float(a + b), str(a + b), Tema.ORO if a > 0 else (Tema.bien() if b > 0 else SIN_DATO))
 	c["leyenda"] = [[Tema.ORO, "En obra"], [Tema.bien(), "Listas"], [SIN_DATO, "Sin obras"]]
 	c["resumen"] = Tema.cuantos(curso, "en curso", "en curso")
-	var sin := m.estado.obras_en_curso.size() - curso  # jugaste su carta sin elegir región: existen, pero no hay dónde pintarlas
+	var sin := int(en.get("", 0)) + int(fin.get("", 0))  # jugaste su carta sin elegir región: existen, pero no hay dónde pintarlas
 	if sin > 0:
 		c["resumen"] += Idioma.t(" · %d sin región") % sin
 	return c

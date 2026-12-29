@@ -57,7 +57,9 @@ func _datos(datos: Dictionary) -> void:
 	_check(ob["leyenda"][0][0] == ob["colores"]["biobio"] and ob["leyenda"][1][0] == ob["colores"]["maule"] and ob["leyenda"][2][0] == ob["colores"]["aysen"] and String(ob["leyenda"][1][1]) == "Listas", "la leyenda usa los colores del mapa")
 	m.obras.iniciar(m.estado, "Posta", 300, "", "", [])
 	_check(CapasPintura.resumen(m, "obras") == "2 en curso · 1 sin región", "una obra sin región se dice (%s)" % CapasPintura.resumen(m, "obras"))
-	m.estado.obras_en_curso.pop_back()
+	m.estado.obras_terminadas.append(m.estado.obras_en_curso.pop_back())
+	_check(CapasPintura.resumen(m, "obras") == "2 en curso · 1 sin región", "terminada también (%s)" % CapasPintura.resumen(m, "obras"))
+	m.estado.obras_terminadas.pop_back()
 	var s: Dictionary = m.mod.voz.st()
 	var i: int = m.mod.voz.ids.find("nuble")
 	s["g"][i] = 90.0
@@ -81,6 +83,9 @@ func _datos(datos: Dictionary) -> void:
 	_check(CapasPintura.datos(m, "gobernadores")["textos"]["maule"] == "64", "64,7 no se muestra como 65, que ya sería verde")
 	var a := CapasPintura.datos(m, "alcaldes")
 	_check(is_equal_approx(float(a["valores"]["nuble"]), 80.0 - 5.0 * float(m.mod.voz.na - 1)), "alcaldes antes de votar: el trato promedio (%s)" % str(a["valores"]["nuble"]))
+	for k in m.mod.voz.na:
+		s["a"][m.mod.voz.na * m.mod.voz.ids.find("maule") + k] = 64.7
+	_check(CapasPintura.datos(m, "alcaldes")["textos"]["maule"] == "64", "en alcaldes tampoco se redondea hacia arriba")
 	m.intermedias._primera(m.intermedias._entrada())
 	var fila: Dictionary = (m.estado.intermedias["regiones"] as Array).filter(func(f: Dictionary) -> bool: return f["id"] == "nuble")[0]
 	a = CapasPintura.datos(m, "alcaldes")
@@ -141,6 +146,9 @@ func _pantalla(datos: Dictionary, caso: Array) -> void:
 	_check(dia._capa.get_children().filter(func(h: Node) -> bool: return h is SelectorCapas).size() == 1, "%s: un segundo toque no abre otro encima" % donde)
 	_check(root.gui_get_focus_owner() == sel.find_child("Capa_aprobacion", true, false), "%s: el teclado entra a la carta puesta" % donde)
 	var hoja := sel.get_node("Tarjeta") as Control
+	dia._mapa.atenuadas["arica"] = true
+	_check(sel.color_mini({"arica": Tema.ORO}, "arica") == Color("#16405F") and sel.color_mini({"maule": Tema.ORO}, "maule") == Tema.ORO, "%s: en la carta, lo que no era parte del país va apagado" % donde)
+	dia._mapa.atenuadas.erase("arica")
 	var vista := sel.size
 	_check(hoja.position.x >= 0.0 and hoja.position.x + hoja.size.x <= vista.x + 1.0 and hoja.position.y >= 0.0 and hoja.position.y + hoja.size.y <= vista.y + 1.0, "%s: la hoja cabe (%s en %s)" % [donde, hoja.get_rect(), vista])
 	var sc := sel.find_child("Volver", true, false).get_parent().get_parent() as ScrollContainer
