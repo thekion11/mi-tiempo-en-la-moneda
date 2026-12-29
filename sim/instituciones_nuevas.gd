@@ -177,6 +177,7 @@ static func _fallos(m: MotorTurno, nom: Nombramientos, sem: int) -> void:
 		var c: Dictionary = evento_def(m, "reclamo_ambiental")["opciones"][0]["fallo"]
 		var r: Dictionary = c["rechaza" if nom.azar("fallo:%s" % String(o["id"])) < float(c["prob_rechaza"]) else "acoge"]
 		o["dias_totales"] = int(o["dias_totales"]) + int(r.get("obra_dias", 0))
+		o["fase"] = MotorObras.fase_de(o)
 		for x in r["efectos"]:
 			m.fx.aplicar_efecto((x as Dictionary).duplicate(), 1.0, String(f["region"]))
 		nom.aviso_texto("fallo_ambiental_%s" % String(o["id"]), String(r["titulo"]), Nombramientos.texto_de(String(r["texto"]), {"obra": String(o["nombre"])}))
@@ -224,6 +225,7 @@ static func decidir(m: MotorTurno, nom: Nombramientos, idx: int) -> Dictionary:
 		for o in m.estado.obras_en_curso:
 			if (String(o["id"]) == String(p["obra"])) if p.has("obra") else String(o["carta_id"]) == String(p["carta"]):
 				o["dias_totales"] = int(o["dias_totales"]) + int(op.get("obra_dias", 0))  # esperar el fallo atrasa la obra
+				o["fase"] = MotorObras.fase_de(o)
 				if op.has("obra_escala"):  # cambiar el proyecto: rinde menos al terminar
 					for f in o["efectos_final"]:
 						f["delta"] = float(f["delta"]) * float(op["obra_escala"])
