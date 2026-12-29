@@ -184,7 +184,7 @@ def main() -> None:
     rodar = secuencia(juntas)
     aviso = secuencia([(tono(0, 0.0), 2.6), (tono(659, 0.28, 0.35, decay=3, arm=2.0), 0.02), (tono(523, 0.5, 0.35, decay=2.5, arm=2.0), 0.0)])
     guardar("tren", mezcla(motor, rodar, ruido(2.6, 0.12, decay=0.6, lp=0.05), aviso))
-    # bus: un bus que llega al paradero: motor que baja de vueltas (fundamental grave con armónicos de 200 a 600 Hz y un latido de
+    # bus: un bus que llega al paradero: motor que baja de vueltas (fundamental grave con armónicos de unos 160 a 575 Hz y un latido de
     # pistones, para que se oiga en el parlante de un teléfono), el soplo del freno de aire y dos toques cortos de bocina.
     m = int(SR * 1.5)
     rugido = []

@@ -2916,7 +2916,7 @@ Segunda de las cinco ideas de metro que eligió el dueño («Prepara las cinco»
 
 **Qué suena:** al cortar la cinta, la escuela toca su `campanilla` en lugar de la fanfarria (su botón es «Tocar la campana»). Las familias de Metro, tranvía y trenes suman `tren` y las de buses suman `bus`, cuando cae la cinta (`Inauguracion.LLEGADA`). Teleférico, ascensor, barcaza y ciclovía siguen solo con la fanfarria. En tono sobrio (crisis, dictadura, cementerio) no suena la llegada. Con movimiento reducido el sonido de llegada suena igual, sin la animación.
 
-**Síntesis** (`tools/audio/generar_sonidos.py campanilla tren bus`, sin muestras de terceros): campana de mano con parciales inarmónicos; tren con zumbido del motor que baja, golpes de ruedas en las juntas cada vez más espaciados y un aviso genérico de dos tonos (no el de ninguna red real); bus con motor que baja de vueltas (armónicos de 200 a 600 Hz y latido de pistones, para que se oiga en el parlante de un teléfono), soplo del freno de aire y dos toques de bocina. Volumen -8 dB en `Feedback.VOLUMENES`.
+**Síntesis** (`tools/audio/generar_sonidos.py campanilla tren bus`, sin muestras de terceros): campana de mano con parciales inarmónicos; tren con zumbido del motor que baja, golpes de ruedas en las juntas cada vez más espaciados y un aviso genérico de dos tonos (no el de ninguna red real); bus con motor que baja de vueltas (armónicos de unos 160 a 575 Hz y latido de pistones, para que se oiga en el parlante de un teléfono), soplo del freno de aire y dos toques de bocina. Volumen -8 dB en `Feedback.VOLUMENES`.
 
 **Pruebas:** `tests/test_sonidos_inauguracion.gd` (familias de `LLEGADA` existen, sonidos registrados y archivos de 0,5 a 4 s).
 
