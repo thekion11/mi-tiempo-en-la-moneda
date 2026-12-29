@@ -29,7 +29,7 @@ func listo(mz: MotorMazo, _m: MotorTurno) -> bool:
 		nat = Nativo.crear("NucleoMazo")
 		_mr = weakref(_m)
 		_zr = weakref(mz)
-	if nat == null:
+	if nat == null or _m.indices.vigencia:  # cartas con «vigencia» (épocas): el núcleo no la conoce, sigue la ruta GDScript (la referencia)
 		return false
 	if not is_same(_m.catalogo_leyes, _cl) or not is_same(_m.indices, _ix) or not is_same(_m._cartas_por_id, _pid):
 		_cl = _m.catalogo_leyes

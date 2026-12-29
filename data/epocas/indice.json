@@ -394,6 +394,7 @@
     "evt_hr_mundo": 2026,
     "evt_vit_sede_carpeta": 2013,
     "evt_vit_sede_gana": 2013,
+    "evt_vit_sede_gana_j": 2013,
     "evt_vit_sede_pierde": 2013,
     "evt_vit_sede_obras": 2013,
     "evt_vit_sede_apertura": 2013,
@@ -2808,7 +2809,7 @@
    "cartas": [
     {
      "desde": 1541,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_cabildo_abierto",
       "categoria": "politica",
@@ -2837,7 +2838,7 @@
     },
     {
      "desde": 1609,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_real_audiencia",
       "categoria": "estado",
@@ -2912,7 +2913,7 @@
     },
     {
      "desde": 1641,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_parlamento",
       "categoria": "politica",
@@ -2955,7 +2956,7 @@
     },
     {
      "desde": 1600,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_real_situado",
       "categoria": "hacienda",
@@ -2988,7 +2989,7 @@
     },
     {
      "desde": 1541,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_fuertes_biobio",
       "categoria": "seguridad",
@@ -3036,7 +3037,7 @@
     },
     {
      "desde": 1541,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_comercio_lima",
       "categoria": "economia",
@@ -3071,7 +3072,7 @@
     },
     {
      "desde": 1541,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_hospital",
       "categoria": "salud",
@@ -3108,7 +3109,7 @@
     },
     {
      "desde": 1738,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_universidad_san_felipe",
       "categoria": "educacion",
@@ -3137,7 +3138,7 @@
     },
     {
      "desde": 1743,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_casa_moneda",
       "categoria": "hacienda",
@@ -3205,7 +3206,7 @@
     },
     {
      "desde": 1541,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_tajamares",
       "categoria": "obras",
@@ -3238,7 +3239,7 @@
     },
     {
      "desde": 1780,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_camino_valparaiso",
       "categoria": "transportes",
@@ -3283,7 +3284,7 @@
     },
     {
      "desde": 1773,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_intendencias",
       "categoria": "estado",
@@ -3316,7 +3317,7 @@
     },
     {
      "desde": 1787,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_abolir_encomienda",
       "categoria": "social",
@@ -3358,7 +3359,7 @@
     },
     {
      "desde": 1790,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_consulado",
       "categoria": "economia",
@@ -3385,7 +3386,7 @@
     },
     {
      "desde": 1790,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_academia_san_luis",
       "categoria": "educacion",
@@ -3424,7 +3425,7 @@
     },
     {
      "desde": 1541,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_visita_reino",
       "categoria": "politica",
@@ -3461,7 +3462,7 @@
     },
     {
      "desde": 1541,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_acuerdo_obispo",
       "categoria": "politica",
@@ -3490,7 +3491,7 @@
     },
     {
      "desde": 1541,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_milicias",
       "categoria": "seguridad",
@@ -3519,7 +3520,7 @@
     },
     {
      "desde": 1541,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_alcabala",
       "categoria": "hacienda",
@@ -3555,7 +3556,7 @@
     },
     {
      "desde": 1753,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_estanco",
       "categoria": "hacienda",
@@ -3588,7 +3589,7 @@
     },
     {
      "desde": 1541,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_bando",
       "categoria": "estado",
@@ -3735,8 +3736,8 @@
      }
     },
     {
-     "desde": 1810,
-     "hasta": 1831,
+     "desde": "1810-09-18",
+     "hasta": "1831-09-17",
      "carta": {
       "id": "esc_c_ind_comercio_libre",
       "categoria": "economia",
@@ -3770,8 +3771,8 @@
      }
     },
     {
-     "desde": 1810,
-     "hasta": 1831,
+     "desde": "1810-09-18",
+     "hasta": "1831-09-17",
      "carta": {
       "id": "esc_c_ind_congreso",
       "categoria": "politica",
@@ -3825,11 +3826,15 @@
       },
       "dato_real": "El primer Congreso Nacional se instaló en Santiago el 4 de julio de 1811 con diputados elegidos por los partidos del reino; lo disolvió José Miguel Carrera en diciembre de ese año.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): Primer Congreso Nacional"
-     }
+     },
+     "no_gobiernos": [
+      "gob_osorio_1814",
+      "gob_marco_del_pont_1815"
+     ]
     },
     {
      "desde": 1811,
-     "hasta": 1831,
+     "hasta": "1831-09-17",
      "carta": {
       "id": "esc_c_ind_periodico",
       "categoria": "social",
@@ -3860,11 +3865,15 @@
       },
       "dato_real": "La Aurora de Chile, el primer periódico del país, apareció el 13 de febrero de 1812 en la imprenta traída de Estados Unidos; la dirigió fray Camilo Henríquez.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): Aurora de Chile (1812-1813)"
-     }
+     },
+     "no_gobiernos": [
+      "gob_osorio_1814",
+      "gob_marco_del_pont_1815"
+     ]
     },
     {
      "desde": 1812,
-     "hasta": 1831,
+     "hasta": "1831-09-17",
      "carta": {
       "id": "esc_c_ind_instituto",
       "categoria": "educacion",
@@ -3889,11 +3898,15 @@
       ],
       "dato_real": "El Instituto Nacional se inauguró el 10 de agosto de 1813, junto con la Biblioteca Nacional; cerró durante la Reconquista y se reabrió en 1819.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): El Instituto Nacional"
-     }
+     },
+     "no_gobiernos": [
+      "gob_osorio_1814",
+      "gob_marco_del_pont_1815"
+     ]
     },
     {
      "desde": 1813,
-     "hasta": 1831,
+     "hasta": "1831-09-17",
      "carta": {
       "id": "esc_c_ind_biblioteca",
       "categoria": "social",
@@ -3924,11 +3937,15 @@
       },
       "dato_real": "La Biblioteca Nacional se fundó en 1813 con los libros de la Universidad de San Felipe y donaciones de particulares, para que el pueblo se instruyera.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): El Instituto Nacional"
-     }
+     },
+     "no_gobiernos": [
+      "gob_osorio_1814",
+      "gob_marco_del_pont_1815"
+     ]
     },
     {
      "desde": 1811,
-     "hasta": 1823,
+     "hasta": "1823-01-27",
      "carta": {
       "id": "esc_c_ind_libertad_vientres",
       "categoria": "social",
@@ -3961,11 +3978,15 @@
       },
       "dato_real": "En octubre de 1811 el Congreso declaró libres a los hijos de esclavos nacidos en Chile (aprobada el 11 y promulgada el 15); la esclavitud se abolió por completo en 1823.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): Primer Congreso Nacional"
-     }
+     },
+     "no_gobiernos": [
+      "gob_osorio_1814",
+      "gob_marco_del_pont_1815"
+     ]
     },
     {
      "desde": 1814,
-     "hasta": 1831,
+     "hasta": "1831-09-17",
      "carta": {
       "id": "esc_c_ind_ejercito",
       "categoria": "seguridad",
@@ -3990,11 +4011,15 @@
       ],
       "dato_real": "En 1817, tras Chacabuco, se fundó la Academia Militar para formar oficiales del ejército de la nueva república.",
       "fuente": "BCN, Historia Política Legislativa: Periodo 1811-1823"
-     }
+     },
+     "no_gobiernos": [
+      "gob_osorio_1814",
+      "gob_marco_del_pont_1815"
+     ]
     },
     {
-     "desde": 1817,
-     "hasta": 1831,
+     "desde": "1817-02-16",
+     "hasta": "1831-09-17",
      "carta": {
       "id": "esc_c_ind_escuadra",
       "categoria": "seguridad",
@@ -4042,7 +4067,7 @@
     },
     {
      "desde": 1821,
-     "hasta": 1831,
+     "hasta": "1831-09-17",
      "carta": {
       "id": "esc_c_ind_emprestito",
       "categoria": "hacienda",
@@ -4086,7 +4111,7 @@
     },
     {
      "desde": 1821,
-     "hasta": 1831,
+     "hasta": "1831-09-17",
      "carta": {
       "id": "esc_c_ind_escuelas_mutuas",
       "categoria": "educacion",
@@ -4127,7 +4152,7 @@
     },
     {
      "desde": 1819,
-     "hasta": 1831,
+     "hasta": "1831-09-17",
      "carta": {
       "id": "esc_c_ind_cementerio",
       "categoria": "salud",
@@ -4155,8 +4180,8 @@
      }
     },
     {
-     "desde": 1823,
-     "hasta": 1831,
+     "desde": "1823-01-28",
+     "hasta": "1831-09-17",
      "carta": {
       "id": "esc_c_ind_asambleas",
       "categoria": "descentralizacion",
@@ -4197,8 +4222,8 @@
      }
     },
     {
-     "desde": 1810,
-     "hasta": 1831,
+     "desde": "1810-09-18",
+     "hasta": "1831-09-17",
      "carta": {
       "id": "esc_c_ind_caudillos",
       "categoria": "politica",
@@ -4226,8 +4251,8 @@
      }
     },
     {
-     "desde": 1817,
-     "hasta": 1831,
+     "desde": "1817-02-16",
+     "hasta": "1831-09-17",
      "carta": {
       "id": "esc_c_ind_aduana",
       "categoria": "hacienda",
@@ -4265,8 +4290,8 @@
      }
     },
     {
-     "desde": 1810,
-     "hasta": 1831,
+     "desde": "1810-09-18",
+     "hasta": "1831-09-17",
      "carta": {
       "id": "esc_c_ind_cabildos_provincia",
       "categoria": "descentralizacion",
@@ -4291,7 +4316,7 @@
     },
     {
      "desde": 1840,
-     "hasta": 1891,
+     "hasta": "1891-08-30",
      "carta": {
       "id": "esc_c_rep_universidad",
       "categoria": "educacion",
@@ -4330,7 +4355,7 @@
     },
     {
      "desde": 1840,
-     "hasta": 1891,
+     "hasta": "1891-08-30",
      "carta": {
       "id": "esc_c_rep_escuela_normal",
       "categoria": "educacion",
@@ -4371,7 +4396,7 @@
     },
     {
      "desde": 1855,
-     "hasta": 1891,
+     "hasta": "1891-08-30",
      "carta": {
       "id": "esc_c_rep_instruccion_primaria",
       "categoria": "educacion",
@@ -4400,7 +4425,7 @@
     },
     {
      "desde": 1845,
-     "hasta": 1891,
+     "hasta": "1891-08-30",
      "carta": {
       "id": "esc_c_rep_artes_oficios",
       "categoria": "educacion",
@@ -4445,7 +4470,7 @@
     },
     {
      "desde": 1849,
-     "hasta": 1891,
+     "hasta": "1891-08-30",
      "carta": {
       "id": "esc_c_rep_ferrocarril",
       "categoria": "transportes",
@@ -4509,7 +4534,7 @@
     },
     {
      "desde": 1852,
-     "hasta": 1891,
+     "hasta": "1891-08-30",
      "carta": {
       "id": "esc_c_rep_telegrafo",
       "categoria": "transportes",
@@ -4542,7 +4567,7 @@
     },
     {
      "desde": 1855,
-     "hasta": 1891,
+     "hasta": "1891-08-30",
      "carta": {
       "id": "esc_c_rep_credito_hipotecario",
       "categoria": "economia",
@@ -4589,7 +4614,7 @@
     },
     {
      "desde": 1845,
-     "hasta": 1891,
+     "hasta": "1891-08-30",
      "carta": {
       "id": "esc_c_rep_colonizacion",
       "categoria": "descentralizacion",
@@ -4631,7 +4656,7 @@
     },
     {
      "desde": 1843,
-     "hasta": 1891,
+     "hasta": "1891-08-30",
      "carta": {
       "id": "esc_c_rep_estadistica",
       "categoria": "estado",
@@ -4658,7 +4683,7 @@
     },
     {
      "desde": 1833,
-     "hasta": 1891,
+     "hasta": "1891-08-30",
      "carta": {
       "id": "esc_c_rep_facultades",
       "categoria": "politica",
@@ -4708,7 +4733,7 @@
     },
     {
      "desde": 1831,
-     "hasta": 1891,
+     "hasta": "1891-08-30",
      "carta": {
       "id": "esc_c_rep_amnistia",
       "categoria": "politica",
@@ -4820,7 +4845,7 @@
      }
     },
     {
-     "desde": 1885,
+     "desde": "1886-09-18",
      "hasta": 1924,
      "carta": {
       "id": "esc_c_rep_plan_obras",
@@ -4882,7 +4907,7 @@
      }
     },
     {
-     "desde": 1885,
+     "desde": "1886-09-18",
      "hasta": 1924,
      "carta": {
       "id": "esc_c_rep_pedagogico",
@@ -4912,7 +4937,7 @@
     },
     {
      "desde": 1831,
-     "hasta": 1891,
+     "hasta": "1891-08-30",
      "carta": {
       "id": "esc_c_rep_mineria",
       "categoria": "economia",
@@ -5076,7 +5101,7 @@
     },
     {
      "desde": 1812,
-     "hasta": 1932,
+     "hasta": "1932-12-23",
      "carta": {
       "id": "esc_c_rep_prensa_opositora",
       "categoria": "oposicion",
@@ -5116,7 +5141,7 @@
     },
     {
      "desde": 1812,
-     "hasta": 1932,
+     "hasta": "1932-12-23",
      "carta": {
       "id": "esc_c_rep_tertulia",
       "categoria": "oposicion",
@@ -5149,7 +5174,7 @@
     },
     {
      "desde": 1892,
-     "hasta": 1932,
+     "hasta": "1932-12-23",
      "carta": {
       "id": "esc_c_par_comuna",
       "categoria": "descentralizacion",
@@ -5174,7 +5199,7 @@
     },
     {
      "desde": 1906,
-     "hasta": 1932,
+     "hasta": "1932-12-23",
      "carta": {
       "id": "esc_c_par_habitaciones",
       "categoria": "vivienda",
@@ -5219,7 +5244,7 @@
     },
     {
      "desde": 1907,
-     "hasta": 1932,
+     "hasta": "1932-12-23",
      "carta": {
       "id": "esc_c_par_oficina_trabajo",
       "categoria": "social",
@@ -5251,8 +5276,8 @@
      }
     },
     {
-     "desde": 1891,
-     "hasta": 1932,
+     "desde": "1891-08-31",
+     "hasta": "1932-12-23",
      "carta": {
       "id": "esc_c_par_escuelas",
       "categoria": "educacion",
@@ -5276,8 +5301,8 @@
      }
     },
     {
-     "desde": 1891,
-     "hasta": 1932,
+     "desde": "1891-08-31",
+     "hasta": "1932-12-23",
      "carta": {
       "id": "esc_c_par_alcantarillado",
       "categoria": "obras",
@@ -5328,8 +5353,8 @@
      }
     },
     {
-     "desde": 1891,
-     "hasta": 1932,
+     "desde": "1891-08-31",
+     "hasta": "1932-12-23",
      "carta": {
       "id": "esc_c_par_longitudinal",
       "categoria": "transportes",
@@ -5393,7 +5418,7 @@
     },
     {
      "desde": 1910,
-     "hasta": 1932,
+     "hasta": "1932-12-23",
      "carta": {
       "id": "esc_c_par_puerto",
       "categoria": "obras",
@@ -5456,7 +5481,7 @@
      }
     },
     {
-     "desde": 1891,
+     "desde": "1891-08-31",
      "hasta": 1924,
      "carta": {
       "id": "esc_c_par_delegacion_obrera",
@@ -5493,7 +5518,7 @@
      }
     },
     {
-     "desde": 1891,
+     "desde": "1891-08-31",
      "hasta": 1924,
      "carta": {
       "id": "esc_c_par_rotativa",
@@ -5536,7 +5561,7 @@
     },
     {
      "desde": 1910,
-     "hasta": 1932,
+     "hasta": "1932-12-23",
      "carta": {
       "id": "esc_c_par_caja_ahorros",
       "categoria": "economia",
@@ -5574,8 +5599,8 @@
      }
     },
     {
-     "desde": 1891,
-     "hasta": 1932,
+     "desde": "1891-08-31",
+     "hasta": "1932-12-23",
      "carta": {
       "id": "esc_c_par_higiene",
       "categoria": "salud",
@@ -5616,7 +5641,7 @@
     },
     {
      "desde": 1924,
-     "hasta": 1938,
+     "hasta": "1938-12-23",
      "carta": {
       "id": "esc_c_cri_seguro_obrero",
       "categoria": "social",
@@ -5734,7 +5759,7 @@
     },
     {
      "desde": 1927,
-     "hasta": 1932,
+     "hasta": "1932-12-23",
      "carta": {
       "id": "esc_c_cri_obras_credito",
       "categoria": "obras",
@@ -5858,7 +5883,7 @@
     },
     {
      "desde": 1927,
-     "hasta": 1958,
+     "hasta": "1958-11-02",
      "carta": {
       "id": "esc_c_cri_credito_minero",
       "categoria": "economia",
@@ -5897,7 +5922,7 @@
     },
     {
      "desde": 1925,
-     "hasta": 1958,
+     "hasta": "1958-11-02",
      "carta": {
       "id": "esc_c_cri_arancel",
       "categoria": "economia",
@@ -5992,7 +6017,7 @@
     },
     {
      "desde": 1936,
-     "hasta": 1958,
+     "hasta": "1958-11-02",
      "carta": {
       "id": "esc_c_pre_caja_habitacion",
       "categoria": "vivienda",
@@ -6021,7 +6046,7 @@
     },
     {
      "desde": 1938,
-     "hasta": 1958,
+     "hasta": "1958-11-02",
      "carta": {
       "id": "esc_c_pre_medicina_preventiva",
       "categoria": "salud",
@@ -6512,7 +6537,7 @@
      }
     },
     {
-     "desde": 1964,
+     "desde": "1964-11-03",
      "hasta": 1972,
      "carta": {
       "id": "esc_c_ale_sindicatos_campesinos",
@@ -6558,8 +6583,8 @@
      }
     },
     {
-     "desde": 1958,
-     "hasta": 1970,
+     "desde": "1958-11-03",
+     "hasta": "1970-11-02",
      "carta": {
       "id": "esc_c_ale_chilenizacion",
       "categoria": "estado",
@@ -6615,7 +6640,7 @@
      }
     },
     {
-     "desde": 1964,
+     "desde": "1964-11-03",
      "hasta": 1972,
      "carta": {
       "id": "esc_c_ale_juntas_vecinos",
@@ -6650,7 +6675,7 @@
      }
     },
     {
-     "desde": 1964,
+     "desde": "1964-11-03",
      "hasta": 1972,
      "carta": {
       "id": "esc_c_ale_reforma_educacional",
@@ -6675,7 +6700,7 @@
      }
     },
     {
-     "desde": 1964,
+     "desde": "1964-11-03",
      "hasta": 1972,
      "carta": {
       "id": "esc_c_ale_minvu",
@@ -6789,7 +6814,7 @@
      }
     },
     {
-     "desde": 1970,
+     "desde": "1970-11-03",
      "hasta": 1972,
      "carta": {
       "id": "esc_c_up_nacionalizacion",
@@ -6846,7 +6871,7 @@
      }
     },
     {
-     "desde": 1970,
+     "desde": "1970-11-03",
      "hasta": 1972,
      "carta": {
       "id": "esc_c_up_leche",
@@ -6922,7 +6947,7 @@
      }
     },
     {
-     "desde": 1970,
+     "desde": "1970-11-03",
      "hasta": 1972,
      "carta": {
       "id": "esc_c_up_area_social",
@@ -7001,7 +7026,7 @@
      }
     },
     {
-     "desde": 1970,
+     "desde": "1970-11-03",
      "hasta": 1972,
      "carta": {
       "id": "esc_c_up_reajuste",
@@ -7039,7 +7064,7 @@
      }
     },
     {
-     "desde": 1970,
+     "desde": "1970-11-03",
      "hasta": 1972,
      "carta": {
       "id": "esc_c_up_cut",
@@ -7068,7 +7093,7 @@
      }
     },
     {
-     "desde": 1970,
+     "desde": "1970-11-03",
      "hasta": 1972,
      "carta": {
       "id": "esc_c_up_dialogo",
@@ -7114,7 +7139,7 @@
     },
     {
      "desde": 1541,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_memorial_rey",
       "categoria": "oposicion",
@@ -7139,7 +7164,7 @@
     },
     {
      "desde": 1541,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_juicio_residencia",
       "categoria": "oposicion",
@@ -7164,7 +7189,7 @@
     },
     {
      "desde": 1609,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_apelar_audiencia",
       "categoria": "oposicion",
@@ -7189,7 +7214,7 @@
     },
     {
      "desde": 1541,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_cabildo_contra",
       "categoria": "oposicion",
@@ -7243,7 +7268,7 @@
     },
     {
      "desde": 1561,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_obispo_contra",
       "categoria": "oposicion",
@@ -7268,7 +7293,7 @@
     },
     {
      "desde": 1541,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_junta_guerra",
       "categoria": "politica",
@@ -7329,7 +7354,7 @@
     },
     {
      "desde": 1541,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_socorro_virrey",
       "categoria": "politica",
@@ -7412,7 +7437,7 @@
     },
     {
      "desde": 1787,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_tribunal_mineria",
       "categoria": "economia",
@@ -7439,7 +7464,7 @@
     },
     {
      "desde": 1758,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_casa_huerfanos",
       "categoria": "social",
@@ -7464,7 +7489,7 @@
     },
     {
      "desde": 1777,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_censo",
       "categoria": "estado",
@@ -7487,7 +7512,7 @@
     },
     {
      "desde": 1541,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_caminos_reales",
       "categoria": "transportes",
@@ -7512,7 +7537,7 @@
     },
     {
      "desde": 1811,
-     "hasta": 1814,
+     "hasta": "1814-10-02",
      "carta": {
       "id": "esc_c_ind_reglamento",
       "categoria": "politica",
@@ -7569,7 +7594,7 @@
     },
     {
      "desde": 1818,
-     "hasta": 1822,
+     "hasta": "1823-01-27",
      "carta": {
       "id": "esc_c_ind_senado",
       "categoria": "politica",
@@ -7597,8 +7622,8 @@
      }
     },
     {
-     "desde": 1817,
-     "hasta": 1823,
+     "desde": "1817-02-16",
+     "hasta": "1823-01-27",
      "carta": {
       "id": "esc_c_ind_legion_merito",
       "categoria": "estado",
@@ -7625,8 +7650,8 @@
      }
     },
     {
-     "desde": 1817,
-     "hasta": 1823,
+     "desde": "1817-02-16",
+     "hasta": "1823-01-27",
      "carta": {
       "id": "esc_c_ind_titulos_nobleza",
       "categoria": "politica",
@@ -7654,8 +7679,8 @@
      }
     },
     {
-     "desde": 1817,
-     "hasta": 1823,
+     "desde": "1817-02-16",
+     "hasta": "1823-01-27",
      "carta": {
       "id": "esc_c_ind_academia_militar",
       "categoria": "seguridad",
@@ -7714,8 +7739,8 @@
      }
     },
     {
-     "desde": 1810,
-     "hasta": 1831,
+     "desde": "1810-09-18",
+     "hasta": "1831-09-17",
      "carta": {
       "id": "esc_c_ind_cabildo_reclamo",
       "categoria": "oposicion",
@@ -7740,7 +7765,7 @@
     },
     {
      "desde": 1813,
-     "hasta": 1831,
+     "hasta": "1831-09-17",
      "carta": {
       "id": "esc_c_ind_asamblea_provincia",
       "categoria": "oposicion",
@@ -7765,7 +7790,7 @@
     },
     {
      "desde": 1812,
-     "hasta": 1831,
+     "hasta": "1831-09-17",
      "carta": {
       "id": "esc_c_ind_panfleto",
       "categoria": "oposicion",
@@ -7789,7 +7814,7 @@
      }
     },
     {
-     "desde": 1823,
+     "desde": "1823-01-28",
      "hasta": 1823,
      "carta": {
       "id": "esc_c_org_abolir_esclavitud",
@@ -7950,7 +7975,7 @@
     },
     {
      "desde": 1828,
-     "hasta": 1831,
+     "hasta": "1831-09-17",
      "carta": {
       "id": "esc_c_org_liceo",
       "categoria": "educacion",
@@ -7978,8 +8003,8 @@
      }
     },
     {
-     "desde": 1823,
-     "hasta": 1831,
+     "desde": "1823-01-28",
+     "hasta": "1831-09-17",
      "carta": {
       "id": "esc_c_org_intendentes",
       "categoria": "estado",
@@ -8006,7 +8031,7 @@
      }
     },
     {
-     "desde": 1823,
+     "desde": "1823-01-28",
      "hasta": 1828,
      "carta": {
       "id": "esc_c_org_congreso_constituyente",
@@ -8096,7 +8121,7 @@
      }
     },
     {
-     "desde": 1975,
+     "desde": "1975-04-14",
      "hasta": 1976,
      "carta": {
       "id": "esc_c_rm_shock",
@@ -8138,8 +8163,8 @@
      }
     },
     {
-     "desde": 1975,
-     "hasta": 1981,
+     "desde": "1975-04-14",
+     "hasta": "1981-03-10",
      "carta": {
       "id": "esc_c_rm_aranceles",
       "categoria": "economia",
@@ -8256,7 +8281,7 @@
     },
     {
      "desde": 1979,
-     "hasta": 1980,
+     "hasta": "1981-03-10",
      "carta": {
       "id": "esc_c_rm_plan_laboral",
       "categoria": "social",
@@ -8319,7 +8344,7 @@
      }
     },
     {
-     "desde": 1981,
+     "desde": "1981-03-11",
      "hasta": 1985,
      "carta": {
       "id": "esc_c_rm_isapres",
@@ -8412,7 +8437,7 @@
      }
     },
     {
-     "desde": 1985,
+     "desde": "1985-02-12",
      "hasta": 1989,
      "carta": {
       "id": "esc_c_rm_capitalismo_popular",
@@ -8511,7 +8536,7 @@
     },
     {
      "desde": 1982,
-     "hasta": 1985,
+     "hasta": "1985-02-11",
      "carta": {
       "id": "esc_c_rm_garantizar_depositos",
       "categoria": "hacienda",
@@ -8692,7 +8717,7 @@
     },
     {
      "desde": 1976,
-     "hasta": 1980,
+     "hasta": "1981-03-10",
      "carta": {
       "id": "esc_c_rm_consejo_estado",
       "categoria": "politica",
@@ -8721,7 +8746,7 @@
     },
     {
      "desde": 1974,
-     "hasta": 1980,
+     "hasta": "1981-03-10",
      "carta": {
       "id": "esc_c_rm_comision_constitucion",
       "categoria": "politica",
@@ -8869,7 +8894,7 @@
      }
     },
     {
-     "desde": 1985,
+     "desde": "1985-02-12",
      "hasta": 1987,
      "carta": {
       "id": "esc_c_rm_acuerdo_nacional",
@@ -9139,7 +9164,7 @@
     },
     {
      "desde": 1991,
-     "hasta": 1994,
+     "hasta": "1994-03-10",
      "carta": {
       "id": "esc_c_tr_reparacion",
       "categoria": "social",
@@ -9170,7 +9195,7 @@
     },
     {
      "desde": 1991,
-     "hasta": 1993,
+     "hasta": "1994-03-10",
      "carta": {
       "id": "esc_c_tr_reforma_tributaria",
       "categoria": "hacienda",
@@ -9203,7 +9228,7 @@
     },
     {
      "desde": 1991,
-     "hasta": 1993,
+     "hasta": "1994-03-10",
      "carta": {
       "id": "esc_c_tr_estatuto_docente",
       "categoria": "educacion",
@@ -9236,7 +9261,7 @@
     },
     {
      "desde": 1991,
-     "hasta": 1993,
+     "hasta": "1994-03-10",
      "carta": {
       "id": "esc_c_tr_gobiernos_regionales",
       "categoria": "descentralizacion",
@@ -9269,7 +9294,7 @@
     },
     {
      "desde": 1995,
-     "hasta": 2009,
+     "hasta": "2010-03-10",
      "carta": {
       "id": "esc_c_tr_juntas_vecinos",
       "categoria": "descentralizacion",
@@ -9294,7 +9319,7 @@
     },
     {
      "desde": 1994,
-     "hasta": 1999,
+     "hasta": "2000-03-10",
      "carta": {
       "id": "esc_c_tr_ley_ambiental",
       "categoria": "medioambiente",
@@ -9327,7 +9352,7 @@
     },
     {
      "desde": 1997,
-     "hasta": 2005,
+     "hasta": "2006-03-10",
      "carta": {
       "id": "esc_c_tr_jornada_completa",
       "categoria": "educacion",
@@ -9360,7 +9385,7 @@
     },
     {
      "desde": 1998,
-     "hasta": 2005,
+     "hasta": "2006-03-10",
      "carta": {
       "id": "esc_c_tr_reforma_procesal",
       "categoria": "seguridad",
@@ -9396,7 +9421,7 @@
      }
     },
     {
-     "desde": 2000,
+     "desde": "2000-03-11",
      "hasta": 2003,
      "carta": {
       "id": "esc_c_tr_seguro_cesantia",
@@ -9430,7 +9455,7 @@
     },
     {
      "desde": 2002,
-     "hasta": 2006,
+     "hasta": "2006-03-10",
      "carta": {
       "id": "esc_c_tr_auge",
       "categoria": "salud",
@@ -9463,7 +9488,7 @@
     },
     {
      "desde": 2004,
-     "hasta": 2006,
+     "hasta": "2006-03-10",
      "carta": {
       "id": "esc_c_tr_reformas_2005",
       "categoria": "politica",
@@ -9496,7 +9521,7 @@
     },
     {
      "desde": 2003,
-     "hasta": 2005,
+     "hasta": "2006-03-10",
      "carta": {
       "id": "esc_c_tr_divorcio",
       "categoria": "social",
@@ -9562,7 +9587,7 @@
     },
     {
      "desde": 2002,
-     "hasta": 2009,
+     "hasta": "2010-03-10",
      "carta": {
       "id": "esc_c_tr_compras_publicas",
       "categoria": "estado",
@@ -9610,7 +9635,7 @@
     },
     {
      "desde": 1996,
-     "hasta": 2009,
+     "hasta": "2010-03-10",
      "carta": {
       "id": "esc_c_tr_tratado_comercio",
       "categoria": "economia",
@@ -9649,7 +9674,7 @@
     },
     {
      "desde": 2002,
-     "hasta": 2009,
+     "hasta": "2010-03-10",
      "carta": {
       "id": "esc_c_tr_chile_solidario",
       "categoria": "social",
@@ -9678,7 +9703,7 @@
     },
     {
      "desde": 2004,
-     "hasta": 2009,
+     "hasta": "2010-03-10",
      "carta": {
       "id": "esc_c_tr_credito_aval",
       "categoria": "educacion",
@@ -9711,7 +9736,7 @@
     },
     {
      "desde": 2004,
-     "hasta": 2006,
+     "hasta": "2006-03-10",
      "carta": {
       "id": "esc_c_tr_royalty",
       "categoria": "hacienda",
@@ -9742,7 +9767,7 @@
     },
     {
      "desde": 2005,
-     "hasta": 2009,
+     "hasta": "2010-03-10",
      "carta": {
       "id": "esc_c_tr_responsabilidad_fiscal",
       "categoria": "hacienda",
@@ -9774,7 +9799,7 @@
     },
     {
      "desde": 2007,
-     "hasta": 2009,
+     "hasta": "2010-03-10",
      "carta": {
       "id": "esc_c_tr_reforma_previsional",
       "categoria": "social",
@@ -9807,7 +9832,7 @@
     },
     {
      "desde": 2007,
-     "hasta": 2009,
+     "hasta": "2010-03-10",
      "carta": {
       "id": "esc_c_tr_transparencia",
       "categoria": "estado",
@@ -9840,7 +9865,7 @@
     },
     {
      "desde": 2007,
-     "hasta": 2009,
+     "hasta": "2010-03-10",
      "carta": {
       "id": "esc_c_tr_subvencion_preferencial",
       "categoria": "educacion",
@@ -9873,7 +9898,7 @@
     },
     {
      "desde": 2007,
-     "hasta": 2009,
+     "hasta": "2010-03-10",
      "carta": {
       "id": "esc_c_tr_chile_crece",
       "categoria": "social",
@@ -9931,7 +9956,7 @@
     },
     {
      "desde": 1999,
-     "hasta": 2000,
+     "hasta": "2000-03-10",
      "carta": {
       "id": "esc_c_tr_mesa_dialogo",
       "categoria": "politica",
@@ -9954,7 +9979,7 @@
     },
     {
      "desde": 1993,
-     "hasta": 2009,
+     "hasta": "2010-03-10",
      "carta": {
       "id": "esc_c_tr_concesiones",
       "categoria": "obras",
@@ -9992,7 +10017,7 @@
      }
     },
     {
-     "desde": 2010,
+     "desde": "2010-03-11",
      "hasta": 2011,
      "carta": {
       "id": "esc_c_s21_reconstruccion",
@@ -10021,7 +10046,7 @@
      }
     },
     {
-     "desde": 2010,
+     "desde": "2010-03-11",
      "hasta": 2012,
      "carta": {
       "id": "esc_c_s21_posnatal",
@@ -10054,8 +10079,8 @@
      }
     },
     {
-     "desde": 2010,
-     "hasta": 2013,
+     "desde": "2010-03-11",
+     "hasta": "2014-03-10",
      "carta": {
       "id": "esc_c_s21_voto_voluntario",
       "categoria": "politica",
@@ -10087,8 +10112,8 @@
      }
     },
     {
-     "desde": 2010,
-     "hasta": 2013,
+     "desde": "2010-03-11",
+     "hasta": "2014-03-10",
      "carta": {
       "id": "esc_c_s21_participacion",
       "categoria": "politica",
@@ -10146,7 +10171,7 @@
     },
     {
      "desde": 2011,
-     "hasta": 2013,
+     "hasta": "2014-03-10",
      "carta": {
       "id": "esc_c_s21_antidiscriminacion",
       "categoria": "social",
@@ -10178,8 +10203,8 @@
      }
     },
     {
-     "desde": 2010,
-     "hasta": 2013,
+     "desde": "2010-03-11",
+     "hasta": "2014-03-10",
      "carta": {
       "id": "esc_c_s21_calidad_educacion",
       "categoria": "educacion",
@@ -10211,7 +10236,7 @@
      }
     },
     {
-     "desde": 2014,
+     "desde": "2014-03-11",
      "hasta": 2016,
      "carta": {
       "id": "esc_c_s21_reforma_tributaria",
@@ -10248,7 +10273,7 @@
      }
     },
     {
-     "desde": 2014,
+     "desde": "2014-03-11",
      "hasta": 2016,
      "carta": {
       "id": "esc_c_s21_fin_binominal",
@@ -10310,8 +10335,8 @@
      }
     },
     {
-     "desde": 2014,
-     "hasta": 2017,
+     "desde": "2014-03-11",
+     "hasta": "2018-03-10",
      "carta": {
       "id": "esc_c_s21_inclusion_escolar",
       "categoria": "educacion",
@@ -10373,7 +10398,7 @@
     },
     {
      "desde": 2015,
-     "hasta": 2017,
+     "hasta": "2018-03-10",
      "carta": {
       "id": "esc_c_s21_partidos",
       "categoria": "politica",
@@ -10406,7 +10431,7 @@
     },
     {
      "desde": 2015,
-     "hasta": 2018,
+     "hasta": "2018-03-10",
      "carta": {
       "id": "esc_c_s21_probidad",
       "categoria": "estado",
@@ -10435,7 +10460,7 @@
     },
     {
      "desde": 2015,
-     "hasta": 2017,
+     "hasta": "2018-03-10",
      "carta": {
       "id": "esc_c_s21_reforma_laboral",
       "categoria": "social",
@@ -10468,7 +10493,7 @@
     },
     {
      "desde": 2015,
-     "hasta": 2018,
+     "hasta": "2018-03-10",
      "carta": {
       "id": "esc_c_s21_tres_causales",
       "categoria": "salud",
@@ -10637,7 +10662,7 @@
     },
     {
      "desde": 2015,
-     "hasta": 2021,
+     "hasta": "2022-03-10",
      "carta": {
       "id": "esc_c_s21_reciclaje",
       "categoria": "medioambiente",
@@ -10666,7 +10691,7 @@
     },
     {
      "desde": 2017,
-     "hasta": 2021,
+     "hasta": "2022-03-10",
      "carta": {
       "id": "esc_c_s21_bolsas",
       "categoria": "medioambiente",
@@ -10691,7 +10716,7 @@
     },
     {
      "desde": 2019,
-     "hasta": 2021,
+     "hasta": "2022-03-10",
      "carta": {
       "id": "esc_c_s21_proceso_constituyente",
       "categoria": "politica",
@@ -10724,7 +10749,7 @@
     },
     {
      "desde": 2020,
-     "hasta": 2021,
+     "hasta": "2022-03-10",
      "carta": {
       "id": "esc_c_s21_ingreso_emergencia",
       "categoria": "social",
@@ -10753,7 +10778,7 @@
     },
     {
      "desde": 2020,
-     "hasta": 2021,
+     "hasta": "2022-03-10",
      "carta": {
       "id": "esc_c_s21_proteccion_empleo",
       "categoria": "social",
@@ -10786,7 +10811,7 @@
     },
     {
      "desde": 2019,
-     "hasta": 2021,
+     "hasta": "2022-03-10",
      "carta": {
       "id": "esc_c_s21_senapred",
       "categoria": "seguridad",
@@ -10818,8 +10843,8 @@
      }
     },
     {
-     "desde": 2018,
-     "hasta": 2021,
+     "desde": "2018-03-11",
+     "hasta": "2022-03-10",
      "carta": {
       "id": "esc_c_s21_transformacion_digital",
       "categoria": "estado",
@@ -10847,8 +10872,8 @@
      }
     },
     {
-     "desde": 1973,
-     "hasta": 1974,
+     "desde": "1973-09-11",
+     "hasta": "1975-04-13",
      "carta": {
       "id": "esc_c_rm_libertad_precios",
       "categoria": "economia",
@@ -10875,8 +10900,8 @@
      }
     },
     {
-     "desde": 1973,
-     "hasta": 1975,
+     "desde": "1973-09-11",
+     "hasta": "1975-04-13",
      "carta": {
       "id": "esc_c_rm_devolucion_empresas",
       "categoria": "economia",
@@ -10907,8 +10932,8 @@
      }
     },
     {
-     "desde": 1973,
-     "hasta": 1975,
+     "desde": "1973-09-11",
+     "hasta": "1975-04-13",
      "carta": {
       "id": "esc_c_rm_conara",
       "categoria": "estado",
@@ -10935,7 +10960,7 @@
     },
     {
      "desde": 1974,
-     "hasta": 1975,
+     "hasta": "1975-04-13",
      "carta": {
       "id": "esc_c_rm_impuesto_renta",
       "categoria": "hacienda",
@@ -10990,7 +11015,7 @@
      }
     },
     {
-     "desde": 1975,
+     "desde": "1975-04-14",
      "hasta": 1975,
      "carta": {
       "id": "esc_c_rm_peso",
@@ -11018,7 +11043,7 @@
      }
     },
     {
-     "desde": 1981,
+     "desde": "1981-03-11",
      "hasta": 1985,
      "carta": {
       "id": "esc_c_rm_codigo_aguas",
@@ -11046,8 +11071,8 @@
      }
     },
     {
-     "desde": 1990,
-     "hasta": 1993,
+     "desde": "1990-03-11",
+     "hasta": "1994-03-10",
      "carta": {
       "id": "esc_c_tr_fosis",
       "categoria": "social",
@@ -11076,7 +11101,7 @@
     },
     {
      "desde": 1991,
-     "hasta": 1993,
+     "hasta": "1994-03-10",
      "carta": {
       "id": "esc_c_tr_sernam",
       "categoria": "social",
@@ -11105,7 +11130,7 @@
     },
     {
      "desde": 1991,
-     "hasta": 1993,
+     "hasta": "1994-03-10",
      "carta": {
       "id": "esc_c_tr_injuv",
       "categoria": "social",
@@ -11134,7 +11159,7 @@
     },
     {
      "desde": 1992,
-     "hasta": 1994,
+     "hasta": "1994-03-10",
      "carta": {
       "id": "esc_c_tr_ley_indigena",
       "categoria": "social",
@@ -11162,7 +11187,7 @@
      }
     },
     {
-     "desde": 1990,
+     "desde": "1990-03-11",
      "hasta": 1992,
      "carta": {
       "id": "esc_c_tr_reforma_laboral",
@@ -11220,8 +11245,8 @@
      }
     },
     {
-     "desde": 1990,
-     "hasta": 1994,
+     "desde": "1990-03-11",
+     "hasta": "1994-03-10",
      "carta": {
       "id": "esc_c_tr_p900",
       "categoria": "educacion",
@@ -11249,7 +11274,7 @@
      }
     },
     {
-     "desde": 1990,
+     "desde": "1990-03-11",
      "hasta": 1991,
      "carta": {
       "id": "esc_c_tr_indultos",
@@ -11279,7 +11304,7 @@
     },
     {
      "desde": 1996,
-     "hasta": 1999,
+     "hasta": "2000-03-10",
      "carta": {
       "id": "esc_c_tr_mercosur",
       "categoria": "economia",
@@ -11312,7 +11337,7 @@
     },
     {
      "desde": 1997,
-     "hasta": 2000,
+     "hasta": "2000-03-10",
      "carta": {
       "id": "esc_c_tr_puertos",
       "categoria": "transportes",
@@ -11341,7 +11366,7 @@
     },
     {
      "desde": 1997,
-     "hasta": 2000,
+     "hasta": "2000-03-10",
      "carta": {
       "id": "esc_c_tr_consumidor",
       "categoria": "economia",
@@ -11366,7 +11391,7 @@
     },
     {
      "desde": 2011,
-     "hasta": 2013,
+     "hasta": "2014-03-10",
      "carta": {
       "id": "esc_c_s21_desarrollo_social",
       "categoria": "social",
@@ -11395,7 +11420,7 @@
     },
     {
      "desde": 2012,
-     "hasta": 2013,
+     "hasta": "2014-03-10",
      "carta": {
       "id": "esc_c_s21_ingreso_etico",
       "categoria": "social",
@@ -11445,7 +11470,7 @@
     },
     {
      "desde": 2013,
-     "hasta": 2014,
+     "hasta": "2014-03-10",
      "carta": {
       "id": "esc_c_s21_deporte",
       "categoria": "social",
@@ -11502,7 +11527,7 @@
      }
     },
     {
-     "desde": 2018,
+     "desde": "2018-03-11",
      "hasta": 2019,
      "carta": {
       "id": "esc_c_s21_ciencia",
@@ -11531,7 +11556,7 @@
      }
     },
     {
-     "desde": 2018,
+     "desde": "2018-03-11",
      "hasta": 2019,
      "carta": {
       "id": "esc_c_s21_defensoria_ninez",
@@ -11560,7 +11585,7 @@
      }
     },
     {
-     "desde": 2018,
+     "desde": "2018-03-11",
      "hasta": 2019,
      "carta": {
       "id": "esc_c_s21_aula_segura",
@@ -11590,7 +11615,7 @@
     },
     {
      "desde": 2021,
-     "hasta": 2021,
+     "hasta": "2022-03-10",
      "carta": {
       "id": "esc_c_s21_migracion",
       "categoria": "estado",
@@ -11643,7 +11668,11 @@
       ],
       "dato_real": "La Real Audiencia de Santiago, disuelta por los patriotas en 1811, fue restablecida durante la Reconquista.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): La Reconquista española (1814-1817)"
-     }
+     },
+     "gobiernos": [
+      "gob_osorio_1814",
+      "gob_marco_del_pont_1815"
+     ]
     },
     {
      "desde": 1814,
@@ -11671,7 +11700,11 @@
       ],
       "dato_real": "Durante la Reconquista funcionó un Tribunal de Vindicación que juzgaba la conducta de los vecinos durante la Patria Vieja.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): La Reconquista española (1814-1817)"
-     }
+     },
+     "gobiernos": [
+      "gob_osorio_1814",
+      "gob_marco_del_pont_1815"
+     ]
     },
     {
      "desde": 1814,
@@ -11699,7 +11732,11 @@
       ],
       "dato_real": "Durante la Reconquista se cerraron el Instituto Nacional y la Biblioteca Nacional; el Instituto reabrió en 1819.",
       "fuente": "Memoria Chilena (Biblioteca Nacional): La Reconquista española (1814-1817)"
-     }
+     },
+     "gobiernos": [
+      "gob_osorio_1814",
+      "gob_marco_del_pont_1815"
+     ]
     },
     {
      "desde": 1813,
@@ -11731,7 +11768,7 @@
     },
     {
      "desde": 1811,
-     "hasta": 1814,
+     "hasta": "1814-10-02",
      "carta": {
       "id": "esc_c_ind_aduana_talcahuano",
       "categoria": "hacienda",
@@ -11900,7 +11937,7 @@
     },
     {
      "desde": 1541,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "carta": {
       "id": "esc_c_col_alcaldes_cabildo",
       "categoria": "politica",
@@ -12020,7 +12057,7 @@
     },
     {
      "desde": 1811,
-     "hasta": 1814,
+     "hasta": "1814-10-02",
      "carta": {
       "id": "esc_c_ind_libertad_imprenta",
       "categoria": "politica",
@@ -12049,7 +12086,7 @@
     },
     {
      "desde": 1812,
-     "hasta": 1814,
+     "hasta": "1814-10-02",
      "carta": {
       "id": "esc_c_ind_escuelas_pueblos",
       "categoria": "educacion",
@@ -12078,7 +12115,7 @@
     },
     {
      "desde": 1811,
-     "hasta": 1814,
+     "hasta": "1814-10-02",
      "carta": {
       "id": "esc_c_ind_agente_buenos_aires",
       "categoria": "politica",
@@ -12104,8 +12141,8 @@
      }
     },
     {
-     "desde": 1810,
-     "hasta": 1814,
+     "desde": "1810-09-18",
+     "hasta": "1814-10-02",
      "carta": {
       "id": "esc_c_ind_batallones",
       "categoria": "seguridad",
@@ -12140,7 +12177,7 @@
    "eventos": [
     {
      "desde": 1541,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "evento": {
       "id": "col_terremoto",
       "titulo": "Terremoto en el reino",
@@ -12187,7 +12224,7 @@
     },
     {
      "desde": 1541,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "evento": {
       "id": "col_viruela",
       "titulo": "Epidemia de viruela",
@@ -12230,7 +12267,7 @@
     },
     {
      "desde": 1570,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "evento": {
       "id": "col_corsarios",
       "titulo": "Corsarios frente a la costa",
@@ -12273,7 +12310,7 @@
     },
     {
      "desde": 1541,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "evento": {
       "id": "col_crecida",
       "titulo": "Crecida del Mapocho",
@@ -12312,7 +12349,7 @@
     },
     {
      "desde": 1600,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "evento": {
       "id": "col_situado",
       "titulo": "El situado no llega",
@@ -12355,7 +12392,7 @@
     },
     {
      "desde": 1680,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "evento": {
       "id": "col_comercio_ilicito",
       "titulo": "Navíos extranjeros ofrecen mercaderías",
@@ -12402,7 +12439,7 @@
     },
     {
      "desde": 1600,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "evento": {
       "id": "col_cautivos",
       "titulo": "Cautivos en la frontera",
@@ -12445,7 +12482,7 @@
     },
     {
      "desde": 1541,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "evento": {
       "id": "col_mala_cosecha",
       "titulo": "Mala cosecha de trigo",
@@ -12488,7 +12525,7 @@
     },
     {
      "desde": 1609,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "evento": {
       "id": "col_pleito",
       "titulo": "Pleito entre el Cabildo y la Audiencia",
@@ -12531,7 +12568,7 @@
     },
     {
      "desde": 1541,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "evento": {
       "id": "col_residencia",
       "titulo": "Se anuncia un juicio de residencia",
@@ -12578,7 +12615,7 @@
     },
     {
      "desde": 1700,
-     "hasta": 1810,
+     "hasta": "1810-09-17",
      "evento": {
       "id": "col_bandidaje",
       "titulo": "Bandidos en los caminos",
@@ -12624,8 +12661,8 @@
      }
     },
     {
-     "desde": 1810,
-     "hasta": 1831,
+     "desde": "1810-09-18",
+     "hasta": "1831-09-17",
      "evento": {
       "id": "ind_contribucion",
       "titulo": "Contribución extraordinaria para la guerra",
@@ -12668,7 +12705,7 @@
     },
     {
      "desde": 1813,
-     "hasta": 1831,
+     "hasta": "1831-09-17",
      "evento": {
       "id": "ind_reclutamiento",
       "titulo": "Faltan soldados",
@@ -12711,7 +12748,7 @@
     },
     {
      "desde": 1812,
-     "hasta": 1831,
+     "hasta": "1831-09-17",
      "evento": {
       "id": "ind_prensa",
       "titulo": "Un periódico ataca al gobierno",
@@ -12753,8 +12790,8 @@
      }
     },
     {
-     "desde": 1810,
-     "hasta": 1831,
+     "desde": "1810-09-18",
+     "hasta": "1831-09-17",
      "evento": {
       "id": "ind_provincias",
       "titulo": "Las provincias reclaman su lugar",
@@ -12796,8 +12833,8 @@
      }
     },
     {
-     "desde": 1823,
-     "hasta": 1831,
+     "desde": "1823-01-28",
+     "hasta": "1831-09-17",
      "evento": {
       "id": "ind_cuota_londres",
       "titulo": "Vence una cuota del empréstito",
@@ -12839,7 +12876,7 @@
      }
     },
     {
-     "desde": 1817,
+     "desde": "1817-02-16",
      "hasta": 1826,
      "evento": {
       "id": "ind_corsarios",
@@ -12883,7 +12920,7 @@
     },
     {
      "desde": 1814,
-     "hasta": 1831,
+     "hasta": "1831-09-17",
      "evento": {
       "id": "ind_motin",
       "titulo": "Motín por sueldos impagos",
@@ -12925,8 +12962,8 @@
      }
     },
     {
-     "desde": 1810,
-     "hasta": 1831,
+     "desde": "1810-09-18",
+     "hasta": "1831-09-17",
      "evento": {
       "id": "ind_requisas",
       "titulo": "Requisar caballos y ganado",
@@ -12968,8 +13005,8 @@
      }
     },
     {
-     "desde": 1810,
-     "hasta": 1932,
+     "desde": "1810-09-18",
+     "hasta": "1932-12-23",
      "evento": {
       "id": "temporal",
       "titulo": "Temporal en el valle central",
@@ -13007,7 +13044,7 @@
      }
     },
     {
-     "desde": 1810,
+     "desde": "1810-09-18",
      "hasta": 1964,
      "evento": {
       "id": "terremoto",
@@ -13185,7 +13222,7 @@
     },
     {
      "desde": 1870,
-     "hasta": 1932,
+     "hasta": "1932-12-23",
      "evento": {
       "id": "rep_huelga_puerto",
       "titulo": "Huelga de lancheros y estibadores",
@@ -13283,8 +13320,8 @@
      }
     },
     {
-     "desde": 1879,
-     "hasta": 1884,
+     "desde": "1879-04-05",
+     "hasta": "1883-10-20",
      "evento": {
       "id": "rep_guerra_finanzas",
       "titulo": "Cómo pagar la guerra",
@@ -13374,7 +13411,7 @@
     },
     {
      "desde": 1860,
-     "hasta": 1932,
+     "hasta": "1932-12-23",
      "evento": {
       "id": "rep_banco",
       "titulo": "Corrida contra un banco",
@@ -13464,7 +13501,7 @@
     },
     {
      "desde": 1831,
-     "hasta": 1932,
+     "hasta": "1932-12-23",
      "evento": {
       "id": "rep_incendio",
       "titulo": "Incendio en el centro de la ciudad",
@@ -13510,8 +13547,8 @@
      }
     },
     {
-     "desde": 1891,
-     "hasta": 1932,
+     "desde": "1891-08-31",
+     "hasta": "1932-12-23",
      "evento": {
       "id": "par_huelga",
       "titulo": "Huelga en las salitreras",
@@ -13561,8 +13598,8 @@
      }
     },
     {
-     "desde": 1891,
-     "hasta": 1932,
+     "desde": "1891-08-31",
+     "hasta": "1932-12-23",
      "evento": {
       "id": "par_carestia",
       "titulo": "Sube el precio de la carne",
@@ -13608,7 +13645,7 @@
      }
     },
     {
-     "desde": 1891,
+     "desde": "1891-08-31",
      "hasta": 1924,
      "evento": {
       "id": "par_censura",
@@ -13651,8 +13688,8 @@
      }
     },
     {
-     "desde": 1891,
-     "hasta": 1932,
+     "desde": "1891-08-31",
+     "hasta": "1932-12-23",
      "evento": {
       "id": "par_salitre",
       "titulo": "Cae la demanda de salitre",
@@ -13698,7 +13735,7 @@
      }
     },
     {
-     "desde": 1891,
+     "desde": "1891-08-31",
      "hasta": 1924,
      "evento": {
       "id": "par_cohecho",
@@ -13737,8 +13774,8 @@
      }
     },
     {
-     "desde": 1891,
-     "hasta": 1932,
+     "desde": "1891-08-31",
+     "hasta": "1932-12-23",
      "evento": {
       "id": "par_viruela",
       "titulo": "Viruela en los conventillos",
@@ -13781,7 +13818,7 @@
     },
     {
      "desde": 1900,
-     "hasta": 1932,
+     "hasta": "1932-12-23",
      "evento": {
       "id": "par_mancomunales",
       "titulo": "Las mancomunales piden reconocimiento",
@@ -13910,7 +13947,7 @@
     },
     {
      "desde": 1924,
-     "hasta": 1932,
+     "hasta": "1932-12-23",
      "evento": {
       "id": "cri_arriendos",
       "titulo": "Huelga de arrendatarios",
@@ -14398,7 +14435,7 @@
      }
     },
     {
-     "desde": 1981,
+     "desde": "1981-03-11",
      "hasta": 1987,
      "evento": {
       "id": "rm_ollas_comunes",
@@ -14488,7 +14525,7 @@
      }
     },
     {
-     "desde": 1981,
+     "desde": "1981-03-11",
      "hasta": 1983,
      "evento": {
       "id": "rm_quiebra_financiera",
@@ -14621,7 +14658,7 @@
      }
     },
     {
-     "desde": 1975,
+     "desde": "1975-04-14",
      "hasta": 1989,
      "evento": {
       "id": "rm_recorte_gasto",
@@ -14758,7 +14795,7 @@
      }
     },
     {
-     "desde": 1985,
+     "desde": "1985-02-12",
      "hasta": 1986,
      "evento": {
       "id": "rm_acuerdo_iglesia",
@@ -14801,7 +14838,7 @@
      }
     },
     {
-     "desde": 1981,
+     "desde": "1981-03-11",
      "hasta": 1989,
      "evento": {
       "id": "rm_ahorro_previsional",
@@ -15052,7 +15089,7 @@
     },
     {
      "desde": 1998,
-     "hasta": 2000,
+     "hasta": "2000-03-10",
      "evento": {
       "id": "tr_crisis_asiatica",
       "titulo": "La crisis asiática golpea el cobre",
@@ -15137,7 +15174,7 @@
      }
     },
     {
-     "desde": 2006,
+     "desde": "2006-03-11",
      "hasta": 2008,
      "evento": {
       "id": "tr_secundarios",
@@ -15306,7 +15343,7 @@
     },
     {
      "desde": 2008,
-     "hasta": 2010,
+     "hasta": "2010-03-10",
      "evento": {
       "id": "tr_virus_salmon",
       "titulo": "Un virus golpea la salmonicultura",
@@ -15645,7 +15682,7 @@
      }
     },
     {
-     "desde": 2014,
+     "desde": "2014-03-11",
      "hasta": 2017,
      "evento": {
       "id": "s21_financiamiento",
@@ -15840,7 +15877,7 @@
      }
     },
     {
-     "desde": 2018,
+     "desde": "2018-03-11",
      "hasta": 2021,
      "evento": {
       "id": "s21_migracion",
@@ -16017,7 +16054,7 @@
     },
     {
      "desde": 1971,
-     "hasta": 1973,
+     "hasta": "1973-09-10",
      "evento": {
       "id": "up_jap",
       "titulo": "Juntas de Abastecimiento y Precios",
@@ -16064,7 +16101,7 @@
     },
     {
      "desde": 1972,
-     "hasta": 1973,
+     "hasta": "1973-09-10",
      "evento": {
       "id": "up_mercado_negro",
       "titulo": "Crece el mercado negro",
@@ -16111,7 +16148,7 @@
     },
     {
      "desde": 1972,
-     "hasta": 1973,
+     "hasta": "1973-09-10",
      "evento": {
       "id": "up_cordones",
       "titulo": "Los cordones industriales toman fábricas",
@@ -16162,7 +16199,7 @@
     },
     {
      "desde": 1971,
-     "hasta": 1973,
+     "hasta": "1973-09-10",
      "evento": {
       "id": "up_dialogo_dc",
       "titulo": "Conversaciones con la Democracia Cristiana",
@@ -16209,7 +16246,7 @@
     },
     {
      "desde": 1971,
-     "hasta": 1973,
+     "hasta": "1973-09-10",
      "evento": {
       "id": "up_emision",
       "titulo": "Hacienda propone emitir para cubrir el déficit",
@@ -16252,7 +16289,7 @@
     },
     {
      "desde": 1971,
-     "hasta": 1973,
+     "hasta": "1973-09-10",
      "evento": {
       "id": "up_tomas_fundos",
       "titulo": "Tomas de fundos en el sur",
@@ -16298,7 +16335,7 @@
      }
     },
     {
-     "desde": 1891,
+     "desde": "1891-08-31",
      "hasta": 1924,
      "evento": {
       "id": "par_interpelacion",
@@ -16341,7 +16378,7 @@
      }
     },
     {
-     "desde": 1891,
+     "desde": "1891-08-31",
      "hasta": 1924,
      "evento": {
       "id": "par_leyes_periodicas",
@@ -16380,7 +16417,7 @@
      }
     },
     {
-     "desde": 1891,
+     "desde": "1891-08-31",
      "hasta": 1924,
      "evento": {
       "id": "par_combinacion",
@@ -16509,7 +16546,7 @@
      }
     },
     {
-     "desde": 1879,
+     "desde": "1879-04-05",
      "hasta": 1883,
      "evento": {
       "id": "gp_bloqueo",
@@ -16549,10 +16586,13 @@
         ]
        }
       ]
-     }
+     },
+     "gobiernos": [
+      "gob_pinto_1876"
+     ]
     },
     {
-     "desde": 1879,
+     "desde": "1879-04-05",
      "hasta": 1883,
      "evento": {
       "id": "gp_enrolamiento",
@@ -16588,11 +16628,14 @@
         ]
        }
       ]
-     }
+     },
+     "gobiernos": [
+      "gob_pinto_1876"
+     ]
     },
     {
      "desde": 1880,
-     "hasta": 1883,
+     "hasta": "1883-10-20",
      "evento": {
       "id": "gp_salitreras",
       "titulo": "Qué hacer con las salitreras ocupadas",
@@ -16634,8 +16677,8 @@
      }
     },
     {
-     "desde": 1881,
-     "hasta": 1883,
+     "desde": "1881-01-17",
+     "hasta": "1883-10-20",
      "evento": {
       "id": "gp_ocupacion_lima",
       "titulo": "La ocupación se alarga",
@@ -16677,7 +16720,7 @@
      }
     },
     {
-     "desde": 1973,
+     "desde": "1973-09-11",
      "hasta": 1974,
      "evento": {
       "id": "rm_colas_precios",
@@ -16841,7 +16884,7 @@
      }
     },
     {
-     "desde": 1990,
+     "desde": "1990-03-11",
      "hasta": 1991,
      "evento": {
       "id": "tr_huelga_hambre",
@@ -16884,7 +16927,7 @@
      }
     },
     {
-     "desde": 1990,
+     "desde": "1990-03-11",
      "hasta": 1993,
      "evento": {
       "id": "tr_retorno",
@@ -16962,7 +17005,7 @@
      }
     },
     {
-     "desde": 2010,
+     "desde": "2010-03-11",
      "hasta": 2010,
      "evento": {
       "id": "s21_mineros",
@@ -17080,7 +17123,11 @@
         ]
        }
       ]
-     }
+     },
+     "gobiernos": [
+      "gob_osorio_1814",
+      "gob_marco_del_pont_1815"
+     ]
     }
    ],
    "ramas": [
@@ -18639,6 +18686,38 @@
        "historia": "El movimiento de 2006 llevó a crear un consejo asesor presidencial para la educación."
       }
      ]
+    },
+    {
+     "evento": "esc_ev_1924_renuncia",
+     "opciones": [
+      {
+       "texto": "Ofrecer la renuncia (el Congreso no la acepta)",
+       "efectos": [
+        {
+         "ind": "aprobacion",
+         "delta": -2
+        },
+        {
+         "ind": "rival",
+         "delta": 4
+        }
+       ]
+      },
+      {
+       "texto": "Resistir y llamar a la ciudadanía",
+       "efectos": [
+        {
+         "ind": "riesgo_ejecucion",
+         "delta": 7
+        },
+        {
+         "ind": "cohesion",
+         "delta": -5
+        }
+       ]
+      }
+     ],
+     "siguientes": []
     }
    ],
    "mecanicas": [
@@ -21240,7 +21319,34 @@
       "titulo": "Renuncia de julio de 1931",
       "texto": "La Gran Depresión derrumbó el salitre y el cobre, las exportaciones cayeron y el desempleo subió. Las protestas de estudiantes y colegios profesionales llenaron las calles y el 26 de julio de 1931 renunciaste y partiste al exilio en Argentina.",
       "evitado": "Tu gobierno resistió la crisis de 1931 y siguió hasta el fin del periodo constitucional. En la historia real, Carlos Ibáñez del Campo renunció el 26 de julio de 1931.",
+      "al_elegir": [
+       {
+        "evento": "esc_ev_1931_caida_ibanez",
+        "opcion": 2
+       },
+       {
+        "evento": "esc_r_h1931_sitio",
+        "opcion": 0
+       }
+      ],
       "fuente": "Biblioteca del Congreso Nacional: Reseña biográfica: Carlos Ibáñez del Campo"
+     }
+    ],
+    "gob_blanche_1932": [
+     {
+      "id": "entrega_1932",
+      "fecha": "1932-10-02",
+      "si": [],
+      "al_elegir": [
+       {
+        "evento": "esc_ev_1932_antofagasta",
+        "opcion": 0
+       }
+      ],
+      "titulo": "Entrega del mando de octubre de 1932",
+      "texto": "Las guarniciones de Antofagasta y Concepción exigieron un gobierno civil. Entregaste el poder y el 2 de octubre de 1932 asumió el presidente de la Corte Suprema, Abraham Oyanedel, que condujo las elecciones de ese año.",
+      "evitado": "No entregaste el poder y seguiste en el gobierno. En la historia real, Bartolomé Blanche renunció y el 2 de octubre de 1932 asumió el presidente de la Corte Suprema, Abraham Oyanedel.",
+      "fuente": "Wikipedia (inglés): Bartolomé Blanche"
      }
     ],
     "gob_allende_1970": [

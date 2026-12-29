@@ -85,6 +85,8 @@ func _formato(datos: Dictionary) -> void:
 		[{"diferido": {"semanas": int(cc["semanas"]) + 1, "efectos": [{"ind": "capital", "delta": 1}]}}, "«diferido» va como", true],
 		[{"riesgo": {"prob": float(cc["prob"]) + 0.1, "efectos": [{"ind": "capital", "delta": -1}]}}, "«riesgo» va como", true],
 		[{"obra": {"x": 1}}, "campo desconocido «obra»", true], [{"disponibilidad": {"anio_desde": 1}}, "campo desconocido «disponibilidad»", true],
+		[{"vigencia": [0, 5]}, "«vigencia» va como", true], [{"vigencia": [9, 3]}, "«vigencia» va como", true], [{"vigencia": [1]}, "«vigencia» va como", true],
+		[{"vigencia": "1-5"}, "«vigencia» va como", true], [{"vigencia": [1.5, 4]}, "«vigencia» va como", true],
 	]
 	for caso in casos:
 		var e := base.duplicate(true)
@@ -167,8 +169,7 @@ func _escenarios(datos: Dictionary) -> void:
 			var ramas := (esc.get("eventos", []) as Array).filter(func(ev: Dictionary) -> bool: return String(ev["id"]).begins_with(EpocaRamas.PREFIJO)).size()
 			var hechos := (esc.get("eventos", []) as Array).size() - gen.size() - ramas  # las ramas (esc_r_, ronda 2) tampoco son hechos
 			var a0 := int(String(esc.get("calendario", {}).get("inicio_mandato", "2026")).left(4))
-			var a1 := maxi(a0, int(String(g["hasta"]).left(4)))
-			var esperadas := (propias.get("cartas", []) as Array).filter(func(x: Dictionary) -> bool: return int(x["desde"]) <= a1 and int(x["hasta"]) >= a0).size()
+			var esperadas := (propias.get("cartas", []) as Array).filter(func(x: Dictionary) -> bool: return not EpocaPropias.ventana(x, g, cfg["eventos"]).is_empty()).size()
 			_check(cartas.size() == mini(esperadas, int(r["max_cartas"])), "%s: %d cartas propias de su rango (%d)" % [g["id"], cartas.size(), esperadas])
 			_check(hechos == (g["eventos"] as Array).filter(func(ev: Dictionary) -> bool: return not EpocaEventos.fuera(ev, g, String(cfg["eventos"]["fecha_corte"]))).size(), "%s: los hechos del gobierno siguen todos" % g["id"])
 			_check((esc.get("eventos", []) as Array).size() <= int(r["max_eventos"]), "%s: no pasa de max_eventos" % g["id"])
