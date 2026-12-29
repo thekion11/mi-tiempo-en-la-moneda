@@ -2,129 +2,129 @@
   {
     "id": "arica",
     "nombre": "Arica y Parinacota",
-    "poblacion_miles": 226,
-    "pob_pct": 1.29,
+    "poblacion_miles": 245,
+    "pob_pct": 1.32,
     "latitud_centro": -18.5,
-    "fuente": "fuentes.json#ine_censo_2017"
+    "fuente": "fuentes.json#ine_censo_2024"
   },
   {
     "id": "tarapaca",
     "nombre": "Tarapacá",
-    "poblacion_miles": 330,
-    "pob_pct": 1.88,
+    "poblacion_miles": 370,
+    "pob_pct": 2.0,
     "latitud_centro": -20.5,
-    "fuente": "fuentes.json#ine_censo_2017"
+    "fuente": "fuentes.json#ine_censo_2024"
   },
   {
     "id": "antofagasta",
     "nombre": "Antofagasta",
-    "poblacion_miles": 607,
-    "pob_pct": 3.46,
+    "poblacion_miles": 635,
+    "pob_pct": 3.44,
     "latitud_centro": -23.5,
-    "fuente": "fuentes.json#ine_censo_2017"
+    "fuente": "fuentes.json#ine_censo_2024"
   },
   {
     "id": "atacama",
     "nombre": "Atacama",
-    "poblacion_miles": 286,
-    "pob_pct": 1.63,
+    "poblacion_miles": 299,
+    "pob_pct": 1.62,
     "latitud_centro": -27.0,
-    "fuente": "fuentes.json#ine_censo_2017"
+    "fuente": "fuentes.json#ine_censo_2024"
   },
   {
     "id": "coquimbo",
     "nombre": "Coquimbo",
-    "poblacion_miles": 757,
-    "pob_pct": 4.31,
+    "poblacion_miles": 833,
+    "pob_pct": 4.51,
     "latitud_centro": -30.0,
-    "fuente": "fuentes.json#ine_censo_2017"
+    "fuente": "fuentes.json#ine_censo_2024"
   },
   {
     "id": "valparaiso",
     "nombre": "Valparaíso",
-    "poblacion_miles": 1815,
-    "pob_pct": 10.33,
+    "poblacion_miles": 1896,
+    "pob_pct": 10.26,
     "latitud_centro": -33.0,
-    "fuente": "fuentes.json#ine_censo_2017"
+    "fuente": "fuentes.json#ine_censo_2024"
   },
   {
     "id": "metropolitana",
     "nombre": "Metropolitana de Santiago",
-    "poblacion_miles": 7112,
-    "pob_pct": 40.49,
+    "poblacion_miles": 7401,
+    "pob_pct": 40.05,
     "latitud_centro": -33.5,
-    "fuente": "fuentes.json#ine_censo_2017"
+    "fuente": "fuentes.json#ine_censo_2024"
   },
   {
     "id": "ohiggins",
     "nombre": "O'Higgins",
-    "poblacion_miles": 914,
-    "pob_pct": 5.2,
+    "poblacion_miles": 987,
+    "pob_pct": 5.34,
     "latitud_centro": -34.5,
-    "fuente": "fuentes.json#ine_censo_2017"
+    "fuente": "fuentes.json#ine_censo_2024"
   },
   {
     "id": "maule",
     "nombre": "Maule",
-    "poblacion_miles": 1044,
-    "pob_pct": 5.94,
+    "poblacion_miles": 1123,
+    "pob_pct": 6.08,
     "latitud_centro": -35.5,
-    "fuente": "fuentes.json#ine_censo_2017"
+    "fuente": "fuentes.json#ine_censo_2024"
   },
   {
     "id": "nuble",
     "nombre": "Ñuble",
-    "poblacion_miles": 480,
-    "pob_pct": 2.73,
+    "poblacion_miles": 512,
+    "pob_pct": 2.77,
     "latitud_centro": -36.6,
-    "fuente": "fuentes.json#ine_censo_2017"
+    "fuente": "fuentes.json#ine_censo_2024"
   },
   {
     "id": "biobio",
     "nombre": "Biobío",
-    "poblacion_miles": 1556,
-    "pob_pct": 8.86,
+    "poblacion_miles": 1613,
+    "pob_pct": 8.73,
     "latitud_centro": -37.5,
-    "fuente": "fuentes.json#ine_censo_2017"
+    "fuente": "fuentes.json#ine_censo_2024"
   },
   {
     "id": "araucania",
     "nombre": "La Araucanía",
-    "poblacion_miles": 957,
-    "pob_pct": 5.45,
+    "poblacion_miles": 1010,
+    "pob_pct": 5.47,
     "latitud_centro": -38.7,
-    "fuente": "fuentes.json#ine_censo_2017"
+    "fuente": "fuentes.json#ine_censo_2024"
   },
   {
     "id": "losrios",
     "nombre": "Los Ríos",
-    "poblacion_miles": 384,
-    "pob_pct": 2.19,
+    "poblacion_miles": 398,
+    "pob_pct": 2.15,
     "latitud_centro": -39.8,
-    "fuente": "fuentes.json#ine_censo_2017"
+    "fuente": "fuentes.json#ine_censo_2024"
   },
   {
     "id": "loslagos",
     "nombre": "Los Lagos",
-    "poblacion_miles": 828,
-    "pob_pct": 4.71,
+    "poblacion_miles": 890,
+    "pob_pct": 4.82,
     "latitud_centro": -41.5,
-    "fuente": "fuentes.json#ine_censo_2017"
+    "fuente": "fuentes.json#ine_censo_2024"
   },
   {
     "id": "aysen",
     "nombre": "Aysén",
-    "poblacion_miles": 103,
-    "pob_pct": 0.59,
+    "poblacion_miles": 101,
+    "pob_pct": 0.55,
     "latitud_centro": -46.0,
-    "fuente": "fuentes.json#ine_censo_2017"
+    "fuente": "fuentes.json#ine_censo_2024"
   },
   {
     "id": "magallanes",
     "nombre": "Magallanes y la Antártica Chilena",
-    "poblacion_miles": 166,
-    "pob_pct": 0.95,
+    "poblacion_miles": 167,
+    "pob_pct": 0.9,
     "latitud_centro": -53.0,
-    "fuente": "fuentes.json#ine_censo_2017"
+    "fuente": "fuentes.json#ine_censo_2024"
   }
 ]

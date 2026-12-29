@@ -33,7 +33,7 @@ func _unico(datos: Dictionary) -> void:
 	var cfg: Dictionary = unico["logros"]
 	var m := _motor(datos, unico)
 	var lg: MotorLogros = m.mod.logros
-	m.fx.sumar_ind("aprobacion", -30.0)  # la cifra nacional sale de las regiones: se mueve por ellas, lejos del techo
+	m.fx.sumar_ind("aprobacion", -35.0)  # la cifra nacional sale de las regiones: se mueve por ellas, lejos del techo y de los 60 de «Respaldo popular»
 	var paso := func() -> float:  # un amanecer: devuelve cuánto subió la aprobación y comprueba que sea el bono de los logros nuevos
 		var ya := lg.desbloqueados().duplicate()
 		var a0 := m.estado.ind("aprobacion")

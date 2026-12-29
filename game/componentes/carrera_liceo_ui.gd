@@ -184,8 +184,8 @@ static func pregunta(p: PantallaCarrera, id: String, titulo: String) -> Array:
 	return hijos
 
 
-static func explicacion(v: CarreraVida) -> Array:
-	## Lo que pasó con la última respuesta: la correcta marcada con color e ícono, y la explicación.
+static func explicacion(v: CarreraVida, datos: Dictionary) -> Array:
+	## Lo que pasó con la última respuesta: la correcta marcada con color e ícono, la explicación y su fuente.
 	var u: Dictionary = v.st["liceo"]["ultima"]
 	var q := CarreraLiceoPaes.pregunta(v, String(u["id"]))
 	var bien := int(u["idx"]) == int(q["correcta"])
@@ -198,7 +198,18 @@ static func explicacion(v: CarreraVida) -> Array:
 	var et := Tema.etiqueta(txt, 13, Tema.SUBE if bien else Tema.BAJA_TEXTO, true)
 	et.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(et)
-	return [h, Tema.etiqueta(Idioma.t(String(q["explica"])), 12, Tema.CREMA)]
+	var out: Array = [h, Tema.etiqueta(Idioma.t(String(q["explica"])), 12, Tema.CREMA)]
+	if q.has("fuente"):
+		out.append(fuentes(datos, [q["fuente"]]))
+	return out
+
+
+static func fuentes(datos: Dictionary, refs: Array) -> Label:
+	## Nota al pie con la institución de cada fuente citada («fuentes.json#id»).
+	var de := refs.map(func(r: Variant) -> String: return String(Datos.por_id(datos["fuentes"], String(r).get_slice("#", 1)).get("institucion", "")))
+	var l := FilasUI.nota(CarreraTextos.tr_f("Fuente: %s", ["; ".join(de)]))
+	l.name = "Fuente"
+	return l
 
 
 static func focos(p: PantallaCarrera) -> Array:
@@ -330,7 +341,7 @@ static func tarjetas(p: PantallaCarrera) -> Array:
 	if String(L["pregunta"]) != "":
 		out.append([pregunta(p, String(L["pregunta"]), tx("clase.titulo", vida)), oro])
 	elif int(L["ultima"].get("sem", -1)) == int(L["sem"]) and not (L["paes"].get("preguntas", []) as Array).has(String(L["ultima"]["id"])):
-		out.append([[FilasUI.titulo(tx("clase.titulo", vida))] + explicacion(vida), nada])
+		out.append([[FilasUI.titulo(tx("clase.titulo", vida))] + explicacion(vida, p.datos), nada])
 	if int(L["sem"]) == int(vida.cat_liceo["ceal"]["semestre"]):
 		out.append([CarreraLiceoPaesUI.ceal(p), oro])
 	if int(L["sem"]) == int(vida.cat_liceo["paes"]["semestre"]):

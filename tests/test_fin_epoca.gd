@@ -268,9 +268,10 @@ func _allende_1976(datos: Dictionary) -> void:
 		hoy.estado.promesas_campana.append({"carta_id": "p%d" % i, "titulo": "p%d" % i, "cumplida": true})
 	_fin(hoy, 55.0)
 	_check(" ".join(hoy.mandato.epilogo()["parrafos"]).contains("Línea de prueba"), "hoy: el relato sigue nombrando tu línea de Metro")
+	_check(not " ".join(hoy.mandato.epilogo()["parrafos"]).contains("línea de Metro, «"), "hoy: no llama Metro a una línea que puede ser de buses, tranvía o tren")
 	hoy.cerrar()
 	var pant: String = await _pantalla(datos, m, "1970", false)  # repaso del 29-dic (20 partidas): la lista de la pantalla tampoco
-	_check(not pant.contains("Líneas de Metro que creaste") and not pant.contains("Ver tus líneas"), "1970: la pantalla final no lista «Líneas de Metro que creaste»")
+	_check(not pant.contains("Líneas que creaste") and not pant.contains("Ver tus líneas"), "1970: la pantalla final no lista «Líneas que creaste»")
 	m.cerrar()
 
 
@@ -313,7 +314,7 @@ func _sin_promesas(datos: Dictionary) -> void:
 	_check(RelatoDesenlace.parrafos(hoy, "estadista", rh)[0].begins_with("Cumpliste 2 de 3 promesas"), "hoy: «El mandato del estadista» sigue igual")
 	hoy.estado.lineas_jugador.append({"id": "L7", "nombre": "Línea de prueba", "estado": "operativa", "nombres_estaciones": []})
 	var pant: String = await _texto_pantalla(datos, hoy)
-	_check(pant.contains("Líneas de Metro que creaste"), "hoy: la pantalla final sigue listando tus líneas de Metro")
+	_check(pant.contains("Líneas que creaste"), "hoy: la pantalla final sigue listando tus líneas de Metro")
 	var acta := ActaLegado.armar(hoy)
 	acta["aliados"] = [{"id": "medios", "nombre": "Medios de comunicación", "relacion": 90.0}]
 	acta["enemigos"] = [{"id": "contraloria", "nombre": "Contraloría", "relacion": 5.0}]

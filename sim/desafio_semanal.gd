@@ -2,8 +2,8 @@ class_name DesafioSemanal
 extends RefCounted
 ## Desafío de la semana (idea 8 del dueño, 15-dic-2026; v2 del 24-dic-2026, docs/DECISIONES.md › «Desafío de la semana v2»): la
 ## semilla y las condiciones de partida salen de la semana ISO de la fecha en hora de Chile, iguales para todos los jugadores: partido,
-## escenario de partida (rota por semana), crisis central programada y reglas fijas. Funciones puras sobre los datos; la única que toca el
-## motor es `aplicar_choque`, que Partida.crear llama con lo que quedó escrito en el partido (así el guardado se reproduce sin leer
+## escenario de partida (rota por semana), crisis central programada y reglas fijas. Funciones puras sobre los datos; las únicas que tocan
+## el motor son `aplicar_choque` (desde Partida.crear) y `al_asumir` (desde InicioEscenario), con lo que quedó escrito en el partido (así el guardado se reproduce sin leer
 ## leyes.json › desafio_semanal; la crisis programada la abre SalaCrisis con `crisis_programada`). Cifras en data/leyes.json › desafio_semanal.
 
 const PREFIJO_SEMILLA := "desafio:"
@@ -199,13 +199,15 @@ static func partido(cond: Dictionary, datos: Dictionary) -> Dictionary:
 		p["duracion"] = "corta"
 	var mod: Dictionary = cond["modificador"]
 	var ind: Dictionary = p["indicadores_iniciales"]
-	for k in (mod.get("indicadores", {}) as Dictionary):
-		if ind.has(k):
-			ind[k] = clampf(float(ind[k]) + float(mod["indicadores"][k]), 0.0, 100.0)
 	var meta := {"semana": String(cond["clave"]), "modificador": String(mod["id"])}
+	var esc := escenario(cond, datos)
+	for k in (mod.get("indicadores", {}) as Dictionary):
+		if String(k) == "aprobacion" and float(mod["indicadores"][k]) < 0.0 and InicioEscenario.es_gobierno(esc):
+			meta["aprobacion_al_asumir"] = float(mod["indicadores"][k])  # quien asume parte al menos en el umbral de victoria: se resta después (al_asumir)
+		elif ind.has(k):
+			ind[k] = clampf(float(ind[k]) + float(mod["indicadores"][k]), 0.0, 100.0)
 	if not (mod.get("economia", {}) as Dictionary).is_empty():
 		meta["economia"] = (mod["economia"] as Dictionary).duplicate()
-	var esc := escenario(cond, datos)
 	var cr := crisis_de_la_semana(cond, datos, esc)
 	if not cr.is_empty():
 		meta["crisis"] = cr
@@ -248,6 +250,19 @@ static func aplicar_choque(motor: MotorTurno, partido_ini: Dictionary) -> void:
 	var d: Variant = partido_ini.get("desafio")
 	if d is Dictionary:
 		empujar(motor, (d as Dictionary).get("economia"))
+
+
+static func al_asumir(motor: MotorTurno) -> void:
+	## Aprobación que el modificador quita (o da) a una partida que empieza en el gobierno («Asumes cuesta arriba»), leída del partido
+	## guardado: la aplica InicioEscenario después de asumir. Sin el campo (toda partida normal y los guardados de antes) no hace nada.
+	var d: Variant = motor.estado.partido.get("desafio")
+	var x: Variant = (d as Dictionary).get("aprobacion_al_asumir") if d is Dictionary else null
+	if not ((x is float) or (x is int)):
+		return
+	if motor.regiones.pesos.is_empty():
+		motor.estado.indicadores["aprobacion"] = clampf(motor.estado.ind("aprobacion") + float(x), 0.0, 100.0)
+	else:
+		motor.regiones.aplicar_delta(motor.estado, float(x), "", 0.0)
 
 
 static func empujar(motor: MotorTurno, eco: Variant) -> void:

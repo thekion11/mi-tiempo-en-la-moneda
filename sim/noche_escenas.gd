@@ -73,12 +73,17 @@ static func _candidata(m: MotorTurno, n: NocheMoneda, st: Dictionary, e: Diction
 	return quien(m, n, st, e["quien"], sem, ctx)
 
 
+static func todas(c: Dictionary) -> Array:
+	## Las escenas de leyes.json: las de toda partida y, después, las que solo piden una familia que llegó de la Carrera (NocheFamilia).
+	return (c.get("escenas", []) as Array) + (c.get("escenas_carrera", []) as Array)
+
+
 static func compilar(c: Dictionary) -> Dictionary:
 	## Las escenas listas para elegir: {urgentes: [...] de mayor a menor prioridad, grupos: {grupo: [...]}} (sin las que solo llegan
 	## en cola). Cada una: {id, quien, si, prio, repite}. Se arma una vez por motor (NocheMoneda.compiladas).
 	var urg: Array = []
 	var grupos := {}
-	for e in c.get("escenas", []):
+	for e in todas(c):
 		if bool(e.get("cola", false)):
 			continue
 		var si: Array[String] = []
@@ -160,6 +165,8 @@ static func _cumple(m: MotorTurno, n: NocheMoneda, st: Dictionary, cond: String,
 		_:
 			if cond.begins_with("marca:"):
 				r = (st["mar"] as Dictionary).has(cond.trim_prefix("marca:"))
+			else:
+				r = NocheFamilia.cumple(m, cond, sem, c)
 	ctx[cond] = r
 	return r
 
@@ -168,8 +175,8 @@ static func quien(m: MotorTurno, n: NocheMoneda, st: Dictionary, q: String, sem:
 	## Protagonista de una escena: un rol de la familia, «asesor» o el id del ministro que calza con `q` ("" si nadie). Los ministros con
 	## una noche hace menos de `ministro_espera` semanas no vuelven todavía.
 	match q:
-		"pareja", "hijo", "madre":
-			return q
+		"pareja", "hijo", "madre", "amistad":
+			return q if (st["fam"] as Dictionary).has(q) else ""
 		"asesor":
 			return "asesor" if int(st["fuera"]) == 0 else ""
 		"familia_lejos", "familia_cerca":
@@ -177,7 +184,9 @@ static func quien(m: MotorTurno, n: NocheMoneda, st: Dictionary, q: String, sem:
 			var lejos := q == "familia_lejos"
 			var mejor := INF if lejos else -INF
 			var r := ""
-			for rol in NocheMoneda.FAMILIA:
+			for rol in NocheFamilia.roles(m):
+				if (lejos and rol == "amistad") or not NocheFamilia.en_publico(m, rol, sem, c):
+					continue  # la revista habla de tu familia, y una niña o un niño chico no da la cara
 				var x := float(st["fam"].get(rol, 0.0))
 				if (lejos and x < mejor) or (not lejos and x > mejor):
 					mejor = x
