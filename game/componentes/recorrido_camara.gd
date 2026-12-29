@@ -10,6 +10,10 @@ const VENTANA_RUMBO := 0.09  # fracción que promedia el rumbo
 const VENTANA_MIN := 3.0
 const GIRO_MAX := 0.9  # grados por muestra (~25 °/s a la velocidad media del seguimiento)
 const MEZCLA := 0.22  # al empezar y al terminar el seguimiento el rumbo se acerca al de la vista de la ciudad y al de la final
+const CERCA_ATRAS := 0.25  # el tramo cercano del comienzo: fracciones de la distancia, la altura y la mira del seguimiento
+const CERCA_ALTO := 0.09
+const CERCA_DELANTE := 0.0
+const CERCA_LADO := 0.3
 const MEZCLA_MAX := 100.0  # grados: más que esto, el seguimiento no se tuerce hacia la vista de la ciudad o la final
 
 var _centros: Array[Vector3] = []
@@ -107,6 +111,24 @@ func en(s: float, atras: float, altura: float, delante: float) -> Array:
 	var dir := Vector3(sin(a), 0.0, cos(a))
 	return [c - dir * atras + Vector3(0, altura, 0), c + dir * delante]
 
+
+
+func con_acercamiento(s: float, atras: float, altura: float, delante: float, paradas: Array[float]) -> Array:
+	## Como en_borde(), pero hasta el segundo andén la cámara va baja y cerca, detrás del vehículo, y entre el segundo y el
+	## tercero sube a la altura del seguimiento: el vehículo se ve de cerca y en marcha, como la bajada del video del ministerio.
+	var lejos := en_borde(s, atras, altura, delante)
+	if paradas.size() < 2:
+		return lejos
+	var desde := paradas[1] if paradas.size() >= 3 else paradas[0]
+	var hasta := paradas[2] if paradas.size() >= 3 else lerpf(paradas[0], paradas[1], 0.6)
+	var f := smoothstep(desde, maxf(hasta, desde + 0.0001), s)
+	if f >= 1.0:
+		return lejos
+	var cerca := en(s, atras * CERCA_ATRAS, altura * CERCA_ALTO, delante * CERCA_DELANTE)
+	var rumbo := Vector3(cerca[1] - cerca[0]) * Vector3(1, 0, 1)
+	if rumbo.length() > 0.001:  # un poco hacia el costado: se ven las puertas, las ventanas y la franja, no solo el techo
+		cerca[0] = (cerca[0] as Vector3) + rumbo.normalized().cross(Vector3.UP) * atras * CERCA_LADO
+	return [(cerca[0] as Vector3).lerp(lejos[0], f), (cerca[1] as Vector3).lerp(lejos[1], f)]
 
 
 func preparar_borde(atras: float, altura: float, delante: float, datos: Rect2, aspecto: float, fov: float) -> void:

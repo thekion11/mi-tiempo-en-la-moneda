@@ -170,18 +170,27 @@ func _metro_existente(d: Dictionary) -> void:
 					"cands": [mejor] + RecorridoTrazado.repartidos(uni, 6.0)})
 	_escena.add_child(_multi(metro, grosor.material(Color.WHITE, false, 0.0, true, "previa"), col_m, true))
 	var est: Array[Vector3] = []
+	var por_color := {}  # como en el video: el cuerpo de la estación del color de su línea; las combinaciones, negras y más grandes
+	var comb: Array[Vector3] = []
 	for e in d.get("estaciones", []):
-		var abierta := false
-		for id in e.get("l", []):
-			abierta = abierta or abiertas.has(String(id))
-		if abierta and _en_ventana(e["p"]):
+		var suyas: Array = e.get("l", []).filter(func(id: Variant) -> bool: return abiertas.has(String(id)))
+		if not suyas.is_empty() and _en_ventana(e["p"]):
 			est.append(_pos(e["p"], 0.3))
+			if suyas.size() > 1:
+				comb.append(est[-1])
+			else:
+				var c := Color(String(_linea_metro(String(suyas[0])).get("color", "#888888")))
+				if not por_color.has(c):
+					por_color[c] = Array([], TYPE_VECTOR3, "", null)
+				por_color[c].append(est[-1])
 			rotulos.append({"p": _pos(e["p"], 0.3), "texto": String(e["n"]), "tipo": "existente", "color": Tema.GRIS_CLARO, "visible": true})
 	for l in d.get("lugares", []):  # lugares conocidos (Cementerio General, Mercado Central…): detalle en el seguimiento
 		if _en_ventana(l["p"]):
 			rotulos.append({"p": _pos(l["p"], 0.05), "texto": String(l["n"]), "tipo": "lugar", "color": Tema.GRIS_CLARO, "visible": true})
 	_est_existentes = est
-	_escena.add_child(_discos(est, 0.34 * _lod, 0.16, grosor.material(Tema.GRIS_CLARO, true)))  # alto fijo (hasta 0,38): no asoman sobre la línea nueva  # borde oscuro, como en el video
+	for c in por_color:  # alto fijo (hasta 0,38): no asoman sobre la línea nueva
+		_escena.add_child(_discos(por_color[c], 0.34 * _lod, 0.16, grosor.material((c as Color).darkened(0.25), true)))
+	_escena.add_child(_discos(comb, 0.46 * _lod, 0.18, grosor.material(Tema.TINTA, true)))
 	_escena.add_child(_discos(est, 0.27 * _lod, 0.2, grosor.material(Tema.CREMA, true)))
 	var bb: Array = d.get("bbox", [-70.8, -33.57, -70.52, -33.38])
 	for c in RecorridoTrazado.COMUNAS:

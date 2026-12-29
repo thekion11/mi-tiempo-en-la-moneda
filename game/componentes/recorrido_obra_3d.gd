@@ -48,6 +48,7 @@ var _corriendo := false
 var _altura := ALTURA_VUELO
 var _camara := RecorridoCamara.new()
 var _escala_tren := 1.0
+var detalle_tren := true  # falso en calidad liviana: coches sin puertas, equipos ni bogies
 var _paradas: Array[float] = [0.0, 1.0]  # la cabeza del tren al partir y en cada andén (RecorridoMarcha)
 var _vista_ciudad_pos: Vector3
 var _vista_ciudad_mira: Vector3
@@ -147,7 +148,7 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 	var alto_final := _vista_final_pos.distance_to(_vista_final_mira) * 2.0 * tan(deg_to_rad(FOV) * 0.5)
 	var coches := RecorridoVehiculo.largo_coche(tipo) * float(RecorridoVehiculo.FORMAS.get(tipo, RecorridoVehiculo.FORMAS["metro"])["coches"]) * grosor_final
 	_escala_tren = minf(maxf(1.0, alto_final * TREN_EN_VISTA / coches), 0.4 * _largos[-1] / maxf(coches, 0.001))  # en una línea corta, a lo más el 40 % de ella
-	_tren = RecorridoVehiculo.armar(_trazado_nodo, tipo, color, grosor_final * _escala_tren, _material, ANCHO_NUEVA * grosor_final * ANCHO_TREN)
+	_tren = RecorridoVehiculo.armar(_trazado_nodo, tipo, color, grosor_final * _escala_tren, _material, ANCHO_NUEVA * grosor_final * ANCHO_TREN, detalle_tren)
 	var l := maxf(_largos[-1], 0.001)
 	_paradas = RecorridoMarcha.paradas(_estaciones_nuevas.map(func(e: Dictionary) -> float: return e["s"]), RecorridoVehiculo.largo_coche(tipo) / l, 1.3 / l, _tren.size(),
 			_estaciones_nuevas.map(func(e: Dictionary) -> float: return maxf(1.6, float(e["rotulo"]["radio"]) + 0.5) / l))  # una combinación con aro grande, más atrás
@@ -323,8 +324,8 @@ func _en(s: float) -> Vector3:
 
 
 func _seguir(s: float) -> Array:
-	## [posición, mira] de la cámara que sigue la línea en la fracción s (RecorridoCamara: suavizada y sin giros bruscos).
-	return _camara.en_borde(s, ATRAS, _altura, MIRA_DELANTE)
+	## [posición, mira] de la cámara que sigue la línea en la fracción s (RecorridoCamara: suavizada, sin giros bruscos, baja al comienzo).
+	return _camara.con_acercamiento(s, ATRAS, _altura, MIRA_DELANTE, _paradas)
 
 
 func ir_a(t: float) -> void:
