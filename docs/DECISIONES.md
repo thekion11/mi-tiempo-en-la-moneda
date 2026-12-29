@@ -3199,7 +3199,7 @@ Quinta de las cinco ideas de metro que eligió el dueño («Prepara las cinco»,
 ## Lo que cada personaje lleva puesto (29-dic-2026)
 
 - **Pedido:** entrada 60 del registro de pendientes: 146 fichas describían ropa u objetos que el retrato no dibujaba. Mario, 29-dic: «esas 68 tambien agregalas».
-- **Regla:** el retrato lee `rasgo_visual` (`RostroVestuario`) y dibuja 31 objetos y cuatro prendas nuevas: poncho, manta, aguayo, chal, gorro, jockey, sombrero, boina, trarilonco, casco puesto o en la mano, bufanda, pañuelo, delantal, chaleco reflectante, mochila, carpeta, planos, celular y otros. El color sale del mismo texto («parka roja»). Se dibujan 142 de 146: quedan fuera las botas, la placa al cinturón y lo que va en los bolsillos, que no caben en un busto.
+- **Regla:** el retrato lee `rasgo_visual` (`RostroVestuario`) y dibuja 35 objetos y cuatro prendas nuevas: poncho, manta, aguayo, chal, gorro, jockey, sombrero, boina, trarilonco, casco puesto o en la mano, bufanda, pañuelo, delantal, chaleco reflectante, mochila, carpeta, planos, celular y otros. El color sale del mismo texto («parka roja»). Se dibujan 141 de 146: quedan fuera las botas, la placa al cinturón y lo que va en los bolsillos, que no caben en un busto.
 - **La cara no cambia:** se viste después de elegirla, así que nadie que ya conocías queda distinto. Solo presentación.
 
 ## Relieve y rutas de exportación en el mapa del continente (29-dic-2026)

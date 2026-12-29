@@ -11,7 +11,7 @@ const PRENDAS := [
 	["botas", {}],
 	["lana chilote", {"lleva": "gorro", "prenda": "azul"}], ["gorro", {"lleva": "gorro", "prenda": "rojo"}], ["jockey", {"lleva": "jockey", "prenda": "azul"}], ["boina", {"lleva": "boina", "prenda": "negro"}],
 	["chupalla", {"lleva": "sombrero", "prenda": "paja"}], ["sombrero de paja", {"lleva": "sombrero", "prenda": "paja"}], ["sombrero", {"lleva": "sombrero", "prenda": "cuero"}],
-	["casco", {"lleva": "casco"}], ["trarilonco de plata", {"lleva": "trarilonco"}], ["trarilonco", {"lleva": "trarilonco_tejido", "prenda": "rojo"}], ["lentes de sol", {"lleva": "lentes_sol"}], ["cadena", {"lleva": "cadena"}],
+	["casco", {"lleva": "casco"}], ["trarilonco de plata", {"lleva": "trarilonco"}], ["trarilonco", {"lleva": "trarilonco_tejido", "prenda": "negro"}], ["lentes de sol", {"lleva": "lentes_sol"}], ["cadena", {"lleva": "cadena"}],
 	["anteojos", {"lentes": "medialuna"}], ["audífonos al cuello", {"lleva": "audifono_cuello"}], ["audífonos", {"lleva": "audifono"}], ["lápiz", {"lleva": "lapiz"}],
 	["poncho", {"lleva": "poncho", "prenda": "cuero"}], ["manta", {"lleva": "poncho", "prenda": "negro"}], ["aguayo", {"lleva": "aguayo", "prenda": "rojo"}],
 	["chal de colores", {"lleva": "aguayo", "prenda": "morado"}], ["quinchamalí", {"lleva": "chal", "prenda": "negro"}], ["chal tejido", {"lleva": "chal", "prenda": "rojo"}], ["chal ", {"lleva": "chal", "prenda": "lana"}], ["bufanda", {"lleva": "bufanda_lana", "prenda": "rojo"}], ["pañuelo", {"lleva": "panuelo", "prenda": "rojo"}],
