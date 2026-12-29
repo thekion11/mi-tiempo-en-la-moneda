@@ -1360,6 +1360,13 @@
 - `nombre(i: int, es: bool = false) -> String` — Nombre de la facción `i` (texto de data/lineas_personajes.json › facciones › nombres; `es`: el original, para el registro).
 - `lider(i: int) -> Dictionary` — Líder ficticio de la facción `i`: {nombre, genero} (leyes.json › facciones › lideres, uno por lado ideológico); son de hoy, así que en una época anterior a 1990 (FinEpoca.antigua, como el elenco de la pantalla final) el ala es genérica y va sin nombre («»).
 
+## `FalloSuprema` (`sim/fallo_suprema.gd`)
+
+- `static es_decreto(c: Dictionary, cfg: Dictionary) -> bool` — Carta que rige por decreto y que un tribunal puede dejar sin efecto: sin ley, propuesta ni obra, con efectos, y no es un acto
+- `static medir(m: MotorTurno, carta: Dictionary, region: String, ejecutar: Callable) -> void` — MotorCartas, al dictar una carta sin ley ni propuesta: la ejecuta y, si es un decreto y hay un fallo de la Suprema en espera, guarda
+- `static objetivo(m: MotorTurno, nom: Nombramientos, cfg: Dictionary) -> Dictionary` — Lo que el fallo detendría hoy: {tipo: «decreto» u «obra», carta, nombre, obra (id), region, rec (lo medido)} o {} si nada.
+- `static detener(m: MotorTurno, nom: Nombramientos, obj: Dictionary, cfg: Dictionary) -> Array` — Aplica el fallo: el decreto deja de regir (devuelve parte de lo que ganaste, sin sus efectos a futuro) o la obra se detiene.
+
 ## `FichaLinea` (`sim/ficha_linea.gd`)
 
 - `static color(id: String) -> String` — Color de la línea del jugador con ese id («P7» es la séptima). Desde la 25 se repiten.

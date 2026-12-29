@@ -2032,8 +2032,52 @@
         "plazo_semanas": 2,
         "tu_juez_falla_en_contra": {
           "perfil": "independiente",
+          "nota": "Revisión 29-dic-2026 (registro de la semana, punto 14: «la Corte Suprema dice que detuvo tu decreto, y no detiene nada»; diseño de instituciones §5). La probabilidad de que el fallo llegue depende del perfil de quien nombraste (prob_perfil; sin entrada, prob si coincide «perfil»). El fallo cae sobre lo más reciente que hiciste sin el Congreso en detiene.ventana_semanas de este gobierno: el último decreto que rigió mientras el fallo esperaba queda sin efecto: se devuelve «revierte» de lo que de verdad ganaste en revierte_ind (medido al dictarlo, con su escala y en su región; lo que costó no vuelve) y sus efectos a futuro no llegan; la última obra en construcción que no esté ya detenida se detiene obra_dias días (no avanza). Decreto (repaso 29-dic): carta sin ley, propuesta ni obra, salvo las de categorias_fuera (política y oposición: cadenas nacionales, giras, mesas, cumbres, acusaciones), las de modos_fuera (inauguraciones de obras ya hechas) y no_decretos (campañas, ferias, mesas, cabildos, auditorías internas, estudios y pedidos de alcaldes): 280 de las 361 cartas sin ley. Sin decreto ni obra no hay fallo: se vuelve a mirar cada semana y se descarta tras espera_semanas (sim/fallo_suprema.gd). Cifras ILUSTRATIVAS.",
+          "prob_perfil": {
+            "independiente": 0.5,
+            "neutro": 0.25,
+            "cercano": 0.1
+          },
+          "detiene": {
+            "ventana_semanas": 52,
+            "espera_semanas": 52,
+            "revierte": 0.5,
+            "revierte_ind": [
+              "aprobacion",
+              "fiscal",
+              "capital",
+              "cohesion"
+            ],
+            "obra_dias": 56,
+            "categorias_fuera": [
+              "politica",
+              "oposicion"
+            ],
+            "modos_fuera": [
+              "inauguracion"
+            ],
+            "no_decretos": [
+              "cur_economia_feria_emprendimiento",
+              "cur_economia_mesa_salario",
+              "cur_economia_acuerdos_asia",
+              "cur_salud_vacunacion_escolar",
+              "cur_social_abandono_mayores",
+              "cur_social_primera_infancia_ong",
+              "cur_vivienda_mesa_inmobiliarias",
+              "cur_descentralizacion_cabildo_provincias",
+              "cur_descentralizacion_capacitacion_municipal",
+              "cur_hacienda_auditoria_gasto",
+              "cur_salud_auditoria_licencias",
+              "pnac_estudio_alta_velocidad",
+              "pnac_bypass_capitales",
+              "des_alcalde_fondos",
+              "des_alcalde_coalicion",
+              "dil_obras_apuradas"
+            ]
+          },
           "titulo": "{candidato} votó contra ti",
-          "texto": "La Corte detuvo tu decreto por tres votos contra dos. El voto que faltaba era de la persona que tú propusiste.",
+          "texto": "La Corte Suprema acogió un recurso contra «{objetivo}», el decreto más reciente de tu gobierno, y lo dejó sin efecto por tres votos contra dos. El voto que decidió fue de la persona que propusiste.",
+          "texto_obra": "La Corte Suprema acogió un recurso contra la obra «{objetivo}», la más reciente que iniciaste, y la paralizó {dias} días por tres votos contra dos. El voto que decidió fue de la persona que propusiste.",
           "base": [
             {
               "ind": "riesgo_ejecucion",

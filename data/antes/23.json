@@ -633,6 +633,19 @@
         }
        },
        "quina": {
+        "entra": {
+         "eventos": {
+          "entra": {
+           "tu_juez_falla_en_contra": {
+            "quita": [
+             "prob_perfil",
+             "detiene",
+             "texto_obra"
+            ]
+           }
+          }
+         }
+        },
         "pone": {
          "nombres_perfil": [
           "Hugo Ancamil Torres",
