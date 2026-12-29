@@ -10244,6 +10244,9 @@ msgstr "Your approval fell to %s and the government didn't survive the political
 msgid "Completaste %s con %s %% de aprobación."
 msgstr "You completed %s with %s %% approval."
 
+msgid "Completaste tu gobierno con %s %% de aprobación."
+msgstr "You completed your government with %s %% approval."
+
 #: game/pantallas/pantalla_fin.gd:111
 msgid "los 4 años"
 msgstr "the 4 years"
@@ -15911,6 +15914,9 @@ msgstr "Card «%s»: «diferido» goes as {semanas, texto, efectos}, from 1 to %
 msgid "Carta «%s»: «riesgo» va como {prob, efectos}, con una probabilidad mayor que 0 y hasta %s."
 msgstr "Card «%s»: «riesgo» goes as {prob, efectos}, with a probability above 0 and up to %s."
 
+msgid "Carta «%s»: «vigencia» va como [primer día, último día] del mandato, enteros desde 1 y en orden."
+msgstr "Card «%s»: «vigencia» goes as [first day, last day] of the term, whole numbers from 1 and in order."
+
 msgid "Carta «%s»: más de %d efectos en una lista."
 msgstr "Card «%s»: more than %d effects in a list."
 
@@ -16160,6 +16166,9 @@ msgstr "%s: each condition is {ind, bajo} with a game indicator and a threshold 
 
 msgid "%s: «termina» es true o false."
 msgstr "%s: «termina» is true or false."
+
+msgid "%s: «al_elegir» es una lista de {evento, opcion} con un evento del escenario que trae esa opción."
+msgstr "%s: «al_elegir» is a list of {evento, opcion} with a scenario event that has that option."
 
 msgid "%s: «cartera» y «corto» van juntos (sin los dos, el nombre de hoy)."
 msgstr "%s: «cartera» and «corto» go together (without both, today's name)."
@@ -21387,6 +21396,141 @@ msgstr "That setback is already settled: construction is on schedule."
 msgid "La obra está detenida por un imprevisto: resuélvelo o espera a que se retome para acelerarla."
 msgstr "Construction is stopped by a setback: settle it, or wait until it resumes to speed it up."
 
+msgid "CARPETA DE CANDIDATURA"
+msgstr "BID DOSSIER"
+
+msgid "¿Qué juegos quieres traer?"
+msgstr "Which games do you want to bring?"
+
+msgid "Lo decide una comisión internacional en unas semanas. Si ganas, hay que pagar las obras; parte vuelve en impuestos, pero no se paga sola."
+msgstr "An international committee decides in a few weeks. If you win, the works have to be paid for; part comes back in taxes, but it doesn't pay for itself."
+
+msgid "Presentar la candidatura"
+msgstr "Submit the bid"
+
+msgid "Tipo de sede"
+msgstr "Type of games"
+
+msgid "Costo estimado para la caja: %s puntos, más lo que se pase del presupuesto. Cuesta ahora %s de capital político. Ganar es %s."
+msgstr "Estimated cost to the treasury: %s points, plus whatever goes over budget. It costs %s political capital now. Winning is %s."
+
+msgid "Te falta capital político para postular."
+msgstr "You don't have enough political capital to bid."
+
+msgid "muy probable"
+msgstr "very likely"
+
+msgid "probable"
+msgstr "likely"
+
+msgid "casi imposible"
+msgstr "almost impossible"
+
+msgid "más votos"
+msgstr "more votes"
+
+msgid "menos votos"
+msgstr "fewer votes"
+
+msgid "cuesta %d %% más"
+msgstr "costs %d%% more"
+
+msgid "cuesta %d %% menos"
+msgstr "costs %d%% less"
+
+msgid "más riesgo de atrasos y sobrecostos"
+msgstr "more risk of delays and overruns"
+
+msgid "después suma %s viviendas"
+msgstr "adds %s homes afterwards"
+
+msgid "gusta en regiones"
+msgstr "popular in the regions"
+
+msgid "molesta a la gente"
+msgstr "upsets people"
+
+msgid "cuesta capital negociarlo"
+msgstr "costs capital to negotiate"
+
+msgid "Sin cambios: la opción de siempre."
+msgstr "No change: the usual option."
+
+msgid "Ser sede"
+msgstr "Hosting games"
+
+msgid "Postular a ser sede"
+msgstr "Bid to host games"
+
+msgid "Postulaste a la sede %s. La comisión decide en %s."
+msgstr "You bid to host %s. The committee decides in %s."
+
+msgid "Chile es sede %s."
+msgstr "Chile is hosting %s."
+
+msgid "En un gobierno de época no se postula a ser sede."
+msgstr "In a historical government you can't bid to host games."
+
+msgid "Ya hay una candidatura en marcha."
+msgstr "A bid is already under way."
+
+msgid "Ya ganaste una sede en este gobierno: una por mandato."
+msgstr "You already won a hosting bid in this government: one per term."
+
+msgid "Ya no alcanza: la comisión decidiría después de que termine tu mandato."
+msgstr "There's no time left: the committee would decide after your term ends."
+
+msgid "Estos juegos no alcanzan a abrir antes de que termine tu mandato."
+msgstr "These games wouldn't open before your term ends."
+
+msgid "No se pudo presentar la candidatura ahora. Cierra la carpeta y revisa el estado de la sede."
+msgstr "The bid couldn't be presented now. Close the dossier and check the hosting status."
+
+msgid "A ser sede se postula desde el gobierno: vuelve cuando estés en La Moneda."
+msgstr "Bids to host games are made from government: come back when you're in La Moneda."
+
+msgid "En un gobierno de época no se postula a ser sede: juégala en un gobierno de hoy."
+msgstr "In a historical government you can't bid to host games: play it in a present-day government."
+
+msgid "Ya ganaste una sede en este gobierno: la próxima toca al siguiente mandato."
+msgstr "You already won a hosting bid in this government: the next one is for the following term."
+
+msgid "Ya hay una candidatura en marcha: espera el resultado de la comisión."
+msgstr "A bid is already under way: wait for the committee's decision."
+
+msgid "Hace poco postulaste: espera el plazo para volver a presentar una carpeta."
+msgstr "You bid recently: wait out the period before presenting another dossier."
+
+msgid "Estos juegos no alcanzan a abrir antes de que termine tu mandato: elige otros más cortos o déjalo al siguiente gobierno."
+msgstr "These games wouldn't open before your term ends: choose shorter ones or leave it to the next government."
+
+msgid "La carpeta tiene opciones que no existen: elige una opción por pregunta."
+msgstr "The dossier has options that don't exist: choose one option per question."
+
+msgid "Te falta capital político para postular: junta más y vuelve a intentarlo."
+msgstr "You don't have enough political capital to bid: build up more and try again."
+
+msgid "Puedes volver a postular en %s."
+msgstr "You can bid again in %s."
+
+msgid "Se postula desde el gobierno."
+msgstr "Bids are made from government."
+
+msgid "Puedes postular a traer unos juegos: eliges cuáles y armas la carpeta."
+msgstr "You can bid to bring some games: choose which and put the dossier together."
+
+msgid "Postulaste a ser sede: %s"
+msgstr "You bid to host: %s"
+
+msgid "Ganaste la sede %s."
+msgstr "You won the right to host %s."
+
+msgid "Postulaste a la sede %s y ganó otro país."
+msgstr "You bid to host %s and another country won."
+
+msgid "Ganaste la sede %s; la inaugura otro gobierno."
+msgstr "You won the right to host %s; another government opens them."
+
 msgid "adelantada a %s"
 msgstr "brought forward to %s"
 
@@ -21800,6 +21944,147 @@ msgstr "%s of construction"
 msgid "Fase %d de 5: %s · faltan ~%s"
 msgstr "Phase %d of 5: %s · ~%s to go"
 
+msgid "Sin promesas de campaña (legado base)"
+msgstr "No campaign promises (base legacy)"
+
+msgid "sin promesas"
+msgstr "no promises"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Medios de comunicación"
+msgstr "The media"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Contraloría"
+msgstr "Comptroller's Office"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Fiscalía"
+msgstr "Public Prosecutor's Office"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Tribunal Constitucional"
+msgstr "Constitutional Court"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Comisión de Educación"
+msgstr "Education committee"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Comisión de Hacienda"
+msgstr "Finance committee"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Comisión de Obras Públicas"
+msgstr "Public Works committee"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Comisión de Salud"
+msgstr "Health committee"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Comisión de Seguridad"
+msgstr "Security committee"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Agricultura"
+msgstr "Ministry: Agriculture"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Ambiente"
+msgstr "Ministry: Environment"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Bienes"
+msgstr "Ministry: National Assets"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Ciencia"
+msgstr "Ministry: Science"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Cultura"
+msgstr "Ministry: Culture"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Defensa"
+msgstr "Ministry: Defense"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Deporte"
+msgstr "Ministry: Sport"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Economía"
+msgstr "Ministry: Economy"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Educación"
+msgstr "Ministry: Education"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Energía"
+msgstr "Ministry: Energy"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Exteriores"
+msgstr "Ministry: Foreign Affairs"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Hacienda"
+msgstr "Ministry: Finance"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Interior"
+msgstr "Ministry: Interior"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Justicia"
+msgstr "Ministry: Justice"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Minería"
+msgstr "Ministry: Mining"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Mujer"
+msgstr "Ministry: Women"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Obras"
+msgstr "Ministry: Public Works"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Salud"
+msgstr "Ministry: Health"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Segegob"
+msgstr "Ministry: Segegob"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Segpres"
+msgstr "Ministry: Segpres"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Seguridad"
+msgstr "Ministry: Security"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Social"
+msgstr "Ministry: Social Development"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Trabajo"
+msgstr "Ministry: Labor"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Transportes"
+msgstr "Ministry: Transport"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Vivienda"
+msgstr "Ministry: Housing"
 msgid "Pelo"
 msgstr "Hair"
 
@@ -22135,3 +22420,9 @@ msgstr "Here · %s"
 
 msgid "La que falta · %s"
 msgstr "The one left · %s"
+
+msgid "Costo de los juegos para la caja: unos %s puntos en total. En tu mandato se pagan %s, más lo que se pase del presupuesto; el resto, unos %s, es lo que falta para terminar de construirlos, fuera de este mandato. Cuesta ahora %s de capital político. Ganar es %s."
+msgstr "Cost of the games to the treasury: about %s points in total. Your term pays %s, plus whatever goes over budget; the rest, about %s, is what it takes to finish building them, outside this term. It costs %s political capital now. Winning is %s."
+
+msgid "Si después no hay quién los use, pueden quedar como elefante blanco."
+msgstr "If nobody uses them afterwards, they can end up as white elephants."
