@@ -2894,7 +2894,27 @@
             {
               "texto": "Esperar el fallo",
               "efectos": [],
-              "obra_dias": 56
+              "obra_dias": 56,
+              "fallo": {
+                "semanas": 8,
+                "prob_rechaza": 0.65,
+                "rechaza": {
+                  "titulo": "El tribunal ambiental te da la razón",
+                  "texto": "Rechazó el reclamo contra «{obra}»: la obra sigue tal como estaba.",
+                  "efectos": []
+                },
+                "acoge": {
+                  "titulo": "El tribunal ambiental acoge parte del reclamo",
+                  "texto": "Ordenó más mitigaciones en «{obra}». La obra las paga y se atrasa cuatro semanas más.",
+                  "obra_dias": 28,
+                  "efectos": [
+                    {
+                      "ind": "fiscal",
+                      "delta": -0.7
+                    }
+                  ]
+                }
+              }
             },
             {
               "texto": "Agregar mitigaciones",

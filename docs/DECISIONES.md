@@ -2928,10 +2928,11 @@ Primera de las cinco ideas de metro que eligió el dueño («Prepara las cinco»
 
 ## Comité: lo que promete es lo que llega (rama `comite/plazos-reales`, 29-dic-2026)
 
-Números 42 y 16 del trabajo de la semana (Mario, 29-dic, 00:37: «esas 68 tambien agregalas»). El repaso conjunto halló que «el tren rápido dice 8 años y +7 de aprobación; llega en 4,6 años y da +2,8», y el plazo estaba mal en las 15 variantes.
+Números 42, 16 y 26 del trabajo de la semana (Mario, 29-dic, 00:37: «esas 68 tambien agregalas»). El repaso conjunto halló que «el tren rápido dice 8 años y +7 de aprobación; llega en 4,6 años y da +2,8», y el plazo estaba mal en las 15 variantes.
 
 - **La ficha muestra lo real:** años con el ritmo de las obras y sus retrasos probables, la fecha en que abre (y la del primer tramo), si alcanza en el mandato, y la aprobación, la caja y el riesgo recortados a la parte que la caja alcanza a pagar. Es la misma cuenta de `MotorCartas.aprobar_propuesta` (`LineasJugador.parte_que_alcanza`) y de la ficha de la obra (`TextosLinea.apertura_obra`). No cambia ninguna regla: solo lo que se dice.
 - **El Corrector ya no promete «el primer tramo»** en buses y tranvía, que no abren por tramos: dice qué parte alcanza a pagarse.
 - **El tren a Valparaíso abre por tramos** (`leyes.json › obras › tramos`), como el Metro: a ritmo normal, dos de sus tres variantes tardaban más que un gobierno. Con el primer tramo llega el 40 % de lo prometido y el resto al terminar; la suma no cambia. Ese primer tramo se celebra como un tren común: la llegada al mar queda para cuando se completa.
+- **El Tribunal Ambiental también revisa líneas** (n.º 26): Metro, trenes, tranvías y corredores, del Comité o trazados a mano, con la misma probabilidad y el mismo tope de dos por gobierno que las obras de las cartas. «Esperar el fallo» ahora trae el fallo ocho semanas después: rechaza el reclamo (65 %) o lo acoge en parte (cuatro semanas más y 0,7 de caja). Cifras del juego, en `leyes.json › instituciones › nuevas`. Prueba: `tests/test_tribunal_lineas.gd`.
 - **Costos sin tocar:** los decide Mario.
 - **Prueba:** `tests/test_comite_plazos.gd` aprueba las 15 variantes y compara lo que dice la ficha con la obra que parte.

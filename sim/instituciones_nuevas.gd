@@ -1,12 +1,12 @@
 class_name InstitucionesNuevas
 extends RefCounted
 ## Las cuatro instituciones que faltaban, con función propia (§IN paso 3; dueño, 23-dic-2026: «faltan instituciones»): Cortes de
-## Apelaciones (una terna al año, decisión rápida, pesa en su región), Tribunales Ambientales (un reclamo contra una obra grande al
-## iniciarla: esperar el fallo, mitigar o cambiar el proyecto), Consejo Fiscal Autónomo (informe sobre el Presupuesto, una vez al año, si la caja está
+## Apelaciones (una terna al año, decisión rápida, pesa en su región), Tribunales Ambientales (un reclamo contra una obra grande o
+## una línea al iniciarla: esperar el fallo, que llega semanas después, mitigar o cambiar el proyecto), Consejo Fiscal Autónomo (informe sobre el Presupuesto, una vez al año, si la caja está
 ## baja: mueve las expectativas de inflación) y Tribunal de Defensa de la Libre Competencia (un fallo de colusión: no ordenas el fallo,
 ## decides qué propones después). Cada una llega como evento con decisión en semanas fijas del mandato (o al iniciar una obra), con azar
-## propio sembrado y sin gastar fichas del ritmo de eventos. Estado: Nombramientos.st()["nue"] = {pend: {id, tipo, vence, region, carta},
-## obras: {ciclo: n}}. Respuestas: entradas «ext» del módulo «inst» (quina_decidir con un id «inst_nue_…»). Cifras en leyes.json ›
+## propio sembrado y sin gastar fichas del ritmo de eventos. Estado: Nombramientos.st()["nue"] = {pend: {id, tipo, vence, region, carta,
+## obra}, obras: {ciclo: n}, fallos: [{obra, sem, region}]}. Respuestas: entradas «ext» del módulo «inst» (quina_decidir con un id «inst_nue_…»). Cifras en leyes.json ›
 ## instituciones › nuevas (ilustrativas).
 
 const PREFIJO := "inst_nue_"
@@ -52,6 +52,7 @@ static func semana(m: MotorTurno, nom: Nombramientos, sg: int) -> void:
 	if not activo(m, nom):
 		return
 	var sem := m.eventos.semana_abs()
+	_fallos(m, nom, sem)
 	var p := pendiente(nom)
 	if not p.is_empty() and sem > int(p["vence"]):
 		(nom.st()["nue"] as Dictionary).erase("pend")  # sin respuesta: el hecho pasa sin ti
@@ -79,23 +80,32 @@ static func semana(m: MotorTurno, nom: Nombramientos, sg: int) -> void:
 
 static func al_iniciar_obra(m: MotorTurno, nom: Nombramientos, carta: Dictionary, region: String) -> void:
 	## Lo llama Nombramientos.al_dictar al jugar una carta con obra: un reclamo ante el Tribunal Ambiental, a veces (con tope por gobierno).
+	_reclamo(m, nom, region, String(carta["id"]), "")
+
+
+static func al_aprobar_linea(m: MotorTurno, nom: Nombramientos, obra: Dictionary) -> void:
+	## Lo mismo para una línea del Comité o trazada a mano (Metro, tren, corredor), que no nace de una carta.
+	_reclamo(m, nom, String(obra["region"]), "", String(obra["id"]))
+
+
+static func _reclamo(m: MotorTurno, nom: Nombramientos, region: String, carta: String, obra: String) -> void:
 	if not activo(m, nom) or m.estado.etapa != "gobierno" or not pendiente(nom).is_empty():
 		return
 	var ev := evento_def(m, "reclamo_ambiental")
 	if ev.is_empty():
 		return
 	var sem := m.eventos.semana_abs()
-	if nom.azar("amb:%d:%s" % [sem, String(carta["id"])]) >= float(ev["prob"]):
+	if nom.azar("amb:%d:%s" % [sem, carta + obra]) >= float(ev["prob"]):
 		return
 	var cuenta: Dictionary = (nom.st() as Dictionary).get_or_add("nue", {}).get_or_add("obras", {})
 	var k := str(m.estado.ciclo)
 	if int(cuenta.get(k, 0)) >= int(ev["max_por_gobierno"]):
 		return
 	cuenta[k] = int(cuenta.get(k, 0)) + 1
-	_abrir(m, nom, ev, region, String(carta["id"]))
+	_abrir(m, nom, ev, region, carta, obra)
 
 
-static func _abrir(m: MotorTurno, nom: Nombramientos, ev: Dictionary, region: String, carta: String) -> void:
+static func _abrir(m: MotorTurno, nom: Nombramientos, ev: Dictionary, region: String, carta: String, obra: String = "") -> void:
 	var sem := m.eventos.semana_abs()
 	var tipo := String(ev["id"])
 	var id := "%s%s_%d" % [PREFIJO, tipo, sem]
@@ -103,6 +113,8 @@ static func _abrir(m: MotorTurno, nom: Nombramientos, ev: Dictionary, region: St
 	var panel := bool(ev.get("en_panel", false))  # ritmo: se responde en la pestaña de instituciones y llega solo un aviso breve
 	var plazo := int(cfg(m)["plazo_panel_semanas" if panel else "plazo_semanas"])
 	nue["pend"] = {"id": id, "tipo": tipo, "vence": sem + plazo, "region": region, "carta": carta}
+	if obra != "":
+		nue["pend"]["obra"] = obra
 	var e := _armar(m, nue["pend"])
 	if panel:
 		nom.aviso_texto(tipo, String(e["titulo"]), Nombramientos.texto_de(String(cfg(m)["aviso_panel_texto"]), {"semanas": str(plazo)}))
@@ -117,6 +129,8 @@ static func _armar(m: MotorTurno, p: Dictionary) -> Dictionary:
 	var region := String(p["region"])
 	var carta := String(p["carta"])
 	var vals := {"region": Bancadas.nombre_region(m, region) if region != "" else "", "obra": String(m._cartas_por_id.get(carta, _NADA).get("titulo", carta))}
+	if p.has("obra"):
+		vals["obra"] = String(_obra(m, String(p["obra"])).get("nombre", ""))
 	var ops: Array = []
 	for o in ev["opciones"]:
 		ops.append({"texto": String(o["texto"]), "efectos": (o["efectos"] as Array).duplicate(true)})
@@ -125,6 +139,36 @@ static func _armar(m: MotorTurno, p: Dictionary) -> Dictionary:
 	if region != "":
 		e["region"] = region
 	return e
+
+
+static func espera_fallo(nom: Nombramientos) -> bool:
+	## ¿Hay un fallo del Tribunal Ambiental por llegar?
+	return not (nom.leer().get("nue", _NADA).get("fallos", _VACIA) as Array).is_empty()
+
+
+static func _fallos(m: MotorTurno, nom: Nombramientos, sem: int) -> void:
+	## El fallo que se quiso esperar: rechaza el reclamo o lo acoge en parte, con su costo. Si la obra ya terminó, no llega.
+	for f in (nom.leer().get("nue", _NADA).get("fallos", _VACIA) as Array).duplicate():
+		if sem < int(f["sem"]):
+			continue
+		(nom.st()["nue"]["fallos"] as Array).erase(f)
+		var o := _obra(m, String(f["obra"]))
+		if o.is_empty():
+			continue
+		var c: Dictionary = evento_def(m, "reclamo_ambiental")["opciones"][0]["fallo"]
+		var r: Dictionary = c["rechaza" if nom.azar("fallo:%s" % String(o["id"])) < float(c["prob_rechaza"]) else "acoge"]
+		o["dias_totales"] = int(o["dias_totales"]) + int(r.get("obra_dias", 0))
+		for x in r["efectos"]:
+			m.fx.aplicar_efecto((x as Dictionary).duplicate(), 1.0, String(f["region"]))
+		nom.aviso_texto("fallo_ambiental", String(r["titulo"]), Nombramientos.texto_de(String(r["texto"]), {"obra": String(o["nombre"])}))
+		m.estado.registrar_accion("institucion", {"tipo": "reclamo_ambiental", "fase": "fallo", "rechaza": r == c["rechaza"]}, true)
+
+
+static func _obra(m: MotorTurno, id: String) -> Dictionary:
+	for o in m.estado.obras_en_curso:
+		if String(o["id"]) == id:
+			return o
+	return {}
 
 
 static func evento_pendiente(m: MotorTurno, nom: Nombramientos) -> Dictionary:
@@ -159,11 +203,13 @@ static func decidir(m: MotorTurno, nom: Nombramientos, idx: int) -> Dictionary:
 		m.economia.ajustar(op["economia"])
 	if op.has("obra_dias") or op.has("obra_escala"):
 		for o in m.estado.obras_en_curso:
-			if String(o["carta_id"]) == String(p["carta"]):
+			if (String(o["id"]) == String(p["obra"])) if p.has("obra") else String(o["carta_id"]) == String(p["carta"]):
 				o["dias_totales"] = int(o["dias_totales"]) + int(op.get("obra_dias", 0))  # esperar el fallo atrasa la obra
 				if op.has("obra_escala"):  # cambiar el proyecto: rinde menos al terminar
 					for f in o["efectos_final"]:
 						f["delta"] = float(f["delta"]) * float(op["obra_escala"])
+				if op.has("fallo"):
+					(nue.get_or_add("fallos", []) as Array).append({"obra": String(o["id"]), "sem": m.eventos.semana_abs() + int(op["fallo"]["semanas"]), "region": String(p["region"])})
 	m.estado.registrar_accion("institucion", {"tipo": String(p["tipo"]), "fase": "decide", "opcion": idx}, true)
 	nue.erase("pend")
 	return {"ok": true, "renuncia": {}, "efectos": ef, "salio_mal": false, "efectos_riesgo": [], "futuro": 0, "congreso": false, "rapida": []}
