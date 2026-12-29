@@ -299,6 +299,20 @@ func _promesas(m: MotorTurno, pl: Control) -> void:
 	if Idioma.actual == "en":
 		var dice := ((mesa._cartas["n"] as CartaServicio)._boton as Button).accessibility_name
 		_check(not dice.contains("noche"), "el lector de pantalla también va en inglés (%s)" % dice)
+	var im: Dictionary = m.mod.imprevistos.cfg()["casos"]
+	for caso: String in im:
+		var op := (im[caso]["opciones"] as Array).find_custom(func(o: Dictionary) -> bool: return String(o.get("marca", "")) != "")
+		if op < 0:
+			continue
+		var guardado := m.mod.imprevistos.estado()
+		m.estado.extra[m.mod.imprevistos.MODULO] = {"h": [{"lin": "P1", "id": caso, "s": 2, "v": 2, "est": 1, "op": op}]}
+		(mesa._escena.get_node("Estacion1") as Button).pressed.emit()
+		_check(mesa._de.text.contains(Idioma.t(String(im[caso]["opciones"][op]["marca"]))), "la estación cuenta lo que quedó de su obra (%s)" % mesa._de.text)
+		if guardado.is_empty():
+			m.estado.extra.erase(m.mod.imprevistos.MODULO)
+		else:
+			m.estado.extra[m.mod.imprevistos.MODULO] = guardado
+		break
 	_check(EscenaLinea.cuanta_gente(0.2) < EscenaLinea.cuanta_gente(0.7) and EscenaLinea.cuanta_gente(0.7) < EscenaLinea.cuanta_gente(1.1), "más llena, más gente")
 	for clave: String in VozAnden.FRASES:
 		_check(VozAnden.frase(clave, "Ñuble", false) in VozAnden.FRASES[clave], "la frase calza con lo llena que va")

@@ -262,10 +262,12 @@ func acelerar_proyecto(idx: int) -> Dictionary:
 	var cfg: Dictionary = _m.catalogo_leyes["movimientos_internos"]["acelerar_proyecto"]
 	if idx < 0 or idx >= _m.estado.obras_en_curso.size():
 		return {"ok": false, "razon": "indice_invalido"}
+	var obra: Dictionary = _m.estado.obras_en_curso[idx]
+	if int(obra.get("pausa", 0)) > 0:
+		return {"ok": false, "razon": "obra_detenida"}
 	var cobro := _cobrar(int(cfg["costo"]))
 	if not bool(cobro["ok"]):
 		return cobro
-	var obra: Dictionary = _m.estado.obras_en_curso[idx]
 	if int(obra["dias_avanzados"]) >= int(obra["dias_totales"]):
 		return {"ok": false, "razon": "sin_efecto"}
 	_m.estado.registrar_entrada("acelerar", {"idx": idx})
