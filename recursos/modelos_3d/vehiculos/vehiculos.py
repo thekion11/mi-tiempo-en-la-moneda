@@ -128,7 +128,7 @@ class Pieza:
         return obj
 
 
-def coche(tipo, cabeza, liviana):
+def coche(tipo, cabeza, liviana, cola=False):
     f = FORMAS[tipo]
     w, h, l = 1.0, f["alto"], f["largo"]
     z0 = h * 0.18  # bajo la caja: bogies o ruedas
@@ -151,7 +151,7 @@ def coche(tipo, cabeza, liviana):
     if liviana:  # solo banda de ventanas y franja
         p.caja((0, y_caja, z0 + hc * 0.55), (w * 0.975, largo_caja * 0.94, hc * 0.3), "vidrio")
         p.caja((0, y_caja, z0 + hc * 0.22), (w * 0.978, largo_caja * 0.98, hc * 0.08), "linea")
-        return p.objeto(f"{tipo}_{'cabeza' if cabeza else 'medio'}_liviana")
+        return p.objeto(f"{tipo}_{'cabeza' if cabeza else ('cola' if cola else 'medio')}_liviana")
     alta = f.get("ventana_alta", False)
     v_z, v_h = (z0 + hc * 0.58, hc * 0.42) if alta else (z0 + hc * 0.56, hc * 0.3)
     puertas = f["puertas"]
@@ -192,8 +192,13 @@ def coche(tipo, cabeza, liviana):
         p.caja((0, yp + l * 0.03, zt + h * 0.22), (w * 0.02, 0.008, h * 0.36), "oscuro")  # brazo
         p.caja((0, yp + l * 0.05, zt + h * 0.4), (w * 0.55, l * 0.02, h * 0.02), "oscuro")  # mesilla de contacto
     hueco = f["hueco"] / ANCHO_JUEGO  # fuelle hasta el coche siguiente (-Y; en el juego, +Z), del largo del hueco entre coches
-    p.caja((0, -l * 0.5 - hueco * 0.5, z0 + hc * 0.46), (w * 0.8, hueco * 1.1, hc * 0.84), "oscuro")
-    return p.objeto(f"{tipo}_{'cabeza' if cabeza else 'medio'}")
+    if cola:  # el último cuerpo del bus: sin fuelle, con luces traseras
+        for lado in (-1, 1):
+            p.caja((lado * w * 0.32, -l * 0.5 - 0.004, z0 + hc * 0.2), (w * 0.13, 0.01, hc * 0.08), "cola")
+        p.caja((0, -l * 0.5 - 0.004, z0 + hc * 0.68), (w * 0.5, 0.01, hc * 0.16), "vidrio")
+    else:
+        p.caja((0, -l * 0.5 - hueco * 0.5, z0 + hc * 0.46), (w * 0.8, hueco * 1.1, hc * 0.84), "oscuro")
+    return p.objeto(f"{tipo}_{'cabeza' if cabeza else ('cola' if cola else 'medio')}")
 
 
 def main():
@@ -202,6 +207,8 @@ def main():
         for cabeza in (True, False):
             for liviana in (False, True):
                 coche(tipo, cabeza, liviana)
+    for liviana in (False, True):  # el bus no termina en otro frente: su último cuerpo tiene la cola
+        coche("bus", False, liviana, cola=True)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(AQUI, "vehiculos.blend"))
     destino = os.path.join(RAIZ, "game", "modelos", "vehiculos.glb")
     os.makedirs(os.path.dirname(destino), exist_ok=True)

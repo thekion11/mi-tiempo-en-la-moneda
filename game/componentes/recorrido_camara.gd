@@ -11,7 +11,7 @@ const VENTANA_MIN := 3.0
 const GIRO_MAX := 0.9  # grados por muestra (~25 °/s a la velocidad media del seguimiento)
 const MEZCLA := 0.22  # al empezar y al terminar el seguimiento el rumbo se acerca al de la vista de la ciudad y al de la final
 const CERCA_ATRAS := 0.25  # el tramo cercano del comienzo: fracciones de la distancia, la altura y la mira del seguimiento
-const CERCA_ALTO := 0.09
+const CERCA_ALTO := 0.27
 const CERCA_DELANTE := 0.0
 const CERCA_LADO := 0.3
 const MEZCLA_MAX := 100.0  # grados: más que esto, el seguimiento no se tuerce hacia la vista de la ciudad o la final
@@ -119,8 +119,8 @@ func con_acercamiento(s: float, atras: float, altura: float, delante: float, par
 	var lejos := en_borde(s, atras, altura, delante)
 	if paradas.size() < 2:
 		return lejos
-	var desde := paradas[1] if paradas.size() >= 3 else paradas[0]
-	var hasta := paradas[2] if paradas.size() >= 3 else lerpf(paradas[0], paradas[1], 0.6)
+	var desde := paradas[1] if paradas.size() >= 3 else paradas[0]  # sube despacio, a lo largo de dos tramos (en uno se sentía un salto)
+	var hasta := paradas[mini(3, paradas.size() - 1)] if paradas.size() >= 3 else lerpf(paradas[0], paradas[1], 0.6)
 	var f := smoothstep(desde, maxf(hasta, desde + 0.0001), s)
 	if f >= 1.0:
 		return lejos

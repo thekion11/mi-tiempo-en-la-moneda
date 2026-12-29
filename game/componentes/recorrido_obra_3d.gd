@@ -8,8 +8,8 @@ extends RecorridoMapa3D
 ## No reemplaza ComiteMapa3D (el mapa de lo construido sigue igual): solo cambia lo que se dibuja en esta vista. Solo presentación.
 ## Los letreros (estaciones, números de línea, comunas, título y ficha) los dibuja RecorridoCapa encima, en 2D.
 
-const ALTURA_VUELO := 30.0  # unidades 3D sobre el trazado (1 unidad = 100 m; relieve ×1,8)
-const ATRAS := 15.0  # la cámara va detrás del punto de la línea que mira (más cerca y más empinada: menos cielo al fondo)
+const ALTURA_VUELO := 15.0  # unidades 3D sobre el trazado (1 unidad = 100 m; relieve ×1,8); baja e inclinada, como el video del ministerio
+const ATRAS := 17.0  # la cámara va detrás del punto de la línea que mira (unos 40° sobre el suelo: se ven el tren y las estaciones de lado)
 const ADELANTE := 0.05  # fracción del recorrido que la cámara mira (y que la línea va dibujada) por delante
 const T_ENTRADA := 0.11  # ritmo del video de referencia (37 s): ~4 s de ciudad y bajada, ~25 s siguiendo la línea, ~8 s de vista final
 const T_SALIDA := 0.76  # desde aquí la cámara sube a la vista entera

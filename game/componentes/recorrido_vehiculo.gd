@@ -66,9 +66,9 @@ static func armar(padre: Node3D, tipo: String, color: Color, escala: float, _mat
 			var mi := MeshInstance3D.new()
 			var dentro := MeshInstance3D.new()
 			var punta := k == 0 or (k == n - 1 and tipo != "bus")  # el último coche es el de cabeza dado vuelta (el bus termina en un cuerpo)
-			dentro.mesh = modelo["cabeza" if punta else "medio"]
+			dentro.mesh = modelo["cabeza" if punta else ("cola" if k == n - 1 and modelo.has("cola") else "medio")]
 			dentro.scale = Vector3(w, w, l * ANCHO_MODELO / float(f["largo"]))
-			dentro.position.y = -w * 0.6  # el modelo nace del suelo (ruedas en 0): sobre la línea, sin la holgura del coche armado a mano (de lejos se corría de lado)
+			dentro.position.y = -w * 0.35  # el modelo nace del suelo (ruedas en 0): sobre la línea, sin la holgura del coche armado a mano (de lejos se corría de lado)
 			if k == n - 1 and punta and n > 1:
 				dentro.rotation.y = PI
 			for i in range(dentro.mesh.get_surface_count()):
@@ -100,12 +100,12 @@ static func _mallas(tipo: String, detalle: bool) -> Dictionary:
 		return {}
 	var raiz := escena.instantiate()
 	var res := {}
-	for parte in ["cabeza", "medio"]:
+	for parte in ["cabeza", "medio", "cola"]:  # «cola» solo la tiene el bus
 		var nodo := raiz.find_child("%s_%s%s" % [tipo, parte, "" if detalle else "_liviana"], true, false)
 		if nodo is MeshInstance3D:
 			res[parte] = (nodo as MeshInstance3D).mesh
 	raiz.free()
-	return res if res.size() == 2 else {}
+	return res if res.has("cabeza") and res.has("medio") else {}
 
 
 static func coche(tipo: String, linea: Color, t: Vector3, hueco: float, frente: bool, cola: bool, detalle: bool) -> ArrayMesh:
