@@ -15,6 +15,8 @@ static func _confianza(_m: MotorTurno, bid: String, delta: float) -> void:
 
 static func aplicar(t: TablaCongreso, accion: String, cid: String, b: String) -> Dictionary:
 	## Aplica una decisión ya verificada («indicaciones» o «urgencia») y la anota en el registro; devuelve {ok, ...}.
+	if accion == "retirar":
+		return RetiroLey.aplicar(t, cid, b)
 	var _m: MotorTurno = t._ref.get_ref()
 	var x := t._buscar(cid)
 	var p: Dictionary = x["p"]

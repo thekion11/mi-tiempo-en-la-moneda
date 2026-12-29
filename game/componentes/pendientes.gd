@@ -5,7 +5,8 @@ extends RefCounted
 ## le pidan confirmacion para terminar el turno»). Solo lee el motor. Los movimientos normales no cuentan: se ahorran (BL).
 
 
-const AVISO_ADP := 3  ## semanas finales en que avisa la ventana de la ADP
+const SEMANAS_AVISO_ADP := 4  # el aviso de nombramientos directos de la ADP sale en las últimas semanas del plazo, no las 13
+
 
 static func lista(motor: MotorTurno) -> Array[Dictionary]:
 	## [{pestana, texto, puede_esperar?, vence_ya?}] en orden de importancia; vacía si no queda nada que valga la pena revisar.
@@ -25,17 +26,17 @@ static func lista(motor: MotorTurno) -> Array[Dictionary]:
 		for e in motor.mod.nom.pendientes() if Desbloqueos.visible(motor, "instituciones") else []:  # terna, reparo de la Contraloría, informe: se responden en Congreso, con plazo
 			var quedan := maxi(1, int(e["vence"]) - motor.eventos.semana_abs() + 1)
 			out.append({"pestana": "congreso", "texto": "%s (%s)" % [Idioma.t(String(e["titulo"])), _plazo(quedan)], "puede_esperar": quedan > 1, "vence_ya": quedan == 1})
-		var adp = motor.mod.adp  # §DS: nombramientos directos dentro del plazo de la ley; avisa al empezar y al final, no cada semana
-		if adp != null and adp.activa() and adp.en_plazo() and adp.cupos_restantes() > 0 and (adp.semana_gobierno() == 1 or adp.semanas_restantes() <= AVISO_ADP):
-			var n: int = adp.cupos_restantes()
+		var adp = motor.mod.adp  # §DS: nombramientos directos dentro del plazo de la ley; avisa al final, no cada semana
+		if adp != null and adp.activa() and adp.en_plazo() and adp.cupos_restantes() > 0 and adp.semanas_restantes() <= SEMANAS_AVISO_ADP:
 			var q: int = adp.semanas_restantes()
-			var que := Tema.cuantos(n, "nombramiento directo de la ADP", "nombramientos directos de la ADP")
-			out.append({"pestana": "gabinete", "texto": "%s (%s)" % [que, _plazo(q)], "puede_esperar": q > 1, "vence_ya": q == 1})
+			var que := Tema.cuantos(adp.cupos_restantes(), "nombramiento directo", "nombramientos directos")
+			out.append({"pestana": "gabinete", "texto": Idioma.t("%s de la ADP (queda %s)" if q == 1 else "%s de la ADP (quedan %s)") % [que, Tema.cuantos(q, "semana", "semanas")], "puede_esperar": q > 1, "vence_ya": q == 1})
 	if est.etapa == "previa" and motor.mod.previa.inscripcion_abierta():  # etapa previa (§DZ): regiones sin candidaturas y cuota de género
 		var sin: int = motor.mod.previa.regiones_sin_inscribir().size()
 		if sin > 0:
-			out.append({"pestana": "congreso", "texto": Idioma.t("%d %s sin candidaturas inscritas (cierra el 18 de agosto)") % [sin, Idioma.t("región") if sin == 1 else Idioma.t("regiones")]})
-		if not bool(motor.mod.previa.cuota()["ok"]):
+			var cierra := Idioma.t("cierra al terminar la semana %d") % motor.mod.previa.ultima_semana_inscripcion() if motor.mod.previa.corta() else Idioma.t("cierra el 18 de agosto")
+			out.append({"pestana": "congreso", "texto": Idioma.t("%d %s sin candidaturas inscritas (%s)") % [sin, Idioma.t("región") if sin == 1 else Idioma.t("regiones"), cierra]})
+		if not bool(motor.mod.previa.cuota()["ok"]) and PreviaCiclos.rige_cuota(motor):  # sin cuota antes de la Ley 20.840
 			out.append({"pestana": "congreso", "texto": Idioma.t("la cuota de género de tus candidaturas (ningún sexo sobre el 60 %)")})
 	if motor.redes.restantes() > 0:
 		out.append({"pestana": "nacion", "texto": Idioma.t("la interacción de la semana en redes sociales")})

@@ -85,7 +85,7 @@ func _pendientes(datos: Dictionary) -> void:
 			if String(p["texto"]).contains("ADP"):
 				con_adp.append(w)
 				_check(not String(p["texto"]).contains("1 semanas"), "sin «1 semanas»")
-	_check(con_adp == [1, 11, 12, 13], "la ventana de la ADP avisa al empezar y las tres últimas semanas (%s)" % str(con_adp)) 
+	_check(con_adp == [10, 11, 12, 13], "la ventana de la ADP avisa las cuatro últimas semanas (%s)" % str(con_adp)) 
 
 
 func _carrera(datos: Dictionary) -> void:

@@ -3,6 +3,8 @@ extends RefCounted
 ## Textos de la pantalla del modo «Carrera desde cero» (§R15): historia redactada desde los hechos de CarreraVida (plantilla por tipo),
 ## razones de rechazo, montos y nombres del catálogo. Solo presentación: la simulación guarda ids, no frases.
 
+static var _cargos_en: Dictionary = {}  # id -> nombre del cargo en inglés (data/i18n/en/carrera_vida.json)
+
 
 static func region(datos: Dictionary, id: String) -> String:
 	for r in datos["regiones"]:
@@ -46,7 +48,27 @@ static func nombre_institucion(v: CarreraVida, id: String) -> String:
 
 
 static func nombre_cargo(v: CarreraVida, id: String) -> String:
-	return Idioma.t(String(v.cat["cargos"].get(id, {}).get("nombre", id)))
+	## En inglés se lee por ruta en la capa (cargos.<id>.nombre), no por el texto en español: «Gobernación regional» o
+	## «Presidencia de la República» también están en en.po con otro sentido (la oficina, la institución) y ese ganaría.
+	var en := _cargo_en(id) if Idioma.ingles() else ""
+	return en if en != "" else Idioma.t(String(v.cat["cargos"].get(id, {}).get("nombre", id)))
+
+
+static func cargo_frase(v: CarreraVida, id: String) -> String:
+	## El cargo dentro de una frase («Ejerces la alcaldía», «You serve as president of the Republic»): en español todo en
+	## minúscula; en inglés solo la inicial, para no achicar nombres propios.
+	var n := nombre_cargo(v, id)
+	return n.left(1).to_lower() + n.substr(1) if Idioma.ingles() else n.to_lower()
+
+
+static func _cargo_en(id: String) -> String:
+	if _cargos_en.is_empty():
+		var capa: Variant = Datos.leer_json("res://data/i18n/en/carrera_vida.json")
+		var t: Dictionary = capa.get("textos", {}) if capa is Dictionary else {}
+		for k: String in t:
+			if k.begins_with("cargos.") and k.ends_with(".nombre") and k.get_slice_count(".") == 3:
+				_cargos_en[k.get_slice(".", 1)] = String(t[k])
+	return String(_cargos_en.get(id, ""))
 
 
 static func semestre(v: CarreraVida) -> String:
@@ -127,19 +149,19 @@ static func linea_historia(v: CarreraVida, datos: Dictionary, h: Dictionary) -> 
 		"polemica":
 			txt = Idioma.t("Una polémica en redes te pasó la cuenta.")
 		"candidatura":
-			txt = tr_f("Inscribiste tu candidatura a %s.", [nombre_cargo(v, a).to_lower()])
+			txt = tr_f("Inscribiste tu candidatura a la %s.", [cargo_frase(v, a)])
 		"gana":
 			if CarreraPolitica.modo(v, a) == "lista":
-				txt = tr_f("Ganaste un escaño de %s; tu lista sacó %s.", [nombre_cargo(v, a).to_lower(), votos(float(b))])
+				txt = tr_f("Ganaste una %s; tu lista sacó %s.", [cargo_frase(v, a), votos(float(b))])
 			else:
-				txt = tr_f("Ganaste la elección a %s con %s de los votos.", [nombre_cargo(v, a).to_lower(), votos(float(b))])
+				txt = tr_f("Ganaste la elección por la %s con %s de los votos.", [cargo_frase(v, a), votos(float(b))])
 		"pierde":
 			if CarreraPolitica.modo(v, a) == "lista":
-				txt = tr_f("Tu lista sacó %s, pero no te alcanzó para un escaño de %s.", [votos(float(b)), nombre_cargo(v, a).to_lower()])
+				txt = tr_f("Tu lista sacó %s, pero no te alcanzó para una %s.", [votos(float(b)), cargo_frase(v, a)])
 			else:
-				txt = tr_f("Perdiste la elección a %s con %s de los votos.", [nombre_cargo(v, a).to_lower(), votos(float(b))])
+				txt = tr_f("Perdiste la elección por la %s con %s de los votos.", [cargo_frase(v, a), votos(float(b))])
 		"fin_cargo":
-			txt = tr_f("Terminaste tu periodo como %s.", [nombre_cargo(v, a).to_lower()])
+			txt = tr_f("Terminaste tu periodo en la %s.", [cargo_frase(v, a)])
 		"presidencia":
 			txt = Idioma.t("Inscribiste tu candidatura a la Presidencia de la República.")
 		"retiro":

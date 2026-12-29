@@ -57,7 +57,7 @@ static func hoy(m: MotorTurno) -> int:
 	var cal: Dictionary = m.catalogo_leyes["calendario"]
 	var gob := e.etapa == "gobierno" or (not MotorTurno.ETAPAS_JUEGO.has(e.etapa) and e.etapa != "derrota_electoral")
 	var base := String(cal["fecha_inicio_mandato"] if (gob or e.ciclo > 1) else cal["fecha_inicio_campana"])
-	if e.etapa == "previa":
+	if e.etapa == "previa" and e.ciclo == 1:  # desde el ciclo 2 la etapa previa corta va en el reloj de la carrera (PreviaCiclos), como Barras
 		base = m.mod.previa.fecha_inicio()
 	var dias := (e.dia_actual - 1) if gob else (e.turno_actual - 1) * e.dias_por_turno
 	return _dias(base) + dias + (e.dias_carrera if e.ciclo > 1 else 0) + e.dias_por_turno - 1

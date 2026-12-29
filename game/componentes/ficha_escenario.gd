@@ -92,7 +92,7 @@ static func texto(esc: Dictionary, datos: Dictionary) -> String:
 	var leg := EscenarioLegitimidad.de(esc)  # R1-dictadura: se mide por legitimidad, con presiones documentadas
 	if not leg.is_empty():
 		l.append(_t("- Se mide por legitimidad, no por aprobación: %d presiones con fecha y fuente") % (leg.get("presiones", []) as Array).size())
-	l.append(_t("- Tamaño: %s") % (("%.1f" % (float(bytes_texto(esc)) / 1024.0)).replace(".", ",") + " KB"))
+	l.append(_t("- Tamaño: %s") % (Tema.dec(float(bytes_texto(esc)) / 1024.0) + " KB"))
 	l.append("")
 	l.append(_t(COMO_JUGAR))
 	return "\n".join(l) + "\n"
@@ -127,7 +127,7 @@ static func _modos(esc: Dictionary, orig: Dictionary, cambiar: Dictionary, agreg
 	var j := EscenarioModos.jugador(esc)
 	if not j.is_empty():
 		var nom := EscenarioModos.nombre_en(esc)
-		out.append(_t("- Juegas como: %s, en %s") % [nom if nom != "" else _t("el gobernante de la época"), _partido(str(j["partido"]), orig, cambiar, agregar)])
+		out.append(_t("- Juegas como: %s, en %s") % [nom if nom != "" else _t("quien gobernaba en esa época"), _partido(str(j["partido"]), orig, cambiar, agregar)])
 	var rv := EscenarioModos.rival(esc)
 	if not rv.is_empty():
 		var rn := TextosEpoca.nombre(str(rv["nombre"]))  # el rival genérico se traduce; un nombre queda igual
