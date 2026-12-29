@@ -8,7 +8,7 @@ extends SceneTree
 ## más del cupo compartido y no suma eventos (tests/test_ritmo.gd y tests/test_regiones_voz.gd siguen midiendo el total y las voces).
 
 const FAMILIAS := ["ministerio", "medios", "vecino", "comision", "cadena"]
-const PARTIDAS := 15  # 26-dic-2026: con 5, «medios» salía 1,2 o 0,8 según qué cartas cuestan (R25 sobre 8636d626) y con 15 da 1,07 en las dos. Integración 12-14: con 3 mandatos la cifra de raíces saltaba de 0,7 a 2,7 según la semilla (con 8: 1,4 aquí y 2,3 en main)
+const PARTIDAS := 60  # 29-dic-2026 (vitrina, entrada 4, sobre main 18629f3): con 15, «medios» dio 0,93 en r41 y 1,20 sin la vitrina; con 60 da 1,23 y 1,28 (con 30: 1,07 y 1,27): el promedio no cambia, cambiaba la muestra. Antes: 26-dic-2026: con 5, «medios» salía 1,2 o 0,8 según qué cartas cuestan (R25 sobre 8636d626) y con 15 da 1,07 en las dos. Integración 12-14: con 3 mandatos la cifra de raíces saltaba de 0,7 a 2,7 según la semilla (con 8: 1,4 aquí y 2,3 en main)
 
 var _fallos := 0
 

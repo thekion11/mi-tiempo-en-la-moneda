@@ -1,0 +1,22 @@
+{
+  "archivo": "vecinos.json",
+  "lista": "",
+  "clave": "",
+  "textos": {
+    "paises.ARG.tema": "Los Libertadores border crossing and bioceanic corridors",
+    "paises.BOL.tema": "Access to the sea and gas: unfinished business",
+    "paises.BRA.tema": "The region's biggest trading partner",
+    "paises.CHL.tema": "Your country",
+    "paises.COL.tema": "Pacific Alliance",
+    "paises.ECU.tema": "Pacific Alliance and security",
+    "paises.GUY.tema": "Energy and emerging cooperation",
+    "paises.PER.tema": "Trade and migration on the northern border",
+    "paises.PRY.tema": "Bioceanic corridor through the north",
+    "paises.SUR.tema": "Limited cooperation",
+    "paises.URY.tema": "Steady partner in Mercosur",
+    "paises.VEN.tema": "Migration and strained diplomatic ties",
+    "potencias.0.tema": "Investment, technology and security",
+    "potencias.1.tema": "Copper, lithium and trade",
+    "potencias.2.tema": "Advanced agreement and green transition"
+  }
+}

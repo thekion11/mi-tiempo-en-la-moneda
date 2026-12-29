@@ -155,7 +155,7 @@ func _mesa() -> Control:
 		mano.add_theme_constant_override("h_separation", 6)
 		mano.add_theme_constant_override("v_separation", 6)
 		for id: String in ops:
-			var c := CartaMano.crear("Op_%s_%s" % [parte, id], _dice(parte, id, "nombre"), _pintar.bind(parte, id), 46.0 if parte == "m" else 60.0, 1 if parte == "m" else (2 if ops.size() > 1 else 4))
+			var c := CartaMano.crear("Op_%s_%s" % [parte, id], _dice(parte, id, "nombre"), _pintar.bind(parte, id), 46.0 if parte == "m" else 60.0, 1 if parte == "m" else (2 if ops.size() > 1 else 4))  # i18n: no (id o nombre de nodo)
 			c.custom_minimum_size.x = 74.0
 			c.tocada.connect(func() -> void:
 				_parte = parte
