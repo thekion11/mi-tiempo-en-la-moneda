@@ -44,6 +44,29 @@ static func _cuotas(motor: MotorTurno, pid: String, avisar: Callable, cambio: Ca
 	return v
 
 
+static func animo_lider(motor: MotorTurno, pid: String) -> String:
+	## Qué tipo de frase dice esta semana quien preside el partido: «critica» si es aliado con malestar o amenaza con irse, «apoyo» si
+	## está satisfecho y «saludo» en otro caso (también si aún no es aliado).
+	var est := motor.estado
+	if not est.coalicion.has(pid):
+		return "saludo"
+	var cfg: Dictionary = motor.catalogo_leyes["coalicion"]
+	var sat := float(est.coalicion[pid]["satisfaccion"])
+	if sat < float(cfg["umbral_malestar"]) or not motor.mod.tension.amenaza(pid).is_empty():
+		return "critica"
+	return "apoyo" if sat >= float(cfg["umbral_satisfechos"]) else "saludo"
+
+
+static func frase_lider(motor: MotorTurno, pid: String, lider: Dictionary) -> String:
+	## Una frase propia de quien preside el partido (data/figuras_entorno.json › lineas), del tipo que pide su ánimo; cambia cada semana
+	## de forma fija (semana y partido), traducida y con {sigla} y {partido} puestos. "" si no tiene frases de ese tipo.
+	var lista: Array = lider.get("lineas", {}).get(animo_lider(motor, pid), [])
+	if lista.is_empty():
+		return ""
+	var i := (motor.eventos.semana_abs() + Huella.fnv32(pid)) % lista.size()
+	return NombresPartido.resolver(Idioma.t(String(lista[i])), pid, motor.coalicion.partidos)
+
+
 static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Control:
 	var est := motor.estado
 	var cfg: Dictionary = motor.catalogo_leyes["coalicion"]
@@ -62,6 +85,9 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		if not lider.is_empty():
 			var rol := NombresPartido.resolver(Idioma.t(String(lider["rol"])), String(pid), motor.coalicion.partidos)  # se traduce con {sigla} y se llena después
 			cab.add_child(Tema.etiqueta("%s · %s" % [String(lider["nombre"]), rol], 11, Tema.TEXTO_SUAVE))
+			var frase := frase_lider(motor, String(pid), lider)  # semana 29-dic, punto 22: lo que dice esta semana quien preside el partido
+			if frase != "":
+				cab.add_child(Tema.etiqueta(Idioma.t("«%s»") % frase, 11, Tema.TEXTO))
 		EscenarioUI.jefe_bancada(cab, p, motor.estado.partido)  # §FD: el jefe de bancada que puso el escenario (el presidente del partido es otra persona)
 		v.add_child(FichaPersonaje.con_figura("coalicion:" + String(pid), cab) if not lider.is_empty() else cab)
 		v.add_child(Tema.etiqueta(Idioma.t("Afinidad ideológica: %d %% · escaños %d sen. / %d dip.") % [roundi(motor.coalicion.afinidad(pid) * 100.0), int(p["escanos_senado"]), int(p["escanos_camara"])], 11, Tema.TEXTO_SUAVE))

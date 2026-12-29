@@ -164,7 +164,8 @@ func amanecer() -> void:
 		st["n_reac"] = int(st["n_reac"]) + 1
 		(st["reac"] as Array).append({"sem": sem, "clave": mayor["clave"], "delta": mayor["delta"], "ref": mayor["ref"], "n": st["n_reac"]})
 		_recortar(st["reac"], int(c["historial"]))
-		e.registrar_accion("rival_reaccion", {"rival": id(), "clave": mayor["clave"], "fuerza": snappedf(float(st["f"]), 0.1)}, true)
+		e.registrar_accion("rival_reaccion", {"rival": id(), "clave": mayor["clave"], "fuerza": snappedf(float(st["f"]), 0.1),
+			"prensa": "rival_ataca" if float(mayor["delta"]) > 0.0 else "rival_retrocede", "ref": String(ficha()["nombre"])}, true)  # la prensa lo publica (HechosPrensa)
 
 
 static func _recortar(lista: Array, n: int) -> void:

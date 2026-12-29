@@ -148,8 +148,14 @@ func _partir(regs: Array, semanas: int) -> void:
 	st["act"] = {"regs": regs, "semanas": semanas, "hechas": 0, "pend": 0.0, "sem": _m.eventos.semana_abs()}
 	st["ciclo"] = _m.estado.ciclo
 	st["n"] = int(st["n"]) + 1
-	_m.estado.registrar_accion("gira", {"fase": "inicio", "regs": regs.duplicate(), "semanas": semanas}, true)
+	_m.estado.registrar_accion("gira", {"fase": "inicio", "regs": regs.duplicate(), "semanas": semanas, "prensa": "gira", "ref": _nombres(_m, regs)}, true)
 	_semana(_m, st["act"])
+
+
+static func _nombres(_m: MotorTurno, regs: Array) -> String:
+	## Las regiones de la gira por su nombre: el titular corto que lee la prensa (HechosPrensa, «prensa» y «ref»). Varias van separadas por
+	## «|» (una región puede llevar «y» en el nombre, «Arica y Parinacota»): TextosPrensa.ref las une al mostrarlas, «A, B y C» o «A, B and C».
+	return TextosPrensa.SEP_LISTA.join(regs.map(func(r: Variant) -> String: return Bancadas.nombre_region(_m, String(r))))
 
 
 func _semana(_m: MotorTurno, act: Dictionary) -> void:
@@ -197,7 +203,8 @@ func _volver(antes: bool) -> Dictionary:
 		(st["hist"] as Array).remove_at(0)
 	st["act"] = {}
 	st["ult_fin"] = _m.eventos.semana_abs()
-	_m.estado.registrar_accion("gira", {"fase": "vuelta", "regs": act["regs"], "semanas": int(act["hechas"]), "pend": pend, "antes": antes}, true)
+	_m.estado.registrar_accion("gira", {"fase": "vuelta", "regs": act["regs"], "semanas": int(act["hechas"]), "pend": pend, "antes": antes, "prensa": "gira_vuelta",
+		"ref": _nombres(_m, act["regs"])}, true)
 	return {"ok": true, "pendientes": pend, "capital": float(al["capital"]) * pend, "cohesion": float(al["cohesion"]) * pend}
 
 
