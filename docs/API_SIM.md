@@ -2022,6 +2022,11 @@
 - `pendiente() -> Dictionary` — Consulta abierta ahora: {inicio, ministro, cartera, vence} o {} si no hay ninguna.
 - `lealtad(cartera: String) -> float` — Puntos de lealtad que suman las respuestas a las consultas de esa cartera (acotados a ± lealtad_tope).
 - `golpe_delegacion(ministro_id: String) -> void` — §R7: un encargo delegado que fracasa daña la relación con ese ministro: baja la lealtad de su cartera (leyes.json › delegacion ›
+- `tope() -> float` — Cuánto puede subir o bajar la lealtad de una cartera (0 si la sección no existe).
+- `nuevo_ministro(cartera: String, sale: String, entra: String) -> void` — Cambió quien ocupa esa cartera: empieza sin historia contigo (ni decisiones ni lealtad). La lealtad de quien se fue queda guardada con
+- `relevo(antes: Array, ahora: Array) -> void` — Al nombrar otro gabinete: cada cartera que cambió de manos empieza de cero (o como quedó con esa persona, si ya había estado).
+- `dolidos() -> int` — Ministros y exministros que terminaron mal contigo (lealtad de dolido_bajo o menos).
+- `sumar_lealtad(cartera: String, delta: float) -> void` — Mueve la lealtad de una cartera, dentro de ± lealtad_tope.
 - `recargo_delegacion(ministro_id: String) -> float` — §R7: probabilidad de fallo extra al delegar en un ministro resentido (lealtad negativa de su cartera × recargo_por_deslealtad).
 - `responder(id: String) -> Dictionary` — Responde la consulta abierta. {ok, cartera, lealtad} o {ok:false, razon} sin cambiar nada.
 - `amanecer() -> void` — Si la consulta del periodo venció sin respuesta, cuenta como posponer.
@@ -3419,6 +3424,14 @@
 - `postura(post: String) -> Dictionary` — Cambia la postura de la ronda en curso. {ok} o {ok:false, razon}.
 - `amanecer() -> void` — Cierra la ronda que vence: la postura aplica su efecto, la ronda resulta o no, y con todas cerradas vota el Congreso.
 - `reproducir(ent: Dictionary) -> void` — Replay de las entradas «tratado» y «postura» del módulo «exterior».
+
+## `TratoMinistros` (`sim/trato_ministros.gd`)
+
+- `static cfg(m: MotorTurno, accion: String) -> Dictionary` — {lealtad, partido} de una acción: meta, subir, bajar, errores o acelerar ({} si la sección no existe).
+- `static quien(m: MotorTurno, accion: String, cual: Variant = null) -> String` — Ministro que lo ejecuta ("" si no hay): el titular del sector de la meta o del índice, el de la carta de la obra, o quien peor ejecuta.
+- `static aliado_de(m: MotorTurno, slot: String) -> String` — Partido de tu coalición que tiene ese ministerio como cuota ("" si ninguno).
+- `static prever(m: MotorTurno, accion: String, cual: Variant = null) -> Dictionary` — Lo que de verdad cambiaría (solo lectura): {ministro, cartera, hoy, lealtad, aliado, partido}; {} si nadie lo ejecuta.
+- `static aplicar(m: MotorTurno, accion: String, cual: Variant = null) -> Dictionary` — Aplica el cambio de trato de un movimiento ya pagado y devuelve lo que cambió (lo de prever).
 
 ## `TrazoLinea` (`sim/trazo_linea.gd`)
 

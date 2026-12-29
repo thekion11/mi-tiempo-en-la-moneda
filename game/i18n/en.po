@@ -25003,6 +25003,33 @@ msgstr "You stood firm again: they suspended the agreement and hardly anyone app
 msgid "Puedes retirar a Chile de este acuerdo. Lo sienten las regiones que ganan con él."
 msgstr "You can take Chile out of this agreement. The regions that gain from it will feel it."
 
+msgid "%s · lealtad %s"
+msgstr "%s · loyalty %s"
+
+msgid "Si sube: %s"
+msgstr "If raised: %s"
+
+msgid "Si baja: %s"
+msgstr "If lowered: %s"
+
+msgid "Lealtad %s"
+msgstr "Loyalty %s"
+
+msgid "Su lealtad ya no cambia más"
+msgstr "Their loyalty can't change any further"
+
+msgid "%s lo agradece (%s)."
+msgstr "%s appreciates it (%s)."
+
+msgid "%s no quedó conforme (%s)."
+msgstr "%s wasn't happy about it (%s)."
+
+msgid "Casi todos los movimientos los hace un ministro: lo que le das sube su lealtad y lo que le exiges la baja. Un ministro leal usa más presupuesto en tus prioridades y falla menos en tus encargos."
+msgstr "Almost every move is carried out by a minister: what you give them raises their loyalty and what you demand lowers it. A loyal minister spends more of the budget on your priorities and fails less at your assignments."
+
+msgid "Se revisa la cartera que peor ejecuta, y a nadie le gusta que lo revisen."
+msgstr "The worst-performing ministry gets reviewed, and nobody likes being reviewed."
+
 msgid "%d de 3 estrellas"
 msgstr "%d of 3 stars"
 
@@ -25173,6 +25200,12 @@ msgstr "Cost of the games to the treasury: about %s points in total. Your term p
 
 msgid "Si después no hay quién los use, pueden quedar como elefante blanco."
 msgstr "If nobody uses them afterwards, they can end up as white elephants."
+
+msgid "neutra"
+msgstr "neutral"
+
+msgid "%s de %d"
+msgstr "%s of %d"
 
 msgid "La relación está tan mal que esto todavía no la mueve."
 msgstr "Relations are so bad that this doesn't move them yet."

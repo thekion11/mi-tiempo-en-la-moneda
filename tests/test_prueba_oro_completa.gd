@@ -3,7 +3,7 @@ extends SceneTree
 
 ## Huella de referencia: es idéntica en Godot 4.3 y 4.7.2 (Huella escribe los números igual en todas las versiones). Si un cambio de reglas o de datos
 ## es intencional, actualízala con el valor que imprime el fallo.
-const ORO := "8dc22606f7103bdaaddced0e26f20e64c91cec389825843bd66be4843573946c"  # entrada 4 de la vitrina unida a epocas/corrientes-epoca 727f0fe8 (29-dic-2026): las cartas de siempre de deporte, ciencia y cultura cuentan y los titulares de gira, rival, foco y noche entran a las ediciones; las dos ramas cambiaban este oro, la suma da uno nuevo
+const ORO := "407dcd5a1335d213897cdc5347122c49a53e2b6b7a714678c44adaf78301dbd4"  # quien asume una cartera no hereda la lealtad del que se fue (29-dic-2026): solo cambia esa lealtad guardada; mismo final, puntaje y aprobación
 
 var _fallos: int = 0
 

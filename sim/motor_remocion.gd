@@ -103,6 +103,7 @@ func _ejecutar(accion: String, a: String, b: String) -> Dictionary:
 	var cfg := _cfg()
 	if accion == "ministro":
 		_m.estado.gabinete[_m.estado.gabinete.find(a)] = b
+		_m.mod.consultas.relevo([a], [b])
 		_cobrar(cfg["ministro"]["efectos"], String(cfg["ministro"]["texto_motivo"]))
 		_m.estado.registrar_accion("remocion_ministro", {"sale": a, "entra": b})
 		_m.mazo.refiltrar_mano()
