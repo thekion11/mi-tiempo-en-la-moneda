@@ -339,7 +339,7 @@ func _aplicar(accion: String, id: String, b: String) -> String:
 			var paso := 1 if b == "subir" else -1
 			s["tarifa"] = int(s["tarifa"]) + paso
 			_m.fx.delta_aprobacion(-float(paso) * float(cfg["aprobacion"]), "")
-			texto = "Tarifa %s." % ("al alza: mejor resultado, menos aprobación" if paso > 0 else "a la baja: más aprobación, menos resultado")
+			texto = "Tarifa al alza: mejor resultado, menos aprobación." if paso > 0 else "Tarifa a la baja: más aprobación, menos resultado."  # frases enteras: «Tarifa %s.» calzaba con cualquier texto que empiece por «Tarifa»
 		"dotacion":
 			var paso2 := 1.0 if b == "mas" else -1.0
 			s["dot"] = float(s["dot"]) + paso2 * float(cfg["paso"])

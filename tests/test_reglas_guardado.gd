@@ -2,7 +2,7 @@ extends SceneTree
 ## Una partida empezada antes del 29-dic-2026 (guardado de versión ≤ 21) termina con las reglas de entonces: el Tribunal Ambiental no revisa
 ## líneas ni dicta fallo, el tren a Valparaíso abre de una vez y el Comité conserva sus precios, plazos y cuenta de días. Así su historial se rehace sin perder decisiones (ReglasGuardado).
 
-## Costo (US$ millones), plazo (años) y caja de las variantes del Comité antes de la versión 25.
+## Costo (US$ millones), plazo (años) y caja de las variantes del Comité antes de la versión 26.
 const ERA := {
 	"prop_metro_suroriente A": [1900, 7.5, -5], "prop_metro_suroriente B": [1100, 4.5, -2], "prop_metro_suroriente C": [1500, 6.0, -3],
 	"prop_buses_maipu A": [900, 3.5, -3], "prop_buses_maipu B": [350, 1.5, -1], "prop_buses_maipu C": [650, 2.8, -2],
@@ -40,7 +40,7 @@ func _init() -> void:
 	for viejo in [true, false]:
 		_reglas(datos, viejo)
 		_comite(datos, viejo)
-	for version in [21, 22, 23, 24, ValidarGuardado.VERSION]:
+	for version in [21, 22, 23, 24, 25, ValidarGuardado.VERSION]:
 		_precios(datos, version)
 	var m22 := AyudaV2.gobierno(datos, 8302)
 	m22.estado.partido = ReglasGuardado.marcar(m22.estado.partido, 22)
@@ -112,7 +112,7 @@ func _comite(datos: Dictionary, viejo: bool) -> void:
 
 func _precios(datos: Dictionary, version: int) -> void:
 	## Precios y plazos de obras reales solo en las nuevas: en una de antes, la carpeta, la caja, los días de obra y las líneas trazadas a mano
-	## son los de entonces (data/antes/24.json). Las cifras viejas van aquí escritas, para no compararlas con el mismo parche.
+	## son los de entonces (data/antes/25.json). Las cifras viejas van aquí escritas, para no compararlas con el mismo parche.
 	var viejo := version < ReglasGuardado.COSTOS
 	var suyos := DatosAntes.para(datos, ReglasGuardado.marcar({}, version))
 	var m := AyudaV2.gobierno(suyos, 8301)

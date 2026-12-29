@@ -23,7 +23,7 @@ const PERFILES := {
 }
 enum { VACIO, PIEL, PIEL_SOMBRA, PIEL_LUZ, ARRUGA, PELO, PELO_SOMBRA, PELO_LUZ, CEJA, OJO, OJO_BLANCO, BRILLO, MEJILLA, RUBOR, BOCA,
 	LENGUA, DIENTE, BARBA_SOMBRA, ROPA, ROPA_SOMBRA, ROPA_LUZ, CAMISA, CAMISA_SOMBRA, CORBATA, CORBATA_SOMBRA, LENTE, LENTE_BRILLO,
-	METAL, ACC_A, ACC_B, ACC_C, CASCO, SUDOR, VENA, CONTORNO }
+	METAL, ACC_A, ACC_B, ACC_C, CASCO, SUDOR, VENA, PRENDA, PRENDA_SOMBRA, PRENDA_LUZ, CONTORNO }
 
 const MEMORIA_MAX := 400
 
@@ -441,4 +441,5 @@ static func colores(p_rasgos: Dictionary, p_rol: String) -> Array[Color]:
 	cols[SUDOR] = Tema.CELESTE.lerp(Tema.CREMA, 0.35)
 	cols[VENA] = Tema.ROJO
 	cols[CONTORNO] = Tema.OCEANO.lerp(negro, 0.5)
+	RostroVestuario.pintar(cols, p_rasgos)
 	return cols

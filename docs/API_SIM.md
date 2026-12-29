@@ -70,6 +70,10 @@
 - `cfg() -> Dictionary` — Sección leyes.json › autoridades_estado ({} si no existe: el módulo queda apagado).
 - `jefes() -> Array[Dictionary]` — Fichas del elenco ampliado de los jefes de instituciones (grupo «instituciones»), en el orden del archivo.
 - `jefe_de(institucion: String) -> Dictionary` — Ficha del jefe de una institución de data/instituciones.json ({} si el elenco no trae uno).
+- `vestir(r: Dictionary) -> void` — Evento de agenda ya armado (AgendasElenco.disparar): si nombraste a otra persona al frente de la institución del jefe
+- `titulo(evt: Dictionary) -> String` — Título del evento de agenda con el nombre de quien hoy encabeza la institución (el del catálogo si sigue el del elenco). Lo usa
+- `vestir_reaccion(re: Dictionary, sit: String) -> void` — La reacción tras tu respuesta (AgendasElenco.reaccion) también la dice quien nombraste, con la línea de voz_nombrado › reaccion.
+- `frase(cr: Dictionary) -> String` — Lo que dice quien nombraste (Nombramientos.cara): la frase de su ficha de la quina o, por perfil, la de voz_nombrado › frases.
 - `amanecer() -> void` — Cada `cada_semanas` de gobierno, desde `semana_minima`: lee el registro nuevo y empuja las agendas de las reglas que se cumplen.
 - `vista() -> Array[Dictionary]` — Solo salida, para la vista «Instituciones»: [{id, nombre, rol, institucion, retrato, animo, relacion, lealtad, competencia, rasgo,
 - `cifras() -> Dictionary` — Solo salida: la escala real del Estado que modela la partida, contada desde los datos (para la vista «Instituciones» y las
@@ -179,6 +183,14 @@
 - `decidir(evento_id: String, idx: int) -> Dictionary` — Respuesta a la decisión de campaña pendiente (mismo formato que MotorEventos.decidir). Entrada «ext» del módulo «cmpd».
 - `ambicion(nivel: String) -> Dictionary` — §R13: ambición de las promesas que vienen (AmbicionPromesas). Entrada «ext» del módulo «cmpd».
 - `reproducir(ent: Dictionary) -> void` — Rehace una decisión de campaña (o la ambición de las promesas) al cargar el historial.
+
+## `CargoRegional` (`sim/cargo_regional.gd`)
+
+- `static fecha(m: MotorTurno) -> String` — Fecha ISO de la semana en curso de la partida.
+- `static gobernador(textos: Dictionary, fem: bool, fecha_iso: String) -> String` — «Gobernador regional de {region}» o el cargo de antes que rija en `fecha_iso` (ISO); antes de 1990, siempre en masculino.
+- `static nombra(textos: Dictionary, fecha_iso: String) -> String` — Quién pone al que encabeza la región en `fecha_iso`: «corona», «transicion» o «presidente»; "" con el gobernador electo.
+- `static gobernador_electo(textos: Dictionary, fecha_iso: String) -> bool` — true desde que la región la encabeza el gobernador regional electo (o si los datos no traen cargos de antes).
+- `static personas_de_hoy(textos: Dictionary, fecha_iso: String) -> bool` — true si la ficha de la región puede mostrar a los personajes de hoy (delegado, alcaldes, declaraciones) en `fecha_iso`.
 
 ## `CarreraAdp` (`sim/carrera_adp.gd`)
 
@@ -932,6 +944,7 @@
 - `static nivel(m: MotorTurno, d: Dictionary, pregunta: String) -> String` — Nivel que deja ver la pregunta: «alta» (fortaleza), «media», «baja» (riesgo), «rota» (lealtad de alguien que ya sacaste) o «aliado»
 - `static responder(m: MotorTurno, slot: String, id: String, pregunta: String) -> Dictionary` — Respuesta a una pregunta: {pregunta, texto_pregunta, nivel, respuesta, fortaleza, riesgo, revela}. La respuesta sale del banco de
 - `static resumen(respuestas: Array) -> String` — «Técnica sólida, pero choca con el partido»: fortalezas y riesgos de lo ya preguntado en una línea ("" si aún no se sabe nada).
+- `static minuscula_inicial(s: String) -> String` — Una pieza en medio de la frase: solo su primera letra va en minúscula («Choca con RN» -> «choca con RN»); el resto, con sus siglas
 - `static inyectar(m: MotorTurno, slot: String, id: String) -> void` — Una figura del elenco nombrada ministra entra al catálogo de ministros de este motor con su id y los números de
 - `static reinyectar(m: MotorTurno) -> void` — Repone en el catálogo a las figuras del elenco nombradas en la partida (al restaurar una instantánea, que no rehace las entradas).
 
@@ -943,8 +956,12 @@
 - `static epoca_de(gob_id: String) -> Dictionary` — Paquete de la época que contiene el gobierno `gob_id` (recorre el índice); {} si ninguna lo tiene.
 - `static a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, nombres_reales := true) -> Dictionary` — Escenario (formato de docs/ESCENARIOS.md) para el gobierno `gob_id` de `epoca`; {} si el gobierno no existe.
 - `static genericos_fuera(datos: Dictionary, cfg: Dictionary, anio: int, anios := 0) -> Array` — Ids de los eventos del juego cuyo «desde» (indice.json › escenario.eventos_genericos, copia de la clasificación curada) es posterior a
-- `static cartas_fuera(datos: Dictionary, cfg: Dictionary, anio: int, eventos_fuera: Array, pozos_propias: Array = []) -> Array` — Ids de las cartas del juego que no entran en un gobierno que empieza en `anio`, en el orden del catálogo: las de «desde» posterior
+- `static cartas_fuera(datos: Dictionary, cfg: Dictionary, anio: int, eventos_fuera: Array, pozos_propias: Array = [], sin_congreso := false) -> Array` — Ids de las cartas del juego que no entran en un gobierno que empieza en `anio`, en el orden del catálogo: las de «desde» posterior
 - `static anios_mandato(g: Dictionary) -> int` — Años cumplidos entre el inicio y el fin del gobierno (1990-03-11 a 1994-03-11: 4; 1994 a 2000: 6), con fechas parciales tal cual.
+
+## `EpocaBandoListas` (`sim/epoca_bando_listas.gd`)
+
+- `static de(datos: Dictionary, b: Dictionary) -> Dictionary` — Las listas del bando `b` que vienen como Array, sin repetir y solo con ids que el juego tiene (EscenarioListas.ids_lista); las demás no
 
 ## `EpocaCascara` (`sim/epoca_cascara.gd`)
 
@@ -954,6 +971,14 @@
 - `static calendario(datos: Dictionary, cfg: Dictionary, g: Dictionary, inicio: String) -> Dictionary` — El campo «calendario» de un gobierno de época: su inicio y su fin real (al menos min_semanas; con un final histórico evitable,
 - `static finales(dl: Dictionary, cfg: Dictionary, g: Dictionary, inicio: String, r: Dictionary) -> Array` — Los finales históricos del gobierno, con la fecha pasada a la semana del mandato que la contiene (`dl`: datos con el calendario).
 
+## `EpocaDesignados` (`sim/epoca_designados.gd`)
+
+- `static en_fecha(cfg: Dictionary, fecha: String) -> Dictionary` — {designados, vitalicios, total} en ejercicio el día `fecha` (AAAA-MM-DD; desde ≤ fecha < hasta). `cfg` es indice.json › escenario.
+- `static separar(cfg: Dictionary, g: Dictionary, bandos: Array) -> int` — Saca de los bandos del gobierno `g` los senadores no electos y los agrega como bandos propios (al final, con la ideología y la
+- `static electos(bandos: Array, pesos: Array) -> Array` — Pesos del Senado con los bandos no electos en 0 (los electos se reparten los escaños de los partidos sin ellos).
+- `static fijar(bandos: Array, esc_sen: Array) -> void` — Escaños fijos de los bandos no electos (los suyos, sin escalar).
+- `static campo(bandos: Array, agregar: Array, camaras: Dictionary, n: int) -> void` — `congreso.institucionales` del escenario: cuántos y los ids de sus partidos. Nada si no hay o si el Senado es el de hoy.
+
 ## `EpocaEconomia` (`sim/epoca_economia.gd`)
 
 - `static campo(datos: Dictionary, epoca: Dictionary, g: Dictionary, cfg_esc: Dictionary, r: Dictionary, anio: int) -> Dictionary` — Campo «economia» del escenario del gobierno `g` que empieza el año `anio` ({} si no hay datos).
@@ -962,6 +987,8 @@
 
 - `static eventos(datos: Dictionary, epoca: Dictionary, g: Dictionary, cfg: Dictionary, r: Dictionary) -> Array` — Eventos del escenario para el gobierno `g` de `epoca`, en el formato de EscenarioEventos. `cfg` = indice.json › escenario.
 - `static fechas_fijas(datos: Dictionary, cfg: Dictionary, inicio: String, fuera: Array) -> Array` — Eventos genéricos anclados a una fecha civil (indice.json › escenario.eventos_genericos.fecha_fija, copia de la clasificación curada de
+- `static desde_el_fin(datos: Dictionary, dl: Dictionary, cfg: Dictionary, mover: Dictionary, quitar: Array) -> void` — Eventos que se cuentan desde el fin del mandato (indice.json › escenario.eventos_genericos.desde_el_fin; repaso conjunto 2, R1 · E6):
+- `static en_curso(dl: Dictionary, cfg: Dictionary, inicio: String, mover: Dictionary, quitar: Array, otros: Array) -> void` — Eventos al azar «en_curso» (indice.json › escenario.eventos_genericos.en_curso; repaso conjunto 2, R1): si el gobierno empieza antes
 - `static fuera(ev: Dictionary, g: Dictionary, corte: String) -> bool` — ¿Queda fuera de los eventos del escenario? Resultado sin verificar, o fecha (su último día posible) posterior a `corte` ("" = sin corte).
 
 ## `EpocaFiguras` (`sim/epoca_figuras.gd`)
@@ -990,6 +1017,8 @@
 - `static sin_notas(t: String) -> String` — El estilo sin las oraciones que son notas del dataset sobre la regla de personas («Murió en 2024: utilizable desde 2029.»): nunca
 - `static con_modo(esc: Dictionary, modo: String, inf: Dictionary) -> Dictionary` — Copia del escenario con el modo elegido: «jugar_como» empieza en el gobierno con `jugador`; «enfrentar» empieza en la campaña (sin
 - `static historia_siguiente(datos: Dictionary, epoca: Dictionary, g: Dictionary) -> String` — Lo que vino después en la historia real, como texto para el escenario ("" sin un gobierno siguiente ni «en curso»).
+- `static siguiente(g: Dictionary) -> Dictionary` — El primer gobierno del índice que empieza cuando `g` termina (con la tolerancia de escenario.modos.tolerancia_dias):
+- `static gobierno_siguiente(gob_id: String) -> String` — Id del gobierno que sigue a `gob_id` en la historia real (siguiente); "" si no hay (hoy) o `gob_id` no es de las épocas.
 - `static gobierno_del_escenario(esc_id: String) -> String` — Id del gobierno de las épocas cuyo escenario (Epoca.a_escenario) lleva el id `esc_id`; "" si ninguno (un escenario de la comunidad,
 - `static de_epoca(esc: Variant) -> bool` — true si `esc` es el escenario de un gobierno de las épocas (por su id: gobierno_del_escenario).
 
@@ -1003,6 +1032,10 @@
 ## `EpocaRamas` (`sim/epoca_ramas.gd`)
 
 - `static aplicar(cfg: Dictionary, evs: Array, r: Dictionary) -> Array` — Copia de `evs` con las ramas de cfg › ramas (ver la cabecera).
+
+## `EpocaRecorte` (`sim/epoca_recorte.gd`)
+
+- `static recortar(bandos: Array, cam: Array, sen: Array, maximo: int, cfg: Dictionary) -> Array` — Con más bandos que el máximo de partidos se quedan los de más peso en la Cámara (empates por orden) y el resto se une en «Otros
 
 ## `EquilibrioAprobacion` (`sim/equilibrio_aprobacion.gd`)
 
@@ -1018,6 +1051,14 @@
 - `static errores(esc: Variant, datos: Dictionary, politica := true) -> Array[String]` — Lista de errores en español (vacía si el escenario se puede jugar). Revisa forma, textos, ids, sumas de escaños y partidos finales.
 - `static catalogo_partidos(datos: Dictionary, e: Dictionary) -> Array` — Partidos de la partida con el escenario `e` aplicado (copia; `datos` no cambia). Supone el escenario ya validado. Lo usa el editor
 - `static aplicar(datos: Dictionary, esc: Variant) -> Dictionary` — Datos con el escenario aplicado: copia de primer nivel de `datos` con coalición, ministros, voces regionales, eventos y cartas copiados y cambiados.
+
+## `EscenarioApoyo` (`sim/escenario_apoyo.gd`)
+
+- `static forma_valida(e: Dictionary) -> bool` — Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static errores(e: Dictionary, datos: Dictionary, final: Array, out: Array[String]) -> void` — Ids que son partidos del escenario y puntos con los que la satisfacción inicial queda entre 0 y 100.
+- `static marcar(final: Array, e: Dictionary) -> void` — Pone MARCA en las copias de `final` que nombra el escenario (ya validado).
+- `static de(partido: Dictionary) -> float` — Puntos de apoyo inicial del partido del catálogo (0 sin escenario o sin la marca).
+- `static de_bandos(cfg: Dictionary, gob_id: String, bandos: Array, partidos: Array) -> Dictionary` — El campo para un escenario de época (Epoca.a_escenario): puntos por partido según la posición de su bando (`partidos[i]` se armó
 
 ## `EscenarioBloques` (`sim/escenario_bloques.gd`)
 
@@ -1052,6 +1093,8 @@
 - `static partidos(total_partidos: int, total_hoy: int, total_epoca: int) -> int` — Escaños que reparten los partidos en una cámara de `total_epoca`: la misma fracción que hoy (los partidos del juego suman 44 de 50
 - `static totales_partidos(datos: Dictionary, e: Dictionary) -> Dictionary` — {senado, camara}: escaños que reparten los partidos del escenario (los del juego en una partida normal o sin `congreso`).
 - `static leyes(l: Dictionary, e: Dictionary) -> Dictionary` — Leyes de la partida con el Congreso del escenario (copia; `l` no cambia). Sin los campos, las mismas leyes.
+- `static institucionales(hc: Dictionary) -> int` — Senadores no electos de la partida (0 en una partida normal y fuera de 1990-2006).
+- `static es_institucional(hc: Dictionary, partido_id: String) -> bool` — true si el partido es un bloque de senadores no electos (no entra a la coalición).
 - `static firmes(votos: int, hc: Dictionary, camara: String = "senadores") -> int` — Votos firmes de un evento de los datos (votos_firmes_base, pensados para el Senado de hoy) en la cámara de la partida: llevados a la
 - `static eventos_con_congreso(datos: Dictionary) -> Array` — Ids de los eventos del juego que solo tienen sentido con un Congreso (en el orden del catálogo): acusaciones constitucionales
 - `static de_epoca(datos: Dictionary, cfg: Dictionary, epoca: Dictionary, g: Dictionary) -> Dictionary` — Campos del Congreso para un gobierno de una época: {"sin_congreso": true} si la época o el gobierno no tienen Congreso
@@ -1066,7 +1109,8 @@
 - `static faltan(datos: Dictionary, quitar: Array, extra: Array = []) -> Array` — Pozos bajo el piso tras quitar `quitar`: [[año (0 = oposición), cartas que quedan, mínimo]], en orden (años y luego la oposición).
 - `static quitadas(datos: Dictionary, e: Dictionary) -> Array` — Ids de las cartas del juego que el escenario deja fuera (con cualquiera de los dos campos), en el orden del catálogo.
 - `static lista_corta(datos: Dictionary, quitar: Array) -> Array` — [campo, lista] más corta para quitar `quitar` (ids del juego, sin repetir): [CAMPO, quitar] o [CONSERVAR, las demás en el orden del
-- `static reservar(datos: Dictionary, quitar: Array, desde: Dictionary, extra: Array = []) -> Array` — `quitar` sin las cartas que hacen falta para el piso: para el primer pozo corto, las cartas quitadas de ese pozo de «desde» menor (las
+- `static reservar(datos: Dictionary, quitar: Array, desde: Dictionary, extra: Array = [], fijas: Dictionary = {}) -> Array` — `quitar` sin las cartas que hacen falta para el piso: para el primer pozo corto, las cartas quitadas de ese pozo de «desde» menor (las
+- `static temas(datos: Dictionary, e: Dictionary) -> Dictionary` — Temas (categorías) de las cartas que pueden circular en el gobierno con el escenario `e`: las del juego que deja su mazo y las
 - `static armar(datos: Dictionary, e: Dictionary) -> Array` — [cartas, índices] de la partida con el escenario (supone el escenario ya validado): copia de la lista sin las quitadas (o solo con
 
 ## `EscenarioCartasPropias` (`sim/escenario_cartas_propias.gd`)
@@ -1111,6 +1155,7 @@
 - `static hay(e: Dictionary) -> bool` — true si el escenario cambia el catálogo de eventos (trae eventos o quita los reales de hoy).
 - `static forma_valida(e: Dictionary) -> bool` — Tipos de los cuatro campos (la usa Escenario.forma_valida, que no tiene los catálogos).
 - `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores de `eventos`, `quitar_eventos_reales`, `quitar_eventos` y `mover_eventos` (ver la cabecera: seguridad siempre; política con `politica`).
+- `static meta_valida(m: Variant) -> bool` — `meta` = {"fecha_real": AAAA-MM-DD, AAAA-MM, AAAA o AAAA/AAAA} y, si la fecha es aproximada, "fecha_aproximada": true (épocas).
 - `static dias_etapa(leyes: Dictionary, etapa: String) -> int` — Días de una etapa, el tope de «dia_objetivo» (el día vuelve a 1 al empezar cada etapa): la previa (etapa_previa.semanas), la campaña
 - `static de_escenario(id: String) -> bool` — ¿Es un evento propio de un escenario? Sus ids («esc_» + lo que quiera el autor) no disparan las mecánicas que buscan palabras en el id
 - `static para_partido(esc: Variant, partido: Dictionary, leyes: Dictionary) -> Variant` — El escenario con que se arma el motor de `partido` (Partida.crear e Instantanea.restaurar): en la partida corta, a_corta; si no, el mismo.
@@ -1125,6 +1170,7 @@
 - `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores del campo `finales`; `datos` con el calendario del escenario aplicado (las semanas se miden contra su mandato).
 - `static elegido(m: MotorTurno, f: Dictionary) -> bool` — ¿Elegiste una de las opciones que llevan a este final? (al_elegir; las decisiones quedan en estado.decisiones).
 - `static semana_de(m: MotorTurno, f: Dictionary) -> int` — Semana del mandato en que se decide el final; en la partida corta, comprimida como los hechos (EscenarioEventos.a_corta).
+- `static decidir(m: MotorTurno) -> void` — Al empezar la semana (amanecer, antes de sus eventos): decide los finales «al_amanecer» de esta semana; evaluar aplica lo decidido.
 - `static evaluar(m: MotorTurno) -> void` — Al cerrar la semana de un final (solo gobierno y solo el primer periodo, el de la época): termina el gobierno como en la historia si
 - `static historico(m: MotorTurno) -> Dictionary` — El final histórico con que terminó el periodo ({} si no terminó así).
 - `static evitados(m: MotorTurno) -> Array` — Los finales que el jugador evitó en esta partida (en el orden del escenario).
@@ -1138,6 +1184,10 @@
 - `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores del campo `legitimidad` (ver la cabecera: seguridad siempre; política con `politica`).
 - `static activas(esc: Variant, semana: int) -> Array` — [[puntos, texto], …] que restan esta semana del mandato: la deriva y cada presión con desde ≤ semana ≤ hasta (supone el campo validado).
 - `amanecer() -> void` — Presión de la semana (solo gobierno y solo el primer periodo, el de la época): cada una resta sus puntos con su texto como motivo.
+
+## `EscenarioListas` (`sim/escenario_listas.gd`)
+
+- `static ids_lista(datos: Dictionary, campo: String) -> Dictionary` — Ids válidos para una de LISTAS: ministerios (cargos) de data/ministros.json, o categorías de las cartas y de los partidos del juego.
 
 ## `EscenarioMedidor` (`sim/escenario_medidor.gd`)
 
@@ -1164,6 +1214,13 @@
 ## `EscenarioRamas` (`sim/escenario_ramas.gd`)
 
 - `static errores(e: Dictionary, datos: Dictionary, out: Array[String]) -> void` — Errores de las ramas del escenario `e` (ver la cabecera), agregados a `out`.
+
+## `EscenarioRuta` (`sim/escenario_ruta.gd`)
+
+- `static forma_valida(e: Dictionary) -> bool` — Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static caminos(cfg: Dictionary) -> Array[String]` — Ids de los caminos que se excluyen, en el orden de los datos (hoja_de_ruta de leyes.json).
+- `static errores(e: Dictionary, datos: Dictionary, out: Array[String], politica: bool) -> void` — Errores del campo (ver la cabecera: seguridad siempre; con `politica`, además, que no venga en una época).
+- `static inicial(m: MotorTurno, cfg: Dictionary) -> String` — Camino con que parte el árbol del gobierno en curso: el del escenario en el primer gobierno, si existe; si no, "" (elige el jugador).
 
 ## `EstacionesIdentidad` (`sim/estaciones_identidad.gd`)
 
@@ -1286,7 +1343,7 @@
 ## `FaccionesPartido` (`sim/facciones_partido.gd`)
 
 - `cfg() -> Dictionary` — Sección leyes.json › facciones ({} si no existe: el módulo queda apagado).
-- `activo() -> bool` — ¿Hay facciones en esta partida? Solo en gobierno, con el módulo encendido y escaños propios en el Congreso.
+- `activo() -> bool` — ¿Hay facciones en esta partida? Solo en gobierno, con el módulo encendido y escaños propios en un Congreso que funcione (en una época sin Congreso, como la Colonia o el régimen militar, no hay bancada que se divida).
 - `static escanos_propios(e: EstadoSimulacion, leyes: Dictionary) -> PackedInt32Array` — Escaños de tu propio partido [diputados, senadores], sin los socios del pacto ni de la coalición.
 - `static discolos(e: EstadoSimulacion, camara: int) -> int` — Díscolos de tu bancada en una cámara (0 diputados, 1 senadores) que hoy no se cuentan como tuyos (MotorLegal); 0 fuera del gobierno.
 - `estado() -> Dictionary` — Estado del módulo (solo lectura: {} si aún no empezó).
@@ -1301,7 +1358,14 @@
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo.
 - `amanecer() -> void` — Cada semana de gobierno: lee lo nuevo del registro, mueve la lealtad de cada facción, revisa demandas y quiebres y recalcula los díscolos.
 - `nombre(i: int, es: bool = false) -> String` — Nombre de la facción `i` (texto de data/lineas_personajes.json › facciones › nombres; `es`: el original, para el registro).
-- `lider(i: int) -> Dictionary` — Líder ficticio de la facción `i`: {nombre, genero} (leyes.json › facciones › lideres, uno por lado ideológico).
+- `lider(i: int) -> Dictionary` — Líder ficticio de la facción `i`: {nombre, genero}, sorteado con la semilla en leyes.json › facciones › lideres (la misma persona toda la carrera). Son de hoy: en una época anterior a 1990 (FinEpoca.antigua) el ala va sin nombre («»).
+
+## `FalloSuprema` (`sim/fallo_suprema.gd`)
+
+- `static es_decreto(c: Dictionary, cfg: Dictionary) -> bool` — Carta que rige por decreto y que un tribunal puede dejar sin efecto: sin ley, propuesta ni obra, con efectos, y no es un acto
+- `static medir(m: MotorTurno, carta: Dictionary, region: String, ejecutar: Callable) -> void` — MotorCartas, al dictar una carta sin ley ni propuesta: la ejecuta y, si es un decreto y hay un fallo de la Suprema en espera, guarda
+- `static objetivo(m: MotorTurno, nom: Nombramientos, cfg: Dictionary) -> Dictionary` — Lo que el fallo detendría hoy: {tipo: «decreto» u «obra», carta, nombre, obra (id), region, rec (lo medido)} o {} si nada.
+- `static detener(m: MotorTurno, nom: Nombramientos, obj: Dictionary, cfg: Dictionary) -> Array` — Aplica el fallo: el decreto deja de regir (devuelve parte de lo que ganaste, sin sus efectos a futuro) o la obra se detiene.
 
 ## `FichaLinea` (`sim/ficha_linea.gd`)
 
@@ -1452,6 +1516,7 @@
 
 ## `HechosPrensa` (`sim/hechos_prensa.gd`)
 
+- `static con_prensa(e: EstadoSimulacion, detalle: Dictionary, prensa: String, ref: String) -> Dictionary` — El detalle de una acción con su tipo de hecho y su titular corto («prensa» y «ref», que leen leer() y el núcleo C++). Una partida
 - `static leer(m: MotorTurno, desde: int, cats: Dictionary) -> Array[Dictionary]` — Hechos de las acciones de gobierno del registro desde `desde`. `cats` recibe {categoría: cartas jugadas}. Los hechos sin nombre
 
 ## `HojaDeRuta` (`sim/hoja_de_ruta.gd`)
@@ -1552,6 +1617,7 @@
 - `ficha(id: String, segunda: bool) -> Dictionary` — Los datos de una carpeta (caso o segunda decisión).
 - `abierta() -> Dictionary` — La carpeta que espera respuesta: {id, seg, sem, vence, quedan, datos} o {} si no hay.
 - `cerradas() -> Array[Dictionary]` — Las carpetas ya respondidas, de la más nueva a la más antigua: [{id, seg, op, sem, fil, fin, datos}]. `op` -1: quedó en estudio.
+- `sin_cerrar() -> Array[Dictionary]` — Las carpetas que el fin del gobierno dejó a medias, para el informe final: [{id, seg, titulo, tipo, texto}].
 - `amanecer() -> void` — Cada semana de gobierno: vence la carpeta abierta, llegan los epílogos y, si toca, una carpeta nueva. Casi siempre son tres comparaciones.
 - `decidir(op: int) -> Dictionary` — Tu respuesta a la carpeta abierta: {ok, ahora, efectos, filtrada, semanas, sigue} o {ok: false, razon}.
 - `reproducir(ent: Dictionary) -> void` — Replay de una respuesta.
@@ -1602,12 +1668,21 @@
 - `static cargo(m: MotorTurno, id: String) -> Dictionary` — Definición del cargo ({id, institucion, cargo, propone, quorum, cita, semanas, verificado}) o {} si no existe.
 - `static perfil(m: MotorTurno, id: String) -> Dictionary` — Perfil de candidato ({id, nombre, bono_votos, efectos}) o {} si no existe.
 - `static ventana(m: MotorTurno, id: String) -> Dictionary` — Vacante abierta hoy: {abierta, inicio_abs, quedan} (inicio en semanas absolutas; quedan = semanas que le restan, contando esta).
+- `static existe(m: MotorTurno, c: Dictionary, w: int) -> bool` — ¿Existe el cargo en la semana `w` del mandato? Su «desde» (año) contra el año de esa semana: no hay Fiscal Nacional antes de 1999,
 - `static nombrado(m: MotorTurno, id: String) -> bool` — ¿Ya se nombró a alguien en la vacante abierta hoy?
 - `static prob(m: MotorTurno, id: String, perfil_id: String) -> float` — Probabilidad (0 a 1) de que el Senado apruebe a un candidato de ese perfil hoy. Solo lectura.
 - `static bono_reglas(m: MotorTurno, c: Dictionary) -> int` — §R8: votos extra que deja la reforma de nombramientos judiciales para los cargos del Poder Judicial y la Fiscalía.
 - `static verificar(m: MotorTurno, id: String, perfil_id: String) -> Dictionary` — ¿Se puede proponer ahora? {ok, costo} o {ok:false, razon}.
 - `static proponer(m: MotorTurno, id: String, perfil_id: String) -> Dictionary` — Propone un candidato del perfil elegido y el Senado vota con el quórum real del cargo. Aprobado, aplica los efectos del perfil;
 - `static panel(m: MotorTurno) -> Array[Dictionary]` — Solo lectura para la interfaz: [{id, cargo, institucion, propone, cita, verificado, abierta, quedan, nombrado, perfil, probs: {perfil: p}}].
+
+## `JefaturasNombres` (`sim/jefaturas_nombres.gd`)
+
+- `static lista(m: MotorTurno) -> Array` — La lista de nombres ([] si los datos no la traen).
+- `static ocupados(m: MotorTurno) -> Dictionary` — Nombres que hoy tienen un cargo: los guardados por Jefaturas (también quien está en el cargo que se va a llenar) y los de la quina.
+- `static elegir(m: MotorTurno, cid: String, sem: int) -> Dictionary` — {nombre, fem} para quien se nombra en `cid` la semana `sem` ({} sin lista): el primero libre desde el índice de la huella.
+- `static de(m: MotorTurno, cid: String) -> Dictionary` — {nombre, fem} de quien nombraste por perfil en `cid` ({} si nadie). Un estado anterior a este repaso, sin nombre: se elige como al nombrar.
+- `static cargo(c: Dictionary, fem: bool) -> String` — El cargo como se nombra a la persona: «Contralora General de la República» si es mujer y el cargo trae su forma femenina.
 
 ## `JuicioLinea` (`sim/juicio_linea.gd`)
 
@@ -1948,6 +2023,11 @@
 - `pendiente() -> Dictionary` — Consulta abierta ahora: {inicio, ministro, cartera, vence} o {} si no hay ninguna.
 - `lealtad(cartera: String) -> float` — Puntos de lealtad que suman las respuestas a las consultas de esa cartera (acotados a ± lealtad_tope).
 - `golpe_delegacion(ministro_id: String) -> void` — §R7: un encargo delegado que fracasa daña la relación con ese ministro: baja la lealtad de su cartera (leyes.json › delegacion ›
+- `tope() -> float` — Cuánto puede subir o bajar la lealtad de una cartera (0 si la sección no existe).
+- `nuevo_ministro(cartera: String, sale: String, entra: String) -> void` — Cambió quien ocupa esa cartera: empieza sin historia contigo (ni decisiones ni lealtad). La lealtad de quien se fue queda guardada con
+- `relevo(antes: Array, ahora: Array) -> void` — Al nombrar otro gabinete: cada cartera que cambió de manos empieza de cero (o como quedó con esa persona, si ya había estado).
+- `dolidos() -> int` — Ministros y exministros que terminaron mal contigo (lealtad de dolido_bajo o menos).
+- `sumar_lealtad(cartera: String, delta: float) -> void` — Mueve la lealtad de una cartera, dentro de ± lealtad_tope.
 - `recargo_delegacion(ministro_id: String) -> float` — §R7: probabilidad de fallo extra al delegar en un ministro resentido (lealtad negativa de su cartera × recargo_por_deslealtad).
 - `responder(id: String) -> Dictionary` — Responde la consulta abierta. {ok, cartera, lealtad} o {ok:false, razon} sin cambiar nada.
 - `amanecer() -> void` — Si la consulta del periodo venció sin respuesta, cuenta como posponer.
@@ -2147,8 +2227,8 @@
 - `valor(id: String) -> float` — Valor actual de un índice social (su inicial si la partida no los calcula).
 - `ids() -> Array[String]` — Ids de los índices sociales, en el orden de los datos.
 - `amanecer() -> void` — Paso semanal de gobierno: llega el impulso que vence esta semana, el impulso se desgasta y cada índice avanza hacia su meta.
-- `carta_jugada(categoria: String, escala: float, es_ley: bool, area: String = "") -> void` — Una carta ejecutada en el gobierno deja su impulso por categoría (las leyes pesan factor_ley), que llega con el rezago de cada índice.
-- `efectos_carta(categoria: String, es_ley: bool = false, area: String = "") -> Array` — Lo que una carta de esa categoría (y de esa área, si es de deporte, ciencia o cultura) deja en los índices, como efectos
+- `carta_jugada(categoria: String, escala: float, es_ley: bool, area: String = "", area_peso: float = 1.0) -> void` — Una carta ejecutada en el gobierno deja su impulso por categoría (las leyes pesan factor_ley), que llega con el rezago de cada índice.
+- `efectos_carta(categoria: String, es_ley: bool = false, area: String = "", area_peso: float = 1.0) -> Array` — Lo que una carta de esa categoría (y de esa área por su area_peso, si es de deporte, ciencia o cultura) deja en los índices, como efectos
 - `en_camino(id: String) -> float` — Impulso que ya dejaron las cartas y los eventos y todavía no llega a ese índice (por el rezago). Solo lectura.
 - `choque_evento(evt: Dictionary) -> void` — Un evento del gobierno empuja los índices por su familia (desastres naturales) o por su id (choques del empleo y la inversión).
 - `foto() -> Dictionary` — Todos los indicadores del apartado ahora: {sem, sem_eco, turno, ciclo, v: {id: x}} (los cuatro de arriba, la economía y los índices).
@@ -2279,6 +2359,8 @@
 - `rival_de(meta_id: String) -> Dictionary` — §R8: {meta: id de la rival, texto} si la meta compite con otra, o {}.
 - `excluida_por(meta_id: String) -> String` — §R8: id de la meta rival ya cumplida que cierra esta ("" si ninguna).
 - `buscar_meta(meta_id: String) -> Dictionary` — Movimiento interno: cumple una meta (aplica sus efectos y desbloquea cartas); devuelve {ok, razon}.
+- `cartas_de_meta(meta_id: String) -> Array[String]` — Read-only: the cards that fulfilling this goal really opens, taken from the same two sources `buscar_meta` grants from (the
+- `cartas_de_meta_ya(meta_id: String) -> Array[String]` — Read-only: of `cartas_de_meta`, the ones that would enter the deck right now if the goal were fulfilled today (the same
 - `ajustar_sector(sector: String, direccion: int) -> Dictionary` — Movimiento interno: sube o baja el énfasis de un sector (dirección ±1); devuelve {ok, razon}.
 - `reducir_errores() -> Dictionary` — Movimiento interno: baja el riesgo de ejecución; devuelve {ok, razon}.
 - `acelerar_proyecto(idx: int) -> Dictionary` — Movimiento interno: adelanta la obra en curso indicada; devuelve {ok, razon}.
@@ -2373,6 +2455,8 @@
 - `asignar(slot: String, nivel: String, prioridades: Array = []) -> Dictionary` — Asigna presupuesto extra a un ministerio por una temporada. prioridades: ids de cartas (obras, leyes o promesas de su sector; vacío = automático).
 - `fijar_prioridades(slot: String, prioridades: Array) -> Dictionary` — Cambia las prioridades de un ministerio con extra en curso (mismo máximo).
 - `amanecer() -> void` — Cada semana de gobierno: cada ministerio con extra acelera obras y leyes de su sector (más las prioritarias, menos su agenda propia) y baja el riesgo de ejecución;
+- `dias_investigacion(tec: String) -> float` — Días por semana que hoy le suma el presupuesto extra a una investigación en curso, antes del tope (0 si Ciencia no tiene extra).
+- `dias_investigacion_nivel(slot: String, nivel: String) -> float` — Días por semana que un refuerzo de ese nivel le sumaría hoy a una investigación priorizada, ya con su tope (para elegir antes de pagar).
 
 ## `MotorRecompensa` (`sim/motor_recompensa.gd`)
 
@@ -2418,6 +2502,7 @@
 - `estado_de(pid: String) -> Dictionary` — Lectura sin efectos: un proyecto sin trámite devuelve su etapa inicial sin tocar el estado de la partida.
 - `musd(p: Dictionary) -> float` — Inversión del proyecto en millones de dólares (ilustrativo).
 - `en_curso() -> int` — Cantidad de proyectos SECTRA en trámite.
+- `disponible() -> bool` — ¿Ofrece el Comité la cartera de SECTRA? Es la cartera publicada en 2026 (data/sectra_planes.json): en un gobierno de época (que empieza
 - `impulsar(pid: String) -> Dictionary` — Gasta movimientos para impulsar un proyecto SECTRA; devuelve {ok, razon}.
 - `avanzar() -> void` — Cierre de turno: los proyectos cuyo trámite vence esta semana pasan a la etapa siguiente.
 
@@ -2449,6 +2534,14 @@
 - `cancelar(id: String) -> Dictionary` — Cancela un programa en curso: lo gastado no se devuelve. {ok} o {ok:false, razon}.
 - `recurrente(clave: String) -> float` — Suma de bono.recurrente[clave] de las tecnologías completadas (§DU: fiscal_semanal, rendimiento_empresas). Siguen en otros gobiernos.
 - `amanecer() -> void` — Paso semanal en gobierno: suma el aporte recurrente a la caja, cobra el costo de cada programa, avanza (salvo retraso) y completa los que llegan a su plazo.
+- `para_presupuesto() -> Dictionary` — {ministerio: [{carta_id, titulo, tipo, tec}]}: las investigaciones en curso como proyectos que el presupuesto extra puede acelerar
+- `dias_impulso(id: String) -> float` — Días por semana que hoy adelanta el presupuesto extra, ya con el tope (para la interfaz).
+- `tope_impulso() -> float` — Lo más que el presupuesto extra adelanta una investigación en una semana, en días.
+- `dias_posibles() -> float` — Lo más que hoy podría adelantar una investigación por semana el mejor refuerzo que se le puede dar a su ministerio.
+- `con_caja(id: String) -> bool` — La caja de hoy alcanza para el costo semanal del programa; si al empezar la semana no alcanza, queda en pausa (como en amanecer).
+- `aviso_impulso(id: String) -> String` — Qué decir hoy de su avance con presupuesto extra: «gana» (días por semana), «sin_caja» (puede quedar en pausa), «puede» (se le puede dar extra a
+- `anotar_extra(id: String, dias: float) -> void` — Anota los días que el presupuesto extra le da esta semana a un programa; se suman en amanecer, si la semana se paga.
+- `impulsar(id: String, dias: float) -> void` — Suma días de avance a un programa en curso (con tope semanal); los que completan una semana la suman, y puede terminarlo.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo tec.
 - `cartas_permanentes() -> Array` — Ids de las cartas permanentes (una por tecnología completada, en orden de completado).
 - `recarga_restante(id: String) -> int` — Semanas que faltan para volver a jugar la carta permanente `id` (0 si está lista).
@@ -2524,12 +2617,16 @@
 ## `MotorVitrina` (`sim/motor_vitrina.gd`)
 
 - `hay() -> bool` — ¿Trae la partida la sección? (datos viejos o recortados no la tienen).
+- `cartas_cuentan() -> bool` — ¿Suben su área las cartas que no son ley? (vitrina › cartas_cuentan, entrada 4). Una partida de la versión 23 no lo trae (DatosAntes):
 - `areas() -> Array[String]` — Ids de las áreas, en el orden de los datos.
 - `area_def(id: String) -> Dictionary` — Datos del área ({id, nombre, ministerio, indice, logros, desfase}) o {} si no existe.
 - `nivel(area: String) -> float` — Nivel del área (su inicial si la partida aún no lo mueve).
 - `tramo(x: float) -> Dictionary` — Tramo del nivel ({desde, id, nombre}): el último cuyo «desde» no supera x.
-- `carta_jugada(carta: Dictionary, escala: float) -> void` — Una carta del área ejecutada en el gobierno sube su nivel y suma lo que costó a la caja.
+- `carta_jugada(carta: Dictionary, escala: float) -> void` — Una carta del área ejecutada en el gobierno sube su nivel (por_carta × area_peso) y suma lo que costó a la caja.
 - `decision(evt: Dictionary, op: Dictionary) -> void` — Respondiste un evento del área con una opción que pone plata: sube el nivel y cuenta como inversión.
+- `encargo(ministerio: String, escala: float) -> void` — El ministro del área hizo su encargo propio (EncargosMinistros): sube como otras_vias › encargo cartas, por la escala con que rindió.
+- `presupuesto(partidas: Dictionary, deltas: Dictionary) -> void` — Se votó la Ley de Presupuestos (EjecucionPresupuesto.aplicar_ley): cada punto sobre o bajo la base de la partida que financia al
+- `paso_ruta(paso: Dictionary) -> void` — Terminó un paso de la Hoja de ruta con campo «vitrina» ({área: cartas}): cada área sube como esas cartas.
 - `semana(ocurridos: Array = []) -> Array[Dictionary]` — Paso semanal de gobierno: olvido, presupuesto extra del ministerio, obras del área inauguradas y, cuando toca, la temporada de cada
 - `se_nota(area: String) -> bool` — ¿El área está en el tramo «Se nota» o más? Los hechos con fecha real de la vitrina salen como pantalla con decisión solo así.
 - `sin_inversion(evt: Dictionary, ocurridos: Array[Dictionary]) -> bool` — Hecho con fecha real de un área que no se nota (vitrina › sin_inversion): ocurre igual, pero llega como aviso breve sin efecto, que se
@@ -2537,6 +2634,7 @@
 - `es_sede() -> bool` — ¿Está el país organizando unos juegos? (ganó la sede hace menos de localia_semanas, en este gobierno; por la cadena del ministro o
 - `texto_hito(h: Dictionary) -> Dictionary` — Título y texto de un hito guardado (para la interfaz).
 - `vista() -> Dictionary` — Lo invertido y lo que dejó, por área, para Gestión › «Vitrina» (no escribe en la partida). {epoca, gobierno, areas: [...]}
+- `static marcar_datos(d: Dictionary, base: String) -> void` — Entrada 4: pone «area» (y en las cartas «area_peso») a las cartas y eventos de data/vitrina_areas.json que no lo traen; los eventos
 
 ## `MotorVoceria` (`sim/motor_voceria.gd`)
 
@@ -3303,7 +3401,8 @@
 - `static medio(id: String) -> Dictionary` — {nombre, linea, tipo, descripcion} del medio.
 - `static nombre_medio(id: String) -> String` — Nombre del medio («El Vocero Nacional»).
 - `static tono(t: String) -> String` — «A favor», «Neutral» o «En contra».
-- `static ref(r: String) -> String` — Texto de una referencia: tal cual, o el de data/prensa.json › refs si es una clave «@…».
+- `static ref(r: String) -> String` — Texto de una referencia: tal cual, el de data/prensa.json › refs si es una clave «@…», o una lista «A|B|C» unida como «A, B y C»
+- `static lista(partes: Array) -> String` — «A», «A y B», «A, B y C» («and» en inglés): el último nombre va con la conjunción, los demás con coma.
 - `static cifra(x: float, r: String = "") -> String` — Número con coma decimal (punto en inglés; un decimal si no es entero) y la unidad del indicador si la tiene.
 - `static titular(t: Dictionary, estilo: String) -> String` — Titular de un medio: plantilla de su estilo (o la base) para el hecho y el tono, con la referencia y la cifra puestas.
 - `static columna(c: Dictionary) -> Dictionary` — {titulo, cuerpo, tema} de una columna de opinión (vacío si no hay).
@@ -3336,6 +3435,14 @@
 - `postura(post: String) -> Dictionary` — Cambia la postura de la ronda en curso. {ok} o {ok:false, razon}.
 - `amanecer() -> void` — Cierra la ronda que vence: la postura aplica su efecto, la ronda resulta o no, y con todas cerradas vota el Congreso.
 - `reproducir(ent: Dictionary) -> void` — Replay de las entradas «tratado» y «postura» del módulo «exterior».
+
+## `TratoMinistros` (`sim/trato_ministros.gd`)
+
+- `static cfg(m: MotorTurno, accion: String) -> Dictionary` — {lealtad, partido} de una acción: meta, subir, bajar, errores o acelerar ({} si la sección no existe).
+- `static quien(m: MotorTurno, accion: String, cual: Variant = null) -> String` — Ministro que lo ejecuta ("" si no hay): el titular del sector de la meta o del índice, el de la carta de la obra, o quien peor ejecuta.
+- `static aliado_de(m: MotorTurno, slot: String) -> String` — Partido de tu coalición que tiene ese ministerio como cuota ("" si ninguno).
+- `static prever(m: MotorTurno, accion: String, cual: Variant = null) -> Dictionary` — Lo que de verdad cambiaría (solo lectura): {ministro, cartera, hoy, lealtad, aliado, partido}; {} si nadie lo ejecuta.
+- `static aplicar(m: MotorTurno, accion: String, cual: Variant = null) -> Dictionary` — Aplica el cambio de trato de un movimiento ya pagado y devuelve lo que cambió (lo de prever).
 
 ## `TrazoLinea` (`sim/trazo_linea.gd`)
 
@@ -3396,6 +3503,7 @@
 ## `VozCiudadanaLectura` (`sim/voz_ciudadana_lectura.gd`)
 
 - `static sirve(m: MotorTurno, jugada: Dictionary, region_pedida: String) -> bool` — ¿Esta carta jugada llega al vecino que la pidió? Las nacionales, siempre; las regionales, solo si las jugaste en su región.
+- `static a_la_vista(m: MotorTurno, f: Dictionary) -> bool` — ¿Puede llegar esta carta? Las que piden un tramo de la vitrina, solo con esa área en ese tramo (docs/VITRINA.md).
 - `static contra(m: MotorTurno, carta_id: String) -> int` — Semanas desde que dijiste en público lo contrario de lo que hace esta carta; -1 si no te contradice.
 - `static nombres(m: MotorTurno, region: String = "") -> Array[Dictionary]` — Los lugares con el nombre que propusiste o votaron los vecinos: todos o los de una región.
 - `static contradicciones(m: MotorTurno) -> Array[Dictionary]` — Las veces que hiciste lo contrario de lo que habías dicho en este gobierno: [{titulo, dicho, hace, turno}].

@@ -13,7 +13,10 @@ desde el 11 de marzo; en un gobierno de época con otro inicio, Epoca.a_escenari
 k-ésima vez que llega esa fecha desde el inicio del mandato, o los quita si cae después del mandato. `por_anio` cambia la fecha desde ese
 año (la Cuenta Pública: 1 de junio con la Constitución de 1833, 21 de mayo de 1925 a 2016 y 1 de junio desde 2017, Ley 21.011). Este
 módulo comprueba que la k y la fecha calzan con el día del juego (±1 por los bisiestos). «mandato_anios»: el evento solo queda en los
-gobiernos que duran esa cantidad de años (la mitad del mandato de 4 años).
+gobiernos que duran esa cantidad de años (la mitad del mandato de 4 años). «desde_el_fin» (true; repaso conjunto 2, R1 · E6): el evento
+queda a la misma distancia del fin real del mandato que en el juego (la elección presidencial: «En cuatro semanas se elige a quien te
+sucede», 139 días antes del fin en el juego), no en su día fijo. «en_curso» (true; repaso conjunto 2, R1): un evento al azar de gobierno
+que un gobierno en funciones el 1 de enero de su «desde» recibe desde ese día (el terremoto de hoy desde 1965, con Frei Montalva).
 
 Cadenas (grupos que se quitan o se quedan juntos): una opción con «cadena» (seguimiento N semanas después), un «plazo» (la crisis que
 sigue si no se resuelve), un «requiere» con la decisión de otro evento y las escenas de varias rondas (mismo «escena.nombre»).
@@ -37,7 +40,7 @@ INDICE = ROOT / "data" / "epocas" / "indice.json"
 ANIO_MIN = 1541  # primer gobierno del motor de épocas (Pedro de Valdivia)
 ANIO_MAX = 2026  # calendario del juego (data/leyes.json › calendario.fecha_inicio_mandato)
 REFERENCIAS = (1541, 1833, 1891, 1938, 1970, 1990, 2010, 2022, 2026)
-CLAVES = {"desde", "razon", "fecha_fija", "mandato_anios", "con_congreso"}
+CLAVES = {"desde", "razon", "fecha_fija", "mandato_anios", "con_congreso", "desde_el_fin", "en_curso"}
 MAX_VEZ = 5  # la k de una fecha fija: el mandato del juego tiene 4 años (y un poco)
 TOLERANCIA_DIAS = 1  # el juego cuenta los años de 365 días: en un bisiesto su día queda uno antes de la fecha
 
@@ -96,6 +99,9 @@ def revisar(clasif: dict, eventos: list) -> list:
     if not isinstance(tabla, dict):
         return ["la clasificación no trae «eventos»"]
     ids = [e["id"] for e in eventos]
+    progs = {e["id"] for e in eventos if e.get("tipo") == "programado" and e.get("etapa") == "gobierno" and isinstance(e.get("dia_objetivo"), int)}
+    azar = {e["id"] for e in eventos if e.get("tipo") == "aleatorio_semilla" and e.get("etapa") == "gobierno"}
+    en_cadena = {i for g in grupos(eventos) for i in g}
     err += [f"falta clasificar «{i}»" for i in ids if i not in tabla]
     err += [f"«{i}» no es un evento de data/eventos.json" for i in tabla if i not in ids]
     for i, c in tabla.items():
@@ -110,6 +116,10 @@ def revisar(clasif: dict, eventos: list) -> list:
             err.append(f"«{i}»: «mandato_anios» es un entero de 1 a 10")
         elif "con_congreso" in c and c["con_congreso"] is not True:
             err.append(f"«{i}»: «con_congreso» solo puede ser true")
+        elif "desde_el_fin" in c and (c["desde_el_fin"] is not True or "fecha_fija" in c or i not in progs):
+            err.append(f"«{i}»: «desde_el_fin» solo puede ser true, en un evento programado del gobierno y sin «fecha_fija»")
+        elif "en_curso" in c and (c["en_curso"] is not True or i not in azar or i in en_cadena or c.get("desde") is None):
+            err.append(f"«{i}»: «en_curso» solo puede ser true, en un evento al azar del gobierno que no es de una cadena y con «desde»")
     if err:
         return err
     err += revisar_fechas(tabla, eventos)
@@ -191,10 +201,30 @@ def mandato_por_id(clasif: dict) -> dict:
     return {i: c["mandato_anios"] for i, c in clasif["eventos"].items() if "mandato_anios" in c}
 
 
+def fin_por_id(clasif: dict) -> list:
+    """Ids de los eventos que se cuentan desde el fin del mandato (repaso conjunto 2, R1 · E6: «En cuatro semanas se elige a quien te
+    sucede»): en un gobierno de época quedan a la misma distancia del fin real que en el juego. Lo que se copia a indice.json ›
+    escenario.eventos_genericos.desde_el_fin (Epoca.a_escenario los mueve con EpocaEventos.desde_el_fin)."""
+    return [i for i, c in clasif["eventos"].items() if c.get("desde_el_fin") is True]
+
+
+def curso_por_id(clasif: dict) -> list:
+    """Ids de los eventos al azar que un gobierno en funciones el 1 de enero de su «desde» recibe desde ese día (repaso conjunto 2, R1:
+    el terremoto de hoy, desde 1965, también con Frei Montalva, que asumió en 1964). Lo que se copia a indice.json ›
+    escenario.eventos_genericos.en_curso (Epoca.a_escenario: EpocaEventos.en_curso)."""
+    return [i for i, c in clasif["eventos"].items() if c.get("en_curso") is True]
+
+
 def congreso_por_id(clasif: dict) -> list:
     """Ids de los eventos que suponen un Congreso en funciones (presupuesto, elección presidencial), en orden: Epoca.a_escenario los quita
     en las épocas sin Congreso (R1-dictadura). Lo que se copia a indice.json › escenario.eventos_genericos.con_congreso."""
     return [i for i, c in clasif["eventos"].items() if c.get("con_congreso") is True]
+
+
+def copia_indice(clasif: dict) -> dict:
+    """Lo que tools/importar_epocas.py copia a indice.json › escenario.eventos_genericos (y lo que su --verificar compara)."""
+    return {"desde": desde_por_id(clasif), "fecha_fija": fechas_por_id(clasif), "mandato_anios": mandato_por_id(clasif),
+            "con_congreso": congreso_por_id(clasif), "desde_el_fin": fin_por_id(clasif), "en_curso": curso_por_id(clasif)}
 
 
 def desde_por_id(clasif: dict) -> dict:
@@ -229,6 +259,10 @@ def autoprueba(clasif: dict, eventos: list) -> list:
         "fecha fija en un evento aleatorio": lambda t: t[aleatorio].update(fecha_fija={"dia": "09-18", "vez": 1}),
         "mandato_anios no entero": lambda t: t[eventos[0]["id"]].update(mandato_anios="4"),
         "cadena con mandato_anios a medias": lambda t: t[g[0][0]].update(mandato_anios=4),
+        "desde_el_fin en un evento aleatorio": lambda t: t[aleatorio].update(desde_el_fin=True),
+        "desde_el_fin con fecha fija": lambda t: t["evt_fiestas_patrias_a1"].update(desde_el_fin=True),
+        "en_curso en un evento programado": lambda t: t["evt_fiestas_patrias_a1"].update(en_curso=True),
+        "en_curso en un evento de cadena": lambda t: t[g[0][0]].update(en_curso=True),
     }
     for nombre, romper in casos.items():
         c = json.loads(json.dumps(clasif))

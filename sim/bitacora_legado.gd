@@ -113,7 +113,8 @@ static func _motores(m: MotorTurno, b: Dictionary) -> Dictionary:
 			var d2: Dictionary = res.get_or_add(String(ind), {})
 			d2[k] = float(d2.get(k, 0.0)) + float(cat[ind])
 		var rq: Variant = c.get("requisitos", null)  # índices sociales: lo que deja su categoría (una ley pesa más), como en MotorEconomia
-		for ef in m.mod.indices.efectos_carta(String(c.get("categoria", "")), rq is Dictionary and (rq as Dictionary).get("ley", null) != null):
+		var es_ley: bool = rq is Dictionary and (rq as Dictionary).get("ley", null) != null
+		for ef in m.mod.indices.efectos_carta(String(c.get("categoria", "")), es_ley, String(c.get("area", "")), float(c.get("area_peso", 1.0))):
 			var d4: Dictionary = res.get_or_add(String(ef["ind"]), {})
 			d4[k] = float(d4.get(k, 0.0)) + float(ef["delta"])
 	var por_evt: Dictionary = m.catalogo_leyes["economia"]["eventos"]

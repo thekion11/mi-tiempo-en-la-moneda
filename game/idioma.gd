@@ -41,9 +41,18 @@ static func t(texto: String) -> String:
 	return String(TranslationServer.translate(texto))
 
 
+static func en_contexto(texto: String, contexto: String) -> String:
+	## Como `t`, pero primero con la traducción de ese contexto (IdiomaDatos.CONTEXTOS); sin ella, la de siempre.
+	var r := String(TranslationServer.translate(texto, StringName(contexto)))
+	return r if r != texto else t(texto)
+
+
 static func ref(texto: String) -> String:
 	## Traduce la «ref» que el estado guarda en español. Si va en minúscula dentro de la frase (el tema «seguridad» del foco de la
-	## semana) y no tiene traducción tal cual, prueba con mayúscula inicial y devuelve la traducción también en minúscula.
+	## semana) y no tiene traducción tal cual, prueba con mayúscula inicial y devuelve la traducción también en minúscula. Una lista
+	## «A|B» (las regiones de una gira) se une con la conjunción del idioma (TextosPrensa.lista).
+	if TextosPrensa.SEP_LISTA in texto:
+		return TextosPrensa.lista(Array(texto.split(TextosPrensa.SEP_LISTA)).map(func(x: String) -> String: return ref(x)))
 	var r := t(texto)
 	if r != texto or texto == "" or texto.left(1) == texto.left(1).to_upper():
 		return r

@@ -64,6 +64,11 @@ func _mes_dia(ff: Dictionary, anio: int) -> String:
 func _escenarios(datos: Dictionary) -> void:
 	## (1) Cada evento movido cae en su fecha de la época (cabecera con el calendario del escenario) y ningún id se mueve y se quita a la vez.
 	var fijas: Dictionary = Epoca.indice()["escenario"]["eventos_genericos"]["fecha_fija"]
+	var gen: Dictionary = Epoca.indice()["escenario"]["eventos_genericos"]
+	var dur_hoy := int(datos["leyes"]["hemiciclo"]["duracion_mandato_dias"])
+	var dia_hoy := {}
+	for ev in datos["eventos"]:
+		dia_hoy[String(ev["id"])] = ev.get("dia_objetivo")
 	_check(fijas.size() >= 70 and fijas.has(FP1) and fijas.has(CP1), "la clasificación trae las fechas fijas (%d)" % fijas.size())
 	var afectados := 0
 	var total := 0
@@ -81,7 +86,12 @@ func _escenarios(datos: Dictionary) -> void:
 			var q: Array = esc.get("quitar_eventos", [])
 			for id in mv.keys():
 				var f := Barras.fecha_iso(l, "gobierno", 1, int(mv[id]))
-				_check(fijas.has(id) and f.substr(5) == _mes_dia(fijas[id], int(f.left(4))) and not q.has(id), "%s: «%s» cae el %s (%s)" % [g["id"], id, f, str(fijas.get(id))])
+				if (gen.get("desde_el_fin", []) as Array).has(id):  # repaso conjunto 2, R1 · E6: a la misma distancia del fin que en el juego
+					_check(int(l["hemiciclo"]["duracion_mandato_dias"]) - int(mv[id]) == dur_hoy - int(dia_hoy[id]) and not q.has(id), "%s: «%s» a %d días del fin" % [g["id"], id, int(l["hemiciclo"]["duracion_mandato_dias"]) - int(mv[id])])
+				elif (gen.get("en_curso", []) as Array).has(id):  # al azar desde el 1 de enero de su «desde»
+					_check(f == "%d-01-01" % int(gen["desde"][id]) and not q.has(id), "%s: «%s» puede salir desde el %s" % [g["id"], id, f])
+				else:
+					_check(fijas.has(id) and f.substr(5) == _mes_dia(fijas[id], int(f.left(4))) and not q.has(id), "%s: «%s» cae el %s (%s)" % [g["id"], id, f, str(fijas.get(id))])
 	_check(total == 79 and afectados >= 40, "gobiernos con eventos en fechas de la época: %d de %d" % [afectados, total])
 	var l38: Dictionary = Escenario.aplicar(datos, _esc(datos, GOB_1938))["leyes"]
 	var mv38: Dictionary = _esc(datos, GOB_1938)["mover_eventos"]
@@ -192,7 +202,7 @@ func _invalidos(datos: Dictionary) -> void:
 	var alea := ""
 	var camp := ""
 	for ev in datos["eventos"]:
-		if alea == "" and String(ev["tipo"]) != "programado":
+		if alea == "" and String(ev["tipo"]) == "cadena":  # uno al azar de gobierno sí se mueve (día desde el que puede salir; repaso conjunto 2)
 			alea = String(ev["id"])
 		if camp == "" and String(ev["tipo"]) == "programado" and String(ev.get("etapa", "")) == "campana":
 			camp = String(ev["id"])
