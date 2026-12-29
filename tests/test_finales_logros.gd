@@ -218,6 +218,37 @@ func _finales() -> void:
 			_check(PantallaFin.lineas_legado(m)[0].begins_with(String(t2["nombre"])), "%s: la línea de legado de la pantalla nombra el mismo tramo" % id)
 	var imp := _receta("impopular")  # con poca aprobación en todas partes no se dice que una región «te quiso»
 	_check(not "\n".join(imp.mandato.epilogo()["parrafos"]).contains("te quisieron"), "sin una región con buena aprobación, el relato no dice que te quisieron")
+	# repaso 28-dic: los destinos no contradicen el final ni la sucesión (por la `clave` de cada destino)
+	var clave_de := func(m: MotorTurno, prefijo: String) -> String:
+		for x in m.mandato.epilogo()["destinos"]:
+			if String(x["clave"]).begins_with(prefijo):
+				return String(x["clave"])
+		return ""
+	var Lf := {}
+	for f in lista:
+		Lf[String(f["id"])] = f
+	var cc := _receta("caida_caja")
+	cc.estado.indicadores["fiscal"] = float(Lf["caida_caja"]["fiscal_max"]) - 0.5  # en el borde de su umbral
+	for par in [[_receta("tecnocrata"), "hacienda_bien"], [_receta("austero"), "hacienda_bien"], [_receta("endeudado"), "hacienda_mal"], [cc, "hacienda_mal"]]:
+		var m0: MotorTurno = par[0]
+		_check(clave_de.call(m0, "hacienda_") == String(par[1]), "%s: su ministro de Hacienda termina en %s (%s)" % [m0.mandato.epilogo()["id"], par[1], clave_de.call(m0, "hacienda_")])
+	var cs: Dictionary = datos["leyes"]["sucesion"]
+	var txs: Dictionary = cs["textos"]
+	for sem in range(20):
+		for ap in [35.0, float(cs["umbral_renida"]), (float(cs["umbral_renida"]) + float(cs["umbral_gana"])) / 2.0, float(cs["umbral_gana"]) - 0.01, float(cs["umbral_gana"]), 70.0]:
+			for reel in ["", "puede", "tope", "derogada"]:
+				var rn := _base("fin_mandato", 400 + sem)
+				_aprobacion(rn, ap)
+				if reel != "":
+					rn.estado.cartas_ejecutadas["reforma_reeleccion"] = 1
+				if reel == "tope":
+					rn.estado.extra["mandatos_seguidos"] = rn.mod.reeleccion.mandatos_max()
+				elif reel == "derogada":
+					rn.estado.extra["reeleccion_derogada"] = true
+				var linea := rn.mandato.sucesion()
+				var k: String = clave_de.call(rn, "opositor_")
+				var ok := (linea == "" and k == "opositor_espera") or ((linea == String(txs["gana"]) or linea == String(txs["renida_gana"])) and k in ["opositor_pierde", "opositor_renida"]) or ((linea == String(txs["pierde"]) or linea == String(txs["renida_pierde"])) and k == "opositor_gana")
+				_check(ok, "semilla %d, %.2f %%, reelección «%s»: la línea de sucesión y el destino de la oposición calzan (%s / %s)" % [400 + sem, ap, reel, linea.left(40), k])
 	# finales que hablan de memoria o de olvido van atados a su tramo
 	var L := {}
 	for f in lista:
@@ -227,6 +258,20 @@ func _finales() -> void:
 	_check(String(L["buen_gobierno"].get("tramo_min", "")) == "recordado", "«Un gobierno que se extraña» pide «Gobierno recordado»")
 	_check(String(L["intrascendente"].get("tramo_max", "")) == "sin_huella", "«intrascendente» no sale con un gobierno recordado")
 	_check(String(L["transicion"].get("tramo_max", "")) == "correcto", "«transición» no sale con un gobierno recordado")
+	# repaso 27 y 28-dic: un gobierno recordado no pierde su final propio por «Un gobierno que se extraña», ni con mucho puntaje
+	for id in ["estadista", "tecnocrata", "reformista", "constructor"]:
+		var rec := _receta(id)
+		for pts in [1551, 1650, 1800, 2400]:
+			rec.estado.resultado_final["puntaje"] = pts
+			_check(Desenlaces.elegir(Desenlaces.resumen(rec), datos["leyes"]) == id, "la receta de %s con %d puntos sigue siendo %s" % [id, pts, id])
+	var est := _receta("estadista")
+	est.estado.resultado_final["puntaje"] = 1650
+	for ap in [62.0, 65.0, 70.0]:
+		_aprobacion(est, ap)
+		_check(Desenlaces.elegir(Desenlaces.resumen(est), datos["leyes"]) == "estadista", "estadista con 1.650 puntos y %d %% de aprobación sigue siendo estadista" % int(ap))
+	var extr := _base("fin_mandato")  # sin rasgo que destaque, un gobierno recordado sí termina en «Un gobierno que se extraña»
+	_tramo(extr, "recordado")
+	_check(Desenlaces.elegir(Desenlaces.resumen(extr), datos["leyes"]) == "buen_gobierno", "un gobierno recordado sin rasgo propio termina en «Un gobierno que se extraña»")
 	# barrido: para muchos estados, el final elegido cumple siempre su tramo y todo mandato completo tiene final
 	var bases: Array[MotorTurno] = [_base("fin_mandato"), _receta("estadista"), _receta("constructor"), _receta("austero"), _receta("intrascendente")]
 	for m in bases:

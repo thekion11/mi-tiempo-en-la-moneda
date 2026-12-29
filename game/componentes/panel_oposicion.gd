@@ -60,6 +60,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 		if b.disabled:
 			b.tooltip_text = Razones.texto(ver)
 		b.set_meta("accion", accion + ":" + id)
+		b.set_meta("marcado", marcado)
 		if ok:
 			b.pressed.connect(hacer.bind(accion, id))
 		return b
@@ -134,7 +135,10 @@ static func _postura(sc: VBoxContainer, motor: MotorTurno, cfg: Dictionary, v: D
 		c_dur.add_child(Tema.etiqueta_corta(Idioma.t("DURACIÓN"), 10, Tema.ORO, true))
 		for id in cfg["duraciones"]:
 			var d: Dictionary = cfg["duraciones"][id]
-			c_dur.add_child(boton.call(Idioma.t(String(d["nombre"])), Idioma.t("%d semanas antes de la próxima campaña") % int(d["semanas"]), "duracion", String(id), int(d["semanas"]) == int(v["semanas"])))
+			var s := int(d["semanas"])
+			var jugadas := PreviaCiclos.semanas_oposicion(motor, s)  # sin salto de calendario, las últimas pasan a la etapa previa corta
+			var det := Idioma.t("%d semanas antes de la próxima campaña") % s if jugadas >= s else Idioma.t("%d semanas de oposición + %d de etapa previa antes de la próxima campaña") % [jugadas, s - jugadas]
+			c_dur.add_child(boton.call(Idioma.t(String(d["nombre"])), det, "duracion", String(id), s == motor.oposicion.semanas()))  # la elegida (o la de por omisión)
 		sc.add_child(FilasUI.tarjeta(c_dur))
 	var c_cri := FilasUI.col(6)
 	c_cri.add_child(Tema.etiqueta_corta(Idioma.t("CRITICAR AL GOBIERNO (UNA VEZ POR SEMANA)"), 10, Tema.ORO, true))

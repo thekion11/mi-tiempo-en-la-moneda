@@ -3,6 +3,9 @@ extends RefCounted
 ## Motivos de rechazo del motor (campo `razon`) en lenguaje claro para la interfaz.
 
 const TEXTOS := {
+	"sede_no_gobierno": "A ser sede se postula desde el gobierno: vuelve cuando estés en La Moneda.", "sede_epoca": "En un gobierno de época no se postula a ser sede: juégala en un gobierno de hoy.", "sede_ya_ganada": "Ya ganaste una sede en este gobierno: la próxima toca al siguiente mandato.",
+	"sede_en_curso": "Ya hay una candidatura en marcha: espera el resultado de la comisión.", "sede_espera": "Hace poco postulaste: espera el plazo para volver a presentar una carpeta.", "sede_tarde": "Estos juegos no alcanzan a abrir antes de que termine tu mandato: elige otros más cortos o déjalo al siguiente gobierno.",
+	"sede_carpeta_invalida": "La carpeta tiene opciones que no existen: elige una opción por pregunta.", "sede_capital": "Te falta capital político para postular: junta más y vuelve a intentarlo.",  # ser sede (sim/sede_juegos.gd)
 	"adp_fuera_de_etapa": "Los jefes de servicio solo se nombran desde el gobierno: vuelve cuando estés en La Moneda.",
 	"adp_servicio_invalido": "Ese servicio no está en la lista: elige uno de la hoja «Nombramientos».",
 	"adp_en_concurso": "Ese cargo ya está en concurso: espera a que termine y asuma el elegido.",
@@ -295,7 +298,7 @@ const TEXTOS := {
 	"version_invalida": "Esa versión de la reforma no existe: elige una sola reelección o sin límite.",
 	"region_invalida": "Esa región no sirve para esta carta: toca otra región en el mapa.",
 	"fuera_de_previa": "Las candidaturas parlamentarias se inscriben solo en la etapa previa, antes de la campaña.",
-	"inscripcion_cerrada": "La inscripción de candidaturas cerró el 18 de agosto (Servel): sigue preparando tus listas con cartas hasta la campaña.",
+	"inscripcion_cerrada": "La inscripción de candidaturas ya cerró (Servel): sigue preparando tus listas con cartas hasta la campaña.",
 	"partido_invalido": "Ese partido no puede ir en tu pacto: elige otro de la lista.",
 	"ya_en_pacto": "Ya vas en lista común con ese partido: elige otro o deja el pacto.",
 	"pacto_lleno": "Tu pacto ya tiene el máximo de aliados: deja uno antes de sumar otro.",
@@ -443,8 +446,8 @@ static func texto(r: Dictionary) -> String:
 		var n := int(r["semanas"])
 		t = Idioma.t("Está en espera porque el Congreso rechazó esta ley o porque la retiraste. Puedes volver a presentarla en %d %s, o reingresar una versión reducida desde «Presentar un proyecto».") % [n, Idioma.t("semana" if n == 1 else "semanas")]
 	if String(r.get("razon", "")) == "fiscal_insuficiente" and r.has("mensaje"):  # el Corrector: cuánto hay, cuánto pide y qué hacer
-		t = "%s %s" % [String(r["mensaje"]), String(r.get("alternativa", t))]
-	var alt := String(r.get("alternativa", ""))  # la salida del Corrector se muestra siempre (#174), sin repetirla
+		t = "%s %s" % [Idioma.t(String(r["mensaje"])), Idioma.t(String(r.get("alternativa", t)))]  # sim/ lo arma en español: FrasesSim
+	var alt := Idioma.t(String(r.get("alternativa", "")))  # la salida del Corrector se muestra siempre (#174), sin repetirla
 	if alt != "" and not t.contains(alt):
 		t = "%s %s" % [t, alt]
 	return t

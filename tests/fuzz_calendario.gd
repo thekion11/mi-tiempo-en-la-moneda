@@ -84,6 +84,16 @@ func _init() -> void:
 					var dif := (SucesionCarrera.primera_vuelta(int(iso.substr(0, 4))) - t0) / 86400.0
 					_check(dif >= 0.0 and dif < 7.0, "%s: tras el salto, la campaña del %s no termina en la semana de la primera vuelta (%.0f días)" % [ctx, iso, dif])
 					salto = d - ultimo_dia
+				if e.etapa == "previa" and e.turno_actual == 1 and ultimo_etapa == "oposicion" and d > ultimo_dia + 7 and (d - ultimo_dia) % 7 == 0:
+					# 27-dic-2026: con la etapa previa corta, el salto llega a su primera semana; la campaña que sigue termina igual en la primera vuelta
+					var t1 := Time.get_unix_time_from_datetime_string(iso + "T00:00:00") + float((m.mod.previa.semanas() + int(_datos["leyes"]["hemiciclo"]["semanas_campana"])) * 7) * 86400.0
+					var dif1 := (SucesionCarrera.primera_vuelta(int(Time.get_datetime_dict_from_unix_time(int(t1))["year"])) - t1) / 86400.0
+					_check(dif1 >= 0.0 and dif1 < 7.0, "%s: tras el salto a la etapa previa del %s, la campaña no termina en la semana de la primera vuelta (%.0f días)" % [ctx, iso, dif1])
+					salto = d - ultimo_dia
+				if e.etapa == "campana" and e.turno_actual == 1 and ultimo_etapa == "previa" and SucesionCarrera.activa(m) and SucesionCarrera.salto(m) >= 0 and e.ciclo >= 2:
+					var t2 := Time.get_unix_time_from_datetime_string(iso + "T00:00:00") + float(int(_datos["leyes"]["hemiciclo"]["semanas_campana"]) * 7) * 86400.0
+					var dif2 := (SucesionCarrera.primera_vuelta(int(Time.get_datetime_dict_from_unix_time(int(t2))["year"])) - t2) / 86400.0
+					_check(dif2 >= 0.0 and dif2 < 7.0, "%s: la campaña que sigue a la etapa previa (%s) no termina en la semana de la primera vuelta (%.0f días)" % [ctx, iso, dif2])
 				if d != ultimo_dia + salto:
 					retrocesos += 1
 					_check(false, "%s: ciclo %d, de %s a %s (%+d días en vez de %+d) al pasar a %s turno %d" % [ctx, e.ciclo, str(ultimo_dia), iso, d - ultimo_dia, salto, e.etapa, e.turno_actual])
