@@ -64,7 +64,7 @@ func _armar() -> void:
 	var gob := Tema.etiqueta(tr("Gobierna tu sector: %s") % ExpresidenteTextos.gobierno(motor) if SucesionCarrera.sector_propio(motor) else tr("Gobierna el otro sector: %s") % ExpresidenteTextos.gobierno(motor), 12, Tema.TEXTO)
 	gob.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_lista.add_child(gob)
-	var dieta := _nota(tr("Terminaste tu mandato: recibes la dieta de expresidente. Se suspende si asumes un cargo pagado con fondos públicos, salvo la docencia.") if motor.estado.etapa == "fin_mandato" else tr("Tu gobierno no llegó al final: no hay dieta de expresidente y la gente lo recuerda."))
+	var dieta := _nota(tr("Terminaste tu mandato: recibes la dieta vitalicia. Se suspende si asumes un cargo pagado con fondos públicos, salvo la docencia.") if motor.estado.etapa == "fin_mandato" else tr("Tu gobierno no llegó al final: no hay dieta vitalicia y la gente lo recuerda."))
 	dieta.name = "Dieta"
 	_lista.add_child(dieta)
 	_lista.add_child(_cifras(st))

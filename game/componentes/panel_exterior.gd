@@ -47,7 +47,7 @@ static func _vecino(motor: MotorTurno, iso: String, tx: Dictionary, gob: bool, a
 	cab.add_child(cara)
 	var quien := FilasUI.col(2)
 	quien.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	quien.add_child(Tema.etiqueta(Idioma.t(String(motor.mod.mundo.pais(iso).get("nombre", iso))).to_upper(), 11, Tema.ORO, true))
+	quien.add_child(Tema.etiqueta(String(motor.mod.mundo.pais(iso).get("nombre", iso)).to_upper(), 11, Tema.ORO, true))
 	quien.add_child(Tema.etiqueta(String(l["nombre"]), 15, Tema.TEXTO, true))
 	quien.add_child(Tema.etiqueta(String(l["cargo"]), 11, Tema.TEXTO_SUAVE))
 	var chip := PanelRedes._chip(String(tx["niveles"][nv]), color_nivel(nv))
@@ -66,7 +66,7 @@ static func _vecino(motor: MotorTurno, iso: String, tx: Dictionary, gob: bool, a
 	if gob:
 		var falta := ex.semanas_para_gesto(iso)
 		if falta > 0:
-			v.add_child(Tema.etiqueta(Idioma.t("Próximo gesto con %s en %s.") % [Idioma.t(String(motor.mod.mundo.pais(iso).get("nombre", iso))), Tema.cuantos(falta, "semana", "semanas")], 11, Tema.TEXTO_SUAVE))
+			v.add_child(Tema.etiqueta(Idioma.t("Próximo gesto con %s en %s.") % [String(motor.mod.mundo.pais(iso).get("nombre", iso)), Tema.cuantos(falta, "semana", "semanas")], 11, Tema.TEXTO_SUAVE))
 		else:
 			var fila := HBoxContainer.new()
 			fila.add_theme_constant_override("separation", 6)
@@ -80,7 +80,7 @@ static func _vecino(motor: MotorTurno, iso: String, tx: Dictionary, gob: bool, a
 					efs.append({"ind": "capital", "delta": -float(g["costo_capital"])})
 				efs.append({"ind": "tension", "delta": float(g["tension"])})
 				partes.append(PanelRedes.texto_efectos(efs))
-				var titulo := Idioma.t(String(tx["gestos"][id])).replace("{nombre}", AgendasElenco.nombre_corto(String(l["nombre"]))).replace("{pais}", Idioma.t(String(motor.mod.mundo.pais(iso).get("nombre", iso))))
+				var titulo := Idioma.t(String(tx["gestos"][id])).replace("{nombre}", AgendasElenco.nombre_corto(String(l["nombre"]))).replace("{pais}", String(motor.mod.mundo.pais(iso).get("nombre", iso)))
 				var b := Tema.boton("%s\n%s" % [titulo, " · ".join(partes)], FilasUI.HONDO, Tema.TEXTO, 11, 64)
 				b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -88,7 +88,7 @@ static func _vecino(motor: MotorTurno, iso: String, tx: Dictionary, gob: bool, a
 				b.tooltip_text = String(tx["gestos_desc"][id])
 				b.pressed.connect(func() -> void:
 					var r := ex.gesto(iso, id)
-					avisar.call(Razones.texto(r) if not bool(r.get("ok", false)) else Idioma.t("%s: tensión con %s %d/100.") % [titulo, Idioma.t(String(motor.mod.mundo.pais(iso).get("nombre", iso))), roundi(float(r["tension"]))]))
+					avisar.call(Razones.texto(r) if not bool(r.get("ok", false)) else Idioma.t("%s: tensión con %s %d/100.") % [titulo, String(motor.mod.mundo.pais(iso).get("nombre", iso)), roundi(float(r["tension"]))]))
 				fila.add_child(b)
 			v.add_child(fila)
 	for tra in ex.tratados.lista(iso):
@@ -121,7 +121,7 @@ static func _tratado(motor: MotorTurno, tr: Dictionary, tx: Dictionary, gob: boo
 		fila.add_theme_constant_override("separation", 6)
 		for p in c["posturas"]:
 			var elegida := String(neg["post"]) == String(p)
-			var b := Tema.boton("%s\n%d %%" % [Idioma.t(String(tx["posturas"][p])), roundi(100.0 * ex.tratados.prob_ronda(String(p)))], Tema.CREMA if elegida else Tema.PANEL,
+			var b := Tema.boton("%s\n%d %%" % [String(tx["posturas"][p]), roundi(100.0 * ex.tratados.prob_ronda(String(p)))], Tema.CREMA if elegida else Tema.PANEL,
 					Tema.TINTA if elegida else Tema.TEXTO, 12, 52)
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			b.tooltip_text = String(tx["posturas_desc"][p])

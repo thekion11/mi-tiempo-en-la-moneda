@@ -149,11 +149,11 @@
       "api_name": "ACH_CAPITAN_DE_TORMENTAS",
       "oculto": false,
       "es": {
-        "nombre": "Capitán de tormentas",
+        "nombre": "Al mando en la tormenta",
         "descripcion": "Termina un mandato después de 24 emergencias o más."
       },
       "en": {
-        "nombre": "Storm captain",
+        "nombre": "At the helm in the storm",
         "descripcion": "Finish a term after 24 emergencies or more."
       }
     },
@@ -293,7 +293,7 @@
         "descripcion": "Suma 6.500 puntos de legado en una carrera."
       },
       "en": {
-        "nombre": "Career statesman",
+        "nombre": "Career statesperson",
         "descripcion": "Earn 6,500 legacy points in one career."
       }
     },

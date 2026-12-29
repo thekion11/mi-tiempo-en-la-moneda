@@ -156,7 +156,7 @@ func _opciones(f: Font, x: Dictionary) -> Array:
 		var h := float(fo[1]) * 1.3
 		_medir(fo, x, _cerca(a, w, h), Vector2(w, h), a, res)
 		if float(x["omitir"]) > 100.0 and _buenos(res) < BASTAN:  # las tuyas también pueden quedar apartadas, con guía
-			_medir(fo, x, _apartados(a, w, h, bool(x.get("entero", false))), Vector2(w, h), a, res)
+			_medir(fo, x, _apartados(a, w, h, bool(x.get("entero", false)) or float(x["omitir"]) >= float(RedVista.IMPORTA["terminal"])), Vector2(w, h), a, res)
 		if _buenos(res) >= BASTAN:
 			break
 	res.sort_custom(func(u: Dictionary, v: Dictionary) -> bool: return float(u["costo"]) < float(v["costo"]))

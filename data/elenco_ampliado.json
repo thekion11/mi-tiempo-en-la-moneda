@@ -30,7 +30,7 @@
           "Presidente, buenos días. Vengo breve, que en el Senado no me esperan con café.",
           "Le traigo una carpeta. No se asuste: todavía es delgadita.",
           "Buenos días. Antes de que diga nada, le recuerdo que yo tomo nota de todo.",
-          "Presidente. Mi bancada me mandó a escucharlo, así que lo escucho."
+          "Presidente. Mi bancada me mandó a escuchar, así que escucho."
         ],
         "apoyo": [
           "Esta vez votamos a favor. Que no se le haga costumbre.",
@@ -466,9 +466,9 @@
       ],
       "lineas": {
         "saludo": [
-          "¡Presidente, qué alegría! Al aire somos tres millones mirándolo.",
+          "¡Presidente, qué alegría! Al aire somos tres millones mirando.",
           "Hola, buenos días. ¿Un cafecito antes de empezar?",
-          "Presidente, bienvenido. La señora de la tercera fila tejió algo para usted.",
+          "Presidente, le damos la bienvenida. La señora de la tercera fila tejió algo para usted.",
           "Buenos días, Chile, y buenos días, Presidente."
         ],
         "apoyo": [
@@ -485,7 +485,7 @@
         ],
         "amenaza": [
           "Si no viene, mañana hacemos el panel igual. Con su silla vacía.",
-          "La gente quiere verlo, Presidente. Y si no viene, lo va a notar.",
+          "La gente quiere que venga, Presidente. Y si no viene, lo va a notar.",
           "Tenemos un reportaje de las colas en los consultorios listo para mañana.",
           "Mire que la sintonía no perdona."
         ],
@@ -493,7 +493,7 @@
           "Venga quince minutos y le dejo el cierre del bloque.",
           "Le propongo una entrevista con preguntas de la gente, sin panelistas.",
           "Si no puede, que venga su vocera, pero que venga.",
-          "Lo esperamos el jueves. Le guardamos el sillón."
+          "El jueves le guardamos el sillón. Le esperamos."
         ]
       },
       "retrato": {
@@ -559,7 +559,7 @@
         "negociacion": [
           "Venga a la radio sin asesores y le doy la hora completa.",
           "Conteste las preguntas de mis auditores y bajo el tono.",
-          "Le ofrezco algo raro: un micrófono y nadie que lo interrumpa.",
+          "Le ofrezco algo raro: un micrófono y ninguna interrupción.",
           "Si viene, pregunto fuerte pero escucho."
         ]
       },
@@ -983,7 +983,7 @@
       ],
       "lineas": {
         "saludo": [
-          "Buenos días, compañero Presidente. Perdón, Presidente a secas.",
+          "Buenos días, compañera… compañero… perdón, Presidente a secas.",
           "Hola. Vengo con la directiva completa; afuera esperan los demás.",
           "Buenos días. Traigo el petitorio y traigo paciencia, pero poca.",
           "Presidente, gracias por recibirnos. Los trabajadores queremos respuestas."
@@ -1246,7 +1246,7 @@
       ],
       "lineas": {
         "saludo": [
-          "Presidente, ¡qué gusto! Venga a Puente Alto, que allá lo esperan con sopaipillas.",
+          "Presidente, ¡qué gusto! Venga a Puente Alto, que allá hay sopaipillas esperando.",
           "Buenos días. Le traje fotos de los pasajes; mírelas antes de que le cuente.",
           "Hola, Presidente. Soy alcalde de la comuna más poblada de Chile, por si se le olvida.",
           "Presidente. Vengo a pedir, para qué le voy a decir otra cosa."
@@ -1322,7 +1322,7 @@
           "Esto es justicia para el norte. Gracias.",
           "Bien, Presidente. Antofagasta lo va a recordar.",
           "Así se descentraliza: con recursos, no con discursos.",
-          "Lo apoyo y lo digo fuerte."
+          "Cuente con mi apoyo, y lo digo fuerte."
         ],
         "critica": [
           "El cobre sale de acá y las platas se quedan en Santiago.",
@@ -1757,7 +1757,7 @@
       ],
       "lineas": {
         "saludo": [
-          "Presidente, compañero de tantas batallas. ¿Cómo está la familia?",
+          "Presidente, cuántas batallas hemos dado. ¿Cómo está la familia?",
           "Buenos días. El partido le manda saludos, y una lista.",
           "Hola, Presidente. Vengo de la directiva; la cosa está movida.",
           "Presidente. Usted sabe que yo siempre estoy, pase lo que pase."
@@ -1889,7 +1889,7 @@
           "¡Presidente! Le traigo saludos de toda la región. Bueno, de casi toda.",
           "Buenos días. Vengo con hambre y con pedidos.",
           "Hola, Presidente. En el Biobío ganamos por usted, no se olvide.",
-          "Presidente, lo saludo de parte de los dirigentes de la región."
+          "Presidente, le traigo saludos de los dirigentes de la región."
         ],
         "apoyo": [
           "Así me gusta, Presidente. La gente de la región lo va a notar.",
@@ -2079,11 +2079,11 @@
         "saludo": [
           "Buenos días, hijo. Perdón, Presidente. La costumbre.",
           "La paz esté con usted, Presidente. Y con su gabinete, que la necesita.",
-          "Buenos días. Vengo de la población; allá lo saludan con cariño y con reclamos.",
+          "Buenos días. Vengo de la población; allá le mandan saludos con cariño y con reclamos.",
           "Presidente, gracias por recibirme. Seré breve, como las buenas homilías."
         ],
         "apoyo": [
-          "Eso es mirar a los más pobres. Que Dios lo bendiga.",
+          "Eso es mirar a los más pobres. Dios se lo pague.",
           "Un gesto de justicia, Presidente. Se lo agradezco.",
           "Esta decisión habla bien de su gobierno.",
           "Los más humildes lo van a sentir. Gracias."
@@ -2104,7 +2104,7 @@
           "Una mesa con las fundaciones y el gobierno, y yo pongo la casa.",
           "Partamos por los albergues de invierno. Lo demás, después.",
           "Le ofrezco mi ayuda para convocar a todos los sectores.",
-          "Un acuerdo con metas medibles y lo acompaño."
+          "Un acuerdo con metas medibles, y cuente conmigo."
         ]
       },
       "retrato": {
@@ -2139,9 +2139,9 @@
       ],
       "lineas": {
         "saludo": [
-          "¡Presidente, qué alegría! ¡Un aplauso para el Presidente!",
+          "¡Presidente, qué alegría! ¡Un aplauso para nuestra visita!",
           "Buenos días, buenos días. ¿Cómo está la gente de La Moneda?",
-          "¡Presidente querido! Venga, un abrazo, que las cámaras ya están grabando.",
+          "¡Presidente de mi corazón! Venga, un abrazo, que las cámaras ya están grabando.",
           "Hola, hola. Faltan pocos días para la maratón y vengo a buscarlo."
         ],
         "apoyo": [
@@ -2272,7 +2272,7 @@
         "apoyo": [
           "Es una decisión responsable. Los mercados lo van a notar.",
           "Bien, Presidente. La disciplina fiscal siempre paga.",
-          "Lo felicito. Es lo correcto, aunque no sea popular.",
+          "Felicitaciones. Es lo correcto, aunque no sea popular.",
           "Con esto la deuda se estabiliza. Excelente."
         ],
         "critica": [
@@ -2657,7 +2657,7 @@
         "apoyo": [
           "Eso cayó muy bien en Coquimbo. Hasta la oposición lo reconoce.",
           "Esa decisión nos ordena la casa en Coquimbo.",
-          "En Coquimbo lo aplaudieron. Se lo digo como lo vi.",
+          "En Coquimbo hubo aplausos para usted. Se lo digo como lo vi.",
           "Así se gana Coquimbo, Presidente: con presencia y anuncios concretos."
         ],
         "critica": [
@@ -2785,7 +2785,7 @@
         "apoyo": [
           "Esa decisión nos ordena la casa en la Región Metropolitana.",
           "Eso cayó muy bien en la Región Metropolitana. Hasta la oposición lo reconoce.",
-          "En la Región Metropolitana lo aplaudieron. Se lo digo como lo vi.",
+          "En la Región Metropolitana hubo aplausos para usted. Se lo digo como lo vi.",
           "Así se gana la Región Metropolitana, Presidente: con presencia y anuncios concretos."
         ],
         "critica": [
@@ -3490,7 +3490,7 @@
           "Eso cayó muy bien en la región. Hasta la oposición lo reconoce.",
           "Así se gana la región, Presidente: con presencia y anuncios concretos.",
           "Esa decisión nos ordena la casa en la región.",
-          "En la región lo aplaudieron. Se lo digo como lo vi."
+          "En la región hubo aplausos para usted. Se lo digo como lo vi."
         ],
         "critica": [
           "Santiago decide y la región se entera por la prensa. Eso duele.",
@@ -3616,7 +3616,7 @@
         ],
         "apoyo": [
           "Esa decisión nos ordena la casa en la región.",
-          "En la región lo aplaudieron. Se lo digo como lo vi.",
+          "En la región hubo aplausos para usted. Se lo digo como lo vi.",
           "Le salió redondo. Lo voy a mover en todas las radios de la región.",
           "Así se gana la región, Presidente: con presencia y anuncios concretos."
         ],
@@ -3972,7 +3972,7 @@
       ],
       "lineas": {
         "saludo": [
-          "Señor Presidente, la Corte le agradece la audiencia.",
+          "Presidente, la Corte le agradece la audiencia.",
           "Buenos días. Vengo en nombre del Poder Judicial, no en el mío.",
           "Le traigo el informe de la Corte sobre el proyecto en trámite.",
           "Presidente, los tribunales necesitan jueces, no solo leyes."
