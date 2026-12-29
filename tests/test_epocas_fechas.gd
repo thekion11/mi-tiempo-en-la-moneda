@@ -95,7 +95,7 @@ func _escenarios(datos: Dictionary) -> void:
 	var hoy := _esc(datos, "gob_presidencia_2026")
 	_check(not hoy.has("mover_eventos") and not hoy.has("calendario"), "el gobierno de hoy no mueve eventos")
 	var col := _esc(datos, "gob_valdivia_1541")
-	_check(Escenario.errores(col, datos).is_empty() and (col["quitar_eventos"] as Array).size() == 359, "la Colonia quita 359 eventos (con los 15 de rasgo, los 7 titulares de la hoja de ruta y los 26 eventos de la vitrina) y valida sin tope de reglas.json")
+	_check(Escenario.errores(col, datos).is_empty() and (col["quitar_eventos"] as Array).size() == 361, "la Colonia quita 361 eventos (con los 15 de rasgo, «Vuelve a arder el mismo cerro», con el terremoto de hoy, desde 1965, y los 7 titulares de la hoja de ruta y los 27 eventos de la vitrina, la sede del jugador incluida) y valida sin tope de reglas.json")
 
 
 func _unidad(datos: Dictionary) -> void:
@@ -149,7 +149,7 @@ func _partida_1938(datos: Dictionary) -> void:
 	for ev in m.catalogo_eventos:
 		en_motor[String(ev["id"])] = ev
 	_check(int(en_motor[FP1]["dia_objetivo"]) == 269 and int(por_id[FP1]["dia_objetivo"]) == 192 and not is_same(en_motor[FP1], por_id[FP1]), "el motor usa una copia con el día 269; el evento de los datos sigue en el 192")
-	_check(is_same(en_motor["evt_terremoto"], por_id["evt_terremoto"]), "los eventos que no se mueven son los mismos objetos")
+	_check(is_same(en_motor["evt_lluvias"], por_id["evt_lluvias"]), "los eventos que no se mueven son los mismos objetos")
 	var n := Partida.crear(datos, 41, _partido(datos, null))
 	_check(int(n.eventos._por_id[FP1]["dia_objetivo"]) == 192 and int(m.eventos._por_id[FP1]["dia_objetivo"]) == 269, "una partida normal después de una de época tiene su índice con el día 192 (índice compartido sin tocar)")
 	n.cerrar()

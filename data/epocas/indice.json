@@ -117,6 +117,7 @@
    "desde": {
     "evt_senado_energia_d36": 1990,
     "evt_sequia_norte": 1925,
+    "evt_terremoto": 1965,
     "evt_paro_transporte": 1950,
     "evt_alza_cobre": 1925,
     "evt_protesta_estudiantil": 1920,
@@ -393,6 +394,7 @@
     "evt_hr_mundo": 2026,
     "evt_vit_sede_carpeta": 2013,
     "evt_vit_sede_gana": 2013,
+    "evt_vit_sede_gana_j": 2013,
     "evt_vit_sede_pierde": 2013,
     "evt_vit_sede_obras": 2013,
     "evt_vit_sede_apertura": 2013,
@@ -13058,7 +13060,7 @@
     },
     {
      "desde": "1810-09-18",
-     "hasta": 1972,
+     "hasta": 1964,
      "evento": {
       "id": "terremoto",
       "titulo": "Terremoto",
@@ -13097,7 +13099,12 @@
         ]
        }
       ]
-     }
+     },
+     "salvo_hechos": [
+      "ev_1906_terremoto_valparaiso",
+      "ev_1939_terremoto_chillan",
+      "ev_1960_terremoto"
+     ]
     },
     {
      "desde": 1831,

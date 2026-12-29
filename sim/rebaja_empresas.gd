@@ -19,10 +19,12 @@ func _init(p_motor: MotorTurno) -> void:
 
 
 func cfg() -> Dictionary:
+	## Reglas de las rebajas (data/leyes.json › empresas_estado › rebaja).
 	return (_ref.get_ref() as MotorTurno).catalogo_leyes.get("empresas_estado", _NADA).get("rebaja", _NADA)
 
 
 func activas() -> Dictionary:
+	## Rebajas vigentes en este gobierno: {id: semana en que partió}.
 	return (_ref.get_ref() as MotorTurno).estado.extra.get("rebaja", _NADA).get("act", _NADA)
 
 
@@ -66,6 +68,7 @@ func espera() -> int:
 
 
 func verificar(accion: String, id: String) -> Dictionary:
+	## ¿Se puede dar o quitar esta rebaja hoy? {ok, razon}.
 	var m: MotorTurno = _ref.get_ref()
 	if not disponibles().has(id):
 		return {"ok": false, "razon": "empresa_parametro"}
