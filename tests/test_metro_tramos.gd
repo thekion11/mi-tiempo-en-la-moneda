@@ -32,7 +32,7 @@ func _correr() -> void:
 		var hay := false
 		for q in d["propuestas"] if d["propuestas"] is Array else d["propuestas"].values():
 			hay = hay or String(q.get("id", "")) == String(p)
-		_check(hay or (d["propuestas"] is Dictionary and d["propuestas"].has(p)), "la propuesta %s existe" % p)
+		_check(hay or (String(p).begins_with("libre_") and d["leyes"]["lineas_libres"]["modos"].has(String(p).trim_prefix("libre_"))) or (d["propuestas"] is Dictionary and d["propuestas"].has(p)), "la propuesta %s existe" % p)
 
 	var m := AyudaV2.gobierno(d, 20261224)
 	m.estado.indicadores["riesgo_ejecucion"] = 0.0  # sin retrasos: el avance es el mismo cada semana

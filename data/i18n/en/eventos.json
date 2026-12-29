@@ -1709,7 +1709,7 @@
   },
   "evt_banos_metro": {
    "titulo": "Public toilets in Metro stations",
-   "descripcion": "The Planning Committee proposes building toilets in the stations and asks you to choose the model. Tap «View in 3D» to walk through both.",
+   "descripcion": "The Planning Committee proposes building toilets in the stations and asks you to choose the model. Tap “View in 3D” to walk through both.",
    "opciones.0.texto": "Universal toilets: closed stalls for everyone",
    "opciones.1.texto": "Traditional toilets: separate for women and men",
    "opciones.2.texto": "Postpone the decision"
@@ -1848,6 +1848,13 @@
    "descripcion": "The committee read out \"Chile\" in a strange accent and nobody corrected it. There are months left to get everything ready.",
    "opciones.0.texto": "Start with the training venues",
    "opciones.1.texto": "Start with the village, which will later be social housing",
+   "opciones.2.texto": "Announce first and plan later"
+  },
+  "evt_vit_sede_gana_j": {
+   "titulo": "We're the hosts!",
+   "descripcion": "The committee read out \"Chile\" in a strange accent and nobody corrected it. There are months left to get everything ready.",
+   "opciones.0.texto": "Start with the training venues",
+   "opciones.1.texto": "Start with the athletes' housing",
    "opciones.2.texto": "Announce first and plan later"
   },
   "evt_vit_sede_pierde": {

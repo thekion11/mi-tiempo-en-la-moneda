@@ -1,5 +1,5 @@
 {
- "nota": "Eventos genéricos escritos para las épocas antiguas (docs/EPOCAS.md › «Cartas y eventos de la época»): situaciones que se repiten en un período (terremotos, epidemias, huelgas, crisis), no hechos fechados. Cada entrada lleva «desde» y «hasta» (un año entero, que vale desde su 1 de enero o hasta su 31 de diciembre, o una fecha AAAA-MM-DD cuando el año lo comparten dos gobiernos o dos bandos: la Unidad Popular llega al 1973-09-10 y el régimen militar parte el 1973-09-11) y, si el bando importa, «gobiernos» (solo esos) o «no_gobiernos» (nunca esos), como en la Reconquista (repaso conjunto 2, 29-dic-2026): Epoca.a_escenario los suma a «eventos» de los gobiernos cuyo período real toca el rango, con id «esc_g_…», programados dentro de ese cruce; el que no cabe queda fuera (EpocaPropias). Los conflictos con pueblos originarios y la violencia del Estado van como avisos de memoria (sin opciones ni puntos). tools/epocas_propias.py los revisa.",
+ "nota": "Eventos genéricos escritos para las épocas antiguas (docs/EPOCAS.md › «Cartas y eventos de la época»): situaciones que se repiten en un período (terremotos, epidemias, huelgas, crisis), no hechos fechados. Cada entrada lleva «desde» y «hasta» (un año entero, que vale desde su 1 de enero o hasta su 31 de diciembre, o una fecha AAAA-MM-DD cuando el año lo comparten dos gobiernos o dos bandos: la Unidad Popular llega al 1973-09-10 y el régimen militar parte el 1973-09-11) y, si el bando importa, «gobiernos» (solo esos) o «no_gobiernos» (nunca esos), como en la Reconquista (repaso conjunto 2, 29-dic-2026): Epoca.a_escenario los suma a «eventos» de los gobiernos cuyo período real toca el rango, con id «esc_g_…», programados dentro de ese cruce; el que no cabe queda fuera (EpocaPropias). Los conflictos con pueblos originarios y la violencia del Estado van como avisos de memoria (sin opciones ni puntos). tools/epocas_propias.py los revisa. «salvo_hechos» (opcional; R1-épocas #317, 29-dic-2026): ids de hechos reales (data/epocas/<época>.json › gobiernos[].eventos) que ya son el mismo suceso; el evento no se suma a un gobierno que trae alguno (un terremoto genérico no va junto al de Valparaíso, Chillán o Valdivia). El terremoto genérico llega hasta 1964: desde 1965 lo cubre evt_terremoto del juego.",
  "eventos": [
   {
    "desde": 1541,
@@ -871,7 +871,7 @@
   },
   {
    "desde": "1810-09-18",
-   "hasta": 1972,
+   "hasta": 1964,
    "evento": {
     "id": "terremoto",
     "titulo": "Terremoto",
@@ -910,7 +910,12 @@
       ]
      }
     ]
-   }
+   },
+   "salvo_hechos": [
+    "ev_1906_terremoto_valparaiso",
+    "ev_1939_terremoto_chillan",
+    "ev_1960_terremoto"
+   ]
   },
   {
    "desde": 1831,

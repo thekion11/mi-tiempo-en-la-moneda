@@ -2021,10 +2021,6 @@ msgstr "Slot %d: %s"
 msgid "Cada ranura guarda una partida aparte. La partida en curso sigue en su ranura; la elegida se usa al volver al menú."
 msgstr "Each slot keeps a separate game. The current game stays in its slot; the chosen one is used when you go back to the menu."
 
-#: game/componentes/firma_ley.gd:48
-msgid "Presidente(a) de la República"
-msgstr "President of the Republic"
-
 #: game/componentes/firma_ley.gd:63
 msgid "PROMULGADA"
 msgstr "ENACTED"
@@ -3846,7 +3842,7 @@ msgstr "Countries"
 
 #: game/componentes/panel_mundo.gd:7
 msgid "Vecinos"
-msgstr "Neighbours"
+msgstr "Neighbors"
 
 #: game/componentes/panel_nacion.gd:58
 msgid "Aprobación "
@@ -4023,6 +4019,9 @@ msgstr "DURATION"
 #: game/componentes/panel_oposicion.gd:74
 msgid "%d semanas antes de la próxima campaña"
 msgstr "%d weeks before the next campaign"
+
+msgid "%d semanas de oposición + %d de etapa previa antes de la próxima campaña"
+msgstr "%d weeks in opposition + %d in the pre-campaign stage before the next campaign"
 
 #: game/componentes/panel_oposicion.gd:78
 msgid "COMISIONES (%d DE %d)"
@@ -4569,8 +4568,8 @@ msgid "Tu nombre"
 msgstr "Your name"
 
 #: game/componentes/paso_personaje.gd:54
-msgid "Nombre del candidato"
-msgstr "Candidate's name"
+msgid "Nombre en la cédula"
+msgstr "Name on the ballot"
 
 #: game/componentes/paso_personaje.gd:67
 msgid "Rasgos (de %d a %d, cada uno con su costo)"
@@ -4605,8 +4604,8 @@ msgid "un cupo de investigación libre en Ciencia"
 msgstr "a free research slot in Science"
 
 #: game/componentes/pendientes.gd:22
-msgid "%d %s sin candidaturas inscritas (cierra el 18 de agosto)"
-msgstr "%d %s with no candidates registered (closes August 18)"
+msgid "%d %s sin candidaturas inscritas (%s)"
+msgstr "%d %s with no candidates registered (%s)"
 
 #: game/componentes/pendientes.gd:22
 msgid "regiones"
@@ -4621,8 +4620,17 @@ msgid "la cuota de género de tus candidaturas (ningún sexo sobre el 60 %)"
 msgstr "the gender quota for your candidacies (no sex above 60 %)"
 
 #: game/componentes/pendientes.gd:27
-msgid "%d nombramientos directos de la ADP (quedan %d semanas)"
-msgstr "%d direct ADP appointments (%d weeks left)"
+msgid "%s de la ADP (queda %s)"
+msgstr "%s through the ADP (%s left)"
+
+msgid "%s de la ADP (quedan %s)"
+msgstr "%s through the ADP (%s left)"
+
+msgid "nombramiento directo"
+msgstr "direct appointment"
+
+msgid "nombramientos directos"
+msgstr "direct appointments"
 
 #: game/componentes/pendientes.gd:29
 msgid "la interacción de la semana en redes sociales"
@@ -4641,7 +4649,7 @@ msgid "Llevas %d semanas sin jugar cartas: deslízalas hacia arriba para goberna
 msgstr "You've gone %d weeks without playing cards: swipe them up to govern; what you don't spend is saved only up to the cap."
 
 #: game/componentes/pistas_dia.gd:42
-msgid "Tu aprobación cae hace %d semanas: prueba con cartas regionales donde estás más bajo."
+msgid "Tu aprobación cae hace %d semanas: prueba con cartas regionales donde vas más abajo."
 msgstr "Your approval has been falling for %d weeks: try regional cards where you're lowest."
 
 #: game/componentes/primera_vez.gd:16
@@ -5361,8 +5369,8 @@ msgid "Las candidaturas parlamentarias se inscriben solo en la etapa previa, ant
 msgstr "Congressional candidacies are only registered in the pre-campaign, before the campaign."
 
 #: game/componentes/razones.gd:231
-msgid "La inscripción de candidaturas cerró el 18 de agosto (Servel): sigue preparando tus listas con cartas hasta la campaña."
-msgstr "Candidate registration closed on August 18 (Servel): keep building your lists with cards until the campaign."
+msgid "La inscripción de candidaturas ya cerró (Servel): sigue preparando tus listas con cartas hasta la campaña."
+msgstr "Candidate registration has closed (Servel): keep building your lists with cards until the campaign."
 
 #: game/componentes/razones.gd:232
 msgid "Ese partido no puede ir en tu pacto: elige otro de la lista."
@@ -5853,8 +5861,8 @@ msgid "La ley de este año ya se presentó: vuelve el próximo septiembre."
 msgstr "This year's law has already been submitted: come back next September."
 
 #: game/componentes/razones.gd:78
-msgid "El proyecto ya está en debate en el Congreso: responde las demandas y usa «Pedir la votación» cuando estés listo."
-msgstr "The bill is already being debated in Congress: answer the demands and use “Call the vote” when you're ready."
+msgid "El proyecto ya está en debate en el Congreso: responde las demandas y usa «Pedir la votación» cuando quieras."
+msgstr "The bill is already being debated in Congress: answer the demands and use “Call the vote” whenever you choose."
 
 #: game/componentes/razones.gd:79
 msgid "Ese modo de reparto no existe: elige recomendaciones, automático o manual."
@@ -6981,8 +6989,8 @@ msgid "perdido"
 msgstr "lost"
 
 #: game/componentes/seccion_plebiscito.gd:26
-msgid "Art. 128 y 129 CPR: el Presidente convoca a plebiscito cuando las Cámaras insisten por dos tercios en una reforma que él observó; aquí se simplifica a una reforma tuya en trámite o rechazada. Campaña y encuestas ilustrativas."
-msgstr "Arts. 128 and 129 of the Constitution: the President calls a referendum when both Chambers insist by two thirds on a reform he vetoed; here it's simplified to a reform of yours that's in progress or was rejected. Campaign and polls are illustrative."
+msgid "Art. 128 y 129 CPR: el Presidente convoca a plebiscito cuando las Cámaras insisten por dos tercios en una reforma que el Presidente observó; aquí se simplifica a una reforma tuya en trámite o rechazada. Campaña y encuestas ilustrativas."
+msgstr "Arts. 128 and 129 of the Constitution: the President calls a referendum when both Chambers insist by two thirds on a reform that the President vetoed; here it's simplified to a reform of yours that's in progress or was rejected. Campaign and polls are illustrative."
 
 #: game/componentes/seccion_plebiscito.gd:27
 msgid "La consulta ciudadana sobre una ley es ficticia: el Art. 15 CPR solo permite las votaciones que la Constitución prevé."
@@ -8654,8 +8662,11 @@ msgid "Expropiaciones: %d predios · Rechazo vecinal: %s"
 msgstr "Expropriations: %d plots · Neighborhood opposition: %s"
 
 #: game/pantallas/panel_comite.gd:239
-msgid " (Capacidad fiscal disponible: US$%s M; se construye el %d %% en el primer tramo.)"
-msgstr " (Available fiscal capacity: US$%s M; %d %% is built in the first stretch.)"
+msgid " La caja alcanza para US$%s M, el %d %% del proyecto. El plazo, la aprobación, la caja y el riesgo de arriba ya son los de esa parte; el costo, la gente y las expropiaciones son los del proyecto completo."
+msgstr " The treasury can pay for US$%s M, %d%% of the project. The timeline, approval, cash and risk above are already those of that part; the cost, people and expropriations are those of the full project."
+
+msgid " Con esta serían %d obras a la vez: faltan equipos y todas se atrasan."
+msgstr " With this one there would be %d projects at once: crews run short and all of them fall behind."
 
 #: game/pantallas/panel_comite.gd:240
 msgid "Corrector de realismo: "
@@ -9908,10 +9919,6 @@ msgstr "Regions won: %d of %d · %d %% of the country"
 msgid "DERROTA"
 msgstr "DEFEAT"
 
-#: game/pantallas/pantalla_eleccion.gd:268
-msgid "ELECTO"
-msgstr "ELECTED"
-
 #: game/pantallas/pantalla_eleccion.gd:337
 msgid " Ganas en %d de %d regiones, donde vive el %d %% del país."
 msgstr " You win in %d of %d regions, home to %d %% of the country."
@@ -10306,10 +10313,6 @@ msgstr "Public works finished"
 #: game/pantallas/pantalla_fin.gd:172
 msgid "y %d más."
 msgstr "and %d more."
-
-#: game/pantallas/pantalla_fin.gd:174
-msgid "Líneas de Metro que creaste"
-msgstr "Metro lines you created"
 
 #: game/pantallas/pantalla_fin.gd:178
 msgid "%d estaciones · %s"
@@ -10904,12 +10907,12 @@ msgid "TRANSPORTE PÚBLICO DE CHILE"
 msgstr "PUBLIC TRANSPORT OF CHILE"
 
 #: game/pantallas/pantalla_trenes.gd:38
-msgid "Trenes de EFE"
-msgstr "EFE trains"
+msgid "Trenes y ascensores"
+msgstr "Trains and funiculars"
 
 #: game/pantallas/pantalla_trenes.gd:58
-msgid "Diagrama esquemático, no a escala. Fuente: %s (corte %s). %s"
-msgstr "Schematic diagram, not to scale. Source: %s (cutoff %s). %s"
+msgid "Diagrama esquemático, no a escala. Fuente: %s (corte %s)."
+msgstr "Schematic diagram, not to scale. Source: %s (cutoff %s)."
 
 #: game/pantallas/pantalla_urbano.gd:168
 msgid "No hay obras de este tipo en curso. Juega cartas de esta categoría o aprueba una propuesta del Comité."
@@ -10936,9 +10939,6 @@ msgid "Cárceles"
 msgstr "Prisons"
 
 #: game/pantallas/pantalla_urbano.gd:76
-msgid "Trenes de EFE: Santiago · Valparaíso · Concepción  ›"
-msgstr "EFE trains: Santiago · Valparaíso · Concepción  ›"
-
 msgid "%s · relación %d/100 · %s%s"
 msgstr "%s · relationship %d/100 · %s%s"
 
@@ -12682,7 +12682,7 @@ msgstr "Era modes"
 msgid "Jugar como %s"
 msgstr "Play as %s"
 
-msgid "Jugar como el gobernante de la época"
+msgid "Jugar en el papel de quien gobernaba"
 msgstr "Play as the ruler of the era"
 
 msgid "Empiezas en la primera semana de su gobierno, en su partido (%s). Sus decisiones ahora son tuyas: puedes cambiar la historia."
@@ -12703,7 +12703,7 @@ msgstr "Free play"
 msgid "Juegas como %s"
 msgstr "You play as %s"
 
-msgid "Juegas como el gobernante de la época"
+msgid "Juegas en el papel de quien gobernaba en esa época"
 msgstr "You play as the ruler of the era"
 
 msgid "Gobernaste como %s."
@@ -12736,7 +12736,7 @@ msgstr "Real history"
 msgid "- Juegas como: %s, en %s"
 msgstr "- You play as: %s, in %s"
 
-msgid "el gobernante de la época"
+msgid "quien gobernaba en esa época"
 msgstr "the ruler of the era"
 
 msgid "- Rival: %s (%s)"
@@ -12757,7 +12757,7 @@ msgstr "Win the election against the real president of the era, or reach La Mone
 msgid "Mejor que el original"
 msgstr "Better than the original"
 
-msgid "Termina un mandato jugando como el gobernante de la época con la aprobación que pide ganar en primera vuelta."
+msgid "Termina un mandato jugando en el papel de quien gobernaba en esa época, con la aprobación que pide ganar en primera vuelta."
 msgstr "Finish a term playing as the ruler of the era with the approval needed to win in the first round."
 
 msgid "Personaje histórico: lo que hagas es ficción. Cifras ilustrativas."
@@ -12766,7 +12766,7 @@ msgstr "Historical figure: what you do is fiction. Illustrative figures."
 msgid "Personaje del escenario: lo que hagas es ficción. Cifras ilustrativas."
 msgstr "Scenario character: what you do is fiction. Illustrative figures."
 
-msgid "Juegas como el gobernante de la época: su nombre ya está puesto. El resto de tu personaje lo eliges tú."
+msgid "Juegas en el papel de quien gobernaba en esa época: su nombre ya está puesto. El resto de tu personaje lo eliges tú."
 msgstr "You play as the ruler of the era: their name is already set. You choose the rest of your character."
 
 msgid "la candidatura que ganó la elección real"
@@ -14742,7 +14742,7 @@ msgid "Bienestar"
 msgstr "Well-being"
 
 #: game/pantallas/pantalla_carrera.gd
-msgid "Campaña a %s · semana %d de %d"
+msgid "Campaña por la %s · semana %d de %d"
 msgstr "Campaign for %s · week %d of %d"
 
 #: game/pantallas/pantalla_carrera.gd
@@ -14810,7 +14810,7 @@ msgid "Entraste a estudiar %s en un %s."
 msgstr "You enrolled in %s at a %s."
 
 #: game/pantallas/pantalla_carrera.gd
-msgid "Eres %s hasta los %d años."
+msgid "Ejerces la %s hasta los %d años."
 msgstr "You serve as %s until age %d."
 
 #: game/pantallas/pantalla_carrera.gd
@@ -14834,11 +14834,11 @@ msgid "Fundando tu propio partido"
 msgstr "Founding your own party"
 
 #: game/pantallas/pantalla_carrera.gd
-msgid "Ganaste la elección a %s con %s de los votos."
+msgid "Ganaste la elección por la %s con %s de los votos."
 msgstr "You won the race for %s with %s of the vote."
 
 #: game/pantallas/pantalla_carrera.gd
-msgid "Ganaste: eres %s"
+msgid "Ganaste la %s"
 msgstr "You won: you are %s"
 
 #: game/pantallas/pantalla_carrera.gd
@@ -14850,7 +14850,7 @@ msgid "Inscribir candidatura"
 msgstr "Register candidacy"
 
 #: game/pantallas/pantalla_carrera.gd
-msgid "Inscribiste tu candidatura a %s."
+msgid "Inscribiste tu candidatura a la %s."
 msgstr "You registered your candidacy for %s."
 
 #: game/pantallas/pantalla_carrera.gd
@@ -14878,7 +14878,7 @@ msgid "Militancia: %s."
 msgstr "Party membership: %s."
 
 #: game/pantallas/pantalla_carrera.gd
-msgid "Militar te da apoyo para ser nominado; como independiente necesitas red de contactos para reunir firmas. Cambiar de partido borra el apoyo acumulado."
+msgid "Militar te da apoyo para que te nominen; como independiente necesitas red de contactos para reunir firmas. Cambiar de partido borra el apoyo acumulado."
 msgstr "Party membership earns you support to be nominated; as an independent you need contacts to gather signatures. Switching parties wipes the support you built."
 
 #: game/pantallas/pantalla_carrera.gd
@@ -14906,11 +14906,11 @@ msgid "Organizaciones sociales"
 msgstr "Social organizations"
 
 #: game/pantallas/pantalla_carrera.gd
-msgid "Perdiste la elección a %s con %s de los votos."
+msgid "Perdiste la elección por la %s con %s de los votos."
 msgstr "You lost the race for %s with %s of the vote."
 
 #: game/pantallas/pantalla_carrera.gd
-msgid "Perdiste la elección a %s"
+msgid "Perdiste la elección por la %s"
 msgstr "You lost the race for %s"
 
 #: game/pantallas/pantalla_carrera.gd
@@ -15006,7 +15006,7 @@ msgid "Te titulaste de %s."
 msgstr "You graduated in %s."
 
 #: game/pantallas/pantalla_carrera.gd
-msgid "Terminaste tu periodo como %s."
+msgid "Terminaste tu periodo en la %s."
 msgstr "You finished your term as %s."
 
 #: game/pantallas/pantalla_carrera.gd
@@ -15106,23 +15106,23 @@ msgid "Apareció tu rival de generación: %s, de %s."
 msgstr "Your generational rival appeared: %s, from %s."
 
 #: game/componentes/carrera (fase 2)
-msgid "Le ganaste a %s en la elección a %s."
+msgid "Le ganaste a %s en la elección por la %s."
 msgstr "You beat %s in the election for %s."
 
 #: game/componentes/carrera (fase 2)
-msgid "%s te ganó en la elección a %s."
+msgid "%s te ganó en la elección por la %s."
 msgstr "%s beat you in the election for %s."
 
 #: game/componentes/carrera (fase 2)
-msgid "Ganaste la primaria de tu partido a %s con %s."
+msgid "Ganaste la primaria de tu partido para la %s con %s."
 msgstr "You won your party's primary for %s with %s."
 
 #: game/componentes/carrera (fase 2)
-msgid "Perdiste la primaria de tu partido a %s con %s."
+msgid "Perdiste la primaria de tu partido para la %s con %s."
 msgstr "You lost your party's primary for %s with %s."
 
 #: game/componentes/carrera (fase 2)
-msgid "Pasaste a segunda vuelta a %s con %s en la primera."
+msgid "Pasaste a segunda vuelta por la %s con %s en la primera."
 msgstr "You made the runoff for %s with %s in the first round."
 
 #: game/componentes/carrera (fase 2)
@@ -15150,7 +15150,7 @@ msgid "Votaste %s: %s."
 msgstr "You voted %s: %s."
 
 #: game/componentes/carrera (fase 2)
-msgid "Renunciaste a tu cargo de %s."
+msgid "Renunciaste a la %s."
 msgstr "You resigned as %s."
 
 #: game/componentes/carrera (fase 2)
@@ -15218,8 +15218,8 @@ msgid "Fuerza %d · duelos %d · ganaste %d."
 msgstr "Strength %d · showdowns %d · you won %d."
 
 #: game/componentes/carrera (fase 2)
-msgid "Hoy: %s."
-msgstr "Now: %s."
+msgid "Hoy ejerce la %s."
+msgstr "Now serves as %s."
 
 #: game/componentes/carrera (fase 2)
 msgid "Lo que arrastras de tu pasado te resta %s puntos en cada elección."
@@ -15234,8 +15234,8 @@ msgid "Vives en %s hace %d años. Mudarte cuesta %s, conservas parte de tu red, 
 msgstr "You've lived in %s for %d years. Moving costs %s; you keep part of your network, lose your neighborhood contacts and your job, and must live %d years in the new region to run there (except for senator or President)."
 
 #: game/componentes/carrera (fase 2)
-msgid "Eres %s."
-msgstr "You are %s."
+msgid "Ejerces la %s."
+msgstr "You serve as %s."
 
 #: game/componentes/carrera (fase 2)
 msgid "%d diputados · %d senadores"
@@ -15434,11 +15434,11 @@ msgid "nuevo contacto: %s"
 msgstr "new contact: %s"
 
 #: game/componentes/carrera (fase 2)
-msgid "Ganaste un escaño de %s; tu lista sacó %s."
+msgid "Ganaste una %s; tu lista sacó %s."
 msgstr "You won a seat as %s; your list got %s."
 
 #: game/componentes/carrera (fase 2)
-msgid "Tu lista sacó %s, pero no te alcanzó para un escaño de %s."
+msgid "Tu lista sacó %s, pero no te alcanzó para una %s."
 msgstr "Your list got %s, but it wasn't enough for your seat as %s."
 
 #: game/componentes/carrera (fase 2)
@@ -15470,7 +15470,7 @@ msgid "Dejaste el Estado y entraste al directorio de una empresa de %s, el secto
 msgstr "You left the State and joined the board of a %s company, the sector you used to oversee."
 
 #: game/componentes/carrera (fase 3)
-msgid "La Moneda te nombró %s."
+msgid "La Moneda te dio la %s."
 msgstr "La Moneda appointed you %s."
 
 #: game/componentes/carrera (fase 3)
@@ -15538,7 +15538,7 @@ msgid "Quedaste en la nómina para %s, pero la autoridad eligió a otra persona.
 msgstr "You made the shortlist for %s, but the authority picked someone else."
 
 #: game/componentes/carrera (fase 3)
-msgid "Rechazaste ser %s."
+msgid "Rechazaste la %s."
 msgstr "You turned down being %s."
 
 #: game/componentes/carrera (fase 3)
@@ -15770,7 +15770,7 @@ msgid "Te llama %s desde La Moneda"
 msgstr "%s calls you from La Moneda"
 
 #: game/componentes/carrera (fase 3)
-msgid "Eres %s"
+msgid "Ejerces la %s"
 msgstr "You are %s"
 
 #: game/componentes/carrera (fase 3)
@@ -15802,8 +15802,8 @@ msgid "Sigues tu camino."
 msgstr "You go your own way."
 
 #: game/componentes/carrera (fase 3)
-msgid "Te ofrece ser %s. Lo nombra y lo remueve a su voluntad (art. 32 n.º 7 de la Constitución)."
-msgstr "They offer you the post of %s. The President appoints and removes it at will (art. 32 no. 7 of the Constitution)."
+msgid "Te ofrece la %s. Nombra y remueve a quien lo ocupa a su voluntad (art. 32 n.º 7 de la Constitución)."
+msgstr "They offer you the post of %s. The President appoints and removes whoever holds it at will (art. 32 no. 7 of the Constitution)."
 
 #: game/componentes/carrera (fase 3)
 msgid "Un tercio de los diputados te cita a la sala a responder por el Ministerio de %s (art. 52 n.º 1 letra b de la Constitución)."
@@ -15814,7 +15814,7 @@ msgid "nuevo"
 msgstr "new"
 
 #: game/componentes/carrera (fase 3)
-msgid "tu cargo de %s"
+msgid "la %s"
 msgstr "your post as %s"
 
 #: game/componentes/carrera (fase 3)
@@ -15934,8 +15934,8 @@ msgstr "The field «jugador.%s» %s."
 msgid "Jugar como otra figura de la época (%d)"
 msgstr "Play as another figure of the era (%d)"
 
-msgid "Un candidato, ministro, parlamentario, alcalde o dirigente de ese tiempo, desde la campaña."
-msgstr "A candidate, minister, legislator, mayor or party leader of that time, from the campaign."
+msgid "Alguien de ese tiempo con candidatura, ministerio, escaño, alcaldía o cargo en su partido, desde la campaña."
+msgstr "Someone of that time with a candidacy, a ministry, a seat, a mayoralty or a party post, from the campaign."
 
 msgid "Jugar como…"
 msgstr "Play as…"
@@ -18241,13 +18241,13 @@ msgid "Gobierno sin huella"
 msgstr "Forgettable government"
 
 msgid "Estadista"
-msgstr "Statesman"
+msgstr "Statesperson"
 
 msgid "Figura nacional"
 msgstr "National figure"
 
-msgid "Ex Presidente"
-msgstr "Former President"
+msgid "Huella presidencial"
+msgstr "Presidential mark"
 
 msgid "Ex gobernante"
 msgstr "Former ruler"
@@ -18324,13 +18324,13 @@ msgstr "Your party is united"
 msgid "Tus acciones que salieron mal en la oposición"
 msgstr "Your moves that went wrong in opposition"
 
-msgid "Vas cómodo: la militancia te prefiere."
+msgid "Vas con ventaja: la militancia te prefiere."
 msgstr "You're comfortably ahead: the members prefer you."
 
 msgid "Vas en riesgo de perder la candidatura."
 msgstr "You're at risk of losing the nomination."
 
-msgid "Vas peleado: cualquier tropiezo te puede costar la candidatura."
+msgid "La interna va reñida: cualquier tropiezo te puede costar la candidatura."
 msgstr "It's a close race: any slip could cost you the nomination."
 
 msgid "Alianza"
@@ -19361,6 +19361,12 @@ msgstr "decision with money"
 msgid "decisiones con plata"
 msgstr "decisions with money"
 
+msgid "inaugurada"
+msgstr "opened"
+
+msgid "inauguradas"
+msgstr "opened"
+
 msgid "obras inauguradas"
 msgstr "works opened"
 
@@ -20374,8 +20380,8 @@ msgstr "NO"
 msgid "Apoyar a un sucesor"
 msgstr "Back a successor"
 
-msgid "Bajar a la campaña"
-msgstr "Join the campaign"
+msgid "Darle tu respaldo en público"
+msgstr "Back them publicly"
 
 msgid "Colaborar"
 msgstr "Cooperate"
@@ -20410,8 +20416,8 @@ msgstr "You gain respect and lose influence."
 msgid "La investigación pide una respuesta: ¿colaboras o te defiendes?"
 msgstr "The investigation wants an answer: do you cooperate or fight back?"
 
-msgid "Llega la campaña de tu sucesor: ¿bajas a la cancha?"
-msgstr "Your successor's campaign is here: do you step in?"
+msgid "Tu delfín busca la candidatura de tu sector a la próxima presidencial: ¿le das tu respaldo en público?"
+msgstr "Your protégé wants to be your side's candidate for the next presidential race: do you back them publicly?"
 
 msgid "Llevas %d de %d trimestres para cerrar este camino."
 msgstr "You have %d of %d quarters toward closing this path."
@@ -20440,8 +20446,8 @@ msgstr "It can go well or end in criminal charges: the more pressure, the worse.
 msgid "Quedarte en silencio"
 msgstr "Stay silent"
 
-msgid "Sumas influencia acompañando a quien quieres que te suceda."
-msgstr "You gain influence standing beside the person you want to succeed you."
+msgid "Sumas influencia acompañando a quien quieres que siga tu proyecto."
+msgstr "You gain influence standing beside the person you want to carry on your project."
 
 msgid "Te falta influencia."
 msgstr "You need more influence."
@@ -20452,17 +20458,17 @@ msgstr "You need more reputation."
 msgid "Te reúnes con abogados y das explicaciones: baja la presión judicial."
 msgstr "You meet with lawyers and give explanations: legal pressure goes down."
 
-msgid "Tu paso como expresidente suma %s puntos de aprobación a tu próxima campaña."
-msgstr "Your time as former president adds %s approval points to your next campaign."
+msgid "Tu paso por La Moneda suma %s puntos de aprobación a tu próxima campaña."
+msgstr "Your time at La Moneda adds %s approval points to your next campaign."
 
-msgid "Tu paso como expresidente resta %s puntos de aprobación a tu próxima campaña."
-msgstr "Your time as former president takes %s approval points from your next campaign."
+msgid "Tu paso por La Moneda resta %s puntos de aprobación a tu próxima campaña."
+msgstr "Your time at La Moneda takes %s approval points from your next campaign."
 
-msgid "Tu paso como expresidente no mueve el legado de tu próxima campaña."
-msgstr "Your time as former president does not change the legacy of your next campaign."
+msgid "Tu paso por La Moneda no mueve el legado de tu próxima campaña."
+msgstr "Your time at La Moneda does not change the legacy of your next campaign."
 
-msgid "Tu reputación se presta: si ganan, sumas mucho; si pierden, cae contigo."
-msgstr "You lend your reputation: if they win, you gain a lot; if they lose, it falls with you."
+msgid "Tu reputación se presta: si tu sector se inclina por tu delfín, sumas mucho; si no, cae contigo."
+msgstr "You lend your reputation: if your side leans toward your protégé, you gain a lot; if not, it falls with you."
 
 msgid "Tus memorias están listas: ¿cómo las publicas?"
 msgstr "Your memoirs are ready: how do you publish them?"
@@ -20573,11 +20579,11 @@ msgstr "Watch from outside"
 msgid "Esa versión de la reforma no existe: elige una sola reelección o sin límite."
 msgstr "That version of the reform does not exist: choose a single re-election or no limit."
 
-msgid "Terminaste tu mandato: recibes la dieta de expresidente. Se suspende si asumes un cargo pagado con fondos públicos, salvo la docencia."
-msgstr "You completed your term: you receive the former president's allowance. It is suspended if you take a publicly paid post, except teaching."
+msgid "Terminaste tu mandato: recibes la dieta vitalicia. Se suspende si asumes un cargo pagado con fondos públicos, salvo la docencia."
+msgstr "You completed your term: you receive the lifetime allowance. It is suspended if you take a publicly paid post, except teaching."
 
-msgid "Tu gobierno no llegó al final: no hay dieta de expresidente y la gente lo recuerda."
-msgstr "Your government did not last its term: there is no former president's allowance, and people remember."
+msgid "Tu gobierno no llegó al final: no hay dieta vitalicia y la gente lo recuerda."
+msgstr "Your government did not last its term: there is no lifetime allowance, and people remember."
 
 msgid "DESPUÉS DE LA MONEDA"
 msgstr "AFTER LA MONEDA"
@@ -20625,8 +20631,8 @@ msgstr "End this game here."
 msgid "Congreso o La Moneda: inscripción %s."
 msgstr "Congress or La Moneda: registration %s."
 
-msgid "Expresidente de la República"
-msgstr "Former President of the Republic"
+msgid "Un retrato en La Moneda"
+msgstr "A portrait at La Moneda"
 
 msgid "Gobierna el otro sector: %s."
 msgstr "The other side governs: %s."
@@ -20640,17 +20646,17 @@ msgstr "Ministries and senior civil service posts: from now on, if they call you
 msgid "Municipales y regionales: inscripción %s."
 msgstr "Municipal and regional: registration %s."
 
-msgid "Presidente por un tiempo"
-msgstr "President for a while"
+msgid "Un tiempo en La Moneda"
+msgstr "A time at La Moneda"
 
-msgid "Recibes la dieta de expresidente: %s por semestre. Se suspende si asumes un cargo pagado con fondos públicos, salvo la docencia."
-msgstr "You receive the former president's allowance: %s per semester. It is suspended if you take a publicly paid post, except teaching."
+msgid "Recibes la dieta vitalicia: %s por semestre. Se suspende si asumes un cargo pagado con fondos públicos, salvo la docencia."
+msgstr "You receive the lifetime allowance: %s per semester. It is suspended if you take a publicly paid post, except teaching."
 
-msgid "Tu dieta de expresidente está suspendida mientras ejerzas un cargo pagado con fondos públicos. La docencia no la suspende."
-msgstr "Your former president's allowance is suspended while you hold a publicly paid post. Teaching does not suspend it."
+msgid "Tu dieta vitalicia está suspendida mientras ejerzas un cargo pagado con fondos públicos. La docencia no la suspende."
+msgstr "Your lifetime allowance is suspended while you hold a publicly paid post. Teaching does not suspend it."
 
-msgid "Tu gobierno no llegó al final: no hay dieta de expresidente."
-msgstr "Your government did not last its term: there is no former president's allowance."
+msgid "Tu gobierno no llegó al final: no hay dieta vitalicia."
+msgstr "Your government did not last its term: there is no lifetime allowance."
 
 msgid "el próximo semestre"
 msgstr "next semester"
@@ -20735,7 +20741,7 @@ msgstr "Yes, cancel the program"
 msgid "En retiro"
 msgstr "Retired"
 
-msgid "En campaña a %s"
+msgid "En campaña por la %s"
 msgstr "Running for %s"
 
 msgid "Estudias %s"
@@ -20807,10 +20813,10 @@ msgstr "Public support"
 msgid "Así vota tu bancada"
 msgstr "How your caucus votes"
 
-msgid "Segunda vuelta a %s"
+msgid "Segunda vuelta por la %s"
 msgstr "Runoff for %s"
 
-msgid "Campaña a %s"
+msgid "Campaña por la %s"
 msgstr "Campaign for %s"
 
 msgid "Resultado de la elección"
@@ -20825,10 +20831,10 @@ msgstr "Summoned to the floor"
 msgid "Camino a La Moneda"
 msgstr "On the way to La Moneda"
 
-msgid "Tus equipos ya ejecutan todas las obras que pueden: ningún ministro abre otra hasta que termine alguna. Juégala tú mismo o espera."
+msgid "Tus equipos ya ejecutan todas las obras que pueden: ningún ministro abre otra hasta que termine alguna. Juégala por tu cuenta o espera."
 msgstr "Your teams are already running every public work they can: no minister will start another until one finishes. Play it yourself or wait."
 
-msgid "Hacienda no da el visto bueno: este encargo dejaría la caja casi vacía. Juégala tú mismo o espera a que la caja se recupere."
+msgid "Hacienda no da el visto bueno: este encargo dejaría la caja casi vacía. Juégala por tu cuenta o espera a que la caja se recupere."
 msgstr "The Finance Ministry won't sign off: this task would leave the treasury almost empty. Play it yourself or wait for the treasury to recover."
 
 msgid "%s: salió a medias."
@@ -20958,8 +20964,8 @@ msgstr "Today, %s"
 msgid "Momento de la red"
 msgstr "Moment of the network"
 
-msgid "Trenes de EFE  ›"
-msgstr "EFE trains  ›"
+msgid "Trenes y ascensores  ›"
+msgstr "Trains and funiculars  ›"
 
 msgid "abierto el primer tramo"
 msgstr "first section open"
@@ -21228,6 +21234,429 @@ msgstr "%s: left it undone."
 msgid "%s: salió mal y terminó en escándalo (baja tu aprobación y tu capital político)."
 msgstr "%s: it went wrong and ended in a scandal (your approval and political capital drop)."
 
+msgid "tu línea %s"
+msgstr "your line %s"
+
+msgid "la Línea %s"
+msgstr "Line %s"
+
+msgid "%s millones"
+msgstr "%s million"
+
+msgid "menos de mil"
+msgstr "under a thousand"
+
+msgid "%s mil"
+msgstr "%s thousand"
+
+msgid "%s de personas"
+msgstr "%s people"
+
+msgid "%s personas"
+msgstr "%s people"
+
+msgid "la punta actual y la estación 1"
+msgstr "the current end and station 1"
+
+msgid "las estaciones %d y %d"
+msgstr "stations %d and %d"
+
+msgid "Sale cara: US$ %s por cada viaje diario. Llévala por zonas con más gente o elige un modo más barato."
+msgstr "Expensive: US$%s per daily trip. Run it where more people live or choose a cheaper type."
+
+msgid "Sirve, pero cada viaje diario cuesta US$ %s: con más gente cerca rinde mejor."
+msgstr "It works, but each daily trip costs US$%s: with more people nearby it does better."
+
+msgid "El %d %% va junto a %s: llévala a una zona sin Metro."
+msgstr "%d%% of it runs next to %s: take it to an area without Metro."
+
+msgid "Entre %s hay solo %s m: separa una o quítala."
+msgstr "Between %s there are only %s m: move one away or remove it."
+
+msgid "Entre %s hay %s km: agrega una al medio."
+msgstr "Between %s there are %s km: add one in the middle."
+
+msgid "La estación %d quedó a %s m de %s: acércala para combinar."
+msgstr "Station %d is %s m from %s: move it closer to connect."
+
+msgid "No combina con ninguna línea: acerca una estación a otra que ya exista."
+msgstr "It connects to no line: move a station next to an existing one."
+
+msgid "Pide %d expropiaciones y los vecinos se opondrán: prueba por avenidas o bajo tierra."
+msgstr "It needs %d expropriations and neighbors will object: try avenues or go underground."
+
+msgid "Elige el tipo, pon las estaciones en el mapa y mira su análisis antes de aprobarla. No hay tope de líneas."
+msgstr "Choose the type, place the stations on the map and check the analysis before you approve it. There is no limit on lines."
+
+msgid "Llevas %s y %d en obras. No hay tope: limitan la caja, el capital y las obras a la vez."
+msgstr "You have %s, %d under construction. There is no cap: cash, capital and works at the same time are the limits."
+
+msgid "Lo que cuesta y lo que da"
+msgstr "What it costs and what it gives"
+
+msgid "US$ %s M"
+msgstr "US$%s M"
+
+msgid "%s km"
+msgstr "%s km"
+
+msgid "Al abrir"
+msgstr "On opening"
+
+msgid "%s aprob."
+msgstr "%s appr."
+
+msgid "Con %d obras de líneas a la vez, esta cuesta %d %% más y tarda %d %% más."
+msgstr "With %d line works at once, this one costs %d%% more and takes %d%% longer."
+
+msgid "Cada línea nueva del periodo entusiasma menos: esta rinde el %d %% de la primera."
+msgstr "Each new line this term excites people less: this one yields %d%% of the first."
+
+msgid "Costo por kilómetro, contra una obra real"
+msgstr "Cost per kilometer, against a real project"
+
+msgid "US$ %s M por km"
+msgstr "US$%s M per km"
+
+msgid "La comparación es con Metro bajo tierra. Que el viaducto cueste cerca de 0,6 de eso es un supuesto del juego."
+msgstr "The comparison is with underground Metro. That a viaduct costs about 0.6 of that is an assumption of the game."
+
+msgid "Gente a distancia de caminar"
+msgstr "People within walking distance"
+
+msgid "Viven cerca de sus estaciones"
+msgstr "Live near its stations"
+
+msgid "Viajes al día que movería"
+msgstr "Trips a day it would carry"
+
+msgid "Por comuna"
+msgstr "By municipality"
+
+msgid "Combinaciones y líneas cercanas"
+msgstr "Connections and nearby lines"
+
+msgid "Ninguna estación queda a menos de 300 m de otra línea."
+msgstr "No station is within 300 m of another line."
+
+msgid "misma estación"
+msgstr "same station"
+
+msgid "%d %%, junto a %s"
+msgstr "%d%%, next to %s"
+
+msgid "Recorrido repetido con otras líneas"
+msgstr "Route shared with other lines"
+
+msgid "Estaciones"
+msgstr "Stations"
+
+msgid "Cantidad"
+msgstr "Number"
+
+msgid "Distancia promedio"
+msgstr "Average distance"
+
+msgid "La más corta y la más larga"
+msgstr "Shortest and longest"
+
+msgid "Para este tipo conviene entre %s y %s m."
+msgstr "For this type, %s to %s m works best."
+
+msgid "Vecinos y terreno"
+msgstr "Neighbors and land"
+
+msgid "Expropiaciones"
+msgstr "Expropriations"
+
+msgid "Rechazo de los vecinos"
+msgstr "Neighbors' rejection"
+
+msgid "Cruces del Mapocho"
+msgstr "Mapocho river crossings"
+
+msgid "De dónde salen las cifras"
+msgstr "Where the figures come from"
+
+msgid "Ponerles nombre (opcional)"
+msgstr "Name them (optional)"
+
+msgid "Línea P%d"
+msgstr "Line P%d"
+
+msgid "Estaciones, en orden"
+msgstr "Stations, in order"
+
+msgid "Viaducto"
+msgstr "Viaduct"
+
+msgid "Tranvía"
+msgstr "Tram"
+
+msgid "Tren"
+msgstr "Train"
+
+msgid "Buses"
+msgstr "Buses"
+
+msgid "Sin tope de líneas"
+msgstr "No limit on lines"
+
+msgid "Llevas %s · %d en obras"
+msgstr "You have %s · %d in progress"
+
+msgid "Traza tu línea"
+msgstr "Draw your line"
+
+msgid "Línea nueva"
+msgstr "New line"
+
+msgid "Ampliar %s"
+msgstr "Extend %s"
+
+msgid "Toca el mapa para poner la primera estación."
+msgstr "Tap the map to place the first station."
+
+msgid "Quitar %d"
+msgstr "Remove %d"
+
+msgid "%s km · %s · US$ %s M · %s"
+msgstr "%s km · %s · US$%s M · %s"
+
+msgid "Aún sin línea"
+msgstr "No line yet"
+
+msgid "Aún sin ampliación"
+msgstr "No extension yet"
+
+msgid "Ver el análisis y aprobar"
+msgstr "See the analysis and approve"
+
+msgid "Toca donde sigue la línea: se une a su punta más cercana, marcada en el mapa."
+msgstr "Tap where the line continues: it joins its nearest end, marked on the map."
+
+msgid "Toca el mapa para poner estaciones. Las zonas más rojas tienen mucha gente sin Metro cerca."
+msgstr "Tap the map to place stations. The reddest areas have many people without Metro nearby."
+
+msgid "Análisis de la línea"
+msgstr "Line analysis"
+
+msgid "Análisis de la ampliación"
+msgstr "Extension analysis"
+
+msgid "Volver al mapa"
+msgstr "Back to map"
+
+msgid "Con dos estaciones ya verás aquí el costo, el plazo, la gente que atiende y una recomendación."
+msgstr "With two stations you will see the cost, the time, the people it serves and a recommendation here."
+
+msgid "Ritmo de la obra"
+msgstr "Pace of the works"
+
+msgid "El rápido tarda %d %% menos, cuesta %d %% más y suma %s de riesgo."
+msgstr "Fast takes %d%% less time, costs %d%% more and adds %s risk."
+
+msgid "Las líneas se construyen gobernando y en el presente: vuelve cuando estés en La Moneda."
+msgstr "Lines are built while governing, in the present: come back when you are in La Moneda."
+
+msgid "Ese trazado no se entiende: borra las estaciones y vuelve a ponerlas."
+msgstr "That route cannot be read: clear the stations and place them again."
+
+msgid "Esa línea aún está en obras: espera a que abra para ampliarla."
+msgstr "That line is still under construction: wait until it opens to extend it."
+
+msgid "Hay dos estaciones a menos de 300 m: deja una o sepáralas."
+msgstr "Two stations are less than 300 m apart: keep one or spread them out."
+
+msgid "Traza tu propia línea"
+msgstr "Draw your own line"
+
+msgid "Abrir el mapa y trazar"
+msgstr "Open the map and draw"
+
+msgid "Líneas que creaste"
+msgstr "Lines you created"
+
+msgid "Traza tu propia línea  ›"
+msgstr "Draw your own line  ›"
+
+msgid " (abre en %s)"
+msgstr " (opens in %s)"
+
+msgid "Buena línea: acerca el transporte a %s que no lo tenían cerca."
+msgstr "Good line: it brings transit close to %s who had none nearby."
+
+msgid "Solo el %d %% de la gente cercana no tenía estación: llévala por las zonas más rojas del mapa."
+msgstr "Only %d%% of the people nearby had no station: run it through the reddest areas on the map."
+
+msgid "La línea se devuelve en la estación %d: ponlas en orden, siempre hacia adelante."
+msgstr "The line doubles back at station %d: place them in order, always moving forward."
+
+msgid "El primer tramo abriría hacia %s%s; completa, hacia %s, después de tu mandato."
+msgstr "The first section would open around %s%s; the full line, around %s, after your term."
+
+msgid " (también después)"
+msgstr " (also after)"
+
+msgid "El primer tramo abriría hacia %s y completa hacia %s, en tu mandato."
+msgstr "The first section would open around %s and the full line around %s, within your term."
+
+msgid "Abriría hacia %s, en tu mandato."
+msgstr "It would open around %s, within your term."
+
+msgid "Abriría hacia %s, después de tu mandato."
+msgstr "It would open around %s, after your term."
+
+msgid "Ampliación de %s aprobada: abre en unas %s."
+msgstr "Extension of %s approved: it opens in about %s."
+
+msgid "Línea %s aprobada: abre en unas %s."
+msgstr "Line %s approved: it opens in about %s."
+
+msgid "La aprobación es la del país; en la Región Metropolitana sube %s."
+msgstr "Approval is nationwide; in the Metropolitan Region it rises by %s."
+
+msgid "El %d %% llega con el primer tramo."
+msgstr "%d%% of it comes with the first section."
+
+msgid "Costo por kilómetro, contra un proyecto real"
+msgstr "Cost per kilometer, against a real project"
+
+msgid "Ese tranvía se presupuestó, pero no se ha construido: el costo real puede ser otro."
+msgstr "That tram was budgeted but never built: the real cost could differ."
+
+msgid "Sin estación cerca, ni hoy ni en obras"
+msgstr "No station nearby, open or under construction"
+
+msgid "y %s más."
+msgstr "and %s more."
+
+msgid "Tramos que cortan derecho, sin calle"
+msgstr "Sections that cut straight, off the streets"
+
+msgid "%s: US$ %s M en %s km"
+msgstr "%s: US$ %s M over %s km"
+
+msgid "Con fuente: el costo del Metro bajo tierra (%s), la gente por comuna (Censo 2024) y los límites de comunas (Biblioteca del Congreso). El mapa y las calles son de OpenStreetMap."
+msgstr "Sourced: the cost of underground Metro (%s), the people in each municipality (2024 Census) and the municipal boundaries (Library of Congress of Chile). The map and streets are from OpenStreetMap."
+
+msgid "El costo del viaducto es un supuesto del juego."
+msgstr "The viaduct cost is a game assumption."
+
+msgid "Con fuente: el costo total por km (%s), la gente por comuna (Censo 2024) y los límites de comunas (Biblioteca del Congreso). El mapa y las calles son de OpenStreetMap."
+msgstr "Sourced: the total cost per km (%s), the people in each municipality (2024 Census) and the municipal boundaries (Library of Congress of Chile). The map and streets are from OpenStreetMap."
+
+msgid "Supuestos del juego: cuánto de ese costo es por estación, combinación o cruce del río, y los recargos por obras a la vez; cómo se reparte la gente dentro de cada comuna, cuánto camina y cuánto viaja (ajustado a los 640 millones de viajes del Metro en 2024); las expropiaciones, el plazo y los efectos en tu gobierno."
+msgstr "Game assumptions: how much of that cost is per station, connection or river crossing, and the surcharges for simultaneous works; how people are spread within each municipality, how far they walk and how much they travel (adjusted to the Metro's 640 million trips in 2024); expropriations, construction time and the effects on your government."
+
+msgid "Borrar todo"
+msgstr "Clear all"
+
+msgid "Ver zonas"
+msgstr "Show areas"
+
+msgid "Aquí sigue el trazado que dejaste a medias."
+msgstr "Here is the route you left unfinished."
+
+msgid "Muy corta para este tipo: una línea nueva tiene al menos %d km."
+msgstr "Too short for this type: a new line is at least %d km long."
+
+msgid "Es casi el mismo recorrido de %s: llévala por otra zona o amplía la que ya existe."
+msgstr "It is almost the same route as %s: run it elsewhere or extend the existing one."
+
+msgid "Aprobarla pide %d de capital político y no te alcanza: júntalo o baja las expropiaciones."
+msgstr "Approving it takes %d political capital and you don't have enough: build it up or cut expropriations."
+
+msgid "Toca donde va la siguiente estación. El recorrido va por las calles mayores y, donde no las hay, corta derecho."
+msgstr "Tap where the next station goes. The route follows the main streets and cuts straight where there are none."
+
+msgid "Una línea lleva hasta %d estaciones: apruébala y sigue con una ampliación."
+msgstr "A line takes up to %d stations: approve it and continue with an extension."
+
+msgid "Ahí queda a menos de %d m de otra estación. Acerca el mapa con dos dedos o toca más lejos."
+msgstr "That is less than %d m from another station. Zoom in with two fingers or tap farther away."
+
+msgid "La ampliación de %s ya lleva pasajeros"
+msgstr "The extension of %s is now carrying passengers"
+
+msgid "Una línea nueva lleva al menos tres estaciones: toca el mapa donde va la siguiente."
+msgstr "A new line has at least three stations: tap the map where the next one goes."
+
+msgid "No te quedan movimientos para aprobarla esta semana: termina la semana y vuelve, tu trazado te espera aquí."
+msgstr "You have no moves left to approve it this week: end the week and come back, your route will be waiting here."
+
+msgid "No te alcanza el capital político para aprobarla: baja las expropiaciones o termina la semana y junta más."
+msgstr "You don't have enough political capital to approve it: cut expropriations or end the week and build up more."
+
+msgid "Es muy corta para su tipo: sigue poniendo estaciones para alargarla."
+msgstr "It is too short for its type: keep adding stations to make it longer."
+
+msgid "Es casi el mismo recorrido de una línea que ya existe: elige otra zona o amplía esa línea."
+msgstr "It is almost the same route as an existing line: choose another area or extend that line."
+
+msgid "mil"
+msgstr "a thousand"
+
+msgid "%s (%d %%)"
+msgstr "%s (%d%%)"
+
+msgid "%d %%"
+msgstr "%d%%"
+
+msgid "%s m y %s m"
+msgstr "%s m and %s m"
+
+msgid "abiertas %s"
+msgstr "open %s"
+
+msgid "en obras %s"
+msgstr "under construction %s"
+
+msgid "La estación %d queda en un cerro, lejos de toda calle: ponla en otra parte o cambia a Metro."
+msgstr "Station %d sits on a hill, away from any street: place it somewhere else or switch to Metro."
+
+msgid "Cruza %s m de cerro por arriba: rodéalo o cambia a Metro, que pasa por debajo."
+msgstr "It crosses %s m of hillside on the surface: go around it or switch to Metro, which runs underneath."
+
+msgid "Cruza un cerro por arriba: rodéalo o usa Metro, que pasa por debajo."
+msgstr "It crosses a hill on the surface: go around it or use Metro, which runs underneath."
+
+msgid "otras líneas, sobre todo %s"
+msgstr "other lines, mainly %s"
+
+msgid "a %d m"
+msgstr "%d m away"
+
+msgid "Avance: %d %%"
+msgstr "Progress: %d%%"
+
+msgid "cierra el 18 de agosto"
+msgstr "closes August 18"
+
+msgid "cierra al terminar la semana %d"
+msgstr "closes at the end of week %d"
+
+msgid "Tu partido dejó inscritas listas completas; puedes cambiarlas hasta que cierre la inscripción, al terminar la semana %d de %d de la etapa previa."
+msgstr "Your party left full lists registered; you can change them until registration closes, at the end of week %d of %d of the pre-campaign stage."
+
+msgid "bancada"
+msgstr "caucus"
+
+msgid "bancadas"
+msgstr "caucuses"
+
+msgid "congelado"
+msgstr "frozen"
+
+msgid "congelados"
+msgstr "frozen"
+
+msgid "municipio"
+msgstr "municipality"
+
+msgid "municipios"
+msgstr "municipalities"
+
 msgid "Suroriente"
 msgstr "Suroriente"
 
@@ -21396,6 +21825,141 @@ msgstr "That setback is already settled: construction is on schedule."
 msgid "La obra está detenida por un imprevisto: resuélvelo o espera a que se retome para acelerarla."
 msgstr "Construction is stopped by a setback: settle it, or wait until it resumes to speed it up."
 
+msgid "CARPETA DE CANDIDATURA"
+msgstr "BID DOSSIER"
+
+msgid "¿Qué juegos quieres traer?"
+msgstr "Which games do you want to bring?"
+
+msgid "Lo decide una comisión internacional en unas semanas. Si ganas, hay que pagar las obras; parte vuelve en impuestos, pero no se paga sola."
+msgstr "An international committee decides in a few weeks. If you win, the works have to be paid for; part comes back in taxes, but it doesn't pay for itself."
+
+msgid "Presentar la candidatura"
+msgstr "Submit the bid"
+
+msgid "Tipo de sede"
+msgstr "Type of games"
+
+msgid "Costo estimado para la caja: %s puntos, más lo que se pase del presupuesto. Cuesta ahora %s de capital político. Ganar es %s."
+msgstr "Estimated cost to the treasury: %s points, plus whatever goes over budget. It costs %s political capital now. Winning is %s."
+
+msgid "Te falta capital político para postular."
+msgstr "You don't have enough political capital to bid."
+
+msgid "muy probable"
+msgstr "very likely"
+
+msgid "probable"
+msgstr "likely"
+
+msgid "casi imposible"
+msgstr "almost impossible"
+
+msgid "más votos"
+msgstr "more votes"
+
+msgid "menos votos"
+msgstr "fewer votes"
+
+msgid "cuesta %d %% más"
+msgstr "costs %d%% more"
+
+msgid "cuesta %d %% menos"
+msgstr "costs %d%% less"
+
+msgid "más riesgo de atrasos y sobrecostos"
+msgstr "more risk of delays and overruns"
+
+msgid "después suma %s viviendas"
+msgstr "adds %s homes afterwards"
+
+msgid "gusta en regiones"
+msgstr "popular in the regions"
+
+msgid "molesta a la gente"
+msgstr "upsets people"
+
+msgid "cuesta capital negociarlo"
+msgstr "costs capital to negotiate"
+
+msgid "Sin cambios: la opción de siempre."
+msgstr "No change: the usual option."
+
+msgid "Ser sede"
+msgstr "Hosting games"
+
+msgid "Postular a ser sede"
+msgstr "Bid to host games"
+
+msgid "Postulaste a la sede %s. La comisión decide en %s."
+msgstr "You bid to host %s. The committee decides in %s."
+
+msgid "Chile es sede %s."
+msgstr "Chile is hosting %s."
+
+msgid "En un gobierno de época no se postula a ser sede."
+msgstr "In a historical government you can't bid to host games."
+
+msgid "Ya hay una candidatura en marcha."
+msgstr "A bid is already under way."
+
+msgid "Ya ganaste una sede en este gobierno: una por mandato."
+msgstr "You already won a hosting bid in this government: one per term."
+
+msgid "Ya no alcanza: la comisión decidiría después de que termine tu mandato."
+msgstr "There's no time left: the committee would decide after your term ends."
+
+msgid "Estos juegos no alcanzan a abrir antes de que termine tu mandato."
+msgstr "These games wouldn't open before your term ends."
+
+msgid "No se pudo presentar la candidatura ahora. Cierra la carpeta y revisa el estado de la sede."
+msgstr "The bid couldn't be presented now. Close the dossier and check the hosting status."
+
+msgid "A ser sede se postula desde el gobierno: vuelve cuando estés en La Moneda."
+msgstr "Bids to host games are made from government: come back when you're in La Moneda."
+
+msgid "En un gobierno de época no se postula a ser sede: juégala en un gobierno de hoy."
+msgstr "In a historical government you can't bid to host games: play it in a present-day government."
+
+msgid "Ya ganaste una sede en este gobierno: la próxima toca al siguiente mandato."
+msgstr "You already won a hosting bid in this government: the next one is for the following term."
+
+msgid "Ya hay una candidatura en marcha: espera el resultado de la comisión."
+msgstr "A bid is already under way: wait for the committee's decision."
+
+msgid "Hace poco postulaste: espera el plazo para volver a presentar una carpeta."
+msgstr "You bid recently: wait out the period before presenting another dossier."
+
+msgid "Estos juegos no alcanzan a abrir antes de que termine tu mandato: elige otros más cortos o déjalo al siguiente gobierno."
+msgstr "These games wouldn't open before your term ends: choose shorter ones or leave it to the next government."
+
+msgid "La carpeta tiene opciones que no existen: elige una opción por pregunta."
+msgstr "The dossier has options that don't exist: choose one option per question."
+
+msgid "Te falta capital político para postular: junta más y vuelve a intentarlo."
+msgstr "You don't have enough political capital to bid: build up more and try again."
+
+msgid "Puedes volver a postular en %s."
+msgstr "You can bid again in %s."
+
+msgid "Se postula desde el gobierno."
+msgstr "Bids are made from government."
+
+msgid "Puedes postular a traer unos juegos: eliges cuáles y armas la carpeta."
+msgstr "You can bid to bring some games: choose which and put the dossier together."
+
+msgid "Postulaste a ser sede: %s"
+msgstr "You bid to host: %s"
+
+msgid "Ganaste la sede %s."
+msgstr "You won the right to host %s."
+
+msgid "Postulaste a la sede %s y ganó otro país."
+msgstr "You bid to host %s and another country won."
+
+msgid "Ganaste la sede %s; la inaugura otro gobierno."
+msgstr "You won the right to host %s; another government opens them."
+
 msgid "adelantada a %s"
 msgstr "brought forward to %s"
 
@@ -21405,8 +21969,656 @@ msgstr "%s will open on %s."
 msgid "%s · abre el %s"
 msgstr "%s · opens on %s"
 
+#: game/frases_sim.gd:15
+msgid "Gana el Sí: %s"
+msgstr "Yes wins: %s"
+
+#: game/frases_sim.gd:16
+msgid "Gana el No: %s"
+msgstr "No wins: %s"
+
+#: game/frases_sim.gd:17
+msgid "%s: el Sí obtiene %s %%. %s"
+msgstr "%s: Yes gets %s %%. %s"
+
+#: game/frases_sim.gd:18
+msgid "Plebiscito: el Sí marca %s %% en las encuestas"
+msgstr "Plebiscite: Yes is at %s %% in the polls"
+
+#: game/frases_sim.gd:19
+msgid "Faltan %d semanas para votar %s. Puedes hacer una acción de campaña por semana en el Congreso."
+msgstr "%d weeks left until the vote on %s. You can take one campaign action per week in Congress."
+
+#: game/frases_sim.gd:20
+msgid "La caja fiscal tiene %s puntos y esta acción pide %s."
+msgstr "The treasury has %s points and this action needs %s."
+
+#: game/frases_sim.gd:21
+msgid "La caja fiscal tiene %s puntos y esta acción pide %s. Te propongo una versión viable: el %d %% de la carta, lo que la caja alcanza a pagar."
+msgstr "The treasury has %s points and this action needs %s. I propose a viable version: %d %% of the card, what the treasury can pay for."
+
+#: game/frases_sim.gd:22
+msgid "Ganaste la elección con %s %% de apoyo."
+msgstr "You won the election with %s %% support."
+
+#: game/frases_sim.gd:23
+msgid "Pasaste a segunda vuelta con %s %%."
+msgstr "You went to the runoff with %s %%."
+
+#: game/frases_sim.gd:24
+msgid "Perdiste la elección con %s %% de apoyo."
+msgstr "You lost the election with %s %% support."
+
+#: game/frases_sim.gd:25
+msgid "Se inauguró: %s."
+msgstr "Inaugurated: %s."
+
+#: game/frases_sim.gd:29
+msgid "Se promulga como reforma constitucional."
+msgstr "It is enacted as a constitutional reform."
+
+#: game/frases_sim.gd:30
+msgid "La ley vuelve al Congreso con el impulso de las urnas."
+msgstr "The bill goes back to Congress with the momentum of the ballot box."
+
+#: game/frases_sim.gd:31
+msgid "La medida se retira y tu capital político lo resiente."
+msgstr "The measure is withdrawn and your political capital suffers."
+
+#: game/frases_sim.gd:32
+msgid "Juega antes cartas sin costo fiscal o que recauden, o espera a que la caja se recupere."
+msgstr "First play cards with no fiscal cost or that raise revenue, or wait for the treasury to recover."
+
+#: game/frases_sim.gd:33
+msgid "Primera ley aprobada en el Congreso."
+msgstr "First law passed in Congress."
+
+#: game/frases_sim.gd:34
+msgid "Un partido aliado rompió con tu gobierno."
+msgstr "An allied party broke with your government."
+
+#: game/frases_sim.gd:35
+msgid "Escándalo ministerial."
+msgstr "Ministerial scandal."
+
+#: game/frases_sim.gd:36
+msgid "Cumpliste una meta interna."
+msgstr "You met an internal goal."
+
+#: game/frases_sim.gd:22
+msgid "Faltan 1 semanas para votar %s. Puedes hacer una acción de campaña por semana en el Congreso."
+msgstr "1 week left until the vote on %s. You can take one campaign action per week in Congress."
+
+#: game/frases_sim.gd:44
+msgid "La meta pide %s y la capacidad actual es ~%s. Te ofrezco construirla por tramos: el primero cubre el %d %%."
+msgstr "The goal calls for %s and current capacity is ~%s. I offer to build it in stretches: the first one covers %d %%."
+
+#: game/frases_sim.gd:45
+msgid "La meta pide %s y la capacidad actual es ~%s. Te propongo una versión viable (%d %% de la meta)."
+msgstr "The goal calls for %s and current capacity is ~%s. I propose a viable version (%d %% of the goal)."
+
+#: game/frases_sim.gd:49
+msgid "%d mil %s"
+msgstr "%d thousand %s"
+
+#: game/frases_sim.gd:51
+msgid "viviendas/año"
+msgstr "homes/year"
+
+#: game/frases_sim.gd:40
+msgid "Espera a tener más capital político y cohesión: el apoyo del Congreso sube con ambos."
+msgstr "Wait until you have more political capital and cohesion: support in Congress rises with both."
+
+#: game/frases_sim.gd:54
+msgid "Prueba con urgencia %s (%d %% de aprobación estimada)."
+msgstr "Try urgency: %s (%d %% estimated approval)."
+
+#: game/frases_sim.gd:43
+msgid "Consecuencia: «%s»"
+msgstr "Consequence: “%s”"
+
+#: game/frases_sim.gd:55
+msgid "Consecuencia de tu decisión"
+msgstr "Consequence of your decision"
+
+#: game/frases_sim.gd:40
+msgid "%s rompe con tu gobierno"
+msgstr "%s breaks with your government"
+
+#: game/frases_sim.gd:40
+msgid "%s amenaza con irse"
+msgstr "%s threatens to leave"
+
+#: game/frases_sim.gd:40
+msgid "Cumpliste la obra prometida a %s"
+msgstr "You delivered the project promised to %s"
+
+#: game/frases_sim.gd:40
+msgid "%s recuerda una promesa rota"
+msgstr "%s remembers a broken promise"
+
+#: game/frases_sim.gd:30
+msgid "%s deja tu coalición: pierdes sus votos en el Congreso y su rencor pesará en las votaciones. Podrás reconciliarte más adelante en la Coalición."
+msgstr "%s leaves your coalition: you lose its votes in Congress and its resentment will weigh on future votes. You can reconcile later in Coalition."
+
+#: game/frases_sim.gd:31
+msgid "%s te da %d semanas para responder en la Coalición: ceder, negociar o no ceder. Si no se calman, se van."
+msgstr "%s gives you %d weeks to respond in Coalition: concede, negotiate or refuse. If they are not appeased, they leave."
+
+#: game/frases_sim.gd:32
+msgid "%s te da 1 semanas para responder en la Coalición: ceder, negociar o no ceder. Si no se calman, se van."
+msgstr "%s gives you 1 week to respond in Coalition: concede, negotiate or refuse. If they are not appeased, they leave."
+
+#: game/frases_sim.gd:33
+msgid "La obra en %s partió y la bancada lo agradece."
+msgstr "The project in %s got under way and the caucus is grateful."
+
+#: game/frases_sim.gd:34
+msgid "La caja no alcanzó para la obra en %s. La bancada no lo olvidará en la próxima votación."
+msgstr "The treasury could not cover the project in %s. The caucus will not forget it in the next vote."
+
+#: game/frases_sim.gd:35
+msgid "Cumplió con %s. Así se puede conversar."
+msgstr "You delivered for %s. That is how we can work together."
+
+#: game/frases_sim.gd:36
+msgid "Nos prometió una obra en %s y no cumplió. Lo vamos a recordar."
+msgstr "You promised us a project in %s and did not deliver. We will remember it."
+
+#: game/frases_sim.gd:56
+msgid "Nos vamos. Nadie nos escuchó en este gobierno."
+msgstr "We are leaving. Nobody listened to us in this government."
+
+#: game/frases_sim.gd:57
+msgid "El gobierno se aleja de lo que prometimos juntos. Así no podemos seguir."
+msgstr "The government is drifting away from what we promised together. We cannot go on like this."
+
+#: game/frases_sim.gd:58
+msgid "Le pedimos cargos en el gabinete y en las regiones y no llegan. Esto tiene plazo."
+msgstr "We asked you for posts in the cabinet and the regions and they have not come. This has a deadline."
+
+#: game/frases_sim.gd:59
+msgid "Nuestra gente está molesta. Si no hay gestos, nos vamos."
+msgstr "Our people are upset. If there are no gestures, we are leaving."
 msgid "con su primer tramo abierto"
 msgstr "first section open"
+
+msgid "Rehacer"
+msgstr "Redo"
+
+msgid "Ver dónde falta Metro"
+msgstr "Show where Metro is missing"
+
+msgid "Cómo se traza una línea"
+msgstr "How to draw a line"
+
+msgid "Quitar la estación %d"
+msgstr "Remove station %d"
+
+msgid "%s km · %s · %d min de punta a punta"
+msgstr "%s km · %s · %d min end to end"
+
+msgid "en tu mandato"
+msgstr "in your term"
+
+msgid "ya sin ti"
+msgstr "after you leave"
+
+msgid "primer tramo %s"
+msgstr "first section %s"
+
+msgid "baja %s la caja"
+msgstr "treasury drops %s"
+
+msgid "SIRVE A"
+msgstr "SERVES"
+
+msgid "sin Metro cerca hoy"
+msgstr "with no Metro nearby today"
+
+msgid "Combina con"
+msgstr "Connects with"
+
+msgid "No combina con ninguna línea"
+msgstr "Connects with no line"
+
+msgid "Va bajo tierra: casi no bota casas y pasa por debajo de los cerros. Es el más caro y el que más demora."
+msgstr "It runs underground: it knocks down almost no homes and passes under the hills. The most expensive and the slowest to build."
+
+msgid "El mismo tren, pero en altura. Cuesta casi la mitad y pide casas por donde pasa."
+msgstr "The same train, but elevated. About half the cost, but it takes homes along its way."
+
+msgid "Va por la calle, dobla cerrado y para seguido. Es barato y lento."
+msgstr "It runs on the street, turns tightly and stops often. Cheap and slow."
+
+msgid "Rápido y para ir lejos. Necesita curvas amplias y estaciones separadas."
+msgstr "Fast, for long trips. It needs wide curves and stations far apart."
+
+msgid "El más barato y el primero en abrir. Caben menos y no llega tan rápido."
+msgstr "The cheapest and the first to open. It carries fewer people and is not as fast."
+
+msgid "Rinde más por lo que cuesta: la nota queda en %s."
+msgstr "Better value for its cost: the grade goes to %s."
+
+msgid "Ya no corre pegada a otra línea: la nota queda en %s."
+msgstr "It no longer runs right beside another line: the grade goes to %s."
+
+msgid "Pide menos casas: la nota queda en %s."
+msgstr "It takes fewer homes: the grade goes to %s."
+
+msgid "La línea ya no se devuelve: la nota queda en %s."
+msgstr "The line no longer doubles back: the grade goes to %s."
+
+msgid "Las estaciones quedan mejor separadas: la nota queda en %s."
+msgstr "The stations are better spaced: the grade goes to %s."
+
+msgid "Combina mejor: la nota queda en %s."
+msgstr "Better connections: the grade goes to %s."
+
+msgid "Ya no dobla tan cerrado: la nota queda en %s."
+msgstr "It no longer turns so tightly: the grade goes to %s."
+
+msgid "Llega a más gente sin Metro: la nota queda en %s."
+msgstr "It reaches more people without Metro: the grade goes to %s."
+
+msgid "Ya no cruza el cerro: la nota queda en %s."
+msgstr "It no longer crosses the hill: the grade goes to %s."
+
+msgid "En conjunto queda mejor: la nota queda en %s."
+msgstr "Better overall: the grade goes to %s."
+
+msgid "al norte"
+msgstr "north"
+
+msgid "al nororiente"
+msgstr "northeast"
+
+msgid "al oriente"
+msgstr "east"
+
+msgid "al suroriente"
+msgstr "southeast"
+
+msgid "al sur"
+msgstr "south"
+
+msgid "al surponiente"
+msgstr "southwest"
+
+msgid "al poniente"
+msgstr "west"
+
+msgid "al norponiente"
+msgstr "northwest"
+
+msgid "%s mil pers./h"
+msgstr "%sk people/h"
+
+msgid "Ampliar una mía"
+msgstr "Extend one of mine"
+
+msgid "%s viajes/día"
+msgstr "%s trips/day"
+
+msgid "%s viajes"
+msgstr "%s trips"
+
+msgid "Combina en %s"
+msgstr "Connect at %s"
+
+msgid "Corre la estación %d"
+msgstr "Move station %d"
+
+msgid "Agrega una estación"
+msgstr "Add a station"
+
+msgid "Quita la estación %d"
+msgstr "Remove station %d"
+
+msgid "Ordena las estaciones"
+msgstr "Reorder the stations"
+
+msgid "Hazla en %s"
+msgstr "Build it as %s"
+
+msgid "Vuelve al ritmo normal"
+msgstr "Back to normal pace"
+
+msgid "Corre la estación %d a %s y combina con %s."
+msgstr "Move station %d to %s and it connects with %s."
+
+msgid "Para en %s, por donde ya pasas, y combina con %s."
+msgstr "Stop at %s, which you already pass, and it connects with %s."
+
+msgid "La nota queda en %s."
+msgstr "The grade goes to %s."
+
+msgid "La corre unos %d m %s."
+msgstr "Moves it about %d m %s."
+
+msgid "Entre la %d y la %d hay un hueco muy largo."
+msgstr "There is a very long gap between %d and %d."
+
+msgid "Entre la punta y la 1 hay un hueco muy largo."
+msgstr "There is a very long gap between the end and station 1."
+
+msgid "Las mismas estaciones, en otro orden."
+msgstr "The same stations, in another order."
+
+msgid "El mismo recorrido, por US$ %s millones."
+msgstr "The same route, for US$ %s million."
+
+msgid "Con esto ya se puede aprobar."
+msgstr "With this, it can be approved."
+
+msgid "A qué ritmo se construye"
+msgstr "How fast to build"
+
+msgid "Una obra lenta la inaugura otro. Una apurada sale cara."
+msgstr "Someone else opens a slow project. A rushed one is expensive."
+
+msgid "Sin apuro"
+msgstr "No rush"
+
+msgid "Un turno al día. Cuesta lo justo y falla menos."
+msgstr "One shift a day. It costs what it should and fails less."
+
+msgid "Tres turnos, también de noche. Más caro y con más riesgo."
+msgstr "Three shifts, nights too. More expensive and riskier."
+
+msgid "%d cuotas de %s"
+msgstr "%d payments of %s"
+
+msgid "Caja hoy %s"
+msgstr "Treasury today %s"
+
+msgid "%s casas"
+msgstr "%s homes"
+
+msgid "Caben %s %%"
+msgstr "Capacity %s %%"
+
+msgid "Riesgo %s"
+msgstr "Risk %s"
+
+msgid "Ponle nombre"
+msgstr "Name it"
+
+msgid "Tu proyecto"
+msgstr "Your project"
+
+msgid "Por qué esa nota"
+msgstr "Why that grade"
+
+msgid "Volver a la carta"
+msgstr "Back to the card"
+
+msgid "Ponerle nombre"
+msgstr "Name it"
+
+msgid "Aprobar · %s"
+msgstr "Approve · %s"
+
+msgid " y %d de capital"
+msgstr " and %d capital"
+
+msgid "El análisis"
+msgstr "The analysis"
+
+msgid "La anterior"
+msgstr "Previous"
+
+msgid "La que sigue"
+msgstr "Next"
+
+msgid "LA LÍNEA"
+msgstr "THE LINE"
+
+msgid "ESTACIÓN %d DE %d"
+msgstr "STATION %d OF %d"
+
+msgid "con su primer tramo abierto: %s"
+msgstr "with the first section open: %s"
+
+msgid "DECISIÓN %d DE %d"
+msgstr "DECISION %d OF %d"
+
+msgid "Elegir esta"
+msgstr "Choose this one"
+
+msgid "Ritmo rápido"
+msgstr "Fast pace"
+
+msgid "Cuesta mucho para los viajes que hace"
+msgstr "Costly for the trips it carries"
+
+msgid "Corre pegada a otra línea"
+msgstr "Runs right beside another line"
+
+msgid "Pide botar casas"
+msgstr "Takes down homes"
+
+msgid "Se devuelve sobre sí misma"
+msgstr "Doubles back on itself"
+
+msgid "Hay estaciones mal separadas"
+msgstr "Some stations are badly spaced"
+
+msgid "Le faltan combinaciones"
+msgstr "It lacks connections"
+
+msgid "Tiene curvas muy cerradas"
+msgstr "Has very tight curves"
+
+msgid "Casi todos ya tenían Metro cerca"
+msgstr "Almost everyone already had Metro nearby"
+
+msgid "Sube el cerro"
+msgstr "Climbs the hill"
+
+msgid "Nada le baja la nota."
+msgstr "Nothing lowers its grade."
+
+msgid "Todo el análisis y sus fuentes"
+msgstr "Full analysis and sources"
+
+msgid "Por qué tiene un %s"
+msgstr "Why it gets a %s"
+
+msgid "Lo que más la subiría: %s."
+msgstr "What would raise it most: %s."
+
+msgid "VIAJES AL DÍA"
+msgstr "TRIPS PER DAY"
+
+msgid "va al %d %% en la hora punta"
+msgstr "%d %% full at rush hour"
+
+msgid "CASAS QUE PIDE"
+msgstr "HOMES IT TAKES"
+
+msgid "CADA KILÓMETRO"
+msgstr "EACH KILOMETER"
+
+msgid "AL ABRIR"
+msgstr "WHEN IT OPENS"
+
+msgid "%s en Santiago"
+msgstr "%s in Santiago"
+
+msgid "La estación %d quedó a %s m de %s: ponla ahí y combina con %s."
+msgstr "Station %d is %s m from %s: put it there and it connects with %s."
+
+msgid "Pasa a %s m de %s y no para: con una estación ahí combina con %s."
+msgstr "It passes %s m from %s without stopping: with a station there it connects with %s."
+
+msgid "Dobla muy cerrado cerca de la estación %d: ahí el recorrido frena."
+msgstr "It turns very tightly near station %d: the train slows down there."
+
+msgid "Sube %s km de cuesta fuerte para este tipo: cuesta más. Rodéala o elige otro."
+msgstr "It climbs %s km too steep for this type: it costs more. Go around or choose another type."
+
+msgid "Se llena: caben %s viajes al día y la querrían %s. Elige un tipo con más capacidad."
+msgstr "It fills up: it fits %s trips a day and %s want to ride. Choose a type with more capacity."
+
+msgid "La estación %d queda en un cerro, lejos de toda calle: ponla en otra parte."
+msgstr "Station %d is on a hill, far from any street: put it somewhere else."
+
+msgid "Cruza un cerro por arriba: rodéalo."
+msgstr "It crosses over a hill: go around it."
+
+msgid "Nota %s"
+msgstr "Grade %s"
+
+msgid "Falta poner %s."
+msgstr "Still missing: %s."
+
+msgid "Ampliación de %s"
+msgstr "Extension of %s"
+
+msgid "Precio por kilómetro; las estaciones van aparte. No hay tope de líneas: limitan la caja y las obras a la vez."
+msgstr "Price per kilometer; stations cost extra. There is no cap on lines: your treasury and works at the same time are the limit."
+
+msgid "Sigue una línea tuya desde cualquiera de sus puntas."
+msgstr "Continue one of your lines from either end."
+
+msgid "¿Qué vas a construir?"
+msgstr "What will you build?"
+
+msgid "Elegir cuál"
+msgstr "Choose which"
+
+msgid "Trazar en el mapa"
+msgstr "Draw on the map"
+
+msgid "¿Cuál vas a ampliar?"
+msgstr "Which one will you extend?"
+
+msgid "La ampliación sigue con el mismo tipo de línea."
+msgstr "The extension keeps the same type of line."
+
+msgid "Toca el mapa para partir"
+msgstr "Tap the map to start"
+
+msgid "Jugar esta carta"
+msgstr "Play this card"
+
+msgid "Presentar el proyecto"
+msgstr "Present the project"
+
+msgid "Bien. Ahora la siguiente: el recorrido busca solo las calles."
+msgstr "Good. Now the next one: the route finds the streets by itself."
+
+msgid "Toca el mapa y pon la primera estación. Lo más rojo es gente sin Metro cerca."
+msgstr "Tap the map to place the first station. The reddest areas are people with no Metro nearby."
+
+msgid "Elige primero una carta."
+msgstr "Choose a card first."
+
+msgid "Traza una línea  ›"
+msgstr "Draw a line  ›"
+
+msgid "Trenes  ›"
+msgstr "Trains  ›"
+
+msgid "Sigue"
+msgstr "Next"
+
+msgid "Elige una carta: dice cuánto cuesta y cuánta gente lleva."
+msgstr "Choose a card: it says what it costs and how many people it carries."
+
+msgid "Toca donde late. Ahí vive mucha gente sin Metro cerca."
+msgstr "Tap where it pulses. Many people live there with no Metro nearby."
+
+msgid "Ahora aquí. La línea busca sola las calles."
+msgstr "Now here. The line finds the streets by itself."
+
+msgid "Llega hasta %s: ahí la gente se cambia de línea."
+msgstr "Go as far as %s: people change lines there."
+
+msgid "Una más: con tres ya la puedes presentar."
+msgstr "One more: with three you can present it."
+
+msgid "Arrastra una estación y mira cómo cambia la nota. Si solo la tocas, la puedes quitar."
+msgstr "Drag a station and watch the grade change. If you just tap it, you can remove it."
+
+msgid "El número es la nota, de 1 a 7. Toca una carta de consejo y juégala para subirla."
+msgstr "The number is the grade, from 1 to 7. Tap an advice card and play it to raise it."
+
+msgid "Cuando te guste, preséntala. Hasta ahora no has gastado nada."
+msgstr "When you like it, present it. You have spent nothing so far."
+
+msgid "Unas decisiones se pagan hoy y otras más adelante. Al final, da vuelta la carta: dice de dónde sale la nota."
+msgstr "You pay for some decisions today and for others later. At the end, flip the card: it says where the grade comes from."
+
+msgid "mes"
+msgstr "month"
+
+msgid "meses"
+msgstr "months"
+
+msgid "Trenes"
+msgstr "Trains"
+
+msgid "PROYECTO"
+msgstr "PROJECT"
+
+msgid "CONSEJO"
+msgstr "ADVICE"
+
+msgid "CUESTA"
+msgstr "COST"
+
+msgid "ABRE"
+msgstr "OPENS"
+
+msgid "ampliada desde %s"
+msgstr "extended since %s"
+
+msgid "%s: abre su ampliación, con %s más"
+msgstr "%s: its extension opens, with %s more"
+
+msgid "Todavía no se puede presentar: abajo dice por qué. Mueve o agrega una estación."
+msgstr "It can't be presented yet: see why below. Move or add a station."
+
+msgid "El equipo"
+msgstr "The team"
+
+msgid "Lo que dice el equipo"
+msgstr "What the team says"
+
+msgid "nota %s"
+msgstr "grade %s"
+
+msgid "Las cifras"
+msgstr "The figures"
+
+msgid "El costo"
+msgstr "The cost"
+
+msgid "La gente"
+msgstr "The people"
+
+msgid "Combina"
+msgstr "Transfers"
+
+msgid "Fuentes"
+msgstr "Sources"
+
+msgid "DEMORA"
+msgstr "TAKES"
+
+msgid "CAPITAL"
+msgstr "CAPITAL"
+
+msgid "lo que pones para sacarla"
+msgstr "what you spend to get it done"
+
+msgid "casa"
+msgstr "home"
+
+msgid "casas"
+msgstr "homes"
 
 msgid "%s. La obra está detenida: toca «Tu línea» en el mapa. %s"
 msgstr "%s. Construction has stopped: tap “Your line” on the map. %s"
@@ -21723,9 +22935,6 @@ msgstr "Spare: %d to %d"
 msgid "Con más de reserva, un día difícil te pilla con qué responder."
 msgstr "With more spares, a hard day finds you ready."
 
-msgid "Jugar esta carta"
-msgstr "Play this card"
-
 msgid "Toca una carta para ver qué pasaría."
 msgstr "Tap a card to see what would happen."
 
@@ -21740,9 +22949,6 @@ msgstr "No spares"
 
 msgid "Aprob. %s"
 msgstr "Approval %s"
-
-msgid "Riesgo %s"
-msgstr "Risk %s"
 
 msgid "Sigue ya"
 msgstr "No delay"
@@ -21844,6 +23050,67 @@ msgstr "Left no votes"
 
 msgid "«%s»"
 msgstr "“%s”"
+
+
+
+msgid "El costo (US$%d M) supera la capacidad fiscal (US$%d M): propongo una versión que alcance a pagarse, el %d %% de la obra."
+msgstr "The cost (US$%d M) exceeds fiscal capacity (US$%d M): I propose a version the treasury can pay for, %d %% of the works."
+
+msgid "%d expropiaciones casi aseguran judicialización: puedo bajar el riesgo si aceptas ceder plazo o mover una estación."
+msgstr "%d expropriations all but guarantee a court case: I can lower the risk if you accept a longer timeline or move a station."
+
+msgid "El trazado cruza el río %d vez(veces): encarece la obra y alarga el plazo."
+msgstr "The route crosses the river %d time(s): it makes the works costlier and longer."
+
+msgid "El trazado es viable con la capacidad actual."
+msgstr "The route is viable with current capacity."
+
+msgid "Trazado propio"
+msgstr "Your own route"
+
+msgid "%s personas cerca"
+msgstr "%s people nearby"
+
+msgid "mil personas sin estación cerca"
+msgstr "a thousand people with no station nearby"
+
+msgid "ya tenían"
+msgstr "already had one"
+
+msgid "Queda a %s"
+msgstr "%s from its neighbors"
+
+#: game/componentes/migracion_guardado.gd
+msgid "El juego se actualizó y tu partida sigue: se mantuvo el resultado de tu elección y sigues gobernando (semana %d)."
+msgstr "The game was updated and your save carries on: your election result was kept and you are still in government (week %d)."
+
+#: game/componentes/migracion_guardado.gd
+msgid "El juego se actualizó y tu partida sigue: se mantuvo el resultado de tu elección."
+msgstr "The game was updated and your save carries on: your election result was kept."
+
+#: game/componentes/migracion_guardado.gd
+msgid "Con el contenido nuevo, la elección presidencial habría salido distinta."
+msgstr "With the new content, the presidential election would have turned out differently."
+
+#: game/componentes/migracion_guardado.gd
+msgid "%d de tus %d decisiones ya no aplican con el contenido nuevo y quedaron fuera."
+msgstr "%d of your %d decisions no longer apply with the new content and were left out."
+
+#: game/componentes/migracion_guardado.gd
+msgid "Tu archivo anterior quedó guardado aparte."
+msgstr "Your previous file was saved separately."
+
+#: sim/eleccion_fijada.gd
+msgid "(resultado conservado de tu versión anterior)"
+msgstr "(result kept from your previous version)"
+
+#: game/componentes/carrera_historia3.gd:27
+msgid "cartera"
+msgstr "minister"
+
+#: game/componentes/carrera_tarjetas.gd:339
+msgid "Ganaste una %s"
+msgstr "You won a seat as %s"
 
 msgid "Sin promesas de campaña (legado base)"
 msgstr "No campaign promises (base legacy)"
@@ -22732,3 +23999,174 @@ msgstr "You have no allies to settle it with: withdraw it quietly or explain it.
 
 msgid "Podrás retirarlo desde la próxima semana."
 msgstr "You can withdraw it from next week."
+
+msgid "%d de 3 estrellas"
+msgstr "%d of 3 stars"
+
+msgid "%s M"
+msgstr "%s M"
+
+msgid "%s viajes al día. Te quedan US$ %s M."
+msgstr "%s trips a day. You have US$%s M left."
+
+msgid "COSTÓ (US$)"
+msgstr "COST (US$)"
+
+msgid "Con %s viajes más ganas otra estrella."
+msgstr "%s more trips earn you another star."
+
+msgid "De %s a %s"
+msgstr "From %s to %s"
+
+msgid "Entregar"
+msgstr "Hand it in"
+
+msgid "Falta llegar a %s."
+msgstr "It still has to reach %s."
+
+msgid "La meta"
+msgstr "The goal"
+
+msgid "META"
+msgstr "GOAL"
+
+msgid "Mejorar mi línea"
+msgstr "Improve my line"
+
+msgid "Mejorarla"
+msgstr "Improve it"
+
+msgid "Mi línea"
+msgstr "My line"
+
+msgid "Mueve la mayor cantidad de viajes al día con US$ %s M. %s."
+msgstr "Move as many trips a day as you can with US$%s M. %s."
+
+msgid "Parte en %s o en %s. Lo más rojo es gente sin Metro cerca."
+msgstr "Start in %s or in %s. The reddest areas are people with no Metro nearby."
+
+msgid "Preparando el mapa…"
+msgstr "Preparing the map…"
+
+msgid "RETO"
+msgstr "CHALLENGE"
+
+msgid "RETO DE TRANSPORTE"
+msgstr "TRANSIT CHALLENGE"
+
+msgid "Resultado copiado."
+msgstr "Result copied."
+
+msgid "Reto de transporte %s: de %s a %s con US$ %s M. Mi línea (%s, %s km) mueve %s viajes al día: %d de 3 estrellas. Mis años en la moneda"
+msgstr "Transit challenge %s: from %s to %s with US$%s M. My line (%s, %s km) moves %s trips a day: %d of 3 stars. Mis años en la moneda"
+
+msgid "TU MARCA"
+msgstr "YOUR BEST"
+
+msgid "Te pasas por US$ %s M: acórtala, quita estaciones o cambia de tipo."
+msgstr "You are US$%s M over: shorten it, remove stations or change the type."
+
+msgid "Trazar mi línea"
+msgstr "Draw my line"
+
+msgid "Tres estrellas. Todavía te quedan US$ %s M para subir tu marca."
+msgstr "Three stars. You still have US$%s M left to beat your best."
+
+msgid "Tu marca: %s."
+msgstr "Your best: %s."
+
+msgid "Una punta tiene que quedar en %s."
+msgstr "One end has to be in %s."
+
+msgid "de %s M"
+msgstr "of %s M"
+
+msgid "la primera"
+msgstr "the first"
+
+msgid "lo que mueve una línea simple"
+msgstr "what a simple line moves"
+
+msgid "sigue en pie"
+msgstr "still stands"
+
+msgid "¡nueva!"
+msgstr "new!"
+
+msgid "Con el tipo de línea que quieras"
+msgstr "With any type of line"
+
+msgid "Solo por la calle: tranvía o buses"
+msgstr "Street level only: tram or buses"
+
+msgid "Sin túneles"
+msgstr "No tunnels"
+
+msgid "meta: %s"
+msgstr "goal: %s"
+
+msgid "Tren Santiago–Chillán"
+msgstr "Santiago–Chillán train"
+
+msgid "Concesión del MOP"
+msgstr "Ministry of Public Works concession"
+
+msgid "En marcha blanca desde noviembre de 2026; abriría al público el primer trimestre de 2027."
+msgstr "In trial runs since November 2026; expected to open to the public in the first quarter of 2027."
+
+msgid "Ascensores de Valparaíso"
+msgstr "Valparaíso funiculars"
+
+msgid "Municipalidad de Valparaíso"
+msgstr "Municipality of Valparaíso"
+
+msgid "%d funcionan"
+msgstr "%d running"
+
+msgid "Hoy cerrados: %s."
+msgstr "Closed today: %s."
+
+msgid "en reparación"
+msgstr "under repair"
+
+msgid "Calle Esmeralda"
+msgstr "Esmeralda street"
+
+msgid "Calle Elías"
+msgstr "Elías street"
+
+msgid "Calle Aldunate"
+msgstr "Aldunate street"
+
+msgid "Calle Serrano"
+msgstr "Serrano st."
+
+msgid "Calle José Tomás Ramos"
+msgstr "José Tomás Ramos st."
+
+msgid "Av. España"
+msgstr "España avenue"
+
+msgid "Av. Diego Portales"
+msgstr "Diego Portales avenue"
+
+msgid " Un imprevisto puede sumar semanas."
+msgstr " A setback can add weeks."
+
+msgid "Este reto no permite ese tipo de línea: elige otro."
+msgstr "This challenge does not allow that type of line: choose another."
+
+msgid "Una punta tiene que quedar en la primera comuna: empieza ahí."
+msgstr "One end has to be in the first district: start there."
+
+msgid "Falta llegar a la otra comuna: sigue poniendo estaciones."
+msgstr "It still has to reach the other district: keep adding stations."
+
+msgid "Te pasas del presupuesto: usa menos estaciones o elige un tipo más barato."
+msgstr "You are over budget: use fewer stations or choose a cheaper type."
+
+msgid "Costo de los juegos para la caja: unos %s puntos en total. En tu mandato se pagan %s, más lo que se pase del presupuesto; el resto, unos %s, es lo que falta para terminar de construirlos, fuera de este mandato. Cuesta ahora %s de capital político. Ganar es %s."
+msgstr "Cost of the games to the treasury: about %s points in total. Your term pays %s, plus whatever goes over budget; the rest, about %s, is what it takes to finish building them, outside this term. It costs %s political capital now. Winning is %s."
+
+msgid "Si después no hay quién los use, pueden quedar como elefante blanco."
+msgstr "If nobody uses them afterwards, they can end up as white elephants."
