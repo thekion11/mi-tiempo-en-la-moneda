@@ -57,6 +57,8 @@ static func partido_valido(p: Variant) -> bool:
 		return false  # escenario del editor (§FD) con otra forma: el guardado se descarta antes de tocar el motor
 	if p.has("vida") and not _vida_valida(p["vida"]):
 		return false
+	if p.has(RecuerdoLegado.CLAVE) and not RecuerdoLegado.forma_valida(p[RecuerdoLegado.CLAVE]):
+		return false  # recuerdo de otro gobierno (PR-11): {nombre, tramo} con textos cortos
 	return (not p.has("desafio") or _desafio_valido(p["desafio"])) and (not p.has("historia") or _historia_valida(p["historia"]))
 
 

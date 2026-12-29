@@ -19,6 +19,7 @@
   "carrera_fase3": "§R15c modo carrera fase 3: 0.1 redondea votos, vínculos y cifras del resumen de la vida (carrera_herencia.gd, carrera_partido.gd, carrera_epilogo.gd, carrera_adp.gd); 30 es el desplazamiento de 1 << 30, «sin fin» para la presidencia de tu propio partido (carrera_partido.gd). No son balance: las cifras están en data/carrera_vida.json",
   "escenario.gd": "32: primer carácter imprimible de Unicode (los menores son de control y no se aceptan en textos de un escenario). No es balance.",
   "validar_guardado.gd": "20: número de versión del formato del guardado (§FD). No es balance. 40 (29-dic-2026): largo máximo del nombre de un familiar que llega de la Carrera en partido.vida.familia, contra guardados dañados.",
+  "recuerdo_legado.gd": "40 (29-dic-2026): largo máximo del nombre y del tramo en partido.recuerdo, contra guardados dañados, igual que en validar_guardado.gd. No es balance.",
   "epoca.gd": "32: primer carácter imprimible de Unicode (los menores son de control y se limpian de los textos del escenario de una época, igual que en escenario.gd). No es balance.",
   "escenario_calendario.gd": "1001: primer año que acepta la seguridad de «calendario.inicio_mandato» (EscenarioCalendario.ANIO_MIN; el mismo en tools/validar_escenarios.py y en el mensaje de error). No es balance.",
   "modo_historia": "modo_historia.gd (ronda 13-14): 0.0001 es la tolerancia al comparar la fracción de objetivos cumplidos con el mínimo de cada calificación (2/3 frente a 0,66); no es balance",
@@ -389,6 +390,9 @@
   "sucesion_carrera.gd": [
    "14",
    "86400"
+  ],
+  "recuerdo_legado.gd": [
+   "40"
   ],
   "validar_guardado.gd": [
    "13",

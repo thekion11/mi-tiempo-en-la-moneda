@@ -79,3 +79,6 @@ Hay tres ranuras (`game/componentes/ranuras.gd`, elegidas en Opciones). La **ran
 
 ## Unión de listas y escenario (versión 21, 23-dic-2026, R14-integración 3)
 - Las ramas `r14-profundidad` (entrada `listas`) y `main` (escenario del editor, §FD) subieron las dos a la versión 20. Al unirlas, `ValidarGuardado.VERSION` pasa a 21 (la mayor + 1): el juego unido escribe 21 y lee las dos variantes de 20 (cada una trae solo su novedad, que el validador acepta como opcional). No cambia ninguna clave más; `tests/oro/formato_guardado.json` se regenera con la firma unida.
+
+## Recuerdo de otro gobierno (29-dic-2026, PR-11)
+- Clave opcional `recuerdo` en el partido: `{nombre, tramo}`, textos de hasta 40 caracteres (`RecuerdoLegado.forma_valida`); con otra forma el guardado se descarta. Suma aprobación una vez al crear la partida, así que el historial se rehace igual. La versión no sube: sin la clave, todo es como antes. En el desafío, el modo historia, los escenarios y las partidas de la Carrera se ignora.
