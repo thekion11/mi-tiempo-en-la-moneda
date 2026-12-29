@@ -22645,8 +22645,8 @@ msgstr "Done"
 msgid "Neutral"
 msgstr "Neutral"
 
-msgid "En tu contra"
-msgstr "Against you"
+msgid "Contra"
+msgstr "Against"
 
 msgid "Mayoría"
 msgstr "Majority"

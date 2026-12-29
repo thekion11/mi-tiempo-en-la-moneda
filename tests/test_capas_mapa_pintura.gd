@@ -165,7 +165,12 @@ func _pantalla(datos: Dictionary, caso: Array) -> void:
 	_check((riel._valores["biobio"] as Label).text == "2" and riel._leyenda.visible and riel._leyenda.get_child_count() == 3, "%s: el riel muestra la cifra y la leyenda" % donde)
 	_check(root.gui_get_focus_owner() == riel.boton_capa, "%s: al cerrar, el teclado vuelve al botón" % donde)
 	if caso[2] == 1.0:
-		_check(riel._leyenda.size.y <= 20.0, "%s: la leyenda es una línea (%s)" % [donde, riel._leyenda.size])
+		for c in ["alcaldes", "gobernadores", "obras"]:
+			CapasPintura.capa = c
+			dia._refrescar()
+			await process_frame
+			await process_frame
+			_check(riel._leyenda.size.y <= 20.0, "%s: la leyenda de %s es una línea (%s)" % [donde, c, riel._leyenda.size])
 	_check(riel._leyenda.size.x <= fila + 1.0, "%s: la leyenda cabe en el riel" % donde)
 	_check(not dia._mapa.accessibility_name.to_lower().contains("aprob") and not dia._mapa.accessibility_name.to_lower().contains("approv") and dia._mapa.accessibility_description.contains(" 2,") , "%s: el lector de pantalla dice la capa puesta (%s · %s)" % [donde, dia._mapa.accessibility_name, dia._mapa.accessibility_description])
 	_check(dia._mapa._segs_pendientes.is_empty() and dia._mapa._trazos.values().all(func(t: Node) -> bool: return not t.visible), "%s: el latido de la aprobación se apaga" % donde)

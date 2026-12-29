@@ -132,7 +132,7 @@ static func _gobernadores(m: MotorTurno) -> Dictionary:
 		var rel := voz.relacion(String(voz.gobernador(voz.ids.find(id))["id"]))
 		_poner(c, id, rel, str(floori(rel)), _color_trato(m, rel))
 		contigo += 1 if rel >= _contento(m) else 0
-	c["leyenda"] = _leyenda_tramos("Contigo", "Neutral", "En tu contra")
+	c["leyenda"] = _leyenda_tramos("Contigo", "Neutral", "Contra")
 	c["resumen"] = Idioma.t("%d de %d contigo") % [contigo, (c["valores"] as Dictionary).size()]
 	return c
 
@@ -160,7 +160,7 @@ static func _alcaldes(m: MotorTurno) -> Dictionary:
 		var rel := suma / float(maxi(1, lista.size()))
 		_poner(c, id, rel, str(floori(rel)), _color_trato(m, rel))
 		contigo += 1 if rel >= _contento(m) else 0
-	c["leyenda"] = _leyenda_tramos("Contigo", "Neutral", "En tu contra")
+	c["leyenda"] = _leyenda_tramos("Contigo", "Neutral", "Contra")
 	c["resumen"] = Idioma.t("%d de %d regiones contigo") % [contigo, (c["valores"] as Dictionary).size()]
 	return c
 
