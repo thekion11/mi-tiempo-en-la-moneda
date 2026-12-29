@@ -1,7 +1,10 @@
 extends SceneTree
 ## Cifras del epílogo según el idioma (repaso 28-dic-2026): en inglés el relato decía «With 1.551 points» mientras la insignia de la
 ## pantalla de fin, con Tema.miles, mostraba «1,551». RelatoDesenlace.miles y cifra siguen ahora el idioma de la interfaz: punto de miles
-## y coma decimal en español, coma de miles y punto decimal en inglés.
+## y coma decimal en español, coma de miles y punto decimal en inglés. Play-review 29-dic: en inglés las leyes más recordadas salían en
+## español, entre «» y unidas con « y », y las obras decían «and 23 public works more».
+
+const MD5_ES_JUGADO := "a1deecd45b9e0d1711552e65e4f20f12"  # epílogo en español de _jugado() en 638f64e3, antes del arreglo
 
 var _fallos := 0
 
@@ -41,6 +44,46 @@ func _correr() -> void:
 	_check(RelatoDesenlace.miles(1551) == Tema.miles(1551), "el relato y la insignia de la pantalla escriben igual la cifra")
 	var en := "\n".join(m.mandato.epilogo()["parrafos"])
 	_check(en.contains("1,551") and not en.contains("1.551"), "el epílogo en inglés escribe 1,551")
+	_relato_jugado(datos)
 	Idioma.aplicar("es")
 	print("test_cifras_ingles: %s" % ("OK" if _fallos == 0 else "%d fallos" % _fallos))
 	quit(1 if _fallos > 0 else 0)
+
+
+func _jugado(datos: Dictionary) -> MotorTurno:
+	## Periodo jugado con semilla fija: 3 leyes aprobadas (las 2 más recordadas tienen traducción) y 24 obras terminadas.
+	var m := AyudaV2.gobierno(datos, 41)
+	var ids: Array = m._cartas_por_id.keys()
+	for i in range(3):
+		m.estado.registro_acciones.append({"turno": 5, "dia": 30, "etapa": "gobierno", "tipo": "votacion", "detalle": {"carta": ids[i], "aprobada": true}})
+	for i in range(24):
+		m.estado.obras_terminadas.append({"id": "o%d" % i, "nombre": "Hospital %d" % i})
+	m.mandato.finalizar("fin_mandato")
+	return m
+
+
+func _relato_jugado(datos: Dictionary) -> void:
+	## Se llama en inglés; deja el idioma en inglés.
+	Idioma.aplicar("es")
+	var m := _jugado(datos)
+	var es := "\n".join(m.mandato.epilogo()["parrafos"])
+	# texto en español de antes del arreglo (638f64e3), byte a byte
+	_check(es.md5_text() == MD5_ES_JUGADO, "el epílogo en español de un periodo jugado no cambia (%s):\n%s" % [es.md5_text(), es])
+	_check(es.contains("«Acelerar vivienda» y «Nueva línea de Metro suroriente-centro»") and es.contains("y de 23 obras más"), "en español, «A» y «B» y «de 23 obras más»")
+	_check(RelatoDesenlace._citar(["A", "B", "C"]) == "«A», «B» y «C»", "en español, tres títulos: «A», «B» y «C» (%s)" % RelatoDesenlace._citar(["A", "B", "C"]))
+	var titulos := RelatoDesenlace.destacadas(m, m.mandato.epilogo()["resumen"])
+	Idioma.aplicar("en")
+	var en := "\n".join(m.mandato.epilogo()["parrafos"])
+	_check(not en.contains(" y "), "el epílogo en inglés no une con « y »:\n%s" % en)
+	_check(not en.contains("«") and not en.contains("»"), "el epílogo en inglés no usa comillas «»:\n%s" % en)
+	var traducidas := 0
+	for t: String in titulos:
+		var tt := String(TranslationServer.translate(t))
+		if tt != t:
+			traducidas += 1
+			_check(not en.contains(t) and en.contains("“%s”" % tt), "la ley «%s» sale traducida en inglés («%s»):\n%s" % [t, tt, en])
+	_check(traducidas == titulos.size() and titulos.size() == 2, "las 2 leyes más recordadas de la prueba tienen traducción (%d de %d)" % [traducidas, titulos.size()])
+	_check(en.contains("” and “"), "en inglés los títulos se unen con « and »:\n%s" % en)
+	_check(en.contains("and 23 more public works") and not en.contains("public works more"), "en inglés, «and 23 more public works»:\n%s" % en)
+	_check(RelatoDesenlace._citar(["A", "B", "C"]) == "“A”, “B” and “C”", "en inglés, tres títulos: “A”, “B” and “C” (%s)" % RelatoDesenlace._citar(["A", "B", "C"]))
+	_check(RelatoDesenlace.conteo("obras", 1) == "one more public work", "en inglés, «one more public work» (%s)" % RelatoDesenlace.conteo("obras", 1))
