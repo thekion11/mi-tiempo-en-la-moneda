@@ -69,6 +69,7 @@ const PLANTILLAS: Array[String] = [
 	"Carta «%s»: «requisitos» va como {ley, quorum} con el mismo tipo de ley del juego (o null).",
 	"Carta «%s»: «diferido» va como {semanas, texto, efectos}, de 1 a %d semanas.",
 	"Carta «%s»: «riesgo» va como {prob, efectos}, con una probabilidad mayor que 0 y hasta %s.",
+	"Carta «%s»: «vigencia» va como [primer día, último día] del mandato, enteros desde 1 y en orden.",
 	"Carta «%s»: más de %d efectos en una lista.",
 	"Carta «%s»: cada efecto va como {ind, delta} con un indicador de las cartas del juego y un delta no mayor que el de la carta más fuerte (alcance y campana solo en la aprobación).",
 	# R2-epocas_cascara: calendario.fin_mandato, cascara y finales
