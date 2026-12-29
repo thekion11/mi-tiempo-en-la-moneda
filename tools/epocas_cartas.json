@@ -11990,5 +11990,13 @@
    "razon": "Vitrina de la cultura (docs/VITRINA.md): plan del Ministerio de las Culturas, creado en 2018.",
    "metodo": "manual"
   }
+ },
+ "con_congreso": {
+  "pol_acuerdo": "Acuerdo legislativo amplio con el Congreso. Supone un Congreso en funciones: en 1973-1990 y en las juntas de 1924-25 y 1932 no lo hubo (repaso conjunto 2, R1 E4).",
+  "cur_politica_mesa_oposicion": "Mesa con las bancadas de oposición. Supone un Congreso en funciones: en 1973-1990 y en las juntas de 1924-25 y 1932 no lo hubo (repaso conjunto 2, R1 E4).",
+  "cur_politica_protocolo_comites": "Acuerdos entre comités parlamentarios. Supone un Congreso en funciones: en 1973-1990 y en las juntas de 1924-25 y 1932 no lo hubo (repaso conjunto 2, R1 E4).",
+  "cur_politica_agenda_senado": "Agenda legislativa compartida con el Senado. Supone un Congreso en funciones: en 1973-1990 y en las juntas de 1924-25 y 1932 no lo hubo (repaso conjunto 2, R1 E4).",
+  "cur_politica_acuerdo_legislatura": "Gran acuerdo de legislatura. Supone un Congreso en funciones: en 1973-1990 y en las juntas de 1924-25 y 1932 no lo hubo (repaso conjunto 2, R1 E4).",
+  "cur_social_pensiones_aporte": "Reforma de pensiones «con debate en las cámaras». Supone un Congreso en funciones: en 1973-1990 y en las juntas de 1924-25 y 1932 no lo hubo (repaso conjunto 2, R1 E4)."
  }
 }

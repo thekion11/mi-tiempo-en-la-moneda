@@ -6,7 +6,7 @@ extends SceneTree
 ## seguir da lo mismo que la partida sin cortar.
 
 const FUENTES := ["res://sim/escenario.gd", "res://sim/escenario_congreso.gd", "res://sim/inicio_escenario.gd", "res://sim/escenario_eventos.gd", "res://sim/escenario_calendario.gd", "res://sim/escenario_modos.gd", "res://sim/escenario_cartas.gd", "res://sim/escenario_cartas_propias.gd", "res://sim/escenario_camaras.gd", "res://sim/escenario_economia.gd", "res://sim/escenario_cascara.gd", "res://sim/escenario_finales.gd",
-	"res://sim/escenario_medidor.gd", "res://sim/escenario_legitimidad.gd", "res://sim/escenario_ramas.gd"]  # 29-dic-2026: medidor, legitimidad y ramas
+	"res://sim/escenario_medidor.gd", "res://sim/escenario_legitimidad.gd", "res://sim/escenario_ramas.gd", "res://sim/escenario_ruta.gd", "res://sim/escenario_apoyo.gd"]  # 29-dic-2026: medidor, legitimidad, ramas, ruta y apoyo
 ## Plantillas que no salen tal cual de sim/: la variante de otra con su pieza final vacía («%s lleva «titulo» y «descripcion»%s.» sin efectos).
 const VARIANTES := ["%s lleva «titulo» y «descripcion»."]
 ## Plantillas cuya traducción al inglés se escribe igual (solo cambia lo que va en las marcas).

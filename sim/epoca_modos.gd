@@ -7,7 +7,9 @@ extends RefCounted
 ## - «Jugar como»: empieza en el gobierno con `jugador` = {partido: el bando del gobernante (gobernante.bando, que resuelve
 ##   tools/importar_epocas.py), nombre: el gobernante si su nombre es utilizable (gobernante.real)}; si no es utilizable, sin nombre: juegas
 ##   con el tuyo y la interfaz dice «el gobernante de la época». Sin bando conocido (un gobierno) no se ofrece.
-## - «Enfrentar al presidente real»: solo los gobiernos que traen `eleccion` (la fecha de la elección real: los 9 de la transición). Empieza
+## - «Enfrentar al presidente real»: solo los gobiernos que traen `eleccion` (la fecha de la elección real: los 9 de la transición y, de
+##   tools/epocas_elecciones.json, las 8 elecciones de 1932 a 1970; `congreso` es true si en la historia real decidió el Congreso Pleno,
+##   en 1946, 1952, 1958 y 1970: la hoja de inicio lo dice, y el juego sigue decidiendo por tu votación contra el umbral). Empieza
 ##   en la campaña con `rival` = {nombre: el presidente real si es utilizable, si no indice.json › escenario.modos.rival_generico («la
 ##   candidatura que ganó la elección real»: en 2010-2026 ganó la oposición, así que no se dice «oficialista»); partido: su bando; estilo:
 ##   rival_historico.presidente_real.estilo, solo si el nombre es utilizable (el estilo describe a la persona)}.
@@ -47,7 +49,7 @@ static func _nombre_partido(esc: Dictionary, pid: String) -> String:
 
 static func info(datos: Dictionary, epoca: Dictionary, gob_id: String, esc: Dictionary) -> Dictionary:
 	## Modos que ofrece el gobierno `gob_id` para su escenario `esc` (el de Epoca.a_escenario): {jugar_como: {nombre ("" si no es
-	## utilizable), partido, partido_nombre} o {}, enfrentar: {nombre, real, partido, partido_nombre, estilo} o {}}.
+	## utilizable), partido, partido_nombre} o {}, enfrentar: {nombre, real, partido, partido_nombre (o `eleccion.candidatura`), candidatura, congreso, estilo} o {}}.
 	var out := {JUGAR_COMO: {}, ENFRENTAR: {}}
 	var g := Epoca.gobierno(epoca, gob_id)
 	var pid := partido_gobernante(esc, g)
@@ -63,8 +65,9 @@ static func info(datos: Dictionary, epoca: Dictionary, gob_id: String, esc: Dict
 	var pr: Variant = (g.get("rival_historico", {}) as Dictionary).get("presidente_real")
 	var prd: Dictionary = pr if pr is Dictionary else {}
 	var real_pr := real and bool(prd.get("real", false))
+	var cand: Variant = (g["eleccion"] as Dictionary).get("candidatura")  # 1958: Alessandri fue independiente, no militante de su bando
 	out[ENFRENTAR] = {"nombre": Epoca._texto(String(prd.get("nombre", "")) if real_pr else String(_cfg().get("rival_generico", "")), int(r.get("max_alias", 0)), r),
-		"real": real_pr, "partido": pid, "partido_nombre": pn,
+		"real": real_pr, "partido": pid, "partido_nombre": String(cand) if cand is String and String(cand) != "" else pn, "candidatura": String(cand) if cand is String else "", "congreso": (g["eleccion"] as Dictionary).get("congreso_pleno") is Dictionary,
 		"estilo": Epoca._texto(sin_notas(String(prd.get("estilo", ""))), int(r.get("max_texto_evento", 0)), r) if real_pr else ""}  # sin nombre, sin su estilo
 	return out
 
@@ -100,6 +103,8 @@ static func con_modo(esc: Dictionary, modo: String, inf: Dictionary) -> Dictiona
 		var rv := {"nombre": String(m["nombre"]), "partido": String(m["partido"])}
 		if String(m.get("estilo", "")) != "":
 			rv["estilo"] = String(m["estilo"])
+		if String(m.get("candidatura", "")) != "":
+			rv["cargo"] = String(m["candidatura"])  # en los debates, cómo se presentó en vez del nombre de su bando (EscenarioModos.leyes)
 		c[EscenarioModos.RIVAL] = rv
 	return c
 
@@ -112,20 +117,13 @@ static func historia_siguiente(datos: Dictionary, epoca: Dictionary, g: Dictiona
 	if bool(g.get("en_curso", false)):
 		return Epoca._texto(String(cfg.get("historia_en_curso", "")), int(r.get("max_historia_siguiente", 0)), r)
 	var tol := int(cfg.get("tolerancia_dias", 0))
-	var desde := EpocaEventos._dias(String(g["desde"]), ce)
 	var fin := EpocaEventos._dias(String(g["hasta"]), ce)
-	var sig := {}
-	var ep_sig := {}
-	var dia_sig := 0
-	for e in Epoca.indice().get("epocas", []):
-		for x in e.get("gobiernos", []):
-			var d := EpocaEventos._dias(String(x["desde"]), ce)
-			if d > desde and d >= fin - tol and (sig.is_empty() or d < dia_sig):
-				sig = x
-				ep_sig = e
-				dia_sig = d
-	if sig.is_empty():
+	var s := siguiente(g)
+	if s.is_empty():
 		return ""
+	var sig: Dictionary = s["gobierno"]
+	var ep_sig: Dictionary = s["epoca"]
+	var dia_sig := int(s["dia"])
 	var gs := Epoca.gobierno(Epoca.cargar(String(ep_sig["id"])), String(sig["id"]))
 	var como: Dictionary = cfg.get("como_llego", {})
 	var t := String(cfg.get("historia_salto" if _hueco(fin, dia_sig, tol, ce) else "historia", "")).format({"siguiente": _siguiente(cfg, sig, gs),
@@ -133,6 +131,33 @@ static func historia_siguiente(datos: Dictionary, epoca: Dictionary, g: Dictiona
 	if String(ep_sig["id"]) != String(epoca.get("id", "")):
 		t += String(cfg.get("historia_otra_epoca", "")).format({"epoca": String(ep_sig.get("titulo", ""))})
 	return Epoca._texto(t, int(r.get("max_historia_siguiente", 0)), r)
+
+
+static func siguiente(g: Dictionary) -> Dictionary:
+	## El primer gobierno del índice que empieza cuando `g` termina (con la tolerancia de escenario.modos.tolerancia_dias):
+	## {gobierno: su entrada del índice, epoca: la entrada de su época, dia}; {} sin uno (el gobierno en curso, el último de la colección).
+	## Lo usan el texto de lo que vino después y «Jugar el gobierno siguiente» de la pantalla final: siempre el mismo gobierno.
+	if bool(g.get("en_curso", false)) or not g.has("desde") or not g.has("hasta"):
+		return {}
+	var ce: Dictionary = (Epoca.indice().get("escenario", {}) as Dictionary).get("eventos", {})
+	var tol := int(_cfg().get("tolerancia_dias", 0))
+	var desde := EpocaEventos._dias(String(g["desde"]), ce)
+	var fin := EpocaEventos._dias(String(g["hasta"]), ce)
+	var out := {}
+	for e in Epoca.indice().get("epocas", []):
+		for x in e.get("gobiernos", []):
+			var d := EpocaEventos._dias(String(x["desde"]), ce)
+			if d > desde and d >= fin - tol and (out.is_empty() or d < int(out["dia"])):
+				out = {"gobierno": x, "epoca": e, "dia": d}
+	return out
+
+
+static func gobierno_siguiente(gob_id: String) -> String:
+	## Id del gobierno que sigue a `gob_id` en la historia real (siguiente); "" si no hay (hoy) o `gob_id` no es de las épocas.
+	if gob_id == "":
+		return ""
+	var s := siguiente(Epoca.gobierno(Epoca.epoca_de(gob_id), gob_id))
+	return "" if s.is_empty() else String((s["gobierno"] as Dictionary).get("id", ""))
 
 
 static func _siguiente(cfg: Dictionary, x: Dictionary, gs: Dictionary) -> String:

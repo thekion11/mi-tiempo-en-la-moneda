@@ -158,6 +158,15 @@ def revisar(clasif: dict, cartas: list, eventos: dict, clasif_ev: dict) -> list:
     if err:
         return err
     ids = [c["id"] for c in cartas]
+    cc = clasif.get("con_congreso", {})
+    if not isinstance(cc, dict):
+        err.append("«con_congreso» es un diccionario {id de carta: razón de una línea}")
+    else:
+        for i, r in cc.items():
+            if i not in ids:
+                err.append(f"«con_congreso»: «{i}» no es una carta del juego")
+            elif not isinstance(r, str) or not r.strip() or "\n" in r:
+                err.append(f"«con_congreso»: «{i}» lleva una razón de una línea")
     if len(set(ids)) != len(ids):
         err.append("hay ids de carta repetidos en data/")
     por_id = {c["id"]: c for c in cartas}
@@ -221,8 +230,16 @@ def copia_indice() -> dict:
     return {"nota": "Copia de tools/epocas_cartas.json (clasificación con su método y razón; ver ese archivo). «desde»: primer año en que "
                     "la carta tiene sentido; Epoca.a_escenario la quita de los gobiernos que empiezan antes (campo «quitar_cartas» del "
                     "escenario), junto con las que se desbloquean con un evento que se quita, y deja las necesarias para el piso del mazo "
-                    "(EscenarioCartas.reservar). Las cartas que no están aquí son atemporales.",
-            "desde": desde_por_id(leer(CLASIFICACION))}
+                    "(EscenarioCartas.reservar). Las cartas que no están aquí son atemporales. «con_congreso»: las que suponen un Congreso en funciones; "
+                    "se quitan de los gobiernos sin Congreso y el piso del mazo no las devuelve.",
+            "desde": desde_por_id(leer(CLASIFICACION)), "con_congreso": con_congreso(leer(CLASIFICACION))}
+
+
+def con_congreso(clasif: dict) -> list:
+    """Ids de las cartas que suponen un Congreso en funciones (bancadas, comités, el Senado, debate en las cámaras), en el orden del
+    catálogo: Epoca.a_escenario las quita de los gobiernos sin Congreso y el piso del mazo no las devuelve (repaso conjunto 2, R1 E4)."""
+    cc = clasif.get("con_congreso", {})
+    return [c["id"] for c in cartas_juego() if c["id"] in cc]
 
 
 def errores_indice(copia: dict, clasif_ev: dict) -> list:
@@ -252,6 +269,8 @@ def autoprueba(clasif: dict, cartas: list, eventos: dict, clasif_ev: dict) -> li
         "sección cartas vieja": lambda k: k["cartas"][disenada].update(desde=ANIO_MAX),
         "cota con patrón malo": lambda k: k["cotas"].append({"id": "x", "patron": "(", "desde": 1990, "razon": "x", "fuente": "x"}),
         "cota sin fuente": lambda k: k["cotas"].append({"id": "x", "patron": "x", "desde": 1990, "razon": "x"}),
+        "con_congreso con carta que no existe": lambda k: k.setdefault("con_congreso", {}).update(carta_que_no_existe="x"),
+        "con_congreso sin razón": lambda k: k.setdefault("con_congreso", {}).update({disenada: ""}),
     }
     if con_cota:
         casos["carta antes que su cota"] = lambda k: k["manual"][con_cota].update(desde=ANIO_MIN)
