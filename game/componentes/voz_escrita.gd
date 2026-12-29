@@ -168,6 +168,8 @@ static func componer(id: String, situacion: String, animo: String, ctx: Dictiona
 		if res != previa and String(_dichas.get(res, id)) == id:  # ni su línea anterior ni una que otro dijo hace poco
 			_recordar(nucleo)
 			break
+	if not mul.is_empty() and res.contains(String(mul["texto"])):  # solo cuenta si la frase típica quedó de verdad en la línea
+		VozPerfiles.muletilla_dicha(p)
 	_ultimo[id] = res
 	_dichas[res] = id
 	_dichas_orden.append(res)
@@ -216,8 +218,8 @@ static func _armar(p: Dictionary, situacion: String, animo: String, ctx: Diction
 	if propia and es_resp and apertura == "" and not frio:  # respuestas: núcleos y cierres cortos compartidos; su apertura la hace suya
 		apertura = _pieza(p.get("aperturas", []), h >> 2)
 	var fija := -1
-	if not mul.is_empty():
-		fija = 0 if bool(mul["al_inicio"]) and not _saluda(nucleo) else 4
+	if not mul.is_empty() and not (bool(mul["al_inicio"]) and _saluda(nucleo)):  # una frase de inicio no va al final: si el núcleo saluda, esta línea no la lleva
+		fija = 0 if bool(mul["al_inicio"]) else 4
 		if fija == 0:
 			apertura = String(mul["texto"])
 		else:

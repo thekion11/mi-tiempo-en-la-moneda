@@ -316,7 +316,7 @@
    "bio": "She never ends an interview without the day's message, sometimes without the numbers. Seeks a middle ground between State and market and respects institutions to the letter.",
    "alias": "The Spokeswoman Ex-Governor",
    "voz.muletillas.0": "I'll talk to them.",
-   "voz.muletillas.1": "Let's give it one more turn."
+   "voz.muletillas.1": "Let's think it over once more."
   },
   "min_economia_b": {
    "cartera": "Ministry of Economy, Development and Tourism",
@@ -739,7 +739,7 @@
    "bio": "Worked thirty years at the municipal social-assistance office. Light on red tape and loved in the poorer neighbourhoods, though she rarely delivers a big number.",
    "alias": "The Social Worker from La Pintana",
    "voz.muletillas.0": "We don't have to fight over everything.",
-   "voz.muletillas.1": "Let's give it one more turn."
+   "voz.muletillas.1": "Let's think it over once more."
   },
   "min_educacion_d": {
    "cartera": "Ministry of Education",
@@ -766,7 +766,7 @@
    "bio": "Was a union leader at a state-owned mine. Saves on negotiating tables, but business distrusts every announcement.",
    "alias": "The Copper Union Leader",
    "voz.muletillas.0": "Step by step, President.",
-   "voz.muletillas.1": "Let's give it one more turn."
+   "voz.muletillas.1": "Let's think it over once more."
   },
   "min_obras_d": {
    "cartera": "Ministry of Public Works",

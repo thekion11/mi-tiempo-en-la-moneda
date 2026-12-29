@@ -2548,6 +2548,39 @@
    "Le traigo el dato.",
    "Le traigo el dato, no la opinión."
   ],
+  "muletillas_nota": "Frases típicas de la ficha de habla (data/ministros.json, asesores.json, figuras_entorno.json; esos archivos no se tocan: ministros.json entra en la huella). VozPerfiles._ficha las ajusta al armar el perfil: muletillas_neutras cambia la que trata al jugador con género («Tranquilo») por una neutra (dueño: trato neutro; el vocativo «Presidente» se mantiene); muletillas_trato quita la que pide usted a quien tutea (o al revés); muletillas_quien deja una frase solo a los ids que empiezan así (la directiva es de un partido o una coalición, no del canciller ni del jefe de la oposición).",
+  "muletillas_neutras": [
+   [
+    "Tranquilo, que esto sale.",
+    "Calma, que esto sale."
+   ]
+  ],
+  "muletillas_trato": {
+   "usted": [
+    "Mire, se lo digo claro.",
+    "Permítame una precisión.",
+    "Mire, Presidente…",
+    "Le hablo con franqueza.",
+    "Con todo respeto.",
+    "Con todo respeto, Presidente.",
+    "Le cuento lo que dicen en la calle.",
+    "Le traigo el dato.",
+    "Le traigo el dato, no la opinión.",
+    "Le dejo la minuta.",
+    "Déjeme hablar con la bancada.",
+    "Esto prende, se lo digo.",
+    "Mida el tiempo de viaje.",
+    "Mire el grupo que se le está yendo.",
+    "Pregúntele a un alcalde."
+   ],
+   "tu": []
+  },
+  "muletillas_quien": {
+   "Lo resolvió la directiva.": [
+    "coalicion:",
+    "partido:"
+   ]
+  },
   "origen": [
    "Allá en {origen} esto se entiende distinto.",
    "En {origen} me lo preguntan en la calle.",

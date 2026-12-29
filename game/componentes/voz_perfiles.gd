@@ -109,6 +109,9 @@ static func perfil(id: String, d: Dictionary = {}) -> Dictionary:
 	if mano is Dictionary:
 		p.merge(mano, true)
 		p["a_mano"] = true
+		var v: Variant = base.get("voz")
+		if v is Dictionary and not (mano as Dictionary).has("muletillas"):  # el trato escrito a mano manda también en sus frases típicas
+			p["muletillas"] = muletillas_de(id, String(p["trato"]), (v as Dictionary).get("muletillas", []))
 	if d.is_empty():
 		_cache[id] = p
 	return p
@@ -199,13 +202,35 @@ static func _ficha(p: Dictionary, v: Dictionary, g: Dictionary) -> void:
 			break
 	if String(v.get("origen", "")) != "":
 		p["origen"] = String(v["origen"])
-	p["muletillas"] = (v.get("muletillas", []) as Array).filter(func(x: Variant) -> bool: return x is String and x != "")
+	p["muletillas"] = muletillas_de(String(p.get("id", "")), String(p["trato"]), v.get("muletillas", []), g)
+
+
+static func muletillas_de(id: String, trato: String, lista: Variant, g: Dictionary = {}) -> Array:
+	## Las frases típicas de la ficha, ajustadas (voces_escritas.json › generador): la que trata al jugador con género pasa a su forma
+	## neutra (muletillas_neutras; «Presidente» se queda); se quita la que pide el otro trato (muletillas_trato: «Con todo respeto.» no va
+	## con quien tutea) y la que no es de su contexto (muletillas_quien: solo los ids que empiezan así).
+	if g.is_empty():
+		g = datos().get("generador", {})
+	var neutras := {}
+	for par in g.get("muletillas_neutras", []):
+		neutras[String(par[0])] = String(par[1])
+	var otro: Array = (g.get("muletillas_trato", {}) as Dictionary).get("usted" if trato == "tu" else "tu", [])
+	var quien: Dictionary = g.get("muletillas_quien", {})
+	var out: Array = []
+	for x in (lista if lista is Array else []):
+		if not x is String or x == "" or otro.has(x):
+			continue
+		if quien.has(x) and not (quien[x] as Array).any(func(pre: Variant) -> bool: return id.begins_with(String(pre))):
+			continue
+		out.append(String(neutras.get(x, x)))
+	return out
 
 
 static func muletilla(p: Dictionary, h: int) -> Dictionary:
-	## Cuenta una línea nueva de `p` y dice si lleva una de sus frases típicas: {texto (en el idioma de la interfaz), al_inicio}, o {} si
+	## Cuenta una línea nueva de `p` y dice si le toca una de sus frases típicas: {texto (en el idioma de la interfaz), al_inicio}, o {} si
 	## no toca. Nunca antes de MULETILLA_CADA líneas desde la anterior; desde ahí, según `h`, y a más tardar dos líneas después. Alterna
-	## sus frases. La primera puede salir en su primera o segunda línea. Va al inicio si está en generador › muletillas_al_inicio.
+	## sus frases. La primera puede salir en su primera o segunda línea. Va al inicio si está en generador › muletillas_al_inicio. La cuenta
+	## de la frase (cuál toca y desde cuándo) solo avanza con muletilla_dicha, cuando la frase quedó de verdad en la línea.
 	var l: Array = p.get("muletillas", [])
 	var id := String(p.get("id", ""))
 	if l.is_empty() or id == "":
@@ -215,10 +240,21 @@ static func muletilla(p: Dictionary, h: int) -> Dictionary:
 	var hueco := int(v[0]) - int(v[1])
 	if hueco < MULETILLA_CADA or (hueco < MULETILLA_CADA + 2 and h % 2 == 1):
 		return {}
-	v[1] = v[0]
 	var es := String(l[int(v[2]) % l.size()])
-	v[2] = int(v[2]) + 1
-	return {"texto": Idioma.t(es), "al_inicio": (datos().get("generador", {}).get("muletillas_al_inicio", []) as Array).has(es)}
+	var al_inicio := (datos().get("generador", {}).get("muletillas_al_inicio", []) as Array).has(es)
+	if not al_inicio:  # la forma neutra de una frase de inicio también va al inicio
+		for par in datos().get("generador", {}).get("muletillas_neutras", []):
+			if String(par[1]) == es and (datos().get("generador", {}).get("muletillas_al_inicio", []) as Array).has(String(par[0])):
+				al_inicio = true
+	return {"texto": Idioma.t(es), "al_inicio": al_inicio}
+
+
+static func muletilla_dicha(p: Dictionary) -> void:
+	## La frase típica que dio muletilla() quedó en la línea: cuenta desde aquí y la próxima vez toca la otra.
+	var v: Variant = _vistas.get(String(p.get("id", "")))
+	if v is Array:
+		v[1] = v[0]
+		v[2] = int(v[2]) + 1
 
 
 static func olvidar_vistas() -> void:

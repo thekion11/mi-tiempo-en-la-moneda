@@ -4,6 +4,10 @@ extends SceneTree
 ## generador de voz (VozPerfiles) usa esa ficha: el perfil sigue su registro y su humor, y las líneas (VozEscrita) dicen sus frases típicas
 ## de vez en cuando (nunca dos veces seguidas: a lo más una cada CADA apariciones, alternando las dos). Personajes con
 ## fichas distintas suenan distinto, y en inglés las frases típicas salen en inglés (data/i18n/en).
+## Revisión: «Tranquilo, que esto sale.» trata al jugador en masculino y sale como «Calma, que esto sale.» (generador › muletillas_neutras;
+## el vocativo «Presidente» se queda); una frase de usted no va con quien tutea y «Lo resolvió la directiva.» solo con partidos y
+## coaliciones; una frase de inicio no termina al final (si el núcleo saluda, esa línea no la lleva) y la cuenta solo avanza si la frase
+## quedó en la línea; partida nueva o cargada empieza la cuenta de cero (main.gd llama a VozEscrita.olvidar).
 
 const ARCHIVOS: Array[String] = ["res://data/ministros.json", "res://data/asesores.json", "res://data/figuras_entorno.json"]
 const VUELTAS := 14
@@ -26,6 +30,8 @@ func _init() -> void:
 	_dice_sus_frases(fichas)
 	_suenan_distinto()
 	_modulo_nuevo()
+	_ajustes_ficha(fichas)
+	_inicio_y_cuenta()
 	_ingles(fichas)
 	print("test_voz_personajes: ", "OK" if _fallos == 0 else "FALLO")
 	IdiomaDatos.soltar()  # las traducciones con script registradas al cerrar hacen abortar a Godot
@@ -51,7 +57,7 @@ func _perfil_sigue_ficha(fichas: Dictionary) -> void:
 		var v: Dictionary = fichas[id]
 		var p := VozPerfiles.perfil(String(id))
 		_check(not VozPerfiles.datos_de(String(id)).is_empty(), "%s: el catálogo de voces lo conoce" % id)
-		_check(p.get("muletillas", []) == v["muletillas"], "%s: el perfil trae sus dos frases típicas" % id)
+		_check(p.get("muletillas", []) == VozPerfiles.muletillas_de(String(id), String(p["trato"]), v["muletillas"]), "%s: el perfil trae sus frases típicas (ajustadas)" % id)
 		if not bool(p.get("a_mano", false)) and (String(p["registro"]) != String(regs[v["registro"]]) or String(p["trato"]) != String(v["trato"])
 				or String(p["origen"]) != String(v["origen"])):
 			malos += 1
@@ -73,7 +79,9 @@ func _dice_sus_frases(fichas: Dictionary) -> void:
 	var seguidas := 0
 	var una_sola := 0
 	for id in fichas:
-		var mul: Array = fichas[id]["muletillas"]
+		var mul: Array = VozPerfiles.perfil(String(id)).get("muletillas", [])
+		if mul.is_empty():
+			continue
 		var donde: Array[int] = []
 		var cuales := {}
 		var lineas := _lineas(String(id), VUELTAS, "es")
@@ -124,6 +132,63 @@ func _modulo_nuevo() -> void:
 	_check(p["muletillas"] == ["Frase uno de prueba.", "Frase dos de prueba."], "y trae sus frases típicas")
 
 
+func _ajustes_ficha(fichas: Dictionary) -> void:
+	## Lo que se ajusta de las frases de la ficha (sin tocar data/ministros.json, que entra en la huella).
+	var con_tranquilo := 0
+	var neutras := 0
+	for id in fichas:
+		var mul: Array = VozPerfiles.perfil(String(id)).get("muletillas", [])
+		con_tranquilo += 1 if mul.has("Tranquilo, que esto sale.") else 0
+		neutras += 1 if mul.has("Calma, que esto sale.") and (fichas[id]["muletillas"] as Array).has("Tranquilo, que esto sale.") else 0
+	_check(con_tranquilo == 0 and neutras == 5, "nadie le dice «Tranquilo» al jugador: los 5 dicen «Calma, que esto sale.» (%d con «Tranquilo», %d neutras)" % [con_tranquilo, neutras])
+	_check(VozPerfiles.perfil("min_economia")["muletillas"] == ["Calma, que esto sale.", "Hay que sentarse a la mesa."], "la ministra de Economía: %s" % [VozPerfiles.perfil("min_economia")["muletillas"]])
+	_check((VozPerfiles.perfil("min_educacion")["muletillas"] as Array).has("Al tiro, Presidente."), "el vocativo «Presidente» se queda")
+	var mentor: Array = VozPerfiles.perfil("entorno:mentor")["muletillas"]
+	_check(not mentor.has("Con todo respeto.") and not mentor.has("Lo resolvió la directiva."), "el mentor tutea: sin «Con todo respeto.» ni la directiva (%s)" % [mentor])
+	for id in ["elenco:mundo", "elenco:oposicion"]:
+		var l: Array = VozPerfiles.perfil(id)["muletillas"]
+		_check(not l.has("Lo resolvió la directiva.") and l.has("Con todo respeto."), "%s: sin la directiva, con su «Con todo respeto.» (%s)" % [id, l])
+	for id in ["coalicion:liga_laica", "partido:leiva"]:
+		_check((VozPerfiles.perfil(id)["muletillas"] as Array).has("Lo resolvió la directiva."), "%s sí tiene directiva" % id)
+	_check((VozPerfiles.perfil("entorno:bancada")["muletillas"] as Array).size() == 2, "el excompañero de bancada tutea y sus dos frases van con eso")
+	var g: Dictionary = VozPerfiles.datos()["generador"]
+	for f in g["muletillas_trato"]["usted"]:
+		_check(VozPerfiles.muletillas_de("x", "tu", [f]).is_empty() and VozPerfiles.muletillas_de("x", "usted", [f]) == [f], "«%s» es de usted" % f)
+
+
+func _inicio_y_cuenta() -> void:
+	## Una frase de inicio no se va al final: si el núcleo saluda, esa línea no la lleva. La cuenta solo avanza si la frase quedó.
+	var mul := {"texto": "Vamos por partes.", "al_inicio": true}
+	var p := VozPerfiles.perfil("min_vivienda_c")
+	var con_saludo := VozEscrita._armar(p, "saludo", "neutral", {}, 12345, "Buenos días, Presidente. Traigo el informe.", false, mul)
+	_check(not con_saludo.contains("Vamos por partes."), "una frase de inicio no va después de un saludo: «%s»" % con_saludo)
+	var sin_saludo := VozEscrita._armar(p, "saludo", "neutral", {}, 12345, "Traigo el informe de la semana.", false, mul)
+	_check(sin_saludo.begins_with("Vamos por partes."), "sin saludo va al inicio: «%s»" % sin_saludo)
+	var q := VozPerfiles.perfil("cuenta_prueba", {"id": "cuenta_prueba", "voz": {"registro": "formal", "trato": "usted", "muletillas": ["Frase A.", "Frase B."]}})
+	VozEscrita.olvidar()
+	var primera := {}
+	for _i in range(CADA + 2):
+		primera = VozPerfiles.muletilla(q, 1)
+		if not primera.is_empty():
+			break
+	_check(String(primera.get("texto", "")) == "Frase A.", "le toca su primera frase (%s)" % [primera])
+	var otra := VozPerfiles.muletilla(q, 1)  # la anterior no quedó en la línea: sigue tocando la misma, sin esperar
+	_check(String(otra.get("texto", "")) == "Frase A.", "si la frase no quedó, la cuenta no avanza (%s)" % [otra])
+	VozPerfiles.muletilla_dicha(q)
+	_check(VozPerfiles.muletilla(q, 1).is_empty(), "si quedó, espera %d líneas" % CADA)
+	var siguiente := {}
+	for _i in range(CADA + 2):
+		siguiente = VozPerfiles.muletilla(q, 1)
+		if not siguiente.is_empty():
+			break
+	_check(String(siguiente.get("texto", "")) == "Frase B.", "y después toca la otra (%s)" % [siguiente])
+	VozEscrita.olvidar()
+	_check(String(VozPerfiles.muletilla(q, 0).get("texto", "")) == "Frase A.", "olvidar() empieza la cuenta de cero")
+	for ruta in ["res://game/main.gd", "res://game/componentes/migracion_guardado.gd"]:
+		_check(FileAccess.get_file_as_string(ruta).count("VozEscrita.olvidar()") >= (2 if ruta.ends_with("main.gd") else 1), "%s olvida las voces al crear o cargar una partida" % ruta)
+	VozEscrita.olvidar()
+
+
 func _ingles(fichas: Dictionary) -> void:
 	Idioma.aplicar("en")
 	var sin_traducir: Array[String] = []
@@ -132,6 +197,9 @@ func _ingles(fichas: Dictionary) -> void:
 			if Idioma.t(String(f)) == String(f):
 				sin_traducir.append(String(f))
 	_check(sin_traducir.is_empty(), "las 324 frases típicas tienen inglés (faltan %s)" % [sin_traducir])
+	for par in [["Calma, que esto sale.", "Easy now, this will come through."], ["En la sala se nota al tiro.", "In the classroom you notice it right away."],
+			["Démosle una vuelta más.", "Let's think it over once more."]]:
+		_check(Idioma.t(String(par[0])) == String(par[1]), "«%s» en inglés: «%s»" % [par[0], Idioma.t(String(par[0]))])
 	VozEscrita.olvidar()
 	var l := _lineas("as_economista", 8, "en")
 	var todo := "\n".join(l)
