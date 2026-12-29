@@ -2910,6 +2910,18 @@ Segunda de las cinco ideas de metro que eligió el dueño («Prepara las cinco»
 - **La pantalla se rehízo (dueño, 28-dic-2026: «Rehacer la pantalla»; de líneas libres dijo «que sea estilo cartas y que no se vea como un formulario»):** la ficha de una línea es una mesa de juego. Arriba, la línea en corte y viva (`EscenaLinea`): la ciudad, un andén por estación con más o menos gente, los vehículos pasando tan seguido como decides y, de noche, la ciudad encendida. La estación que tocas habla (`VozAnden`). Abajo, tres cartas (`CartaServicio`): cada cuánto pasa, abrir de noche y comprar vehículos. Probar una carta cambia el dibujo y dice qué movería; solo jugarla cambia la partida, y frecuencia y horario se juegan juntos. La línea queda fija mientras se desplazan las cartas. Los números completos siguen, detrás de «Ver los números». Las reglas y las cuentas no cambiaron.
 - **Archivos generados:** cambian las huellas de oro y la partida de muestra, porque la mecánica es nueva. Ningún tope cambió. Pruebas: `tests/test_red_metro.gd`.
 
+## Elegir la cara de tu personaje (29-dic-2026)
+
+Pedido del dueño (4-dic-2026, «y que sea mas profundo», sobre la personalización del personaje; 29-dic-2026, «esas 68 tambien agregalas»: entrada 7 del registro de lo pendiente). Hasta ahora la cara salía del nombre y no se podía cambiar.
+
+- **Qué se agrega:** una hoja (`HojaCara`) con tu busto y la banda arriba y, abajo, cartas chicas con tu misma cara llevando cada opción: 18 peinados, 8 colores de pelo, 6 pieles, 6 formas, ojos, cejas, nariz, boca, lentes, barba, aros, collar, pecas, lunar y 6 prendas en 8 colores. Se toca una y se la pone. «Al azar» y «La de tu nombre» (la de siempre). Todas las opciones están abiertas a cualquiera: el juego no pregunta ni supone nada.
+- **Dónde:** al crear el personaje, al empezar la carrera y en «Tu personaje» durante la partida. Quien juega como un gobernante de la época conserva la de ese personaje.
+- **Dónde se ve:** en todo lo que ya dibujaba tu cara (ficha, televisión, debates, carrera). Con los años, las canas llegan igual.
+- **Primer repaso (otro revisor, 6 de 10):** corregido todo lo grave y lo mediano. Un nombre de cada diez no podía elegir color de pelo; la cara de un personaje abandonado podía quedar en otro; con solo el peinado elegido, la televisión mostraba otra ropa (ahora elegir una cosa fija toda la cara); «La de tu nombre» no se respetaba si había una guardada; el teclado se quedaba en la pantalla de atrás. La cara viaja con el personaje hasta que empieza la partida, así que sobrevive si el teléfono cierra la app. En la piel más oscura, nariz, cejas y boca tienen más contraste.
+- **Cómo se guarda:** por nombre, en `user://caras.json` (`CaraJugador`): la misma persona se ve igual en la carrera y en La Moneda. No entra al guardado, a la repetición ni a la huella; un archivo dañado vuelve a la cara del nombre.
+- **Quedó fuera:** el uniforme militar como prenda. Del mismo diseño siguen pendientes la región natal, el apodo y elegir vínculos y pasado.
+- **Prueba:** `tests/test_cara_jugador.gd`.
+
 ## Días difíciles en tu red (27-dic-2026)
 
 Tercera de las cinco ideas de metro que eligió el dueño («Prepara las cinco», 26-dic-2026). Rama propia, sobre la de pasajeros, porque depende de ella; sin unir hasta su sí.
@@ -2979,3 +2991,14 @@ Cambio de la aprobación media del gobierno contra la misma partida sin puntos (
 - **Sin Carrera nada cambia:** las huellas de oro son las mismas (los bots no responden noches) y 16 gobiernos respondiendo noches hasta la semana 200 dan la misma secuencia de escenas y la misma huella que main 4df2ae1, salvo que rompas la promesa del domingo o de febrero. Cambia la huella de los datos, como con cualquier cambio en `leyes.json`: por eso se regenera `muestras/partida_anio3.json`.
 - **Pruebas:** `tests/test_carrera_familia_moneda.gd` (casado con hija, sin pareja, separado, padres contigo y en residencia, sin Carrera, vida de antes, replay e instantánea, datos raros, tope, y todos los textos en español e inglés para ocho familias); capturas: `tests/captura_carrera_familia.gd`.
 - **Segundo revisor (29-dic-2026):** jugó 280 vidas y 10 gobiernos; sin errores de texto, y encontró cuatro fallas, corregidas. (1) Quien gobernó sin jugar la Carrera y volvía a ella perdía a Andrea, Tomás y Elena y podía formar otra familia: ahora siguen (`familia.de_siempre`; solo en vidas nuevas). (2) Cumplir la promesa dejaba las ausencias: la opción lleva `familia: al_dia`. (3) Con tus padres en una residencia, tu madre te esperaba en tu cocina. (4) Una familia dañada en la copia de la vida daba errores: `CarreraFamilia.valida` la descarta y se rehace. Además: los puntos distinguían poco (69 % llegaba con 2), así que alcaldía, subsecretaría y diputación bajan de 2 a 1; tu madre sigue hasta tus 70 si cuidas de tus padres; «La luz de la cocina» no se repite y «Semana contigo» llega hasta los 17. Prueba: `tests/test_carrera_familia_vuelta.gd`.
+
+## Sonidos propios de las inauguraciones (29-dic-2026)
+
+**Origen:** ítem 50 del plan de la semana del 29-dic (registro de pendientes): las inauguraciones no tenían sonidos propios. Solo presentación: `sim/` no se toca; no cambian efectos, azar, guardado ni huellas de oro.
+
+**Qué suena:** al cortar la cinta, la escuela toca su `campanilla` en lugar de la fanfarria (su botón es «Tocar la campana»). Las familias de Metro, tranvía y trenes suman `tren` y las de buses suman `bus`, cuando cae la cinta (`Inauguracion.LLEGADA`). Teleférico, ascensor, barcaza y ciclovía siguen solo con la fanfarria. En tono sobrio (crisis, dictadura, cementerio) no suena la llegada. Con movimiento reducido el sonido de llegada suena igual, sin la animación.
+
+**Síntesis** (`tools/audio/generar_sonidos.py campanilla tren bus`, sin muestras de terceros): campana de mano con parciales inarmónicos; tren con zumbido del motor que baja, golpes de ruedas en las juntas cada vez más espaciados y un aviso genérico de dos tonos (no el de ninguna red real); bus con motor que baja de vueltas (armónicos de unos 160 a 575 Hz y latido de pistones, para que se oiga en el parlante de un teléfono), soplo del freno de aire y dos toques de bocina. Volumen -8 dB en `Feedback.VOLUMENES`.
+
+**Pruebas:** `tests/test_sonidos_inauguracion.gd` (familias de `LLEGADA` existen, sonidos registrados y archivos de 0,5 a 4 s).
+
