@@ -5519,8 +5519,8 @@ msgstr "That party broke with you recently: first ask for reconciliation in the 
 msgid "Bloque: %s · senadores no electos, votan cada ley pero no entran a la coalición."
 msgstr "Bloc: %s · unelected senators, they vote on every bill but do not join the coalition."
 
-msgid "Los senadores designados y vitalicios no son un partido: votan cada ley, pero no entran a la coalición."
-msgstr "Designated and life senators are not a party: they vote on every bill, but they do not join the coalition."
+msgid "Los senadores designados y vitalicios no se eligen ni entran a pactos: invita a un partido elegido y negocia sus votos ley por ley."
+msgstr "Designated and life senators are not elected and do not join pacts: invite an elected party and negotiate their votes bill by bill."
 
 #: game/componentes/razones.gd:259
 msgid "Elige ceder, negociar o no ceder."
@@ -24448,3 +24448,6 @@ msgstr "Your power “%s” is ready. Tap to use it."
 #: game/componentes/aviso_poderes.gd:44
 msgid "Tienes %d poderes listos. Toca para verlos."
 msgstr "You have %d powers ready. Tap to see them."
+
+msgid "«congreso.institucionales» lleva «senadores» (menos que el Senado) y «partidos» (ids distintos)."
+msgstr "«congreso.institucionales» needs «senadores» (fewer than the Senate) and «partidos» (distinct ids)."

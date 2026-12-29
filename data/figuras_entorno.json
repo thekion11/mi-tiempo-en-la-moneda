@@ -38,12 +38,12 @@
           "En Magallanes nos sentimos lejos de todo, menos de este pacto. Por eso vengo en persona."
         ],
         "apoyo": [
-          "Las técnicas de los hospitales del sur se van a enterar de esto. Y se lo van a agradecer.",
+          "Las técnicas de los hospitales del sur se van a enterar de esto por el {sigla}. Y se lo van a agradecer.",
           "Esto es lo que el {sigla} vino a hacer al gobierno. Cuente con nuestros votos."
         ],
         "critica": [
           "Con respeto: un discurso no acorta ninguna lista de espera.",
-          "La atención primaria sigue a pan y agua, y en mi partido ya no se aguantan."
+          "La atención primaria sigue a pan y agua, y en el {sigla} ya no se aguantan."
         ]
       },
       "partido": "laborismo_austral"
@@ -81,11 +81,11 @@
       "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Cuenta votos antes que nadie y negocia en los pasillos del Congreso la reforma política y los cambios a la educación.",
       "lineas": {
         "saludo": [
-          "Ya conté los votos de la semana. Siéntese, que hay noticias buenas y de las otras.",
+          "Ya conté los votos del {sigla} y los ajenos. Siéntese, que hay noticias buenas y de las otras.",
           "Me crucé con medio Senado en el pasillo. Le traigo el resumen sin adornos."
         ],
         "apoyo": [
-          "Lo dejamos amarrado en comisión. Ni la oposición se dio cuenta de cuándo pasó.",
+          "Lo dejamos amarrado en comisión con los votos del {sigla}. Ni la oposición se dio cuenta de cuándo pasó.",
           "Así da gusto negociar: con un gobierno que sabe para dónde va."
         ],
         "critica": [
@@ -128,11 +128,11 @@
       "lineas": {
         "saludo": [
           "Le traje queso de cabra de San Javier. Y una lista de escuelas que se llueven.",
-          "En mi comuna la gente todavía le tiene fe a este gobierno. Cuidémosla."
+          "En mi comuna la gente todavía le tiene fe a este gobierno y al {sigla}. Cuidemos esa fe."
         ],
         "apoyo": [
           "Por fin una medida que llega hasta donde termina el pavimento.",
-          "Las escuelas rurales también existen, y hoy se notó. Gracias de corazón."
+          "Las escuelas rurales también existen, y hoy se notó. Gracias de corazón, de parte de todo el {sigla}."
         ],
         "critica": [
           "Desde Santiago todo se ve cerca. Pruebe a esperar la micro rural un día de lluvia.",
@@ -175,7 +175,7 @@
       "lineas": {
         "saludo": [
           "En el puerto me preguntan si este gobierno es de ellos. Ayúdeme a contestarles.",
-          "Vengo del turno de la mañana. Sea breve, que los compañeros me esperan."
+          "Vengo del turno de la mañana. Sea breve, que los compañeros del {sigla} me esperan."
         ],
         "apoyo": [
           "Eso es pararse del lado de los que cargan los contenedores. Bien hecho.",
@@ -220,7 +220,7 @@
       "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Empuja la agenda verde y más poder para las regiones, y lo cuenta en redes antes de que termine la sesión.",
       "lineas": {
         "saludo": [
-          "Ya subí la foto de la reunión. Ojalá salgamos con algo que valga el posteo.",
+          "Ya subí la foto de la reunión a las cuentas del {sigla}. Ojalá salgamos con algo que valga el posteo.",
           "Vengo de Valparaíso con tres peticiones de los cerros y la batería del celular en rojo."
         ],
         "apoyo": [
@@ -266,7 +266,7 @@
       "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Busca acuerdos de centro: crecimiento con reglas claras y reformas que pasen el Congreso con votos de ambos lados.",
       "lineas": {
         "saludo": [
-          "Traigo dos planillas: una optimista y otra realista. Empecemos por la segunda.",
+          "Traigo dos planillas del {sigla}: una optimista y otra realista. Empecemos por la segunda.",
           "Desde Concepción se ve el país con otra calma. Conversemos con números."
         ],
         "apoyo": [
@@ -317,7 +317,7 @@
           "Vengo a hablar de educación pública, como siempre. Y como siempre, con argumentos."
         ],
         "apoyo": [
-          "La escuela pública agradece que alguien la tome en serio.",
+          "La escuela pública agradece que alguien la tome en serio. El {sigla}, también.",
           "Un Estado laico que cumple su palabra: el {sigla} no pide más."
         ],
         "critica": [
@@ -367,8 +367,8 @@
           "El {sigla} va a defender esto en cada cabildo del sur."
         ],
         "critica": [
-          "Otro permiso firmado lejos de la cuenca. En mi partido eso duele.",
-          "El agua no espera a que terminen las negociaciones del Congreso."
+          "Otro permiso firmado lejos de la cuenca. En el {sigla} eso duele.",
+          "El agua no espera a que terminen las negociaciones del Congreso, y el {sigla} tampoco."
         ]
       },
       "partido": "territorios_verdes"
@@ -406,7 +406,7 @@
       "lineas": {
         "saludo": [
           "Tengo diez minutos y cuatro preguntas sobre el presupuesto.",
-          "Revisé las cifras. Algunas cuadran."
+          "Revisé las cifras con el equipo del {sigla}. Algunas cuadran."
         ],
         "apoyo": [
           "Cuadra. El {sigla} lo apoya.",
@@ -414,7 +414,7 @@
         ],
         "critica": [
           "Esta partida no tiene de dónde salir. Se la devuelvo con preguntas.",
-          "Prometer sin financiamiento es endeudar al próximo gobierno."
+          "Prometer sin financiamiento es endeudar al próximo gobierno. El {sigla} no firma eso."
         ]
       },
       "partido": "compromiso_civico"
@@ -452,7 +452,7 @@
       "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Habla por el comercio de barrio: pide seguridad en las calles y que los impuestos no ahoguen a las pymes.",
       "lineas": {
         "saludo": [
-          "Le traigo saludos del comercio de Rancagua. Y un par de reclamos, para no perder la costumbre.",
+          "Le traigo saludos del comercio de Rancagua y del {sigla}. Y un par de reclamos, para no perder la costumbre.",
           "Los almaceneros quieren saber una sola cosa: si a fin de mes les va a alcanzar."
         ],
         "apoyo": [
@@ -460,7 +460,7 @@
           "Hoy el {sigla} puede volver a los barrios con la frente en alto."
         ],
         "critica": [
-          "Otro impuesto más y bajamos la cortina. No lo digo yo, lo dicen los locatarios.",
+          "Otro impuesto más y bajamos la cortina. No lo digo yo ni el {sigla}: lo dicen los locatarios.",
           "Desconfío de los anuncios que no traen fecha. Y este no trae."
         ]
       },
@@ -503,7 +503,7 @@
         ],
         "apoyo": [
           "Energía limpia que crea empleo: esto el {sigla} lo firma y lo comparte.",
-          "Métricas claras y resultados a la vista. Así se gobierna en este siglo."
+          "Métricas claras y resultados a la vista: el estándar del {sigla}. Así se gobierna en este siglo."
         ],
         "critica": [
           "Mucha visión, poca ejecución. En mi rubro eso se llama quemar caja.",
@@ -550,7 +550,7 @@
         ],
         "apoyo": [
           "Firmeza y prudencia. El {sigla} respalda esta decisión sin reservas.",
-          "Esto es gobernar con autoridad. Cuente con nosotros."
+          "Esto es gobernar con autoridad. Cuente con el {sigla}."
         ],
         "critica": [
           "El gasto sigue creciendo más rápido que los ingresos. Eso no es sostenible.",
@@ -596,7 +596,7 @@
           "Le traigo mi columna del domingo antes de que salga. Por cortesía, no por miedo."
         ],
         "apoyo": [
-          "Hasta la calculadora quedó conforme. Y eso es mucho decir.",
+          "Hasta la calculadora del {sigla} quedó conforme. Y eso es mucho decir.",
           "Crecimiento con cuentas sanas: el {sigla} aplaude, y no aplaudimos seguido."
         ],
         "critica": [
@@ -639,11 +639,11 @@
       "lineas": {
         "saludo": [
           "Vengo de una asamblea en Antofagasta que duró hasta la medianoche. Traigo el acta.",
-          "Yo no hablo por un partido, hablo por los barrios. Escúcheme así."
+          "Yo no hablo por un partido, ni siquiera por el {sigla}: hablo por los barrios. Escúcheme así."
         ],
         "apoyo": [
           "En la población esto se va a notar. Y lo van a comentar en la feria.",
-          "Por una vez la asamblea y La Moneda pensaron lo mismo. Hay que celebrarlo."
+          "Por una vez la asamblea, el {sigla} y La Moneda pensaron lo mismo. Hay que celebrarlo."
         ],
         "critica": [
           "En el consultorio la hora sigue tardando tres meses. Eso es lo que me preguntan.",
@@ -686,7 +686,7 @@
       "lineas": {
         "saludo": [
           "Disculpe la hora: dejé a los seis en el colegio y vine directo.",
-          "Pensemos en una familia cualquiera de Chillán. Con eso en mente, conversemos."
+          "Pensemos en una familia cualquiera de Chillán, como las que representa el {sigla}. Con eso en mente, conversemos."
         ],
         "apoyo": [
           "Las familias que cuidan a alguien en la casa van a sentir este apoyo. Gracias.",
