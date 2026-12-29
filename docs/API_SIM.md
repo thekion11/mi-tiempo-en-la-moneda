@@ -1277,7 +1277,7 @@
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo.
 - `amanecer() -> void` — Cada semana de gobierno: lee lo nuevo del registro, mueve la lealtad de cada facción, revisa demandas y quiebres y recalcula los díscolos.
 - `nombre(i: int, es: bool = false) -> String` — Nombre de la facción `i` (texto de data/lineas_personajes.json › facciones › nombres; `es`: el original, para el registro).
-- `lider(i: int) -> Dictionary` — Líder ficticio de la facción `i`: {nombre, genero}. Sale por sorteo de leyes.json › facciones › lideres (varias personas por facción y
+- `lider(i: int) -> Dictionary` — Líder ficticio de la facción `i`: {nombre, genero}, sorteado con la semilla en leyes.json › facciones › lideres (la misma persona toda la carrera).
 
 ## `FichaLinea` (`sim/ficha_linea.gd`)
 
