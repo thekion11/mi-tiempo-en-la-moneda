@@ -207,7 +207,7 @@ const TEXTOS := {
 	"consulta_sin_pendiente": "No hay ninguna consulta de ministro abierta: espera la próxima, llega cada pocas semanas.",
 	"consulta_invalida": "Esa respuesta no existe: elige una de las opciones de la consulta.",
 	"voceria_invalida": "Esa acción de vocería no existe: elige una de la lista.",
-	"voceria_usada": "La vocería ya habló esta semana: vuelve a usarla la próxima semana.",
+	"voceria_usada": "La vocería ya habló esta semana: vuelve a usarla la próxima semana.", "retiro_sin_aliados": "No tienes aliados con quienes acordarlo: elige retirarlo en silencio o explicar por qué.",
 	"voceria_sin_logro": "Aún no hay logro que defender: cumple una promesa o termina una obra primero.",
 	"subsidio_invalido": "Ese subsidio o esa acción no existe: elige uno de la lista de gasto permanente.",
 	"subsidio_fuera_gobierno": "El gasto permanente solo se ajusta gobernando: espera a asumir el mandato.",
@@ -221,7 +221,7 @@ const TEXTOS := {
 	"acuerdo_no_vigente": "Solo se modernizan acuerdos vigentes: negocia primero el acuerdo y, cuando se ratifique, agrégale capítulos.",
 	"acuerdo_capitulo_hecho": "Ese capítulo ya está modernizado: elige otro capítulo u otro acuerdo.",
 	"acuerdo_negociando": "Ya hay una negociación comercial en curso: espera a que termine para empezar otra.",
-	"acuerdo_sin_capital": "No te alcanza el capital político para negociar: usa cartas que lo suban y vuelve a intentarlo.",
+	"acuerdo_sin_capital": "No te alcanza el capital político para negociar: usa cartas que lo suban y vuelve a intentarlo.", "acuerdo_suspendido": "Ese acuerdo hoy no rige: primero haz que vuelva desde «Responder».", "acuerdo_sin_tension": "Ese acuerdo está tranquilo: elige otro o sigue con tu semana.", "acuerdo_respuesta_reciente": "Acabas de responderles: espera unas semanas antes de insistir.",
 	"acuerdo_sin_propuesta": "No hay ninguna propuesta de un país abierta: espera la próxima, llega cada pocas semanas.",
 	"truco_invalido": "Ese truco no existe en esta etapa: elige otra estadística de la lista.",
 	"canje_promesa_no_pendiente": "Esa promesa ya está cumplida o no es tuya: elige otra promesa pendiente.",
@@ -258,7 +258,7 @@ const TEXTOS := {
 	"tratado_negociando": "Ya hay un tratado en negociación: termina esas rondas antes de abrir otro.",
 	"tratado_sin_negociacion": "No hay un tratado en negociación: empieza uno desde la ficha del vecino en Mundo › Vecinos.",
 	"redes_accion_invalida": "Esa respuesta no sirve para esta publicación: elige una de las que aparecen debajo.",
-	"en_espera_tras_rechazo": "El Congreso lo rechazó hace poco: espera unas semanas o reingresa una versión reducida desde «Presentar un proyecto».",
+	"en_espera_tras_rechazo": "La rechazó el Congreso o la retiraste: espera unas semanas o reingresa una versión reducida desde «Presentar un proyecto».",
 	"ya_reingresada": "Este proyecto ya volvió una vez en versión reducida: ahora debe esperar.",
 	"sin_rechazo_reciente": "La versión reducida solo se ofrece después de un rechazo.",
 	"carta_no_habilitada": "Tu gabinete o el año de gobierno aún no habilitan este proyecto: revisa tu gabinete o espera la próxima ventana.",
@@ -325,7 +325,7 @@ const TEXTOS := {
 	"proyecto_ya_cambiado": "Ya cambiaste este proyecto una vez: elige un cargo o una obra.",
 	"sin_cupo_cargos": "Ya repartiste todos los cargos de ese tipo en este gobierno: elige otro cargo o una obra.",
 	"bancada_ya_vota_contigo": "Esa bancada ya vota entera contigo: elige otra para negociar.",
-	"rencor_coalicion": "Ese partido rompió contigo hace poco: primero pide la reconciliación en la Coalición.",
+	"rencor_coalicion": "Ese partido rompió contigo hace poco: primero pide la reconciliación en la Coalición.", "institucional": "Los senadores designados y vitalicios no son un partido: votan cada ley, pero no entran a la coalición.",
 	"respuesta_invalida": "Elige ceder, negociar o no ceder.",
 	"sin_amenaza": "Ese socio no tiene un ultimátum abierto: vuelve si te amenaza.",
 	"sin_rencor": "Ese partido no rompió contigo: usa el botón «Unirse a la coalición».",
@@ -441,7 +441,7 @@ static func texto(r: Dictionary) -> String:
 		t = Idioma.t("Esta carta pide %s de capital político y tienes %s. %s") % [Tema.dec(float(r["costo"])), Tema.dec(float(r.get("hay", 0.0))), t]
 	if String(r.get("razon", "")) == "en_espera_tras_rechazo" and int(r.get("semanas", 0)) > 0:  # §FB #112: cuánto falta (Art. 68 si cayó en la cámara de origen)
 		var n := int(r["semanas"])
-		t = Idioma.t("El Congreso lo rechazó. Puedes volver a presentarla en %d %s, o reingresar una versión reducida desde «Presentar un proyecto».") % [n, Idioma.t("semana" if n == 1 else "semanas")]
+		t = Idioma.t("Está en espera porque el Congreso rechazó esta ley o porque la retiraste. Puedes volver a presentarla en %d %s, o reingresar una versión reducida desde «Presentar un proyecto».") % [n, Idioma.t("semana" if n == 1 else "semanas")]
 	if String(r.get("razon", "")) == "fiscal_insuficiente" and r.has("mensaje"):  # el Corrector: cuánto hay, cuánto pide y qué hacer
 		t = "%s %s" % [Idioma.t(String(r["mensaje"])), Idioma.t(String(r.get("alternativa", t)))]  # sim/ lo arma en español: FrasesSim
 	var alt := Idioma.t(String(r.get("alternativa", "")))  # la salida del Corrector se muestra siempre (#174), sin repetirla

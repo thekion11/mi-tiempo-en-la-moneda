@@ -8,6 +8,8 @@ extends RefCounted
 ##   parlamentaria (congreso_electo) se llevan a esos totales por restos mayores (EscenarioCongreso.restos_mayores) y se elige por región
 ##   (sin los 28 distritos de hoy, que no caben en una cámara de 72). Los escaños de los partidos se miden contra estos totales
 ##   (Escenario.errores con `datos_con`).
+##   Opcional `"institucionales": {"senadores": N, "partidos": [ids]}`: senadores no electos (designados y vitalicios de 1990-2006,
+##   EpocaDesignados): la elección parlamentaria reparte solo los electos, sus partidos no entran a la coalición y cuentan en el quórum.
 ## - `"sin_congreso": true`: no hay Congreso que funcione (Colonia, juntas, régimen militar de 1973 a 1990): se gobierna por decreto.
 ##   En la copia de las leyes, todo tipo de ley se promulga sin votación ni Tribunal Constitucional (decreto ley), no hay elección
 ##   parlamentaria (congreso_electo apagado) y hemiciclo.sin_congreso marca el resto: MotorLegal no vota acuerdos del Senado ni
@@ -23,6 +25,9 @@ const CLAVES := ["senadores", "diputados"]
 const TOTALES := {"senadores": "total_senadores", "diputados": "total_diputados"}
 const BASES := {"senadores": "total_senadores_hoy", "diputados": "total_diputados_hoy"}  # tamaño de hoy, para escalar votos fijos de los datos
 const CUPOS := {"senadores": ["senadores_por_region"], "diputados": ["diputados_por_region", "diputados_por_region_2029"]}
+const INST := "institucionales"  # dentro de `congreso`: {"senadores": N, "partidos": [ids]}, senadores no electos (EpocaDesignados, 1990-2006)
+const HC_INST := "senadores_institucionales"  # en la copia del hemiciclo: cuántos senadores no se eligen
+const HC_INST_PARTIDOS := "partidos_institucionales"  # y sus partidos, que no entran a la coalición (MotorCoalicion.unirse)
 
 
 static func hay(e: Dictionary) -> bool:
@@ -59,12 +64,27 @@ static func errores(e: Dictionary, datos: Dictionary, out: Array[String]) -> voi
 		return
 	var hc: Dictionary = datos["leyes"]["hemiciclo"]
 	for k in (c as Dictionary).keys():
-		if not (String(k) in CLAVES):
+		if not (String(k) in CLAVES) and String(k) != INST:
 			out.append("«congreso»: campo desconocido «%s»." % String(k))
 	for k in CLAVES:
 		var tope := int(hc[TOTALES[k]])
 		if not Escenario._entero(c.get(k)) or int(c[k]) < 1 or int(c[k]) > tope:
 			out.append("«congreso.%s» va de 1 a %d." % [k, tope])
+	if (c as Dictionary).has(INST):
+		_errores_inst(c, out)
+
+
+static func _errores_inst(c: Dictionary, out: Array[String]) -> void:
+	## `congreso.institucionales`: {senadores: de 1 a los senadores menos uno, partidos: lista de ids distintos, al menos uno}.
+	var i: Variant = c[INST]
+	var ok := i is Dictionary and (i as Dictionary).size() == 2 and Escenario._entero(i.get("senadores")) and i.get("partidos") is Array
+	if ok:
+		var ps: Array = i["partidos"]
+		var tope := int(c["senadores"]) - 1 if Escenario._entero(c.get("senadores")) else 0
+		ok = int(i["senadores"]) >= 1 and int(i["senadores"]) <= tope and not ps.is_empty() \
+				and ps.all(func(x: Variant) -> bool: return x is String and ps.count(x) == 1)
+	if not ok:
+		out.append("«congreso.institucionales» lleva «senadores» (menos que el Senado) y «partidos» (ids distintos).")
 
 
 static func valido(e: Dictionary, datos: Dictionary) -> bool:
@@ -127,12 +147,17 @@ static func leyes(l: Dictionary, e: Dictionary) -> Dictionary:
 		for t in tipos:  # decreto: se promulga en los días del decreto supremo, no en el trámite de una ley
 			t["dias_tramitacion_base"] = _dias_decreto(l)
 	else:
+		var inst: Variant = (e[CAMPO] as Dictionary).get(INST)
+		var n_inst := int(inst["senadores"]) if inst is Dictionary else 0
+		if n_inst > 0:  # senadores no electos: cuentan en el Senado, no en la elección ni en la coalición
+			hc[HC_INST] = n_inst
+			hc[HC_INST_PARTIDOS] = (inst["partidos"] as Array).duplicate()
 		for k in CLAVES:
 			hc[BASES[k]] = int(l["hemiciclo"][TOTALES[k]])
 			hc[TOTALES[k]] = int(e[CAMPO][k])
 			for clave in CUPOS[k]:
 				if ce.get(clave) is Dictionary:
-					ce[clave] = _escalar(ce[clave], int(e[CAMPO][k]))
+					ce[clave] = _escalar(ce[clave], int(e[CAMPO][k]) - (n_inst if k == "senadores" else 0))
 		if l.get("distritos_electorales") is Dictionary:  # los distritos de hoy no caben en otra cámara: se elige por región
 			var de: Dictionary = (l["distritos_electorales"] as Dictionary).duplicate()
 			de["activo"] = false
@@ -141,6 +166,16 @@ static func leyes(l: Dictionary, e: Dictionary) -> Dictionary:
 	d["tipos_ley"] = tipos
 	d["congreso_electo"] = ce
 	return d
+
+
+static func institucionales(hc: Dictionary) -> int:
+	## Senadores no electos de la partida (0 en una partida normal y fuera de 1990-2006).
+	return int(hc.get(HC_INST, 0))
+
+
+static func es_institucional(hc: Dictionary, partido_id: String) -> bool:
+	## true si el partido es un bloque de senadores no electos (no entra a la coalición).
+	return (hc.get(HC_INST_PARTIDOS, []) as Array).has(partido_id)
 
 
 static func firmes(votos: int, hc: Dictionary, camara: String = "senadores") -> int:

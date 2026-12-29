@@ -254,10 +254,10 @@ func _cambios(d: Dictionary) -> void:
 
 
 func _replay(d: Dictionary) -> void:
-	var m := AyudaRed.partida_real(d, 2, 90, func(x: MotorTurno) -> void:
+	var m := AyudaRed.partida_con_linea(d, func(x: MotorTurno) -> void:
 		if x.estado.turno_actual % 5 == 0:
 			for ln in x.estado.lineas_jugador:
-				x.mod.estaciones.decidir("%s:%d" % [ln["id"], x.estado.turno_actual % 4], ["m:mar", "c:quiosco", "a:completo"][x.estado.turno_actual / 5 % 3]))
+				x.mod.estaciones.decidir("%s:%d" % [ln["id"], x.estado.turno_actual % 4], ["m:mar", "c:quiosco", "a:completo"][x.estado.turno_actual / 5 % 3]), 1)
 	_check(not m.mod.estaciones.estado().is_empty(), "la partida real eligió estaciones")
 	var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(Datos.huella(d))))
 	_check(Partida.reproducir(d, g).estado.calcular_huella() == m.estado.calcular_huella(), "la partida se reproduce idéntica")

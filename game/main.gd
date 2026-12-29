@@ -221,7 +221,7 @@ func _iniciar_campana(partido: Dictionary, directo: bool = false, semilla_fija: 
 	if f != null:
 		f.store_string(JSON.stringify(partido)); f.close()
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(RUTA_ULTIMA))
-	partido = partido.duplicate(true); partido["previa"] = bool(datos["leyes"].get("etapa_previa", {}).get("activo", false)) and not partido.has("historia"); partido["semana_partido"] = partido["previa"] and bool(datos["leyes"]["etapa_previa"].get("semana_partido", {}).get("activo", false))  # partida nueva: etapa previa (§DZ) con la semana del partido (§ER); el guardado lo recuerda
+	partido = partido.duplicate(true); partido.erase("reglas"); partido["previa"] = bool(datos["leyes"].get("etapa_previa", {}).get("activo", false)) and not partido.has("historia"); partido["semana_partido"] = partido["previa"] and bool(datos["leyes"]["etapa_previa"].get("semana_partido", {}).get("activo", false))  # partida nueva: etapa previa (§DZ) con la semana del partido (§ER); el guardado lo recuerda
 	var semilla := semilla_fija if semilla_fija >= 0 else int(Time.get_unix_time_from_system()) % 2000000000
 	var anterior := motor
 	motor = Partida.crear(datos, semilla, partido)
@@ -328,6 +328,7 @@ func mostrar_fin() -> void:
 			mostrar_dia())
 	f.vida_publica.connect(func() -> void: PantallaExpresidente.abrir(self))  # §R21: «Después de La Moneda»
 	f.otro_cargo.connect(func() -> void: FlujoCarrera.desde_moneda(self))  # §R23: «Buscar otro cargo público»
+	f.jugar_siguiente.connect(func(esc: Dictionary) -> void: DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO)); FlujoEscenarios.jugar(self, esc))  # el gobierno siguiente de la época: partida nueva, como desde la lista
 	f.reintentar.connect(func() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO))
 		FlujoEscenarios.desde_partido(motor.estado.partido, datos); FlujoEscenarios.reintentar(self))  # §FD: se repite el escenario de la partida

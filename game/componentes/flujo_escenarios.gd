@@ -50,21 +50,26 @@ static func reintentar(main: Node) -> void:
 		main.mostrar_afiliacion()
 
 
+static func jugar(main: Node, esc: Dictionary) -> void:
+	## Fija el escenario elegido y sigue con la afiliación de siempre (o, con «Decidir ya», directo a la primera decisión). Lo usan la
+	## lista de escenarios y «Jugar el gobierno siguiente» de la pantalla final de una época.
+	elegir(esc, main.datos)
+	var ya := directo and Escenario.hay(elegido)
+	directo = false
+	if ya:
+		main._iniciar_campana(InicioRapido.partido_defecto(datos(main.datos)), true)
+		if bool(main.motor.gabinete.elegir(main.motor.estado.gabinete)["ok"]):  # el gabinete que ya viene armado: directo a la decisión
+			main.guardar()
+			main.mostrar_dia()
+	else:
+		main.mostrar_afiliacion()
+
+
 static func abrir(main: Node) -> void:
 	## Lista de escenarios; «Jugar» fija el escenario y sigue con la afiliación de siempre.
 	var p := PantallaEscenarios.new()
 	p.datos = main.datos
-	p.jugar.connect(func(esc: Dictionary) -> void:
-		elegir(esc, main.datos)
-		var ya := directo and Escenario.hay(elegido)
-		directo = false
-		if ya:
-			main._iniciar_campana(InicioRapido.partido_defecto(datos(main.datos)), true)
-			if bool(main.motor.gabinete.elegir(main.motor.estado.gabinete)["ok"]):  # el gabinete que ya viene armado: directo a la decisión
-				main.guardar()
-				main.mostrar_dia()
-		else:
-			main.mostrar_afiliacion())
+	p.jugar.connect(func(esc: Dictionary) -> void: jugar(main, esc))
 	p.editar.connect(func(esc: Dictionary, origen: String) -> void: abrir_editor(main, esc, origen))
 	p.volver.connect(func() -> void: main.mostrar_afiliacion())  # se abre desde la afiliación y vuelve a ella con lo elegido
 	main._cambiar(p)

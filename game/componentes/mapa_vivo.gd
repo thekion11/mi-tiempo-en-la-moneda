@@ -10,14 +10,14 @@ static func dibujar(m: MapaChile, v: Control) -> void:
 	## dorado, las obras se mecen y las propuestas laten. Todo sigue al golpe de cámara.
 	v.draw_set_transform_matrix(m._cam())
 	var pulso := 0.5 + 0.5 * sin(m._t * 3.2)
-	var clave := Vector4(m.size.x, m.size.y, m.x_centro_rel, m.estirar_x)
+	var clave := Vector4(m.size.x, m.size.y, m.x_centro_rel, m.estirar_x if m.colores.is_empty() else -m.estirar_x)
 	if clave != m._segs_clave or not is_same(m._segs_de, m._tendencia):  # los segmentos solo cambian con el tamaño o la tendencia, no cada cuadro
 		m._segs_clave = clave
 		m._segs_de = m._tendencia
 		m._segs_pendientes = {}
 		for sg in [1, -1]:
 			var acum := PackedVector2Array()
-			for id in m._tendencia.keys():
+			for id in m._tendencia.keys() if m.colores.is_empty() else []:  # el latido es de la aprobación: con otra capa confunde
 				if int(m._tendencia[id]) == sg:
 					for pts in m._contornos(id):
 						if pts.size() >= 9:

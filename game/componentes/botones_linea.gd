@@ -104,7 +104,7 @@ func pintar() -> void:
 	for c in ["font_color", "font_hover_color", "font_pressed_color"]:
 		_tipo.add_theme_color_override(c, ColoresLinea.tinta(col))
 	for k in _bot:
-		(_bot[k] as Button).visible = traza or (k == "ayuda" and p.fase == "tipo")
+		(_bot[k] as Button).visible = (traza or (k == "ayuda" and p.fase == "tipo")) and not (k == "ayuda" and p.has_meta("reto"))
 	var m := p.mapa
 	(_bot["deshacer"] as Button).disabled = not m.puede_deshacer()
 	(_bot["rehacer"] as Button).disabled = not m.puede_rehacer()

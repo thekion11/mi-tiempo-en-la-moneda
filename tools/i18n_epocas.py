@@ -32,7 +32,7 @@ EPOCA = ["titulo", "resumen", "regimen.constitucion", "regimen.legislativo", "co
          "contexto_economico.crisis.*", "contexto_economico.exportaciones_principales.*", "gobiernos.*.gobernante.cargo", "gobiernos.*.figuras.*.rol",
          "gobiernos.*.eventos.*.titulo", "gobiernos.*.eventos.*.descripcion", "gobiernos.*.eventos.*.opciones.*.texto", "gobiernos.*.eventos.*.lo_que_paso",
          "gobiernos.*.rival_historico.presidente_real.estilo", "gobiernos.*.rival_historico.contrincante.nota", "gobiernos.*.economia.hechos.*",
-         "gobiernos.*.economia.inflacion", "gobiernos.*.economia.exportaciones_principales.*",
+         "gobiernos.*.economia.inflacion", "gobiernos.*.economia.exportaciones_principales.*", "gobiernos.*.eleccion.candidatura",
          "gobiernos.*.bandos.*.nombre",  # bandos y partidos: los nombres de partidos reales quedan iguales en la capa (nombre propio)
          "fuentes.*.institucion"]  # la fuente de un evento se arma «{institucion}: {titulo}»; el título queda en su idioma original
 EPOCA_PROPIOS = ["gobiernos.*.gobernante.nombre", "gobiernos.*.figuras.*.nombre", "gobiernos.*.bandos.*.lider",
@@ -55,7 +55,8 @@ INDICE = ["epocas.*.titulo", "escenario.titulo", "escenario.descripcion", "escen
           _P + "mecanicas.*.medidor.votacion.*.descripcion",
           "escenario.cascara.ministerios.*.nombres.*.cartera", "escenario.cascara.ministerios.*.nombres.*.corto",
           "escenario.cascara.finales.*.*.titulo", "escenario.cascara.finales.*.*.texto", "escenario.cascara.finales.*.*.evitado",
-          "escenario.cascara.finales.*.*.fuente",
+          "escenario.cascara.finales.*.*.fuente", "escenario.cascara.institucionales.bloques.*.nombre",
+          "escenario.cascara.institucionales.bloque_aproximado.*",
           "escenario.legitimidad.por_regimen.*.rotulo", "escenario.legitimidad.por_regimen.*.texto_deriva",
           "escenario.legitimidad.por_regimen.*.fuente_deriva", "escenario.legitimidad.por_regimen.*.epilogo",
           "escenario.legitimidad.por_regimen.*.presiones.*.texto", "escenario.legitimidad.por_regimen.*.presiones.*.fuente"]
