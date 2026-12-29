@@ -33,7 +33,9 @@ static func carga(motor: MotorTurno, datos: Dictionary, huella_datos: String) ->
 	if not (d is Dictionary):
 		return {}
 	var semana := String(d["semana"])
-	var partido := partido_de_semana(semana, datos)
+	var partido := partido_de_semana(semana, DatosAntes.para(datos, est.partido))  # el de una empezada antes, con los datos de entonces
+	var huella := huella_partido(partido)
+	partido.merge(_reglas(est.partido))
 	var entradas := sin_textos(est.entradas)
 	var fin := {"puntaje": int(est.resultado_final.get("puntaje", 0)), "final": est.etapa, "huella": est.calcular_huella().left(LARGO_HUELLA)}
 	if con_textos(est.entradas):  # la huella (y por si acaso el puntaje) se toma de la partida sin los textos: la misma que reproduce `validar`
@@ -41,8 +43,14 @@ static func carga(motor: MotorTurno, datos: Dictionary, huella_datos: String) ->
 		if m != null:
 			fin = {"puntaje": int(m.estado.resultado_final.get("puntaje", 0)), "final": m.estado.etapa, "huella": m.estado.calcular_huella().left(LARGO_HUELLA)}
 			m.cerrar()
-	return {"formato": FORMATO, "v": VERSION, "semana": semana, "datos": huella_datos.left(LARGO_DATOS), "partido": huella_partido(partido),
-		"semilla": est.semilla, "entradas": entradas, "puntaje": fin["puntaje"], "final": fin["final"], "huella": fin["huella"]}
+	return {"formato": FORMATO, "v": VERSION, "semana": semana, "datos": huella_datos.left(LARGO_DATOS), "partido": huella,
+		"semilla": est.semilla, "entradas": entradas, "puntaje": fin["puntaje"], "final": fin["final"], "huella": fin["huella"]}.merged(_reglas(est.partido))
+
+
+static func _reglas(x: Dictionary) -> Dictionary:
+	## La marca de un desafío empezado antes de un cambio de reglas (ReglasGuardado): se verifica con las reglas con que se jugó.
+	var v: Variant = x.get(ReglasGuardado.MARCA)
+	return {} if v == null else {ReglasGuardado.MARCA: int(v) if v is float else v}
 
 
 static func sin_textos(entradas: Array) -> Array:
@@ -94,9 +102,10 @@ static func validar(datos: Dictionary, c: Variant, huella_datos: String, semana:
 		return {"ok": false, "motivo": "formato", "resumen": {}}
 	if int(x["semilla"]) != DesafioSemanal.semilla(String(x["semana"])):
 		return {"ok": false, "motivo": "alterado", "resumen": {}}  # la semilla sale de la semana: otra semilla es una semana cambiada a mano
-	var partido := partido_de_semana(String(x["semana"]), datos)
+	var partido := partido_de_semana(String(x["semana"]), DatosAntes.para(datos, x))
 	if String(x["datos"]) != huella_datos.left(LARGO_DATOS) or String(x["partido"]) != huella_partido(partido):
 		return {"ok": false, "motivo": "otra_version", "resumen": {}}
+	partido.merge(_reglas(x))
 	var g := {"version": ValidarGuardado.VERSION, "huella_datos": huella_datos, "semilla": int(x["semilla"]), "partido": partido, "entradas": sin_textos(x["entradas"])}  # sin textos del jugador, como en `carga`
 	if not ValidarGuardado.guardado_valido(g):
 		return {"ok": false, "motivo": "danado", "resumen": {}}

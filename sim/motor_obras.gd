@@ -45,6 +45,16 @@ func iniciar(estado: EstadoSimulacion, nombre: String, dias_totales: int, region
 	return obra
 
 
+func por_tramos(estado: EstadoSimulacion) -> Array:
+	## Las propuestas que abren un primer tramo. Las de `desde_version` no, en una partida empezada antes de esa versión (ReglasGuardado).
+	var tr: Dictionary = (leyes["obras"] as Dictionary).get("tramos", {})
+	var res: Array = tr.get("propuestas", [])
+	if not estado.partido.has(ReglasGuardado.MARCA):
+		return res
+	var desde: Dictionary = tr.get("desde_version", {})
+	return res.filter(func(p: String) -> bool: return ReglasGuardado.rige(estado, int(desde.get(p, 0))))
+
+
 func ajuste_gobernador(estado: EstadoSimulacion, region: String) -> float:
 	## Puntos de riesgo de ejecución que el gobernador de la región suma o resta a las obras de esa región tras las elecciones de mitad de mandato del periodo en curso (V3).
 	## Menos riesgo con uno del oficialismo, más con uno de la oposición; 0 antes de la elección, en otro periodo, sin región o mientras la región espera la segunda votación.
@@ -85,7 +95,7 @@ func avanzar(estado: EstadoSimulacion, dias: int, aplicar_efecto: Callable, marc
 	var ritmo := float(lo.get("ritmo", 1.0)) + velocidad
 	var ind := estado.indicadores
 	var tr: Dictionary = lo.get("tramos", {})  # abrir por tramos (dueño, 24-dic-2026): solo las propuestas del Comité de la lista
-	var tr_props: Array = tr.get("propuestas", [])
+	var tr_props := por_tramos(estado)
 	for obra in estado.obras_en_curso:
 		var reg := String(obra["region"])
 		var riesgo := float(ind.get("riesgo_ejecucion", 0.0)) + float(gobernadores.get(reg, 0.0))  # = prob_retraso(estado, región), en línea

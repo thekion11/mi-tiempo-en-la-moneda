@@ -123,6 +123,9 @@ func _tarjeta_proyecto(x: Dictionary) -> Control:
 		caja.add_child(Tema.etiqueta(Idioma.t("Esperó %s por falta de cupo en la sala.") % Tema.cuantos(int(x["postergado"]), "semana", "semanas"), 11, Tema.TEXTO_SUAVE))
 	if _problema(x) > 0:
 		caja.add_child(_botones(x))
+	var retirar := PanelRetiro.boton(motor, String(x["carta_id"]), al_cambio, _armar)
+	if retirar != null:
+		caja.add_child(retirar)
 	return FilasUI.tarjeta(caja, FilasUI.HONDO, Tema.mal() if cong else Color(0, 0, 0, 0))
 
 

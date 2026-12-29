@@ -67,6 +67,8 @@ static func resumen_presidencial(v: CarreraVida, leyes: Dictionary) -> Dictionar
 	var cap := (float(v.st["red"]) - float(pc["centro"])) * float(pc["por_red"])
 	var vida := CarreraEpilogo.resumen(v)
 	vida["rival"] = CarreraHerencia.rival(v)
+	vida["familia"] = CarreraFamilia.herencia(v)  # quién te espera en La Moneda de noche (NocheFamilia)
+	vida["habilidad"] = CarreraHerencia.puntos_habilidad(v, leyes)
 	vida["estado"] = CarreraMoneda.copia(v)  # §R23: para volver a la Carrera al dejar La Moneda
 	var previo := CarreraMoneda.previo(v)  # §R23: si ya pasaste por La Moneda, tu legado y la reforma vigente
 	var propio := String(v.st["presidencial"].get("partido", "")) == "propio"

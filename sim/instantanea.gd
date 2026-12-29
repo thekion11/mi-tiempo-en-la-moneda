@@ -93,6 +93,8 @@ static func restaurar(datos: Dictionary, semilla: int, d: Dictionary) -> MotorTu
 	## Mismo motor que daría reproducir el historial, sin simularlo.
 	var props: Dictionary = d["estado"]
 	var partido_inst: Variant = props.get("partido")
+	if partido_inst is Dictionary:
+		datos = DatosAntes.para(datos, partido_inst)
 	var esc: Variant = EscenarioEventos.para_partido((partido_inst as Dictionary).get("escenario"), partido_inst, datos["leyes"]) if partido_inst is Dictionary else null
 	var motor := Partida.armar(datos, semilla, false, esc)  # escenario (§FD) del guardado, con los días de la partida corta como en Partida.crear
 	var estado := motor.estado
@@ -109,5 +111,6 @@ static func restaurar(datos: Dictionary, semilla: int, d: Dictionary) -> MotorTu
 	motor.eventos.director.importar_memoria(d["director"])  # el historial del director se guarda tal cual: inferirlo del máximo de semanas no coincide con el vivo
 	motor.eventos._indice()
 	motor.mod.nom.recuperar_cola(d["nom_eventos"])  # 26-dic-2026: un reclamo ante el Tribunal Ambiental abierto en la semana en curso se perdía al continuar
+	ReglasGuardado.catalogo(motor)
 	EntrevistasGabinete.reinyectar(motor)  # figuras del elenco nombradas ministras: el catálogo del motor no va en la instantánea
 	return motor

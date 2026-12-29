@@ -86,7 +86,7 @@ func _ready() -> void:
 	mapa.repuesto.connect(func(x: Dictionary) -> void: modo = x.get("modo", modo))
 	_elegir_linea(linea)
 	_ir_a("traza" if linea != "" or not mapa.est.is_empty() else "tipo")
-	if GuiaLinea.toca() and linea == "":
+	if GuiaLinea.toca() and linea == "" and not has_meta("reto"):
 		GuiaLinea.alternar(self)
 
 
@@ -195,7 +195,7 @@ func _al_arrastrar() -> void:
 	if a.is_empty():
 		return
 	mapa.recorrido = a["pts"]
-	mapa.globo = TextosLinea.globo(a, mapa._arrastre + (0 if mapa.punta == Vector2.INF else 1), antes)
+	mapa.globo = TextosLinea.globo(a, mapa._arrastre + (0 if mapa.punta == Vector2.INF else 1), antes, GenteLinea.en(l, mapa.est[mapa._arrastre], modo))
 
 
 func por_que_no() -> String:

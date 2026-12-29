@@ -161,7 +161,7 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 		a.poner(der, func() -> Node:
 			var agenda := FilasUI.col(10)  # bajo las cámaras (fuera de la vista al abrir en el teléfono): se arma en el cuadro siguiente
 			Diferido.luego(agenda, func(ag: Control) -> void:
-				ag.add_child(PanelAgenda.tramite(motor))
+				ag.add_child(PanelAgenda.tramite(motor, al_presentar))
 				ag.add_child(PanelAgenda.presentar(motor, al_presentar, abierto)))
 			return agenda)
 	if al_presentar.is_valid():  # plebiscito con campaña y encuestas (15-dic-2026)

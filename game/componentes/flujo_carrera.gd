@@ -136,7 +136,8 @@ static func _ultima_sin_vida(main: Node) -> void:
 		return
 	u.erase("previo")
 	if u.get("vida") is Dictionary:
-		u["vida"].erase("estado")
+		for k in ["estado", "familia", "habilidad"]:  # tampoco tu familia ni los puntos: son de esa vida
+			u["vida"].erase(k)
 	var f := FileAccess.open(main.RUTA_ULTIMA, FileAccess.WRITE)
 	if f != null:
 		f.store_string(JSON.stringify(u))

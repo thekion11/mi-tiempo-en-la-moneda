@@ -9,7 +9,8 @@ extends RefCounted
 static func estado_inicial() -> Dictionary:
 	## Claves de la fase 3 en `st` de una vida nueva.
 	return {"oferta": {}, "interpelacion": "", "concurso": {}, "empleo": {"nivel": 0, "sem": 0}, "empresa": 0, "exp": 0, "ex_regula": {},
-		"partido_cargo": "", "partido_cargo_hasta": -1, "militancia_t": 0, "interna_t": -1, "partido_propio": {}, "hitos": {}, "distrito": 0}
+		"partido_cargo": "", "partido_cargo_hasta": -1, "militancia_t": 0, "interna_t": -1, "partido_propio": {}, "hitos": {}, "distrito": 0,
+		"familia": CarreraFamilia.estado_inicial()}
 
 
 static func bloqueo(v: CarreraVida) -> String:

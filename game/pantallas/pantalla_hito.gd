@@ -171,7 +171,7 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	col.add_child(Tema.etiqueta(Idioma.t("OBRA APROBADA%s") % ((Idioma.t(" · VARIANTE ") + variante) if variante != "" else ""), 10, Tema.GRIS_CLARO, false, 700))
 	var caja_titulo := MarginContainer.new()  # el título no pasa por debajo del botón de cerrar (×) de la esquina
 	caja_titulo.add_theme_constant_override("margin_right", 44)
-	var titulo := Tema.etiqueta(Idioma.t(String(obra["nombre"])), 24, Tema.TINTA, true)
+	var titulo := Tema.etiqueta(NombreCompuesto.de_obra(obra, lineas_jugador), 24, Tema.TINTA, true)
 	titulo.name = "TituloHito"
 	caja_titulo.add_child(titulo)
 	col.add_child(caja_titulo)
@@ -182,7 +182,13 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	tarjeta.add_theme_stylebox_override("panel", Tema.caja(Color("#D6E6EF"), 18, Tema.BORDE_CLARO, 2))
 	tarjeta.custom_minimum_size = Vector2(0, 250)
 	tarjeta.size_flags_vertical = Control.SIZE_EXPAND_FILL if horizontal else Control.SIZE_FILL
-	var iso := Obra3D.new()
+	var fid := FamiliaObra.para_mostrar(obra, motor) if motor != null else FamiliaObra.de(obra)
+	var iso: Variant = MaquetaObra.crear(fid)  # ítem 51 (29-dic): la maqueta de su tipo de obra, levantándose por fase
+	if iso == null:  # genérica: el edificio de siempre
+		iso = Obra3D.new()
+	else:
+		(iso as MaquetaObra).girar_solo = true
+		(iso as MaquetaObra).a_pedido = true  # se pinta solo cuando algo cambia (la ceremonia y la cinemática pintan cada cuadro)
 	iso.fase = ObrasVista.fase_continua(obra)  # ronda 12: la maqueta muestra lo construido dentro de la etapa, no solo la etapa entera
 	var previa := ObrasVista.previa(obra, motor) if motor != null else {}
 	if not previa.is_empty() and Movimiento.activo():  # lo de esta semana se levanta al abrir la ficha

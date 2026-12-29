@@ -295,10 +295,7 @@ func _vuelta(ps: PackedVector2Array) -> int:
 
 func _demanda(ps: PackedVector2Array, mo: Dictionary, cubre: PackedFloat32Array, combina: int) -> Dictionary:
 	## Gente y destinos a distancia de caminar, cuánta no tenía Metro cerca, por comuna, y los viajes al día que saldrían de ahí.
-	var parte := {}
-	for p in ps:
-		for c in _celdas(p, float(mo["radio_m"])):
-			parte[c[0]] = maxf(float(parte.get(c[0], 0.0)), c[1])
+	var parte := _partes(ps, float(mo["radio_m"]))
 	var hab := 0.0
 	var hab_n := 0.0
 	var peso := 0.0  # viajes antes de contar modo y combinaciones
@@ -320,6 +317,25 @@ func _demanda(ps: PackedVector2Array, mo: Dictionary, cubre: PackedFloat32Array,
 	lista.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return float(x["hab"]) > float(y["hab"]) or (float(x["hab"]) == float(y["hab"]) and String(x["n"]) < String(y["n"])))
 	var bono := minf(float(reglas["tope_combinacion"]), combina * float(reglas["bono_combinacion"]))
 	return {"hab": hab, "hab_nuevos": hab_n, "comunas": lista, "bono": bono, "viajes": peso * float(mo["atrae"]) * (1.0 + bono)}
+
+
+func _partes(ps: PackedVector2Array, radio: float) -> Dictionary:
+	## Qué parte de cada celda queda a esa distancia de alguna estación.
+	var parte := {}
+	for p in ps:
+		for c in _celdas(p, radio):
+			parte[c[0]] = maxf(float(parte.get(c[0], 0.0)), c[1])
+	return parte
+
+
+func a_quien(ps: PackedVector2Array, modo: String, cubre: PackedFloat32Array) -> Dictionary:
+	## A quién le sirve, para pintarlo en el mapa: {celda: Vector2(habitantes sin otra estación cerca, habitantes que ya tenían)}.
+	var parte := _partes(ps, float(modos[modo]["radio_m"]))
+	for c in parte:
+		var h := float(geo["hab"][c]) * float(parte[c])
+		var libre := 1.0 - minf(1.0, cubre[c])
+		parte[c] = Vector2(h * libre, h * (1.0 - libre))
+	return parte
 
 
 func comuna_en(q: Vector2) -> int:
