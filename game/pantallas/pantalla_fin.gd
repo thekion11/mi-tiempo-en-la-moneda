@@ -8,6 +8,7 @@ signal continuar  # la carrera sigue: oposición o campaña de reelección (carr
 signal reintentar  # solo tras una derrota electoral: nueva partida directa
 signal vida_publica  # §R21: etapa de expresidente («Después de La Moneda»)
 signal otro_cargo  # §R23: «Buscar otro cargo público», volver a la Carrera por semestres
+signal jugar_siguiente(escenario: Dictionary)  # semana del 29-dic, ítem 10: el gobierno siguiente de la época como partida nueva
 
 ## Ítem 189 (MEJORAS_PRUEBA_03DIC): Art. 25 CPR, mandato de 4 años sin reelección para el periodo siguiente
 ## (fuentes.json#cpr_leychile_2026). Si el jugador aprobó la reforma de reelección del juego, se dice que es ficción.
@@ -117,7 +118,7 @@ func _ready() -> void:
 		col.add_child(Tema.etiqueta(Idioma.t(String(epi["titulo"])), 16, Tema.ORO, true))
 	if Coleccion.texto_nuevos(nuevos, String(epi.get("titulo", ""))) != "":
 		col.add_child(Tema.etiqueta(Coleccion.texto_nuevos(nuevos, String(epi.get("titulo", ""))), 12, Tema.CREMA, false, 600))
-	var umbral := float(motor.catalogo_leyes["hemiciclo"]["umbral_victoria_presidencial"]) + float(motor.mandato.nivel()["umbral_delta"])
+	var umbral := float(est.ultima_eleccion.get("umbral", UmbralEleccion.de_ronda(motor)))  # el de la vuelta que se perdió
 	var detalle := ""
 	match est.etapa:
 		"derrota_electoral" when bool(r.get("primarias", false)):  # §R13: perdiste las primarias internas de tu partido
@@ -191,7 +192,7 @@ func _ready() -> void:
 	var vida_sec := CarreraTarjetasVida.seccion_fin(est.partido, datos.get("carrera_vida", {}), est.etapa, not motor.mod.trucos.con_trucos())  # §R15c
 	if vida_sec != null:
 		lista.add_child(vida_sec)
-	var historia := SeccionHistoria.crear(motor)  # §FD, «Cambiar la historia»: tu resultado frente a lo que vino después en la historia real
+	var historia := SeccionHistoria.crear(motor, _jugar_siguiente)  # §FD, «Cambiar la historia»: tu resultado frente a lo que vino después en la historia real
 	if historia != null:
 		lista.add_child(historia)
 	if not est.carrera.is_empty():
@@ -246,6 +247,9 @@ func _ready() -> void:
 		lista.add_child(FilasUI.titulo("Nombres que dejaste"))
 		for x in lugares:
 			lista.add_child(Tema.etiqueta("· " + TextosCiudadanos.lugar(motor, x), 12, Tema.TEXTO))
+	var indultos := PanelIndulto.seccion_fin(motor)  # §IN: carpetas de indulto que el fin del gobierno dejó a medias (registro del 29-dic, 48)
+	if indultos != null:
+		lista.add_child(indultos)
 	lista.add_child(FilasUI.titulo(tr("Tu legitimidad, semana a semana") if sobrio else tr("Tu aprobación, semana a semana")))
 	lista.add_child(GraficoMandato.crear(motor))
 	lista.add_child(Tema.etiqueta("Línea dorada: umbral de la elección. Puntos dorados: hitos de tu mandato.", 10, Tema.TEXTO_SUAVE))
@@ -266,7 +270,7 @@ func _ready() -> void:
 		lista.add_child(Tema.etiqueta("No viviste eventos con fecha real en esta partida.", 12, Tema.TEXTO_SUAVE))
 	for e in evs:
 		var v := FilasUI.col(1)
-		v.add_child(Tema.etiqueta("%s · %s" % [fecha_corta(String(e["meta"]["fecha_real"])), Idioma.t(String(e["titulo"])) if Idioma.t(String(e["titulo"])).length() <= 70 else Idioma.t(String(e["titulo"])).substr(0, 69) + "…"], 12, Tema.TEXTO, false, 600))
+		v.add_child(Tema.etiqueta("%s · %s" % [FechaHistorica.texto(String(e["meta"]["fecha_real"]), true) if FechaHistorica.de_meta(e) else fecha_corta(String(e["meta"]["fecha_real"])), Idioma.t(String(e["titulo"])) if Idioma.t(String(e["titulo"])).length() <= 70 else Idioma.t(String(e["titulo"])).substr(0, 69) + "…"], 12, Tema.TEXTO, false, 600))
 		v.add_child(Tema.etiqueta(tr("Fuente: ") + _fuente_texto(String(e.get("fuente", ""))), 10, Tema.TEXTO_SUAVE))
 		var hecho := FilasUI.tarjeta(v, Tema.PANEL)
 		lista.add_child(hecho)
@@ -358,6 +362,11 @@ static func _secundario(b: Button) -> Button:
 		b.add_theme_color_override(c, Tema.TEXTO)
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return b
+
+
+func _jugar_siguiente(gid: String) -> void:
+	## La misma hoja que «Jugar» en la lista de épocas, sobre esta pantalla; «Cancelar» vuelve aquí.
+	ListaEpocas.jugar_gobierno(self, datos, Epoca.epoca_de(gid), gid, func(c: Dictionary) -> void: jugar_siguiente.emit(c), _avisar)
 
 
 func _avisar(t: String) -> void:

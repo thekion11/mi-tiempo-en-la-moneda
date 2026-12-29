@@ -314,7 +314,7 @@
   "escenario.propias.cartas.@esc_c_rep_beneficencia.carta.dato_real": "During the 19th century the charity boards, made up of leading residents, ran hospitals and hospices with public funds and donations.",
   "escenario.propias.cartas.@esc_c_rep_prensa_opositora.carta.dato_real": "In 1850 El Amigo del Pueblo, founded by Eusebio Lillo, was a voice of resistance to Bulnes's government: it criticized the government and its candidate, and stopped appearing on 3 June after government pressure.",
   "escenario.propias.cartas.@esc_c_rep_tertulia.carta.dato_real": "Political gatherings and clubs, such as the Reform Club of 1849, were the spaces where the 19th-century parties were organized.",
-  "escenario.propias.cartas.@esc_c_par_comuna.carta.dato_real": "The Autonomous Municipality Law of 24 December 1891 gave the municipalities public security policing, hygiene and the organization of elections.",
+  "escenario.propias.cartas.@esc_c_par_comuna.carta.dato_real": "The Autonomous Municipality Law, enacted on 22 and published on 24 December 1891, gave the municipalities public security policing, hygiene and the organization of elections.",
   "escenario.propias.cartas.@esc_c_par_habitaciones.carta.dato_real": "Law 1,838 of 1906 created the Workers' Housing Councils, which could declare tenements unsanitary and promote the building of hygienic housing.",
   "escenario.propias.cartas.@esc_c_par_oficina_trabajo.carta.dato_real": "The Labor Office was created in 1907 to gather labor statistics and study workers' conditions; it was the basis of later social legislation.",
   "escenario.propias.cartas.@esc_c_par_escuelas.carta.dato_real": "In 1920 Law 3,654 made primary education compulsory; until then a large share of school-age children did not attend any school.",
@@ -2092,8 +2092,8 @@
   "escenario.propias.mecanicas.@control.medidor.tramos.0.aviso.descripcion": "Control of the kingdom falls to $valor out of 100. Guerrilla bands raid towns and news arrives of an army crossing the Andes.",
   "escenario.propias.mecanicas.@garantias.medidor.votacion.si.titulo": "The count is transparent",
   "escenario.propias.mecanicas.@garantias.medidor.votacion.no.titulo": "A night of uncertainty",
-  "escenario.propias.mecanicas.@garantias.medidor.votacion.si.descripcion": "With guarantees at $valor out of 100, the parallel count and the official one match through the night. The No wins with 56% and the result is recognized without delay: the negotiated transition begins.",
-  "escenario.propias.mecanicas.@garantias.medidor.votacion.no.descripcion": "With guarantees at $valor out of 100, the official tallies are delayed and rumors spread. The No wins anyway with 56%, but the government is left under suspicion at home and abroad.",
+  "escenario.propias.mecanicas.@garantias.medidor.votacion.si.descripcion": "With guarantees at $valor out of 100, the parallel count and the official one match through the night and the result is recognized without delay.",
+  "escenario.propias.mecanicas.@garantias.medidor.votacion.no.descripcion": "With guarantees at $valor out of 100, the official tallies are delayed and rumors spread. The result arrives anyway, but the government is left under suspicion at home and abroad.",
   "escenario.cascara.ministerios.min_interior.nombres.0.cartera": "Government Notary",
   "escenario.cascara.ministerios.min_interior.nombres.1.cartera": "Secretariat of Government",
   "escenario.cascara.ministerios.min_interior.nombres.2.cartera": "Ministry of the Interior and Foreign Affairs",
@@ -2271,6 +2271,12 @@
   "escenario.cascara.ministerios.min_economia.nombres.2.cartera": "Ministry of Economy, Development and Reconstruction",
   "escenario.cascara.ministerios.min_economia.nombres.2.corto": "Economy",
   "escenario.cascara.ministerios.min_economia.nombres.3.cartera": "Ministry of Economy, Development and Tourism",
-  "escenario.cascara.ministerios.min_economia.nombres.3.corto": "Economy"
+  "escenario.cascara.ministerios.min_economia.nombres.3.corto": "Economy",
+  "escenario.cascara.institucionales.bloques.designados.nombre": "Designated senators",
+  "escenario.cascara.institucionales.bloques.regimen.nombre": "Designated (CSN, Supreme Court), life",
+  "escenario.cascara.institucionales.bloques.presidente.nombre": "Presidential designees and life senator",
+  "escenario.cascara.institucionales.bloque_aproximado.gobierno": "Government (approximate lean)",
+  "escenario.cascara.institucionales.bloque_aproximado.oposicion": "Opposition (approximate lean)",
+  "escenario.cascara.institucionales.bloque_aproximado.dividido": "Split (approximate lean)"
  }
 }

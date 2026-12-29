@@ -182,14 +182,7 @@ static func _tarjeta_gobierno(pe: PantallaEscenarios, paquete: Dictionary, g: Di
 	var j := Tema.boton(pe.tr("Jugar"), Tema.ORO, Tema.TINTA, 14, 44)
 	j.name = "Jugar"
 	j.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	j.pressed.connect(func() -> void:
-		var esc := Epoca.a_escenario(pe.datos, paquete, gid)
-		if Escenario.errores(esc, pe.datos).is_empty():
-			var modos := EpocaModos.info(pe.datos, paquete, gid, esc)
-			modos[EpocaFiguras.CLAVE] = EpocaFiguras.opciones(pe.datos, paquete, gid, esc)  # «Jugar como…» otras figuras fallecidas (ListaFiguras)
-			pe.elegir_inicio(esc, modos)  # la época sugiere el gobierno; también los modos «Jugar como» y «Enfrentar al presidente real»
-		else:
-			pe.avisar(pe.tr("Este gobierno no se pudo armar como escenario. Prueba con «Editar una copia» para ver qué falta.")))
+	j.pressed.connect(func() -> void: jugar_gobierno(pe, pe.datos, paquete, gid, func(c: Dictionary) -> void: pe.jugar.emit(c), pe.avisar))
 	fila.add_child(j)
 	var ed := Tema.boton_secundario(pe.tr("Editar una copia"), Tema.CREMA, 44)
 	ed.name = "Editar"
@@ -205,6 +198,19 @@ static func _tarjeta_gobierno(pe: PantallaEscenarios, paquete: Dictionary, g: Di
 	fila.add_child(cm)
 	v.add_child(fila)
 	return panel
+
+
+static func jugar_gobierno(padre: Control, datos: Dictionary, paquete: Dictionary, gid: String, al_elegir: Callable, avisar: Callable) -> void:
+	## «Jugar» un gobierno de la época: arma su escenario y abre sobre `padre` la hoja «¿Desde dónde quieres jugar?» (HojaInicio, con los
+	## modos «Jugar como» y «Enfrentar al presidente real»); `al_elegir` recibe la copia elegida. Lo usan la lista de gobiernos y
+	## «Jugar el gobierno siguiente» de la pantalla final (PantallaFin): las dos entradas arman la partida igual.
+	var esc := Epoca.a_escenario(datos, paquete, gid)
+	if not Escenario.errores(esc, datos).is_empty():
+		avisar.call(padre.tr("Este gobierno no se pudo armar como escenario. Prueba con «Editar una copia» para ver qué falta."))
+		return
+	var modos := EpocaModos.info(datos, paquete, gid, esc)
+	modos[EpocaFiguras.CLAVE] = EpocaFiguras.opciones(datos, paquete, gid, esc)  # «Jugar como…» otras figuras fallecidas (ListaFiguras)
+	HojaInicio.abrir(padre, esc, al_elegir, modos)  # la época sugiere el gobierno; también los modos «Jugar como» y «Enfrentar al presidente real»
 
 
 static func jugar_figura(pe: PantallaEscenarios, gid: String, fid: String) -> void:

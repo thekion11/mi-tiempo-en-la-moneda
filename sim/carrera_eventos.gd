@@ -12,7 +12,7 @@ static func sortear(v: CarreraVida) -> void:
 		return
 	var elegibles: Array = []
 	for e in v.cat["eventos"]:
-		if not (v.st["vistos"] as Array).has(String(e["id"])) and cumple(v, e["cuando"]):
+		if int(e.get("reglas", 1)) <= CarreraFamilia.reglas(v) and not (v.st["vistos"] as Array).has(String(e["id"])) and cumple(v, e["cuando"]):
 			elegibles.append(String(e["id"]))
 	if elegibles.is_empty():
 		return
@@ -53,6 +53,8 @@ static func cumple(v: CarreraVida, c: Dictionary) -> bool:
 		return false
 	if (c.has("partido_cargo") and String(st["partido_cargo"]) != String(c["partido_cargo"])) or (c.has("partido_propio") and bool(c["partido_propio"]) != (String(st["partido"]) == "propio")):
 		return false
+	if c.has("hijo_edad_min") and not CarreraFamilia.cumple(v, c):
+		return false
 	if c.has("cargos_min") and (st["cargos"] as Array).size() < int(c["cargos_min"]):
 		return false
 	return not (c.has("sin_flag") and flags.has(String(c["sin_flag"])))
@@ -92,6 +94,8 @@ static func decidir(v: CarreraVida, id_evento: String, idx: int) -> Dictionary:
 		flags.append(String(o["flag"]))
 	if o.has("quita_flag"):
 		flags.erase(String(o["quita_flag"]))
+	if o.has("familia"):
+		CarreraFamilia.al_decidir(v, String(o["familia"]), int(v.st["t"]))
 	if bool(o.get("pierde_trabajo", false)):
 		v.st["trabajo"] = ""
 	if bool(o.get("deja_partido", false)):
