@@ -181,7 +181,12 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	tarjeta.add_theme_stylebox_override("panel", Tema.caja(Color("#D6E6EF"), 18, Tema.BORDE_CLARO, 2))
 	tarjeta.custom_minimum_size = Vector2(0, 250)
 	tarjeta.size_flags_vertical = Control.SIZE_EXPAND_FILL if horizontal else Control.SIZE_FILL
-	var iso := Obra3D.new()
+	var fid := FamiliaObra.para_mostrar(obra, motor) if motor != null else FamiliaObra.de(obra)
+	var iso: Variant = MaquetaObra.crear(fid)  # ítem 51 (29-dic): la maqueta de su tipo de obra, levantándose por fase
+	if iso == null:  # genérica: el edificio de siempre
+		iso = Obra3D.new()
+	else:
+		(iso as MaquetaObra).girar_solo = true
 	iso.fase = ObrasVista.fase_continua(obra)  # ronda 12: la maqueta muestra lo construido dentro de la etapa, no solo la etapa entera
 	var previa := ObrasVista.previa(obra, motor) if motor != null else {}
 	if not previa.is_empty() and Movimiento.activo():  # lo de esta semana se levanta al abrir la ficha

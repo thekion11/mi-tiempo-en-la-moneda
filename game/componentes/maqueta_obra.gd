@@ -18,6 +18,15 @@ var _alzada := 0.5
 var _dist := 18.0
 var _arrastre := false
 var _libre := true  # la cámara la mueve el jugador (ceremonia); false en la cinemática
+## Obra en curso (pantalla de la obra): fase 1 a 5 como Obra3D. Las cajas se levantan de abajo hacia arriba según la fase; la que se
+## está construyendo crece en alto; trenes, buses y luces aparecen recién al terminar (fase 5).
+var fase: float = 5.0:
+	set(v):
+		fase = v
+		_levantar()
+var _base: Array[Transform3D] = []
+var _orden: PackedInt32Array = []  # turno de cada caja (0 = la más baja)
+var _hechas := -1.0  # cajas levantadas (con fracción) a la fase actual; -1 sin calcular
 
 
 static func crear(fid: String, p_color: Color = UrbanoBase.COLOR_PROPIA) -> MaquetaObra:
@@ -79,6 +88,16 @@ func armar(p: MaquetaPiezas) -> void:
 			for c in m["cajas"]:
 				_movil.set_instance_color(i, c[1])
 				i += 1
+	_base.clear()
+	var bajos: Array = []
+	for i in p.cajas.size():
+		var tr: Transform3D = p.cajas[i][0]
+		_base.append(tr)
+		bajos.append([tr.origin.y - 0.5 * tr.basis.get_scale().y, i])
+	bajos.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0] or (a[0] == b[0] and a[1] < b[1]))
+	_orden.resize(bajos.size())
+	for k in bajos.size():
+		_orden[int(bajos[k][1])] = k
 	_dist = p.radio
 	_alzada = p.alzada
 	_poner_orbita()
@@ -215,3 +234,49 @@ func _acercar(f: float) -> void:
 	var r := piezas.radio if piezas != null else 18.0
 	_dist = clampf(_dist * f, r * 0.3, r * 1.6)
 	_poner_orbita()
+
+
+func ir_a(f: int) -> void:
+	## Como Obra3D: salta o pasa suave a la fase `f` (1 a 5).
+	if not Movimiento.activo():
+		fase = float(f)
+		return
+	create_tween().tween_property(self, "fase", float(f), 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+
+func reproducir() -> void:
+	fase = 1.0
+	create_tween().tween_property(self, "fase", 5.0, 5.0).set_trans(Tween.TRANS_LINEAR)
+
+
+func _levantar() -> void:
+	## Muestra lo construido a la fase actual: fase 1 apenas el suelo, fase 5 la obra entera, en movimiento y con luces.
+	if piezas == null or _fija == null:
+		return
+	var n := _base.size()
+	_hechas = (0.1 + 0.9 * clampf((fase - 1.0) / 4.0, 0.0, 1.0)) * n  # en la fase 1, la faena: solo el suelo
+	var hechas := _hechas
+	for i in n:
+		var r := float(_orden[i])
+		var tr := _base[i]
+		if r + 1.0 > hechas:
+			var f := clampf(hechas - r, 0.0, 1.0)  # la caja que se está construyendo: crece desde su base
+			var alto := tr.basis.get_scale().y
+			tr.basis = tr.basis.scaled_local(Vector3(1.0, f, 1.0)) if f > 0.0 else Basis.from_scale(Vector3(0.0001, 0.0001, 0.0001))
+			tr.origin.y -= 0.5 * alto * (1.0 - f)
+		_fija.set_instance_transform(i, tr)
+	if _movil != null:
+		_movil.visible_instance_count = -1 if fase >= 4.99 else 0
+	if fase < 4.99:
+		for l in piezas.luces:
+			_fija.set_instance_color(int(l[0]), MaquetaPiezas.APAGADA)
+	elif _t >= 0.0:  # terminada: vuelven las luces y los móviles a su avance
+		var t := _t
+		_t = -1.0
+		poner_t(t)
+
+
+func levantadas() -> int:
+	## Cajas que se ven (enteras o a medio levantar) a la fase actual (las pruebas: el dibujo sin pantalla no guarda las posiciones).
+	return _base.size() if _hechas < 0.0 else mini(ceili(_hechas), _base.size())
+
