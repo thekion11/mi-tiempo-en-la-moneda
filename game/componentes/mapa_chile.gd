@@ -407,6 +407,8 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_ACCESSIBILITY_UPDATE:  # sin rol, el lector de pantalla se salta un dibujo aunque tenga nombre
+		AccessibilityServer.update_set_role(get_accessibility_element(), AccessibilityServer.ROLE_IMAGE)
 	if what == NOTIFICATION_RESIZED and _zoom.acercado():  # el control cambió de tamaño con zoom: la vista vuelve a sus límites
 		_zoom.limitar(size)
 		_al_cambiar_vista()

@@ -15,7 +15,8 @@ static func sigue(v: Dictionary) -> bool:
 	return bool(v["voto"].get("ha_lugar", false))
 
 
-static func pagina(col: VBoxContainer, camara: String, v: Dictionary, nombres: Dictionary, descripcion: String) -> void:
+static func pagina(col: VBoxContainer, camara: String, v: Dictionary, nombres: Dictionary, descripcion: String) -> float:
+	## Devuelve cuándo termina la cuenta: hasta entonces nada dice cómo salió.
 	var voto: Dictionary = v["voto"]
 	var es_cam := camara == "camara"
 	var total := int(voto["total_" + camara])
@@ -28,8 +29,6 @@ static func pagina(col: VBoxContainer, camara: String, v: Dictionary, nombres: D
 	col.add_child(_centrada(Idioma.t("%s · %d MIEMBROS") % [Idioma.t(String(nombres[camara])).to_upper(), total], 11, Tema.ORO, true))
 	var req := _centrada(Idioma.t("Para %s se requieren %d votos (%s)") % [Idioma.t("declarar que ha lugar") if es_cam else Idioma.t("declarar la culpabilidad"), minimo,
 			Idioma.t("mayoría de presentes") if es_cam else Idioma.t("mayoría en ejercicio")], 13, Tema.TEXTO_SUAVE)
-	req.text += Idioma.t(" · faltaron %d") % (minimo - acusan) if acusan < minimo else Idioma.t(" · los alcanzan")
-	req.add_theme_color_override("font_color", Tema.bien() if acusan < minimo else Tema.mal())
 	col.add_child(req)
 	var h := Hemiciclo.new()
 	h.custom_minimum_size = Vector2(0, 230.0 if Disposicion.activa() else (clampf(170.0 - (693.0 - Tema.alto_util()), 90.0, 170.0) if Tema.pantalla_baja() else 205.0))
@@ -40,6 +39,9 @@ static func pagina(col: VBoxContainer, camara: String, v: Dictionary, nombres: D
 	col.add_child(h)
 	var dur := h.animar_votacion(minimo, acusan)
 	h.rematar(dur + 0.1)  # junto con el veredicto
+	VotacionJunta.al_final(req, req.text + (Idioma.t(" · faltaron %d") % (minimo - acusan) if acusan < minimo else Idioma.t(" · los alcanzan")), Tema.bien() if acusan < minimo else Tema.mal(), dur)
+	VotacionJunta.callar(h, dur)
+	var desde := col.get_child_count()
 	var leyenda := HBoxContainer.new()
 	leyenda.alignment = BoxContainer.ALIGNMENT_CENTER
 	leyenda.add_theme_constant_override("separation", 12)
@@ -51,8 +53,9 @@ static func pagina(col: VBoxContainer, camara: String, v: Dictionary, nombres: D
 		col.add_child(_centrada(Idioma.t("Anillo dorado: los %d asientos del oficialismo") % h.oficialismo, 11, Tema.TEXTO_SUAVE))
 	var veredicto := (Idioma.t("HA LUGAR") if acusan >= minimo else Idioma.t("NO HA LUGAR")) if es_cam else (Idioma.t("CULPABLE") if acusan >= minimo else Idioma.t("ACUSACIÓN DESESTIMADA"))
 	var et := _centrada(veredicto, 20, Tema.mal() if acusan >= minimo else Tema.bien(), true)
-	Movimiento.aparecer(et, dur, 0.25)  # cuando terminan de caer los votos
 	col.add_child(et)
+	VotacionJunta.despues_desde(col, desde, dur)  # cuando terminan de caer los votos
+	return dur
 
 
 static func texto_consecuencia(v: Dictionary) -> String:
@@ -68,7 +71,7 @@ static func texto_consecuencia(v: Dictionary) -> String:
 	return Idioma.t("El Senado declaró la culpabilidad: la destitución es inmediata (Art. 53 n.º 1). %s deja el gabinete y asume %s. Pierdes capital político.") % [String(d["ministro"]), String(d["nuevo"])]
 
 
-static func consecuencias(col: VBoxContainer, ev: Dictionary, v: Dictionary) -> void:
+static func consecuencias(col: VBoxContainer, ev: Dictionary, v: Dictionary, demora: float = 0.0) -> void:
 	var cv := FilasUI.col(8)
 	cv.add_child(Tema.etiqueta("Consecuencias", 14, Tema.TEXTO, true))
 	var efectos: Array = ev.get("efectos", [])
@@ -76,6 +79,7 @@ static func consecuencias(col: VBoxContainer, ev: Dictionary, v: Dictionary) -> 
 		cv.add_child(OverlaysDia._fila_efectos(efectos))
 	cv.add_child(Tema.etiqueta(texto_consecuencia(v), 12, Tema.TEXTO))
 	col.add_child(FilasUI.tarjeta(cv, Tema.PANEL))
+	VotacionJunta.despues_desde(col, col.get_child_count() - 1, demora)
 
 
 static func _centrada(texto: String, tam: int, color: Color, titulo: bool = false) -> Label:

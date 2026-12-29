@@ -38,11 +38,6 @@ static func _pagina_votacion(col: VBoxContainer, camara: String, voto: Dictionar
 	var minimo := int(voto["min_camara"]) if es_cam else int(voto["min_senado"])
 	col.add_child(_centrada(Idioma.t("%s · %d MIEMBROS") % [Idioma.t(String(nombres[camara])).to_upper(), total], 11, Tema.ORO, true))
 	var req := _centrada(Idioma.t("Requiere %d votos de %d %s") % [minimo, total, Idioma.t("diputados" if es_cam else "senadores")], 13, Tema.TEXTO_SUAVE)
-	if favor < minimo:  # el porqué del rechazo, en una cifra y en la misma línea (no suma alto)
-		req.text += Idioma.t(" · faltaron %d") % (minimo - favor)
-		req.add_theme_color_override("font_color", Tema.mal())
-	else:  # pendiente rápida 15: el margen con que se aprueba
-		req.text += Idioma.t(" · justo en el umbral") if favor == minimo else Idioma.t(" · %s de margen") % Tema.cuantos(favor - minimo, "voto", "votos")
 	col.add_child(req)
 	var h := Hemiciclo.new()
 	h.custom_minimum_size = Vector2(0, 230.0 if Disposicion.activa() else (clampf(170.0 - (693.0 - Tema.alto_util()), 90.0, 170.0) if Tema.pantalla_baja() else 205.0))  # con muesca y barra de gestos se achica más; en escritorio horizontal es más grande
@@ -51,6 +46,8 @@ static func _pagina_votacion(col: VBoxContainer, camara: String, voto: Dictionar
 	col.add_child(h)
 	var dur := h.animar_votacion(minimo, favor)  # los votos caen; ajustada = más lenta
 	VotacionJunta.callar(h, dur)
+	var margen := Idioma.t(" · faltaron %d") % (minimo - favor) if favor < minimo else (Idioma.t(" · justo en el umbral") if favor == minimo else Idioma.t(" · %s de margen") % Tema.cuantos(favor - minimo, "voto", "votos"))
+	VotacionJunta.al_final(req, req.text + margen, Tema.mal() if favor < minimo else Tema.TEXTO_SUAVE, dur)  # el porqué del rechazo o el margen (rápida 15), al terminar la cuenta
 	var leyenda := HBoxContainer.new()
 	leyenda.alignment = BoxContainer.ALIGNMENT_CENTER
 	leyenda.add_theme_constant_override("separation", 12)
@@ -63,6 +60,7 @@ static func _pagina_votacion(col: VBoxContainer, camara: String, voto: Dictionar
 	if dur > 0.0:  # el desglose aparece al terminar de caer los votos: nunca contradice la cifra que va contando
 		leyenda.modulate.a = 0.0
 		leyenda.create_tween().tween_property(leyenda, "modulate:a", 1.0, 0.25).set_delay(dur)
+		EtiquetaCallada.callar_todas(leyenda, dur)
 	col.add_child(SelloVoto.crear(favor >= minimo, dur + 0.05))  # cae al terminar de llenarse el hemiciclo
 	var golpe := dur + 0.05 + SelloVoto.GOLPE if dur > 0.0 else 0.0
 	h.rematar(golpe)
@@ -341,10 +339,10 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 			var pag_ok := true
 			var golpe := 0.0
 			if VotacionAcusacion.es(v):  # §FB #110: acusación constitucional (Cámara: ¿ha lugar?; Senado solo si lo declara)
-				VotacionAcusacion.pagina(cuerpo, String(paginas[i]), v, nombres, String(ev.get("descripcion", "")) if i == 0 else "")
+				golpe = VotacionAcusacion.pagina(cuerpo, String(paginas[i]), v, nombres, String(ev.get("descripcion", "")) if i == 0 else "")
 				Feedback.sonar("mazo")
 				if i == 1 or not VotacionAcusacion.sigue(v):
-					VotacionAcusacion.consecuencias(cuerpo, ev, v)
+					VotacionAcusacion.consecuencias(cuerpo, ev, v, golpe)
 				i = -1  # ya armada: no pasa por las páginas de una ley
 			elif i == 0 and VotacionJunta.toca(v):  # las dos cámaras en una sola página, si así se eligió
 				VotacionJunta.armar(cuerpo, ev, v, nombres, paginas)
@@ -355,10 +353,12 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 				Feedback.sonar("mazo")  # ítem 207: el mazo al conocerse la votación de cada cámara
 				var fav: int = int(voto["camara"]) if paginas[i] == "camara" else int(voto["senado"])
 				pag_ok = fav >= int(voto["min_camara" if paginas[i] == "camara" else "min_senado"])
+			var desde := cuerpo.get_child_count()
 			if i == 0 and pag_ok:
 				_camino(cuerpo, paginas, 0, nombres, golpe)
 			if i == 1 or (i == 0 and not pag_ok):
 				_consecuencias(cuerpo, ev, voto, v["tc"], nombres, paginas, golpe)
+			VotacionJunta.despues_desde(cuerpo, desde, golpe)
 		if ev.get("opciones", null) != null and al_decidir.is_valid():  # decisión del jugador: no gasta movimientos
 			var ops: Array = ev["opciones"]
 			cuerpo.add_child(_centrada(Idioma.t("Elige una carta"), 12, Tema.ORO, true))  # §FB: las opciones son cartas, no un formulario

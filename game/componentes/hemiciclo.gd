@@ -289,3 +289,8 @@ func _dibujar_votacion() -> void:
 	draw_string(Tema.fuente_titulo(), Vector2(_centro.x - 60.0, _pie_cifra()), str(cuenta), HORIZONTAL_ALIGNMENT_CENTER, 120.0, _tam_cifra(), (Tema.mal() if cruce_malo else Tema.bien()) if cruzo else Tema.TEXTO)
 	draw_set_transform(Vector2(vaiven, 0.0))
 	draw_string(Tema.fuente_texto(500), Vector2(_centro.x - 60.0, _centro.y), tr(texto_central), HORIZONTAL_ALIGNMENT_CENTER, 120.0, 12, Tema.TEXTO_SUAVE)
+
+
+func _notification(que: int) -> void:
+	if que == NOTIFICATION_ACCESSIBILITY_UPDATE:  # sin rol, el lector de pantalla se salta un control dibujado aunque tenga nombre
+		AccessibilityServer.update_set_role(get_accessibility_element(), AccessibilityServer.ROLE_IMAGE)

@@ -123,6 +123,8 @@ func _gui_input(ev: InputEvent) -> void:
 
 
 func _notification(que: int) -> void:
+	if que == NOTIFICATION_ACCESSIBILITY_UPDATE:
+		AccessibilityServer.update_set_role(get_accessibility_element(), AccessibilityServer.ROLE_IMAGE)
 	if que == NOTIFICATION_VISIBILITY_CHANGED and _arrastra and not is_visible_in_tree():  # se abrió un panel a mitad del arrastre
 		_arrastra = false
 		mapa._zoom.moviendo = false

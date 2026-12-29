@@ -17,6 +17,14 @@ static func toca(v: Variant) -> bool:
 
 static func pagina(col: VBoxContainer, camaras: Array, voto: Dictionary, nombres: Dictionary, oficialismo: Dictionary) -> float:
 	## Devuelve cuándo cae el último sello: hasta entonces no se cuenta lo que pasó con la ley.
+	var titulos := HBoxContainer.new()  # en su propia fila: aunque un nombre ocupe más líneas, los hemiciclos quedan a la misma altura
+	titulos.add_theme_constant_override("separation", 10)
+	col.add_child(titulos)
+	for camara: String in camaras:
+		var t := OverlaysDia._centrada(Idioma.t(String(nombres[camara])).to_upper(), 11, Tema.ORO, true)
+		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		titulos.add_child(t)
 	var fila := HBoxContainer.new()
 	fila.name = "DosCamaras"
 	fila.add_theme_constant_override("separation", 10)
@@ -38,20 +46,12 @@ static func pagina(col: VBoxContainer, camaras: Array, voto: Dictionary, nombres
 	return demora
 
 
-static func _titulo(lado: VBoxContainer, camara: String, nombres: Dictionary) -> void:
-	var t := OverlaysDia._centrada(Idioma.t(String(nombres[camara])).to_upper(), 11, Tema.ORO, true)
-	t.custom_minimum_size.y = 38.0  # «Cámara de Diputadas y Diputados» ocupa dos líneas: los hemiciclos quedan a la misma altura
-	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	lado.add_child(t)
-
-
 static func _camara(lado: VBoxContainer, camara: String, voto: Dictionary, nombres: Dictionary, oficialismo: int, demora: float) -> float:
 	var total := int(voto["total_" + camara])
 	var favor := int(voto[camara])
 	var abst := int(voto["abst_" + camara])
 	var contra := int(voto["contra_" + camara])
 	var minimo := int(voto["min_" + camara])
-	_titulo(lado, camara, nombres)
 	var h := Hemiciclo.new()
 	h.custom_minimum_size.y = ALTO_ANCHA if Disposicion.activa() else (ALTO_BAJA if Tema.pantalla_baja() else ALTO)
 	h.configurar_votos(total, favor, abst, contra)
@@ -75,7 +75,6 @@ static func _camara(lado: VBoxContainer, camara: String, voto: Dictionary, nombr
 
 
 static func _no_llego(lado: VBoxContainer, camara: String, nombres: Dictionary, demora: float) -> void:
-	_titulo(lado, camara, nombres)
 	var t := OverlaysDia._centrada(Idioma.t("El proyecto no llegó %s") % OverlaysDia.con_articulo("a", nombres[camara]), 12, Tema.TEXTO_SUAVE)
 	t.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -100,17 +99,24 @@ static func _despues(c: Control, demora: float) -> void:
 	if demora <= 0.0 or not Movimiento.activo():
 		return
 	Movimiento.aparecer(c, demora, 0.25)
-	var ocultos: Array[Control] = []
-	for x: Control in [c] + c.find_children("*", "Control", true, false):
-		if x is Label:
-			ocultos.append(x)
-	var textos := ocultos.map(func(l: Label) -> String: return l.accessibility_name)
-	for l: Label in ocultos:
-		l.accessibility_name = Idioma.t("Votación en curso")
-	c.create_tween().tween_callback(func() -> void:
-		for k in ocultos.size():
-			if is_instance_valid(ocultos[k]):
-				ocultos[k].accessibility_name = textos[k]).set_delay(demora)
+	EtiquetaCallada.callar_todas(c, demora)
+
+
+static func despues_desde(col: Control, desde: int, demora: float) -> void:
+	## Lo que se agregó a `col` desde ese lugar aparece al caer el sello (votación de a una página y acusación).
+	for i in range(desde, col.get_child_count()):
+		_despues(col.get_child(i) as Control, demora)
+
+
+static func al_final(l: Label, texto: String, color: Color, demora: float) -> void:
+	## La línea del mínimo recibe el margen, que ya dice cómo terminó, cuando termina la cuenta.
+	var poner := func() -> void:
+		l.text = texto
+		l.add_theme_color_override("font_color", color)
+	if demora <= 0.0:
+		poner.call()
+	else:
+		l.create_tween().tween_callback(poner).set_delay(demora)
 
 
 static func callar(h: Hemiciclo, demora: float) -> void:
@@ -118,8 +124,12 @@ static func callar(h: Hemiciclo, demora: float) -> void:
 	if demora <= 0.0:
 		return
 	var nombre := h.accessibility_name
+	var detalle := h.accessibility_description
 	h.accessibility_name = Idioma.t("Votación en curso")
-	h.create_tween().tween_callback(func() -> void: h.accessibility_name = nombre).set_delay(demora)
+	h.accessibility_description = ""
+	h.create_tween().tween_callback(func() -> void:
+		h.accessibility_name = nombre
+		h.accessibility_description = detalle).set_delay(demora)
 
 
 static func cambiar(al_cambiar: Callable) -> Button:
@@ -136,8 +146,22 @@ static func cambiar(al_cambiar: Callable) -> Button:
 		if con_foco:  # con teclado, el foco pasa al botón que lo reemplaza
 			for x: Node in padre.find_children("CambiarVotacion*", "Button", true, false):
 				if not x.is_queued_for_deletion() and x != b:
-					(x as Button).grab_focus(not a_la_vista))
+					(x as Button).grab_focus(not a_la_vista)
+					if a_la_vista:
+						_mostrar(x as Button))
 	return b
+
+
+static func _mostrar(b: Button) -> void:
+	## Desplaza la hoja hasta el botón con el foco, cuando los contenedores ya lo ubicaron.
+	var ref: WeakRef = weakref(b)
+	b.get_tree().create_timer(0.05).timeout.connect(func() -> void:
+		var vivo: Button = ref.get_ref()
+		var n: Node = vivo
+		while n != null and not n is ScrollContainer:
+			n = n.get_parent()
+		if n != null:
+			(n as ScrollContainer).ensure_control_visible(vivo))
 
 
 static func pasa(v: Dictionary, paginas: Array, i: int) -> bool:

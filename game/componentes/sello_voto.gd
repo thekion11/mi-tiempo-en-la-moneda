@@ -41,9 +41,7 @@ func _ready() -> void:
 	espaciada.spacing_glyph = 3
 	texto.add_theme_font_override("font", espaciada)
 	_caja.add_child(texto)
-	if Movimiento.activo():  # hasta el golpe, el lector de pantalla tampoco sabe el resultado
-		texto.accessibility_name = tr("Votación en curso")
-		create_tween().tween_callback(func() -> void: texto.accessibility_name = "").set_delay(demora + GOLPE)
+	EtiquetaCallada.callar(texto, demora + GOLPE)  # hasta el golpe, el lector de pantalla tampoco sabe el resultado
 	_caja.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_caja)
 	_caja.rotation_degrees = GIRO

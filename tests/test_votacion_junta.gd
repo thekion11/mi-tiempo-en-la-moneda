@@ -103,9 +103,12 @@ func _correr() -> void:
 	_check(pie != null and pie.modulate.a < 0.05, "el resultado no se adelanta a los votos")
 	for x: Control in h:
 		_check(not x.accessibility_name.contains("88") and not x.accessibility_name.contains("27"), "el lector de pantalla tampoco lo adelanta (%s)" % x.accessibility_name)
+	var callados := ""
 	for l: Label in c.find_children("*", "Label", true, false):
-		if l.text == "APROBADA" or l.text.contains("a favor"):
-			_check(l.accessibility_name == "Votación en curso", "ni el sello ni la cuenta lo adelantan (%s)" % l.text)
+		if l.text == "APROBADA" or l.text.contains("88 a favor") or l.text.contains("Se promulga"):
+			callados += l.text + "|"
+			_check(l is EtiquetaCallada and (l as EtiquetaCallada).callada, "el lector de pantalla todavía no recibe «%s»" % l.text)
+	_check(callados.count("|") >= 4, "se miraron la cuenta, los sellos y las consecuencias (%s)" % callados)
 	c.queue_free()
 	c = _abrir({"camara": 60, "contra_camara": 83})
 	await _cuadros(4)
@@ -118,9 +121,23 @@ func _correr() -> void:
 	_check(_textos(c).contains("una abstención") and (c.find_child("Consecuencias", true, false) as Control).modulate.a > 0.5, "al final se ve todo, y una abstención va en singular")
 	_check((_hemis(c)[0] as Control).accessibility_name.contains("88 a favor, 1 abstención"), "y el lector de pantalla ya lo dice")
 	for l: Label in c.find_children("*", "Label", true, false):
-		_check(l.accessibility_name != "Votación en curso", "ninguna etiqueta queda «en curso» al terminar (%s)" % l.text)
+		_check(not (l is EtiquetaCallada and (l as EtiquetaCallada).callada), "al terminar, el lector recibe todo (%s)" % l.text)
 	c.queue_free()
 	await _cuadros(2)
+	# de a una página tampoco se adelanta nada
+	Ajustes.votos_juntos = false
+	c = _abrir({"camara": 60, "contra_camara": 83})
+	await create_timer(0.4).timeout
+	t = _textos(c)
+	_check(not t.contains("faltaron"), "de a una, el margen espera a la cuenta")
+	for l: Label in c.find_children("*", "Label", true, false):
+		if l.text.contains("El proyecto cae") or l.text == "RECHAZADA" or l.text.contains("En contra 83"):
+			_check(l is EtiquetaCallada and (l as EtiquetaCallada).callada, "ni «%s» llega al lector" % l.text)
+	await create_timer(3.0).timeout
+	_check(_textos(c).contains("faltaron 18"), "y al terminar lo dice")
+	c.queue_free()
+	await _cuadros(2)
+	Ajustes.votos_juntos = true
 	# la portada del diario de una ley grande espera a los dos sellos
 	c = _abrir({"senado": 40, "contra_senado": 10}, "camara", TitularDiario.TIPOS_GRANDES[0])
 	await create_timer(2.6).timeout
