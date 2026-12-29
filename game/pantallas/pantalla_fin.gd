@@ -246,6 +246,9 @@ func _ready() -> void:
 		lista.add_child(FilasUI.titulo("Nombres que dejaste"))
 		for x in lugares:
 			lista.add_child(Tema.etiqueta("· " + TextosCiudadanos.lugar(motor, x), 12, Tema.TEXTO))
+	var indultos := PanelIndulto.seccion_fin(motor)  # §IN: carpetas de indulto que el fin del gobierno dejó a medias (registro del 29-dic, 48)
+	if indultos != null:
+		lista.add_child(indultos)
 	lista.add_child(FilasUI.titulo(tr("Tu legitimidad, semana a semana") if sobrio else tr("Tu aprobación, semana a semana")))
 	lista.add_child(GraficoMandato.crear(motor))
 	lista.add_child(Tema.etiqueta("Línea dorada: umbral de la elección. Puntos dorados: hitos de tu mandato.", 10, Tema.TEXTO_SUAVE))
