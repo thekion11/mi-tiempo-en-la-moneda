@@ -8983,8 +8983,8 @@ msgid "Buscar metas"
 msgstr "Seek goals"
 
 #: game/pantallas/panel_internos.gd:35
-msgid "%s · %s. Cumplirlas desbloquea cartas."
-msgstr "%s · %s. Completing them unlocks cards."
+msgid "%s · %s. Algunas desbloquean cartas: cada una dice cuántas."
+msgstr "%s · %s. Some unlock cards: each one says how many."
 
 #: game/pantallas/panel_internos.gd:35
 msgid "meta disponible"
@@ -8997,6 +8997,22 @@ msgstr "goals available"
 #: game/pantallas/panel_internos.gd:41
 msgid " · desbloquea %s"
 msgstr " · unlocks %s"
+
+#: game/pantallas/panel_internos.gd:51
+msgid " · no desbloquea cartas"
+msgstr " · unlocks no cards"
+
+#: game/pantallas/panel_internos.gd:44
+msgid " (%s; el resto, en años siguientes)"
+msgstr " (%s; the rest in later years)"
+
+#: game/pantallas/panel_internos.gd:44
+msgid "ya disponible"
+msgstr "available now"
+
+#: game/pantallas/panel_internos.gd:44
+msgid "ya disponibles"
+msgstr "available now"
 
 #: game/pantallas/panel_internos.gd:41
 msgid "Costo %d mov. interno%s%s"
@@ -24412,3 +24428,11 @@ msgstr "Basis: an illustrative split made for the game, not the figures of the t
 
 msgid "Jugar el gobierno siguiente (desde %s)"
 msgstr "Play the next government (from %s)"
+
+#: game/componentes/aviso_poderes.gd:43
+msgid "Tu poder «%s» está listo. Toca para usarlo."
+msgstr "Your power “%s” is ready. Tap to use it."
+
+#: game/componentes/aviso_poderes.gd:44
+msgid "Tienes %d poderes listos. Toca para verlos."
+msgstr "You have %d powers ready. Tap to see them."
