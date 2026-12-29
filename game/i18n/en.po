@@ -8662,6 +8662,9 @@ msgid "Expropiaciones: %d predios · Rechazo vecinal: %s"
 msgstr "Expropriations: %d plots · Neighborhood opposition: %s"
 
 #: game/pantallas/panel_comite.gd:239
+msgid " La caja alcanza para US$%s M, el %d %% del proyecto. La aprobación, la caja y el riesgo de arriba ya son los de esa parte; el costo, el plazo, la gente y las expropiaciones son los del proyecto completo."
+msgstr " The treasury can pay for US$%s M, %d%% of the project. The approval, cash and risk above are already those of that part; the cost, timeline, people and expropriations are those of the full project."
+
 msgid " La caja alcanza para US$%s M, el %d %% del proyecto. El plazo, la aprobación, la caja y el riesgo de arriba ya son los de esa parte; el costo, la gente y las expropiaciones son los del proyecto completo."
 msgstr " The treasury can pay for US$%s M, %d%% of the project. The timeline, approval, cash and risk above are already those of that part; the cost, people and expropriations are those of the full project."
 
@@ -21264,6 +21267,9 @@ msgstr "stations %d and %d"
 msgid "Sale cara: US$ %s por cada viaje diario. Llévala por zonas con más gente o elige un modo más barato."
 msgstr "Expensive: US$%s per daily trip. Run it where more people live or choose a cheaper type."
 
+msgid "Sale cara: US$ %s por cada viaje diario. Llévala por zonas con más gente."
+msgstr "Expensive: US$%s per daily trip. Run it where more people live."
+
 msgid "Sirve, pero cada viaje diario cuesta US$ %s: con más gente cerca rinde mejor."
 msgstr "It works, but each daily trip costs US$%s: with more people nearby it does better."
 
@@ -21318,8 +21324,8 @@ msgstr "Cost per kilometer, against a real project"
 msgid "US$ %s M por km"
 msgstr "US$%s M per km"
 
-msgid "La comparación es con Metro bajo tierra. Que el viaducto cueste cerca de 0,6 de eso es un supuesto del juego."
-msgstr "The comparison is with underground Metro. That a viaduct costs about 0.6 of that is an assumption of the game."
+msgid "Es un precio bajo para un viaducto: el de la Línea 2 de Panamá salió bastante más caro."
+msgstr "This is a low price for a viaduct: the one on Panama's Line 2 turned out considerably more expensive."
 
 msgid "Gente a distancia de caminar"
 msgstr "People within walking distance"
@@ -21537,17 +21543,11 @@ msgstr "Sections that cut straight, off the streets"
 msgid "%s: US$ %s M en %s km"
 msgstr "%s: US$ %s M over %s km"
 
-msgid "Con fuente: el costo del Metro bajo tierra (%s), la gente por comuna (Censo 2024) y los límites de comunas (Biblioteca del Congreso). El mapa y las calles son de OpenStreetMap."
-msgstr "Sourced: the cost of underground Metro (%s), the people in each municipality (2024 Census) and the municipal boundaries (Library of Congress of Chile). The map and streets are from OpenStreetMap."
-
-msgid "El costo del viaducto es un supuesto del juego."
-msgstr "The viaduct cost is a game assumption."
-
 msgid "Con fuente: el costo total por km (%s), la gente por comuna (Censo 2024) y los límites de comunas (Biblioteca del Congreso). El mapa y las calles son de OpenStreetMap."
 msgstr "Sourced: the total cost per km (%s), the people in each municipality (2024 Census) and the municipal boundaries (Library of Congress of Chile). The map and streets are from OpenStreetMap."
 
-msgid "Supuestos del juego: cuánto de ese costo es por estación, combinación o cruce del río, y los recargos por obras a la vez; cómo se reparte la gente dentro de cada comuna, cuánto camina y cuánto viaja (ajustado a los 640 millones de viajes del Metro en 2024); las expropiaciones, el plazo y los efectos en tu gobierno."
-msgstr "Game assumptions: how much of that cost is per station, connection or river crossing, and the surcharges for simultaneous works; how people are spread within each municipality, how far they walk and how much they travel (adjusted to the Metro's 640 million trips in 2024); expropriations, construction time and the effects on your government."
+msgid "Supuestos del juego: cuánto de ese costo es por estación, combinación o cruce del río, y los recargos por obras a la vez; cómo se reparte la gente dentro de cada comuna, cuánto camina y cuánto viaja (ajustado a los 640 millones de viajes del Metro en 2024); las expropiaciones y los efectos en tu gobierno. El plazo se ajustó a obras parecidas que ya abrieron."
+msgstr "Game assumptions: how much of that cost is per station, connection or river crossing, and the surcharges for simultaneous works; how people are spread within each municipality, how far they walk and how much they travel (adjusted to the Metro's 640 million trips in 2024); expropriations and the effects on your government. Construction time was fitted to similar works that have already opened."
 
 msgid "Borrar todo"
 msgstr "Clear all"
@@ -22185,8 +22185,8 @@ msgstr "Connects with no line"
 msgid "Va bajo tierra: casi no bota casas y pasa por debajo de los cerros. Es el más caro y el que más demora."
 msgstr "It runs underground: it knocks down almost no homes and passes under the hills. The most expensive and the slowest to build."
 
-msgid "El mismo tren, pero en altura. Cuesta casi la mitad y pide casas por donde pasa."
-msgstr "The same train, but elevated. About half the cost, but it takes homes along its way."
+msgid "El mismo tren, pero en altura. Cuesta cerca de un cuarto menos y pide casas por donde pasa."
+msgstr "The same train, but elevated. It costs about a quarter less, but it takes homes along its way."
 
 msgid "Va por la calle, dobla cerrado y para seguido. Es barato y lento."
 msgstr "It runs on the street, turns tightly and stops often. Cheap and slow."
@@ -22194,8 +22194,8 @@ msgstr "It runs on the street, turns tightly and stops often. Cheap and slow."
 msgid "Rápido y para ir lejos. Necesita curvas amplias y estaciones separadas."
 msgstr "Fast, for long trips. It needs wide curves and stations far apart."
 
-msgid "El más barato y el primero en abrir. Caben menos y no llega tan rápido."
-msgstr "The cheapest and the first to open. It carries fewer people and is not as fast."
+msgid "El más barato. Caben menos y no llega tan rápido."
+msgstr "The cheapest. It carries fewer people and is not as fast."
 
 msgid "Rinde más por lo que cuesta: la nota queda en %s."
 msgstr "Better value for its cost: the grade goes to %s."

@@ -1,6 +1,6 @@
 extends SceneTree
 ## Una partida empezada antes del 29-dic-2026 (guardado de versión ≤ 21) termina con las reglas de entonces: el Tribunal Ambiental no revisa
-## líneas ni dicta fallo y el tren a Valparaíso abre de una vez. Así su historial se rehace sin perder decisiones (ReglasGuardado).
+## líneas ni dicta fallo, el tren a Valparaíso abre de una vez y el Comité conserva sus precios, plazos y cuenta de días. Así su historial se rehace sin perder decisiones (ReglasGuardado).
 
 var _fallos := 0
 
@@ -30,6 +30,7 @@ func _init() -> void:
 	for viejo in [true, false]:
 		_reglas(datos, viejo)
 		_comite(datos, viejo)
+		_precios(datos, viejo)
 	var sin := datos.merged({"grafo": (datos["grafo"] as Dictionary).merged({"demanda": {}}, true)}, true)
 	_check(Partida.reproducir(sin, antes.merged({"entradas": []}, true)).catalogo_propuestas["prop_metro_suroriente"]["variantes"][0].has("estaciones_antes"), "sin los datos de demanda carga igual, con las estaciones de hoy")
 	_desafio(datos)
@@ -91,6 +92,36 @@ func _comite(datos: Dictionary, viejo: bool) -> void:
 				_check(v["trazado"] == m.mod.lineas.trazado_comite(String(p["id"]), String(v["id"]), dato["estaciones_antes"]) and v["trazado"] != dato["trazado"] and (ln["trazado"] as Array).size() == (v["trazado"] as Array).size(), "%s: el dibujo pasa por las de antes" % quien)
 	_check(n == 11, "son las once variantes (%d)" % n)
 	_check(JSON.stringify(datos["propuestas"]) == JSON.stringify(Datos.cargar_todo()["propuestas"]), "y los datos compartidos no se tocan")
+
+
+func _precios(datos: Dictionary, viejo: bool) -> void:
+	## Precios y plazos de obras reales solo en las nuevas: en una de antes, la carpeta, la caja y los días de obra son los de entonces.
+	var m := AyudaV2.gobierno(datos, 8301)
+	if viejo:
+		m.estado.partido = ReglasGuardado.marcar(m.estado.partido, 21)
+	ReglasGuardado.catalogo(m)
+	var n := 0
+	for p in datos["propuestas"]:
+		for k in range((p["variantes"] as Array).size()):
+			var dato: Dictionary = p["variantes"][k]
+			var v: Dictionary = m.catalogo_propuestas[p["id"]]["variantes"][k]
+			var era: Dictionary = dato.get("antes", {})
+			var quien := "%s %s%s" % [p["id"], dato["id"], ", de antes" if viejo else ""]
+			n += 0 if era.is_empty() else 1
+			for c in ["costo_musd", "plazo_anios", "corrector_texto"]:
+				_check(v[c] == (era.get(c, dato[c]) if viejo else dato[c]), "%s: %s (%s)" % [quien, c, v[c]])
+			for i in range((v["efectos"] as Array).size()):
+				var ef: Dictionary = dato["efectos"][i]
+				_check(float(v["efectos"][i]["delta"]) == float(era.get(ef["ind"], ef["delta"]) if viejo else ef["delta"]), "%s: %s" % [quien, ef["ind"]])
+			m.estado.pa_actual = 10
+			m.estado.indicadores["fiscal"] = 95.0
+			m.estado.propuestas_aprobadas.erase(p["id"])
+			m.estado.propuestas_abiertas.append(String(p["id"]))
+			var dice := PanelComite.lo_que_llega(m, m.catalogo_propuestas[p["id"]], p["id"], v)
+			var r := m.aprobar_propuesta(p["id"], dato["id"])
+			var esperado := float(v["plazo_anios"]) * 365.0 * (float(dice["parte"]) if viejo else float(datos["leyes"]["obras"]["ritmo"]))
+			_check(bool(r["ok"]) and absf(float(r["dias"]) - esperado) <= 1.0, "%s: %s días de obra, y no %.0f" % [quien, r.get("dias", r), esperado])
+	_check(n == 12, "son las doce variantes que cambiaron de precio o plazo (%d)" % n)
 
 
 func _desafio(datos: Dictionary) -> void:

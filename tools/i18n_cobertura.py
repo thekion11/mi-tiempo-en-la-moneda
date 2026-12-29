@@ -43,7 +43,7 @@ FUENTES = {
     "asesores.json": ("", "id", ["nombre", "perfil", "historia", "consejos.*", "roce.linea"]),
     "subsidios.json": ("", "id", ["nombre", "base_legal"]),
     "ideologia.json": ("", "", ["preguntas.*.texto", "preguntas.*.opciones.*.etiqueta", "banco.*.texto", "banco.*.opciones.*.etiqueta", "perfiles.*.nombre", "perfiles.*.descripcion"]),
-    "propuestas.json": ("", "id", ["titulo", "variantes.*.nombre", "variantes.*.corrector_texto"]),
+    "propuestas.json": ("", "id", ["titulo", "variantes.*.nombre", "variantes.*.corrector_texto", "variantes.*.antes.corrector_texto"]),
     "prensa.json": ("", "", ["**"]), "medios_accion.json": ("", "", ["**"]),
     "carrera_vida.json": ("", "", ["origenes.*.nombre", "origenes.*.texto", "instituciones.*.nombre", "carreras.*.nombre", "pagos.*.nombre", "pagos.*.texto", "trabajos.*.nombre", "focos.*.nombre",
                                    "focos.*.texto", "focos_cargo.*.*.nombre", "focos_cargo.*.*.texto", "cargos.*.nombre", "cargos.*.requisitos", "campana.acciones.*.nombre",

@@ -53,7 +53,7 @@
 - `atrae(p: Vector2, radio: float, cubre: PackedFloat32Array) -> float` — Viajes al día que saldrían de una estación ahí, contando solo a quien no tiene otra cerca.
 - `cruces_de(pts: PackedVector2Array) -> Array` — Dónde ese recorrido cruza el río, en orden: [[tramo entre dos puntos, lugar]…].
 - `juicio(a: Dictionary) -> Dictionary` — Nota y observaciones (JuicioLinea.juzgar) de un análisis que ya trae el costo final.
-- `referencia(modo: String) -> Dictionary` — La obra real con que se compara el costo por km de ese modo; el viaducto, con el metro subterráneo.
+- `referencia(modo: String) -> Dictionary` — La obra real con que se compara el costo por km de ese modo.
 
 ## `ArcosPersonajes` (`sim/arcos_personajes.gd`)
 
@@ -1610,7 +1610,8 @@
 - `static base_de(variante: Dictionary, custom: Dictionary) -> Dictionary` — La variante contra la que se mide un trazado propio. En las partidas de antes del 29-dic-2026, con las estaciones que tenía entonces
 - `static limpiar_nombre(texto: String, maximo: int) -> String` — Nombre elegido por el jugador: sin saltos ni caracteres de control, espacios colapsados y con largo máximo.
 - `static nombres_limpios(nombres: Dictionary) -> Dictionary` — Nombres de la línea y sus estaciones, limpios y con largo máximo.
-- `static parte_que_alcanza(prop: Dictionary, variante: Dictionary, leyes: Dictionary) -> float` — Qué parte de una variante del Comité alcanza a pagar la caja (0 a 1): por ella se multiplican su plazo y sus efectos.
+- `static parte_que_alcanza(prop: Dictionary, variante: Dictionary, leyes: Dictionary) -> float` — Qué parte de una variante del Comité alcanza a pagar la caja (0 a 1): por ella se multiplican sus efectos. Su plazo no (dias_de_obra).
+- `static dias_de_obra(e: EstadoSimulacion, variante: Dictionary, parte: float, leyes: Dictionary) -> int` — Días de obra de una variante del Comité. Su plazo es de calendario y se cumple entero aunque la caja no alcance a pagarla completa: la
 
 ## `LineasLibres` (`sim/lineas_libres.gd`)
 
@@ -2950,7 +2951,7 @@
 
 - `static rige(e: EstadoSimulacion, version: int) -> bool` — ¿Vale en esta partida lo que cambió en esa versión?
 - `static marcar(partido: Dictionary, version: int) -> Dictionary` — El partido de un guardado, con la marca si viene de antes (una copia; el mismo si no hace falta).
-- `static catalogo(m: MotorTurno) -> void` — En una partida de antes, las propuestas del Comité con sus estaciones de entonces (`estaciones_antes`), para el panel y para la obra: el
+- `static catalogo(m: MotorTurno) -> void` — En una partida de antes, las propuestas del Comité con los precios, plazos y textos (`antes`) y las estaciones (`estaciones_antes`) de
 
 ## `ReglasVigentes` (`sim/reglas_vigentes.gd`)
 

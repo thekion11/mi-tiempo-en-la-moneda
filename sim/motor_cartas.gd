@@ -394,7 +394,7 @@ func aprobar_propuesta(prop_id: String, variante_id: String, region_id: String =
 			final.append({"ind": "aprobacion", "delta": float(ef["delta"]) * ratio})
 		else:
 			_m.fx.aplicar_efecto(ef, ratio, "")
-	var dias := roundi(float(variante["plazo_anios"]) * 365.0 * ratio)
+	var dias := LineasJugador.dias_de_obra(_m.estado, variante, ratio, _m.catalogo_leyes)
 	var titulo_obra := String(nombres.get("linea", "")) if String(nombres.get("linea", "")) != "" else String(prop["titulo"])
 	var obra := _m.obras.iniciar(_m.estado, "%s · %s" % [titulo_obra, variante["nombre"]], dias, region, "", final, {"propuesta": prop_id, "variante": variante_id, "linea": id_linea})
 	LineasJugador.registrar(_m, prop, prop_id, variante, variante_id, custom, nombres, id_linea)
