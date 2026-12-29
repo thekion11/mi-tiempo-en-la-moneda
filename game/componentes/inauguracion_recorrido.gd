@@ -30,6 +30,7 @@ static func mostrar(padre: Control, motor: MotorTurno, obra: Dictionary, fin: Ca
 	c.al_terminar = fin
 	c._al_verse = al_verse
 	padre.add_child(c)
+	padre.move_child(c, 0)  # detrás de la ceremonia hasta que el mapa ya pintó (invisible no se pintaba: salía un cuadro oscuro)
 	c._poner(datos)
 	return true
 
@@ -81,13 +82,13 @@ func _poner(d: Dictionary) -> void:
 	capa.mapa = mapa
 	add_child(capa)
 	set_meta("atras", terminar)  # botón Atrás de Android: salta el recorrido
-	modulate.a = 0.0  # sin línea todavía se vería un cuadro oscuro con la ficha vacía: se muestra ya armado
 	await get_tree().process_frame  # con el tamaño ya puesto: el encuadre depende de la forma de la pantalla
 	mapa.poner_linea(d["linea"], d["color"], bool(d["linea"]["elevada"]), d["previas"], d["info"])
 	mapa.empezar()
-	for _i in range(2):  # el SubViewport del mapa pinta su primer cuadro un cuadro después: antes se veía oscuro (sexto repaso)
-		await get_tree().process_frame
-	modulate.a = 1.0
+	for _i in range(3):  # pinta unos cuadros detrás de la ceremonia y recién entonces pasa adelante
+		await RenderingServer.frame_post_draw
+	if get_parent() != null:
+		get_parent().move_child(self, -1)
 	if _al_verse.is_valid():
 		_al_verse.call()
 

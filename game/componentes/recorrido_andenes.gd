@@ -7,7 +7,7 @@ extends RefCounted
 const LARGO := 2.6  # unidades (el tren de seis coches mide ~2,9): el tren se detiene entre los dos andenes
 const ANCHO := 0.16
 const ALTO := 0.1  # con algo de altura se lee como andén, no como pintura
-const ACCESO := Vector3(0.45, 0.5, 0.7)  # caseta de acceso junto al andén: ancho, alto y largo
+const ACCESO := Vector3(0.35, 0.45, 0.55)  # caseta de acceso junto al andén: ancho, alto y largo
 
 
 static func armar(o: Node, estaciones: Array) -> MultiMesh:

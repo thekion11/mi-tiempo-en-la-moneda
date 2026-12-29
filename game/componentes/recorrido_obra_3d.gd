@@ -117,8 +117,8 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 				base.append(_pos(q, lerpf(altos[k - 1], altos[k], u)))  # rampa entre un nivel y otro
 		indice_prin.append(base.size())
 		base.append(a)
-	var sep := (ANCHO_EXISTENTE + ANCHO_NUEVA) * grosor_final  # de lejos, sin tocarse (0,65); antes 0,85: se apartaba de su calle
-	var corr := RecorridoTrazado.separacion(base, otras, sep * 0.9, sep * 0.65)  # hasta ~200 m y el sexto repaso la veía «al lado de la avenida»
+	var sep := (ANCHO_EXISTENTE + ANCHO_NUEVA) * grosor_final  # separada también de lejos, donde las líneas se ensanchan
+	var corr := RecorridoTrazado.separacion(base, otras, sep * 0.9, sep * 0.85)  # con 0,65 se montaba sobre la L1 y la L5 (séptimo repaso)
 	_camino.clear()
 	_largos.clear()
 	var acum := 0.0
