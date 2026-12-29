@@ -2909,3 +2909,14 @@ Segunda de las cinco ideas de metro que eligió el dueño («Prepara las cinco»
 - **Repaso conjunto (27-dic-2026):** cómo funciona una línea se define por variante, no por propuesta: el «Bus rápido en vía exclusiva» a Valparaíso llevaba trenes de 800 personas; ahora lleva buses. El largo se mide de estación a estación, así que los vehículos que hacen falta son los mismos con los trazados de hoy y con los trazados limpios (que acortan el dibujo entre 9 y 58 %).
 - **La pantalla se rehízo (dueño, 28-dic-2026: «Rehacer la pantalla»; de líneas libres dijo «que sea estilo cartas y que no se vea como un formulario»):** la ficha de una línea es una mesa de juego. Arriba, la línea en corte y viva (`EscenaLinea`): la ciudad, un andén por estación con más o menos gente, los vehículos pasando tan seguido como decides y, de noche, la ciudad encendida. La estación que tocas habla (`VozAnden`). Abajo, tres cartas (`CartaServicio`): cada cuánto pasa, abrir de noche y comprar vehículos. Probar una carta cambia el dibujo y dice qué movería; solo jugarla cambia la partida, y frecuencia y horario se juegan juntos. La línea queda fija mientras se desplazan las cartas. Los números completos siguen, detrás de «Ver los números». Las reglas y las cuentas no cambiaron.
 - **Archivos generados:** cambian las huellas de oro y la partida de muestra, porque la mecánica es nueva. Ningún tope cambió. Pruebas: `tests/test_red_metro.gd`.
+
+## Elegir la cara de tu personaje (29-dic-2026)
+
+Pedido del dueño (4-dic-2026, «y que sea mas profundo», sobre la personalización del personaje; 29-dic-2026, «esas 68 tambien agregalas»: entrada 7 del registro de lo pendiente). Hasta ahora la cara salía del nombre y no se podía cambiar.
+
+- **Qué se agrega:** una hoja (`HojaCara`) con tu busto y la banda arriba y, abajo, cartas chicas con tu misma cara llevando cada opción: 18 peinados, 8 colores de pelo, 6 pieles, 6 formas, ojos, cejas, nariz, boca, lentes, barba, aros, collar, pecas, lunar y 6 prendas en 8 colores. Se toca una y se la pone. «Al azar» y «La de tu nombre» (la de siempre). Todas las opciones están abiertas a cualquiera: el juego no pregunta ni supone nada.
+- **Dónde:** al crear el personaje, al empezar la carrera y en «Tu personaje» durante la partida. Quien juega como un gobernante de la época conserva la de ese personaje.
+- **Dónde se ve:** en todo lo que ya dibujaba tu cara (ficha, televisión, debates, carrera). Con los años, las canas llegan igual.
+- **Cómo se guarda:** por nombre, en `user://caras.json` (`CaraJugador`): la misma persona se ve igual en la carrera y en La Moneda. No entra al guardado, a la repetición ni a la huella; un archivo dañado vuelve a la cara del nombre.
+- **Quedó fuera:** el uniforme militar como prenda. Del mismo diseño siguen pendientes la región natal, el apodo y elegir vínculos y pasado.
+- **Prueba:** `tests/test_cara_jugador.gd`.

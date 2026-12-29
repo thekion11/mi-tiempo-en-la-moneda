@@ -18,6 +18,8 @@ var _nombre: LineEdit
 var _propuesta: Label
 var _continuar: Button
 var _aviso: Label
+var _cara := {}  # la elegida en HojaCara; {}: la guardada para ese nombre o la que sale de él
+var _marco: PanelContainer
 
 
 static func crear(p_leyes: Dictionary, p_nombre_fijo := "") -> PasoPersonaje:
@@ -63,7 +65,23 @@ func _construir() -> void:
 	else:
 		_nombre = Tema.campo(tr("Nombre del candidato"), int(_cfg()["largo_nombre_max"]))
 		_nombre.custom_minimum_size.y = maxf(_nombre.custom_minimum_size.y, Tema.TACTIL)
-		col.add_child(_nombre)
+		_nombre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_nombre.text_changed.connect(func(_t: String) -> void: _mostrar_cara())
+		var fila_cara := HBoxContainer.new()
+		fila_cara.add_theme_constant_override("separation", 12)
+		_marco = CarreraCabecera.marco(HojaCara.retrato("", {}, 3, "medio"), true)
+		fila_cara.add_child(_marco)
+		var lado := FilasUI.col(6)
+		lado.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		lado.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		lado.add_child(_nombre)
+		var elegir_cara := Tema.boton("Elegir tu cara", Tema.OCEANO.lightened(0.14), Tema.TEXTO, 14, 48)
+		elegir_cara.name = "ElegirCara"
+		elegir_cara.pressed.connect(_abrir_cara)
+		lado.add_child(elegir_cara)
+		fila_cara.add_child(lado)
+		col.add_child(fila_cara)
+		_mostrar_cara()
 	for et in ETAPAS:
 		var ops := {}
 		for id in _cfg()["etapas"][et[0]]:
@@ -103,6 +121,22 @@ func _construir() -> void:
 	fila.add_child(_continuar)
 	add_child(fila)
 	_refrescar()
+
+
+func _cara_hoy() -> Dictionary:
+	return _cara if not _cara.is_empty() else CaraJugador.de(_nombre.text)
+
+
+func _mostrar_cara() -> void:
+	var p: PersonajePixel = _marco.get_child(0)
+	p.pistas = {"cara": _cara_hoy()}
+	p.nombre = CaraJugador.PREFIJO + _nombre.text.strip_edges()
+
+
+func _abrir_cara() -> void:
+	HojaCara.abrir(self, _nombre.text, _cara_hoy(), func(c: Dictionary) -> void:
+		_cara = c
+		_mostrar_cara())
 
 
 func _grupo(col: VBoxContainer, grupo: String, titulo: String, ops: Dictionary, alto: float = 48.0) -> void:
@@ -171,4 +205,5 @@ func _listo() -> void:
 		return
 	var out := pj.duplicate(true)
 	out["nombre"] = "" if _nombre == null else _nombre.text.strip_edges()  # con nombre fijo, vacío: manda el del escenario (Animo.nombre_jugador)
+	CaraJugador.en_espera = _cara
 	listo.emit(out)

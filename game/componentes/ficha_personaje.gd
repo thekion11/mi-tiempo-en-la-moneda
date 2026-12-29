@@ -104,7 +104,17 @@ static func _contenido(col: VBoxContainer, motor: MotorTurno, avisar: Callable, 
 	yo.add_child(nom)
 	var gob := motor.estado.etapa == "gobierno"
 	yo.add_child(Tema.etiqueta(Idioma.t("Presidencia de la República") if gob else Idioma.t("Candidatura presidencial"), 12, Tema.TEXTO_SUAVE))
-	col.add_child(FilasUI.tarjeta(_con_cara(yo, cara("jugador", nombre, "presidente" if gob else "", 3, "busto"))))
+	var busto := cara("jugador", nombre, "presidente" if gob else "", 3, "busto")
+	if EscenarioModos.nombre_jugador(motor.estado.partido) == "":  # la de un gobernante de la época no se cambia
+		var b_cara := Tema.boton("Cambiar la cara", Tema.OCEANO.lightened(0.14), Tema.TEXTO, 13, 44)
+		b_cara.name = "CambiarCara"
+		b_cara.pressed.connect(func() -> void:
+			var quien := Animo.nombre_jugador()
+			HojaCara.abrir(b_cara, quien, CaraJugador.de(quien), func(c: Dictionary) -> void:
+				CaraJugador.guardar(quien, c)
+				busto.pistas = {"cara": c}))
+		yo.add_child(b_cara)
+	col.add_child(FilasUI.tarjeta(_con_cara(yo, busto)))
 	var cargo := EscenarioModos.cargo_en(motor.estado.partido.get("escenario"))  # una figura de la época (EpocaFiguras): quién fue
 	if cargo != "":
 		_linea(col, Idioma.t("Quién fue"), (cargo + ". " + EscenarioModos.resena_en(motor.estado.partido.get("escenario"))).strip_edges())

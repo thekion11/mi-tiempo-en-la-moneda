@@ -36,7 +36,8 @@ var id: String = "":
 	set(v):
 		id = v
 		_cambio(true)
-## Pistas para un personaje fuera del catálogo: {"alias", "estilo", "retrato": {pelo, piel, lentes, barba, edad, canas}}.
+## Pistas para un personaje fuera del catálogo: {"alias", "estilo", "retrato": {pelo, piel, lentes, barba, edad, canas}} y, para quien
+## juega, "cara": lo que lleva puesto mientras la elige (sin ella, la guardada: CaraJugador).
 var pistas: Dictionary = {}:
 	set(v):
 		pistas = v
@@ -192,8 +193,10 @@ func _asegurar_rasgos() -> void:
 		p.merge(pistas, true)
 		var semilla := id if id != "" else nombre
 		if id in ["jugador", "tv_jugador"]:  # el jugador: su cara sale de su nombre, igual en la ficha y en la televisión
-			semilla = "jugador|" + Animo.nombre_jugador()
+			semilla = CaraJugador.PREFIJO + Animo.nombre_jugador()
 		_rasgos = RostroRasgos.calcular(semilla, p, 0)
+		if semilla.begins_with(CaraJugador.PREFIJO):
+			_rasgos = CaraJugador.vestir(_rasgos, pistas.get("cara", CaraJugador.de(semilla.trim_prefix(CaraJugador.PREFIJO))))
 	if peinado >= 0:
 		_rasgos["pelo"] = PEINADOS[peinado % PEINADOS.size()]
 	_colores = RostroPixel.colores(_rasgos, _rol_efectivo())
