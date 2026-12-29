@@ -51,3 +51,17 @@ static func marcar(final: Array, e: Dictionary) -> void:
 static func de(partido: Dictionary) -> float:
 	## Puntos de apoyo inicial del partido del catálogo (0 sin escenario o sin la marca).
 	return float(partido.get(MARCA, 0.0))
+
+
+static func de_bandos(cfg: Dictionary, gob_id: String, bandos: Array, partidos: Array) -> Dictionary:
+	## El campo para un escenario de época (Epoca.a_escenario): puntos por partido según la posición de su bando (`partidos[i]` se armó
+	## con `bandos[i]`), con los pesos de `cfg.apoyo_posicion`; `cfg.apoyo_inicio[gob_id]` corrige la posición al empezar el gobierno
+	## cuando la del paquete es de otro momento. Sin los partidos de posición sin peso.
+	var apoyo := {}
+	var al_inicio: Dictionary = (cfg.get("apoyo_inicio", {}) as Dictionary).get(gob_id, {})
+	for i in range(bandos.size()):
+		var pos := String(al_inicio.get(String(bandos[i].get("id", "")), bandos[i].get("posicion", "")))
+		var pts := float((cfg.get("apoyo_posicion", {}) as Dictionary).get(pos, 0.0))
+		if pts != 0.0:
+			apoyo[String(partidos[i]["id"])] = pts
+	return apoyo

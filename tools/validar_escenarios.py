@@ -19,6 +19,7 @@ import validar_escenarios_catalogo as catalogo, validar_escenarios_cartas as car
 import validar_escenarios_congreso as congreso  # noqa: E402  (congreso y sin_congreso: Congreso de la época)
 import validar_escenarios_economia as economia_esc, validar_escenarios_legitimidad as legitimidad_esc, validar_escenarios_cascara as cascara_esc  # noqa: E402  (economia, legitimidad y cáscara)
 import validar_escenarios_medidor as medidor_esc, validar_escenarios_prueba as prueba_esc  # noqa: E402  (medidor y ramas de la época; pruebas de eventos)
+import validar_escenarios_apoyo as apoyo_esc  # noqa: E402  (apoyo_inicial de los bandos de gobierno y de oposición)
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -29,6 +30,7 @@ NO_ESCENARIOS = {"reglas.json", "logros.json", "medidas.json"}  # archivos de da
 INICIOS = {"campana", "gobierno"}
 CAMPOS = {"nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"}
 TEXTOS = {"nombre", "alias_bloque", "lider_nombre"}
+LISTAS = ("categorias_pedidas", "categorias_rechazadas", "ministerios_pedidos")  # Escenario.LISTAS: lo que pide y rechaza (épocas: cada bando lo suyo)
 SIN_MILITANCIA = "independiente"
 # Eventos propios del escenario (sim/escenario_eventos.gd › EscenarioEventos): mismas claves, prefijo, patrones y etapas.
 PREFIJO_EVENTO = "esc_"
@@ -124,7 +126,8 @@ def _eventos(e: dict, reglas: dict, leyes: dict, juego: dict, err: list) -> None
         if ev.get("votacion") is not None:
             err.append(f"{quien}: un evento de escenario no lleva votación")
         m = ev.get("meta")
-        if "meta" in ev and not (isinstance(m, dict) and list(m) == ["fecha_real"] and isinstance(m["fecha_real"], str) and re.fullmatch(PATRON_FECHA, m["fecha_real"])):
+        if "meta" in ev and not (isinstance(m, dict) and set(m) in ({"fecha_real"}, {"fecha_real", "fecha_aproximada"}) and m.get("fecha_aproximada", True) is True
+                                 and isinstance(m["fecha_real"], str) and re.fullmatch(PATRON_FECHA, m["fecha_real"])):
             err.append(f"{quien}: «meta» solo lleva «fecha_real»")
         for campo, tope, oblig in (("titulo", "max_titulo_evento", True), ("descripcion", "max_texto_evento", True), ("historia", "max_texto_evento", False), ("fuente", "max_fuente_evento", False)):
             t = _texto(ev.get(campo), reglas[tope], reglas, oblig)
@@ -191,10 +194,20 @@ def _texto(t, maximo: int, reglas: dict, obligatorio: bool = True) -> str:
     return ""
 
 
-def _campos(c: dict, quien: str, reglas: dict, regiones: set, hc: dict, extra: set, err: list) -> None:
+def ids_listas(coalicion: list, ministros: list) -> dict:
+    """Ids válidos de cada una de LISTAS (EscenarioListas.ids_lista): cargos de data/ministros.json, o categorías de las cartas y de los partidos."""
+    cats = {c.get("categoria", "") for c in catalogo_juego()["cartas"]} | {x for p in coalicion for x in p["categorias_pedidas"] + p["categorias_rechazadas"]}
+    cats.discard("")
+    return {"categorias_pedidas": cats, "categorias_rechazadas": cats, "ministerios_pedidos": {m.get("ministerio", m["id"]) for m in ministros}}
+
+
+def _campos(c: dict, quien: str, reglas: dict, regiones: set, hc: dict, extra: set, err: list, listas: dict = None) -> None:
     for k, v in c.items():
-        if k not in CAMPOS and k not in extra:
+        if k not in CAMPOS and k not in extra and k not in LISTAS:
             err.append(f"{quien}: campo desconocido «{k}»")
+        elif k in LISTAS:
+            if not isinstance(v, list) or any(not isinstance(x, str) or x not in (listas or {}).get(k, set()) or v.count(x) > 1 for x in v):
+                err.append(f"{quien}: «{k}» lleva ids del juego sin repetir")
         elif k in TEXTOS:
             m = _texto(v, reglas["max_alias" if k == "lider_nombre" else "max_nombre"], reglas)
             if m:
@@ -256,35 +269,6 @@ def _calendario(e: dict, reglas: dict, leyes: dict, err: list) -> None:
         err.append(f"«calendario.inicio_mandato» va como AAAA-MM-DD: una fecha que exista, desde el año {minimo} y no después del {hoy}")
 
 
-def _apoyo(a, final: dict, leyes, err: list) -> None:
-    """«apoyo_inicial» (sim/escenario_apoyo.gd › EscenarioApoyo): {id de partido del escenario: puntos}, con la satisfacción inicial
-    (leyes.json › coalicion.satisfaccion_inicial) más los puntos entre 0 y 100."""
-    if a is None:
-        return
-    if not isinstance(a, dict):
-        err.append("«apoyo_inicial» debe ser un objeto")
-        return
-    s0 = float((leyes or json.loads((DATA / "leyes.json").read_text(encoding="utf-8")))["coalicion"]["satisfaccion_inicial"])
-    for pid, v in a.items():
-        if pid not in final:
-            err.append(f"«apoyo_inicial»: «{pid}» no es un partido del escenario")
-        elif not _num(v) or not 0 <= s0 + v <= 100:
-            err.append(f"«apoyo_inicial» de «{pid}» va de {-round(s0)} a {round(100 - s0)}")
-
-
-def autoprueba_apoyo(validar, base: dict, args: tuple) -> list:
-    """Casos malos y buenos de «apoyo_inicial» (como tests/test_epocas_apoyo.gd)."""
-    pid = base["partidos"]["agregar"][0]["id"] if base.get("partidos", {}).get("agregar") else next(p["id"] for p in args[1] if p["id"] not in base.get("partidos", {}).get("quitar", []))
-    malos = [{"apoyo_inicial": []}, {"apoyo_inicial": {"nadie": 5}}, {"apoyo_inicial": {pid: "5"}}, {"apoyo_inicial": {pid: True}},
-             {"apoyo_inicial": {pid: float("nan")}}, {"apoyo_inicial": {pid: 1000}}, {"apoyo_inicial": {pid: -1000}}]
-    fallos = [f"autoprueba de apoyo_inicial: {str(c)[:80]} no se rechaza" for c in malos if not validar(dict(base, **c), *args)]
-    for c in ({"apoyo_inicial": {}}, {"apoyo_inicial": {pid: 8}}, {"apoyo_inicial": {pid: -8.5}}):
-        err = validar(dict(base, **c), *args)
-        if err:
-            fallos.append(f"autoprueba de apoyo_inicial: {str(c)[:80]} se rechaza: {err}")
-    return fallos
-
-
 def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc: dict, leyes: dict = None, juego: dict = None) -> list:
     err: list = []
     if not isinstance(e, dict):
@@ -314,6 +298,7 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
     if err:
         return err
     orig = {p["id"]: p for p in coalicion}
+    listas = ids_listas(coalicion, ministros) if any(k in LISTAS for c in [*ps.get("cambiar", {}).values(), *ps.get("agregar", [])] if isinstance(c, dict) for k in c) else {}
     quitar = ps.get("quitar", [])
     if any(not isinstance(q, str) for q in quitar):
         return ["«quitar» debe ser una lista de ids"]
@@ -328,7 +313,7 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
         if not isinstance(cambio, dict):
             err.append(f"partido «{pid}»: debe ser un objeto")
             continue
-        _campos(cambio, f"partido «{pid}»", reglas, regiones, hc, set(), err)
+        _campos(cambio, f"partido «{pid}»", reglas, regiones, hc, set(), err, listas)
         q.update({k: v for k, v in cambio.items() if k not in ("ideologia", "lider_nombre")})
         final[pid] = q
     err += [f"no se puede cambiar «{k}»" for k in ps.get("cambiar", {}) if k not in orig or k in quitar]
@@ -343,7 +328,7 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
             err.append(f"«{pid}» debe basarse en un partido existente")
         if not isinstance(a.get("nombre"), str) or not isinstance(a.get("sigla"), str):
             err.append(f"«{pid}» necesita nombre y sigla")
-        _campos(a, f"partido «{pid}»", reglas, regiones, hc, {"id", "basado_en"}, err)
+        _campos(a, f"partido «{pid}»", reglas, regiones, hc, {"id", "basado_en"}, err, listas)
         base = orig.get(a.get("basado_en")) if isinstance(a.get("basado_en"), str) else None
         q = dict(base or {}, escanos_senado=0, escanos_camara=0)
         q.update(a)
@@ -369,7 +354,7 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
                         err.append(f"«fuerza_regional» en «{reg}»: la fuerza de «{pid}» va de 0 a 100")
                 if sum(v for v in fila.values() if _num(v)) <= 0:
                     err.append(f"«fuerza_regional» en «{reg}»: algún partido debe tener fuerza")
-    _apoyo(e.get("apoyo_inicial"), final, leyes, err)
+    apoyo_esc.errores(e.get("apoyo_inicial"), final, leyes or json.loads((DATA / "leyes.json").read_text(encoding="utf-8")), err)
     for clave, total in (("escanos_senado", hc["total_senadores"]), ("escanos_camara", hc["total_diputados"])):
         if fz:  # con fuerza por región los escaños se recalculan y suman lo mismo que los partidos del juego
             break
@@ -400,6 +385,17 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
     return err
 
 
+def autoprueba_listas(base: dict, args: tuple) -> list:
+    """Listas de lo que pide y rechaza un partido (como tests/test_bandos_exigencias.gd): ids del juego, sin repetir, en una lista."""
+    pid = args[1][0]["id"]
+    fallos = []
+    for val, ok in ((["tema_fantasma"], False), (["economia", "economia"], False), ("economia", False), ([7], False), (["obras"], True), ([], True)):
+        e = dict(base, partidos={"cambiar": {pid: {"categorias_pedidas": val, "categorias_rechazadas": [], "ministerios_pedidos": ["min_obras"]}}})
+        if bool(validar(e, *args)) == ok:
+            fallos.append(f"autoprueba de listas: {val!r} {'se rechaza' if ok else 'no se rechaza'}")
+    return fallos
+
+
 def main() -> int:
     reglas = json.loads((DATA / "escenarios" / "reglas.json").read_text(encoding="utf-8"))
     coalicion = json.loads((DATA / "coalicion.json").read_text(encoding="utf-8"))
@@ -422,7 +418,7 @@ def main() -> int:
     args = (reglas, coalicion, ministros, regiones, hc, leyes, juego)
     for x in prueba_esc.autoprueba(validar, DATA, reglas, coalicion, ministros, regiones, leyes, juego) + autoprueba_modos(validar, base, args) + catalogo.autoprueba(validar, base, args) \
             + cartas_esc.autoprueba(validar, base, args) + congreso.autoprueba(validar, base, args) + economia_esc.autoprueba(validar, base, args) + legitimidad_esc.autoprueba(validar, base, args) \
-            + medidor_esc.autoprueba(validar, base, args) + cascara_esc.autoprueba(validar, base, args) + autoprueba_apoyo(validar, base, args):
+            + medidor_esc.autoprueba(validar, base, args) + cascara_esc.autoprueba(validar, base, args) + apoyo_esc.autoprueba(validar, base, args) + autoprueba_listas(base, args):
         print("ERROR", x)
         fallos += 1
     if not fallos:

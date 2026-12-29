@@ -6,7 +6,8 @@ extends RefCounted
 ## escenario son los que trae ese escenario. Las cifras son de juego e ilustrativas, y así lo dice el rótulo. Solo presentación.
 
 const TEMAS := {"social": "Social", "salud": "Salud", "educacion": "Educación", "seguridad": "Seguridad", "hacienda": "Hacienda",
-	"economia": "Economía", "obras": "Obras públicas", "politica": "Política", "medioambiente": "Medio ambiente", "descentralizacion": "Descentralización"}
+	"economia": "Economía", "obras": "Obras públicas", "politica": "Política", "medioambiente": "Medio ambiente", "descentralizacion": "Descentralización",
+	"energia": "Energía", "transportes": "Transportes", "vivienda": "Vivienda", "comite": "Comité", "estado": "Estado", "oposicion": "Oposición"}
 
 
 static func _tema(id: String) -> String:

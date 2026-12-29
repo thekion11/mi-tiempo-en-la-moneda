@@ -14,6 +14,9 @@ const NO_ESCENARIOS := ["reglas.json", "logros.json", "medidas.json"]  # archivo
 const SECCIONES_PARTIDOS := ["quitar", "cambiar", "agregar"]
 const CAMPOS := ["nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"]
 const CAMPOS_NUEVO := ["id", "basado_en"]
+## Lo que pide y rechaza un partido (épocas: cada bando trae los suyos; sin ellos copia los del partido en que se basa). Listas de ids
+## sin repetir: categorías de las cartas o de los partidos del juego, y cargos de data/ministros.json (`ministerio`).
+const LISTAS := ["categorias_pedidas", "categorias_rechazadas", "ministerios_pedidos"]
 const CAMPOS_MINISTRO := ["alias", "partido"]
 const TEXTOS := ["nombre", "alias_bloque", "lider_nombre"]
 const RUTA_REGLAS := "res://data/escenarios/reglas.json"
@@ -183,8 +186,12 @@ static func _errores_campos(c: Variant, quien: String, datos: Dictionary, r: Dic
 	for k in (c as Dictionary).keys():
 		var campo := String(k)
 		var v: Variant = c[k]
-		if not (campo in CAMPOS) and not (campo in extra):
+		if not (campo in CAMPOS) and not (campo in extra) and not (campo in LISTAS):
 			out.append("%s: campo desconocido «%s»." % [quien, campo])
+		elif campo in LISTAS:
+			var validos := EscenarioListas.ids_lista(datos, campo)
+			if not (v is Array) or (v as Array).any(func(x: Variant) -> bool: return not (x is String) or not validos.has(x) or (v as Array).count(x) > 1):
+				out.append("%s: «%s» lleva ids del juego sin repetir." % [quien, campo])
 		elif campo in TEXTOS:
 			var m := _texto_ok(v, int(r.get("max_alias" if campo == "lider_nombre" else "max_nombre", 0)), true, r, politica)
 			if m != "":
@@ -313,8 +320,8 @@ static func _errores_finales(e: Dictionary, datos: Dictionary, r: Dictionary, ou
 			out.append("Ministro «%s»: el partido «%s» no está en el escenario." % [String(mid), str(c["partido"])])
 
 
-static func _poner(p: Dictionary, c: Dictionary) -> void:
-	## Copia en el partido `p` los campos permitidos de `c` (ya validados).
+static func _poner(p: Dictionary, c: Dictionary, temas: Dictionary) -> void:
+	## Copia en el partido `p` los campos permitidos de `c` (ya validados). `temas`: los de las cartas de gobierno (EscenarioCartas.temas).
 	for k in c.keys():
 		var campo := String(k)
 		if campo == "ideologia":
@@ -328,6 +335,11 @@ static func _poner(p: Dictionary, c: Dictionary) -> void:
 			p["lider"] = lider
 		elif campo in ["escanos_senado", "escanos_camara"]:
 			p[campo] = int(c[k])
+		elif campo in LISTAS:
+			p[campo] = (c[k] as Array).map(func(x: Variant) -> String: return String(x))
+			if campo == "categorias_pedidas" and not (c[k] as Array).is_empty() and p.get("peticion") is Dictionary:
+				var con_cartas: Array = (c[k] as Array).filter(func(x: Variant) -> bool: return temas.has(String(x)))  # temas con cartas de gobierno
+				p["peticion"] = (p["peticion"] as Dictionary).merged({"categoria_carta": String((con_cartas if not con_cartas.is_empty() else c[k]).front())}, true)
 		elif campo in CAMPOS:
 			p[campo] = String(c[k])
 
@@ -344,6 +356,7 @@ static func _catalogo(datos: Dictionary, e: Dictionary) -> Array:
 	var quitar: Array = ps.get("quitar", [])
 	var cambiar: Dictionary = ps.get("cambiar", {})
 	var orig := _originales(datos)
+	var temas := EscenarioCartas.temas(datos, e)
 	var final: Array = []
 	for p in datos.get("coalicion", []):
 		var id := String(p["id"])
@@ -351,7 +364,7 @@ static func _catalogo(datos: Dictionary, e: Dictionary) -> Array:
 			continue
 		var q: Dictionary = (p as Dictionary).duplicate(true)
 		if cambiar.has(id):
-			_poner(q, cambiar[id])
+			_poner(q, cambiar[id], temas)
 		final.append(q)
 	for a in ps.get("agregar", []):
 		var base: Dictionary = orig[String(a["basado_en"])]
@@ -367,7 +380,7 @@ static func _catalogo(datos: Dictionary, e: Dictionary) -> Array:
 		var c: Dictionary = (a as Dictionary).duplicate()
 		c.erase("id")
 		c.erase("basado_en")
-		_poner(q, c)
+		_poner(q, c, temas)
 		final.append(q)
 	EscenarioApoyo.marcar(final, e)  # apoyo inicial por partido (sim/escenario_apoyo.gd)
 	EscenarioBloques.marcar(final, e)  # bloques que votan unidos (sim/escenario_bloques.gd)

@@ -1,7 +1,7 @@
 extends SceneTree
 ## Congreso de cada época (§FD, docs/EPOCAS.md «Lo que falta» 4 y «Propuesta» 3; sim/escenario_camaras.gd). (1) Los 79 gobiernos: la
 ## Colonia, la Independencia, el régimen militar de 1973 a 1990 y los gobiernos de 1924-1932 con el Congreso disuelto llevan
-## «sin_congreso»; las épocas con cámaras propias, «congreso» con las del régimen (1891: 32 y 118; 1938: 45 y 143; 1990: 47 y 120); 2022 en adelante, las de
+## «sin_congreso»; las épocas con cámaras propias, «congreso» con las del régimen (1891: 32 y 118; 1938: 45 y 146; 1990: 47 y 120); 2022 en adelante, las de
 ## hoy (sin campo). (2) Una partida de 1891 usa sus cámaras: hemiciclo de la interfaz, votos mínimos de un tipo de ley, una votación,
 ## la elección parlamentaria llevada a esas cámaras; las leyes de los datos no cambian; guardado e instantánea iguales. (3) Los cuatro
 ## gobiernos de 1973 a 1990 y uno de la Colonia: 52 semanas de bots por decreto, sin una sola votación del Congreso, sin elección
@@ -98,7 +98,7 @@ func _todos(datos: Dictionary) -> void:
 	_check(sin == 10 + 8 + 4 + 1 + 6, "sin Congreso: Colonia (10), Independencia (8), régimen militar (4 + plebiscito) y 1924-1932 (6) (hay %d)" % sin)
 	_check(con == 7 + 3 + 5 + 9 + 7 + 7 + 2 + 1 + 7, "con cámaras propias: Organización (7), 1833 (3), República liberal (5, R2), parlamentaria (9), 1924-1932 (13 - 6 = 7), 1932-1958 (7), 1958-1970 (2), 1970 (1) y transición 1990-2018 (7, BCN: 120 diputados) (hay %d)" % con)
 	var e38 := _esc(datos, GOB_1938)
-	_check(e38.get("congreso") == {"senadores": 45, "diputados": 143}, "1938: 45 senadores y 143 diputados (BCN: 143 hasta 1941)")
+	_check(e38.get("congreso") == {"senadores": 45, "diputados": 146}, "1938: 45 senadores y 146 diputados (BCN: elegidos en 1937 para 1937-1941)")
 	_check(_esc(datos, "gob_aylwin_1990").get("congreso") == {"senadores": 47, "diputados": 120} and not _esc(datos, "gob_presidencia_2026").has("congreso"), "1990: 47 senadores (38 electos y 9 designados) y 120 diputados; 2026 usa las cámaras de hoy (sin campo)")
 
 
@@ -148,7 +148,7 @@ func _era_1891(datos: Dictionary) -> void:
 	_guardado(datos, m, "1891")
 	m.cerrar()
 	var m38 := Partida.crear(datos, 3, _partido(datos, _esc(datos, GOB_1938)))
-	_check(int(m38.legal.tipo("ley_organica_constitucional")["votos_minimos_camara"]) == 72 and int(m38.legal.composicion(m38.estado, true)["total"]) == 143, "1938: la mayoría absoluta de 143 diputados es 72")
+	_check(int(m38.legal.tipo("ley_organica_constitucional")["votos_minimos_camara"]) == 74 and int(m38.legal.composicion(m38.estado, true)["total"]) == 146, "1938: la mayoría absoluta de 146 diputados es 74")
 	m38.cerrar()
 
 
