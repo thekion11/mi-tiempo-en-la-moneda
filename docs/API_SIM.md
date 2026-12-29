@@ -2433,7 +2433,7 @@
 - `dias_posibles() -> float` — Lo más que hoy podría adelantar una investigación por semana el mejor refuerzo que se le puede dar a su ministerio.
 - `con_caja(id: String) -> bool` — La caja de hoy alcanza para el costo semanal del programa; si al empezar la semana no alcanza, queda en pausa (como en amanecer).
 - `aviso_impulso(id: String) -> String` — Qué decir hoy de su avance con presupuesto extra: «gana» (días por semana), «sin_caja» (puede quedar en pausa), «puede» (se le puede dar extra a
-- `anotar_extra(id: String, dias: float) -> void` — (sin documentar)
+- `anotar_extra(id: String, dias: float) -> void` — Anota los días que el presupuesto extra le da esta semana a un programa; se suman en amanecer, si la semana se paga.
 - `impulsar(id: String, dias: float) -> void` — Suma días de avance a un programa en curso (con tope semanal); los que completan una semana la suman, y puede terminarlo.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo tec.
 - `cartas_permanentes() -> Array` — Ids de las cartas permanentes (una por tecnología completada, en orden de completado).

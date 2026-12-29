@@ -251,6 +251,7 @@ var _extra: Dictionary = {}  # días que el presupuesto extra da esta semana a c
 
 
 func anotar_extra(id: String, dias: float) -> void:
+	## Anota los días que el presupuesto extra le da esta semana a un programa; se suman en amanecer, si la semana se paga.
 	_extra[id] = dias
 
 
