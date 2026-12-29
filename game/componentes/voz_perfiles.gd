@@ -208,7 +208,8 @@ static func _ficha(p: Dictionary, v: Dictionary, g: Dictionary) -> void:
 static func muletillas_de(id: String, trato: String, lista: Variant, g: Dictionary = {}) -> Array:
 	## Las frases típicas de la ficha, ajustadas (voces_escritas.json › generador): la que trata al jugador con género pasa a su forma
 	## neutra (muletillas_neutras; «Presidente» se queda); se quita la que pide el otro trato (muletillas_trato: «Con todo respeto.» no va
-	## con quien tutea) y la que no es de su contexto (muletillas_quien: solo los ids que empiezan así).
+	## con quien tutea) y la que no es de su contexto (muletillas_quien: solo los ids que empiezan así). A quien tutea, la que perdería pasa
+	## a su forma con tú si muletillas_tu la tiene («Te lo digo con cariño.»): así el mentor no se queda sin frases.
 	if g.is_empty():
 		g = datos().get("generador", {})
 	var neutras := {}
@@ -216,11 +217,17 @@ static func muletillas_de(id: String, trato: String, lista: Variant, g: Dictiona
 		neutras[String(par[0])] = String(par[1])
 	var otro: Array = (g.get("muletillas_trato", {}) as Dictionary).get("usted" if trato == "tu" else "tu", [])
 	var quien: Dictionary = g.get("muletillas_quien", {})
+	var con_tu := {}
+	if trato == "tu":
+		for par in g.get("muletillas_tu", []):
+			con_tu[String(par[0])] = String(par[1])
 	var out: Array = []
 	for x in (lista if lista is Array else []):
-		if not x is String or x == "" or otro.has(x):
+		if not x is String or x == "":
 			continue
-		if quien.has(x) and not (quien[x] as Array).any(func(pre: Variant) -> bool: return id.begins_with(String(pre))):
+		if otro.has(x) or (quien.has(x) and not (quien[x] as Array).any(func(pre: Variant) -> bool: return id.begins_with(String(pre)))):
+			if con_tu.has(x):
+				out.append(con_tu[x])
 			continue
 		out.append(String(neutras.get(x, x)))
 	return out

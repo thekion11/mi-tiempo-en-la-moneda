@@ -2548,7 +2548,7 @@
    "Le traigo el dato.",
    "Le traigo el dato, no la opinión."
   ],
-  "muletillas_nota": "Frases típicas de la ficha de habla (data/ministros.json, asesores.json, figuras_entorno.json; esos archivos no se tocan: ministros.json entra en la huella). VozPerfiles._ficha las ajusta al armar el perfil: muletillas_neutras cambia la que trata al jugador con género («Tranquilo») por una neutra (dueño: trato neutro; el vocativo «Presidente» se mantiene); muletillas_trato quita la que pide usted a quien tutea (o al revés); muletillas_quien deja una frase solo a los ids que empiezan así (la directiva es de un partido o una coalición, no del canciller ni del jefe de la oposición).",
+  "muletillas_nota": "Frases típicas de la ficha de habla (data/ministros.json, asesores.json, figuras_entorno.json; esos archivos no se tocan: ministros.json entra en la huella). VozPerfiles._ficha las ajusta al armar el perfil: muletillas_neutras cambia la que trata al jugador con género («Tranquilo») por una neutra (dueño: trato neutro; el vocativo «Presidente» se mantiene); muletillas_trato quita la que pide usted a quien tutea (o al revés); muletillas_quien deja una frase solo a los ids que empiezan así (la directiva es de un partido o una coalición, no del canciller ni del jefe de la oposición); muletillas_tu da, a quien tutea, la forma con tú de una frase que perdería por el trato o por muletillas_quien (repaso 29-dic: el mentor, que tutea y no es de la directiva, se quedaba sin sus dos frases).",
   "muletillas_neutras": [
    [
     "Tranquilo, que esto sale.",
@@ -2575,6 +2575,16 @@
    ],
    "tu": []
   },
+  "muletillas_tu": [
+   [
+    "Con todo respeto.",
+    "Te lo digo con cariño."
+   ],
+   [
+    "Lo resolvió la directiva.",
+    "Escucha a la gente, no a la directiva."
+   ]
+  ],
   "muletillas_quien": {
    "Lo resolvió la directiva.": [
     "coalicion:",

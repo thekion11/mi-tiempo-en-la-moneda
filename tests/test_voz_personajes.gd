@@ -8,6 +8,8 @@ extends SceneTree
 ## el vocativo «Presidente» se queda); una frase de usted no va con quien tutea y «Lo resolvió la directiva.» solo con partidos y
 ## coaliciones; una frase de inicio no termina al final (si el núcleo saluda, esa línea no la lleva) y la cuenta solo avanza si la frase
 ## quedó en la línea; partida nueva o cargada empieza la cuenta de cero (main.gd llama a VozEscrita.olvidar).
+## Repaso 29-dic: quien tutea recibe la forma con tú de la frase que perdería (generador › muletillas_tu): el mentor dice «Escucha a la
+## gente, no a la directiva.» y «Te lo digo con cariño.» (en inglés, “Listen to the people, not to the party leadership.” y “I say this with affection.”).
 
 const ARCHIVOS: Array[String] = ["res://data/ministros.json", "res://data/asesores.json", "res://data/figuras_entorno.json"]
 const VUELTAS := 14
@@ -145,6 +147,7 @@ func _ajustes_ficha(fichas: Dictionary) -> void:
 	_check((VozPerfiles.perfil("min_educacion")["muletillas"] as Array).has("Al tiro, Presidente."), "el vocativo «Presidente» se queda")
 	var mentor: Array = VozPerfiles.perfil("entorno:mentor")["muletillas"]
 	_check(not mentor.has("Con todo respeto.") and not mentor.has("Lo resolvió la directiva."), "el mentor tutea: sin «Con todo respeto.» ni la directiva (%s)" % [mentor])
+	_check(mentor == ["Escucha a la gente, no a la directiva.", "Te lo digo con cariño."], "repaso 29-dic: el mentor conserva dos frases, con tú (%s)" % [mentor])
 	for id in ["elenco:mundo", "elenco:oposicion"]:
 		var l: Array = VozPerfiles.perfil(id)["muletillas"]
 		_check(not l.has("Lo resolvió la directiva.") and l.has("Con todo respeto."), "%s: sin la directiva, con su «Con todo respeto.» (%s)" % [id, l])
@@ -152,8 +155,17 @@ func _ajustes_ficha(fichas: Dictionary) -> void:
 		_check((VozPerfiles.perfil(id)["muletillas"] as Array).has("Lo resolvió la directiva."), "%s sí tiene directiva" % id)
 	_check((VozPerfiles.perfil("entorno:bancada")["muletillas"] as Array).size() == 2, "el excompañero de bancada tutea y sus dos frases van con eso")
 	var g: Dictionary = VozPerfiles.datos()["generador"]
+	var con_tu := {}
+	for par in g["muletillas_tu"]:
+		con_tu[String(par[0])] = String(par[1])
 	for f in g["muletillas_trato"]["usted"]:
-		_check(VozPerfiles.muletillas_de("x", "tu", [f]).is_empty() and VozPerfiles.muletillas_de("x", "usted", [f]) == [f], "«%s» es de usted" % f)
+		var tu := VozPerfiles.muletillas_de("x", "tu", [f])
+		_check((tu.is_empty() if not con_tu.has(f) else tu == [con_tu[f]]) and VozPerfiles.muletillas_de("x", "usted", [f]) == [f],
+			"«%s» es de usted: a quien tutea no le llega (o le llega su forma con tú)" % f)
+	for par in g["muletillas_tu"]:
+		_check(not (g["muletillas_trato"]["usted"] as Array).has(String(par[1])) and VozPerfiles.muletillas_de("x", "usted", [String(par[1])]) == [String(par[1])],
+			"«%s» es de tú, no de usted" % par[1])
+	_check(VozPerfiles.muletillas_de("partido:x", "tu", ["Lo resolvió la directiva."]) == ["Lo resolvió la directiva."], "quien es de un partido y tutea dice la directiva tal cual")
 
 
 func _inicio_y_cuenta() -> void:
@@ -200,6 +212,8 @@ func _ingles(fichas: Dictionary) -> void:
 	for par in [["Calma, que esto sale.", "Easy now, this will come through."], ["En la sala se nota al tiro.", "In the classroom you notice it right away."],
 			["Démosle una vuelta más.", "Let's think it over once more."]]:
 		_check(Idioma.t(String(par[0])) == String(par[1]), "«%s» en inglés: «%s»" % [par[0], Idioma.t(String(par[0]))])
+	var mentor_en: Array = (VozPerfiles.perfil("entorno:mentor")["muletillas"] as Array).map(func(x: Variant) -> String: return Idioma.t(String(x)))
+	_check(mentor_en == ["Listen to the people, not to the party leadership.", "I say this with affection."], "las dos frases del mentor en inglés: %s" % [mentor_en])
 	VozEscrita.olvidar()
 	var l := _lineas("as_economista", 8, "en")
 	var todo := "\n".join(l)
