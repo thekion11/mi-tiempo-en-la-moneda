@@ -2160,7 +2160,7 @@
 ## `MotorMundo` (`sim/motor_mundo.gd`)
 
 - `pais(iso: String) -> Dictionary` — Ficha del catálogo ({iso, nombre, nombre_oficial, continente, subregion, grupo_onu}) o {} si no existe.
-- `relacion(iso: String) -> float` — Relación de Chile con el país (0 a 100, ilustrativa): la inicial, más los eventos con vecinos ya ocurridos, más lo ganado o perdido en visitas.
+- `relacion(iso: String, extra: float = 0.0) -> float` — Relación de Chile con el país (0 a 100, ilustrativa): la inicial, más los eventos con vecinos ya ocurridos, más lo ganado o perdido en visitas. `extra`: cuánto quedaría si se moviera esos puntos.
 - `relacion_base(iso: String) -> float` — La relación de siempre con el país, sin lo que pasó en la partida.
 - `tramo(valor: float) -> String` — Texto del tramo de relación («Aliado cercano», «Relación fría»…).
 - `paises(continente: String = "") -> Array[Dictionary]` — Todos los países menos Chile (o los de un continente), con su relación: [{iso, nombre, continente, subregion, grupo_onu, relacion}].
@@ -3003,7 +3003,7 @@
 - `static cfg(ac: MotorAcuerdos) -> Dictionary` — Las cifras, en leyes.json › acuerdos › suspension.
 - `static situacion(ac: MotorAcuerdos, id: String) -> Dictionary` — {} si está normal; si no {f, t, propia, resp}.
 - `static suspendido(ac: MotorAcuerdos, id: String) -> bool` — ¿Hoy no rige, porque lo suspendieron o porque lo dejaste?
-- `static caida(ac: MotorAcuerdos, id: String) -> float` — Cuántos puntos bajó la relación media con sus socios desde la de siempre (negativo si mejoró).
+- `static caida(ac: MotorAcuerdos, id: String, extra: float = 0.0) -> float` — Cuántos puntos bajó la relación media con sus socios desde la de siempre (negativo si mejoró). `extra`: si además se moviera eso.
 - `static regiones_de(ac: MotorAcuerdos, id: String) -> Dictionary` — {gana: regiones que venden a esos países, cede: regiones cuyos productores compiten con ellos}, según su perfil productivo.
 - `static golpe(ac: MotorAcuerdos, id: String) -> float` — Puntos de aprobación que pierde cada región que vende a esos países si el acuerdo se cae.
 - `static al_firmar(ac: MotorAcuerdos, id: String) -> void` — Un acuerdo nuevo entra en vigor: lo celebran las regiones que le venden y lo resienten las que compiten.
@@ -3011,7 +3011,8 @@
 - `static semana(ac: MotorAcuerdos) -> void` — Cada `cada_semanas` de gobierno: avisos nuevos, suspensiones que vencen y acuerdos que vuelven. Solo mira los países cuya relación se movió.
 - `static opciones(ac: MotorAcuerdos, id: String) -> Array` — Las respuestas que hoy tienen sentido: «no ceder» solo mientras es un aviso.
 - `static verificar(ac: MotorAcuerdos, accion: String, id: String, op: String = "") -> Dictionary` — ¿Se puede responder a la tensión («responder», con opción) o dejar el acuerdo («dejar»)? {ok} o {ok: false, razon}.
-- `static prever(ac: MotorAcuerdos, id: String, op: String) -> Dictionary` — Qué pasaría al responder (solo lectura): {puede, razon, movimientos, capital, relacion, aprobacion, cede, queda, vuelve, suspende, regiones}.
+- `static prever(ac: MotorAcuerdos, id: String, op: String) -> Dictionary` — Qué pasaría al responder (solo lectura): lo que de verdad se movería hoy, con topes y rendimientos ya contados.
+- `static prever_dejar(ac: MotorAcuerdos, id: String) -> Dictionary` — Lo mismo para retirarse por decisión propia.
 - `static hacer(ac: MotorAcuerdos, accion: String, id: String, op: String = "") -> Dictionary` — Responde a una tensión o deja un acuerdo, y lo guarda para el replay. {ok, …} o {ok: false, razon} sin cambiar nada.
 - `static aplicar(ac: MotorAcuerdos, accion: String, id: String, op: String) -> Dictionary` — Aplica una respuesta ya verificada (lo usan el botón y la repetición de partidas).
 

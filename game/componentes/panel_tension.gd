@@ -38,7 +38,11 @@ static func estado_corto(motor: MotorTurno, id: String) -> String:
 		return ""
 	if String(s["f"]) == "suspendido":
 		return Idioma.t("Lo dejaste tú: hoy no rige.") if bool(s["propia"]) else Idioma.t("Suspendido desde la semana %d.") % int(s["t"])
-	return Idioma.t("La relación bajó %d puntos: lo suspenden en %s si no mejora.") % [roundi(SuspensionAcuerdos.caida(ac, id)), Tema.cuantos(quedan(motor, id), "semana", "semanas")]
+	var baja := SuspensionAcuerdos.caida(ac, id)
+	var falta := ceili(baja - float(SuspensionAcuerdos.cfg(ac)["caida_vuelve"]))
+	if falta <= 0:
+		return Idioma.t("La relación ya mejoró lo suficiente: el acuerdo se salva en unas semanas.")
+	return Idioma.t("La relación está %d puntos bajo lo normal: lo suspenden en %s si no sube %d o más.") % [roundi(baja), Tema.cuantos(quedan(motor, id), "semana", "semanas"), falta]
 
 
 static func quedan(motor: MotorTurno, id: String) -> int:
@@ -62,7 +66,7 @@ static func linea_regiones(motor: MotorTurno, id: String) -> String:
 	var rs := SuspensionAcuerdos.regiones_de(motor.mod.acuerdos, id)
 	var n: Array[String] = []
 	if not (rs["gana"] as Array).is_empty():
-		n.append(Idioma.t("Le venden más: %s.") % nombres(motor, rs["gana"]))
+		n.append(Idioma.t("Ganan con él: %s.") % nombres(motor, rs["gana"]))
 	if not (rs["cede"] as Array).is_empty():
 		n.append(Idioma.t("Compiten con sus productos: %s.") % nombres(motor, rs["cede"]))
 	return " ".join(n)
@@ -88,9 +92,9 @@ func _abierto() -> Dictionary:
 		return {}
 	var texto := "{quien}: «Así no podemos seguir». Amenaza con suspender el acuerdo."
 	if _dejar:
-		texto = "Puedes retirar a Chile de este acuerdo. Lo aplauden donde compiten con esos productos y lo sienten las regiones que les venden."
+		texto = "Puedes retirar a Chile de este acuerdo. Lo aplauden donde compiten con esos productos y lo sienten las regiones que ganan con él."
 	elif String(s["f"]) == "suspendido":
-		texto = "El acuerdo no rige. Si la relación mejora, vuelve."
+		texto = "Lo dejaste tú: solo vuelve si les envías una delegación o cedes en algo." if bool(s["propia"]) else "El acuerdo no rige. Si la relación mejora, vuelve."
 	return {"id": _id, "datos": {"titulo": String(ac.acuerdo(_id)["nombre"]), "texto": texto, "opciones": [DEJAR] if _dejar else SuspensionAcuerdos.opciones(ac, _id)}}
 
 
@@ -128,10 +132,7 @@ func _prever(k: int) -> Dictionary:
 	var ac := motor.mod.acuerdos
 	if not _dejar:
 		return SuspensionAcuerdos.prever(ac, _id, String(_dia["datos"]["opciones"][k]["id"]))
-	var d: Dictionary = SuspensionAcuerdos.cfg(ac)["dejar"]
-	var v := SuspensionAcuerdos.verificar(ac, "dejar", _id)
-	return {"puede": bool(v["ok"]), "razon": String(v.get("razon", "")), "semanas": 0, "movimientos": int(d["movimientos"]), "capital": 0.0, "relacion": float(d["relacion"]), "aprobacion": 0.0, "cede": 0.0,
-			"suspende": true, "vuelve": false, "golpe": SuspensionAcuerdos.golpe(ac, _id), "regiones": SuspensionAcuerdos.regiones_de(ac, _id)}
+	return SuspensionAcuerdos.prever_dejar(ac, _id)
 
 
 func _nota(p: Dictionary) -> String:
@@ -142,7 +143,7 @@ func _nota(p: Dictionary) -> String:
 		n.append(Idioma.t("Cuesta %s de capital.") % Tema.dec(float(p["capital"])))
 	n.append_array(_efectos(p))
 	if not bool(p["suspende"]):
-		n.append(Idioma.t("Con eso basta: el acuerdo sigue.") if bool(p["vuelve"]) else Idioma.t("Ayuda, pero todavía no basta."))
+		n.append((Idioma.t("Con eso basta: el acuerdo vuelve a regir.") if bool(p["estaba"]) else Idioma.t("Con eso basta: el acuerdo sigue.")) if bool(p["vuelve"]) else Idioma.t("Ayuda, pero todavía no basta."))
 	if String(p["razon"]) != "":
 		n.append(Razones.texto({"razon": p["razon"], "semanas": p["semanas"]}))
 	return " ".join(n)
@@ -152,6 +153,8 @@ func _efectos(p: Dictionary) -> Array[String]:
 	var n: Array[String] = [Idioma.t("Relación %s.") % Tema.dec_signo(float(p["relacion"]), 0)]
 	if float(p["aprobacion"]) != 0.0:
 		n.append(Idioma.t("Aprobación %s.") % Tema.dec_signo(float(p["aprobacion"]), 1))
+	if bool(p["ya_aplaudido"]):
+		n.append(Idioma.t("Ya te aplaudieron este año por plantarte: esta vez no suma."))
 	var cede: Array = p["regiones"]["cede"]
 	if float(p["cede"]) != 0.0 and not cede.is_empty():
 		n.append(Idioma.t("%s de aprobación donde compiten con ellos: %s.") % [Tema.dec_signo(float(p["cede"]), 1), nombres(motor, cede)])
@@ -159,7 +162,11 @@ func _efectos(p: Dictionary) -> Array[String]:
 		if not (p["regiones"]["gana"] as Array).is_empty():
 			n.append(Idioma.t("El acuerdo se cae: %s de aprobación en %s.") % [Tema.dec_signo(-float(p["golpe"]), 1), nombres(motor, p["regiones"]["gana"])])
 		if not cede.is_empty():
-			n.append(Idioma.t("Sube %s en %s.") % [Tema.dec(float(p["golpe"]) * float(SuspensionAcuerdos.cfg(motor.mod.acuerdos)["region_compite"])), nombres(motor, cede)])
+			n.append(Idioma.t("Sube %s en %s.") % [Tema.dec(float(p["sube"])), nombres(motor, cede)])
+		if float(p["inversion_anual"]) >= 0.05:
+			n.append(Idioma.t("Cada año sin él, la inversión pierde cerca de %s.") % Tema.dec(float(p["inversion_anual"])))
+		if bool(p["negociaba"]):
+			n.append(Idioma.t("El capítulo que negociabas se cae con él."))
 	return n
 
 
@@ -206,8 +213,10 @@ func _lo_que_movio() -> Array[String]:
 
 
 func _consejo() -> String:
+	if _dejar:
+		return ""
 	if bool(_res["suspende"]):
 		return Idioma.t("Vuelve si mejoras la relación: visitas, cartas de política exterior o una delegación.")
 	if bool(_res["vuelve"]):
-		return Idioma.t("Las regiones que les venden respiran tranquilas.")
+		return Idioma.t("Las regiones que ganan con el acuerdo respiran tranquilas.")
 	return Idioma.t("Puedes responder otra vez en %s.") % Tema.cuantos(int(SuspensionAcuerdos.cfg(motor.mod.acuerdos)["espera_respuesta"]), "semana", "semanas")

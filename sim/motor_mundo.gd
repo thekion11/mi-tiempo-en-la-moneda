@@ -40,13 +40,13 @@ func pais(iso: String) -> Dictionary:
 	return _por_iso.get(iso, {})
 
 
-func relacion(iso: String) -> float:
-	## Relación de Chile con el país (0 a 100, ilustrativa): la inicial, más los eventos con vecinos ya ocurridos, más lo ganado o perdido en visitas.
+func relacion(iso: String, extra: float = 0.0) -> float:
+	## Relación de Chile con el país (0 a 100, ilustrativa): la inicial, más los eventos con vecinos ya ocurridos, más lo ganado o perdido en visitas. `extra`: cuánto quedaría si se moviera esos puntos.
 	var p := pais(iso)
 	if p.is_empty():
 		return 0.0
 	var base := relacion_base(iso)
-	return clampf((_ref.get_ref() as MotorTurno).eventos.relacion_exterior(iso, base) + float(_st()["rel"].get(iso, 0.0)), 0.0, 100.0)
+	return clampf((_ref.get_ref() as MotorTurno).eventos.relacion_exterior(iso, base) + float(_st()["rel"].get(iso, 0.0)) + extra, 0.0, 100.0)
 
 
 func relacion_base(iso: String) -> float:

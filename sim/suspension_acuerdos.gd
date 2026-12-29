@@ -25,15 +25,16 @@ static func suspendido(ac: MotorAcuerdos, id: String) -> bool:
 	return String(situacion(ac, id).get("f", "")) == "suspendido"
 
 
-static func caida(ac: MotorAcuerdos, id: String) -> float:
-	## Cuántos puntos bajó la relación media con sus socios desde la de siempre (negativo si mejoró).
+static func caida(ac: MotorAcuerdos, id: String, extra: float = 0.0) -> float:
+	## Cuántos puntos bajó la relación media con sus socios desde la de siempre (negativo si mejoró). `extra`: si además se moviera eso.
+	## Con un bloque (CPTPP, Unión Europea) pelearse con un solo socio no basta: el promedio manda.
 	var mundo := ac.m.mod.mundo
 	var socios: Array = ac.acuerdo(id).get("socios", [])
 	if socios.is_empty():
 		return 0.0
 	var s := 0.0
 	for iso in socios:
-		s += mundo.relacion_base(String(iso)) - mundo.relacion(String(iso))
+		s += mundo.relacion_base(String(iso)) - mundo.relacion(String(iso), extra)
 	return s / float(socios.size())
 
 
@@ -77,7 +78,7 @@ static func _regiones(ac: MotorAcuerdos, id: String, gana: float, cede: float) -
 
 static func al_firmar(ac: MotorAcuerdos, id: String) -> void:
 	## Un acuerdo nuevo entra en vigor: lo celebran las regiones que le venden y lo resienten las que compiten.
-	if not cfg(ac).is_empty():
+	if not cfg(ac).is_empty() and not _otra_epoca(ac):
 		var x := golpe(ac, id) * float(cfg(ac)["al_firmar"])
 		_regiones(ac, id, x, -x)
 
@@ -96,7 +97,7 @@ static func semana(ac: MotorAcuerdos) -> void:
 	var c := cfg(ac)
 	var m := ac.m
 	var sem := m.eventos.semana_abs()
-	if c.is_empty() or posmod(sem, int(c["cada_semanas"])) != 0 or EscenarioCalendario.otro_tiempo(m.estado.partido.get("escenario")):
+	if c.is_empty() or posmod(sem, int(c["cada_semanas"])) != 0 or _otra_epoca(ac):
 		return
 	for id in _por_mirar(ac):
 		var s := situacion(ac, id)
@@ -109,8 +110,14 @@ static func semana(ac: MotorAcuerdos) -> void:
 			continue
 		elif baja <= float(c["caida_vuelve"]):
 			_volver(ac, id)
+		elif String(s["f"]) == "aviso" and sem - int(s["t"]) > int(c["aviso_semanas"]) + int(c["cada_semanas"]):
+			_poner(ac, id, {"f": "aviso", "t": sem, "propia": false})  # quedó de un gobierno anterior: el plazo empieza de nuevo
 		elif String(s["f"]) == "aviso" and sem - int(s["t"]) >= int(c["aviso_semanas"]):
 			_suspender(ac, id, false)
+
+
+static func _otra_epoca(ac: MotorAcuerdos) -> bool:
+	return EscenarioCalendario.otro_tiempo(ac.m.estado.partido.get("escenario"))
 
 
 static func _por_mirar(ac: MotorAcuerdos) -> Array[String]:
@@ -143,7 +150,12 @@ static func _anotar(ac: MotorAcuerdos, id: String, fase: String) -> void:
 
 
 static func _suspender(ac: MotorAcuerdos, id: String, propia: bool) -> void:
-	_poner(ac, id, {"f": "suspendido", "t": ac.m.eventos.semana_abs(), "propia": propia})
+	var nuevo := {"f": "suspendido", "t": ac.m.eventos.semana_abs(), "propia": propia}
+	if situacion(ac, id).has("resp"):  # la espera entre respuestas sigue corriendo
+		nuevo["resp"] = situacion(ac, id)["resp"]
+	_poner(ac, id, nuevo)
+	if String(ac.negociacion().get("id", "")) == id:  # el capítulo que se negociaba se cae con él
+		ac._st_rw()["neg"] = {}
 	var x := golpe(ac, id)
 	_regiones(ac, id, -x, x * float(cfg(ac)["region_compite"]))
 	_anotar(ac, id, "dejado" if propia else "suspendido")
@@ -168,7 +180,7 @@ static func opciones(ac: MotorAcuerdos, id: String) -> Array:
 static func verificar(ac: MotorAcuerdos, accion: String, id: String, op: String = "") -> Dictionary:
 	## ¿Se puede responder a la tensión («responder», con opción) o dejar el acuerdo («dejar»)? {ok} o {ok: false, razon}.
 	var e := ac.m.estado
-	if cfg(ac).is_empty() or e.etapa != "gobierno":
+	if cfg(ac).is_empty() or e.etapa != "gobierno" or _otra_epoca(ac):
 		return {"ok": false, "razon": "acuerdo_fuera_de_etapa"}
 	if ac.acuerdo(id).is_empty() or not ac.vigente(id):
 		return {"ok": false, "razon": "acuerdo_no_vigente"}
@@ -197,14 +209,33 @@ static func verificar(ac: MotorAcuerdos, accion: String, id: String, op: String 
 
 
 static func prever(ac: MotorAcuerdos, id: String, op: String) -> Dictionary:
-	## Qué pasaría al responder (solo lectura): {puede, razon, movimientos, capital, relacion, aprobacion, cede, queda, vuelve, suspende, regiones}.
+	## Qué pasaría al responder (solo lectura): lo que de verdad se movería hoy, con topes y rendimientos ya contados.
 	var o: Dictionary = (cfg(ac)["opciones"] as Array).filter(func(x: Dictionary) -> bool: return String(x["id"]) == op)[0]
-	var v := verificar(ac, "responder", id, op)
 	var s := situacion(ac, id)
-	var queda := caida(ac, id) - float(o["relacion"])
-	return {"puede": bool(v["ok"]), "razon": String(v.get("razon", "")), "semanas": int(v.get("semanas", 0)), "movimientos": int(o["movimientos"]), "capital": float(o["capital"]), "relacion": float(o["relacion"]),
-			"aprobacion": float(o["aprobacion"]), "cede": float(o["cede"]), "queda": queda, "suspende": bool(o.get("solo_aviso", false)),
-			"vuelve": not bool(o.get("solo_aviso", false)) and _basta(ac, s, queda), "golpe": golpe(ac, id), "regiones": regiones_de(ac, id)}
+	var r := _previsto(ac, id, o, verificar(ac, "responder", id, op), bool(o.get("solo_aviso", false)))
+	r["vuelve"] = not bool(r["suspende"]) and _basta(ac, s, caida(ac, id, float(o["relacion"])))
+	r["ya_aplaudido"] = float(o["aprobacion"]) > 0.0 and _ya_aplaudido(ac)
+	if bool(r["ya_aplaudido"]):
+		r["aprobacion"] = 0.0
+	return r
+
+
+static func prever_dejar(ac: MotorAcuerdos, id: String) -> Dictionary:
+	## Lo mismo para retirarse por decisión propia.
+	return _previsto(ac, id, cfg(ac)["dejar"], verificar(ac, "dejar", id), true)
+
+
+static func _previsto(ac: MotorAcuerdos, id: String, o: Dictionary, v: Dictionary, suspende: bool) -> Dictionary:
+	var antes := caida(ac, id)
+	return {"puede": bool(v["ok"]), "razon": String(v.get("razon", "")), "semanas": int(v.get("semanas", 0)), "movimientos": int(o["movimientos"]), "capital": float(o.get("capital", 0.0)),
+			"relacion": antes - caida(ac, id, float(o["relacion"])), "aprobacion": float(o.get("aprobacion", 0.0)), "cede": float(o.get("cede", 0.0)), "suspende": suspende, "vuelve": false,
+			"ya_aplaudido": false, "estaba": suspendido(ac, id), "golpe": golpe(ac, id), "sube": golpe(ac, id) * float(cfg(ac)["region_compite"]) * ac.m.fx.rendimiento(),
+			"negociaba": String(ac.negociacion().get("id", "")) == id, "inversion_anual": float(ac.acuerdo(id)["peso"]) * float(ac._cfg()["efecto_semanal"]["inversion"]) * float(cfg(ac)["semanas_anio"]), "regiones": regiones_de(ac, id)}
+
+
+static func _ya_aplaudido(ac: MotorAcuerdos) -> bool:
+	## Plantarse se aplaude una vez cada `aplauso_espera` semanas: repetirlo no regala aprobación.
+	return ac.m.eventos.semana_abs() - int(ac._st().get("aplauso", -1000)) < int(cfg(ac)["aplauso_espera"])
 
 
 static func _basta(ac: MotorAcuerdos, s: Dictionary, queda: float) -> bool:
@@ -236,8 +267,10 @@ static func aplicar(ac: MotorAcuerdos, accion: String, id: String, op: String) -
 	m.estado.pa_actual -= int(o["movimientos"])
 	if float(o["capital"]) != 0.0:
 		m.fx.sumar_ind("capital", -float(o["capital"]), motivo)
-	if float(o["aprobacion"]) != 0.0:
-		m.fx.sumar_ind("aprobacion", float(o["aprobacion"]), motivo)
+	if float(r["aprobacion"]) != 0.0:
+		m.fx.sumar_ind("aprobacion", float(r["aprobacion"]), motivo)
+	if float(r["aprobacion"]) > 0.0:
+		ac._st_rw()["aplauso"] = m.eventos.semana_abs()
 	if float(o["cede"]) != 0.0:
 		_regiones(ac, id, 0.0, float(o["cede"]))
 	_relacion(ac, id, float(o["relacion"]))
@@ -251,7 +284,7 @@ static func aplicar(ac: MotorAcuerdos, accion: String, id: String, op: String) -
 	for otro in (ac._st_rw()["sus"] as Dictionary).keys():  # otro acuerdo con el mismo país (China y Hong Kong) se arregla a la vez
 		if String(otro) != id and not bool(situacion(ac, String(otro))["propia"]) and _basta(ac, _NADA, caida(ac, String(otro))):
 			_volver(ac, String(otro))
-	r.merge({"ok": true, "id": id, "texto": String(o["dice"])})
+	r.merge({"ok": true, "id": id, "texto": String(o["dice_repetido"] if bool(r["ya_aplaudido"]) else o["dice"])})
 	return r
 
 
