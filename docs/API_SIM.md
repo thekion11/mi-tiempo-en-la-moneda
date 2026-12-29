@@ -748,6 +748,21 @@
 - `static elegir(r: Dictionary, leyes: Dictionary) -> String` — Final de leyes.json › desenlaces › lista que el resumen cumple ("" si ninguno: no debería pasar). Derrota y caída: el primero de
 - `static calcular(m: MotorTurno) -> Dictionary` — Final del periodo con su relato: {id, titulo, texto (primer párrafo), parrafos, destinos: [{id, nombre, cargo, texto}], tramo, resumen}.
 
+## `DiasRed` (`sim/dias_red.gd`)
+
+- `cfg() -> Dictionary` — data/dias_red.json, dentro de leyes ({} si no existe: el módulo queda apagado).
+- `estado() -> Dictionary` — Estado del módulo (solo lectura; {} si todavía no hay).
+- `abierto() -> Dictionary` — El día que espera respuesta: {id, lin, sem, datos, linea} o {} si no hay.
+- `sin_responder() -> Dictionary` — El día que se cerró solo esta semana porque nadie respondió: {id, lin, sem, ap, datos}, o {}.
+- `historia(linea: String) -> Dictionary` — Cómo le ha ido a esa línea en sus días difíciles: {total, bien}.
+- `amanecer() -> void` — Cada semana de gobierno: se cierra el día sin respuesta y, si toca, llega uno nuevo. Sin líneas propias no hace nada.
+- `prever(k: int) -> Dictionary` — Lo que implica la opción `k` hoy: {puede, razon, caja (puntos, negativo = gasto), reserva (vehículos que pide), libres (los que tienes),
+- `como_llego() -> Dictionary` — La línea con la frecuencia y el horario que tenía cuando llegó el día: cambiarlos esa misma semana no arregla lo que ya pasó.
+- `sin_respuesta() -> float` — Lo que baja la aprobación de la región si no respondes.
+- `personas() -> int` — Cuánta gente toca el día que está abierto (una parte de los viajes del día).
+- `decidir(k: int) -> Dictionary` — Tu respuesta al día abierto: {ok, bien, texto, ap, caja} o {ok: false, razon}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una respuesta.
+
 ## `DirectorEventos` (`sim/director_eventos.gd`)
 
 - `exportar_memoria() -> Dictionary` — Historial incremental tal como está (para la instantánea): reconstruirlo desde `eventos_ocurridos` no da lo mismo cuando las semanas de la campaña y del gobierno se mezclan.
@@ -2777,6 +2792,10 @@
 - `funciona(id: String) -> bool` — ¿Ya lleva pasajeros?
 - `al_aprobar(ln: Dictionary, variante: Dictionary) -> void` — La línea recién aprobada: guarda la población que atenderá y su largo.
 - `trenes_para(id: String, idx: int, parte: float = -1.0) -> int` — Vehículos que hacen falta para pasar cada `minutos[idx]`: los que caben en una vuelta completa, más la reserva.
+- `reserva(id: String, idx: int = -1) -> int` — Vehículos libres hoy: los que tienes menos los que están corriendo (o los que correrían con la frecuencia `idx`).
+- `en_taller(id: String) -> int` — Vehículos de reserva en revisión después de usarlos en un día difícil: la línea sigue igual, pero no se puede contar con ellos.
+- `usar_reserva(id: String, n: int, semanas: int) -> void` — Se usaron `n` vehículos de reserva: pasan a revisión esas semanas (se suman a los que ya estaban).
+- `corriendo(id: String, idx: int, parte: float) -> int` — Vehículos en la calle para pasar cada `minutos[idx]`, sin la reserva.
 - `apertura(id: String) -> int` — Índice de la frecuencia con que la obra deja andando la línea: la de referencia o la primera más seguida que no se llena al madurar.
 - `calcular(id: String, idx: int, noche: bool, semanas: int) -> Dictionary` — La línea con esa frecuencia y horario, `semanas` después de abrir: {viajes, ocupacion, capacidad_hora, trenes, caja, aprobacion, clave}.
 - `nivel(oc: float) -> String` — Clave de cómo va la línea con esa ocupación: vacia, comoda, llena, apretada o saturada.
@@ -2787,6 +2806,7 @@
 - `amanecer() -> void` — Cada semana de gobierno: abre lo que se inauguró, llegan los trenes pedidos y la línea mueve la aprobación de su región y la caja.
 - `gente_para(prop: String, viajes: float) -> float` — Miles de habitantes con que esa línea, ya madura, lleva esos viajes al día: así una trazada a mano mueve lo que prometió su análisis.
 - `static crecer(e: EstadoSimulacion, id: String, pob: float, km: float) -> void` — Se terminó una ampliación: la línea atiende a más gente y es más larga. La obra trae los vehículos para no bajar la frecuencia (amanecer).
+- `static region(_m: MotorTurno, prop: String) -> String` — La región donde está esa propuesta del Comité, o la de las líneas trazadas a mano.
 - `espera(id: String) -> int` — Semanas que faltan para volver a cambiar la frecuencia o el horario de esa línea.
 - `decidir(accion: String, id: String, valor: String) -> Dictionary` — Tu decisión sobre una línea que ya funciona: «servicio» (índice de minutos × 2, más 1 si abre de noche) o «trenes» (pide un lote). {ok} o {ok: false, razon}.
 - `reproducir(ent: Dictionary) -> void` — Replay de una decisión.
