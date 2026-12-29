@@ -102,7 +102,7 @@ func _escenarios(datos: Dictionary) -> void:
 			vistos += 1
 	_check(vistos == 79, "79 gobiernos revisados (%d)" % vistos)
 	var col := _esc(datos, "gob_valdivia_1541")
-	_check((col.get("quitar_eventos", []) as Array).size() == 359 and String(col["calendario"]["inicio_mandato"]) == "1541-06-11", "la Colonia de 1541 quita 359 de los 362 genéricos (con los 15 de rasgo, los 7 titulares de la hoja de ruta y los 26 eventos de la vitrina) y empieza el 11-jun-1541")
+	_check((col.get("quitar_eventos", []) as Array).size() == 361 and String(col["calendario"]["inicio_mandato"]) == "1541-06-11", "la Colonia de 1541 quita 361 de los 363 genéricos (con los 15 de rasgo, «Vuelve a arder el mismo cerro» y, desde el 29-dic-2026 también el terremoto de hoy, evt_terremoto desde 1965; con los 7 titulares de la hoja de ruta y los 27 eventos de la vitrina) y empieza el 11-jun-1541")
 	_check(String(_esc(datos, "gob_guill_1762")["calendario"]["inicio_mandato"]) == "1762-07-02", "un gobierno con solo el año empieza a mitad de año, como sus hechos")
 	var q90: Array = _esc(datos, GOB_1990)["quitar_eventos"]
 	_check(q90.has("evt_banos_metro") and q90.has("evt_cad_banos_u_bien") and q90.has("evt_gaffe") and q90.has("evt_min_seguridad") and not q90.has("evt_terremoto") and not q90.has("evt_tc_fallo"), "1990: sin baños del Metro, redes ni Ministerio de Seguridad; con terremotos y Tribunal Constitucional")
