@@ -323,6 +323,8 @@ func _tarjeta(k: int, op: Dictionary) -> PanelContainer:
 	var detalle := String(op.get("detalle", ""))
 	if not detalle.is_empty():
 		v.add_child(Tema.etiqueta(detalle, 12, Tema.GRIS_CLARO))
+	if String(op.get("nota", "")) != "":  # al pie, más chica: de dónde sale (SalaCrisisUI)
+		v.add_child(Tema.etiqueta(String(op["nota"]), 11, Tema.GRIS_CLARO))
 	var b := Button.new()  # toda la tarjeta se toca: botón plano encima del texto
 	b.name = "Opcion%d" % k
 	b.flat = true

@@ -21,13 +21,13 @@ static func ruta() -> String:
 
 static func cargar() -> Dictionary:
 	## {finales: {id: fecha}, logros: {id: fecha}, progreso: {partidas, mandatos, mejores, contados}}; vacía si no existe o está dañada.
-	var base := {"finales": {}, "logros": {}, "progreso": {"partidas": 0, "mandatos": 0, "mejores": {}, "contados": {}}}
+	var base := {"finales": {}, "logros": {}, "quitados": {}, "progreso": {"partidas": 0, "mandatos": 0, "mejores": {}, "contados": {}}}
 	if not FileAccess.file_exists(ruta()):
 		return base
 	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(ruta()))
 	if not (d is Dictionary):
 		return base
-	for k in ["finales", "logros"]:
+	for k in ["finales", "logros", "quitados"]:
 		if (d as Dictionary).get(k) is Dictionary:
 			base[k] = d[k]
 	var p: Variant = (d as Dictionary).get("progreso")
@@ -45,6 +45,17 @@ static func _guardar(c: Dictionary) -> void:
 	var f := FileAccess.open(ruta(), FileAccess.WRITE)
 	if f != null:
 		f.store_string(JSON.stringify(c))
+	PremiosVisuales.olvidar()
+
+
+static func quitar_premio(id: String, si: bool) -> void:
+	## Recuerda qué premios visuales no quieres ver en tu retrato (PremiosVisuales).
+	var c := cargar()
+	if si:
+		c["quitados"][id] = true
+	else:
+		(c["quitados"] as Dictionary).erase(id)
+	_guardar(c)
 
 
 static func registrar(final_id: String, logros: Array, fecha: String = "", c: Dictionary = {}) -> Dictionary:

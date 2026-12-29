@@ -1,0 +1,8 @@
+{
+  "nota": "Premios visuales por logros (registro de pendientes n.º 54; dueño, 29-dic-2026: «esas 68 tambien agregalas»). Los tres existían como premio de la recompensa por video (leyes.json › recompensa_video › cosmeticos, apagada) y nadie podía verlos: ahora se ganan con los logros guardados en la colección, sean del gobierno, para rejugar o de la carrera. Solo apariencia: no entran a la partida ni a su huella. logros: cuántos logros distintos hay que tener. Cifras ilustrativas.",
+  "premios": [
+    {"id": "marco_dorado", "nombre": "Marco dorado", "texto": "Un marco de oro para tu retrato.", "logros": 3},
+    {"id": "banda_celeste", "nombre": "Banda con borde celeste", "texto": "Tu banda presidencial lleva un ribete celeste.", "logros": 8},
+    {"id": "fondo_estrellado", "nombre": "Fondo estrellado", "texto": "Tu retrato queda sobre una noche con estrellas.", "logros": 15}
+  ]
+}
