@@ -372,6 +372,7 @@ func _aplicar(p: Dictionary, a: Dictionary, nombres: Dictionary) -> Dictionary:
 	var extra := {"propuesta": prop, "variante": "A", "linea": id, "cuenta": minf(1.0, float(a["costo"]) / float(c["obras"]["cuenta_musd"]))}
 	if amplia:
 		extra["ampliacion"] = true
+		extra["km"] = a["km"]
 		extra["desde"] = p["desde"]
 		extra["estaciones"] = (ln["ampliaciones"][0]["nombres_estaciones"] as Array).duplicate()
 	_m.obras.iniciar(e, String(c["textos"]["ampliacion"] if amplia else mo["obra"]).format({"linea": ln["nombre"]}), dias, String(c["region"]), "", [{"ind": "aprobacion", "delta": a["aprobacion"]}], extra)

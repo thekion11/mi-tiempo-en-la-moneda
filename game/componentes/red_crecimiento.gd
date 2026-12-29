@@ -41,7 +41,7 @@ static func con_tramo(motor: MotorTurno) -> Array[String]:
 
 static func hitos(motor: MotorTurno) -> Array[Dictionary]:
 	## Hitos de la red, del más antiguo al más nuevo: {dia, iso, id, nombre, tipo} con tipo «aprobada», «tramo», «abierta», «ampliada» (con
-	## `suma`, cuántas estaciones, y `desde`, en qué punta) o «real» (una línea real en construcción que abrió durante la partida).
+	## `suma`, cuántas estaciones, `km` y `desde`, en qué punta) o «real» (una línea real en construcción que abrió durante la partida).
 	var e := motor.estado
 	var linea_de := {}  # obra -> línea del jugador (sin las ampliaciones: esa línea ya estaba abierta)
 	var amplia := {}  # obra de ampliación terminada
@@ -72,7 +72,7 @@ static func hitos(motor: MotorTurno) -> Array[Dictionary]:
 		var am: Dictionary = amplia.get(String(det.get("obra", "")), {})
 		if tipo == "abierta" and nombres.has(String(am.get("linea", ""))):
 			id = String(am["linea"])
-			res.append({"dia": dia, "iso": iso(motor, dia), "id": id, "nombre": nombres[id], "tipo": "ampliada", "suma": (am["estaciones"] as Array).size(), "desde": am["desde"]})
+			res.append({"dia": dia, "iso": iso(motor, dia), "id": id, "nombre": nombres[id], "tipo": "ampliada", "suma": (am["estaciones"] as Array).size(), "desde": am["desde"], "km": float(am.get("km", 0.0))})
 		if not nombres.has(id) or not am.is_empty():
 			continue
 		res.append({"dia": dia, "iso": iso(motor, dia), "id": id, "nombre": nombres[id], "tipo": tipo})
@@ -112,6 +112,7 @@ static func lineas(motor: MotorTurno, dia: int, marcas: Array[Dictionary]) -> Ar
 			var h := marcas[k]
 			if int(h["dia"]) > dia and h["tipo"] == "ampliada" and h["id"] == ln["id"]:
 				_recortar(c, int(h["suma"]), String(h["desde"]) == "ini")
+				c["km"] = float(c["km"]) - float(h["km"])
 		c["primer_tramo"] = float(motor.catalogo_leyes["obras"]["tramos"]["umbral"]) if t == "tramo" else 0.0  # parte de la línea que ya funciona
 		res.append(c)
 	return res
