@@ -1063,6 +1063,7 @@
 - `static por_id(esc: Variant, id: String) -> Dictionary` — El final con ese id ({} si no está).
 - `static forma_valida(e: Dictionary) -> bool` — Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
 - `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores del campo `finales`; `datos` con el calendario del escenario aplicado (las semanas se miden contra su mandato).
+- `static elegido(m: MotorTurno, f: Dictionary) -> bool` — ¿Elegiste una de las opciones que llevan a este final? (al_elegir; las decisiones quedan en estado.decisiones).
 - `static semana_de(m: MotorTurno, f: Dictionary) -> int` — Semana del mandato en que se decide el final; en la partida corta, comprimida como los hechos (EscenarioEventos.a_corta).
 - `static evaluar(m: MotorTurno) -> void` — Al cerrar la semana de un final (solo gobierno y solo el primer periodo, el de la época): termina el gobierno como en la historia si
 - `static historico(m: MotorTurno) -> Dictionary` — El final histórico con que terminó el periodo ({} si no terminó así).
@@ -1257,6 +1258,13 @@
 - `static aliados(a: Dictionary, b: Dictionary, distancia: float) -> bool` — ¿Son aliados dos personajes? Piensan parecido (perfil a menos de `distancia`).
 - `static agendas() -> Dictionary` — Índice invertido de las agendas del elenco ampliado: {clave (categoría o id de carta): [[id del personaje, ±1], …]} (ver
 - `static postura_agenda(agenda: Variant, carta: Dictionary) -> int` — +1 si la carta va con la agenda del personaje, −1 si va en contra, 0 si no le toca. Acepta textos («salud», «carta_id»,
+
+## `FinEpoca` (`sim/fin_epoca.gd`)
+
+- `static de_epoca(m: MotorTurno) -> bool` — ¿La partida es un gobierno de las épocas? (escenario con el id «ep_…»).
+- `static antigua(m: MotorTurno) -> bool` — ¿Gobierno de época anterior al Chile de hoy? (empieza antes de desenlaces › epoca_hoy_desde).
+- `static termina(m: MotorTurno) -> bool` — ¿La partida termina aquí? Un final histórico de la época (golpe, guerra civil, renuncia): no hay carrera que seguir.
+- `static fuera_del_elenco(m: MotorTurno) -> Dictionary` — Personajes del elenco ampliado que la cáscara de la época quita (su institución aún no existía): {id: true}.
 
 ## `FocoSemana` (`sim/foco_semana.gd`)
 
@@ -1506,6 +1514,9 @@
 - `static pendiente(nom: Nombramientos) -> Dictionary` — El evento que espera tu respuesta ({} si no hay).
 - `static semana(m: MotorTurno, nom: Nombramientos, sg: int) -> void` — Los eventos fijos de esta semana del mandato (uno a la vez) y el que venció sin respuesta.
 - `static al_iniciar_obra(m: MotorTurno, nom: Nombramientos, carta: Dictionary, region: String) -> void` — Lo llama Nombramientos.al_dictar al jugar una carta con obra: un reclamo ante el Tribunal Ambiental, a veces (con tope por gobierno).
+- `static ternados(m: MotorTurno, ev: Dictionary, id: String) -> Array[String]` — Los tres nombres de esa terna ([] si el evento no lleva nombres). El id termina en la semana absoluta en que se abrió: ternas
+- `static jueces(nom: Nombramientos) -> Array` — A quiénes nombraste en las Cortes de Apelaciones: [{id, region, op, sem (de su fallo), bien (si ya falló)}].
+- `static fallos(m: MotorTurno, nom: Nombramientos, sem: int) -> void` — Los fallos de esta semana: según a quién elegiste, salen bien o mal, y se sienten sobre todo en su región.
 - `static evento_pendiente(m: MotorTurno, nom: Nombramientos) -> Dictionary` — El evento que espera tu respuesta, armado para la pestaña de instituciones ({} si no hay).
 - `static verificar(nom: Nombramientos, m: MotorTurno, evento_id: String, idx: int) -> Dictionary` — ¿Se puede responder ese evento con esa opción? {ok} o {ok:false, razon}.
 - `static decidir(m: MotorTurno, nom: Nombramientos, idx: int) -> Dictionary` — Tu respuesta (ya verificada y registrada por NombramientosSenado.actuar).
@@ -1904,6 +1915,7 @@
 - `marcar_semana(id: String) -> void` — Anota que la empresa ya tuvo su decisión de esta semana.
 - `fijar_retiros_ley(anio: int, retiros: Variant) -> Dictionary` — Gancho de V3-10 para la Ley de Presupuestos: retiros {id: porcentaje} del año `anio` (ver EmpresasPropiedad.fijar_retiros_ley).
 - `costo(accion: String, id: String) -> float` — Caja que cuesta la acción hoy (la expansión sube con cada expansión hecha).
+- `rinde(accion: String, id: String) -> Dictionary` — Lo que esa inversión le suma al resultado anual y en cuántos años se paga: {anual, anios} (anios INF si no suma nada). Una empresa
 
 ## `MotorEquipo` (`sim/motor_equipo.gd`)
 
@@ -2758,6 +2770,20 @@
 - `responder(i: int, resp: String) -> Dictionary` — Responde la pregunta `i` (la próxima sin responder). {ok, viral, delta, relacion, fin} o {ok: false, razon} sin cambiar nada.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «punto».
 
+## `RebajaEmpresas` (`sim/rebaja_empresas.gd`)
+
+- `cfg() -> Dictionary` — (sin documentar)
+- `activas() -> Dictionary` — (sin documentar)
+- `costo_anual() -> float` — Lo que cuestan al año, en puntos de caja, las rebajas que rigen.
+- `pagan() -> float` — Parte del gasto público del año que cubre hoy el resultado de las empresas (0 a 1; cifra ilustrativa).
+- `falta(id: String) -> float` — Aporte de gestión que falta para poder aprobar esa rebaja (0 si alcanza).
+- `descubierto() -> float` — Puntos de caja al año que las rebajas cuestan por sobre lo que aporta hoy tu gestión.
+- `disponibles() -> Array` — Rebajas que existen en el año del gobierno (en una época anterior al impuesto, no).
+- `espera() -> int` — Semanas que faltan para poder pedir otro cambio de impuestos (0 si ya se puede).
+- `verificar(accion: String, id: String) -> Dictionary` — (sin documentar)
+- `aplicar(accion: String, id: String) -> String` — Ya verificada (MotorEmpresas.actuar o el replay).
+- `periodo(semanas: float) -> void` — Cada periodo de las empresas: la rebaja cuesta caja y la gente la nota.
+
 ## `RedMetro` (`sim/red_metro.gd`)
 
 - `cfg() -> Dictionary` — data/red_metro.json, dentro de leyes ({} si no existe: el módulo queda apagado).
@@ -2988,7 +3014,7 @@
 ## `SucesionCarrera` (`sim/sucesion_carrera.gd`)
 
 - `static sector_propio(m: MotorTurno) -> bool` — ¿Gobierna tu sector después de tu mandato completo? Sí sobre el umbral alto, no bajo el reñido; entre ambos decide la semilla, más
-- `static rompe(m: MotorTurno) -> bool` — ¿Seguir la carrera ahora es romper con tu sector? (mandato completo sin reelección y tu sector sigue gobernando).
+- `static rompe(m: MotorTurno) -> bool` — ¿Seguir la carrera ahora es romper con tu sector? (mandato completo sin reelección y tu sector sigue gobernando). En un gobierno de
 - `static al_continuar(m: MotorTurno, con_fecha: bool) -> void` — Lo llama MotorMandato.continuar_carrera antes de abrir el periodo: con la regla nueva, deja el reloj listo para saltar al cerrar la
 - `static activa(m: MotorTurno) -> bool` — ¿Esta carrera sigue con las reglas de §R22? (la entrada «continuar» llevó «fecha»; un guardado anterior no).
 - `static saltar(m: MotorTurno) -> int` — Lo llama MotorMandato.cerrar_oposicion: calcula el salto y, si lo hay, deja el aviso de los años que pasan para la primera semana de
