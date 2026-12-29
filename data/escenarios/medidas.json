@@ -2,7 +2,7 @@
   "escenarios": {
     "chile_2025": {
       "aprobacion": 60.0,
-      "leyes_pct": 81.0,
+      "leyes_pct": 80.0,
       "nivel": "facil"
     },
     "coalicion_siete": {
@@ -26,8 +26,8 @@
       "nivel": "facil"
     },
     "regiones_primero": {
-      "aprobacion": 64.0,
-      "leyes_pct": 84.0,
+      "aprobacion": 63.0,
+      "leyes_pct": 83.0,
       "nivel": "facil"
     },
     "sin_el_centro": {
@@ -62,19 +62,19 @@
       "nivel": "facil"
     },
     "gob_allende_1970": {
-      "aprobacion": 38,
-      "nivel": "normal"
+      "aprobacion": 27,
+      "nivel": "dificil"
     },
     "gob_ambrosio_ohiggins_1788": {
       "aprobacion": 49,
       "nivel": "normal"
     },
     "gob_apertura_1985": {
-      "aprobacion": 49,
+      "aprobacion": 48,
       "nivel": "normal"
     },
     "gob_aylwin_1990": {
-      "aprobacion": 64,
+      "aprobacion": 67,
       "nivel": "facil"
     },
     "gob_baides_1639": {
@@ -282,27 +282,27 @@
       "nivel": "facil"
     },
     "gob_presidencia_1994": {
-      "aprobacion": 62,
+      "aprobacion": 54,
       "nivel": "facil"
     },
     "gob_presidencia_2000": {
-      "aprobacion": 68,
+      "aprobacion": 61,
       "nivel": "facil"
     },
     "gob_presidencia_2006": {
-      "aprobacion": 66,
-      "nivel": "facil"
-    },
-    "gob_presidencia_2010": {
-      "aprobacion": 67,
-      "nivel": "facil"
-    },
-    "gob_presidencia_2014": {
       "aprobacion": 69,
       "nivel": "facil"
     },
+    "gob_presidencia_2010": {
+      "aprobacion": 68,
+      "nivel": "facil"
+    },
+    "gob_presidencia_2014": {
+      "aprobacion": 65,
+      "nivel": "facil"
+    },
     "gob_presidencia_2018": {
-      "aprobacion": 67,
+      "aprobacion": 66,
       "nivel": "facil"
     },
     "gob_presidencia_2022": {
@@ -310,7 +310,7 @@
       "nivel": "facil"
     },
     "gob_presidencia_2026": {
-      "aprobacion": 55,
+      "aprobacion": 58,
       "nivel": "facil"
     },
     "gob_prieto_1831": {
@@ -322,8 +322,8 @@
       "nivel": "facil"
     },
     "gob_reformas_1975": {
-      "aprobacion": 54,
-      "nivel": "facil"
+      "aprobacion": 42,
+      "nivel": "normal"
     },
     "gob_republica_socialista_1932": {
       "aprobacion": 54,
