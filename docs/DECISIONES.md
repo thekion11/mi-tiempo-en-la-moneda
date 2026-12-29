@@ -3086,7 +3086,7 @@ Quinta de las cinco ideas de metro que eligió el dueño («Prepara las cinco»,
 
 - **Pedido:** entrada 39 del registro de pendientes (`docs/PROPUESTAS.md` PR-14: «conectarlos a personas… sube su afinidad/satisfacción»). Mario, 29-dic: «esas 68 tambien agregalas». Cifras ilustrativas en `data/leyes.json` › `movimientos_internos` › `personas`.
 - **Regla:** lo que das (cumplir una meta de su sector, subir su índice) sube la lealtad de quien lo ejecuta; lo que exiges o quitas (bajar el índice, revisar errores, apurar una obra) la baja. Si esa cartera es cuota de un aliado, su partido también queda más o menos conforme.
-- **Usa la lealtad que ya existía** (la de las consultas de ministros, con su mismo tope): decide cuánto presupuesto extra sigue tus prioridades y cuánto fallan los encargos. No se agrega otro medidor.
+- **Usa la lealtad que ya existía** (la de las consultas de ministros, con su mismo tope): decide cuánto presupuesto extra sigue tus prioridades y cuánto fallan los encargos. No se agrega otro medidor. Como ahora se mueve seguido, quien asume una cartera empieza en cero: antes heredaba la lealtad del que se fue.
 - **Se ve antes de tocar:** cada movimiento muestra la cara, el nombre, la lealtad de hoy y cuánto cambiaría; el aviso posterior dice cómo lo tomó. `sim/trato_ministros.gd`, `game/componentes/linea_trato.gd` y `tests/test_trato_ministros.gd`.
 
 ## El presupuesto a Ciencia acelera la investigación (29-dic-2026)

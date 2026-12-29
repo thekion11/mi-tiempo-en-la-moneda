@@ -199,14 +199,8 @@ func _piso_sucesor(st: Dictionary) -> float:
 
 
 func _dolidos() -> int:
-	## Exministros con lealtad negativa en sus carteras (los que escribirían contra ti).
-	var _m: MotorTurno = _ref.get_ref()
-	var n := 0
-	var leal: Dictionary = _m.estado.extra.get("consultas", _NADA).get("leal", _NADA)
-	for slot in leal:
-		if float(leal[slot]) < 0.0:
-			n += 1
-	return n
+	## Ministros y exministros que terminaron mal contigo (los que escribirían contra ti).
+	return (_ref.get_ref() as MotorTurno).mod.consultas.dolidos()
 
 
 func destinos() -> Array[Dictionary]:

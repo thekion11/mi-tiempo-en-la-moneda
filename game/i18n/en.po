@@ -23345,8 +23345,8 @@ msgstr "%s appreciates it (%s)."
 msgid "A %s no le gustó (%s)."
 msgstr "%s didn't like it (%s)."
 
-msgid "Cada movimiento lo hace un ministro: lo que le das sube su lealtad y lo que le exiges la baja. Un ministro leal usa más presupuesto en tus prioridades y falla menos en tus encargos."
-msgstr "Each move is carried out by a minister: what you give them raises their loyalty and what you demand lowers it. A loyal minister spends more of the budget on your priorities and fails less at your assignments."
+msgid "Casi todos los movimientos los hace un ministro: lo que le das sube su lealtad y lo que le exiges la baja. Un ministro leal usa más presupuesto en tus prioridades y falla menos en tus encargos."
+msgstr "Almost every move is carried out by a minister: what you give them raises their loyalty and what you demand lowers it. A loyal minister spends more of the budget on your priorities and fails less at your assignments."
 
 msgid "Se revisa la cartera que peor ejecuta, y a nadie le gusta que lo revisen."
 msgstr "The worst-performing ministry gets reviewed, and nobody likes being reviewed."
@@ -23368,3 +23368,9 @@ msgstr "Cost of the games to the treasury: about %s points in total. Your term p
 
 msgid "Si después no hay quién los use, pueden quedar como elefante blanco."
 msgstr "If nobody uses them afterwards, they can end up as white elephants."
+
+msgid "neutra"
+msgstr "neutral"
+
+msgid "%s de %d"
+msgstr "%s of %d"

@@ -88,9 +88,7 @@ static func aplicar(m: MotorTurno, mod: CrisisGabinete, st: Dictionary) -> Dicti
 		if not m.catalogo_ministros.has(entra):
 			continue
 		m.estado.gabinete[m.estado.gabinete.find(sale)] = entra
-		for evt in m.catalogo_eventos:  # el nuevo ministro empieza sin historia contigo (como MotorGabinete.revisar_renuncia)
-			if evt.has("actor") and String(evt["actor"]["id"]) == String(slot):
-				m.estado.decisiones.erase(String(evt["id"]))
+		m.mod.consultas.nuevo_ministro(String(slot))  # el nuevo ministro empieza sin historia contigo (como MotorGabinete.revisar_renuncia)
 		m.estado.registrar_accion("remocion_ministro", {"sale": sale, "entra": entra, "crisis": true}, true)
 		coh += float(d_entra["afinidad"]) - float(d_sale["afinidad"])
 		var pid := String(d_entra.get("aliado_id", ""))
