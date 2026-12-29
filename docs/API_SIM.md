@@ -930,6 +930,10 @@
 - `static cartas_fuera(datos: Dictionary, cfg: Dictionary, anio: int, eventos_fuera: Array, pozos_propias: Array = [], sin_congreso := false) -> Array` — Ids de las cartas del juego que no entran en un gobierno que empieza en `anio`, en el orden del catálogo: las de «desde» posterior
 - `static anios_mandato(g: Dictionary) -> int` — Años cumplidos entre el inicio y el fin del gobierno (1990-03-11 a 1994-03-11: 4; 1994 a 2000: 6), con fechas parciales tal cual.
 
+## `EpocaBandoListas` (`sim/epoca_bando_listas.gd`)
+
+- `static de(datos: Dictionary, b: Dictionary) -> Dictionary` — Las listas del bando `b` que vienen como Array, sin repetir y solo con ids que el juego tiene (Escenario.ids_lista); las demás no
+
 ## `EpocaCascara` (`sim/epoca_cascara.gd`)
 
 - `static ausentes(datos: Dictionary, cfg: Dictionary, anio: int) -> Array` — Cargos del juego que no existían al empezar un gobierno de `anio`, en el orden de data/ministros.json.
