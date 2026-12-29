@@ -78,7 +78,7 @@
   },
   "sala": {
    "cifras": "Tengo aquí las horas que tardó la ayuda.",
-   "emocion": "Estuve con esas familias. A usted no lo vieron.",
+   "emocion": "Estuve con esas familias. Usted nunca llegó.",
    "golpe": "La emergencia le quedó grande.",
    "promesa": "En mi gobierno la ayuda llega el primer día, siempre."
   },
@@ -302,7 +302,7 @@
    },
    "preguntas": [
     "Cuando pasó «{ref}», su respuesta fue «{op}». ¿Volvería a decidir lo mismo?",
-    "Hablemos de «{ref}». Usted eligió «{op}». ¿Qué lo convenció?"
+    "Hablemos de «{ref}». Usted eligió «{op}». ¿Qué pesó en esa decisión?"
    ],
    "respuestas": {
     "tecnico": "Sí. Teníamos los antecedentes sobre la mesa y funcionó.",

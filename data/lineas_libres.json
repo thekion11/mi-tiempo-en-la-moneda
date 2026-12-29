@@ -1,0 +1,147 @@
+{
+  "nota": "Construcción libre de líneas de transporte en Gran Santiago (dueño, 27-dic-2026: «si yo por ejemplo llevo 5 lineas, puedo constuir mas¿ hay un sistema de construcion libre con sus analisis»). La lee sim/lineas_libres.gd y sim/analisis_linea.gd desde leyes › lineas_libres. No hay tope de líneas: limitan la caja, el capital político, el rechazo, el plazo, las obras simultáneas y la demanda que ya está atendida. Costo = km × costo_km + estaciones × estacion + combinaciones × combinacion + cruces de río, en millones de dólares. «costo_km», «estacion» y «combinacion» salen de obras reales (ver «referencias»); las del viaducto son un SUPUESTO del juego: 0,58 de un metro subterráneo, la misma razón entre la variante B y la A de la propuesta suroriente. Plazo en años = plazo_base + km × plazo_km. «radio_m»: distancia que la gente camina a la estación (supuesto). «viajes_hab» y «viajes_dest»: viajes al día por habitante y por mil m² de destinos cerca de una estación, calibrados para que la red real dé los 640 millones de viajes de 2024. «curva_m»: radio mínimo y radio cómodo de curva en metros; «corta_m»: cuánto puede apartarse de la calle para no doblar tan cerrado; «cuesta_max»: cuesta que sube sin obras extra; «cap_hora»: personas por hora y sentido con la frecuencia más seguida; «marcha»: velocidad máxima, aceleración, segundos por parada y por km de semáforos, y m/s² que se toleran en curva; «kmh_ref»: velocidad de punta a punta con la que se compara. Todo el resto es ILUSTRATIVO.",
+  "fuente": "fuentes.json#metro_memoria_2024",
+  "activo": true,
+  "costo_mov": 2,
+  "region": "metropolitana",
+  "dias_anio": 365,
+  "ids_metro": ["metro", "viaducto"],
+  "reglas": {
+    "min_estaciones": 3,
+    "max_estaciones": 40,
+    "min_distancia_m": 300,
+    "mitad_borde_m": 200,
+    "combina_m": 300,
+    "musd_por_punto": 330,
+    "cerca_linea_m": 400,
+    "cruce_m": 1000,
+    "cerro_max_m": 450,
+    "paso_cerro_m": 30,
+    "pierde_repetida": 0.7,
+    "repetida": 0.85,
+    "paso_muestra_m": 150,
+    "lejos_combinacion_m": 700,
+    "viajes_hab": 0.476,
+    "viajes_dest": 23.6,
+    "parte_ya_atendida": 0.12,
+    "bono_combinacion": 0.07,
+    "tope_combinacion": 0.35,
+    "rio_musd": 35,
+    "rio_anios": 0.3,
+    "expro_km_recta": 45,
+    "expro_km_clase": [8, 10, 14, 22, 45],
+    "acceso": {"km": 0.8, "cruces": 12, "recargo": 1.3, "sobre_km": 0.05},
+    "desvio_fijo_km": 0.15,
+    "giro_vuelta": 115,
+    "malla_lineas": 5,
+    "expro_km_corte": 30,
+    "expro_curva": 12,
+    "cuesta_muestras": 4,
+    "cuesta_recargo": 0.6,
+    "hora_punta": 0.11,
+    "carga_tramo": 0.65,
+    "peso_rapidez": 0.6,
+    "rapidez": [0.7, 1.15]
+  },
+  "modos": {
+    "metro": {"nombre": "Metro subterráneo", "obra": "{linea} · Metro subterráneo", "costo_km": 85, "estacion": 20, "combinacion": 25, "plazo_base": 2.6, "plazo_km": 0.13, "radio_m": 800, "atrae": 1.0, "expropia": 0.15, "riesgo": 2, "ideal_m": [700, 1600], "elevada": false, "bajo_tierra": true, "suaviza": 0.005, "calles": [1.0, 1.0, 1.0, 1.15], "desvio": 1.45, "min_km": 3, "max_km_estacion": 2500,
+      "curva_m": [200, 450], "corta_m": 200, "cuesta_max": 0.06, "cap_hora": 24000, "kmh_ref": 38, "marcha": {"kmh": 70, "acel": 1.0, "parada_s": 30, "cruces_s": 0, "lateral": 1.0}},
+    "viaducto": {"nombre": "Metro en viaducto", "obra": "{linea} · Metro en viaducto", "costo_km": 49, "estacion": 12, "combinacion": 20, "plazo_base": 1.9, "plazo_km": 0.1, "radio_m": 800, "atrae": 0.95, "expropia": 0.85, "riesgo": 4, "ideal_m": [700, 1600], "elevada": true, "bajo_tierra": false, "suaviza": 0.003, "calles": [1.0, 1.0, 1.0, 1.4], "desvio": 1.9, "min_km": 3, "max_km_estacion": 2500,
+      "curva_m": [180, 350], "corta_m": 110, "cuesta_max": 0.045, "cap_hora": 24000, "kmh_ref": 38, "marcha": {"kmh": 70, "acel": 1.0, "parada_s": 30, "cruces_s": 0, "lateral": 1.0}},
+    "tranvia": {"nombre": "Tranvía", "obra": "{linea} · Tranvía", "costo_km": 24, "estacion": 3.5, "combinacion": 4, "plazo_base": 1.3, "plazo_km": 0.12, "radio_m": 550, "atrae": 0.6, "expropia": 0.2, "riesgo": 2, "ideal_m": [400, 1000], "elevada": false, "bajo_tierra": false, "suaviza": 0.0015, "calles": [1.8, 1.0, 1.0, 1.1], "desvio": 2.0, "min_km": 2, "max_km_estacion": 1600,
+      "curva_m": [25, 60], "corta_m": 0, "cuesta_max": 0.07, "cap_hora": 7600, "kmh_ref": 24, "marcha": {"kmh": 50, "acel": 1.1, "parada_s": 22, "cruces_s": 35, "lateral": 0.9}},
+    "tren": {"nombre": "Tren de cercanías", "obra": "{linea} · Tren de cercanías", "costo_km": 27, "estacion": 20, "combinacion": 15, "plazo_base": 2.0, "plazo_km": 0.07, "radio_m": 1000, "atrae": 0.6, "expropia": 0.6, "riesgo": 3, "ideal_m": [1500, 4500], "elevada": false, "bajo_tierra": false, "suaviza": 0.006, "calles": [1.0, 1.0, 1.0, 1.15], "desvio": 1.45, "min_km": 6, "max_km_estacion": 6000,
+      "curva_m": [300, 800], "corta_m": 180, "cuesta_max": 0.03, "cap_hora": 12000, "kmh_ref": 54, "marcha": {"kmh": 110, "acel": 0.8, "parada_s": 45, "cruces_s": 0, "lateral": 1.0}},
+    "buses": {"nombre": "Corredor de buses", "obra": "{linea} · Corredor de buses", "costo_km": 8.8, "estacion": 0.6, "combinacion": 0.6, "plazo_base": 0.6, "plazo_km": 0.06, "radio_m": 450, "atrae": 0.4, "expropia": 0.35, "riesgo": 1, "ideal_m": [300, 800], "elevada": false, "bajo_tierra": false, "suaviza": 0.0015, "calles": [1.5, 1.0, 1.0, 1.1], "desvio": 2.0, "min_km": 2, "max_km_estacion": 1300,
+      "curva_m": [12, 30], "corta_m": 0, "cuesta_max": 0.1, "cap_hora": 9600, "kmh_ref": 22, "marcha": {"kmh": 50, "acel": 1.1, "parada_s": 20, "cruces_s": 45, "lateral": 1.2}}
+  },
+  "mejoras": {"minimo": 0.2, "muestra": 3, "corre_m": 500, "corre_prueba": 3},
+  "material": {
+    "nota": "Qué vehículo lleva cada tipo (FichaLinea › material). La Línea 7 es real: Alstom Metropolis AS-22-UTO, 5 coches, 102 m, sin conductor (comunicado de Alstom, enero de 2026). Las líneas 8 y 9 no tienen material definido en público. Todo lo demás es INVENTADO y va marcado. Medidas en metros.",
+    "puente_m": 60,
+    "reales": {
+      "L7": {"modelo": "Alstom Metropolis AS-22-UTO", "inventado": false, "coches": 5, "largo_coche_m": 20.4, "automatico": true},
+      "L8": {"modelo": "Como el de la Línea 7", "coches": 5, "largo_coche_m": 20.4, "automatico": true},
+      "L9": {"modelo": "Como el de la Línea 7", "coches": 5, "largo_coche_m": 20.4, "automatico": true}
+    },
+    "modos": {
+      "metro": {"vehiculo": "metro", "modelo": "Metro nuevo", "inventado": true, "coches": 6, "largo_coche_m": 20, "ancho_m": 2.8, "alto_m": 3.7},
+      "viaducto": {"vehiculo": "metro", "modelo": "Metro nuevo", "inventado": true, "coches": 6, "largo_coche_m": 20, "ancho_m": 2.8, "alto_m": 3.7},
+      "tranvia": {"vehiculo": "tranvia", "modelo": "Tranvía de piso bajo", "inventado": true, "coches": 4, "largo_coche_m": 10, "ancho_m": 2.65, "alto_m": 3.5},
+      "tren": {"vehiculo": "tren", "modelo": "Tren de cercanías eléctrico", "inventado": true, "coches": 8, "largo_coche_m": 22, "ancho_m": 2.9, "alto_m": 4.2},
+      "buses": {"vehiculo": "bus", "modelo": "Bus biarticulado eléctrico", "inventado": true, "coches": 3, "largo_coche_m": 8, "ancho_m": 2.55, "alto_m": 3.3}
+    }
+  },
+  "decisiones": {
+    "nota": "Cartas que se eligen al presentar una línea (dueño, 28-dic-2026: «falta tutorial, profundidad, que sea estilo cartas»). `cuando`: qué tiene que pasar en el trazado para que toque. La primera opción es la de siempre: vale lo que ya decía el análisis. Las demás multiplican (costo, plazo, cupo, viajes, aprobacion, expropia, bono) o suman (riesgo, capital, por_combinacion y por_casa en millones de dólares). `luego`: lo que se paga después. `ventaja`: qué gana la opción de siempre; `corto`: cómo se nombra en la carta final. TODO ILUSTRATIVO.",
+    "maximo": 3,
+    "lista": [
+      {"id": "casas", "cuando": "rechazo", "titulo": "Hay casas en el camino", "texto": "El trazado pide {n} expropiaciones y los vecinos ya se están juntando.", "opciones": [
+        {"id": "ley", "texto": "Pagar lo que fija la ley", "nota": "Rápido y barato, pero habrá protestas.", "ventaja": "Lo más barato"},
+        {"id": "justo", "texto": "Pagar mejor y buscarles casa en el barrio", "nota": "Se van conformes y sin protesta. Cuesta más.", "por_casa": 0.22, "expropia": 0.5, "aprobacion": 1.04, "corto": "Vecinos conformes"},
+        {"id": "rodear", "texto": "Correr la línea para salvar casas", "nota": "La línea se corre a la calle de al lado: salva casas, pero el viaje se alarga.", "expropia": 0.55, "costo": 1.03, "plazo": 1.08, "viajes": 0.93, "corto": "Trazado corrido"}
+      ]},
+      {"id": "alcalde", "cuando": "comuna", "titulo": "La alcaldía de {comuna} quiere una estación", "texto": "La línea cruza la comuna y no para en ella.", "opciones": [
+        {"id": "no", "texto": "Decirle que no", "nota": "La línea va más rápido, y la comuna se queda mirándola pasar.", "ventaja": "El viaje más rápido"},
+        {"id": "si", "texto": "Ponerle su estación", "nota": "Se agrega al trazado: más gente, más costo y una parada más.", "capital": -1, "agrega": true, "corto": "Estación para la alcaldía"},
+        {"id": "promesa", "texto": "Prometerle la próxima línea", "nota": "Te apoya hoy. Tienes {semanas} semanas para aprobar otra línea que pare en {comuna}; si no, la región te lo cobra.", "capital": -1, "luego": {"clave": "promesa", "semanas": 78, "aprobacion": -2.5}, "corto": "Promesa a la alcaldía"}
+      ]},
+      {"id": "combina", "cuando": "combinaciones", "modos": ["metro", "viaducto", "tren"], "titulo": "Cómo se cambia de línea", "texto": "Combina con {lineas}. ¿Cuánto camina la gente?", "opciones": [
+        {"id": "normal", "texto": "Escaleras y un pasillo", "nota": "Se camina unos cinco minutos entre andenes.", "ventaja": "Sin costo extra"},
+        {"id": "directa", "texto": "Andén frente a andén", "nota": "Se cambia en un minuto y la usa más gente.", "por_combinacion": 62, "plazo": 1.07, "bono": 2.4, "corto": "Andén frente a andén"},
+        {"id": "calle", "texto": "Salir a la calle y volver a entrar", "nota": "Barato, pero muchos prefieren seguir en micro.", "por_combinacion": -14, "bono": 0.3, "corto": "Combinación por la calle"}
+      ]},
+      {"id": "trenes", "cuando": "siempre", "titulo": "Qué vehículos compras", "texto": "Hay que encargarlos ya: tardan tanto como la obra.", "opciones": [
+        {"id": "nuevos", "texto": "Nuevos, de fábrica", "nota": "Llegan de fábrica y casi no fallan.", "ventaja": "Casi no fallan"},
+        {"id": "usados", "texto": "Usados, de otra ciudad", "nota": "Mucho más baratos. Caben menos, fallan más y la gente lo nota.", "costo": 0.92, "cupo": 0.8, "riesgo": 1, "aprobacion": 0.9, "corto": "Vehículos usados", "viajes": 0.95},
+        {"id": "autonomos", "modos": ["metro", "viaducto"], "texto": "Sin conductor", "nota": "Pasan más seguido. El sindicato se opone.", "costo": 1.06, "cupo": 1.25, "viajes": 1.05, "capital": 2, "corto": "Sin conductor"}
+      ]},
+      {"id": "andenes", "cuando": "siempre", "modos": ["metro", "viaducto", "tranvia", "tren"], "titulo": "Andenes para hoy o para mañana", "texto": "Una vez hechos, ya no se alargan.", "opciones": [
+        {"id": "largos", "texto": "Largos, para crecer", "nota": "Hoy sobran. Si algún día amplías la línea, los vas a agradecer.", "ventaja": "Se puede ampliar"},
+        {"id": "cortos", "texto": "Cortos, para lo de hoy", "nota": "Gastas menos hoy. Si amplías la línea, va a ir repleta.", "costo": 0.96, "plazo": 0.96, "cupo": 0.5, "corto": "Andenes cortos"}
+      ]},
+      {"id": "pago", "cuando": "cara", "titulo": "Quién paga la obra", "texto": "Son US$ {costo} millones.", "opciones": [
+        {"id": "caja", "texto": "El Estado, con su caja", "nota": "Duele hoy y no debes nada mañana.", "ventaja": "Sin deuda"},
+        {"id": "concesion", "texto": "Una concesión", "nota": "Pagas la mitad hoy. El resto va en {cuotas} cuotas, una cada tres meses, con {recargo} % de recargo.", "caja": 0.5, "viajes": 0.94, "aprobacion": 0.88, "luego": {"clave": "cuota", "cada": 13, "veces": 12, "recargo": 1.35}, "corto": "Concesión"}
+      ]}
+    ]
+  },
+  "textos": {"linea": "Línea {id}", "ampliacion": "{linea} · Ampliación"},
+  "ritmos": [
+    {"id": "normal", "nombre": "Ritmo normal", "costo": 1.0, "plazo": 1.0, "riesgo": 0},
+    {"id": "rapido", "nombre": "Ritmo rápido", "costo": 1.25, "plazo": 0.72, "riesgo": 2}
+  ],
+  "rechazo": {"medio": 120, "alto": 200, "capital": {"Bajo": 1, "Medio": 3, "Alto": 6}, "riesgo_por_expropiacion": 0.015, "tope_riesgo": 12},
+  "modo_fuera_del_plano": {"prop_tren_valparaiso": {"A": "tren", "B": "tren", "C": "buses", "M": "tren"}},
+  "modo_de_propuesta": {
+    "prop_metro_suroriente": {"A": "metro", "B": "viaducto", "C": "metro", "M": "metro"},
+    "prop_metro_norte": {"A": "metro", "B": "viaducto", "C": "metro", "M": "metro"},
+    "prop_buses_maipu": {"A": "buses", "B": "buses", "C": "buses", "M": "buses"},
+    "prop_tranvia_oriente": {"A": "tranvia", "B": "tranvia", "C": "tranvia", "M": "tranvia"}
+  },
+  "guia": {"lugares": [
+    [[0.3529, 0.5304], [0.3792, 0.4659], [0.4054, 0.3834]],
+    [[0.2283, 0.7179], [0.1923, 0.6544], [0.152, 0.6118]],
+    [[0.8203, 0.2692], [0.8576, 0.2169], [0.9107, 0.1468]],
+    [[0.8469, 0.7106], [0.8213, 0.6501], [0.7842, 0.5698]]
+  ]},
+  "obras": {"sin_recargo": 2, "costo_extra": 0.08, "plazo_extra": 0.12, "cuenta_musd": 500},
+  "aprobacion": {"tope": 15.0, "viajes_escala": 110000, "por_linea_previa": 0.9, "piso": 0.5},
+  "veredicto": {"usd_viaje_bueno": 11000, "usd_viaje_malo": 30000, "superpuesta": 0.35, "nota_max": 7.0, "nota_min": 1.0, "baja_costo": 3.5, "baja_superpuesta": 3.0,
+    "baja_vuelta": 1.5,
+    "nueva_min": 0.35, "nota_cerro": 2.5, "baja_sin_combinacion": 0.7, "baja_cruce": 0.25, "tope_cruce": 0.75, "baja_curva": 0.25, "tope_curva": 0.75, "baja_distancia": 0.4, "baja_rechazo": {"Bajo": 0.0, "Medio": 0.3, "Alto": 0.8}, "nota_buena": 5.0, "aviso_costo": 1.2, "paso_nota": 0.1},
+  "reto": {"nota": "Reto semanal de transporte (Mario, 29-dic-2026, n.º 41 de la semana; idea 7 de ideas-de-otros-juegos-2.md: «une dos comunas con un presupuesto fijo»). La pareja de comunas, el presupuesto y los tipos permitidos salen de la semana ISO, iguales para todos. Gana la línea que mueve más viajes al día sin pasarse. Presupuesto = distancia entre los centros de las dos comunas × rodeo × musd_km. La meta es lo que mueve la mejor línea simple entre los dos centros (recta o en arco, con cualquiera de los tipos permitidos que alcance); `estrellas`, cuántas veces esa meta hay que mover para cada una. Cifras del juego.",
+    "hab_min": 60000, "dist_m": [7000, 14000], "rodeo": 1.25, "salto": 7919, "redondeo": 10, "estrellas": [0.0, 1.0, 1.15], "paso_simple_m": {"metro": 1100, "viaducto": 1100, "tranvia": 750, "tren": 1700, "buses": 550}, "simple_estaciones": [1.25, 1.0, 0.8, 0.6], "arcos": [-0.2, -0.1, 0, 0.1, 0.2],
+    "reglas": [
+      {"id": "libre", "nombre": "Con el tipo de línea que quieras", "modos": ["metro", "viaducto", "tranvia", "tren", "buses"], "musd_km": 95},
+      {"id": "calle", "nombre": "Solo por la calle: tranvía o buses", "modos": ["tranvia", "buses"], "musd_km": 30},
+      {"id": "sin_tunel", "nombre": "Sin túneles", "modos": ["viaducto", "tranvia", "tren", "buses"], "musd_km": 55}
+    ]},
+  "referencias": [
+    {"id": "L7", "modo": "metro", "nombre": "Línea 7", "musd": 2528, "km": 26, "estaciones": 19, "fuente": "fuentes.json#l7_inversion_2022"},
+    {"id": "L9", "modo": "metro", "nombre": "Línea 9", "musd": 2733, "km": 27, "estaciones": 19, "fuente": "fuentes.json#metro_plan_9300_2025"},
+    {"id": "melipilla", "modo": "tren", "nombre": "Tren Alameda–Melipilla", "musd": 1900, "km": 61, "estaciones": 11, "fuente": "fuentes.json#tren_melipilla_2025"},
+    {"id": "tranvia_lc", "modo": "tranvia", "nombre": "Tranvía de Las Condes (proyecto de 2018)", "musd": 250, "km": 8.8, "estaciones": 11, "construida": false, "fuente": "fuentes.json#tranvia_las_condes_2018"},
+    {"id": "corredor", "modo": "buses", "nombre": "Corredores de buses de Santiago", "musd": 8.8, "km": 1, "estaciones": 0, "fuente": "fuentes.json#corredores_costo_2017"}
+  ]
+}

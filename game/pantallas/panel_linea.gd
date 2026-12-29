@@ -181,7 +181,7 @@ static func marcas(motor: MotorTurno, ln: Dictionary) -> Dictionary:
 	## Lo que cada estación conservó de los imprevistos de su obra: {nombre: texto traducido}.
 	var res := {}
 	for x in motor.mod.imprevistos.de_linea(String(ln["id"]))["marcas"]:
-		res[RedCrecimiento.estacion(String((ln["nombres_estaciones"] as Array)[int(x["est"])]))] = Idioma.t(String(x["texto"]))
+		res[RedCrecimiento.estacion(ImprevistosObra.nombre_estacion(ln, int(x["est"])))] = Idioma.t(String(x["texto"]))
 	return res
 
 
