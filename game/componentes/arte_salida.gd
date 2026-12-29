@@ -28,8 +28,9 @@ static func dibujar(c: Control, t: float, motivo: String, tono: Color, vehiculo:
 		c.draw_circle(Vector2(s.x - 10.0, 11), 6.0, Tema.OCEANO)
 	match motivo:
 		"buses":
+			var vuelta := maxf(138.0, s.x + 42.0)  # en una carta ancha no desaparecen a la mitad
 			for k in range(3):
-				EscenaLinea.coche(c, Rect2(fposmod(float(k) * 46.0 + t * 9.0, 138.0) - 40.0, y - 21.0, 38, 22), Tema.ORO, 0.7, true, true, true)
+				EscenaLinea.coche(c, Rect2(fposmod(float(k) * vuelta / 3.0 + t * 9.0, vuelta) - 40.0, y - 21.0, 38, 22), Tema.ORO, 0.7, true, true, true)
 		"reserva":
 			EscenaLinea.coche(c, Rect2(m - 44.0, y - 24.0, 36, 25), tono, 0.8, true, true, bus)
 			EscenaLinea.coche(c, Rect2(m + 2.0, y - 24.0, 36, 25), tono, 0.0, true, true, bus)

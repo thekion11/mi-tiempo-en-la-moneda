@@ -116,7 +116,7 @@ static func dibujar(c: Control, t: float, motivo: String, tono: Color, vehiculo:
 		"martillo":  # el mazo del tribunal, en alto sobre su base
 			c.draw_rect(Rect2(0, y - 6.0, s.x, 18), Color("#7A4B2F"))
 			c.draw_rect(Rect2(m - 32.0, y - 14.0, 38, 8), Tema.ORO)
-			c.draw_set_transform(Vector2(m + 40.0, y - 14.0), 0.5 + 0.1 * sin(t * 1.5))
+			c.draw_set_transform(Vector2(m + 40.0, y - 14.0), 0.34 + 0.08 * sin(t * 1.5))
 			c.draw_rect(Rect2(-54.0, -3.5, 54, 7), Color("#C4706A"))
 			c.draw_rect(Rect2(-68.0, -15.0, 22, 30), Color("#C2553D"))
 			for yy in [-15.0, 10.0]:
@@ -163,14 +163,14 @@ static func dibujar(c: Control, t: float, motivo: String, tono: Color, vehiculo:
 				c.draw_rect(Rect2(m - 42.0 + 12.0 * float(k), y - 24.0, 10, 22), Tema.ORO if k % 2 == 0 else papel)
 			c.draw_line(Vector2(m - 44.0, y - 14.0), Vector2(m - 6.0, y - 14.0), oscuro, 2.0)
 		"plaza":
-			c.draw_rect(Rect2(0, 10, s.x, 9), gris)
-			EscenaLinea.coche(c, Rect2(m - 20.0 + 10.0 * sin(t * 0.5), -6, 36, 16), tono, 0.6, true, true, vehiculo == "bus")
+			c.draw_rect(Rect2(0, 19, s.x, 6), gris)
+			EscenaLinea.coche(c, Rect2(m - 20.0 + 10.0 * sin(t * 0.5), 3, 36, 16), tono, 0.6, true, true, vehiculo == "bus")
 			for x in [-34.0, 34.0]:
-				c.draw_rect(Rect2(m + float(x) - 4.0, 19, 8, y - 19.0), gris)
+				c.draw_rect(Rect2(m + float(x) - 4.0, 25, 8, y - 25.0), gris)
 			c.draw_rect(Rect2(m - 14.0, y - 10.0, 24, 3), Color("#7A4B2F"))
-			c.draw_rect(Rect2(m + 16.0, y - 30.0, 2, 30), oscuro)
-			c.draw_circle(Vector2(m + 17.0, y - 32.0), 9.0, Color(1, 0.89, 0.6, 0.5))
-			c.draw_circle(Vector2(m + 17.0, y - 32.0), 4.0, Color("#FFE39A"))
+			c.draw_rect(Rect2(m + 16.0, y - 21.0, 2, 21), oscuro)
+			c.draw_circle(Vector2(m + 17.0, y - 23.0), 9.0, Color(1, 0.89, 0.6, 0.5))
+			c.draw_circle(Vector2(m + 17.0, y - 23.0), 4.0, Color("#FFE39A"))
 			EscenaLinea.persona(c, Vector2(m - 2.0, y), 4, 1.2)
 		"aljibe":
 			c.draw_style_box(CajasCompartidas.caja(AZUL, 10), Rect2(m - 40.0, y - 32.0, 50, 25))

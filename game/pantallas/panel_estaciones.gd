@@ -169,7 +169,7 @@ func _mesa() -> Control:
 		mano.add_theme_constant_override("h_separation", 6)
 		mano.add_theme_constant_override("v_separation", 6)
 		for id: String in ops:
-			var c := CartaMano.crear("Op_%s_%s" % [parte, id], _dice(parte, id, "nombre"), _dibujo(parte, id), 46.0 if parte == "m" else 56.0, 1 if parte == "m" else (2 if ops.size() > 1 else 4))
+			var c := CartaMano.crear("Op_%s_%s" % [parte, id], _dice(parte, id, "nombre"), _pintar.bind(parte, id), 46.0 if parte == "m" else 60.0, 1 if parte == "m" else (2 if ops.size() > 1 else 4))
 			c.custom_minimum_size.x = 74.0
 			c.tocada.connect(func() -> void:
 				_parte = parte
@@ -178,7 +178,8 @@ func _mesa() -> Control:
 				else:
 					_prueba[parte] = id
 				_refrescar()
-				c.levantar())
+				c.levantar()
+				_mostrar(c))
 			_cartas[parte + "_" + id] = c
 			mano.add_child(c)
 		_manos[parte] = mano
@@ -200,16 +201,24 @@ func _mesa() -> Control:
 	return mesa
 
 
-func _dibujo(parte: String, id: String) -> Callable:
-	match parte:
-		"m":
-			return func(c: Control, _t: float) -> void: EscenaEstacion.mural(c, Rect2(Vector2.ZERO, c.size), id)
-		"c":
-			return func(c: Control, _t: float) -> void:
-				CartaServicio.fondo(c, false, Color("#C9C4B8"))
-				EscenaEstacion.local(c, Vector2(c.size.x * 0.5, c.size.y - 6.0), id)
-	return func(c: Control, t: float) -> void:
-		CartaServicio.fondo(c, false, Color("#C9C4B8"))
+func _mostrar(c: CartaMano) -> void:
+	## En un teléfono bajo, la carta tocada y lo que dice quedan a la vista.
+	await get_tree().process_frame
+	if is_instance_valid(c) and is_inside_tree() and _dice_mas.get_child_count() > 0:
+		var hoja := _dice_mas.get_parent().get_parent().get_parent() as ScrollContainer
+		hoja.ensure_control_visible(c)
+		hoja.ensure_control_visible(_dice_mas.get_child(0))
+
+
+func _pintar(c: Control, t: float, parte: String, id: String) -> void:
+	## El dibujo de una carta.
+	if parte == "m":
+		EscenaEstacion.mural(c, Rect2(Vector2.ZERO, c.size), id)
+		return
+	CartaServicio.fondo(c, false, Color("#C9C4B8"))
+	if parte == "c":
+		EscenaEstacion.local(c, Vector2(c.size.x * 0.5, c.size.y - 6.0), id)
+	else:
 		EscenaEstacion.acceso(c, Vector2(c.size.x * 0.5, c.size.y - 8.0), _calle, t)
 
 
@@ -232,6 +241,7 @@ func _refrescar(entra: bool = false) -> void:
 	var e := motor.mod.estaciones.de_estacion(String(ln["id"]), _i)
 	_titulo.text = String(e["nombre"])
 	_sub.text = (Idioma.t("Ya funciona.") if bool(e["abierta"]) else Idioma.t("En obras: lo que elijas estará listo el día que abra.")) \
+			+ " " + Idioma.t("Tiene %d de 3: mural, locales y acceso.") % motor.mod.estaciones.elegido(String(ln["id"]), _i).size() \
 			+ (" " + Idioma.t(String(e["marca_texto"])) + "." if String(e["marca_texto"]) != "" else "")
 	e["mural"] = String(_prueba.get("m", e["mural"]))
 	e["comercio"] = String(_prueba.get("c", e["comercio"]))
@@ -261,18 +271,22 @@ func _refrescar(entra: bool = false) -> void:
 		b.accessibility_name = ". ".join(PackedStringArray(dice))
 		b.modulate = Color.WHITE if parte == _parte else Color(1, 1, 1, 0.62)
 		for id: String in motor.mod.estaciones.cfg()["partes"][parte]["opciones"]:
-			(_cartas[parte + "_" + id] as CartaMano).poner(_fichas(parte, id, puesto == id), mira == id)
+			(_cartas[parte + "_" + id] as CartaMano).poner(_fichas(parte, id, puesto == id), mira == id, puesto != id and not bool(_prever(parte, id)["puede"]))
 		if parte == _parte:
 			_explicar(parte, mira, puesto)
+
+
+func _prever(parte: String, id: String) -> Dictionary:
+	return motor.mod.estaciones.prever("%s:%d" % [ln["id"], _i], "%s:%s" % [parte, id])
 
 
 func _fichas(parte: String, id: String, puesta: bool) -> Array:
 	## Lo que cuesta y lo que da en esta estación, en corto.
 	if puesta:
 		return [[Idioma.t("Ya está"), 0]]
-	var p := motor.mod.estaciones.prever("%s:%d" % [ln["id"], _i], "%s:%s" % [parte, id])
+	var p := _prever(parte, id)
 	var op := motor.mod.estaciones.opcion(parte, id)
-	var f := [[Idioma.t("Caja −%s") % Tema.dec(-float(p["caja"]), 2), -1]]
+	var f := [PanelRespuesta.falta_caja(p, motor) if String(p["razon"]) == "fiscal_insuficiente" else [Idioma.t("Caja −%s") % Tema.dec(-float(p["caja"]), 2), -1]]
 	var ap := float(p["ap"]) - float(p["pierde"])
 	if absf(ap) >= 0.005:
 		f.append([Idioma.t("Aprob. %s") % Tema.dec_signo(ap, 2), int(signf(ap))])
@@ -298,6 +312,9 @@ func _explicar(parte: String, mira: String, puesto: String) -> void:
 	_caja_hoy = Tema.etiqueta(Idioma.t("Tienes %s de caja.") % Tema.dec(motor.estado.ind("fiscal"), 2), 11, Tema.TEXTO_SUAVE)
 	_caja_hoy.name = "CajaHoy"
 	_botones.add_child(_caja_hoy)
+	var fila := GridContainer.new()
+	fila.columns = 2 if Tema.pantalla_baja() else 1  # en un teléfono bajo, los dos botones en una fila
+	_botones.add_child(fila)
 	_dice_mas.add_child(Tema.etiqueta(_dice(parte, mira, "detalle"), 13, Tema.TEXTO))
 	if mira == puesto:
 		_dice_mas.add_child(Tema.etiqueta("Ya está en esta estación.", 12, Tema.ORO, false, 600))
@@ -331,10 +348,15 @@ func _poner(parte: String, id: String, todas: bool = false) -> void:
 		_refrescar()
 		if teclado:  # el foco no se pierde con el botón
 			(_cartas[parte + "_" + id] as CartaMano)._boton.grab_focus())
-	_botones.add_child(b)
+	b.accessibility_name = b.text
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if Tema.pantalla_baja():
+		b.text = (Idioma.t("Las %d que faltan · %s") % [n, costo] if n > 1 else Idioma.t("La que falta · %s") % costo) if todas else Idioma.t("Aquí · %s") % costo
+	var fila := _botones.get_child(1)
+	fila.add_child(b)
 	var nota: Array[String] = []
-	if not bool(p["puede"]):
-		_caja_hoy.text = (Razones.texto({"razon": p["razon"]}) + " " + Idioma.t("Tienes %s de caja.") % Tema.dec(motor.estado.ind("fiscal"), 2)) if not todas else _caja_hoy.text
+	if not bool(p["puede"]) and (not todas or fila.get_child_count() == 1):
+		_caja_hoy.text = Idioma.t("No alcanza la caja: tienes %s.") % Tema.dec(motor.estado.ind("fiscal"), 2) if String(p["razon"]) == "fiscal_insuficiente" else Idioma.t(Razones.texto({"razon": p["razon"]}))
 		_caja_hoy.add_theme_color_override("font_color", Tema.ORO)
 	var barrio := ImprevistosObra.region_barrio(motor, String(ln["prop"]))
 	if float(p["ap"]) >= 0.005:
@@ -421,6 +443,7 @@ func _decir_prueba() -> void:
 		var dice: Array[String] = [String((ln["nombres_estaciones"] as Array)[i])]
 		if i == _i:
 			dice.append(Idioma.t("Elegida"))
+		dice.append(Idioma.t("Ya funciona." if bool(motor.mod.estaciones.de_estacion(String(ln["id"]), i)["abierta"]) else "En obras").trim_suffix("."))
 		for parte: String in PARTES:
 			if x.has(parte):
 				dice.append(_dice(parte, String(x[parte]), "nombre"))

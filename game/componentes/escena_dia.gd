@@ -130,7 +130,7 @@ func _que_pasa(w: float, suelo: float) -> void:
 			draw_colored_polygon(PackedVector2Array([p + Vector2(-14, 0), p + Vector2(-9, -15), p + Vector2(-4, 0)]), Color("#F2994A"))
 		"paro_personal":
 			for k in range(3):
-				var p := Vector2(w * (0.68 + 0.1 * float(k)), suelo - 14.0)
+				var p := Vector2(w * (0.68 + 0.1 * float(k)), maxf(suelo - 14.0, 45.0))  # el cartel entero, también en una escena baja
 				draw_line(p, p + Vector2(0, -26), Color("#6B4F3A"), 2.0)
 				draw_rect(Rect2(p + Vector2(-13, -42), Vector2(26, 17)), Color("#FAF7ED"))
 				draw_line(p + Vector2(-8, -36), p + Vector2(8, -36), Color("#4A5058"), 2.0)
