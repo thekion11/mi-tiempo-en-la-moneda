@@ -285,13 +285,18 @@ static func _decisiones(motor: MotorTurno, e: Dictionary, cuerpo: VBoxContainer,
 	var a: Dictionary = motor.catalogo_leyes["empresas_estado"]["acciones"]
 	var reg := not (e.get("regiones", []) as Array).is_empty()
 	var caja := func(acc: String) -> Array: return [Idioma.t("Caja %s") % PantallaEmpresas.usd(motor, -me.costo(acc, id)).get_slice(" · ", 1), false]
+	var rinde := func(acc: String) -> Array:  # en plata y en cuánto se paga: «+40 %» de una empresa chica es casi nada
+		var r := me.rinde(acc, id)
+		if float(r["anios"]) > float(a["anios_max"]):
+			return [Idioma.t("Casi no rinde: no se paga en %d años") % int(a["anios_max"]), false]
+		return [Idioma.t("%s al año · se paga en %s") % [PantallaEmpresas.usd(motor, float(r["anual"])).get_slice(" · ", 1), Tema.cuantos(maxi(1, ceili(float(r["anios"]))), "año", "años")], float(r["anios"]) <= float(a["anios_bueno"])]
 	var pct := func(x: float) -> String: return "%s%d %%" % ["+" if x >= 0.0 else "−", roundi(absf(x) * 100.0)]
 	cuerpo.add_child(_seccion(Idioma.t("Plan de inversión · una decisión por semana")))
 	if int(s["ult"]) == motor.estado.turno_actual:
 		cuerpo.add_child(Tema.etiqueta(Idioma.t("Ya decidiste sobre esta empresa esta semana: lo próximo, la semana que viene."), 11, Tema.TEXTO_SUAVE))
 	cuerpo.add_child(_plan(motor, e, velo, "potenciar", "", Idioma.t("Aporte de capital"), Idioma.t("El Fisco le pone plata para que produzca más."),
-			[caja.call("potenciar"), [Idioma.t("Resultado %s") % pct.call(float(a["potenciar"]["capacidad"])), true]]))
-	var exp: Array = [caja.call("expandir"), [Idioma.t("Resultado %s") % pct.call(float(a["expandir"]["capacidad"])), true], [Idioma.t("Aprobación +%s") % Tema.dec(float(a["expandir"]["aprobacion"]), 1), true]]
+			[caja.call("potenciar"), rinde.call("potenciar")]))
+	var exp: Array = [caja.call("expandir"), rinde.call("expandir"), [Idioma.t("Aprobación +%s") % Tema.dec(float(a["expandir"]["aprobacion"]), 1), true]]
 	if reg:
 		exp.append([Idioma.t("Empleo en sus regiones +"), true])
 	cuerpo.add_child(_plan(motor, e, velo, "expandir", "", Idioma.t("Expansión"), Idioma.t("Nuevas faenas, sucursales o servicios. Cada una cuesta más que la anterior (van %d).") % int(s["exp"]), exp))
@@ -299,7 +304,7 @@ static func _decisiones(motor: MotorTurno, e: Dictionary, cuerpo: VBoxContainer,
 	if int(s["mod_lista"]) >= 0:
 		mod_txt = Idioma.t("Modernización en marcha: lista en la semana %d.") % int(s["mod_lista"])
 	cuerpo.add_child(_plan(motor, e, velo, "modernizar", "", Idioma.t("Modernización"), mod_txt,
-			[caja.call("modernizar"), [Idioma.t("Resultado %s al terminar") % pct.call(float(a["modernizar"]["capacidad"])), true]]))
+			[caja.call("modernizar"), rinde.call("modernizar")]))
 	cuerpo.add_child(_seccion(Idioma.t("Utilidades: ¿cuánto se lleva el Fisco?")))
 	var ret := FilasUI.col(4)
 	ret.add_child(Tema.etiqueta(Idioma.t("Retirar más da caja hoy y le quita inversión a la empresa (rinde menos cada periodo); dejar más la capitaliza."), 11, Tema.TEXTO_SUAVE))

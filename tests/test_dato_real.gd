@@ -55,6 +55,17 @@ func _correr() -> void:
 	var notas := f.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.has_meta("nota_legal") and l.text == "Cifras ilustrativas")
 	_check(notas.size() == 1, "la ficha rotula las cifras como nota al pie")
 	f.queue_free()
+	# en una época, un dato posterior al gobierno no se muestra: la carta entra en 1990, su ley no (dato_desde)
+	var vieja: Dictionary = por_id["seg_inteligencia"]
+	_check(int(vieja.get("dato_desde", 0)) > 1990 and FichaCarta.dato_real(vieja, 1990) == "" and FichaCarta.dato_real(vieja, 2026) != "", "el dato posterior calla en 1990 y sale hoy")
+	for par in [["1990-03-11", false], ["2026-03-11", true]]:
+		var l: Dictionary = (datos["leyes"] as Dictionary).duplicate()
+		l["calendario"] = (l["calendario"] as Dictionary).merged({"fecha_inicio_mandato": par[0]}, true)
+		var fe := FichaAmpliada.crear(vieja, 3, l)
+		root.add_child(fe)
+		await process_frame
+		_check((fe.find_child("DatoReal", true, false) != null) == bool(par[1]), "la ficha en %s: dato %s" % [par[0], "visible" if par[1] else "oculto"])
+		fe.queue_free()
 	if _fallos == 0:
 		print("DATO REAL OK (%d comprobaciones, %d cartas diseñadas con dato real)" % [_n, con_dato])
 	quit(1 if _fallos > 0 else 0)

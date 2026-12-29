@@ -93,7 +93,8 @@
     "evt_cad_inc_volver",
     "evt_cad_inc_culpa",
     "evt_cad_inc_verano",
-    "evt_cad_inc_repite"
+    "evt_cad_inc_repite",
+    "evt_cad_inc_libre"
    ]
   },
   "ciberataque": {
@@ -339,7 +340,7 @@
    "evento": "evt_cri_incendio",
    "opcion": 0,
    "cadena": {
-    "evento": "evt_cad_inc_volver",
+    "evento": "evt_cad_inc_culpa",
     "semanas": 5
    }
   },
@@ -347,7 +348,7 @@
    "evento": "evt_cri_incendio",
    "opcion": 1,
    "cadena": {
-    "evento": "evt_cad_inc_volver",
+    "evento": "evt_cad_inc_culpa",
     "semanas": 5
    }
   },

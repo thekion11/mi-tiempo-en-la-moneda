@@ -116,13 +116,16 @@ static func _abrir(m: MotorTurno, nom: Nombramientos, ev: Dictionary, region: St
 	var panel := bool(ev.get("en_panel", false))  # ritmo: se responde en la pestaña de instituciones y llega solo un aviso breve
 	var plazo := int(cfg(m)["plazo_panel_semanas" if panel else "plazo_semanas"])
 	nue["pend"] = {"id": id, "tipo": tipo, "vence": sem + plazo, "region": region, "carta": carta}
+	if ev.has("nombres"):
+		nue["ternas"] = int(nue.get("ternas", -1)) + 1
+		nue["pend"]["k"] = nue["ternas"]
 	if ReglasGuardado.rige(m.estado, ReglasGuardado.TRANSPORTE):
 		nue["pend"]["ciclo"] = m.estado.ciclo
 	if obra != "":
 		nue["pend"]["obra"] = obra
 	var e := _armar(m, nue["pend"])
 	if panel:
-		nom.aviso_texto(tipo, String(e["titulo"]), Nombramientos.texto_de(String(cfg(m)["aviso_panel_texto"]), {"semanas": str(plazo)}))
+		nom.aviso_texto(tipo, String(e["titulo"]), Nombramientos.texto_de(String(cfg(m)["aviso_panel_texto"]), {"semanas": str(plazo + 1)}))
 	else:
 		nom.encolar(e)
 	m.estado.registrar_accion("institucion", {"tipo": tipo, "fase": "abre", "region": region}, true)
@@ -133,18 +136,55 @@ static func _armar(m: MotorTurno, p: Dictionary) -> Dictionary:
 	var ev := evento_def(m, String(p["tipo"]))
 	var region := String(p["region"])
 	var carta := String(p["carta"])
+	var ns := ternados(m, ev, int(p.get("k", 0)))
 	var vals := {"region": Bancadas.nombre_region(m, region) if region != "" else "", "obra": String(m._cartas_por_id.get(carta, _NADA).get("titulo", carta))}
 	if p.has("obra"):
 		vals["obra"] = String(_obra(m, String(p["obra"])).get("nombre", ""))
 	var ops: Array = []
 	for i in range((ev["opciones"] as Array).size()):
 		var o := _opcion(m, ev, i)
-		ops.append({"texto": String(o["texto"]), "efectos": (o["efectos"] as Array).duplicate(true)})
+		ops.append({"texto": Nombramientos.texto_de(String(o["texto"]), {"nombre": ns[i]}) if not ns.is_empty() else String(o["texto"]), "efectos": (o["efectos"] as Array).duplicate(true)})
 	var e := {"id": String(p["id"]), "titulo": Nombramientos.texto_de(String(ev["titulo"]), vals), "descripcion": Nombramientos.texto_de(String(ev["texto"]), vals),
 		"hora": "12:00", "votacion": null, "efectos": [], "menor": false, "opciones": ops, "vence": int(p["vence"])}
 	if region != "":
 		e["region"] = region
 	return e
+
+
+static func ternados(m: MotorTurno, ev: Dictionary, k: int) -> Array[String]:
+	## Los tres nombres de la terna número `k` de la carrera ([] si el evento no lleva nombres): ternas seguidas toman tríos seguidos de la
+	## lista, así que nadie se repite en tres gobiernos.
+	var res: Array[String] = []
+	var ns: Array = ev.get("nombres", _VACIA)
+	if ns.is_empty():
+		return res
+	var trio := posmod(Huella.fnv32("%d:ternados" % m.estado.semilla), ns.size()) + k * 3
+	for i in range(3):
+		res.append(String(ns[(trio + i) % ns.size()]))
+	return res
+
+
+static func jueces(nom: Nombramientos) -> Array:
+	## A quiénes nombraste en las Cortes de Apelaciones: [{id, k (número de terna), region, op, sem (de su fallo), bien (si ya falló)}].
+	return nom.leer().get("nue", _NADA).get("jueces", _VACIA)
+
+
+static func fallos(m: MotorTurno, nom: Nombramientos, sem: int) -> void:
+	## Los fallos de esta semana: según a quién elegiste, salen bien o mal, y se sienten sobre todo en su región.
+	for j in jueces(nom):
+		if j.has("bien") or sem < int(j["sem"]):
+			continue
+		var ev := evento_def(m, "terna_apelaciones")
+		var f: Dictionary = ev["fallos"][int(j["op"])]
+		j["bien"] = nom.azar("fallo:" + String(j["id"])) < float(f["prob_bien"])
+		var r: Dictionary = f["bien" if bool(j["bien"]) else "mal"]
+		m.fx.causa_en_curso = String(r["titulo"])
+		for x in r["efectos"]:
+			m.fx.aplicar_efecto(x, 1.0, String(j["region"]) if String(x.get("alcance", "")) == "regional" else "")
+		m.fx.causa_en_curso = ""
+		var vals := {"nombre": ternados(m, ev, int(j["k"]))[int(j["op"])], "region": Bancadas.nombre_region(m, String(j["region"]))}
+		nom.aviso_texto("fallo", Nombramientos.texto_de(String(r["titulo"]), vals), Nombramientos.texto_de(String(r["texto"]), vals))
+		m.estado.registrar_accion("institucion", {"tipo": "fallo_apelaciones", "region": String(j["region"]), "bien": j["bien"]}, true)
 
 
 static func _opcion(m: MotorTurno, ev: Dictionary, idx: int) -> Dictionary:
@@ -177,6 +217,7 @@ static func _fallos(m: MotorTurno, nom: Nombramientos, sem: int) -> void:
 		var c: Dictionary = evento_def(m, "reclamo_ambiental")["opciones"][0]["fallo"]
 		var r: Dictionary = c["rechaza" if nom.azar("fallo:%s" % String(o["id"])) < float(c["prob_rechaza"]) else "acoge"]
 		o["dias_totales"] = int(o["dias_totales"]) + int(r.get("obra_dias", 0))
+		o["fase"] = MotorObras.fase_de(o)
 		for x in r["efectos"]:
 			m.fx.aplicar_efecto((x as Dictionary).duplicate(), 1.0, String(f["region"]))
 		nom.aviso_texto("fallo_ambiental_%s" % String(o["id"]), String(r["titulo"]), Nombramientos.texto_de(String(r["texto"]), {"obra": String(o["nombre"])}))
@@ -224,11 +265,15 @@ static func decidir(m: MotorTurno, nom: Nombramientos, idx: int) -> Dictionary:
 		for o in m.estado.obras_en_curso:
 			if (String(o["id"]) == String(p["obra"])) if p.has("obra") else String(o["carta_id"]) == String(p["carta"]):
 				o["dias_totales"] = int(o["dias_totales"]) + int(op.get("obra_dias", 0))  # esperar el fallo atrasa la obra
+				o["fase"] = MotorObras.fase_de(o)
 				if op.has("obra_escala"):  # cambiar el proyecto: rinde menos al terminar
 					for f in o["efectos_final"]:
 						f["delta"] = float(f["delta"]) * float(op["obra_escala"])
 				if op.has("fallo"):
 					(nue.get_or_add("fallos", []) as Array).append({"obra": String(o["id"]), "sem": m.eventos.semana_abs() + int(op["fallo"]["semanas"]), "region": String(p["region"]), "ciclo": m.estado.ciclo})
 	m.estado.registrar_accion("institucion", {"tipo": String(p["tipo"]), "fase": "decide", "opcion": idx}, true)
+	var ev := evento_def(m, String(p["tipo"]))
+	if ev.has("fallos"):  # quien nombraste queda en su Corte y, unas semanas después, se ve cómo falla
+		(nue.get_or_add("jueces", []) as Array).append({"id": String(p["id"]), "k": int(p.get("k", 0)), "region": String(p["region"]), "op": idx, "sem": m.eventos.semana_abs() + int(ev["fallo_semanas"])})
 	nue.erase("pend")
 	return {"ok": true, "renuncia": {}, "efectos": ef, "salio_mal": false, "efectos_riesgo": [], "futuro": 0, "congreso": false, "rapida": []}

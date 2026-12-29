@@ -28,6 +28,9 @@
     },
     "abre_propuesta_comite": null,
     "fuente": "fuentes.json#minvu_2026",
+    "dato_real": "El Minvu calculó que en 2024 faltaban 491.804 viviendas en el país, con datos del Censo de ese año.",
+    "dato_fuente": "fuentes.json#minvu_deficit_censo_2024",
+    "dato_desde": 2024,
     "cifras_ilustrativas": true
   },
   {
@@ -60,6 +63,9 @@
     },
     "abre_propuesta_comite": "prop_metro_suroriente",
     "fuente": "fuentes.json#dipres_2026",
+    "dato_real": "La Línea 4 del Metro, que une Puente Alto con Providencia, abrió su primer tramo en noviembre de 2005 y se completó en marzo de 2006.",
+    "dato_fuente": "fuentes.json#metro_historia",
+    "dato_desde": 2006,
     "cifras_ilustrativas": true
   },
   {
@@ -85,6 +91,9 @@
     "corrector": null,
     "abre_propuesta_comite": null,
     "fuente": "fuentes.json#cpr_chile_2026",
+    "dato_real": "La Ley 20.936 (2016) fijó un nuevo sistema de transmisión eléctrica y creó un coordinador independiente del Sistema Eléctrico Nacional.",
+    "dato_fuente": "fuentes.json#ley_20936_transmision",
+    "dato_desde": 2016,
     "cifras_ilustrativas": true
   },
   {
@@ -223,6 +232,8 @@
     "corrector": null,
     "abre_propuesta_comite": null,
     "fuente": "fuentes.json#ficticio_2026",
+    "dato_real": "La Junaeb, a cargo del Programa de Alimentación Escolar, fue creada por la Ley 15.720 en octubre de 1964.",
+    "dato_fuente": "fuentes.json#junaeb_pae_2017",
     "cifras_ilustrativas": true
   },
   {
@@ -281,6 +292,9 @@
     "corrector": null,
     "abre_propuesta_comite": null,
     "fuente": "fuentes.json#ficticio_2026",
+    "dato_real": "La Ley 21.427 (2022) obliga a Carabineros y a la PDI a tener un Plan Estratégico de Desarrollo Policial.",
+    "dato_fuente": "fuentes.json#ley_21427_policias",
+    "dato_desde": 2022,
     "cifras_ilustrativas": true
   },
   {
@@ -313,6 +327,8 @@
     },
     "abre_propuesta_comite": "prop_tren_valparaiso",
     "fuente": "fuentes.json#dipres_2026",
+    "dato_real": "El ferrocarril entre Valparaíso y Santiago se inauguró el 14 de septiembre de 1863, con 187 kilómetros de vía.",
+    "dato_fuente": "fuentes.json#mch_ferrocarril_valparaiso_santiago",
     "cifras_ilustrativas": true
   },
   {
@@ -607,6 +623,9 @@
     },
     "abre_propuesta_comite": null,
     "fuente": "fuentes.json#minvu_2026",
+    "dato_real": "En mayo de 2024, la nómina oficial del Minvu registraba 1.432 campamentos, con alrededor de 97 mil hogares.",
+    "dato_fuente": "fuentes.json#minvu_redes6_campamentos_2024",
+    "dato_desde": 2024,
     "cifras_ilustrativas": true
   },
   {
@@ -735,6 +754,9 @@
     "corrector": null,
     "abre_propuesta_comite": null,
     "fuente": "fuentes.json#minvu_2026",
+    "dato_real": "En el llamado de 2025, el subsidio de arriendo del Minvu era de 170 UF en total, para usar en un máximo de ocho años y con un tope mensual.",
+    "dato_fuente": "fuentes.json#chileatiende_29888_arriendo",
+    "dato_desde": 2025,
     "cifras_ilustrativas": true
   },
   {
@@ -762,6 +784,9 @@
     "corrector": null,
     "abre_propuesta_comite": null,
     "fuente": "fuentes.json#minvu_2026",
+    "dato_real": "El programa Quiero Mi Barrio, del Minvu, partió en 2006; en febrero de 2018 sumó 50 barrios a los 520 que ya había seleccionado.",
+    "dato_fuente": "fuentes.json#minvu_quiero_mi_barrio_2018",
+    "dato_desde": 2018,
     "obra": {
       "nombre": "Regeneración de barrios",
       "dias_totales": 380
@@ -838,6 +863,9 @@
     "corrector": null,
     "abre_propuesta_comite": null,
     "fuente": "fuentes.json#ficticio_2026",
+    "dato_real": "Al 30 de septiembre de 2026, 2.086.600 personas esperaban una consulta nueva de especialidad fuera del GES, según el Ministerio de Salud.",
+    "dato_fuente": "fuentes.json#minsal_glosa06_2026_t3",
+    "dato_desde": 2026,
     "cifras_ilustrativas": true
   },
   {
@@ -906,6 +934,9 @@
     "corrector": null,
     "abre_propuesta_comite": null,
     "fuente": "fuentes.json#cpr_chile_2026",
+    "dato_real": "La Ley 21.674 (2024) creó en Fonasa la Modalidad de Cobertura Complementaria, voluntaria y con una prima adicional a la cotización.",
+    "dato_fuente": "fuentes.json#ley_21674_fonasa_mcc",
+    "dato_desde": 2024,
     "cifras_ilustrativas": true
   },
   {
@@ -1054,6 +1085,9 @@
     "corrector": null,
     "abre_propuesta_comite": null,
     "fuente": "fuentes.json#ficticio_2026",
+    "dato_real": "La Ley 19.974 (2004) regula el Sistema de Inteligencia del Estado y creó la ANI; la Ley 21.821 (2026) la modificó.",
+    "dato_fuente": "fuentes.json#do_ley_21821_inteligencia",
+    "dato_desde": 2026,
     "cifras_ilustrativas": true
   },
   {
@@ -1213,6 +1247,8 @@
     "corrector": null,
     "abre_propuesta_comite": null,
     "fuente": "fuentes.json#cpr_chile_2026",
+    "dato_real": "El litio está reservado al Estado desde el Decreto Ley 2.886 de 1979 y no se pueden otorgar nuevas concesiones mineras sobre él.",
+    "dato_fuente": "fuentes.json#hacienda_litio_reserva",
     "cifras_ilustrativas": true
   },
   {
@@ -1287,6 +1323,9 @@
     "corrector": null,
     "abre_propuesta_comite": null,
     "fuente": "fuentes.json#ficticio_2026",
+    "dato_real": "La Estrategia Nacional de Hidrógeno Verde, de noviembre de 2020, fijó la meta de tener 5 GW de electrólisis en desarrollo al 2025.",
+    "dato_fuente": "fuentes.json#bcn_estrategia_hidrogeno_2020",
+    "dato_desde": 2025,
     "obra": {
       "nombre": "Polo de hidrógeno verde",
       "dias_totales": 400
@@ -1396,6 +1435,9 @@
     "corrector": null,
     "abre_propuesta_comite": null,
     "fuente": "fuentes.json#dipres_2026",
+    "dato_real": "La Ley 21.713, publicada en octubre de 2024, dictó normas para asegurar el cumplimiento de las obligaciones tributarias.",
+    "dato_fuente": "fuentes.json#ley_21713_cumplimiento_tributario",
+    "dato_desde": 2024,
     "cifras_ilustrativas": true
   },
   {
@@ -1577,6 +1619,9 @@
     "corrector": null,
     "abre_propuesta_comite": null,
     "fuente": "fuentes.json#ficticio_2026",
+    "dato_real": "En 2024, el 44,9 % de los adultos y el 26,4 % de los niños y jóvenes de 5 a 17 años eran físicamente activos, según la encuesta nacional.",
+    "dato_fuente": "fuentes.json#enafyd_2024",
+    "dato_desde": 2024,
     "cifras_ilustrativas": true
   },
   {
@@ -1631,6 +1676,9 @@
     "corrector": null,
     "abre_propuesta_comite": null,
     "fuente": "fuentes.json#ficticio_2026",
+    "dato_real": "Las personas de 65 años o más pasaron del 6,6 % de la población en 1992 al 14 % en 2024, según los censos del INE.",
+    "dato_fuente": "fuentes.json#ine_censo_2024_envejecimiento",
+    "dato_desde": 2024,
     "cifras_ilustrativas": true
   },
   {
@@ -1672,6 +1720,9 @@
     "corrector": null,
     "abre_propuesta_comite": null,
     "fuente": "fuentes.json#ficticio_2026",
+    "dato_real": "La Ley 21.744 (2025) crea el Servicio Nacional Forestal, sucesor legal de Conaf; en octubre de 2026, Conaf aún llevaba el plan contra incendios.",
+    "dato_fuente": "fuentes.json#ley_21744_servicio_forestal",
+    "dato_desde": 2026,
     "cifras_ilustrativas": true
   },
   {
@@ -1703,6 +1754,9 @@
     "corrector": null,
     "abre_propuesta_comite": null,
     "fuente": "fuentes.json#ficticio_2026",
+    "dato_real": "El Inventario Público de Glaciares 2022 de la Dirección General de Aguas registra 26.169 glaciares en Chile.",
+    "dato_fuente": "fuentes.json#dga_inventario_glaciares_2022",
+    "dato_desde": 2022,
     "cifras_ilustrativas": true
   },
   {
@@ -1867,6 +1921,9 @@
     },
     "abre_propuesta_comite": "prop_metro_norte",
     "fuente": "fuentes.json#ficticio_2026",
+    "dato_real": "La Línea 3 del Metro, inaugurada en enero de 2019, conecta Quilicura con La Reina: partió con 18 estaciones y 22 kilómetros.",
+    "dato_fuente": "fuentes.json#metro_historia",
+    "dato_desde": 2019,
     "cifras_ilustrativas": true
   },
   {
@@ -1899,6 +1956,8 @@
     },
     "abre_propuesta_comite": "prop_tranvia_oriente",
     "fuente": "fuentes.json#ficticio_2026",
+    "dato_real": "Los tranvías eléctricos dejaron de circular por Santiago el 21 de febrero de 1959.",
+    "dato_fuente": "fuentes.json#mch_transporte_publico_santiago",
     "cifras_ilustrativas": true
   },
   {
@@ -2110,6 +2169,9 @@
     "corrector": null,
     "abre_propuesta_comite": null,
     "fuente": "fuentes.json#cpr_chile_2026",
+    "dato_real": "Al cierre de 2024, el Estado tenía, a través de Corfo, un 5 % de cuatro sanitarias: Aguas Andinas, Esval, Essbio y Essal.",
+    "dato_fuente": "fuentes.json#sep_memoria_2024",
+    "dato_desde": 2024,
     "meta": {
       "tipo": "estado_empresario",
       "subtipo": "privatizacion",
@@ -3885,6 +3947,9 @@
     "corrector": null,
     "abre_propuesta_comite": null,
     "fuente": "fuentes.json#ficticio_2026",
+    "dato_real": "En el tratado del 20 de octubre de 1904 con Bolivia, Chile se obligó a construir un ferrocarril de Arica a La Paz.",
+    "dato_fuente": "fuentes.json#mch_negociaciones_diplomaticas",
+    "dato_desde": 1904,
     "exterior": {
       "pais": "BOL",
       "relacion": 10
@@ -3925,6 +3990,8 @@
     "corrector": null,
     "abre_propuesta_comite": null,
     "fuente": "fuentes.json#ficticio_2026",
+    "dato_real": "Por el tratado de 1929 entre Chile y Perú, Tacna volvió a Perú y Arica quedó en Chile.",
+    "dato_fuente": "fuentes.json#mch_negociaciones_diplomaticas",
     "exterior": {
       "pais": "PER",
       "relacion": 8

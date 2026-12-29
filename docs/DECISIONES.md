@@ -3125,8 +3125,49 @@ Quinta de las cinco ideas de metro que eligió el dueño («Prepara las cinco»,
 - **Cuarto repaso (28-dic-2026, otro revisor, solo lo corregido):** 8 de 10. El aviso de lo que se pierde al cambiar hablaba de toda la línea aunque el botón cambia una estación; ahora da la cifra de ese cambio (aprobación, caja y viajes), comprobada contra un año simulado con la línea pareja y mezclada. Un quinto revisor miró ese arreglo: 9 de 10; pidió decir que la cifra es con la línea completa cuando aún no lo está.
 - **Archivos:** `sim/estaciones_identidad.gd`, `data/estaciones_identidad.json`, `game/pantallas/panel_estaciones.gd`, `game/componentes/escena_estacion.gd`, `tests/test_estaciones_identidad.gd`. Sin azar.
 - **Las salidas son cartas con dibujo (dueño, 28-dic-2026, sobre líneas libres: «que sea estilo cartas y que no se vea como un formulario»; ya lo había pedido el 12-dic):** cada salida es una `CartaMano` con el marco de las cartas de la mano, un dibujo propio (`ArteSalida`) y fichas cortas con lo que mueve. Tocar una carta la elige y explica qué pasaría; «Jugar esta carta» decide. Antes bastaba un toque y se podía decidir por error. Una salida que hoy no alcanza se puede tocar para saber por qué.
+
+## Balance de la campaña: qué te dio cada jugada (29-dic-2026)
+
+- **Pedido:** entrada 34 del registro de contenido («Al cerrar la campaña ves los puntos totales, no qué te dio cada acción»), que Mario sumó a la semana el 29-dic: «esas 68 tambien agregalas, junto a los puntos de mejoras».
+- **Qué se ve:** en la noche de la elección, bajo «Tu campaña dejó…», dos cartas con dibujo: lo que más te dio y lo que más te costó (o lo que menos te dio, si nada restó). Al tocarlas, la lista completa: cada spot, salida a terreno, debate y respuesta tuya, con su semana y sus puntos.
+- **De dónde sale:** `BalanceCampana` (sim/) lee la huella que ya guardaba `CampanaDecisiones` y le pone nombre con el registro de acciones. Lo ganado en una región se lleva al país según su población, igual que en el voto. La suma de las filas es el total de la noche (lo comprueba `tests/test_balance_campana.gd`). No cambia ninguna cifra ni el azar.
+- **Primer repaso (otro revisor, 7 de 10):** las cuentas estaban bien en 111 campañas. Corregido: con la tarjeta más alta, el dedo no movía la pantalla; «Lo que más te dio» podía mostrar votos perdidos; guardar el título de cada decisión cambiaba la huella de la partida (ahora se deduce, así que las partidas viejas también lo muestran); la lista se abría fuera de la vista. Se agregó la respuesta en la carta, el total al pie, el aviso al llegar al tope y si no fuiste al debate.
+- **La maquinaria del partido y lo que dejó tu oposición** suman en la lista, pero no compiten por las cartas: no las decidiste en la campaña.
+
 - **Las salidas son cartas con dibujo**, como en los días difíciles y por la misma razón: `ArteObra` trae un dibujo por salida y las fichas dicen cuánto espera la obra, la caja, la aprobación, el riesgo y si queda algo para siempre.
 - **Cada opción es una carta (28-dic-2026, por lo mismo que los días difíciles):** mural, locales y acceso son tres manos de cartas con su dibujo y su precio en esa estación, sobre una mesa oscura; la estación de arriba cambia al tocar una. Los botones para ponerla aquí o en todas quedan fijos abajo. Los comercios y el acceso eran botones de texto. Las cuentas no cambiaron.
+
+## La familia de tu Carrera llega a La Moneda (29-dic-2026)
+
+**Origen:** dueño, 29-dic-2026, sobre las 68 entradas del registro de contenido perdido: «esas 68 tambien agregalas». Entradas 8 (la familia de tu Carrera no llega a La Moneda: de noche siempre esperan Andrea, Tomás y Elena), 12 (lo que estudiaste y trabajaste no da puntos de habilidad; `fijar_externos` existía sin uso) y 53 (cuidar a tus padres o romper una promesa en casa no tiene continuación).
+
+- **Tu familia tiene nombre** (`sim/carrera_familia.gd`, `data/carrera_vida.json › familia`): pareja, hija o hijo, madre y una amistad de siempre, ficticios y fijos para la semilla (Huella.fnv32, sin gastar sorteos). Quién es mujer u hombre también sale de la semilla y nunca de quien juega: el juego no lo sabe. La clave `familia` de cada decisión dice qué cambia en casa.
+- **De noche te espera esa gente** (`sim/noche_familia.gd`, `leyes.json › noche_moneda › familia › carrera`): solo quienes existen, con su nombre, su papel («Tu hija», «Tu amiga de siempre»), una cara según su género y su edad (que avanza en el gobierno) y su medidor. Sin pareja te acompaña una amistad. Una casa tensa parte más lejos (−8 con ausencias, −18 con la promesa rota) y tu madre, más cerca si vive contigo (+10). Una hija o un hijo de menos de 16 no sale en la revista.
+- **Escenas** (6 nuevas, 45 en total): «Semana contigo» (separado), «Un dibujo entre los decretos» (3 a 9 años), «La luz de la cocina» (tus padres contigo), «Visita sin agenda» y «Un favor» (tu amistad) están en `escenas_carrera` y solo salen con la Carrera. Van en una lista aparte porque `validate_tipos.py` deja de vigilar las listas de más de 40. «Lo que prometiste» vuelve 6 semanas después de romper la promesa del domingo o de febrero, **en toda partida**. Las de siempre piden ahora la edad o la casa que les corresponde (nadie de 4 años opina en redes; tu madre no te llama por teléfono si vive contigo).
+- **Textos revisados** para que sirvan con hija o hijo y con quien juega de cualquier género: «el hijo de…» pasó a «por mi apellido»; liceo a colegio (vale desde los 6); «una foto de los dos» a «caminando con {familiar}»; y tu padre «siempre dice», porque en la Carrera está vivo.
+- **La Carrera sigue la historia** (4 eventos): «Una noche en urgencias» y «La sobremesa» si tus padres viven contigo; «La nota en el refrigerador» si prometiste cambiar (cumplir evita la separación); «Ya no pregunta» si sigues ausente y tu hija o hijo tiene entre 13 y 20. La presentación del colegio pide ahora una hija o un hijo de 5 a 17: antes podía llegar sin haber nacido.
+- **Vidas guardadas antes:** `inicio.reglas` = 2 marca las vidas nuevas. Sin esa clave, los eventos y la condición nuevos no entran al sorteo: la vida sortea y se reproduce igual (`tests/oro/carrera_adulto.json` no se regeneró; la prueba compara el estado sin la clave `familia`, que solo anota lo ya decidido). Si en una de esas vidas ya hubo presentación del colegio, se supone que la hija o el hijo tenía 5 años.
+- **Puntos de habilidad** (`herencia.habilidad`, `puntos_habilidad.tope_carrera`): por el título más alto (1; postgrado 2), más el cargo, el nivel laboral o la empresa (lo que dé más), con tope 2. Concejal, core, jefatura de servicio, alcaldía, subsecretaría y diputación dan 1; gobernación, senado, ministerio y presidencia, 2. Se ven al inscribir la candidatura y en el árbol («De ellos, 2 puntos por tu vida antes de La Moneda»). Se fijan al crear la partida, así que se reproducen con ella.
+
+| Puntos | Normal (32 gobiernos) | Difícil (22) | Las dos (54) |
+|---|---|---|---|
+| 2 | +0,18 ± 0,29 | +0,69 ± 0,73 | **+0,39 ± 0,34** |
+| 3 | +0,96 ± 0,44 | +0,76 ± 0,63 | +0,88 ± 0,36 |
+| 4 | +0,87 ± 0,45 | +1,00 ± 0,65 | +0,93 ± 0,37 |
+
+Cambio de la aprobación media del gobierno contra la misma partida sin puntos (± error estándar), bot prudente, 48 semillas por dificultad (`tests/medir_puntos_carrera.gd`; cuentan las que ganan la elección, las mismas con y sin puntos). Con 3 o 4 el alza roza el punto y el error lo cruza; con 2 queda claramente por debajo. La campaña no cambia y las caídas tampoco (0 de 32 y 1 de 22).
+
+- **Sin Carrera nada cambia:** las huellas de oro son las mismas (los bots no responden noches) y 16 gobiernos respondiendo noches hasta la semana 200 dan la misma secuencia de escenas y la misma huella que main 4df2ae1, salvo que rompas la promesa del domingo o de febrero. Cambia la huella de los datos, como con cualquier cambio en `leyes.json`: por eso se regenera `muestras/partida_anio3.json`.
+- **Pruebas:** `tests/test_carrera_familia_moneda.gd` (casado con hija, sin pareja, separado, padres contigo y en residencia, sin Carrera, vida de antes, replay e instantánea, datos raros, tope, y todos los textos en español e inglés para ocho familias); capturas: `tests/captura_carrera_familia.gd`.
+- **Segundo revisor (29-dic-2026):** jugó 280 vidas y 10 gobiernos; sin errores de texto, y encontró cuatro fallas, corregidas. (1) Quien gobernó sin jugar la Carrera y volvía a ella perdía a Andrea, Tomás y Elena y podía formar otra familia: ahora siguen (`familia.de_siempre`; solo en vidas nuevas). (2) Cumplir la promesa dejaba las ausencias: la opción lleva `familia: al_dia`. (3) Con tus padres en una residencia, tu madre te esperaba en tu cocina. (4) Una familia dañada en la copia de la vida daba errores: `CarreraFamilia.valida` la descarta y se rehace. Además: los puntos distinguían poco (69 % llegaba con 2), así que alcaldía, subsecretaría y diputación bajan de 2 a 1; tu madre sigue hasta tus 70 si cuidas de tus padres; «La luz de la cocina» no se repite y «Semana contigo» llega hasta los 17. Prueba: `tests/test_carrera_familia_vuelta.gd`.
+
+## El día, con Chile a la vista (29-dic-2026)
+
+- **Pedido:** la evaluación 4 encontró que en la pantalla más usada los botones y la lista tapaban buena parte de Chile; Mario pidió sumar los puntos de mejora a la semana («junto a los puntos de mejoras»). El pedido original del 27-nov y de §FB ya era no tapar Chile: las pastillas fueron creciendo en número y terminaron encima.
+- **En vertical:** Redes, Ruta, Correo, Equipo y lo que espere respuesta pasan a fichas chicas (ícono, nombre y globo) de a cuatro por fila sobre la lista de regiones. Los accesos de la izquierda no cambian. Chile ocupa justo el espacio entre las dos columnas (`CuerpoDia._encajar`), un poco más ancho donde cabe, y las ciudades recuperan su nombre.
+- **En horizontal:** siguen las pastillas con nombre, solo tan anchas como su texto.
+- **Queda igual:** la lista de regiones, su orden, el acercamiento y los toques de 44 px o más. La hoja de ruta dice «12 sem» en la ficha y el nombre completo en su descripción.
+- `tests/test_dia_despejado.gd` mide, en cinco tamaños y dos idiomas, que ningún botón caiga sobre tierra, con las pastillas de siempre y con todas a la vez.
 
 ## Sonidos propios de las inauguraciones (29-dic-2026)
 
@@ -3137,6 +3178,126 @@ Quinta de las cinco ideas de metro que eligió el dueño («Prepara las cinco»,
 **Síntesis** (`tools/audio/generar_sonidos.py campanilla tren bus`, sin muestras de terceros): campana de mano con parciales inarmónicos; tren con zumbido del motor que baja, golpes de ruedas en las juntas cada vez más espaciados y un aviso genérico de dos tonos (no el de ninguna red real); bus con motor que baja de vueltas (armónicos de unos 160 a 575 Hz y latido de pistones, para que se oiga en el parlante de un teléfono), soplo del freno de aire y dos toques de bocina. Volumen -8 dB en `Feedback.VOLUMENES`.
 
 **Pruebas:** `tests/test_sonidos_inauguracion.gd` (familias de `LLEGADA` existen, sonidos registrados y archivos de 0,5 a 4 s).
+
+
+## Las regiones usan el Censo 2024 y el liceo cita sus fuentes (29-dic-2026)
+
+**Origen:** dueño, 29-dic-2026: «esas 68 tambien agregalas» (registro de contenido perdido, entrada 67). La población por región era la del Censo 2017 escrita de memoria, y las preguntas de ciudadanía e historia del liceo no decían de dónde salían.
+
+- **Regiones** (`data/regiones.json`): población censada en 2024, en miles; las 16 suman 18.480, el total oficial del INE. Las 16 se contrastaron con dos fuentes que reproducen los resultados del INE; la tabla regional no se encontró en ine.gob.cl. La Región Metropolitana baja de 40,5 % a 40,05 % y crecen Coquimbo, Maule, Ñuble y Tarapacá. Cambia el peso de cada región en la aprobación y en el voto. **Las épocas pasadas usan estos mismos pesos**, como antes con los de 2017.
+- **Liceo** (`data/carrera_liceo.json`): las 13 preguntas de ciudadanía e historia, la de los terremotos y la escala de la PAES citan su fuente, y la pantalla la muestra al pie de la explicación. Nueve fuentes nuevas en `data/fuentes.json`. `tools/validate_referencias.py` falla si una pregunta de esas áreas queda sin fuente o cita una que no existe y si el porcentaje de una región no calza con su población.
+
+**Equilibrio** (mismas semillas antes y después, 24 por estilo): la aprobación media cambia +0,04 ± 0,10 (experto, normal), −0,06 ± 0,01 (humano, normal) y +0,10 ± 0,15 (legislador, difícil); terminan el mandato casi los mismos gobiernos.
+
+**Segundo revisor (29-dic-2026):** las 16 cifras y las 14 respuestas son correctas y ninguna partida guardada pierde decisiones. Corregido: la pantalla de la PAES no abría, una prueba de oro quedaba vieja, la prueba y el validador no veían una fuente vacía o inventada, y tres explicaciones decían más que su fuente.
+
+**Pruebas:** `tests/test_carrera_liceo_ui.gd` (muestra la fuente) y `tools/test_validate.py` (pregunta sin fuente, con fuente inventada y PAES sin fuentes).
+
+## Una guía para la Carrera (29-dic-2026)
+
+**Origen:** dueño, 29-dic-2026: «esas 68 tambien agregalas» (registro de contenido perdido, entrada 29: ser ministro pasa por semestres, no hay tutorial ni dibujos propios; «el tutorial primero, por barato»). La Carrera partía a los 18 años con seis hojas abiertas y ninguna indicación.
+
+- **Un paso a la vez** (`game/componentes/carrera_guia.gd`): Nora Valdivia, exconcejala y vecina (ficticia), te acompaña en una tarjeta que se queda hasta que haces lo que dice y tiene el botón que lleva a hacerlo: estudiar o trabajar, elegir foco y pasar el semestre, partido, primera candidatura.
+- **Lo que se vive por primera vez** se explica cuando llega: tu primera campaña, tu primer cargo, la oferta del gobierno, cómo se gobierna un ministerio por semestres y que a los 35 ya puedes ir a La Moneda.
+- **No estorba:** el paso sale de tu vida, así que lo que ya hiciste no aparece; con algo que decidir, la guía espera; «Ocultar la guía» la cierra para siempre y «Repetir tutorial» la devuelve. No toca la vida ni el guardado.
+- **Queda pendiente de la entrada 29:** jugar el ministerio semana a semana y los dibujos propios de las escenas. El liceo no lleva guía: tiene su propia explicación.
+
+**Segundo revisor (29-dic-2026):** no toca la simulación ni el guardado y cabe en el celular con letra grande. Corregido: quien seguía la guía sin estudiar perdía la carrera 95 de 100 veces en Derecho y nadie se lo avisaba; perder la carrera devolvía al paso 1 y seguir sin partido dejaba pegado el paso 3; la jefatura de servicio quedaba sin explicación; seis frases no calzaban con las reglas (trabajar baja las notas y no el bienestar, a concejal se entra por lista, la militancia toma unos tres semestres); la tarjeta va corta desde el segundo semestre en el mismo paso, y la prueba no veía rotos los botones ni las campañas.
+
+**Pruebas:** `tests/test_carrera_guia.gd` (nueva).
+
+## Las ternas de jueces tienen nombre y consecuencias (29-dic-2026)
+
+**Origen:** dueño, 29-dic-2026: «esas 68 tambien agregalas» (registro de contenido perdido, entrada 27). La terna de la Corte de Apelaciones llegaba sin nombres, se olvidaba al firmar y no aparecía entre lo pendiente.
+
+- **Contador:** la terna, el reparo de la Contraloría y el informe del Consejo Fiscal cuentan en el número de «Congreso» y en lo que te queda por hacer, con sus semanas de plazo. Solo piden confirmar al terminar la semana cuando es la última. **De paso:** el aviso de los nombramientos directos de la ADP estaba escrito dentro de la etapa previa y nunca salía; ahora sale gobernando, la primera semana y las tres últimas de su plazo.
+- **Nombres:** cada terna trae tres personas ficticias; son 36 y ninguna vuelve en tres gobiernos.
+- **Consecuencia:** 12 semanas después llega un fallo de quien nombraste, bueno o malo, como aviso breve: por años de carrera sale bien 7 de 10 veces, por conocer la región 6 de 10 y por recomendación 5 de 10. Se siente sobre todo en su región. «Tus nombres en las Cortes» muestra a quién pusiste y cómo le fue. Cifras ilustrativas; no describen casos reales.
+
+**Segundo revisor (29-dic-2026):** replay e instantánea iguales en dos carreras de tres gobiernos y el artículo 78 bien contado. Corregido: «Modo simple» pedía responder una terna que oculta (y lo mismo con Ciencia), los nombres volvían en el segundo gobierno, el fallo movía indicadores sin decir por qué, la misma terna daba tres plazos distintos, la confirmación de la última semana podía no nombrarla y la aprobación de una región se leía como la del país.
+
+**Pruebas:** `tests/test_terna_apelaciones.gd` (nueva).
+
+## Las empresas del Estado permiten bajar impuestos (29-dic-2026)
+
+**Origen:** dueño, 7-dic-2026: «estas pueden ser rentables con el enfoque de un Estado empresario y no depender de impuestos»; 29-dic-2026: «esas 68 tambien agregalas» (registro de contenido perdido, entrada 31). Faltaba lo segundo: ganar plata con las empresas no cambiaba nada para la gente.
+
+- **Tres rebajas** (`sim/rebaja_empresas.gd`, `data/leyes.json › empresas_estado › rebaja`): menos IVA en la mesa, bencina de trabajo más barata y menos impuesto a las pymes. Solo se aprueban si lo que tu gestión les suma a las empresas las cubre 1,25 veces, junto con las que ya rigen; cuestan 3 de capital y piden 10 semanas entre una y otra. Después cuestan caja y suben la aprobación cada mes, con su motivo en la semana. Si las empresas bajan, la rebaja sigue, la paga la caja y la pantalla lo avisa. Quitarla baja 2,5 la aprobación. Tu próximo gobierno las hereda.
+- **La pantalla dice qué parte del gasto público pagan las empresas**, cuánto suma tu gestión y cuánto falta para cada rebaja. La ficha de cada empresa dice, antes de invertir, cuánto rinde al año y en cuántos años se paga, o que casi no rinde: antes decía «+40 %» también para una empresa chica, donde es casi nada.
+- **Épocas:** desde 1990. **Guardado:** entradas «ext» del módulo empresas; sin rebajas no hay clave nueva y la partida es la misma.
+- **Cifras ilustrativas.** El gasto público del año (240 puntos, 24 % del PIB) es un orden de magnitud: la fuente de Hacienda no se pudo leer.
+
+**Equilibrio** (dificultad normal, 20 gobiernos por caso, mismas semillas, contra no invertir). Invertir bien sin rebajas: −0,8 ± 0,7 de aprobación media (experto) y −0,1 ± 0,4 (sistemas). Con rebajas: +1,2 ± 0,9 y +1,2 ± 0,6. Era la meta: que invertir bien sume entre 1 y 3 puntos dentro del mandato. Con costos más altos (2,6, 1,8 y 1,6 al año) daba −0,3 ± 1,0 y +1,3 ± 0,5: al experto no le convenía.
+
+**Segundo revisor (29-dic-2026):** dos carreras de tres gobiernos, venta de Codelco con una rebaja vigente y abusos (quitar y volver a aprobar, invertir lo mínimo): sin caídas ni ventaja clara. Corregido: la ficha prometía más de lo que rendía cuando ya se había invertido mucho (ahora usa la misma curva que la caja), la tarjeta decía «sin descuidar la caja» junto al aviso de que faltaba plata, y una carrera empezada antes de 1990 no llegaba a ver las rebajas.
+
+**Pruebas:** `tests/test_rebaja_empresas.gd` (nueva).
+
+## Tu rasgo gobierna y las regiones cuentan su historia (29-dic-2026)
+
+**Origen:** el dueño, 29-dic-2026: «esas 68 tambien agregalas» (registro de contenido perdido, entradas 30 y 33). Sin mecánicas ni pantallas nuevas: solo datos sobre sistemas que ya existían.
+
+**Entrada 30, eventos de gobierno por rasgo.** Seguía faltando: los seis rasgos tenían un evento en la campaña y ninguno gobernando (§R13, «Pendiente»).
+- Quince eventos `evt_ras_*` en `data/eventos.json` (familia `rasgo`): dos por cada rasgo y tres continuaciones. Gran orador: «Te piden hablar sin papeles» (con «Vienen a cobrar el polideportivo») y «Un discurso antes de votar». Tuitero: «El mensaje de las 2:14» (con «Tu equipo digital renuncia en un hilo») y «Lo anunciaste antes de tiempo». Técnico: «Página 94, nota al pie» y «Nadie entendió el gráfico». Caudillo: «Te quieren hacer una estatua» (con «La estatua no se te parece») y «La fila es para verte a ti». Pragmático: «Votos por un puente» y «Página 41 de tu programa». Austero: «El balde de tu despacho» y «Asiento 34B».
+- `requiere.rasgo` en `MotorEventos._cumple_requisitos` (una línea; en campaña ya existía). Quien no tiene el rasgo no ve el evento como candidato y su sorteo no gasta azar: su partida no cambia por esto.
+- Cuota propia de 0,25 en la reserva del cupo (`director_eventos › cupo_compartido › reserva`): sin ella el evento al azar casi no los traía. No agrega eventos a la semana. Sale cerca de uno por mandato y **ocupa el lugar de otro**, sobre todo de medios (de 1,0 a cerca de 0,6 por mandato en quien tiene rasgos).
+- Insignia «TU RASGO» en la hoja del evento.
+
+**Entrada 33, historias propias de región** (`docs/PROPUESTA_EVENTOS_REGIONALES.md`). Seis crisis nuevas de las voces regionales (`data/regiones_voz.json › textos.crisis`, `leyes.json › regiones_voz.crisis`), que ya traían la cara de quien gobierna la región y efectos en la región: marea roja (Los Lagos), cierre de la acería (Biobío), familias varadas en Chacalluta (Arica y Parinacota), aluvión (Atacama), helada en plena floración (O'Higgins) y emergencia ambiental (Metropolitana). Cada una sale a lo más una vez por gobierno, en sus meses, si la relación con la región es de 55 o menos (58 en la marea roja) y su aprobación no pasa de 80. Sale cerca de una por mandato.
+- `desde` (código nuevo: una condición en `VozRegionalEventos.candidatos`): primer año de inicio de gobierno en que la historia puede salir, para que no aparezca en las épocas.
+- **Descartadas por repetidas:** Tarapacá (`evt_soc_campamentos`, `evt_soc_toma_terrenos`), Antofagasta (escasez hídrica, contaminación industrial, eventos del cobre), Coquimbo (escasez hídrica, sequía), Valparaíso, Maule y Ñuble (incendios y sus cadenas), Los Ríos (temporal que deja aislada a la región), Aysén y Magallanes (movimiento social por el costo de la vida). **La Araucanía queda fuera a propósito:** seguridad y conflicto por tierras no caben bien en tres botones; que lo decida el dueño.
+
+**Fuentes** (leídas el 29-dic-2026, en `data/fuentes.json`): `marea_roja_loslagos_2016` (Minsal), `huachipato_plan_2024` (Ministerio de Economía), `chacalluta_corredor_2023` (24 Horas), `aluvion_atacama_2015` (Minvu), `heladas_ohiggins_2013` (Cooperativa) y `emergencia_ambiental_rm_2015` (Seremi del Medio Ambiente). Personas, cifras y desenlaces del juego son ficticios; no se cuentan víctimas.
+
+**Equilibrio** (dificultad normal, mismas semillas en main y en la rama, 48 por estilo; gobiernan 30 y 29). Sin rasgos: aprobación media experto 65,8 → 65,6 (−0,20 ± 0,19) y humano 53,0 → 52,8 (−0,25 ± 0,16); caja media −0,4 ± 0,3 y −0,1 ± 0,1; mismas caídas. Con «gran orador» y «tuitero» (24 semillas, 17 y 13 gobiernos): +0,05 ± 0,10 y +0,40 ± 0,49. Después, los eventos con continuación bajaron su peso de 0,1 a 0,04 para que no taparan a los demás; repetido con 12 semillas (10 y 7 gobiernos): +0,02 ± 0,13 y +0,35 ± 0,58.
+
+**Reserva del contenido escrito:** con una familia más, la de medios bajó de 1,0 a 0,93 eventos por mandato (`test_contenido_vivo` pide 1). La cuota de la reserva en el cupo compartido sube de 0,22 a 0,24, que salen de la de agendas (0,43 a 0,41; las cuotas del orden siguen sumando 1), y la de medios de 0,23 a 0,25: vuelve a 1,0, y las agendas del elenco quedan en 12,3 por mandato (mínimo 10).
+
+**Épocas:** los quince eventos piden 1990 o 2010 (`tools/epocas_eventos_genericos.json`); la Colonia quita ahora 361 de 363.
+
+**Segundo revisor (29-dic-2026):** jugó 69 gobiernos con dos rasgos; textos, traducciones y repeticiones bien. Corregido: «Restringir autos» era mejor en todo que «Llamar a no encender la leña» (ahora cuesta 1 de capital), Chacalluta desde 2022 (la gente varada queriendo salir es de 2023), la emergencia ambiental desde 2010 (el recambio de estufas parte en 2011) y el bono ya no es «de invierno» porque salía en cualquier mes. La prueba revisa ahora también que ninguna opción de las once crisis regionales sobre.
+
+**Pruebas:** `tests/test_eventos_rasgo_region.gd` (nueva); las 449 `tests/test_*.gd` en verde en la rama. `test_regiones_voz` sube de 55 a 75 la relación de las regiones que no miran el pedido, para que ninguna crisis se le adelante; sus comprobaciones no cambian. Huellas y partida de muestra regeneradas; capa en inglés sellada.
+
+**También corregido:** las cinco crisis regionales de antes salían en cualquier época («Contaminación industrial» en 1891). Ahora llevan `desde`: escasez hídrica 1981 (Código de Aguas), paro portuario 1990, movimiento austral 2000, zona contaminada 1994 (Ley 19.300) y temporal 1932. El gobierno de hoy no cambia.
+
+## Tres fallas graves del repaso de variantes (29-dic-2026)
+
+**Origen:** dueño, 28-dic-2026: «repaso a todo y ve que todas las varrienates tengan sentido». Estaban en main; un segundo revisor las confirmó jugando antes de tocarlas y otro revisó el arreglo.
+
+- **El incendio que apagaste quemaba casas igual:** «Cortafuegos…» y «Arrendar aviones cisterna» resuelven `evt_cri_incendio`, pero seguían con «Volver a donde estaba la casa» (42 de 44 incendios medidos). Ahora siguen con la investigación (`evt_cad_inc_culpa`); reconstruir queda para el fuego que sí llegó a las casas. El último capítulo «Las casas nuevas estaban sin permiso» sale solo si dejaste que cada familia decidiera; si esperaste a la justicia sale uno nuevo, `evt_cad_inc_libre` «Vuelve a arder el mismo cerro», con los mismos efectos. La condición `ocurrio` exige que ese capítulo haya llegado en esta misma crisis: no se hereda lo que elegiste en otro gobierno.
+- **«Campaña cuesta arriba» no hacía nada:** el desafío semanal empieza gobernando y al asumir la aprobación se sube al umbral de victoria, lo que borraba los 7 puntos menos. Ahora el partido lleva `desafio.aprobacion_al_asumir` (entre −100 y 0, escrito en el partido porque `desafio_semanal` no entra en la huella de los datos) y se resta después de esa subida y antes de la foto de los indicadores sociales. Se llama «Asumes cuesta arriba». Un partido sin el campo juega igual que antes. «Partido dividido» ya no habla de una campaña que no se juega.
+- **La segunda vuelta decía un número y se decidía con otro:** se gana con más de 50 en toda dificultad (`hemiciclo.umbral_victoria_balotaje`, Art. 26 CPR; un 50 exacto ya no alcanza), pero el aviso, la encuesta, la marca dorada, la franja y la pantalla final decían 47, 52 o 54. `sim/umbral_eleccion.gd` es ahora el único lugar que lo calcula, también para el gráfico del mandato y el tutorial, que decían 52 en toda dificultad. No cambia la regla ni la dificultad: sin franja, las campañas de los bots salen idénticas (600 semillas por dificultad); con franja, el total de victorias se mueve a lo más 1,5 puntos, porque el consejo «vas adelante o atrás» ahora mira el número correcto.
+- **De paso:** el gabinete sugerido de un escenario se arma en orden fijo. El guardado ordena las claves y la partida rehecha podía quedar distinta (escenario `coalicion_siete`).
+- **Archivos generados:** cambian `tests/oro/huellas.json` por el incendio; la Colonia quita un evento genérico más (344 de 347).
+- **Dos versiones en una:** otra rama arregló lo mismo en paralelo (`r37-segunda-vuelta`, `r38-incendio`, `r39-desafio-cuesta`). Se comparó y de ella vienen la condición `ocurrio`, la regla `UmbralEleccion.gana`, el rango del castigo, el texto «más del 50 %, sin ajuste por dificultad» y sus tres pruebas; en la del desafío, el bot pasa a «pasivo» porque con «experto» las jugadas distintas tapaban en 1 de 8 semanas la aprobación con que partió.
+- **Pruebas:** `tests/test_graves_repaso.gd`, `test_umbral_segunda_vuelta.gd`, `test_incendio_secuelas.gd` y `test_desafio_cuesta_arriba.gd`.
+
+
+## Retirar un proyecto de ley que va a perder (29-dic-2026)
+
+- **Pedido:** entrada 35 del registro de pendientes (antes, el punto 99 de la prueba del 3-dic, que esperaba la decisión del dueño por ser una mecánica nueva). Mario, 29-dic: «esas 68 tambien agregalas». Las cifras son una propuesta ilustrativa, en `data/leyes.json` › `tabla_congreso` › `retiro`.
+- **Dato real:** el reglamento de la Cámara deja que el autor retire su proyecto en cualquier momento antes de ser sometido a votación. Por eso no queda desechado y no espera el año del Art. 68. Simplificación: en el juego se puede retirar hasta la última votación, también en segundo trámite.
+- **Cómo se juega:** desde la agenda del gobierno o «Tabla y comisiones» se abre una hoja con los votos de hoy y tres cartas: en silencio (gratis, pero la prensa lo nota y molesta más a los aliados que lo pedían), explicándolo (un movimiento) o acordándolo con la coalición (un movimiento, no recupera capital, pero puede volver en dos semanas en vez de cuatro).
+- **Aliados:** baja la satisfacción de quienes piden esa área y sube la de quienes la rechazan; la bancada que lo trababa en la comisión también lo agradece.
+- **Aviso:** si un proyecto que se vota esta semana tiene menos de 35 %, la asistente lo dice y el botón se pinta en oro.
+- El capital que vuelve sale de lo que pagaste en urgencias, así que retirar nunca da más de lo que pusiste, y presentar y retirar en ciclo tampoco deja aliados más contentos. Retirar una versión reducida no borra la espera del último rechazo. Los bots no lo usan: el equilibrio medido no cambia. `sim/retiro_ley.gd`, `game/componentes/panel_retiro.gd` y `tests/test_retiro_ley.gd`.
+
+## Pintar el mapa por obras, alcaldes o gobernadores (29-dic-2026)
+
+- **Pedido:** entrada 36 del registro de pendientes (antes, el punto 127 de la prueba del 3-dic, que esperaba la decisión del dueño). Mario, 29-dic: «esas 68 tambien agregalas».
+- Un botón junto al orden del riel abre cuatro cartas, cada una con Chile ya pintado y su cifra. Se comparan antes de elegir; tocar una la deja puesta en el mapa grande y el riel muestra su número y su leyenda. Se recuerda mientras la app está abierta y solo existe gobernando: en campaña el mapa vuelve a la aprobación.
+- **Obras:** dorado si hay alguna en construcción, verde si ya terminaste alguna, apagado si no hay ninguna.
+- **Gobernadores:** su relación contigo, la misma que acelera o frena las obras de su región. **Alcaldes:** el trato promedio de sus alcaldías; después de las municipales de tu gobierno, cuántas ganó tu sector.
+- Todo es lectura de lo que ya existía (`VozRegional`, `MotorIntermedias`, obras del estado): no cambia ninguna cifra del juego. En otras épocas quedan solo aprobación y obras (las autoridades del catálogo son las de hoy) y las regiones que no eran parte del país van apagadas y no se cuentan. Una obra jugada sin elegir región no tiene dónde pintarse: la carta lo dice. `game/componentes/capas_pintura.gd`, `game/componentes/selector_capas.gd` y `tests/test_capas_mapa_pintura.gd`.
+
+## Acuerdos comerciales que se suspenden y regiones que lo pagan (29-dic-2026)
+
+- **Pedido:** entrada 38 del registro de pendientes (`docs/DISENO_SISTEMAS_V3.md` §F: «Un acuerdo puede suspenderse», «costo regional»). Mario, 29-dic: «esas 68 tambien agregalas». Las cifras son una propuesta ilustrativa, en `data/leyes.json` › `acuerdos` › `suspension`.
+- **Cuándo:** si la relación media con los socios baja 10 puntos desde la de siempre, avisan; si en 8 semanas no se recupera (a 5 o menos), lo suspenden. Con un bloque manda el promedio: pelearse con un solo socio no lo tensa. En partidas de bots pasa casi solo con Bolivia; con un país grande hace falta buscarlo (por ejemplo, entrar a los BRICS y votar en contra). Con dos acuerdos con el mismo país, reclama por el más grande.
+- **Qué cuesta:** las regiones que le venden pierden aprobación una vez, según el tamaño del acuerdo; las que compiten con sus productos ganan la mitad. Uno real suspendido resta a la economía su peso, con el mismo tope que ya existía. Qué sector vende y cuál compite está en `data/acuerdos.json` (`gana`, `cede`), coherente con las frases que ya se mostraban.
+- **Respuestas, en cartas:** una delegación (movimiento y capital), ceder en un punto (lo pagan las regiones que compiten) o no ceder (aplauso en casa y suspensión inmediata). También puedes dejar un acuerdo por decisión propia y reabrirlo con una delegación; dejar y reabrir el mismo siempre deja menos aprobación, y plantarse se aplaude una sola vez al año: antes, dejar un acuerdo de once países y no cederles a todos sumaba 14 puntos en 60 semanas.
+- **Al firmar uno nuevo** también hay regiones que ganan y otras que pierden. En otras épocas no aplica nada de esto. Si se cae un acuerdo con un capítulo en negociación, el capítulo se cae con él. `sim/suspension_acuerdos.gd`, `game/componentes/panel_tension.gd` y `tests/test_suspension_acuerdos.gd`.
 
 ## Trato neutro a quien juega (rama `r35-trato-neutro`, 29-dic-2026)
 **Qué:** el juego no pregunta el género de quien juega, y ahora tampoco se lo supone. Los textos que le hablan o hablan de esa persona dejan de tratarla de hombre (decenas de textos) o de mujer (tres), en español y en inglés, reescritos sin barras ni «@/x/e»: «le damos la bienvenida», «quien te suceda», «Un gobierno querido», «La Moneda veta…», «Ganaste una concejalía». Los personajes (ministros, rivales, la alcaldesa, la influencer) conservan su género. Decisión del dueño ante la pregunta 1 de `repaso-conjunto/informe-2.md` («Género de quien juega»): «neutro». Hallazgo M6 del repaso H.
@@ -3154,3 +3315,12 @@ Quinta de las cinco ideas de metro que eligió el dueño («Prepara las cinco»,
 **Resultado (bot experto, semillas 1 y 2, mandato completo):** Valdivia, Prieto y Bulnes sin `evt_terremoto` y con 3 como máximo por evento (antes 13 a 16). **Prueba:** `tests/test_terremotos_epoca.gd`.
 
 **(4) Tope que crece con el gobierno (revisión del mismo día):** el tope fijo de 3 vaciaba el sorteo en los gobiernos largos. Valdivia pasaba de 32 eventos al azar en el mandato a 6, y su tramo más largo sin ninguno de 36-42 semanas a 553-562 (120 sin ningún evento de ningún tipo); Prieto, a 412-433; Bulnes, a 374-379. Ahora el tope se mide hasta la semana en curso: `tope_veces_epoca` (3) al empezar y 3 más por cada `semanas_tope_veces_epoca` (208, un mandato de 4 años) de gobierno; y si ya pasaron `semanas_sin_azar_epoca` (30) semanas sin ningún evento al azar, vale una vez más, para que los eventos al día se turnen y no se junten. En un gobierno de 4 años el tope pasa de 3 a 5 a lo largo del mandato y ningún evento lo alcanza (se repiten 1 a 4 veces), así que se juega como sin tope; Valdivia (655 semanas) llega a 13 como máximo. Resultado (bot experto, semillas 1 a 3; antes sin tope → ahora): Valdivia 32-33 eventos al azar → 25, 16-17 por evento → 12-13, tramo más largo sin ninguno 36-42 → 36-42 semanas; Prieto 25-26 → 21-22, 12-13 → 10-11, 34-39 → 34-39; Bulnes 47-49 → 40, 11-13 → 10, 22-33 → 30-33. Aylwin (1990) y Pedro Montt (1906), de 4 años, quedan como sin tope. La prueba exige además que ningún gobierno largo pase 52 semanas seguidas sin evento al azar ni sin ningún evento.
+
+## Datos reales en 79 cartas más, y ninguno en una época que no lo vivió (29-dic-2026)
+
+**Origen:** entrada 66 del registro («Datos reales en más cartas»), sumada por Mario el 29-dic-2026: «esas 68 tambien agregalas».
+
+- **79 cartas nuevas con «Dato real» y su fuente** (24 de `cartas.json` y 55 de `cartas_curadas.json`): son 123 de las 368 diseñadas. Hechos comprobables en una frase: la ley y su año, una cifra oficial, una obra con su fecha. 77 fuentes nuevas en `data/fuentes.json`, abiertas el 29-dic-2026. Cuatro candidatas quedaron fuera porque la fuente no se pudo abrir o no decía lo que la frase.
+- **Segundo revisor:** abrió las 77 direcciones. Todas respaldan la cifra o la fecha principal, pero 12 frases estaban viejas, incompletas o ambiguas y 4 pedían retoque: el Subsidio al Empleo Joven ya fue reemplazado (Ley 21.808), Conaf sigue a cargo de los incendios, el impuesto verde se cobra por emisiones desde 2023, la Fiscalía Supraterritorial nace de una reforma constitucional, la rebaja del pasaje es desde los 65 años cumplidos. Corregidas las 16, en español e inglés.
+- **`dato_desde`:** una carta puede existir desde 1990 y su dato ser una ley de 2024. 55 cartas llevan ahora el año del dato, y la ficha no lo muestra si el gobierno empieza antes (`FichaCarta.dato_real(carta, anio)`). También pasaba con datos que ya estaban en main. La enciclopedia los muestra siempre. `tools/epocas_cartas.py --verificar` exige el campo cuando el dato cita un año o una ley posterior a la carta.
+- **Prueba:** `tests/test_dato_real.gd` (la ficha en 1990 y en 2026). Las partidas no cambian: son textos.

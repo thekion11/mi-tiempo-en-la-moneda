@@ -31,6 +31,12 @@ func _init() -> void:
 		_reglas(datos, viejo)
 		_comite(datos, viejo)
 		_precios(datos, viejo)
+	_precios(datos, true, 22)  # la 22 ya tiene las estaciones de hoy, pero no los precios
+	var m22 := AyudaV2.gobierno(datos, 8302)
+	m22.estado.partido = ReglasGuardado.marcar(m22.estado.partido, 22)
+	ReglasGuardado.catalogo(m22)
+	for k in range(3):
+		_check(m22.catalogo_propuestas["prop_metro_suroriente"]["variantes"][k]["estaciones"] == datos["propuestas"][0]["variantes"][k]["estaciones"], "de la 22: conserva sus estaciones")
 	var sin := datos.merged({"grafo": (datos["grafo"] as Dictionary).merged({"demanda": {}}, true)}, true)
 	_check(Partida.reproducir(sin, antes.merged({"entradas": []}, true)).catalogo_propuestas["prop_metro_suroriente"]["variantes"][0].has("estaciones_antes"), "sin los datos de demanda carga igual, con las estaciones de hoy")
 	_desafio(datos)
@@ -94,11 +100,11 @@ func _comite(datos: Dictionary, viejo: bool) -> void:
 	_check(JSON.stringify(datos["propuestas"]) == JSON.stringify(Datos.cargar_todo()["propuestas"]), "y los datos compartidos no se tocan")
 
 
-func _precios(datos: Dictionary, viejo: bool) -> void:
+func _precios(datos: Dictionary, viejo: bool, version := 21) -> void:
 	## Precios y plazos de obras reales solo en las nuevas: en una de antes, la carpeta, la caja y los días de obra son los de entonces.
 	var m := AyudaV2.gobierno(datos, 8301)
 	if viejo:
-		m.estado.partido = ReglasGuardado.marcar(m.estado.partido, 21)
+		m.estado.partido = ReglasGuardado.marcar(m.estado.partido, version)
 	ReglasGuardado.catalogo(m)
 	var n := 0
 	for p in datos["propuestas"]:

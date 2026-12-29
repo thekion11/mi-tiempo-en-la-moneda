@@ -209,6 +209,9 @@ func _vida() -> void:
 			Feedback.sonar("urna")
 			if gano and not vida.terminada():
 				Particulas.lanzar(get_tree(), "eleccion", 70, 2.2)
+	var guia := CarreraGuia.tarjeta(self)  # un paso a la vez, debajo de lo que hoy hay que decidir
+	if not guia.is_empty():
+		_tarjeta(guia)
 	if CarreraPolitica.en_campana(vida) and String(vida.st["pendiente"]) == "":
 		_tarjeta(CarreraTarjetas.campana(self), Tema.ORO, "campana", "%d_%d" % [t, int(vida.st["candidatura"].get("vuelta", 1))])
 	if CarreraMoneda.activa(vida) and CarreraGobierno.ciclo(vida) == CarreraGobierno.ciclo(vida, int(vida.st[CarreraMoneda.CLAVE]["t"])):  # §R23: mientras gobierna quien te sucedió
@@ -291,7 +294,9 @@ func _tarjeta_fin() -> void:
 			Particulas.lanzar(get_tree(), "legado", 50, 2.6)
 		return
 	var d := Tema.etiqueta(Idioma.t("Tu historia, tu partido y tu reputación te acompañan a la campaña presidencial. Si ganas, gobiernas el mandato de siempre."), 13, Tema.TEXTO)
-	if _tarjeta([CarreraTarjetas.titular("reputacion", Idioma.t("Camino a La Moneda"), Idioma.t("Tu candidatura presidencial está inscrita")), d], Tema.ORO, "resultado", "presidencia") and is_inside_tree():
+	var hijos_p: Array = [CarreraTarjetas.titular("reputacion", Idioma.t("Camino a La Moneda"), Idioma.t("Tu candidatura presidencial está inscrita")), d]
+	hijos_p.append_array(CarreraTarjetasVida.herencia(vida, datos["leyes"]))
+	if _tarjeta(hijos_p, Tema.ORO, "resultado", "presidencia") and is_inside_tree():
 		Feedback.sonar("fanfarria")
 		Particulas.lanzar(get_tree(), "tricolor", 70, 2.4)
 
@@ -351,7 +356,7 @@ func _al_pie() -> void:
 		return
 	_cuadro_pie = Engine.get_process_frames()
 	if vida == null:
-		var o: Dictionary = {"nombre": _nombre.text, "region": String(_region.get_item_metadata(_region.selected)), "origen": _origen}
+		var o: Dictionary = {"nombre": _nombre.text, "region": String(_region.get_item_metadata(_region.selected)), "origen": _origen, "reglas": CarreraFamilia.REGLAS}
 		if desde == "liceo":
 			o["desde"] = "liceo"
 		vida = CarreraVida.crear(datos["carrera_vida"], datos["coalicion"], semilla, o, datos.get("carrera_liceo", {}))

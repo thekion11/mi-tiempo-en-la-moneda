@@ -3,39 +3,75 @@ extends RefCounted
 ## Textos de La Moneda de noche (NocheMoneda) para la interfaz: quién aparece (familia, jefe de gabinete o ministro, con su cara), la
 ## escena con sus marcadores llenos, lo que anticipa cada respuesta, lo que contesta el personaje, la información que trae y las
 ## secuelas. Sale de data/lineas_personajes.json › noche (en el idioma del juego: FichasPersonajes.lineas). Solo presentación.
+## Si la partida viene de la Carrera, la familia es la de esa vida (NocheFamilia): su nombre, su papel («Tu hija», «Tu amigo de siempre»)
+## y una cara propia según su género y su edad.
 
 const _NADA := {}
-## Caras de la familia del presidente (personajes ficticios; RostroRasgos `retrato`).
+## Caras de la familia de siempre (personajes ficticios; RostroRasgos `retrato`).
 const RETRATOS := {
 	"pareja": {"retrato": {"fem": true, "pelo": "ondulado castaño", "edad": "adulta", "ropa": "sueter"}},
 	"hijo": {"retrato": {"fem": false, "pelo": "despeinado negro", "edad": "joven", "ropa": "sueter"}},
 	"madre": {"retrato": {"fem": true, "pelo": "tomate canoso", "edad": "mayor", "lentes": "redondos"}},
 }
+const EDAD_ADULTA := 18  # hasta esta edad, la hija o el hijo que viene de la Carrera lleva cara de niña, niño o adolescente (solo dibujo)
 
 
 static func _l() -> Dictionary:
 	return FichasPersonajes.lineas().get("noche", _NADA)
 
 
-static func nombre_rol(rol: String) -> String:
-	## Nombre de un miembro de la familia o del jefe de gabinete («Andrea»).
+static func nombre_rol(m: MotorTurno, rol: String) -> String:
+	## Nombre de un miembro de la familia o del jefe de gabinete («Andrea»). "" si esa persona no existe en esta partida.
 	if rol == "asesor":
 		return String(Elenco.de("jefe_gabinete")["nombre"]).get_slice(" ", 0)
-	return String(_l().get("nombres", _NADA).get(rol, rol))
+	if NocheFamilia.de(m).is_empty():
+		return String(_l().get("nombres", _NADA).get(rol, ""))
+	return String(NocheFamilia.persona(m, rol).get("nombre", ""))
 
 
-static func papel(rol: String) -> String:
-	## «Tu pareja», «Tu hijo», «Tu madre», «Jefe de Gabinete».
-	return String(_l().get("papeles", _NADA).get(rol, ""))
+static func papel(m: MotorTurno, rol: String) -> String:
+	## «Tu pareja», «Tu hijo» o «Tu hija», «Tu madre», «Tu amiga de siempre», «Jefe de Gabinete».
+	var fem := bool(NocheFamilia.persona(m, rol).get("fem", false))
+	var k := rol
+	if rol == "hijo" and fem:
+		k = "hija"
+	elif rol == "amistad":
+		k = "amiga" if fem else "amigo"
+	return String(_l().get("papeles", _NADA).get(k, ""))
+
+
+static func _retrato(m: MotorTurno, rol: String) -> Dictionary:
+	## Pistas de la cara de un familiar: la de siempre o, si viene de la Carrera, según su género y su edad de hoy.
+	var p := NocheFamilia.persona(m, rol)
+	if p.is_empty():
+		return RETRATOS.get(rol, _NADA)
+	var r := {"fem": bool(p["fem"]), "ropa": "sueter", "accesorio": ""}
+	match rol:
+		"madre":
+			r.merge({"edad": "mayor", "canas": true})
+		"hijo":
+			var edad := NocheFamilia.edad_hijo(m, m.eventos.semana_abs(), m.mod.noche.cfg())
+			if edad < EDAD_ADULTA:
+				r.merge({"edad": "joven", "barba": "no", "lentes": "", "forma": "mofletuda", "ojos": "grandes", "nariz": "boton", "cejas": "finas"})
+			else:
+				r["edad"] = edad
+			var pa := NocheFamilia.persona(m, "pareja")
+			if not pa.is_empty():  # se parecen: el mismo tono de piel que tu pareja
+				r["piel"] = RostroRasgos.calcular("noche_pareja_" + String(pa["nombre"]), _retrato(m, "pareja"), 0)["piel"]
+		_:
+			r["edad"] = "adulta"
+	return {"retrato": r}
 
 
 static func persona(m: MotorTurno, pj: String) -> Dictionary:
 	## Quién es el protagonista: {tipo (familia|asesor|ministro), id, nombre, cargo, rol, pistas}.
-	if NocheMoneda.FAMILIA.has(pj):
-		return {"tipo": "familia", "id": "noche_" + pj, "nombre": nombre_rol(pj), "cargo": papel(pj), "rol": "", "pistas": RETRATOS[pj]}
+	if NocheFamilia.ORDEN.has(pj):
+		var nom := nombre_rol(m, pj)
+		return {"tipo": "familia", "id": "noche_" + pj if NocheFamilia.de(m).is_empty() else "noche_%s_%s" % [pj, nom], "nombre": nom,
+			"cargo": papel(m, pj), "rol": "", "pistas": _retrato(m, pj)}
 	if pj == "asesor":
 		var f := Elenco.de("jefe_gabinete")
-		return {"tipo": "asesor", "id": "", "nombre": String(f["nombre"]), "cargo": papel("asesor"), "rol": "jefe_gabinete", "pistas": {}}
+		return {"tipo": "asesor", "id": "", "nombre": String(f["nombre"]), "cargo": papel(m, "asesor"), "rol": "jefe_gabinete", "pistas": {}}
 	var fi := m.mod.profundidad.ficha(pj)
 	var slot := m.gabinete.slot_de(pj)
 	var cart := String(m.catalogo_ministros.get(slot, _NADA).get("cartera", fi.get("cargo", "")))
@@ -57,7 +93,7 @@ static func cara(m: MotorTurno, pj: String, escala: int, encuadre: String) -> Pe
 
 static func _vals(m: MotorTurno, pj: String) -> Dictionary:
 	var p := persona(m, pj)
-	var v := {"pareja": nombre_rol("pareja"), "hijo": nombre_rol("hijo"), "madre": nombre_rol("madre"), "asesor": nombre_rol("asesor"),
+	var v := {"pareja": nombre_rol(m, "pareja"), "hijo": nombre_rol(m, "hijo"), "madre": nombre_rol(m, "madre"), "asesor": nombre_rol(m, "asesor"),
 		"nombre": p["nombre"], "cargo": p["cargo"], "familiar": p["nombre"] if String(p["tipo"]) == "familia" else ""}
 	var nm := m.mod.nemesis
 	v["rival"] = String(nm.ficha()["nombre"]) if nm.activo() else Idioma.t("tu rival")
@@ -97,7 +133,7 @@ static func pista(m: MotorTurno, op: Dictionary, pj: String) -> String:
 	## Qué anticipa una respuesta, en pocas palabras («Acerca a Andrea · Te desvela · Se recordará»).
 	var t: Array[String] = []
 	if op.has("cerca"):
-		t.append((Idioma.t("Acerca a %s") if float(op["cerca"]) > 0.0 else Idioma.t("Aleja a %s")) % nombre_rol(pj))
+		t.append((Idioma.t("Acerca a %s") if float(op["cerca"]) > 0.0 else Idioma.t("Aleja a %s")) % nombre_rol(m, pj))
 	if op.has("hecho"):
 		var h: Dictionary = m.catalogo_leyes["personajes_profundidad"]["hechos"].get(String(op["hecho"]), _NADA)
 		var l := float(h.get("lealtad", 0.0))
