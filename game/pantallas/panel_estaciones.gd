@@ -22,7 +22,7 @@ var _prueba: Dictionary:
 		return _pruebas.get_or_add(_i, {})
 var _probando: Label
 var _escena: EscenaEstacion
-var _recorrido: Control
+var _recorrido: RecorridoEstaciones
 var _titulo: Label
 var _sub: Label
 var _parte := "m"  # la mano que se ve: mural, comercio o acceso
@@ -51,7 +51,7 @@ static func crear(p_motor: MotorTurno, p_ln: Dictionary, p_avisar: Callable, p_a
 static func resumen(m: MotorTurno, p_ln: Dictionary) -> String:
 	## «3 de 5 estaciones con identidad»; "" si ninguna.
 	var n := m.mod.estaciones.de_linea(String(p_ln["id"])).filter(func(e: Dictionary) -> bool: return String(e["mural"]) + String(e["comercio"]) + String(e["acceso"]) != "").size()
-	return "" if n == 0 else Idioma.t("%d de %d estaciones con identidad") % [n, (p_ln["estaciones"] as Array).size()]
+	return "" if n == 0 else Idioma.t("%d de %d estaciones con identidad") % [n, m.mod.estaciones.indices(String(p_ln["id"])).size()]
 
 
 func _armar() -> void:
@@ -84,22 +84,8 @@ func _armar() -> void:
 	var vista := FilasUI.col(8)
 	vista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vista.size_flags_stretch_ratio = 1.2
-	_recorrido = Control.new()
-	_recorrido.name = "Recorrido"
-	_recorrido.custom_minimum_size = Vector2(0, 48)
-	_recorrido.draw.connect(_dibujar_recorrido)
-	for i in range(_n()):
-		var b := Button.new()
-		b.name = "Estacion%d" % i
-		b.flat = true
-		b.tooltip_text = String((ln["nombres_estaciones"] as Array)[i])
-		b.accessibility_name = b.tooltip_text
-		b.add_theme_stylebox_override("focus", Tema.foco())
-		b.anchor_left = float(i) / float(_n())
-		b.anchor_right = float(i + 1) / float(_n())
-		b.anchor_bottom = 1.0
-		b.pressed.connect(_ir.bind(i))
-		_recorrido.add_child(b)
+	_recorrido = RecorridoEstaciones.crear(motor, ln)
+	_recorrido.tocada.connect(_ir)
 	vista.add_child(_recorrido)
 	_titulo = Tema.etiqueta("", 16, Tema.TINTA, true)
 	_sub = Tema.etiqueta("", 11, Tema.GRIS_CLARO)
@@ -235,12 +221,14 @@ func _n() -> int:
 
 func _ir(i: int) -> void:
 	_i = i
+	_recorrido.ir(i)
 	_refrescar(true)
 
 
 func _refrescar(entra: bool = false) -> void:
 	var e := motor.mod.estaciones.de_estacion(String(ln["id"]), _i)
-	_titulo.text = String(e["nombre"])
+	e["nombre"] = RedCrecimiento.estacion(String(e["nombre"]))
+	_titulo.text = e["nombre"]
 	_sub.text = (Idioma.t("Ya funciona.") if bool(e["abierta"]) else Idioma.t("En obras: lo que elijas estará listo el día que abra.")) \
 			+ " " + Idioma.t("Tiene %d de 3: mural, locales y acceso.") % motor.mod.estaciones.elegido(String(ln["id"]), _i).size() \
 			+ (" " + Idioma.t(String(e["marca_texto"])) + "." if String(e["marca_texto"]) != "" else "")
@@ -251,7 +239,7 @@ func _refrescar(entra: bool = false) -> void:
 	else:
 		_escena.estacion = e
 		_escena.queue_redraw()
-	_recorrido.queue_redraw()
+	_recorrido.refrescar()
 	_decir_prueba()
 	if _manos.is_empty():
 		return
@@ -412,22 +400,7 @@ static func _cuando(p: Dictionary, n: int) -> String:
 
 func _hecho(parte: String, id: String, n: int) -> String:
 	var que := _dice(parte, id, "nombre")
-	return Idioma.t("%s: listo en %s.") % [que, String((ln["nombres_estaciones"] as Array)[_i])] if n == 1 else Idioma.t("%s: listo en %d estaciones.") % [que, n]
-
-
-func _dibujar_recorrido() -> void:
-	## La línea con sus estaciones: llena la que miras y gris la que está en obras; debajo, cuántas de las tres cosas tiene.
-	var c := RedVista.color_de(ln)
-	var w := _recorrido.size.x / float(_n())
-	var y := 17.0
-	_recorrido.draw_line(Vector2(w * 0.5, y), Vector2(_recorrido.size.x - w * 0.5, y), c, 6.0, true)
-	var abiertas := motor.mod.metro.estaciones_abiertas(String(ln["id"])) if motor.mod.metro.funciona(String(ln["id"])) else 0
-	for i in range(_n()):
-		var p := Vector2(w * (float(i) + 0.5), y)
-		_recorrido.draw_circle(p, 13.0 if i == _i else 9.0, c)
-		_recorrido.draw_circle(p, 9.0 if i == _i else 5.0, Tema.ORO if i == _i else (Color.WHITE if i < abiertas else Tema.GRIS_CLARO))
-		var x := motor.mod.estaciones.elegido(String(ln["id"]), i)
-		_recorrido.draw_string(Tema.fuente_texto(700), p + Vector2(-20, 28), "%d/3" % x.size(), HORIZONTAL_ALIGNMENT_CENTER, 40, 11, Tema.TINTA if x.size() > 0 else Tema.GRIS_CLARO)
+	return Idioma.t("%s: listo en %s.") % [que, RedCrecimiento.estacion(ImprevistosObra.nombre_estacion(ln, _i))] if n == 1 else Idioma.t("%s: listo en %d estaciones.") % [que, n]
 
 
 func _decir_prueba() -> void:
@@ -438,13 +411,13 @@ func _decir_prueba() -> void:
 			prueba.append(Idioma.t(String(CORTOS[parte])).to_lower())
 	_probando.visible = not prueba.is_empty()
 	_probando.text = Idioma.t("Probando: %s") % ", ".join(prueba)
-	for i in range(_n()):
+	_recorrido.decir(func(i: int) -> String:
 		var x := motor.mod.estaciones.elegido(String(ln["id"]), i)
-		var dice: Array[String] = [String((ln["nombres_estaciones"] as Array)[i])]
+		var dice: Array[String] = [RedCrecimiento.estacion(ImprevistosObra.nombre_estacion(ln, i))]
 		if i == _i:
 			dice.append(Idioma.t("Elegida"))
-		dice.append(Idioma.t("Ya funciona." if bool(motor.mod.estaciones.de_estacion(String(ln["id"]), i)["abierta"]) else "En obras").trim_suffix("."))
+		dice.append(Idioma.t("Ya funciona." if motor.mod.estaciones.abierta(String(ln["id"]), i) else "En obras").trim_suffix("."))
 		for parte: String in PARTES:
 			if x.has(parte):
 				dice.append(_dice(parte, String(x[parte]), "nombre"))
-		(_recorrido.get_child(i) as Button).accessibility_name = ". ".join(PackedStringArray(dice))
+		return ". ".join(PackedStringArray(dice)))

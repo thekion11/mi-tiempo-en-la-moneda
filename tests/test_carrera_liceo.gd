@@ -169,6 +169,14 @@ static func bot_azar_adulto(v: CarreraVida, s: int) -> void:
 		v.avanzar_semestre(String(fv.keys()[h % fv.size()]))
 
 
+static func _huella_adulta(v: CarreraVida) -> String:
+	## Sin `familia` (29-dic-2026): solo anota con quién vives a partir de las mismas decisiones; todo lo demás debe seguir idéntico, y así
+	## el oro de main a57d622 sigue valiendo sin regenerarlo.
+	var st := v.st.duplicate()
+	st.erase("familia")
+	return Huella.sha({"st": st, "e": v.entradas})
+
+
 func _adulto_igual(datos: Dictionary) -> void:
 	## (1) Treinta y seis vidas desde los 18 (dos bots, tres orígenes, seis semillas) con la misma huella que en main a57d622.
 	var partidos: Array = (datos["coalicion"] as Array).map(func(p: Dictionary) -> String: return String(p["id"]))
@@ -178,10 +186,10 @@ func _adulto_igual(datos: Dictionary) -> void:
 		for origen in ["bajos", "medios", "altos"]:
 			var v := CarreraVida.crear(datos["carrera_vida"], partidos, s, {"nombre": "Bot", "region": "valparaiso", "origen": origen})
 			bot.jugar_bot(v, String(partidos[s % partidos.size()]), s % 2 == 0)
-			out["bot|%d|%s" % [s, origen]] = Huella.sha({"st": v.st, "e": v.entradas})
+			out["bot|%d|%s" % [s, origen]] = _huella_adulta(v)
 			var w := CarreraVida.crear(datos["carrera_vida"], datos["coalicion"], s, {"nombre": "Azar", "region": "metropolitana", "origen": origen})
 			bot_azar_adulto(w, s)
-			out["azar|%d|%s" % [s, origen]] = Huella.sha({"st": w.st, "e": w.entradas})
+			out["azar|%d|%s" % [s, origen]] = _huella_adulta(w)
 			_check(not (w.st["flags"] as Array).any(func(f: String) -> bool: return f.begins_with("liceo_")) and not (w.st["vistos"] as Array).any(func(e: String) -> bool: return e.begins_with("eco_")), "una vida desde los 18 no ve ecos del liceo")
 	if "--regenerar" in OS.get_cmdline_user_args():
 		var f := FileAccess.open(ORO, FileAccess.WRITE)

@@ -184,8 +184,21 @@ func en_tramite() -> Array[Dictionary]:
 				"categoria": String(_m._cartas_por_id[p["carta_id"]].get("categoria", "")), "tipo_ley": p["tipo_ley"], "urgencia": p["urgencia"],
 				"etapa": p["etapa"], "etapa_nombre": NOMBRES_ETAPA[p["etapa"]], "camara": _camara_de(p) if voto else "", "dia_etapa_fin": p["dia_etapa_fin"],
 				"semanas_restantes": maxi(1, ceili(float(dias) / float(_m.estado.dias_por_turno))), "delegada": p["delegada"],
-				"prob_aprobacion": prob_estimada(String(p["tipo_ley"]), urgencia(String(p["urgencia"])), String(p["etapa"]), p.get("neg", {}), String(p.get("origen", "camara")))})
+				"prob_aprobacion": prob_hoy(p, true)})
 	return res
+
+
+func prob_hoy(p: Dictionary, agenda: bool) -> float:
+	## Probabilidad de un proyecto en trámite con lo que de verdad pesa al votar: su urgencia, los votos negociados, el informe de la comisión y
+	## el bono de la versión reducida. `agenda`: del Ejecutivo; si no, una ley jugada desde la mano. Solo lectura.
+	var _m: MotorTurno = _ref.get_ref()
+	var rt := _m.mod.tabla.recargo_de(String(p["carta_id"]), agenda) if _m.mod.tabla.activo() else 0.0
+	if not agenda:  # la mano se vota una vez en cada cámara, sin mensaje del Ejecutivo, congestión ni comisión mixta (MotorCartas.resolver_proyectos)
+		var pb := _m.legal.prob_aprobacion(_m.estado, String(p["tipo_ley"]), rt, p.get("neg", {}))
+		return float(pb["senado"]) * float(pb["camara"]) * _prob_tc(String(p["tipo_ley"]))
+	var u := urgencia(String(p["urgencia"])).duplicate()
+	u["recargo_votos"] = float(u.get("recargo_votos", 0.0)) + float(p.get("recargo_extra", 0.0)) + rt
+	return prob_estimada(String(p["tipo_ley"]), u, String(p["etapa"]), p.get("neg", {}), String(p.get("origen", "camara")))
 
 
 func presentar(carta_id: String, urgencia_id: String = "simple", ministro_id: String = "", delegar: bool = false, region_id: String = "") -> Dictionary:
@@ -396,6 +409,7 @@ func reingresar_reducida(carta_id: String, urgencia_id: String = "simple") -> Di
 	var carta: Dictionary = _m._cartas_por_id[carta_id]
 	_m.estado.registrar_entrada("reingresar", {"carta": carta_id, "urgencia": urgencia_id})
 	_m.estado.extra.get_or_add("reingresos", {})[carta_id] = true
+	var hasta := _semana_rechazo(carta_id)
 	_m.estado.agenda_rechazos.erase(carta_id)
 	_m.estado.pa_actual -= int(v["costo"])
 	_m.fx.sumar_ind("capital", -float(v["capital"]), "urgencia legislativa")
@@ -403,6 +417,7 @@ func reingresar_reducida(carta_id: String, urgencia_id: String = "simple") -> Di
 	if res.get("proyecto", null) is Dictionary:
 		res["proyecto"]["recargo_extra"] = -float(c["bono_votos"])
 		res["proyecto"]["reducida"] = true
+		res["proyecto"]["espera_hasta"] = hasta  # si se retira, la espera del rechazo sigue corriendo (RetiroLey.semana_libre)
 	res.merge({"ok": true, "costo": v["costo"], "prob": v["prob"]}, true)
 	_m.estado.registrar_accion("reingresar", {"id": carta_id, "urgencia": urgencia_id, "costo": v["costo"]})
 	return res

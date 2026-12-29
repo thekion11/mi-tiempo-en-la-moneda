@@ -35,6 +35,26 @@
 - `static peso_pendientes(m: MotorTurno) -> float` — Promesas pendientes contadas con el costo de su ambición (una mediana pesa 1; sin la sección, el número de pendientes).
 - `static fijar(m: MotorTurno, n: String) -> Dictionary` — Cambia la ambición de las promesas que vienen. Solo en campaña y con un nivel conocido.
 
+## `AnalisisLinea` (`sim/analisis_linea.gd`)
+
+- `metros(a: Vector2, b: Vector2) -> float` — Distancia en metros entre dos puntos del plano.
+- `static puntos_de(lista: Array) -> PackedVector2Array` — Lista [[x, y], …] del guardado o de los datos como puntos.
+- `red(propias: Array) -> Dictionary` — La red con que se compara una línea nueva: la real más las líneas del jugador (abiertas o en obras) y sus ampliaciones. Se arma una vez
+- `calles() -> RedCalles` — La red de calles, armada la primera vez que se pide un recorrido.
+- `static simplificar(pts: PackedVector2Array, tol: float) -> PackedVector2Array` — Douglas-Peucker: quita los puntos a menos de `tol` de la recta entre los que quedan.
+- `recorrido(ps: PackedVector2Array, modo: String) -> Dictionary` — Une las estaciones en orden, con las curvas que ese tipo puede tomar: {tramos: [puntos por tramo, sin curvas], pts, km, km_tramos, expro,
+- `analizar(ps: PackedVector2Array, modo: String, la_red: Dictionary, propia: String = "") -> Dictionary` — Todo lo que se puede saber de la línea antes de aprobarla. `propia`: la línea que se amplía (no cuenta como combinación ni superposición).
+- `caben(a: Dictionary, cap_hora: float) -> void` — Viajes al día según cuánta gente cabe en la hora punta: con más demanda que cupo, el resto se queda abajo.
+- `rechazo(expro: int) -> String` — Cuánto se oponen los vecinos a esas expropiaciones.
+- `sube_cerro(a: Dictionary) -> bool` — ¿Pasa por arriba de un cerro un tipo que va en la superficie, o deja ahí una estación (desde donde otra línea o una ampliación seguiría)?
+- `a_quien(ps: PackedVector2Array, modo: String, cubre: PackedFloat32Array) -> Dictionary` — A quién le sirve, para pintarlo en el mapa: {celda: Vector2(habitantes sin otra estación cerca, habitantes que ya tenían)}.
+- `comuna_en(q: Vector2) -> int` — Índice de la comuna de ese punto en geo › comunas; -1 fuera de todas.
+- `tramo_de(pts: PackedVector2Array, est: PackedVector2Array, p: Vector2) -> int` — Entre qué estaciones seguidas queda un punto del recorrido: 0 es entre la primera y la segunda.
+- `atrae(p: Vector2, radio: float, cubre: PackedFloat32Array) -> float` — Viajes al día que saldrían de una estación ahí, contando solo a quien no tiene otra cerca.
+- `cruces_de(pts: PackedVector2Array) -> Array` — Dónde ese recorrido cruza el río, en orden: [[tramo entre dos puntos, lugar]…].
+- `juicio(a: Dictionary) -> Dictionary` — Nota y observaciones (JuicioLinea.juzgar) de un análisis que ya trae el costo final.
+- `referencia(modo: String) -> Dictionary` — La obra real con que se compara el costo por km de ese modo; el viaducto, con el metro subterráneo.
+
 ## `ArcosPersonajes` (`sim/arcos_personajes.gd`)
 
 - `marcar_escandalo(id: String) -> void` — Un escándalo del ministro (al jugar o delegar una carta) deja su arco de escándalo por abrir.
@@ -62,6 +82,12 @@
 
 - `pendientes() -> Array[Dictionary]` — Todos los proyectos propios que merecen aviso, el más urgente primero: [{tipo, texto, accion, idx|carta_id, peso}].
 - `de_la_semana() -> Array[Dictionary]` — Avisos de esta semana (hasta el tope), cada uno con el asesor que lo da: [{asesor, texto, tipo, ...}]. Vacío sin asesores.
+
+## `BalanceCampana` (`sim/balance_campana.gd`)
+
+- `static filas(m: MotorTurno) -> Array[Dictionary]` — En orden: {tipo, sem, region, puntos, en_region, mal, tope, id, titulo, opcion, propia}. `tipo`: «spot», «terreno», «debate», «maquinaria»,
+- `static total(m: MotorTurno) -> float` — Lo que tu campaña dejó para el día de la elección (el mismo número de la pantalla).
+- `static extremos(m: MotorTurno) -> Dictionary` — {mejor, peor} entre lo que decidiste en la campaña. «mejor» falta si nada sumó votos; «peor», si hiciste una sola cosa y sumó; {} si nada.
 
 ## `Bancadas` (`sim/bancadas.gd`)
 
@@ -193,6 +219,20 @@
 - `static nombres(v: CarreraVida) -> Dictionary` — Nombres para rellenar los textos con {mentor}, {empresario}, {periodista}, {dirigente}, {operador}, {academico} y {rival}.
 - `static decidir(v: CarreraVida, id_evento: String, idx: int) -> Dictionary` — Resuelve el evento pendiente con la opción `idx`: efectos, marcas, contactos, rival y una línea en la historia.
 
+## `CarreraFamilia` (`sim/carrera_familia.gd`)
+
+- `static estado_inicial() -> Dictionary` — `st.familia` de una vida nueva.
+- `static reglas(v: CarreraVida) -> int` — Con qué reglas se sortean los eventos de esta vida.
+- `static persona(v: CarreraVida, rol: String) -> Dictionary` — {nombre, fem} de un rol (pareja, hijo, madre o amistad) para esta semilla, exista ya o no. La madre es siempre mujer; el resto, según
+- `static nombres(v: CarreraVida) -> Dictionary` — {pareja}, {hijo} y {madre} para los textos: los guardados en el estado; si aún no están, los que tocarían.
+- `static edad_hijo(v: CarreraVida) -> int` — Años de tu hija o hijo (-1 si no hay).
+- `static cumple(v: CarreraVida, c: Dictionary) -> bool` — Condiciones «hijo_edad_min» y «hijo_edad_max» de un evento (vidas con las reglas de antes: no se mira, sortean lo mismo que siempre).
+- `static al_decidir(v: CarreraVida, que: String, t: int) -> void` — Lo que una decisión del semestre `t` cambia en tu familia (clave «familia» de la opción).
+- `static valida(f: Variant) -> bool` — ¿`f` tiene la forma de st.familia? Una copia dañada se rehace desde «Tu historia» (CarreraMoneda.armar).
+- `static de_siempre(v: CarreraVida, t0: int) -> void` — Gobernaste sin haber jugado la Carrera: al volver a tu vida sigue la familia que te esperaba en La Moneda (data › familia › de_siempre),
+- `static rehacer(v: CarreraVida) -> void` — Arma `st.familia` desde «Tu historia»: para una vida que vuelve de La Moneda y se copió antes de que existiera esta clave.
+- `static herencia(v: CarreraVida) -> Dictionary` — Lo que va a partido.vida.familia al inscribir la candidatura presidencial: {roles: {pareja, hijo, madre, amistad: {nombre, fem[, edad]}},
+
 ## `CarreraGobierno` (`sim/carrera_gobierno.gd`)
 
 - `static ciclo(v: CarreraVida, t: int = -1) -> int` — Índice del gobierno ficticio que gobierna en el semestre `t` (−1: el que ya estaba cuando cumpliste 18).
@@ -225,6 +265,8 @@
 - `static personaje(v: CarreraVida) -> Dictionary` — Extras para partido.personaje: relaciones, nombres y papeles de las figuras, pasado (ids y definiciones) y reputación inicial.
 - `static rival(v: CarreraVida) -> Dictionary` — Tu rival de generación como contendor presidencial: nombre, partido y competencia según su fuerza ({} si nunca apareció).
 - `static cohesion(v: CarreraVida) -> float` — Cohesión inicial que suma tu liderazgo partidario (el mayor entre vicepresidencia, presidencia y fundador).
+- `static puntos_habilidad(v: CarreraVida, leyes: Dictionary) -> int` — Puntos de habilidad que deja la vida: por el título más alto, más el cargo o el trabajo más alto (el que dé más), hasta
+- `static al_crear(m: MotorTurno) -> void` — Al crear la partida (y al reproducirla): fija en el árbol los puntos que trae la Carrera, con el tope vigente. Sin ellos no hace nada.
 - `static aplicar(partido: Dictionary, res: Dictionary) -> void` — Escribe la herencia en el partido de la partida: extras del personaje (si lo hay) y cohesión inicial (acotada a 0..100).
 
 ## `CarreraLiceo` (`sim/carrera_liceo.gd`)
@@ -526,6 +568,12 @@
 - `amanecer() -> void` — Al amanecer de cada semana de gobierno: ejecuta la primera decisión de cada cola si ya se puede; descarta las que esperaron demasiado.
 - `static nombre_accion(accion: String, b: String) -> String` — Nombre corto de una decisión para la cola.
 
+## `ConexionesLinea` (`sim/conexiones_linea.gd`)
+
+- `static combinaciones(an: AnalisisLinea, ps: PackedVector2Array, est: Array, propia: String) -> Dictionary` — Estaciones existentes a menos de combina_m de las nuevas: {lista: [{i, n, l, m, p}], lineas: [ids]}.
+- `static perdidas(an: AnalisisLinea, ps: PackedVector2Array, tramos: Array[PackedVector2Array], est: Array, ya: Array, propia: String) -> Array` — Líneas con las que no combina aunque pasa a menos de lejos_combinacion_m de una estación suya: [{n, p, l: líneas que sumaría, m: a cuánto
+- `static superpuesta(an: AnalisisLinea, pts: PackedVector2Array, paso: Dictionary) -> Dictionary` — Parte del recorrido que corre pegada a otra línea, con cuál, cuánto con esa sola y por dónde. Cruzarla o llegar a una combinación no
+
 ## `ConsecuenciasGabinete` (`sim/consecuencias_gabinete.gd`)
 
 - `static aprobacion(c: Dictionary, n: int, con_crisis: bool) -> float` — Puntos de aprobación por cambiar `n` ministerios (con o sin crisis abierta).
@@ -601,6 +649,13 @@
 - `static clave_archivos(base: String = "res://data/") -> String` — SHA-256 nativo (milisegundos) de los archivos de los que sale `cargar_todo`: identifica una versión exacta de los datos.
 - `static huella_rapida(d: Dictionary, cache: String = "user://huella_datos.json", base: String = "res://data/") -> String` — Igual que `huella(d)` para datos recién cargados, pero la primera vez la guarda junto a la clave de los archivos: los arranques
 
+## `DatosAntes` (`sim/datos_antes.gd`)
+
+- `static para(datos: Dictionary, partido: Dictionary) -> Dictionary` — Los datos de la partida: los mismos si es de hoy; si trae la marca de una versión anterior, con los cambios de después deshechos.
+- `static aplicar(x: Variant, p: Dictionary) -> Variant` — `x` (diccionario o lista de objetos con id) con el parche aplicado: una copia que comparte lo que no cambia.
+- `static diferencia(hoy: Variant, antes: Variant) -> Dictionary` — Parche que lleva de `hoy` a `antes` ({} si son iguales, sin contar notas ni textos). Lo usan tools/generar_antes.gd y su prueba.
+- `static igual(a: Variant, b: Variant) -> bool` — ¿Valen lo mismo? (5 y 5.0 son iguales: así vienen del JSON.)
+
 ## `DebateMemoria` (`sim/debate_memoria.gd`)
 
 - `static cfg(m: MotorTurno) -> Dictionary` — Datos de las preguntas ({} si no están: el debate queda con sus temas fijos).
@@ -646,6 +701,19 @@
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «debate».
 - `eventos_semana(ocurridos: Array) -> Array[Dictionary]` — Paso 2 del turno (al final): vence el debate que quedó sin terminar (silla vacía o rondas abandonadas) y abre uno nuevo si toca
 
+## `DecisionesLinea` (`sim/decisiones_linea.gd`)
+
+- `static lista(l: LineasLibres) -> Array` — Las decisiones que puede pedir una línea al presentarla, como están en data/lineas_libres.json.
+- `static opcion(l: LineasLibres, dec: Dictionary, id: String) -> Dictionary` — La opción elegida para esa decisión; la primera si no se eligió o no existe.
+- `static cupo(l: LineasLibres, dec: Dictionary) -> float` — Cuánta gente cabe en cada vehículo con lo elegido, frente a lo normal (1).
+- `static limpias(l: LineasLibres, dec: Variant, modo: String) -> Dictionary` — Solo las elecciones que existen, sirven a ese tipo de línea y cambian algo (la primera opción no se guarda).
+- `static que_tocan(l: LineasLibres, a: Dictionary, cuantas_lleva: int) -> Array` — Las decisiones que pide este trazado, en orden: [{…la decisión, opciones: las que sirven, datos: para el texto}]. Primero las que nacen del
+- `static aplicar(l: LineasLibres, a: Dictionary, dec: Dictionary) -> void` — Cambia el análisis con lo elegido. `a` ya trae costo, plazo y rechazo de base.
+- `static anotar(e: EstadoSimulacion, l: LineasLibres, id: String, p: Dictionary, a: Dictionary) -> void` — Al aprobar: deja escrito lo que queda pendiente, y da por cumplidas las promesas a las comunas donde esta línea para.
+- `static cuota(l: LineasLibres, a: Dictionary, lu: Dictionary) -> float` — Puntos de caja de cada cuota: lo que no se pagó al aprobar, con su recargo, en partes iguales. `lu`: el `luego` de la opción.
+- `static semana(m: MotorTurno) -> void` — Al cerrar la semana de gobierno: cobra las cuotas que vencen y las promesas que no se cumplieron. No toca lo guardado: escribe una lista nueva.
+- `static pendientes(m: MotorTurno, id: String) -> Array` — Lo que esa línea todavía debe: cuotas y promesas, para mostrarlo en su ficha.
+
 ## `DelegadosPresidenciales` (`sim/delegados.gd`)
 
 - `cfg() -> Dictionary` — Sección leyes.json › delegados ({} si no existe: el módulo queda apagado).
@@ -688,6 +756,7 @@
 - `static crisis_de_la_semana(cond: Dictionary, datos: Dictionary, esc: Dictionary) -> Dictionary` — La crisis central del desafío ({tipo, semana}) con un tipo que cabe en la fecha de esa semana del escenario: en un gobierno de época,
 - `static crisis_programada(partido_ini: Dictionary) -> Dictionary` — Crisis central de un desafío ({tipo, semana} de gobierno), leída del partido guardado; {} sin desafío o sin crisis.
 - `static aplicar_choque(motor: MotorTurno, partido_ini: Dictionary) -> void` — Empuje único a la economía de una partida de desafío (p. ej. «Cobre a la baja»), leído del partido guardado: sin desafío,
+- `static al_asumir(motor: MotorTurno) -> void` — Aprobación que el modificador quita (o da) a una partida que empieza en el gobierno («Asumes cuesta arriba»), leída del partido
 - `static empujar(motor: MotorTurno, eco: Variant) -> void` — Suma a la economía los deltas {id: número} (desafío de la semana y modo historia) y deja el primer punto de la serie con el
 - `static modificador(leyes: Dictionary, id: String) -> Dictionary` — Modificador `id` de leyes.json › desafio_semanal (para mostrar su nombre); {} si no existe.
 - `static verificador(clave: String, puntaje: int, huella: String) -> String` — Código corto (8 cifras hexadecimales) que une semana, puntaje y huella de la partida: un resultado copiado a mano con un
@@ -1108,8 +1177,11 @@
 - `elegido(lin: String, i: int) -> Dictionary` — Lo elegido para esa estación: {m: id del mural, c: id del comercio, a: id del acceso}; sin la clave, lo de siempre.
 - `de_estacion(lin: String, i: int) -> Dictionary` — Todo lo que se ve en esa estación: {i, nombre, abierta, mural, comercio, acceso (ids; "" si no tiene), marca: id del imprevisto que dejó
 - `de_linea(lin: String) -> Array[Dictionary]` — de_estacion() de cada estación de la línea, en orden.
+- `indices(lin: String) -> Array[int]` — Números de sus estaciones, de una punta a la otra, con las de una ampliación en obras: siguen después de la última o, si crece por el
+- `abierta(lin: String, i: int) -> bool` — ¿Ya funciona esa estación?
 - `opcion(parte: String, id: String) -> Dictionary` — La ficha de esa opción (mural «barrio», comercio «cafe»…); {} si no existe.
 - `aporta(lin: String) -> Dictionary` — Lo que suman las estaciones abiertas a la semana de esa línea: {atrae: parte de viajes de más, ingreso, ap}. Lo lee RedMetro.
+- `static correr(e: EstadoSimulacion, lin: String, suma: int) -> void` — Se agregaron `suma` estaciones antes de la primera: lo elegido en cada una sigue en la suya.
 - `amanecer() -> void` — Cada semana de gobierno: la región celebra las estaciones con identidad que acaban de abrir.
 - `al_anio(lin: String, parte: String, id: String) -> Dictionary` — Lo que deja esa opción en un año si toda la línea la tiene y ya funciona completa: {caja, ap: aprobación en la región, sin rendimiento}.
 - `pierde_al_anio(lin: String, i: int, parte: String, id: String) -> Dictionary` — Lo que deja de ganar la línea en un año, ya completa, si en esa estación cambias lo que hay por `id`: {caja, ap, atrae: parte de los viajes} (0 si no se pierde).
@@ -1236,6 +1308,11 @@
 - `nombre(i: int, es: bool = false) -> String` — Nombre de la facción `i` (texto de data/lineas_personajes.json › facciones › nombres; `es`: el original, para el registro).
 - `lider(i: int) -> Dictionary` — Líder ficticio de la facción `i`: {nombre, genero} (leyes.json › facciones › lideres, uno por lado ideológico).
 
+## `FichaLinea` (`sim/ficha_linea.gd`)
+
+- `static color(id: String) -> String` — Color de la línea del jugador con ese id («P7» es la séptima). Desde la 25 se repiten.
+- `static de(m: MotorTurno, id: String) -> Dictionary` — La ficha de esa línea: {version, id, nombre, info (libre · comite · real), color, modo, vehiculo, trazado: [[x, y]…], niveles: [{desde: índice
+
 ## `FichasCartas` (`sim/fichas_cartas.gd`)
 
 - `de(carta: Dictionary) -> Array` — Ficha de la carta (la compila la primera vez que se juega o se consulta).
@@ -1346,6 +1423,8 @@
 
 - `cargar(d: Dictionary) -> void` — Carga el grafo urbano (nodos y aristas) y prepara posiciones y adyacencias.
 - `listo() -> bool` — true si el grafo tiene nodos cargados.
+- `demanda() -> Dictionary` — Habitantes, destinos y red real por zona (data/geo/demanda_santiago.json), para analizar las líneas libres; {} si los datos no la traen.
+- `calles() -> Dictionary` — Red de calles mayores para trazar líneas libres (data/geo/calles_santiago.json); {} si los datos no la traen.
 - `nodo_cercano(p: Vector2) -> String` — Id del nodo del grafo más cercano a un punto del mapa.
 - `ruta(origen: String, destino: String) -> Array[String]` — Camino de menor peso (longitud × costo + expropiaciones). Dijkstra con montículo binario; desempate determinista por orden de inserción.
 - `evaluar(estaciones: Array) -> Dictionary` — Métricas del trazado que une las estaciones en orden: longitud, índice de costo, expropiaciones, ríos y nodos recorridos.
@@ -1353,7 +1432,7 @@
 - `estaciones_de(trazado: Array) -> Array[String]` — Ajusta (snap) los vértices de un trazado precalculado a los nodos más cercanos, sin repetir consecutivos.
 - `estaciones_validas(estaciones: Array) -> bool` — true si las estaciones existen en el grafo, son consecutivas distintas y su número está en el rango permitido.
 - `variante_modificada(base: Dictionary, estaciones: Array, ritmo: float, cobertura: float) -> Dictionary` — Variante propia: métricas de la base escaladas por la razón entre el trazado nuevo y el de la base (mismo modo constructivo).
-- `advertencias(v: Dictionary, prop: Dictionary) -> Array[String]` — Corrector de Realismo del trazado: nunca un "no" seco; propone por tramos o ceder plazo.
+- `advertencias(v: Dictionary, prop: Dictionary, traducir := func(x: String) -> String` — Corrector de Realismo del trazado: nunca un "no" seco; propone lo que alcanza a pagarse o ceder plazo. `traducir`: cada frase antes de llenarla.
 
 ## `HabilidadMaestria` (`sim/habilidad_maestria.gd`)
 
@@ -1433,6 +1512,9 @@
 - `resuelto_solo() -> Dictionary` — El que esta semana resolvió el equipo porque no respondiste: {id, lin, s, datos}, o {}.
 - `de_linea(lin: String) -> Dictionary` — Lo que pasó en la obra de esa línea: {total, semanas, marcas: [{id, est: índice de la estación, texto (sin traducir), abierta}]}.
 - `amanecer() -> void` — Cada semana de gobierno: se celebra lo que conservaron las estaciones que abren, el equipo resuelve lo que no respondiste y, si toca, llega un
+- `static correr(e: EstadoSimulacion, lin: String, suma: int) -> void` — Se agregaron `suma` estaciones antes de la primera: cada imprevisto sigue en la suya (los de la ampliación venían contados hacia atrás).
+- `static nombre_estacion(ln: Dictionary, i: int) -> String` — Nombre de esa estación, también si es de una ampliación en obras: sigue después de la última o, si crece por el inicio, va en negativo.
+- `por_donde(_m: MotorTurno, ln: Dictionary) -> Array` — Por dónde va la obra: subterranea, superficie o elevada (una mixta tiene dos).
 - `static region_barrio(_m: MotorTurno, prop: String) -> String` — La región del barrio que opina: las estaciones del tren a Valparaíso que se ven están en Santiago.
 - `prever(k: int) -> Dictionary` — Lo que implica la opción `k`: {puede, razon, caja (puntos, negativo = gasto), semanas (que se detiene), prob_mal (0 a 1; -1 si no hay azar),
 - `decidir(k: int) -> Dictionary` — Tu respuesta al imprevisto abierto: {ok, bien, texto, ap, caja, semanas, marca: lo que conserva la estación, sin traducir, o ""} o {ok: false, razon}.
@@ -1511,6 +1593,11 @@
 - `static pendiente(nom: Nombramientos) -> Dictionary` — El evento que espera tu respuesta ({} si no hay).
 - `static semana(m: MotorTurno, nom: Nombramientos, sg: int) -> void` — Los eventos fijos de esta semana del mandato (uno a la vez) y el que venció sin respuesta.
 - `static al_iniciar_obra(m: MotorTurno, nom: Nombramientos, carta: Dictionary, region: String) -> void` — Lo llama Nombramientos.al_dictar al jugar una carta con obra: un reclamo ante el Tribunal Ambiental, a veces (con tope por gobierno).
+- `static al_aprobar_linea(m: MotorTurno, nom: Nombramientos, obra: Dictionary) -> void` — Lo mismo para una línea del Comité o trazada a mano (Metro, tren, corredor), que no nace de una carta.
+- `static ternados(m: MotorTurno, ev: Dictionary, k: int) -> Array[String]` — Los tres nombres de la terna número `k` de la carrera ([] si el evento no lleva nombres): ternas seguidas toman tríos seguidos de la
+- `static jueces(nom: Nombramientos) -> Array` — A quiénes nombraste en las Cortes de Apelaciones: [{id, k (número de terna), region, op, sem (de su fallo), bien (si ya falló)}].
+- `static fallos(m: MotorTurno, nom: Nombramientos, sem: int) -> void` — Los fallos de esta semana: según a quién elegiste, salen bien o mal, y se sienten sobre todo en su región.
+- `static espera_fallo(nom: Nombramientos) -> bool` — ¿Hay un fallo del Tribunal Ambiental por llegar?
 - `static evento_pendiente(m: MotorTurno, nom: Nombramientos) -> Dictionary` — El evento que espera tu respuesta, armado para la pestaña de instituciones ({} si no hay).
 - `static verificar(nom: Nombramientos, m: MotorTurno, evento_id: String, idx: int) -> Dictionary` — ¿Se puede responder ese evento con esa opción? {ok} o {ok:false, razon}.
 - `static decidir(m: MotorTurno, nom: Nombramientos, idx: int) -> Dictionary` — Tu respuesta (ya verificada y registrada por NombramientosSenado.actuar).
@@ -1535,6 +1622,10 @@
 - `static elegir(m: MotorTurno, cid: String, sem: int) -> Dictionary` — {nombre, fem} para quien se nombra en `cid` la semana `sem` ({} sin lista): el primero libre desde el índice de la huella.
 - `static de(m: MotorTurno, cid: String) -> Dictionary` — {nombre, fem} de quien nombraste por perfil en `cid` ({} si nadie). Un estado anterior a este repaso, sin nombre: se elige como al nombrar.
 - `static cargo(c: Dictionary, fem: bool) -> String` — El cargo como se nombra a la persona: «Contralora General de la República» si es mujer y el cargo trae su forma femenina.
+
+## `JuicioLinea` (`sim/juicio_linea.gd`)
+
+- `static juzgar(a: Dictionary, mo: Dictionary, ver: Dictionary, sube_cerro: bool) -> Dictionary` — {nota, cruda: la misma sin topes ni redondeo, usd_viaje, partes: [{clave, baja}] de la que más baja a la que menos, obs: [{clave, tono, …}] de la más urgente a la menos}.
 
 ## `LegadoCarrera` (`sim/legado_carrera.gd`)
 
@@ -1563,8 +1654,33 @@
 ## `LineasJugador` (`sim/lineas_jugador.gd`)
 
 - `static registrar(_m: MotorTurno, prop: Dictionary, prop_id: String, variante: Dictionary, variante_id: String, custom: Dictionary, nombres: Dictionary, id_linea: String) -> void` — La línea aprobada (variante A/B/C o trazado propio) queda en el estado como línea del jugador: se dibuja en el mapa
+- `static base_de(variante: Dictionary, custom: Dictionary) -> Dictionary` — La variante contra la que se mide un trazado propio. En las partidas de antes del 29-dic-2026, con las estaciones que tenía entonces
 - `static limpiar_nombre(texto: String, maximo: int) -> String` — Nombre elegido por el jugador: sin saltos ni caracteres de control, espacios colapsados y con largo máximo.
 - `static nombres_limpios(nombres: Dictionary) -> Dictionary` — Nombres de la línea y sus estaciones, limpios y con largo máximo.
+- `static parte_que_alcanza(prop: Dictionary, variante: Dictionary, leyes: Dictionary) -> float` — Qué parte de una variante del Comité alcanza a pagar la caja (0 a 1): por ella se multiplican su plazo y sus efectos.
+
+## `LineasLibres` (`sim/lineas_libres.gd`)
+
+- `cfg() -> Dictionary` — data/lineas_libres.json ({} si no está: el módulo queda apagado).
+- `activo() -> bool` — ¿Se puede construir libremente en esta partida? No en las épocas históricas ni sin el mapa de Santiago.
+- `mapa() -> AnalisisLinea` — El analizador de recorridos, compartido entre partidas con los mismos datos.
+- `modo_de(ln: Dictionary) -> String` — Modo de una línea del jugador: el elegido en las libres, el de su variante en las del Comité («» si no es de Gran Santiago).
+- `modo_comite(prop: String, variante: String) -> String` — Con qué tipo de línea se construye una variante del Comité, también las que siguen fuera del plano de Santiago.
+- `trazado_comite(prop: String, variante: String, estaciones: Array) -> Array` — El recorrido de una línea del Comité por esas estaciones (ids del grafo), dibujado igual que una línea propia: por las calles y con las curvas de
+- `propias() -> Array` — Las líneas del jugador dentro de Gran Santiago, con su modo, como las lee AnalisisLinea.red.
+- `linea(id: String) -> Dictionary` — La línea propia de Gran Santiago con ese id; {} si no hay.
+- `ampliables() -> Array` — Líneas propias ya abiertas y sin otra ampliación en obras: las que se pueden extender desde una punta.
+- `en_obras() -> int` — Líneas y ampliaciones propias en construcción ahora.
+- `static obras_aparte(e: EstadoSimulacion) -> int` — Obras de líneas libres en curso. No ocupan los equipos de obras del Estado (dinamica.max_obras_concurrentes): las llevan las empresas de
+- `static obras_menores(e: EstadoSimulacion, desde: int) -> int` — Obras de líneas libres terminadas (desde ese lugar de la lista) que no suman al puntaje ni a los logros: las chicas se juntan hasta
+- `static son_de_metro(e: EstadoSimulacion) -> int` — Líneas del jugador que cuentan como de Metro para finales y logros: las del Comité y las libres de metro o en viaducto ya abiertas.
+- `static ajustar(p: Vector2) -> Vector2` — Posición como se guarda: dentro del plano y en enteros de 1/10000, para que el JSON no la altere.
+- `plan_limpio(plan: Dictionary) -> Dictionary` — El plan con las posiciones como se guardan y, si amplía una línea, con su punta como primera estación. {} si no se entiende.
+- `estudiar(plan: Dictionary) -> Dictionary` — Análisis completo antes de aprobar: lo de AnalisisLinea.analizar más ritmo, recargo por obras simultáneas, puntos de la caja, riesgo,
+- `verificar(plan: Dictionary) -> Dictionary` — ¿Se puede aprobar el plan ahora? {ok, razon, …}; si se puede, trae en `estudio` el análisis y en `plan` el plan limpio.
+- `aprobar(plan: Dictionary, nombres: Dictionary = {}) -> Dictionary` — Aprueba la línea (o la ampliación) y abre su obra: {ok, razon, linea, dias, estudio}. Queda en el guardado como entrada «ext».
+- `reproducir(ent: Dictionary) -> void` — Replay de una línea aprobada.
+- `static unir_ampliacion(e: EstadoSimulacion, obra: Dictionary) -> void` — Al terminar la obra de una ampliación, sus estaciones y su recorrido pasan a ser parte de la línea (sim/motor_obras.gd).
 
 ## `LineasPersonajes` (`sim/lineas_personajes.gd`)
 
@@ -1668,6 +1784,11 @@
 - `amanecer() -> void` — Después de la edición de la semana: desmentidos que salen a la luz, filtraciones que vencen y, a veces, una nueva.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «medios».
 
+## `MejorasLinea` (`sim/mejoras_linea.gd`)
+
+- `seguir() -> bool` — Estudia el próximo cambio posible. true mientras queden.
+- `mejores() -> Array` — Los cambios que sirven, de mejor a peor y a lo más uno de cada clase: [{clave, por, plan, sube, nota, abre, viajes, costo, …}].
+
 ## `MesaGremio` (`sim/mesa_gremio.gd`)
 
 - `static prob_acuerdo(mv: Movilizaciones, act: Dictionary) -> float` — Probabilidad de que la mesa termine en acuerdo: base, más por punto de relación del dirigente sobre lo neutro, menos por fase.
@@ -1715,7 +1836,7 @@
 - `modernizar(id: String, cap: String) -> Dictionary` — Empieza a negociar un capítulo nuevo de un acuerdo vigente. {ok, fin} o {ok:false, razon} sin cambiar nada.
 - `propuesta() -> Dictionary` — Propuesta de un país abierta ahora (P07-08): {inicio, id, iso, vence} o {} si no hay.
 - `responder(aceptar: bool) -> Dictionary` — Acepta (empieza la negociación sin costo de movimientos y con bono de éxito) o rechaza (baja la relación) la propuesta abierta.
-- `efecto_semanal() -> Dictionary` — Empuje semanal a la economía de los acuerdos nuevos y capítulos modernizados: {inversion, crecimiento}, con tope.
+- `efecto_semanal() -> Dictionary` — Empuje semanal a la economía de los acuerdos nuevos y capítulos modernizados, menos los reales suspendidos: {inversion, crecimiento}, con tope.
 - `amanecer() -> void` — Cierra la negociación que vence (resultado y ratificación) y aplica el empuje semanal a la economía.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo acuerdos.
 
@@ -1744,6 +1865,7 @@
 - `corrector_de(carta: Dictionary, urg_id: String, motivo: String, probs: Dictionary = {}) -> Dictionary` — Nunca un «no» seco: otra urgencia, versión por tramos o esperar a tener más apoyo. `probs`: «ley|urgencia» -> prob ya calculada (agenda_catalogo).
 - `agenda_catalogo(categoria: String = "") -> Array[Dictionary]` — Catálogo de proyectos que el gobierno puede presentar ahora (gabinete, ventana, etapa y quórum), aunque no estén en la mano (CatalogoAgenda.armar). Solo lectura.
 - `en_tramite() -> Array[Dictionary]` — Proyectos de la agenda en trámite: {carta_id, titulo, categoria, tipo_ley, urgencia, etapa, etapa_nombre, camara, semanas_restantes, prob_aprobacion, delegada}. Solo lectura.
+- `prob_hoy(p: Dictionary, agenda: bool) -> float` — Probabilidad de un proyecto en trámite con lo que de verdad pesa al votar: su urgencia, los votos negociados, el informe de la comisión y
 - `presentar(carta_id: String, urgencia_id: String = "simple", ministro_id: String = "", delegar: bool = false, region_id: String = "") -> Dictionary` — Mensaje del Ejecutivo: presenta una ley del catálogo (aunque no esté en la mano) con una urgencia. Cuesta los movimientos de la carta
 - `poner_en_discusion_inmediata(carta_id: String) -> Dictionary` — Sube un proyecto en trámite a discusión inmediata sin cobrar capital ni movimientos (lo cobra quien lo llama, p. ej. una bala): acorta el plazo de la etapa
 - `avanzar() -> Array[Dictionary]` — Cierre de semana: resuelve las etapas cuyo plazo venció (puede ser más de una por semana con urgencia alta) y devuelve los resultados finales.
@@ -1918,6 +2040,7 @@
 - `marcar_semana(id: String) -> void` — Anota que la empresa ya tuvo su decisión de esta semana.
 - `fijar_retiros_ley(anio: int, retiros: Variant) -> Dictionary` — Gancho de V3-10 para la Ley de Presupuestos: retiros {id: porcentaje} del año `anio` (ver EmpresasPropiedad.fijar_retiros_ley).
 - `costo(accion: String, id: String) -> float` — Caja que cuesta la acción hoy (la expansión sube con cada expansión hecha).
+- `rinde(accion: String, id: String) -> Dictionary` — Lo que esa inversión le suma a la caja al año, hoy, y en cuántos años se paga: {anual, anios} (anios INF si no suma nada). Una empresa
 
 ## `MotorEquipo` (`sim/motor_equipo.gd`)
 
@@ -2011,7 +2134,7 @@
 - `puntos_semestres() -> int` — §R8: puntos por semestre de gobierno cumplido (por_semestre cada semanas_semestre semanas, con tope por mandato).
 - `puntos_hitos() -> int` — Puntos por hitos de todos los gobiernos (los cerrados quedan anotados en estado.extra).
 - `puntos_ganados() -> int` — Total de puntos ganados en la carrera (legado + hitos + puntos de otras fuentes, §R14).
-- `puntos_externos() -> int` — §R14, gancho para el modo carrera (PR #264): puntos que otra parte del juego fijó con fijar_externos.
+- `puntos_externos(fuente: String = "") -> int` — §R14, gancho para el modo carrera (PR #264): puntos que otra parte del juego fijó con fijar_externos (con `fuente`, solo los suyos).
 - `fijar_externos(fuente: String, n: int) -> void` — §R14: fija (no suma) los puntos que da una fuente externa al árbol, p. ej. fijar_externos("carrera", 3). Idempotente: el replay puede
 - `brillo_actual() -> int` — §R14: semestres de este gobierno que cerraron con la aprobación sobre semestre_brillante.umbral_aprobacion.
 - `puntos_brillo() -> int` — §R14: puntos por semestres brillantes del gobierno en curso (por_semestre cada uno, hasta tope_mandato).
@@ -2176,7 +2299,8 @@
 ## `MotorMundo` (`sim/motor_mundo.gd`)
 
 - `pais(iso: String) -> Dictionary` — Ficha del catálogo ({iso, nombre, nombre_oficial, continente, subregion, grupo_onu}) o {} si no existe.
-- `relacion(iso: String) -> float` — Relación de Chile con el país (0 a 100, ilustrativa): la inicial, más los eventos con vecinos ya ocurridos, más lo ganado o perdido en visitas.
+- `relacion(iso: String, extra: float = 0.0) -> float` — Relación de Chile con el país (0 a 100, ilustrativa): la inicial, más los eventos con vecinos ya ocurridos, más lo ganado o perdido en visitas. `extra`: cuánto quedaría si se moviera esos puntos.
+- `relacion_base(iso: String) -> float` — La relación de siempre con el país, sin lo que pasó en la partida (0 si el país no está, como relacion).
 - `tramo(valor: float) -> String` — Texto del tramo de relación («Aliado cercano», «Relación fría»…).
 - `paises(continente: String = "") -> Array[Dictionary]` — Todos los países menos Chile (o los de un continente), con su relación: [{iso, nombre, continente, subregion, grupo_onu, relacion}].
 - `prob_exito(iso: String, objetivo: String) -> float` — Probabilidad de que la visita cumpla su objetivo: sube con la relación. 0 si el país o el objetivo no existen.
@@ -2192,6 +2316,7 @@
 - `configurar(p_leyes: Dictionary, p_rng: RandomNumberGenerator, p_regiones: Regiones) -> void` — Enlaza leyes, azar y regiones para las obras.
 - `static fase_de(obra: Dictionary) -> int` — Fase de la obra (1 a 5) según sus días avanzados sobre los totales.
 - `iniciar(estado: EstadoSimulacion, nombre: String, dias_totales: int, region: String, carta_id: String, efectos_final: Array, extra: Dictionary = {}) -> Dictionary` — Abre una obra en curso con sus días y efectos finales; devuelve la obra creada.
+- `por_tramos(estado: EstadoSimulacion) -> Array` — Las propuestas que abren un primer tramo. Las de `desde_version` no, en una partida empezada antes de esa versión (ReglasGuardado).
 - `ajuste_gobernador(estado: EstadoSimulacion, region: String) -> float` — Puntos de riesgo de ejecución que el gobernador de la región suma o resta a las obras de esa región tras las elecciones de mitad de mandato del periodo en curso (V3).
 - `prob_retraso(estado: EstadoSimulacion, region: String) -> float` — Probabilidad de que una obra de esa región se retrase esta semana: riesgo nacional más el ajuste de su gobernador.
 - `avanzar(estado: EstadoSimulacion, dias: int, aplicar_efecto: Callable, marcar_cumplida: Callable) -> Array[Dictionary]` — Avanza todas las obras los días dados; devuelve las terminadas y aplica sus efectos.
@@ -2479,15 +2604,26 @@
 ## `NocheEscenas` (`sim/noche_escenas.gd`)
 
 - `static elegir(m: MotorTurno, n: NocheMoneda, st: Dictionary, sem: int) -> Dictionary` — La oferta de esta noche: {sem, esc, pj} o {} si ninguna escena calza.
+- `static todas(c: Dictionary) -> Array` — Las escenas de leyes.json: las de toda partida y, después, las que solo piden una familia que llegó de la Carrera (NocheFamilia).
 - `static compilar(c: Dictionary) -> Dictionary` — Las escenas listas para elegir: {urgentes: [...] de mayor a menor prioridad, grupos: {grupo: [...]}} (sin las que solo llegan
 - `static grupo(q: String) -> String` — «familia», «asesor» o «ministro» según el protagonista de la escena.
 - `static quien(m: MotorTurno, n: NocheMoneda, st: Dictionary, q: String, sem: int, ctx: Dictionary) -> String` — Protagonista de una escena: un rol de la familia, «asesor» o el id del ministro que calza con `q` ("" si nadie). Los ministros con
+
+## `NocheFamilia` (`sim/noche_familia.gd`)
+
+- `static de(m: MotorTurno) -> Dictionary` — La familia que llegó de la Carrera ({} si la partida no viene de una, o viene de un guardado de antes).
+- `static roles(m: MotorTurno) -> Array[String]` — Los roles que existen en esta partida, en orden fijo.
+- `static persona(m: MotorTurno, rol: String) -> Dictionary` — {nombre, fem[, edad]} de un rol que llegó de la Carrera ({} si no).
+- `static inicial(m: MotorTurno, c: Dictionary) -> Dictionary` — Cercanía con que empieza cada rol: la de siempre, o la de la Carrera según cómo quedó tu casa y si tus padres viven contigo.
+- `static edad_hijo(m: MotorTurno, sem: int, c: Dictionary) -> int` — Años de tu hija o hijo en la semana `sem` de la carrera presidencial (-1 si no hay o no se sabe).
+- `static cumple(m: MotorTurno, cond: String, sem: int, c: Dictionary) -> bool` — Condiciones de familia de una escena. Sin Carrera, las que solo descartan casos de la Carrera («hijo_edad», «madre_aparte»,
+- `static en_publico(m: MotorTurno, rol: String, sem: int, c: Dictionary) -> bool` — ¿Ese rol puede salir en las escenas que valen para cualquiera de la familia (la revista, la once)? Una hija o un hijo chico, no.
 
 ## `NocheMoneda` (`sim/noche_moneda.gd`)
 
 - `cfg() -> Dictionary` — leyes.json › noche_moneda ({} si no existe: el módulo queda apagado).
 - `activo() -> bool` — ¿Hay noches en esta partida? En gobierno, con la sección encendida y fuera de las épocas históricas (sus textos son de hoy:
-- `escena(id: String) -> Dictionary` — La escena `id` de leyes.json › noche_moneda › escenas ({} si no existe).
+- `escena(id: String) -> Dictionary` — La escena `id` de leyes.json › noche_moneda › escenas o escenas_carrera ({} si no existe).
 - `compiladas() -> Dictionary` — Las escenas listas para elegir (NocheEscenas.compilar), armadas una vez por motor.
 - `estado() -> Dictionary` — Estado del módulo (solo lectura; {} antes de la primera noche).
 - `oferta() -> Dictionary` — La escena que te espera esta noche: {sem, esc, pj} o {} si no es semana de noche, ninguna escena calza o ya respondiste. Se elige
@@ -2518,6 +2654,7 @@
 - `activo() -> bool` — ¿La quina corre en esta partida? (sección activa, con Congreso y desde anio_minimo)
 - `es_quina(cid: String) -> bool` — ¿Este cargo se nombra por quina en esta partida?
 - `leer() -> Dictionary` — Estado sin crearlo (solo lectura).
+- `ciclo() -> int` — El periodo en curso de la partida (cambia al empezar otro gobierno, la oposición o una campaña).
 - `st() -> Dictionary` — Estado, creado al primer uso.
 - `azar(clave: String) -> float` — Sorteo determinista 0..1 de la semilla y una clave (no toca el azar de la partida).
 - `rng(clave: String) -> RandomNumberGenerator` — Generador propio sembrado con una clave (la votación del Senado).
@@ -2783,11 +2920,35 @@
 - `responder(i: int, resp: String) -> Dictionary` — Responde la pregunta `i` (la próxima sin responder). {ok, viral, delta, relacion, fin} o {ok: false, razon} sin cambiar nada.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «punto».
 
+## `RebajaEmpresas` (`sim/rebaja_empresas.gd`)
+
+- `cfg() -> Dictionary` — Reglas de las rebajas (data/leyes.json › empresas_estado › rebaja).
+- `activas() -> Dictionary` — Rebajas vigentes en este gobierno: {id: semana en que partió}.
+- `costo_anual() -> float` — Lo que cuestan al año, en puntos de caja, las rebajas que rigen.
+- `pagan() -> float` — Parte del gasto público del año que cubre hoy el resultado de las empresas (0 a 1; cifra ilustrativa).
+- `falta(id: String) -> float` — Aporte de gestión que falta para poder aprobar esa rebaja (0 si alcanza).
+- `descubierto() -> float` — Puntos de caja al año que las rebajas cuestan por sobre lo que aporta hoy tu gestión.
+- `disponibles() -> Array` — Rebajas que existen en el año en que empezó este gobierno (en una época anterior al impuesto, no; una carrera larga llega a verlas).
+- `espera() -> int` — Semanas que faltan para poder pedir otro cambio de impuestos (0 si ya se puede).
+- `verificar(accion: String, id: String) -> Dictionary` — ¿Se puede dar o quitar esta rebaja hoy? {ok, razon}.
+- `aplicar(accion: String, id: String) -> String` — Ya verificada (MotorEmpresas.actuar o el replay).
+- `periodo(semanas: float) -> void` — Cada periodo de las empresas: la rebaja cuesta caja y la gente la nota.
+
+## `RedCalles` (`sim/red_calles.gd`)
+
+- `altura(q: Vector2) -> float` — Metros sobre el mar en un punto del plano, entre los cuatro valores de la malla que lo rodean.
+- `metros_en_cuesta(muestras: PackedVector2Array, paso_m: float, trecho: int, tope: float) -> float` — Metros de un recorrido, visto en puntos cada `paso_m`, donde un trecho de `trecho` pasos sube o baja más que `tope` (0,03 = 3 %).
+- `en_cerro(q: Vector2) -> bool` — ¿Es ladera de un cerro (San Cristóbal, Renca, la precordillera) sin una calle cerca, ni siquiera chica?
+- `metros_en_cerro(muestras: PackedVector2Array, paso_m: float) -> float` — Metros de un recorrido, visto en puntos cada `paso_m`, que van por ahí.
+- `km(a: Vector2, b: Vector2) -> float` — Distancia en km entre dos puntos del plano.
+- `cercanos(p: Vector2, radio_km: float, cuantos: int) -> Array` — Los cruces más cercanos al punto, hasta ese radio: [[km, cruce], …].
+- `ruta(a: Vector2, b: Vector2, ac: Dictionary, por_clase: Array, tope: float) -> Dictionary` — Camino por las calles entre dos puntos: {pts: puntos intermedios, km: [km por clase de calle; el último, por manzanas]}; {} si su peso
+
 ## `RedMetro` (`sim/red_metro.gd`)
 
 - `cfg() -> Dictionary` — data/red_metro.json, dentro de leyes ({} si no existe: el módulo queda apagado).
 - `modo(prop: String) -> Dictionary` — Cómo funciona esa propuesta (capacidad, velocidad, frecuencias); {} si no lleva pasajeros en el juego.
-- `de_linea(id: String) -> Dictionary` — Lo mismo para una línea tuya: con lo que cambia la variante elegida (el «Bus rápido» del tren a Valparaíso lleva buses, no trenes).
+- `de_linea(id: String) -> Dictionary` — Lo mismo para una línea tuya: con lo que cambia la variante elegida (el «Bus rápido» del tren a Valparaíso lleva buses, no trenes) y, en
 - `estado(id: String) -> Dictionary` — Estado de la línea (solo lectura); {} si no tiene.
 - `funciona(id: String) -> bool` — ¿Ya lleva pasajeros?
 - `al_aprobar(ln: Dictionary, variante: Dictionary) -> void` — La línea recién aprobada: guarda la población que atenderá y su largo.
@@ -2797,7 +2958,7 @@
 - `usar_reserva(id: String, n: int, semanas: int) -> void` — Se usaron `n` vehículos de reserva: pasan a revisión esas semanas (se suman a los que ya estaban).
 - `corriendo(id: String, idx: int, parte: float) -> int` — Vehículos en la calle para pasar cada `minutos[idx]`, sin la reserva.
 - `tamano(id: String) -> float` — Tamaño (0 a 1) que tendrá la línea completa y madura, con su frecuencia de hoy: con eso se multiplican la caja y la aprobación de sus estaciones.
-- `apertura(id: String) -> int` — Índice de la frecuencia con que la obra deja andando la línea: la de referencia o la primera más seguida que no se llena al madurar.
+- `apertura(id: String) -> int` — Índice de la frecuencia con que la obra deja andando la línea: la de referencia (o `abre_desde`, si su tipo la trae) o la primera más
 - `calcular(id: String, idx: int, noche: bool, semanas: int) -> Dictionary` — La línea con esa frecuencia y horario, `semanas` después de abrir: {viajes, ocupacion, capacidad_hora, trenes, caja, aprobacion, clave}.
 - `nivel(oc: float) -> String` — Clave de cómo va la línea con esa ocupación: vacia, comoda, llena, apretada o saturada.
 - `ahora(id: String) -> Dictionary` — calcular() con lo que la línea tiene hoy; {} si todavía no funciona.
@@ -2805,7 +2966,9 @@
 - `por_estacion(id: String, viajes: int) -> Array[int]` — Reparto de los viajes del día entre las estaciones abiertas (subidas), una cifra fija por estación: pesan más las del centro. En un tren
 - `fuera_de_santiago(id: String, viajes: int) -> int` — De los viajes del día, los que suben fuera del plano de Gran Santiago (0 en las líneas urbanas).
 - `amanecer() -> void` — Cada semana de gobierno: abre lo que se inauguró, llegan los trenes pedidos y la línea mueve la aprobación de su región y la caja.
-- `static region(_m: MotorTurno, prop: String) -> String` — La región donde está esa propuesta del Comité.
+- `gente_para(prop: String, viajes: float) -> float` — Miles de habitantes con que esa línea, ya madura, lleva esos viajes al día: así una trazada a mano mueve lo que prometió su análisis.
+- `static crecer(e: EstadoSimulacion, id: String, pob: float, km: float) -> void` — Se terminó una ampliación: la línea atiende a más gente y es más larga. La obra trae los vehículos que eso pide (amanecer).
+- `static region(_m: MotorTurno, prop: String) -> String` — La región donde está esa propuesta del Comité, o la de las líneas trazadas a mano.
 - `espera(id: String) -> int` — Semanas que faltan para volver a cambiar la frecuencia o el horario de esa línea.
 - `decidir(accion: String, id: String, valor: String) -> Dictionary` — Tu decisión sobre una línea que ya funciona: «servicio» (índice de minutos × 2, más 1 si abre de noche) o «trenes» (pide un lote). {ok} o {ok: false, razon}.
 - `reproducir(ent: Dictionary) -> void` — Replay de una decisión.
@@ -2857,6 +3020,12 @@
 - `static semanas_espera(motor: MotorTurno, carta_id: String) -> int` — Semanas que faltan para poder presentar de nuevo una ley rechazada (0 si ya se puede): Art. 68 (52) o la espera corta.
 - `static aviso_espera(motor: MotorTurno, carta_id: String) -> String` — «Puedes volver a presentarla en N semanas» para una ley rechazada que todavía espera; vacío si no espera.
 - `static presidentes(motor: MotorTurno) -> Dictionary` — Presidencias ficticias (#100) de la Cámara y del Senado, fijas por partida y gobierno: {camara, senado} ('' si no hay lista).
+
+## `ReglasGuardado` (`sim/reglas_guardado.gd`)
+
+- `static rige(e: EstadoSimulacion, version: int) -> bool` — ¿Vale en esta partida lo que cambió en esa versión?
+- `static marcar(partido: Dictionary, version: int) -> Dictionary` — El partido de un guardado, con la marca si viene de antes (una copia; el mismo si no hace falta).
+- `static catalogo(m: MotorTurno) -> void` — En una partida de antes, las propuestas del Comité con sus estaciones de entonces (`estaciones_antes`), para el panel y para la obra: el
 
 ## `ReglasVigentes` (`sim/reglas_vigentes.gd`)
 
@@ -2910,6 +3079,28 @@
 ## `ResumenEstado` (`sim/resumen_estado.gd`)
 
 - `static de(e: EstadoSimulacion) -> Dictionary` — Diccionario resumen de un estado para informes y la interfaz.
+
+## `RetiroLey` (`sim/retiro_ley.gd`)
+
+- `static cfg(t: TablaCongreso) -> Dictionary` — Reglas del retiro (data/leyes.json › tabla_congreso › retiro); {} si no están.
+- `static opcion(t: TablaCongreso, id: String) -> Dictionary` — Una de las maneras de retirarlo, por id; {} si no existe.
+- `static verificar(t: TablaCongreso, accion: String, id: String) -> Dictionary` — Lo llama TablaCongreso.verificar con el proyecto ya encontrado en trámite. `id` vacío: si se puede retirar de alguna manera.
+- `static pagado(m: MotorTurno, cid: String) -> float` — Capital que llevas puesto en urgencias de este proyecto desde que lo presentaste por última vez.
+- `static aliados(m: MotorTurno, cid: String) -> Dictionary` — Aliados que piden y que rechazan los proyectos de esa área: {pide: [id], rechaza: [id]}.
+- `static semana_libre(m: MotorTurno, cid: String) -> int` — Semana hasta la que ya esperaba esta ley cuando volvió en versión reducida: retirarla no borra el año del Art. 68. 0 si no esperaba.
+- `static espera(m: MotorTurno, cid: String, o: Dictionary) -> int` — Semanas para volver a presentarlo: las de la manera elegida, o las que falten de su rechazo si era una versión reducida.
+- `static fue_retirada(m: MotorTurno, cid: String) -> bool` — Lo último que le pasó en el Congreso fue que la retiraste, sin que antes la rechazaran (una versión reducida viene de un rechazo).
+- `static prob(m: MotorTurno, cid: String) -> float` — Probabilidad de que se apruebe si sigue en trámite (0 a 1); -1 si ya no está.
+- `static prever(m: MotorTurno, cid: String, id: String) -> Dictionary` — Qué pasaría (solo lectura): {puede, razon, movimientos, capital, aprobacion, pide, rechaza, aliados, espera}.
+- `static aplicar(t: TablaCongreso, cid: String, id: String) -> Dictionary` — Retira el proyecto (ya verificado) y lo anota en el registro. Devuelve lo previsto más {ok, texto}.
+
+## `RetoLinea` (`sim/reto_linea.gd`)
+
+- `static centros(a: AnalisisLinea) -> Array` — Las comunas del plano, por nombre: [{i, n, hab, p: centro de su población en el plano 0..1}…].
+- `static de_semana(clave: String, l: LineasLibres) -> Dictionary` — El reto de esa semana: {clave, a, b: comunas, tope: US$ millones, regla: {id, nombre, modos}, meta: viajes al día de la mejor línea simple}.
+- `avanzar() -> bool` — Prueba una línea simple más; true si el reto ya está listo. Así la pantalla lo prepara de a poco, sin detenerse.
+- `static revisar(l: LineasLibres, r: Dictionary, est: PackedVector2Array, estudio: Dictionary) -> Dictionary` — ¿Cumple el reto? {ok, razon («reto_sale» y «reto_llega», con la comuna que falta; «reto_tipo»; «reto_caro», con cuánto se pasa), …}.
+- `static estrellas(l: LineasLibres, r: Dictionary, viajes: float) -> int` — De una a tres: cumplir el reto, igualar a la línea simple y superarla con holgura.
 
 ## `RitmoEventos` (`sim/ritmo_eventos.gd`)
 
@@ -3042,6 +3233,25 @@
 - `static salto(m: MotorTurno, dias_oposicion: int = -1) -> int` — Días que salta el reloj al cerrar la oposición, para que la campaña parta 8 semanas antes de la primera vuelta que toca (en múltiplos de
 - `static primera_vuelta(anio: int) -> float` — Unix de la primera vuelta presidencial de ese año: el tercer domingo de noviembre (Constitución, art. 26; 16-nov-2025, 20-nov-2033).
 
+## `SuspensionAcuerdos` (`sim/suspension_acuerdos.gd`)
+
+- `static cfg(ac: MotorAcuerdos) -> Dictionary` — Las cifras, en leyes.json › acuerdos › suspension; vacías (nada se suspende) en una partida empezada antes de esta regla.
+- `static activa(ac: MotorAcuerdos) -> bool` — ¿Hoy los acuerdos se pueden suspender? No en otra época ni en una partida de antes de la regla.
+- `static situacion(ac: MotorAcuerdos, id: String) -> Dictionary` — {} si está normal; si no {f, t, propia, resp}.
+- `static suspendido(ac: MotorAcuerdos, id: String) -> bool` — ¿Hoy no rige, porque lo suspendieron o porque lo dejaste?
+- `static caida(ac: MotorAcuerdos, id: String, extra: float = 0.0, con: Array = []) -> float` — Cuántos puntos bajó la relación media con sus socios desde la de siempre (negativo si mejoró). `extra`: si además se moviera eso (con
+- `static regiones_de(ac: MotorAcuerdos, id: String) -> Dictionary` — {gana: regiones que venden a esos países, cede: regiones cuyos productores compiten con ellos}, según su perfil productivo.
+- `static golpe(ac: MotorAcuerdos, id: String) -> float` — Puntos de aprobación que pierde cada región que vende a esos países si el acuerdo se cae.
+- `static al_firmar(ac: MotorAcuerdos, id: String) -> void` — Un acuerdo nuevo entra en vigor: lo celebran las regiones que le venden y lo resienten las que compiten.
+- `static peso_suspendido(ac: MotorAcuerdos) -> float` — Peso de los acuerdos reales suspendidos: lo que la economía de partida ya traía y hoy falta.
+- `static semana(ac: MotorAcuerdos) -> void` — Cada `cada_semanas` de gobierno: avisos nuevos, suspensiones que vencen y acuerdos que vuelven. Solo mira los países cuya relación se movió.
+- `static opciones(ac: MotorAcuerdos, id: String) -> Array` — Las respuestas que hoy tienen sentido: «no ceder» solo mientras es un aviso.
+- `static verificar(ac: MotorAcuerdos, accion: String, id: String, op: String = "") -> Dictionary` — ¿Se puede responder a la tensión («responder», con opción) o dejar el acuerdo («dejar»)? {ok} o {ok: false, razon}.
+- `static prever(ac: MotorAcuerdos, id: String, op: String) -> Dictionary` — Qué pasaría al responder (solo lectura): lo que de verdad se movería hoy, con topes y rendimientos ya contados.
+- `static prever_dejar(ac: MotorAcuerdos, id: String) -> Dictionary` — Lo mismo para retirarse por decisión propia.
+- `static hacer(ac: MotorAcuerdos, accion: String, id: String, op: String = "") -> Dictionary` — Responde a una tensión o deja un acuerdo, y lo guarda para el replay. {ok, …} o {ok: false, razon} sin cambiar nada.
+- `static aplicar(ac: MotorAcuerdos, accion: String, id: String, op: String) -> Dictionary` — Aplica una respuesta ya verificada (lo usan el botón y la repetición de partidas).
+
 ## `TablaCongreso` (`sim/tabla_congreso.gd`)
 
 - `cfg() -> Dictionary` — leyes.json › tabla_congreso ({} si no existe: el módulo queda apagado).
@@ -3139,6 +3349,19 @@
 - `postura(post: String) -> Dictionary` — Cambia la postura de la ronda en curso. {ok} o {ok:false, razon}.
 - `amanecer() -> void` — Cierra la ronda que vence: la postura aplica su efecto, la ronda resulta o no, y con todas cerradas vota el Congreso.
 - `reproducir(ent: Dictionary) -> void` — Replay de las entradas «tratado» y «postura» del módulo «exterior».
+
+## `TrazoLinea` (`sim/trazo_linea.gd`)
+
+- `static radio(a: Vector2, b: Vector2, c: Vector2, esc: Vector2) -> float` — Radio en metros de la curva más amplia que cabe en el vértice b, usando hasta la mitad de cada lado; INF si va derecho.
+- `static limpiar(tramos: Array[PackedVector2Array], mo: Dictionary, esc: Vector2) -> float` — Quita de cada tramo los quiebres que ese tipo no puede doblar, si cortar por ahí no lo aleja más de `corta_m` de la calle. Las
+- `static curvar(tramos: Array[PackedVector2Array], mo: Dictionary, esc: Vector2) -> Dictionary` — El recorrido con sus curvas, pasando por las estaciones: {pts, km_tramos, km, cerradas: [{p, m, i: estación anterior}], radios}.
+- `static minutos(kms: PackedFloat32Array, radios: PackedFloat32Array, ma: Dictionary) -> float` — Minutos de punta a punta. `ma`: {kmh: velocidad máxima, acel: m/s², parada_s, cruces_s: segundos por km en semáforos, lateral: m/s² que se
+
+## `UmbralEleccion` (`sim/umbral_eleccion.gd`)
+
+- `static de_ronda(m: MotorTurno, ronda: int = 0) -> float` — Umbral de la vuelta `ronda` (1 o 2); con 0, el de la vuelta que se juega ahora.
+- `static gana(m: MotorTurno, voto: float, ronda: int = 0) -> bool` — ¿El voto `voto` gana esa vuelta (0: la que se juega ahora)? 1ª: llega al umbral del juego; 2ª: pasa del 50 %.
+- `static vuelta(m: MotorTurno) -> int` — La vuelta contra la que se miden la encuesta y los avisos: la que se juega; en una partida empezada antes, siempre la primera.
 
 ## `UnidadFiscal` (`sim/unidad_fiscal.gd`)
 
