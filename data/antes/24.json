@@ -1,0 +1,27 @@
+{
+ "nota": "Generado por tools/generar_antes.gd: lo que cambió en los datos después de la versión 24 del guardado (sim/datos_antes.gd). No editar a mano.",
+ "parche": {
+  "entra": {
+   "leyes": {
+    "entra": {
+     "consultas_ministros": {
+      "quita": [
+       "dolido_bajo"
+      ]
+     },
+     "movimientos_internos": {
+      "quita": [
+       "personas"
+      ]
+     },
+     "tecnologias": {
+      "quita": [
+       "impulso"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "version": 24
+}

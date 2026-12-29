@@ -14,7 +14,7 @@ Estado al 23 nov 2026. Marcado: **Hecho** (modelado), **Simplificado** (aproxima
 | Potestad reglamentaria (decretos) | **Simplificado** | Decreto supremo: 7 días, sin votación, con riesgo TC. No se modela toma de razón de la Contraloría. |
 | Elección presidencial con **segunda vuelta** | **Simplificado** | Los documentos usan una sola votación con umbral 50 % sobre la aprobación. Real: si nadie supera el 50 % de los votos válidos hay balotaje entre las dos primeras mayorías. **Pendiente** (propuesta para Fase 4: segunda vuelta con 1 turno extra y candidatos rivales). |
 | 25 ministerios | **Hecho** | Lista de 25 carteras (con Seguridad Pública). Alias ficticios. Verificar nombres oficiales vigentes. |
-| 16 regiones | **Hecho** | Mapa con límites reales simplificados; población del Censo 2017 (cifras de memoria, **verificar** con INE; ya existe Censo 2024). |
+| 16 regiones | **Hecho** | Mapa con límites reales simplificados; población censada del Censo 2024 (INE), en miles. |
 | Cuenta Pública anual y Ley de Presupuestos | **Hecho (calendario)** | Eventos programados en los días ~82 y ~204 de cada año del mandato (1 de junio y 30 de septiembre contados desde el 11 de marzo). |
 | Ley de Presupuestos con plazo de 60 días en el Congreso | **Pendiente** | Hoy es solo un evento con efectos. |
 

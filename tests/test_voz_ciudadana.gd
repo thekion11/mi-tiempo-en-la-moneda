@@ -29,7 +29,7 @@ func _datos(datos: Dictionary) -> void:
 	var cartas := {}
 	for c in datos["cartas"]:
 		cartas[String(c["id"])] = String(c.get("categoria", ""))
-	_check((d["concretas"] as Dictionary).size() == 12 and (d["nombres"] as Dictionary).size() == 8 and (d["ambiguas"] as Dictionary).size() == 10 and (d["contingencias"] as Dictionary).size() == 20, "12 exigencias, 8 lugares, 10 cartas ambiguas y 20 contingencias")
+	_check((d["concretas"] as Dictionary).size() == 13 and (d["nombres"] as Dictionary).size() == 8 and (d["ambiguas"] as Dictionary).size() == 10 and (d["contingencias"] as Dictionary).size() == 20, "13 exigencias, 8 lugares, 10 cartas ambiguas y 20 contingencias")
 	for g in VozCiudadana.GRUPOS:
 		for id in d[g]:
 			var x: Dictionary = d[g][id]

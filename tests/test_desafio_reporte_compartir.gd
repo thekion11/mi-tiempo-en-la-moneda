@@ -73,7 +73,7 @@ func _condiciones(datos: Dictionary) -> void:
 		sin["modificador"] = {"id": "nada", "nombre": "", "descripcion": ""}
 		var p0 := DesafioSemanal.partido(sin, datos)
 		_check(ValidarGuardado.partido_valido(p), "el partido del modificador %s es válido" % m["id"])
-		_check(p["indicadores_iniciales"] != p0["indicadores_iniciales"] or p["desafio"].has("economia"), "el modificador %s cambia algo" % m["id"])
+		_check(p["indicadores_iniciales"] != p0["indicadores_iniciales"] or p["desafio"].has("economia") or p["desafio"].has("aprobacion_al_asumir"), "el modificador %s cambia algo" % m["id"])
 		_check(p["duracion"] == "corta" and p["desafio"]["semana"] == String(a["clave"]), "el desafío es corto y lleva su semana")
 
 
