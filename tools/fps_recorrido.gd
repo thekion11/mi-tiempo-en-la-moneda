@@ -28,6 +28,8 @@ func _correr() -> void:
 	lienzo.add_child(capa)
 	if not a.has("liviana"):
 		mapa.alta_calidad()
+	else:
+		mapa.detalle_tren = false  # calidad liviana: el vehículo sin puertas, equipos ni bogies
 	await process_frame
 	var linea: Dictionary = e["linea"]
 	mapa.poner_linea(linea, e["color"], linea["elevada"], e["previas"],

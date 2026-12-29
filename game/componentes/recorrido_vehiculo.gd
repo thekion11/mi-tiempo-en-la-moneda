@@ -5,7 +5,7 @@ extends RefCounted
 ## franja del color de la línea, bajos y bogies; el primero y el último llevan frente con parabrisas y luces, y entre coches va
 ## el fuelle. Con `detalle` falso (calidad liviana) cada coche lleva solo caja, ventanas, franja y frente.
 ## Aspecto: Línea 7 real (Alstom Metropolis AS-22-UTO: cinco coches, 102 m, acero inoxidable, frente negro, cuatro puertas por
-## lado; Alstom, ene-2026). Lo demás es inventado y verosímil; ver animacion/material-rodante.md. Solo presentación.
+## lado; Alstom, ene-2026). Lo demás es inventado y verosímil; ver recursos/modelos_3d/vehiculos/material-rodante.md. Solo presentación.
 
 const FORMAS := {
 	# largo y ancho en unidades del mapa antes de escalar; coches cortos: un coche largo se salía de una curva cerrada
@@ -21,6 +21,8 @@ const FORMAS := {
 		"frente": Color(0.95, 0.95, 0.95), "bajo": Color(0.18, 0.18, 0.19), "puerta": Color(0.25, 0.26, 0.28), "techo": Color(0.88, 0.88, 0.88),
 		"ruedas": true},
 }
+const MODELOS := "res://game/modelos/vehiculos.glb"  # hecho en Blender: recursos/modelos_3d/vehiculos (script y .blend)
+const ANCHO_MODELO := 0.42 * 0.85  # el modelo mide 1 de ancho y FORMAS.largo / esto de largo (sin el fuelle)
 const VIDRIO := Color(0.13, 0.17, 0.21)
 const FUELLE := Color(0.12, 0.12, 0.13)
 const LUZ := Color(1.0, 0.98, 0.86)
@@ -53,11 +55,33 @@ static func armar(padre: Node3D, tipo: String, color: Color, escala: float, _mat
 	var h := w * float(f["alto"]) / float(f["ancho"]) * 0.45  # algo bajo: con la cámara inclinada un coche alto parecía salirse de la línea
 	var l := float(f["largo"]) * escala
 	var hueco := float(f["hueco"]) * escala
+	var n := int(f["coches"])
+	var modelo := _mallas(tipo, detalle)
+	if not modelo.is_empty():  # el modelo de Blender: cada coche es un nodo vacío con la malla dentro, a su medida
+		var linea := StandardMaterial3D.new()
+		linea.albedo_color = color
+		linea.roughness = 0.5
+		for k in range(n):
+			var mi := MeshInstance3D.new()
+			var dentro := MeshInstance3D.new()
+			var punta := k == 0 or (k == n - 1 and tipo != "bus")  # el último coche es el de cabeza dado vuelta (el bus termina en un cuerpo)
+			dentro.mesh = modelo["cabeza" if punta else "medio"]
+			dentro.scale = Vector3(w, w, l * ANCHO_MODELO / float(f["largo"]))
+			dentro.position.y = -w * 0.2  # el modelo nace del suelo (las ruedas en 0) y el coche armado a mano, del centro
+			if k == n - 1 and punta and n > 1:
+				dentro.rotation.y = PI
+			for i in range(dentro.mesh.get_surface_count()):
+				if String(dentro.mesh.surface_get_material(i).resource_name) == "linea":
+					dentro.set_surface_override_material(i, linea)
+			mi.add_child(dentro)
+			mi.visible = false
+			padre.add_child(mi)
+			res.append(mi)
+		return res
 	var m := StandardMaterial3D.new()
 	m.vertex_color_use_as_albedo = true
 	m.roughness = 0.55
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED  # las cajas se arman sin cuidar el sentido de sus caras
-	var n := int(f["coches"])
 	for k in range(n):
 		var mi := MeshInstance3D.new()
 		mi.mesh = coche(tipo, color, Vector3(w, h, l), hueco if k < n - 1 else 0.0, k == 0, k == n - 1, detalle)
@@ -66,6 +90,21 @@ static func armar(padre: Node3D, tipo: String, color: Color, escala: float, _mat
 		padre.add_child(mi)
 		res.append(mi)
 	return res
+
+
+static func _mallas(tipo: String, detalle: bool) -> Dictionary:
+	## {cabeza, medio}: las mallas del modelo de Blender para ese tipo, cercanas o livianas; vacío si el modelo no carga.
+	var escena: PackedScene = load(MODELOS) if ResourceLoader.exists(MODELOS) else null
+	if escena == null:
+		return {}
+	var raiz := escena.instantiate()
+	var res := {}
+	for parte in ["cabeza", "medio"]:
+		var nodo := raiz.find_child("%s_%s%s" % [tipo, parte, "" if detalle else "_liviana"], true, false)
+		if nodo is MeshInstance3D:
+			res[parte] = (nodo as MeshInstance3D).mesh
+	raiz.free()
+	return res if res.size() == 2 else {}
 
 
 static func coche(tipo: String, linea: Color, t: Vector3, hueco: float, frente: bool, cola: bool, detalle: bool) -> ArrayMesh:
