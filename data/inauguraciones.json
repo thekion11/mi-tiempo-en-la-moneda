@@ -25,6 +25,21 @@
    "A": "tranvia",
    "B": "tranvia",
    "C": "tranvia"
+  },
+  "libre_metro": {
+   "A": "metro_subterraneo"
+  },
+  "libre_viaducto": {
+   "A": "metro_viaducto"
+  },
+  "libre_tranvia": {
+   "A": "tranvia"
+  },
+  "libre_tren": {
+   "A": "tren"
+  },
+  "libre_buses": {
+   "A": "corredor_buses"
   }
  },
  "orden_remates": [
@@ -339,8 +354,7 @@
      "desde": 0.72,
      "hasta": 1,
      "camara": "llegada",
-     "texto": "{ultima}. La promesa más repetida llegó al andén.",
-     "sin_estaciones": "La promesa más repetida llegó al andén."
+     "texto": "La promesa más repetida llegó al andén."
     }
    ]
   },

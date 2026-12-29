@@ -49,7 +49,7 @@ func _antetitulo() -> String:
 
 func _marcas() -> Dictionary:
 	var ln: Dictionary = _dia["linea"]
-	return {"estacion": String(ln["nombres_estaciones"][int(_dia["est"])]), "linea": Idioma.t("la línea %s") % _dia["lin"]}
+	return {"estacion": RedCrecimiento.estacion(ImprevistosObra.nombre_estacion(ln, int(_dia["est"]))), "linea": Idioma.t("la línea %s") % _dia["lin"]}
 
 
 func _escena() -> Control:

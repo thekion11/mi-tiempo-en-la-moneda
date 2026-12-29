@@ -29,7 +29,7 @@ La OFL permite uso comercial e incrustar la fuente en el juego; pide incluir el 
 |---|---|---|---|
 | Ilustraciones de cartas por categoría (`game/arte/cartas/`, 38 imágenes) | Generadas con herramientas de IA de imágenes (Figma AI, Gemini y Canva) a partir de prompts propios (`docs/ARTE_PROMPTS.md`) | Términos de uso de cada servicio | **Revisar términos de uso comercial** de cada servicio con la cuenta con que se generaron. |
 | Portada vertical (`game/arte/marca/portada.jpg`), portada del menú (`game/arte/pantallas/menu.jpg`), fondo de eventos sociales (`game/arte/eventos/social.jpg`) y emblema (`game/arte/marca/emblema.png`) | Arte aportado por el dueño, hecho con herramientas de IA (Gemini y Canva) | Términos de uso de cada servicio | **Revisar términos de uso comercial.** Confirmar con qué herramienta se hizo cada una. |
-| Fondos de eventos (`game/arte/eventos/`, salvo `social.jpg`), pantallas de cambio de mando, fin y derrota, ilustraciones de cartas del plan (`game/arte/cartas_id/`), icono, pantalla de carga e `icon.svg` | Obra propia: vector escrito en código (`tools/arte/*.py`) | Propia | Sin trámite. |
+| Fondos de eventos (`game/arte/eventos/`, salvo `social.jpg`), pantallas de cambio de mando, fin y derrota, ilustraciones de cartas del plan (`game/arte/cartas_id/`) y de las líneas propias (`game/arte/lineas/`), icono, pantalla de carga e `icon.svg` | Obra propia: vector escrito en código (`tools/arte/*.py`) | Propia | Sin trámite. |
 | Retratos de personajes | Obra propia: caricaturas de píxeles dibujadas por código (`PersonajePixel`), nunca fotos | Propia | Sin trámite. |
 
 ## 4. Mapas y datos geográficos

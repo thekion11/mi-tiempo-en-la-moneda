@@ -128,6 +128,23 @@ func amanecer() -> void:
 			faltantes.pop_front()  # no quedaba ninguno para esta obra
 
 
+static func correr(e: EstadoSimulacion, lin: String, suma: int) -> void:
+	## Se agregaron `suma` estaciones antes de la primera: cada imprevisto sigue en la suya (los de la ampliación venían contados hacia atrás).
+	var s: Dictionary = e.extra.get(MODULO, _NADA)
+	for x in (s.get("h", []) as Array) + ([s["act"]] if not (s.get("act", _NADA) as Dictionary).is_empty() else []):
+		if String(x["lin"]) == lin:
+			x["est"] = int(x["est"]) + suma
+
+
+static func nombre_estacion(ln: Dictionary, i: int) -> String:
+	## Nombre de esa estación, también si es de una ampliación en obras: sigue después de la última o, si crece por el inicio, va en negativo.
+	var n: Array = ln["nombres_estaciones"]
+	if i >= 0 and i < n.size():
+		return String(n[i])
+	var am: Array = ln["ampliaciones"][0]["nombres_estaciones"]
+	return String(am[i - n.size() if i >= 0 else -i - 1])
+
+
 func _momentos(id: String) -> Array:
 	## En qué parte de la obra llega cada imprevisto (0 a 1): uno seguro y otro que puede no llegar.
 	var res := []
@@ -138,7 +155,7 @@ func _momentos(id: String) -> Array:
 	return res
 
 
-func _donde(_m: MotorTurno, ln: Dictionary) -> Array:
+func por_donde(_m: MotorTurno, ln: Dictionary) -> Array:
 	## Por dónde va la obra: subterranea, superficie o elevada (una mixta tiene dos).
 	var vr := String(_m.mod.metro.estado(String(ln["id"])).get("vr", ln["variante"]))
 	return cfg()["donde"].get(String(ln["prop"]), _NADA).get(vr, ["superficie"])
@@ -149,11 +166,13 @@ func _llega(_m: MotorTurno, s: Dictionary, ob: Dictionary, lin: String, av: floa
 	var ln := _linea(_m, lin)
 	if ln.is_empty() or (ln["estaciones"] as Array).is_empty():
 		return false
-	var donde := _donde(_m, ln)
+	var donde := por_donde(_m, ln)
 	var expro := 0
 	for v in _m.catalogo_propuestas.get(String(ln["prop"]), _NADA).get("variantes", []):
 		if String(v["id"]) == String(_m.mod.metro.estado(lin).get("vr", ln["variante"])):
 			expro = int(v["expropiaciones"])
+	var am: Dictionary = ln["ampliaciones"][0] if ob.has("ampliacion") else _NADA
+	expro = int((am if not am.is_empty() else ln).get("casas", expro))  # las trazadas a mano traen las del análisis
 	var usados: Array = (s["h"] as Array).filter(func(x: Dictionary) -> bool: return String(x["lin"]) == lin or int(x["c"]) == _m.estado.ciclo).map(func(x: Dictionary) -> String: return String(x["id"]))
 	var en_faena := av >= float(cfg()["reglas"]["faena"])
 	var lista: Array[String] = []
@@ -171,7 +190,13 @@ func _llega(_m: MotorTurno, s: Dictionary, ob: Dictionary, lin: String, av: floa
 	var sal := "%s:%d" % [ob["id"], ob["dias_avanzados"]]
 	var desde := _m.mod.metro.estaciones_abiertas(lin) if _m.mod.metro.funciona(lin) else 0  # con el primer tramo abierto, solo donde sigue la obra
 	var n := (ln["estaciones"] as Array).size()
-	s["act"] = {"id": lista[int(_azar("caso:" + sal) * float(lista.size()))], "ob": String(ob["id"]), "lin": lin, "est": mini(n - 1, desde + int(_azar("est:" + sal) * float(n - desde))),
+	if not am.is_empty():  # la ampliación se cava en sus estaciones, no en las que ya funcionan
+		desde = n
+		n += (am["estaciones"] as Array).size()
+	var est := mini(n - 1, desde + int(_azar("est:" + sal) * float(n - desde)))
+	if String(am.get("desde", "")) == "ini":
+		est = desde - est - 1  # hacia atrás desde la primera: -1, -2…
+	s["act"] = {"id": lista[int(_azar("caso:" + sal) * float(lista.size()))], "ob": String(ob["id"]), "lin": lin, "est": est,
 			"sem": _m.eventos.semana_abs(), "c": _m.estado.ciclo}
 	ob["pausa"] = int(cfg()["reglas"]["espera_semanas"])
 	_m.estado.registrar_accion("imprevisto", {"fase": "llega", "id": s["act"]["id"], "lin": lin}, true)
@@ -186,7 +211,7 @@ static func region_barrio(_m: MotorTurno, prop: String) -> String:
 func _marcas(_m: MotorTurno, s: Dictionary) -> void:
 	## Lo que una estación conservó se celebra una vez, el día que abre.
 	for x in s["h"]:
-		if int(x["v"]) == 1 and _m.mod.metro.funciona(String(x["lin"])) and _m.mod.metro.estaciones_abiertas(String(x["lin"])) > int(x["est"]):
+		if int(x["v"]) == 1 and int(x["est"]) >= 0 and _m.mod.metro.funciona(String(x["lin"])) and _m.mod.metro.estaciones_abiertas(String(x["lin"])) > int(x["est"]):
 			x["v"] = 2
 			_m.fx.causa_en_curso = String(cfg()["reglas"]["texto_marca"])
 			_m.fx.aplicar_efecto({"ind": "aprobacion", "delta": float(cfg()["reglas"]["marca_ap"])}, 1.0, region_barrio(_m, String(_linea(_m, String(x["lin"])).get("prop", ""))))

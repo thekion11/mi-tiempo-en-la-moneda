@@ -10,9 +10,10 @@ static func metros_a_px(m: float, tam: Vector2, margen: Vector2) -> float:
 	return m / (M_ANCHO / maxf(1.0, UrbanoBase.area(tam, margen).size.x))
 
 
-static func redondear(pts: PackedVector2Array, radio: float, pasos: int = 4) -> PackedVector2Array:
+static func redondear(pts: PackedVector2Array, radio: float, pasos: int = 4, fijos := PackedVector2Array()) -> PackedVector2Array:
 	## Cada vértice interior se sustituye por un arco (Bézier cuadrático) de hasta `radio` px: quita los codos de los trazados
-	## simplificados sin alejarse de la geometría original más que ese radio.
+	## simplificados sin alejarse de la geometría original más que ese radio. En los vértices `fijos` (las estaciones) la curva es mucho
+	## más cerrada, para que el recorrido pase por ellas.
 	if pts.size() < 3 or radio <= 0.0:
 		return pts
 	var out := PackedVector2Array([pts[0]])
@@ -20,8 +21,13 @@ static func redondear(pts: PackedVector2Array, radio: float, pasos: int = 4) -> 
 		var a := pts[i - 1]
 		var b := pts[i]
 		var c := pts[i + 1]
-		var d1 := minf(radio, a.distance_to(b) * 0.45)
-		var d2 := minf(radio, b.distance_to(c) * 0.45)
+		var r := radio
+		for q in fijos:
+			if q.distance_squared_to(b) < 0.01:
+				r = radio * 0.2
+				break
+		var d1 := minf(r, a.distance_to(b) * 0.45)
+		var d2 := minf(r, b.distance_to(c) * 0.45)
 		var p0 := b + (a - b).normalized() * d1
 		var p2 := b + (c - b).normalized() * d2
 		for k in range(pasos + 1):

@@ -192,7 +192,7 @@ def construir_grafo(carreteras, rio_plano):
     nodos = [{"id": ids[r], "x": round(plano(*pos[r])[0], 5), "y": round(plano(*pos[r])[1], 5)} for r in nodos_ids]
     out = []
     for (ra, rb), e in sorted(unicas.items()):
-        poly = dp([tuple(p) for p in e["poly"]], 0.0006)
+        poly = dp([tuple(p) for p in (e["poly"] if e["a"] == ra else e["poly"][::-1])], 0.0006)  # siempre de «a» a «b»: al revés, el recorrido zigzaguea
         mid = ((poly[0][0] + poly[-1][0]) / 2, (poly[0][1] + poly[-1][1]) / 2)
         cx, cy = plano(*CENTRO)
         dens = max(0.0, 1.0 - math.hypot(mid[0] - cx, mid[1] - cy) / 0.55)

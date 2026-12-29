@@ -13,7 +13,7 @@ const RADIO_COMUNA_LEJOS_M := 15000.0  # sin comuna a menos de RADIO_COMUNA_M: l
 const RADIO_COMUNA_M := 3500.0  # sin lugar ni estación cerca, el nombre de la comuna si su centro queda a menos de esto
 const LARGO_MAX := 22  # largo de un nombre sugerido, antes del número que lo desambigua
 const LARGO_COMBINACION := 26  # el nombre de una estación existente no se corta (el juego guarda hasta 26)
-const ARTICULOS := ["de", "del", "la", "las", "los", "el"]
+const ARTICULOS := ["de", "del", "la", "las", "los", "el", "y"]
 
 
 static func metros(a: Array, b: Array) -> float:
@@ -53,7 +53,7 @@ static func sugerir(posiciones: Array) -> Array[String]:
 			for e in d.get("estaciones", []):
 				var ds := metros(p, e["p"])
 				var punto := _cardinal(e["p"], p)
-				var corto := _acortar(String(e["n"]), LARGO_MAX - punto.length() - 1)  # se acorta el nombre, no el punto
+				var corto := acortar(String(e["n"]), LARGO_MAX - punto.length() - 1)  # se acorta el nombre, no el punto
 				var cand := "%s %s" % [corto, punto]
 				var entero := (" " + String(e["n"])).ends_with(" " + corto)  # en palabras enteras: nunca «Latinoamerican Oriente»
 				entero = entero and not corto.get_slice(" ", corto.get_slice_count(" ") - 1) in ["Norte", "Sur", "Oriente", "Poniente"]  # ni «Campus Oriente Oriente»
@@ -72,7 +72,7 @@ static func sugerir(posiciones: Array) -> Array[String]:
 					base = String(c[0])
 		if base == "":
 			base = Idioma.t("Estación %d") % (k + 1)
-		base = _acortar(base, LARGO_COMBINACION) if not comb.is_empty() else base.left(LARGO_MAX)  # una combinación, en palabras enteras
+		base = acortar(base, LARGO_COMBINACION) if not comb.is_empty() else base.left(LARGO_MAX)  # una combinación, en palabras enteras
 		var nombre := base
 		var n := 2
 		while usados.has(nombre):
@@ -95,7 +95,31 @@ static func combina_con(p: Array) -> Array:
 	return res
 
 
-static func _acortar(nombre: String, largo: int) -> String:
+static func candidatos(p: Array) -> Array[String]:
+	## Todos los nombres que le calzan a una estación en `p`, del mejor al peor: los lugares cercanos, las estaciones reales de alrededor con su
+	## punto cardinal y su comuna. Ninguno es el de una estación real. Para quien prefiere otro nombre antes que numerar el primero.
+	var d := UrbanoBase.datos()
+	var reales := {}
+	for e in d.get("estaciones", []):
+		reales[String(e["n"])] = true
+	var res: Array[String] = []
+	for x in [["lugares", RADIO_LUGAR_M], ["estaciones", RADIO_ESTACION_M]]:
+		var cerca: Array = []
+		for l in d.get(x[0], []):
+			var m := metros(p, l["p"])
+			if m < float(x[1]):
+				cerca.append([m, String(l["n"]) if x[0] == "lugares" else "%s %s" % [l["n"], _cardinal(l["p"], p)]])
+		cerca.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+		for c in cerca:
+			if not reales.has(c[1]) and not res.has(c[1]):
+				res.append(c[1])
+	var com := _comuna_y_centro(p, RADIO_COMUNA_LEJOS_M)
+	if not com.is_empty():
+		res.append("%s %s" % [com[0], _cardinal8(com[1], p)])
+	return res
+
+
+static func acortar(nombre: String, largo: int) -> String:
 	## «Hernando de Magallanes» en 12 letras: «Magallanes» (se quitan palabras del principio, no se corta una palabra).
 	var palabras := nombre.split(" ", false)
 	var quitadas := 0
