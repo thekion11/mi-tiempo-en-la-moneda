@@ -111,6 +111,7 @@ func _tarjeta_faccion(f: Dictionary) -> Control:
 	var cara := PersonajePixel.new()
 	cara.nombre = String(lider["nombre"])
 	cara.rol = "dirigente"
+	cara.pistas = {"fem": String(lider["genero"]) == "f"}
 	cara.escala = 2
 	cara.encuadre = "cara"
 	cara.animado = false

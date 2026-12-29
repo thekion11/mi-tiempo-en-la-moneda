@@ -157,7 +157,7 @@ func _respuestas(datos: Dictionary) -> void:
 	SuspensionAcuerdos.hacer(g.mod.acuerdos, "responder", "eeuu", "delegacion")
 	var v := SuspensionAcuerdos.verificar(g.mod.acuerdos, "responder", "eeuu", "ceder")
 	SuspensionAcuerdos.hacer(g.mod.acuerdos, "dejar", "eeuu")
-	_check(String(SuspensionAcuerdos.verificar(g.mod.acuerdos, "responder", "eeuu", "ceder").get("razon", "")) == "acuerdo_respuesta_reciente", "dejarlo no se salta la espera")
+	_check(String(SuspensionAcuerdos.verificar(g.mod.acuerdos, "responder", "eeuu", "ceder").get("razon", "")) == "acuerdo_recien_dejado", "dejarlo no se salta la espera")
 	_check(String(v.get("razon", "")) == "acuerdo_respuesta_reciente" and int(v["semanas"]) == 4 and Razones.TEXTOS.has(String(v["razon"])), "no se puede insistir la misma semana")
 	g.estado.pa_actual = 0
 	_semanas(g, 4)
@@ -177,6 +177,8 @@ func _dejar(datos: Dictionary) -> void:
 		_check(String(SuspensionAcuerdos.verificar(ac, "dejar", "brasil")["razon"]) == "acuerdo_suspendido", "no se deja dos veces")
 		SuspensionAcuerdos.semana(ac)
 		_check(SuspensionAcuerdos.suspendido(ac, "brasil"), "lo que dejaste no vuelve solo")
+		_check(String(SuspensionAcuerdos.hacer(ac, "responder", "brasil", "ceder").get("razon", "")) == "acuerdo_recien_dejado", "salir y ceder en la misma semana no sube la relación")
+		(ac._st_rw()["sus"]["brasil"] as Dictionary)["resp"] -= int(SuspensionAcuerdos.cfg(ac)["espera_respuesta"])  # pasa la espera
 		_check(bool(SuspensionAcuerdos.prever(ac, "brasil", "delegacion")["vuelve"]) and bool(SuspensionAcuerdos.hacer(ac, "responder", "brasil", "delegacion")["ok"]) and not SuspensionAcuerdos.suspendido(ac, "brasil"), "una delegación lo reabre")
 	_check(m.estado.ind("aprobacion") < ap, "el ciclo deja menos aprobación (%.2f a %.2f)" % [ap, m.estado.ind("aprobacion")])
 	_check(not bool(SuspensionAcuerdos.verificar(ac, "dejar", "tlc_filipinas")["ok"]), "no se deja lo que no se firmó")

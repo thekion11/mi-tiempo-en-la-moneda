@@ -117,6 +117,7 @@ static func registrar_partida(motor: MotorTurno) -> Dictionary:
 	if sec_id != "":
 		registrar(sec_id, [], "", c)  # no entra en el aviso «Nuevo en tu colección: final …», que nombra el final principal
 	res["carrera"] = carrera
+	res["premios"] = PremiosVisuales.recien((c["logros"] as Dictionary).size() - (res["logros"] as Array).size(), (c["logros"] as Dictionary).size())
 	res["periodo_nuevo"] = periodo_nuevo  # Estadisticas cuenta cada fin de periodo una sola vez
 	return res
 
@@ -130,4 +131,6 @@ static func texto_nuevos(nuevos: Dictionary, titulo_final: String) -> String:
 		partes.append(Idioma.t("final «%s»") % titulo_final)
 	if not (nuevos["logros"] as Array).is_empty():
 		partes.append(Tema.cuantos((nuevos["logros"] as Array).size(), "logro", "logros"))
+	for nombre: String in nuevos.get("premios", []):
+		partes.append(Idioma.t("premio para tu retrato: %s") % nombre)
 	return "" if partes.is_empty() else Idioma.t("Nuevo en tu colección: ") + Idioma.t(" y ").join(partes)

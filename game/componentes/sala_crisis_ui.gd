@@ -167,7 +167,7 @@ static func _balance(d: PantallaDia, reloj: RelojCrisis, previas: Array, fin: Ca
 	lineas.append(_elenco("jefe_gabinete", txt, "feliz" if pts >= float(b["bueno"]) else ("molesto" if pts <= float(b["malo"]) else "neutral")))
 	reloj.etapa = 3
 	var dlg := DialogoPersonaje.abrir(d._capa, lineas, [{"texto": Idioma.t("Volver al gobierno"), "detalle": Idioma.t("Los ecos de tus decisiones se sentirán durante semanas."),
-			"nota": Idioma.t(String(motor.mod.sala.tipo(String(u.get("tipo", ""))).get("inspirado", ""))), "accion": func() -> void: pass}])
+			"nota": Idioma.t("Historia real. ") + Idioma.t(String(motor.mod.sala.tipo(String(u.get("tipo", ""))).get("inspirado", ""))), "accion": func() -> void: pass}])
 	dlg.name = "SalaCrisisBalance"
 	if reloj.get_parent() != null:
 		reloj.get_parent().remove_child(reloj)
