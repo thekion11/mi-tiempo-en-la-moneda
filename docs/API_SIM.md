@@ -2770,6 +2770,11 @@
 - `static amanecer(m: MotorTurno) -> void` — Paga una cuota de cada devolución pendiente; las terminadas salen de la lista.
 - `static vueltas(m: MotorTurno, claves: Array, base: PackedFloat64Array, cats: PackedStringArray, cargos: PackedStringArray, w_cob: float, actuales: Array[String], slots: Dictionary, cubiertas: Dictionary, tam: int) -> Array[Dictionary]` — Vueltas de MotorGabinete.rellenar: en cada una entra el candidato de mayor puntaje (base + cobertura si su área no tiene ministro) de
 
+## `RelojPeriodos` (`sim/reloj_periodos.gd`)
+
+- `static marcar(e: EstadoSimulacion) -> void` — El periodo que empieza: posición en el registro y días de carrera cerrados.
+- `static base(e: EstadoSimulacion, i: int) -> int` — Días de carrera ya cerrados al hacer la entrada `i` del registro.
+
 ## `ResumenEstado` (`sim/resumen_estado.gd`)
 
 - `static de(e: EstadoSimulacion) -> Dictionary` — Diccionario resumen de un estado para informes y la interfaz.
