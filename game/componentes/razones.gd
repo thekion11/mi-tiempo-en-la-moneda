@@ -295,7 +295,7 @@ const TEXTOS := {
 	"version_invalida": "Esa versión de la reforma no existe: elige una sola reelección o sin límite.",
 	"region_invalida": "Esa región no sirve para esta carta: toca otra región en el mapa.",
 	"fuera_de_previa": "Las candidaturas parlamentarias se inscriben solo en la etapa previa, antes de la campaña.",
-	"inscripcion_cerrada": "La inscripción de candidaturas cerró el 18 de agosto (Servel): sigue preparando tus listas con cartas hasta la campaña.",
+	"inscripcion_cerrada": "La inscripción de candidaturas ya cerró (Servel): sigue preparando tus listas con cartas hasta la campaña.",
 	"partido_invalido": "Ese partido no puede ir en tu pacto: elige otro de la lista.",
 	"ya_en_pacto": "Ya vas en lista común con ese partido: elige otro o deja el pacto.",
 	"pacto_lleno": "Tu pacto ya tiene el máximo de aliados: deja uno antes de sumar otro.",
@@ -443,8 +443,8 @@ static func texto(r: Dictionary) -> String:
 		var n := int(r["semanas"])
 		t = Idioma.t("El Congreso lo rechazó. Puedes volver a presentarla en %d %s, o reingresar una versión reducida desde «Presentar un proyecto».") % [n, Idioma.t("semana" if n == 1 else "semanas")]
 	if String(r.get("razon", "")) == "fiscal_insuficiente" and r.has("mensaje"):  # el Corrector: cuánto hay, cuánto pide y qué hacer
-		t = "%s %s" % [String(r["mensaje"]), String(r.get("alternativa", t))]
-	var alt := String(r.get("alternativa", ""))  # la salida del Corrector se muestra siempre (#174), sin repetirla
+		t = "%s %s" % [Idioma.t(String(r["mensaje"])), Idioma.t(String(r.get("alternativa", t)))]  # sim/ lo arma en español: FrasesSim
+	var alt := Idioma.t(String(r.get("alternativa", "")))  # la salida del Corrector se muestra siempre (#174), sin repetirla
 	if alt != "" and not t.contains(alt):
 		t = "%s %s" % [t, alt]
 	return t
