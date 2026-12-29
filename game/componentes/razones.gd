@@ -418,21 +418,11 @@ const TEXTOS := {
 	"foco_tema_invalido": "Ese tema no existe: elige uno de los temas de las encuestas.",
 	"noche_sin_escena": "Esta noche nadie te busca, o ya respondiste: vuelve en unas semanas.",
 	"noche_opcion_invalida": "Esa respuesta no existe: elige una de las que muestra la escena.",
-	"linea_no_disponible": "Las líneas se construyen gobernando y en el presente: vuelve cuando estés en La Moneda.",
-	"linea_invalida": "Ese trazado no se entiende: borra las estaciones y vuelve a ponerlas.",
-	"linea_no_ampliable": "Esa línea aún está en obras: espera a que abra para ampliarla.",
-	"linea_pocas_estaciones": "Una línea nueva lleva al menos tres estaciones: toca el mapa donde va la siguiente.",
-	"linea_estaciones_juntas": "Hay dos estaciones a menos de 300 m: separa una o quítala antes de aprobar.",
-	"linea_sin_movimientos": "No te quedan movimientos para aprobarla esta semana: termina la semana y vuelve, tu trazado te espera aquí.",
-	"linea_sin_capital": "No te alcanza el capital político para aprobarla: baja las expropiaciones o termina la semana y junta más.",
-	"linea_corta": "Es muy corta para su tipo: sigue poniendo estaciones para alargarla.",
-	"linea_cerro": "Cruza un cerro por arriba: rodéalo o usa Metro, que pasa por debajo.",
-	"linea_repetida": "Es casi el mismo recorrido de una línea que ya existe: elige otra zona o amplía esa línea.",
 }
 
 
 static func texto(r: Dictionary) -> String:
-	var t := String(TEXTOS.get(String(r.get("razon", "")), Idioma.t("No se pudo realizar la acción: vuelve a intentarlo.")))
+	var t := String(TEXTOS.get(String(r.get("razon", "")), TextosLinea.RAZONES.get(String(r.get("razon", "")), Idioma.t("No se pudo realizar la acción: vuelve a intentarlo."))))
 	if String(r.get("razon", "")) == "pa_insuficiente" and r.has("costo"):  # con la cifra: cuánto pide la carta
 		t = Idioma.t("Esta carta cuesta %d %s. %s") % [int(r["costo"]), Idioma.t("movimiento" if int(r["costo"]) == 1 else "movimientos"), t]
 	if String(r.get("razon", "")) == "capital_carta_insuficiente" and r.has("costo"):

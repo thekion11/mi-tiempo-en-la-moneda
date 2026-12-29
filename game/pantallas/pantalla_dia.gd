@@ -439,9 +439,7 @@ func _abrir_urbano() -> void:
 
 
 func _abrir_linea() -> void:  # construcción libre de líneas (27-dic-2026)
-	var p := PantallaLinea.crear(motor)
-	p.aprobada.connect(func(r: Dictionary) -> void: _avisar(TextosLinea.aprobada(motor, r)); accion_hecha.emit(); _refrescar(); _abrir_panel("comite"))
-	_capa.add_child(p)
+	PantallaLinea.abrir(self)
 
 
 func _abrir_baul() -> void:

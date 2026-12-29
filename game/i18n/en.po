@@ -21941,3 +21941,36 @@ msgstr "%s: its extension opens, with %s more"
 
 msgid "Todavía no se puede presentar: abajo dice por qué. Mueve o agrega una estación."
 msgstr "It can't be presented yet: see why below. Move or add a station."
+
+msgid "El equipo"
+msgstr "The team"
+
+msgid "Lo que dice el equipo"
+msgstr "What the team says"
+
+msgid "nota %s"
+msgstr "grade %s"
+
+msgid "Las cifras"
+msgstr "The figures"
+
+msgid "El costo"
+msgstr "The cost"
+
+msgid "La gente"
+msgstr "The people"
+
+msgid "Combina"
+msgstr "Transfers"
+
+msgid "Fuentes"
+msgstr "Sources"
+
+msgid "DEMORA"
+msgstr "TAKES"
+
+msgid "CAPITAL"
+msgstr "CAPITAL"
+
+msgid "lo que pones para sacarla"
+msgstr "what you spend to get it done"

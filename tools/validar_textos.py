@@ -90,6 +90,7 @@ def main() -> int:
     errores += revisar_lineas(json.loads((DATA / "prensa.json").read_text(encoding="utf-8")), "prensa.json")  # titulares y encuestas (14-dic-2026)
     errores += revisar_lineas(sin_marcas(json.loads((DATA / "voces_escritas.json").read_text(encoding="utf-8"))), "voces_escritas.json")  # voz escrita de cada personaje (15-dic-2026)
     razones = (Path(__file__).resolve().parents[1] / "game" / "componentes" / "razones.gd").read_text(encoding="utf-8")
+    razones += (Path(__file__).resolve().parents[1] / "game" / "componentes" / "textos_linea.gd").read_text(encoding="utf-8").split("const RAZONES", 1)[1].split("}", 1)[0]  # las de trazar una línea
     for clave, texto in re.findall(r'"([a-z_]+)":\s*"([^"]*)"', razones):
         if len(texto) > 140:
             errores.append(f"razones.gd {clave}: {len(texto)} caracteres (máx 140)")

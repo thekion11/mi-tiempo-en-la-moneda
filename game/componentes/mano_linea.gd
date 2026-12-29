@@ -62,6 +62,7 @@ func _acomodar(anima: bool) -> void:
 			orden.erase(i)
 			orden.append(i)
 	var k := 0
+	var abierto := 1.0 if n <= 5 else 4.0 / float(n - 1) * 0.6  # un abanico de muchas cartas se abre menos: las de las puntas quedaban cortadas
 	for i in orden:
 		var id := String(_cartas[i]["id"])
 		var c := CartaLinea.crear(_cartas[i])
@@ -73,8 +74,8 @@ func _acomodar(anima: bool) -> void:
 		var en_fila: int = mini(por, n - fila * por)
 		var paso := 0.0 if en_fila < 2 else minf(aw + 10.0, (size.x - 26.0 - aw) / float(en_fila - 1))
 		var abre := float(i % por) - (en_fila - 1) * 0.5
-		var destino := Vector2((size.x - ManoUI.ANCHO) * 0.5 + paso * abre, alto() - ManoUI.ALTO - 6.0 - (ManoUI.ALTO * escala + SEPARA) * (filas - 1 - fila) + (absf(abre) * absf(abre) * 1.6 if filas == 1 else 0.0))
-		var rot := 0.0 if c.elegida or filas > 1 else abre * (3.2 if n > 2 else 1.6)
+		var destino := Vector2((size.x - ManoUI.ANCHO) * 0.5 + paso * abre, alto() - ManoUI.ALTO - 6.0 - (ManoUI.ALTO * escala + SEPARA) * (filas - 1 - fila) + (absf(abre) * absf(abre) * 1.6 * abierto if filas == 1 else 0.0))
+		var rot := 0.0 if c.elegida or filas > 1 else abre * abierto * (3.2 if n > 2 else 1.6)
 		c.tocada.connect(func(_c: CartaUI) -> void: _tocar(id))
 		add_child(c)
 		ManoAnimada.colocar(c, destino - Vector2(0, 8 if c.elegida else 0), rot, Vector2.ONE * escala * ((1.05 if filas > 1 else 1.1) if c.elegida else 1.0))

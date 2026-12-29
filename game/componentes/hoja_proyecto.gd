@@ -6,8 +6,7 @@ const ESPERA := 0.7  # s antes de poder aprobar
 const TIMBRE := 0.9  # s que se ve la carta timbrada antes de volver al juego
 
 var p: PantallaLinea
-var cara := "carta"  # carta · reverso · nombres
-var _detalle: Control  # el análisis completo
+var cara := "carta"  # carta · reverso · analisis · nombres
 var _carta: Control
 var timbrada := false  # ya está aprobada: falta que caiga el timbre, y «Atrás» no la interrumpe
 var _timbre := 0.0  # 0 a 1: qué tan puesto está el timbre
@@ -27,6 +26,7 @@ func _ready() -> void:
 
 
 func _armar() -> void:
+	_carta = null
 	for x in get_children():
 		remove_child(x)
 		x.queue_free()
@@ -53,7 +53,7 @@ func _armar() -> void:
 	var cab := HBoxContainer.new()
 	cab.add_theme_constant_override("separation", 10)
 	cab.add_child(BotonMapa.crear("volver", tr("Volver"), p._atras))
-	var t := Tema.etiqueta(tr("Ponle nombre") if cara == "nombres" else tr("Tu proyecto"), 22, Tema.TEXTO, true)
+	var t := Tema.etiqueta(tr({"nombres": "Ponle nombre", "analisis": "El análisis"}.get(cara, "Tu proyecto")), 22, Tema.TEXTO, true)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	cab.add_child(t)
@@ -62,6 +62,9 @@ func _armar() -> void:
 		var letrero := LetreroLinea.crear(p)
 		letrero.listo.connect(_girar.bind("carta"))
 		col.add_child(letrero)
+		return
+	if cara == "analisis":
+		col.add_child(MazoAnalisis.crear(AnalisisLineaUI.cartas(p.motor, p.estudio, p.color_actual())))
 		return
 	var sc := ScrollContainer.new()
 	sc.name = "RolloProyecto"
@@ -146,53 +149,12 @@ func _dibujar_timbre(ci: Control) -> void:
 
 
 func _abrir_todo() -> void:
-	_abrir(tr("El análisis"), AnalisisLineaUI.crear(p.motor, p.estudio, p.color_actual()))
-
-
-func _abrir(titulo: String, dentro: Control) -> void:
-	## Hoja clara con el análisis completo: quien quiera, revisa cada cifra y su fuente.
-	var h := ColorRect.new()
-	h.color = Tema.FONDO_CLARO
-	h.name = "HojaDetalle"
-	h.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var col := VBoxContainer.new()
-	col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	col.offset_left = 16.0
-	col.offset_right = -16.0
-	col.offset_top = Tema.margen_superior() + 6.0
-	col.offset_bottom = -maxf(12.0, Tema.margen_inferior())
-	if Disposicion.activa():
-		col.anchor_left = 0.5
-		col.anchor_right = 0.5
-		col.offset_left = -300.0
-		col.offset_right = 300.0
-	col.add_theme_constant_override("separation", 10)
-	var cab := HBoxContainer.new()
-	cab.add_theme_constant_override("separation", 10)
-	var t := Tema.etiqueta(titulo, 22, Tema.TINTA, true)
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	cab.add_child(t)
-	var listo := Tema.boton(tr("Volver a la carta"), Tema.OCEANO, Tema.TEXTO, 13, 46)
-	listo.name = "CerrarDetalle"
-	listo.pressed.connect(func() -> void: cerrar_detalle())
-	cab.add_child(listo)
-	col.add_child(cab)
-	var sc := FilasUI.scroll(dentro)
-	sc.name = "ScrollAnalisis"
-	col.add_child(sc)
-	h.add_child(col)
-	_detalle = h
-	add_child(h)
+	_girar("analisis")
 
 
 func cerrar_detalle() -> bool:
-	## Cierra lo que esté encima de la carta (el análisis, el reverso o los nombres); false si ya se veía la carta.
-	if _detalle != null:
-		remove_child(_detalle)
-		_detalle.queue_free()
-		_detalle = null
-		return true
+	## Vuelve un paso: del análisis al reverso, y del reverso o los nombres a la carta; false si ya se veía la carta.
 	if cara == "carta":
 		return false
-	_girar("carta")
+	_girar("reverso" if cara == "analisis" else "carta")
 	return true

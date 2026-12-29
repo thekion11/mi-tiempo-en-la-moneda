@@ -341,13 +341,13 @@ func _aplicar(p: Dictionary, a: Dictionary, nombres: Dictionary) -> Dictionary:
 			if String(x["id"]) == id:
 				ln = x
 		ln["ampliaciones"] = [{"desde": p["desde"], "trazado": puntos, "estaciones": est.slice(1), "dia_aprobacion": e.dia_actual,
-				"nombres_estaciones": _nombres(nombres, est.size() - 1, (ln["estaciones"] as Array).size()), "km": a["km"], "hab": a["hab"], "viajes": a["viajes"], "musd": a["costo"]}]
+				"nombres_estaciones": _nombres(nombres, est.size() - 1, (ln["estaciones"] as Array).size()), "km": a["km"], "hab": a["hab"], "viajes": a["viajes"], "musd": a["costo"], "casas": a["expropiaciones"]}]
 	else:
 		var propio := String(nombres.get("linea", ""))
 		ln = {"id": id, "nombre": propio if propio != "" else String(c["textos"]["linea"]).format({"id": id}), "nombre_propio": propio != "",
 				"prop": prop, "variante": "A", "trazado": puntos, "estaciones": est, "nombres_estaciones": _nombres(nombres, est.size(), 0),
 				"estado": "en_construccion", "dia_aprobacion": e.dia_actual, "libre": true, "modo": p["modo"],
-				"es_metro": (c["ids_metro"] as Array).has(p["modo"]), "km": a["km"], "hab": a["hab"], "viajes": a["viajes"], "musd": a["costo"], "dec": p["dec"]}
+				"es_metro": (c["ids_metro"] as Array).has(p["modo"]), "km": a["km"], "hab": a["hab"], "viajes": a["viajes"], "musd": a["costo"], "casas": a["expropiaciones"], "dec": p["dec"]}
 		e.lineas_jugador.append(ln)
 	_m.fx.causa_en_curso = String(ln["nombre"])
 	for ef in [{"ind": "fiscal", "delta": -float(a["fiscal"])}, {"ind": "riesgo_ejecucion", "delta": a["riesgo"]}, {"ind": "capital", "delta": -float(a["capital"])}]:
@@ -399,7 +399,7 @@ static func unir_ampliacion(e: EstadoSimulacion, obra: Dictionary) -> void:
 					ln[k] = nuevos + (ln[k] as Array)
 				else:
 					ln[k] = (ln[k] as Array) + nuevos
-			for k in ["km", "hab", "viajes", "musd"]:
+			for k in ["km", "hab", "viajes", "musd", "casas"]:
 				if ln.has(k):
 					ln[k] = float(ln[k]) + float(am[k])
 		ln.erase("ampliaciones")

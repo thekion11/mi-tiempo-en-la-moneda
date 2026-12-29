@@ -135,9 +135,9 @@ func _correr() -> void:
 	await _guardar("7_reverso")
 	h._abrir_todo()
 	await _guardar("7_todo")
-	var sc: ScrollContainer = h.find_children("ScrollAnalisis", "ScrollContainer", true, false)[-1]
-	for n in range(1, 3):
-		sc.scroll_vertical = int(sc.size.y * 0.92) * n
+	for n in range(1, 8):
+		(h.find_child("MazoAnalisis", true, false) as MazoAnalisis).ir(n)
+		await create_timer(0.4).timeout
 		await _guardar("7_todo_%d" % n)
 	h.cerrar_detalle()
 	h._girar("nombres")

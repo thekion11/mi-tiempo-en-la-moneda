@@ -2889,6 +2889,19 @@ Revisión, primera mejora de la tercera evaluación (`evaluacion-juego-3.md`; du
 - **No se hizo:** fuera de Gran Santiago, en épocas históricas (tienen sus obras), ni horarios o pasajeros en movimiento (los hace la rama de pasajeros).
 - **Archivos generados:** `data/geo/demanda_santiago.json` (`tools/geo/demanda_santiago.py`), `muestras/partida_anio3.json`, `docs/API_SIM.md`, `tools/esqueleto_leyes.json`. Las huellas de oro no cambian.
 
+### Segunda vuelta: estilo de cartas, tutorial y profundidad (29-dic-2026)
+
+**Origen:** Mario, 29-dic, 01:00 y 01:05: «lo importante es que eso se aplique bien segun la linea y segun las lineas existentees y mejorar el motor de constrcion de lineas libres»; «siento que lo de lienas libres falta tutorial, profundidad, que sea estilo cartas y que no se vea como un formulario xd». Vio la muestra y contestó «Sí, sigue así».
+
+- **Todo son cartas:** el tipo, los consejos que suben la nota, los dilemas y el proyecto usan la carta de la mano (`carta_linea.gd`, `mano_linea.gd`). La carta final se da vuelta y dice qué le baja la nota; el análisis completo es un mazo de ocho cartas (`mazo_analisis.gd`) que se pasa deslizando, tocando el abanico o con flechas; el nombre se pone en un letrero de andén. No queda ninguna pantalla con forma de formulario.
+- **Cada tipo se comporta distinto** (`data/lineas_libres.json › modos`): radio de curva, distancia entre estaciones, capacidad en la hora punta, casas que pide y si pasa bajo los cerros. El trazado se redondea con el radio de su tipo.
+- **Con lo que ya existe:** se combina con la estación que se toque, se avisan los cruces sin combinación y el recorrido pegado a otra línea baja la nota. `mejoras_linea.gd` prueba cambios de verdad (mover, quitar, combinar, cambiar el tipo) y ofrece solo los que suben la nota.
+- **Dilemas** (`decisiones_linea.gd`): seis cartas posibles según el trazado, con efecto en costo, plazo, rechazo y gestión; lo que se promete se cobra después.
+- **Tutorial** (`guia_linea.gd`): seis pasos sobre una línea de verdad; avanzan cuando se hace lo que dicen, se saltan y se repiten con «?». El sitio se elige entre cuatro para que no pise una línea del jugador.
+- **Variantes del Comité** (`tools/geo/calzar_propuestas.gd`): las 15 variantes se dibujan por las mismas calles que las libres y con las estaciones que ya existen: 11 ganan combinaciones, ninguna da más de 30 % de rodeo y el tranvía queda en 7,5 km. `estaciones_antes` guarda las viejas: una partida guardada conserva los nombres y el trazado que tenía. Las calles se orientaron con `tools/geo/orientar_grafo.py`.
+- **Al arrastrar una estación al borde el mapa se corre solo.** «Tus líneas» cuenta también las ampliaciones.
+- **Segundo repaso (otro revisor):** once fallas, corregidas. La peor: salir mientras caía el timbre dejaba la línea aprobada sin avisar. También: nombres corridos en guardados viejos, el modo de una variante modificada, el lugar repetido del tutorial y las ampliaciones que no salían en «Tus líneas».
+
 ## Difícil calibrado (24-dic-2026)
 
 Revisión, segunda mejora de la tercera evaluación («difícil castiga demasiado a quien no usa todo»), encima de «Delegar con criterio». Mismos scripts y semillas (32 semillas, 4 mandatos).

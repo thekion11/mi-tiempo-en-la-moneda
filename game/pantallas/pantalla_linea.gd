@@ -45,6 +45,13 @@ static func crear(p_motor: MotorTurno, p_linea: String = "") -> PantallaLinea:
 	return p
 
 
+static func abrir(dia: PantallaDia) -> void:
+	## La abre sobre la pantalla del día; al aprobar, avisa y vuelve al Comité.
+	var p := crear(dia.motor)
+	p.aprobada.connect(func(r: Dictionary) -> void: dia._avisar(TextosLinea.aprobada(dia.motor, r)); dia.accion_hecha.emit(); dia._refrescar(); dia._abrir_panel("comite"))
+	dia._capa.add_child(p)
+
+
 func _init() -> void:
 	color = Tema.OCEANO
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -266,10 +273,8 @@ func _guia() -> String:
 
 
 func _consejo(id: String) -> Dictionary:
-	for k in range(consejos.size()):
-		if id == "c%d" % k:
-			return consejos[k]
-	return {}
+	var k := id.trim_prefix("c")
+	return consejos[int(k)] if id.begins_with("c") and k.is_valid_int() and int(k) < consejos.size() else {}
 
 
 func _al_elegir_carta(_id: String) -> void:

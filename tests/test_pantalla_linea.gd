@@ -157,6 +157,7 @@ func _sexta(m: MotorTurno) -> void:
 	var rollo := p.find_child("ScrollAnalisis", true, false) as ScrollContainer
 	_check(rollo != null and rollo.size.y > 200.0, "el análisis tiene alto para leer")
 	_check(rollo.get_child(0).get_combined_minimum_size().x <= rollo.size.x + 1.0, "el análisis no se sale a lo ancho (%.0f de %.0f)" % [rollo.get_child(0).get_combined_minimum_size().x, rollo.size.x])
+	await _hojear(p, h)
 	p._atras()
 	_check(h.cara == "reverso", "atrás cierra el análisis y deja el reverso")
 	p._atras()
@@ -170,6 +171,34 @@ func _sexta(m: MotorTurno) -> void:
 	ok.pressed.emit()
 	_check(m.estado.lineas_jugador.size() == 6 and String(m.estado.lineas_jugador[5]["nombre"]) == "Línea Norte", "la sexta queda aprobada con su nombre")
 	_check((m.estado.lineas_jugador[5]["nombres_estaciones"] as Array).has("Plaza Ñuble"), "y sus estaciones con los suyos")
+	await process_frame
+
+
+func _hojear(p: PantallaLinea, h: HojaProyecto) -> void:
+	## El análisis es un mazo: todas las cartas caben, se pasan deslizando y tocando, y después de la última viene la primera.
+	var mazo := h.find_child("MazoAnalisis", true, false) as MazoAnalisis
+	var n := mazo._cartas.size()
+	_check(n == 8 and mazo.cual == 0, "el análisis son ocho cartas y parte por la del equipo")
+	for i in range(1, n):
+		mazo.ir(i)
+		for _k in range(3):
+			await process_frame
+		_cabe(p)
+		var hoja: Control = mazo._rollo.get_child(0)
+		_check(hoja.get_combined_minimum_size().x <= mazo._rollo.size.x + 1.0, "la carta «%s» cabe a lo ancho" % mazo._cartas[i]["largo"])
+	mazo.ir(n)
+	_check(mazo.cual == 0, "después de la última viene la primera")
+	var desde := mazo._rollo.get_global_rect().get_center()
+	for x in [[desde, true], [desde - Vector2(90, 6), false]]:
+		var ev := InputEventMouseButton.new()
+		ev.button_index = MOUSE_BUTTON_LEFT
+		ev.position = x[0]
+		ev.pressed = x[1]
+		mazo._input(ev)
+	_check(mazo.cual == 1, "deslizar hacia la izquierda pasa a la que sigue")
+	if mazo._mano != null:
+		mazo._mano._tocar("gente")
+		_check(String(mazo._cartas[mazo.cual]["id"]) == "gente", "tocar una carta del abanico la pone al frente")
 	await process_frame
 
 
