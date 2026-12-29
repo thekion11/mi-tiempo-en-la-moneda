@@ -1,7 +1,7 @@
 class_name ErroresEscenario
 extends RefCounted
 ## Traduce los errores de un escenario (§FD) que arma sim/ en español con formato (Escenario.errores, EscenarioCongreso,
-## InicioEscenario, EscenarioEventos, EscenarioCalendario, EscenarioModos, EscenarioCartas, EscenarioCartasPropias, EscenarioCamaras y EscenarioRuta). sim/ sigue puro y en español: aquí cada mensaje se reconoce por su plantilla, la plantilla
+## InicioEscenario, EscenarioEventos, EscenarioCalendario, EscenarioModos, EscenarioCartas, EscenarioCartasPropias, EscenarioCamaras, EscenarioRuta y EscenarioApoyo). sim/ sigue puro y en español: aquí cada mensaje se reconoce por su plantilla, la plantilla
 ## se traduce con tr() (game/i18n/en.po) y se vuelve a llenar. Las marcas que van justo después de «« » o de «.» son ids o campos del
 ## JSON y quedan tal cual; las demás (motivo de un texto, «título», «senadores», «Partido «x»»…) se traducen como PIEZAS.
 ## tests/test_escenario_pulido.gd revisa que cada mensaje de sim/ tenga plantilla aquí y traducción en en.po.
@@ -72,6 +72,25 @@ const PLANTILLAS: Array[String] = [
 	"Carta «%s»: «vigencia» va como [primer día, último día] del mandato, enteros desde 1 y en orden.",
 	"Carta «%s»: más de %d efectos en una lista.",
 	"Carta «%s»: cada efecto va como {ind, delta} con un indicador de las cartas del juego y un delta no mayor que el de la carta más fuerte (alcance y campana solo en la aprobación).",
+	# medidor de la época, legitimidad y ramas de eventos (sim/escenario_medidor.gd, escenario_legitimidad.gd, escenario_ramas.gd; 29-dic-2026)
+	"«medidor» debe ser un objeto.", "«medidor»: campo desconocido «%s».", "«medidor»: falta el id.", "«medidor.%s» %s.",
+	"«medidor.inicial» va de 0 a %d.", "«medidor.semanal» va de -%s a %s.", "«medidor.rebote» va de 0 a %d.",
+	"«medidor»: «desde» y «hasta» son semanas del mandato, de 1 a %d.",
+	"«medidor.sigue» lleva {ind, peso}: un indicador del juego y un peso de -%s a %s.", "«medidor.tramos» es una lista de hasta %d tramos.",
+	"«medidor.votacion» lleva {semana, umbral, si, no}: una semana del mandato y un umbral de 0 a %d.",
+	"«medidor.lectura» lleva {cada, titulo, descripcion, normal}: «cada» va de 1 a %d semanas.", "«medidor.lectura.%s» %s.",
+	"«medidor.decisiones» es una lista de eventos del escenario con opciones.",
+	"«medidor.decisiones»: «%s» debe ser un evento del escenario con opciones, sin repetir, con un delta de -%s a %s por opción.",
+	"«medidor.carteras» es una lista de ministerios del juego.", "%s: «desde» y «hasta» van de 0 a %d, con «desde» menor.", "%s: «texto» %s.",
+	"%s: «censura» debe ser verdadero o falso.", "%s: «economia» es un objeto {indicador económico: empuje semanal}.",
+	"%s lleva «titulo» y «descripcion»%s.", "%s lleva «titulo» y «descripcion».",
+	"%s: los efectos van como {ind, delta} con un indicador del juego y un delta de -%s a %s.", "«legitimidad»: campo desconocido «%s».",
+	"«legitimidad.rotulo» debe ser uno de: %s.", "«legitimidad.deriva_semanal» va de 0 a %s.", "«legitimidad.%s» %s.",
+	"«legitimidad.presiones» debe ser una lista.", "«legitimidad.presiones» admite hasta %d.", "%s: falta el id.",
+	"%s: «desde» y «hasta» son semanas del mandato, de 1 a %d, y «desde» no pasa de «hasta».", "%s: «semanal» va de 0 a %s.",
+	"Evento «%s»: un evento «cadena» no lleva «dia_objetivo» (llega por una opción).",
+	"Evento «%s»: «cadena» lleva {evento, semanas} con un evento «cadena» del escenario y de 1 a %d semanas.",
+	"Evento «%s»: ninguna opción lo pide con «cadena», así que nunca llegaría.",
 	# R2-epocas_cascara: calendario.fin_mandato, cascara y finales
 	"«calendario.fin_mandato» va como AAAA-MM-DD: una fecha que exista y posterior al inicio del mandato.",
 	"«calendario.fin_mandato»: el mandato dura a lo más %d días.",
@@ -103,6 +122,8 @@ const PLANTILLAS: Array[String] = [
 	"«camino_ruta» no sirve en una época (con «calendario» o id «ep_»): la Hoja de ruta está apagada.",
 	# Semana del 29-dic, ítem 32: senadores designados y vitalicios (EscenarioCamaras)
 	"«congreso.institucionales» lleva «senadores» (menos que el Senado) y «partidos» (ids distintos).",
+	# Semana del 29-dic, ítem 64: apoyo inicial de los bandos al entrar a tu coalición (EscenarioApoyo)
+	"«%s»: «%s» no es un partido del escenario.", "«%s» de «%s» va de %d a %d.",
 ]
 ## Trozos que sim/ pone dentro de una plantilla: motivo de un texto (Escenario._texto_ok), campo de la raíz, cámara y quién falla.
 const PIEZAS: Array[String] = ["debe ser texto", "no puede quedar vacío", "tiene más de %d caracteres", "no puede llevar «%s»",
@@ -114,7 +135,7 @@ static var _compiladas: Dictionary = {}  # id de la lista -> [[RegEx, plantilla,
 
 static func texto(msg: String) -> String:
 	## El mensaje en el idioma de la interfaz (en español, tal cual).
-	return _traducir(msg, PLANTILLAS)
+	return _traducir(msg, PLANTILLAS, PIEZAS + PIEZAS_MEDIDOR)
 
 
 static func lista(errs: Array) -> Array[String]:
@@ -187,3 +208,7 @@ static func _escapar(t: String) -> String:
 	for ch in t:
 		out += ("\\" + ch) if ch in ".^$*+?()[]{}|\\/" else ch
 	return out
+
+
+## Más trozos de «quién falla» (sim/escenario_medidor.gd, escenario_legitimidad.gd, escenario_cascara.gd y escenario_finales.gd).
+const PIEZAS_MEDIDOR: Array[String] = ["«cascara.ministerios» n.º %d", "«finales» n.º %d", "«legitimidad.presiones» n.º %d", "«medidor.tramos» n.º %d", "«medidor.votacion.%s»", "%s (aviso)"]

@@ -16,6 +16,12 @@ static var reserva: float = 25.0  # §R12: caja que el bot prudente no gasta en 
 static var usar_empresas: bool = true  # solo la medición (§R12): apagar para aislar el efecto de invertir en empresas
 static var usar_visitas: bool = true  # solo la medición (§R12): apagar para aislar el efecto de las visitas de Estado
 static var usar_tc: bool = true  # solo la medición (§R12): apagar para aislar el efecto de prepararse ante el TC
+static var sin_areas: bool = false  # solo test_vitrina_inversion: el bot que no invierte no juega ni delega cartas de deporte, ciencia o cultura
+
+
+static func vetada(c: Dictionary) -> bool:
+	## ¿La carta queda fuera para el bot? Solo con sin_areas y una carta con área (docs/VITRINA.md, entrada 4).
+	return sin_areas and c.has("area")
 
 
 static func jugar(motor: MotorTurno, politica: String) -> void:
