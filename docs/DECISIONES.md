@@ -3190,3 +3190,8 @@ Quinta de las cinco ideas de metro que eligió el dueño («Prepara las cinco»,
 - **Reforma de reelección (56):** la ficha de la carta dice qué versión elegiste o que la eliges al presentarla.
 - **Control del gasto (57):** se quitó el descuento de 10 % a los subsidios que ningún sistema aplicaba ni el texto anunciaba. Conectarlo habría sumado 0,08 de caja por semana a un nodo que promete 0,024: cambiaba el equilibrio.
 - **Retiros de empresas (58):** se siguen fijando en la ficha de cada empresa. No se repiten en la Ley de Presupuestos, que ya tiene orientación, reparto y debate; el motor los acepta por si más adelante hiciera falta.
+
+## Líderes de las corrientes de tu partido (29-dic-2026)
+
+- **Pedido:** entrada 52 del registro de pendientes: los tres líderes eran siempre los mismos. Mario, 29-dic: «esas 68 tambien agregalas».
+- **Regla:** hay cinco personas ficticias por corriente y lado ideológico (30 en total, mitad y mitad entre mujeres y hombres); la semilla de la partida sortea una por corriente. Son las mismas toda la carrera y cambian en la partida siguiente. Solo presentación. Una partida empezada antes conserva a sus líderes.
