@@ -1,0 +1,33 @@
+{
+ "nota": "Generado por tools/generar_antes.gd: lo que cambió en los datos después de la versión 25 del guardado (sim/datos_antes.gd). No editar a mano.",
+ "parche": {
+  "entra": {
+   "leyes": {
+    "entra": {
+     "dificultad": {
+      "entra": {
+       "niveles": {
+        "entra": {
+         "normal": {
+          "entra": {
+           "reglas": {
+            "quita": [
+             "congreso_apoyo",
+             "crisis_min",
+             "crisis_golpe_mult",
+             "choques_extra",
+             "golpes_fiscales_mult"
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "version": 25
+}

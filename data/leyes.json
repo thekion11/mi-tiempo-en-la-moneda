@@ -6334,7 +6334,7 @@
       },
       "normal": {
         "nombre": "Normal",
-        "descripcion": "La experiencia pensada para el juego.",
+        "descripcion": "La experiencia pensada para el juego: un Congreso exigente, al menos dos crisis en un gobierno de cuatro años y algún golpe de la economía.",
         "umbral_delta": 0.0,
         "aprobacion_inicial": 0.0,
         "desgaste": 1.0,
@@ -6343,7 +6343,13 @@
           "regen_fiscal": 1.0,
           "desgaste_cohesion": 1.0
         },
-        "reglas": {}
+        "reglas": {
+          "congreso_apoyo": -0.025,
+          "crisis_min": 2,
+          "crisis_golpe_mult": 1.15,
+          "choques_extra": 1,
+          "golpes_fiscales_mult": 1.15
+        }
       },
       "dificil": {
         "nombre": "Difícil",

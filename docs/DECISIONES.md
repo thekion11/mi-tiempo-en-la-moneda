@@ -2940,6 +2940,30 @@ Revisión, primera mejora de la tercera evaluación (`evaluacion-juego-3.md`; du
 - **Pruebas:** las 439 en verde sobre el main con #315.
 - **Archivos generados:** cambian `tests/oro/huellas.json` y `muestras/partida_anio3.json`: las carreras de los bots pasan por la etapa corta. Ningún tope cambió.
 
+## Normal, un poco más riesgosa (rama `equilibrio/normal-riesgosa`, 29-dic-2026)
+
+**Origen:** el repaso midió que en normal casi ningún gobierno caía. El dueño, 29-dic-2026, «Sí a las tres»: normal un poco más riesgosa, sin tocar fácil ni difícil.
+
+- **Qué cambia:** `dificultad › niveles › normal › reglas`, que estaba vacío: congreso_apoyo −0,025 (difícil −0,05), crisis_min 2, crisis_golpe_mult 1,15 (1,25), choques_extra 1 y golpes_fiscales_mult 1,15 (1,25). La frecuencia de las crisis, la deuda de crisis, la campaña y la caja quedan como estaban. Son las mismas palancas de difícil, a media fuerza.
+- **Medición** (96 semillas, 243 gobiernos por lado; antes → ahora):
+
+| Estilo | Caídas | Aprobación final | Reelecciones |
+|---|---|---|---|
+| Codicioso | 3 → 6 de 64 | 51,0 → 45,8 | 50 de 61 → 43 de 58 |
+| Experto | 0 → 1 de 64 | 62,2 → 56,4 | 64 de 64 → 61 de 63 |
+| Humano | 0 → 1 de 51 | 49,1 → 46,0 | 39 de 51 → 38 de 50 |
+| Legislador | 9 → 17 de 64 | 51,6 → 44,0 | 42 de 55 → 31 de 47 |
+| Todos | 12 → 25 de 243 (5 → 10 %) | 53,7 → 48,2 | 84 → 79 % |
+
+  Difícil, como referencia: 14 caídas de 88 (16 %), aprobación final 44,2, reelección 73 %.
+- **Lo que se descartó:** siete ajustes con 48 semillas. Subir solo la frecuencia o el golpe de las crisis casi no movía las caídas; con multiplicadores de 1,25 el legislador caía en 9 de 32, como en difícil.
+- **Épocas:** un gobierno histórico no trae dificultad y corre en normal; sigue sin estas reglas, porque los choques externos cuentan hechos de hoy (petróleo, recesión mundial) y su exigencia viene de sus propias crisis.
+- **Modo historia** (sus cinco escenarios son de normal): sin caídas; objetivos cumplidos 109 → 103 de 184 (8 semillas, bot experto).
+- **Fichas de los siete escenarios de muestra**, vueltas a medir (`medidas.json`, bot humano, 3 semillas): «Coalición de siete» y «Sin el centro» pasan de fácil a normal; los demás no cambian de nivel. Las de las épocas no se tocan.
+- **Partidas ya empezadas:** siguen con las reglas de entonces (guardado versión 26, `data/antes/25.json`).
+- **`test_elenco_ampliado`** juega 16 partidas en vez de 12, con el mismo tope (10 % de personajes sin aparecer): con las reglas nuevas cambió el sorteo y 4 de 37 no salían en 12. Medido en 48 partidas por lado: agendas 580 → 565 en las mismas semanas y todos los personajes aparecen.
+- **Segundo revisor:** halló que las épocas recibían un choque más de hoy, que el texto del nivel no valía en la partida de un año y dos pruebas que suponían normal sin reglas. Corregido.
+
 ## Difícil calibrado (24-dic-2026)
 
 Revisión, segunda mejora de la tercera evaluación («difícil castiga demasiado a quien no usa todo»), encima de «Delegar con criterio». Mismos scripts y semillas (32 semillas, 4 mandatos).

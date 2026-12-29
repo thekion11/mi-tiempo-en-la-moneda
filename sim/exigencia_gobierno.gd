@@ -8,7 +8,7 @@ extends RefCounted
 ##    la deuda está alta, una crisis de deuda (riesgo país, tasas y dólar al alza). Y una regla de ahorro: la caja sobre `ahorro.umbral` se
 ##    traspasa en parte al FEES, la única forma de llenarlo sin pasar de 100.
 ## 3. Reglas por dificultad: `regla(clave, defecto)` lee leyes.json › dificultad › niveles › <nivel> › reglas (Congreso más duro, más crisis,
-##    choques más fuertes) para que difícil cambie las reglas y no solo multiplicadores.
+##    choques más fuertes) para que cada nivel cambie las reglas y no solo multiplicadores (normal, desde el 29-dic-2026: un escalón antes de difícil).
 ## También avisa del legado unas semanas antes de que empiece a cobrar (MotorMandato.evaluar_legado lo cobra de a poco).
 ## Todo el azar sale de la semilla y la semana (Huella), sin consumir el azar de la partida. Estado: estado.extra["exig"] = {c: ciclo,
 ## choques: [[id, semana_inicio]], vacia: semanas con caja vacía, ult_recorte, ult_deuda}.
@@ -37,10 +37,14 @@ func regla(clave: String, defecto: Variant) -> Variant:
 
 static func regla_de(leyes: Dictionary, estado: EstadoSimulacion, clave: String, defecto: Variant) -> Variant:
 	## Igual que regla(), para quien solo tiene las leyes y el estado (MotorLegal).
+	## Un gobierno de época en la dificultad por defecto sigue sin reglas: su exigencia ya viene de sus propias crisis y los choques son de hoy.
 	var d: Dictionary = leyes.get("dificultad", _NADA)
 	if d.is_empty():
 		return defecto
-	var niv: Dictionary = d["niveles"].get(String(estado.partido.get("dificultad", d["defecto"])), _NADA)
+	var nivel := String(estado.partido.get("dificultad", d["defecto"]))
+	if nivel == String(d["defecto"]) and estado.partido.get("escenario") is Dictionary and String(estado.partido["escenario"].get("id", "")).begins_with(Epoca.PREFIJO):
+		return defecto
+	var niv: Dictionary = d["niveles"].get(nivel, _NADA)
 	return (niv.get("reglas", _NADA) as Dictionary).get(clave, defecto)
 
 

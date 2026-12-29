@@ -71,7 +71,14 @@ func _init() -> void:
 	leyes["congreso"]["estructura"] = est
 	_check(float(p_con["senado"]) <= float(p_sin["senado"]), "la falta de mayoría no sube la probabilidad en el Senado")
 	# 5. Reglas por dificultad.
-	_check(float(m.mod.exigencia.regla("crisis_prob_mult", 1.0)) == 1.0, "en normal no hay reglas extra")
+	var reg: Dictionary = leyes["dificultad"]["niveles"]["normal"]["reglas"]
+	_check(int(m.mod.exigencia.regla("crisis_min", 1)) == int(reg["crisis_min"]) and float(m.mod.exigencia.regla("congreso_apoyo", 0.0)) == float(reg["congreso_apoyo"]), "normal lee sus reglas de los datos")
+	_check(float(m.mod.exigencia.regla("crisis_prob_mult", 1.0)) == 1.0, "y no toca la frecuencia de las crisis")
+	e.partido["escenario"] = {"id": Epoca.PREFIJO + "prieto_1831"}
+	_check(int(m.mod.exigencia.regla("crisis_min", 1)) == 1 and int(m.mod.exigencia.regla("choques_extra", 0)) == 0, "un gobierno de época en normal sigue sin reglas: los choques son de hoy")
+	e.partido["escenario"]["id"] = "otro"
+	_check(int(m.mod.exigencia.regla("choques_extra", 0)) == int(reg["choques_extra"]), "un escenario de hoy, sí")
+	e.partido.erase("escenario")
 	e.partido["dificultad"] = "dificil"
 	_check(int(m.mod.exigencia.regla("crisis_min", 1)) == 2 and float(m.mod.exigencia.regla("congreso_apoyo", 0.0)) < 0.0, "difícil cambia las reglas (crisis seguras y Congreso)")
 	_check(m.legal.apoyo_base(e) < sin + 0.0001, "en difícil el Congreso apoya menos")
@@ -104,7 +111,7 @@ func _init() -> void:
 	# 6. Choques: entre por_gobierno[0] y [1] (más la regla de la dificultad), dentro de sus semanas.
 	var ch: Dictionary = leyes["exigencia"]["choques"]
 	var lista: Array = e.extra["exig"]["choques"]
-	_check(lista.size() >= int(ch["por_gobierno"][0]) and lista.size() <= int(ch["por_gobierno"][1]), "choques por gobierno en rango (%d)" % lista.size())
+	_check(lista.size() >= int(ch["por_gobierno"][0]) and lista.size() <= int(ch["por_gobierno"][1]) + int(m.mod.exigencia.regla("choques_extra", 0)), "choques por gobierno en rango (%d)" % lista.size())
 	for c in lista:
 		_check(ch["lista"].has(String(c[0])) and int(c[1]) >= int(ch["primera_semana"]) and int(c[1]) <= int(ch["ultima_semana"]), "choque válido %s" % [c])
 	# 4. Crisis seguras.

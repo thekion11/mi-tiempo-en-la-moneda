@@ -87,7 +87,7 @@ func _init() -> void:
 	var totales: Array[int] = []
 	var partido := _partido(datos)
 	var probo_replay := false
-	for semilla in range(900, 912):
+	for semilla in range(900, 916):  # 16 desde el 29-dic-2026 (antes 12): con pocas partidas, a 4 de 37 podía no tocarles por sorteo; en 48 salen todos, antes y después
 		var m := Partida.crear(datos, semilla, partido)
 		var rng := RandomNumberGenerator.new()
 		rng.seed = semilla

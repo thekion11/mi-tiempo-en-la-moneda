@@ -11,7 +11,7 @@ func _check(cond: bool, msg: String) -> void:
 		print("FALLO: ", msg)
 
 
-const ORO := "71e0f5bee647e59c87ef25c74ca2fb3f8e880183b1a85b524de585ec033aa412"  # Censo 2024 en las regiones (29-dic-2026): oro regenerado
+const ORO := "2a73eec0f4db0fce1fa2da7a82ae723f45c21471ca14d79783d06ce3bb6d9143"  # Censo 2024 en las regiones (29-dic-2026): oro regenerado
 
 
 func _init() -> void:
