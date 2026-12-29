@@ -64,8 +64,12 @@ func _cruces(l: Array[Dictionary], tam: Vector2, donde: String) -> void:
 	root.add_child(cont)
 	var r := cont._area()
 	var f := Tema.fuente_texto(600)
+	var ps := cont.punto_geo(float(MapaContinente.CAPITALES[0][1]), float(MapaContinente.CAPITALES[0][2]), r)
+	var w := f.get_string_size("Santiago", HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+	var santiago := Rect2(ps.x - 6.0 - w, ps.y - 5.5, w, 11.0)
 	for x in l:
 		var c := RutasComercio.caja_rotulo(cont, x, r, f)
+		_check(not c.intersects(santiago), "%s: «%s» pisa a «Santiago»" % [donde, x["nombre"]])
 		for y in l:
 			if y["iso"] == x["iso"]:
 				continue
