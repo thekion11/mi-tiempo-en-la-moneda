@@ -25,6 +25,8 @@ static func linea(motor: MotorTurno) -> Dictionary:
 		if String(d["accion"]) == "congelado" and txt == "":
 			txt = Idioma.t("La comisión de %s congeló «%s». Acepta sus indicaciones o ponle urgencia en Congreso › Tabla y comisiones.") % [com, titulo]
 	if txt == "":
+		txt = _va_a_perder(motor)
+	if txt == "":
 		var gl := motor.mod.glosas.ofertas().filter(func(o: Dictionary) -> bool: return String(o["estado"]) == "")
 		if not gl.is_empty():
 			txt = Idioma.t("%s piden glosas en el presupuesto a cambio de votos: revísalas en el debate de la Ley de Presupuestos.") % Tema.cuantos(gl.size(), "bancada", "bancadas")
@@ -33,6 +35,18 @@ static func linea(motor: MotorTurno) -> Dictionary:
 	if txt == "" and motor.mod.foco.ofrecido():
 		return Elenco.linea("vocera", PanelFoco.estado_corto(motor) + " " + Idioma.t("Toca la pastilla «Foco» del mapa."))
 	return {} if txt == "" else Elenco.linea("jefe_gabinete", txt)
+
+
+static func _va_a_perder(motor: MotorTurno) -> String:
+	## El proyecto que la sala vota esta semana y casi seguro pierde: todavía se puede retirar (RetiroLey).
+	var c := RetiroLey.cfg(motor.mod.tabla)
+	if c.is_empty():
+		return ""
+	for x in motor.mod.tabla.sala():
+		var pr := RetiroLey.prob(motor, String(x["carta_id"])) if bool(x["entra"]) else 1.0
+		if pr >= 0.0 and pr < float(c["aviso_prob"]):
+			return Idioma.t("«%s» se vota esta semana y tiene %s de aprobarse. Todavía puedes retirarlo en Congreso › Tabla y comisiones.") % [Idioma.t(String(x["titulo"])), Tema.pct(pr * 100.0)]
+	return ""
 
 
 static func _comision(motor: MotorTurno, id: String) -> Dictionary:

@@ -138,7 +138,9 @@ func _probar(horizontal: bool, datos: Dictionary) -> void:
 	for l in pas.find_children("*", "Label", true, false):
 		if (l as Label).name != "Pendientes" and lbl == "":
 			lbl = (l as Label).text
-	_check(lbl.begins_with("Ruta ·"), "%s: la pastilla muestra las semanas del paso («%s»)" % [donde, lbl])
+	var hr := m.mod.ruta
+	_check(lbl == ("%d sem" if BotonPastilla.compacta else "Ruta · %d sem") % hr.semanas_restantes(hr.activo()), "%s: la pastilla muestra las semanas del paso («%s»)" % [donde, lbl])
+	_check(pas.accessibility_name.begins_with("Hoja de ruta: "), "%s: y su descripción dice de qué son (%s)" % [donde, pas.accessibility_name])
 	var cam := sec.find_child("CambiarCamino", true, false) as Button if sec != null else null
 	_check(cam != null, "%s: botón Cambiar de camino" % donde)
 	if cam != null:

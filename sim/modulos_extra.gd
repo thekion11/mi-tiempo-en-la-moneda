@@ -78,6 +78,7 @@ var ruta: HojaDeRuta  # §HR: hoja de ruta, metas de gobierno encadenadas (antes
 var reglas: ReglasVigentes  # §R8: reglas que dejan reformas, habilidades y tecnologías
 var sistemas: SistemasR8  # §R8: preparación ante el TC, combinaciones de cartas, comercio y vecinos
 var indultos: Indultos  # carpetas de indulto (24-dic-2026, §IN)
+var lineas: LineasLibres  # líneas de transporte trazadas desde cero, sin tope (27-dic-2026)
 var ciudadanos: VozCiudadana  # cartas de vecinos y contingencias (24-dic-2026, §VC)
 var metro: RedMetro  # pasajeros en las líneas que crea el jugador (26-dic-2026)
 var imprevistos: ImprevistosObra  # hallazgos y vecinos en contra en la obra de esas líneas (27-dic-2026)
@@ -171,6 +172,7 @@ func _init(p_motor: MotorTurno) -> void:
 	opos_gob = OposicionGobierno.new(p_motor)
 	indultos = Indultos.new(p_motor)
 	ciudadanos = VozCiudadana.new(p_motor)
+	lineas = LineasLibres.new(p_motor)
 	metro = RedMetro.new(p_motor)
 	dias_red = DiasRed.new(p_motor)
 	imprevistos = ImprevistosObra.new(p_motor)
@@ -358,6 +360,8 @@ func reproducir(ent: Dictionary) -> void:
 		indultos.reproducir(ent)
 	elif String(ent["modulo"]) == VozCiudadana.MODULO:
 		ciudadanos.reproducir(ent)
+	elif mo == LineasLibres.MODULO:
+		lineas.reproducir(ent)
 	elif mo == RedMetro.MODULO:
 		metro.reproducir(ent)
 	elif mo == DiasRed.MODULO:

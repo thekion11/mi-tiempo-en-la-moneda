@@ -842,7 +842,7 @@
  },
  "cargos": {
   "concejal": {
-   "nombre": "Concejal",
+   "nombre": "Concejalía",
    "jugable": true,
    "eleccion": "municipal",
    "edad_min": 18,
@@ -853,12 +853,12 @@
    "apoyo_partido_min": 25.0,
    "red_firmas_min": 20.0,
    "fuente": "ley_18695_concejal_alcalde",
-   "requisitos": "Ciudadano con derecho a sufragio, enseñanza media o equivalente, dos años de residencia en la región y situación militar al día (Ley 18.695, art. 73). Se elige por listas con D'Hondt en tu comuna; cuatro años, hasta dos reelecciones (Ley 21.238).",
+   "requisitos": "Ciudadanía con derecho a sufragio, enseñanza media o equivalente, dos años de residencia en la región y situación militar al día (Ley 18.695, art. 73). Se elige por listas con D'Hondt en tu comuna; cuatro años, hasta dos reelecciones (Ley 21.238).",
    "modo": "lista",
    "residencia": true
   },
   "alcalde": {
-   "nombre": "Alcalde",
+   "nombre": "Alcaldía",
    "jugable": true,
    "eleccion": "municipal",
    "edad_min": 18,
@@ -869,13 +869,13 @@
    "apoyo_partido_min": 50.0,
    "red_firmas_min": 40.0,
    "fuente": "ley_18695_concejal_alcalde",
-   "requisitos": "Los mismos del concejal y haber cursado la enseñanza media (Ley 18.695, art. 57). Se elige por mayoría simple, cuatro años; hasta dos reelecciones sucesivas (Ley 21.238).",
+   "requisitos": "Los mismos de la concejalía y haber cursado la enseñanza media (Ley 18.695, art. 57). Se elige por mayoría simple, cuatro años; hasta dos reelecciones sucesivas (Ley 21.238).",
    "modo": "mayoria",
    "residencia": true,
    "primarias": true
   },
   "core": {
-   "nombre": "Consejero regional",
+   "nombre": "Consejería regional",
    "jugable": true,
    "eleccion": "municipal",
    "edad_min": 18,
@@ -888,10 +888,10 @@
    "modo": "lista",
    "residencia": true,
    "fuente": "ley_19175_gore_core",
-   "requisitos": "Ciudadano con derecho a sufragio, mayor de edad, enseñanza media y dos años de residencia en la región (Ley 19.175, art. 31). Se elige por listas en tu provincia; cuatro años, hasta dos reelecciones (Ley 21.238)."
+   "requisitos": "Ciudadanía con derecho a sufragio, mayoría de edad, enseñanza media y dos años de residencia en la región (Ley 19.175, art. 31). Se elige por listas en tu provincia; cuatro años, hasta dos reelecciones (Ley 21.238)."
   },
   "gobernador": {
-   "nombre": "Gobernador regional",
+   "nombre": "Gobernación regional",
    "jugable": true,
    "eleccion": "municipal",
    "edad_min": 18,
@@ -905,10 +905,10 @@
    "residencia": true,
    "primarias": true,
    "fuente": "cpr_art111_gobernador",
-   "requisitos": "Ciudadano con derecho a sufragio, enseñanza media y dos años de residencia en la región (Ley 19.175). Gana quien supera el 40 %; si nadie, segunda vuelta entre los dos primeros (art. 111). Una reelección."
+   "requisitos": "Ciudadanía con derecho a sufragio, enseñanza media y dos años de residencia en la región (Ley 19.175). Gana quien supera el 40 %; si nadie, segunda vuelta entre los dos primeros (art. 111). Una reelección."
   },
   "diputado": {
-   "nombre": "Diputado",
+   "nombre": "Diputación",
    "jugable": true,
    "eleccion": "presidencial",
    "edad_min": 21,
@@ -926,7 +926,7 @@
    "requisitos": "21 años cumplidos, enseñanza media y dos años de residencia en la región del distrito (art. 48 de la Constitución). Listas con D'Hondt en tu distrito; cuatro años, hasta dos reelecciones (Ley 21.238)."
   },
   "senador": {
-   "nombre": "Senador",
+   "nombre": "Senaduría",
    "jugable": true,
    "eleccion": "presidencial",
    "edad_min": 35,
@@ -945,17 +945,17 @@
    "requisitos": "35 años cumplidos el día de la elección y enseñanza media (art. 50 de la Constitución). Tu región elige senadores una elección sí y otra no; ocho años, una reelección (Ley 21.238)."
   },
   "ministro": {
-   "nombre": "Ministro de Estado",
+   "nombre": "Cartera ministerial",
    "jugable": true,
    "nombramiento": "gobierno",
    "edad_min": 21,
    "sueldo": 20.0,
    "compatible_trabajo": false,
    "fuente": "cpr_texto_bcn_2025_10_07",
-   "requisitos": "Chileno, 21 años y los requisitos de ingreso a la Administración Pública (art. 34). Lo nombra y lo remueve el Presidente (art. 32 n.º 7); la Cámara puede interpelarlo (art. 52 n.º 1 letra b) y acusarlo (art. 52 n.º 2 letra b)."
+   "requisitos": "Nacionalidad chilena, 21 años y requisitos de ingreso a la Administración Pública (art. 34). El Presidente nombra y remueve a quien ocupa el cargo (art. 32 n.º 7); la Cámara puede interpelarle y acusarle constitucionalmente (art. 52 n.º 1 b y n.º 2 b)."
   },
   "presidente": {
-   "nombre": "Presidente de la República",
+   "nombre": "Presidencia de la República",
    "jugable": true,
    "eleccion": "presidencial",
    "edad_min": 35,
@@ -964,21 +964,21 @@
    "red_fundar_min": 70.0,
    "reputacion_fundar_min": 50.0,
    "fuente": "cpr_texto_bcn_2025_10_07",
-   "requisitos": "Nacionalidad chilena (art. 10, n.º 1 o 2), 35 años cumplidos y calidad de ciudadano con derecho a sufragio (art. 25 de la Constitución). Cuatro años, sin reelección inmediata.",
+   "requisitos": "Nacionalidad chilena (art. 10, n.º 1 o 2), 35 años cumplidos y derecho a sufragio (art. 25 de la Constitución). Cuatro años, sin reelección inmediata.",
    "primarias": true
   },
   "subsecretario": {
-   "nombre": "Subsecretario",
+   "nombre": "Subsecretaría",
    "jugable": true,
    "nombramiento": "gobierno",
    "edad_min": 18,
    "sueldo": 15.0,
    "compatible_trabajo": false,
    "fuente": "cpr_art32_nombramientos",
-   "requisitos": "Colaborador directo de un ministro. Lo nombra y lo remueve a su voluntad el Presidente (art. 32 n.º 7 de la Constitución). No se elige: el gobierno te llama según tu partido, tu red, tu reputación y tu experiencia."
+   "requisitos": "Colabora directamente con un ministerio. El Presidente nombra y remueve a quien ocupa el cargo, a su voluntad (art. 32 n.º 7 de la Constitución). No se elige: el gobierno te llama según tu partido, tu red, tu reputación y tu experiencia."
   },
   "jefe_servicio": {
-   "nombre": "Jefe de servicio (Alta Dirección Pública)",
+   "nombre": "Jefatura de servicio (Alta Dirección Pública)",
    "jugable": true,
    "nombramiento": "adp",
    "edad_min": 18,
@@ -1176,7 +1176,7 @@
    "texto": "Te etiquetan en una foto de una fiesta que circula en un grupo de tu comuna.",
    "opciones": [
     {
-     "texto": "Reírte de ti mismo en público",
+     "texto": "Reírte de la foto en público",
      "efectos": {
       "reputacion": 1.0
      },
@@ -3510,7 +3510,7 @@
   "tipos": {
    "mentor": {
     "nombre": "Mentoría",
-    "texto": "Te abre puertas en tu partido: baja el apoyo que necesitas para ser nominado.",
+    "texto": "Te abre puertas en tu partido: baja el apoyo que necesitas para que te nominen.",
     "local": false,
     "nominacion": 8.0,
     "bono": {
@@ -4824,7 +4824,7 @@
   {
    "id": "vida_concejal",
    "nombre": "Primer escaño",
-   "texto": "Fuiste elegido concejal.",
+   "texto": "Ganaste una concejalía.",
    "requisitos": {
     "cargo": "concejal"
    },
@@ -4833,7 +4833,7 @@
   {
    "id": "vida_alcalde",
    "nombre": "El sillón municipal",
-   "texto": "Fuiste alcalde de tu comuna.",
+   "texto": "Encabezaste la alcaldía de tu comuna.",
    "requisitos": {
     "cargo": "alcalde"
    },
@@ -4842,7 +4842,7 @@
   {
    "id": "vida_gobernador",
    "nombre": "La región en tus manos",
-   "texto": "Fuiste gobernador regional.",
+   "texto": "Encabezaste el gobierno regional.",
    "requisitos": {
     "cargo": "gobernador"
    },
@@ -4851,7 +4851,7 @@
   {
    "id": "vida_congreso",
    "nombre": "Al Congreso",
-   "texto": "Fuiste diputado o senador.",
+   "texto": "Llegaste al Congreso.",
    "requisitos": {
     "cargo_en": [
      "diputado",
@@ -4863,7 +4863,7 @@
   {
    "id": "vida_senador",
    "nombre": "La Cámara Alta",
-   "texto": "Fuiste senador.",
+   "texto": "Llegaste al Senado.",
    "requisitos": {
     "cargo": "senador"
    },
@@ -4890,7 +4890,7 @@
   {
    "id": "vida_ministro",
    "nombre": "Al gabinete",
-   "texto": "Fuiste ministro de Estado.",
+   "texto": "Encabezaste un ministerio.",
    "requisitos": {
     "cargo": "ministro"
    },
@@ -4899,7 +4899,7 @@
   {
    "id": "vida_subse",
    "nombre": "La segunda línea",
-   "texto": "Fuiste subsecretario.",
+   "texto": "Ocupaste una subsecretaría.",
    "requisitos": {
     "cargo": "subsecretario"
    },
@@ -4989,7 +4989,7 @@
   },
   {
    "id": "vida_presidente",
-   "nombre": "Presidente de la República",
+   "nombre": "La banda presidencial",
    "texto": "Ganaste la elección presidencial.",
    "requisitos": {
     "presidente": true
@@ -5032,7 +5032,7 @@
     "requisitos": {
      "mandato": "fin_mandato"
     },
-    "titulo": "Expresidente de la República",
+    "titulo": "Un retrato en La Moneda",
     "texto": "Terminaste tu mandato y tu retrato quedó en la galería de La Moneda. Empezaste a los 18 sin nada: lo que viene es tu legado."
    },
    {
@@ -5040,7 +5040,7 @@
     "requisitos": {
      "presidente": true
     },
-    "titulo": "Presidente por un tiempo",
+    "titulo": "Un tiempo en La Moneda",
     "texto": "Llegaste a La Moneda, aunque el gobierno no terminó como querías. Tu historia se seguirá discutiendo en las aulas."
    },
    {
@@ -5048,15 +5048,15 @@
     "requisitos": {
      "presidencial": true
     },
-    "titulo": "Candidato presidencial",
-    "texto": "Llegaste hasta la papeleta presidencial. Pocos pueden decir lo mismo."
+    "titulo": "En la cédula presidencial",
+    "texto": "Llegaste hasta la cédula presidencial. Pocos pueden decir lo mismo."
    },
    {
     "id": "ministro",
     "requisitos": {
      "cargo": "ministro"
     },
-    "titulo": "Exministro de Estado",
+    "titulo": "Un paso por el gabinete",
     "texto": "Pasaste por el gabinete. En los pasillos del Congreso todavía te piden opinión."
    },
    {
@@ -5064,7 +5064,7 @@
     "requisitos": {
      "cargo": "senador"
     },
-    "titulo": "Senador de larga trayectoria",
+    "titulo": "Una larga trayectoria en el Senado",
     "texto": "Tu región te mandó a la Cámara Alta. Tu nombre quedó en el Diario de Sesiones."
    },
    {
@@ -5072,7 +5072,7 @@
     "requisitos": {
      "cargo": "diputado"
     },
-    "titulo": "Diputado de tu distrito",
+    "titulo": "La voz de tu distrito",
     "texto": "Representaste a tu distrito en la Cámara. Tus votos quedaron escritos."
    },
    {
@@ -5088,7 +5088,7 @@
     "requisitos": {
      "cargo": "alcalde"
     },
-    "titulo": "Alcalde recordado",
+    "titulo": "Una alcaldía que se recuerda",
     "texto": "Tu comuna te recuerda por sus calles, sus plazas y sus problemas sin resolver."
    },
    {
@@ -5107,7 +5107,7 @@
       "subsecretario"
      ]
     },
-    "titulo": "Servidor público",
+    "titulo": "Al servicio del Estado",
     "texto": "Hiciste funcionar el Estado desde adentro, lejos de las cámaras."
    },
    {
@@ -5115,7 +5115,7 @@
     "requisitos": {
      "empresa_nivel_min": 2
     },
-    "titulo": "Empresario",
+    "titulo": "Una vida de empresa",
     "texto": "Tu empresa dio trabajo a muchas familias. La política te miró de lejos."
    },
    {
@@ -5123,7 +5123,7 @@
     "requisitos": {
      "cargo": "concejal"
     },
-    "titulo": "Concejal de tu comuna",
+    "titulo": "Un asiento en el concejo de tu comuna",
     "texto": "Fiscalizaste, votaste y escuchaste a tus vecinos. La política local también es política."
    },
    {

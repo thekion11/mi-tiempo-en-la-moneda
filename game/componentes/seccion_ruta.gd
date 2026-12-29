@@ -220,20 +220,16 @@ static func _bloque(motor: MotorTurno, r: String, abrir: Callable) -> Control:
 
 static func pastilla(d: PantallaDia) -> Button:
 	## Pastilla «Ruta» sobre el mapa: el paso en curso y sus semanas, o un globo si no hay paso. Lleva a Gestión › Hoja de ruta.
-	var b := BotonPastilla.crear("star", Idioma.t("Ruta · %d sem") % 88)  # el ancho de la pastilla con el texto más largo
+	var b := BotonPastilla.crear("star", Idioma.t("Ruta"))
 	b.name = "AccesoRuta"
-	var et: Label = null
-	for l in b.find_children("*", "Label", true, false):
-		if (l as Label).name != "Pendientes" and et == null:
-			et = l
 	var refrescar := func() -> void:
 		if not is_instance_valid(b) or d.motor == null:
 			return
 		var hr := d.motor.mod.ruta
 		b.visible = hr.abierta() and Desbloqueos.visible(d.motor, "ruta")
 		var id := hr.activo()
-		if et != null:
-			et.text = Idioma.t("Ruta") if id == "" else (Idioma.t("Ruta · %d sem") % hr.semanas_restantes(id) if not hr.sin_capital() else Idioma.t("Ruta · pausa"))
+		var semanas := Idioma.t("%d sem") if BotonPastilla.compacta else Idioma.t("Ruta · %d sem")
+		BotonPastilla.nombrar(b, Idioma.t("Ruta") if id == "" else (semanas % hr.semanas_restantes(id) if not hr.sin_capital() else Idioma.t("Pausa" if BotonPastilla.compacta else "Ruta · pausa")))
 		BotonPastilla.aviso(b, 1 if id == "" and b.visible else 0)
 		b.tooltip_text = Idioma.t("Hoja de ruta: elige el próximo paso") if id == "" else Idioma.t("Hoja de ruta: %s, faltan %s") % [TextosRuta.nombre_paso(d.motor, id), Tema.cuantos(hr.semanas_restantes(id), "semana", "semanas")]
 		b.accessibility_name = b.tooltip_text

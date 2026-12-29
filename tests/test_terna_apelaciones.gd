@@ -68,7 +68,7 @@ func _pendientes(datos: Dictionary) -> void:
 	_check(bool(de_congreso.call()[0]["puede_esperar"]) and not Pendientes.resumen(m).contains(String(t["titulo"])), "con plazo por delante no frena la semana")
 	m.estado.turno_actual = int(t["vence"])
 	_check(not bool(de_congreso.call()[0]["puede_esperar"]) and Pendientes.resumen(m).contains(String(t["titulo"])), "la última semana sí pide confirmar")
-	m.estado.propuestas_abiertas.append({"id": "x"})
+	m.estado.propuestas_abiertas.append("x")
 	m.estado.internos_actual = 1
 	_check(Pendientes.resumen(m).contains(String(t["titulo"])), "lo que vence esta semana se nombra primero")
 	m.estado.propuestas_abiertas.clear()
@@ -85,7 +85,7 @@ func _pendientes(datos: Dictionary) -> void:
 			if String(p["texto"]).contains("ADP"):
 				con_adp.append(w)
 				_check(not String(p["texto"]).contains("1 semanas"), "sin «1 semanas»")
-	_check(con_adp == [1, 11, 12, 13], "la ventana de la ADP avisa al empezar y las tres últimas semanas (%s)" % str(con_adp)) 
+	_check(con_adp == [10, 11, 12, 13], "la ventana de la ADP avisa las cuatro últimas semanas (%s)" % str(con_adp)) 
 
 
 func _carrera(datos: Dictionary) -> void:

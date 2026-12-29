@@ -39,6 +39,7 @@ jobs:
           python3 tools/importar_epocas.py --verificar
           python3 tools/i18n_epocas.py --verificar
           python3 tools/i18n_epocas_fidelidad.py --verificar
+          python3 tools/steam/generar_logros_steam.py --verificar
           python3 tools/epocas_eventos_genericos.py
           python3 tools/epocas_cartas.py
           python3 tools/epocas_propias.py
