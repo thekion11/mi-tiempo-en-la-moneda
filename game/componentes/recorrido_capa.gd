@@ -23,6 +23,9 @@ var _ocupado: Array[Rect2] = []
 var colocados: Array[Dictionary] = []  # letreros dibujados en el último cuadro: {r: Rect2, tipo, texto} (tests/test_choques_recorrido.gd)
 var aros: Array[Dictionary] = []  # aros de estaciones nuevas en pantalla: {c: Vector2, r: float}
 var _nombres := RecorridoNombreLinea.new()  # nombres de líneas: sobre su línea, sin saltar
+var _est := {}  # nombre de estación -> {cuadro, visto, espera}: si su etiqueta tendría que saltar lejos, se oculta y vuelve
+const SALTO_ESTACION := 60.0  # px: más lejos que esto de donde estaba, la etiqueta de estación no salta: se oculta un momento
+const ESPERA_ESTACION := 0.6  # segundos de animación que queda oculta antes de aparecer en su lugar nuevo
 var guias: Array = []  # conectores [a, b] de las etiquetas de estación en el último cuadro: un nombre de línea no los cruza
 var _antes := {}  # nombre de estación -> dónde quedó su etiqueta (respecto de la estación) en el cuadro anterior: no salta de lugar
 var _obs := {}  # obstáculos en pantalla por celda de CELDA_OBS px: cada letrero mira solo las celdas que cubre
@@ -97,6 +100,7 @@ func _draw() -> void:
 	_ocupado.clear()
 	colocados.clear()
 	guias.clear()
+	_nombres._nuevo_cuadro(self)  # cuánto avanzó la animación desde el cuadro anterior
 	aros.clear()
 	_k = ESCALA_HORIZONTAL if size.x > size.y else 1.0
 	_sz = size / _k
@@ -268,6 +272,9 @@ func _estacion(f: Font, r: Dictionary, zona: Rect2) -> void:
 	else:  # el aro llena casi la pantalla (muy de cerca): al lado de él con más espacio, aunque quede en parte fuera
 		rc.position = p + (Vector2(sep, -h * 0.5) if p.x < zona.get_center().x else Vector2(-sep - rc.size.x, -h * 0.5))
 		rc.position.y = clampf(rc.position.y, zona.position.y, zona.end.y - h)
+	if not _mostrar_estacion(texto, rc.position - p):
+		_ocupado.append(Rect2(p - Vector2(rad, rad), Vector2(rad, rad) * 2.0))
+		return
 	var ancla := rc.position + Vector2(0 if rc.position.x > p.x else rc.size.x, h * 0.5)
 	if p.distance_to(ancla) > rad + 6.0:  # el conector parte en el borde del círculo, no en su centro
 		draw_line(p + (ancla - p).normalized() * rad, ancla, Color(Tema.TINTA, 0.5), 1.0)
@@ -285,6 +292,22 @@ func _estacion(f: Font, r: Dictionary, zona: Rect2) -> void:
 	if con_banos:
 		_icono_banos(Rect2(rc.end.x - 32.0, rc.position.y + 3.0, 28.0, 16.0), int(r["banos"]))
 	_ocupado.append(rc)
+
+
+func _mostrar_estacion(texto: String, off: Vector2) -> bool:
+	## Si la etiqueta se muestra en este cuadro: la que iba a saltar lejos de su lugar (al alejarse la cámara) se oculta
+	## ESPERA_ESTACION y aparece en el nuevo. Decide una vez por cuadro, aunque la capa se dibuje dos veces.
+	var st: Dictionary = _est.get(texto, {"cuadro": -1, "visto": false, "espera": 0.0, "decide": true})
+	var cuadro := Engine.get_process_frames()
+	if int(st["cuadro"]) != cuadro:
+		var lejos := _antes.has(texto) and off.distance_to(Vector2(_antes[texto])) > SALTO_ESTACION
+		var espera := maxf(0.0, float(st["espera"]) - _nombres._seg)
+		if bool(st["visto"]) and lejos:
+			espera = ESPERA_ESTACION
+			_antes.erase(texto)  # al volver busca el mejor lugar, no el que dejó
+		st = {"cuadro": cuadro, "visto": espera <= 0.0, "espera": espera}
+		_est[texto] = st
+	return bool(st["visto"])
 
 
 func _calle(f: Font, r: Dictionary, zona: Rect2) -> void:

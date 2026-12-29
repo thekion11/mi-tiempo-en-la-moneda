@@ -127,7 +127,7 @@ func _cuadro(mapa: RecorridoObra3D, capa: RecorridoCapa, donde: String) -> void:
 		puntos.append(capa._local(camino[k]))
 	for q in mapa.otras_lineas:
 		puntos.append(capa._local(q))
-	var cols := capa.colocados
+	var cols := capa.colocados.filter(func(c: Dictionary) -> bool: return not c.get("apagando", false))  # un nombre que se apaga ya cedió su lugar
 	for i in range(cols.size()):
 		var a: Dictionary = cols[i]
 		var ra: Rect2 = a["r"]

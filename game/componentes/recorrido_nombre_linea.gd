@@ -16,6 +16,7 @@ var _alfa := {}  # texto -> opacidad con que se dibujó
 var _espera := {}  # texto -> segundos que aún debe quedar oculto
 var _corre := {}  # texto -> cuál de CORRIDOS usa
 var _centro := {}  # texto -> centro del rectángulo dibujado
+var _rect := {}  # texto -> rectángulo dibujado (se apaga ahí si ya no cabe)
 var _antes_centro := {}
 var _antes_cand := {}  # lo mismo al terminar el cuadro anterior: si la capa se dibuja dos veces en un cuadro, decide igual
 var _antes_alfa := {}
@@ -93,11 +94,20 @@ func poner(capa: RecorridoCapa, f: Font, r: Dictionary, zona: Rect2, guias: Arra
 		_cand[texto] = mejor
 		_corre[texto] = mejor_corre
 		_centro[texto] = mejor_rc.get_center()
+		_rect[texto] = mejor_rc
 		_alfa[texto] = alfa
 		_espera[texto] = 0.0
 		capa._insignia(f, mejor_rc.position, texto, r["color"], alfa)
 		capa._ocupado.append(mejor_rc)
 		capa.colocados.append({"r": mejor_rc, "tipo": "linea", "texto": texto, "cand": mejor, "alfa": alfa})
+		return
+	var queda := float(_antes_alfa.get(texto, 0.0)) - _seg / APARECE
+	if visto and queda > 0.0 and _rect.has(texto) and zona.encloses(_rect[texto]):  # se apaga de a poco donde estaba, no de golpe
+		_cand[texto] = previo
+		_alfa[texto] = queda
+		capa._insignia(f, (_rect[texto] as Rect2).position, texto, r["color"], queda)
+		capa._ocupado.append(_rect[texto])
+		capa.colocados.append({"r": _rect[texto], "tipo": "linea", "texto": texto, "cand": previo, "alfa": queda, "apagando": true})
 		return
 	_cand[texto] = previo
 	_alfa[texto] = 0.0
