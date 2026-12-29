@@ -5269,7 +5269,7 @@ msgid "Primero abre un cambio de gabinete y elige qué ministerios cambiar."
 msgstr "First open a cabinet reshuffle and choose which ministries to change."
 
 #: game/componentes/razones.gd:210
-msgid "Está en espera porque el Congreso lo rechazó o porque lo retiraste: espera unas semanas o reingresa una versión reducida desde «Presentar un proyecto»."
+msgid "Está en espera porque el Congreso rechazó esta ley o porque la retiraste: espera unas semanas o reingresa una versión reducida desde «Presentar un proyecto»."
 msgstr "It is on hold because Congress rejected it or because you withdrew it: wait a few weeks or resubmit a reduced version from “Submit a bill”."
 
 #: game/componentes/razones.gd:211
@@ -5653,7 +5653,7 @@ msgid "Esta carta cuesta %d %s. %s"
 msgstr "This card costs %d %s. %s"
 
 #: game/componentes/razones.gd:309
-msgid "Está en espera porque el Congreso lo rechazó o porque lo retiraste. Puedes volver a presentarlo en %d %s, o reingresar una versión reducida desde «Presentar un proyecto»."
+msgid "Está en espera porque el Congreso rechazó esta ley o porque la retiraste. Puedes volver a presentarla en %d %s, o reingresar una versión reducida desde «Presentar un proyecto»."
 msgstr "It is on hold because Congress rejected it or because you withdrew it. You can submit it again in %d %s, or resubmit a reduced version from “Submit a bill”."
 
 #: game/componentes/razones.gd:31
@@ -22577,7 +22577,7 @@ msgstr "The press will notice, and it may cost you a bit more on social media."
 msgid "Sale en la prensa"
 msgstr "Makes the news"
 
-msgid "No tienes aliados con quienes acordarlo: retíralo en silencio o explícalo."
+msgid "No tienes aliados con quienes acordarlo: elige retirarlo en silencio o explicar por qué."
 msgstr "You have no allies to settle it with: withdraw it quietly or explain it."
 
 msgid "Podrás retirarlo desde la próxima semana."
