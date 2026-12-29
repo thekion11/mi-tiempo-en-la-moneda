@@ -10,17 +10,19 @@ extends RefCounted
 ## también al empezar cada cuadro (sin ventana, en las pruebas, no se dibuja). Solo deja de dibujar: apaga lo de abajo en el
 ## servidor de dibujo sin tocar `visible` de ningún nodo. No cambia el foco del teclado, el desplazamiento, los paneles abiertos, las
 ## burbujas, los procesos ni las señales, y al volver no hay que redibujar ni reacomodar nada: el primer cuadro es el de antes.
-## Lo de abajo se fija al empezar a tapar; lo que se ponga debajo después (una vista que se prepara detrás de otra) se sigue
-## dibujando. Lo que tenga encima algo con z_index positivo (que se dibuja sobre la vista) no se apaga entero: se baja a sus hijos.
+## Lo de abajo se fija la primera vez que empieza a tapar; lo que se ponga debajo después (una vista que se prepara detrás de
+## otra) se sigue dibujando, aunque la vista deje de verse entera un cuadro y vuelva (se reusa la lista, sin lo que ya no está
+## detrás), y lo que se traiga delante de la vista (move_child) vuelve a dibujarse en ese mismo cuadro. Lo que tenga encima algo
+## con z_index positivo (que se dibuja sobre la vista) no se apaga entero: se baja a sus hijos.
 
 static var _cuenta: Dictionary = {}  # id de instancia → cuántas vistas lo tienen apagado (con dos encima vuelve al soltar ambas)
 
 
 static func cubrir(vista: Control) -> void:
 	## Llamar desde el _ready de una vista a pantalla completa con fondo opaco que entra o sale con fundido.
-	var estado := {"debajo": [] as Array[CanvasItem], "tapa": false}
+	var estado := {"fijo": null, "debajo": [] as Array[CanvasItem], "tapa": false}
 	var mirar := func() -> void: _mirar(vista, estado)
-	RenderingServer.frame_pre_draw.connect(mirar)
+	RenderingServer.frame_pre_draw.connect(mirar)  # sin ventana (headless) Godot no lo emite: basta process_frame
 	vista.get_tree().process_frame.connect(mirar)
 	vista.tree_exiting.connect(func() -> void:
 		RenderingServer.frame_pre_draw.disconnect(mirar)
@@ -50,38 +52,69 @@ static func entera(vista: Control) -> bool:
 static func _mirar(vista: Control, estado: Dictionary) -> void:
 	var tapa := entera(vista)
 	if tapa == bool(estado["tapa"]):
+		if tapa:
+			_soltar_delante(vista, estado)
 		return
 	estado["tapa"] = tapa
-	if tapa:
-		var debajo: Array[CanvasItem] = []
-		_juntar_debajo(vista, debajo)
-		for ci in debajo:
-			var id := ci.get_instance_id()
-			_cuenta[id] = int(_cuenta.get(id, 0)) + 1
-			if int(_cuenta[id]) == 1:
-				RenderingServer.canvas_item_set_visible(ci.get_canvas_item(), false)
-		estado["debajo"] = debajo
-	else:
+	if not tapa:
 		_soltar(estado)
+		return
+	if estado["fijo"] == null:  # lo de abajo se fija la primera vez que tapa; al volver a tapar se reusa esa lista
+		var fijo: Array[CanvasItem] = []
+		_juntar_debajo(vista, fijo)
+		estado["fijo"] = fijo
+	var debajo: Array[CanvasItem] = []
+	for v: Variant in estado["fijo"]:
+		if _sigue_detras(v, vista):
+			debajo.append(v as CanvasItem)
+	for ci in debajo:
+		var id := ci.get_instance_id()
+		_cuenta[id] = int(_cuenta.get(id, 0)) + 1
+		if int(_cuenta[id]) == 1:
+			RenderingServer.canvas_item_set_visible(ci.get_canvas_item(), false)
+	estado["debajo"] = debajo
+
+
+static func _sigue_detras(v: Variant, vista: Control) -> bool:
+	if not is_instance_valid(v):
+		return false
+	var ci := v as CanvasItem
+	return ci.is_inside_tree() and ci.is_visible_in_tree() and vista.is_greater_than(ci)
+
+
+static func _soltar_delante(vista: Control, estado: Dictionary) -> void:
+	## Mientras tapa: lo que se trajo delante de la vista (move_child) vuelve a dibujarse en este mismo cuadro.
+	var quedan: Array[CanvasItem] = []
+	for v: Variant in estado["debajo"]:
+		if not is_instance_valid(v):
+			continue
+		var ci := v as CanvasItem
+		if ci.is_inside_tree() and ci.is_greater_than(vista):
+			_soltar_uno(ci)
+		else:
+			quedan.append(ci)
+	estado["debajo"] = quedan
 
 
 static func _soltar(estado: Dictionary) -> void:
 	estado["tapa"] = false
 	for v: Variant in estado["debajo"]:
-		if not is_instance_valid(v):
-			continue
-		var ci := v as CanvasItem
-		var id := ci.get_instance_id()
-		var k := int(_cuenta.get(id, 0)) - 1
-		if k > 0:
-			_cuenta[id] = k
-			continue
-		_cuenta.erase(id)
-		RenderingServer.canvas_item_set_visible(ci.get_canvas_item(), ci.is_visible_in_tree())  # lo que Godot le habría puesto
+		if is_instance_valid(v):
+			_soltar_uno(v as CanvasItem)
 	estado["debajo"] = [] as Array[CanvasItem]
 	for id in _cuenta.keys():  # lo liberado mientras estaba apagado
 		if not is_instance_id_valid(id):
 			_cuenta.erase(id)
+
+
+static func _soltar_uno(ci: CanvasItem) -> void:
+	var id := ci.get_instance_id()
+	var k := int(_cuenta.get(id, 0)) - 1
+	if k > 0:
+		_cuenta[id] = k
+		return
+	_cuenta.erase(id)
+	RenderingServer.canvas_item_set_visible(ci.get_canvas_item(), ci.is_visible_in_tree())  # lo que Godot le habría puesto
 
 
 static func _juntar_debajo(vista: Control, out: Array[CanvasItem]) -> void:

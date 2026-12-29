@@ -2,7 +2,10 @@ extends SceneTree
 ## La semana no se dibuja bajo la inauguración (arreglo 3 del plan de rendimiento, docs/DECISIONES.md): mientras la ceremonia o la
 ## cinemática de obra se ven enteras, la pantalla del día y el fondo de Main quedan apagados en el servidor de dibujo (TapaOpaca);
 ## durante los fundidos de entrada y de salida se siguen dibujando; al saltar la cinemática la ceremonia sigue tapando; al terminar
-## todo vuelve a dibujarse y la interfaz queda igual (visible, procesos, foco). Lo que flota encima (z_index) no se apaga.
+## todo vuelve a dibujarse y la interfaz queda igual (visible, procesos, foco). Lo que flota encima (z_index) no se apaga. Lo que
+## se pone detrás después de empezar a tapar sigue dibujándose aunque la vista deje de verse entera un cuadro y vuelva, y lo que
+## se trae al frente con move_child se ve (el traspaso del recorrido de #310); dos vistas cerradas en orden inverso, sacar la
+## vista del árbol y salir al menú con la ceremonia entera no dejan nada apagado.
 
 var _fallos := 0
 var _t: GDScript
@@ -43,6 +46,22 @@ func _cinematica(capa: Node) -> CinematicaObra:
 		if h is CinematicaObra:
 			return h
 	return null
+
+
+func _vista(padre: Control) -> Control:
+	## Una vista de prueba opaca a pantalla completa, como la ceremonia sin fundido.
+	var v := ColorRect.new()
+	v.color = Color.BLACK
+	v.set_anchors_preset(Control.PRESET_FULL_RECT)
+	padre.add_child(v)
+	_t.call("cubrir", v)
+	await process_frame
+	await process_frame
+	return v
+
+
+func _apagados() -> int:
+	return (_t.get("_cuenta") as Dictionary).size()
 
 
 func _correr() -> void:
@@ -127,6 +146,75 @@ func _correr() -> void:
 	_check(not _oculto(dia._mapa) and not _oculto(dia._mapa.get_parent()), "todo vuelve")
 	flota.queue_free()
 	await process_frame
+	# Sin ventana no hay dibujo ni forma de leer en el servidor lo que dejó canvas_item_set_visible: desde aquí se comprueba la
+	# cuenta interna (oculto y _cuenta). Lo que se ve con ventana se revisó aparte (docs/DECISIONES.md § «La semana no se dibuja»).
+
+	# --- 5. Lo puesto detrás después de empezar a tapar sigue dibujándose aunque la vista deje de verse entera un cuadro ---
+	var capa: Control = dia._capa
+	var vecino := Control.new()  # ya estaba detrás al empezar a tapar
+	capa.add_child(vecino)
+	var v := await _vista(capa)
+	_check(_oculto(dia._raiz) and _oculto(fondo_main) and _oculto(vecino), "la vista de prueba tapa")
+	var detras := Control.new()  # como el recorrido de #310: se monta detrás de la ceremonia ya entera
+	capa.add_child(detras)
+	capa.move_child(detras, 0)
+	await process_frame
+	_check(not _oculto(detras), "lo puesto detrás después de empezar a tapar se dibuja")
+	v.modulate.a = 0.5
+	await process_frame
+	_check(not _oculto(dia._raiz) and not _oculto(vecino), "sin verse entera, lo de abajo vuelve")
+	v.modulate.a = 1.0
+	await process_frame
+	_check(_oculto(dia._raiz) and _oculto(vecino), "al volver a verse entera tapa otra vez")
+	_check(not _oculto(detras), "y lo puesto detrás después se sigue dibujando")
+
+	# --- 6. Lo apagado que se trae delante de la vista con move_child se ve en ese mismo cuadro ---
+	capa.move_child(vecino, -1)
+	await process_frame
+	_check(not _oculto(vecino), "lo traído al frente se dibuja")
+	_check(_oculto(dia._raiz), "lo demás sigue apagado")
+	v.modulate.a = 0.5
+	await process_frame
+	v.modulate.a = 1.0
+	await process_frame
+	_check(not _oculto(vecino) and _oculto(dia._raiz), "al volver a tapar, lo que quedó delante no se apaga")
+	capa.move_child(detras, -1)  # el traspaso de #310: el recorrido pasa al frente
+	await process_frame
+	_check(not _oculto(detras), "el recorrido que pasa al frente se ve")
+
+	# --- 7. Dos vistas que se cierran en orden inverso: lo de abajo vuelve al soltar ambas ---
+	var v2 := await _vista(capa)
+	_check(_oculto(v) and _oculto(dia._raiz), "la segunda vista apaga la primera y la semana")
+	v.queue_free()  # se cierra primero la de abajo
+	await process_frame
+	await process_frame
+	_check(_oculto(dia._raiz) and _oculto(fondo_main), "con la de encima aún tapando, la semana sigue apagada")
+	v2.queue_free()
+	await process_frame
+	await process_frame
+	_check(not _oculto(dia._raiz) and not _oculto(fondo_main) and _apagados() == 0, "al cerrar ambas no queda nada apagado")
+
+	# --- 8. remove_child de la vista: suelta todo ---
+	var v3 := await _vista(capa)
+	_check(_oculto(dia._raiz), "la tercera vista tapa")
+	capa.remove_child(v3)
+	await process_frame
+	_check(not _oculto(dia._raiz) and not _oculto(fondo_main) and _apagados() == 0, "sacarla del árbol suelta todo")
+	v3.free()
+	vecino.queue_free()
+	detras.queue_free()
+	await process_frame
+
+	# --- 9. Salir al menú con la ceremonia entera: el fondo de Main vuelve y no queda nada apagado ---
+	var ina4 := Inauguracion.crear(main.motor, obra)
+	dia._capa.add_child(ina4)
+	await process_frame
+	await process_frame
+	_check(_oculto(fondo_main), "la ceremonia entera apaga el fondo de Main")
+	main.mostrar_menu()
+	await process_frame
+	await process_frame
+	_check(not _oculto(fondo_main) and _apagados() == 0, "al salir al menú el fondo vuelve y no queda nada apagado")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Tutorial.ruta))
 	if _fallos == 0:
 		print("TAPA OPACA OK")
