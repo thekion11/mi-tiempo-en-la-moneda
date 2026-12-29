@@ -2014,8 +2014,27 @@
         "plazo_semanas": 2,
         "tu_juez_falla_en_contra": {
           "perfil": "independiente",
+          "nota": "Revisión 29-dic-2026 (registro de la semana, punto 14: «la Corte Suprema dice que detuvo tu decreto, y no detiene nada»; diseño de instituciones §5). La probabilidad de que el fallo llegue depende del perfil de quien nombraste (prob_perfil; sin entrada, prob si coincide «perfil»). El fallo cae sobre lo más reciente que hiciste sin el Congreso en detiene.ventana_semanas de este gobierno: el último decreto (carta sin ley, propuesta ni obra) queda sin efecto y devuelve «revierte» de sus efectos en revierte_ind; la última obra en construcción se paraliza obra_dias días. Sin decreto ni obra no hay fallo: se vuelve a mirar cada semana y se descarta tras espera_semanas (sim/fallo_suprema.gd). Cifras ILUSTRATIVAS.",
+          "prob_perfil": {
+            "independiente": 0.5,
+            "neutro": 0.25,
+            "cercano": 0.1
+          },
+          "detiene": {
+            "ventana_semanas": 52,
+            "espera_semanas": 52,
+            "revierte": 0.5,
+            "revierte_ind": [
+              "aprobacion",
+              "fiscal",
+              "capital",
+              "cohesion"
+            ],
+            "obra_dias": 56
+          },
           "titulo": "{candidato} votó contra ti",
-          "texto": "La Corte detuvo tu decreto por tres votos contra dos. El voto que faltaba era de la persona que tú propusiste.",
+          "texto": "La Corte Suprema acogió un recurso contra «{objetivo}», el decreto más reciente de tu gobierno, y lo dejó sin efecto por tres votos contra dos. El voto que decidió fue de la persona que propusiste.",
+          "texto_obra": "La Corte Suprema acogió un recurso contra la obra «{objetivo}», la más reciente que iniciaste, y la paralizó {dias} días por tres votos contra dos. El voto que decidió fue de la persona que propusiste.",
           "base": [
             {
               "ind": "riesgo_ejecucion",

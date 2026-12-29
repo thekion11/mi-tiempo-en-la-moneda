@@ -1218,6 +1218,12 @@
 - `nombre(i: int, es: bool = false) -> String` — Nombre de la facción `i` (texto de data/lineas_personajes.json › facciones › nombres; `es`: el original, para el registro).
 - `lider(i: int) -> Dictionary` — Líder ficticio de la facción `i`: {nombre, genero} (leyes.json › facciones › lideres, uno por lado ideológico).
 
+## `FalloSuprema` (`sim/fallo_suprema.gd`)
+
+- `static objetivo(m: MotorTurno, nom: Nombramientos, cfg: Dictionary) -> Dictionary` — Lo que el fallo detendría hoy: {tipo: «decreto» u «obra», carta, nombre, obra (id), region} o {} si no hay nada que detener.
+- `static es_decreto(c: Dictionary) -> bool` — Carta que rige por decreto (el mismo criterio de MotorCartas para la toma de razón): sin ley, sin propuesta y sin obra.
+- `static detener(m: MotorTurno, nom: Nombramientos, obj: Dictionary, cfg: Dictionary) -> Array` — Aplica el fallo: el decreto deja de regir (devuelve parte de sus efectos) o la obra se paraliza. Devuelve los efectos [{ind, delta}].
+
 ## `FichasCartas` (`sim/fichas_cartas.gd`)
 
 - `de(carta: Dictionary) -> Array` — Ficha de la carta (la compila la primera vez que se juega o se consulta).

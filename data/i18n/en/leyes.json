@@ -1985,7 +1985,7 @@
     "instituciones.quina.reaccion_un_voto.2.texto": "Blame the opposition in public",
     "instituciones.quina.eventos.tu_juez_falla_en_contra.titulo": "{candidato} voted against you",
     "instituciones.quina.eventos.deuda_de_gratitud.titulo": "Someone reminds you of a favour",
-    "instituciones.quina.eventos.tu_juez_falla_en_contra.texto": "The Court halted your decree by three votes to two. The missing vote belonged to the person you nominated.",
+    "instituciones.quina.eventos.tu_juez_falla_en_contra.texto": "The Supreme Court upheld an appeal against «{objetivo}», your government's most recent decree, and struck it down three votes to two. The deciding vote came from the person you nominated.",
     "instituciones.quina.eventos.deuda_de_gratitud.texto": "A man you do not know leaves an envelope at your office. Inside is a photo of {candidato} with you, and a case that will soon reach their courtroom.",
     "instituciones.quina.eventos.tu_juez_falla_en_contra.opciones.0.texto": "Comply and say so on national television",
     "instituciones.quina.eventos.tu_juez_falla_en_contra.opciones.1.texto": "Comply in silence",
@@ -2206,6 +2206,7 @@
     "encargos_ministros.estilos.tecnico.texto": "Technocrat: measures everything and makes fewer mistakes.",
     "encargos_ministros.estilos.politico.texto": "Politician: picks up support along the way.",
     "encargos_ministros.estilos.negociador.texto": "Negotiator: lines the coalition up behind the errand.",
-    "encargos_ministros.estilos.comunicador.texto": "Communicator: tells the story well and it shows."
+    "encargos_ministros.estilos.comunicador.texto": "Communicator: tells the story well and it shows.",
+    "instituciones.quina.eventos.tu_juez_falla_en_contra.texto_obra": "The Supreme Court upheld an appeal against the «{objetivo}» project, the most recent one you started, and halted it for {dias} days three votes to two. The deciding vote came from the person you nominated."
   }
 }
