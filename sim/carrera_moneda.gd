@@ -58,6 +58,7 @@ static func desde_motor(m: MotorTurno) -> Dictionary:
 		ini = {"nombre": String(pj.get("nombre", "")) if pj is Dictionary else "", "region": String(e.partido.get("region_bastion", "")), "origen": "medios"}
 		mon["partido"] = {"base": String(e.partido.get("partido_base", "")), "afiliacion": String(e.partido.get("afiliacion", "propio")),
 			"nombre": String(e.partido.get("nombre", "")), "sigla": String(e.partido.get("sigla", ""))}
+	ini["reglas"] = CarreraFamilia.REGLAS  # la vida que vuelve empieza su guardado desde aquí: ya con los eventos nuevos
 	ini[CLAVE] = mon
 	return {"semilla": int(previa.get("semilla", e.semilla)), "inicio": ini}
 
@@ -119,6 +120,8 @@ static func armar(v: CarreraVida) -> void:
 		for k in base:
 			if not v.st.has(k):
 				v.st[k] = base[k]
+		if not previa.has("familia"):
+			CarreraFamilia.rehacer(v)
 		t0 = CarreraGobierno.inicio(v, CarreraGobierno.ciclo(v) + 1)
 	var st := v.st
 	var completo := bool(mon["completo"])

@@ -59,15 +59,20 @@ static func tr_f(plantilla: String, args: Array) -> String:
 
 
 static func rellenar(texto: String, nombres: Dictionary) -> String:
-	## Reemplaza {mentor}, {empresario}, {periodista}, {dirigente}, {operador}, {academico} y {rival} por los nombres ficticios.
+	## Reemplaza {mentor}, {empresario}, {periodista}, {dirigente}, {operador}, {academico}, {rival} y los de tu familia ({pareja}, {hijo}, {madre}) por los nombres ficticios.
 	for k in nombres:
 		texto = texto.replace("{%s}" % k, String(nombres[k]))
 	return texto
 
 
+static func con_familia(v: CarreraVida, n: Dictionary) -> Dictionary:
+	## Los nombres de un hecho más los de tu familia ({pareja}, {hijo}, {madre}), que no cambian en toda la vida.
+	return n.merged(CarreraFamilia.nombres(v))
+
+
 static func evento_txt(v: CarreraVida, id: String, campo: String) -> String:
 	## Título o texto de un evento, traducido y con los nombres de tus contactos y tu rival.
-	return rellenar(Idioma.t(String(v.evento(id)[campo])), CarreraEventos.nombres(v))
+	return rellenar(Idioma.t(String(v.evento(id)[campo])), con_familia(v, CarreraEventos.nombres(v)))
 
 
 static func ley_nombre(v: CarreraVida, id: String) -> String:
@@ -118,7 +123,7 @@ static func linea_historia(v: CarreraVida, datos: Dictionary, h: Dictionary) -> 
 		"afiliacion":
 			txt = Idioma.t("Quedaste como independiente.") if a == "" else tr_f("Te afiliaste a %s.", [partido(datos, a, v)])
 		"evento":
-			txt = rellenar(Idioma.t(String(v.evento(a)["opciones"][int(b)]["cronica"])), h.get("n", {}))
+			txt = rellenar(Idioma.t(String(v.evento(a)["opciones"][int(b)]["cronica"])), con_familia(v, h.get("n", {})))
 		"polemica":
 			txt = Idioma.t("Una polémica en redes te pasó la cuenta.")
 		"candidatura":

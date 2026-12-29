@@ -63,6 +63,7 @@ static func crear(datos: Dictionary, semilla: int, partido: Dictionary, comparti
 	InicioEscenario.aplicar(motor, esc)  # gabinete sugerido y, si el escenario lo pide, semana 1 de gobierno como tras ganar la elección
 	DesafioSemanal.aplicar_choque(motor, partido)  # desafío de la semana: empuje económico guardado en el partido (sin desafío no hace nada)
 	CarreraMoneda.al_crear(motor)  # §R23: si la vida ya pasó por La Moneda, su legado y la reforma vigente (sin partido.previo no hace nada)
+	CarreraHerencia.al_crear(motor)  # puntos de habilidad por tus estudios y tu carrera (sin partido.vida.habilidad no hace nada)
 	ModoHistoria.aplicar_inicio(motor, partido)  # modo historia: empieza gobernando, con la economía y las obras del escenario (sin «historia» no hace nada)
 	motor.iniciar_turno()
 	return motor

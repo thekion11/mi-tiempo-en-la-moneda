@@ -189,6 +189,18 @@
 - `static nombres(v: CarreraVida) -> Dictionary` — Nombres para rellenar los textos con {mentor}, {empresario}, {periodista}, {dirigente}, {operador}, {academico} y {rival}.
 - `static decidir(v: CarreraVida, id_evento: String, idx: int) -> Dictionary` — Resuelve el evento pendiente con la opción `idx`: efectos, marcas, contactos, rival y una línea en la historia.
 
+## `CarreraFamilia` (`sim/carrera_familia.gd`)
+
+- `static estado_inicial() -> Dictionary` — `st.familia` de una vida nueva.
+- `static reglas(v: CarreraVida) -> int` — Con qué reglas se sortean los eventos de esta vida.
+- `static persona(v: CarreraVida, rol: String) -> Dictionary` — {nombre, fem} de un rol (pareja, hijo, madre o amistad) para esta semilla, exista ya o no. La madre es siempre mujer; el resto, según
+- `static nombres(v: CarreraVida) -> Dictionary` — {pareja}, {hijo} y {madre} para los textos: los guardados en el estado; si aún no están, los que tocarían.
+- `static edad_hijo(v: CarreraVida) -> int` — Años de tu hija o hijo (-1 si no hay).
+- `static cumple(v: CarreraVida, c: Dictionary) -> bool` — Condición «hijo_edad_min» de un evento (vidas con las reglas de antes: no se mira, sortean lo mismo que siempre).
+- `static al_decidir(v: CarreraVida, que: String, t: int) -> void` — Lo que una decisión del semestre `t` cambia en tu familia (clave «familia» de la opción).
+- `static rehacer(v: CarreraVida) -> void` — Arma `st.familia` desde «Tu historia»: para una vida que vuelve de La Moneda y se copió antes de que existiera esta clave.
+- `static herencia(v: CarreraVida) -> Dictionary` — Lo que va a partido.vida.familia al inscribir la candidatura presidencial: {roles: {pareja, hijo, madre, amistad: {nombre, fem[, edad]}},
+
 ## `CarreraGobierno` (`sim/carrera_gobierno.gd`)
 
 - `static ciclo(v: CarreraVida, t: int = -1) -> int` — Índice del gobierno ficticio que gobierna en el semestre `t` (−1: el que ya estaba cuando cumpliste 18).
@@ -221,6 +233,8 @@
 - `static personaje(v: CarreraVida) -> Dictionary` — Extras para partido.personaje: relaciones, nombres y papeles de las figuras, pasado (ids y definiciones) y reputación inicial.
 - `static rival(v: CarreraVida) -> Dictionary` — Tu rival de generación como contendor presidencial: nombre, partido y competencia según su fuerza ({} si nunca apareció).
 - `static cohesion(v: CarreraVida) -> float` — Cohesión inicial que suma tu liderazgo partidario (el mayor entre vicepresidencia, presidencia y fundador).
+- `static puntos_habilidad(v: CarreraVida, leyes: Dictionary) -> int` — Puntos de habilidad que deja la vida: por el título más alto, más el cargo o el trabajo más alto (el que dé más), hasta
+- `static al_crear(m: MotorTurno) -> void` — Al crear la partida (y al reproducirla): fija en el árbol los puntos que trae la Carrera, con el tope vigente. Sin ellos no hace nada.
 - `static aplicar(partido: Dictionary, res: Dictionary) -> void` — Escribe la herencia en el partido de la partida: extras del personaje (si lo hay) y cohesión inicial (acotada a 0..100).
 
 ## `CarreraLiceo` (`sim/carrera_liceo.gd`)
@@ -1977,7 +1991,7 @@
 - `puntos_semestres() -> int` — §R8: puntos por semestre de gobierno cumplido (por_semestre cada semanas_semestre semanas, con tope por mandato).
 - `puntos_hitos() -> int` — Puntos por hitos de todos los gobiernos (los cerrados quedan anotados en estado.extra).
 - `puntos_ganados() -> int` — Total de puntos ganados en la carrera (legado + hitos + puntos de otras fuentes, §R14).
-- `puntos_externos() -> int` — §R14, gancho para el modo carrera (PR #264): puntos que otra parte del juego fijó con fijar_externos.
+- `puntos_externos(fuente: String = "") -> int` — §R14, gancho para el modo carrera (PR #264): puntos que otra parte del juego fijó con fijar_externos (con `fuente`, solo los suyos).
 - `fijar_externos(fuente: String, n: int) -> void` — §R14: fija (no suma) los puntos que da una fuente externa al árbol, p. ej. fijar_externos("carrera", 3). Idempotente: el replay puede
 - `brillo_actual() -> int` — §R14: semestres de este gobierno que cerraron con la aprobación sobre semestre_brillante.umbral_aprobacion.
 - `puntos_brillo() -> int` — §R14: puntos por semestres brillantes del gobierno en curso (por_semestre cada uno, hasta tope_mandato).
@@ -2444,15 +2458,26 @@
 ## `NocheEscenas` (`sim/noche_escenas.gd`)
 
 - `static elegir(m: MotorTurno, n: NocheMoneda, st: Dictionary, sem: int) -> Dictionary` — La oferta de esta noche: {sem, esc, pj} o {} si ninguna escena calza.
+- `static todas(c: Dictionary) -> Array` — Las escenas de leyes.json: las de toda partida y, después, las que solo piden una familia que llegó de la Carrera (NocheFamilia).
 - `static compilar(c: Dictionary) -> Dictionary` — Las escenas listas para elegir: {urgentes: [...] de mayor a menor prioridad, grupos: {grupo: [...]}} (sin las que solo llegan
 - `static grupo(q: String) -> String` — «familia», «asesor» o «ministro» según el protagonista de la escena.
 - `static quien(m: MotorTurno, n: NocheMoneda, st: Dictionary, q: String, sem: int, ctx: Dictionary) -> String` — Protagonista de una escena: un rol de la familia, «asesor» o el id del ministro que calza con `q` ("" si nadie). Los ministros con
+
+## `NocheFamilia` (`sim/noche_familia.gd`)
+
+- `static de(m: MotorTurno) -> Dictionary` — La familia que llegó de la Carrera ({} si la partida no viene de una, o viene de un guardado de antes).
+- `static roles(m: MotorTurno) -> Array[String]` — Los roles que existen en esta partida, en orden fijo.
+- `static persona(m: MotorTurno, rol: String) -> Dictionary` — {nombre, fem[, edad]} de un rol que llegó de la Carrera ({} si no).
+- `static inicial(m: MotorTurno, c: Dictionary) -> Dictionary` — Cercanía con que empieza cada rol: la de siempre, o la de la Carrera según cómo quedó tu casa y si tus padres viven contigo.
+- `static edad_hijo(m: MotorTurno, sem: int, c: Dictionary) -> int` — Años de tu hija o hijo en la semana `sem` de la carrera presidencial (-1 si no hay o no se sabe).
+- `static cumple(m: MotorTurno, cond: String, sem: int, c: Dictionary) -> bool` — Condiciones de familia de una escena. Sin Carrera, las que solo descartan casos de la Carrera («hijo_edad», «madre_aparte»,
+- `static en_publico(m: MotorTurno, rol: String, sem: int, c: Dictionary) -> bool` — ¿Ese rol puede salir en las escenas que valen para cualquiera de la familia (la revista, la once)? Una hija o un hijo chico, no.
 
 ## `NocheMoneda` (`sim/noche_moneda.gd`)
 
 - `cfg() -> Dictionary` — leyes.json › noche_moneda ({} si no existe: el módulo queda apagado).
 - `activo() -> bool` — ¿Hay noches en esta partida? En gobierno, con la sección encendida y fuera de las épocas históricas (sus textos son de hoy:
-- `escena(id: String) -> Dictionary` — La escena `id` de leyes.json › noche_moneda › escenas ({} si no existe).
+- `escena(id: String) -> Dictionary` — La escena `id` de leyes.json › noche_moneda › escenas o escenas_carrera ({} si no existe).
 - `compiladas() -> Dictionary` — Las escenas listas para elegir (NocheEscenas.compilar), armadas una vez por motor.
 - `estado() -> Dictionary` — Estado del módulo (solo lectura; {} antes de la primera noche).
 - `oferta() -> Dictionary` — La escena que te espera esta noche: {sem, esc, pj} o {} si no es semana de noche, ninguna escena calza o ya respondiste. Se elige

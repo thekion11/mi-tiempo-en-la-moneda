@@ -21811,3 +21811,19 @@ msgstr "Here · %s"
 
 msgid "La que falta · %s"
 msgstr "The one left · %s"
+
+# La familia y los estudios de tu Carrera llegan a La Moneda (29-dic-2026)
+msgid "Por tus estudios y tu trayectoria: %s."
+msgstr "For your studies and your path: %s."
+
+msgid "punto de habilidad"
+msgstr "skill point"
+
+msgid "puntos de habilidad"
+msgstr "skill points"
+
+msgid "%s por tu carrera antes de La Moneda"
+msgstr "%s from your career before La Moneda"
+
+msgid "Tu gente en La Moneda, de noche: %s."
+msgstr "Your people at La Moneda, at night: %s."
