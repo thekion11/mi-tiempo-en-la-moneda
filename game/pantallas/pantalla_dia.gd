@@ -435,6 +435,9 @@ func _abrir_cartera() -> void:
 
 
 func _abrir_hito(obra: Dictionary) -> void:
+	if ObrasLista.espera_respuesta(motor, obra):  # detenida por un imprevisto: lo primero es responderlo
+		PanelImprevisto.abrir(self)
+		return
 	_capa.add_child(PantallaHito.crear(obra, datos["leyes"]["fases_obra"], _refrescar, _abrir_urbano, motor.estado.lineas_jugador, motor.obras.ajuste_gobernador(motor.estado, String(obra.get("region", ""))), motor))
 
 

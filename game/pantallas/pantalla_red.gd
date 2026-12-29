@@ -177,12 +177,22 @@ static func lienzo(motor: MotorTurno, dia: int = -2) -> Control:
 	return raiz
 
 
-static func _lista(lineas: Array) -> Control:
-	## Esas líneas (como estaban en la fecha que se mira), una por fila: ficha de su color con el número, nombre, estaciones y cómo iba.
+static func boton_borde(texto: String) -> Button:
+	## Botón blanco con borde de las pantallas claras.
+	var b := Tema.boton(texto, Color.WHITE, Tema.TINTA, 13, 44)
+	for e in ["normal", "hover", "pressed"]:
+		b.add_theme_stylebox_override(e, Tema.caja(Color.WHITE, 12, Tema.TINTA, 2))
+	return b
+
+
+static func _lista(lineas: Array, motor: MotorTurno = null, abrir := Callable()) -> Control:
+	## Esas líneas (como estaban en la fecha que se mira), una por fila: ficha de su color con el número, nombre, estaciones y cómo iba. Con
+	## `motor` (la fecha es hoy), las que ya llevan pasajeros dicen cuántos y ofrecen su ficha.
 	var v := VBoxContainer.new()
 	v.name = "Lineas"
 	v.add_theme_constant_override("separation", 6)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var hay := false
 	if lineas.is_empty():
 		v.add_child(Tema.etiqueta("Todavía no creabas ninguna línea.", 12, Tema.GRIS_CLARO))
 	for ln in lineas:
@@ -207,7 +217,60 @@ static func _lista(lineas: Array) -> Control:
 			t.add_child(Tema.etiqueta(String(RecorridoTrazado.SIGUE_FUERA[String(ln["prop"])]), 11, Tema.GRIS_CLARO))
 		fila.add_child(t)
 		v.add_child(fila)
+		var pasajeros := "" if motor == null else PanelLinea.resumen(motor, ln)
+		if pasajeros != "":
+			t.add_child(Tema.etiqueta(pasajeros, 11, Tema.TINTA, false, 600))
+			var ver := boton_borde("Ver")
+			ver.name = "Ver" + id
+			ver.accessibility_name = Idioma.t("Pasajeros de %s") % RedCrecimiento.nombre(ln)
+			ver.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			ver.pressed.connect(func() -> void: abrir.call(ln))
+			fila.add_child(ver)
+			hay = true
+		elif motor != null and abrir.is_valid() and motor.estado.etapa == "gobierno":  # todavía en obras: cómo van a ser sus estaciones
+			var ident := PanelEstaciones.resumen(motor, ln)
+			if ident != "":
+				t.add_child(Tema.etiqueta(ident, 11, Tema.TINTA, false, 600))
+			var est := boton_borde("Estaciones")
+			est.name = "Estaciones" + id
+			est.accessibility_name = Idioma.t("Estaciones de %s") % RedCrecimiento.nombre(ln)
+			est.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			est.pressed.connect(func() -> void: abrir.call(ln))
+			fila.add_child(est)
+	if hay:
+		v.add_child(_leyenda())
+		v.move_child(v.get_child(-1), 0)
 	return v
+
+
+static func _leyenda() -> Control:
+	## Qué dice el color de cada estación y que las cifras son ilustrativas.
+	var v := FilasUI.col(2)
+	var f := HFlowContainer.new()
+	f.add_theme_constant_override("h_separation", 10)
+	for clave in PanelLinea.NIVELES:
+		var x := HBoxContainer.new()
+		x.add_theme_constant_override("separation", 4)
+		var punto := Panel.new()
+		punto.custom_minimum_size = Vector2(10, 10)
+		punto.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		punto.add_theme_stylebox_override("panel", Tema.caja(PanelLinea.color(clave), 5))
+		x.add_child(punto)
+		x.add_child(Tema.etiqueta_corta(String(PanelLinea.NIVELES[clave]), 10, Tema.GRIS_CLARO))
+		f.add_child(x)
+	v.add_child(f)
+	v.add_child(Tema.etiqueta("El color de cada estación dice qué tan llena va. Cifras ilustrativas.", 10, Tema.GRIS_CLARO))
+	return v
+
+
+static func _cargas(motor: MotorTurno) -> Dictionary:
+	## Color de cada estación abierta según qué tan llena está hoy: {id de línea: [color]}.
+	var res := {}
+	for ln in motor.estado.lineas_jugador:
+		var cs := PanelLinea.cargas(motor, ln)
+		if not cs.is_empty():
+			res[String(ln["id"])] = cs.map(func(c: Dictionary) -> Color: return PanelLinea.color(String(c["clave"])))
+	return res
 
 
 static func boton_guardar(padre: Node, motor: MotorTurno, avisar: Callable, que_dia: Callable = RedCrecimiento.hoy.bind(motor)) -> Button:
@@ -245,9 +308,7 @@ static func crear(motor: MotorTurno) -> Control:
 	tit.add_child(Tema.etiqueta_corta("GRAN SANTIAGO", 10, Tema.GRIS_CLARO, false, 700))
 	tit.add_child(Tema.etiqueta_corta("Tus líneas", 26, Tema.TINTA, true))
 	cab.add_child(tit)
-	var volver := Tema.boton("Volver", Color.WHITE, Tema.TINTA, 13, 44)
-	for e in ["normal", "hover", "pressed"]:
-		volver.add_theme_stylebox_override(e, Tema.caja(Color.WHITE, 12, Tema.TINTA, 2))
+	var volver := boton_borde("Volver")
 	volver.pressed.connect(capa.queue_free)
 	cab.add_child(volver)
 	col.add_child(cab)
@@ -297,6 +358,12 @@ static func crear(motor: MotorTurno) -> Control:
 	momento.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	momento.custom_minimum_size = Vector2(0, 40)
 	der.add_child(momento)
+	var refrescar := [Callable()]
+	var aviso := Toast.new()
+	var abrir := func(ln: Dictionary) -> void:
+		var cambio := func() -> void: refrescar[0].call()
+		capa.add_child(PanelLinea.crear(motor, ln, aviso.mostrar, cambio) if motor.mod.metro.funciona(String(ln["id"])) else PanelEstaciones.crear(motor, ln, aviso.mostrar, cambio))
+		aviso.move_to_front()  # lo que confirma se ve sobre la ficha
 	var sc: Container = VBoxContainer.new()  # la lista: en escritorio se desplaza ella; en el teléfono, toda la pantalla
 	if horizontal:
 		sc = ScrollContainer.new()
@@ -306,12 +373,13 @@ static func crear(motor: MotorTurno) -> Control:
 		var ultimo := i >= marcas.size()
 		var dia: int = hoy if ultimo else (int(marcas[i]["dia"]) if i >= 0 else -1)
 		mira[0] = dia
+		plano.cargas = _cargas(motor) if ultimo else {}
 		preparar(plano, motor, dia, marcas)
 		for caja: Control in [numeros, sc]:
 			for h in caja.get_children():
 				caja.remove_child(h)
 				h.queue_free()
-		sc.add_child(_lista(plano.lineas))
+		sc.add_child(_lista(plano.lineas, motor if ultimo else null, abrir))
 		numeros.add_child(_fila_cifras(plano.lineas, roundi(20.0 * minf(Ajustes.escala_texto(), 1.3)), true))
 		momento.text = (Idioma.t("Hoy, %s") % Hitos.fecha_corta(RedCrecimiento.iso(motor, hoy))) if ultimo \
 				else (Idioma.t("Antes de tu primera línea") if i < 0 else "%s · %s" % [Hitos.fecha_corta(String(marcas[i]["iso"])), RedCrecimiento.texto(marcas[i])])
@@ -347,12 +415,13 @@ static func crear(motor: MotorTurno) -> Control:
 		reloj.start())
 	barra.drag_started.connect(reloj.stop)
 	fila.add_child(ver)
-	var aviso := Toast.new()
 	fila.add_child(boton_guardar(capa, motor, aviso.mostrar, func() -> int: return mira[0]))
 	der.add_child(fila)
 	if horizontal:
 		sc.custom_minimum_size = Vector2(0, 60.0 * Ajustes.escala_texto())
 		sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	refrescar[0] = func() -> void: ir.call(int(barra.value))
+	capa.tree_exiting.connect(refrescar.clear)  # `ir` guarda a `abrir` y este a `refrescar`: sin esto la pantalla cerrada deja vivo el motor
 	der.add_child(sc)
 	capa.add_child(aviso)
 	ir.call(marcas.size())

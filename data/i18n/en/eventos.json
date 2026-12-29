@@ -1709,7 +1709,7 @@
   },
   "evt_banos_metro": {
    "titulo": "Public toilets in Metro stations",
-   "descripcion": "The Planning Committee proposes building toilets in the stations and asks you to choose the model. Tap «View in 3D» to walk through both.",
+   "descripcion": "The Planning Committee proposes building toilets in the stations and asks you to choose the model. Tap “View in 3D” to walk through both.",
    "opciones.0.texto": "Universal toilets: closed stalls for everyone",
    "opciones.1.texto": "Traditional toilets: separate for women and men",
    "opciones.2.texto": "Postpone the decision"
