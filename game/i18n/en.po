@@ -21735,7 +21735,7 @@ msgid "Al azar"
 msgstr "Random"
 
 msgid "La de tu nombre"
-msgstr "The one from your name"
+msgstr "From my name"
 
 msgid "Quedarme con esta cara"
 msgstr "Keep this face"

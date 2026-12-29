@@ -84,10 +84,12 @@ func _ready() -> void:
 	lado.add_child(Tema.etiqueta("Tu cara", 20, Tema.TEXTO, true))
 	var azar := Tema.boton("Al azar", Tema.OCEANO, Tema.TEXTO, 13, 44)
 	azar.name = "AlAzar"
+	azar.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	azar.pressed.connect(func() -> void: _poner(CaraJugador.al_azar()))
 	lado.add_child(azar)
 	var inicial := Tema.boton("La de tu nombre", Tema.OCEANO, Tema.TEXTO, 13, 44)
 	inicial.name = "Inicial"
+	inicial.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	inicial.pressed.connect(func() -> void: _poner({}))
 	lado.add_child(inicial)
 	arriba.add_child(lado)
@@ -98,6 +100,11 @@ func _ready() -> void:
 		var b := Tema.boton(String(MANOS[i][0]), Tema.OCEANO, Tema.TEXTO, 11, 44)
 		b.name = "Mano%d" % i
 		b.add_theme_font_size_override("font_size", Tema.tam_corta(11, 1.1))
+		for e in ["normal", "hover", "pressed"]:  # cinco en fila: sin aire de más a los lados
+			var sb := b.get_theme_stylebox(e).duplicate() as StyleBox
+			sb.set_content_margin(SIDE_LEFT, 3.0)
+			sb.set_content_margin(SIDE_RIGHT, 3.0)
+			b.add_theme_stylebox_override(e, sb)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(func() -> void:
 			_mano = i
@@ -119,6 +126,7 @@ func _ready() -> void:
 	pie.add_child(volver)
 	var listo := Tema.boton("Quedarme con esta cara", Tema.ORO, Tema.TINTA, 14, 48)
 	listo.name = "Listo"
+	listo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	listo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	listo.pressed.connect(func() -> void:
 		Feedback.sonar("decision")
