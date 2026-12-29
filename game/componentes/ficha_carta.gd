@@ -60,7 +60,7 @@ static func etapa(carta: Dictionary) -> String:
 	var hasta: Variant = d.get("anio_hasta", null) if d is Dictionary else null
 	if desde != null and int(desde) > 1:
 		if hasta != null and int(hasta) >= int(desde):
-			return Idioma.t("se juega en el gobierno, año %d%s") % [int(desde), "" if int(hasta) == int(desde) else " a %d" % int(hasta)]
+			return Idioma.t("se juega en el gobierno, año %d%s") % [int(desde), "" if int(hasta) == int(desde) else Idioma.t(" a %d") % int(hasta)]
 		return Idioma.t("se juega en el gobierno, desde el año %d") % int(desde)
 	if hasta != null:
 		return Idioma.t("se juega en campaña y en el gobierno hasta el año %d") % maxi(1, int(hasta))
@@ -119,10 +119,13 @@ static func _institucion(ref: String) -> String:
 	return String((_fuentes.get(ref.get_slice("#", 1), {}) as Dictionary).get("institucion", ""))
 
 
-static func dato_real(carta: Dictionary) -> String:
+static func dato_real(carta: Dictionary, anio := 0) -> String:
 	## #148: línea educativa «Dato real» con su fuente (data/fuentes.json). Las cartas diseñadas la traen escrita (`dato_real` y
 	## `dato_fuente`); las de proyectos reales la arman con su propia ficha (`meta`: boletín, estado y fecha de corte, o la obra
-	## con su mandante). Vacío si la carta no tiene un dato real verificado.
+	## con su mandante). Vacío si la carta no tiene un dato real verificado, o si el dato es posterior (`dato_desde`) al `anio` en que
+	## empieza el gobierno que se juega (una época: en 1990 no se cita una ley de 2023); con 0 no se mira (la enciclopedia).
+	if anio > 0 and int(carta.get("dato_desde", 0)) > anio:
+		return ""
 	if String(carta.get("dato_real", "")) != "":
 		var inst := _institucion(String(carta.get("dato_fuente", "")))
 		if inst == "" and String(carta.get("id", "")).begins_with(EscenarioCartasPropias.PREFIJO):

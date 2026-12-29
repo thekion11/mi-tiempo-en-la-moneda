@@ -109,7 +109,7 @@ func _refrescar() -> void:
 	_r["pa"].text = pa_txt
 	_lbl_mov.text = ManoUI.texto_movimientos(est)
 	_r["capa"] = _capa  # lo que se abre encima: la variación de un chip tapado espera a que se vea
-	Barras.pintar_chips(_r, est, float(datos["leyes"]["dinamica"]["fiscal_critico"]), UmbralEleccion.de_ronda(motor))
+	Barras.pintar_chips(_r, est, float(datos["leyes"]["dinamica"]["fiscal_critico"]), UmbralEleccion.de_ronda(motor, UmbralEleccion.vuelta(motor)))
 	var fiscal_bajo := est.etapa == "gobierno" and est.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])
 	if fiscal_bajo and not _fiscal_bajo:
 		_avisar("La caja fiscal cayó a zona crítica: baja tu aprobación cada semana hasta que se recupere. Toca para ver el presupuesto.", _abrir_panel.bind("gabinete"))

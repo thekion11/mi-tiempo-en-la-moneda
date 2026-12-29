@@ -85,10 +85,67 @@ func golpe_delegacion(ministro_id: String) -> void:
 	var cartera := _m.gabinete.slot_de(ministro_id)
 	if _cfg().is_empty() or golpe <= 0.0 or cartera == "":
 		return
+	sumar_lealtad(cartera, -golpe)
+
+
+func tope() -> float:
+	## Cuánto puede subir o bajar la lealtad de una cartera (0 si la sección no existe).
+	return float(_cfg().get("lealtad_tope", 0.0))
+
+
+func nuevo_ministro(cartera: String, sale: String, entra: String) -> void:
+	## Cambió quien ocupa esa cartera: empieza sin historia contigo (ni decisiones ni lealtad). La lealtad de quien se fue queda guardada con
+	## su nombre: si vuelve al gabinete la trae de vuelta, y si terminó mal cuenta entre los dolidos.
+	var _m: MotorTurno = _ref.get_ref()
+	for evt in _m.catalogo_eventos:
+		if evt.has("actor") and String(evt["actor"]["id"]) == cartera:
+			_m.estado.decisiones.erase(String(evt["id"]))
+	var st: Dictionary = _m.estado.extra.get("consultas", {})
+	if not st.has("leal") or not ReglasGuardado.rige(_m.estado, ReglasGuardado.GABINETE):
+		return
+	var leal: Dictionary = st["leal"]
+	var fueron: Dictionary = st.get("fueron", {})
+	if leal.has(cartera):
+		fueron[sale] = leal[cartera]
+		leal.erase(cartera)
+	if fueron.has(entra):
+		leal[cartera] = fueron[entra]
+		fueron.erase(entra)
+	if not fueron.is_empty() or st.has("fueron"):
+		st["fueron"] = fueron
+
+
+func relevo(antes: Array, ahora: Array) -> void:
+	## Al nombrar otro gabinete: cada cartera que cambió de manos empieza de cero (o como quedó con esa persona, si ya había estado).
+	var gab := (_ref.get_ref() as MotorTurno).gabinete
+	if not ReglasGuardado.rige((_ref.get_ref() as MotorTurno).estado, ReglasGuardado.GABINETE):
+		return
+	var entran := {}
+	for id in ahora:
+		entran[gab.slot_de(String(id))] = String(id)
+	for id in antes:
+		var slot := gab.slot_de(String(id))
+		if not ahora.has(id):
+			nuevo_ministro(slot, String(id), String(entran.get(slot, "")))
+
+
+func dolidos() -> int:
+	## Ministros y exministros que terminaron mal contigo (lealtad de dolido_bajo o menos).
+	var e := (_ref.get_ref() as MotorTurno).estado
+	var st: Dictionary = e.extra.get("consultas", {})
+	var todas: Array = (st.get("leal", {}) as Dictionary).values() + (st.get("fueron", {}) as Dictionary).values()
+	var bajo := float(_cfg().get("dolido_bajo", 0.0))
+	var hoy := ReglasGuardado.rige(e, ReglasGuardado.GABINETE)
+	return todas.filter(func(x: float) -> bool: return x <= bajo if hoy else x < 0.0).size()
+
+
+func sumar_lealtad(cartera: String, delta: float) -> void:
+	## Mueve la lealtad de una cartera, dentro de ± lealtad_tope.
+	var _m: MotorTurno = _ref.get_ref()
 	if not _m.estado.extra.has("consultas"):
 		_m.estado.extra["consultas"] = {"resp": {}, "leal": {}}
 	var leal: Dictionary = _m.estado.extra["consultas"]["leal"]
-	leal[cartera] = clampf(float(leal.get(cartera, 0.0)) - golpe, -float(_cfg()["lealtad_tope"]), float(_cfg()["lealtad_tope"]))
+	leal[cartera] = clampf(float(leal.get(cartera, 0.0)) + delta, -tope(), tope())
 
 
 func recargo_delegacion(ministro_id: String) -> float:
@@ -138,7 +195,7 @@ func _aplicar(p: Dictionary, id: String) -> Dictionary:
 			_m.fx.sumar_ind(String(ind), float(ef[ind]), motivo)
 	_m.estado.registrar_accion("consulta", {"ministro": p["ministro"], "opcion": id})
 	_racha(st, id, cartera)
-	return {"ok": true, "cartera": cartera, "lealtad": st["leal"][cartera]}
+	return {"ok": true, "cartera": cartera, "lealtad": float(st["leal"].get(cartera, 0.0))}
 
 
 func _racha(st: Dictionary, id: String, cartera: String) -> void:

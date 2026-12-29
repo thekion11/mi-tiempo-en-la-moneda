@@ -37,7 +37,8 @@
   "cur_politica_reforma_partidos": {
    "titulo": "Party threshold and funding law",
    "sabor": "Fewer parties on the ballot and more complaints on the floor.",
-   "diferido.texto": "Congress negotiates with fewer, more stable caucuses."
+   "diferido.texto": "Congress negotiates with fewer, more stable caucuses.",
+   "dato_real": "Law 20,900 (2016) banned contributions to election campaigns from companies and other legal entities."
   },
   "cur_politica_comision_probidad": {
    "titulo": "Commission on probity and ethics in the State",
@@ -60,7 +61,8 @@
   },
   "cur_politica_participacion_digital": {
    "titulo": "Digital citizen participation platform",
-   "sabor": "A thousand proposals a day and a team of six to read them."
+   "sabor": "A thousand proposals a day and a team of six to read them.",
+   "dato_real": "Law 20,500 (2011) recognises people's right to take part in the State's policies, plans, programmes and actions."
   },
   "cur_politica_reforma_regimen": {
    "titulo": "Constitutional reform of the political system",
@@ -84,7 +86,8 @@
   },
   "cur_hacienda_licitacion_unificada": {
    "titulo": "Unified public procurement tender",
-   "sabor": "One form for a thousand agencies. A bureaucratic milestone."
+   "sabor": "One form for a thousand agencies. A bureaucratic milestone.",
+   "dato_real": "ChileCompra, created by Public Procurement Law 19.886, has operated since August 2003; State agencies buy through its Mercado Público platform."
   },
   "cur_hacienda_bono_invierno": {
    "titulo": "Targeted winter bonus",
@@ -106,7 +109,8 @@
   },
   "cur_hacienda_reforma_primera_categoria": {
    "titulo": "Adjustment to the corporate income tax",
-   "sabor": "More revenue today; investment looks on warily."
+   "sabor": "More revenue today; investment looks on warily.",
+   "dato_real": "In 2024, Chile's general corporate income tax rate was 27%, and the rate for the small-business (Pro Pyme) regime was 12.5%."
   },
   "cur_hacienda_regla_fiscal": {
    "titulo": "Stronger structural fiscal rule",
@@ -125,7 +129,8 @@
   "cur_hacienda_garantia_pymes": {
    "titulo": "State guarantee for small business loans",
    "sabor": "If the loan is repaid, everyone wins. If not, the treasury pays.",
-   "diferido.texto": "Credit flows and small businesses sustain jobs."
+   "diferido.texto": "Credit flows and small businesses sustain jobs.",
+   "dato_real": "The Guarantee Fund for Small Businesses (Fogape) dates from Decree Law 3,472 of 1980; in 2020, Law 21.229 increased its capital."
   },
   "cur_hacienda_reforma_integral": {
    "titulo": "Comprehensive tax reform",
@@ -144,7 +149,8 @@
   },
   "cur_economia_ventanilla_unica": {
    "titulo": "Single window for investment permits",
-   "sabor": "One stamp for all permits. Now the stamp just has to get used."
+   "sabor": "One stamp for all permits. Now the stamp just has to get used.",
+   "dato_real": "Law 21.770 (2025) provides for sectoral permits to be requested digitally through a unified system called SUPER."
   },
   "cur_economia_feria_emprendimiento": {
    "titulo": "National entrepreneurship fair",
@@ -167,7 +173,8 @@
   "cur_economia_acuerdos_asia": {
    "titulo": "Update trade agreements with Asia",
    "sabor": "Tariffs fall for everyone and farm groups ask for guarantees.",
-   "diferido.texto": "New markets open for exports."
+   "diferido.texto": "New markets open for exports.",
+   "dato_real": "The Free Trade Agreement between Chile and China has been in force since October 2006."
   },
   "cur_economia_hidrogeno_verde": {
    "titulo": "Green hydrogen plan in the north",
@@ -182,7 +189,8 @@
   "cur_economia_empleo_joven": {
    "titulo": "Job subsidy for young people and women",
    "sabor": "Hiring costs less; giving up the subsidy, more.",
-   "diferido.texto": "More formal contracts sustain approval."
+   "diferido.texto": "More formal contracts sustain approval.",
+   "dato_real": "Law 20.338 (2009) created an employment subsidy for workers aged 18 to 24 from the poorest households, shared between worker and employer."
   },
   "cur_economia_seguro_cesantia": {
    "titulo": "Law expanding unemployment insurance",
@@ -227,7 +235,8 @@
   },
   "cur_descentralizacion_convenio_programacion": {
    "titulo": "Programming agreement with a regional government",
-   "sabor": "Two signatures, one plan and a timetable worth keeping."
+   "sabor": "Two signatures, one plan and a timetable worth keeping.",
+   "dato_real": "A programming agreement is a formal accord between regional governments and ministries, and complying with it is binding on the parties."
   },
   "cur_descentralizacion_capacitacion_municipal": {
    "titulo": "Train municipal teams in project design",
@@ -235,7 +244,8 @@
   },
   "cur_descentralizacion_fondo_comunas_chicas": {
    "titulo": "Equity fund for small municipalities",
-   "sabor": "Fewer residents, the same problems and a smaller budget."
+   "sabor": "Fewer residents, the same problems and a smaller budget.",
+   "dato_real": "The Municipal Common Fund redistributes own-source revenue among municipalities; it is governed by Decree Law 3,063 of 1979."
   },
   "cur_descentralizacion_competencias_fomento": {
    "titulo": "Transfer economic development powers",
@@ -260,7 +270,8 @@
   },
   "cur_descentralizacion_apr_regiones": {
    "titulo": "Delegate the rural drinking water program",
-   "sabor": "One less water truck and one more tank along the road."
+   "sabor": "One less water truck and one more tank along the road.",
+   "dato_real": "Law 20,998 (2017) set the legal framework for rural sanitation services, which include rural drinking water."
   },
   "cur_descentralizacion_conectividad_digital": {
    "titulo": "Interregional digital connectivity agreement",
@@ -285,7 +296,8 @@
   "cur_salud_teleconsulta_rural": {
    "titulo": "National rural teleconsultation plan",
    "sabor": "A doctor on the screen, four hours from the nearest road.",
-   "diferido.texto": "Rural connectivity improves and teleconsultations spread."
+   "diferido.texto": "Rural connectivity improves and teleconsultations spread.",
+   "dato_real": "Law 21,541 (2023) authorised health providers to see patients through telemedicine."
   },
   "cur_salud_listas_espera_pabellon": {
    "titulo": "Extra operating rooms to cut waiting lists",
@@ -298,7 +310,8 @@
   },
   "cur_salud_farmacia_comunal": {
    "titulo": "Municipal pharmacies at cost price",
-   "sabor": "A cheaper medicine is worth more than a hundred speeches."
+   "sabor": "A cheaper medicine is worth more than a hundred speeches.",
+   "dato_real": "Law 21,198 (2020) allows Cenabast, the state's central purchasing agency, to supply private pharmacies and set the maximum retail price of those medicines."
   },
   "cur_salud_reforma_seguro": {
    "titulo": "Health insurance reform: common fund",
@@ -331,7 +344,8 @@
   "cur_salud_hospital_digital": {
    "titulo": "Digital hospital and national medical record",
    "sabor": "A single record for each patient, from Arica to Punta Arenas.",
-   "diferido.texto": "The single record saves repeated tests."
+   "diferido.texto": "The single record saves repeated tests.",
+   "dato_real": "Law 21,668 (2024) requires medical records held by different health providers to be able to share information with one another."
   },
   "cur_salud_auditoria_licencias": {
    "titulo": "Audit of medical sick leaves",
@@ -339,7 +353,8 @@
   },
   "cur_salud_medicamentos_alto_costo": {
    "titulo": "Coverage for high-cost medicines",
-   "sabor": "No family should have to sell the house for a treatment."
+   "sabor": "No family should have to sell the house for a treatment.",
+   "dato_real": "The Ricarte Soto Law (Law 20,850 of 2015) provides financial protection for high-cost diagnoses and treatments, under both Fonasa and the private insurers."
   },
   "cur_salud_samu_regional": {
    "titulo": "Ambulances and SAMU for every region",
@@ -347,7 +362,8 @@
   },
   "cur_salud_copago_tope": {
    "titulo": "Single copay with an annual cap",
-   "sabor": "A bill that never goes over a certain amount changes a household's peace of mind."
+   "sabor": "A bill that never goes over a certain amount changes a household's peace of mind.",
+   "dato_real": "Since 1 September 2022, under the Copago Cero (zero co-payment) policy, care in the public network has been free for every Fonasa bracket."
   },
   "cur_educacion_tutorias_lectura": {
    "titulo": "Reading tutoring in first grade",
@@ -382,7 +398,8 @@
   "cur_educacion_evaluacion_docente": {
    "titulo": "Teacher evaluation with incentives",
    "sabor": "Reward good teaching and support those who need help.",
-   "diferido.texto": "The best-rated teachers lead the schools."
+   "diferido.texto": "The best-rated teachers lead the schools.",
+   "dato_real": "The teaching career path set by Law 20,903 (2016) has five stages: initial, early, advanced, expert I and expert II."
   },
   "cur_educacion_ausentismo_escolar": {
    "titulo": "Plan against school absenteeism",
@@ -390,15 +407,18 @@
   },
   "cur_educacion_jornada_extendida": {
    "titulo": "Extended school day with workshops",
-   "sabor": "More hours at school, less time on the street, and a debate with the parents."
+   "sabor": "More hours at school, less time on the street, and a debate with the parents.",
+   "dato_real": "Law 19,532 (1997) created the full school day, with a minimum of 38 hours a week from 3rd to 8th grade and 42 in secondary school."
   },
   "cur_educacion_subvencion_preferencial": {
    "titulo": "Raise the preferential school subsidy",
-   "sabor": "More resources for those who need them most, with accountability."
+   "sabor": "More resources for those who need them most, with accountability.",
+   "dato_real": "The Preferential School Subsidy (SEP) was created by Law 20,248 of 2008 with priority (lower-income) students in mind."
   },
   "cur_educacion_convivencia_escolar": {
    "titulo": "Mediation and coexistence in schools",
-   "sabor": "Learning to resolve conflicts without coming to blows."
+   "sabor": "Learning to resolve conflicts without coming to blows.",
+   "dato_real": "Law 21,809 (2026) on life in school communities requires schools to have a dedicated team or, if they are small, a coordinator for it."
   },
   "cur_educacion_bono_zonas_aisladas": {
    "titulo": "Teacher retention bonus in isolated areas",
@@ -425,7 +445,8 @@
   "cur_social_pensiones_aporte": {
    "titulo": "Pension reform: employer contribution",
    "sabor": "One more contribution per worker, with debate in both chambers.",
-   "diferido.texto": "Future pensions improve steadily."
+   "diferido.texto": "Future pensions improve steadily.",
+   "dato_real": "Law 21,735 (2025) gradually raises the pension contribution paid by employers until it reaches 8.5% of taxable pay."
   },
   "cur_social_pension_garantizada": {
    "titulo": "Raised guaranteed pension",
@@ -434,7 +455,8 @@
   },
   "cur_social_red_cuidadoras": {
    "titulo": "Local support network for carers",
-   "sabor": "Those who care for others deserve rest too."
+   "sabor": "Those who care for others deserve rest too.",
+   "dato_real": "Law 21,805 (2026) recognises the right to care and creates the National System of Support and Care."
   },
   "cur_social_empleo_mayores_50": {
    "titulo": "Jobs program for people over 50",
@@ -478,11 +500,13 @@
   },
   "cur_social_seguro_cesantia": {
    "titulo": "Unemployment insurance with reintegration tiers",
-   "sabor": "So that those who lose their job don't also lose their peace of mind."
+   "sabor": "So that those who lose their job don't also lose their peace of mind.",
+   "dato_real": "Unemployment insurance has been in force since October 2002 (Law 19,728) and is funded by workers, employers and the State."
   },
   "cur_social_inclusion_discapacidad": {
    "titulo": "Inclusion program for people with disabilities",
-   "sabor": "Accessibility is also economic policy."
+   "sabor": "Accessibility is also economic policy.",
+   "dato_real": "Law 21,015 (2017) set a minimum of 1% of staff with disabilities at companies with 100 or more workers."
   },
   "cur_vivienda_campamentos_sitios": {
    "titulo": "Urbanizing plots in the camps",
@@ -500,7 +524,8 @@
   "cur_vivienda_integracion_urbana": {
    "titulo": "Urban social integration law",
    "sabor": "Neighborhoods where households of all incomes live together.",
-   "diferido.texto": "The new neighborhoods integrate and transport costs fall."
+   "diferido.texto": "The new neighborhoods integrate and transport costs fall.",
+   "dato_real": "Law 21.450 (2022) deals with social integration in urban planning, land management and the Housing Emergency Plan."
   },
   "cur_vivienda_banco_suelo": {
    "titulo": "Public land bank for housing",
@@ -521,7 +546,8 @@
   },
   "cur_vivienda_titulos_dominio": {
    "titulo": "Property title regularization",
-   "sabor": "A deed is worth more than a promise."
+   "sabor": "A deed is worth more than a promise.",
+   "dato_real": "Decree Law 2,695 of 1979 allows people who have held a property without interruption for at least five years to regularise their title."
   },
   "cur_vivienda_densificar_metro": {
    "titulo": "Densification around the metro",
@@ -551,12 +577,14 @@
   },
   "cur_seguridad_patrullaje_municipal": {
    "titulo": "Patrol agreement with municipalities",
-   "sabor": "A mayor lends the pickups; the police provide the plan."
+   "sabor": "A mayor lends the pickups; the police provide the plan.",
+   "dato_real": "Law 21,802 (2026) allows municipal security inspectors to carry out joint patrols with the police."
   },
   "cur_seguridad_fiscalia_crimen_organizado": {
    "titulo": "Prosecutor's office specialized in organized crime",
    "sabor": "More prosecutors, more experts and a room with boards full of names.",
-   "diferido.texto": "The first big cases reach trial."
+   "diferido.texto": "The first big cases reach trial.",
+   "dato_real": "Law 21,644 (2024) created the Supraterritorial Prosecutor's Office, specialised in organised crime and highly complex offences."
   },
   "cur_seguridad_modernizar_carceles": {
    "titulo": "Prison modernization plan",
@@ -569,7 +597,8 @@
   },
   "cur_seguridad_unidad_inteligencia_financiera": {
    "titulo": "Stronger financial intelligence unit",
-   "sabor": "Following the money pays off more than following the suspect."
+   "sabor": "Following the money pays off more than following the suspect.",
+   "dato_real": "The Financial Analysis Unit (UAF) was created by Law 19,913 (2003) to prevent money laundering."
   },
   "cur_seguridad_control_pasos_fronterizos": {
    "titulo": "Integrated control of border crossings",
@@ -616,26 +645,31 @@
   "cur_energia_linea_transmision_troncal": {
    "titulo": "North-south trunk transmission line",
    "sabor": "Towers kilometer by kilometer to carry the sun to the cities.",
-   "diferido.texto": "Clean energy stops being curtailed and the spot price falls."
+   "diferido.texto": "Clean energy stops being curtailed and the spot price falls.",
+   "dato_real": "The Cardones-Polpaico line, opened in 2019, runs 753 km on 1,728 towers between the Atacama and Santiago Metropolitan regions."
   },
   "cur_energia_paneles_solares_techos": {
    "titulo": "Rooftop solar panel subsidy",
    "sabor": "The neighbor installs, the bill goes down and the meter runs backwards.",
-   "diferido.texto": "Electricity bills fall in the households that benefit."
+   "diferido.texto": "Electricity bills fall in the households that benefit.",
+   "dato_real": "Law 20.571 (2012) gives customers who generate renewable power for their own use the right to feed their surplus into the grid."
   },
   "cur_energia_baterias_almacenamiento": {
    "titulo": "Battery storage tender",
-   "sabor": "Saving noon to use at eight in the evening."
+   "sabor": "Saving noon to use at eight in the evening.",
+   "dato_real": "Law 21.505, published in November 2022, promotes electricity storage and electric mobility."
   },
   "cur_energia_cierre_carbon": {
    "titulo": "Coal plant closure schedule",
    "sabor": "A fixed date, a retraining plan and a town watching uneasily.",
-   "diferido.texto": "The air improves and retrained towns attract new businesses."
+   "diferido.texto": "The air improves and retrained towns attract new businesses.",
+   "dato_real": "In June 2019 the grid had 28 coal-fired plants, and the phase-out plan announced that year set 2040 for closing them all."
   },
   "cur_energia_congelar_tarifas": {
    "titulo": "Partial freeze of electricity rates",
    "sabor": "Immediate relief on the bill; the tab comes later.",
-   "diferido.texto": "The debt built up with generators pushes rates up."
+   "diferido.texto": "The debt built up with generators pushes rates up.",
+   "dato_real": "Law 21.185 (2019) created a temporary mechanism to stabilise electricity prices for customers on regulated rates."
   },
   "cur_energia_eficiencia_hogares": {
    "titulo": "Household energy efficiency program",
@@ -648,11 +682,13 @@
   "cur_energia_exploracion_geotermica": {
    "titulo": "Geothermal exploration on the high plateau",
    "sabor": "Drilling three thousand meters to see if the volcano works as a boiler.",
-   "diferido.texto": "A first profitable well opens a new baseload source."
+   "diferido.texto": "A first profitable well opens a new baseload source.",
+   "dato_real": "Cerro Pabellón, South America's first geothermal power plant, opened in 2017 in Ollagüe, 4,500 metres above sea level."
   },
   "cur_energia_lena_seca_certificada": {
    "titulo": "Certified dry firewood for heating",
-   "sabor": "Less smoke in the southern winter without turning off the stove."
+   "sabor": "Less smoke in the southern winter without turning off the stove.",
+   "dato_real": "Law 21.499 (2022) regulates solid biofuels such as firewood and requires them to meet minimum technical quality standards to be sold."
   },
   "cur_energia_eolico_costa_afuera": {
    "titulo": "Offshore wind pilots",
@@ -666,12 +702,14 @@
   "cur_medioambiente_ampliar_apr": {
    "titulo": "Expansion of rural drinking water (APR)",
    "sabor": "One less water truck and one more tap in the countryside.",
-   "diferido.texto": "Connected towns stop depending on the truck."
+   "diferido.texto": "Connected towns stop depending on the truck.",
+   "dato_real": "Chile's Rural Drinking Water Programme (APR) began in 1964 with the Basic Rural Sanitation Plan."
   },
   "cur_medioambiente_plantas_desaladoras": {
    "titulo": "Desalination plants for the north",
    "sabor": "Seawater for mining and for the desert's residents.",
-   "diferido.texto": "Supply stabilizes in the coastal cities."
+   "diferido.texto": "Supply stabilizes in the coastal cities.",
+   "dato_real": "In 2024, 34.1% of the water extracted by copper mining in Chile was seawater, according to the copper commission Cochilco."
   },
   "cur_medioambiente_proteccion_glaciares": {
    "titulo": "Glacier and watershed protection law",
@@ -708,12 +746,14 @@
   },
   "cur_medioambiente_impuesto_verde_ampliado": {
    "titulo": "Expanded green tax",
-   "sabor": "The polluter pays, and pays by the ton."
+   "sabor": "The polluter pays, and pays by the ton.",
+   "dato_real": "Law 20.780 created a tax of 5 US dollars per tonne of CO₂ on large boilers and turbines, applied to emissions from 2017."
   },
   "cur_medioambiente_areas_marinas_protegidas": {
    "titulo": "New marine protected areas",
    "sabor": "A sanctuary for whales and rules for the neighboring fishing coves.",
-   "diferido.texto": "Fisheries recover and nature tourism grows."
+   "diferido.texto": "Fisheries recover and nature tourism grows.",
+   "dato_real": "In 2020, 43.76% of Chile's Exclusive Economic Zone was under some category of protection."
   },
   "cur_transportes_extension_metro": {
    "titulo": "Metro line extensions",
@@ -723,11 +763,13 @@
   "cur_transportes_buses_electricos": {
    "titulo": "Electric bus renewal",
    "sabor": "Silence when pulling away and less smoke at the bus stop.",
-   "diferido.texto": "Fuel savings offset part of the investment."
+   "diferido.texto": "Fuel savings offset part of the investment.",
+   "dato_real": "In October 2025, 3,544 electric buses were running in Santiago, 55% of the Red Movilidad fleet."
   },
   "cur_transportes_pase_adulto_mayor": {
    "titulo": "Free pass for older people",
-   "sabor": "Grandpa rides free and the system's books take note."
+   "sabor": "Grandpa rides free and the system's books take note.",
+   "dato_real": "Since 1 July 2020, people over 65 have been entitled to a 50% discount on public transport fares."
   },
   "cur_transportes_red_ciclovias": {
    "titulo": "Intercity bike lane network",
@@ -736,7 +778,8 @@
   "cur_transportes_tren_cercanias": {
    "titulo": "Regional commuter train",
    "sabor": "Old rails that have a timetable again.",
-   "diferido.texto": "The train builds ridership and relieves the parallel highway."
+   "diferido.texto": "The train builds ridership and relieves the parallel highway.",
+   "dato_real": "The commuter train between Estación Central and Nos started in March 2017: 20.8 kilometres and 10 stations."
   },
   "cur_transportes_rebaja_peajes": {
    "titulo": "Lower tolls at rush hour",
@@ -779,7 +822,8 @@
   },
   "cur_obras_operativo_bacheo": {
    "titulo": "National pothole-repair operation",
-   "sabor": "One less pothole is worth more than a thousand speeches."
+   "sabor": "One less pothole is worth more than a thousand speeches.",
+   "dato_real": "In December 2023, Chile's national road network totalled more than 88,000 kilometres."
   },
   "cur_obras_embalse_riego": {
    "titulo": "Irrigation reservoir in the valley",
@@ -796,12 +840,14 @@
   },
   "cur_obras_colectores_aguas_lluvia": {
    "titulo": "Storm drains",
-   "sabor": "So the first rain isn't a flood at the street corner."
+   "sabor": "So the first rain isn't a flood at the street corner.",
+   "dato_real": "Law 19,525 (1997) regulates stormwater evacuation and drainage systems."
   },
   "cur_obras_programa_concesiones": {
    "titulo": "Public works concession program",
    "sabor": "The private firm builds and charges; the State saves and supervises.",
-   "diferido.texto": "The concession works open on schedule."
+   "diferido.texto": "The concession works open on schedule.",
+   "dato_real": "The first project awarded under Chile's public works concession system, in the early 1990s, was the El Melón tunnel."
   },
   "cur_obras_auditoria_grandes_obras": {
    "titulo": "External audit of major works",
@@ -822,7 +868,8 @@
   "plan_afp_estatal": {
    "titulo": "Autonomous state pension fund manager (constitutional reform)",
    "sabor": "A public pension manager with the Central Bank's autonomy: Congress scrutinizes it closely.",
-   "diferido.texto": "The new pension manager starts signing up members."
+   "diferido.texto": "The new pension manager starts signing up members.",
+   "dato_real": "Decree Law 3,500 of 1980 introduced individual pension accounts managed by the AFPs (pension fund managers) in place of the pay-as-you-go system."
   },
   "plan_afp_comision": {
    "titulo": "0.1 % fee for pension funds",
@@ -844,7 +891,8 @@
   "plan_refinacion_cobre": {
    "titulo": "Clean copper refining with long-term contracts",
    "sabor": "First the ironclad contract and the technology transfer; then the plant.",
-   "diferido.texto": "The refinery operates and exports with added value."
+   "diferido.texto": "The refinery operates and exports with added value.",
+   "dato_real": "In 2024 Chile exported US$31.551 billion in copper concentrate and US$17.269 billion in refined copper cathodes."
   },
   "plan_litio_baterias": {
    "titulo": "Battery-grade lithium in alliance with buyers",
@@ -914,7 +962,8 @@
   "inf26_limite_gratuidad_cae": {
    "titulo": "Cap on free tuition and CAE repayment agreements",
    "sabor": "The promised single fund is dropped and student debt is put in order. Illustrative figures.",
-   "diferido.texto": "Thousands of debtors sign agreements and the delinquent portfolio shrinks."
+   "diferido.texto": "Thousands of debtors sign agreements and the delinquent portfolio shrinks.",
+   "dato_real": "The state-guaranteed student loan (CAE) began with Law 20,027 of 2005: the Treasury guarantees loans for higher education."
   },
   "inf26_ingreso_clandestino": {
    "titulo": "Clandestine entry made a crime",
@@ -923,12 +972,14 @@
   "inf26_alerta_oncologica": {
    "titulo": "Cancer alert: shock plan",
    "sabor": "Cancer waiting lists can't wait for next year's budget.",
-   "diferido.texto": "Waiting times for first treatment fall."
+   "diferido.texto": "Waiting times for first treatment fall.",
+   "dato_real": "The National Cancer Law (Law 21,258 of 2020) requires a five-year National Cancer Plan and created a dedicated fund."
   },
   "inf26_carretera_austral": {
    "titulo": "Pave the Carretera Austral",
    "sabor": "The south has been asking for asphalt for decades. Illustrative amount and works in stages.",
-   "diferido.texto": "The paved stretches open and travel times fall."
+   "diferido.texto": "The paved stretches open and travel times fall.",
+   "dato_real": "The Carretera Austral (Route 7) links Puerto Montt with Villa O'Higgins over more than 1,200 kilometres."
   },
   "pnac_orbital_oriente": {
    "titulo": "Santiago Eastern Ring Road",
@@ -948,12 +999,14 @@
   "pnac_paso_cristo_redentor": {
    "titulo": "Upgrade of the Cristo Redentor pass",
    "sabor": "Los Andes–Cristo Redentor: shorter truck lines when it snows in the mountains.",
-   "diferido.texto": "The pass closes fewer days in winter."
+   "diferido.texto": "The pass closes fewer days in winter.",
+   "dato_real": "The Cristo Redentor tunnel, from 1980, is 3,080 metres long; 1,564 of them are on the Chilean side."
   },
   "pnac_tunel_agua_negra": {
    "titulo": "Agua Negra binational tunnel",
    "sabor": "A strategic PNIM initiative with Argentina: it depends on two treasuries and a mountain range.",
-   "diferido.texto": "The tunnel links Coquimbo with San Juan all year round."
+   "diferido.texto": "The tunnel links Coquimbo with San Juan all year round.",
+   "dato_real": "The Agua Negra project envisages two tunnels of 13.9 kilometres each, at about 3,800 metres above sea level, according to the MOP in 2017."
   },
   "pnac_tunel_las_lenas": {
    "titulo": "Las Leñas binational tunnel",
@@ -1029,7 +1082,8 @@
   },
   "pnac_ascensores_valparaiso": {
    "titulo": "Valparaíso funiculars as public transport",
-   "sabor": "Funiculars treated as a tourist attraction when they're part of transport up the hills."
+   "sabor": "Funiculars treated as a tourist attraction when they're part of transport up the hills.",
+   "dato_real": "The Concepción funicular, from 1883, was the first one built in Valparaíso; it has been a historic monument since 1998."
   },
   "pnac_plan_movilidad_santiago": {
    "titulo": "Santiago 2030 Metropolitan Mobility Plan",
@@ -1208,7 +1262,8 @@
   "vit_cul_patrimonio": {
    "titulo": "Rescue the heritage that is falling down",
    "sabor": "Churches, cinemas and stations. First, the ones already on props.",
-   "diferido.texto": "The rescued buildings open to the public."
+   "diferido.texto": "The rescued buildings open to the public.",
+   "dato_real": "The National Monuments Council was created in 1925; the National Monuments Act, Law 17,288, dates from 1970."
   }
  }
 }
