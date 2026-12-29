@@ -115,6 +115,9 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 	var aporte := texto_campana(motor)  # §R9: lo que tu campaña dejó y tu rival, a la vista
 	if aporte != "":
 		tarjeta.add_child(Tema.etiqueta(aporte, 12, Tema.TEXTO, false, 600))
+	var balance := BalanceCampanaUI.crear(motor)  # qué te dio cada jugada de la campaña
+	if balance != null:
+		tarjeta.add_child(balance)
 	if res.has("voto_duro_nacional") and not por_region.is_empty():  # piso ideológico: tu base vota igual; el resto es voto blando
 		tarjeta.add_child(Tema.etiqueta(Idioma.t("Voto duro (tu base, el piso ideológico): %s · voto blando: %s") % [Tema.pct(float(res["voto_duro_nacional"])), Tema.pct(float(res["voto_blando_nacional"]))], 12, Tema.TEXTO, false, 600))
 	if res.has("rival_nemesis"):  # el rival con nombre que dejó tu gobierno (r14): cuánto te sumó o restó
@@ -130,7 +133,10 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 	tarjeta.add_child(ver_det)
 	tarjeta.add_child(detalle)
 	var cuerpo := FilasUI.col(8)  # todo lo que sigue al veredicto se desplaza: con letra ×1,5 en 360×640 no cabe entero
-	(v if dos_col else cuerpo).add_child(FilasUI.tarjeta(tarjeta))
+	if dos_col:
+		v.add_child(FilasUI.scroll(FilasUI.tarjeta(tarjeta)))  # con la lista o el detalle abiertos no cabe: se desplaza sobre el botón del pie
+	else:
+		cuerpo.add_child(FilasUI.tarjeta(tarjeta))
 	if res["balotaje"]:
 		var av := Tema.etiqueta(Idioma.t("Aviso: no llegaste al umbral, pero superaste el piso. Tienes %d semanas más de campaña para subir tu aprobación; en la segunda vuelta necesitas %.0f %%.") % [int(h["semanas_balotaje"]), umbral], 12, Tema.TINTA, false, 600)
 		cuerpo.add_child(FilasUI.tarjeta(av, Tema.ORO))

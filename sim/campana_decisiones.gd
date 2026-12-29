@@ -379,9 +379,19 @@ func _resolver(p: Dictionary, op: Dictionary) -> Dictionary:
 		if az.randf() >= float(op["riesgo"]):
 			nac = 0.0  # la apuesta salió bien: no te pasa la cuenta
 	var h := sumar(String(p["tipo"]), nac, String(p["region"]), reg)
-	e.registrar_accion("campana_decision_resuelta", {"tipo": String(p["tipo"]), "id": String(p["id"])}, true)
+	e.registrar_accion("campana_decision_resuelta", {"tipo": String(p["tipo"]), "id": String(p["id"]), "titulo": _titulo(p), "opcion": String(op["texto"])}, true)  # el título y la respuesta, para el balance de la campaña
 	_st()["pend"] = {}
 	return {"ok": true, "huella": h}
+
+
+func _titulo(p: Dictionary) -> String:
+	var _m: MotorTurno = _ref.get_ref()
+	match String(p["tipo"]):
+		EntrevistasCampana.TIPO:
+			return String(EntrevistasCampana.evento(_m, p, "")["titulo"])
+		MazoCampana.TIPO:
+			return String(MazoCampana.evento(_m, p, String(rival().get("nombre", "")))["titulo"])
+	return String(cfg()["eventos"][String(p["tipo"])]["titulo"])
 
 
 func ambicion(nivel: String) -> Dictionary:

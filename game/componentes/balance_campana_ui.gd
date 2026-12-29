@@ -1,0 +1,104 @@
+class_name BalanceCampanaUI
+extends VBoxContainer
+## Lo que te dio la campaña, en la noche de la elección (docs/DECISIONES.md): dos cartas, la jugada que más votos te dejó y la que más te costó (o
+## menos te dio), y al tocarlas la lista completa. Las cifras son de BalanceCampana (sim/). Solo presentación.
+
+var motor: MotorTurno
+
+
+static func crear(p_motor: MotorTurno) -> BalanceCampanaUI:
+	## null si no hiciste nada en la campaña.
+	var x := BalanceCampana.extremos(p_motor) if p_motor != null else {}
+	if x.is_empty():
+		return null
+	var v := BalanceCampanaUI.new()
+	v.name = "BalanceCampana"
+	v.motor = p_motor
+	v.add_theme_constant_override("separation", 6)
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 8)
+	var lista := v._lista()
+	var alternar := func() -> void: lista.visible = not lista.visible
+	for k: String in ["mejor", "peor"]:
+		if x.has(k):
+			fila.add_child(v._carta(k, x[k], alternar))
+	v.add_child(fila)
+	if BalanceCampana.filas(p_motor).size() > x.size():
+		var ver := Tema.boton(Idioma.t("Ver todo lo que hiciste"), FilasUI.HONDO, Tema.TEXTO_SUAVE, 12, Tema.TACTIL)
+		ver.name = "VerBalance"
+		ver.pressed.connect(alternar)
+		v.add_child(ver)
+	v.add_child(lista)
+	return v
+
+
+func _carta(k: String, f: Dictionary, al_tocar: Callable) -> Control:
+	var col := FilasUI.col(3)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var resta := float(f["puntos"]) < -0.004
+	var cab := Idioma.t("Lo que más te dio") if k == "mejor" else (Idioma.t("Lo que más te costó") if resta else Idioma.t("Lo que menos te dio"))
+	col.add_child(Tema.etiqueta(cab, 12, Tema.ORO, true))
+	var que := ArteCampana.motivo(f)
+	var c := CartaMano.crear("Balance_" + k, nombre(f), func(lienzo: Control, t: float) -> void: ArteCampana.dibujar(lienzo, t, que))
+	var fichas := [[puntos(float(f["puntos"])), -1 if resta else (1 if float(f["puntos"]) > 0.004 else 0)]]
+	if absf(float(f["en_region"])) >= 0.05:
+		fichas.append([Idioma.t("%s en su región") % Tema.dec_signo(float(f["en_region"])), 0])
+	fichas.append([Idioma.t("Salió mal") if bool(f["mal"]) else Idioma.t("Semana %d") % int(f["sem"]), -1 if bool(f["mal"]) else 0])
+	c.poner(fichas, false)
+	c.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	c.tocada.connect(al_tocar)
+	col.add_child(c)
+	return col
+
+
+func _lista() -> Control:
+	var v := FilasUI.col(4)
+	v.name = "ListaBalance"
+	v.visible = false
+	for f in BalanceCampana.filas(motor):
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 8)
+		var texto := nombre(f)
+		if bool(f["propia"]):
+			texto = Idioma.t("Semana %d") % int(f["sem"]) + " · " + texto
+		if String(f["opcion"]) != "":
+			texto += ": " + Idioma.t("«%s»") % Idioma.t(String(f["opcion"]))
+		if bool(f["mal"]):
+			texto += ". " + Idioma.t("Salió mal")
+		var l := Tema.etiqueta(texto, 12, Tema.TEXTO)
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(l)
+		var x := float(f["puntos"])
+		var p := Tema.etiqueta_corta(_cifra(x), 13, Tema.mal() if x < -0.004 else (Tema.bien() if x > 0.004 else Tema.TEXTO_SUAVE), true)
+		p.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		h.add_child(p)
+		v.add_child(h)
+	v.add_child(Tema.etiqueta(Idioma.t("En puntos de voto del país. Lo que ganas en una región pesa según cuánta gente vive allí."), 11, Tema.TEXTO_SUAVE))
+	return v
+
+
+func nombre(f: Dictionary) -> String:
+	## «Spot: El país que viene», «Acto masivo · Ñuble», el título de la decisión o el debate.
+	var cfg: Dictionary = motor.catalogo_leyes["campana_activa"]
+	var region := "" if String(f["region"]) == "" else " · " + Idioma.t(String(Datos.por_id(motor.regiones.catalogo, String(f["region"])).get("nombre", f["region"])))
+	match String(f["tipo"]):
+		"spot":
+			return Idioma.t("Spot: %s") % Idioma.t(String(Datos.por_id(cfg["spot"]["mensajes"], String(f["id"])).get("nombre", "")))
+		"terreno":
+			return Idioma.t(String(Datos.por_id(cfg["terreno"], String(f["id"])).get("nombre", ""))) + region
+		"debate":
+			return Idioma.t("El debate")
+		"maquinaria":
+			return Idioma.t("La maquinaria de tu partido")
+		"oposicion":
+			return Idioma.t("Tu tiempo en la oposición")
+	return Idioma.t(String(f["titulo"])).get_slice(" (", 0) + region  # sin la aclaración entre paréntesis del medio
+
+
+static func puntos(x: float) -> String:
+	return Idioma.t("No dejó votos") if absf(x) < 0.005 else Idioma.t("%s puntos") % _cifra(x)
+
+
+static func _cifra(x: float) -> String:
+	## Con dos decimales si con uno se vería como cero.
+	return Tema.dec_signo(x, 2 if absf(x) < 0.05 else 1)

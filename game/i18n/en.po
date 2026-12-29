@@ -21565,3 +21565,39 @@ msgstr "%s of construction"
 #: game/componentes/obras_lista.gd
 msgid "Fase %d de 5: %s · faltan ~%s"
 msgstr "Phase %d of 5: %s · ~%s to go"
+
+msgid "Lo que más te dio"
+msgstr "What helped you the most"
+
+msgid "Lo que más te costó"
+msgstr "What cost you the most"
+
+msgid "Lo que menos te dio"
+msgstr "What helped you the least"
+
+msgid "Ver todo lo que hiciste"
+msgstr "See everything you did"
+
+msgid "%s en su región"
+msgstr "%s in its region"
+
+msgid "En puntos de voto del país. Lo que ganas en una región pesa según cuánta gente vive allí."
+msgstr "In points of the national vote. What you win in a region counts by how many people live there."
+
+msgid "Spot: %s"
+msgstr "Ad: %s"
+
+msgid "El debate"
+msgstr "The debate"
+
+msgid "La maquinaria de tu partido"
+msgstr "Your party's machine"
+
+msgid "Tu tiempo en la oposición"
+msgstr "Your time in opposition"
+
+msgid "No dejó votos"
+msgstr "Left no votes"
+
+msgid "«%s»"
+msgstr "“%s”"

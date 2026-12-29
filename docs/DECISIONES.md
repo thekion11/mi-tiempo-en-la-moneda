@@ -2923,3 +2923,10 @@ Tercera de las cinco ideas de metro que eligió el dueño («Prepara las cinco»
 - **Todo ficticio:** nombres, cifras y situaciones; no hay víctimas ni marcas.
 - **Archivos:** `sim/dias_red.gd`, `data/dias_red.json`, `game/componentes/panel_dia_red.gd`, `game/componentes/escena_dia.gd`, `tests/test_dias_red.gd`. Azar propio: no cambia el sorteo de lo demás.
 - **Las salidas son cartas con dibujo (dueño, 28-dic-2026, sobre líneas libres: «que sea estilo cartas y que no se vea como un formulario»; ya lo había pedido el 12-dic):** cada salida es una `CartaMano` con el marco de las cartas de la mano, un dibujo propio (`ArteSalida`) y fichas cortas con lo que mueve. Tocar una carta la elige y explica qué pasaría; «Jugar esta carta» decide. Antes bastaba un toque y se podía decidir por error. Una salida que hoy no alcanza se puede tocar para saber por qué.
+
+## Balance de la campaña: qué te dio cada jugada (29-dic-2026)
+
+- **Pedido:** entrada 34 del registro de contenido («Al cerrar la campaña ves los puntos totales, no qué te dio cada acción»), que Mario sumó a la semana el 29-dic: «esas 68 tambien agregalas, junto a los puntos de mejoras».
+- **Qué se ve:** en la noche de la elección, bajo «Tu campaña dejó…», dos cartas con dibujo: lo que más te dio y lo que más te costó (o lo que menos te dio, si nada restó). Al tocarlas, la lista completa: cada spot, salida a terreno, debate y respuesta tuya, con su semana y sus puntos.
+- **De dónde sale:** `BalanceCampana` (sim/) lee la huella que ya guardaba `CampanaDecisiones` y le pone nombre con el registro de acciones. Lo ganado en una región se lleva al país según su población, igual que en el voto. La suma de las filas es el total de la noche (lo comprueba `tests/test_balance_campana.gd`). No cambia ninguna cifra ni el azar.
+- **La maquinaria del partido y lo que dejó tu oposición** suman en la lista, pero no compiten por las cartas: no las decidiste en la campaña.

@@ -59,6 +59,12 @@
 - `pendientes() -> Array[Dictionary]` — Todos los proyectos propios que merecen aviso, el más urgente primero: [{tipo, texto, accion, idx|carta_id, peso}].
 - `de_la_semana() -> Array[Dictionary]` — Avisos de esta semana (hasta el tope), cada uno con el asesor que lo da: [{asesor, texto, tipo, ...}]. Vacío sin asesores.
 
+## `BalanceCampana` (`sim/balance_campana.gd`)
+
+- `static filas(m: MotorTurno) -> Array[Dictionary]` — En orden: {tipo, sem, region, puntos, en_region, mal, id, publico, titulo, opcion, propia}. `tipo`: «spot», «terreno», «debate», «maquinaria», «oposicion»
+- `static total(m: MotorTurno) -> float` — (sin documentar)
+- `static extremos(m: MotorTurno) -> Dictionary` — {mejor, peor} entre lo que decidiste en la campaña ({} si no hiciste nada). «peor» falta si hiciste una sola cosa.
+
 ## `Bancadas` (`sim/bancadas.gd`)
 
 - `cfg() -> Dictionary` — leyes.json › bancadas ({} si no hay sección).
