@@ -5,7 +5,7 @@ Todo dato real vive en `data/` y apunta a `data/fuentes.json` con enlace y fecha
 | Dato | Origen | Estado |
 |---|---|---|
 | Límites regionales (`data/geo/regiones_mapa.json`) | GeoJSON público de regiones de Chile (repositorio `caracena/chile-geojson`), simplificado con `tools/geo/simplificar_regiones.py` | **Verificar la licencia del origen antes de publicar**; alternativa: generar desde datos oficiales de la BCN/IDE con licencia clara. |
-| Población por región | Censo 2017 (INE), cifras en miles de memoria | **Verificar** y actualizar con Censo 2024. Marcada como ilustrativa. |
+| Población por región | Censo 2024 (INE), población censada, en miles | Las 16 suman 18.480 mil, el total oficial. |
 | Quórums y artículos | Constitución (BCN Ley Chile) | **Sin verificar contra el texto.** |
 | Presupuesto, vivienda | DIPRES, MINVU | Ilustrativas (fecha de corte 2026-04-15). |
 | Eventos inventados | `ficticio_2026` | No representan hechos reales. |

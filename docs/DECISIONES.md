@@ -3011,6 +3011,19 @@ Cambio de la aprobación media del gobierno contra la misma partida sin puntos (
 **Pruebas:** `tests/test_sonidos_inauguracion.gd` (familias de `LLEGADA` existen, sonidos registrados y archivos de 0,5 a 4 s).
 
 
+## Las regiones usan el Censo 2024 y el liceo cita sus fuentes (29-dic-2026)
+
+**Origen:** dueño, 29-dic-2026: «esas 68 tambien agregalas» (registro de contenido perdido, entrada 67). La población por región era la del Censo 2017 escrita de memoria, y las preguntas de ciudadanía e historia del liceo no decían de dónde salían.
+
+- **Regiones** (`data/regiones.json`): población censada en 2024, en miles; las 16 suman 18.480, el total oficial del INE. Las 16 se contrastaron con dos fuentes que reproducen los resultados del INE; la tabla regional no se encontró en ine.gob.cl. La Región Metropolitana baja de 40,5 % a 40,05 % y crecen Coquimbo, Maule, Ñuble y Tarapacá. Cambia el peso de cada región en la aprobación y en el voto. **Las épocas pasadas usan estos mismos pesos**, como antes con los de 2017.
+- **Liceo** (`data/carrera_liceo.json`): las 13 preguntas de ciudadanía e historia, la de los terremotos y la escala de la PAES citan su fuente, y la pantalla la muestra al pie de la explicación. Nueve fuentes nuevas en `data/fuentes.json`. `tools/validate_referencias.py` falla si una pregunta de esas áreas queda sin fuente o cita una que no existe y si el porcentaje de una región no calza con su población.
+
+**Equilibrio** (mismas semillas antes y después, 24 por estilo): la aprobación media cambia +0,04 ± 0,10 (experto, normal), −0,06 ± 0,01 (humano, normal) y +0,10 ± 0,15 (legislador, difícil); terminan el mandato casi los mismos gobiernos.
+
+**Segundo revisor (29-dic-2026):** las 16 cifras y las 14 respuestas son correctas y ninguna partida guardada pierde decisiones. Corregido: la pantalla de la PAES no abría, una prueba de oro quedaba vieja, la prueba y el validador no veían una fuente vacía o inventada, y tres explicaciones decían más que su fuente.
+
+**Pruebas:** `tests/test_carrera_liceo_ui.gd` (muestra la fuente) y `tools/test_validate.py` (pregunta sin fuente, con fuente inventada y PAES sin fuentes).
+
 ## Una guía para la Carrera (29-dic-2026)
 
 **Origen:** dueño, 29-dic-2026: «esas 68 tambien agregalas» (registro de contenido perdido, entrada 29: ser ministro pasa por semestres, no hay tutorial ni dibujos propios; «el tutorial primero, por barato»). La Carrera partía a los 18 años con seis hojas abiertas y ninguna indicación.
