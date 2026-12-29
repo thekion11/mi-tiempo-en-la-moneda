@@ -1,5 +1,5 @@
 {
- "nota": "Destino de las exportaciones de Chile en el mapa del continente (registro de pendientes n.º 63; dueño, 29-dic-2026: «esas 68 tambien agregalas»). parte: porcentaje de las exportaciones de 2024 según el Anuario Estadístico 2024 del Servicio Nacional de Aduanas (fuente aduana_anuario_2024): los diez primeros países; Países Bajos (1,9 %) no se dibuja porque llega por la misma ruta que España. trazo: puntos [latitud, longitud] de una ruta por mar ILUSTRATIVA desde la zona central; no es una ruta naviera real. rotulo: dónde va el nombre. acuerdo: id en data/acuerdos.json; si está en tensión o suspendido, la línea cambia de color.",
+ "nota": "Destino de las exportaciones de Chile en el mapa del continente (registro de pendientes n.º 63; dueño, 29-dic-2026: «esas 68 tambien agregalas»). parte: porcentaje de las exportaciones de 2024 según el Anuario Estadístico 2024 del Servicio Nacional de Aduanas (fuente aduana_anuario_2024): los diez primeros países; Países Bajos (1,9 %) no se dibuja porque llega por la misma ruta que España. trazo: puntos [latitud, longitud] de una ruta por mar ILUSTRATIVA desde la zona central; no es una ruta naviera real. rotulo: dónde va el nombre (dos_lineas: el porcentaje va debajo, para no tapar la línea vecina). acuerdo: id en data/acuerdos.json; si está en tensión o suspendido, la línea cambia de color.",
  "fuente": "fuentes.json#aduana_anuario_2024",
  "rutas": [
   {
@@ -9,11 +9,11 @@
    "acuerdo": "china",
    "trazo": [
     [-33.6, -71.9],
-    [-30.5, -76],
-    [-26, -81.5],
-    [-25.5, -91.4]
+    [-31.5, -76],
+    [-28.3, -81.5],
+    [-27.9, -91.4]
    ],
-   "rotulo": [-25.7, -91.2]
+   "rotulo": [-27.7, -91.2]
   },
   {
    "iso": "USA",
@@ -23,12 +23,15 @@
    "trazo": [
     [-33.6, -71.9],
     [-24, -75],
-    [-12, -81.5],
-    [-4, -84.5],
-    [4, -87],
+    [-12, -80.5],
+    [-4, -82.8],
+    [1, -82],
+    [4.7, -82.6],
+    [7.2, -86],
     [7.5, -91.4]
    ],
-   "rotulo": [7.5, -91.2]
+   "rotulo": [7.5, -91.2],
+   "dos_lineas": true
   },
   {
    "iso": "JPN",
@@ -38,10 +41,10 @@
    "trazo": [
     [-33.6, -71.9],
     [-28.5, -75.5],
-    [-20.5, -81],
-    [-19.5, -91.4]
+    [-23.3, -80],
+    [-22.5, -91.4]
    ],
-   "rotulo": [-19.5, -91.2]
+   "rotulo": [-22.5, -91.2]
   },
   {
    "iso": "BRA",
@@ -50,7 +53,7 @@
    "acuerdo": "brasil",
    "trazo": [
     [-33.6, -71.9],
-    [-44, -77.5],
+    [-44, -76.4],
     [-52.5, -77],
     [-56.6, -68],
     [-51, -59],
@@ -67,11 +70,12 @@
    "acuerdo": "corea",
    "trazo": [
     [-33.6, -71.9],
-    [-33, -77],
-    [-31.6, -82],
-    [-31.5, -91.4]
+    [-39, -75.4],
+    [-42, -80],
+    [-42.2, -91.4]
    ],
-   "rotulo": [-31.5, -91.2]
+   "rotulo": [-42.2, -91.2],
+   "dos_lineas": true
   },
   {
    "iso": "IND",
@@ -80,11 +84,11 @@
    "acuerdo": "india",
    "trazo": [
     [-33.6, -71.9],
-    [-36.5, -77],
-    [-39.5, -82],
-    [-39.8, -91.4]
+    [-34.2, -77],
+    [-34, -82],
+    [-33.9, -91.4]
    ],
-   "rotulo": [-39.8, -91.2]
+   "rotulo": [-33.9, -91.2]
   },
   {
    "iso": "PER",
@@ -106,10 +110,10 @@
    "acuerdo": "union_europea",
    "trazo": [
     [-33.6, -71.9],
-    [-24, -73],
+    [-24, -73.5],
     [-12, -79],
-    [-3, -82.2],
-    [4, -79.8],
+    [-3, -82],
+    [4, -79.3],
     [8.9, -79.6],
     [11.9, -75.5],
     [12.1, -62],
@@ -125,12 +129,14 @@
    "acuerdo": "mexico",
    "trazo": [
     [-33.6, -71.9],
-    [-24, -77],
-    [-12, -85.5],
-    [-4, -88.8],
-    [2, -91.4]
+    [-24, -76.5],
+    [-17, -80],
+    [-12, -83.5],
+    [-5, -87.5],
+    [-1.5, -91.4]
    ],
-   "rotulo": [2.2, -91.2]
+   "rotulo": [-1.5, -91.2],
+   "dos_lineas": true
   }
  ]
 }
