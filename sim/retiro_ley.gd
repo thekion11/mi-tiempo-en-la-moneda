@@ -7,10 +7,12 @@ extends RefCounted
 
 
 static func cfg(t: TablaCongreso) -> Dictionary:
+	## Reglas del retiro (data/leyes.json › tabla_congreso › retiro); {} si no están.
 	return t.cfg().get("retiro", {})
 
 
 static func opcion(t: TablaCongreso, id: String) -> Dictionary:
+	## Una de las maneras de retirarlo, por id; {} si no existe.
 	for o in cfg(t).get("opciones", []):
 		if String(o["id"]) == id:
 			return o

@@ -2861,8 +2861,8 @@
 
 ## `RetiroLey` (`sim/retiro_ley.gd`)
 
-- `static cfg(t: TablaCongreso) -> Dictionary` — (sin documentar)
-- `static opcion(t: TablaCongreso, id: String) -> Dictionary` — (sin documentar)
+- `static cfg(t: TablaCongreso) -> Dictionary` — Reglas del retiro (data/leyes.json › tabla_congreso › retiro); {} si no están.
+- `static opcion(t: TablaCongreso, id: String) -> Dictionary` — Una de las maneras de retirarlo, por id; {} si no existe.
 - `static verificar(t: TablaCongreso, accion: String, id: String) -> Dictionary` — Lo llama TablaCongreso.verificar con el proyecto ya encontrado en trámite. `id` vacío: si se puede retirar de alguna manera.
 - `static pagado(m: MotorTurno, cid: String) -> float` — Capital que llevas puesto en urgencias de este proyecto desde que lo presentaste por última vez.
 - `static aliados(m: MotorTurno, cid: String) -> Dictionary` — Aliados que piden y que rechazan los proyectos de esa área: {pide: [id], rechaza: [id]}.
