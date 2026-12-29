@@ -30,6 +30,8 @@ func _init() -> void:
 	for viejo in [true, false]:
 		_reglas(datos, viejo)
 		_comite(datos, viejo)
+	var sin := datos.merged({"grafo": (datos["grafo"] as Dictionary).merged({"demanda": {}}, true)}, true)
+	_check(Partida.reproducir(sin, antes.merged({"entradas": []}, true)).catalogo_propuestas["prop_metro_suroriente"]["variantes"][0].has("estaciones_antes"), "sin los datos de demanda carga igual, con las estaciones de hoy")
 	_desafio(datos)
 	if _fallos == 0:
 		print("REGLAS GUARDADO OK")
@@ -69,7 +71,6 @@ func _comite(datos: Dictionary, viejo: bool) -> void:
 	## Once variantes del Comité ganaron estaciones: una partida de antes ve y construye las suyas, y cada nombre queda en su lugar.
 	var m := Partida.reproducir(datos, {"version": 21 if viejo else ValidarGuardado.VERSION, "huella_datos": "", "semilla": 5, "partido": DesafioVerificar.partido_de_semana("2026-W52", datos), "entradas": []})
 	var inst := Instantanea.restaurar(datos, 5, Instantanea.leer(Instantanea.tomar(m, "", "")))
-	var antes := JSON.stringify(datos["propuestas"])
 	var n := 0
 	for p in datos["propuestas"]:
 		for k in range((p["variantes"] as Array).size()):
@@ -89,7 +90,7 @@ func _comite(datos: Dictionary, viejo: bool) -> void:
 			if viejo:
 				_check(v["trazado"] == m.mod.lineas.trazado_comite(String(p["id"]), String(v["id"]), dato["estaciones_antes"]) and v["trazado"] != dato["trazado"] and (ln["trazado"] as Array).size() == (v["trazado"] as Array).size(), "%s: el dibujo pasa por las de antes" % quien)
 	_check(n == 11, "son las once variantes (%d)" % n)
-	_check(JSON.stringify(datos["propuestas"]) == antes, "y los datos compartidos no se tocan")
+	_check(JSON.stringify(datos["propuestas"]) == JSON.stringify(Datos.cargar_todo()["propuestas"]), "y los datos compartidos no se tocan")
 
 
 func _desafio(datos: Dictionary) -> void:

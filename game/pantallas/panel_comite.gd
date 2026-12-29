@@ -171,6 +171,7 @@ static func _activar_edicion(mapa: ComiteMapa, edicion: VBoxContainer, detalle: 
 	var base: Dictionary = estado["v"]
 	var ests := motor.grafo.estaciones_base(base)
 	var ctrl := {"ritmo": 0.0, "cobertura": 0.0}
+	estado["ids"] = ests.duplicate()
 	for h in edicion.get_children():
 		h.queue_free()
 	edicion.visible = true
@@ -193,6 +194,7 @@ static func _activar_edicion(mapa: ComiteMapa, edicion: VBoxContainer, detalle: 
 		if motor.grafo.estaciones_validas(custom["estaciones"]):
 			var vm := motor.grafo.variante_modificada(base, custom["estaciones"], custom["ritmo"], custom["cobertura"])
 			vm["corrector_texto"] = " ".join(motor.grafo.advertencias(vm, prop, Idioma.t))
+			_mover_nombres(estado, custom["estaciones"])
 			_ficha(detalle, pid, vm, prop, motor, al_aprobar, custom, Callable(), estado)
 	for par in [["ritmo", Idioma.t("Ritmo de construcción"), Idioma.t("más lento y barato"), Idioma.t("más rápido y caro")], ["cobertura", Idioma.t("Cobertura"), Idioma.t("menos población y conflicto"), Idioma.t("más población y expropiaciones")]]:
 		var cab := HBoxContainer.new()
@@ -303,6 +305,20 @@ static func lo_que_llega(motor: MotorTurno, prop: Dictionary, pid: String, v: Di
 			riesgo += float(ef["delta"])
 	var region := String(prop.get("region", ""))
 	return {"parte": parte, "efectos": efectos, "obra": TextosLinea.apertura_obra(motor, roundi(float(v["plazo_anios"]) * 365.0 * parte), region, riesgo, pid)}
+
+
+static func _mover_nombres(estado: Dictionary, ids: Array) -> void:
+	## Al agregar, quitar o arrastrar estaciones, cada nombre escrito sigue en la suya: por su id, y la arrastrada (otro id en el mismo lugar) por su orden.
+	var antes: Array = estado["ids"]
+	var est: Array = estado["est"]
+	var nuevo: Array = []
+	for i in range(ids.size()):
+		var j := antes.find(ids[i])
+		if j < 0 and ids.size() == antes.size() and not ids.has(antes[i]):
+			j = i
+		nuevo.append(String(est[j]) if j >= 0 and j < est.size() else "")
+	estado["est"] = nuevo
+	estado["ids"] = ids.duplicate()
 
 
 static func _nombres(estado: Dictionary, n_est: int, posiciones: Array) -> Dictionary:

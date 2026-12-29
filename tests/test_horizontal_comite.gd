@@ -93,5 +93,54 @@ func _nombres_escritos(m: MotorTurno) -> void:
 	var est: Array = llega.get("estaciones", [])
 	_check(String(llega.get("linea", "")) == "Línea del Sur" and est.size() == campos.size() - 1, "al aprobar llega el nombre de la línea (%s)" % llega)
 	_check(est.size() > 1 and est[1] == "Plaza Uno" and est[0] == (campos[1] as LineEdit).placeholder_text, "y los de las estaciones; la vacía toma la sugerida (%s)" % str(est))
+	_mover_estaciones(panel, llega)
 	panel.queue_free()
 	await _cuadros(2)
+
+
+func _pulsar(panel: Control, texto: String) -> void:
+	for b in panel.find_children("*", "Button", true, false):
+		if not (b as Button).is_queued_for_deletion() and _vivo(b) and (b as Button).text.begins_with(texto):
+			(b as Button).pressed.emit()
+			return
+
+
+func _vivo(n: Node) -> bool:
+	return n == null or (not n.is_queued_for_deletion() and _vivo(n.get_parent()))
+
+
+func _campos(panel: Control) -> Array:
+	return panel.find_children("*", "LineEdit", true, false).filter(func(c: Node) -> bool: return _vivo(c))
+
+
+func _mover_estaciones(panel: Control, llega: Dictionary) -> void:
+	## Cada nombre escrito sigue en su estación al quitar una, agregar otra o arrastrarla; con otra variante, parten vacíos.
+	var mapa: ComiteMapa = panel.find_children("*", "ComiteMapa", true, false)[0]
+	_pulsar(panel, "Variante A")
+	var campos := _campos(panel)
+	for i in range(1, campos.size()):
+		campos[i].text_changed.emit("N%d" % i)
+	var n := campos.size() - 1
+	_pulsar(panel, "Modificar trazado")
+	mapa.seleccion = 1
+	mapa.quitar_estacion()
+	_pulsar(panel, "Aprobar")
+	var espera: Array = range(1, n + 1).filter(func(i: int) -> bool: return i != 2).map(func(i: int) -> String: return "N%d" % i)
+	_check(llega["estaciones"] == espera, "al quitar la segunda, las demás conservan su nombre (%s)" % str(llega["estaciones"]))
+	mapa.seleccion = 0
+	mapa.agregar_estacion()
+	_pulsar(panel, "Aprobar")
+	var est: Array = llega["estaciones"]
+	_check(est.size() == n and est[0] == "N1" and not espera.has(est[1]) and est.slice(2) == espera.slice(1), "la agregada parte con su sugerencia y no corre a las otras (%s)" % str(est))
+	var ids: Array = mapa.estaciones.duplicate()
+	for id in mapa.grafo.pos:
+		ids[2] = id
+		if not mapa.estaciones.has(id) and mapa.grafo.estaciones_validas(ids):
+			break
+	mapa.estaciones = ids
+	mapa.estaciones_cambiadas.emit(ids)
+	_pulsar(panel, "Aprobar")
+	_check(llega["estaciones"][2] == "N3" and llega["estaciones"][3] == "N4", "la arrastrada lleva su nombre (%s)" % str(llega["estaciones"]))
+	_pulsar(panel, "Variante B")
+	_pulsar(panel, "Aprobar")
+	_check(llega["estaciones"].all(func(t: String) -> bool: return not espera.has(t)) and llega["linea"] == "Línea del Sur", "otra variante parte sin esos nombres y conserva el de la línea (%s)" % llega)
