@@ -7,7 +7,7 @@ const ARTE := "res://game/arte/lineas/%s.jpg"
 const CORTOS := {"metro": "Metro", "viaducto": "Viaducto", "tranvia": "Tranvía", "tren": "Tren", "buses": "Buses"}
 const TIPOS := {
 	"metro": "Va bajo tierra: casi no bota casas y pasa por debajo de los cerros. Es el más caro y el que más demora.",
-	"viaducto": "El mismo tren, pero en altura. Cuesta cerca de un cuarto menos y pide casas por donde pasa.",
+	"viaducto": "El mismo tren, pero en altura. Cuesta bastante menos y pide casas por donde pasa.",
 	"tranvia": "Va por la calle, dobla cerrado y para seguido. Es barato y lento.",
 	"tren": "Rápido y para ir lejos. Necesita curvas amplias y estaciones separadas.",
 	"buses": "El más barato. Caben menos y no llega tan rápido.",
