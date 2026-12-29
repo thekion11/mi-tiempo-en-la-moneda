@@ -19,6 +19,7 @@ const _SIN_EVENTOS: Array[Dictionary] = []
 
 var _ref: WeakRef
 var _cfg_c: Dictionary = {}
+var _epoca_c: Array = [null, false]  # [escenario, ¿de época?]: EpocaModos.de_epoca recorre el índice, se consulta una vez por escenario
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -388,7 +389,9 @@ func _elegir(h: int) -> String:
 	var cands: Array = []
 	var total := 0.0
 	var vistos := {}  # en un gobierno de época ninguna crisis se repite (Repaso conjunto, 28-dic-2026); en la partida de hoy, solo las de otra época
-	var epoca := EpocaModos.de_epoca(_m.estado.partido.get("escenario"))
+	var esc: Variant = _m.estado.partido.get("escenario")
+	if not is_same(_epoca_c[0], esc):
+		_epoca_c = [esc, EpocaModos.de_epoca(esc)]
 	var inicio := _m.eventos.semana_abs() - _m.estado.turno_actual  # la semana 1 del gobierno es inicio + 1
 	for f in _st()["hist"]:
 		if int(f["sem"]) > inicio:
@@ -398,7 +401,7 @@ func _elegir(h: int) -> String:
 		if not vigente(String(t), hoy):
 			continue
 		var c := tipo(String(t))
-		if vistos.has(String(t)) and (epoca or c.has("hasta")):
+		if vistos.has(String(t)) and (bool(_epoca_c[1]) or c.has("hasta")):
 			continue
 		if _m.estado.ciclo == 1 and (c.get("lo_cubren", []) as Array).any(func(id: String) -> bool: return _m.eventos._por_id.has("esc_" + id)):
 			continue  # el primer periodo ya trae ese hecho real (Chillán 1939, Valdivia 1960…); sus eventos no vuelven en el segundo
