@@ -2501,6 +2501,14 @@
     "sala_crisis.personas.chi_medica.cargo": "Doctor at the Chillán hospital",
     "sala_crisis.personas.chi_cruzroja.cargo": "Volunteer with the Chillán relief effort",
     "sala_crisis.personas.chi_comandante.cargo": "Commander of the Chillán garrison",
-    "sala_crisis.gob_antes.0.cargo": "Regional intendant"
+    "sala_crisis.gob_antes.0.cargo": "Regional intendant",
+    "expresidente.noticias.otro_obra.1": "{obra} has a new plaque. The one with your name ended up in a storeroom.",
+    "expresidente.noticias.propio.2": "The ministry in charge published the figures on “{ley}” and, without saying so, proved you right.",
+    "expresidente.noticias.otro.2": "A report commissioned by La Moneda says “{ley}” cost more than planned. Your old team is already drafting a reply.",
+    "expresidente.noticias.cualquiera.3": "At the street market they gave you a bag of avocados “for old times' sake”. You still can't tell if it was affection or irony.",
+    "expresidente.noticias.cualquiera.4": "A Sunday-morning radio show went over your government. The listeners who called in were split.",
+    "expresidente.noticias.cualquiera.5": "On the metro someone asked you for a selfie and, while at it, complained about the fare.",
+    "expresidente.noticias.cualquiera.6": "A thesis on your speeches arrived in the mail, with a handwritten dedication.",
+    "expresidente.noticias.cualquiera.7": "At a wedding they sat you at the uncles' table, and you ended up giving your views on the current government until dessert."
   }
 }
