@@ -2163,5 +2163,15 @@
     "vigencia_dias": 730,
     "es_ilustrativa": false,
     "fecha_consulta": "2026-12-24"
+  },
+  {
+    "id": "ley_17288",
+    "institucion": "Biblioteca del Congreso Nacional (BCN Ley Chile), texto leído en iura.cl",
+    "titulo": "Ley 17.288 sobre Monumentos Nacionales, artículo 26: quien encuentre en una excavación objetos de valor histórico o arqueológico debe avisar de inmediato",
+    "url": "https://iura.cl/17288/26",
+    "fecha_corte": "2026-12-26",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-26"
   }
 ]
