@@ -256,7 +256,7 @@ const TEXTOS := {
 	"tratado_negociando": "Ya hay un tratado en negociación: termina esas rondas antes de abrir otro.",
 	"tratado_sin_negociacion": "No hay un tratado en negociación: empieza uno desde la ficha del vecino en Mundo › Vecinos.",
 	"redes_accion_invalida": "Esa respuesta no sirve para esta publicación: elige una de las que aparecen debajo.",
-	"en_espera_tras_rechazo": "Está en espera porque el Congreso rechazó esta ley o porque la retiraste: espera unas semanas o reingresa una versión reducida desde «Presentar un proyecto».",
+	"en_espera_tras_rechazo": "La rechazó el Congreso o la retiraste: espera unas semanas o reingresa una versión reducida desde «Presentar un proyecto».",
 	"ya_reingresada": "Este proyecto ya volvió una vez en versión reducida: ahora debe esperar.",
 	"sin_rechazo_reciente": "La versión reducida solo se ofrece después de un rechazo.",
 	"carta_no_habilitada": "Tu gabinete o el año de gobierno aún no habilitan este proyecto: revisa tu gabinete o espera la próxima ventana.",
