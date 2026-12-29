@@ -21542,3 +21542,15 @@ msgstr "Approval %s"
 
 msgid "Riesgo %s"
 msgstr "Risk %s"
+
+msgid "Hoy no se puede"
+msgstr "Not possible today"
+
+msgid "Falta caja: %s"
+msgstr "Short: costs %s"
+
+msgid "Va muy llena"
+msgstr "Too crowded"
+
+msgid "Después"
+msgstr "Later"

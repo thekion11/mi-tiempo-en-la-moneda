@@ -6,7 +6,7 @@ extends RefCounted
 const DE_DIA := {
 	"falla_electrica": ["buses", "reserva", "espera"], "clasico": ["reserva", "buses", "normal"], "temporal": ["cerrar", "bombas", "vigia"],
 	"robo_cables": ["cable", "lento", "reserva"], "paro_personal": ["acuerdo", "control", "firme"], "concierto": ["noche_abre", "boleta", "noche_cierra"],
-	"concierto_noche": ["reserva", "noche_abre", "apoyo"], "ola_calor": ["agua", "reserva", "megafono"], "vuelta_clases": ["reserva", "relojes", "apoyo"],
+	"concierto_noche": ["reserva_noche", "noche_abre", "apoyo_noche"], "ola_calor": ["agua", "reserva", "megafono"], "vuelta_clases": ["reserva", "relojes", "apoyo"],
 	"camion_via": ["grua", "dos", "camion"],
 }
 const TIERRA := Color("#8B7F6C")
@@ -20,7 +20,12 @@ static func dibujar(c: Control, t: float, motivo: String, tono: Color, vehiculo:
 	var y := s.y - 12.0  # el suelo
 	var m := s.x * 0.5
 	var bus := vehiculo == "bus"
-	CartaServicio.fondo(c, motivo in ["noche_abre", "noche_cierra", "vigia"], TIERRA)
+	var noche := motivo.ends_with("_noche")
+	motivo = motivo.trim_suffix("_noche")
+	CartaServicio.fondo(c, noche or motivo in ["noche_abre", "noche_cierra", "vigia"], TIERRA)
+	if noche:
+		c.draw_circle(Vector2(s.x - 13.0, 13), 7.0, Tema.CREMA)
+		c.draw_circle(Vector2(s.x - 10.0, 11), 6.0, Tema.OCEANO)
 	match motivo:
 		"buses":
 			for k in range(3):
@@ -62,6 +67,9 @@ static func dibujar(c: Control, t: float, motivo: String, tono: Color, vehiculo:
 				c.draw_colored_polygon(PackedVector2Array([Vector2(m + 12.0, y - 24.0), Vector2(m + 52.0, y - 40.0), Vector2(m + 52.0, y - 8.0)]), Color(1, 0.89, 0.6, 0.45))
 			else:
 				flecha(c, Vector2(m - 9.0, y - 44.0), Vector2(m + 9.0, y - 44.0), Tema.ORO)
+			if noche:  # y agua para quienes esperan
+				for k in range(3):
+					botella(c, Vector2(m - 12.0 + 9.0 * float(k), y), 0.75)
 		"cable":
 			c.draw_circle(Vector2(m - 8.0, y - 20.0), 20.0, Color("#6B4F3A"))
 			for k in range(4):
@@ -100,10 +108,7 @@ static func dibujar(c: Control, t: float, motivo: String, tono: Color, vehiculo:
 			c.draw_arc(Vector2(m + 22.0, y - 36.0), 5.0, PI, TAU, 10, GRIS, 1.6)
 		"agua":
 			for k in range(3):
-				var x := m - 34.0 + 14.0 * float(k)
-				c.draw_rect(Rect2(x, y - 24.0, 10, 24), Color("#3C78A8"))
-				c.draw_rect(Rect2(x + 3.0, y - 29.0, 4, 5), PAPEL)
-				c.draw_rect(Rect2(x, y - 16.0, 10, 7), PAPEL)
+				botella(c, Vector2(m - 29.0 + 14.0 * float(k), y), 1.0)
 			var eje := Vector2(m + 26.0, y - 30.0)
 			c.draw_line(eje, Vector2(eje.x, y), GRIS, 3.0)
 			c.draw_circle(eje, 15.0, Color(PAPEL, 0.6))
@@ -142,6 +147,12 @@ static func reloj(c: CanvasItem, p: Vector2, r: float, a: float) -> void:
 		c.draw_line(p + d * r * 0.68, p + d * r * 0.8, GRIS, 1.2)
 	c.draw_line(p, p + Vector2.from_angle(-PI * 0.5 + a) * r * 0.62, Tema.ROJO, 1.8)
 	c.draw_line(p, p + Vector2.from_angle(-PI * 0.9 + a * 0.3) * r * 0.42, Tema.TINTA, 2.4)
+
+
+static func botella(c: CanvasItem, p: Vector2, e: float) -> void:
+	c.draw_rect(Rect2(p + Vector2(-5, -24) * e, Vector2(10, 24) * e), Color("#3C78A8"))
+	c.draw_rect(Rect2(p + Vector2(-2, -29) * e, Vector2(4, 5) * e), PAPEL)
+	c.draw_rect(Rect2(p + Vector2(-5, -16) * e, Vector2(10, 7) * e), PAPEL)
 
 
 static func lluvia(c: Control, t: float) -> void:

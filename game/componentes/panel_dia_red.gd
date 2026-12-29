@@ -72,12 +72,13 @@ func _dibujo(k: int) -> Callable:
 
 
 func _fichas(p: Dictionary) -> Array:
-	var f := []
-	if float(p["caja"]) <= -0.05:
-		f.append([Idioma.t("Caja −%s") % Tema.dec(-float(p["caja"])), -1])
+	var f := _ficha_caja(p)
 	if int(p["reserva"]) > 0:
 		f.append([Idioma.t("Usa %d de reserva") % int(p["reserva"]) if int(p["libres"]) >= int(p["reserva"]) else Idioma.t("Falta reserva"), 0 if int(p["libres"]) >= int(p["reserva"]) else -1])
-	var ap := float(p["ap"] if float(p["aguanta"]) <= 0.0 or float(p["ocupacion"]) <= float(p["aguanta"]) else p["ap_mal"])
+	var aguanta: bool = float(p["aguanta"]) <= 0.0 or float(p["ocupacion"]) <= float(p["aguanta"])
+	if not aguanta:
+		f.append([Idioma.t("Va muy llena"), -1])
+	var ap := float(p["ap"] if aguanta else p["ap_mal"])
 	if absf(ap) >= 0.05:
 		f.append([Idioma.t("Aprob. %s") % Tema.dec_signo(ap, 1), int(signf(ap))])
 	if float(p["prob_mal"]) > 0.0:
@@ -110,8 +111,8 @@ func _marcas() -> Dictionary:
 func _nota(p: Dictionary) -> String:
 	## Qué cuesta, qué necesita y qué riesgo tiene, en palabras.
 	var n: Array[String] = []
-	if float(p["caja"]) <= -0.05:
-		n.append(Idioma.t("Cuesta %s de caja.") % Tema.dec(-float(p["caja"])))
+	if float(p["caja"]) <= -0.005:
+		n.append(Idioma.t("Cuesta %s de caja.") % caja_corta(p))
 	if int(p["reserva"]) > 0:
 		n.append(Idioma.t("Necesita %d de reserva; tienes %d.") % [int(p["reserva"]), int(p["libres"])])
 		if bool(p["puede"]):
@@ -127,5 +128,5 @@ func _nota(p: Dictionary) -> String:
 	if String(p["razon"]) == "dia_red_sin_reserva":
 		n.append(Idioma.t("Se piden en la ficha de la línea y demoran unas semanas."))
 	if String(p["razon"]) == "fiscal_insuficiente":
-		n.append(Idioma.t("No alcanza la caja: tienes %s.") % Tema.dec(motor.estado.ind("fiscal")))
+		n.append(Idioma.t("No alcanza la caja: tienes %s.") % Tema.dec(motor.estado.ind("fiscal"), 2))
 	return " ".join(n)
