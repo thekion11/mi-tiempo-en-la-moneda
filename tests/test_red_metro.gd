@@ -128,7 +128,7 @@ func _decisiones(d: Dictionary) -> void:
 	var f := int(mt.estado("P1")["f"])
 	AyudaRed.avanzar(m, int(l["semanas"]) + 1)
 	_check(int(mt.estado("P1")["f"]) == f + int(l["n"]) and (mt.estado("P1")["ped"] as Array).is_empty(), "los trenes llegan")
-	(m.estado.extra[RedMetro.MODULO]["P1"] as Dictionary)["f"] = mt.trenes_para("P1", (mt.modo("prop_metro_suroriente")["minutos"] as Array).size() - 1, 1.0) - 1
+	(m.estado.extra[RedMetro.MODULO]["P1"] as Dictionary)["f"] = ceili(float(mt.corriendo("P1", (mt.modo("prop_metro_suroriente")["minutos"] as Array).size() - 1, 1.0)) * (1.0 + float(d["leyes"]["red_metro"]["reglas"]["compra"]["reserva_max"]))) - 1
 	_check(int(mt.lote("P1")["n"]) == 1, "el pedido se recorta a lo que sirve")
 	(m.estado.extra[RedMetro.MODULO]["P1"] as Dictionary)["f"] = 900
 	_check(String(mt.decidir("trenes", "P1", "1").get("razon", "")) == "metro_flota_completa", "no se compran trenes que no sirven")
@@ -284,6 +284,9 @@ func _promesas(m: MotorTurno, pl: Control) -> void:
 	tocar.call("Compra")
 	_check(not _suma(pl).contains((Idioma.t("Podrá pasar %s") % "").strip_edges()) and pista.text.begins_with("Servirán"), "no promete lo que ya se puede (%s)" % pista.text)
 	st["p"] = 1.0
+	hoy.call({"f": mt.trenes_para("P1", tope), "i": tope})
+	tocar.call("Compra")
+	_check(int(mt.lote("P1")["n"]) > 0 and pista.text.contains("reserva") and _suma(pl).contains(Idioma.t("Reserva: %d a %d") % [mt.reserva("P1"), mt.reserva("P1") + int(mt.lote("P1")["n"])]), "con la línea completa y a tope, lo comprado queda de reserva (%s)" % pista.text)
 	hoy.call({"f": mt.trenes_para("P1", 1), "i": 0})
 	tocar.call("Mas")
 	tocar.call("Compra")
@@ -296,6 +299,20 @@ func _promesas(m: MotorTurno, pl: Control) -> void:
 	if Idioma.actual == "en":
 		var dice := ((mesa._cartas["n"] as CartaServicio)._boton as Button).accessibility_name
 		_check(not dice.contains("noche"), "el lector de pantalla también va en inglés (%s)" % dice)
+	var im: Dictionary = m.mod.imprevistos.cfg()["casos"]
+	for caso: String in im:
+		var op := (im[caso]["opciones"] as Array).find_custom(func(o: Dictionary) -> bool: return String(o.get("marca", "")) != "")
+		if op < 0:
+			continue
+		var guardado := m.mod.imprevistos.estado()
+		m.estado.extra[m.mod.imprevistos.MODULO] = {"h": [{"lin": "P1", "id": caso, "s": 2, "v": 2, "est": 1, "op": op}]}
+		(mesa._escena.get_node("Estacion1") as Button).pressed.emit()
+		_check(mesa._de.text.contains(Idioma.t(String(im[caso]["opciones"][op]["marca"]))), "la estación cuenta lo que quedó de su obra (%s)" % mesa._de.text)
+		if guardado.is_empty():
+			m.estado.extra.erase(m.mod.imprevistos.MODULO)
+		else:
+			m.estado.extra[m.mod.imprevistos.MODULO] = guardado
+		break
 	_check(EscenaLinea.cuanta_gente(0.2) < EscenaLinea.cuanta_gente(0.7) and EscenaLinea.cuanta_gente(0.7) < EscenaLinea.cuanta_gente(1.1), "más llena, más gente")
 	for clave: String in VozAnden.FRASES:
 		_check(VozAnden.frase(clave, "Ñuble", false) in VozAnden.FRASES[clave], "la frase calza con lo llena que va")
@@ -308,7 +325,7 @@ func _aprobacion_dicha(d: Dictionary) -> void:
 	## La aprobación que muestra la pantalla es la que la línea suma esa semana en su región.
 	var m := AyudaRed.con_lineas(d, 5, 1, 60)
 	var mt := m.mod.metro
-	var region := mt._region(m, String(m.estado.lineas_jugador[0]["prop"]))
+	var region := String(m.catalogo_propuestas[m.estado.lineas_jugador[0]["prop"]]["region"])
 	mt.amanecer()
 	var dicha := PanelLinea.aprueba(m, mt.ahora("P1"))
 	var r0 := float(m.estado.aprobacion_regional[region])
