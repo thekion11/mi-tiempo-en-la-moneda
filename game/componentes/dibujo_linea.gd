@@ -34,16 +34,19 @@ static func _textura_calor(l: LineasLibres) -> ImageTexture:
 static func pintar(m: EditorLinea) -> void:
 	m.draw_rect(Rect2(Vector2.ZERO, m.size), Color("#EFEADF"))
 	var esc := (1.0 + 0.35 * (m.zoom - 1.0)) / m.zoom
-	m._dibujar_base(not m.ver_zonas, esc, 0.8, 0)
-	if m.ver_zonas:  # el color de las zonas va bajo las líneas
+	m._dibujar_base(false, esc, 0.8, 0)
+	if m.ver_zonas:  # el color de las zonas y la gente van bajo las líneas
 		m.draw_texture_rect(_textura_calor(m.lineas), UrbanoBase.area(m.size, m.MARGEN), false)
-		UrbanoBase.dibujar_metro(m, m.size, m.MARGEN, esc, m.zoom)
+	MarcaReto.pintar(m)
+	GenteLinea.pintar(m)
+	UrbanoBase.dibujar_metro(m, m.size, m.MARGEN, esc, m.zoom)
 	m.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	var ocupado: Array[Rect2] = [Rect2(0, 0, m.size.x, m.arriba), Rect2(4, m.arriba, 52, 100), Rect2(m.size.x - 56, m.arriba, 56, 200)]
 	var propio := m._pantalla(m._completo())
 	for q in propio:
 		ocupado.append(Rect2(q - Vector2(13, 13), Vector2(26, 26)))
 	var fichas := UrbanoRotulos.fichas(m, m.size, m.MARGEN, m.zoom, m.pan, ocupado)
+	MarcaReto.nombres(m)
 	_linea(m, propio)
 	_combinables(m)
 	if not m._en_movimiento and m._arrastre < 0:
@@ -51,6 +54,7 @@ static func pintar(m: EditorLinea) -> void:
 		ocupado.append(Rect2(4, m.size.y - m.abajo - 24, 240, 20))
 		UrbanoRotulos.etiquetas(m, m.size, m.MARGEN, m.zoom, m.pan, ocupado)
 	m.draw_string(Tema.fuente_texto(400), Vector2(10, m.size.y - m.abajo - 8), m.tr("© colaboradores de OpenStreetMap (ODbL)"), HORIZONTAL_ALIGNMENT_LEFT, m.size.x - 20, 10, Tema.GRIS_CLARO)
+	GenteLinea.leyenda(m)
 	if m._arrastre >= 0 and m._movido:
 		_globo(m, m._px(m.est[m._arrastre]))
 

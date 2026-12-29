@@ -1929,6 +1929,10 @@ msgstr "Floor of your core vote here: "
 msgid "Obras"
 msgstr "Public works"
 
+#: game/componentes/ficha_region.gd:68
+msgid "Población en esta época: sin datos"
+msgstr "Population in this era: no data"
+
 #: game/componentes/ficha_region.gd:63
 msgid "Ninguna obra tuya en esta región todavía. Juega una carta de obra con la región elegida."
 msgstr "None of your public works in this region yet. Play a works card with this region selected."
@@ -2462,6 +2466,27 @@ msgid "%d regiones · %d provincias · %d comunas · %d municipios"
 msgstr "%d regions · %d provinces · %d communes · %d municipalities"
 
 #: game/componentes/jefes_estado_ui.gd:38
+msgid "%d corregidores que nombra la Corona"
+msgstr "%d corregidores appointed by the Crown"
+
+msgid "%d intendentes que nombra el Presidente"
+msgstr "%d intendants appointed by the President"
+
+msgid "%d intendentes que nombra la Corona"
+msgstr "%d intendants appointed by the Crown"
+
+msgid "%d intendentes (de la Junta de 1810 a la Constitución de 1833)"
+msgstr "%d intendants (from the 1810 Junta to the 1833 Constitution)"
+
+msgid "Encabeza la región: %s (cargo de la época)"
+msgstr "Head of the region: %s (office of the period)"
+
+msgid "Partida de época: la ficha no muestra a las autoridades de hoy; el cargo sigue la fecha de la partida"
+msgstr "Historical game: this sheet does not show today's authorities; the office follows the game's date"
+
+msgid "Capital, provincias y comunas: BCN"
+msgstr "Capital, provinces and communes: BCN"
+
 msgid "%d gobernadores regionales electos · %d delegados presidenciales regionales y %d provinciales"
 msgstr "%d elected regional governors · %d regional and %d provincial presidential delegates"
 
@@ -5277,8 +5302,8 @@ msgid "Primero abre un cambio de gabinete y elige qué ministerios cambiar."
 msgstr "First open a cabinet reshuffle and choose which ministries to change."
 
 #: game/componentes/razones.gd:210
-msgid "El Congreso lo rechazó hace poco: espera unas semanas o reingresa una versión reducida desde «Presentar un proyecto»."
-msgstr "Congress rejected it recently: wait a few weeks or resubmit a reduced version from “Submit a bill”."
+msgid "La rechazó el Congreso o la retiraste: espera unas semanas o reingresa una versión reducida desde «Presentar un proyecto»."
+msgstr "Congress rejected it or you withdrew it: wait a few weeks or bring back a reduced version from “Submit a bill”."
 
 #: game/componentes/razones.gd:211
 msgid "Este proyecto ya volvió una vez en versión reducida: ahora debe esperar."
@@ -5661,8 +5686,8 @@ msgid "Esta carta cuesta %d %s. %s"
 msgstr "This card costs %d %s. %s"
 
 #: game/componentes/razones.gd:309
-msgid "El Congreso lo rechazó. Puedes volver a presentarla en %d %s, o reingresar una versión reducida desde «Presentar un proyecto»."
-msgstr "Congress rejected it. You can submit it again in %d %s, or resubmit a reduced version from “Submit a bill”."
+msgid "Está en espera porque el Congreso rechazó esta ley o porque la retiraste. Puedes volver a presentarla en %d %s, o reingresar una versión reducida desde «Presentar un proyecto»."
+msgstr "It is on hold because Congress rejected it or because you withdrew it. You can submit it again in %d %s, or resubmit a reduced version from “Submit a bill”."
 
 #: game/componentes/razones.gd:31
 msgid "Ese nivel de presupuesto no existe: elige pequeño, medio o grande."
@@ -6146,7 +6171,7 @@ msgstr "Order: name"
 
 #: game/componentes/riel_regiones.gd:22
 msgid "Orden: norte a sur"
-msgstr "Order: north to south"
+msgstr "Order: north-south"
 
 #: game/componentes/riel_regiones.gd:44
 msgid "Toca para cambiar el orden: norte a sur, por aprobación o por nombre"
@@ -8662,8 +8687,11 @@ msgid "Expropiaciones: %d predios · Rechazo vecinal: %s"
 msgstr "Expropriations: %d plots · Neighborhood opposition: %s"
 
 #: game/pantallas/panel_comite.gd:239
-msgid " (Capacidad fiscal disponible: US$%s M; se construye el %d %% en el primer tramo.)"
-msgstr " (Available fiscal capacity: US$%s M; %d %% is built in the first stretch.)"
+msgid " La caja alcanza para US$%s M, el %d %% del proyecto. El plazo, la aprobación, la caja y el riesgo de arriba ya son los de esa parte; el costo, la gente y las expropiaciones son los del proyecto completo."
+msgstr " The treasury can pay for US$%s M, %d%% of the project. The timeline, approval, cash and risk above are already those of that part; the cost, people and expropriations are those of the full project."
+
+msgid " Con esta serían %d obras a la vez: faltan equipos y todas se atrasan."
+msgstr " With this one there would be %d projects at once: crews run short and all of them fall behind."
 
 #: game/pantallas/panel_comite.gd:240
 msgid "Corrector de realismo: "
@@ -10904,12 +10932,12 @@ msgid "TRANSPORTE PÚBLICO DE CHILE"
 msgstr "PUBLIC TRANSPORT OF CHILE"
 
 #: game/pantallas/pantalla_trenes.gd:38
-msgid "Trenes de EFE"
-msgstr "EFE trains"
+msgid "Trenes y ascensores"
+msgstr "Trains and funiculars"
 
 #: game/pantallas/pantalla_trenes.gd:58
-msgid "Diagrama esquemático, no a escala. Fuente: %s (corte %s). %s"
-msgstr "Schematic diagram, not to scale. Source: %s (cutoff %s). %s"
+msgid "Diagrama esquemático, no a escala. Fuente: %s (corte %s)."
+msgstr "Schematic diagram, not to scale. Source: %s (cutoff %s)."
 
 #: game/pantallas/pantalla_urbano.gd:168
 msgid "No hay obras de este tipo en curso. Juega cartas de esta categoría o aprueba una propuesta del Comité."
@@ -10936,9 +10964,6 @@ msgid "Cárceles"
 msgstr "Prisons"
 
 #: game/pantallas/pantalla_urbano.gd:76
-msgid "Trenes de EFE: Santiago · Valparaíso · Concepción  ›"
-msgstr "EFE trains: Santiago · Valparaíso · Concepción  ›"
-
 msgid "%s · relación %d/100 · %s%s"
 msgstr "%s · relationship %d/100 · %s%s"
 
@@ -11980,8 +12005,8 @@ msgstr "«mover_eventos» must be an object {game event id: day}."
 msgid "«mover_eventos» trae %d eventos y el juego tiene %d."
 msgstr "«mover_eventos» has %d events and the game has %d."
 
-msgid "No se puede mover el evento «%s»: no es un evento programado del juego o se quita."
-msgstr "Cannot move event «%s»: it is not a scheduled game event or it is removed."
+msgid "No se puede mover el evento «%s»: no es un evento programado o al azar de gobierno del juego, o se quita."
+msgstr "Cannot move event «%s»: it is not a scheduled or random government event of the game, or it is removed."
 
 msgid "«mover_eventos»: el día del evento «%s» va de 1 a %d."
 msgstr "«mover_eventos»: the day of event «%s» goes from 1 to %d."
@@ -16167,8 +16192,8 @@ msgstr "%s: «si» needs at least one condition."
 msgid "%s: cada condición es {ind, bajo} con un indicador del juego y un umbral entre %s y %s."
 msgstr "%s: each condition is {ind, bajo} with a game indicator and a threshold between %s and %s."
 
-msgid "%s: «termina» es true o false."
-msgstr "%s: «termina» is true or false."
+msgid "%s: «%s» es true o false."
+msgstr "%s: «%s» is true or false."
 
 msgid "%s: «al_elegir» es una lista de {evento, opcion} con un evento del escenario que trae esa opción."
 msgstr "%s: «al_elegir» is a list of {evento, opcion} with a scenario event that has that option."
@@ -20967,8 +20992,8 @@ msgstr "Today, %s"
 msgid "Momento de la red"
 msgstr "Moment of the network"
 
-msgid "Trenes de EFE  ›"
-msgstr "EFE trains  ›"
+msgid "Trenes y ascensores  ›"
+msgstr "Trains and funiculars  ›"
 
 msgid "abierto el primer tramo"
 msgstr "first section open"
@@ -21468,8 +21493,8 @@ msgstr "That route cannot be read: clear the stations and place them again."
 msgid "Esa línea aún está en obras: espera a que abra para ampliarla."
 msgstr "That line is still under construction: wait until it opens to extend it."
 
-msgid "Hay dos estaciones a menos de 300 m: separa una o quítala antes de aprobar."
-msgstr "Two stations are less than 300 m apart: move one or remove it before approving."
+msgid "Hay dos estaciones a menos de 300 m: deja una o sepáralas."
+msgstr "Two stations are less than 300 m apart: keep one or spread them out."
 
 msgid "Traza tu propia línea"
 msgstr "Draw your own line"
@@ -21971,6 +21996,9 @@ msgstr "%s will open on %s."
 
 msgid "%s · abre el %s"
 msgstr "%s · opens on %s"
+
+msgid "La cartera de proyectos de SECTRA es la de hoy: en un gobierno de época no se ofrece."
+msgstr "The SECTRA project portfolio is today's: it is not offered in a historical government."
 
 #: game/frases_sim.gd:15
 msgid "Gana el Sí: %s"
@@ -23018,6 +23046,68 @@ msgstr "%s of construction"
 msgid "Fase %d de 5: %s · faltan ~%s"
 msgstr "Phase %d of 5: %s · ~%s to go"
 
+msgid "Lo que más te dio"
+msgstr "What helped you the most"
+
+msgid "Lo que más te costó"
+msgstr "What cost you the most"
+
+msgid "Lo que menos te dio"
+msgstr "What helped you the least"
+
+msgid "Ver todo lo que hiciste"
+msgstr "See everything you did"
+
+msgid "%s en su región"
+msgstr "%s in its region"
+
+msgid "En puntos de voto del país. Lo que ganas en una región pesa según cuánta gente vive allí."
+msgstr "In points of the national vote. What you win in a region counts by how many people live there."
+
+msgid "Spot: %s"
+msgstr "Ad: %s"
+
+msgid "El debate"
+msgstr "The debate"
+
+msgid "La maquinaria de tu partido"
+msgstr "Your party's machine"
+
+msgid "Tu tiempo en la oposición"
+msgstr "Your time in opposition"
+
+msgid "No dejó votos"
+msgstr "Left no votes"
+
+msgid "«%s»"
+msgstr "“%s”"
+
+
+
+msgid "El costo (US$%d M) supera la capacidad fiscal (US$%d M): propongo una versión que alcance a pagarse, el %d %% de la obra."
+msgstr "The cost (US$%d M) exceeds fiscal capacity (US$%d M): I propose a version the treasury can pay for, %d %% of the works."
+
+msgid "%d expropiaciones casi aseguran judicialización: puedo bajar el riesgo si aceptas ceder plazo o mover una estación."
+msgstr "%d expropriations all but guarantee a court case: I can lower the risk if you accept a longer timeline or move a station."
+
+msgid "El trazado cruza el río %d vez(veces): encarece la obra y alarga el plazo."
+msgstr "The route crosses the river %d time(s): it makes the works costlier and longer."
+
+msgid "El trazado es viable con la capacidad actual."
+msgstr "The route is viable with current capacity."
+
+msgid "Trazado propio"
+msgstr "Your own route"
+
+msgid "%s personas cerca"
+msgstr "%s people nearby"
+
+msgid "mil personas sin estación cerca"
+msgstr "a thousand people with no station nearby"
+
+msgid "ya tenían"
+msgstr "already had one"
+
 msgid "Queda a %s"
 msgstr "%s from its neighbors"
 
@@ -23530,13 +23620,538 @@ msgstr "Here · %s"
 msgid "La que falta · %s"
 msgstr "The one left · %s"
 
+msgid "%d sem"
+msgstr "%d wks"
+
+msgid "Pausa"
+msgstr "Paused"
+
+msgid "Ocultar la lista"
+msgstr "Hide the list"
+
+msgid "Total de tu campaña"
+msgstr "Your campaign's total"
+
+msgid "Llegaste al tope de la campaña"
+msgstr "You hit the campaign's limit"
+
+msgid "Debate ganado"
+msgstr "Debate won"
+
+msgid "Debate perdido"
+msgstr "Debate lost"
+
+msgid "Debate empatado"
+msgstr "Debate tied"
+
+msgid "No fuiste al debate"
+msgstr "You skipped the debate"
+
+
+msgid "Retirarlo en silencio"
+msgstr "Withdraw it quietly"
+
+msgid "Explicar por qué lo retiras"
+msgstr "Explain why you withdraw it"
+
+msgid "Acordarlo con tus aliados"
+msgstr "Settle it with your allies"
+
+msgid "El proyecto salió de la tabla sin explicaciones y la prensa lo notó."
+msgstr "The bill left the agenda with no explanation, and the press noticed."
+
+msgid "Dijiste que hoy no hay votos y que volverá con más acuerdo."
+msgstr "You said the votes are not there today and that it will return with broader agreement."
+
+msgid "Tu coalición lo supo antes que nadie y nadie quedó mal parado."
+msgstr "Your coalition knew before anyone else, and nobody was left looking bad."
+
+msgid "Mientras el Congreso no termine de votarlo puedes retirarlo: no queda rechazado y puede volver."
+msgstr "Until Congress finishes voting on it, you can withdraw it: it is not rejected and it can come back."
+
+msgid "RETIRAR UN PROYECTO DE LEY"
+msgstr "WITHDRAW A BILL"
+
+msgid "Va a perder: puedes retirarlo"
+msgstr "It is going to lose: you can withdraw it"
+
+msgid "Hoy tiene %s de aprobarse. Si lo rechazan, pierdes %s de capital y esperas %s para volver a presentarlo."
+msgstr "Today it has a %s chance of passing. If it is rejected, you lose %s capital and wait %s to submit it again."
+
+msgid "Usa %s."
+msgstr "Uses %s."
+
+msgid "Puedes volver a presentarlo en %s."
+msgstr "You can submit it again in %s."
+
+msgid "Recuperas %s de capital de sus urgencias."
+msgstr "You recover %s of the capital spent on its urgency."
+
+msgid "Aprobación %s."
+msgstr "Approval %s."
+
+msgid "Quienes lo pedían en tu coalición (%s) quedan menos conformes: %s."
+msgstr "Those in your coalition who asked for it (%s) are less satisfied: %s."
+
+msgid "A los aliados que no lo querían (%s) les gusta: %s."
+msgstr "The allies who did not want it (%s) like this: %s."
+
+msgid "Capital +%s"
+msgstr "Capital +%s"
+
+msgid "Aliados %s"
+msgstr "Allies %s"
+
+msgid "Si no, sigue su camino y se vota."
+msgstr "Otherwise it goes ahead and is voted on."
+
+msgid "Vuelve en %d sem"
+msgstr "Back in %d wks"
+
+msgid "Proyecto retirado"
+msgstr "Bill withdrawn"
+
+msgid "Puedes volver a presentarlo en %s, con más votos o en una versión reducida."
+msgstr "You can submit it again in %s, with more votes or in a reduced version."
+
+msgid "retiraste un proyecto de ley"
+msgstr "you withdrew a bill"
+
+msgid "lo retiraste antes de que terminara de votarse"
+msgstr "you withdrew it before voting was over"
+
+msgid "«%s» se vota esta semana y tiene %s de aprobarse. Todavía puedes retirarlo en Congreso › Tabla y comisiones."
+msgstr "“%s” is voted on this week and has a %s chance of passing. You can still withdraw it in Congress › Floor and committees."
+
+msgid "La prensa lo va a notar y puede costarte algo más en las redes."
+msgstr "The press will notice, and it may cost you a bit more on social media."
+
+msgid "Sale en la prensa"
+msgstr "Makes the news"
+
+msgid "No tienes aliados con quienes acordarlo: elige retirarlo en silencio o explicar por qué."
+msgstr "You have no allies to settle it with: withdraw it quietly or explain it."
+
+msgid "Podrás retirarlo desde la próxima semana."
+msgstr "You can withdraw it from next week."
+
+msgid "%s en el país"
+msgstr "%s nationwide"
+
+msgid "%d de %d contigo"
+msgstr "%d of %d with you"
+
+msgid "%d de %d regiones contigo"
+msgstr "%d of %d regions with you"
+
+msgid "Alcaldes"
+msgstr "Mayors"
+
+msgid "Gobernadores"
+msgstr "Governors"
+
+msgid "Sin obras"
+msgstr "No works"
+
+msgid "Contigo"
+msgstr "With you"
+
+msgid "Parejo"
+msgstr "Even"
+
+msgid "EL MAPA"
+msgstr "THE MAP"
+
+msgid "¿Qué quieres ver?"
+msgstr "What do you want to see?"
+
+msgid "Cuánto te apoya cada región."
+msgstr "How much each region backs you."
+
+msgid "Dónde construyes y dónde falta."
+msgstr "Where you are building and where you are not."
+
+msgid "Con qué alcaldías cuentas."
+msgstr "Which town halls you can count on."
+
+msgid "Orden: cantidad"
+msgstr "Order: amount"
+
+msgid "Qué se pinta en el mapa: aprobación, obras, alcaldes o gobernadores"
+msgstr "What the map shows: approval, works, mayors or governors"
+
+msgid "En obra"
+msgstr "Building"
+
+msgid "Listas"
+msgstr "Done"
+
+msgid "Neutral"
+msgstr "Neutral"
+
+msgid "Contra"
+msgstr "Against"
+
+msgid "Mayoría"
+msgstr "Majority"
+
+msgid "Minoría"
+msgstr "Minority"
+
+msgid "%d de %d de tu sector"
+msgstr "%d of %d on your side"
+
+msgid " · %d sin región"
+msgstr " · %d with no region"
+
+msgid "Cómo se llevan contigo: acelera o frena sus obras."
+msgstr "How they get along with you: it speeds up or slows down their works."
+
+msgid "Mapa de Chile por %s: toca una región o usa la lista de regiones"
+msgstr "Map of Chile by %s: tap a region or use the region list"
+
+msgid "Ahora: %s"
+msgstr "Now: %s"
+
+msgid "Dejar el acuerdo"
+msgstr "Leave the agreement"
+
+msgid "Lo dejaste tú: hoy no rige."
+msgstr "You left it: it is not in force today."
+
+msgid "Suspendido desde la semana %d."
+msgstr "Suspended since week %d."
+
+msgid "%s y %d más"
+msgstr "%s and %d more"
+
+msgid "El acuerdo «%s» está en tensión: lo suspenden en %s. Responde en Mundo › Acuerdos."
+msgstr "The “%s” agreement is under strain: they will suspend it in %s. Respond in World › Agreements."
+
+msgid "{quien}: «Así no podemos seguir». Amenaza con suspender el acuerdo."
+msgstr "{quien}: “We can't go on like this.” They threaten to suspend the agreement."
+
+msgid "El acuerdo no rige. Si la relación mejora, vuelve."
+msgstr "The agreement is not in force. If relations improve, it comes back."
+
+msgid "DEJAR UN ACUERDO COMERCIAL"
+msgstr "LEAVE A TRADE AGREEMENT"
+
+msgid "ACUERDO SUSPENDIDO"
+msgstr "AGREEMENT SUSPENDED"
+
+msgid "ACUERDO EN TENSIÓN"
+msgstr "AGREEMENT UNDER STRAIN"
+
+msgid "El grupo de países socios"
+msgstr "The group of partner countries"
+
+msgid "Si se cae, pierdes %s de aprobación en %s."
+msgstr "If it falls, you lose %s approval in %s."
+
+msgid "Cuesta %s de capital."
+msgstr "Costs %s capital."
+
+msgid "Con eso basta: el acuerdo sigue."
+msgstr "That is enough: the agreement stands."
+
+msgid "Ayuda, pero todavía no basta."
+msgstr "It helps, but it is not enough yet."
+
+msgid "Relación %s."
+msgstr "Relations %s."
+
+msgid "Relación %s"
+msgstr "Relations %s"
+
+msgid "%s de aprobación donde compiten con ellos: %s."
+msgstr "%s approval where people compete with them: %s."
+
+msgid "El acuerdo se cae: %s de aprobación en %s."
+msgstr "The agreement falls: %s approval in %s."
+
+msgid "Sube %s en %s."
+msgstr "Up %s in %s."
+
+msgid "Capital −%s"
+msgstr "Capital −%s"
+
+msgid "Se suspende"
+msgstr "Suspended"
+
+msgid "Si no, todo sigue igual."
+msgstr "Otherwise, everything stays the same."
+
+msgid "Si no, sigue suspendido."
+msgstr "Otherwise, it stays suspended."
+
+msgid "Si no respondes y nada mejora, lo suspenden."
+msgstr "If you do not respond and nothing improves, they will suspend it."
+
+msgid "Chile dejó el acuerdo. Si cambias de idea, una delegación puede reabrirlo."
+msgstr "Chile left the agreement. If you change your mind, a delegation can reopen it."
+
+msgid "Acuerdo suspendido"
+msgstr "Agreement suspended"
+
+msgid "Acuerdo a salvo"
+msgstr "Agreement safe"
+
+msgid "Falta un poco"
+msgstr "Not quite there"
+
+msgid "Vuelve si mejoras la relación: visitas, cartas de política exterior o una delegación."
+msgstr "It comes back if you improve relations: visits, foreign policy cards or a delegation."
+
+msgid "Puedes responder otra vez en %s."
+msgstr "You can respond again in %s."
+
+msgid "Ese acuerdo está tranquilo: elige otro o sigue con tu semana."
+msgstr "That agreement is fine: choose another or carry on with your week."
+
+msgid "Acabas de responderles: espera unas semanas antes de insistir."
+msgstr "You just responded to them: wait a few weeks before insisting."
+
+msgid "Enviar una delegación"
+msgstr "Send a delegation"
+
+msgid "Ceder en un punto"
+msgstr "Give in on one point"
+
+msgid "No ceder"
+msgstr "Stand firm"
+
+msgid "La Cancillería se sentó a conversar y bajó el tono."
+msgstr "The Foreign Ministry sat down to talk and lowered the tone."
+
+msgid "Aceptaste una de sus exigencias y la conversación se destrabó."
+msgstr "You accepted one of their demands and the talks got moving."
+
+msgid "Te plantaste. Hubo aplausos en casa, y suspendieron el acuerdo de inmediato."
+msgstr "You stood firm. It was applauded at home, and they suspended the agreement at once."
+
+msgid "La relación ya mejoró lo suficiente: el acuerdo se salva en unas semanas."
+msgstr "Relations have improved enough: the agreement will be safe in a few weeks."
+
+msgid "La relación está %d puntos bajo lo normal: lo suspenden en %s si no sube %d o más."
+msgstr "Relations are %d points below normal: they will suspend it in %s unless they rise by %d or more."
+
+msgid "Ganan con él: %s."
+msgstr "Regions that gain: %s."
+
+msgid "Compiten con sus productos: %s."
+msgstr "Regions that compete with its products: %s."
+
+msgid "Lo dejaste tú: solo vuelve si les envías una delegación o cedes en algo."
+msgstr "You left it: it only comes back if you send them a delegation or give in on something."
+
+msgid "Con eso basta: el acuerdo vuelve a regir."
+msgstr "That is enough: the agreement is back in force."
+
+msgid "Ya te aplaudieron este año por plantarte: esta vez no suma."
+msgstr "You were already applauded this year for standing firm: it adds nothing this time."
+
+msgid "Cada año sin él, la inversión pierde cerca de %s, y algo el crecimiento y las exportaciones."
+msgstr "Each year without it, investment loses about %s, and growth and exports lose a little."
+
+msgid "El capítulo que negociabas se cae con él."
+msgstr "The chapter you were negotiating falls with it."
+
+msgid "Las regiones que ganan con el acuerdo respiran tranquilas."
+msgstr "The regions that gain from the agreement can breathe easy."
+
+msgid "Puedes retirar a Chile de este acuerdo. Lo aplauden donde compiten con esos productos y lo sienten las regiones que ganan con él."
+msgstr "You can take Chile out of this agreement. It is cheered where people compete with those products and felt in the regions that gain from it."
+
+msgid "Ese acuerdo hoy no rige: primero haz que vuelva desde «Responder»."
+msgstr "That agreement is not in force today: first bring it back from “Respond”."
+
+msgid "Te plantaste otra vez: suspendieron el acuerdo y ya casi nadie aplaudió."
+msgstr "You stood firm again: they suspended the agreement and hardly anyone applauded."
+
+msgid "Puedes retirar a Chile de este acuerdo. Lo sienten las regiones que ganan con él."
+msgstr "You can take Chile out of this agreement. The regions that gain from it will feel it."
+
+msgid "%d de 3 estrellas"
+msgstr "%d of 3 stars"
+
+msgid "%s M"
+msgstr "%s M"
+
+msgid "%s viajes al día. Te quedan US$ %s M."
+msgstr "%s trips a day. You have US$%s M left."
+
+msgid "COSTÓ (US$)"
+msgstr "COST (US$)"
+
+msgid "Con %s viajes más ganas otra estrella."
+msgstr "%s more trips earn you another star."
+
+msgid "De %s a %s"
+msgstr "From %s to %s"
+
+msgid "Entregar"
+msgstr "Hand it in"
+
+msgid "Falta llegar a %s."
+msgstr "It still has to reach %s."
+
+msgid "La meta"
+msgstr "The goal"
+
+msgid "META"
+msgstr "GOAL"
+
+msgid "Mejorar mi línea"
+msgstr "Improve my line"
+
+msgid "Mejorarla"
+msgstr "Improve it"
+
+msgid "Mi línea"
+msgstr "My line"
+
+msgid "Mueve la mayor cantidad de viajes al día con US$ %s M. %s."
+msgstr "Move as many trips a day as you can with US$%s M. %s."
+
+msgid "Parte en %s o en %s. Lo más rojo es gente sin Metro cerca."
+msgstr "Start in %s or in %s. The reddest areas are people with no Metro nearby."
+
+msgid "Preparando el mapa…"
+msgstr "Preparing the map…"
+
+msgid "RETO"
+msgstr "CHALLENGE"
+
+msgid "RETO DE TRANSPORTE"
+msgstr "TRANSIT CHALLENGE"
+
+msgid "Resultado copiado."
+msgstr "Result copied."
+
+msgid "Reto de transporte %s: de %s a %s con US$ %s M. Mi línea (%s, %s km) mueve %s viajes al día: %d de 3 estrellas. Mis años en la moneda"
+msgstr "Transit challenge %s: from %s to %s with US$%s M. My line (%s, %s km) moves %s trips a day: %d of 3 stars. Mis años en la moneda"
+
+msgid "TU MARCA"
+msgstr "YOUR BEST"
+
+msgid "Te pasas por US$ %s M: acórtala, quita estaciones o cambia de tipo."
+msgstr "You are US$%s M over: shorten it, remove stations or change the type."
+
+msgid "Trazar mi línea"
+msgstr "Draw my line"
+
+msgid "Tres estrellas. Todavía te quedan US$ %s M para subir tu marca."
+msgstr "Three stars. You still have US$%s M left to beat your best."
+
+msgid "Tu marca: %s."
+msgstr "Your best: %s."
+
+msgid "Una punta tiene que quedar en %s."
+msgstr "One end has to be in %s."
+
+msgid "de %s M"
+msgstr "of %s M"
+
+msgid "la primera"
+msgstr "the first"
+
+msgid "lo que mueve una línea simple"
+msgstr "what a simple line moves"
+
+msgid "sigue en pie"
+msgstr "still stands"
+
+msgid "¡nueva!"
+msgstr "new!"
+
+msgid "Con el tipo de línea que quieras"
+msgstr "With any type of line"
+
+msgid "Solo por la calle: tranvía o buses"
+msgstr "Street level only: tram or buses"
+
+msgid "Sin túneles"
+msgstr "No tunnels"
+
+msgid "meta: %s"
+msgstr "goal: %s"
+
+msgid "Tren Santiago–Chillán"
+msgstr "Santiago–Chillán train"
+
+msgid "Concesión del MOP"
+msgstr "Ministry of Public Works concession"
+
+msgid "En marcha blanca desde noviembre de 2026; abriría al público el primer trimestre de 2027."
+msgstr "In trial runs since November 2026; expected to open to the public in the first quarter of 2027."
+
+msgid "Ascensores de Valparaíso"
+msgstr "Valparaíso funiculars"
+
+msgid "Municipalidad de Valparaíso"
+msgstr "Municipality of Valparaíso"
+
+msgid "%d funcionan"
+msgstr "%d running"
+
+msgid "Hoy cerrados: %s."
+msgstr "Closed today: %s."
+
+msgid "en reparación"
+msgstr "under repair"
+
+msgid "Calle Esmeralda"
+msgstr "Esmeralda street"
+
+msgid "Calle Elías"
+msgstr "Elías street"
+
+msgid "Calle Aldunate"
+msgstr "Aldunate street"
+
+msgid "Calle Serrano"
+msgstr "Serrano st."
+
+msgid "Calle José Tomás Ramos"
+msgstr "José Tomás Ramos st."
+
+msgid "Av. España"
+msgstr "España avenue"
+
+msgid "Av. Diego Portales"
+msgstr "Diego Portales avenue"
+
+msgid " Un imprevisto puede sumar semanas."
+msgstr " A setback can add weeks."
+
+msgid "Este reto no permite ese tipo de línea: elige otro."
+msgstr "This challenge does not allow that type of line: choose another."
+
+msgid "Una punta tiene que quedar en la primera comuna: empieza ahí."
+msgstr "One end has to be in the first district: start there."
+
+msgid "Falta llegar a la otra comuna: sigue poniendo estaciones."
+msgstr "It still has to reach the other district: keep adding stations."
+
+msgid "Te pasas del presupuesto: usa menos estaciones o elige un tipo más barato."
+msgstr "You are over budget: use fewer stations or choose a cheaper type."
+
 msgid "Costo de los juegos para la caja: unos %s puntos en total. En tu mandato se pagan %s, más lo que se pase del presupuesto; el resto, unos %s, es lo que falta para terminar de construirlos, fuera de este mandato. Cuesta ahora %s de capital político. Ganar es %s."
 msgstr "Cost of the games to the treasury: about %s points in total. Your term pays %s, plus whatever goes over budget; the rest, about %s, is what it takes to finish building them, outside this term. It costs %s political capital now. Winning is %s."
 
 msgid "Si después no hay quién los use, pueden quedar como elefante blanco."
 msgstr "If nobody uses them afterwards, they can end up as white elephants."
 
-#: game/componentes/firma_ley.gd:60
+msgid "La relación está tan mal que esto todavía no la mueve."
+msgstr "Relations are so bad that this doesn't move them yet."
+
+msgid "También pone en tensión: %s."
+msgstr "It also strains: %s."
+
+msgid "También vuelve a la normalidad: %s."
+msgstr "Also back to normal: %s."
+
 msgctxt "firma"
 msgid "Presidencia de la República"
 msgstr "President of the Republic"
