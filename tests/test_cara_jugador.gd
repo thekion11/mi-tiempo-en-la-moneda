@@ -291,6 +291,9 @@ func _creacion() -> void:
 	anonimo.free()
 	var fijo := PasoPersonaje.crear(datos["leyes"], "Gobernante de la época")
 	_check(fijo.find_child("ElegirCara", true, false) == null, "a un gobernante de la época no se le cambia la cara")
+	fijo.listo.connect(func(x: Dictionary) -> void: dado.append(x))
+	fijo._listo()
+	_check(dado.size() == 2 and not dado[-1].has("cara"), "y sigue sin mandar ninguna")
 	fijo.free()
 	var quien := Button.new()  # quien abrió la hoja se va: la hoja también, sin errores
 	root.add_child(quien)
