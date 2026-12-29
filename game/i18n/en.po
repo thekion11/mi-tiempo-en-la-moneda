@@ -21047,3 +21047,71 @@ msgstr "Wait until you have more political capital and cohesion: support in Cong
 #: game/frases_sim.gd:54
 msgid "Prueba con urgencia %s (%d %% de aprobación estimada)."
 msgstr "Try urgency: %s (%d %% estimated approval)."
+
+#: game/frases_sim.gd:43
+msgid "Consecuencia: «%s»"
+msgstr "Consequence: “%s”"
+
+#: game/frases_sim.gd:55
+msgid "Consecuencia de tu decisión"
+msgstr "Consequence of your decision"
+
+#: game/frases_sim.gd:40
+msgid "%s rompe con tu gobierno"
+msgstr "%s breaks with your government"
+
+#: game/frases_sim.gd:40
+msgid "%s amenaza con irse"
+msgstr "%s threatens to leave"
+
+#: game/frases_sim.gd:40
+msgid "Cumpliste la obra prometida a %s"
+msgstr "You delivered the project promised to %s"
+
+#: game/frases_sim.gd:40
+msgid "%s recuerda una promesa rota"
+msgstr "%s remembers a broken promise"
+
+#: game/frases_sim.gd:30
+msgid "%s deja tu coalición: pierdes sus votos en el Congreso y su rencor pesará en las votaciones. Podrás reconciliarte más adelante en la Coalición."
+msgstr "%s leaves your coalition: you lose its votes in Congress and its resentment will weigh on future votes. You can reconcile later in Coalition."
+
+#: game/frases_sim.gd:31
+msgid "%s te da %d semanas para responder en la Coalición: ceder, negociar o no ceder. Si no se calman, se van."
+msgstr "%s gives you %d weeks to respond in Coalition: concede, negotiate or refuse. If they are not appeased, they leave."
+
+#: game/frases_sim.gd:32
+msgid "%s te da 1 semanas para responder en la Coalición: ceder, negociar o no ceder. Si no se calman, se van."
+msgstr "%s gives you 1 week to respond in Coalition: concede, negotiate or refuse. If they are not appeased, they leave."
+
+#: game/frases_sim.gd:33
+msgid "La obra en %s partió y la bancada lo agradece."
+msgstr "The project in %s got under way and the caucus is grateful."
+
+#: game/frases_sim.gd:34
+msgid "La caja no alcanzó para la obra en %s. La bancada no lo olvidará en la próxima votación."
+msgstr "The treasury could not cover the project in %s. The caucus will not forget it in the next vote."
+
+#: game/frases_sim.gd:35
+msgid "Cumplió con %s. Así se puede conversar."
+msgstr "You delivered for %s. That is how we can work together."
+
+#: game/frases_sim.gd:36
+msgid "Nos prometió una obra en %s y no cumplió. Lo vamos a recordar."
+msgstr "You promised us a project in %s and did not deliver. We will remember it."
+
+#: game/frases_sim.gd:56
+msgid "Nos vamos. Nadie nos escuchó en este gobierno."
+msgstr "We are leaving. Nobody listened to us in this government."
+
+#: game/frases_sim.gd:57
+msgid "El gobierno se aleja de lo que prometimos juntos. Así no podemos seguir."
+msgstr "The government is drifting away from what we promised together. We cannot go on like this."
+
+#: game/frases_sim.gd:58
+msgid "Le pedimos cargos en el gabinete y en las regiones y no llegan. Esto tiene plazo."
+msgstr "We asked you for posts in the cabinet and the regions and they have not come. This has a deadline."
+
+#: game/frases_sim.gd:59
+msgid "Nuestra gente está molesta. Si no hay gestos, nos vamos."
+msgstr "Our people are upset. If there are no gestures, we are leaving."

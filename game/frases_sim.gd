@@ -26,7 +26,21 @@ const PLANTILLAS: Array[String] = [
 	"Pasaste a segunda vuelta con %s %%.",
 	"Perdiste la elección con %s %% de apoyo.",
 	"Se inauguró: %s.",
+	# avisos de la coalición y de las bancadas (sim/coalicion_tension.gd › eventos_semana, sim/bancadas.gd › eventos_semana)
+	"%s deja tu coalición: pierdes sus votos en el Congreso y su rencor pesará en las votaciones. Podrás reconciliarte más adelante en la Coalición.",
+	"%s te da %d semanas para responder en la Coalición: ceder, negociar o no ceder. Si no se calman, se van.",
+	"%s te da 1 semanas para responder en la Coalición: ceder, negociar o no ceder. Si no se calman, se van.",
+	"La obra en %s partió y la bancada lo agradece.",
+	"La caja no alcanzó para la obra en %s. La bancada no lo olvidará en la próxima votación.",
+	"Cumplió con %s. Así se puede conversar.",
+	"Nos prometió una obra en %s y no cumplió. Lo vamos a recordar.",
 ]
+## Títulos de esos avisos con la sigla del partido (una palabra: «PS», «Evópoli»). Aparte de PLANTILLAS porque la marca no lleva espacios:
+## así «Un socio amenaza con irse» (un texto de la interfaz) no calza con «%s amenaza con irse».
+const SIGLAS: Array[String] = ["%s rompe con tu gobierno", "%s amenaza con irse", "Cumpliste la obra prometida a %s", "%s recuerda una promesa rota"]
+## El título de una consecuencia diferida (sim/ecos_memoria.gd › titulo): la marca es el título de la carta o del evento, quizá cortado con
+## «…» (largo_titulo_consecuencia); se traduce entero y se vuelve a cortar en inglés.
+const CONSECUENCIA := "Consecuencia: «%s»"
 ## Frases fijas de los mismos lugares: se traducen enteras con en.po (aquí para que tools/i18n_cobertura.py las cuente).
 const FIJAS: Array[String] = [
 	"Se promulga como reforma constitucional.",
@@ -38,6 +52,11 @@ const FIJAS: Array[String] = [
 	"Escándalo ministerial.",
 	"Cumpliste una meta interna.",
 	"Espera a tener más capital político y cohesión: el apoyo del Congreso sube con ambos.",
+	"Consecuencia de tu decisión",
+	"Nos vamos. Nadie nos escuchó en este gobierno.",
+	"El gobierno se aleja de lo que prometimos juntos. Así no podemos seguir.",
+	"Le pedimos cargos en el gabinete y en las regiones y no llegan. Esto tiene plazo.",
+	"Nuestra gente está molesta. Si no hay gestos, nos vamos.",
 ]
 ## El Corrector de realismo de una carta (sim/motor_legal.gd › corregir: las dos variantes). Sus marcas son cifras con unidad que arma
 ## MotorLegal.fmt_cifra («75 mil viviendas/año», «1900 US$ M», «12 mil»): se traducen con CIFRAS y la unidad con en.po.
@@ -60,6 +79,8 @@ static var _dentro := false  # al traducir las piezas se vuelve a consultar el s
 static var _fijos: Array[String] = []  # el trozo fijo más largo de cada plantilla de PLANTILLAS: filtro rápido antes de probar las expresiones
 static var _fijos_corrector: Array[String] = []  # lo mismo para CORRECTOR
 static var _fijos_agenda: Array[String] = []  # y para AGENDA
+static var _fijos_siglas: Array[String] = []  # y para SIGLAS
+static var _enteros: Dictionary = {}  # caché: idioma + título cortado -> título entero de los datos ("" si no se halla)
 static var _cola := RegEx.create_from_string("^(.+) \\(([^()]+) ([+−])(\\d+(?:,\\d+)?)\\)$")  # «texto (Rótulo −1,5)»
 
 
@@ -78,6 +99,14 @@ static func _frase(s: String) -> String:
 		_fijos = _trozos(PLANTILLAS)
 		_fijos_corrector = _trozos(CORRECTOR)
 		_fijos_agenda = _trozos(AGENDA)
+		_fijos_siglas = _trozos(SIGLAS)
+	if s.begins_with("Consecuencia: «") and s.ends_with("»"):
+		return Idioma.t(CONSECUENCIA) % _titulo(s.substr(15, s.length() - 16))
+	if _contiene(s, _fijos_siglas):
+		for c in ErroresEscenario._lista(SIGLAS):
+			var m := (c[0] as RegEx).search(s)
+			if m != null and not m.get_string(1).contains(" "):
+				return Idioma.t(String(c[1])) % Idioma.t(m.get_string(1))
 	if _contiene(s, _fijos):
 		var r := ErroresEscenario.traducir(s, PLANTILLAS, _SIN_PIEZAS, true)
 		if r != s:
@@ -105,6 +134,28 @@ static func _llenar(s: String, plantillas: Array[String], pieza: Callable) -> St
 			args.append(int(m.get_string(i + 1)) if String(c[2][i]) == "d" else pieza.call(m.get_string(i + 1)))
 		return Idioma.t(String(c[1])) % args
 	return ""
+
+
+static func _titulo(t: String) -> String:
+	## El título de una carta o evento en el idioma actual. Si sim/ lo cortó («…»), se busca el entero entre los textos de datos (el que
+	## TextoEs.recortar deja así), se traduce y se corta igual en inglés. Si no se halla, queda tal cual.
+	var r := Idioma.t(t)
+	if r != t or not t.ends_with("…"):
+		return r
+	var n := int(IdiomaDatos._datos.get("leyes", {}).get("director_eventos", {}).get("largo_titulo_consecuencia", 0))
+	var tr: Translation = IdiomaDatos._cargados.get(Idioma.actual)
+	if n <= 0 or tr == null:
+		return t
+	var clave := Idioma.actual + "|" + t
+	if not _enteros.has(clave):
+		var inicio := t.trim_suffix("…")
+		_enteros[clave] = ""
+		for id in tr.get_message_list():
+			if id.length() > n and id.begins_with(inicio) and TextoEs.recortar(id, n) == t:
+				_enteros[clave] = id
+				break
+	var entero := String(_enteros[clave])
+	return t if entero == "" else TextoEs.recortar(IdiomaDatos.exacta(entero), n)
 
 
 static func _cifra(v: String) -> String:

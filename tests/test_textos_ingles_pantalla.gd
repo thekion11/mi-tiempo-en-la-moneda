@@ -34,7 +34,7 @@ func _correr() -> void:
 	var en := _partida(datos)
 	_falsos_positivos()
 	Idioma.aplicar("es")
-	for k in ["huella", "guardado", "sim_pleb", "sim_fiscal", "sim_hitos", "esc_aylwin", "esc_allende", "sim_corrector", "sim_agenda"]:
+	for k in ["huella", "guardado", "sim_pleb", "sim_fiscal", "sim_hitos", "esc_aylwin", "esc_allende", "sim_corrector", "sim_agenda", "sim_avisos"]:
 		_check(es[k] == en[k], "«%s» no depende del idioma" % k)
 	_check(String(es["huella"]).length() > 8, "hay huella")
 	_espanol(es)
@@ -86,6 +86,7 @@ func _partida(datos: Dictionary) -> Dictionary:
 	var out := {"huella": e.calcular_huella(), "guardado": e.exportar_json(), "sim_pleb": JSON.stringify(pleb), "sim_fiscal": JSON.stringify(r),
 		"sim_hitos": JSON.stringify(hitos), "esc_aylwin": JSON.stringify(aylwin), "esc_allende": JSON.stringify(allende)}
 	_corrector(m, datos, out)  # después de la huella: fuerza indicadores para que el Corrector de cada carta aplique
+	_avisos(m, datos, out)
 	m.cerrar()
 	# lo que muestra la pantalla, por los mismos caminos que la interfaz
 	var vistos: Array[String] = []
@@ -149,6 +150,46 @@ func _corrector(m: MotorTurno, datos: Dictionary, out: Dictionary) -> void:
 	out["corrector_linea"] = vistos
 
 
+func _avisos(m: MotorTurno, datos: Dictionary, out: Dictionary) -> void:
+	## Títulos de las consecuencias diferidas (sim/ecos_memoria.gd › titulo: carta con título corto, con título cortado con «…» y sin
+	## origen conocido) y los avisos de la coalición y de las bancadas (título, descripción y línea), como los arma sim/ y como se muestran.
+	var n := int(m.catalogo_leyes["director_eventos"]["largo_titulo_consecuencia"])
+	var corta := ""
+	var larga := ""
+	for c in datos["cartas"]:
+		if String(c["titulo"]).length() > n and larga == "":
+			larga = String(c["id"])
+		elif String(c["titulo"]).length() <= n and corta == "":
+			corta = String(c["id"])
+	out["eco_titulos"] = [String(m._cartas_por_id[corta]["titulo"]), String(m._cartas_por_id[larga]["titulo"])]
+	out["eco_vistos"] = [Idioma.t(out["eco_titulos"][0]), TextoEs.recortar(Idioma.t(out["eco_titulos"][1]), n)]  # el título en el idioma, cortado igual
+	var sim_t: Array[String] = []
+	for origen in [corta, larga, "origen_sin_titulo"]:
+		sim_t.append(m.mod.ecos.titulo(origen))
+	var e := m.estado
+	var socios := e.coalicion.keys().filter(func(k: String) -> bool: return m.coalicion.partidos.has(k))
+	var pid := String(socios[0] if not socios.is_empty() else m.coalicion.partidos.keys()[0])
+	var reg := String(m.regiones.catalogo[0]["id"])
+	var evs: Array = []
+	for plazo in [3, 0]:  # plazo 0: el ultimátum vence esta semana y sim/ escribe «1 semanas»
+		(e.coalicion.get_or_add(pid, {}) as Dictionary)["am"] = {"mot": "rumbo", "sem": m.eventos.semana_abs(), "vence": m.eventos.semana_abs() + plazo}
+		e.extra["coal_av"] = [{"id": pid, "t": "ruptura"}, {"id": pid, "t": "ultimatum", "mot": "rumbo"}, {"id": pid, "t": "ultimatum", "mot": "cargos"},
+			{"id": pid, "t": "ultimatum", "mot": "malestar"}]
+		evs.append_array(m.mod.tension.eventos_semana())
+	m.mod.bancadas._st()["av"] = [{"b": pid, "region": reg, "ok": true, "costo": 1.0}, {"b": pid, "region": reg, "ok": false, "costo": 1.0}]
+	evs.append_array(m.mod.bancadas.eventos_semana())
+	var sim_a: Array[String] = sim_t.duplicate()
+	var vistos: Array[String] = []
+	for t in sim_t:
+		vistos.append(Idioma.t(t))  # hoja del evento y titulares (OverlaysDia, Noticiero)
+	for ev in evs:
+		sim_a.append_array([String(ev["titulo"]), String(ev["descripcion"]), String(ev["linea"])])
+		vistos.append_array([Idioma.t(String(ev["titulo"])), TextosEvento.descripcion(ev), Idioma.t(String(ev["linea"]))])  # CabeceraPersonaje
+	out["sim_avisos"] = JSON.stringify(sim_a)
+	out["avisos_es"] = sim_a
+	out["avisos"] = vistos
+
+
 func _falsos_positivos() -> void:
 	## Lo que FrasesSim reconoce, no lo que devuelve (la traducción exacta gana antes y taparía una plantilla demasiado ancha): ningún texto
 	## de la interfaz (en.po), de los datos (data/**/*.json, sin data/i18n) ni de los escenarios de las 79 épocas calza con una plantilla de
@@ -157,7 +198,7 @@ func _falsos_positivos() -> void:
 	## Corrector. Si un texto calza con la cola de una opción de época, la opción tiene traducción exacta (si no, saldría a medias).
 	# el corpus solo trae textos fijos: una plantilla hecha casi solo de marcas y signos («%s (%d %%)») calzaría con textos que se arman
 	# jugando y aquí no aparecen, así que cada plantilla debe tener al menos 6 letras fijas (la más corta de hoy, «Gana el Sí: %s», tiene 8) (tercer repaso 28-dic)
-	for lista: Array[String] in [FrasesSim.PLANTILLAS, FrasesSim.CORRECTOR, FrasesSim.AGENDA]:
+	for lista: Array[String] in [FrasesSim.PLANTILLAS, FrasesSim.CORRECTOR, FrasesSim.AGENDA, FrasesSim.SIGLAS]:
 		for p in lista:
 			var letras := RegEx.create_from_string("%[sd%]|[^\\p{L}]").sub(p, "", true).length()
 			_check(letras >= 6, "la plantilla «%s» tiene solo %d letras fijas (mínimo 6)" % [p, letras])
@@ -174,7 +215,8 @@ func _falsos_positivos() -> void:
 		for g in paquete.get("gobiernos", []):
 			_cadenas(Epoca.a_escenario(datos_ep, paquete, String(g["id"])), corpus)
 			n_gob += 1
-	var listas := {"PLANTILLAS": ErroresEscenario._lista(FrasesSim.PLANTILLAS), "CORRECTOR": ErroresEscenario._lista(FrasesSim.CORRECTOR), "AGENDA": ErroresEscenario._lista(FrasesSim.AGENDA)}
+	var listas := {"PLANTILLAS": ErroresEscenario._lista(FrasesSim.PLANTILLAS), "CORRECTOR": ErroresEscenario._lista(FrasesSim.CORRECTOR), "AGENDA": ErroresEscenario._lista(FrasesSim.AGENDA),
+		"SIGLAS": ErroresEscenario._lista(FrasesSim.SIGLAS)}
 	var malos: Array[String] = []
 	var colas: Array[String] = []
 	var mirados := 0
@@ -184,7 +226,8 @@ func _falsos_positivos() -> void:
 		mirados += 1
 		for nombre: String in listas:
 			for c in listas[nombre]:
-				if (c[0] as RegEx).search(t) != null and t != String(c[1]):
+				var mm := (c[0] as RegEx).search(t)
+				if mm != null and t != String(c[1]) and not (nombre == "SIGLAS" and mm.get_string(1).contains(" ")):  # SIGLAS: la marca es una palabra
 					malos.append("%s «%s» calza con «%s»" % [nombre, t, c[1]])
 		var m := FrasesSim._cola.search(t)
 		if m != null and IdiomaDatos.exacta(m.get_string(1)) == "":
@@ -268,6 +311,8 @@ func _espanol(es: Dictionary) -> void:
 	_check((es["corrector"] as Array).any(func(t: String) -> bool: return RegEx.create_from_string("\\d{4}").search(t) != null), "en español la cifra del Corrector queda como la escribe sim/ («1900»): %s" % str(es["corrector"]))
 	_check(es["cortada"] == es["cortada_es"], "opción cortada en español, tal cual: %s" % str(es["cortada"]))
 	_check(es["semana"][0] == SEMANA % "el plebiscito de prueba", "aviso a una semana en español, tal cual: %s" % es["semana"][0])
+	_check(es["avisos"] == es["avisos_es"] and (es["avisos_es"] as Array).size() == 3 + 30, "avisos de consecuencia, coalición y bancadas en español, tal cual: %s" % str((es["avisos"] as Array).slice(0, 4)))
+	_check(es["avisos_es"][0] == "Consecuencia: «%s»" % es["eco_titulos"][0] and String(es["avisos_es"][1]).begins_with("Consecuencia: «") and String(es["avisos_es"][1]).ends_with("…»") and es["avisos_es"][2] == "Consecuencia de tu decisión", "títulos de consecuencia en español: %s" % str((es["avisos_es"] as Array).slice(0, 3)))
 	_check(es["ui"][0] == "+0,25" and es["ui"][1] == "−1,50" and es["ui"][2] == "+2,5" and String(es["ui"][3]).contains(" KB") and _coma.search(String(es["ui"][3]).get_slice(" KB", 0).right(6)) != null, "cifras de la interfaz en español: %s" % str((es["ui"] as Array).slice(0, 3)))
 
 
@@ -330,6 +375,16 @@ func _ingles(en: Dictionary) -> void:
 	for t in sem:
 		_check(String(t).begins_with("1 week left until the vote on ") and not String(t).contains("weeks"), "una semana para votar, en singular: %s" % t)
 	_check(not (en["pleb"] as Array).any(func(t: String) -> bool: return t.begins_with("1 weeks")), "ningún «1 weeks» en el plebiscito: %s" % str(en["pleb"]))
+	# consecuencias diferidas, coalición y bancadas: ni el marco ni la carta en español (la cortada se corta en inglés)
+	var av: Array = en["avisos"]
+	_check(av.size() == 3 + 30, "avisos en inglés: %d" % av.size())
+	for i in 2:
+		_check(av[i] == "Consequence: “%s”" % en["eco_vistos"][i] and en["eco_vistos"][i] != en["eco_titulos"][i], "consecuencia de una carta en inglés (%s): %s" % [en["eco_titulos"][i], av[i]])
+	_check(av[2] == "Consequence of your decision", "consecuencia sin título en inglés: %s" % av[2])
+	for t in av:
+		for palabra in ["Consecuencia", "decisión", " de ", " la ", " tu ", "coalición", "Coalición", "bancada", "rompe", "amenaza", "Cumpli", "promesa", "Nos ", "semanas", "1 weeks", "«", "»"]:
+			_check(not String(t).contains(palabra), "«%s» en un aviso en inglés: %s" % [palabra.strip_edges(), t])
+	_check(av.any(func(t: String) -> bool: return String(t).contains(" gives you 1 week to respond")) and av.any(func(t: String) -> bool: return String(t).contains(" gives you 3 weeks to respond")), "plazo del ultimátum en inglés: %s" % str(av.slice(3, 12)))
 
 
 static func _ag_pct(ag: Array, i: int) -> String:
