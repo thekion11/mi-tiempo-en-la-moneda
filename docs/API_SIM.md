@@ -2490,6 +2490,10 @@
 - `static nombrar(m: MotorTurno, nom: Nombramientos, v: Dictionary, x: Dictionary, voto: Dictionary) -> Array` — Deja nombrada a la persona: ficha en el cargo, vacante cerrada, efectos de su perfil, promesa a la bancada, sombra y eventos futuros.
 - `static semana(m: MotorTurno, nom: Nombramientos, s: Dictionary, sem: int) -> void` — Lo que trae la semana a quien nombraste: sombras que vuelven, eventos programados y el evento que venció sin respuesta.
 
+## `NombreCompuesto` (`sim/nombre_compuesto.gd`)
+
+- `static traducir(nombre: String) -> String` — El nombre en el idioma de la interfaz: entero si tiene traducción; si no, parte por parte (la que no tiene, tal cual).
+
 ## `NombresPartido` (`sim/nombres_partido.gd`)
 
 - `static original() -> Dictionary` — Partidos de data/coalicion.json por id, tal como están en el disco ({} si falta el archivo). Respaldo de resolver().

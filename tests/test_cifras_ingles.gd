@@ -87,3 +87,32 @@ func _relato_jugado(datos: Dictionary) -> void:
 	_check(en.contains("and 23 more public works") and not en.contains("public works more"), "en inglés, «and 23 more public works»:\n%s" % en)
 	_check(RelatoDesenlace._citar(["A", "B", "C"]) == "“A”, “B” and “C”", "en inglés, tres títulos: “A”, “B” and “C” (%s)" % RelatoDesenlace._citar(["A", "B", "C"]))
 	_check(RelatoDesenlace.conteo("obras", 1) == "one more public work", "en inglés, «one more public work» (%s)" % RelatoDesenlace.conteo("obras", 1))
+	_nombres_ingles(m)
+
+
+func _nombres_ingles(m: MotorTurno) -> void:
+	## Repaso 29-dic: la línea sin nombre propio, las obras «título · variante» y los títulos con comillas, en inglés (se llama en inglés).
+	var prop: Dictionary = m.catalogo_propuestas["prop_metro_suroriente"]
+	var titulo := String(prop["titulo"])
+	var t_en := String(TranslationServer.translate(titulo))
+	_check(t_en != titulo, "la propuesta del Metro suroriente tiene traducción («%s»)" % t_en)
+	var r: Dictionary = m.mandato.epilogo()["resumen"]
+	m.estado.lineas_jugador.append({"id": "lj_prueba", "nombre": titulo, "nombre_propio": false})
+	var v := RelatoDesenlace.valores(m, r)
+	_check(String(v["linea"]) == t_en, "en inglés, la línea sin nombre propio sale traducida («%s»)" % v["linea"])
+	m.estado.lineas_jugador.append({"id": "lj_propia", "nombre": titulo, "nombre_propio": true})
+	_check(String(RelatoDesenlace.valores(m, r)["linea"]) == titulo, "el nombre que escribió el jugador queda tal cual (aunque coincida con un título)")
+	var variante := String(prop["variantes"][0]["nombre"])
+	var v_en := String(TranslationServer.translate(variante))
+	var compuesto := "%s · %s" % [titulo, variante]
+	_check(v_en != variante and NombreCompuesto.traducir(compuesto) == "%s · %s" % [t_en, v_en], "la obra «título · variante» se traduce por partes (%s)" % NombreCompuesto.traducir(compuesto))
+	_check(NombreCompuesto.traducir("Calle Los Aromos · %s" % variante) == "Calle Los Aromos · %s" % v_en, "la parte que escribió el jugador queda igual")
+	m.estado.obras_terminadas.append({"id": "o_metro", "nombre": compuesto})
+	_check(String(RelatoDesenlace.valores(m, r)["obra"]) == "%s · %s" % [t_en, v_en], "el epílogo en inglés nombra la obra traducida (%s)" % RelatoDesenlace.valores(m, r)["obra"])
+	var zonas := String(m._cartas_por_id["cur_medioambiente_descontaminacion_zonas_sacrificio"]["titulo"])
+	var cita := RelatoDesenlace._citar([zonas])
+	_check(cita.begins_with("“") and cita.ends_with("”") and cita.substr(1, cita.length() - 2).find("“") == -1 and cita.substr(1, cita.length() - 2).find("”") == -1, "en inglés no hay “ ” anidadas en un título citado (%s)" % cita)
+	_check(cita.contains("‘") and cita.contains("’"), "las comillas de adentro pasan a simples (%s)" % cita)
+	Idioma.aplicar("es")
+	_check(NombreCompuesto.traducir(compuesto) == compuesto, "en español el nombre compuesto queda igual")
+	Idioma.aplicar("en")

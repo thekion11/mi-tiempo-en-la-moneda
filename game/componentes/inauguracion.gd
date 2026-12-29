@@ -49,7 +49,7 @@ static func _siguiente(capa: Control, p_motor: MotorTurno, lista: Array[Dictiona
 	var resto: Array[String] = []
 	if i == n - 1:
 		for o in lista.slice(n):
-			resto.append(Idioma.t(String(o["nombre"])))
+			resto.append(NombreCompuesto.traducir(String(o["nombre"])))
 	capa.add_child(crear(p_motor, lista[i], i, n, resto, func() -> void: _siguiente(capa, p_motor, lista, i + 1, fin), i == cine))
 
 
@@ -112,11 +112,11 @@ func _ready() -> void:
 		cab += "  ·  %d / %d" % [indice + 1, total]
 	col.add_child(Tema.etiqueta(cab, 11, Tema.ORO, true))
 	var bautizo := TextosCiudadanos.nombre_de_obra(motor, obra)  # el nombre que tú o los vecinos le pusieron al lugar
-	var tit := Tema.etiqueta("«%s»" % bautizo if bautizo != "" else Idioma.t(String(obra.get("nombre", ""))), 24, Tema.TEXTO, true)
+	var tit := Tema.etiqueta("«%s»" % bautizo if bautizo != "" else NombreCompuesto.traducir(String(obra.get("nombre", ""))), 24, Tema.TEXTO, true)
 	tit.name = "TituloInauguracion"
 	col.add_child(tit)
 	if bautizo != "":
-		col.add_child(Tema.etiqueta(Idioma.t(String(obra.get("nombre", ""))), 14, Tema.CREMA))
+		col.add_child(Tema.etiqueta(NombreCompuesto.traducir(String(obra.get("nombre", ""))), 14, Tema.CREMA))
 	var semanas := ceili(float(obra.get("dias_totales", 0)) / maxf(1.0, float(motor.estado.dias_por_turno)))
 	var ret := int(obra.get("retrasos", 0))
 	var region := NombreRegion.de_id(motor.regiones.catalogo, String(obra.get("region", "")), false)
