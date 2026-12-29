@@ -112,8 +112,8 @@ func _draw() -> void:
 	_obs.clear()  # líneas y estaciones en pantalla: un nombre de calle no se pone encima
 	var cerca := _cubos.en_vista(mapa)
 	_holgura = 1.0 + 2.0 * float(_cubos.paso)  # con puntos más ralos, cada letrero guarda más distancia de ellos
-	for q in cerca:
-		var o := _local(q)
+	for q: Vector3 in Array(cerca) + Array(mapa.get("_tren")).filter(func(v: Node3D) -> bool: return v.visible).map(func(v: Node3D) -> Vector3: return v.global_position):
+		var o := _local(q)  # también los coches: el número de una línea no se pone encima del tren (noveno repaso)
 		if o != Vector2.INF and zona.has_point(o):
 			var c := Vector2i((o / CELDA_OBS).floor())
 			if not _obs.has(c):

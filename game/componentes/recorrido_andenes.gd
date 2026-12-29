@@ -46,7 +46,7 @@ static func armar(o: Node, estaciones: Array) -> MultiMesh:
 			lados.append(p + lado * 1.6 * k + lado.normalized() * k * acceso.x * 0.5)
 		var holgura := [_libre(lados[0], otras), _libre(lados[1], otras)]  # del lado sin otra línea (octavo repaso: pisaba la L4A y la L5)
 		var donde: Vector3 = lados[0] if holgura[0] >= holgura[1] else lados[1]
-		var cabe := maxf(holgura[0], holgura[1]) > acceso.x + float(o.get("ANCHO_EXISTENTE")) * lod
+		var cabe := maxf(holgura[0], holgura[1]) > acceso.x + acceso.y + float(o.get("ANCHO_EXISTENTE")) * lod  # con su alto: de lado tapaba la L4A
 		tr.append(Transform3D(base.scaled_local(acceso if cabe else Vector3.ONE * 0.0001), donde + Vector3(0, acceso.y * 0.5, 0)))
 	var grosor: RecorridoGrosor = o.get("grosor")
 	var color := Color(o.get("color_linea")).lerp(Tema.CREMA, 0.5)  # más claro que la vía: se distingue de ella

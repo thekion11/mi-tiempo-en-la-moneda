@@ -67,7 +67,9 @@ static func camara(u: float, p: Array[float]) -> float:
 	var suma := 0.0
 	for k in range(-4, 5):
 		suma += cabeza(u + float(k) * 0.012, p)
-	return suma / 9.0
+	var n := p.size() - 1  # en la terminal, mientras el tren espera, la cámara sigue avanzando despacio (noveno repaso: parecía trabada)
+	var avanza := 0.0 if n < 1 else smoothstep(1.0 - PARADA_FIN * (0.5 / n + 0.5 * (p[-1] - p[-2]) / maxf(p[-1] - p[0], 0.000001)), 1.0, u)
+	return suma / 9.0 + avanza * 0.003
 
 
 static func cercano(q: Vector3, camino: Array[Vector3], largos: Array[float], ramales: Array) -> Array:
