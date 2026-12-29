@@ -124,7 +124,8 @@ def _eventos(e: dict, reglas: dict, leyes: dict, juego: dict, err: list) -> None
         if ev.get("votacion") is not None:
             err.append(f"{quien}: un evento de escenario no lleva votación")
         m = ev.get("meta")
-        if "meta" in ev and not (isinstance(m, dict) and list(m) == ["fecha_real"] and isinstance(m["fecha_real"], str) and re.fullmatch(PATRON_FECHA, m["fecha_real"])):
+        if "meta" in ev and not (isinstance(m, dict) and set(m) in ({"fecha_real"}, {"fecha_real", "fecha_aproximada"}) and m.get("fecha_aproximada", True) is True
+                                 and isinstance(m["fecha_real"], str) and re.fullmatch(PATRON_FECHA, m["fecha_real"])):
             err.append(f"{quien}: «meta» solo lleva «fecha_real»")
         for campo, tope, oblig in (("titulo", "max_titulo_evento", True), ("descripcion", "max_texto_evento", True), ("historia", "max_texto_evento", False), ("fuente", "max_fuente_evento", False)):
             t = _texto(ev.get(campo), reglas[tope], reglas, oblig)

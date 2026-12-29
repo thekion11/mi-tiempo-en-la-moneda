@@ -23537,3 +23537,39 @@ msgstr "If nobody uses them afterwards, they can end up as white elephants."
 msgctxt "firma"
 msgid "Presidencia de la República"
 msgstr "President of the Republic"
+
+#: game/componentes/fecha_historica.gd
+msgid "hacia %s"
+msgstr "around %s"
+
+#: game/componentes/base_presupuesto.gd
+msgid "la ley 2026"
+msgstr "the 2026 law"
+
+#: game/componentes/base_presupuesto.gd
+msgid "la ley de presupuestos del año"
+msgstr "that year's budget law"
+
+#: game/componentes/base_presupuesto.gd
+msgid "las cuentas de la Real Hacienda"
+msgstr "the Royal Treasury accounts"
+
+#: game/componentes/base_presupuesto.gd
+msgid "las cuentas del gobierno"
+msgstr "the government accounts"
+
+#: game/componentes/base_presupuesto.gd
+msgid "A mano, desde %s"
+msgstr "By hand, starting from %s"
+
+#: game/componentes/base_presupuesto.gd
+msgid "%s: sin cambios frente a %s."
+msgstr "%s: no change from %s."
+
+#: game/componentes/base_presupuesto.gd
+msgid "Con poco apoyo el Congreso recortaría, pero no subiste ninguna partida sobre %s."
+msgstr "With little support Congress would cut, but you didn't raise any item above %s."
+
+#: game/componentes/base_presupuesto.gd
+msgid "Bases: un reparto ilustrativo del juego, no las cifras de la época. Montos en US$ y efectos: %s."
+msgstr "Basis: an illustrative split made for the game, not the figures of the time. Amounts in US$ and effects: %s."

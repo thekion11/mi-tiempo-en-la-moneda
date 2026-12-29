@@ -46,6 +46,8 @@ static func eventos(datos: Dictionary, epoca: Dictionary, g: Dictionary, cfg: Di
 			"titulo": Epoca._texto(Escenario._s(ev.get("titulo")), int(r.get("max_titulo_evento", 0)), r),
 			"descripcion": Epoca._texto(Escenario._s(ev.get("descripcion")), int(r.get("max_texto_evento", 0)), r),
 			"familia": Escenario._s(ev.get("categoria")), "efectos_base": [], "meta": {"fecha_real": String(fecha) if con_fecha else periodo}}
+		if con_fecha and (bool(ev.get("fecha_aproximada", false)) or ev.get("precision_fecha") is String):
+			e["meta"]["fecha_aproximada"] = true  # la interfaz la muestra con «hacia» (FechaHistorica; semana del 29-dic, punto 65)
 		var f: Dictionary = fuentes.get(Escenario._s(ev.get("fuente")), {})
 		if not f.is_empty():
 			e["fuente"] = Epoca._texto(String(ce.get("fuente", "")).format({"institucion": Escenario._s(f.get("institucion")), "titulo": Escenario._s(f.get("titulo"))}), int(r.get("max_fuente_evento", 0)), r)

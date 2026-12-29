@@ -266,7 +266,7 @@ func _ready() -> void:
 		lista.add_child(Tema.etiqueta("No viviste eventos con fecha real en esta partida.", 12, Tema.TEXTO_SUAVE))
 	for e in evs:
 		var v := FilasUI.col(1)
-		v.add_child(Tema.etiqueta("%s · %s" % [fecha_corta(String(e["meta"]["fecha_real"])), Idioma.t(String(e["titulo"])) if Idioma.t(String(e["titulo"])).length() <= 70 else Idioma.t(String(e["titulo"])).substr(0, 69) + "…"], 12, Tema.TEXTO, false, 600))
+		v.add_child(Tema.etiqueta("%s · %s" % [FechaHistorica.texto(String(e["meta"]["fecha_real"]), true) if FechaHistorica.de_meta(e) else fecha_corta(String(e["meta"]["fecha_real"])), Idioma.t(String(e["titulo"])) if Idioma.t(String(e["titulo"])).length() <= 70 else Idioma.t(String(e["titulo"])).substr(0, 69) + "…"], 12, Tema.TEXTO, false, 600))
 		v.add_child(Tema.etiqueta(tr("Fuente: ") + _fuente_texto(String(e.get("fuente", ""))), 10, Tema.TEXTO_SUAVE))
 		var hecho := FilasUI.tarjeta(v, Tema.PANEL)
 		lista.add_child(hecho)

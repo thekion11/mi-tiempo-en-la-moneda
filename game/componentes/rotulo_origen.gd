@@ -18,9 +18,10 @@ static func de_evento(evt: Dictionary) -> String:
 	var meta: Variant = evt.get("meta", null)
 	if meta is Dictionary and (meta as Dictionary).has("fecha_real"):
 		var f := String((meta as Dictionary)["fecha_real"])
-		if f.left(4) in ANIOS_HOY and f.length() == 10:
+		var aprox := FechaHistorica.de_meta(evt)  # semana del 29-dic, punto 65: «HECHO HISTÓRICO · hacia 1973»
+		if f.left(4) in ANIOS_HOY and f.length() == 10 and not aprox:
 			return Idioma.t("HECHO REAL · %s · las opciones son del juego") % Hitos.fecha_corta(f)
-		return Idioma.t("HECHO HISTÓRICO · %s") % f.left(4)
+		return Idioma.t("HECHO HISTÓRICO · %s") % (FechaHistorica.texto(f.left(4), true) if aprox else f.left(4))
 	if String(evt.get("historia", "")) != "":
 		return Idioma.t("HECHO HISTÓRICO · al decidir verás lo que pasó")
 	var fuente := String(evt.get("fuente", ""))

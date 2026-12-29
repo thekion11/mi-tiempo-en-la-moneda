@@ -176,7 +176,7 @@ static func _errores_evento(ev: Variant, n: int, datos: Dictionary, r: Dictionar
 		out.append("%s: la hora va como HH:MM." % quien)
 	if d.has("votacion") and d["votacion"] != null:
 		out.append("%s: un evento de escenario no lleva votación." % quien)
-	if d.has("meta") and (not (d["meta"] is Dictionary) or (d["meta"] as Dictionary).keys() != ["fecha_real"] or not _calza(PATRON_FECHA, d["meta"]["fecha_real"])):
+	if d.has("meta") and not meta_valida(d["meta"]):
 		out.append("%s: «meta» solo lleva «fecha_real» (AAAA-MM-DD, AAAA-MM, AAAA o AAAA/AAAA)." % quien)
 	for par in [["titulo", "max_titulo_evento", true], ["descripcion", "max_texto_evento", true], ["historia", "max_texto_evento", false], ["fuente", "max_fuente_evento", false]]:
 		var m := Escenario._texto_ok(d.get(par[0]), int(r.get(par[1], 0)), par[2], r, politica)
@@ -201,6 +201,14 @@ static func _errores_evento(ev: Variant, n: int, datos: Dictionary, r: Dictionar
 			if m != "":
 				out.append("%s: el texto de una opción %s." % [quien, m])
 			_errores_efectos(op.get("efectos"), quien, datos, r, out, politica)
+
+
+static func meta_valida(m: Variant) -> bool:
+	## `meta` = {"fecha_real": AAAA-MM-DD, AAAA-MM, AAAA o AAAA/AAAA} y, si la fecha es aproximada, "fecha_aproximada": true (épocas).
+	if not (m is Dictionary) or not (m as Dictionary).has("fecha_real") or not _calza(PATRON_FECHA, m["fecha_real"]):
+		return false
+	var resto := (m as Dictionary).keys().filter(func(k: Variant) -> bool: return String(k) != "fecha_real")
+	return resto.is_empty() or (resto == ["fecha_aproximada"] and m["fecha_aproximada"] is bool and bool(m["fecha_aproximada"]))
 
 
 static func _errores_efectos(efs: Variant, quien: String, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void:
@@ -321,6 +329,8 @@ static func _evento(ev: Dictionary) -> Dictionary:
 		out["historia"] = String(ev["historia"])
 	if ev.get("meta") is Dictionary:
 		out["meta"] = {"fecha_real": String(ev["meta"]["fecha_real"])}
+		if bool((ev["meta"] as Dictionary).get("fecha_aproximada", false)):
+			out["meta"]["fecha_aproximada"] = true
 	if bool(ev.get("memoria", false)):
 		out["memoria"] = true  # aviso de memoria: MotorEventos lo marca en lo ocurrido y los sistemas de la semana lo dejan fuera
 	return out
