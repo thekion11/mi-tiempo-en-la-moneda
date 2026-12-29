@@ -188,6 +188,8 @@ static func _lugar(m: MapaChile, pc: Vector2, ancho: float) -> Vector2:
 
 static func _tapado(m: MapaChile, pos: Vector2, ancho: float) -> bool:
 	var r := Rect2(pos.x - 1.0, pos.y - 10.0, ancho + 2.0, 13.0)
+	if r.end.y > m.size.y:  # bajo el borde del mapa, sobre las cartas
+		return true
 	for z: Rect2 in m.zonas_rotulos:
 		if z.intersects(r):
 			return true

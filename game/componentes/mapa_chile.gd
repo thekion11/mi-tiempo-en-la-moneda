@@ -143,6 +143,11 @@ func punto_geo(lat: float, lon: float) -> Vector2:
 	return _cam() * _transformar(Vector2((lon * float(_proy["coslat"]) - float(_proy["x0"])) / alto, (float(_proy["y1"]) - lat) / alto))
 
 
+func ancho_natural() -> float:
+	## Ancho de Chile en pantalla sin estirar, con el alto actual del mapa (para calcular `estirar_x` según el espacio libre).
+	return maxf(1.0, _ancho_rel * (size.y - 16.0))
+
+
 func _transformar(p: Vector2) -> Vector2:
 	var h := size.y - 16.0
 	var ancho := _ancho_rel * h * estirar_x
