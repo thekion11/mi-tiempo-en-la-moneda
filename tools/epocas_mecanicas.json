@@ -345,7 +345,7 @@
      "umbral": 50,
      "si": {
       "titulo": "El conteo es transparente",
-      "descripcion": "Con garantías en $valor de 100, el conteo paralelo y el oficial coinciden durante la noche. El No gana con el 56 % y el resultado se reconoce sin demora: empieza la transición pactada.",
+      "descripcion": "Con garantías en $valor de 100, el conteo paralelo y el oficial coinciden durante la noche y el resultado se reconoce sin demora.",
       "efectos": [
        {
         "ind": "aprobacion",
@@ -363,7 +363,7 @@
      },
      "no": {
       "titulo": "Una noche de incertidumbre",
-      "descripcion": "Con garantías en $valor de 100, los cómputos oficiales se retrasan y circulan rumores. El No gana igual con el 56 %, pero el gobierno queda bajo sospecha dentro y fuera del país.",
+      "descripcion": "Con garantías en $valor de 100, los cómputos oficiales se retrasan y circulan rumores. El resultado llega igual, pero el gobierno queda bajo sospecha dentro y fuera del país.",
       "efectos": [
        {
         "ind": "aprobacion",

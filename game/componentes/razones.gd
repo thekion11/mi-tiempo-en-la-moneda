@@ -325,7 +325,7 @@ const TEXTOS := {
 	"proyecto_ya_cambiado": "Ya cambiaste este proyecto una vez: elige un cargo o una obra.",
 	"sin_cupo_cargos": "Ya repartiste todos los cargos de ese tipo en este gobierno: elige otro cargo o una obra.",
 	"bancada_ya_vota_contigo": "Esa bancada ya vota entera contigo: elige otra para negociar.",
-	"rencor_coalicion": "Ese partido rompió contigo hace poco: primero pide la reconciliación en la Coalición.",
+	"rencor_coalicion": "Ese partido rompió contigo hace poco: primero pide la reconciliación en la Coalición.", "institucional": "Los senadores designados y vitalicios no se eligen ni entran a pactos: invita a un partido elegido y negocia sus votos ley por ley.",
 	"respuesta_invalida": "Elige ceder, negociar o no ceder.",
 	"sin_amenaza": "Ese socio no tiene un ultimátum abierto: vuelve si te amenaza.",
 	"sin_rencor": "Ese partido no rompió contigo: usa el botón «Unirse a la coalición».",

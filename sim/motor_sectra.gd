@@ -101,10 +101,16 @@ func en_curso() -> int:
 	return n
 
 
+func disponible() -> bool:
+	## ¿Ofrece el Comité la cartera de SECTRA? Es la cartera publicada en 2026 (data/sectra_planes.json): en un gobierno de época (que empieza
+	## antes de indices_sociales › anio_base) esos proyectos no existían, así que no se ofrecen (repaso conjunto, 27-dic-2026).
+	return not (_ref.get_ref() as MotorTurno).mod.indices.epoca()
+
+
 func impulsar(pid: String) -> Dictionary:
 	## Gasta movimientos para impulsar un proyecto SECTRA; devuelve {ok, razon}.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
-	if _m.estado.etapa != "gobierno" or not existe(pid):
+	if _m.estado.etapa != "gobierno" or not existe(pid) or not disponible():
 		return {"ok": false, "razon": "proyecto_no_disponible"}
 	var st := estado_de(pid)
 	var cfg: Dictionary = _m.catalogo_leyes["sectra"]

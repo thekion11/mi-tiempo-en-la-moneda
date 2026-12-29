@@ -16,7 +16,9 @@ extends RefCounted
 ##   población es 0, así que no pesan en la aprobación nacional ni en el voto; el mapa las muestra apagadas.
 ## - `ocultar`: sistemas de hoy que no calzan en la época (OCULTABLES): la interfaz no los muestra (Desbloqueos.visible); «continente» y
 ##   «redes» además se apagan en la copia de las leyes (APAGA: exterior.activo y redes.activo en false), así no hay incidentes con los
-##   gobiernos vecinos de hoy (Colchane, el Estado Plurinacional) ni redes sociales que muevan la aprobación.
+##   gobiernos vecinos de hoy (Colchane, el Estado Plurinacional) ni redes sociales que muevan la aprobación. «obras_voz» (repaso conjunto
+##   2): las obras que piden gobernadores y alcaldes (data/regiones_voz.json) son de hoy; oculto, la copia no trae ninguna, así que no hay
+##   pedidos de obra (la desaladora de Azapa en 1833) ni «lo que pide» en la ficha.
 ## - `quitar_elenco`: personajes del elenco ampliado cuya institución aún no existía (Fiscal Nacional antes de 1999…): salen de la copia
 ##   del elenco, con sus agendas y, si eran delegados, sus delegaciones.
 ## Seguridad: tipos, claves e ids conocidos, sin repetir; están los cargos OBLIGATORIOS (los usan la sala de crisis y la ejecución del
@@ -26,7 +28,7 @@ extends RefCounted
 const CAMPO := "cascara"
 const CLAVES := ["ministerios", "absorbe", "regiones_fuera", "ocultar", "quitar_elenco"]
 const CLAVES_MIN := ["id", "cartera", "corto"]
-const OCULTABLES := ["continente", "mundo", "empresas", "ciencia", "comite", "instituciones", "nombramientos", "fees", "redes"]
+const OCULTABLES := ["continente", "mundo", "empresas", "ciencia", "comite", "instituciones", "nombramientos", "fees", "redes", "obras_voz"]
 const OBLIGATORIOS := ["min_interior", "min_hacienda"]
 const APAGA := {"continente": "exterior", "redes": "redes"}  # sistema oculto -> sección de leyes.json que se apaga («activo» false) en la copia
 
@@ -174,6 +176,8 @@ static func aplicar(d: Dictionary, datos: Dictionary, e: Dictionary) -> void:
 			x["activo"] = false
 			l[sec] = x
 			d["leyes"] = l
+	if oculto(e, "obras_voz") and d.get("regiones_voz") is Dictionary:
+		_sin_obras_voz(d)
 	var fuera := regiones_fuera(e)
 	if not fuera.is_empty():
 		var regs: Array = []
@@ -189,6 +193,17 @@ static func aplicar(d: Dictionary, datos: Dictionary, e: Dictionary) -> void:
 		var el: Dictionary = (d["elenco_ampliado"] as Dictionary).duplicate()
 		el["personajes"] = (el.get("personajes", []) as Array).filter(func(p: Dictionary) -> bool: return not (qe as Array).has(String(p["id"])))
 		d["elenco_ampliado"] = el
+
+
+static func _sin_obras_voz(d: Dictionary) -> void:
+	## Copia de data/regiones_voz.json sin las obras que piden gobernadores (regiones › obras) y alcaldes (obra): son de hoy.
+	var voz: Dictionary = (d["regiones_voz"] as Dictionary).duplicate()
+	var regs := {}
+	for k in (voz.get("regiones", {}) as Dictionary).keys():
+		regs[k] = (voz["regiones"][k] as Dictionary).merged({"obras": []}, true)
+	voz["regiones"] = regs
+	voz["alcaldes"] = (voz.get("alcaldes", []) as Array).map(func(a: Dictionary) -> Dictionary: return a.merged({"obra": ""}, true))
+	d["regiones_voz"] = voz
 
 
 static func _ministerios(d: Dictionary, datos: Dictionary, c: Dictionary) -> void:

@@ -11,6 +11,17 @@ static func sirve(m: MotorTurno, jugada: Dictionary, region_pedida: String) -> b
 	return reg == "" or reg == region_pedida or not (ca.get("efectos", []) as Array).any(func(e: Dictionary) -> bool: return String(e.get("alcance", "")) == "regional")
 
 
+static func a_la_vista(m: MotorTurno, f: Dictionary) -> bool:
+	## ¿Puede llegar esta carta? Las que piden un tramo de la vitrina, solo con esa área en ese tramo (docs/VITRINA.md).
+	## «vitrina» ({area, tramos}): los vecinos reclaman por la cancha cuando el deporte está olvidado (registro del 29-dic, punto 49). Sin la
+	## sección de la vitrina en los datos, esas cartas no llegan.
+	var v: Dictionary = f.get("vitrina", {})
+	if v.is_empty():
+		return true
+	var vi := m.mod.vitrina
+	return vi.hay() and (v["tramos"] as Array).has(String(vi.tramo(vi.nivel(String(v["area"]))).get("id", "")))
+
+
 static func contra(m: MotorTurno, carta_id: String) -> int:
 	## Semanas desde que dijiste en público lo contrario de lo que hace esta carta; -1 si no te contradice.
 	if m.estado.etapa != "gobierno" or not m.mod.ciudadanos.activo():
