@@ -112,6 +112,17 @@ func _relevo(datos: Dictionary) -> void:
 	_check(not m.gabinete.revisar_renuncia(slot, true).is_empty() and m.mod.consultas.lealtad(slot) == 0.0 and m.mod.consultas.dolidos() == 1, "quien asume empieza en cero y el que se fue sigue dolido")
 	m.mod.consultas.sumar_lealtad(slot, -2.0)
 	_check(m.mod.consultas.dolidos() == 1, "un roce chico no deja dolido a nadie")
+	var g1: Array = m.estado.gabinete.duplicate()  # cambiar a alguien y volver a nombrarlo no le borra el enojo ni lo cuenta como si se hubiera ido
+	var uno := m.gabinete.de_ministerio(slot)
+	var otro := String((m.catalogo_ministros.keys() as Array).filter(func(x: String) -> bool: return m.gabinete.slot_de(x) == slot and x != uno and not (m.estado.extra["consultas"].get("fueron", {}) as Dictionary).has(x))[0])
+	var g2: Array = g1.map(func(x: String) -> String: return otro if x == uno else x)
+	m.mod.consultas.sumar_lealtad(slot, -20.0)
+	var enojo := m.mod.consultas.lealtad(slot)
+	m.mod.consultas.relevo(g1, g2)
+	_check(m.mod.consultas.lealtad(slot) == 0.0 and m.mod.consultas.dolidos() == 2, "el reemplazo parte de cero y el anterior queda dolido")
+	m.mod.consultas.relevo(g2, g1)
+	_check(is_equal_approx(m.mod.consultas.lealtad(slot), enojo) and m.mod.consultas.dolidos() == 2, "si vuelve, vuelve con su enojo (%.1f)" % m.mod.consultas.lealtad(slot))
+	m.mod.consultas.sumar_lealtad(slot, -enojo)
 	var pid := _aliado(m, slot)
 	m.coalicion._recalcular_apoyo()
 	for i in 10:
@@ -123,6 +134,10 @@ func _relevo(datos: Dictionary) -> void:
 	for i in 9:
 		TratoMinistros.aplicar(m, "errores")
 	_check(TratoMinistros.quien(m, "errores") != primero, "tras muchas revisiones le toca a otra cartera")
+	_check(m.mod.consultas.lealtad(m.gabinete.slot_de(primero)) > float(datos["leyes"]["consultas_ministros"]["dolido_bajo"]), "y no queda dolido solo por eso")
+	var viejo := _gob(datos)
+	viejo.estado.partido[ReglasGuardado.MARCA] = ReglasGuardado.GABINETE - 1
+	_check(TratoMinistros.prever(viejo, "bajar", "salud").is_empty(), "una partida empezada antes de esta regla sigue sin ella")
 	m.mod.consultas.sumar_lealtad(slot, -60.0)
 	var txt := LineaTrato.aviso(m, "Hecho.", {"trato": TratoMinistros.prever(m, "bajar", "salud")})
 	_check(txt.length() > 10, "con la lealtad al tope, el aviso cuenta lo del partido (%s)" % txt)

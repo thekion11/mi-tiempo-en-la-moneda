@@ -53,4 +53,4 @@ static func aviso(motor: MotorTurno, hecho: String, r: Dictionary) -> String:
 	var p: Dictionary = r.get("trato", {})
 	if p.is_empty() or (is_zero_approx(float(p["lealtad"])) and is_zero_approx(float(p["partido"]))):
 		return hecho
-	return hecho + " " + Idioma.t("%s lo agradece (%s)." if float(p["lealtad"]) + float(p["partido"]) > 0.0 else "A %s no le gustó (%s).") % [nombre(motor, p), cambio(motor, p)]
+	return hecho + " " + Idioma.t("%s lo agradece (%s)." if float(p["lealtad"]) + float(p["partido"]) > 0.0 else "%s no quedó conforme (%s).") % [nombre(motor, p), cambio(motor, p)]

@@ -7,6 +7,9 @@ extends RefCounted
 const MARCA := "reglas"
 const TRANSPORTE := 22  # 29-dic-2026: el Tribunal Ambiental revisa líneas y dicta su fallo, el tren a Valparaíso abre por tramos y once variantes del Comité suman estaciones
 
+const EXTERIOR := 23  # 29-dic-2026: los acuerdos comerciales se suspenden si la relación cae (SuspensionAcuerdos)
+const GABINETE := 23  # 29-dic-2026: lo que le pides a un ministro mueve su lealtad, y quien asume una cartera no hereda la del anterior
+
 
 static func rige(e: EstadoSimulacion, version: int) -> bool:
 	## ¿Vale en esta partida lo que cambió en esa versión?
