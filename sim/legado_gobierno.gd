@@ -95,6 +95,7 @@ static func al_asumir(m: MotorTurno) -> void:
 	e.extra.erase("legado_activo")
 	if m.economia.tiene("deuda"):
 		e.extra["deuda_al_asumir"] = m.economia.valor("deuda")  # §R15: para el acta del gobierno («la deuda con que lo tomaste»)
+	_fees_heredado(m)
 	if not m.catalogo_leyes.has("legado_gobierno"):
 		return
 	var ant := _anterior(e, m.catalogo_leyes)
@@ -175,3 +176,14 @@ static func ancla_semana(m: MotorTurno) -> float:
 	if lg != 0.0 and m.fx.motivos_activos:
 		m.fx.anotar("aprobacion", String(m.catalogo_leyes["legado_gobierno"]["texto_motivo"]), lg * float(m.catalogo_leyes["dinamica"]["reversion_semanal"]))  # solo salida
 	return lg
+
+
+static func _fees_heredado(m: MotorTurno) -> void:
+	## Anota cuánto FEES sobre el saldo inicial dejó un gobierno anterior (el fondo pasa de un gobierno al siguiente): los logros de ahorro lo descuentan.
+	var e := m.estado
+	var ini := float(m.catalogo_leyes.get("fondo_estabilizacion", {}).get("inicial", 0.0))
+	var extra := maxf(0.0, float((e.extra.get("fees", {}) as Dictionary).get("monto", ini)) - ini)
+	if extra > 0.0:
+		e.extra["fees_heredado"] = extra
+	else:
+		e.extra.erase("fees_heredado")

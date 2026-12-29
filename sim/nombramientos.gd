@@ -370,22 +370,24 @@ func ajuste_remocion(cid: String) -> float:
 
 func cara(institucion: String) -> Dictionary:
 	## Quién encabeza la institución por tu nombramiento, para la ficha: {nombre, id, cargo, perfil} o {} (sigue el elenco fijo).
-	## Contraloría y otros cargos de perfil: un nombre ficticio de quina › nombres_perfil, fijo para ese nombramiento (sin estado nuevo).
+	## Contraloría y otros cargos de perfil: el nombre ficticio que le dio JefaturasNombres al nombrarlo. El cargo va en femenino si es mujer.
 	var _m: MotorTurno = _ref.get_ref()
 	for cid in cfg().get("cargos", _NADA):
 		var j := jefe(String(cid))
 		if not j.is_empty() and String(cfg()["cargos"][cid]["institucion"]) == institucion:
-			return {"nombre": String(j["nombre"]), "id": String(j["id"]), "cargo": String(j["cargo"]), "perfil": String(j["perfil"]),
-				"retrato": candidato(String(j["id"])).get("retrato", _NADA)}
+			var rt: Dictionary = candidato(String(j["id"])).get("retrato", _NADA)
+			return {"nombre": String(j["nombre"]), "id": String(j["id"]), "cargo": JefaturasNombres.cargo(Jefaturas.cargo(_m, String(cid)), bool(rt.get("fem", false))),
+				"perfil": String(j["perfil"]), "retrato": rt}
 	var js: Dictionary = _m.estado.extra.get("jefes", _NADA)
 	for c in _m.catalogo_leyes["instituciones"]["jefaturas"]["cargos"]:
 		var cid := String(c["id"])
-		if String(c["institucion"]) == institucion and js.has(cid) and not bool(c.get("quina", false)):
-			var ns: Array = cfg().get("nombres_perfil", _VACIA)
-			if ns.is_empty():
+		if String(c["institucion"]) == institucion and js.has(cid) and not (bool(c.get("quina", false)) and activo()):  # sin quina, el Fiscal va por perfil
+			var nn := JefaturasNombres.de(_m, cid)
+			if nn.is_empty():
 				return {}
-			var n := String(ns[Huella.fnv32("%d:%s:%d" % [_m.estado.semilla, cid, int(js[cid]["sem"])]) % ns.size()])
-			return {"nombre": n, "id": "nom_" + cid + "_" + n.to_lower().replace(" ", "_"), "cargo": String(c["cargo"]), "perfil": String(js[cid]["perfil"]), "retrato": _NADA}
+			var n := String(nn["nombre"])
+			return {"nombre": n, "id": "nom_" + cid + "_" + n.to_lower().replace(" ", "_"), "cargo": JefaturasNombres.cargo(c, bool(nn["fem"])),
+				"perfil": String(js[cid]["perfil"]), "retrato": {"fem": bool(nn["fem"])}}  # la cara sale del nombre (RostroRasgos), con su presentación
 	return {}
 
 

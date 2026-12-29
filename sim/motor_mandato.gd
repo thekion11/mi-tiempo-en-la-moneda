@@ -108,9 +108,8 @@ func finalizar(motivo: String) -> void:
 	_m.estado.registrar_accion("fin", _m.estado.resultado_final)
 
 
-
 func hitos(maximo: int = 8) -> Array[Dictionary]:
-	## Resumen de sesión: hitos del registro de acciones (solo lectura): [{turno, texto}] en orden cronológico, los más recientes si hay muchos.
+	## Resumen de sesión: hitos del registro de acciones (solo lectura): [{turno, texto, nota}] en orden cronológico, los más recientes si hay muchos.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var res: Array[Dictionary] = []
 	var primera_ley := false
@@ -125,7 +124,7 @@ func hitos(maximo: int = 8) -> Array[Dictionary]:
 					primera_ley = true
 					texto = "Primera ley aprobada en el Congreso."
 			"obra_terminada":
-				texto = "Se inauguró: %s." % String(d["nombre"])
+				texto = "" if FinEpoca.antigua(_m) else "Se inauguró: %s." % String(d["nombre"])  # antes de 1990, sin obras con nombre de hoy
 			"coalicion_ruptura":
 				texto = "Un partido aliado rompió con tu gobierno."
 			"escandalo_ministro":
@@ -133,7 +132,7 @@ func hitos(maximo: int = 8) -> Array[Dictionary]:
 			"meta":
 				texto = "Cumpliste una meta interna."
 		if texto != "":
-			res.append({"turno": int(a["turno"]), "texto": texto})
+			res.append({"turno": int(a["turno"]), "texto": texto, "nota": EleccionFijada.nota(d)})  # nota: §R9b, resultado conservado
 	return res.slice(maxi(0, res.size() - maximo)) if res.size() > maximo else res
 
 
@@ -141,7 +140,7 @@ func sucesion() -> String:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Texto de la sucesión presidencial (solo mandato completo): depende de la aprobación final; umbrales en data/leyes.json «sucesion».
 	## Con la reforma de reelección aprobada no hay sucesión que anunciar: la decide tu campaña de reelección o tu segundo mandato.
-	if _m.estado.etapa != "fin_mandato" or _m.mod.reeleccion.podra_postular():
+	if _m.estado.etapa != "fin_mandato" or _m.mod.reeleccion.podra_postular() or FinEpoca.antigua(_m):  # época antes de 1990: sin sucesión de hoy
 		return ""
 	var c: Dictionary = _m.catalogo_leyes["sucesion"]  # §R22: en la zona reñida el resultado ya no queda abierto (SucesionCarrera)
 	var ap := _m.estado.ind("aprobacion")
@@ -182,7 +181,7 @@ func epilogo() -> Dictionary:
 	return {"id": "", "titulo": "Fin de partida", "texto": ""}
 
 
-func continuar_carrera(con_fecha: bool = true) -> Dictionary:
+func continuar_carrera(con_fecha: bool = true, con_previa: bool = true) -> Dictionary:
 	## Tras un fin de periodo (mandato completo, caída del gobierno o derrota electoral) la carrera sigue: oposición, o campaña de reelección
 	## si la Constitución se reformó durante el gobierno. Se registra para el replay; el llamador inicia el turno (iniciar_turno).
 	var e := (_ref.get_ref() as MotorTurno).estado
@@ -190,7 +189,8 @@ func continuar_carrera(con_fecha: bool = true) -> Dictionary:
 		return {"ok": false, "razon": "periodo_en_curso"}
 	var previa := e.etapa
 	var postula := previa == "fin_mandato" and (_ref.get_ref() as MotorTurno).mod.reeleccion.permite_postular(); (_ref.get_ref() as MotorTurno).mod.reeleccion.al_continuar(previa)  # §R19: racha y tope
-	e.registrar_entrada("continuar", {"fecha": true} if con_fecha else {}); SucesionCarrera.al_continuar(_ref.get_ref(), con_fecha)  # §R22: sucesor y fecha
+	PreviaCiclos.al_continuar(_ref.get_ref(), con_fecha, con_previa)  # entrada «continuar» (27-dic: con «previa», etapa previa corta en cada campaña)
+	SucesionCarrera.al_continuar(_ref.get_ref(), con_fecha)  # §R22: sucesor y fecha
 	ActaLegado.guardar(_ref.get_ref() as MotorTurno)  # §R15: «El Chile que dejaste» (antes de cerrar el periodo: lee el estado final)
 	e.carrera.append(Expresidente.entrada_carrera(e, previa))  # §R21: con lo que sumó o restó la etapa de expresidente, si la jugaste
 	if previa == "derrota_electoral":
@@ -259,12 +259,12 @@ func cerrar_oposicion() -> void:
 		var pr := PrimariasPartido.resolver(_m)
 		if not bool(pr["gana"]):
 			var e := _m.estado
-			e.dias_carrera += e_dias_oposicion()  # continuar_carrera no suma días tras una derrota: los de esta oposición se suman aquí
+			e.dias_carrera += e_dias_oposicion() + PreviaCiclos.semanas_de_la_oposicion(_m) * e.dias_por_turno  # continuar_carrera no suma días tras una derrota: los de esta oposición (y las semanas que iban a la etapa previa) se suman aquí
 			e.ultima_eleccion = {"primarias": true, "umbral": float(pr["umbral"]), "voto_final": float(pr["voto"]), "retador": String(pr["retador"])}
 			e.etapa = "derrota_electoral"
 			e.resultado_final = {"motivo": "derrota_electoral", "primarias": true, "voto_final": float(pr["voto"]), "puntaje": 0}
 			return
-	_abrir_periodo("campana", e_dias_oposicion() + SucesionCarrera.saltar(_m))  # §R22: la campaña parte cuando toca la primera vuelta
+	PreviaCiclos.abrir_campana(_m, e_dias_oposicion(), SucesionCarrera.saltar(_m))  # §R22: la campaña parte cuando toca la primera vuelta (27-dic: con su etapa previa corta antes)
 
 
 func e_dias_oposicion() -> int:
@@ -353,9 +353,9 @@ func mult_gobierno(clave: String) -> float:
 	return float((nivel().get("gobierno", {}) as Dictionary).get(clave, 1.0))
 
 
-func resolver_eleccion() -> Dictionary:
+func resolver_eleccion(fijar: String = "") -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
-	## 1ª vuelta: gana quien supera el umbral; si no, pasa a la 2ª vuelta (semanas_balotaje más de campaña) con el piso configurado.
+	## Vota (1ª vuelta: gana quien supera el umbral; si no, 2ª vuelta tras semanas_balotaje); `fijar` (§R9b, ver EleccionFijada) conserva el de un guardado migrado.
 	var h: Dictionary = _m.catalogo_leyes["hemiciclo"]
 	var umbral := float(h["umbral_victoria_presidencial"]) + float(nivel()["umbral_delta"])
 	if _m.estado.ronda_electoral == 2:  # segunda vuelta: mayoría simple entre dos (revisión 16-dic, C1)
@@ -395,9 +395,10 @@ func resolver_eleccion() -> Dictionary:
 			detalle["congreso"] = cong
 			detalle["fondos_partido"] = _m.mod.partido.cobrar_fondos(cong)  # aporte estatal por voto (§EB)
 	var balotaje := ronda == 1 and not electo and voto_final >= float(h["umbral_pasa_balotaje"])
-	_m.estado.registrar_accion("eleccion_presidencial", {"voto_final": voto_final, "umbral": umbral, "electo": electo,
-			"ronda": ronda, "balotaje": balotaje, "promesas_registradas": _m.estado.promesas_campana.size()})
-	_m.estado.registrar_entrada("eleccion", {})
+	var fj := EleccionFijada.resolver(fijar, ronda, electo, balotaje)  # §R9b: [electo, balotaje, fijada]; sin `fijar`, lo votado
+	electo = bool(fj[0])
+	balotaje = bool(fj[1])
+	EleccionFijada.registrar(_m.estado, fijar, bool(fj[2]), {"voto_final": voto_final, "umbral": umbral, "electo": electo, "ronda": ronda, "balotaje": balotaje, "promesas_registradas": _m.estado.promesas_campana.size()})
 	if balotaje:
 		_m.estado.ronda_electoral = 2
 	elif electo:

@@ -41,6 +41,12 @@ static func t(texto: String) -> String:
 	return String(TranslationServer.translate(texto))
 
 
+static func en_contexto(texto: String, contexto: String) -> String:
+	## Como `t`, pero primero con la traducción de ese contexto (IdiomaDatos.CONTEXTOS); sin ella, la de siempre.
+	var r := String(TranslationServer.translate(texto, StringName(contexto)))
+	return r if r != texto else t(texto)
+
+
 static func ref(texto: String) -> String:
 	## Traduce la «ref» que el estado guarda en español. Si va en minúscula dentro de la frase (el tema «seguridad» del foco de la
 	## semana) y no tiene traducción tal cual, prueba con mayúscula inicial y devuelve la traducción también en minúscula.
@@ -53,3 +59,17 @@ static func ref(texto: String) -> String:
 
 static func indice() -> int:
 	return maxi(0, CODIGOS.find(actual))
+
+
+static func cifras_ingles(texto: String) -> String:
+	## En inglés, cambia el punto de miles y la coma decimal de las cifras de un texto armado en español («1.234,5» -> «1,234.5»); en español, tal cual.
+	## Para textos guardados en el estado, que no pueden cambiar con el idioma (p. ej. la economía de la época).
+	if not ingles():
+		return texto
+	var re := RegEx.create_from_string("(?<=\\d)([.,])(?=\\d)")
+	var out := ""
+	var desde := 0
+	for m in re.search_all(texto):
+		out += texto.substr(desde, m.get_start() - desde) + ("," if m.get_string() == "." else ".")
+		desde = m.get_end()
+	return out + texto.substr(desde)

@@ -215,7 +215,7 @@ func _repetir_ultima() -> void:
 
 func _iniciar_campana(partido: Dictionary, directo: bool = false, semilla_fija: int = -1) -> void:
 	## El gabinete se elige tras ganar (27-nov-2026: «la elección del gabinete es después de las elecciones»).
-	partido = FlujoEscenarios.al_iniciar(partido)  # §FD: el escenario elegido viaja en el partido (guardado, replay y «como la última vez»)
+	CaraJugador.al_empezar(partido); partido = FlujoEscenarios.al_iniciar(partido)  # §FD: el escenario elegido viaja en el partido (guardado, replay y «como la última vez»)
 	for r in [RUTA_RESPALDO, RUTA_GUARDADO, FlujoCarrera.ruta(Ajustes.ranura), FlujoCarrera.ruta(Ajustes.ranura) + ".bak"]: DirAccess.remove_absolute(ProjectSettings.globalize_path(r))  # partida nueva: ni el respaldo ni el guardado de la anterior quedan como respaldo
 	var tmp := RUTA_ULTIMA + ".tmp"; var f := FileAccess.open(tmp, FileAccess.WRITE) if not (partido.has("desafio") or partido.has("historia")) else null  # como el guardado: aparte y se renombra (ni el desafío ni el modo historia son «la última configuración»)
 	if f != null:
@@ -226,7 +226,7 @@ func _iniciar_campana(partido: Dictionary, directo: bool = false, semilla_fija: 
 	var anterior := motor
 	motor = Partida.crear(datos, semilla, partido)
 	Desbloqueos.nueva_partida(semilla); Estadisticas.partida_empezada(motor.estado.partido)  # §DV: entrada gradual de pestañas solo en partidas nuevas; contador anónimo (sin escenario, §FD)
-	UrbanoBase.reiniciar()  # líneas ocultas y líneas del jugador de la partida anterior no pasan a la nueva
+	UrbanoBase.reiniciar(); VozEscrita.olvidar()  # líneas ocultas, líneas del jugador y la cuenta de frases típicas de la partida anterior no pasan a la nueva
 	guardar()
 	if not directo and PantallaDesarrolloPartido.corresponde(motor):  # §EP: «Arma tu partido» antes de la pantalla de juego
 		var p := PantallaDesarrolloPartido.new(); p.motor = motor; p.listo.connect(func() -> void: guardar(); mostrar_dia()); _cambiar(p)
@@ -280,7 +280,7 @@ func continuar_guardado() -> void:
 	motor = Partida.cargar(datos, g, snap, _huella_datos, sha)
 	if not rapida:
 		guardar_instantanea()  # el próximo arranque ya no tendrá que simular el historial
-	UrbanoBase.reiniciar()
+	UrbanoBase.reiniciar(); VozEscrita.olvidar()  # la cuenta de frases típicas y las líneas recientes eran de la partida anterior
 	mostrar_dia()
 	if anterior != null: anterior.cerrar.call_deferred()  # libera los ciclos de referencias de la partida anterior (ya no se usa)
 	if _pantalla is PantallaDia:
