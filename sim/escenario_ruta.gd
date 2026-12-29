@@ -8,7 +8,8 @@ extends RefCounted
 ##   vez, con el costo de siempre (HojaDeRuta.cambiar). Los gobiernos siguientes eligen libres, como en una partida normal.
 ## - Sin el campo, todo igual que antes: HojaDeRuta._nuevo recibe "" y la huella, el oro y el replay no cambian.
 ## - Viaja en partido.escenario: el replay y la instantánea parten igual. Sin azar. En una época (calendario propio o id «ep_») la Hoja de
-##   ruta está apagada y el campo no hace nada; la política lo rechaza junto a «calendario» para no prometer lo que no pasa.
+##   ruta está apagada y el campo no hace nada; la política lo rechaza en una época (con «calendario» o id «ep_», como HojaDeRuta.historico)
+##   para no prometer lo que no pasa.
 ## Seguridad (sin reglas.json): texto y un camino que existe con tipo «camino». tools/validar_escenarios_ruta.py aplica las mismas reglas.
 
 const CAMPO := "camino_ruta"
@@ -32,14 +33,14 @@ static func caminos(cfg: Dictionary) -> Array[String]:
 
 
 static func errores(e: Dictionary, datos: Dictionary, out: Array[String], politica: bool) -> void:
-	## Errores del campo (ver la cabecera: seguridad siempre; con `politica`, además, que no venga junto a «calendario»).
+	## Errores del campo (ver la cabecera: seguridad siempre; con `politica`, además, que no venga en una época).
 	if not e.has(CAMPO):
 		return
 	var validos := caminos((datos.get("leyes", {}) as Dictionary).get("hoja_de_ruta", {}))
 	if not (e[CAMPO] is String) or not validos.has(String(e[CAMPO])):
 		out.append("«camino_ruta» va como uno de los caminos de la Hoja de ruta («%s»)." % "», «".join(validos))
-	elif politica and e.has(EscenarioCalendario.CAMPO):
-		out.append("«camino_ruta» no sirve con «calendario»: en una época la Hoja de ruta está apagada.")
+	elif politica and (e.has(EscenarioCalendario.CAMPO) or String(e.get("id", "")).begins_with(Epoca.PREFIJO)):
+		out.append("«camino_ruta» no sirve en una época (con «calendario» o id «ep_»): la Hoja de ruta está apagada.")
 
 
 static func inicial(m: MotorTurno, cfg: Dictionary) -> String:

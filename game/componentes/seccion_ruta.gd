@@ -184,7 +184,7 @@ static func _camino_elegido(motor: MotorTurno, abrir: Callable, avisar: Callable
 	lc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lc.custom_minimum_size.x = 0.0
 	cerr.add_child(lc)
-	if hr.cambios_restantes() > 0:
+	if hr.cambios_restantes() > 0 and hr.abierta():  # antes de abrir (camino del escenario) no se cambia
 		var b := Tema.boton_secundario("Cambiar de camino", Tema.ORO, 44)
 		b.name = "CambiarCamino"
 		b.pressed.connect(func() -> void: CambioRuta.abrir(b, motor, avisar, al_cambio))

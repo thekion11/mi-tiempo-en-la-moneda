@@ -1,10 +1,11 @@
 """Campo «camino_ruta» de un escenario (sim/escenario_ruta.gd › EscenarioRuta; docs/ESCENARIOS.md › «Camino de la Hoja de ruta»): mismas
 reglas que GDScript, para tools/validar_escenarios.py. "camino_ruta": "<id>", uno de los caminos que se excluyen de la Hoja de ruta
-(leyes.json › hoja_de_ruta.caminos con tipo «camino»), no una rama abierta. Con la política, además, no va junto a «calendario» (en una
-época la Hoja de ruta está apagada)."""
+(leyes.json › hoja_de_ruta.caminos con tipo «camino»), no una rama abierta. Con la política, además, no va en una época, con «calendario» o id
+«ep_» (la Hoja de ruta está apagada, como HojaDeRuta.historico)."""
 
 CAMPO = "camino_ruta"  # = EscenarioRuta.CAMPO
 TIPO = "camino"  # = EscenarioRuta.TIPO
+PREFIJO_EPOCA = "ep_"  # = Epoca.PREFIJO (id de una época importada)
 
 
 def caminos(leyes: dict) -> list:
@@ -19,8 +20,8 @@ def errores(e: dict, leyes: dict, err: list) -> None:
     validos = caminos(leyes)
     if not isinstance(e[CAMPO], str) or e[CAMPO] not in validos:
         err.append("«camino_ruta» va como uno de los caminos de la Hoja de ruta («" + "», «".join(validos) + "»)")
-    elif "calendario" in e:
-        err.append("«camino_ruta» no sirve con «calendario»: en una época la Hoja de ruta está apagada")
+    elif "calendario" in e or (isinstance(e.get("id"), str) and e["id"].startswith(PREFIJO_EPOCA)):
+        err.append("«camino_ruta» no sirve en una época (con «calendario» o id «ep_»): la Hoja de ruta está apagada")
 
 
 def autoprueba(validar, base: dict, args: tuple) -> list:
@@ -29,7 +30,7 @@ def autoprueba(validar, base: dict, args: tuple) -> list:
     validos = caminos(leyes)
     ramas = [c for c, v in leyes["hoja_de_ruta"]["caminos"].items() if v.get("tipo") != TIPO]
     malos = [{CAMPO: "nada"}, {CAMPO: 3}, {CAMPO: None}, {CAMPO: ["estado"]}, {CAMPO: ""}, {CAMPO: ramas[0]},
-             {CAMPO: validos[0], "calendario": {"inicio_mandato": "1990-03-11"}}]
+             {CAMPO: validos[0], "calendario": {"inicio_mandato": "1990-03-11"}}, {CAMPO: validos[0], "id": PREFIJO_EPOCA + "prueba"}]
     buenos = [{CAMPO: c} for c in validos]
     fallos = []
     if len(validos) != 4:

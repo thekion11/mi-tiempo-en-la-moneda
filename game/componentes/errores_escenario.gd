@@ -100,7 +100,7 @@ const PLANTILLAS: Array[String] = [
 	"%s: «al_elegir» es una lista de {evento, opcion} con un evento del escenario que trae esa opción.",
 	# Semana del 29-dic, ítem 69: camino inicial de la Hoja de ruta (EscenarioRuta)
 	"«camino_ruta» va como uno de los caminos de la Hoja de ruta («%s»).",
-	"«camino_ruta» no sirve con «calendario»: en una época la Hoja de ruta está apagada.",
+	"«camino_ruta» no sirve en una época (con «calendario» o id «ep_»): la Hoja de ruta está apagada.",
 ]
 ## Trozos que sim/ pone dentro de una plantilla: motivo de un texto (Escenario._texto_ok), campo de la raíz, cámara y quién falla.
 const PIEZAS: Array[String] = ["debe ser texto", "no puede quedar vacío", "tiene más de %d caracteres", "no puede llevar «%s»",

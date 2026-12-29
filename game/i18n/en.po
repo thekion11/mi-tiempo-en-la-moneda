@@ -16155,8 +16155,8 @@ msgstr "«finales» allows up to %d."
 msgid "«camino_ruta» va como uno de los caminos de la Hoja de ruta («%s»)."
 msgstr "«camino_ruta» must be one of the Roadmap paths («%s»)."
 
-msgid "«camino_ruta» no sirve con «calendario»: en una época la Hoja de ruta está apagada."
-msgstr "«camino_ruta» does not work with «calendario»: the Roadmap is off in a historical era."
+msgid "«camino_ruta» no sirve en una época (con «calendario» o id «ep_»): la Hoja de ruta está apagada."
+msgstr "«camino_ruta» does not work in a historical era (with «calendario» or an «ep_» id): the Roadmap is off."
 
 msgid "%s: falta el id o está repetido."
 msgstr "%s: the id is missing or repeated."
