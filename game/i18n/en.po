@@ -6359,7 +6359,6 @@ msgstr "To start it"
 msgid "Cumplido."
 msgstr "Met."
 
-
 msgid " o "
 msgstr " or "
 
@@ -6572,7 +6571,6 @@ msgstr "Far from your party: each finished step costs %s cohesion."
 
 msgid "Llegan a tu mazo: %s"
 msgstr "Into your deck: %s"
-
 
 msgid "Los cuatro se excluyen: al empezar el primer paso de uno, los otros se cierran. Ninguno es el correcto."
 msgstr "The four exclude each other: when you start the first step of one, the others close. None of them is the right one."
@@ -20815,8 +20813,6 @@ msgstr "Summoned to the floor"
 msgid "Camino a La Moneda"
 msgstr "On the way to La Moneda"
 
-
-
 msgid "Tus equipos ya ejecutan todas las obras que pueden: ningún ministro abre otra hasta que termine alguna. Juégala tú mismo o espera."
 msgstr "Your teams are already running every public work they can: no minister will start another until one finishes. Play it yourself or wait."
 
@@ -21055,41 +21051,11 @@ msgstr "The first section is running: %s still to open."
 msgid "estación"
 msgstr "station"
 
-msgid "Cada cuánto pasa en hora punta"
-msgstr "How often it runs at rush hour"
-
 msgid "Ya no gobiernas: la línea sigue con lo que dejaste."
 msgstr "You no longer govern: the line keeps running as you left it."
 
-msgid "Aplicar el cambio"
-msgstr "Apply the change"
-
-msgid "Horario nocturno: sí"
-msgstr "Night service: yes"
-
-msgid "Horario nocturno: no"
-msgstr "Night service: no"
-
-msgid "Para pasar %s hacen falta %s y tienes %d. Pídelos en «Más capacidad»."
-msgstr "To run %s you need %s and you have %d. Order them under “More capacity”."
-
-msgid "Hoy pasa %s."
-msgstr "Today it runs %s."
-
-msgid "Con este cambio: %s viajes al día y %s de ocupación en hora punta."
-msgstr "With this change: %s trips a day and %s full at rush hour."
-
 msgid "Cambiaste algo hace poco: podrás volver a hacerlo en %s."
 msgstr "You changed something recently: you can do it again in %s."
-
-msgid "Más capacidad"
-msgstr "More capacity"
-
-msgid "Un pedido suma %s, cuesta %s de caja y demora %s en llegar."
-msgstr "An order adds %s, costs %s of treasury and takes %s to arrive."
-
-msgid "Pedir %s"
-msgstr "Order %s"
 
 msgid "Pedido hecho: %s para %s."
 msgstr "Order placed: %s for %s."
@@ -21138,9 +21104,6 @@ msgstr "Still on order: %s. They arrive if you govern again."
 
 msgid "En el resto del recorrido, hasta Valparaíso, suben %s."
 msgstr "On the rest of the route, to Valparaíso, %s board."
-
-msgid "Ya tiene todos los que le sirven, incluso para la frecuencia más seguida."
-msgstr "It already has all it can use, even at the highest frequency."
 
 msgid "No alcanza la caja: tienes %s."
 msgstr "Not enough treasury: you have %s."
@@ -21450,3 +21413,189 @@ msgstr "Stopped: a setback awaits your answer"
 
 msgid "Contando la espera, la obra se detiene %s."
 msgstr "Counting the wait, the works stop for %s."
+
+msgid "Voy con todo el espacio para mi mochila."
+msgstr "I have all the room in the world for my backpack."
+
+msgid "Saludé al subir y me respondió el eco."
+msgstr "I said hello and got an echo back."
+
+msgid "Hay tanto espacio que me cambié tres veces de asiento."
+msgstr "There's so much room I changed seats three times."
+
+msgid "Hoy me senté. En la casa no me creen."
+msgstr "I got a seat today. Nobody at home believes me."
+
+msgid "Leí tres páginas sin que nadie me empujara el codo."
+msgstr "I read three pages without anyone nudging my elbow."
+
+msgid "Llegué con la ropa sin una arruga. Milagro."
+msgstr "I arrived without a crease in my clothes. A miracle."
+
+msgid "Voy de pie, pero respiro. Se agradece."
+msgstr "I'm standing, but I can breathe. Much appreciated."
+
+msgid "Quedaba un espacio y lo ocupó mi bolso."
+msgstr "There was one spot left and my bag took it."
+
+msgid "Si alguien estornuda, se mueve el pasillo entero."
+msgstr "If someone sneezes, the whole aisle moves."
+
+msgid "Ya sé qué almorzó quien va a mi lado."
+msgstr "I now know what the person next to me had for lunch."
+
+msgid "Me bajé una estación después: antes no pude."
+msgstr "I got off one stop late: I couldn't before."
+
+msgid "Creo que mi mochila se bajó antes que yo."
+msgstr "I think my backpack got off before I did."
+
+msgid "Pasaron tres y no cupe en ninguno."
+msgstr "Three went by and I didn't fit in any."
+
+msgid "Hice la fila para llegar a la fila."
+msgstr "I stood in line to get to the line."
+
+msgid "Voy a pedir almuerzo aquí, esto va para largo."
+msgstr "I'll order lunch here, this will take a while."
+
+msgid "Salí del turno a la una y tuve cómo volver."
+msgstr "I finished my shift at one and had a way home."
+
+msgid "A esta hora sobra espacio y nadie se queja."
+msgstr "There's room to spare at this hour and nobody complains."
+
+msgid "Se acabó correr para alcanzar el último."
+msgstr "No more running to catch the last one."
+
+msgid "Todavía no abre, pero ya pasé a mirar."
+msgstr "It isn't open yet, but I came to have a look."
+
+msgid "%s · en obras"
+msgstr "%s · under construction"
+
+msgid "%s · suben %s al día · %s"
+msgstr "%s · %s board a day · %s"
+
+msgid "Que pase menos seguido"
+msgstr "Run less often"
+
+msgid "Que pase más seguido"
+msgstr "Run more often"
+
+msgid "En hora punta"
+msgstr "At rush hour"
+
+msgid "De noche, abierta"
+msgstr "Open at night"
+
+msgid "De noche, cerrada"
+msgstr "Closed at night"
+
+msgid "Toca para cerrarla"
+msgstr "Tap to close it"
+
+msgid "Toca para abrirla"
+msgstr "Tap to open it"
+
+msgid "Llegan en %s"
+msgstr "They arrive in %s"
+
+msgid "Flota completa"
+msgstr "Full fleet"
+
+msgid "Ya tiene todos los que le sirven"
+msgstr "It has all it can use"
+
+msgid "Ver los números"
+msgstr "See the numbers"
+
+msgid "Guardar los números"
+msgstr "Hide the numbers"
+
+msgid "Toca una carta para probarla y mira cómo cambia la línea. Nada pasa hasta que la juegues."
+msgstr "Tap a card to try it and watch the line change. Nothing happens until you play it."
+
+msgid "Tienes %s y hacen falta %s. Compra más con la tercera carta."
+msgstr "You have %s and need %s. Buy more with the third card."
+
+msgid "%s y abrir de noche"
+msgstr "%s and open at night"
+
+msgid "%s y cerrar de noche"
+msgstr "%s and close at night"
+
+msgid "Que pase %s"
+msgstr "Run %s"
+
+msgid "Que abra de noche"
+msgstr "Open at night"
+
+msgid "Que cierre de noche"
+msgstr "Close at night"
+
+msgid "Así va hoy"
+msgstr "This is how it runs today"
+
+msgid "%s viajes al día"
+msgstr "%s trips a day"
+
+msgid "Ocupación: %s a %s"
+msgstr "Occupancy: %s to %s"
+
+msgid "Aprobación regional: cerca de %s por semana"
+msgstr "Regional approval: about %s a week"
+
+msgid "Aprobación: igual"
+msgstr "Approval: no change"
+
+msgid "Caja: %s al año"
+msgstr "Treasury: %s a year"
+
+msgid "Caja: casi igual"
+msgstr "Treasury: almost no change"
+
+msgid "Caja: −%s"
+msgstr "Treasury: −%s"
+
+msgid "Comprar %s"
+msgstr "Buy %s"
+
+msgid "Ya vienen en camino"
+msgstr "Already on the way"
+
+msgid "Podrá pasar %s"
+msgstr "It will be able to run %s"
+
+msgid "Con este pedido todavía no alcanza para pasar más seguido: hará falta otro."
+msgstr "This order isn't enough to run more often yet: you'll need another one."
+
+msgid "En obras"
+msgstr "Under construction"
+
+msgid "%s de caja"
+msgstr "%s of treasury"
+
+msgid "Ya pasa lo más seguido que puede."
+msgstr "It already runs as often as it can."
+
+msgid "Hora punta: %s"
+msgstr "Rush hour: %s"
+
+msgid "Hacen falta %s. Ya vienen %s: llegan en %s."
+msgstr "You need %s. %s more are coming: they arrive in %s."
+
+msgid "Servirán cuando abra el resto de la línea."
+msgstr "They'll be useful when the rest of the line opens."
+
+msgid "Elegida"
+msgstr "Selected"
+
+msgid "Ya puedes pasar %s con los que tienes."
+msgstr "You can already run %s with the ones you have."
+
+msgid "Reserva: %d a %d"
+msgstr "Spare: %d to %d"
+
+msgid "Con más de reserva, un día difícil te pilla con qué responder."
+msgstr "With more spares, a hard day finds you ready."

@@ -43,7 +43,7 @@ func _correr() -> void:
 		ver.pressed.emit()
 		await _guardar("linea")
 		var pl := red.find_child("PanelLinea", true, false)
-		((pl.find_child("Frecuencias", true, false) as Control).get_child(1) as Button).pressed.emit()
+		(pl.find_child("Menos", true, false) as Button).pressed.emit()
 		var sc: ScrollContainer = pl.find_children("*", "ScrollContainer", true, false)[0]
 		await process_frame
 		sc.scroll_vertical = 9999
