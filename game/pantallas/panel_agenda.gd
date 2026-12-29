@@ -6,6 +6,7 @@ extends RefCounted
 ## ministro del área y el Corrector como alternativas tocables (nunca un «no» seco).
 
 const POR_PAGINA := 8
+const OFRECE_RETIRAR := 0.6  # bajo esta probabilidad la tarjeta ofrece retirar el proyecto
 const ETAPAS := [["primer_tramite", "1.er trámite"], ["segundo_tramite", "2.º trámite"], ["comision_mixta", "Mixta"], ["tc", "TC"], ["promulgacion", "Ley"]]
 static var _recien := ""  # proyecto recién presentado: llega a la agenda destacado
 static var _etapa_vista := {}  # carta_id -> etapa la última vez que se mostró: si avanzó, la etapa nueva late
@@ -34,7 +35,7 @@ static func texto_contador(ea: Dictionary) -> String:
 	return Idioma.t("Agenda del gobierno · %d de %d en trámite") % [int(ea["en_tramite"]), int(ea["maximo"])]
 
 
-static func tramite(motor: MotorTurno) -> VBoxContainer:
+static func tramite(motor: MotorTurno, al_cambio: Callable = Callable()) -> VBoxContainer:
 	## Proyectos del gobierno en trámite: etapa, cámara, semanas restantes, probabilidad estimada y si va delegado.
 	var col := FilasUI.col(6)
 	var ea := motor.agenda.estado_agenda()
@@ -61,6 +62,9 @@ static func tramite(motor: MotorTurno) -> VBoxContainer:
 		fila.add_child(barra)
 		fila.add_child(Tema.etiqueta_corta(Idioma.t("aprobación %s") % Tema.pct(prob * 100.0), 11, Tema.TEXTO, false, 600))
 		v.add_child(fila)
+		var retirar := PanelRetiro.boton(motor, String(p["carta_id"]), al_cambio) if prob < OFRECE_RETIRAR else null  # n.º 35; los demás se retiran desde «Tabla y comisiones»
+		if retirar != null:
+			v.add_child(retirar)
 		var t := FilasUI.tarjeta(v, Tema.PANEL, Tema.ORO if nuevo else Color(0, 0, 0, 0))
 		col.add_child(t)
 		if nuevo and Movimiento.activo():  # el proyecto llega a la agenda: entra y late

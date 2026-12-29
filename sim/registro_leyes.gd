@@ -6,7 +6,7 @@ extends RefCounted
 ## en la cámara de origen) y las presidencias ficticias de cada cámara. Todo es solo lectura.
 
 const RAZONES := {"origen": "rechazado en general en la cámara de origen (Art. 68: un año de espera)", "revisora": "rechazado en la cámara revisora",
-		"comision_mixta": "rechazado tras la comisión mixta", "tc": "lo derribó el Tribunal Constitucional", "plebiscito": "lo rechazó la ciudadanía en un plebiscito", "": "rechazado en el Congreso"}
+		"comision_mixta": "rechazado tras la comisión mixta", "tc": "lo derribó el Tribunal Constitucional", "plebiscito": "lo rechazó la ciudadanía en un plebiscito", "retirada": "lo retiraste antes de que se votara", "": "rechazado en el Congreso"}
 const ETAPA_RAZON := {"primer_tramite": "origen", "segundo_tramite": "revisora", "comision_mixta": "comision_mixta", "tc": "tc", "plebiscito": "plebiscito"}
 
 
@@ -44,13 +44,14 @@ static func caidas(motor: MotorTurno) -> Array[Dictionary]:
 	## en que cayó (agenda) o la que anota MotorCartas al votar un proyecto de la mano; `semanas_espera` es lo que falta para volver a presentarlo.
 	var res: Array[Dictionary] = []
 	for a in motor.estado.registro_acciones:
-		if String(a["tipo"]) != "votacion" or bool(a["detalle"].get("aprobada", true)):
-			continue
 		var d: Dictionary = a["detalle"]
+		var retirada := String(a["tipo"]) == "ley_retirada" or (String(a["tipo"]) == "tabla" and String(d.get("accion", "")) == "retirar")
+		if not retirada and (String(a["tipo"]) != "votacion" or bool(d.get("aprobada", true))):
+			continue
 		var cid := String(d.get("carta", ""))
 		if not es_ley(motor, cid):
 			continue
-		var razon := String(d.get("razon", ETAPA_RAZON.get(String(d.get("etapa", "")), "")))
+		var razon := "retirada" if retirada else String(d.get("razon", ETAPA_RAZON.get(String(d.get("etapa", "")), "")))
 		for previa in res:  # la espera vale para la última caída de cada proyecto
 			if String(previa["carta_id"]) == cid:
 				previa["semanas_espera"] = 0
