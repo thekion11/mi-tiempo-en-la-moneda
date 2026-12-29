@@ -18,6 +18,7 @@ static func armar(o: Node, estaciones: Array) -> MultiMesh:
 	var lod: float = o.get("_lod")
 	var total: float = maxf((o.get("_largos") as Array)[-1], 0.001)
 	var tr: Array[Transform3D] = []
+	var otras: Array = o.get("otras_lineas")
 	for e in estaciones:
 		var largo := LARGO * lod * (0.6 if bool(e.get("comb", false)) else 1.0)
 		var h := 0.5 * largo / total  # medio andén en fracción del recorrido
@@ -40,7 +41,13 @@ static func armar(o: Node, estaciones: Array) -> MultiMesh:
 		for k in [-1.0, 1.0]:
 			tr.append(Transform3D(base.scaled_local(Vector3(ANCHO * lod, ALTO * lod, maxf(l, 0.01))), p + lado * k + Vector3(0, ALTO * lod * 0.5, 0)))
 		var acceso := Vector3(ACCESO.x, ACCESO.y, ACCESO.z) * lod  # sexto repaso: sin volumen, la estación no se leía; un acceso con altura
-		tr.append(Transform3D(base.scaled_local(acceso), p + lado * 1.6 + lado.normalized() * acceso.x * 0.5 + Vector3(0, acceso.y * 0.5, 0)))
+		var lados: Array[Vector3] = []
+		for k in [1.0, -1.0]:
+			lados.append(p + lado * 1.6 * k + lado.normalized() * k * acceso.x * 0.5)
+		var holgura := [_libre(lados[0], otras), _libre(lados[1], otras)]  # del lado sin otra línea (octavo repaso: pisaba la L4A y la L5)
+		var donde: Vector3 = lados[0] if holgura[0] >= holgura[1] else lados[1]
+		var cabe := maxf(holgura[0], holgura[1]) > acceso.x + float(o.get("ANCHO_EXISTENTE")) * lod
+		tr.append(Transform3D(base.scaled_local(acceso if cabe else Vector3.ONE * 0.0001), donde + Vector3(0, acceso.y * 0.5, 0)))
 	var grosor: RecorridoGrosor = o.get("grosor")
 	var color := Color(o.get("color_linea")).lerp(Tema.CREMA, 0.5)  # más claro que la vía: se distingue de ella
 	var nodo: MultiMeshInstance3D = o.call("_multi", tr, grosor.material(color, false), Array([], TYPE_COLOR, "", null), false)
@@ -58,3 +65,11 @@ static func poner(mm: MultiMesh, k: int, visible: bool) -> void:
 	for j in [3 * k, 3 * k + 1, 3 * k + 2]:
 		if j < mm.instance_count and j < tr.size():
 			mm.set_instance_transform(j, tr[j] if visible else Transform3D(Basis.from_scale(Vector3.ONE * 0.0001), (tr[j] as Transform3D).origin))
+
+
+static func _libre(p: Vector3, otras: Array) -> float:
+	## Distancia en planta de p a la otra línea más cercana (puntos cada ~30 m).
+	var d := INF
+	for q: Vector3 in otras:
+		d = minf(d, Vector2(q.x - p.x, q.z - p.z).length())
+	return d

@@ -3,6 +3,7 @@ class_name RecorridoMarcha
 ## momento en cada andén, antes del aro, sin taparlo.
 
 const PARADA := 0.16  # parte de cada tramo que el tren pasa detenido en el andén
+const PARADA_FIN := 0.45  # en el último tramo (octavo repaso: en la terminal no se lo veía detenido)
 const POR_ESTACION_S := 1.9  # segundos de cámara por tramo entre estaciones
 const MIN_S := 10.0  # una línea de dos estaciones no se ve en menos
 const MAX_S := 37.0  # el largo del video de referencia
@@ -37,7 +38,8 @@ static func cabeza(u: float, p: Array[float]) -> float:
 		var peso := 0.5 / float(n) + 0.5 * (p[i + 1] - p[i]) / total  # mitad igual para cada tramo, mitad según su largo
 		if v <= peso or i == n - 1:
 			var local := clampf(v / maxf(peso, 0.000001), 0.0, 1.0)
-			return lerpf(p[i], p[i + 1], smoothstep(0.0, 1.0, local / (1.0 - PARADA)))
+			var espera := PARADA_FIN if i == n - 1 else PARADA  # en la terminal espera más: el tren se ve detenido antes de subir
+			return lerpf(p[i], p[i + 1], smoothstep(0.0, 1.0, local / (1.0 - espera)))
 		v -= peso
 	return p[-1]
 
