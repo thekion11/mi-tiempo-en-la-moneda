@@ -24,7 +24,7 @@ func _init() -> void:
 func _guardar(nombre: String) -> void:
 	for i in range(4):
 		await process_frame
-	await create_timer(Movimiento.ENFASIS + 1.2).timeout
+	await create_timer(Movimiento.ENFASIS + 1.2 + CinematicaLegado.DURACION_COMPLETA + 1.0).timeout  # revisor: esperar la cinemática del legado (9,5 s)
 	root.get_texture().get_image().save_png("%s/%s_%s.png" % [_dir, nombre, _sufijo])
 	print("captura ", nombre)
 

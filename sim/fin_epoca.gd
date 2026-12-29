@@ -6,7 +6,8 @@ extends RefCounted
 ## - Antes de `leyes.json › desenlaces › epoca_hoy_desde` (1990: desde Aylwin rigen el art. 25 de 1980 reformado, la segunda vuelta, la
 ##   Fiscalía Nacional de 1999 y el Senado de hoy) la pantalla no habla del Chile de hoy: sin nota del art. 25 ni sucesión presidencial,
 ##   sin «romper con tu sector» (ni su costo de cohesión, SucesionCarrera.rompe), sin los destinos del elenco de hoy («Qué fue de ellos») ni
-##   obras, líneas de Metro o empresas con nombre de hoy en el relato.
+##   obras, líneas de Metro o empresas con nombre de hoy en el relato; tampoco «Líneas de Metro que creaste» ni aliados y enemigos de hoy
+##   en «El Chile que dejaste» (repaso del 29-dic).
 ## - Un final histórico (golpe, guerra civil, renuncia) termina la partida: solo su texto con la fuente, «La historia real» y «Volver al
 ##   inicio»; nada de oposición, expresidente ni «tu próxima campaña».
 ## Se decide por el id del escenario (prefijo de Epoca) y el calendario de la partida, sin leer data/epocas: el replay da lo mismo sin los

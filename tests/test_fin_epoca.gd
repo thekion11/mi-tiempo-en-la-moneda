@@ -262,7 +262,70 @@ func _allende_1976(datos: Dictionary) -> void:
 	_fin(hoy, 55.0)
 	_check(" ".join(hoy.mandato.epilogo()["parrafos"]).contains("Línea de prueba"), "hoy: el relato sigue nombrando tu línea de Metro")
 	hoy.cerrar()
+	var pant: String = await _pantalla(datos, m, "1970", false)  # repaso del 29-dic (20 partidas): la lista de la pantalla tampoco
+	_check(not pant.contains("Líneas de Metro que creaste") and not pant.contains("Ver tus líneas"), "1970: la pantalla final no lista «Líneas de Metro que creaste»")
 	m.cerrar()
+
+
+func _texto_pantalla(datos: Dictionary, m: MotorTurno) -> String:
+	## Todo el texto de la pantalla final, sin revisar el botón ni el Chile de hoy (para las partidas de hoy).
+	var pf := PantallaFin.new()
+	pf.motor = m
+	pf.datos = datos
+	root.add_child(pf)
+	await _cuadros(2)
+	var tx := PackedStringArray()
+	_textos(pf, tx)
+	pf.queue_free()
+	await _cuadros(1)
+	return "\n".join(tx)
+
+
+func _sin_promesas(datos: Dictionary) -> void:
+	## Repaso del 29-dic (20 partidas): «Un presidente querido» decía «aunque no todas tus promesas llegaron a puerto» y «El mandato del
+	## estadista», «Cumpliste 0 de 0 promesas», en gobiernos de época sin campaña (1970 y 2010). Hoy, con promesas, no cambia.
+	for gob in ["gob_allende_1970", "gob_presidencia_2010"]:
+		var m := _motor(datos, gob)
+		m.estado.promesas_campana.clear()
+		_fin(m, 70.0)
+		var r := Desenlaces.resumen(m)
+		for id in ["popular", "estadista"]:
+			var ap: String = RelatoDesenlace.parrafos(m, id, r)[0]
+			_check(not ap.contains("promesa") and not ap.contains("{"), "%s, «%s» sin promesas: la apertura no habla de promesas (%s)" % [gob, id, ap])
+		Idioma.aplicar("en")
+		var en: String = RelatoDesenlace.parrafos(m, "popular", r)[0]
+		Idioma.aplicar("es")
+		_check(not en.contains("promise") and en.begins_with("You finished"), "%s en inglés: «A beloved president» sin promesas (%s)" % [gob, en])
+		m.cerrar()
+	var hoy := AyudaV2.gobierno(datos, 13)
+	for i in range(3):
+		hoy.estado.promesas_campana.append({"carta_id": "p%d" % i, "titulo": "p%d" % i, "cumplida": i < 2})
+	_fin(hoy, 70.0)
+	var rh := Desenlaces.resumen(hoy)
+	_check(RelatoDesenlace.parrafos(hoy, "popular", rh)[0].ends_with("aunque no todas tus promesas llegaron a puerto."), "hoy: «Un presidente querido» sigue igual")
+	_check(RelatoDesenlace.parrafos(hoy, "estadista", rh)[0].begins_with("Cumpliste 2 de 3 promesas"), "hoy: «El mandato del estadista» sigue igual")
+	hoy.estado.lineas_jugador.append({"id": "L7", "nombre": "Línea de prueba", "estado": "operativa", "nombres_estaciones": []})
+	var pant: String = await _texto_pantalla(datos, hoy)
+	_check(pant.contains("Líneas de Metro que creaste"), "hoy: la pantalla final sigue listando tus líneas de Metro")
+	var acta := ActaLegado.armar(hoy)
+	acta["aliados"] = [{"id": "medios", "nombre": "Medios de comunicación", "relacion": 90.0}]
+	acta["enemigos"] = [{"id": "contraloria", "nombre": "Contraloría", "relacion": 5.0}]
+	var lin := "\n".join(TarjetaLegado.lineas_acta(acta, hoy))
+	_check(lin.contains("Aliados: Medios de comunicación") and lin.contains("Enemigos: Contraloría"), "hoy: «El Chile que dejaste» lista aliados y enemigos (%s)" % lin)
+	Idioma.aplicar("en")
+	var lin_en := "\n".join(TarjetaLegado.lineas_acta(acta, hoy))
+	Idioma.aplicar("es")
+	_check(not lin_en.contains("Medios de comunicación") and not lin_en.contains("Contraloría"), "en inglés, los actores de «El Chile que dejaste» van traducidos (%s)" % lin_en)
+	hoy.cerrar()
+	for gob in ["gob_balmaceda_1886", "gob_ibanez_1927", "gob_allende_1970"]:
+		var m := _motor(datos, gob)
+		_fin(m, 70.0)
+		var a := ActaLegado.armar(m)
+		a["aliados"] = acta["aliados"]
+		a["enemigos"] = acta["enemigos"]
+		var la := "\n".join(TarjetaLegado.lineas_acta(a, m))
+		_check(not la.contains("Aliados") and not la.contains("Enemigos") and not la.contains("Medios"), "%s: «El Chile que dejaste» no nombra actores de hoy (%s)" % [gob, la])
+		m.cerrar()
 
 
 func _sobreviviente(datos: Dictionary) -> void:
@@ -301,7 +364,8 @@ func _correr() -> void:
 	await _golpe_1973(datos)
 	_reeleccion(datos)
 	_renuncia(datos)
-	_allende_1976(datos)
+	await _allende_1976(datos)
+	await _sin_promesas(datos)
 	_sobreviviente(datos)
 	_distribucion(datos)
 	if fallos > 0:

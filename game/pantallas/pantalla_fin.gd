@@ -230,7 +230,7 @@ func _ready() -> void:
 			lista.add_child(Tema.etiqueta("· " + t, 12, Tema.TEXTO))
 		if leyes.size() > 8:
 			lista.add_child(Tema.etiqueta(tr("y %d más.") % (leyes.size() - 8), 11, Tema.TEXTO_SUAVE))
-	if not est.lineas_jugador.is_empty():
+	if not est.lineas_jugador.is_empty() and not FinEpoca.antigua(motor):  # antes de 1990 el relato tampoco nombra el Metro (repaso del 29-dic)
 		lista.add_child(FilasUI.titulo("Líneas de Metro que creaste"))
 		for ln in est.lineas_jugador:
 			var v2 := FilasUI.col(1)

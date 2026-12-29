@@ -64,9 +64,10 @@ static func lineas_acta(acta: Dictionary, motor: MotorTurno = null) -> Array[Str
 	if float(acta["deuda_fin"]) >= 0.0:
 		res.append(Idioma.t("Deuda: la tomaste en %s %% del PIB y la dejas en %s %%") % [Tema.dec(float(acta["deuda_inicio"])) if float(acta["deuda_inicio"]) >= 0.0 else "—", Tema.dec(float(acta["deuda_fin"]))])
 	res.append(Idioma.t("%s aprobadas · %s vigentes") % [Tema.cuantos((acta["leyes"] as Array).size(), Idioma.t("ley"), Idioma.t("leyes")), Tema.cuantos((acta["reformas"] as Array).size(), Idioma.t("reforma"), Idioma.t("reformas"))])
-	if not (acta["aliados"] as Array).is_empty():
+	var actores := motor == null or not FinEpoca.antigua(motor)  # antes de 1990 los actores son los de hoy, como «Tu relación con los actores»
+	if actores and not (acta["aliados"] as Array).is_empty():
 		res.append(Idioma.t("Aliados: %s") % ", ".join(_nombres(acta["aliados"])))
-	if not (acta["enemigos"] as Array).is_empty():
+	if actores and not (acta["enemigos"] as Array).is_empty():
 		res.append(Idioma.t("Enemigos: %s") % ", ".join(_nombres(acta["enemigos"])))
 	if acta.has("ruta"):  # §HR: el camino que elegiste y hasta dónde llegaste
 		res.append(_linea_ruta(acta["ruta"], motor))

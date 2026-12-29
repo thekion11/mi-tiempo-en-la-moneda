@@ -64,6 +64,7 @@
     "estadista": {
       "titulo": "El mandato del estadista",
       "apertura": "Cumpliste {promesas_cumplidas} de {promesas} promesas, dejaste obras a la vista y cerraste con {aprobacion} %. Te recuerdan como alguien que gobernó de verdad.",
+      "apertura_sin_promesas": "Dejaste obras a la vista, {leyes} leyes aprobadas y cerraste con {aprobacion} %. Te recuerdan como alguien que gobernó de verdad.",
       "pista": "Cumplir casi todo, inaugurar obras y terminar con aprobación alta."
     },
     "reformista": {
@@ -99,6 +100,7 @@
     "popular": {
       "titulo": "Un presidente querido",
       "apertura": "Terminaste con {aprobacion} % y el cariño de la gente, aunque no todas tus promesas llegaron a puerto.",
+      "apertura_sin_promesas": "Terminaste con {aprobacion} % y el cariño de la gente: en la calle te saludaban como a alguien de la familia.",
       "pista": "Terminar con aprobación alta."
     },
     "regional": {

@@ -137,7 +137,9 @@ static func parrafos(m: MotorTurno, id: String, r: Dictionary) -> Array[String]:
 	var tx := _tx()
 	var v := valores(m, r)
 	var motivo := String(r["motivo"])
-	var res: Array[String] = [String(tx["finales"][id]["apertura"]).format(v)]
+	var fin: Dictionary = tx["finales"][id]
+	var sin_prom := bool(r.get("epoca", false)) and int(r["promesas"]) == 0 and fin.has("apertura_sin_promesas")  # repaso del 29-dic: sin campaña
+	var res: Array[String] = [String(fin["apertura_sin_promesas" if sin_prom else "apertura"]).format(v)]
 	var h: Dictionary = tx["hechos"]
 	var hechos: Array[String] = []
 	if motivo == "derrota_electoral":

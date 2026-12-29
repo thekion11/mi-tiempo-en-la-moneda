@@ -21119,3 +21119,139 @@ msgstr "No campaign promises (base legacy)"
 
 msgid "sin promesas"
 msgstr "no promises"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Medios de comunicación"
+msgstr "The media"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Contraloría"
+msgstr "Comptroller's Office"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Fiscalía"
+msgstr "Public Prosecutor's Office"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Tribunal Constitucional"
+msgstr "Constitutional Court"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Comisión de Educación"
+msgstr "Education committee"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Comisión de Hacienda"
+msgstr "Finance committee"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Comisión de Obras Públicas"
+msgstr "Public Works committee"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Comisión de Salud"
+msgstr "Health committee"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Comisión de Seguridad"
+msgstr "Security committee"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Agricultura"
+msgstr "Ministry: Agriculture"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Ambiente"
+msgstr "Ministry: Environment"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Bienes"
+msgstr "Ministry: National Assets"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Ciencia"
+msgstr "Ministry: Science"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Cultura"
+msgstr "Ministry: Culture"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Defensa"
+msgstr "Ministry: Defense"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Deporte"
+msgstr "Ministry: Sport"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Economía"
+msgstr "Ministry: Economy"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Educación"
+msgstr "Ministry: Education"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Energía"
+msgstr "Ministry: Energy"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Exteriores"
+msgstr "Ministry: Foreign Affairs"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Hacienda"
+msgstr "Ministry: Finance"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Interior"
+msgstr "Ministry: Interior"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Justicia"
+msgstr "Ministry: Justice"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Minería"
+msgstr "Ministry: Mining"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Mujer"
+msgstr "Ministry: Women"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Obras"
+msgstr "Ministry: Public Works"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Salud"
+msgstr "Ministry: Health"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Segegob"
+msgstr "Ministry: Segegob"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Segpres"
+msgstr "Ministry: Segpres"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Seguridad"
+msgstr "Ministry: Security"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Social"
+msgstr "Ministry: Social Development"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Trabajo"
+msgstr "Ministry: Labor"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Transportes"
+msgstr "Ministry: Transport"
+
+#: game/componentes/tarjeta_legado.gd
+msgid "Ministerio: Vivienda"
+msgstr "Ministry: Housing"
