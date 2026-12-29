@@ -121,7 +121,7 @@ func _sucesion(datos: Dictionary) -> void:
 	_check(m.mandato.sucesion() != "", "sin reforma, el fin de mandato anuncia la sucesión")
 	m.estado.cartas_ejecutadas["reforma_reeleccion"] = true
 	_check(m.mandato.sucesion() == "", "con la reforma de reelección no hay sucesión anunciada (%s)" % m.mandato.sucesion())
-	_check(String(m.mandato.epilogo()["id"]) in ["reelegido", "reeleccion_fallida"], "el epílogo habla de la reelección")
+	_check(String((m.mandato.epilogo()["reeleccion"] as Dictionary).get("id", "")) in ["reelegido", "reeleccion_fallida"], "el epílogo habla de la reelección (línea aparte, repaso 29-dic)")
 
 
 func _init() -> void:
