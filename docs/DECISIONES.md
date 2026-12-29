@@ -2961,6 +2961,7 @@ Revisión, primera mejora de la tercera evaluación (`evaluacion-juego-3.md`; du
 - **Modo historia** (sus cinco escenarios son de normal): sin caídas; objetivos cumplidos 109 → 103 de 184 (8 semillas, bot experto).
 - **Fichas de los siete escenarios de muestra**, vueltas a medir (`medidas.json`, bot humano, 3 semillas): «Coalición de siete» y «Sin el centro» pasan de fácil a normal; los demás no cambian de nivel. Las de las épocas no se tocan.
 - **Partidas ya empezadas:** siguen con las reglas de entonces (guardado versión 26, `data/antes/25.json`).
+- **`test_elenco_ampliado`** juega 16 partidas en vez de 12, con el mismo tope (10 % de personajes sin aparecer): con las reglas nuevas cambió el sorteo y 4 de 37 no salían en 12. Medido en 48 partidas por lado: agendas 580 → 565 en las mismas semanas y todos los personajes aparecen.
 - **Segundo revisor:** halló que las épocas recibían un choque más de hoy, que el texto del nivel no valía en la partida de un año y dos pruebas que suponían normal sin reglas. Corregido.
 
 ## Difícil calibrado (24-dic-2026)
