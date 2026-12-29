@@ -218,7 +218,7 @@ func _mano(m: MotorTurno, p: PanelDiaRed, id: String) -> void:
 		var usa := int(x["reserva"])
 		_check(f.has(Idioma.t("Falta reserva")) == (usa > int(x["libres"])) and f.has(Idioma.t("Usa %d de reserva") % usa) == (usa > 0 and usa <= int(x["libres"])), "%s/%d dice la reserva que pide (%s)" % [id, k, f])
 		_check((c._arte.modulate == Color.WHITE) == bool(x["puede"]), "%s/%d se ve apagada solo si no se puede" % [id, k])
-		_check((motivo.ends_with("_noche") or motivo.begins_with("noche_")) == (id == "concierto_noche"), "%s/%d es de día o de noche" % [id, k])
+		_check((motivo.ends_with("_noche") or motivo.begins_with("noche_")) == (id.begins_with("concierto") and motivo != "boleta"), "%s/%d es de día o de noche" % [id, k])
 		_check(dice.contains(Idioma.t("Riesgo %s") % Tema.pct_frac(float(x["prob_mal"]))) == (float(x["prob_mal"]) > 0.0), "%s/%d dice su riesgo (%s)" % [id, k, dice])
 		_check(dice.contains(Idioma.t("Hoy no se puede")) != bool(x["puede"]), "%s/%d dice si se puede (%s)" % [id, k, dice])
 		c._boton.pressed.emit()
