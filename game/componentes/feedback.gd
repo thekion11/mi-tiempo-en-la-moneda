@@ -7,14 +7,16 @@ static var _ultimo: Dictionary = {}  # nombre -> ms del último disparo (evita e
 const ANTIRREBOTE_MS := 120  # dos disparos del mismo sonido más juntos que esto suenan como uno solo
 const SONIDOS := ["toque", "jugar", "exito", "alerta", "evento", "decision", "turno", "error", "pluma", "mazo",
 	"ley_aprobada", "ley_rechazada", "fanfarria", "multitud", "crisis", "logro",
-	"panel", "carta", "encuesta", "pagina", "camara", "urna", "monedas"]  # pluma y mazo: ítems 206 y 207; ley_*: ítem 50; fanfarria: 54;
-	# multitud: 69; crisis (inicio de una crisis) y logro: Fondo Audiovisual, punto 5; panel a monedas: §R11 (acciones frecuentes sin sonido propio)
+	"panel", "carta", "encuesta", "pagina", "camara", "urna", "monedas", "campanilla", "tren", "bus"]  # pluma y mazo: ítems 206 y 207; ley_*: ítem 50; fanfarria: 54;
+	# multitud: 69; crisis (inicio de una crisis) y logro: Fondo Audiovisual, punto 5; panel a monedas: §R11 (acciones frecuentes sin sonido propio);
+	# campanilla, tren y bus: inauguraciones (ítem 50 de la semana del 29-dic)
 ## §R11: mezcla. Todos los .wav salen al mismo pico (-2 dBFS), pero no suenan igual de fuerte: los cortos y frecuentes (toque, panel,
 ## carta) van más bajos para no cansar y los largos y llenos (multitud, fanfarria, crisis) algo más bajos que el resto para no tapar la
 ## música ni las voces. Sin entrada: VOLUMEN_EFECTO dB.
 const VOLUMEN_EFECTO := -6.0
 const VOLUMENES := {"toque": -11.0, "panel": -13.0, "carta": -11.0, "encuesta": -9.0, "pagina": -9.0, "camara": -8.0, "monedas": -9.0,
-	"decision": -7.0, "multitud": -9.0, "fanfarria": -7.0, "crisis": -7.0, "urna": -6.0}
+	"decision": -7.0, "multitud": -9.0, "fanfarria": -7.0, "crisis": -7.0, "urna": -6.0,
+	"campanilla": -8.0, "tren": -8.0, "bus": -8.0}
 static var _ultimo_cualquiera := -1000  # ms del último sonido de cualquier tipo (el toque genérico de botón no se encima a otro)
 const TOQUE_LIBRE_MS := 60  # el toque genérico solo suena si en este lapso no sonó nada (el botón ya tenía su propio sonido)
 
