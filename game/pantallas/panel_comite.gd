@@ -74,7 +74,7 @@ static func _propuesta(col: VBoxContainer, motor: MotorTurno, pid: String, al_ap
 		dos.add_child(der)
 		col.add_child(dos)
 	var mapa := ComiteMapa.new()
-	mapa.trazar = func(ids: Array) -> Array: return motor.mod.lineas.trazado_comite(pid, "M", ids)
+	mapa.trazar = func(ids: Array) -> Array: return motor.mod.lineas.trazado_comite(pid, String(estado["v"]["id"]), ids)
 	mapa.semilla = hash(pid) % 1000
 	var pila := Control.new()
 	pila.custom_minimum_size = Vector2(0, 430 if ancho else 270)
@@ -188,7 +188,7 @@ static func _activar_edicion(mapa: ComiteMapa, edicion: VBoxContainer, detalle: 
 	fila.add_child(menos)
 	edicion.add_child(fila)
 	var actualizar := func() -> void:
-		var custom := {"base": String(base["id"]), "estaciones": mapa.estaciones.duplicate(), "ritmo": snappedf(ctrl["ritmo"], 0.05), "cobertura": snappedf(ctrl["cobertura"], 0.05)}
+		var custom := {"base": String(base["id"]), "estaciones": mapa.estaciones.duplicate(), "ritmo": snappedf(ctrl["ritmo"], 0.05), "cobertura": snappedf(ctrl["cobertura"], 0.05), "red_real": true}
 		estado["custom"] = custom
 		if motor.grafo.estaciones_validas(custom["estaciones"]):
 			var vm := motor.grafo.variante_modificada(base, custom["estaciones"], custom["ritmo"], custom["cobertura"])

@@ -28,6 +28,7 @@ func _init() -> void:
 	_libres()
 	_reales()
 	_comite()
+	_antiguas()
 	_check(FichaLinea.de(_m, "P99").is_empty() and FichaLinea.de(_m, "").is_empty(), "una línea que no existe no tiene ficha")
 	if _fallos == 0:
 		print("FICHA LINEA OK")
@@ -124,6 +125,34 @@ func _comite() -> void:
 				recta += _m.mod.lineas.mapa().metros(_m.grafo.pos[v["estaciones"][i - 1]], _m.grafo.pos[v["estaciones"][i]]) / 1000.0
 			_check(float(f["largo_km"]) <= recta * 1.3, "%s: %.1f km para %.1f en línea recta" % [quien, f["largo_km"], recta])
 			_check(_iguales(_m.mod.lineas.trazado_comite(p["id"], v["id"], v["estaciones"]), v["trazado"]), "%s: al editarla sin cambios queda igual" % quien)
+
+
+func _antiguas() -> void:
+	## Partidas guardadas antes de que las variantes combinaran con la red: los nombres siguen en su estación, un trazado propio cuesta lo que
+	## costaba, y el tipo de línea es el de la variante que se modificó.
+	for p in _m.catalogo_propuestas.values():
+		for v in p["variantes"]:
+			var quien := "%s %s" % [p["id"], v["id"]]
+			var antes: Array = v.get("estaciones_antes", v["estaciones"])
+			LineasJugador.registrar(_m, p, p["id"], v, v["id"], {}, {"linea": "", "estaciones": antes}, "P90")
+			var ln: Dictionary = _m.estado.lineas_jugador.pop_back()
+			var lejos := 0.0
+			for id in antes:
+				var i := (ln["nombres_estaciones"] as Array).find(id)
+				_check(i >= 0, "%s: no se pierde el nombre de %s" % [quien, id])
+				if i >= 0:
+					lejos = maxf(lejos, _m.mod.lineas.mapa().metros(_m.grafo.pos[id], _m.grafo.pos[v["estaciones"][i]]))
+			_check(lejos < 1700.0, "%s: cada nombre queda en su estación o en la que se corrió (%.0f m)" % [quien, lejos])
+			var vieja := _m.grafo.variante_modificada(LineasJugador.base_de(v, {"base": v["id"]}), antes, 0.0, 0.0)
+			var nueva := _m.grafo.variante_modificada(LineasJugador.base_de(v, {"base": v["id"], "red_real": true}), v["estaciones"], 0.0, 0.0)
+			for x in [vieja, nueva]:
+				_check(absf(float(x["costo_musd"]) - float(v["costo_musd"])) <= 10.0 and absf(float(x["plazo_anios"]) - float(v["plazo_anios"])) < 0.11, "%s: sin mover nada, cuesta y demora lo mismo" % quien)
+			LineasJugador.registrar(_m, p, p["id"], nueva, "M", {"base": v["id"], "estaciones": v["estaciones"]}, {}, "P91")
+			var propia: Dictionary = _m.estado.lineas_jugador.back()
+			var f := FichaLinea.de(_m, "P91")
+			_m.estado.lineas_jugador.pop_back()
+			_check(String(f["modo"]) == _m.mod.lineas.modo_comite(p["id"], v["id"]), "%s: modificada sigue siendo del mismo tipo (%s)" % [quien, f["modo"]])
+			_check(_iguales(propia["trazado"], v["trazado"]), "%s: modificada sin mover nada, el mismo recorrido" % quien)
 
 
 func _iguales(a: Array, b: Array) -> bool:

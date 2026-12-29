@@ -21547,7 +21547,7 @@ msgid "Va bajo tierra: casi no bota casas y pasa por debajo de los cerros. Es el
 msgstr "It runs underground: it knocks down almost no homes and passes under the hills. The most expensive and the slowest to build."
 
 msgid "El mismo tren, pero en altura. Cuesta casi la mitad y pide casas por donde pasa."
-msgstr "The same train, but elevated. It costs almost half and takes homes along its way."
+msgstr "The same train, but elevated. About half the cost, but it takes homes along its way."
 
 msgid "Va por la calle, dobla cerrado y para seguido. Es barato y lento."
 msgstr "It runs on the street, turns tightly and stops often. Cheap and slow."
@@ -21932,3 +21932,12 @@ msgstr "COST"
 
 msgid "ABRE"
 msgstr "OPENS"
+
+msgid "ampliada desde %s"
+msgstr "extended since %s"
+
+msgid "%s: abre su ampliación, con %s más"
+msgstr "%s: its extension opens, with %s more"
+
+msgid "Todavía no se puede presentar: abajo dice por qué. Mueve o agrega una estación."
+msgstr "It can't be presented yet: see why below. Move or add a station."

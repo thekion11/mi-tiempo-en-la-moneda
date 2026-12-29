@@ -35,6 +35,8 @@ func _init() -> void:
 					"; ".join(hecho) if not hecho.is_empty() else "solo el recorrido", _pct(a, a0, "costo"), Tema.dec_signo(float(a["plazo"]) - float(a0["plazo"]), 1), _pct(a, a0, "viajes")])
 			for x in a["pierde"]:
 				print("    sin combinar con ", x["l"], " en ", x["n"], " (el recorrido pasa a ", roundi(x["m"]), " m)")
+			if est != antes and not v.has("estaciones_antes"):
+				v["estaciones_antes"] = antes  # las partidas guardadas con esas estaciones las necesitan (LineasJugador)
 			v["estaciones"] = est
 			v["trazado"] = _m.mod.lineas.trazado_comite(String(p["id"]), String(v["id"]), est)
 	if "escribir" in OS.get_cmdline_user_args():

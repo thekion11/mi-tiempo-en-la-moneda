@@ -122,7 +122,16 @@ func _entera(m: MotorTurno, modo: String) -> void:
 	_check(p.fase == "carta" and p.guia == null, "con la carta final el tutorial termina")
 	_check(not GuiaLinea.toca(), "y no vuelve a salir")
 	_check(por_que(p) == "", "la línea se puede aprobar (%s)" % por_que(p))
-	p.queue_free()
+	Movimiento.forzado = 1  # con el timbre cayendo, «Atrás» no deja la aprobación a medias
+	var avisos := [0]
+	p.aprobada.connect(func(_r: Dictionary) -> void: avisos[0] += 1)
+	p._aprobar()
+	await _cuadros(3)
+	p._atras()
+	_check(p._hoja != null, "«Atrás» espera al timbre")
+	await create_timer(2.2).timeout
+	_check(avisos[0] == 1 and not is_instance_valid(p), "aprobada una vez y de vuelta al juego")
+	Movimiento.forzado = 0
 	await _cuadros()
 
 
@@ -136,6 +145,8 @@ func _saltada(m: MotorTurno) -> void:
 	_check(p.guia == null, "vista una vez, no sale sola")
 	(p.find_child("Mapa_ayuda", true, false) as Button).pressed.emit()
 	await _paso(p, "tipo")
+	var suya := AnalisisLinea.puntos_de(m.mod.lineas.linea("P1")["estaciones"])[0]
+	_check(p.l.mapa().metros(p.guia._puntos[0], suya) > 1000.0, "con la primera línea hecha, propone otro lugar")
 	(p.find_child("SaltarGuia", true, false) as Button).pressed.emit()
 	await _cuadros()
 	_check(p.guia == null, "«Saltar» la cierra")
@@ -143,5 +154,13 @@ func _saltada(m: MotorTurno) -> void:
 	await _cuadros()
 	Tutorial.reiniciar()
 	_check(GuiaLinea.toca(), "«Repetir tutorial» la trae de vuelta")
+	m.estado.lineas_jugador[0]["estado"] = "operativa"
+	p = await _abrir(m)
+	p.mesa.mano.elegir("ampliar")
+	p._seguir()
+	await _cuadros()
+	_check(p.guia == null and GuiaLinea.toca(), "si parte ampliando, la guía queda para otra vez")
+	p.queue_free()
+	await _cuadros()
 	Tutorial.marcar_visto()
 	_check(not GuiaLinea.toca(), "saltar todas las ayudas también la salta")

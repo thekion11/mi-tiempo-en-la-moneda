@@ -9,6 +9,7 @@ var p: PantallaLinea
 var cara := "carta"  # carta · reverso · nombres
 var _detalle: Control  # el análisis completo
 var _carta: Control
+var timbrada := false  # ya está aprobada: falta que caiga el timbre, y «Atrás» no la interrumpe
 var _timbre := 0.0  # 0 a 1: qué tan puesto está el timbre
 
 
@@ -111,6 +112,7 @@ func _girar(a: String) -> void:
 
 func timbrar(al_terminar: Callable) -> void:
 	## La obra quedó aprobada: el timbre cae sobre la carta y, un momento después, se vuelve al juego.
+	timbrada = true
 	for b in find_children("*", "Button", true, false):
 		(b as Button).disabled = true
 	if not Movimiento.intenso() or _carta == null:

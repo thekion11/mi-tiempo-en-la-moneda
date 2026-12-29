@@ -1531,6 +1531,7 @@
 ## `LineasJugador` (`sim/lineas_jugador.gd`)
 
 - `static registrar(_m: MotorTurno, prop: Dictionary, prop_id: String, variante: Dictionary, variante_id: String, custom: Dictionary, nombres: Dictionary, id_linea: String) -> void` — La línea aprobada (variante A/B/C o trazado propio) queda en el estado como línea del jugador: se dibuja en el mapa
+- `static base_de(variante: Dictionary, custom: Dictionary) -> Dictionary` — La variante contra la que se mide un trazado propio. En las partidas de antes del 29-dic-2026, con las estaciones que tenía entonces
 - `static limpiar_nombre(texto: String, maximo: int) -> String` — Nombre elegido por el jugador: sin saltos ni caracteres de control, espacios colapsados y con largo máximo.
 - `static nombres_limpios(nombres: Dictionary) -> Dictionary` — Nombres de la línea y sus estaciones, limpios y con largo máximo.
 

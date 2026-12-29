@@ -128,7 +128,7 @@ func nombre_linea() -> String:
 	## El nombre que se ve en la carta: el que escribió el jugador, el de la línea que amplía o el que tocaría.
 	if linea != "":
 		return tr("Ampliación de %s") % TextosLinea.propia(l.linea(linea))
-	return nombre if nombre != "" else tr("Línea P%d") % (motor.estado.lineas_jugador.size() + 1)
+	return nombre.strip_edges() if nombre.strip_edges() != "" else tr("Línea P%d") % (motor.estado.lineas_jugador.size() + 1)
 
 
 func _al_cambiar() -> void:
@@ -420,7 +420,7 @@ func volver() -> bool:
 
 
 func _atras() -> void:
-	if _hoja != null and _hoja.cerrar_detalle():
+	if _hoja != null and (_hoja.timbrada or _hoja.cerrar_detalle()):
 		return
 	match fase:
 		"carta":

@@ -42,7 +42,7 @@ func mapa() -> AnalisisLinea:
 # ---------------------------------------------------------------- líneas del jugador
 func modo_de(ln: Dictionary) -> String:
 	## Modo de una línea del jugador: el elegido en las libres, el de su variante en las del Comité («» si no es de Gran Santiago).
-	return String(ln["modo"]) if ln.has("modo") else String(cfg().get("modo_de_propuesta", _NADA).get(String(ln["prop"]), _NADA).get(String(ln["variante"]), ""))
+	return String(ln["modo"]) if ln.has("modo") else String(cfg().get("modo_de_propuesta", _NADA).get(String(ln["prop"]), _NADA).get(String(ln.get("base", ln["variante"])), ""))
 
 
 func modo_comite(prop: String, variante: String) -> String:
@@ -358,6 +358,7 @@ func _aplicar(p: Dictionary, a: Dictionary, nombres: Dictionary) -> Dictionary:
 	var extra := {"propuesta": prop, "variante": "A", "linea": id, "cuenta": minf(1.0, float(a["costo"]) / float(c["obras"]["cuenta_musd"]))}
 	if amplia:
 		extra["ampliacion"] = true
+		extra["desde"] = p["desde"]
 		extra["estaciones"] = (ln["ampliaciones"][0]["nombres_estaciones"] as Array).duplicate()
 	_m.obras.iniciar(e, String(c["textos"]["ampliacion"] if amplia else mo["obra"]).format({"linea": ln["nombre"]}), dias, String(c["region"]), "", [{"ind": "aprobacion", "delta": a["aprobacion"]}], extra)
 	e.registrar_accion("linea_libre", {"linea": id, "modo": p["modo"], "km": a["km"], "costo": a["costo"], "ampliacion": amplia})

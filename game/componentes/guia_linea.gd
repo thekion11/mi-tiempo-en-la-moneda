@@ -8,6 +8,7 @@ const CLAVE := "guia_lineas"
 const PASOS := {"tipo": 1, "punto_0": 2, "punto_1": 2, "punto_2": 2, "corrige": 3, "mejora": 4, "presenta": 5, "decide": 6}
 const TOTAL := 6
 const ANCHO := 420.0
+const CERCA := 900.0  # metros: ahí ya hay una línea tuya
 
 signal cerrada
 
@@ -33,13 +34,27 @@ static func crear(pantalla: PantallaLinea) -> GuiaLinea:
 	var g := GuiaLinea.new()
 	g.name = "GuiaLinea"
 	g.p = pantalla
-	g._puntos = AnalisisLinea.puntos_de(pantalla.l.cfg()["guia"]["puntos"])
+	g._puntos = _lugar(pantalla.l)
 	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	g.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	if Disposicion.activa():
+	if pantalla._ancha:
 		g.offset_right = -MesaObra.ANCHO
 	g._armar()
 	return g
+
+
+static func _lugar(l: LineasLibres) -> PackedVector2Array:
+	## Las tres estaciones que se proponen: el primer lugar donde el jugador todavía no tiene una línea.
+	var res := PackedVector2Array()
+	for lugar in l.cfg()["guia"]["lugares"]:
+		res = AnalisisLinea.puntos_de(lugar)
+		var libre := true
+		for ln in l.propias():
+			for q in AnalisisLinea.puntos_de(ln["estaciones"]):
+				libre = libre and l.mapa().metros(q, res[0]) > CERCA and l.mapa().metros(q, res[1]) > CERCA
+		if libre:
+			break
+	return res
 
 
 static func alternar(pantalla: PantallaLinea) -> void:
@@ -110,7 +125,7 @@ func _armar() -> void:
 	var saltar := Tema.boton(tr("Saltar"), Color(Tema.CREMA, 0.0), Tema.TINTA, 12, 44)
 	saltar.name = "SaltarGuia"
 	saltar.focus_mode = Control.FOCUS_NONE
-	saltar.pressed.connect(cerrar)
+	saltar.pressed.connect(cerrar.bind(true))
 	_sigue = Tema.boton(tr("Sigue"), Tema.ORO, Tema.TINTA, 12, 44)
 	_sigue.name = "SigueGuia"
 	_sigue.focus_mode = Control.FOCUS_NONE
@@ -142,9 +157,10 @@ func seguir() -> void:
 	revisar()
 
 
-func cerrar() -> void:
-	## Terminó o la saltaron: no vuelve a salir sola.
-	Tutorial.marcar_visto(CLAVE)
+func cerrar(vista: bool = true) -> void:
+	## Terminó o la saltaron: no vuelve a salir sola. Con `vista` en false (se fue a ampliar otra línea), queda para la próxima.
+	if vista:
+		Tutorial.marcar_visto(CLAVE)
 	hide()
 	queue_free()
 	cerrada.emit()
@@ -181,13 +197,14 @@ func destino() -> Vector2:
 func revisar() -> void:
 	var toca_ := cual()
 	if toca_ == "":
-		cerrar()
+		cerrar(p.fase == "carta")
 		return
 	if toca_ == paso or (toca_ == "presenta" and not _mejoro and p.is_processing()):
 		return  # todavía busca consejos: mejor esperar que saltarse ese paso
 	paso = toca_
 	queue_redraw()
-	if paso == "punto_0":
+	var q := destino()
+	if paso == "punto_0" or (q != Vector2.INF and not p.mapa._libre().grow(-20.0).has_point(p.mapa._px(q))):
 		p.mapa.encuadrar(_puntos)
 	_cuenta.text = tr("PASO %d DE %d") % [int(PASOS[paso]), TOTAL]
 	_texto.text = _dice()
@@ -213,7 +230,7 @@ func _dice() -> String:
 		"mejora":
 			return tr("El número es la nota, de 1 a 7. Toca una carta de consejo y juégala para subirla.")
 		"presenta":
-			return tr("Cuando te guste, preséntala. Hasta ahora no has gastado nada.")
+			return tr("Cuando te guste, preséntala. Hasta ahora no has gastado nada.") if p.mesa.boton.disabled == false else tr("Todavía no se puede presentar: abajo dice por qué. Mueve o agrega una estación.")
 	return tr("Unas decisiones se pagan hoy y otras más adelante. Al final, da vuelta la carta: dice de dónde sale la nota.")
 
 
@@ -221,7 +238,7 @@ func _acomodar() -> void:
 	var ancho := minf(ANCHO, size.x - 16.0)
 	_fila.offset_left = 8.0
 	_fila.offset_right = 8.0 + ancho
-	_fila.offset_bottom = -8.0 - (0.0 if Disposicion.activa() else p.mesa.size.y)
+	_fila.offset_bottom = -8.0 - (0.0 if p._ancha else p.mesa.size.y)
 	_fila.offset_top = _fila.offset_bottom
 
 
@@ -230,6 +247,8 @@ func _process(_delta: float) -> void:
 	if is_queued_for_deletion():
 		return
 	_acomodar()
+	if paso == "presenta":  # el botón puede apagarse al corregir
+		_texto.text = _dice()
 	if paso.begins_with("punto_") or paso == "corrige":
 		queue_redraw()
 

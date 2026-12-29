@@ -380,7 +380,7 @@ func aprobar_propuesta(prop_id: String, variante_id: String, region_id: String =
 		custom["cobertura"] = snappedf(float(custom.get("cobertura", 0.0)), 0.0001)
 		if not _m.grafo.listo() or not _m.grafo.estaciones_validas(custom.get("estaciones", [])):
 			return {"ok": false, "razon": "trazado_invalido"}
-		variante = _m.grafo.variante_modificada(variante, custom["estaciones"], float(custom.get("ritmo", 0.0)), float(custom.get("cobertura", 0.0)))
+		variante = _m.grafo.variante_modificada(LineasJugador.base_de(variante, custom), custom["estaciones"], float(custom.get("ritmo", 0.0)), float(custom.get("cobertura", 0.0)))
 		variante_id = "M"
 	nombres = LineasJugador.nombres_limpios(nombres)
 	var id_linea := "P%d" % (_m.estado.lineas_jugador.size() + 1)
