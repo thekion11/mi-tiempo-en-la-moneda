@@ -135,6 +135,8 @@ static func km(ln: Dictionary, hasta: int = -1) -> float:
 	## Kilómetros de la línea (o hasta su estación número `hasta`), de estación a estación. No se mide el trazado guardado: en algunas
 	## propuestas entra y sale de una estación por la misma calle y lo contaba dos veces.
 	var t: Array = ln["estaciones"]
+	if ln.has("km") and (hasta < 0 or hasta >= t.size() - 1):  # una trazada a mano ya midió su recorrido por las calles
+		return float(ln["km"])
 	var m := 0.0
 	for i in range(1, t.size() if hasta < 0 else mini(t.size(), hasta + 1)):
 		var d := Vector2(float(t[i][0]) - float(t[i - 1][0]), float(t[i][1]) - float(t[i - 1][1]))

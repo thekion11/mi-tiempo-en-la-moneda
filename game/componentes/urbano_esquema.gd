@@ -80,6 +80,7 @@ static func preparar(tam: Vector2, margen: Vector2, propias: Array) -> Dictionar
 			for q in am["estaciones"]:
 				pts3.append(a_px.call(Vector2(float(q[0]), float(q[1]))))
 			lineas.append(_linea(String(ln["id"]), UrbanoBase.color_propia(ln), pts3, [""] + (am["nombres_estaciones"] as Array), [], false))
+			lineas[-1]["ampliacion"] = true  # lleva el id de su línea: lo que va por id (la carga de cada estación) no es de este tramo
 	var rio := PackedVector2Array()
 	for pl in d["rio"]:
 		var rp := PackedVector2Array()

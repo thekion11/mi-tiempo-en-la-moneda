@@ -155,7 +155,7 @@ func _momentos(id: String) -> Array:
 	return res
 
 
-func _donde(_m: MotorTurno, ln: Dictionary) -> Array:
+func por_donde(_m: MotorTurno, ln: Dictionary) -> Array:
 	## Por dónde va la obra: subterranea, superficie o elevada (una mixta tiene dos).
 	var vr := String(_m.mod.metro.estado(String(ln["id"])).get("vr", ln["variante"]))
 	return cfg()["donde"].get(String(ln["prop"]), _NADA).get(vr, ["superficie"])
@@ -166,7 +166,7 @@ func _llega(_m: MotorTurno, s: Dictionary, ob: Dictionary, lin: String, av: floa
 	var ln := _linea(_m, lin)
 	if ln.is_empty() or (ln["estaciones"] as Array).is_empty():
 		return false
-	var donde := _donde(_m, ln)
+	var donde := por_donde(_m, ln)
 	var expro := 0
 	for v in _m.catalogo_propuestas.get(String(ln["prop"]), _NADA).get("variantes", []):
 		if String(v["id"]) == String(_m.mod.metro.estado(lin).get("vr", ln["variante"])):

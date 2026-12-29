@@ -671,6 +671,7 @@
 
 - `static lista(l: LineasLibres) -> Array` — Las decisiones que puede pedir una línea al presentarla, como están en data/lineas_libres.json.
 - `static opcion(l: LineasLibres, dec: Dictionary, id: String) -> Dictionary` — La opción elegida para esa decisión; la primera si no se eligió o no existe.
+- `static cupo(l: LineasLibres, dec: Dictionary) -> float` — Cuánta gente cabe en cada vehículo con lo elegido, frente a lo normal (1).
 - `static limpias(l: LineasLibres, dec: Variant, modo: String) -> Dictionary` — Solo las elecciones que existen, sirven a ese tipo de línea y cambian algo (la primera opción no se guarda).
 - `static que_tocan(l: LineasLibres, a: Dictionary, cuantas_lleva: int) -> Array` — Las decisiones que pide este trazado, en orden: [{…la decisión, opciones: las que sirven, datos: para el texto}]. Primero las que nacen del
 - `static aplicar(l: LineasLibres, a: Dictionary, dec: Dictionary) -> void` — Cambia el análisis con lo elegido. `a` ya trae costo, plazo y rechazo de base.
@@ -1128,9 +1129,11 @@
 - `elegido(lin: String, i: int) -> Dictionary` — Lo elegido para esa estación: {m: id del mural, c: id del comercio, a: id del acceso}; sin la clave, lo de siempre.
 - `de_estacion(lin: String, i: int) -> Dictionary` — Todo lo que se ve en esa estación: {i, nombre, abierta, mural, comercio, acceso (ids; "" si no tiene), marca: id del imprevisto que dejó
 - `de_linea(lin: String) -> Array[Dictionary]` — de_estacion() de cada estación de la línea, en orden.
+- `indices(lin: String) -> Array[int]` — Números de sus estaciones, de una punta a la otra, con las de una ampliación en obras: siguen después de la última o, si crece por el
+- `abierta(lin: String, i: int) -> bool` — ¿Ya funciona esa estación?
 - `opcion(parte: String, id: String) -> Dictionary` — La ficha de esa opción (mural «barrio», comercio «cafe»…); {} si no existe.
 - `aporta(lin: String) -> Dictionary` — Lo que suman las estaciones abiertas a la semana de esa línea: {atrae: parte de viajes de más, ingreso, ap}. Lo lee RedMetro.
-- `static correr(e: EstadoSimulacion, lin: String, suma: int) -> void` — Se agregaron `suma` estaciones antes de la primera: lo elegido en cada una sigue en la suya, y las nuevas no se celebran porque nacen sin nada.
+- `static correr(e: EstadoSimulacion, lin: String, suma: int) -> void` — Se agregaron `suma` estaciones antes de la primera: lo elegido en cada una sigue en la suya.
 - `amanecer() -> void` — Cada semana de gobierno: la región celebra las estaciones con identidad que acaban de abrir.
 - `al_anio(lin: String, parte: String, id: String) -> Dictionary` — Lo que deja esa opción en un año si toda la línea la tiene y ya funciona completa: {caja, ap: aprobación en la región, sin rendimiento}.
 - `pierde_al_anio(lin: String, i: int, parte: String, id: String) -> Dictionary` — Lo que deja de ganar la línea en un año, ya completa, si en esa estación cambias lo que hay por `id`: {caja, ap, atrae: parte de los viajes} (0 si no se pierde).
@@ -1455,6 +1458,7 @@
 - `amanecer() -> void` — Cada semana de gobierno: se celebra lo que conservaron las estaciones que abren, el equipo resuelve lo que no respondiste y, si toca, llega un
 - `static correr(e: EstadoSimulacion, lin: String, suma: int) -> void` — Se agregaron `suma` estaciones antes de la primera: cada imprevisto sigue en la suya (los de la ampliación venían contados hacia atrás).
 - `static nombre_estacion(ln: Dictionary, i: int) -> String` — Nombre de esa estación, también si es de una ampliación en obras: sigue después de la última o, si crece por el inicio, va en negativo.
+- `por_donde(_m: MotorTurno, ln: Dictionary) -> Array` — Por dónde va la obra: subterranea, superficie o elevada (una mixta tiene dos).
 - `static region_barrio(_m: MotorTurno, prop: String) -> String` — La región del barrio que opina: las estaciones del tren a Valparaíso que se ven están en Santiago.
 - `prever(k: int) -> Dictionary` — Lo que implica la opción `k`: {puede, razon, caja (puntos, negativo = gasto), semanas (que se detiene), prob_mal (0 a 1; -1 si no hay azar),
 - `decidir(k: int) -> Dictionary` — Tu respuesta al imprevisto abierto: {ok, bien, texto, ap, caja, semanas, marca: lo que conserva la estación, sin traducir, o ""} o {ok: false, razon}.
@@ -2821,7 +2825,7 @@
 
 - `cfg() -> Dictionary` — data/red_metro.json, dentro de leyes ({} si no existe: el módulo queda apagado).
 - `modo(prop: String) -> Dictionary` — Cómo funciona esa propuesta (capacidad, velocidad, frecuencias); {} si no lleva pasajeros en el juego.
-- `de_linea(id: String) -> Dictionary` — Lo mismo para una línea tuya: con lo que cambia la variante elegida (el «Bus rápido» del tren a Valparaíso lleva buses, no trenes).
+- `de_linea(id: String) -> Dictionary` — Lo mismo para una línea tuya: con lo que cambia la variante elegida (el «Bus rápido» del tren a Valparaíso lleva buses, no trenes) y, en
 - `estado(id: String) -> Dictionary` — Estado de la línea (solo lectura); {} si no tiene.
 - `funciona(id: String) -> bool` — ¿Ya lleva pasajeros?
 - `al_aprobar(ln: Dictionary, variante: Dictionary) -> void` — La línea recién aprobada: guarda la población que atenderá y su largo.
@@ -2831,7 +2835,7 @@
 - `usar_reserva(id: String, n: int, semanas: int) -> void` — Se usaron `n` vehículos de reserva: pasan a revisión esas semanas (se suman a los que ya estaban).
 - `corriendo(id: String, idx: int, parte: float) -> int` — Vehículos en la calle para pasar cada `minutos[idx]`, sin la reserva.
 - `tamano(id: String) -> float` — Tamaño (0 a 1) que tendrá la línea completa y madura, con su frecuencia de hoy: con eso se multiplican la caja y la aprobación de sus estaciones.
-- `apertura(id: String) -> int` — Índice de la frecuencia con que la obra deja andando la línea: la de referencia o la primera más seguida que no se llena al madurar.
+- `apertura(id: String) -> int` — Índice de la frecuencia con que la obra deja andando la línea: la de referencia (o `abre_desde`, si su tipo la trae) o la primera más
 - `calcular(id: String, idx: int, noche: bool, semanas: int) -> Dictionary` — La línea con esa frecuencia y horario, `semanas` después de abrir: {viajes, ocupacion, capacidad_hora, trenes, caja, aprobacion, clave}.
 - `nivel(oc: float) -> String` — Clave de cómo va la línea con esa ocupación: vacia, comoda, llena, apretada o saturada.
 - `ahora(id: String) -> Dictionary` — calcular() con lo que la línea tiene hoy; {} si todavía no funciona.

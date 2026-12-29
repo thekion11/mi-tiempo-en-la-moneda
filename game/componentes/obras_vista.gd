@@ -125,7 +125,7 @@ static func ritmo(motor: MotorTurno, obra: Dictionary) -> float:
 static func proxima_apertura(motor: MotorTurno, obra: Dictionary) -> Dictionary:
 	## Lo próximo que se inaugura de esa obra, sin contar lo que esté detenida: {semanas, tramo: true si es solo su primer tramo}.
 	var tr: Dictionary = (motor.obras.leyes["obras"] as Dictionary).get("tramos", {})
-	var por_tramo: bool = not obra.has("tramo") and (tr.get("propuestas", []) as Array).has(String(obra.get("propuesta", "")))
+	var por_tramo: bool = not obra.has("tramo") and not obra.has("ampliacion") and (tr.get("propuestas", []) as Array).has(String(obra.get("propuesta", "")))
 	var meta := float(obra["dias_totales"]) * (float(tr["umbral"]) if por_tramo else 1.0)
 	return {"semanas": maxi(1, ceili((meta - float(obra["dias_avanzados"])) / ritmo(motor, obra))), "tramo": por_tramo}
 

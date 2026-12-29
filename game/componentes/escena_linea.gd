@@ -8,6 +8,8 @@ signal tocada(i: int)
 
 const ALTO := 268.0
 const ALTO_BAJA := 216.0  # en teléfonos bajos: menos cielo, para que quepan las cartas
+const CABEN := 7  # hasta estas estaciones se ven juntas en un teléfono; con más, cada una mide ANCHO_LARGA y la línea se desliza
+const ANCHO_LARGA := 66.0
 const ROPA := ["#D9534F", "#3C78A8", "#E3B341", "#5C8A5C", "#7A4E57", "#D9D4C5"]
 const PIEL := ["#8D5A3B", "#C68E64", "#E8B98F"]
 const MUROS := ["#C9B79C", "#B5C4C1", "#D6AE96", "#BFC9D6"]
@@ -44,9 +46,19 @@ static func crear(p_vehiculo: String, p_subterranea: bool, p_color: Color) -> Es
 	return e
 
 
+func en_franja() -> ScrollContainer:
+	## La escena dentro de una franja que se desliza de lado cuando la línea es larga.
+	var f := ScrollContainer.new()
+	f.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	f.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	f.add_child(self)
+	return f
+
+
 func poner(p_estaciones: Array, p_separa: float, p_noche: bool) -> void:
 	## Lo que se ve: estaciones con su carga, qué tan seguido pasa (0 a 1) y si es de noche.
 	estaciones = p_estaciones
+	custom_minimum_size.x = ANCHO_LARGA * float(estaciones.size()) if estaciones.size() > CABEN else 0.0
 	separa = p_separa
 	noche = p_noche
 	_botones()
@@ -82,6 +94,7 @@ func _botones() -> void:
 			b = Button.new()
 			b.name = "Estacion%d" % i
 			b.flat = true
+			b.mouse_filter = Control.MOUSE_FILTER_PASS  # deslizar el dedo sobre una estación mueve la franja
 			for x in ["normal", "hover", "pressed"]:
 				b.add_theme_stylebox_override(x, StyleBoxEmpty.new())
 			b.add_theme_stylebox_override("focus", Tema.foco())

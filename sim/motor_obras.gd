@@ -98,7 +98,8 @@ func avanzar(estado: EstadoSimulacion, dias: int, aplicar_efecto: Callable, marc
 			obra["dias_avanzados"] = int(obra["dias_avanzados"]) + int(round(float(dias) * (ritmo + float(cp.get(reg, 0.0)))))  # §R7: ritmo < 1 = obras más largas
 		obra["fase"] = fase_de(obra)
 		if not tr_props.is_empty() and not obra.has("tramo") and tr_props.has(String(obra.get("propuesta", ""))) \
-				and float(obra["dias_avanzados"]) >= float(tr["umbral"]) * float(obra["dias_totales"]) and int(obra["dias_avanzados"]) < int(obra["dias_totales"]):
+				and float(obra["dias_avanzados"]) >= float(tr["umbral"]) * float(obra["dias_totales"]) and int(obra["dias_avanzados"]) < int(obra["dias_totales"]) \
+				and not obra.has("ampliacion"):  # una ampliación se entrega completa: la línea ya funciona
 			_abrir_tramo(estado, obra, float(tr["fraccion"]), aplicar_efecto)
 		if int(obra["dias_avanzados"]) >= int(obra["dias_totales"]):
 			obra["fase"] = 5

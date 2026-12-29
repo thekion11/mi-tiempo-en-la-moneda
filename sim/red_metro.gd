@@ -15,7 +15,7 @@ const _NADA := {}
 const _SIN := []
 
 var _ref: WeakRef
-var _modos := {}  # propuesta + variante -> cómo funciona (se lee muchas veces por semana)
+var _modos := {}  # propuesta + variante, o id de la línea -> cómo funciona (se lee muchas veces por semana)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -33,8 +33,17 @@ func modo(prop: String) -> Dictionary:
 
 
 func de_linea(id: String) -> Dictionary:
-	## Lo mismo para una línea tuya: con lo que cambia la variante elegida (el «Bus rápido» del tren a Valparaíso lleva buses, no trenes).
-	return _con_variante(String(_linea(id).get("prop", "")), String(estado(id).get("vr", "")))
+	## Lo mismo para una línea tuya: con lo que cambia la variante elegida (el «Bus rápido» del tren a Valparaíso lleva buses, no trenes) y, en
+	## una trazada a mano, cuánta gente cabe en los vehículos y andenes que elegiste (DecisionesLinea › cupo).
+	if not _modos.has(id):
+		var ln := _linea(id)
+		var mo := _con_variante(String(ln.get("prop", "")), String(estado(id).get("vr", "")))
+		if ln.is_empty() or not estado(id).has("vr"):
+			return mo
+		if ln.get("libre", false) and not (ln.get("dec", _NADA) as Dictionary).is_empty():
+			mo = mo.merged({"capacidad": float(mo["capacidad"]) * DecisionesLinea.cupo((_ref.get_ref() as MotorTurno).mod.lineas, ln["dec"])}, true)
+		_modos[id] = mo
+	return _modos[id]
 
 
 func _con_variante(prop: String, variante: String) -> Dictionary:
@@ -79,7 +88,7 @@ func al_aprobar(ln: Dictionary, variante: Dictionary) -> void:
 		for i in range(1, t.size()):
 			km += Vector2((float(t[i][0]) - float(t[i - 1][0])) * float(plano[0]), (float(t[i][1]) - float(t[i - 1][1])) * float(plano[1])).length()
 	e.extra[MODULO][String(ln["id"])] = {"vr": String(variante.get("base", variante["id"])), "pob": float(variante["poblacion_miles"]), "km": snappedf(km, 0.1), "ab": -1, "p": 0.0, "f": 0,
-			"i": (mo["minutos"] as Array).find(mo["apertura"]), "n": false, "ped": [], "ult": -1000, "oc": 0.0, "v": 0}
+			"i": (mo["minutos"] as Array).find(mo.get("abre_desde", mo["apertura"])), "n": false, "ped": [], "ult": -1000, "oc": 0.0, "v": 0}
 
 
 # ---------------------------------------------------------------- cálculo
@@ -130,10 +139,10 @@ func _demanda(id: String, idx: int, semanas: int, parte: float = -1.0) -> float:
 	var mo := de_linea(id)
 	var mins: Array = mo["minutos"]
 	var base := float(s["pob"]) * float(r["habitantes_mil"]) * float(mo["viajes_por_habitante"]) * pow(float(s["p"]) if parte < 0.0 else parte, float(r["viajes_primer_tramo"]))
-	base = minf(base, float(r["tope_demanda"]) * _cabe(mo, mins.size() - 1) / (float(r["hora_punta"]) * float(r["carga_tramo"]) * _atrae(mo, mins.size() - 1)))
+	base = minf(base, float(r["tope_demanda"]) * _cabe(mo, mins.size() - 1) / (float(r["hora_punta"]) * float(r["carga_tramo"]) * _atrae(mo, mins.size() - 1, s)))
 	var madura := lerpf(float(r["madurez_inicial"]), 1.0, clampf(float(semanas) / float(r["semanas_madurez"]), 0.0, 1.0))
 	madura *= minf(float(r["tope_crece"]), 1.0 + float(r["crece_anual"]) * maxf(0.0, float(semanas - int(r["semanas_madurez"])) / float(r["semanas_anio"])))
-	return base * madura * _atrae(mo, idx)
+	return base * madura * _atrae(mo, idx, s)
 
 
 func _cabe(mo: Dictionary, idx: int) -> float:
@@ -141,24 +150,28 @@ func _cabe(mo: Dictionary, idx: int) -> float:
 	return float(cfg()["reglas"]["minutos_hora"]) / float(mo["minutos"][idx]) * float(mo["capacidad"])
 
 
-func _atrae(mo: Dictionary, idx: int) -> float:
-	## Cuánta gente más (o menos) atrae pasar más (o menos) seguido que la frecuencia de referencia.
+func _atrae(mo: Dictionary, idx: int, s: Dictionary) -> float:
+	## Cuánta gente más (o menos) atrae pasar más (o menos) seguido que la frecuencia de referencia: la de su tipo o, si abrió pasando menos
+	## seguido porque lleva poca gente, la de su apertura (`s.ref`, en minutos).
 	var r: Dictionary = cfg()["reglas"]
-	return clampf(pow(float(mo["apertura"]) / float(mo["minutos"][idx]), float(r["elasticidad"])), float(r["elasticidad_min"]), float(r["elasticidad_max"]))
+	return clampf(pow(float(s.get("ref", mo["apertura"])) / float(mo["minutos"][idx]), float(r["elasticidad"])), float(r["elasticidad_min"]), float(r["elasticidad_max"]))
 
 
-func _llenura(id: String, idx: int, semanas: int) -> float:
-	## Ocupación en hora punta si todos los que quieren viajar pudieran subir.
+func _llenura(mo: Dictionary, idx: int, demanda: float) -> float:
+	## Ocupación en hora punta si todos los que quieren viajar (`demanda`) pudieran subir.
 	var r: Dictionary = cfg()["reglas"]
-	return _demanda(id, idx, semanas) * float(r["hora_punta"]) * float(r["carga_tramo"]) / _cabe(de_linea(id), idx)
+	return demanda * float(r["hora_punta"]) * float(r["carga_tramo"]) / _cabe(mo, idx)
 
 
 func apertura(id: String) -> int:
-	## Índice de la frecuencia con que la obra deja andando la línea: la de referencia o la primera más seguida que no se llena al madurar.
+	## Índice de la frecuencia con que la obra deja andando la línea: la de referencia (o `abre_desde`, si su tipo la trae) o la primera más
+	## seguida que no se llena al madurar.
 	var mo := de_linea(id)
 	var mins: Array = mo["minutos"]
-	var k := mins.find(mo["apertura"])
-	while k < mins.size() - 1 and _llenura(id, k, int(cfg()["reglas"]["semanas_madurez"])) > float(cfg()["reglas"]["ocupacion_apertura"]):
+	var k := mins.find(mo.get("abre_desde", mo["apertura"]))
+	var madura := int(cfg()["reglas"]["semanas_madurez"])
+	var neutra := mo.has("abre_desde")  # esa frecuencia será la de referencia: la gente que viaja con ella es la del análisis
+	while k < mins.size() - 1 and _llenura(mo, k, _demanda(id, k, madura) / (_atrae(mo, k, estado(id)) if neutra else 1.0)) > float(cfg()["reglas"]["ocupacion_apertura"]):
 		k += 1
 	return k
 
@@ -170,7 +183,7 @@ func calcular(id: String, idx: int, noche: bool, semanas: int) -> Dictionary:
 	var r: Dictionary = cfg()["reglas"]
 	var mo := de_linea(id)
 	var viajes := _demanda(id, idx, semanas)
-	var oc := _llenura(id, idx, semanas)
+	var oc := _llenura(mo, idx, viajes)
 	if oc > 1.0:  # con los vehículos repletos, parte de la gente busca otra forma de viajar
 		var pierde := 1.0 - float(r["saturacion_castigo"]) * (oc - 1.0) / oc
 		viajes *= pierde
@@ -320,6 +333,8 @@ func _abrir(_m: MotorTurno, ln: Dictionary, s: Dictionary, sem: int) -> void:
 	var id := String(ln["id"])
 	var antes := trenes_para(id, apertura(id)) if float(s["p"]) > 0.0 else 0
 	s["p"] = parte
+	if de_linea(id).has("abre_desde") and not s.has("ref"):  # la gente que calculó el análisis es la que viaja con la frecuencia que le toca
+		s["ref"] = maxf(float(de_linea(id)["apertura"]), float(de_linea(id)["minutos"][apertura(id)]))
 	if int(s["ult"]) < 0:  # todavía no la has cambiado tú
 		s["i"] = maxi(int(s["i"]), apertura(id))
 	s["f"] = maxi(int(s["f"]) + maxi(0, trenes_para(id, apertura(id)) - antes), trenes_para(id, int(s["i"])))  # al alargarse, la obra trae los que hacen falta para no bajar tu frecuencia

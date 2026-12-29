@@ -45,7 +45,7 @@
     "libre_metro": {"vehiculo": "tren", "viajes_por_habitante": 0.29, "capacidad": 1000, "velocidad": 33, "minutos": [10, 8, 6, 5, 4, 3, 2.5], "apertura": 6, "costo": 1.0, "tarifa": 1.0},
     "libre_viaducto": {"vehiculo": "tren", "viajes_por_habitante": 0.29, "capacidad": 1000, "velocidad": 33, "minutos": [10, 8, 6, 5, 4, 3, 2.5], "apertura": 6, "costo": 1.0, "tarifa": 1.0},
     "libre_tranvia": {"vehiculo": "tranvia", "viajes_por_habitante": 0.22, "capacidad": 380, "velocidad": 20, "minutos": [12, 8, 6, 5, 4, 3], "apertura": 5, "costo": 0.5, "tarifa": 1.0},
-    "libre_buses": {"vehiculo": "bus", "viajes_por_habitante": 0.165, "capacidad": 160, "velocidad": 22, "minutos": [4, 3, 2, 1.5, 1, 0.75], "apertura": 1.5, "costo": 0.8, "tarifa": 1.0},
+    "libre_buses": {"vehiculo": "bus", "viajes_por_habitante": 0.165, "capacidad": 160, "velocidad": 22, "minutos": [10, 8, 6, 5, 4, 3, 2, 1.5, 1, 0.75], "apertura": 1.5, "abre_desde": 10, "costo": 0.8, "tarifa": 1.0},
     "libre_tren": {"vehiculo": "tren", "viajes_por_habitante": 0.2, "capacidad": 800, "velocidad": 50, "minutos": [30, 20, 15, 12, 10, 7.5, 6, 5], "apertura": 12, "costo": 1.0, "tarifa": 1.0},
     "prop_metro_suroriente": {"vehiculo": "tren", "viajes_por_habitante": 0.29, "capacidad": 1000, "velocidad": 33, "minutos": [10, 8, 6, 5, 4, 3, 2.5], "apertura": 6, "costo": 1.0, "tarifa": 1.0},
     "prop_metro_norte": {"vehiculo": "tren", "viajes_por_habitante": 0.33, "capacidad": 1000, "velocidad": 33, "minutos": [10, 8, 6, 5, 4, 3, 2.5], "apertura": 6, "costo": 1.0, "tarifa": 1.0},

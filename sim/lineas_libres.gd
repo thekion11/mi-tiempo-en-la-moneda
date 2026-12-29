@@ -101,14 +101,26 @@ static func obras_aparte(e: EstadoSimulacion) -> int:
 	## Obras de líneas libres en curso. No ocupan los equipos de obras del Estado (dinamica.max_obras_concurrentes): las llevan las empresas de
 	## transporte, y su propio recargo por obras a la vez está en `obras`.
 	var n := 0
+	if not _hay(e):
+		return n
 	for o in e.obras_en_curso:
 		n += 1 if String(o.get("propuesta", "")).begins_with("libre_") else 0
 	return n
 
 
+static func _hay(e: EstadoSimulacion) -> bool:
+	## ¿Hay alguna línea trazada a mano? Casi nunca: evita recorrer todas las obras varias veces por semana.
+	for ln in e.lineas_jugador:
+		if ln.has("libre"):
+			return true
+	return false
+
+
 static func obras_menores(e: EstadoSimulacion, desde: int) -> int:
 	## Obras de líneas libres terminadas (desde ese lugar de la lista) que no suman al puntaje ni a los logros: las chicas se juntan hasta
 	## completar cuenta_musd, para que una línea troceada no valga por muchas obras.
+	if not _hay(e):
+		return 0
 	var n := 0
 	var suma := 0.0
 	for i in range(desde, e.obras_terminadas.size()):

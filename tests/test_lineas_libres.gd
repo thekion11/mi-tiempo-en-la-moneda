@@ -121,6 +121,7 @@ func _repaso(m: MotorTurno, est: PackedVector2Array, nota: float) -> void:
 				o["dias_avanzados"] = int(o["dias_avanzados"]) + roundi(7.0 * float(m.obras.leyes["obras"]["ritmo"]))
 	_check(absf(suma / 20.0 - dice) <= 0.06 * dice, "el plazo prometido es el que se cumple (%d semanas; en promedio %.1f)" % [dice, suma / 20.0])
 	var chicas := EstadoSimulacion.new()
+	chicas.lineas_jugador.append({"id": "P1", "libre": true})
 	for k in range(7):
 		chicas.obras_terminadas.append({"cuenta": 0.3})
 	chicas.obras_terminadas.append({"nombre": "otra"})
