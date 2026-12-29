@@ -18,13 +18,21 @@ extends RefCounted
 ## entrar, si el panel ya las tenía marcadas. Si el panel se cierra o se libera antes, no se arma nada más (también si se libera sin
 ## haber entrado al árbol: la cola se vacía al liberarse el ancla, y nada queda retenido). Quien rehace en el acto una columna que
 ## todavía recibe piezas (las instituciones al tocar una) llama antes a `descartar(columna)`: lo pendiente de esa columna ya no llega.
+##
+## Presupuesto: los armados en curso comparten PRESUPUESTO_MS por cuadro (un panel oculto que aún se arma y el que se acaba de
+## abrir no suman 8 + 8 ms). Mientras haya un armado a la vista, los de paneles ocultos esperan. Cada armado al que le toca un
+## cuadro hace al menos una pieza (también con presupuesto_ms casi 0, o si otro ya gastó el del cuadro), así que con dos paneles
+## a la vista armándose a la vez el cuadro puede pasarse en lo que tarde una pieza.
 
 const PRESUPUESTO_MS := 8.0  # armado por cuadro; su diseño en pantalla cuesta otro tanto
-const META_GUARDIA := "armado_por_partes"
+const META_GUARDIA := "armado_por_partes"  # + el id del armador: uno por armador, aunque dos compartan ancla
 static var de_una := false  # pruebas: todo en el acto, para comparar con el armado por partes
 static var presupuesto_ms := PRESUPUESTO_MS  # pruebas: casi 0 arma una pieza por cuadro (para tocar algo a medio armar)
 static var _en_curso := 0  # armados con cola pendiente (ocupado())
 static var _colas: Array = []  # las colas aún vivas (descartar() las recorre)
+static var _activos: Array = []  # [ancla] de cada corrutina en curso (para dar prioridad al panel a la vista)
+static var _cuadro := -1  # Engine.get_process_frames() del cuadro cuyo presupuesto se está gastando
+static var _gastado_us := 0  # µs de armado ya gastados en ese cuadro, entre todos los armados
 
 var pliegue := 0.0
 var _alto := {}  # columna -> alto estimado de lo ya armado
@@ -92,11 +100,12 @@ func seguir(ancla: Node) -> void:
 	_colas.append(_cola)
 	var g := Guardia.new()  # solo la retiene el ancla: al liberarse el ancla (aunque nunca entre al árbol) vacía la cola
 	g.cola = _cola
-	ancla.set_meta(META_GUARDIA, g)
+	var meta := "%s_%d" % [META_GUARDIA, absi(get_instance_id())]  # propio: otro armador en la misma ancla no le reemplaza (y suelta) el guardia
+	ancla.set_meta(meta, g)
 	if ancla.is_inside_tree():  # la corrutina es estática y recorre la misma cola: lo que las piezas repartan después entra al final
-		_correr(_cola, ancla)
+		_correr(_cola, ancla, meta)
 	else:
-		ancla.tree_entered.connect(_correr.bind(_cola, ancla), CONNECT_ONE_SHOT)
+		ancla.tree_entered.connect(_correr.bind(_cola, ancla, meta), CONNECT_ONE_SHOT)
 
 
 func cancelar() -> void:
@@ -125,17 +134,25 @@ static func ocupado() -> bool:
 	return _en_curso > 0
 
 
-static func _correr(cola: Array, ancla: Node) -> void:
+static func _correr(cola: Array, ancla: Node, meta: String) -> void:
 	var tree := ancla.get_tree()
+	var propio := [ancla]
 	_en_curso += 1
+	_activos.append(propio)
 	while not cola.is_empty():
 		await tree.process_frame
 		if not is_instance_valid(ancla) or not ancla.is_inside_tree() or ancla.is_queued_for_deletion():
 			cola.clear()  # cerrado a medio armar: lo que faltaba no se arma (y la cola suelta al armador)
 			break
+		if not _a_la_vista(ancla) and _otro_a_la_vista(propio):
+			continue  # el panel a la vista primero; este (oculto) sigue cuando aquel termine
+		var cuadro := Engine.get_process_frames()
+		if cuadro != _cuadro:
+			_cuadro = cuadro
+			_gastado_us = 0
 		var t0 := Time.get_ticks_usec()
-		var primera := true  # al menos una pieza por cuadro, aunque el presupuesto sea mínimo o el cuadro llegue tarde
-		while not cola.is_empty() and (primera or (Time.get_ticks_usec() - t0) < presupuesto_ms * 1000.0):
+		var primera := true  # al menos una pieza por armado y cuadro: con presupuesto_ms casi 0 o si otro armado ya gastó el del cuadro
+		while not cola.is_empty() and (primera or _gastado_us + (Time.get_ticks_usec() - t0) < presupuesto_ms * 1000.0):
 			primera = false
 			var paso: Array = cola.pop_front()
 			var v: Variant = paso[0]  # Variant: un padre ya liberado no se puede asignar a una variable Node
@@ -147,10 +164,29 @@ static func _correr(cola: Array, ancla: Node) -> void:
 			if _glosado(ancla):
 				for i in range(desde, padre.get_child_count()):
 					GlosarioContextual.marcar(padre.get_child(i))
+		_gastado_us += Time.get_ticks_usec() - t0
 	_soltar(cola)
 	if is_instance_valid(ancla):
-		ancla.remove_meta(META_GUARDIA)
+		ancla.remove_meta(meta)
+	for i in range(_activos.size() - 1, -1, -1):
+		if is_same(_activos[i], propio):
+			_activos.remove_at(i)
 	_en_curso -= 1
+
+
+static func _a_la_vista(n: Node) -> bool:
+	return not (n is CanvasItem) or (n as CanvasItem).is_visible_in_tree()
+
+
+static func _otro_a_la_vista(propio: Array) -> bool:
+	## ¿Hay otro armado en curso cuyo panel se ve? (Un panel guardado y oculto no le quita cuadro al que se acaba de abrir.)
+	for x: Array in _activos:
+		if is_same(x, propio):
+			continue
+		var n: Variant = x[0]  # Variant: puede estar liberado
+		if is_instance_valid(n) and (n as Node).is_inside_tree() and not (n as Node).is_queued_for_deletion() and _a_la_vista(n):
+			return true
+	return false
 
 
 static func _glosado(n: Node) -> bool:

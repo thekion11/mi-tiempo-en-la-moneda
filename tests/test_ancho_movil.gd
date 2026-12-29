@@ -28,6 +28,17 @@ func _cuadros(n: int) -> void:
 		await process_frame
 
 
+func _armado() -> void:
+	## Congreso arma lo de abajo en los cuadros siguientes (ArmadoPorPartes, FPS 29-dic-2026): se espera a que termine, más los dos
+	## cuadros de lo que va con Diferido (la agenda), antes de mirarlo entero.
+	for i in range(600):
+		if not ArmadoPorPartes.ocupado():
+			break
+		await process_frame
+	for _k in range(2):
+		await process_frame
+
+
 func _ruta(n: Node) -> String:
 	var partes: Array[String] = []
 	var x := n
@@ -112,6 +123,7 @@ func _con_eleccion(main: Node) -> void:
 				h.queue_free()
 		dia._abrir_panel("congreso")
 		await _cuadros(4)
+		await _armado()
 		_check(dia.find_child("CongresoElecto", true, false) != null, "%s: la pestaña Congreso no muestra el Congreso electo" % idioma)
 		_anchos(dia, "%s, Congreso tras la elección parlamentaria (%s)" % [idioma, m.estado.etapa])
 		dia._abrir_panel("mapa")

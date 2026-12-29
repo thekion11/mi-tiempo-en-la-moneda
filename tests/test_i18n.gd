@@ -211,6 +211,17 @@ func _esperar() -> void:
 		await process_frame
 
 
+func _armado() -> void:
+	## Congreso arma lo de abajo en los cuadros siguientes (ArmadoPorPartes, FPS 29-dic-2026): se espera a que termine, más los dos
+	## cuadros de lo que va con Diferido (la agenda), antes de mirarlo entero.
+	for i in range(600):
+		if not ArmadoPorPartes.ocupado():
+			break
+		await process_frame
+	for _k in range(2):
+		await process_frame
+
+
 func _limpiar(dia: PantallaDia) -> void:
 	for h in dia._capa.get_children():
 		if h != dia._toast:
@@ -252,6 +263,7 @@ func _recorrer(idioma: String, datos: Dictionary) -> Dictionary:
 		dia._abrir_panel(panel)
 		await _limpiar(dia)
 		await _esperar()
+		await _armado()
 		_fuera(dia, panel, res)
 	for e in m.catalogo_eventos:
 		if String(e["id"]) in ["evt_min_hacienda", "evt_acusacion_interior", "evt_cri_apagon"]:

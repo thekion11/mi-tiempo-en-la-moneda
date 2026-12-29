@@ -155,7 +155,7 @@ func _correr() -> void:
 	_sin_punto_decimal(dia, "panel gabinete")
 	for panel in ["comite", "congreso", "nacion"]:
 		dia._abrir_panel(panel)
-		await _cuadros(2)
+		await _armado(dia)
 		_sin_punto_decimal(dia, "panel " + panel)
 	# baúl de balas de plata: el contador del ícono y la hoja dicen lo del motor; usar pide confirmar y gasta una
 	dia._refrescar()
