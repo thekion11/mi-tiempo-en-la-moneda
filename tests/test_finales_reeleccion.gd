@@ -84,7 +84,7 @@ func _reforma() -> void:
 				_check(m.mod.reeleccion.podra_postular(), "en estos casos sí puedes ir a la reelección")
 	_check(vistos.size() >= 4, "con la reforma salen finales distintos (%s)" % [vistos.keys()])
 	var fallida := String(Desenlaces.textos()["finales"]["reeleccion_fallida"]["apertura"])
-	_check(not fallida.contains("no alcanzó para seguir") and fallida.contains("puedes volver a postular"), "«cuesta arriba» no dice que no puedas seguir, porque la pantalla ofrece postular")
+	_check(not fallida.contains("no alcanzó para seguir") and fallida.to_lower().contains("puedes postular"), "«cuesta arriba» no dice que no puedas seguir, porque la pantalla ofrece postular")
 	# con el tope de mandatos seguidos o la reforma derogada no hay línea de reelección (ni «Con la reelección permitida…» a su lado)
 	for caso in ["tope", "derogada"]:
 		for ap in [40.0, 70.0]:
