@@ -681,6 +681,7 @@
 - `static condiciones(clave: String, leyes: Dictionary, regiones: Array, ideologia: Dictionary) -> Dictionary` — Condiciones de partida de la semana `clave`, iguales para todos: modificador, dificultad, región bastión, habilidad,
 - `static escenario(cond: Dictionary, datos: Dictionary) -> Dictionary` — Escenario de partida de la semana (entrada de la rotación): uno de data/escenarios (tipo «juego») o un gobierno de data/epocas
 - `static partido(cond: Dictionary, datos: Dictionary) -> Dictionary` — Partido inicial del desafío: el de un partido propio con las condiciones de la semana y el modificador ya aplicado a los
+- `static crisis_de_la_semana(cond: Dictionary, datos: Dictionary, esc: Dictionary) -> Dictionary` — La crisis central del desafío ({tipo, semana}) con un tipo que cabe en la fecha de esa semana del escenario: en un gobierno de época,
 - `static crisis_programada(partido_ini: Dictionary) -> Dictionary` — Crisis central de un desafío ({tipo, semana} de gobierno), leída del partido guardado; {} sin desafío o sin crisis.
 - `static aplicar_choque(motor: MotorTurno, partido_ini: Dictionary) -> void` — Empuje único a la economía de una partida de desafío (p. ej. «Cobre a la baja»), leído del partido guardado: sin desafío,
 - `static empujar(motor: MotorTurno, eco: Variant) -> void` — Suma a la economía los deltas {id: número} (desafío de la semana y modo historia) y deja el primer punto de la serie con el
@@ -710,6 +711,21 @@
 - `static cumple(cond: Dictionary, r: Dictionary, cfg_legado: Dictionary) -> bool` — ¿El resumen `r` cumple todas las condiciones? campo_min y campo_max sobre números; motivo y otros textos por igualdad; carta_ejecutada;
 - `static elegir(r: Dictionary, leyes: Dictionary) -> String` — Final de leyes.json › desenlaces › lista que el resumen cumple ("" si ninguno: no debería pasar). Derrota y caída: el primero de
 - `static calcular(m: MotorTurno) -> Dictionary` — Final del periodo con su relato: {id, titulo, texto (primer párrafo), parrafos, destinos: [{id, nombre, cargo, texto}], tramo, resumen}.
+
+## `DiasRed` (`sim/dias_red.gd`)
+
+- `cfg() -> Dictionary` — data/dias_red.json, dentro de leyes ({} si no existe: el módulo queda apagado).
+- `estado() -> Dictionary` — Estado del módulo (solo lectura; {} si todavía no hay).
+- `abierto() -> Dictionary` — El día que espera respuesta: {id, lin, sem, datos, linea} o {} si no hay.
+- `sin_responder() -> Dictionary` — El día que se cerró solo esta semana porque nadie respondió: {id, lin, sem, ap, datos}, o {}.
+- `historia(linea: String) -> Dictionary` — Cómo le ha ido a esa línea en sus días difíciles: {total, bien}.
+- `amanecer() -> void` — Cada semana de gobierno: se cierra el día sin respuesta y, si toca, llega uno nuevo. Sin líneas propias no hace nada.
+- `prever(k: int) -> Dictionary` — Lo que implica la opción `k` hoy: {puede, razon, caja (puntos, negativo = gasto), reserva (vehículos que pide), libres (los que tienes),
+- `como_llego() -> Dictionary` — La línea con la frecuencia y el horario que tenía cuando llegó el día: cambiarlos esa misma semana no arregla lo que ya pasó.
+- `sin_respuesta() -> float` — Lo que baja la aprobación de la región si no respondes.
+- `personas() -> int` — Cuánta gente toca el día que está abierto (una parte de los viajes del día).
+- `decidir(k: int) -> Dictionary` — Tu respuesta al día abierto: {ok, bien, texto, ap, caja} o {ok: false, razon}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una respuesta.
 
 ## `DirectorEventos` (`sim/director_eventos.gd`)
 
@@ -1069,6 +1085,23 @@
 
 - `static errores(e: Dictionary, datos: Dictionary, out: Array[String]) -> void` — Errores de las ramas del escenario `e` (ver la cabecera), agregados a `out`.
 
+## `EstacionesIdentidad` (`sim/estaciones_identidad.gd`)
+
+- `cfg() -> Dictionary` — data/estaciones_identidad.json, dentro de leyes ({} si no existe: el módulo queda apagado).
+- `estado() -> Dictionary` — Estado del módulo (solo lectura; {} si todavía no hay).
+- `elegido(lin: String, i: int) -> Dictionary` — Lo elegido para esa estación: {m: id del mural, c: id del comercio, a: id del acceso}; sin la clave, lo de siempre.
+- `de_estacion(lin: String, i: int) -> Dictionary` — Todo lo que se ve en esa estación: {i, nombre, abierta, mural, comercio, acceso (ids; "" si no tiene), marca: id del imprevisto que dejó
+- `de_linea(lin: String) -> Array[Dictionary]` — de_estacion() de cada estación de la línea, en orden.
+- `opcion(parte: String, id: String) -> Dictionary` — La ficha de esa opción (mural «barrio», comercio «cafe»…); {} si no existe.
+- `aporta(lin: String) -> Dictionary` — Lo que suman las estaciones abiertas a la semana de esa línea: {atrae: parte de viajes de más, ingreso, ap}. Lo lee RedMetro.
+- `amanecer() -> void` — Cada semana de gobierno: la región celebra las estaciones con identidad que acaban de abrir.
+- `al_anio(lin: String, parte: String, id: String) -> Dictionary` — Lo que deja esa opción en un año si toda la línea la tiene y ya funciona completa: {caja, ap: aprobación en la región, sin rendimiento}.
+- `pierde_al_anio(lin: String, i: int, parte: String, id: String) -> Dictionary` — Lo que deja de ganar la línea en un año, ya completa, si en esa estación cambias lo que hay por `id`: {caja, ap, atrae: parte de los viajes} (0 si no se pierde).
+- `faltan(lin: String, parte: String) -> Array[int]` — Estaciones de esa línea que todavía no tienen esa parte.
+- `prever(donde: String, que: String) -> Dictionary` — Lo que pasa si pones `que` («m:barrio») en `donde` («P1:2», o «P1»: todas las que no tienen esa parte): {puede, razon, caja (negativo),
+- `decidir(donde: String, que: String) -> Dictionary` — Pone esa parte en la estación (o en todas las que no la tienen): {ok, caja, ap, estaciones} o {ok: false, razon}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una decisión.
+
 ## `EstadoSimulacion` (`sim/estado_simulacion.gd`)
 
 - `configurar(p_semilla: int, p_dias_turno: int = 7, p_leyes: Dictionary = {}) -> void` — Deja el estado en blanco para una partida nueva con su semilla, días por turno y leyes.
@@ -1366,6 +1399,20 @@
 - `static fnv32_mas(h: int, texto: String) -> int` — Sigue un FNV-1a de 32 bits con los bytes de `texto`: fnv32_mas(fnv32(a), b) == fnv32(a + b) (sirve para guardar el prefijo fijo de una semilla).
 - `static fnv32_gd(h: int, texto: String) -> int` — = fnv32_mas en GDScript (la referencia; la única en web o sin binario).
 - `static mezcla32(x: int) -> int` — Mezcla final de 32 bits (tipo murmur): reparte bien los bits de un FNV cuyas entradas solo difieren al final (desempates justos).
+
+## `ImprevistosObra` (`sim/imprevistos_obra.gd`)
+
+- `cfg() -> Dictionary` — data/imprevistos_obra.json, dentro de leyes ({} si no existe: el módulo queda apagado).
+- `estado() -> Dictionary` — Estado del módulo (solo lectura; {} si todavía no hay).
+- `abierto() -> Dictionary` — El imprevisto que espera respuesta: {id, ob, lin, est, sem, datos, linea, obra} o {} si no hay.
+- `faltan() -> int` — Semanas que te quedan para responder el que está abierto antes de que decida el equipo.
+- `resuelto_solo() -> Dictionary` — El que esta semana resolvió el equipo porque no respondiste: {id, lin, s, datos}, o {}.
+- `de_linea(lin: String) -> Dictionary` — Lo que pasó en la obra de esa línea: {total, semanas, marcas: [{id, est: índice de la estación, texto (sin traducir), abierta}]}.
+- `amanecer() -> void` — Cada semana de gobierno: se celebra lo que conservaron las estaciones que abren, el equipo resuelve lo que no respondiste y, si toca, llega un
+- `static region_barrio(_m: MotorTurno, prop: String) -> String` — La región del barrio que opina: las estaciones del tren a Valparaíso que se ven están en Santiago.
+- `prever(k: int) -> Dictionary` — Lo que implica la opción `k`: {puede, razon, caja (puntos, negativo = gasto), semanas (que se detiene), prob_mal (0 a 1; -1 si no hay azar),
+- `decidir(k: int) -> Dictionary` — Tu respuesta al imprevisto abierto: {ok, bien, texto, ap, caja, semanas, marca: lo que conserva la estación, sin traducir, o ""} o {ok: false, razon}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una respuesta.
 
 ## `IndiceEventos` (`sim/indice_eventos.gd`)
 
@@ -1806,6 +1853,7 @@
 
 - `configurar(p_estado: EstadoSimulacion, p_leyes: Dictionary, p_regiones: Regiones) -> void` — Enlaza el estado, las leyes y las regiones y fija los límites y parámetros de los efectos.
 - `aplicar_efecto(ef: Dictionary, escala: float, region: String) -> void` — Aplica un efecto de carta o evento ({ind, delta[, alcance]}) escalado a un indicador o a la aprobación. `alcance` (solo en aprobación): «nacional» ignora la región elegida; «regional» va a la elegida (o a la de mayor potencial); sin alcance decide la región elegida.
+- `rendimiento() -> float` — Parte de una subida de aprobación que de verdad se suma hoy: mientras más alta la aprobación, menos (las bajas van enteras).
 - `delta_aprobacion(delta: float, region: String, decreciente: bool = false) -> void` — Cambia la aprobación (nacional o de una región) con rendimientos decrecientes al subir cuando es alta.
 - `sumar_ind(nombre: String, delta: float, causa: String = "") -> void` — Suma al indicador respetando sus mínimos y máximos; con `causa` (frase corta para el jugador) anota el cambio real en los motivos de la semana.
 - `reiniciar_motivos() -> void` — Vacía los motivos de la semana (se llama al cerrar el turno; el amanecer siguiente sigue sumando).
@@ -2490,6 +2538,11 @@
 - `static nombrar(m: MotorTurno, nom: Nombramientos, v: Dictionary, x: Dictionary, voto: Dictionary) -> Array` — Deja nombrada a la persona: ficha en el cargo, vacante cerrada, efectos de su perfil, promesa a la bancada, sombra y eventos futuros.
 - `static semana(m: MotorTurno, nom: Nombramientos, s: Dictionary, sem: int) -> void` — Lo que trae la semana a quien nombraste: sombras que vuelven, eventos programados y el evento que venció sin respuesta.
 
+## `NombreCompuesto` (`sim/nombre_compuesto.gd`)
+
+- `static traducir(nombre: String) -> String` — El nombre en el idioma de la interfaz: entero si tiene traducción; si no, parte por parte (la que no tiene, tal cual).
+- `static de_obra(obra: Dictionary, lineas: Array) -> String` — El nombre de una obra para mostrar. Si es la obra de una línea del jugador con nombre propio («Esperanza · <variante>»),
+
 ## `NombresPartido` (`sim/nombres_partido.gd`)
 
 - `static original() -> Dictionary` — Partidos de data/coalicion.json por id, tal como están en el disco ({} si falta el archivo). Respaldo de resolver().
@@ -2680,6 +2733,34 @@
 - `responder(i: int, resp: String) -> Dictionary` — Responde la pregunta `i` (la próxima sin responder). {ok, viral, delta, relacion, fin} o {ok: false, razon} sin cambiar nada.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «punto».
 
+## `RedMetro` (`sim/red_metro.gd`)
+
+- `cfg() -> Dictionary` — data/red_metro.json, dentro de leyes ({} si no existe: el módulo queda apagado).
+- `modo(prop: String) -> Dictionary` — Cómo funciona esa propuesta (capacidad, velocidad, frecuencias); {} si no lleva pasajeros en el juego.
+- `de_linea(id: String) -> Dictionary` — Lo mismo para una línea tuya: con lo que cambia la variante elegida (el «Bus rápido» del tren a Valparaíso lleva buses, no trenes).
+- `estado(id: String) -> Dictionary` — Estado de la línea (solo lectura); {} si no tiene.
+- `funciona(id: String) -> bool` — ¿Ya lleva pasajeros?
+- `al_aprobar(ln: Dictionary, variante: Dictionary) -> void` — La línea recién aprobada: guarda la población que atenderá y su largo.
+- `trenes_para(id: String, idx: int, parte: float = -1.0) -> int` — Vehículos que hacen falta para pasar cada `minutos[idx]`: los que caben en una vuelta completa, más la reserva.
+- `reserva(id: String, idx: int = -1) -> int` — Vehículos libres hoy: los que tienes menos los que están corriendo (o los que correrían con la frecuencia `idx`).
+- `en_taller(id: String) -> int` — Vehículos de reserva en revisión después de usarlos en un día difícil: la línea sigue igual, pero no se puede contar con ellos.
+- `usar_reserva(id: String, n: int, semanas: int) -> void` — Se usaron `n` vehículos de reserva: pasan a revisión esas semanas (se suman a los que ya estaban).
+- `corriendo(id: String, idx: int, parte: float) -> int` — Vehículos en la calle para pasar cada `minutos[idx]`, sin la reserva.
+- `tamano(id: String) -> float` — Tamaño (0 a 1) que tendrá la línea completa y madura, con su frecuencia de hoy: con eso se multiplican la caja y la aprobación de sus estaciones.
+- `apertura(id: String) -> int` — Índice de la frecuencia con que la obra deja andando la línea: la de referencia o la primera más seguida que no se llena al madurar.
+- `calcular(id: String, idx: int, noche: bool, semanas: int) -> Dictionary` — La línea con esa frecuencia y horario, `semanas` después de abrir: {viajes, ocupacion, capacidad_hora, trenes, caja, aprobacion, clave}.
+- `nivel(oc: float) -> String` — Clave de cómo va la línea con esa ocupación: vacia, comoda, llena, apretada o saturada.
+- `ahora(id: String) -> Dictionary` — calcular() con lo que la línea tiene hoy; {} si todavía no funciona.
+- `estaciones_abiertas(id: String) -> int` — Cuántas estaciones funcionan, contadas desde el primer terminal: todas, o las del primer tramo.
+- `por_estacion(id: String, viajes: int) -> Array[int]` — Reparto de los viajes del día entre las estaciones abiertas (subidas), una cifra fija por estación: pesan más las del centro. En un tren
+- `fuera_de_santiago(id: String, viajes: int) -> int` — De los viajes del día, los que suben fuera del plano de Gran Santiago (0 en las líneas urbanas).
+- `amanecer() -> void` — Cada semana de gobierno: abre lo que se inauguró, llegan los trenes pedidos y la línea mueve la aprobación de su región y la caja.
+- `static region(_m: MotorTurno, prop: String) -> String` — La región donde está esa propuesta del Comité.
+- `espera(id: String) -> int` — Semanas que faltan para volver a cambiar la frecuencia o el horario de esa línea.
+- `decidir(accion: String, id: String, valor: String) -> Dictionary` — Tu decisión sobre una línea que ya funciona: «servicio» (índice de minutos × 2, más 1 si abre de noche) o «trenes» (pide un lote). {ok} o {ok: false, razon}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una decisión.
+- `lote(id: String) -> Dictionary` — El pedido de trenes que se puede hacer: {n, fiscal, semanas}. n es 0 si ya tiene los que sirven para la frecuencia más seguida.
+
 ## `ReformaReeleccion` (`sim/reforma_reeleccion.gd`)
 
 - `cfg() -> Dictionary` — Bloque leyes.json › reforma_reeleccion ({} si los datos no lo traen: entonces todo funciona como antes, con la versión «una»).
@@ -2749,7 +2830,8 @@
 
 ## `RelatoDesenlace` (`sim/relato_desenlace.gd`)
 
-- `static miles(n: int) -> String` — Entero con punto de miles (formato chileno): 9000 -> «9.000».
+- `static ingles() -> bool` — Si el juego está en inglés, para las cifras (coma de miles, punto decimal). Lee TranslationServer: la simulación no usa Idioma; en las pruebas sin idioma queda «es».
+- `static miles(n: int) -> String` — Entero con punto de miles (formato chileno): 9000 -> «9.000»; en inglés con coma, «9,000», como Tema.miles en la interfaz.
 - `static cifra(v: Variant) -> String` — Número para un texto, redondeado a un decimal: entero con miles si el decimal es cero; si no, un decimal con coma.
 - `static conteo(clave: String, n: int) -> String` — «una emergencia» o «3 emergencias» (data/desenlaces.json › conteos).
 - `static destacadas(m: MotorTurno, r: Dictionary) -> Array` — Títulos de las leyes más recordadas del periodo: primero las que cumplieron una promesa, luego en orden de aprobación.
@@ -2768,6 +2850,11 @@
 - `static reproducir(m: MotorTurno, ent: Dictionary) -> void` — Replay de la entrada «ext» del módulo «relleno»: cobro o devolución agendada.
 - `static amanecer(m: MotorTurno) -> void` — Paga una cuota de cada devolución pendiente; las terminadas salen de la lista.
 - `static vueltas(m: MotorTurno, claves: Array, base: PackedFloat64Array, cats: PackedStringArray, cargos: PackedStringArray, w_cob: float, actuales: Array[String], slots: Dictionary, cubiertas: Dictionary, tam: int) -> Array[Dictionary]` — Vueltas de MotorGabinete.rellenar: en cada una entra el candidato de mayor puntaje (base + cobertura si su área no tiene ministro) de
+
+## `RelojPeriodos` (`sim/reloj_periodos.gd`)
+
+- `static marcar(e: EstadoSimulacion) -> void` — El periodo que empieza: posición en el registro y días de carrera cerrados.
+- `static base(e: EstadoSimulacion, i: int) -> int` — Días de carrera ya cerrados al hacer la entrada `i` del registro.
 
 ## `ResumenEstado` (`sim/resumen_estado.gd`)
 
@@ -2808,6 +2895,12 @@
 - `activo() -> bool` — ¿Hay sala de crisis en esta partida (sección presente y activa)?
 - `estado() -> Dictionary` — Estado del módulo (solo lectura; {} si nunca hubo crisis).
 - `tipo(id: String) -> Dictionary` — Datos de un tipo de crisis ({} si no existe).
+- `fecha_semana() -> String` — Fecha ISO (AAAA-MM-DD) del primer día de la semana en curso, con el calendario de la partida (el de la época en un escenario histórico).
+- `vigente(t: String, fecha: String = "") -> bool` — ¿Cabe el tipo `t` en `fecha` (la de esta semana si va vacía)? Entre su «desde» y su «hasta» (leyes.json › sala_crisis › nota_epoca):
+- `static cabe(c: Dictionary, fecha: String) -> bool` — ¿Cabe el tipo de crisis `c` (sus datos) en `fecha` (ISO)? Entre su «desde» y su «hasta», ambos incluidos; {} nunca cabe.
+- `static equivalente(cfg_sala: Dictionary, t: String, fecha: String) -> String` — El tipo `t` si cabe en `fecha`; si no, el primero de su «familia» que quepa (un terremoto de 1835 por el de hoy) o, sin ninguno, el
+- `persona(id: String, fecha: String = "") -> Dictionary` — Persona de la sala con el cargo que tenía en `fecha` (la semana en curso si va vacía): si trae «antes» (de lo más antiguo a lo más
+- `cargo_gob(fecha: String = "") -> String` — Cargo de quien encabeza la región de la crisis en `fecha` (la semana en curso si va vacía), según sala_crisis › gob_antes: antes
 - `pendiente() -> Dictionary` — Crisis en curso con decisiones por tomar esta semana: {tipo, sem, etapa, dec, marcas, pts} o {}.
 - `ultima() -> Dictionary` — Última crisis cerrada: {tipo, sem, pts, auto, dec} o {}.
 - `region_de(t: String) -> String` — Región principal de un tipo de crisis (la del gobernador que habla).
@@ -2944,7 +3037,7 @@
 - `static nombre_medio(id: String) -> String` — Nombre del medio («El Vocero Nacional»).
 - `static tono(t: String) -> String` — «A favor», «Neutral» o «En contra».
 - `static ref(r: String) -> String` — Texto de una referencia: tal cual, o el de data/prensa.json › refs si es una clave «@…».
-- `static cifra(x: float, r: String = "") -> String` — Número con coma decimal (un decimal si no es entero) y la unidad del indicador si la tiene.
+- `static cifra(x: float, r: String = "") -> String` — Número con coma decimal (punto en inglés; un decimal si no es entero) y la unidad del indicador si la tiene.
 - `static titular(t: Dictionary, estilo: String) -> String` — Titular de un medio: plantilla de su estilo (o la base) para el hecho y el tono, con la referencia y la cifra puestas.
 - `static columna(c: Dictionary) -> Dictionary` — {titulo, cuerpo, tema} de una columna de opinión (vacío si no hay).
 - `static encuestadora(id: String) -> Dictionary` — {nombre, metodo} de la encuestadora.

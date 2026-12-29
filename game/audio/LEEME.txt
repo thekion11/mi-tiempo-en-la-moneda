@@ -10,6 +10,8 @@ Fondo de Fomento Audiovisual, punto 5 (15-dic-2026): musica_inicio (menu y confi
 
 Ronda 11 de la revision (22-dic-2026): musica_gobierno_4, musica_campana_3 y musica_oposicion_3 .ogg (tools/audio/generar_musica_4.py; marimba, guitarra rasgueada, cuerda pulsada, flautas y bronce suave; bucles sin costura de 50 a 55 s) se suman a la rotacion de su etapa. Efectos de acciones frecuentes: panel (abrir un panel), carta (cartas nuevas en la mano), encuesta (abrir Encuestas), pagina (abrir Prensa), camara (grabar un spot, entrevista), urna (noche electoral) y monedas (presupuesto), con tools/audio/generar_sonidos.py. Mezcla: volumen por efecto en game/componentes/feedback.gd (VOLUMENES): los cortos y frecuentes mas bajos. Sin muestras de terceros.
 
+Inauguraciones (29-dic-2026): campanilla (la escuela toca su campana: tres golpes de campana de mano), tren (un tren que llega al anden: motor electrico que baja al frenar, golpes de las ruedas en las juntas que se espacian y un aviso generico de dos tonos) y bus (motor grave, freno de aire y dos toques de bocina), con tools/audio/generar_sonidos.py campanilla tren bus. Suenan al cortar la cinta segun la familia de la obra (Inauguracion.LLEGADA). Sin muestras de terceros.
+
 COMO SE GENERAN (requiere python3 con numpy y ffmpeg con libvorbis; nada se descarga de internet):
   python3 tools/audio/generar_sonidos.py [nombre ...]   efectos .wav (sin nombres, todos)
   python3 tools/audio/generar_musica.py [nombre ...]    campana, gobierno, oposicion, tension, eleccion, fin

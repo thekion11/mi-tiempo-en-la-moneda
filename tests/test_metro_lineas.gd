@@ -117,10 +117,12 @@ func _sugerencias() -> void:
 	var s := NombresEstacion.sugerir([bicentenario, plaza, plaza, [0.0, 0.0]])
 	_check(s.size() == 4 and s[0] == "Parque Bicentenario", "una posición sobre un lugar conocido toma su nombre: %s" % [s])
 	_check(s[1] != "" and s[1] != s[2], "los nombres de una línea no se repiten: %s" % [s])
-	_check(s[3] == "Estación 4", "sin nada cerca toma «Estación N»: %s" % s[3])
+	_check(s[3] == "Renca Poniente", "lejos de todo toma la comuna más cercana con su rumbo, nunca «Estación N»: %s" % s[3])
 	var reales := {}
 	for e in d["estaciones"]:
 		reales[String(e["n"])] = true
-	for n in s:
-		_check(not reales.has(n), "una sugerencia no debe coincidir con una estación real: %s" % n)
+	var pos_sug: Array = [bicentenario, plaza, plaza, [0.0, 0.0]]
+	for i in range(s.size()):  # solo una combinación (a menos de COMBINA_M) lleva el nombre de una estación real
+		_check(not reales.has(s[i]) or not NombresEstacion.combina_con(pos_sug[i]).is_empty(),
+				"una sugerencia lejos de toda estación no debe tomar el nombre de una: %s" % s[i])
 	_check(NombresEstacion.sugerir([bicentenario, plaza]) == NombresEstacion.sugerir([bicentenario, plaza]), "las sugerencias son deterministas")
