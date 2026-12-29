@@ -397,7 +397,8 @@ static func colores(p_rasgos: Dictionary, p_rol: String) -> Array[Color]:
 		ropa = Tema.SUBE.lerp(negro, 0.5).lerp(Tema.ORO, 0.22)
 	elif tipo_ropa == "bata":
 		ropa = Tema.CREMA.lerp(Tema.CELESTE, 0.08)
-	var sombra := Tema.BAJA.lerp(negro, 0.5)
+	var honda := int(p_rasgos.get("piel", 1)) >= 5  # en la piel más oscura, nariz, cejas y boca con más contraste
+	var sombra := Tema.BAJA.lerp(negro, 0.92 if honda else 0.5)
 	var cl := int(p_rasgos.get("color_lentes", 0))
 	var lente: Color = [Tema.OCEANO.lerp(negro, 0.5), Tema.ORO.lerp(negro, 0.2), Tema.BAJA.lerp(negro, 0.55)][cl % 3]
 	if String(p_rasgos.get("lentes", "")) == "gruesos":
@@ -407,19 +408,19 @@ static func colores(p_rasgos: Dictionary, p_rol: String) -> Array[Color]:
 	cols.resize(CONTORNO + 1)
 	cols[VACIO] = Color(Tema.OCEANO, 0.0)
 	cols[PIEL] = piel
-	cols[PIEL_SOMBRA] = piel.lerp(sombra, 0.26)
+	cols[PIEL_SOMBRA] = piel.lerp(sombra, 0.45 if honda else 0.26)
 	cols[PIEL_LUZ] = piel.lerp(Color.WHITE, 0.16)
 	cols[ARRUGA] = piel.lerp(sombra, 0.45)
 	cols[PELO] = pelo
 	cols[PELO_SOMBRA] = pelo.lerp(negro, 0.32)
 	cols[PELO_LUZ] = pelo.lerp(Color.WHITE, 0.24)
-	cols[CEJA] = pelo.lerp(negro, 0.45) if int(p_rasgos.get("color_pelo", 0)) < 6 else pelo.lerp(Tema.OCEANO, 0.5)
+	cols[CEJA] = pelo.lerp(negro, 0.8 if honda else 0.45) if int(p_rasgos.get("color_pelo", 0)) < 6 else pelo.lerp(Tema.OCEANO, 0.5)
 	cols[OJO] = Tema.OCEANO.lerp(negro, 0.65)
 	cols[OJO_BLANCO] = Tema.CREMA
 	cols[BRILLO] = Color.WHITE
 	cols[MEJILLA] = piel.lerp(Tema.BAJA, 0.42)
 	cols[RUBOR] = piel.lerp(Tema.ROJO, 0.55)
-	cols[BOCA] = Tema.ROJO.lerp(negro, 0.55)
+	cols[BOCA] = Tema.ROJO.lerp(Tema.BAJA, 0.35).lerp(negro, 0.12) if honda else Tema.ROJO.lerp(negro, 0.55)
 	cols[LENGUA] = Tema.BAJA.lerp(Tema.ROJO, 0.4)
 	cols[DIENTE] = Tema.CREMA
 	cols[BARBA_SOMBRA] = piel.lerp(pelo, 0.38)
