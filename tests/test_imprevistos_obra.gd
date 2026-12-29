@@ -266,9 +266,15 @@ func _marca(d: Dictionary) -> void:
 
 func _replay(d: Dictionary) -> void:
 	## Una partida de verdad con imprevistos respondidos y sin responder se reproduce idéntica; con entradas dañadas, carga igual.
-	var m := AyudaRed.partida_real(d, 2, 90, func(x: MotorTurno) -> void:
-		if (x.mod.imprevistos.estado().get("h", []) as Array).size() % 2 == 0:
-			BotsSistemas.imprevisto(x))
+	var m: MotorTurno = null
+	for semilla in range(2, 12):  # la primera que construye una línea antes de la semana 90: cuál es cambia con el balance
+		if m != null:
+			LiberarMotor.liberar(m)
+		m = AyudaRed.partida_real(d, semilla, 90, func(x: MotorTurno) -> void:
+			if (x.mod.imprevistos.estado().get("h", []) as Array).size() % 2 == 0:
+				BotsSistemas.imprevisto(x))
+		if not (m.mod.imprevistos.estado().get("h", []) as Array).is_empty():
+			break
 	_check((m.mod.imprevistos.estado().get("h", []) as Array).size() > 0, "la partida real tuvo imprevistos (semana %d, %d líneas)" % [m.estado.turno_actual, m.estado.lineas_jugador.size()])
 	var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(Datos.huella(d))))
 	_check(Partida.reproducir(d, g).estado.calcular_huella() == m.estado.calcular_huella(), "la partida se reproduce idéntica")

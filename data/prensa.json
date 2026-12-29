@@ -144,7 +144,7 @@
    },
    "veto": {
     "favorable": [
-     "El Presidente veta {ref} para corregirlo",
+     "La Moneda veta {ref} para corregirlo",
      "Veto presidencial frena {ref} y abre un diálogo"
     ],
     "neutral": [
@@ -276,16 +276,16 @@
    },
    "cadena_nacional": {
     "favorable": [
-     "El Presidente habla al país y llama a la unidad",
+     "Mensaje presidencial: un llamado a la unidad",
      "Cadena nacional: un mensaje claro desde La Moneda"
     ],
     "neutral": [
-     "El Presidente se dirige al país en cadena nacional",
+     "Cadena nacional: la Presidencia se dirige al país",
      "Cadena nacional desde La Moneda"
     ],
     "hostil": [
      "Cadena nacional con más forma que fondo",
-     "El Presidente habla, pero no anuncia nada nuevo"
+     "Mucha cadena nacional y ningún anuncio nuevo"
     ]
    },
    "obra_terminada": {
@@ -308,7 +308,7 @@
      "Visita de Estado a {ref} deja buenos frutos"
     ],
     "neutral": [
-     "El Presidente concluye su visita a {ref}",
+     "Concluye la visita presidencial a {ref}",
      "Visita oficial a {ref}"
     ],
     "hostil": [
@@ -653,7 +653,7 @@
   "tabloide": {
    "asume": {
     "favorable": [
-     "¡Llegó el nuevo Presidente!"
+     "¡Llegó el nuevo gobierno!"
     ],
     "neutral": [
      "¡Cambio de mando! Así fue el primer día"
@@ -747,7 +747,7 @@
    },
    "aprobacion_baja": {
     "favorable": [
-     "¡Bajón! Pero el Presidente sigue firme"
+     "¡Bajón! Pero La Moneda sigue firme"
     ],
     "neutral": [
      "¡Cae la aprobación {cifra} puntos!"
@@ -930,7 +930,7 @@
      "Mensaje presidencial: los anuncios clave"
     ],
     "neutral": [
-     "El Presidente habló al país: lo que dijo"
+     "Mensaje presidencial al país: lo que se dijo"
     ],
     "hostil": [
      "Cadena nacional: las críticas al mensaje"
@@ -1523,7 +1523,7 @@
     "{medio}: ¿Qué fue lo más importante de su cadena nacional?"
    ],
    "aprobacion": [
-    "{medio}: Presidente, las encuestas lo tienen bajo la lupa. ¿Le preocupa su aprobación?",
+    "{medio}: Presidente, las encuestas tienen su gestión bajo la lupa. ¿Le preocupa su aprobación?",
     "{medio}: ¿Qué hará para recuperar la confianza de la gente?"
    ],
    "economia": [

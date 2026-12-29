@@ -3,7 +3,7 @@ extends SceneTree
 
 ## Huella de referencia: es idéntica en Godot 4.3 y 4.7.2 (Huella escribe los números igual en todas las versiones). Si un cambio de reglas o de datos
 ## es intencional, actualízala con el valor que imprime el fallo.
-const ORO := "822120f35c6f5a9a8a35475a6b69982cd7dd2b89b8b1ff269901de0d49665d3d"  # Ternas de jueces con nombre y fallos (29-dic-2026): oro regenerado
+const ORO := "bb70b309e03777329b6c8b2f00616d11e3764b14a94049042fe14a4662e4f449"  # líneas libres (#327): las variantes del Comité combinan con las estaciones que existen; en el estado final solo cambian trazado, estaciones y nombres de las líneas aprobadas
 
 var _fallos: int = 0
 

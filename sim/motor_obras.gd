@@ -45,6 +45,16 @@ func iniciar(estado: EstadoSimulacion, nombre: String, dias_totales: int, region
 	return obra
 
 
+func por_tramos(estado: EstadoSimulacion) -> Array:
+	## Las propuestas que abren un primer tramo. Las de `desde_version` no, en una partida empezada antes de esa versión (ReglasGuardado).
+	var tr: Dictionary = (leyes["obras"] as Dictionary).get("tramos", {})
+	var res: Array = tr.get("propuestas", [])
+	if not estado.partido.has(ReglasGuardado.MARCA):
+		return res
+	var desde: Dictionary = tr.get("desde_version", {})
+	return res.filter(func(p: String) -> bool: return ReglasGuardado.rige(estado, int(desde.get(p, 0))))
+
+
 func ajuste_gobernador(estado: EstadoSimulacion, region: String) -> float:
 	## Puntos de riesgo de ejecución que el gobernador de la región suma o resta a las obras de esa región tras las elecciones de mitad de mandato del periodo en curso (V3).
 	## Menos riesgo con uno del oficialismo, más con uno de la oposición; 0 antes de la elección, en otro periodo, sin región o mientras la región espera la segunda votación.
@@ -85,7 +95,7 @@ func avanzar(estado: EstadoSimulacion, dias: int, aplicar_efecto: Callable, marc
 	var ritmo := float(lo.get("ritmo", 1.0)) + velocidad
 	var ind := estado.indicadores
 	var tr: Dictionary = lo.get("tramos", {})  # abrir por tramos (dueño, 24-dic-2026): solo las propuestas del Comité de la lista
-	var tr_props: Array = tr.get("propuestas", [])
+	var tr_props := por_tramos(estado)
 	for obra in estado.obras_en_curso:
 		var reg := String(obra["region"])
 		var riesgo := float(ind.get("riesgo_ejecucion", 0.0)) + float(gobernadores.get(reg, 0.0))  # = prob_retraso(estado, región), en línea
@@ -98,7 +108,8 @@ func avanzar(estado: EstadoSimulacion, dias: int, aplicar_efecto: Callable, marc
 			obra["dias_avanzados"] = int(obra["dias_avanzados"]) + int(round(float(dias) * (ritmo + float(cp.get(reg, 0.0)))))  # §R7: ritmo < 1 = obras más largas
 		obra["fase"] = fase_de(obra)
 		if not tr_props.is_empty() and not obra.has("tramo") and tr_props.has(String(obra.get("propuesta", ""))) \
-				and float(obra["dias_avanzados"]) >= float(tr["umbral"]) * float(obra["dias_totales"]) and int(obra["dias_avanzados"]) < int(obra["dias_totales"]):
+				and float(obra["dias_avanzados"]) >= float(tr["umbral"]) * float(obra["dias_totales"]) and int(obra["dias_avanzados"]) < int(obra["dias_totales"]) \
+				and not obra.has("ampliacion"):  # una ampliación se entrega completa: la línea ya funciona
 			_abrir_tramo(estado, obra, float(tr["fraccion"]), aplicar_efecto)
 		if int(obra["dias_avanzados"]) >= int(obra["dias_totales"]):
 			obra["fase"] = 5
@@ -110,9 +121,12 @@ func avanzar(estado: EstadoSimulacion, dias: int, aplicar_efecto: Callable, marc
 			if String(obra["carta_id"]) != "":
 				marcar_cumplida.call(String(obra["carta_id"]))
 			for ln in estado.lineas_jugador:  # la línea de Metro del jugador pasa a operativa al terminar su obra
-				if String(obra.get("propuesta", "")) != "" and ln["prop"] == obra["propuesta"] and ln["estado"] == "en_construccion":
+				if String(obra.get("propuesta", "")) != "" and ln["prop"] == obra["propuesta"] and ln["estado"] == "en_construccion" \
+						and (not ln.has("libre") or ln["id"] == obra["linea"]):  # las líneas libres comparten propuesta: cada obra abre la suya
 					ln["estado"] = "operativa"
 					ln["dia_apertura"] = estado.dia_actual
+			if obra.has("ampliacion"):
+				LineasLibres.unir_ampliacion(estado, obra)
 			estado.registrar_accion("obra_terminada", {"obra": obra["id"], "nombre": obra["nombre"], "retrasos": obra["retrasos"]}, true)
 		else:
 			restantes.append(obra)
