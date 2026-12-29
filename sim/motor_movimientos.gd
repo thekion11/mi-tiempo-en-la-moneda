@@ -216,6 +216,27 @@ func buscar_meta(meta_id: String) -> Dictionary:
 	return {"ok": true, "meta": meta_id, "desbloqueadas": nuevas}
 
 
+func cartas_de_meta(meta_id: String) -> Array[String]:
+	## Read-only: the cards that fulfilling this goal really opens, taken from the same two sources `buscar_meta` grants from (the
+	## goal's own list and every card whose availability names it), without repeats, cards missing from this game's catalog, cards
+	## already played or cards whose government-year window is already over. The goal panel shows how many there are.
+	var _m: MotorTurno = _ref.get_ref()
+	var res: Array[String] = []
+	if not metas.has(meta_id):
+		return res
+	var anio := _m.gabinete.anio_gobierno()
+	for id in Array(metas[meta_id]["desbloquea"]) + _m.mazo.ids_con_disponibilidad("meta", meta_id):
+		var sid := String(id)
+		if res.has(sid) or not _m._cartas_por_id.has(sid) or _m.estado.cartas_ejecutadas.has(sid):
+			continue
+		var disp: Variant = _m._cartas_por_id[sid].get("disponibilidad", null)
+		var hasta: Variant = disp.get("anio_hasta", null) if disp is Dictionary else null
+		if hasta != null and anio > int(hasta):
+			continue
+		res.append(sid)
+	return res
+
+
 func ajustar_sector(sector: String, direccion: int) -> Dictionary:
 	## Movimiento interno: sube o baja el énfasis de un sector (dirección ±1); devuelve {ok, razon}.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)

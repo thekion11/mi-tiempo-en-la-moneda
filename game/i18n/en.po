@@ -8949,8 +8949,8 @@ msgid "Buscar metas"
 msgstr "Seek goals"
 
 #: game/pantallas/panel_internos.gd:35
-msgid "%s · %s. Cumplirlas desbloquea cartas."
-msgstr "%s · %s. Completing them unlocks cards."
+msgid "%s · %s. Algunas desbloquean cartas: cada una dice cuántas."
+msgstr "%s · %s. Some unlock cards: each one says how many."
 
 #: game/pantallas/panel_internos.gd:35
 msgid "meta disponible"
@@ -8963,6 +8963,10 @@ msgstr "goals available"
 #: game/pantallas/panel_internos.gd:41
 msgid " · desbloquea %s"
 msgstr " · unlocks %s"
+
+#: game/pantallas/panel_internos.gd:51
+msgid " · no desbloquea cartas"
+msgstr " · unlocks no cards"
 
 #: game/pantallas/panel_internos.gd:41
 msgid "Costo %d mov. interno%s%s"
@@ -24124,3 +24128,11 @@ msgstr "Also back to normal: %s."
 msgctxt "firma"
 msgid "Presidencia de la República"
 msgstr "President of the Republic"
+
+#: game/componentes/aviso_poderes.gd:43
+msgid "Tu poder «%s» está listo. Toca para usarlo."
+msgstr "Your power “%s” is ready. Tap to use it."
+
+#: game/componentes/aviso_poderes.gd:44
+msgid "Tienes %d poderes listos. Toca para verlos."
+msgstr "You have %d powers ready. Tap to see them."
