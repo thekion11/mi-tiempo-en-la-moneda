@@ -66,20 +66,26 @@ func _reglas(datos: Dictionary, viejo: bool) -> void:
 
 
 func _comite(datos: Dictionary, viejo: bool) -> void:
-	## Once variantes del Comité ganaron estaciones: la línea de una partida de antes conserva las suyas (preparar cada una cuesta caja).
+	## Once variantes del Comité ganaron estaciones: una partida de antes ve y construye las suyas, y cada nombre queda en su lugar.
+	var m := Partida.reproducir(datos, {"version": 21 if viejo else ValidarGuardado.VERSION, "huella_datos": "", "semilla": 5, "partido": DesafioVerificar.partido_de_semana("2026-W52", datos), "entradas": []})
+	var inst := Instantanea.restaurar(datos, 5, Instantanea.leer(Instantanea.tomar(m, "", "")))
 	var n := 0
 	for p in datos["propuestas"]:
-		for v in p["variantes"]:
-			if not v.has("estaciones_antes"):
+		for k in range((p["variantes"] as Array).size()):
+			var dato: Dictionary = p["variantes"][k]
+			if not dato.has("estaciones_antes"):
 				continue
 			n += 1
-			var m := Partida.reproducir(datos, {"version": 21 if viejo else ValidarGuardado.VERSION, "huella_datos": "", "semilla": 5, "partido": DesafioVerificar.partido_de_semana("2026-W52", datos), "entradas": []})
-			LineasJugador.registrar(m, p, String(p["id"]), v, String(v["id"]), {}, {}, "P1")
+			var quien := "%s %s%s" % [p["id"], dato["id"], ", de antes" if viejo else ""]
+			var v: Dictionary = m.catalogo_propuestas[p["id"]]["variantes"][k]  # lo que muestra el panel del Comité
+			_check(v["estaciones"] == dato["estaciones_antes" if viejo else "estaciones"], "%s: el panel muestra sus estaciones" % quien)
+			_check(JSON.stringify(inst.catalogo_propuestas[p["id"]]["variantes"][k]) == JSON.stringify(v), "%s: también al seguir donde quedó" % quien)
+			var nombres: Array = (v["estaciones"] as Array).map(func(e: String) -> String: return "E" + e)
+			LineasJugador.registrar(m, p, String(p["id"]), v, String(v["id"]), {}, {"estaciones": nombres}, "P1")
 			var ln: Dictionary = m.estado.lineas_jugador[-1]
-			var son: Array = v["estaciones_antes" if viejo else "estaciones"]
-			_check((ln["estaciones"] as Array).size() == son.size() and (ln["trazado"] as Array).size() > 1, "%s %s: %d estaciones (%d, trazado %d)" % [p["id"], v["id"], son.size(), (ln["estaciones"] as Array).size(), (ln["trazado"] as Array).size()])
-			LiberarMotor.liberar(m)
-	_check(n > 0, "hay variantes con estaciones nuevas")
+			_check(ln["nombres_estaciones"] == nombres and (ln["estaciones"] as Array).size() == nombres.size(), "%s: cada nombre en su estación" % quien)
+			_check((ln["trazado"] as Array).size() > 1 and (viejo or (ln["trazado"] as Array).size() == (dato["trazado"] as Array).size()), "%s: con su dibujo" % quien)
+	_check(n > 0 and datos["propuestas"].any(func(p: Dictionary) -> bool: return p["variantes"][0].has("estaciones_antes")), "y los datos compartidos no se tocan")
 
 
 func _desafio(datos: Dictionary) -> void:

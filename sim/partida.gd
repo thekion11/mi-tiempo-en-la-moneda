@@ -60,6 +60,7 @@ static func crear(datos: Dictionary, semilla: int, partido: Dictionary, comparti
 	var motor := armar(datos, semilla, compartir_leyes, esc)
 	partido = GeneradorPartido.con_tope_senado(partido, int(motor.catalogo_leyes["hemiciclo"]["total_senadores"]))  # bancada ≤ Senado de la época
 	motor.aplicar_partido_inicial(partido)
+	ReglasGuardado.catalogo(motor)
 	InicioEscenario.aplicar(motor, esc)  # gabinete sugerido y, si el escenario lo pide, semana 1 de gobierno como tras ganar la elección
 	DesafioSemanal.aplicar_choque(motor, partido)  # desafío de la semana: empuje económico guardado en el partido (sin desafío no hace nada)
 	CarreraMoneda.al_crear(motor)  # §R23: si la vida ya pasó por La Moneda, su legado y la reforma vigente (sin partido.previo no hace nada)

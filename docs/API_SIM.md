@@ -2908,6 +2908,7 @@
 
 - `static rige(e: EstadoSimulacion, version: int) -> bool` — ¿Vale en esta partida lo que cambió en esa versión?
 - `static marcar(partido: Dictionary, version: int) -> Dictionary` — El partido de un guardado, con la marca si viene de antes (una copia; el mismo si no hace falta).
+- `static catalogo(m: MotorTurno) -> void` — En una partida de antes, las propuestas del Comité con sus estaciones de entonces (`estaciones_antes`), para el panel y para la obra: el
 
 ## `ReglasVigentes` (`sim/reglas_vigentes.gd`)
 
