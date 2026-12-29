@@ -489,14 +489,6 @@
       }
      },
      "empresas_estado": {
-      "entra": {
-       "acciones": {
-        "quita": [
-         "anios_bueno",
-         "anios_max"
-        ]
-       }
-      },
       "quita": [
        "rebaja"
       ]

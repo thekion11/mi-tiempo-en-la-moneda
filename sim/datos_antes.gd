@@ -7,8 +7,9 @@ extends RefCounted
 ## para una lista de objetos con id cuyo orden cambió, `orden`.
 
 const RUTA := "res://data/antes/%d.json"
-## Lo que no decide nada en la simulación y puede verse con la redacción de hoy (el inglés de los textos viejos ya no existe).
-const TEXTOS: Array[String] = ["titulo", "texto", "nombre", "descripcion", "sabor", "corto", "detalle", "frase", "fuente", "dato_real", "dato_fuente", "dato_desde", "fuentes", "fuente_fecha"]
+## Lo que no decide nada en la simulación y se ve como hoy: textos (el inglés de los viejos ya no existe) y claves que solo lee una pantalla.
+const TEXTOS: Array[String] = ["titulo", "texto", "nombre", "descripcion", "sabor", "corto", "detalle", "frase", "fuente", "dato_real", "dato_fuente", "dato_desde", "fuentes", "fuente_fecha",
+	"anios_bueno", "anios_max"]
 
 static var _cache: Array = []  # [datos de hoy, versión, datos de entonces]
 
@@ -16,7 +17,7 @@ static var _cache: Array = []  # [datos de hoy, versión, datos de entonces]
 static func para(datos: Dictionary, partido: Dictionary) -> Dictionary:
 	## Los datos de la partida: los mismos si es de hoy; si trae la marca de una versión anterior, con los cambios de después deshechos.
 	var marca: Variant = partido.get(ReglasGuardado.MARCA)
-	var v := int(marca) if marca is int or marca is float else ValidarGuardado.VERSION  # una marca sin sentido la descarta ValidarGuardado
+	var v := maxi(int(marca), 1) if marca is int or marca is float else ValidarGuardado.VERSION  # una marca sin sentido la descarta ValidarGuardado
 	if v >= ValidarGuardado.VERSION:
 		return datos
 	if not _cache.is_empty() and is_same(_cache[0], datos) and int(_cache[1]) == v:

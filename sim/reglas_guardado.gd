@@ -9,6 +9,7 @@ const MARCA := "reglas"
 const TRANSPORTE := 22  # 29-dic-2026: el Tribunal Ambiental revisa líneas y dicta su fallo, el tren a Valparaíso abre por tramos y once variantes del Comité suman estaciones
 
 const EXTERIOR := 23  # 29-dic-2026: los acuerdos comerciales se suspenden si la relación cae (SuspensionAcuerdos)
+const CONTENIDO := 24  # 29-dic-2026: contenido nuevo (sus datos los deshace DatosAntes) y la segunda vuelta medida con su propio umbral
 
 
 static func rige(e: EstadoSimulacion, version: int) -> bool:

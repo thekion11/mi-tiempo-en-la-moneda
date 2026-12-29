@@ -3347,6 +3347,7 @@
 
 - `static de_ronda(m: MotorTurno, ronda: int = 0) -> float` — Umbral de la vuelta `ronda` (1 o 2); con 0, el de la vuelta que se juega ahora.
 - `static gana(m: MotorTurno, voto: float, ronda: int = 0) -> bool` — ¿El voto `voto` gana esa vuelta (0: la que se juega ahora)? 1ª: llega al umbral del juego; 2ª: pasa del 50 %.
+- `static vuelta(m: MotorTurno) -> int` — La vuelta contra la que se miden la encuesta y los avisos: la que se juega; en una partida empezada antes, siempre la primera.
 
 ## `UnidadFiscal` (`sim/unidad_fiscal.gd`)
 

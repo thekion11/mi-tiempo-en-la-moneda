@@ -20,6 +20,10 @@ func _init() -> void:
 	_check(ids.size() < (datos["eventos"] as Array).size() and not ids.has("evt_cad_inc_libre") and ids.has("evt_cri_incendio"), "los eventos nuevos no están en la de antes")
 	_check((datos["eventos"] as Array).any(func(e: Dictionary) -> bool: return e["id"] == "evt_cad_inc_libre"), "y los datos compartidos no se tocan")
 	_check(is_same(DatosAntes.para(datos, {ReglasGuardado.MARCA: 23}), viejos), "se arman una sola vez")
+	_check(is_same(DatosAntes.para(datos, {ReglasGuardado.MARCA: "x"}), datos), "una marca sin sentido no cambia nada")
+	var t0 := Time.get_ticks_msec()
+	DatosAntes.para(datos, {ReglasGuardado.MARCA: -2000000000})
+	_check(Time.get_ticks_msec() - t0 < 1000, "ni una negativa detiene el juego")
 	for x in Datos.leer_json("res://tests/oro/partidas_v23.json")["partidas"]:
 		var r := Partida.migrar(datos, x["guardado"])
 		var m: MotorTurno = r["motor"]
@@ -31,11 +35,38 @@ func _init() -> void:
 			y.terminar_turno()
 		_check(m.estado.calcular_huella() == inst.estado.calcular_huella() and m.catalogo_eventos.size() == inst.catalogo_eventos.size(), "%s: al seguir donde quedó también usa los datos de entonces" % quien)
 		m.terminar_turno()
+		_pantallas(m, quien)
+		_segunda_vuelta(m, quien)
 		LiberarMotor.liberar(inst)
 		LiberarMotor.liberar(m)
 	if _fallos == 0:
 		print("DATOS ANTES OK")
 	quit(0 if _fallos == 0 else 1)
+
+
+func _pantallas(m: MotorTurno, quien: String) -> void:
+	## La ficha de cada empresa se arma entera con los datos de entonces (el segundo revisor la halló rota).
+	for em in m.mod.empresas.empresas():
+		var f := FichaEmpresa.crear(m, em)
+		_check(f != null, "%s: ficha de %s" % [quien, em["id"]])
+		if f == null:
+			continue
+		var textos := " ".join(f.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text))
+		for a in ["Aporte de capital", "Expansión", "Modernización"] if String(em["control"]) == "total" else []:
+			_check(textos.contains(a), "%s: la ficha de %s ofrece «%s»" % [quien, em["id"], a])
+		f.free()
+
+
+func _segunda_vuelta(m: MotorTurno, quien: String) -> void:
+	## Con 51 en la segunda vuelta: hoy va adelante (se gana con más de 50); una de antes se sigue midiendo contra el umbral de la primera.
+	var marca: Variant = m.estado.partido[ReglasGuardado.MARCA]
+	var ronda := m.estado.ronda_electoral
+	m.estado.ronda_electoral = 2
+	_check(not UmbralEleccion.gana(m, 51.0, UmbralEleccion.vuelta(m)) and UmbralEleccion.gana(m, 50.0), "%s: de antes, contra la primera vuelta y con el 50 justo" % quien)
+	m.estado.partido.erase(ReglasGuardado.MARCA)
+	_check(UmbralEleccion.gana(m, 51.0, UmbralEleccion.vuelta(m)) and not UmbralEleccion.gana(m, 50.0), "%s: de hoy, contra la suya" % quien)
+	m.estado.partido[ReglasGuardado.MARCA] = marca
+	m.estado.ronda_electoral = ronda
 
 
 func _huella(m: MotorTurno) -> String:
