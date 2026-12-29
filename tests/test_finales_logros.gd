@@ -200,10 +200,14 @@ func _finales() -> void:
 		var m := _receta(id)
 		var antes := m.estado.calcular_huella()
 		var fin := m.mandato.epilogo()
-		_check(String(fin["id"]) == id, "la receta de «%s» da «%s»" % [id, fin["id"]])
+		var sec := bool(f.get("secundario", false))  # repaso 29-dic: la reelección es una línea aparte del epílogo, no el final
+		var dado := String((fin.get("reeleccion", {}) as Dictionary).get("id", "")) if sec else String(fin["id"])
+		_check(dado == id, "la receta de «%s» da «%s»" % [id, dado])
+		_check(not sec or not bool(_cond_de(lista, String(fin["id"])).get("secundario", false)), "%s: el final principal no es una línea secundaria (%s)" % [id, fin["id"]])
 		_check(m.estado.calcular_huella() == antes, "calcular el final no toca el estado (%s)" % id)
 		var p: Array = fin.get("parrafos", [])
-		_check(p.size() >= 3 and p.size() <= 5, "el relato de %s tiene de 3 a 5 párrafos (%d)" % [id, p.size()])
+		var extra := 0 if (fin.get("reeleccion", {}) as Dictionary).is_empty() else 1
+		_check(p.size() >= 3 and p.size() <= 5 + extra, "el relato de %s tiene de 3 a 5 párrafos, más la línea de reelección (%d)" % [id, p.size()])
 		for x in p:
 			_check(not String(x).contains("{") and String(x).length() > 20, "párrafo sin marcas sin llenar (%s): %s" % [id, x])
 		var d: Array = fin.get("destinos", [])
@@ -286,6 +290,13 @@ func _finales() -> void:
 					for k in ["tramo_min", "tramo_max"]:
 						if L[id].has(k):
 							_check(Desenlaces._en_tramo(tramo, String(L[id][k]), k == "tramo_min", cfg), "«%s» no contradice el tramo %s" % [id, tramo])
+
+
+func _cond_de(lista: Array, id: String) -> Dictionary:
+	for f in lista:
+		if String(f["id"]) == id:
+			return f
+	return {}
 
 
 func _logros() -> void:

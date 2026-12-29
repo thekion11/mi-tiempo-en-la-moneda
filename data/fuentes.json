@@ -2416,5 +2416,41 @@
     "verificado_contra_texto": false,
     "fecha_consulta": "2026-12-27",
     "nota": "Leído solo el resumen de la búsqueda; la fecha de asunción (14-jul-2021) también figura en es.wikipedia.org/wiki/Gobernador_regional_de_Chile."
+  },
+  {
+    "id": "memoriachilena_intendencias_1786",
+    "institucion": "Memoria Chilena (Biblioteca Nacional)",
+    "titulo": "Reformas borbónicas: desde 1786 se aplica en Chile el sistema de Intendencias; los intendentes y subdelegados reemplazan a los corregidores como autoridades locales",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-97310.html",
+    "fecha_corte": "2026-12-28",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-29",
+    "nota": "Leído el texto de la página el 29-dic-2026 (minisitio La Real Audiencia)."
+  },
+  {
+    "id": "mc_constitucion_1833",
+    "institucion": "Memoria Chilena (Biblioteca Nacional)",
+    "titulo": "La Constitución de 1833: promulgada y publicada el 25 de mayo de 1833, reemplazando al texto de 1828",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-3506.html",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": false,
+    "fecha_consulta": "2026-12-29",
+    "nota": "Leído el resumen de la búsqueda; BCN (Historia Política) da la misma fecha: «jurada y promulgada el 25 de mayo de 1833, bajo el gobierno de José Joaquín Prieto»."
+  },
+  {
+    "id": "caravelle_intendencias_1810_1833",
+    "institucion": "Caravelle (Presses universitaires du Mirail), Lucrecia Enríquez",
+    "titulo": "Las intendencias y el gobierno interior de Chile entre 1810 y 1833: el régimen de intendencias se mantuvo, modificado desde la Junta de 1810 y disputado entre centralismo y federación en la década de 1820, hasta su implantación constitucional en 1833 (art. 116: el intendente, agente natural e inmediato del Presidente)",
+    "url": "https://journals.openedition.org/caravelle/2505",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-29",
+    "nota": "Leído el resumen del artículo; la cita del art. 116 viene del extracto de la sección «Intendentes y federalismo»."
   }
 ]
