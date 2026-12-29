@@ -115,6 +115,9 @@ static func resumen(m: MotorTurno) -> Dictionary:
 	var total := e.promesas_campana.size()
 	r["promesas"] = total
 	r["modo_historia"] = ModoHistoria.id_de(e) != ""  # sin campaña no hubo promesas: los finales que dependen de cuántas hiciste no corren
+	r["epoca"] = FinEpoca.de_epoca(m)  # repaso 2 (G-G2): un gobierno de época tampoco tuvo campaña ni promesas
+	r["epoca_antigua"] = FinEpoca.antigua(m)  # G-G3: antes de 1990, sin personajes ni obras del Chile de hoy en el relato
+	r["puede_postular"] = 1 if m.mod.reeleccion.podra_postular() else 0  # G-G1: los finales de reelección piden poder postular de verdad
 	r["promesas_cumplidas"] = total - e.promesas_pendientes().size()
 	r["legado"] = m.mandato.fraccion_legado()
 	r["obras"] = m.mandato.obras_periodo()  # solo las del periodo (revisión 16-dic, C3)
@@ -158,6 +161,8 @@ static func _traiciones(m: MotorTurno, r: Dictionary) -> void:
 	## Portazos de tu equipo (ministros y asesores) en este gobierno: arcos de traición abiertos (ArcosPersonajes); también las renuncias por
 	## arco. Guarda a quien te dio la espalda (de tu equipo si lo hubo) para el relato.
 	var viv: Dictionary = m.estado.extra.get("personajes_arcos", {}).get("vividos", {}).get(str(m.estado.ciclo), {})
+	var quitados := FinEpoca.fuera_del_elenco(m)  # repaso 2 (G-G3): quien aún no existía en la época no da el portazo
+	var antigua := FinEpoca.antigua(m)  # antes de 1990 solo cuenta tu equipo: el elenco ampliado es el de hoy
 	var n := 0
 	var primero := ""
 	var ids: Array = viv.keys()
@@ -166,6 +171,8 @@ static func _traiciones(m: MotorTurno, r: Dictionary) -> void:
 	for id in ids:
 		var arcos: Array = viv[id]
 		var equipo := String(FichasPersonajes.base(m, String(id)).get("tipo", "")) in ["ministro", "asesor"]
+		if quitados.has(String(id)) or (antigua and not equipo):
+			continue
 		if arcos.has("traicion"):
 			n += 1 if equipo else 0
 			primero = String(id) if primero == "" and equipo else primero
@@ -243,15 +250,18 @@ static func _en_tramo(tramo: String, limite: String, es_min: bool, cfg: Dictiona
 
 static func elegir(r: Dictionary, leyes: Dictionary) -> String:
 	## Final de leyes.json › desenlaces › lista que el resumen cumple ("" si ninguno: no debería pasar). Derrota y caída: el primero de
-	## la lista. Fin de mandato (§R13): uno de `prioridad` si se cumple; si no, el más destacado (_destaca); empate, el primero.
+	## la lista. Fin de mandato (§R13): uno de `prioridad` si se cumple; si no, el más destacado (_destaca); empate, el primero. En un gobierno
+	## de época también rigen desenlaces › epoca_condiciones (sin sumar al bono de _destaca).
 	var cfg: Dictionary = leyes["desenlaces"]
 	var mejor := ""
 	var mejor_v := -INF
 	for f in cfg["lista"]:
-		if bool(r.get("modo_historia", false)) and f.has("promesas_max"):
-			continue  # modo historia (ronda 13): un año no alcanza para juzgar promesas
+		if (bool(r.get("modo_historia", false)) or bool(r.get("epoca", false))) and f.has("promesas_max"):
+			continue  # modo historia (ronda 13) y épocas (repaso 2, G-G2): sin campaña no hubo promesas que juzgar
 		if String(f["motivo"]) != String(r["motivo"]) or not cumple(f, r, leyes["legado_carrera"]):
 			continue
+		if bool(r.get("epoca", false)) and not cumple(cfg.get("epoca_condiciones", {}).get(String(f["id"]), {}), r, leyes["legado_carrera"]):
+			continue  # repaso del 29-dic: en las épocas, condiciones extra (techo de aprobación y largo mínimo de «sobreviviente»)
 		if String(r["motivo"]) != "fin_mandato" or (cfg.get("prioridad", []) as Array).has(String(f["id"])):
 			return String(f["id"])
 		var v := _destaca(f, r, cfg.get("escalas", {}), float(cfg.get("bono_condicion", 0.0)))

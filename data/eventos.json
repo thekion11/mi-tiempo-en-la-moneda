@@ -4879,7 +4879,8 @@
       "id": "min_deporte",
       "nombre": "Ministerio: Deporte"
     },
-    "familia": "ministerio"
+    "familia": "ministerio",
+    "requiere": {"sin_sede_jugador": true}
   },
   {
     "id": "evt_min_mujer",
@@ -15954,6 +15955,67 @@
     "ceremonia": true
   },
   {
+    "id": "evt_vit_sede_gana_j",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.0,
+    "titulo": "¡Somos sede!",
+    "descripcion": "La comisión leyó «Chile» con un acento raro y nadie lo corrigió. Quedan meses para tener todo listo.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "area": "deporte",
+    "opciones": [
+      {
+        "texto": "Partir por los recintos de entrenamiento",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_obras",
+          "semanas": 12
+        }
+      },
+      {
+        "texto": "Partir por el alojamiento de los deportistas",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.2
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_obras",
+          "semanas": 12
+        }
+      },
+      {
+        "texto": "Anunciar primero y planificar después",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2.5
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 5
+          }
+        ],
+        "cadena": {
+          "evento": "evt_vit_sede_obras",
+          "semanas": 12
+        }
+      }
+    ],
+    "ceremonia": true
+  },
+  {
     "id": "evt_vit_sede_pierde",
     "tipo": "cadena",
     "dia_objetivo": null,
@@ -16487,8 +16549,23 @@
     ],
     "ramas": [
       {
+        "evento": "",
+        "si": {
+          "cadena": "jugador",
+          "recintos": "desmontables"
+        }
+      },
+      {
         "evento": "evt_vit_sede_elefante",
         "si": {
+          "cadena": "jugador",
+          "elefante": true
+        }
+      },
+      {
+        "evento": "evt_vit_sede_elefante",
+        "si": {
+          "cadena": "ministro",
           "decision": {
             "evento": "evt_vit_sede_carpeta",
             "idx": 1

@@ -6,6 +6,9 @@ extends RefCounted
 ##   "finales": [{"id": "golpe_1973", "semana": 150, "si": [{"ind": "aprobacion", "bajo": 45}, {"ind": "cohesion", "bajo": 35}],
 ##                "titulo": "…", "texto": "…", "evitado": "…", "fuente": "…", "termina": true}]
 ## «termina» (opcional, R25): si el jugador evita el final, el periodo termina en esa semana y `evitado` es el final alternativo.
+## «al_elegir» (opcional, repaso 2 del 28-dic-2026, D-G2/E12): [{"evento": "esc_…", "opcion": n}]: elegir esa opción de ese evento del
+## escenario (renunciar, entregar el poder) termina el gobierno con este final al cerrar la semana, cualquiera sea la semana; con
+## «al_elegir», «si» puede ir vacío (el final solo llega si lo eliges).
 ## Al cerrar la semana `semana` del mandato (la que contiene la fecha histórica; Epoca.a_escenario la calcula), en el primer periodo de la
 ## carrera (estado.ciclo 1, la época): si se cumple ALGUNA condición de `si` (el indicador está bajo su umbral), el gobierno termina como
 ## en la historia (MotorMandato.finalizar «crisis», con resultado_final.final_historico = id) y la pantalla final muestra `titulo`, `texto`
@@ -15,7 +18,7 @@ extends RefCounted
 ## umbrales dentro de leyes.limites_indicadores. Política (reglas.json): cuántos finales y largos de los textos. Sin azar.
 
 const CAMPO := "finales"
-const CLAVES := ["id", "semana", "si", "titulo", "texto", "evitado", "fuente", "termina"]
+const CLAVES := ["id", "semana", "si", "titulo", "texto", "evitado", "fuente", "termina", "al_elegir"]
 const EXTRA := "finales_evitados"
 
 
@@ -68,7 +71,8 @@ static func errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[
 		if not Escenario._entero(f.get("semana")) or int(f["semana"]) < 1 or int(f["semana"]) > semanas:
 			out.append("%s: «semana» va de 1 a %d." % [quien, semanas])
 		var si: Variant = f.get("si")
-		if not (si is Array) or (si as Array).is_empty():
+		_al_elegir(e, f, quien, out)
+		if not (si is Array) or ((si as Array).is_empty() and not (f as Dictionary).has("al_elegir")):
 			out.append("%s: «si» lleva al menos una condición." % quien)
 		else:
 			for s in si:
@@ -83,6 +87,31 @@ static func errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[
 			var m := Escenario._texto_ok(f.get(par[0]), int(r.get(par[1], 0)), true, r, politica)
 			if m != "":
 				out.append("%s: «%s» %s." % [quien, String(par[0]), m])
+
+
+static func _al_elegir(e: Dictionary, f: Dictionary, quien: String, out: Array[String]) -> void:
+	## «al_elegir»: lista no vacía de {evento, opcion}, con un evento del escenario que trae opciones y una opción que existe.
+	if not f.has("al_elegir"):
+		return
+	var ops := {}
+	for ev in (e.get("eventos") if e.get("eventos") is Array else []):
+		if ev is Dictionary and ev.get("opciones") is Array:
+			ops[Escenario._s(ev.get("id"))] = (ev["opciones"] as Array).size()
+	var lista: Variant = f["al_elegir"]
+	var ok: bool = lista is Array and not (lista as Array).is_empty()
+	for x in (lista if lista is Array else []):
+		ok = ok and x is Dictionary and (x as Dictionary).size() == 2 and ops.has(Escenario._s(x.get("evento"))) and Escenario._entero(x.get("opcion")) \
+				and int(x["opcion"]) >= 0 and int(x["opcion"]) < int(ops.get(Escenario._s(x.get("evento")), 0))
+	if not ok:
+		out.append("%s: «al_elegir» es una lista de {evento, opcion} con un evento del escenario que trae esa opción." % quien)
+
+
+static func elegido(m: MotorTurno, f: Dictionary) -> bool:
+	## ¿Elegiste una de las opciones que llevan a este final? (al_elegir; las decisiones quedan en estado.decisiones).
+	for x in f.get("al_elegir", []):
+		if x is Dictionary and m.estado.decisiones.has(String(x["evento"])) and int(m.estado.decisiones[String(x["evento"])]) == int(x["opcion"]):
+			return true
+	return false
 
 
 static func semana_de(m: MotorTurno, f: Dictionary) -> int:
@@ -102,6 +131,10 @@ static func evaluar(m: MotorTurno) -> void:
 	if e.etapa != "gobierno" or e.ciclo != 1:
 		return
 	for f in de(e.partido.get("escenario")):
+		if f is Dictionary and elegido(m, f):  # elegiste renunciar o entregar el poder: el gobierno termina esta semana (D-G2/E12)
+			(e.extra.get(EXTRA, []) as Array).erase(String(f["id"]))  # si su semana ya había pasado, deja de contar como evitado
+			_terminar(m, String(f["id"]))
+			return
 		if not (f is Dictionary) or semana_de(m, f) != e.turno_actual:
 			continue
 		var cae := false
@@ -110,9 +143,7 @@ static func evaluar(m: MotorTurno) -> void:
 				cae = true
 		var id := String(f["id"])
 		if cae:
-			m.mandato.finalizar("crisis")
-			e.resultado_final["final_historico"] = id
-			e.registrar_accion("final_historico", {"id": id})
+			_terminar(m, id)
 			return
 		var ev: Array = e.extra.get(EXTRA, [])
 		if not ev.has(id):
@@ -123,6 +154,13 @@ static func evaluar(m: MotorTurno) -> void:
 			m.mandato.finalizar("fin_mandato")
 			e.resultado_final["final_alternativo"] = id
 			return
+
+
+static func _terminar(m: MotorTurno, id: String) -> void:
+	## El gobierno termina como en la historia, con el final `id`.
+	m.mandato.finalizar("crisis")
+	m.estado.resultado_final["final_historico"] = id
+	m.estado.registrar_accion("final_historico", {"id": id})
 
 
 static func historico(m: MotorTurno) -> Dictionary:

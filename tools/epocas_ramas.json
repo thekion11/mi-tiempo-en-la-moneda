@@ -1556,6 +1556,38 @@
      "historia": "El movimiento de 2006 llevó a crear un consejo asesor presidencial para la educación."
     }
    ]
+  },
+  {
+   "evento": "esc_ev_1924_renuncia",
+   "opciones": [
+    {
+     "texto": "Ofrecer la renuncia (el Congreso no la acepta)",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -2
+      },
+      {
+       "ind": "rival",
+       "delta": 4
+      }
+     ]
+    },
+    {
+     "texto": "Resistir y llamar a la ciudadanía",
+     "efectos": [
+      {
+       "ind": "riesgo_ejecucion",
+       "delta": 7
+      },
+      {
+       "ind": "cohesion",
+       "delta": -5
+      }
+     ]
+    }
+   ],
+   "siguientes": []
   }
  ]
 }
