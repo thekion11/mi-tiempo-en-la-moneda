@@ -128,7 +128,7 @@ func _decisiones(d: Dictionary) -> void:
 	var f := int(mt.estado("P1")["f"])
 	AyudaRed.avanzar(m, int(l["semanas"]) + 1)
 	_check(int(mt.estado("P1")["f"]) == f + int(l["n"]) and (mt.estado("P1")["ped"] as Array).is_empty(), "los trenes llegan")
-	(m.estado.extra[RedMetro.MODULO]["P1"] as Dictionary)["f"] = mt.trenes_para("P1", (mt.modo("prop_metro_suroriente")["minutos"] as Array).size() - 1, 1.0) - 1
+	(m.estado.extra[RedMetro.MODULO]["P1"] as Dictionary)["f"] = ceili(float(mt.corriendo("P1", (mt.modo("prop_metro_suroriente")["minutos"] as Array).size() - 1, 1.0)) * (1.0 + float(d["leyes"]["red_metro"]["reglas"]["compra"]["reserva_max"]))) - 1
 	_check(int(mt.lote("P1")["n"]) == 1, "el pedido se recorta a lo que sirve")
 	(m.estado.extra[RedMetro.MODULO]["P1"] as Dictionary)["f"] = 900
 	_check(String(mt.decidir("trenes", "P1", "1").get("razon", "")) == "metro_flota_completa", "no se compran trenes que no sirven")
@@ -284,6 +284,9 @@ func _promesas(m: MotorTurno, pl: Control) -> void:
 	tocar.call("Compra")
 	_check(not _suma(pl).contains((Idioma.t("Podrá pasar %s") % "").strip_edges()) and pista.text.begins_with("Servirán"), "no promete lo que ya se puede (%s)" % pista.text)
 	st["p"] = 1.0
+	hoy.call({"f": mt.trenes_para("P1", tope), "i": tope})
+	tocar.call("Compra")
+	_check(int(mt.lote("P1")["n"]) > 0 and pista.text.contains("reserva") and _suma(pl).contains(Idioma.t("Reserva: %d a %d") % [mt.reserva("P1"), mt.reserva("P1") + int(mt.lote("P1")["n"])]), "con la línea completa y a tope, lo comprado queda de reserva (%s)" % pista.text)
 	hoy.call({"f": mt.trenes_para("P1", 1), "i": 0})
 	tocar.call("Mas")
 	tocar.call("Compra")
@@ -308,7 +311,7 @@ func _aprobacion_dicha(d: Dictionary) -> void:
 	## La aprobación que muestra la pantalla es la que la línea suma esa semana en su región.
 	var m := AyudaRed.con_lineas(d, 5, 1, 60)
 	var mt := m.mod.metro
-	var region := mt._region(m, String(m.estado.lineas_jugador[0]["prop"]))
+	var region := String(m.catalogo_propuestas[m.estado.lineas_jugador[0]["prop"]]["region"])
 	mt.amanecer()
 	var dicha := PanelLinea.aprueba(m, mt.ahora("P1"))
 	var r0 := float(m.estado.aprobacion_regional[region])

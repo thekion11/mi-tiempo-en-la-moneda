@@ -12,6 +12,7 @@ extends RefCounted
 
 const MODULO := "metro"
 const _NADA := {}
+const _SIN := []
 
 var _ref: WeakRef
 var _modos := {}  # propuesta + variante -> cómo funciona (se lee muchas veces por semana)
@@ -88,6 +89,30 @@ func trenes_para(id: String, idx: int, parte: float = -1.0) -> int:
 	var mo := de_linea(id)
 	var vuelta := 2.0 * float(s["km"]) * (float(s["p"]) if parte < 0.0 else parte) / float(mo["velocidad"]) * float(cfg()["reglas"]["minutos_hora"])
 	return maxi(1, ceili(vuelta / float(mo["minutos"][idx]) * (1.0 + float(cfg()["reglas"]["reserva_trenes"]))))
+
+
+func reserva(id: String, idx: int = -1) -> int:
+	## Vehículos libres hoy: los que tienes menos los que están corriendo (o los que correrían con la frecuencia `idx`).
+	var s := estado(id)
+	return maxi(0, int(s["f"]) - en_taller(id) - corriendo(id, int(s["i"]) if idx < 0 else idx, float(s["p"])))
+
+
+func en_taller(id: String) -> int:
+	## Vehículos de reserva en revisión después de usarlos en un día difícil: la línea sigue igual, pero no se puede contar con ellos.
+	var t: Array = estado(id).get("t", _SIN)
+	return 0 if t.is_empty() or _semana() >= int(t[0]) else int(t[1])
+
+
+func usar_reserva(id: String, n: int, semanas: int) -> void:
+	## Se usaron `n` vehículos de reserva: pasan a revisión esas semanas (se suman a los que ya estaban).
+	var s: Dictionary = (_ref.get_ref() as MotorTurno).estado.extra[MODULO][id]
+	s["t"] = [_semana() + semanas, en_taller(id) + n]
+
+
+func corriendo(id: String, idx: int, parte: float) -> int:
+	## Vehículos en la calle para pasar cada `minutos[idx]`, sin la reserva.
+	var mo := de_linea(id)
+	return maxi(1, ceili(2.0 * float(estado(id)["km"]) * parte / float(mo["velocidad"]) * float(cfg()["reglas"]["minutos_hora"]) / float(mo["minutos"][idx])))
 
 
 func _demanda(id: String, idx: int, semanas: int) -> float:
@@ -241,11 +266,12 @@ func amanecer() -> void:
 		_m.fx.causa_en_curso = String(cfg()["reglas"]["texto_motivo"])
 		_m.fx.aplicar_efecto({"ind": "fiscal", "delta": c["caja"]}, 1.0, "")
 		if float(c["aprobacion"]) != 0.0:
-			_m.fx.aplicar_efecto({"ind": "aprobacion", "delta": c["aprobacion"]}, 1.0, _region(_m, String(ln["prop"])))
+			_m.fx.aplicar_efecto({"ind": "aprobacion", "delta": c["aprobacion"]}, 1.0, region(_m, String(ln["prop"])))
 		_m.fx.causa_en_curso = ""
 
 
-static func _region(_m: MotorTurno, prop: String) -> String:
+static func region(_m: MotorTurno, prop: String) -> String:
+	## La región donde está esa propuesta del Comité.
 	return String(_m.catalogo_propuestas.get(prop, _NADA).get("region", ""))
 
 
@@ -295,7 +321,7 @@ func reproducir(ent: Dictionary) -> void:
 func lote(id: String) -> Dictionary:
 	## El pedido de trenes que se puede hacer: {n, fiscal, semanas}. n es 0 si ya tiene los que sirven para la frecuencia más seguida.
 	var c: Dictionary = cfg()["reglas"]["compra"]
-	var tope := trenes_para(id, (de_linea(id)["minutos"] as Array).size() - 1, 1.0)
+	var tope := ceili(float(corriendo(id, (de_linea(id)["minutos"] as Array).size() - 1, 1.0)) * (1.0 + float(c["reserva_max"])))
 	var n := clampi(roundi(float(estado(id)["f"]) * float(c["parte"])), int(c["minimo"]), maxi(int(c["minimo"]), tope))
 	n = mini(n, maxi(0, tope - int(estado(id)["f"])))
 	return {"n": n, "fiscal": snappedf(float(n) * float(c["fiscal_por_tren"]) * float(de_linea(id)["capacidad"]) / float(c["capacidad_referencia"]), 0.1), "semanas": int(c["semanas"])}

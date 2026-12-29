@@ -389,6 +389,8 @@ func _jugada_compra(s: Dictionary) -> void:
 		_pista.text = Razones.texto({"razon": "metro_flota_completa"}) if int(s["i"]) < _minutos().size() - 1 else Idioma.t("Ya pasa lo más seguido que puede.")
 		return
 	_chip(Idioma.t("Caja: −%s") % Tema.dec(float(l["fiscal"])), -1)
+	var res := _metro().reserva(_id)
+	_chip(Idioma.t("Reserva: %d a %d") % [res, res + n], 1)
 	var k := _alcanza(int(s["f"]) + n)
 	var ya := _alcanza(int(s["f"]))
 	if k > ya:  # solo se promete lo que hoy no se puede
@@ -398,7 +400,7 @@ func _jugada_compra(s: Dictionary) -> void:
 	elif k > ya:
 		pass
 	elif k == _minutos().size() - 1:
-		_pista.text = "Servirán cuando abra el resto de la línea."
+		_pista.text = "Servirán cuando abra el resto de la línea." if float(s["p"]) < 1.0 else "Con más de reserva, un día difícil te pilla con qué responder."
 	else:
 		_pista.text = "Con este pedido todavía no alcanza para pasar más seguido: hará falta otro."
 	if motor.estado.ind("fiscal") < float(l["fiscal"]):
