@@ -204,7 +204,7 @@ func _metro_existente(d: Dictionary) -> void:
 			et.font_size = 64
 			et.pixel_size = COMUNA_ALTO / 64.0
 			et.outline_size = 0
-			et.modulate = Tema.CREMA.lerp(Tema.GRIS_CLARO, 0.42)
+			et.modulate = Tema.CREMA.lerp(Tema.GRIS_CLARO, 0.35)
 			et.render_priority = -20  # antes que las líneas y las calles (transparentes): quedan encima del nombre, como en el video
 			et.shaded = false
 			et.rotation_degrees.x = -90.0

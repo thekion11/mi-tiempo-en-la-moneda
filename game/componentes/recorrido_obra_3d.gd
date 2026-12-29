@@ -387,8 +387,9 @@ func ir_a(t: float) -> void:
 	else:
 		_cam.look_at_from_position(pos, mira, Vector3.UP)
 	for et in comunas:  # el nombre de la comuna, tendido en el suelo, con la parte de arriba hacia donde mira la cámara
-		if is_instance_valid(et):
+		if is_instance_valid(et):  # de cerca, tenue: en la toma baja las letras gigantes tapaban la escena
 			et.rotation.y = _cam.global_rotation.y
+			et.modulate.a = clampf((_cam.global_position.y - et.position.y) / 25.0, 0.2, 1.0)
 	_vp.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
 
 
