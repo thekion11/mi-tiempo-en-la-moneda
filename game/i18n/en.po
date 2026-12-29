@@ -24319,3 +24319,12 @@ msgstr "Also back to normal: %s."
 msgctxt "firma"
 msgid "Presidencia de la República"
 msgstr "President of the Republic"
+
+msgid "Quien tiene más años en la judicatura"
+msgstr "The one with the longest time on the bench"
+
+msgid "Quien mejor conoce la región"
+msgstr "The one who knows the region best"
+
+msgid "Quien te recomendó tu ministro de Justicia"
+msgstr "The one your justice minister recommended"

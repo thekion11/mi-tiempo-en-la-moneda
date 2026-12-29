@@ -37,6 +37,7 @@ func _init() -> void:
 		m.terminar_turno()
 		_pantallas(m, quien)
 		_segunda_vuelta(m, quien)
+		_familia(m, quien)
 		LiberarMotor.liberar(inst)
 		LiberarMotor.liberar(m)
 	if _fallos == 0:
@@ -66,7 +67,38 @@ func _segunda_vuelta(m: MotorTurno, quien: String) -> void:
 	m.estado.partido.erase(ReglasGuardado.MARCA)
 	_check(UmbralEleccion.gana(m, 51.0, UmbralEleccion.vuelta(m)) and not UmbralEleccion.gana(m, 50.0), "%s: de hoy, contra la suya" % quien)
 	m.estado.partido[ReglasGuardado.MARCA] = marca
+	# quienes la usan: la encuesta, la franja «adelante / detrás» y el conteo por región
+	var etapa := m.estado.etapa
+	var encuestas := m.estado.encuestas.duplicate(true)
+	var aprob := m.estado.ind("aprobacion")
+	m.estado.etapa = "campana"
+	for hoy in [false, true]:
+		if hoy:
+			m.estado.partido.erase(ReglasGuardado.MARCA)
+		Encuestas.registrar(m)
+		_check(is_equal_approx(float(m.estado.encuestas.back()["umbral"]), snappedf(UmbralEleccion.de_ronda(m, 2 if hoy else 1), 0.1)), "%s, de hoy %s: umbral de la encuesta (%s)" % [quien, hoy, m.estado.encuestas.back()["umbral"]])
+		m.estado.encuestas.clear()
+		m.estado.indicadores["aprobacion"] = 51.0
+		_check(String(m.mod.campana.momento()["situacion"]) == ("adelante" if hoy else "detras"), "%s, de hoy %s: con 51 en la segunda vuelta" % [quien, hoy])
+		var mitad := {}
+		for id in m.estado.aprobacion_regional:
+			mitad[id] = 50.0
+		var det := VotoRegional.calcular(m.regiones, mitad, 0.0, 0.0, 100.0, 50.0, 0.0, 0, 1, 2, {}, ReglasGuardado.rige(m.estado, ReglasGuardado.CONTENIDO))
+		_check(bool(det["regiones"][0]["gana_gobierno"]) != hoy, "%s, de hoy %s: una región con el 50 justo" % [quien, hoy])  # el total nacional redondea
+	m.estado.etapa = etapa
+	m.estado.encuestas.assign(encuestas)
+	m.estado.indicadores["aprobacion"] = aprob
+	m.estado.partido[ReglasGuardado.MARCA] = marca
 	m.estado.ronda_electoral = ronda
+
+
+func _familia(m: MotorTurno, quien: String) -> void:
+	## Una partida de antes que trajera la familia de la Carrera no se rompe por los datos que entonces no existían.
+	var c: Dictionary = m.catalogo_leyes["noche_moneda"]
+	m.estado.partido["vida"] = {"familia": {"padres": "contigo", "casa": "bien", "roles": {"hijo": {"nombre": "Ana", "fem": true, "edad": 3}}}}
+	_check(not (c["familia"] as Dictionary).has("carrera") and NocheFamilia.inicial(m, c) == c["familia"]["inicial"], "%s: la cercanía de siempre" % quien)
+	_check(NocheFamilia.en_publico(m, "hijo", 1, c), "%s: el hijo de siempre sale en las escenas" % quien)
+	m.estado.partido.erase("vida")
 
 
 func _huella(m: MotorTurno) -> String:
