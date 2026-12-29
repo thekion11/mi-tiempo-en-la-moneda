@@ -39,8 +39,8 @@ FUENTES = {
     "lineas_personajes.json": ("", "", ["**"]),
     "desenlaces.json": ("", "", ["**"]),
     "metas.json": ("", "id", ["nombre", "descripcion", "sector_nombre"]),
-    "ministros.json": ("", "id", ["alias", "cartera", "rasgo", "frase", "bio"]),
-    "asesores.json": ("", "id", ["nombre", "perfil", "historia", "consejos.*", "roce.linea"]),
+    "ministros.json": ("", "id", ["alias", "cartera", "rasgo", "frase", "bio", "voz.muletillas.*"]),
+    "asesores.json": ("", "id", ["nombre", "perfil", "historia", "consejos.*", "roce.linea", "voz.muletillas.*"]),
     "subsidios.json": ("", "id", ["nombre", "base_legal"]),
     "ideologia.json": ("", "", ["preguntas.*.texto", "preguntas.*.opciones.*.etiqueta", "banco.*.texto", "banco.*.opciones.*.etiqueta", "perfiles.*.nombre", "perfiles.*.descripcion"]),
     "propuestas.json": ("", "id", ["titulo", "variantes.*.nombre", "variantes.*.corrector_texto"]),
@@ -137,9 +137,9 @@ FUENTES = {
     "inauguraciones.json": ("", "", ["familias.*.nombre", "familias.*.boton", "familias.*.corto", "familias.*.tomas.*.texto", "familias.*.tomas.*.sin_estaciones", "remates.*"]),  # inauguraciones con detalle (solo presentación)
     # r8: voz escrita (piezas por registro; las claves del generador que buscan palabras en los datos en español no se traducen),
     # figuras con cara fuera del elenco y autoridades regionales ficticias.
-    "voces_escritas.json": ("", "", ["nucleos.*.*.*.*", "tuteo.*.*.*", "contexto.*.*.*", "oficios.*.*", "humor.*.*", "estilo_animo.*.*.*", "respuestas.*.*.*", "generador.familias.*.aperturas.*", "generador.familias.*.cierres.*", "generador.temas_ministerio.*.*", "generador.casa_ministerio.*", "generador.temas_grupo.*.*", "generador.casa_grupo.*", "generador.vocativo.*", "generador.origen.*", "generador.origenes.*.1", "perfiles.*.temas.*", "perfiles.*.casa", "perfiles.*.aperturas.*", "perfiles.*.cierres.*", "perfiles.*.resumen"]),
+    "voces_escritas.json": ("", "", ["nucleos.*.*.*.*", "tuteo.*.*.*", "contexto.*.*.*", "oficios.*.*", "humor.*.*", "estilo_animo.*.*.*", "respuestas.*.*.*", "generador.familias.*.aperturas.*", "generador.familias.*.cierres.*", "generador.temas_ministerio.*.*", "generador.casa_ministerio.*", "generador.temas_grupo.*.*", "generador.casa_grupo.*", "generador.vocativo.*", "generador.muletillas_neutras.*.1", "generador.muletillas_tu.*.1", "generador.origen.*", "generador.origenes.*.1", "perfiles.*.temas.*", "perfiles.*.casa", "perfiles.*.aperturas.*", "perfiles.*.cierres.*", "perfiles.*.resumen"]),
     "instituciones.json": ("", "id", ["nombre", "cabeza", "como_se_nombra", "capitulo", "ley", "funciones.*"]),
-    "figuras_entorno.json": ("personajes", "id", ["rol", "rasgo", "bio", "lineas.*.*"]),
+    "figuras_entorno.json": ("personajes", "id", ["rol", "rasgo", "bio", "lineas.*.*", "voz.muletillas.*"]),
     "regiones_voz.json": ("", "", ["textos.temperamentos.*", "textos.cargo_gobernador", "textos.cargo_gobernadora", "textos.cargo_antes.*.gobernador", "textos.cargo_antes.*.gobernadora", "textos.cargo_alcalde", "textos.cargo_alcaldesa", "textos.pedido.*", "textos.pedido.opciones.*", "textos.protesta_gob.*", "textos.protesta_gob.opciones.*", "textos.protesta_alc.*", "textos.protesta_alc.opciones.*", "textos.apoyo.*", "textos.crisis.*.titulo", "textos.crisis.*.descripcion", "textos.crisis.*.opciones.*", "textos.nota_ui", "lineas.*.*.*", "regiones.*.obras.*", "regiones.*.identidad", "alcaldes.*.obra"]),
     # §R10: sabor de las cartas de proyectos reales, fichas de países y acuerdos, encuestadoras, y el mundo en inglés.
     "sabores_reales.json": ("", "", ["temas.*.lineas.*", "categorias.*.*", "tipos.*.*", "estado.*.*", "sectores.*.*", "modos.*.*", "etapas.*"]),
