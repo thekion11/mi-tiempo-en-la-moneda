@@ -2964,6 +2964,8 @@ Quinta de las cinco ideas de metro que eligió el dueño («Prepara las cinco»,
 
 **Bus** (`MapaDecor.llegadas`, `CapasMapa.llegadas_transporte`): en la región de cada obra de transporte terminada al cerrar la semana anterior (`ObrasVista.inauguradas`), según su familia (`CapasMapa.LLEGADA`, la misma tabla que el sonido de llegada de la ceremonia: teleférico, ascensor, barcaza, ciclovía y el resto no traen vehículo) llega durante 9 s al abrir el mapa un bus (corredor o flota de buses) o un tren de dos coches (Metro, tranvía o tren), en oro con borde oscuro. Con «Reducir movimiento» los barcos quedan quietos a media salida y no se dibuja la llegada.
 
+**Costo (29-dic-2026):** cada figura de los barcos y del vehículo era una llamada de dibujo y el mapa se repinta en cada cuadro; con tres barcos y dos llegadas el mapa costaba un 8 a 9 % más que en `main` (medido con `llvmpipe`, 390×844). Ahora `LoteTrazos` junta en una sola lista de triángulos los puertos, el velero y los barcos de carga, y en otra el bus o el tren: mismas figuras, colores y orden (comparado pixel a pixel: unos 50 píxeles de borde de los arcos distintos en todo el mapa). Con eso el mapa con barcos y llegadas cuesta un 10 % menos que el de `main` sin ellos, porque los puertos y el velero ya eran decenas de llamadas.
+
 **Pruebas:** `tests/test_mapa_carga.gd`. Captura: `tools/captura_mapa_carga.gd`.
 
 ## Sonidos propios de las inauguraciones (29-dic-2026)
