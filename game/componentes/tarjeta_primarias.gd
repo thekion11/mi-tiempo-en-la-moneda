@@ -3,7 +3,7 @@ extends RefCounted
 ## §R13: las primarias internas de tu partido al final de la oposición (PrimariasPartido). Dice quién te disputa la candidatura, cómo vas
 ## (cómodo, peleado o en riesgo) y qué te suma o te resta, en palabras. Solo presentación.
 
-const NIVELES := {"comodo": "Vas cómodo: la militancia te prefiere.", "peleado": "Vas peleado: cualquier tropiezo te puede costar la candidatura.", "riesgo": "Vas en riesgo de perder la candidatura."}
+const NIVELES := {"comodo": "Vas con ventaja: la militancia te prefiere.", "peleado": "La interna va reñida: cualquier tropiezo te puede costar la candidatura.", "riesgo": "Vas en riesgo de perder la candidatura."}
 const PARTES := {
 	"cohesion": ["Tu partido está unido", "Tu partido está dividido"],
 	"aprobacion": ["Tu aprobación te ayuda", "Tu aprobación te pesa"],
