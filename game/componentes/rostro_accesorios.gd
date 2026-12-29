@@ -41,6 +41,9 @@ static func lista(r: RostroPixel) -> Array:
 	var propio := String(r.rasgos.get("accesorio", ""))
 	if propio != "" and not out.has(propio):
 		out.append(propio)
+	for x: String in r.rasgos.get("lleva", []):  # lo que dice su rasgo_visual (RostroVestuario)
+		if not out.has(x):
+			out.append(x)
 	return out
 
 
@@ -63,7 +66,7 @@ static func cuerpo(r: RostroPixel) -> void:
 	var fem := int(r.rasgos.get("fem", -1)) == 1 or RostroRasgos.PELOS_FEM.has(String(r.rasgos.get("pelo", "")))
 	var acc := lista(r)
 	var con_corbata := acc.has("corbata") or (tipo == "traje" and not fem) or (tipo == "chaleco" and not fem)
-	if acc.has("humita"):
+	if acc.has("humita") or acc.has("sin_corbata"):
 		con_corbata = false
 	match tipo:
 		"blusa":
@@ -95,6 +98,8 @@ static func cuerpo(r: RostroPixel) -> void:
 				r.caja(f, 16 - m, f, 16 - m + 3, RostroPixel.CAMISA)
 				r.caja(f, 12 + m, f, 15 + m, RostroPixel.CAMISA_SOMBRA if f > 29 else RostroPixel.CAMISA)
 			_escote(r, RostroPixel.CAMISA, con_corbata)
+		"parka", "poleron", "camisa":
+			RostroVestuario.ropa(r, tipo)
 		_:  # traje y bata: solapas y escote en V
 			_escote(r, RostroPixel.CAMISA, con_corbata)
 			if tipo == "bata":
@@ -221,3 +226,5 @@ static func encima(r: RostroPixel) -> void:
 			"chapita":
 				r.caja(31, 20, 32, 21, RostroPixel.ACC_C)
 				r.pon(31, 20, RostroPixel.BRILLO)
+			_:
+				RostroVestuario.objeto(r, String(a))

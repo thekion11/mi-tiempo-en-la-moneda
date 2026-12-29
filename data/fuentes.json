@@ -1393,6 +1393,15 @@
     "es_ilustrativa": true
   },
   {
+    "id": "aduana_anuario_2024",
+    "institucion": "Servicio Nacional de Aduanas, Gobierno de Chile",
+    "titulo": "Anuario Estadístico 2024, capítulo 2, exportaciones por país de destino (participación 2024: China 37,3 %, Estados Unidos 16,1 %, Japón 8,1 %, Brasil 5,0 %, Corea del Sur 4,8 %, India 2,6 %, Perú 1,9 %, España 1,9 %, Países Bajos 1,9 % y México 1,8 %)",
+    "url": "https://www.aduana.cl/aduana/site/docs/20181214/20181214113928/anuario_estadistico_aduanas_2024.pdf",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false
+  },
+  {
     "id": "subrei_acuerdos_vigentes",
     "institucion": "Subsecretaría de Relaciones Económicas Internacionales (SUBREI), Gobierno de Chile",
     "titulo": "Acuerdos comerciales vigentes (data/acuerdos.json)",

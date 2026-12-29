@@ -11,10 +11,13 @@ var seleccion: String = ""
 var relaciones: Dictionary = {}  # iso -> relación actual (base + eventos de la partida)
 var pines: Dictionary = {}  # iso -> texto de la gestión exterior (PR-06: cartas de política exterior jugadas)
 var tensiones: Dictionary = {}  # iso -> tensión con el vecino (MotorExterior, 15-dic-2026): anillo rojo desde «Tensión»
+var rutas: Array[Dictionary] = []  # exportaciones por destino (RutasComercio); vacío: sin líneas
+var _relieve: Texture2D  # se guarda: si no, se suelta al terminar de dibujar
 var _tri: Dictionary = {}  # iso -> Array[PackedVector2Array] ya limpios
 var margen_sup: float = 0.0  # alto de la franja de fichas exteriores (§EE), si hay
 var ancho_lateral: float = 0.0  # formato horizontal: ancho del panel lateral (las potencias van ahí, no dibujadas)
 var acepta_cartas: bool = false  # §EE: el panel escucha carta_soltada
+const RELIEVE := "res://data/geo/relieve_sudamerica.png"  # sombreado real (tools/geo/relieve_sudamerica.py), sobre el color de cada país
 ## Capitales de los países que se dibujan (§FB, mejora #122): nombre, latitud, longitud, lado del rótulo (-1 izquierda,
 ## 1 derecha) y, si hace falta, cuánto baja el rótulo para no tocar a otro. Coordenadas reales (fuente: data/fuentes.json › capitales_sudamerica_2026); La Paz es la sede de gobierno de
 ## Bolivia (la capital constitucional es Sucre).
@@ -29,6 +32,7 @@ const CAPITALES := [
 func cargar(geo: Dictionary, vecinos: Dictionary) -> void:
 	_geo = geo
 	_vec = vecinos
+	_relieve = load(RELIEVE)
 	for iso in geo["paises"].keys():
 		var lista: Array[PackedVector2Array] = []
 		for c in geo["paises"][iso]["contornos"]:
@@ -82,6 +86,8 @@ func _draw() -> void:
 		return
 	var r := _area()
 	var rel: Dictionary = _vec["paises"]
+	RutasComercio.lineas(self, rutas, r)
+	var bordes: Array = []  # los contornos van sobre el relieve
 	for iso in _tri.keys():
 		var col := Tema.color_aprobacion(float(relaciones.get(iso, rel.get(iso, {}).get("relacion", 50.0))))
 		if iso == "CHL":
@@ -92,9 +98,13 @@ func _draw() -> void:
 				pts.append(_a_pantalla(p, r))
 			draw_colored_polygon(pts, col.darkened(0.15 if iso != seleccion else 0.0))
 			pts.append(pts[0])
-			draw_polyline(pts, Color(0.04, 0.13, 0.21) if iso != seleccion else Tema.CREMA, 1.2 if iso != seleccion else 2.2, true)
+			bordes.append([pts, iso == seleccion])
+	draw_texture_rect(_relieve, r, false)
+	for b: Array in bordes:
+		draw_polyline(b[0], Color(0.04, 0.13, 0.21) if not b[1] else Tema.CREMA, 1.2 if not b[1] else 2.2, true)
 	var f := Tema.fuente_texto(600)
 	_capitales(r, f)
+	RutasComercio.rotulos(self, rutas, r, f)
 	for iso in tensiones.keys():  # tensión alta con un vecino: anillo de alerta sobre el país (más grueso en crisis)
 		if _tri.has(iso) and float(tensiones[iso]) >= 55.0:
 			var c := _centro(String(iso), r) + Vector2(14.0, -16.0)  # al costado del centro: no tapa la capital
