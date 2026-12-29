@@ -363,7 +363,7 @@
     "nota": "§R7 (revisión 22-dic-2026, dueño: «usa el espacio sobrante para completar todo lo encontrado ... que en todo las partes superemos el ochenta de 100»): escándalos menos frecuentes (gabinete › identidad › escala_riesgo_auto baja de 0,15 a 0,06 y delegacion › prob_escandalo_si_falla de 0,15 a 0,05) y más pesados (3 de aprobación y 2,5 de capital; antes 2 y 2). Cifras ILUSTRATIVAS."
   },
   "obras": {
-    "tramos": {"nota": "Dueño, 24-dic-2026 (canal mis-anos, «Sí a las dos»: abrir el Metro por etapas, porque completo tarda más que un gobierno). Las obras de estas propuestas del Comité abren un primer tramo al llegar a `umbral` de su avance: llega esa `fraccion` de lo prometido (aprobación incluida) y el resto al terminar; la suma no cambia. Cifras del diseño (inauguraciones/DISENO_INAUGURACIONES.md §7), confirmadas por el dueño el 24-dic-2026 («Sí, esas cifras»). El tren a Valparaíso se sumó el 29-dic-2026 (registro de la semana, n.º 16: dos de sus tres variantes no cabían en un gobierno).", "propuestas": ["prop_metro_suroriente", "prop_metro_norte", "prop_tren_valparaiso", "libre_metro", "libre_viaducto"], "umbral": 0.45, "fraccion": 0.4},
+    "tramos": {"nota": "Dueño, 24-dic-2026 (canal mis-anos, «Sí a las dos»: abrir el Metro por etapas, porque completo tarda más que un gobierno). Las obras de estas propuestas del Comité abren un primer tramo al llegar a `umbral` de su avance: llega esa `fraccion` de lo prometido (aprobación incluida) y el resto al terminar; la suma no cambia. Cifras del diseño (inauguraciones/DISENO_INAUGURACIONES.md §7), confirmadas por el dueño el 24-dic-2026 («Sí, esas cifras»). El tren a Valparaíso se sumó el 29-dic-2026 (registro de la semana, n.º 16: dos de sus tres variantes no cabían en un gobierno).", "propuestas": ["prop_metro_suroriente", "prop_metro_norte", "prop_tren_valparaiso", "libre_metro", "libre_viaducto"], "desde_version": {"prop_tren_valparaiso": 22}, "umbral": 0.45, "fraccion": 0.4},
     "ritmo": 0.7,
     "nota_ritmo": "§R7 (revisión 22-dic-2026, dueño: «usa el espacio sobrante para completar todo lo encontrado ... que en todo las partes superemos el ochenta de 100»): las obras avanzan ritmo × 7 días por semana (antes 7) y acelerar una obra suma 2 días (antes 5); caben 3 obras a la vez sin recargo de riesgo (dinamica › max_obras_concurrentes, antes 5). El experto terminaba 53-85 obras por mandato y el final «constructor» (30 obras) salía sin esfuerzo; ahora exige acelerar obras toda la partida. Cifras ILUSTRATIVAS.",
     "prob_retraso_por_riesgo": 0.005,
@@ -2896,6 +2896,10 @@
               "texto": "Esperar el fallo: ocho semanas de atraso y, si pierdes, cuatro más y mitigaciones",
               "efectos": [],
               "obra_dias": 40,
+              "antes": {
+                "texto": "Esperar el fallo",
+                "obra_dias": 56
+              },
               "fallo": {
                 "semanas": 8,
                 "prob_rechaza": 0.65,

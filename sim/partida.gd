@@ -109,6 +109,7 @@ static func _crear_para_reproducir(datos: Dictionary, guardado: Dictionary) -> M
 	if int(guardado["version"]) < ValidarGuardado.VERSION_SEMANA_PARTIDO and partido.has("semana_partido"):
 		partido = partido.duplicate(true)
 		partido.erase("semana_partido")  # migración desde la 17: sin semana del partido, mismo calendario de la etapa previa que antes (§ER)
+	partido = ReglasGuardado.marcar(partido, int(guardado["version"]))  # una partida de antes sigue con las reglas de entonces
 	var motor := crear(datos, int(guardado["semilla"]), partido, true)  # sin copiar las leyes: copiarlas (y liberarlas) costaba ~5 ms por guardado
 	motor.economia.diferir_informe = true  # los informes de las semanas que se reproducen no se muestran: solo el de la última se completa (§EX)
 	return motor

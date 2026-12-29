@@ -81,20 +81,21 @@ static func semana(m: MotorTurno, nom: Nombramientos, sg: int) -> void:
 
 static func al_iniciar_obra(m: MotorTurno, nom: Nombramientos, carta: Dictionary, region: String) -> void:
 	## Lo llama Nombramientos.al_dictar al jugar una carta con obra: un reclamo ante el Tribunal Ambiental, a veces (con tope por gobierno).
-	if LineasReales.de_carta(m, String(carta["id"])).is_empty():  # las líneas reales de Metro abren en su fecha, sin obra tuya que revisar
+	if not ReglasGuardado.rige(m.estado, ReglasGuardado.TRIBUNAL) or LineasReales.de_carta(m, String(carta["id"])).is_empty():  # las líneas reales de Metro abren en su fecha, sin obra tuya que revisar
 		_reclamo(m, nom, region, String(carta["id"]), "")
 
 
 static func al_aprobar_linea(m: MotorTurno, nom: Nombramientos, obra: Dictionary) -> void:
 	## Lo mismo para una línea del Comité o trazada a mano (Metro, tren, corredor), que no nace de una carta.
-	_reclamo(m, nom, String(obra["region"]), "", String(obra["id"]))
+	if ReglasGuardado.rige(m.estado, ReglasGuardado.TRIBUNAL):
+		_reclamo(m, nom, String(obra["region"]), "", String(obra["id"]))
 
 
 static func _reclamo(m: MotorTurno, nom: Nombramientos, region: String, carta: String, obra: String) -> void:
 	if not activo(m, nom) or m.estado.etapa != "gobierno" or not pendiente(nom).is_empty():
 		return
 	var ev := evento_def(m, "reclamo_ambiental")
-	if ev.is_empty() or LineasReales.hoy(m) < EscenarioCalendario.dias(String(ev["desde"])):  # antes no había tribunales ambientales
+	if ev.is_empty() or ReglasGuardado.rige(m.estado, ReglasGuardado.TRIBUNAL) and LineasReales.hoy(m) < EscenarioCalendario.dias(String(ev["desde"])):  # antes no había tribunales ambientales
 		return
 	var sem := m.eventos.semana_abs()
 	if nom.azar("amb:%d:%s" % [sem, carta + obra]) >= float(ev["prob"]):
@@ -114,7 +115,9 @@ static func _abrir(m: MotorTurno, nom: Nombramientos, ev: Dictionary, region: St
 	var nue: Dictionary = (nom.st() as Dictionary).get_or_add("nue", {})
 	var panel := bool(ev.get("en_panel", false))  # ritmo: se responde en la pestaña de instituciones y llega solo un aviso breve
 	var plazo := int(cfg(m)["plazo_panel_semanas" if panel else "plazo_semanas"])
-	nue["pend"] = {"id": id, "tipo": tipo, "vence": sem + plazo, "region": region, "carta": carta, "ciclo": m.estado.ciclo}
+	nue["pend"] = {"id": id, "tipo": tipo, "vence": sem + plazo, "region": region, "carta": carta}
+	if ReglasGuardado.rige(m.estado, ReglasGuardado.TRIBUNAL):
+		nue["pend"]["ciclo"] = m.estado.ciclo
 	if obra != "":
 		nue["pend"]["obra"] = obra
 	var e := _armar(m, nue["pend"])
@@ -134,13 +137,20 @@ static func _armar(m: MotorTurno, p: Dictionary) -> Dictionary:
 	if p.has("obra"):
 		vals["obra"] = String(_obra(m, String(p["obra"])).get("nombre", ""))
 	var ops: Array = []
-	for o in ev["opciones"]:
+	for i in range((ev["opciones"] as Array).size()):
+		var o := _opcion(m, ev, i)
 		ops.append({"texto": String(o["texto"]), "efectos": (o["efectos"] as Array).duplicate(true)})
 	var e := {"id": String(p["id"]), "titulo": Nombramientos.texto_de(String(ev["titulo"]), vals), "descripcion": Nombramientos.texto_de(String(ev["texto"]), vals),
 		"hora": "12:00", "votacion": null, "efectos": [], "menor": false, "opciones": ops, "vence": int(p["vence"])}
 	if region != "":
 		e["region"] = region
 	return e
+
+
+static func _opcion(m: MotorTurno, ev: Dictionary, idx: int) -> Dictionary:
+	## Una respuesta del evento; en una partida empezada antes del cambio, con su texto y sus días de entonces (`antes`).
+	var o: Dictionary = ev["opciones"][idx]
+	return o["antes"].merged({"efectos": o["efectos"]}) if o.has("antes") and not ReglasGuardado.rige(m.estado, ReglasGuardado.TRIBUNAL) else o
 
 
 static func espera_fallo(nom: Nombramientos) -> bool:
@@ -196,7 +206,7 @@ static func decidir(m: MotorTurno, nom: Nombramientos, idx: int) -> Dictionary:
 	## Tu respuesta (ya verificada y registrada por NombramientosSenado.actuar).
 	var nue: Dictionary = nom.st()["nue"]
 	var p: Dictionary = nue["pend"]
-	var op: Dictionary = evento_def(m, String(p["tipo"]))["opciones"][idx]
+	var op := _opcion(m, evento_def(m, String(p["tipo"])), idx)
 	var ef: Array = []
 	for x in op["efectos"]:
 		var e2 := {"ind": x["ind"], "delta": float(x["delta"])}

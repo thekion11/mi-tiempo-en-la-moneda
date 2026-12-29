@@ -148,7 +148,7 @@ static func apertura_obra(motor: MotorTurno, dias: int, region: String, sube_rie
 	var ob: Dictionary = motor.obras.leyes["obras"]
 	var o := {"region": region, "dias_totales": dias, "dias_avanzados": 0, "propuesta": propuesta}
 	var tr: Dictionary = ob.get("tramos", {})
-	var con_tramo := (tr.get("propuestas", []) as Array).has(propuesta)
+	var con_tramo := motor.obras.por_tramos(motor.estado).has(propuesta)
 	var hitos := ObrasVista.semanas_hasta(motor, o, [float(tr["umbral"]) * float(dias) if con_tramo else 0.0, float(dias)], sube_riesgo)  # aprobarla ya sube el riesgo
 	var sem := maxi(1, hitos[1])
 	var quedan := motor.turnos_mandato() - motor.estado.turno_actual
