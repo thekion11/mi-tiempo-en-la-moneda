@@ -166,6 +166,11 @@ FUENTES = {
 # Épocas históricas (data/epocas/): las mide tools/i18n_epocas.py con rutas estables por id (todos los textos visibles: cartas, eventos,
 # ramas, medidor, finales, legitimidad, cáscara, figuras y fuentes); aquí solo se suman al resumen y a --verificar y --sellar.
 import i18n_epocas  # noqa: E402  (tools/ está en sys.path al correr la herramienta)
+import i18n_resto  # noqa: E402  (29-dic-2026: rutas de leyes.json y vecinos.json que no se medían, y las frases que arma sim/)
+FUENTES["leyes.json"] = (FUENTES["leyes.json"][0], FUENTES["leyes.json"][1], FUENTES["leyes.json"][2] + i18n_resto.LEYES)
+FUENTES.update(i18n_resto.FUENTES)
+for _a, _r in i18n_resto.MAS.items():
+    FUENTES[_a] = (FUENTES[_a][0], FUENTES[_a][1], FUENTES[_a][2] + _r)
 IGNORAR = {"game/componentes/rostro_rasgos.gd", "game/traduccion_plantillas.gd"}  # tablas de palabras clave que se buscan en las biografías en español
 PLANTILLAS = {"Inaugurar: ", "Acelerar: ", "Relicitar: ", "Ampliar: ", "Conservar: "}  # prefijos de tools/generar_cartas.py (data/i18n/en/plantillas.json)
 
@@ -302,8 +307,16 @@ def textos_datos(archivo: str) -> dict[str, dict[str, str]]:
 
 
 def capa(archivo: str) -> dict:
-    ruta = CAPA / archivo.replace("/", "_")  # épocas: capa plana (epocas_colonia.json)
-    return json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {"textos": {}}
+    ## La capa de un archivo de data/: la suya (épocas: plana, epocas_colonia.json) más las que la continúan con el mismo «archivo»
+    ## (leyes_resto.json sigue a leyes.json: textos agregados sin tocar la capa grande, que otras ramas también editan).
+    ruta = CAPA / archivo.replace("/", "_")
+    c = json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {"textos": {}}
+    for extra in sorted(CAPA.glob(ruta.stem + "_*.json")):
+        x = json.loads(extra.read_text(encoding="utf-8"))
+        if isinstance(x, dict) and x.get("archivo") == archivo:
+            for k, v in x.get("textos", {}).items():
+                c["textos"][k] = {**c["textos"].get(k, {}), **v} if isinstance(v, dict) else v
+    return c
 
 
 def traducciones(archivo: str) -> dict[str, dict[str, str]]:
@@ -347,6 +360,13 @@ def main() -> int:
                 for t, lugares in sorted(ui.items()):
                     if not po.get(t) and any(lg.startswith(archivo + ":") for lg in lugares):
                         print(f"        falta: {t!r}")
+    sim_ok, sim_faltan, en_334 = i18n_resto.sim(textos_ui, po, ui)
+    pr = f"; {en_334} más los traduce game/frases_sim.gd (PR #334)" if en_334 else ""
+    print(f"FRASES DE sim/ EN PANTALLA: {len(sim_ok)}/{len(sim_ok) + len(sim_faltan)} traducidas "
+          f"({100.0 * len(sim_ok) / max(1, len(sim_ok) + len(sim_faltan)):.1f} %){pr}")
+    for t, lugares in sorted(sim_faltan.items(), key=lambda x: x[1][0]):
+        if faltan and (not filtro or any(lg.startswith(filtro + ":") for lg in lugares)):
+            print(f"        falta: {lugares[0]} {t!r}")
     for k, v in po.items():
         if v and marcas_rotas(k, v):
             print(f"  MARCAS DISTINTAS en en.po: {k!r} -> {v!r}")
