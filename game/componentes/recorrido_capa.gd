@@ -218,6 +218,8 @@ func _ancho_filas(f: Font, filas: Array) -> float:
 		for c in fila:
 			a += _ancho_insignia(f, String(c["texto"]))
 		w = maxf(w, a)
+	if not filas.is_empty():  # el rótulo COMBINACIÓN sobre las insignias, como en el video
+		w = maxf(w, f.get_string_size(Idioma.t("COMBINACIÓN"), HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_COMBINA - 2).x)
 	return w
 
 
@@ -228,7 +230,7 @@ func _ancho_insignia(f: Font, texto: String) -> float:
 
 func _alto(filas: Array) -> float:
 	## El alto de la caja de estación con el nombre y sus filas de insignias.
-	return TAM_ESTACION + 9.0 + 20.0 * filas.size()
+	return TAM_ESTACION + 9.0 + 20.0 * filas.size() + (13.0 if not filas.is_empty() else 0.0)  # + el rótulo COMBINACIÓN
 
 
 func _estacion(f: Font, r: Dictionary, zona: Rect2) -> void:
@@ -288,10 +290,12 @@ func _estacion(f: Font, r: Dictionary, zona: Rect2) -> void:
 	_dos_filas[texto] = dos
 	_caja(rc, Color(Tema.CREMA, 0.95 * a), Color(r["color"], a))
 	draw_string(f, rc.position + Vector2(9, TAM_ESTACION + 3), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_ESTACION, Color(Tema.TINTA, a))
+	if not filas.is_empty():
+		draw_string(f, rc.position + Vector2(9, TAM_ESTACION + 17), Idioma.t("COMBINACIÓN"), HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_COMBINA - 2, Color(Tema.GRIS_CLARO, a))
 	for i in range(filas.size()):
 		var x := rc.position.x + 9.0
 		for c in filas[i]:
-			x += _insignia(f, Vector2(x, rc.position.y + TAM_ESTACION + 7.0 + 20.0 * i), String(c["texto"]), c["color"], a) + 3.0
+			x += _insignia(f, Vector2(x, rc.position.y + TAM_ESTACION + 20.0 + 20.0 * i), String(c["texto"]), c["color"], a) + 3.0
 	if con_banos:
 		_icono_banos(Rect2(rc.end.x - 32.0, rc.position.y + 3.0, 28.0, 16.0), int(r["banos"]))
 	_ocupado.append(rc)

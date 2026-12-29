@@ -38,6 +38,7 @@ var _camino: Array[Vector3] = []  # recorrido principal (sin ida y vuelta), ya s
 var _largos: Array[float] = []
 var _segmentos: MultiMesh
 var _uniones: MultiMesh
+var _sombra: MultiMesh  # RecorridoSombra: crece con los tramos
 var _n_seg := 0
 var _ramales: Array[Dictionary] = []  # {s, nodo, puntos}
 var _estaciones_nuevas: Array[Dictionary] = []  # {s, rotulo, i, mm}
@@ -85,6 +86,7 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 	var aspecto := size.x / size.y if size.y > 0.0 else 0.46
 	var lado_m := (maxf((mx.x - mn.x) * REAL_W_M, (mx.y - mn.y) * REAL_H_M) * 1.9 + 5500.0) * maxf(1.25, aspecto * 1.2)  # que el mapa llene la vista final: en vertical quedaba una franja vacía arriba
 	var tam := Vector2(lado_m / REAL_W_M, lado_m / REAL_H_M)
+	cerca_ruta = traz
 	_construir(Rect2((mn + mx) * 0.5 - tam * 0.5, tam))  # sin recortar al mapa: más allá del borde sigue el terreno, sin franja gris
 	for h in _trazado_nodo.get_children():
 		h.queue_free()
@@ -134,6 +136,7 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 	var tramos: Array[Transform3D] = []
 	for k in range(_camino.size() - 1):
 		tramos.append(_tramo(_camino[k], _camino[k + 1], ancho, grueso))
+	_sombra = RecorridoSombra.armar(self, _camino, ancho)  # antes que la línea: queda debajo en el orden de dibujo
 	var nodo_seg := _multi(tramos, mat, [], not elevada)  # subterránea: cinta plana como las demás; viaducto: con alto
 	_segmentos = nodo_seg.multimesh
 	_n_seg = tramos.size()
@@ -286,7 +289,7 @@ func _estaciones_de(linea: Dictionary, previas: Array) -> void:
 		if e["comb"] and float(e["extra"]) > 0.05:  # aro centrado en la línea nueva y un pasillo angosto hasta la otra estación
 			e["rotulo"]["p"] = e["a"]
 			e["rotulo"]["radio"] = 1.02 * _lod
-			e["pasillo"] = RecorridoPasillo.armar(self, Vector3(e["a"].x, e["a"].y + ALTO_ANDEN, e["a"].z), e["b"], 0.2 * _lod, 0.08 * _lod, 0.06)
+			e["pasillo"] = RecorridoPasillo.armar(self, Vector3(e["a"].x, e["a"].y + ALTO_ANDEN, e["a"].z), e["b"], 0.11 * _lod, 0.05 * _lod, 0.06)  # angosto, más que la línea: un pasillo, no otra vía
 		e["alto"] = 0.06 if e["comb"] else 0.05  # bajos: el tren va siempre encima de su andén (antes el aro tapaba un coche)
 
 
@@ -355,6 +358,7 @@ func ir_a(t: float) -> void:
 	var punta := (_paradas[0] + ADELANTE) * smoothstep(0.55, 1.0, _t / T_ENTRADA) if _t < T_ENTRADA else minf(1.0, s + ADELANTE)  # crece al bajar; luego, delante de la cámara
 	var n := mini(_largos.bsearch(punta * _largos[-1]), _n_seg)
 	_segmentos.visible_instance_count = n
+	_sombra.visible_instance_count = n
 	_uniones.visible_instance_count = mini(n + 1, _camino.size()) if punta > 0.0 else 0
 	for r in _ramales:
 		(r["nodo"] as Node3D).visible = punta + 0.001 >= float(r["s"]) and punta > 0.0

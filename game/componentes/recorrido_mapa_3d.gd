@@ -17,6 +17,9 @@ const COMUNA_ALTO := 2.4  # alto de las letras del nombre de comuna en el suelo 
 var grosor := RecorridoGrosor.new()  # ancho de líneas y estaciones que sigue a la cámara (1 de cerca, grosor_final de lejos)
 var grosor_final := 1.0
 var otras_lineas: Array[Vector3] = []  # puntos (cada ~30 m) del Metro abierto y de las líneas previas del jugador  # el de antes (_lod): las líneas se leen en la vista de la ciudad y en la final
+var cerca_ruta: Array = []  # trazado de la línea nueva (0..1): junto a ella se dibujan todas las calles, aunque la ciudad sea grande
+const CELDA := 0.025  # ~650 m: con las vecinas, una franja de ~2 km a cada lado de la línea nueva
+var _celdas := {}
 var _metro_cerca: Array[Vector3] = []  # puntos de las líneas existentes, para separar la nueva cuando corre encima
 
 
@@ -66,15 +69,19 @@ func _construir(ventana: Rect2) -> void:
 	_lod = 1.0  # medidas reales en la geometría; el sombreador las ensancha de lejos (RecorridoGrosor)
 	_escena.add_child(_relieve())
 	_escena.add_child(_parques(d.get("parques", [])))
+	_marcar_ruta()
 	var max_cl := 4 if dim_km <= 14.0 else (3 if dim_km <= 22.0 else 2)  # más calles que el mapa del Comité: el video muestra la trama
 	var anchos := [0.34, 0.26, 0.2, 0.14, 0.1]  # autopista, troncal, avenida, calle, pasaje
 	var por_clase: Array = [[], [], [], [], []]
 	for k in d.get("calles", []):
 		var cl := clampi(int(k["c"]), 0, 4)
-		if cl > max_cl:
+		var lejos := cl > max_cl  # calle chica en una ciudad grande: solo cerca de la línea nueva, donde baja la cámara
+		if lejos and _celdas.is_empty():
 			continue
 		var pl: Array = k["p"]
 		for i in range(pl.size() - 1):
+			if lejos and not _celdas.has(Vector2i(floori(float(pl[i][0]) / CELDA), floori(float(pl[i][1]) / CELDA))):
+				continue
 			if _en_ventana(pl[i]) or _en_ventana(pl[i + 1]):
 				(por_clase[cl] as Array).append(_tramo(_pos(pl[i], 0.04 + 0.004 * (4 - cl)), _pos(pl[i + 1], 0.04 + 0.004 * (4 - cl)), anchos[cl] * _lod, 0.02))
 	for cl in range(5):
@@ -190,6 +197,8 @@ func _metro_existente(d: Dictionary) -> void:
 	for l in d.get("lugares", []):  # lugares conocidos (Cementerio General, Mercado Central…): detalle en el seguimiento
 		if _en_ventana(l["p"]):
 			rotulos.append({"p": _pos(l["p"], 0.05), "texto": String(l["n"]), "tipo": "lugar", "color": Tema.GRIS_CLARO, "visible": true})
+			if String(l["n"]).begins_with("Parque") or String(l["n"]).begins_with("Cerro"):  # como en el video: el parque con su nombre en el pasto
+				comunas.append(_en_suelo(String(l["n"]), _pos(l["p"], 0.05), COMUNA_ALTO * 0.4, Tema.SUBE.darkened(0.45)))
 	_est_existentes = est
 	for c in por_color:  # alto fijo (hasta 0,38): no asoman sobre la línea nueva
 		_escena.add_child(_discos(por_color[c], 0.34 * _lod, 0.16, grosor.material((c as Color).darkened(0.25), true)))
@@ -199,18 +208,37 @@ func _metro_existente(d: Dictionary) -> void:
 	for c in RecorridoTrazado.COMUNAS:
 		var q := [(float(c[2]) - float(bb[0])) / (float(bb[2]) - float(bb[0])), (float(bb[3]) - float(c[1])) / (float(bb[3]) - float(bb[1]))]
 		if _en_ventana(q):  # como en el video: el nombre grande, escrito en el suelo, que se ve en perspectiva al bajar
-			var et := Label3D.new()
-			et.text = String(c[0]).to_upper()
-			et.font_size = 64
-			et.pixel_size = COMUNA_ALTO / 64.0
-			et.outline_size = 0
-			et.modulate = Tema.CREMA.lerp(Tema.GRIS_CLARO, 0.35)
-			et.render_priority = -20  # antes que las líneas y las calles (transparentes): quedan encima del nombre, como en el video
-			et.shaded = false
-			et.rotation_degrees.x = -90.0
-			et.position = _pos(q, 0.04)
-			_escena.add_child(et)
-			comunas.append(et)
+			comunas.append(_en_suelo(String(c[0]).to_upper(), _pos(q, 0.04), COMUNA_ALTO, Tema.CREMA.lerp(Tema.GRIS_CLARO, 0.35)))
+
+
+func _en_suelo(texto: String, p: Vector3, alto: float, color: Color) -> Label3D:
+	## Un nombre tendido en el suelo (comuna o parque); RecorridoObra3D lo gira con la cámara para que nunca se lea al revés.
+	var et := Label3D.new()
+	et.text = texto
+	et.font_size = 64
+	et.pixel_size = alto / 64.0
+	et.outline_size = 0
+	et.modulate = color
+	et.render_priority = -20  # antes que las líneas y las calles (transparentes): quedan encima del nombre, como en el video
+	et.shaded = false
+	et.rotation_degrees.x = -90.0
+	et.position = p
+	_escena.add_child(et)
+	return et
+
+
+func _marcar_ruta() -> void:
+	## Las celdas (y sus vecinas) por donde pasa la línea nueva, cada ~100 m del trazado.
+	_celdas.clear()
+	for i in range(cerca_ruta.size() - 1):
+		var a := Vector2(float(cerca_ruta[i][0]), float(cerca_ruta[i][1]))
+		var b := Vector2(float(cerca_ruta[i + 1][0]), float(cerca_ruta[i + 1][1]))
+		var n := ceili(a.distance_to(b) / 0.004) + 1
+		for k in range(n + 1):
+			var q := a.lerp(b, float(k) / n)
+			for dx in range(-1, 2):
+				for dy in range(-1, 2):
+					_celdas[Vector2i(floori(q.x / CELDA) + dx, floori(q.y / CELDA) + dy)] = true
 
 
 func _nombres_calles(d: Dictionary) -> void:
