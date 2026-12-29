@@ -220,6 +220,8 @@ const TEXTOS := {
 	"acuerdo_capitulo_hecho": "Ese capítulo ya está modernizado: elige otro capítulo u otro acuerdo.",
 	"acuerdo_negociando": "Ya hay una negociación comercial en curso: espera a que termine para empezar otra.",
 	"acuerdo_sin_capital": "No te alcanza el capital político para negociar: usa cartas que lo suban y vuelve a intentarlo.",
+	"acuerdo_suspendido": "Ese acuerdo hoy no rige: primero mejora la relación para que vuelva.",
+	"acuerdo_sin_tension": "Ese acuerdo está tranquilo: elige otro o sigue con tu semana.", "acuerdo_respuesta_reciente": "Acabas de responderles: espera unas semanas antes de insistir.",
 	"acuerdo_sin_propuesta": "No hay ninguna propuesta de un país abierta: espera la próxima, llega cada pocas semanas.",
 	"truco_invalido": "Ese truco no existe en esta etapa: elige otra estadística de la lista.",
 	"canje_promesa_no_pendiente": "Esa promesa ya está cumplida o no es tuya: elige otra promesa pendiente.",

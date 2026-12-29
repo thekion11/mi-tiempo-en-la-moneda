@@ -34,6 +34,15 @@ static func crear(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> vo
 			fila.add_child(b)
 		cuerpo.add_child(fila)
 		col.add_child(FilasUI.tarjeta(cuerpo))
+	for id: String in ac._st().get("sus", {}):  # en tensión o suspendidos: primero lo que espera respuesta (n.º 38)
+		var aviso := FilasUI.col(6)
+		aviso.name = "Tension_" + id
+		aviso.add_child(Tema.etiqueta(Idioma.t(String(ac.acuerdo(id)["nombre"])), 14, Tema.ORO, true))
+		aviso.add_child(Tema.etiqueta(PanelTension.estado_corto(motor, id), 12, Tema.TEXTO, false, 600))
+		var resp := PanelTension.boton(motor, id, avisar)
+		if resp != null:
+			aviso.add_child(resp)
+		col.add_child(FilasUI.tarjeta(aviso))
 	var neg := ac.negociacion()
 	if not neg.is_empty():
 		col.add_child(Tema.etiqueta(Idioma.t("En negociación: %s%s · termina la semana %d") % [Idioma.t(String(ac.acuerdo(String(neg["id"]))["nombre"])), "" if String(neg["cap"]) == "" else Idioma.t(" (capítulo %s)") % String(neg["cap"]), int(neg["fin"])], 12, Tema.ORO, false, 600))
@@ -49,6 +58,9 @@ static func crear(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> vo
 		var gana := TextosMundo.linea_acuerdo(String(a["id"]))  # §R10: qué gana y qué cede Chile
 		if gana != "":
 			cuerpo.add_child(Tema.etiqueta(gana, 11, Tema.TEXTO_SUAVE, false, 600))
+		var quienes := PanelTension.linea_regiones(motor, String(a["id"]))
+		if quienes != "":
+			cuerpo.add_child(Tema.etiqueta(quienes, 11, Tema.TEXTO_SUAVE))
 		if gob:
 			var chips := HFlowContainer.new()
 			chips.add_theme_constant_override("h_separation", 6)
@@ -60,6 +72,9 @@ static func crear(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> vo
 				b.disabled = hecho or not bool(ac.verificar("modernizar", String(a["id"]), String(c["id"]))["ok"])
 				b.pressed.connect(func() -> void: avisar.call(texto_resultado(ac.modernizar(String(a["id"]), String(c["id"])), "modernizar")))
 				chips.add_child(b)
+			var dejar := PanelTension.boton(motor, String(a["id"]), avisar) if SuspensionAcuerdos.situacion(ac, String(a["id"])).is_empty() else null
+			if dejar != null:
+				chips.add_child(dejar)
 			cuerpo.add_child(chips)
 		col.add_child(FilasUI.tarjeta(cuerpo))
 	col.add_child(FilasUI.titulo("Por negociar"))
@@ -73,6 +88,9 @@ static func crear(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> vo
 		var linea := TextosMundo.linea_acuerdo(String(a["id"]))  # §R10: qué ganaría y qué cedería Chile
 		if linea != "":
 			col.add_child(Tema.etiqueta(linea, 11, Tema.TEXTO_SUAVE, false, 600))
+		var toca := PanelTension.linea_regiones(motor, String(a["id"]))
+		if toca != "":
+			col.add_child(Tema.etiqueta(toca, 11, Tema.TEXTO_SUAVE))
 	if gob and not por_negociar.is_empty():
 		var v := ac.verificar("negociar", String(por_negociar[0]["id"]))
 		if not bool(v["ok"]):

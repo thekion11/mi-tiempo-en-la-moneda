@@ -22818,3 +22818,138 @@ msgstr "Map of Chile by %s: tap a region or use the region list"
 
 msgid "Ahora: %s"
 msgstr "Now: %s"
+
+msgid "Dejar el acuerdo"
+msgstr "Leave the agreement"
+
+msgid "Lo dejaste tú: hoy no rige."
+msgstr "You left it: it is not in force today."
+
+msgid "Suspendido desde la semana %d."
+msgstr "Suspended since week %d."
+
+msgid "La relación bajó %d puntos: lo suspenden en %s si no mejora."
+msgstr "Relations fell %d points: they will suspend it in %s unless things improve."
+
+msgid "%s y %d más"
+msgstr "%s and %d more"
+
+msgid "Le venden más: %s."
+msgstr "They sell more: %s."
+
+msgid "Compiten con sus productos: %s."
+msgstr "They compete with its products: %s."
+
+msgid "El acuerdo «%s» está en tensión: lo suspenden en %s. Responde en Mundo › Acuerdos."
+msgstr "The “%s” agreement is under strain: they will suspend it in %s. Respond in World › Agreements."
+
+msgid "{quien}: «Así no podemos seguir». Amenaza con suspender el acuerdo."
+msgstr "{quien}: “We can't go on like this.” They threaten to suspend the agreement."
+
+msgid "Puedes retirar a Chile de este acuerdo. Lo aplauden donde compiten con esos productos y lo sienten las regiones que les venden."
+msgstr "You can take Chile out of this agreement. It is cheered where people compete with those products and felt in the regions that sell to them."
+
+msgid "El acuerdo no rige. Si la relación mejora, vuelve."
+msgstr "The agreement is not in force. If relations improve, it comes back."
+
+msgid "DEJAR UN ACUERDO COMERCIAL"
+msgstr "LEAVE A TRADE AGREEMENT"
+
+msgid "ACUERDO SUSPENDIDO"
+msgstr "AGREEMENT SUSPENDED"
+
+msgid "ACUERDO EN TENSIÓN"
+msgstr "AGREEMENT UNDER STRAIN"
+
+msgid "El grupo de países socios"
+msgstr "The group of partner countries"
+
+msgid "Si se cae, pierdes %s de aprobación en %s."
+msgstr "If it falls, you lose %s approval in %s."
+
+msgid "Cuesta %s de capital."
+msgstr "Costs %s capital."
+
+msgid "Con eso basta: el acuerdo sigue."
+msgstr "That is enough: the agreement stands."
+
+msgid "Ayuda, pero todavía no basta."
+msgstr "It helps, but it is not enough yet."
+
+msgid "Relación %s."
+msgstr "Relations %s."
+
+msgid "Relación %s"
+msgstr "Relations %s"
+
+msgid "%s de aprobación donde compiten con ellos: %s."
+msgstr "%s approval where people compete with them: %s."
+
+msgid "El acuerdo se cae: %s de aprobación en %s."
+msgstr "The agreement falls: %s approval in %s."
+
+msgid "Sube %s en %s."
+msgstr "Up %s in %s."
+
+msgid "Capital −%s"
+msgstr "Capital −%s"
+
+msgid "Se suspende"
+msgstr "Suspended"
+
+msgid "Si no, todo sigue igual."
+msgstr "Otherwise, everything stays the same."
+
+msgid "Si no, sigue suspendido."
+msgstr "Otherwise, it stays suspended."
+
+msgid "Si no respondes y nada mejora, lo suspenden."
+msgstr "If you do not respond and nothing improves, they will suspend it."
+
+msgid "Chile dejó el acuerdo. Si cambias de idea, una delegación puede reabrirlo."
+msgstr "Chile left the agreement. If you change your mind, a delegation can reopen it."
+
+msgid "Acuerdo suspendido"
+msgstr "Agreement suspended"
+
+msgid "Acuerdo a salvo"
+msgstr "Agreement safe"
+
+msgid "Falta un poco"
+msgstr "Not quite there"
+
+msgid "Vuelve si mejoras la relación: visitas, cartas de política exterior o una delegación."
+msgstr "It comes back if you improve relations: visits, foreign policy cards or a delegation."
+
+msgid "Las regiones que les venden respiran tranquilas."
+msgstr "The regions that sell to them can breathe easy."
+
+msgid "Puedes responder otra vez en %s."
+msgstr "You can respond again in %s."
+
+msgid "Ese acuerdo hoy no rige: primero mejora la relación para que vuelva."
+msgstr "That agreement is not in force today: improve relations first so it comes back."
+
+msgid "Ese acuerdo está tranquilo: elige otro o sigue con tu semana."
+msgstr "That agreement is fine: choose another or carry on with your week."
+
+msgid "Acabas de responderles: espera unas semanas antes de insistir."
+msgstr "You just responded to them: wait a few weeks before insisting."
+
+msgid "Enviar una delegación"
+msgstr "Send a delegation"
+
+msgid "Ceder en un punto"
+msgstr "Give in on one point"
+
+msgid "No ceder"
+msgstr "Stand firm"
+
+msgid "La Cancillería se sentó a conversar y bajó el tono."
+msgstr "The Foreign Ministry sat down to talk and lowered the tone."
+
+msgid "Aceptaste una de sus exigencias y la conversación se destrabó."
+msgstr "You accepted one of their demands and the talks got moving."
+
+msgid "Te plantaste. Lo aplaudieron en casa, y suspendieron el acuerdo de inmediato."
+msgstr "You stood firm. It was applauded at home, and they suspended the agreement at once."

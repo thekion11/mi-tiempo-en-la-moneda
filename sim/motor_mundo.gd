@@ -45,9 +45,14 @@ func relacion(iso: String) -> float:
 	var p := pais(iso)
 	if p.is_empty():
 		return 0.0
-	var cfg := _cfg()
-	var base := float(cfg["relaciones_iniciales"].get(iso, cfg["relacion_base_grupo"][String(p["grupo_onu"])]))
+	var base := relacion_base(iso)
 	return clampf((_ref.get_ref() as MotorTurno).eventos.relacion_exterior(iso, base) + float(_st()["rel"].get(iso, 0.0)), 0.0, 100.0)
+
+
+func relacion_base(iso: String) -> float:
+	## La relación de siempre con el país, sin lo que pasó en la partida.
+	var cfg := _cfg()
+	return float(cfg["relaciones_iniciales"].get(iso, cfg["relacion_base_grupo"][String(pais(iso)["grupo_onu"])]))
 
 
 func tramo(valor: float) -> String:
