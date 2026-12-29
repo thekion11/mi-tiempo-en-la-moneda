@@ -2963,3 +2963,13 @@ Quinta de las cinco ideas de metro que eligió el dueño («Prepara las cinco»,
 **Qué cambia:** la pantalla usa la maqueta de la familia de la obra (`MaquetaObra.crear(FamiliaObra.para_mostrar(...))`), la misma de la inauguración, y la levanta por etapa: `fase` de 1 a 5 como `Obra3D` (con `ir_a` y `reproducir`, que usan los botones de etapa y «Reproducir obra»). Lo que ya existía (suelo, calles, ciudad, árboles, gente y autos: `MaquetaPiezas.contexto`, marcado por las ayudas de construcción) se ve siempre; solo la obra se levanta. Sus cajas suben de la más baja a la más alta, cada una desde su base y en un tiempo según su alto: lo plano se hace rápido y un edificio alto sube piso a piso. En la fase 1 va el 5 %. Trenes, buses y luces aparecen recién en la fase 5. La genérica conserva `Obra3D`.
 
 **Pruebas:** `tests/test_maqueta_obra_fase.gd` (cinco familias: separa la ciudad de la obra, lo construido nunca baja, fase 1 bajo 20 %, la caja más alta no está hecha en la fase 1, fase 3 a medias, fase 5 completa, sin móviles en plena obra) y `test_horizontal_hito` acepta la maqueta. Herramienta de capturas: `tools/captura_obra_en_curso.gd`.
+
+## Sonidos propios de las inauguraciones (29-dic-2026)
+
+**Origen:** ítem 50 del plan de la semana del 29-dic (registro de pendientes): las inauguraciones no tenían sonidos propios. Solo presentación: `sim/` no se toca; no cambian efectos, azar, guardado ni huellas de oro.
+
+**Qué suena:** al cortar la cinta, la escuela toca su `campanilla` en lugar de la fanfarria (su botón es «Tocar la campana»). Las familias de Metro, tranvía y trenes suman `tren` y las de buses suman `bus`, cuando cae la cinta (`Inauguracion.LLEGADA`). Teleférico, ascensor, barcaza y ciclovía siguen solo con la fanfarria. En tono sobrio (crisis, dictadura, cementerio) no suena la llegada. Con movimiento reducido el sonido de llegada suena igual, sin la animación.
+
+**Síntesis** (`tools/audio/generar_sonidos.py campanilla tren bus`, sin muestras de terceros): campana de mano con parciales inarmónicos; tren con zumbido del motor que baja, golpes de ruedas en las juntas cada vez más espaciados y un aviso genérico de dos tonos (no el de ninguna red real); bus con motor que baja de vueltas (armónicos de unos 160 a 575 Hz y latido de pistones, para que se oiga en el parlante de un teléfono), soplo del freno de aire y dos toques de bocina. Volumen -8 dB en `Feedback.VOLUMENES`.
+
+**Pruebas:** `tests/test_sonidos_inauguracion.gd` (familias de `LLEGADA` existen, sonidos registrados y archivos de 0,5 a 4 s).
