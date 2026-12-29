@@ -206,7 +206,7 @@ static func _tono(d: PantallaDia, tema_id: String, fin: Callable) -> void:
 		var tid := String(to["id"])
 		var vi := motor.mod.cadena.vista(tema_id, tid, "breve")
 		var extra := Idioma.t(" Va con el tema.") if afines.has(tid) else ""
-		ops.append({"texto": String(to["texto"]), "detalle": Idioma.t("%s%s Aprobación %s, %d %% de riesgo. %s") % [String(to["detalle"]), extra, _signo(float(vi["aprob"])), roundi(100.0 * float(vi["riesgo"])), _sectores_texto(motor, vi["sectores"])],
+		ops.append({"texto": Idioma.en_contexto(String(to["texto"]), "tono_cadena"), "detalle": Idioma.t("%s%s Aprobación %s, %d %% de riesgo. %s") % [Idioma.t(String(to["detalle"])), extra, _signo(float(vi["aprob"])), roundi(100.0 * float(vi["riesgo"])), _sectores_texto(motor, vi["sectores"])],
 			"accion": func() -> void: _cierre(d, tema_id, tid, fin)})
 	HitosCadena.poner(_paso(d, [_vocera(Idioma.t("Bien. ¿Con qué tono? Cada sector lo va a escuchar distinto."))], ops, fin), 2, 3)
 

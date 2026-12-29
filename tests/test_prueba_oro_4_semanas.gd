@@ -2,7 +2,7 @@ extends SceneTree
 ## Prueba de oro de Fase 0: misma semilla + mismas jugadas = misma huella SHA-256.
 
 
-const ORO := "e709cd3d1b4d511dc8a469eb58d6fbbf2b432d6380f9f96094d61adf07f5d1c1"  # unión de los índices sociales (#282) con el #280 al día (c24d331): oro regenerado
+const ORO := "350e03305f9d9924d3cfa22957ca15f979e1a7aa52327711a6b48d42345b5baa"  # entrada 4 de la vitrina (29-dic-2026): las cartas de siempre de deporte, ciencia y cultura cuentan; oro regenerado
 
 
 func _init() -> void:

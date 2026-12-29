@@ -157,7 +157,7 @@ func _verificar(slot: String, nivel: String, prio: Array) -> Dictionary:
 		return {"ok": false, "razon": "ya_activo", "mensaje": "Ese ministerio ya tiene presupuesto extra en curso.", "alternativa": "Espera a que termine la temporada."}
 	var espera := semanas_libre(slot)
 	if espera > 0:
-		return {"ok": false, "razon": "enfriamiento_presupuesto", "mensaje": "Ese ministerio acaba de ejecutar un extra y debe rendir cuentas.", "alternativa": "Podrás darle otro en %d semana(s)." % espera, "semanas": espera}
+		return {"ok": false, "razon": "enfriamiento_presupuesto", "mensaje": "Ese ministerio acaba de ejecutar un extra y debe rendir cuentas.", "alternativa": "Podrás darle otro en una semana." if espera == 1 else "Podrás darle otro en %d semanas." % espera, "semanas": espera}
 	if _activos().size() >= int(c["max_simultaneos"]):
 		return {"ok": false, "razon": "max_simultaneos", "mensaje": "Ya hay %d ministerios con presupuesto extra: más sería descontrol." % int(c["max_simultaneos"]), "alternativa": "Espera a que termine la temporada de alguno."}
 	var items := _sector(slot)
