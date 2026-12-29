@@ -6,7 +6,7 @@ extends RefCounted
 ## (cada una encarece y alarga las siguientes) y la demanda ya atendida. Reglas en docs/DECISIONES.md (27-dic-2026); cifras en
 ## data/lineas_libres.json; el análisis, en AnalisisLinea. Solo en el presente: las épocas históricas tienen sus propias obras.
 ## Se guarda como entrada «ext» del módulo «lineas» (accion «aprobar», a = plan compacto en JSON, b = nombres en JSON).
-## Un plan es {modo, ritmo, est: PackedVector2Array[, linea: id de la que se amplía, desde: «ini» o «fin»]}.
+## Un plan es {modo, ritmo, est: PackedVector2Array[, linea: id de la que se amplía, desde: «ini» o «fin», dec: {decisión: opción}]}.
 
 const MODULO := "lineas"
 const FINO := 10000.0  # las posiciones se guardan como enteros de 1/10000 del plano (unos 2 m)
@@ -136,7 +136,7 @@ func plan_limpio(plan: Dictionary) -> Dictionary:
 	for r in c["ritmos"]:
 		if String(r["id"]) == ritmo:
 			rit = r
-	return {"modo": modo, "ritmo": String(rit["id"]), "est": est, "linea": id, "desde": desde}
+	return {"modo": modo, "ritmo": String(rit["id"]), "est": est, "linea": id, "desde": desde, "dec": DecisionesLinea.limpias(self, plan.get("dec"), modo)}
 
 
 func _ritmo(id: String) -> Dictionary:
@@ -163,18 +163,21 @@ func _estudiar(p: Dictionary) -> Dictionary:
 	a["obras_extra"] = extra
 	a["costo"] = float(a["costo"]) * float(rit["costo"]) * (1.0 + float(ob["costo_extra"]) * extra)
 	a["plazo"] = float(a["plazo"]) * float(rit["plazo"]) * (1.0 + float(ob["plazo_extra"]) * extra)
-	a["dias"] = roundi(float(a["plazo"]) * float(c["dias_anio"]) * float((_ref.get_ref() as MotorTurno).catalogo_leyes["obras"].get("ritmo", 1.0)))  # el plazo es de calendario: las obras avanzan `ritmo` días por día
 	a["ritmo"] = p["ritmo"]
 	a["linea"] = p["linea"]
 	a["est"] = p["est"]
-	a["fiscal"] = float(a["costo"]) / float(c["reglas"]["musd_por_punto"])
+	if String(p["linea"]) != "":  # los andenes de la línea que se amplía ya están hechos
+		mapa_.caben(a, float(a["cap_hora"]) * float(DecisionesLinea.opcion(self, linea(p["linea"]).get("dec", _NADA), "andenes").get("cupo", 1.0)))
+	DecisionesLinea.aplicar(self, a, p["dec"])
+	a["dias"] = roundi(float(a["plazo"]) * float(c["dias_anio"]) * float((_ref.get_ref() as MotorTurno).catalogo_leyes["obras"].get("ritmo", 1.0)))  # el plazo es de calendario: las obras avanzan `ritmo` días por día
+	a["fiscal"] = float(a["costo"]) / float(c["reglas"]["musd_por_punto"]) * float(a["caja"])
 	var rz: Dictionary = c["rechazo"]
-	a["riesgo"] = float(c["modos"][p["modo"]]["riesgo"]) + float(rit["riesgo"]) + minf(float(rz["tope_riesgo"]), float(a["expropiaciones"]) * float(rz["riesgo_por_expropiacion"]))
-	a["capital"] = float(rz["capital"][a["rechazo"]])
+	a["riesgo"] = float(c["modos"][p["modo"]]["riesgo"]) + float(rit["riesgo"]) + float(a["dec_riesgo"]) + minf(float(rz["tope_riesgo"]), float(a["expropiaciones"]) * float(rz["riesgo_por_expropiacion"]))
+	a["capital"] = maxf(0.0, float(rz["capital"][a["rechazo"]]) + float(a["dec_capital"]))
 	var ap: Dictionary = c["aprobacion"]
 	var cansancio := maxf(float(ap["piso"]), pow(float(ap["por_linea_previa"]), _previas()))
 	a["cansancio"] = cansancio
-	a["aprobacion"] = float(ap["tope"]) * (1.0 - exp(-float(a["viajes"]) / float(ap["viajes_escala"]))) * cansancio
+	a["aprobacion"] = float(ap["tope"]) * (1.0 - exp(-float(a["viajes"]) / float(ap["viajes_escala"]))) * cansancio * float(a["dec_aprobacion"])
 	_llega(a, String(c["region"]))
 	a.merge(mapa_.juicio(a))
 	return a
@@ -278,6 +281,8 @@ func _compacto(p: Dictionary) -> String:
 	var d := {"m": p["modo"], "r": p["ritmo"], "e": e}
 	if p["linea"] != "":
 		d.merge({"x": p["linea"], "d": p["desde"]})
+	if not (p["dec"] as Dictionary).is_empty():
+		d["o"] = p["dec"]
 	return JSON.stringify(d)
 
 
@@ -292,7 +297,7 @@ func _abierto(texto: String) -> Dictionary:
 		if not (e[i] is float or e[i] is int) or not (e[i + 1] is float or e[i + 1] is int):
 			return {}
 		est.append(Vector2(float(e[i]), float(e[i + 1])) / FINO)
-	return {"modo": str(d.get("m", "")), "ritmo": str(d.get("r", "")), "est": est, "linea": str(d.get("x", "")), "desde": str(d.get("d", "fin"))}
+	return {"modo": str(d.get("m", "")), "ritmo": str(d.get("r", "")), "est": est, "linea": str(d.get("x", "")), "desde": str(d.get("d", "fin")), "dec": d.get("o", {})}
 
 
 func _aplicar(p: Dictionary, a: Dictionary, nombres: Dictionary) -> Dictionary:
@@ -315,18 +320,19 @@ func _aplicar(p: Dictionary, a: Dictionary, nombres: Dictionary) -> Dictionary:
 			if String(x["id"]) == id:
 				ln = x
 		ln["ampliaciones"] = [{"desde": p["desde"], "trazado": puntos, "estaciones": est.slice(1), "dia_aprobacion": e.dia_actual,
-				"nombres_estaciones": _nombres(nombres, est.size() - 1, (ln["estaciones"] as Array).size()), "km": a["km"], "hab": a["hab"]}]
+				"nombres_estaciones": _nombres(nombres, est.size() - 1, (ln["estaciones"] as Array).size()), "km": a["km"], "hab": a["hab"], "viajes": a["viajes"], "musd": a["costo"]}]
 	else:
 		var propio := String(nombres.get("linea", ""))
 		ln = {"id": id, "nombre": propio if propio != "" else String(c["textos"]["linea"]).format({"id": id}), "nombre_propio": propio != "",
 				"prop": prop, "variante": "A", "trazado": puntos, "estaciones": est, "nombres_estaciones": _nombres(nombres, est.size(), 0),
 				"estado": "en_construccion", "dia_aprobacion": e.dia_actual, "libre": true, "modo": p["modo"],
-				"es_metro": (c["ids_metro"] as Array).has(p["modo"]), "km": a["km"], "hab": a["hab"]}
+				"es_metro": (c["ids_metro"] as Array).has(p["modo"]), "km": a["km"], "hab": a["hab"], "viajes": a["viajes"], "musd": a["costo"], "dec": p["dec"]}
 		e.lineas_jugador.append(ln)
 	_m.fx.causa_en_curso = String(ln["nombre"])
 	for ef in [{"ind": "fiscal", "delta": -float(a["fiscal"])}, {"ind": "riesgo_ejecucion", "delta": a["riesgo"]}, {"ind": "capital", "delta": -float(a["capital"])}]:
 		_m.fx.aplicar_efecto(ef, 1.0, "")
 	_m.fx.causa_en_curso = ""
+	DecisionesLinea.anotar(e, self, id, p, a)
 	var dias := int(a["dias"])
 	var extra := {"propuesta": prop, "variante": "A", "linea": id, "cuenta": minf(1.0, float(a["costo"]) / float(c["obras"]["cuenta_musd"]))}
 	if amplia:
@@ -371,7 +377,7 @@ static func unir_ampliacion(e: EstadoSimulacion, obra: Dictionary) -> void:
 					ln[k] = nuevos + (ln[k] as Array)
 				else:
 					ln[k] = (ln[k] as Array) + nuevos
-			for k in ["km", "hab"]:
+			for k in ["km", "hab", "viajes", "musd"]:
 				if ln.has(k):
 					ln[k] = float(ln[k]) + float(am[k])
 		ln.erase("ampliaciones")

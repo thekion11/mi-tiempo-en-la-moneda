@@ -16,6 +16,7 @@ var geo: Dictionary
 var grafo: GrafoTrazado
 var esc := Vector2.ONE  # metros por unidad del plano
 var _red_calles: RedCalles
+var _red: Dictionary = {}  # la última que devolvió red()
 var _tramos: Dictionary = {}  # recorrido entre dos estaciones: buscarlo por las calles es lo caro, y al mover una estación solo cambian dos
 
 
@@ -121,7 +122,11 @@ func _muestras(pts: PackedVector2Array, cada: String = "paso_muestra_m") -> Pack
 
 
 func red(propias: Array) -> Dictionary:
-	## La red con que se compara una línea nueva: la real más las líneas del jugador (abiertas o en obras) y sus ampliaciones.
+	## La red con que se compara una línea nueva: la real más las líneas del jugador (abiertas o en obras) y sus ampliaciones. Se arma una vez
+	## mientras no cambien las suyas; es de solo lectura.
+	var clave := propias.hash()
+	if not _red.is_empty() and int(_red["clave"]) == clave and is_same(_red["geo"], geo):
+		return _red
 	var t := _tablas()
 	var est: Array = (t["est"] as Array).duplicate()
 	var cubre: PackedFloat32Array = t["cubre"].duplicate()
@@ -134,7 +139,8 @@ func red(propias: Array) -> Dictionary:
 				est.append({"n": String(parte["nombres_estaciones"][i]) if i < (parte["nombres_estaciones"] as Array).size() else "", "p": ps[i], "l": [String(ln["id"])]})
 				_cubrir(cubre, ps[i], radio)
 			_marcar(paso, String(ln["id"]), puntos_de(parte["trazado"]))
-	return {"est": est, "cubre": cubre, "paso": paso}
+	_red = {"est": est, "cubre": cubre, "paso": paso, "clave": clave, "geo": geo}
+	return _red
 
 
 # ---------------------------------------------------------------- recorrido
@@ -200,7 +206,8 @@ func _se_devuelve(t: PackedVector2Array) -> bool:
 
 
 func recorrido(ps: PackedVector2Array, modo: String) -> Dictionary:
-	## Une las estaciones en orden: {tramos: [puntos por tramo], pts, km, km_tramos, expro, derechos: cuántos tramos no van por calles}.
+	## Une las estaciones en orden, con las curvas que ese tipo puede tomar: {tramos: [puntos por tramo, sin curvas], pts, km, km_tramos, expro,
+	## derechos: cuántos tramos no van por calles, cerradas: curvas que le quedan estrechas, radios}.
 	var tr: Array[PackedVector2Array] = []
 	var expro := 0.0
 	var derechos := 0
@@ -220,17 +227,11 @@ func recorrido(ps: PackedVector2Array, modo: String) -> Dictionary:
 				b.remove_at(1)
 		tr[i - 1] = a
 		tr[i] = b
-	var pts := PackedVector2Array()
-	var kms := PackedFloat32Array()
-	var km := 0.0
-	for t in tr:
-		var m := 0.0
-		for j in range(t.size() - 1):
-			m += metros(t[j], t[j + 1])
-		kms.append(m / 1000)
-		km += m / 1000
-		pts.append_array(t if pts.is_empty() else t.slice(1))
-	return {"tramos": tr, "pts": pts, "km": km, "km_tramos": kms, "expro": expro, "derechos": derechos}
+	var mo: Dictionary = modos[modo]
+	expro += TrazoLinea.limpiar(tr, mo, esc) * float(reglas["expro_km_corte"])
+	var r := TrazoLinea.curvar(tr, mo, esc)
+	r.merge({"tramos": tr, "expro": expro + (r["cerradas"] as Array).size() * float(reglas["expro_curva"]), "derechos": derechos})
+	return r
 
 
 # ---------------------------------------------------------------- análisis
@@ -239,27 +240,44 @@ func analizar(ps: PackedVector2Array, modo: String, la_red: Dictionary, propia: 
 	var mo: Dictionary = modos[modo]
 	var rec := recorrido(ps, modo)
 	var km: float = rec["km"]
-	var comb := _combinaciones(ps, la_red["est"], propia)
+	var comb := ConexionesLinea.combinaciones(self, ps, la_red["est"], propia)
 	var rios := _cruces(rec["pts"])
 	var nuevas := ps.size() - (1 if propia != "" else 0)  # al ampliar, la primera estación ya existe
-	var costo := km * float(mo["costo_km"]) + nuevas * float(mo["estacion"]) + (comb["lista"] as Array).size() * float(mo["combinacion"]) + rios * float(reglas["rio_musd"])
+	var cuesta := 0.0 if bool(mo["bajo_tierra"]) else calles().metros_en_cuesta(_muestras(rec["pts"]), float(reglas["paso_muestra_m"]), int(reglas["cuesta_muestras"]), float(mo["cuesta_max"]))
+	var costo := (km + cuesta / 1000 * float(reglas["cuesta_recargo"])) * float(mo["costo_km"]) + nuevas * float(mo["estacion"]) + (comb["lista"] as Array).size() * float(mo["combinacion"]) + rios * float(reglas["rio_musd"])
 	var plazo := float(mo["plazo_base"]) + km * float(mo["plazo_km"]) + rios * float(reglas["rio_anios"])
 	var expro := roundi(float(rec["expro"]) * float(mo["expropia"]))
-	var rz: Dictionary = cfg["rechazo"]
 	var a := {"modo": modo, "pts": rec["pts"], "km": km, "km_tramos": rec["km_tramos"], "n": ps.size(), "costo": costo, "plazo": plazo, "rios": rios,
-			"expropiaciones": expro, "rechazo": "Alto" if expro >= float(rz["alto"]) else ("Medio" if expro >= float(rz["medio"]) else "Bajo"),
-			"combinaciones": comb["lista"], "lineas": comb["lineas"], "casi": comb["casi"]}
-	a["rectos"] = rec["derechos"]
-	a["vuelta"] = _vuelta(ps)
+			"expropiaciones": expro, "rechazo": rechazo(expro), "combinaciones": comb["lista"], "lineas": comb["lineas"], "cerradas": rec["cerradas"],
+			"cuesta_m": cuesta, "rectos": rec["derechos"], "vuelta": _vuelta(ps)}
+	a["pierde"] = ConexionesLinea.perdidas(self, ps, rec["tramos"], la_red["est"], comb["lineas"], propia)
 	a["cerro_m"] = calles().metros_en_cerro(_muestras(rec["pts"], "paso_cerro_m"), float(reglas["paso_cerro_m"]))
 	a["en_cerro"] = -1
 	for i in range(ps.size() - 1, 0 if propia != "" else -1, -1):
 		if calles().en_cerro(ps[i]):
 			a["en_cerro"] = i
-	a.merge(_superpuesta(rec["pts"], la_red["paso"]))
+	a.merge(ConexionesLinea.superpuesta(self, rec["pts"], la_red["paso"]))
 	a.merge(_demanda(ps, mo, la_red["cubre"], (comb["lineas"] as Array).size()))
-	a["viajes"] = float(a["viajes"]) * (1.0 - float(a["superpuesta"]) * float(reglas["pierde_repetida"]))  # donde corre junto a otra, se reparten la gente
+	a["minutos"] = TrazoLinea.minutos(rec["km_tramos"], rec["radios"], mo["marcha"])
+	a["kmh"] = km / maxf(0.01, float(a["minutos"])) * 60
+	var rapidez := clampf(1.0 + float(reglas["peso_rapidez"]) * (float(a["kmh"]) / float(mo["kmh_ref"]) - 1.0), float(reglas["rapidez"][0]), float(reglas["rapidez"][1]))
+	a["quieren"] = float(a["viajes"]) * (1.0 - float(a["superpuesta"]) * float(reglas["pierde_repetida"])) * rapidez  # donde corre junto a otra, se reparten la gente
+	caben(a, float(mo["cap_hora"]))
 	return a
+
+
+func caben(a: Dictionary, cap_hora: float) -> void:
+	## Viajes al día según cuánta gente cabe en la hora punta: con más demanda que cupo, el resto se queda abajo.
+	a["cap_hora"] = cap_hora
+	var tope := cap_hora / (float(reglas["hora_punta"]) * float(reglas["carga_tramo"]))
+	a["lleno"] = float(a["quieren"]) / tope
+	a["viajes"] = minf(float(a["quieren"]), tope)
+
+
+func rechazo(expro: int) -> String:
+	## Cuánto se oponen los vecinos a esas expropiaciones.
+	var rz: Dictionary = cfg["rechazo"]
+	return "Alto" if expro >= float(rz["alto"]) else ("Medio" if expro >= float(rz["medio"]) else "Bajo")
 
 
 func sube_cerro(a: Dictionary) -> bool:
@@ -273,36 +291,6 @@ func _vuelta(ps: PackedVector2Array) -> int:
 		if _gira((ps[i] - ps[i - 1]) * esc, (ps[i + 1] - ps[i]) * esc):
 			return i
 	return -1
-
-
-func _combinaciones(ps: PackedVector2Array, est: Array, propia: String) -> Dictionary:
-	## Estaciones existentes a menos de combina_m de las nuevas: {lista: [{i, n, l, m}], lineas: [ids], casi: la que quedó cerca sin combinar}.
-	var lista: Array = []
-	var ids: Array[String] = []
-	var casi := {}
-	for i in range(0 if propia == "" else 1, ps.size()):  # al ampliar, la punta existente ya tenía sus combinaciones
-		var mejor := {}
-		var suyas: Array[String] = []
-		for e in est:
-			var ls: Array = (e["l"] as Array).filter(func(x: Variant) -> bool: return String(x) != propia)
-			if ls.is_empty():
-				continue
-			var m := metros(ps[i], e["p"])
-			if m <= float(reglas["combina_m"]):
-				for x in ls:
-					if not suyas.has(String(x)):
-						suyas.append(String(x))
-				if mejor.is_empty() or m < float(mejor["m"]):
-					mejor = {"i": i, "n": e["n"], "m": m, "p": ps[i]}
-			elif m <= float(reglas["lejos_combinacion_m"]) and (casi.is_empty() or m < float(casi["m"])):
-				casi = {"i": i, "n": e["n"], "m": m, "l": ls}
-		if not mejor.is_empty():
-			mejor["l"] = suyas
-			lista.append(mejor)
-			for x in suyas:
-				if not ids.has(x):
-					ids.append(x)
-	return {"lista": lista, "lineas": ids, "casi": casi}
 
 
 func _demanda(ps: PackedVector2Array, mo: Dictionary, cubre: PackedFloat32Array, combina: int) -> Dictionary:
@@ -331,97 +319,59 @@ func _demanda(ps: PackedVector2Array, mo: Dictionary, cubre: PackedFloat32Array,
 		lista.append({"n": String(geo["comunas"][k]), "hab": com[k]})
 	lista.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return float(x["hab"]) > float(y["hab"]) or (float(x["hab"]) == float(y["hab"]) and String(x["n"]) < String(y["n"])))
 	var bono := minf(float(reglas["tope_combinacion"]), combina * float(reglas["bono_combinacion"]))
-	return {"hab": hab, "hab_nuevos": hab_n, "comunas": lista, "viajes": peso * float(mo["atrae"]) * (1.0 + bono)}
+	return {"hab": hab, "hab_nuevos": hab_n, "comunas": lista, "bono": bono, "viajes": peso * float(mo["atrae"]) * (1.0 + bono)}
 
 
-func _superpuesta(pts: PackedVector2Array, paso: Dictionary) -> Dictionary:
-	## Parte del recorrido que corre pegada a otra línea, con cuál y cuánto con esa sola. Cruzarla o llegar a una combinación no cuenta: solo
-	## los trechos juntos de más de cruce_m.
-	var ms := _muestras(pts)
-	var largo := ceili(float(reglas["cruce_m"]) / float(reglas["paso_muestra_m"]))
-	var juntas := {}
-	var por := {}
-	var desde := {}  # línea -> muestra donde empezó a ir pegada
-	for i in range(ms.size() + 1):
-		var ids: Array = paso.get(_fina(ms[i]), []) if i < ms.size() else []
-		for x in desde.keys():
-			if not ids.has(x):
-				if i - int(desde[x]) >= largo:
-					por[x] = int(por.get(x, 0)) + i - int(desde[x])
-					for k in range(int(desde[x]), i):
-						juntas[k] = true
-				desde.erase(x)
-		for x in ids:
-			if not desde.has(x):
-				desde[x] = i
-	var con := ""
-	for x in por:
-		if con == "" or int(por[x]) > int(por[con]):
-			con = x
-	var n := maxf(1.0, ms.size())
-	return {"superpuesta": juntas.size() / n, "superpuesta_con": con, "superpuesta_una": float(por.get(con, 0)) / n}
+func comuna_en(q: Vector2) -> int:
+	## Índice de la comuna de ese punto en geo › comunas; -1 fuera de todas.
+	var col := int(geo["columnas"])
+	var fil := int(geo["filas"])
+	return int(geo["comuna"][clampi(int(q.y * fil), 0, fil - 1) * col + clampi(int(q.x * col), 0, col - 1)])
+
+
+func tramo_de(pts: PackedVector2Array, est: PackedVector2Array, p: Vector2) -> int:
+	## Entre qué estaciones seguidas queda un punto del recorrido: 0 es entre la primera y la segunda.
+	var k := 0
+	var mejor := INF
+	var res := 0
+	for i in range(pts.size() - 1):
+		if k + 1 < est.size() - 1 and pts[i] == est[k + 1]:
+			k += 1
+		var d := metros(Geometry2D.get_closest_point_to_segment(p, pts[i], pts[i + 1]), p)
+		if d < mejor:
+			mejor = d
+			res = k
+	return res
+
+
+func atrae(p: Vector2, radio: float, cubre: PackedFloat32Array) -> float:
+	## Viajes al día que saldrían de una estación ahí, contando solo a quien no tiene otra cerca.
+	var v := 0.0
+	for c in _celdas(p, radio):
+		v += (float(geo["hab"][c[0]]) * float(reglas["viajes_hab"]) + float(geo["dest"][c[0]]) * float(reglas["viajes_dest"])) * float(c[1]) * (1.0 - minf(1.0, cubre[c[0]]))
+	return v
 
 
 func _cruces(pts: PackedVector2Array) -> int:
-	var n := 0
-	for r in _tablas()["rio"]:
-		for i in range(r.size() - 1):
-			for j in range(pts.size() - 1):
-				if Geometry2D.segment_intersects_segment(pts[j], pts[j + 1], r[i], r[i + 1]) != null:
-					n += 1
-	return n
+	return cruces_de(pts).size()
+
+
+func cruces_de(pts: PackedVector2Array) -> Array:
+	## Dónde ese recorrido cruza el río, en orden: [[tramo entre dos puntos, lugar]…].
+	var res: Array = []
+	for j in range(pts.size() - 1):
+		for r in _tablas()["rio"]:
+			for i in range(r.size() - 1):
+				var q: Variant = Geometry2D.segment_intersects_segment(pts[j], pts[j + 1], r[i], r[i + 1])
+				if q != null:
+					res.append([j, q])
+	return res
 
 
 # ---------------------------------------------------------------- recomendación
 func juicio(a: Dictionary) -> Dictionary:
-	## Nota de 1 a 7 y las observaciones, de la más urgente a la menos: {nota, usd_viaje, obs: [{clave, tono, …}]}. `a`: analizar() ya con el
-	## costo final. El texto lo pone la interfaz.
-	var mo: Dictionary = modos[a["modo"]]
-	var usd := float(a["costo"]) * 1000 * 1000 / maxf(1.0, float(a["viajes"]))
-	var caro := clampf(inverse_lerp(float(ver["usd_viaje_bueno"]), float(ver["usd_viaje_malo"]), usd), 0.0, 1.0)
-	var pierde := caro * float(ver["baja_costo"])
-	var repetida := float(a["superpuesta"]) * float(ver["baja_superpuesta"])
-	var nueva := float(a["hab_nuevos"]) / maxf(1.0, float(a["hab"]))
-	var poca := nueva < float(ver["nueva_min"])
-	var nota := float(ver["nota_max"]) - pierde - repetida - float(ver["baja_rechazo"][a["rechazo"]])
-	var obs: Array = []
-	if float(a["superpuesta"]) >= float(ver["superpuesta"]):
-		obs.append({"clave": "superpuesta", "tono": "mal", "pct": a["superpuesta"], "linea": a["superpuesta_con"]})
-	elif poca:
-		obs.append({"clave": "poca_nueva", "tono": "mal", "pct": nueva})
-	if int(a["vuelta"]) >= 0:
-		nota -= float(ver["baja_vuelta"])
-		obs.append({"clave": "vuelta", "tono": "mal", "i": a["vuelta"]})
-	var kms: PackedFloat32Array = a["km_tramos"]
-	for i in range(kms.size()):
-		if kms[i] * 1000 < float(mo["ideal_m"][0]):
-			obs.append({"clave": "cerca", "tono": "ojo", "i": i, "m": kms[i] * 1000})
-			nota -= float(ver["baja_distancia"])
-			break
-	for i in range(kms.size()):
-		if kms[i] * 1000 > float(mo["max_km_estacion"]):
-			obs.append({"clave": "lejos", "tono": "ojo", "i": i, "m": kms[i] * 1000})
-			nota -= float(ver["baja_distancia"])
-			break
-	if (a["combinaciones"] as Array).is_empty():
-		nota -= float(ver["baja_sin_combinacion"])
-		obs.append({"clave": "casi_combina", "tono": "ojo"}.merged(a["casi"]) if not (a["casi"] as Dictionary).is_empty() else {"clave": "sin_combinacion", "tono": "ojo"})
-	if String(a["rechazo"]) != "Bajo":
-		obs.append({"clave": "rechazo", "tono": "mal" if String(a["rechazo"]) == "Alto" else "ojo", "n": a["expropiaciones"]})
-	var buena := float(ver["nota_buena"])
-	if poca or float(a["superpuesta"]) >= float(ver["superpuesta"]):
-		nota = minf(nota, buena - float(ver["paso_nota"]))  # sin gente nueva no es una buena línea, por barata que salga
-	nota = snappedf(clampf(nota, float(ver["nota_min"]), float(ver["nota_max"])), float(ver["paso_nota"]))
-	if sube_cerro(a):
-		nota = minf(nota, float(ver["nota_cerro"]))
-		obs.push_front({"clave": "cerro", "tono": "mal"})
-	elif nota >= buena:
-		obs.push_front({"clave": "buena", "tono": "bien", "hab": a["hab_nuevos"]})
-	elif float(a["superpuesta"]) < float(ver["superpuesta"]) and pierde >= maxf(float(ver["aviso_costo"]), repetida):  # el costo es lo que más baja la nota
-		obs.push_front({"clave": "cara", "tono": "mal", "usd": usd})
-	elif obs.is_empty():
-		obs.append({"clave": "regular", "tono": "ojo", "usd": usd})
-	return {"nota": nota, "usd_viaje": usd, "obs": obs}
+	## Nota y observaciones (JuicioLinea.juzgar) de un análisis que ya trae el costo final.
+	return JuicioLinea.juzgar(a, modos[a["modo"]], ver, sube_cerro(a))
 
 
 func referencia(modo: String) -> Dictionary:

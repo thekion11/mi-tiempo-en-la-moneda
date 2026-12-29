@@ -28,7 +28,8 @@
     "primarias_partido.gd": "§R13: 10001 es el rango del hash que da un número entre 0 y 1 (igual que motor_mandato.gd); 0.1, el redondeo del voto que se muestra en la pantalla de fin.",
     "indices_vista.gd": "10.0: base decimal del redondeo de presentación (cambio al redondear con los decimales de cada indicador); no es balance.",
     "desafio_v2": "desafio_semanal.gd: 86400, 86400.0 y 3600 (segundos por día y por hora; 7.0, días por semana, para pasar un instante UTC a fecha civil en Chile); desafio_verificar.gd: 0.1 (redondeo de los indicadores del resumen), 12 y 16 (largos de la huella de los datos y de la huella final en el código del resultado), 20000 (tope de entradas de un código: una partida corta tiene unas pocas centenas). Desafío de la semana v2, 24-dic-2026; no son balance.",
-    "carrera_liceo": "§R24 «Carrera desde el liceo»: 0.1 redondea las notas de la libreta (escala chilena con un decimal) en carrera_liceo.gd y el porcentaje de votos del centro de estudiantes en carrera_liceo_paes.gd. No son balance: las cifras están en data/carrera_liceo.json"
+    "carrera_liceo": "§R24 «Carrera desde el liceo»: 0.1 redondea las notas de la libreta (escala chilena con un decimal) en carrera_liceo.gd y el porcentaje de votos del centro de estudiantes en carrera_liceo_paes.gd. No son balance: las cifras están en data/carrera_liceo.json",
+    "lineas_libres": "Trazado de líneas propias (trazo_linea.gd, analisis_linea.gd, ficha_linea.gd, mejoras_linea.gd, decisiones_linea.gd): 60 y 3600 (minutos y segundos), 3.0 (coeficientes de la curva de Hermite), 0.0001, 0.001, 0.01 y 0.1 (redondeos y divisiones por cero), 0.9 (holgura para que dos curvas seguidas no se pisen), 0.00001 (25 cm en el plano) y 8.0 (los ocho rumbos hacia donde se prueba correr una estación). Lo que es balance vive en data/lineas_libres.json."
   },
   "aceptadas": {
     "datos.gd": [
@@ -357,6 +358,29 @@
     ],
     "carrera_moneda.gd": [
       "0.01"
+    ],
+    "analisis_linea.gd": [
+      "0.01",
+      "60"
+    ],
+    "decisiones_linea.gd": [
+      "0.001"
+    ],
+    "ficha_linea.gd": [
+      "0.00001",
+      "0.01",
+      "0.1"
+    ],
+    "mejoras_linea.gd": [
+      "0.001",
+      "8.0"
+    ],
+    "trazo_linea.gd": [
+      "0.0001",
+      "0.9",
+      "3.0",
+      "3600",
+      "60"
     ]
   }
 }

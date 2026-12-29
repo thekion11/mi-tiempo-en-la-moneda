@@ -55,6 +55,7 @@ func _correr() -> void:
 		_check(m.estado.lineas_jugador.size() == 5, "hay cinco líneas antes de empezar")
 		await _sexta(m)
 		await _ampliar(m)
+	await _cartas(datos, partido)
 	Idioma.aplicar("es")
 	Disposicion.escritorio = false
 	if _fallos == 0:
@@ -90,6 +91,9 @@ func _sexta(m: MotorTurno) -> void:
 	_cabe(p)
 	_check(p.mapa.size.y >= 200.0, "el mapa conserva alto (%.0f)" % p.mapa.size.y)
 	_check(p.mapa._bajo_lineas() == 5, "las cinco líneas anteriores se ven en el mapa (%d)" % p.mapa._bajo_lineas())
+	_tocar(p.mapa, Vector2(.4, .5))
+	_check(p.mapa.est.is_empty() and p.mapa._aviso.visible, "sin carta elegida, el mapa pide elegir una")
+	_tipo(p, "metro")
 	for q in Cap.SEXTA:
 		_tocar(p.mapa, Vector2(q[0], q[1]))
 	_check(p.mapa.est.size() == Cap.SEXTA.size(), "un toque, una estación (%d de %d)" % [p.mapa.est.size(), Cap.SEXTA.size()])
@@ -128,20 +132,189 @@ func _sexta(m: MotorTurno) -> void:
 		_check(p.mapa.est[2] == antes[1] or p.mapa.est[1] == antes[1], "la intercalada queda entre sus vecinas")
 		p.mapa.deshacer()
 	for modo in ["viaducto", "tranvia", "tren", "buses", "metro"]:
-		(p._chips["m:" + modo] as Button).pressed.emit()
-		_check(p.modo == modo and String(p.estudio["modo"]) == modo, "cambiar a %s rehace el análisis" % modo)
-	if not Disposicion.activa():
-		p._abrir_hoja()
+		_tipo(p, modo)
+		_check(p.fase == "traza" and p.modo == modo and String(p.estudio["modo"]) == modo, "cambiar a %s rehace el análisis" % modo)
+	p.mapa.deshacer()
+	_check(p.modo == "buses" and p.mapa.est == antes, "deshacer devuelve el tipo anterior y no toca las estaciones")
+	p.mapa.rehacer()
+	_check(p.modo == "metro", "rehacer lo repone")
+	for _i in range(3):
+		await process_frame
+	_cabe(p)
+	await _presentar(p)
+	_cabe(p)
+	var h := p._hoja
+	(h.find_child("DarVuelta", true, false) as Button).pressed.emit()
+	for _i in range(3):
+		await process_frame
+	_cabe(p)
+	_check(h.cara == "reverso" and h.find_child("ReversoLinea", true, false) != null, "la carta se da vuelta y explica la nota")
+	(h.find_child("TodoElAnalisis", true, false) as Button).pressed.emit()
 	for _i in range(3):
 		await process_frame
 	_cabe(p)
 	var rollo := p.find_child("ScrollAnalisis", true, false) as ScrollContainer
 	_check(rollo != null and rollo.size.y > 200.0, "el análisis tiene alto para leer")
 	_check(rollo.get_child(0).get_combined_minimum_size().x <= rollo.size.x + 1.0, "el análisis no se sale a lo ancho (%.0f de %.0f)" % [rollo.get_child(0).get_combined_minimum_size().x, rollo.size.x])
-	(p.find_child("AprobarLinea", true, false) as Button).pressed.emit()
+	p._atras()
+	_check(h.cara == "reverso", "atrás cierra el análisis y deja el reverso")
+	p._atras()
+	_check(p.fase == "carta" and p._hoja == h and h.cara == "carta", "atrás vuelve a la carta")
+	await _bautizar(p, h)
+	var ok := p.find_child("AprobarLinea", true, false) as Button
+	_check(ok.disabled, "recién llegada la carta no se puede aprobar de un doble toque")
+	await create_timer(HojaProyecto.ESPERA + 0.2).timeout
+	ok = p.find_child("AprobarLinea", true, false) as Button
+	_check(not ok.disabled, "y un momento después sí")
+	ok.pressed.emit()
 	_check(m.estado.lineas_jugador.size() == 6 and String(m.estado.lineas_jugador[5]["nombre"]) == "Línea Norte", "la sexta queda aprobada con su nombre")
 	_check((m.estado.lineas_jugador[5]["nombres_estaciones"] as Array).has("Plaza Ñuble"), "y sus estaciones con los suyos")
 	await process_frame
+
+
+func _bautizar(p: PantallaLinea, h: HojaProyecto) -> void:
+	## Los nombres se ponen tocando cada estación en el mapa de la carta.
+	(h.find_child("PonerNombres", true, false) as Button).pressed.emit()
+	for _i in range(3):
+		await process_frame
+	_cabe(p)
+	var letrero := h.find_child("LetreroLinea", true, false) as LetreroLinea
+	var campo := h.find_child("NombreEnLetrero", true, false) as LineEdit
+	_check(letrero.sel == -1 and campo.text == p.nombre, "parte por el nombre de la línea")
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.pressed = true
+	e.position = letrero._mapa._al_plano() * letrero._mapa.est[2]
+	_check(Rect2(Vector2.ZERO, letrero._mapa.size).has_point(e.position), "la estación se ve en el mapa de la carta")
+	letrero._mapa._gui_input(e)
+	_check(letrero.sel == 2, "tocar una estación abre su letrero (%d)" % letrero.sel)
+	var antes := p.nombre_propio(2)
+	campo.text_changed.emit("Los Aromos")
+	_check(p.nombre_propio(2) == "Los Aromos", "lo escrito queda en esa estación")
+	campo.text_changed.emit(antes)
+	letrero._ir(p.mapa.est.size())
+	_check(letrero.sel == -1, "después de la última se vuelve a la línea")
+	(h.find_child("NombresListos", true, false) as Button).pressed.emit()
+	await process_frame
+	_check(h.cara == "carta", "«Listo» vuelve a la carta")
+
+
+func _tipo(p: PantallaLinea, modo: String) -> void:
+	p._ir_a("tipo")
+	p.mesa.mano.elegir(modo)
+	p._seguir()
+
+
+func _presentar(p: PantallaLinea, cual: int = 0) -> void:
+	## Pasa por todas las decisiones con la opción `cual` de cada una.
+	p.mesa.mano.elegir("proyecto")
+	p._seguir()
+	_check(p.fase == "decide", "presentar lleva a las decisiones")
+	var vueltas := 0
+	while p.fase == "decide" and vueltas < 9:
+		vueltas += 1
+		for _i in range(3):
+			await process_frame
+		_cabe(p)
+		var ops: Array = p.presenta.pasos[p.presenta.paso]["opciones"]
+		p.mesa.mano.elegir(String(ops[mini(cual, ops.size() - 1)]["id"]))
+		p._seguir()
+	_check(p.fase == "carta" and p._hoja != null, "tras las decisiones queda la carta final (%s)" % p.fase)
+
+
+func _cartas(datos: Dictionary, partido: Dictionary) -> void:
+	## Lo que rompía el flujo de cartas (repaso del 28-dic-2026): la alcaldía, el mapa mientras se decide, atrás, el doble toque y las salidas.
+	_donde = "cartas"
+	Idioma.aplicar("es")
+	Disposicion.escritorio = false
+	root.size = Vector2i(390, 844)
+	root.content_scale_size = root.size
+	var m := Partida.crear(datos, 11, partido)
+	m.estado.etapa = "gobierno"
+	Cap.con_cinco(m)
+	var p := await _abrir(m)
+	p.mesa.mano.elegir("tren")
+	_salir(p)
+	p = await _abrir(m)
+	_check(p.modo == "metro", "mirar un tipo sin elegirlo no lo cambia")
+	p.mesa.mano.elegir("tren")
+	_tocar(p.mapa, Vector2(.3, .5))
+	_check(p.modo == "tren" and p.fase == "traza" and p.mapa.est.size() == 1, "tocar el mapa con una carta elegida parte con esa carta")
+	p.mapa.borrar()
+	_tipo(p, "metro")
+	for q in Cap.SEXTA:
+		_tocar(p.mapa, Vector2(q[0], q[1]))
+	var est := p.mapa.est.duplicate()
+	var costo := float(p.estudio["costo"])
+	# doble toque: el botón descansa al cambiar lo que hace
+	p.mesa._pedir()
+	_check(p.fase == "traza", "un toque pegado al anterior no presenta el proyecto")
+	await create_timer(MesaLinea.PAUSA_MS / 1000.0 + 0.1).timeout
+	p.mesa._pedir()
+	_check(p.fase == "decide", "un momento después sí")
+	# el mapa se mira, no se cambia
+	_tocar(p.mapa, Vector2(.30, .60))
+	_raton(p.mapa, p.mapa._px(est[2]), p.mapa._px(est[2]) + Vector2(40, 30))
+	_check(p.mapa.est == est and p.fase == "decide", "mientras se decide, el mapa no cambia el trazado")
+	var ids: Array = p.presenta.pasos.map(func(d: Dictionary) -> String: return String(d["id"]))
+	_check(ids[-1] == "ritmo" and ids.size() >= 2, "la última decisión es el ritmo: %s" % [ids])
+	var op: String = p.presenta.pasos[0]["opciones"][1]["id"]
+	p.mesa.mano.elegir(op)
+	p._seguir()
+	_check(p.presenta.paso == 1 and p.presenta.mazo.size() == 1 and p.dec.size() == 1, "elegir avanza y junta la carta")
+	p._atras()
+	_check(p.fase == "decide" and p.presenta.paso == 0 and p.dec.is_empty() and p.presenta.mazo.is_empty() and is_equal_approx(float(p.estudio["costo"]), costo), "atrás devuelve una sola decisión y su costo")
+	p._atras()
+	_check(p.fase == "traza" and p.mapa.est == est and not p.mapa.fijo, "en la primera, atrás vuelve al mapa")
+	await _presentar(p, 1)
+	_check(float(p.estudio["costo"]) != costo and not p.presenta.decididas().is_empty(), "lo decidido cambia la línea y se lee en la carta")
+	p._atras()
+	_check(p.fase == "decide" and p.presenta.paso == p.presenta.pasos.size() - 1, "de la carta final, atrás va a la última decisión")
+	p._volver_al_mapa()
+	_check(p.dec.is_empty() and p.ritmo == "normal" and is_equal_approx(float(p.estudio["costo"]), costo), "seguir trazando parte sin decisiones pegadas")
+	# la alcaldía pide una estación: se pone, no saca de las decisiones, y al volver se quita
+	p.presenta.empezar()
+	var medio := LineasLibres.ajustar((est[2] + est[3]) * 0.5)
+	p._ir_a_decidir()
+	for d in DecisionesLinea.lista(p.l):
+		if String(d["id"]) == "alcalde":
+			p.presenta.pasos.insert(0, (d as Dictionary).merged({"datos": {"comuna": "Cerrillos", "p": medio, "tramo": 2}}))
+	p.presenta.mostrar()
+	p.mesa.mano.elegir("si")
+	p._seguir()
+	_check(p.fase == "decide" and p.presenta.paso == 1 and p.mapa.est.size() == est.size() + 1 and p.mapa.est[3] == medio, "decirle que sí a la alcaldía pone la estación y sigue decidiendo (%s)" % p.fase)
+	p._volver_al_mapa()
+	_check(p.mapa.est == est, "al volver al mapa, la estación de la alcaldía no queda pegada")
+	# atrás nunca cierra de golpe
+	p._ir_a("mias")
+	p._atras()
+	_check(p.fase == "tipo", "de elegir cuál ampliar se vuelve a los tipos")
+	p._atras()
+	_check(p.fase == "traza", "y de los tipos, al trazado")
+	# un consejo se juega y se deshace
+	while p.is_processing():
+		await process_frame
+	_check(not p.consejos.is_empty() and p.consejos.all(func(c: Dictionary) -> bool: return float(c["nota"]) >= float(p.estudio["nota"])), "los consejos suben la nota")
+	var plan_antes := p.plan()
+	p.mesa.mano.elegir("c0")
+	_check(p.mapa.resalte.has("p") == p.consejos[0].has("p"), "la carta elegida se marca en el mapa")
+	p._seguir()
+	_check(p.plan() != plan_antes, "jugar el consejo cambia el plan")
+	p.mapa.deshacer()
+	_check(p.plan() == plan_antes, "y se puede deshacer")
+	m.estado.indicadores["fiscal"] = 2.0
+	p.analizar()
+	_check(not bool(p.veredicto["ok"]) and not p.mesa.boton.disabled, "sin caja se puede presentar: una concesión la baja a la mitad (%s)" % p.veredicto["razon"])
+	m.estado.indicadores["fiscal"] = 70.0
+	m.estado.pa_actual = 0
+	p.analizar()
+	_check(p.mesa.boton.disabled, "sin movimientos no se presenta")
+	_salir(p)
+	BorradorLinea._todos = {}
+
+
+func _salir(p: PantallaLinea) -> void:
+	p._salir()
 
 
 func _en_fila(p: PantallaLinea) -> void:
@@ -191,7 +364,7 @@ func _en_fila(p: PantallaLinea) -> void:
 	p.mapa.restaurar(tenia, Vector2.INF)  # se nombra la última, se quita, se sale y se vuelve: la que se ponga después no hereda su nombre
 	p.nombrar(tenia.size() - 1, "Mi Barrio")
 	p.mapa.quitar()
-	p._guardar_borrador()
+	BorradorLinea.guardar(p)
 	var otra := PantallaLinea.crear(p.motor)
 	root.add_child(otra)
 	otra.mapa.poner(Vector2(.30, .75))
@@ -199,7 +372,7 @@ func _en_fila(p: PantallaLinea) -> void:
 	otra.free()
 	p.mapa.restaurar(PackedVector2Array([m.red(p.l.propias())["est"][0]["p"], Vector2(.2, .7), Vector2(.23, .7)]), Vector2.INF)
 	for x in [["Hernando de Magallanes", "Hernando de Magallanes"], ["Universidad de Santiago", "Universidad de Santiago"], ["Presidente Pedro Aguirre Cerda", "Pedro Aguirre Cerda"], ["Departamental Poniente", "Departamental Poniente"], ["San José de la Estrella Oriente", "Estrella Oriente"]]:
-		_check(NombrarLinea._en_letrero(x[0]) == x[1], "el nombre «%s» no se corta mal (%s)" % [x[0], NombrarLinea._en_letrero(x[0])])
+		_check(NombresEstacion.en_letrero(x[0]) == x[1], "el nombre «%s» no se corta mal (%s)" % [x[0], NombresEstacion.en_letrero(x[0])])
 	var reales := {}
 	for e in m.red([])["est"]:
 		reales[String(e["n"])] = true
@@ -213,19 +386,25 @@ func _en_fila(p: PantallaLinea) -> void:
 	p.mapa.restaurar(tenia, Vector2.INF, con_ids)
 	p.nombre = "Línea Norte"
 	p.nombres = con_nombre
-	p._guardar_borrador()
+	BorradorLinea.guardar(p)
 
 
 func _ampliar(m: MotorTurno) -> void:
 	m.estado.pa_actual = 10
 	m.estado.indicadores["fiscal"] = 90.0
 	var p := await _abrir(m)
-	(p._chips["l:P2"] as Button).pressed.emit()
+	p.mesa.mano.elegir("ampliar")
+	p._seguir()
+	_check(p.fase == "mias", "ampliar pregunta cuál")
+	p.mesa.mano.elegir("l:P2")
+	p._seguir()
 	_check(p.linea == "P2" and p.modo == "viaducto", "ampliar toma el tipo de su línea")
 	var punta := p.mapa.puntas[1]
 	_tocar(p.mapa, punta + Vector2(0.005, -0.05))
 	_check(p.mapa.punta == punta and p.mapa.est.size() == 1, "la ampliación sale de la punta más cercana al toque")
 	_check(bool(p.veredicto["ok"]), "se puede aprobar: %s" % p.veredicto.get("razon"))
+	await _presentar(p)
+	_check(not p.presenta.pasos.any(func(d: Dictionary) -> bool: return String(d["id"]) in ["andenes", "trenes"]), "al ampliar no se vuelven a elegir andenes ni vehículos")
 	p._aprobar()
 	_check((m.estado.lineas_jugador[1].get("ampliaciones", []) as Array).size() == 1, "la ampliación queda en obras")
 	await process_frame

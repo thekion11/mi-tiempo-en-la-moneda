@@ -21,42 +21,54 @@ static func _cardinal(desde: Array, hasta: Array) -> String:
 	return Idioma.t("Sur") if dy > 0.0 else Idioma.t("Norte")
 
 
-static func sugerir(posiciones: Array, entero: bool = false) -> Array[String]:
-	## Un nombre por posición (x, y en el plano 0..1), sin repetir dentro de la línea y sin coincidir con una estación real. Con `entero`, sin
-	## acortar ni numerar: lo hace quien lo pide.
+static func candidatos(p: Array) -> Array[String]:
+	## Nombres para una estación en `p` (x, y en el plano 0..1), del que más le calza al que menos: los lugares cercanos y después las estaciones
+	## reales de alrededor, con su punto cardinal («Matta Oriente»). Ninguno es el de una estación real.
 	var d := UrbanoBase.datos()
 	var reales := {}
 	for e in d.get("estaciones", []):
 		reales[String(e["n"])] = true
 	var res: Array[String] = []
-	var usados := {}
+	for x in [["lugares", RADIO_LUGAR_M], ["estaciones", RADIO_ESTACION_M]]:
+		var cerca: Array = []
+		for l in d.get(x[0], []):
+			var m := _metros(p, l["p"])
+			if m < float(x[1]):
+				cerca.append([m, String(l["n"]) if x[0] == "lugares" else "%s %s" % [l["n"], _cardinal(l["p"], p)]])
+		cerca.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+		for c in cerca:
+			if not reales.has(c[1]) and not res.has(c[1]):
+				res.append(c[1])
+	return res
+
+
+static func en_letrero(t: String, tope: int = 26) -> String:
+	## El nombre en las letras que caben, sin cortar palabras: se quitan del principio y se conserva el punto cardinal («Hernando de
+	## Magallanes Poniente» queda «Magallanes Poniente»).
+	var palabras := t.split(" ", false)
+	var quito := false
+	while palabras.size() > 1 and " ".join(palabras).length() > tope:
+		palabras.remove_at(0)
+		quito = true
+	while quito and palabras.size() > 1 and palabras[0] in ["de", "del", "la", "las", "los", "el", "y"]:
+		palabras.remove_at(0)
+	return " ".join(palabras).left(tope)
+
+
+static func sugerir(posiciones: Array) -> Array[String]:
+	## Un nombre por posición, sin repetir dentro de la línea y sin coincidir con una estación real.
+	var res: Array[String] = []
 	for k in range(posiciones.size()):
-		var p: Array = posiciones[k]
-		var base := ""
-		var mejor_l := RADIO_LUGAR_M
-		for l in d.get("lugares", []):
-			var dl := _metros(p, l["p"])
-			if dl < mejor_l and not reales.has(String(l["n"])):
-				mejor_l = dl
-				base = String(l["n"])
-		if base == "":
-			var mejor_s := RADIO_ESTACION_M
-			for e in d.get("estaciones", []):
-				var ds := _metros(p, e["p"])
-				if ds < mejor_s:
-					mejor_s = ds
-					base = "%s %s" % [e["n"], _cardinal(e["p"], p)]
-		if base == "":
-			base = Idioma.t("Estación %d") % (k + 1)
-		if entero:
-			res.append(base)
-			continue
-		base = base.left(22)  # deja sitio para el número que desambigua
-		var nombre := base
+		var c := candidatos(posiciones[k])
+		if c.is_empty():
+			c.append(Idioma.t("Estación %d") % (k + 1))
+		var nombre := ""
+		for x in c:
+			if nombre == "" and not res.has(en_letrero(x)):
+				nombre = en_letrero(x)
 		var n := 2
-		while usados.has(nombre):
-			nombre = "%s %d" % [base, n]
+		while nombre == "" or res.has(nombre):
+			nombre = "%s %d" % [en_letrero(c[0], 23), n]
 			n += 1
-		usados[nombre] = true
 		res.append(nombre)
 	return res

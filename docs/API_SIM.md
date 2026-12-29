@@ -39,13 +39,19 @@
 
 - `metros(a: Vector2, b: Vector2) -> float` — Distancia en metros entre dos puntos del plano.
 - `static puntos_de(lista: Array) -> PackedVector2Array` — Lista [[x, y], …] del guardado o de los datos como puntos.
-- `red(propias: Array) -> Dictionary` — La red con que se compara una línea nueva: la real más las líneas del jugador (abiertas o en obras) y sus ampliaciones.
+- `red(propias: Array) -> Dictionary` — La red con que se compara una línea nueva: la real más las líneas del jugador (abiertas o en obras) y sus ampliaciones. Se arma una vez
 - `calles() -> RedCalles` — La red de calles, armada la primera vez que se pide un recorrido.
 - `static simplificar(pts: PackedVector2Array, tol: float) -> PackedVector2Array` — Douglas-Peucker: quita los puntos a menos de `tol` de la recta entre los que quedan.
-- `recorrido(ps: PackedVector2Array, modo: String) -> Dictionary` — Une las estaciones en orden: {tramos: [puntos por tramo], pts, km, km_tramos, expro, derechos: cuántos tramos no van por calles}.
+- `recorrido(ps: PackedVector2Array, modo: String) -> Dictionary` — Une las estaciones en orden, con las curvas que ese tipo puede tomar: {tramos: [puntos por tramo, sin curvas], pts, km, km_tramos, expro,
 - `analizar(ps: PackedVector2Array, modo: String, la_red: Dictionary, propia: String = "") -> Dictionary` — Todo lo que se puede saber de la línea antes de aprobarla. `propia`: la línea que se amplía (no cuenta como combinación ni superposición).
+- `caben(a: Dictionary, cap_hora: float) -> void` — Viajes al día según cuánta gente cabe en la hora punta: con más demanda que cupo, el resto se queda abajo.
+- `rechazo(expro: int) -> String` — Cuánto se oponen los vecinos a esas expropiaciones.
 - `sube_cerro(a: Dictionary) -> bool` — ¿Pasa por arriba de un cerro un tipo que va en la superficie, o deja ahí una estación (desde donde otra línea o una ampliación seguiría)?
-- `juicio(a: Dictionary) -> Dictionary` — Nota de 1 a 7 y las observaciones, de la más urgente a la menos: {nota, usd_viaje, obs: [{clave, tono, …}]}. `a`: analizar() ya con el
+- `comuna_en(q: Vector2) -> int` — Índice de la comuna de ese punto en geo › comunas; -1 fuera de todas.
+- `tramo_de(pts: PackedVector2Array, est: PackedVector2Array, p: Vector2) -> int` — Entre qué estaciones seguidas queda un punto del recorrido: 0 es entre la primera y la segunda.
+- `atrae(p: Vector2, radio: float, cubre: PackedFloat32Array) -> float` — Viajes al día que saldrían de una estación ahí, contando solo a quien no tiene otra cerca.
+- `cruces_de(pts: PackedVector2Array) -> Array` — Dónde ese recorrido cruza el río, en orden: [[tramo entre dos puntos, lugar]…].
+- `juicio(a: Dictionary) -> Dictionary` — Nota y observaciones (JuicioLinea.juzgar) de un análisis que ya trae el costo final.
 - `referencia(modo: String) -> Dictionary` — La obra real con que se compara el costo por km de ese modo; el viaducto, con el metro subterráneo.
 
 ## `ArcosPersonajes` (`sim/arcos_personajes.gd`)
@@ -535,6 +541,12 @@
 - `amanecer() -> void` — Al amanecer de cada semana de gobierno: ejecuta la primera decisión de cada cola si ya se puede; descarta las que esperaron demasiado.
 - `static nombre_accion(accion: String, b: String) -> String` — Nombre corto de una decisión para la cola.
 
+## `ConexionesLinea` (`sim/conexiones_linea.gd`)
+
+- `static combinaciones(an: AnalisisLinea, ps: PackedVector2Array, est: Array, propia: String) -> Dictionary` — Estaciones existentes a menos de combina_m de las nuevas: {lista: [{i, n, l, m, p}], lineas: [ids]}.
+- `static perdidas(an: AnalisisLinea, ps: PackedVector2Array, tramos: Array[PackedVector2Array], est: Array, ya: Array, propia: String) -> Array` — Líneas con las que no combina aunque pasa a menos de lejos_combinacion_m de una estación suya: [{n, p, l: líneas que sumaría, m: a cuánto
+- `static superpuesta(an: AnalisisLinea, pts: PackedVector2Array, paso: Dictionary) -> Dictionary` — Parte del recorrido que corre pegada a otra línea, con cuál, cuánto con esa sola y por dónde. Cruzarla o llegar a una combinación no
+
 ## `ConsecuenciasGabinete` (`sim/consecuencias_gabinete.gd`)
 
 - `static aprobacion(c: Dictionary, n: int, con_crisis: bool) -> float` — Puntos de aprobación por cambiar `n` ministerios (con o sin crisis abierta).
@@ -654,6 +666,18 @@
 - `rechazar() -> Dictionary` — Rechaza el debate antes de empezar: {ok, delta} o {ok: false, razon}. Cuesta menos que la silla vacía.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «debate».
 - `eventos_semana(ocurridos: Array) -> Array[Dictionary]` — Paso 2 del turno (al final): vence el debate que quedó sin terminar (silla vacía o rondas abandonadas) y abre uno nuevo si toca
+
+## `DecisionesLinea` (`sim/decisiones_linea.gd`)
+
+- `static lista(l: LineasLibres) -> Array` — Las decisiones que puede pedir una línea al presentarla, como están en data/lineas_libres.json.
+- `static opcion(l: LineasLibres, dec: Dictionary, id: String) -> Dictionary` — La opción elegida para esa decisión; la primera si no se eligió o no existe.
+- `static limpias(l: LineasLibres, dec: Variant, modo: String) -> Dictionary` — Solo las elecciones que existen, sirven a ese tipo de línea y cambian algo (la primera opción no se guarda).
+- `static que_tocan(l: LineasLibres, a: Dictionary, cuantas_lleva: int) -> Array` — Las decisiones que pide este trazado, en orden: [{…la decisión, opciones: las que sirven, datos: para el texto}]. Primero las que nacen del
+- `static aplicar(l: LineasLibres, a: Dictionary, dec: Dictionary) -> void` — Cambia el análisis con lo elegido. `a` ya trae costo, plazo y rechazo de base.
+- `static anotar(e: EstadoSimulacion, l: LineasLibres, id: String, p: Dictionary, a: Dictionary) -> void` — Al aprobar: deja escrito lo que queda pendiente, y da por cumplidas las promesas a las comunas donde esta línea para.
+- `static cuota(l: LineasLibres, a: Dictionary, lu: Dictionary) -> float` — Puntos de caja de cada cuota: lo que no se pagó al aprobar, con su recargo, en partes iguales. `lu`: el `luego` de la opción.
+- `static semana(m: MotorTurno) -> void` — Al cerrar la semana de gobierno: cobra las cuotas que vencen y las promesas que no se cumplieron. No toca lo guardado: escribe una lista nueva.
+- `static pendientes(m: MotorTurno, id: String) -> Array` — Lo que esa línea todavía debe: cuotas y promesas, para mostrarlo en su ficha.
 
 ## `DelegadosPresidenciales` (`sim/delegados.gd`)
 
@@ -1199,6 +1223,11 @@
 - `nombre(i: int, es: bool = false) -> String` — Nombre de la facción `i` (texto de data/lineas_personajes.json › facciones › nombres; `es`: el original, para el registro).
 - `lider(i: int) -> Dictionary` — Líder ficticio de la facción `i`: {nombre, genero} (leyes.json › facciones › lideres, uno por lado ideológico).
 
+## `FichaLinea` (`sim/ficha_linea.gd`)
+
+- `static color(id: String) -> String` — Color de la línea del jugador con ese id («P7» es la séptima). Desde la 25 se repiten.
+- `static de(m: MotorTurno, id: String) -> Dictionary` — La ficha de esa línea: {version, id, nombre, info (libre · comite · real), color, modo, vehiculo, trazado: [[x, y]…], niveles: [{desde: índice
+
 ## `FichasCartas` (`sim/fichas_cartas.gd`)
 
 - `de(carta: Dictionary) -> Array` — Ficha de la carta (la compila la primera vez que se juega o se consulta).
@@ -1471,6 +1500,10 @@
 - `static proponer(m: MotorTurno, id: String, perfil_id: String) -> Dictionary` — Propone un candidato del perfil elegido y el Senado vota con el quórum real del cargo. Aprobado, aplica los efectos del perfil;
 - `static panel(m: MotorTurno) -> Array[Dictionary]` — Solo lectura para la interfaz: [{id, cargo, institucion, propone, cita, verificado, abierta, quedan, nombrado, perfil, probs: {perfil: p}}].
 
+## `JuicioLinea` (`sim/juicio_linea.gd`)
+
+- `static juzgar(a: Dictionary, mo: Dictionary, ver: Dictionary, sube_cerro: bool) -> Dictionary` — {nota, cruda: la misma sin topes ni redondeo, usd_viaje, partes: [{clave, baja}] de la que más baja a la que menos, obs: [{clave, tono, …}] de la más urgente a la menos}.
+
 ## `LegadoCarrera` (`sim/legado_carrera.gd`)
 
 - `static tramo(entrada: Dictionary, cfg: Dictionary) -> Dictionary` — Tramo de un periodo cerrado: {id, nombre, bono}. {} si no fue un gobierno (una derrota electoral no deja legado).
@@ -1623,6 +1656,11 @@
 - `avisar(medio: String) -> Dictionary` — Pone avisaje estatal en el medio: {ok, escrutinio} o {ok: false, razon} sin cambiar nada. Entrada «ext» (medios/avisaje).
 - `amanecer() -> void` — Después de la edición de la semana: desmentidos que salen a la luz, filtraciones que vencen y, a veces, una nueva.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo «medios».
+
+## `MejorasLinea` (`sim/mejoras_linea.gd`)
+
+- `seguir() -> bool` — Estudia el próximo cambio posible. true mientras queden.
+- `mejores() -> Array` — Los cambios que sirven, de mejor a peor y a lo más uno de cada clase: [{clave, por, plan, sube, nota, abre, viajes, costo, …}].
 
 ## `MesaGremio` (`sim/mesa_gremio.gd`)
 
@@ -2718,6 +2756,8 @@
 
 ## `RedCalles` (`sim/red_calles.gd`)
 
+- `altura(q: Vector2) -> float` — Metros sobre el mar en un punto del plano, entre los cuatro valores de la malla que lo rodean.
+- `metros_en_cuesta(muestras: PackedVector2Array, paso_m: float, trecho: int, tope: float) -> float` — Metros de un recorrido, visto en puntos cada `paso_m`, donde un trecho de `trecho` pasos sube o baja más que `tope` (0,03 = 3 %).
 - `en_cerro(q: Vector2) -> bool` — ¿Es ladera de un cerro (San Cristóbal, Renca, la precordillera) sin una calle cerca, ni siquiera chica?
 - `metros_en_cerro(muestras: PackedVector2Array, paso_m: float) -> float` — Metros de un recorrido, visto en puntos cada `paso_m`, que van por ahí.
 - `km(a: Vector2, b: Vector2) -> float` — Distancia en km entre dos puntos del plano.
@@ -3020,6 +3060,13 @@
 - `postura(post: String) -> Dictionary` — Cambia la postura de la ronda en curso. {ok} o {ok:false, razon}.
 - `amanecer() -> void` — Cierra la ronda que vence: la postura aplica su efecto, la ronda resulta o no, y con todas cerradas vota el Congreso.
 - `reproducir(ent: Dictionary) -> void` — Replay de las entradas «tratado» y «postura» del módulo «exterior».
+
+## `TrazoLinea` (`sim/trazo_linea.gd`)
+
+- `static radio(a: Vector2, b: Vector2, c: Vector2, esc: Vector2) -> float` — Radio en metros de la curva más amplia que cabe en el vértice b, usando hasta la mitad de cada lado; INF si va derecho.
+- `static limpiar(tramos: Array[PackedVector2Array], mo: Dictionary, esc: Vector2) -> float` — Quita de cada tramo los quiebres que ese tipo no puede doblar, si cortar por ahí no lo aleja más de `corta_m` de la calle. Las
+- `static curvar(tramos: Array[PackedVector2Array], mo: Dictionary, esc: Vector2) -> Dictionary` — El recorrido con sus curvas, pasando por las estaciones: {pts, km_tramos, km, cerradas: [{p, m, i: estación anterior}], radios}.
+- `static minutos(kms: PackedFloat32Array, radios: PackedFloat32Array, ma: Dictionary) -> float` — Minutos de punta a punta. `ma`: {kmh: velocidad máxima, acel: m/s², parada_s, cruces_s: segundos por km en semáforos, lateral: m/s² que se
 
 ## `UnidadFiscal` (`sim/unidad_fiscal.gd`)
 

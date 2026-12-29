@@ -1,32 +1,36 @@
 class_name PantallaLinea
 extends ColorRect
-## Construcción libre de líneas de transporte (dueño, 27-dic-2026: «hay un sistema de construcion libre con sus analisis»): se elige el tipo,
-## se ponen las estaciones tocando el mapa y se ve el análisis antes de aprobar. Sin tope de líneas. Tema claro, como el mapa urbano.
-## Teléfono: el mapa manda y el análisis se abre encima; escritorio ancho: mapa a la izquierda y análisis a la derecha.
+## Construcción libre de líneas de transporte (dueño, 27-dic-2026: «hay un sistema de construcion libre con sus analisis»; 28-dic: «que sea
+## estilo cartas y que no se vea como un formulario»). El mapa manda. En la mano se elige el tipo de línea; después acompañan la carta del
+## proyecto, que cambia con cada toque, y las cartas de consejo, que se juegan. Al presentarla se eligen las decisiones de la obra y queda la
+## carta final, que se aprueba. Sin tope de líneas.
 
 signal cerrada
 signal aprobada(r: Dictionary)
 
-static var _borradores: Dictionary = {}  # trazados a medias de esta partida, por línea que se amplía ("" = nueva); `de`: su motor
-
-const CORTOS := {"metro": "Metro", "viaducto": "Viaducto", "tranvia": "Tranvía", "tren": "Tren", "buses": "Buses"}
+const ESPERA_CONSEJOS := 0.25  # segundos quieto antes de buscar qué la mejoraría
 
 var motor: MotorTurno
 var l: LineasLibres
 var mapa: EditorLinea
+var mesa: MesaLinea
 var modo := "metro"
 var ritmo := "normal"
+var dec: Dictionary = {}  # lo decidido al presentarla: {decisión: opción}
 var linea := ""  # la que se amplía; "" = nueva
+var fase := "tipo"  # tipo · mias (cuál ampliar) · traza · decide · carta
 var estudio: Dictionary = {}
 var veredicto: Dictionary = {}  # LineasLibres.verificar del plan en pantalla
+var consejos: Array = []  # MejorasLinea.mejores del trazado en pantalla
+var pendiente := ""  # el mejor consejo que quedó sin jugar al presentarla
 var nombre := ""
 var nombres: Dictionary = {}  # número de la estación (EditorLinea.ids) -> nombre que le puso el jugador: no se corre al mover, intercalar o quitar
-var _chips := {}
-var _bot := {}
-var _tira: HBoxContainer
-var _panel: VBoxContainer  # columna del análisis en escritorio
-var _hoja: Control  # hoja del análisis en el teléfono
-var _aviso := ""
+var _busca: MejorasLinea
+var _quieto := 0.0
+var _botones: BotonesLinea
+var _ancha := false
+var _hoja: HojaProyecto  # la carta final, encima de todo
+var presenta: PresentarLinea
 var _abierta := false  # ya se mostró un trazado: al cambiar de línea hay que guardarlo
 
 
@@ -41,183 +45,55 @@ static func crear(p_motor: MotorTurno, p_linea: String = "") -> PantallaLinea:
 
 
 func _init() -> void:
-	color = Tema.FONDO_CLARO
+	color = Tema.OCEANO
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 
 
 func _ready() -> void:
-	set_meta("atras", func() -> void:
-		if _hoja != null: _cerrar_hoja()
-		else: _salir())
+	set_meta("atras", _atras)
 	UrbanoBase.propias = motor.estado.lineas_jugador
 	UrbanoBase.fecha_iso = Barras.fecha_iso(motor.catalogo_leyes, motor.estado.etapa, motor.estado.turno_actual, motor.estado.dia_actual, motor.estado.ciclo, motor.estado.dias_carrera, bool(motor.estado.partido.get("semana_partido", false)))
 	UrbanoBase.aperturas = LineasReales.aperturas(motor)
 	UrbanoBase.ocultas.clear()  # aquí se ven siempre todas: lo que no se ve no se puede esquivar
-	var col := VBoxContainer.new()
-	col.set_anchors_preset(Control.PRESET_FULL_RECT)
-	col.offset_left = 16
-	col.offset_right = -16
-	col.offset_top = Tema.margen_superior() + 8.0
-	col.offset_bottom = -maxf(12.0, Tema.margen_inferior())
-	col.add_theme_constant_override("separation", 8)
-	add_child(col)
-	col.add_child(_cabecera())
-	var izq := col
-	if Disposicion.activa():
-		var cuerpo := HBoxContainer.new()
-		cuerpo.add_theme_constant_override("separation", 16)
-		cuerpo.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		izq = VBoxContainer.new()
-		izq.add_theme_constant_override("separation", 8)
-		izq.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		cuerpo.add_child(izq)
-		_panel = VBoxContainer.new()
-		_panel.custom_minimum_size = Vector2(430, 0)
-		_panel.add_theme_constant_override("separation", 10)
-		cuerpo.add_child(_panel)
-		col.add_child(cuerpo)
-	var opciones := _que_construir()
-	if opciones != null:
-		izq.add_child(opciones)
-	izq.add_child(_tipos())
+	_ancha = Disposicion.activa()
+	presenta = PresentarLinea.new(self)
 	mapa = EditorLinea.new(l)
-	mapa.custom_minimum_size = Vector2(0, 240)
-	mapa.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	izq.add_child(mapa)
-	mapa.cambiado.connect(_analizar)
-	mapa.elegida.connect(func(_i: int) -> void: _pintar_botones())
-	izq.add_child(_herramientas())
-	_tira = HBoxContainer.new()
-	_tira.add_theme_constant_override("separation", 10)
-	if not Disposicion.activa():
-		var p := PanelContainer.new()
-		p.add_theme_stylebox_override("panel", Tema.caja(Color.WHITE, 16, Tema.BORDE_CLARO, 1))
-		p.custom_minimum_size = Vector2(0, 132)
-		p.add_child(_tira)
-		col.add_child(p)
+	mapa.extra = func() -> Dictionary: return {"modo": modo}
+	mapa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	if _ancha:
+		mapa.offset_right = -MesaLinea.ANCHO
+	add_child(mapa)
+	mesa = MesaLinea.crear(_ancha)
+	mesa.poner(self)
+	mesa.seguir.connect(_seguir)
+	mesa.elegida.connect(_al_elegir_carta)
+	mesa.cambio_alto.connect(_tapar)
+	_botones = BotonesLinea.crear(self)
+	add_child(_botones)
+	_tapar()
+	mapa.cambiado.connect(_al_cambiar)
+	mapa.elegida.connect(func(_i: int) -> void: _botones.pintar())
+	mapa.arrastrando.connect(_al_arrastrar)
+	mapa.tocado.connect(_al_tocar_fijo)
+	mapa.repuesto.connect(func(x: Dictionary) -> void: modo = x.get("modo", modo))
 	_elegir_linea(linea)
+	_ir_a("traza" if linea != "" or not mapa.est.is_empty() else "tipo")
 
 
-# ---------------------------------------------------------------- piezas
-func _cabecera() -> Control:
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 8)
-	var v := VBoxContainer.new()
-	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.add_theme_constant_override("separation", -2)
-	var n := l.propias().size()
-	var sub := tr("Sin tope de líneas") if n == 0 else tr("Llevas %s · %d en obras") % [Tema.cuantos(n, "línea", "líneas"), l.en_obras()]
-	v.add_child(Tema.etiqueta_corta("Traza tu línea", 24, Tema.TINTA, true))
-	v.add_child(Tema.etiqueta_corta(sub, 12, Tema.GRIS_CLARO, false, 600))
-	h.add_child(v)
-	var salir := _boton("Salir", 13)
-	salir.custom_minimum_size = Vector2(64, 44)
-	salir.pressed.connect(_salir)
-	h.add_child(salir)
-	return h
+func _tapar() -> void:
+	mapa.tapar(Tema.margen_superior() + 56.0, 0.0 if _ancha else mesa.size.y)
 
 
-static func _boton(texto: String, tam: int = 12) -> Button:
-	var b := Tema.boton(texto, Color.WHITE, Tema.TINTA, tam, 44)
-	for e in ["normal", "hover", "pressed"]:
-		b.add_theme_stylebox_override(e, Tema.caja(Color.WHITE, 12, Color("#C9C2B0"), 1))
-	b.add_theme_stylebox_override("disabled", Tema.caja(Color("#ECE7DB"), 12, Tema.BORDE_CLARO, 1))
-	b.add_theme_color_override("font_disabled_color", Color("#7A8390"))
-	b.focus_mode = Control.FOCUS_NONE
-	return b
-
-
-static func _marcar(b: Button, sel: bool, fondo: Color = Tema.TINTA) -> void:
-	for e in ["normal", "hover", "pressed"]:
-		b.add_theme_stylebox_override(e, Tema.caja(fondo if sel else Color.WHITE, 12, fondo if sel else Color("#C9C2B0"), 2 if sel else 1))
-	for e in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		b.add_theme_color_override(e, (Tema.TEXTO if fondo.get_luminance() < 0.42 else Tema.TINTA) if sel else Tema.TINTA)
-
-
-func _fila_deslizable(fila: HBoxContainer) -> ScrollContainer:
-	var sc := ScrollContainer.new()
-	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-	sc.custom_minimum_size = Vector2(0, 44)
-	sc.add_child(fila)
-	fila.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	return sc
-
-
-func _que_construir() -> Control:
-	## Línea nueva o ampliar una propia ya abierta; null si no hay ninguna que ampliar.
-	var amplia := l.ampliables()
-	if amplia.is_empty():
-		linea = ""
-		return null
-	var fila := HBoxContainer.new()
-	fila.add_theme_constant_override("separation", 6)
-	for id in [""] + amplia.map(func(x: Dictionary) -> String: return String(x["id"])):
-		var b := _boton(tr("Línea nueva") if id == "" else tr("Ampliar %s") % id)
-		b.custom_minimum_size = Vector2(96, 44)
-		b.pressed.connect(_elegir_linea.bind(id))
-		_chips["l:" + id] = b
-		fila.add_child(b)
-	return _fila_deslizable(fila)
-
-
-func _tipos() -> Control:
-	var fila := HBoxContainer.new()
-	fila.add_theme_constant_override("separation", 5)
-	for id in l.cfg()["modos"]:
-		var b := _boton(tr(String(CORTOS[id])))
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.pressed.connect(func() -> void:
-			modo = id
-			_analizar())
-		_chips["m:" + String(id)] = b
-		fila.add_child(b)
-	return _fila_deslizable(fila)
-
-
-func _herramientas() -> Control:
-	var fila := HBoxContainer.new()
-	fila.add_theme_constant_override("separation", 6)
-	for x in [["deshacer", "Deshacer", mapa.deshacer], ["quitar", "Quitar", mapa.quitar], ["borrar", "Borrar todo", mapa.borrar], ["zonas", "Ver zonas", _alternar_zonas]]:
-		var b := _boton(tr(String(x[1])))
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.pressed.connect(x[2])
-		_bot[x[0]] = b
-		fila.add_child(b)
-	return _fila_deslizable(fila)
-
-
-func _alternar_zonas() -> void:
-	mapa.ver_zonas = not mapa.ver_zonas
-	mapa.queue_redraw()
-	_pintar_botones()
-
-
-func _guardar_borrador() -> void:
-	## Salir o cambiar de línea no pierde el trazado: queda para cuando se vuelva a abrir (en esta partida y sin cerrar el juego).
-	if _borradores.get("de") != motor.get_instance_id():
-		_borradores = {"de": motor.get_instance_id()}
-	if mapa.est.is_empty():
-		_borradores.erase("l:" + linea)
-	else:
-		_borradores["l:" + linea] = {"est": mapa.est.duplicate(), "punta": mapa.punta, "modo": modo, "ritmo": ritmo, "nombre": nombre, "nombres": nombres.duplicate(), "ids": mapa.ids.duplicate()}
-
-
-func _retomar() -> void:
-	var b: Dictionary = _borradores.get("l:" + linea, {}) if _borradores.get("de") == motor.get_instance_id() else {}
-	if b.is_empty() or (linea != "" and b["punta"] != Vector2.INF and not mapa.puntas.has(b["punta"])):
-		return
-	modo = b["modo"]
-	ritmo = b["ritmo"]
-	nombre = b["nombre"]
-	nombres = (b["nombres"] as Dictionary).duplicate()
-	mapa.restaurar(b["est"], b["punta"], b["ids"])
-	mapa.avisar(tr("Aquí sigue el trazado que dejaste a medias."))
+func _ir_a(f: String) -> void:
+	fase = f
+	mapa.fijo = f != "traza"
+	mesa.mano.pintar([], "")
+	_pintar()
 
 
 func _elegir_linea(id: String) -> void:
 	if _abierta:
-		_guardar_borrador()
+		BorradorLinea.guardar(self)
 	_abierta = true
 	linea = id
 	nombre = ""
@@ -229,178 +105,267 @@ func _elegir_linea(id: String) -> void:
 		var est := AnalisisLinea.puntos_de(ln["estaciones"])
 		puntas = PackedVector2Array([est[0], est[est.size() - 1]])
 	mapa.vaciar(puntas)
-	_retomar()
+	BorradorLinea.retomar(self)
 
 
 # ---------------------------------------------------------------- análisis
 func plan() -> Dictionary:
 	## El plan en pantalla, como lo pide LineasLibres.
-	return {"modo": modo, "ritmo": ritmo, "est": mapa.est.duplicate(), "linea": linea, "desde": "ini" if not mapa.puntas.is_empty() and mapa.punta == mapa.puntas[0] else "fin"}
+	return {"modo": modo, "ritmo": ritmo, "est": mapa.est.duplicate(), "linea": linea, "desde": "ini" if not mapa.puntas.is_empty() and mapa.punta == mapa.puntas[0] else "fin", "dec": dec}
 
 
 func color_actual() -> Color:
 	return ColoresLinea.de(linea if linea != "" else "P%d" % (motor.estado.lineas_jugador.size() + 1))
 
 
-func _analizar() -> void:
+func nombre_linea() -> String:
+	## El nombre que se ve en la carta: el que escribió el jugador, el de la línea que amplía o el que tocaría.
+	if linea != "":
+		return tr("Ampliación de %s") % TextosLinea.propia(l.linea(linea))
+	return nombre if nombre != "" else tr("Línea P%d") % (motor.estado.lineas_jugador.size() + 1)
+
+
+func _al_cambiar() -> void:
+	## Cambió el trazado: lo decidido para el anterior ya no vale.
+	if not presentando():
+		dec = {}
+		ritmo = "normal"
+		if not mapa.est.is_empty() and fase != "traza":
+			_ir_a("traza")
+	analizar()
+
+
+func analizar() -> void:
+	## Estudia el plan en pantalla y repinta.
+	mapa.modo = modo
 	veredicto = l.verificar(plan())
 	estudio = veredicto.get("estudio", {})
 	if estudio.is_empty():
 		estudio = l.estudiar(plan())  # no se puede aprobar, pero el análisis igual orienta
-	_aviso = "" if bool(veredicto["ok"]) else (tr("Toca el mapa para poner la primera estación.") if mapa.est.is_empty() else _por_que_no())
 	mapa.color = color_actual()
 	mapa.elevada = bool(l.cfg()["modos"][modo]["elevada"])
 	mapa.recorrido = estudio.get("pts", PackedVector2Array())
+	mapa.pierde = estudio.get("pierde", [])
+	mapa.trechos.assign(estudio.get("trechos_juntos", []) if float(estudio.get("superpuesta", 0.0)) > 0.1 else [])
 	mapa.combina = {}
 	for c in estudio.get("combinaciones", []):
 		mapa.combina[int(c["i"])] = String(c["n"])
 	mapa.queue_redraw()
-	_pintar_botones()
-	_pintar_tira()
-	if _panel != null:
-		_llenar(_panel)
-	if _hoja != null:
-		_llenar(_hoja.get_meta("col"))
+	consejos = []
+	_busca = null
+	_quieto = 0.0
+	set_process(not estudio.is_empty() and not presentando())
+	if not presentando():
+		_pintar()
 
 
-func _por_que_no() -> String:
-	## Por qué no se puede aprobar, con la cifra o la línea que lo explica.
-	match String(veredicto["razon"]):
-		"linea_corta":
-			return tr("Muy corta para este tipo: una línea nueva tiene al menos %d km.") % int(veredicto["km"])
-		"linea_cerro":
-			if int(veredicto["i"]) >= 0:
-				return tr("La estación %d queda en un cerro, lejos de toda calle: ponla en otra parte o cambia a Metro.") % (int(veredicto["i"]) + (1 if linea == "" else 0))
-			return tr("Cruza %s m de cerro por arriba: rodéalo o cambia a Metro, que pasa por debajo.") % Tema.miles(roundi(float(veredicto["m"]) / 100.0) * 100)
-		"linea_repetida":
-			return tr("Es casi el mismo recorrido de %s: llévala por otra zona o amplía la que ya existe.") % TextosLinea.nombre_de(String(veredicto["linea"]))
-		"linea_sin_capital":
-			return tr("Aprobarla pide %d de capital político y no te alcanza: júntalo o baja las expropiaciones.") % int(veredicto["costo"])
-	return Razones.texto(veredicto)
-
-
-func _pintar_botones() -> void:
-	for k in _chips:
-		var sel: bool = k == "m:" + modo or k == "l:" + linea
-		_marcar(_chips[k], sel, color_actual() if String(k).begins_with("m:") else Tema.TINTA)
-		if String(k).begins_with("m:"):
-			(_chips[k] as Button).disabled = linea != "" and not sel  # una ampliación sigue con el tipo de su línea
-	_bot["deshacer"].disabled = not mapa.puede_deshacer()
-	_bot["quitar"].disabled = mapa.est.is_empty()
-	_bot["quitar"].text = tr("Quitar %d") % (mapa.seleccion + 1) if mapa.seleccion >= 0 else tr("Quitar")
-	_bot["borrar"].disabled = mapa.est.is_empty()
-	_marcar(_bot["zonas"], mapa.ver_zonas, Color("#8A5A12"))
-
-
-func _resumen() -> String:
-	return tr("%s km · %s · US$ %s M · %s") % [Tema.dec(float(estudio["km"]), 1), Tema.cuantos(mapa.est.size(), "estación", "estaciones"), Tema.miles(roundi(float(estudio["costo"]))), TextosLinea.plazo(float(TextosLinea.obra(motor, estudio)["anios"]))]
-
-
-func _pintar_tira() -> void:
-	## Teléfono: resumen bajo el mapa, con la recomendación en una frase y la entrada al análisis.
-	if Disposicion.activa():
+func _process(delta: float) -> void:
+	## Con el trazado quieto un momento, busca los consejos: un cambio por cuadro, para que el mapa no se trabe.
+	if estudio.is_empty() or presentando() or mapa._arrastre >= 0:
 		return
-	_vaciar(_tira)
-	var v := VBoxContainer.new()
-	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.add_theme_constant_override("separation", 4)
+	_quieto += delta
+	if _quieto < ESPERA_CONSEJOS:
+		return
+	if _busca == null:
+		_busca = MejorasLinea.new(l, plan(), veredicto if not (veredicto.get("estudio", {}) as Dictionary).is_empty() else veredicto.merged({"estudio": estudio}))
+	if _busca.seguir():
+		return
+	set_process(false)
+	consejos = _busca.mejores()
+	_pintar()
+
+
+func _al_arrastrar() -> void:
+	## Mientras se arrastra: el recorrido y la nota del lugar donde quedaría.
+	var antes := float(estudio.get("nota", 0.0))
+	var a := l.estudiar(plan())
+	if a.is_empty():
+		return
+	mapa.recorrido = a["pts"]
+	mapa.globo = TextosLinea.globo(a, mapa._arrastre + (0 if mapa.punta == Vector2.INF else 1), antes)
+
+
+func por_que_no() -> String:
+	## Por qué no se puede aprobar, con la cifra o la línea que lo explica; vacío si se puede.
+	return TextosLinea.por_que_no(self)
+
+
+# ---------------------------------------------------------------- la mesa
+func presentando() -> bool:
+	## Ya se está decidiendo la obra o mirando la carta final: el trazado no cambia.
+	return fase in ["decide", "carta"]
+
+
+func _pintar() -> void:
+	var sel := mesa.mano.seleccion()
+	match fase:
+		"tipo":
+			var frase := tr("Precio por kilómetro; las estaciones van aparte. No hay tope de líneas: limitan la caja y las obras a la vez.")
+			if sel == "ampliar":
+				frase = tr("Sigue una línea tuya desde cualquiera de sus puntas.")
+			elif CartasDeLinea.TIPOS.has(sel):
+				frase = tr(String(CartasDeLinea.TIPOS[sel]))
+			mesa.mostrar({"titulo": tr("¿Qué vas a construir?"), "frase": frase, "cartas": CartasDeLinea.tipos(l, color_actual()), "sel": sel, "en_mesa": true,
+					"boton": tr("Elige una carta") if sel == "" else (tr("Elegir cuál") if sel == "ampliar" else tr("Trazar en el mapa")), "activo": sel != ""})
+		"mias":
+			mesa.mostrar({"titulo": tr("¿Cuál vas a ampliar?"), "frase": tr("La ampliación sigue con el mismo tipo de línea."), "cartas": CartasDeLinea.mias(l), "sel": sel, "en_mesa": true,
+					"boton": tr("Trazar en el mapa"), "activo": sel != ""})
+		"traza":
+			_pintar_traza(sel)
+		"decide":
+			mesa.mostrar(presenta.mesa(sel))
+	_botones.pintar()
+	if mesa.vivo != null:
+		for h in mesa.vivo.get_children():
+			mesa.vivo.remove_child(h)
+			h.queue_free()
+		if fase in ["traza", "decide"] and not estudio.is_empty():
+			mesa.vivo.add_child(CartaProyecto.crear(self, false))
+		elif fase == "traza":
+			mesa.vivo.add_child(Tema.imagen(CartasDeLinea.ARTE % ("modo_" + modo), 250.0, 16.0))
+
+
+func _pintar_traza(sel: String) -> void:
+	var falta := por_que_no()
 	if estudio.is_empty():
-		v.add_child(Tema.etiqueta("Aún sin línea" if linea == "" else "Aún sin ampliación", 14, Tema.TINTA, true))
-		v.add_child(Tema.etiqueta(_guia(), 12, Tema.GRIS_CLARO))
-		_tira.add_child(v)
+		mapa.resalte = {}
+		mesa.mostrar({"frase": _guia(), "cartas": [] if _ancha else CartasDeLinea.tipos(l, color_actual()).filter(func(c: Dictionary) -> bool: return String(c["id"]) == modo),
+				"boton": falta if not mapa.est.is_empty() else tr("Toca el mapa para partir"), "activo": false})
 		return
-	_tira.add_child(AnalisisLineaUI.medalla(float(estudio["nota"])))
-	v.add_child(Tema.etiqueta_corta(_resumen(), 12, Tema.TINTA, false, 700))
-	var traba := String(veredicto.get("razon", "")).begins_with("linea_") and String(veredicto["razon"]) != "linea_sin_movimientos"  # del trazado o del capital: se arregla aquí mismo
-	var frase := Tema.etiqueta(_aviso if traba else TextosLinea.observacion(estudio["obs"][0], estudio), 12, Color("#9C2F24") if traba else Tema.TINTA)
-	frase.max_lines_visible = 3
-	v.add_child(frase)
-	var b := Tema.boton("Ver el análisis y aprobar", Tema.TINTA, Tema.TEXTO, 13, 44)
-	b.name = "VerAnalisis"
-	b.pressed.connect(_abrir_hoja)
-	v.add_child(b)
-	_tira.add_child(v)
+	var cartas: Array = [CartasDeLinea.proyecto(estudio, nombre_linea(), color_actual())]
+	for k in range(consejos.size()):
+		cartas.append(CartasDeLinea.consejo(consejos[k], estudio, k))
+	var c := _consejo(sel)
+	mapa.resalte = {"p": c["p"], "quita": String(c["clave"]) == "quitar"} if c.has("p") else {}
+	mapa.queue_redraw()
+	if not c.is_empty():
+		mesa.mostrar({"frase": CartasDeLinea.frase_consejo(c, estudio), "cartas": cartas, "sel": sel, "boton": tr("Jugar esta carta")})
+		return
+	var pocas := String(veredicto["razon"]) == "linea_pocas_estaciones"
+	var malo := falta != "" and not pocas
+	mesa.mostrar({"frase": falta if malo else TextosLinea.observacion(estudio["obs"][0], estudio), "malo": malo, "cartas": cartas, "sel": "proyecto",
+			"boton": falta if pocas else tr("Presentar el proyecto"), "activo": veredicto.has("estudio") and not MejorasLinea.TRAZADO.has(String(veredicto["razon"]))})  # la caja y el capital pueden alcanzar según lo que se decida
 
 
 func _guia() -> String:
 	if mapa.est.size() == 1 and linea == "":
-		return tr("Toca donde va la siguiente estación. El recorrido va por las calles mayores y, donde no las hay, corta derecho.")
+		return tr("Bien. Ahora la siguiente: el recorrido busca solo las calles.")
 	if linea != "":
 		return tr("Toca donde sigue la línea: se une a su punta más cercana, marcada en el mapa.")
-	return tr("Toca el mapa para poner estaciones. Las zonas más rojas tienen mucha gente sin Metro cerca.")
+	return tr("Toca el mapa y pon la primera estación. Lo más rojo es gente sin Metro cerca.")
 
 
-func _abrir_hoja() -> void:
-	_cerrar_hoja()
-	_hoja = ColorRect.new()
-	_hoja.name = "HojaAnalisis"
-	(_hoja as ColorRect).color = Tema.FONDO_CLARO
-	_hoja.set_anchors_preset(Control.PRESET_FULL_RECT)
-	var col := VBoxContainer.new()
-	col.set_anchors_preset(Control.PRESET_FULL_RECT)
-	col.offset_left = 16
-	col.offset_right = -16
-	col.offset_top = Tema.margen_superior() + 8.0
-	col.offset_bottom = -maxf(12.0, Tema.margen_inferior())
-	col.add_theme_constant_override("separation", 8)
-	_hoja.add_child(col)
-	_hoja.set_meta("col", col)
-	add_child(_hoja)
-	_llenar(col)
+func _consejo(id: String) -> Dictionary:
+	for k in range(consejos.size()):
+		if id == "c%d" % k:
+			return consejos[k]
+	return {}
 
 
-func _cerrar_hoja() -> void:
+func _al_elegir_carta(_id: String) -> void:
+	_pintar()
+
+
+func _seguir() -> void:
+	## El botón, o jugar la carta elegida: lo que toca según dónde se esté.
+	var sel := mesa.mano.seleccion()
+	match fase:
+		"tipo":
+			if sel == "ampliar":
+				_ir_a("mias")
+				return
+			if linea != "":
+				_elegir_linea("")
+			_cambiar_tipo(sel)
+		"mias":
+			_elegir_linea(sel.trim_prefix("l:"))
+			_ir_a("traza")
+			mapa.encuadrar(mapa.puntas)
+		"traza":
+			var c := _consejo(sel)
+			if c.is_empty():
+				_presentar()
+			else:
+				_jugar(c)
+		"decide":
+			_botones.vuela(mesa.mano.donde(sel))
+			Feedback.vibrar(20)
+			presenta.decidir(sel)
+
+
+func _cambiar_tipo(id: String) -> void:
+	if id != modo and not mapa.est.is_empty():
+		mapa.guardar_paso()
+	modo = id
+	_ir_a("traza")
+	dec = {}
+	analizar()
+
+
+func _jugar(c: Dictionary) -> void:
+	## Aplica un consejo: cambia el trazado o el tipo, y se puede deshacer.
+	var pl: Dictionary = c["plan"]
+	Feedback.vibrar(20)
+	if String(pl["modo"]) != modo:
+		_cambiar_tipo(String(pl["modo"]))
+	else:
+		mapa.aplicar(pl["est"])
+
+
+# ---------------------------------------------------------------- presentar: decisiones y carta final
+func _presentar() -> void:
+	mapa.seleccion = -1
+	pendiente = "" if consejos.is_empty() else "%s (%s)" % [CartasDeLinea.titulo_consejo(consejos[0], estudio), Tema.dec_signo(float(consejos[0]["sube"]), 1)]
+	_ir_a_decidir()
+	presenta.empezar()
+
+
+func _ir_a_decidir() -> void:
+	fase = "decide"
+	mapa.fijo = true
+
+
+func _al_tocar_fijo(donde: Vector2) -> void:
+	## Tocar el mapa con una carta elegida parte con esa carta; sin elegir, lo dice.
+	if not fase in ["tipo", "mias"]:
+		return
+	var sel := mesa.mano.seleccion()
+	if sel == "" or sel == "ampliar":
+		mapa.avisar(tr("Elige primero una carta."))
+		return
+	_seguir()
+	mapa._toque(donde)
+
+
+func carta_final() -> void:
+	## Decidido todo: la carta del proyecto, para aprobarla.
+	fase = "carta"
+	_botones.pintar()
+	_poner_hoja(HojaProyecto.crear(self))
+
+
+func _volver_al_mapa() -> void:
+	## De las decisiones o de la carta final, a seguir trazando.
+	_quitar_hoja()
+	presenta.limpiar()
+	_ir_a("traza")
+	analizar()
+
+
+func _poner_hoja(h: HojaProyecto) -> void:
+	_quitar_hoja()
+	_hoja = h
+	add_child(h)
+
+
+func _quitar_hoja() -> void:
 	if _hoja != null:
+		remove_child(_hoja)
 		_hoja.queue_free()
 		_hoja = null
 
 
-func _llenar(col: VBoxContainer) -> void:
-	## Análisis completo, ritmo, nombres y el botón de aprobar.
-	var antes := col.find_child("ScrollAnalisis", true, false) as ScrollContainer
-	var bajado := antes.scroll_vertical if antes != null else 0
-	_vaciar(col)
-	var cab := HBoxContainer.new()
-	var t := Tema.etiqueta_corta("Análisis de la línea" if linea == "" else "Análisis de la ampliación", 20, Tema.TINTA, true)
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	cab.add_child(t)
-	if _hoja != null:
-		var volver := _boton("Volver al mapa", 13)
-		volver.name = "VolverMapa"
-		volver.custom_minimum_size = Vector2(118, 44)
-		volver.pressed.connect(_cerrar_hoja)
-		cab.add_child(volver)
-	col.add_child(cab)
-	if estudio.is_empty():
-		col.add_child(Tema.etiqueta(_guia(), 14, Tema.TINTA))
-		col.add_child(Tema.etiqueta("Con dos estaciones ya verás aquí el costo, el plazo, la gente que atiende y una recomendación.", 12, Tema.GRIS_CLARO))
-		return
-	var dentro := AnalisisLineaUI.crear(motor, estudio, color_actual())
-	dentro.add_child(NombrarLinea.ritmos(self))
-	dentro.add_child(NombrarLinea.crear(self))
-	var sc := FilasUI.scroll(dentro)
-	sc.name = "ScrollAnalisis"
-	col.add_child(sc)
-	if bajado > 0:  # al cambiar el ritmo se queda donde estaba leyendo
-		sc.get_v_scroll_bar().changed.connect(func() -> void: sc.scroll_vertical = bajado, CONNECT_ONE_SHOT)
-	if _aviso != "":
-		col.add_child(Tema.etiqueta(_aviso, 12, Color("#9C2F24"), false, 700))
-	var ok := Barras.boton_jugar()
-	ok.name = "AprobarLinea"
-	ok.text = tr("Aprobar · cuesta %s") % AvisoTextos.movs(int(l.cfg()["costo_mov"]))
-	ok.add_theme_font_size_override("font_size", 15)
-	ok.disabled = not bool(veredicto["ok"])
-	ok.pressed.connect(_aprobar)
-	col.add_child(ok)
-
-
-static func _vaciar(caja: Container) -> void:
-	for h in caja.get_children():
-		caja.remove_child(h)  # fuera del árbol ya: si no, el reemplazo no puede tomar su nombre
-		h.queue_free()
-
-
-# ---------------------------------------------------------------- aprobar y salir
+# ---------------------------------------------------------------- nombres, aprobar y salir
 func nombre_propio(i: int) -> String:
 	## El nombre que escribió el jugador para la estación i, tal como se guardaría; vacío si no le puso.
 	return LineasJugador.limpiar_nombre(String(nombres.get(mapa.id_de(i), "")), 26)
@@ -424,15 +389,44 @@ func nombres_finales() -> Dictionary:
 func _aprobar() -> void:
 	var r := l.aprobar(plan(), nombres_finales())
 	if not bool(r["ok"]):
-		_analizar()
+		analizar()
 		return
-	_borradores.erase("l:" + linea)
-	aprobada.emit(r)
-	cerrada.emit()
-	queue_free()
+	BorradorLinea.olvidar(linea)
+	var fin := func() -> void:
+		aprobada.emit(r)
+		cerrada.emit()
+		queue_free()
+	if _hoja == null:
+		fin.call()
+	else:
+		_hoja.timbrar(fin)
+
+
+func volver() -> bool:
+	## ¿«Atrás» lleva a un paso anterior (true) o cierra la pantalla?
+	return fase in ["mias", "decide", "carta"] or (fase == "tipo" and not mapa.est.is_empty())
+
+
+func _atras() -> void:
+	if _hoja != null and _hoja.cerrar_detalle():
+		return
+	match fase:
+		"carta":
+			_quitar_hoja()
+			_ir_a_decidir()
+			presenta.atras()
+		"decide":
+			if not presenta.atras():
+				_volver_al_mapa()
+		"mias":
+			_ir_a("tipo")
+		"tipo" when not mapa.est.is_empty():
+			_ir_a("traza")
+		_:
+			_salir()
 
 
 func _salir() -> void:
-	_guardar_borrador()
+	BorradorLinea.guardar(self)
 	cerrada.emit()
 	queue_free()

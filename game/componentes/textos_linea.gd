@@ -71,15 +71,21 @@ static func observacion(o: Dictionary, a: Dictionary) -> String:
 		"superpuesta":
 			return Idioma.t("El %d %% va junto a %s: llévala a una zona sin Metro.") % [roundi(float(o["pct"]) * 100.0), junto_a(a)]
 		"cerro":
-			if int(a["en_cerro"]) >= 0:
-				return Idioma.t("La estación %d queda en un cerro, lejos de toda calle: ponla en otra parte o cambia a Metro.") % estacion(int(a["en_cerro"]), a)
-			return Idioma.t("Cruza un cerro por arriba: rodéalo o usa Metro, que pasa por debajo.")
+			return cerro(int(a["en_cerro"]), a)
 		"cerca":
 			return Idioma.t("Entre %s hay solo %s m: separa una o quítala.") % [par(int(o["i"]), a), Tema.miles(roundi(float(o["m"]) / 10.0) * 10)]
 		"lejos":
 			return Idioma.t("Entre %s hay %s km: agrega una al medio.") % [par(int(o["i"]), a), Tema.dec(float(o["m"]) / 1000.0, 1)]
-		"casi_combina":
-			return Idioma.t("La estación %d quedó a %s m de %s: acércala para combinar.") % [estacion(int(o["i"]), a), Tema.miles(roundi(float(o["m"]) / 10.0) * 10), String(o["n"])]
+		"pierde":
+			if float(o["im"]) <= 700.0:
+				return Idioma.t("La estación %d quedó a %s m de %s: ponla ahí y combina con %s.") % [estacion(int(o["i"]), a), Tema.miles(roundi(float(o["im"]) / 10.0) * 10), String(o["n"]), lista(o["l"])]
+			return Idioma.t("Pasa a %s m de %s y no para: con una estación ahí combina con %s.") % [Tema.miles(roundi(float(o["m"]) / 10.0) * 10), String(o["n"]), lista(o["l"])]
+		"curva":
+			return Idioma.t("Dobla muy cerrado cerca de la estación %d: ahí el recorrido frena.") % estacion(maxi(int(o["i"]), 1 if String(a.get("linea", "")) != "" else 0), a)
+		"cuesta":
+			return Idioma.t("Sube %s km de cuesta fuerte para este tipo: cuesta más. Rodéala o elige otro.") % Tema.dec(float(o["m"]) / 1000.0, 1)
+		"llena":
+			return Idioma.t("Se llena: caben %s viajes al día y la querrían %s. Elige un tipo con más capacidad.") % [TextosLinea.miles_de(float(o["caben"])), TextosLinea.miles_de(float(o["quieren"]))]
 		"sin_combinacion":
 			return Idioma.t("No combina con ninguna línea: acerca una estación a otra que ya exista.")
 		"rechazo":
@@ -89,6 +95,20 @@ static func observacion(o: Dictionary, a: Dictionary) -> String:
 
 static func plazo(anios: float) -> String:
 	return Idioma.t("%s años") % Tema.dec(anios, 1)
+
+
+static func cerro(i: int, a: Dictionary) -> String:
+	## Qué hacer con un cerro en el camino. En una ampliación no se ofrece Metro: sigue con el tipo de su línea.
+	var sola := String(a.get("linea", "")) != ""
+	if i >= 0:
+		return Idioma.t("La estación %d queda en un cerro, lejos de toda calle: ponla en otra parte.") % estacion(i, a)
+	return Idioma.t("Cruza un cerro por arriba: rodéalo.") if sola else Idioma.t("Cruza un cerro por arriba: rodéalo o usa Metro, que pasa por debajo.")
+
+
+static func lista(ids: Array) -> String:
+	## «la Línea 1 y la Línea 4», para decir con qué combina.
+	var n: Array = ids.map(func(x: Variant) -> String: return nombre_de(String(x)))
+	return String(n[0]) if n.size() == 1 else Idioma.t("%s y %s") % [", ".join(n.slice(0, -1)), n[n.size() - 1]]
 
 
 static func rechazo(nivel: String) -> String:
@@ -147,3 +167,39 @@ static func aprobada(motor: MotorTurno, r: Dictionary) -> String:
 	var o: Dictionary = motor.estado.obras_en_curso[motor.estado.obras_en_curso.size() - 1]
 	var est := ObrasVista.estimacion(motor, o)
 	return (Idioma.t("Ampliación de %s aprobada: abre en unas %s.") if o.has("ampliacion") else Idioma.t("Línea %s aprobada: abre en unas %s.")) % [String(r["linea"]), Tema.cuantos(int(est["semanas"]), "semana", "semanas")]
+
+
+static func globo(a: Dictionary, i: int, antes: float) -> String:
+	## Lo que se lee junto al dedo al arrastrar la estación i: con qué combina o a cuánto queda de sus vecinas, y cómo cambia la nota.
+	var donde := ""
+	for c in a["combinaciones"]:
+		if int(c["i"]) == i:
+			donde = "%s · %s" % [String(c["n"]), " ".join(c["l"])]
+	var kms: PackedFloat32Array = a["km_tramos"]
+	if donde == "":
+		var d: Array[String] = []
+		for k in [i - 1, i]:
+			if k >= 0 and k < kms.size():
+				d.append(Idioma.t("%s m") % Tema.miles(roundi(kms[k] * 100.0) * 10))
+		donde = Idioma.t("A %s") % Idioma.t(" y ").join(d)
+	var cambia := float(a["nota"]) - antes
+	return donde + "\n" + Idioma.t("Nota %s") % Tema.dec(float(a["nota"]), 1) + ("" if absf(cambia) < 0.05 else " (%s)" % Tema.dec_signo(cambia, 1))
+
+
+static func por_que_no(p: PantallaLinea) -> String:
+	## Por qué no se puede aprobar lo que está en pantalla; vacío si se puede.
+	if p.veredicto.is_empty() or bool(p.veredicto["ok"]):
+		return ""
+	match String(p.veredicto["razon"]):
+		"linea_pocas_estaciones":
+			var faltan := (int(p.l.cfg()["reglas"]["min_estaciones"]) if p.linea == "" else 1) - p.mapa.est.size()
+			return Idioma.t("Falta poner %s.") % Tema.cuantos(maxi(1, faltan), "estación", "estaciones")
+		"linea_corta":
+			return Idioma.t("Muy corta para este tipo: una línea nueva tiene al menos %d km.") % int(p.veredicto["km"])
+		"linea_cerro":
+			return cerro(int(p.veredicto["i"]), p.estudio)
+		"linea_repetida":
+			return Idioma.t("Es casi el mismo recorrido de %s: llévala por otra zona o amplía la que ya existe.") % nombre_de(String(p.veredicto["linea"]))
+		"linea_sin_capital":
+			return Idioma.t("Aprobarla pide %d de capital político y no te alcanza: júntalo o baja las expropiaciones.") % int(p.veredicto["costo"])
+	return Razones.texto(p.veredicto)

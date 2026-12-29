@@ -77,6 +77,15 @@ def cerros():
     return {"columnas": w, "filas": h, "series": " ".join(f"{a} {n}" for a, n in series)}
 
 
+def alturas():
+    """Metros sobre el mar en una malla de la mitad de fina que la elevación (~400 m): para saber dónde una línea sube más de lo que su tipo puede."""
+    b = (GEO / "elevacion_santiago.bin").read_bytes()
+    w, h = struct.unpack(">HH", b[:4])
+    g = struct.unpack(f">{w * h}H", b[4:])
+    m = [round(sum(g[(y + j) * w + x + i] for i in (0, 1) for j in (0, 1)) / 4) for y in range(0, h - 1, 2) for x in range(0, w - 1, 2)]
+    return {"columnas": w // 2, "filas": h // 2, "m": " ".join(map(str, m))}
+
+
 def main():
     segs = []
     for c in json.loads((GEO / "urbano_real.json").read_text(encoding="utf-8"))["calles"]:
@@ -159,7 +168,7 @@ def main():
     for (u, v), cl in sorted(aristas.items()):
         if u in orden and v in orden:
             tramos += [orden[u], orden[v], cl]
-    d = {"nota": "Generado por tools/geo/calles_santiago.py desde urbano_real.json (© colaboradores de OpenStreetMap, ODbL). pos: x, y de cada cruce en 1/10000 del plano; tramos: cruce, cruce, clase de calle (0 autopista a 3 calle mayor). cerros: celdas en ladera sin calle cerca, según la elevación (AWS Terrain Tiles); series: primera celda y cuántas seguidas.", "fuente": "fuentes.json#osm_odbl", "pos": " ".join(map(str, pos)), "tramos": " ".join(map(str, tramos)), "cerros": cerros()}
+    d = {"nota": "Generado por tools/geo/calles_santiago.py desde urbano_real.json (© colaboradores de OpenStreetMap, ODbL). pos: x, y de cada cruce en 1/10000 del plano; tramos: cruce, cruce, clase de calle (0 autopista a 3 calle mayor). cerros: celdas en ladera sin calle cerca, según la elevación (AWS Terrain Tiles); series: primera celda y cuántas seguidas. alturas: metros sobre el mar en una malla de unos 400 m.", "fuente": "fuentes.json#osm_odbl", "pos": " ".join(map(str, pos)), "tramos": " ".join(map(str, tramos)), "cerros": cerros(), "alturas": alturas()}
     (GEO / "calles_santiago.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"{len(nodos)} cruces, {len(grande)} conectados, {len(tramos) // 3} tramos, {(GEO / 'calles_santiago.json').stat().st_size // 1024} KB")
 

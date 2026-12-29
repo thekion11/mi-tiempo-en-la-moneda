@@ -12,6 +12,8 @@ var _cuadros: Dictionary = {}
 var _esc := Vector2.ONE
 var _cerro: Dictionary = {}  # celdas finas en ladera y sin calle cerca
 var _cerro_tam := Vector2i.ONE
+var _alto := PackedFloat64Array()  # metros sobre el mar, en una malla gruesa
+var _alto_tam := Vector2i.ZERO
 
 
 func _init(d: Dictionary, esc: Vector2) -> void:
@@ -35,6 +37,31 @@ func _init(d: Dictionary, esc: Vector2) -> void:
 		for i in range(0, s.size(), 2):  # primera celda y cuántas seguidas
 			for k in range(int(s[i + 1])):
 				_cerro[int(s[i]) + k] = true
+	if d.has("alturas"):
+		_alto_tam = Vector2i(int(d["alturas"]["columnas"]), int(d["alturas"]["filas"]))
+		_alto = String(d["alturas"]["m"]).split_floats(" ")
+
+
+func altura(q: Vector2) -> float:
+	## Metros sobre el mar en un punto del plano, entre los cuatro valores de la malla que lo rodean.
+	if _alto.is_empty():
+		return 0.0
+	var g := (q * Vector2(_alto_tam) - Vector2(0.5, 0.5)).clamp(Vector2.ZERO, Vector2(_alto_tam - Vector2i.ONE))
+	var c := Vector2i(g).clamp(Vector2i.ZERO, _alto_tam - Vector2i(2, 2))
+	var f := g - Vector2(c)
+	var k := c.y * _alto_tam.x + c.x
+	return lerpf(lerpf(_alto[k], _alto[k + 1], f.x), lerpf(_alto[k + _alto_tam.x], _alto[k + _alto_tam.x + 1], f.x), f.y)
+
+
+func metros_en_cuesta(muestras: PackedVector2Array, paso_m: float, trecho: int, tope: float) -> float:
+	## Metros de un recorrido, visto en puntos cada `paso_m`, donde un trecho de `trecho` pasos sube o baja más que `tope` (0,03 = 3 %).
+	var h := PackedFloat32Array()
+	for q in muestras:
+		h.append(altura(q))
+	var m := 0.0
+	for i in range(h.size() - trecho):
+		m += paso_m if absf(h[i + trecho] - h[i]) > tope * paso_m * trecho else 0.0
+	return m
 
 
 func en_cerro(q: Vector2) -> bool:

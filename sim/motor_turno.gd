@@ -172,7 +172,7 @@ func cerrar_turno() -> void:  # Pasos 7 y 8: votaciones, obras, crisis y avance 
 		mandato.evaluar_legado()
 		intermedias.avanzar()  # elecciones de mitad de mandato (si la semana que se cierra contiene su fecha)
 		mandato.evaluar_crisis()
-	LineasReales.revisar(self); estado.registrar_accion("cierre_turno", {"aprobacion": snappedf(float(estado.indicadores.get("aprobacion", 0.0)), 0.01), "resumen": resumen.size()}, true)
+	LineasReales.revisar(self); DecisionesLinea.semana(self); estado.registrar_accion("cierre_turno", {"aprobacion": snappedf(float(estado.indicadores.get("aprobacion", 0.0)), 0.01), "resumen": resumen.size()}, true)
 	estado.registrar_entrada("cerrar", {})
 	cartas.descartar_mano()
 	if not ETAPAS_JUEGO.has(estado.etapa):
