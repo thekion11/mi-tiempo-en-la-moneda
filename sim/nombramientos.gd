@@ -216,6 +216,8 @@ func amanecer() -> void:
 	if not s.is_empty():
 		NombramientosSenado.semana(_m, self, s, sem)
 		TomaRazon.semana(_m, self, s, sem)  # §IN paso 2: el decreto que devolvió la Contraloría
+		if s.has("nue"):
+			InstitucionesNuevas.fallos(_m, self, sem)
 
 
 func _vacantes_semana(_m: MotorTurno, c: Dictionary, sem: int) -> void:

@@ -199,7 +199,7 @@ func _pedido() -> void:
 	var v := m.mod.voz
 	for k in range((s["ped"] as Array).size()):
 		s["ped"][k] = 100000  # nadie pide salvo la región forzada
-		s["g"][k] = 55.0
+		s["g"][k] = 75.0  # sobre el tope de toda crisis regional (las historias propias, 29-dic-2026, llegan a 58): aquí se mira solo el pedido
 	var i := v.ids.find("biobio")
 	s["ped"][i] = 0
 	s["oi"][i] = 0  # turno del gobernador

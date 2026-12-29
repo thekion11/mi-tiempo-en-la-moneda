@@ -1559,6 +1559,66 @@
   "evt_vit_cul_carnaval": {
    "desde": 2018,
    "razon": "Vitrina de la cultura (docs/VITRINA.md): Ministerio de las Culturas, creado en 2018."
+  },
+  "evt_ras_ora_aniversario": {
+   "desde": 1990,
+   "razon": "Polideportivos, videos y coalición de gobierno: desde el regreso a la democracia."
+  },
+  "evt_ras_ora_promesa": {
+   "desde": 1990,
+   "razon": "Polideportivos, videos y coalición de gobierno: desde el regreso a la democracia."
+  },
+  "evt_ras_ora_bancada": {
+   "desde": 1990,
+   "razon": "Polideportivos, videos y coalición de gobierno: desde el regreso a la democracia."
+  },
+  "evt_ras_tui_madrugada": {
+   "desde": 2010,
+   "razon": "Mensajes en redes sociales que se vuelven virales: década de 2010."
+  },
+  "evt_ras_tui_equipo": {
+   "desde": 2010,
+   "razon": "Mensajes en redes sociales que se vuelven virales: década de 2010."
+  },
+  "evt_ras_tui_bono": {
+   "desde": 2010,
+   "razon": "Mensajes en redes sociales que se vuelven virales: década de 2010."
+  },
+  "evt_ras_tec_informe": {
+   "desde": 1990,
+   "razon": "Reforma explicada en televisión y ministerios técnicos: desde 1990."
+  },
+  "evt_ras_tec_grafico": {
+   "desde": 1990,
+   "razon": "Reforma explicada en televisión y ministerios técnicos: desde 1990."
+  },
+  "evt_ras_cau_estatua": {
+   "desde": 1990,
+   "razon": "Dirigentes, gabinete y municipio elegido: desde 1990."
+  },
+  "evt_ras_cau_bronce": {
+   "desde": 1990,
+   "razon": "Dirigentes, gabinete y municipio elegido: desde 1990."
+  },
+  "evt_ras_cau_fila": {
+   "desde": 1990,
+   "razon": "Dirigentes, gabinete y municipio elegido: desde 1990."
+  },
+  "evt_ras_pra_puente": {
+   "desde": 1990,
+   "razon": "Votos del Congreso de hoy a cambio de una obra: desde 1990."
+  },
+  "evt_ras_pra_programa": {
+   "desde": 1990,
+   "razon": "Votos del Congreso de hoy a cambio de una obra: desde 1990."
+  },
+  "evt_ras_aus_gotera": {
+   "desde": 2010,
+   "razon": "Seguidores en redes y reuniones por video: década de 2010."
+  },
+  "evt_ras_aus_vuelo": {
+   "desde": 2010,
+   "razon": "Seguidores en redes y reuniones por video: década de 2010."
   }
  }
 }

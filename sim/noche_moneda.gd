@@ -11,10 +11,10 @@ extends RefCounted
 ## recién cuando la interfaz lo pregunta (oferta(), con caché por semana que no es estado), así que una semana sin mirar la noche no cuesta.
 ## Estado: estado.extra["noche"] = {ciclo, ult, n, resp, fam: {rol: cercanía}, conf, fuera, desv, sd, vistas: {esc: sem}, mar: {marca:
 ## sem}, cola: [{s, esc}], pend: [{s, t, pj, o}], ultpj: {id: sem}, dia: [{s, esc, o, pj, info}], sec: [{s, t, pj, k}]}.
+## Familia: la de siempre o, si la partida viene de la Carrera, la que formaste allá (NocheFamilia).
 ## Decisión: entrada «ext» (módulo «noche», a = escena, b = «respuesta:protagonista»). Sin RNG del motor. Cifras en leyes.json › noche_moneda.
 
 const MODULO := "noche"
-const FAMILIA: Array[String] = ["pareja", "hijo", "madre"]
 const _NADA := {}
 
 var _ref: WeakRef
@@ -44,9 +44,9 @@ func activo() -> bool:
 
 
 func escena(id: String) -> Dictionary:
-	## La escena `id` de leyes.json › noche_moneda › escenas ({} si no existe).
+	## La escena `id` de leyes.json › noche_moneda › escenas o escenas_carrera ({} si no existe).
 	if _por_id.is_empty():
-		for e in cfg().get("escenas", []):
+		for e in NocheEscenas.todas(cfg()):
 			_por_id[String(e["id"])] = e
 	return _por_id.get(id, _NADA)
 
@@ -68,7 +68,7 @@ func _st() -> Dictionary:
 	var st: Dictionary = e.extra.get(MODULO, _NADA)
 	if st.is_empty():
 		var c := cfg()
-		st = {"ciclo": e.ciclo, "fam": (c["familia"]["inicial"] as Dictionary).duplicate(), "conf": float(c["asesor"]["inicial"]), "fuera": 0,
+		st = {"ciclo": e.ciclo, "fam": NocheFamilia.inicial(_ref.get_ref(), c), "conf": float(c["asesor"]["inicial"]), "fuera": 0,
 			"desv": float(c["desvelo"]["inicial"]), "sd": (_ref.get_ref() as MotorTurno).eventos.semana_abs(), "dia": []}
 		_nuevo_gobierno(st)
 		e.extra[MODULO] = st
@@ -114,7 +114,9 @@ func respondida() -> bool:
 func cercania(rol: String) -> float:
 	## Cercanía de un miembro de tu familia (0 a 100).
 	var st := estado()
-	return float((st.get("fam", _NADA) as Dictionary).get(rol, cfg().get("familia", _NADA).get("inicial", _NADA).get(rol, 0.0)))
+	if st.is_empty():  # antes de la primera noche
+		return 0.0 if cfg().is_empty() else float(NocheFamilia.inicial(_ref.get_ref(), cfg()).get(rol, 0.0))
+	return float((st["fam"] as Dictionary).get(rol, 0.0))
 
 
 func confianza() -> float:

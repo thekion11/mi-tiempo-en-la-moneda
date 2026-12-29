@@ -146,6 +146,7 @@
   }
  },
  "paes": {
+  "fuentes": ["fuentes.json#mineduc_paes_2027", "fuentes.json#demre_oferta_2027"],
   "semestre": 7,
   "preguntas_por_prueba": 3,
   "min": 100,
@@ -1243,6 +1244,7 @@
  "preguntas": [
   {
    "id": "civ_voto",
+   "fuente": "fuentes.json#cpr_leychile_2026",
    "area": "ciudadania",
    "uso": "clase",
    "pregunta": "¿Desde qué edad se puede votar en Chile en las elecciones presidenciales?",
@@ -1257,6 +1259,7 @@
   },
   {
    "id": "civ_pdte",
+   "fuente": "fuentes.json#cpr_leychile_2026",
    "area": "ciudadania",
    "uso": "ambas",
    "pregunta": "¿Qué edad mínima exige la Constitución para ser Presidente de la República?",
@@ -1271,6 +1274,7 @@
   },
   {
    "id": "civ_ley",
+   "fuente": "fuentes.json#cpr_leychile_2026",
    "area": "ciudadania",
    "uso": "ambas",
    "pregunta": "¿Qué órgano discute y aprueba las leyes en Chile?",
@@ -1285,6 +1289,7 @@
   },
   {
    "id": "civ_contraloria",
+   "fuente": "fuentes.json#cpr_leychile_2026",
    "area": "ciudadania",
    "uso": "ambas",
    "pregunta": "¿Quién revisa que los actos de la Administración del Estado sean legales?",
@@ -1299,6 +1304,7 @@
   },
   {
    "id": "civ_camaras",
+   "fuente": "fuentes.json#cpr_leychile_2026",
    "area": "ciudadania",
    "uso": "clase",
    "pregunta": "El Congreso Nacional tiene dos ramas. ¿Cuáles son?",
@@ -1313,6 +1319,7 @@
   },
   {
    "id": "civ_alcalde",
+   "fuente": "fuentes.json#ley_18695_concejal_alcalde",
    "area": "ciudadania",
    "uso": "ambas",
    "pregunta": "¿Cada cuántos años se elige a los alcaldes en Chile?",
@@ -1327,6 +1334,7 @@
   },
   {
    "id": "civ_regiones",
+   "fuente": "fuentes.json#bcn_region_nuble_2018",
    "area": "ciudadania",
    "uso": "clase",
    "pregunta": "¿En cuántas regiones se divide Chile?",
@@ -1341,6 +1349,7 @@
   },
   {
    "id": "his_mujer",
+   "fuente": "fuentes.json#mc_sufragio_mujeres_1949",
    "area": "historia",
    "uso": "ambas",
    "pregunta": "¿En qué elección presidencial pudieron votar por primera vez las mujeres en Chile?",
@@ -1355,6 +1364,7 @@
   },
   {
    "id": "his_plebiscito",
+   "fuente": "fuentes.json#mc_plebiscito_1988",
    "area": "historia",
    "uso": "ambas",
    "pregunta": "¿Qué se decidió en el plebiscito del 5 de octubre de 1988?",
@@ -1365,10 +1375,11 @@
     "La primera Constitución del país"
    ],
    "correcta": 2,
-   "explica": "Ganó el No y al año siguiente hubo elecciones presidenciales."
+   "explica": "Ganó el No, con 54,7 % de los votos."
   },
   {
    "id": "his_cobre",
+   "fuente": "fuentes.json#mc_nacionalizacion_cobre_1971",
    "area": "historia",
    "uso": "ambas",
    "pregunta": "¿En qué año se aprobó la reforma que nacionalizó la gran minería del cobre?",
@@ -1379,10 +1390,11 @@
     "1952"
    ],
    "correcta": 0,
-   "explica": "La reforma constitucional se promulgó en julio de 1971."
+   "explica": "El Congreso aprobó la reforma constitucional por unanimidad el 11 de julio de 1971."
   },
   {
    "id": "his_indep",
+   "fuente": "fuentes.json#mc_primera_junta_1810",
    "area": "historia",
    "uso": "ambas",
    "pregunta": "¿Qué se conmemora el 18 de septiembre?",
@@ -1393,10 +1405,11 @@
     "El Combate Naval de Iquique"
    ],
    "correcta": 1,
-   "explica": "La independencia se declaró después, en 1818."
+   "explica": "Ese día un cabildo abierto en Santiago formó la Junta."
   },
   {
    "id": "his_constitucion",
+   "fuente": "fuentes.json#mc_constitucion_1925",
    "area": "historia",
    "uso": "ambas",
    "pregunta": "¿Qué Constitución separó la Iglesia del Estado en Chile?",
@@ -1407,10 +1420,11 @@
     "La de 1925"
    ],
    "correcta": 3,
-   "explica": "La de 1833 tenía una religión oficial; la de 1925 terminó con eso."
+   "explica": "También modernizó la organización del Estado."
   },
   {
    "id": "his_mistral",
+   "fuente": "fuentes.json#mc_gabriela_mistral",
    "area": "historia",
    "uso": "ambas",
    "pregunta": "¿Qué premio recibió Gabriela Mistral en 1945?",
@@ -1714,6 +1728,7 @@
   },
   {
    "id": "cie_placas",
+   "fuente": "fuentes.json#csn_preguntas_frecuentes",
    "area": "ciencias",
    "uso": "ambas",
    "pregunta": "¿Por qué hay tantos terremotos en Chile?",

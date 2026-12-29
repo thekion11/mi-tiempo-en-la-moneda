@@ -1,6 +1,8 @@
-# Propuesta: 16 eventos regionales (26-nov-2026) — SIN IMPLEMENTAR
+# Propuesta: 16 eventos regionales (26-nov-2026) — IMPLEMENTADA EN PARTE
 
-**Estado: propuesta para decisión del usuario.** Agregar contenido y un campo nuevo de evento toca el alcance congelado (CLAUDE.md §2); no se agregó nada a `data/`. Motivo (`docs/EQUIDAD_REGIONAL.md`): 95 de 97 eventos reales y los 142 diseñados son nacionales, así que ningún evento mueve la aprobación de una sola región.
+**Estado (29-dic-2026):** lo que faltaba de verdad (Arica, Atacama, Metropolitana, O'Higgins, Biobío y Los Lagos) entró como historias propias de las voces regionales, sin el campo `region` que se pedía abajo; el resto de la tabla ya estaba en el juego con otra forma. Ver `docs/DECISIONES.md` › «Tu rasgo gobierna y las regiones cuentan su historia». Lo que sigue es la propuesta original.
+
+**Propuesta para decisión del usuario.** Agregar contenido y un campo nuevo de evento toca el alcance congelado (CLAUDE.md §2); no se agregó nada a `data/`. Motivo (`docs/EQUIDAD_REGIONAL.md`): 95 de 97 eventos reales y los 142 diseñados son nacionales, así que ningún evento mueve la aprobación de una sola región.
 
 ## Qué se necesita
 - **Datos (16 eventos).** Un evento por región en `data/eventos.json`: `tipo: aleatorio_semilla`, `etapa: gobierno`, `familia: regional`, `peso_sorteo` bajo (0,02 a 0,04, como los externos), dos o tres `opciones` con costo y beneficio como el resto de las decisiones, y `meses` cuando son estacionales (incendios en verano, temporal en invierno). Todas las cifras rotuladas «ilustrativo»; el hecho real que los inspira lleva fuente y fecha de corte en `data/fuentes.json`.
