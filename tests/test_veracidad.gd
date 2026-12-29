@@ -49,6 +49,7 @@ func _armado(_dia: PantallaDia) -> void:
 		if not ArmadoPorPartes.ocupado():
 			break
 		await process_frame
+	_check(not ArmadoPorPartes.ocupado(), "el armado por partes no terminó en 300 cuadros")
 	await _cuadros(2)
 
 

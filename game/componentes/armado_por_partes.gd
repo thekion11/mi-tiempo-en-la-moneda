@@ -20,9 +20,11 @@ extends RefCounted
 ## todavía recibe piezas (las instituciones al tocar una) llama antes a `descartar(columna)`: lo pendiente de esa columna ya no llega.
 ##
 ## Presupuesto: los armados en curso comparten PRESUPUESTO_MS por cuadro (un panel oculto que aún se arma y el que se acaba de
-## abrir no suman 8 + 8 ms). Mientras haya un armado a la vista, los de paneles ocultos esperan. Cada armado al que le toca un
-## cuadro hace al menos una pieza (también con presupuesto_ms casi 0, o si otro ya gastó el del cuadro), así que con dos paneles
-## a la vista armándose a la vez el cuadro puede pasarse en lo que tarde una pieza.
+## abrir no suman 8 + 8 ms). Mientras haya un armado a la vista, los de paneles ocultos esperan. Un armado a la vista hace al
+## menos una pieza por cuadro (también con presupuesto_ms casi 0, o si otro ya gastó el del cuadro), así que con dos paneles a la
+## vista armándose a la vez el cuadro puede pasarse en lo que tarde una pieza. Entre los ocultos (sin ninguno a la vista) solo uno
+## por cuadro tiene esa pieza segura, por turnos; los demás avanzan con lo que sobre del presupuesto, así que con varios ocultos
+## el cuadro se pasa a lo más en una pieza y ninguno queda sin avanzar.
 
 const PRESUPUESTO_MS := 8.0  # armado por cuadro; su diseño en pantalla cuesta otro tanto
 const META_GUARDIA := "armado_por_partes"  # + el id del armador: uno por armador, aunque dos compartan ancla
@@ -33,6 +35,7 @@ static var _colas: Array = []  # las colas aún vivas (descartar() las recorre)
 static var _activos: Array = []  # [ancla] de cada corrutina en curso (para dar prioridad al panel a la vista)
 static var _cuadro := -1  # Engine.get_process_frames() del cuadro cuyo presupuesto se está gastando
 static var _gastado_us := 0  # µs de armado ya gastados en ese cuadro, entre todos los armados
+static var _segura_oculto := -1  # cuadro en que un armado oculto ya usó su pieza segura (solo uno por cuadro)
 
 var pliegue := 0.0
 var _alto := {}  # columna -> alto estimado de lo ya armado
@@ -151,7 +154,14 @@ static func _correr(cola: Array, ancla: Node, meta: String) -> void:
 			_cuadro = cuadro
 			_gastado_us = 0
 		var t0 := Time.get_ticks_usec()
-		var primera := true  # al menos una pieza por armado y cuadro: con presupuesto_ms casi 0 o si otro armado ya gastó el del cuadro
+		# Pieza segura (aunque el presupuesto esté gastado o sea casi 0): cada armado a la vista, y de los ocultos solo al que le
+		# toca el turno; ese pasa al final de la fila para que el siguiente cuadro le toque a otro.
+		var primera := _a_la_vista(ancla)
+		if not primera and _segura_oculto != cuadro and _le_toca(propio):
+			primera = true
+			_segura_oculto = cuadro
+			_quitar_activo(propio)
+			_activos.append(propio)
 		while not cola.is_empty() and (primera or _gastado_us + (Time.get_ticks_usec() - t0) < presupuesto_ms * 1000.0):
 			primera = false
 			var paso: Array = cola.pop_front()
@@ -168,10 +178,14 @@ static func _correr(cola: Array, ancla: Node, meta: String) -> void:
 	_soltar(cola)
 	if is_instance_valid(ancla):
 		ancla.remove_meta(meta)
-	for i in range(_activos.size() - 1, -1, -1):
+	_quitar_activo(propio)
+	_en_curso -= 1
+
+
+static func _quitar_activo(propio: Array) -> void:
+	for i in range(_activos.size() - 1, -1, -1):  # por identidad: dos armadores con la misma ancla tienen [ancla] iguales
 		if is_same(_activos[i], propio):
 			_activos.remove_at(i)
-	_en_curso -= 1
 
 
 static func _a_la_vista(n: Node) -> bool:
@@ -186,6 +200,15 @@ static func _otro_a_la_vista(propio: Array) -> bool:
 		var n: Variant = x[0]  # Variant: puede estar liberado
 		if is_instance_valid(n) and (n as Node).is_inside_tree() and not (n as Node).is_queued_for_deletion() and _a_la_vista(n):
 			return true
+	return false
+
+
+static func _le_toca(propio: Array) -> bool:
+	## ¿Es el turno de este armado oculto? El primero de la fila cuyo panel sigue vivo en el árbol.
+	for x: Array in _activos:
+		var n: Variant = x[0]  # Variant: puede estar liberado
+		if is_instance_valid(n) and (n as Node).is_inside_tree() and not (n as Node).is_queued_for_deletion():
+			return is_same(x, propio)
 	return false
 
 

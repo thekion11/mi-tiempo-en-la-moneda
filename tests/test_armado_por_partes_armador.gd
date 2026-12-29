@@ -2,7 +2,8 @@ extends SceneTree
 ## FPS (29-dic-2026, docs/DECISIONES.md §FPS-paneles): el armador por partes solo (ArmadoPorPartes), sin pantallas: pliegue,
 ## columnas, piezas anidadas y orden final; un panel liberado a medio armar no recibe más piezas y, como uno que nunca entró al
 ## árbol, no retiene nada; dos armadores con la misma ancla (cada uno con su guardia); un panel oculto a medio armar espera al que
-## está a la vista (presupuesto compartido por cuadro); dos columnas con su pliegue cada una. Los paneles de verdad (Congreso,
+## está a la vista y sigue si aquel se libera o se oculta; varios ocultos se turnan una pieza por cuadro con presupuesto 0 y
+## comparten el presupuesto por cuadro; dos columnas con su pliegue cada una. Los paneles de verdad (Congreso,
 ## Comité, Gabinete) van en tests/test_armado_por_partes.gd.
 
 var _fallos := 0
@@ -78,34 +79,57 @@ func _armador() -> void:
 		c.poner(col3, func() -> Node: return Label.new())
 	_check(col3.get_child_count() == 10, "sin pliegue: todo en el acto, como antes")
 	col3.free()
+	await _liberado_a_medio_armar(raiz)
+	await _misma_ancla(raiz)
+	await _oculto_espera(raiz)
+	await _visible_liberado(raiz)
+	await _visible_se_oculta(raiz)
+	await _tres_ocultos(raiz)
+	await _presupuesto_compartido(raiz)
+	await _dos_columnas(raiz)
+	raiz.queue_free()
+	await _cuadros(1)
+	_check(_sin_retener(false), "un panel liberado sin entrar nunca al árbol suelta su cola: armador, funciones y lo que nombran se liberan")
+	_check(_sin_retener(true), "cancelar() antes de liberar también suelta todo")
+
+func _liberado_a_medio_armar(raiz: Control) -> void:
+	## Un panel liberado a medio armar no recibe más piezas. El ancla (caja4) se libera en el mismo cuadro en que el armador
+	## retoma, antes que él: lo que lo detiene es que el ancla está por liberarse (aún válida y en el árbol), y la columna (col4,
+	## dentro del ancla) no lo está, así que el resguardo de la pieza no basta.
 	ArmadoPorPartes.presupuesto_ms = 0.0  # una pieza por cuadro: con 8 ms las cinco llegarían antes de liberarlo
+	var caja4 := VBoxContainer.new()
 	var col4 := VBoxContainer.new()
+	caja4.add_child(col4)
 	var d := ArmadoPorPartes.new(10.0, [col4])
 	for i in range(5):
 		d.poner(col4, func() -> Node:
 			var l := Label.new()
 			l.custom_minimum_size = Vector2(10, 30)
 			return l)
-	raiz.add_child(col4)
-	d.seguir(col4)
-	await _cuadros(1)
-	var n_al_liberar := col4.get_child_count()
-	_check(n_al_liberar < 5 and d.pendientes() > 0 and ArmadoPorPartes.ocupado(), "precondición: col4 queda a medio armar al liberarlo (%d piezas, %d en cola)" % [n_al_liberar, d.pendientes()])
+	raiz.add_child(caja4)
+	# Los nodos van en el diccionario (no capturados por la función): la función sigue conectada tras liberarlos.
+	var al_liberar := {"cuadro": 0, "n": -1, "ocupado": false, "pendientes": 0, "caja": caja4, "col": col4}
+	var liberar := func() -> void:  # conectada antes que la corrutina del armador: corre antes que él en cada cuadro
+		al_liberar["cuadro"] = int(al_liberar["cuadro"]) + 1
+		if int(al_liberar["cuadro"]) == 2:
+			al_liberar["n"] = (al_liberar["col"] as Node).get_child_count()
+			al_liberar["ocupado"] = ArmadoPorPartes.ocupado()
+			al_liberar["pendientes"] = d.pendientes()
+			(al_liberar["caja"] as Node).queue_free()
+	process_frame.connect(liberar)
+	d.seguir(caja4)
 	var al_salir := {"n": -1}
-	col4.tree_exiting.connect(func() -> void: al_salir["n"] = col4.get_child_count())
-	col4.queue_free()
-	await _cuadros(3)
+	col4.tree_exiting.connect(func() -> void: al_salir["n"] = (al_liberar["col"] as Node).get_child_count())
+	await _cuadros(4)
+	process_frame.disconnect(liberar)
+	al_liberar.erase("caja")
+	al_liberar.erase("col")
 	ArmadoPorPartes.presupuesto_ms = ArmadoPorPartes.PRESUPUESTO_MS
+	var n_al_liberar := int(al_liberar["n"])
+	_check(n_al_liberar > 0 and n_al_liberar < 5 and int(al_liberar["pendientes"]) > 0 and bool(al_liberar["ocupado"]), "precondición: col4 queda a medio armar al liberarlo (%d piezas, %d en cola)" % [n_al_liberar, int(al_liberar["pendientes"])])
 	_check(int(al_salir["n"]) == n_al_liberar, "un panel liberado a medio armar no recibe más piezas (%d al liberarlo, %d al salir)" % [n_al_liberar, int(al_salir["n"])])
 	_check(d.pendientes() == 0, "un panel liberado antes de terminar no arma más: su cola queda vacía (%d)" % d.pendientes())
 	_check(not ArmadoPorPartes.ocupado(), "tras liberarlo a medio armar, ocupado() vuelve a false (la corrutina terminó sin errores)")
-	await _misma_ancla(raiz)
-	await _oculto_espera(raiz)
-	await _dos_columnas(raiz)
-	raiz.queue_free()
-	await _cuadros(1)
-	_check(_sin_retener(false), "un panel liberado sin entrar nunca al árbol suelta su cola: armador, funciones y lo que nombran se liberan")
-	_check(_sin_retener(true), "cancelar() antes de liberar también suelta todo")
 
 func _columna_con(n: int, pre: String) -> Array:
 	## [columna, armador] con n piezas de 30 px y pliegue de 10 px: una en el acto y el resto en la cola.
@@ -153,6 +177,113 @@ func _oculto_espera(raiz: Control) -> void:
 	_check((o[0] as Node).get_child_count() == 6 and (v[0] as Node).get_child_count() == 4, "oculto espera: al final los dos están completos (%d y %d)" % [(o[0] as Node).get_child_count(), (v[0] as Node).get_child_count()])
 	(o[0] as Node).queue_free()
 	(v[0] as Node).queue_free()
+	await _cuadros(1)
+
+func _visible_liberado(raiz: Control) -> void:
+	## Presupuesto 0: se libera el panel a la vista a medio armar; el oculto que esperaba sigue, termina y ocupado() vuelve a false.
+	ArmadoPorPartes.presupuesto_ms = 0.0
+	var o := _columna_con(5, "O")
+	var v := _columna_con(6, "V")
+	(o[0] as Control).visible = false
+	raiz.add_child(o[0])
+	raiz.add_child(v[0])
+	(o[1] as ArmadoPorPartes).seguir(o[0])
+	(v[1] as ArmadoPorPartes).seguir(v[0])
+	await _cuadros(2)
+	_check((o[0] as Node).get_child_count() == 1 and (v[0] as Node).get_child_count() < 6, "visible liberado: precondición, el visible a medio armar y el oculto esperando (%d y %d)" % [(o[0] as Node).get_child_count(), (v[0] as Node).get_child_count()])
+	(v[0] as Node).queue_free()
+	await _hasta_libre()
+	ArmadoPorPartes.presupuesto_ms = ArmadoPorPartes.PRESUPUESTO_MS
+	_check((o[0] as Node).get_child_count() == 5, "visible liberado: el oculto termina (%d de 5)" % (o[0] as Node).get_child_count())
+	_check(not ArmadoPorPartes.ocupado(), "visible liberado: ocupado() vuelve a false")
+	(o[0] as Node).queue_free()
+	await _cuadros(1)
+
+func _visible_se_oculta(raiz: Control) -> void:
+	## Presupuesto 0: se oculta el panel a la vista a medio armar; el oculto que esperaba avanza (los dos, por turnos) y terminan.
+	ArmadoPorPartes.presupuesto_ms = 0.0
+	var o := _columna_con(5, "O")
+	var v := _columna_con(6, "V")
+	(o[0] as Control).visible = false
+	raiz.add_child(o[0])
+	raiz.add_child(v[0])
+	(o[1] as ArmadoPorPartes).seguir(o[0])
+	(v[1] as ArmadoPorPartes).seguir(v[0])
+	await _cuadros(2)
+	_check((o[0] as Node).get_child_count() == 1, "visible se oculta: precondición, el oculto espera (%d)" % (o[0] as Node).get_child_count())
+	(v[0] as Control).visible = false
+	await _cuadros(4)
+	_check((o[0] as Node).get_child_count() > 1, "visible se oculta: el oculto que esperaba avanza (%d)" % (o[0] as Node).get_child_count())
+	await _hasta_libre()
+	ArmadoPorPartes.presupuesto_ms = ArmadoPorPartes.PRESUPUESTO_MS
+	_check((o[0] as Node).get_child_count() == 5 and (v[0] as Node).get_child_count() == 6, "visible se oculta: los dos terminan (%d y %d)" % [(o[0] as Node).get_child_count(), (v[0] as Node).get_child_count()])
+	(o[0] as Node).queue_free()
+	(v[0] as Node).queue_free()
+	await _cuadros(1)
+
+func _tres_ocultos(raiz: Control) -> void:
+	## Presupuesto 0 y tres paneles ocultos, ninguno a la vista: una sola pieza por cuadro entre los tres (antes, una cada uno),
+	## por turnos (todos avanzan, no uno tras otro), y todos terminan.
+	ArmadoPorPartes.presupuesto_ms = 0.0
+	var cols: Array = []
+	for k in range(3):
+		var x := _columna_con(5, "T%d_" % k)
+		(x[0] as Control).visible = false
+		raiz.add_child(x[0])
+		cols.append(x[0])
+		(x[1] as ArmadoPorPartes).seguir(x[0])
+	var total := func() -> int: return cols.reduce(func(acc: int, c: Node) -> int: return acc + c.get_child_count(), 0)
+	var antes: int = total.call()
+	var max_por_cuadro := 0
+	var cuadros := 0
+	var tras_tres: Array = []
+	while ArmadoPorPartes.ocupado() and cuadros < 100:
+		await process_frame
+		cuadros += 1
+		var ahora: int = total.call()
+		max_por_cuadro = maxi(max_por_cuadro, ahora - antes)
+		antes = ahora
+		if cuadros == 3:
+			tras_tres = cols.map(func(c: Node) -> int: return c.get_child_count())
+	ArmadoPorPartes.presupuesto_ms = ArmadoPorPartes.PRESUPUESTO_MS
+	_check(max_por_cuadro == 1, "tres ocultos: una pieza por cuadro entre todos (hasta %d en un cuadro)" % max_por_cuadro)
+	_check(tras_tres == [2, 2, 2], "tres ocultos: se turnan, cada uno avanzó una pieza en los tres primeros cuadros (%s)" % str(tras_tres))
+	_check(cols.all(func(c: Node) -> bool: return c.get_child_count() == 5) and not ArmadoPorPartes.ocupado(), "tres ocultos: todos terminan (%s)" % str(cols.map(func(c: Node) -> int: return c.get_child_count())))
+	for c: Node in cols:
+		c.queue_free()
+	await _cuadros(1)
+
+func _presupuesto_compartido(raiz: Control) -> void:
+	## Con el presupuesto de verdad (8 ms) y piezas de 2 ms, tres ocultos no suman 8 ms cada uno: entre todos, a lo más 4 piezas
+	## antes de agotarlo más la segura del turno, 5 (antes, 12). Holgura: se pide a lo más 6.
+	var cols: Array = []
+	for k in range(3):
+		var col := VBoxContainer.new()
+		col.visible = false
+		var a := ArmadoPorPartes.new(10.0, [col])
+		for i in range(8):
+			a.poner(col, func() -> Node:
+				OS.delay_usec(2000)
+				var l := Label.new()
+				l.custom_minimum_size = Vector2(10, 30)
+				return l)
+		raiz.add_child(col)
+		cols.append(col)
+		a.seguir(col)
+	var total := func() -> int: return cols.reduce(func(acc: int, c: Node) -> int: return acc + c.get_child_count(), 0)
+	var antes: int = total.call()
+	var max_por_cuadro := 0
+	var cuadros := 0
+	while ArmadoPorPartes.ocupado() and cuadros < 100:
+		await process_frame
+		cuadros += 1
+		var ahora: int = total.call()
+		max_por_cuadro = maxi(max_por_cuadro, ahora - antes)
+		antes = ahora
+	_check(max_por_cuadro >= 1 and max_por_cuadro <= 6, "presupuesto compartido: piezas de 2 ms, a lo más 6 por cuadro entre tres armados (%d)" % max_por_cuadro)
+	_check(cols.all(func(c: Node) -> bool: return c.get_child_count() == 8), "presupuesto compartido: todos terminan")
+	for c: Node in cols:
+		c.queue_free()
 	await _cuadros(1)
 
 func _dos_columnas(raiz: Control) -> void:

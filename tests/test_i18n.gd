@@ -218,6 +218,7 @@ func _armado() -> void:
 		if not ArmadoPorPartes.ocupado():
 			break
 		await process_frame
+	_check(not ArmadoPorPartes.ocupado(), "el armado por partes no terminó en 600 cuadros")
 	for _k in range(2):
 		await process_frame
 
