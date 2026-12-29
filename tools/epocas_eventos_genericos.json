@@ -12,7 +12,7 @@
   },
   "evt_terremoto": {
    "desde": 1965,
-   "razon": "«Decretar estado de catástrofe» y desplegar a las Fuerzas Armadas en la zona: la declaración de zona de catástrofe por decreto nace con la Ley 16.282 (julio de 1965), antecedente de la ONEMI. Antes, terremotos propios de cada época (esc_g_terremoto, col_terremoto) y los hechos reales (R1-épocas A-G1, 29-dic-2026)."
+   "razon": "«Decretar estado de catástrofe» y desplegar a las Fuerzas Armadas en la zona: fecha aproximada. La Ley 16.282 (julio de 1965) permite declarar zona de catástrofe por decreto; el estado de catástrofe constitucional con un jefe de la Defensa Nacional a cargo es de la Constitución de 1980 (Ley 18.415, 1985). 1965 es el primer año en que el texto encaja a grandes rasgos. Antes, terremotos propios de cada época (esc_g_terremoto, col_terremoto) y los hechos reales (R1-épocas A-G1, 29-dic-2026)."
   },
   "evt_paro_transporte": {
    "desde": 1950,

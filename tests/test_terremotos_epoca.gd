@@ -5,7 +5,12 @@ extends SceneTree
 ## azar es de tres eventos y cada uno vuelve apenas vence su descanso. Y Aguirre Cerda (1938) recibía el terremoto genérico de época
 ## (esc_g_terremoto) además del de Chillán. Comprueba, con el bot experto y dos semillas, el mandato completo:
 ## (1) evt_terremoto no sale en un gobierno que empieza antes de su «desde» (indice.json › escenario.eventos_genericos);
-## (2) ningún evento al azar sale más de director_eventos › tope_veces_epoca veces en el gobierno;
+## (2) ningún evento al azar sale más veces que su tope, que crece con el largo del gobierno: tope_veces_epoca más tope_veces_epoca por
+##     cada semanas_tope_veces_epoca semanas, más una si ya pasaron semanas_sin_azar_epoca sin ninguno (sim/director_eventos.gd › _tope).
+##     Con Valdivia (655 semanas) da 13 como máximo: ya no 16;
+## (2b) el tope no deja al gobierno sin eventos al azar: el tramo más largo sin ninguno (y sin ningún evento) no pasa de TRAMO_MAX
+##     semanas. Un tope fijo de 3 por gobierno dejaba a Valdivia 530 a 560 semanas sin evento al azar y 120 sin ninguno, a Prieto 410 a
+##     430 y a Bulnes 375 a 380;
 ## (3) un gobierno que trae su terremoto real no recibe esc_g_terremoto, y uno que no lo trae, sí;
 ## (4) una instantánea a mitad del gobierno guarda las veces: restaurada, sigue igual que la partida viva.
 
@@ -13,6 +18,10 @@ const GOBIERNOS := ["gob_valdivia_1541", "gob_prieto_1831", "gob_bulnes_1841"]
 const SEMILLAS := [1, 2]
 const TERREMOTO := "evt_terremoto"
 const GENERICO := "esc_g_terremoto"
+## Semanas seguidas sin evento al azar que se aceptan en un gobierno largo de época. En main, sin tope, el tramo más largo era de 36 a 42
+## semanas con Valdivia, 34 a 39 con Prieto y 22 a 33 con Bulnes (el revisor midió 30 a 48 en sus partidas): un año (52) deja ese margen
+## y queda muy lejos de los 375 a 560 del tope fijo. Con el tope que crece y la vez de más tras semanas_sin_azar_epoca (30) da 30 a 42.
+const TRAMO_MAX := 52
 
 var fallos := 0
 
@@ -40,16 +49,28 @@ func _partida(datos: Dictionary, gob: String, s: int) -> MotorTurno:
 	return m
 
 
-func _semana(m: MotorTurno, rng: RandomNumberGenerator, antes: Dictionary, cuenta: Dictionary, alea: Dictionary) -> void:
+func _semana(m: MotorTurno, rng: RandomNumberGenerator, antes: Dictionary, cuenta: Dictionary, alea: Dictionary) -> int:
 	## Juega una semana y suma cada evento al azar que ocurrió (lo ocurrido guarda la última semana de cada uno: cambia cuando vuelve).
+	## Devuelve 2 si hubo algún evento al azar, 1 si hubo solo otros eventos y 0 si no hubo ninguno.
 	Bots.jugar_turno(m, "experto", rng)
 	m.terminar_turno()
 	var oc: Dictionary = m.estado.eventos_ocurridos
+	var hubo := 0
 	for id in oc:
-		if alea.has(String(id)) and (not antes.has(id) or antes[id] != oc[id]):
-			cuenta[String(id)] = int(cuenta.get(String(id), 0)) + 1
+		if not antes.has(id) or antes[id] != oc[id]:
+			hubo = maxi(hubo, 1)
+			if alea.has(String(id)):
+				hubo = 2
+				cuenta[String(id)] = int(cuenta.get(String(id), 0)) + 1
 	antes.clear()
 	antes.merge(oc)
+	return hubo
+
+
+func _tope_final(cfg: Dictionary, semanas: int) -> int:
+	## Lo más que puede llegar a salir un evento al azar en un gobierno de época de `semanas` semanas (sim/director_eventos.gd › _tope).
+	var base := int(cfg["tope_veces_epoca"])
+	return base + base * maxi(0, semanas - 1) / int(cfg["semanas_tope_veces_epoca"]) + 1
 
 
 func _correr() -> void:
@@ -58,9 +79,11 @@ func _correr() -> void:
 	for ev in datos["eventos"]:
 		if String(ev["tipo"]) == "aleatorio_semilla":
 			alea[String(ev["id"])] = true
-	var tope := int(datos["leyes"]["director_eventos"].get("tope_veces_epoca", 0))
+	var cfg: Dictionary = datos["leyes"]["director_eventos"]
 	var desde := int(((Epoca.indice()["escenario"]["eventos_genericos"] as Dictionary).get("desde", {}) as Dictionary).get(TERREMOTO, 0))
-	_check(tope > 0, "leyes.json › director_eventos.tope_veces_epoca existe y es positivo")
+	_check(int(cfg.get("tope_veces_epoca", 0)) > 0 and int(cfg.get("semanas_tope_veces_epoca", 0)) > 0 and int(cfg.get("semanas_sin_azar_epoca", 0)) > 0,
+			"leyes.json › director_eventos trae tope_veces_epoca, semanas_tope_veces_epoca y semanas_sin_azar_epoca positivos")
+	_check(_tope_final(cfg, 1) == int(cfg["tope_veces_epoca"]) + 1, "al empezar el gobierno el tope es tope_veces_epoca (+1 tras un silencio)")
 	_check(desde > 1541, "evt_terremoto tiene «desde» en la clasificación de eventos genéricos (hay %d)" % desde)
 	for gob in GOBIERNOS:
 		var anio := int(String(Epoca.gobierno(Epoca.epoca_de(gob), gob)["desde"]).left(4))
@@ -71,19 +94,40 @@ func _correr() -> void:
 			var antes := {}
 			var cuenta := {}
 			var semanas := 0
+			var ult_azar := 0
+			var ult_algo := 0
+			var tramo_azar := 0
+			var tramo_algo := 0
 			while m.estado.etapa == "gobierno" and semanas < 2000:
-				_semana(m, rng, antes, cuenta, alea)
+				var hubo := _semana(m, rng, antes, cuenta, alea)
 				semanas += 1
+				if hubo == 2:
+					tramo_azar = maxi(tramo_azar, semanas - ult_azar)
+					ult_azar = semanas
+				if hubo > 0:
+					tramo_algo = maxi(tramo_algo, semanas - ult_algo)
+					ult_algo = semanas
+			tramo_azar = maxi(tramo_azar, semanas - ult_azar)
+			tramo_algo = maxi(tramo_algo, semanas - ult_algo)
+			var tope := _tope_final(cfg, semanas)
 			var peor := ""
 			for id in cuenta:
 				if peor == "" or int(cuenta[id]) > int(cuenta[peor]):
 					peor = String(id)
-			print("%s semilla %d: %d semanas; más repetido %s ×%d; evt_terremoto ×%d" % [gob, s, semanas, peor, int(cuenta.get(peor, 0)), int(cuenta.get(TERREMOTO, 0))])
+			var total := 0
+			for id in cuenta:
+				total += int(cuenta[id])
+			print("%s semilla %d: %d semanas; %d al azar; más repetido %s ×%d (tope %d); evt_terremoto ×%d; sin evento al azar %d semanas, sin ninguno %d" % [
+					gob, s, semanas, total, peor, int(cuenta.get(peor, 0)), tope, int(cuenta.get(TERREMOTO, 0)), tramo_azar, tramo_algo])
+			_check(tramo_azar <= TRAMO_MAX, "%s semilla %d: %d semanas seguidas sin evento al azar (máximo %d)" % [gob, s, tramo_azar, TRAMO_MAX])
+			_check(tramo_algo <= TRAMO_MAX, "%s semilla %d: %d semanas seguidas sin ningún evento (máximo %d)" % [gob, s, tramo_algo, TRAMO_MAX])
+			if gob == "gob_valdivia_1541":
+				_check(tope < 16, "Valdivia (%d semanas): un evento al azar puede salir a lo más %d veces, menos que las 16 de antes" % [semanas, tope])
 			_check(semanas > 200, "%s semilla %d: se juega el mandato largo (%d semanas)" % [gob, s, semanas])
 			if anio < desde:
 				_check(not cuenta.has(TERREMOTO), "%s semilla %d: «Terremoto en la zona centro» sale %d veces antes de %d" % [gob, s, int(cuenta.get(TERREMOTO, 0)), desde])
 			for id in cuenta:
-				_check(int(cuenta[id]) <= tope, "%s semilla %d: %s sale %d veces (tope %d por gobierno)" % [gob, s, id, int(cuenta[id]), tope])
+				_check(int(cuenta[id]) <= tope, "%s semilla %d: %s sale %d veces (tope %d en este gobierno)" % [gob, s, id, int(cuenta[id]), tope])
 			LiberarMotor.liberar(m)
 	_terremoto_propio(datos)
 	_instantanea(datos)
@@ -117,7 +161,7 @@ func _instantanea(datos: Dictionary) -> void:
 	var antes := {}
 	var cuenta := {}
 	for _w in range(320):
-		_semana(m, rng, antes, cuenta, {})
+		var _h := _semana(m, rng, antes, cuenta, {})
 	var mem := m.eventos.director.exportar_memoria()
 	_check(mem.get("veces") is Dictionary and not (mem["veces"] as Dictionary).is_empty(), "la memoria del director lleva las veces en una época")
 	var rest := Instantanea.restaurar(datos, int(m.estado.semilla), Instantanea.leer(Instantanea.tomar(m, "h", "s")))

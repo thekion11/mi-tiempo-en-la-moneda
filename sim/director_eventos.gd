@@ -103,16 +103,31 @@ func descansado(evt: Dictionary) -> bool:
 	var cfg: Dictionary = _m.catalogo_leyes["director_eventos"]
 	var ahora := _m.eventos.semana_abs()
 	_preparar_cooldowns(cfg, ahora)
-	var tope := _tope(cfg)
+	var tope := _tope(cfg, ahora)
 	return not (_cd_decision and evt.has("opciones")) and ahora - int(_ult_fam.get(String(evt.get("familia", "")), -1000)) >= int(cfg["cooldown_familia"]) \
 			and ahora - int(_m.estado.eventos_ocurridos.get(evt["id"], -1000)) >= int(cfg["cooldown_evento"]) \
 			and (tope <= 0 or int(_veces.get(String(evt["id"]), 0)) < tope)
 
 
-func _tope(cfg: Dictionary) -> int:
-	## Veces que un evento al azar puede salir en el periodo: tope_veces_epoca en una época (escenario «ep_…» o con su calendario; la hoja de
-	## ruta usa la misma prueba); 0 = sin tope (la partida de hoy). R1-épocas A-G1: en los gobiernos largos el sorteo antiguo es de tres eventos.
-	return int(cfg.get("tope_veces_epoca", 0)) if (_ref.get_ref() as MotorTurno).mod.ruta.historico() else 0
+func _tope(cfg: Dictionary, ahora: int) -> int:
+	## Veces que un evento al azar puede haber salido hasta hoy en el periodo, solo en una época (escenario «ep_…» o con su calendario; la
+	## hoja de ruta usa la misma prueba); 0 = sin tope (la partida de hoy). R1-épocas A-G1: en los gobiernos largos el sorteo antiguo es de
+	## dos a cuatro eventos. Arranca en tope_veces_epoca y suma tope_veces_epoca más por cada semanas_tope_veces_epoca semanas de gobierno
+	## (3 por mandato de 4 años): en un gobierno de 4 años ningún evento lo alcanza y uno de 12 no se queda sin eventos al azar a mitad de camino.
+	## Si ya pasaron semanas_sin_azar_epoca semanas sin ninguno, vale una vez más: los eventos al día se alternan en vez de juntarse.
+	var _m: MotorTurno = _ref.get_ref()
+	var base := int(cfg.get("tope_veces_epoca", 0))
+	if base <= 0 or not _m.mod.ruta.historico():
+		return 0
+	var e := _m.estado
+	var semanas := maxi(0, e.dia_actual - 1) / maxi(1, e.dias_por_turno) if e.etapa == "gobierno" else 0
+	var tope := base + base * semanas / maxi(1, int(cfg["semanas_tope_veces_epoca"]))
+	if _veces.is_empty():
+		return tope
+	var ult := -1000
+	for id in _veces:
+		ult = maxi(ult, int(e.eventos_ocurridos.get(id, -1000)))
+	return tope + (1 if ahora - ult >= int(cfg["semanas_sin_azar_epoca"]) else 0)
 
 
 func mes_actual() -> int:
@@ -289,7 +304,7 @@ func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_me
 	var oc: Dictionary = _m.estado.eventos_ocurridos
 	var cd_evento := int(cfg["cooldown_evento"])
 	var cd_familia := int(cfg["cooldown_familia"])
-	var tope := _tope(cfg)
+	var tope := _tope(cfg, ahora)
 	var pool: Array = grupo[par[0]]
 	var rg: Dictionary = grupo[par[1]]
 	var ids: PackedStringArray = rg["ids"]
@@ -315,7 +330,7 @@ func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_me
 		if t != null and ahora - int(t) < cd_evento:
 			continue
 		if tope > 0 and int(_veces.get(ids[i], 0)) >= tope:
-			continue  # época: ya salió tope_veces_epoca veces en este gobierno
+			continue  # época: ya salió las veces que le tocan hasta hoy en este gobierno (_tope)
 		if bloq[fam_i[i]] == 1 or (familia != "" and fam_n[fam_i[i]] != familia):
 			continue
 		var f := flags[i]
@@ -364,7 +379,7 @@ func registrar(evt: Dictionary, ahora: int) -> void:
 	_sincronizar()
 	_m.estado.eventos_ocurridos[String(evt["id"])] = ahora
 	_n_visto = _m.estado.eventos_ocurridos.size()
-	if evt["tipo"] == "aleatorio_semilla" and _tope(_m.catalogo_leyes["director_eventos"]) > 0:
+	if evt["tipo"] == "aleatorio_semilla" and _tope(_m.catalogo_leyes["director_eventos"], ahora) > 0:
 		_veces[String(evt["id"])] = int(_veces.get(String(evt["id"]), 0)) + 1
 	if not es_menor(evt):  # reloj aparte: semanas sin un evento de pantalla completa (un aviso breve no lo reinicia)
 		_ultima_mayor = ahora

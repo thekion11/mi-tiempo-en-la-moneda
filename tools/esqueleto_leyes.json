@@ -5208,6 +5208,8 @@
 "/director_eventos/prob_decision": "num",
 "/director_eventos/prob_max": "num",
 "/director_eventos/prob_semana": "num",
+"/director_eventos/semanas_sin_azar_epoca": "num",
+"/director_eventos/semanas_tope_veces_epoca": "num",
 "/director_eventos/silencio_libre": "num",
 "/director_eventos/silencio_max": "num",
 "/director_eventos/tope_veces_epoca": "num",
