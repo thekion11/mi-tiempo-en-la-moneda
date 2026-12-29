@@ -105,6 +105,7 @@ func _ready() -> void:
 			sb.set_content_margin(SIDE_LEFT, 3.0)
 			sb.set_content_margin(SIDE_RIGHT, 3.0)
 			b.add_theme_stylebox_override(e, sb)
+		b.custom_minimum_size.x = Tema.TACTIL
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(func() -> void:
 			_mano = i
