@@ -39,8 +39,9 @@ static func crear(motor: MotorTurno, al_cambiar: Callable, rearmar: Callable) ->
 		var v := FilasUI.col(0)
 		for t in [Tema.etiqueta_corta(Idioma.t("Favorable") if f else Idioma.t("No favorable"), 10, Tema.bien() if f else Tema.TEXTO_SUAVE, true),
 				Tema.etiqueta_corta(Idioma.t({"presidente": "Presidente", "congreso": "Congreso", "suprema": "Suprema"}.get(String(x["origen"]), String(x["origen"]))), 10, Tema.TEXTO)]:
-			(t as Label).clip_text = true  # la caja no crece con un texto largo (el nombre completo va en el tooltip)
-			(t as Label).text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			if not Disposicion.activa():  # solo en el teléfono la caja no crece con un texto largo; en horizontal cabe entero («Supreme Court»)
+				(t as Label).clip_text = true
+				(t as Label).text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			v.add_child(t)
 		if int(x["renueva"]) > 0:
 			v.add_child(Tema.etiqueta_corta(Idioma.t("Sem. %d") % int(x["renueva"]), 10, Tema.ORO))
