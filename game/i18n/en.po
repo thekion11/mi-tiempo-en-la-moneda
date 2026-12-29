@@ -21521,3 +21521,24 @@ msgstr "Spare: %d to %d"
 
 msgid "Con más de reserva, un día difícil te pilla con qué responder."
 msgstr "With more spares, a hard day finds you ready."
+
+msgid "Jugar esta carta"
+msgstr "Play this card"
+
+msgid "Toca una carta para ver qué pasaría."
+msgstr "Tap a card to see what would happen."
+
+msgid "Caja −%s"
+msgstr "Treasury −%s"
+
+msgid "Usa %d de reserva"
+msgstr "Uses %d spare"
+
+msgid "Falta reserva"
+msgstr "No spares"
+
+msgid "Aprob. %s"
+msgstr "Approval %s"
+
+msgid "Riesgo %s"
+msgstr "Risk %s"
