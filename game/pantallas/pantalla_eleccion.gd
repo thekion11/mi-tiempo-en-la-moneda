@@ -133,10 +133,14 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 	tarjeta.add_child(ver_det)
 	tarjeta.add_child(detalle)
 	var cuerpo := FilasUI.col(8)  # todo lo que sigue al veredicto se desplaza: con letra ×1,5 en 360×640 no cabe entero
+	var marco := FilasUI.tarjeta(tarjeta)
+	marco.name = "TarjetaVoto"
+	for c: Control in [marco, ver_det]:
+		c.mouse_filter = Control.MOUSE_FILTER_PASS  # deslizar el dedo encima mueve la pantalla
 	if dos_col:
-		v.add_child(FilasUI.scroll(FilasUI.tarjeta(tarjeta)))  # con la lista o el detalle abiertos no cabe: se desplaza sobre el botón del pie
+		v.add_child(FilasUI.scroll(marco))  # con la lista o el detalle abiertos no cabe: se desplaza sobre el botón del pie
 	else:
-		cuerpo.add_child(FilasUI.tarjeta(tarjeta))
+		cuerpo.add_child(marco)
 	if res["balotaje"]:
 		var av := Tema.etiqueta(Idioma.t("Aviso: no llegaste al umbral, pero superaste el piso. Tienes %d semanas más de campaña para subir tu aprobación; en la segunda vuelta necesitas %.0f %%.") % [int(h["semanas_balotaje"]), umbral], 12, Tema.TINTA, false, 600)
 		cuerpo.add_child(FilasUI.tarjeta(av, Tema.ORO))

@@ -21847,3 +21847,24 @@ msgstr "Here · %s"
 
 msgid "La que falta · %s"
 msgstr "The one left · %s"
+
+msgid "Ocultar la lista"
+msgstr "Hide the list"
+
+msgid "Total de tu campaña"
+msgstr "Your campaign's total"
+
+msgid "Llegaste al máximo que puede sumar"
+msgstr "You hit the most it can add"
+
+msgid "Debate ganado"
+msgstr "Debate won"
+
+msgid "Debate perdido"
+msgstr "Debate lost"
+
+msgid "Debate empatado"
+msgstr "Debate tied"
+
+msgid "No fuiste al debate"
+msgstr "You skipped the debate"

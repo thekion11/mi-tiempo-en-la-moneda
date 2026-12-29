@@ -18,18 +18,35 @@ static func crear(p_motor: MotorTurno) -> BalanceCampanaUI:
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 8)
 	var lista := v._lista()
-	var alternar := func() -> void: lista.visible = not lista.visible
+	var ver := Tema.boton(Idioma.t("Ver todo lo que hiciste"), FilasUI.HONDO, Tema.TEXTO_SUAVE, 12, Tema.TACTIL)
+	ver.name = "VerBalance"
+	ver.mouse_filter = Control.MOUSE_FILTER_PASS  # deslizar el dedo encima mueve la pantalla
+	var alternar := func() -> void:
+		lista.visible = not lista.visible
+		ver.text = Idioma.t("Ocultar la lista") if lista.visible else Idioma.t("Ver todo lo que hiciste")
+		if lista.visible:
+			v._mostrar(ver)
 	for k: String in ["mejor", "peor"]:
 		if x.has(k):
 			fila.add_child(v._carta(k, x[k], alternar))
 	v.add_child(fila)
-	if BalanceCampana.filas(p_motor).size() > x.size():
-		var ver := Tema.boton(Idioma.t("Ver todo lo que hiciste"), FilasUI.HONDO, Tema.TEXTO_SUAVE, 12, Tema.TACTIL)
-		ver.name = "VerBalance"
-		ver.pressed.connect(alternar)
-		v.add_child(ver)
+	ver.pressed.connect(alternar)
+	v.add_child(ver)
 	v.add_child(lista)
 	return v
+
+
+func _mostrar(desde: Control) -> void:
+	## La lista recién abierta queda a la vista: la pantalla sube hasta su botón.
+	if not is_inside_tree():
+		return
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var n: Node = get_parent()
+	while n != null and not n is ScrollContainer:
+		n = n.get_parent()
+	if n != null:
+		(n as ScrollContainer).scroll_vertical += int(desde.global_position.y - (n as ScrollContainer).global_position.y)
 
 
 func _carta(k: String, f: Dictionary, al_tocar: Callable) -> Control:
@@ -43,6 +60,8 @@ func _carta(k: String, f: Dictionary, al_tocar: Callable) -> Control:
 	var fichas := [[puntos(float(f["puntos"])), -1 if resta else (1 if float(f["puntos"]) > 0.004 else 0)]]
 	if absf(float(f["en_region"])) >= 0.05:
 		fichas.append([Idioma.t("%s en su región") % Tema.dec_signo(float(f["en_region"])), 0])
+	if String(f["opcion"]) != "":
+		fichas.append([Idioma.t("«%s»") % Idioma.t(String(f["opcion"])), 0])
 	fichas.append([Idioma.t("Salió mal") if bool(f["mal"]) else Idioma.t("Semana %d") % int(f["sem"]), -1 if bool(f["mal"]) else 0])
 	c.poner(fichas, false)
 	c.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -56,8 +75,6 @@ func _lista() -> Control:
 	v.name = "ListaBalance"
 	v.visible = false
 	for f in BalanceCampana.filas(motor):
-		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", 8)
 		var texto := nombre(f)
 		if bool(f["propia"]):
 			texto = Idioma.t("Semana %d") % int(f["sem"]) + " · " + texto
@@ -65,16 +82,28 @@ func _lista() -> Control:
 			texto += ": " + Idioma.t("«%s»") % Idioma.t(String(f["opcion"]))
 		if bool(f["mal"]):
 			texto += ". " + Idioma.t("Salió mal")
-		var l := Tema.etiqueta(texto, 12, Tema.TEXTO)
-		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		h.add_child(l)
-		var x := float(f["puntos"])
-		var p := Tema.etiqueta_corta(_cifra(x), 13, Tema.mal() if x < -0.004 else (Tema.bien() if x > 0.004 else Tema.TEXTO_SUAVE), true)
-		p.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		h.add_child(p)
-		v.add_child(h)
+		if bool(f["tope"]):
+			texto += ". " + Idioma.t("Llegaste al máximo que puede sumar")
+		v.add_child(_linea(texto, float(f["puntos"]), _cifra(float(f["puntos"]))))
+	var suma := BalanceCampana.total(motor)
+	v.add_child(FilasUI.separador())
+	var total := _linea(Idioma.t("Total de tu campaña"), suma, Tema.dec_signo(suma), true)
+	total.name = "TotalBalance"
+	v.add_child(total)
 	v.add_child(Tema.etiqueta(Idioma.t("En puntos de voto del país. Lo que ganas en una región pesa según cuánta gente vive allí."), 11, Tema.TEXTO_SUAVE))
 	return v
+
+
+func _linea(texto: String, x: float, cifra: String, fuerte: bool = false) -> Control:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 8)
+	var l := Tema.etiqueta(texto, 12, Tema.TEXTO, false, 700 if fuerte else 400)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(l)
+	var p := Tema.etiqueta_corta(cifra, 13, Tema.mal() if x < -0.004 else (Tema.bien() if x > 0.004 else Tema.TEXTO_SUAVE), true)
+	p.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	h.add_child(p)
+	return h
 
 
 func nombre(f: Dictionary) -> String:
@@ -87,7 +116,7 @@ func nombre(f: Dictionary) -> String:
 		"terreno":
 			return Idioma.t(String(Datos.por_id(cfg["terreno"], String(f["id"])).get("nombre", ""))) + region
 		"debate":
-			return Idioma.t("El debate")
+			return Idioma.t(String({"ganado": "Debate ganado", "perdido": "Debate perdido", "empate": "Debate empatado", "rechazo": "No fuiste al debate", "silla_vacia": "No fuiste al debate"}.get(String(f["id"]), "El debate")))
 		"maquinaria":
 			return Idioma.t("La maquinaria de tu partido")
 		"oposicion":
@@ -101,4 +130,6 @@ static func puntos(x: float) -> String:
 
 static func _cifra(x: float) -> String:
 	## Con dos decimales si con uno se vería como cero.
+	if absf(x) < 0.005:
+		return "0"
 	return Tema.dec_signo(x, 2 if absf(x) < 0.05 else 1)
