@@ -2021,10 +2021,6 @@ msgstr "Slot %d: %s"
 msgid "Cada ranura guarda una partida aparte. La partida en curso sigue en su ranura; la elegida se usa al volver al menú."
 msgstr "Each slot keeps a separate game. The current game stays in its slot; the chosen one is used when you go back to the menu."
 
-#: game/componentes/firma_ley.gd:48
-msgid "Presidente(a) de la República"
-msgstr "President of the Republic"
-
 #: game/componentes/firma_ley.gd:63
 msgid "PROMULGADA"
 msgstr "ENACTED"
@@ -4572,8 +4568,8 @@ msgid "Tu nombre"
 msgstr "Your name"
 
 #: game/componentes/paso_personaje.gd:54
-msgid "Nombre del candidato"
-msgstr "Candidate's name"
+msgid "Nombre en la cédula"
+msgstr "Name on the ballot"
 
 #: game/componentes/paso_personaje.gd:67
 msgid "Rasgos (de %d a %d, cada uno con su costo)"
@@ -4653,7 +4649,7 @@ msgid "Llevas %d semanas sin jugar cartas: deslízalas hacia arriba para goberna
 msgstr "You've gone %d weeks without playing cards: swipe them up to govern; what you don't spend is saved only up to the cap."
 
 #: game/componentes/pistas_dia.gd:42
-msgid "Tu aprobación cae hace %d semanas: prueba con cartas regionales donde estás más bajo."
+msgid "Tu aprobación cae hace %d semanas: prueba con cartas regionales donde vas más abajo."
 msgstr "Your approval has been falling for %d weeks: try regional cards where you're lowest."
 
 #: game/componentes/primera_vez.gd:16
@@ -5865,8 +5861,8 @@ msgid "La ley de este año ya se presentó: vuelve el próximo septiembre."
 msgstr "This year's law has already been submitted: come back next September."
 
 #: game/componentes/razones.gd:78
-msgid "El proyecto ya está en debate en el Congreso: responde las demandas y usa «Pedir la votación» cuando estés listo."
-msgstr "The bill is already being debated in Congress: answer the demands and use “Call the vote” when you're ready."
+msgid "El proyecto ya está en debate en el Congreso: responde las demandas y usa «Pedir la votación» cuando quieras."
+msgstr "The bill is already being debated in Congress: answer the demands and use “Call the vote” whenever you choose."
 
 #: game/componentes/razones.gd:79
 msgid "Ese modo de reparto no existe: elige recomendaciones, automático o manual."
@@ -6993,8 +6989,8 @@ msgid "perdido"
 msgstr "lost"
 
 #: game/componentes/seccion_plebiscito.gd:26
-msgid "Art. 128 y 129 CPR: el Presidente convoca a plebiscito cuando las Cámaras insisten por dos tercios en una reforma que él observó; aquí se simplifica a una reforma tuya en trámite o rechazada. Campaña y encuestas ilustrativas."
-msgstr "Arts. 128 and 129 of the Constitution: the President calls a referendum when both Chambers insist by two thirds on a reform he vetoed; here it's simplified to a reform of yours that's in progress or was rejected. Campaign and polls are illustrative."
+msgid "Art. 128 y 129 CPR: el Presidente convoca a plebiscito cuando las Cámaras insisten por dos tercios en una reforma que el Presidente observó; aquí se simplifica a una reforma tuya en trámite o rechazada. Campaña y encuestas ilustrativas."
+msgstr "Arts. 128 and 129 of the Constitution: the President calls a referendum when both Chambers insist by two thirds on a reform that the President vetoed; here it's simplified to a reform of yours that's in progress or was rejected. Campaign and polls are illustrative."
 
 #: game/componentes/seccion_plebiscito.gd:27
 msgid "La consulta ciudadana sobre una ley es ficticia: el Art. 15 CPR solo permite las votaciones que la Constitución prevé."
@@ -9920,10 +9916,6 @@ msgstr "Regions won: %d of %d · %d %% of the country"
 msgid "DERROTA"
 msgstr "DEFEAT"
 
-#: game/pantallas/pantalla_eleccion.gd:268
-msgid "ELECTO"
-msgstr "ELECTED"
-
 #: game/pantallas/pantalla_eleccion.gd:337
 msgid " Ganas en %d de %d regiones, donde vive el %d %% del país."
 msgstr " You win in %d of %d regions, home to %d %% of the country."
@@ -12694,7 +12686,7 @@ msgstr "Era modes"
 msgid "Jugar como %s"
 msgstr "Play as %s"
 
-msgid "Jugar como el gobernante de la época"
+msgid "Jugar en el papel de quien gobernaba"
 msgstr "Play as the ruler of the era"
 
 msgid "Empiezas en la primera semana de su gobierno, en su partido (%s). Sus decisiones ahora son tuyas: puedes cambiar la historia."
@@ -12715,7 +12707,7 @@ msgstr "Free play"
 msgid "Juegas como %s"
 msgstr "You play as %s"
 
-msgid "Juegas como el gobernante de la época"
+msgid "Juegas en el papel de quien gobernaba en esa época"
 msgstr "You play as the ruler of the era"
 
 msgid "Gobernaste como %s."
@@ -12748,7 +12740,7 @@ msgstr "Real history"
 msgid "- Juegas como: %s, en %s"
 msgstr "- You play as: %s, in %s"
 
-msgid "el gobernante de la época"
+msgid "quien gobernaba en esa época"
 msgstr "the ruler of the era"
 
 msgid "- Rival: %s (%s)"
@@ -12769,7 +12761,7 @@ msgstr "Win the election against the real president of the era, or reach La Mone
 msgid "Mejor que el original"
 msgstr "Better than the original"
 
-msgid "Termina un mandato jugando como el gobernante de la época con la aprobación que pide ganar en primera vuelta."
+msgid "Termina un mandato jugando en el papel de quien gobernaba en esa época, con la aprobación que pide ganar en primera vuelta."
 msgstr "Finish a term playing as the ruler of the era with the approval needed to win in the first round."
 
 msgid "Personaje histórico: lo que hagas es ficción. Cifras ilustrativas."
@@ -12778,7 +12770,7 @@ msgstr "Historical figure: what you do is fiction. Illustrative figures."
 msgid "Personaje del escenario: lo que hagas es ficción. Cifras ilustrativas."
 msgstr "Scenario character: what you do is fiction. Illustrative figures."
 
-msgid "Juegas como el gobernante de la época: su nombre ya está puesto. El resto de tu personaje lo eliges tú."
+msgid "Juegas en el papel de quien gobernaba en esa época: su nombre ya está puesto. El resto de tu personaje lo eliges tú."
 msgstr "You play as the ruler of the era: their name is already set. You choose the rest of your character."
 
 msgid "la candidatura que ganó la elección real"
@@ -14754,7 +14746,7 @@ msgid "Bienestar"
 msgstr "Well-being"
 
 #: game/pantallas/pantalla_carrera.gd
-msgid "Campaña a %s · semana %d de %d"
+msgid "Campaña por la %s · semana %d de %d"
 msgstr "Campaign for %s · week %d of %d"
 
 #: game/pantallas/pantalla_carrera.gd
@@ -14822,7 +14814,7 @@ msgid "Entraste a estudiar %s en un %s."
 msgstr "You enrolled in %s at a %s."
 
 #: game/pantallas/pantalla_carrera.gd
-msgid "Eres %s hasta los %d años."
+msgid "Ejerces la %s hasta los %d años."
 msgstr "You serve as %s until age %d."
 
 #: game/pantallas/pantalla_carrera.gd
@@ -14846,11 +14838,11 @@ msgid "Fundando tu propio partido"
 msgstr "Founding your own party"
 
 #: game/pantallas/pantalla_carrera.gd
-msgid "Ganaste la elección a %s con %s de los votos."
+msgid "Ganaste la elección por la %s con %s de los votos."
 msgstr "You won the race for %s with %s of the vote."
 
 #: game/pantallas/pantalla_carrera.gd
-msgid "Ganaste: eres %s"
+msgid "Ganaste la %s"
 msgstr "You won: you are %s"
 
 #: game/pantallas/pantalla_carrera.gd
@@ -14862,7 +14854,7 @@ msgid "Inscribir candidatura"
 msgstr "Register candidacy"
 
 #: game/pantallas/pantalla_carrera.gd
-msgid "Inscribiste tu candidatura a %s."
+msgid "Inscribiste tu candidatura a la %s."
 msgstr "You registered your candidacy for %s."
 
 #: game/pantallas/pantalla_carrera.gd
@@ -14890,7 +14882,7 @@ msgid "Militancia: %s."
 msgstr "Party membership: %s."
 
 #: game/pantallas/pantalla_carrera.gd
-msgid "Militar te da apoyo para ser nominado; como independiente necesitas red de contactos para reunir firmas. Cambiar de partido borra el apoyo acumulado."
+msgid "Militar te da apoyo para que te nominen; como independiente necesitas red de contactos para reunir firmas. Cambiar de partido borra el apoyo acumulado."
 msgstr "Party membership earns you support to be nominated; as an independent you need contacts to gather signatures. Switching parties wipes the support you built."
 
 #: game/pantallas/pantalla_carrera.gd
@@ -14918,11 +14910,11 @@ msgid "Organizaciones sociales"
 msgstr "Social organizations"
 
 #: game/pantallas/pantalla_carrera.gd
-msgid "Perdiste la elección a %s con %s de los votos."
+msgid "Perdiste la elección por la %s con %s de los votos."
 msgstr "You lost the race for %s with %s of the vote."
 
 #: game/pantallas/pantalla_carrera.gd
-msgid "Perdiste la elección a %s"
+msgid "Perdiste la elección por la %s"
 msgstr "You lost the race for %s"
 
 #: game/pantallas/pantalla_carrera.gd
@@ -15018,7 +15010,7 @@ msgid "Te titulaste de %s."
 msgstr "You graduated in %s."
 
 #: game/pantallas/pantalla_carrera.gd
-msgid "Terminaste tu periodo como %s."
+msgid "Terminaste tu periodo en la %s."
 msgstr "You finished your term as %s."
 
 #: game/pantallas/pantalla_carrera.gd
@@ -15118,23 +15110,23 @@ msgid "Apareció tu rival de generación: %s, de %s."
 msgstr "Your generational rival appeared: %s, from %s."
 
 #: game/componentes/carrera (fase 2)
-msgid "Le ganaste a %s en la elección a %s."
+msgid "Le ganaste a %s en la elección por la %s."
 msgstr "You beat %s in the election for %s."
 
 #: game/componentes/carrera (fase 2)
-msgid "%s te ganó en la elección a %s."
+msgid "%s te ganó en la elección por la %s."
 msgstr "%s beat you in the election for %s."
 
 #: game/componentes/carrera (fase 2)
-msgid "Ganaste la primaria de tu partido a %s con %s."
+msgid "Ganaste la primaria de tu partido para la %s con %s."
 msgstr "You won your party's primary for %s with %s."
 
 #: game/componentes/carrera (fase 2)
-msgid "Perdiste la primaria de tu partido a %s con %s."
+msgid "Perdiste la primaria de tu partido para la %s con %s."
 msgstr "You lost your party's primary for %s with %s."
 
 #: game/componentes/carrera (fase 2)
-msgid "Pasaste a segunda vuelta a %s con %s en la primera."
+msgid "Pasaste a segunda vuelta por la %s con %s en la primera."
 msgstr "You made the runoff for %s with %s in the first round."
 
 #: game/componentes/carrera (fase 2)
@@ -15162,7 +15154,7 @@ msgid "Votaste %s: %s."
 msgstr "You voted %s: %s."
 
 #: game/componentes/carrera (fase 2)
-msgid "Renunciaste a tu cargo de %s."
+msgid "Renunciaste a la %s."
 msgstr "You resigned as %s."
 
 #: game/componentes/carrera (fase 2)
@@ -15230,8 +15222,8 @@ msgid "Fuerza %d · duelos %d · ganaste %d."
 msgstr "Strength %d · showdowns %d · you won %d."
 
 #: game/componentes/carrera (fase 2)
-msgid "Hoy: %s."
-msgstr "Now: %s."
+msgid "Hoy ejerce la %s."
+msgstr "Now serves as %s."
 
 #: game/componentes/carrera (fase 2)
 msgid "Lo que arrastras de tu pasado te resta %s puntos en cada elección."
@@ -15246,8 +15238,8 @@ msgid "Vives en %s hace %d años. Mudarte cuesta %s, conservas parte de tu red, 
 msgstr "You've lived in %s for %d years. Moving costs %s; you keep part of your network, lose your neighborhood contacts and your job, and must live %d years in the new region to run there (except for senator or President)."
 
 #: game/componentes/carrera (fase 2)
-msgid "Eres %s."
-msgstr "You are %s."
+msgid "Ejerces la %s."
+msgstr "You serve as %s."
 
 #: game/componentes/carrera (fase 2)
 msgid "%d diputados · %d senadores"
@@ -15446,11 +15438,11 @@ msgid "nuevo contacto: %s"
 msgstr "new contact: %s"
 
 #: game/componentes/carrera (fase 2)
-msgid "Ganaste un escaño de %s; tu lista sacó %s."
+msgid "Ganaste una %s; tu lista sacó %s."
 msgstr "You won a seat as %s; your list got %s."
 
 #: game/componentes/carrera (fase 2)
-msgid "Tu lista sacó %s, pero no te alcanzó para un escaño de %s."
+msgid "Tu lista sacó %s, pero no te alcanzó para una %s."
 msgstr "Your list got %s, but it wasn't enough for your seat as %s."
 
 #: game/componentes/carrera (fase 2)
@@ -15482,7 +15474,7 @@ msgid "Dejaste el Estado y entraste al directorio de una empresa de %s, el secto
 msgstr "You left the State and joined the board of a %s company, the sector you used to oversee."
 
 #: game/componentes/carrera (fase 3)
-msgid "La Moneda te nombró %s."
+msgid "La Moneda te dio la %s."
 msgstr "La Moneda appointed you %s."
 
 #: game/componentes/carrera (fase 3)
@@ -15550,7 +15542,7 @@ msgid "Quedaste en la nómina para %s, pero la autoridad eligió a otra persona.
 msgstr "You made the shortlist for %s, but the authority picked someone else."
 
 #: game/componentes/carrera (fase 3)
-msgid "Rechazaste ser %s."
+msgid "Rechazaste la %s."
 msgstr "You turned down being %s."
 
 #: game/componentes/carrera (fase 3)
@@ -15782,7 +15774,7 @@ msgid "Te llama %s desde La Moneda"
 msgstr "%s calls you from La Moneda"
 
 #: game/componentes/carrera (fase 3)
-msgid "Eres %s"
+msgid "Ejerces la %s"
 msgstr "You are %s"
 
 #: game/componentes/carrera (fase 3)
@@ -15814,8 +15806,8 @@ msgid "Sigues tu camino."
 msgstr "You go your own way."
 
 #: game/componentes/carrera (fase 3)
-msgid "Te ofrece ser %s. Lo nombra y lo remueve a su voluntad (art. 32 n.º 7 de la Constitución)."
-msgstr "They offer you the post of %s. The President appoints and removes it at will (art. 32 no. 7 of the Constitution)."
+msgid "Te ofrece la %s. Nombra y remueve a quien lo ocupa a su voluntad (art. 32 n.º 7 de la Constitución)."
+msgstr "They offer you the post of %s. The President appoints and removes whoever holds it at will (art. 32 no. 7 of the Constitution)."
 
 #: game/componentes/carrera (fase 3)
 msgid "Un tercio de los diputados te cita a la sala a responder por el Ministerio de %s (art. 52 n.º 1 letra b de la Constitución)."
@@ -15826,7 +15818,7 @@ msgid "nuevo"
 msgstr "new"
 
 #: game/componentes/carrera (fase 3)
-msgid "tu cargo de %s"
+msgid "la %s"
 msgstr "your post as %s"
 
 #: game/componentes/carrera (fase 3)
@@ -15946,8 +15938,8 @@ msgstr "The field «jugador.%s» %s."
 msgid "Jugar como otra figura de la época (%d)"
 msgstr "Play as another figure of the era (%d)"
 
-msgid "Un candidato, ministro, parlamentario, alcalde o dirigente de ese tiempo, desde la campaña."
-msgstr "A candidate, minister, legislator, mayor or party leader of that time, from the campaign."
+msgid "Alguien de ese tiempo con candidatura, ministerio, escaño, alcaldía o cargo en su partido, desde la campaña."
+msgstr "Someone of that time with a candidacy, a ministry, a seat, a mayoralty or a party post, from the campaign."
 
 msgid "Jugar como…"
 msgstr "Play as…"
@@ -18253,13 +18245,13 @@ msgid "Gobierno sin huella"
 msgstr "Forgettable government"
 
 msgid "Estadista"
-msgstr "Statesman"
+msgstr "Statesperson"
 
 msgid "Figura nacional"
 msgstr "National figure"
 
-msgid "Ex Presidente"
-msgstr "Former President"
+msgid "Huella presidencial"
+msgstr "Presidential mark"
 
 msgid "Ex gobernante"
 msgstr "Former ruler"
@@ -18336,13 +18328,13 @@ msgstr "Your party is united"
 msgid "Tus acciones que salieron mal en la oposición"
 msgstr "Your moves that went wrong in opposition"
 
-msgid "Vas cómodo: la militancia te prefiere."
+msgid "Vas con ventaja: la militancia te prefiere."
 msgstr "You're comfortably ahead: the members prefer you."
 
 msgid "Vas en riesgo de perder la candidatura."
 msgstr "You're at risk of losing the nomination."
 
-msgid "Vas peleado: cualquier tropiezo te puede costar la candidatura."
+msgid "La interna va reñida: cualquier tropiezo te puede costar la candidatura."
 msgstr "It's a close race: any slip could cost you the nomination."
 
 msgid "Alianza"
@@ -20470,14 +20462,14 @@ msgstr "You need more reputation."
 msgid "Te reúnes con abogados y das explicaciones: baja la presión judicial."
 msgstr "You meet with lawyers and give explanations: legal pressure goes down."
 
-msgid "Tu paso como expresidente suma %s puntos de aprobación a tu próxima campaña."
-msgstr "Your time as former president adds %s approval points to your next campaign."
+msgid "Tu paso por La Moneda suma %s puntos de aprobación a tu próxima campaña."
+msgstr "Your time at La Moneda adds %s approval points to your next campaign."
 
-msgid "Tu paso como expresidente resta %s puntos de aprobación a tu próxima campaña."
-msgstr "Your time as former president takes %s approval points from your next campaign."
+msgid "Tu paso por La Moneda resta %s puntos de aprobación a tu próxima campaña."
+msgstr "Your time at La Moneda takes %s approval points from your next campaign."
 
-msgid "Tu paso como expresidente no mueve el legado de tu próxima campaña."
-msgstr "Your time as former president does not change the legacy of your next campaign."
+msgid "Tu paso por La Moneda no mueve el legado de tu próxima campaña."
+msgstr "Your time at La Moneda does not change the legacy of your next campaign."
 
 msgid "Tu reputación se presta: si tu sector se inclina por tu delfín, sumas mucho; si no, cae contigo."
 msgstr "You lend your reputation: if your side leans toward your protégé, you gain a lot; if not, it falls with you."
@@ -20591,11 +20583,11 @@ msgstr "Watch from outside"
 msgid "Esa versión de la reforma no existe: elige una sola reelección o sin límite."
 msgstr "That version of the reform does not exist: choose a single re-election or no limit."
 
-msgid "Terminaste tu mandato: recibes la dieta de expresidente. Se suspende si asumes un cargo pagado con fondos públicos, salvo la docencia."
-msgstr "You completed your term: you receive the former president's allowance. It is suspended if you take a publicly paid post, except teaching."
+msgid "Terminaste tu mandato: recibes la dieta vitalicia. Se suspende si asumes un cargo pagado con fondos públicos, salvo la docencia."
+msgstr "You completed your term: you receive the lifetime allowance. It is suspended if you take a publicly paid post, except teaching."
 
-msgid "Tu gobierno no llegó al final: no hay dieta de expresidente y la gente lo recuerda."
-msgstr "Your government did not last its term: there is no former president's allowance, and people remember."
+msgid "Tu gobierno no llegó al final: no hay dieta vitalicia y la gente lo recuerda."
+msgstr "Your government did not last its term: there is no lifetime allowance, and people remember."
 
 msgid "DESPUÉS DE LA MONEDA"
 msgstr "AFTER LA MONEDA"
@@ -20643,8 +20635,8 @@ msgstr "End this game here."
 msgid "Congreso o La Moneda: inscripción %s."
 msgstr "Congress or La Moneda: registration %s."
 
-msgid "Expresidente de la República"
-msgstr "Former President of the Republic"
+msgid "Un retrato en La Moneda"
+msgstr "A portrait at La Moneda"
 
 msgid "Gobierna el otro sector: %s."
 msgstr "The other side governs: %s."
@@ -20658,17 +20650,17 @@ msgstr "Ministries and senior civil service posts: from now on, if they call you
 msgid "Municipales y regionales: inscripción %s."
 msgstr "Municipal and regional: registration %s."
 
-msgid "Presidente por un tiempo"
-msgstr "President for a while"
+msgid "Un tiempo en La Moneda"
+msgstr "A time at La Moneda"
 
-msgid "Recibes la dieta de expresidente: %s por semestre. Se suspende si asumes un cargo pagado con fondos públicos, salvo la docencia."
-msgstr "You receive the former president's allowance: %s per semester. It is suspended if you take a publicly paid post, except teaching."
+msgid "Recibes la dieta vitalicia: %s por semestre. Se suspende si asumes un cargo pagado con fondos públicos, salvo la docencia."
+msgstr "You receive the lifetime allowance: %s per semester. It is suspended if you take a publicly paid post, except teaching."
 
-msgid "Tu dieta de expresidente está suspendida mientras ejerzas un cargo pagado con fondos públicos. La docencia no la suspende."
-msgstr "Your former president's allowance is suspended while you hold a publicly paid post. Teaching does not suspend it."
+msgid "Tu dieta vitalicia está suspendida mientras ejerzas un cargo pagado con fondos públicos. La docencia no la suspende."
+msgstr "Your lifetime allowance is suspended while you hold a publicly paid post. Teaching does not suspend it."
 
-msgid "Tu gobierno no llegó al final: no hay dieta de expresidente."
-msgstr "Your government did not last its term: there is no former president's allowance."
+msgid "Tu gobierno no llegó al final: no hay dieta vitalicia."
+msgstr "Your government did not last its term: there is no lifetime allowance."
 
 msgid "el próximo semestre"
 msgstr "next semester"
@@ -20753,7 +20745,7 @@ msgstr "Yes, cancel the program"
 msgid "En retiro"
 msgstr "Retired"
 
-msgid "En campaña a %s"
+msgid "En campaña por la %s"
 msgstr "Running for %s"
 
 msgid "Estudias %s"
@@ -20825,10 +20817,10 @@ msgstr "Public support"
 msgid "Así vota tu bancada"
 msgstr "How your caucus votes"
 
-msgid "Segunda vuelta a %s"
+msgid "Segunda vuelta por la %s"
 msgstr "Runoff for %s"
 
-msgid "Campaña a %s"
+msgid "Campaña por la %s"
 msgstr "Campaign for %s"
 
 msgid "Resultado de la elección"
@@ -20843,10 +20835,10 @@ msgstr "Summoned to the floor"
 msgid "Camino a La Moneda"
 msgstr "On the way to La Moneda"
 
-msgid "Tus equipos ya ejecutan todas las obras que pueden: ningún ministro abre otra hasta que termine alguna. Juégala tú mismo o espera."
+msgid "Tus equipos ya ejecutan todas las obras que pueden: ningún ministro abre otra hasta que termine alguna. Juégala por tu cuenta o espera."
 msgstr "Your teams are already running every public work they can: no minister will start another until one finishes. Play it yourself or wait."
 
-msgid "Hacienda no da el visto bueno: este encargo dejaría la caja casi vacía. Juégala tú mismo o espera a que la caja se recupere."
+msgid "Hacienda no da el visto bueno: este encargo dejaría la caja casi vacía. Juégala por tu cuenta o espera a que la caja se recupere."
 msgstr "The Finance Ministry won't sign off: this task would leave the treasury almost empty. Play it yourself or wait for the treasury to recover."
 
 msgid "%s: salió a medias."
@@ -23029,6 +23021,14 @@ msgstr "Phase %d of 5: %s · ~%s to go"
 
 msgid "Queda a %s"
 msgstr "%s from its neighbors"
+
+#: game/componentes/carrera_historia3.gd:27
+msgid "cartera"
+msgstr "minister"
+
+#: game/componentes/carrera_tarjetas.gd:339
+msgid "Ganaste una %s"
+msgstr "You won a seat as %s"
 
 msgid "Sin promesas de campaña (legado base)"
 msgstr "No campaign promises (base legacy)"
