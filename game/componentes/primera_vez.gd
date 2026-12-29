@@ -129,6 +129,12 @@ static func _panel_ahora(desde: Variant, clave: String, nombre_real: String) -> 
 	AvisoPersonaje.mostrar(host, linea_panel(clave, nombre_real))
 
 
+## ¿Ya se vio (o se ocultó) esa ayuda? Para las que no son un aviso de PANELES, como la guía de la Carrera.
+static func visto(clave: String) -> bool:
+	var p := _pref()
+	return bool(p.get("todo", false)) or (p.get("paneles", []) as Array).has(clave)
+
+
 ## Marca el panel como visto (su ayuda ya no vuelve a salir).
 static func marcar_panel(clave: String) -> void:
 	var p := _pref()

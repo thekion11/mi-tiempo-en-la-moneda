@@ -3010,6 +3010,17 @@ Cambio de la aprobación media del gobierno contra la misma partida sin puntos (
 **Pruebas:** `tests/test_sonidos_inauguracion.gd` (familias de `LLEGADA` existen, sonidos registrados y archivos de 0,5 a 4 s).
 
 
+## Una guía para la Carrera (29-dic-2026)
+
+**Origen:** dueño, 29-dic-2026: «esas 68 tambien agregalas» (registro de contenido perdido, entrada 29: ser ministro pasa por semestres, no hay tutorial ni dibujos propios; «el tutorial primero, por barato»). La Carrera partía a los 18 años con seis hojas abiertas y ninguna indicación.
+
+- **Un paso a la vez** (`game/componentes/carrera_guia.gd`): Nora Valdivia, exconcejala y vecina (ficticia), te acompaña en una tarjeta que se queda hasta que haces lo que dice y tiene el botón que lleva a hacerlo: estudiar o trabajar, elegir foco y pasar el semestre, partido, primera candidatura.
+- **Lo que se vive por primera vez** se explica cuando llega: tu primera campaña, tu primer cargo, la oferta del gobierno, cómo se gobierna un ministerio por semestres y que a los 35 ya puedes ir a La Moneda.
+- **No estorba:** el paso sale de tu vida, así que lo que ya hiciste no aparece; con algo que decidir, la guía espera; «Ocultar la guía» la cierra para siempre y «Repetir tutorial» la devuelve. No toca la vida ni el guardado.
+- **Queda pendiente de la entrada 29:** jugar el ministerio semana a semana y los dibujos propios de las escenas. El liceo no lleva guía: tiene su propia explicación.
+
+**Pruebas:** `tests/test_carrera_guia.gd` (nueva).
+
 ## Las ternas de jueces tienen nombre y consecuencias (29-dic-2026)
 
 **Origen:** dueño, 29-dic-2026: «esas 68 tambien agregalas» (registro de contenido perdido, entrada 27). La terna de la Corte de Apelaciones llegaba sin nombres, se olvidaba al firmar y no aparecía entre lo pendiente.
