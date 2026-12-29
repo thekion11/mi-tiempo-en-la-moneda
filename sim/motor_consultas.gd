@@ -94,14 +94,25 @@ func tope() -> float:
 
 
 func nuevo_ministro(cartera: String) -> void:
-	## Cambió quien ocupa esa cartera: empieza sin historia contigo. Si quien se fue estaba dolido, se recuerda (ExPresidente lo cuenta).
+	## Cambió quien ocupa esa cartera: empieza sin historia contigo (ni decisiones ni lealtad). Si quien se fue estaba dolido, se recuerda
+	## (ExPresidente lo cuenta).
 	var _m: MotorTurno = _ref.get_ref()
+	for evt in _m.catalogo_eventos:
+		if evt.has("actor") and String(evt["actor"]["id"]) == cartera:
+			_m.estado.decisiones.erase(String(evt["id"]))
 	var st: Dictionary = _m.estado.extra.get("consultas", {})
 	if not st.has("leal") or not (st["leal"] as Dictionary).has(cartera):
 		return
 	if float(st["leal"][cartera]) <= float(_cfg()["dolido_bajo"]):
 		st["dolidos"] = int(st.get("dolidos", 0)) + 1
 	(st["leal"] as Dictionary).erase(cartera)
+
+
+func relevo(antes: Array, ahora: Array) -> void:
+	## Al nombrar otro gabinete: cada cartera que cambió de manos empieza de cero.
+	for id in antes:
+		if not ahora.has(id) and not _st()["leal"].is_empty():
+			nuevo_ministro((_ref.get_ref() as MotorTurno).gabinete.slot_de(String(id)))
 
 
 func dolidos() -> int:
@@ -166,7 +177,7 @@ func _aplicar(p: Dictionary, id: String) -> Dictionary:
 			_m.fx.sumar_ind(String(ind), float(ef[ind]), motivo)
 	_m.estado.registrar_accion("consulta", {"ministro": p["ministro"], "opcion": id})
 	_racha(st, id, cartera)
-	return {"ok": true, "cartera": cartera, "lealtad": st["leal"][cartera]}
+	return {"ok": true, "cartera": cartera, "lealtad": float(st["leal"].get(cartera, 0.0))}
 
 
 func _racha(st: Dictionary, id: String, cartera: String) -> void:
