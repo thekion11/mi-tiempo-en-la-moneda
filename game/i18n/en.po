@@ -5269,8 +5269,8 @@ msgid "Primero abre un cambio de gabinete y elige qué ministerios cambiar."
 msgstr "First open a cabinet reshuffle and choose which ministries to change."
 
 #: game/componentes/razones.gd:210
-msgid "Está en espera porque el Congreso rechazó esta ley o porque la retiraste: espera unas semanas o reingresa una versión reducida desde «Presentar un proyecto»."
-msgstr "It is on hold because Congress rejected it or because you withdrew it: wait a few weeks or resubmit a reduced version from “Submit a bill”."
+msgid "La rechazó el Congreso o la retiraste: espera unas semanas o reingresa una versión reducida desde «Presentar un proyecto»."
+msgstr "Congress rejected it or you withdrew it: wait a few weeks or bring back a reduced version from “Submit a bill”."
 
 #: game/componentes/razones.gd:211
 msgid "Este proyecto ya volvió una vez en versión reducida: ahora debe esperar."
