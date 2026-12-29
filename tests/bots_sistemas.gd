@@ -72,6 +72,7 @@ static func cartas(motor: MotorTurno, politica: String) -> void:
 	indulto(motor, politica)
 	if politica == "pasivo":
 		return
+	metro(motor)
 	var c := motor.mod.ciudadanos
 	for x in c.abiertas():
 		var id := String(x["id"])
@@ -84,6 +85,23 @@ static func cartas(motor: MotorTurno, politica: String) -> void:
 				c.actuar("opinar", id, ["favor", "contra", "matiz"][int(s * 3.0)])
 			_:
 				c.actuar("elegir" if String(x["t"]) == "ambiguas" else "nombrar", id, str(int(s * 3.0)))
+
+
+static func metro(motor: MotorTurno) -> void:
+	## Atiende sus líneas con pasajeros: si van repletas pasa más seguido con los trenes que tiene, y si no alcanzan, pide más.
+	var mt := motor.mod.metro
+	for ln in motor.estado.lineas_jugador:
+		var id := String(ln["id"])
+		if not mt.funciona(id) or float(mt.estado(id)["oc"]) < 0.95 or mt.espera(id) > 0:
+			continue
+		var s := mt.estado(id)
+		var mejor := int(s["i"])
+		while mejor + 1 < (mt.de_linea(String(ln["id"]))["minutos"] as Array).size() and mt.trenes_para(id, mejor + 1) <= int(s["f"]) and mejor - int(s["i"]) < 2:
+			mejor += 1
+		if mejor != int(s["i"]):
+			mt.decidir("servicio", id, str(mejor * 2 + (1 if bool(s["n"]) else 0)))
+		elif (s["ped"] as Array).is_empty() and motor.estado.ind("fiscal") > reserva + 10.0:
+			mt.decidir("trenes", id, "1")
 
 
 static func indulto(motor: MotorTurno, politica: String) -> void:

@@ -11,7 +11,7 @@
       "nivel": "facil"
     },
     "congreso_fragmentado": {
-      "aprobacion": 37.0,
+      "aprobacion": 36.0,
       "leyes_pct": 41.0,
       "nivel": "normal"
     },
@@ -62,7 +62,7 @@
       "nivel": "facil"
     },
     "gob_allende_1970": {
-      "aprobacion": 37,
+      "aprobacion": 38,
       "nivel": "normal"
     },
     "gob_ambrosio_ohiggins_1788": {
@@ -70,7 +70,7 @@
       "nivel": "normal"
     },
     "gob_apertura_1985": {
-      "aprobacion": 41,
+      "aprobacion": 49,
       "nivel": "normal"
     },
     "gob_aylwin_1990": {
@@ -282,7 +282,7 @@
       "nivel": "facil"
     },
     "gob_presidencia_1994": {
-      "aprobacion": 59,
+      "aprobacion": 62,
       "nivel": "facil"
     },
     "gob_presidencia_2000": {
@@ -298,7 +298,7 @@
       "nivel": "facil"
     },
     "gob_presidencia_2014": {
-      "aprobacion": 65,
+      "aprobacion": 69,
       "nivel": "facil"
     },
     "gob_presidencia_2018": {
@@ -310,7 +310,7 @@
       "nivel": "facil"
     },
     "gob_presidencia_2026": {
-      "aprobacion": 54,
+      "aprobacion": 55,
       "nivel": "facil"
     },
     "gob_prieto_1831": {
@@ -322,8 +322,8 @@
       "nivel": "facil"
     },
     "gob_reformas_1975": {
-      "aprobacion": 45,
-      "nivel": "normal"
+      "aprobacion": 54,
+      "nivel": "facil"
     },
     "gob_republica_socialista_1932": {
       "aprobacion": 54,
