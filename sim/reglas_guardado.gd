@@ -5,7 +5,8 @@ extends RefCounted
 ## nueva no lleva la marca y juega con las de hoy. Para sumar un cambio: subir ValidarGuardado.VERSION y preguntar aquí por esa versión.
 
 const MARCA := "reglas"
-const TRANSPORTE := 22  # 29-dic-2026: el Tribunal Ambiental revisa líneas y dicta su fallo, el tren a Valparaíso abre por tramos, once variantes del Comité suman estaciones, y sus precios y plazos son los de obras reales
+const TRANSPORTE := 22  # 29-dic-2026: el Tribunal Ambiental revisa líneas y dicta su fallo, el tren a Valparaíso abre por tramos y once variantes del Comité suman estaciones
+const COSTOS := 23  # 29-dic-2026: los precios y plazos del Comité son los de obras reales, y el plazo se cumple entero
 
 
 static func rige(e: EstadoSimulacion, version: int) -> bool:
@@ -21,7 +22,7 @@ static func marcar(partido: Dictionary, version: int) -> Dictionary:
 static func catalogo(m: MotorTurno) -> void:
 	## En una partida de antes, las propuestas del Comité con los precios, plazos y textos (`antes`) y las estaciones (`estaciones_antes`) de
 	## entonces, para el panel y para la obra: lo mismo que se ve es lo que se construye. Copia lo que cambia; los datos compartidos no se tocan.
-	if rige(m.estado, TRANSPORTE):
+	if rige(m.estado, COSTOS):
 		return
 	var con_mapa := m.grafo.listo() and not m.grafo.demanda().is_empty()
 	for id in m.catalogo_propuestas:
@@ -38,7 +39,7 @@ static func _de_antes(m: MotorTurno, prop: String, v: Dictionary, con_mapa: bool
 			x[k] = a[k]
 	if a.has("fiscal"):
 		x["efectos"] = v["efectos"].map(func(ef: Dictionary) -> Dictionary: return ef.merged({"delta": a["fiscal"]}, true) if ef["ind"] == "fiscal" else ef)
-	if con_mapa and v.has("estaciones_antes"):
+	if con_mapa and v.has("estaciones_antes") and not rige(m.estado, TRANSPORTE):
 		x["estaciones"] = v["estaciones_antes"]
 		x["trazado"] = m.mod.lineas.trazado_comite(prop, String(v["id"]), v["estaciones_antes"])
 		x.erase("estaciones_antes")

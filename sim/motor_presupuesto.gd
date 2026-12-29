@@ -298,6 +298,7 @@ func amanecer() -> void:
 			if _es_del_sector(String(obra["carta_id"]), String(slot)):
 				var d: int = int(ef["dias_obra_prioridad"]) if prio.has(String(obra["carta_id"])) else int(ef["dias_obra_propia"])
 				obra["dias_avanzados"] = mini(int(obra["dias_totales"]), int(obra["dias_avanzados"]) + d)
+				obra["fase"] = MotorObras.fase_de(obra)  # la etapa que se ve es la de esos días, no la de la semana siguiente
 		for p in e.proyectos_ley:
 			if _es_del_sector(String(p["carta_id"]), String(slot)):
 				var dl: int = int(ef["dias_ley_prioridad"]) if prio.has(String(p["carta_id"])) else int(ef["dias_ley_propia"])

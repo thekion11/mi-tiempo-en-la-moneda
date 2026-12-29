@@ -86,6 +86,6 @@ static func dias_de_obra(e: EstadoSimulacion, variante: Dictionary, parte: float
 	## Días de obra de una variante del Comité. Su plazo es de calendario y se cumple entero aunque la caja no alcance a pagarla completa: la
 	## misma cuenta de las líneas trazadas a mano (LineasLibres.estudiar), porque las obras avanzan `ritmo` días por día.
 	## En una partida empezada antes de ese cambio, la cuenta de entonces: sin el ritmo y solo por la `parte` que alcanza a pagarse.
-	if not ReglasGuardado.rige(e, ReglasGuardado.TRANSPORTE):
+	if not ReglasGuardado.rige(e, ReglasGuardado.COSTOS):
 		return roundi(float(variante["plazo_anios"]) * float(leyes["lineas_libres"]["dias_anio"]) * parte)
 	return roundi(float(variante["plazo_anios"]) * float(leyes["lineas_libres"]["dias_anio"]) * float(leyes["obras"].get("ritmo", 1.0)))
