@@ -159,6 +159,9 @@ func _ficha() -> void:
 	for i in range(6):
 		lista = Coleccion.con_gobierno(lista, {"nombre": "G%d" % i, "tramo": "correcto", "puntaje": 1300 + (i * 7) % 5, "clave": "%d:1" % i}, leyes)
 		lista = Coleccion.con_gobierno(lista, {"nombre": "G%d" % i, "tramo": "correcto", "puntaje": 1300 + (i * 7) % 5, "clave": "%d:1" % i}, leyes)
+	var sin_datos := leyes.duplicate()
+	sin_datos.erase("recuerdo_legado")
+	_check(Coleccion.con_gobierno(lista, {}, sin_datos) == lista and not lista.is_empty(), "terminar una partida con datos de antes no borra lo anotado")
 	var of := RecuerdoLegado.ofrecidos(lista, leyes)
 	_check(of.map(func(x: Dictionary) -> String: return x["nombre"]) == ["G2", "G4", "G1"], "los tres mejores: %s" % str(of))
 

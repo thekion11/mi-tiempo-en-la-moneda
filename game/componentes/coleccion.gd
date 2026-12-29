@@ -117,6 +117,10 @@ static func registrar_partida(motor: MotorTurno) -> Dictionary:
 
 static func con_gobierno(gobiernos: Array, ficha: Dictionary, leyes: Dictionary) -> Array[Dictionary]:
 	## La lista de tus mejores gobiernos con el de `ficha` (RecuerdoLegado.ficha; {} = ninguno). El mismo fin de periodo no entra dos veces.
+	if not leyes.has("recuerdo_legado"):  # una partida empezada antes, con sus datos: no toca lo que ya hay anotado
+		var igual: Array[Dictionary] = []
+		igual.assign(gobiernos.filter(func(g: Variant) -> bool: return g is Dictionary))
+		return igual
 	var lista := gobiernos.filter(func(g: Variant) -> bool: return not (g is Dictionary) or g.get("clave") != ficha.get("clave", ""))
 	if not ficha.is_empty():
 		lista.append(ficha)
