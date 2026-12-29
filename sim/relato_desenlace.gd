@@ -56,10 +56,13 @@ static func conteo(clave: String, n: int) -> String:
 
 
 static func _citar(titulos: Array) -> String:
-	var q: Array = titulos.map(func(t: String) -> String: return "«%s»" % t)
+	## Títulos entre comillas y en lista: «A», «B» y «C»; en inglés traducidos, “A”, “B” and “C” (play-review 29-dic: salía «A» y «B» en español),
+	## y las comillas de adentro pasan a simples: “Clean-up plan for ‘sacrifice zones’”.
+	var en := ingles()
+	var q: Array = titulos.map(func(t: String) -> String: return ("“%s”" % _t(t).replace("“", "‘").replace("”", "’")) if en else "«%s»" % _t(t))  # sin “ ” anidadas
 	if q.size() <= 1:
 		return "".join(q)
-	return ", ".join(q.slice(0, q.size() - 1)) + " y " + String(q[q.size() - 1])
+	return ", ".join(q.slice(0, q.size() - 1)) + (" and " if en else " y ") + String(q[q.size() - 1])
 
 
 static func destacadas(m: MotorTurno, r: Dictionary) -> Array:
@@ -116,14 +119,17 @@ static func valores(m: MotorTurno, r: Dictionary) -> Dictionary:
 	v["rupturas_txt"] = conteo("rupturas", int(r["rupturas"]))
 	v["leyes_titulos"] = _citar(destacadas(m, r))
 	var obras := e.obras_terminadas
-	v["obra"] = String(obras[obras.size() - 1].get("nombre", "")) if not obras.is_empty() else ""
+	v["obra"] = NombreCompuesto.de_obra(obras[obras.size() - 1], e.lineas_jugador) if not obras.is_empty() else ""  # «título · variante»: la variante traducida; el nombre propio de la línea, tal cual
 	v["obras_otras"] = conteo("obras", obras.size() - 1)
 	v["empresa"] = ""
 	var creadas: Dictionary = e.extra.get("empresas_prop", {}).get("creadas", {})
 	if not creadas.is_empty():
 		var sec := String(creadas[creadas.keys()[creadas.size() - 1]])
-		v["empresa"] = String(m.mod.empresas.prop.cfg()["sectores"].get(sec, {}).get("nombre", ""))
-	v["linea"] = String(e.lineas_jugador[e.lineas_jugador.size() - 1].get("nombre", "")) if not e.lineas_jugador.is_empty() else ""
+		v["empresa"] = _t(String(m.mod.empresas.prop.cfg()["sectores"].get(sec, {}).get("nombre", "")))
+	v["linea"] = ""
+	if not e.lineas_jugador.is_empty():  # el nombre que escribió el jugador queda tal cual; el título de la propuesta, traducido
+		var lj: Dictionary = e.lineas_jugador[e.lineas_jugador.size() - 1]
+		v["linea"] = String(lj.get("nombre", "")) if bool(lj.get("nombre_propio", false)) else _t(String(lj.get("nombre", "")))
 	v["traicion"] = _t(_nombre(m, String(r.get("traicion_id", ""))))
 	v["leal"] = _t(_nombre(m, _leal(m, r)))
 	return v

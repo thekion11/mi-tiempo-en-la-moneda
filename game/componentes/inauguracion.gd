@@ -49,7 +49,7 @@ static func _siguiente(capa: Control, p_motor: MotorTurno, lista: Array[Dictiona
 	var resto: Array[String] = []
 	if i == n - 1:
 		for o in lista.slice(n):
-			resto.append(Idioma.t(String(o["nombre"])))
+			resto.append(NombreCompuesto.de_obra(o, p_motor.estado.lineas_jugador))
 	capa.add_child(crear(p_motor, lista[i], i, n, resto, func() -> void: _siguiente(capa, p_motor, lista, i + 1, fin), i == cine))
 
 
@@ -74,12 +74,15 @@ static func detalles(p_motor: MotorTurno, o: Dictionary) -> Array[String]:
 	## Lo que deja la obra, en frases cortas: aprobación, promesa de campaña cumplida y línea de Metro que abre.
 	var res: Array[String] = []
 	var ap := 0.0
+	var regional := false
 	for ef in o.get("efectos_final", []):
 		if String(ef.get("ind", "")) == "aprobacion":
 			ap += float(ef["delta"])
-	if not is_zero_approx(ap):
-		var donde := NombreRegion.de_id(p_motor.regiones.catalogo, String(o["region"]), true)  # sin región elegida reparte en todas: sin «en»
-		res.append(Idioma.t("Aprobación %s en %s") % [Tema.dec_signo(ap), donde] if donde != "" else Idioma.t("Aprobación %s") % Tema.dec_signo(ap))
+			regional = regional or String(ef.get("alcance", "")) == "regional"
+	if not is_zero_approx(ap) and String(o["region"]) == "" and regional:  # 27-dic: sin región, un efecto regional cae en una región que elige la simulación al inaugurar, no en todo el país
+		res.append(Idioma.t("Aprobación %s") % Tema.dec_signo(ap))
+	elif not is_zero_approx(ap):
+		res.append(Idioma.t("Aprobación %s en %s") % [Tema.dec_signo(ap), NombreRegion.de_id(p_motor.regiones.catalogo, String(o["region"]), true)])
 	var cid := String(o.get("carta_id", ""))
 	for pr in p_motor.estado.promesas_campana:
 		if cid != "" and String(pr.get("carta_id", "")) == cid:
@@ -112,18 +115,25 @@ func _ready() -> void:
 		cab += "  ·  %d / %d" % [indice + 1, total]
 	col.add_child(Tema.etiqueta(cab, 11, Tema.ORO, true))
 	var bautizo := TextosCiudadanos.nombre_de_obra(motor, obra)  # el nombre que tú o los vecinos le pusieron al lugar
-	var tit := Tema.etiqueta("«%s»" % bautizo if bautizo != "" else Idioma.t(String(obra.get("nombre", ""))), 24, Tema.TEXTO, true)
+	var tit := Tema.etiqueta("«%s»" % bautizo if bautizo != "" else NombreCompuesto.de_obra(obra, motor.estado.lineas_jugador), 24, Tema.TEXTO, true)
 	tit.name = "TituloInauguracion"
 	col.add_child(tit)
 	if bautizo != "":
-		col.add_child(Tema.etiqueta(Idioma.t(String(obra.get("nombre", ""))), 14, Tema.CREMA))
+		col.add_child(Tema.etiqueta(NombreCompuesto.de_obra(obra, motor.estado.lineas_jugador), 14, Tema.CREMA))
 	var semanas := ceili(float(obra.get("dias_totales", 0)) / maxf(1.0, float(motor.estado.dias_por_turno)))
 	var ret := int(obra.get("retrasos", 0))
-	var region := NombreRegion.de_id(motor.regiones.catalogo, String(obra.get("region", "")), false)
-	var sub := region if bool(obra.get("sin_duracion", false)) else Idioma.t("%s · %s de obra") % [region, Tema.cuantos(semanas + ret, "semana", "semanas")]
+	var sin_region := String(obra.get("region", "")) == ""  # repaso 29-dic: sin región no se nombra un lugar (un efecto regional cae en una sola región)
+	var donde := NombreRegion.de_id(motor.regiones.catalogo, String(obra.get("region", "")), false)
+	var dur := Idioma.t("%s de obra") % Tema.cuantos(semanas + ret, "semana", "semanas")
+	var sub := ""
+	if bool(obra.get("sin_duracion", false)):
+		sub = "" if sin_region else donde
+	else:
+		sub = dur.left(1).to_upper() + dur.substr(1) if sin_region else Idioma.t("%s · %s de obra") % [donde, Tema.cuantos(semanas + ret, "semana", "semanas")]
 	if ret > 0:
 		sub += Idioma.t(" (%s)") % Tema.cuantos(ret, "semana de retraso", "semanas de retraso")
-	col.add_child(Tema.etiqueta(sub, 13, Tema.TEXTO_SUAVE))
+	if sub != "":
+		col.add_child(Tema.etiqueta(sub, 13, Tema.TEXTO_SUAVE))
 	var corto := Tema.etiqueta(FamiliaObra.corto(fid, FamiliaObra.valores(obra, motor)), 14, Tema.CREMA)
 	corto.name = "TextoCorto"
 	corto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
