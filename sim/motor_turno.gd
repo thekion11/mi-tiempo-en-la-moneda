@@ -172,7 +172,7 @@ func cerrar_turno() -> void:  # Pasos 7 y 8: votaciones, obras, crisis y avance 
 		mandato.evaluar_legado()
 		intermedias.avanzar()  # elecciones de mitad de mandato (si la semana que se cierra contiene su fecha)
 		mandato.evaluar_crisis()
-	estado.registrar_accion("cierre_turno", {"aprobacion": snappedf(float(estado.indicadores.get("aprobacion", 0.0)), 0.01), "resumen": resumen.size()}, true)
+	LineasReales.revisar(self); estado.registrar_accion("cierre_turno", {"aprobacion": snappedf(float(estado.indicadores.get("aprobacion", 0.0)), 0.01), "resumen": resumen.size()}, true)
 	estado.registrar_entrada("cerrar", {})
 	cartas.descartar_mano()
 	if not ETAPAS_JUEGO.has(estado.etapa):
@@ -180,7 +180,7 @@ func cerrar_turno() -> void:  # Pasos 7 y 8: votaciones, obras, crisis y avance 
 	estado.turno_actual += 1
 	estado.dia_actual += estado.dias_por_turno
 	mod.previa.tras_cerrar()  # etapa previa: cierre de inscripción y paso a la campaña (§DZ)
-	if estado.etapa == "oposicion" and estado.turno_actual > oposicion.semanas(): mandato.cerrar_oposicion()
+	if estado.etapa == "oposicion" and estado.turno_actual > PreviaCiclos.semanas_oposicion(self): mandato.cerrar_oposicion()  # 27-dic: menos las de la etapa previa corta
 	if estado.etapa == "gobierno" and estado.turno_actual > turnos_mandato():
 		mandato.finalizar("fin_mandato")
 	if estado.eleccion_pendiente(int(_h("semanas_campana"))):
@@ -190,7 +190,7 @@ func cerrar_turno() -> void:  # Pasos 7 y 8: votaciones, obras, crisis y avance 
 func cerrar() -> void: LiberarMotor.liberar(self)  # Libera los ciclos de referencias al terminar con la partida (después el motor ya no se usa; no cambia el estado ni el guardado).
 func motivos_semana() -> Array[Dictionary]: return fx.motivos_semana()  # Cambios de la semana con su causa (solo salida para la UI).
 func resolver_eleccion_presidencial() -> Dictionary: return mandato.resolver_eleccion()  # Vota la elección presidencial (puede dar segunda vuelta).
-func continuar_carrera(con_fecha: bool = true) -> Dictionary: return mandato.continuar_carrera(con_fecha)  # Tras un fin de periodo abre la oposición o la campaña de reelección.
+func continuar_carrera(con_fecha: bool = true, con_previa: bool = true) -> Dictionary: return mandato.continuar_carrera(con_fecha, con_previa)  # Tras un fin de periodo abre la oposición o la campaña de reelección.
 
 
 # ---------------------------------------------------------------- Fachada (la UI y los tests usan estos nombres)

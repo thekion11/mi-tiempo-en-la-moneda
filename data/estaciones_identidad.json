@@ -1,0 +1,106 @@
+{
+ "nota": "Identidad de las estaciones de las líneas que crea el jugador (dueño, 26-dic-2026: «Prepara las cinco», idea 2; docs/DECISIONES.md «Estaciones con identidad»). Los lee sim/estaciones_identidad.gd desde leyes › estaciones_identidad. Cifras FICTICIAS. En cada estación se elige un mural, un comercio y el acceso. «caja»: puntos que cuesta por estación; «ap»: lo que celebra la región el día que abre si TODAS las estaciones de la línea lo tienen (cada una aporta su parte); «atrae»: parte de viajes que suma si lo tienen todas las abiertas, fuera de la hora punta (no llenan los trenes); «ingreso» y «ap_semana»: por semana, si lo tienen todas las abiertas, en una línea de tamaño de referencia (red_metro.json › tamano_referencia). «ya_abierta»: ponerlo cuando la estación ya funciona cuesta más y se celebra menos. Un ascensor por estación viene con la obra (accesibilidad): lo que se elige es tenerlo en cada acceso. «nombre_calle» y «detalle_calle»: en las paradas de tranvía y buses, que están en la vereda.",
+ "fuente": "fuentes.json#ficticio_2026",
+ "reglas": {
+  "activo": true,
+  "texto_motivo": "cómo quedaron tus estaciones",
+  "ya_abierta": {
+   "caja": 1.6,
+   "ap": 0.5
+  }
+ },
+ "partes": {
+  "m": {
+   "nombre": "Mural",
+   "opciones": {
+    "barrio": {
+     "nombre": "El barrio",
+     "detalle": "Las casas de la cuadra, con su gente en las ventanas.",
+     "caja": -0.15,
+     "ap": 1.5
+    },
+    "oficios": {
+     "nombre": "Los oficios",
+     "detalle": "Quienes amasan, cosen, manejan y curan antes de que amanezca.",
+     "caja": -0.15,
+     "ap": 1.5
+    },
+    "cordillera": {
+     "nombre": "La cordillera",
+     "detalle": "La que se ve entera el día después de la lluvia.",
+     "caja": -0.15,
+     "ap": 1.5
+    },
+    "trenes": {
+     "nombre": "Los trenes",
+     "detalle": "Una locomotora a vapor, para quien todavía se acuerda.",
+     "caja": -0.15,
+     "ap": 1.5
+    },
+    "mar": {
+     "nombre": "El mar",
+     "detalle": "Botes de colores a cien kilómetros de la playa.",
+     "caja": -0.15,
+     "ap": 1.5
+    },
+    "volantines": {
+     "nombre": "Los volantines",
+     "detalle": "Un cielo de septiembre que dura todo el año.",
+     "caja": -0.15,
+     "ap": 1.5
+    }
+   }
+  },
+  "c": {
+   "nombre": "Comercio de la estación",
+   "opciones": {
+    "quiosco": {
+     "nombre": "Quiosco",
+     "detalle": "Diarios, agua y pilas. Deja un poco de caja.",
+     "caja": -0.1,
+     "ap": 0.2,
+     "ingreso": 0.006
+    },
+    "cafe": {
+     "nombre": "Café",
+     "detalle": "Cuesta más y también deja más. Huele hasta el andén.",
+     "caja": -0.35,
+     "ap": 0.5,
+     "ingreso": 0.016,
+     "atrae": 0.01
+    },
+    "artesania": {
+     "nombre": "Artesanía local",
+     "detalle": "Puestos para la gente del barrio. Casi no deja caja, pero se quiere.",
+     "caja": -0.15,
+     "ap": 0.8,
+     "ingreso": 0.002,
+     "ap_semana": 0.01
+    },
+    "biblioteca": {
+     "nombre": "Biblioteca",
+     "detalle": "Prestan libros con el carné. No deja caja: deja lectores.",
+     "caja": -0.3,
+     "ap": 1.0,
+     "ap_semana": 0.025,
+     "atrae": 0.01
+    }
+   }
+  },
+  "a": {
+   "nombre": "Acceso",
+   "opciones": {
+    "completo": {
+     "nombre": "Ascensor en cada acceso",
+     "detalle": "Con guías en el piso y avisos en voz alta. Suben quienes antes no podían.",
+     "caja": -0.35,
+     "ap": 1.5,
+     "atrae": 0.06,
+     "nombre_calle": "Andén a nivel y rampas",
+     "detalle_calle": "Se sube sin escalón, con guías en el piso y avisos en voz alta. Suben quienes antes no podían.",
+     "ap_semana": 0.012
+    }
+   }
+  }
+ }
+}

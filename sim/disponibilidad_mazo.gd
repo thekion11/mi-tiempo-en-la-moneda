@@ -22,6 +22,8 @@ var _dopo: bool = false
 var _dturno: int = -1  # semana y días por turno con que se leyó _danio
 var _ddpt: int = -1
 var _danio: int = 0
+var _dv0: int = 0  # días del mandato de la semana en curso (en el gobierno; fuera de él, el día 1): la «vigencia» de las cartas propias
+var _dv1: int = 0
 
 
 func _preparar_disp(_m: MotorTurno, est: EstadoSimulacion) -> void:
@@ -48,6 +50,9 @@ func _preparar_disp(_m: MotorTurno, est: EstadoSimulacion) -> void:
 	if est.turno_actual != _dturno or est.dias_por_turno != _ddpt:
 		_dturno = est.turno_actual
 		_ddpt = est.dias_por_turno
+		var gob := est.etapa == "gobierno"
+		_dv0 = (_dturno - 1) * _ddpt + 1 if gob else 1
+		_dv1 = _dturno * _ddpt if gob else 1
 		var a := _dgab.anio_gobierno()
 		if a != _danio:
 			_danio = a
@@ -68,10 +73,13 @@ func _clase(k: int) -> int:
 
 
 func _rara(r: int) -> bool:
-	## Condiciones de evento, fiscal mínimo y meta de la carta `r` de IndicesCartas.d_marca (se consultan solo si su clase está disponible).
+	## Condiciones de evento, fiscal mínimo, meta y vigencia de la carta `r` de IndicesCartas.d_marca (se consultan solo si su clase está
+	## disponible). Vigencia: la carta propia circula solo en las semanas que tocan sus días del mandato (Epoca: dentro de su fecha).
 	if _dopo:
 		return true
 	var mk := _dx.d_marca[r]
+	if (mk & 8) != 0 and (_dv1 < _dx.d_vlo[r] or _dv0 > _dx.d_vhi[r]):
+		return false
 	if (mk & 1) != 0 and not _dest.eventos_ocurridos.has(_dx.d_ev[r]):
 		return false
 	if (mk & 2) != 0 and float(_dest.indicadores.get("fiscal", 0.0)) < _dx.d_fmin[r]:

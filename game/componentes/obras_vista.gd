@@ -56,6 +56,15 @@ static func inauguradas(motor: MotorTurno) -> Array[Dictionary]:
 	for o in e.obras_terminadas:
 		if ids.has(String(o["id"])):
 			res.append(o)
+	for i in range(e.registro_acciones.size() - 1, -1, -1):  # líneas reales de Metro que abren sin tu carta (LineasReales): ceremonia igual
+		var a: Dictionary = e.registro_acciones[i]
+		if int(a["turno"]) < e.turno_actual - 1:
+			break
+		if int(a["turno"]) == e.turno_actual - 1 and String(a["tipo"]) == "linea_real_abierta" and e.etapa == "gobierno":
+			var d: Dictionary = a["detalle"]
+			res.append({"id": "linea_real_%s" % d["linea"], "nombre": d["nombre"], "region": d.get("region", "metropolitana"), "carta_id": "",
+					"efectos_final": [], "linea_real": d["linea"], "retrasos": 0, "dias_totales": e.dias_por_turno, "dias_avanzados": e.dias_por_turno, "fase": 5,
+					"sin_duracion": true})  # abrió en su fecha sin tu carta: su obra no fue tuya, la ceremonia no dice cuánto duró
 	for o in e.obras_en_curso:
 		if tramos.has(String(o["id"])):
 			var t := (o as Dictionary).duplicate()
@@ -86,9 +95,9 @@ static func linea(motor: MotorTurno) -> String:
 	var s := semana(motor)
 	var partes: Array[String] = []
 	for o in s["inauguradas"]:
-		partes.append(Idioma.t("inauguraste %s") % Idioma.t(String(o["nombre"])))
+		partes.append(Idioma.t("inauguraste %s") % NombreCompuesto.de_obra(o, motor.estado.lineas_jugador))
 	for f in (s["etapas"] as Array).slice(0, 2):
-		partes.append(Idioma.t("%s pasó a %s") % [Idioma.t(String(f["obra"]["nombre"])), Idioma.t(CORTAS[int(f["fase"]) - 1]).to_lower()])
+		partes.append(Idioma.t("%s pasó a %s") % [NombreCompuesto.de_obra(f["obra"], motor.estado.lineas_jugador), Idioma.t(CORTAS[int(f["fase"]) - 1]).to_lower()])
 	var n := (s["avanzaron"] as Array).size()
 	if n > 0:
 		partes.append(Idioma.t("%s avanzaron") % Tema.cuantos(n, "obra", "obras") if n > 1 else Idioma.t("1 obra avanzó"))
@@ -113,6 +122,14 @@ static func ritmo(motor: MotorTurno, obra: Dictionary) -> float:
 	return maxf(1.0, por_semana * (1.0 - clampf(p, 0.0, 0.95)))
 
 
+static func proxima_apertura(motor: MotorTurno, obra: Dictionary) -> Dictionary:
+	## Lo próximo que se inaugura de esa obra, sin contar lo que esté detenida: {semanas, tramo: true si es solo su primer tramo}.
+	var tr: Dictionary = (motor.obras.leyes["obras"] as Dictionary).get("tramos", {})
+	var por_tramo: bool = not obra.has("tramo") and (tr.get("propuestas", []) as Array).has(String(obra.get("propuesta", "")))
+	var meta := float(obra["dias_totales"]) * (float(tr["umbral"]) if por_tramo else 1.0)
+	return {"semanas": maxi(1, ceili((meta - float(obra["dias_avanzados"])) / ritmo(motor, obra))), "tramo": por_tramo}
+
+
 static func prob_semana(motor: MotorTurno, obra: Dictionary) -> float:
 	## Probabilidad de que se retrase esta semana (0 a 1), con la calidad de las constructoras del Estado.
 	var b: Dictionary = motor.obras.bono.call() if motor.obras.bono.is_valid() else {}
@@ -132,9 +149,10 @@ static func estimacion(motor: MotorTurno, obra: Dictionary) -> Dictionary:
 	for i in range(5):
 		var umbral := total * float(i) / 5.0  # la etapa i+1 empieza al pasar este día de obra
 		var faltan := maxi(0, ceili((umbral - hecho) / rit))
+		faltan += int(obra.get("pausa", 0)) if faltan > 0 else 0  # detenida por un imprevisto
 		var est := "hecha" if i + 1 < actual else ("actual" if i + 1 == actual else "futura")
 		etapas.append({"nombre": CORTAS[i], "estado": est, "semanas": faltan, "fecha_iso": Time.get_date_string_from_unix_time(u0 + faltan * 7 * Hitos.DIA) if u0 > 0 else ""})
-	var sem := maxi(1, ceili((total - hecho) / rit))
+	var sem := maxi(1, ceili((total - hecho) / rit)) + int(obra.get("pausa", 0))
 	return {"semanas": sem, "ritmo": rit, "etapas": etapas, "fecha_iso": Time.get_date_string_from_unix_time(u0 + sem * 7 * Hitos.DIA) if u0 > 0 else ""}
 
 
@@ -172,3 +190,13 @@ static func texto_region(est: EstadoSimulacion, region: String) -> String:
 	if n == 0:
 		return ""
 	return (Idioma.t(" · va en %s") if n == 1 else Idioma.t(" · la más avanzada va en %s")) % Tema.pct_frac(mejor)
+
+
+static func aviso_linea_real(motor: MotorTurno, desde: int) -> String:
+	## Tras jugar la carta de una línea real de Metro: cuándo abrirá (la carta ya no abre una obra con barra). "" si no fue esa carta.
+	var reg := motor.estado.registro_acciones
+	for i in range(maxi(0, desde), reg.size()):
+		if String(reg[i]["tipo"]) == "linea_real_impulsada":
+			var d: Dictionary = reg[i]["detalle"]
+			return Idioma.t("%s abrirá el %s.") % [Idioma.t(String(d.get("nombre", d["linea"]))), Hitos.fecha_corta(String(d["apertura"]))]
+	return ""

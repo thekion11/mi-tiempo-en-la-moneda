@@ -16,7 +16,7 @@ static func partes(motor: MotorTurno) -> Array:
 	var total_prom := est.promesas_campana.size()
 	return [
 		[Idioma.t("Aprobación final (%s %%)") % Tema.dec(est.ind("aprobacion")), est.ind("aprobacion") * float(p["peso_aprobacion"])],
-		[Idioma.t("Promesas cumplidas (%d de %d)") % [total_prom - est.promesas_pendientes().size(), total_prom], motor.mandato.fraccion_legado() * float(p["peso_legado"])],
+		[(Idioma.t("Promesas cumplidas (%d de %d)") % [total_prom - est.promesas_pendientes().size(), total_prom]) if total_prom > 0 else Idioma.t("Sin promesas de campaña (legado base)"), motor.mandato.fraccion_legado() * float(p["peso_legado"])],
 		[Idioma.t("Obras terminadas (%d)") % obras, float(mini(obras, tramo)) * float(p["peso_obras"]) + float(maxi(0, obras - tramo)) * float(p.get("peso_obras_extra", p["peso_obras"]))],
 		[Idioma.t("Caja fiscal"), est.ind("fiscal") * float(p["peso_fiscal"])],
 		[Idioma.t("Capital político"), est.ind("capital") * float(p["peso_capital"])],
