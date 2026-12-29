@@ -2745,6 +2745,9 @@ msgstr "Musica"
 msgid "Región Metropolitana"
 msgstr "Metropolitan Region"
 
+msgid "todo el país"
+msgstr "the whole country"
+
 #: game/componentes/nombre_region.gd:9
 msgid "RM"
 msgstr "RM"
@@ -19870,7 +19873,7 @@ msgid "%d a favor de %d necesarios · %d en contra · %d ausentes."
 msgstr "%d in favour of %d needed · %d against · %d absent."
 
 msgid "%d de %d te son favorables. Ante un requerimiento, el Tribunal falla a tu favor %s."
-msgstr "%d of %d lean your way. When a challenge is filed, the Court rules for you %s."
+msgstr "%d of %d are with you. When a challenge is filed, the Court rules for you %s."
 
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -19942,7 +19945,7 @@ msgid "Faltó un voto"
 msgstr "One vote short"
 
 msgid "Favorable"
-msgstr "Leans your way"
+msgstr "With you"
 
 msgid "Ganaste %s."
 msgstr "You gained %s."
@@ -19975,7 +19978,7 @@ msgid "Ni cercano ni del todo independiente"
 msgstr "Neither close nor fully independent"
 
 msgid "No favorable"
-msgstr "Not your way"
+msgstr "Not with you"
 
 msgid "Nombrado por ti: %s"
 msgstr "Appointed by you: %s"
@@ -21638,3 +21641,11 @@ msgstr "Too crowded"
 
 msgid "Después"
 msgstr "Later"
+
+#: game/componentes/inauguracion.gd
+msgid "%s de obra"
+msgstr "%s of construction"
+
+#: game/componentes/obras_lista.gd
+msgid "Fase %d de 5: %s · faltan ~%s"
+msgstr "Phase %d of 5: %s · ~%s to go"

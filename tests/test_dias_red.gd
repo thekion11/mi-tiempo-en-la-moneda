@@ -201,6 +201,7 @@ func _mano(m: MotorTurno, p: PanelDiaRed, id: String) -> void:
 	_check(jugar.disabled, "%s: sin elegir no se juega" % id)
 	jugar.pressed.emit()
 	_check(not m.mod.dias_red.abierto().is_empty(), "%s: jugar sin elegir no decide" % id)
+	_check(p._detalle.text.contains("(%s)" % Tema.dec_signo(m.mod.dias_red.sin_respuesta(), 1)) and m.mod.dias_red.sin_respuesta() < 0.0, "%s: dice lo que pasa si no respondes" % id)
 	var fuente := FileAccess.get_file_as_string("res://game/componentes/arte_salida.gd")
 	for k in range(3):
 		var x := m.mod.dias_red.prever(k)
@@ -210,7 +211,14 @@ func _mano(m: MotorTurno, p: PanelDiaRed, id: String) -> void:
 		var dice := c._boton.accessibility_name
 		var aguanta: bool = float(x["aguanta"]) <= 0.0 or float(x["ocupacion"]) <= float(x["aguanta"])
 		var ap := float(x["ap"] if aguanta else x["ap_mal"])
-		_check(absf(ap) < 0.05 or dice.contains(Idioma.t("Aprob. %s") % Tema.dec_signo(ap, 1)), "%s/%d dice su aprobación (%s)" % [id, k, dice])
+		var f := AyudaRed.fichas(c)
+		_check(absf(ap) < 0.05 or f.get(Idioma.t("Aprob. %s") % Tema.dec_signo(ap, 1), 0) == int(signf(ap)), "%s/%d dice su aprobación, verde o roja (%s)" % [id, k, f])
+		_check(AyudaRed.ficha_caja_mal(c, x, m.estado.ind("fiscal")) == "", "%s/%d dice lo que cuesta (%s, %s)" % [id, k, f, x["caja"]])
+		_check(f.has(Idioma.t("Va muy llena")) == not aguanta, "%s/%d dice si la línea no da abasto (%s)" % [id, k, f])
+		var usa := int(x["reserva"])
+		_check(f.has(Idioma.t("Falta reserva")) == (usa > int(x["libres"])) and f.has(Idioma.t("Usa %d de reserva") % usa) == (usa > 0 and usa <= int(x["libres"])), "%s/%d dice la reserva que pide (%s)" % [id, k, f])
+		_check((c._arte.modulate == Color.WHITE) == bool(x["puede"]), "%s/%d se ve apagada solo si no se puede" % [id, k])
+		_check((motivo.ends_with("_noche") or motivo.begins_with("noche_")) == (id == "concierto_noche"), "%s/%d es de día o de noche" % [id, k])
 		_check(dice.contains(Idioma.t("Riesgo %s") % Tema.pct_frac(float(x["prob_mal"]))) == (float(x["prob_mal"]) > 0.0), "%s/%d dice su riesgo (%s)" % [id, k, dice])
 		_check(dice.contains(Idioma.t("Hoy no se puede")) != bool(x["puede"]), "%s/%d dice si se puede (%s)" % [id, k, dice])
 		c._boton.pressed.emit()
@@ -222,7 +230,7 @@ func _mano(m: MotorTurno, p: PanelDiaRed, id: String) -> void:
 		var x := m.mod.dias_red.prever(k)
 		if String(x["razon"]) == "fiscal_insuficiente":
 			p._elegir(k)
-			_check(jugar.disabled and (p.find_child("CartaOpcion%d" % k, true, false) as CartaMano)._boton.accessibility_name.contains((Idioma.t("Falta caja: %s") % "").strip_edges()), "%s/%d: sin caja lo dice la carta" % [id, k])
+			_check(jugar.disabled and AyudaRed.ficha_caja_mal(p.find_child("CartaOpcion%d" % k, true, false), x, m.estado.ind("fiscal")) == "", "%s/%d: sin caja lo dice la carta" % [id, k])
 	m.estado.indicadores["fiscal"] = 50.0
 	p._elegir(-1)
 
