@@ -146,7 +146,7 @@
     "obra": "Cortaste la cinta de {obra}.",
     "obras_varias": "Cortaste la cinta de {obra} y de {obras_otras} más.",
     "empresa": "Además, dejaste funcionando {empresa}.",
-    "metro": "Tu línea de Metro, «{linea}», quedó en el mapa.",
+    "metro": "Tu línea «{linea}» quedó en el mapa.",
     "obras_epoca": "Terminaste {obras_txt}.",
     "campana": "Recorriste el país con {promesas} promesas bajo el brazo, pero no alcanzaste a cumplir ninguna desde La Moneda."
   },

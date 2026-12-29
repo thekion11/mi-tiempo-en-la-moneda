@@ -89,6 +89,16 @@ func listo() -> bool:
 	return not (_crudo.get("nodos", []) as Array).is_empty()
 
 
+func demanda() -> Dictionary:
+	## Habitantes, destinos y red real por zona (data/geo/demanda_santiago.json), para analizar las líneas libres; {} si los datos no la traen.
+	return _crudo.get("demanda", {})
+
+
+func calles() -> Dictionary:
+	## Red de calles mayores para trazar líneas libres (data/geo/calles_santiago.json); {} si los datos no la traen.
+	return _crudo.get("calles", {})
+
+
 func nodo_cercano(p: Vector2) -> String:
 	## Id del nodo del grafo más cercano a un punto del mapa.
 	var mejor := ""
@@ -280,16 +290,16 @@ func variante_modificada(base: Dictionary, estaciones: Array, ritmo: float, cobe
 			"rios": int(en["rios"]), "base": String(base["id"])}
 
 
-func advertencias(v: Dictionary, prop: Dictionary) -> Array[String]:
-	## Corrector de Realismo del trazado: nunca un "no" seco; propone por tramos o ceder plazo.
+func advertencias(v: Dictionary, prop: Dictionary, traducir := func(x: String) -> String: return x) -> Array[String]:
+	## Corrector de Realismo del trazado: nunca un "no" seco; propone lo que alcanza a pagarse o ceder plazo. `traducir`: cada frase antes de llenarla.
 	var res: Array[String] = []
 	var cap := float(prop["capacidad_musd"])
 	if float(v["costo_musd"]) > cap:
-		res.append("El costo (US$%d M) supera la capacidad fiscal (US$%d M): propongo construirlo por tramos; el primero cubre el %d %%." % [roundi(float(v["costo_musd"])), roundi(cap), roundi(100.0 * cap / float(v["costo_musd"]))])
+		res.append(traducir.call("El costo (US$%d M) supera la capacidad fiscal (US$%d M): propongo una versión que alcance a pagarse, el %d %% de la obra.") % [roundi(float(v["costo_musd"])), roundi(cap), roundi(100.0 * cap / float(v["costo_musd"]))])
 	if int(v.get("expropiaciones", 0)) >= int(params.get("rechazo", {}).get("alto", 200)):
-		res.append("%d expropiaciones casi aseguran judicialización: puedo bajar el riesgo si aceptas ceder plazo o mover una estación." % int(v["expropiaciones"]))
+		res.append(traducir.call("%d expropiaciones casi aseguran judicialización: puedo bajar el riesgo si aceptas ceder plazo o mover una estación.") % int(v["expropiaciones"]))
 	if int(v.get("rios", 0)) > 0:
-		res.append("El trazado cruza el río %d vez(veces): encarece la obra y alarga el plazo." % int(v["rios"]))
+		res.append(traducir.call("El trazado cruza el río %d vez(veces): encarece la obra y alarga el plazo.") % int(v["rios"]))
 	if res.is_empty():
-		res.append("El trazado es viable con la capacidad actual.")
+		res.append(traducir.call("El trazado es viable con la capacidad actual."))
 	return res

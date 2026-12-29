@@ -51,6 +51,7 @@ static func partido_nuevo(partido: Dictionary, leyes: Dictionary) -> Dictionary:
 
 static func crear(datos: Dictionary, semilla: int, partido: Dictionary, compartir_leyes := false) -> MotorTurno:
 	## Crea una partida lista para jugar: motor armado, partido aplicado y primer turno iniciado (`compartir_leyes`: ver armar).
+	datos = DatosAntes.para(datos, partido)  # una partida de antes sigue con los datos de entonces
 	var esc: Variant = EstadoSimulacion.normalizar(partido.get("escenario"))  # normalizado como el partido del guardado: replay idéntico
 	if partido.has("escenario") and (not Escenario.hay(esc) or not Escenario.errores(esc, datos, false).is_empty()):
 		partido = partido.duplicate()
@@ -62,9 +63,11 @@ static func crear(datos: Dictionary, semilla: int, partido: Dictionary, comparti
 	var motor := armar(datos, semilla, compartir_leyes, esc)
 	partido = GeneradorPartido.con_tope_senado(partido, int(motor.catalogo_leyes["hemiciclo"]["total_senadores"]))  # bancada ≤ Senado de la época
 	motor.aplicar_partido_inicial(partido)
+	ReglasGuardado.catalogo(motor)
 	InicioEscenario.aplicar(motor, esc)  # gabinete sugerido y, si el escenario lo pide, semana 1 de gobierno como tras ganar la elección
 	DesafioSemanal.aplicar_choque(motor, partido)  # desafío de la semana: empuje económico guardado en el partido (sin desafío no hace nada)
 	CarreraMoneda.al_crear(motor)  # §R23: si la vida ya pasó por La Moneda, su legado y la reforma vigente (sin partido.previo no hace nada)
+	CarreraHerencia.al_crear(motor)  # puntos de habilidad por tus estudios y tu carrera (sin partido.vida.habilidad no hace nada)
 	ModoHistoria.aplicar_inicio(motor, partido)  # modo historia: empieza gobernando, con la economía y las obras del escenario (sin «historia» no hace nada)
 	motor.iniciar_turno()
 	return motor
@@ -115,6 +118,7 @@ static func _crear_para_reproducir(datos: Dictionary, guardado: Dictionary) -> M
 	if int(guardado["version"]) < ValidarGuardado.VERSION_SEMANA_PARTIDO and partido.has("semana_partido"):
 		partido = partido.duplicate(true)
 		partido.erase("semana_partido")  # migración desde la 17: sin semana del partido, mismo calendario de la etapa previa que antes (§ER)
+	partido = ReglasGuardado.marcar(partido, int(guardado["version"]))  # una partida de antes sigue con las reglas de entonces
 	var motor := crear(datos, int(guardado["semilla"]), partido, true)  # sin copiar las leyes: copiarlas (y liberarlas) costaba ~5 ms por guardado
 	motor.economia.diferir_informe = true  # los informes de las semanas que se reproducen no se muestran: solo el de la última se completa (§EX)
 	return motor

@@ -116,13 +116,13 @@ func _armar() -> void:
 func _armar_linea(padre: Control) -> void:
 	var marco := PanelContainer.new()
 	marco.add_theme_stylebox_override("panel", _sin_margen(Tema.caja(Tema.PANEL, 6, Tema.TINTA, 2), 2.0))
-	_escena = EscenaLinea.crear(_vehiculo(), _vehiculo() == "tren" and _metro().fuera_de_santiago(_id, 1000) == 0, RedVista.color_de(ln))
+	_escena = EscenaLinea.crear(_vehiculo(), motor.mod.imprevistos.por_donde(motor, ln)[0] == "subterranea", RedVista.color_de(ln))
 	_escena.tocada.connect(func(i: int) -> void:
 		_escena.elegir(i)
 		_hablar()
 		if not Disposicion.activa():
 			_baja.ensure_control_visible(_globo))
-	marco.add_child(_escena)
+	marco.add_child(_escena.en_franja())
 	var arriba := MarginContainer.new()
 	arriba.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	arriba.size_flags_vertical = Control.SIZE_SHRINK_BEGIN

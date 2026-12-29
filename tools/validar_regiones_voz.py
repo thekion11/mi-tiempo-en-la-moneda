@@ -46,7 +46,7 @@ def _opciones(ops: dict, textos: dict, ctx: str) -> list:
     return errores
 
 
-def validar(voz: dict, leyes: dict, regiones: list, coalicion: list, elenco: dict, cartas: list) -> None:
+def validar(voz: dict, leyes: dict, regiones: list, coalicion: list, elenco: dict, cartas: list, fuentes: set) -> None:
     """Lanza ValueError con todos los problemas juntos."""
     cfg = leyes["regiones_voz"]
     errores = []
@@ -114,6 +114,8 @@ def validar(voz: dict, leyes: dict, regiones: list, coalicion: list, elenco: dic
         errores += _efectos(c.get("inmediato", []), f"crisis {k}/inmediato")
         if not set(c["regiones"]) <= rids or any(m not in range(1, 13) for m in c["meses"]):
             errores.append(f"crisis {k}: regiones o meses inválidos")
+        if not isinstance(c.get("desde", 0), int) or ("fuente" in c and c["fuente"].removeprefix("fuentes.json#") not in fuentes):
+            errores.append(f"crisis {k}: «desde» no es un año o la fuente no está en fuentes.json")
     for k in ("pedido", "protesta_gob", "protesta_alc", "apoyo"):
         errores += _texto(tx[k]["titulo"].replace("{nombre}", "X" * 18).replace("{lugar}", "X" * 22), f"textos {k}/titulo", 60)
         errores += _texto(tx[k]["descripcion"], f"textos {k}/descripcion")
@@ -142,7 +144,8 @@ def _cargar(n: str):
 def validar_todo() -> None:
     """Carga los archivos y valida (para validate_data.py y el uso suelto)."""
     cartas = _cargar("cartas.json") + _cargar("cartas_curadas.json") + _cargar("cartas_reales.json")
-    validar(_cargar("regiones_voz.json"), _cargar("leyes.json"), _cargar("regiones.json"), _cargar("coalicion.json"), _cargar("elenco_ampliado.json"), cartas)
+    validar(_cargar("regiones_voz.json"), _cargar("leyes.json"), _cargar("regiones.json"), _cargar("coalicion.json"), _cargar("elenco_ampliado.json"), cartas,
+            {f["id"] for f in _cargar("fuentes.json")})
 
 
 if __name__ == "__main__":

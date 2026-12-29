@@ -27,6 +27,9 @@ const PALABRAS_OBRA := [
 	["home", ["vivienda", "barrio", "campamento", "habitacional"]],
 	["bolt", ["energia", "electric", "solar", "hidrogeno", "transmision", "eolic"]],
 ]
+## Vehículo que llega al mapa por familia de obra (FamiliaObra): el mismo criterio que el sonido de llegada de la ceremonia.
+const LLEGADA := {"metro_viaducto": "tren", "metro_subterraneo": "tren", "tranvia": "tren", "tren_rapido": "tren", "tren": "tren",
+	"terminal_buses": "bus", "corredor_buses": "bus", "buses_electricos": "bus"}
 const POR_CATEGORIA := {"transportes": "train", "salud": "salud", "educacion": "escuela", "vivienda": "home", "energia": "bolt"}
 
 static var _patron: RegEx
@@ -111,9 +114,35 @@ static func aplicar(mapa: MapaChile, motor: MotorTurno, iso: String) -> void:
 	Ambiente.fiesta(mapa, motor, Feriados.fiesta_semana(iso))  # feriados en el mapa vivo (#112)
 	if mapa._decor != null:
 		(mapa._decor as MapaDecor).incendios = incendios(motor, iso)
+		(mapa._decor as MapaDecor).barcos = barcos_carga(motor)
+		(mapa._decor as MapaDecor).llegadas = llegadas_transporte(motor)
 
 
 static func pulsar(mapa: MapaChile, region: String) -> void:
 	## La región de un evento regional late unos segundos sobre el mapa (#59).
 	if region != "" and mapa._decor != null:
 		(mapa._decor as MapaDecor).pulsar(region)
+
+
+
+static func barcos_carga(motor: MotorTurno) -> int:
+	## Ítem 61: cuántos barcos cargados zarpan (0 a 3) según cuánto crece la economía sobre lo normal (solo presentación).
+	if motor.economia == null or not motor.economia.tiene("crecimiento"):
+		return 0
+	var sobre := motor.economia.valor("crecimiento") - motor.economia.media("crecimiento")
+	return 0 if motor.economia.valor("crecimiento") <= 0.0 else clampi(1 + int(floor(sobre / 1.0)), 1, 3)
+
+
+static func llegadas_transporte(motor: MotorTurno) -> Array:
+	## Ítem 61: [región, "bus" o "tren"] de las obras terminadas al cerrar la semana anterior cuya familia trae un vehículo (la misma
+	## tabla que el sonido de llegada de la ceremonia): un corredor, terminal o flota de buses trae un bus; un Metro, tranvía o tren, un
+	## tren. Teleférico, ascensor, barcaza, ciclovía, puentes y el resto no traen ninguno.
+	var res: Array = []
+	var vistas: Dictionary = {}
+	for o in ObrasVista.inauguradas(motor):
+		var r := String(o.get("region", ""))
+		var v := String(LLEGADA.get(FamiliaObra.para_mostrar(o, motor), ""))
+		if r != "" and v != "" and not vistas.has(r):
+			vistas[r] = true
+			res.append([r, v])
+	return res

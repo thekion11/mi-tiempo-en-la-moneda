@@ -18,6 +18,24 @@ var incendios: Array = []:  # §FB #132: regiones con un incendio forestal recie
 		if v != incendios:
 			incendios = v
 			queue_redraw()
+## Ítem 61 (29-dic-2026): barcos cargados que zarpan de los puertos cuando crece la economía (0 a 3, CapasMapa.barcos_carga) y un
+## bus o un tren que llega a la región de una obra de transporte terminada la semana anterior (unos segundos al abrir el mapa).
+var barcos: int = 0:
+	set(v):
+		if v != barcos:
+			barcos = v
+			queue_redraw()
+var llegadas: Array = []:
+	set(v):
+		if v != llegadas:
+			llegadas = v
+			_llegada_desde = _t
+			queue_redraw()
+var _llegada_desde: float = 0.0
+var _lote := LoteTrazos.new()  # puertos, barcos y vehículos: una llamada de dibujo por grupo
+const LLEGADA_S := 9.0
+## Salidas de carga: puerto (latitud y longitud, como en PUERTOS) y su carga (cobre, fruta, celulosa).
+const CARGA := [["Antofagasta", -23.650, -70.400, "cobre"], ["San Antonio", -33.593, -71.616, "fruta"], ["Talcahuano", -36.715, -73.115, "celulosa"]]
 var pulso: String = ""  # §FB #59: región de un evento regional recién llegado (late unos segundos)
 var _pulso_desde: float = 0.0
 const PULSO_S := 5.0  # cuánto late la región del evento (presentación)
@@ -51,6 +69,7 @@ func _actualizar_modo() -> void:
 	_animado = nuevo
 	set_process(_animado)
 	if not _animado:
+		_llegada_desde = -LLEGADA_S  # la llegada ya pasó: al volver a animar no se repite
 		_t = 0.0
 		_acum = 0.0
 		queue_redraw()
@@ -87,17 +106,63 @@ func pulsar(id: String) -> void:
 func _barco(c: Vector2) -> void:
 	var y := sin(_t * 1.6 + c.x) * 1.6
 	var o := c + Vector2(0, y)
-	draw_colored_polygon(PackedVector2Array([o + Vector2(-9, 0), o + Vector2(9, 0), o + Vector2(6, 5), o + Vector2(-6, 5)]), Tema.CREMA)
-	draw_colored_polygon(PackedVector2Array([o + Vector2(-1, -1), o + Vector2(-1, -12), o + Vector2(7, -1)]), Tema.ROJO)
-	draw_line(o + Vector2(-1, -1), o + Vector2(-1, -13), Tema.CREMA, 1.2)
-	draw_arc(o + Vector2(0, 7), 8.0, PI * 0.1, PI * 0.9, 8, Color(0.6, 0.85, 1.0, 0.35), 1.2)
+	_lote.cuad(o + Vector2(-9, 0), o + Vector2(9, 0), o + Vector2(6, 5), o + Vector2(-6, 5), Tema.CREMA)
+	_lote.cuad(o + Vector2(-1, -1), o + Vector2(-1, -12), o + Vector2(7, -1), o + Vector2(7, -1), Tema.ROJO)
+	_lote.linea(o + Vector2(-1, -1), o + Vector2(-1, -13), Tema.CREMA, 1.2)
+	_lote.arco(o + Vector2(0, 7), 8.0, PI * 0.1, PI * 0.9, 8, Color(0.6, 0.85, 1.0, 0.35), 1.2)
+
+
+func _carga() -> void:
+	## Barcos que zarpan mar adentro desde los puertos de carga, de a uno por puerto; con «Reducir movimiento», quietos a media salida.
+	for k in range(mini(barcos, CARGA.size())):
+		var c := mapa.punto_geo(float(CARGA[k][1]), float(CARGA[k][2]))
+		if c == Vector2.INF:
+			continue
+		var f := fmod(_t * 0.045 + 0.3 + 0.27 * float(k), 1.0) if _animado else 0.45
+		var a := smoothstep(0.0, 0.08, f) * (1.0 - smoothstep(0.82, 1.0, f))  # aparece al salir y se pierde en el horizonte
+		_carguero(c + Vector2(-16.0 - 70.0 * f, 14.0 + 10.0 * f), String(CARGA[k][3]), a)
+	_lote.soltar(self)  # puertos, velero y barcos de carga en una sola llamada de dibujo
+
+
+func _carguero(c: Vector2, carga: String, a: float) -> void:
+	## Carguero claro (como el velero de Valparaíso, se lee sobre el mar oscuro) con tres contenedores del color de su carga.
+	var o := c + Vector2(0, sin(_t * 1.4 + c.y) * 1.2)
+	var col: Color = {"cobre": Tema.BAJA, "fruta": Tema.SUBE, "celulosa": Tema.ORO}[carga]
+	_lote.cuad(o + Vector2(-15, 0), o + Vector2(14, 0), o + Vector2(10, 7), o + Vector2(-12, 7), Color(Tema.CREMA, a))
+	_lote.linea(o + Vector2(-13, 3.5), o + Vector2(12, 3.5), Color(Tema.ROJO, a), 1.4)  # franja del casco
+	for j in range(3):  # los contenedores: la economía que crece sale por el mar
+		_lote.rect(Rect2(o + Vector2(-11.0 + 6.0 * float(j), -5.5), Vector2(5.2, 5.5)), Color(col if j != 1 else col.darkened(0.25), a))
+	_lote.rect(Rect2(o + Vector2(8, -9), Vector2(4, 9)), Color(Tema.CREMA, a))  # puente de mando
+	_lote.arco(o + Vector2(18, 4), 6.0, PI * 0.6, PI * 1.4, 6, Color(Tema.CELESTE, 0.5 * a), 1.2)  # estela
+
+
+func _bus(c: Vector2, a: float) -> void:
+	## Bus eléctrico que llega a la región: carrocería oro con borde oscuro (se lee sobre cualquier color de región), ventanas y ruedas.
+	var r := Rect2(c + Vector2(-13, -7), Vector2(26, 12))
+	_lote.rect(r.grow(1.2), Color(Tema.TINTA, a))
+	_lote.rect(r, Color(Tema.ORO, a))
+	for j in range(4):
+		_lote.rect(Rect2(c + Vector2(-11.0 + 6.0 * float(j), -5.0), Vector2(4.4, 4.0)), Color(Tema.TINTA.lightened(0.35), a))
+	_lote.disco(c + Vector2(-7, 5.5), 2.6, Color(Tema.TINTA, a))
+	_lote.disco(c + Vector2(7, 5.5), 2.6, Color(Tema.TINTA, a))
+
+
+func _tren(c: Vector2, a: float) -> void:
+	## Tren de dos coches que llega a la región de un Metro, tranvía o tren terminado: mismos colores que el bus.
+	for j in range(2):
+		var r := Rect2(c + Vector2(-17.0 + 18.0 * float(j), -6.0), Vector2(16, 10))
+		_lote.rect(r.grow(1.2), Color(Tema.TINTA, a))
+		_lote.rect(r, Color(Tema.ORO, a))
+		for w in range(2):
+			_lote.rect(Rect2(r.position + Vector2(2.5 + 6.0 * float(w), 2.0), Vector2(4.4, 3.6)), Color(Tema.TINTA.lightened(0.35), a))
+	_lote.linea(c + Vector2(-19, 6.5), c + Vector2(19, 6.5), Color(Tema.TINTA, a), 1.6)  # el riel
 
 
 func _ancla(c: Vector2) -> void:
 	## Puerto: punto crema con anillo oceánico y un ancla mínima (sin texto: los nombres de ciudad ya están en el mapa).
-	draw_circle(c, 4.2, Color(Tema.OCEANO, 0.85))
-	draw_line(c + Vector2(0, -2.6), c + Vector2(0, 2.4), Tema.CREMA, 1.2)
-	draw_arc(c + Vector2(0, 0.6), 2.2, PI * 0.15, PI * 0.85, 6, Tema.CREMA, 1.2)
+	_lote.disco(c, 4.2, Color(Tema.OCEANO, 0.85))
+	_lote.linea(c + Vector2(0, -2.6), c + Vector2(0, 2.4), Tema.CREMA, 1.2)
+	_lote.arco(c + Vector2(0, 0.6), 2.2, PI * 0.15, PI * 0.85, 6, Tema.CREMA, 1.2)
 
 
 func _draw() -> void:
@@ -110,6 +175,7 @@ func _draw() -> void:
 		_ancla(c)
 		if p[0] == "Valparaíso":
 			_barco(c + Vector2(-20.0, 17.0))  # mar adentro, bajo el nombre de la ciudad (no lo tapa)
+	_carga()
 	# Fiestas Patrias: sin banderitas en el mapa («en el juego veo banderitas de chile por el mapa, sacalas», dueño, dic-2026)
 	if fiesta == "navidad":
 		var colores := [Tema.ORO, Tema.ROJO, Tema.CREMA, Color("#4CC38A")]
@@ -125,6 +191,12 @@ func _draw() -> void:
 	for id: String in incendios:  # §FB #132: llama sobre la región, con un leve parpadeo si hay animaciones
 		if mapa.valores.has(id):
 			_llama(mapa.a_pantalla(mapa.centro(id)) + Vector2(-16.0, 10.0), 1.0 + 0.08 * sin(_t * 9.0 + float(id.length())))
+	for par in llegadas:  # [región, "bus" o "tren"]
+		var id := String(par[0])
+		if mapa.valores.has(id) and _animado and _t - _llegada_desde < LLEGADA_S:  # con «Reducir movimiento», no se queda toda la semana
+			var f := clampf((_t - _llegada_desde) / LLEGADA_S, 0.0, 1.0)
+			(_bus if String(par[1]) == "bus" else _tren).call(mapa.a_pantalla(mapa.centro(id)) + Vector2(-26.0 + 44.0 * smoothstep(0.0, 0.7, f), 14.0), 1.0 - smoothstep(0.85, 1.0, f))
+	_lote.soltar(self)
 	if pulso != "" and mapa.valores.has(pulso):  # §FB #59: evento regional
 		var cp := mapa.a_pantalla(mapa.centro(pulso))
 		for k in range(2):
@@ -188,6 +260,8 @@ static func _lugar(m: MapaChile, pc: Vector2, ancho: float) -> Vector2:
 
 static func _tapado(m: MapaChile, pos: Vector2, ancho: float) -> bool:
 	var r := Rect2(pos.x - 1.0, pos.y - 10.0, ancho + 2.0, 13.0)
+	if r.end.y > m.size.y:  # bajo el borde del mapa, sobre las cartas
+		return true
 	for z: Rect2 in m.zonas_rotulos:
 		if z.intersects(r):
 			return true
@@ -223,7 +297,7 @@ static func capa_base(ci: CanvasItem, m: MapaChile, base: Transform2D) -> void:
 	var sitio := sitio_recuadros(m)
 	ci.draw_set_transform_matrix(base)  # tamaño fijo en pantalla: no son geográficos
 	for iid: String in sitio.keys():
-		_recuadro(ci, sitio[iid], islas[iid], Tema.color_aprobacion(float(m.valores.get(String(islas[iid].get("region", "")), 50.0))))
+		_recuadro(ci, sitio[iid], islas[iid], color_region(m, String(islas[iid].get("region", ""))))
 
 
 static var _sitios: Dictionary = {}  # memoria de sitio_recuadros por tamaño y disposición del mapa
@@ -319,8 +393,15 @@ static func _recuadro(ci: CanvasItem, r: Rect2, isla: Dictionary, color: Color) 
 	ci.draw_string(f, Vector2(r.position.x + 6.0, r.end.y - 5.0), Idioma.t(String(isla.get("corto", isla["nombre"]))), HORIZONTAL_ALIGNMENT_CENTER, r.size.x - 12.0, 10, Tema.TEXTO)
 
 
+static func color_region(m: MapaChile, id: String) -> Color:
+	## El color de una región en la capa puesta: el suyo si hay otra capa, o el de su aprobación.
+	return m.colores.get(id, Tema.color_aprobacion(float(m.valores.get(id, 50.0))))
+
+
 static func leyenda(ci: CanvasItem, m: MapaChile) -> void:
 	## Escala de color de la aprobación (abajo a la derecha del mapa), movida aquí desde MapaChile para hacerle sitio.
+	if not m.colores.is_empty():  # otra capa: su leyenda va en el riel
+		return
 	var r := Rect2(m.size.x - 178.0 - m.margen_leyenda, m.size.y - 34.0, 168.0, 26.0)
 	ci.draw_style_box(CajasCompartidas.caja(Color(0.04, 0.13, 0.21, 0.85), 10), r)
 	ci.draw_string(Tema.fuente_texto(500), r.position + Vector2(8, 17), Idioma.t("Aprobación"), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)

@@ -84,7 +84,7 @@ func calcular_puntaje() -> int:
 func obras_periodo() -> int:
 	## Obras terminadas en el periodo actual (sin las de gobiernos anteriores de la carrera).
 	var e := (_ref.get_ref() as MotorTurno).estado
-	return maxi(0, e.obras_terminadas.size() - int(e.extra.get("obras_base", 0)))
+	return maxi(0, e.obras_terminadas.size() - int(e.extra.get("obras_base", 0)) - LineasLibres.obras_menores(e, int(e.extra.get("obras_base", 0))))
 
 
 func fraccion_legado() -> float:
@@ -357,9 +357,7 @@ func resolver_eleccion(fijar: String = "") -> Dictionary:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Vota (1ª vuelta: gana quien supera el umbral; si no, 2ª vuelta tras semanas_balotaje); `fijar` (§R9b, ver EleccionFijada) conserva el de un guardado migrado.
 	var h: Dictionary = _m.catalogo_leyes["hemiciclo"]
-	var umbral := float(h["umbral_victoria_presidencial"]) + float(nivel()["umbral_delta"])
-	if _m.estado.ronda_electoral == 2:  # segunda vuelta: mayoría simple entre dos (revisión 16-dic, C1)
-		umbral = float(h.get("umbral_victoria_balotaje", umbral))
+	var umbral := UmbralEleccion.de_ronda(_m)  # segunda vuelta: más de la mitad (revisión 16-dic, C1)
 	if not _m.estado.eleccion_pendiente(int(h["semanas_campana"])):  # solo se vota cuando la campaña terminó (nada se registra ni cambia)
 		return {"ok": false, "electo": false, "balotaje": false, "ronda": _m.estado.ronda_electoral, "voto_final": 0.0, "umbral": umbral}
 	var ruido := float(_m.catalogo_leyes["campana"]["ruido_eleccion"])
@@ -380,7 +378,7 @@ func resolver_eleccion(fijar: String = "") -> Dictionary:
 		if r_reg > 0.0:
 			voto_final = float(detalle["voto_nacional"])  # con ruido regional el voto es la suma ponderada por población; con 0 sigue el cálculo de siempre (idéntico bit a bit)
 	var ronda := _m.estado.ronda_electoral
-	var electo := voto_final >= umbral
+	var electo := UmbralEleccion.gana(_m, voto_final)
 	detalle["voto_final"] = voto_final
 	detalle["voto_duro_nacional"] = minf(_m.piso.nacional(), voto_final)  # núcleo duro: el piso nacional; el resto del voto es blando
 	detalle["voto_blando_nacional"] = voto_final - float(detalle["voto_duro_nacional"])

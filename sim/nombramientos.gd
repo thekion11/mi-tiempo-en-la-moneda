@@ -66,6 +66,11 @@ func leer() -> Dictionary:
 	return (_ref.get_ref() as MotorTurno).estado.extra.get("nom", _NADA)
 
 
+func ciclo() -> int:
+	## El periodo en curso de la partida (cambia al empezar otro gobierno, la oposición o una campaña).
+	return (_ref.get_ref() as MotorTurno).estado.ciclo
+
+
 func st() -> Dictionary:
 	## Estado, creado al primer uso.
 	var e := (_ref.get_ref() as MotorTurno).estado
@@ -205,12 +210,14 @@ func amanecer() -> void:
 		_vacantes_semana(_m, c, sem)
 	if en_v:
 		SillasTC.semana(_m, self, sg)  # §IN paso 2: renovaciones del Tribunal Constitucional
-	if en_v or not InstitucionesNuevas.pendiente(self).is_empty():
+	if en_v or not InstitucionesNuevas.pendiente(self).is_empty() or InstitucionesNuevas.espera_fallo(self):
 		InstitucionesNuevas.semana(_m, self, sg)  # §IN paso 3: Cortes de Apelaciones, Consejo Fiscal y Libre Competencia
 	var s := leer()
 	if not s.is_empty():
 		NombramientosSenado.semana(_m, self, s, sem)
 		TomaRazon.semana(_m, self, s, sem)  # §IN paso 2: el decreto que devolvió la Contraloría
+		if s.has("nue"):
+			InstitucionesNuevas.fallos(_m, self, sem)
 
 
 func _vacantes_semana(_m: MotorTurno, c: Dictionary, sem: int) -> void:
