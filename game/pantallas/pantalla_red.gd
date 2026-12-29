@@ -352,6 +352,7 @@ static func crear(motor: MotorTurno) -> Control:
 	var aviso := Toast.new()
 	var abrir := func(ln: Dictionary) -> void:
 		capa.add_child(PanelLinea.crear(motor, ln, aviso.mostrar, func() -> void: refrescar[0].call()))
+		aviso.move_to_front()  # lo que confirma se ve sobre la ficha
 	var sc: Container = VBoxContainer.new()  # la lista: en escritorio se desplaza ella; en el teléfono, toda la pantalla
 	if horizontal:
 		sc = ScrollContainer.new()

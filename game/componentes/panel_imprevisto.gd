@@ -80,8 +80,8 @@ func _nota(p: Dictionary) -> String:
 	n.append(Idioma.t("La obra se detiene %s.") % Tema.cuantos(int(p["semanas"]), "semana", "semanas") if int(p["semanas"]) > 0 else Idioma.t("La obra sigue de inmediato."))
 	if _abre(0) <= _quedan() and _abre(int(p["semanas"])) > _quedan():
 		n.append(Idioma.t("Ya no alcanzarías a inaugurarla en tu gobierno."))
-	if float(p["caja"]) <= -0.05:
-		n.append(Idioma.t("Cuesta %s de caja.") % Tema.dec(-float(p["caja"])))
+	if float(p["caja"]) <= -0.005:
+		n.append(Idioma.t("Cuesta %s de caja.") % caja_corta(p))
 	if absf(float(p["ap"])) >= 0.05:
 		n.append(Idioma.t("Aprobación en su región: %s.") % Tema.dec_signo(float(p["ap"]), 1))
 	if float(p["marca"]) > 0.0:
@@ -91,7 +91,7 @@ func _nota(p: Dictionary) -> String:
 		if _abre(int(p["semanas"])) <= _quedan() and _abre(int(p["semanas_mal"])) > _quedan():
 			n.append(Idioma.t("Si sale mal, ya no alcanzarías a inaugurarla."))
 	if String(p["razon"]) == "fiscal_insuficiente":
-		n.append(Idioma.t("No alcanza la caja: tienes %s.") % Tema.dec(motor.estado.ind("fiscal")))
+		n.append(Idioma.t("No alcanza la caja: tienes %s.") % Tema.dec(motor.estado.ind("fiscal"), 2))
 	return " ".join(n)
 
 
@@ -103,8 +103,7 @@ func _fichas(p: Dictionary) -> Array:
 	var f := []
 	var sem := int(p["semanas"])
 	f.append(["+" + Tema.cuantos(sem, "semana", "semanas") if sem > 0 else Idioma.t("Sigue ya"), -1 if sem > 0 else 1])
-	if float(p["caja"]) <= -0.05:
-		f.append([Idioma.t("Caja −%s") % Tema.dec(-float(p["caja"])), -1])
+	f.append_array(_ficha_caja(p))
 	if absf(float(p["ap"])) >= 0.05:
 		f.append([Idioma.t("Aprob. %s") % Tema.dec_signo(float(p["ap"]), 1), int(signf(float(p["ap"])))])
 	if float(p["marca"]) > 0.0:

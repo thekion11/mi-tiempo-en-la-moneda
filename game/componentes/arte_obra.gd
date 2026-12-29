@@ -4,7 +4,7 @@ extends RefCounted
 ## piezas planas que ArteSalida. Solo presentación.
 
 const DE_CASO := {
-	"vasijas": ["vitrina", "pincel", "retro"], "muro": ["muro", "mover", "plano"], "napa": ["bombas", "sello", "tunel"],
+	"vasijas": ["vitrina", "pincel", "retro"], "muro": ["muro", "mover", "foto"], "napa": ["bombas", "sello", "tunel"],
 	"ruido": ["dia", "paneles", "noche"], "casa": ["oferta", "casa", "martillo"], "arboles": ["trasplante", "arbol", "brotes"],
 	"comercio": ["fondo", "media", "letrero"], "viaducto": ["acuerdo", "plaza", "plano"], "matriz": ["aljibe", "lupa", "llave"],
 	"feria": ["feria", "calendario", "mudanza"], "desvio": ["semaforo", "pista", "senal"], "colegio": ["calendario", "ventana", "megafono"],
@@ -75,13 +75,14 @@ static func dibujar(c: Control, t: float, motivo: String, tono: Color, vehiculo:
 			for x in [-18.0, 0.0, 18.0]:
 				c.draw_line(Vector2(m + float(x), y - 16.0), Vector2(m + float(x), y - 7.0), papel, 2.0)
 			EscenaLinea.coche(c, Rect2(m - 14.0, y - 33.0, 28, 17), tono, 0.0, true, true, vehiculo == "bus")
-		"sello":
-			tubo(c, Vector2(m - 14.0, s.y - 24.0), 20.0, tono)
-			for k in range(5):
-				var a := -0.4 + 0.45 * float(k)
-				var p := Vector2(m - 14.0, s.y - 24.0) + Vector2.from_angle(-PI * a) * 27.0
-				c.draw_circle(p, 5.0 + 1.0 * sin(t * 2.0 + float(k)), Color("#D9D4C5"))
-			c.draw_line(Vector2(m + 36.0, 4), Vector2(m + 12.0, s.y - 34.0), gris, 4.0)
+		"sello":  # el túnel detenido y el terreno que se rellena alrededor
+			c.draw_arc(Vector2(m, s.y - 30.0), 30.0, 0, TAU, 32, Color("#D9D4C5"), 9.0)
+			tubo(c, Vector2(m, s.y - 30.0), 20.0, tono)
+			for x in [-6.0, 2.0]:  # en pausa
+				c.draw_rect(Rect2(m + float(x), s.y - 38.0, 5, 16), Tema.ORO)
+			for lado in [-1.0, 1.0]:
+				c.draw_line(Vector2(m + 44.0 * float(lado), 2), Vector2(m + 27.0 * float(lado), s.y - 50.0), gris, 6.0)
+				c.draw_circle(Vector2(m + 27.0 * float(lado), s.y - 47.0 + fposmod(t * 6.0, 8.0)), 3.0, papel)
 		"tunel":
 			tubo(c, Vector2(m, s.y - 32.0), 25.0, tono)
 			for k in range(6):
@@ -112,14 +113,24 @@ static func dibujar(c: Control, t: float, motivo: String, tono: Color, vehiculo:
 			else:
 				for x in [-34.0, 34.0]:
 					arbol(c, Vector2(m + float(x), y), 0.6)
-		"martillo":
-			c.draw_rect(Rect2(m - 26.0, y - 8.0, 40, 8), Color("#7A4B2F"))
-			var a := -0.5 + 0.15 * absf(sin(t * 1.5))
-			c.draw_set_transform(Vector2(m + 26.0, y - 14.0), a)
-			c.draw_rect(Rect2(-46.0, -3.0, 46, 6), Color("#7A4B2F"))
-			c.draw_rect(Rect2(-54.0, -13.0, 16, 26), TIERRA)
-			c.draw_rect(Rect2(-54.0, -9.0, 16, 3), Tema.ORO)
+		"martillo":  # el mazo del tribunal, en alto sobre su base
+			c.draw_rect(Rect2(0, y - 6.0, s.x, 18), Color("#7A4B2F"))
+			c.draw_rect(Rect2(m - 32.0, y - 14.0, 38, 8), Tema.ORO)
+			c.draw_set_transform(Vector2(m + 40.0, y - 14.0), 0.5 + 0.1 * sin(t * 1.5))
+			c.draw_rect(Rect2(-54.0, -3.5, 54, 7), Color("#C4706A"))
+			c.draw_rect(Rect2(-68.0, -15.0, 22, 30), Color("#C2553D"))
+			for yy in [-15.0, 10.0]:
+				c.draw_rect(Rect2(-70.0, float(yy), 26, 5), Tema.ORO)
 			c.draw_set_transform(Vector2.ZERO)
+		"foto":  # se fotografía y se anota antes de sacarlo
+			for k in range(6):
+				c.draw_rect(Rect2(m - 42.0 + 14.0 * float(k % 3) + (6.0 if k > 2 else 0.0), y - 12.0 - 10.0 * float(k / 3), 13, 9), LADRILLO if k % 2 else Color("#C4706A"))
+			c.draw_style_box(CajasCompartidas.caja(oscuro, 4), Rect2(m - 14.0, y - 48.0, 40, 26))
+			c.draw_rect(Rect2(m - 6.0, y - 53.0, 14, 6), oscuro)
+			c.draw_circle(Vector2(m + 6.0, y - 35.0), 9.5, papel)
+			c.draw_circle(Vector2(m + 6.0, y - 35.0), 6.5, AZUL)
+			c.draw_circle(Vector2(m + 21.0, y - 43.0), 2.6, Tema.ORO)
+			ArteSalida.papel(c, Rect2(m + 24.0, y - 20.0, 20, 20))
 		"trasplante":
 			c.draw_rect(Rect2(m - 38.0, y - 14.0, 54, 8), gris)
 			c.draw_rect(Rect2(m + 16.0, y - 26.0, 18, 20), AZUL)
@@ -176,12 +187,15 @@ static func dibujar(c: Control, t: float, motivo: String, tono: Color, vehiculo:
 			c.draw_circle(p, 16.0, Tema.TINTA)
 			c.draw_circle(p, 13.0, Color("#E4EFF0"))
 			c.draw_line(p + Vector2(-12, 0), p + Vector2(12, 3), LADRILLO, 6.0)
-		"llave":
-			c.draw_rect(Rect2(0, y - 16.0, s.x, 12), gris)
-			c.draw_rect(Rect2(m - 7.0, y - 19.0, 14, 18), oscuro)
-			c.draw_line(Vector2(m, y - 20.0), Vector2(m + 24.0, y - 48.0), Tema.ORO, 7.0)
-			c.draw_arc(Vector2(m - 3.0, y - 16.0), 10.0, -PI * 0.95, PI * 0.25, 14, Tema.ORO, 5.0)
-			gota(c, Vector2(m - 22.0, y - 2.0 + fposmod(t * 8.0, 8.0)), 4.0, AZUL)
+		"llave":  # la cañería rota y la llave inglesa sobre la tuerca
+			c.draw_rect(Rect2(0, y - 20.0, s.x, 14), AZUL)
+			c.draw_rect(Rect2(0, y - 20.0, s.x, 4), Color("#7FB4D0"))
+			c.draw_rect(Rect2(m - 14.0, y - 24.0, 20, 22), gris)
+			c.draw_line(Vector2(m + 2.0, y - 22.0), Vector2(m + 30.0, y - 50.0), Tema.ORO, 8.0)
+			c.draw_arc(Vector2(m - 4.0, y - 13.0), 13.0, -PI * 0.75, PI * 0.25, 16, Tema.ORO, 7.0)
+			c.draw_circle(Vector2(m + 31.0, y - 51.0), 6.0, Tema.ORO)
+			for k in range(3):
+				gota(c, Vector2(m - 34.0 + 8.0 * float(k), y - 26.0 - fposmod(t * 14.0 + 6.0 * float(k), 18.0)), 2.8, AZUL)
 		"feria", "mudanza":
 			for k in range(3 if motivo == "feria" else 2):
 				var x := m - 40.0 + 28.0 * float(k)

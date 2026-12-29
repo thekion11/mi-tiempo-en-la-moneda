@@ -61,6 +61,8 @@ static func crear(id: String, titulo: String, p_dibujo: Callable, alto_dibujo: f
 		c._boton.add_theme_stylebox_override(e, StyleBoxEmpty.new())
 	c._boton.add_theme_stylebox_override("focus", Tema.foco())
 	c._boton.pressed.connect(func() -> void: c.tocada.emit())
+	c.mouse_filter = Control.MOUSE_FILTER_PASS  # deslizar el dedo sobre la carta mueve la hoja
+	c._boton.mouse_filter = Control.MOUSE_FILTER_PASS
 	c.resized.connect(c._caber)
 	c.add_child(c._boton)
 	return c
@@ -91,6 +93,8 @@ func poner(fichas: Array, p_elegida: bool, apagada: bool = false) -> void:
 		dice.append(String(f[0]))
 	if elegida:
 		dice.append(Idioma.t("Elegida"))
+	if apagada:
+		dice.append(Idioma.t("Hoy no se puede"))
 	_boton.accessibility_name = ". ".join(PackedStringArray(dice))
 	_arte.modulate = Color(0.6, 0.6, 0.6) if apagada else Color.WHITE
 	_titulo.modulate.a = 0.75 if apagada else 1.0
