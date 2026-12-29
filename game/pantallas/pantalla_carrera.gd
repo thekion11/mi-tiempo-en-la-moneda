@@ -357,6 +357,8 @@ func _al_pie() -> void:
 		vida = CarreraVida.crear(datos["carrera_vida"], datos["coalicion"], semilla, o, datos.get("carrera_liceo", {}))
 		if desde == "liceo":
 			CarreraLiceo.elegir_tipo(vida, tipo_liceo)
+		if _nombre.has_meta("_elegida"):
+			CaraJugador.guardar(String(vida.inicio["nombre"]), _nombre.get_meta("_elegida"))
 		for n in [_nombre, _region]:
 			if n.get_parent() != null:
 				n.get_parent().remove_child(n)
