@@ -4,7 +4,7 @@
   "algoritmos": "2166136261/16777619 (FNV-1a; 16777619 también en motor_mazo.gd, el sorteo sin caja con los bytes ya convertidos), -2147483648/2147483647 (enteros extremos de 32 bits: año sin tope en la disponibilidad precalculada de IndicesCartas), 365.0 y 86400 (días y segundos), 32/127 (caracteres de control), 40 (pruebas por carta real que se necesitan), 64 (largo de un SHA-256), 26/30 (largo máximo de nombres de estación y línea), 64 << 20 (tope de 64 MB del tamaño declarado en la cabecera de la instantánea, contra cabeceras dañadas); 15 y 16 (desplazamientos de bits de la mezcla entera de los sorteos de los arcos de personajes, arcos_personajes.gd, y de Huella.mezcla32); 1023 y 10 (tres errores de 10 bits por cada hash de 32 bits de las encuestadoras, encuestadoras.gd); 16 (tope de la caché de titulares derivados, motor_prensa.gd)",
   "valores_por_defecto": "estado_simulacion.gd: indicadores, semilla, duración y movimientos que existen antes de cargar el partido y data/leyes.json (se reemplazan al configurar); grafo_trazado.gd: valores por defecto de parámetros que el JSON siempre trae",
   "constantes_de_forma": "50.0: punto neutro de una escala 0-100 (satisfacción de un aliado, indicadores, aprobación del rival); 5.0 en motor_obras.gd: las 5 fases de una obra; 155 y 50 en motor_legal.gd: tamaño de las cámaras si el dato falta (data/leyes.json siempre lo trae); 1.0e6 y 1000.0: unidades (millones, miles)",
-  "version_guardado": "22 en validar_guardado.gd y reglas_guardado.gd: marca «reglas» del partido (una partida de antes sigue con sus reglas); 21 en validar_guardado.gd: unión de r14 y main (dos ramas subieron a 20 a la vez); 20: entrada listas (R12) o escenario del editor (§FD); 19: entrada reingresar, §EW; 18: semana del partido y cargos, §ER; 17: carta exterior sobre un país, §EE; 16: remoción de cargos, §EG; 15: partido estructurado; 14: pactos electorales; 13: primera versión con etapa previa (no es balance)",
+  "version_guardado": "23 en validar_guardado.gd y reglas_guardado.gd: los acuerdos que se suspenden no llegan a una partida de antes; 22 en validar_guardado.gd y reglas_guardado.gd: marca «reglas» del partido (una partida de antes sigue con sus reglas); 21 en validar_guardado.gd: unión de r14 y main (dos ramas subieron a 20 a la vez); 20: entrada listas (R12) o escenario del editor (§FD); 19: entrada reingresar, §EW; 18: semana del partido y cargos, §ER; 17: carta exterior sobre un país, §EE; 16: remoción de cargos, §EG; 15: partido estructurado; 14: pactos electorales; 13: primera versión con etapa previa (no es balance)",
   "oposicion": "-1000 en motor_oposicion.gd: «nunca» para la semana de la última mesa (no es balance)",
   "fb_12dic": "§FB: 1000.0 en motor_mazo.gd (sorteo determinista por carta en milésimas, como el ruido de encuestas) y 1 << 30 en empresas_propiedad.gd («sin límite» de empresas creadas); no son balance",
   "entrevistas_gabinete": "entrevistas_gabinete.gd: 50.0 (valor medio 0..100 de una ficha que aún no existe, solo de respaldo; la ficha real sale de FichasPersonajes) y 80 (largo máximo del rasgo de un ministro en data/ministros.json, como en tools/validar_textos.py)",
@@ -397,13 +397,15 @@
    "20",
    "21",
    "40",
-   "22"
+   "22",
+   "23"
   ],
   "voto_regional.gd": [
    "10001"
   ],
   "reglas_guardado.gd": [
-   "22"
+   "22",
+   "23"
   ]
  }
 }
