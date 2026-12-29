@@ -124,17 +124,31 @@ func _correr() -> void:
 		_check(not (l is EtiquetaCallada and (l as EtiquetaCallada).callada), "al terminar, el lector recibe todo (%s)" % l.text)
 	c.queue_free()
 	await _cuadros(2)
+	# con cualquier letra, la hoja no salta al aparecer el margen
+	Ajustes.votos_juntos = false
+	for letra: float in [1.0, 1.5]:
+		Ajustes.escala_prueba = letra
+		c = _abrir({})
+		await create_timer(0.4).timeout
+		var antes_y: float = (_hemis(c)[0] as Control).global_position.y
+		await create_timer(1.6).timeout
+		_check(_textos(c).contains("de margen") and absf((_hemis(c)[0] as Control).global_position.y - antes_y) < 0.6, "letra x%.1f: el margen no mueve la hoja (%.1f)" % [letra, (_hemis(c)[0] as Control).global_position.y - antes_y])
+		c.queue_free()
+		await _cuadros(2)
+	Ajustes.escala_prueba = 0.0
 	# de a una página tampoco se adelanta nada
 	Ajustes.votos_juntos = false
 	c = _abrir({"camara": 60, "contra_camara": 83})
 	await create_timer(0.4).timeout
 	t = _textos(c)
 	_check(not t.contains("faltaron"), "de a una, el margen espera a la cuenta")
+	var y0: float = (_hemis(c)[0] as Control).global_position.y
 	for l: Label in c.find_children("*", "Label", true, false):
 		if l.text.contains("El proyecto cae") or l.text == "RECHAZADA" or l.text.contains("En contra 83"):
 			_check(l is EtiquetaCallada and (l as EtiquetaCallada).callada, "ni «%s» llega al lector" % l.text)
 	await create_timer(3.0).timeout
 	_check(_textos(c).contains("faltaron 18"), "y al terminar lo dice")
+	_check(absf((_hemis(c)[0] as Control).global_position.y - y0) < 0.6, "sin que la hoja salte (%.1f)" % ((_hemis(c)[0] as Control).global_position.y - y0))
 	c.queue_free()
 	await _cuadros(2)
 	Ajustes.votos_juntos = true

@@ -17730,6 +17730,12 @@ msgstr "Scenario parties. Tap one to see what it offers and what it asks."
 msgid "Partidos ficticios, con cifras ilustrativas. Toca uno para ver qué ofrece y qué pide."
 msgstr "Fictional parties, with illustrative figures. Tap one to see what it offers and what it asks."
 
+msgid "Mapa del Chile que dejaste"
+msgstr "Map of the Chile you left"
+
+msgid "Votación: %d acusan, %d se abstienen y %d están con el gobierno, de %d"
+msgstr "Vote: %d for impeachment, %d abstaining and %d with the government, out of %d"
+
 msgid "Votación: %d a favor, %d abstención y %d en contra, de %d"
 msgstr "Vote: %d in favor, %d abstention and %d against, out of %d"
 

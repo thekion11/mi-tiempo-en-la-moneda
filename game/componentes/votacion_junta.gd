@@ -37,7 +37,7 @@ static func pagina(col: VBoxContainer, camaras: Array, voto: Dictionary, nombres
 		lado.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		fila.add_child(lado)
 		if sigue:
-			demora = _camara(lado, camara, voto, nombres, int(oficialismo.get(camara, 0)), demora)
+			demora = _camara(lado, camara, voto, int(oficialismo.get(camara, 0)), demora)
 			sigue = int(voto[camara]) >= int(voto["min_" + camara])
 		else:
 			_no_llego(lado, camara, nombres, demora)
@@ -46,7 +46,7 @@ static func pagina(col: VBoxContainer, camaras: Array, voto: Dictionary, nombres
 	return demora
 
 
-static func _camara(lado: VBoxContainer, camara: String, voto: Dictionary, nombres: Dictionary, oficialismo: int, demora: float) -> float:
+static func _camara(lado: VBoxContainer, camara: String, voto: Dictionary, oficialismo: int, demora: float) -> float:
 	var total := int(voto["total_" + camara])
 	var favor := int(voto[camara])
 	var abst := int(voto["abst_" + camara])
@@ -115,8 +115,17 @@ static func al_final(l: Label, texto: String, color: Color, demora: float) -> vo
 		l.add_theme_color_override("font_color", color)
 	if demora <= 0.0:
 		poner.call()
-	else:
-		l.create_tween().tween_callback(poner).set_delay(demora)
+		return
+	var reservar := func() -> void:  # el texto final puede ocupar un renglón más: su alto se aparta desde ya y la hoja no salta
+		var f := l.get_theme_font("font")
+		var tam := l.get_theme_font_size("font_size")
+		var renglon := f.get_multiline_string_size("A", HORIZONTAL_ALIGNMENT_LEFT, -1, tam).y
+		var n := roundi(f.get_multiline_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, l.size.x, tam).y / renglon)
+		var alto := float(n) * l.get_line_height() + float(n - 1) * l.get_theme_constant("line_spacing")
+		if l.size.x > 1.0 and not is_equal_approx(l.custom_minimum_size.y, alto):
+			l.custom_minimum_size.y = alto
+	l.resized.connect(reservar)
+	l.create_tween().tween_callback(poner).set_delay(demora)
 
 
 static func callar(h: Hemiciclo, demora: float) -> void:

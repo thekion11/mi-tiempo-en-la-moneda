@@ -27,4 +27,4 @@ static func callar_todas(raiz: Node, demora: float) -> void:
 
 func _notification(que: int) -> void:
 	if que == NOTIFICATION_ACCESSIBILITY_UPDATE:
-		AccessibilityServer.update_set_flag(get_accessibility_element(), AccessibilityServer.FLAG_HIDDEN, callada)
+		AccessibilityServer.update_set_flag(get_accessibility_element(), AccessibilityServer.FLAG_HIDDEN, callada or not visible)
