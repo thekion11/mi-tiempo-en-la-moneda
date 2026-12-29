@@ -20920,6 +20920,63 @@ msgstr "Transition with support"
 msgid "Termina el gobierno de Aylwin (1990-1994) con al menos 50 puntos de aprobación."
 msgstr "Finish Aylwin's government (1990-1994) with at least 50 approval points."
 
+msgid "MI RED DE TRANSPORTE"
+msgstr "MY TRANSPORT NETWORK"
+
+msgid "Santiago, %s"
+msgstr "Santiago, %s"
+
+msgid "línea"
+msgstr "line"
+
+msgid "líneas"
+msgstr "lines"
+
+msgid "estaciones"
+msgstr "stations"
+
+msgid "km en Santiago"
+msgstr "km in Santiago"
+
+msgid "completas"
+msgstr "complete"
+
+msgid "Ver cómo creció"
+msgstr "See how it grew"
+
+msgid "Hoy, %s"
+msgstr "Today, %s"
+
+msgid "Momento de la red"
+msgstr "Moment of the network"
+
+msgid "Trenes de EFE  ›"
+msgstr "EFE trains  ›"
+
+msgid "abierto el primer tramo"
+msgstr "first section open"
+
+msgid "%s: proyecto aprobado"
+msgstr "%s: project approved"
+
+msgid "%s: abre el primer tramo"
+msgstr "%s: first section opens"
+
+msgid "%s: obra completa"
+msgstr "%s: works complete"
+
+msgid "Abre la Línea %s"
+msgstr "Line %s opens"
+
+msgid "Mis Años en La Moneda · red ficticia de una partida, trazos esquemáticos"
+msgstr "Mis Años en La Moneda · fictional network from a game, schematic drawing"
+
+msgid "mapa base © colaboradores de OpenStreetMap"
+msgstr "base map © OpenStreetMap contributors"
+
+msgid "GRAN SANTIAGO"
+msgstr "GREATER SANTIAGO"
+
 msgid "encargo propio"
 msgstr "own errand"
 
@@ -20968,6 +21025,99 @@ msgstr "municipality"
 msgid "municipios"
 msgstr "municipalities"
 
+msgid "Suroriente"
+msgstr "Suroriente"
+
+msgid "Surponiente"
+msgstr "Surponiente"
+
+msgid "Norponiente"
+msgstr "Norponiente"
+
+msgid "Nororiente"
+msgstr "Nororiente"
+
+msgid "estaciones abiertas"
+msgstr "open stations"
+
+msgid "Todavía no creabas ninguna línea."
+msgstr "You had not created any line yet."
+
+msgid "estación abierta"
+msgstr "open station"
+
+msgid "Tus líneas"
+msgstr "Your lines"
+
+msgid "Tus líneas  ›"
+msgstr "Your lines  ›"
+
+msgid "Ver tus líneas y cómo crecieron"
+msgstr "See your lines and how they grew"
+
+msgid "línea en obras"
+msgstr "line under construction"
+
+msgid "líneas en obras"
+msgstr "lines under construction"
+
+msgid "estación en obras"
+msgstr "station under construction"
+
+msgid "estaciones en obras"
+msgstr "stations under construction"
+
+msgid "línea funcionando"
+msgstr "line running"
+
+msgid "líneas funcionando"
+msgstr "lines running"
+
+msgid "km"
+msgstr "km"
+
+msgid "parte de una línea"
+msgstr "part of one line"
+
+msgid "parte de %d líneas"
+msgstr "part of %d lines"
+
+msgid "%s y parte de otra"
+msgstr "%s and part of another"
+
+msgid "%s y parte de otras %d"
+msgstr "%s and part of %d more"
+
+msgid "Falta abrir: %s, %s y %s km."
+msgstr "Yet to open: %s, %s and %s km."
+
+msgid "en servicio"
+msgstr "in service"
+
+msgid "en obras o proyecto"
+msgstr "under construction or planned"
+
+msgid "combinación"
+msgstr "transfer"
+
+msgid "En esta época se dibujan solo las líneas que creaste."
+msgstr "In this era only the lines you created are drawn."
+
+msgid "Antes de tu primera línea"
+msgstr "Before your first line"
+
+msgid "en obras desde %s"
+msgstr "under construction since %s"
+
+msgid "primer tramo abierto desde %s"
+msgstr "first section open since %s"
+
+msgid "completa desde %s"
+msgstr "complete since %s"
+
+msgid "Se ve el tramo en Santiago; la vía sigue hasta Valparaíso"
+msgstr "Only the Santiago section is shown; the track goes on to Valparaíso"
+
 msgid "adelantada a %s"
 msgstr "brought forward to %s"
 
@@ -20976,3 +21126,6 @@ msgstr "%s will open on %s."
 
 msgid "%s · abre el %s"
 msgstr "%s · opens on %s"
+
+msgid "con su primer tramo abierto"
+msgstr "first section open"
