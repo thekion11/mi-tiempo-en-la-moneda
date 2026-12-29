@@ -150,7 +150,7 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 	_tren = RecorridoVehiculo.armar(_trazado_nodo, tipo, color, grosor_final * _escala_tren, _material, ANCHO_NUEVA * grosor_final * ANCHO_TREN)
 	var l := maxf(_largos[-1], 0.001)
 	_paradas = RecorridoMarcha.paradas(_estaciones_nuevas.map(func(e: Dictionary) -> float: return e["s"]), RecorridoVehiculo.largo_coche(tipo) / l, 1.3 / l, _tren.size(),
-			_estaciones_nuevas.map(func(e: Dictionary) -> float: return maxf(1.3, float(e["rotulo"]["radio"]) + 0.3) / l))  # una combinación con aro grande, más atrás
+			_estaciones_nuevas.map(func(e: Dictionary) -> float: return maxf(1.6, float(e["rotulo"]["radio"]) + 0.5) / l))  # una combinación con aro grande, más atrás
 	if _duracion <= 0.0:
 		_duracion = RecorridoMarcha.duracion(_paradas.size() - 1)
 	obstaculos.clear()
@@ -365,7 +365,7 @@ func ir_a(t: float) -> void:
 		(r["nodo"] as Node3D).visible = punta + 0.001 >= float(r["s"]) and punta > 0.0
 	for e in _estaciones_nuevas:
 		var llego := punta > 0.0 and punta + 0.002 >= float(e["s"])
-		var crece := 1.0 if punta >= 1.0 else smoothstep(0.0, 1.0, (punta + 0.002 - float(e["s"])) / 0.012)  # crece al llegar; la del final, entera
+		var crece := 1.0 if punta >= 1.0 else smoothstep(0.0, 1.0, (punta + 0.002 - float(e["s"])) / 0.03)  # crece al llegar, sin golpe; la del final, entera
 		var i: int = e["i"]
 		var mm: MultiMesh = e["mm"]
 		var tr := mm.get_instance_transform(i)

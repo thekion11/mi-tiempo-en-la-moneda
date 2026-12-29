@@ -81,7 +81,7 @@ func poner(capa: RecorridoCapa, f: Font, r: Dictionary, zona: Rect2, guias: Arra
 			if visto and i != previo and rc.get_center().distance_to(_antes_centro.get(texto, rc.get_center())) >= CERCA:
 				continue
 			if rc.grow(12.0).has_point(p) and capa._libre(rc.grow(3.0)) and not cruza(rc.grow(2.0), guias):  # siempre sobre su línea
-				var pisa := float(capa._sobre_linea(rc)) + (1000.0 if k >= 3 else float(k) * 0.5)
+				var pisa := -1.0 if visto and i == previo else float(capa._sobre_linea(rc)) + (1000.0 if k >= 3 else float(k) * 0.5)  # si cabe donde estaba, ahí
 				if pisa < menos:
 					menos = pisa
 					mejor = i
@@ -89,7 +89,7 @@ func poner(capa: RecorridoCapa, f: Font, r: Dictionary, zona: Rect2, guias: Arra
 					mejor_corre = k
 				break
 	if mejor >= 0:
-		var alfa := minf(1.0, (float(_antes_alfa.get(texto, 0.0)) if mejor == previo else 0.0) + _seg / APARECE)
+		var alfa := minf(1.0, (float(_antes_alfa.get(texto, 0.0)) if visto else 0.0) + _seg / APARECE)  # al deslizarse no se apaga
 		_cand[texto] = mejor
 		_corre[texto] = mejor_corre
 		_centro[texto] = mejor_rc.get_center()
