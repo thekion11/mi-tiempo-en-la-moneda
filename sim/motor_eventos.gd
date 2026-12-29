@@ -139,18 +139,18 @@ func nativo() -> Object:
 
 
 func _cumple_requisitos(evt: Dictionary) -> bool:
-	## Memoria de las decisiones: un evento puede exigir haber elegido cierta opción antes (`requiere.decision`) o una relación mínima/máxima con un actor.
+	## Memoria de las decisiones: un evento puede exigir haber elegido cierta opción antes (`requiere.decision`), una relación mínima/máxima
+	## con un actor o un rasgo de tu personaje (`requiere.rasgo`: sin él no es candidato y el sorteo no cambia).
 	var rq: Variant = evt.get("requiere", null)
 	if rq == null: return true
+	if rq.has("rasgo") and not (_ref.get_ref() as MotorTurno).estado.partido.get("personaje", _NADA).get("rasgos", []).has(rq["rasgo"]): return false
 	if rq.has("decision") and int((_ref.get_ref() as MotorTurno).estado.decisiones.get(String(rq["decision"]["evento"]), -1)) != int(rq["decision"]["idx"]):
 		return false
 	if rq.has("sin_sede_jugador") and (_ref.get_ref() as MotorTurno).mod.sede.bloquea_ministro(): return false  # el ministro no pide su candidatura si el jugador ya postuló
 	if rq.has("relacion"):
 		var rel := relacion_actor(String(rq["relacion"]["actor"]))
-		if rq["relacion"].has("max") and rel > float(rq["relacion"]["max"]):
-			return false
-		if rq["relacion"].has("min") and rel < float(rq["relacion"]["min"]):
-			return false
+		if rq["relacion"].has("max") and rel > float(rq["relacion"]["max"]): return false
+		if rq["relacion"].has("min") and rel < float(rq["relacion"]["min"]): return false
 	return true
 
 

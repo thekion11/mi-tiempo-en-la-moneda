@@ -31,7 +31,7 @@ const PLANTILLAS: Array[String] = [
 	# elecciones en los países vecinos (sim/elecciones_vecinas.gd)
 	"%s: gana un gobierno %s a Chile", "Tras %s, la relación con %s %s %d puntos. %s",
 	# trazado propio de una línea (sim/grafo_trazado.gd)
-	"El costo (US$%d M) supera la capacidad fiscal (US$%d M): propongo construirlo por tramos; el primero cubre el %d %%.",
+	"El costo (US$%d M) supera la capacidad fiscal (US$%d M): propongo una versión que alcance a pagarse, el %d %% de la obra.",
 	"%d expropiaciones casi aseguran judicialización: puedo bajar el riesgo si aceptas ceder plazo o mover una estación.",
 	"El trazado cruza el río %d vez(veces): encarece la obra y alarga el plazo.",
 	# ficha de un personaje, alcaldes y la consola de trucos (sim/lineas_personajes.gd, fichas_personajes.gd, motor_trucos.gd)

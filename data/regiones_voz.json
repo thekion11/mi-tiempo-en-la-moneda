@@ -2246,6 +2246,66 @@
      "fondo": "Fondo de reconstrucción regional",
      "minimo": "Ayuda mínima por ahora"
     }
+   },
+   {
+    "clave": "marea_roja",
+    "titulo": "Marea roja en {lugar}",
+    "descripcion": "Una toxina obligó a cerrar la recolección de mariscos y cientos de caletas quedaron sin ingresos. {nombre} pide ayuda hoy y respuestas sobre qué pasó en el mar.",
+    "opciones": {
+     "bono": "Bono para quienes viven del mar",
+     "ciencia": "Comisión científica independiente",
+     "reabrir": "Reabrir por zonas, con más análisis"
+    }
+   },
+   {
+    "clave": "cierre_aceria",
+    "titulo": "Se apaga la acería de {lugar}",
+    "descripcion": "La planta no logra competir con el acero importado y apaga los hornos. Miles de empleos, propios y de proveedores, quedan en el aire; {nombre} exige un plan.",
+    "opciones": {
+     "arancel": "Subir el arancel al acero importado",
+     "reconversion": "Reconversión y nuevas inversiones",
+     "empresa": "Que la empresa resuelva el cierre"
+    }
+   },
+   {
+    "clave": "frontera_norte",
+    "titulo": "Familias varadas en la frontera de {lugar}",
+    "descripcion": "Cientos de personas quieren salir del país por Chacalluta y al otro lado no las dejan pasar. Duermen entre las dos aduanas; {nombre} pide una salida.",
+    "opciones": {
+     "corredor": "Negociar un corredor humanitario",
+     "albergue": "Albergue y registro en la frontera",
+     "control": "Más control y esperar al otro país"
+    }
+   },
+   {
+    "clave": "aluvion",
+    "titulo": "Aluvión en {lugar}",
+    "descripcion": "Llovió en un día lo de varios años y el barro bajó por las quebradas: rutas cortadas y ciudades sin agua. {nombre} pide maquinaria hoy y obras para la próxima vez.",
+    "opciones": {
+     "maquinaria": "Maquinaria, agua y albergues hoy",
+     "quebradas": "Muros y canales en las quebradas",
+     "traslado": "No reconstruir en la zona de riesgo"
+    }
+   },
+   {
+    "clave": "helada_frutal",
+    "titulo": "Helada en plena floración en {lugar}",
+    "descripcion": "Dos noches bajo cero quemaron la flor de los frutales. {nombre} advierte que sin cosecha tampoco habrá trabajo de temporada en el verano.",
+    "opciones": {
+     "emergencia": "Emergencia agrícola y ayuda directa",
+     "credito": "Crédito blando con aval del Estado",
+     "seguro": "Solo seguro para la próxima temporada"
+    }
+   },
+   {
+    "clave": "aire_irrespirable",
+    "titulo": "Emergencia ambiental en {lugar}",
+    "descripcion": "El aire amaneció irrespirable y las urgencias están llenas. {nombre} pide medidas hoy mismo, aunque media ciudad llegue tarde al trabajo.",
+    "opciones": {
+     "restriccion": "Restringir autos, camiones e industrias",
+     "recambio": "Pagar el recambio de estufas a leña",
+     "aviso": "Llamar a no encender la leña"
+    }
    }
   ],
   "nota_ui": "Gobernadores, alcaldes y obras pedidas: personajes y cifras ficticios"

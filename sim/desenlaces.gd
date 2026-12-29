@@ -125,7 +125,7 @@ static func resumen(m: MotorTurno) -> Dictionary:
 	r["promesas_cumplidas"] = total - e.promesas_pendientes().size()
 	r["legado"] = m.mandato.fraccion_legado()
 	r["obras"] = m.mandato.obras_periodo()  # solo las del periodo (revisión 16-dic, C3)
-	r["lineas_metro"] = e.lineas_jugador.size()
+	r["lineas_metro"] = LineasLibres.son_de_metro(e)
 	r["empresas"] = m.mod.empresas.prop.n_creadas()
 	_traiciones(m, r)
 	_regiones(m, r)
@@ -136,7 +136,7 @@ static func resumen(m: MotorTurno) -> Dictionary:
 	r["rechazo_frac"] = float(r["rechazos"]) / maxf(1.0, float(r["leyes"]) + float(r["rechazos"]))
 	r["mandatos"] = int(e.extra.get("mandatos_seguidos", 1))
 	r["dificultad"] = String(e.partido.get("dificultad", m.catalogo_leyes["dificultad"]["defecto"]))
-	var umbral := float(e.ultima_eleccion.get("umbral", float(m.catalogo_leyes["hemiciclo"]["umbral_victoria_presidencial"]) + float(m.mandato.nivel()["umbral_delta"])))
+	var umbral := float(e.ultima_eleccion.get("umbral", UmbralEleccion.de_ronda(m)))
 	r["voto"] = float(e.resultado_final.get("voto_final", 0.0))
 	r["margen_voto"] = maxf(0.0, umbral - float(r["voto"])) if motivo == "derrota_electoral" else 0.0
 	r["primarias"] = 1 if bool(e.resultado_final.get("primarias", false)) else 0  # §R13: perdiste las primarias internas de tu partido

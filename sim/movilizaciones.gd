@@ -414,6 +414,9 @@ func _resolver(idx: int) -> Dictionary:
 
 func _retirar(_m: MotorTurno, carta: String) -> void:
 	## Retira un proyecto de la agenda legislativa: deja de tramitarse y no cuenta como ejecutado (puede volver a presentarse).
+	var libre := RetiroLey.semana_libre(_m, carta)
+	if libre > _m.eventos.semana_abs():  # una versión reducida: la espera de su rechazo sigue
+		_m.estado.agenda_rechazos[carta] = libre
 	_m.estado.agenda.assign(_m.estado.agenda.filter(func(p: Dictionary) -> bool: return String(p["carta_id"]) != carta))
 	_m.agenda.anular_carta(carta)
 	_m.estado.registrar_accion("ley_retirada", {"carta": carta, "motivo": "movilizacion"}, true)
