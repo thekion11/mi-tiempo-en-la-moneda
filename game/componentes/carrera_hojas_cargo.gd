@@ -11,7 +11,7 @@ static func candidaturas(v: CarreraVida, hacer: Callable) -> Array[Control]:
 	var actual := String(v.st["cargo"])
 	if actual != "":
 		var col0 := FilasUI.col(6)
-		col0.add_child(Tema.etiqueta(CarreraTextos.tr_f("Eres %s.", [CarreraTextos.nombre_cargo(v, actual).to_lower()]), 15, Tema.TEXTO, true))
+		col0.add_child(Tema.etiqueta(CarreraTextos.tr_f("Ejerces la %s.", [CarreraTextos.nombre_cargo(v, actual).to_lower()]), 15, Tema.TEXTO, true))
 		if (v.cat["inhabilidad"]["cargos"] as Array).has(actual):
 			col0.add_child(Tema.etiqueta(Idioma.t("Para ir al Congreso tienes que dejar este cargo más de un año antes de la elección (art. 57 de la Constitución): renuncia a más tardar en el primer semestre del año de las municipales."), 11, Tema.TEXTO_SUAVE))
 		var ren := CarreraHojas.fila([[Idioma.t("Renunciar al cargo"), 14, Tema.TEXTO, true], [Idioma.t("Pierdes el sueldo y la gestión; quedas libre para otra candidatura."), 11, Tema.TEXTO_SUAVE]], true, hacer.bind(func() -> Dictionary: return CarreraPolitica.renunciar(v)), 60.0, "puerta")

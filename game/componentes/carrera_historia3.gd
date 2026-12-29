@@ -24,7 +24,7 @@ static func empresa(v: CarreraVida, nivel: int) -> String:
 
 static func cargo_gobierno(v: CarreraVida, cargo: String, cartera_id: String) -> String:
 	## «ministro de Salud», «subsecretario de Hacienda».
-	var nombre := Idioma.t("ministro") if cargo == "ministro" else CarreraTextos.nombre_cargo(v, cargo).to_lower()
+	var nombre := Idioma.t("cartera") if cargo == "ministro" else CarreraTextos.nombre_cargo(v, cargo).to_lower()
 	return CarreraTextos.tr_f("%s de %s", [nombre, cartera(v, cartera_id)])
 
 
@@ -32,9 +32,9 @@ static func linea(v: CarreraVida, k: String, a: String, b: String) -> String:
 	## Hechos de la fase 3 (k = tipo del hecho; a y b, sus datos).
 	match k:
 		"nombramiento":
-			return CarreraTextos.tr_f("La Moneda te nombró %s.", [cargo_gobierno(v, a, b)])
+			return CarreraTextos.tr_f("La Moneda te dio la %s.", [cargo_gobierno(v, a, b)])
 		"rechaza_nombramiento":
-			return CarreraTextos.tr_f("Rechazaste ser %s.", [cargo_gobierno(v, a, b)])
+			return CarreraTextos.tr_f("Rechazaste la %s.", [cargo_gobierno(v, a, b)])
 		"salida_gobierno":
 			var por := {"respaldo": "La Moneda te pidió la renuncia: perdiste su confianza.", "ajuste": "Saliste del gobierno en el ajuste de gabinete.",
 				"crisis": "Saliste del gobierno en plena crisis política.", "convenio": "Te pidieron la renuncia por no cumplir tu convenio de desempeño.",

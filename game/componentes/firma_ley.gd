@@ -57,7 +57,7 @@ func _draw() -> void:
 	var x0 := (size.x - ancho) * 0.5
 	var base_y := 46.0
 	draw_line(Vector2(x0, base_y + 4.0), Vector2(x0 + ancho, base_y + 4.0), Color(Tema.TEXTO_SUAVE, 0.7), 1.0)
-	var etq := tr("Presidente(a) de la República")
+	var etq := tr("Presidencia de la República")
 	var fuente := Tema.fuente_texto(400)
 	draw_string(fuente, Vector2(x0, base_y + 20.0), tr(etq), HORIZONTAL_ALIGNMENT_CENTER, ancho, 10, Tema.TEXTO_SUAVE)
 	var n := int(round(progreso * float(_puntos.size() - 1)))

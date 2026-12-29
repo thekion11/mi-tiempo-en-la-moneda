@@ -13,10 +13,10 @@ static func oferta(p: PantallaCarrera) -> Array:
 	var pres := CarreraGobierno.presidente_de(v, int(of["k"]))
 	var cargo := CarreraHistoria3.cargo_gobierno(v, String(of["cargo"]), String(of["cartera"]))
 	var hijos: Array = [CarreraTarjetas.titular("telefono", Idioma.t("Llamada de La Moneda"), CarreraTextos.tr_f("Te llama %s desde La Moneda", [String(pres["nombre"])]), Tema.ORO, CarreraCabecera.marco(CarreraCabecera.rostro(String(pres["nombre"]), 58, 2, "cara"), true))]
-	hijos.append(Tema.etiqueta(CarreraTextos.tr_f("Te ofrece ser %s. Lo nombra y lo remueve a su voluntad (art. 32 n.º 7 de la Constitución).", [cargo]), 13, Tema.TEXTO))
+	hijos.append(Tema.etiqueta(CarreraTextos.tr_f("Te ofrece la %s. Nombra y remueve ese cargo a su voluntad (art. 32 n.º 7 de la Constitución).", [cargo]), 13, Tema.TEXTO))
 	var deja: PackedStringArray = []
 	if String(v.st["cargo"]) != "" and String(v.st["cargo"]) != "subsecretario":
-		deja.append(CarreraTextos.tr_f("tu cargo de %s", [CarreraTextos.nombre_cargo(v, String(v.st["cargo"])).to_lower()]))
+		deja.append(CarreraTextos.tr_f("la %s", [CarreraTextos.nombre_cargo(v, String(v.st["cargo"])).to_lower()]))
 	if String(v.st["trabajo"]) != "":
 		deja.append(Idioma.t("tu trabajo"))
 	if not deja.is_empty():
@@ -35,7 +35,7 @@ static func moneda(p: PantallaCarrera) -> Array:
 	var v := p.vida
 	var mo: Dictionary = v.st[CarreraMoneda.CLAVE]
 	var hijos: Array = [Tema.etiqueta(Idioma.t("Después de La Moneda"), 17, Tema.ORO, true)]
-	hijos.append(Tema.etiqueta(Idioma.t("Expresidente de la República") if bool(mo["completo"]) else Idioma.t("Presidente por un tiempo"), 13, Tema.CREMA))
+	hijos.append(Tema.etiqueta(Idioma.t("Un retrato en La Moneda") if bool(mo["completo"]) else Idioma.t("Un tiempo en La Moneda"), 13, Tema.CREMA))
 	var pres := CarreraGobierno.presidente(v)
 	var mio := String(pres["bloque"]) == String(mo.get("sector", ""))
 	var gob := _linea(CarreraTextos.tr_f("Gobierna tu sector: %s." if mio else "Gobierna el otro sector: %s.", [String(pres["nombre"])]), Tema.TEXTO)
@@ -43,11 +43,11 @@ static func moneda(p: PantallaCarrera) -> Array:
 	hijos.append(gob)
 	var dieta := Label.new()
 	if String(mo.get("dieta", "")) == "":
-		dieta = _linea(Idioma.t("Tu gobierno no llegó al final: no hay dieta de expresidente."), Tema.TEXTO_SUAVE)
+		dieta = _linea(Idioma.t("Tu gobierno no llegó al final: no hay dieta vitalicia."), Tema.TEXTO_SUAVE)
 	elif CarreraMoneda.suspendida(v):
-		dieta = _linea(Idioma.t("Tu dieta de expresidente está suspendida mientras ejerzas un cargo pagado con fondos públicos. La docencia no la suspende."), Tema.CREMA)
+		dieta = _linea(Idioma.t("Tu dieta vitalicia está suspendida mientras ejerzas un cargo pagado con fondos públicos. La docencia no la suspende."), Tema.CREMA)
 	else:
-		dieta = _linea(CarreraTextos.tr_f("Recibes la dieta de expresidente: %s por semestre. Se suspende si asumes un cargo pagado con fondos públicos, salvo la docencia.", [CarreraTextos.plata(CarreraMoneda.dieta(v))]), Tema.TEXTO)
+		dieta = _linea(CarreraTextos.tr_f("Recibes la dieta vitalicia: %s por semestre. Se suspende si asumes un cargo pagado con fondos públicos, salvo la docencia.", [CarreraTextos.plata(CarreraMoneda.dieta(v))]), Tema.TEXTO)
 	dieta.name = "Dieta"
 	hijos.append(dieta)
 	var px := CarreraMoneda.proximas(v)
@@ -89,7 +89,7 @@ static func mandato(p: PantallaCarrera) -> Array:
 		hijos.append_array(CarreraTarjetas.progreso(v, "convenio", CarreraTextos.tr_f("Convenio de desempeño: %d de 100. Para que te renueven necesitas %d al terminar tu periodo.", [roundi(float(m["cumplimiento"])), roundi(float(v.cat["adp"]["convenio"]["minimo_renovar"]))]), float(m["cumplimiento"]), 100.0, Tema.color_aprobacion(float(m["cumplimiento"]))))
 		return hijos
 	var pres := CarreraGobierno.presidente_de(v, int(m["k"]))
-	hijos.append(FilasUI.titulo(CarreraTextos.tr_f("Eres %s", [CarreraHistoria3.cargo_gobierno(v, String(v.st["cargo"]), String(m["cartera"]))])))
+	hijos.append(FilasUI.titulo(CarreraTextos.tr_f("Ejerces la %s", [CarreraHistoria3.cargo_gobierno(v, String(v.st["cargo"]), String(m["cartera"]))])))
 	hijos.append_array(CarreraTarjetas.progreso(v, "respaldo", CarreraTextos.tr_f("Confianza de La Moneda (%s): %d. Si baja de %d te pueden pedir la renuncia.", [String(pres["nombre"]), roundi(float(m["respaldo"])), roundi(float(v.cat["gobierno"]["salida"]["umbral_respaldo"]))]), float(m["respaldo"]), 100.0, Tema.color_aprobacion(float(m["respaldo"]))))
 	var meta := float(v.cat["gobierno"]["agenda"]["meta"])
 	hijos.append_array(CarreraTarjetas.progreso(v, "agenda", CarreraTextos.tr_f("Proyecto de ley del ministerio: %d de %d.", [roundi(float(m["agenda"])), roundi(meta)]), float(m["agenda"]), meta, Tema.ORO))

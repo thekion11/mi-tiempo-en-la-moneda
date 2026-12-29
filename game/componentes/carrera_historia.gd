@@ -20,15 +20,15 @@ static func linea(v: CarreraVida, datos: Dictionary, k: String, a: String, b: St
 			var reencuentro := CarreraLiceoUI.reencuentro(v, a)  # §R24: el rival del centro de estudiantes vuelve
 			return CarreraTextos.tr_f("Apareció tu rival de generación: %s, de %s.", [a, CarreraTextos.partido(datos, b)]) + ("" if reencuentro == "" else " " + reencuentro)
 		"duelo_gana":
-			return CarreraTextos.tr_f("Le ganaste a %s en la elección a %s.", [a, CarreraTextos.nombre_cargo(v, b).to_lower()])
+			return CarreraTextos.tr_f("Le ganaste a %s en la elección por la %s.", [a, CarreraTextos.nombre_cargo(v, b).to_lower()])
 		"duelo_pierde":
-			return CarreraTextos.tr_f("%s te ganó en la elección a %s.", [a, CarreraTextos.nombre_cargo(v, b).to_lower()])
+			return CarreraTextos.tr_f("%s te ganó en la elección por la %s.", [a, CarreraTextos.nombre_cargo(v, b).to_lower()])
 		"primaria_gana":
-			return CarreraTextos.tr_f("Ganaste la primaria de tu partido a %s con %s.", [CarreraTextos.nombre_cargo(v, a).to_lower(), CarreraTextos.votos(float(b))])
+			return CarreraTextos.tr_f("Ganaste la primaria de tu partido para la %s con %s.", [CarreraTextos.nombre_cargo(v, a).to_lower(), CarreraTextos.votos(float(b))])
 		"primaria_pierde":
-			return CarreraTextos.tr_f("Perdiste la primaria de tu partido a %s con %s.", [CarreraTextos.nombre_cargo(v, a).to_lower(), CarreraTextos.votos(float(b))])
+			return CarreraTextos.tr_f("Perdiste la primaria de tu partido para la %s con %s.", [CarreraTextos.nombre_cargo(v, a).to_lower(), CarreraTextos.votos(float(b))])
 		"segunda_vuelta":
-			return CarreraTextos.tr_f("Pasaste a segunda vuelta a %s con %s en la primera.", [CarreraTextos.nombre_cargo(v, a).to_lower(), CarreraTextos.votos(float(b))])
+			return CarreraTextos.tr_f("Pasaste a segunda vuelta por la %s con %s en la primera.", [CarreraTextos.nombre_cargo(v, a).to_lower(), CarreraTextos.votos(float(b))])
 		"ley_propia":
 			return CarreraTextos.tr_f("Tu moción en la comisión de %s se convirtió en ley.", [CarreraTextos.comision(v, a)]) if a != "" else Idioma.t("Tu moción se convirtió en ley.")
 		"obra":
@@ -40,7 +40,7 @@ static func linea(v: CarreraVida, datos: Dictionary, k: String, a: String, b: St
 		"voto":
 			return CarreraTextos.tr_f("Votaste %s: %s.", [CarreraTextos.voto_txt(b).to_lower(), CarreraTextos.ley_nombre(v, a)])
 		"renuncia_cargo":
-			return CarreraTextos.tr_f("Renunciaste a tu cargo de %s.", [CarreraTextos.nombre_cargo(v, a).to_lower()])
+			return CarreraTextos.tr_f("Renunciaste a la %s.", [CarreraTextos.nombre_cargo(v, a).to_lower()])
 		"moneda_asume":  # §R23
 			return Idioma.t("Asumiste la Presidencia de la República.")
 		"moneda_sale":

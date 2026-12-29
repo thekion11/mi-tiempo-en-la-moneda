@@ -30,7 +30,7 @@
           "Presidente, buenos días. Vengo breve, que en el Senado no me esperan con café.",
           "Le traigo una carpeta. No se asuste: todavía es delgadita.",
           "Buenos días. Antes de que diga nada, le recuerdo que yo tomo nota de todo.",
-          "Presidente. Mi bancada me mandó a escucharlo, así que lo escucho."
+          "Presidente. Mi bancada me mandó a escuchar, así que escucho."
         ],
         "apoyo": [
           "Esta vez votamos a favor. Que no se le haga costumbre.",
@@ -466,9 +466,9 @@
       ],
       "lineas": {
         "saludo": [
-          "¡Presidente, qué alegría! Al aire somos tres millones mirándolo.",
+          "¡Presidente, qué alegría! Al aire somos tres millones mirando.",
           "Hola, buenos días. ¿Un cafecito antes de empezar?",
-          "Presidente, bienvenido. La señora de la tercera fila tejió algo para usted.",
+          "Presidente, le damos la bienvenida. La señora de la tercera fila tejió algo para usted.",
           "Buenos días, Chile, y buenos días, Presidente."
         ],
         "apoyo": [
@@ -485,7 +485,7 @@
         ],
         "amenaza": [
           "Si no viene, mañana hacemos el panel igual. Con su silla vacía.",
-          "La gente quiere verlo, Presidente. Y si no viene, lo va a notar.",
+          "La gente quiere que venga, Presidente. Y si no viene, lo va a notar.",
           "Tenemos un reportaje de las colas en los consultorios listo para mañana.",
           "Mire que la sintonía no perdona."
         ],
@@ -983,7 +983,7 @@
       ],
       "lineas": {
         "saludo": [
-          "Buenos días, compañero Presidente. Perdón, Presidente a secas.",
+          "Buenos días, camarada Presidente. Perdón, Presidente a secas.",
           "Hola. Vengo con la directiva completa; afuera esperan los demás.",
           "Buenos días. Traigo el petitorio y traigo paciencia, pero poca.",
           "Presidente, gracias por recibirnos. Los trabajadores queremos respuestas."
@@ -1246,7 +1246,7 @@
       ],
       "lineas": {
         "saludo": [
-          "Presidente, ¡qué gusto! Venga a Puente Alto, que allá lo esperan con sopaipillas.",
+          "Presidente, ¡qué gusto! Venga a Puente Alto, que allá hay sopaipillas esperando.",
           "Buenos días. Le traje fotos de los pasajes; mírelas antes de que le cuente.",
           "Hola, Presidente. Soy alcalde de la comuna más poblada de Chile, por si se le olvida.",
           "Presidente. Vengo a pedir, para qué le voy a decir otra cosa."
@@ -1757,7 +1757,7 @@
       ],
       "lineas": {
         "saludo": [
-          "Presidente, compañero de tantas batallas. ¿Cómo está la familia?",
+          "Presidente, cuántas batallas hemos dado. ¿Cómo está la familia?",
           "Buenos días. El partido le manda saludos, y una lista.",
           "Hola, Presidente. Vengo de la directiva; la cosa está movida.",
           "Presidente. Usted sabe que yo siempre estoy, pase lo que pase."
@@ -1889,7 +1889,7 @@
           "¡Presidente! Le traigo saludos de toda la región. Bueno, de casi toda.",
           "Buenos días. Vengo con hambre y con pedidos.",
           "Hola, Presidente. En el Biobío ganamos por usted, no se olvide.",
-          "Presidente, lo saludo de parte de los dirigentes de la región."
+          "Presidente, le traigo saludos de los dirigentes de la región."
         ],
         "apoyo": [
           "Así me gusta, Presidente. La gente de la región lo va a notar.",
@@ -2139,9 +2139,9 @@
       ],
       "lineas": {
         "saludo": [
-          "¡Presidente, qué alegría! ¡Un aplauso para el Presidente!",
+          "¡Presidente, qué alegría! ¡Un aplauso para nuestra visita!",
           "Buenos días, buenos días. ¿Cómo está la gente de La Moneda?",
-          "¡Presidente querido! Venga, un abrazo, que las cámaras ya están grabando.",
+          "¡Presidente de mi corazón! Venga, un abrazo, que las cámaras ya están grabando.",
           "Hola, hola. Faltan pocos días para la maratón y vengo a buscarlo."
         ],
         "apoyo": [
@@ -3972,7 +3972,7 @@
       ],
       "lineas": {
         "saludo": [
-          "Señor Presidente, la Corte le agradece la audiencia.",
+          "Presidente, la Corte le agradece la audiencia.",
           "Buenos días. Vengo en nombre del Poder Judicial, no en el mío.",
           "Le traigo el informe de la Corte sobre el proyecto en trámite.",
           "Presidente, los tribunales necesitan jueces, no solo leyes."

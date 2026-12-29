@@ -32,7 +32,7 @@
       "pista": "Caer después de que un aliado rompa contigo."
     },
     "caida_emergencias": {
-      "titulo": "Superado por las emergencias",
+      "titulo": "Las emergencias pudieron más",
       "apertura": "Te tocaron {crisis_txt} y cada una dejó menos espalda política. En la semana {semanas} ya no quedaba con qué responder.",
       "pista": "Caer después de varias emergencias."
     },
@@ -42,7 +42,7 @@
       "pista": "Perder el gobierno por una crisis."
     },
     "intrascendente": {
-      "titulo": "Un presidente intrascendente",
+      "titulo": "Un gobierno intrascendente",
       "apertura": "No prometiste nada y no dejaste compromisos que cumplir. Gobernaste sin rumbo y la historia apenas te recordará.",
       "pista": "Gobernar sin promesas de campaña."
     },
@@ -62,7 +62,7 @@
       "pista": "Terminar sin el respaldo de la gente cuando la reelección está permitida."
     },
     "estadista": {
-      "titulo": "El mandato del estadista",
+      "titulo": "Un mandato de estadista",
       "apertura": "Cumpliste {promesas_cumplidas} de {promesas} promesas, dejaste obras a la vista y cerraste con {aprobacion} %. Te recuerdan como alguien que gobernó de verdad.",
       "pista": "Cumplir casi todo, inaugurar obras y terminar con aprobación alta."
     },
@@ -82,7 +82,7 @@
       "pista": "Crear varias empresas del Estado."
     },
     "constructor": {
-      "titulo": "El presidente constructor",
+      "titulo": "El gobierno constructor",
       "apertura": "Tu legado se ve en el paisaje: {obras} obras terminadas llevan tu sello, de puentes a hospitales.",
       "pista": "Terminar muchas obras y dejar un gobierno correcto."
     },
@@ -97,14 +97,14 @@
       "pista": "Terminar el mandato después de muchas emergencias."
     },
     "popular": {
-      "titulo": "Un presidente querido",
+      "titulo": "Un gobierno querido",
       "apertura": "Terminaste con {aprobacion} % y el cariño de la gente, aunque no todas tus promesas llegaron a puerto.",
       "pista": "Terminar con aprobación alta."
     },
     "regional": {
       "titulo": "El gobierno de las regiones",
       "apertura": "En {region} te quisieron como en ningún otro lugar: {region_aprob} % al cierre, muy por sobre el promedio del país. Allá ya hay una plaza con tu nombre.",
-      "pista": "Ser mucho más querido en una región que en el resto del país."
+      "pista": "Despertar mucho más cariño en una región que en el resto del país."
     },
     "minoria": {
       "titulo": "Gobernar contra la corriente",
@@ -112,7 +112,7 @@
       "pista": "Llegar al final con un Congreso que rechaza muchos de tus proyectos."
     },
     "austero": {
-      "titulo": "El presidente austero",
+      "titulo": "El gobierno austero",
       "apertura": "Entregaste las cuentas más ordenadas en años, con la caja en {fiscal}. Los mercados aplauden; la calle, a veces, no tanto.",
       "pista": "Terminar con la caja fiscal muy alta."
     },
@@ -133,7 +133,7 @@
     },
     "transicion": {
       "titulo": "Un mandato de transición",
-      "apertura": "Gobernaste sin grandes sobresaltos y entregaste el mando a la hora. Ni héroe ni villano: la historia lo juzgará.",
+      "apertura": "Gobernaste sin grandes sobresaltos y entregaste el mando a la hora. Ni épica ni tragedia: la historia lo juzgará.",
       "pista": "Terminar el mandato sin destacar en nada."
     }
   },
@@ -296,7 +296,7 @@
       "texto": "Crea {empresas_min} empresas del Estado."
     },
     "capitan_de_tormentas": {
-      "nombre": "Capitán de tormentas",
+      "nombre": "Al mando en la tormenta",
       "texto": "Termina un mandato después de {crisis_min} emergencias o más."
     },
     "coalicion_de_hierro": {

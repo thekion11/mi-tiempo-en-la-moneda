@@ -122,19 +122,19 @@ static func linea_historia(v: CarreraVida, datos: Dictionary, h: Dictionary) -> 
 		"polemica":
 			txt = Idioma.t("Una polémica en redes te pasó la cuenta.")
 		"candidatura":
-			txt = tr_f("Inscribiste tu candidatura a %s.", [nombre_cargo(v, a).to_lower()])
+			txt = tr_f("Inscribiste tu candidatura a la %s.", [nombre_cargo(v, a).to_lower()])
 		"gana":
 			if CarreraPolitica.modo(v, a) == "lista":
-				txt = tr_f("Ganaste un escaño de %s; tu lista sacó %s.", [nombre_cargo(v, a).to_lower(), votos(float(b))])
+				txt = tr_f("Ganaste una %s; tu lista sacó %s.", [nombre_cargo(v, a).to_lower(), votos(float(b))])
 			else:
-				txt = tr_f("Ganaste la elección a %s con %s de los votos.", [nombre_cargo(v, a).to_lower(), votos(float(b))])
+				txt = tr_f("Ganaste la elección por la %s con %s de los votos.", [nombre_cargo(v, a).to_lower(), votos(float(b))])
 		"pierde":
 			if CarreraPolitica.modo(v, a) == "lista":
-				txt = tr_f("Tu lista sacó %s, pero no te alcanzó para un escaño de %s.", [votos(float(b)), nombre_cargo(v, a).to_lower()])
+				txt = tr_f("Tu lista sacó %s, pero no te alcanzó para una %s.", [votos(float(b)), nombre_cargo(v, a).to_lower()])
 			else:
-				txt = tr_f("Perdiste la elección a %s con %s de los votos.", [nombre_cargo(v, a).to_lower(), votos(float(b))])
+				txt = tr_f("Perdiste la elección por la %s con %s de los votos.", [nombre_cargo(v, a).to_lower(), votos(float(b))])
 		"fin_cargo":
-			txt = tr_f("Terminaste tu periodo como %s.", [nombre_cargo(v, a).to_lower()])
+			txt = tr_f("Terminaste tu periodo en la %s.", [nombre_cargo(v, a).to_lower()])
 		"presidencia":
 			txt = Idioma.t("Inscribiste tu candidatura a la Presidencia de la República.")
 		"retiro":
