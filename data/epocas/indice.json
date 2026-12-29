@@ -416,7 +416,22 @@
     "evt_vit_cul_feria": 2018,
     "evt_vit_cul_humorista": 2018,
     "evt_vit_cul_teatro": 2018,
-    "evt_vit_cul_carnaval": 2018
+    "evt_vit_cul_carnaval": 2018,
+    "evt_ras_ora_aniversario": 1990,
+    "evt_ras_ora_promesa": 1990,
+    "evt_ras_ora_bancada": 1990,
+    "evt_ras_tui_madrugada": 2010,
+    "evt_ras_tui_equipo": 2010,
+    "evt_ras_tui_bono": 2010,
+    "evt_ras_tec_informe": 1990,
+    "evt_ras_tec_grafico": 1990,
+    "evt_ras_cau_estatua": 1990,
+    "evt_ras_cau_bronce": 1990,
+    "evt_ras_cau_fila": 1990,
+    "evt_ras_pra_puente": 1990,
+    "evt_ras_pra_programa": 1990,
+    "evt_ras_aus_gotera": 2010,
+    "evt_ras_aus_vuelo": 2010
    },
    "fecha_fija": {
     "evt_cuenta_publica_a1": {

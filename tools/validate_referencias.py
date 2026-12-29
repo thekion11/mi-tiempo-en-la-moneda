@@ -72,6 +72,8 @@ def validar_referencias(d: dict) -> None:
         rq = e.get("requiere") or {}
         if rq.get("decision") and rq["decision"]["evento"] not in eventos:
             raise ValueError(f"evento {e['id']}: requiere una decisión de un evento inexistente '{rq['decision']['evento']}'")
+        if "rasgo" in rq and rq["rasgo"] not in d["leyes"]["personaje"]["rasgos"]:
+            raise ValueError(f"evento {e['id']}: requiere un rasgo inexistente '{rq['rasgo']}'")
         for i, op in enumerate(_opciones(e)):
             ca = op.get("cadena")
             if ca and ca["evento"] not in eventos:

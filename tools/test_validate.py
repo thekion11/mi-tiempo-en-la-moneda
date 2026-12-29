@@ -47,6 +47,8 @@ def rotos():
     @f("evento que requiere una decisión inexistente", "requiere una decisión")
     def _(d): d["eventos"][0]["requiere"] = {"decision": {"evento": "evt_fantasma", "idx": 0}}
 
+    @f("evento que requiere un rasgo inexistente", "rasgo inexistente")
+    def _(d): d["eventos"][0]["requiere"] = {"rasgo": "rasgo_fantasma"}
     @f("cadena a un evento inexistente", "cadena a un evento inexistente")
     def _(d): con_decision(d)["opciones"][0]["cadena"] = {"evento": "evt_fantasma", "semanas": 3}
 

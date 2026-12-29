@@ -2020,6 +2020,111 @@
    "opciones.0.texto": "Help with security, cleaning and transport",
    "opciones.1.texto": "Bring in famous artists from abroad",
    "opciones.2.texto": "Ask them to dance more slowly"
+  },
+  "evt_ras_ora_aniversario": {
+   "titulo": "They want you to speak without notes",
+   "descripcion": "A city is celebrating its anniversary and wants you to improvise. Finance sent you a two-page text: the sports centre is on neither page.",
+   "opciones.0.texto": "Get carried away and promise the sports centre",
+   "opciones.1.texto": "Improvise without promising anything",
+   "opciones.2.texto": "Read Finance's two pages"
+  },
+  "evt_ras_ora_promesa": {
+   "titulo": "They've come to collect the sports centre",
+   "descripcion": "The video of your speech is going around again. The city has already picked the site and is asking when work begins.",
+   "opciones.0.texto": "Deliver: fund it in full",
+   "opciones.1.texto": "Start with a covered court",
+   "opciones.2.texto": "Explain it was the heat of the moment"
+  },
+  "evt_ras_ora_bancada": {
+   "titulo": "A speech before the vote",
+   "descripcion": "A vote is looking tight. Your team thinks one speech from you can win over what others couldn't in three weeks of meetings.",
+   "opciones.0.texto": "Address your coalition behind closed doors",
+   "opciones.1.texto": "Speak to the country over the parties' heads",
+   "opciones.2.texto": "Shelve the speech and keep negotiating"
+  },
+  "evt_ras_tui_madrugada": {
+   "titulo": "The 2:14 a.m. post",
+   "descripcion": "Last night you corrected the spelling of someone in your own coalition on social media. It has four million views and nobody in that party is picking up the phone.",
+   "opciones.0.texto": "Delete it and apologise",
+   "opciones.1.texto": "Leave it up: the accent was missing",
+   "opciones.2.texto": "Say your digital team wrote it"
+  },
+  "evt_ras_tui_equipo": {
+   "titulo": "Your digital team resigns in a thread",
+   "descripcion": "The person who took the blame for the post tells their side in seventeen numbered parts. Part nine comes with screenshots.",
+   "opciones.0.texto": "Admit that you wrote it",
+   "opciones.1.texto": "Offer the job back, with a private apology",
+   "opciones.2.texto": "Say nothing and wait for another story"
+  },
+  "evt_ras_tui_bono": {
+   "titulo": "You announced it too soon",
+   "descripcion": "You posted about a winter allowance that Finance was still working out. People are already queuing at the offices and the form doesn't exist.",
+   "opciones.0.texto": "Pay it exactly as you wrote it",
+   "opciones.1.texto": "Pay it only to those who need it most",
+   "opciones.2.texto": "Withdraw the announcement and explain"
+  },
+  "evt_ras_tec_informe": {
+   "titulo": "Page 94, footnote",
+   "descripcion": "You sent a report back for the third time: an average was weighted wrong. You were right. The measure has been waiting a month.",
+   "opciones.0.texto": "Wait until everything adds up",
+   "opciones.1.texto": "Sign today and fix it along the way",
+   "opciones.2.texto": "Let the ministry close it without you"
+  },
+  "evt_ras_tec_grafico": {
+   "titulo": "Nobody understood the chart",
+   "descripcion": "You explained your reform on television with a three-axis chart. The specialists applauded. The rest of the country changed channel.",
+   "opciones.0.texto": "Explain it again, this time in plain words",
+   "opciones.1.texto": "Publish the full data",
+   "opciones.2.texto": "Have someone else explain it"
+  },
+  "evt_ras_cau_estatua": {
+   "titulo": "They want to put up a statue of you",
+   "descripcion": "A town council approved a bronze statue of you on horseback, paid for with the playground money. You have never ridden a horse.",
+   "opciones.0.texto": "Say thank you and accept",
+   "opciones.1.texto": "Ask them to buy the playground",
+   "opciones.2.texto": "Reply that it's up to the council"
+  },
+  "evt_ras_cau_bronce": {
+   "titulo": "The statue doesn't look like you",
+   "descripcion": "It will be unveiled on Saturday. The horse came out very well. The face is someone else's, and it smiles in a way nobody has ever seen you smile.",
+   "opciones.0.texto": "Go and say it's a perfect likeness",
+   "opciones.1.texto": "Laugh about the likeness in public",
+   "opciones.2.texto": "Donate the bronze and pay for the playground"
+  },
+  "evt_ras_cau_fila": {
+   "titulo": "The queue is to see you",
+   "descripcion": "Community leaders from all over the country skip the ministries and ask to speak with you. Your cabinet learns about the deals from the press.",
+   "opciones.0.texto": "See them one day a week, without advisers",
+   "opciones.1.texto": "Settle whatever they ask on the spot",
+   "opciones.2.texto": "Send each case to its ministry"
+  },
+  "evt_ras_pra_puente": {
+   "titulo": "Votes for a bridge",
+   "descripcion": "A small party offers its votes for your hardest bill. In return it wants a bridge in its district. The river is four metres wide.",
+   "opciones.0.texto": "Close the deal",
+   "opciones.1.texto": "Promise that it will be studied",
+   "opciones.2.texto": "Turn it down and say so"
+  },
+  "evt_ras_pra_programa": {
+   "titulo": "Page 41 of your programme",
+   "descripcion": "A promise in your programme no longer fits the numbers. There is a halfway version that nobody rejects and nobody likes either.",
+   "opciones.0.texto": "Go with the halfway version",
+   "opciones.1.texto": "Deliver page 41 in full",
+   "opciones.2.texto": "Say that you changed your mind"
+  },
+  "evt_ras_aus_gotera": {
+   "titulo": "The bucket in your office",
+   "descripcion": "For months you've kept a bucket under the leak rather than spend on the roof. The bucket already has more followers than two of your ministries.",
+   "opciones.0.texto": "Keep the bucket",
+   "opciones.1.texto": "Fix the roof once and for all",
+   "opciones.2.texto": "Move the office to a dry room"
+  },
+  "evt_ras_aus_vuelo": {
+   "titulo": "Seat 34B",
+   "descripcion": "You're flying commercial to a summit, with an eleven-hour layover. The first meeting starts when you land.",
+   "opciones.0.texto": "Fly anyway, in a wrinkled jacket",
+   "opciones.1.texto": "Take the government plane",
+   "opciones.2.texto": "Join by video from La Moneda"
   }
  }
 }

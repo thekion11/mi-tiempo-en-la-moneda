@@ -17523,5 +17523,903 @@
       1,
       2
     ]
+  },
+  {
+    "id": "evt_ras_ora_aniversario",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "12:00",
+    "peso_sorteo": 0.04,
+    "titulo": "Te piden hablar sin papeles",
+    "descripcion": "Una ciudad celebra su aniversario y quiere que improvises. Hacienda te mandó un texto de dos páginas: en ninguna aparece el polideportivo.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "rasgo",
+    "requiere": {
+      "rasgo": "gran_orador"
+    },
+    "opciones": [
+      {
+        "texto": "Dejarte llevar y prometer el polideportivo",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ],
+        "cadena": {
+          "evento": "evt_ras_ora_promesa",
+          "semanas": 10
+        }
+      },
+      {
+        "texto": "Improvisar sin prometer nada",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.8
+          }
+        ]
+      },
+      {
+        "texto": "Leer las dos páginas de Hacienda",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_ras_ora_promesa",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:30",
+    "peso_sorteo": 0.0,
+    "titulo": "Vienen a cobrar el polideportivo",
+    "descripcion": "El video de tu discurso volvió a circular. La ciudad ya eligió el terreno y pregunta cuándo parte la obra.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "opciones": [
+      {
+        "texto": "Cumplir: financiarlo completo",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -1.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1.2
+          }
+        ]
+      },
+      {
+        "texto": "Partir por una cancha techada",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -0.6
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Aclarar que fue el entusiasmo del momento",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 0.8
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_ras_ora_bancada",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "15:00",
+    "peso_sorteo": 0.1,
+    "titulo": "Un discurso antes de votar",
+    "descripcion": "Una votación viene apretada. Tu equipo cree que puedes convencer con un discurso lo que otros no lograron en tres semanas de reuniones.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "rasgo",
+    "requiere": {
+      "rasgo": "gran_orador"
+    },
+    "opciones": [
+      {
+        "texto": "Hablarle a tu coalición a puerta cerrada",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 2
+          },
+          {
+            "ind": "capital",
+            "delta": -1.2
+          }
+        ]
+      },
+      {
+        "texto": "Hablarle al país por encima de los partidos",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1.8
+          }
+        ]
+      },
+      {
+        "texto": "Guardar el discurso y seguir negociando",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.8
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_ras_tui_madrugada",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "08:15",
+    "peso_sorteo": 0.04,
+    "titulo": "El mensaje de las 2:14",
+    "descripcion": "Anoche corregiste en redes la ortografía de alguien de tu propia coalición. Tiene cuatro millones de vistas y nadie de ese partido contesta el teléfono.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "rasgo",
+    "requiere": {
+      "rasgo": "tuitero"
+    },
+    "opciones": [
+      {
+        "texto": "Borrarlo y pedir disculpas",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1.2
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Dejarlo: la tilde faltaba",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Decir que lo escribió tu equipo digital",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          }
+        ],
+        "cadena": {
+          "evento": "evt_ras_tui_equipo",
+          "semanas": 4
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_ras_tui_equipo",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Tu equipo digital renuncia en un hilo",
+    "descripcion": "Quien cargó con la culpa del mensaje cuenta su versión en diecisiete partes numeradas. La novena trae capturas de pantalla.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "opciones": [
+      {
+        "texto": "Reconocer que lo escribiste tú",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Ofrecerle volver, con disculpas en privado",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.4
+          }
+        ]
+      },
+      {
+        "texto": "No responder y esperar otro tema",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1.8
+          },
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_ras_tui_bono",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.1,
+    "titulo": "Lo anunciaste antes de tiempo",
+    "descripcion": "Publicaste un bono de invierno que Hacienda todavía estaba calculando. Ya hay fila en las oficinas y el formulario no existe.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "rasgo",
+    "requiere": {
+      "rasgo": "tuitero"
+    },
+    "opciones": [
+      {
+        "texto": "Pagarlo tal como lo escribiste",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.8
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1.5
+          }
+        ]
+      },
+      {
+        "texto": "Pagarlo solo a quienes más lo necesitan",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.3
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.7
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Retirar el anuncio y explicar el error",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1.8
+          },
+          {
+            "ind": "capital",
+            "delta": 0.8
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_ras_tec_informe",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "19:00",
+    "peso_sorteo": 0.1,
+    "titulo": "Página 94, nota al pie",
+    "descripcion": "Devolviste un informe por tercera vez: un promedio estaba mal ponderado. Tenías razón. La medida lleva un mes esperando.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "rasgo",
+    "requiere": {
+      "rasgo": "tecnico"
+    },
+    "opciones": [
+      {
+        "texto": "Esperar hasta que cuadre todo",
+        "efectos": [
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": -1.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Firmar hoy y corregir en el camino",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.2
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 1.5
+          }
+        ]
+      },
+      {
+        "texto": "Que lo cierre el ministerio sin ti",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_ras_tec_grafico",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "21:30",
+    "peso_sorteo": 0.1,
+    "titulo": "Nadie entendió el gráfico",
+    "descripcion": "Explicaste tu reforma en televisión con un gráfico de tres ejes. Los especialistas aplaudieron. El resto del país cambió de canal.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "rasgo",
+    "requiere": {
+      "rasgo": "tecnico"
+    },
+    "opciones": [
+      {
+        "texto": "Volver a explicarla, ahora con peras y manzanas",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.2
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Publicar los datos completos",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1.2
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.8
+          }
+        ]
+      },
+      {
+        "texto": "Que la explique otra persona",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.6
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_ras_cau_estatua",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "11:00",
+    "peso_sorteo": 0.04,
+    "titulo": "Te quieren hacer una estatua",
+    "descripcion": "Un municipio aprobó levantarte una estatua de bronce a caballo, con la plata de los juegos infantiles. Nunca has montado a caballo.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "rasgo",
+    "requiere": {
+      "rasgo": "caudillo"
+    },
+    "opciones": [
+      {
+        "texto": "Agradecer y aceptar",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 2
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1.3
+          }
+        ],
+        "cadena": {
+          "evento": "evt_ras_cau_bronce",
+          "semanas": 12
+        }
+      },
+      {
+        "texto": "Pedir que compren los juegos",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1.2
+          }
+        ]
+      },
+      {
+        "texto": "Responder que lo decida el municipio",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 0.8
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.8
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_ras_cau_bronce",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "12:00",
+    "peso_sorteo": 0.0,
+    "titulo": "La estatua no se te parece",
+    "descripcion": "La inauguran el sábado. El caballo quedó muy bien. La cara es de otra persona, y sonríe de una manera que nadie te ha visto.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "cadena",
+    "opciones": [
+      {
+        "texto": "Ir y decir que quedó igual",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1.2
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Reírte del parecido en público",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Donar el bronce y pagar los juegos",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.8
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_ras_cau_fila",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "08:00",
+    "peso_sorteo": 0.1,
+    "titulo": "La fila es para verte a ti",
+    "descripcion": "Dirigentes de todo el país se saltan a los ministerios y piden hablar contigo. Tu gabinete se entera de los acuerdos por la prensa.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "rasgo",
+    "requiere": {
+      "rasgo": "caudillo"
+    },
+    "opciones": [
+      {
+        "texto": "Atender un día a la semana, sin asesores",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.3
+          },
+          {
+            "ind": "capital",
+            "delta": -1.5
+          }
+        ]
+      },
+      {
+        "texto": "Resolver ahí mismo lo que pidan",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.8
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Mandar cada caso a su ministerio",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_ras_pra_puente",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "18:00",
+    "peso_sorteo": 0.1,
+    "titulo": "Votos por un puente",
+    "descripcion": "Un partido chico ofrece sus votos para tu ley más difícil. A cambio quiere un puente en su distrito. El río tiene cuatro metros de ancho.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "rasgo",
+    "requiere": {
+      "rasgo": "pragmatico"
+    },
+    "opciones": [
+      {
+        "texto": "Cerrar el trato",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.8
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.6
+          }
+        ]
+      },
+      {
+        "texto": "Prometer que se va a estudiar",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1.2
+          }
+        ],
+        "riesgo": {
+          "prob": 0.45,
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": -2.2
+            }
+          ]
+        }
+      },
+      {
+        "texto": "Rechazarlo y contarlo",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.2
+          },
+          {
+            "ind": "capital",
+            "delta": -1.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_ras_pra_programa",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:30",
+    "peso_sorteo": 0.1,
+    "titulo": "Página 41 de tu programa",
+    "descripcion": "Una promesa de tu programa ya no calza con los números. Hay una versión a medias que nadie rechaza y que tampoco le gusta a nadie.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "rasgo",
+    "requiere": {
+      "rasgo": "pragmatico"
+    },
+    "opciones": [
+      {
+        "texto": "Aprobar la versión a medias",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1.5
+          }
+        ]
+      },
+      {
+        "texto": "Cumplir la página 41 completa",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1.3
+          }
+        ]
+      },
+      {
+        "texto": "Decir que cambiaste de opinión",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 0.8
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1.2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_ras_aus_gotera",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "08:30",
+    "peso_sorteo": 0.1,
+    "titulo": "El balde de tu despacho",
+    "descripcion": "Llevas meses con un balde bajo la gotera para no gastar en el techo. El balde ya tiene más seguidores que dos de tus ministerios.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "rasgo",
+    "requiere": {
+      "rasgo": "austero"
+    },
+    "opciones": [
+      {
+        "texto": "Dejar el balde",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1.2
+          }
+        ]
+      },
+      {
+        "texto": "Arreglar el techo de una vez",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.6
+          }
+        ]
+      },
+      {
+        "texto": "Mudar la oficina a una sala seca",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 0.8
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.7
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_ras_aus_vuelo",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "07:00",
+    "peso_sorteo": 0.1,
+    "titulo": "Asiento 34B",
+    "descripcion": "Viajas a una cumbre en vuelo comercial, con una escala de once horas. La primera reunión empieza cuando aterrizas.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "rasgo",
+    "requiere": {
+      "rasgo": "austero"
+    },
+    "opciones": [
+      {
+        "texto": "Viajar igual, con la chaqueta arrugada",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.3
+          },
+          {
+            "ind": "capital",
+            "delta": -1.2
+          }
+        ]
+      },
+      {
+        "texto": "Usar el avión institucional",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1.2
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.4
+          }
+        ]
+      },
+      {
+        "texto": "Conectarte por video desde La Moneda",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 0.6
+          },
+          {
+            "ind": "capital",
+            "delta": -0.8
+          }
+        ]
+      }
+    ]
   }
 ]
