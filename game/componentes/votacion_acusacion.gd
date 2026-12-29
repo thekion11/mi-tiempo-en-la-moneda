@@ -40,7 +40,7 @@ static func pagina(col: VBoxContainer, camara: String, v: Dictionary, nombres: D
 	var dur := h.animar_votacion(minimo, acusan)
 	h.rematar(dur + 0.1)  # junto con el veredicto
 	VotacionJunta.al_final(req, req.text + (Idioma.t(" · faltaron %d") % (minimo - acusan) if acusan < minimo else Idioma.t(" · los alcanzan")), Tema.bien() if acusan < minimo else Tema.mal(), dur)
-	h.accessibility_name = Idioma.t("Votación: %d acusan, %d se abstienen y %d están con el gobierno, de %d") % [acusan, abst, defienden, total]
+	h.accessibility_name = Idioma.t("Votación: %d acusan, %d se abstiene y %d están con el gobierno, de %d" if abst == 1 else "Votación: %d acusan, %d se abstienen y %d están con el gobierno, de %d") % [acusan, abst, defienden, total]
 	h.accessibility_description = ""
 	VotacionJunta.callar(h, dur)
 	var desde := col.get_child_count()

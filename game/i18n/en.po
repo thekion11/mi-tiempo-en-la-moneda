@@ -17804,6 +17804,9 @@ msgstr "Map of Chile: who wins in each region"
 msgid "Mapa del Chile que dejaste"
 msgstr "Map of the Chile you left"
 
+msgid "Votación: %d acusan, %d se abstiene y %d están con el gobierno, de %d"
+msgstr "Vote: %d for impeachment, %d abstaining and %d with the government, out of %d"
+
 msgid "Votación: %d acusan, %d se abstienen y %d están con el gobierno, de %d"
 msgstr "Vote: %d for impeachment, %d abstaining and %d with the government, out of %d"
 
