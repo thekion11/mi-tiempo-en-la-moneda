@@ -139,7 +139,7 @@ func _aplicar(tema: String) -> Dictionary:
 		var a0 := _m.estado.ind("aprobacion")
 		_m.fx.delta_aprobacion(float(c["bono_acierto"]), "")
 		_m.fx.anotar("aprobacion", String(c["texto_motivo"]), _m.estado.ind("aprobacion") - a0)
-	_m.estado.registrar_accion("foco", {"accion": "elegir", "tema": tema, "acierto": acierto, "peor": peor}, true)
+	_m.estado.registrar_accion("foco", {"accion": "elegir", "tema": tema, "acierto": acierto, "peor": peor, "prensa": "foco", "ref": "@tema_" + tema}, true)
 	return {"ok": true, "acierto": acierto, "peor": peor}
 
 
@@ -158,7 +158,7 @@ func amanecer() -> void:
 	st["desc"] = int(st["desc"]) + 1
 	if int(st["desc"]) >= int(cfg()["semanas_descuido"]):
 		st["desc"] = 0
-		_m.estado.registrar_accion("foco", {"accion": "descuido", "tema": st["peor"]}, true)
+		_m.estado.registrar_accion("foco", {"accion": "descuido", "tema": st["peor"], "prensa": "foco_descuido", "ref": "@tema_" + String(st["peor"])}, true)
 
 
 func descuido() -> int:
