@@ -211,6 +211,41 @@ def autoprueba_bando_curado() -> list:
     return err
 
 
+def revisar_apoyo_inicio(ai, curado, por_id: dict) -> list:
+    """escenario.apoyo_inicio: {gobierno: {bando: posición al empezar}}; gobiernos y bandos que existen, posiciones válidas y la misma copia
+    que tools/epocas_neutros.json (revisión del 29-dic-2026: Balmaceda 1886 traía las posiciones de 1891)."""
+    err = []
+    if ai != curado:
+        err.append("indice.json: escenario.apoyo_inicio no coincide con tools/epocas_neutros.json (vuelve a importar)")
+    if not isinstance(ai, dict):
+        return err + ["indice.json: escenario.apoyo_inicio debe ser un objeto"]
+    for gob, bandos in ai.items():
+        if gob not in por_id:
+            err.append(f"indice.json: escenario.apoyo_inicio nombra «{gob}», que no es un gobierno")
+            continue
+        ids = {b.get("id") for b in por_id[gob].get("bandos", [])}
+        for bid, pos in (bandos.items() if isinstance(bandos, dict) else []):
+            if bid not in ids:
+                err.append(f"indice.json: escenario.apoyo_inicio.{gob} nombra «{bid}», que no es un bando de ese gobierno")
+            elif pos not in POSICIONES:
+                err.append(f"indice.json: escenario.apoyo_inicio.{gob}.{bid} debe ser una de {sorted(POSICIONES)}")
+    return err
+
+
+def autoprueba_apoyo_inicio() -> list:
+    """Pruebas negativas de revisar_apoyo_inicio (las corre importar_epocas.py --verificar)."""
+    err = []
+    gob = {"gob_x": {"bandos": [{"id": "b1"}]}}
+    if revisar_apoyo_inicio({"gob_x": {"b1": "dividido"}}, {"gob_x": {"b1": "dividido"}}, gob):
+        err.append("autoprueba: un apoyo_inicio bueno se rechaza")
+    for nombre, ai in (("gobierno que no existe", {"gob_y": {}}), ("bando de otro gobierno", {"gob_x": {"b2": "dividido"}}), ("posición desconocida", {"gob_x": {"b1": "neutro"}})):
+        if not revisar_apoyo_inicio(ai, ai, gob):
+            err.append(f"autoprueba: apoyo_inicio con {nombre} no se rechaza")
+    if not revisar_apoyo_inicio({"gob_x": {"b1": "dividido"}}, {}, gob):
+        err.append("autoprueba: apoyo_inicio distinto de tools/epocas_neutros.json no se rechaza")
+    return err
+
+
 NOTAS_DATASET = ("utilizable", "murió en")  # notas del dataset sobre la regla de personas: nunca llegan a un texto del juego
 
 

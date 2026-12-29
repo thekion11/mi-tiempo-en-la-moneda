@@ -9,11 +9,14 @@ extends RefCounted
 ## exigen la seguridad (tipos, ids que existen, rangos y sumas que fija leyes.json), que no depende de reglas.json: cambiar esas reglas no
 ## cambia cómo se reproduce un guardado ya hecho. Un escenario que no pasa la seguridad no se aplica y Partida.crear lo quita del partido.
 
-const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido", "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas", "conservar_cartas", "congreso", "sin_congreso", "economia", "cartas", "legitimidad", "cascara", "finales", "medidor"]  # medidor: EscenarioMedidor; cascara: EscenarioCascara; finales: EscenarioFinales; inicio, bancada y gabinete: InicioEscenario; eventos, quitar y mover: EscenarioEventos; calendario: EscenarioCalendario; jugador, rival e historia: EscenarioModos; quitar_cartas y conservar_cartas: EscenarioCartas; cartas: EscenarioCartasPropias; congreso y sin_congreso: EscenarioCamaras; economia: EscenarioEconomia; legitimidad: EscenarioLegitimidad
+const RAIZ := ["formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido", "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas", "conservar_cartas", "congreso", "sin_congreso", "economia", "cartas", "legitimidad", "cascara", "finales", "medidor", "apoyo_inicial"]  # apoyo_inicial: EscenarioApoyo; medidor: EscenarioMedidor; cascara: EscenarioCascara; finales: EscenarioFinales; inicio, bancada y gabinete: InicioEscenario; eventos, quitar y mover: EscenarioEventos; calendario: EscenarioCalendario; jugador, rival e historia: EscenarioModos; quitar_cartas y conservar_cartas: EscenarioCartas; cartas: EscenarioCartasPropias; congreso y sin_congreso: EscenarioCamaras; economia: EscenarioEconomia; legitimidad: EscenarioLegitimidad
 const NO_ESCENARIOS := ["reglas.json", "logros.json", "medidas.json"]  # archivos de data/escenarios/ que no son escenarios (reglas del formato, logros de escenario y dificultad medida con bots)
 const SECCIONES_PARTIDOS := ["quitar", "cambiar", "agregar"]
 const CAMPOS := ["nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"]
 const CAMPOS_NUEVO := ["id", "basado_en"]
+## Lo que pide y rechaza un partido (épocas: cada bando trae los suyos; sin ellos copia los del partido en que se basa). Listas de ids
+## sin repetir: categorías de las cartas o de los partidos del juego, y cargos de data/ministros.json (`ministerio`).
+const LISTAS := ["categorias_pedidas", "categorias_rechazadas", "ministerios_pedidos"]
 const CAMPOS_MINISTRO := ["alias", "partido"]
 const TEXTOS := ["nombre", "alias_bloque", "lider_nombre"]
 const RUTA_REGLAS := "res://data/escenarios/reglas.json"
@@ -113,7 +116,8 @@ static func forma_valida(esc: Variant) -> bool:
 		return false
 	if not InicioEscenario.forma_valida(e) or not EscenarioEventos.forma_valida(e) or not EscenarioCalendario.forma_valida(e) or not EscenarioModos.forma_valida(e) \
 			or not EscenarioCartas.forma_valida(e) or not EscenarioCartasPropias.forma_valida(e) or not EscenarioCamaras.forma_valida(e) \
-			or not EscenarioEconomia.forma_valida(e) or not EscenarioLegitimidad.forma_valida(e) or not EscenarioCascara.forma_valida(e) or not EscenarioFinales.forma_valida(e) or not EscenarioMedidor.forma_valida(e):
+			or not EscenarioEconomia.forma_valida(e) or not EscenarioLegitimidad.forma_valida(e) or not EscenarioCascara.forma_valida(e) or not EscenarioFinales.forma_valida(e) or not EscenarioMedidor.forma_valida(e) \
+			or not EscenarioApoyo.forma_valida(e):
 		return false
 	return JSON.stringify(e).length() <= int(r.get("max_bytes", 0))
 
@@ -182,8 +186,12 @@ static func _errores_campos(c: Variant, quien: String, datos: Dictionary, r: Dic
 	for k in (c as Dictionary).keys():
 		var campo := String(k)
 		var v: Variant = c[k]
-		if not (campo in CAMPOS) and not (campo in extra):
+		if not (campo in CAMPOS) and not (campo in extra) and not (campo in LISTAS):
 			out.append("%s: campo desconocido «%s»." % [quien, campo])
+		elif campo in LISTAS:
+			var validos := EscenarioListas.ids_lista(datos, campo)
+			if not (v is Array) or (v as Array).any(func(x: Variant) -> bool: return not (x is String) or not validos.has(x) or (v as Array).count(x) > 1):
+				out.append("%s: «%s» lleva ids del juego sin repetir." % [quien, campo])
 		elif campo in TEXTOS:
 			var m := _texto_ok(v, int(r.get("max_alias" if campo == "lider_nombre" else "max_nombre", 0)), true, r, politica)
 			if m != "":
@@ -285,6 +293,7 @@ static func _errores_finales(e: Dictionary, datos: Dictionary, r: Dictionary, ou
 		out.append("Los partidos suman %d diputados y la Cámara tiene %d." % [cam, int(hc["total_diputados"])])
 	InicioEscenario.errores(e, dt, final, out)  # inicio en el gobierno, bancada propia y gabinete sugerido (Fase 4)
 	EscenarioModos.errores(e, final, r, out, politica)  # modos de época: jugar como, rival real e historia siguiente
+	EscenarioApoyo.errores(e, datos, final, out)  # apoyo inicial de los bandos de gobierno y de oposición (épocas)
 	var mins: Variant = e.get("ministros", {})
 	if not (mins is Dictionary):
 		out.append("«ministros» debe ser un objeto.")
@@ -311,8 +320,8 @@ static func _errores_finales(e: Dictionary, datos: Dictionary, r: Dictionary, ou
 			out.append("Ministro «%s»: el partido «%s» no está en el escenario." % [String(mid), str(c["partido"])])
 
 
-static func _poner(p: Dictionary, c: Dictionary) -> void:
-	## Copia en el partido `p` los campos permitidos de `c` (ya validados).
+static func _poner(p: Dictionary, c: Dictionary, temas: Dictionary) -> void:
+	## Copia en el partido `p` los campos permitidos de `c` (ya validados). `temas`: los de las cartas de gobierno (EscenarioCartas.temas).
 	for k in c.keys():
 		var campo := String(k)
 		if campo == "ideologia":
@@ -326,6 +335,11 @@ static func _poner(p: Dictionary, c: Dictionary) -> void:
 			p["lider"] = lider
 		elif campo in ["escanos_senado", "escanos_camara"]:
 			p[campo] = int(c[k])
+		elif campo in LISTAS:
+			p[campo] = (c[k] as Array).map(func(x: Variant) -> String: return String(x))
+			if campo == "categorias_pedidas" and not (c[k] as Array).is_empty() and p.get("peticion") is Dictionary:
+				var con_cartas: Array = (c[k] as Array).filter(func(x: Variant) -> bool: return temas.has(String(x)))  # temas con cartas de gobierno
+				p["peticion"] = (p["peticion"] as Dictionary).merged({"categoria_carta": String((con_cartas if not con_cartas.is_empty() else c[k]).front())}, true)
 		elif campo in CAMPOS:
 			p[campo] = String(c[k])
 
@@ -342,6 +356,7 @@ static func _catalogo(datos: Dictionary, e: Dictionary) -> Array:
 	var quitar: Array = ps.get("quitar", [])
 	var cambiar: Dictionary = ps.get("cambiar", {})
 	var orig := _originales(datos)
+	var temas := EscenarioCartas.temas(datos, e)
 	var final: Array = []
 	for p in datos.get("coalicion", []):
 		var id := String(p["id"])
@@ -349,7 +364,7 @@ static func _catalogo(datos: Dictionary, e: Dictionary) -> Array:
 			continue
 		var q: Dictionary = (p as Dictionary).duplicate(true)
 		if cambiar.has(id):
-			_poner(q, cambiar[id])
+			_poner(q, cambiar[id], temas)
 		final.append(q)
 	for a in ps.get("agregar", []):
 		var base: Dictionary = orig[String(a["basado_en"])]
@@ -365,8 +380,9 @@ static func _catalogo(datos: Dictionary, e: Dictionary) -> Array:
 		var c: Dictionary = (a as Dictionary).duplicate()
 		c.erase("id")
 		c.erase("basado_en")
-		_poner(q, c)
+		_poner(q, c, temas)
 		final.append(q)
+	EscenarioApoyo.marcar(final, e)  # apoyo inicial por partido (sim/escenario_apoyo.gd)
 	EscenarioBloques.marcar(final, e)  # bloques que votan unidos (sim/escenario_bloques.gd)
 	if EscenarioCongreso.hay(e):  # Congreso «elegido»: los escaños salen de la fuerza por región (sim/escenario_congreso.gd)
 		EscenarioCongreso.aplicar(datos, final, e[EscenarioCongreso.CAMPO], e)

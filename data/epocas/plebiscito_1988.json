@@ -491,12 +491,12 @@
      "id": "ev_1988_noche",
      "fecha": "1988-10-06",
      "titulo": "La noche del 5 de octubre",
-     "descripcion": "De madrugada el Ministerio del Interior reconoce 53,3 % para el No. El gobierno y la Junta deben decidir si aceptan el resultado.",
+     "descripcion": "De madrugada el Ministerio del Interior entrega el cómputo oficial. El gobierno y la Junta deben decidir si reconocen el resultado sin demora.",
      "categoria": "politica",
      "tipo": "crisis",
      "opciones": [
       {
-       "texto": "Reconocer la derrota y seguir el itinerario constitucional",
+       "texto": "Reconocer el resultado y seguir el itinerario constitucional",
        "efectos": [
         {
          "ind": "aprobacion",
@@ -530,7 +530,7 @@
        ]
       }
      ],
-     "lo_que_paso": "El resultado fue aceptado; el Tricel lo oficializó el 8 de noviembre.",
+     "lo_que_paso": "De madrugada el Ministerio del Interior reconoció 53,3 % para el No. El resultado fue aceptado; el Tricel lo oficializó el 8 de noviembre.",
      "fuente": "uchile_recuento",
      "cifras_ilustrativas": true
     },

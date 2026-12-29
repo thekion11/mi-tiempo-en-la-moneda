@@ -354,8 +354,7 @@
      "desde": 0.72,
      "hasta": 1,
      "camara": "llegada",
-     "texto": "{ultima}. La promesa más repetida llegó al andén.",
-     "sin_estaciones": "La promesa más repetida llegó al andén."
+     "texto": "La promesa más repetida llegó al andén."
     }
    ]
   },

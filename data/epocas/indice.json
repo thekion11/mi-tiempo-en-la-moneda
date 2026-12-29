@@ -9,6 +9,18 @@
    "oposicion": "Oposición",
    "dividido": "Dividido"
   },
+  "apoyo_posicion": {
+   "gobierno": 8.0,
+   "oposicion": -8.0
+  },
+  "apoyo_inicio": {
+   "gob_balmaceda_1886": {
+    "nacional_1886": "dividido",
+    "radical_1886": "dividido",
+    "conservador_1886": "dividido",
+    "democratico_1887": "dividido"
+   }
+  },
   "lider_neutro": "Jefatura de bancada {sigla}",
   "nombre_generico": "Bancada {n} ({bloque})",
   "sigla_generica": "B{n}",
@@ -113,7 +125,7 @@
    "sin_informe": "Sin informe económico trimestral: el del juego usa la tasa de política monetaria, la meta de inflación y series de hoy, que no corresponden a la época."
   },
   "eventos_genericos": {
-   "nota": "Copia de tools/epocas_eventos_genericos.json (clasificación a mano con su razón; ver ese archivo). «desde»: primer año en que el evento genérico tiene sentido; Epoca.a_escenario lo quita de los gobiernos que empiezan antes (campo «quitar_eventos» del escenario). Los eventos que no están aquí son atemporales. «fecha_fija»: eventos anclados a una fecha civil que Epoca.a_escenario mueve a esa fecha de la época (campo «mover_eventos»). «mandato_anios»: eventos que solo quedan en los gobiernos de ese largo.",
+   "nota": "Copia de tools/epocas_eventos_genericos.json (clasificación a mano con su razón; ver ese archivo). «desde»: primer año en que el evento genérico tiene sentido; Epoca.a_escenario lo quita de los gobiernos que empiezan antes («quitar_eventos»); los que no están aquí son atemporales. «fecha_fija»: anclados a una fecha civil, van a esa fecha de la época («mover_eventos»). «mandato_anios»: solo en gobiernos de ese largo. «desde_el_fin»: a la misma distancia del fin real del mandato que en el juego (la elección presidencial). «en_curso»: al azar, desde el 1 de enero de su «desde» si el gobierno sigue en funciones.",
    "desde": {
     "evt_senado_energia_d36": 1990,
     "evt_sequia_norte": 1925,
@@ -738,19 +750,35 @@
     "evt_mitad_mandato_a3": 4
    },
    "con_congreso": [
+    "evt_cuenta_publica_a1",
     "evt_presupuesto_a1",
+    "evt_cuenta_publica_a2",
     "evt_presupuesto_a2",
+    "evt_cuenta_publica_a3",
     "evt_presupuesto_a3",
     "evt_presupuesto_a4",
+    "evt_cuenta_publica_a4",
+    "evt_acusacion",
     "evt_vota_presupuesto_a1",
     "evt_vota_presupuesto_a2",
     "evt_vota_presupuesto_a3",
     "evt_vota_presupuesto_a4",
+    "evt_presup_decision_a1",
+    "evt_presup_decision_a2",
+    "evt_presup_decision_a3",
+    "evt_presup_decision_a4",
+    "evt_elecciones_a4",
+    "evt_comision_hacienda"
+   ],
+   "desde_el_fin": [
     "evt_elecciones_a4"
+   ],
+   "en_curso": [
+    "evt_terremoto"
    ]
   },
   "cartas": {
-   "nota": "Copia de tools/epocas_cartas.json (clasificación con su método y razón; ver ese archivo). «desde»: primer año en que la carta tiene sentido; Epoca.a_escenario la quita de los gobiernos que empiezan antes (campo «quitar_cartas» del escenario), junto con las que se desbloquean con un evento que se quita, y deja las necesarias para el piso del mazo (EscenarioCartas.reservar). Las cartas que no están aquí son atemporales.",
+   "nota": "Copia de tools/epocas_cartas.json (clasificación con su método y razón; ver ese archivo). «desde»: primer año en que la carta tiene sentido; Epoca.a_escenario la quita de los gobiernos que empiezan antes (campo «quitar_cartas» del escenario), junto con las que se desbloquean con un evento que se quita, y deja las necesarias para el piso del mazo (EscenarioCartas.reservar). Las cartas que no están aquí son atemporales. «con_congreso»: las que suponen un Congreso en funciones; se quitan de los gobiernos sin Congreso y el piso del mazo no las devuelve.",
    "desde": {
     "viv_acelerar": 1953,
     "com_metro_suroriente": 1968,
@@ -2802,7 +2830,15 @@
     "vit_cul_gira": 2018,
     "vit_cul_bibliotecas": 2018,
     "vit_cul_patrimonio": 2018
-   }
+   },
+   "con_congreso": [
+    "pol_acuerdo",
+    "cur_politica_mesa_oposicion",
+    "cur_politica_protocolo_comites",
+    "cur_politica_agenda_senado",
+    "cur_politica_acuerdo_legislatura",
+    "cur_social_pensiones_aporte"
+   ]
   },
   "propias": {
    "nota": "Copia de tools/epocas_cartas_propias.json y tools/epocas_eventos_propios.json (contenido curado con su fuente; ver esos archivos). Epoca.a_escenario lleva al escenario de cada gobierno las cartas («cartas») y los eventos genéricos («eventos», id «esc_g_…») cuyo rango de años toca el período del gobierno (sim/epoca_propias.gd); «ramas» (tools/epocas_ramas.json, sim/epoca_ramas.gd) y «mecanicas» (tools/epocas_mecanicas.json, sim/epoca_mecanica.gd).",
@@ -5193,7 +5229,7 @@
         "delta": -1
        }
       ],
-      "dato_real": "La Ley de Comuna Autónoma del 24 de diciembre de 1891 entregó a las municipalidades la policía de seguridad, la higiene y la organización de las elecciones.",
+      "dato_real": "La Ley de Comuna Autónoma, promulgada el 22 y publicada el 24 de diciembre de 1891, entregó a las municipalidades la policía de seguridad, la higiene y la organización de las elecciones.",
       "fuente": "BCN, Historia Política Legislativa: Periodo 1891-1925"
      }
     },
@@ -19065,7 +19101,7 @@
        "umbral": 50,
        "si": {
         "titulo": "El conteo es transparente",
-        "descripcion": "Con garantías en $valor de 100, el conteo paralelo y el oficial coinciden durante la noche. El No gana con el 56 % y el resultado se reconoce sin demora: empieza la transición pactada.",
+        "descripcion": "Con garantías en $valor de 100, el conteo paralelo y el oficial coinciden durante la noche y el resultado se reconoce sin demora.",
         "efectos": [
          {
           "ind": "aprobacion",
@@ -19083,7 +19119,7 @@
        },
        "no": {
         "titulo": "Una noche de incertidumbre",
-        "descripcion": "Con garantías en $valor de 100, los cómputos oficiales se retrasan y circulan rumores. El No gana igual con el 56 %, pero el gobierno queda bajo sospecha dentro y fuera del país.",
+        "descripcion": "Con garantías en $valor de 100, los cómputos oficiales se retrasan y circulan rumores. El resultado llega igual, pero el gobierno queda bajo sospecha dentro y fuera del país.",
         "efectos": [
          {
           "ind": "aprobacion",
@@ -20974,6 +21010,9 @@
     },
     "redes": {
      "desde": 2008
+    },
+    "obras_voz": {
+     "desde": 1990
     }
    },
    "elenco": {
@@ -21202,11 +21241,11 @@
     },
     "gob_alessandri_1932": {
      "senadores": 45,
-     "diputados": 143
+     "diputados": 142
     },
     "gob_aguirre_cerda_1938": {
      "senadores": 45,
-     "diputados": 143
+     "diputados": 146
     },
     "gob_aylwin_1990": {
      "senadores": 47,
@@ -21377,13 +21416,14 @@
       "si": [
        {
         "ind": "aprobacion",
-        "bajo": 72
+        "bajo": 66
        }
       ],
       "titulo": "El No ganó el plebiscito",
       "texto": "El 5 de octubre de 1988 el No ganó con el 55,99 % y el Sí sacó el 44,01 %, sobre los votos válidos. El régimen reconoció el resultado en la madrugada del 6 de octubre y en diciembre de 1989 hubo elecciones presidenciales y parlamentarias.",
       "evitado": "Final alternativo: en tu partida ganó el Sí, y con eso empezaba un nuevo periodo presidencial de ocho años. No fue lo que pasó: el 5 de octubre de 1988 ganó el No con el 55,99 % (votos válidos), y el 11 de marzo de 1990 asumió un gobierno elegido.",
       "termina": true,
+      "al_amanecer": true,
       "fuente": "Tribunal Calificador de Elecciones: Actas del plebiscito del 5 de octubre de 1988"
      }
     ]

@@ -81,7 +81,7 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 	var inst := EpocaDesignados.separar(cfg, g, bandos)  # senadores designados y vitalicios (1990-2006): bandos propios con escaños fijos
 	var cam := _pesos(bandos, "escanos_camara", [])
 	var sen := _pesos(bandos, "escanos_senado", cam)
-	var unidos := _recortar(bandos, cam, sen, int(r.get("max_partidos", 0)), cfg)
+	var unidos := EpocaRecorte.recortar(bandos, cam, sen, int(r.get("max_partidos", 0)), cfg)
 	bandos = unidos[0]
 	cam = unidos[1]
 	sen = unidos[2]
@@ -97,6 +97,7 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 	var usados := {"id": {}, "sigla": {}, "nombre": {}}
 	for i in range(bandos.size()):
 		agregar.append(_partido(datos, bandos[i], i, esc_sen[i], esc_cam[i], usados, cfg, r, nombres_reales))
+	var apoyo := EscenarioApoyo.de_bandos(cfg, gob_id, bandos, agregar)  # bandos del gobierno histórico más contentos al entrar a tu coalición, los de oposición menos
 	var desde := String(g["desde"]).left(4)
 	var hasta := String(g["hasta"]).left(4)
 	var vals := {"gobernante": String(g["gobernante"]["nombre"]), "periodo": desde if desde == hasta else desde + "-" + hasta,
@@ -113,6 +114,8 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 		"quitar_eventos_reales": true,  # las leyes y hechos con fecha de 2025-2026 no caben en otra época (EscenarioEventos)
 	}
 	EpocaDesignados.campo(bandos, agregar, camaras, inst)  # congreso.institucionales: no se eligen ni entran a la coalición
+	if not apoyo.is_empty():
+		esc[EscenarioApoyo.CAMPO] = apoyo
 	esc.merge(camaras)  # «congreso» o «sin_congreso» (EscenarioCamaras); nada si las cámaras son las de hoy
 	if cfg.get("inicio") is String:
 		esc["inicio"] = String(cfg["inicio"])  # se vive el gobierno desde La Moneda (InicioEscenario, Fase 4)
@@ -120,10 +123,13 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 	if inicio != String(datos["leyes"]["calendario"]["fecha_inicio_mandato"]):
 		esc["calendario"] = EpocaCascara.calendario(datos, cfg, g, inicio)  # fechas de la época y duración real del gobierno (R2)
 	var dl := EscenarioCalendario.datos_con(datos, esc)  # datos con el mandato de la época: los días y semanas de lo que sigue se miden en él
-	var fuera := genericos_fuera(datos, cfg, int(inicio.left(4)), anios_mandato(g)) + EpocaCascara.eventos_fuera(datos, cfg, int(inicio.left(4)))
+	var fcas := EpocaCascara.eventos_fuera(datos, cfg, int(inicio.left(4)))
+	var fuera := genericos_fuera(datos, cfg, int(inicio.left(4)), anios_mandato(g)) + fcas
 	if esc.has("calendario"):  # eventos anclados a una fecha civil: a esa fecha de la época, o fuera si cae después del mandato
 		var ff := EpocaEventos.fechas_fijas(dl, cfg, inicio, fuera)
 		fuera = ff[1]
+		EpocaEventos.desde_el_fin(datos, dl, cfg, ff[0], fuera)  # la elección presidencial, contada desde el fin real (R1 · E6)
+		EpocaEventos.en_curso(dl, cfg, inicio, ff[0], fuera, fcas)  # al azar desde el año de su «desde» (el terremoto de 1965 con Frei)
 		if not (ff[0] as Dictionary).is_empty():
 			esc["mover_eventos"] = ff[0]
 	if not con_congreso:  # sin Congreso: fuera las acusaciones, las votaciones de la oposición y los que la clasificación marca «con_congreso»
@@ -140,7 +146,7 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 	var propias := EpocaPropias.cartas(dl, cfg, g, r)  # cartas escritas para la época, con su vigencia: van en el escenario (EscenarioCartasPropias)
 	var pozos := EscenarioCartasPropias.pozos({EscenarioCartasPropias.CAMPO: propias, EscenarioCalendario.CAMPO: esc.get(EscenarioCalendario.CAMPO, {})},
 		datos["leyes"])  # llenan el piso antes que el juego (con vigencia, solo los años que cubren)
-	var cartas := cartas_fuera(datos, cfg, int(inicio.left(4)), fuera, pozos)
+	var cartas := cartas_fuera(datos, cfg, int(inicio.left(4)), fuera, pozos, not con_congreso)  # sin Congreso, fuera las cartas que lo suponen
 	if not cartas.is_empty():  # mazo por época: cartas posteriores al inicio del gobierno, con el piso del mazo, en la lista más corta
 		var lc := EscenarioCartas.lista_corta(datos, cartas)  # quitar_cartas o, si quedan menos, conservar_cartas (las épocas antiguas)
 		esc[String(lc[0])] = lc[1]
@@ -185,12 +191,17 @@ static func genericos_fuera(datos: Dictionary, cfg: Dictionary, anio: int, anios
 	return out
 
 
-static func cartas_fuera(datos: Dictionary, cfg: Dictionary, anio: int, eventos_fuera: Array, pozos_propias: Array = []) -> Array:
+static func cartas_fuera(datos: Dictionary, cfg: Dictionary, anio: int, eventos_fuera: Array, pozos_propias: Array = [], sin_congreso := false) -> Array:
 	## Ids de las cartas del juego que no entran en un gobierno que empieza en `anio`, en el orden del catálogo: las de «desde» posterior
 	## (indice.json › escenario.cartas, copia de tools/epocas_cartas.json) y las que se desbloquean con un evento que la partida no tiene
 	## (los de `eventos_fuera` y los de fecha real de hoy, que quita `quitar_eventos_reales`), salvo las que vuelven por el piso del mazo
 	## (EscenarioCartas.reservar: las de uso libre más antiguas que hagan falta). Las que no tienen año son atemporales y se quedan.
+	## `sin_congreso`: también las que suponen un Congreso en funciones (indice.json › escenario.cartas.con_congreso), que el piso no devuelve.
 	var desde: Dictionary = (cfg.get("cartas", {}) as Dictionary).get("desde", {})
+	var fijas := {}
+	if sin_congreso:
+		for id in (cfg.get("cartas", {}) as Dictionary).get("con_congreso", []):
+			fijas[String(id)] = true
 	var sin_evento := {}
 	for id in eventos_fuera:
 		sin_evento[String(id)] = true
@@ -201,9 +212,9 @@ static func cartas_fuera(datos: Dictionary, cfg: Dictionary, anio: int, eventos_
 	for c in datos.get("cartas", []):
 		var id := String(c["id"])
 		var ev: Variant = (c["disponibilidad"] as Dictionary).get("evento") if c.get("disponibilidad") is Dictionary else null
-		if (desde.has(id) and int(desde[id]) > anio) or (ev != null and sin_evento.has(String(ev))):
+		if (desde.has(id) and int(desde[id]) > anio) or (ev != null and sin_evento.has(String(ev))) or fijas.has(id):
 			out.append(id)
-	return EscenarioCartas.reservar(datos, out, desde, pozos_propias)  # las cartas propias de la época cuentan para el piso (ronda 2)
+	return EscenarioCartas.reservar(datos, out, desde, pozos_propias, fijas)  # las cartas propias de la época cuentan para el piso (ronda 2)
 
 
 static func anios_mandato(g: Dictionary) -> int:
@@ -279,47 +290,6 @@ static func _repartir(pesos: Array, total: int) -> Array:
 	return base
 
 
-static func _recortar(bandos: Array, cam: Array, sen: Array, maximo: int, cfg: Dictionary) -> Array:
-	## Con más bandos que el máximo de partidos se quedan los de más peso en la Cámara (empates por orden) y el resto se une en «Otros
-	## bandos» (pesos sumados, ideología promedio ponderada). Devuelve [bandos, cam, sen] en el orden original.
-	if maximo <= 0 or bandos.size() <= maximo:
-		return [bandos, cam, sen]
-	var orden: Array = range(bandos.size())
-	orden.sort_custom(func(a: int, b: int) -> bool: return float(cam[a]) > float(cam[b]) or (float(cam[a]) == float(cam[b]) and a < b))
-	var quedan := {}
-	for k in range(maximo - 1):
-		quedan[int(orden[k])] = true
-	var nb: Array = []
-	var nc: Array = []
-	var ns: Array = []
-	var otros: Dictionary = (cfg.get("otros", {}) as Dictionary).duplicate(true)
-	var sueltos: Array = []
-	var oc := 0.0
-	var os := 0.0
-	for i in range(bandos.size()):
-		if quedan.has(i):
-			nb.append(bandos[i])
-			nc.append(cam[i])
-			ns.append(sen[i])
-		else:
-			sueltos.append(i)
-			oc += float(cam[i])
-			os += float(sen[i])
-	var eco := 0.0
-	var inst := 0.0
-	for i in sueltos:
-		var peso := float(cam[i]) if oc > 0.0 else 1.0  # ponderada por la Cámara; sin peso, promedio simple
-		eco += float(bandos[i]["ideologia"].get("eco", 0.0)) * peso
-		inst += float(bandos[i]["ideologia"].get("inst", 0.0)) * peso
-	var div := oc if oc > 0.0 else float(sueltos.size())
-	otros["ideologia"] = {"eco": eco / div, "inst": inst / div}
-	otros["lider"] = null
-	nb.append(otros)
-	nc.append(oc)
-	ns.append(os)
-	return [nb, nc, ns]
-
-
 static func _base_cercana(datos: Dictionary, ide: Dictionary) -> String:
 	## Partido del juego con la ideología más cercana (distancia en eco e inst); empates por orden de data/coalicion.json.
 	var mejor := ""
@@ -355,9 +325,11 @@ static func _partido(datos: Dictionary, b: Dictionary, i: int, sen: int, cam: in
 		regiones[String(reg["id"])] = true
 	if not regiones.has(region):
 		region = String((cfg.get("generico", {}) as Dictionary).get("region_fuerte", ""))
-	return {"id": _id(PREFIJO + String(b.get("id", "")), usados["id"], cfg), "basado_en": _base_cercana(datos, ide), "nombre": nombre, "sigla": sigla,
+	var p := {"id": _id(PREFIJO + String(b.get("id", "")), usados["id"], cfg), "basado_en": _base_cercana(datos, ide), "nombre": nombre, "sigla": sigla,
 		"alias_bloque": _texto(bloque, int(r.get("max_nombre", 0)), r), "ideologia": ide, "region_fuerte": region, "lider_nombre": lider_txt,
 		"escanos_senado": sen, "escanos_camara": cam}
+	p.merge(EpocaBandoListas.de(datos, b))  # lo que el bando pide y rechaza, no lo del partido de hoy en que se basa (ids que el juego no tiene, fuera)
+	return p
 
 
 static func _id(bruto: String, usados: Dictionary, cfg: Dictionary) -> String:
