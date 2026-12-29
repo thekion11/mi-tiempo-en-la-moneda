@@ -3843,7 +3843,7 @@ msgstr "Countries"
 
 #: game/componentes/panel_mundo.gd:7
 msgid "Vecinos"
-msgstr "Neighbours"
+msgstr "Neighbors"
 
 #: game/componentes/panel_nacion.gd:58
 msgid "Aprobación "
@@ -21974,3 +21974,9 @@ msgstr "CAPITAL"
 
 msgid "lo que pones para sacarla"
 msgstr "what you spend to get it done"
+
+msgid "casa"
+msgstr "home"
+
+msgid "casas"
+msgstr "homes"

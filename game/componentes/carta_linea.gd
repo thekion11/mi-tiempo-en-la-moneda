@@ -2,7 +2,7 @@ class_name CartaLinea
 extends CartaUI
 ## Carta para construir líneas propias (dueño, 28-dic-2026: «que sea estilo cartas y que no se vea como un formulario»): la misma carta de la mano
 ## (marco, dibujo, cinta, gema y fichas) con contenido libre. La usan los tipos de línea, los consejos y el proyecto.
-## `carta`: {id, titulo, dibujo: ruta, cinta, color, gema, gema_color, fichas: [[texto, 1 bueno · -1 malo · 0 neutro]]}.
+## `carta`: {id, titulo, dibujo: ruta, cinta, color, gema, gema_color, fichas: [[texto, 1 bueno · -1 malo · 0 neutro]], muda: solo el dibujo}.
 
 const NEUTRO := Color("#2C5675")
 
@@ -51,6 +51,8 @@ func _pintar(ci: CanvasItem) -> void:
 			ci.draw_style_box(CajasCompartidas.caja(Color(Tema.ORO, 0.07), 16 + k * 2), Rect2(-g, -g, w + g * 2.0, size.y + g * 2.0))
 	ci.draw_style_box(CajasCompartidas.degradada(Color("#FFE08A"), Color("#B8851A"), 13) if elegida else CajasCompartidas.degradada(Color("#AEBCCB"), Color("#5D6E80"), 13), Rect2(Vector2.ZERO, size))
 	ci.draw_style_box(CajasCompartidas.degradada(Color("#12395C"), Color("#0A2037"), 11), Rect2(Vector2(2.5, 2.5), size - Vector2(5, 5)))
+	if carta.get("muda", false):
+		return
 	var fin := 5.0 + _alto_arte()
 	var lineas := _lineas_titulo()
 	var tit := _titulo_ajustado(String(carta["titulo"]), w - 14.0, _letra(11.0), lineas)
@@ -83,5 +85,7 @@ func _lineas_titulo() -> int:
 
 
 func _alto_arte() -> float:
-	## Con tres fichas el dibujo cede lugar para que el nombre se lea entero.
+	## Con tres fichas el dibujo cede lugar para que el nombre se lea entero; en la muda ocupa toda la carta.
+	if carta.get("muda", false):
+		return size.y - 10.0
 	return super() - (18.0 * _k() if (carta.get("fichas", []) as Array).size() > 2 else 0.0)

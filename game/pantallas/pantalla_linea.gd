@@ -273,8 +273,7 @@ func _guia() -> String:
 
 
 func _consejo(id: String) -> Dictionary:
-	var k := id.trim_prefix("c")
-	return consejos[int(k)] if id.begins_with("c") and k.is_valid_int() and int(k) < consejos.size() else {}
+	return consejos[int(id)] if id.begins_with("c") and id.substr(1).is_valid_int() and int(id) < consejos.size() else {}
 
 
 func _al_elegir_carta(_id: String) -> void:
@@ -372,14 +371,16 @@ func _volver_al_mapa() -> void:
 func _poner_hoja(h: HojaProyecto) -> void:
 	_quitar_hoja()
 	_hoja = h
+	mesa.hide()  # tapada: sin esto el teclado llegaba a sus botones
 	add_child(h)
 
 
 func _quitar_hoja() -> void:
+	mesa.show()
 	if _hoja != null:
-		remove_child(_hoja)
 		_hoja.queue_free()
-		_hoja = null
+		remove_child(_hoja)
+	_hoja = null
 
 
 # ---------------------------------------------------------------- nombres, aprobar y salir

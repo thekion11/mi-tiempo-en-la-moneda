@@ -1,7 +1,7 @@
 class_name MazoAnalisis
 extends VBoxContainer
 ## El análisis completo de una línea como un mazo: una carta grande a la vez y, abajo, todas en abanico. Se cambia tocando otra, deslizando
-## hacia el lado o con las flechas (en pantallas bajas, donde el abanico no cabe).
+## hacia el lado, con las flechas del teclado o con las de la pantalla (en las bajas, donde el abanico no cabe).
 
 const ESCALA := 0.6  # de las cartas del abanico
 const DESLIZA := 60.0  # px hacia el lado para pasar de carta
@@ -34,11 +34,13 @@ func _ready() -> void:
 	if Tema.pantalla_baja() or Disposicion.activa():
 		add_child(_flechas())
 	else:
+		_cuenta = Tema.etiqueta_corta("", 14, Tema.TEXTO, false, 700)
+		_cuenta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		add_child(_cuenta)
 		_mano = ManoLinea.new()
 		_mano.escala = ESCALA
 		_mano.custom_minimum_size = Vector2(0, _mano.alto())
 		_mano.elegida.connect(func(id: String) -> void: ir(_indice(id)))
-		_mano.jugada.connect(func(_id: String) -> void: ir(cual + 1))
 		add_child(_mano)
 	_mostrar(0)
 
@@ -83,8 +85,7 @@ func _mostrar(lado: int) -> void:
 	_rollo.scroll_vertical = 0
 	if _mano != null:
 		_mano.pintar(_cartas.map(func(x: Dictionary) -> Dictionary: return _chica(x)), String(d["id"]))
-	else:
-		_cuenta.text = Idioma.t("%d de %d") % [cual + 1, _cartas.size()]
+	_cuenta.text = "%s · %s" % [d["titulo"], Idioma.t("%d de %d") % [cual + 1, _cartas.size()]]
 	if lado != 0 and Movimiento.activo():
 		c.modulate.a = 0.0
 		c.pivot_offset = Vector2(_rollo.size.x * 0.5, _rollo.size.y)
@@ -97,6 +98,7 @@ func _mostrar(lado: int) -> void:
 static func _chica(x: Dictionary) -> Dictionary:
 	var c := x.duplicate()
 	c.erase("cuerpo")
+	c["muda"] = true  # tan chica no se leería: el nombre de la que está al frente va arriba del abanico
 	return c
 
 
@@ -115,12 +117,19 @@ func _grande(d: Dictionary) -> Control:
 	return c
 
 
+func _unhandled_key_input(ev: InputEvent) -> void:
+	if ev.is_action_pressed("ui_left") or ev.is_action_pressed("ui_right"):
+		get_viewport().set_input_as_handled()
+		ir(cual + (1 if ev.is_action_pressed("ui_right") else -1))
+
+
 func _input(ev: InputEvent) -> void:
 	## Deslizar hacia el lado la carta grande pasa a la que sigue.
 	if not (ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT) or not is_visible_in_tree():
 		return
 	if ev.pressed:
-		_toque = ev.position if _rollo.get_global_rect().has_point(ev.position) else Vector2.INF
+		var sobre := get_viewport().gui_get_hovered_control()  # si hay un aviso encima, el gesto es de él
+		_toque = ev.position if _rollo.get_global_rect().has_point(ev.position) and (sobre == null or _rollo == sobre or _rollo.is_ancestor_of(sobre)) else Vector2.INF
 	elif _toque != Vector2.INF:
 		var d: Vector2 = ev.position - _toque
 		_toque = Vector2.INF

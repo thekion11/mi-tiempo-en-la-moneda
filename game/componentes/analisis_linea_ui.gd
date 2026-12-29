@@ -143,17 +143,19 @@ static func _conexiones(a: Dictionary) -> VBoxContainer:
 	if lista.is_empty():
 		v.add_child(Tema.etiqueta("Ninguna estación queda a menos de 300 m de otra línea.", 13, TINTA_TONO["ojo"], false, 600))
 	for c in lista:
-		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", 6)
-		var n := Tema.etiqueta("%d · %s" % [TextosLinea.estacion(int(c["i"]), a), String(c["n"])], 13, Tema.TEXTO, false, 600)
-		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		h.add_child(n)
-		h.add_child(Tema.etiqueta_corta(Idioma.t("a %d m") % roundi(float(c["m"])) if float(c["m"]) >= 10.0 else Idioma.t("misma estación"), 12, Tema.TEXTO_SUAVE))
+		var una := VBoxContainer.new()
+		una.add_theme_constant_override("separation", 3)
+		una.add_child(Tema.etiqueta("%d · %s" % [TextosLinea.estacion(int(c["i"]), a), String(c["n"])], 13, Tema.TEXTO, false, 600))
+		var h := HFlowContainer.new()  # el nombre arriba y sus líneas abajo: en la misma fila, tres fichas lo partían letra por letra
+		h.add_theme_constant_override("h_separation", 6)
+		h.add_theme_constant_override("v_separation", 3)
 		for id in c["l"]:
 			h.add_child(ficha(String(id)))
 			if TextosLinea.apertura(String(id)) != "":
 				h.add_child(Tema.etiqueta_corta(TextosLinea.apertura(String(id)), 12, Tema.TEXTO_SUAVE))
-		v.add_child(h)
+		h.add_child(Tema.etiqueta_corta(Idioma.t("a %d m") % roundi(float(c["m"])) if float(c["m"]) >= 10.0 else Idioma.t("misma estación"), 12, Tema.TEXTO_SUAVE))
+		una.add_child(h)
+		v.add_child(una)
 	var sup := float(a["superpuesta"])
 	var texto := Idioma.t("%d %%") % roundi(sup * 100.0)
 	if sup > 0.05 and String(a["superpuesta_con"]) != "":
