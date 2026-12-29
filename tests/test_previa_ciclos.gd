@@ -87,6 +87,7 @@ func _carrera(datos: Dictionary, semilla: int, con_previa: bool, sin_salto: bool
 			m.terminar_turno()
 			guard += 1
 		vis["cerrada"] = bool(m.estado.extra["previa"]["cerrada"]) and not bool(m.estado.extra["previa"]["rechazada"])
+	vis["red_sigue"] = RedCrecimiento.hoy(m) == (m.estado.dias_carrera if m.estado.ciclo > 1 else 0) + (m.estado.turno_actual - 1) * m.estado.dias_por_turno
 	vis["etapa_campana"] = m.estado.etapa
 	vis["ciclo"] = m.estado.ciclo
 	vis["turno_campana"] = m.estado.turno_actual
@@ -226,6 +227,7 @@ func _init() -> void:
 		_check(bool(con.get("cambia", false)), "%d: se puede cambiar una lista mientras la inscripción está abierta" % semilla)
 		_check(bool(con.get("cerrada", false)), "%d: la inscripción cierra con la cuota cumplida" % semilla)
 		_check(String(con["etapa_campana"]) == "campana" and int(con["ciclo"]) == 3, "%d: después viene la segunda campaña (ciclo 3: gobierno, oposición, campaña) (%s, ciclo %d)" % [semilla, con["etapa_campana"], con["ciclo"]])
+		_check(bool(con["red_sigue"]), "%d: «Tu red» sigue el reloj de la carrera al pasar a la campaña" % semilla)
 		_check(String(con["fecha_campana"]) == String(sin["fecha_campana"]), "%d: la campaña parte el mismo día con y sin etapa previa (%s / %s)" % [semilla, con["fecha_campana"], sin["fecha_campana"]])
 		_check(not (con["listas"] as Dictionary).is_empty() and (sin["listas"] as Dictionary).is_empty(), "%d: la elección usa las listas inscritas (sin etapa previa, las automáticas)" % semilla)
 		_check(bool((con["previa1"] as Dictionary).get("delegada", false)), "%d: la primera campaña tuvo etapa previa con las listas delegadas (para que lo que sigue pruebe algo)" % semilla)

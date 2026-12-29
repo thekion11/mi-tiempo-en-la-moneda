@@ -9,7 +9,7 @@ const ORILLA := Vector2(22, 24)  # aire a los lados para los nombres de los term
 const ESTIRE := 1.35
 const LARGO_JUNTAS := 8  # puntos seguidos (cerca de 40 px) que corre junto a otra línea antes de apartarse: en un cruce no se aparta
 const CARRILES := [1.0, -1.0, 2.0, -2.0, 3.0, -3.0]
-const IMPORTA := {"terminal": 600.0, "combina": 240.0, "propia": 280.0, "fondo": 24.0}  # cuánto cuesta dejar sin nombre a cada estación
+const IMPORTA := {"terminal": 800.0, "combina": 240.0, "propia": 280.0, "fondo": 24.0}  # cuánto cuesta dejar sin nombre a cada estación
 const SIEMPRE := 6000.0  # con_todos: mejor muy apartado que sin nombre
 const RIO := Color("#CFE3EE")
 
@@ -285,13 +285,18 @@ func _draw() -> void:
 	UrbanoTrazo.circulos(self, mios)
 	for par in _uniones(propias, e):
 		draw_line(par[0], par[1], Color.WHITE, 3.0 * e, true)
-	var llenas: Array = []  # el centro de cada estación abierta: qué tan llena va
-	for l in propias:
-		var cs: Array = cargas.get(String(l["id"]), [])
-		for i in range(cs.size()):
-			llenas.append([l["estaciones"][i], 3.0 * e, cs[i]])
-	UrbanoTrazo.circulos(self, llenas)
+	UrbanoTrazo.circulos(self, _llenas(propias, e))
 	_escribir(rotular(c), e)
+
+
+func _llenas(propias: Array, e: float) -> Array:
+	## El centro de cada estación abierta: qué tan llena va. Las de una ampliación en obras no tienen (comparten el id de su línea).
+	var res: Array = []
+	for l in propias:
+		var cs: Array = [] if l.has("ampliacion") else cargas.get(String(l["id"]), [])
+		for i in range(cs.size()):
+			res.append([l["estaciones"][i], 3.0 * e, cs[i]])
+	return res
 
 
 func _mis_estaciones(l: Dictionary, e: float) -> Array:
