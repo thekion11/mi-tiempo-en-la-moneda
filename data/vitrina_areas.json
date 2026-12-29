@@ -1,0 +1,317 @@
+{
+ "nota": "Entrada 4 (29-dic-2026): cartas y eventos de siempre que son de deporte, ciencia o cultura. MotorVitrina.marcar_datos les pone «area» al cargar (y a las cartas «area_peso»: la fracción de vitrina › nivel › por_carta que suben). Generado por tools/marcar_areas_vitrina.py (reglas y razones ahí); no editar a mano. Títulos y razones son notas de desarrollo, no texto del juego.",
+ "cartas": [
+  {
+   "id": "eco_ciencia",
+   "area": "ciencia",
+   "peso": 1.0,
+   "titulo": "Fondo de ciencia e innovación",
+   "razon": "Fondo de ciencia e innovación."
+  },
+  {
+   "id": "real_ley_16441_19",
+   "area": "ciencia",
+   "peso": 0.5,
+   "titulo": "Crea institucionalidad de prospectiva y desarrollo",
+   "razon": "Institucionalidad de prospectiva basada en conocimiento (modifica la ley del Ministerio de Ciencia)."
+  },
+  {
+   "id": "real_ley_17982_19",
+   "area": "ciencia",
+   "peso": 0.5,
+   "titulo": "Uso ético de la IA en investigación biomédica",
+   "razon": "Uso ético de la IA en la investigación biomédica."
+  },
+  {
+   "id": "real_ley_15712_10",
+   "area": "cultura",
+   "peso": 0.5,
+   "titulo": "Aprueba acta de asociación de bibliotecas nacionales",
+   "razon": "Asociación iberoamericana de bibliotecas nacionales."
+  },
+  {
+   "id": "real_ley_16817_05",
+   "area": "cultura",
+   "peso": 0.5,
+   "titulo": "Reactiva el turismo y fomenta la industria audiovisual",
+   "razon": "Fomento a la industria audiovisual."
+  },
+  {
+   "id": "real_ley_17752_10",
+   "area": "cultura",
+   "peso": 0.5,
+   "titulo": "Coproducción audiovisual: acuerdo con Costa Rica",
+   "razon": "Acuerdo de coproducción audiovisual (Costa Rica)."
+  },
+  {
+   "id": "real_ley_17852_17",
+   "area": "cultura",
+   "peso": 0.5,
+   "titulo": "Financiamiento de sitios de memoria",
+   "razon": "Financiamiento de sitios de memoria (ley de Monumentos Nacionales)."
+  },
+  {
+   "id": "real_ley_18031_24",
+   "area": "cultura",
+   "peso": 0.5,
+   "titulo": "Fomento a las artes de la visualidad",
+   "razon": "Fomento a las artes de la visualidad."
+  },
+  {
+   "id": "real_ley_18094_24",
+   "area": "cultura",
+   "peso": 0.5,
+   "titulo": "Representatividad étnica en arte autóctono y folclore",
+   "razon": "Difusión del folclore y de las expresiones artísticas autóctonas."
+  },
+  {
+   "id": "real_ley_18114_10",
+   "area": "cultura",
+   "peso": 0.5,
+   "titulo": "Aprueba acuerdo de coproducción audiovisual con Brasil",
+   "razon": "Acuerdo de coproducción audiovisual (Brasil)."
+  },
+  {
+   "id": "real_ley_18267_24",
+   "area": "cultura",
+   "peso": 0.5,
+   "titulo": "Protege a teloneros chilenos en conciertos extranjeros",
+   "razon": "Modifica la ley de fomento de la música chilena (teloneros)."
+  },
+  {
+   "id": "real_ley_18272_37",
+   "area": "cultura",
+   "peso": 0.5,
+   "titulo": "Trabajo de descoladoras: patrimonio cultural inmaterial",
+   "razon": "Declara patrimonio cultural inmaterial (oficio de las descoladoras)."
+  },
+  {
+   "id": "real_ley_18466_37",
+   "area": "cultura",
+   "peso": 0.5,
+   "titulo": "Fomenta el acceso a la lectura y al libro",
+   "razon": "Fondo del Libro: acceso a la lectura y al libro."
+  },
+  {
+   "id": "real_ley_18622_24",
+   "area": "cultura",
+   "peso": 0.5,
+   "titulo": "Requisitos para fondos públicos culturales",
+   "razon": "Reglas de los fondos públicos de cultura (elegibilidad)."
+  },
+  {
+   "id": "real_ley_18628_10",
+   "area": "cultura",
+   "peso": 0.5,
+   "titulo": "Acuerdo de coproducción audiovisual con Uruguay",
+   "razon": "Acuerdo de coproducción audiovisual (Uruguay)."
+  },
+  {
+   "id": "real_ley_18688_24",
+   "area": "cultura",
+   "peso": 0.5,
+   "titulo": "Igualdad y no discriminación en fondos culturales",
+   "razon": "Reglas de los fondos públicos de cultura (igualdad y libertad de creación)."
+  },
+  {
+   "id": "real_ley_18701_24",
+   "area": "cultura",
+   "peso": 0.5,
+   "titulo": "El caballo chileno, Patrimonio Cultural Inmaterial",
+   "razon": "Declara patrimonio cultural inmaterial (el caballo chileno)."
+  },
+  {
+   "id": "real_obra_cur_atacama_centro_museo_y_parque_paleontologico_de_bahia_inglesa",
+   "area": "cultura",
+   "peso": 1.0,
+   "titulo": "Centro-Museo y Parque Paleontológico de Bahía Inglesa",
+   "razon": "Obra cultural (regla 1: museo, biblioteca, centro cultural o teatro)."
+  },
+  {
+   "id": "real_obra_cur_metropolitana_remodelacion_plaza_poniente_del_centro_cultural_gam",
+   "area": "cultura",
+   "peso": 1.0,
+   "titulo": "Remodelación Plaza Poniente del Centro Cultural GAM",
+   "razon": "Obra cultural (regla 1: museo, biblioteca, centro cultural o teatro)."
+  },
+  {
+   "id": "real_obra_cur_tarapaca_restauracion_ex_carcel_de_pisagua_para_el_centro_de_interpretacion_his",
+   "area": "cultura",
+   "peso": 1.0,
+   "titulo": "Restauración Ex Cárcel de Pisagua",
+   "razon": "Restauración patrimonial para un centro de interpretación histórica."
+  },
+  {
+   "id": "real_obra_mop_www_14321_construccion_museo_arqueologico_san_miguel_de_azap",
+   "area": "cultura",
+   "peso": 1.0,
+   "titulo": "Acelerar: Construcción Museo Arqueológico San Miguel",
+   "razon": "Obra cultural (regla 1: museo, biblioteca, centro cultural o teatro)."
+  },
+  {
+   "id": "real_obra_mop_www_14770_construccion_biblioteca_regional_de_la_araucania",
+   "area": "cultura",
+   "peso": 1.0,
+   "titulo": "Acelerar: Construcción Biblioteca Regional de La Araucanía",
+   "razon": "Obra cultural (regla 1: museo, biblioteca, centro cultural o teatro)."
+  },
+  {
+   "id": "soc_cultura",
+   "area": "cultura",
+   "peso": 1.0,
+   "titulo": "Programa de cultura y patrimonio",
+   "razon": "Programa de cultura y patrimonio."
+  },
+  {
+   "id": "real_ley_17981_35",
+   "area": "deporte",
+   "peso": 0.5,
+   "titulo": "Precisa el concepto de discapacidad en el deporte",
+   "razon": "Modifica la Ley del Deporte (discapacidad en el deporte)."
+  },
+  {
+   "id": "real_ley_18070_37",
+   "area": "deporte",
+   "peso": 0.5,
+   "titulo": "Responsabilidad social de las sociedades deportivas",
+   "razon": "Responsabilidad social de las sociedades anónimas deportivas."
+  },
+  {
+   "id": "real_ley_18176_35",
+   "area": "deporte",
+   "peso": 0.5,
+   "titulo": "Inclusión de personas con discapacidad en el deporte",
+   "razon": "Modifica la Ley del Deporte (inclusión de personas con discapacidad)."
+  },
+  {
+   "id": "real_ley_18205_29",
+   "area": "deporte",
+   "peso": 0.5,
+   "titulo": "Reconoce al fútbol amateur como de interés público",
+   "razon": "Proyecto de ley de la materia Deportes (regla 2)."
+  },
+  {
+   "id": "real_ley_18325_06",
+   "area": "deporte",
+   "peso": 0.5,
+   "titulo": "Nacionalidad para deportistas de alto rendimiento",
+   "razon": "Régimen para nacionalizar deportistas de alto rendimiento."
+  },
+  {
+   "id": "real_ley_18382_29",
+   "area": "deporte",
+   "peso": 0.5,
+   "titulo": "Deporte: resguardo de menores en actividades físicas",
+   "razon": "Proyecto de ley de la materia Deportes (regla 2)."
+  },
+  {
+   "id": "real_ley_18542_29",
+   "area": "deporte",
+   "peso": 0.5,
+   "titulo": "Ley del Deporte: difundir deportes en los medios",
+   "razon": "Proyecto de ley de la materia Deportes (regla 2)."
+  },
+  {
+   "id": "real_ley_18685_29",
+   "area": "deporte",
+   "peso": 0.5,
+   "titulo": "Deporte senior y máster en todo el ciclo vital",
+   "razon": "Proyecto de ley de la materia Deportes (regla 2)."
+  },
+  {
+   "id": "real_ley_18730_29",
+   "area": "deporte",
+   "peso": 0.5,
+   "titulo": "Contrato especial a deportistas fuera del fútbol",
+   "razon": "Proyecto de ley de la materia Deportes (regla 2)."
+  },
+  {
+   "id": "real_obra_conc_concesion_estadio_techado_parque_o_higgins",
+   "area": "deporte",
+   "peso": 1.0,
+   "titulo": "Relicitar: Estadio Techado Parque O’Higgins",
+   "razon": "Obra deportiva (regla 1: estadio, polideportivo, velódromo o gimnasio)."
+  },
+  {
+   "id": "real_obra_conc_segunda_concesion_estadio_techado_parque_o_higgins",
+   "area": "deporte",
+   "peso": 1.0,
+   "titulo": "2.ª Concesión Estadio Techado Parque O’Higgins",
+   "razon": "Obra deportiva (regla 1: estadio, polideportivo, velódromo o gimnasio)."
+  },
+  {
+   "id": "real_obra_cur_maule_construccion_polideportivo_comuna_de_yerbas_buenas",
+   "area": "deporte",
+   "peso": 1.0,
+   "titulo": "Acelerar: Construcción Polideportivo comuna de Yerbas Buenas",
+   "razon": "Obra deportiva (regla 1: estadio, polideportivo, velódromo o gimnasio)."
+  },
+  {
+   "id": "real_obra_cur_metropolitana_estadio_la_montura_san_miguel",
+   "area": "deporte",
+   "peso": 1.0,
+   "titulo": "Inaugurar: Estadio La Montura, San Miguel",
+   "razon": "Obra deportiva (regla 1: estadio, polideportivo, velódromo o gimnasio)."
+  },
+  {
+   "id": "real_obra_cur_metropolitana_estadio_municipal_roberto_bravo_santibanez_melipilla",
+   "area": "deporte",
+   "peso": 1.0,
+   "titulo": "Acelerar: Estadio Municipal Roberto Bravo Santibáñez",
+   "razon": "Obra deportiva (regla 1: estadio, polideportivo, velódromo o gimnasio)."
+  },
+  {
+   "id": "real_obra_cur_metropolitana_normalizacion_velodromo_sergio_tormen_nunoa",
+   "area": "deporte",
+   "peso": 1.0,
+   "titulo": "Normalización Velódromo Sergio Tormen, Ñuñoa",
+   "razon": "Obra deportiva (regla 1: estadio, polideportivo, velódromo o gimnasio)."
+  },
+  {
+   "id": "real_obra_cur_metropolitana_reposicion_con_ampliacion_estadio_clara_estrella_lo_espejo",
+   "area": "deporte",
+   "peso": 1.0,
+   "titulo": "Reposición con ampliación Estadio Clara Estrella, Lo Espejo",
+   "razon": "Obra deportiva (regla 1: estadio, polideportivo, velódromo o gimnasio)."
+  },
+  {
+   "id": "soc_deporte",
+   "area": "deporte",
+   "peso": 1.0,
+   "titulo": "Infraestructura deportiva barrial",
+   "razon": "Infraestructura deportiva barrial: canchas y recintos."
+  }
+ ],
+ "eventos": [
+  {
+   "id": "evt_min_deporte",
+   "area": "deporte",
+   "titulo": "Deporte pide apoyo para una candidatura internacional",
+   "razon": "Petición del Ministerio del Deporte: apoyo a una candidatura internacional."
+  },
+  {
+   "id": "evt_min_cultura",
+   "area": "cultura",
+   "titulo": "Cultura pide financiar un festival nacional",
+   "razon": "Petición del Ministerio de las Culturas: financiar un festival nacional."
+  },
+  {
+   "id": "evt_min_ciencia",
+   "area": "ciencia",
+   "titulo": "Ciencia pide más fondos para investigación",
+   "razon": "Petición del Ministerio de Ciencia: más fondos para investigación."
+  },
+  {
+   "id": "evt_hr_vida",
+   "area": "deporte",
+   "titulo": "La carta de una apoderada",
+   "razon": "Hoja de ruta: los convenios del gimnasio que abre de noche."
+  },
+  {
+   "id": "evt_real_20260917_085",
+   "area": "ciencia",
+   "titulo": "Ley 21.838: transferencia de tecnología",
+   "razon": "Ley de transferencia de tecnología y conocimiento: fondo para universidades."
+  }
+ ]
+}

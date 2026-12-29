@@ -59,12 +59,12 @@ func _jugar(m: MotorTurno, semanas: int, semilla: int) -> void:
 func _datos(datos: Dictionary) -> void:
 	var por_area := {}
 	for c in datos["cartas"]:
-		if c.has("area"):
+		if c.has("area") and not c.has("area_peso"):  # las de la vitrina; las de siempre marcadas por lista: test_areas_vitrina
 			por_area[String(c["area"])] = int(por_area.get(String(c["area"]), 0)) + 1
 	_check(por_area == {"deporte": 4, "ciencia": 4, "cultura": 4}, "cuatro cartas por área (%s)" % por_area)
 	var evs := {}
 	for e in datos["eventos"]:
-		if e.has("area"):
+		if e.has("area") and not e.has("area_lista"):
 			evs[String(e["id"])] = e
 	_check(evs.size() == 27, "27 eventos de las tres áreas (%d)" % evs.size())
 	var fuentes := {}

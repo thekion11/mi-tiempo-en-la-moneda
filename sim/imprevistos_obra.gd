@@ -112,7 +112,7 @@ func amanecer() -> void:
 			and _m.estado.turno_actual + int(r["espera_semanas"]) <= _m.turnos_mandato()  # ni pegados, ni junto a un día difícil, ni al final, sin tiempo para responder
 	for ob in _m.estado.obras_en_curso:
 		var lin := String(ob.get("linea", ""))
-		if lin == "":
+		if lin == "" or int(ob.get("pausa", 0)) > 0:  # una obra detenida por la Corte Suprema (FalloSuprema) no recibe imprevistos mientras no avanza
 			continue
 		var av := float(ob["dias_avanzados"]) / maxf(1.0, float(ob["dias_totales"]))
 		var id := String(ob["id"])

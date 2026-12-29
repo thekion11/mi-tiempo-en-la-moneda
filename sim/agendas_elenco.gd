@@ -367,6 +367,7 @@ func disparar(ocurridos: Array, empuje := false) -> Array[Dictionary]:
 	var r := _m.eventos.aplicar_evento(evt)
 	r["personaje"] = evt["personaje"]
 	r["linea"] = linea(String(evt["personaje"]["id"]), String(evt["situacion"]), mejor)
+	_m.mod.autoridades.vestir(r)  # si nombraste a otra persona en el cargo (Contralor, Fiscal…), habla ella y no el jefe del elenco
 	res.append(r)
 	return res
 
@@ -428,6 +429,8 @@ func reaccion(evento_id: String, idx: int) -> Dictionary:
 		if int(_cfg()["reaccion"][k]) == signi(rel):
 			sit = String(k)
 	var pj: Dictionary = evt["personaje"]
-	return {"quien": pj["nombre"], "cargo": pj["rol"], "grupo": pj["grupo"], "retrato": pj["retrato"], "personaje": pj["id"],
+	var re := {"quien": pj["nombre"], "cargo": pj["rol"], "grupo": pj["grupo"], "retrato": pj["retrato"], "personaje": pj["id"],
 			"texto": linea(String(pj["id"]), sit, "%s:%d" % [evento_id, idx]),
 			"emocion": "feliz" if rel > 0 else ("preocupado" if rel < 0 else "neutral"), "gesto": "asentir" if rel > 0 else ("negar" if rel < 0 else "")}
+	(_ref.get_ref() as MotorTurno).mod.autoridades.vestir_reaccion(re, sit)
+	return re

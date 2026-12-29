@@ -368,8 +368,9 @@ static func nombrar(m: MotorTurno, nom: Nombramientos, v: Dictionary, x: Diction
 	if not nom.datos_vac(v).get("visto", _VACIA).has(id) and nom.azar("sombra:%s" % String(v["clave"])) < float(so["prob_vuelve"]):
 		(s["sombras"] as Array).append({"sem": sem + _entre(nom, "sombra_sem:" + String(v["clave"]), int(so["semanas_min"]), int(so["semanas_max"])), "cargo": cid, "cand": id})
 	var ev: Dictionary = c["eventos"]
-	for tipo in ["tu_juez_falla_en_contra", "deuda_de_gratitud"]:
-		if String(ev[tipo]["perfil"]) == perfil and cid == "ministro_suprema" and nom.azar("ev:%s:%s" % [tipo, String(v["clave"])]) < float(ev["prob"]):
+	for tipo in ["tu_juez_falla_en_contra", "deuda_de_gratitud"]:  # el fallo en contra pesa según el perfil (prob_perfil); el favor, solo con uno cercano
+		var pe := float(ev[tipo].get("prob_perfil", _NADA).get(perfil, ev["prob"] if String(ev[tipo]["perfil"]) == perfil else 0.0))
+		if pe > 0.0 and cid == "ministro_suprema" and nom.azar("ev:%s:%s" % [tipo, String(v["clave"])]) < pe:
 			(s["prog"] as Array).append({"sem": sem + _entre(nom, "ev_sem:" + String(v["clave"]), int(ev["semanas_min"]), int(ev["semanas_max"])), "tipo": tipo, "cargo": cid, "cand": id})
 	m.estado.registrar_accion("nombramiento_jefe", {"cargo": cid, "perfil": perfil, "aprobada": true, "cand": id})
 	return ef
@@ -398,26 +399,31 @@ static func semana(m: MotorTurno, nom: Nombramientos, s: Dictionary, sem: int) -
 	if pg.is_empty() or not (s["pend"] as Dictionary).is_empty():
 		return
 	for i in pg.size():
-		if int(pg[i]["sem"]) <= sem:
-			_abrir_evento(m, nom, s, pg[i], sem)
+		if int(pg[i]["sem"]) <= sem and _abrir_evento(m, nom, s, pg[i], sem):
 			pg.remove_at(i)
 			return
 
 
-static func _abrir_evento(m: MotorTurno, nom: Nombramientos, s: Dictionary, pg: Dictionary, sem: int) -> void:
+static func _abrir_evento(m: MotorTurno, nom: Nombramientos, s: Dictionary, pg: Dictionary, sem: int) -> bool:
+	## Abre el evento programado; false si aún no toca: el fallo en contra necesita un decreto u obra que detener (FalloSuprema).
 	var ev: Dictionary = nom.cfg()["eventos"]
 	var t: Dictionary = ev[String(pg["tipo"])]
+	var obj: Dictionary = FalloSuprema.objetivo(m, nom, t["detiene"]) if t.has("detiene") else _NADA
+	if t.has("detiene") and obj.is_empty():
+		return sem > int(pg["sem"]) + int(t["detiene"]["espera_semanas"])  # nada que detener: se espera y, pasado el plazo, se descarta
 	var x := nom.candidato(String(pg["cand"]))
 	var id := "%s%s_%d" % [Nombramientos.PREFIJO, String(pg["tipo"]), sem]
 	s["pend"] = {"id": id, "tipo": String(pg["tipo"]), "cargo": String(pg["cargo"]), "cand": String(pg["cand"]), "vence": sem + int(ev["plazo_semanas"])}
-	nom.efectos(t["base"])
+	var hecho: Array = nom.efectos(t["base"]) + (FalloSuprema.detener(m, nom, obj, t["detiene"]) if not obj.is_empty() else [])
 	var ops: Array = []
 	for o in t["opciones"]:
 		ops.append({"texto": String(o["texto"]), "efectos": (o["efectos"] as Array).duplicate(true)})
-	var vals := {"candidato": String(x.get("nombre", ""))}
-	nom.encolar({"id": id, "titulo": nom.texto_de(String(t["titulo"]), vals), "descripcion": nom.texto_de(String(t["texto"]), vals), "hora": "11:00",
-		"votacion": null, "efectos": [], "menor": false, "opciones": ops})
+	var vals := {"candidato": String(x.get("nombre", "")), "objetivo": String(obj.get("nombre", "")), "dias": str(int(t.get("detiene", _NADA).get("obra_dias", 0)))}
+	var txt := String(t["texto_obra" if String(obj.get("tipo", "")) == "obra" else "texto"])  # el decreto detenido o la obra paralizada, con su nombre
+	nom.encolar({"id": id, "titulo": nom.texto_de(String(t["titulo"]), vals), "descripcion": nom.texto_de(txt, vals), "hora": "11:00",
+		"votacion": null, "efectos": hecho if not obj.is_empty() else [], "menor": false, "opciones": ops})
 	m.estado.registrar_accion("quina", {"cargo": String(pg["cargo"]), "fase": "evento", "tipo": String(pg["tipo"])})
+	return true
 
 
 static func _decidir(m: MotorTurno, nom: Nombramientos, idx: int) -> Dictionary:

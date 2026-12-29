@@ -3,7 +3,8 @@ extends RefCounted
 ## Nombramiento de los jefes de instituciones autónomas (dueño, 8-dic-2026, docs/DECISIONES.md §EF punto 4: «4 si»): Contralor, Fiscal
 ## Nacional, ministros de la Corte Suprema y consejeros del Banco Central, Servel, CPLT, ADP y CMF, con su regla real (quién propone y el
 ## quórum del Senado, `data/leyes.json › instituciones › jefaturas › cargos`). La vacante se abre en semanas fijas del mandato (ilustrativo)
-## y queda abierta `plazo_semanas`; eliges un perfil y el Senado vota. Estado: estado.extra["jefes"] = {cargo: {sem, perfil}, "rech_<cargo>": sem}.
+## y queda abierta `plazo_semanas`; eliges un perfil y el Senado vota. Estado: estado.extra["jefes"] = {cargo: {sem, perfil, nombre, fem}, "rech_<cargo>": sem}
+## (nombre ficticio: JefaturasNombres).
 ## Se guarda como entrada «ext» del módulo «inst» (accion «jefe», a = cargo, b = perfil): mismo replay, sin versión nueva de guardado.
 
 
@@ -41,9 +42,15 @@ static func ventana(m: MotorTurno, id: String) -> Dictionary:
 	if (m.estado.extra.get("remocion", {}).get("vacantes", []) as Array).has(id) and not _por_quina(m, id):  # §IN: la remoción dejó el cargo vacante
 		return {"abierta": true, "inicio_abs": m.eventos.semana_abs(), "quedan": -1}
 	for w in c["semanas"]:
-		if sg >= int(w) and sg < int(w) + plazo:
+		if sg >= int(w) and sg < int(w) + plazo and existe(m, c, int(w)):
 			return {"abierta": true, "inicio_abs": m.eventos.semana_abs() - (sg - int(w)), "quedan": int(w) + plazo - sg}
 	return {"abierta": false, "inicio_abs": 0, "quedan": 0}
+
+
+static func existe(m: MotorTurno, c: Dictionary, w: int) -> bool:
+	## ¿Existe el cargo en la semana `w` del mandato? Su «desde» (año) contra el año de esa semana: no hay Fiscal Nacional antes de 1999,
+	## ni consejeros de la ADP antes de 2004, del CPLT antes de 2009, del Servel antes de 2012 ni de la CMF antes de 2018.
+	return MotorIndices.anio_inicio(m) + w / 52 >= int(c.get("desde", 0))
 
 
 static func _por_quina(m: MotorTurno, id: String) -> bool:
@@ -111,6 +118,7 @@ static func proponer(m: MotorTurno, id: String, perfil_id: String) -> Dictionary
 	var aprobada := bool(voto["aprobada"])
 	if aprobada:
 		st[id] = {"sem": m.eventos.semana_abs(), "perfil": perfil_id}
+		st[id].merge(JefaturasNombres.elegir(m, id, m.eventos.semana_abs()))  # su nombre ficticio, sin repetir el de otro cargo ni el de quien sale
 		(e.extra.get("remocion", {}).get("vacantes", []) as Array).erase(id)  # §IN: la vacante que dejó una remoción queda cubierta
 	else:
 		st["rech_" + id] = m.eventos.semana_abs()
@@ -133,6 +141,8 @@ static func panel(m: MotorTurno) -> Array[Dictionary]:
 		var id := String(c["id"])
 		if _por_quina(m, id):
 			continue  # §IN: van en la hoja de la quina (PanelQuina)
+		if not (c["semanas"] as Array).any(func(w: Variant) -> bool: return existe(m, c, int(w))):
+			continue  # en una partida de época, un cargo que aún no existe no se lista (Fiscal Nacional antes de 1999, CMF antes de 2018…)
 		var v := ventana(m, id)
 		var probs := {}
 		for p in _cfg(m)["perfiles"]:

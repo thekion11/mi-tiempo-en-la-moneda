@@ -173,7 +173,7 @@ func _verificar(def: Dictionary, objetivo: int, reducida: bool) -> Dictionary:
 		return {"ok": false, "razon": "sin_usos", "mensaje": "No te quedan facultades disponibles por ahora.", "alternativa": extra}
 	var espera := semanas_de_espera()
 	if espera > 0:
-		return {"ok": false, "razon": "enfriamiento", "mensaje": "Usaste una facultad hace poco: el país necesita respirar.", "alternativa": "Podrás usar otra en %d semana(s)." % espera, "semanas": espera}
+		return {"ok": false, "razon": "enfriamiento", "mensaje": "Usaste una facultad hace poco: el país necesita respirar.", "alternativa": "Podrás usar otra en una semana." if espera == 1 else "Podrás usar otra en %d semanas." % espera, "semanas": espera}
 	for cond in def["requiere"]:
 		if not _cumple(cond, def):
 			if String(cond["tipo"]) == "proyecto_en_tramite" and _proyectos().any(func(o: Dictionary) -> bool: return not (def.get("tipos_vedados", []) as Array).has(String(o["p"]["tipo_ley"]))):  # hay proyectos de materia permitida, pero ninguno admite esta bala (ya van con inmediata o se votan esta semana)

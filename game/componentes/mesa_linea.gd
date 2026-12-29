@@ -179,7 +179,7 @@ func _armar_cartas(padre: Control, fija: Control) -> void:
 	var fila := HBoxContainer.new()
 	fila.name = "Cartas"
 	fila.add_theme_constant_override("separation", 8)
-	var f := CartaServicio.crear("Frecuencia", "", func(c: Control, t: float) -> void: CartaServicio.dibujar_frecuencia(c, t, tono, _vehiculo(), _separa(_i)), true)
+	var f := CartaServicio.crear("Frecuencia", "", func(c: Control, t: float) -> void: CartaServicio.dibujar_frecuencia(c, t, tono, _vehiculo(), _separa(_i)), true)  # i18n: no (id o nombre de nodo)
 	f.tocada.connect(func() -> void: _pasar((_i + 1) % _minutos().size()))  # tocar la carta la prueba: un paso más seguido
 	f.paso.connect(func(d: int) -> void: _pasar(clampi(_i + d, 0, _minutos().size() - 1)))
 	var n := CartaServicio.crear("Noche", "", func(c: Control, t: float) -> void: CartaServicio.dibujar_noche(c, t, _noche, tono))
@@ -187,7 +187,7 @@ func _armar_cartas(padre: Control, fija: Control) -> void:
 		_noche = not _noche
 		_ve_noche = _noche
 		_mirar("servicio"))
-	var p := CartaServicio.crear("Compra", "", func(c: Control, t: float) -> void: CartaServicio.dibujar_compra(c, t, tono, _vehiculo(), not (_metro().estado(_id)["ped"] as Array).is_empty()))
+	var p := CartaServicio.crear("Compra", "", func(c: Control, t: float) -> void: CartaServicio.dibujar_compra(c, t, tono, _vehiculo(), not (_metro().estado(_id)["ped"] as Array).is_empty()))  # i18n: no (id o nombre de nodo)
 	p.tocada.connect(func() -> void:  # comprar es otra jugada: la línea vuelve a verse como va hoy
 		_i = int(_metro().estado(_id)["i"])
 		_noche = bool(_metro().estado(_id)["n"])
