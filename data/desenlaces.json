@@ -57,13 +57,14 @@
       "pista": "Terminar con buen respaldo cuando la reelección está permitida."
     },
     "reeleccion_fallida": {
-      "titulo": "Quisiste quedarte y no te acompañaron",
-      "apertura": "La reelección estaba permitida, pero cerraste con {aprobacion} %: el respaldo no alcanzó para seguir.",
-      "pista": "Terminar sin el respaldo de la gente cuando la reelección está permitida."
+      "titulo": "Una reelección cuesta arriba",
+      "apertura": "Puedes postular a la reelección, pero cerraste con {aprobacion} %: la campaña para seguir en La Moneda parte cuesta arriba.",
+      "pista": "Terminar con poco respaldo cuando puedes postular a la reelección."
     },
     "estadista": {
       "titulo": "El mandato del estadista",
       "apertura": "Cumpliste {promesas_cumplidas} de {promesas} promesas, dejaste obras a la vista y cerraste con {aprobacion} %. Te recuerdan como alguien que gobernó de verdad.",
+      "apertura_sin_promesas": "Dejaste obras a la vista, {leyes} leyes aprobadas y cerraste con {aprobacion} %. Te recuerdan como alguien que gobernó de verdad.",
       "pista": "Cumplir casi todo, inaugurar obras y terminar con aprobación alta."
     },
     "reformista": {
@@ -99,6 +100,7 @@
     "popular": {
       "titulo": "Un presidente querido",
       "apertura": "Terminaste con {aprobacion} % y el cariño de la gente, aunque no todas tus promesas llegaron a puerto.",
+      "apertura_sin_promesas": "Terminaste con {aprobacion} % y el cariño de la gente: en la calle te saludaban como a alguien de la familia.",
       "pista": "Terminar con aprobación alta."
     },
     "regional": {
@@ -145,6 +147,7 @@
     "obras_varias": "Cortaste la cinta de {obra} y de {obras_otras} más.",
     "empresa": "Además, dejaste funcionando {empresa}.",
     "metro": "Tu línea de Metro, «{linea}», quedó en el mapa.",
+    "obras_epoca": "Terminaste {obras_txt}.",
     "campana": "Recorriste el país con {promesas} promesas bajo el brazo, pero no alcanzaste a cumplir ninguna desde La Moneda."
   },
   "personas": {
@@ -160,6 +163,7 @@
     "correcto": "Con {puntaje} puntos, tu gobierno quedó como un gobierno correcto: hizo su trabajo y entregó el país en orden.",
     "sin_huella": "Con {puntaje} puntos, tu gobierno no dejó gran huella. En unos años, pocos recordarán en qué orden pasaron las cosas.",
     "caido": "Tu gobierno quedó en la lista de los que no terminaron. Ese peso te acompañará en tu próxima campaña.",
+    "caido_epoca": "Tu gobierno quedó en la lista de los que no terminaron.",
     "derrota": "No llegaste a gobernar, así que no dejas legado de gobierno. La próxima campaña parte desde cero."
   },
   "tropiezos": {

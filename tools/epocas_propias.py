@@ -3,12 +3,14 @@
 
 Contenido curado a mano, fuera de la huella: tools/epocas_cartas_propias.json (cartas con un hecho real y su fuente) y
 tools/epocas_eventos_propios.json (situaciones que se repiten en un período: terremotos, epidemias, huelgas, crisis). Cada entrada lleva
-«desde» y «hasta» (años); tools/importar_epocas.py los copia a data/epocas/indice.json › escenario.propias y Epoca.a_escenario
-(sim/epoca_propias.gd) los lleva al escenario de cada gobierno cuyo período toca ese rango: las cartas en el campo «cartas» y los eventos
-al final de «eventos», con id «esc_g_…».
+«desde» y «hasta» (un año entero o una fecha AAAA-MM-DD) y, si el bando importa, «gobiernos» o «no_gobiernos»; tools/importar_epocas.py los
+copia a data/epocas/indice.json › escenario.propias y Epoca.a_escenario (sim/epoca_propias.gd) los lleva al escenario de cada gobierno cuyo
+período real, [desde, hasta), toca ese rango (`toca`, = EpocaPropias.ventana): las cartas en el campo «cartas» y los eventos al final de
+«eventos», con id «esc_g_…», dentro de ese cruce.
 
 Revisión: cada carta y cada evento debe pasar el validador de escenarios (tools/validar_escenarios.py: el mismo formato y las mismas
-cotas que GDScript) dentro de un escenario de prueba; años enteros de 1541 a 2030 con desde ≤ hasta; ids únicos; dato real y fuente en
+cotas que GDScript) dentro de un escenario de prueba; años enteros o fechas AAAA-MM-DD de 1541 a 2030 con desde ≤ hasta; «gobiernos» o
+«no_gobiernos» (no los dos) con gobiernos que existen, sin repetir; «salvo_hechos» solo en eventos, con hechos que existen; ids únicos; dato real y fuente en
 cada carta y fuente en cada evento; sin enlaces. Balance de las épocas (revisión de PR #262; las cotas del validador son de seguridad y
 quedan por encima): la aprobación que suma una carta propia no pasa de los topes de abajo, porque en los mazos chicos de las épocas cada
 carta vuelve decenas de veces por mandato (el bot experto llegaba a 80-87 en 1541 y 91-96 en 1831, frente a 69-80 en una partida normal);
@@ -21,6 +23,7 @@ Uso:
 """
 import json
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -58,10 +61,74 @@ def _contexto() -> tuple:
     return reglas, coalicion, ministros, regiones, leyes["hemiciclo"], leyes, ve.catalogo_juego()
 
 
-def _rango(x: dict, donde: str, err: list) -> None:
+def limite(v, fin: bool) -> str:
+    """Un límite «desde»/«hasta» como AAAA-MM-DD: una fecha tal cual; un año, su 1 de enero o su 31 de diciembre (= EpocaPropias._limite)."""
+    return v if isinstance(v, str) else f"{v:04d}-{'12-31' if fin else '01-01'}"
+
+
+def _limite_ok(v) -> bool:
+    if isinstance(v, str):
+        return bool(em._fecha(v)) and ANIO_MIN <= int(v[:4]) <= ANIO_MAX
+    return isinstance(v, int) and not isinstance(v, bool) and ANIO_MIN <= v <= ANIO_MAX
+
+
+def _rango(x: dict, donde: str, err: list, gobs: set) -> None:
     d, h = x.get("desde"), x.get("hasta")
-    if not (isinstance(d, int) and isinstance(h, int) and not isinstance(d, bool) and not isinstance(h, bool) and ANIO_MIN <= d <= h <= ANIO_MAX):
-        err.append(f"{donde}: «desde» y «hasta» van como años enteros de {ANIO_MIN} a {ANIO_MAX}, con desde ≤ hasta")
+    if not (_limite_ok(d) and _limite_ok(h) and limite(d, False) <= limite(h, True)):
+        err.append(f"{donde}: «desde» y «hasta» van como años enteros o fechas AAAA-MM-DD de {ANIO_MIN} a {ANIO_MAX}, con desde ≤ hasta")
+    listas = [k for k in ("gobiernos", "no_gobiernos") if k in x]
+    for k in listas:
+        v = x[k]
+        if not (isinstance(v, list) and v and all(isinstance(g, str) and g in gobs for g in v) and len(set(v)) == len(v)):
+            err.append(f"{donde}: «{k}» es una lista de gobiernos que existen, sin repetir")
+    if len(listas) > 1:
+        err.append(f"{donde}: «gobiernos» o «no_gobiernos», no los dos")
+
+
+def _fecha_gob(f: str, ce: dict) -> str:
+    """AAAA-MM-DD de la fecha de un gobierno (AAAA-MM: el medio del mes; AAAA: el medio del año; AAAA/AAAA: el medio de los dos, con la
+    división entera hacia cero de GDScript sobre los días desde 1970), como EpocaEventos._dias."""
+    if "/" in f:
+        e0 = date(1970, 1, 1).toordinal()
+        a, b = (date.fromisoformat(_fecha_gob(x, ce)).toordinal() - e0 for x in f.split("/", 1))
+        return date.fromordinal(e0 + int((a + b) / 2)).isoformat()
+    p = f.split("-")
+    if len(p) >= 3:
+        return f
+    if len(p) == 2:
+        return f"{f}-{int(ce.get('dia_mitad_mes', 1)):02d}"
+    return f"{f}-{int(ce.get('mes_mitad_anio', 1)):02d}-{int(ce.get('dia_mitad_anio', 1)):02d}"
+
+
+_HECHOS: dict = {}
+
+
+def hechos_por_gobierno() -> dict:
+    """Ids de los hechos reales de cada gobierno (data/epocas/<época>.json › gobiernos[].eventos), para «salvo_hechos»."""
+    if _HECHOS:
+        return _HECHOS
+    for f in sorted((ve.DATA / "epocas").glob("*.json")):
+        for g in leer(f).get("gobiernos", []):
+            if isinstance(g, dict) and "id" in g:
+                _HECHOS[str(g["id"])] = {str(e.get("id")) for e in g.get("eventos", []) if isinstance(e, dict)}
+    return _HECHOS
+
+
+def hechos() -> set:
+    """Ids de todos los hechos reales de los gobiernos, para revisar «salvo_hechos»."""
+    return set().union(*hechos_por_gobierno().values())
+
+
+def toca(x: dict, gid: str, desde: str, hasta: str, ce: dict, propios: set | None = None) -> bool:
+    """¿La entrada vale para el gobierno `gid` de [desde, hasta)? (= EpocaPropias.ventana no vacía). Con `propios` (ids de los hechos
+    reales del gobierno), un evento con «salvo_hechos» que nombra alguno no vale (R1-épocas #317, como EpocaPropias.eventos)."""
+    if ("gobiernos" in x and gid not in x["gobiernos"]) or gid in x.get("no_gobiernos", []):
+        return False
+    if propios is not None and any(h in propios for h in x.get("salvo_hechos", [])):
+        return False
+    g0, g1 = _fecha_gob(desde, ce), _fecha_gob(hasta, ce)
+    ultimo = max(g0, (date.fromisoformat(g1) - timedelta(days=1)).isoformat())
+    return max(limite(x["desde"], False), g0) <= min(limite(x["hasta"], True), ultimo)
 
 
 def evento_escenario(x: dict, dia: int = 1) -> dict:
@@ -108,6 +175,7 @@ def revisar(cartas: dict, eventos: dict, ctx: tuple) -> list:
     """Errores de los dos archivos curados (ver la cabecera)."""
     err: list = []
     base = leer(ve.DATA / "escenarios" / "chile_2025.json")
+    gobs = set(em.gobiernos())
     for nombre, doc, clave in (("cartas", cartas, "carta"), ("eventos", eventos, "evento")):
         if not isinstance(doc.get("nota"), str) or not isinstance(doc.get(nombre), list) or set(doc) != {"nota", nombre}:
             err.append(f"{nombre}: el archivo lleva solo «nota» y «{nombre}» (una lista)")
@@ -115,11 +183,16 @@ def revisar(cartas: dict, eventos: dict, ctx: tuple) -> list:
         vistos: set = set()
         for i, x in enumerate(doc[nombre]):
             donde = f"{nombre}[{i}]"
-            if not isinstance(x, dict) or not {"desde", "hasta", clave} <= set(x) <= {"desde", "hasta", clave, "fecha"} or not isinstance(x.get(clave), dict) \
-                    or ("fecha" in x and (clave != "evento" or not em._fecha(x["fecha"]) or not x["desde"] <= int(x["fecha"][:4]) <= x["hasta"])):
-                err.append(f"{donde}: cada entrada lleva «desde», «hasta», «{clave}» y, si es un evento, una «fecha» AAAA-MM-DD dentro del rango")
+            if not isinstance(x, dict) or not {"desde", "hasta", clave} <= set(x) <= {"desde", "hasta", clave, "fecha", "gobiernos", "no_gobiernos", "salvo_hechos"} \
+                    or not isinstance(x.get(clave), dict) or not (_limite_ok(x.get("desde")) and _limite_ok(x.get("hasta"))) \
+                    or ("fecha" in x and (clave != "evento" or not em._fecha(x["fecha"]) or not limite(x["desde"], False) <= x["fecha"] <= limite(x["hasta"], True))):
+                err.append(f"{donde}: cada entrada lleva «desde», «hasta», «{clave}», quizá «gobiernos» o «no_gobiernos» y, si es un evento, una «fecha» AAAA-MM-DD dentro del rango y «salvo_hechos»")
                 continue
-            _rango(x, donde, err)
+            if "salvo_hechos" in x:  # R1-épocas #317: hechos reales que ya son el mismo suceso (EpocaPropias no suma el evento a su gobierno)
+                sh = x["salvo_hechos"]
+                if clave != "evento" or not isinstance(sh, list) or not sh or len(set(map(str, sh))) != len(sh) or not all(isinstance(h, str) and h in hechos() for h in sh):
+                    err.append(f"{donde}: «salvo_hechos» es solo de eventos: una lista sin repetir de ids de hechos de data/epocas (gobiernos[].eventos)")
+            _rango(x, donde, err, gobs)
             c = x[clave]
             cid = c.get("id")
             donde = f"{nombre} «{cid}»"
@@ -178,6 +251,13 @@ def autoprueba(ctx: tuple) -> list:
         "evento con delta grande": (None, {"eventos": [dict(e0, evento=dict(e0["evento"], opciones=[{"texto": "a", "efectos": [{"ind": "capital", "delta": 20}]}]))]}),
         "entrada con clave desconocida": (None, {"eventos": [dict(e0, otra=1)]}),
         "evento con fecha fuera de su rango": (None, {"eventos": [dict(e0, fecha="2001-01-01")]}),
+        "salvo_hechos con un hecho que no existe": (None, {"eventos": [dict(e0, salvo_hechos=["ev_no_existe"])]}),
+        "salvo_hechos en una carta": ({"cartas": [dict(c0, salvo_hechos=["ev_1960_terremoto"])]}, None),
+        "fecha que no existe": ({"cartas": [dict(c0, hasta="1810-02-30")]}, None),
+        "fecha antes del rango": ({"cartas": [dict(c0, desde="1810-09-18", hasta=1809)]}, None),
+        "gobierno que no existe": ({"cartas": [dict(c0, gobiernos=["gob_nadie_1700"])]}, None),
+        "lista de gobiernos vacía": (None, {"eventos": [dict(e0, no_gobiernos=[])]}),
+        "gobiernos y no_gobiernos juntos": ({"cartas": [dict(c0, gobiernos=["gob_valdivia_1541"], no_gobiernos=["gob_hurtado_1557"])]}, None),
         "aprobación nacional sobre el tope": ({"cartas": [dict(c0, carta=dict(c0["carta"], efectos=[{"ind": "fiscal", "delta": -1},
                                                                                                    {"ind": "aprobacion", "delta": 2.5, "alcance": "nacional", "campana": 1}]))]}, None),
         "aprobación regional sobre el tope": ({"cartas": [dict(c0, carta=dict(c0["carta"], efectos=[{"ind": "fiscal", "delta": -1},
@@ -200,16 +280,18 @@ def autoprueba(ctx: tuple) -> list:
 
 def _gobiernos() -> list:
     ind = leer(INDICE)
-    return [(g["id"], int(g["desde"][:4]), int(g["hasta"][:4])) for e in ind["epocas"] for g in e["gobiernos"]]
+    return [(g["id"], g["desde"], g["hasta"]) for e in ind["epocas"] for g in e["gobiernos"]]
 
 
 def resumen() -> None:
     cartas, eventos = leer(CARTAS)["cartas"], leer(EVENTOS)["eventos"]
-    toca = lambda x, d, h: x["desde"] <= h and x["hasta"] >= d  # noqa: E731  (= EpocaPropias._en_rango)
+    ce = leer(INDICE)["escenario"]["eventos"]
     for a in MUESTRA:
-        print(f"un gobierno que empieza y termina en {a}: {sum(toca(x, a, a) for x in cartas)} cartas y {sum(toca(x, a, a) for x in eventos)} eventos propios")
+        d, h = f"{a}-01-01", f"{a + 1}-01-01"
+        print(f"un gobierno de todo {a}: {sum(toca(x, '', d, h, ce) for x in cartas)} cartas y {sum(toca(x, '', d, h, ce) for x in eventos)} eventos propios")
+    hp = hechos_por_gobierno()
     for gid, d, h in _gobiernos():
-        print(f"{gid} ({d}-{h}): {sum(toca(x, d, h) for x in cartas)} cartas, {sum(toca(x, d, h) for x in eventos)} eventos")
+        print(f"{gid} ({d} a {h}): {sum(toca(x, gid, d, h, ce) for x in cartas)} cartas, {sum(toca(x, gid, d, h, ce, hp.get(gid, set())) for x in eventos)} eventos")
 
 
 def main() -> int:
