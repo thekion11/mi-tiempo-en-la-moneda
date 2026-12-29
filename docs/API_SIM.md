@@ -746,9 +746,11 @@
 - `static leyes_del_periodo(m: MotorTurno) -> Array[String]` — Cartas aprobadas como ley en el gobierno del periodo en curso, sin repetir, en el orden en que se aprobaron.
 - `static emergencias(m: MotorTurno) -> Dictionary` — Eventos que cuentan como emergencia (leyes.json › desenlaces › emergencias): los de las familias listadas, los de id con uno de los
 - `static resumen(m: MotorTurno) -> Dictionary` — Ejes del periodo recién cerrado (o en curso), con números y nombres para el relato. Campos numéricos: aprobacion, fiscal, ahorro (caja más FEES), cohesion,
+- `static hubo_campana(m: MotorTurno) -> bool` — ¿El periodo en curso pasó por una campaña, la única etapa donde se hacen promesas (MotorCartas)? No en el modo historia, en el segundo
 - `static cumple(cond: Dictionary, r: Dictionary, cfg_legado: Dictionary) -> bool` — ¿El resumen `r` cumple todas las condiciones? campo_min y campo_max sobre números; motivo y otros textos por igualdad; carta_ejecutada;
 - `static elegir(r: Dictionary, leyes: Dictionary) -> String` — Final de leyes.json › desenlaces › lista que el resumen cumple ("" si ninguno: no debería pasar). Derrota y caída: el primero de
-- `static calcular(m: MotorTurno) -> Dictionary` — Final del periodo con su relato: {id, titulo, texto (primer párrafo), parrafos, destinos: [{id, nombre, cargo, texto}], tramo, resumen}.
+- `static secundario(r: Dictionary, leyes: Dictionary) -> String` — Línea secundaria del epílogo (repaso 29-dic, G-G1): el primer final `secundario` de la lista que el resumen cumple, o "". La
+- `static calcular(m: MotorTurno) -> Dictionary` — Final del periodo con su relato: {id, titulo, texto (primer párrafo), parrafos, destinos: [{id, nombre, cargo, texto}], tramo, resumen,
 
 ## `DiasRed` (`sim/dias_red.gd`)
 
@@ -2966,7 +2968,8 @@
 - `static conteo(clave: String, n: int) -> String` — «una emergencia» o «3 emergencias» (data/desenlaces.json › conteos).
 - `static destacadas(m: MotorTurno, r: Dictionary) -> Array` — Títulos de las leyes más recordadas del periodo: primero las que cumplieron una promesa, luego en orden de aprobación.
 - `static valores(m: MotorTurno, r: Dictionary) -> Dictionary` — Marcas {campo} de los textos, ya escritas para el jugador.
-- `static parrafos(m: MotorTurno, id: String, r: Dictionary) -> Array[String]` — De 3 a 5 párrafos: apertura del final, lo que hiciste, la gente y las regiones, los tropiezos (si los hubo) y el legado.
+- `static parrafos(m: MotorTurno, id: String, r: Dictionary) -> Array[String]` — De 3 a 5 párrafos: apertura del final, lo que hiciste, la gente y las regiones, los tropiezos (si los hubo) y el legado; uno más
+- `static linea_reeleccion(m: MotorTurno, r: Dictionary) -> String` — Texto de la línea de reelección del epílogo (Desenlaces.secundario), con sus marcas llenas; "" si no hay.
 - `static destinos(m: MotorTurno, r: Dictionary) -> Array[Dictionary]` — Qué fue de 3 o 4 personajes después del periodo (en la derrota: partido, asesoría y prensa): [{id, nombre, cargo, texto, clave}],
 
 ## `RellenoGabinete` (`sim/relleno_gabinete.gd`)
