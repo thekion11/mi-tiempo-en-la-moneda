@@ -293,6 +293,8 @@ func _pantalla(d: Dictionary) -> void:
 			for l in p.find_children("*", "Label", true, false):
 				_check(not (l as Label).text.contains("{") and not (l as Label).text.contains("%s") and not (l as Label).text.contains("%d"), "%s/%s deja una marca sin llenar: %s" % [id, idioma, (l as Label).text])
 			(p.find_child("Opcion%d" % (Huella.fnv32(id) % 3), true, false) as Button).pressed.emit()
+			_check(not m.mod.imprevistos.abierto().is_empty(), "%s: tocar una carta solo la elige" % id)
+			(p.find_child("Jugar", true, false) as Button).pressed.emit()
 			for i in range(30):
 				await process_frame
 			var fin: Button = p.find_child("Cerrar", true, false)

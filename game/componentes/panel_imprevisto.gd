@@ -95,6 +95,25 @@ func _nota(p: Dictionary) -> String:
 	return " ".join(n)
 
 
+func _dibujo(k: int) -> Callable:
+	return ArteObra.dibujar.bind(String((ArteObra.DE_CASO.get(String(_dia["id"]), []) as Array)[k]), RedVista.color_de(_dia["linea"]), String(motor.mod.metro.de_linea(String(_dia["lin"])).get("vehiculo", "tren")))
+
+
+func _fichas(p: Dictionary) -> Array:
+	var f := []
+	var sem := int(p["semanas"])
+	f.append(["+" + Tema.cuantos(sem, "semana", "semanas") if sem > 0 else Idioma.t("Sigue ya"), -1 if sem > 0 else 1])
+	if float(p["caja"]) <= -0.05:
+		f.append([Idioma.t("Caja −%s") % Tema.dec(-float(p["caja"])), -1])
+	if absf(float(p["ap"])) >= 0.05:
+		f.append([Idioma.t("Aprob. %s") % Tema.dec_signo(float(p["ap"]), 1), int(signf(float(p["ap"])))])
+	if float(p["marca"]) > 0.0:
+		f.append([Idioma.t("Se conserva"), 1])
+	if float(p["prob_mal"]) > 0.0:
+		f.append([Idioma.t("Riesgo %s") % Tema.pct_frac(float(p["prob_mal"])), -1])
+	return f
+
+
 func _si_no_respondes() -> String:
 	return plazo(motor) + " " + Idioma.t("Si no, el equipo toma la salida más lenta (%s detenida), sin costo ni aplauso.") % Tema.cuantos(int(motor.mod.imprevistos.prever(int(_dia["datos"]["calma"]))["semanas"]), "semana", "semanas")
 
