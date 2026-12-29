@@ -80,19 +80,22 @@ static func _parte(m: MotorTurno, por_id: Dictionary) -> Dictionary:
 
 
 static func rama(m: MotorTurno, por_id: Dictionary, id: String) -> Dictionary:
-	## Evento que llega de verdad: el pedido o la primera de sus `ramas` cuya condición se cumple hoy.
+	## Evento que llega de verdad: el pedido o la primera de sus `ramas` cuya condición se cumple hoy; {} si esa rama trae evento "" (no llega).
 	var evt: Dictionary = por_id[id]
 	for r in evt.get("ramas", []):
-		if por_id.has(String(r["evento"])) and _cumple(m, r["si"]):
-			return por_id[String(r["evento"])]
+		var a := String(r["evento"])
+		if (a == "" or por_id.has(a)) and _cumple(m, r["si"]):
+			return por_id[a] if a != "" else _NADA
 	return evt
 
 
 static func _cumple(m: MotorTurno, si: Dictionary) -> bool:
-	## `si`: {ind, bajo | sobre}, {decision: {evento, idx}} o {elefante} (la carpeta de la sede del jugador, sim/sede_juegos.gd); con
-	## «cadena» (jugador o ministro), solo si la sede que corre es de ese origen.
+	## `si`: {ind, bajo | sobre}, {decision: {evento, idx}}, {elefante} o {recintos} (la carpeta de la sede del jugador,
+	## sim/sede_juegos.gd); con «cadena» (jugador o ministro), solo si la sede que corre es de ese origen.
 	if si.has("cadena") and m.mod.sede.cadena_sede() != String(si["cadena"]):
 		return false
+	if si.has("recintos"):
+		return m.mod.sede.recintos_cadena() == String(si["recintos"])
 	if si.has("elefante"):
 		return m.mod.sede.elefante_cadena() == bool(si["elefante"])
 	if si.has("decision"):

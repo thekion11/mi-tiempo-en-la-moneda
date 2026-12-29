@@ -21947,8 +21947,8 @@ msgstr "Here · %s"
 msgid "La que falta · %s"
 msgstr "The one left · %s"
 
-msgid "Costo estimado para la caja en tu mandato: %s puntos, más lo que se pase del presupuesto; el resto, unos %s, lo paga el gobierno que los inaugura. Cuesta ahora %s de capital político. Ganar es %s."
-msgstr "Estimated cost to the treasury during your term: %s points, plus whatever goes over budget; the rest, about %s, is paid by the government that opens them. It costs %s political capital now. Winning is %s."
+msgid "Costo de los juegos para la caja: unos %s puntos en total. En tu mandato se pagan %s, más lo que se pase del presupuesto; el resto, unos %s, es lo que falta para terminar de construirlos, fuera de este mandato. Cuesta ahora %s de capital político. Ganar es %s."
+msgstr "Cost of the games to the treasury: about %s points in total. Your term pays %s, plus whatever goes over budget; the rest, about %s, is what it takes to finish building them, outside this term. It costs %s political capital now. Winning is %s."
 
-msgid "si después no hay quién los use, pueden quedar como elefante blanco"
-msgstr "if nobody uses them afterwards, they can end up as white elephants"
+msgid "Si después no hay quién los use, pueden quedar como elefante blanco."
+msgstr "If nobody uses them afterwards, they can end up as white elephants."

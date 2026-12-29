@@ -16549,6 +16549,13 @@
     ],
     "ramas": [
       {
+        "evento": "",
+        "si": {
+          "cadena": "jugador",
+          "recintos": "desmontables"
+        }
+      },
+      {
         "evento": "evt_vit_sede_elefante",
         "si": {
           "cadena": "jugador",

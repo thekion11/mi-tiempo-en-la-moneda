@@ -196,7 +196,7 @@ func _sin_huella(datos: Dictionary) -> void:
 func _elefante(datos: Dictionary) -> void:
 	## Construir todo nuevo deja el riesgo de elefante blanco (evt_vit_sede_medias › ramas) por la carpeta de la sede del jugador; una
 	## decisión vieja de la candidatura del ministro no lo decide; en la cadena del ministro, sí su carpeta.
-	for caso in [["nuevos", -1, "evt_vit_sede_elefante"], ["remodelar", 1, "evt_vit_sede_medias"], ["desmontables", -1, "evt_vit_sede_medias"]]:
+	for caso in [["nuevos", -1, "evt_vit_sede_elefante"], ["remodelar", 1, "evt_vit_sede_medias"], ["desmontables", -1, ""], ["desmontables", 1, ""]]:
 		var m := _gobierno(datos, SEMILLA + 7)
 		m.catalogo_leyes["vitrina"]["sede"]["voto"]["umbral"] = -1000.0
 		if int(caso[1]) >= 0:  # antes, el ministro perdió su candidatura con «Construir todo nuevo»
@@ -206,8 +206,13 @@ func _elefante(datos: Dictionary) -> void:
 		_check(bool(m.mod.sede.postular("continental", c)["gana"]), "%s: se gana" % caso[0])
 		m.estado.eventos_ocurridos["evt_vit_sede_gana_j"] = m.eventos.semana_abs()
 		m.eventos._indice()
-		var llega := String(CrisisLargas.rama(m, m.eventos._por_id, "evt_vit_sede_medias")["id"])
-		_check(llega == String(caso[2]), "recintos %s: a los municipios llega %s (%s)" % [caso[0], caso[2], llega])
+		var llega := String(CrisisLargas.rama(m, m.eventos._por_id, "evt_vit_sede_medias").get("id", ""))
+		_check(llega == String(caso[2]), "recintos %s: a los municipios llega «%s» (%s)" % [caso[0], caso[2], llega])
+		if String(caso[0]) == "desmontables":  # los recintos se desarman: el capítulo pendiente no llega y no rompe la semana
+			m.estado.pendientes.append({"tipo": "evento", "semana": m.eventos.semana_abs(), "origen": "prueba", "evento": "evt_vit_sede_medias"})
+			var antes := int(m.estado.eventos_ocurridos.get("evt_vit_sede_medias", -1))
+			m.eventos._cumplir_pendientes()
+			_check(int(m.estado.eventos_ocurridos.get("evt_vit_sede_medias", -1)) == antes and not m.estado.pendientes.any(func(p: Dictionary) -> bool: return String(p.get("evento", "")) == "evt_vit_sede_medias"), "desmontables: «Tres recintos llenos» no llega y sale de los pendientes")
 		LiberarMotor.liberar(m)
 	for idx in [1, 0]:
 		var mm := _gobierno(datos, SEMILLA + 8)
@@ -218,7 +223,10 @@ func _elefante(datos: Dictionary) -> void:
 		_check(String(CrisisLargas.rama(mm, mm.eventos._por_id, "evt_vit_sede_medias")["id"]) == esperado, "cadena del ministro, carpeta %d: %s" % [idx, esperado])
 		LiberarMotor.liberar(mm)
 	var nuevos: Dictionary = datos["leyes"]["vitrina"]["sede"]["carpeta"]["recintos"]["opciones"]["nuevos"]
-	_check(HojaSede._detalle(nuevos, true).contains("elefante blanco") and not HojaSede._detalle(nuevos, false).contains("elefante blanco"), "la hoja avisa del elefante blanco cuando los juegos se abren en el mandato")
+	var dn := HojaSede._detalle(nuevos, true)
+	_check(dn.contains("elefante blanco") and not HojaSede._detalle(nuevos, false).contains("elefante blanco"), "la hoja avisa del elefante blanco cuando los juegos se abren en el mandato")
+	_check(dn.contains(". Si después no hay quién los use") and dn.ends_with("elefante blanco.") and not dn.contains(", si después"), "el aviso del elefante blanco es una oración aparte (%s)" % dn)
+	_check(HojaSede._detalle({"elefante": true}, true) == "Si después no hay quién los use, pueden quedar como elefante blanco.", "sin otras partes, el aviso queda solo")
 
 
 func _no_se_puede(datos: Dictionary) -> void:
@@ -251,6 +259,22 @@ func _replay(datos: Dictionary) -> MotorTurno:
 	return m
 
 
+func _primera_parte(datos: Dictionary) -> void:
+	## El cobro de la primera parte sigue a la villa elegida: con residencias universitarias que ya existen no dice que la villa empieza.
+	var tx: Dictionary = datos["leyes"]["vitrina"]["sede"]["textos"]
+	for villa in ["vivienda_social", "residencias"]:
+		var m := _gobierno(datos, SEMILLA + 9)
+		m.catalogo_leyes["vitrina"]["sede"]["voto"]["umbral"] = -1000.0
+		var c := _carpeta(m, "continental")
+		c["villa"] = villa
+		_check(bool(m.mod.sede.postular("continental", c)["gana"]), "villa %s: se gana" % villa)
+		var textos: Array = m.estado.pendientes.map(func(p: Dictionary) -> String: return String(p.get("texto", "")))
+		var esperado := String(tx["primera_parte_sin_villa"] if villa == "residencias" else tx["primera_parte"])
+		_check(textos.has(esperado), "villa %s: la primera parte dice «%s»" % [villa, esperado])
+		_check(villa != "residencias" or not textos.any(func(t: String) -> bool: return t.contains("la villa empiezan")), "residencias: no dice que la villa empieza")
+		LiberarMotor.liberar(m)
+
+
 func _ui(datos: Dictionary) -> void:
 	for idioma in ["es", "en"]:
 		Idioma.aplicar(idioma)
@@ -280,7 +304,12 @@ func _ui(datos: Dictionary) -> void:
 				_check(h.find_child("Opcion_villa_vivienda_social", true, false) != null, "%s %s: los Universales preguntan por la villa" % [idioma, tam])
 				var pu := m.mod.sede.sede_previa("universal", _carpeta(m, "universal"))
 				var ru := h.find_child("Resumen", true, false) as Label
-				_check(ru != null and ru.text.contains(Tema.dec(float(pu.get("gasto_mandato", -1.0)), 1)) and not ru.text.contains(Tema.dec(float(pu["gasto"]), 1) + " "), "%s %s: los Universales muestran lo que paga tu mandato (%s)" % [idioma, tam, ru.text if ru else ""])
+				var rt := ru.text if ru else ""
+				_check(rt.contains(Tema.dec(float(pu.get("gasto_mandato", -1.0)), 1)) and rt.contains(Tema.dec(float(pu["gasto"]), 1)) and rt.contains(Tema.dec(float(pu["gasto"]) - float(pu["gasto_mandato"]), 1)), "%s %s: los Universales muestran el total, lo de tu mandato y el resto (%s)" % [idioma, tam, rt])
+				for falso in ["gobierno que los inaugura", "government that opens them", "lo paga", "is paid by"]:  # el juego no cobra el resto a nadie
+					_check(not rt.contains(falso), "%s %s: el resto no se promete a otro gobierno («%s»)" % [idioma, tam, falso])
+				if idioma == "en":
+					_check(rt.begins_with("Cost of the games") and rt.contains("Your term pays") and rt.contains("outside this term"), "en: el costo de los Universales en inglés (%s)" % rt)
 				var j := h.find_child("Tipo_juvenil", true, false) as Button
 				j.pressed.emit()
 				await process_frame
@@ -312,6 +341,7 @@ func _correr() -> void:
 	_no_se_puede(datos)
 	_sin_huella(datos)
 	_elefante(datos)
+	_primera_parte(datos)
 	var m := _replay(datos)
 	await _ui(datos)
 	LiberarMotor.liberar(m)

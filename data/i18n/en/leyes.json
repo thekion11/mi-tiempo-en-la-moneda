@@ -2237,6 +2237,7 @@
     "vitrina.sede.carpeta.quien_paga.opciones.corporacion.nombre": "A separate corporation",
     "vitrina.sede.textos.impuestos": "Part of what the games cost comes back in taxes: 11%. They don't pay for themselves.",
     "vitrina.sede.textos.primera_parte": "The first part of the games is paid: the venues and the village get started.",
+    "vitrina.sede.textos.primera_parte_sin_villa": "The first part of the games is paid: work on the venues begins. Athletes will stay in university residences that already exist.",
     "vitrina.sede.textos.resto": "The rest of the works for the games is paid, including what went over budget.",
     "vitrina.sede.textos.viviendas_fin": "The games village has been handed over as social housing: its flats were added that year.",
     "vitrina.sede.legado.gana": "You won the right to host %s.",

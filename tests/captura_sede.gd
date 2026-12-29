@@ -56,8 +56,10 @@ func _correr() -> void:
 	await process_frame
 	var h := capa.find_child("HojaSede", true, false) as HojaSede
 	(h.find_child("Tipo_continental", true, false) as Button).pressed.emit()
+	await _a_la_vista(h, "Opcion_recintos_nuevos")  # con el aviso del elefante blanco
 	await _guardar("sede_02_carpeta_continental")
 	(h.find_child("Tipo_universal", true, false) as Button).pressed.emit()
+	await _a_la_vista(h, "Resumen")  # el costo total, lo de tu mandato y el resto
 	await _guardar("sede_03_carpeta_universal")
 	(h.find_child("Tipo_continental", true, false) as Button).pressed.emit()
 	await process_frame
@@ -68,3 +70,14 @@ func _correr() -> void:
 		(sc[0] as ScrollContainer).ensure_control_visible(est)
 	await _guardar("sede_04_presentada")
 	quit(0)
+
+
+func _a_la_vista(h: Control, nombre: String) -> void:
+	## Lleva a la vista de la carpeta el control `nombre` (la hoja se rearma al cambiar el tipo: se busca después de un cuadro).
+	await process_frame
+	await process_frame
+	var c := h.find_child(nombre, true, false) as Control
+	var sc := h.find_children("*", "ScrollContainer", true, false)
+	if c != null and not sc.is_empty():
+		(sc[0] as ScrollContainer).ensure_control_visible(c)
+		await process_frame

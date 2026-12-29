@@ -104,9 +104,9 @@ func _armar() -> void:
 	var cap_ok := motor.estado.ind("capital") >= float(pv["capital"])
 	_resumen.text = Idioma.t("Costo estimado para la caja: %s puntos, más lo que se pase del presupuesto. Cuesta ahora %s de capital político. Ganar es %s.") % [
 		Tema.dec(float(pv["gasto"]), 1), Tema.dec(float(pv["capital"]), 0), _chance(float(pv["prob"]))]
-	if float(pv["gasto_mandato"]) < float(pv["gasto"]):  # los Universales: tu gobierno paga las primeras obras, el resto el que los inaugura
-		_resumen.text = Idioma.t("Costo estimado para la caja en tu mandato: %s puntos, más lo que se pase del presupuesto; el resto, unos %s, lo paga el gobierno que los inaugura. Cuesta ahora %s de capital político. Ganar es %s.") % [
-			Tema.dec(float(pv["gasto_mandato"]), 1), Tema.dec(float(pv["gasto"]) - float(pv["gasto_mandato"]), 1), Tema.dec(float(pv["capital"]), 0), _chance(float(pv["prob"]))]
+	if float(pv["gasto_mandato"]) < float(pv["gasto"]):  # los Universales: tu mandato paga las primeras obras; el resto cae fuera de él
+		_resumen.text = Idioma.t("Costo de los juegos para la caja: unos %s puntos en total. En tu mandato se pagan %s, más lo que se pase del presupuesto; el resto, unos %s, es lo que falta para terminar de construirlos, fuera de este mandato. Cuesta ahora %s de capital político. Ganar es %s.") % [
+			Tema.dec(float(pv["gasto"]), 1), Tema.dec(float(pv["gasto_mandato"]), 1), Tema.dec(float(pv["gasto"]) - float(pv["gasto_mandato"]), 1), Tema.dec(float(pv["capital"]), 0), _chance(float(pv["prob"]))]
 	var a_tiempo := vit.a_tiempo(_tipo)
 	_presentar.disabled = not bool(pp["ok"]) or not cap_ok or not a_tiempo
 	if not cap_ok:
@@ -144,8 +144,6 @@ static func _detalle(o: Dictionary, cadena: bool = false) -> String:
 		partes.append(Idioma.t("cuesta %d %% menos") % roundi((1.0 - c) * 100.0))
 	if float(o.get("riesgo", 0.0)) > 0.0:
 		partes.append(Idioma.t("más riesgo de atrasos y sobrecostos"))
-	if cadena and bool(o.get("elefante", false)):
-		partes.append(Idioma.t("si después no hay quién los use, pueden quedar como elefante blanco"))
 	if o.has("viviendas"):
 		partes.append(Idioma.t("después suma %s viviendas") % Tema.miles(int(o["viviendas"])))
 	if float(o.get("aprobacion", 0.0)) > 0.0:
@@ -154,10 +152,11 @@ static func _detalle(o: Dictionary, cadena: bool = false) -> String:
 		partes.append(Idioma.t("molesta a la gente"))
 	if float(o.get("capital", 0.0)) < 0.0:
 		partes.append(Idioma.t("cuesta capital negociarlo"))
+	var elefante := Idioma.t("Si después no hay quién los use, pueden quedar como elefante blanco.") if cadena and bool(o.get("elefante", false)) else ""
 	if partes.is_empty():
-		return Idioma.t("Sin cambios: la opción de siempre.")
+		return elefante if elefante != "" else Idioma.t("Sin cambios: la opción de siempre.")
 	var t := ", ".join(partes)
-	return t.substr(0, 1).to_upper() + t.substr(1) + "."
+	return t.substr(0, 1).to_upper() + t.substr(1) + "." + (" " + elefante if elefante != "" else "")
 
 
 func _titulo(t: String) -> Label:

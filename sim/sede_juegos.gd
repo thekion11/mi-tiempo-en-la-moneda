@@ -227,7 +227,8 @@ func postular(tipo: String, carpeta: Dictionary) -> Dictionary:
 		return {"ok": true, "gana": true, "res": res}
 	var parte := float(sc["cobro_al_resultado"])
 	e.pendientes.append({"tipo": "evento", "semana": res, "origen": String(sc["origen"]), "evento": String(sc["gana"])})
-	e.pendientes.append({"tipo": "efecto", "semana": res, "origen": String(sc["origen"]), "texto": String(sc["textos"]["primera_parte"]),
+	var primera := "primera_parte_sin_villa" if String(carpeta.get("villa", "")) == "residencias" else "primera_parte"  # sin villa que construir
+	e.pendientes.append({"tipo": "efecto", "semana": res, "origen": String(sc["origen"]), "texto": String(sc["textos"][primera]),
 		"efectos": [{"ind": "fiscal", "delta": -total * parte}, {"ind": "riesgo_ejecucion", "delta": float(pv["riesgo"]) * float(sc["riesgo_a_ejecucion"])}]})
 	e.pendientes.append({"tipo": "efecto", "semana": res + int(sc["semanas_obras"]), "origen": String(sc["origen"]), "texto": String(sc["textos"]["resto"]), "efectos": [{"ind": "fiscal", "delta": -total * (1.0 - parte)}]})
 	var abre := res + int(sc["semanas_apertura"])
@@ -269,15 +270,19 @@ func cadena_sede() -> String:
 
 func elefante_cadena() -> bool:
 	## ¿Eligió la última sede ganada por el jugador (con cadena) recintos que pueden quedar como elefante blanco? (opción con «elefante»).
+	return bool(_sede()["carpeta"]["recintos"]["opciones"].get(recintos_cadena(), {}).get("elefante", false))
+
+
+func recintos_cadena() -> String:
+	## Recintos («remodelar», «nuevos», «desmontables») de la última sede ganada por el jugador con cadena, o "" si no ganó ninguna.
 	var st: Variant = (_ref.get_ref() as MotorTurno).estado.extra.get(CLAVE)
 	if not st is Dictionary:
-		return false
+		return ""
 	for i in range((st["lista"] as Array).size() - 1, -1, -1):
 		var x: Dictionary = st["lista"][i]
 		if bool(x["gana"]) and bool(_sede()["tipos"][String(x["tipo"])].get("cadena", false)):
-			var c: Dictionary = x.get("carpeta", {})
-			return bool(_sede()["carpeta"]["recintos"]["opciones"].get(String(c.get("recintos", "")), {}).get("elefante", false))
-	return false
+			return String((x.get("carpeta", {}) as Dictionary).get("recintos", ""))
+	return ""
 
 
 func _obra(tipo: String, carpeta: Dictionary) -> Dictionary:

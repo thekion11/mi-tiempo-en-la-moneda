@@ -186,8 +186,8 @@ func _cumplir_pendientes() -> Array[Dictionary]:
 			_indice()
 			if String(p["tipo"]) == "plazo" and _resuelta(p):
 				continue  # cuenta regresiva desactivada: respondiste con una opción que resuelve la crisis
-			if _por_id.has(String(p["evento"])):
-				var evt: Dictionary = CrisisLargas.rama(_m, _por_id, String(p["evento"]))  # el capítulo puede cambiar según cómo estés (§C5-3)
+			var evt: Dictionary = CrisisLargas.rama(_m, _por_id, String(p["evento"])) if _por_id.has(String(p["evento"])) else {}  # el capítulo puede cambiar según cómo estés (§C5-3)
+			if not evt.is_empty():  # vacío: el evento no está o una rama dice que ese capítulo no llega
 				_m.estado.decisiones.erase(String(evt["id"]))  # un seguimiento puede repetirse en otro periodo
 				res.append(aplicar_evento(evt))
 	_m.estado.pendientes = quedan
