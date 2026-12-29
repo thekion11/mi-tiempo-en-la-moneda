@@ -29,6 +29,7 @@ func _init() -> void:
 	_reales()
 	_comite()
 	_antiguas()
+	_movidas()
 	_check(FichaLinea.de(_m, "P99").is_empty() and FichaLinea.de(_m, "").is_empty(), "una línea que no existe no tiene ficha")
 	if _fallos == 0:
 		print("FICHA LINEA OK")
@@ -153,6 +154,38 @@ func _antiguas() -> void:
 			_m.estado.lineas_jugador.pop_back()
 			_check(String(f["modo"]) == _m.mod.lineas.modo_comite(p["id"], v["id"]), "%s: modificada sigue siendo del mismo tipo (%s)" % [quien, f["modo"]])
 			_check(_iguales(propia["trazado"], v["trazado"]), "%s: modificada sin mover nada, el mismo recorrido" % quien)
+
+
+func _movidas() -> void:
+	## Al correr una estación a la esquina vecina, el recorrido pasa por todas y no da rodeos (idea rescatada de #322).
+	var n := 0
+	for p in _m.catalogo_propuestas.values():
+		for v in p["variantes"]:
+			var ids: Array = v["estaciones"].duplicate()
+			var k := ids.size() / 2
+			for e in _m.grafo.ady[String(ids[k])]:
+				if not ids.has(String(e["a"])):
+					ids[k] = String(e["a"])
+					break
+			if ids == v["estaciones"] or not _m.grafo.estaciones_validas(ids):
+				continue
+			n += 1
+			var t := AnalisisLinea.puntos_de(_m.mod.lineas.trazado_comite(p["id"], v["id"], ids))
+			var mapa := _m.mod.lineas.mapa()
+			var largo := 0.0
+			var recta := 0.0
+			for i in range(1, t.size()):
+				largo += mapa.metros(t[i - 1], t[i])
+			for i in range(ids.size()):
+				var q: Vector2 = _m.grafo.pos[ids[i]]
+				var cerca := INF
+				for x in t:
+					cerca = minf(cerca, mapa.metros(q, x))
+				_check(cerca < 30.0, "%s %s movida: pasa por %s (a %.0f m)" % [p["id"], v["id"], ids[i], cerca])
+				if i > 0:
+					recta += mapa.metros(_m.grafo.pos[ids[i - 1]], q)
+			_check(largo >= recta * 0.99 and largo <= recta * 1.35, "%s %s movida: %.0f m para %.0f en línea recta" % [p["id"], v["id"], largo, recta])
+	_check(n >= 10, "se corrió una estación en %d variantes" % n)
 
 
 func _iguales(a: Array, b: Array) -> bool:
