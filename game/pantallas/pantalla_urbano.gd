@@ -82,7 +82,7 @@ static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al
 		botones.append(b)
 		chips.add_child(b)
 	col.add_child(chips)
-	var trenes := Tema.boton("Trenes de EFE: Santiago · Valparaíso · Concepción  ›", Color.WHITE, Tema.TINTA, 12, 44)  # issue #113
+	var trenes := Tema.boton("Trenes y ascensores  ›", Color.WHITE, Tema.TINTA, 12, 44)  # issue #113
 	trenes.name = "BotonTrenesEFE"
 	for e in ["normal", "hover", "pressed"]:
 		trenes.add_theme_stylebox_override(e, Tema.caja(Color.WHITE, 12, Color("#C9C2B0"), 1))
@@ -103,8 +103,8 @@ static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al
 		red.name = "BotonTuRed"
 		red.pressed.connect(func() -> void: capa.add_child(PantallaRed.crear(motor)))
 		atajos.append(red)
-	if not atajos.is_empty():
-		trenes.text = Idioma.t("Trenes  ›") if atajos.size() == 2 else Idioma.t("Trenes de EFE  ›")
+	if atajos.size() == 2:
+		trenes.text = Idioma.t("Trenes  ›")
 	atajos.append(trenes)
 	for b in atajos:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL

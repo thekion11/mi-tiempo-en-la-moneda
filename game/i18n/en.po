@@ -10904,12 +10904,12 @@ msgid "TRANSPORTE PÚBLICO DE CHILE"
 msgstr "PUBLIC TRANSPORT OF CHILE"
 
 #: game/pantallas/pantalla_trenes.gd:38
-msgid "Trenes de EFE"
-msgstr "EFE trains"
+msgid "Trenes y ascensores"
+msgstr "Trains and funiculars"
 
 #: game/pantallas/pantalla_trenes.gd:58
-msgid "Diagrama esquemático, no a escala. Fuente: %s (corte %s). %s"
-msgstr "Schematic diagram, not to scale. Source: %s (cutoff %s). %s"
+msgid "Diagrama esquemático, no a escala. Fuente: %s (corte %s)."
+msgstr "Schematic diagram, not to scale. Source: %s (cutoff %s)."
 
 #: game/pantallas/pantalla_urbano.gd:168
 msgid "No hay obras de este tipo en curso. Juega cartas de esta categoría o aprueba una propuesta del Comité."
@@ -10936,9 +10936,6 @@ msgid "Cárceles"
 msgstr "Prisons"
 
 #: game/pantallas/pantalla_urbano.gd:76
-msgid "Trenes de EFE: Santiago · Valparaíso · Concepción  ›"
-msgstr "EFE trains: Santiago · Valparaíso · Concepción  ›"
-
 msgid "%s · relación %d/100 · %s%s"
 msgstr "%s · relationship %d/100 · %s%s"
 
@@ -20958,8 +20955,8 @@ msgstr "Today, %s"
 msgid "Momento de la red"
 msgstr "Moment of the network"
 
-msgid "Trenes de EFE  ›"
-msgstr "EFE trains  ›"
+msgid "Trenes y ascensores  ›"
+msgstr "Trains and funiculars  ›"
 
 msgid "abierto el primer tramo"
 msgstr "first section open"
@@ -23143,3 +23140,48 @@ msgstr "No tunnels"
 
 msgid "meta: %s"
 msgstr "goal: %s"
+
+msgid "Tren Santiago–Chillán"
+msgstr "Santiago–Chillán train"
+
+msgid "Concesión del MOP"
+msgstr "Ministry of Public Works concession"
+
+msgid "En marcha blanca desde noviembre de 2026; abriría al público el primer trimestre de 2027."
+msgstr "In trial runs since November 2026; expected to open to the public in the first quarter of 2027."
+
+msgid "Ascensores de Valparaíso"
+msgstr "Valparaíso funiculars"
+
+msgid "Municipalidad de Valparaíso"
+msgstr "Municipality of Valparaíso"
+
+msgid "%d funcionan"
+msgstr "%d running"
+
+msgid "Hoy cerrados: %s."
+msgstr "Closed today: %s."
+
+msgid "en reparación"
+msgstr "under repair"
+
+msgid "Calle Esmeralda"
+msgstr "Esmeralda street"
+
+msgid "Calle Elías"
+msgstr "Elías street"
+
+msgid "Calle Aldunate"
+msgstr "Aldunate street"
+
+msgid "Calle Serrano"
+msgstr "Serrano st."
+
+msgid "Calle José Tomás Ramos"
+msgstr "José Tomás Ramos st."
+
+msgid "Av. España"
+msgstr "España avenue"
+
+msgid "Av. Diego Portales"
+msgstr "Diego Portales avenue"

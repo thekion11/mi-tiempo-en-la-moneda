@@ -2915,6 +2915,13 @@ Revisión, primera mejora de la tercera evaluación (`evaluacion-juego-3.md`; du
 - **Lo dibujado no se pierde:** se guarda al salir, al entregar, al pasar a segundo plano y si la pantalla se rearma por un cambio de tamaño.
 - **No se hizo:** tabla entre jugadores. Se puede copiar el resultado para compararlo en un chat.
 
+### Tren a Chillán, teleférico y ascensores (29-dic-2026, n.º 62 de la semana)
+
+- **Tren Santiago–Chillán:** 12 estaciones, las del menú de estaciones de EFE.
+- **Teleférico Bicentenario:** tres estaciones, según el informe de Concesiones del MOP de junio de 2026. Va punteado y dice que está en marcha blanca, porque todavía no lleva público.
+- **Ascensores de Valparaíso:** los siete municipales que funcionaban este año, con su punta de abajo y la de arriba. El Peral sale en reparación, por el accidente del 17 de diciembre. Los otros ocho municipales van en una línea como cerrados. No hay lista oficial al día de cuáles funcionan: se usó la de la agrupación de usuarios (ascenval.cl). Las fuentes de cada dato están en `data/trenes_efe.json`.
+- Es información de consulta: no cambia la partida.
+
 ## Difícil calibrado (24-dic-2026)
 
 Revisión, segunda mejora de la tercera evaluación («difícil castiga demasiado a quien no usa todo»), encima de «Delegar con criterio». Mismos scripts y semillas (32 semillas, 4 mandatos).
