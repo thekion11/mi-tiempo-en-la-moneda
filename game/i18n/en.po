@@ -21291,9 +21291,6 @@ msgstr "What it costs and what it gives"
 msgid "US$ %s M"
 msgstr "US$%s M"
 
-msgid "Largo"
-msgstr "Length"
-
 msgid "%s km"
 msgstr "%s km"
 
@@ -21311,9 +21308,6 @@ msgstr "Each new line this term excites people less: this one yields %d%% of the
 
 msgid "Costo por kilómetro, contra una obra real"
 msgstr "Cost per kilometer, against a real project"
-
-msgid "Tu línea"
-msgstr "Your line"
 
 msgid "US$ %s M por km"
 msgstr "US$%s M per km"
@@ -21737,6 +21731,66 @@ msgstr "Afterwards they spend %d weeks under inspection."
 
 msgid "Tuvo un costo"
 msgstr "It came at a cost"
+
+msgid "Es la última semana para responder."
+msgstr "This is the last week to answer."
+
+msgid "Tienes %d semanas para responder."
+msgstr "You have %d weeks to answer."
+
+msgid "La obra se detiene %s."
+msgstr "Construction stops for %s."
+
+msgid "La obra de una de tus líneas está detenida"
+msgstr "Construction on one of your lines has stopped"
+
+msgid "IMPREVISTO EN LA OBRA · LÍNEA %s"
+msgstr "CONSTRUCTION SETBACK · LINE %s"
+
+msgid "Sin esto, su primer tramo abriría en unas %s."
+msgstr "Without this, its first section would open in about %s."
+
+msgid "Sin esto, se inauguraría en unas %s."
+msgstr "Without this, it would open in about %s."
+
+msgid "A tu gobierno le quedan %s."
+msgstr "Your government has %s left."
+
+msgid "La obra sigue de inmediato."
+msgstr "Construction continues right away."
+
+msgid "Ya no alcanzarías a inaugurarla en tu gobierno."
+msgstr "You would no longer get to open it during your government."
+
+msgid "Si no, el equipo toma la salida más lenta (%s detenida), sin costo ni aplauso."
+msgstr "Otherwise the team takes the slowest way out (%s stopped), with no cost and no applause."
+
+msgid "Las obras bajo tierra encuentran historia; las que van por la calle o en altura, vecinos."
+msgstr "Digging underground, you run into history; building at street level or up high, you run into neighbors."
+
+msgid "Detenida por un imprevisto: %s"
+msgstr "Stopped by a setback: %s"
+
+msgid "un imprevisto en la obra de una de tus líneas (sigue detenida)"
+msgstr "a construction setback on one of your lines (still stopped)"
+
+msgid "Imprevisto en la obra"
+msgstr "Construction setback"
+
+msgid ". Puedes pagar por apurarla, esperar o arriesgarte."
+msgstr ". You can pay to speed it up, wait or take a risk."
+
+msgid "Qué apareció, tres salidas y cuánto detiene la obra cada una."
+msgstr "What came up, three ways out and how long each one stops construction."
+
+msgid "Su obra estuvo detenida %s por imprevistos."
+msgstr "Setbacks stopped its construction for %s."
+
+msgid "Ese imprevisto ya se resolvió: la obra sigue su plazo."
+msgstr "That setback is already settled: construction is on schedule."
+
+msgid "La obra está detenida por un imprevisto: resuélvelo o espera a que se retome para acelerarla."
+msgstr "Construction is stopped by a setback: settle it, or wait until it resumes to speed it up."
 
 msgid "adelantada a %s"
 msgstr "brought forward to %s"
@@ -22227,6 +22281,108 @@ msgstr "home"
 msgid "casas"
 msgstr "homes"
 
+msgid "%s. La obra está detenida: toca «Tu línea» en el mapa. %s"
+msgstr "%s. Construction has stopped: tap “Your line” on the map. %s"
+
+msgid "Queda en la estación para siempre: %s más el día que abra."
+msgstr "The station keeps it for good: %s more on the day it opens."
+
+msgid "%s de que salga mal (aprobación %s y %s detenida)."
+msgstr "%s chance it goes wrong (approval %s and %s stopped)."
+
+msgid "Si sale mal, ya no alcanzarías a inaugurarla."
+msgstr "If it goes wrong, you would no longer get to open it."
+
+msgid "Detenida: un imprevisto espera tu respuesta"
+msgstr "Stopped: a setback awaits your answer"
+
+msgid "LÍNEA %s · ESTACIONES"
+msgstr "LINE %s · STATIONS"
+
+msgid "%d de %d estaciones con identidad"
+msgstr "%d of %d stations with their own identity"
+
+msgid "Todavía sin comercio."
+msgstr "No shop yet."
+
+msgid "Con el ascensor que trae la obra."
+msgstr "With the lift that comes with the project."
+
+msgid "Ya funciona."
+msgstr "Already running."
+
+msgid "En obras: lo que elijas estará listo el día que abra."
+msgstr "Under construction: whatever you choose will be ready on opening day."
+
+msgid "Ya no gobiernas: tus estaciones quedan como las dejaste."
+msgstr "You are no longer in office: your stations stay as you left them."
+
+msgid "Probar es gratis. Cada estación trae una rampa o un ascensor desde la obra; los precios y efectos son ilustrativos."
+msgstr "Trying things out is free. Every station comes with a ramp or a lift; prices and effects are illustrative."
+
+msgid "Con la rampa que trae la obra."
+msgstr "With the ramp that comes with the project."
+
+msgid "Ya está en esta estación."
+msgstr "Already in this station."
+
+msgid "En las %d que faltan · %s de caja"
+msgstr "In the %d still without · %s of treasury"
+
+msgid "Ponerlo aquí · %s de caja"
+msgstr "Put it here · %s of treasury"
+
+msgid "Cuesta más porque la estación ya funciona."
+msgstr "It costs more because the station is already running."
+
+msgid "%s: listo en %s."
+msgstr "%s: done at %s."
+
+msgid "%s: listo en %d estaciones."
+msgstr "%s: done at %d stations."
+
+msgid "Mural, comercio y acceso"
+msgstr "Mural, shop and access"
+
+msgid "Estaciones de %s"
+msgstr "Stations of %s"
+
+msgid "Pasajeros, frecuencia, trenes y cómo son las estaciones de cada línea."
+msgstr "Riders, frequency, trains and what the stations of each line are like."
+
+msgid "Todavía sin mural. Los seis cuestan y gustan lo mismo: elige el que quieras."
+msgstr "No mural yet. All six cost the same and are liked the same: pick the one you want."
+
+msgid "Reemplaza lo que ya está, así que no se celebra de nuevo."
+msgstr "It replaces what is already there, so it is not celebrated again."
+
+msgid "Gusta menos que lo que tenías: %s el día que abra."
+msgstr "People like it less than what you had: %s on opening day."
+
+msgid "%s de aprobación al año"
+msgstr "%s approval a year"
+
+msgid "%s de caja al año"
+msgstr "%s of treasury a year"
+
+msgid "menos de 0,1"
+msgstr "less than 0.1"
+
+msgid "%s más de viajes"
+msgstr "%s more trips"
+
+msgid "Si toda la línea lo tiene y ya funciona: cerca de %s."
+msgstr "If the whole line has it and is running: about %s."
+
+msgid "Contando la espera, la obra se detiene %s."
+msgstr "Counting the wait, the works stop for %s."
+
+msgid "Aprobación (%s):"
+msgstr "Approval (%s):"
+
+msgid "%d ya funcionan y cuestan más."
+msgstr "%d are already running and cost more."
+
 msgid "Voy con todo el espacio para mi mochila."
 msgstr "I have all the room in the world for my backpack."
 
@@ -22389,6 +22545,33 @@ msgstr "Under construction"
 msgid "%s de caja"
 msgstr "%s of treasury"
 
+msgid "Con el cambio, la línea pierde al año cerca de: %s."
+msgstr "With this change, the line loses about this much a year: %s."
+
+msgid "Con el cambio, cuando la línea esté completa perderá al año cerca de: %s."
+msgstr "With this change, once the whole line is open it will lose about this much a year: %s."
+
+msgid "un %s %% de sus viajes"
+msgstr "%s%% of its trips"
+
+msgid "En la que falta · %s de caja"
+msgstr "In the one still without · %s of treasury"
+
+msgid "Una ya funciona y cuesta más."
+msgstr "One is already running and costs more."
+
+msgid "%s ahora."
+msgstr "%s now."
+
+msgid "%s ahora y %s a medida que abran las demás."
+msgstr "%s now and %s as the rest open."
+
+msgid "%s en total, a medida que abran."
+msgstr "%s in all, as they open."
+
+msgid "%s el día que abra."
+msgstr "%s on opening day."
+
 msgid "Ya pasa lo más seguido que puede."
 msgstr "It already runs as often as it can."
 
@@ -22413,9 +22596,6 @@ msgstr "Spare: %d to %d"
 msgid "Con más de reserva, un día difícil te pilla con qué responder."
 msgstr "With more spares, a hard day finds you ready."
 
-msgid "Jugar esta carta"
-msgstr "Play this card"
-
 msgid "Toca una carta para ver qué pasaría."
 msgstr "Tap a card to see what would happen."
 
@@ -22431,8 +22611,32 @@ msgstr "No spares"
 msgid "Aprob. %s"
 msgstr "Approval %s"
 
-msgid "Riesgo %s"
-msgstr "Risk %s"
+msgid "Sigue ya"
+msgstr "No delay"
+
+msgid "Se conserva"
+msgstr "Preserved"
+
+msgid "Acceso"
+msgstr "Access"
+
+msgid "Ya está"
+msgstr "In place"
+
+msgid "Deja caja"
+msgstr "Earns money"
+
+msgid "Más viajes"
+msgstr "More trips"
+
+msgid "Mural"
+msgstr "Mural"
+
+msgid "Locales"
+msgstr "Shops"
+
+msgid "En todas las que faltan:"
+msgstr "In every one still without:"
 
 msgid "Hoy no se puede"
 msgstr "Not possible today"
@@ -22445,6 +22649,24 @@ msgstr "Too crowded"
 
 msgid "Después"
 msgstr "Later"
+
+msgid "Probando: %s"
+msgstr "Trying: %s"
+
+msgid "Gusta menos"
+msgstr "Liked less"
+
+msgid "Menos viajes"
+msgstr "Fewer trips"
+
+msgid "Tienes %s de caja."
+msgstr "You have %s of treasury."
+
+msgid "Menos caja"
+msgstr "Less money"
+
+msgid "Gusta más"
+msgstr "Liked more"
 
 #: game/componentes/inauguracion.gd
 msgid "%s de obra"
@@ -22468,3 +22690,342 @@ msgstr "The route is viable with current capacity."
 
 msgid "Trazado propio"
 msgstr "Your own route"
+
+msgid "Queda a %s"
+msgstr "%s from its neighbors"
+
+msgid "Pelo"
+msgstr "Hair"
+
+msgid "Cara"
+msgstr "Face"
+
+msgid "Mirada"
+msgstr "Eyes"
+
+msgid "Detalles"
+msgstr "Details"
+
+msgid "Ropa"
+msgstr "Clothes"
+
+msgid "Peinado"
+msgstr "Hairstyle"
+
+msgid "Piel"
+msgstr "Skin"
+
+msgid "Forma"
+msgstr "Shape"
+
+msgid "Nariz"
+msgstr "Nose"
+
+msgid "Ojos"
+msgstr "Eyes"
+
+msgid "Cejas"
+msgstr "Eyebrows"
+
+msgid "Boca"
+msgstr "Mouth"
+
+msgid "Lentes"
+msgstr "Glasses"
+
+msgid "Barba"
+msgstr "Beard"
+
+msgid "Otros"
+msgstr "Other"
+
+msgid "Prenda"
+msgstr "Garment"
+
+msgid "Corto"
+msgstr "Short"
+
+msgid "Con raya"
+msgstr "Side part"
+
+msgid "Hacia atrás"
+msgstr "Slicked back"
+
+msgid "Con copete"
+msgstr "Quiff"
+
+msgid "Rapado"
+msgstr "Buzz cut"
+
+msgid "Con entradas"
+msgstr "Receding"
+
+msgid "Calva en la coronilla"
+msgstr "Bald on top"
+
+msgid "Sin pelo"
+msgstr "No hair"
+
+msgid "Rizado"
+msgstr "Curly"
+
+msgid "Despeinado"
+msgstr "Messy"
+
+msgid "Melena"
+msgstr "Bob"
+
+msgid "Largo"
+msgstr "Long"
+
+msgid "Tomate"
+msgstr "Bun"
+
+msgid "Cola"
+msgstr "Ponytail"
+
+msgid "Ondulado"
+msgstr "Wavy"
+
+msgid "Muy corto con volumen"
+msgstr "Pixie cut"
+
+msgid "Con flequillo"
+msgstr "With bangs"
+
+msgid "Rizado largo"
+msgstr "Long and curly"
+
+msgid "Negro"
+msgstr "Black"
+
+msgid "Castaño oscuro"
+msgstr "Dark brown"
+
+msgid "Castaño"
+msgstr "Brown"
+
+msgid "Castaño claro"
+msgstr "Light brown"
+
+msgid "Rubio"
+msgstr "Blond"
+
+msgid "Colorín"
+msgstr "Red"
+
+msgid "Gris"
+msgstr "Gray"
+
+msgid "Blanco"
+msgstr "White"
+
+msgid "Tono 1, el más claro"
+msgstr "Tone 1, the lightest"
+
+msgid "Tono 2"
+msgstr "Tone 2"
+
+msgid "Tono 3"
+msgstr "Tone 3"
+
+msgid "Tono 4"
+msgstr "Tone 4"
+
+msgid "Tono 5"
+msgstr "Tone 5"
+
+msgid "Tono 6, el más oscuro"
+msgstr "Tone 6, the darkest"
+
+msgid "Ovalada"
+msgstr "Oval"
+
+msgid "Redonda"
+msgstr "Round"
+
+msgid "Cuadrada"
+msgstr "Square"
+
+msgid "Alargada"
+msgstr "Long"
+
+msgid "Corazón"
+msgstr "Heart"
+
+msgid "Con mofletes"
+msgstr "Chubby cheeks"
+
+msgid "De punto"
+msgstr "Dots"
+
+msgid "Almendrados"
+msgstr "Almond"
+
+msgid "Grandes"
+msgstr "Big"
+
+msgid "Chicos"
+msgstr "Small"
+
+msgid "Cansados"
+msgstr "Tired"
+
+msgid "Rectas"
+msgstr "Straight"
+
+msgid "Gruesas"
+msgstr "Thick"
+
+msgid "Finas"
+msgstr "Thin"
+
+msgid "Arqueadas"
+msgstr "Arched"
+
+msgid "Pobladas"
+msgstr "Bushy"
+
+msgid "De botón"
+msgstr "Button"
+
+msgid "Recta"
+msgstr "Straight"
+
+msgid "Ancha"
+msgstr "Wide"
+
+msgid "Aguileña"
+msgstr "Aquiline"
+
+msgid "Larga"
+msgstr "Long"
+
+msgid "Mediana"
+msgstr "Medium"
+
+msgid "Fina"
+msgstr "Thin"
+
+msgid "Gruesa"
+msgstr "Full"
+
+msgid "Sin lentes"
+msgstr "No glasses"
+
+msgid "Redondos"
+msgstr "Round"
+
+msgid "Rectos"
+msgstr "Square"
+
+msgid "Gruesos"
+msgstr "Thick"
+
+msgid "De medialuna"
+msgstr "Half-moon"
+
+msgid "Sin barba"
+msgstr "No beard"
+
+msgid "Bigote"
+msgstr "Mustache"
+
+msgid "Barba completa"
+msgstr "Full beard"
+
+msgid "Candado"
+msgstr "Goatee"
+
+msgid "De unos días"
+msgstr "Stubble"
+
+msgid "Bigote grande"
+msgstr "Big mustache"
+
+msgid "Patillas"
+msgstr "Sideburns"
+
+msgid "Traje"
+msgstr "Suit"
+
+msgid "Blusa"
+msgstr "Blouse"
+
+msgid "Suéter"
+msgstr "Sweater"
+
+msgid "Camiseta"
+msgstr "T-shirt"
+
+msgid "Chaleco"
+msgstr "Vest"
+
+msgid "Bata"
+msgstr "Lab coat"
+
+msgid "Azul"
+msgstr "Blue"
+
+msgid "Verde agua"
+msgstr "Teal"
+
+msgid "Celeste"
+msgstr "Light blue"
+
+msgid "Ocre"
+msgstr "Ochre"
+
+msgid "Verde"
+msgstr "Green"
+
+msgid "Crema"
+msgstr "Cream"
+
+msgid "Gris azulado"
+msgstr "Blue gray"
+
+msgid "Aros"
+msgstr "Earrings"
+
+msgid "Collar"
+msgstr "Necklace"
+
+msgid "Pecas"
+msgstr "Freckles"
+
+msgid "Lunar"
+msgstr "Mole"
+
+msgid "Tu cara"
+msgstr "Your face"
+
+msgid "Al azar"
+msgstr "Random"
+
+msgid "La de tu nombre"
+msgstr "From my name"
+
+msgid "Quedarme con esta cara"
+msgstr "Keep this face"
+
+msgid "Elegir tu cara"
+msgstr "Choose your face"
+
+msgid "Cambiar la cara"
+msgstr "Change your face"
+
+msgid "Rojo oscuro"
+msgstr "Dark red"
+
+msgid "Tiene %d de 3: mural, locales y acceso."
+msgstr "It has %d of 3: mural, shops and access."
+
+msgid "Las %d que faltan · %s"
+msgstr "All %d left · %s"
+
+msgid "Aquí · %s"
+msgstr "Here · %s"
+
+msgid "La que falta · %s"
+msgstr "The one left · %s"

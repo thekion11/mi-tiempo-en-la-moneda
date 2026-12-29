@@ -23,6 +23,14 @@ static func opcion(l: LineasLibres, dec: Dictionary, id: String) -> Dictionary:
 	return _NADA
 
 
+static func cupo(l: LineasLibres, dec: Dictionary) -> float:
+	## Cuánta gente cabe en cada vehículo con lo elegido, frente a lo normal (1).
+	var k := 1.0
+	for id in dec:
+		k *= float(opcion(l, dec, id).get("cupo", 1.0))
+	return k
+
+
 static func limpias(l: LineasLibres, dec: Variant, modo: String) -> Dictionary:
 	## Solo las elecciones que existen, sirven a ese tipo de línea y cambian algo (la primera opción no se guarda).
 	var res := {}

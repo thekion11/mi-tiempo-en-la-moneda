@@ -285,13 +285,18 @@ func _draw() -> void:
 	UrbanoTrazo.circulos(self, mios)
 	for par in _uniones(propias, e):
 		draw_line(par[0], par[1], Color.WHITE, 3.0 * e, true)
-	var llenas: Array = []  # el centro de cada estación abierta: qué tan llena va
-	for l in propias:
-		var cs: Array = cargas.get(String(l["id"]), [])
-		for i in range(cs.size()):
-			llenas.append([l["estaciones"][i], 3.0 * e, cs[i]])
-	UrbanoTrazo.circulos(self, llenas)
+	UrbanoTrazo.circulos(self, _llenas(propias, e))
 	_escribir(rotular(c), e)
+
+
+func _llenas(propias: Array, e: float) -> Array:
+	## El centro de cada estación abierta: qué tan llena va. Las de una ampliación en obras no tienen (comparten el id de su línea).
+	var res: Array = []
+	for l in propias:
+		var cs: Array = [] if l.has("ampliacion") else cargas.get(String(l["id"]), [])
+		for i in range(cs.size()):
+			res.append([l["estaciones"][i], 3.0 * e, cs[i]])
+	return res
 
 
 func _mis_estaciones(l: Dictionary, e: float) -> Array:

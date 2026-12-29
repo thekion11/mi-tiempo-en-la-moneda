@@ -31,7 +31,8 @@
   "carrera_liceo": "§R24 «Carrera desde el liceo»: 0.1 redondea las notas de la libreta (escala chilena con un decimal) en carrera_liceo.gd y el porcentaje de votos del centro de estudiantes en carrera_liceo_paes.gd. No son balance: las cifras están en data/carrera_liceo.json",
   "lineas_libres": "Trazado de líneas propias (trazo_linea.gd, analisis_linea.gd, ficha_linea.gd, mejoras_linea.gd, decisiones_linea.gd): 60 y 3600 (minutos y segundos), 3.0 (coeficientes de la curva de Hermite), 0.0001, 0.001, 0.01 y 0.1 (redondeos y divisiones por cero), 0.9 (holgura para que dos curvas seguidas no se pisen), 0.00001 (25 cm en el plano) y 8.0 (los ocho rumbos hacia donde se prueba correr una estación). Lo que es balance vive en data/lineas_libres.json.",
   "red_metro.gd": "Pasajeros en tus líneas (26-dic-2026): redondeos de presentación (10 viajes por estación, 0.1 km y puntos de caja, 0.001 de la ocupación). No son balance: las cifras están en data/red_metro.json",
-  "dias_red.gd": "Días difíciles en tus líneas (27-dic-2026): redondeo a 0.01 de la aprobación anotada en la historia. No es balance: las cifras están en data/dias_red.json"
+  "dias_red.gd": "Días difíciles en tus líneas (27-dic-2026): redondeo a 0.01 de la aprobación anotada en la historia. No es balance: las cifras están en data/dias_red.json",
+  "imprevistos_obra.gd": "Imprevistos en la obra (27-dic-2026): redondeo a 0.001 del momento en que llegan y de la aprobación anotada en la historia. No es balance: las cifras están en data/imprevistos_obra.json"
  },
  "aceptadas": {
   "red_metro.gd": [
@@ -391,6 +392,9 @@
   ],
   "dias_red.gd": [
    "0.01"
+  ],
+  "imprevistos_obra.gd": [
+   "0.001"
   ]
  }
 }

@@ -21,6 +21,9 @@ var otras: Array[String] = []  # nombres de las que no tienen ceremonia propia (
 var al_seguir: Callable
 var cortada: bool = false
 var _corte: float = 0.0  # 0 = cinta entera, 1 = mitades caídas
+## Sonido de llegada por familia (ítem 50, 29-dic): sin uno propio, teleférico, ascensor, barcaza y ciclovía siguen solo con la fanfarria.
+const LLEGADA := {"metro_viaducto": "tren", "metro_subterraneo": "tren", "tranvia": "tren", "tren_rapido": "tren", "tren": "tren",
+	"terminal_buses": "bus", "corredor_buses": "bus", "buses_electricos": "bus"}
 var con_cinematica: bool = false  # esta es la obra de la semana que lleva cinemática
 var fid: String = "generica"
 var sobria: bool = false
@@ -197,10 +200,12 @@ func cortar() -> void:
 	if cortada:
 		return
 	cortada = true
-	Feedback.sonar("pagina" if sobria else "fanfarria")
+	Feedback.sonar("pagina" if sobria else ("campanilla" if fid == "escuela" else "fanfarria"))  # la escuela toca su campana
 	Feedback.vibrar(40)
 	_boton.text = Idioma.t("Siguiente inauguración") if indice < total - 1 else Idioma.t("Seguir")
 	if not Movimiento.activo():
+		if not sobria and LLEGADA.has(fid):
+			Feedback.sonar(String(LLEGADA[fid]))
 		_corte = 1.0
 		_cinta.queue_redraw()
 		return
@@ -208,6 +213,8 @@ func cortar() -> void:
 	tw.tween_method(func(t: float) -> void:
 		_corte = t
 		_cinta.queue_redraw(), 0.0, 1.0, 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	if not sobria and LLEGADA.has(fid):  # el tren o el bus llega cuando cae la cinta
+		tw.tween_callback(Feedback.sonar.bind(String(LLEGADA[fid])))
 	if con_cinematica:  # la cinemática se lleva la maqueta (un solo SubViewport vivo) y al terminar sigue la semana
 		tw.tween_callback(func() -> void:
 			var m := _maqueta
