@@ -8,6 +8,7 @@ extends Translation
 
 const PREFIJO := 3  # letras del comienzo fijo de la plantilla que la indexan
 const ARTICULOS: Array[String] = ["el ", "la ", "los ", "las "]
+const CIFRA := "(-?[0-9][0-9.,]*)"  # lo que llena una marca «%d»
 
 var _por_prefijo: Dictionary = {}  # comienzo fijo (PREFIJO letras) -> [plantilla]
 var _abiertas: Array = []  # plantillas que empiezan con una marca: se prueban por su final fijo
@@ -18,14 +19,17 @@ var _dolar := RegEx.create_from_string("\\$([a-z]+)")
 
 func agregar(es: String, en: String) -> void:
 	## Registra una plantilla con marcas y su traducción (ignora textos sin marcas o ya registrados). Un «%s» de los datos que sim/
-	## llena con formato cuenta como marca («Balance de las primeras horas de %s»).
-	var n := 0
-	while es.contains("%s") and en.contains("%s"):
-		var i := es.find("%s")
-		var j := en.find("%s")
-		es = es.left(i) + "{s%d}" % n + es.substr(i + 2)
-		en = en.left(j) + "{s%d}" % n + en.substr(j + 2)
-		n += 1
+	## llena con formato cuenta como marca («Balance de las primeras horas de %s»); un «%d» (frases de sim/, TextosSim) es una marca
+	## que solo calza con una cifra: «%d retrasos» no se traga «La Comisión de Obras Públicas fiscaliza los retrasos».
+	for t in ["s", "n"]:
+		var n := 0
+		var m := "%s" if t == "s" else "%d"
+		while es.contains(m) and en.contains(m):
+			var i := es.find(m)
+			var j := en.find(m)
+			es = es.left(i) + "{%s%d}" % [t, n] + es.substr(i + 2)
+			en = en.left(j) + "{%s%d}" % [t, n] + en.substr(j + 2)
+			n += 1
 	var medidor := es.contains("$")  # avisos del medidor de época: «$valor», «$rotulo»… (sim/escenario_medidor.gd) cuentan como marcas
 	if medidor:
 		es = _dolar.sub(es, "{$1}", true)
@@ -135,11 +139,16 @@ func _compilar(p: Dictionary) -> void:
 		if con != "":
 			patron += con
 			grupos.append(["c", ""])
-		patron += "(.+?)"
+		patron += CIFRA if _es_cifra(m.get_string(1)) else "(.+?)"
 		grupos.append(["v", m.get_string(1)])
 		resto = resto.substr(m.get_end())
 	p["re"] = RegEx.create_from_string(patron + "$")
 	p["grupos"] = grupos
+
+
+static func _es_cifra(marca: String) -> bool:
+	## Marca de un «%d» (agregar): n0, n1…
+	return marca.length() > 1 and marca[0] == "n" and marca.substr(1).is_valid_int()
 
 
 static func _escapar(t: String) -> String:

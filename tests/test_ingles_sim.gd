@@ -9,7 +9,9 @@ extends SceneTree
 ##    la reserva de facultades, el presupuesto extra de cada ministerio y los avisos de los asesores;
 ## 3. traduce frases de sim/ llenas como las escribe sim/ (empresas, vecinos, trazado, ficha de un personaje, errores de escenario);
 ## y falla si queda una palabra del español (sin contar nombres propios ni lo que va entre comillas: títulos de cartas y obras).
-## Además, la simulación no cambia con el idioma (misma huella en español y en inglés).
+## Además, la simulación no cambia con el idioma (misma huella en español y en inglés). Repaso 29-dic: ninguna plantilla de
+## TextosSim calza con un texto de data/ (una corta como «%d retrasos» o «Tarifa %s.» se tragaba frases de los datos), las plantillas de
+## varias capas se suman, el resumen de la entrevista no baja a minúscula las siglas y «Técnico» como tono de la cadena es «Technical».
 
 ## Palabras que solo el español usa (las de una letra o compartidas con el inglés, como «a» o «no», no cuentan).
 const ESPANOL := ["de", "del", "la", "las", "los", "el", "que", "por", "para", "con", "una", "un", "y", "se", "su", "sus", "al", "tu", "tus",
@@ -75,6 +77,7 @@ func _correr() -> void:
 	var huellas := [_jugar(datos, 11, 60, false)]
 	Idioma.aplicar("en")
 	_datos(datos)
+	_repaso()
 	for f in FRASES_SIM:
 		_revisar(f, "frase de sim/")
 	for e in ERRORES:
@@ -219,3 +222,41 @@ func _semana(m: MotorTurno, vistos: Dictionary) -> void:
 		if t != "" and not vistos.has(t):
 			vistos[t] = true
 			_revisar(t, "partida")
+
+
+func _repaso() -> void:
+	## Lo del repaso del 29-dic (con el juego en inglés).
+	var tp := TraduccionPlantillas.new()  # solo las plantillas de TextosSim: ningún texto de data/ debe calzar con una
+	TextosSim.agregar_a(tp, "en")
+	var calzan: Array[String] = []
+	for f in DirAccess.get_files_at("res://data"):
+		if f.ends_with(".json"):
+			_calzan(Datos.leer_json("res://data/" + f), tp, calzan, f)
+	for sub in ["epocas", "escenarios", "curadas"]:
+		for f in DirAccess.get_files_at("res://data/" + sub):
+			if f.ends_with(".json"):
+				_calzan(Datos.leer_json("res://data/%s/%s" % [sub, f]), tp, calzan, sub + "/" + f)
+	_check(calzan.is_empty(), "%d textos de data/ calzan con una plantilla de sim/: %s" % [calzan.size(), ", ".join(calzan.slice(0, 4))])
+	for par in [["3 retrasos", "3 delays"], ["Tarifa al alza: mejor resultado, menos aprobación.", "Fares up: better results, less approval."],
+			["Modernización en marcha: lista en 6 semanas.", "Modernization under way: ready in 6 weeks."]]:
+		_check(Idioma.t(par[0]) == par[1], "«%s» -> «%s» (esperado «%s»)" % [par[0], Idioma.t(par[0]), par[1]])
+	var a := {"prefijos": {"Inaugurar: ": "Inaugurate: "}}
+	IdiomaDatos.unir_plantillas(a, {"prefijos": {"Relicitar: ": "Re-tender: "}, "otras": {"x": "y"}})
+	_check((a["prefijos"] as Dictionary).size() == 2 and a.has("otras"), "las plantillas de dos capas se suman (%s)" % str(a))
+	var en := TextosSim.resumen_entrevista([{"fortaleza": "Solid technical skills", "riesgo": ""}, {"fortaleza": "", "riesgo": "Clashes with PRV, which holds that ministry's quota"}])
+	_check(en == "Solid technical skills, but clashes with PRV, which holds that ministry's quota", "resumen en inglés con la sigla intacta: «%s»" % en)
+	var es := EntrevistasGabinete.resumen([{"fortaleza": "", "riesgo": "Choca con Renovación Popular, que tiene la cuota"}, {"fortaleza": "Técnica sólida", "riesgo": ""}])
+	_check(es == "Técnica sólida, pero choca con Renovación Popular, que tiene la cuota", "resumen en español con el nombre propio intacto: «%s»" % es)
+	_check(Idioma.en_contexto("Técnico", "tono_cadena") == "Technical", "«Técnico» como tono de la cadena: «%s»" % Idioma.en_contexto("Técnico", "tono_cadena"))
+	_check(Idioma.t("Técnico") == "Technocrat", "«Técnico» como perfil o rasgo sigue siendo «Technocrat» («%s»)" % Idioma.t("Técnico"))
+
+
+func _calzan(v: Variant, tp: TraduccionPlantillas, out: Array[String], donde: String) -> void:
+	if v is Dictionary:
+		for k in v:
+			_calzan(v[k], tp, out, donde)
+	elif v is Array:
+		for x in v:
+			_calzan(x, tp, out, donde)
+	elif v is String and String(tp._get_message(StringName(v), &"")) != "":
+		out.append("%s: «%s»" % [donde, String(v).left(60)])

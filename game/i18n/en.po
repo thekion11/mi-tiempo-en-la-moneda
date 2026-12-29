@@ -17591,14 +17591,11 @@ msgstr "Modernization under way: ready in %d weeks."
 msgid "Expansión inaugurada: más cobertura y algo de aprobación."
 msgstr "Expansion opened: more coverage and some approval."
 
-msgid "Tarifa %s."
-msgstr "Fares %s."
+msgid "Tarifa al alza: mejor resultado, menos aprobación."
+msgstr "Fares up: better results, less approval."
 
-msgid "al alza: mejor resultado, menos aprobación"
-msgstr "up: better results, less approval"
-
-msgid "a la baja: más aprobación, menos resultado"
-msgstr "down: more approval, weaker results"
+msgid "Tarifa a la baja: más aprobación, menos resultado."
+msgstr "Fares down: more approval, weaker results."
 
 msgid "Dotación %s."
 msgstr "Staff %s."

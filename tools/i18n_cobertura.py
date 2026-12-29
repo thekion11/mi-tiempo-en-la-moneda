@@ -365,7 +365,10 @@ def main() -> int:
     print(f"FRASES DE sim/ EN PANTALLA: {len(sim_ok)}/{len(sim_ok) + len(sim_faltan)} traducidas "
           f"({100.0 * len(sim_ok) / max(1, len(sim_ok) + len(sim_faltan)):.1f} %){pr}")
     for t, lugares in sorted(sim_faltan.items(), key=lambda x: x[1][0]):
-        if faltan and (not filtro or any(lg.startswith(filtro + ":") for lg in lugares)):
+        if "--verificar" in args:  # una frase de sim/ que llega a la pantalla en español también falla la verificación
+            print(f"  FRASE DE sim/ SIN TRADUCIR: {lugares[0]} {t!r}")
+            errores += 1
+        elif faltan and (not filtro or any(lg.startswith(filtro + ":") for lg in lugares)):
             print(f"        falta: {lugares[0]} {t!r}")
     for k, v in po.items():
         if v and marcas_rotas(k, v):

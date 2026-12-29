@@ -4,8 +4,8 @@ extends RefCounted
 ## («tu decisión en «%s»»), avisos de los asesores, la cola y las decisiones de las empresas del Estado, los «no» de las facultades y
 ## del presupuesto extra a los ministerios, las fichas de los personajes. sim/ sigue puro y en español (el estado, el guardado y la
 ## huella no cambian con el idioma): aquí cada plantilla, con su traducción de game/i18n/en.po, se suma a TraduccionPlantillas, que
-## reconoce la frase llena, traduce lo que va en cada marca y llena la plantilla del idioma. Una marca %d cuenta como %s (la cifra
-## pasa tal cual). Lo mide tools/i18n_cobertura.py (frases de sim/ en pantalla): una frase de sim/ con marcas solo se traduce si su
+## reconoce la frase llena, traduce lo que va en cada marca y llena la plantilla del idioma. Una marca %d solo calza con una cifra
+## (pasa tal cual); tests/test_ingles_sim.gd comprueba que ninguna plantilla de aquí calce con un texto de data/. Lo mide tools/i18n_cobertura.py (frases de sim/ en pantalla): una frase de sim/ con marcas solo se traduce si su
 ## plantilla está aquí (o en ErroresEscenario o FrasesSim) y en en.po. Si sim/ cambia una de estas frases, hay que cambiarla aquí y en
 ## en.po (tests/test_ingles_sim.gd juega en inglés y las revisa).
 
@@ -23,7 +23,7 @@ const PLANTILLAS: Array[String] = [
 	"Te quedan %d nombramientos directos de jefes de servicio y %d semanas para usarlos. Hazlo en «Gabinete» › «Nombramientos».",
 	# empresas del Estado: cola, decisiones y ley de propiedad (sim/cola_empresas.gd, motor_empresas.gd, empresas_propiedad.gd)
 	"En cola: %s (%d en espera).", "%s: se descartó «%s», esperó más de %d semanas sin poder hacerse.", "retiro de utilidades al %s %%",
-	"Retiro de utilidades fijado en %s %%.", "Modernización en marcha: lista en %d semanas.", "Tarifa %s.",
+	"Retiro de utilidades fijado en %s %%.", "Modernización en marcha: lista en %d semanas.",
 	"Dotación %s. Los sindicatos van a huelga.", "Dotación %s.",  # la larga antes: la corta también la calzaría
 	"Nuevo gerente general: %s.", "Ley aprobada: nace %s con modelo «%s».",
 	"Privatización %s: entra la venta a la caja y se pierde su flujo.", "Nuevo modelo de gestión: %s.", "%s ya existía: la ley la capitaliza.",
@@ -64,8 +64,9 @@ static func agregar_a(huecos: TraduccionPlantillas, idioma: String) -> void:
 
 
 static func _marcas(t: String) -> String:
-	## Como lo escribe sim/ al llenarla: «%%» es un «%» y la cifra de «%d» entra como cualquier marca.
-	return t.replace("%%", "%").replace("%d", "%s")
+	## Como lo escribe sim/ al llenarla: «%%» es un «%». «%d» queda: TraduccionPlantillas lo toma como una marca que solo calza con
+	## una cifra (una plantilla corta como «%d retrasos» no calza con una frase de los datos que termine en «retrasos»).
+	return t.replace("%%", "%")
 
 
 static func resumen_entrevista(respuestas: Array) -> String:
@@ -76,9 +77,9 @@ static func resumen_entrevista(respuestas: Array) -> String:
 	var r: Array[String] = []
 	for x in respuestas:
 		if String(x["fortaleza"]) != "":
-			f.append(String(x["fortaleza"]).to_lower())
+			f.append(EntrevistasGabinete.minuscula_inicial(String(x["fortaleza"])))  # siglas y nombres propios quedan como vienen
 		if String(x["riesgo"]) != "":
-			r.append(String(x["riesgo"]).to_lower())
+			r.append(EntrevistasGabinete.minuscula_inicial(String(x["riesgo"])))
 	var s := ", ".join(f)
 	if not r.is_empty():
 		s = ("%s, but %s" % [s, " and ".join(r)]) if s != "" else " and ".join(r)  # i18n: no (ya en inglés)

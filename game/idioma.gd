@@ -41,6 +41,12 @@ static func t(texto: String) -> String:
 	return String(TranslationServer.translate(texto))
 
 
+static func en_contexto(texto: String, contexto: String) -> String:
+	## Como `t`, pero primero con la traducción de ese contexto (IdiomaDatos.CONTEXTOS); sin ella, la de siempre.
+	var r := String(TranslationServer.translate(texto, StringName(contexto)))
+	return r if r != texto else t(texto)
+
+
 static func ref(texto: String) -> String:
 	## Traduce la «ref» que el estado guarda en español. Si va en minúscula dentro de la frase (el tema «seguridad» del foco de la
 	## semana) y no tiene traducción tal cual, prueba con mayúscula inicial y devuelve la traducción también en minúscula.
