@@ -347,7 +347,7 @@ func _mostrar_fundacion() -> void:
 static func texto_dificultad(nivel: Dictionary, umbral_base: float) -> String:
 	## Mejora #82: la descripción del nivel con cifras concretas (desde data/leyes.json): votos para ganar y aprobación de partida.
 	var ap := float(nivel["aprobacion_inicial"])
-	return Idioma.t("%s Para ganar: %s de los votos; aprobación de partida %s.") % [String(nivel["descripcion"]), Tema.pct(umbral_base + float(nivel["umbral_delta"])), Idioma.t("sin cambio") if is_zero_approx(ap) else Tema.dec_signo(ap) + Idioma.t(" puntos")]
+	return Idioma.t("%s Para ganar: %s de los votos; aprobación de partida %s.") % [Idioma.t(String(nivel["descripcion"])), Tema.pct(umbral_base + float(nivel["umbral_delta"])), Idioma.t("sin cambio") if is_zero_approx(ap) else Tema.dec_signo(ap) + Idioma.t(" puntos")]
 
 
 func _fundar() -> void:
