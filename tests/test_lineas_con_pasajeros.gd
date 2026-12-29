@@ -55,7 +55,7 @@ func _una(modo: String) -> void:
 	_check(bool(r["ok"]), "%s se aprueba: %s" % [modo, r.get("razon")])
 	if not bool(r["ok"]):
 		return
-	_check(RedMetro._region(m, String(m.estado.lineas_jugador[0]["prop"])) == "metropolitana", "%s: opina su región, no el país" % modo)
+	_check(RedMetro.region(m, String(m.estado.lineas_jugador[0]["prop"])) == "metropolitana", "%s: opina su región, no el país" % modo)
 	_abrir(m)
 	_check(m.mod.metro.funciona("P1"), "%s: abre con pasajeros" % modo)
 	var c: Dictionary = m.mod.metro.calcular("P1", int(m.mod.metro.estado("P1")["i"]), false, int(m.mod.metro.cfg()["reglas"]["semanas_madurez"]))
