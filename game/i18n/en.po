@@ -1929,6 +1929,10 @@ msgstr "Floor of your core vote here: "
 msgid "Obras"
 msgstr "Public works"
 
+#: game/componentes/ficha_region.gd:68
+msgid "Población en esta época: sin datos"
+msgstr "Population in this era: no data"
+
 #: game/componentes/ficha_region.gd:63
 msgid "Ninguna obra tuya en esta región todavía. Juega una carta de obra con la región elegida."
 msgstr "None of your public works in this region yet. Play a works card with this region selected."
@@ -11977,8 +11981,8 @@ msgstr "«mover_eventos» must be an object {game event id: day}."
 msgid "«mover_eventos» trae %d eventos y el juego tiene %d."
 msgstr "«mover_eventos» has %d events and the game has %d."
 
-msgid "No se puede mover el evento «%s»: no es un evento programado del juego o se quita."
-msgstr "Cannot move event «%s»: it is not a scheduled game event or it is removed."
+msgid "No se puede mover el evento «%s»: no es un evento programado o al azar de gobierno del juego, o se quita."
+msgstr "Cannot move event «%s»: it is not a scheduled or random government event of the game, or it is removed."
 
 msgid "«mover_eventos»: el día del evento «%s» va de 1 a %d."
 msgstr "«mover_eventos»: the day of event «%s» goes from 1 to %d."
@@ -16164,8 +16168,8 @@ msgstr "%s: «si» needs at least one condition."
 msgid "%s: cada condición es {ind, bajo} con un indicador del juego y un umbral entre %s y %s."
 msgstr "%s: each condition is {ind, bajo} with a game indicator and a threshold between %s and %s."
 
-msgid "%s: «termina» es true o false."
-msgstr "%s: «termina» is true or false."
+msgid "%s: «%s» es true o false."
+msgstr "%s: «%s» is true or false."
 
 msgid "%s: «al_elegir» es una lista de {evento, opcion} con un evento del escenario que trae esa opción."
 msgstr "%s: «al_elegir» is a list of {evento, opcion} with a scenario event that has that option."

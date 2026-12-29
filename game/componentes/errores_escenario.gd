@@ -39,7 +39,7 @@ const PLANTILLAS: Array[String] = [
 	"«quitar_eventos» debe ser una lista de ids de eventos del juego.", "«quitar_eventos» trae %d eventos y el juego tiene %d.",
 	"No se puede quitar el evento «%s»: no es un evento del juego o está repetido.",
 	"«mover_eventos» debe ser un objeto {id de un evento del juego: día}.", "«mover_eventos» trae %d eventos y el juego tiene %d.",
-	"No se puede mover el evento «%s»: no es un evento programado del juego o se quita.", "«mover_eventos»: el día del evento «%s» va de 1 a %d.", "«calendario» debe ser un objeto.",
+	"No se puede mover el evento «%s»: no es un evento programado o al azar de gobierno del juego, o se quita.", "«mover_eventos»: el día del evento «%s» va de 1 a %d.", "«calendario» debe ser un objeto.",
 	"«calendario»: campo desconocido «%s».",
 	"«calendario.inicio_mandato» va como AAAA-MM-DD: una fecha que exista, desde el año %d y no después del %s.",
 	"«%s» debe ser un objeto.", "«%s»: campo desconocido «%s».", "«%s.partido» debe ser un partido del escenario.", "«%s.nombre» %s.",
@@ -96,7 +96,7 @@ const PLANTILLAS: Array[String] = [
 	"%s: «semana» va de 1 a %d.",
 	"%s: «si» lleva al menos una condición.",
 	"%s: cada condición es {ind, bajo} con un indicador del juego y un umbral entre %s y %s.",
-	"%s: «termina» es true o false.",
+	"%s: «%s» es true o false.",
 	"%s: «al_elegir» es una lista de {evento, opcion} con un evento del escenario que trae esa opción.",
 ]
 ## Trozos que sim/ pone dentro de una plantilla: motivo de un texto (Escenario._texto_ok), campo de la raíz, cámara y quién falla.

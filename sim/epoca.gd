@@ -117,10 +117,13 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 	if inicio != String(datos["leyes"]["calendario"]["fecha_inicio_mandato"]):
 		esc["calendario"] = EpocaCascara.calendario(datos, cfg, g, inicio)  # fechas de la época y duración real del gobierno (R2)
 	var dl := EscenarioCalendario.datos_con(datos, esc)  # datos con el mandato de la época: los días y semanas de lo que sigue se miden en él
-	var fuera := genericos_fuera(datos, cfg, int(inicio.left(4)), anios_mandato(g)) + EpocaCascara.eventos_fuera(datos, cfg, int(inicio.left(4)))
+	var fcas := EpocaCascara.eventos_fuera(datos, cfg, int(inicio.left(4)))
+	var fuera := genericos_fuera(datos, cfg, int(inicio.left(4)), anios_mandato(g)) + fcas
 	if esc.has("calendario"):  # eventos anclados a una fecha civil: a esa fecha de la época, o fuera si cae después del mandato
 		var ff := EpocaEventos.fechas_fijas(dl, cfg, inicio, fuera)
 		fuera = ff[1]
+		EpocaEventos.desde_el_fin(datos, dl, cfg, ff[0], fuera)  # la elección presidencial, contada desde el fin real (R1 · E6)
+		EpocaEventos.en_curso(dl, cfg, inicio, ff[0], fuera, fcas)  # al azar desde el año de su «desde» (el terremoto de 1965 con Frei)
 		if not (ff[0] as Dictionary).is_empty():
 			esc["mover_eventos"] = ff[0]
 	if not con_congreso:  # sin Congreso: fuera las acusaciones, las votaciones de la oposición y los que la clasificación marca «con_congreso»

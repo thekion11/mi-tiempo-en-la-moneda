@@ -139,12 +139,12 @@ func nativo() -> Object:
 
 
 func _cumple_requisitos(evt: Dictionary) -> bool:
-	## Memoria de las decisiones: un evento puede exigir haber elegido cierta opción antes (`requiere.decision`) o una relación mínima/máxima con un actor.
+	## Memoria de las decisiones: haber elegido cierta opción antes (`requiere.decision`), una relación mínima/máxima con un actor o, en una época, un día mínimo (`dia_min`).
 	var rq: Variant = evt.get("requiere", null)
 	if rq == null: return true
-	if rq.has("decision") and int((_ref.get_ref() as MotorTurno).estado.decisiones.get(String(rq["decision"]["evento"]), -1)) != int(rq["decision"]["idx"]):
-		return false
+	if rq.has("decision") and int((_ref.get_ref() as MotorTurno).estado.decisiones.get(String(rq["decision"]["evento"]), -1)) != int(rq["decision"]["idx"]): return false
 	if rq.has("sin_sede_jugador") and (_ref.get_ref() as MotorTurno).mod.sede.bloquea_ministro(): return false  # el ministro no pide su candidatura si el jugador ya postuló
+	if rq.has("dia_min") and (_ref.get_ref() as MotorTurno).estado.ciclo == 1 and (_ref.get_ref() as MotorTurno).estado.dia_actual < int(rq["dia_min"]): return false  # al azar desde ese día del mandato (mover_eventos de una época, R1 · terremoto de 1965)
 	if rq.has("relacion"):
 		var rel := relacion_actor(String(rq["relacion"]["actor"]))
 		if rq["relacion"].has("max") and rel > float(rq["relacion"]["max"]):

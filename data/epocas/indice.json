@@ -113,7 +113,7 @@
    "sin_informe": "Sin informe económico trimestral: el del juego usa la tasa de política monetaria, la meta de inflación y series de hoy, que no corresponden a la época."
   },
   "eventos_genericos": {
-   "nota": "Copia de tools/epocas_eventos_genericos.json (clasificación a mano con su razón; ver ese archivo). «desde»: primer año en que el evento genérico tiene sentido; Epoca.a_escenario lo quita de los gobiernos que empiezan antes (campo «quitar_eventos» del escenario). Los eventos que no están aquí son atemporales. «fecha_fija»: eventos anclados a una fecha civil que Epoca.a_escenario mueve a esa fecha de la época (campo «mover_eventos»). «mandato_anios»: eventos que solo quedan en los gobiernos de ese largo.",
+   "nota": "Copia de tools/epocas_eventos_genericos.json (clasificación a mano con su razón; ver ese archivo). «desde»: primer año en que el evento genérico tiene sentido; Epoca.a_escenario lo quita de los gobiernos que empiezan antes («quitar_eventos»); los que no están aquí son atemporales. «fecha_fija»: anclados a una fecha civil, van a esa fecha de la época («mover_eventos»). «mandato_anios»: solo en gobiernos de ese largo. «desde_el_fin»: a la misma distancia del fin real del mandato que en el juego (la elección presidencial). «en_curso»: al azar, desde el 1 de enero de su «desde» si el gobierno sigue en funciones.",
    "desde": {
     "evt_senado_energia_d36": 1990,
     "evt_sequia_norte": 1925,
@@ -747,6 +747,12 @@
     "evt_vota_presupuesto_a3",
     "evt_vota_presupuesto_a4",
     "evt_elecciones_a4"
+   ],
+   "desde_el_fin": [
+    "evt_elecciones_a4"
+   ],
+   "en_curso": [
+    "evt_terremoto"
    ]
   },
   "cartas": {
@@ -19065,7 +19071,7 @@
        "umbral": 50,
        "si": {
         "titulo": "El conteo es transparente",
-        "descripcion": "Con garantías en $valor de 100, el conteo paralelo y el oficial coinciden durante la noche. El No gana con el 56 % y el resultado se reconoce sin demora: empieza la transición pactada.",
+        "descripcion": "Con garantías en $valor de 100, el conteo paralelo y el oficial coinciden durante la noche y el resultado se reconoce sin demora.",
         "efectos": [
          {
           "ind": "aprobacion",
@@ -19083,7 +19089,7 @@
        },
        "no": {
         "titulo": "Una noche de incertidumbre",
-        "descripcion": "Con garantías en $valor de 100, los cómputos oficiales se retrasan y circulan rumores. El No gana igual con el 56 %, pero el gobierno queda bajo sospecha dentro y fuera del país.",
+        "descripcion": "Con garantías en $valor de 100, los cómputos oficiales se retrasan y circulan rumores. El resultado llega igual, pero el gobierno queda bajo sospecha dentro y fuera del país.",
         "efectos": [
          {
           "ind": "aprobacion",
@@ -20974,6 +20980,9 @@
     },
     "redes": {
      "desde": 2008
+    },
+    "obras_voz": {
+     "desde": 1990
     }
    },
    "elenco": {
@@ -21377,13 +21386,14 @@
       "si": [
        {
         "ind": "aprobacion",
-        "bajo": 72
+        "bajo": 67
        }
       ],
       "titulo": "El No ganó el plebiscito",
       "texto": "El 5 de octubre de 1988 el No ganó con el 55,99 % y el Sí sacó el 44,01 %, sobre los votos válidos. El régimen reconoció el resultado en la madrugada del 6 de octubre y en diciembre de 1989 hubo elecciones presidenciales y parlamentarias.",
       "evitado": "Final alternativo: en tu partida ganó el Sí, y con eso empezaba un nuevo periodo presidencial de ocho años. No fue lo que pasó: el 5 de octubre de 1988 ganó el No con el 55,99 % (votos válidos), y el 11 de marzo de 1990 asumió un gobierno elegido.",
       "termina": true,
+      "al_amanecer": true,
       "fuente": "Tribunal Calificador de Elecciones: Actas del plebiscito del 5 de octubre de 1988"
      }
     ]

@@ -155,7 +155,8 @@
     "instituciones": {"desde": 1981, "razon": "Fichas de instituciones de la Constitución vigente (en vigor desde el 11-mar-1981)."},
     "nombramientos": {"desde": 2003, "razon": "Alta Dirección Pública: Ley 19.882 de 2003."},
     "fees": {"desde": 2007, "razon": "FEES: creado en 2007 bajo la Ley 20.128."},
-    "redes": {"desde": 2008, "razon": "Redes sociales masivas en Chile."}
+    "redes": {"desde": 2008, "razon": "Redes sociales masivas en Chile."},
+    "obras_voz": {"desde": 1990, "razon": "Las obras que piden gobernadores y alcaldes (data/regiones_voz.json: desaladora del valle de Azapa, parque inundable en Santiago poniente, segundo acceso a Alto Hospicio) son proyectos de hoy sin fecha; con el criterio conservador de las épocas (lo que no tiene fecha segura queda para la era moderna, 1990), antes no hay pedidos de obra (repaso conjunto 2)."}
   },
   "elenco": {
     "irarrazabal": {"desde": 1833, "razon": "Senado de la Constitución de 1833."},
@@ -272,10 +273,10 @@
       "texto": "Las Fuerzas Armadas y Carabineros derrocaron al gobierno. La Moneda fue bombardeada y el Presidente Salvador Allende murió en el palacio. Una Junta Militar disolvió el Congreso y gobernó hasta 1990. Lo que siguió incluyó graves violaciones a los derechos humanos, documentadas por las comisiones Rettig y Valech.",
       "evitado": "Tu gobierno llegó a septiembre de 1973 con respaldo y el quiebre no ocurrió en tu partida: el periodo sigue hasta su fin constitucional. En la historia real, el golpe del 11 de septiembre de 1973 puso fin a la democracia por 17 años.",
       "fuente": "mc_golpe_1973"}],
-    "gob_plebiscito_1988": [{"id": "plebiscito_1988", "fecha": "1988-10-05", "si": [{"ind": "aprobacion", "bajo": 72}],
+    "gob_plebiscito_1988": [{"id": "plebiscito_1988", "fecha": "1988-10-05", "si": [{"ind": "aprobacion", "bajo": 67}],
       "titulo": "El No ganó el plebiscito",
       "texto": "El 5 de octubre de 1988 el No ganó con el 55,99 % y el Sí sacó el 44,01 %, sobre los votos válidos. El régimen reconoció el resultado en la madrugada del 6 de octubre y en diciembre de 1989 hubo elecciones presidenciales y parlamentarias.",
-      "evitado": "Final alternativo: en tu partida ganó el Sí, y con eso empezaba un nuevo periodo presidencial de ocho años. No fue lo que pasó: el 5 de octubre de 1988 ganó el No con el 55,99 % (votos válidos), y el 11 de marzo de 1990 asumió un gobierno elegido.", "termina": true,
+      "evitado": "Final alternativo: en tu partida ganó el Sí, y con eso empezaba un nuevo periodo presidencial de ocho años. No fue lo que pasó: el 5 de octubre de 1988 ganó el No con el 55,99 % (votos válidos), y el 11 de marzo de 1990 asumió un gobierno elegido.", "termina": true, "al_amanecer": true,
       "fuente": "tricel_1988"}]
   }
 }

@@ -188,8 +188,9 @@ func candidatos(s: Dictionary, ahora: int) -> void:
 		if rq >= rmin:
 			var quien: Dictionary = v.gob[i][int(s["gi"][i])] if turno == 0 else v.alc[i][turno - 1]
 			var lista: Array = v.obras_de[i]
-			var obra := String(lista[(oi / (1 + v.na)) % lista.size()]) if turno == 0 else String(quien["obra"])
-			ped.append(["pedido", String(quien["id"]), i, obra, float(s["ped"][i]), i])
+			var obra := (String(lista[(oi / (1 + v.na)) % lista.size()]) if not lista.is_empty() else "") if turno == 0 else String(quien.get("obra", ""))
+			if obra != "":  # una época sin obras de hoy (cáscara «obras_voz», repaso conjunto 2) no tiene pedidos de obra
+				ped.append(["pedido", String(quien["id"]), i, obra, float(s["ped"][i]), i])
 	var res: Array = []
 	var sal := Huella.fnv32("%d:%d" % [_m.estado.semilla, ahora]) & 0xffffff  # desempate que rota entre semanas y partidas (un solo hash)
 	for grupo in [cand, prot, ped, apoyos]:
@@ -436,7 +437,7 @@ func vista(region: String) -> Dictionary:
 		var fi := ficha(String(f["id"]))
 		fi["relacion"] = v.relacion(String(f["id"]))
 		fi["animo"] = v.animo(String(f["id"]))
-		fi["pide"] = String(f.get("obra", lista[(oi / (1 + v.na)) % lista.size()]))
+		fi["pide"] = String(f.get("obra", lista[(oi / (1 + v.na)) % lista.size()] if not lista.is_empty() else ""))
 		auts.append(fi)
 	var decl: Array = []
 	for d in (s.get("decl", []) as Array)[i] if not s.is_empty() else []:
