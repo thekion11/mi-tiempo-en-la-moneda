@@ -1134,6 +1134,13 @@
 
 - `static errores(e: Dictionary, datos: Dictionary, out: Array[String]) -> void` — Errores de las ramas del escenario `e` (ver la cabecera), agregados a `out`.
 
+## `EscenarioRuta` (`sim/escenario_ruta.gd`)
+
+- `static forma_valida(e: Dictionary) -> bool` — Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
+- `static caminos(cfg: Dictionary) -> Array[String]` — Ids de los caminos que se excluyen, en el orden de los datos (hoja_de_ruta de leyes.json).
+- `static errores(e: Dictionary, datos: Dictionary, out: Array[String], politica: bool) -> void` — Errores del campo (ver la cabecera: seguridad siempre; con `politica`, además, que no venga junto a «calendario»).
+- `static inicial(m: MotorTurno, cfg: Dictionary) -> String` — Camino con que parte el árbol del gobierno en curso: el del escenario en el primer gobierno, si existe; si no, "" (elige el jugador).
+
 ## `EstacionesIdentidad` (`sim/estaciones_identidad.gd`)
 
 - `cfg() -> Dictionary` — data/estaciones_identidad.json, dentro de leyes ({} si no existe: el módulo queda apagado).

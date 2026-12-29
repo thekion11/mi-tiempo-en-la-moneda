@@ -40,7 +40,7 @@ func _cfg() -> Dictionary:
 
 
 func _nuevo(huellas: Dictionary) -> Dictionary:
-	return {"ciclo": (_ref.get_ref() as MotorTurno).estado.ciclo, "camino": "", "act": "", "prog": {}, "dur": {}, "hechos": [], "perdidos": [],
+	return {"ciclo": (_ref.get_ref() as MotorTurno).estado.ciclo, "camino": EscenarioRuta.inicial(_ref.get_ref() as MotorTurno, _cfg()), "act": "", "prog": {}, "dur": {}, "hechos": [], "perdidos": [],
 		"excl": [], "cambios": 0, "espera": 0, "pausa": false, "huellas": huellas}
 
 

@@ -19,12 +19,13 @@ import validar_escenarios_catalogo as catalogo, validar_escenarios_cartas as car
 import validar_escenarios_congreso as congreso  # noqa: E402  (congreso y sin_congreso: Congreso de la época)
 import validar_escenarios_economia as economia_esc, validar_escenarios_legitimidad as legitimidad_esc, validar_escenarios_cascara as cascara_esc  # noqa: E402  (economia, legitimidad y cáscara)
 import validar_escenarios_medidor as medidor_esc, validar_escenarios_prueba as prueba_esc  # noqa: E402  (medidor y ramas de la época; pruebas de eventos)
+import validar_escenarios_ruta as ruta_esc  # noqa: E402  (camino_ruta: camino inicial de la Hoja de ruta)
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 RAIZ = {"formato", "version", "id", "titulo", "autor", "descripcion", "ficcion", "partidos", "ministros", "fuerza_regional", "inicio", "bancada_propia", "gabinete_sugerido",
         "eventos", "quitar_eventos_reales", "quitar_eventos", "mover_eventos", "calendario", "jugador", "rival", "historia_siguiente", "quitar_cartas",
-        "conservar_cartas", "congreso", "sin_congreso", "economia", "cartas", "legitimidad", "cascara", "finales", "medidor"}  # jugador, rival e historia: _modos.py; quitar_cartas, conservar_cartas y cartas: _cartas.py
+        "conservar_cartas", "congreso", "sin_congreso", "economia", "cartas", "legitimidad", "cascara", "finales", "medidor", "camino_ruta"}  # jugador, rival e historia: _modos.py; quitar_cartas, conservar_cartas y cartas: _cartas.py
 NO_ESCENARIOS = {"reglas.json", "logros.json", "medidas.json"}  # archivos de data/escenarios/ que no son escenarios (Escenario.NO_ESCENARIOS)
 INICIOS = {"campana", "gobierno"}
 CAMPOS = {"nombre", "sigla", "alias_bloque", "color", "ideologia", "region_fuerte", "lider_nombre", "escanos_senado", "escanos_camara"}
@@ -367,6 +368,7 @@ def validar(e, reglas: dict, coalicion: list, ministros: list, regiones: set, hc
         economia_esc.errores(e, reglas, leyes, _texto, err), legitimidad_esc.errores(e, reglas, leyes, _texto, err)
         cascara_esc.errores(e, reglas, leyes, ministros, regiones, _texto, err)
         medidor_esc.errores(e, reglas, leyes, ministros, _texto, err)
+        ruta_esc.errores(e, leyes, err)
     return err
 
 
@@ -392,7 +394,7 @@ def main() -> int:
     args = (reglas, coalicion, ministros, regiones, hc, leyes, juego)
     for x in prueba_esc.autoprueba(validar, DATA, reglas, coalicion, ministros, regiones, leyes, juego) + autoprueba_modos(validar, base, args) + catalogo.autoprueba(validar, base, args) \
             + cartas_esc.autoprueba(validar, base, args) + congreso.autoprueba(validar, base, args) + economia_esc.autoprueba(validar, base, args) + legitimidad_esc.autoprueba(validar, base, args) \
-            + medidor_esc.autoprueba(validar, base, args) + cascara_esc.autoprueba(validar, base, args):
+            + medidor_esc.autoprueba(validar, base, args) + cascara_esc.autoprueba(validar, base, args) + ruta_esc.autoprueba(validar, base, args):
         print("ERROR", x)
         fallos += 1
     if not fallos:
