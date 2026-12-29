@@ -21960,6 +21960,7 @@
 "propuestas.json|prop_tren_valparaiso|variantes.1.nombre": "5b4c10bb68",
 "propuestas.json|prop_tren_valparaiso|variantes.2.corrector_texto": "97d069d333",
 "propuestas.json|prop_tren_valparaiso|variantes.2.nombre": "2e41e70a74",
+"red_metro.json||reglas.texto_motivo": "dee47df3b3",
 "regiones_voz.json||alcaldes.0.obra": "f2fa0608c3",
 "regiones_voz.json||alcaldes.1.obra": "eaef6e79ed",
 "regiones_voz.json||alcaldes.10.obra": "7573243658",
