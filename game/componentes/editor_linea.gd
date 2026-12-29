@@ -31,6 +31,7 @@ var color := Tema.ROJO
 var modo := "metro"  # tipo de línea: por dónde dobla el recorrido mientras se arrastra
 var elevada := false
 var pierde: Array = []  # estaciones existentes por las que pasa sin combinar (AnalisisLinea › pierde): se marcan con un «+»
+var gente: Dictionary = {}  # a quién le sirve lo dibujado (GenteLinea)
 var trechos: Array[PackedVector2Array] = []  # por donde corre pegada a otra línea
 var resalte: Dictionary = {}  # {p, quita}: dónde actúa la carta elegida
 var globo := ""  # lo que se lee junto al dedo mientras se arrastra

@@ -195,7 +195,7 @@ func _al_arrastrar() -> void:
 	if a.is_empty():
 		return
 	mapa.recorrido = a["pts"]
-	mapa.globo = TextosLinea.globo(a, mapa._arrastre + (0 if mapa.punta == Vector2.INF else 1), antes)
+	mapa.globo = TextosLinea.globo(a, mapa._arrastre + (0 if mapa.punta == Vector2.INF else 1), antes, GenteLinea.en(l, mapa.est[mapa._arrastre], modo))
 
 
 func por_que_no() -> String:

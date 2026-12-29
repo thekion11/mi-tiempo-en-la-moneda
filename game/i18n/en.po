@@ -22468,3 +22468,12 @@ msgstr "The route is viable with current capacity."
 
 msgid "Trazado propio"
 msgstr "Your own route"
+
+msgid "%s personas cerca"
+msgstr "%s people nearby"
+
+msgid "mil personas sin otra cerca"
+msgstr "a thousand people with no other nearby"
+
+msgid "ya tenían"
+msgstr "already had one"

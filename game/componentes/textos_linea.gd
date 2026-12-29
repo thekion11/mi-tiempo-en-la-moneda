@@ -198,7 +198,7 @@ static func aprobada(motor: MotorTurno, r: Dictionary) -> String:
 	return (Idioma.t("Ampliación de %s aprobada: abre en unas %s.") if o.has("ampliacion") else Idioma.t("Línea %s aprobada: abre en unas %s.")) % [String(r["linea"]), Tema.cuantos(int(est["semanas"]), "semana", "semanas")]
 
 
-static func globo(a: Dictionary, i: int, antes: float) -> String:
+static func globo(a: Dictionary, i: int, antes: float, cerca := 0.0) -> String:
 	## Lo que se lee junto al dedo al arrastrar la estación i: con qué combina o a cuánto queda de sus vecinas, y cómo cambia la nota.
 	var donde := ""
 	for c in a["combinaciones"]:
@@ -212,6 +212,8 @@ static func globo(a: Dictionary, i: int, antes: float) -> String:
 				d.append(Idioma.t("%s m") % Tema.miles(roundi(kms[k] * 100.0) * 10))
 		donde = Idioma.t("A %s") % Idioma.t(" y ").join(d)
 	var cambia := float(a["nota"]) - antes
+	if cerca > 0.0:
+		donde += "\n" + Idioma.t("%s personas cerca") % miles_de(cerca)
 	return donde + "\n" + Idioma.t("Nota %s") % Tema.dec(float(a["nota"]), 1) + ("" if absf(cambia) < 0.05 else " (%s)" % Tema.dec_signo(cambia, 1))
 
 
