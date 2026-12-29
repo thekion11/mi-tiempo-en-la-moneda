@@ -3,7 +3,11 @@ extends SceneTree
 ## 1. Entre 1811 y 1851 el Congreso solo podía despachar «Nuevo feriado nacional» y Prieto lo recibía unas 85 veces: en 1831 caben
 ##    varias mociones de la época (con fuente) y, en un gobierno, ninguna llega más de N = 1 vez. N = 1 porque antes de todas_desde una
 ##    moción ya resuelta (promulgada, vetada o tácita) no vuelve en el mismo gobierno; si no queda ninguna, no llega nada.
-## 2. La paridad en directorios no llega antes del primer proyecto que la pide (boletín 12091-03, 11-sep-2018).
+## 2. La paridad en directorios de grandes empresas no llega antes del proyecto que la pide para todas (boletín 12.091-03, 12-sep-2018;
+##    el boletín 9.858-03, de 14-ene-2015, la pedía solo en las empresas públicas, y ambos se refundieron en la Ley 21.356). Desde la
+##    Ley 21.356 (3-jul-2021, tope de 60 % por sexo en las empresas del Estado) la versión parcial «solo en empresas del Estado» dice que
+##    lleva ese tope a la paridad, y desde la Ley 21.757 (19-ago-2025, tope sugerido en las sociedades anónimas abiertas) la moción la
+##    vuelve obligatoria.
 ## 3. Nada de lo que ya es ley: las del siglo XIX llegan hasta el día antes de su ley, y las de hoy que ya son ley (teletrabajo de
 ##    cuidadores, prioridad del agua, 40 horas desde 2028) muestran su ampliación.
 ## 4. Sin Congreso (régimen militar 1973-1990 y las juntas de 1924-25 y 1932): ni cartas de Congreso o bancadas en el mazo ni en la
@@ -11,7 +15,7 @@ extends SceneTree
 ##    el veto; el mazo corto sigue dando una mano completa (Escenario.errores revisa el piso de EscenarioCartas.reservar).
 
 const N_REPETICIONES := 1
-const PARIDAD_DESDE := "2018-09-11"
+const PARIDAD_DESDE := "2018-09-12"
 const EVENTOS_CONGRESO := ["evt_cuenta_publica_a1", "evt_cuenta_publica_a2", "evt_cuenta_publica_a3", "evt_cuenta_publica_a4",
 	"evt_presup_decision_a1", "evt_presup_decision_a2", "evt_presup_decision_a3", "evt_presup_decision_a4", "evt_comision_hacienda",
 	"evt_acusacion"]
@@ -114,6 +118,16 @@ func _fechas(datos: Dictionary) -> void:
 		_check(String(mo["detalle"]) != String(cat[id]["detalle"]), "%s: en 2026 ya es ley y debe mostrar su ampliación" % id)
 	_check(String(_texto(hoy.mod.veto, cat["mo_40_horas"], "2028-05-01")["titulo"]) != String(cat["mo_40_horas"]["titulo"]), "40 horas: desde 2028 ya no hay nada que adelantar")
 	_check(String(_texto(hoy.mod.veto, cat["mo_40_horas"], "2027-05-01")["titulo"]) == String(cat["mo_40_horas"]["titulo"]), "40 horas: antes de 2028 sigue igual")
+	var par: Dictionary = cat["mo_cuotas_genero"]
+	for caso in [["2020-06-01", false, false], ["2021-07-03", true, false], ["2025-08-18", true, false], ["2025-08-19", true, true],
+			[hoy.mod.veto._fecha(3), true, true]]:
+		var v := _texto(hoy.mod.veto, par, String(caso[0]))
+		_check((String(v["parcial"]["texto"]) != String(par["parcial"]["texto"])) == bool(caso[1]),
+			"paridad el %s: la parcial %s la Ley 21.356 (%s)" % [caso[0], "amplía" if caso[1] else "aún no cita", v["parcial"]["texto"]])
+		_check((String(v["detalle"]) != String(par["detalle"])) == bool(caso[2]),
+			"paridad el %s: el detalle %s la Ley 21.757 (%s)" % [caso[0], "amplía" if caso[2] else "aún no cita", v["detalle"]])
+	_check(not String(_texto(hoy.mod.veto, cat["mo_40_horas"], hoy.mod.veto._fecha(3))["parcial"]["texto"]).contains("primer paso"),
+		"40 horas: hoy el primer paso (44 horas, 2024) ya pasó")
 	for mo in hoy.mod.veto._vigentes(3):
 		_check(not mo.has("hasta"), "%s: hoy ya es ley y no cabe" % mo["id"])
 	LiberarMotor.liberar(hoy)

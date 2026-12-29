@@ -1271,7 +1271,7 @@
     "veto.mociones.6.aditivo.texto": "You add a subsidy for small businesses to pay it.",
     "veto.mociones.7.titulo": "Bring forward the 40-hour week",
     "veto.mociones.7.detalle": "A bill from your allies speeds up the cut in working hours.",
-    "veto.mociones.7.parcial.texto": "You keep the schedule and only bring the first step forward.",
+    "veto.mociones.7.parcial.texto": "You keep the schedule and only bring the next step forward.",
     "veto.mociones.7.aditivo.texto": "You add negotiated flexibility for small businesses.",
     "veto.mociones.8.titulo": "Pardon for those convicted of public disorder",
     "veto.mociones.8.detalle": "A bill proposes pardoning people convicted of public disorder.",
@@ -2516,6 +2516,9 @@
     "veto.mociones.34.detalle": "Puts primary education under the direction of the state and makes it free in its schools.",
     "veto.mociones.34.parcial.texto": "Only in provincial capitals.",
     "veto.mociones.34.aditivo.texto": "With a contribution from the municipalities to keep them running.",
-    "veto.mociones.7.variantes.0.titulo": "A 40-hour week for everyone"
+    "veto.mociones.7.variantes.0.titulo": "A 40-hour week for everyone",
+    "veto.mociones.19.variantes.0.parcial": "Only in state companies: they go from the 60 % cap per sex the law already sets to parity.",
+    "veto.mociones.19.variantes.1.detalle": "Makes gender parity compulsory on the boards of large companies: today the law only suggests a cap per sex and asks them to explain why they miss it.",
+    "veto.mociones.19.variantes.1.parcial": "Only in state companies: they go from the 60 % cap per sex the law already sets to parity."
   }
 }
