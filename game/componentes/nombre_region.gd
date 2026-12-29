@@ -7,6 +7,7 @@ extends RefCounted
 
 const LARGO_RM := "Región Metropolitana"
 const CORTO_RM := "RM"
+const TODO_EL_PAIS := "todo el país"
 
 
 static func largo(nombre: String) -> String:
@@ -22,7 +23,10 @@ static func corto(nombre: String) -> String:
 
 
 static func de_id(regiones: Array, id: String, es_corto: bool = false) -> String:
-	## Nombre de la región `id` según data/regiones.json (el id si no está).
+	## Nombre de la región `id` según data/regiones.json (el id si no está). Sin región (una obra de carta jugada sin tocar una región,
+	## 27-dic-2026) es «todo el país»: antes quedaba vacío y dejaba « · 26 semanas de obra» o «Buses nuevos en .».
+	if id == "":
+		return Idioma.t(TODO_EL_PAIS)
 	for r in regiones:
 		if String(r["id"]) == id:
 			return corto(String(r["nombre"])) if es_corto else largo(String(r["nombre"]))

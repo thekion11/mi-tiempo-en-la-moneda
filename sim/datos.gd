@@ -81,6 +81,7 @@ static func huella(d: Dictionary) -> String:
 const SOLO_PRESENTACION: Array[String] = ["tutorial_progresivo", "desenlaces", "logros_carrera", "desafio_semanal", "compartir_final", "modo_historia"]
 
 
+const VERSION_HUELLA := "1"  ## Súbela al cambiar `huella` o lo que entra en ella: invalida user://huella_datos.json.
 const EXTRAS: Array[String] = ["cartas_reales.json", "cartas_curadas.json", "juego_eventos_reales.json", "geo/grafo_urbano.json", "sectra_planes.json", "campana_mazo.json", "campana_variantes.json", "debate_memoria.json", "oposicion_gobierno.json", "crisis_largas.json", "eventos_crisis.json", "indultos.json", "voz_ciudadana.json", "lineas_libres.json", "geo/demanda_santiago.json", "geo/calles_santiago.json"]
 
 
@@ -91,6 +92,7 @@ static func clave_archivos(base: String = "res://data/") -> String:
 		partes.append(FileAccess.get_sha256("%s%s.json" % [base, n]))
 	for n in EXTRAS:
 		partes.append(FileAccess.get_sha256(base + n))
+	partes.append(VERSION_HUELLA)  # si cambia cómo se calcula la huella, las cachés viejas dejan de valer
 	return "\n".join(partes).sha256_text()
 
 

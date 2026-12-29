@@ -2745,6 +2745,9 @@ msgstr "Musica"
 msgid "Región Metropolitana"
 msgstr "Metropolitan Region"
 
+msgid "todo el país"
+msgstr "the whole country"
+
 #: game/componentes/nombre_region.gd:9
 msgid "RM"
 msgstr "RM"
@@ -21980,3 +21983,11 @@ msgstr "home"
 
 msgid "casas"
 msgstr "homes"
+
+#: game/componentes/inauguracion.gd
+msgid "%s de obra"
+msgstr "%s of construction"
+
+#: game/componentes/obras_lista.gd
+msgid "Fase %d de 5: %s · faltan ~%s"
+msgstr "Phase %d of 5: %s · ~%s to go"
