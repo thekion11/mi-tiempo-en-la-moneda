@@ -15,5 +15,7 @@ de la cámara. Lo que sigue es el aspecto (colores, frente, puertas, número de 
 | Bus articulado o corredor | 3 cuerpos | Blanco con franja de la línea, dos puertas, ruedas a la vista | **Inventado.** |
 
 Calidad liviana: cada coche lleva solo caja, banda de ventanas, franja y frente (26 a 64 caras por coche, contra 210 a
-400 en la cercana). En la prueba de cuadros por segundo del 29-dic el modelo de Blender costó lo mismo que los coches
-armados a mano (16,2 por segundo en promedio, en esta máquina sin tarjeta gráfica).
+400 en la cercana). Cuadros por segundo del 29-dic, dos rondas en esta máquina sin tarjeta gráfica (390×844, piloto entero):
+modelo de Blender 17,6 y 20,0 de promedio contra 19,6 y 20,6 con los coches armados a mano; en calidad liviana, 22,5 y 23,2
+contra 24,5 y 22,8. La diferencia queda dentro de lo que varía una ronda a otra (unos 2 cuadros por segundo).
+`tools/fps_recorrido.gd -- piloto [liviana] [a_mano]` repite la medición.

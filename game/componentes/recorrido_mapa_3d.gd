@@ -12,6 +12,7 @@ const CERRO_SUAVE_M := 900.0  # metros sobre el mar desde los que el relieve se 
 const APLANA_CORDILLERA := 0.1
 var rotulos: Array[Dictionary] = []  # {p: Vector3, texto, tipo: estacion|linea|previa|comuna|calle|existente|lugar, color, visible, banos, combina}
 var _est_existentes: Array[Vector3] = []  # estaciones abiertas dibujadas (para que los nombres de calle no las tapen)
+const COMUNA_ALTO := 3.0  # alto de las letras del nombre de comuna en el suelo (unidades: 300 m)
 var grosor := RecorridoGrosor.new()  # ancho de líneas y estaciones que sigue a la cámara (1 de cerca, grosor_final de lejos)
 var grosor_final := 1.0
 var otras_lineas: Array[Vector3] = []  # puntos (cada ~30 m) del Metro abierto y de las líneas previas del jugador  # el de antes (_lod): las líneas se leen en la vista de la ciudad y en la final
@@ -195,8 +196,18 @@ func _metro_existente(d: Dictionary) -> void:
 	var bb: Array = d.get("bbox", [-70.8, -33.57, -70.52, -33.38])
 	for c in RecorridoTrazado.COMUNAS:
 		var q := [(float(c[2]) - float(bb[0])) / (float(bb[2]) - float(bb[0])), (float(bb[3]) - float(c[1])) / (float(bb[3]) - float(bb[1]))]
-		if _en_ventana(q):
-			rotulos.append({"p": _pos(q, 0.0), "texto": String(c[0]).to_upper(), "tipo": "comuna", "color": Tema.GRIS_CLARO, "visible": true})
+		if _en_ventana(q):  # como en el video: el nombre grande, escrito en el suelo, que se ve en perspectiva al bajar
+			var et := Label3D.new()
+			et.text = String(c[0]).to_upper()
+			et.font_size = 64
+			et.pixel_size = COMUNA_ALTO / 64.0
+			et.outline_size = 0
+			et.modulate = Tema.CREMA.lerp(Tema.GRIS_CLARO, 0.42)
+			et.alpha_cut = Label3D.ALPHA_CUT_DISCARD  # opaco: no se ordena con las líneas transparentes
+			et.shaded = false
+			et.rotation_degrees.x = -90.0
+			et.position = _pos(q, 0.04)
+			_escena.add_child(et)
 
 
 func _nombres_calles(d: Dictionary) -> void:

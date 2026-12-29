@@ -23,6 +23,7 @@ const FORMAS := {
 }
 const MODELOS := "res://game/modelos/vehiculos.glb"  # hecho en Blender: recursos/modelos_3d/vehiculos (script y .blend)
 const ANCHO_MODELO := 0.42 * 0.85  # el modelo mide 1 de ancho y FORMAS.largo / esto de largo (sin el fuelle)
+static var usar_modelo := true  # falso: los coches armados a mano (para comparar cuadros por segundo; tools/fps_recorrido.gd a_mano)
 const VIDRIO := Color(0.13, 0.17, 0.21)
 const FUELLE := Color(0.12, 0.12, 0.13)
 const LUZ := Color(1.0, 0.98, 0.86)
@@ -67,7 +68,7 @@ static func armar(padre: Node3D, tipo: String, color: Color, escala: float, _mat
 			var punta := k == 0 or (k == n - 1 and tipo != "bus")  # el último coche es el de cabeza dado vuelta (el bus termina en un cuerpo)
 			dentro.mesh = modelo["cabeza" if punta else "medio"]
 			dentro.scale = Vector3(w, w, l * ANCHO_MODELO / float(f["largo"]))
-			dentro.position.y = -w * 0.2  # el modelo nace del suelo (las ruedas en 0) y el coche armado a mano, del centro
+			dentro.position.y = -w * 0.6  # el modelo nace del suelo (ruedas en 0): sobre la línea, sin la holgura del coche armado a mano (de lejos se corría de lado)
 			if k == n - 1 and punta and n > 1:
 				dentro.rotation.y = PI
 			for i in range(dentro.mesh.get_surface_count()):
@@ -94,7 +95,7 @@ static func armar(padre: Node3D, tipo: String, color: Color, escala: float, _mat
 
 static func _mallas(tipo: String, detalle: bool) -> Dictionary:
 	## {cabeza, medio}: las mallas del modelo de Blender para ese tipo, cercanas o livianas; vacío si el modelo no carga.
-	var escena: PackedScene = load(MODELOS) if ResourceLoader.exists(MODELOS) else null
+	var escena: PackedScene = load(MODELOS) if usar_modelo and ResourceLoader.exists(MODELOS) else null
 	if escena == null:
 		return {}
 	var raiz := escena.instantiate()
