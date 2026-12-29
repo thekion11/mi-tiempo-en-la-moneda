@@ -59,9 +59,11 @@ Registro de la semana del 29-dic, entrada 4: inaugurar un estadio o financiar la
   siempre, así que no gastan ficha del cupo.
 - **Otras vías sin carta** (`vitrina › otras_vias`): el encargo propio del ministro del área sube 0,25 cartas por la escala con que rindió;
   al votarse la Ley de Presupuestos, cada punto sobre o bajo la base de la partida que financia al ministerio (Educación para Ciencia; Resto
-  del Estado para Deporte y Culturas) mueve 0,25 × la parte del ministerio en esa partida (`ministerios_peso`: Ciencia, 3 % de Educación;
-  Culturas, 8 %, y Deporte, 3 %, del Resto), hasta ±1,5 por ley; el paso «El gimnasio abre de noche» de la Hoja de ruta (campo
-  `vitrina`) sube una carta en deporte y otra en cultura. Lo que dejaron se ve en «Vitrina» («Encargos de su ministro, Ley de Presupuestos y
+  del Estado para Deporte y Culturas) mueve 1,7 × la parte del ministerio en esa partida (`ministerios_peso`: Ciencia, 3 % de Educación;
+  Culturas, 8 %, y Deporte, 3 %, del Resto), hasta ±2 por ley (una carta): +15 puntos al Resto suben Cultura 1,95 y Deporte 0,71, y +15 a
+  Educación, Ciencia 0,83 (con el 0,25 de antes eran 0,29, 0,10 y 0,12, nada al lado de los 2 de una carta; los bots de `medir_vitrina`
+  votan cada partida en su base, así que su medición no cambia). El paso «El gimnasio abre
+  de noche» de la Hoja de ruta (campo `vitrina`) sube una carta en deporte y otra en cultura. Lo que dejaron se ve en «Vitrina» («Encargos de su ministro, Ley de Presupuestos y
   Hoja de ruta») y en `vista()["areas"][i]["otros"]`.
 - **Equilibrio:** con las cartas contando de verdad, 4 por carta dejaba las tres áreas en 96-100 al final del mandato del bot sin enfoque.
   Con 2 por carta queda como lo medido al diseñar (24-dic, antes de la optimización): sin enfoque, medianas de 59 a 71; con enfoque, 77 a 89.

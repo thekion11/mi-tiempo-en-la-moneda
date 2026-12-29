@@ -114,7 +114,7 @@ func _motor(datos: Dictionary) -> void:
 	for id in deb["orden"]:
 		rep[id] = int(deb["partidas"][id]["base"])
 	rep["educacion"] = int(rep["educacion"]) + 2
-	rep["resto"] = int(rep["resto"]) - 20
+	rep["resto"] = int(rep["resto"]) - 15
 	c0 = vt.nivel("ciencia")
 	var k0 := vt.nivel("cultura")
 	d0 = vt.nivel("deporte")
@@ -127,11 +127,19 @@ func _motor(datos: Dictionary) -> void:
 			t += float(mp[k])
 		return float(mp[mi]) / t
 	var sc: float = 2.0 * pp * parte.call("educacion", "min_ciencia")
-	_check(is_equal_approx(vt.nivel("ciencia"), c0 + sc) and sc < 0.1, "dos puntos más a Educación suben la ciencia solo por su parte de la partida (%.4f, esperado +%.4f)" % [vt.nivel("ciencia") - c0, sc])
-	var sk: float = -20.0 * pp * parte.call("resto", "min_cultura")
-	var sd: float = -20.0 * pp * parte.call("resto", "min_deporte")
+	_check(is_equal_approx(vt.nivel("ciencia"), c0 + sc) and sc < 0.1 * por, "dos puntos más a Educación suben la ciencia solo por su parte de la partida (%.4f, esperado +%.4f)" % [vt.nivel("ciencia") - c0, sc])
+	var sk: float = -15.0 * pp * parte.call("resto", "min_cultura")
+	var sd: float = -15.0 * pp * parte.call("resto", "min_deporte")
 	_check(is_equal_approx(vt.nivel("cultura"), k0 + sk) and sk > -float(ov["presupuesto_tope"]), "un recorte grande al resto baja la cultura por su parte (%.3f, esperado %.3f)" % [vt.nivel("cultura") - k0, sk])
 	_check(is_equal_approx(vt.nivel("deporte"), d0 + sd) and sd > sk, "y el deporte por la suya, más chica (%.3f, esperado %.3f)" % [vt.nivel("deporte") - d0, sd])
+	rep["educacion"] = int(deb["partidas"]["educacion"]["base"])
+	rep["resto"] = int(deb["partidas"]["resto"]["base"]) + 15  # repaso 29-dic: un empujón fuerte vale cerca de una carta en el área mayor
+	k0 = vt.nivel("cultura")
+	m.mod.ejecucion_lp.aplicar_ley(2029, {"reparto": rep})
+	var sube := vt.nivel("cultura") - k0
+	_check(sube >= 0.85 * por and sube <= float(ov["presupuesto_tope"]) + 0.0001,
+			"+15 puntos al resto suben la cultura casi una carta (%.2f; una carta: %.2f; tope %.2f)" % [sube, por, float(ov["presupuesto_tope"])])
+	_check(float(ov["presupuesto_tope"]) <= por + 0.0001, "una ley de presupuestos no sube un área más que una carta (tope %.2f)" % float(ov["presupuesto_tope"]))
 	rep["resto"] = int(deb["partidas"]["resto"]["base"]) - 400
 	k0 = vt.nivel("cultura")
 	m.mod.ejecucion_lp.aplicar_ley(2028, {"reparto": rep})
