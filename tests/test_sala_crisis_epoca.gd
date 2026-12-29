@@ -133,7 +133,7 @@ func _historicas(datos: Dictionary) -> void:
 
 func _sin_repetir(datos: Dictionary) -> void:
 	## Una crisis no se repite en el mismo gobierno, y no estalla la que el gobierno ya trae como hecho real (Chillán en 1939).
-	for gob in ["gob_prieto_1831", "gob_rios_1942", "gob_ibanez_1952", "gob_aguirre_cerda_1938"]:
+	for gob in ["gob_prieto_1831", "gob_rios_1942", "gob_ibanez_1952", "gob_aguirre_cerda_1938", "gob_aylwin_1990", "gob_presidencia_1994"]:
 		for semilla in [31, 47]:
 			var m := _epoca(datos, gob, semilla)
 			_jugar(m, 320, semilla, gob)

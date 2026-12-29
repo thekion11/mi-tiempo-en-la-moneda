@@ -387,20 +387,21 @@ func _elegir(h: int) -> String:
 	var mes := hoy.substr(5, 2).to_int()
 	var cands: Array = []
 	var total := 0.0
-	var vistos := {}  # una crisis de otra época (con «hasta») no se repite en el gobierno (Repaso conjunto, 28-dic-2026); las de hoy siguen igual
-	var inicio := _m.eventos.semana_abs() - _m.estado.turno_actual
+	var vistos := {}  # en un gobierno de época ninguna crisis se repite (Repaso conjunto, 28-dic-2026); en la partida de hoy, solo las de otra época
+	var epoca := EpocaModos.de_epoca(_m.estado.partido.get("escenario"))
+	var inicio := _m.eventos.semana_abs() - _m.estado.turno_actual  # la semana 1 del gobierno es inicio + 1
 	for f in _st()["hist"]:
-		if int(f["sem"]) >= inicio:
+		if int(f["sem"]) > inicio:
 			vistos[String(f["tipo"])] = true
 	_m.eventos._indice()
 	for t in cfg()["orden"]:
 		if not vigente(String(t), hoy):
 			continue
 		var c := tipo(String(t))
-		if vistos.has(String(t)) and c.has("hasta"):
+		if vistos.has(String(t)) and (epoca or c.has("hasta")):
 			continue
-		if (c.get("lo_cubren", []) as Array).any(func(id: String) -> bool: return _m.eventos._por_id.has("esc_" + id)):
-			continue  # el gobierno ya trae ese hecho real (Chillán 1939, Valdivia 1960…)
+		if _m.estado.ciclo == 1 and (c.get("lo_cubren", []) as Array).any(func(id: String) -> bool: return _m.eventos._por_id.has("esc_" + id)):
+			continue  # el primer periodo ya trae ese hecho real (Chillán 1939, Valdivia 1960…); sus eventos no vuelven en el segundo
 		var meses: Array = c.get("meses", [])
 		if not meses.is_empty() and not meses.has(mes):
 			continue
