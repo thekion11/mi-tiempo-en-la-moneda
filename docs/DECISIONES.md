@@ -3019,6 +3019,8 @@ Cambio de la aprobación media del gobierno contra la misma partida sin puntos (
 - **No estorba:** el paso sale de tu vida, así que lo que ya hiciste no aparece; con algo que decidir, la guía espera; «Ocultar la guía» la cierra para siempre y «Repetir tutorial» la devuelve. No toca la vida ni el guardado.
 - **Queda pendiente de la entrada 29:** jugar el ministerio semana a semana y los dibujos propios de las escenas. El liceo no lleva guía: tiene su propia explicación.
 
+**Segundo revisor (29-dic-2026):** no toca la simulación ni el guardado y cabe en el celular con letra grande. Corregido: quien seguía la guía sin estudiar perdía la carrera 95 de 100 veces en Derecho y nadie se lo avisaba; perder la carrera devolvía al paso 1 y seguir sin partido dejaba pegado el paso 3; la jefatura de servicio quedaba sin explicación; seis frases no calzaban con las reglas (trabajar baja las notas y no el bienestar, a concejal se entra por lista, la militancia toma unos tres semestres); la tarjeta va corta desde el segundo semestre en el mismo paso, y la prueba no veía rotos los botones ni las campañas.
+
 **Pruebas:** `tests/test_carrera_guia.gd` (nueva).
 
 ## Las ternas de jueces tienen nombre y consecuencias (29-dic-2026)

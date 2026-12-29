@@ -10,19 +10,26 @@ const QUIEN := "Nora Valdivia"
 const EDAD := 67
 ## Pasos en orden: [id, título, texto, hoja que abre («foco»: baja a la tarjeta de focos), rótulo del botón].
 const PASOS := [
-	["empezar", "Elige qué estudiar o en qué trabajar", "Estudiar abre mejores empleos y algunos cargos. Trabajar te deja ahorros desde ya. Puedes hacer las dos cosas, pero cansa.", "estudios", "Ver estudios"],
-	["semestre", "Pon tu tiempo en algo y pasa el semestre", "Más abajo está «Tu foco este semestre». Cada foco sube algo y descuida otra cosa. Si tu bienestar cae mucho, descansa.", "foco", "Ver los focos"],
-	["partido", "Busca un partido", "Sin partido también se puede, pero con uno es más fácil que te nominen. Afíliate y dedica un semestre a militar: así sube tu apoyo.", "partido", "Ver partidos"],
-	["candidatura", "Prepara tu primera candidatura", "Concejal es la puerta más fácil. En Candidaturas ves qué te falta y a qué edad se abre la próxima inscripción.", "candidaturas", "Ver candidaturas"],
+	["empezar", "Elige qué estudiar o en qué trabajar", "Estudiar abre mejores empleos y algunos cargos. En Empleo ganas plata desde ya. Puedes hacer las dos cosas, pero trabajar baja tus notas.", "estudios", "Ver estudios"],
+	["semestre", "Pon tu tiempo en algo y pasa el semestre", "Elige uno en «Tu foco este semestre» y toca «Siguiente semestre». Si estudias, usa seguido «Estudiar a fondo»: si repruebas mucho, pierdes la carrera.", "foco", "Ver los focos"],
+	["partido", "Busca un partido", "Sin partido juntas firmas con tu red. Con uno te nominan por tu apoyo adentro: son unos tres semestres de militancia.", "partido", "Ver partidos"],
+	["candidatura", "Prepara tu primera candidatura", "Concejal es lo que menos pide para inscribirse. En Candidaturas ves qué te falta y a qué edad se abre la próxima inscripción.", "candidaturas", "Ver candidaturas"],
 ]
 ## Lo que se vive por primera vez: [id, título, texto].
 const MOMENTOS := {
 	"campana": ["Tu primera campaña", "Cada semana eliges una sola cosa que hacer. Mira la línea de votos: te dice cuánto te falta para ganar."],
-	"oferta": ["Te llamaron del gobierno", "Es un cargo de confianza: te nombran y te sacan cuando quieren. Suma mucha reputación, y el sueldo ayuda, pero dejas tu trabajo."],
-	"ministerio": ["Ahora gobiernas desde dentro", "Aquí también se avanza por semestres: eliges un foco del cargo y empujas un proyecto. Si pierdes la confianza o te interpelan mal, te vas."],
+	"lista": ["Tu primera campaña", "Cada semana eliges una sola cosa que hacer. Aquí se gana en lista: entras si tu puesto en ella cabe en los escaños que saca."],
+	"oferta": ["Te llamaron del gobierno", "Es un cargo de confianza: te nombran y te sacan cuando quieren. Suma reputación, pero dejas lo que haces hoy, y salir mal te la resta."],
+	"ministerio": ["Ahora gobiernas desde dentro", "Aquí también se avanza por semestres: eliges un foco del cargo y empujas un proyecto. Cuida la confianza: si cae mucho, te sacan."],
 	"cargo": ["Ya tienes tu primer cargo", "Tus focos cambiaron: ahora son los del cargo. Lo que hagas en estos años pesa cuando busques el siguiente."],
 	"moneda": ["La Moneda ya es posible", "Desde los 35 años puedes postular a la Presidencia. Llega con reputación, red y un partido que te apoye."],
+	"notas": ["Tu carrera está en riesgo", "Si repruebas otro semestre, la pierdes. Elige «Estudiar a fondo» hasta que suban tus notas."],
 }
+## Un paso cumplido no vuelve, aunque después pierdas la carrera, el trabajo o la elección: se mira «Tu historia» (CarreraVida.cronica).
+const HITOS := {"empezar": ["matricula", "trabajo"], "partido": ["afiliacion", "fundando"], "candidatura": ["candidatura"]}
+const SIN_PARTIDO := 4  # semestres que insiste con el partido: quien quiere seguir como independiente pasa al paso siguiente
+
+static var _visto_en: Dictionary = {}  # "semilla|título" → semestre en que salió: desde el siguiente va corta (solo esta sesión)
 
 
 static func visible(v: CarreraVida) -> bool:
@@ -35,25 +42,33 @@ static func momento(v: CarreraVida) -> String:
 		return ""  # hay algo que decidir: eso va primero y se explica solo
 	var cargos: Array = v.st["cargos"]
 	if CarreraPolitica.en_campana(v):
-		return "campana" if cargos.is_empty() and (v.st["resultado"] as Dictionary).is_empty() else ""
-	var de_gobierno := cargos.filter(func(c: Dictionary) -> bool: return CarreraTarjetasVida.GOBIERNO.has(String(c["cargo"])))
+		if not cargos.is_empty() or not (v.st["resultado"] as Dictionary).is_empty():
+			return ""
+		return "lista" if CarreraPolitica.modo(v, String(v.st["candidatura"]["cargo"])) == "lista" else "campana"
+	var de_gobierno := cargos.filter(func(c: Dictionary) -> bool: return CarreraGobierno.CARGOS.has(String(c["cargo"])))
 	if not (v.st["oferta"] as Dictionary).is_empty():
-		return "oferta" if de_gobierno.is_empty() else ""
-	if String(v.st["cargo"]) != "" and int(cargos.back()["t"]) == int(v.st["t"]):
-		if de_gobierno.size() == 1 and CarreraTarjetasVida.GOBIERNO.has(String(v.st["cargo"])):
+		return "oferta" if de_gobierno.is_empty() and not _paso_por(v, ["rechaza_nombramiento"]) else ""
+	var cargo := String(v.st["cargo"])
+	# La jefatura de servicio se gana al cerrar el semestre anterior (CarreraAdp); los demás cargos, en este.
+	if cargo != "" and int(v.st["t"]) - int(cargos.back()["t"]) <= (1 if cargo == "jefe_servicio" else 0):
+		if de_gobierno.size() == 1 and CarreraGobierno.CARGOS.has(cargo):
 			return "ministerio"
 		if cargos.size() == 1:
 			return "cargo"
-	return ""
+	if v.estudiando() and int(v.st["estudio"]["reprobados"]) == int(v.cat["notas"]["reprobados_max"]):
+		return "notas"
+	return "moneda" if v.edad() == int(v.cat["cargos"][String(v.cat["orden_cargos"].back())]["edad_min"]) else ""
+
+
+static func _paso_por(v: CarreraVida, hitos: Array) -> bool:
+	return (v.st["historia"] as Array).any(func(h: Dictionary) -> bool: return hitos.has(String(h["k"])))
 
 
 static func hechos(v: CarreraVida) -> Array[bool]:
 	## Qué pasos ya hiciste, en el orden de PASOS.
-	var con_cargo := not (v.st["cargos"] as Array).is_empty()
-	return [v.estudiando() or not (v.st["titulos"] as Array).is_empty() or String(v.st["trabajo"]) != "" or con_cargo,
-		int(v.st["t"]) > 0,
-		String(v.st["partido"]) != "" or con_cargo,
-		con_cargo or not (v.st["candidatura"] as Dictionary).is_empty() or not (v.st["resultado"] as Dictionary).is_empty()]
+	var candidato := not (v.st["cargos"] as Array).is_empty() or _paso_por(v, HITOS["candidatura"])
+	return [candidato or _paso_por(v, HITOS["empezar"]), int(v.st["t"]) > 0,
+		candidato or String(v.st["partido"]) != "" or _paso_por(v, HITOS["partido"]) or int(v.st["t"]) > SIN_PARTIDO, candidato]
 
 
 static func tarjeta(p: PantallaCarrera) -> Array:
@@ -63,27 +78,29 @@ static func tarjeta(p: PantallaCarrera) -> Array:
 		return []
 	var m := momento(v)
 	if m != "":
-		return _armar(p, String(MOMENTOS[m][0]), String(MOMENTOS[m][1]), "", "", -1)
+		var ir: Array = {"moneda": ["candidaturas", "Ver candidaturas"], "notas": ["foco", "Ver los focos"]}.get(m, ["", ""])
+		return _armar(p, String(MOMENTOS[m][0]), String(MOMENTOS[m][1]), String(ir[0]), String(ir[1]), -1)
 	if v.bloqueo() != "":
 		return []
-	var h := hechos(v)
-	for i in range(PASOS.size()):
-		if not h[i]:
-			var s: Array = PASOS[i]
-			return _armar(p, String(s[1]), String(s[2]), String(s[3]), String(s[4]), i)
-	var c := String(v.cat["orden_cargos"].back())
-	if v.edad() == int(v.cat["cargos"][c]["edad_min"]):
-		return _armar(p, String(MOMENTOS["moneda"][0]), String(MOMENTOS["moneda"][1]), "candidaturas", "Ver candidaturas", -1)
-	return []
+	var i := hechos(v).find(false)
+	return [] if i < 0 else _armar(p, String(PASOS[i][1]), String(PASOS[i][2]), String(PASOS[i][3]), String(PASOS[i][4]), i)
 
 
 static func _armar(p: PantallaCarrera, titulo: String, texto: String, hoja: String, rotulo: String, paso: int) -> Array:
-	var r := CarreraCabecera.rostro(QUIEN, EDAD, 2, "busto", "contento")
-	r.pistas = {"fem": 1, "retrato": {"edad": EDAD, "canas": true}}
-	var cara := CarreraCabecera.marco(r, false)
-	var quien := Idioma.t("%s, exconcejala y vecina") % QUIEN
-	var hijos: Array = [CarreraTarjetas.titular("red", quien, Idioma.t(titulo), Tema.ORO, cara), Tema.etiqueta(Idioma.t(texto), 13, Tema.TEXTO)]
-	if paso >= 0:
+	var clave := "%d|%s" % [p.vida.semilla, titulo]
+	if not _visto_en.has(clave):
+		_visto_en[clave] = int(p.vida.st["t"])
+	var corta := paso >= 0 and int(p.vida.st["t"]) > int(_visto_en[clave])  # el mismo paso, otro semestre: ya lo leíste
+	var cara: Control = null
+	if not corta:
+		var r := CarreraCabecera.rostro(QUIEN, EDAD, 2, "busto", "contento")
+		r.pistas = {"fem": 1, "retrato": {"edad": EDAD, "canas": true}}
+		cara = CarreraCabecera.marco(r, false)
+	var arriba := Idioma.t("Paso %d de %d") % [paso + 1, PASOS.size()] if corta else Idioma.t("%s, exconcejala y vecina") % QUIEN
+	var hijos: Array = [CarreraTarjetas.titular("red", arriba, Idioma.t(titulo), Tema.ORO, cara)]
+	if not corta:
+		hijos.append(Tema.etiqueta(Idioma.t(texto), 13, Tema.TEXTO))
+	if paso >= 0 and not corta:
 		var f := HBoxContainer.new()
 		f.add_theme_constant_override("separation", 10)
 		f.add_child(FilasUI.puntos(paso, PASOS.size()))

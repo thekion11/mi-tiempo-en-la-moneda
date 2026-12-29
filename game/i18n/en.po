@@ -22397,23 +22397,23 @@ msgstr "direct senior appointments"
 msgid "Elige qué estudiar o en qué trabajar"
 msgstr "Choose what to study or where to work"
 
-msgid "Estudiar abre mejores empleos y algunos cargos. Trabajar te deja ahorros desde ya. Puedes hacer las dos cosas, pero cansa."
-msgstr "Studying opens better jobs and some offices. Working gives you savings right away. You can do both, but it is tiring."
+msgid "Estudiar abre mejores empleos y algunos cargos. En Empleo ganas plata desde ya. Puedes hacer las dos cosas, pero trabajar baja tus notas."
+msgstr "Studying opens better jobs and some offices. In “Job” you earn money right away. You can do both, but working lowers your grades."
 
 msgid "Ver estudios"
-msgstr "See studies"
+msgstr "See education"
 
 msgid "Pon tu tiempo en algo y pasa el semestre"
 msgstr "Put your time into something and end the semester"
 
-msgid "Más abajo está «Tu foco este semestre». Cada foco sube algo y descuida otra cosa. Si tu bienestar cae mucho, descansa."
-msgstr "Further down is “Your focus this semester”. Each focus raises one thing and neglects another. If your well-being drops a lot, rest."
+msgid "Elige uno en «Tu foco este semestre» y toca «Siguiente semestre». Si estudias, usa seguido «Estudiar a fondo»: si repruebas mucho, pierdes la carrera."
+msgstr "Pick one in “Your focus this semester” and tap “Next semester”. If you study, use “Study hard” often: fail too many semesters and you lose your degree."
 
 msgid "Busca un partido"
 msgstr "Find a party"
 
-msgid "Sin partido también se puede, pero con uno es más fácil que te nominen. Afíliate y dedica un semestre a militar: así sube tu apoyo."
-msgstr "You can do it without a party, but with one it is easier to be nominated. Join and spend a semester on party work: that raises your support."
+msgid "Sin partido juntas firmas con tu red. Con uno te nominan por tu apoyo adentro: son unos tres semestres de militancia."
+msgstr "Without a party you gather signatures through your network. With one, you are nominated for your support inside it: about three semesters of party work."
 
 msgid "Ver partidos"
 msgstr "See parties"
@@ -22421,8 +22421,8 @@ msgstr "See parties"
 msgid "Prepara tu primera candidatura"
 msgstr "Prepare your first candidacy"
 
-msgid "Concejal es la puerta más fácil. En Candidaturas ves qué te falta y a qué edad se abre la próxima inscripción."
-msgstr "City councillor is the easiest way in. In Candidacies you can see what you are missing and at what age the next registration opens."
+msgid "Concejal es lo que menos pide para inscribirse. En Candidaturas ves qué te falta y a qué edad se abre la próxima inscripción."
+msgstr "City councillor asks the least to register. In Candidacies you can see what you are missing and at what age the next registration opens."
 
 msgid "Ver candidaturas"
 msgstr "See candidacies"
@@ -22433,17 +22433,26 @@ msgstr "Your first campaign"
 msgid "Cada semana eliges una sola cosa que hacer. Mira la línea de votos: te dice cuánto te falta para ganar."
 msgstr "Each week you choose just one thing to do. Watch the vote line: it tells you how much you still need to win."
 
+msgid "Cada semana eliges una sola cosa que hacer. Aquí se gana en lista: entras si tu puesto en ella cabe en los escaños que saca."
+msgstr "Each week you choose just one thing to do. Here you win as part of a list: you get in if your place on it fits within the seats it wins."
+
+msgid "Tu carrera está en riesgo"
+msgstr "Your degree is at risk"
+
+msgid "Si repruebas otro semestre, la pierdes. Elige «Estudiar a fondo» hasta que suban tus notas."
+msgstr "If you fail another semester, you lose it. Choose “Study hard” until your grades go up."
+
 msgid "Te llamaron del gobierno"
 msgstr "The government called you"
 
-msgid "Es un cargo de confianza: te nombran y te sacan cuando quieren. Suma mucha reputación, y el sueldo ayuda, pero dejas tu trabajo."
-msgstr "It is a position of trust: they appoint you and remove you whenever they want. It adds a lot of reputation, and the salary helps, but you leave your job."
+msgid "Es un cargo de confianza: te nombran y te sacan cuando quieren. Suma reputación, pero dejas lo que haces hoy, y salir mal te la resta."
+msgstr "It is a position of trust: they appoint you and remove you whenever they want. It adds reputation, but you leave what you do today, and leaving badly takes it away."
 
 msgid "Ahora gobiernas desde dentro"
 msgstr "Now you govern from the inside"
 
-msgid "Aquí también se avanza por semestres: eliges un foco del cargo y empujas un proyecto. Si pierdes la confianza o te interpelan mal, te vas."
-msgstr "Here you also move by semesters: you choose a focus for the office and push a project. If you lose their trust or a questioning in Congress goes badly, you are out."
+msgid "Aquí también se avanza por semestres: eliges un foco del cargo y empujas un proyecto. Cuida la confianza: si cae mucho, te sacan."
+msgstr "Here you also move by semesters: you choose a focus for the office and push a project. Look after their trust: if it falls a lot, they remove you."
 
 msgid "Ya tienes tu primer cargo"
 msgstr "You have your first office"

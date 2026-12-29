@@ -35,6 +35,47 @@ func _titulo(p: PantallaCarrera) -> String:
 	return res
 
 
+func _situaciones(p: PantallaCarrera, ancho: int) -> void:
+	## Lo que se vive por primera vez y los casos en que la guía se quedaba pegada o retrocedía (segundo revisor, 29-dic-2026).
+	var v := p.vida
+	var antes := v.st.duplicate(true)
+	var P: Array = CarreraGuia.PASOS
+	var m := func(k: String) -> String: return String(CarreraGuia.MOMENTOS[k][0])
+	v.st["estudio"]["reprobados"] = int(v.cat["notas"]["reprobados_max"])
+	_check(_titulo(p) == m.call("notas"), "%d: avisa cuando un semestre más te cuesta la carrera" % ancho)
+	v.st["estudio"] = {}
+	v.cronica("abandono", "derecho", "universidad")
+	_check(_titulo(p) == String(P[3][1]), "%d: perder la carrera no te devuelve al paso 1" % ancho)
+	v.st["partido"] = ""
+	v.st["t"] = CarreraGuia.SIN_PARTIDO
+	_check(_titulo(p) == String(P[2][1]), "%d: sin partido, insiste un tiempo" % ancho)
+	v.st["t"] = CarreraGuia.SIN_PARTIDO + 1
+	_check(_titulo(p) == String(P[3][1]), "%d: quien sigue independiente pasa a la candidatura" % ancho)
+	for caso in [["concejal", "lista"], ["alcalde", "campana"]]:
+		v.st["candidatura"] = {"cargo": caso[0], "estado": "campana", "semana": 0, "vuelta": 1, "t_eleccion": int(v.st["t"])}
+		_check(CarreraGuia.momento(v) == caso[1], "%d: explica la campaña a %s" % [ancho, caso[0]])
+	v.st["candidatura"] = {}
+	v.st["oferta"] = {"cargo": "ministro"}
+	_check(_titulo(p) == m.call("oferta"), "%d: explica la oferta del gobierno" % ancho)
+	v.cronica("rechaza_nombramiento", "ministro", "")
+	_check(_titulo(p) != m.call("oferta"), "%d: rechazada una, no la explica de nuevo" % ancho)
+	v.st["oferta"] = {}
+	v.cronica("candidatura", "concejal", "")
+	_check(_titulo(p) == "", "%d: tras competir una vez, no estorba" % ancho)
+	v.st["t"] = 34
+	_check(_titulo(p) == m.call("moneda"), "%d: a los 35, La Moneda" % ancho)
+	v.st["t"] = 6
+	v.st["cargos"] = [{"cargo": "jefe_servicio", "t": 5}]
+	v.st["cargo"] = "jefe_servicio"
+	_check(_titulo(p) == m.call("cargo"), "%d: explica el primer cargo, también la jefatura de servicio" % ancho)
+	v.st["t"] = 7
+	_check(_titulo(p) == "", "%d: con cargo y hechos los pasos, no estorba" % ancho)
+	v.st["cargos"].append({"cargo": "ministro", "t": 7})
+	v.st["cargo"] = "ministro"
+	_check(_titulo(p) == m.call("ministerio"), "%d: explica el primer ministerio" % ancho)
+	v.st = antes
+
+
 func _correr() -> void:
 	Movimiento.forzado = 0
 	Tutorial.ruta = "user://preferencias_carrera_guia.json"
@@ -69,7 +110,7 @@ func _correr() -> void:
 		(p.find_child("GuiaIr", true, false) as Button).pressed.emit()
 		await _cuadros(2)
 		var foco := p._cuerpo.find_child("Foco_*", true, false) as Control
-		_check(foco != null and foco.global_position.y < root.content_scale_size.y - 100, "%d: «Ver los focos» los deja a la vista" % ancho)
+		_check(foco != null and foco.global_position.y < root.content_scale_size.y - 100 and foco.global_position.y >= p._desliza.global_position.y, "%d: «Ver los focos» los deja a la vista" % ancho)
 		v.st["t"] = 1
 		_check(_titulo(p) == String(P[2][1]), "%d: después, el partido" % ancho)
 		v.st["pendiente"] = String((v.cat["eventos"] as Array)[0]["id"])
@@ -77,16 +118,18 @@ func _correr() -> void:
 		v.st["pendiente"] = ""
 		v.st["partido"] = v.partidos[0]
 		_check(_titulo(p) == String(P[3][1]), "%d: después, la primera candidatura" % ancho)
-		v.st["cargos"] = [{"cargo": "concejal", "t": 1}]
-		v.st["cargo"] = "concejal"
-		_check(_titulo(p) == String(CarreraGuia.MOMENTOS["cargo"][0]), "%d: explica el primer cargo" % ancho)
+		_check(CarreraGuia.tarjeta(p).size() == 4, "%d: la primera vez, con su texto" % ancho)
 		v.st["t"] = 2
-		_check(_titulo(p) == "", "%d: hechos los pasos, no estorba" % ancho)
-		v.st["cargos"].append({"cargo": "ministro", "t": 2})
-		v.st["cargo"] = "ministro"
-		_check(_titulo(p) == String(CarreraGuia.MOMENTOS["ministerio"][0]), "%d: explica el primer ministerio" % ancho)
-		PrimeraVez.marcar_panel(CarreraGuia.CLAVE)
-		_check(_titulo(p) == "", "%d: oculta, no vuelve" % ancho)
+		_check(CarreraGuia.tarjeta(p).size() == 2, "%d: el mismo paso, otro semestre, sale corto" % ancho)
+		_situaciones(p, ancho)
+		v.st["cargos"] = []
+		v.st["cargo"] = ""
+		p.redibujar()
+		await _cuadros(2)
+		_check(_titulo(p) != "", "%d: antes de ocultarla, está" % ancho)
+		(p.find_child("GuiaOcultar", true, false) as Button).pressed.emit()
+		await _cuadros(2)
+		_check(_titulo(p) == "" and p.find_child("GuiaOcultar", true, false) == null, "%d: oculta con su botón, no vuelve" % ancho)
 		Tutorial.reiniciar()
 		Tutorial.marcar_visto("tutorial_visto")
 		_check(_titulo(p) != "", "%d: «Repetir tutorial» la devuelve" % ancho)
