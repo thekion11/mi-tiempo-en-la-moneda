@@ -7,6 +7,7 @@ extends Control
 signal tocada(i: int)
 
 const ALTO := 268.0
+const ALTO_BAJA := 216.0  # en teléfonos bajos: menos cielo, para que quepan las cartas
 const ROPA := ["#D9534F", "#3C78A8", "#E3B341", "#5C8A5C", "#7A4E57", "#D9D4C5"]
 const PIEL := ["#8D5A3B", "#C68E64", "#E8B98F"]
 const MUROS := ["#C9B79C", "#B5C4C1", "#D6AE96", "#BFC9D6"]
@@ -19,7 +20,8 @@ var subterranea := true
 var estaciones: Array = []  # [{n, oc, clave, abierta}]
 var elegida := 0
 var noche := false
-var separa := 0.5  # distancia entre vehículos: 0 lo más seguido, 1 lo más espaciado
+var separa := 0.5  # distancia entre vehículos: 0 lo más seguido, 1 lo más espaciado (separacion())
+static var _cajas := {}  # estilos de los coches, para no crearlos en cada cuadro
 var _t := 0.0
 var _vivo: Control
 
@@ -30,7 +32,7 @@ static func crear(p_vehiculo: String, p_subterranea: bool, p_color: Color) -> Es
 	e.vehiculo = p_vehiculo
 	e.subterranea = p_subterranea
 	e.color = p_color
-	e.custom_minimum_size = Vector2(0, ALTO)
+	e.custom_minimum_size = Vector2(0, ALTO_BAJA if Tema.pantalla_baja() else ALTO)
 	e.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	e.clip_contents = true
 	e._vivo = Control.new()  # lo que se mueve va aparte: la ciudad se dibuja una sola vez
@@ -50,6 +52,11 @@ func poner(p_estaciones: Array, p_separa: float, p_noche: bool) -> void:
 	_botones()
 	queue_redraw()
 	_vivo.queue_redraw()
+
+
+static func separacion(minutos: float, p_vehiculo: String) -> float:
+	## Minutos entre vehículos llevados a 0..1, con la misma escala para todas las líneas: un tren cada 10 min se ve más espaciado que uno cada 3.
+	return clampf(log(minutos / (0.75 if p_vehiculo == "bus" else 2.5)) / log(24.0), 0.0, 1.0)
 
 
 func elegir(i: int) -> void:
@@ -103,11 +110,11 @@ func _x(i: int) -> float:
 
 func _suelo() -> float:
 	## Altura de la calle.
-	return 84.0 if subterranea else 146.0
+	return size.y - (184.0 if subterranea else 122.0)
 
 
 func _anden() -> float:
-	return 160.0 if subterranea else _suelo()
+	return _suelo() + 76.0 if subterranea else _suelo()
 
 
 # ---------------------------------------------------------------- lo quieto
@@ -240,21 +247,35 @@ func _nombres() -> void:
 			draw_style_box(Tema.caja(Color("#D9D2C2"), 3), Rect2(x - largo * 0.5, y, largo, 6))
 			draw_style_box(Tema.caja(PanelLinea.color(String(e["clave"])), 3), Rect2(x - largo * 0.5, y, maxf(5.0, largo * minf(1.0, float(e["oc"]) / 1.3)), 6))
 		var f := Tema.fuente_texto(700 if i == elegida else 600)
-		var renglones := partir(String(e["n"]) if bool(e["abierta"]) else Idioma.t("En obras"), f, 10, ancho)
+		var tam := Tema.tam_corta(10, 1.1)
+		var renglones := partir(String(e["n"]), f, tam, ancho, 2 if size.y < ALTO else 3)
+		var tono := (Tema.ORO if i == elegida else Tema.CREMA) if clara else Tema.TINTA
+		if not bool(e["abierta"]):  # la que está en obras lleva sus conos y el nombre apagado
+			tono = tono.lerp(Color("#6B4F3A") if clara else Tema.FONDO_CLARO, 0.35)
 		for k in range(renglones.size()):
-			draw_string(f, Vector2(x - ancho * 0.5, y + 18.0 + 11.5 * float(k)), renglones[k], HORIZONTAL_ALIGNMENT_CENTER, ancho, 10,
-					(Tema.ORO if i == elegida else Tema.CREMA) if clara else Tema.TINTA)
+			draw_string(f, Vector2(x - ancho * 0.5, y + 18.0 + 1.15 * float(tam) * float(k)), renglones[k], HORIZONTAL_ALIGNMENT_CENTER, ancho, tam, tono)
 
 
-static func partir(texto: String, f: Font, tam: int, ancho: float) -> PackedStringArray:
-	## El texto en renglones que caben en `ancho`, sin cortar palabras.
+static func partir(texto: String, f: Font, tam: int, ancho: float, tope: int = 3) -> PackedStringArray:
+	## El texto en hasta `tope` renglones que caben en `ancho`; la palabra que no cabe, y el último renglón si sobra texto, terminan en «…».
 	var res := PackedStringArray()
+	var mide := func(t: String) -> float: return f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x
 	for p in texto.split(" ", false):
 		var junto := p if res.is_empty() else res[-1] + " " + p
-		if not res.is_empty() and f.get_string_size(junto, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x <= ancho:
+		if not res.is_empty() and mide.call(junto) <= ancho:
 			res[-1] = junto
 		else:
 			res.append(p)
+	var sobra := res.size() > tope
+	res.resize(mini(res.size(), tope))
+	for k in range(res.size()):
+		var falta: bool = sobra and k == tope - 1
+		if mide.call(res[k]) <= ancho and not falta:
+			continue
+		var t := res[k]
+		while t.length() > 1 and mide.call(t + "…") > ancho:
+			t = t.left(-1)
+		res[k] = t.strip_edges() + "…"
 	return res
 
 
@@ -270,7 +291,7 @@ func _dibujar_vivo() -> void:
 		if not bool(estaciones[i]["abierta"]):  # los vehículos llegan hasta la última estación abierta
 			fin = _paso() * float(i)
 			break
-	var cada := lerpf(88.0, 330.0, separa) if vehiculo != "bus" else lerpf(58.0, 220.0, separa)
+	var cada := lerpf(56.0, 300.0, separa) if vehiculo == "bus" else lerpf(88.0, 420.0, separa)
 	var base := _anden() + (5.0 if subterranea else 7.0)
 	for via in [0, 1]:
 		var n := int(ceil((fin + 120.0) / cada)) + 1
@@ -280,10 +301,14 @@ func _dibujar_vivo() -> void:
 			_vehiculo(x if via == 0 else fin - x, base + 26.0 * float(via), via == 0, fin)
 
 
+static func cuanta_gente(oc: float) -> int:
+	return clampi(roundi(oc * 11.0), 1, GENTE_TOPE)
+
+
 func _gente(i: int) -> void:
-	## Cuanto más llena, más gente en el andén: con la estación repleta ocupan dos filas.
-	var oc := float(estaciones[i]["oc"])
-	var n := clampi(roundi(oc * 11.0), 1, GENTE_TOPE)
+	## Cuanto más llena, más gente en el andén: con la estación repleta ocupan dos filas. De noche va mucha menos.
+	var oc := float(estaciones[i]["oc"]) * (0.35 if noche else 1.0)
+	var n := cuanta_gente(oc)
 	var ancho := minf(_paso() - 8.0, 92.0) - 14.0
 	for k in range(n):
 		var a := Huella.fnv32("%s:%d" % [estaciones[i]["n"], k])
@@ -314,7 +339,7 @@ func _vehiculo(x: float, y: float, derecha: bool, fin: float) -> void:
 	var largo: float = {"tren": 25.0, "tranvia": 27.0, "bus": 40.0}[vehiculo]
 	var lleno := 0.0
 	for e in estaciones:
-		lleno = maxf(lleno, float(e["oc"]))
+		lleno = maxf(lleno, float(e["oc"]) * (0.35 if noche else 1.0))
 	for k in range(coches):
 		var cx := x + (largo + 1.5) * float(k)
 		if cx + largo > fin or cx + largo < 0.0:
@@ -325,7 +350,10 @@ func _vehiculo(x: float, y: float, derecha: bool, fin: float) -> void:
 static func coche(c: CanvasItem, r: Rect2, tono: Color, lleno: float, punta: bool, derecha: bool, ruedas: bool) -> void:
 	## Un coche con ventanas, puertas, franja del color de la línea y frente con faro si es la punta.
 	var u := r.size.y / 19.0
-	c.draw_style_box(Tema.caja(Color("#F2F2EE"), roundi(4.0 * u)), r)
+	var radio := roundi(4.0 * u)
+	if not _cajas.has(radio):
+		_cajas[radio] = Tema.caja(Color("#F2F2EE"), radio)
+	c.draw_style_box(_cajas[radio], r)
 	c.draw_rect(Rect2(r.position + Vector2(0, 12.5 * u), Vector2(r.size.x, 3.5 * u)), tono)
 	var ventanas := maxi(2, int(r.size.x / (8.0 * u)))
 	var ancho := r.size.x / float(ventanas)

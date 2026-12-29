@@ -24,7 +24,7 @@ static func crear(id: String, nombre: String, p_dibujo: Callable, con_pasos: boo
 	var c := CartaServicio.new()
 	c.name = "Carta" + id
 	c.dibujo = p_dibujo
-	c.custom_minimum_size = Vector2(96, ALTO)
+	c.custom_minimum_size = Vector2(98, ALTO)
 	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	c._boton = Button.new()
 	c._boton.name = id
@@ -56,12 +56,12 @@ static func crear(id: String, nombre: String, p_dibujo: Callable, con_pasos: boo
 	if con_pasos:
 		var f := HBoxContainer.new()
 		f.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		f.add_theme_constant_override("separation", 4)
+		f.add_theme_constant_override("separation", 2)
 		for d in [-1, 1]:
 			var b := Tema.boton("−" if d < 0 else "+", Tema.PANEL, Tema.TEXTO, 18, 44)
 			b.name = "Menos" if d < 0 else "Mas"
 			b.accessibility_name = Idioma.t("Que pase menos seguido") if d < 0 else Idioma.t("Que pase más seguido")
-			b.custom_minimum_size = Vector2(40, 44)
+			b.custom_minimum_size = Vector2(Tema.TACTIL, Tema.TACTIL)
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			b.pressed.connect(func() -> void: c.paso.emit(d))
 			f.add_child(b)
@@ -72,7 +72,7 @@ static func crear(id: String, nombre: String, p_dibujo: Callable, con_pasos: boo
 	c._caja_gema.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	c._caja_gema.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	c._caja_gema.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	c._gema = Tema.etiqueta_corta("", 11, Tema.TINTA, true)
+	c._gema = Tema.etiqueta_corta("", Tema.tam_corta(11, 1.15), Tema.TINTA, true)
 	c._gema.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	c._caja_gema.add_child(c._gema)
 	c.add_child(c._caja_gema)
@@ -92,7 +92,8 @@ func poner(nombre: String, frase: String, gema: String, elegida: bool, falta: bo
 	_frase.text = frase
 	_gema.text = gema
 	_caja_gema.visible = gema != ""
-	_boton.accessibility_name = "%s. %s. %s" % [nombre, frase, gema]
+	var dice := [Idioma.t(nombre), Idioma.t(frase), gema, Idioma.t("Elegida") if elegida else ""].filter(func(t: String) -> bool: return t != "")
+	_boton.accessibility_name = ". ".join(PackedStringArray(dice))
 	var sb := Tema.caja(Tema.ROJO if falta else Tema.ORO, 9)
 	for lado in [SIDE_LEFT, SIDE_RIGHT]:
 		sb.set_content_margin(lado, 6.0)
@@ -102,7 +103,7 @@ func poner(nombre: String, frase: String, gema: String, elegida: bool, falta: bo
 	_gema.add_theme_color_override("font_color", Tema.TEXTO if falta else Tema.TINTA)
 	var marco := Tema.caja(Tema.CREMA if not elegida else Tema.CREMA.lerp(Tema.ORO, 0.16), 14, Tema.ORO if elegida else Tema.ORO.lerp(Tema.CREMA, 0.45), 4 if elegida else 2)
 	for lado in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
-		marco.set_content_margin(lado, 7.0)
+		marco.set_content_margin(lado, 4.0)
 	add_theme_stylebox_override("panel", marco)
 	_arte.queue_redraw()
 

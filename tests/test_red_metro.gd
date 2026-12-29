@@ -242,6 +242,60 @@ func _cartas(m: MotorTurno, pl: Control) -> void:
 	await process_frame
 
 
+func _promesas(m: MotorTurno, pl: Control) -> void:
+	## Lo que dicen las cartas es lo que pasa: signos, cifras de la prueba, qué se podrá con lo comprado y qué falta cuando no se puede.
+	var mt := m.mod.metro
+	var mesa: MesaLinea = pl.find_child("MesaLinea", true, false)
+	var ap: Button = pl.find_child("Aplicar", true, false)
+	var pista: Label = pl.find_child("Pista", true, false)
+	var st: Dictionary = m.estado.extra[RedMetro.MODULO]["P1"]
+	var tocar := func(n: String) -> void: (pl.find_child(n, true, false) as Button).pressed.emit()
+	var hoy := func(x: Dictionary) -> void:
+		st.merge({"i": 0, "n": false, "ult": -1000, "ped": [], "f": 200, "p": 1.0}, true)
+		st.merge(x, true)
+		m.estado.indicadores["fiscal"] = 50.0
+		mesa._volver_a_hoy()
+	var tope := mesa._minutos().size() - 1
+	hoy.call({})
+	var antes := mt.ahora("P1")
+	for k in range(1, tope + 1):  # tocar la carta la prueba: un paso más seguido, y tras el tope vuelve al principio
+		tocar.call("Frecuencia")
+		_check(mesa._i == k, "tocar la carta de frecuencia la prueba")
+	var c := mesa._prueba()
+	_check(mesa._cifras[0].text.contains(Tema.miles(int(c["viajes"]))) and mesa._cifras[1].text.contains(Tema.pct_frac(float(c["ocupacion"]))), "arriba se lee la línea que se prueba")
+	var dc := (float(c["caja"]) - float(antes["caja"])) * float(mt.cfg()["reglas"]["semanas_anio"])
+	_check(_suma(pl).contains(Idioma.t("Caja: %s al año") % Tema.dec_signo(dc, 1)) and absf(dc) > 0.05, "la caja sube o baja como dice (%s)" % _suma(pl))
+	tocar.call("Frecuencia")
+	_check(mesa._i == 0, "y tras lo más seguido vuelve a lo de menos")
+	tocar.call("Noche")
+	_check(String((mesa._cartas["n"] as CartaServicio)._nombre.text) == "De noche, abierta" and mesa._escena.noche, "la carta de la noche dice cómo queda")
+	hoy.call({"f": mt.trenes_para("P1", 0)})
+	tocar.call("Compra")
+	var k1 := mesa._alcanza(mt.trenes_para("P1", 0) + int(mt.lote("P1")["n"]))
+	_check(_suma(pl).contains(Idioma.t("Podrá pasar %s") % PanelLinea.minutos(float(mesa._minutos()[k1]))) == (k1 > 0) and (k1 == tope or mt.trenes_para("P1", k1 + 1) > int(st["f"]) + int(mt.lote("P1")["n"])), "promete solo lo que alcanza (%s)" % _suma(pl))
+	m.estado.indicadores["fiscal"] = 0.0
+	tocar.call("Compra")
+	_check(ap.disabled and pista.text != "", "sin caja no se puede comprar")
+	# primer tramo: ya pasa lo más seguido, y lo que falta es para el resto de la línea
+	st["p"] = 0.45
+	hoy.call({"p": 0.45, "f": mt.trenes_para("P1", tope), "i": tope})
+	_check(int(mt.lote("P1")["n"]) > 0, "en el primer tramo todavía se compran trenes para el resto")
+	tocar.call("Compra")
+	_check(not _suma(pl).contains((Idioma.t("Podrá pasar %s") % "").strip_edges()) and pista.text.begins_with("Servirán"), "no promete lo que ya se puede (%s)" % pista.text)
+	hoy.call({"f": mt.trenes_para("P1", 0), "ped": [[m.eventos.semana_abs() + 5, 3]], "ult": m.eventos.semana_abs()})
+	tocar.call("Frecuencia")
+	_check(ap.disabled and pista.text.contains(Tema.cuantos(5, "semana", "semanas")) and pista.text.contains(Tema.cuantos(mt.espera("P1"), "semana", "semanas")), "con un pedido en camino dice cuándo llega, y la espera (%s)" % pista.text)
+	if Idioma.actual == "en":
+		var dice := ((mesa._cartas["n"] as CartaServicio)._boton as Button).accessibility_name
+		_check(not dice.contains("noche"), "el lector de pantalla también va en inglés (%s)" % dice)
+	_check(EscenaLinea.cuanta_gente(0.2) < EscenaLinea.cuanta_gente(0.7) and EscenaLinea.cuanta_gente(0.7) < EscenaLinea.cuanta_gente(1.1), "más llena, más gente")
+	for clave: String in VozAnden.FRASES:
+		_check(VozAnden.frase(clave, "Ñuble", false) in VozAnden.FRASES[clave], "la frase calza con lo llena que va")
+	var f := Tema.fuente_texto(600)
+	var nombres := EscenaLinea.partir("Universidad Metropolitana Tecnológica de la Construcción", f, 10, 44.0)
+	_check(nombres.size() <= 3 and nombres[-1].ends_with("…") and Array(nombres).all(func(t: String) -> bool: return f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x <= 44.0), "los nombres largos se abrevian sin salirse")
+
+
 func _suma(pl: Control) -> String:
 	return " | ".join(pl.find_child("Efectos", true, false).find_children("*", "Label", true, false).map(func(x: Label) -> String: return x.text))
 
@@ -280,6 +334,7 @@ func _pantalla(d: Dictionary) -> void:
 		await process_frame
 		var pl: Control = red.find_child("PanelLinea", true, false)
 		await _cartas(m, pl)
+		_promesas(m, pl)
 		red.queue_free()
 		await process_frame
 	Idioma.aplicar("es")

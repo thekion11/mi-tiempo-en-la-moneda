@@ -65,7 +65,9 @@ static func crear(motor: MotorTurno, ln: Dictionary, avisar: Callable, al_cambia
 	tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tit.add_theme_constant_override("separation", -2)
 	tit.add_child(Tema.etiqueta_corta(Idioma.t("LÍNEA %s · PASAJEROS") % id, 10, Tema.GRIS_CLARO, false, 700))
-	tit.add_child(Tema.etiqueta(RedCrecimiento.nombre(ln), 20, Tema.TINTA, true))
+	var nombre := Tema.etiqueta_corta(RedCrecimiento.nombre(ln), Tema.tam_corta(20, 1.1), Tema.TINTA, true)
+	nombre.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tit.add_child(nombre)
 	cab.add_child(tit)
 	var volver := PantallaRed.boton_borde("Volver")
 	volver.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
@@ -106,7 +108,7 @@ static func _como_va(padre: Control, motor: MotorTurno, ln: Dictionary, hoy: Dic
 		fila.add_child(c)
 	v.add_child(fila)
 	v.add_child(_barra(float(hoy["ocupacion"]), String(hoy["clave"])))
-	v.add_child(Tema.etiqueta(Idioma.t(String(NIVELES[hoy["clave"]])) + "." + (" " + efecto(hoy) if motor.estado.etapa == "gobierno" else ""), 12, Tema.TINTA, false, 600))
+	v.add_child(Tema.etiqueta(Idioma.t(String(NIVELES[hoy["clave"]])) + "." + (" " + efecto(motor, hoy) if motor.estado.etapa == "gobierno" else ""), 12, Tema.TINTA, false, 600))
 	for x in s["ped"]:
 		if motor.estado.etapa != "gobierno":
 			v.add_child(Tema.etiqueta(Idioma.t("Quedaron en camino: %s. Llegan si vuelves a gobernar.") % vehiculos(motor, ln, int(x[1])), 11, Tema.GRIS_CLARO))
@@ -114,9 +116,14 @@ static func _como_va(padre: Control, motor: MotorTurno, ln: Dictionary, hoy: Dic
 		v.add_child(Tema.etiqueta(Idioma.t("Vienen en camino: %s, en %s.") % [vehiculos(motor, ln, int(x[1])), Tema.cuantos(maxi(1, int(x[0]) - motor.eventos.semana_abs()), "semana", "semanas")], 11, Tema.GRIS_CLARO))
 
 
-static func efecto(c: Dictionary) -> String:
+static func aprueba(motor: MotorTurno, c: Dictionary) -> float:
+	## Aprobación por semana que de verdad suma en su región: con la aprobación alta, lo que sube rinde menos (MotorEfectos).
+	return float(c["aprobacion"]) * (motor.fx.rendimiento() if float(c["aprobacion"]) > 0.0 else 1.0)
+
+
+static func efecto(motor: MotorTurno, c: Dictionary) -> String:
 	## Lo que la línea mueve: aprobación de su región por semana y caja al año.
-	return Idioma.t("Aprobación en su región: cerca de %s por semana. Caja: %s al año.") % [Tema.dec_signo(float(c["aprobacion"]), 2), Tema.dec_signo(snappedf(float(c["caja"]) * 52.0, 0.1), 1)]
+	return Idioma.t("Aprobación en su región: cerca de %s por semana. Caja: %s al año.") % [Tema.dec_signo(aprueba(motor, c), 2), Tema.dec_signo(snappedf(float(c["caja"]) * 52.0, 0.1), 1)]
 
 
 static func _barra(x: float, clave: String) -> Control:
