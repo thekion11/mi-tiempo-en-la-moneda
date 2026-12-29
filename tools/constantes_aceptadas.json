@@ -31,7 +31,8 @@
   "carrera_liceo": "§R24 «Carrera desde el liceo»: 0.1 redondea las notas de la libreta (escala chilena con un decimal) en carrera_liceo.gd y el porcentaje de votos del centro de estudiantes en carrera_liceo_paes.gd. No son balance: las cifras están en data/carrera_liceo.json",
   "red_metro.gd": "Pasajeros en tus líneas (26-dic-2026): redondeos de presentación (10 viajes por estación, 0.1 km y puntos de caja, 0.001 de la ocupación). No son balance: las cifras están en data/red_metro.json",
   "dias_red.gd": "Días difíciles en tus líneas (27-dic-2026): redondeo a 0.01 de la aprobación anotada en la historia. No es balance: las cifras están en data/dias_red.json",
-  "imprevistos_obra.gd": "Imprevistos en la obra (27-dic-2026): redondeo a 0.001 del momento en que llegan y de la aprobación anotada en la historia. No es balance: las cifras están en data/imprevistos_obra.json"
+  "imprevistos_obra.gd": "Imprevistos en la obra (27-dic-2026): redondeo a 0.001 del momento en que llegan y de la aprobación anotada en la historia. No es balance: las cifras están en data/imprevistos_obra.json",
+  "motor_veto.gd": "7 y 86400: días por semana y segundos por día, para pasar la semana de gobierno de una moción a su fecha (proyectos por época, 27-dic-2026); no son balance."
  },
  "aceptadas": {
   "arcos_personajes.gd": [
@@ -310,7 +311,9 @@
    "50.0"
   ],
   "motor_veto.gd": [
-   "50.0"
+   "50.0",
+   "7",
+   "86400"
   ],
   "movilizaciones.gd": [
    "0.01",

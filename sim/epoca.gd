@@ -140,7 +140,7 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 	var propias := EpocaPropias.cartas(dl, cfg, g, r)  # cartas escritas para la época, con su vigencia: van en el escenario (EscenarioCartasPropias)
 	var pozos := EscenarioCartasPropias.pozos({EscenarioCartasPropias.CAMPO: propias, EscenarioCalendario.CAMPO: esc.get(EscenarioCalendario.CAMPO, {})},
 		datos["leyes"])  # llenan el piso antes que el juego (con vigencia, solo los años que cubren)
-	var cartas := cartas_fuera(datos, cfg, int(inicio.left(4)), fuera, pozos)
+	var cartas := cartas_fuera(datos, cfg, int(inicio.left(4)), fuera, pozos, not con_congreso)  # sin Congreso, fuera las cartas que lo suponen
 	if not cartas.is_empty():  # mazo por época: cartas posteriores al inicio del gobierno, con el piso del mazo, en la lista más corta
 		var lc := EscenarioCartas.lista_corta(datos, cartas)  # quitar_cartas o, si quedan menos, conservar_cartas (las épocas antiguas)
 		esc[String(lc[0])] = lc[1]
@@ -185,12 +185,17 @@ static func genericos_fuera(datos: Dictionary, cfg: Dictionary, anio: int, anios
 	return out
 
 
-static func cartas_fuera(datos: Dictionary, cfg: Dictionary, anio: int, eventos_fuera: Array, pozos_propias: Array = []) -> Array:
+static func cartas_fuera(datos: Dictionary, cfg: Dictionary, anio: int, eventos_fuera: Array, pozos_propias: Array = [], sin_congreso := false) -> Array:
 	## Ids de las cartas del juego que no entran en un gobierno que empieza en `anio`, en el orden del catálogo: las de «desde» posterior
 	## (indice.json › escenario.cartas, copia de tools/epocas_cartas.json) y las que se desbloquean con un evento que la partida no tiene
 	## (los de `eventos_fuera` y los de fecha real de hoy, que quita `quitar_eventos_reales`), salvo las que vuelven por el piso del mazo
 	## (EscenarioCartas.reservar: las de uso libre más antiguas que hagan falta). Las que no tienen año son atemporales y se quedan.
+	## `sin_congreso`: también las que suponen un Congreso en funciones (indice.json › escenario.cartas.con_congreso), que el piso no devuelve.
 	var desde: Dictionary = (cfg.get("cartas", {}) as Dictionary).get("desde", {})
+	var fijas := {}
+	if sin_congreso:
+		for id in (cfg.get("cartas", {}) as Dictionary).get("con_congreso", []):
+			fijas[String(id)] = true
 	var sin_evento := {}
 	for id in eventos_fuera:
 		sin_evento[String(id)] = true
@@ -201,9 +206,9 @@ static func cartas_fuera(datos: Dictionary, cfg: Dictionary, anio: int, eventos_
 	for c in datos.get("cartas", []):
 		var id := String(c["id"])
 		var ev: Variant = (c["disponibilidad"] as Dictionary).get("evento") if c.get("disponibilidad") is Dictionary else null
-		if (desde.has(id) and int(desde[id]) > anio) or (ev != null and sin_evento.has(String(ev))):
+		if (desde.has(id) and int(desde[id]) > anio) or (ev != null and sin_evento.has(String(ev))) or fijas.has(id):
 			out.append(id)
-	return EscenarioCartas.reservar(datos, out, desde, pozos_propias)  # las cartas propias de la época cuentan para el piso (ronda 2)
+	return EscenarioCartas.reservar(datos, out, desde, pozos_propias, fijas)  # las cartas propias de la época cuentan para el piso (ronda 2)
 
 
 static func anios_mandato(g: Dictionary) -> int:

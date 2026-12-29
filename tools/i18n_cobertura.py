@@ -74,7 +74,7 @@ FUENTES = {
                             "economia.indicadores.*.sectores.titulo", "economia.indicadores.*.sectores.texto_fuente", "economia.indicadores.*.sectores.partes.*.nombre", "economia.comunicados.*.*",
                             "economia.informe_real.escenarios.*.nombre", "economia.informe_real.escenarios.*.texto", "economia.informe_real.riesgos.textos.*", "economia.informe_real.resumen.*.titulo", "economia.informe_real.resumen.fiscal.texto",
                             "economia.informe_real.resumen.temas.*.titulo", "economia.informe_real.resumen.temas.*.textos.*", "economia.informe_real.resumen.politica.*.*",
-                            "sucesion.textos.*", "veto.mociones.*.titulo", "veto.mociones.*.detalle", "veto.mociones.*.parcial.texto", "veto.mociones.*.aditivo.texto", "veto.mociones.*.diferido.texto",
+                            "sucesion.textos.*", "veto.mociones.*.titulo", "veto.mociones.*.detalle", "veto.mociones.*.parcial.texto", "veto.mociones.*.aditivo.texto", "veto.mociones.*.diferido.texto", "veto.mociones.*.variantes.*.titulo", "veto.mociones.*.variantes.*.detalle", "veto.mociones.*.variantes.*.parcial", "veto.mociones.*.variantes.*.aditivo",
                             "plebiscito.tipos.*.titulo", "plebiscito.acciones.*.titulo", "plebiscito.acciones.*.detalle", "plebiscito.texto_motivo", "medios_accion.*.texto_motivo", "medios_accion.filtracion.texto_revelado", "medios_accion.avisaje.escrutinio.texto_motivo",
                             "bancadas.texto_motivo", "redes.plantillas.*.texto", "bancadas.ofertas.*.titulo", "bancadas.ofertas.*.detalle",
                             "tabla_congreso.comisiones.*.nombre", "expresidente.destinos.*.nombre", "expresidente.destinos.*.texto", "expresidente.titulos.*", "expresidente.lineas.*", "expresidente.noticias.*.*", "tabla_congreso.texto_archivo", "foco_semana.texto_motivo", "agenda.urgencias.*.nombre",
@@ -140,7 +140,7 @@ FUENTES = {
     "voces_escritas.json": ("", "", ["nucleos.*.*.*.*", "tuteo.*.*.*", "contexto.*.*.*", "oficios.*.*", "humor.*.*", "estilo_animo.*.*.*", "respuestas.*.*.*", "generador.familias.*.aperturas.*", "generador.familias.*.cierres.*", "generador.temas_ministerio.*.*", "generador.casa_ministerio.*", "generador.temas_grupo.*.*", "generador.casa_grupo.*", "generador.vocativo.*", "generador.origen.*", "generador.origenes.*.1", "perfiles.*.temas.*", "perfiles.*.casa", "perfiles.*.aperturas.*", "perfiles.*.cierres.*", "perfiles.*.resumen"]),
     "instituciones.json": ("", "id", ["nombre", "cabeza", "como_se_nombra", "capitulo", "ley", "funciones.*"]),
     "figuras_entorno.json": ("personajes", "id", ["rol", "rasgo", "bio", "lineas.*.*"]),
-    "regiones_voz.json": ("", "", ["textos.temperamentos.*", "textos.cargo_gobernador", "textos.cargo_gobernadora", "textos.cargo_alcalde", "textos.cargo_alcaldesa", "textos.pedido.*", "textos.pedido.opciones.*", "textos.protesta_gob.*", "textos.protesta_gob.opciones.*", "textos.protesta_alc.*", "textos.protesta_alc.opciones.*", "textos.apoyo.*", "textos.crisis.*.titulo", "textos.crisis.*.descripcion", "textos.crisis.*.opciones.*", "textos.nota_ui", "lineas.*.*.*", "regiones.*.obras.*", "regiones.*.identidad", "alcaldes.*.obra"]),
+    "regiones_voz.json": ("", "", ["textos.temperamentos.*", "textos.cargo_gobernador", "textos.cargo_gobernadora", "textos.cargo_antes.*.gobernador", "textos.cargo_antes.*.gobernadora", "textos.cargo_alcalde", "textos.cargo_alcaldesa", "textos.pedido.*", "textos.pedido.opciones.*", "textos.protesta_gob.*", "textos.protesta_gob.opciones.*", "textos.protesta_alc.*", "textos.protesta_alc.opciones.*", "textos.apoyo.*", "textos.crisis.*.titulo", "textos.crisis.*.descripcion", "textos.crisis.*.opciones.*", "textos.nota_ui", "lineas.*.*.*", "regiones.*.obras.*", "regiones.*.identidad", "alcaldes.*.obra"]),
     # §R10: sabor de las cartas de proyectos reales, fichas de países y acuerdos, encuestadoras, y el mundo en inglés.
     "sabores_reales.json": ("", "", ["temas.*.lineas.*", "categorias.*.*", "tipos.*.*", "estado.*.*", "sectores.*.*", "modos.*.*", "etapas.*"]),
     "textos_mundo.json": ("", "", ["**"]),
@@ -199,7 +199,8 @@ def textos_ui(carpeta: str = "game") -> dict[str, list[str]]:
 
 
 def leer_po(ruta: pathlib.Path = PO) -> tuple[dict[str, str], list[str]]:
-    ## msgid -> msgstr del catálogo; también la lista de msgid repetidos.
+    ## msgid -> msgstr del catálogo; también la lista de msgid repetidos. Una entrada con msgctxt (el mismo español con
+    ## otro sentido, p. ej. «Presidencia de la República» bajo la firma) queda como «contexto\x04msgid», como en gettext.
     pares: dict[str, str] = {}
     repetidos: list[str] = []
     if not ruta.exists():
@@ -210,15 +211,19 @@ def leer_po(ruta: pathlib.Path = PO) -> tuple[dict[str, str], list[str]]:
         if campo:
             actual[campo] = buf
 
+    def guardar() -> None:
+        if actual.get("msgid"):
+            clave = (actual["msgctxt"] + "\x04" if actual.get("msgctxt") else "") + actual["msgid"]
+            if clave in pares:
+                repetidos.append(clave)
+            pares[clave] = actual.get("msgstr", "")
+
     for linea in ruta.read_text(encoding="utf-8").splitlines() + [""]:
         s = linea.strip()
-        if s.startswith(("msgid ", "msgstr ")):
+        if s.startswith(("msgctxt ", "msgid ", "msgstr ")):
             cerrar()
-            if s.startswith("msgid ") and "msgid" in actual:
-                if actual["msgid"]:
-                    if actual["msgid"] in pares:
-                        repetidos.append(actual["msgid"])
-                    pares[actual["msgid"]] = actual.get("msgstr", "")
+            if s.startswith(("msgctxt ", "msgid ")) and "msgid" in actual:
+                guardar()
                 actual = {}
             campo, buf = s.split(" ", 1)[0], desescapar(s.split(" ", 1)[1][1:-1])
         elif s.startswith('"') and campo:
@@ -226,10 +231,7 @@ def leer_po(ruta: pathlib.Path = PO) -> tuple[dict[str, str], list[str]]:
         elif not s:
             cerrar()
             campo = None
-            if actual.get("msgid"):
-                if actual["msgid"] in pares:
-                    repetidos.append(actual["msgid"])
-                pares[actual["msgid"]] = actual.get("msgstr", "")
+            guardar()
             actual = {}
     return pares, repetidos
 

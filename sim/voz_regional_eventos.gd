@@ -48,7 +48,7 @@ func ficha(id: String) -> Dictionary:
 	var rol := ""
 	var lug := ""
 	if k[0] == "g":
-		rol = contraer(String(tx["cargo_gobernadora" if fem else "cargo_gobernador"]).replace("{region}", String(v.datos["regiones"][v.ids[k[1]]]["cargo_de"])))
+		rol = contraer(CargoRegional.gobernador(tx, fem, CargoRegional.fecha(_ref.get_ref() as MotorTurno)).replace("{region}", String(v.datos["regiones"][v.ids[k[1]]]["cargo_de"])))
 		lug = lugar(k[1])
 	else:
 		var ag := (_ref.get_ref() as MotorTurno).mod.agendas.personaje(id)
@@ -442,7 +442,7 @@ func vista(region: String) -> Dictionary:
 	var decl: Array = []
 	for d in (s.get("decl", []) as Array)[i] if not s.is_empty() else []:
 		var fi := ficha(String(d[1]))
-		decl.append({"semana": int(d[0]), "quien": String(fi.get("nombre", "")), "situacion": String(d[2]),
+		decl.append({"semana": int(d[0]), "id": String(d[1]), "quien": String(fi.get("nombre", "")), "situacion": String(d[2]),
 			"texto": linea(String(d[1]), String(d[2]), "decl:%d" % int(d[0]))})
 	var coop := float(s.get("coop", {}).get(region, 0.0)) if not s.is_empty() else 0.0
 	return {"lugar": lugar(i), "gobernador": auts[0], "alcaldes": auts.slice(1), "declaraciones": decl, "cooperacion": coop,
