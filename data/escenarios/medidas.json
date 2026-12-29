@@ -1,38 +1,38 @@
 {
   "escenarios": {
     "chile_2025": {
-      "aprobacion": 60.0,
-      "leyes_pct": 81.0,
+      "aprobacion": 68.0,
+      "leyes_pct": 80.0,
       "nivel": "facil"
     },
     "coalicion_siete": {
-      "aprobacion": 60.0,
-      "leyes_pct": 74.0,
+      "aprobacion": 56.0,
+      "leyes_pct": 79.0,
       "nivel": "facil"
     },
     "congreso_fragmentado": {
-      "aprobacion": 36.0,
-      "leyes_pct": 41.0,
+      "aprobacion": 43.0,
+      "leyes_pct": 45.0,
       "nivel": "normal"
     },
     "dos_bloques": {
-      "aprobacion": 66.0,
-      "leyes_pct": 95.0,
+      "aprobacion": 61.0,
+      "leyes_pct": 94.0,
       "nivel": "facil"
     },
     "presidente_sin_mayoria": {
-      "aprobacion": 52.0,
-      "leyes_pct": 68.0,
+      "aprobacion": 57.0,
+      "leyes_pct": 72.0,
       "nivel": "facil"
     },
     "regiones_primero": {
-      "aprobacion": 64.0,
-      "leyes_pct": 84.0,
+      "aprobacion": 57.0,
+      "leyes_pct": 77.0,
       "nivel": "facil"
     },
     "sin_el_centro": {
       "aprobacion": 54.0,
-      "leyes_pct": 69.0,
+      "leyes_pct": 71.0,
       "nivel": "facil"
     }
   },
@@ -62,7 +62,7 @@
       "nivel": "facil"
     },
     "gob_allende_1970": {
-      "aprobacion": 38,
+      "aprobacion": 48,
       "nivel": "normal"
     },
     "gob_ambrosio_ohiggins_1788": {
@@ -70,11 +70,11 @@
       "nivel": "normal"
     },
     "gob_apertura_1985": {
-      "aprobacion": 49,
+      "aprobacion": 43,
       "nivel": "normal"
     },
     "gob_aylwin_1990": {
-      "aprobacion": 64,
+      "aprobacion": 71,
       "nivel": "facil"
     },
     "gob_baides_1639": {
@@ -114,7 +114,7 @@
       "nivel": "facil"
     },
     "gob_crisis_1981": {
-      "aprobacion": 46,
+      "aprobacion": 41,
       "nivel": "normal"
     },
     "gob_davila_1932": {
@@ -206,8 +206,8 @@
       "nivel": "normal"
     },
     "gob_junta_1973": {
-      "aprobacion": 56,
-      "nivel": "facil"
+      "aprobacion": 45,
+      "nivel": "normal"
     },
     "gob_junta_altamirano_1924": {
       "aprobacion": 55,
@@ -282,7 +282,7 @@
       "nivel": "facil"
     },
     "gob_presidencia_1994": {
-      "aprobacion": 62,
+      "aprobacion": 58,
       "nivel": "facil"
     },
     "gob_presidencia_2000": {
@@ -290,27 +290,27 @@
       "nivel": "facil"
     },
     "gob_presidencia_2006": {
-      "aprobacion": 66,
-      "nivel": "facil"
-    },
-    "gob_presidencia_2010": {
-      "aprobacion": 67,
-      "nivel": "facil"
-    },
-    "gob_presidencia_2014": {
       "aprobacion": 69,
       "nivel": "facil"
     },
-    "gob_presidencia_2018": {
-      "aprobacion": 67,
+    "gob_presidencia_2010": {
+      "aprobacion": 72,
       "nivel": "facil"
     },
-    "gob_presidencia_2022": {
+    "gob_presidencia_2014": {
       "aprobacion": 59,
       "nivel": "facil"
     },
+    "gob_presidencia_2018": {
+      "aprobacion": 66,
+      "nivel": "facil"
+    },
+    "gob_presidencia_2022": {
+      "aprobacion": 58,
+      "nivel": "facil"
+    },
     "gob_presidencia_2026": {
-      "aprobacion": 55,
+      "aprobacion": 59,
       "nivel": "facil"
     },
     "gob_prieto_1831": {
@@ -322,8 +322,8 @@
       "nivel": "facil"
     },
     "gob_reformas_1975": {
-      "aprobacion": 54,
-      "nivel": "facil"
+      "aprobacion": 47,
+      "nivel": "normal"
     },
     "gob_republica_socialista_1932": {
       "aprobacion": 54,

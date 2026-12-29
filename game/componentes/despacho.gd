@@ -60,6 +60,10 @@ static func areas(motor: MotorTurno) -> Array[Dictionary]:
 			"estado": Idioma.t("Puedes delegar %d de %d cartas esta semana.") % [maxi(0, max_d - e.delegadas_turno), max_d]})
 	if SalaCrisisUI.pendiente(motor):  # crisis mayor abierta esta semana: la sala va primero
 		out.insert(0, {"id": "crisis", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Sala de crisis"), "estado": Idioma.t("Hay decisiones pendientes: si no decides esta semana, se resuelven solas.")})
+	if gob and PanelImprevisto.titulo(motor) != "":  # la obra de una de tus líneas, detenida (27-dic-2026)
+		out.insert(0, {"id": "imprevisto", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Imprevisto en la obra"), "estado": "%s. %s" % [PanelImprevisto.titulo(motor), PanelImprevisto.plazo(motor)]})
+	if gob and PanelDiaRed.titulo(motor) != "":  # un día difícil en una de tus líneas (27-dic-2026)
+		out.insert(0, {"id": "dia_red", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Día difícil en tu red"), "estado": Idioma.t("%s. Si no respondes esta semana, sale mal solo.") % PanelDiaRed.titulo(motor)})
 	if CadenaDebateUI.visible(motor):
 		out.append({"id": "cadena", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Cadena, prensa y debates"), "estado": CadenaDebateUI.estado_corto(motor)})
 	if motor.mod.nemesis.visible():  # rival con nombre (r13): su fuerza de un vistazo
@@ -70,7 +74,7 @@ static func areas(motor: MotorTurno) -> Array[Dictionary]:
 		out.append({"id": "facciones", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Facciones de tu partido"), "estado": PanelFacciones.estado_corto(motor)})
 	if gob and PanelIndulto.visible_en(motor):  # carpetas de indulto (§IN)
 		out.append({"id": "indultos", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Carpeta de Justicia"), "estado": PanelIndulto.estado_corto(motor)})
-	if gob and motor.estado.lineas_jugador.any(func(l: Dictionary) -> bool: return motor.mod.metro.funciona(String(l["id"]))):  # tus líneas con pasajeros (26-dic-2026)
+	if gob and not motor.estado.lineas_jugador.is_empty():  # tus líneas: pasajeros, y las estaciones de las que siguen en obras (27-dic-2026)
 		out.append({"id": "metro", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Tu red de transporte"), "estado": PanelLinea.estado_corto(motor)})
 	if gob and PanelCiudadanos.visible_en(motor):  # cartas de los vecinos (§VC)
 		out.append({"id": "ciudadanos", "rol": "vocera", "categoria": "", "titulo": Idioma.t("Cartas a La Moneda"), "estado": PanelCiudadanos.estado_corto(motor)})
@@ -182,6 +186,10 @@ static func frases(motor: MotorTurno, id: String) -> Array[String]:
 			out.append(PanelFoco.estado_corto(motor))
 		"indultos":
 			out.append(PanelIndulto.estado_corto(motor) + Idioma.t(" Léala con calma: ahí no hay una respuesta correcta."))
+		"imprevisto":
+			out.append(PanelImprevisto.titulo(motor) + Idioma.t(". Puedes pagar por apurarla, esperar o arriesgarte."))
+		"dia_red":
+			out.append(PanelDiaRed.titulo(motor) + Idioma.t(". Mira cuántos vehículos de reserva quedan antes de elegir."))
 		"metro":
 			out.append(PanelLinea.estado_corto(motor) + Idioma.t(" Puede pasar más seguido, abrir de noche o pedir más trenes."))
 		"ciudadanos":
@@ -280,8 +288,12 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 				d._capa.add_child(PanelTabla.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t)))}]
 		"indultos":
 			return [{"texto": Idioma.t("Abrir la carpeta"), "detalle": Idioma.t("El caso, sus límites legales y tus opciones."), "accion": func() -> void: PanelIndulto.abrir(d)}]
+		"imprevisto":
+			return [{"texto": Idioma.t("Responder"), "detalle": Idioma.t("Qué apareció, tres salidas y cuánto detiene la obra cada una."), "accion": func() -> void: PanelImprevisto.abrir(d)}]
+		"dia_red":
+			return [{"texto": Idioma.t("Responder"), "detalle": Idioma.t("Qué pasó, tres salidas y lo que cuesta cada una."), "accion": func() -> void: PanelDiaRed.abrir(d)}]
 		"metro":
-			return [{"texto": Idioma.t("Ver tu red"), "detalle": Idioma.t("Pasajeros, frecuencia, horario y trenes de cada línea."), "accion": func() -> void: d._capa.add_child(PantallaRed.crear(motor))}]
+			return [{"texto": Idioma.t("Ver tu red"), "detalle": Idioma.t("Pasajeros, frecuencia, trenes y cómo son las estaciones de cada línea."), "accion": func() -> void: d._capa.add_child(PantallaRed.crear(motor))}]
 		"ciudadanos":
 			return [{"texto": Idioma.t("Leer las cartas"), "detalle": Idioma.t("Lo que exigen, lo que preguntan y lo que prometiste."), "accion": func() -> void: PanelCiudadanos.abrir(d)}]
 		"foco":

@@ -227,6 +227,16 @@ static func _lista(lineas: Array, motor: MotorTurno = null, abrir := Callable())
 			ver.pressed.connect(func() -> void: abrir.call(ln))
 			fila.add_child(ver)
 			hay = true
+		elif motor != null and abrir.is_valid() and motor.estado.etapa == "gobierno":  # todavía en obras: cómo van a ser sus estaciones
+			var ident := PanelEstaciones.resumen(motor, ln)
+			if ident != "":
+				t.add_child(Tema.etiqueta(ident, 11, Tema.TINTA, false, 600))
+			var est := boton_borde("Estaciones")
+			est.name = "Estaciones" + id
+			est.accessibility_name = Idioma.t("Estaciones de %s") % RedCrecimiento.nombre(ln)
+			est.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			est.pressed.connect(func() -> void: abrir.call(ln))
+			fila.add_child(est)
 	if hay:
 		v.add_child(_leyenda())
 		v.move_child(v.get_child(-1), 0)
@@ -351,7 +361,8 @@ static func crear(motor: MotorTurno) -> Control:
 	var refrescar := [Callable()]
 	var aviso := Toast.new()
 	var abrir := func(ln: Dictionary) -> void:
-		capa.add_child(PanelLinea.crear(motor, ln, aviso.mostrar, func() -> void: refrescar[0].call()))
+		var cambio := func() -> void: refrescar[0].call()
+		capa.add_child(PanelLinea.crear(motor, ln, aviso.mostrar, cambio) if motor.mod.metro.funciona(String(ln["id"])) else PanelEstaciones.crear(motor, ln, aviso.mostrar, cambio))
 		aviso.move_to_front()  # lo que confirma se ve sobre la ficha
 	var sc: Container = VBoxContainer.new()  # la lista: en escritorio se desplaza ella; en el teléfono, toda la pantalla
 	if horizontal:

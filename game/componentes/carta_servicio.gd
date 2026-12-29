@@ -34,6 +34,8 @@ static func crear(id: String, nombre: String, p_dibujo: Callable, con_pasos: boo
 		c._boton.add_theme_stylebox_override(e, StyleBoxEmpty.new())
 	c._boton.add_theme_stylebox_override("focus", Tema.foco())
 	c._boton.pressed.connect(func() -> void: c.tocada.emit())
+	c.mouse_filter = Control.MOUSE_FILTER_PASS  # deslizar el dedo sobre la carta mueve la hoja
+	c._boton.mouse_filter = Control.MOUSE_FILTER_PASS
 	c.add_child(c._boton)
 	var v := VBoxContainer.new()
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE

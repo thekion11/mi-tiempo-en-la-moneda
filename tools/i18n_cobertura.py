@@ -155,6 +155,9 @@ FUENTES = {
     "oposicion_gobierno.json": ("", "", ["acciones.*.nombre", "acciones.*.titulo.*", "acciones.*.descripcion.*", "acciones.*.linea.*", "acciones.*.opciones.*.texto", "resultados.*.titulo", "resultados.*.descripcion", "motivos.*.texto", "areas.*", "carteras.*", "niveles.*.nombre", "replicas.*.*"]),
     "indultos.json": ("", "", ["casos.*.titulo", "casos.*.lugar", "casos.*.ficha.quien", "casos.*.ficha.delito", "casos.*.ficha.pena", "casos.*.ficha.cumplido", "casos.*.ficha.regla", "casos.*.gancho", "casos.*.paginas.*", "casos.*.duda", "casos.*.opciones.*.texto", "casos.*.opciones.*.ahora", "casos.*.opciones.*.despues", "segundas.*.titulo", "segundas.*.gancho", "segundas.*.opciones.*.texto", "segundas.*.opciones.*.despues"]),
     "red_metro.json": ("", "", ["reglas.texto_motivo"]),
+    "estaciones_identidad.json": ("", "", ["reglas.texto_motivo", "partes.*.nombre", "partes.*.opciones.*.nombre", "partes.*.opciones.*.detalle", "partes.*.opciones.*.nombre_calle", "partes.*.opciones.*.detalle_calle"]),
+    "imprevistos_obra.json": ("", "", ["reglas.texto_motivo", "reglas.texto_marca", "reglas.sin_respuesta", "casos.*.titulo", "casos.*.texto", "casos.*.opciones.*.texto", "casos.*.opciones.*.bien", "casos.*.opciones.*.mal", "casos.*.opciones.*.marca"]),
+    "dias_red.json": ("", "", ["reglas.texto_motivo", "reglas.sin_respuesta.mal", "dias.*.titulo", "dias.*.texto", "dias.*.opciones.*.texto", "dias.*.opciones.*.bien", "dias.*.opciones.*.mal"]),
     "voz_ciudadana.json": ("", "", [f"{g}.*.{c}" for g in ("concretas", "nombres", "ambiguas") for c in ("firma", "texto", "cumplido", "lugar", "fondo", "opciones.*.texto", "opciones.*.propone", "opciones.*.remate")] + ["contingencias.*.titulo", "contingencias.*.pregunta", "contingencias.*.posturas.*.texto"]),
     "campana_mazo.json": ("eventos", "id", ["titulo", "descripcion", "opciones.*.texto"]),
     # §R15: versiones alternativas de los eventos fijos de la campaña
