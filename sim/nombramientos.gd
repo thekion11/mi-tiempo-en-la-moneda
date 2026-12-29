@@ -380,7 +380,7 @@ func cara(institucion: String) -> Dictionary:
 	var js: Dictionary = _m.estado.extra.get("jefes", _NADA)
 	for c in _m.catalogo_leyes["instituciones"]["jefaturas"]["cargos"]:
 		var cid := String(c["id"])
-		if String(c["institucion"]) == institucion and js.has(cid) and not bool(c.get("quina", false)):
+		if String(c["institucion"]) == institucion and js.has(cid) and not (bool(c.get("quina", false)) and activo()):  # sin quina, el Fiscal va por perfil
 			var ns: Array = cfg().get("nombres_perfil", _VACIA)
 			if ns.is_empty():
 				return {}

@@ -2206,6 +2206,12 @@
     "encargos_ministros.estilos.tecnico.texto": "Technocrat: measures everything and makes fewer mistakes.",
     "encargos_ministros.estilos.politico.texto": "Politician: picks up support along the way.",
     "encargos_ministros.estilos.negociador.texto": "Negotiator: lines the coalition up behind the errand.",
-    "encargos_ministros.estilos.comunicador.texto": "Communicator: tells the story well and it shows."
+    "encargos_ministros.estilos.comunicador.texto": "Communicator: tells the story well and it shows.",
+    "autoridades_estado.voz_nombrado.frases.consenso": "I was elected with votes from every side. I owe this post to no one.",
+    "autoridades_estado.voz_nombrado.frases.carrera": "I have worked in this institution for years. I go by the rules, not the headlines.",
+    "autoridades_estado.voz_nombrado.frases.afin": "I know who nominated me. I will still do my job.",
+    "autoridades_estado.voz_nombrado.reaccion.apoyo": "Noted. That is how you work with the institutions.",
+    "autoridades_estado.voz_nombrado.reaccion.negociacion": "We will review it carefully, as we should.",
+    "autoridades_estado.voz_nombrado.reaccion.critica": "It is on the record. This institution will keep doing its job."
   }
 }

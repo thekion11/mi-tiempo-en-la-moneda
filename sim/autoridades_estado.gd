@@ -39,6 +39,42 @@ func jefe_de(institucion: String) -> Dictionary:
 	return {}
 
 
+func vestir(r: Dictionary) -> void:
+	## Evento de agenda ya armado (AgendasElenco.disparar): si nombraste a otra persona al frente de la institución del jefe
+	## (autoridades_estado › voz_nombrado), lo firma ella: cara, nombre y cargo en `personaje`, título, descripción y su frase en `linea`.
+	var t := _titular(r["personaje"])
+	if t.is_empty():
+		return
+	var pj: Dictionary = r["personaje"]
+	r["titulo"] = String(r["titulo"]).replace(AgendasElenco.nombre_corto(String(pj["nombre"])), AgendasElenco.nombre_corto(String(t["nombre"])))
+	r["descripcion"] = String(t["rol"]) + String(r["descripcion"]).trim_prefix(String(pj["rol"]))
+	r["personaje"] = t
+	r["linea"] = String(t["frase"])
+
+
+func vestir_reaccion(re: Dictionary, sit: String) -> void:
+	## La reacción tras tu respuesta (AgendasElenco.reaccion) también la dice quien nombraste, con la línea de voz_nombrado › reaccion.
+	var t := _titular({"id": re["personaje"]})
+	if not t.is_empty():
+		re.merge({"quien": t["nombre"], "cargo": t["rol"], "retrato": t["retrato"], "personaje": t["id"],
+			"texto": String(cfg()["voz_nombrado"]["reaccion"].get(sit, ""))}, true)
+
+
+func _titular(pj: Dictionary) -> Dictionary:
+	## Ficha {id, nombre, rol, grupo, retrato, frase} de quien nombraste al frente de la institución del jefe `pj`; {} si sigue el del elenco.
+	var v: Dictionary = cfg().get("voz_nombrado", _NADA)
+	var _m: MotorTurno = _ref.get_ref()
+	var inst := String(_m.mod.agendas.personaje(String(pj["id"])).get("institucion", ""))
+	if v.is_empty() or not (v["instituciones"] as Array).has(inst):
+		return _NADA
+	var cr := _m.mod.nom.cara(inst)
+	if cr.is_empty():
+		return _NADA
+	var frase := String(_m.mod.nom.candidato(String(cr["id"])).get("frase", ""))  # la quina trae la suya; los de perfil, la de su perfil
+	return {"id": String(cr["id"]), "nombre": String(cr["nombre"]), "rol": String(cr["cargo"]), "grupo": "instituciones",
+		"retrato": cr["retrato"], "frase": frase if frase != "" else String(v["frases"].get(String(cr["perfil"]), ""))}
+
+
 func amanecer() -> void:
 	## Cada `cada_semanas` de gobierno, desde `semana_minima`: lee el registro nuevo y empuja las agendas de las reglas que se cumplen.
 	var _m: MotorTurno = _ref.get_ref()
