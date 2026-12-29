@@ -26,7 +26,7 @@ static func registrar(m: MotorTurno) -> void:
 		if e.ciclo > 1:
 			base += m.mandato.efecto_rival_voto()
 			rival = snappedf(e.ind("rival"), 0.1)
-		umbral = snappedf(float(h["umbral_victoria_presidencial"]) + float(m.mandato.nivel()["umbral_delta"]), 0.1)
+		umbral = snappedf(UmbralEleccion.de_ronda(m), 0.1)  # el de la vuelta que viene
 	else:
 		rival = snappedf(e.ind("rival"), 0.1)
 	var u := float(Huella.fnv32("%d:%d:%s" % [e.semilla, semana, e.etapa]) % 10001) / 10000.0 * 2.0 - 1.0
