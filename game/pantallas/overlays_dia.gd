@@ -50,6 +50,7 @@ static func _pagina_votacion(col: VBoxContainer, camara: String, voto: Dictionar
 	h.oficialismo = mini(oficialismo, total)  # §FB #65: anillo dorado en los asientos del gobierno (propios + aliados)
 	col.add_child(h)
 	var dur := h.animar_votacion(minimo, favor)  # los votos caen; ajustada = más lenta
+	VotacionJunta.callar(h, dur)
 	var leyenda := HBoxContainer.new()
 	leyenda.alignment = BoxContainer.ALIGNMENT_CENTER
 	leyenda.add_theme_constant_override("separation", 12)

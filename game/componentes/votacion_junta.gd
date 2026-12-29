@@ -66,7 +66,7 @@ static func _camara(lado: VBoxContainer, camara: String, voto: Dictionary, nombr
 	var cuenta := OverlaysDia._centrada("%s\n%s" % [votos, margen], 11, Tema.TEXTO_SUAVE if favor >= minimo else Tema.mal())
 	lado.add_child(cuenta)
 	_despues(cuenta, fin)  # nunca contradice la cifra que va contando
-	_callar(h, fin)
+	callar(h, fin)
 	var sello := SelloVoto.crear(favor >= minimo, fin + 0.05, LETRA_SELLO)
 	lado.add_child(sello)
 	var golpe := fin + 0.05 + SelloVoto.GOLPE if fin > 0.0 else 0.0
@@ -100,7 +100,6 @@ static func _despues(c: Control, demora: float) -> void:
 	if demora <= 0.0 or not Movimiento.activo():
 		return
 	Movimiento.aparecer(c, demora, 0.25)
-	c.accessibility_name = Idioma.t("Votación en curso")
 	var ocultos: Array[Control] = []
 	for x: Control in [c] + c.find_children("*", "Control", true, false):
 		if x is Label:
@@ -109,13 +108,12 @@ static func _despues(c: Control, demora: float) -> void:
 	for l: Label in ocultos:
 		l.accessibility_name = Idioma.t("Votación en curso")
 	c.create_tween().tween_callback(func() -> void:
-		c.accessibility_name = ""
 		for k in ocultos.size():
 			if is_instance_valid(ocultos[k]):
 				ocultos[k].accessibility_name = textos[k]).set_delay(demora)
 
 
-static func _callar(h: Hemiciclo, demora: float) -> void:
+static func callar(h: Hemiciclo, demora: float) -> void:
 	## El nombre del hemiciclo trae los votos: el lector de pantalla los dice al terminar la cuenta, no antes.
 	if demora <= 0.0:
 		return
@@ -132,12 +130,13 @@ static func cambiar(al_cambiar: Callable) -> Button:
 		Ajustes.poner("votos_juntos", not Ajustes.votos_juntos)
 		Ajustes.guardar()
 		var con_foco := b.has_focus()
+		var a_la_vista := b.has_focus(true)  # con ratón o toque, el foco nuevo tampoco se marca
 		var padre := b.get_viewport()
 		al_cambiar.call()
 		if con_foco:  # con teclado, el foco pasa al botón que lo reemplaza
 			for x: Node in padre.find_children("CambiarVotacion*", "Button", true, false):
 				if not x.is_queued_for_deletion() and x != b:
-					(x as Button).grab_focus())
+					(x as Button).grab_focus(not a_la_vista))
 	return b
 
 

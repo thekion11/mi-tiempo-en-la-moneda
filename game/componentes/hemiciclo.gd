@@ -36,7 +36,7 @@ func configurar_votos(p_total: int, favor: int, abst: int, contra: int, mostrar_
 	bloques = [[favor, Tema.bien()], [abst, Color("#9AA9C0")], [contra, Tema.mal()]]
 	numero = favor if mostrar_numero else -1
 	texto_central = tr("votos a favor")
-	accessibility_name = tr("Votación: %d a favor, %d abstenciones y %d en contra, de %d") % [favor, abst, contra, p_total]  # §R11: el lector de pantalla
+	accessibility_name = tr("Votación: %d a favor, %d abstenciones y %d en contra, de %d" if abst != 1 else "Votación: %d a favor, %d abstención y %d en contra, de %d") % [favor, abst, contra, p_total]  # §R11: el lector de pantalla
 	_sucio = true
 	queue_redraw()
 

@@ -103,6 +103,9 @@ func _correr() -> void:
 	_check(pie != null and pie.modulate.a < 0.05, "el resultado no se adelanta a los votos")
 	for x: Control in h:
 		_check(not x.accessibility_name.contains("88") and not x.accessibility_name.contains("27"), "el lector de pantalla tampoco lo adelanta (%s)" % x.accessibility_name)
+	for l: Label in c.find_children("*", "Label", true, false):
+		if l.text == "APROBADA" or l.text.contains("a favor"):
+			_check(l.accessibility_name == "Votación en curso", "ni el sello ni la cuenta lo adelantan (%s)" % l.text)
 	c.queue_free()
 	c = _abrir({"camara": 60, "contra_camara": 83})
 	await _cuadros(4)
@@ -113,7 +116,9 @@ func _correr() -> void:
 	c = _abrir({"abst_camara": 1, "contra_camara": 66})
 	await create_timer(6.5).timeout  # el Senado va ajustado (27 de 26): su cuenta es la lenta
 	_check(_textos(c).contains("una abstención") and (c.find_child("Consecuencias", true, false) as Control).modulate.a > 0.5, "al final se ve todo, y una abstención va en singular")
-	_check((_hemis(c)[0] as Control).accessibility_name.contains("88"), "y el lector de pantalla ya lo dice")
+	_check((_hemis(c)[0] as Control).accessibility_name.contains("88 a favor, 1 abstención"), "y el lector de pantalla ya lo dice")
+	for l: Label in c.find_children("*", "Label", true, false):
+		_check(l.accessibility_name != "Votación en curso", "ninguna etiqueta queda «en curso» al terminar (%s)" % l.text)
 	c.queue_free()
 	await _cuadros(2)
 	# la portada del diario de una ley grande espera a los dos sellos
