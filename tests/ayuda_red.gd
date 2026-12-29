@@ -60,3 +60,23 @@ static func partida_con_linea(d: Dictionary, cada_semana: Callable, semanas_abie
 				return m
 		LiberarMotor.liberar(m)
 	return null
+
+
+static func fichas(c: CartaMano) -> Dictionary:
+	## Las fichas de una carta como se ven: texto -> 1 verde, -1 rojo, 0 neutro.
+	var res := {}
+	for f in c._fichas.get_children():
+		var tono: Color = ((f as PanelContainer).get_theme_stylebox("panel") as StyleBoxFlat).bg_color
+		res[(f.get_child(0) as Label).text] = 1 if tono.is_equal_approx(Tema.bien_tinta()) else (-1 if tono.is_equal_approx(Tema.mal_tinta()) else 0)
+	return res
+
+
+static func ficha_caja_mal(c: CartaMano, p: Dictionary, tienes: float) -> String:
+	## "" si la carta dice bien lo que cuesta `p`; si no, qué dice.
+	var f := fichas(c)
+	var cuesta := -float(p["caja"])
+	var de_caja := f.keys().filter(func(t: String) -> bool: return t.begins_with(Idioma.t("Caja −%s").get_slice("%s", 0)) or t.begins_with(Idioma.t("Falta caja: %s").get_slice("%s", 0)))
+	if cuesta <= 0.005:
+		return "" if de_caja.is_empty() else str(f)
+	var bien := [Idioma.t("Falta caja: %s") % Tema.dec(ceilf((cuesta - tienes) * 100.0) / 100.0, 2)] if cuesta > tienes else [Idioma.t("Caja −%s") % Tema.dec(cuesta, 1), Idioma.t("Caja −%s") % Tema.dec(cuesta, 2)]
+	return "" if de_caja.size() == 1 and de_caja[0] in bien and f[de_caja[0]] == -1 else str(f)

@@ -101,7 +101,7 @@ static func _como_va(padre: Control, motor: MotorTurno, ln: Dictionary, hoy: Dic
 	var s := motor.mod.metro.estado(String(ln["id"]))
 	var fila := HFlowContainer.new()
 	fila.add_theme_constant_override("h_separation", 20)
-	for par in [[Tema.miles(int(hoy["viajes"])), "viajes al día"], [Tema.pct_frac(float(hoy["ocupacion"])), "de ocupación en hora punta"], [vehiculos(motor, ln, int(hoy["trenes"])), Idioma.t("en servicio, de %d") % int(s["f"])]]:
+	for par in [[Tema.miles(int(hoy["viajes"])), "viajes al día"], [Tema.pct_frac(float(hoy["ocupacion"])), "de ocupación en hora punta"], [vehiculos(motor, ln, motor.mod.metro.corriendo(String(ln["id"]), int(s["i"]), float(s["p"]))), Idioma.t("en servicio · %d de reserva") % motor.mod.metro.reserva(String(ln["id"]))]]:
 		var c := FilasUI.col(-2)
 		c.add_child(Tema.etiqueta_corta(String(par[0]), 19, Tema.TINTA, true))
 		c.add_child(Tema.etiqueta_corta(String(par[1]), 11, Tema.GRIS_CLARO))
@@ -109,6 +109,14 @@ static func _como_va(padre: Control, motor: MotorTurno, ln: Dictionary, hoy: Dic
 	v.add_child(fila)
 	v.add_child(_barra(float(hoy["ocupacion"]), String(hoy["clave"])))
 	v.add_child(Tema.etiqueta(Idioma.t(String(NIVELES[hoy["clave"]])) + "." + (" " + efecto(motor, hoy) if motor.estado.etapa == "gobierno" else ""), 12, Tema.TINTA, false, 600))
+	var dias := motor.mod.dias_red.historia(String(ln["id"]))
+	var obra := motor.mod.imprevistos.de_linea(String(ln["id"]))
+	if int(obra["semanas"]) > 0:
+		v.add_child(Tema.etiqueta(Idioma.t("Su obra estuvo detenida %s por imprevistos.") % Tema.cuantos(int(obra["semanas"]), "semana", "semanas"), 11, Tema.GRIS_CLARO))
+	if int(dias["total"]) > 0:
+		v.add_child(Tema.etiqueta(Idioma.t("Días difíciles: %d. Salieron bien: %d.") % [int(dias["total"]), int(dias["bien"])], 11, Tema.GRIS_CLARO))
+	if motor.mod.metro.en_taller(String(ln["id"])) > 0:
+		v.add_child(Tema.etiqueta(Idioma.t("En revisión después de un día difícil: %s, por %s.") % [vehiculos(motor, ln, motor.mod.metro.en_taller(String(ln["id"]))), Tema.cuantos(int(s["t"][0]) - motor.eventos.semana_abs(), "semana", "semanas")], 11, Tema.GRIS_CLARO))
 	for x in s["ped"]:
 		if motor.estado.etapa != "gobierno":
 			v.add_child(Tema.etiqueta(Idioma.t("Quedaron en camino: %s. Llegan si vuelves a gobernar.") % vehiculos(motor, ln, int(x[1])), 11, Tema.GRIS_CLARO))
@@ -157,8 +165,29 @@ static func cargas(motor: MotorTurno, ln: Dictionary, prueba: Dictionary = {}) -
 	return res
 
 
+static func boton_estaciones(motor: MotorTurno, ln: Dictionary, avisar: Callable, al_cambiar: Callable) -> Button:
+	## Lleva a darles carácter a las estaciones de la línea; se abre sobre esta ficha.
+	var b := PantallaRed.boton_borde("Mural, comercio y acceso")
+	b.name = "Identidad"
+	b.pressed.connect(func() -> void:
+		var n: Node = b
+		while n.get_parent() != null and String(n.name) != "PanelLinea":
+			n = n.get_parent()
+		n.add_child(PanelEstaciones.crear(motor, ln, avisar, al_cambiar)))
+	return b
+
+
+static func marcas(motor: MotorTurno, ln: Dictionary) -> Dictionary:
+	## Lo que cada estación conservó de los imprevistos de su obra: {nombre: texto traducido}.
+	var res := {}
+	for x in motor.mod.imprevistos.de_linea(String(ln["id"]))["marcas"]:
+		res[RedCrecimiento.estacion(String((ln["nombres_estaciones"] as Array)[int(x["est"])]))] = Idioma.t(String(x["texto"]))
+	return res
+
+
 static func _por_estacion(padre: Control, motor: MotorTurno, ln: Dictionary) -> void:
 	var v := _tarjeta(padre, "Estación por estación")
+	var hay := marcas(motor, ln)
 	for c in cargas(motor, ln):
 		var g := FilasUI.col(2)
 		var f := HBoxContainer.new()
@@ -168,6 +197,8 @@ static func _por_estacion(padre: Control, motor: MotorTurno, ln: Dictionary) -> 
 		f.add_child(Tema.etiqueta_corta(Idioma.t("%s suben · %s") % [Tema.miles(int(c["v"])), Idioma.t(String(NIVELES[c["clave"]])).to_lower()], 11, Tema.GRIS_CLARO))
 		g.add_child(f)
 		g.add_child(_barra(float(c["oc"]), String(c["clave"])))
+		if hay.has(String(c["n"])):
+			g.add_child(Tema.etiqueta(String(hay[String(c["n"])]) + ".", 11, Tema.TINTA, false, 600))
 		v.add_child(g)
 	var hoy := motor.mod.metro.ahora(String(ln["id"]))
 	var fuera := motor.mod.metro.fuera_de_santiago(String(ln["id"]), int(hoy.get("viajes", 0)))
