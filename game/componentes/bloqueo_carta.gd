@@ -3,7 +3,8 @@ extends RefCounted
 ## Estado de disponibilidad de una carta: "" si está disponible o el motivo de bloqueo (gabinete, año, evento, fiscal_min, meta).
 
 const NOMBRES := {"politica": "Política", "educacion": "Educación", "energia": "Energía", "medioambiente": "Medio ambiente",
-	"descentralizacion": "Descentralización", "economia": "Economía", "comite": "Comité", "transportes": "Transportes"}
+	"descentralizacion": "Descentralización", "economia": "Economía", "comite": "Comité", "transportes": "Transportes",
+	"estado": "Estado", "oposicion": "Oposición"}
 
 
 static func nombre_cat(cat: String) -> String:

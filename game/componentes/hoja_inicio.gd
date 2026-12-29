@@ -80,8 +80,10 @@ static func _modos(c: VBoxContainer, capa: Control, esc: Dictionary, modos: Dict
 			(Idioma.t("Empiezas en la primera semana de su gobierno, en su partido (%s). Sus decisiones ahora son tuyas: puedes cambiar la historia.") if nom != ""
 			else Idioma.t("Empiezas en la primera semana de ese gobierno, en su partido (%s), con tu propio nombre: el juego solo nombra a personas fallecidas hace al menos 5 años.")) % AvisoTextos.sin_parentesis(Idioma.t(String(jc.get("partido_nombre", ""))))])
 	if not en.is_empty():
-		filas.append([EpocaModos.ENFRENTAR, Idioma.t("Enfrentar al presidente real"),
-			Idioma.t("Empiezas en la campaña y tu rival es %s (%s). Si ganas la elección, cambias la historia.") % [TextosEpoca.nombre(String(en.get("nombre", ""))), AvisoTextos.sin_parentesis(Idioma.t(String(en.get("partido_nombre", ""))))]])  # un nombre o «la candidatura que ganó la elección real»
+		var txt := Idioma.t("Empiezas en la campaña y tu rival es %s (%s). Si ganas la elección, cambias la historia.") % [TextosEpoca.nombre(String(en.get("nombre", ""))), AvisoTextos.sin_parentesis(Idioma.t(String(en.get("partido_nombre", ""))))]  # un nombre o «la candidatura que ganó la elección real»
+		if bool(en.get("congreso", false)):  # 1946, 1952, 1958 y 1970 (tools/epocas_elecciones.json): dicho con honestidad
+			txt += " " + Idioma.t("En la elección real nadie sacó mayoría absoluta y el Congreso Pleno eligió entre las dos primeras mayorías; aquí decide tu votación.")
+		filas.append([EpocaModos.ENFRENTAR, Idioma.t("Enfrentar al presidente real"), txt])
 	for f in filas:
 		var b := Tema.boton_secundario(String(f[1]), Tema.ORO, 52)
 		b.name = "Modo_" + String(f[0])

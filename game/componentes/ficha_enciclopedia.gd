@@ -221,7 +221,7 @@ static func _gobierno(col: VBoxContainer, p: Dictionary) -> void:
 		hechos.append("· " + _s(h))
 	_bloque(col, "Economía", hechos)
 	for ev: Dictionary in g.get("eventos", []):
-		_bloque(col, "%s · %s" % [_fecha(_s(ev.get("fecha"))), _s(ev.get("titulo"))], [_s(ev.get("lo_que_paso")) if _s(ev.get("lo_que_paso")) != "" else _s(ev.get("descripcion"))])
+		_bloque(col, "%s · %s" % [FechaHistorica.de_evento(ev), _s(ev.get("titulo"))], [_s(ev.get("lo_que_paso")) if _s(ev.get("lo_que_paso")) != "" else _s(ev.get("descripcion"))])
 	_fuentes_de(col, e, g.get("fuentes", []))
 
 
