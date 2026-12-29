@@ -80,7 +80,7 @@ FUENTES = {
                             "tabla_congreso.comisiones.*.nombre", "expresidente.destinos.*.nombre", "expresidente.destinos.*.texto", "expresidente.titulos.*", "expresidente.lineas.*", "expresidente.noticias.*.*", "tabla_congreso.texto_archivo", "foco_semana.texto_motivo", "agenda.urgencias.*.nombre",
                             "sala_crisis.personas.*.cargo", "sala_crisis.personas.*.antes.*.cargo", "sala_crisis.gob_antes.*.cargo", "sala_crisis.tipos.*.titulo", "sala_crisis.tipos.*.descripcion",
                             "sala_crisis.tipos.*.inspirado", "sala_crisis.tipos.*.nombre", "sala_crisis.tipos.*.etapas.*.texto",
-                            "sala_crisis.tipos.*.etapas.*.opciones.*.texto", "sala_crisis.tipos.*.etapas.*.opciones.*.detalle",
+                            "sala_crisis.tipos.*.etapas.*.opciones.*.texto", "sala_crisis.tipos.*.etapas.*.opciones.*.detalle", "sala_crisis.tipos.*.textos_balance.*",
                             "sala_crisis.tipos.*.etapas.*.opciones.*.reaccion.texto", "sala_crisis.textos_balance.*", "sala_crisis.sin_respuesta",
                             "exterior.vecinos.*.lideres.*.cargo", "exterior.incidentes.lista.*.*.titulo", "exterior.incidentes.lista.*.*.descripcion",
                             "exterior.texto_motivo", "exterior.textos.niveles.*", "exterior.textos.gestos.*", "exterior.textos.gestos_desc.*",

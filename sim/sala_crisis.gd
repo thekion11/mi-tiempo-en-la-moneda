@@ -387,10 +387,20 @@ func _elegir(h: int) -> String:
 	var mes := hoy.substr(5, 2).to_int()
 	var cands: Array = []
 	var total := 0.0
+	var vistos := {}  # una crisis de otra época (con «hasta») no se repite en el gobierno (Repaso conjunto, 28-dic-2026); las de hoy siguen igual
+	var inicio := _m.eventos.semana_abs() - _m.estado.turno_actual
+	for f in _st()["hist"]:
+		if int(f["sem"]) >= inicio:
+			vistos[String(f["tipo"])] = true
+	_m.eventos._indice()
 	for t in cfg()["orden"]:
 		if not vigente(String(t), hoy):
 			continue
 		var c := tipo(String(t))
+		if vistos.has(String(t)) and c.has("hasta"):
+			continue
+		if (c.get("lo_cubren", []) as Array).any(func(id: String) -> bool: return _m.eventos._por_id.has("esc_" + id)):
+			continue  # el gobierno ya trae ese hecho real (Chillán 1939, Valdivia 1960…)
 		var meses: Array = c.get("meses", [])
 		if not meses.is_empty() and not meses.has(mes):
 			continue
@@ -432,5 +442,5 @@ func eventos_semana() -> Array[Dictionary]:
 		var pts := float(bal["pts"])
 		var clave := "bueno" if pts >= float(b["bueno"]) else ("malo" if pts <= float(b["malo"]) else "medio")
 		res.append({"id": "sala_balance_%s_%d" % [String(bal["tipo"]), int(bal["sem"])], "titulo": String(tb["titulo"]) % String(tipo(String(bal["tipo"]))["nombre"]),
-			"descripcion": String(tb[clave]), "hora": "09:00", "votacion": null, "efectos": [], "menor": true})
+			"descripcion": String(tipo(String(bal["tipo"])).get("textos_balance", tb)[clave]), "hora": "09:00", "votacion": null, "efectos": [], "menor": true})
 	return res
