@@ -15,7 +15,7 @@ CLAVES = {"ministerios", "absorbe", "regiones_fuera", "ocultar", "quitar_elenco"
 CLAVES_MIN = {"id", "cartera", "corto"}
 OCULTABLES = {"continente", "mundo", "empresas", "ciencia", "comite", "instituciones", "nombramientos", "fees", "redes"}
 OBLIGATORIOS = ("min_interior", "min_hacienda")
-CLAVES_FINAL = {"id", "semana", "si", "titulo", "texto", "evitado", "fuente", "termina"}
+CLAVES_FINAL = {"id", "semana", "si", "titulo", "texto", "evitado", "fuente", "termina", "al_elegir"}
 
 
 def _fecha(f) -> bool:
@@ -155,7 +155,8 @@ def _finales(e: dict, reglas: dict, leyes: dict, texto, err: list) -> None:
         if not (_num(s) and s == int(s)) or not 1 <= s <= semanas:
             err.append(f"{q}: «semana» va de 1 a {semanas}")
         si = f.get("si")
-        if not isinstance(si, list) or not si:
+        _al_elegir(e, f, q, err)
+        if not isinstance(si, list) or (not si and "al_elegir" not in f):
             err.append(f"{q}: «si» lleva al menos una condición")
         elif any(not isinstance(x, dict) or len(x) != 2 or x.get("ind") not in inds or not _num(x.get("bajo")) or not lim["min"] < x["bajo"] <= lim["max"] for x in si):
             err.append(f"{q}: cada condición es {{ind, bajo}} con un indicador del juego y un umbral entre {lim['min']} y {lim['max']}")
@@ -165,6 +166,20 @@ def _finales(e: dict, reglas: dict, leyes: dict, texto, err: list) -> None:
             msg = texto(f.get(k), reglas[m], reglas)
             if msg:
                 err.append(f"{q}: «{k}» {msg}")
+
+
+def _al_elegir(e: dict, f: dict, q: str, err: list) -> None:
+    """«al_elegir» (repaso 2, D-G2/E12): lista no vacía de {evento, opcion} con un evento del escenario que trae esa opción (EscenarioFinales._al_elegir)."""
+    if "al_elegir" not in f:
+        return
+    ops = {ev.get("id"): len(ev["opciones"]) for ev in (e.get("eventos") if isinstance(e.get("eventos"), list) else [])
+           if isinstance(ev, dict) and isinstance(ev.get("opciones"), list)}
+    lista = f["al_elegir"]
+    ok = isinstance(lista, list) and bool(lista) and all(
+        isinstance(x, dict) and len(x) == 2 and x.get("evento") in ops and _num(x.get("opcion")) and x["opcion"] == int(x["opcion"])
+        and 0 <= x["opcion"] < ops[x["evento"]] for x in lista)
+    if not ok:
+        err.append(f"{q}: «al_elegir» es una lista de {{evento, opcion}} con un evento del escenario que trae esa opción")
 
 
 def errores(e: dict, reglas: dict, leyes: dict, ministros: list, regiones: set, texto, err: list) -> None:
