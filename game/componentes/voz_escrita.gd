@@ -6,7 +6,8 @@ extends RefCounted
 ## crisis, la aprobación, la caja, las semanas de crisis) y arma la línea con su perfil (VozPerfiles): un núcleo de su registro, y según su
 ## largo y su humor, una apertura propia, una frase con un hecho concreto, una metáfora de su oficio o su origen, y un cierre propio o de su
 ## ánimo. Dos personajes no dicen lo mismo en la misma situación (piezas propias y núcleos recién usados evitados) y nadie repite su
-## línea dos veces seguidas (volver a mostrar la misma línea, al redibujar, da el mismo texto). Máximo LARGO_MAX caracteres. Se compone al abrir el diálogo, nunca en la simulación. Solo presentación.
+## línea dos veces seguidas (volver a mostrar la misma línea, al redibujar, da el mismo texto). Quien tiene frases típicas en su ficha
+## (VozPerfiles.muletilla) las suelta de vez en cuando, al empezar o al cerrar, y esa pieza no se recorta. Máximo LARGO_MAX caracteres. Se compone al abrir el diálogo, nunca en la simulación. Solo presentación.
 
 const LARGO_MAX := 260
 const LARGO_COMODO := 215  # con más, el globo pasa de siete renglones en el teléfono: las piezas de adorno se recortan antes
@@ -35,6 +36,7 @@ static func olvidar() -> void:
 	_memo.clear()
 	_dichas.clear()
 	_dichas_orden.clear()
+	VozPerfiles.olvidar_vistas()
 
 
 static func _banco(p: Dictionary, situacion: String, animo: String) -> Array:
@@ -157,11 +159,12 @@ static func componer(id: String, situacion: String, animo: String, ctx: Dictiona
 	var p := VozPerfiles.perfil(id)
 	var banco: Array = propias if not propias.is_empty() else _banco(p, situacion, animo)
 	var previa := String(_ultimo.get(id, ""))
+	var mul := VozPerfiles.muletilla(p, Huella.fnv32("mul|%s|%s|%s" % [id, situacion, clave]))  # una línea nueva: cuenta para sus frases típicas
 	var res := ""
 	for intento in range(INTENTOS):
 		var h := Huella.fnv32("%s|%s|%s|%s|%d" % [id, situacion, animo, clave, intento])
 		var nucleo := _elegir_nucleo(banco, h, "")
-		res = _armar(p, situacion, animo, ctx, h, _llenar(nucleo, p, ctx, h), intento >= 2)
+		res = _armar(p, situacion, animo, ctx, h, _llenar(nucleo, p, ctx, h), intento >= 2, mul)
 		if res != previa and String(_dichas.get(res, id)) == id:  # ni su línea anterior ni una que otro dijo hace poco
 			_recordar(nucleo)
 			break
@@ -184,8 +187,9 @@ static func _recordar(nucleo: String) -> void:
 		_recientes.remove_at(0)
 
 
-static func _armar(p: Dictionary, situacion: String, animo: String, ctx: Dictionary, h: int, nucleo: String, propia := false) -> String:
-	## `propia`: la línea lleva sí o sí una pieza del personaje (su apertura o su cierre), para no coincidir con la de otro.
+static func _armar(p: Dictionary, situacion: String, animo: String, ctx: Dictionary, h: int, nucleo: String, propia := false, mul: Dictionary = {}) -> String:
+	## `propia`: la línea lleva sí o sí una pieza del personaje (su apertura o su cierre), para no coincidir con la de otro. `mul`: su
+	## frase típica ({texto, al_inicio}), que ocupa la apertura o el cierre y no se recorta.
 	if nucleo == "":
 		return ""
 	var largo := String(p.get("largo", "medio"))
@@ -211,12 +215,20 @@ static func _armar(p: Dictionary, situacion: String, animo: String, ctx: Diction
 		apertura = _pieza(p.get("aperturas", []), h >> 2) if cierre == "" else ""
 	if propia and es_resp and apertura == "" and not frio:  # respuestas: núcleos y cierres cortos compartidos; su apertura la hace suya
 		apertura = _pieza(p.get("aperturas", []), h >> 2)
+	var fija := -1
+	if not mul.is_empty():
+		fija = 0 if bool(mul["al_inicio"]) and not _saluda(nucleo) else 4
+		if fija == 0:
+			apertura = String(mul["texto"])
+		else:
+			cierre = String(mul["texto"])
 	var piezas: Array[String] = [apertura, nucleo, ctx_txt, color, cierre]
 	var tope := int(PIEZAS_MAX.get(largo, 3))
 	for quitar in ([3, 2, 4, 0] if propia else [3, 4, 0, 2]):  # sobran piezas o caracteres: primero el color, luego el cierre, la apertura y el contexto
 		if _contar(piezas) <= tope and _unir(piezas).length() <= LARGO_COMODO:
 			break
-		piezas[quitar] = ""
+		if quitar != fija:
+			piezas[quitar] = ""
 	var t := _unir(piezas)
 	return t if t.length() <= LARGO_MAX else nucleo.left(LARGO_MAX)  # solo si el núcleo mismo es enorme
 
@@ -304,7 +316,8 @@ static func decir(m: MotorTurno, id: String, situacion: String, vars: Dictionary
 	var animo := String(vars.get("animo", _animo(m, id)))
 	if VozPerfiles.datos_de(id).is_empty():  # personaje de un módulo nuevo: su voz sale de su ficha
 		var f := FichasPersonajes.base(m, id)
-		VozPerfiles.registrar({"id": id, "nombre": f.get("nombre", ""), "cargo": f.get("cargo", ""), "grupo": f.get("grupo", ""), "rasgo": f.get("rasgo_texto", "")})
+		VozPerfiles.registrar({"id": id, "nombre": f.get("nombre", ""), "cargo": f.get("cargo", ""), "grupo": f.get("grupo", ""), "rasgo": f.get("rasgo_texto", ""),
+			"voz": f.get("voz", {})})  # su ficha de habla, si la trae
 	var ctx := contexto(m, id)
 	ctx.merge(vars, true)
 	var clave := "%d:%d" % [m.estado.semilla, m.eventos.semana_abs()]

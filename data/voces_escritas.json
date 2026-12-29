@@ -2398,6 +2398,156 @@
    "Presi, una cosa.",
    "Ya, Presi."
   ],
+  "oficios_profesion": [
+   [
+    "agrónom",
+    "campo"
+   ],
+   [
+    "agricultor",
+    "campo"
+   ],
+   [
+    "técnica agrícola",
+    "campo"
+   ],
+   [
+    "enólog",
+    "campo"
+   ],
+   [
+    "guardaparques",
+    "cientifico"
+   ],
+   [
+    "biólog",
+    "cientifico"
+   ],
+   [
+    "astrónom",
+    "cientifico"
+   ],
+   [
+    "geógraf",
+    "cientifico"
+   ],
+   [
+    "sociólog",
+    "academico"
+   ],
+   [
+    "párvulos",
+    "academico"
+   ],
+   [
+    "administrador educacional",
+    "academico"
+   ],
+   [
+    "enfermería",
+    "medico"
+   ],
+   [
+    "arquitect",
+    "ingeniero"
+   ],
+   [
+    "topógraf",
+    "ingeniero"
+   ],
+   [
+    "operador de planta",
+    "ingeniero"
+   ],
+   [
+    "futbolista",
+    "deportista"
+   ],
+   [
+    "atleta",
+    "deportista"
+   ],
+   [
+    "oficial de",
+    "militar"
+   ],
+   [
+    "carabineros",
+    "militar"
+   ],
+   [
+    "relacionadora pública",
+    "comunicador"
+   ],
+   [
+    "locutor",
+    "comunicador"
+   ],
+   [
+    "publicista",
+    "comunicador"
+   ],
+   [
+    "comerciante",
+    "empresario"
+   ],
+   [
+    "transportista",
+    "empresario"
+   ],
+   [
+    "contador",
+    "economista"
+   ],
+   [
+    "pirquiner",
+    "minero"
+   ],
+   [
+    "estibador",
+    "dirigente"
+   ],
+   [
+    "asistente social",
+    "territorial"
+   ],
+   [
+    "trabajador social",
+    "territorial"
+   ],
+   [
+    "trabajadora social",
+    "territorial"
+   ],
+   [
+    "concejal",
+    "territorial"
+   ],
+   [
+    "administrador público",
+    "territorial"
+   ],
+   [
+    "cantautor",
+    "artista"
+   ]
+  ],
+  "muletillas_al_inicio": [
+   "Mire, se lo digo claro.",
+   "Vamos por partes.",
+   "Permítame una precisión.",
+   "Según el último informe…",
+   "En honor a la verdad…",
+   "Mire, Presidente…",
+   "Le hablo con franqueza.",
+   "Con todo respeto.",
+   "Con todo respeto, Presidente.",
+   "Primero el diagnóstico.",
+   "Le cuento lo que dicen en la calle.",
+   "Conversemos, Presidente.",
+   "Le traigo el dato.",
+   "Le traigo el dato, no la opinión."
+  ],
   "origen": [
    "Allá en {origen} esto se entiende distinto.",
    "En {origen} me lo preguntan en la calle.",

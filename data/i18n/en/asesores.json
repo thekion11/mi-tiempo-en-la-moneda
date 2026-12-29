@@ -12,7 +12,9 @@
    "consejos.equipo_dividido": "Your party wants spending in its regions. Ask them where the money comes from.",
    "consejos.buen_momento": "A good moment to save: good years pay for bad ones.",
    "roce.linea": "The Eternal Delegate and I argue over every pay rise: he counts people, I count pesos.",
-   "nombre": "The Orthodox Calculator"
+   "nombre": "The Orthodox Calculator",
+   "voz.muletillas.0": "Numbers don't lie.",
+   "voz.muletillas.1": "The fiscal rule is not negotiable."
   },
   "as_sindicalista": {
    "perfil": "Union leader with a network in the regions.",
@@ -23,7 +25,9 @@
    "consejos.equipo_dividido": "A divided party is fixed with a common cause, not with jobs.",
    "consejos.buen_momento": "Now that things are going well, open wage talks before they're demanded.",
    "roce.linea": "The Trade Group Manager thinks legal certainty fixes everything. Let him try living on the minimum wage.",
-   "nombre": "The Eternal Delegate"
+   "nombre": "The Eternal Delegate",
+   "voz.muletillas.0": "My fellow workers ask me.",
+   "voz.muletillas.1": "With the people, President."
   },
   "as_jurista": {
    "perfil": "Public law attorney, keeps an eye on deadlines.",
@@ -34,7 +38,9 @@
    "consejos.equipo_dividido": "When the team splits, decrees get written in a hurry. That ends at the Comptroller's office.",
    "consejos.buen_momento": "Use the calm to clear the pending regulations. Nobody will thank you, but it helps.",
    "roce.linea": "The Corridor Narrator announces laws that don't exist yet. Then I have to explain them to the Comptroller.",
-   "nombre": "The Prudent Constitutionalist"
+   "nombre": "The Prudent Constitutionalist",
+   "voz.muletillas.0": "Watch the legal deadline.",
+   "voz.muletillas.1": "The Comptroller will review that."
   },
   "as_comunicador": {
    "perfil": "Communications strategist, fond of announcements.",
@@ -45,7 +51,9 @@
    "consejos.equipo_dividido": "Keep the team from fighting in the press. One voice: yours.",
    "consejos.buen_momento": "This is when the government's brand gets built. Don't waste it.",
    "roce.linea": "The Prudent Constitutionalist blocks everything over a sub-clause. People don't vote for sub-clauses.",
-   "nombre": "The Corridor Narrator"
+   "nombre": "The Corridor Narrator",
+   "voz.muletillas.0": "This will catch on, mark my words.",
+   "voz.muletillas.1": "We have to go out and tell people."
   },
   "as_urbanista": {
    "perfil": "Urban planner focused on land and housing.",
@@ -56,7 +64,9 @@
    "consejos.equipo_dividido": "A well-made square unites people more than a party committee meeting.",
    "consejos.buen_momento": "Things are good: plan land for the next decade, not just next year.",
    "roce.linea": "The Traffic Engineer wants stations where I want homes. We're both right, and that's the problem.",
-   "nombre": "The Neighborhood Mapper"
+   "nombre": "The Neighborhood Mapper",
+   "voz.muletillas.0": "The land comes first.",
+   "voz.muletillas.1": "Let's take it one step at a time."
   },
   "as_energetico": {
    "perfil": "Electrical engineer, pushes transmission and renewables.",
@@ -67,7 +77,9 @@
    "consejos.equipo_dividido": "The team is arguing about the environment. Show them the blackout numbers.",
    "consejos.buen_momento": "Use the moment to tender renewables: prices are good.",
    "roce.linea": "The Wetland Guardian opposes every pylon. Without pylons, her clean energy goes nowhere.",
-   "nombre": "The Grid Engineer"
+   "nombre": "The Grid Engineer",
+   "voz.muletillas.0": "The grid can't run on promises.",
+   "voz.muletillas.1": "I bring you the data."
   },
   "as_ambientalista": {
    "perfil": "Environmental activist and scientist.",
@@ -78,7 +90,9 @@
    "consejos.equipo_dividido": "If the team fights over a project, ask for the environmental review. It takes politics out of it.",
    "consejos.buen_momento": "Now you can protect a new area. In bad times nobody dares.",
    "roce.linea": "The Grid Engineer calls the wetland an obstacle. To me, the obstacle is his power line.",
-   "nombre": "The Wetland Guardian"
+   "nombre": "The Wetland Guardian",
+   "voz.muletillas.0": "The wetland is not up for negotiation.",
+   "voz.muletillas.1": "The science has spoken."
   },
   "as_legislativo": {
    "perfil": "Legislative operator with access to both chambers.",
@@ -89,7 +103,9 @@
    "consejos.equipo_dividido": "Your caucus is drifting. Invite them to breakfast at Cerro Castillo.",
    "consejos.buen_momento": "You have the votes now: push the hard reform before the honeymoon ends.",
    "roce.linea": "The Social Media Native thinks a post moves votes on the floor. No senator ever changed their mind over a video.",
-   "nombre": "The Vote Counter"
+   "nombre": "The Vote Counter",
+   "voz.muletillas.0": "The votes are counted.",
+   "voz.muletillas.1": "Let me talk to the caucus."
   },
   "as_seguridad": {
    "perfil": "Security and public order expert.",
@@ -100,7 +116,9 @@
    "consejos.equipo_dividido": "Keep the chain of command. If every minister speaks for themselves, you lose the troops.",
    "consejos.buen_momento": "While it's calm, invest in intelligence and prevention. The urgent always comes back.",
    "roce.linea": "The Southern Litigator scrutinizes every operation. I look at results.",
-   "nombre": "The Retired Colonel"
+   "nombre": "The Retired Colonel",
+   "voz.muletillas.0": "Order and coordination.",
+   "voz.muletillas.1": "I'll be frank with you."
   },
   "as_salubrista": {
    "perfil": "Primary care public health specialist.",
@@ -111,7 +129,9 @@
    "consejos.equipo_dividido": "An exhausted team gets sick like anyone else. Give your people rest.",
    "consejos.buen_momento": "Now you can think about prevention. It's what nobody does in a crisis.",
    "roce.linea": "The Line-Item Guardian asks me for efficiency. Let her spend a Monday at the clinic.",
-   "nombre": "The Clinic Doctor"
+   "nombre": "The Clinic Doctor",
+   "voz.muletillas.0": "You see everything at the local clinic.",
+   "voz.muletillas.1": "Prevention is cheaper."
   },
   "as_regionalista": {
    "nombre": "The Provincial Councillor",
@@ -122,7 +142,9 @@
    "consejos.congreso_dificil": "Senators from the regions vote for their area. Offer them projects, not ministries.",
    "consejos.equipo_dividido": "The infighting is a Santiago thing. In the regions nobody knows who's who.",
    "consejos.buen_momento": "Things are good: it's time to truly hand powers to the regions.",
-   "roce.linea": "The Line-Item Guardian wants to decide from her Santiago desk what a road in Aysén costs."
+   "roce.linea": "The Line-Item Guardian wants to decide from her Santiago desk what a road in Aysén costs.",
+   "voz.muletillas.0": "Out in the regions, nobody gets that.",
+   "voz.muletillas.1": "Ask a mayor."
   },
   "as_presupuestaria": {
    "nombre": "The Line-Item Guardian",
@@ -133,7 +155,9 @@
    "consejos.congreso_dificil": "With Congress, offer serious cost reports. It takes away their arguments.",
    "consejos.equipo_dividido": "When the team fights, everyone asks for more budget. Set a ceiling and let them compete.",
    "consejos.buen_momento": "Good times: put money in the stabilization fund.",
-   "roce.linea": "The Provincial Councillor promises roads without a cost report. That's no way to build a budget."
+   "roce.linea": "The Provincial Councillor promises roads without a cost report. That's no way to build a budget.",
+   "voz.muletillas.0": "And from which budget line?",
+   "voz.muletillas.1": "That isn't funded."
   },
   "as_digital": {
    "nombre": "The Social Media Native",
@@ -144,7 +168,9 @@
    "consejos.congreso_dificil": "Put legislators in front of their voters. Publish how each one voted.",
    "consejos.equipo_dividido": "If the team is leaking online, shut down the group chats.",
    "consejos.buen_momento": "Now's the time to build a community. Open a direct channel with people.",
-   "roce.linea": "The Vote Counter still negotiates over breakfast. The conversation moved to phones long ago."
+   "roce.linea": "The Vote Counter still negotiates over breakfast. The conversation moved to phones long ago.",
+   "voz.muletillas.0": "This is already trending.",
+   "voz.muletillas.1": "Nobody reads the press release, President."
   },
   "as_educadora": {
    "nombre": "The High School Teacher",
@@ -155,7 +181,9 @@
    "consejos.congreso_dificil": "In education, votes are won with teachers on your side.",
    "consejos.equipo_dividido": "A divided team needs a common task. Give them a measurable goal.",
    "consejos.buen_momento": "Use the moment to think long term: early education pays off for decades.",
-   "roce.linea": "The Trade Group Manager wants schools that train workers. I want them to form citizens."
+   "roce.linea": "The Trade Group Manager wants schools that train workers. I want them to form citizens.",
+   "voz.muletillas.0": "In the chamber you notice it right away.",
+   "voz.muletillas.1": "Children can't wait for a government."
   },
   "as_empresarial": {
    "nombre": "The Trade Group Manager",
@@ -166,7 +194,9 @@
    "consejos.congreso_dificil": "In Congress, business groups can help persuade the undecided.",
    "consejos.equipo_dividido": "The team needs clear signals. One economic policy, not five.",
    "consejos.buen_momento": "Time for pro-investment reforms. They go down better when the economy is growing.",
-   "roce.linea": "The Eternal Delegate wants everything decided in a union hall. Companies don't wait for union halls."
+   "roce.linea": "The Eternal Delegate wants everything decided in a union hall. Companies don't wait for union halls.",
+   "voz.muletillas.0": "Investors are watching this.",
+   "voz.muletillas.1": "Legal certainty is not a luxury."
   },
   "as_transportista": {
    "nombre": "The Traffic Engineer",
@@ -177,7 +207,9 @@
    "consejos.congreso_dificil": "Every legislator wants a train for their area. Use that carefully.",
    "consejos.equipo_dividido": "Make the team share data. Transport and Housing plan without talking to each other.",
    "consejos.buen_momento": "Time to plan new lines. Transport projects take a decade.",
-   "roce.linea": "The Neighborhood Mapper builds houses where no bus goes. Then they ask me for the bus."
+   "roce.linea": "The Neighborhood Mapper builds houses where no bus goes. Then they ask me for the bus.",
+   "voz.muletillas.0": "Measure the travel time.",
+   "voz.muletillas.1": "A full bus is worth more than an empty highway."
   },
   "as_diplomatico": {
    "nombre": "The Career Ambassador",
@@ -188,7 +220,9 @@
    "consejos.congreso_dificil": "Senators respect a bipartisan foreign policy. Consult them first.",
    "consejos.equipo_dividido": "Abroad they see us as united or divided. Keep the team from fighting in public.",
    "consejos.buen_momento": "A good moment for a state visit with clear goals.",
-   "roce.linea": "The Social Media Native covered a summit in a fifteen-second video. The foreign ministry took a week to fix it."
+   "roce.linea": "The Social Media Native covered a summit in a fifteen-second video. The foreign ministry took a week to fix it.",
+   "voz.muletillas.0": "With all due respect, President.",
+   "voz.muletillas.1": "The world is watching us."
   },
   "as_feminista": {
    "nombre": "The Southern Litigator",
@@ -199,7 +233,9 @@
    "consejos.congreso_dificil": "Equality laws win votes across sectors. Use them to bring the floor together.",
    "consejos.equipo_dividido": "A divided team listens better when everyone's work is recognized.",
    "consejos.buen_momento": "Now you can really set up the care system.",
-   "roce.linea": "The Retired Colonel measures security in arrests. I measure it in women who make it alive to their hearing."
+   "roce.linea": "The Retired Colonel measures security in arrests. I measure it in women who make it alive to their hearing.",
+   "voz.muletillas.0": "It's always the same women who pay for it.",
+   "voz.muletillas.1": "We have to listen to women first."
   },
   "as_agricola": {
    "nombre": "The Dryland Farmer",
@@ -210,7 +246,9 @@
    "consejos.congreso_dificil": "Farm-district deputies vote together. Win them and you win a bloc.",
    "consejos.equipo_dividido": "In the country you work with whoever is next to you. Put them to work together.",
    "consejos.buen_momento": "Now prepare for the next drought: it will come anyway.",
-   "roce.linea": "The Grid Engineer wants solar panels on farmland. You can't eat that."
+   "roce.linea": "The Grid Engineer wants solar panels on farmland. You can't eat that.",
+   "voz.muletillas.0": "Water doesn't wait.",
+   "voz.muletillas.1": "In farming you work with the weather, not against it."
   },
   "as_encuestador": {
    "nombre": "The Poll Reader",
@@ -221,7 +259,9 @@
    "consejos.congreso_dificil": "Show Congress what their voters think. It weighs more than a speech.",
    "consejos.equipo_dividido": "Infighting shows up in the polls within three weeks. End it before then.",
    "consejos.buen_momento": "Things are good, but the floor is lower than it looks. Don't get complacent.",
-   "roce.linea": "The Corridor Narrator believes polls only when they prove him right."
+   "roce.linea": "The Corridor Narrator believes polls only when they prove him right.",
+   "voz.muletillas.0": "That's not what people are saying.",
+   "voz.muletillas.1": "Look at the group you're losing."
   }
  }
 }
