@@ -49,9 +49,9 @@ static func boton_siguiente(gid: String, al_jugar: Callable) -> Button:
 	## la lista de épocas (ListaEpocas.jugar_gobierno). No hereda nada de esta partida (deuda, aprobación, obras): lo decide el dueño
 	## (docs/DECISIONES.md). Es un botón secundario: el principal del pie («Seguir tu carrera» o «Volver al inicio») no cambia.
 	var g := Epoca.gobierno(Epoca.epoca_de(gid), gid)
-	var b := Tema.boton(Idioma.t("Jugar el gobierno siguiente (desde %s)") % String(g.get("desde", "")).left(4), Tema.CREMA, Tema.TINTA, 14, 48)
+	var texto := Idioma.t("Jugar el gobierno siguiente (desde %s)") % String(g.get("desde", "")).left(4)
+	var b := PantallaFin._secundario(Tema.boton(texto, Color.TRANSPARENT, Tema.TEXTO, 13, 44))  # como «Volver al inicio»: sin relleno, borde fino
 	b.name = "JugarSiguiente"
-	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.pressed.connect(func() -> void: al_jugar.call(gid))
 	return b
 
