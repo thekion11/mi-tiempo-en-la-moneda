@@ -62,6 +62,8 @@ func texto(p: Dictionary) -> String:
 		return base
 	var carta: Dictionary = _m._cartas_por_id.get(origen, _NADA)
 	var titulo := String(carta.get("titulo", ""))
+	if titulo == "":  # consecuencia de un evento, no de una carta: sin título que repetir
+		return base
 	var h := Huella.fnv32("%d:%s:%d" % [_m.estado.semilla, origen, n])
 	var lista: Array = pl["racha"] if n >= int(pl.get("racha_desde", 4)) else pl["repetido"]
 	var mem := _memoria(reg, ix, int(antes[0]), int(antes[-1]), String(carta.get("categoria", "")), h, pl["memoria"])

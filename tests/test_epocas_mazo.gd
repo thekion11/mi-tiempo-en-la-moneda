@@ -57,6 +57,7 @@ func _anios_relativos(datos: Dictionary) -> void:
 func _escenarios(datos: Dictionary) -> Dictionary:
 	## (2) Los 79 gobiernos: campo válido, años respetados, dependientes de eventos quitados fuera y piso del mazo; devuelve año -> quedan.
 	var desde: Dictionary = Epoca.indice()["escenario"]["cartas"]["desde"]
+	var con_congreso: Array = Epoca.indice()["escenario"]["cartas"].get("con_congreso", [])  # salen sin Congreso (repaso conjunto 2)
 	_check(desde.size() > 1900 and desde.size() < (datos["cartas"] as Array).size(), "indice.json trae los años de las cartas (%d)" % desde.size())
 	var por_id := {}
 	for c in datos["cartas"]:
@@ -94,9 +95,11 @@ func _escenarios(datos: Dictionary) -> Dictionary:
 				var ev: Variant = (c["disponibilidad"] as Dictionary).get("evento") if c.get("disponibilidad") is Dictionary else null
 				if desde.has(id) and int(desde[id]) > anio and not fuera.has(id) and not EscenarioCartas.libre(c):
 					_check(false, "%s: «%s» es de %d y no se quita" % [g["id"], id, int(desde[id])])
+				if bool(esc.get(EscenarioCamaras.SIN, false)) and con_congreso.has(id) and not fuera.has(id):
+					_check(false, "%s: sin Congreso, «%s» supone uno y queda (el piso no la devuelve)" % [g["id"], id])
 				if ev != null and quitados_ev.has(String(ev)) and not fuera.has(id):
 					_check(false, "%s: «%s» se desbloquea con «%s», que se quita, y la carta queda" % [g["id"], id, String(ev)])
-				if fuera.has(id) and (not desde.has(id) or int(desde[id]) <= anio) and ev == null:
+				if fuera.has(id) and (not desde.has(id) or int(desde[id]) <= anio) and ev == null and not (bool(esc.get(EscenarioCamaras.SIN, false)) and con_congreso.has(id)):
 					_check(false, "%s: «%s» (%s) se quita sin ser posterior a %d" % [g["id"], id, str(desde.get(id)), anio])
 			for id in q:  # las que vuelven por el piso son de uso libre y de su pozo
 				_check(por_id.has(String(id)), "%s: «%s» es una carta del juego" % [g["id"], id])

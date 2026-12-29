@@ -498,6 +498,30 @@
        "rebaja"
       ]
      },
+     "expresidente": {
+      "entra": {
+       "noticias": {
+        "pone": {
+         "cualquiera": [
+          "Una escolar te pidió una foto y te preguntó qué hacías antes.",
+          "Un vecino te reclama por algo que decidió el gobierno actual.",
+          "Te invitaron a un seminario sobre tu gobierno y llegaste temprano."
+         ],
+         "otro": [
+          "El Congreso empezó a revisar «{ley}». Nadie te llamó para preguntarte.",
+          "El nuevo gobierno anunció cambios a «{ley}»: tus exministros salieron a defenderla."
+         ],
+         "otro_obra": [
+          "Inauguraron {obra}. En el discurso no te nombraron."
+         ],
+         "propio": [
+          "«{ley}» sigue en pie, con otro nombre en el afiche.",
+          "El nuevo gobierno defendió «{ley}» en el Congreso y te citó en el discurso."
+         ]
+        }
+       }
+      }
+     },
      "instituciones": {
       "entra": {
        "jefaturas": {
@@ -707,8 +731,76 @@
        }
       },
       "quita": [
+       "prensa",
        "escenas_carrera"
       ]
+     },
+     "prensa": {
+      "entra": {
+       "hechos": {
+        "quita": [
+         "gira",
+         "gira_vuelta",
+         "rival_ataca",
+         "rival_retrocede",
+         "foco",
+         "foco_descuido",
+         "noche"
+        ]
+       },
+       "medios": {
+        "entra": {
+         "brecha": {
+          "entra": {
+           "interes": {
+            "quita": [
+             "foco_descuido"
+            ]
+           }
+          }
+         },
+         "canal": {
+          "entra": {
+           "interes": {
+            "quita": [
+             "foco"
+            ]
+           }
+          }
+         },
+         "chispazo": {
+          "entra": {
+           "interes": {
+            "quita": [
+             "noche",
+             "rival_ataca"
+            ]
+           }
+          }
+         },
+         "sur": {
+          "entra": {
+           "interes": {
+            "quita": [
+             "gira",
+             "gira_vuelta"
+            ]
+           }
+          }
+         },
+         "vocero": {
+          "entra": {
+           "interes": {
+            "quita": [
+             "rival_ataca",
+             "rival_retrocede"
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
      },
      "puntos_habilidad": {
       "quita": [
@@ -752,6 +844,223 @@
          "aluvion",
          "helada_frutal",
          "aire_irrespirable"
+        ]
+       }
+      }
+     },
+     "veto": {
+      "entra": {
+       "mociones": {
+        "entra": {
+         "mo_40_horas": {
+          "quita": [
+           "desde",
+           "fuente_desde",
+           "variantes"
+          ]
+         },
+         "mo_aborto_causales": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_agua_derecho": {
+          "quita": [
+           "desde",
+           "fuente_desde",
+           "variantes"
+          ]
+         },
+         "mo_aguinaldo": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_bencina": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_bomberos": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_carabineros_regiones": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_condonacion_cae": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_congela_tarifas": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_cuotas_genero": {
+          "quita": [
+           "desde",
+           "fuente_desde",
+           "variantes"
+          ]
+         },
+         "mo_deuda_universitaria": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_eutanasia": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_feria_libre": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_feriado": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_fiscaliza_gobierno": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_gasto_regional": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_glaciares": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_indulto": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_iva_canasta": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_licencias": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_lobby": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_penas_delitos": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_plebiscito_local": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_rebaja_dieta": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_reduccion_parlamentarios": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_retiro_fondos": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_royalty_regiones": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_subsidio_gas": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_sueldo_minimo": {
+          "quita": [
+           "desde",
+           "fuente_desde",
+           "variantes"
+          ]
+         },
+         "mo_tag_gratis": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_teletrabajo": {
+          "quita": [
+           "desde",
+           "fuente_desde",
+           "variantes"
+          ]
+         }
+        },
+        "quita": [
+         "mo_mayorazgos",
+         "mo_colonizacion",
+         "mo_pesos_medidas",
+         "mo_instruccion_primaria"
+        ]
+       }
+      },
+      "quita": [
+       "todas_desde"
+      ]
+     },
+     "voz_ciudadana": {
+      "entra": {
+       "concretas": {
+        "quita": [
+         "cancha_sin_arcos"
         ]
        }
       }
@@ -914,7 +1223,13 @@
          "titulo": "Temporal deja aisladas a comunas de {lugar}"
         }
        ]
-      }
+      },
+      "quita": [
+       "cargo_antes",
+       "personas_desde",
+       "personas_desde_fuente",
+       "personas_desde_nota"
+      ]
      }
     }
    }
