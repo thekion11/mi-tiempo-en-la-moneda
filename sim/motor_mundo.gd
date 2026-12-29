@@ -50,9 +50,9 @@ func relacion(iso: String, extra: float = 0.0) -> float:
 
 
 func relacion_base(iso: String) -> float:
-	## La relación de siempre con el país, sin lo que pasó en la partida.
+	## La relación de siempre con el país, sin lo que pasó en la partida (0 si el país no está, como relacion).
 	var cfg := _cfg()
-	return float(cfg["relaciones_iniciales"].get(iso, cfg["relacion_base_grupo"][String(pais(iso)["grupo_onu"])]))
+	return 0.0 if pais(iso).is_empty() else float(cfg["relaciones_iniciales"].get(iso, cfg["relacion_base_grupo"][String(pais(iso)["grupo_onu"])]))
 
 
 func tramo(valor: float) -> String:
