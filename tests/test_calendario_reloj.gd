@@ -27,9 +27,13 @@ func _init() -> void:
 		if not bool(m.continuar_carrera().get("ok", false)):
 			continue
 		m.iniciar_turno()
-		for _t in range(int(datos["leyes"]["oposicion"]["semanas"])):
+		while m.estado.etapa == "oposicion":
 			Bots.jugar_turno(m, "codicioso", rng)
 			m.terminar_turno()
+		Bots.jugar_previa(m)  # 27-dic-2026: etapa previa corta antes de la segunda campaña
+		if m.estado.etapa == "derrota_electoral":
+			continue  # perdió las primarias del partido (§R13): no hay segunda campaña
+		_check(m.estado.etapa == "campana" and m.estado.turno_actual == 1, "semilla %d: tras la oposición y la etapa previa empieza la campaña (%s)" % [semilla, m.estado.etapa])
 		var antes := m.estado.dias_carrera
 		for _t in range(sem):
 			Bots.jugar_turno(m, "codicioso", rng)

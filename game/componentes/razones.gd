@@ -3,6 +3,9 @@ extends RefCounted
 ## Motivos de rechazo del motor (campo `razon`) en lenguaje claro para la interfaz.
 
 const TEXTOS := {
+	"sede_no_gobierno": "A ser sede se postula desde el gobierno: vuelve cuando estés en La Moneda.", "sede_epoca": "En un gobierno de época no se postula a ser sede: juégala en un gobierno de hoy.", "sede_ya_ganada": "Ya ganaste una sede en este gobierno: la próxima toca al siguiente mandato.",
+	"sede_en_curso": "Ya hay una candidatura en marcha: espera el resultado de la comisión.", "sede_espera": "Hace poco postulaste: espera el plazo para volver a presentar una carpeta.", "sede_tarde": "Estos juegos no alcanzan a abrir antes de que termine tu mandato: elige otros más cortos o déjalo al siguiente gobierno.",
+	"sede_carpeta_invalida": "La carpeta tiene opciones que no existen: elige una opción por pregunta.", "sede_capital": "Te falta capital político para postular: junta más y vuelve a intentarlo.",  # ser sede (sim/sede_juegos.gd)
 	"adp_fuera_de_etapa": "Los jefes de servicio solo se nombran desde el gobierno: vuelve cuando estés en La Moneda.",
 	"adp_servicio_invalido": "Ese servicio no está en la lista: elige uno de la hoja «Nombramientos».",
 	"adp_en_concurso": "Ese cargo ya está en concurso: espera a que termine y asuma el elegido.",
@@ -89,7 +92,7 @@ const TEXTOS := {
 	"lp_subdecision_no_disponible": "Retiros de empresas y ajustes de subsidios llegarán más adelante: elige solo la orientación.",
 	"lp_fuera_de_plazo": "El plazo de la Ley de Presupuestos se abre la semana del 30 de septiembre: espera esa semana.",
 	"lp_ya_presentada": "La ley de este año ya se presentó: vuelve el próximo septiembre.",
-	"lp_en_debate": "El proyecto ya está en debate en el Congreso: responde las demandas y usa «Pedir la votación» cuando estés listo.",
+	"lp_en_debate": "El proyecto ya está en debate en el Congreso: responde las demandas y usa «Pedir la votación» cuando quieras.",
 	"lpd_modo_invalido": "Ese modo de reparto no existe: elige recomendaciones, automático o manual.",
 	"lpd_sin_debate": "No hay un proyecto de presupuesto en debate: ingrésalo primero en el plazo del 30 de septiembre.",
 	"lpd_partida_invalida": "Esa partida no existe o es la misma: elige dos partidas distintas del reparto.",
@@ -272,8 +275,8 @@ const TEXTOS := {
 	"proyecto_no_en_tramite": "Ese proyecto no está en trámite en el Congreso: preséntalo primero.",
 	"limite_delegaciones": "Ya delegaste el máximo de cartas esta semana; se renueva la próxima.",
 	"encargo_en_espera": "Ese ministro ya hizo su encargo hace poco: vuelve a estar listo en unas semanas.",
-	"capacidad_obras": "Tus equipos ya ejecutan todas las obras que pueden: ningún ministro abre otra hasta que termine alguna. Juégala tú mismo o espera.",
-	"sin_visto_bueno_hacienda": "Hacienda no da el visto bueno: este encargo dejaría la caja casi vacía. Juégala tú mismo o espera a que la caja se recupere.",
+	"capacidad_obras": "Tus equipos ya ejecutan todas las obras que pueden: ningún ministro abre otra hasta que termine alguna. Juégala por tu cuenta o espera.",
+	"sin_visto_bueno_hacienda": "Hacienda no da el visto bueno: este encargo dejaría la caja casi vacía. Juégala por tu cuenta o espera a que la caja se recupere.",
 	"ministro_fuera_del_gabinete": "Ese ministro no está en tu gabinete: delega en uno de los que aparecen en la lista.",
 	"ministro_no_disponible": "Delegar solo se puede en gobierno: en campaña juega la carta con tus movimientos.",
 	"fiscal_insuficiente": "No alcanza la caja fiscal: juega cartas sin costo fiscal o que recauden, o espera a que la caja se recupere.",
@@ -292,7 +295,7 @@ const TEXTOS := {
 	"version_invalida": "Esa versión de la reforma no existe: elige una sola reelección o sin límite.",
 	"region_invalida": "Esa región no sirve para esta carta: toca otra región en el mapa.",
 	"fuera_de_previa": "Las candidaturas parlamentarias se inscriben solo en la etapa previa, antes de la campaña.",
-	"inscripcion_cerrada": "La inscripción de candidaturas cerró el 18 de agosto (Servel): sigue preparando tus listas con cartas hasta la campaña.",
+	"inscripcion_cerrada": "La inscripción de candidaturas ya cerró (Servel): sigue preparando tus listas con cartas hasta la campaña.",
 	"partido_invalido": "Ese partido no puede ir en tu pacto: elige otro de la lista.",
 	"ya_en_pacto": "Ya vas en lista común con ese partido: elige otro o deja el pacto.",
 	"pacto_lleno": "Tu pacto ya tiene el máximo de aliados: deja uno antes de sumar otro.",
@@ -408,6 +411,15 @@ const TEXTOS := {
 	"glosa_ya_respondida": "Ya respondiste la glosa de esa bancada este año: espera el próximo debate del presupuesto.",
 	"glosa_sin_oferta": "Esa bancada no pide glosa en este debate: elige una de la lista.",
 	"glosa_accion_invalida": "Elige aceptar o rechazar la glosa.",
+	"metro_no_funciona": "Esa línea todavía no lleva pasajeros: espera a que abra su primer tramo.",
+	"metro_faltan_trenes": "No alcanzan los vehículos para pasar tan seguido: pide más o elige otra frecuencia.",
+	"metro_pedido_en_camino": "Ya hay un pedido en camino para esa línea: espera a que llegue para hacer otro.",
+	"metro_flota_completa": "Ya tiene todos los que le sirven: elige una frecuencia más seguida para usarlos.",
+	"imprevisto_cerrado": "Ese imprevisto ya se resolvió: la obra sigue su plazo.",
+	"obra_detenida": "La obra está detenida por un imprevisto: resuélvelo o espera a que se retome para acelerarla.",
+	"dia_red_cerrado": "Ese día ya se cerró: suma vehículos de reserva y espera el próximo.",
+	"dia_red_sin_reserva": "Faltan vehículos de reserva: pide más en la ficha de la línea o elige otra salida.",
+	"metro_espera": "Esa línea cambió hace poco: espera unas semanas para ver cómo responde.",
 	"indulto_sin_carpeta": "Esa carpeta ya se cerró: la próxima llega en unos meses.",
 	"ciudadanos_cerrada": "Esa carta ya no espera respuesta.",
 	"ciudadanos_sin_opinion": "De eso no hay una opinión tuya que cambiar: primero opina cuando te lo pregunten.",
@@ -431,8 +443,8 @@ static func texto(r: Dictionary) -> String:
 		var n := int(r["semanas"])
 		t = Idioma.t("El Congreso lo rechazó. Puedes volver a presentarla en %d %s, o reingresar una versión reducida desde «Presentar un proyecto».") % [n, Idioma.t("semana" if n == 1 else "semanas")]
 	if String(r.get("razon", "")) == "fiscal_insuficiente" and r.has("mensaje"):  # el Corrector: cuánto hay, cuánto pide y qué hacer
-		t = "%s %s" % [String(r["mensaje"]), String(r.get("alternativa", t))]
-	var alt := String(r.get("alternativa", ""))  # la salida del Corrector se muestra siempre (#174), sin repetirla
+		t = "%s %s" % [Idioma.t(String(r["mensaje"])), Idioma.t(String(r.get("alternativa", t)))]  # sim/ lo arma en español: FrasesSim
+	var alt := Idioma.t(String(r.get("alternativa", "")))  # la salida del Corrector se muestra siempre (#174), sin repetirla
 	if alt != "" and not t.contains(alt):
 		t = "%s %s" % [t, alt]
 	return t

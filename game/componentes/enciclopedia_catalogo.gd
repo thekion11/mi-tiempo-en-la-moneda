@@ -85,7 +85,7 @@ func conjuntos() -> Array:
 		var casa := _casa_de(p)
 		if por_epoca.has(casa):
 			(por_epoca[casa]["cartas"] as Array).append(p["carta"])
-			por_epoca[casa]["anios"][String(p["carta"]["id"])] = [int(p.get("desde", 0)), int(p.get("hasta", 0))]
+			por_epoca[casa]["anios"][String(p["carta"]["id"])] = [EpocaPropias.anio(p.get("desde", 0)), EpocaPropias.anio(p.get("hasta", 0))]
 	return _conjuntos
 
 
@@ -97,7 +97,7 @@ func _casa_de(p: Dictionary) -> String:
 		if String(e["id"]) == String(p.get("epoca", "")):
 			return String(e["id"])
 		var per: Dictionary = e.get("periodo", {})
-		var comunes := mini(int(p.get("hasta", 0)), _anio(per.get("hasta"))) - maxi(int(p.get("desde", 0)), _anio(per.get("desde"))) + 1
+		var comunes := mini(EpocaPropias.anio(p.get("hasta", 0)), _anio(per.get("hasta"))) - maxi(EpocaPropias.anio(p.get("desde", 0)), _anio(per.get("desde"))) + 1
 		if comunes > mas:
 			mas = comunes
 			mejor = String(e["id"])
