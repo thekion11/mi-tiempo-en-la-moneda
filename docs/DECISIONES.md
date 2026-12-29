@@ -2909,3 +2909,14 @@ Segunda de las cinco ideas de metro que eligió el dueño («Prepara las cinco»
 - **Repaso conjunto (27-dic-2026):** cómo funciona una línea se define por variante, no por propuesta: el «Bus rápido en vía exclusiva» a Valparaíso llevaba trenes de 800 personas; ahora lleva buses. El largo se mide de estación a estación, así que los vehículos que hacen falta son los mismos con los trazados de hoy y con los trazados limpios (que acortan el dibujo entre 9 y 58 %).
 - **La pantalla se rehízo (dueño, 28-dic-2026: «Rehacer la pantalla»; de líneas libres dijo «que sea estilo cartas y que no se vea como un formulario»):** la ficha de una línea es una mesa de juego. Arriba, la línea en corte y viva (`EscenaLinea`): la ciudad, un andén por estación con más o menos gente, los vehículos pasando tan seguido como decides y, de noche, la ciudad encendida. La estación que tocas habla (`VozAnden`). Abajo, tres cartas (`CartaServicio`): cada cuánto pasa, abrir de noche y comprar vehículos. Probar una carta cambia el dibujo y dice qué movería; solo jugarla cambia la partida, y frecuencia y horario se juegan juntos. La línea queda fija mientras se desplazan las cartas. Los números completos siguen, detrás de «Ver los números». Las reglas y las cuentas no cambiaron.
 - **Archivos generados:** cambian las huellas de oro y la partida de muestra, porque la mecánica es nueva. Ningún tope cambió. Pruebas: `tests/test_red_metro.gd`.
+
+## Sonidos propios de las inauguraciones (29-dic-2026)
+
+**Origen:** ítem 50 del plan de la semana del 29-dic (registro de pendientes): las inauguraciones no tenían sonidos propios. Solo presentación: `sim/` no se toca; no cambian efectos, azar, guardado ni huellas de oro.
+
+**Qué suena:** al cortar la cinta, la escuela toca su `campanilla` en lugar de la fanfarria (su botón es «Tocar la campana»). Las familias de Metro, tranvía y trenes suman `tren` y las de buses suman `bus`, cuando cae la cinta (`Inauguracion.LLEGADA`). Teleférico, ascensor, barcaza y ciclovía siguen solo con la fanfarria. En tono sobrio (crisis, dictadura, cementerio) no suena la llegada. Con movimiento reducido el sonido de llegada suena igual, sin la animación.
+
+**Síntesis** (`tools/audio/generar_sonidos.py campanilla tren bus`, sin muestras de terceros): campana de mano con parciales inarmónicos; tren con zumbido del motor que baja, golpes de ruedas en las juntas cada vez más espaciados y un aviso genérico de dos tonos (no el de ninguna red real); bus con motor grave, soplo del freno de aire y dos toques de bocina. Volumen -8 dB en `Feedback.VOLUMENES`.
+
+**Pruebas:** `tests/test_sonidos_inauguracion.gd` (familias de `LLEGADA` existen, sonidos registrados y archivos de 0,5 a 4 s).
+
