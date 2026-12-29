@@ -23874,3 +23874,7 @@ msgstr "Cost of the games to the treasury: about %s points in total. Your term p
 
 msgid "Si después no hay quién los use, pueden quedar como elefante blanco."
 msgstr "If nobody uses them afterwards, they can end up as white elephants."
+
+msgctxt "firma"
+msgid "Presidencia de la República"
+msgstr "President of the Republic"
