@@ -8,7 +8,8 @@ static func enganchar(b: BaseButton) -> void:
 	if not Disposicion.escritorio:
 		return
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	b.mouse_entered.connect(completar.bind(b))
+	if not b.mouse_entered.is_connected(completar.bind(b)):  # un botón que cambia de lugar vuelve a entrar al árbol
+		b.mouse_entered.connect(completar.bind(b))
 
 
 ## Rellena la pista vacía del botón con su texto (el texto puede cambiar después de crearlo, por eso se lee al entrar el ratón).

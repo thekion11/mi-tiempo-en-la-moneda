@@ -29,6 +29,31 @@
   "texto_marca": "lo que tu nueva estación conservó del barrio"
  },
  "donde": {
+  "libre_metro": {
+   "A": [
+    "subterranea"
+   ]
+  },
+  "libre_viaducto": {
+   "A": [
+    "elevada"
+   ]
+  },
+  "libre_tranvia": {
+   "A": [
+    "superficie"
+   ]
+  },
+  "libre_tren": {
+   "A": [
+    "superficie"
+   ]
+  },
+  "libre_buses": {
+   "A": [
+    "superficie"
+   ]
+  },
   "prop_metro_suroriente": {
    "A": [
     "subterranea"

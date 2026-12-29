@@ -89,7 +89,7 @@
   "hechos.obra": "You cut the ribbon on {obra}.",
   "hechos.obras_varias": "You cut the ribbon on {obra} and {obras_otras}.",
   "hechos.empresa": "You also left {empresa} up and running.",
-  "hechos.metro": "Your Metro line, “{linea}”, made it onto the map.",
+  "hechos.metro": "Your line “{linea}” made it onto the map.",
   "hechos.obras_epoca": "You finished {obras_txt}.",
   "hechos.campana": "You toured the country with {promesas} promises under your arm, but didn't get to keep any of them from La Moneda.",
   "personas.region": "In {region} they loved you like nowhere else ({region_aprob} % at the close).",

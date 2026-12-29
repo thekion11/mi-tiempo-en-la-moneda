@@ -81,6 +81,8 @@ func _correr() -> void:
 	var vistos := 0
 	var cache := {}
 	for ruta in _archivos("res://game"):
+		if ruta.ends_with("/colores_linea.gd"):  # colores de las líneas del jugador: deben distinguirse de las diez reales
+			continue
 		var lineas := FileAccess.get_file_as_string(ruta).split("\n")
 		for n in range(lineas.size()):
 			var l: String = lineas[n]
