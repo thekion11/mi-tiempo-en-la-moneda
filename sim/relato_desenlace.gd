@@ -207,7 +207,8 @@ static func _destino(m: MotorTurno, pj: String, clave: String) -> Dictionary:
 	var cargo := String(b.get("cargo", ""))
 	if String(b.get("tipo", "")) == "ministro" and not m.estado.gabinete.has(pj) and cargo != "":
 		# repaso 29-dic: quien dejó el gabinete (p. ej. el ministro de Hacienda reemplazado que después te traicionó) no aparece con la
-		# misma cartera que el titular de hoy; la forma es neutra en género (los ministros no traen género en los datos)
+		# misma cartera que el titular de hoy; la forma es neutra en género (los ministros no traen género en los datos) y sin artículo, porque
+		# las carteras de época no son «Ministerio» («Secretaría de Hacienda», «Real Hacienda», «Maestre de campo general del Reino»)
 		cargo = String(_tx().get("cargos", {}).get("extitular", "{cartera}")).format({"cartera": _t(cargo)})
 	return {"id": pj, "nombre": String(b["nombre"]), "cargo": cargo, "texto": t, "clave": clave}
 

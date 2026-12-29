@@ -190,7 +190,7 @@
     ]
   },
   "cargos": {
-    "extitular": "Extitular del {cartera}"
+    "extitular": "{cartera} · dejó el cargo"
   },
   "destinos": {
     "hacienda_bien": [
