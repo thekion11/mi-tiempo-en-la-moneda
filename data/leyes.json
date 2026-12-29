@@ -8512,7 +8512,7 @@
       "relacion_rechazar": -3.0
     },
     "suspension": {
-      "nota": "Registro de pendientes n.º 38 (dueño, 29-dic-2026: «esas 68 tambien agregalas»; docs/DISENO_SISTEMAS_V3.md §F). Cada cada_semanas se mira la relación media con los socios: si bajó caida_max puntos desde la de siempre, avisan; si en aviso_semanas no vuelve a caida_vuelve, suspenden el acuerdo. Suspendido deja de empujar la economía (uno real resta su peso × efecto_semanal, con el mismo tope) y las regiones que le venden pierden una vez region_base + region_peso × peso del acuerdo puntos de aprobación; las que compiten ganan region_compite de eso. Al volver, las regiones recuperan region_vuelve. Al firmar uno nuevo ganan las que venden y pierden las que compiten al_firmar de eso. opciones: qué hacer ante una tensión (cede: aprobación en las regiones que compiten). dejar: retirarse por decisión propia. No ceder se aplaude una vez cada aplauso_espera semanas (que plantarse en cadena no regale aprobación). semanas_anio: para decir en la hoja cuánta inversión falta al año. Todas las cifras son ILUSTRATIVAS.",
+      "nota": "Registro de pendientes n.º 38 (dueño, 29-dic-2026: «esas 68 tambien agregalas»; docs/DISENO_SISTEMAS_V3.md §F). Cada cada_semanas se mira la relación media con los socios: si bajó caida_max puntos desde la de siempre, avisan; si en aviso_semanas no vuelve a caida_vuelve, suspenden el acuerdo. Suspendido deja de empujar la economía (uno real resta su peso × efecto_semanal, con el mismo tope) y las regiones que le venden pierden una vez region_base + region_peso × peso del acuerdo puntos de aprobación; las que compiten ganan region_compite de eso. Al volver, las regiones recuperan region_vuelve. Al firmar uno nuevo ganan las que venden y pierden las que compiten al_firmar de eso. opciones: qué hacer ante una tensión (cede: aprobación en las regiones que compiten). dejar: retirarse por decisión propia; enfría a cada socio menos que caida_max, para que salir de un bloque no tumbe por sí solo lo firmado con cada país (29-dic-2026: con -10, dejar el CPTPP suspendía otros 9). No ceder se aplaude una vez cada aplauso_espera semanas (que plantarse en cadena no regale aprobación). semanas_anio: para decir en la hoja cuánta inversión falta al año. Todas las cifras son ILUSTRATIVAS.",
       "cada_semanas": 4,
       "caida_max": 10.0,
       "caida_vuelve": 5.0,
@@ -8526,9 +8526,9 @@
       "opciones": [
         {"id": "delegacion", "texto": "Enviar una delegación", "movimientos": 1, "capital": 2.0, "relacion": 8.0, "aprobacion": 0.0, "cede": 0.0, "dice": "La Cancillería se sentó a conversar y bajó el tono."},
         {"id": "ceder", "texto": "Ceder en un punto", "movimientos": 0, "capital": 0.0, "relacion": 12.0, "aprobacion": -0.5, "cede": -1.0, "dice": "Aceptaste una de sus exigencias y la conversación se destrabó."},
-        {"id": "firme", "texto": "No ceder", "movimientos": 0, "capital": 0.0, "relacion": -4.0, "aprobacion": 0.6, "cede": 0.0, "solo_aviso": true, "dice": "Te plantaste. Lo aplaudieron en casa, y suspendieron el acuerdo de inmediato.", "dice_repetido": "Te plantaste otra vez: suspendieron el acuerdo y ya casi nadie aplaudió."}
+        {"id": "firme", "texto": "No ceder", "movimientos": 0, "capital": 0.0, "relacion": -4.0, "aprobacion": 0.6, "cede": 0.0, "solo_aviso": true, "dice": "Te plantaste. Hubo aplausos en casa, y suspendieron el acuerdo de inmediato.", "dice_repetido": "Te plantaste otra vez: suspendieron el acuerdo y ya casi nadie aplaudió."}
       ],
-      "dejar": {"movimientos": 1, "relacion": -10.0}
+      "dejar": {"movimientos": 1, "relacion": -8.0}
     }
   },
   "ley_presupuestos": {
