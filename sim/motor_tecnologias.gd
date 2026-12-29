@@ -5,7 +5,7 @@ extends RefCounted
 ## empuja una vez la economía (MotorEconomia.ajustar), aplica sus efectos y un titular de aprobación. Hay `cupos_base` programas a la vez (uno más con el nodo «Ciencia» de C, V3-25); cada
 ## semana un programa puede retrasarse (`prob_retraso_semanal`, azar propio sembrado con la semilla, el ciclo, la semana y el id). Cancelar no
 ## devuelve lo gastado. Cifras ilustrativas en data/leyes.json › tecnologias.
-## Estado: estado.extra["tec"] = {activos: {id: semanas_avanzadas}, completas: [ids]}. Cada decisión es una entrada «ext» (módulo «tec»).
+## Estado: estado.extra["tec"] = {activos: {id: semanas_avanzadas}, completas: [ids], impulso: {id: días sueltos ganados con presupuesto extra}}. Cada decisión es una entrada «ext» (módulo «tec»).
 
 var _ref: WeakRef
 var m: MotorTurno:
@@ -27,6 +27,7 @@ func _cfg() -> Dictionary:
 	return _cfg_c
 
 
+const DIAS_SEMANA := 7.0
 const _SIN_TEC := {"activos": {}, "completas": []}  # = estado.extra.tec antes del primer programa (solo lectura)
 
 
@@ -157,6 +158,7 @@ func _iniciar(id: String) -> void:
 
 func _cancelar(id: String) -> void:
 	_est_rw()["activos"].erase(id)
+	(_est_rw().get("impulso", {}) as Dictionary).erase(id)
 	(_ref.get_ref() as MotorTurno).estado.registrar_accion("tec", {"id": id, "accion": "cancelar"})
 
 
@@ -195,11 +197,43 @@ func amanecer() -> void:
 			_completar(t)
 
 
+func para_presupuesto() -> Dictionary:
+	## {ministerio: [{carta_id, titulo, tipo, tec}]}: las investigaciones en curso como proyectos que el presupuesto extra puede acelerar
+	## (registro de pendientes n.º 40; docs/DISENO_SISTEMAS_V3.md §B: «puede acelerarse con presupuesto ministerial del sector»).
+	var c: Dictionary = _cfg().get("impulso", _SIN_TEC)
+	if activos().is_empty() or not c.has("ministerio"):
+		return {}
+	var ids: Array = activos().keys()
+	ids.sort()
+	return {String(c["ministerio"]): ids.map(func(id: Variant) -> Dictionary: return {"carta_id": "tec:" + String(id), "titulo": String(definicion(String(id))["nombre"]), "tipo": "investigacion", "tec": String(id)})}
+
+
+func dias_impulso(id: String) -> float:
+	## Días por semana que hoy adelanta el presupuesto extra, ya con el tope (para la interfaz).
+	return minf((_ref.get_ref() as MotorTurno).presupuesto.dias_investigacion(id), float(_cfg().get("impulso", {}).get("max_dias_semana", 0.0)))
+
+
+func impulsar(id: String, dias: float) -> void:
+	## Suma días de avance a un programa en curso (con tope semanal); cada 7 completan una semana, y puede terminarlo.
+	if dias <= 0.0 or not activos().has(id):
+		return
+	var est := _est_rw()
+	var imp: Dictionary = est.get_or_add("impulso", {})
+	imp[id] = float(imp.get(id, 0.0)) + minf(dias, float(_cfg()["impulso"]["max_dias_semana"]))
+	if float(imp[id]) < DIAS_SEMANA:
+		return
+	imp[id] = float(imp[id]) - DIAS_SEMANA
+	est["activos"][id] = int(est["activos"][id]) + 1
+	if semanas_restantes(id) <= 0:
+		_completar(definicion(id))
+
+
 func _completar(t: Dictionary) -> void:
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (§EX)
 	var id := String(t["id"])
 	var est := _est_rw()
 	est["activos"].erase(id)
+	(est.get("impulso", {}) as Dictionary).erase(id)
 	est["completas"].append(id)
 	if _m.mod != null and _m.mod.reglas != null:
 		_m.mod.reglas.invalidar()  # ReglasVigentes: la tecnología cambia en su lugar

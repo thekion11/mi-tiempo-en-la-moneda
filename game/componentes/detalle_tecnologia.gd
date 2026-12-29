@@ -137,6 +137,12 @@ func _armar() -> void:
 	datos.add_child(_dato(Idioma.t("Duración"), Tema.cuantos(int(t["semanas"]), "semana", "semanas")))
 	datos.add_child(_dato(Idioma.t("Costo por semana"), Idioma.t("≈ US$%d M") % roundi(UnidadFiscal.a_musd(motor.catalogo_leyes, float(t["costo_fiscal_semanal"])))))
 	_col.add_child(datos)
+	if est == "activa":  # n.º 40: el presupuesto extra a Ciencia la acelera
+		var dias := mt.dias_impulso(tec)
+		var ayuda := Tema.etiqueta(Idioma.t("Con el presupuesto extra de Ciencia gana %s días por semana.") % Tema.dec(dias, 1) if dias > 0.0
+				else Idioma.t("¿Más rápido? Dale presupuesto extra a Ciencia, en Hacienda: puede avanzar hasta un %d %% más por semana.") % roundi(100.0 * float(cfg["impulso"]["max_dias_semana"]) / MotorTecnologias.DIAS_SEMANA), 12, Tema.bien() if dias > 0.0 else Tema.ORO)
+		ayuda.name = "ImpulsoTec"
+		_col.add_child(ayuda)
 	_relaciones(mt, t)
 	_botones(mt, est)
 

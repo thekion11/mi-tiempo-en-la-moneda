@@ -3041,3 +3041,9 @@ Quinta de las cinco ideas de metro que eligió el dueño («Prepara las cinco»,
 - **Regla:** lo que das (cumplir una meta de su sector, subir su índice) sube la lealtad de quien lo ejecuta; lo que exiges o quitas (bajar el índice, revisar errores, apurar una obra) la baja. Si esa cartera es cuota de un aliado, su partido también queda más o menos conforme.
 - **Usa la lealtad que ya existía** (la de las consultas de ministros, con su mismo tope): decide cuánto presupuesto extra sigue tus prioridades y cuánto fallan los encargos. No se agrega otro medidor.
 - **Se ve antes de tocar:** cada movimiento muestra la cara, el nombre, la lealtad de hoy y cuánto cambiaría; el aviso posterior dice cómo lo tomó. `sim/trato_ministros.gd`, `game/componentes/linea_trato.gd` y `tests/test_trato_ministros.gd`.
+
+## El presupuesto a Ciencia acelera la investigación (29-dic-2026)
+
+- **Pedido:** entrada 40 del registro de pendientes (`docs/DISENO_SISTEMAS_V3.md` §B: «puede acelerarse con presupuesto ministerial del sector»). Mario, 29-dic: «esas 68 tambien agregalas».
+- **Regla:** cada investigación en curso es un proyecto del Ministerio de Ciencia, igual que una obra lo es de Obras Públicas: se puede priorizar al darle presupuesto extra y avanza con la misma cuenta (nivel del refuerzo por la parte que el ministro dedica a tus prioridades). Tope: 3,5 días por semana, la mitad más rápido, como decía el diseño. Cifras ilustrativas en `data/leyes.json` › `tecnologias` › `impulso`.
+- **Se ve:** la ficha del programa y su detalle dicen cuántos días gana por semana; si no tiene extra, dónde dárselo. `tests/test_presupuesto_ciencia.gd`.

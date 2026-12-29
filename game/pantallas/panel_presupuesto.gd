@@ -81,12 +81,18 @@ static func _fila(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Calla
 	return FilasUI.tarjeta(v, Tema.PANEL, Tema.ORO if abierta else Color(0, 0, 0, 0))
 
 
+static func _titulo(c: Dictionary) -> String:
+	## El proyecto como se lee en la lista; una investigación en curso lo dice.
+	var t := Idioma.t(String(c["titulo"]))
+	return Idioma.t("Investigación: %s") % t if String(c.get("tipo", "")) == "investigacion" else t
+
+
 static func _detalle(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Callable, al_cambio: Callable) -> Control:
 	var slot := String(m["slot"])
 	var v := FilasUI.col(6)
 	v.add_child(_alineada(float(m["fraccion_alineada"]), float(m["riesgo_desvio"])))
 	if bool(m["activo"]):
-		var nombres: Array = m["candidatos"].filter(func(c: Dictionary) -> bool: return (m["prioridades"] as Array).has(c["carta_id"])).map(func(c: Dictionary) -> String: return String(c["titulo"]))
+		var nombres: Array = m["candidatos"].filter(func(c: Dictionary) -> bool: return (m["prioridades"] as Array).has(c["carta_id"])).map(func(c: Dictionary) -> String: return _titulo(c))
 		v.add_child(Tema.etiqueta(Idioma.t("Prioridades: %s") % (", ".join(nombres) if not nombres.is_empty() else Idioma.t("las del sector, en orden")), 11, Tema.TEXTO_SUAVE))
 		return v
 	if not bool(m["puede_asignar"]):
@@ -101,7 +107,7 @@ static func _detalle(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Ca
 		for c: Dictionary in cands.slice(0, 6):
 			var chk := CheckButton.new()
 			Interruptor.aplicar(chk)
-			chk.text = Idioma.t(String(c["titulo"]))
+			chk.text = _titulo(c)
 			chk.custom_minimum_size = Vector2(0, Tema.TACTIL)
 			chk.add_theme_font_size_override("font_size", 12)
 			chk.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

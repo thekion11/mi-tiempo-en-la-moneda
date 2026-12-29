@@ -84,6 +84,11 @@ func _sectores() -> Dictionary:
 				if not por.has(sl):
 					por[sl] = []
 				por[sl].append({"carta_id": cid, "titulo": _titulo(cid, x), "tipo": String(par[0])})
+	var invest := _m.mod.tecnologias.para_presupuesto() if _m.mod != null else {}  # n.º 40: las investigaciones en curso son proyectos de Ciencia
+	for slot in invest:
+		if not por.has(slot):
+			por[slot] = []
+		(por[slot] as Array).append_array(invest[slot])
 	for p in e.promesas_pendientes():
 		var cid := String(p["carta_id"])
 		var sl := _slot_de_carta(cid)
@@ -306,9 +311,23 @@ func amanecer() -> void:
 			if String(p["etapa"]) != "" and _es_del_sector(String(p["carta_id"]), String(slot)):
 				var da: int = int(ef["dias_ley_prioridad"]) if prio.has(String(p["carta_id"])) else int(ef["dias_ley_propia"])
 				p["dia_etapa_fin"] = maxi(e.dia_actual, int(p["dia_etapa_fin"]) - da)
+		for x in _m.mod.tecnologias.para_presupuesto().get(String(slot), []):  # n.º 40: el extra a Ciencia acelera sus investigaciones
+			_m.mod.tecnologias.impulsar(String(x["tec"]), float(ef["dias_obra_prioridad"] if prio.has(String(x["carta_id"])) else ef["dias_obra_propia"]))
 		_m.fx.sumar_ind("riesgo_ejecucion", float(ef["riesgo_ejecucion"]), "presupuesto extra bien dirigido")
 		if _m.rng.randf() < (1.0 - f) * float(c["desvio"]["prob_base"]):
 			_incidente(String(slot), f)
+
+
+func dias_investigacion(tec: String) -> float:
+	## Días por semana que hoy le suma el presupuesto extra a una investigación en curso, antes del tope (0 si Ciencia no tiene extra).
+	var inv: Dictionary = (_ref.get_ref() as MotorTurno).mod.tecnologias.para_presupuesto()
+	for slot in inv:
+		for x in inv[slot]:
+			if String(x["tec"]) == tec and _activos().has(slot):
+				var act: Dictionary = _activos()[slot]
+				var ef := _efecto(String(act["nivel"]), fraccion_alineada(String(slot)))
+				return float(ef["dias_obra_prioridad"] if _prioritarios(String(slot), act).has(String(x["carta_id"])) else ef["dias_obra_propia"])
+	return 0.0
 
 
 func _incidente(slot: String, f: float) -> void:
