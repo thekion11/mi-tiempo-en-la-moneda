@@ -10,6 +10,8 @@ from pathlib import Path
 
 EPOCAS = Path(__file__).resolve().parent.parent / "data" / "epocas"
 TIPOS = ("designados", "vitalicios")
+POSICIONES = ("gobierno", "oposicion", "dividido")  # las de tools/epocas_comun.py
+MAX_BLOQUE = 40  # data/escenarios/reglas.json › max_nombre: el bloque de un partido del escenario
 
 
 def _fecha(f) -> bool:
@@ -52,6 +54,9 @@ def revisar(inst: dict, fuentes: dict) -> list:
     bloques = inst.get("bloques", {})
     if any(not isinstance(b.get("nombre"), str) or not b["nombre"] or not isinstance(b.get("sigla"), str) or not b["sigla"] for b in bloques.values()):
         err.append("congreso.institucionales.bloques: nombre y sigla")
+    aprox = inst.get("bloque_aproximado", {})
+    if not isinstance(aprox, dict) or set(aprox) != set(POSICIONES) or any(not isinstance(v, str) or not v or len(v) > MAX_BLOQUE for v in aprox.values()):
+        err.append(f"congreso.institucionales.bloque_aproximado: un texto de 1 a {MAX_BLOQUE} caracteres por posición {POSICIONES}")
     gobs = _gobiernos()
     for gid, lista in inst.get("gobiernos", {}).items():
         q = f"congreso.institucionales.gobiernos.{gid}"
@@ -61,8 +66,9 @@ def revisar(inst: dict, fuentes: dict) -> list:
         bandos = {b["id"]: b for b in gobs[gid].get("bandos", [])}
         n = 0
         for x in lista:
-            if x.get("bloque") not in bloques or x.get("fuente") not in fuentes or not isinstance(x.get("de"), dict) or not x["de"]:
-                err.append(f"{q}: bloque conocido, fuente conocida y «de» con los bandos de donde salen")
+            if x.get("bloque") not in bloques or x.get("fuente") not in fuentes or not isinstance(x.get("de"), dict) or not x["de"] \
+                    or not isinstance(x.get("aproximado", False), bool):
+                err.append(f"{q}: bloque conocido, fuente conocida, «de» con los bandos de donde salen y «aproximado» verdadero o falso")
                 continue
             for bid, k in x["de"].items():
                 if bid not in bandos or not _entero(k) or k < 1 or k > int(bandos[bid].get("escanos_senado") or 0):
@@ -77,6 +83,9 @@ def revisar(inst: dict, fuentes: dict) -> list:
 
 
 def copia(inst: dict) -> dict:
-    """Lo que va en indice.json › escenario.cascara.institucionales: tramos, bloques y gobiernos sin notas ni fuentes."""
+    """Lo que va en indice.json › escenario.cascara.institucionales: tramos, bloques y gobiernos sin notas ni fuentes. La marca
+    «aproximado» de un bloque pasa (revisión del 29-dic-2026): el juego la muestra en el bloque del partido (bloque_aproximado)."""
     return {"tramos": [{k: t[k] for k in ("tipo", "desde", "hasta", "senadores")} for t in inst["tramos"]], "bloques": inst["bloques"],
-            "gobiernos": {g: [{"bloque": x["bloque"], "de": x["de"]} for x in lista] for g, lista in inst["gobiernos"].items()}}
+            "bloque_aproximado": inst["bloque_aproximado"],
+            "gobiernos": {g: [dict({"bloque": x["bloque"], "de": x["de"]}, **({"aproximado": True} if x.get("aproximado") else {})) for x in lista]
+                          for g, lista in inst["gobiernos"].items()}}

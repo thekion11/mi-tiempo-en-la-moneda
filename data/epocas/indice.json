@@ -21429,6 +21429,11 @@
       "sigla": "DPRES"
      }
     },
+    "bloque_aproximado": {
+     "gobierno": "Gobierno (inclinación aproximada)",
+     "oposicion": "Oposición (inclinación aproximada)",
+     "dividido": "Dividido (inclinación aproximada)"
+    },
     "gobiernos": {
      "gob_aylwin_1990": [
       {
@@ -21451,13 +21456,15 @@
        "bloque": "regimen",
        "de": {
         "ind_d_2000": 8
-       }
+       },
+       "aproximado": true
       },
       {
        "bloque": "presidente",
        "de": {
         "pdc_2000": 3
-       }
+       },
+       "aproximado": true
       }
      ]
     }

@@ -340,6 +340,8 @@ static func _partido(datos: Dictionary, b: Dictionary, i: int, sen: int, cam: in
 	for eje in ["eco", "inst"]:
 		ide[eje] = clampf(float((b.get("ideologia", {}) as Dictionary).get(eje, 0.0)), -1.0, 1.0)
 	var bloque := String((cfg.get("alias_bloque", {}) as Dictionary).get(String(b.get("posicion", "")), b.get("posicion", "")))
+	if String(b.get(EpocaDesignados.BLOQUE, "")) != "":
+		bloque = String(b[EpocaDesignados.BLOQUE])  # senadores no electos de inclinación aproximada (EpocaDesignados.separar)
 	var n := {"n": i + 1, "bloque": bloque}
 	var sigla := _sigla(String(b.get("sigla", "")) if reales else String(cfg.get("sigla_generica", "")).format(n), String(b.get("nombre", "")), usados["sigla"], r)
 	var nombre := _unico(_texto(String(b.get("nombre", "")) if reales else String(cfg.get("nombre_generico", "")).format(n), int(r.get("max_nombre", 0)), r), usados["nombre"], r)

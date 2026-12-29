@@ -5,6 +5,9 @@ extends SceneTree
 ## cubre 1998, y el de 2000, que cubre 2005) traen sus senadores no electos en bandos propios con escaños fijos y sin diputados; desde 2006,
 ## ninguno. (3) En una partida de 1990 cuentan en el Senado de 47 pero no se eligen (la elección reparte 38) ni entran a la coalición.
 ## (4) Campos malos rechazados y una partida normal sin cambios.
+## (5) Revisión del 29-dic: el reparto de 2000 (8 de la oposición y 3 del gobierno) es aproximado y el juego lo dice: el bloque de esos
+## partidos es «Oposición (inclinación aproximada)» / «Gobierno (inclinación aproximada)», en inglés «(approximate lean)», y se ve en
+## la Coalición; los de 1990 y 1994 llevan el bloque de siempre.
 
 const AYLWIN := "gob_aylwin_1990"
 const G1994 := "gob_presidencia_1994"
@@ -81,6 +84,61 @@ func _partida(datos: Dictionary) -> void:
 	_check(not (datos["leyes"]["hemiciclo"] as Dictionary).has(EscenarioCamaras.HC_INST), "las leyes de los datos no cambian")
 
 
+func _bloques(esc: Dictionary) -> Dictionary:
+	## {id del partido no electo: alias_bloque}.
+	var out := {}
+	var inst: Array = _inst(esc).get("partidos", [])
+	for a in esc["partidos"]["agregar"]:
+		if String(a["id"]) in inst:
+			out[String(a["id"])] = String(a.get("alias_bloque", ""))
+	return out
+
+
+func _aproximado(datos: Dictionary) -> void:
+	var cfg: Dictionary = Epoca.indice().get("escenario", {})
+	var marcas := 0
+	for x in ((cfg["cascara"]["institucionales"]["gobiernos"] as Dictionary).get(G2000, []) as Array):
+		marcas += 1 if bool(x.get("aproximado", false)) else 0
+	_check(marcas == 2, "2000: indice.json trae la marca «aproximado» en los dos bloques (importador; %d)" % marcas)
+	var b2000 := _bloques(_esc(datos, G2000))
+	_check(b2000.get("ep_inst_regimen", "") == "Oposición (inclinación aproximada)", "2000: designados del CSN y la Suprema, «Oposición (inclinación aproximada)» (%s)" % b2000)
+	_check(b2000.get("ep_inst_presidente", "") == "Gobierno (inclinación aproximada)", "2000: designados del Presidente, «Gobierno (inclinación aproximada)»")
+	for gob in [AYLWIN, G1994]:
+		var b := _bloques(_esc(datos, gob))
+		_check(not b.is_empty() and b.values().all(func(v: String) -> bool: return not v.contains("aproximada")), "%s: bloque sin marca (%s)" % [gob, b])
+	for a in _esc(datos, G2000)["partidos"]["agregar"]:
+		if not String(a["id"]).begins_with("ep_inst_"):
+			_check(not String(a.get("alias_bloque", "")).contains("aproximada"), "2000: «%s» (electo) sin marca" % a["nombre"])
+	Idioma.aplicar("en")
+	_check(Idioma.t("Oposición (inclinación aproximada)") == "Opposition (approximate lean)" and Idioma.t("Gobierno (inclinación aproximada)") == "Government (approximate lean)",
+		"en inglés: «(approximate lean)» (%s)" % Idioma.t("Oposición (inclinación aproximada)"))
+	Idioma.aplicar("es")
+	# En la partida: la Coalición muestra el bloque de los no electos.
+	var respuestas: Array[Dictionary] = []
+	for p in datos["ideologia"]["preguntas"]:
+		respuestas.append(p["opciones"][1])
+	var partido := GeneradorPartido.construir_partido("Partido Prueba", "PRU", "metropolitana", respuestas, datos["ideologia"])
+	partido["escenario"] = _esc(datos, G2000)
+	var m := Partida.crear(datos, 5, partido)
+	_check(String(m.coalicion.partidos.get("ep_inst_regimen", {}).get("alias_bloque", "")) == "Oposición (inclinación aproximada)", "2000: el catálogo de la partida guarda el bloque aproximado")
+	var panel := PanelCoalicion.crear(m, func(_t: String) -> void: pass, func() -> void: pass)
+	var textos := PackedStringArray()
+	for n in panel.find_children("BloqueInstitucional", "", true, false):
+		textos.append((n as Label).text)
+	_check(textos.size() == 2 and "\n".join(textos).contains("Bloque: Oposición (inclinación aproximada)") and "\n".join(textos).contains("Bloque: Gobierno (inclinación aproximada)"),
+		"2000: la Coalición dice el bloque aproximado de los no electos: %s" % [textos])
+	panel.free()
+	Idioma.aplicar("en")
+	panel = PanelCoalicion.crear(m, func(_t: String) -> void: pass, func() -> void: pass)
+	textos = PackedStringArray()
+	for n in panel.find_children("BloqueInstitucional", "", true, false):
+		textos.append((n as Label).text)
+	_check("\n".join(textos).contains("Bloc: Opposition (approximate lean)"), "2000, en inglés: «Bloc: Opposition (approximate lean)»: %s" % [textos])
+	panel.free()
+	Idioma.aplicar("es")
+	LiberarMotor.liberar(m)
+
+
 func _malos(datos: Dictionary) -> void:
 	var base := _esc(datos, AYLWIN)
 	for i in [{"senadores": 47, "partidos": ["ep_inst_designados"]}, {"senadores": 9, "partidos": []}, {"senadores": 9, "partidos": ["a", "a"]},
@@ -102,6 +160,7 @@ func _correr() -> void:
 		_check(_inst(esc).is_empty(), "%s: sin senadores no electos" % g)
 		_check(not (esc["partidos"]["agregar"] as Array).any(func(a: Dictionary) -> bool: return String(a["id"]).begins_with("ep_inst_")), "%s: sin bandos de designados" % g)
 	_partida(datos)
+	_aproximado(datos)
 	_malos(datos)
 	var hoy := EscenarioCamaras.leyes(datos["leyes"], {})
 	_check(is_same(hoy, datos["leyes"]) and EscenarioCamaras.institucionales(hoy["hemiciclo"]) == 0, "partida normal: sin senadores no electos")

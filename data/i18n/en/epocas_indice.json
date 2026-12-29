@@ -2274,6 +2274,9 @@
   "escenario.cascara.ministerios.min_economia.nombres.3.corto": "Economy",
   "escenario.cascara.institucionales.bloques.designados.nombre": "Designated senators",
   "escenario.cascara.institucionales.bloques.regimen.nombre": "Designated (CSN, Supreme Court), life",
-  "escenario.cascara.institucionales.bloques.presidente.nombre": "Presidential designees and life senator"
+  "escenario.cascara.institucionales.bloques.presidente.nombre": "Presidential designees and life senator",
+  "escenario.cascara.institucionales.bloque_aproximado.gobierno": "Government (approximate lean)",
+  "escenario.cascara.institucionales.bloque_aproximado.oposicion": "Opposition (approximate lean)",
+  "escenario.cascara.institucionales.bloque_aproximado.dividido": "Split (approximate lean)"
  }
 }

@@ -8,10 +8,13 @@ extends RefCounted
 ## Epoca.a_escenario los separa en bandos propios con sus escaños fijos (no se reparten como los electos) y marca el Senado del escenario
 ## con `congreso.institucionales` (EscenarioCamaras): no se eligen en la elección parlamentaria ni entran a la coalición, pero cuentan en
 ## el quórum y en la mayoría del Senado. Cada gobierno guarda el Senado de su primer día (los cambios dentro del mandato no se modelan).
-## Sin nombres de personas: bloques por su origen. Sin azar.
+## Sin nombres de personas: bloques por su origen. Sin azar. Un bloque marcado «aproximado» en los datos (2000: no hay fuente de la
+## afinidad de cada designado de 1998) lleva como bloque del partido el de `bloque_aproximado` según su posición («Oposición (inclinación
+## aproximada)»): se ve en la Coalición y en la ficha del escenario, en español y en inglés.
 
 const TIPOS := ["designados", "vitalicios"]
 const MARCA := "institucional"  # campo interno del bando separado (no viaja al escenario)
+const BLOQUE := "alias_bloque"  # bloque ya escrito del bando separado cuando su inclinación es aproximada («Oposición (inclinación aproximada)»)
 
 
 static func _cfg(cfg: Dictionary) -> Dictionary:
@@ -42,9 +45,12 @@ static func separar(cfg: Dictionary, g: Dictionary, bandos: Array) -> int:
 				b["escanos_senado"] = maxf(0.0, float(b["escanos_senado"]) - float(x["de"][String(b["id"])]))
 				k += int(x["de"][String(b["id"])])
 		var tipo: Dictionary = bl.get(String(x["bloque"]), {})
-		bandos.append({"id": "inst_" + String(x["bloque"]), "nombre": tipo.get("nombre", ""), "sigla": tipo.get("sigla", ""), MARCA: true,
+		var b := {"id": "inst_" + String(x["bloque"]), "nombre": tipo.get("nombre", ""), "sigla": tipo.get("sigla", ""), MARCA: true,
 			"ideologia": base.get("ideologia", {}), "posicion": base.get("posicion", ""), "region_fuerte": base.get("region_fuerte", ""),
-			"escanos_senado": k, "escanos_camara": 0, "peso_pct": 0, "lider": null})
+			"escanos_senado": k, "escanos_camara": 0, "peso_pct": 0, "lider": null}
+		if bool(x.get("aproximado", false)):  # sin fuente de su inclinación (2000): el bloque lo dice (Epoca._partido lo usa como alias_bloque)
+			b[BLOQUE] = String((_cfg(cfg).get("bloque_aproximado", {}) as Dictionary).get(String(b["posicion"]), ""))
+		bandos.append(b)
 		n += k
 	return n
 
