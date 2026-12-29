@@ -363,6 +363,7 @@ static func crear(motor: MotorTurno) -> Control:
 	var abrir := func(ln: Dictionary) -> void:
 		var cambio := func() -> void: refrescar[0].call()
 		capa.add_child(PanelLinea.crear(motor, ln, aviso.mostrar, cambio) if motor.mod.metro.funciona(String(ln["id"])) else PanelEstaciones.crear(motor, ln, aviso.mostrar, cambio))
+		aviso.move_to_front()  # lo que confirma se ve sobre la ficha
 	var sc: Container = VBoxContainer.new()  # la lista: en escritorio se desplaza ella; en el teléfono, toda la pantalla
 	if horizontal:
 		sc = ScrollContainer.new()

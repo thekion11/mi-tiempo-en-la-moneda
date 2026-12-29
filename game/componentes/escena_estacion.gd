@@ -110,6 +110,7 @@ func _calle(w: float, anden: float) -> void:
 func _cartel(w: float, anden: float) -> void:
 	var t := String(estacion.get("nombre", ""))
 	var f := Tema.fuente_titulo()
+	t = EscenaLinea.partir(t, f, 11, w * 0.6 - 18.0, 1)[0] if f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x > w * 0.6 - 18.0 else t
 	var ancho := minf(w * 0.6, f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 18.0)
 	var r := Rect2(w * 0.5 - ancho * 0.5, anden - 88.0, ancho, 17)
 	draw_style_box(Tema.caja(color, 4), r)

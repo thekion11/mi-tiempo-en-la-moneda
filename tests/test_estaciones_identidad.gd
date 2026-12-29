@@ -264,6 +264,83 @@ func _replay(d: Dictionary) -> void:
 	_check(Partida.reproducir(d, g) != null, "con entradas dañadas la partida carga")
 
 
+func _nombre(p: Control, op: String) -> String:
+	return (p.find_child("Op_" + op, true, false) as Button).accessibility_name
+
+
+func _tocar(p: Control, que: String) -> void:
+	(p.find_child(que, true, false) as Button).pressed.emit()
+
+
+func _cartas(d: Dictionary) -> void:
+	## Lo que dice cada carta, lo que se prueba y lo que se pierde al cambiar, comparado con el motor.
+	var m := AyudaRed.con_lineas(d, 6, 3, 60, 210)
+	var es := m.mod.estaciones
+	_cincuenta(m)
+	es.decidir("P1:0", "c:biblioteca")
+	es.decidir("P1:0", "m:barrio")
+	_cincuenta(m)
+	var veces := [0]
+	var avisos := []
+	var p := PanelEstaciones.crear(m, m.estado.lineas_jugador[0], func(t: String) -> void: avisos.append(t), func() -> void: veces[0] += 1)
+	root.add_child(p)
+	for est in [0, 1]:
+		_tocar(p, "Estacion%d" % est)
+		for parte: String in PanelEstaciones.PARTES:
+			var ya := String(es.elegido("P1", est).get(parte, ""))
+			for id: String in es.cfg()["partes"][parte]["opciones"]:
+				var dice := _nombre(p, parte + "_" + id)
+				var eti := "%d %s:%s (%s)" % [est, parte, id, dice]
+				if id == ya:
+					_check(dice.contains(Idioma.t("Ya está")) and not dice.contains(Idioma.t("Caja −%s") % ""), eti + ": lo puesto dice que ya está")
+					continue
+				var x := es.prever("P1:%d" % est, "%s:%s" % [parte, id])
+				var ap := float(x["ap"]) - float(x["pierde"])
+				_check(dice.contains(Idioma.t("Caja −%s") % Tema.dec(-float(x["caja"]), 2)), eti + ": su costo")
+				_check(dice.contains(Idioma.t("Aprob. %s") % Tema.dec_signo(ap, 2)) if absf(ap) >= 0.005 else not dice.contains((Idioma.t("Aprob. %s") % "").strip_edges()), eti + ": su aprobación")
+				var antes := {} if ya == "" else es.opcion(parte, ya)
+				for y: Array in PanelEstaciones.LARGO:
+					var dif := float(es.opcion(parte, id).get(y[0], 0.0)) - float(antes.get(y[0], 0.0))
+					_check(dice.contains(Idioma.t(y[1])) == (dif > 0.000001) and dice.contains(Idioma.t(y[2])) == (dif < -0.000001), eti + ": lo que da cada año")
+	_check(_nombre(p, "c_cafe").contains(Idioma.t("Deja caja")), "el café deja caja")
+	_tocar(p, "Estacion0")
+	_check(_nombre(p, "c_cafe").contains(Idioma.t("Gusta menos")), "cambiar la biblioteca por el café dice que gusta menos")
+	var chapa: Label = p.find_child("Probando", true, false)
+	_check(not chapa.visible, "sin probar, nada lo anuncia")
+	_tocar(p, "Op_c_cafe")
+	_check(chapa.visible and p._escena.estacion["comercio"] == "cafe" and es.elegido("P1", 0)["c"] == "biblioteca", "lo que se prueba se ve y se anuncia")
+	_check((p.find_child("Parte_c", true, false) as Button).text.contains("•") and (p.find_child("Parte_m", true, false) as Button).text.contains("✓"), "la mano distingue lo probado de lo puesto")
+	_tocar(p, "Parte_m")
+	_tocar(p, "Estacion1")
+	_check(not chapa.visible and p._escena.estacion["comercio"] == "", "la prueba es de una estación")
+	_tocar(p, "Estacion0")
+	_check(chapa.visible and p._escena.estacion["comercio"] == "cafe", "y no se pierde al volver")
+	_tocar(p, "Op_c_biblioteca")
+	_check(not chapa.visible, "volver a lo puesto deja de probar")
+	_check(_texto(p).contains("Ya está en esta estación.") and p.find_child("Poner_c_aqui", true, false) == null, "lo puesto no se vuelve a cobrar")
+	_tocar(p, "Op_c_cafe")
+	avisos.clear()
+	var antes_veces: int = veces[0]
+	_tocar(p, "Poner_c_aqui")
+	_check(avisos.size() == 1 and String(avisos[0]).contains(p._dice("c", "cafe", "nombre")) and veces[0] == antes_veces + 1 and not chapa.visible, "ponerlo avisa, actualiza la lista y deja de ser prueba (%s)" % [avisos])
+	m.estado.indicadores["fiscal"] = 0.0
+	_tocar(p, "Op_a_completo")
+	var b: Button = p.find_child("Poner_a_aqui", true, false)
+	_check(b.disabled and (p.find_child("CajaHoy", true, false) as Label).text.contains(Razones.texto({"razon": es.prever("P1:0", "a:completo")["razon"]})), "sin caja no se puede y el motivo está junto al botón")
+	p.free()
+	for x in [[0, "nombre", "detalle"], [2, "nombre_calle", "detalle_calle"]]:
+		var q := PanelEstaciones.crear(m, m.estado.lineas_jugador[x[0]], func(_t: String) -> void: pass)
+		root.add_child(q)
+		_tocar(q, "Op_a_completo")
+		_check(_nombre(q, "a_completo").begins_with(Idioma.t(es.opcion("a", "completo")[x[1]])) and _texto(q).contains(Idioma.t(es.opcion("a", "completo")[x[2]])), "la línea %d habla de su estación o su parada" % x[0])
+		q.free()
+	m.estado.etapa = "campana"
+	var fuera := PanelEstaciones.crear(m, m.estado.lineas_jugador[0], func(_t: String) -> void: pass)
+	root.add_child(fuera)
+	_check(_texto(fuera).contains("Ya no gobiernas") and fuera.find_child("Op_c_cafe", true, false) == null, "fuera del gobierno solo se miran")
+	fuera.free()
+
+
 func _pantalla(d: Dictionary) -> void:
 	for idioma in ["es", "en"]:
 		Idioma.aplicar(idioma)
@@ -290,6 +367,7 @@ func _pantalla(d: Dictionary) -> void:
 		_check(PanelEstaciones.resumen(m, m.estado.lineas_jugador[0]).contains("5"), "resumen")
 		p.queue_free()
 		await process_frame
+		_cartas(d)
 		var red := PantallaRed.crear(m)
 		root.add_child(red)
 		await process_frame

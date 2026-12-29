@@ -292,9 +292,11 @@ func _pantalla(d: Dictionary) -> void:
 			await process_frame
 			for l in p.find_children("*", "Label", true, false):
 				_check(not (l as Label).text.contains("{") and not (l as Label).text.contains("%s") and not (l as Label).text.contains("%d"), "%s/%s deja una marca sin llenar: %s" % [id, idioma, (l as Label).text])
+			_mano(m, p, id)
 			(p.find_child("Opcion%d" % (Huella.fnv32(id) % 3), true, false) as Button).pressed.emit()
 			_check(not m.mod.imprevistos.abierto().is_empty(), "%s: tocar una carta solo la elige" % id)
 			(p.find_child("Jugar", true, false) as Button).pressed.emit()
+			_check(p._elegida == Huella.fnv32(id) % 3, "%s: se juega la carta elegida" % id)
 			for i in range(30):
 				await process_frame
 			var fin: Button = p.find_child("Cerrar", true, false)
@@ -304,3 +306,36 @@ func _pantalla(d: Dictionary) -> void:
 			await process_frame
 			_check(String(dicho[0]) != "", "%s cuenta cómo salió" % id)
 	Idioma.aplicar("es")
+
+
+func _mano(m: MotorTurno, p: PanelImprevisto, id: String) -> void:
+	## Cada carta dice lo que el motor haría, con su dibujo; sin elegir una, no se juega.
+	var jugar: Button = p.find_child("Jugar", true, false)
+	_check(jugar.disabled, "%s: sin elegir no se juega" % id)
+	jugar.pressed.emit()
+	_check(not m.mod.imprevistos.abierto().is_empty(), "%s: jugar sin elegir no decide" % id)
+	var fuente := FileAccess.get_file_as_string("res://game/componentes/arte_obra.gd")
+	for k in range(3):
+		var x := m.mod.imprevistos.prever(k)
+		var c: CartaMano = p.find_child("CartaOpcion%d" % k, true, false)
+		var motivo := String(c.dibujo.get_bound_arguments()[0])
+		_check(motivo == ArteObra.DE_CASO[id][k] and (motivo in ["bombas", "acuerdo", "megafono"] or fuente.count("\"%s\"" % motivo) > ArteObra.DE_CASO.values().reduce(func(n: int, v: Array) -> int: return n + v.count(motivo), 0)), "%s/%d tiene su dibujo" % [id, k])
+		var dice := c._boton.accessibility_name
+		var ap := float(x["ap"])
+		_check(dice.contains("+" + Tema.cuantos(int(x["semanas"]), "semana", "semanas") if int(x["semanas"]) > 0 else Idioma.t("Sigue ya")), "%s/%d dice cuánto espera la obra (%s)" % [id, k, dice])
+		_check(dice.contains(Idioma.t("Se conserva")) == (float(x["marca"]) > 0.0), "%s/%d dice si queda algo (%s)" % [id, k, dice])
+		_check(absf(ap) < 0.05 or dice.contains(Idioma.t("Aprob. %s") % Tema.dec_signo(ap, 1)), "%s/%d dice su aprobación (%s)" % [id, k, dice])
+		_check(dice.contains(Idioma.t("Riesgo %s") % Tema.pct_frac(float(x["prob_mal"]))) == (float(x["prob_mal"]) > 0.0), "%s/%d dice su riesgo (%s)" % [id, k, dice])
+		_check(dice.contains(Idioma.t("Hoy no se puede")) != bool(x["puede"]), "%s/%d dice si se puede (%s)" % [id, k, dice])
+		c._boton.pressed.emit()
+		_check(p._detalle.text == p._nota(x) and c.elegida, "%s/%d explica la carta tocada" % [id, k])
+		_check(c.mouse_filter == Control.MOUSE_FILTER_PASS and c._boton.mouse_filter == Control.MOUSE_FILTER_PASS, "deslizar sobre la carta mueve la hoja")
+	m.estado.indicadores["fiscal"] = 0.0
+	p._elegir(0)
+	for k in range(3):
+		var x := m.mod.imprevistos.prever(k)
+		if String(x["razon"]) == "fiscal_insuficiente":
+			p._elegir(k)
+			_check(jugar.disabled and (p.find_child("CartaOpcion%d" % k, true, false) as CartaMano)._boton.accessibility_name.contains((Idioma.t("Falta caja: %s") % "").strip_edges()), "%s/%d: sin caja lo dice la carta" % [id, k])
+	m.estado.indicadores["fiscal"] = 50.0
+	p._elegir(-1)

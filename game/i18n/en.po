@@ -21758,3 +21758,33 @@ msgstr "Shops"
 
 msgid "En todas las que faltan:"
 msgstr "In every one still without:"
+
+msgid "Hoy no se puede"
+msgstr "Not possible today"
+
+msgid "Falta caja: %s"
+msgstr "Short: costs %s"
+
+msgid "Va muy llena"
+msgstr "Too crowded"
+
+msgid "Después"
+msgstr "Later"
+
+msgid "Probando: %s"
+msgstr "Trying: %s"
+
+msgid "Gusta menos"
+msgstr "Liked less"
+
+msgid "Menos viajes"
+msgstr "Fewer trips"
+
+msgid "Tienes %s de caja."
+msgstr "You have %s of treasury."
+
+msgid "Menos caja"
+msgstr "Less money"
+
+msgid "Gusta más"
+msgstr "Liked more"

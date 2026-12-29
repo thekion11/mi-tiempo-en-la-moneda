@@ -58,6 +58,18 @@ func _fichas(_p: Dictionary) -> Array:
 	return []
 
 
+static func caja_corta(p: Dictionary) -> String:
+	## El costo como se lee: con dos decimales si es muy chico o si no alcanza (si no, «cuesta 0,3» y «tienes 0,3» se contradicen).
+	return Tema.dec(-float(p["caja"]), 2 if -float(p["caja"]) < 0.05 or String(p["razon"]) == "fiscal_insuficiente" else 1)
+
+
+func _ficha_caja(p: Dictionary) -> Array:
+	## [] si no cuesta nada.
+	if float(p["caja"]) > -0.005:
+		return []
+	return [[(Idioma.t("Falta caja: %s") if String(p["razon"]) == "fiscal_insuficiente" else Idioma.t("Caja −%s")) % caja_corta(p), -1]]
+
+
 func _dibujo(_k: int) -> Callable:
 	return Callable()
 
@@ -151,25 +163,35 @@ func _armar() -> void:
 	var ops: Array = _dia["datos"]["opciones"]
 	_mano = []
 	for k in range(ops.size()):
-		var carta := CartaMano.crear("Opcion%d" % k, _t(String(ops[k]["texto"])), _dibujo(k), 58.0 if Tema.pantalla_baja() else CartaMano.ALTO_DIBUJO)
+		var carta := CartaMano.crear("Opcion%d" % k, _t(String(ops[k]["texto"])), _dibujo(k))
 		carta.tocada.connect(_elegir.bind(k))
 		_mano.append(carta)
 		fila.add_child(carta)
-	_col.add_child(fila)
+	var aire := MarginContainer.new()  # que no se corte el brillo de la carta elegida
+	for lado in ["left", "right"]:
+		aire.add_theme_constant_override("margin_" + lado, 6)
+	aire.add_child(fila)
+	_col.add_child(aire)
 	_detalle = Tema.etiqueta("", 13, Tema.TEXTO)
 	_detalle.name = "Detalle"
 	_col.add_child(_detalle)
 	_jugar = Tema.boton("Jugar esta carta", Tema.ORO, Tema.TINTA, 15, 50)
 	_jugar.name = "Jugar"
 	_jugar.pressed.connect(func() -> void:
-		_decidir(_sel)
+		if _sel >= 0 and not _jugar.disabled:
+			_decidir(_sel)
 		if not _res.is_empty():
 			_armar())
-	_col.add_child(_jugar)
-	var luego := Tema.boton("Decidir después", Tema.OCEANO, Tema.TEXTO, 13, 44)
+	var pie := HBoxContainer.new()
+	pie.add_theme_constant_override("separation", 8)
+	var luego := Tema.boton("Después", Tema.OCEANO, Tema.TEXTO, 13, 50)
+	luego.accessibility_name = Idioma.t("Decidir después")
 	luego.name = "Despues"
 	luego.pressed.connect(queue_free)
-	_col.add_child(luego)
+	pie.add_child(luego)
+	_jugar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pie.add_child(_jugar)
+	_col.add_child(pie)
 	_elegir(-1)
 
 
