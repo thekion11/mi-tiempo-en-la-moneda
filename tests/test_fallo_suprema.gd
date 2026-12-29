@@ -5,7 +5,8 @@ extends SceneTree
 ## la paraliza; un decreto ya detenido no se detiene dos veces; y el perfil del ministro que nombraste pesa en la probabilidad
 ## (independiente > neutro > cercano > 0), como dice el diseño de instituciones §5. Repaso 29-dic: se revierte la mitad de lo que de
 ## verdad ganaste al dictarlo (con su escala y en su región; lo que costó no vuelve), sin sus efectos a futuro; solo un decreto que
-## rigió (no una cadena nacional, una gira ni una carta que nunca rigió); y la obra se detiene sin avanzar ni retroceder.
+## rigió (no una cadena nacional, una gira ni una carta que nunca rigió); y la obra se detiene sin avanzar ni retroceder, la vista dice
+## «Detenida por la Corte Suprema» (no «por un imprevisto») y la marca se borra al terminar la pausa.
 
 const TIPO := "tu_juez_falla_en_contra"
 const D1 := "hac_regla_fiscal"
@@ -23,6 +24,7 @@ func _check(c: bool, msg: String) -> void:
 
 
 func _init() -> void:
+	await process_frame  # se cambia el idioma a inglés (ObrasLista.detenida): sin el árbol en marcha, Godot aborta al salir
 	datos = Datos.cargar_todo()
 	_sin_decretos()
 	_decreto()
@@ -193,6 +195,14 @@ func _obra() -> void:
 	var semanas := ceili(float(cfg["obra_dias"]) / float(m.estado.dias_por_turno))
 	_check(int(o.get("pausa", 0)) == semanas and int(o["dias_totales"]) == dias, "la obra se detiene %d semanas sin cambiar su largo (pausa %d, %d -> %d días)" % [semanas, int(o.get("pausa", 0)), dias, int(o["dias_totales"])])
 	_check(is_equal_approx(m.estado.ind("fiscal"), f0), "detener la obra no toca el decreto anterior")
+	_check(String(o.get("pausa_por", "")) == "suprema", "la obra queda marcada como detenida por la Corte Suprema (%s)" % o.get("pausa_por", ""))
+	Idioma.aplicar("es")
+	var txt := ObrasLista.detenida(m, o)
+	_check(txt.begins_with("Detenida por la Corte Suprema: ") and not txt.contains("imprevisto"), "la vista dice que la detuvo la Corte Suprema (%s)" % txt)
+	Idioma.aplicar("en")
+	txt = ObrasLista.detenida(m, o)
+	_check(txt.begins_with("Halted by the Supreme Court: "), "en inglés: “Halted by the Supreme Court” (%s)" % txt)
+	Idioma.aplicar("es")
 	var av := int(o["dias_avanzados"])
 	var fase := int(o["fase"])
 	for _k in range(3):
@@ -200,6 +210,12 @@ func _obra() -> void:
 		m.terminar_turno()
 	_check(int(o["dias_avanzados"]) == av and int(o["fase"]) >= fase, "detenida no avanza ni retrocede de fase (%d -> %d días, fase %d -> %d)" % [av, int(o["dias_avanzados"]), fase, int(o["fase"])])
 	_check((m.mod.nom.leer().get("detenidos", []) as Array).has("%d:%s" % [m.estado.ciclo, String(o["id"])]), "queda detenida en este gobierno (con su ciclo)")
+	for _k in range(semanas):  # termina la pausa: la marca se borra con ella
+		if int(o.get("pausa", 0)) <= 0 or not m.estado.obras_en_curso.has(o):
+			break
+		m.estado.semanas_en_crisis = 0
+		m.terminar_turno()
+	_check(int(o.get("pausa", 0)) <= 0 and not o.has("pausa_por"), "al terminar la pausa se borra la marca de la Corte Suprema (pausa %d, %s)" % [int(o.get("pausa", 0)), o.get("pausa_por", "-")])
 	m.cerrar()
 
 

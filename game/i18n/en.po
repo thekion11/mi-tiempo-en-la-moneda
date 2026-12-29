@@ -21363,6 +21363,9 @@ msgstr "Otherwise the team takes the slowest way out (%s stopped), with no cost 
 msgid "Las obras bajo tierra encuentran historia; las que van por la calle o en altura, vecinos."
 msgstr "Digging underground, you run into history; building at street level or up high, you run into neighbors."
 
+msgid "Detenida por la Corte Suprema: %s"
+msgstr "Halted by the Supreme Court: %s"
+
 msgid "Detenida por un imprevisto: %s"
 msgstr "Stopped by a setback: %s"
 

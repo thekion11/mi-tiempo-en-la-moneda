@@ -9,7 +9,7 @@ extends RefCounted
 ## Repaso 29-dic: al dictar un decreto con un fallo en espera, `medir` guarda lo que de verdad cambió (con la escala con que se jugó y en
 ## la región donde cayó: Nombramientos.st()["rigen"]); el fallo devuelve `revierte` de lo que ganaste (solo los cambios a favor: revertir
 ## no regala lo que el decreto costó), en la misma región, y cancela sus efectos a futuro. Una obra se detiene de verdad: obra["pausa"]
-## (semanas sin avanzar, como un imprevisto; MotorObras.avanzar). Si no hay nada, no hay fallo: se vuelve a mirar cada semana y, pasadas
+## (semanas sin avanzar, como un imprevisto; MotorObras.avanzar) y obra["pausa_por"] = "suprema" mientras dure, para que la vista diga quién la detuvo. Si no hay nada, no hay fallo: se vuelve a mirar cada semana y, pasadas
 ## `espera_semanas`, se descarta. Decreto: carta sin ley, propuesta ni obra, fuera de `categorias_fuera` (política y oposición: cadenas,
 ## giras, mesas, cumbres), de `modos_fuera` (inauguraciones) y de `no_decretos` (campañas, ferias, mesas, cabildos, estudios). Sin RNG.
 
@@ -117,6 +117,7 @@ static func detener(m: MotorTurno, nom: Nombramientos, obj: Dictionary, cfg: Dic
 		for o in e.obras_en_curso:
 			if String(o["id"]) == String(obj["obra"]):
 				o["pausa"] = int(o.get("pausa", 0)) + ceili(float(cfg["obra_dias"]) / float(e.dias_por_turno))
+				o["pausa_por"] = "suprema"  # la vista dice que la detuvo la Corte Suprema, no un imprevisto; se borra al terminar la pausa
 	else:
 		obj["rec"]["det"] = true
 		for x in obj["rec"]["ef"]:

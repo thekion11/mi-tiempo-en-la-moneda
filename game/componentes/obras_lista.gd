@@ -116,8 +116,12 @@ static func espera_respuesta(motor: MotorTurno, o: Dictionary) -> bool:
 
 
 static func detenida(motor: MotorTurno, o: Dictionary) -> String:
-	## Por qué no avanza una obra con `pausa`: espera tu respuesta o cuánto le falta.
-	return Idioma.t("Detenida: un imprevisto espera tu respuesta") if espera_respuesta(motor, o) else Idioma.t("Detenida por un imprevisto: %s") % Tema.cuantos(int(o["pausa"]), "semana más", "semanas más")
+	## Por qué no avanza una obra con `pausa`: la detuvo la Corte Suprema (pausa_por = "suprema"), un imprevisto espera tu respuesta o
+	## cuánto le falta al imprevisto.
+	var falta := Tema.cuantos(int(o["pausa"]), "semana más", "semanas más")
+	if String(o.get("pausa_por", "")) == "suprema":
+		return Idioma.t("Detenida por la Corte Suprema: %s") % falta
+	return Idioma.t("Detenida: un imprevisto espera tu respuesta") if espera_respuesta(motor, o) else Idioma.t("Detenida por un imprevisto: %s") % falta
 
 
 static func barra(motor: MotorTurno, o: Dictionary) -> Control:
