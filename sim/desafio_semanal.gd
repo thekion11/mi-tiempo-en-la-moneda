@@ -202,19 +202,37 @@ static func partido(cond: Dictionary, datos: Dictionary) -> Dictionary:
 	var meta := {"semana": String(cond["clave"]), "modificador": String(mod["id"])}
 	var esc := escenario(cond, datos)
 	for k in (mod.get("indicadores", {}) as Dictionary):
-		if String(k) == "aprobacion" and InicioEscenario.es_gobierno(esc):
-			meta["al_asumir"] = float(mod["indicadores"][k])  # quien asume parte al menos en el umbral de victoria: se resta después (al_asumir)
+		if String(k) == "aprobacion" and float(mod["indicadores"][k]) < 0.0 and InicioEscenario.es_gobierno(esc):
+			meta["aprobacion_al_asumir"] = float(mod["indicadores"][k])  # quien asume parte al menos en el umbral de victoria: se resta después (al_asumir)
 		elif ind.has(k):
 			ind[k] = clampf(float(ind[k]) + float(mod["indicadores"][k]), 0.0, 100.0)
 	if not (mod.get("economia", {}) as Dictionary).is_empty():
 		meta["economia"] = (mod["economia"] as Dictionary).duplicate()
-	if cond.get("crisis") is Dictionary:
-		meta["crisis"] = (cond["crisis"] as Dictionary).duplicate()
+	var cr := crisis_de_la_semana(cond, datos, esc)
+	if not cr.is_empty():
+		meta["crisis"] = cr
 	if not esc.is_empty():
 		p["escenario"] = esc
 		meta["escenario"] = String(cond["rotacion"]["id"])
 	p["desafio"] = meta
 	return p
+
+
+static func crisis_de_la_semana(cond: Dictionary, datos: Dictionary, esc: Dictionary) -> Dictionary:
+	## La crisis central del desafío ({tipo, semana}) con un tipo que cabe en la fecha de esa semana del escenario: en un gobierno de época,
+	## si el sorteado no existía (un apagón en 1990), uno de su familia o el primero que quepa (SalaCrisis.equivalente; leyes.json ›
+	## sala_crisis › nota_epoca). Las condiciones de la semana no cambian. {} sin crisis.
+	if not (cond.get("crisis") is Dictionary):
+		return {}
+	var c: Dictionary = (cond["crisis"] as Dictionary).duplicate()
+	var cal: Variant = esc.get("calendario")
+	var inicio := String((cal as Dictionary).get("inicio_mandato", "")) if cal is Dictionary else ""
+	if inicio != "":
+		var dia := Time.get_unix_time_from_datetime_string(inicio) + (int(c["semana"]) - 1) * 7 * 86400
+		var t := SalaCrisis.equivalente(datos["leyes"].get("sala_crisis", {}), String(c["tipo"]), Time.get_date_string_from_unix_time(dia))
+		if t != "":
+			c["tipo"] = t
+	return c
 
 
 static func crisis_programada(partido_ini: Dictionary) -> Dictionary:
@@ -238,7 +256,7 @@ static func al_asumir(motor: MotorTurno) -> void:
 	## Aprobación que el modificador quita (o da) a una partida que empieza en el gobierno («Asumes cuesta arriba»), leída del partido
 	## guardado: la aplica InicioEscenario después de asumir. Sin el campo (toda partida normal y los guardados de antes) no hace nada.
 	var d: Variant = motor.estado.partido.get("desafio")
-	var x: Variant = (d as Dictionary).get("al_asumir") if d is Dictionary else null
+	var x: Variant = (d as Dictionary).get("aprobacion_al_asumir") if d is Dictionary else null
 	if not ((x is float) or (x is int)):
 		return
 	if motor.regiones.pesos.is_empty():

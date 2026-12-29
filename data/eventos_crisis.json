@@ -1983,7 +1983,8 @@
      "decision": {
       "evento": "evt_cad_inc_volver",
       "idx": 2
-     }
+     },
+     "ocurrio": "evt_cad_inc_volver"
     },
     "evento": "evt_cad_inc_repite"
    },
@@ -1992,7 +1993,8 @@
      "decision": {
       "evento": "evt_cad_inc_culpa",
       "idx": 2
-     }
+     },
+     "ocurrio": "evt_cad_inc_culpa"
     },
     "evento": "evt_cad_inc_libre"
    }

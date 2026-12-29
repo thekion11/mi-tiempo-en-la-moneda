@@ -77,7 +77,7 @@ func _ready() -> void:
 	if PrimeraVez.callar_paneles:
 		var tut := Tutorial.new()
 		AsistenteSemana._visto = AsistenteSemana.clave(motor)  # tras el tutorial no se repite el resumen de la misma semana (revisión 16-dic, F4)
-		tut.leyes = motor.catalogo_leyes; tut.umbral = UmbralEleccion.de(motor, 1)
+		tut.leyes = motor.catalogo_leyes; tut.umbral = UmbralEleccion.de_ronda(motor, 1)
 		tut.objetivos = [Barras.boton_nav(_nav, "congreso"), _mano, _r["pa"], Barras.boton_nav(_nav, "mapa"), _btn_jugar, _r["dia"]]  # un objetivo por paso de Tutorial.PASOS, en orden (#77; ronda 9)
 		_capa.add_child(tut); tut.cerrado.connect(_siguiente_evento)  # los eventos esperan al tutorial (prueba 03-dic, punto 3)
 	elif Tutorial.debe_mostrar("ayuda_gobierno") and motor.estado.etapa == "gobierno" and motor.estado.turno_actual == 1 and motor.estado.ciclo == 1:
@@ -111,7 +111,7 @@ func _refrescar() -> void:
 	_r["pa"].text = pa_txt
 	_lbl_mov.text = ManoUI.texto_movimientos(est)
 	_r["capa"] = _capa  # lo que se abre encima: la variación de un chip tapado espera a que se vea
-	Barras.pintar_chips(_r, est, float(datos["leyes"]["dinamica"]["fiscal_critico"]), UmbralEleccion.de(motor))
+	Barras.pintar_chips(_r, est, float(datos["leyes"]["dinamica"]["fiscal_critico"]), UmbralEleccion.de_ronda(motor))
 	var fiscal_bajo := est.etapa == "gobierno" and est.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])
 	if fiscal_bajo and not _fiscal_bajo:
 		_avisar("La caja fiscal cayó a zona crítica: baja tu aprobación cada semana hasta que se recupere. Toca para ver el presupuesto.", _abrir_panel.bind("gabinete"))

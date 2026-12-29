@@ -43,8 +43,12 @@ func _incendio(datos: Dictionary) -> void:
 		_check(String(m.eventos._por_id["evt_cad_incendio_urbano"]["opciones"][i]["cadena"]["evento"]) == "evt_cad_inc_volver", "el incendio que llegó a las casas lleva a reconstruir")
 	for caso in [[-1, 0, "evt_cad_inc_verano"], [-1, 2, "evt_cad_inc_libre"], [0, 2, "evt_cad_inc_libre"], [1, 2, "evt_cad_inc_libre"], [2, 0, "evt_cad_inc_repite"], [2, 2, "evt_cad_inc_repite"]]:
 		m.estado.decisiones.clear()
+		m.estado.eventos_ocurridos["evt_cri_incendio"] = 10
+		m.estado.eventos_ocurridos["evt_cad_inc_culpa"] = 20
+		m.estado.eventos_ocurridos.erase("evt_cad_inc_volver")
 		if int(caso[0]) >= 0:
 			m.estado.decisiones["evt_cad_inc_volver"] = int(caso[0])
+			m.estado.eventos_ocurridos["evt_cad_inc_volver"] = 15
 		m.estado.decisiones["evt_cad_inc_culpa"] = int(caso[1])
 		var r := String(CrisisLargas.rama(m, m.eventos._por_id, "evt_cad_inc_verano")["id"])
 		_check(r == String(caso[2]), "con casas=%d y culpa=%d llega %s (llegó %s)" % [caso[0], caso[1], caso[2], r])
@@ -81,7 +85,7 @@ func _cuesta_arriba(datos: Dictionary) -> void:
 		var r := Partida.reproducir(datos, g)
 		_check(r != null and r.estado.calcular_huella() == m.estado.calcular_huella(), "%s: el desafío se reproduce exacto desde el guardado" % esc)
 		if vistos.size() == 1:
-			g["partido"]["desafio"]["al_asumir"] = "mucho"
+			g["partido"]["desafio"]["aprobacion_al_asumir"] = "mucho"
 			_check(not ValidarGuardado.guardado_valido(g), "un «al_asumir» que no es número se descarta")
 	_check(vistos.size() >= 4, "se probaron los escenarios de la rotación (%d)" % vistos.size())
 
@@ -92,7 +96,7 @@ func _segunda_vuelta(datos: Dictionary) -> void:
 	for dif in datos["leyes"]["dificultad"]["niveles"]:
 		var primera := float(h["umbral_victoria_presidencial"]) + float(datos["leyes"]["dificultad"]["niveles"][dif]["umbral_delta"])
 		var m := Partida.crear(datos, 41, _partido(datos, String(dif)))
-		_check(is_equal_approx(UmbralEleccion.de(m), primera) and is_equal_approx(UmbralEleccion.de(m, 2), decide), "%s: umbral de cada vuelta" % dif)
+		_check(is_equal_approx(UmbralEleccion.de_ronda(m), primera) and is_equal_approx(UmbralEleccion.de_ronda(m, 2), decide), "%s: umbral de cada vuelta" % dif)
 		_check(is_equal_approx(float(m.estado.encuestas.back()["umbral"]), snappedf(primera, 0.1)), "%s: la encuesta de la primera vuelta" % dif)
 		var res := {"balotaje": false, "voto_final": 0.0}
 		var regional := {}
@@ -113,7 +117,7 @@ func _segunda_vuelta(datos: Dictionary) -> void:
 		var p := PantallaEleccion.crear(m, datos["regiones"], regional, res, func() -> void: pass)
 		var aviso := ""
 		for l in p.find_children("*", "Label", true, false):
-			if (l as Label).text.contains(Idioma.t("Aviso: no llegaste al umbral, pero superaste el piso. Tienes %d semanas más de campaña para subir tu aprobación; en la segunda vuelta necesitas %.0f %%.") % [int(h["semanas_balotaje"]), decide]):
+			if (l as Label).text.contains(Idioma.t("Aviso: no llegaste al umbral, pero superaste el piso. Tienes %d semanas más de campaña para subir tu aprobación; en la segunda vuelta necesitas más del %.0f %%, sin ajuste por dificultad.") % [int(h["semanas_balotaje"]), decide]):
 				aviso = (l as Label).text
 		_check(aviso != "", "%s: el aviso pide %.0f %% para la segunda vuelta" % [dif, decide])
 		p.free()

@@ -107,7 +107,7 @@ static func _gobierno(motor: MotorTurno, bancada: Variant) -> void:
 	## Como la deja la elección ganada: quien asume tiene al menos la aprobación que pide ganar en 1ª vuelta (con la dificultad), el Congreso
 	## sale de la elección conjunta (o es la bancada del escenario) y la partida queda en la semana 1 de gobierno con el gabinete por confirmar.
 	var e := motor.estado
-	var umbral := UmbralEleccion.de(motor, 1)
+	var umbral := UmbralEleccion.de_ronda(motor, 1)
 	if e.ind("aprobacion") < umbral:
 		var camp: Dictionary = motor.catalogo_leyes.get("campana", {})
 		var bastion := String(e.partido.get("region_bastion", ""))
