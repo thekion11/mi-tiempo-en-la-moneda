@@ -1567,7 +1567,7 @@
     "costo_capital": 3.0,
     "semanas_entre_reformas": 8,
     "jefaturas": {
-      "nota": "§EF punto 4 (8-dic-2026, «4 si»): nombramiento de jefes de instituciones autónomas con su regla real (quién propone y quórum del Senado, citados en data/instituciones.json). Ilustrativo: las semanas del mandato en que se abre cada vacante (semanas), el plazo, los perfiles y sus efectos. Las reglas marcadas verificado=false no se cotejaron con el texto oficial.",
+      "nota": "§EF punto 4 (8-dic-2026, «4 si»): nombramiento de jefes de instituciones autónomas con su regla real (quién propone y quórum del Senado, citados en data/instituciones.json). Ilustrativo: las semanas del mandato en que se abre cada vacante (semanas), el plazo, los perfiles y sus efectos. Las reglas marcadas verificado=false no se cotejaron con el texto oficial. «desde» es el primer año en que existe el cargo (Jefaturas.existe): Fiscal Nacional 1999 (Ministerio Público), Consejo para la Transparencia 2009 (Ley 20.285 de 2008, consejo instalado en 2009), Consejo de Alta Dirección Pública 2004 (Ley 19.882 de 2003), Consejo Directivo del Servel 2012 (Ley 20.568, antes un solo director) y Comisión para el Mercado Financiero 2018 (Ley 21.000 de 2017, partió en 2018).",
       "costo_movimientos": 1,
       "plazo_semanas": 8,
       "efectos_rechazo": [
@@ -1705,6 +1705,7 @@
           "institucion": "servel",
           "cargo": "Consejero del Servicio Electoral",
           "cargo_f": "Consejera del Servicio Electoral",
+          "desde": 2012,
           "propone": "presidente",
           "quorum": {
             "regla": "fraccion",
@@ -1726,6 +1727,7 @@
           "institucion": "consejotransparencia",
           "cargo": "Consejero del Consejo para la Transparencia",
           "cargo_f": "Consejera del Consejo para la Transparencia",
+          "desde": 2009,
           "propone": "presidente",
           "quorum": {
             "regla": "fraccion",
@@ -1746,6 +1748,7 @@
           "institucion": "consejoadp",
           "cargo": "Consejero de Alta Dirección Pública",
           "cargo_f": "Consejera de Alta Dirección Pública",
+          "desde": 2004,
           "propone": "presidente",
           "quorum": {
             "regla": "mayoria",
@@ -1762,6 +1765,7 @@
           "institucion": "cmf",
           "cargo": "Comisionado de la CMF",
           "cargo_f": "Comisionada de la CMF",
+          "desde": 2018,
           "propone": "presidente",
           "quorum": {
             "regla": "fraccion",

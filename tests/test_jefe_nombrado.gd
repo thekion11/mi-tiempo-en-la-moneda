@@ -5,7 +5,8 @@ extends SceneTree
 ## su nombre, su cargo (en femenino si es mujer), su cara y su frase, la reacción tras tu respuesta también es suya y «¿Por qué pasó esto?»
 ## la nombra. Sin nombramiento sigue el jefe del elenco. Donde nombras a un ministro o consejero (Corte Suprema, Banco Central, Servel,
 ## CPLT) sigue hablando quien preside y la persona nombrada aparece a su lado en Instituciones, con su frase. Repaso 29-dic: dos cargos
-## nunca comparten nombre (ni con quien deja el cargo), y en una partida de 1990 no hay Fiscal Nacional antes de 1999.
+## nunca comparten nombre (ni con quien deja el cargo), y en una partida de 1990 no hay Fiscal Nacional antes de 1999 ni consejos que aún no existían
+## (ADP 2004, CPLT 2009, Servel 2012, CMF 2018).
 
 var _fallos := 0
 var datos: Dictionary
@@ -188,10 +189,28 @@ func _epoca() -> void:
 		_check(not txt.contains("Fiscal Nacional") and not bool(Jefaturas.ventana(m, "fiscal_nacional")["abierta"]),
 			"1990, semana %d: ningún Fiscal Nacional en Instituciones ni en los nombramientos" % m.estado.turno_actual)
 	_check(vistos > 100, "la partida de 1990 pasó más de 100 semanas de gobierno (%d)" % vistos)
+	_consejos(m, [], "1990")
 	m.cerrar()
 	var m2 := Partida.crear(datos, 3, _partido_epoca("gob_presidencia_2000"))
 	_check(Jefaturas.existe(m2, c, 100), "2000: el Fiscal Nacional existe")
+	_consejos(m2, [], "2000")
 	m2.cerrar()
+	var m3 := Partida.crear(datos, 4, _partido_epoca("gob_presidencia_2018"))
+	_consejos(m3, CONSEJOS, "2018")
+	m3.cerrar()
+
+
+const CONSEJOS := ["consejero_servel", "consejero_cplt", "consejero_adp", "comisionado_cmf"]
+
+
+func _consejos(m: MotorTurno, esperados: Array, quien: String) -> void:
+	## Los consejos nacidos después de 1990 (ADP 2004, CPLT 2009, Servel 2012, CMF 2018) solo existen y se listan desde su año.
+	var listados := Jefaturas.panel(m).map(func(f: Dictionary) -> String: return String(f["id"]))
+	for id in CONSEJOS:
+		var c := Jefaturas.cargo(m, id)
+		var existe := (c["semanas"] as Array).any(func(w: Variant) -> bool: return Jefaturas.existe(m, c, int(w)))
+		_check(existe == esperados.has(id), "%s: %s %s" % [quien, id, "existe" if esperados.has(id) else "aún no existe"])
+		_check(listados.has(id) == esperados.has(id), "%s: %s %s en el panel" % [quien, id, "aparece" if esperados.has(id) else "no aparece"])
 
 
 func _partido_epoca(gob: String) -> Dictionary:

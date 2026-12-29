@@ -1499,7 +1499,7 @@
 - `static cargo(m: MotorTurno, id: String) -> Dictionary` — Definición del cargo ({id, institucion, cargo, propone, quorum, cita, semanas, verificado}) o {} si no existe.
 - `static perfil(m: MotorTurno, id: String) -> Dictionary` — Perfil de candidato ({id, nombre, bono_votos, efectos}) o {} si no existe.
 - `static ventana(m: MotorTurno, id: String) -> Dictionary` — Vacante abierta hoy: {abierta, inicio_abs, quedan} (inicio en semanas absolutas; quedan = semanas que le restan, contando esta).
-- `static existe(m: MotorTurno, c: Dictionary, w: int) -> bool` — ¿Existe el cargo en la semana `w` del mandato? Su «desde» (año) contra el año de esa semana: no hay Fiscal Nacional antes de 1999.
+- `static existe(m: MotorTurno, c: Dictionary, w: int) -> bool` — ¿Existe el cargo en la semana `w` del mandato? Su «desde» (año) contra el año de esa semana: no hay Fiscal Nacional antes de 1999,
 - `static nombrado(m: MotorTurno, id: String) -> bool` — ¿Ya se nombró a alguien en la vacante abierta hoy?
 - `static prob(m: MotorTurno, id: String, perfil_id: String) -> float` — Probabilidad (0 a 1) de que el Senado apruebe a un candidato de ese perfil hoy. Solo lectura.
 - `static bono_reglas(m: MotorTurno, c: Dictionary) -> int` — §R8: votos extra que deja la reforma de nombramientos judiciales para los cargos del Poder Judicial y la Fiscalía.
