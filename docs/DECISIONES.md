@@ -3133,6 +3133,14 @@ Quinta de las cinco ideas de metro que eligió el dueño («Prepara las cinco»,
 - **Aviso:** si un proyecto que se vota esta semana tiene menos de 35 %, la asistente lo dice y el botón se pinta en oro.
 - El capital que vuelve sale de lo que pagaste en urgencias, así que retirar nunca da más de lo que pusiste, y presentar y retirar en ciclo tampoco deja aliados más contentos. Retirar una versión reducida no borra la espera del último rechazo. Los bots no lo usan: el equilibrio medido no cambia. `sim/retiro_ley.gd`, `game/componentes/panel_retiro.gd` y `tests/test_retiro_ley.gd`.
 
+## Pintar el mapa por obras, alcaldes o gobernadores (29-dic-2026)
+
+- **Pedido:** entrada 36 del registro de pendientes (antes, el punto 127 de la prueba del 3-dic, que esperaba la decisión del dueño). Mario, 29-dic: «esas 68 tambien agregalas».
+- Un botón junto al orden del riel abre cuatro cartas, cada una con Chile ya pintado y su cifra. Se comparan antes de elegir; tocar una la deja puesta en el mapa grande y el riel muestra su número y su leyenda. Se recuerda mientras la app está abierta y solo existe gobernando: en campaña el mapa vuelve a la aprobación.
+- **Obras:** dorado si hay alguna en construcción, verde si ya terminaste alguna, apagado si no hay ninguna.
+- **Gobernadores:** su relación contigo, la misma que acelera o frena las obras de su región. **Alcaldes:** el trato promedio de sus alcaldías; después de las municipales de tu gobierno, cuántas ganó tu sector.
+- Todo es lectura de lo que ya existía (`VozRegional`, `MotorIntermedias`, obras del estado): no cambia ninguna cifra del juego. En otras épocas quedan solo aprobación y obras (las autoridades del catálogo son las de hoy) y las regiones que no eran parte del país van apagadas y no se cuentan. Una obra jugada sin elegir región no tiene dónde pintarse: la carta lo dice. `game/componentes/capas_pintura.gd`, `game/componentes/selector_capas.gd` y `tests/test_capas_mapa_pintura.gd`.
+
 ## Trato neutro a quien juega (rama `r35-trato-neutro`, 29-dic-2026)
 **Qué:** el juego no pregunta el género de quien juega, y ahora tampoco se lo supone. Los textos que le hablan o hablan de esa persona dejan de tratarla de hombre (decenas de textos) o de mujer (tres), en español y en inglés, reescritos sin barras ni «@/x/e»: «le damos la bienvenida», «quien te suceda», «Un gobierno querido», «La Moneda veta…», «Ganaste una concejalía». Los personajes (ministros, rivales, la alcaldesa, la influencer) conservan su género. Decisión del dueño ante la pregunta 1 de `repaso-conjunto/informe-2.md` («Género de quien juega»): «neutro». Hallazgo M6 del repaso H.
 **Cargos de la Carrera:** pasan de sustantivo de persona a nombre del cargo («Alcalde» → «Alcaldía», «Diputado» → «Diputación», «Ministro de Estado» → «Cartera ministerial»…), y las frases que los usan se rehicieron para ellos («Ejerces la %s», «Campaña por la %s», «La Moneda te dio la %s»). En inglés los nombres no cambian.

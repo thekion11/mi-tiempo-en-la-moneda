@@ -6146,7 +6146,7 @@ msgstr "Order: name"
 
 #: game/componentes/riel_regiones.gd:22
 msgid "Orden: norte a sur"
-msgstr "Order: north to south"
+msgstr "Order: north-south"
 
 #: game/componentes/riel_regiones.gd:44
 msgid "Toca para cambiar el orden: norte a sur, por aprobación o por nombre"
@@ -23703,6 +23703,89 @@ msgstr "You have no allies to settle it with: withdraw it quietly or explain it.
 
 msgid "Podrás retirarlo desde la próxima semana."
 msgstr "You can withdraw it from next week."
+
+msgid "%s en el país"
+msgstr "%s nationwide"
+
+msgid "%d de %d contigo"
+msgstr "%d of %d with you"
+
+msgid "%d de %d regiones contigo"
+msgstr "%d of %d regions with you"
+
+
+msgid "Alcaldes"
+msgstr "Mayors"
+
+msgid "Gobernadores"
+msgstr "Governors"
+
+
+msgid "Sin obras"
+msgstr "No works"
+
+msgid "Contigo"
+msgstr "With you"
+
+
+msgid "Parejo"
+msgstr "Even"
+
+
+msgid "EL MAPA"
+msgstr "THE MAP"
+
+msgid "¿Qué quieres ver?"
+msgstr "What do you want to see?"
+
+msgid "Cuánto te apoya cada región."
+msgstr "How much each region backs you."
+
+msgid "Dónde construyes y dónde falta."
+msgstr "Where you are building and where you are not."
+
+msgid "Con qué alcaldías cuentas."
+msgstr "Which town halls you can count on."
+
+
+msgid "Orden: cantidad"
+msgstr "Order: amount"
+
+msgid "Qué se pinta en el mapa: aprobación, obras, alcaldes o gobernadores"
+msgstr "What the map shows: approval, works, mayors or governors"
+
+msgid "En obra"
+msgstr "Building"
+
+msgid "Listas"
+msgstr "Done"
+
+msgid "Neutral"
+msgstr "Neutral"
+
+msgid "Contra"
+msgstr "Against"
+
+msgid "Mayoría"
+msgstr "Majority"
+
+msgid "Minoría"
+msgstr "Minority"
+
+msgid "%d de %d de tu sector"
+msgstr "%d of %d on your side"
+
+msgid " · %d sin región"
+msgstr " · %d with no region"
+
+msgid "Cómo se llevan contigo: acelera o frena sus obras."
+msgstr "How they get along with you: it speeds up or slows down their works."
+
+msgid "Mapa de Chile por %s: toca una región o usa la lista de regiones"
+msgstr "Map of Chile by %s: tap a region or use the region list"
+
+msgid "Ahora: %s"
+msgstr "Now: %s"
 
 msgid "%d de 3 estrellas"
 msgstr "%d of 3 stars"

@@ -225,7 +225,7 @@ static func capa_base(ci: CanvasItem, m: MapaChile, base: Transform2D) -> void:
 	var sitio := sitio_recuadros(m)
 	ci.draw_set_transform_matrix(base)  # tamaño fijo en pantalla: no son geográficos
 	for iid: String in sitio.keys():
-		_recuadro(ci, sitio[iid], islas[iid], Tema.color_aprobacion(float(m.valores.get(String(islas[iid].get("region", "")), 50.0))))
+		_recuadro(ci, sitio[iid], islas[iid], color_region(m, String(islas[iid].get("region", ""))))
 
 
 static var _sitios: Dictionary = {}  # memoria de sitio_recuadros por tamaño y disposición del mapa
@@ -321,8 +321,15 @@ static func _recuadro(ci: CanvasItem, r: Rect2, isla: Dictionary, color: Color) 
 	ci.draw_string(f, Vector2(r.position.x + 6.0, r.end.y - 5.0), Idioma.t(String(isla.get("corto", isla["nombre"]))), HORIZONTAL_ALIGNMENT_CENTER, r.size.x - 12.0, 10, Tema.TEXTO)
 
 
+static func color_region(m: MapaChile, id: String) -> Color:
+	## El color de una región en la capa puesta: el suyo si hay otra capa, o el de su aprobación.
+	return m.colores.get(id, Tema.color_aprobacion(float(m.valores.get(id, 50.0))))
+
+
 static func leyenda(ci: CanvasItem, m: MapaChile) -> void:
 	## Escala de color de la aprobación (abajo a la derecha del mapa), movida aquí desde MapaChile para hacerle sitio.
+	if not m.colores.is_empty():  # otra capa: su leyenda va en el riel
+		return
 	var r := Rect2(m.size.x - 178.0 - m.margen_leyenda, m.size.y - 34.0, 168.0, 26.0)
 	ci.draw_style_box(CajasCompartidas.caja(Color(0.04, 0.13, 0.21, 0.85), 10), r)
 	ci.draw_string(Tema.fuente_texto(500), r.position + Vector2(8, 17), Idioma.t("Aprobación"), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)

@@ -80,6 +80,7 @@ static func construir(d: PantallaDia) -> Control:
 	d._riel.elegida.connect(func(id: String) -> void:
 		d._on_region(id)
 		d._mapa.acercar_a(id))
+	d._riel.cambiar_capa.connect(func() -> void: SelectorCapas.abrir(d))
 	d._riel.detalle.connect(func(id: String) -> void:
 		if id == "metropolitana":
 			d._abrir_urbano()
