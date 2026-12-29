@@ -3168,10 +3168,11 @@
 
 ## `SuspensionAcuerdos` (`sim/suspension_acuerdos.gd`)
 
-- `static cfg(ac: MotorAcuerdos) -> Dictionary` — Las cifras, en leyes.json › acuerdos › suspension.
+- `static cfg(ac: MotorAcuerdos) -> Dictionary` — Las cifras, en leyes.json › acuerdos › suspension; vacías (nada se suspende) en una partida empezada antes de esta regla.
+- `static activa(ac: MotorAcuerdos) -> bool` — ¿Hoy los acuerdos se pueden suspender? No en otra época ni en una partida de antes de la regla.
 - `static situacion(ac: MotorAcuerdos, id: String) -> Dictionary` — {} si está normal; si no {f, t, propia, resp}.
 - `static suspendido(ac: MotorAcuerdos, id: String) -> bool` — ¿Hoy no rige, porque lo suspendieron o porque lo dejaste?
-- `static caida(ac: MotorAcuerdos, id: String, extra: float = 0.0) -> float` — Cuántos puntos bajó la relación media con sus socios desde la de siempre (negativo si mejoró). `extra`: si además se moviera eso.
+- `static caida(ac: MotorAcuerdos, id: String, extra: float = 0.0, con: Array = []) -> float` — Cuántos puntos bajó la relación media con sus socios desde la de siempre (negativo si mejoró). `extra`: si además se moviera eso (con
 - `static regiones_de(ac: MotorAcuerdos, id: String) -> Dictionary` — {gana: regiones que venden a esos países, cede: regiones cuyos productores compiten con ellos}, según su perfil productivo.
 - `static golpe(ac: MotorAcuerdos, id: String) -> float` — Puntos de aprobación que pierde cada región que vende a esos países si el acuerdo se cae.
 - `static al_firmar(ac: MotorAcuerdos, id: String) -> void` — Un acuerdo nuevo entra en vigor: lo celebran las regiones que le venden y lo resienten las que compiten.

@@ -23920,8 +23920,8 @@ msgstr "That is enough: the agreement is back in force."
 msgid "Ya te aplaudieron este año por plantarte: esta vez no suma."
 msgstr "You were already applauded this year for standing firm: it adds nothing this time."
 
-msgid "Cada año sin él, la inversión pierde cerca de %s."
-msgstr "Each year without it, investment loses about %s."
+msgid "Cada año sin él, la inversión pierde cerca de %s, y algo el crecimiento y las exportaciones."
+msgstr "Each year without it, investment loses about %s, and growth and exports lose a little."
 
 msgid "El capítulo que negociabas se cae con él."
 msgstr "The chapter you were negotiating falls with it."
@@ -24111,3 +24111,12 @@ msgstr "Cost of the games to the treasury: about %s points in total. Your term p
 
 msgid "Si después no hay quién los use, pueden quedar como elefante blanco."
 msgstr "If nobody uses them afterwards, they can end up as white elephants."
+
+msgid "La relación está tan mal que esto todavía no la mueve."
+msgstr "Relations are so bad that this doesn't move them yet."
+
+msgid "También pone en tensión: %s."
+msgstr "It also strains: %s."
+
+msgid "También vuelve a la normalidad: %s."
+msgstr "Also back to normal: %s."
