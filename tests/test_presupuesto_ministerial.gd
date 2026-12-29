@@ -143,10 +143,12 @@ func _init() -> void:
 	var slot_o := m3.gabinete.slot_de(m3.gabinete.titular(String(obra_carta["categoria"])))
 	m3.obras.iniciar(m3.estado, "Obra de prueba", 200, "", String(obra_carta["id"]), [])
 	m3.presupuesto.asignar(slot_o, "grande")
+	m3.estado.obras_en_curso[0]["dias_avanzados"] = 39  # a un día de la segunda etapa
 	var d0 := int(m3.estado.obras_en_curso[0]["dias_avanzados"])
 	var riesgo0 := m3.estado.ind("riesgo_ejecucion")
 	m3.presupuesto.amanecer()
 	_check(int(m3.estado.obras_en_curso[0]["dias_avanzados"]) > d0 and m3.estado.ind("riesgo_ejecucion") < riesgo0, "el extra adelanta las obras del sector y baja el riesgo de ejecución")
+	_check(int(m3.estado.obras_en_curso[0]["fase"]) == 2, "y su etapa es la de esos días, no la de la semana anterior")
 	# duración y enfriamiento
 	var duracion := int(cfg["duracion_semanas"])
 	var m4 := _gobierno(datos, 57)

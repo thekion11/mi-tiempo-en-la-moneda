@@ -263,7 +263,9 @@ static func _ficha(detalle: VBoxContainer, pid: String, v: Dictionary, prop: Dic
 	corr.add_theme_stylebox_override("panel", Tema.caja(Color("#FBEFD2"), 10))
 	var txt := Idioma.t(String(v["corrector_texto"]))  # el del trazado propio ya viene traducido
 	if float(llega["parte"]) < 0.995:
-		txt += Idioma.t(" La caja alcanza para US$%s M, el %d %% del proyecto. El plazo, la aprobación, la caja y el riesgo de arriba ya son los de esa parte; el costo, la gente y las expropiaciones son los del proyecto completo.") % [Tema.miles(roundi(float(prop["capacidad_musd"]))), roundi(float(llega["parte"]) * 100.0)]
+		var frase := Idioma.t(" La caja alcanza para US$%s M, el %d %% del proyecto. La aprobación, la caja y el riesgo de arriba ya son los de esa parte; el costo, el plazo, la gente y las expropiaciones son los del proyecto completo.") if ReglasGuardado.rige(motor.estado, ReglasGuardado.COSTOS) \
+			else Idioma.t(" La caja alcanza para US$%s M, el %d %% del proyecto. El plazo, la aprobación, la caja y el riesgo de arriba ya son los de esa parte; el costo, la gente y las expropiaciones son los del proyecto completo.")
+		txt += frase % [Tema.miles(roundi(float(prop["capacidad_musd"]))), roundi(float(llega["parte"]) * 100.0)]
 	corr.add_child(Tema.etiqueta(Idioma.t("Corrector de realismo: ") + txt, 12, Tema.TINTA))
 	detalle.add_child(corr)
 	var n_est := 0
@@ -308,7 +310,7 @@ static func lo_que_llega(motor: MotorTurno, prop: Dictionary, pid: String, v: Di
 		if ef["ind"] == "riesgo_ejecucion":
 			riesgo += float(ef["delta"])
 	var region := String(prop.get("region", ""))
-	return {"parte": parte, "efectos": efectos, "obra": TextosLinea.apertura_obra(motor, roundi(float(v["plazo_anios"]) * 365.0 * parte), region, riesgo, pid)}
+	return {"parte": parte, "efectos": efectos, "obra": TextosLinea.apertura_obra(motor, LineasJugador.dias_de_obra(motor.estado, v, parte, motor.catalogo_leyes), region, riesgo, pid)}
 
 
 static func _mover_nombres(estado: Dictionary, ids: Array) -> void:

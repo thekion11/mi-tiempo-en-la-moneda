@@ -77,6 +77,15 @@ static func nombres_limpios(nombres: Dictionary) -> Dictionary:
 
 
 static func parte_que_alcanza(prop: Dictionary, variante: Dictionary, leyes: Dictionary) -> float:
-	## Qué parte de una variante del Comité alcanza a pagar la caja (0 a 1): por ella se multiplican su plazo y sus efectos.
+	## Qué parte de una variante del Comité alcanza a pagar la caja (0 a 1): por ella se multiplican sus efectos. Su plazo no (dias_de_obra).
 	var costo_musd := float(variante["costo_musd"])  # ítem 273: guarda contra una variante sin costo (división por cero)
 	return 1.0 if costo_musd <= 0.0 else clampf(float(prop["capacidad_musd"]) / costo_musd, float(leyes["dinamica"]["ratio_obra_min"]), 1.0)
+
+
+static func dias_de_obra(e: EstadoSimulacion, variante: Dictionary, parte: float, leyes: Dictionary) -> int:
+	## Días de obra de una variante del Comité. Su plazo es de calendario y se cumple entero aunque la caja no alcance a pagarla completa: la
+	## misma cuenta de las líneas trazadas a mano (LineasLibres.estudiar), porque las obras avanzan `ritmo` días por día.
+	## En una partida empezada antes de ese cambio, la cuenta de entonces: sin el ritmo y solo por la `parte` que alcanza a pagarse.
+	if not ReglasGuardado.rige(e, ReglasGuardado.COSTOS):
+		return roundi(float(variante["plazo_anios"]) * float(leyes["lineas_libres"]["dias_anio"]) * parte)
+	return roundi(float(variante["plazo_anios"]) * float(leyes["lineas_libres"]["dias_anio"]) * float(leyes["obras"].get("ritmo", 1.0)))

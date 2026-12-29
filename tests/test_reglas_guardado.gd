@@ -1,6 +1,16 @@
 extends SceneTree
 ## Una partida empezada antes del 29-dic-2026 (guardado de versión ≤ 21) termina con las reglas de entonces: el Tribunal Ambiental no revisa
-## líneas ni dicta fallo y el tren a Valparaíso abre de una vez. Así su historial se rehace sin perder decisiones (ReglasGuardado).
+## líneas ni dicta fallo, el tren a Valparaíso abre de una vez y el Comité conserva sus precios, plazos y cuenta de días. Así su historial se rehace sin perder decisiones (ReglasGuardado).
+
+## Costo (US$ millones), plazo (años) y caja de las variantes del Comité antes de la versión 26.
+const ERA := {
+	"prop_metro_suroriente A": [1900, 7.5, -5], "prop_metro_suroriente B": [1100, 4.5, -2], "prop_metro_suroriente C": [1500, 6.0, -3],
+	"prop_buses_maipu A": [900, 3.5, -3], "prop_buses_maipu B": [350, 1.5, -1], "prop_buses_maipu C": [650, 2.8, -2],
+	"prop_metro_norte A": [1700, 6.5, -4], "prop_metro_norte B": [1000, 4.0, -2], "prop_metro_norte C": [1350, 5.2, -3],
+	"prop_tranvia_oriente A": [700, 3.0, -2], "prop_tranvia_oriente B": [380, 1.8, -1], "prop_tranvia_oriente C": [620, 3.4, -2],
+}
+## Lo mismo para las líneas trazadas a mano: costo por km, plazo base y plazo por km.
+const MODOS_ERA := {"metro": [85, 2.6, 0.13], "viaducto": [49, 1.9, 0.1], "tranvia": [24, 1.3, 0.12], "buses": [8.8, 0.6, 0.06]}
 
 var _fallos := 0
 
@@ -30,6 +40,13 @@ func _init() -> void:
 	for viejo in [true, false]:
 		_reglas(datos, viejo)
 		_comite(datos, viejo)
+	for version in [21, 22, 23, 24, 25, ValidarGuardado.VERSION]:
+		_precios(datos, version)
+	var m22 := AyudaV2.gobierno(datos, 8302)
+	m22.estado.partido = ReglasGuardado.marcar(m22.estado.partido, 22)
+	ReglasGuardado.catalogo(m22)
+	for k in range(3):
+		_check(m22.catalogo_propuestas["prop_metro_suroriente"]["variantes"][k]["estaciones"] == datos["propuestas"][0]["variantes"][k]["estaciones"], "de la 22: conserva sus estaciones")
 	var sin := datos.merged({"grafo": (datos["grafo"] as Dictionary).merged({"demanda": {}}, true)}, true)
 	_check(Partida.reproducir(sin, antes.merged({"entradas": []}, true)).catalogo_propuestas["prop_metro_suroriente"]["variantes"][0].has("estaciones_antes"), "sin los datos de demanda carga igual, con las estaciones de hoy")
 	_desafio(datos)
@@ -91,6 +108,59 @@ func _comite(datos: Dictionary, viejo: bool) -> void:
 				_check(v["trazado"] == m.mod.lineas.trazado_comite(String(p["id"]), String(v["id"]), dato["estaciones_antes"]) and v["trazado"] != dato["trazado"] and (ln["trazado"] as Array).size() == (v["trazado"] as Array).size(), "%s: el dibujo pasa por las de antes" % quien)
 	_check(n == 11, "son las once variantes (%d)" % n)
 	_check(JSON.stringify(datos["propuestas"]) == JSON.stringify(Datos.cargar_todo()["propuestas"]), "y los datos compartidos no se tocan")
+
+
+func _precios(datos: Dictionary, version: int) -> void:
+	## Precios y plazos de obras reales solo en las nuevas: en una de antes, la carpeta, la caja, los días de obra y las líneas trazadas a mano
+	## son los de entonces (data/antes/25.json). Las cifras viejas van aquí escritas, para no compararlas con el mismo parche.
+	var viejo := version < ReglasGuardado.COSTOS
+	var suyos := DatosAntes.para(datos, ReglasGuardado.marcar({}, version))
+	var m := AyudaV2.gobierno(suyos, 8301)
+	m.estado.partido = ReglasGuardado.marcar(m.estado.partido, version)
+	ReglasGuardado.catalogo(m)
+	var n := 0
+	for p in datos["propuestas"]:
+		for k in range((p["variantes"] as Array).size()):
+			var dato: Dictionary = p["variantes"][k]
+			var v: Dictionary = m.catalogo_propuestas[p["id"]]["variantes"][k]
+			var quien := "%s %s, versión %d" % [p["id"], dato["id"], version]
+			var era: Array = ERA.get("%s %s" % [p["id"], dato["id"]], [])
+			n += 0 if era.is_empty() else 1
+			var debe: Array = era if viejo and not era.is_empty() else [dato["costo_musd"], dato["plazo_anios"], _caja(dato)]
+			_check(is_equal_approx(float(v["costo_musd"]), float(debe[0])) and is_equal_approx(float(v["plazo_anios"]), float(debe[1])) and is_equal_approx(_caja(v), float(debe[2])),
+					"%s: costo %s, plazo %s y caja %s, y no %s" % [quien, v["costo_musd"], v["plazo_anios"], _caja(v), debe])
+			_check(v["corrector_texto"] == ((dato["antes"] as Dictionary)["corrector_texto"] if viejo and dato.has("antes") else dato["corrector_texto"]), "%s: el Corrector dice lo suyo" % quien)
+			m.estado.pa_actual = 10
+			m.estado.indicadores["fiscal"] = 95.0
+			m.estado.propuestas_aprobadas.erase(p["id"])
+			m.estado.propuestas_abiertas.append(String(p["id"]))
+			var dice := PanelComite.lo_que_llega(m, m.catalogo_propuestas[p["id"]], p["id"], v)
+			var r := m.aprobar_propuesta(p["id"], dato["id"])
+			var esperado := float(v["plazo_anios"]) * 365.0 * (float(dice["parte"]) if viejo else float(datos["leyes"]["obras"]["ritmo"]))
+			_check(bool(r["ok"]) and absf(float(r["dias"]) - esperado) <= 1.0, "%s: %s días de obra, y no %.0f" % [quien, r.get("dias", r), esperado])
+	var corta: Dictionary = (m.catalogo_propuestas["prop_metro_norte"] as Dictionary).merged({"capacidad_musd": 270}, true)
+	var ficha := VBoxContainer.new()
+	PanelComite._ficha(ficha, "prop_metro_norte", corta["variantes"][0], corta, m, Callable(), {}, Callable())
+	var dice_ficha := " ".join(ficha.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text))
+	_check(dice_ficha.contains("La caja alcanza para") and dice_ficha.contains("el costo, el plazo, la gente") != viejo, "con poca caja, el Corrector dice de qué es el plazo, versión %d" % version)
+	ficha.free()
+	_check(n == ERA.size(), "son las doce variantes que cambiaron de precio o plazo (%d)" % n)
+	var modos: Dictionary = m.mod.lineas.cfg()["modos"]
+	for id in MODOS_ERA:
+		var mo: Dictionary = modos[id]
+		var hoy: Dictionary = datos["leyes"]["lineas_libres"]["modos"][id]
+		for i in range(3):
+			var c: String = ["costo_km", "plazo_base", "plazo_km"][i]
+			_check(is_equal_approx(float(mo[c]), float(MODOS_ERA[id][i]) if viejo else float(hoy[c])), "línea a mano, %s, versión %d: %s %s" % [id, version, c, mo[c]])
+	_check((m.mod.lineas.cfg()["referencias"] as Array).any(func(r: Dictionary) -> bool: return r["id"] == "lima_l1"), "la obra real con que se compara es la de hoy, versión %d" % version)
+	LiberarMotor.liberar(m)
+
+
+func _caja(v: Dictionary) -> float:
+	var t := 0.0
+	for ef in v["efectos"]:
+		t += float(ef["delta"]) if ef["ind"] == "fiscal" else 0.0
+	return t
 
 
 func _desafio(datos: Dictionary) -> void:

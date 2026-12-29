@@ -1,6 +1,7 @@
 extends SceneTree
 ## La ficha del Comité promete lo que después llega (repaso del 29-dic-2026: «el tren rápido dice 8 años y +7 de aprobación; llega en 4,6 años y
-## da +2,8»): plazo con el ritmo de las obras, y efectos recortados a lo que la caja alcanza a pagar, en las 15 variantes.
+## da +2,8»): el plazo entero con el ritmo de las obras, y efectos recortados a lo que la caja alcanza a pagar, en las 15 variantes. Y la misma
+## línea cuesta y tarda casi lo mismo por el Comité o trazada a mano (Mario, 29-dic-2026, opción 1: «Sí a las tres»).
 
 var _fallos := 0
 
@@ -41,6 +42,8 @@ func _correr() -> void:
 				continue
 			var ob: Dictionary = m.estado.obras_en_curso[-1]
 			var sem := int(ObrasVista.estimacion(m, ob)["semanas"])
+			_check(absf(float(dice["obra"]["anios"]) - float(v["plazo_anios"])) < 0.2, "%s: la carpeta dice %.1f años y de verdad son %.1f" % [quien, v["plazo_anios"], dice["obra"]["anios"]])
+			_check(int(r["dias"]) == LineasJugador.dias_de_obra(m.estado, v, 0.1, m.catalogo_leyes), "%s: el plazo es entero aunque la caja alcance a pagar solo una parte" % quien)
 			_check(absi(sem - int(dice["obra"]["semanas"])) <= maxi(2, sem / 50), "%s: dice %d semanas y la obra parte con %d" % [quien, dice["obra"]["semanas"], sem])
 			var llega := 0.0
 			for ef in ob["efectos_final"]:
@@ -56,6 +59,7 @@ func _correr() -> void:
 			print("%s: %.1f años en la carpeta, %.1f de verdad; %s" % [quien, v["plazo_anios"], dice["obra"]["anios"], frase])
 	var tren := {"id": "obra_x", "nombre": "Tren rápido Santiago–Valparaíso · Alta velocidad completa", "propuesta": "prop_tren_valparaiso", "variante": "A"}
 	_check(FamiliaObra.de(tren) == "tren_rapido" and FamiliaObra.de(tren.merged({"primer_tramo": true})) == "tren", "el primer tramo del tren no celebra la llegada al mar")
+	_igual_que_a_mano(Partida.crear(datos, 5, partido))
 	_muchas_obras(datos, partido)
 	_por_tramos(datos)
 	_corta(datos, partido)
@@ -64,6 +68,22 @@ func _correr() -> void:
 	if _fallos == 0:
 		print("COMITE PLAZOS OK")
 	quit(0 if _fallos == 0 else 1)
+
+
+func _igual_que_a_mano(m: MotorTurno) -> void:
+	## Las variantes que el trazado libre también ofrece, con sus mismas estaciones y su mismo tipo de línea.
+	m.estado.etapa = "gobierno"
+	_check(m.grafo.listo(), "sin el mapa no hay qué comparar")
+	for x in [["prop_metro_norte", "A"], ["prop_metro_norte", "B"], ["prop_buses_maipu", "A"], ["prop_tranvia_oriente", "A"], ["prop_metro_suroriente", "A"], ["prop_metro_suroriente", "B"]]:
+		var v: Dictionary = m.catalogo_propuestas[x[0]]["variantes"].filter(func(y: Dictionary) -> bool: return y["id"] == x[1])[0]
+		var est := PackedVector2Array()
+		for id in v["estaciones"]:
+			est.append(m.grafo.pos[id])
+		var a := m.mod.lineas.estudiar({"modo": m.mod.lineas.modo_comite(x[0], x[1]), "est": est})
+		var quien := "%s %s" % x
+		_check(absf(float(a["costo"]) / float(v["costo_musd"]) - 1.0) < 0.05, "%s: US$%d M por el Comité y %.0f a mano" % [quien, v["costo_musd"], a["costo"]])
+		_check(absf(float(a["plazo"]) - float(v["plazo_anios"])) < 0.2, "%s: %.1f años por el Comité y %.1f a mano" % [quien, v["plazo_anios"], a["plazo"]])
+		print("%s: Comité %d y %.1f años; a mano %.0f y %.1f" % [quien, v["costo_musd"], v["plazo_anios"], a["costo"], a["plazo"]])
 
 
 func _muchas_obras(datos: Dictionary, partido: Dictionary) -> void:

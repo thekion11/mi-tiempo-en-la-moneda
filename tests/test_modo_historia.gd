@@ -93,6 +93,7 @@ func _inicio_y_replay(datos: Dictionary) -> void:
 		if String(o.get("historia", "")) == "linea_sur":
 			obra = o
 	_check(not obra.is_empty() and int(obra["dias_avanzados"]) >= roundi(0.6 * float(obra["dias_totales"])), "la Línea Sur parte a medio construir")
+	_check(int(obra["fase"]) == MotorObras.fase_de(obra) and int(obra["fase"]) > 1, "y en la etapa que le toca desde el primer día (%d)" % int(obra["fase"]))
 	var esc2 := ModoHistoria.escenario(leyes, "lista_espera")
 	var m2 := Partida.crear(datos, int(esc2["semilla"]), ModoHistoria.partido(esc2, datos))
 	var inicial := 0.0

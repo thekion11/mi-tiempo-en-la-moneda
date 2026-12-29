@@ -40,6 +40,7 @@ func iniciar(estado: EstadoSimulacion, nombre: String, dias_totales: int, region
 		"efectos_final": efectos_final.duplicate(true),
 	}
 	obra.merge(extra, true)
+	obra["fase"] = fase_de(obra)  # una obra heredada a medio camino (modo historia) ya va en su etapa
 	estado.obras_en_curso.append(obra)
 	estado.registrar_accion("obra_iniciada", {"obra": obra["id"], "nombre": nombre, "dias": obra["dias_totales"]}, true)
 	return obra

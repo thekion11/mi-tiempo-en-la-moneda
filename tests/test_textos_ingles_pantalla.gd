@@ -123,9 +123,14 @@ func _corrector(m: MotorTurno, datos: Dictionary, out: Dictionary) -> void:
 	var sim_msg: Array[String] = []
 	var vistos: Array[String] = []
 	var ids: Array[String] = []
+	var alcanza: Array[String] = []  # obras del Comité que hoy la caja paga enteras (precios reales, 29-dic-2026): el Corrector no aparece
 	for c: Dictionary in datos["cartas"]:
 		if not c.get("corrector") is Dictionary:
 			continue
+		if not c["corrector"].has("capacidad_ind") and float(c["corrector"]["capacidad"]) >= float(c["corrector"]["meta"]):
+			_check(not bool(m.legal.corregir(c, e)["aplica"]) and String(m.legal.corregir(c, e)["mensaje"]) == "", "%s: si la caja alcanza, el Corrector no dice nada" % c["id"])
+			alcanza.append(String(c["id"]))
+			c = c.merged({"corrector": c["corrector"].merged({"capacidad": float(c["corrector"]["meta"]) * 0.73}, true)}, true)  # su frase se revisa igual, con menos caja
 		if c["corrector"].has("capacidad_ind"):
 			e.indicadores[String(c["corrector"]["capacidad_ind"])] = float(c["corrector"]["meta"]) * 0.73
 		var corr := m.legal.corregir(c, e)
@@ -144,6 +149,7 @@ func _corrector(m: MotorTurno, datos: Dictionary, out: Dictionary) -> void:
 	out["sim_agenda"] = JSON.stringify(ag_sim)
 	out["agenda_es"] = ag_sim
 	out["agenda"] = ag_sim.map(func(t: String) -> String: return Idioma.t(t))
+	_check(alcanza == ["com_buses_maipu", "com_metro_norte", "com_tranvia_oriente"], "las tres que se pagan enteras: %s" % [alcanza])
 	out["sim_corrector"] = JSON.stringify(sim_msg)
 	out["corrector_ids"] = ids
 	out["corrector"] = sim_msg.map(func(t: String) -> String: return Idioma.t(t))
@@ -401,7 +407,7 @@ func _ingles(en: Dictionary) -> void:
 	for i in corr.size():
 		por_id[en["corrector_ids"][i]] = String(corr[i])
 	_check(String(por_id.get("viv_acelerar", "")) == "The goal calls for 75 thousand homes/year and current capacity is ~55 thousand homes/year. I propose a viable version (73 % of the goal).", "Corrector de viviendas en inglés: %s" % por_id.get("viv_acelerar", ""))
-	_check(String(por_id.get("com_metro_suroriente", "")).begins_with("The goal calls for 1,900 US$ M and current capacity is ~1,100 US$ M. I offer to build it in stretches: the first one covers "), "Corrector por tramos en inglés: %s" % por_id.get("com_metro_suroriente", ""))
+	_check(String(por_id.get("com_metro_suroriente", "")).begins_with("The goal calls for 1,700 US$ M and current capacity is ~1,100 US$ M. I offer to build it in stretches: the first one covers "), "Corrector por tramos en inglés: %s" % por_id.get("com_metro_suroriente", ""))
 	var ag: Array = en["agenda"]
 	_check(ag == ["Try urgency: urgent (%s %% estimated approval)." % _ag_pct(ag, 0), "Try urgency: immediate discussion (%s %% estimated approval)." % _ag_pct(ag, 1), "Wait until you have more political capital and cohesion: support in Congress rises with both."], "Corrector de la agenda en inglés: %s" % str(ag))
 	# opción de época cortada: la opción queda tal cual, el rótulo y la cifra en inglés (nunca a medias por las plantillas de datos)

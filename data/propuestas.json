@@ -11,8 +11,8 @@
    {
     "id": "A",
     "nombre": "Subterránea directa",
-    "costo_musd": 1900,
-    "plazo_anios": 7.5,
+    "costo_musd": 1700,
+    "plazo_anios": 5.5,
     "poblacion_miles": 410,
     "expropiaciones": 40,
     "rechazo_vecinal": "Bajo",
@@ -30,7 +30,10 @@
       "delta": 4
      }
     ],
-    "corrector_texto": "El costo ocupa casi todo el espacio fiscal del año. Te ofrezco construirla por tramos, para que el primero abra antes.",
+    "corrector_texto": "Cuesta más de lo que alcanza a pagar la caja. Te ofrezco construirla por tramos, para que el primero abra antes.",
+    "antes": {
+     "corrector_texto": "El costo ocupa casi todo el espacio fiscal del año. Te ofrezco construirla por tramos, para que el primero abra antes."
+    },
     "trazado": [
      [
       0.534,
@@ -262,8 +265,8 @@
    {
     "id": "B",
     "nombre": "Viaducto económico",
-    "costo_musd": 1100,
-    "plazo_anios": 4.5,
+    "costo_musd": 1250,
+    "plazo_anios": 3.6,
     "poblacion_miles": 360,
     "expropiaciones": 210,
     "rechazo_vecinal": "Alto",
@@ -597,7 +600,7 @@
     "id": "C",
     "nombre": "Mixta por tramos",
     "costo_musd": 1500,
-    "plazo_anios": 6.0,
+    "plazo_anios": 4.8,
     "poblacion_miles": 390,
     "expropiaciones": 90,
     "rechazo_vecinal": "Medio",
@@ -1684,8 +1687,8 @@
    {
     "id": "A",
     "nombre": "Vía segregada completa",
-    "costo_musd": 900,
-    "plazo_anios": 3.5,
+    "costo_musd": 190,
+    "plazo_anios": 3.2,
     "poblacion_miles": 520,
     "expropiaciones": 80,
     "rechazo_vecinal": "Medio",
@@ -1696,14 +1699,17 @@
      },
      {
       "ind": "fiscal",
-      "delta": -3
+      "delta": -0.6
      },
      {
       "ind": "riesgo_ejecucion",
       "delta": 5
      }
     ],
-    "corrector_texto": "Con vía exclusiva y paraderos de alto estándar es lo más eficaz, pero supera el espacio fiscal: propongo una versión que alcance a pagarse.",
+    "corrector_texto": "Con vía exclusiva y paraderos de alto estándar es lo más eficaz, y cabe en el espacio fiscal; a cambio, es la que más demora y la que pide más expropiaciones.",
+    "antes": {
+     "corrector_texto": "Con vía exclusiva y paraderos de alto estándar es lo más eficaz, pero supera el espacio fiscal: propongo una versión que alcance a pagarse."
+    },
     "elevada": false,
     "trazado": [
      [
@@ -2012,8 +2018,8 @@
    {
     "id": "B",
     "nombre": "Pistas solo-bus en calles existentes",
-    "costo_musd": 350,
-    "plazo_anios": 1.5,
+    "costo_musd": 30,
+    "plazo_anios": 1.0,
     "poblacion_miles": 380,
     "expropiaciones": 10,
     "rechazo_vecinal": "Bajo",
@@ -2024,7 +2030,7 @@
      },
      {
       "ind": "fiscal",
-      "delta": -1
+      "delta": -0.1
      },
      {
       "ind": "riesgo_ejecucion",
@@ -2405,8 +2411,8 @@
    {
     "id": "C",
     "nombre": "Corredor mixto con estaciones elevadas",
-    "costo_musd": 650,
-    "plazo_anios": 2.8,
+    "costo_musd": 200,
+    "plazo_anios": 2.5,
     "poblacion_miles": 450,
     "expropiaciones": 45,
     "rechazo_vecinal": "Medio",
@@ -2417,14 +2423,17 @@
      },
      {
       "ind": "fiscal",
-      "delta": -2
+      "delta": -0.6
      },
      {
       "ind": "riesgo_ejecucion",
       "delta": 4
      }
     ],
-    "corrector_texto": "Equilibra costo y rapidez; hay algo de conflicto vecinal en tres cruces.",
+    "corrector_texto": "Cuesta casi lo mismo que la vía completa y se termina antes, pero sirve a menos gente; hay algo de conflicto vecinal en tres cruces.",
+    "antes": {
+     "corrector_texto": "Equilibra costo y rapidez; hay algo de conflicto vecinal en tres cruces."
+    },
     "elevada": true,
     "trazado": [
      [
@@ -2668,8 +2677,8 @@
    {
     "id": "A",
     "nombre": "Subterránea por Independencia",
-    "costo_musd": 1700,
-    "plazo_anios": 6.5,
+    "costo_musd": 780,
+    "plazo_anios": 4.8,
     "poblacion_miles": 340,
     "expropiaciones": 55,
     "rechazo_vecinal": "Bajo",
@@ -2680,14 +2689,17 @@
      },
      {
       "ind": "fiscal",
-      "delta": -4
+      "delta": -2.4
      },
      {
       "ind": "riesgo_ejecucion",
       "delta": 4
      }
     ],
-    "corrector_texto": "El costo ocupa casi todo el espacio fiscal: te ofrezco construirla por tramos.",
+    "corrector_texto": "Cabe en el espacio fiscal y es la que sirve a más gente, pero también la que más demora: te ofrezco abrirla por tramos.",
+    "antes": {
+     "corrector_texto": "El costo ocupa casi todo el espacio fiscal: te ofrezco construirla por tramos."
+    },
     "elevada": false,
     "trazado": [
      [
@@ -2861,8 +2873,8 @@
    {
     "id": "B",
     "nombre": "Viaducto sobre Recoleta",
-    "costo_musd": 1000,
-    "plazo_anios": 4.0,
+    "costo_musd": 590,
+    "plazo_anios": 2.9,
     "poblacion_miles": 300,
     "expropiaciones": 190,
     "rechazo_vecinal": "Alto",
@@ -2873,7 +2885,7 @@
      },
      {
       "ind": "fiscal",
-      "delta": -2
+      "delta": -1.8
      },
      {
       "ind": "riesgo_ejecucion",
@@ -3034,8 +3046,8 @@
    {
     "id": "C",
     "nombre": "Mixta subterránea y a nivel",
-    "costo_musd": 1350,
-    "plazo_anios": 5.2,
+    "costo_musd": 640,
+    "plazo_anios": 3.9,
     "poblacion_miles": 320,
     "expropiaciones": 95,
     "rechazo_vecinal": "Medio",
@@ -3046,7 +3058,7 @@
      },
      {
       "ind": "fiscal",
-      "delta": -3
+      "delta": -1.9
      },
      {
       "ind": "riesgo_ejecucion",
@@ -3198,8 +3210,8 @@
    {
     "id": "A",
     "nombre": "Tranvía en plataforma exclusiva",
-    "costo_musd": 700,
-    "plazo_anios": 3.0,
+    "costo_musd": 220,
+    "plazo_anios": 2.9,
     "poblacion_miles": 260,
     "expropiaciones": 40,
     "rechazo_vecinal": "Medio",
@@ -3210,14 +3222,17 @@
      },
      {
       "ind": "fiscal",
-      "delta": -2
+      "delta": -0.7
      },
      {
       "ind": "riesgo_ejecucion",
       "delta": 4
      }
     ],
-    "corrector_texto": "Supera algo la capacidad fiscal: propongo una versión que alcance a pagarse.",
+    "corrector_texto": "Cabe en el espacio fiscal y corre por su propia vía, fuera de los tacos; a cambio, es la que pide más expropiaciones.",
+    "antes": {
+     "corrector_texto": "Supera algo la capacidad fiscal: propongo una versión que alcance a pagarse."
+    },
     "elevada": false,
     "trazado": [
      [
@@ -3523,8 +3538,8 @@
    {
     "id": "B",
     "nombre": "Tranvía con prioridad en calzada",
-    "costo_musd": 380,
-    "plazo_anios": 1.8,
+    "costo_musd": 180,
+    "plazo_anios": 2.4,
     "poblacion_miles": 220,
     "expropiaciones": 6,
     "rechazo_vecinal": "Bajo",
@@ -3535,7 +3550,7 @@
      },
      {
       "ind": "fiscal",
-      "delta": -1
+      "delta": -0.5
      },
      {
       "ind": "riesgo_ejecucion",
@@ -3863,8 +3878,8 @@
    {
     "id": "C",
     "nombre": "Tranvía con tramo subterráneo en el centro cívico",
-    "costo_musd": 620,
-    "plazo_anios": 3.4,
+    "costo_musd": 340,
+    "plazo_anios": 3.5,
     "poblacion_miles": 250,
     "expropiaciones": 30,
     "rechazo_vecinal": "Bajo",
@@ -3875,7 +3890,7 @@
      },
      {
       "ind": "fiscal",
-      "delta": -2
+      "delta": -1.0
      },
      {
       "ind": "riesgo_ejecucion",

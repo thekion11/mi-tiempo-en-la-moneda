@@ -56,7 +56,7 @@
       "quorum": null
     },
     "corrector": {
-      "meta": 1900,
+      "meta": 1700,
       "capacidad": 1100,
       "modo": "por_tramos",
       "unidad": "US$ M"
@@ -1882,7 +1882,7 @@
       "quorum": null
     },
     "corrector": {
-      "meta": 900,
+      "meta": 190,
       "capacidad": 600,
       "modo": "por_tramos",
       "unidad": "US$ M"
@@ -1914,7 +1914,7 @@
       "quorum": null
     },
     "corrector": {
-      "meta": 1700,
+      "meta": 780,
       "capacidad": 1200,
       "modo": "por_tramos",
       "unidad": "US$ M"
@@ -1949,7 +1949,7 @@
       "quorum": null
     },
     "corrector": {
-      "meta": 700,
+      "meta": 220,
       "capacidad": 500,
       "modo": "por_tramos",
       "unidad": "US$ M"

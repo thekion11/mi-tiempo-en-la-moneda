@@ -9,7 +9,7 @@ extends RefCounted
 const RUTA := "res://data/antes/%d.json"
 ## Lo que no decide nada en la simulación y se ve como hoy: textos (el inglés de los viejos ya no existe) y claves que solo lee una pantalla.
 const TEXTOS: Array[String] = ["titulo", "texto", "nombre", "descripcion", "sabor", "corto", "detalle", "frase", "fuente", "dato_real", "dato_fuente", "dato_desde", "fuentes", "fuente_fecha",
-	"anios_bueno", "anios_max"]
+	"anios_bueno", "anios_max", "referencias"]
 
 static var _cache: Array = []  # [datos de hoy, versión, datos de entonces]
 

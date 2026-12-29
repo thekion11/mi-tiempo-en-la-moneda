@@ -391,7 +391,7 @@ func juicio(a: Dictionary) -> Dictionary:
 
 
 func referencia(modo: String) -> Dictionary:
-	## La obra real con que se compara el costo por km de ese modo; el viaducto, con el metro subterráneo.
+	## La obra real con que se compara el costo por km de ese modo.
 	for r in cfg["referencias"]:
 		if String(r["modo"]) == modo:
 			return r

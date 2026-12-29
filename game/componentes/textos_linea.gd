@@ -78,6 +78,8 @@ static func observacion(o: Dictionary, a: Dictionary) -> String:
 	match String(o["clave"]):
 		"buena":
 			return Idioma.t("Buena línea: acerca el transporte a %s que no lo tenían cerca.") % personas(float(o["hab"]))
+		"cara" when String(a["modo"]) == "buses":  # no hay un tipo más barato que ofrecer
+			return Idioma.t("Sale cara: US$ %s por cada viaje diario. Llévala por zonas con más gente.") % Tema.miles(roundi(float(o["usd"]) / 100.0) * 100)
 		"cara":
 			return Idioma.t("Sale cara: US$ %s por cada viaje diario. Llévala por zonas con más gente o elige un modo más barato.") % Tema.miles(roundi(float(o["usd"]) / 100.0) * 100)
 		"regular":
