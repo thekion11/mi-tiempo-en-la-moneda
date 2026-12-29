@@ -34,16 +34,16 @@
       "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Llega a cada reunión con las listas de espera de los hospitales del sur y pide que la salud primaria tenga más plata que discursos.",
       "lineas": {
         "saludo": [
-          "El {sigla} está con usted, pero quiere ser escuchado.",
-          "Vengo de la directiva. Traigo encargos, como siempre."
+          "Vengo directo del consultorio de Porvenir. Allá la fila empieza a las seis de la mañana.",
+          "En Magallanes nos sentimos lejos de todo, menos de este pacto. Por eso vengo en persona."
         ],
         "apoyo": [
-          "Buena semana: el {sigla} respalda esta decisión.",
-          "Así sí, Presidente. Así se gobierna en coalición."
+          "Las técnicas de los hospitales del sur se van a enterar de esto. Y se lo van a agradecer.",
+          "Esto es lo que el {sigla} vino a hacer al gobierno. Cuente con nuestros votos."
         ],
         "critica": [
-          "El {sigla} no votará a ciegas. Queremos ver el texto.",
-          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+          "Con respeto: un discurso no acorta ninguna lista de espera.",
+          "La atención primaria sigue a pan y agua, y en mi partido ya no se aguantan."
         ]
       },
       "partido": "laborismo_austral"
@@ -81,16 +81,16 @@
       "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Cuenta votos antes que nadie y negocia en los pasillos del Congreso la reforma política y los cambios a la educación.",
       "lineas": {
         "saludo": [
-          "El {sigla} está con usted, pero quiere ser escuchado.",
-          "Vengo de la directiva. Traigo encargos, como siempre."
+          "Ya conté los votos de la semana. Siéntese, que hay noticias buenas y de las otras.",
+          "Me crucé con medio Senado en el pasillo. Le traigo el resumen sin adornos."
         ],
         "apoyo": [
-          "Buena semana: el {sigla} respalda esta decisión.",
-          "Así sí, Presidente. Así se gobierna en coalición."
+          "Lo dejamos amarrado en comisión. Ni la oposición se dio cuenta de cuándo pasó.",
+          "Así da gusto negociar: con un gobierno que sabe para dónde va."
         ],
         "critica": [
-          "El {sigla} no votará a ciegas. Queremos ver el texto.",
-          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+          "Me enteré por la prensa. En mi oficio eso se llama falta de cortesía.",
+          "Si quiere los votos del {sigla}, primero tiene que llamarnos. Así de simple."
         ]
       },
       "partido": "convergencia_progresista"
@@ -127,16 +127,16 @@
       "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Gobernó una comuna rural y defiende a las escuelas pequeñas y a las familias que viven lejos de todo.",
       "lineas": {
         "saludo": [
-          "El {sigla} está con usted, pero quiere ser escuchado.",
-          "Vengo de la directiva. Traigo encargos, como siempre."
+          "Le traje queso de cabra de San Javier. Y una lista de escuelas que se llueven.",
+          "En mi comuna la gente todavía le tiene fe a este gobierno. Cuidémosla."
         ],
         "apoyo": [
-          "Buena semana: el {sigla} respalda esta decisión.",
-          "Así sí, Presidente. Así se gobierna en coalición."
+          "Por fin una medida que llega hasta donde termina el pavimento.",
+          "Las escuelas rurales también existen, y hoy se notó. Gracias de corazón."
         ],
         "critica": [
-          "El {sigla} no votará a ciegas. Queremos ver el texto.",
-          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+          "Desde Santiago todo se ve cerca. Pruebe a esperar la micro rural un día de lluvia.",
+          "Mi voto es firme, pero no es ciego. El {sigla} quiere ver resultados en el campo."
         ]
       },
       "partido": "comunidad_solidaria"
@@ -174,16 +174,16 @@
       "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Habla por los trabajadores de los puertos y exige mejores sueldos y atención de salud para quienes trabajan con el cuerpo.",
       "lineas": {
         "saludo": [
-          "El {sigla} está con usted, pero quiere ser escuchado.",
-          "Vengo de la directiva. Traigo encargos, como siempre."
+          "En el puerto me preguntan si este gobierno es de ellos. Ayúdeme a contestarles.",
+          "Vengo del turno de la mañana. Sea breve, que los compañeros me esperan."
         ],
         "apoyo": [
-          "Buena semana: el {sigla} respalda esta decisión.",
-          "Así sí, Presidente. Así se gobierna en coalición."
+          "Eso es pararse del lado de los que cargan los contenedores. Bien hecho.",
+          "Hoy el {sigla} puede mirar a los estibadores a la cara."
         ],
         "critica": [
-          "El {sigla} no votará a ciegas. Queremos ver el texto.",
-          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+          "Los sueldos no suben con anuncios. Suben con firmas.",
+          "Si esto sigue así, el {sigla} vuelve a la calle. Usted sabe que no es amenaza, es costumbre."
         ]
       },
       "partido": "frente_obrero_popular"
@@ -220,16 +220,16 @@
       "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Empuja la agenda verde y más poder para las regiones, y lo cuenta en redes antes de que termine la sesión.",
       "lineas": {
         "saludo": [
-          "El {sigla} está con usted, pero quiere ser escuchado.",
-          "Vengo de la directiva. Traigo encargos, como siempre."
+          "Ya subí la foto de la reunión. Ojalá salgamos con algo que valga el posteo.",
+          "Vengo de Valparaíso con tres peticiones de los cerros y la batería del celular en rojo."
         ],
         "apoyo": [
-          "Buena semana: el {sigla} respalda esta decisión.",
-          "Así sí, Presidente. Así se gobierna en coalición."
+          "Esto en redes va a andar solo. Y por primera vez, para bien.",
+          "Más poder para las regiones: lo que el {sigla} lleva años pidiendo. Bien."
         ],
         "critica": [
-          "El {sigla} no votará a ciegas. Queremos ver el texto.",
-          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+          "Linda la conferencia de prensa. Lástima que la agenda verde no apareció en ninguna lámina.",
+          "Las juventudes del {sigla} ya están preguntando para qué seguimos en el pacto."
         ]
       },
       "partido": "horizonte_comun"
@@ -266,16 +266,16 @@
       "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Busca acuerdos de centro: crecimiento con reglas claras y reformas que pasen el Congreso con votos de ambos lados.",
       "lineas": {
         "saludo": [
-          "El {sigla} está con usted, pero quiere ser escuchado.",
-          "Vengo de la directiva. Traigo encargos, como siempre."
+          "Traigo dos planillas: una optimista y otra realista. Empecemos por la segunda.",
+          "Desde Concepción se ve el país con otra calma. Conversemos con números."
         ],
         "apoyo": [
-          "Buena semana: el {sigla} respalda esta decisión.",
-          "Así sí, Presidente. Así se gobierna en coalición."
+          "Reglas claras y votos de los dos lados: así se hacen las reformas que duran.",
+          "El {sigla} firma esto sin letra chica. Y eso no pasa todos los días."
         ],
         "critica": [
-          "El {sigla} no votará a ciegas. Queremos ver el texto.",
-          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+          "A los inversionistas no les asustan los impuestos. Les asusta no saber qué viene.",
+          "Si el gobierno se corre a un extremo, el centro se queda vacío. Y el {sigla} vive ahí."
         ]
       },
       "partido": "sociedad_abierta"
@@ -313,16 +313,16 @@
       "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Defiende la educación pública y laica, y no deja pasar una reforma política sin leerla entera.",
       "lineas": {
         "saludo": [
-          "El {sigla} está con usted, pero quiere ser escuchado.",
-          "Vengo de la directiva. Traigo encargos, como siempre."
+          "Leí el proyecto completo, incluidas las disposiciones transitorias. Tengo observaciones.",
+          "Vengo a hablar de educación pública, como siempre. Y como siempre, con argumentos."
         ],
         "apoyo": [
-          "Buena semana: el {sigla} respalda esta decisión.",
-          "Así sí, Presidente. Así se gobierna en coalición."
+          "La escuela pública agradece que alguien la tome en serio.",
+          "Un Estado laico que cumple su palabra: el {sigla} no pide más."
         ],
         "critica": [
-          "El {sigla} no votará a ciegas. Queremos ver el texto.",
-          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+          "Una reforma política que nadie leyó entera no es una reforma: es un riesgo.",
+          "Le recuerdo que el {sigla} entró al pacto por la educación, no por los cargos."
         ]
       },
       "partido": "liga_laica"
@@ -359,16 +359,16 @@
       "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Conoce las cuencas del sur una por una y pide que las decisiones sobre agua y bosques se tomen en las regiones.",
       "lineas": {
         "saludo": [
-          "El {sigla} está con usted, pero quiere ser escuchado.",
-          "Vengo de la directiva. Traigo encargos, como siempre."
+          "Vengo de recorrer la cuenca del Toltén. El río está más bajo que el año pasado.",
+          "En las comunidades me pidieron que le dijera algo: que el agua se decide allá, no acá."
         ],
         "apoyo": [
-          "Buena semana: el {sigla} respalda esta decisión.",
-          "Así sí, Presidente. Así se gobierna en coalición."
+          "Por fin una decisión que se tomó escuchando a las regiones. Así se cuida un bosque.",
+          "El {sigla} va a defender esto en cada cabildo del sur."
         ],
         "critica": [
-          "El {sigla} no votará a ciegas. Queremos ver el texto.",
-          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+          "Otro permiso firmado lejos de la cuenca. En mi partido eso duele.",
+          "El agua no espera a que terminen las negociaciones del Congreso."
         ]
       },
       "partido": "territorios_verdes"
@@ -405,16 +405,16 @@
       "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Revisa cada cifra del presupuesto y apoya lo que cuadra; lo que no cuadra, lo devuelve con preguntas.",
       "lineas": {
         "saludo": [
-          "El {sigla} está con usted, pero quiere ser escuchado.",
-          "Vengo de la directiva. Traigo encargos, como siempre."
+          "Tengo diez minutos y cuatro preguntas sobre el presupuesto.",
+          "Revisé las cifras. Algunas cuadran."
         ],
         "apoyo": [
-          "Buena semana: el {sigla} respalda esta decisión.",
-          "Así sí, Presidente. Así se gobierna en coalición."
+          "Cuadra. El {sigla} lo apoya.",
+          "Ordenado y con fuente de financiamiento. Así me gusta."
         ],
         "critica": [
-          "El {sigla} no votará a ciegas. Queremos ver el texto.",
-          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+          "Esta partida no tiene de dónde salir. Se la devuelvo con preguntas.",
+          "Prometer sin financiamiento es endeudar al próximo gobierno."
         ]
       },
       "partido": "compromiso_civico"
@@ -452,16 +452,16 @@
       "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Habla por el comercio de barrio: pide seguridad en las calles y que los impuestos no ahoguen a las pymes.",
       "lineas": {
         "saludo": [
-          "El {sigla} está con usted, pero quiere ser escuchado.",
-          "Vengo de la directiva. Traigo encargos, como siempre."
+          "Le traigo saludos del comercio de Rancagua. Y un par de reclamos, para no perder la costumbre.",
+          "Los almaceneros quieren saber una sola cosa: si a fin de mes les va a alcanzar."
         ],
         "apoyo": [
-          "Buena semana: el {sigla} respalda esta decisión.",
-          "Así sí, Presidente. Así se gobierna en coalición."
+          "Eso le sirve a la pyme de verdad, no a la de los afiches. Bien.",
+          "Hoy el {sigla} puede volver a los barrios con la frente en alto."
         ],
         "critica": [
-          "El {sigla} no votará a ciegas. Queremos ver el texto.",
-          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+          "Otro impuesto más y bajamos la cortina. No lo digo yo, lo dicen los locatarios.",
+          "Desconfío de los anuncios que no traen fecha. Y este no trae."
         ]
       },
       "partido": "gremio_solidario"
@@ -498,16 +498,16 @@
       "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Quiere una economía que innove y energía limpia que cree empleos, y mide al gobierno por sus resultados.",
       "lineas": {
         "saludo": [
-          "El {sigla} está con usted, pero quiere ser escuchado.",
-          "Vengo de la directiva. Traigo encargos, como siempre."
+          "Le traje un tablero con indicadores. Spoiler: algunos están en amarillo.",
+          "Pensemos esto como un piloto: medimos, ajustamos y escalamos lo que funciona."
         ],
         "apoyo": [
-          "Buena semana: el {sigla} respalda esta decisión.",
-          "Así sí, Presidente. Así se gobierna en coalición."
+          "Energía limpia que crea empleo: esto el {sigla} lo firma y lo comparte.",
+          "Métricas claras y resultados a la vista. Así se gobierna en este siglo."
         ],
         "critica": [
-          "El {sigla} no votará a ciegas. Queremos ver el texto.",
-          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+          "Mucha visión, poca ejecución. En mi rubro eso se llama quemar caja.",
+          "Si no lo podemos medir, no lo podemos defender. Y el {sigla} no defiende a ciegas."
         ]
       },
       "partido": "vanguardia_civica"
@@ -545,16 +545,16 @@
       "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pone el orden público por delante y vigila que el gasto no crezca más que los ingresos.",
       "lineas": {
         "saludo": [
-          "El {sigla} está con usted, pero quiere ser escuchado.",
-          "Vengo de la directiva. Traigo encargos, como siempre."
+          "Con su permiso. Vengo a hablar de orden público y de cuentas que cuadren, en ese orden.",
+          "En Los Ángeles la gente pide dos cosas: calles seguras y que el Estado no gaste lo que no tiene."
         ],
         "apoyo": [
-          "Buena semana: el {sigla} respalda esta decisión.",
-          "Así sí, Presidente. Así se gobierna en coalición."
+          "Firmeza y prudencia. El {sigla} respalda esta decisión sin reservas.",
+          "Esto es gobernar con autoridad. Cuente con nosotros."
         ],
         "critica": [
-          "El {sigla} no votará a ciegas. Queremos ver el texto.",
-          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+          "El gasto sigue creciendo más rápido que los ingresos. Eso no es sostenible.",
+          "Sin seguridad no hay nada más que discutir. El {sigla} exige una respuesta clara."
         ]
       },
       "partido": "frente_tradicion"
@@ -592,16 +592,16 @@
       "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Mide cada propuesta por lo que cuesta y defiende el crecimiento con cuentas fiscales sanas.",
       "lineas": {
         "saludo": [
-          "El {sigla} está con usted, pero quiere ser escuchado.",
-          "Vengo de la directiva. Traigo encargos, como siempre."
+          "Hice la cuenta en el auto. ¿Quiere el número malo primero o el peor?",
+          "Le traigo mi columna del domingo antes de que salga. Por cortesía, no por miedo."
         ],
         "apoyo": [
-          "Buena semana: el {sigla} respalda esta decisión.",
-          "Así sí, Presidente. Así se gobierna en coalición."
+          "Hasta la calculadora quedó conforme. Y eso es mucho decir.",
+          "Crecimiento con cuentas sanas: el {sigla} aplaude, y no aplaudimos seguido."
         ],
         "critica": [
-          "El {sigla} no votará a ciegas. Queremos ver el texto.",
-          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+          "Todo programa gratis lo termina pagando alguien. Le adelanto quién: el contribuyente.",
+          "El {sigla} no va a votar un gasto que nadie supo calcular."
         ]
       },
       "partido": "liga_libertad"
@@ -638,16 +638,16 @@
       "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Trae las demandas de las asambleas del norte: barrios más seguros y consultorios que atiendan a tiempo.",
       "lineas": {
         "saludo": [
-          "El {sigla} está con usted, pero quiere ser escuchado.",
-          "Vengo de la directiva. Traigo encargos, como siempre."
+          "Vengo de una asamblea en Antofagasta que duró hasta la medianoche. Traigo el acta.",
+          "Yo no hablo por un partido, hablo por los barrios. Escúcheme así."
         ],
         "apoyo": [
-          "Buena semana: el {sigla} respalda esta decisión.",
-          "Así sí, Presidente. Así se gobierna en coalición."
+          "En la población esto se va a notar. Y lo van a comentar en la feria.",
+          "Por una vez la asamblea y La Moneda pensaron lo mismo. Hay que celebrarlo."
         ],
         "critica": [
-          "El {sigla} no votará a ciegas. Queremos ver el texto.",
-          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+          "En el consultorio la hora sigue tardando tres meses. Eso es lo que me preguntan.",
+          "Las asambleas no firmaron un cheque en blanco. El {sigla} tampoco."
         ]
       },
       "partido": "plataforma_voz"
@@ -685,16 +685,16 @@
       "bio": "Preside el {sigla} ({partido}), partido ficticio de la coalición. Pone a las familias en el centro: apoyo a la crianza, a los cuidados y a la escuela.",
       "lineas": {
         "saludo": [
-          "El {sigla} está con usted, pero quiere ser escuchado.",
-          "Vengo de la directiva. Traigo encargos, como siempre."
+          "Disculpe la hora: dejé a los seis en el colegio y vine directo.",
+          "Pensemos en una familia cualquiera de Chillán. Con eso en mente, conversemos."
         ],
         "apoyo": [
-          "Buena semana: el {sigla} respalda esta decisión.",
-          "Así sí, Presidente. Así se gobierna en coalición."
+          "Las familias que cuidan a alguien en la casa van a sentir este apoyo. Gracias.",
+          "Esto ayuda a criar con un poco más de calma. El {sigla} lo respalda."
         ],
         "critica": [
-          "El {sigla} no votará a ciegas. Queremos ver el texto.",
-          "Si nos ignoran otra vez, la directiva va a revisar el pacto."
+          "Hablamos mucho de las familias y hacemos poco por ellas. Corrijamos eso.",
+          "Sin moderación, el pacto se tensiona. El {sigla} pide bajar el tono y subir la ayuda."
         ]
       },
       "partido": "concilio_familia"
