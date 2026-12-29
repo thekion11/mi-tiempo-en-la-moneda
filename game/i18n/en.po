@@ -21550,7 +21550,7 @@ msgid "Hoy no se puede"
 msgstr "Not possible today"
 
 msgid "Falta caja: %s"
-msgstr "Short: costs %s"
+msgstr "Short by %s"
 
 msgid "Va muy llena"
 msgstr "Too crowded"

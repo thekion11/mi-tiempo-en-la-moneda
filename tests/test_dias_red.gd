@@ -224,7 +224,7 @@ func _mano(m: MotorTurno, p: PanelDiaRed, id: String) -> void:
 		c._boton.pressed.emit()
 		_check(p._detalle.text == p._nota(x) and c.elegida, "%s/%d explica la carta tocada" % [id, k])
 		_check(c.mouse_filter == Control.MOUSE_FILTER_PASS and c._boton.mouse_filter == Control.MOUSE_FILTER_PASS, "deslizar sobre la carta mueve la hoja")
-	m.estado.indicadores["fiscal"] = 0.0
+	m.estado.indicadores["fiscal"] = 0.1  # con algo de caja, lo que falta no es todo el costo
 	p._elegir(0)
 	for k in range(3):
 		var x := m.mod.dias_red.prever(k)
