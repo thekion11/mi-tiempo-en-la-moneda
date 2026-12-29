@@ -19,10 +19,11 @@ static func _antes(textos: Dictionary, fecha_iso: String) -> Dictionary:
 
 
 static func gobernador(textos: Dictionary, fem: bool, fecha_iso: String) -> String:
-	## «Gobernador regional de {region}» o el cargo de antes que rija en `fecha_iso` (ISO).
+	## «Gobernador regional de {region}» o el cargo de antes que rija en `fecha_iso` (ISO); antes de 1990, siempre en masculino.
+	## Antes de personas_desde el `fem` viene del gobernador de hoy, que no existe en esa partida (repaso 29-dic-2026).
 	var a := _antes(textos, fecha_iso)
 	if not a.is_empty():
-		return String(a["gobernadora" if fem else "gobernador"])
+		return String(a["gobernadora" if fem and personas_de_hoy(textos, fecha_iso) else "gobernador"])
 	return String(textos.get("cargo_gobernadora" if fem else "cargo_gobernador", ""))
 
 

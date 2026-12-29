@@ -55,14 +55,16 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, region: String, sel: D
 		for a in v["alcaldes"]:
 			col.add_child(_fila(motor, a, "congreso"))
 	var coop := float(v["cooperacion"])
-	if absf(coop) >= 0.01:
+	if absf(coop) >= 0.01 and con_gente:  # antes de 1990 no hay gobernación ni delegación de hoy
 		var txt := Idioma.t("Gobernación y delegación %s tus obras aquí: %s %d %% de avance por semana") % [Idioma.t("aceleran") if coop > 0.0 else Idioma.t("frenan"), "+" if coop > 0.0 else "−", absi(roundi(coop * 100.0))]
 		col.add_child(Tema.etiqueta(txt, 11, Tema.bien() if coop > 0.0 else Tema.mal()))
-	var decl: Array = v["declaraciones"] if con_gente else []
+	var decl: Array = []
+	if con_gente:  # 1990-2021: sin las declaraciones del gobernador de hoy; sin ninguna, tampoco el título
+		decl = v["declaraciones"] if con_gob else (v["declaraciones"] as Array).filter(func(d: Dictionary) -> bool: return not String(d.get("id", "")).begins_with("g"))
 	if not decl.is_empty():
 		col.add_child(Tema.etiqueta("Declaraciones recientes", 12, Tema.TEXTO, true))
 		for d in decl.slice(0, 3):
-			if String(d["texto"]) == "" or not con_gente or (not con_gob and String(d.get("id", "")).begins_with("g")):
+			if String(d["texto"]) == "":
 				continue
 			var hace := maxi(0, int(v["semana"]) - int(d["semana"]))
 			var cuando := Idioma.t("esta semana") if hace == 0 else Idioma.t("hace %s") % Tema.cuantos(hace, "semana", "semanas")
@@ -72,7 +74,10 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, region: String, sel: D
 			col.add_child(l)
 	if not con_gente or not con_gob:
 		col.add_child(FilasUI.nota(Idioma.t("Partida de época: la ficha no muestra a las autoridades de hoy; el cargo sigue la fecha de la partida")))
-	col.add_child(FilasUI.nota(Idioma.t("Delegados, gobernadores, alcaldes y obras pedidas: personajes y cifras ficticios; capital, provincias y comunas: BCN")))
+	if con_gente:
+		col.add_child(FilasUI.nota(Idioma.t("Delegados, gobernadores, alcaldes y obras pedidas: personajes y cifras ficticios; capital, provincias y comunas: BCN")))
+	else:  # antes de 1990 no aparecen esos personajes; queda la fuente de la estructura
+		col.add_child(FilasUI.nota(Idioma.t("Capital, provincias y comunas: BCN")))
 
 
 static func estructura(motor: MotorTurno, region: String) -> String:

@@ -44,6 +44,9 @@ func _ficha_epoca(m: MotorTurno, epoca: bool, que: String) -> void:
 	## Ficha de la región (sección de voces): en una partida de época, el cargo de la época sin el gobernador de hoy; antes de 1990,
 	## tampoco delegado, alcaldes ni declaraciones. Una partida de hoy muestra todo como antes.
 	var region := "araucania"
+	var st: Dictionary = m.mod.voz.st()
+	if not st.is_empty():
+		(st["coop"] as Dictionary)[region] = 0.2  # repaso 29-dic-2026: que se vea (o no) la línea de cooperación
 	var col := VozRegionUI.crear(m, region)
 	var tx: Dictionary = m.mod.voz.datos["textos"]
 	var hoy := CargoRegional.fecha(m)
@@ -61,6 +64,60 @@ func _ficha_epoca(m: MotorTurno, epoca: bool, que: String) -> void:
 			_check(autoridades == 0 and delegado == 0, "%s: sin alcaldes ni delegado de hoy (%d, %d)" % [que, autoridades, delegado])
 			for l in col.find_children("*", "Label", true, false):
 				_check(not (l as Label).text.begins_with("«"), "%s: sin declaraciones de personajes de hoy" % que)
+	var textos := ""
+	for l in col.find_children("*", "Label", true, false):
+		textos += (l as Label).text + "\n"
+	var gente := CargoRegional.personas_de_hoy(tx, hoy)
+	if epoca:
+		_check(not st.is_empty(), "%s: la voz regional ya tiene estado (premisa)" % que)
+	if not st.is_empty():
+		_check(textos.contains("Gobernación y delegación") == gente, "%s: la línea de gobernación y delegación solo desde 1990" % que)
+	_check(textos.contains("Delegados, gobernadores, alcaldes") == gente, "%s: la nota de personajes ficticios solo desde 1990" % que)
+	_check(textos.contains("BCN"), "%s: la fuente de la estructura sigue" % que)
+	col.free()
+
+
+func _textos(col: Control) -> String:
+	var t := ""
+	for l in col.find_children("*", "Label", true, false):
+		t += (l as Label).text + "\n"
+	return t
+
+
+func _genero_epoca(m: MotorTurno, que: String, fem_ok: bool) -> void:
+	## Valparaíso tiene gobernadora hoy: antes de 1990 el cargo de la época va en masculino; desde 1990 sigue su género.
+	var v: Dictionary = m.mod.voz.vista("valparaiso")
+	_check(bool(v["gobernador"]["retrato"].get("fem", false)), "%s: la gobernadora de hoy de Valparaíso es mujer (premisa)" % que)
+	var col := VozRegionUI.crear(m, "valparaiso")
+	var cargo := col.find_child("CargoEpoca", true, false) as Label
+	var txt := cargo.text if cargo != null else "—"
+	if fem_ok:
+		_check(txt.contains("Intendenta de"), "%s: desde 1990 el cargo sigue a la intendenta (%s)" % [que, txt])
+	else:
+		_check(not txt.contains("Intendenta") and not txt.contains("Corregidora") and (txt.contains("Intendente de") or txt.contains("Corregidor de")),
+			"%s: antes de 1990 el cargo de la época en masculino (%s)" % [que, txt])
+	col.free()
+
+
+func _declaraciones_vacias(m: MotorTurno) -> void:
+	## 1990-2021: si las únicas declaraciones son del gobernador de hoy (ocultas), tampoco el título «Declaraciones recientes».
+	var region := "araucania"
+	var voz: VozRegional = m.mod.voz
+	var i: int = voz.ids.find(region)
+	var st: Dictionary = voz.st()
+	var semana := m.eventos.semana_abs()
+	var gob_id := String(voz.vista(region)["gobernador"]["id"])
+	var alc_id := String(voz.vista(region)["alcaldes"][0]["id"])
+	(st["decl"][i] as Array).clear()
+	voz.eventos.anotar(st, i, gob_id, "apoyo", semana)
+	voz.eventos.anotar(st, i, gob_id, "critica", semana)
+	var col := VozRegionUI.crear(m, region)
+	_check(not _textos(col).contains("Declaraciones recientes"), "1990: sin declaraciones visibles, sin el título")
+	col.free()
+	voz.eventos.anotar(st, i, alc_id, "apoyo", semana)
+	col = VozRegionUI.crear(m, region)
+	var t := _textos(col)
+	_check(t.contains("Declaraciones recientes") and t.contains("«"), "1990: con la declaración de un alcalde, el título y la cita")
 	col.free()
 
 
@@ -88,6 +145,9 @@ func _correr() -> void:
 	_check(not CargoRegional.gobernador_electo(tx, "2021-07-13") and CargoRegional.gobernador_electo(tx, "2021-07-14"), "gobernador electo desde el 14-jul-2021")
 	_check(not CargoRegional.personas_de_hoy(tx, "1541-06-11") and not CargoRegional.personas_de_hoy(tx, "1973-09-11"), "antes de 1990, sin personajes de hoy")
 	_check(CargoRegional.personas_de_hoy(tx, "1990-03-11") and CargoRegional.personas_de_hoy(tx, "2026-03-11"), "desde 1990, con personajes de hoy")
+	_check(CargoRegional.gobernador(tx, true, "1831-06-01") == "Intendente de {region}", "1831: intendente aunque hoy haya gobernadora")
+	_check(CargoRegional.gobernador(tx, true, "1541-06-11") == "Corregidor de {region}", "1541: corregidor aunque hoy haya gobernadora")
+	_check(CargoRegional.gobernador(tx, true, "1990-03-11") == "Intendenta de {region}", "desde 1990, el género de quien encabeza")
 	var base := {"gobernadores": 16, "delegados": 16, "delegados_provinciales": 40}
 	var c_corona := JefesEstadoUI.cuenta_region(base.merged({"cargo_region": "Intendente de {region}", "cargo_nombra": "corona"}))
 	_check(c_corona.contains("Corona") and not c_corona.contains("Presidente"), "1786-1810: intendentes de la Corona (%s)" % c_corona)
@@ -110,6 +170,10 @@ func _correr() -> void:
 		_check(r.begins_with("Intendente de ") or r.begins_with("Intendenta de "), "%s: la región la encabeza un intendente (%s)" % [gob, r])
 		_check(JefesEstadoUI.lineas_cifras(m.mod.autoridades.cifras())[1].contains("intendentes"), "%s: la cuenta dice intendentes" % gob)
 		_ficha_epoca(m, true, gob)
+		if gob in ["gob_prieto_1831", "gob_aylwin_1990"]:
+			_genero_epoca(m, gob, gob == "gob_aylwin_1990")
+		if gob == "gob_aylwin_1990":
+			_declaraciones_vacias(m)
 		LiberarMotor.liberar(m)
 	var hoy := _motor(datos, "")
 	var rh := _rol(hoy)

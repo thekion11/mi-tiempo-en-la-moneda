@@ -2484,6 +2484,9 @@ msgstr "Head of the region: %s (office of the period)"
 msgid "Partida de época: la ficha no muestra a las autoridades de hoy; el cargo sigue la fecha de la partida"
 msgstr "Historical game: this sheet does not show today's authorities; the office follows the game's date"
 
+msgid "Capital, provincias y comunas: BCN"
+msgstr "Capital, provinces and communes: BCN"
+
 msgid "%d gobernadores regionales electos · %d delegados presidenciales regionales y %d provinciales"
 msgstr "%d elected regional governors · %d regional and %d provincial presidential delegates"
 
