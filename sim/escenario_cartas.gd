@@ -281,7 +281,7 @@ static func temas(datos: Dictionary, e: Dictionary) -> Dictionary:
 	var cp := campo(e)
 	var marcadas := {}
 	for x in (e[cp] if cp != "" and e[cp] is Array else []):
-		marcadas[String(x)] = true
+		marcadas[str(x)] = true  # str: _catalogo también corre con la forma sin revisar (quitar_cartas con null o números)
 	var conservar := cp == CONSERVAR
 	var out := {}
 	for c in datos.get("cartas", []):
