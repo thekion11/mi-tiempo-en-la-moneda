@@ -33,12 +33,12 @@ func _correr() -> void:
 		n += 1
 		var l: Dictionary = pv["linea"]
 		m.estado.lineas_jugador.append({"id": "P%d" % n, "nombre": l["nombre"], "prop": "", "variante": "", "trazado": l["trazado"],
-				"estaciones": l["estaciones"], "nombres_estaciones": l["nombres_estaciones"], "estado": "operativa", "color": RecorridoTrazado.color_de(n - 1).to_html(false)})
+				"estaciones": l["estaciones"], "nombres_estaciones": l["nombres_estaciones"], "estado": "operativa"})  # sin color: el juego da a cada línea el suyo por orden
 	var ln: Dictionary = e["linea"]
 	n += 1
 	var esc: Dictionary = EscenasRecorrido.ESCENAS[cual]
 	m.estado.lineas_jugador.append({"id": "P%d" % n, "nombre": ln["nombre"], "prop": esc["prop"], "variante": esc["var"], "trazado": ln["trazado"],
-			"estaciones": ln["estaciones"], "nombres_estaciones": ln["nombres_estaciones"], "estado": "operativa", "color": e["color"].to_html(false)})
+			"estaciones": ln["estaciones"], "nombres_estaciones": ln["nombres_estaciones"], "estado": "operativa"})
 	var obra := {"id": "obra_grabada", "nombre": String(ln["nombre"]), "propuesta": esc["prop"], "variante": esc["var"], "linea": "P%d" % n,
 			"region": "metropolitana", "dias_totales": 1500, "retrasos": 2}
 	Movimiento.forzado = 1

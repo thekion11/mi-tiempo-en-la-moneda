@@ -380,7 +380,7 @@ func ir_a(t: float) -> void:
 	grosor.resaltar(lejos, 0.55, 1.15, 0.7)  # en la vista final la línea nueva destaca sobre las demás
 	vista_quieta = _t >= T_TREN
 	_mover_tren(s if _t < T_SALIDA else 1.0, lejos)
-	mostrar_ficha = _t >= T_SALIDA + 0.04
+	mostrar_ficha = _t >= T_TREN  # con la cámara ya quieta (repaso del 29-dic: aparecía en movimiento y cortada)
 	detalle_cercano = _t < T_SALIDA and _t > T_ENTRADA * 0.6  # nombres de estaciones existentes y lugares: solo de cerca, en la vista final sobran
 	if con_giro:
 		_cam.global_transform = Transform3D(Basis(giro), pos)
