@@ -10314,10 +10314,6 @@ msgstr "Public works finished"
 msgid "y %d más."
 msgstr "and %d more."
 
-#: game/pantallas/pantalla_fin.gd:174
-msgid "Líneas de Metro que creaste"
-msgstr "Metro lines you created"
-
 #: game/pantallas/pantalla_fin.gd:178
 msgid "%d estaciones · %s"
 msgstr "%d stations · %s"

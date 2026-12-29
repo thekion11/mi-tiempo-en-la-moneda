@@ -154,6 +154,10 @@ func _fin(m: MotorTurno, aprob: float) -> String:
 	return String(m.mandato.epilogo()["id"])
 
 
+func _linea_reeleccion(m: MotorTurno) -> String:
+	return String((m.mandato.epilogo().get("reeleccion", {}) as Dictionary).get("id", ""))
+
+
 func _reeleccion(datos: Dictionary) -> void:
 	## G-G1 junto con G-G2: en 2010 los finales de reelección solo salen si puedes postular de verdad, y nunca «intrascendente».
 	var m := _motor(datos, "gob_presidencia_2010")
@@ -161,10 +165,13 @@ func _reeleccion(datos: Dictionary) -> void:
 	var sin := _fin(m, 70.0)
 	_check(not (sin in ["reelegido", "reeleccion_fallida", "intrascendente"]), "2010 sin reforma: ni reelección ni «intrascendente» (%s)" % sin)
 	m.estado.cartas_ejecutadas["reforma_reeleccion"] = 1
-	_check(m.mod.reeleccion.podra_postular() and _fin(m, 70.0) == "reelegido", "2010 con la reforma vigente y 70 %: «reelegido», como el botón «Postularte»")
+	var con := _fin(m, 70.0)  # r40: la reelección es una línea aparte del epílogo; el final se elige por los demás ejes
+	_check(m.mod.reeleccion.podra_postular() and _linea_reeleccion(m) == "reelegido" and not (con in ["reelegido", "reeleccion_fallida", "intrascendente"]),
+		"2010 con la reforma vigente y 70 %%: línea «reelegido», como el botón «Postularte», y un final propio (%s)" % con)
 	m.estado.extra["reeleccion_derogada"] = true
 	var der := _fin(m, 40.0)
-	_check(not m.mod.reeleccion.podra_postular() and not (der in ["reelegido", "reeleccion_fallida", "intrascendente"]), "2010 con la reforma derogada: sin final de reelección (%s)" % der)
+	_check(not m.mod.reeleccion.podra_postular() and not (der in ["reelegido", "reeleccion_fallida", "intrascendente"]) and _linea_reeleccion(m) == "",
+		"2010 con la reforma derogada: sin final ni línea de reelección (%s)" % der)
 	m.cerrar()
 	var hoy := AyudaV2.gobierno(datos, 13)  # hoy: la reforma aprobada y derogada ya no da «Quisiste quedarte»
 	_check(not FinEpoca.de_epoca(hoy) and not FinEpoca.antigua(hoy), "una partida de hoy no es época")
@@ -173,7 +180,7 @@ func _reeleccion(datos: Dictionary) -> void:
 	for i in range(4):  # con promesas de campaña, como una partida de hoy (sin ellas gana «intrascendente»)
 		hoy.estado.promesas_campana.append({"carta_id": "p%d" % i, "titulo": "p%d" % i, "cumplida": i < 2})
 	var id := _fin(hoy, 40.0)
-	_check(not (id in ["reelegido", "reeleccion_fallida"]), "hoy, con la reforma derogada: sin final de reelección (%s)" % id)
+	_check(not (id in ["reelegido", "reeleccion_fallida"]) and _linea_reeleccion(hoy) == "", "hoy, con la reforma derogada: sin final ni línea de reelección (%s)" % id)
 	hoy.cerrar()
 
 
@@ -263,7 +270,7 @@ func _allende_1976(datos: Dictionary) -> void:
 	_check(" ".join(hoy.mandato.epilogo()["parrafos"]).contains("Línea de prueba"), "hoy: el relato sigue nombrando tu línea de Metro")
 	hoy.cerrar()
 	var pant: String = await _pantalla(datos, m, "1970", false)  # repaso del 29-dic (20 partidas): la lista de la pantalla tampoco
-	_check(not pant.contains("Líneas de Metro que creaste") and not pant.contains("Ver tus líneas"), "1970: la pantalla final no lista «Líneas de Metro que creaste»")
+	_check(not pant.contains("Líneas que creaste") and not pant.contains("Ver tus líneas"), "1970: la pantalla final no lista «Líneas que creaste»")
 	m.cerrar()
 
 
@@ -306,7 +313,7 @@ func _sin_promesas(datos: Dictionary) -> void:
 	_check(RelatoDesenlace.parrafos(hoy, "estadista", rh)[0].begins_with("Cumpliste 2 de 3 promesas"), "hoy: «El mandato del estadista» sigue igual")
 	hoy.estado.lineas_jugador.append({"id": "L7", "nombre": "Línea de prueba", "estado": "operativa", "nombres_estaciones": []})
 	var pant: String = await _texto_pantalla(datos, hoy)
-	_check(pant.contains("Líneas de Metro que creaste"), "hoy: la pantalla final sigue listando tus líneas de Metro")
+	_check(pant.contains("Líneas que creaste"), "hoy: la pantalla final sigue listando tus líneas de Metro")
 	var acta := ActaLegado.armar(hoy)
 	acta["aliados"] = [{"id": "medios", "nombre": "Medios de comunicación", "relacion": 90.0}]
 	acta["enemigos"] = [{"id": "contraloria", "nombre": "Contraloría", "relacion": 5.0}]
