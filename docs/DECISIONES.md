@@ -2959,6 +2959,7 @@ Revisión, primera mejora de la tercera evaluación (`evaluacion-juego-3.md`; du
 - **Lo que se descartó:** siete ajustes con 48 semillas. Subir solo la frecuencia o el golpe de las crisis casi no movía las caídas; con multiplicadores de 1,25 el legislador caía en 9 de 32, como en difícil.
 - **Épocas:** un gobierno histórico no trae dificultad y corre en normal; sigue sin estas reglas, porque los choques externos cuentan hechos de hoy (petróleo, recesión mundial) y su exigencia viene de sus propias crisis.
 - **Modo historia** (sus cinco escenarios son de normal): sin caídas; objetivos cumplidos 109 → 103 de 184 (8 semillas, bot experto).
+- **Fichas de los siete escenarios de muestra**, vueltas a medir (`medidas.json`, bot humano, 3 semillas): «Coalición de siete» y «Sin el centro» pasan de fácil a normal; los demás no cambian de nivel. Las de las épocas no se tocan.
 - **Partidas ya empezadas:** siguen con las reglas de entonces (guardado versión 26, `data/antes/25.json`).
 - **Segundo revisor:** halló que las épocas recibían un choque más de hoy, que el texto del nivel no valía en la partida de un año y dos pruebas que suponían normal sin reglas. Corregido.
 
