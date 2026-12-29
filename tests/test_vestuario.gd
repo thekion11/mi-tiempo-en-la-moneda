@@ -2,7 +2,7 @@ extends SceneTree
 ## Lo que cada personaje lleva puesto (RostroVestuario, registro de pendientes n.º 60): casi todos los `rasgo_visual` de los datos se
 ## dibujan, cada objeto cambia el retrato y la cara de siempre no se mueve.
 
-const SIN_DIBUJO := 4  # botas de goma, placa al cinturón y lo que va en los bolsillos: no caben en un busto
+const SIN_DIBUJO := 5  # botas, placa al cinturón y lo que va en los bolsillos: no caben en un busto
 
 var _fallos := 0
 
@@ -45,7 +45,16 @@ func _init() -> void:
 	_check(gente.size() >= 146 and sin <= SIN_DIBUJO, "casi todos se dibujan: %d de %d" % [gente.size() - sin, gente.size()])
 	_check(objetos.size() >= 25, "hay variedad de objetos: %d" % objetos.size())
 	_check(RostroVestuario.leer("casco blanco en la mano")["lleva"] == ["casco_mano"] and RostroVestuario.leer("casco blanco y chaleco reflectante")["tonos"] == {"casco": "claro", "ropa": "naranjo"}, "lee dónde va cada cosa y de qué color")
-	_check(RostroVestuario.leer("botas de goma").is_empty() and RostroVestuario.leer("").is_empty(), "lo que no cabe en un busto no se dibuja")
+	_check(RostroVestuario.leer("agenda de cuero")["lleva"] == ["carpeta"] and not RostroVestuario.leer("agenda de cuero").has("ropa"), "la agenda no es una chaqueta")
+	_check(RostroVestuario.leer("camiseta deportiva bajo la chaqueta")["ropa"] == "camiseta" and RostroVestuario.leer("chaqueta roja y megáfono")["lleva"] == ["megafono"], "ni la camiseta ni el megáfono se pierden")
+	_check(RostroVestuario.leer("trarilonco y chaqueta")["lleva"] == ["trarilonco_tejido"] and RostroVestuario.leer("trarilonco de plata")["lleva"] == ["trarilonco"] and RostroVestuario.leer("aros de cobre")["tonos"] == {"metal": "cobre"}, "de qué está hecho cada cosa")
+	var cura := {"ropa": "traje", "extras": [], "fem": 0, "forma": "ovalada", "pelo": "corto"}
+	RostroVestuario.vestir(cura, "alzacuello y chaleco gastado")
+	_check(not _rejilla(cura).any(func(f: PackedInt32Array) -> bool: return f.has(RostroPixel.CORBATA)), "quien lleva alzacuello no lleva corbata")
+	var con := {"ropa": "sueter", "extras": [], "fem": 0, "forma": "ovalada", "pelo": "corto"}
+	RostroVestuario.vestir(con, "corbata con escudo comunal")
+	_check(_rejilla(con).any(func(f: PackedInt32Array) -> bool: return f.has(RostroPixel.CORBATA)), "la corbata se ve")
+	_check(RostroVestuario.leer("botas de campo").is_empty() and RostroVestuario.leer("botas de goma").is_empty() and RostroVestuario.leer("").is_empty(), "lo que no cabe en un busto no se dibuja")
 	print("VESTUARIO ", "OK" if _fallos == 0 else "%d fallos" % _fallos, " (%d objetos)" % objetos.size())
 	quit(1 if _fallos > 0 else 0)
 

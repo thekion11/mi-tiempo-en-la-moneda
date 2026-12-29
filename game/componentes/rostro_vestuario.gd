@@ -8,9 +8,10 @@ extends RefCounted
 const EN_LA_MANO := ["en la mano", "bajo el brazo"]
 ## Por palabra, en orden: {ropa, lleva, tono (de la ropa), extra, prenda (tono del objeto)}. Cada parte del texto toma la primera que calza.
 const PRENDAS := [
+	["botas", {}],
 	["lana chilote", {"lleva": "gorro", "prenda": "azul"}], ["gorro", {"lleva": "gorro", "prenda": "rojo"}], ["jockey", {"lleva": "jockey", "prenda": "azul"}], ["boina", {"lleva": "boina", "prenda": "negro"}],
 	["chupalla", {"lleva": "sombrero", "prenda": "paja"}], ["sombrero de paja", {"lleva": "sombrero", "prenda": "paja"}], ["sombrero", {"lleva": "sombrero", "prenda": "cuero"}],
-	["casco", {"lleva": "casco"}], ["trarilonco", {"lleva": "trarilonco"}], ["lentes de sol", {"lleva": "lentes_sol"}], ["cadena", {"lleva": "cadena"}],
+	["casco", {"lleva": "casco"}], ["trarilonco de plata", {"lleva": "trarilonco"}], ["trarilonco", {"lleva": "trarilonco_tejido", "prenda": "rojo"}], ["lentes de sol", {"lleva": "lentes_sol"}], ["cadena", {"lleva": "cadena"}],
 	["anteojos", {"lentes": "medialuna"}], ["audífonos al cuello", {"lleva": "audifono_cuello"}], ["audífonos", {"lleva": "audifono"}], ["lápiz", {"lleva": "lapiz"}],
 	["poncho", {"lleva": "poncho", "prenda": "cuero"}], ["manta", {"lleva": "poncho", "prenda": "negro"}], ["aguayo", {"lleva": "aguayo", "prenda": "rojo"}],
 	["chal de colores", {"lleva": "aguayo", "prenda": "morado"}], ["quinchamalí", {"lleva": "chal", "prenda": "negro"}], ["chal tejido", {"lleva": "chal", "prenda": "rojo"}], ["chal ", {"lleva": "chal", "prenda": "lana"}], ["bufanda", {"lleva": "bufanda_lana", "prenda": "rojo"}], ["pañuelo", {"lleva": "panuelo", "prenda": "rojo"}],
@@ -21,8 +22,8 @@ const PRENDAS := [
 	["parka", {"ropa": "parka", "tono": "azul"}], ["montaña", {"ropa": "parka", "tono": "naranjo"}], ["surf", {"ropa": "parka", "tono": "celeste"}],
 	["camiseta", {"ropa": "camiseta"}], ["equipo", {"ropa": "camiseta"}], ["uniforme", {"ropa": "uniforme"}], ["delantal", {"lleva": "delantal"}],
 	["mochila", {"lleva": "mochila", "prenda": "azul"}], ["bolsón", {"lleva": "bolso", "prenda": "cuero"}], ["bolso ", {"lleva": "bolso", "prenda": "cuero"}],
-	["credencial", {"lleva": "credencial"}], ["calculadora", {"lleva": "credencial"}], ["micrófono", {"lleva": "microfono"}],
-	["mezclilla", {"ropa": "traje", "tono": "mezclilla", "lleva": "sin_corbata"}], ["cuero", {"ropa": "traje", "tono": "cuero", "lleva": "sin_corbata"}],
+	["credencial", {"lleva": "credencial"}], ["calculadora", {"lleva": "calculadora"}], ["micrófono antiguo", {"lleva": "microfono_mano"}], ["megáfono", {"lleva": "megafono", "prenda": "rojo"}], ["micrófono", {"lleva": "microfono"}],
+	["mezclilla", {"ropa": "traje", "tono": "mezclilla", "lleva": "sin_corbata"}], ["chaqueta de cuero", {"ropa": "traje", "tono": "cuero", "lleva": "sin_corbata"}],
 	["cotelé", {"ropa": "traje", "tono": "cafe", "lleva": "sin_corbata"}], ["tweed", {"ropa": "traje", "tono": "cafe"}], ["brillante", {"ropa": "traje", "tono": "amarillo", "lleva": "sin_corbata"}],
 	["prendedor", {"lleva": "piocha"}], ["piocha", {"lleva": "piocha"}], ["insignia", {"lleva": "piocha"}], ["broche", {"lleva": "flor"}], ["pines", {"lleva": "chapita"}], ["parches", {"lleva": "chapita"}],
 	["sin corbata", {"lleva": "sin_corbata"}], ["corbata", {"lleva": "corbata"}], ["camisa", {"ropa": "camisa", "tono": "claro"}],
@@ -40,7 +41,7 @@ const COLORES := [["roj", "rojo"], ["verde", "verde"], ["azul", "azul"], ["celes
 
 
 static func leer(texto: String) -> Dictionary:
-	## {ropa, lleva: [objetos], extras: [aros, collar], lentes, tonos: {ropa, prenda, casco, corbata}} de un `rasgo_visual`; {} si nada se puede dibujar.
+	## {ropa, lleva: [objetos], extras: [aros, collar], lentes, tonos: {ropa, prenda, casco, corbata, metal}} de un `rasgo_visual`; {} si nada se puede dibujar.
 	var r := {"lleva": [], "extras": [], "tonos": {}}
 	for parte in texto.to_lower().replace(" con ", " y ").replace(" sobre un ", " y ").replace(" bajo la ", " y ").split(" y "):
 		var p := String(parte) + " "
@@ -57,14 +58,14 @@ static func leer(texto: String) -> Dictionary:
 			if d.has("extra"):
 				(r["extras"] as Array).append(d["extra"])
 			for k: String in ["ropa", "lentes"]:
-				if d.has(k):
+				if d.has(k) and not (r.has(k) and d.size() == 1):  # «camiseta bajo la chaqueta»: una chaqueta sin más señas no la tapa
 					r[k] = d[k]
 			var tono := ""
 			for c: Array in COLORES:
-				if p.contains(String(c[0])) and not p.contains(String(par[0]) + " de " + String(c[0])):
+				if p.contains(String(c[0])):
 					tono = String(c[1])
 					break
-			var en := "ropa" if d.has("ropa") else ("casco" if cual.begins_with("casco") else ("corbata" if cual == "corbata" else "prenda"))
+			var en := "ropa" if d.has("ropa") else ("metal" if d.has("extra") else ("casco" if cual.begins_with("casco") else ("corbata" if cual == "corbata" else "prenda")))
 			tono = tono if tono != "" else String(d.get("tono" if en == "ropa" else "prenda", ""))
 			if tono != "":
 				r["tonos"][en] = tono
@@ -79,6 +80,8 @@ static func vestir(rasgos: Dictionary, texto: String) -> void:
 		return
 	if d.has("ropa"):
 		rasgos["ropa"] = d["ropa"]
+	elif (d["lleva"] as Array).has("corbata"):  # sobre un suéter no se vería
+		rasgos["ropa"] = "traje"
 	if d.has("lentes") and String(rasgos.get("lentes", "")) != "":  # solo cambia la forma: quien no usa lentes sigue igual
 		rasgos["lentes"] = d["lentes"]
 	for x: String in d["extras"]:
@@ -140,6 +143,8 @@ static func pintar(cols: Array[Color], rasgos: Dictionary) -> void:
 		cols[RostroPixel.ROPA_LUZ] = c.lerp(Color.WHITE, 0.18)
 	if tonos.has("casco"):
 		cols[RostroPixel.CASCO] = color(String(tonos["casco"]))
+	if tonos.has("metal"):
+		cols[RostroPixel.METAL] = color(String(tonos["metal"]))
 	if tonos.has("corbata"):
 		cols[RostroPixel.CORBATA] = color(String(tonos["corbata"]))
 		cols[RostroPixel.CORBATA_SOMBRA] = cols[RostroPixel.CORBATA].lerp(negro, 0.3)
@@ -176,7 +181,7 @@ static func ropa(r: RostroPixel, tipo: String) -> void:
 
 static func objeto(r: RostroPixel, cual: String) -> void:
 	## Un objeto encima de la ropa y el pelo.
-	if cual in ["gorro", "jockey", "sombrero", "boina", "trarilonco", "lentes_sol"]:
+	if cual in ["gorro", "jockey", "sombrero", "boina", "trarilonco", "trarilonco_tejido", "lentes_sol"]:
 		_cabeza(r, cual)
 	elif cual in ["poncho", "aguayo", "chal", "bufanda_lana", "panuelo", "alzacuello", "delantal", "reflectante"]:
 		_hombros(r, cual)
@@ -223,11 +228,15 @@ static func _cabeza(r: RostroPixel, cual: String) -> void:
 			r.caja(t + 3, a, t + 3, b, RostroPixel.LENTE_BRILLO)
 			for c in range(a + 1, b, 3):
 				r.pon(t + 4, c, RostroPixel.LENTE_BRILLO)
+		"trarilonco_tejido":
+			r.caja(t + 3, a, t + 3, b, RostroPixel.PRENDA)
+			for c in range(a + 1, b, 2):
+				r.pon(t + 3, c, RostroPixel.PRENDA_LUZ)
 		"lentes_sol":
 			for f in [t, t + 1]:
-				r.caja(f, 10, f, 14, RostroPixel.LENTE)
-				r.caja(f, 17, f, 21, RostroPixel.LENTE)
-			r.caja(t, 15, t, 16, RostroPixel.LENTE)
+				r.caja(f, 10, f, 14, RostroPixel.OJO)
+				r.caja(f, 17, f, 21, RostroPixel.OJO)
+			r.caja(t, 15, t, 16, RostroPixel.OJO)
 			r.pon(t, 11, RostroPixel.LENTE_BRILLO)
 			r.pon(t, 18, RostroPixel.LENTE_BRILLO)
 
@@ -266,7 +275,7 @@ static func _hombros(r: RostroPixel, cual: String) -> void:
 				r.pon(p.x, p.y, RostroPixel.PRENDA_LUZ)
 		"alzacuello":
 			r.caja(28, 12, 28, 19, RostroPixel.ROPA_SOMBRA)
-			r.caja(28, 15, 28, 16, RostroPixel.DIENTE)
+			r.caja(28, 14, 29, 17, RostroPixel.DIENTE)
 		"delantal":
 			for f in [28, 29, 30]:
 				r.espejo(f, 11, RostroPixel.DIENTE)
@@ -310,13 +319,25 @@ static func _mano(r: RostroPixel, cual: String) -> void:
 		"bolso":
 			for f in range(28, fin + 1):
 				r.caja(f, 21 - (f - 28) * 2, f, 22 - (f - 28) * 2, RostroPixel.PRENDA)
-		"credencial", "cadena":
+		"microfono_mano":
+			r.caja(27, 22, 30, 25, RostroPixel.METAL)
+			r.caja(28, 22, 28, 25, RostroPixel.OJO)
+			r.caja(31, 23, fin, 24, RostroPixel.OJO)
+			r.caja(33, 21, fin, 23, RostroPixel.PIEL)
+		"megafono":
+			for i in 6:
+				r.caja(31 - i / 2, 21 + i, 32 + i / 2, 21 + i, RostroPixel.DIENTE if i < 4 else RostroPixel.PRENDA)
+			r.caja(33, 20, fin, 22, RostroPixel.PIEL)
+		"credencial", "cadena", "calculadora":
 			for i in 4:
 				r.espejo(28 + i, 12 + i / 2, RostroPixel.METAL)
 			if cual == "cadena":
 				r.caja(32, 13, 32, 18, RostroPixel.LENTE)
 				r.caja(33, 13, 33, 14, RostroPixel.LENTE_BRILLO)
 				r.caja(33, 17, 33, 18, RostroPixel.LENTE_BRILLO)
+			elif cual == "calculadora":
+				r.caja(32, 14, fin, 17, RostroPixel.OJO)
+				r.caja(33, 15, 33, 16, RostroPixel.LENTE_BRILLO)
 			else:
 				r.caja(32, 14, fin, 17, RostroPixel.DIENTE)
 				r.caja(33, 15, 33, 16, RostroPixel.CAMISA_SOMBRA)

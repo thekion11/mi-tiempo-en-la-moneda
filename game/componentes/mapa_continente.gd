@@ -99,7 +99,8 @@ func _draw() -> void:
 			draw_colored_polygon(pts, col.darkened(0.15 if iso != seleccion else 0.0))
 			pts.append(pts[0])
 			bordes.append([pts, iso == seleccion])
-	draw_texture_rect(_relieve, r, false)
+	if _relieve != null:
+		draw_texture_rect(_relieve, r, false)
 	for b: Array in bordes:
 		draw_polyline(b[0], Color(0.04, 0.13, 0.21) if not b[1] else Tema.CREMA, 1.2 if not b[1] else 2.2, true)
 	var f := Tema.fuente_texto(600)

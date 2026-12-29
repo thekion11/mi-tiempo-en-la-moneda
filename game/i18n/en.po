@@ -24178,6 +24178,9 @@ msgstr "You just left it: wait a few weeks before asking for it back."
 msgid " Líneas punteadas: lo que exportas (Aduanas, 2024); doradas, en tensión; rojas, suspendidas."
 msgstr " Dotted lines: your exports (Chilean Customs, 2024); gold, strained; red, suspended."
 
+msgid "EE. UU."
+msgstr "U.S."
+
 msgid "Relación sin cambio."
 msgstr "Relations unchanged."
 

@@ -66,7 +66,7 @@ static func cuerpo(r: RostroPixel) -> void:
 	var fem := int(r.rasgos.get("fem", -1)) == 1 or RostroRasgos.PELOS_FEM.has(String(r.rasgos.get("pelo", "")))
 	var acc := lista(r)
 	var con_corbata := acc.has("corbata") or (tipo == "traje" and not fem) or (tipo == "chaleco" and not fem)
-	if acc.has("humita") or acc.has("sin_corbata"):
+	if acc.has("humita") or acc.has("sin_corbata") or acc.has("alzacuello"):
 		con_corbata = false
 	match tipo:
 		"blusa":
