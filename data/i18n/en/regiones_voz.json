@@ -12,7 +12,7 @@
   "textos.cargo_alcalde": "Mayor of {comuna}",
   "textos.cargo_alcaldesa": "Mayor of {comuna}",
   "textos.pedido.titulo": "{nombre} asks for a public work",
-  "textos.pedido.descripcion": "Asks for «{obra}». Approving it adds that work to the region (co-funded, it moves more slowly); putting it off cools the relationship.",
+  "textos.pedido.descripcion": "Asks for “{obra}”. Approving it adds that work to the region (co-funded, it moves more slowly); putting it off cools the relationship.",
   "textos.pedido.opciones.aprobar": "Approve the whole project",
   "textos.pedido.opciones.cofinanciar": "Co-fund it with the region",
   "textos.pedido.opciones.postergar": "Not now: put the request off",

@@ -21396,6 +21396,177 @@ msgstr "%s will open on %s."
 msgid "%s · abre el %s"
 msgstr "%s · opens on %s"
 
+#: game/frases_sim.gd:15
+msgid "Gana el Sí: %s"
+msgstr "Yes wins: %s"
+
+#: game/frases_sim.gd:16
+msgid "Gana el No: %s"
+msgstr "No wins: %s"
+
+#: game/frases_sim.gd:17
+msgid "%s: el Sí obtiene %s %%. %s"
+msgstr "%s: Yes gets %s %%. %s"
+
+#: game/frases_sim.gd:18
+msgid "Plebiscito: el Sí marca %s %% en las encuestas"
+msgstr "Plebiscite: Yes is at %s %% in the polls"
+
+#: game/frases_sim.gd:19
+msgid "Faltan %d semanas para votar %s. Puedes hacer una acción de campaña por semana en el Congreso."
+msgstr "%d weeks left until the vote on %s. You can take one campaign action per week in Congress."
+
+#: game/frases_sim.gd:20
+msgid "La caja fiscal tiene %s puntos y esta acción pide %s."
+msgstr "The treasury has %s points and this action needs %s."
+
+#: game/frases_sim.gd:21
+msgid "La caja fiscal tiene %s puntos y esta acción pide %s. Te propongo una versión viable: el %d %% de la carta, lo que la caja alcanza a pagar."
+msgstr "The treasury has %s points and this action needs %s. I propose a viable version: %d %% of the card, what the treasury can pay for."
+
+#: game/frases_sim.gd:22
+msgid "Ganaste la elección con %s %% de apoyo."
+msgstr "You won the election with %s %% support."
+
+#: game/frases_sim.gd:23
+msgid "Pasaste a segunda vuelta con %s %%."
+msgstr "You went to the runoff with %s %%."
+
+#: game/frases_sim.gd:24
+msgid "Perdiste la elección con %s %% de apoyo."
+msgstr "You lost the election with %s %% support."
+
+#: game/frases_sim.gd:25
+msgid "Se inauguró: %s."
+msgstr "Inaugurated: %s."
+
+#: game/frases_sim.gd:29
+msgid "Se promulga como reforma constitucional."
+msgstr "It is enacted as a constitutional reform."
+
+#: game/frases_sim.gd:30
+msgid "La ley vuelve al Congreso con el impulso de las urnas."
+msgstr "The bill goes back to Congress with the momentum of the ballot box."
+
+#: game/frases_sim.gd:31
+msgid "La medida se retira y tu capital político lo resiente."
+msgstr "The measure is withdrawn and your political capital suffers."
+
+#: game/frases_sim.gd:32
+msgid "Juega antes cartas sin costo fiscal o que recauden, o espera a que la caja se recupere."
+msgstr "First play cards with no fiscal cost or that raise revenue, or wait for the treasury to recover."
+
+#: game/frases_sim.gd:33
+msgid "Primera ley aprobada en el Congreso."
+msgstr "First law passed in Congress."
+
+#: game/frases_sim.gd:34
+msgid "Un partido aliado rompió con tu gobierno."
+msgstr "An allied party broke with your government."
+
+#: game/frases_sim.gd:35
+msgid "Escándalo ministerial."
+msgstr "Ministerial scandal."
+
+#: game/frases_sim.gd:36
+msgid "Cumpliste una meta interna."
+msgstr "You met an internal goal."
+
+#: game/frases_sim.gd:22
+msgid "Faltan 1 semanas para votar %s. Puedes hacer una acción de campaña por semana en el Congreso."
+msgstr "1 week left until the vote on %s. You can take one campaign action per week in Congress."
+
+#: game/frases_sim.gd:44
+msgid "La meta pide %s y la capacidad actual es ~%s. Te ofrezco construirla por tramos: el primero cubre el %d %%."
+msgstr "The goal calls for %s and current capacity is ~%s. I offer to build it in stretches: the first one covers %d %%."
+
+#: game/frases_sim.gd:45
+msgid "La meta pide %s y la capacidad actual es ~%s. Te propongo una versión viable (%d %% de la meta)."
+msgstr "The goal calls for %s and current capacity is ~%s. I propose a viable version (%d %% of the goal)."
+
+#: game/frases_sim.gd:49
+msgid "%d mil %s"
+msgstr "%d thousand %s"
+
+#: game/frases_sim.gd:51
+msgid "viviendas/año"
+msgstr "homes/year"
+
+#: game/frases_sim.gd:40
+msgid "Espera a tener más capital político y cohesión: el apoyo del Congreso sube con ambos."
+msgstr "Wait until you have more political capital and cohesion: support in Congress rises with both."
+
+#: game/frases_sim.gd:54
+msgid "Prueba con urgencia %s (%d %% de aprobación estimada)."
+msgstr "Try urgency: %s (%d %% estimated approval)."
+
+#: game/frases_sim.gd:43
+msgid "Consecuencia: «%s»"
+msgstr "Consequence: “%s”"
+
+#: game/frases_sim.gd:55
+msgid "Consecuencia de tu decisión"
+msgstr "Consequence of your decision"
+
+#: game/frases_sim.gd:40
+msgid "%s rompe con tu gobierno"
+msgstr "%s breaks with your government"
+
+#: game/frases_sim.gd:40
+msgid "%s amenaza con irse"
+msgstr "%s threatens to leave"
+
+#: game/frases_sim.gd:40
+msgid "Cumpliste la obra prometida a %s"
+msgstr "You delivered the project promised to %s"
+
+#: game/frases_sim.gd:40
+msgid "%s recuerda una promesa rota"
+msgstr "%s remembers a broken promise"
+
+#: game/frases_sim.gd:30
+msgid "%s deja tu coalición: pierdes sus votos en el Congreso y su rencor pesará en las votaciones. Podrás reconciliarte más adelante en la Coalición."
+msgstr "%s leaves your coalition: you lose its votes in Congress and its resentment will weigh on future votes. You can reconcile later in Coalition."
+
+#: game/frases_sim.gd:31
+msgid "%s te da %d semanas para responder en la Coalición: ceder, negociar o no ceder. Si no se calman, se van."
+msgstr "%s gives you %d weeks to respond in Coalition: concede, negotiate or refuse. If they are not appeased, they leave."
+
+#: game/frases_sim.gd:32
+msgid "%s te da 1 semanas para responder en la Coalición: ceder, negociar o no ceder. Si no se calman, se van."
+msgstr "%s gives you 1 week to respond in Coalition: concede, negotiate or refuse. If they are not appeased, they leave."
+
+#: game/frases_sim.gd:33
+msgid "La obra en %s partió y la bancada lo agradece."
+msgstr "The project in %s got under way and the caucus is grateful."
+
+#: game/frases_sim.gd:34
+msgid "La caja no alcanzó para la obra en %s. La bancada no lo olvidará en la próxima votación."
+msgstr "The treasury could not cover the project in %s. The caucus will not forget it in the next vote."
+
+#: game/frases_sim.gd:35
+msgid "Cumplió con %s. Así se puede conversar."
+msgstr "You delivered for %s. That is how we can work together."
+
+#: game/frases_sim.gd:36
+msgid "Nos prometió una obra en %s y no cumplió. Lo vamos a recordar."
+msgstr "You promised us a project in %s and did not deliver. We will remember it."
+
+#: game/frases_sim.gd:56
+msgid "Nos vamos. Nadie nos escuchó en este gobierno."
+msgstr "We are leaving. Nobody listened to us in this government."
+
+#: game/frases_sim.gd:57
+msgid "El gobierno se aleja de lo que prometimos juntos. Así no podemos seguir."
+msgstr "The government is drifting away from what we promised together. We cannot go on like this."
+
+#: game/frases_sim.gd:58
+msgid "Le pedimos cargos en el gabinete y en las regiones y no llegan. Esto tiene plazo."
+msgstr "We asked you for posts in the cabinet and the regions and they have not come. This has a deadline."
+
+#: game/frases_sim.gd:59
+msgid "Nuestra gente está molesta. Si no hay gestos, nos vamos."
+msgstr "Our people are upset. If there are no gestures, we are leaving."
 msgid "con su primer tramo abierto"
 msgstr "first section open"
 
@@ -21799,6 +21970,330 @@ msgstr "%s of construction"
 #: game/componentes/obras_lista.gd
 msgid "Fase %d de 5: %s · faltan ~%s"
 msgstr "Phase %d of 5: %s · ~%s to go"
+
+msgid "Pelo"
+msgstr "Hair"
+
+msgid "Cara"
+msgstr "Face"
+
+msgid "Mirada"
+msgstr "Eyes"
+
+msgid "Detalles"
+msgstr "Details"
+
+msgid "Ropa"
+msgstr "Clothes"
+
+msgid "Peinado"
+msgstr "Hairstyle"
+
+msgid "Piel"
+msgstr "Skin"
+
+msgid "Forma"
+msgstr "Shape"
+
+msgid "Nariz"
+msgstr "Nose"
+
+msgid "Ojos"
+msgstr "Eyes"
+
+msgid "Cejas"
+msgstr "Eyebrows"
+
+msgid "Boca"
+msgstr "Mouth"
+
+msgid "Lentes"
+msgstr "Glasses"
+
+msgid "Barba"
+msgstr "Beard"
+
+msgid "Otros"
+msgstr "Other"
+
+msgid "Prenda"
+msgstr "Garment"
+
+msgid "Corto"
+msgstr "Short"
+
+msgid "Con raya"
+msgstr "Side part"
+
+msgid "Hacia atrás"
+msgstr "Slicked back"
+
+msgid "Con copete"
+msgstr "Quiff"
+
+msgid "Rapado"
+msgstr "Buzz cut"
+
+msgid "Con entradas"
+msgstr "Receding"
+
+msgid "Calva en la coronilla"
+msgstr "Bald on top"
+
+msgid "Sin pelo"
+msgstr "No hair"
+
+msgid "Rizado"
+msgstr "Curly"
+
+msgid "Despeinado"
+msgstr "Messy"
+
+msgid "Melena"
+msgstr "Bob"
+
+msgid "Largo"
+msgstr "Long"
+
+msgid "Tomate"
+msgstr "Bun"
+
+msgid "Cola"
+msgstr "Ponytail"
+
+msgid "Ondulado"
+msgstr "Wavy"
+
+msgid "Muy corto con volumen"
+msgstr "Pixie cut"
+
+msgid "Con flequillo"
+msgstr "With bangs"
+
+msgid "Rizado largo"
+msgstr "Long and curly"
+
+msgid "Negro"
+msgstr "Black"
+
+msgid "Castaño oscuro"
+msgstr "Dark brown"
+
+msgid "Castaño"
+msgstr "Brown"
+
+msgid "Castaño claro"
+msgstr "Light brown"
+
+msgid "Rubio"
+msgstr "Blond"
+
+msgid "Colorín"
+msgstr "Red"
+
+msgid "Gris"
+msgstr "Gray"
+
+msgid "Blanco"
+msgstr "White"
+
+msgid "Tono 1, el más claro"
+msgstr "Tone 1, the lightest"
+
+msgid "Tono 2"
+msgstr "Tone 2"
+
+msgid "Tono 3"
+msgstr "Tone 3"
+
+msgid "Tono 4"
+msgstr "Tone 4"
+
+msgid "Tono 5"
+msgstr "Tone 5"
+
+msgid "Tono 6, el más oscuro"
+msgstr "Tone 6, the darkest"
+
+msgid "Ovalada"
+msgstr "Oval"
+
+msgid "Redonda"
+msgstr "Round"
+
+msgid "Cuadrada"
+msgstr "Square"
+
+msgid "Alargada"
+msgstr "Long"
+
+msgid "Corazón"
+msgstr "Heart"
+
+msgid "Con mofletes"
+msgstr "Chubby cheeks"
+
+msgid "De punto"
+msgstr "Dots"
+
+msgid "Almendrados"
+msgstr "Almond"
+
+msgid "Grandes"
+msgstr "Big"
+
+msgid "Chicos"
+msgstr "Small"
+
+msgid "Cansados"
+msgstr "Tired"
+
+msgid "Rectas"
+msgstr "Straight"
+
+msgid "Gruesas"
+msgstr "Thick"
+
+msgid "Finas"
+msgstr "Thin"
+
+msgid "Arqueadas"
+msgstr "Arched"
+
+msgid "Pobladas"
+msgstr "Bushy"
+
+msgid "De botón"
+msgstr "Button"
+
+msgid "Recta"
+msgstr "Straight"
+
+msgid "Ancha"
+msgstr "Wide"
+
+msgid "Aguileña"
+msgstr "Aquiline"
+
+msgid "Larga"
+msgstr "Long"
+
+msgid "Mediana"
+msgstr "Medium"
+
+msgid "Fina"
+msgstr "Thin"
+
+msgid "Gruesa"
+msgstr "Full"
+
+msgid "Sin lentes"
+msgstr "No glasses"
+
+msgid "Redondos"
+msgstr "Round"
+
+msgid "Rectos"
+msgstr "Square"
+
+msgid "Gruesos"
+msgstr "Thick"
+
+msgid "De medialuna"
+msgstr "Half-moon"
+
+msgid "Sin barba"
+msgstr "No beard"
+
+msgid "Bigote"
+msgstr "Mustache"
+
+msgid "Barba completa"
+msgstr "Full beard"
+
+msgid "Candado"
+msgstr "Goatee"
+
+msgid "De unos días"
+msgstr "Stubble"
+
+msgid "Bigote grande"
+msgstr "Big mustache"
+
+msgid "Patillas"
+msgstr "Sideburns"
+
+msgid "Traje"
+msgstr "Suit"
+
+msgid "Blusa"
+msgstr "Blouse"
+
+msgid "Suéter"
+msgstr "Sweater"
+
+msgid "Camiseta"
+msgstr "T-shirt"
+
+msgid "Chaleco"
+msgstr "Vest"
+
+msgid "Bata"
+msgstr "Lab coat"
+
+msgid "Azul"
+msgstr "Blue"
+
+msgid "Verde agua"
+msgstr "Teal"
+
+msgid "Celeste"
+msgstr "Light blue"
+
+msgid "Ocre"
+msgstr "Ochre"
+
+msgid "Verde"
+msgstr "Green"
+
+msgid "Crema"
+msgstr "Cream"
+
+msgid "Gris azulado"
+msgstr "Blue gray"
+
+msgid "Aros"
+msgstr "Earrings"
+
+msgid "Collar"
+msgstr "Necklace"
+
+msgid "Pecas"
+msgstr "Freckles"
+
+msgid "Lunar"
+msgstr "Mole"
+
+msgid "Tu cara"
+msgstr "Your face"
+
+msgid "Al azar"
+msgstr "Random"
+
+msgid "La de tu nombre"
+msgstr "From my name"
+
+msgid "Quedarme con esta cara"
+msgstr "Keep this face"
+
+msgid "Elegir tu cara"
+msgstr "Choose your face"
+
+msgid "Cambiar la cara"
+msgstr "Change your face"
+
+msgid "Rojo oscuro"
+msgstr "Dark red"
 
 msgid "Tiene %d de 3: mural, locales y acceso."
 msgstr "It has %d of 3: mural, shops and access."

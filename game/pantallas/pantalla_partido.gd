@@ -363,7 +363,9 @@ func _fundar() -> void:
 	SelectorDuracion.aplicar(partido, _duracion)
 	GeneradorPartido.aplicar_habilidad(partido, String(_habilidad.get_item_metadata(_habilidad.selected)), _color, datos["leyes"]["habilidades"])
 	if not personaje.is_empty():
-		MotorPersonaje.crear(partido, personaje, datos["leyes"])
+		var hecho := MotorPersonaje.crear(partido, personaje, datos["leyes"])
+		if bool(hecho["ok"]) and personaje.has("cara"):
+			partido["personaje"]["cara"] = personaje["cara"]  # CaraJugador.al_empezar la guarda y la saca de aquí
 	if afiliacion != "existente":  # quien entra a un partido existente no cambia su símbolo, su lema ni su base
 		GeneradorPartido.aplicar_personalizacion(partido, _simbolo, _lema.text, String(_base_social.get_item_metadata(_base_social.selected)), datos["leyes"]["personalizacion_partido"])
 	fundado.emit(partido)
