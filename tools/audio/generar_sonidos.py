@@ -167,6 +167,38 @@ def main() -> None:
     guardar("monedas", secuencia([(tono(2637, 0.1, 0.3, decay=25, arm=1.5), 0.03), (tono(3136, 0.08, 0.25, decay=30, arm=1.5), 0.02),
                                   (tono(2794, 0.16, 0.3, decay=18, arm=1.5), 0.0)]))
 
+    # Ítem 50 del plan de la semana del 29-dic: sonidos propios de las inauguraciones.
+    # campanilla: la campana de la escuela («Tocar la campana»): tres golpes de campana de mano (parciales inarmónicos de campana).
+    def campana(f, dur, vol):
+        return mezcla(tono(f, dur, vol, decay=3.5), tono(f * 2.76, dur, vol * 0.45, decay=6), tono(f * 5.4, dur, vol * 0.25, decay=10),
+                      tono(f * 8.93, dur, vol * 0.12, decay=16))
+    guardar("campanilla", secuencia([(campana(1320, 0.32, 0.4), 0.0), (campana(1320, 0.32, 0.4), 0.0), (campana(1320, 1.1, 0.45), 0.0)]))
+    # tren: un tren que llega al andén: zumbido del motor eléctrico que baja al frenar, el golpe de las ruedas en las juntas (ta-tan) que
+    # se espacia, y un aviso de dos tonos (genérico, no el de ninguna red real) al abrir las puertas.
+    n = int(SR * 2.6)
+    motor = [0.22 * math.sin(2 * math.pi * (520 - 180 * i / n) * (i / SR)) * min(1.0, i / (SR * 0.3)) * (1 - i / n) for i in range(n)]
+    juntas, t = [], 0.0
+    for paso in (0.20, 0.22, 0.26, 0.30, 0.36, 0.44):
+        juntas += [(mezcla(ruido(0.05, 0.5, decay=70, lp=0.35), tono(95, 0.06, 0.4, decay=60)), 0.07),
+                   (mezcla(ruido(0.05, 0.45, decay=70, lp=0.35), tono(90, 0.06, 0.35, decay=60)), paso)]
+    rodar = secuencia(juntas)
+    aviso = secuencia([(tono(0, 0.0), 2.6), (tono(659, 0.28, 0.35, decay=3, arm=2.0), 0.02), (tono(523, 0.5, 0.35, decay=2.5, arm=2.0), 0.0)])
+    guardar("tren", mezcla(motor, rodar, ruido(2.6, 0.12, decay=0.6, lp=0.05), aviso))
+    # bus: un bus que llega al paradero: motor que baja de vueltas (fundamental grave con armónicos de unos 160 a 575 Hz y un latido de
+    # pistones, para que se oiga en el parlante de un teléfono), el soplo del freno de aire y dos toques cortos de bocina.
+    m = int(SR * 1.5)
+    rugido = []
+    for i in range(m):
+        t, u = i / SR, i / m
+        f0 = 115 - 35 * u
+        lat = 0.65 + 0.35 * math.sin(2 * math.pi * (14 - 5 * u) * t)  # latido de los pistones
+        v = sum(math.sin(2 * math.pi * f0 * k * t) / k ** 0.8 for k in (1, 2, 3, 4, 5))
+        rugido.append(0.22 * v * lat * min(1.0, i / (SR * 0.15)) * (1 - 0.5 * u))
+    freno = secuencia([(tono(0, 0.0), 1.3), (soplo(0.5, 0.5, 0.5, 0.95, 29), 0.0)])
+    bocina = secuencia([(tono(0, 0.0), 1.85), (mezcla(tono(392, 0.13, 0.35, decay=4, arm=1.26), tono(494, 0.13, 0.25, decay=4)), 0.06),
+                        (mezcla(tono(392, 0.2, 0.35, decay=4, arm=1.26), tono(494, 0.2, 0.25, decay=4)), 0.0)])
+    guardar("bus", mezcla(rugido, ruido(1.5, 0.18, decay=0.9, lp=0.25), freno, bocina))
+
 
 if __name__ == "__main__":
     main()
