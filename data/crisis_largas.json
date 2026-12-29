@@ -339,7 +339,7 @@
    "evento": "evt_cri_incendio",
    "opcion": 0,
    "cadena": {
-    "evento": "evt_cad_inc_volver",
+    "evento": "evt_cad_inc_culpa",
     "semanas": 5
    }
   },
@@ -347,7 +347,7 @@
    "evento": "evt_cri_incendio",
    "opcion": 1,
    "cadena": {
-    "evento": "evt_cad_inc_volver",
+    "evento": "evt_cad_inc_culpa",
     "semanas": 5
    }
   },

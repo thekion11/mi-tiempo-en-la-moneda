@@ -89,11 +89,25 @@ static func rama(m: MotorTurno, por_id: Dictionary, id: String) -> Dictionary:
 
 
 static func _cumple(m: MotorTurno, si: Dictionary) -> bool:
-	## `si`: {ind, bajo | sobre} o {decision: {evento, idx}}.
+	## `si`: {ind, bajo | sobre}, {decision: {evento, idx}} y/o {ocurrio: evento}; con varias claves, deben cumplirse todas.
+	## «ocurrio»: ese capítulo llegó en esta misma crisis (desde su primer aviso). Así una secuela de las casas quemadas solo llega
+	## si el fuego de esta vez quemó casas, aunque en otro gobierno se hayan elegido las mismas opciones (repaso conjunto 2, B2).
+	if si.has("ocurrio") and not _ocurrio(m, String(si["ocurrio"])):
+		return false
 	if si.has("decision"):
 		return int(m.estado.decisiones.get(String(si["decision"]["evento"]), -1)) == int(si["decision"]["idx"])
+	if not si.has("ind"):
+		return true
 	var v := m.estado.ind(String(si["ind"]))
 	return (si.has("bajo") and v < float(si["bajo"])) or (si.has("sobre") and v > float(si["sobre"]))
+
+
+static func _ocurrio(m: MotorTurno, id: String) -> bool:
+	## ¿El evento `id` ocurrió desde el último primer aviso de su crisis? (sin crisis: si ocurrió alguna vez).
+	var oc := m.estado.eventos_ocurridos
+	var cuando := int(oc.get(id, -1))
+	var c := crisis_de(m, id)
+	return cuando >= 0 and (c.is_empty() or cuando >= int(oc.get(String(c["inicio"]), 0)))
 
 
 static var _de := {}

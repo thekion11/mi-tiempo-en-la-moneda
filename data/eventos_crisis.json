@@ -1981,18 +1981,10 @@
    {
     "si": {
      "decision": {
-      "evento": "evt_cad_inc_culpa",
-      "idx": 2
-     }
-    },
-    "evento": "evt_cad_inc_repite"
-   },
-   {
-    "si": {
-     "decision": {
       "evento": "evt_cad_inc_volver",
       "idx": 2
-     }
+     },
+     "ocurrio": "evt_cad_incendio_urbano"
     },
     "evento": "evt_cad_inc_repite"
    }
