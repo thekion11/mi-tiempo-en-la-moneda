@@ -61,10 +61,6 @@ msgstr "Taxes"
 msgid "de partida"
 msgstr "starting"
 
-#: game/componentes/acciones_rapidas.gd:61
-msgid "Nivel %s (de −%d a +%d). Cada cambio: %s y %s de capital."
-msgstr "Level %s (from −%d to +%d). Each change: %s and %s capital."
-
 #: game/componentes/acciones_rapidas.gd:64
 msgid "Próximo cambio en %s."
 msgstr "Next change in %s."
@@ -580,10 +576,6 @@ msgstr "Type at least %d letters."
 msgid "Ninguna carta coincide con «%s»."
 msgstr "No card matches “%s”."
 
-#: game/componentes/buscador_cartas.gd:86
-msgid "%s · cuesta %d mov."
-msgstr "%s · costs %d moves"
-
 #: game/componentes/buscador_cartas.gd:93
 msgid "Hay %d cartas más: escribe algo más preciso."
 msgstr "There are %d more cards: be more specific."
@@ -935,10 +927,6 @@ msgstr " Category: %s."
 #: game/componentes/carta_ui.gd:325
 msgid "Carta %s. Cuesta %s.%s"
 msgstr "Card %s. Costs %s.%s"
-
-#: game/componentes/carta_ui.gd:57
-msgid "%s · cuesta %d mov.\nClic derecho (mantenido): ver la ficha completa"
-msgstr "%s · costs %d moves\nRight-click (hold): see the full sheet"
 
 #: game/componentes/cerrar_fuera.gd:11
 msgid "Toca fuera otra vez para cerrar sin decidir."
@@ -1580,10 +1568,6 @@ msgstr "Well said!"
 #: game/componentes/escena_tv.gd:199
 msgid "¡Cifras!"
 msgstr "Numbers!"
-
-#: game/componentes/escena_tv.gd:212
-msgid "Tiempo de respuesta · ronda %d de %d"
-msgstr "Answer time · round %d of %d"
 
 #: game/componentes/escena_tv.gd:44
 msgid "El rival"
@@ -2357,10 +2341,6 @@ msgstr "promises kept"
 msgid "semanas de gobierno"
 msgstr "weeks in office"
 
-#: game/componentes/imagen_final.gd:56
-msgid "Desafío de la semana %s · %s · código %s"
-msgstr "Weekly challenge %s · %s · code %s"
-
 #: game/componentes/imagen_final.gd:82
 msgid "MIS AÑOS EN LA MONEDA"
 msgstr "MIS AÑOS EN LA MONEDA"
@@ -2561,10 +2541,6 @@ msgstr "Your lines: "
 msgid "[b]Sin cartas:[/b] antes de terminar la semana puedes revisar el Comité, el Congreso o tu gabinete."
 msgstr "[b]No cards:[/b] before ending the week you can check the Committee, Congress or your cabinet."
 
-#: game/componentes/linea_carta.gd:22
-msgid "[b]%s[/b] · cuesta %d · %s\n"
-msgstr "[b]%s[/b] · costs %d · %s\n"
-
 #: game/componentes/linea_carta.gd:25
 msgid "[b]Sin movimientos:[/b] "
 msgstr "[b]No moves:[/b] "
@@ -2577,17 +2553,9 @@ msgstr "delegate this card to a minister (it costs no moves) or end the week."
 msgid "termina la semana; se renuevan al empezar la próxima."
 msgstr "end the week; they refill when the next one starts."
 
-#: game/componentes/linea_carta.gd:27
-msgid "[b]Campaña:[/b] cada carta es una promesa: sube la aprobación de la región elegida y queda como meta de legado."
-msgstr "[b]Campaign:[/b] each card is a promise: it raises approval in the chosen region and becomes a legacy goal."
-
 #: game/componentes/linea_carta.gd:29
 msgid "[b]Corrector:[/b] "
 msgstr "[b]Reality check:[/b] "
-
-#: game/componentes/linea_carta.gd:30
-msgid "[b]%s[/b]\ncuesta %d · %s · mantén presionada la carta para ver su ficha."
-msgstr "[b]%s[/b]\ncosts %d · %s · press and hold the card to see its sheet."
 
 #: game/componentes/mano_ui.gd:108
 msgid "%d por semana"
@@ -3176,21 +3144,9 @@ msgstr "Trade done: «%s» is in your hand to keep the promise."
 msgid "Cargos del partido"
 msgstr "Party posts"
 
-#: game/componentes/panel_cargos.gd:19
-msgid "Los cargos se asignaron en la semana del partido."
-msgstr "Posts were assigned in the party week."
-
-#: game/componentes/panel_cargos.gd:19
-msgid "Solo esta semana: elige quién ocupa cada cargo. Si su oficio coincide con el cargo, el efecto rinde x%s."
-msgstr "This week only: choose who fills each post. If their background matches the post, the effect yields x%s."
-
 #: game/componentes/panel_cargos.gd:31
 msgid "Ocupa: "
 msgstr "Held by: "
-
-#: game/componentes/panel_cargos.gd:31
-msgid "Sin asignar"
-msgstr "Unassigned"
 
 #: game/componentes/panel_cargos.gd:47
 msgid "%s asume la %s."
@@ -4115,10 +4071,6 @@ msgstr "Choose the style of the central leadership (once):"
 msgid "Elegiste la %s."
 msgstr "You chose the %s."
 
-#: game/componentes/panel_partido.gd:52
-msgid "sin cabeza de lista"
-msgstr "no list leader"
-
 #: game/componentes/panel_partido.gd:58
 msgid "Dirig."
 msgstr "Leader"
@@ -4134,10 +4086,6 @@ msgstr "Star"
 #: game/componentes/panel_partido.gd:63
 msgid "%s encabeza la lista de %s."
 msgstr "%s tops the %s list."
-
-#: game/componentes/panel_partido.gd:67
-msgid "Cabeza de lista por región (rostros nacionales: hasta %d, cuestan capital):"
-msgstr "List leader per region (national stars: up to %d, they cost capital):"
 
 #: game/componentes/panel_por_que.gd:30
 msgid " Toca para ver por qué cambió esta semana."
@@ -4206,10 +4154,6 @@ msgstr "Press"
 #: game/componentes/panel_prensa.gd:86
 msgid "Los medios críticos amplificaron las malas noticias: aprobación %s esta semana."
 msgstr "Critical media amplified the bad news: approval %s this week."
-
-#: game/componentes/panel_prensa.gd:89
-msgid "La relación con cada periodista (sus charlas y las decisiones de su agenda) cambia cómo te trata su medio."
-msgstr "Your relationship with each journalist (your chats and the decisions on their agenda) changes how their outlet treats you."
 
 #: game/componentes/panel_prensa.gd:92
 msgid "Ediciones anteriores"
@@ -6717,10 +6661,6 @@ msgstr "or"
 msgid "«%s» queda detenido, con su avance."
 msgstr "“%s” is stopped, with its progress kept."
 
-#: game/componentes/seccion_ciencia.gd:13
-msgid "Financia programas de investigación: al terminar desbloquean cartas y empujan la economía. %d a la vez; cancelar no devuelve lo gastado."
-msgstr "Fund research programs: when finished they unlock cards and boost the economy. %d at a time; canceling doesn't refund what was spent."
-
 #: game/componentes/seccion_ciencia.gd:14
 msgid "En curso: %d de %s"
 msgstr "Under way: %d of %s"
@@ -6740,18 +6680,6 @@ msgstr "≈ US$%d M"
 #: game/componentes/seccion_ciencia.gd:38
 msgid "Completada"
 msgstr "Completed"
-
-#: game/componentes/seccion_ciencia.gd:40
-msgid "En curso · faltan %s · tocar para cancelar"
-msgstr "Under way · %s to go · tap to cancel"
-
-#: game/componentes/seccion_ciencia.gd:42
-msgid "Requiere otra tecnología primero"
-msgstr "Requires another technology first"
-
-#: game/componentes/seccion_ciencia.gd:44
-msgid "%s · %s por semana"
-msgstr "%s · %s per week"
 
 #: game/componentes/seccion_consulta.gd:12
 msgid "CONSULTA DE TU GABINETE"
@@ -6820,10 +6748,6 @@ msgstr "New · "
 #: game/componentes/seccion_habilidades.gd:21
 msgid "Tus habilidades"
 msgstr "Your skills"
-
-#: game/componentes/seccion_habilidades.gd:22
-msgid "%s para gastar · %s en la carrera"
-msgstr "%s to spend · %s over your career"
 
 #: game/componentes/seccion_habilidades.gd:22
 msgid "punto ganado"
@@ -7157,14 +7081,6 @@ msgstr "Enact"
 #: game/componentes/seccion_veto.gd:41
 msgid "Cuesta %s de capital (recuperas %s si el veto se sostiene) · %d %% de que insistan con dos tercios"
 msgstr "Costs %s capital (you get %s back if the veto holds) · %d %% chance they insist with two thirds"
-
-#: game/componentes/seccion_veto.gd:42
-msgid "Vetar\n%s"
-msgstr "Veto\n%s"
-
-#: game/componentes/seccion_veto.gd:50
-msgid "Art. 73 y 75 de la Constitución: veto dentro de 30 días; las Cámaras insisten con dos tercios. Proyectos y cifras ilustrativos."
-msgstr "Arts. 73 and 75 of the Constitution: veto within 30 days; the Chambers insist with two thirds. Illustrative bills and figures."
 
 #: game/componentes/seccion_voceria.gd:11
 msgid "VOCERÍA DE GOBIERNO"
@@ -8071,10 +7987,6 @@ msgstr "The economic report comes out every quarter; the first one arrives at %d
 msgid "Los impuestos, la Ley de Presupuestos, los subsidios y los fondos a ministerios se manejan al gobernar."
 msgstr "Taxes, the Budget Law, subsidies and ministry funds are handled while governing."
 
-#: game/pantallas/hojas_gestion.gd:155
-msgid "%s: %s puntos guardados. Lo que la caja recibe sobre 100 va aquí, y si la caja baja de %d el fondo la repone sola."
-msgstr "%s: %s points saved. What the treasury receives above 100 goes here, and if the treasury drops below %d the fund refills it automatically."
-
 #: game/pantallas/hojas_gestion.gd:192
 msgid "Lema: «%s»"
 msgstr "Motto: “%s”"
@@ -8194,10 +8106,6 @@ msgstr "%s · ROUND %d OF %d"
 #: game/pantallas/overlays_dia.gd:288
 msgid "INFORME ECONÓMICO · %s"
 msgstr "ECONOMIC REPORT · %s"
-
-#: game/pantallas/overlays_dia.gd:290
-msgid " · DÍA %d"
-msgstr " · DAY %d"
 
 #: game/pantallas/overlays_dia.gd:335
 msgid "Elige una carta"
@@ -8681,10 +8589,6 @@ msgstr "Reality check: "
 msgid "Modificar trazado"
 msgstr "Edit route"
 
-#: game/pantallas/panel_comite.gd:265
-msgid "Aprobar · cuesta %d mov."
-msgstr "Approve · costs %d moves"
-
 #: game/pantallas/panel_comite.gd:292
 msgid "Nombrar la línea y sus estaciones (opcional)"
 msgstr "Name the line and its stations (optional)"
@@ -9157,10 +9061,6 @@ msgstr "TRANSPORT MASTER PLAN · SECTRA"
 msgid "En trámite: faltan %s"
 msgstr "In progress: %s to go"
 
-#: game/pantallas/panel_sectra.gd:125
-msgid "Impulsar a %s · cuesta %d mov."
-msgstr "Push to %s · costs %d moves"
-
 #: game/pantallas/panel_sectra.gd:13
 msgid "Proyectos reales publicados por SECTRA (sectra.gob.cl). Impulsa uno por etapa; en ejecución se vuelve obra."
 msgstr "Real projects published by SECTRA (sectra.gob.cl). Push one per stage; once under construction it becomes a public work."
@@ -9212,10 +9112,6 @@ msgstr "Public works under way"
 #: game/pantallas/paneles_dia.gd:140
 msgid "Sin obras en curso."
 msgstr "No public works under way."
-
-#: game/pantallas/paneles_dia.gd:143
-msgid "%s\nFase %d de 5: %s · %d %% · ver hito"
-msgstr "%s\nPhase %d of 5: %s · %d %% · see milestone"
 
 #: game/pantallas/paneles_dia.gd:150
 msgid "Metas de legado (promesas de campaña)"
@@ -9564,10 +9460,6 @@ msgstr " In the regions that didn't elect senators you keep %d of your party's s
 msgid "Por región (toca una para ver el detalle)"
 msgstr "By region (tap one to see details)"
 
-#: game/pantallas/pantalla_congreso_electo.gd:229
-msgid "Listas rivales y su reparto: ilustrativos"
-msgstr "Rival lists and their allocation: illustrative"
-
 #: game/pantallas/pantalla_congreso_electo.gd:246
 msgid "ELECCIÓN PARLAMENTARIA · 1ª VUELTA"
 msgstr "CONGRESSIONAL ELECTION · 1ST ROUND"
@@ -9624,18 +9516,6 @@ msgstr "CHALLENGE OF THE WEEK"
 msgid "Semana %d de %d"
 msgstr "Week %d of %d"
 
-#: game/pantallas/pantalla_desafio.gd:36
-msgid "Mismas condiciones para todos, %s. Cambia cada lunes a medianoche (hora UTC)."
-msgstr "Same conditions for everyone, %s. It changes every Monday at midnight (UTC)."
-
-#: game/pantallas/pantalla_desafio.gd:41
-msgid "Modificador: "
-msgstr "Modifier: "
-
-#: game/pantallas/pantalla_desafio.gd:45
-msgid "Puntaje: el del legado de tu mandato (aprobación, promesas cumplidas, obras, caja y capital). Una derrota en la elección vale 0."
-msgstr "Score: your term's legacy score (approval, promises kept, works, cash and capital). Losing the election is worth 0."
-
 #: game/pantallas/pantalla_desafio.gd:47
 msgid "Jugar el desafío reemplaza la partida guardada en esta ranura."
 msgstr "Playing the challenge replaces the saved game in this slot."
@@ -9643,10 +9523,6 @@ msgstr "Playing the challenge replaces the saved game in this slot."
 #: game/pantallas/pantalla_desafio.gd:49
 msgid "Jugar el desafío"
 msgstr "Play the challenge"
-
-#: game/pantallas/pantalla_desafio.gd:54
-msgid "El ranking es local: se guarda solo en este dispositivo y no se envía a ninguna parte. Para comparar, al terminar copia el texto de tu resultado y pégalo en los comentarios del juego en itch.io."
-msgstr "The ranking is local: it's stored only on this device and never sent anywhere. To compare, when you finish copy your result and paste it in the comments on the game's itch.io page."
 
 #: game/pantallas/pantalla_desafio.gd:70
 msgid "Bastión"
@@ -9663,14 +9539,6 @@ msgstr "Skill"
 #: game/pantallas/pantalla_desafio.gd:73
 msgid "Duración"
 msgstr "Length"
-
-#: game/pantallas/pantalla_desafio.gd:75
-msgid "CONDICIONES"
-msgstr "CONDITIONS"
-
-#: game/pantallas/pantalla_desafio.gd:93
-msgid "Tu ranking de esta semana"
-msgstr "Your ranking this week"
 
 #: game/pantallas/pantalla_desafio.gd:96
 msgid "Todavía no juegas el desafío de esta semana."
@@ -9716,10 +9584,6 @@ msgstr "Build your party"
 msgid "Elige la directiva, inscribe tus listas al Congreso y pon un cabeza de lista en cada región. Todo se puede seguir ajustando en Congreso › Tu partido hasta el cierre de la inscripción."
 msgstr "Choose the leadership, register your lists for Congress and put a list leader in each region. You can keep adjusting everything in Congress › Your party until registration closes."
 
-#: game/pantallas/pantalla_desarrollo_partido.gd:54
-msgid "Esta semana, antes de las semanas electorales, es solo para tu partido: reparte los cargos (presidencia, secretaría, tesorería y vocerías), que se fijan al cerrar la semana. "
-msgstr "This week, before the election weeks, is just for your party: assign the posts (chair, secretary, treasurer and spokespeople), which are set when the week closes. "
-
 #: game/pantallas/pantalla_desarrollo_partido.gd:64
 msgid "Ir a la etapa previa"
 msgstr "Go to the pre-campaign"
@@ -9760,10 +9624,6 @@ msgstr "With fewer than %d promises you'll be forgettable and lose votes. Tap ag
 msgid "Llegaste al tope de %d: se guardan %d y se pierden %d. Pulsa de nuevo para terminar la semana."
 msgstr "You hit the cap of %d: %d are saved and %d are lost. Tap again to end the week."
 
-#: game/pantallas/pantalla_dia.gd:172
-msgid "Se guardan %d %s para la próxima semana."
-msgstr "%d %s are saved for next week."
-
 #: game/pantallas/pantalla_dia.gd:206
 msgid "Carta jugada."
 msgstr "Card played."
@@ -9783,10 +9643,6 @@ msgstr "in "
 #: game/pantallas/pantalla_dia.gd:212
 msgid ". Toca el mapa para dirigir la próxima"
 msgstr ". Tap the map to direct the next one"
-
-#: game/pantallas/pantalla_dia.gd:212
-msgid "Promesa %s: +%s de aprobación%s"
-msgstr "Promise %s: +%s approval%s"
 
 #: game/pantallas/pantalla_dia.gd:214
 msgid "Polémica ministerial: pierdes aprobación y capital."
@@ -9811,10 +9667,6 @@ msgstr ": from now on your approval no longer has that boost."
 #: game/pantallas/pantalla_dia.gd:276
 msgid "Termina la campaña: toca el botón de avanzar para ir a las urnas."
 msgstr "The campaign is over: tap the advance button to go to the polls."
-
-#: game/pantallas/pantalla_dia.gd:292
-msgid "Guardaste %d %s: esta semana tienes %d."
-msgstr "You saved %d %s: this week you have %d."
 
 #: game/pantallas/pantalla_dia.gd:417
 msgid "Obra aprobada: %s de construcción."
@@ -9868,14 +9720,6 @@ msgstr "Core vote (your base, the ideological floor): %s · soft vote: %s"
 msgid "Aviso: no llegaste al umbral, pero superaste el piso. Tienes %d semanas más de campaña para subir tu aprobación; en la segunda vuelta necesitas más del %.0f %%, sin ajuste por dificultad."
 msgstr "Notice: you didn't reach the threshold, but you passed the floor. You have %d more campaign weeks to raise your approval; in the runoff you need more than %.0f %%, with no difficulty adjustment."
 
-#: game/pantallas/pantalla_eleccion.gd:123
-msgid " (piso de segunda vuelta)"
-msgstr " (runoff floor)"
-
-#: game/pantallas/pantalla_eleccion.gd:123
-msgid "La aprobación quedó bajo %.0f %%%s."
-msgstr "Approval ended up below %.0f %%%s."
-
 #: game/pantallas/pantalla_eleccion.gd:130
 msgid "Voto por región, de la más poblada a la menos poblada"
 msgstr "Vote by region, from most to least populated"
@@ -9903,10 +9747,6 @@ msgstr "The national vote weighs each region by its inhabitants.%s Estimated vot
 #: game/pantallas/pantalla_eleccion.gd:18
 msgid "Regla real: mayoría absoluta, más del 50 % (Art. 26 CPR)."
 msgstr "Real rule: absolute majority, more than 50 % (Art. 26 CPR)."
-
-#: game/pantallas/pantalla_eleccion.gd:19
-msgid "Regla real: mayoría absoluta, más del 50 %% (Art. 26 CPR); el juego %s %s %s por dificultad."
-msgstr "Real rule: absolute majority, more than 50 %% (Art. 26 CPR); the game %s %s %s by difficulty."
 
 #: game/pantallas/pantalla_eleccion.gd:204
 msgid " · duro "
@@ -10080,10 +9920,6 @@ msgstr "Tied to the price of %s: today %s %d %% on its base result."
 msgid "FICHA DE EMPRESA"
 msgstr "COMPANY SHEET"
 
-#: game/pantallas/pantalla_empresas.gd:199
-msgid "Resultado del año"
-msgstr "Result for the year"
-
 #: game/pantallas/pantalla_empresas.gd:200
 msgid "Resultado base"
 msgstr "Base result"
@@ -10092,21 +9928,9 @@ msgstr "Base result"
 msgid "Sector"
 msgstr "Sector"
 
-#: game/pantallas/pantalla_empresas.gd:202
-msgid "%s, %d %% del capital"
-msgstr "%s, %d %% of the capital"
-
-#: game/pantallas/pantalla_empresas.gd:202
-msgid "Control del Estado"
-msgstr "State control"
-
 #: game/pantallas/pantalla_empresas.gd:203
 msgid "Ministerio"
 msgstr "Ministry"
-
-#: game/pantallas/pantalla_empresas.gd:204
-msgid "%s personas (aprox.)"
-msgstr "%s people (approx.)"
 
 #: game/pantallas/pantalla_empresas.gd:204
 msgid "Dotación"
@@ -10136,17 +9960,9 @@ msgstr "Illustrative figures (1 fiscal point ≈ US$%s M)."
 msgid "GESTIÓN"
 msgstr "MANAGEMENT"
 
-#: game/pantallas/pantalla_empresas.gd:230
-msgid "Retiro %d %% · tarifa %+d · dotación %d %% · gerente %s · expansiones %d"
-msgstr "Withdrawal %d %% · rate %+d · staff %d %% · manager %s · expansions %d"
-
 #: game/pantallas/pantalla_empresas.gd:231
 msgid "operador político"
 msgstr "political operator"
-
-#: game/pantallas/pantalla_empresas.gd:233
-msgid " · modernización lista en la semana %d"
-msgstr " · modernization ready in week %d"
 
 #: game/pantallas/pantalla_empresas.gd:240
 msgid "Expandir"
@@ -10160,14 +9976,6 @@ msgstr "Modernize"
 msgid "Potenciar"
 msgstr "Boost"
 
-#: game/pantallas/pantalla_empresas.gd:241
-msgid "Retiro de utilidades al Fisco"
-msgstr "Profit withdrawal to the Treasury"
-
-#: game/pantallas/pantalla_empresas.gd:242
-msgid "Tarifa del servicio"
-msgstr "Service rate"
-
 #: game/pantallas/pantalla_empresas.gd:243
 msgid "Contratar"
 msgstr "Hire"
@@ -10177,32 +9985,16 @@ msgid "Recortar"
 msgstr "Cut"
 
 #: game/pantallas/pantalla_empresas.gd:244
-msgid "Gerente general"
-msgstr "CEO"
-
-#: game/pantallas/pantalla_empresas.gd:244
 msgid "Operador"
 msgstr "Operator"
-
-#: game/pantallas/pantalla_empresas.gd:248
-msgid "Modelo de gestión (por ley)"
-msgstr "Management model (by law)"
 
 #: game/pantallas/pantalla_empresas.gd:249
 msgid "Privatizar"
 msgstr "Privatize"
 
 #: game/pantallas/pantalla_empresas.gd:249
-msgid "Propiedad (por ley)"
-msgstr "Ownership (by law)"
-
-#: game/pantallas/pantalla_empresas.gd:249
 msgid "Vender "
 msgstr "Sell "
-
-#: game/pantallas/pantalla_empresas.gd:269
-msgid "Potenciar cuesta %s; Expandir %s y da aprobación; Modernizar %s y rinde en %d semanas. Retirar más da caja hoy y quita inversión; recortar personal puede traer huelga; un operador da capital pero rinde menos y arriesga escándalos."
-msgstr "Boosting costs %s; Expanding %s and gives approval; Modernizing %s and pays off in %d weeks. Withdrawing more gives cash today and takes away investment; cutting staff can bring a strike; an operator gives capital but performs worse and risks scandals."
 
 #: game/pantallas/pantalla_empresas.gd:272
 msgid "Cada ley de empresas cuesta %s de capital político. Privatizar hoy daría %s una vez y se pierde su flujo para siempre; cerrar cuesta %s en indemnizaciones."
@@ -10383,14 +10175,6 @@ msgstr "It placed %d among your attempts this week."
 msgid "Copiar resultado"
 msgstr "Copy result"
 
-#: game/pantallas/pantalla_fin.gd:273
-msgid "Resultado copiado: pégalo en los comentarios del juego en itch.io para comparar."
-msgstr "Result copied: paste it in the comments on the game's itch.io page to compare."
-
-#: game/pantallas/pantalla_fin.gd:275
-msgid "Ranking local: se guarda solo en este dispositivo y no se envía a ninguna parte."
-msgstr "Local ranking: it's stored only on this device and never sent anywhere."
-
 #: game/pantallas/pantalla_fin.gd:291
 msgid "%s. Legado acumulado: %s puntos en %s · %s"
 msgstr "%s. Accumulated legacy: %s points in %s · %s"
@@ -10438,10 +10222,6 @@ msgstr " · VARIANT "
 #: game/pantallas/pantalla_hito.gd:119
 msgid "OBRA APROBADA%s"
 msgstr "PROJECT APPROVED%s"
-
-#: game/pantallas/pantalla_hito.gd:140
-msgid "Día %d de %d"
-msgstr "Day %d of %d"
 
 #: game/pantallas/pantalla_hito.gd:207
 msgid "Empleo estimado"
@@ -10823,14 +10603,6 @@ msgstr "Confirm your positions"
 msgid "Fundación de Partido"
 msgstr "Founding a Party"
 
-#: game/pantallas/pantalla_partido.gd:173
-msgid "Hacer el test completo (%d preguntas)"
-msgstr "Take the full test (%d questions)"
-
-#: game/pantallas/pantalla_partido.gd:173
-msgid "Volver al test rápido (%d preguntas)"
-msgstr "Back to the quick test (%d questions)"
-
 #: game/pantallas/pantalla_partido.gd:231
 msgid "Fundación de Partido · Identidad"
 msgstr "Founding a Party · Identity"
@@ -11007,9 +10779,6 @@ msgstr "Daniela Millar"
 msgid "Diego Henríquez"
 msgstr "Diego Henríquez"
 
-msgid "Dorado: lo elegiste tú · azul: relleno automático. Toca un puesto para abrir su ficha con 3 candidatos."
-msgstr "Gold: you chose them · blue: automatic fill. Tap a post to open its sheet with 3 candidates."
-
 msgid "ESTADO"
 msgstr "STATE"
 
@@ -11054,9 +10823,6 @@ msgstr "La Serena"
 
 msgid "La Unión"
 msgstr "La Unión"
-
-msgid "La gobernación %s tus obras aquí: %s %d %% de avance por semana"
-msgstr "The governorship %s your works here: %s %d %% of progress per week"
 
 msgid "Leonardo Rivas"
 msgstr "Leonardo Rivas"
@@ -11145,17 +10911,11 @@ msgstr "TRANSPORT"
 msgid "Talca"
 msgstr "Talca"
 
-msgid "Temperamento: "
-msgstr "Temperament: "
-
 msgid "Temuco"
 msgstr "Temuco"
 
 msgid "Teresa Lizana"
 msgstr "Teresa Lizana"
-
-msgid "Toca un país para ver su relación con Chile. Los alfileres marcan tus gestiones exteriores."
-msgstr "Tap a country to see its relationship with Chile. The pins mark your foreign efforts."
 
 msgid "Tomás Lagarrigue"
 msgstr "Tomás Lagarrigue"
@@ -11612,9 +11372,6 @@ msgstr "AND THE MAINTENANCE?"
 msgid "%d partidos"
 msgstr "%d parties"
 
-msgid "%d senadores · %d diputados"
-msgstr "%d senators · %d deputies"
-
 msgid "Alias"
 msgstr "Nickname"
 
@@ -11650,9 +11407,6 @@ msgstr "What the scenario is about"
 
 msgid "Del juego"
 msgstr "Built-in"
-
-msgid "Descargar archivo"
-msgstr "Download file"
 
 msgid "Descripción (opcional)"
 msgstr "Description (optional)"
@@ -12125,9 +11879,6 @@ msgstr "Institutions: change ↔ order"
 msgid "Jefe de bancada"
 msgstr "Caucus leader"
 
-msgid "Juega con otros partidos, otro Congreso u otro gabinete. Los del juego usan nombres ficticios."
-msgstr "Play with other parties, another Congress or another cabinet. The built-in ones use fictional names."
-
 msgid "Listo"
 msgstr "Done"
 
@@ -12152,9 +11903,6 @@ msgstr "New scenario"
 msgid "Partidos"
 msgstr "Parties"
 
-msgid "Pega el texto completo del escenario, desde la primera llave hasta la última."
-msgstr "Paste the whole scenario text, from the first brace to the last."
-
 msgid "Pegar"
 msgstr "Paste"
 
@@ -12169,9 +11917,6 @@ msgstr "Check and import"
 
 msgid "Revisar"
 msgstr "Review"
-
-msgid "Senado: %d de %d escaños · Cámara: %d de %d"
-msgstr "Senate: %d of %d seats · Chamber: %d of %d"
 
 msgid "Senadores"
 msgstr "Senators"
@@ -12188,9 +11933,6 @@ msgstr "Text copied. Paste it in a comment or message to share the scenario."
 msgid "Tienes cambios sin guardar. Toca «Volver» otra vez para salir sin guardarlos, o guárdalos en «Revisar»."
 msgstr "You have unsaved changes. Tap \"Back\" again to leave without saving, or save them in \"Review\"."
 
-msgid "Toca un partido para cambiarlo. Agregar y quitar partidos llega en la próxima versión."
-msgstr "Tap a party to change it. Adding and removing parties comes in the next version."
-
 msgid "Toca «Borrar» otra vez para borrar este escenario. No se puede deshacer."
 msgstr "Tap \"Delete\" again to delete this scenario. This cannot be undone."
 
@@ -12206,9 +11948,6 @@ msgstr "by %s"
 msgid " (copia)"
 msgstr " (copy)"
 
-msgid "El texto no es un escenario: pega el texto completo, desde la primera llave."
-msgstr "The text is not a scenario: paste the whole text, starting from the first brace."
-
 msgid "Chile 2025 tal cual"
 msgstr "Chile 2025 as it is"
 
@@ -12218,17 +11957,11 @@ msgstr "The game's 15 parties with their usual seats. The starting point for bui
 msgid "Coalición de siete partidos"
 msgstr "Seven-party coalition"
 
-msgid "Siete partidos en una sola coalición de gobierno: cada uno pide cargos y no todos quieren lo mismo."
-msgstr "Seven parties in a single governing coalition: each one asks for posts and not all of them want the same thing."
-
 msgid "Coalición de los Siete"
 msgstr "Coalition of the Seven"
 
 msgid "Congreso fragmentado"
 msgstr "Fragmented Congress"
-
-msgid "Diecinueve partidos y ninguno grande: cada ley necesita sumar a muchos, con su precio."
-msgstr "Nineteen parties and no big one: every bill needs many of them on board, each with its price."
 
 msgid "Movimiento Brújula"
 msgstr "Compass Movement"
@@ -12251,20 +11984,11 @@ msgstr "Party of Tomorrow"
 msgid "Dos bloques"
 msgstr "Two blocs"
 
-msgid "Dos grandes bloques y casi nada al medio: cada votación se gana o se pierde por pocos votos."
-msgstr "Two big blocs and almost nothing in between: every vote is won or lost by a handful of votes."
-
 msgid "Presidente sin mayoría"
 msgstr "President without a majority"
 
-msgid "Un centro independiente fuerte decide cada votación: ningún bloque tiene la mitad del Congreso."
-msgstr "A strong independent center decides every vote: no bloc holds half of Congress."
-
 msgid "Regiones primero"
 msgstr "Regions first"
-
-msgid "Tres partidos regionales llegan al Congreso y cobran caro su apoyo en obras para su zona."
-msgstr "Three regional parties reach Congress and charge a high price in public works for their areas."
 
 msgid "Liga del Desierto"
 msgstr "Desert League"
@@ -12278,14 +12002,8 @@ msgstr "Southern Root"
 msgid "Sin el centro"
 msgstr "Without the center"
 
-msgid "Los partidos de centro desaparecieron: quedan los extremos y gobernar exige acuerdos difíciles."
-msgstr "The center parties are gone: only the extremes remain and governing takes hard deals."
-
 msgid "Borrador: %d cosas por corregir en «Revisar»"
 msgstr "Draft: %d things to fix in \"Review\""
-
-msgid "Escenario: %s · Cambiar"
-msgstr "Scenario: %s · Change"
 
 msgid "Escenarios: otros partidos y otro Congreso"
 msgstr "Scenarios: other parties and another Congress"
@@ -12316,9 +12034,6 @@ msgstr "Scenario: %s · from campaign · Change"
 
 msgid "Copiar ficha"
 msgstr "Copy card"
-
-msgid "Ficha copiada. Mándala junto al texto del escenario para presentarlo."
-msgstr "Card copied. Send it along with the scenario text to introduce it."
 
 msgid " KB"
 msgstr " KB"
@@ -12897,9 +12612,6 @@ msgstr "[b]%s:[/b] you can't pay for it this week. Play cards that give capital 
 msgid "[b]%s[/b]\ncuesta %s · %s · mantén presionada la carta para ver su ficha."
 msgstr "[b]%s[/b]\ncosts %s · %s · press and hold the card to see its sheet."
 
-msgid "[b]%s[/b] · cuesta %s · %s\n"
-msgstr "[b]%s[/b] · costs %s · %s\n"
-
 msgid "[b]Etapa previa:[/b] la carta prepara tu lista de candidaturas en la región elegida y suma voto ahí."
 msgstr "[b]Pre-campaign:[/b] the card prepares your list of candidates in the chosen region and adds votes there."
 
@@ -13156,8 +12868,6 @@ msgstr "That post isn't in your org chart: create it first during party week."
 
 msgid "Ese cargo no puede depender de esa jefatura: quedaría dependiendo de sí mismo. Elige otra jefatura."
 msgstr "That post can't report to that boss: it would end up reporting to itself. Choose another boss."
-msgid "Ese cargo no puede depender de esa jefatura (quedaría dependiendo de sí mismo): elige otra."
-msgstr "That post can't report to that boss (it would end up reporting to itself): pick another one."
 
 msgid "Otros cargos dependen de ese: muévelos a otra jefatura antes de suprimirlo."
 msgstr "Other posts report to that one: move them to another boss before removing it."
@@ -13641,9 +13351,6 @@ msgstr "Modernization under way: ready in week %d."
 
 msgid "Modernización"
 msgstr "Modernization"
-
-msgid "Resultado %s al terminar"
-msgstr "Result %s when finished"
 
 msgid "Utilidades: ¿cuánto se lleva el Fisco?"
 msgstr "Profits: how much does the Treasury take?"
@@ -14364,9 +14071,6 @@ msgstr "more week"
 msgid "semanas más"
 msgstr "more weeks"
 
-msgid "Díscolos hoy: %d diputados y %d senadores."
-msgstr "Rebels today: %d deputies and %d senators."
-
 msgid "Disciplinada: la mitad de sus díscolos se alinea por %s."
 msgstr "Disciplined: half of its rebels fall in line for %s."
 
@@ -14727,10 +14431,6 @@ msgid "%s · sueldo %s por semestre"
 msgstr "%s · pay %s per semester"
 
 #: game/pantallas/pantalla_carrera.gd
-msgid "Ahorros %s · Deuda %s"
-msgstr "Savings %s · Debt %s"
-
-#: game/pantallas/pantalla_carrera.gd
 msgid "Ahorros"
 msgstr "Savings"
 
@@ -14745,10 +14445,6 @@ msgstr "Party support"
 #: game/pantallas/pantalla_carrera.gd
 msgid "Bienestar"
 msgstr "Well-being"
-
-#: game/pantallas/pantalla_carrera.gd
-msgid "Campaña por la %s · semana %d de %d"
-msgstr "Campaign for %s · week %d of %d"
 
 #: game/pantallas/pantalla_carrera.gd
 msgid "Candidaturas"
@@ -14935,10 +14631,6 @@ msgid "Próxima inscripción: a los %d años (primer semestre)."
 msgstr "Next registration: at age %d (first semester)."
 
 #: game/pantallas/pantalla_carrera.gd
-msgid "Próximas inscripciones: municipales a los %d años; presidencial a los %d."
-msgstr "Next registrations: municipal at age %d; presidential at %d."
-
-#: game/pantallas/pantalla_carrera.gd
 msgid "Quedaste como independiente."
 msgstr "You became an independent."
 
@@ -14961,10 +14653,6 @@ msgstr "You leave your party"
 #: game/pantallas/pantalla_carrera.gd
 msgid "Reputación"
 msgstr "Reputation"
-
-#: game/pantallas/pantalla_carrera.gd
-msgid "Requisitos según la Constitución y las leyes chilenas vigentes; cada cargo cita su artículo. Votos y rivales, ilustrativos."
-msgstr "Eligibility rules from the Constitution and current Chilean law; each office cites its article. Votes and rivals are illustrative."
 
 #: game/pantallas/pantalla_carrera.gd
 msgid "Sacaste %s; el escaño pedía %s."
@@ -14999,10 +14687,6 @@ msgid "Te afiliaste a %s."
 msgstr "You joined %s."
 
 #: game/pantallas/pantalla_carrera.gd
-msgid "Te retiras de la vida pública. Tu historia queda escrita."
-msgstr "You retire from public life. Your story stays written."
-
-#: game/pantallas/pantalla_carrera.gd
 msgid "Te retiraste de la vida pública."
 msgstr "You retired from public life."
 
@@ -15025,10 +14709,6 @@ msgstr "You work as: %s."
 #: game/pantallas/pantalla_carrera.gd
 msgid "Tu candidatura presidencial está inscrita"
 msgstr "Your presidential candidacy is registered"
-
-#: game/pantallas/pantalla_carrera.gd
-msgid "Tu carrera terminó"
-msgstr "Your career is over"
 
 #: game/pantallas/pantalla_carrera.gd
 msgid "Tu carrera"
@@ -15327,18 +15007,6 @@ msgid "te puede pasar la cuenta en las urnas"
 msgstr "it may cost you at the ballot box"
 
 #: game/componentes/carrera (fase 2)
-msgid "En sala: %s"
-msgstr "On the floor: %s"
-
-#: game/componentes/carrera (fase 2)
-msgid "Apoyo ciudadano: %d %%."
-msgstr "Public support: %d %%."
-
-#: game/componentes/carrera (fase 2)
-msgid "Tu bancada vota: %s."
-msgstr "Your caucus votes: %s."
-
-#: game/componentes/carrera (fase 2)
 msgid "Votaciones genéricas e ilustrativas: no son proyectos reales."
 msgstr "Generic, illustrative votes: these are not real bills."
 
@@ -15381,10 +15049,6 @@ msgstr "Regional council support: %d. Projects opened: %d."
 #: game/componentes/carrera (fase 2)
 msgid "Proyecto regional"
 msgstr "Regional project"
-
-#: game/componentes/carrera (fase 2)
-msgid "Segunda vuelta a %s · semana %d de %d"
-msgstr "Runoff for %s · week %d of %d"
 
 #: game/componentes/carrera (fase 2)
 msgid "Tu lista: %s, %d de %d escaños. Hoy quedarías %d.º en tu lista."
@@ -16036,18 +15700,6 @@ msgstr "National promise: +%s approval. Tap the map to aim the next one"
 
 msgid "Promesa en %s: +%s de aprobación"
 msgstr "Promise in %s: +%s approval"
-
-msgid "Regla real: mayoría absoluta, más del 50 %% (Art. 26 CPR); el juego suma %s punto por dificultad."
-msgstr "Real rule: absolute majority, more than 50 %% (Art. 26 CPR); the game adds %s point for difficulty."
-
-msgid "Regla real: mayoría absoluta, más del 50 %% (Art. 26 CPR); el juego suma %s puntos por dificultad."
-msgstr "Real rule: absolute majority, more than 50 %% (Art. 26 CPR); the game adds %s points for difficulty."
-
-msgid "Regla real: mayoría absoluta, más del 50 %% (Art. 26 CPR); el juego resta %s punto por dificultad."
-msgstr "Real rule: absolute majority, more than 50 %% (Art. 26 CPR); the game takes off %s point for difficulty."
-
-msgid "Regla real: mayoría absoluta, más del 50 %% (Art. 26 CPR); el juego resta %s puntos por dificultad."
-msgstr "Real rule: absolute majority, more than 50 %% (Art. 26 CPR); the game takes off %s points for difficulty."
 
 msgid "aprobación nacional"
 msgstr "national approval"
@@ -17680,9 +17332,6 @@ msgstr "Up %d since last time."
 
 msgid "%s · economía %s · instituciones %s"
 msgstr "%s · economy %s · institutions %s"
-
-msgid "Bancada: partes con %d escaños propios (su bancada es de %d senadores y %d diputados)."
-msgstr "Caucus: you start with %d seats of your own (its caucus has %d senators and %d deputies)."
 
 msgid "Base regional: fuerte en %s."
 msgstr "Regional base: strong in %s."
@@ -20412,12 +20061,6 @@ msgstr "You write a chapter about your laws, your public works and your cabinet 
 msgid "Escribir tus memorias"
 msgstr "Write your memoirs"
 
-msgid "Ese camino no está a tu alcance."
-msgstr "That path is out of your reach."
-
-msgid "Ese camino ya se cerró."
-msgstr "That path is already closed."
-
 msgid "Ganas respeto y pierdes influencia."
 msgstr "You gain respect and lose influence."
 
@@ -20432,9 +20075,6 @@ msgstr "You have %d of %d quarters toward closing this path."
 
 msgid "Menos eco, nadie se ofende."
 msgstr "Less noise, nobody is offended."
-
-msgid "No se pudo."
-msgstr "That didn't work."
 
 msgid "No, con una formalización encima."
 msgstr "Not with criminal charges pending."
@@ -21107,9 +20747,6 @@ msgstr " It can run more often, open at night or order more trains."
 msgid "Ver tu red"
 msgstr "See your network"
 
-msgid "Pasajeros, frecuencia, horario y trenes de cada línea."
-msgstr "Passengers, frequency, hours and trains of each line."
-
 msgid "Esa línea todavía no lleva pasajeros: espera a que abra su primer tramo."
 msgstr "That line is not carrying passengers yet: wait for its first section to open."
 
@@ -21287,9 +20924,6 @@ msgstr "Between %s there are only %s m: move one away or remove it."
 msgid "Entre %s hay %s km: agrega una al medio."
 msgstr "Between %s there are %s km: add one in the middle."
 
-msgid "La estación %d quedó a %s m de %s: acércala para combinar."
-msgstr "Station %d is %s m from %s: move it closer to connect."
-
 msgid "No combina con ninguna línea: acerca una estación a otra que ya exista."
 msgstr "It connects to no line: move a station next to an existing one."
 
@@ -21389,9 +21023,6 @@ msgstr "Mapocho river crossings"
 msgid "De dónde salen las cifras"
 msgstr "Where the figures come from"
 
-msgid "Ponerles nombre (opcional)"
-msgstr "Name them (optional)"
-
 msgid "Línea P%d"
 msgstr "Line P%d"
 
@@ -21413,59 +21044,14 @@ msgstr "Buses"
 msgid "Sin tope de líneas"
 msgstr "No limit on lines"
 
-msgid "Llevas %s · %d en obras"
-msgstr "You have %s · %d in progress"
-
-msgid "Traza tu línea"
-msgstr "Draw your line"
-
-msgid "Línea nueva"
-msgstr "New line"
-
 msgid "Ampliar %s"
 msgstr "Extend %s"
-
-msgid "Toca el mapa para poner la primera estación."
-msgstr "Tap the map to place the first station."
-
-msgid "Quitar %d"
-msgstr "Remove %d"
-
-msgid "%s km · %s · US$ %s M · %s"
-msgstr "%s km · %s · US$%s M · %s"
-
-msgid "Aún sin línea"
-msgstr "No line yet"
-
-msgid "Aún sin ampliación"
-msgstr "No extension yet"
-
-msgid "Ver el análisis y aprobar"
-msgstr "See the analysis and approve"
 
 msgid "Toca donde sigue la línea: se une a su punta más cercana, marcada en el mapa."
 msgstr "Tap where the line continues: it joins its nearest end, marked on the map."
 
-msgid "Toca el mapa para poner estaciones. Las zonas más rojas tienen mucha gente sin Metro cerca."
-msgstr "Tap the map to place stations. The reddest areas have many people without Metro nearby."
-
-msgid "Análisis de la línea"
-msgstr "Line analysis"
-
-msgid "Análisis de la ampliación"
-msgstr "Extension analysis"
-
 msgid "Volver al mapa"
 msgstr "Back to map"
-
-msgid "Con dos estaciones ya verás aquí el costo, el plazo, la gente que atiende y una recomendación."
-msgstr "With two stations you will see the cost, the time, the people it serves and a recommendation here."
-
-msgid "Ritmo de la obra"
-msgstr "Pace of the works"
-
-msgid "El rápido tarda %d %% menos, cuesta %d %% más y suma %s de riesgo."
-msgstr "Fast takes %d%% less time, costs %d%% more and adds %s risk."
 
 msgid "Las líneas se construyen gobernando y en el presente: vuelve cuando estés en La Moneda."
 msgstr "Lines are built while governing, in the present: come back when you are in La Moneda."
@@ -21487,9 +21073,6 @@ msgstr "Open the map and draw"
 
 msgid "Líneas que creaste"
 msgstr "Lines you created"
-
-msgid "Traza tu propia línea  ›"
-msgstr "Draw your own line  ›"
 
 msgid " (abre en %s)"
 msgstr " (opens in %s)"
@@ -21563,9 +21146,6 @@ msgstr "The construction time is a game assumption."
 msgid "Borrar todo"
 msgstr "Clear all"
 
-msgid "Ver zonas"
-msgstr "Show areas"
-
 msgid "Aquí sigue el trazado que dejaste a medias."
 msgstr "Here is the route you left unfinished."
 
@@ -21577,9 +21157,6 @@ msgstr "It is almost the same route as %s: run it elsewhere or extend the existi
 
 msgid "Aprobarla pide %d de capital político y no te alcanza: júntalo o baja las expropiaciones."
 msgstr "Approving it takes %d political capital and you don't have enough: build it up or cut expropriations."
-
-msgid "Toca donde va la siguiente estación. El recorrido va por las calles mayores y, donde no las hay, corta derecho."
-msgstr "Tap where the next station goes. The route follows the main streets and cuts straight where there are none."
 
 msgid "Una línea lleva hasta %d estaciones: apruébala y sigue con una ampliación."
 msgstr "A line takes up to %d stations: approve it and continue with an extension."
@@ -21622,12 +21199,6 @@ msgstr "open %s"
 
 msgid "en obras %s"
 msgstr "under construction %s"
-
-msgid "La estación %d queda en un cerro, lejos de toda calle: ponla en otra parte o cambia a Metro."
-msgstr "Station %d sits on a hill, away from any street: place it somewhere else or switch to Metro."
-
-msgid "Cruza %s m de cerro por arriba: rodéalo o cambia a Metro, que pasa por debajo."
-msgstr "It crosses %s m of hillside on the surface: go around it or switch to Metro, which runs underneath."
 
 msgid "Cruza un cerro por arriba: rodéalo o usa Metro, que pasa por debajo."
 msgstr "It crosses a hill on the surface: go around it or use Metro, which runs underneath."
@@ -23955,9 +23526,6 @@ msgstr "Their first major ruling comes in %s."
 
 msgid "Aprobación en %s"
 msgstr "Approval in %s"
-
-msgid "nombramiento directo de la ADP"
-msgstr "direct senior appointment"
 
 msgid "nombramientos directos de la ADP"
 msgstr "direct senior appointments"
