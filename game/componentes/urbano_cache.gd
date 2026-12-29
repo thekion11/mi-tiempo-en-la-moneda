@@ -10,6 +10,7 @@ extends SubViewport
 
 static var _guardada: Texture2D = null
 static var _clave_guardada: String = ""
+static var _pintando: Dictionary = {}  # clave -> la vista que la pinta en este cuadro (ver _seguir_a)
 
 var pintar: Callable  # pintar(ci: CanvasItem): dibuja la capa base en coordenadas de la vista ya escaladas
 var _clave: String = ""
@@ -18,6 +19,7 @@ var _usa_guardada := false
 var _pedido: Array = []  # [tam, escala, clave] del último preparar() del cuadro
 var _aplicar_pendiente := false
 var guardar_copia := false  # solo el mapa urbano (su vista inicial se repite en cada apertura); el mapa de Chile cambia cada semana
+var _lider: UrbanoCache = null  # otra vista que pinta esta misma clave en este cuadro: se muestra su textura (_seguir_a)
 
 
 func _init() -> void:
@@ -59,6 +61,11 @@ func _aplicar() -> void:
 	if _usa_guardada:
 		render_target_update_mode = SubViewport.UPDATE_DISABLED
 		return
+	if guardar_copia and _seguir_a(c):
+		return
+	_lider = null
+	if guardar_copia:
+		_pintando[c] = self
 	size = px
 	_lienzo.queue_redraw()
 	render_target_update_mode = SubViewport.UPDATE_ONCE
@@ -67,8 +74,47 @@ func _aplicar() -> void:
 
 
 func textura() -> Texture2D:
-	## La textura de la capa base para la clave pedida: la copia guardada si coincide, si no la recién pintada.
-	return _guardada if _usa_guardada else get_texture()
+	## La textura de la capa base para la clave pedida: la copia guardada si coincide, la de la vista que pinta lo mismo
+	## en este cuadro (_seguir_a) o la recién pintada.
+	if _usa_guardada:
+		return _guardada
+	if _lider != null and is_instance_valid(_lider) and _lider._clave == _clave:
+		return _lider.get_texture()
+	return get_texture()
+
+
+func _seguir_a(c: String) -> bool:
+	## El Comité abre con una propuesta por mapa (hasta tres) y todos piden la misma capa base en el mismo cuadro: antes
+	## se pintaban las ~160.000 piezas una vez por mapa (~140 ms cada una en la primera apertura). Si otra vista ya está
+	## pintando esta clave, esta muestra esa textura y, cuando quede copiada (_guardar), la copia: mismos píxeles, un solo
+	## pintado.
+	var otro: Variant = _pintando.get(c)
+	if otro == null or not is_instance_valid(otro) or otro == self or (otro as UrbanoCache)._clave != c or not (otro as UrbanoCache).is_inside_tree():
+		return false
+	_lider = otro
+	render_target_update_mode = SubViewport.UPDATE_DISABLED
+	if get_parent() is CanvasItem:
+		(get_parent() as CanvasItem).queue_redraw()
+	if not RenderingServer.frame_post_draw.is_connected(_tras_lider):
+		RenderingServer.frame_post_draw.connect(_tras_lider, CONNECT_ONE_SHOT)  # va después del _guardar del que pinta
+	return true
+
+
+func _tras_lider() -> void:
+	## Ya copiada la textura del que pintó: esta vista pasa a la copia. Si no quedó copia de esta clave (cambió algo), se
+	## pinta sola como antes.
+	if not is_inside_tree() or _lider == null:
+		return
+	_lider = null
+	if _clave_guardada == _clave and _guardada != null:
+		_usa_guardada = true
+	else:
+		_clave = ""
+		if not _aplicar_pendiente and not _pedido.is_empty():
+			_aplicar_pendiente = true
+			_aplicar.call_deferred()
+	if get_parent() is CanvasItem:
+		(get_parent() as CanvasItem).queue_redraw()
 
 
 func _guardar() -> void:
@@ -80,3 +126,4 @@ func _guardar() -> void:
 		return
 	_guardada = ImageTexture.create_from_image(img)
 	_clave_guardada = _clave
+	_pintando.erase(_clave)

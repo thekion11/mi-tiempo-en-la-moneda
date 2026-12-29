@@ -44,35 +44,33 @@ static func edificios_total() -> int:
 
 static func edificios_en(ventana: Rect2, maximo: int) -> Array:
 	## Edificios reales (OSM) dentro de una ventana del plano. Devuelve [{x, y, w, d, ang, pisos}] (x,y en 0..1; w,d en metros).
+	## Una sola pasada por los ~83.000 del archivo: se anotan los que caen en la ventana y el submuestreo determinista
+	## recorre solo esos (antes eran dos pasadas completas; mismo resultado, la mitad de tiempo al encender el Comité 3D).
 	var n := edificios_total()
 	var res: Array = []
-	var paso := 1
-	var cuenta := 0
-	for i in range(n):  # primera pasada: contar para decidir el submuestreo determinista
-		var o := 4 + 8 * i
-		var x := float(_edif.decode_u16(o)) / 65535.0
-		var y := float(_edif.decode_u16(o + 2)) / 65535.0
-		if ventana.has_point(Vector2(x, y)):
-			cuenta += 1
-	if cuenta > maximo:
-		paso = int(ceil(float(cuenta) / float(maximo)))
-	var k := 0
+	var dentro := PackedInt32Array()
 	for i in range(n):
 		var o := 4 + 8 * i
 		var x := float(_edif.decode_u16(o)) / 65535.0
 		var y := float(_edif.decode_u16(o + 2)) / 65535.0
-		if not ventana.has_point(Vector2(x, y)):
-			continue
+		if ventana.has_point(Vector2(x, y)):
+			dentro.append(o)
+	var paso := 1
+	if dentro.size() > maximo:
+		paso = int(ceil(float(dentro.size()) / float(maximo)))
+	var k := 0
+	for o in dentro:
 		k += 1
 		var pisos := _edif.decode_u8(o + 7)
 		if paso > 1 and k % paso != 0 and pisos < 8:
 			continue  # el submuestreo conserva los edificios altos
-		res.append({"x": x, "y": y, "w": _edif.decode_u8(o + 4), "d": _edif.decode_u8(o + 5), "ang": _edif.decode_u8(o + 6), "pisos": pisos})
+		res.append({"x": float(_edif.decode_u16(o)) / 65535.0, "y": float(_edif.decode_u16(o + 2)) / 65535.0, "w": _edif.decode_u8(o + 4), "d": _edif.decode_u8(o + 5), "ang": _edif.decode_u8(o + 6), "pisos": pisos})
 	return res
 
 
 static func elevacion_m(px: float, py: float) -> float:
-	## Elevación real (m) con interpolación bilineal sobre la malla de 128×104.
+	## Elevación real (m) con interpolación bilineal sobre la malla de 128×104. Las cuatro lecturas van en línea (antes,
+	## una función anónima por llamada): el Comité 3D la llama ~15.000 veces al encenderse. Mismas operaciones, mismo valor.
 	if _elev.is_empty():
 		_elev = FileAccess.get_file_as_bytes("res://data/geo/elevacion_santiago.bin")
 	if _elev.size() < 4:
@@ -85,12 +83,15 @@ static func elevacion_m(px: float, py: float) -> float:
 	var y0 := int(fy)
 	var x1 := mini(x0 + 1, w - 1)
 	var y1 := mini(y0 + 1, h - 1)
-	var g := func(x: int, y: int) -> float:
-		var o := 4 + 2 * (y * w + x)
-		return float((_elev[o] << 8) | _elev[o + 1])
+	var o00 := 4 + 2 * (y0 * w + x0)
+	var o10 := 4 + 2 * (y0 * w + x1)
+	var o01 := 4 + 2 * (y1 * w + x0)
+	var o11 := 4 + 2 * (y1 * w + x1)
 	var tx := fx - float(x0)
 	var ty := fy - float(y0)
-	return lerpf(lerpf(g.call(x0, y0), g.call(x1, y0), tx), lerpf(g.call(x0, y1), g.call(x1, y1), tx), ty)
+	var a := lerpf(float((_elev[o00] << 8) | _elev[o00 + 1]), float((_elev[o10] << 8) | _elev[o10 + 1]), tx)
+	var b := lerpf(float((_elev[o01] << 8) | _elev[o01 + 1]), float((_elev[o11] << 8) | _elev[o11 + 1]), tx)
+	return lerpf(a, b, ty)
 
 
 static func relieve() -> Texture2D:

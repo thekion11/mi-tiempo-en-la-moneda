@@ -201,29 +201,8 @@ func _en_ventana(p: Array) -> bool:
 
 
 func _terreno() -> MeshInstance3D:
-	var nx := 72
-	var nz := 58
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var verts: Array[Vector3] = []
-	var cols: Array[Color] = []
-	for j in range(nz + 1):
-		for i in range(nx + 1):
-			var px := _ventana.position.x + _ventana.size.x * float(i) / nx
-			var py := _ventana.position.y + _ventana.size.y * float(j) / nz
-			var q := _xz([px, py])
-			var e := UrbanoBase.elevacion_m(px, py)
-			verts.append(Vector3(q.x, _alto(px, py) - 0.03, q.y))
-			cols.append(Color("#DCD3B8").lerp(Color("#B9A98A"), clampf((e - 600.0) / 500.0, 0.0, 1.0)))
-	for j in range(nz):
-		for i in range(nx):
-			var a := j * (nx + 1) + i
-			for t in [a, a + 1, a + nx + 1, a + 1, a + nx + 2, a + nx + 1]:
-				st.set_color(cols[t])
-				st.add_vertex(verts[t])
-	st.generate_normals()
 	var mi := MeshInstance3D.new()
-	mi.mesh = st.commit()
+	mi.mesh = ComiteTerreno3D.malla(_ventana, _centro, _base_m)
 	mi.material_override = _material(Color.WHITE, 0.0, true)
 	return mi
 
@@ -242,20 +221,7 @@ func _construir(ventana: Rect2) -> void:
 	_lod = lod
 	var max_cl := 3 if dim_km <= 8.0 else 2
 	_escena.add_child(_terreno())
-	var calles: Array[Transform3D] = []
-	var col_c: Array[Color] = []
-	var ancho: Array[float] = [0.30, 0.30, 0.22, 0.14, 0.0]
-	var color_cl: Array[Color] = [Color("#8E846E"), Color("#8E846E"), Color("#A89E86"), Color("#BDB49B"), Color("#CFC7B3")]
-	for k in d.get("calles", []):
-		var cl := int(k["c"])
-		if cl > max_cl:
-			continue
-		var pl: Array = k["p"]
-		for i in range(pl.size() - 1):
-			if _en_ventana(pl[i]) or _en_ventana(pl[i + 1]):
-				calles.append(_tramo(_pos(pl[i], 0.04), _pos(pl[i + 1], 0.04), ancho[cl], 0.04))
-				col_c.append(color_cl[cl])
-	_escena.add_child(_multi(calles, _material(Color.WHITE, 0.0, true), col_c, true))
+	_escena.add_child(_calles(d, max_cl))
 	var rio: Array[Transform3D] = []
 	for pl in d.get("rio", []):
 		for i in range(pl.size() - 1):
@@ -271,6 +237,33 @@ func _construir(ventana: Rect2) -> void:
 					metro.append(_tramo(_pos(via[i], 0.09), _pos(via[i + 1], 0.09), 0.32 * _lod, 0.05))
 					col_m.append(Color(String(l["color"])))
 	_escena.add_child(_multi(metro, _material(Color.WHITE, 0.0, true), col_m, true))
+	_edificios(ventana, lod)
+	_actualizar_camara()
+
+
+func _calles(d: Dictionary, max_cl: int) -> MultiMeshInstance3D:
+	var calles: Array[Transform3D] = []
+	var col_c: Array[Color] = []
+	var ancho: Array[float] = [0.30, 0.30, 0.22, 0.14, 0.0]
+	var color_cl: Array[Color] = [Color("#8E846E"), Color("#8E846E"), Color("#A89E86"), Color("#BDB49B"), Color("#CFC7B3")]
+	var lista: Array = d.get("calles", [])
+	var cj := ComiteTerreno3D.cajas(lista)
+	var v0 := _ventana.position
+	var v1 := _ventana.end  # el mismo borde que usa Rect2.has_point: una calle con su caja fuera no tiene ningún punto dentro
+	for n in range(lista.size()):
+		var k: Dictionary = lista[n]
+		var cl := int(k["c"])
+		if cl > max_cl or cj[4 * n + 2] < v0.x or cj[4 * n + 3] < v0.y or cj[4 * n] >= v1.x or cj[4 * n + 1] >= v1.y:
+			continue
+		var pl: Array = k["p"]
+		for i in range(pl.size() - 1):
+			if _en_ventana(pl[i]) or _en_ventana(pl[i + 1]):
+				calles.append(_tramo(_pos(pl[i], 0.04), _pos(pl[i + 1], 0.04), ancho[cl], 0.04))
+				col_c.append(color_cl[cl])
+	return _multi(calles, _material(Color.WHITE, 0.0, true), col_c, true)
+
+
+func _edificios(ventana: Rect2, lod: float) -> void:
 	# Edificios en una grilla de LOTES×LOTES bloques, cada uno un MultiMesh (mismo material y malla): al acercar la cámara
 	# el recorte por frustum descarta los bloques fuera de cuadro, y los edificios bajos de un bloque lejano dejan de
 	# dibujarse (visibility_range) solo al alejar la cámara bastante más que la distancia inicial, donde miden menos de
@@ -280,6 +273,9 @@ func _construir(ventana: Rect2) -> void:
 	for b in range(LOTES * LOTES):
 		blds.append([[] as Array[Transform3D], [] as Array[Transform3D]])
 		cols.append([[] as Array[Color], [] as Array[Color]])
+	var azul := Color("#A9BBCE")
+	var claro := Color("#CFC7B3")
+	var ocre := Color("#C4B999")
 	for e in UrbanoBase.edificios_en(ventana, MAX_EDIFICIOS):
 		var pisos := int(e["pisos"])
 		var h := absi(hash("%d:%d:%d" % [semilla, int(float(e["x"]) * 65535.0), int(float(e["y"]) * 65535.0)])) % 100
@@ -293,9 +289,9 @@ func _construir(ventana: Rect2) -> void:
 		var alto_i := 1 if pisos >= 10 else 0
 		blds[bloque][alto_i].append(Transform3D(base, _pos([e["x"], e["y"]], alto * 0.5)))
 		if pisos >= 10:
-			cols[bloque][alto_i].append(Color("#A9BBCE"))
+			cols[bloque][alto_i].append(azul)
 		else:
-			cols[bloque][alto_i].append(Color("#CFC7B3") if h % 3 != 0 else Color("#C4B999"))  # tonos apagados para no competir con el trazado
+			cols[bloque][alto_i].append(claro if h % 3 != 0 else ocre)  # tonos apagados para no competir con el trazado
 	_distancia = maxf(ventana.size.x * REAL_W_M, ventana.size.y * REAL_H_M) / M_POR_U * 1.05
 	var mat_b := _material(Color.WHITE, 0.0, true)  # un solo material: el renderizador no cambia de estado entre bloques
 	var altos: Array[Transform3D] = []
@@ -312,7 +308,6 @@ func _construir(ventana: Rect2) -> void:
 		_escena.add_child(mi)
 	if not altos.is_empty():
 		_escena.add_child(_multi(altos, mat_b, col_altos))
-	_actualizar_camara()
 
 
 func poner_trazado(trazado: Array, elevada: bool) -> void:

@@ -3345,3 +3345,22 @@ Cambio de la aprobación media del gobierno contra la misma partida sin puntos (
 - **Segundo revisor:** halló que la ficha de cada empresa del Estado se rompía en una partida de antes (el parche quitaba dos cifras que solo lee la pantalla), que la segunda vuelta de una de antes se medía con el umbral nuevo y que una marca negativa en un código pegado podía detener el juego. Corregido, con su prueba. Queda sin cubrir, a sabiendas: un desafío «cuesta arriba» empezado en la versión 23 da un código que el juego rechaza (esa versión no se publicó).
 - **Prueba:** `tests/test_datos_antes.gd` rehace dos partidas jugadas con la versión 23 (`tests/oro/partidas_v23.json`) y exige la misma huella que tenían allá.
 - **Unión con épocas y las mejoras de la semana (29-dic-2026):** `data/antes/23.json` se volvió a generar contra los datos de main f4c88519 (la versión 23). Los titulares de giras, rival, foco y noche anotan «prensa» y «ref» en el registro con `HechosPrensa.con_prensa`, que en una partida de antes de `ReglasGuardado.CONTENIDO` los deja fuera: sin eso las dos partidas de la versión 23 cambiaban de huella.
+
+## Comité más rápido sin cambiar el dibujo (plan de FPS, arreglos 5, 6 y 8; 29-dic-2026)
+
+**Origen:** `fps/plan.md` (29-dic-2026), tabla 3: arreglo 5 (primera apertura del Comité), 6 (terreno del mapa 3D sin puntos repetidos) y 8 (armar la ciudad 3D al encenderla). El 7 (menos edificios bajos) cambia el aspecto y no entra: queda como propuesta para el dueño.
+
+**Qué cambia:**
+- **(5) Una sola capa base para todos los mapas del Comité.** Con dos o tres propuestas abiertas, cada mapa pintaba en el mismo cuadro la misma capa base (~160.000 piezas de calles, relieve y Metro) en su propia textura: ese era el tirón que «solo ocurre la primera vez» (y cada semana, porque la clave lleva la fecha). Ahora `UrbanoCache` anota quién pinta cada clave en el cuadro; los demás mapas con la misma clave muestran esa textura y, ya copiada, la copia (`_seguir_a`, `_tras_lider`). Mismos píxeles, un pintado en vez de tres.
+- **(6) Terreno con índice** (`ComiteTerreno3D.malla`): 4.307 vértices en vez de 25.056; las normales las sigue calculando SurfaceTool sobre los mismos triángulos y en el mismo orden.
+- **(8) Armar la escena 3D más rápido, sin repartirla en cuadros:** `UrbanoBase.elevacion_m` sin función anónima por llamada (mismas operaciones), `edificios_en` en una pasada, la elevación del terreno leída una vez por punto, y las calles que no tocan la ventana se saltan con su caja (`ComiteTerreno3D.cajas`, el mismo borde que `Rect2.has_point`). Armar baja de ~115 a ~80 ms. No se repartió en varios cuadros: el cuadro más largo al encender lo pone el primer dibujo de cada vista 3D nueva (~150 ms aquí), no el armado. Ese costo aparece con cada `ComiteMapa3D` nuevo; no son los shaders (el segundo y el tercero también lo pagan), ni el armado (rearmar en la misma vista no lo paga), ni el tamaño, el MSAA, la luz o la cámara. Queda sin aislar.
+
+**Aspecto:** capturas antes y después pixel a pixel con `--fixed-fps 60` (390×844, 1080×2338 y 1280×720 horizontal; Comité al abrir cuadro a cuadro, los tres mapas, 3D creciendo, girado, acercado y alejado, y reapertura): 0 píxeles distintos en las 31 de cada tamaño.
+
+**Cifras** (computador sin tarjeta gráfica, carga ajena de 1,6 a 3,8; antes → después, alternando, partida de 150 semanas con 3 propuestas):
+- Cuadro más largo al abrir el Comité por primera vez: 390×844, 380 → 277 ms (mediana de 3; 378-411 → 269-363); 1080×2338, 488 → 326 ms (mediana de 6; 456-597 → 290-462). Lo que queda es armar y ordenar el panel (arreglo 1) y un solo pintado de la capa base.
+- Encender el 3D: armar 118-146 → 100-107 ms; cuadro más largo sin cambio claro (390: 153-204 → 149-157; 1080: 174-212 → 170-219), por lo dicho arriba.
+- Girar el 3D, FPS medio: 390, 23-24 → 26-28 en la primera vuelta (+15 %); 1080×2338, igual (12-16), ahí manda llenar la pantalla. Zoom: igual dentro del ruido.
+- Memoria de video con el 3D encendido: 390, 98-120 → 66-79 MB; 1080×2338, 166-176 → 114-146 MB (dos texturas de capa base menos). Memoria del proceso, 35 a 50 MB menos.
+
+**Prueba:** `tests/test_comite_3d_rapido.gd` (elevación y edificios iguales a la versión de antes, terreno con índice e igual triángulo por triángulo, y dos mapas con la misma clave pintan una vez).
