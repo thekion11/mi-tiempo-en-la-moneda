@@ -2746,10 +2746,132 @@
             176
           ],
           "titulo": "Terna para la Corte de Apelaciones de {region}",
-          "texto": "La Corte Suprema te envió tres nombres para una vacante en la Corte de Apelaciones de {region}. No pasa por el Senado: firmas el decreto esta semana.",
+          "texto": "La Corte Suprema te envió tres nombres para una vacante en la Corte de Apelaciones de {region}. No pasa por el Senado: el decreto lo firmas tú.",
+          "nombres": [
+            "Teresa Aránguiz Pinto",
+            "Ricardo Millaleo Vera",
+            "Gloria Santibáñez Rojas",
+            "Osvaldo Quezada Lillo",
+            "Marcela Ibacache Núñez",
+            "Fernando Urrejola Bravo",
+            "Silvia Catrileo Paredes",
+            "Rodrigo Maturana Godoy",
+            "Beatriz Olavarría Cid",
+            "Jaime Troncoso Alarcón",
+            "Paulina Huerta Vidal",
+            "Eduardo Colipí Navarro",
+            "Alicia Fuentealba Morán",
+            "Héctor Painemal Soto",
+            "Isabel Larraguibel Castro",
+            "Mauricio Oñate Farías",
+            "Rosa Huenchumán Díaz",
+            "Claudio Valdebenito Ruiz",
+            "Leonor Astudillo Prieto",
+            "Gabriel Manríquez Opazo",
+            "Cecilia Nahuelpán Reyes",
+            "Tomás Echazarreta Vial",
+            "Mónica Sepúlveda Araos",
+            "Raúl Coñuecar Barría",
+            "Elisa Montecinos Lara",
+            "Sergio Apablaza Muñoz",
+            "Angélica Curihual Vera",
+            "Felipe Undurraga Silva",
+            "Norma Villagrán Cortés",
+            "Cristián Loyola Pizarro",
+            "Amelia Quintrel Roa",
+            "Ignacio Barrientos Peña",
+            "Ester Arancibia León",
+            "Julio Lefián Contreras",
+            "Raquel Bustamante Olea",
+            "Álvaro Pichulmán Rivas"
+          ],
+          "fallo_semanas": 12,
+          "fallos": [
+            {
+              "prob_bien": 0.7,
+              "bien": {
+                "titulo": "El fallo que nadie apuró",
+                "texto": "{nombre}, a quien nombraste por sus años de carrera, ordenó en {region} pagar una deuda antigua con doscientas familias. Tu gobierno no llamó a nadie.",
+                "efectos": [
+                  {
+                    "ind": "aprobacion",
+                    "delta": 1.2,
+                    "alcance": "regional"
+                  }
+                ]
+              },
+              "mal": {
+                "titulo": "Un fallo contra tu ministerio",
+                "texto": "{nombre}, a quien nombraste por sus años de carrera, le dio la razón a un hospital de {region} que demandó a tu gobierno. Hay que pagar, y rápido.",
+                "efectos": [
+                  {
+                    "ind": "fiscal",
+                    "delta": -0.4
+                  }
+                ]
+              }
+            },
+            {
+              "prob_bien": 0.6,
+              "bien": {
+                "titulo": "La Corte que conoce el camino",
+                "texto": "{nombre}, a quien nombraste porque conoce la región, destrabó en {region} un juicio de aguas que llevaba once años. Los regantes fueron a escuchar la lectura.",
+                "efectos": [
+                  {
+                    "ind": "aprobacion",
+                    "delta": 1.6,
+                    "alcance": "regional"
+                  }
+                ]
+              },
+              "mal": {
+                "titulo": "Demasiados conocidos",
+                "texto": "{nombre}, a quien nombraste porque conoce la región, tuvo que dejar un caso en {region}: la empresa demandada es de una familia amiga.",
+                "efectos": [
+                  {
+                    "ind": "aprobacion",
+                    "delta": -1.0,
+                    "alcance": "regional"
+                  }
+                ]
+              }
+            },
+            {
+              "prob_bien": 0.5,
+              "bien": {
+                "titulo": "Un juicio que terminó antes",
+                "texto": "{nombre}, a quien te recomendó tu ministro, ordenó las causas atrasadas de {region}. Tu coalición lo cuenta como mérito propio.",
+                "efectos": [
+                  {
+                    "ind": "cohesion",
+                    "delta": 0.8
+                  },
+                  {
+                    "ind": "capital",
+                    "delta": 0.5
+                  }
+                ]
+              },
+              "mal": {
+                "titulo": "El mensaje de recomendación",
+                "texto": "La prensa publicó el mensaje con que tu ministro te recomendó a {nombre} para la Corte de {region}. Lleva tres signos de exclamación.",
+                "efectos": [
+                  {
+                    "ind": "aprobacion",
+                    "delta": -0.6
+                  },
+                  {
+                    "ind": "aprobacion",
+                    "delta": -1.0,
+                    "alcance": "regional"
+                  }
+                ]
+              }
+            }
+          ],
           "opciones": [
             {
-              "texto": "Quien tiene más años en la judicatura",
+              "texto": "{nombre}: quien tiene más años en la judicatura",
               "efectos": [
                 {
                   "ind": "capital",
@@ -2758,7 +2880,7 @@
               ]
             },
             {
-              "texto": "Quien mejor conoce la región",
+              "texto": "{nombre}: quien mejor conoce la región",
               "efectos": [
                 {
                   "ind": "aprobacion",
@@ -2773,7 +2895,7 @@
               "regional": true
             },
             {
-              "texto": "Quien te recomendó tu ministro de Justicia",
+              "texto": "{nombre}: a quien te recomienda tu ministro de Justicia",
               "efectos": [
                 {
                   "ind": "cohesion",

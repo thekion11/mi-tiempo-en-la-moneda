@@ -4619,6 +4619,8 @@ msgstr "region"
 msgid "la cuota de género de tus candidaturas (ningún sexo sobre el 60 %)"
 msgstr "the gender quota for your candidacies (no sex above 60 %)"
 
+
+
 #: game/componentes/pendientes.gd:27
 msgid "%s de la ADP (queda %s)"
 msgstr "%s through the ADP (%s left)"
@@ -23932,6 +23934,27 @@ msgstr "tax cuts paid for by the companies"
 
 msgid "se acabó una rebaja de impuestos"
 msgstr "a tax cut ended"
+
+msgid "última semana"
+msgstr "last week"
+
+msgid "quedan %d semanas"
+msgstr "%d weeks left"
+
+msgid "Tus nombres en las Cortes"
+msgstr "Your appointees on the Courts"
+
+msgid "Su primer fallo importante llega en %s."
+msgstr "Their first major ruling comes in %s."
+
+msgid "Aprobación en %s"
+msgstr "Approval in %s"
+
+msgid "nombramiento directo de la ADP"
+msgstr "direct senior appointment"
+
+msgid "nombramientos directos de la ADP"
+msgstr "direct senior appointments"
 
 msgid "Se suspende"
 msgstr "Suspended"
