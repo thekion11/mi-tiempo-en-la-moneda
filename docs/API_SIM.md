@@ -1921,8 +1921,8 @@
 - `lealtad(cartera: String) -> float` — Puntos de lealtad que suman las respuestas a las consultas de esa cartera (acotados a ± lealtad_tope).
 - `golpe_delegacion(ministro_id: String) -> void` — §R7: un encargo delegado que fracasa daña la relación con ese ministro: baja la lealtad de su cartera (leyes.json › delegacion ›
 - `tope() -> float` — Cuánto puede subir o bajar la lealtad de una cartera (0 si la sección no existe).
-- `nuevo_ministro(cartera: String) -> void` — Cambió quien ocupa esa cartera: empieza sin historia contigo (ni decisiones ni lealtad). Si quien se fue estaba dolido, se recuerda
-- `relevo(antes: Array, ahora: Array) -> void` — Al nombrar otro gabinete: cada cartera que cambió de manos empieza de cero.
+- `nuevo_ministro(cartera: String, sale: String, entra: String) -> void` — Cambió quien ocupa esa cartera: empieza sin historia contigo (ni decisiones ni lealtad). La lealtad de quien se fue queda guardada con
+- `relevo(antes: Array, ahora: Array) -> void` — Al nombrar otro gabinete: cada cartera que cambió de manos empieza de cero (o como quedó con esa persona, si ya había estado).
 - `dolidos() -> int` — Ministros y exministros que terminaron mal contigo (lealtad de dolido_bajo o menos).
 - `sumar_lealtad(cartera: String, delta: float) -> void` — Mueve la lealtad de una cartera, dentro de ± lealtad_tope.
 - `recargo_delegacion(ministro_id: String) -> float` — §R7: probabilidad de fallo extra al delegar en un ministro resentido (lealtad negativa de su cartera × recargo_por_deslealtad).
@@ -2428,10 +2428,12 @@
 - `recurrente(clave: String) -> float` — Suma de bono.recurrente[clave] de las tecnologías completadas (§DU: fiscal_semanal, rendimiento_empresas). Siguen en otros gobiernos.
 - `amanecer() -> void` — Paso semanal en gobierno: suma el aporte recurrente a la caja, cobra el costo de cada programa, avanza (salvo retraso) y completa los que llegan a su plazo.
 - `para_presupuesto() -> Dictionary` — {ministerio: [{carta_id, titulo, tipo, tec}]}: las investigaciones en curso como proyectos que el presupuesto extra puede acelerar
-- `dias_impulso(id: String) -> float` — Días por semana que hoy adelanta el presupuesto extra, ya con el tope (para la interfaz). Sin caja para su costo semanal, ninguno.
+- `dias_impulso(id: String) -> float` — Días por semana que hoy adelanta el presupuesto extra, ya con el tope (para la interfaz).
 - `tope_impulso() -> float` — Lo más que el presupuesto extra adelanta una investigación en una semana, en días.
-- `con_caja(id: String) -> bool` — La caja alcanza para el costo semanal del programa; si no, esa semana está en pausa (como en amanecer).
-- `aviso_impulso(id: String) -> String` — Qué decir hoy de su avance con presupuesto extra: «gana» (días por semana), «sin_caja» (en pausa), «puede» (se le puede dar extra a
+- `dias_posibles() -> float` — Lo más que hoy podría adelantar una investigación por semana el mejor refuerzo que se le puede dar a su ministerio.
+- `con_caja(id: String) -> bool` — La caja de hoy alcanza para el costo semanal del programa; si al empezar la semana no alcanza, queda en pausa (como en amanecer).
+- `aviso_impulso(id: String) -> String` — Qué decir hoy de su avance con presupuesto extra: «gana» (días por semana), «sin_caja» (puede quedar en pausa), «puede» (se le puede dar extra a
+- `anotar_extra(id: String, dias: float) -> void` — (sin documentar)
 - `impulsar(id: String, dias: float) -> void` — Suma días de avance a un programa en curso (con tope semanal); los que completan una semana la suman, y puede terminarlo.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo tec.
 - `cartas_permanentes() -> Array` — Ids de las cartas permanentes (una por tecnología completada, en orden de completado).
@@ -3181,10 +3183,11 @@
 
 ## `SuspensionAcuerdos` (`sim/suspension_acuerdos.gd`)
 
-- `static cfg(ac: MotorAcuerdos) -> Dictionary` — Las cifras, en leyes.json › acuerdos › suspension.
+- `static cfg(ac: MotorAcuerdos) -> Dictionary` — Las cifras, en leyes.json › acuerdos › suspension; vacías (nada se suspende) en una partida empezada antes de esta regla.
+- `static activa(ac: MotorAcuerdos) -> bool` — ¿Hoy los acuerdos se pueden suspender? No en otra época ni en una partida de antes de la regla.
 - `static situacion(ac: MotorAcuerdos, id: String) -> Dictionary` — {} si está normal; si no {f, t, propia, resp}.
 - `static suspendido(ac: MotorAcuerdos, id: String) -> bool` — ¿Hoy no rige, porque lo suspendieron o porque lo dejaste?
-- `static caida(ac: MotorAcuerdos, id: String, extra: float = 0.0) -> float` — Cuántos puntos bajó la relación media con sus socios desde la de siempre (negativo si mejoró). `extra`: si además se moviera eso.
+- `static caida(ac: MotorAcuerdos, id: String, extra: float = 0.0, con: Array = []) -> float` — Cuántos puntos bajó la relación media con sus socios desde la de siempre (negativo si mejoró). `extra`: si además se moviera eso (con
 - `static regiones_de(ac: MotorAcuerdos, id: String) -> Dictionary` — {gana: regiones que venden a esos países, cede: regiones cuyos productores compiten con ellos}, según su perfil productivo.
 - `static golpe(ac: MotorAcuerdos, id: String) -> float` — Puntos de aprobación que pierde cada región que vende a esos países si el acuerdo se cae.
 - `static al_firmar(ac: MotorAcuerdos, id: String) -> void` — Un acuerdo nuevo entra en vigor: lo celebran las regiones que le venden y lo resienten las que compiten.

@@ -72,8 +72,10 @@ static func nombres(motor: MotorTurno, ids: Array) -> String:
 
 static func linea_regiones(motor: MotorTurno, id: String) -> String:
 	## Quiénes venden más con el acuerdo y quiénes compiten con esos países.
-	var rs := SuspensionAcuerdos.regiones_de(motor.mod.acuerdos, id)
 	var n: Array[String] = []
+	if not SuspensionAcuerdos.activa(motor.mod.acuerdos):
+		return ""
+	var rs := SuspensionAcuerdos.regiones_de(motor.mod.acuerdos, id)
 	if not (rs["gana"] as Array).is_empty():
 		n.append(Idioma.t("Ganan con él: %s.") % nombres(motor, rs["gana"]))
 	if not (rs["cede"] as Array).is_empty():
@@ -121,7 +123,8 @@ func _ayuda_antetitulo() -> String:
 
 func _marcas() -> Dictionary:
 	var socios: Array = motor.mod.acuerdos.acuerdo(_id)["socios"]
-	return {"quien": _en_frase(motor.mod.mundo.pais(String(socios[0]))) if socios.size() == 1 else Idioma.t("El grupo de países socios")}
+	var q := _en_frase(motor.mod.mundo.pais(String(socios[0]))) if socios.size() == 1 else Idioma.t("El grupo de países socios")
+	return {"quien": q.left(1).to_upper() + q.substr(1)}  # abre la frase: «The United States: …»
 
 
 func _escena() -> Control:
@@ -154,7 +157,7 @@ func _nota(p: Dictionary) -> String:
 		n.append(Idioma.t("Cuesta %s de capital.") % Tema.dec(float(p["capital"])))
 	n.append_array(_efectos(p))
 	if not bool(p["suspende"]):
-		n.append((Idioma.t("Con eso basta: el acuerdo vuelve a regir.") if bool(p["estaba"]) else Idioma.t("Con eso basta: el acuerdo sigue.")) if bool(p["vuelve"]) else Idioma.t("Ayuda, pero todavía no basta."))
+		n.append((Idioma.t("Con eso basta: el acuerdo vuelve a regir.") if bool(p["estaba"]) else Idioma.t("Con eso basta: el acuerdo sigue.")) if bool(p["vuelve"]) else (Idioma.t("Ayuda, pero todavía no basta.") if roundi(float(p["relacion"])) > 0 else Idioma.t("La relación está tan mal que esto todavía no la mueve.")))
 	if String(p["razon"]) != "":
 		n.append(Razones.texto({"razon": p["razon"], "semanas": p["semanas"]}))
 	return " ".join(n)
@@ -175,10 +178,20 @@ func _efectos(p: Dictionary) -> Array[String]:
 		if not cede.is_empty():
 			n.append(Idioma.t("Sube %s en %s.") % [Tema.dec(float(p["sube"])), nombres(motor, cede)])
 		if float(p["inversion_anual"]) >= 0.05:
-			n.append(Idioma.t("Cada año sin él, la inversión pierde cerca de %s.") % Tema.dec(float(p["inversion_anual"])))
+			n.append(Idioma.t("Cada año sin él, la inversión pierde cerca de %s, y algo el crecimiento y las exportaciones.") % Tema.dec(float(p["inversion_anual"])))
 		if bool(p["negociaba"]):
 			n.append(Idioma.t("El capítulo que negociabas se cae con él."))
+	if not (p["arrastra"] as Array).is_empty():
+		n.append(Idioma.t("También pone en tensión: %s.") % _nombres_acuerdos(p["arrastra"]))
+	if not (p["levanta"] as Array).is_empty():
+		n.append(Idioma.t("También vuelve a la normalidad: %s.") % _nombres_acuerdos(p["levanta"]))
 	return n
+
+
+func _nombres_acuerdos(ids: Array) -> String:
+	## «Acuerdo con Japón, Acuerdo con Canadá y 7 más».
+	var n: Array = ids.slice(0, REGIONES_A_LA_VISTA).map(func(x: String) -> String: return Idioma.t(String(motor.mod.acuerdos.acuerdo(x)["nombre"])))
+	return ", ".join(n) if ids.size() <= REGIONES_A_LA_VISTA else Idioma.t("%s y %d más") % [", ".join(n), ids.size() - REGIONES_A_LA_VISTA]
 
 
 func _dibujo(k: int) -> Callable:
@@ -191,7 +204,7 @@ func _fichas(p: Dictionary) -> Array:
 		f.append([Tema.cuantos(int(p["movimientos"]), "movimiento", "movimientos"), 0])
 	if float(p["capital"]) > 0.0:
 		f.append([Idioma.t("Capital −%s") % Tema.dec(float(p["capital"])), -1])
-	f.append([Idioma.t("Relación %s") % Tema.dec_signo(float(p["relacion"]), 0), 1 if float(p["relacion"]) > 0.0 else -1])
+	f.append([Idioma.t("Relación %s") % Tema.dec_signo(float(p["relacion"]), 0), signi(roundi(float(p["relacion"])))])
 	if float(p["aprobacion"]) != 0.0:
 		f.append([Idioma.t("Aprob. %s") % Tema.dec_signo(float(p["aprobacion"]), 1), 1 if float(p["aprobacion"]) > 0.0 else -1])
 	if bool(p["suspende"]):

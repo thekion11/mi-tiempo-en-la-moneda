@@ -389,7 +389,7 @@ func revisar_renuncia(actor_id: String, forzar: bool = false) -> Dictionary:
 	if mejor == "":
 		return {}
 	_m.estado.gabinete[_m.estado.gabinete.find(actual)] = mejor
-	_m.mod.consultas.nuevo_ministro(actor_id)  # el nuevo ministro empieza sin historia contigo
+	_m.mod.consultas.nuevo_ministro(actor_id, actual, mejor)  # el nuevo ministro empieza sin historia contigo
 	_m.estado.registrar_accion("renuncia", {"ministro": actual, "nuevo": mejor}, true)
 	return {"ministro": String(_m.catalogo_ministros[actual]["alias"]), "nuevo": String(_m.catalogo_ministros[mejor]["alias"])}
 

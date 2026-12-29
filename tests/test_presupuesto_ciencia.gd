@@ -72,7 +72,11 @@ func _acelera(datos: Dictionary) -> void:
 	var dias := mt.dias_impulso(TEC)
 	_check(dias > 0.0 and dias <= tope, "anuncia %.1f días por semana" % dias)
 	m.presupuesto.amanecer()
+	mt.amanecer()
 	_check(is_equal_approx(float(mt._est()["impulso"][TEC]), dias), "y avanza justo eso")
+	m.presupuesto._activos()["min_ciencia"]["hasta"] = m.estado.turno_actual + 1
+	_check(mt.dias_impulso(TEC) == 0.0, "la última semana ya no promete días")
+	m.presupuesto._activos()["min_ciencia"]["hasta"] = m.estado.turno_actual + 9
 	m.mod.consultas.sumar_lealtad("min_ciencia", -30.0)
 	var pocos := mt.dias_impulso(TEC)
 	m.mod.consultas.sumar_lealtad("min_ciencia", 60.0)
@@ -104,6 +108,7 @@ func _bordes(datos: Dictionary) -> void:
 	var slot := n.gabinete.slot_de(n.gabinete.titular("salud"))
 	_check(bool(n.presupuesto.asignar(slot, "medio")["ok"]), "extra a otro ministerio")
 	n.presupuesto.amanecer()
+	n.mod.tecnologias.amanecer()
 	_check(not (n.mod.tecnologias._est() as Dictionary).has("impulso"), "no acelera la investigación")
 
 
@@ -116,7 +121,7 @@ func _sin_caja(datos: Dictionary) -> void:
 	m.presupuesto.asignar("min_ciencia", "medio", ["tec:" + TEC])
 	_check(mt.aviso_impulso(TEC) == "gana", "gana días")
 	m.estado.indicadores["fiscal"] = float(mt.definicion(TEC)["costo_fiscal_semanal"]) / 2.0
-	_check(mt.dias_impulso(TEC) == 0.0 and mt.aviso_impulso(TEC) == "sin_caja", "sin caja no promete días")
+	_check(mt.aviso_impulso(TEC) == "sin_caja", "con la caja casi vacía lo advierte")
 	m.presupuesto.amanecer()
 	mt.amanecer()
 	_check(int(mt.activos()[TEC]) == 0 and not (mt._est() as Dictionary).has("impulso"), "sin caja no avanza ni con extra")
@@ -128,6 +133,9 @@ func _sin_caja(datos: Dictionary) -> void:
 	n.estado.gabinete.erase(n.gabinete.de_ministerio("min_ciencia"))
 	_check(n.mod.tecnologias.aviso_impulso(TEC) == "", "sin ministerio de Ciencia no lo aconseja")
 	var topes := ["pequeno", "medio", "grande"].map(func(x: String) -> float: return m.presupuesto.dias_investigacion_nivel("min_ciencia", x))
+	var pobre := _gob(datos)
+	pobre.estado.indicadores["fiscal"] = float(datos["leyes"]["presupuesto_ministerial"]["piso_fiscal"]) + float(datos["leyes"]["presupuesto_ministerial"]["niveles"]["pequeno"]["fiscal"])
+	_check(is_equal_approx(pobre.mod.tecnologias.dias_posibles(), pobre.presupuesto.dias_investigacion_nivel("min_ciencia", "pequeno")) or pobre.presupuesto.niveles_posibles("min_ciencia").is_empty(), "aconseja lo que alcanza a pagar")
 	_check(float(topes[0]) > 0.0 and float(topes[0]) < float(topes[1]) and float(topes[1]) <= float(topes[2]) and float(topes[2]) <= mt.tope_impulso(), "días por refuerzo antes de pagar (%s)" % str(topes))
 
 
@@ -146,7 +154,15 @@ func _varias(datos: Dictionary) -> void:
 	var d0 := mt.dias_impulso(ids[0])
 	var d1 := mt.dias_impulso(ids[1])
 	m.presupuesto.amanecer()
+	mt.amanecer()
 	_check(d0 > d1 and is_equal_approx(float(mt._est()["impulso"][ids[0]]), d0) and is_equal_approx(float(mt._est()["impulso"].get(ids[1], 0.0)), d1), "cada una lo suyo (%.1f y %.1f)" % [d0, d1])
+	for id in ids:
+		m.estado.extra["tec"]["impulso"].erase(id)
+	m.estado.indicadores["fiscal"] = float(mt.definicion(ids[0])["costo_fiscal_semanal"]) + float(mt.definicion(ids[1])["costo_fiscal_semanal"]) / 2.0
+	m.presupuesto.amanecer()
+	mt.amanecer()
+	_check((mt._est()["impulso"] as Dictionary).size() == 1, "si la caja alcanza para una sola, el extra acelera solo esa")
+	_fondos(m)
 	mt.cancelar(ids[0])
 	_check(is_equal_approx(mt.dias_impulso(ids[1]), d0), "sin la que marcaste, la otra pasa a tener prioridad")
 

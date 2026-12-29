@@ -55,7 +55,7 @@ static func aliado_de(m: MotorTurno, slot: String) -> String:
 static func prever(m: MotorTurno, accion: String, cual: Variant = null) -> Dictionary:
 	## Lo que de verdad cambiaría (solo lectura): {ministro, cartera, hoy, lealtad, aliado, partido}; {} si nadie lo ejecuta.
 	var c := cfg(m, accion)
-	var id := quien(m, accion, cual) if not c.is_empty() else ""
+	var id := quien(m, accion, cual) if not c.is_empty() and ReglasGuardado.rige(m.estado, ReglasGuardado.GABINETE) else ""
 	if id == "":
 		return {}
 	var slot := m.gabinete.slot_de(id)

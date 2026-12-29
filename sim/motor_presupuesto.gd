@@ -128,7 +128,9 @@ func _prioritarios(slot: String, a: Dictionary) -> Array:
 	## sector hasta el máximo.
 	var vivos: Array = _sector(slot).map(func(x: Dictionary) -> String: return String(x["carta_id"]))
 	var elegidas: Array = (a["prio"] as Array).filter(func(id: String) -> bool: return vivos.has(id))
-	return elegidas if not elegidas.is_empty() else vivos.slice(0, int(_cfg()["max_prioridades"]))
+	if not elegidas.is_empty() or not (a["prio"] as Array).is_empty() and not ReglasGuardado.rige((_ref.get_ref() as MotorTurno).estado, ReglasGuardado.GABINETE):
+		return elegidas
+	return vivos.slice(0, int(_cfg()["max_prioridades"]))
 
 
 func _efecto(nivel: String, f: float) -> Dictionary:
@@ -313,7 +315,7 @@ func amanecer() -> void:
 				var da: int = int(ef["dias_ley_prioridad"]) if prio.has(String(p["carta_id"])) else int(ef["dias_ley_propia"])
 				p["dia_etapa_fin"] = maxi(e.dia_actual, int(p["dia_etapa_fin"]) - da)
 		for x in _m.mod.tecnologias.para_presupuesto().get(String(slot), []):  # n.º 40: el extra a Ciencia acelera sus investigaciones
-			_m.mod.tecnologias.impulsar(String(x["tec"]), float(ef["dias_obra_prioridad"] if prio.has(String(x["carta_id"])) else ef["dias_obra_propia"]))
+			_m.mod.tecnologias.anotar_extra(String(x["tec"]), float(ef["dias_obra_prioridad"] if prio.has(String(x["carta_id"])) else ef["dias_obra_propia"]))
 		_m.fx.sumar_ind("riesgo_ejecucion", float(ef["riesgo_ejecucion"]), "presupuesto extra bien dirigido")
 		if _m.rng.randf() < (1.0 - f) * float(c["desvio"]["prob_base"]):
 			_incidente(String(slot), f)
@@ -326,6 +328,8 @@ func dias_investigacion(tec: String) -> float:
 		for x in inv[slot]:
 			if String(x["tec"]) == tec and _activos().has(slot):
 				var act: Dictionary = _activos()[slot]
+				if (_ref.get_ref() as MotorTurno).estado.turno_actual + 1 >= int(act["hasta"]):
+					return 0.0  # al empezar la próxima semana la temporada ya terminó
 				var ef := _efecto(String(act["nivel"]), fraccion_alineada(String(slot)))
 				return float(ef["dias_obra_prioridad"] if _prioritarios(String(slot), act).has(String(x["carta_id"])) else ef["dias_obra_propia"])
 	return 0.0

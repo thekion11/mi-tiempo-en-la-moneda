@@ -144,9 +144,9 @@ func _armar() -> void:
 			"gana":
 				txt = Idioma.t("Con el presupuesto extra de Ciencia gana %s días por semana.") % Tema.dec(mt.dias_impulso(tec), 1)
 			"sin_caja":
-				txt = Idioma.t("La caja no alcanza para su costo semanal: está en pausa hasta que se recupere.")
+				txt = Idioma.t("La caja está casi vacía: si al empezar la semana no alcanza para su costo, queda en pausa.")
 			"puede":
-				txt = Idioma.t("¿Más rápido? Dale presupuesto extra a Ciencia, en Hacienda: puede avanzar hasta un %d %% más por semana.") % roundi(100.0 * mt.tope_impulso() / motor.estado.dias_por_turno)
+				txt = Idioma.t("¿Más rápido? Dale presupuesto extra a Ciencia, en Hacienda: puede avanzar hasta un %d %% más por semana.") % roundi(100.0 * mt.dias_posibles() / motor.estado.dias_por_turno)
 		if txt != "":
 			var ayuda := Tema.etiqueta(txt, 12, Tema.bien() if aviso == "gana" else Tema.ORO)
 			ayuda.name = "ImpulsoTec"
