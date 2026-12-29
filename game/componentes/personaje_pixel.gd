@@ -8,7 +8,7 @@ extends Control
 ## (neutral, contento, molesto, preocupado) que salen de la línea de diálogo o del ánimo de la partida (Animo). Vive: se mece 1 px,
 ## parpadea cada 3 a 5 s y mueve la boca mientras `hablando` es true. Sin animaciones (Movimiento falso, ahorro de batería o
 ## Reducir movimiento) o con `animado` en false queda quieto; oculto no procesa (#228). `encuadre` recorta: «busto» (todo),
-## «medio» (cabeza y hombros, listas) o «cara» (solo la cabeza, botones redondos). Solo presentación.
+## «medio» (cabeza y hombros, listas), «cara» (solo la cabeza, botones redondos) o «torso» (la ropa). Solo presentación.
 
 const COLUMNAS := RostroPixel.COLUMNAS
 const FILAS := RostroPixel.FILAS
@@ -17,7 +17,7 @@ const ROLES: Array[String] = ["asistente", "jefe_gabinete", "hacienda", "vocera"
 const PEINADOS: Array[String] = ["corto", "raya", "atras", "copete", "rapado", "entradas", "coronilla", "calvo", "rizado", "despeinado",
 	"melena", "largo", "tomate", "cola", "ondulado", "pixie", "flequillo", "rizado_largo"]
 ## Recortes de la cuadrícula: x = columna, y = fila, tamaño en celdas.
-const ENCUADRES := {"busto": Rect2i(0, 0, 32, 36), "medio": Rect2i(3, 4, 26, 28), "cara": Rect2i(4, 2, 24, 24)}
+const ENCUADRES := {"busto": Rect2i(0, 0, 32, 36), "medio": Rect2i(3, 4, 26, 28), "cara": Rect2i(4, 2, 24, 24), "torso": Rect2i(4, 14, 24, 22)}
 const BOCA_CADA := 0.12  # segundos entre abrir y cerrar la boca al hablar
 const VAIVEN_HZ := 0.55  # ciclos por segundo del vaivén
 
@@ -36,7 +36,8 @@ var id: String = "":
 	set(v):
 		id = v
 		_cambio(true)
-## Pistas para un personaje fuera del catálogo: {"alias", "estilo", "retrato": {pelo, piel, lentes, barba, edad, canas}}.
+## Pistas para un personaje fuera del catálogo: {"alias", "estilo", "retrato": {pelo, piel, lentes, barba, edad, canas}} y, para quien
+## juega, "cara": lo que lleva puesto mientras la elige (sin ella, la guardada: CaraJugador).
 var pistas: Dictionary = {}:
 	set(v):
 		pistas = v
@@ -184,16 +185,24 @@ func _asegurar_rasgos() -> void:
 	if not _sucio_rasgos:
 		return
 	_sucio_rasgos = false
-	_clave = RostroRasgos.clave_de(id, nombre, rol)
+	var yo := id in ["jugador", "tv_jugador"]
+	_clave = "" if yo else RostroRasgos.clave_de(id, nombre, rol)  # quien juega puede llamarse como alguien del catálogo
 	if _clave != "":
 		_rasgos = RostroRasgos.de(_clave)
 	else:
 		var p := {"nombre": nombre, "rol": rol}
 		p.merge(pistas, true)
 		var semilla := id if id != "" else nombre
-		if id in ["jugador", "tv_jugador"]:  # el jugador: su cara sale de su nombre, igual en la ficha y en la televisión
-			semilla = "jugador|" + Animo.nombre_jugador()
+		if nombre.begins_with(CaraJugador.PREFIJO):
+			semilla = CaraJugador.semilla(nombre.trim_prefix(CaraJugador.PREFIJO))
+		if yo:  # el jugador: su cara sale de su nombre, igual en la ficha y en la televisión
+			semilla = CaraJugador.semilla(Animo.nombre_jugador())
+		if semilla.begins_with(CaraJugador.PREFIJO):
+			p["nombre"] = semilla.trim_prefix(CaraJugador.PREFIJO)  # el mismo en la ficha, la televisión («Tú») y la carrera
 		_rasgos = RostroRasgos.calcular(semilla, p, 0)
+		if semilla.begins_with(CaraJugador.PREFIJO):
+			var elegida: Dictionary = CaraJugador.de_la_partida() if yo else CaraJugador.de(semilla.trim_prefix(CaraJugador.PREFIJO))
+			_rasgos = CaraJugador.vestir(_rasgos, pistas.get("cara", elegida), (p.get("retrato", {}) as Dictionary).has("edad"))
 	if peinado >= 0:
 		_rasgos["pelo"] = PEINADOS[peinado % PEINADOS.size()]
 	_colores = RostroPixel.colores(_rasgos, _rol_efectivo())
