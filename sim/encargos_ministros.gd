@@ -115,5 +115,6 @@ func _aplicar(ministro_id: String) -> Dictionary:
 		for ef in enc["remate_efectos"]:
 			_m.fx.aplicar_efecto(ef, escala, "")
 		_m.fx.causa_en_curso = ""
+		_m.mod.vitrina.encargo(String(_m.catalogo_ministros[ministro_id].get("ministerio", "")), escala)  # entrada 4: Deporte, Ciencia y Culturas
 	e.registrar_accion("encargo", {"ministro": ministro_id, "titulo": enc["titulo"], "fallo": bool(d["fallo"])}, true)
 	return {"ok": true, "razon": "", "fallo": bool(d["fallo"]), "escandalo": bool(d["escandalo"]), "anulada": bool(d["anulada"]), "escala": escala, "titulo": enc["titulo"]}

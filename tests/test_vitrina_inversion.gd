@@ -3,10 +3,12 @@ extends SceneTree
 ## sin_inversion) salen como pantalla con decisión solo si su área está en «Se nota» o más el día que ocurren; si no, ocurren igual como
 ## aviso breve sin efecto, que no ocupa el cupo de eventos. Comprueba: el aviso y la pantalla según el nivel; y, en el primer gobierno de
 ## 12 semillas, que quien no invierte ve solo avisos y quien invierte (cada área sostenida en 62, como un jugador que juega sus cartas)
-## ve las cuatro pantallas. Mide además, para cada grupo, las agendas del elenco por mandato (el bot «humano» de test_elenco_ampliado
-## nunca llega a «Se nota», así que esa prueba no ve al grupo que invierte). Mínimo de 10 por mandato: en cada partida para quien no
-## invierte, como test_elenco_ampliado, y en promedio para quien invierte (dueño, 25-dic-2026: «Acéptalo»; sus cuatro decisiones con fecha
-## pueden dejar a una partida en 9).
+## ve las cuatro pantallas. Quien no invierte es el bot «humano» sin las cartas de las tres áreas y sin poner plata en sus eventos
+## (entrada 4, 29-dic-2026: antes ninguna carta sin ley movía el nivel, así que el «humano» de siempre nunca llegaba a «Se nota»; ahora
+## juega las de la vitrina y las de siempre marcadas, e invierte: se mide aparte, como «casual», sin exigirle pantallas ni avisos y con el
+## mínimo de agendas en promedio). Mide además, para cada grupo, las agendas del elenco por mandato. Mínimo de 10 por mandato: en cada
+## partida para quien no invierte, como test_elenco_ampliado, y en promedio para quien invierte (dueño, 25-dic-2026: «Acéptalo»; sus cuatro
+## decisiones con fecha pueden dejar a una partida en 9).
 
 const SEMILLAS := 12
 const DESDE := 900
@@ -53,6 +55,22 @@ func _sostener(m: MotorTurno) -> void:
 			vs["n"][a] = maxf(float(vs["n"][a]), NIVEL_INVIERTE)
 
 
+func _sin_plata(m: MotorTurno) -> void:
+	## En los eventos de las tres áreas el bot que no invierte elige la opción que no gasta caja (la que menos gasta).
+	for ev in m.ultimos_eventos:
+		var d: Dictionary = m.eventos._por_id.get(String(ev["id"]), {})
+		if not d.has("area") or not ev.has("opciones") or m.estado.decisiones.has(String(ev["id"])):
+			continue
+		var mejor := 0
+		var menor := INF
+		for i in range((ev["opciones"] as Array).size()):
+			var c := MotorVitrina._costo(ev["opciones"][i].get("efectos", []), 1.0)
+			if c < menor:
+				menor = c
+				mejor = i
+		m.eventos.decidir(String(ev["id"]), mejor)
+
+
 func _correr() -> void:
 	var datos := Datos.cargar_todo()
 	var txs: Dictionary = datos["leyes"]["vitrina"]["sin_inversion"]["textos"]
@@ -83,8 +101,9 @@ func _correr() -> void:
 		lista.clear()
 		_check(not m0.mod.vitrina.sin_inversion(evt, lista) and lista.is_empty(), "con la ciencia en «Se nota», el eclipse es la pantalla con decisión")
 		m0.cerrar()
-	# Dos grupos en el primer gobierno: sin invertir y sosteniendo las tres áreas.
-	for invierte in [false, true]:
+	# Tres grupos en el primer gobierno: sin invertir, sosteniendo las tres áreas y el «humano» con todas sus cartas.
+	for grupo: String in ["no invierte", "invierte", "casual"]:
+		var invierte: bool = grupo == "invierte"
 		var por_mandato: Array[int] = []
 		var pantallas := 0
 		var avisos := 0
@@ -110,14 +129,19 @@ func _correr() -> void:
 						avisos += 1
 				if invierte:
 					_sostener(m)
+				BotsSistemas.sin_areas = grupo == "no invierte"
+				if grupo == "no invierte":
+					_sin_plata(m)
 				Bots.jugar_turno(m, "humano", rng)
+				BotsSistemas.sin_areas = false
 				m.terminar_turno()
 			por_mandato.append(roundi(float(ag) * 208.0 / float(maxi(1, semanas))))
 			m.cerrar()
-		var grupo := "invierte" if invierte else "no invierte"
 		_check(gobiernos >= 8, "%s: al menos 8 partidas llegan al gobierno (%d)" % [grupo, gobiernos])
 		if invierte:
 			_check(avisos == 0 and pantallas >= 3 * gobiernos, "invierte: los hechos con fecha salen como pantalla (%d pantallas, %d avisos)" % [pantallas, avisos])
+		elif grupo == "casual":
+			print("  casual (el «humano» con todas sus cartas): %d pantallas y %d avisos de los hechos con fecha" % [pantallas, avisos])
 		else:
 			_check(pantallas == 0 and avisos >= 3 * gobiernos, "no invierte: los hechos con fecha llegan como aviso (%d pantallas, %d avisos)" % [pantallas, avisos])
 		var suma := 0
@@ -126,8 +150,8 @@ func _correr() -> void:
 		var minimo: int = por_mandato.min() if not por_mandato.is_empty() else 0
 		var promedio := float(suma) / float(maxi(1, por_mandato.size()))
 		print("  %s: %d gobiernos, agendas por mandato %s (promedio %.1f, mínimo %d)" % [grupo, gobiernos, str(por_mandato), promedio, minimo])
-		if invierte:
-			_check(promedio >= MINIMO_AGENDAS, "invierte: %.1f agendas por mandato en promedio (mínimo %d)" % [promedio, MINIMO_AGENDAS])
+		if invierte or grupo == "casual":
+			_check(promedio >= MINIMO_AGENDAS, "%s: %.1f agendas por mandato en promedio (mínimo %d)" % [grupo, promedio, MINIMO_AGENDAS])
 		else:
 			_check(minimo >= MINIMO_AGENDAS, "no invierte: una partida con %d agendas por mandato (mínimo %d en cada una)" % [minimo, MINIMO_AGENDAS])
 	print("test_vitrina_inversion: %s" % ("OK" if _fallos == 0 else "%d fallos" % _fallos))

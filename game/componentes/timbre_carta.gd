@@ -25,7 +25,7 @@ static func cartel(nombre: String) -> TimbreCarta:
 
 static func _crear(t: String, p_letrero: bool) -> TimbreCarta:
 	var s := TimbreCarta.new()
-	s.name = "Letrero" if p_letrero else "Timbre"
+	s.name = "Letrero" if p_letrero else "Timbre"  # i18n: no (id o nombre de nodo)
 	s.texto = t
 	s.letrero = p_letrero
 	s.custom_minimum_size = Vector2(0, 84)

@@ -12,7 +12,9 @@
    "lineas.apoyo.0": "The nursing staff in the southern hospitals will hear about this from the {sigla}. And they'll thank you for it.",
    "lineas.apoyo.1": "This is what the {sigla} joined the government to do. You can count on our votes.",
    "lineas.critica.0": "With respect: a speech doesn't shorten a single waiting list.",
-   "lineas.critica.1": "Primary care is still on bread and water, and the {sigla} has run out of patience."
+   "lineas.critica.1": "Primary care is still on bread and water, and the {sigla} has run out of patience.",
+   "voz.muletillas.0": "Let's talk, President.",
+   "voz.muletillas.1": "My people want to know."
   },
   "coalicion:convergencia_progresista": {
    "rol": "Leader of the {sigla}",
@@ -23,7 +25,9 @@
    "lineas.apoyo.0": "We tied it up in committee with the {sigla}'s votes. Not even the opposition noticed when it went through.",
    "lineas.apoyo.1": "This is how negotiating should feel: with a government that knows where it's going.",
    "lineas.critica.0": "I found out from the press. In my line of work that's called a lack of courtesy.",
-   "lineas.critica.1": "If you want the {sigla}'s votes, you have to call us first. It's that simple."
+   "lineas.critica.1": "If you want the {sigla}'s votes, you have to call us first. It's that simple.",
+   "voz.muletillas.0": "The party leadership decided it.",
+   "voz.muletillas.1": "With all due respect."
   },
   "coalicion:comunidad_solidaria": {
    "rol": "Leader of the {sigla}",
@@ -34,7 +38,9 @@
    "lineas.apoyo.0": "Finally, a measure that reaches past the end of the paved road.",
    "lineas.apoyo.1": "Rural schools exist too, and today it showed. Thank you, truly, from the whole {sigla}.",
    "lineas.critica.0": "From Santiago everything looks close. Try waiting for the rural bus on a rainy day.",
-   "lineas.critica.1": "My vote is firm, but it isn't blind. The {sigla} wants to see results in the countryside."
+   "lineas.critica.1": "My vote is firm, but it isn't blind. The {sigla} wants to see results in the countryside.",
+   "voz.muletillas.0": "Let's talk, President.",
+   "voz.muletillas.1": "My people want to know."
   },
   "coalicion:frente_obrero_popular": {
    "rol": "Leader of the {sigla}",
@@ -45,7 +51,9 @@
    "lineas.apoyo.0": "That's standing on the side of the people who load the containers. Well done.",
    "lineas.apoyo.1": "Today the {sigla} can look the dockworkers in the eye.",
    "lineas.critica.0": "Wages don't go up with announcements. They go up with signatures.",
-   "lineas.critica.1": "If this keeps up, the {sigla} goes back to the streets. You know that's not a threat, it's a habit."
+   "lineas.critica.1": "If this keeps up, the {sigla} goes back to the streets. You know that's not a threat, it's a habit.",
+   "voz.muletillas.0": "The rank and file are restless.",
+   "voz.muletillas.1": "Look, I'll put it plainly."
   },
   "coalicion:horizonte_comun": {
    "rol": "Leader of the {sigla}",
@@ -56,7 +64,9 @@
    "lineas.apoyo.0": "This will spread online on its own. And for once, in a good way.",
    "lineas.apoyo.1": "More power for the regions: what the {sigla} has been asking for years. Good.",
    "lineas.critica.0": "Lovely press conference. Pity the green agenda didn't make it onto a single slide.",
-   "lineas.critica.1": "The {sigla}'s youth wing is already asking why we're still in the pact."
+   "lineas.critica.1": "The {sigla}'s youth wing is already asking why we're still in the pact.",
+   "voz.muletillas.0": "The rank and file are restless.",
+   "voz.muletillas.1": "Look, I'll put it plainly."
   },
   "coalicion:sociedad_abierta": {
    "rol": "Leader of the {sigla}",
@@ -67,7 +77,9 @@
    "lineas.apoyo.0": "Clear rules and votes from both sides: that's how lasting reforms are made.",
    "lineas.apoyo.1": "The {sigla} signs this with no fine print. And that doesn't happen every day.",
    "lineas.critica.0": "Investors aren't scared of taxes. They're scared of not knowing what comes next.",
-   "lineas.critica.1": "If the government drifts to one extreme, the centre empties out. And the {sigla} lives there."
+   "lineas.critica.1": "If the government drifts to one extreme, the centre empties out. And the {sigla} lives there.",
+   "voz.muletillas.0": "The party's numbers say otherwise.",
+   "voz.muletillas.1": "Let's take it one step at a time."
   },
   "coalicion:liga_laica": {
    "rol": "Leader of the {sigla}",
@@ -78,7 +90,9 @@
    "lineas.apoyo.0": "Public schools are grateful that someone takes them seriously. So is the {sigla}.",
    "lineas.apoyo.1": "A secular state that keeps its word: the {sigla} asks for nothing more.",
    "lineas.critica.0": "A political reform nobody has read in full isn't a reform: it's a risk.",
-   "lineas.critica.1": "Let me remind you that the {sigla} joined the pact for education, not for posts."
+   "lineas.critica.1": "Let me remind you that the {sigla} joined the pact for education, not for posts.",
+   "voz.muletillas.0": "The party leadership decided it.",
+   "voz.muletillas.1": "With all due respect."
   },
   "coalicion:territorios_verdes": {
    "rol": "Leader of the {sigla}",
@@ -89,7 +103,9 @@
    "lineas.apoyo.0": "At last, a decision made by listening to the regions. That's how you look after a forest.",
    "lineas.apoyo.1": "The {sigla} will defend this at every town meeting in the south.",
    "lineas.critica.0": "Another permit signed far away from the basin. In the {sigla} that hurts.",
-   "lineas.critica.1": "Water doesn't wait for the negotiations in Congress to finish, and neither does the {sigla}."
+   "lineas.critica.1": "Water doesn't wait for the negotiations in Congress to finish, and neither does the {sigla}.",
+   "voz.muletillas.0": "Let's talk, President.",
+   "voz.muletillas.1": "My people want to know."
   },
   "coalicion:compromiso_civico": {
    "rol": "Leader of the {sigla}",
@@ -100,7 +116,9 @@
    "lineas.apoyo.0": "It adds up. The {sigla} supports it.",
    "lineas.apoyo.1": "Orderly and with a funding source. That's how I like it.",
    "lineas.critica.0": "This budget line has nowhere to come from. I'm sending it back with questions.",
-   "lineas.critica.1": "Promising without funding is putting the next government in debt. The {sigla} won't sign that."
+   "lineas.critica.1": "Promising without funding is putting the next government in debt. The {sigla} won't sign that.",
+   "voz.muletillas.0": "The party leadership decided it.",
+   "voz.muletillas.1": "With all due respect."
   },
   "coalicion:gremio_solidario": {
    "rol": "Leader of the {sigla}",
@@ -111,7 +129,9 @@
    "lineas.apoyo.0": "That helps real small businesses, not the ones on the posters. Good.",
    "lineas.apoyo.1": "Today the {sigla} can go back to the neighbourhoods with its head held high.",
    "lineas.critica.0": "One more tax and we pull the shutters down. It's not me or the {sigla} saying it, it's the shopkeepers.",
-   "lineas.critica.1": "I distrust announcements that come without a date. And this one has none."
+   "lineas.critica.1": "I distrust announcements that come without a date. And this one has none.",
+   "voz.muletillas.0": "Let's talk, President.",
+   "voz.muletillas.1": "My people want to know."
   },
   "coalicion:vanguardia_civica": {
    "rol": "Leader of the {sigla}",
@@ -122,7 +142,9 @@
    "lineas.apoyo.0": "Clean energy that creates jobs: the {sigla} signs this and shares it.",
    "lineas.apoyo.1": "Clear metrics and visible results: the {sigla}'s standard. That's how you govern this century.",
    "lineas.critica.0": "Lots of vision, little execution. In my field that's called burning cash.",
-   "lineas.critica.1": "If we can't measure it, we can't defend it. And the {sigla} doesn't defend things blind."
+   "lineas.critica.1": "If we can't measure it, we can't defend it. And the {sigla} doesn't defend things blind.",
+   "voz.muletillas.0": "The party's numbers say otherwise.",
+   "voz.muletillas.1": "Let's take it one step at a time."
   },
   "coalicion:frente_tradicion": {
    "rol": "Leader of the {sigla}",
@@ -133,7 +155,9 @@
    "lineas.apoyo.0": "Firmness and prudence. The {sigla} backs this decision without reservation.",
    "lineas.apoyo.1": "This is governing with authority. You can count on the {sigla}.",
    "lineas.critica.0": "Spending keeps growing faster than revenue. That isn't sustainable.",
-   "lineas.critica.1": "Without security there's nothing else to discuss. The {sigla} demands a clear answer."
+   "lineas.critica.1": "Without security there's nothing else to discuss. The {sigla} demands a clear answer.",
+   "voz.muletillas.0": "The party leadership decided it.",
+   "voz.muletillas.1": "With all due respect."
   },
   "coalicion:liga_libertad": {
    "rol": "Leader of the {sigla}",
@@ -144,7 +168,9 @@
    "lineas.apoyo.0": "Even the {sigla}'s calculator is satisfied. And that's saying something.",
    "lineas.apoyo.1": "Growth with sound finances: the {sigla} applauds, and we don't applaud often.",
    "lineas.critica.0": "Every free programme ends up paid for by someone. I'll tell you who in advance: the taxpayer.",
-   "lineas.critica.1": "The {sigla} won't vote for spending that nobody managed to cost."
+   "lineas.critica.1": "The {sigla} won't vote for spending that nobody managed to cost.",
+   "voz.muletillas.0": "The party's numbers say otherwise.",
+   "voz.muletillas.1": "Let's take it one step at a time."
   },
   "coalicion:plataforma_voz": {
    "rol": "Leader of the {sigla}",
@@ -155,7 +181,9 @@
    "lineas.apoyo.0": "In the neighbourhoods this will be noticed. And people will talk about it at the market.",
    "lineas.apoyo.1": "For once the assembly, the {sigla} and La Moneda thought the same thing. That deserves celebrating.",
    "lineas.critica.0": "At the clinic an appointment still takes three months. That's what people ask me about.",
-   "lineas.critica.1": "The assemblies didn't sign a blank cheque. Neither did the {sigla}."
+   "lineas.critica.1": "The assemblies didn't sign a blank cheque. Neither did the {sigla}.",
+   "voz.muletillas.0": "The rank and file are restless.",
+   "voz.muletillas.1": "Look, I'll put it plainly."
   },
   "coalicion:concilio_familia": {
    "rol": "Leader of the {sigla}",
@@ -166,7 +194,9 @@
    "lineas.apoyo.0": "Families caring for someone at home will feel this support. Thank you.",
    "lineas.apoyo.1": "This helps people raise children with a little more calm. The {sigla} supports it.",
    "lineas.critica.0": "We talk a lot about families and do little for them. Let's fix that.",
-   "lineas.critica.1": "Without moderation the pact gets strained. The {sigla} asks for a calmer tone and more help."
+   "lineas.critica.1": "Without moderation the pact gets strained. The {sigla} asks for a calmer tone and more help.",
+   "voz.muletillas.0": "The party leadership decided it.",
+   "voz.muletillas.1": "With all due respect."
   },
   "partido:valdes": {
    "rol": "Figure from your party (former mayor, veteran party member)",
@@ -177,7 +207,9 @@
    "lineas.apoyo.0": "Well done. The grassroots will notice.",
    "lineas.apoyo.1": "This is what we promised in the campaign.",
    "lineas.critica.0": "The grassroots are asking why nobody consulted them.",
-   "lineas.critica.1": "With all due affection: we won't be able to defend this back home."
+   "lineas.critica.1": "With all due affection: we won't be able to defend this back home.",
+   "voz.muletillas.0": "Let's talk, President.",
+   "voz.muletillas.1": "My people want to know."
   },
   "partido:leiva": {
    "rol": "Figure from your party (former deputy)",
@@ -188,7 +220,9 @@
    "lineas.apoyo.0": "Well done. The grassroots will notice.",
    "lineas.apoyo.1": "This is what we promised in the campaign.",
    "lineas.critica.0": "The grassroots are asking why nobody consulted them.",
-   "lineas.critica.1": "With all due affection: we won't be able to defend this back home."
+   "lineas.critica.1": "With all due affection: we won't be able to defend this back home.",
+   "voz.muletillas.0": "The party leadership decided it.",
+   "voz.muletillas.1": "With all due respect."
   },
   "partido:carrasco": {
    "rol": "Figure from your party (neighbourhood leader)",
@@ -199,7 +233,9 @@
    "lineas.apoyo.0": "Well done. The grassroots will notice.",
    "lineas.apoyo.1": "This is what we promised in the campaign.",
    "lineas.critica.0": "The grassroots are asking why nobody consulted them.",
-   "lineas.critica.1": "With all due affection: we won't be able to defend this back home."
+   "lineas.critica.1": "With all due affection: we won't be able to defend this back home.",
+   "voz.muletillas.0": "The rank and file are restless.",
+   "voz.muletillas.1": "Look, I'll put it plainly."
   },
   "partido:munoz": {
    "rol": "Figure from your party (councillor)",
@@ -210,7 +246,9 @@
    "lineas.apoyo.0": "Well done. The grassroots will notice.",
    "lineas.apoyo.1": "This is what we promised in the campaign.",
    "lineas.critica.0": "The grassroots are asking why nobody consulted them.",
-   "lineas.critica.1": "With all due affection: we won't be able to defend this back home."
+   "lineas.critica.1": "With all due affection: we won't be able to defend this back home.",
+   "voz.muletillas.0": "The rank and file are restless.",
+   "voz.muletillas.1": "Look, I'll put it plainly."
   },
   "partido:inostroza": {
    "rol": "Figure from your party (chartered accountant)",
@@ -221,7 +259,9 @@
    "lineas.apoyo.0": "Well done. The grassroots will notice.",
    "lineas.apoyo.1": "This is what we promised in the campaign.",
    "lineas.critica.0": "The grassroots are asking why nobody consulted them.",
-   "lineas.critica.1": "With all due affection: we won't be able to defend this back home."
+   "lineas.critica.1": "With all due affection: we won't be able to defend this back home.",
+   "voz.muletillas.0": "The party's numbers say otherwise.",
+   "voz.muletillas.1": "Let's take it one step at a time."
   },
   "partido:aravena": {
    "rol": "Figure from your party (former radio host)",
@@ -232,7 +272,9 @@
    "lineas.apoyo.0": "Well done. The grassroots will notice.",
    "lineas.apoyo.1": "This is what we promised in the campaign.",
    "lineas.critica.0": "The grassroots are asking why nobody consulted them.",
-   "lineas.critica.1": "With all due affection: we won't be able to defend this back home."
+   "lineas.critica.1": "With all due affection: we won't be able to defend this back home.",
+   "voz.muletillas.0": "The rank and file are restless.",
+   "voz.muletillas.1": "Look, I'll put it plainly."
   },
   "partido:quiroz": {
    "rol": "Figure from your party (student leader)",
@@ -243,7 +285,9 @@
    "lineas.apoyo.0": "Well done. The grassroots will notice.",
    "lineas.apoyo.1": "This is what we promised in the campaign.",
    "lineas.critica.0": "The grassroots are asking why nobody consulted them.",
-   "lineas.critica.1": "With all due affection: we won't be able to defend this back home."
+   "lineas.critica.1": "With all due affection: we won't be able to defend this back home.",
+   "voz.muletillas.0": "The rank and file are restless.",
+   "voz.muletillas.1": "Look, I'll put it plainly."
   },
   "entorno:mentor": {
    "rol": "Your mentor, a former senator",
@@ -254,7 +298,9 @@
    "lineas.apoyo.0": "This is what I expected from you.",
    "lineas.apoyo.1": "Well played. I'll give you credit in public.",
    "lineas.critica.0": "You've changed, and not for the better.",
-   "lineas.critica.1": "People are asking me about you and I don't know what to say."
+   "lineas.critica.1": "People are asking me about you and I don't know what to say.",
+   "voz.muletillas.0": "The party leadership decided it.",
+   "voz.muletillas.1": "With all due respect."
   },
   "entorno:rival": {
    "rol": "Your rival, a deputy",
@@ -265,7 +311,9 @@
    "lineas.apoyo.0": "This is what I expected from you.",
    "lineas.apoyo.1": "Well played. I'll give you credit in public.",
    "lineas.critica.0": "You've changed, and not for the better.",
-   "lineas.critica.1": "People are asking me about you and I don't know what to say."
+   "lineas.critica.1": "People are asking me about you and I don't know what to say.",
+   "voz.muletillas.0": "The rank and file are restless.",
+   "voz.muletillas.1": "Look, I'll put it plainly."
   },
   "entorno:empresario": {
    "rol": "Businessman friend",
@@ -276,7 +324,9 @@
    "lineas.apoyo.0": "This is what I expected from you.",
    "lineas.apoyo.1": "Well played. I'll give you credit in public.",
    "lineas.critica.0": "You've changed, and not for the better.",
-   "lineas.critica.1": "People are asking me about you and I don't know what to say."
+   "lineas.critica.1": "People are asking me about you and I don't know what to say.",
+   "voz.muletillas.0": "Let's talk, President.",
+   "voz.muletillas.1": "My people want to know."
   },
   "entorno:bancada": {
    "rol": "Former caucus colleague",
@@ -287,7 +337,9 @@
    "lineas.apoyo.0": "This is what I expected from you.",
    "lineas.apoyo.1": "Well played. I'll give you credit in public.",
    "lineas.critica.0": "You've changed, and not for the better.",
-   "lineas.critica.1": "People are asking me about you and I don't know what to say."
+   "lineas.critica.1": "People are asking me about you and I don't know what to say.",
+   "voz.muletillas.0": "Let's talk, President.",
+   "voz.muletillas.1": "My people want to know."
   },
   "entorno:periodista": {
    "rol": "Star journalist",
@@ -298,7 +350,9 @@
    "lineas.apoyo.0": "This is what I expected from you.",
    "lineas.apoyo.1": "Well played. I'll give you credit in public.",
    "lineas.critica.0": "You've changed, and not for the better.",
-   "lineas.critica.1": "People are asking me about you and I don't know what to say."
+   "lineas.critica.1": "People are asking me about you and I don't know what to say.",
+   "voz.muletillas.0": "The rank and file are restless.",
+   "voz.muletillas.1": "Look, I'll put it plainly."
   },
   "campana:rival": {
    "rol": "Presidential candidate of the rival bloc",
@@ -309,7 +363,9 @@
    "lineas.apoyo.0": "On this we agree. Don't get used to it.",
    "lineas.apoyo.1": "I'll grant you the point. One.",
    "lineas.critica.0": "Unfunded promises: that's your programme.",
-   "lineas.critica.1": "You talk about the future, but you don't know what it costs."
+   "lineas.critica.1": "You talk about the future, but you don't know what it costs.",
+   "voz.muletillas.0": "Chileans deserve more.",
+   "voz.muletillas.1": "I do have a plan."
   },
   "elenco:asistente": {
    "rol": "Presidential scheduling assistant",
@@ -320,7 +376,9 @@
    "lineas.apoyo.0": "It went well, President. We'll make sure people hear about it.",
    "lineas.apoyo.1": "Good call. The team is happy.",
    "lineas.critica.0": "I warned you this could happen.",
-   "lineas.critica.1": "We have a problem and I want you to hear it from me."
+   "lineas.critica.1": "We have a problem and I want you to hear it from me.",
+   "voz.muletillas.0": "The rank and file are restless.",
+   "voz.muletillas.1": "Look, I'll put it plainly."
   },
   "elenco:jefe_gabinete": {
    "rol": "Chief of Staff",
@@ -331,7 +389,9 @@
    "lineas.apoyo.0": "It went well, President. We'll make sure people hear about it.",
    "lineas.apoyo.1": "Good call. The team is happy.",
    "lineas.critica.0": "I warned you this could happen.",
-   "lineas.critica.1": "We have a problem and I want you to hear it from me."
+   "lineas.critica.1": "We have a problem and I want you to hear it from me.",
+   "voz.muletillas.0": "The party's numbers say otherwise.",
+   "voz.muletillas.1": "Let's take it one step at a time."
   },
   "elenco:hacienda": {
    "rol": "Minister of Finance",
@@ -342,7 +402,9 @@
    "lineas.apoyo.0": "It went well, President. We'll make sure people hear about it.",
    "lineas.apoyo.1": "Good call. The team is happy.",
    "lineas.critica.0": "I warned you this could happen.",
-   "lineas.critica.1": "We have a problem and I want you to hear it from me."
+   "lineas.critica.1": "We have a problem and I want you to hear it from me.",
+   "voz.muletillas.0": "The party's numbers say otherwise.",
+   "voz.muletillas.1": "Let's take it one step at a time."
   },
   "elenco:vocera": {
    "rol": "Government Spokesperson",
@@ -353,7 +415,9 @@
    "lineas.apoyo.0": "It went well, President. We'll make sure people hear about it.",
    "lineas.apoyo.1": "Good call. The team is happy.",
    "lineas.critica.0": "I warned you this could happen.",
-   "lineas.critica.1": "We have a problem and I want you to hear it from me."
+   "lineas.critica.1": "We have a problem and I want you to hear it from me.",
+   "voz.muletillas.0": "The rank and file are restless.",
+   "voz.muletillas.1": "Look, I'll put it plainly."
   },
   "elenco:redes": {
    "rol": "Social media manager",
@@ -364,7 +428,9 @@
    "lineas.apoyo.0": "It went well, President. We'll make sure people hear about it.",
    "lineas.apoyo.1": "Good call. The team is happy.",
    "lineas.critica.0": "I warned you this could happen.",
-   "lineas.critica.1": "We have a problem and I want you to hear it from me."
+   "lineas.critica.1": "We have a problem and I want you to hear it from me.",
+   "voz.muletillas.0": "The rank and file are restless.",
+   "voz.muletillas.1": "Look, I'll put it plainly."
   },
   "elenco:empresas": {
    "rol": "Chair of the State Enterprise System",
@@ -375,7 +441,9 @@
    "lineas.apoyo.0": "It went well, President. We'll make sure people hear about it.",
    "lineas.apoyo.1": "Good call. The team is happy.",
    "lineas.critica.0": "I warned you this could happen.",
-   "lineas.critica.1": "We have a problem and I want you to hear it from me."
+   "lineas.critica.1": "We have a problem and I want you to hear it from me.",
+   "voz.muletillas.0": "The party's numbers say otherwise.",
+   "voz.muletillas.1": "Let's take it one step at a time."
   },
   "elenco:congreso": {
    "rol": "Caucus leader and legislative liaison",
@@ -386,7 +454,9 @@
    "lineas.apoyo.0": "It went well, President. We'll make sure people hear about it.",
    "lineas.apoyo.1": "Good call. The team is happy.",
    "lineas.critica.0": "I warned you this could happen.",
-   "lineas.critica.1": "We have a problem and I want you to hear it from me."
+   "lineas.critica.1": "We have a problem and I want you to hear it from me.",
+   "voz.muletillas.0": "Let's talk, President.",
+   "voz.muletillas.1": "My people want to know."
   },
   "elenco:mundo": {
    "rol": "Foreign Minister",
@@ -397,7 +467,9 @@
    "lineas.apoyo.0": "It went well, President. We'll make sure people hear about it.",
    "lineas.apoyo.1": "Good call. The team is happy.",
    "lineas.critica.0": "I warned you this could happen.",
-   "lineas.critica.1": "We have a problem and I want you to hear it from me."
+   "lineas.critica.1": "We have a problem and I want you to hear it from me.",
+   "voz.muletillas.0": "The party leadership decided it.",
+   "voz.muletillas.1": "With all due respect."
   },
   "elenco:oposicion": {
    "rol": "Leader of the opposition",
@@ -408,7 +480,9 @@
    "lineas.apoyo.0": "It went well, President. We'll make sure people hear about it.",
    "lineas.apoyo.1": "Good call. The team is happy.",
    "lineas.critica.0": "I warned you this could happen.",
-   "lineas.critica.1": "We have a problem and I want you to hear it from me."
+   "lineas.critica.1": "We have a problem and I want you to hear it from me.",
+   "voz.muletillas.0": "The party leadership decided it.",
+   "voz.muletillas.1": "With all due respect."
   },
   "partido:fuentes": {
    "rol": "Figure from your party (advertising executive)",
@@ -419,7 +493,9 @@
    "lineas.apoyo.0": "Well done. The grassroots will notice.",
    "lineas.apoyo.1": "This is what we promised in the campaign.",
    "lineas.critica.0": "The grassroots are asking why nobody consulted them.",
-   "lineas.critica.1": "With all due affection: we won't be able to defend this back home."
+   "lineas.critica.1": "With all due affection: we won't be able to defend this back home.",
+   "voz.muletillas.0": "The rank and file are restless.",
+   "voz.muletillas.1": "Look, I'll put it plainly."
   },
   "partido:sepulveda": {
    "rol": "Figure from your party (civil engineer, former municipal campaign manager)",
@@ -430,7 +506,9 @@
    "lineas.apoyo.0": "Well done. The grassroots will notice.",
    "lineas.apoyo.1": "This is what we promised in the campaign.",
    "lineas.critica.0": "The grassroots are asking why nobody consulted them.",
-   "lineas.critica.1": "With all due affection: we won't be able to defend this back home."
+   "lineas.critica.1": "With all due affection: we won't be able to defend this back home.",
+   "voz.muletillas.0": "The rank and file are restless.",
+   "voz.muletillas.1": "Look, I'll put it plainly."
   },
   "partido:huenchullan": {
    "rol": "Figure from your party (head of a farming cooperative)",
@@ -441,7 +519,9 @@
    "lineas.apoyo.0": "Well done. The grassroots will notice.",
    "lineas.apoyo.1": "This is what we promised in the campaign.",
    "lineas.critica.0": "The grassroots are asking why nobody consulted them.",
-   "lineas.critica.1": "With all due affection: we won't be able to defend this back home."
+   "lineas.critica.1": "With all due affection: we won't be able to defend this back home.",
+   "voz.muletillas.0": "The rank and file are restless.",
+   "voz.muletillas.1": "Look, I'll put it plainly."
   },
   "partido:cardenas": {
    "rol": "Figure from your party (former regional coordinator of an NGO)",
@@ -452,7 +532,9 @@
    "lineas.apoyo.0": "Well done. The grassroots will notice.",
    "lineas.apoyo.1": "This is what we promised in the campaign.",
    "lineas.critica.0": "The grassroots are asking why nobody consulted them.",
-   "lineas.critica.1": "With all due affection: we won't be able to defend this back home."
+   "lineas.critica.1": "With all due affection: we won't be able to defend this back home.",
+   "voz.muletillas.0": "The rank and file are restless.",
+   "voz.muletillas.1": "Look, I'll put it plainly."
   },
   "partido:bustos": {
    "rol": "Figure from your party (business engineer, former finance manager)",
@@ -463,7 +545,9 @@
    "lineas.apoyo.0": "Well done. The grassroots will notice.",
    "lineas.apoyo.1": "This is what we promised in the campaign.",
    "lineas.critica.0": "The grassroots are asking why nobody consulted them.",
-   "lineas.critica.1": "With all due affection: we won't be able to defend this back home."
+   "lineas.critica.1": "With all due affection: we won't be able to defend this back home.",
+   "voz.muletillas.0": "The rank and file are restless.",
+   "voz.muletillas.1": "Look, I'll put it plainly."
   },
   "gremio:camioneros": {
    "rol": "Spokesman for the southern truck owners",
