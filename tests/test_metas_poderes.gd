@@ -1,7 +1,8 @@
 extends SceneTree
 ## Week items 19 and 20 (29-dec-2026).
 ## 19: every goal in the internal-moves panel says how many cards it really unlocks (the cards whose availability names it, the same
-## source buscar_meta grants from), and a goal that unlocks none says so instead of claiming cards; also in English.
+## source buscar_meta grants from), how many of those enter the deck right now when some open only in later years, and a goal that
+## unlocks none says so instead of claiming cards; also in English.
 ## 20: when a character power becomes ready, the day screen shows a notice once per readiness (not again while it stays ready, again after
 ## it is used and recharged); it waits while something covers the day; tapping it opens the powers, usable with 44 px targets at 390 and
 ## 1280 px; with «Reducir movimiento» the view has no staggered entrance. UI only: the game state is untouched by the notice.
@@ -75,17 +76,24 @@ func _metas(datos: Dictionary) -> void:
 	_check(rot.size() == disp.size(), "cada meta disponible tiene su rótulo de cartas (%d de %d)" % [rot.size(), disp.size()])
 	var vio_cero := false
 	var vio_mas := false
+	var vio_parcial := false
 	for i in range(mini(rot.size(), disp.size())):
 		var n := _esperadas(m, String(disp[i]["id"]))
 		var t := String((rot[i] as Label).text)
 		_check(int(rot[i].get_meta("cartas_meta")) == n, "«%s» muestra %d cartas y da %d" % [disp[i]["id"], int(rot[i].get_meta("cartas_meta")), n])
-		if n > 0:
+		var ya := int(rot[i].get_meta("cartas_meta_ya"))
+		_check(ya == m.movimientos.cartas_de_meta_ya(String(disp[i]["id"])).size() and ya <= n, "«%s»: %d ya disponibles de %d" % [disp[i]["id"], ya, n])
+		if n > 0 and ya < n:
+			vio_parcial = true
+			_check(t.ends_with(" · desbloquea %s (%s; el resto, en años siguientes)" % [Tema.cuantos(n, "carta", "cartas"), Tema.cuantos(ya, "ya disponible", "ya disponibles")]), "«%s» (parcial): «%s»" % [disp[i]["id"], t])
+		elif n > 0:
 			vio_mas = true
 			_check(t.ends_with(" · desbloquea " + Tema.cuantos(n, "carta", "cartas")), "«%s»: «%s»" % [disp[i]["id"], t])
 		else:
 			vio_cero = true
 			_check(t.ends_with(" · no desbloquea cartas") and not t.contains(" · desbloquea "), "«%s» no da cartas y dice: «%s»" % [disp[i]["id"], t])
 	_check(vio_cero and vio_mas, "entre las disponibles hay metas con y sin cartas")
+	print("metas con cartas que se abren en años siguientes: %s" % ("sí" if vio_parcial else "no en este año"))
 	var todos := panel.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
 	_check(not todos.any(func(t: String) -> bool: return t.contains("Cumplirlas desbloquea cartas")), "el panel ya no dice que todas desbloquean cartas")
 	panel.queue_free()
@@ -98,10 +106,12 @@ func _metas(datos: Dictionary) -> void:
 	m.estado.internos_actual = 9
 	m.estado.indicadores["capital"] = 90.0
 	var previstas := m.movimientos.cartas_de_meta(elegida)
+	var previstas_ya := m.movimientos.cartas_de_meta_ya(elegida)
 	var r := m.buscar_meta(elegida)
 	_check(bool(r["ok"]), "se cumple «%s» (%s)" % [elegida, r])
 	var dadas: Array = r.get("desbloqueadas", [])
 	_check(dadas.all(func(c: String) -> bool: return previstas.has(c)), "lo que entrega está contado (%s ⊆ %s)" % [dadas, previstas])
+	_check(dadas.size() == previstas_ya.size() and dadas.all(func(c: String) -> bool: return previstas_ya.has(c)), "«ya disponibles» es justo lo que entra al mazo (%s = %s)" % [dadas, previstas_ya])
 	var anio := m.gabinete.anio_gobierno()
 	for c in previstas:
 		var d: Dictionary = m._cartas_por_id[c]["disponibilidad"]
@@ -114,7 +124,9 @@ func _metas(datos: Dictionary) -> void:
 	root.add_child(pe)
 	await _cuadros(1)
 	for l: Label in _rotulos(pe):
-		_check(not l.text.contains("desbloquea") and l.text.contains("unlocks"), "en inglés: «%s»" % l.text)
+		_check(not l.text.contains("desbloquea") and not l.text.contains("disponible") and not l.text.contains("años") and l.text.contains("unlocks"), "en inglés: «%s»" % l.text)
+		if int(l.get_meta("cartas_meta_ya")) < int(l.get_meta("cartas_meta")):
+			_check(l.text.contains("available now; the rest in later years)"), "en inglés, parcial: «%s»" % l.text)
 	_check(pe.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text.contains("Some unlock cards")), "la cabecera de metas está en inglés")
 	pe.queue_free()
 	Idioma.aplicar("es")

@@ -8968,6 +8968,18 @@ msgstr " · unlocks %s"
 msgid " · no desbloquea cartas"
 msgstr " · unlocks no cards"
 
+#: game/pantallas/panel_internos.gd:44
+msgid " (%s; el resto, en años siguientes)"
+msgstr " (%s; the rest in later years)"
+
+#: game/pantallas/panel_internos.gd:44
+msgid "ya disponible"
+msgstr "available now"
+
+#: game/pantallas/panel_internos.gd:44
+msgid "ya disponibles"
+msgstr "available now"
+
 #: game/pantallas/panel_internos.gd:41
 msgid "Costo %d mov. interno%s%s"
 msgstr "Cost %d internal mv.%s%s"

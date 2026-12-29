@@ -237,6 +237,17 @@ func cartas_de_meta(meta_id: String) -> Array[String]:
 	return res
 
 
+func cartas_de_meta_ya(meta_id: String) -> Array[String]:
+	## Read-only: of `cartas_de_meta`, the ones that would enter the deck right now if the goal were fulfilled today (the same
+	## availability rule as the deck, the goal itself counted as met); the rest open in later government years or on other conditions.
+	var _m: MotorTurno = _ref.get_ref()
+	var res: Array[String] = []
+	for sid in cartas_de_meta(meta_id):
+		var b := _m.gabinete.bloqueo(_m._cartas_por_id[sid])
+		if b.is_empty() or (String(b["codigo"]) == "meta" and String(b["valor"]) == meta_id):
+			res.append(sid)
+	return res
+
 func ajustar_sector(sector: String, direccion: int) -> Dictionary:
 	## Movimiento interno: sube o baja el énfasis de un sector (dirección ±1); devuelve {ok, razon}.
 	var _m: MotorTurno = _ref.get_ref()  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)

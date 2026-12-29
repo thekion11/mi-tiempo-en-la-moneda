@@ -48,8 +48,15 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 			v.add_child(Tema.etiqueta(Idioma.t("Compite con «%s»: si cumples esta, la otra se cierra. %s") % [Idioma.t(String(motor.movimientos.metas[rival["meta"]]["nombre"])), Idioma.t(String(rival["texto"]))], 11, Tema.ROJO))
 		v.add_child(Tema.etiqueta(Idioma.t("Al cumplirla: %s.") % PanelRedes.texto_efectos(meta["efectos"]), 11, Tema.TEXTO))
 		var n_des := motor.movimientos.cartas_de_meta(String(meta["id"])).size()  # week item 19: the cards it really opens, not the empty «desbloquea» list
-		var costo := Tema.etiqueta(Idioma.t("Costo %d mov. interno%s%s") % [int(meta["costo_mov"]), "" if int(meta["costo_mov"]) == 1 else "s", Idioma.t(" · desbloquea %s") % Tema.cuantos(n_des, "carta", "cartas") if n_des > 0 else Idioma.t(" · no desbloquea cartas")], 11, Tema.ORO)
+		var n_ya := motor.movimientos.cartas_de_meta_ya(String(meta["id"])).size()  # some open only in later years: say how many enter now
+		var txt_des := Idioma.t(" · no desbloquea cartas")
+		if n_des > 0:
+			txt_des = Idioma.t(" · desbloquea %s") % Tema.cuantos(n_des, "carta", "cartas")
+		if n_ya < n_des:
+			txt_des += Idioma.t(" (%s; el resto, en años siguientes)") % Tema.cuantos(n_ya, "ya disponible", "ya disponibles")
+		var costo := Tema.etiqueta(Idioma.t("Costo %d mov. interno%s%s") % [int(meta["costo_mov"]), "" if int(meta["costo_mov"]) == 1 else "s", txt_des], 11, Tema.ORO)
 		costo.set_meta("cartas_meta", n_des)
+		costo.set_meta("cartas_meta_ya", n_ya)
 		v.add_child(costo)
 		if motor.movimientos.costo_capital_meta() > 0.0:  # §R12
 			v.add_child(Tema.etiqueta(Idioma.t("Además cuesta %s de capital político.") % Tema.dec(motor.movimientos.costo_capital_meta()), 11, Tema.ORO))
