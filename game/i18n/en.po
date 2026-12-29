@@ -21410,3 +21410,6 @@ msgstr "They'll be useful when the rest of the line opens."
 
 msgid "Elegida"
 msgstr "Selected"
+
+msgid "Ya puedes pasar %s con los que tienes."
+msgstr "You can already run %s with the ones you have."

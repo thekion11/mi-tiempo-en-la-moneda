@@ -113,6 +113,8 @@ func topes(menos: bool, mas: bool) -> void:
 	if _flechas.size() == 2:
 		_flechas[0].disabled = not menos
 		_flechas[1].disabled = not mas
+		for b in _flechas:
+			b.modulate.a = 0.35 if b.disabled else 1.0
 
 
 func _ready() -> void:

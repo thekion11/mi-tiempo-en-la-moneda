@@ -47,6 +47,7 @@ func _correr() -> void:
 	_replay(d)
 	await _pantalla(d)
 	await _primer_tramo(d)
+	_aprobacion_dicha(d)
 	if _fallos == 0:
 		print("PRUEBA DE PASAJEROS SUPERADA")
 	else:
@@ -282,6 +283,13 @@ func _promesas(m: MotorTurno, pl: Control) -> void:
 	_check(int(mt.lote("P1")["n"]) > 0, "en el primer tramo todavía se compran trenes para el resto")
 	tocar.call("Compra")
 	_check(not _suma(pl).contains((Idioma.t("Podrá pasar %s") % "").strip_edges()) and pista.text.begins_with("Servirán"), "no promete lo que ya se puede (%s)" % pista.text)
+	st["p"] = 1.0
+	hoy.call({"f": mt.trenes_para("P1", 1), "i": 0})
+	tocar.call("Mas")
+	tocar.call("Compra")
+	_check(pista.text == Idioma.t("Ya puedes pasar %s con los que tienes.") % PanelLinea.minutos(float(mesa._minutos()[1])), "si le sobran trenes, lo dice antes de gastar (%s)" % pista.text)
+	_check(mesa._i == 0 and mesa._cifras[0].text.contains(Tema.miles(int(mt.ahora("P1")["viajes"]))), "al mirar la compra, la línea vuelve a verse como va hoy")
+	_check(pista.get_parent() == ap.get_parent() and ap.get_parent().get_parent() != mesa._baja and pista.get_index() < ap.get_index(), "el motivo va pegado al botón, sin desplazarse")
 	hoy.call({"f": mt.trenes_para("P1", 0), "ped": [[m.eventos.semana_abs() + 5, 3]], "ult": m.eventos.semana_abs()})
 	tocar.call("Frecuencia")
 	_check(ap.disabled and pista.text.contains(Tema.cuantos(5, "semana", "semanas")) and pista.text.contains(Tema.cuantos(mt.espera("P1"), "semana", "semanas")), "con un pedido en camino dice cuándo llega, y la espera (%s)" % pista.text)
@@ -294,6 +302,18 @@ func _promesas(m: MotorTurno, pl: Control) -> void:
 	var f := Tema.fuente_texto(600)
 	var nombres := EscenaLinea.partir("Universidad Metropolitana Tecnológica de la Construcción", f, 10, 44.0)
 	_check(nombres.size() <= 3 and nombres[-1].ends_with("…") and Array(nombres).all(func(t: String) -> bool: return f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x <= 44.0), "los nombres largos se abrevian sin salirse")
+
+
+func _aprobacion_dicha(d: Dictionary) -> void:
+	## La aprobación que muestra la pantalla es la que la línea suma esa semana en su región.
+	var m := AyudaRed.con_lineas(d, 5, 1, 60)
+	var mt := m.mod.metro
+	var region := mt._region(m, String(m.estado.lineas_jugador[0]["prop"]))
+	mt.amanecer()
+	var dicha := PanelLinea.aprueba(m, mt.ahora("P1"))
+	var r0 := float(m.estado.aprobacion_regional[region])
+	mt.amanecer()
+	_check(dicha > 0.0 and is_equal_approx(snappedf(float(m.estado.aprobacion_regional[region]) - r0, 0.0001), snappedf(dicha, 0.0001)), "la aprobación dicha es la que se suma (%f y %f)" % [dicha, float(m.estado.aprobacion_regional[region]) - r0])
 
 
 func _suma(pl: Control) -> String:

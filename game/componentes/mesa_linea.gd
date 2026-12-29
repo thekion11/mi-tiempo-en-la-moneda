@@ -202,6 +202,7 @@ func _armar_cartas(padre: Control, fija: Control) -> void:
 	_efectos.add_theme_constant_override("v_separation", 5)
 	padre.add_child(_efectos)
 	_pista = Tema.etiqueta("", 12, Tema.TINTA)
+	_pista.add_theme_font_size_override("font_size", Tema.tam_corta(12))
 	_pista.name = "Pista"
 	padre.add_child(_pista)
 	_aplicar = Tema.boton("", Tema.ORO, Tema.TINTA, 15, 50)
@@ -323,6 +324,11 @@ func _pintar_jugada(c: Dictionary, s: Dictionary, hacen: int) -> void:
 		_jugada_servicio(c, s, hacen)
 	_efectos.visible = _efectos.get_child_count() > 0
 	_pista.visible = _pista.text != ""
+	# lo que explica la jugada va pegado al botón, siempre a la vista; la invitación a probar, bajo las cartas
+	var sitio := _aplicar.get_parent() if _foco == "trenes" or _efectos.visible else _efectos.get_parent()
+	if _pista.get_parent() != sitio:
+		_pista.reparent(sitio, false)
+		sitio.move_child(_pista, (_aplicar if sitio == _aplicar.get_parent() else _efectos).get_index() + (0 if sitio == _aplicar.get_parent() else 1))
 
 
 func _jugada_servicio(c: Dictionary, s: Dictionary, hacen: int) -> void:
@@ -384,8 +390,13 @@ func _jugada_compra(s: Dictionary) -> void:
 		return
 	_chip(Idioma.t("Caja: −%s") % Tema.dec(float(l["fiscal"])), -1)
 	var k := _alcanza(int(s["f"]) + n)
-	if k > _alcanza(int(s["f"])):  # solo se promete lo que hoy no se puede
+	var ya := _alcanza(int(s["f"]))
+	if k > ya:  # solo se promete lo que hoy no se puede
 		_chip(Idioma.t("Podrá pasar %s") % PanelLinea.minutos(float(_minutos()[k])), 1)
+	if ya > int(s["i"]):  # antes de gastar: con los que tiene ya puede pasar más seguido
+		_pista.text = Idioma.t("Ya puedes pasar %s con los que tienes.") % PanelLinea.minutos(float(_minutos()[ya]))
+	elif k > ya:
+		pass
 	elif k == _minutos().size() - 1:
 		_pista.text = "Servirán cuando abra el resto de la línea."
 	else:
@@ -416,12 +427,13 @@ func _chip(texto: String, signo: int) -> void:
 
 func _jugar() -> void:
 	var accion := _foco
+	var jugada := "t" if accion == "trenes" else ("f" if _i != int(_metro().estado(_id)["i"]) else "n")
 	var r := _metro().decidir(accion, _id, "1" if accion == "trenes" else str(_i * 2 + (1 if _noche else 0)))
 	avisar.call(PanelLinea.hecho(motor, ln, accion) if bool(r["ok"]) else Razones.texto(r))
 	if not bool(r["ok"]):
 		return
 	Feedback.sonar("decision")
-	var carta: CartaServicio = _cartas["t" if accion == "trenes" else "f"]
+	var carta: CartaServicio = _cartas[jugada]
 	al_cambiar.call()
 	_volver_a_hoy()
 	if Movimiento.intenso():
