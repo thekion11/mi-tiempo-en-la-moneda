@@ -70,9 +70,7 @@ func _ready() -> void:
 		_cola_eventos = DilemaEntrada.primero(motor.ultimos_eventos)
 	_fiscal_bajo = motor.estado.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])  # el aviso fiscal solo sale al cruzar el umbral, no al armar la pantalla
 	_refrescar()
-	var sa := SucesionCarrera.aviso(motor)  # §R22: la campaña tras el salto parte contando los años que pasaron
-	if not sa.is_empty():
-		_avisar(Idioma.t(String(sa["texto"])).replace("{n}", str(sa["n"])).replace("{anio}", str(sa["anio"])))
+	if not reabrir: _aviso_salto()  # §R22: al cargar una partida en esa semana (al pasar de semana lo da _terminar_turno)
 	PrimeraVez.callar_paneles = Tutorial.debe_mostrar() and motor.estado.etapa in ["campana", "previa"] and motor.estado.turno_actual == 1  # §R9: el primer día, una sola guía
 	if PrimeraVez.callar_paneles:
 		var tut := Tutorial.new()
@@ -98,7 +96,7 @@ func _refrescar() -> void:
 	if est.etapa in ["campana", "previa"]:
 		_r["dia"].text = (tr("Semana del partido") if pv.es_semana_partido() else tr("Etapa previa · Sem. %d/%d") % [est.turno_actual, pv.semanas()]) if est.etapa == "previa" else tr("Campaña · Sem. %d/%d") % [mini(est.turno_actual, sem_camp), sem_camp]
 	elif est.etapa == "oposicion":
-		_r["dia"].text = tr("Oposición · Sem. %d/%d") % [est.turno_actual, motor.oposicion.semanas()]
+		_r["dia"].text = tr("Oposición · Sem. %d/%d") % [est.turno_actual, PreviaCiclos.semanas_oposicion(motor)]
 	else:
 		_r["dia"].text = tr("Semana %d") % est.turno_actual  # 1 turno = 1 semana (dueño, 7-dic-2026: «debería decir semanas no días»)
 	_r["fecha"].text = Barras.fecha_texto(motor.catalogo_leyes, est.etapa, est.turno_actual, est.dia_actual, est.ciclo, est.dias_carrera, bool(est.partido.get("semana_partido", false)))
@@ -131,7 +129,7 @@ func _refrescar() -> void:
 
 func _actualizar_region() -> void:
 	PanelesDia.pintar_region(_r, motor, datos, _region); _mapa.seleccion = _region  # contorno y línea siguen a la región elegida
-	_riel.huella = motor.mod.campana_dec.regional() if motor.estado.etapa == "campana" else {}; _riel.pintar(motor.estado.aprobacion_regional, _region); _mapa.accessibility_description = Accesible.region_resumen(motor.estado.aprobacion_regional, datos["regiones"])  # §R11
+	_riel.huella = motor.mod.campana_dec.regional() if motor.estado.etapa == "campana" else {}; CapasPintura.pintar(_mapa, _riel, motor); _riel.pintar(motor.estado.aprobacion_regional, _region); _mapa.accessibility_description = CapasPintura.descripcion(motor, datos["regiones"])  # §R11
 	_mapa.enlace = _riel.boton(_region)  # línea punteada región → su fila del riel
 
 
@@ -269,6 +267,12 @@ func _avisar(txt: String, destino: Callable = Callable()) -> void:
 	_toast.mostrar(txt, destino)
 
 
+func _aviso_salto() -> bool:
+	var sa := SucesionCarrera.aviso(motor)  # §R22: {} si no es la primera semana tras un salto de calendario
+	if not sa.is_empty(): _avisar(Idioma.t(String(sa["texto"])).replace("{n}", str(sa["n"])).replace("{anio}", str(sa["anio"])))
+	return not sa.is_empty()
+
+
 func _terminar_turno() -> void:
 	Feedback.sonar("turno")
 	var est := motor.estado
@@ -294,7 +298,9 @@ func _terminar_turno() -> void:
 	_cola_eventos = OverlaysDia.eventos_de_votaciones(motor)
 	var cri := Barras.crisis(est, datos["leyes"]["dinamica"])
 	var corte := Barras.legado(est, datos["leyes"]["legado"])
-	if not cri.is_empty():
+	if _aviso_salto():  # §R22: la primera semana tras el salto cuenta los años que pasaron (27-dic: antes solo salía al rearmar la pantalla)
+		pass
+	elif not cri.is_empty():
 		_avisar(String(cri["largo"]))
 	elif not corte.is_empty() and int(corte["faltan"]) <= 4:  # se acerca el corte de legado: cuánto costarán las promesas pendientes
 		_avisar(Idioma.t(String(corte["texto"])))
@@ -388,7 +394,7 @@ func _abrir_panel(cual: String) -> void:
 			contenido = PanelComite.crear(motor, _aprobar, _region, func(pid: String) -> void:
 					motor.impulsar_proyecto(pid)
 					_refrescar()
-					_abrir_panel("comite"), _abrir_hito)  # ronda 12: obras del Estado arriba del Comité
+					_abrir_panel("comite"), _abrir_hito, PantallaLinea.abrir.bind(self))  # ronda 12: obras del Estado arriba del Comité
 		"nacion":
 			contenido = PanelNacionCompleto.crear(motor, geo, datos["regiones"], "%s · %s" % [_r["ev_hora"].text.replace("• ", ""), _r["ev_titulo"].text],
 					func() -> void:
@@ -428,17 +434,15 @@ func _abrir_cartera() -> void:
 
 
 func _abrir_hito(obra: Dictionary) -> void:
-	if ObrasLista.espera_respuesta(motor, obra):  # detenida por un imprevisto: lo primero es responderlo
-		PanelImprevisto.abrir(self)
-		return
-	_capa.add_child(PantallaHito.crear(obra, datos["leyes"]["fases_obra"], _refrescar, _abrir_urbano, motor.estado.lineas_jugador, motor.obras.ajuste_gobernador(motor.estado, String(obra.get("region", ""))), motor))
+	if ObrasLista.espera_respuesta(motor, obra): PanelImprevisto.abrir(self)  # detenida por un imprevisto: lo primero es responderlo
+	else: _capa.add_child(PantallaHito.crear(obra, datos["leyes"]["fases_obra"], _refrescar, _abrir_urbano, motor.estado.lineas_jugador, motor.obras.ajuste_gobernador(motor.estado, String(obra.get("region", ""))), motor))
 
 
 func _abrir_urbano() -> void:
 	_capa.add_child(PantallaUrbano.crear(motor, UrbanoBase.datos(), func() -> void:  # al volver: cabecera, mano y la pestaña de antes (#14)
 		_refrescar()
 		if _panel_actual != "mapa": _abrir_panel(_panel_actual)
-	, _abrir_hito))
+	, _abrir_hito, PantallaLinea.abrir.bind(self)))
 
 
 func _abrir_baul() -> void:

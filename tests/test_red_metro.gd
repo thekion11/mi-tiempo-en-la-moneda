@@ -36,6 +36,9 @@ func _tabla(d: Dictionary) -> void:
 func _correr() -> void:
 	Idioma.aplicar("es")
 	var d := Datos.cargar_todo()
+	for p in d["propuestas"]:  # la prueba cuenta con las cinco estaciones que tenía cada variante antes de combinar con la red
+		for x in p["variantes"]:
+			x["estaciones"] = x.get("estaciones_antes", x["estaciones"])
 	if "tabla" in OS.get_cmdline_user_args():
 		_tabla(d)
 		quit()

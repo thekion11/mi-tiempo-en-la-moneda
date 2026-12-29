@@ -43,6 +43,11 @@ func _st() -> Dictionary:
 	return st if int(st.get("ciclo", -1)) == _m.estado.ciclo else {}
 
 
+func corta() -> bool:
+	## true en la etapa previa corta antes de una campaña que no es la primera (PreviaCiclos): sin fechas fijas del Servel de 2025.
+	return bool(_st().get("corta", false))
+
+
 func hay_previa() -> bool:
 	## true si este periodo de la carrera tuvo (o tiene) etapa previa: sus candidaturas son las inscritas y no las automáticas.
 	return not _st().is_empty()
@@ -50,7 +55,7 @@ func hay_previa() -> bool:
 
 func semana_partido() -> bool:
 	## true si la partida tiene la semana del partido (§ER): una semana jugable al principio de la etapa, antes de las semanas electorales.
-	return bool(cfg().get("semana_partido", {}).get("activo", false)) and bool((_ref.get_ref() as MotorTurno).estado.partido.get("semana_partido", false))
+	return bool(cfg().get("semana_partido", {}).get("activo", false)) and bool((_ref.get_ref() as MotorTurno).estado.partido.get("semana_partido", false)) and not bool(_st().get("corta", false))
 
 
 func es_semana_partido() -> bool:
@@ -60,8 +65,9 @@ func es_semana_partido() -> bool:
 
 
 func semanas() -> int:
-	## Semanas de la etapa previa (leyes.json › etapa_previa › semanas), más la semana del partido si la hay.
-	return int(cfg().get("semanas", 8)) + (1 if semana_partido() else 0)
+	## Semanas de la etapa previa (leyes.json › etapa_previa › semanas), más la semana del partido si la hay; la corta (PreviaCiclos) las suyas.
+	var st := _st()
+	return int(st["semanas"]) if bool(st.get("corta", false)) else int(cfg().get("semanas", 8)) + (1 if semana_partido() else 0)
 
 
 func fecha_inicio() -> String:
@@ -84,6 +90,8 @@ static func _dias_entre(desde_iso: String, hasta_iso: String) -> int:
 
 func ultima_semana_inscripcion() -> int:
 	## Semana de la etapa (1..semanas) que contiene la fecha de cierre de la inscripción (18-ago-2025 → semana 4; 5 con la semana del partido).
+	if bool(_st().get("corta", false)):
+		return PreviaCiclos.semana_cierre(_ref.get_ref() as MotorTurno, semanas())
 	var d := _dias_entre(fecha_inicio(), String(cfg()["fecha_limite_inscripcion"]))
 	return clampi(d / (_ref.get_ref() as MotorTurno).estado.dias_por_turno + 1, 1, semanas())
 
@@ -227,7 +235,8 @@ func amanecer() -> void:
 	var a0 := e.ind("aprobacion")
 	_m.regiones.revertir_a_base(e, float(c["reversion_semanal"]))
 	_m.fx.anotar("aprobacion", String(c["texto_reversion"]), e.ind("aprobacion") - a0)
-	var u := float(Huella.fnv32("%d:%d:clima_previa" % [e.semilla, e.turno_actual]) % 10001) / 10000.0 * 2.0 - 1.0
+	var clave := "%d:%d:clima_previa" % [e.semilla, e.turno_actual] + (":%d" % e.ciclo if corta() else "")  # la etapa corta no repite el clima de la primera
+	var u := float(Huella.fnv32(clave) % 10001) / 10000.0 * 2.0 - 1.0
 	var a1 := e.ind("aprobacion")
 	_m.fx.delta_aprobacion(u * float(c["clima_semanal"]), "")
 	_m.fx.anotar("aprobacion", String(c["texto_clima"]), e.ind("aprobacion") - a1)
@@ -247,12 +256,16 @@ func tras_cerrar() -> void:
 		_plan_sin_entradas()  # la secretaría general mantiene las listas cada semana mientras la inscripción sigue abierta (R12)
 	if not bool(st["cerrada"]) and e.turno_actual > ultima_semana_inscripcion():
 		st["cerrada"] = true
-		st["rechazada"] = not bool(cuota()["ok"])  # art. 3 bis: se rechazan todas las candidaturas del partido
+		st["rechazada"] = not bool(cuota()["ok"]) and PreviaCiclos.rige_cuota(_m)  # art. 3 bis: se rechazan todas (desde la Ley 20.840)
 		e.registrar_accion("cierre_inscripcion", {"rechazada": st["rechazada"], "cuota": cuota()})
 	if e.turno_actual > semanas():
+		if bool(st.get("corta", false)):
+			PreviaCiclos.al_terminar(_m)
 		e.etapa = "campana"
 		e.turno_actual = 1
 		e.dia_actual = 1
+		if bool(st.get("corta", false)):
+			RelojPeriodos.marcar(e)  # la campaña cuenta sus semanas desde 1: sin la marca, «Tu red» retrocedía las de la etapa corta
 
 
 func bono(region: String) -> float:
@@ -413,4 +426,4 @@ func _plan_sin_entradas() -> Dictionary:
 func vista() -> Dictionary:
 	## Resumen para la interfaz: semana, cierre, cuota y regiones sin inscribir.
 	return {"semana": (_ref.get_ref() as MotorTurno).estado.turno_actual, "semanas": semanas(), "semana_partido": es_semana_partido(), "ultima_inscripcion": ultima_semana_inscripcion(), "abierta": inscripcion_abierta(),
-		"cuota": cuota(), "sin_inscribir": regiones_sin_inscribir(), "rechazada": bool(_st().get("rechazada", false)), "cerrada": bool(_st().get("cerrada", false)), "delegada": delegada()}
+		"cuota": cuota(), "rige_cuota": PreviaCiclos.rige_cuota(_ref.get_ref() as MotorTurno), "sin_inscribir": regiones_sin_inscribir(), "rechazada": bool(_st().get("rechazada", false)), "cerrada": bool(_st().get("cerrada", false)), "delegada": delegada()}
