@@ -61,6 +61,7 @@ static func crear(id: String, titulo: String, p_dibujo: Callable, alto_dibujo: f
 		c._boton.add_theme_stylebox_override(e, StyleBoxEmpty.new())
 	c._boton.add_theme_stylebox_override("focus", Tema.foco())
 	c._boton.pressed.connect(func() -> void: c.tocada.emit())
+	c.resized.connect(c._caber)
 	c.add_child(c._boton)
 	return c
 
@@ -93,7 +94,29 @@ func poner(fichas: Array, p_elegida: bool, apagada: bool = false) -> void:
 	_boton.accessibility_name = ". ".join(PackedStringArray(dice))
 	_arte.modulate = Color(0.6, 0.6, 0.6) if apagada else Color.WHITE
 	_titulo.modulate.a = 0.75 if apagada else 1.0
+	_caber()
 	queue_redraw()
+
+
+func _caber() -> void:
+	## En una carta angosta la letra baja un poco antes que partir una palabra o una ficha en dos; si ni así cabe, la ficha usa dos líneas.
+	if size.x < 1.0:
+		return
+	_achicar(_titulo, Tema.tam_corta(12, 1.15), size.x - 15.0, Array(_titulo.text.split(" ")))
+	for f in _fichas.get_children():
+		var l: Label = f.get_child(0)
+		_achicar(l, Tema.tam_corta(11, 1.1), size.x - 20.5, [l.text])
+
+
+static func _achicar(l: Label, tam: int, ancho: float, piezas: Array) -> void:
+	var fuente := l.get_theme_font("font")
+	var sobra := func(t: int) -> bool: return piezas.any(func(x: String) -> bool: return fuente.get_string_size(x, HORIZONTAL_ALIGNMENT_LEFT, -1, t).x > ancho)
+	for t in range(tam, 8, -1):
+		if not sobra.call(t):
+			tam = t
+			break
+	if l.get_theme_font_size("font_size") != tam:
+		l.add_theme_font_size_override("font_size", tam)
 
 
 func levantar() -> void:
