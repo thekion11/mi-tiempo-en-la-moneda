@@ -112,7 +112,7 @@ func _pantalla(datos: Dictionary, caso: Array) -> void:
 	_check(dia._mapa.colores.is_empty() and not riel._leyenda.visible, "%s: parte con la aprobación, sin leyenda" % donde)
 	var fila: float = riel.boton("biobio").size.x
 	if caso[2] == 1.0:
-		for o in RielRegiones.TEXTO_ORDEN.values() + ["Orden: de más a menos"]:
+		for o in RielRegiones.TEXTO_ORDEN.values() + ["Orden: cantidad"]:
 			var an := riel.cabecera.get_theme_font("font").get_string_size(riel.tr(o), HORIZONTAL_ALIGNMENT_LEFT, -1, riel.cabecera.get_theme_font_size("font_size")).x
 			_check(an <= riel.cabecera.size.x - 8.0, "%s: «%s» se lee entero (%.0f en %.0f)" % [donde, riel.tr(o), an, riel.cabecera.size.x])
 	_check((riel.cabecera.get_parent() as Control).size.x <= fila + 1.0, "%s: el orden y el botón caben en el ancho del riel" % donde)

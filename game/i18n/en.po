@@ -22646,8 +22646,8 @@ msgstr "Which town halls you can count on."
 msgid "Quién te ayuda y quién te frena las obras."
 msgstr "Who speeds up your works and who slows them down."
 
-msgid "Orden: de más a menos"
-msgstr "Order: most to least"
+msgid "Orden: cantidad"
+msgstr "Order: amount"
 
 msgid "Qué se pinta en el mapa: aprobación, obras, alcaldes o gobernadores"
 msgstr "What the map shows: approval, works, mayors or governors"

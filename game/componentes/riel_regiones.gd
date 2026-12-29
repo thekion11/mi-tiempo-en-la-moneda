@@ -65,7 +65,7 @@ func construir(regiones: Array) -> void:
 	boton_capa.tooltip_text = "Qué se pinta en el mapa: aprobación, obras, alcaldes o gobernadores"
 	boton_capa.accessibility_name = boton_capa.tooltip_text
 	boton_capa.add_theme_stylebox_override("focus", Tema.foco())
-	var ic := Icono.crear("layers", Tema.ORO, 22.0)
+	var ic := Icono.crear("layers", Tema.ORO, 24.0)
 	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var centro := CenterContainer.new()
 	centro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -224,7 +224,7 @@ func orden_visible() -> Array[String]:
 func _ordenar() -> void:
 	if _col == null:
 		return
-	cabecera.text = tr("Orden: de más a menos" if orden == "aprobacion" and not capa.is_empty() else String(TEXTO_ORDEN.get(orden, TEXTO_ORDEN["norte_sur"])))
+	cabecera.text = tr("Orden: cantidad" if orden == "aprobacion" and not capa.is_empty() else String(TEXTO_ORDEN.get(orden, TEXTO_ORDEN["norte_sur"])))
 	var i := 2  # la cabecera y la leyenda van siempre primero
 	for id in ordenar_ids(_norte_sur, orden, _aprob, _nombres):
 		_col.move_child(_botones[id], i)
