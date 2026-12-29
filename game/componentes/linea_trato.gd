@@ -18,7 +18,7 @@ static func crear(motor: MotorTurno, acciones: Array, cual: Variant = null) -> C
 	var v := FilasUI.col(0)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	v.add_child(Tema.etiqueta(Idioma.t("%s · lealtad %s") % [nombre(motor, p), Tema.dec_signo(float(p["hoy"]), 0) if roundi(float(p["hoy"])) != 0 else "0"], 12, Tema.TEXTO, false, 600))
+	v.add_child(Tema.etiqueta(Idioma.t("%s · lealtad %s") % [nombre(motor, p), hoy(motor, p)], 12, Tema.TEXTO, false, 600))
 	for a in acciones:
 		var q := TratoMinistros.prever(motor, String(a), cual)
 		var t := cambio(motor, q)
@@ -27,6 +27,11 @@ static func crear(motor: MotorTurno, acciones: Array, cual: Variant = null) -> C
 		v.add_child(Tema.etiqueta(t, 11, Tema.TEXTO_SUAVE if is_zero_approx(float(q["lealtad"])) else (Tema.bien() if float(q["lealtad"]) > 0.0 else Tema.mal())))
 	h.add_child(v)
 	return h
+
+
+static func hoy(motor: MotorTurno, p: Dictionary) -> String:
+	## «neutra» o «+5 de 30»: la escala va de −tope a +tope y 0 no es malo.
+	return Idioma.t("neutra") if roundi(float(p["hoy"])) == 0 else Idioma.t("%s de %d") % [Tema.dec_signo(float(p["hoy"]), 0), roundi(motor.mod.consultas.tope())]
 
 
 static func nombre(motor: MotorTurno, p: Dictionary) -> String:
@@ -46,6 +51,6 @@ static func cambio(motor: MotorTurno, p: Dictionary) -> String:
 static func aviso(motor: MotorTurno, hecho: String, r: Dictionary) -> String:
 	## El aviso tras el movimiento: qué se hizo y cómo lo tomó quien lo ejecutó.
 	var p: Dictionary = r.get("trato", {})
-	if p.is_empty() or is_zero_approx(float(p["lealtad"])):
+	if p.is_empty() or (is_zero_approx(float(p["lealtad"])) and is_zero_approx(float(p["partido"]))):
 		return hecho
-	return hecho + " " + Idioma.t("%s lo agradece (%s)." if float(p["lealtad"]) > 0.0 else "A %s no le gustó (%s).") % [nombre(motor, p), cambio(motor, p)]
+	return hecho + " " + Idioma.t("%s lo agradece (%s)." if float(p["lealtad"]) + float(p["partido"]) > 0.0 else "A %s no le gustó (%s).") % [nombre(motor, p), cambio(motor, p)]

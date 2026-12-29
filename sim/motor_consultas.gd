@@ -93,6 +93,23 @@ func tope() -> float:
 	return float(_cfg().get("lealtad_tope", 0.0))
 
 
+func nuevo_ministro(cartera: String) -> void:
+	## Cambió quien ocupa esa cartera: empieza sin historia contigo. Si quien se fue estaba dolido, se recuerda (ExPresidente lo cuenta).
+	var _m: MotorTurno = _ref.get_ref()
+	var st: Dictionary = _m.estado.extra.get("consultas", {})
+	if not st.has("leal") or not (st["leal"] as Dictionary).has(cartera):
+		return
+	if float(st["leal"][cartera]) <= float(_cfg()["dolido_bajo"]):
+		st["dolidos"] = int(st.get("dolidos", 0)) + 1
+	(st["leal"] as Dictionary).erase(cartera)
+
+
+func dolidos() -> int:
+	## Ministros y exministros que terminaron mal contigo (lealtad de dolido_bajo o menos).
+	var st: Dictionary = (_ref.get_ref() as MotorTurno).estado.extra.get("consultas", {})
+	return int(st.get("dolidos", 0)) + (st.get("leal", {}) as Dictionary).values().filter(func(x: float) -> bool: return x <= float(_cfg().get("dolido_bajo", 0.0))).size()
+
+
 func sumar_lealtad(cartera: String, delta: float) -> void:
 	## Mueve la lealtad de una cartera, dentro de ± lealtad_tope.
 	var _m: MotorTurno = _ref.get_ref()

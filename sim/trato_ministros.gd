@@ -32,10 +32,12 @@ static func quien(m: MotorTurno, accion: String, cual: Variant = null) -> String
 
 
 static func _peor(m: MotorTurno) -> String:
+	## Quien peor ejecuta; a quien ya quedó muy resentido por tantas revisiones se le deja tranquilo mientras haya otra cartera que revisar.
 	var res := ""
 	var menos := INF
+	var suelto := float(cfg(m, "errores")["no_insistir_bajo"])
 	for id in m.estado.gabinete:
-		var b := float(m.catalogo_ministros[id]["bono_ejecucion"])
+		var b := float(m.catalogo_ministros[id]["bono_ejecucion"]) + (1.0 if m.mod.consultas.lealtad(m.gabinete.slot_de(id)) <= suelto else 0.0)
 		if b < menos:
 			menos = b
 			res = String(id)
@@ -74,4 +76,5 @@ static func aplicar(m: MotorTurno, accion: String, cual: Variant = null) -> Dict
 		m.mod.consultas.sumar_lealtad(String(p["cartera"]), float(p["lealtad"]))
 	if float(p["partido"]) != 0.0:
 		m.estado.coalicion[p["aliado"]]["satisfaccion"] = float(m.estado.coalicion[p["aliado"]]["satisfaccion"]) + float(p["partido"])
+		m.coalicion._recalcular_apoyo()  # sus votos en el Congreso cuentan desde ya, como al jugar una carta
 	return p

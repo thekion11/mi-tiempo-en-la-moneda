@@ -30,7 +30,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	if motor.movimientos.costo_capital() > 0.0:  # R1-equilibrio: los internos cuestan capital político
 		col.add_child(Tema.etiqueta(Idioma.t("Cada uno cuesta además %s de capital político, el mismo que te da votos en el Congreso.") % Tema.dec(motor.movimientos.costo_capital()), 11, Tema.TEXTO_SUAVE))
 	if est.etapa == "gobierno" and not TratoMinistros.cfg(motor, "meta").is_empty():
-		col.add_child(Tema.etiqueta("Cada movimiento lo hace un ministro: lo que le das sube su lealtad y lo que le exiges la baja. Un ministro leal usa más presupuesto en tus prioridades y falla menos en tus encargos.", 11, Tema.TEXTO_SUAVE))
+		col.add_child(Tema.etiqueta("Casi todos los movimientos los hace un ministro: lo que le das sube su lealtad y lo que le exiges la baja. Un ministro leal usa más presupuesto en tus prioridades y falla menos en tus encargos.", 11, Tema.TEXTO_SUAVE))
 	if est.etapa != "gobierno":
 		col.add_child(Tema.etiqueta("Solo se pueden usar en gobierno. En campaña los movimientos son los de tus cartas.", 12, Tema.TEXTO_SUAVE))
 	if est.etapa == "gobierno":

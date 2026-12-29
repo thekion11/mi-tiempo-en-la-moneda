@@ -19,6 +19,7 @@ func _c() -> void:
 	var datos := Datos.cargar_todo()
 	_acciones(datos)
 	_topes(datos)
+	_relevo(datos)
 	_replay(datos)
 	for caso: Array in [[390, "es", 1.0], [360, "en", 1.5]]:
 		await _panel(datos, caso)
@@ -69,8 +70,15 @@ func _acciones(datos: Dictionary) -> void:
 		_check(solo == [p["cartera"]], "%s: solo cambia quien lo hizo (%s)" % [a, solo])
 	var x := _gob(datos)
 	_check(TratoMinistros.quien(x, "subir", "salud") == x.gabinete.titular("salud") and TratoMinistros.quien(x, "meta", "meta_vivienda_1") == x.gabinete.titular("vivienda"), "cada sector, su titular")
+	var hospital := String(datos["cartas"].filter(func(c: Dictionary) -> bool: return String(c["categoria"]) == "salud")[0]["id"])
+	x.obras.iniciar(x.estado, "Hospital", 365, "", hospital, [])
+	x.obras.iniciar(x.estado, "Sin carta", 365, "", "", [])
+	_check(TratoMinistros.quien(x, "acelerar", 0) == x.gabinete.titular("salud") and TratoMinistros.quien(x, "acelerar", 1) == x.gabinete.titular("obras"), "la obra la apura el ministro de su carta")
+	x.estado.obras_en_curso.clear()
 	var peor := TratoMinistros.quien(x, "errores")
 	_check(x.estado.gabinete.all(func(id: String) -> bool: return float(x.catalogo_ministros[id]["bono_ejecucion"]) >= float(x.catalogo_ministros[peor]["bono_ejecucion"])), "se revisa a quien peor ejecuta")
+	x.estado.indices_sector["salud"] = float(datos["leyes"]["movimientos_internos"]["ajustar_sector"]["max"])
+	_check(not bool(x.ajustar_sector("salud", 1)["ok"]) and x.mod.consultas.lealtad(x.gabinete.slot_de(x.gabinete.titular("salud"))) == 0.0, "con el índice al máximo no pasa nada")
 	x.estado.internos_actual = 0
 	var h0 := x.estado.calcular_huella()
 	for r: Dictionary in [x.ajustar_sector("salud", 1), x.buscar_meta("meta_salud_1"), x.reducir_errores(), x.acelerar_proyecto(0)]:
@@ -93,6 +101,31 @@ func _topes(datos: Dictionary) -> void:
 		TratoMinistros.aplicar(m, "bajar", "salud")
 	_check(is_equal_approx(m.mod.consultas.lealtad(slot), -m.mod.consultas.tope()) and m.mod.consultas.recargo_delegacion(tit) > 0.0, "uno resentido falla más en los encargos")
 	_check(float(m.estado.coalicion[pid]["satisfaccion"]) == 0.0, "el partido no baja de cero")
+
+
+func _relevo(datos: Dictionary) -> void:
+	## Quien asume empieza en cero, el dolido se recuerda, los votos del aliado cambian al tiro y no se insiste siempre con la misma cartera.
+	var m := _gob(datos)
+	var slot := m.gabinete.slot_de(m.gabinete.titular("salud"))
+	m.mod.consultas.sumar_lealtad(slot, -25.0)
+	_check(m.mod.consultas.dolidos() == 1, "un ministro muy resentido cuenta como dolido")
+	_check(not m.gabinete.revisar_renuncia(slot, true).is_empty() and m.mod.consultas.lealtad(slot) == 0.0 and m.mod.consultas.dolidos() == 1, "quien asume empieza en cero y el que se fue sigue dolido")
+	m.mod.consultas.sumar_lealtad(slot, -2.0)
+	_check(m.mod.consultas.dolidos() == 1, "un roce chico no deja dolido a nadie")
+	var pid := _aliado(m, slot)
+	m.coalicion._recalcular_apoyo()
+	for i in 10:
+		TratoMinistros.aplicar(m, "bajar", "salud")
+	var antes: Dictionary = m.estado.apoyo_coalicion.duplicate()
+	m.coalicion._recalcular_apoyo()
+	_check(m.estado.apoyo_coalicion == antes and float(m.estado.coalicion[pid]["satisfaccion"]) < 50.0, "el apoyo en el Congreso queda al día")
+	var primero := TratoMinistros.quien(m, "errores")
+	for i in 9:
+		TratoMinistros.aplicar(m, "errores")
+	_check(TratoMinistros.quien(m, "errores") != primero, "tras muchas revisiones le toca a otra cartera")
+	m.mod.consultas.sumar_lealtad(slot, -60.0)
+	var txt := LineaTrato.aviso(m, "Hecho.", {"trato": TratoMinistros.prever(m, "bajar", "salud")})
+	_check(txt.length() > 10, "con la lealtad al tope, el aviso cuenta lo del partido (%s)" % txt)
 
 
 func _replay(datos: Dictionary) -> void:
@@ -134,6 +167,8 @@ func _panel(datos: Dictionary, caso: Array) -> void:
 	for i in 4:
 		await process_frame
 	var tit := m.gabinete.titular("salud")
+	var de_obra := (c.find_children("Trato_" + TratoMinistros.quien(m, "acelerar", 0) + "*", "HBoxContainer", true, false) as Array)
+	_check(de_obra.any(func(h: Node) -> bool: return h.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text.contains("−1"))), "también al acelerar")
 	var filas := c.find_children("Trato_*", "HBoxContainer", true, false)
 	_check(filas.size() > 10 and filas.any(func(h: Node) -> bool: return String(h.name).begins_with("Trato_" + tit)), "%s: cada movimiento muestra a quien lo hace (%d)" % [caso, filas.size()])
 	for h: Control in filas:
@@ -141,6 +176,8 @@ func _panel(datos: Dictionary, caso: Array) -> void:
 		if caso[1] == "en":
 			for l: Label in h.find_children("*", "Label", true, false):
 				_check(not l.text.to_lower().contains("lealtad") and not l.text.contains("Si "), "en inglés: %s" % l.text)
+	var sube := LineaTrato.crear(m, ["subir", "bajar"], "salud").find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+	_check(String(sube[1]).contains("+2") and String(sube[2]).contains("−3"), "subir y bajar dicen cada uno lo suyo (%s)" % str(sube))
 	var txt := LineaTrato.aviso(m, "Hecho.", m.ajustar_sector("salud", -1))
 	_check(txt.contains(LineaTrato.nombre(m, {"ministro": tit})) and txt.length() > 20, "el aviso dice cómo lo tomó (%s)" % txt)
 	c.queue_free()
