@@ -44,6 +44,8 @@ static func pagado(m: MotorTurno, cid: String) -> float:
 			total = float(m.agenda.urgencia(String(d.get("urgencia", ""))).get("costo_capital", 0.0)) if d.has("urgencia") else 0.0
 			if String(a["tipo"]) == "reingresar":
 				total *= float(m.catalogo_leyes["agenda"]["reingreso_reducido"]["factor_costo"])
+		elif String(a["tipo"]) == "votacion" and String(d.get("carta", "")) == cid:  # se votó: si volvió sin presentarla tú (una consulta ganada), no costó nada
+			total = 0.0
 		elif String(a["tipo"]) == "tabla" and String(d.get("carta", "")) == cid and String(d.get("accion", "")) == "urgencia":
 			total += float(m.agenda.urgencia(String(d.get("urgencia", ""))).get("costo_capital", 0.0))
 	return total
@@ -61,36 +63,31 @@ static func aliados(m: MotorTurno, cid: String) -> Dictionary:
 	return res
 
 
+static func semana_libre(m: MotorTurno, cid: String) -> int:
+	## Semana hasta la que ya esperaba esta ley cuando volvió en versión reducida: retirarla no borra el año del Art. 68. 0 si no esperaba.
+	var x := m.mod.tabla._buscar(cid)
+	return int((x["p"] as Dictionary).get("espera_hasta", 0)) if not x.is_empty() else 0
+
+
 static func espera(m: MotorTurno, cid: String, o: Dictionary) -> int:
-	## Semanas para volver a presentarlo: las de la manera elegida, o las que falten de su último rechazo (retirar una versión reducida no
-	## borra el año del Art. 68).
-	var n := int(o.get("espera_semanas", cfg(m.mod.tabla)["espera_semanas"]))
-	var reg := m.estado.registro_acciones
-	for i in range(reg.size() - 1, -1, -1):
-		var d: Dictionary = reg[i]["detalle"]
-		if String(reg[i]["etapa"]) != "gobierno":  # de un gobierno anterior: esa espera ya se contó aparte
-			break
-		if String(reg[i]["tipo"]) != "votacion" or String(d.get("carta", "")) != cid:
-			continue
-		if not bool(d.get("aprobada", true)):
-			var ag: Dictionary = m.catalogo_leyes["agenda"]
-			var origen := String(d.get("razon", "")) == "origen" or String(d.get("etapa", "")) == "primer_tramite"
-			n = maxi(n, int(ag["semanas_art68_origen" if origen else "cooldown_rechazo_semanas"]) - (m.estado.turno_actual - int(reg[i]["turno"])))
-		break
-	return n
+	## Semanas para volver a presentarlo: las de la manera elegida, o las que falten de su rechazo si era una versión reducida.
+	return maxi(int(o.get("espera_semanas", cfg(m.mod.tabla)["espera_semanas"])), semana_libre(m, cid) - m.eventos.semana_abs())
 
 
 static func fue_retirada(m: MotorTurno, cid: String) -> bool:
-	## Lo último que le pasó en el Congreso fue que la retiraste (no que la rechazaran).
+	## Lo último que le pasó en el Congreso fue que la retiraste, sin que antes la rechazaran (una versión reducida viene de un rechazo).
 	var reg := m.estado.registro_acciones
+	var fuera := false
 	for i in range(reg.size() - 1, -1, -1):
 		var d: Dictionary = reg[i]["detalle"]
-		if String(d.get("carta", "")) == cid:
-			if String(reg[i]["tipo"]) == "votacion":
+		var tipo := String(reg[i]["tipo"])
+		if fuera and String(d.get("id", "")) == cid and tipo in ["presentar", "carta", "reingresar"]:
+			return tipo != "reingresar"
+		if not fuera and String(d.get("carta", "")) == cid:
+			if tipo == "votacion":
 				return false
-			if String(reg[i]["tipo"]) == "ley_retirada" or (String(reg[i]["tipo"]) == "tabla" and String(d.get("accion", "")) == "retirar"):
-				return true
-	return false
+			fuera = tipo == "ley_retirada" or (tipo == "tabla" and String(d.get("accion", "")) == "retirar")
+	return fuera
 
 
 static func prob(m: MotorTurno, cid: String) -> float:

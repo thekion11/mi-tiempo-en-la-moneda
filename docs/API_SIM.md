@@ -2878,8 +2878,9 @@
 - `static verificar(t: TablaCongreso, accion: String, id: String) -> Dictionary` — Lo llama TablaCongreso.verificar con el proyecto ya encontrado en trámite. `id` vacío: si se puede retirar de alguna manera.
 - `static pagado(m: MotorTurno, cid: String) -> float` — Capital que llevas puesto en urgencias de este proyecto desde que lo presentaste por última vez.
 - `static aliados(m: MotorTurno, cid: String) -> Dictionary` — Aliados que piden y que rechazan los proyectos de esa área: {pide: [id], rechaza: [id]}.
-- `static espera(m: MotorTurno, cid: String, o: Dictionary) -> int` — Semanas para volver a presentarlo: las de la manera elegida, o las que falten de su último rechazo (retirar una versión reducida no
-- `static fue_retirada(m: MotorTurno, cid: String) -> bool` — Lo último que le pasó en el Congreso fue que la retiraste (no que la rechazaran).
+- `static semana_libre(m: MotorTurno, cid: String) -> int` — Semana hasta la que ya esperaba esta ley cuando volvió en versión reducida: retirarla no borra el año del Art. 68. 0 si no esperaba.
+- `static espera(m: MotorTurno, cid: String, o: Dictionary) -> int` — Semanas para volver a presentarlo: las de la manera elegida, o las que falten de su rechazo si era una versión reducida.
+- `static fue_retirada(m: MotorTurno, cid: String) -> bool` — Lo último que le pasó en el Congreso fue que la retiraste, sin que antes la rechazaran (una versión reducida viene de un rechazo).
 - `static prob(m: MotorTurno, cid: String) -> float` — Probabilidad de que se apruebe si sigue en trámite (0 a 1); -1 si ya no está.
 - `static prever(m: MotorTurno, cid: String, id: String) -> Dictionary` — Qué pasaría (solo lectura): {puede, razon, movimientos, capital, aprobacion, pide, rechaza, aliados, espera}.
 - `static aplicar(t: TablaCongreso, cid: String, id: String) -> Dictionary` — Retira el proyecto (ya verificado) y lo anota en el registro. Devuelve lo previsto más {ok, texto}.

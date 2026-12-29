@@ -23,6 +23,7 @@ func _ir() -> void:
 	_mano(datos)
 	_sin_trampas(datos)
 	_comision_y_noticia(datos)
+	_mano_contra_votos(datos)
 	_replay(datos)
 	_aviso(datos)
 	for tam: Vector2i in [Vector2i(390, 693), Vector2i(390, 844), Vector2i(1280, 720)]:
@@ -148,6 +149,30 @@ func _sin_trampas(datos: Dictionary) -> void:
 	_check(falta == int(datos["leyes"]["agenda"]["semanas_art68_origen"]) and bool(r.agenda.reingresar_reducida(c2).get("ok", false)), "rechazada en su cámara de origen, vuelve reducida")
 	_semana(r)
 	_check(bool(r.mod.tabla.decidir("retirar", c2, "silencio").get("ok", false)) and RegistroLeyes.semanas_espera(r, c2) == falta - 1, "retirar la reducida no borra el año del Art. 68 (%d)" % RegistroLeyes.semanas_espera(r, c2))
+	var q := _gob(datos)  # rechazada en la cámara revisora: la espera corta, no el año; y en otro gobierno la espera sigue
+	var c4 := _presentar(q, "simple")
+	q.agenda.liberar_rechazada(c4, false)
+	q.estado.agenda.clear()
+	q.estado.pa_actual = 10
+	q.agenda.reingresar_reducida(c4)
+	q.estado.registro_acciones.clear()  # como al pasar a otro gobierno: la espera no depende del registro
+	_semana(q)
+	var corta := int(datos["leyes"]["agenda"]["cooldown_rechazo_semanas"]) - 1
+	var x4 := q.mod.tabla._buscar(c4)
+	var sin_bono: Dictionary = (x4["p"] as Dictionary).duplicate(true)
+	sin_bono.erase("recargo_extra")
+	q.estado.indicadores["cohesion"] = 40.0
+	for cap in range(100, -1, -5):
+		q.estado.indicadores["capital"] = float(cap)
+		if q.agenda.prob_hoy(sin_bono, true) < 0.9:
+			break
+	_check(q.agenda.prob_hoy(x4["p"], true) > q.agenda.prob_hoy(sin_bono, true), "el bono de la versión reducida cuenta en la probabilidad")
+	_check(int(RetiroLey.prever(q, c4, "silencio")["espera"]) == maxi(corta, 4), "rechazada en la revisora: quedan %d semanas (%d)" % [corta, int(RetiroLey.prever(q, c4, "silencio")["espera"])])
+	q.mod.movil._retirar(q, c4)
+	_check(RegistroLeyes.semanas_espera(q, c4) == corta, "si la retira una movilización tampoco se borra la espera (%d)" % RegistroLeyes.semanas_espera(q, c4))
+	r.estado.registrar_accion("votacion", {"carta": c2, "aprobada": false})
+	_check(RetiroLey.pagado(r, c2) == 0.0, "tras una votación la cuenta parte de cero")
+	_check(not RetiroLey.fue_retirada(r, c2), "una reducida retirada venía de un rechazo")
 	var co: Dictionary = datos["leyes"]["coalicion"]
 	for o in RetiroLey.cfg(m.mod.tabla)["opciones"]:
 		_check(float(co["bono_carta_afin"]) + float(o["pide"]) <= 0.0 and float(o["rechaza"]) - float(co["penal_carta_rechazada"]) <= 0.0, "%s: presentar y retirar no deja aliados más contentos" % o["id"])
@@ -157,6 +182,24 @@ func _sin_trampas(datos: Dictionary) -> void:
 	_semana(m)
 	m.estado.coalicion.clear()
 	_check(String(m.mod.tabla.verificar("retirar", c3, "acordar").get("razon", "")) == "retiro_sin_aliados", "sin coalición no hay con quién acordarlo")
+
+
+func _mano_contra_votos(datos: Dictionary) -> void:
+	## Lo que dice la hoja de una ley de la mano es lo que pasa al votarla.
+	var m := _gob(datos)
+	var tipo := "ley_simple"
+	var p := {"carta_id": "", "tipo_ley": tipo, "neg": {}}
+	var peor := 0.0
+	for coh in [60.0, 45.0, 35.0]:
+		for cap in [80.0, 50.0, 30.0]:
+			m.estado.indicadores["cohesion"] = coh
+			m.estado.indicadores["capital"] = cap
+			var si := 0
+			for i in 400:
+				si += 1 if bool(m.legal.votar(m.estado, tipo)["aprobada"]) else 0
+			var tc := m.agenda._prob_tc(tipo)
+			peor = maxf(peor, absf(m.agenda.prob_hoy(p, false) - tc * float(si) / 400.0))
+	_check(peor < 0.09, "la probabilidad de la mano calza con 400 votaciones (peor diferencia %.2f)" % peor)
 
 
 func _comision_y_noticia(datos: Dictionary) -> void:
