@@ -3021,6 +3021,8 @@ Cambio de la aprobación media del gobierno contra la misma partida sin puntos (
 
 **Equilibrio** (dificultad normal, mismas semillas en main y en la rama, 48 por estilo; gobiernan 30 y 29). Sin rasgos: aprobación media experto 65,8 → 65,6 (−0,20 ± 0,19) y humano 53,0 → 52,8 (−0,25 ± 0,16); caja media −0,4 ± 0,3 y −0,1 ± 0,1; mismas caídas. Con «gran orador» y «tuitero» (24 semillas, 17 y 13 gobiernos): +0,05 ± 0,10 y +0,40 ± 0,49. Después, los eventos con continuación bajaron su peso de 0,1 a 0,04 para que no taparan a los demás; repetido con 12 semillas (10 y 7 gobiernos): +0,02 ± 0,13 y +0,35 ± 0,58.
 
+**Reserva del contenido escrito:** con una familia más, la de medios bajó de 1,0 a 0,93 eventos por mandato (`test_contenido_vivo` pide 1). La cuota de la reserva en el cupo compartido sube de 0,22 a 0,24 y la de medios de 0,23 a 0,25: vuelve a 1,0, y las agendas del elenco quedan en 12,8 por mandato (mínimo 10).
+
 **Épocas:** los quince eventos piden 1990 o 2010 (`tools/epocas_eventos_genericos.json`); la Colonia quita ahora 359 de 362.
 
 **Segundo revisor (29-dic-2026):** jugó 69 gobiernos con dos rasgos; textos, traducciones y repeticiones bien. Corregido: «Restringir autos» era mejor en todo que «Llamar a no encender la leña» (ahora cuesta 1 de capital), Chacalluta desde 2022 (la gente varada queriendo salir es de 2023), la emergencia ambiental desde 2010 (el recambio de estufas parte en 2011) y el bono ya no es «de invierno» porque salía en cualquier mes. La prueba revisa ahora también que ninguna opción de las once crisis regionales sobre.
