@@ -13,6 +13,14 @@
    "gobierno": 8.0,
    "oposicion": -8.0
   },
+  "apoyo_inicio": {
+   "gob_balmaceda_1886": {
+    "nacional_1886": "dividido",
+    "radical_1886": "dividido",
+    "conservador_1886": "dividido",
+    "democratico_1887": "dividido"
+   }
+  },
   "lider_neutro": "Jefatura de bancada {sigla}",
   "nombre_generico": "Bancada {n} ({bloque})",
   "sigla_generica": "B{n}",

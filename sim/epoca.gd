@@ -94,9 +94,11 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 	var agregar: Array = []
 	var usados := {"id": {}, "sigla": {}, "nombre": {}}
 	var apoyo := {}  # bandos del gobierno histórico más contentos al entrar a tu coalición, los de oposición menos (EscenarioApoyo)
+	var al_inicio: Dictionary = (cfg.get("apoyo_inicio", {}) as Dictionary).get(gob_id, {})  # posición al empezar el gobierno, si no es la del paquete
 	for i in range(bandos.size()):
 		agregar.append(_partido(datos, bandos[i], i, esc_sen[i], esc_cam[i], usados, cfg, r, nombres_reales))
-		var pts := float((cfg.get("apoyo_posicion", {}) as Dictionary).get(String(bandos[i].get("posicion", "")), 0.0))
+		var pos := String(al_inicio.get(String(bandos[i].get("id", "")), bandos[i].get("posicion", "")))
+		var pts := float((cfg.get("apoyo_posicion", {}) as Dictionary).get(pos, 0.0))
 		if pts != 0.0:
 			apoyo[String(agregar[i]["id"])] = pts
 	var desde := String(g["desde"]).left(4)

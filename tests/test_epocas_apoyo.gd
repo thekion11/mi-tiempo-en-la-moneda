@@ -43,16 +43,39 @@ func _escenarios(datos: Dictionary) -> void:
 			var esc := Epoca.a_escenario(datos, Epoca.cargar(String(e["id"])), String(gi["id"]))
 			var a: Dictionary = esc.get(EscenarioApoyo.CAMPO, {})
 			con += 1 if not a.is_empty() else 0
+			var al_inicio: Dictionary = (cfg.get("apoyo_inicio", {}) as Dictionary).get(String(gi["id"]), {})
 			for p in (esc["partidos"] as Dictionary).get("agregar", []):
 				var esperado := 0.0
 				for pos in pesos.keys():
 					if String(alias.get(pos, "")) == String(p.get("alias_bloque", "")):
 						esperado = float(pesos[pos])
+				for bid in al_inicio.keys():  # posición al empezar el gobierno, si el paquete trae la de otro momento
+					if String(p["id"]) == Epoca.PREFIJO + String(bid):
+						esperado = float(pesos.get(String(al_inicio[bid]), 0.0))
 				if float(a.get(String(p["id"]), 0.0)) != esperado or (esperado == 0.0 and a.has(String(p["id"]))):
 					malos += 1
 			if not Escenario.errores(esc, datos).is_empty():
 				malos += 1
 	_check(con >= 70 and malos == 0, "apoyo inicial según la posición en los gobiernos (%d con el campo, %d diferencias o errores)" % [con, malos])
+
+
+func _balmaceda(datos: Dictionary) -> void:
+	## Revisión del 29-dic: el paquete de Balmaceda 1886 trae las posiciones de la guerra civil de 1891. Al asumir lo apoyaba la Coalición
+	## Liberal y su rival era la candidatura de Vergara (liberales disidentes); las fuentes no coinciden en nacionales y radicales, y el
+	## Partido Democrático se fundó en 1887: esos parten sin inclinación (indice.json › escenario.apoyo_inicio). El alias del bloque no cambia.
+	var esc := Epoca.a_escenario(datos, Epoca.epoca_de("gob_balmaceda_1886"), "gob_balmaceda_1886")
+	var a: Dictionary = esc.get(EscenarioApoyo.CAMPO, {})
+	_check(float(a.get("ep_liberal_gobiernista_1886", 0.0)) > 0.0, "Balmaceda 1886: los liberales de gobierno parten más contentos (%s)" % str(a))
+	_check(float(a.get("ep_liberal_opositor_1886", 0.0)) < 0.0, "Balmaceda 1886: los disidentes de Vergara parten menos contentos")
+	for bid in ["ep_nacional_1886", "ep_radical_1886", "ep_conservador_1886", "ep_democratico_1887"]:
+		_check(not a.has(bid), "Balmaceda 1886: %s parte sin inclinación" % bid)
+	var alias := {}
+	for p in (esc["partidos"] as Dictionary).get("agregar", []):
+		alias[String(p["id"])] = String(p.get("alias_bloque", ""))
+	_check(alias.get("ep_nacional_1886", "") == "Oposición", "Balmaceda 1886: el bloque del Partido Nacional sigue siendo el del paquete (%s)" % alias.get("ep_nacional_1886", ""))
+	_check(Escenario.errores(esc, datos).is_empty(), "Balmaceda 1886: el escenario sigue siendo válido")
+	var otro := Epoca.a_escenario(datos, Epoca.epoca_de("gob_jorge_montt_1891"), "gob_jorge_montt_1891")
+	_check(not (otro.get(EscenarioApoyo.CAMPO, {}) as Dictionary).is_empty(), "la corrección es solo de Balmaceda 1886: Jorge Montt 1891 sigue con su inclinación")
 
 
 func _partida(datos: Dictionary) -> void:
@@ -113,6 +136,7 @@ func _malos(datos: Dictionary) -> void:
 func _init() -> void:
 	var datos := Datos.cargar_todo()
 	_escenarios(datos)
+	_balmaceda(datos)
 	_partida(datos)
 	_malos(datos)
 	print("OK test_epocas_apoyo" if fallos == 0 else "FALLOS: %d" % fallos)

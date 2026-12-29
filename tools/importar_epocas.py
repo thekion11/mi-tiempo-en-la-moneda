@@ -391,7 +391,7 @@ def verificar() -> int:
             err.append(f"{e['archivo']}: los gobiernos no coinciden con indice.json")
         err += [f"{e['archivo']}: {x}" for x in ec.revisar_paquete(p, validos, regex, vetados_id)]
         err += [f"{e['archivo']}: {x}" for g in p.get("gobiernos", []) for x in ec.revisar_inflacion(g, esc.get("economia", {}))]
-    err += ec.revisar_bando_curado(neutros.get("bando_gobernante", {}), por_id)
+    err += ec.revisar_bando_curado(neutros.get("bando_gobernante", {}), por_id) + ec.revisar_apoyo_inicio(esc.get("apoyo_inicio", {}), neutros.get("escenario", {}).get("apoyo_inicio", {}), por_id)
     err += [f"indice.json: escenario.congreso.sin_congreso_gobiernos nombra «{g}», que no es un gobierno" for g in esc.get("congreso", {}).get("sin_congreso_gobiernos", []) if g not in por_id]
     for ruta, texto in ec.recorrer_textos(ind):
         err += [f"indice.json: nombre no utilizable «{f}» en {ruta}" for f, _p, _a, _b in ec.menciones(texto, regex)]
@@ -430,7 +430,7 @@ def autoprueba(validos: dict, regex: list, vetados_id: set) -> list:
         romper(p)
         if not ec.revisar_paquete(p, validos, regex, vetados_id):
             err.append(f"autoprueba: la revisión no detecta «{nombre}»")
-    err += ec.autoprueba_bando_curado()
+    err += ec.autoprueba_bando_curado() + ec.autoprueba_apoyo_inicio()
     if ec.revisar_corte("2025-12-22", "2026-12-22"):
         err.append("autoprueba: una fecha de corte de un año antes se rechaza")
     for malo in ("2026-01-01", "2025", None, "ayer"):
