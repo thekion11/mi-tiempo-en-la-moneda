@@ -255,7 +255,7 @@ func _tres_ocultos(raiz: Control) -> void:
 
 func _presupuesto_compartido(raiz: Control) -> void:
 	## Con el presupuesto de verdad (8 ms) y piezas de 2 ms, tres ocultos no suman 8 ms cada uno: entre todos, a lo más 4 piezas
-	## antes de agotarlo más la segura del turno, 5 (antes, 12). Holgura: se pide a lo más 6.
+	## antes de agotarlo más la segura del turno, 5 (sin turnos, 6; sin presupuesto compartido, 12). La carga solo baja la cuenta: tope estricto de 5.
 	var cols: Array = []
 	for k in range(3):
 		var col := VBoxContainer.new()
@@ -280,7 +280,7 @@ func _presupuesto_compartido(raiz: Control) -> void:
 		var ahora: int = total.call()
 		max_por_cuadro = maxi(max_por_cuadro, ahora - antes)
 		antes = ahora
-	_check(max_por_cuadro >= 1 and max_por_cuadro <= 6, "presupuesto compartido: piezas de 2 ms, a lo más 6 por cuadro entre tres armados (%d)" % max_por_cuadro)
+	_check(max_por_cuadro >= 1 and max_por_cuadro <= 5, "presupuesto compartido: piezas de 2 ms, a lo más 5 por cuadro entre tres armados (%d)" % max_por_cuadro)
 	_check(cols.all(func(c: Node) -> bool: return c.get_child_count() == 8), "presupuesto compartido: todos terminan")
 	for c: Node in cols:
 		c.queue_free()

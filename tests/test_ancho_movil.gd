@@ -163,6 +163,7 @@ func _correr() -> void:
 		for p in PESTANAS:
 			dia._abrir_panel(p)
 			await _cuadros(4)
+			await _armado()  # Congreso y Comité se arman por partes: medir con todo armado
 			_anchos(dia, "%s ×%.1f, pestaña %s" % [idioma, maxf(1.0, float(pasada[1])), p])
 			if p == "congreso":
 				_check(dia.find_child("SillasTC", true, false) != null, "%s: falta la grilla de las sillas del Tribunal en Congreso (la prueba no la estaría mirando)" % idioma)

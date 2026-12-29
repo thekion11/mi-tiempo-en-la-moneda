@@ -24,7 +24,8 @@ extends RefCounted
 ## menos una pieza por cuadro (también con presupuesto_ms casi 0, o si otro ya gastó el del cuadro), así que con dos paneles a la
 ## vista armándose a la vez el cuadro puede pasarse en lo que tarde una pieza. Entre los ocultos (sin ninguno a la vista) solo uno
 ## por cuadro tiene esa pieza segura, por turnos; los demás avanzan con lo que sobre del presupuesto, así que con varios ocultos
-## el cuadro se pasa a lo más en una pieza y ninguno queda sin avanzar.
+## el cuadro se pasa a lo más en la pieza que empezó antes de agotarse el presupuesto más la segura del turno,
+## y ninguno queda sin avanzar.
 
 const PRESUPUESTO_MS := 8.0  # armado por cuadro; su diseño en pantalla cuesta otro tanto
 const META_GUARDIA := "armado_por_partes"  # + el id del armador: uno por armador, aunque dos compartan ancla
