@@ -2451,5 +2451,41 @@
   {"id": "boletin_12091_paridad", "institucion": "BCN Historia de la Ley 21.356", "titulo": "Moción boletín 12.091-03 que consagra la paridad de género en los directorios de las empresas y sociedades anónimas (incluidas las privadas), de 12 de septiembre de 2018 (Sesión 52, Legislatura 366); refundida con el boletín 9.858-03 (14-ene-2015, solo empresas públicas) en la Ley 21.356", "url": "https://www.bcn.cl/historiadelaley/historia-de-la-ley/vista-expandida/7892/", "fecha_corte": "2026-12-29", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-29"},
   {"id": "ley_21645", "institucion": "BCN LeyChile", "titulo": "Ley 21.645 (29-dic-2023): el empleador debe ofrecer trabajo a distancia o teletrabajo a quien cuida a un niño menor de catorce años o a una persona con discapacidad o dependencia", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1199604", "fecha_corte": "2026-12-29", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-29"},
   {"id": "ley_21356", "institucion": "Diario Oficial de la República de Chile", "titulo": "Ley 21.356 Establece la representación de género en los directorios de las empresas públicas y sociedades del Estado que indica, publicada 03-jul-2021: un mismo género no puede exceder el 60 % del directorio", "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2021/07/03/42993/01/1971557.pdf", "fecha_corte": "2026-12-29", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-29"},
-  {"id": "ley_21757", "institucion": "Cuatrecasas (nota sobre la Ley 21.757)", "titulo": "Ley 21.757 Más mujeres en directorios, publicada 19-ago-2025: sociedades anónimas abiertas y especiales, tope sugerido por sexo de 80 %, 70 % y 60 % desde el séptimo año, y deber de informar las razones a la CMF si no se cumple", "url": "https://www.cuatrecasas.com/es/latam/art/ley-21757-aumenta-participacion-mujeres-directorios", "fecha_corte": "2026-12-29", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-29"}
+  {"id": "ley_21757", "institucion": "Cuatrecasas (nota sobre la Ley 21.757)", "titulo": "Ley 21.757 Más mujeres en directorios, publicada 19-ago-2025: sociedades anónimas abiertas y especiales, tope sugerido por sexo de 80 %, 70 % y 60 % desde el séptimo año, y deber de informar las razones a la CMF si no se cumple", "url": "https://www.cuatrecasas.com/es/latam/art/ley-21757-aumenta-participacion-mujeres-directorios", "fecha_corte": "2026-12-29", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-29"},
+  {
+    "id": "memoriachilena_intendencias_1786",
+    "institucion": "Memoria Chilena (Biblioteca Nacional)",
+    "titulo": "Reformas borbónicas: desde 1786 se aplica en Chile el sistema de Intendencias; los intendentes y subdelegados reemplazan a los corregidores como autoridades locales",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-97310.html",
+    "fecha_corte": "2026-12-28",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-29",
+    "nota": "Leído el texto de la página el 29-dic-2026 (minisitio La Real Audiencia)."
+  },
+  {
+    "id": "mc_constitucion_1833",
+    "institucion": "Memoria Chilena (Biblioteca Nacional)",
+    "titulo": "La Constitución de 1833: promulgada y publicada el 25 de mayo de 1833, reemplazando al texto de 1828",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-3506.html",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": false,
+    "fecha_consulta": "2026-12-29",
+    "nota": "Leído el resumen de la búsqueda; BCN (Historia Política) da la misma fecha: «jurada y promulgada el 25 de mayo de 1833, bajo el gobierno de José Joaquín Prieto»."
+  },
+  {
+    "id": "caravelle_intendencias_1810_1833",
+    "institucion": "Caravelle (Presses universitaires du Mirail), Lucrecia Enríquez",
+    "titulo": "Las intendencias y el gobierno interior de Chile entre 1810 y 1833: el régimen de intendencias se mantuvo, modificado desde la Junta de 1810 y disputado entre centralismo y federación en la década de 1820, hasta su implantación constitucional en 1833 (art. 116: el intendente, agente natural e inmediato del Presidente)",
+    "url": "https://journals.openedition.org/caravelle/2505",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-29",
+    "nota": "Leído el resumen del artículo; la cita del art. 116 viene del extracto de la sección «Intendentes y federalismo»."
+  }
 ]

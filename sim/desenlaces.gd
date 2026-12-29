@@ -7,10 +7,13 @@ extends RefCounted
 ## margen de una derrota y los mandatos seguidos. El final es el primero de leyes.json › desenlaces › lista cuyas condiciones se cumplen
 ## (campo_min, campo_max, motivo, carta_ejecutada, tramo_min, tramo_max). El tramo mínimo y máximo evitan que el final contradiga el tramo
 ## de legado que la pantalla de fin muestra al lado. El relato (párrafos y destinos de los personajes) lo arma RelatoDesenlace.
+## Repaso del 29-dic-2026 (G-G1 y G-G2): los finales `secundario` (la reelección) no compiten por el final: son una línea del epílogo
+## aparte; y si el periodo no tuvo campaña (segundo mandato seguido, gobierno de época o escenario que parte gobernando, modo
+## historia), no se podía prometer: los finales que juzgan promesas no corren y el legado de promesas no se exige (`hubo_campana`).
 ## Solo lectura y determinista: no toca el estado ni usa el RNG del motor. Textos en data/desenlaces.json (fuera de la huella).
 
 const RUTA_TEXTOS := "res://data/desenlaces.json"
-const ESPECIALES := ["id", "motivo", "carta_ejecutada", "tramo_min", "tramo_max"]
+const ESPECIALES := ["id", "motivo", "carta_ejecutada", "tramo_min", "tramo_max", "secundario"]
 
 static var _textos: Dictionary = {}
 
@@ -76,10 +79,10 @@ static func emergencias(m: MotorTurno) -> Dictionary:
 
 
 static func resumen(m: MotorTurno) -> Dictionary:
-	## Ejes del periodo recién cerrado (o en curso), con números y nombres para el relato. Campos numéricos: aprobacion, fiscal, cohesion,
+	## Ejes del periodo recién cerrado (o en curso), con números y nombres para el relato. Campos numéricos: aprobacion, fiscal, ahorro (caja más FEES), cohesion,
 	## capital, crecimiento (valor menos media), legado, promesas, promesas_cumplidas, leyes, rechazos, rechazo_frac, obras, lineas_metro,
 	## empresas, escandalos, escandalos_ano, crisis, crisis_ano (emergencias), rupturas, renuncias, traiciones, region_alta, region_baja,
-	## region_dif, margen_voto, voto, semanas, mandatos, caidas_previas, puntaje, puntaje_carrera. Textos: motivo, tramo, tramo_nombre, dificultad, region, region_fria, nivel_carrera.
+	## region_dif, margen_voto, voto, semanas, mandatos, caidas_previas, puntaje, puntaje_carrera, hubo_campana y puede_postular (0 o 1). Textos: motivo, tramo, tramo_nombre, dificultad, region, region_fria, nivel_carrera.
 	var e := m.estado
 	var reg := e.registro_acciones
 	var emerg := emergencias(m)
@@ -107,6 +110,7 @@ static func resumen(m: MotorTurno) -> Dictionary:
 	r["motivo"] = motivo
 	r["aprobacion"] = e.ind("aprobacion")
 	r["fiscal"] = e.ind("fiscal")
+	r["ahorro"] = r["fiscal"] + float((e.extra.get("fees", {}) as Dictionary).get("monto", float(m.catalogo_leyes.get("fondo_estabilizacion", {}).get("inicial", 0.0)))) - float(e.extra.get("fees_heredado", 0.0))  # caja más el FEES, sin lo que dejó un gobierno anterior (logros de ahorro; la regla de ahorro traspasa la caja sobre 28 al fondo)
 	r["cohesion"] = e.ind("cohesion")
 	r["capital"] = e.ind("capital")
 	var vals: Dictionary = e.economia.get("valores", {})  # se lee sin completar el estado económico (MotorEconomia.valor lo crearía)
@@ -114,9 +118,10 @@ static func resumen(m: MotorTurno) -> Dictionary:
 	var total := e.promesas_campana.size()
 	r["promesas"] = total
 	r["modo_historia"] = ModoHistoria.id_de(e) != ""  # sin campaña no hubo promesas: los finales que dependen de cuántas hiciste no corren
+	r["hubo_campana"] = 1 if hubo_campana(m) else 0
 	r["epoca"] = FinEpoca.de_epoca(m)  # repaso 2 (G-G2): un gobierno de época tampoco tuvo campaña ni promesas
 	r["epoca_antigua"] = FinEpoca.antigua(m)  # G-G3: antes de 1990, sin personajes ni obras del Chile de hoy en el relato
-	r["puede_postular"] = 1 if m.mod.reeleccion.podra_postular() else 0  # G-G1: los finales de reelección piden poder postular de verdad
+	r["puede_postular"] = 1 if motivo == "fin_mandato" and m.mod.reeleccion.podra_postular() else 0  # G-G1: lo mismo que ofrece la pantalla de fin
 	r["promesas_cumplidas"] = total - e.promesas_pendientes().size()
 	r["legado"] = m.mandato.fraccion_legado()
 	r["obras"] = m.mandato.obras_periodo()  # solo las del periodo (revisión 16-dic, C3)
@@ -154,6 +159,19 @@ static func resumen(m: MotorTurno) -> Dictionary:
 	r["nivel_carrera"] = String(lc["nivel"])
 	r["cartas_ejecutadas"] = e.cartas_ejecutadas
 	return r
+
+
+static func hubo_campana(m: MotorTurno) -> bool:
+	## ¿El periodo en curso pasó por una campaña, la única etapa donde se hacen promesas (MotorCartas)? No en el modo historia, en el segundo
+	## mandato seguido («Seguir gobernando»: la última entrada «continuar» trae «segundo») ni en el primer periodo de un escenario que
+	## parte en el gobierno (InicioEscenario: gobiernos de época y escenarios). Lee el estado sin tocarlo.
+	var e := m.estado
+	if ModoHistoria.id_de(e) != "":
+		return false
+	for i in range(e.entradas.size() - 1, -1, -1):
+		if String(e.entradas[i].get("tipo", "")) == "continuar":
+			return not bool(e.entradas[i].get("segundo", false))
+	return not InicioEscenario.es_gobierno(e.partido.get("escenario"))
 
 
 static func _traiciones(m: MotorTurno, r: Dictionary) -> void:
@@ -216,7 +234,7 @@ static func cumple(cond: Dictionary, r: Dictionary, cfg_legado: Dictionary) -> b
 		var clave := String(k)
 		var v: Variant = cond[k]
 		match clave:
-			"id":
+			"id", "secundario":
 				pass
 			"carta_ejecutada":
 				if not (r.get("cartas_ejecutadas", {}) as Dictionary).has(String(v)):
@@ -249,25 +267,41 @@ static func _en_tramo(tramo: String, limite: String, es_min: bool, cfg: Dictiona
 
 static func elegir(r: Dictionary, leyes: Dictionary) -> String:
 	## Final de leyes.json › desenlaces › lista que el resumen cumple ("" si ninguno: no debería pasar). Derrota y caída: el primero de
-	## la lista. Fin de mandato (§R13): uno de `prioridad` si se cumple; si no, el más destacado (_destaca); empate, el primero. En un gobierno
-	## de época también rigen desenlaces › epoca_condiciones (sin sumar al bono de _destaca).
+	## la lista. Fin de mandato (§R13): uno de `prioridad` si se cumple; si no, el más destacado (_destaca); empate, el primero. Los
+	## `secundario` (la reelección) no compiten: los da `secundario()`. Sin campaña en el periodo (modo historia, gobierno de época,
+	## segundo mandato seguido) no se pudo prometer: se saltan los finales con `promesas_max` y no se exige `legado_min` (se juzga por
+	## los demás ejes; repaso 29-dic, G-G2). En un gobierno de época también rigen desenlaces › epoca_condiciones (sin sumar al bono de _destaca).
 	var cfg: Dictionary = leyes["desenlaces"]
+	var sin_promesas := bool(r.get("modo_historia", false)) or bool(r.get("epoca", false)) or not bool(r.get("hubo_campana", 1))
 	var mejor := ""
 	var mejor_v := -INF
 	for f in cfg["lista"]:
-		if (bool(r.get("modo_historia", false)) or bool(r.get("epoca", false))) and f.has("promesas_max"):
-			continue  # modo historia (ronda 13) y épocas (repaso 2, G-G2): sin campaña no hubo promesas que juzgar
-		if String(f["motivo"]) != String(r["motivo"]) or not cumple(f, r, leyes["legado_carrera"]):
+		if bool(f.get("secundario", false)) or (sin_promesas and f.has("promesas_max")):
+			continue
+		var cond: Dictionary = f
+		if sin_promesas and f.has("legado_min"):
+			cond = f.duplicate()
+			cond.erase("legado_min")
+		if String(f["motivo"]) != String(r["motivo"]) or not cumple(cond, r, leyes["legado_carrera"]):
 			continue
 		if bool(r.get("epoca", false)) and not cumple(cfg.get("epoca_condiciones", {}).get(String(f["id"]), {}), r, leyes["legado_carrera"]):
 			continue  # repaso del 29-dic: en las épocas, condiciones extra (techo de aprobación y largo mínimo de «sobreviviente»)
 		if String(r["motivo"]) != "fin_mandato" or (cfg.get("prioridad", []) as Array).has(String(f["id"])):
 			return String(f["id"])
-		var v := _destaca(f, r, cfg.get("escalas", {}), float(cfg.get("bono_condicion", 0.0)))
+		var v := _destaca(cond, r, cfg.get("escalas", {}), float(cfg.get("bono_condicion", 0.0)))
 		if v > mejor_v:
 			mejor_v = v
 			mejor = String(f["id"])
 	return mejor
+
+
+static func secundario(r: Dictionary, leyes: Dictionary) -> String:
+	## Línea secundaria del epílogo (repaso 29-dic, G-G1): el primer final `secundario` de la lista que el resumen cumple, o "". La
+	## reelección no tapa el final del gobierno: se cuenta aparte, y solo si de verdad puedes ir a ella (`puede_postular`).
+	for f in leyes["desenlaces"]["lista"]:
+		if bool(f.get("secundario", false)) and String(f["motivo"]) == String(r["motivo"]) and cumple(f, r, leyes["legado_carrera"]):
+			return String(f["id"])
+	return ""
 
 
 static func _destaca(f: Dictionary, r: Dictionary, escalas: Dictionary, bono: float) -> float:
@@ -288,11 +322,17 @@ static func _destaca(f: Dictionary, r: Dictionary, escalas: Dictionary, bono: fl
 
 
 static func calcular(m: MotorTurno) -> Dictionary:
-	## Final del periodo con su relato: {id, titulo, texto (primer párrafo), parrafos, destinos: [{id, nombre, cargo, texto}], tramo, resumen}.
+	## Final del periodo con su relato: {id, titulo, texto (primer párrafo), parrafos, destinos: [{id, nombre, cargo, texto}], tramo, resumen,
+	## reeleccion: {id, titulo, texto} o {}}. La reelección va también como párrafo del relato, antes del legado.
 	var r := resumen(m)
 	var id := elegir(r, m.catalogo_leyes)
 	if id == "":
-		return {"id": "", "titulo": "Fin de partida", "texto": "", "parrafos": [], "destinos": [], "tramo": String(r["tramo"]), "resumen": r}
+		return {"id": "", "titulo": "Fin de partida", "texto": "", "parrafos": [], "destinos": [], "tramo": String(r["tramo"]), "resumen": r, "reeleccion": {}}
+	r["reeleccion"] = secundario(r, m.catalogo_leyes)
 	var parrafos := RelatoDesenlace.parrafos(m, id, r)
+	var sec := {}
+	if String(r["reeleccion"]) != "":
+		var ts: Dictionary = textos()["finales"].get(String(r["reeleccion"]), {})
+		sec = {"id": String(r["reeleccion"]), "titulo": String(ts.get("titulo", r["reeleccion"])), "texto": RelatoDesenlace.linea_reeleccion(m, r)}
 	return {"id": id, "titulo": String(textos()["finales"].get(id, {}).get("titulo", id)), "texto": parrafos[0] if not parrafos.is_empty() else "",
-		"parrafos": parrafos, "destinos": RelatoDesenlace.destinos(m, r), "tramo": String(r["tramo"]), "resumen": r}
+		"parrafos": parrafos, "destinos": RelatoDesenlace.destinos(m, r), "tramo": String(r["tramo"]), "resumen": r, "reeleccion": sec}

@@ -1998,7 +1998,7 @@
    "apoyo": [
     "Esta vez cumplió. Lo reconozco, y eso que no me cuesta poco.",
     "Bien. En {lugar} esto se celebra, pero seguimos atentos.",
-    "Lo apoyo en esto, y que conste que no es costumbre.",
+    "En esto cuente conmigo, y que conste que no es costumbre.",
     "Así sí, Presidente. Siga así y nos vamos a entender.",
     "Para ser honesto, no lo esperaba. Bien hecho.",
     "Esto se lo reconocen en {lugar}. Ahora no lo arruine.",
@@ -2099,13 +2099,13 @@
   },
   "caudillo": {
    "saludo": [
-    "¡Presidente! En {lugar} lo esperan con asado, no se me haga el difícil.",
+    "¡Presidente! En {lugar} hay asado esperando, no se me ponga difícil.",
     "Buenos días. Vengo en nombre de toda la gente de {lugar}, que es mucha.",
     "Aquí me tiene. Usted sabe que en {lugar} mando yo, ¿no?",
     "Presidente, un abrazo. Ahora, hablemos de lo nuestro.",
     "¡Presidente! Le traje saludos de medio {lugar}. La otra mitad viene la próxima vez.",
     "Usted y yo nos entendemos. Siempre lo he dicho en {lugar}.",
-    "Buenos días, Presidente. Pasaba por Santiago y dije: vamos a verlo."
+    "Buenos días, Presidente. Pasaba por Santiago y dije: vamos a saludar."
    ],
    "apoyo": [
     "¡Eso es, Presidente! En {lugar} se lo vamos a agradecer en grande.",
@@ -2118,7 +2118,7 @@
    ],
    "critica": [
     "En {lugar} ya preguntan si usted sabe dónde queda.",
-    "Yo lo apoyé y ahora me deja mal parado con mi gente.",
+    "Yo le di mi apoyo y ahora me deja mal parado con mi gente.",
     "Así no se trata a {lugar}, Presidente.",
     "Me prometieron mucho y me cumplieron poco.",
     "Usted no conoce {lugar} como yo, y se nota.",
@@ -2163,6 +2163,8 @@
   },
   "cargo_gobernador": "Gobernador regional de {region}",
   "cargo_gobernadora": "Gobernadora regional de {region}",
+  "cargo_antes": [{"hasta": "1785-12-31", "gobernador": "Corregidor de {region}", "gobernadora": "Corregidora de {region}", "nombra": "corona", "fuente_hasta": "memoriachilena_intendencias_1786", "nota": "En la Colonia, antes de las intendencias de 1786, el territorio lo administraban corregidores, autoridades del régimen colonial de la Corona."}, {"hasta": "1810-09-17", "gobernador": "Intendente de {region}", "gobernadora": "Intendenta de {region}", "nombra": "corona", "fuente_hasta": "mc_primera_junta_1810", "nota": "Desde 1786 los intendentes reemplazan a los corregidores (reformas borbónicas de la monarquía, memoriachilena_intendencias_1786); son autoridades de la Corona hasta la Primera Junta de Gobierno del 18-sep-1810."}, {"hasta": "1833-05-24", "gobernador": "Intendente de {region}", "gobernadora": "Intendenta de {region}", "nombra": "transicion", "fuente_hasta": "mc_constitucion_1833", "nota": "Entre 1810 y 1833 el régimen de intendencias se mantiene, pero cambia con las juntas, la independencia y la disputa entre centralismo y federación de la década de 1820 (caravelle_intendencias_1810_1833): no hay una sola autoridad que los nombre."}, {"hasta": "2021-07-13", "gobernador": "Intendente de {region}", "gobernadora": "Intendenta de {region}", "nombra": "presidente", "fuente_hasta": "gobernadores_asumen_2021", "nota": "Desde la Constitución de 1833 (art. 116) el intendente es el agente natural e inmediato del Presidente (caravelle_intendencias_1810_1833); hasta el 13-jul-2021 la región la encabezaba un intendente nombrado por el Presidente; el 14-jul-2021 asumieron los primeros gobernadores regionales electos (Ley 21.073)."}],
+  "personas_desde": "1990-03-11", "personas_desde_fuente": "congreso_instalacion_1990", "personas_desde_nota": "Regla simple de la ficha de la región: en una partida de época anterior a la instalación del Congreso el 11-mar-1990 no aparecen los personajes de hoy (delegado, gobernador ni alcaldes); entre 1990 y el 13-jul-2021, el gobernador de hoy tampoco (la región la encabeza el intendente).",
   "cargo_alcalde": "Alcalde de {comuna}",
   "cargo_alcaldesa": "Alcaldesa de {comuna}",
   "pedido": {
