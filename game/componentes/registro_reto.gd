@@ -18,8 +18,10 @@ static func leer() -> Dictionary:
 				for c in ["viajes", "estrellas", "costo", "intentos"]:
 					if (v[k] as Dictionary).has(c) and not (v[k][c] is float or v[k][c] is int):
 						(v[k] as Dictionary).erase(c)
-				if v[k].has("viajes") and not v[k].has("estrellas"):
+				var viajes := float(v[k].get("viajes", 0.0))
+				if not v[k].has("estrellas") or not (viajes > 0.0 and viajes < 1e7):  # ninguna línea mueve diez millones al día
 					(v[k] as Dictionary).erase("viajes")
+				v[k]["estrellas"] = clampi(int(v[k].get("estrellas", 0)), 0, 3)
 	return res
 
 
@@ -36,8 +38,10 @@ static func _escribir(todo: Dictionary) -> void:
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
 		return
-	f.store_string(JSON.stringify(todo))
+	var bien := f.store_string(JSON.stringify(todo))
 	f.close()
+	if not bien:  # sin espacio: se queda lo anterior
+		return
 	DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(ruta))
 
 

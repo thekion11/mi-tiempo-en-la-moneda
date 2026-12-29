@@ -8,7 +8,7 @@ var reto: Dictionary = {}  # el reto, completo cuando avanzar() devuelve true
 var _l: LineasLibres
 var _parejas: Array = []
 var _k := 0  # pareja que se prueba: semanas seguidas, lejanas en la lista; con un cerro al medio o sin tipo que alcance, la que sigue
-var _paso := 0  # tipo y arco que se prueban
+var _paso := 0  # tipo, arco y cantidad de estaciones que se prueban
 
 
 static func centros(a: AnalisisLinea) -> Array:
@@ -74,8 +74,10 @@ func avanzar() -> bool:
 	## Prueba una línea simple más; true si el reto ya está listo. Así la pantalla lo prepara de a poco, sin detenerse.
 	var modos: Array = reto["regla"]["modos"]
 	var arcos: Array = _l.cfg()["reto"]["arcos"]
-	if _paso < modos.size() * arcos.size():
-		reto["meta"] = maxf(float(reto["meta"]), _simple(String(modos[_paso / arcos.size()]), float(arcos[_paso % arcos.size()])))
+	var ks: Array = _l.cfg()["reto"]["simple_estaciones"]
+	if _paso < modos.size() * arcos.size() * ks.size():
+		var i := _paso / ks.size()
+		reto["meta"] = maxf(float(reto["meta"]), _simple(String(modos[i / arcos.size()]), float(arcos[i % arcos.size()]), float(ks[_paso % ks.size()])))
 		_paso += 1
 		return false
 	if float(reto["meta"]) > 0.0 or _k >= _parejas.size() - 1:
@@ -86,27 +88,24 @@ func avanzar() -> bool:
 	return false
 
 
-func _simple(modo: String, arco: float) -> float:
-	## Los viajes de una línea simple entre los dos centros, recta o en arco hacia un lado; 0 si no alcanza o no cumple.
+func _simple(modo: String, arco: float, k: float) -> float:
+	## Los viajes de una línea simple entre los dos centros, recta o en arco hacia un lado, con esa parte de sus estaciones; 0 si no cumple.
 	var c: Dictionary = _l.cfg()["reto"]
 	var a: Vector2 = reto["a"]["p"]
 	var b: Vector2 = reto["b"]["p"]
 	var medio := a.lerp(b, 0.5) + (b - a).orthogonal() * arco * 2.0
-	for k in c["simple_estaciones"]:  # con todas sus estaciones o, si no alcanza, con menos
-		var n := maxi(3, roundi(_l.mapa().metros(a, b) / float(c["paso_simple_m"][modo]) * float(k)) + 1)
-		var est := PackedVector2Array()
-		for i in range(n):
-			var t := float(i) / (n - 1)
-			est.append(a.lerp(medio, t).lerp(medio.lerp(b, t), t))
-		var e := _l.estudiar({"modo": modo, "est": est})
-		if bool(revisar(_l, reto, est, e)["ok"]) and not _l.mapa().sube_cerro(e):
-			return float(e["viajes"])
-	return 0.0
+	var n := maxi(int(_l.cfg()["reglas"]["min_estaciones"]), roundi(_l.mapa().metros(a, b) / float(c["paso_simple_m"][modo]) * k) + 1)
+	var est := PackedVector2Array()
+	for i in range(n):
+		var t := float(i) / (n - 1)
+		est.append(a.lerp(medio, t).lerp(medio.lerp(b, t), t))
+	var e := _l.estudiar({"modo": modo, "est": est})
+	return float(e["viajes"]) if bool(revisar(_l, reto, est, e)["ok"]) and not _l.mapa().sube_cerro(e) else 0.0
 
 
 static func revisar(l: LineasLibres, r: Dictionary, est: PackedVector2Array, estudio: Dictionary) -> Dictionary:
 	## ¿Cumple el reto? {ok, razon («reto_sale» y «reto_llega», con la comuna que falta; «reto_tipo»; «reto_caro», con cuánto se pasa), …}.
-	if estudio.is_empty() or est.size() < 2:
+	if estudio.is_empty() or est.size() < int(l.cfg()["reglas"]["min_estaciones"]):
 		return {"ok": false, "razon": "linea_pocas_estaciones"}
 	if not (r["regla"]["modos"] as Array).has(String(estudio["modo"])):
 		return {"ok": false, "razon": "reto_tipo"}

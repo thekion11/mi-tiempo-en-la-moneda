@@ -70,7 +70,7 @@ static func leyenda(m: EditorLinea) -> void:
 	if (hay[0] as PackedVector2Array).is_empty() and (hay[1] as PackedVector2Array).is_empty():
 		return
 	var f := Tema.fuente_texto(600)
-	var textos: Array[String] = [Idioma.t("mil personas sin otra cerca"), Idioma.t("ya tenían")]
+	var textos: Array[String] = [Idioma.t("mil personas sin estación cerca"), Idioma.t("ya tenían")]
 	var x := 10.0
 	var y := m.size.y - m.abajo - 38.0
 	var ancho := 18.0

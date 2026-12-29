@@ -62,6 +62,7 @@ func _revisar() -> void:
 	al_reves.reverse()
 	_check(bool(RetoLinea.revisar(l, r, al_reves, l.estudiar({"modo": "buses", "est": al_reves}))["ok"]), "y al revés también")
 	_check(RetoLinea.revisar(l, r, est, l.estudiar({"modo": "metro", "est": est}))["razon"] == "reto_tipo", "con un tipo que no se permite, no")
+	_check(RetoLinea.revisar(l, r, _recta(r, 2), l.estudiar({"modo": "buses", "est": _recta(r, 2)}))["razon"] == "linea_pocas_estaciones", "dos estaciones no bastan, como en la partida")
 	var corta := est.slice(0, 4)
 	var falta := RetoLinea.revisar(l, r, corta, l.estudiar({"modo": "buses", "est": corta}))
 	_check(falta["razon"] == "reto_llega" and falta["comuna"] == r["b"]["n"], "si no llega, dice a dónde falta (%s)" % falta)
@@ -78,7 +79,7 @@ func _registro() -> void:
 	_check(not RegistroReto.anotar("2027-W01", {"viajes": 8000.0, "costo": 100.0, "modo": "buses"}, 1) and int(RegistroReto.de("2027-W01")["viajes"]) == 9000, "una peor no la baja")
 	RegistroReto.guardar_plan("2027-W01", "buses", PackedVector2Array([Vector2(0.2, 0.3), Vector2(0.4, 0.5)]))
 	_check((RegistroReto.plan("2027-W01")["est"] as PackedVector2Array).size() == 2 and int(RegistroReto.de("2027-W01")["viajes"]) == 9000, "guarda el trazado sin perder la marca")
-	for malo in ["{", "[]", "{\"2027-W01\": {\"plan\": {\"modo\": 3, \"est\": [[1]]}, \"viajes\": \"x\"}}", "{\"2027-W01\": 4}"]:
+	for malo in ["{", "[]", "{\"2027-W01\": {\"plan\": {\"modo\": 3, \"est\": [[1]]}, \"viajes\": \"x\"}}", "{\"2027-W01\": {\"viajes\": 1e300, \"estrellas\": 9}}", "{\"2027-W01\": {\"viajes\": -5, \"estrellas\": 1}}", "{\"2027-W01\": 4}"]:
 		var f := FileAccess.open(RegistroReto.ruta, FileAccess.WRITE)
 		f.store_string(malo)
 		f.close()
@@ -93,6 +94,14 @@ func _pantalla() -> void:
 	p.modo = "buses"
 	p._ir_a("traza")
 	_check(p.por_que_no() == "" or p.estudio.is_empty(), "sin estaciones no reclama")
+	p.mapa.aplicar(_recta(p.reto, 2))
+	await process_frame
+	_check(p.por_que_no() != "" and not p.mesa.boton.disabled == false, "con dos estaciones no se entrega y dice por qué (%s)" % p.por_que_no())
+	p._presentar()
+	_check(p.find_child("HojaReto", true, false) == null, "ni aunque se intente")
+	p.mapa.aplicar(_recta(p.reto, 5).slice(0, 3))
+	await process_frame
+	_check(p.por_que_no().contains(String(p.reto["b"]["n"])), "si no llega, nombra la comuna que falta (%s)" % p.por_que_no())
 	p.mapa.aplicar(_recta(p.reto, 8))
 	await process_frame
 	_check(bool(p.juicio["ok"]) and p.por_que_no() == "", "la línea cumple (%s)" % p.juicio)
@@ -103,7 +112,10 @@ func _pantalla() -> void:
 	_check(HojaReto.texto(p.reto, p.estudio, 1, p.l.cfg()).contains("2027-W04"), "el resultado se puede copiar")
 	p.seguir_trazando()
 	_check(p.find_child("HojaReto", true, false) == null and p.mesa.visible, "se puede mejorar")
-	p._salir()
+	p._presentar()
+	p._atras()
+	_check(p.find_child("HojaReto", true, false) == null, "atrás cierra el resultado y deja el mapa")
+	p.queue_free()  # sin pasar por «Salir»: la ventana cambió de forma o el sistema la cerró
 	await process_frame
 	var otra := PantallaReto.crear_reto(_datos, "2027-W04")
 	root.add_child(otra)
@@ -114,6 +126,16 @@ func _pantalla() -> void:
 
 
 func _ficha() -> void:
+	var antes := JSON.stringify(Datos.cargar_todo()["leyes"]).hash()
+	_check(JSON.stringify(_datos["leyes"]).hash() == antes, "el reto comparte las leyes sin tocarlas")
+	FichaReto._hechos.clear()
+	var corta := FichaReto.crear(_datos, "2027-W05")
+	root.add_child(corta)
+	await process_frame
+	await process_frame
+	corta.queue_free()  # se cierra antes de terminar de armarse
+	await process_frame
+	_check(not FichaReto._hechos.has("2027-W05"), "cerrarla a medias no deja un reto a medias")
 	var des := PantallaDesafio.new()
 	des.datos = _datos
 	root.add_child(des)

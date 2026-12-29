@@ -2910,8 +2910,9 @@ Revisión, primera mejora de la tercera evaluación (`evaluacion-juego-3.md`; du
 
 - **La gente en el mapa** (`gente_linea.gd`): un punto por cada mil personas a distancia de caminata de la línea; de color si hoy no tienen Metro cerca, gris si ya tenían. Se enciende o se apaga al mover una estación, y el globo dice cuánta gente queda cerca. Es la misma cuenta del análisis (`AnalisisLinea.a_quien`).
 - **Reto de transporte** (`sim/reto_linea.gd`, `pantalla_reto.gd`, en «Desafío de la semana»): cada semana ISO, dos comunas de Gran Santiago, un presupuesto y una regla (cualquier tipo, solo por la calle o sin túneles), iguales para todos. Gana la línea que mueve más viajes al día sin pasarse. Se juega fuera de la partida y no toca nada guardado; tus marcas quedan en `user://retos_linea.json`, sin servidor.
-- **La vara:** una estrella por cumplir, dos por igualar a la mejor línea simple entre los dos centros (recta o en arco, con cualquiera de los tipos que alcance) y tres por superarla en 20 %. Medido con una búsqueda al azar en 24 semanas de 2027: siempre se puede llegar a tres (lo mejor hallado va de 1,22 a 3,35 veces la meta) y la línea recta sola queda en una o dos.
-- **La meta se arma de a poco**, 8 ms por cuadro, para que la pantalla no se detenga.
+- **La vara:** una estrella por cumplir, dos por igualar a la mejor línea simple entre los dos centros (recta o en arco, con cualquiera de los tipos que alcance) y tres por superarla en 15 %. Medido con una búsqueda al azar en 24 semanas de 2027: siempre se puede llegar a tres (lo mejor hallado va de 1,20 a 2,77 veces la meta) y la línea recta sola queda en una o dos. En 2028 hay al menos una semana (la 31) en que una recta bien elegida alcanza las tres.
+- **La meta se arma de a poco**, una línea de prueba por paso y no más de 8 ms por cuadro entre pasos, para que la pantalla no se detenga (cada paso toma de 5 a 15 ms en un computador; en un teléfono, un cuadro o dos).
+- **Lo dibujado no se pierde:** se guarda al salir, al entregar, al pasar a segundo plano y si la pantalla se rearma por un cambio de tamaño.
 - **No se hizo:** tabla entre jugadores. Se puede copiar el resultado para compararlo en un chat.
 
 ## Difícil calibrado (24-dic-2026)

@@ -28,7 +28,7 @@ static func ciudad(datos: Dictionary) -> MotorTurno:
 	var resp: Array[Dictionary] = []
 	for p in datos["ideologia"]["preguntas"]:
 		resp.append(p["opciones"][0])
-	var m := Partida.crear(datos, 1, GeneradorPartido.construir_partido("R", "R", "metropolitana", resp, datos["ideologia"]))
+	var m := Partida.crear(datos, 1, GeneradorPartido.construir_partido("R", "R", "metropolitana", resp, datos["ideologia"]), true)  # solo lee las leyes: compartirlas ahorra copiarlas
 	m.estado.etapa = "gobierno"
 	m.estado.pa_actual = 99
 	for k in ["fiscal", "capital"]:
@@ -70,22 +70,38 @@ func _pintar() -> void:
 	juicio = _juzgar()
 	if fase != "tipo":
 		super()
+		if mesa.vivo != null and not estudio.is_empty():  # en el computador, el avance del reto: la carta de la partida no vale aquí
+			_vaciar_vivo()
+			mesa.vivo.add_child(HojaReto.avance(self))
 		return
 	var sel := mesa.mano.seleccion()
 	mesa.mostrar({"titulo": tr("De %s a %s") % [reto["a"]["n"], reto["b"]["n"]], "frase": tr("Mueve la mayor cantidad de viajes al día con US$ %s M. %s.") % [Tema.miles(roundi(float(reto["tope"]))), tr(String(reto["regla"]["nombre"]))],
 			"cartas": CartasDeLinea.tipos(l, color_actual()).filter(func(c: Dictionary) -> bool: return (reto["regla"]["modos"] as Array).has(String(c["id"]))),
 			"sel": sel, "en_mesa": true, "boton": tr("Elige una carta") if sel == "" else tr("Trazar en el mapa"), "activo": sel != ""})
 	_botones.pintar()
+	_vaciar_vivo()
+
+
+func _vaciar_vivo() -> void:
 	if mesa.vivo != null:
 		for h in mesa.vivo.get_children():
 			mesa.vivo.remove_child(h)
 			h.queue_free()
 
 
+func _al_arrastrar() -> void:
+	## Junto al dedo, los viajes en vez de la nota: es lo que decide aquí.
+	var a := l.estudiar(plan())
+	if a.is_empty():
+		return
+	mapa.recorrido = a["pts"]
+	mapa.globo = TextosLinea.globo(a, mapa._arrastre + (0 if mapa.punta == Vector2.INF else 1), 0.0, GenteLinea.en(l, mapa.est[mapa._arrastre], modo), tr("%s viajes al día") % Tema.miles(_redondo(a["viajes"])))
+
+
 func _juzgar() -> Dictionary:
 	## Primero lo que impide construirla en cualquier parte (un cerro, estaciones juntas); después, lo que pide el reto.
 	var razon := String(veredicto.get("razon", ""))
-	if razon != "" and not razon in ["linea_sin_capital", "linea_sin_movimientos"] and TextosLinea.por_que_no(self) != "" and MejorasLinea.TRAZADO.has(razon):
+	if TextosLinea.por_que_no(self) != "" and (MejorasLinea.TRAZADO.has(razon) or razon in ["linea_pocas_estaciones", "linea_invalida"]):
 		return {"ok": false, "razon": razon}
 	return RetoLinea.revisar(l, reto, mapa.est, estudio)
 
@@ -140,7 +156,18 @@ func proxima_estrella(viajes: float) -> String:
 	return tr("Con %s viajes más ganas otra estrella.") % Tema.miles(maxi(100, ceili((pide - viajes) / 100.0) * 100))
 
 
+func _guardar() -> void:
+	if not reto.is_empty() and mapa != null:
+		RegistroReto.guardar_plan(String(reto["clave"]), modo, mapa.est)
+
+
+func _notification(que: int) -> void:
+	if que in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_CLOSE_REQUEST]:
+		_guardar()
+
+
 func _exit_tree() -> void:
+	_guardar()  # también si la pantalla se rearma al cambiar el tamaño de la ventana
 	LiberarMotor.liberar(motor)
 
 
@@ -153,7 +180,7 @@ func _presentar() -> void:
 		return
 	var n := RetoLinea.estrellas(l, reto, float(estudio["viajes"]))
 	var antes := RegistroReto.de(String(reto["clave"]))
-	RegistroReto.guardar_plan(String(reto["clave"]), modo, mapa.est)
+	_guardar()
 	var marca := RegistroReto.anotar(String(reto["clave"]), estudio, n)
 	_fin = HojaReto.crear(self, n, float(antes.get("viajes", 0.0)), marca)
 	mesa.hide()
@@ -179,6 +206,5 @@ func _atras() -> void:
 
 
 func _salir() -> void:
-	RegistroReto.guardar_plan(String(reto["clave"]), modo, mapa.est)
 	cerrada.emit()
 	queue_free()

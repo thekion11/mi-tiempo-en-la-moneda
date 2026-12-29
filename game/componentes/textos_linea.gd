@@ -8,7 +8,7 @@ const RAZONES := {
 	"linea_invalida": "Ese trazado no se entiende: borra las estaciones y vuelve a ponerlas.",
 	"linea_no_ampliable": "Esa línea aún está en obras: espera a que abra para ampliarla.",
 	"linea_pocas_estaciones": "Una línea nueva lleva al menos tres estaciones: toca el mapa donde va la siguiente.",
-	"linea_estaciones_juntas": "Hay dos estaciones a menos de 300 m: separa una o quítala antes de aprobar.",
+	"linea_estaciones_juntas": "Hay dos estaciones a menos de 300 m: separa una o quítala.",
 	"linea_sin_movimientos": "No te quedan movimientos para aprobarla esta semana: termina la semana y vuelve, tu trazado te espera aquí.",
 	"linea_sin_capital": "No te alcanza el capital político para aprobarla: baja las expropiaciones o termina la semana y junta más.",
 	"linea_corta": "Es muy corta para su tipo: sigue poniendo estaciones para alargarla.",
@@ -198,8 +198,9 @@ static func aprobada(motor: MotorTurno, r: Dictionary) -> String:
 	return (Idioma.t("Ampliación de %s aprobada: abre en unas %s.") if o.has("ampliacion") else Idioma.t("Línea %s aprobada: abre en unas %s.")) % [String(r["linea"]), Tema.cuantos(int(est["semanas"]), "semana", "semanas")]
 
 
-static func globo(a: Dictionary, i: int, antes: float, cerca := 0.0) -> String:
-	## Lo que se lee junto al dedo al arrastrar la estación i: con qué combina o a cuánto queda de sus vecinas, y cómo cambia la nota.
+static func globo(a: Dictionary, i: int, antes: float, cerca := 0.0, cambio := "") -> String:
+	## Lo que se lee junto al dedo al arrastrar la estación i: con qué combina o a cuánto queda de sus vecinas, y cómo cambia la nota (o `cambio`, si lo que importa es
+	## otra cosa).
 	var donde := ""
 	for c in a["combinaciones"]:
 		if int(c["i"]) == i:
@@ -214,7 +215,7 @@ static func globo(a: Dictionary, i: int, antes: float, cerca := 0.0) -> String:
 	var cambia := float(a["nota"]) - antes
 	if cerca > 0.0:
 		donde += "\n" + Idioma.t("%s personas cerca") % miles_de(cerca)
-	return donde + "\n" + Idioma.t("Nota %s") % Tema.dec(float(a["nota"]), 1) + ("" if absf(cambia) < 0.05 else " (%s)" % Tema.dec_signo(cambia, 1))
+	return donde + "\n" + (cambio if cambio != "" else Idioma.t("Nota %s") % Tema.dec(float(a["nota"]), 1) + ("" if absf(cambia) < 0.05 else " (%s)" % Tema.dec_signo(cambia, 1)))
 
 
 static func por_que_no(p: PantallaLinea) -> String:

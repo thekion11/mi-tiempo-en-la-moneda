@@ -95,6 +95,33 @@ func _carta(a: Dictionary) -> Control:
 	return c
 
 
+static func avance(p: PantallaReto) -> Control:
+	## Mientras se traza en el computador: las estrellas que lleva y las tres cifras que deciden.
+	var a := p.estudio
+	var n := RetoLinea.estrellas(p.l, p.reto, float(a["viajes"])) if p.por_que_no() == "" else 0
+	var c := CartaProyecto.marco_carta()
+	c.name = "AvanceReto"
+	var v := FilasUI.col(8)
+	c.add_child(v)
+	v.add_child(Tema.imagen(CartasDeLinea.ARTE % ("modo_" + String(a["modo"])), 96.0, 13.0))
+	var est := Control.new()
+	est.custom_minimum_size = Vector2(0, 40)
+	est.accessibility_name = Idioma.t("%d de 3 estrellas") % n
+	est.draw.connect(func() -> void:
+		for k in range(3):
+			est.draw_colored_polygon(_estrella(Vector2(est.size.x * 0.5 + (k - 1) * 42.0, 20.0), 17.0), Tema.ORO if k < n else Color("#16405F")))
+	v.add_child(est)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 6)
+	var mia := float(RegistroReto.de(String(p.reto["clave"])).get("viajes", 0.0))
+	h.add_child(CartaProyecto.ficha_cifra(Idioma.t("CUESTA"), Idioma.t("US$ %s M") % Tema.miles(roundi(float(a["costo"]))), Idioma.t("de %s M") % Tema.miles(roundi(float(p.reto["tope"]))), float(a["costo"]) <= float(p.reto["tope"])))
+	h.add_child(CartaProyecto.ficha_cifra(Idioma.t("VIAJES AL DÍA"), Tema.miles(PantallaReto._redondo(a["viajes"])), Idioma.t("meta: %s") % Tema.miles(PantallaReto._redondo(p.reto["meta"])), float(a["viajes"]) >= float(p.reto["meta"])))
+	if mia > 0.0:
+		h.add_child(CartaProyecto.ficha_cifra(Idioma.t("TU MARCA"), Tema.miles(PantallaReto._redondo(mia)), Idioma.t("viajes al día"), true))
+	v.add_child(h)
+	return c
+
+
 func _frase(a: Dictionary) -> String:
 	if _n < 3:
 		return p.proxima_estrella(float(a["viajes"]))
