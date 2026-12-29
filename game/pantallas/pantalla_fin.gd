@@ -232,6 +232,10 @@ func _ready() -> void:
 			v2.add_child(Tema.etiqueta("%s · %s" % [ln["id"], Idioma.t(String(ln["nombre"]))], 12, Tema.TEXTO, false, 600))
 			v2.add_child(Tema.etiqueta(tr("%d estaciones · %s") % [(ln["nombres_estaciones"] as Array).size(), tr("operativa") if ln["estado"] == "operativa" else tr("en construcción al terminar el mandato")], 10, Tema.TEXTO_SUAVE))
 			lista.add_child(FilasUI.tarjeta(v2, Tema.PANEL))
+		var red := Tema.boton("Ver tus líneas y cómo crecieron", Tema.CREMA, Tema.TINTA, 14, 48)
+		red.name = "VerRed"
+		red.pressed.connect(func() -> void: add_child(PantallaRed.crear(motor)))
+		lista.add_child(red)
 	var lugares := VozCiudadanaLectura.nombres(motor)  # §VC
 	if not lugares.is_empty():
 		lista.add_child(FilasUI.titulo("Nombres que dejaste"))
@@ -342,9 +346,10 @@ func _ready() -> void:
 
 static func _secundario(b: Button) -> Button:
 	## §R13: botón secundario de la pantalla de fin: sin relleno, con borde fino (el principal es el del pie).
-	for e in ["normal", "hover", "pressed", "focus"]:
-		b.add_theme_stylebox_override(e, Tema.caja(Color(0, 0, 0, 0), 22, Color("#5D7A94"), 1))
-	b.add_theme_color_override("font_color", Tema.TEXTO)
+	for e in ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]:  # 27-dic: también al hacer clic y mientras se genera la imagen
+		b.add_theme_stylebox_override(e, Tema.caja(Color(0, 0, 0, 0), 22, Color("#5D7A94", 0.5) if e == "disabled" else Color("#5D7A94"), 1))
+	for c in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color", "font_hover_pressed_color"]:  # 27-dic: sin esto, al pasar el puntero o con foco quedaba oscuro sobre oscuro
+		b.add_theme_color_override(c, Tema.TEXTO)
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return b
 
