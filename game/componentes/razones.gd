@@ -207,7 +207,7 @@ const TEXTOS := {
 	"consulta_sin_pendiente": "No hay ninguna consulta de ministro abierta: espera la próxima, llega cada pocas semanas.",
 	"consulta_invalida": "Esa respuesta no existe: elige una de las opciones de la consulta.",
 	"voceria_invalida": "Esa acción de vocería no existe: elige una de la lista.",
-	"voceria_usada": "La vocería ya habló esta semana: vuelve a usarla la próxima semana.",
+	"voceria_usada": "La vocería ya habló esta semana: vuelve a usarla la próxima semana.", "retiro_sin_aliados": "No tienes aliados con quienes acordarlo: elige retirarlo en silencio o explicar por qué.",
 	"voceria_sin_logro": "Aún no hay logro que defender: cumple una promesa o termina una obra primero.",
 	"subsidio_invalido": "Ese subsidio o esa acción no existe: elige uno de la lista de gasto permanente.",
 	"subsidio_fuera_gobierno": "El gasto permanente solo se ajusta gobernando: espera a asumir el mandato.",
@@ -258,7 +258,7 @@ const TEXTOS := {
 	"tratado_negociando": "Ya hay un tratado en negociación: termina esas rondas antes de abrir otro.",
 	"tratado_sin_negociacion": "No hay un tratado en negociación: empieza uno desde la ficha del vecino en Mundo › Vecinos.",
 	"redes_accion_invalida": "Esa respuesta no sirve para esta publicación: elige una de las que aparecen debajo.",
-	"en_espera_tras_rechazo": "El Congreso lo rechazó hace poco: espera unas semanas o reingresa una versión reducida desde «Presentar un proyecto».",
+	"en_espera_tras_rechazo": "La rechazó el Congreso o la retiraste: espera unas semanas o reingresa una versión reducida desde «Presentar un proyecto».",
 	"ya_reingresada": "Este proyecto ya volvió una vez en versión reducida: ahora debe esperar.",
 	"sin_rechazo_reciente": "La versión reducida solo se ofrece después de un rechazo.",
 	"carta_no_habilitada": "Tu gabinete o el año de gobierno aún no habilitan este proyecto: revisa tu gabinete o espera la próxima ventana.",
@@ -441,7 +441,7 @@ static func texto(r: Dictionary) -> String:
 		t = Idioma.t("Esta carta pide %s de capital político y tienes %s. %s") % [Tema.dec(float(r["costo"])), Tema.dec(float(r.get("hay", 0.0))), t]
 	if String(r.get("razon", "")) == "en_espera_tras_rechazo" and int(r.get("semanas", 0)) > 0:  # §FB #112: cuánto falta (Art. 68 si cayó en la cámara de origen)
 		var n := int(r["semanas"])
-		t = Idioma.t("El Congreso lo rechazó. Puedes volver a presentarla en %d %s, o reingresar una versión reducida desde «Presentar un proyecto».") % [n, Idioma.t("semana" if n == 1 else "semanas")]
+		t = Idioma.t("Está en espera porque el Congreso rechazó esta ley o porque la retiraste. Puedes volver a presentarla en %d %s, o reingresar una versión reducida desde «Presentar un proyecto».") % [n, Idioma.t("semana" if n == 1 else "semanas")]
 	if String(r.get("razon", "")) == "fiscal_insuficiente" and r.has("mensaje"):  # el Corrector: cuánto hay, cuánto pide y qué hacer
 		t = "%s %s" % [Idioma.t(String(r["mensaje"])), Idioma.t(String(r.get("alternativa", t)))]  # sim/ lo arma en español: FrasesSim
 	var alt := Idioma.t(String(r.get("alternativa", "")))  # la salida del Corrector se muestra siempre (#174), sin repetirla

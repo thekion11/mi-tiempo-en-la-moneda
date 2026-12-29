@@ -5277,8 +5277,8 @@ msgid "Primero abre un cambio de gabinete y elige qué ministerios cambiar."
 msgstr "First open a cabinet reshuffle and choose which ministries to change."
 
 #: game/componentes/razones.gd:210
-msgid "El Congreso lo rechazó hace poco: espera unas semanas o reingresa una versión reducida desde «Presentar un proyecto»."
-msgstr "Congress rejected it recently: wait a few weeks or resubmit a reduced version from “Submit a bill”."
+msgid "La rechazó el Congreso o la retiraste: espera unas semanas o reingresa una versión reducida desde «Presentar un proyecto»."
+msgstr "Congress rejected it or you withdrew it: wait a few weeks or bring back a reduced version from “Submit a bill”."
 
 #: game/componentes/razones.gd:211
 msgid "Este proyecto ya volvió una vez en versión reducida: ahora debe esperar."
@@ -5661,8 +5661,8 @@ msgid "Esta carta cuesta %d %s. %s"
 msgstr "This card costs %d %s. %s"
 
 #: game/componentes/razones.gd:309
-msgid "El Congreso lo rechazó. Puedes volver a presentarla en %d %s, o reingresar una versión reducida desde «Presentar un proyecto»."
-msgstr "Congress rejected it. You can submit it again in %d %s, or resubmit a reduced version from “Submit a bill”."
+msgid "Está en espera porque el Congreso rechazó esta ley o porque la retiraste. Puedes volver a presentarla en %d %s, o reingresar una versión reducida desde «Presentar un proyecto»."
+msgstr "It is on hold because Congress rejected it or because you withdrew it. You can submit it again in %d %s, or resubmit a reduced version from “Submit a bill”."
 
 #: game/componentes/razones.gd:31
 msgid "Ese nivel de presupuesto no existe: elige pequeño, medio o grande."
@@ -23051,6 +23051,8 @@ msgstr "Left no votes"
 msgid "«%s»"
 msgstr "“%s”"
 
+
+
 msgid "El costo (US$%d M) supera la capacidad fiscal (US$%d M): propongo una versión que alcance a pagarse, el %d %% de la obra."
 msgstr "The cost (US$%d M) exceeds fiscal capacity (US$%d M): I propose a version the treasury can pay for, %d %% of the works."
 
@@ -23613,6 +23615,94 @@ msgstr "Debate tied"
 
 msgid "No fuiste al debate"
 msgstr "You skipped the debate"
+
+
+msgid "Retirarlo en silencio"
+msgstr "Withdraw it quietly"
+
+msgid "Explicar por qué lo retiras"
+msgstr "Explain why you withdraw it"
+
+msgid "Acordarlo con tus aliados"
+msgstr "Settle it with your allies"
+
+msgid "El proyecto salió de la tabla sin explicaciones y la prensa lo notó."
+msgstr "The bill left the agenda with no explanation, and the press noticed."
+
+msgid "Dijiste que hoy no hay votos y que volverá con más acuerdo."
+msgstr "You said the votes are not there today and that it will return with broader agreement."
+
+msgid "Tu coalición lo supo antes que nadie y nadie quedó mal parado."
+msgstr "Your coalition knew before anyone else, and nobody was left looking bad."
+
+msgid "Mientras el Congreso no termine de votarlo puedes retirarlo: no queda rechazado y puede volver."
+msgstr "Until Congress finishes voting on it, you can withdraw it: it is not rejected and it can come back."
+
+msgid "RETIRAR UN PROYECTO DE LEY"
+msgstr "WITHDRAW A BILL"
+
+msgid "Va a perder: puedes retirarlo"
+msgstr "It is going to lose: you can withdraw it"
+
+msgid "Hoy tiene %s de aprobarse. Si lo rechazan, pierdes %s de capital y esperas %s para volver a presentarlo."
+msgstr "Today it has a %s chance of passing. If it is rejected, you lose %s capital and wait %s to submit it again."
+
+msgid "Usa %s."
+msgstr "Uses %s."
+
+msgid "Puedes volver a presentarlo en %s."
+msgstr "You can submit it again in %s."
+
+msgid "Recuperas %s de capital de sus urgencias."
+msgstr "You recover %s of the capital spent on its urgency."
+
+msgid "Aprobación %s."
+msgstr "Approval %s."
+
+msgid "Quienes lo pedían en tu coalición (%s) quedan menos conformes: %s."
+msgstr "Those in your coalition who asked for it (%s) are less satisfied: %s."
+
+msgid "A los aliados que no lo querían (%s) les gusta: %s."
+msgstr "The allies who did not want it (%s) like this: %s."
+
+msgid "Capital +%s"
+msgstr "Capital +%s"
+
+msgid "Aliados %s"
+msgstr "Allies %s"
+
+msgid "Si no, sigue su camino y se vota."
+msgstr "Otherwise it goes ahead and is voted on."
+
+msgid "Vuelve en %d sem"
+msgstr "Back in %d wks"
+
+msgid "Proyecto retirado"
+msgstr "Bill withdrawn"
+
+msgid "Puedes volver a presentarlo en %s, con más votos o en una versión reducida."
+msgstr "You can submit it again in %s, with more votes or in a reduced version."
+
+msgid "retiraste un proyecto de ley"
+msgstr "you withdrew a bill"
+
+msgid "lo retiraste antes de que terminara de votarse"
+msgstr "you withdrew it before voting was over"
+
+msgid "«%s» se vota esta semana y tiene %s de aprobarse. Todavía puedes retirarlo en Congreso › Tabla y comisiones."
+msgstr "“%s” is voted on this week and has a %s chance of passing. You can still withdraw it in Congress › Floor and committees."
+
+msgid "La prensa lo va a notar y puede costarte algo más en las redes."
+msgstr "The press will notice, and it may cost you a bit more on social media."
+
+msgid "Sale en la prensa"
+msgstr "Makes the news"
+
+msgid "No tienes aliados con quienes acordarlo: elige retirarlo en silencio o explicar por qué."
+msgstr "You have no allies to settle it with: withdraw it quietly or explain it."
+
+msgid "Podrás retirarlo desde la próxima semana."
+msgstr "You can withdraw it from next week."
 
 msgid "%d de 3 estrellas"
 msgstr "%d of 3 stars"
