@@ -1604,6 +1604,7 @@
 - `ficha(id: String, segunda: bool) -> Dictionary` — Los datos de una carpeta (caso o segunda decisión).
 - `abierta() -> Dictionary` — La carpeta que espera respuesta: {id, seg, sem, vence, quedan, datos} o {} si no hay.
 - `cerradas() -> Array[Dictionary]` — Las carpetas ya respondidas, de la más nueva a la más antigua: [{id, seg, op, sem, fil, fin, datos}]. `op` -1: quedó en estudio.
+- `sin_cerrar() -> Array[Dictionary]` — Las carpetas que el fin del gobierno dejó a medias, para el informe final: [{id, seg, titulo, tipo, texto}].
 - `amanecer() -> void` — Cada semana de gobierno: vence la carpeta abierta, llegan los epílogos y, si toca, una carpeta nueva. Casi siempre son tres comparaciones.
 - `decidir(op: int) -> Dictionary` — Tu respuesta a la carpeta abierta: {ok, ahora, efectos, filtrada, semanas, sigue} o {ok: false, razon}.
 - `reproducir(ent: Dictionary) -> void` — Replay de una respuesta.
@@ -3449,6 +3450,7 @@
 ## `VozCiudadanaLectura` (`sim/voz_ciudadana_lectura.gd`)
 
 - `static sirve(m: MotorTurno, jugada: Dictionary, region_pedida: String) -> bool` — ¿Esta carta jugada llega al vecino que la pidió? Las nacionales, siempre; las regionales, solo si las jugaste en su región.
+- `static a_la_vista(m: MotorTurno, f: Dictionary) -> bool` — ¿Puede llegar esta carta? Las que piden un tramo de la vitrina, solo con esa área en ese tramo (docs/VITRINA.md).
 - `static contra(m: MotorTurno, carta_id: String) -> int` — Semanas desde que dijiste en público lo contrario de lo que hace esta carta; -1 si no te contradice.
 - `static nombres(m: MotorTurno, region: String = "") -> Array[Dictionary]` — Los lugares con el nombre que propusiste o votaron los vecinos: todos o los de una región.
 - `static contradicciones(m: MotorTurno) -> Array[Dictionary]` — Las veces que hiciste lo contrario de lo que habías dicho en este gobierno: [{titulo, dicho, hace, turno}].

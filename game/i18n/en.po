@@ -24382,6 +24382,18 @@ msgstr "It also strains: %s."
 msgid "También vuelve a la normalidad: %s."
 msgstr "Also back to normal: %s."
 
+msgid "Indultos que quedaron a medias"
+msgstr "Pardons left unfinished"
+
+msgid "«%s». Tu gobierno terminó antes de saber cómo siguió. Semanas después:"
+msgstr "«%s». Your government ended before you learned how it turned out. Weeks later:"
+
+msgid "«%s». El caso iba a volver a tu escritorio; quedó en Justicia, sin tu respuesta."
+msgstr "«%s». The case was due to come back to your desk; it stayed at the Ministry of Justice, without your answer."
+
+msgid "«%s». La carpeta seguía en tu escritorio, sin respuesta."
+msgstr "«%s». The file was still on your desk, unanswered."
+
 msgctxt "firma"
 msgid "Presidencia de la República"
 msgstr "President of the Republic"

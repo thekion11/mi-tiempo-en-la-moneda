@@ -198,7 +198,8 @@ func _libres(_m: MotorTurno, s: Dictionary, grupo: Dictionary, espera: int, sem:
 	var mes := _m.eventos.director.mes_actual()
 	for id in grupo:
 		var meses: Array = (grupo[id] as Dictionary).get("meses", [])
-		if (not (s["vis"] as Dictionary).has(id) or sem - int(s["vis"][id]) >= espera) and (meses.is_empty() or meses.any(func(x: Variant) -> bool: return int(x) == mes)):
+		if (not (s["vis"] as Dictionary).has(id) or sem - int(s["vis"][id]) >= espera) and (meses.is_empty() or meses.any(func(x: Variant) -> bool: return int(x) == mes)) \
+				and VozCiudadanaLectura.a_la_vista(_m, grupo[id]):
 			res.append(String(id))
 	return res
 
