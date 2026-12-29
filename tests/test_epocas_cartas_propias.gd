@@ -85,6 +85,8 @@ func _formato(datos: Dictionary) -> void:
 		[{"diferido": {"semanas": int(cc["semanas"]) + 1, "efectos": [{"ind": "capital", "delta": 1}]}}, "«diferido» va como", true],
 		[{"riesgo": {"prob": float(cc["prob"]) + 0.1, "efectos": [{"ind": "capital", "delta": -1}]}}, "«riesgo» va como", true],
 		[{"obra": {"x": 1}}, "campo desconocido «obra»", true], [{"disponibilidad": {"anio_desde": 1}}, "campo desconocido «disponibilidad»", true],
+		[{"vigencia": [0, 5]}, "«vigencia» va como", true], [{"vigencia": [9, 3]}, "«vigencia» va como", true], [{"vigencia": [1]}, "«vigencia» va como", true],
+		[{"vigencia": "1-5"}, "«vigencia» va como", true], [{"vigencia": [1.5, 4]}, "«vigencia» va como", true],
 	]
 	for caso in casos:
 		var e := base.duplicate(true)

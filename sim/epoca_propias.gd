@@ -9,7 +9,7 @@ extends RefCounted
 ##   real (no son un hecho: pueden volver en otro periodo de la carrera), cada uno dentro de su ventana (repartidos parejo los que la
 ##   comparten: el k-ésimo de n en lo + (2k + 1) × largo / (2n)) y corridos una semana, sin salir de ella, si caen en la semana de un hecho
 ##   del gobierno o de otro evento; el que no cabe en su ventana queda fuera, nunca se coloca igual. Hasta reglas.json › max_eventos contando
-##   los hechos; se colocan primero los de fecha fija y después los de ventana más corta. Una entrada con «fecha» (AAAA-MM-DD; ronda 2) va
+##   los hechos; se colocan primero los de fecha fija y las decisiones de la mecánica del gobierno, y después los de ventana más corta. Una entrada con «fecha» (AAAA-MM-DD; ronda 2) va
 ##   en su día si cae dentro de la ventana. Días comprimidos como los hechos (EpocaEventos.eventos).
 ## Ventana (repaso conjunto 2, R1 · C-G1, C-G2, D-G1, E1, E3; 29-dic-2026): el cruce del rango «desde»/«hasta» de la entrada (un año entero
 ## = su 1 de enero o su 31 de diciembre; o una fecha AAAA-MM-DD) con el período real del gobierno, [desde, hasta): el día del relevo es del
@@ -43,14 +43,27 @@ static func ventana(x: Dictionary, g: Dictionary, ce: Dictionary) -> Array:
 	return [a, b] if a <= b else []
 
 
-static func cartas(cfg: Dictionary, g: Dictionary, _inicio: String, r: Dictionary) -> Array:
+static func cartas(datos: Dictionary, cfg: Dictionary, g: Dictionary, r: Dictionary) -> Array:
 	## Cartas propias para el gobierno `g`: copias de las de indice.json › escenario.propias.cartas cuya ventana no está vacía, en el orden
-	## del archivo y hasta max_cartas.
+	## del archivo y hasta max_cartas. Si la ventana empieza o termina dentro del gobierno, la carta lleva su «vigencia» (días del mandato
+	## de `datos`, con el calendario de la época, comprimidos como los eventos): entra en el mazo el día de su fecha y sale al terminar su
+	## rango (EscenarioCartasPropias; repaso conjunto 2: con años enteros, una carta de 1823 quedaba todo el mandato de O'Higgins). Si su
+	## rango sigue después del fin real del gobierno, sigue hasta el final del mandato del juego.
 	var ce: Dictionary = cfg.get("eventos", {})
+	var dur := int(datos["leyes"]["hemiciclo"]["duracion_mandato_dias"])
+	var d0 := EpocaEventos._dias(String(g["desde"]), ce)
+	var fin := EpocaEventos._dias(String(g.get("hasta", g["desde"])), ce)
 	var out: Array = []
 	for x in (cfg.get("propias", {}) as Dictionary).get("cartas", []):
-		if out.size() < int(r.get("max_cartas", 0)) and not ventana(x, g, ce).is_empty():
-			out.append((x["carta"] as Dictionary).duplicate(true))
+		var v := ventana(x, g, ce)
+		if out.size() >= int(r.get("max_cartas", 0)) or v.is_empty():
+			continue
+		var c := (x["carta"] as Dictionary).duplicate(true)
+		var lo := _dia(int(v[0]), d0, dur, maxi(fin - d0, 1))
+		var hi := dur if _limite(x.get("hasta", 0), true, ce) >= fin - 1 else _dia(int(v[1]), d0, dur, maxi(fin - d0, 1))
+		if lo > 1 or hi < dur:
+			c[EscenarioCartasPropias.VIGENCIA] = [lo, hi]
+		out.append(c)
 	return out
 
 
@@ -66,6 +79,11 @@ static func eventos(datos: Dictionary, cfg: Dictionary, g: Dictionary, inicio: S
 	var cand: Array = []  # [orden (0 = fecha fija; si no, largo de la ventana), índice en el archivo, día buscado, primer día, último día]
 	var grupos := {}  # ventana «lo-hi» → índices en `cand` de los que se reparten en ella
 	var lista: Array = (cfg.get("propias", {}) as Dictionary).get("eventos", [])
+	var decide := {}  # eventos propios que son decisiones de la mecánica del gobierno (EpocaMecanica): se colocan primero, como los de fecha
+	for mc in (cfg.get("propias", {}) as Dictionary).get("mecanicas", []):
+		if (mc["gobiernos"] as Array).has(String(g.get("id", ""))):
+			for dx in (mc["medidor"] as Dictionary).get("decisiones", []):
+				decide[String(dx["evento"]).trim_prefix(PREFIJO_EVENTO)] = true
 	for i in range(lista.size()):
 		var x: Dictionary = lista[i]
 		var v := ventana(x, g, ce)
@@ -84,7 +102,7 @@ static func eventos(datos: Dictionary, cfg: Dictionary, g: Dictionary, inicio: S
 			if not grupos.has(clave):
 				grupos[clave] = []
 			(grupos[clave] as Array).append(cand.size())
-		cand.append([0 if dia > 0 else hi - lo + 1, i, dia, lo, hi])
+		cand.append([0 if dia > 0 or decide.has(String(x["evento"]["id"])) else hi - lo + 1, i, dia, lo, hi])
 	for idx: Array in grupos.values():
 		for k in range(idx.size()):
 			var c: Array = cand[idx[k]]

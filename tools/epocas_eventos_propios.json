@@ -659,7 +659,7 @@
    }
   },
   {
-   "desde": 1823,
+   "desde": "1823-01-28",
    "hasta": "1831-09-17",
    "evento": {
     "id": "ind_cuota_londres",
@@ -2256,7 +2256,7 @@
    }
   },
   {
-   "desde": 1981,
+   "desde": "1981-03-11",
    "hasta": 1987,
    "evento": {
     "id": "rm_ollas_comunes",
@@ -2346,7 +2346,7 @@
    }
   },
   {
-   "desde": 1981,
+   "desde": "1981-03-11",
    "hasta": 1983,
    "evento": {
     "id": "rm_quiebra_financiera",
@@ -2479,7 +2479,7 @@
    }
   },
   {
-   "desde": 1975,
+   "desde": "1975-04-14",
    "hasta": 1989,
    "evento": {
     "id": "rm_recorte_gasto",
@@ -2616,7 +2616,7 @@
    }
   },
   {
-   "desde": 1985,
+   "desde": "1985-02-12",
    "hasta": 1986,
    "evento": {
     "id": "rm_acuerdo_iglesia",
@@ -2659,7 +2659,7 @@
    }
   },
   {
-   "desde": 1981,
+   "desde": "1981-03-11",
    "hasta": 1989,
    "evento": {
     "id": "rm_ahorro_previsional",
@@ -2910,7 +2910,7 @@
   },
   {
    "desde": 1998,
-   "hasta": 2000,
+   "hasta": "2000-03-10",
    "evento": {
     "id": "tr_crisis_asiatica",
     "titulo": "La crisis asiática golpea el cobre",
@@ -3164,7 +3164,7 @@
   },
   {
    "desde": 2008,
-   "hasta": 2010,
+   "hasta": "2010-03-10",
    "evento": {
     "id": "tr_virus_salmon",
     "titulo": "Un virus golpea la salmonicultura",
@@ -3503,7 +3503,7 @@
    }
   },
   {
-   "desde": 2014,
+   "desde": "2014-03-11",
    "hasta": 2017,
    "evento": {
     "id": "s21_financiamiento",
@@ -3698,7 +3698,7 @@
    }
   },
   {
-   "desde": 2018,
+   "desde": "2018-03-11",
    "hasta": 2021,
    "evento": {
     "id": "s21_migracion",

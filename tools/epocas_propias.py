@@ -86,7 +86,12 @@ def _rango(x: dict, donde: str, err: list, gobs: set) -> None:
 
 
 def _fecha_gob(f: str, ce: dict) -> str:
-    """AAAA-MM-DD de la fecha de un gobierno (AAAA-MM: el medio del mes; AAAA: el medio del año), como EpocaEventos._dias."""
+    """AAAA-MM-DD de la fecha de un gobierno (AAAA-MM: el medio del mes; AAAA: el medio del año; AAAA/AAAA: el medio de los dos, con la
+    división entera hacia cero de GDScript sobre los días desde 1970), como EpocaEventos._dias."""
+    if "/" in f:
+        e0 = date(1970, 1, 1).toordinal()
+        a, b = (date.fromisoformat(_fecha_gob(x, ce)).toordinal() - e0 for x in f.split("/", 1))
+        return date.fromordinal(e0 + int((a + b) / 2)).isoformat()
     p = f.split("-")
     if len(p) >= 3:
         return f

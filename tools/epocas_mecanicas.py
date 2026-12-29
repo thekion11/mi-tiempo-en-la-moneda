@@ -99,6 +99,8 @@ def revisar_mecanicas(doc: dict, ctx: tuple, base: dict, gobs: dict, eventos: li
     if set(doc) != {"nota", "mecanicas"} or not isinstance(doc.get("mecanicas"), list):
         return ["mecánicas: el archivo lleva solo «nota» y «mecanicas» (una lista)"]
     usados: set = set()
+    import epocas_propias as ep  # noqa: PLC0415  (ep importa este módulo: aquí, no arriba)
+    ce = leer(ve.DATA / "epocas" / "indice.json").get("escenario", {}).get("eventos", {})  # una vez, fuera del recorrido
     for x in doc["mecanicas"]:
         if not isinstance(x, dict) or not set(x) <= CLAVES_MECANICA or not isinstance(x.get("gobiernos"), list) or not isinstance(x.get("medidor"), dict):
             err.append(f"mecánica {str(x)[:60]}: lleva «gobiernos» (lista), «medidor» y, si quiere, «economia»")
@@ -123,9 +125,8 @@ def revisar_mecanicas(doc: dict, ctx: tuple, base: dict, gobs: dict, eventos: li
         stubs = []
         for dx in m.get("decisiones", []) if isinstance(m.get("decisiones"), list) else []:
             eid = dx.get("evento", "") if isinstance(dx, dict) else ""
-            if eid.startswith(PREFIJO_PROPIO):
-                import epocas_propias as ep  # noqa: PLC0415  (ep importa este módulo: aquí, no arriba)
-                ce = leer(ve.DATA / "epocas" / "indice.json").get("escenario", {}).get("eventos", {})
+            if eid.startswith(PREFIJO_PROPIO):  # su ventana toca el gobierno; que GDScript lo coloque de verdad (tope de eventos y semana
+                # libre) lo revisa tests/test_epoca_propias_fechas.gd sobre el escenario armado
                 ok = any(e["evento"]["id"] == eid[len(PREFIJO_PROPIO):] and any(ep.toca(e, g, gobs[g][0], gobs[g][1], ce)
                          for g in x["gobiernos"] if g in gobs) for e in eventos)
             else:

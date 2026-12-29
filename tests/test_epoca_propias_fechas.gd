@@ -6,6 +6,11 @@ extends SceneTree
 ## (2) guerra del Pacífico; (3) 1973 con mes y día: Allende hasta el 1973-09-11 y la Junta desde ese día; (4) la Apertura sin la
 ## transición; (5) los 79 gobiernos: ningún evento propio fuera de su ventana, calculada aquí desde los datos, sin el código que la coloca;
 ## (6) el mazo de los gobiernos cortos sigue lleno. La ventana se calcula aquí a mano a propósito: así la prueba falla con el código viejo.
+## Segunda vuelta (29-dic-2026, revisión de 48 partidas): (7) cartas con fecha en los relevos (1823, 1885-1886, 1891, 1958, 1964, 1975,
+## 1981, 1985 y los 11 de marzo de 1994 a 2018) y (8) jugando cada semana de varios gobiernos enteros, ninguna carta propia está en la mano
+## fuera de su propia fecha (antes una carta que tocaba el gobierno unos días quedaba todo el mandato: 22 % de las semanas en mano caían
+## fuera) y la mano sigue llena, también en los mazos chicos (Prieto, la Primera Junta, Alessandri 1932); (9) las decisiones de las
+## mecánicas que nombran un evento propio lo encuentran en el escenario (GDScript lo deja fuera si no cabe).
 
 const REALISTAS := ["gob_osorio_1814", "gob_marco_del_pont_1815"]
 const PATRIOTAS := ["gob_primera_junta_1810", "gob_carrera_1811", "gob_junta_1813", "gob_lastra_1814", "gob_carrera_1814", "gob_ohiggins_1817"]
@@ -17,6 +22,22 @@ const DE_REALISTAS := ["esc_c_ind_vindicacion", "esc_c_ind_audiencia_restablecid
 const UP := ["esc_g_up_desabastecimiento", "esc_g_up_jap", "esc_g_up_mercado_negro", "esc_g_up_cordones", "esc_g_up_dialogo_dc", "esc_g_up_emision",
 	"esc_g_up_tomas_fundos"]
 const GUERRA := ["esc_g_gp_bloqueo", "esc_g_gp_enrolamiento", "esc_g_gp_salitreras", "esc_g_gp_ocupacion_lima", "esc_g_rep_guerra_finanzas"]
+const SIN_ELLAS := {  # (7) gobierno -> cartas propias que no le tocan con la fecha exacta del relevo
+	"gob_ohiggins_1817": ["esc_c_org_congreso_constituyente", "esc_c_org_intendentes", "esc_c_ind_asambleas", "esc_c_org_abolir_esclavitud"],
+	"gob_santa_maria_1881": ["esc_c_rep_pedagogico", "esc_c_rep_plan_obras"],
+	"gob_jorge_montt_1891": ["esc_c_rep_universidad", "esc_c_rep_facultades", "esc_c_rep_escuela_normal", "esc_c_rep_mineria", "esc_c_rep_amnistia"],
+	"gob_ibanez_1952": ["esc_c_ale_chilenizacion"],
+	"gob_alessandri_rodriguez_1958": ["esc_c_ale_minvu", "esc_c_ale_sindicatos_campesinos", "esc_c_ale_juntas_vecinos", "esc_c_ale_reforma_educacional",
+		"esc_c_cri_credito_minero", "esc_c_pre_caja_habitacion"],
+	"gob_reformas_1975": ["esc_c_rm_isapres", "esc_c_rm_codigo_aguas", "esc_c_rm_devolucion_empresas", "esc_c_rm_conara", "esc_g_rm_quiebra_financiera"],
+	"gob_crisis_1981": ["esc_c_rm_capitalismo_popular", "esc_c_rm_acuerdo_nacional"],
+	"gob_presidencia_1994": ["esc_c_tr_reparacion", "esc_c_tr_ley_indigena", "esc_c_tr_p900", "esc_c_tr_seguro_cesantia"],
+	"gob_presidencia_2006": ["esc_c_s21_reconstruccion", "esc_c_s21_posnatal", "esc_c_s21_voto_voluntario"],
+	"gob_presidencia_2010": ["esc_c_s21_fin_binominal", "esc_c_s21_reforma_tributaria", "esc_c_s21_inclusion_escolar"],
+	"gob_presidencia_2014": ["esc_c_s21_aula_segura", "esc_c_s21_ciencia", "esc_c_s21_transformacion_digital"],
+}
+const SEMANAS := ["gob_ohiggins_1817", "gob_aylwin_1990", "gob_alessandri_rodriguez_1958", "gob_reformas_1975", "gob_presidencia_2006",
+	"gob_prieto_1831", "gob_primera_junta_1810", "gob_alessandri_1932"]  # (8) jugados semana a semana, enteros
 const CORTOS := ["gob_lastra_1814", "gob_carrera_1814", "gob_osorio_1814", "gob_marco_del_pont_1815", "gob_blanco_encalada_1826", "gob_junta_1973",
 	"gob_alessandri_1924", "gob_republica_socialista_1932", "gob_plebiscito_1988"]
 
@@ -179,6 +200,110 @@ func _mazo(datos: Dictionary) -> void:
 		_check(cortas == 0 and m.catalogo_cartas.size() >= tamano * 2, "%s: mano llena (%d semanas cortas, %d cartas)" % [gob, cortas, m.catalogo_cartas.size()])
 
 
+func _relevos(datos: Dictionary) -> void:
+	## (7) Con la fecha exacta del relevo, la carta o el evento ya no toca al gobierno anterior o siguiente.
+	for gob in SIN_ELLAS:
+		_ninguno(datos, gob, SIN_ELLAS[gob], "lo de otro gobierno del mismo año")
+	_check(_ids(_esc(datos, "gob_frei_1964")).has("esc_c_ale_minvu") and _ids(_esc(datos, "gob_freire_1823")).has("esc_c_org_abolir_esclavitud")
+		and _ids(_esc(datos, "gob_presidencia_2010")).has("esc_c_s21_reconstruccion") and _ids(_esc(datos, "gob_crisis_1981")).has("esc_g_rm_quiebra_financiera"),
+		"las cartas y eventos siguen con su gobierno")
+
+
+func _rango(datos: Dictionary, gob: String, x: Dictionary) -> Array:
+	## [primer, último] día del mandato (1 = inicio) en que vale la carta propia `x`, calculado aquí a mano: el cruce de su rango con el
+	## período real del gobierno, comprimido como los eventos; si su rango sigue después del fin real, hasta el final del mandato del juego.
+	var g := _g(gob)
+	var d0 := _dias(String(g["desde"]))
+	var fin := _dias(String(g["hasta"]))
+	var dur := EscenarioCalendario.dias_mandato(_esc(datos, gob), datos["leyes"])
+	var dur_gob := maxi(fin - d0, 1)
+	var lo := maxi(_limite(x["desde"], false), d0) - d0
+	var hi := mini(_limite(x["hasta"], true), fin - 1) - d0
+	if dur_gob >= dur:
+		lo = lo * (dur - 1) / dur_gob
+		hi = hi * (dur - 1) / dur_gob
+	return [lo + 1, dur if _limite(x["hasta"], true) >= fin - 1 else hi + 1]
+
+
+func _mano_fuera(m: MotorTurno, rangos: Dictionary, dpt: int, fuera: Array, gob: String) -> int:
+	## Cartas propias en la mano esta semana; anota en `fuera` las que no tocan ningún día de la semana.
+	var e := m.estado
+	if e.etapa != "gobierno":
+		return 0
+	var d0 := (e.turno_actual - 1) * dpt + 1
+	var d1 := e.turno_actual * dpt
+	var n := 0
+	for c in e.mano:
+		var r: Variant = rangos.get(String(c["id"]))
+		if r == null:
+			continue
+		n += 1
+		if d1 < int(r[0]) or d0 > int(r[1]):
+			fuera.append("%s: %s en la semana %d (días %d-%d, su fecha %s)" % [gob, c["id"], e.turno_actual, d0, d1, str(r)])
+	return n
+
+
+func _semanas(datos: Dictionary) -> void:
+	## (8) Gobiernos enteros, semana a semana: ninguna carta propia en la mano fuera de su fecha y la mano llena.
+	var por_id := {}
+	for x in (Epoca.indice()["escenario"]["propias"] as Dictionary)["cartas"]:
+		por_id[String(x["carta"]["id"])] = x
+	var tamano := int(datos["leyes"]["mano"]["tamano"])
+	for gob in SEMANAS:
+		var esc := _esc(datos, gob)
+		var rangos := {}
+		for c in esc.get("cartas", []):
+			rangos[String(c["id"])] = _rango(datos, gob, por_id[String(c["id"])])
+		var m := Partida.crear(datos, 11, _partido(datos, esc))
+		var e := m.estado
+		m.elegir_gabinete(e.gabinete.duplicate())
+		var dpt := int(m.catalogo_leyes["hemiciclo"]["dias_por_turno"])
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 11
+		var fuera: Array = []
+		var en_mano := 0
+		var cortas := 0
+		var semanas := 0
+		for _s in range(m.turnos_mandato() + int(datos["leyes"]["hemiciclo"]["semanas_campana"]) + 1):
+			if not (e.etapa in MotorTurno.ETAPAS_JUEGO):
+				break
+			semanas += 1 if e.etapa == "gobierno" else 0
+			en_mano += _mano_fuera(m, rangos, dpt, fuera, gob)
+			cortas += 1 if e.mano.size() < tamano else 0
+			Bots.jugar_turno(m, "experto", rng)
+			_mano_fuera(m, rangos, dpt, fuera, gob)  # también lo que entró a la mano durante la semana
+			m.terminar_turno()
+		_check(fuera.is_empty(), "%s: %d semanas con una carta propia fuera de su fecha en la mano: %s" % [gob, fuera.size(), str(fuera.slice(0, 3))])
+		_check(cortas == 0 and en_mano > 0, "%s: mano llena (%d semanas cortas) y con cartas propias (%d)" % [gob, cortas, en_mano])
+		print("%s: %d semanas de gobierno, %d cartas propias en la mano, %d fuera de su fecha, %d semanas cortas" % [gob, semanas, en_mano, fuera.size(), cortas])
+
+
+func _mecanicas(datos: Dictionary) -> void:
+	## (9) Cada decisión de una mecánica que nombra un evento propio («esc_g_…») lo encuentra colocado en el escenario de sus gobiernos (se
+	## colocan primero, como los de fecha); solo puede faltar si no queda ninguna semana libre en el período real (Fernández Albano, 3
+	## semanas). Las que nombran hechos de otro gobierno de la misma mecánica (la Reconquista) quedan fuera a propósito.
+	var dpt := int(datos["leyes"]["hemiciclo"]["dias_por_turno"])
+	for x in (Epoca.indice()["escenario"]["propias"] as Dictionary).get("mecanicas", []):
+		for gob in x["gobiernos"]:
+			var esc := _esc(datos, String(gob))
+			var g := _g(String(gob))
+			var semanas := (_dias(String(g["hasta"])) - _dias(String(g["desde"])) + dpt - 1) / dpt
+			var ids := {}
+			var ocupadas := {}
+			for ev in esc.get("eventos", []):
+				ids[String(ev["id"])] = true
+				var dia := int(ev.get("dia_objetivo", 0))
+				if dia > 0 and (dia - 1) / dpt < semanas:
+					ocupadas[(dia - 1) / dpt] = true
+			var faltan: Array = []
+			for dx in (x["medidor"] as Dictionary).get("decisiones", []):
+				var id := String(dx["evento"])
+				if id.begins_with(EpocaPropias.PREFIJO_EVENTO) and not ids.has(id):
+					faltan.append(id)
+			_check(faltan.is_empty() or ocupadas.size() >= semanas, "%s: decisiones de su mecánica sin colocar con semanas libres: %s (%d de %d semanas ocupadas)"
+				% [gob, str(faltan), ocupadas.size(), semanas])
+
+
 func _partido(datos: Dictionary, esc: Dictionary) -> Dictionary:
 	var respuestas: Array[Dictionary] = []
 	for p in datos["ideologia"]["preguntas"]:
@@ -201,7 +326,10 @@ func _correr() -> void:
 	_golpe_1973(datos)
 	_apertura(datos)
 	_ventanas(datos)
+	_relevos(datos)
+	_mecanicas(datos)
 	_mazo(datos)
+	_semanas(datos)
 	if fallos > 0:
 		print("test_epoca_propias_fechas: %d fallos" % fallos)
 		quit(1)
