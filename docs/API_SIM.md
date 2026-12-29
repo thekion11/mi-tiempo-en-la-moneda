@@ -1382,6 +1382,20 @@
 - `static fnv32_gd(h: int, texto: String) -> int` — = fnv32_mas en GDScript (la referencia; la única en web o sin binario).
 - `static mezcla32(x: int) -> int` — Mezcla final de 32 bits (tipo murmur): reparte bien los bits de un FNV cuyas entradas solo difieren al final (desempates justos).
 
+## `ImprevistosObra` (`sim/imprevistos_obra.gd`)
+
+- `cfg() -> Dictionary` — data/imprevistos_obra.json, dentro de leyes ({} si no existe: el módulo queda apagado).
+- `estado() -> Dictionary` — Estado del módulo (solo lectura; {} si todavía no hay).
+- `abierto() -> Dictionary` — El imprevisto que espera respuesta: {id, ob, lin, est, sem, datos, linea, obra} o {} si no hay.
+- `faltan() -> int` — Semanas que te quedan para responder el que está abierto antes de que decida el equipo.
+- `resuelto_solo() -> Dictionary` — El que esta semana resolvió el equipo porque no respondiste: {id, lin, s, datos}, o {}.
+- `de_linea(lin: String) -> Dictionary` — Lo que pasó en la obra de esa línea: {total, semanas, marcas: [{id, est: índice de la estación, texto (sin traducir), abierta}]}.
+- `amanecer() -> void` — Cada semana de gobierno: se celebra lo que conservaron las estaciones que abren, el equipo resuelve lo que no respondiste y, si toca, llega un
+- `static region_barrio(_m: MotorTurno, prop: String) -> String` — La región del barrio que opina: las estaciones del tren a Valparaíso que se ven están en Santiago.
+- `prever(k: int) -> Dictionary` — Lo que implica la opción `k`: {puede, razon, caja (puntos, negativo = gasto), semanas (que se detiene), prob_mal (0 a 1; -1 si no hay azar),
+- `decidir(k: int) -> Dictionary` — Tu respuesta al imprevisto abierto: {ok, bien, texto, ap, caja, semanas, marca: lo que conserva la estación, sin traducir, o ""} o {ok: false, razon}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una respuesta.
+
 ## `IndiceEventos` (`sim/indice_eventos.gd`)
 
 - `static armar(ev: MotorEventos, cat: Array[Dictionary]) -> void` — Deja en `ev` los índices de `cat` (el catálogo del motor), armados o compartidos con el último motor que los armó.

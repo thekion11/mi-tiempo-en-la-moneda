@@ -1,6 +1,6 @@
 class_name PanelRespuesta
 extends Control
-## Hoja para responder algo que pasa en una de tus líneas (PanelDiaRed): qué pasó, cómo está y tres salidas en cartas con su dibujo y lo que
+## Hoja para responder algo que pasa en una de tus líneas (PanelDiaRed, PanelImprevisto): qué pasó, cómo está y tres salidas en cartas con su dibujo y lo que
 ## mueven; tocas una para ver qué pasaría y la juegas; después, cómo salió. Quien hereda dice de dónde sale cada dato. Solo presentación.
 
 var motor: MotorTurno

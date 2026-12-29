@@ -21327,6 +21327,66 @@ msgstr "Afterwards they spend %d weeks under inspection."
 msgid "Tuvo un costo"
 msgstr "It came at a cost"
 
+msgid "Es la última semana para responder."
+msgstr "This is the last week to answer."
+
+msgid "Tienes %d semanas para responder."
+msgstr "You have %d weeks to answer."
+
+msgid "La obra se detiene %s."
+msgstr "Construction stops for %s."
+
+msgid "La obra de una de tus líneas está detenida"
+msgstr "Construction on one of your lines has stopped"
+
+msgid "IMPREVISTO EN LA OBRA · LÍNEA %s"
+msgstr "CONSTRUCTION SETBACK · LINE %s"
+
+msgid "Sin esto, su primer tramo abriría en unas %s."
+msgstr "Without this, its first section would open in about %s."
+
+msgid "Sin esto, se inauguraría en unas %s."
+msgstr "Without this, it would open in about %s."
+
+msgid "A tu gobierno le quedan %s."
+msgstr "Your government has %s left."
+
+msgid "La obra sigue de inmediato."
+msgstr "Construction continues right away."
+
+msgid "Ya no alcanzarías a inaugurarla en tu gobierno."
+msgstr "You would no longer get to open it during your government."
+
+msgid "Si no, el equipo toma la salida más lenta (%s detenida), sin costo ni aplauso."
+msgstr "Otherwise the team takes the slowest way out (%s stopped), with no cost and no applause."
+
+msgid "Las obras bajo tierra encuentran historia; las que van por la calle o en altura, vecinos."
+msgstr "Digging underground, you run into history; building at street level or up high, you run into neighbors."
+
+msgid "Detenida por un imprevisto: %s"
+msgstr "Stopped by a setback: %s"
+
+msgid "un imprevisto en la obra de una de tus líneas (sigue detenida)"
+msgstr "a construction setback on one of your lines (still stopped)"
+
+msgid "Imprevisto en la obra"
+msgstr "Construction setback"
+
+msgid ". Puedes pagar por apurarla, esperar o arriesgarte."
+msgstr ". You can pay to speed it up, wait or take a risk."
+
+msgid "Qué apareció, tres salidas y cuánto detiene la obra cada una."
+msgstr "What came up, three ways out and how long each one stops construction."
+
+msgid "Su obra estuvo detenida %s por imprevistos."
+msgstr "Setbacks stopped its construction for %s."
+
+msgid "Ese imprevisto ya se resolvió: la obra sigue su plazo."
+msgstr "That setback is already settled: construction is on schedule."
+
+msgid "La obra está detenida por un imprevisto: resuélvelo o espera a que se retome para acelerarla."
+msgstr "Construction is stopped by a setback: settle it, or wait until it resumes to speed it up."
+
 msgid "adelantada a %s"
 msgstr "brought forward to %s"
 
@@ -21338,6 +21398,24 @@ msgstr "%s · opens on %s"
 
 msgid "con su primer tramo abierto"
 msgstr "first section open"
+
+msgid "%s. La obra está detenida: toca «Tu línea» en el mapa. %s"
+msgstr "%s. Construction has stopped: tap “Your line” on the map. %s"
+
+msgid "Queda en la estación para siempre: %s más el día que abra."
+msgstr "The station keeps it for good: %s more on the day it opens."
+
+msgid "%s de que salga mal (aprobación %s y %s detenida)."
+msgstr "%s chance it goes wrong (approval %s and %s stopped)."
+
+msgid "Si sale mal, ya no alcanzarías a inaugurarla."
+msgstr "If it goes wrong, you would no longer get to open it."
+
+msgid "Detenida: un imprevisto espera tu respuesta"
+msgstr "Stopped: a setback awaits your answer"
+
+msgid "Contando la espera, la obra se detiene %s."
+msgstr "Counting the wait, the works stop for %s."
 
 msgid "Voy con todo el espacio para mi mochila."
 msgstr "I have all the room in the world for my backpack."
@@ -21545,6 +21623,12 @@ msgstr "Approval %s"
 
 msgid "Riesgo %s"
 msgstr "Risk %s"
+
+msgid "Sigue ya"
+msgstr "No delay"
+
+msgid "Se conserva"
+msgstr "Preserved"
 
 msgid "Hoy no se puede"
 msgstr "Not possible today"

@@ -60,6 +60,8 @@ static func areas(motor: MotorTurno) -> Array[Dictionary]:
 			"estado": Idioma.t("Puedes delegar %d de %d cartas esta semana.") % [maxi(0, max_d - e.delegadas_turno), max_d]})
 	if SalaCrisisUI.pendiente(motor):  # crisis mayor abierta esta semana: la sala va primero
 		out.insert(0, {"id": "crisis", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Sala de crisis"), "estado": Idioma.t("Hay decisiones pendientes: si no decides esta semana, se resuelven solas.")})
+	if gob and PanelImprevisto.titulo(motor) != "":  # la obra de una de tus líneas, detenida (27-dic-2026)
+		out.insert(0, {"id": "imprevisto", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Imprevisto en la obra"), "estado": "%s. %s" % [PanelImprevisto.titulo(motor), PanelImprevisto.plazo(motor)]})
 	if gob and PanelDiaRed.titulo(motor) != "":  # un día difícil en una de tus líneas (27-dic-2026)
 		out.insert(0, {"id": "dia_red", "rol": "jefe_gabinete", "categoria": "", "titulo": Idioma.t("Día difícil en tu red"), "estado": Idioma.t("%s. Si no respondes esta semana, sale mal solo.") % PanelDiaRed.titulo(motor)})
 	if CadenaDebateUI.visible(motor):
@@ -184,6 +186,8 @@ static func frases(motor: MotorTurno, id: String) -> Array[String]:
 			out.append(PanelFoco.estado_corto(motor))
 		"indultos":
 			out.append(PanelIndulto.estado_corto(motor) + Idioma.t(" Léala con calma: ahí no hay una respuesta correcta."))
+		"imprevisto":
+			out.append(PanelImprevisto.titulo(motor) + Idioma.t(". Puedes pagar por apurarla, esperar o arriesgarte."))
 		"dia_red":
 			out.append(PanelDiaRed.titulo(motor) + Idioma.t(". Mira cuántos vehículos de reserva quedan antes de elegir."))
 		"metro":
@@ -284,6 +288,8 @@ static func opciones(d: PantallaDia, id: String) -> Array:
 				d._capa.add_child(PanelTabla.crear(motor, func(t: String) -> void: PanelGira.tras_gira(d, t)))}]
 		"indultos":
 			return [{"texto": Idioma.t("Abrir la carpeta"), "detalle": Idioma.t("El caso, sus límites legales y tus opciones."), "accion": func() -> void: PanelIndulto.abrir(d)}]
+		"imprevisto":
+			return [{"texto": Idioma.t("Responder"), "detalle": Idioma.t("Qué apareció, tres salidas y cuánto detiene la obra cada una."), "accion": func() -> void: PanelImprevisto.abrir(d)}]
 		"dia_red":
 			return [{"texto": Idioma.t("Responder"), "detalle": Idioma.t("Qué pasó, tres salidas y lo que cuesta cada una."), "accion": func() -> void: PanelDiaRed.abrir(d)}]
 		"metro":

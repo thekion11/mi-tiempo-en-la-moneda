@@ -292,6 +292,9 @@ func _hablar() -> void:
 	else:
 		_voz.text = VozAnden.frase(String(e["clave"]), String(e["n"]), _ve_noche)
 		_de.text = Idioma.t("%s · suben %s al día · %s") % [e["n"], Tema.miles(int(e["v"])), Idioma.t(String(PanelLinea.NIVELES[e["clave"]])).to_lower()]
+	var marca := String(PanelLinea.marcas(motor, ln).get(String(e["n"]), ""))
+	if marca != "":  # lo que quedó de su obra
+		_de.text += "\n" + marca + "."
 	_cara.queue_redraw()
 
 

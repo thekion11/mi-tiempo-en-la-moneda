@@ -30,18 +30,24 @@ static func linea(m: MotorTurno) -> Dictionary:
 
 
 static func pastilla(d: PantallaDia) -> Button:
-	## Pastilla «Tu línea» sobre el mapa: solo la semana en que algo espera tu respuesta.
+	## Pastilla «Tu línea» sobre el mapa: solo mientras una de tus líneas espera tu respuesta, por un día difícil o por un imprevisto en su
+	## obra (nunca llegan juntos).
 	var b := BotonPastilla.crear("train", Idioma.t("Tu línea"))
 	b.name = "AccesoDiaRed"
-	b.tooltip_text = Idioma.t("Una de tus líneas tiene un día difícil")
 	var refrescar := func() -> void:
 		if not is_instance_valid(b) or d.motor == null:
 			return
-		b.visible = not d.motor.mod.dias_red.abierto().is_empty()
+		var obra := not d.motor.mod.imprevistos.abierto().is_empty()
+		b.visible = obra or not d.motor.mod.dias_red.abierto().is_empty()
+		b.tooltip_text = Idioma.t("La obra de una de tus líneas está detenida") if obra else Idioma.t("Una de tus líneas tiene un día difícil")
 		BotonPastilla.aviso(b, 1 if b.visible else 0)
 	refrescar.call()
 	d.accion_hecha.connect(refrescar)
-	b.pressed.connect(func() -> void: abrir(d))
+	b.pressed.connect(func() -> void:
+		if d.motor.mod.dias_red.abierto().is_empty():
+			PanelImprevisto.abrir(d)
+		else:
+			abrir(d))
 	return b
 
 
