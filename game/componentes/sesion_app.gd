@@ -93,6 +93,7 @@ static func retomar(main: Node, s: Dictionary) -> bool:
 				return false
 			var p := PantallaPartido.new()
 			p.datos = FlujoEscenarios.datos(main.get("datos"))
+			p.con_recuerdo = SelectorRecuerdo.corresponde()
 			p.retomar(b)
 			p.fundado.connect(Callable(main, "_iniciar_campana"))
 			main.call("_cambiar", p)

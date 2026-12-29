@@ -89,7 +89,7 @@ func aplicar_partido_inicial(datos_partido: Dictionary) -> void:  # Aplica el pa
 	var lim: Dictionary = catalogo_leyes["limites_indicadores"]
 	for clave in ind_ini.keys():  # un partido con valores absurdos no arranca fuera de rango
 		estado.indicadores[clave] = clampf(float(ind_ini[clave]), float(lim["min"]), float(lim["viviendas_anio_max"]) if clave == "viviendas_anio" else float(lim["max"]))
-	estado.indicadores["aprobacion"] = clampf(estado.ind("aprobacion") + float(mandato.nivel()["aprobacion_inicial"]), 0.0, 100.0)  # dificultad (PR-01)
+	estado.indicadores["aprobacion"] = clampf(estado.ind("aprobacion") + float(mandato.nivel()["aprobacion_inicial"]) + RecuerdoLegado.bono(estado.partido, catalogo_leyes), 0.0, 100.0)  # dificultad (PR-01) y recuerdo de otro gobierno (PR-11)
 	var camp: Dictionary = catalogo_leyes.get("campana", {})
 	regiones.inicializar(estado, estado.ind("aprobacion"), String(datos_partido.get("region_bastion", "")),
 			float(camp.get("bono_bastion", 0.0)), float(camp.get("variacion_regional_inicial", 0.0)))

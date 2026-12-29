@@ -10,7 +10,7 @@
 | PR-08 ministros con peticiones | Hecha | retratos (arte, U7), eventos propios más variados |
 | PR-09 estadísticas de cartas | Hecha en cartas generales y curadas: sabor, efectos a futuro con perfil por sector (DECISIONES §DI) | cartas reales por plantilla (D18: no se regeneran) |
 | PR-10 campaña con escenas | Hecha (rondas) | audiencia por debate (D7) |
-| PR-11 cierre del mandato | Hecha | bono de legado entre partidas (U9) |
+| PR-11 cierre del mandato | Hecha, con recuerdo opcional de otro gobierno al empezar una partida nueva (U9, 29-dic-2026) | — |
 | PR-12 reelección por reforma | Hecha (ilustrativa) | art. 25 sin contrastar (D11); ¿segundo mandato en la misma partida? |
 | PR-13 oposición | Hecha, con Congreso en oposición y 34 cartas propias (DECISIONES §DI) | — |
 | PR-14 movimientos internos | Sin cambios; los gestiona el panel Gabinete | vincular a personas con PR-24 |

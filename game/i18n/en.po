@@ -24911,6 +24911,22 @@ msgstr "The one who knows the region best"
 msgid "Quien te recomendó tu ministro de Justicia"
 msgstr "The one your justice minister recommended"
 
+#: game/componentes/selector_recuerdo.gd
+msgid "Ninguno"
+msgstr "None"
+
+msgid "Recuerdo de otro gobierno (opcional)"
+msgstr "Memory of another government (optional)"
+
+msgid "Empiezas de cero, como siempre."
+msgstr "You start from scratch, as usual."
+
+msgid "%s: +%s de aprobación, solo al empezar."
+msgstr "%s: +%s approval, only at the start."
+
+msgid "Partiste con el recuerdo del gobierno de %s: +%s de aprobación."
+msgstr "You started with the memory of %s's government: +%s approval."
+
 msgid "Marco dorado"
 msgstr "Golden frame"
 

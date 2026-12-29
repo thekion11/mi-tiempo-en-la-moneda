@@ -196,7 +196,7 @@ func mostrar_afiliacion() -> void:
 func mostrar_partido(afiliacion: String = "propio", base: Dictionary = {}, personaje: Dictionary = {}) -> void:
 	var p := PantallaPartido.new()
 	p.personaje = personaje  # V3-20
-	p.datos = FlujoEscenarios.datos(datos); p.afiliacion = afiliacion
+	p.datos = FlujoEscenarios.datos(datos); p.afiliacion = afiliacion; p.con_recuerdo = SelectorRecuerdo.corresponde()
 	p.base = base
 	p.fundado.connect(_iniciar_campana)
 	_cambiar(p)
@@ -219,7 +219,7 @@ func _iniciar_campana(partido: Dictionary, directo: bool = false, semilla_fija: 
 	for r in [RUTA_RESPALDO, RUTA_GUARDADO, FlujoCarrera.ruta(Ajustes.ranura), FlujoCarrera.ruta(Ajustes.ranura) + ".bak"]: DirAccess.remove_absolute(ProjectSettings.globalize_path(r))  # partida nueva: ni el respaldo ni el guardado de la anterior quedan como respaldo
 	var tmp := RUTA_ULTIMA + ".tmp"; var f := FileAccess.open(tmp, FileAccess.WRITE) if not (partido.has("desafio") or partido.has("historia")) else null  # como el guardado: aparte y se renombra (ni el desafío ni el modo historia son «la última configuración»)
 	if f != null:
-		f.store_string(JSON.stringify(partido)); f.close()
+		f.store_string(JSON.stringify(RecuerdoLegado.sin(partido))); f.close()
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(RUTA_ULTIMA))
 	partido = partido.duplicate(true); partido.erase("reglas"); partido["previa"] = bool(datos["leyes"].get("etapa_previa", {}).get("activo", false)) and not partido.has("historia"); partido["semana_partido"] = partido["previa"] and bool(datos["leyes"]["etapa_previa"].get("semana_partido", {}).get("activo", false))  # partida nueva: etapa previa (§DZ) con la semana del partido (§ER); el guardado lo recuerda
 	var semilla := semilla_fija if semilla_fija >= 0 else int(Time.get_unix_time_from_system()) % 2000000000

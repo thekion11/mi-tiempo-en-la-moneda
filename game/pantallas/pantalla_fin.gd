@@ -199,6 +199,9 @@ func _ready() -> void:
 		lista.add_child(FilasUI.titulo("Tu carrera política"))
 		for c in est.carrera:
 			lista.add_child(Tema.etiqueta(tr("· Periodo %d: %s (aprobación %.0f %%)") % [int(c["ciclo"]), String({"fin_mandato": tr("mandato completo"), "crisis": tr("gobierno caído"), "derrota_electoral": tr("derrota electoral")}.get(c["resultado"], c["resultado"])), float(c["aprobacion"])], 12, Tema.TEXTO))
+	var recuerdo := SelectorRecuerdo.linea_fin(motor)
+	if recuerdo != "":
+		lista.add_child(Tema.etiqueta(recuerdo, 12, Tema.TEXTO_SUAVE))
 	var leg := TarjetaLegado.fin(motor) if en_historia or not cierra else Control.new()  # §R15: «El Chile que dejaste», lo que hereda tu próximo gobierno y el sello del legado
 	if leg.get_child_count() > 0:
 		lista.add_child(leg)
