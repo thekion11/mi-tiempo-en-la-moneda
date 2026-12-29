@@ -103,7 +103,7 @@ func _ready() -> void:
 	v.add_child(efectos)
 	for extra in _lineas_extra(carta):  # efecto a futuro y riesgo: lo que la carta hará después, con cifras
 		v.add_child(Tema.etiqueta(extra, 12, Tema.GRIS_CLARO, false, 600))
-	var dato := FichaCarta.dato_real(carta)
+	var dato := FichaCarta.dato_real(carta, int(String((leyes.get("calendario", {}) as Dictionary).get("fecha_inicio_mandato", "0")).left(4)))
 	if dato != "":
 		_dato = Tema.etiqueta(dato, 11, Tema.GRIS_CLARO)
 		_dato.name = "DatoReal"

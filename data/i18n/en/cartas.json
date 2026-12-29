@@ -5,20 +5,23 @@
  "textos": {
   "viv_acelerar": {
    "titulo": "Speed up housing",
-   "sabor": "More cranes in the city, more pressure on the treasury."
+   "sabor": "More cranes in the city, more pressure on the treasury.",
+   "dato_real": "Using that year's census, the Housing Ministry calculated that the country was short of 491,804 homes in 2024."
   },
   "com_metro_suroriente": {
    "titulo": "New southeast–downtown Metro line",
-   "sabor": "A new line reshapes a city's map for fifty years."
+   "sabor": "A new line reshapes a city's map for fifty years.",
+   "dato_real": "Metro Line 4, which links Puente Alto with Providencia, opened its first section in November 2005 and was completed in March 2006."
   },
   "ene_reforma_quorum": {
    "titulo": "Clean power transmission law",
-   "sabor": "Clean energy also needs cables to carry it."
+   "sabor": "Clean energy also needs cables to carry it.",
+   "dato_real": "Law 20,936 (2016) set up a new electricity transmission system and created an independent coordinator for the National Electric System."
   },
   "hac_regla_fiscal": {
    "titulo": "Fiscal rule with clear targets",
    "sabor": "Spending by clear rules costs applause today and avoids crises tomorrow.",
-   "dato_real": "Fiscal Responsibility Law 20.128 requires each government to set the bases of its fiscal policy within 90 days of taking office."
+   "dato_real": "Fiscal Responsibility Law 20,128 requires each government to set the bases of its fiscal policy within 90 days of taking office."
   },
   "hac_ajuste_gasto": {
    "titulo": "Cut current spending",
@@ -32,7 +35,8 @@
   "edu_alimentacion": {
    "titulo": "Stronger school meals",
    "sabor": "A child who eats a good lunch learns better.",
-   "diferido.texto": "Families notice the difference in school lunches."
+   "diferido.texto": "Families notice the difference in school lunches.",
+   "dato_real": "Junaeb, the agency that runs the School Meals Programme, was created by Law 15,720 in October 1964."
   },
   "seg_plan_calles": {
    "titulo": "Patrols and safe streets plan",
@@ -40,11 +44,13 @@
   },
   "seg_reforma_policias": {
    "titulo": "Police career reform",
-   "sabor": "A serious police career takes years to build."
+   "sabor": "A serious police career takes years to build.",
+   "dato_real": "Law 21,427 (2022) requires Carabineros and the PDI, Chile's two police forces, to have a Strategic Police Development Plan."
   },
   "tra_tren_valpo": {
    "titulo": "Santiago–Valparaíso fast train",
-   "sabor": "One hour between the capital and the port would change two cities."
+   "sabor": "One hour between the capital and the port would change two cities.",
+   "dato_real": "The railway between Valparaíso and Santiago was inaugurated on 14 September 1863, with 187 kilometres of track."
   },
   "obr_hospital_regional": {
    "titulo": "New regional hospital",
@@ -53,7 +59,7 @@
   "soc_pension_basica": {
    "titulo": "Better basic pension",
    "sabor": "For many older people, every peso of the pension counts.",
-   "dato_real": "The Universal Guaranteed Pension (PGU) was created by Law 21.419."
+   "dato_real": "The Universal Guaranteed Pension (PGU) was created by Law 21,419."
   },
   "eco_pyme_credito": {
    "titulo": "Credit for small businesses",
@@ -66,7 +72,7 @@
   "amb_humedales": {
    "titulo": "Urban wetlands protection",
    "sabor": "An urban wetland is sponge, refuge and park all at once.",
-   "dato_real": "Law 21.202 (2020) protects the urban wetlands declared by the Ministry of the Environment."
+   "dato_real": "Law 21,202 (2020) protects the urban wetlands declared by the Ministry of the Environment."
   },
   "des_traspaso": {
    "titulo": "Transfer powers to the regions",
@@ -84,7 +90,8 @@
   },
   "viv_campamentos": {
    "titulo": "Camps plan",
-   "sabor": "Behind every camp there are families who have waited for years."
+   "sabor": "Behind every camp there are families who have waited for years.",
+   "dato_real": "In May 2024, the Housing Ministry's official list recorded 1,432 informal settlements with around 97,000 households."
   },
   "tra_buses_electricos": {
    "titulo": "Electric buses for the regions",
@@ -100,11 +107,13 @@
   },
   "viv_subsidio_arriendo": {
    "titulo": "Expanded rent subsidy",
-   "sabor": "Renting with help is the first step to not living in someone else's house."
+   "sabor": "Renting with help is the first step to not living in someone else's house.",
+   "dato_real": "In the 2025 round, the Housing Ministry's rent subsidy totalled 170 UF, to be used within eight years and with a monthly cap."
   },
   "viv_regeneracion": {
    "titulo": "Renewal of run-down neighborhoods",
-   "sabor": "Forgotten neighborhoods get their square, lights and neighbors back."
+   "sabor": "Forgotten neighborhoods get their square, lights and neighbors back.",
+   "dato_real": "The Housing Ministry's Quiero Mi Barrio (I Love My Neighbourhood) programme began in 2006; in February 2018 it added 50 to the 520 already selected."
   },
   "viv_suelo_publico": {
    "titulo": "Public land for housing law",
@@ -113,7 +122,8 @@
   "sal_listas_espera": {
    "titulo": "Plan against waiting lists",
    "sabor": "Waiting lists are the system's most painful debt.",
-   "diferido.texto": "Patients who got their operations tell their neighbors."
+   "diferido.texto": "Patients who got their operations tell their neighbors.",
+   "dato_real": "As of 30 September 2026, 2,086,600 people were waiting for a first specialist appointment outside the GES guarantees, according to the Ministry of Health."
   },
   "sal_atencion_primaria": {
    "titulo": "Boost primary care",
@@ -122,7 +132,8 @@
   },
   "sal_reforma_isapres": {
    "titulo": "Health system reform",
-   "sabor": "Reforming health divides the coalition and the country."
+   "sabor": "Reforming health divides the coalition and the country.",
+   "dato_real": "Law 21,674 (2024) created the Complementary Coverage option within Fonasa, the public insurer: it is voluntary and charges a premium on top of regular contributions."
   },
   "edu_salas_cuna": {
    "titulo": "Universal daycare law",
@@ -140,7 +151,8 @@
   "seg_inteligencia": {
    "titulo": "Police intelligence coordination",
    "sabor": "Coordinating the police pays off more than adding patrols.",
-   "diferido.texto": "The first gangs fall thanks to coordination."
+   "diferido.texto": "The first gangs fall thanks to coordination.",
+   "dato_real": "Law 19,974 (2004) governs the State Intelligence System and created the National Intelligence Agency (ANI); Law 21,821 (2026) amended it."
   },
   "seg_carceles": {
    "titulo": "Modular prisons",
@@ -160,7 +172,8 @@
   },
   "ene_litio": {
    "titulo": "National lithium strategy",
-   "sabor": "Lithium can be an opportunity or a dispute for decades."
+   "sabor": "Lithium can be an opportunity or a dispute for decades.",
+   "dato_real": "Lithium has been reserved for the State since Decree Law 2,886 of 1979, and no new mining concessions can be granted for it."
   },
   "ene_eficiencia": {
    "titulo": "Energy efficiency in public buildings",
@@ -170,7 +183,8 @@
   "ene_hidrogeno": {
    "titulo": "Green hydrogen hub",
    "sabor": "Green hydrogen is a fifteen-year bet.",
-   "diferido.texto": "The first export contracts arrive."
+   "diferido.texto": "The first export contracts arrive.",
+   "dato_real": "The National Green Hydrogen Strategy, from November 2020, set a goal of 5 GW of electrolysis capacity under development by 2025."
   },
   "hac_reforma_tributaria": {
    "titulo": "Gradual tax reform",
@@ -184,7 +198,8 @@
   "hac_evasion": {
    "titulo": "Plan against tax evasion",
    "sabor": "Every peso evaded is paid by another taxpayer.",
-   "diferido.texto": "Enforcement starts bringing in revenue."
+   "diferido.texto": "Enforcement starts bringing in revenue.",
+   "dato_real": "Law 21,713, published in October 2024, set rules to ensure compliance with tax obligations."
   },
   "eco_exportaciones": {
    "titulo": "Support for exporters",
@@ -207,7 +222,8 @@
   },
   "soc_deporte": {
    "titulo": "Neighborhood sports facilities",
-   "sabor": "A lit-up pitch changes a neighborhood's nights."
+   "sabor": "A lit-up pitch changes a neighborhood's nights.",
+   "dato_real": "In 2024, 44.9% of adults and 26.4% of children and teenagers aged 5 to 17 were physically active, according to the national survey."
   },
   "soc_mujer_empleo": {
    "titulo": "Jobs and shared-care plan",
@@ -215,16 +231,19 @@
   },
   "soc_adulto_mayor": {
    "titulo": "Care for older people",
-   "sabor": "The country is aging and care can't wait."
+   "sabor": "The country is aging and care can't wait.",
+   "dato_real": "People aged 65 and over went from 6.6% of the population in 1992 to 14% in 2024, according to INE censuses."
   },
   "amb_incendios": {
    "titulo": "National wildfire prevention plan",
    "sabor": "Wildfires are fought in winter, by clearing firebreaks.",
-   "diferido.texto": "Fire season arrives with firebreaks ready."
+   "diferido.texto": "Fire season arrives with firebreaks ready.",
+   "dato_real": "Law 21,744 (2025) creates the National Forest Service as Conaf's legal successor; in October 2026, Conaf was still running the wildfire plan."
   },
   "amb_glaciares": {
    "titulo": "Glacier protection law",
-   "sabor": "Glaciers are the water reserve no one sees."
+   "sabor": "Glaciers are the water reserve no one sees.",
+   "dato_real": "The 2022 Public Glacier Inventory of Chile's water authority (DGA) lists 26,169 glaciers in the country."
   },
   "pol_acuerdo": {
    "titulo": "Broad legislative agreement",
@@ -237,7 +256,7 @@
   "des_gobernadores": {
    "titulo": "Law giving regional governors more powers",
    "sabor": "Elected governors with little power: the pending reform.",
-   "dato_real": "Regional governors have been elected by popular vote since 2021 (Law 21.073); before that, the President appointed the intendant."
+   "dato_real": "Regional governors have been elected by popular vote since 2021 (Law 21,073); before that, the President appointed the intendant."
   },
   "com_buses_maipu": {
    "titulo": "Bus corridor to Maipú",
@@ -245,11 +264,13 @@
   },
   "com_metro_norte": {
    "titulo": "Downtown–North Metro line",
-   "sabor": "The north of the city has been waiting for its Metro for decades."
+   "sabor": "The north of the city has been waiting for its Metro for decades.",
+   "dato_real": "Metro Line 3, opened in January 2019, connects Quilicura with La Reina: it started with 18 stations and 22 kilometres."
   },
   "com_tranvia_oriente": {
    "titulo": "Providencia–Las Condes tram",
-   "sabor": "The tram returns to the city that retired it."
+   "sabor": "The tram returns to the city that retired it.",
+   "dato_real": "Electric trams stopped running in Santiago on 21 February 1959."
   },
   "estado_empresa_litio": {
    "titulo": "Public lithium company",
@@ -272,7 +293,8 @@
   "estado_priv_sanitarias": {
    "titulo": "Sell stake in water utilities",
    "sabor": "Selling brings cash today and debate for years.",
-   "diferido.texto": "The committed investment in drinking water starts to show."
+   "diferido.texto": "The committed investment in drinking water starts to show.",
+   "dato_real": "At the end of 2024 the State held, through Corfo, a 5% stake in four water utilities: Aguas Andinas, Esval, Essbio and Essal."
   },
   "estado_priv_energia": {
    "titulo": "Sell stake in state power company",
@@ -382,7 +404,7 @@
    "titulo": "Open primaries for your side",
    "sabor": "Open primaries: the candidate comes out stronger.",
    "diferido.texto": "Primaries bring order to your side and generate enthusiasm.",
-   "dato_real": "Law 20.640 regulates the primaries parties can use to nominate candidates for President, Congress and mayor."
+   "dato_real": "Law 20,640 regulates the primaries parties can use to nominate candidates for President, Congress and mayor."
   },
   "opo_gira": {
    "titulo": "Regional tour with your team",
@@ -477,11 +499,13 @@
   },
   "ext_mesa_bolivia": {
    "titulo": "Bilateral table with Bolivia",
-   "sabor": "Sitting down with La Paz always costs something in Santiago."
+   "sabor": "Sitting down with La Paz always costs something in Santiago.",
+   "dato_real": "In the treaty of 20 October 1904 with Bolivia, Chile undertook to build a railway from Arica to La Paz."
   },
   "ext_frontera_peru": {
    "titulo": "Northern border agreement with Peru",
-   "sabor": "An orderly border is worth more than any speech in the north."
+   "sabor": "An orderly border is worth more than any speech in the north.",
+   "dato_real": "Under the 1929 treaty between Chile and Peru, Tacna returned to Peru and Arica remained in Chile."
   },
   "ext_alianza_pacifico": {
    "titulo": "Pacific Alliance summit",

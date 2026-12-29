@@ -57,7 +57,7 @@ def cartas_juego() -> list:
 
 def textos(c: dict) -> str:
     """Todo el texto legible de una carta (lo que se mira para clasificarla y para las cotas)."""
-    partes = [c.get("titulo", ""), c.get("sabor", ""), c.get("dato_real", "")]
+    partes = [c.get("titulo", ""), c.get("sabor", "")]
     meta = c.get("meta") or {}
     partes += [meta.get("titulo_completo", ""), meta.get("mandante", "")]
     for k in ("diferido", "riesgo"):
@@ -68,6 +68,13 @@ def textos(c: dict) -> str:
     if isinstance(c.get("corrector"), dict):
         partes.append(str(c["corrector"].get("unidad", "")))
     return " ".join(p for p in partes if isinstance(p, str) and p)
+
+
+def anio_dato(c: dict, reglas: list) -> int:
+    """Año más nuevo que cita el «dato real» de una carta (sus años escritos y sus cotas); 0 si no cita ninguno."""
+    t = str(c.get("dato_real", ""))
+    anios = [int(a) for a in re.findall(r"(?<![\d.])(1[5-9]\d\d|20[0-2]\d)(?![\d.]\d|\d)", t)]
+    return max(anios + [r["desde"] for r in reglas if re.search(r["patron"], t, flags=re.IGNORECASE)] + [0])
 
 
 def es_real(c: dict) -> bool:
@@ -188,6 +195,9 @@ def revisar(clasif: dict, cartas: list, eventos: dict, clasif_ev: dict) -> list:
         for anio, rid in cotas(c, clasif["cotas"]):
             if d is None or d < anio:
                 err.append(f"«{c['id']}»: nombra «{rid}» (desde {anio}) y está clasificada desde {d}")
+        a = anio_dato(c, clasif["cotas"])  # el dato real más nuevo que la carta lleva «dato_desde»: la ficha no lo muestra en una época anterior
+        if d is not None and a > d and int(c.get("dato_desde", 0)) < a:
+            err.append(f"«{c['id']}»: su dato real cita {a} y la carta existe desde {d}: falta «dato_desde»: {a}")
     for c in cartas:  # cadena: la carta que se desbloquea con un evento no es anterior al evento
         ev = (c.get("disponibilidad") or {}).get("evento")
         de = anio_evento(ev, eventos, clasif_ev) if ev else None
