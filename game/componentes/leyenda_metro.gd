@@ -90,7 +90,7 @@ func _ready() -> void:
 		destino.add_child(detalle)
 	var propias: Array[String] = []  # estado de las líneas creadas por el jugador, en una sola fila: con varias líneas y letra grande, una fila por línea empujaba la pantalla fuera del alto
 	for ln in UrbanoBase.propias:
-		propias.append("%s %s" % [ln["id"], tr("operativa") if ln["estado"] == "operativa" else tr("en construcción")])
+		propias.append("%s %s" % [ln["id"], tr("operativa") if ln["estado"] == "operativa" else (tr("con su primer tramo abierto") if UrbanoBase.por_tramo.has(String(ln["id"])) else tr("en construcción"))])
 	if not propias.is_empty():
 		var et := Tema.etiqueta_corta(tr("Tus líneas: ") + " · ".join(propias), 10, Tema.TEXTO_SUAVE if oscuro else Tema.GRIS_CLARO, false, 600)
 		et.clip_text = true

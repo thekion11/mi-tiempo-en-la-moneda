@@ -16,11 +16,15 @@ extends RefCounted
 ## - Política (reglas.json): cuántas cartas (max_cartas), largo de título, textos y fuente, cuántos efectos, patrón del id.
 ## - Se aplican en Escenario.aplicar: EscenarioCartas.armar las agrega al final de la copia de la lista de cartas y arma sus índices.
 ##   Cuentan para el piso del mazo (EscenarioCartas.errores recibe sus pozos): una carta propia de uso libre llena la mano como una del juego.
+## - `vigencia` (opcional; repaso conjunto 2, 29-dic-2026): [primer día, último día] del mandato en que la carta circula (enteros desde 1).
+##   Fuera de esas semanas no se roba y sale de la mano (DisponibilidadMazo._rara); en el piso del mazo cuenta solo en los años del mandato
+##   que cubre enteros (`pozos`). Las épocas la ponen cuando la fecha de la carta empieza o termina dentro del gobierno (EpocaPropias).
 ## Las épocas las escriben desde tools/epocas_cartas_propias.json (copiada en indice.json › escenario.propias; EpocaPropias).
 
 const CAMPO := "cartas"
 const PREFIJO := "esc_c_"
-const CLAVES := ["id", "categoria", "costo_pa", "titulo", "sabor", "efectos", "requisitos", "diferido", "riesgo", "dato_real", "fuente"]
+const CLAVES := ["id", "categoria", "costo_pa", "titulo", "sabor", "efectos", "requisitos", "diferido", "riesgo", "dato_real", "fuente", "vigencia"]
+const VIGENCIA := "vigencia"
 const CLAVES_EFECTO := ["ind", "delta", "alcance", "campana"]
 const ALCANCES := ["nacional", "regional"]
 const APROBACION := "aprobacion"  # el único indicador con alcance y valor en campaña, como en las cartas del juego
@@ -155,6 +159,10 @@ static func _errores_carta(c: Variant, quien: String, datos: Dictionary, r: Dict
 			if m != "":
 				out.append("Carta «%s»: «%s» %s." % [quien, "diferido.texto", m])
 			_errores_efectos(df["efectos"], quien, r, out, politica, cc, costo)
+	var vg: Variant = d.get(VIGENCIA, [])
+	if d.has(VIGENCIA) and (not (vg is Array) or (vg as Array).size() != 2 or not Escenario._entero(vg[0]) or not Escenario._entero(vg[1]) \
+			or int(vg[0]) < 1 or int(vg[1]) < int(vg[0])):
+		out.append("Carta «%s»: «vigencia» va como [primer día, último día] del mandato, enteros desde 1 y en orden." % quien)
 	if d.has("riesgo"):
 		var rg: Variant = d["riesgo"]
 		if not (rg is Dictionary) or (rg as Dictionary).size() != 2 or not ((rg.get("prob") is int) or (rg.get("prob") is float)) \
@@ -219,6 +227,8 @@ static func cartas(e: Dictionary) -> Array:
 			x["diferido"] = {"semanas": int(c["diferido"]["semanas"]), "texto": String(c["diferido"].get("texto", "")), "efectos": _efectos(c["diferido"]["efectos"])}
 		if c.get("riesgo") is Dictionary:
 			x["riesgo"] = {"prob": float(c["riesgo"]["prob"]), "efectos": _efectos(c["riesgo"]["efectos"])}
+		if c.get(VIGENCIA) is Array:
+			x[VIGENCIA] = [int(c[VIGENCIA][0]), int(c[VIGENCIA][1])]
 		out.append(x)
 	_norm = [lista.duplicate(true), out]
 	return out
@@ -226,10 +236,26 @@ static func cartas(e: Dictionary) -> Array:
 
 static func pozos(e: Dictionary, leyes: Dictionary) -> Array:
 	## Pozos del piso del mazo a los que suma cada carta propia (EscenarioCartas._pozos): las de uso libre de las categorías de cualquier
-	## gabinete que no son de gasto, y las de la oposición.
+	## gabinete que no son de gasto, y las de la oposición. Una carta con `vigencia` suma solo en los años del mandato (con el calendario
+	## del escenario) en que circula todas las semanas, y nunca en la oposición.
 	var out: Array = []
+	var dur := EscenarioCalendario.dias_mandato(e, leyes)
 	for c in cartas(e):
 		var p := EscenarioCartas._pozos(c, leyes)
+		if c.get(VIGENCIA) is Array:
+			p = p.filter(func(a: int) -> bool: return a > 0 and _cubre(c[VIGENCIA], a, leyes, dur))
 		if not p.is_empty():
 			out.append(p)
 	return out
+
+
+static func _cubre(vg: Array, a: int, leyes: Dictionary, dur: int) -> bool:
+	## ¿La vigencia `vg` toca todas las semanas del año `a` del mandato? (los años como MotorGabinete.anio_gobierno, las semanas como
+	## DisponibilidadMazo._rara).
+	var dpt := maxi(1, int(leyes["hemiciclo"]["dias_por_turno"]))
+	var anios := maxi(1, int(leyes["gabinete"]["anios_mandato"]))
+	var y := maxi(1, dur / anios)
+	for t in range(1, dur / dpt + 1):
+		if clampi(1 + (t - 1) * dpt / y, 1, anios) == a and (t * dpt < int(vg[0]) or (t - 1) * dpt + 1 > int(vg[1])):
+			return false
+	return true

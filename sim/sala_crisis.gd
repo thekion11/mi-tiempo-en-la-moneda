@@ -19,6 +19,7 @@ const _SIN_EVENTOS: Array[Dictionary] = []
 
 var _ref: WeakRef
 var _cfg_c: Dictionary = {}
+var _epoca_c: Array = [null, false]  # [escenario, ¿de época?]: EpocaModos.de_epoca recorre el índice, se consulta una vez por escenario
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -387,10 +388,23 @@ func _elegir(h: int) -> String:
 	var mes := hoy.substr(5, 2).to_int()
 	var cands: Array = []
 	var total := 0.0
+	var vistos := {}  # en un gobierno de época ninguna crisis se repite (Repaso conjunto, 28-dic-2026); en la partida de hoy, solo las de otra época
+	var esc: Variant = _m.estado.partido.get("escenario")
+	if not is_same(_epoca_c[0], esc):
+		_epoca_c = [esc, EpocaModos.de_epoca(esc)]
+	var inicio := _m.eventos.semana_abs() - _m.estado.turno_actual  # la semana 1 del gobierno es inicio + 1
+	for f in _st()["hist"]:
+		if int(f["sem"]) > inicio:
+			vistos[String(f["tipo"])] = true
+	_m.eventos._indice()
 	for t in cfg()["orden"]:
 		if not vigente(String(t), hoy):
 			continue
 		var c := tipo(String(t))
+		if vistos.has(String(t)) and (bool(_epoca_c[1]) or c.has("hasta")):
+			continue
+		if _m.estado.ciclo == 1 and (c.get("lo_cubren", []) as Array).any(func(id: String) -> bool: return _m.eventos._por_id.has("esc_" + id)):
+			continue  # el primer periodo ya trae ese hecho real (Chillán 1939, Valdivia 1960…); sus eventos no vuelven en el segundo
 		var meses: Array = c.get("meses", [])
 		if not meses.is_empty() and not meses.has(mes):
 			continue
@@ -432,5 +446,5 @@ func eventos_semana() -> Array[Dictionary]:
 		var pts := float(bal["pts"])
 		var clave := "bueno" if pts >= float(b["bueno"]) else ("malo" if pts <= float(b["malo"]) else "medio")
 		res.append({"id": "sala_balance_%s_%d" % [String(bal["tipo"]), int(bal["sem"])], "titulo": String(tb["titulo"]) % String(tipo(String(bal["tipo"]))["nombre"]),
-			"descripcion": String(tb[clave]), "hora": "09:00", "votacion": null, "efectos": [], "menor": true})
+			"descripcion": String(tipo(String(bal["tipo"])).get("textos_balance", tb)[clave]), "hora": "09:00", "votacion": null, "efectos": [], "menor": true})
 	return res

@@ -78,8 +78,10 @@ static func fila(motor: MotorTurno, o: Dictionary, al_abrir_obra: Callable) -> B
 	var est := ObrasVista.estimacion(motor, o)
 	var fase := MotorObras.fase_de(o)
 	var reg := NombreRegion.de_id(motor.regiones.catalogo, String(o["region"]), true)
-	var l3 := Tema.etiqueta_corta(Idioma.t("Fase %d de 5: %s · %s · faltan ~%s") % [fase, Idioma.t(ObrasVista.CORTAS[fase - 1]), reg,
-			Tema.cuantos(int(est["semanas"]), "semana", "semanas")], 11, Tema.TEXTO_SUAVE)
+	var faltan := Tema.cuantos(int(est["semanas"]), "semana", "semanas")
+	var txt3 := Idioma.t("Fase %d de 5: %s · faltan ~%s") % [fase, Idioma.t(ObrasVista.CORTAS[fase - 1]), faltan] if String(o["region"]) == "" \
+			else Idioma.t("Fase %d de 5: %s · %s · faltan ~%s") % [fase, Idioma.t(ObrasVista.CORTAS[fase - 1]), reg, faltan]  # sin región no se nombra un lugar (repaso 29-dic)
+	var l3 := Tema.etiqueta_corta(txt3, 11, Tema.TEXTO_SUAVE)
 	l3.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	l3.custom_minimum_size = Vector2(10, 0)
 	v.add_child(l3)
@@ -87,7 +89,11 @@ static func fila(motor: MotorTurno, o: Dictionary, al_abrir_obra: Callable) -> B
 	var f4 := HBoxContainer.new()
 	f4.add_theme_constant_override("separation", 10)
 	f4.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if not p.is_empty() and int(o["dias_avanzados"]) > int(p["dias"]):
+	if int(o.get("pausa", 0)) > 0:
+		var ld := Tema.etiqueta_corta(detenida(motor, o), 11, Tema.ORO, false, 600)
+		ld.name = "Detenida"
+		f4.add_child(ld)
+	elif not p.is_empty() and int(o["dias_avanzados"]) > int(p["dias"]):
 		var l4 := Tema.etiqueta_corta(Idioma.t("+%d días esta semana") % (int(o["dias_avanzados"]) - int(p["dias"])), 11, Tema.bien(), false, 600)
 		l4.name = "AvanceSemana"
 		f4.add_child(l4)
@@ -102,6 +108,16 @@ static func fila(motor: MotorTurno, o: Dictionary, al_abrir_obra: Callable) -> B
 	if al_abrir_obra.is_valid():
 		b.pressed.connect(func() -> void: al_abrir_obra.call(o))
 	return b
+
+
+static func espera_respuesta(motor: MotorTurno, o: Dictionary) -> bool:
+	## ¿Esa obra está detenida porque un imprevisto espera tu respuesta?
+	return String(motor.mod.imprevistos.abierto().get("ob", "")) == String(o.get("id", "-"))
+
+
+static func detenida(motor: MotorTurno, o: Dictionary) -> String:
+	## Por qué no avanza una obra con `pausa`: espera tu respuesta o cuánto le falta.
+	return Idioma.t("Detenida: un imprevisto espera tu respuesta") if espera_respuesta(motor, o) else Idioma.t("Detenida por un imprevisto: %s") % Tema.cuantos(int(o["pausa"]), "semana más", "semanas más")
 
 
 static func barra(motor: MotorTurno, o: Dictionary) -> Control:

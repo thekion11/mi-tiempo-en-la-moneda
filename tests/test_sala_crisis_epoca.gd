@@ -113,7 +113,7 @@ func _aylwin(datos: Dictionary) -> void:
 func _historicas(datos: Dictionary) -> void:
 	## Cada época anterior tiene crisis propias: llegan (al menos la garantizada) y son de su tiempo; ninguna de hoy.
 	var casos := {"gob_valdivia_1541": ["terremoto_colonial", "epidemia_colonial"], "gob_prieto_1831": ["terremoto_siglo_xix"],
-		"gob_jorge_montt_1891": ["terremoto_siglo_xix"], "gob_aguirre_cerda_1938": ["terremoto_siglo_xx"]}
+		"gob_jorge_montt_1891": ["terremoto_siglo_xix"]}
 	for gob in casos:
 		var m := _epoca(datos, gob, 31)
 		var tipos := _jugar(m, 90, 31, gob)
@@ -129,6 +129,26 @@ func _historicas(datos: Dictionary) -> void:
 				_check(String(etapa["quien"]).begins_with("pj:"), "%s: habla una persona de su época" % t)
 				for o in etapa["opciones"]:
 					_check(not o.has("ministro") and String(o["reaccion"]["quien"]).begins_with("pj:"), "%s/%s: sin ministro ni rol de hoy" % [t, o["id"]])
+
+
+func _sin_repetir(datos: Dictionary) -> void:
+	## Una crisis no se repite en el mismo gobierno, y no estalla la que el gobierno ya trae como hecho real (Chillán en 1939).
+	for gob in ["gob_prieto_1831", "gob_rios_1942", "gob_ibanez_1952", "gob_aguirre_cerda_1938", "gob_aylwin_1990", "gob_presidencia_1994"]:
+		for semilla in [31, 47]:
+			var m := _epoca(datos, gob, semilla)
+			_jugar(m, 320, semilla, gob)
+			var cuenta := {}
+			for f in m.mod.sala.estado().get("hist", []):
+				cuenta[String(f["tipo"])] = int(cuenta.get(String(f["tipo"]), 0)) + 1
+			_check(cuenta.values().all(func(n: int) -> bool: return n <= 1), "%s (%d): ninguna crisis se repite en el gobierno (%s)" % [gob, semilla, str(cuenta)])
+			if gob == "gob_aguirre_cerda_1938":
+				_check(not cuenta.has("terremoto_siglo_xx"), "Aguirre Cerda: Chillán no se destruye otra vez además del hecho de 1939 (%s)" % str(cuenta))
+			LiberarMotor.liberar(m)
+	var cfg: Dictionary = datos["leyes"]["sala_crisis"]
+	for t in ["terremoto_colonial", "epidemia_colonial"]:
+		_check(not String(cfg["tipos"][t]["textos_balance"]["bueno"]).contains("prensa"), "%s: el balance no habla de la prensa" % t)
+	for t in ["epidemia_colonial", "epidemia_historica"]:
+		_check(not String(cfg["tipos"][t]["textos_balance"]["medio"]).contains("reconstrucción"), "%s: el balance no habla de reconstrucción" % t)
 
 
 func _bordes(datos: Dictionary) -> void:
@@ -177,6 +197,7 @@ func _correr() -> void:
 	_hoy(datos)
 	_aylwin(datos)
 	_historicas(datos)
+	_sin_repetir(datos)
 	_bordes(datos)
 	_sin_crisis(datos)
 	_check(Datos.huella(datos) == huella, "los datos y su huella no cambian")

@@ -65,12 +65,30 @@ func _correr() -> void:
 		_check(delta == 0, "%s: 5 aperturas dejan %d nodos huérfanos" % [nombre, delta])
 		if delta != 0:
 			Node.print_orphan_nodes()
+	await _tu_red(datos)
 	main.queue_free()
 	await process_frame
 	await _recorrido_completo()
 	_partidas_largas(datos, partido)
 	print("FUGA PANTALLAS: %s" % ("OK" if _fallos == 0 else "%d fallos" % _fallos))
 	quit(1 if _fallos > 0 else 0)
+
+
+func _tu_red(datos: Dictionary) -> void:
+	## «Tu red» cerrada suelta el motor (27-dic-2026: una función que se tenía a sí misma lo dejaba vivo).
+	var m := AyudaRed.con_lineas(datos, 5, 1, 60)
+	var ref: WeakRef = weakref(m)
+	var red := PantallaRed.crear(m)
+	root.add_child(red)
+	await process_frame
+	(red.find_child("VerP1", true, false) as Button).pressed.emit()
+	await process_frame
+	red.queue_free()
+	red = null
+	m = null
+	await process_frame
+	await process_frame
+	_check(ref.get_ref() == null, "«Tu red» cerrada deja vivo el motor")
 
 
 func _objetos() -> int:

@@ -69,6 +69,7 @@ const PLANTILLAS: Array[String] = [
 	"Carta «%s»: «requisitos» va como {ley, quorum} con el mismo tipo de ley del juego (o null).",
 	"Carta «%s»: «diferido» va como {semanas, texto, efectos}, de 1 a %d semanas.",
 	"Carta «%s»: «riesgo» va como {prob, efectos}, con una probabilidad mayor que 0 y hasta %s.",
+	"Carta «%s»: «vigencia» va como [primer día, último día] del mandato, enteros desde 1 y en orden.",
 	"Carta «%s»: más de %d efectos en una lista.",
 	"Carta «%s»: cada efecto va como {ind, delta} con un indicador de las cartas del juego y un delta no mayor que el de la carta más fuerte (alcance y campana solo en la aprobación).",
 	# R2-epocas_cascara: calendario.fin_mandato, cascara y finales
@@ -96,6 +97,7 @@ const PLANTILLAS: Array[String] = [
 	"%s: «si» lleva al menos una condición.",
 	"%s: cada condición es {ind, bajo} con un indicador del juego y un umbral entre %s y %s.",
 	"%s: «termina» es true o false.",
+	"%s: «al_elegir» es una lista de {evento, opcion} con un evento del escenario que trae esa opción.",
 ]
 ## Trozos que sim/ pone dentro de una plantilla: motivo de un texto (Escenario._texto_ok), campo de la raíz, cámara y quién falla.
 const PIEZAS: Array[String] = ["debe ser texto", "no puede quedar vacío", "tiene más de %d caracteres", "no puede llevar «%s»",

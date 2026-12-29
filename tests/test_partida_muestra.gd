@@ -28,7 +28,7 @@ func _correr() -> void:
 	Movimiento.forzado = 0
 	Tutorial.ruta = "user://preferencias_muestra.json"
 	var d := Datos.cargar_todo()
-	var huella := Datos.huella_rapida(d)
+	var huella := Datos.huella(d)  # la huella de verdad, no la caché de user:// (28-dic: una caché de otra carpeta de trabajo, compartida en las corridas en paralelo, la hacía fallar)
 	var g := PartidaMuestra.leer()
 	_check(not g.is_empty(), "el juego trae la partida de muestra")
 	_check(PartidaMuestra.vale_para(g, huella), "la muestra es de estos datos (si no: godot --headless --path . -s tools/generar_muestra.gd)")
