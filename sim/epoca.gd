@@ -134,8 +134,9 @@ static func a_escenario(datos: Dictionary, epoca: Dictionary, gob_id: String, no
 	CrisisLargas.enteras(datos, fuera)  # una crisis larga entra o sale completa (§C5-3)
 	if not fuera.is_empty():
 		esc["quitar_eventos"] = fuera  # bloque 3: eventos genéricos que nombran cosas posteriores al inicio del gobierno
-	var propias := EpocaPropias.cartas(cfg, g, inicio, r)  # cartas escritas para la época: van en el escenario (EscenarioCartasPropias)
-	var pozos := EscenarioCartasPropias.pozos({EscenarioCartasPropias.CAMPO: propias}, datos["leyes"])  # llenan el piso antes que el juego
+	var propias := EpocaPropias.cartas(dl, cfg, g, r)  # cartas escritas para la época, con su vigencia: van en el escenario (EscenarioCartasPropias)
+	var pozos := EscenarioCartasPropias.pozos({EscenarioCartasPropias.CAMPO: propias, EscenarioCalendario.CAMPO: esc.get(EscenarioCalendario.CAMPO, {})},
+		datos["leyes"])  # llenan el piso antes que el juego (con vigencia, solo los años que cubren)
 	var cartas := cartas_fuera(datos, cfg, int(inicio.left(4)), fuera, pozos)
 	if not cartas.is_empty():  # mazo por época: cartas posteriores al inicio del gobierno, con el piso del mazo, en la lista más corta
 		var lc := EscenarioCartas.lista_corta(datos, cartas)  # quitar_cartas o, si quedan menos, conservar_cartas (las épocas antiguas)

@@ -27,16 +27,17 @@ func _init() -> void:
 	_check(razones.size() >= 30, "se encontraron las razones del motor (%d)" % razones.size())
 	var sin_texto: Array[String] = []
 	var secos: Array[String] = []
+	var textos := Razones.TEXTOS.merged(TextosLinea.RAZONES)  # las de trazar una línea van con los demás textos de esa pantalla
 	for r in razones.keys():
-		if not Razones.TEXTOS.has(r):
+		if not textos.has(r):
 			sin_texto.append(r)
 			continue
-		var t := String(Razones.TEXTOS[r]).to_lower()
+		var t := String(textos[r]).to_lower()
 		if not SIN_PISTA.has(r) and not PISTAS.any(func(p: String) -> bool: return t.contains(p)):
 			secos.append(r)
 	_check(sin_texto.is_empty(), "razones sin texto propio (caen en «No se pudo realizar la acción»): %s" % str(sin_texto))
-	for r in Razones.TEXTOS.keys():  # también las razones que hoy no emite sim/ (interfaz): ninguna queda seca
-		var t2 := String(Razones.TEXTOS[r]).to_lower()
+	for r in textos.keys():  # también las razones que hoy no emite sim/ (interfaz): ninguna queda seca
+		var t2 := String(textos[r]).to_lower()
 		if not razones.has(r) and not PISTAS.any(func(p: String) -> bool: return t2.contains(p)):
 			secos.append(r)
 	_check(Razones.texto({"razon": "no_existe_esta_razon"}).contains(":"), "el texto por omisión también dice qué hacer")

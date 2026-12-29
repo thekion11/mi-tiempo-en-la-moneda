@@ -3,7 +3,7 @@ extends RefCounted
 ## §R13: las primarias internas de tu partido al final de la oposición (PrimariasPartido). Dice quién te disputa la candidatura, cómo vas
 ## (cómodo, peleado o en riesgo) y qué te suma o te resta, en palabras. Solo presentación.
 
-const NIVELES := {"comodo": "Vas cómodo: la militancia te prefiere.", "peleado": "Vas peleado: cualquier tropiezo te puede costar la candidatura.", "riesgo": "Vas en riesgo de perder la candidatura."}
+const NIVELES := {"comodo": "Vas con ventaja: la militancia te prefiere.", "peleado": "La interna va reñida: cualquier tropiezo te puede costar la candidatura.", "riesgo": "Vas en riesgo de perder la candidatura."}
 const PARTES := {
 	"cohesion": ["Tu partido está unido", "Tu partido está dividido"],
 	"aprobacion": ["Tu aprobación te ayuda", "Tu aprobación te pesa"],
@@ -35,7 +35,7 @@ static func crear(motor: MotorTurno) -> Control:
 	var ret: Dictionary = a["retador"]
 	var c := FilasUI.col(4)
 	c.name = "TarjetaPrimarias"
-	var faltan := maxi(0, motor.oposicion.semanas() - motor.estado.turno_actual + 1)
+	var faltan := maxi(0, PreviaCiclos.semanas_oposicion(motor) - motor.estado.turno_actual + 1)
 	c.add_child(Tema.etiqueta_corta(Idioma.t("PRIMARIAS DE TU PARTIDO · EN %s") % Tema.cuantos(faltan, "semana", "semanas").to_upper(), 10, Tema.ORO, true))
 	if not ret.is_empty():
 		var t := Tema.etiqueta(Idioma.t("Te disputa la candidatura %s: %s") % [String(ret["nombre"]), Idioma.t(String(ret["perfil"]))], 12, Tema.TEXTO)

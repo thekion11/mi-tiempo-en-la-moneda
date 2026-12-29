@@ -146,4 +146,6 @@ static func finales(dl: Dictionary, cfg: Dictionary, g: Dictionary, inicio: Stri
 			"fuente": Epoca._texto(String(f["fuente"]), int(r.get("max_fuente_evento", 0)), r)})
 		if f.get("termina") == true:
 			out[-1]["termina"] = true  # R25: evitado, el periodo termina ahí
+		if f.get("al_elegir") is Array:  # repaso 2 (D-G2/E12): elegir renunciar termina el gobierno con este final
+			out[-1]["al_elegir"] = (f["al_elegir"] as Array).map(func(x: Dictionary) -> Dictionary: return {"evento": String(x["evento"]), "opcion": int(x["opcion"])})
 	return out.slice(0, int(r.get("max_finales", out.size())))

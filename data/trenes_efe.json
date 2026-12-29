@@ -1,8 +1,7 @@
 {
   "nota": "Issue #113 (docs/MEJORAS_PRUEBA_03DIC.md crítica 2): servicios ferroviarios urbanos y suburbanos de EFE, de solo lectura, en la vista «Transporte público». Diagrama esquemático (no geográfico): estaciones en orden de recorrido. Los colores son del juego, no los oficiales.",
-  "fuente": "Wikipedia en español, texto fuente de cada artículo (action=raw), y páginas de servicios de EFE (https://www.efe.cl/nuestros-servicios/)",
-  "corte": "2026-12-05",
-  "pendiente": "Tren Santiago–Chillán, Teleférico Bicentenario y ascensores de Valparaíso: faltan por verificar sus paradas en fuente oficial.",
+  "fuente": "EFE, Wikipedia en español, Concesiones del MOP, Ministerio de las Culturas y Agrupación de Usuarios de Ascensores de Valparaíso",
+  "corte": "2026-12-29",
   "ciudades": [
     {
       "id": "santiago",
@@ -45,6 +44,40 @@
             "Graneros",
             "Rancagua"
           ]
+        },
+        {
+          "id": "chillan",
+          "nombre": "Tren Santiago–Chillán",
+          "operador": "EFE Central",
+          "color": "#1D4F91",
+          "fuente": "EFE, Tren Chillán, menú de estaciones: https://www.efe.cl/nuestros-servicios/tren-chillan/estaciones/curico/ (revisado 2026-12-29)",
+          "estaciones": [
+            "Estación Central",
+            "San Bernardo",
+            "Rancagua",
+            "San Fernando",
+            "Curicó",
+            "Molina",
+            "Talca",
+            "San Javier",
+            "Linares",
+            "Parral",
+            "San Carlos",
+            "Chillán"
+          ]
+        },
+        {
+          "id": "teleferico_bicentenario",
+          "nombre": "Teleférico Bicentenario",
+          "operador": "Concesión del MOP",
+          "color": "#00828A",
+          "estado": "En marcha blanca desde noviembre de 2026; abriría al público el primer trimestre de 2027.",
+          "fuente": "MOP, Concesiones, Informe Ejecutivo Teleférico Bicentenario, junio 2026: https://concesiones.mop.gob.cl/uploads/sites/4/2026/08/Informe-Ejecutivo_Teleferico-junio2026.pdf (estaciones); Emol, 10-11-2026: https://www.emol.com/noticias/Nacional/2026/11/10/1216650/teleferico-bicentenario-marcha-blanca.html (marcha blanca y apertura)",
+          "estaciones": [
+            "Canal San Carlos (Tobalaba)",
+            "Parque Metropolitano",
+            "Santa Clara (Huechuraba)"
+          ]
         }
       ]
     },
@@ -81,7 +114,68 @@
             "Limache"
           ]
         }
-      ]
+      ],
+      "ascensores": {
+        "id": "ascensores",
+        "nombre": "Ascensores de Valparaíso",
+        "operador": "Municipalidad de Valparaíso",
+        "color": "#B5482F",
+        "fuente": "Parte baja: Ministerio de las Culturas, Recorridos patrimoniales de la Región de Valparaíso (https://www.cultura.gob.cl/wp-content/uploads/2019/05/recorridos-patrimoniales-region-valparaiso.pdf). Parte alta: Sernatur, https://chile.travel/itinerarios/ruta-de-los-ascensores-de-valparaiso-itinerario-de-2-dias/, y Consejo de Monumentos Nacionales, https://www.monumentos.gob.cl/monumentos/monumentos-historicos/ascensor-espiritu-santo; Barón, Cordillera y calles de Espíritu Santo y San Agustín: http://www.valparaisocb.cl/cerros-y-ascensores/ (no oficial). Cuáles funcionan: Agrupación de Usuarios y Usuarias de Ascensores de Valparaíso, https://www.ascenval.cl/ascensores (revisado 2026-12-29); El Peral, detenido desde el accidente del 17-12-2026: https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/17/turista-resulta-lesionado-tras-caida-de-rama-sobre-carro-de-ascensor-el-peral-de-valparaiso.shtml",
+        "lista": [
+          {
+            "n": "Concepción",
+            "abajo": "Calle Esmeralda",
+            "arriba": "Paseo Gervasoni",
+            "funciona": true
+          },
+          {
+            "n": "Reina Victoria",
+            "abajo": "Calle Elías",
+            "arriba": "Paseo Dimalow",
+            "funciona": true
+          },
+          {
+            "n": "Espíritu Santo",
+            "abajo": "Calle Aldunate",
+            "arriba": "Cerro Bellavista",
+            "funciona": true
+          },
+          {
+            "n": "Cordillera",
+            "abajo": "Calle Serrano",
+            "arriba": "Plazuela Eleuterio Ramírez",
+            "funciona": true
+          },
+          {
+            "n": "San Agustín",
+            "abajo": "Calle José Tomás Ramos",
+            "arriba": "Cerro Cordillera",
+            "funciona": true
+          },
+          {
+            "n": "Barón",
+            "abajo": "Av. España",
+            "arriba": "Av. Diego Portales",
+            "funciona": true
+          },
+          {
+            "n": "El Peral",
+            "abajo": "Plaza de la Justicia",
+            "arriba": "Paseo Yugoslavo",
+            "funciona": false
+          }
+        ],
+        "cerrados": [
+          "Artillería",
+          "Florida",
+          "Larraín",
+          "Lecheros",
+          "Mariposas",
+          "Monjas",
+          "Polanco",
+          "Villaseca"
+        ]
+      }
     },
     {
       "id": "concepcion",
