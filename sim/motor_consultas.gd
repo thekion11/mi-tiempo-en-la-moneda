@@ -85,10 +85,21 @@ func golpe_delegacion(ministro_id: String) -> void:
 	var cartera := _m.gabinete.slot_de(ministro_id)
 	if _cfg().is_empty() or golpe <= 0.0 or cartera == "":
 		return
+	sumar_lealtad(cartera, -golpe)
+
+
+func tope() -> float:
+	## Cuánto puede subir o bajar la lealtad de una cartera (0 si la sección no existe).
+	return float(_cfg().get("lealtad_tope", 0.0))
+
+
+func sumar_lealtad(cartera: String, delta: float) -> void:
+	## Mueve la lealtad de una cartera, dentro de ± lealtad_tope.
+	var _m: MotorTurno = _ref.get_ref()
 	if not _m.estado.extra.has("consultas"):
 		_m.estado.extra["consultas"] = {"resp": {}, "leal": {}}
 	var leal: Dictionary = _m.estado.extra["consultas"]["leal"]
-	leal[cartera] = clampf(float(leal.get(cartera, 0.0)) - golpe, -float(_cfg()["lealtad_tope"]), float(_cfg()["lealtad_tope"]))
+	leal[cartera] = clampf(float(leal.get(cartera, 0.0)) + delta, -tope(), tope())
 
 
 func recargo_delegacion(ministro_id: String) -> float:

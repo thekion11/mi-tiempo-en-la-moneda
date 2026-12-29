@@ -213,7 +213,7 @@ func buscar_meta(meta_id: String) -> Dictionary:
 	var ids: Array = Array(meta["desbloquea"]) + _m.mazo.ids_con_disponibilidad("meta", meta_id)
 	var nuevas := _m.mazo.incorporar(ids)
 	_m.estado.registrar_accion("meta", {"meta": meta_id, "desbloquea": nuevas})
-	return {"ok": true, "meta": meta_id, "desbloqueadas": nuevas}
+	return {"ok": true, "meta": meta_id, "desbloqueadas": nuevas, "trato": TratoMinistros.aplicar(_m, "meta", meta_id)}
 
 
 func ajustar_sector(sector: String, direccion: int) -> Dictionary:
@@ -237,7 +237,7 @@ func ajustar_sector(sector: String, direccion: int) -> Dictionary:
 	for ef in cfg["efectos_subir" if direccion > 0 else "efectos_bajar"]:
 		_m.fx.aplicar_efecto(ef, 1.0, "")
 	_m.estado.registrar_accion("sector", {"sector": sector, "indice": nuevo}, true)
-	return {"ok": true, "indice": nuevo}
+	return {"ok": true, "indice": nuevo, "trato": TratoMinistros.aplicar(_m, "subir" if direccion > 0 else "bajar", sector)}
 
 
 func reducir_errores() -> Dictionary:
@@ -253,7 +253,7 @@ func reducir_errores() -> Dictionary:
 	_pagar(int(cfg["costo"]))
 	_m.fx.sumar_ind("riesgo_ejecucion", float(cfg["delta_riesgo"]))
 	_m.estado.registrar_accion("reducir_errores", {"riesgo": snappedf(_m.estado.ind("riesgo_ejecucion"), 0.01)}, true)
-	return {"ok": true, "riesgo": _m.estado.ind("riesgo_ejecucion")}
+	return {"ok": true, "riesgo": _m.estado.ind("riesgo_ejecucion"), "trato": TratoMinistros.aplicar(_m, "errores")}
 
 
 func acelerar_proyecto(idx: int) -> Dictionary:
@@ -275,4 +275,4 @@ func acelerar_proyecto(idx: int) -> Dictionary:
 	obra["dias_avanzados"] = mini(int(obra["dias_avanzados"]) + int(cfg["dias"]), int(obra["dias_totales"]))
 	obra["fase"] = MotorObras.fase_de(obra)
 	_m.estado.registrar_accion("acelerar_proyecto", {"obra": obra["id"], "dias_avanzados": obra["dias_avanzados"]}, true)
-	return {"ok": true, "obra": obra["id"], "dias_avanzados": obra["dias_avanzados"]}
+	return {"ok": true, "obra": obra["id"], "dias_avanzados": obra["dias_avanzados"], "trato": TratoMinistros.aplicar(_m, "acelerar", idx)}

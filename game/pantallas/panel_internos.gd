@@ -10,18 +10,27 @@ static func _boton(texto: String, fondo: Color, accion: Callable, color: Color =
 	return b
 
 
+static func _trato(caja: Control, motor: MotorTurno, acciones: Array, cual: Variant = null) -> void:
+	## Quién lo ejecuta y cómo queda contigo (n.º 39); nada si no hay nadie.
+	var l := LineaTrato.crear(motor, acciones, cual) if motor.estado.etapa == "gobierno" else null
+	if l != null:
+		caja.add_child(l)
+
+
 static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Control:
 	var est := motor.estado
 	var cfg: Dictionary = motor.catalogo_leyes["movimientos_internos"]
 	var col := FilasUI.col(8)
 	var ejecutar := func(r: Dictionary, ok_txt: String) -> void:
-		avisar.call(ok_txt if bool(r["ok"]) else Razones.texto(r))
+		avisar.call(LineaTrato.aviso(motor, ok_txt, r) if bool(r["ok"]) else Razones.texto(r))
 		cambio.call()
 	col.add_child(Tema.etiqueta("MOVIMIENTOS INTERNOS · COALICIÓN", 10, Tema.ORO, true))
 	col.add_child(Tema.etiqueta(Idioma.t("Movimientos internos: %d de %d esta semana") % [est.internos_actual, int(cfg["por_turno"]) + int(motor.mod.reglas.suma("internos_extra"))], 15, Tema.ORO, true))
 	col.add_child(FilasUI.puntos(est.internos_actual, int(cfg["por_turno"]) + int(motor.mod.reglas.suma("internos_extra"))))
 	if motor.movimientos.costo_capital() > 0.0:  # R1-equilibrio: los internos cuestan capital político
 		col.add_child(Tema.etiqueta(Idioma.t("Cada uno cuesta además %s de capital político, el mismo que te da votos en el Congreso.") % Tema.dec(motor.movimientos.costo_capital()), 11, Tema.TEXTO_SUAVE))
+	if est.etapa == "gobierno" and not TratoMinistros.cfg(motor, "meta").is_empty():
+		col.add_child(Tema.etiqueta("Cada movimiento lo hace un ministro: lo que le das sube su lealtad y lo que le exiges la baja. Un ministro leal usa más presupuesto en tus prioridades y falla menos en tus encargos.", 11, Tema.TEXTO_SUAVE))
 	if est.etapa != "gobierno":
 		col.add_child(Tema.etiqueta("Solo se pueden usar en gobierno. En campaña los movimientos son los de tus cartas.", 12, Tema.TEXTO_SUAVE))
 	if est.etapa == "gobierno":
@@ -52,6 +61,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		if motor.movimientos.costo_capital_meta() > 0.0:  # §R12
 			v.add_child(Tema.etiqueta(Idioma.t("Además cuesta %s de capital político.") % Tema.dec(motor.movimientos.costo_capital_meta()), 11, Tema.ORO))
 		var id := String(meta["id"])
+		_trato(v, motor, ["meta"], id)
 		v.add_child(_boton(Idioma.t("Buscar meta"), Tema.ROJO, func() -> void:
 			var r := motor.buscar_meta(id)
 			if bool(r.get("ok", false)) and col.is_inside_tree():  # mejora #48: chispas doradas al cumplir una meta (se apagan con «Reducir movimiento»)
@@ -87,6 +97,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		var bi := FilasUI.chip_barra(idx, Tema.color_aprobacion(idx))
 		bi.custom_minimum_size.y = 4.0
 		vs.add_child(bi)
+		_trato(vs, motor, ["subir", "bajar"], cs)
 		col.add_child(FilasUI.tarjeta(vs))
 	# Errores
 	col.add_child(FilasUI.titulo("Errores de ejecución"))
@@ -95,6 +106,8 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	var riesgo := Tema.etiqueta("", 12, Tema.TEXTO)  # el panel se rehace tras cada acción: la cifra cuenta desde la que se veía antes
 	CifraViva.rehecha(riesgo, motor, "riesgo", est.ind("riesgo_ejecucion"), func(x: float) -> String: return Idioma.t("Riesgo de ejecución: %d. Cada movimiento lo baja %d puntos.") % [roundi(x), baja], "riesgo_ejecucion")
 	ver.add_child(riesgo)
+	ver.add_child(Tema.etiqueta("Se revisa la cartera que peor ejecuta, y a nadie le gusta que lo revisen.", 11, Tema.TEXTO_SUAVE))
+	_trato(ver, motor, ["errores"])
 	ver.add_child(_boton(Idioma.t("Reducir errores · %d mov.") % int(cfg["reducir_errores"]["costo"]), Tema.ROJO, func() -> void: ejecutar.call(motor.reducir_errores(), Idioma.t("Riesgo de ejecución reducido."))))
 	col.add_child(FilasUI.tarjeta(ver))
 	# Obras
@@ -109,6 +122,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 			vo.add_child(Tema.etiqueta(ObrasLista.detenida(motor, o) + ".", 12, Tema.ORO, false, 600))
 			col.add_child(FilasUI.tarjeta(vo))
 			continue
+		_trato(vo, motor, ["acelerar"], i)
 		vo.add_child(_boton(Idioma.t("Acelerar +%d días · %d mov.") % [int(cfg["acelerar_proyecto"]["dias"]), int(cfg["acelerar_proyecto"]["costo"])], Tema.ROJO, func() -> void: ejecutar.call(motor.acelerar_proyecto(i), Idioma.t("Obra acelerada."))))
 		col.add_child(FilasUI.tarjeta(vo))
 	return FilasUI.scroll(col)

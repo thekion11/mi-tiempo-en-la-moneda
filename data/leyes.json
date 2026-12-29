@@ -6415,7 +6415,7 @@
       "dias": 2,
       "nota_r7": "§R7 (revisión 22-dic-2026, dueño: «usa el espacio sobrante para completar todo lo encontrado ... que en todo las partes superemos el ochenta de 100»): acelerar una obra adelanta 2 días (antes 5); ver obras › nota_ritmo. Cifra ILUSTRATIVA."
     },
-    "nota": "Movimientos internos de la coalición (DISENO_V2 §6); solo en gobierno. Cifras ilustrativas."
+    "personas": {"meta": {"lealtad": 3.0, "partido": 2.0}, "subir": {"lealtad": 2.0, "partido": 1.0}, "bajar": {"lealtad": -3.0, "partido": -2.0}, "errores": {"lealtad": -1.5, "partido": 0.0}, "acelerar": {"lealtad": -1.0, "partido": 0.0}, "nota": "Registro de pendientes n.º 39 (dueño, 29-dic-2026: «esas 68 tambien agregalas»; docs/PROPUESTAS.md PR-14). Cada movimiento interno lo ejecuta un ministro: lealtad = puntos que se mueve la lealtad de su cartera (la de consultas_ministros, con su tope); partido = puntos de satisfacción del aliado que tiene esa cartera como cuota. Lo que das sube, lo que exiges o quitas baja. Reducir errores revisa a quien peor ejecuta (menor bono_ejecucion). Cifras ILUSTRATIVAS."}, "nota": "Movimientos internos de la coalición (DISENO_V2 §6); solo en gobierno. Cifras ilustrativas."
   },
   "encuestas": {
     "margen_inicial": 4.0,
