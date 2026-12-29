@@ -2982,6 +2982,11 @@
 - `amanecer() -> void` — Cierra la ronda que vence: la postura aplica su efecto, la ronda resulta o no, y con todas cerradas vota el Congreso.
 - `reproducir(ent: Dictionary) -> void` — Replay de las entradas «tratado» y «postura» del módulo «exterior».
 
+## `UmbralEleccion` (`sim/umbral_eleccion.gd`)
+
+- `static de_ronda(m: MotorTurno, ronda: int = 0) -> float` — Umbral de victoria de la vuelta `ronda` (1 o 2; 0 = la que está en juego, estado.ronda_electoral). Ver la regla arriba.
+- `static gana(m: MotorTurno, voto: float, ronda: int = 0) -> bool` — ¿El voto `voto` gana la vuelta `ronda` (0 = la que está en juego)? 1.ª: voto >= umbral del juego; 2.ª: más del 50 %.
+
 ## `UnidadFiscal` (`sim/unidad_fiscal.gd`)
 
 - `static a_musd(leyes: Dictionary, puntos: float) -> float` — Millones de dólares (ilustrativos) que representan `puntos` del índice fiscal.

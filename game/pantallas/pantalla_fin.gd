@@ -117,7 +117,7 @@ func _ready() -> void:
 		col.add_child(Tema.etiqueta(Idioma.t(String(epi["titulo"])), 16, Tema.ORO, true))
 	if Coleccion.texto_nuevos(nuevos, String(epi.get("titulo", ""))) != "":
 		col.add_child(Tema.etiqueta(Coleccion.texto_nuevos(nuevos, String(epi.get("titulo", ""))), 12, Tema.CREMA, false, 600))
-	var umbral := float(motor.catalogo_leyes["hemiciclo"]["umbral_victoria_presidencial"]) + float(motor.mandato.nivel()["umbral_delta"])
+	var umbral := UmbralEleccion.de_ronda(motor, int(est.ultima_eleccion.get("ronda", est.ronda_electoral)))  # la vuelta en que perdiste (I-G2)
 	var detalle := ""
 	match est.etapa:
 		"derrota_electoral" when bool(r.get("primarias", false)):  # §R13: perdiste las primarias internas de tu partido

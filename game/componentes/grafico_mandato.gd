@@ -31,7 +31,7 @@ static func crear(motor: MotorTurno) -> GraficoMandato:
 			g.elecciones.append([i - 1, Idioma.t("Elección")])  # la última semana de campaña es la de la votación
 	for h in motor.mandato.hitos(12):
 		g.hitos_turnos.append(int(h["turno"]))
-	g.umbral = float(motor.catalogo_leyes["hemiciclo"]["umbral_victoria_presidencial"])
+	g.umbral = UmbralEleccion.de_ronda(motor, 1)  # umbral de la 1.ª vuelta con la dificultad de la partida (I-G2)
 	g.custom_minimum_size = Vector2(0, 184)
 	return g
 
