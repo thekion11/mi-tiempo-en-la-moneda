@@ -386,6 +386,9 @@ func ir_a(t: float) -> void:
 		_cam.global_transform = Transform3D(Basis(giro), pos)
 	else:
 		_cam.look_at_from_position(pos, mira, Vector3.UP)
+	for et in comunas:  # el nombre de la comuna, tendido en el suelo, con la parte de arriba hacia donde mira la cámara
+		if is_instance_valid(et):
+			et.rotation.y = _cam.global_rotation.y
 	_vp.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
 
 

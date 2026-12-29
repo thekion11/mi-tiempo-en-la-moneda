@@ -200,7 +200,12 @@ func cortar() -> void:
 		tw.tween_callback(func() -> void:
 			var m := _maqueta
 			_maqueta = null
-			CinematicaObra.mostrar(get_parent() if get_parent() != null else self, motor, obra, seguir, m))
+			var padre: Control = get_parent() if get_parent() != null else self
+			if InauguracionRecorrido.mostrar(padre, motor, obra, seguir):  # una línea del Comité: su recorrido real sobre el mapa
+				if m != null:
+					m.queue_free()
+			else:
+				CinematicaObra.mostrar(padre, motor, obra, seguir, m))
 	if sobria:
 		return
 	var conf := Particulas.new()

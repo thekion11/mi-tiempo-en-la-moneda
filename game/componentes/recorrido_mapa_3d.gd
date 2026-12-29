@@ -12,6 +12,7 @@ const CERRO_SUAVE_M := 900.0  # metros sobre el mar desde los que el relieve se 
 const APLANA_CORDILLERA := 0.1
 var rotulos: Array[Dictionary] = []  # {p: Vector3, texto, tipo: estacion|linea|previa|comuna|calle|existente|lugar, color, visible, banos, combina}
 var _est_existentes: Array[Vector3] = []  # estaciones abiertas dibujadas (para que los nombres de calle no las tapen)
+var comunas: Array[Label3D] = []  # nombres en el suelo: RecorridoObra3D los gira con la cámara para que nunca se lean al revés
 const COMUNA_ALTO := 2.4  # alto de las letras del nombre de comuna en el suelo (unidades: 240 m)
 var grosor := RecorridoGrosor.new()  # ancho de líneas y estaciones que sigue a la cámara (1 de cerca, grosor_final de lejos)
 var grosor_final := 1.0
@@ -54,6 +55,7 @@ func _construir(ventana: Rect2) -> void:
 		_escena.queue_free()
 	_escena = Node3D.new()
 	_raiz.add_child(_escena)
+	comunas.clear()
 	_ventana = ventana
 	_centro = ventana.get_center()
 	_base_m = UrbanoBase.elevacion_m(_centro.x, _centro.y)
@@ -208,6 +210,7 @@ func _metro_existente(d: Dictionary) -> void:
 			et.rotation_degrees.x = -90.0
 			et.position = _pos(q, 0.04)
 			_escena.add_child(et)
+			comunas.append(et)
 
 
 func _nombres_calles(d: Dictionary) -> void:
