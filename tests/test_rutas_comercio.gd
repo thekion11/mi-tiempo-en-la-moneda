@@ -44,8 +44,36 @@ func _c() -> void:
 			_check(r.grow(8.0).has_point(cont.punto_geo(float(p[0]), float(p[1]), r)), "la ruta a %s no se sale del mapa" % x["nombre"])
 	_check(cont._relieve != null and absf(cont._relieve.get_size().aspect() - float(cont._geo["ancho_rel"])) < 0.01, "el relieve calza con el mapa")
 	cont.free()
+	for idioma: String in ["es", "en"]:
+		Idioma.aplicar(idioma)
+		for tam: Vector2 in [Vector2(366, 420), Vector2(336, 330), Vector2(700, 520)]:
+			_cruces(l, tam, "%s %s" % [idioma, tam])
+	Idioma.aplicar("es")
 	var v := AyudaV2.gobierno(datos, 7)
 	v.estado.partido["escenario"] = {EscenarioCalendario.CAMPO: {"inicio": "1938-12-24"}}
 	_check(EscenarioCalendario.otro_tiempo(v.estado.partido["escenario"]) and RutasComercio.de(v).is_empty(), "en otra época no hay cifras de hoy")
 	print("RUTAS ", "OK" if _fallos == 0 else "%d fallos" % _fallos)
 	quit(1 if _fallos > 0 else 0)
+
+
+func _cruces(l: Array[Dictionary], tam: Vector2, donde: String) -> void:
+	## Ningún nombre pisa a otro ni queda cruzado por la línea de otro país.
+	var cont := MapaContinente.new()
+	cont.size = tam
+	cont.cargar(PanelNacionCompleto.datos_sudamerica(), PanelNacionCompleto.datos_vecinos())
+	root.add_child(cont)
+	var r := cont._area()
+	var f := Tema.fuente_texto(600)
+	for x in l:
+		var c := RutasComercio.caja_rotulo(cont, x, r, f)
+		for y in l:
+			if y["iso"] == x["iso"]:
+				continue
+			_check(not c.intersects(RutasComercio.caja_rotulo(cont, y, r, f)), "%s: «%s» pisa a «%s»" % [donde, x["nombre"], y["nombre"]])
+			var pts := RutasComercio.curva(cont, y, r)
+			var cruza := false
+			for i in range(1, pts.size()):
+				for k in 5:
+					cruza = cruza or c.has_point(pts[i - 1].lerp(pts[i], float(k) / 4.0))
+			_check(not cruza, "%s: la línea de %s cruza el nombre de %s" % [donde, y["nombre"], x["nombre"]])
+	cont.free()

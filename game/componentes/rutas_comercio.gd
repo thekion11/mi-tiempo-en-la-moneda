@@ -9,6 +9,7 @@ const TRAMO := 5.0  # largo de cada punto de la línea
 const HUECO := 4.0
 const GRUESO_MIN := 1.3
 const GRUESO_POR_PARTE := 0.1  # por cada 1 % de las exportaciones
+const RENGLON := 11.0
 const PASOS := 8  # puntos por tramo al suavizar
 
 
@@ -37,7 +38,7 @@ static func nota() -> String:
 static func lineas(mapa: MapaContinente, rutas: Array[Dictionary], r: Rect2) -> void:
 	## Los trazos, bajo los países: donde la curva roza la costa, gana la tierra.
 	for x in rutas:
-		var pts := _suave((x["trazo"] as Array).map(func(p: Array) -> Vector2: return mapa.punto_geo(float(p[0]), float(p[1]), r)))
+		var pts := curva(mapa, x, r)
 		var falta := 0.0  # punteado parejo: el resto de un tramo sigue en el siguiente
 		var dibuja := true
 		var grueso := GRUESO_MIN + GRUESO_POR_PARTE * float(x["parte"])
@@ -63,12 +64,31 @@ static func lineas(mapa: MapaContinente, rutas: Array[Dictionary], r: Rect2) -> 
 static func rotulos(mapa: MapaContinente, rutas: Array[Dictionary], r: Rect2, f: Font) -> void:
 	## «China 37 %» al final de cada línea, con halo para leerse sobre el mar o la tierra.
 	for x in rutas:
-		var p := mapa.punto_geo(float(x["rotulo"][0]), float(x["rotulo"][1]), r)
-		var texto := "%s %d %%" % [Idioma.t(String(x["nombre"])), roundi(float(x["parte"]))]
-		var w := f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
-		p.x = minf(p.x, r.end.x - w)
-		mapa.draw_string_outline(f, p + Vector2(0.0, -4.0), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color(Tema.OCEANO, 0.9))
-		mapa.draw_string(f, p + Vector2(0.0, -4.0), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.CREMA if String(x["estado"]) == "" else color(String(x["estado"])).lightened(0.25))
+		var p := caja_rotulo(mapa, x, r, f).position + Vector2(0.0, 9.0)
+		var col := Tema.CREMA if String(x["estado"]) == "" else color(String(x["estado"])).lightened(0.25)
+		for parte in _texto(x).split("\n"):
+			mapa.draw_string_outline(f, p, parte, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color(Tema.OCEANO, 0.9))
+			mapa.draw_string(f, p, parte, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, col)
+			p.y += RENGLON
+
+
+static func _texto(x: Dictionary) -> String:
+	return ("%s\n%d %%" if bool(x.get("dos_lineas", false)) else "%s %d %%") % [Idioma.t(String(x["nombre"])), roundi(float(x["parte"]))]
+
+
+static func caja_rotulo(mapa: MapaContinente, x: Dictionary, r: Rect2, f: Font) -> Rect2:
+	## Lo que ocupa el nombre: justo sobre el final de su línea, sin salirse del mapa.
+	var p := mapa.punto_geo(float(x["rotulo"][0]), float(x["rotulo"][1]), r)
+	var partes := _texto(x).split("\n")
+	var w := 0.0
+	for parte in partes:
+		w = maxf(w, f.get_string_size(parte, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x)
+	var alto := RENGLON * float(partes.size())
+	return Rect2(minf(p.x, r.end.x - w), p.y - alto - 2.0, w, alto)
+
+
+static func curva(mapa: MapaContinente, x: Dictionary, r: Rect2) -> PackedVector2Array:
+	return _suave((x["trazo"] as Array).map(func(p: Array) -> Vector2: return mapa.punto_geo(float(p[0]), float(p[1]), r)))
 
 
 static func _suave(p: Array) -> PackedVector2Array:
