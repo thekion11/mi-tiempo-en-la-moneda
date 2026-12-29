@@ -5,15 +5,14 @@ extends RecorridoMapa3D
 ## el tipo de obra y el presupuesto, y las líneas ya inauguradas se ven en las siguientes). Estilo tomado del video de la Línea 9
 ## que mandó el dueño (sin copiar imágenes, marcas ni música): mapa claro con relieve, parques y comunas, líneas existentes con su
 ## número, la línea nueva que crece mientras la cámara la sigue y, al final, la vista entera con un tren que la recorre.
-## No reemplaza ComiteMapa3D (el mapa de lo construido sigue igual): solo cambia lo que se dibuja en esta vista. Solo presentación.
-## Los letreros (estaciones, números de línea, comunas, título y ficha) los dibuja RecorridoCapa encima, en 2D.
+## No reemplaza ComiteMapa3D (el mapa de lo construido sigue igual). Los letreros los dibuja RecorridoCapa encima. Solo presentación.
 
 const ALTURA_VUELO := 15.0  # unidades 3D sobre el trazado (1 unidad = 100 m; relieve ×1,8); baja e inclinada, como el video del ministerio
 const ATRAS := 17.0  # la cámara va detrás del punto de la línea que mira (unos 40° sobre el suelo: se ven el tren y las estaciones de lado)
 const ADELANTE := 0.05  # fracción del recorrido que la cámara mira (y que la línea va dibujada) por delante
 const T_ENTRADA := 0.11  # ritmo del video de referencia (37 s): ~4 s de ciudad y bajada, ~25 s siguiendo la línea, ~8 s de vista final
-const T_SALIDA := 0.76  # desde aquí la cámara sube a la vista entera
-const T_TREN := 0.86  # aquí la vista final ya llegó: líneas y tren con su ancho de lejos
+const T_SALIDA := 0.73  # desde aquí la cámara sube a la vista entera (más lento: en 1,5 s mareaba, tercer repaso)
+const T_TREN := 0.87  # aquí la vista final ya llegó: líneas y tren con su ancho de lejos
 const ALTO_VIADUCTO := 3.0  # exagerado, como el relieve, para que el viaducto se note desde arriba
 const MARGEN_DATOS := 2.0  # unidades (200 m) de terreno sin calles que se aceptan al borde de la vista
 const FOV := 58.0  # más abierto que el mapa del Comité (36): en pantalla vertical, 36 deja ver muy poco a los lados
@@ -351,9 +350,10 @@ func ir_a(t: float) -> void:
 		s = 1.0
 		var u := smoothstep(0.0, 1.0, clampf((_t - T_SALIDA) / (T_TREN - T_SALIDA), 0.0, 1.0))
 		var c: Array = _seguir(RecorridoMarcha.camara(1.0, _paradas))
-		pos = (c[0] as Vector3).lerp(_vista_final_pos, u)  # al final, quieta: con la cámara detenida ninguna etiqueta se mueve
-		mira = (c[1] as Vector3).lerp(_vista_final_mira, u)
-		giro = RecorridoCamara.mirar(c[0], c[1]).slerp(RecorridoCamara.mirar(_vista_final_pos, _vista_final_mira), u)
+		var sb := RecorridoCamara.subida(c[0], c[1], _vista_final_pos, _vista_final_mira, u)  # al final, quieta: ninguna etiqueta se mueve
+		pos = sb[0]
+		mira = sb[1]
+		giro = sb[2]
 		con_giro = true
 	var punta := (_paradas[0] + ADELANTE) * smoothstep(0.55, 1.0, _t / T_ENTRADA) if _t < T_ENTRADA else minf(1.0, s + ADELANTE)  # crece al bajar; luego, delante de la cámara
 	var n := mini(_largos.bsearch(punta * _largos[-1]), _n_seg)

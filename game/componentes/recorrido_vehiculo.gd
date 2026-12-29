@@ -75,6 +75,8 @@ static func armar(padre: Node3D, tipo: String, color: Color, escala: float, _mat
 				if String(dentro.mesh.surface_get_material(i).resource_name) == "linea":
 					dentro.set_surface_override_material(i, linea)
 			mi.add_child(dentro)
+			if k < n - 1:  # fuelle hasta el coche siguiente (+Z): un bus o un tranvía articulado se lee como un solo vehículo
+				mi.add_child(_fuelle(w, l, hueco))
 			mi.visible = false
 			padre.add_child(mi)
 			res.append(mi)
@@ -91,6 +93,20 @@ static func armar(padre: Node3D, tipo: String, color: Color, escala: float, _mat
 		padre.add_child(mi)
 		res.append(mi)
 	return res
+
+
+static func _fuelle(w: float, l: float, hueco: float) -> MeshInstance3D:
+	## Fuelle oscuro entre dos coches del modelo de Blender: tapa el hueco y las puntas redondeadas (antes el bus parecía tres buses).
+	var caja := BoxMesh.new()
+	caja.size = Vector3(w * 0.82, w * 0.5, hueco + l * 0.14)
+	var m := StandardMaterial3D.new()
+	m.albedo_color = FUELLE
+	m.roughness = 0.8
+	caja.material = m
+	var fu := MeshInstance3D.new()
+	fu.mesh = caja
+	fu.position = Vector3(0.0, -w * 0.35 + w * 0.3, l * 0.5 + hueco * 0.5)
+	return fu
 
 
 static func _mallas(tipo: String, detalle: bool) -> Dictionary:

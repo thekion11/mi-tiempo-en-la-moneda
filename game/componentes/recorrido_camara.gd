@@ -14,6 +14,7 @@ const CERCA_ATRAS := 0.25  # el tramo cercano del comienzo: fracciones de la dis
 const CERCA_ALTO := 0.27
 const CERCA_DELANTE := 0.0
 const CERCA_LADO := 0.3
+const MEDIO := 0.18  # en el medio del recorrido, cuánto se aleja hacia la altura del seguimiento (0 = siempre cerca)
 const MEZCLA_MAX := 100.0  # grados: más que esto, el seguimiento no se tuerce hacia la vista de la ciudad o la final
 
 var _centros: Array[Vector3] = []
@@ -114,14 +115,17 @@ func en(s: float, atras: float, altura: float, delante: float) -> Array:
 
 
 func con_acercamiento(s: float, atras: float, altura: float, delante: float, paradas: Array[float]) -> Array:
-	## Como en_borde(), pero hasta el segundo andén la cámara va baja y cerca, detrás del vehículo, y entre el segundo y el
-	## tercero sube a la altura del seguimiento: el vehículo se ve de cerca y en marcha, como la bajada del video del ministerio.
+	## Como en_borde(), pero baja y cerca, detrás del vehículo y algo de costado, casi todo el recorrido (tercer repaso del 29-dic:
+	## dos tercios del recorrido iban desde arriba y el tren se veía plano). Entre el segundo y el cuarto andén se aleja apenas, a
+	## MEDIO del camino hacia la altura del seguimiento, para que se lean las calles y las combinaciones; y desde el penúltimo andén
+	## sube despacio a esa altura, para empalmar con la vista final sin un salto.
 	var lejos := en_borde(s, atras, altura, delante)
 	if paradas.size() < 2:
 		return lejos
-	var desde := paradas[1] if paradas.size() >= 3 else paradas[0]  # sube despacio, a lo largo de dos tramos (en uno se sentía un salto)
-	var hasta := paradas[mini(3, paradas.size() - 1)] if paradas.size() >= 3 else lerpf(paradas[0], paradas[1], 0.6)
-	var f := smoothstep(desde, maxf(hasta, desde + 0.0001), s)
+	var n := paradas.size()
+	var f := MEDIO * smoothstep(paradas[1] if n >= 3 else paradas[0], paradas[mini(3, n - 1)] if n >= 3 else lerpf(paradas[0], paradas[1], 0.6), s)
+	var penultima := paradas[maxi(n - 2, 1)] if n >= 4 else lerpf(paradas[n - 2], 1.0, 0.3)
+	f = lerpf(f, 1.0, smoothstep(penultima, 1.0, s))
 	if f >= 1.0:
 		return lejos
 	var cerca := en(s, atras * CERCA_ATRAS, altura * CERCA_ALTO, delante * CERCA_DELANTE)
@@ -210,6 +214,17 @@ static func bajada(desde: Vector3, hasta: Vector3, x: float) -> Vector3:
 	else:
 		p.y = lerpf(desde.y, hasta.y, u)
 	return p
+
+
+static func subida(p0: Vector3, m0: Vector3, p1: Vector3, m1: Vector3, u: float) -> Array:
+	## [posición, mira, giro] de la subida del seguimiento a la vista final en u (0..1): el giro va por el arco corto, el punto que
+	## mira queda siempre al centro (antes, a medio camino la cámara miraba al horizonte y la línea quedaba en un borde) y la
+	## distancia crece en proporción (de cerca a lejos se aleja parejo, sin que casi todo pase al final).
+	var giro := mirar(p0, m0).slerp(mirar(p1, m1), u)
+	var mira := m0.lerp(m1, u)
+	var d0 := maxf(p0.distance_to(m0), 0.01)
+	var d := d0 * pow(maxf(p1.distance_to(m1), 0.01) / d0, u)
+	return [mira + Basis(giro) * Vector3(0.0, 0.0, d), mira, giro]
 
 
 static func mirar(desde: Vector3, hacia: Vector3) -> Quaternion:
