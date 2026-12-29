@@ -3148,6 +3148,35 @@ Cambio de la aprobación media del gobierno contra la misma partida sin puntos (
 
 **Pruebas:** `tests/test_sonidos_inauguracion.gd` (familias de `LLEGADA` existen, sonidos registrados y archivos de 0,5 a 4 s).
 
+
+## Tu rasgo gobierna y las regiones cuentan su historia (29-dic-2026)
+
+**Origen:** el dueño, 29-dic-2026: «esas 68 tambien agregalas» (registro de contenido perdido, entradas 30 y 33). Sin mecánicas ni pantallas nuevas: solo datos sobre sistemas que ya existían.
+
+**Entrada 30, eventos de gobierno por rasgo.** Seguía faltando: los seis rasgos tenían un evento en la campaña y ninguno gobernando (§R13, «Pendiente»).
+- Quince eventos `evt_ras_*` en `data/eventos.json` (familia `rasgo`): dos por cada rasgo y tres continuaciones. Gran orador: «Te piden hablar sin papeles» (con «Vienen a cobrar el polideportivo») y «Un discurso antes de votar». Tuitero: «El mensaje de las 2:14» (con «Tu equipo digital renuncia en un hilo») y «Lo anunciaste antes de tiempo». Técnico: «Página 94, nota al pie» y «Nadie entendió el gráfico». Caudillo: «Te quieren hacer una estatua» (con «La estatua no se te parece») y «La fila es para verte a ti». Pragmático: «Votos por un puente» y «Página 41 de tu programa». Austero: «El balde de tu despacho» y «Asiento 34B».
+- `requiere.rasgo` en `MotorEventos._cumple_requisitos` (una línea; en campaña ya existía). Quien no tiene el rasgo no ve el evento como candidato y su sorteo no gasta azar: su partida no cambia por esto.
+- Cuota propia de 0,25 en la reserva del cupo (`director_eventos › cupo_compartido › reserva`): sin ella el evento al azar casi no los traía. No agrega eventos a la semana. Sale cerca de uno por mandato y **ocupa el lugar de otro**, sobre todo de medios (de 1,0 a cerca de 0,6 por mandato en quien tiene rasgos).
+- Insignia «TU RASGO» en la hoja del evento.
+
+**Entrada 33, historias propias de región** (`docs/PROPUESTA_EVENTOS_REGIONALES.md`). Seis crisis nuevas de las voces regionales (`data/regiones_voz.json › textos.crisis`, `leyes.json › regiones_voz.crisis`), que ya traían la cara de quien gobierna la región y efectos en la región: marea roja (Los Lagos), cierre de la acería (Biobío), familias varadas en Chacalluta (Arica y Parinacota), aluvión (Atacama), helada en plena floración (O'Higgins) y emergencia ambiental (Metropolitana). Cada una sale a lo más una vez por gobierno, en sus meses, si la relación con la región es de 55 o menos (58 en la marea roja) y su aprobación no pasa de 80. Sale cerca de una por mandato.
+- `desde` (código nuevo: una condición en `VozRegionalEventos.candidatos`): primer año de inicio de gobierno en que la historia puede salir, para que no aparezca en las épocas.
+- **Descartadas por repetidas:** Tarapacá (`evt_soc_campamentos`, `evt_soc_toma_terrenos`), Antofagasta (escasez hídrica, contaminación industrial, eventos del cobre), Coquimbo (escasez hídrica, sequía), Valparaíso, Maule y Ñuble (incendios y sus cadenas), Los Ríos (temporal que deja aislada a la región), Aysén y Magallanes (movimiento social por el costo de la vida). **La Araucanía queda fuera a propósito:** seguridad y conflicto por tierras no caben bien en tres botones; que lo decida el dueño.
+
+**Fuentes** (leídas el 29-dic-2026, en `data/fuentes.json`): `marea_roja_loslagos_2016` (Minsal), `huachipato_plan_2024` (Ministerio de Economía), `chacalluta_corredor_2023` (24 Horas), `aluvion_atacama_2015` (Minvu), `heladas_ohiggins_2013` (Cooperativa) y `emergencia_ambiental_rm_2015` (Seremi del Medio Ambiente). Personas, cifras y desenlaces del juego son ficticios; no se cuentan víctimas.
+
+**Equilibrio** (dificultad normal, mismas semillas en main y en la rama, 48 por estilo; gobiernan 30 y 29). Sin rasgos: aprobación media experto 65,8 → 65,6 (−0,20 ± 0,19) y humano 53,0 → 52,8 (−0,25 ± 0,16); caja media −0,4 ± 0,3 y −0,1 ± 0,1; mismas caídas. Con «gran orador» y «tuitero» (24 semillas, 17 y 13 gobiernos): +0,05 ± 0,10 y +0,40 ± 0,49. Después, los eventos con continuación bajaron su peso de 0,1 a 0,04 para que no taparan a los demás; repetido con 12 semillas (10 y 7 gobiernos): +0,02 ± 0,13 y +0,35 ± 0,58.
+
+**Reserva del contenido escrito:** con una familia más, la de medios bajó de 1,0 a 0,93 eventos por mandato (`test_contenido_vivo` pide 1). La cuota de la reserva en el cupo compartido sube de 0,22 a 0,24, que salen de la de agendas (0,43 a 0,41; las cuotas del orden siguen sumando 1), y la de medios de 0,23 a 0,25: vuelve a 1,0, y las agendas del elenco quedan en 12,3 por mandato (mínimo 10).
+
+**Épocas:** los quince eventos piden 1990 o 2010 (`tools/epocas_eventos_genericos.json`); la Colonia quita ahora 361 de 363.
+
+**Segundo revisor (29-dic-2026):** jugó 69 gobiernos con dos rasgos; textos, traducciones y repeticiones bien. Corregido: «Restringir autos» era mejor en todo que «Llamar a no encender la leña» (ahora cuesta 1 de capital), Chacalluta desde 2022 (la gente varada queriendo salir es de 2023), la emergencia ambiental desde 2010 (el recambio de estufas parte en 2011) y el bono ya no es «de invierno» porque salía en cualquier mes. La prueba revisa ahora también que ninguna opción de las once crisis regionales sobre.
+
+**Pruebas:** `tests/test_eventos_rasgo_region.gd` (nueva); las 449 `tests/test_*.gd` en verde en la rama. `test_regiones_voz` sube de 55 a 75 la relación de las regiones que no miran el pedido, para que ninguna crisis se le adelante; sus comprobaciones no cambian. Huellas y partida de muestra regeneradas; capa en inglés sellada.
+
+**También corregido:** las cinco crisis regionales de antes salían en cualquier época («Contaminación industrial» en 1891). Ahora llevan `desde`: escasez hídrica 1981 (Código de Aguas), paro portuario 1990, movimiento austral 2000, zona contaminada 1994 (Ley 19.300) y temporal 1932. El gobierno de hoy no cambia.
+
 ## Tres fallas graves del repaso de variantes (29-dic-2026)
 
 **Origen:** dueño, 28-dic-2026: «repaso a todo y ve que todas las varrienates tengan sentido». Estaban en main; un segundo revisor las confirmó jugando antes de tocarlas y otro revisó el arreglo.

@@ -2184,6 +2184,66 @@
     "fecha_consulta": "2026-12-26"
   },
   {
+    "id": "marea_roja_loslagos_2016",
+    "institucion": "Ministerio de Salud",
+    "titulo": "Ministerio de Salud decreta Alerta Sanitaria por Marea Roja en la Región de Los Lagos (21-abr-2016): cierre preventivo del borde costero oceánico",
+    "url": "https://www.minsal.cl/?p=8197",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-29"
+  },
+  {
+    "id": "huachipato_plan_2024",
+    "institucion": "Ministerio de Economía, Fomento y Turismo",
+    "titulo": "Plan de Fortalecimiento Industrial del Biobío (septiembre de 2024): 32 medidas tras el cierre de la siderúrgica de Huachipato",
+    "url": "https://economia.gob.cl/wp-content/uploads/2024/09/resumen-plan-de-fortalecimiento-industrial-del-biobio.pdf",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-29"
+  },
+  {
+    "id": "chacalluta_corredor_2023",
+    "institucion": "24 Horas (TVN)",
+    "titulo": "Gobierno se abre a corredor humanitario en frontera con Perú (28-abr-2023): personas varadas junto al Paso Fronterizo Chacalluta",
+    "url": "https://www.24horas.cl/regiones/zona-norte/arica/gobierno-se-abre-a-corredor-humanitario-en-frontera-con-peru",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-29"
+  },
+  {
+    "id": "aluvion_atacama_2015",
+    "institucion": "Ministerio de Vivienda y Urbanismo",
+    "titulo": "Aluvión Antofagasta - Atacama 2015: plan de reconstrucción 2015-2020, viviendas en zonas seguras e instrumentos de planificación actualizados",
+    "url": "https://www.minvu.gob.cl/reconstruccion/aluvion-antofagasta-atacama-2015/",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-29"
+  },
+  {
+    "id": "heladas_ohiggins_2013",
+    "institucion": "Cooperativa.cl",
+    "titulo": "Minagri decretó emergencia agrícola para la Región de O'Higgins (3-oct-2013) por las heladas",
+    "url": "https://cooperativa.cl/noticias/economia/sectores-productivos/agricultura/minagri-decreto-emergencia-agricola-para-la-region-de-o-higg/2013-10-03/113430.html",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-29"
+  },
+  {
+    "id": "emergencia_ambiental_rm_2015",
+    "institucion": "Seremi del Medio Ambiente de la Región Metropolitana",
+    "titulo": "Informe final para la gestión de episodios críticos de contaminación atmosférica, período 2015: una emergencia por MP2,5 el 22-jun-2015",
+    "url": "https://mma.gob.cl/wp-content/uploads/2015/12/INFORME-_GEC_Fin-2015_EFA_21-12-2015.pdf",
+    "fecha_corte": "2026-12-29",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-29"
+  },
+  {
     "id": "ley18415_1985_excepcion",
     "institucion": "Biblioteca del Congreso Nacional (Ley Chile)",
     "titulo": "Ley 18.415 (14-jun-1985, Interior): orgánica constitucional de los estados de excepción; en el estado de catástrofe, jefes de la Defensa Nacional designados por el Presidente",

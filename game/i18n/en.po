@@ -17436,6 +17436,9 @@ msgstr "MEDIA"
 msgid "COMISIÓN"
 msgstr "COMMITTEE"
 
+msgid "TU RASGO"
+msgstr "YOUR TRAIT"
+
 msgid "PARTIDO"
 msgstr "PARTY"
 
