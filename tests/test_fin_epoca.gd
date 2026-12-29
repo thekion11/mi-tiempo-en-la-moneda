@@ -268,6 +268,7 @@ func _allende_1976(datos: Dictionary) -> void:
 		hoy.estado.promesas_campana.append({"carta_id": "p%d" % i, "titulo": "p%d" % i, "cumplida": true})
 	_fin(hoy, 55.0)
 	_check(" ".join(hoy.mandato.epilogo()["parrafos"]).contains("Línea de prueba"), "hoy: el relato sigue nombrando tu línea de Metro")
+	_check(not " ".join(hoy.mandato.epilogo()["parrafos"]).contains("línea de Metro, «"), "hoy: no llama Metro a una línea que puede ser de buses, tranvía o tren")
 	hoy.cerrar()
 	var pant: String = await _pantalla(datos, m, "1970", false)  # repaso del 29-dic (20 partidas): la lista de la pantalla tampoco
 	_check(not pant.contains("Líneas que creaste") and not pant.contains("Ver tus líneas"), "1970: la pantalla final no lista «Líneas que creaste»")

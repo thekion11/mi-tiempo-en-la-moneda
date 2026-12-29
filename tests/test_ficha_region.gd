@@ -36,6 +36,13 @@ func _correr() -> void:
 			break
 	var d := FichaRegion.datos_region(motor, reg)
 	_check(String(d["nombre"]) != reg and float(d["poblacion_miles"]) > 0.0, "la ficha lee nombre y población de la región")
+	motor.estado.lineas_jugador.append({"id": "P1", "nombre": "Los Aromos", "nombre_propio": true})
+	for lista in [motor.estado.obras_en_curso, motor.estado.obras_terminadas]:
+		lista.append({"nombre": "Los Aromos · Variante A", "linea": "P1", "region": reg, "dias_totales": 700, "dias_restantes": 350})
+	var con := FichaRegion.datos_region(motor, reg)
+	_check(str(con).count("Los Aromos") == 2, "nombra la obra en curso y la terminada con el nombre que les pusiste (%s)" % con)
+	for lista in [motor.estado.obras_en_curso, motor.estado.obras_terminadas, motor.estado.lineas_jugador]:
+		lista.clear()
 	for caso in [[693, 1.5], [844, 0.0]]:
 		Ajustes.escala_prueba = caso[1]
 		root.content_scale_size = Vector2i(390, int(caso[0]))
