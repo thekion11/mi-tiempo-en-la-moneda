@@ -140,13 +140,13 @@ func nativo() -> Object:
 
 func _cumple_requisitos(evt: Dictionary) -> bool:
 	## Memoria de las decisiones: un evento puede exigir haber elegido cierta opción antes (`requiere.decision`), una relación mínima/máxima
-	## con un actor o un rasgo de tu personaje (`requiere.rasgo`: sin él no es candidato y el sorteo no cambia).
+	## con un actor, un rasgo de tu personaje (`requiere.rasgo`: sin él no es candidato y el sorteo no cambia) o, en una época, un día mínimo (`dia_min`).
 	var rq: Variant = evt.get("requiere", null)
 	if rq == null: return true
 	if rq.has("rasgo") and not (_ref.get_ref() as MotorTurno).estado.partido.get("personaje", _NADA).get("rasgos", []).has(rq["rasgo"]): return false
-	if rq.has("decision") and int((_ref.get_ref() as MotorTurno).estado.decisiones.get(String(rq["decision"]["evento"]), -1)) != int(rq["decision"]["idx"]):
-		return false
+	if rq.has("decision") and int((_ref.get_ref() as MotorTurno).estado.decisiones.get(String(rq["decision"]["evento"]), -1)) != int(rq["decision"]["idx"]): return false
 	if rq.has("sin_sede_jugador") and (_ref.get_ref() as MotorTurno).mod.sede.bloquea_ministro(): return false  # el ministro no pide su candidatura si el jugador ya postuló
+	if rq.has("dia_min") and (_ref.get_ref() as MotorTurno).estado.ciclo == 1 and (_ref.get_ref() as MotorTurno).estado.dia_actual < int(rq["dia_min"]): return false  # al azar desde ese día del mandato (mover_eventos de una época, R1 · terremoto de 1965)
 	if rq.has("relacion"):
 		var rel := relacion_actor(String(rq["relacion"]["actor"]))
 		if rq["relacion"].has("max") and rel > float(rq["relacion"]["max"]): return false
@@ -243,7 +243,7 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 	if bool(evt.get("memoria", false)):
 		res["memoria"] = true  # aviso de memoria (EscenarioEventos): las redes, la cadena nacional, la prensa y el noticiero no lo usan
 		res["fuente"] = String(evt.get("fuente", ""))  # R1-dictadura: la hoja de memoria muestra la fuente y la fecha real (solo salida)
-		res["fecha_real"] = String((evt.get("meta", {}) as Dictionary).get("fecha_real", "")) if evt.get("meta") is Dictionary else ""
+		res["fecha_real"] = String((evt.get("meta", {}) as Dictionary).get("fecha_real", "")) if evt.get("meta") is Dictionary else ""; res["fecha_aproximada"] = evt.get("meta") is Dictionary and bool((evt["meta"] as Dictionary).get("fecha_aproximada", false))
 	var v: Variant = evt.get("votacion", null) if not _m.legal.sin_congreso() else null  # sin Congreso (EscenarioCamaras): rige como decreto
 	if v != null and String(v.get("modo", "")) == "acusacion":  # §FB #110: acusación constitucional (Cámara: ¿ha lugar?; Senado como jurado)
 		var ac := _m.legal.acusacion(_m.estado, v["quorum_camara"], v["quorum_senado"], float(v.get("recargo_votos", 0.0)))

@@ -1,5 +1,5 @@
 {
- "nota": "Voz ciudadana (dueño, 23-dic-2026: «que los ciudadanos hagan exigencias directas, incluso nombres de lugares, o otras cosas ambiguas, opinar sobre contingencias»; docs/DECISIONES.md §VC). La lee sim/voz_ciudadana.gd desde leyes › voz_ciudadana. Vecinos, cartas, medios y casos FICTICIOS; las comunas son reales. {jugador}: nombre del personaje. Las figuras reales de los nombres murieron hace décadas y solo dan nombre a un lugar. Efectos: regional y nacional son aprobación; sectores, tu relación con ese grupo. «cartas_a_favor»: la carta que hace lo que dice la postura a favor (con ella se compara tu palabra). «meses»: solo llega en esos meses. «familias» (nombres): las familias de obra (data/inauguraciones.json) que son ese lugar; la primera obra de una de ellas que se termina en la región después de nombrarlo se inaugura con el nombre que quedó. Cifras ILUSTRATIVAS.",
+ "nota": "Voz ciudadana (dueño, 23-dic-2026: «que los ciudadanos hagan exigencias directas, incluso nombres de lugares, o otras cosas ambiguas, opinar sobre contingencias»; docs/DECISIONES.md §VC). La lee sim/voz_ciudadana.gd desde leyes › voz_ciudadana. Vecinos, cartas, medios y casos FICTICIOS; las comunas son reales. {jugador}: nombre del personaje. Las figuras reales de los nombres murieron hace décadas y solo dan nombre a un lugar. Efectos: regional y nacional son aprobación; sectores, tu relación con ese grupo. «cartas_a_favor»: la carta que hace lo que dice la postura a favor (con ella se compara tu palabra). «meses»: solo llega en esos meses. «vitrina» (exigencias): solo llega cuando esa área de la vitrina (docs/VITRINA.md) está en uno de esos tramos, como la cancha con el deporte olvidado. «familias» (nombres): las familias de obra (data/inauguraciones.json) que son ese lugar; la primera obra de una de ellas que se termina en la región después de nombrarlo se inaugura con el nombre que quedó. Cifras ILUSTRATIVAS.",
  "fuente": "fuentes.json#ficticio_2026",
  "reglas": {
   "activo": true,
@@ -325,6 +325,21 @@
    "quien": "municipio",
    "categoria": "economia",
    "cumplido": "La feria tiene calle fija y un letrero. Las caseras llegaron antes que el letrero."
+  },
+  "cancha_sin_arcos": {
+   "region": "biobio",
+   "comuna": "Coronel",
+   "firma": "Yesenia Fuentealba, delegada del club del barrio",
+   "texto": "A la cancha de la población se le cayeron los arcos y nadie vino a pararlos. Los niños juegan con dos mochilas. Las mochilas no reclaman; nosotros sí.",
+   "quien": "gobierno",
+   "categoria": "obras",
+   "vitrina": {
+    "area": "deporte",
+    "tramos": [
+     "olvidado"
+    ]
+   },
+   "cumplido": "Llegaron arcos nuevos, con red. El primer gol lo celebró el barrio entero, aunque fue autogol."
   }
  },
  "nombres": {

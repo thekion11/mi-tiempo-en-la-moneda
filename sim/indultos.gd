@@ -67,6 +67,25 @@ func cerradas() -> Array[Dictionary]:
 	return res
 
 
+func sin_cerrar() -> Array[Dictionary]:
+	## Las carpetas que el fin del gobierno dejó a medias, para el informe final: [{id, seg, titulo, tipo, texto}].
+	## Registro del 29-dic, punto 48. Tipo «epilogo»: el final no alcanzó a llegar (`texto` es el epílogo, que se cuenta sin aplicar sus
+	## efectos); «vuelve»: la segunda carpeta no alcanzó a llegar; «escritorio»: la carpeta seguía sin respuesta. El próximo gobierno no hereda
+	## nada de esto (`_nuevo`).
+	var res: Array[Dictionary] = []
+	var s := estado()
+	if s.is_empty() or bool(s["off"]):
+		return res
+	for x in s["esp"]:
+		var f := ficha(String(x["id"]), bool(x["seg"]))
+		var o: Dictionary = f["opciones"][int(x["op"])]
+		res.append({"id": x["id"], "seg": x["seg"], "titulo": String(f["titulo"]), "tipo": "vuelve" if o.has("sigue") else "epilogo", "texto": String(o.get("despues", ""))})
+	var a: Dictionary = s["act"]
+	if not a.is_empty():
+		res.append({"id": a["id"], "seg": a["seg"], "titulo": String(ficha(String(a["id"]), bool(a["seg"]))["titulo"]), "tipo": "escritorio", "texto": ""})
+	return res
+
+
 # ---------------------------------------------------------------- semana
 func amanecer() -> void:
 	## Cada semana de gobierno: vence la carpeta abierta, llegan los epílogos y, si toca, una carpeta nueva. Casi siempre son tres comparaciones.

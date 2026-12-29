@@ -9,6 +9,9 @@ extends RefCounted
 ## «al_elegir» (opcional, repaso 2 del 28-dic-2026, D-G2/E12): [{"evento": "esc_…", "opcion": n}]: elegir esa opción de ese evento del
 ## escenario (renunciar, entregar el poder) termina el gobierno con este final al cerrar la semana, cualquiera sea la semana; con
 ## «al_elegir», «si» puede ir vacío (el final solo llega si lo eliges).
+## «al_amanecer» (opcional, repaso conjunto 2, R1 · E5): el final se decide al empezar su semana, antes de sus eventos y avisos (queda en
+## estado.extra.finales_decididos), y al cerrarla se aplica lo decidido: lo que elijas esa semana ya no lo da vuelta (el plebiscito de 1988
+## no puede anunciar que ganó el No y terminar con el Sí porque reconociste la derrota).
 ## Al cerrar la semana `semana` del mandato (la que contiene la fecha histórica; Epoca.a_escenario la calcula), en el primer periodo de la
 ## carrera (estado.ciclo 1, la época): si se cumple ALGUNA condición de `si` (el indicador está bajo su umbral), el gobierno termina como
 ## en la historia (MotorMandato.finalizar «crisis», con resultado_final.final_historico = id) y la pantalla final muestra `titulo`, `texto`
@@ -18,8 +21,9 @@ extends RefCounted
 ## umbrales dentro de leyes.limites_indicadores. Política (reglas.json): cuántos finales y largos de los textos. Sin azar.
 
 const CAMPO := "finales"
-const CLAVES := ["id", "semana", "si", "titulo", "texto", "evitado", "fuente", "termina", "al_elegir"]
+const CLAVES := ["id", "semana", "si", "titulo", "texto", "evitado", "fuente", "termina", "al_elegir", "al_amanecer"]
 const EXTRA := "finales_evitados"
+const DECIDIDOS := "finales_decididos"  # al_amanecer: {id: true si cae como en la historia}
 
 
 static func de(esc: Variant) -> Array:
@@ -81,8 +85,9 @@ static func errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[
 						or float(v) <= float(lim["min"]) or float(v) > float(lim["max"]) or (s as Dictionary).size() != 2:
 					out.append("%s: cada condición es {ind, bajo} con un indicador del juego y un umbral entre %s y %s." % [quien, String.num(float(lim["min"])), String.num(float(lim["max"]))])
 					break
-		if (f as Dictionary).has("termina") and not (f["termina"] is bool):
-			out.append("%s: «termina» es true o false." % quien)
+		for k in ["termina", "al_amanecer"]:
+			if (f as Dictionary).has(k) and not (f[k] is bool):
+				out.append("%s: «%s» es true o false." % [quien, k])
 		for par in [["titulo", "max_titulo_evento"], ["texto", "max_texto_final"], ["evitado", "max_texto_final"], ["fuente", "max_fuente_evento"]]:
 			var m := Escenario._texto_ok(f.get(par[0]), int(r.get(par[1], 0)), true, r, politica)
 			if m != "":
@@ -124,6 +129,26 @@ static func semana_de(m: MotorTurno, f: Dictionary) -> int:
 	return s if corta >= total or total <= 1 else 1 + (s - 1) * (corta - 1) / (total - 1)
 
 
+static func _cae(e: EstadoSimulacion, f: Dictionary) -> bool:
+	## ¿Se cumple alguna condición de `si` (el indicador está bajo su umbral)?
+	for s in f.get("si", []):
+		if e.ind(String(s["ind"])) < float(s["bajo"]):
+			return true
+	return false
+
+
+static func decidir(m: MotorTurno) -> void:
+	## Al empezar la semana (amanecer, antes de sus eventos): decide los finales «al_amanecer» de esta semana; evaluar aplica lo decidido.
+	var e := m.estado
+	if e.etapa != "gobierno" or e.ciclo != 1:
+		return
+	for f in de(e.partido.get("escenario")):
+		if f is Dictionary and f.get("al_amanecer") == true and semana_de(m, f) == e.turno_actual:
+			var d: Dictionary = e.extra.get(DECIDIDOS, {})
+			d[String(f["id"])] = _cae(e, f)
+			e.extra[DECIDIDOS] = d
+
+
 static func evaluar(m: MotorTurno) -> void:
 	## Al cerrar la semana de un final (solo gobierno y solo el primer periodo, el de la época): termina el gobierno como en la historia si
 	## se cumple alguna condición; si no, lo anota como evitado.
@@ -137,11 +162,9 @@ static func evaluar(m: MotorTurno) -> void:
 			return
 		if not (f is Dictionary) or semana_de(m, f) != e.turno_actual:
 			continue
-		var cae := false
-		for s in f.get("si", []):
-			if e.ind(String(s["ind"])) < float(s["bajo"]):
-				cae = true
 		var id := String(f["id"])
+		var dec: Dictionary = e.extra.get(DECIDIDOS, {})
+		var cae := bool(dec[id]) if dec.has(id) else _cae(e, f)  # al_amanecer: lo decidido al empezar la semana
 		if cae:
 			_terminar(m, id)
 			return

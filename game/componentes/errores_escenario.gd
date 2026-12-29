@@ -1,7 +1,7 @@
 class_name ErroresEscenario
 extends RefCounted
 ## Traduce los errores de un escenario (§FD) que arma sim/ en español con formato (Escenario.errores, EscenarioCongreso,
-## InicioEscenario, EscenarioEventos, EscenarioCalendario, EscenarioModos, EscenarioCartas, EscenarioCartasPropias y EscenarioCamaras). sim/ sigue puro y en español: aquí cada mensaje se reconoce por su plantilla, la plantilla
+## InicioEscenario, EscenarioEventos, EscenarioCalendario, EscenarioModos, EscenarioCartas, EscenarioCartasPropias, EscenarioCamaras, EscenarioRuta y EscenarioApoyo). sim/ sigue puro y en español: aquí cada mensaje se reconoce por su plantilla, la plantilla
 ## se traduce con tr() (game/i18n/en.po) y se vuelve a llenar. Las marcas que van justo después de «« » o de «.» son ids o campos del
 ## JSON y quedan tal cual; las demás (motivo de un texto, «título», «senadores», «Partido «x»»…) se traducen como PIEZAS.
 ## tests/test_escenario_pulido.gd revisa que cada mensaje de sim/ tenga plantilla aquí y traducción en en.po.
@@ -10,7 +10,7 @@ const PLANTILLAS: Array[String] = [
 	"El escenario no es un objeto JSON.", "El escenario pesa más de %d bytes.", "No es un escenario de Mis Años en La Moneda (campo «formato»).",
 	"Versión de escenario desconocida (se espera la %d).", "Campo desconocido: «%s».",
 	"El id debe ir en minúsculas, sin espacios ni tildes (3 a 31 caracteres).", "El %s %s.", "«ficcion» debe ser verdadero o falso.",
-	"%s: debe ser un objeto.", "%s: campo desconocido «%s».", "%s: «%s» %s.", "%s: la sigla va en mayúsculas, de 2 a %d letras o números.",
+	"%s: debe ser un objeto.", "%s: campo desconocido «%s».", "%s: «%s» lleva ids del juego sin repetir.", "%s: «%s» %s.", "%s: la sigla va en mayúsculas, de 2 a %d letras o números.",
 	"%s: el color va como #RRGGBB.", "%s: región desconocida.", "%s: la ideología lleva «eco» e «inst».",
 	"%s: la ideología va entre -1 y 1 en «eco» e «inst».", "%s: «%s» va de 0 a %d.", "«partidos» debe ser un objeto.",
 	"«partidos»: sección desconocida «%s».", "«partidos.quitar» debe ser una lista de ids.", "No se puede quitar «%s»: no existe o está repetido.",
@@ -39,11 +39,11 @@ const PLANTILLAS: Array[String] = [
 	"«quitar_eventos» debe ser una lista de ids de eventos del juego.", "«quitar_eventos» trae %d eventos y el juego tiene %d.",
 	"No se puede quitar el evento «%s»: no es un evento del juego o está repetido.",
 	"«mover_eventos» debe ser un objeto {id de un evento del juego: día}.", "«mover_eventos» trae %d eventos y el juego tiene %d.",
-	"No se puede mover el evento «%s»: no es un evento programado del juego o se quita.", "«mover_eventos»: el día del evento «%s» va de 1 a %d.", "«calendario» debe ser un objeto.",
+	"No se puede mover el evento «%s»: no es un evento programado o al azar de gobierno del juego, o se quita.", "«mover_eventos»: el día del evento «%s» va de 1 a %d.", "«calendario» debe ser un objeto.",
 	"«calendario»: campo desconocido «%s».",
 	"«calendario.inicio_mandato» va como AAAA-MM-DD: una fecha que exista, desde el año %d y no después del %s.",
 	"«%s» debe ser un objeto.", "«%s»: campo desconocido «%s».", "«%s.partido» debe ser un partido del escenario.", "«%s.nombre» %s.",
-	"«rival.estilo» %s.", "«historia_siguiente» %s.", "«jugador.%s» %s.",
+	"«rival.estilo» %s.", "«rival.cargo» %s.", "«historia_siguiente» %s.", "«jugador.%s» %s.",
 	"«quitar_cartas» debe ser una lista de ids de cartas del juego.", "«quitar_cartas» trae %d cartas y el juego tiene %d.",
 	"No se puede quitar la carta «%s»: no es una carta del juego o está repetida.",
 	"«quitar_cartas» deja %d cartas siempre disponibles para el año %d del mandato y la mano necesita %d.",
@@ -115,8 +115,15 @@ const PLANTILLAS: Array[String] = [
 	"%s: «semana» va de 1 a %d.",
 	"%s: «si» lleva al menos una condición.",
 	"%s: cada condición es {ind, bajo} con un indicador del juego y un umbral entre %s y %s.",
-	"%s: «termina» es true o false.",
+	"%s: «%s» es true o false.",
 	"%s: «al_elegir» es una lista de {evento, opcion} con un evento del escenario que trae esa opción.",
+	# Semana del 29-dic, ítem 69: camino inicial de la Hoja de ruta (EscenarioRuta)
+	"«camino_ruta» va como uno de los caminos de la Hoja de ruta («%s»).",
+	"«camino_ruta» no sirve en una época (con «calendario» o id «ep_»): la Hoja de ruta está apagada.",
+	# Semana del 29-dic, ítem 32: senadores designados y vitalicios (EscenarioCamaras)
+	"«congreso.institucionales» lleva «senadores» (menos que el Senado) y «partidos» (ids distintos).",
+	# Semana del 29-dic, ítem 64: apoyo inicial de los bandos al entrar a tu coalición (EscenarioApoyo)
+	"«%s»: «%s» no es un partido del escenario.", "«%s» de «%s» va de %d a %d.",
 ]
 ## Trozos que sim/ pone dentro de una plantilla: motivo de un texto (Escenario._texto_ok), campo de la raíz, cámara y quién falla.
 const PIEZAS: Array[String] = ["debe ser texto", "no puede quedar vacío", "tiene más de %d caracteres", "no puede llevar «%s»",
