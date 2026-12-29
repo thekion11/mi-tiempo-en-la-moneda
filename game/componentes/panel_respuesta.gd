@@ -64,10 +64,12 @@ static func caja_corta(p: Dictionary) -> String:
 
 
 func _ficha_caja(p: Dictionary) -> Array:
-	## [] si no cuesta nada.
+	## [] si no cuesta nada; si no alcanza, cuánto te falta.
 	if float(p["caja"]) > -0.005:
 		return []
-	return [[(Idioma.t("Falta caja: %s") if String(p["razon"]) == "fiscal_insuficiente" else Idioma.t("Caja −%s")) % caja_corta(p), -1]]
+	if String(p["razon"]) == "fiscal_insuficiente":
+		return [[Idioma.t("Falta caja: %s") % Tema.dec(maxf(0.01, ceilf((-float(p["caja"]) - motor.estado.ind("fiscal")) * 100.0) / 100.0), 2), -1]]
+	return [[Idioma.t("Caja −%s") % caja_corta(p), -1]]
 
 
 func _dibujo(_k: int) -> Callable:
