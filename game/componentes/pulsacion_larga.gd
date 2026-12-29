@@ -16,6 +16,7 @@ var carta: Dictionary = {}
 var costo: int = 0
 var leyes: Dictionary = {}
 var aviso: String = ""
+var version: String = ""  # la reforma de reelección recuerda qué versión elegiste
 var _dueno: Control
 var _toque: int = 0
 var _inicio := Vector2.ZERO
@@ -31,6 +32,7 @@ static func enganchar(c: Control, p_carta: Dictionary, motor: MotorTurno, p_cost
 	p.carta = p_carta
 	p.leyes = motor.catalogo_leyes if motor != null and p_carta.has("efectos") and p_carta.has("requisitos") else {}
 	p.costo = (motor.costo_carta(p_carta, "") if motor != null and p_carta.has("requisitos") else -1) if p_costo == -2 else p_costo
+	p.version = ReeleccionTextos.linea_version(motor, String(p_carta.get("id", ""))) if motor != null else ""
 	p.aviso = p_aviso if p_aviso != "" or motor == null else RegistroLeyes.aviso_espera(motor, String(p_carta.get("id", "")))
 	p._dueno = c
 	if c is Label:
@@ -80,6 +82,7 @@ func abrir() -> bool:
 	if _ficha != null or carta.is_empty() or not is_inside_tree():
 		return false
 	_ficha = FichaAmpliada.crear(carta, costo, leyes, aviso)
+	_ficha.version = version
 	get_tree().root.add_child(_ficha)
 	if _dueno is BaseButton and not (_dueno as BaseButton).disabled:  # deshabilitado, el botón olvida que lo están apretando
 		(_dueno as BaseButton).disabled = true

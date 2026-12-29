@@ -206,6 +206,8 @@ func _cortes_ambiguos(datos: Dictionary) -> void:
 	var tr: Translation = IdiomaDatos._cargados.get("en")
 	var grupos := {}
 	for id in tr.get_message_list():
+		if id.contains(char(4)):  # «contexto\u0004texto»: traducción con contexto (IdiomaDatos.CONTEXTOS), no la que sim/ corta
+			continue
 		if id.length() > n and not id.contains("%s") and not id.contains("%d"):  # con marcas es una plantilla: sim/ la llena antes de cortar
 			(grupos.get_or_add(TextoEs.recortar(id, n), []) as Array).append(IdiomaDatos.exacta(id))
 	var ambiguos := 0

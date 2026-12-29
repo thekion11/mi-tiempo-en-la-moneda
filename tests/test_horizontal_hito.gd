@@ -27,7 +27,7 @@ func _correr() -> void:
 		for _i in range(4):
 			await process_frame
 		var lienzo := Rect2(Vector2.ZERO, root.get_visible_rect().size)
-		var isos: Array = hito.find_children("*", "Obra3D", true, false)
+		var isos: Array = hito.find_children("*", "Obra3D", true, false) + hito.find_children("*", "MaquetaObra", true, false)  # ítem 51: la de su tipo
 		var cuentas: Array = hito.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.text == "Cifras ilustrativas")
 		_check(not isos.is_empty() and not cuentas.is_empty(), "el hito tiene la obra y la ficha (horizontal=%s)" % horizontal)
 		if not isos.is_empty() and not cuentas.is_empty():

@@ -8,9 +8,13 @@ extends RefCounted
 ## temporada cultural): resultado = nivel + localía (deporte, si el país es sede) ± ruido; el tramo da aprobación y logros (medallas,
 ## hallazgos y patentes, estrenos), y los tramos más notorios salen como aviso breve, que no ocupa el cupo de eventos de la semana.
 ## Sin azar propio: el ruido sale de la semilla (Huella.fnv32). En un gobierno de época no hay temporadas ni avisos (no se inventan hechos).
+## Entrada 4 (29-dic-2026): también suben el nivel las cartas y eventos de siempre que son del área (data/vitrina_areas.json, marcados al
+## cargar por marcar_datos: estadios, museos, bibliotecas, leyes del deporte, la petición de cada ministerio…) y tres vías sin carta
+## (otras_vias): el encargo propio del ministro del área, la Ley de Presupuestos (los puntos sobre o bajo la base de la partida que lo
+## financia) y los pasos de la Hoja de ruta con campo «vitrina» (el gimnasio que abre de noche).
 ## Números en data/leyes.json › vitrina. Estado: estado.extra["vitrina"] = {c: ciclo, n: {área: nivel}, ini: {área: nivel al asumir},
-## inv, cartas, dec, obras, logros: {área: x} del gobierno en curso, prox: {área: turno de la próxima temporada}, sub: {área: true},
-## ob: obras terminadas ya vistas, hitos: [{c, s, area, id, r}]}.
+## inv, cartas, dec, obras, logros, otros: {área: x} del gobierno en curso (otros: nivel que dejaron las otras vías), prox: {área: turno
+## de la próxima temporada}, sub: {área: true}, ob: obras terminadas ya vistas, hitos: [{c, s, area, id, r}]}.
 
 const CLAVE := "vitrina"
 
@@ -34,6 +38,12 @@ func _cfg() -> Dictionary:
 func hay() -> bool:
 	## ¿Trae la partida la sección? (datos viejos o recortados no la tienen).
 	return not _cfg().is_empty()
+
+
+func cartas_cuentan() -> bool:
+	## ¿Suben su área las cartas que no son ley? (vitrina › cartas_cuentan, entrada 4). Una partida de la versión 23 no lo trae (DatosAntes):
+	## ahí, como entonces, solo las leyes llegaban con su área a la vitrina y a los índices.
+	return bool(_cfg().get("cartas_cuentan", false))
 
 
 func areas() -> Array[String]:
@@ -71,6 +81,8 @@ func _st() -> Dictionary:
 		st["ini"] = (st["n"] as Dictionary).duplicate()
 		for k in ["inv", "cartas", "dec", "obras", "logros"]:
 			st[k] = _vacio(0.0)
+		if _cfg().has("otras_vias"):  # una partida de la versión 23 (DatosAntes, sin otras_vias) no lleva «otros»: su estado queda como entonces
+			st["otros"] = _vacio(0.0)
 		st["prox"] = {}
 		st["sub"] = {}
 	return st
@@ -103,12 +115,12 @@ func _gobierno() -> bool:
 
 
 func carta_jugada(carta: Dictionary, escala: float) -> void:
-	## Una carta del área ejecutada en el gobierno sube su nivel y suma lo que costó a la caja.
+	## Una carta del área ejecutada en el gobierno sube su nivel (por_carta × area_peso) y suma lo que costó a la caja.
 	var area := String(carta.get("area", ""))
 	if area == "" or not _gobierno() or not area_def(area).has("id"):
 		return
 	var st := _st()
-	_subir(st, area, float(_cfg()["nivel"]["por_carta"]) * escala)
+	_subir(st, area, float(_cfg()["nivel"]["por_carta"]) * escala * float(carta.get("area_peso", 1.0)))  # leyes marcadas: area_peso < 1
 	st["cartas"][area] = float(st["cartas"][area]) + 1.0
 	st["inv"][area] = float(st["inv"][area]) + _costo(carta.get("efectos", []), escala)
 
@@ -133,6 +145,58 @@ func decision(evt: Dictionary, op: Dictionary) -> void:
 	_subir(st, area, float(_cfg()["nivel"]["por_decision"]))
 	st["dec"][area] = float(st["dec"][area]) + 1.0
 	st["inv"][area] = float(st["inv"][area]) + c
+
+
+func _via(clave: String) -> float:
+	## Cifra de vitrina › otras_vias (0 si la sección no la trae: datos viejos o recortados).
+	return float((_cfg().get("otras_vias", {}) as Dictionary).get(clave, 0.0))
+
+
+func _otra_via(area: String, d: float) -> void:
+	## Sube (o baja, d < 0) el nivel del área por una vía sin carta y lo anota en «otros» (partidas guardadas antes no lo traen).
+	if d == 0.0 or not _gobierno() or not area_def(area).has("id"):
+		return
+	var st := _st()
+	if not st.has("otros"):
+		st["otros"] = _vacio(0.0)
+	var antes := float(st["n"][area])
+	_subir(st, area, d)
+	st["otros"][area] = float(st["otros"][area]) + float(st["n"][area]) - antes
+
+
+func encargo(ministerio: String, escala: float) -> void:
+	## El ministro del área hizo su encargo propio (EncargosMinistros): sube como otras_vias › encargo cartas, por la escala con que rindió.
+	areas()
+	var area := String(_por_ministerio.get(ministerio, ""))
+	if area != "" and escala > 0.0:
+		_otra_via(area, float(_cfg()["nivel"]["por_carta"]) * _via("encargo") * escala)
+
+
+func presupuesto(partidas: Dictionary, deltas: Dictionary) -> void:
+	## Se votó la Ley de Presupuestos (EjecucionPresupuesto.aplicar_ley): cada punto sobre o bajo la base de la partida que financia al
+	## ministerio del área mueve su nivel presupuesto_por_punto × la parte de ese ministerio en la partida (ministerios_peso: Ciencia es
+	## una fracción pequeña de Educación; Deporte y Culturas, del Resto del Estado), hasta ± presupuesto_tope por ley.
+	areas()
+	var tope := _via("presupuesto_tope")
+	for id in deltas:
+		var mp: Dictionary = (partidas[id] as Dictionary).get("ministerios_peso", {})
+		var total := 0.0
+		for mi in mp:
+			total += float(mp[mi])
+		if total <= 0.0:
+			continue
+		for mi in mp:
+			if _por_ministerio.has(String(mi)):
+				var d := _via("presupuesto_por_punto") * float(deltas[id]) * float(mp[mi]) / total
+				_otra_via(String(_por_ministerio[String(mi)]), clampf(d, -tope, tope))
+
+
+func paso_ruta(paso: Dictionary) -> void:
+	## Terminó un paso de la Hoja de ruta con campo «vitrina» ({área: cartas}): cada área sube como esas cartas.
+	if not hay():
+		return
+	for a in paso.get("vitrina", {}):
+		_otra_via(String(a), float(_cfg()["nivel"]["por_carta"]) * float(paso["vitrina"][a]))
 
 
 func semana(ocurridos: Array = []) -> Array[Dictionary]:
@@ -181,7 +245,8 @@ func semana(ocurridos: Array = []) -> Array[Dictionary]:
 func _cobrar(m: MotorTurno, ocurridos: Array) -> void:
 	var n := 0
 	for e in ocurridos:
-		if not e.get("menor", false) and (m.eventos._por_id.get(String(e.get("id", "")), {}) as Dictionary).has("area"):
+		var ev: Dictionary = m.eventos._por_id.get(String(e.get("id", "")), {})
+		if not e.get("menor", false) and ev.has("area") and not ev.has("area_lista"):  # los marcados por lista ya estaban en el sorteo
 			n += 1
 	if n > 0:
 		var s := m.eventos.ritmo.st()
@@ -297,8 +362,8 @@ func vista() -> Dictionary:
 		var x := {"id": a, "nombre": String(d["nombre"]), "logros_nombre": String(d["logros"]), "nivel": nivel(a), "indice": ind}
 		x["tramo"] = String(tramo(float(x["nivel"])).get("nombre", ""))
 		x["inicio"] = float(st["ini"][a]) if hay_st else float(x["nivel"])
-		for k in ["cartas", "dec", "obras", "inv", "logros"]:
-			x[k] = float(st[k][a]) if hay_st else 0.0
+		for k in ["cartas", "dec", "obras", "inv", "logros", "otros"]:
+			x[k] = float((st as Dictionary).get(k, {}).get(a, 0.0)) if hay_st else 0.0
 		x["en_camino"] = mi.en_camino(ind) if mi.activo() else 0.0
 		var hs: Array = []
 		if st is Dictionary:
@@ -309,3 +374,24 @@ func vista() -> Dictionary:
 		out["areas"].append(x)
 	return out
 
+
+static func marcar_datos(d: Dictionary, base: String) -> void:
+	## Entrada 4: pone «area» (y en las cartas «area_peso») a las cartas y eventos de data/vitrina_areas.json que no lo traen; los eventos
+	## llevan además «area_lista» (estaban en el sorteo de siempre: no gastan ficha, ver _cobrar). Lo llama Datos.cargar_todo.
+	var ruta := base + "vitrina_areas.json"
+	var x: Variant = Datos.leer_json(ruta) if FileAccess.file_exists(ruta) else null
+	if not x is Dictionary:
+		return
+	for clave in ["cartas", "eventos"]:
+		var lista := {}
+		for y in x.get(clave, []):
+			lista[String(y["id"])] = y
+		for c in d.get(clave, []):
+			var y: Variant = lista.get(String(c["id"]))
+			if y == null or (c as Dictionary).has("area"):
+				continue
+			c["area"] = String(y["area"])
+			if clave == "cartas":
+				c["area_peso"] = float(y.get("peso", 1.0))
+			else:
+				c["area_lista"] = true

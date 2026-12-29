@@ -2,6 +2,250 @@
  "nota": "Generado por tools/generar_antes.gd: lo que cambió en los datos después de la versión 23 del guardado (sim/datos_antes.gd). No editar a mano.",
  "parche": {
   "entra": {
+   "cartas": {
+    "entra": {
+     "eco_ciencia": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_15712_10": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_16441_19": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_16817_05": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_17752_10": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_17852_17": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_17981_35": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_17982_19": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18031_24": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18070_37": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18094_24": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18114_10": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18176_35": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18205_29": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18267_24": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18272_37": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18325_06": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18382_29": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18466_37": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18542_29": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18622_24": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18628_10": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18685_29": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18688_24": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18701_24": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18730_29": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_conc_concesion_estadio_techado_parque_o_higgins": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_conc_segunda_concesion_estadio_techado_parque_o_higgins": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_cur_atacama_centro_museo_y_parque_paleontologico_de_bahia_inglesa": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_cur_maule_construccion_polideportivo_comuna_de_yerbas_buenas": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_cur_metropolitana_estadio_la_montura_san_miguel": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_cur_metropolitana_estadio_municipal_roberto_bravo_santibanez_melipilla": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_cur_metropolitana_normalizacion_velodromo_sergio_tormen_nunoa": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_cur_metropolitana_remodelacion_plaza_poniente_del_centro_cultural_gam": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_cur_metropolitana_reposicion_con_ampliacion_estadio_clara_estrella_lo_espejo": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_cur_tarapaca_restauracion_ex_carcel_de_pisagua_para_el_centro_de_interpretacion_his": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_mop_www_14321_construccion_museo_arqueologico_san_miguel_de_azap": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_mop_www_14770_construccion_biblioteca_regional_de_la_araucania": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "soc_cultura": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "soc_deporte": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     }
+    }
+   },
    "eventos": {
     "entra": {
      "evt_cad_inc_verano": {
@@ -77,6 +321,36 @@
         }
        ]
       }
+     },
+     "evt_hr_vida": {
+      "quita": [
+       "area",
+       "area_lista"
+      ]
+     },
+     "evt_min_ciencia": {
+      "quita": [
+       "area",
+       "area_lista"
+      ]
+     },
+     "evt_min_cultura": {
+      "quita": [
+       "area",
+       "area_lista"
+      ]
+     },
+     "evt_min_deporte": {
+      "quita": [
+       "area",
+       "area_lista"
+      ]
+     },
+     "evt_real_20260917_085": {
+      "quita": [
+       "area",
+       "area_lista"
+      ]
      }
     },
     "quita": [
@@ -100,6 +374,11 @@
    },
    "leyes": {
     "entra": {
+     "autoridades_estado": {
+      "quita": [
+       "voz_nombrado"
+      ]
+     },
      "crisis_largas": {
       "entra": {
        "crisis": {
@@ -493,8 +772,97 @@
        "rebaja"
       ]
      },
+     "expresidente": {
+      "entra": {
+       "noticias": {
+        "pone": {
+         "cualquiera": [
+          "Una escolar te pidió una foto y te preguntó qué hacías antes.",
+          "Un vecino te reclama por algo que decidió el gobierno actual.",
+          "Te invitaron a un seminario sobre tu gobierno y llegaste temprano."
+         ],
+         "otro": [
+          "El Congreso empezó a revisar «{ley}». Nadie te llamó para preguntarte.",
+          "El nuevo gobierno anunció cambios a «{ley}»: tus exministros salieron a defenderla."
+         ],
+         "otro_obra": [
+          "Inauguraron {obra}. En el discurso no te nombraron."
+         ],
+         "propio": [
+          "«{ley}» sigue en pie, con otro nombre en el afiche.",
+          "El nuevo gobierno defendió «{ley}» en el Congreso y te citó en el discurso."
+         ]
+        }
+       }
+      }
+     },
+     "hoja_de_ruta": {
+      "entra": {
+       "pasos": {
+        "entra": {
+         "vid_3": {
+          "quita": [
+           "vitrina"
+          ]
+         }
+        }
+       }
+      }
+     },
      "instituciones": {
       "entra": {
+       "jefaturas": {
+        "entra": {
+         "cargos": {
+          "entra": {
+           "comisionado_cmf": {
+            "quita": [
+             "cargo_f",
+             "desde"
+            ]
+           },
+           "consejero_adp": {
+            "quita": [
+             "cargo_f",
+             "desde"
+            ]
+           },
+           "consejero_bc": {
+            "quita": [
+             "cargo_f"
+            ]
+           },
+           "consejero_cplt": {
+            "quita": [
+             "cargo_f",
+             "desde"
+            ]
+           },
+           "consejero_servel": {
+            "quita": [
+             "cargo_f",
+             "desde"
+            ]
+           },
+           "contralor": {
+            "quita": [
+             "cargo_f"
+            ]
+           },
+           "fiscal_nacional": {
+            "quita": [
+             "desde"
+            ]
+           },
+           "ministro_suprema": {
+            "quita": [
+             "cargo_f"
+            ]
+           }
+          }
+         }
+        }
+       },
        "nuevas": {
         "entra": {
          "eventos": {
@@ -549,6 +917,31 @@
            }
           }
          }
+        }
+       },
+       "quina": {
+        "entra": {
+         "eventos": {
+          "entra": {
+           "tu_juez_falla_en_contra": {
+            "quita": [
+             "prob_perfil",
+             "detiene",
+             "texto_obra"
+            ]
+           }
+          }
+         }
+        },
+        "pone": {
+         "nombres_perfil": [
+          "Hugo Ancamil Torres",
+          "Verónica Lagarrigue Soto",
+          "Patricio Elgueta Mena",
+          "Ximena Rabanal Ortiz",
+          "Andrés Covarrubias Leal",
+          "Carolina Necochea Paz"
+         ]
         }
        }
       }
@@ -638,8 +1031,76 @@
        }
       },
       "quita": [
+       "prensa",
        "escenas_carrera"
       ]
+     },
+     "prensa": {
+      "entra": {
+       "hechos": {
+        "quita": [
+         "gira",
+         "gira_vuelta",
+         "rival_ataca",
+         "rival_retrocede",
+         "foco",
+         "foco_descuido",
+         "noche"
+        ]
+       },
+       "medios": {
+        "entra": {
+         "brecha": {
+          "entra": {
+           "interes": {
+            "quita": [
+             "foco_descuido"
+            ]
+           }
+          }
+         },
+         "canal": {
+          "entra": {
+           "interes": {
+            "quita": [
+             "foco"
+            ]
+           }
+          }
+         },
+         "chispazo": {
+          "entra": {
+           "interes": {
+            "quita": [
+             "noche",
+             "rival_ataca"
+            ]
+           }
+          }
+         },
+         "sur": {
+          "entra": {
+           "interes": {
+            "quita": [
+             "gira",
+             "gira_vuelta"
+            ]
+           }
+          }
+         },
+         "vocero": {
+          "entra": {
+           "interes": {
+            "quita": [
+             "rival_ataca",
+             "rival_retrocede"
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
      },
      "puntos_habilidad": {
       "quita": [
@@ -683,6 +1144,236 @@
          "aluvion",
          "helada_frutal",
          "aire_irrespirable"
+        ]
+       }
+      }
+     },
+     "veto": {
+      "entra": {
+       "mociones": {
+        "entra": {
+         "mo_40_horas": {
+          "quita": [
+           "desde",
+           "fuente_desde",
+           "variantes"
+          ]
+         },
+         "mo_aborto_causales": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_agua_derecho": {
+          "quita": [
+           "desde",
+           "fuente_desde",
+           "variantes"
+          ]
+         },
+         "mo_aguinaldo": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_bencina": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_bomberos": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_carabineros_regiones": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_condonacion_cae": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_congela_tarifas": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_cuotas_genero": {
+          "quita": [
+           "desde",
+           "fuente_desde",
+           "variantes"
+          ]
+         },
+         "mo_deuda_universitaria": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_eutanasia": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_feria_libre": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_feriado": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_fiscaliza_gobierno": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_gasto_regional": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_glaciares": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_indulto": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_iva_canasta": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_licencias": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_lobby": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_penas_delitos": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_plebiscito_local": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_rebaja_dieta": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_reduccion_parlamentarios": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_retiro_fondos": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_royalty_regiones": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_subsidio_gas": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_sueldo_minimo": {
+          "quita": [
+           "desde",
+           "fuente_desde",
+           "variantes"
+          ]
+         },
+         "mo_tag_gratis": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_teletrabajo": {
+          "quita": [
+           "desde",
+           "fuente_desde",
+           "variantes"
+          ]
+         }
+        },
+        "quita": [
+         "mo_mayorazgos",
+         "mo_colonizacion",
+         "mo_pesos_medidas",
+         "mo_instruccion_primaria"
+        ]
+       }
+      },
+      "quita": [
+       "todas_desde"
+      ]
+     },
+     "vitrina": {
+      "entra": {
+       "nivel": {
+        "pone": {
+         "por_carta": 4.0
+        }
+       }
+      },
+      "quita": [
+       "cartas_cuentan",
+       "otras_vias"
+      ]
+     },
+     "voz_ciudadana": {
+      "entra": {
+       "concretas": {
+        "quita": [
+         "cancha_sin_arcos"
         ]
        }
       }
@@ -845,7 +1536,13 @@
          "titulo": "Temporal deja aisladas a comunas de {lugar}"
         }
        ]
-      }
+      },
+      "quita": [
+       "cargo_antes",
+       "personas_desde",
+       "personas_desde_fuente",
+       "personas_desde_nota"
+      ]
      }
     }
    }

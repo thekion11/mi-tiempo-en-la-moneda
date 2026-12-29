@@ -294,6 +294,7 @@ static func _preparar() -> void:
 				mejor_d = dmin
 			if dmin >= DISTANCIA_MIN:
 				break
+		RostroVestuario.vestir(mejor, String(((en[1] as Dictionary).get("retrato", {}) as Dictionary).get("rasgo_visual", "")))  # después de elegir la cara: no la cambia
 		_registro[clave] = mejor
 		puestos.append(mejor_f)
 

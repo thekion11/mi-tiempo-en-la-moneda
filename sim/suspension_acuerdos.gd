@@ -167,7 +167,9 @@ static func _anotar(ac: MotorAcuerdos, id: String, fase: String) -> void:
 
 static func _suspender(ac: MotorAcuerdos, id: String, propia: bool) -> void:
 	var nuevo := {"f": "suspendido", "t": ac.m.eventos.semana_abs(), "propia": propia}
-	if situacion(ac, id).has("resp"):  # la espera entre respuestas sigue corriendo
+	if propia:  # salir y ceder en la misma semana subiría la relación con todos los socios
+		nuevo["resp"] = nuevo["t"]
+	elif situacion(ac, id).has("resp"):  # la espera entre respuestas sigue corriendo
 		nuevo["resp"] = situacion(ac, id)["resp"]
 	_poner(ac, id, nuevo)
 	if String(ac.negociacion().get("id", "")) == id:  # el capítulo que se negociaba se cae con él
@@ -216,7 +218,7 @@ static func verificar(ac: MotorAcuerdos, accion: String, id: String, op: String 
 		o = cual[0]
 		var falta := int(s.get("resp", -1000)) + int(cfg(ac)["espera_respuesta"]) - ac.m.eventos.semana_abs()
 		if falta > 0:
-			return {"ok": false, "razon": "acuerdo_respuesta_reciente", "semanas": falta}
+			return {"ok": false, "razon": "acuerdo_recien_dejado" if bool(s["propia"]) and int(s["t"]) == int(s["resp"]) else "acuerdo_respuesta_reciente", "semanas": falta}
 	if e.pa_actual < int(o["movimientos"]):
 		return {"ok": false, "razon": "pa_insuficiente", "costo": int(o["movimientos"])}
 	if e.ind("capital") < float(o.get("capital", 0.0)):
@@ -230,7 +232,7 @@ static func prever(ac: MotorAcuerdos, id: String, op: String) -> Dictionary:
 	var s := situacion(ac, id)
 	var r := _previsto(ac, id, o, verificar(ac, "responder", id, op), bool(o.get("solo_aviso", false)))
 	r["vuelve"] = not bool(r["suspende"]) and _basta(ac, s, caida(ac, id, float(o["relacion"])))
-	r["levanta"] = _levanta(ac, id, float(o["relacion"]))
+	r["levanta"] = _levanta(ac, id, float(o["relacion"])) if float(o["relacion"]) > 0.0 else []
 	r["ya_aplaudido"] = float(o["aprobacion"]) > 0.0 and _ya_aplaudido(ac)
 	if bool(r["ya_aplaudido"]):
 		r["aprobacion"] = 0.0

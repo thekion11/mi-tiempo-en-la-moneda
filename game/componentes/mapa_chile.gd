@@ -21,6 +21,7 @@ var seleccion: String = "":
 		if v != seleccion:
 			seleccion = v
 			queue_redraw()
+			MiniMapa.al_dia(self)
 var obras: Dictionary = {}  # id -> cantidad de obras en curso
 var obra_tipo: Dictionary = {}  # id -> ícono de la obra de la región (CapasMapa.tipo_obra, §FB #128)
 var obra_avance: Dictionary = {}  # id -> fracción (0 a 1) de su obra más avanzada: anillo del marcador (ObrasVista, ronda 12)
@@ -65,6 +66,7 @@ var _segs_clave := Vector4(-2, -2, -2, -2)
 var _segs_de: Dictionary = {}  # la tendencia con que se armó la caché (se reasigna al cambiar)
 var _zoom := MapaZoom.new()  # acercar y desplazar (pedido del usuario del 27-nov); se compone con la cámara
 var _ver_todo: Button
+var _mini: MiniMapa  # Chile completo con el marco de lo que se ve, y «Ver todo» debajo
 var nombres: Dictionary = {}  # id -> nombre de la región: se rotulan al acercar
 var _rotulos: Array = []  # [[id, área de toque]] de los nombres dibujados
 var _fuegos: Array[Dictionary] = []  # {pos, inicio, color}: obra terminada (dirección visual v4)
@@ -109,7 +111,7 @@ func cargar_geo(geo: Dictionary) -> void:
 
 
 func actualizar(p_valores: Dictionary, p_obras: Dictionary = {}, p_propuestas: Dictionary = {}) -> void:
-	accessibility_name = tr("Mapa de Chile por aprobación: toca una región o usa la lista de regiones")  # §R11; la descripción la pone quien sabe el orden (PantallaDia)
+	accessibility_name = tr("Mapa de Chile por aprobación: toca una región o usa la lista de regiones") if mouse_filter != MOUSE_FILTER_IGNORE else accessibility_name  # §R11; la descripción la pone quien sabe el orden (PantallaDia), y el nombre de uno que solo se mira, quien lo crea
 	var cambios := {}
 	for id in p_valores.keys():
 		if _previos.has(id) and absf(float(p_valores[id]) - float(_previos[id])) >= 0.3:
@@ -124,6 +126,7 @@ func actualizar(p_valores: Dictionary, p_obras: Dictionary = {}, p_propuestas: D
 	obras = p_obras
 	propuestas = p_propuestas
 	queue_redraw()
+	MiniMapa.al_dia(self)
 
 
 func _cam() -> Transform2D:
@@ -221,9 +224,7 @@ func _pintar_base(ci: CanvasItem, base: Transform2D, cam: Transform2D) -> void:
 		ci.draw_multiline(olas, Color(0.55, 0.78, 1.0, 0.10), 1.2)
 	ci.draw_set_transform_matrix(base * cam)
 	for id in _piezas.keys():
-		var col := MapaDecor.color_region(self, id)
-		if atenuadas.has(id):
-			col = col.lerp(Color("#274A66"), 0.72) if colores.is_empty() else Color("#16405F")
+		var col := MapaDecor.color_en_juego(self, id)
 		if id == seleccion:
 			col = col.lightened(0.18)
 		if id == _destello_id and _destello > 0.0:
@@ -406,20 +407,19 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_ACCESSIBILITY_UPDATE:  # sin rol, el lector de pantalla se salta un dibujo aunque tenga nombre
+		AccessibilityServer.update_set_role(get_accessibility_element(), AccessibilityServer.ROLE_IMAGE)
 	if what == NOTIFICATION_RESIZED and _zoom.acercado():  # el control cambió de tamaño con zoom: la vista vuelve a sus límites
 		_zoom.limitar(size)
 		_al_cambiar_vista()
 
 
 func _al_cambiar_vista() -> void:
-	if _ver_todo == null:
-		_ver_todo = Tema.boton_secundario("Ver todo", Tema.CREMA, 44)
-		_ver_todo.custom_minimum_size.y = 44
-		Ajustes.fijar_ancho(_ver_todo, 96.0)
+	if _mini == null:
+		_mini = MiniMapa.crear(self)
+		_ver_todo = _mini.ver_todo
 		_ver_todo.pressed.connect(func() -> void: _zoom.ir_a(1.0, size * 0.5, size, self, _al_cambiar_vista))
-		add_child(_ver_todo)
-	_ver_todo.position = Vector2(8.0, size.y - 52.0)
-	_ver_todo.visible = _zoom.acercado()
+	_mini.acomodar()
 	queue_redraw()
 
 

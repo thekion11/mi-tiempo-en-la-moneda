@@ -213,8 +213,40 @@ func buscar_meta(meta_id: String) -> Dictionary:
 	var ids: Array = Array(meta["desbloquea"]) + _m.mazo.ids_con_disponibilidad("meta", meta_id)
 	var nuevas := _m.mazo.incorporar(ids)
 	_m.estado.registrar_accion("meta", {"meta": meta_id, "desbloquea": nuevas})
-	return {"ok": true, "meta": meta_id, "desbloqueadas": nuevas}
+	return {"ok": true, "meta": meta_id, "desbloqueadas": nuevas, "trato": TratoMinistros.aplicar(_m, "meta", meta_id)}
 
+
+func cartas_de_meta(meta_id: String) -> Array[String]:
+	## Read-only: the cards that fulfilling this goal really opens, taken from the same two sources `buscar_meta` grants from (the
+	## goal's own list and every card whose availability names it), without repeats, cards missing from this game's catalog, cards
+	## already played or cards whose government-year window is already over. The goal panel shows how many there are.
+	var _m: MotorTurno = _ref.get_ref()
+	var res: Array[String] = []
+	if not metas.has(meta_id):
+		return res
+	var anio := _m.gabinete.anio_gobierno()
+	for id in Array(metas[meta_id]["desbloquea"]) + _m.mazo.ids_con_disponibilidad("meta", meta_id):
+		var sid := String(id)
+		if res.has(sid) or not _m._cartas_por_id.has(sid) or _m.estado.cartas_ejecutadas.has(sid):
+			continue
+		var disp: Variant = _m._cartas_por_id[sid].get("disponibilidad", null)
+		var hasta: Variant = disp.get("anio_hasta", null) if disp is Dictionary else null
+		if hasta != null and anio > int(hasta):
+			continue
+		res.append(sid)
+	return res
+
+
+func cartas_de_meta_ya(meta_id: String) -> Array[String]:
+	## Read-only: of `cartas_de_meta`, the ones that would enter the deck right now if the goal were fulfilled today (the same
+	## availability rule as the deck, the goal itself counted as met); the rest open in later government years or on other conditions.
+	var _m: MotorTurno = _ref.get_ref()
+	var res: Array[String] = []
+	for sid in cartas_de_meta(meta_id):
+		var b := _m.gabinete.bloqueo(_m._cartas_por_id[sid])
+		if b.is_empty() or (String(b["codigo"]) == "meta" and String(b["valor"]) == meta_id):
+			res.append(sid)
+	return res
 
 func ajustar_sector(sector: String, direccion: int) -> Dictionary:
 	## Movimiento interno: sube o baja el énfasis de un sector (dirección ±1); devuelve {ok, razon}.
@@ -237,7 +269,7 @@ func ajustar_sector(sector: String, direccion: int) -> Dictionary:
 	for ef in cfg["efectos_subir" if direccion > 0 else "efectos_bajar"]:
 		_m.fx.aplicar_efecto(ef, 1.0, "")
 	_m.estado.registrar_accion("sector", {"sector": sector, "indice": nuevo}, true)
-	return {"ok": true, "indice": nuevo}
+	return {"ok": true, "indice": nuevo, "trato": TratoMinistros.aplicar(_m, "subir" if direccion > 0 else "bajar", sector)}
 
 
 func reducir_errores() -> Dictionary:
@@ -253,7 +285,7 @@ func reducir_errores() -> Dictionary:
 	_pagar(int(cfg["costo"]))
 	_m.fx.sumar_ind("riesgo_ejecucion", float(cfg["delta_riesgo"]))
 	_m.estado.registrar_accion("reducir_errores", {"riesgo": snappedf(_m.estado.ind("riesgo_ejecucion"), 0.01)}, true)
-	return {"ok": true, "riesgo": _m.estado.ind("riesgo_ejecucion")}
+	return {"ok": true, "riesgo": _m.estado.ind("riesgo_ejecucion"), "trato": TratoMinistros.aplicar(_m, "errores")}
 
 
 func acelerar_proyecto(idx: int) -> Dictionary:
@@ -275,4 +307,4 @@ func acelerar_proyecto(idx: int) -> Dictionary:
 	obra["dias_avanzados"] = mini(int(obra["dias_avanzados"]) + int(cfg["dias"]), int(obra["dias_totales"]))
 	obra["fase"] = MotorObras.fase_de(obra)
 	_m.estado.registrar_accion("acelerar_proyecto", {"obra": obra["id"], "dias_avanzados": obra["dias_avanzados"]}, true)
-	return {"ok": true, "obra": obra["id"], "dias_avanzados": obra["dias_avanzados"]}
+	return {"ok": true, "obra": obra["id"], "dias_avanzados": obra["dias_avanzados"], "trato": TratoMinistros.aplicar(_m, "acelerar", idx)}

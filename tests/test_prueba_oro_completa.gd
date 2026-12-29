@@ -3,7 +3,7 @@ extends SceneTree
 
 ## Huella de referencia: es idéntica en Godot 4.3 y 4.7.2 (Huella escribe los números igual en todas las versiones). Si un cambio de reglas o de datos
 ## es intencional, actualízala con el valor que imprime el fallo.
-const ORO := "3b5a6bc5f60d58d1b4023f81093b70d01c7c9c0cea9257b5bc89d5949559687a"  # líneas libres (#327): las variantes del Comité combinan con las estaciones que existen; en el estado final solo cambian trazado, estaciones y nombres de las líneas aprobadas
+const ORO := "3f271470c2ae7448cb0c23710976ecd799bf18733e5068d2d22bc437d11bb3f2"  # quien asume una cartera no hereda la lealtad del que se fue (29-dic-2026): solo cambia esa lealtad guardada; mismo final, puntaje y aprobación
 
 var _fallos: int = 0
 

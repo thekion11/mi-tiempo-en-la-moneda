@@ -1913,6 +1913,10 @@ msgstr "Floor of your core vote here: "
 msgid "Obras"
 msgstr "Public works"
 
+#: game/componentes/ficha_region.gd:68
+msgid "Población en esta época: sin datos"
+msgstr "Population in this era: no data"
+
 #: game/componentes/ficha_region.gd:63
 msgid "Ninguna obra tuya en esta región todavía. Juega una carta de obra con la región elegida."
 msgstr "None of your public works in this region yet. Play a works card with this region selected."
@@ -2442,6 +2446,27 @@ msgid "%d regiones · %d provincias · %d comunas · %d municipios"
 msgstr "%d regions · %d provinces · %d communes · %d municipalities"
 
 #: game/componentes/jefes_estado_ui.gd:38
+msgid "%d corregidores que nombra la Corona"
+msgstr "%d corregidores appointed by the Crown"
+
+msgid "%d intendentes que nombra el Presidente"
+msgstr "%d intendants appointed by the President"
+
+msgid "%d intendentes que nombra la Corona"
+msgstr "%d intendants appointed by the Crown"
+
+msgid "%d intendentes (de la Junta de 1810 a la Constitución de 1833)"
+msgstr "%d intendants (from the 1810 Junta to the 1833 Constitution)"
+
+msgid "Encabeza la región: %s (cargo de la época)"
+msgstr "Head of the region: %s (office of the period)"
+
+msgid "Partida de época: la ficha no muestra a las autoridades de hoy; el cargo sigue la fecha de la partida"
+msgstr "Historical game: this sheet does not show today's authorities; the office follows the game's date"
+
+msgid "Capital, provincias y comunas: BCN"
+msgstr "Capital, provinces and communes: BCN"
+
 msgid "%d gobernadores regionales electos · %d delegados presidenciales regionales y %d provinciales"
 msgstr "%d elected regional governors · %d regional and %d provincial presidential delegates"
 
@@ -5434,6 +5459,13 @@ msgstr "That caucus already votes with you to a person: choose another one to ne
 msgid "Ese partido rompió contigo hace poco: primero pide la reconciliación en la Coalición."
 msgstr "That party broke with you recently: first ask for reconciliation in the Coalition."
 
+#: game/pantallas/panel_coalicion.gd
+msgid "Bloque: %s · senadores no electos, votan cada ley pero no entran a la coalición."
+msgstr "Bloc: %s · unelected senators, they vote on every bill but do not join the coalition."
+
+msgid "Los senadores designados y vitalicios no se eligen ni entran a pactos: invita a un partido elegido y negocia sus votos ley por ley."
+msgstr "Designated and life senators are not elected and do not join pacts: invite an elected party and negotiate their votes bill by bill."
+
 #: game/componentes/razones.gd:259
 msgid "Elige ceder, negociar o no ceder."
 msgstr "Choose to give way, negotiate or stand firm."
@@ -8024,8 +8056,8 @@ msgid "al "
 msgstr "to the "
 
 #: game/pantallas/overlays_dia.gd:112
-msgid "El proyecto cae en %s y no llega %s: pierdes capital político."
-msgstr "The bill falls in %s and doesn't reach %s: you lose political capital."
+msgid "El proyecto cae %s y no llega %s: pierdes capital político."
+msgstr "The bill falls %s and doesn't go %s: you lose political capital."
 
 #: game/pantallas/overlays_dia.gd:114
 msgid "Aprobado %s, pero rechazado %s: el proyecto muere y pierdes capital político."
@@ -8858,8 +8890,8 @@ msgid "Buscar metas"
 msgstr "Seek goals"
 
 #: game/pantallas/panel_internos.gd:35
-msgid "%s · %s. Cumplirlas desbloquea cartas."
-msgstr "%s · %s. Completing them unlocks cards."
+msgid "%s · %s. Algunas desbloquean cartas: cada una dice cuántas."
+msgstr "%s · %s. Some unlock cards: each one says how many."
 
 #: game/pantallas/panel_internos.gd:35
 msgid "meta disponible"
@@ -8872,6 +8904,22 @@ msgstr "goals available"
 #: game/pantallas/panel_internos.gd:41
 msgid " · desbloquea %s"
 msgstr " · unlocks %s"
+
+#: game/pantallas/panel_internos.gd:51
+msgid " · no desbloquea cartas"
+msgstr " · unlocks no cards"
+
+#: game/pantallas/panel_internos.gd:44
+msgid " (%s; el resto, en años siguientes)"
+msgstr " (%s; the rest in later years)"
+
+#: game/pantallas/panel_internos.gd:44
+msgid "ya disponible"
+msgstr "available now"
+
+#: game/pantallas/panel_internos.gd:44
+msgid "ya disponibles"
+msgstr "available now"
 
 #: game/pantallas/panel_internos.gd:41
 msgid "Costo %d mov. interno%s%s"
@@ -8998,8 +9046,8 @@ msgid "Presupuesto extra a ministerios"
 msgstr "Extra budget for ministries"
 
 #: game/pantallas/panel_presupuesto.gd:19
-msgid "Recursos extra a un ministerio por %d semanas: acelera sus obras y leyes, sobre todo tus prioridades. Tiene autonomía: parte va a su propia agenda."
-msgstr "Extra resources for a ministry for %d weeks: speeds up its works and laws, especially your priorities. It has autonomy: part goes to its own agenda."
+msgid "Recursos extra a un ministerio por %d semanas: acelera sus obras, leyes e investigaciones, sobre todo tus prioridades. Tiene autonomía: parte va a su propia agenda."
+msgstr "Extra resources for a ministry for %d weeks: speeds up its works, laws and research, especially your priorities. It has autonomy: part goes to its own agenda."
 
 #: game/pantallas/panel_presupuesto.gd:20
 msgid "Este año: %s de %s de fiscal usados · %d de %d ministerios con extra · el fiscal no puede bajar de %s"
@@ -11481,6 +11529,9 @@ msgstr "%s: unknown region."
 msgid "%s: la ideología lleva «eco» e «inst»."
 msgstr "%s: the ideology needs «eco» and «inst»."
 
+msgid "%s: «%s» lleva ids del juego sin repetir."
+msgstr "%s: «%s» takes game ids, without repeats."
+
 msgid "%s: la ideología va entre -1 y 1 en «eco» e «inst»."
 msgstr "%s: the ideology goes from -1 to 1 in «eco» and «inst»."
 
@@ -11588,6 +11639,13 @@ msgstr "«gabinete_sugerido» must be written as {ministry: minister}."
 
 msgid "Gabinete sugerido: «%s» no es un candidato a «%s»."
 msgstr "Suggested cabinet: «%s» is not a candidate for «%s»."
+
+# 29-dic-2026, unión con epocas/corrientes-epoca: apoyo inicial de los partidos (sim/escenario_apoyo.gd)
+msgid "«%s»: «%s» no es un partido del escenario."
+msgstr "«%s»: «%s» is not a party in the scenario."
+
+msgid "«%s» de «%s» va de %d a %d."
+msgstr "«%s» for «%s» goes from %d to %d."
 
 msgid "«quitar_eventos_reales» debe ser verdadero o falso."
 msgstr "«quitar_eventos_reales» must be true or false."
@@ -11736,8 +11794,8 @@ msgstr "«mover_eventos» must be an object {game event id: day}."
 msgid "«mover_eventos» trae %d eventos y el juego tiene %d."
 msgstr "«mover_eventos» has %d events and the game has %d."
 
-msgid "No se puede mover el evento «%s»: no es un evento programado del juego o se quita."
-msgstr "Cannot move event «%s»: it is not a scheduled game event or it is removed."
+msgid "No se puede mover el evento «%s»: no es un evento programado o al azar de gobierno del juego, o se quita."
+msgstr "Cannot move event «%s»: it is not a scheduled or random government event of the game, or it is removed."
 
 msgid "«mover_eventos»: el día del evento «%s» va de 1 a %d."
 msgstr "«mover_eventos»: the day of event «%s» goes from 1 to %d."
@@ -12393,6 +12451,9 @@ msgstr "The field «%s.nombre» %s."
 msgid "«rival.estilo» %s."
 msgstr "The field «rival.estilo» %s."
 
+msgid "«rival.cargo» %s."
+msgstr "The field «rival.cargo» %s."
+
 msgid "«historia_siguiente» %s."
 msgstr "The field «historia_siguiente» %s."
 
@@ -12416,6 +12477,9 @@ msgstr "Face the real president"
 
 msgid "Empiezas en la campaña y tu rival es %s (%s). Si ganas la elección, cambias la historia."
 msgstr "You start in the campaign and your rival is %s (%s). If you win the election, you change history."
+
+msgid "En la elección real nadie sacó mayoría absoluta y el Congreso Pleno eligió entre las dos primeras mayorías; aquí decide tu votación."
+msgstr "In the real election no one won an absolute majority and the full Congress chose between the two front-runners; here your vote decides."
 
 msgid "Juego libre"
 msgstr "Free play"
@@ -15809,6 +15873,12 @@ msgstr "«finales» must be a list."
 msgid "«finales» admite hasta %d."
 msgstr "«finales» allows up to %d."
 
+msgid "«camino_ruta» va como uno de los caminos de la Hoja de ruta («%s»)."
+msgstr "«camino_ruta» must be one of the Roadmap paths («%s»)."
+
+msgid "«camino_ruta» no sirve en una época (con «calendario» o id «ep_»): la Hoja de ruta está apagada."
+msgstr "«camino_ruta» does not work in a historical era (with «calendario» or an «ep_» id): the Roadmap is off."
+
 msgid "%s: falta el id o está repetido."
 msgstr "%s: the id is missing or repeated."
 
@@ -15821,8 +15891,8 @@ msgstr "%s: «si» needs at least one condition."
 msgid "%s: cada condición es {ind, bajo} con un indicador del juego y un umbral entre %s y %s."
 msgstr "%s: each condition is {ind, bajo} with a game indicator and a threshold between %s and %s."
 
-msgid "%s: «termina» es true o false."
-msgstr "%s: «termina» is true or false."
+msgid "%s: «%s» es true o false."
+msgstr "%s: «%s» is true or false."
 
 msgid "%s: «al_elegir» es una lista de {evento, opcion} con un evento del escenario que trae esa opción."
 msgstr "%s: «al_elegir» is a list of {evento, opcion} with a scenario event that has that option."
@@ -16935,6 +17005,794 @@ msgstr "term from %s"
 msgid "tu bancada: %d senadores y %d diputados"
 msgstr "your caucus: %d senators and %d deputies"
 
+# 29-dic-2026 (r45): frases que arma sim/ y llegan a la pantalla (game/textos_sim.gd, ErroresEscenario; tools/i18n_resto.py)
+msgid "tu decisión sobre %s"
+msgstr "your decision on %s"
+
+msgid "%s lleva %s y va en la fase %d de 5. Acelérala con un movimiento interno («Acelerar»)."
+msgstr "%s has %s and is at stage %d of 5. Speed it up with an internal move (“Speed up”)."
+
+msgid "1 retraso"
+msgstr "1 delay"
+
+msgid "%d retrasos"
+msgstr "%d delays"
+
+msgid "%s sigue en %s por %d días más. Si lo necesitas antes, súbele la urgencia en la pestaña «Congreso»."
+msgstr "%s stays in %s for %d more days. If you need it sooner, raise its urgency in the “Congress” tab."
+
+msgid "Te quedan %d nombramientos directos de jefes de servicio y %d semanas para usarlos. Hazlo en «Gabinete» › «Nombramientos»."
+msgstr "You have %d direct appointments of agency heads left and %d weeks to use them. Do it in “Cabinet” › “Appointments”."
+
+msgid "obra prometida a una bancada"
+msgstr "project promised to a caucus"
+
+msgid "promesa rota a una bancada"
+msgstr "broken promise to a caucus"
+
+msgid "su región"
+msgstr "their region"
+
+msgid "tu decisión de campaña"
+msgstr "your campaign decision"
+
+msgid "silencio del gobierno en un caso"
+msgstr "the government's silence on a case"
+
+msgid "un caso de corrupción en la prensa"
+msgstr "a corruption case in the press"
+
+msgid "resultado de la investigación de un caso"
+msgstr "outcome of a case investigation"
+
+msgid "pruebas nuevas en un caso de corrupción"
+msgstr "new evidence in a corruption case"
+
+msgid "un caso archivado"
+msgstr "a case closed"
+
+msgid "un caso archivado tras la salida del ministro"
+msgstr "a case closed after the minister left"
+
+msgid "tu decisión en un caso de corrupción"
+msgstr "your decision on a corruption case"
+
+msgid "tu decisión en el choque de %s y %s"
+msgstr "your decision in the clash between %s and %s"
+
+msgid "En cola: %s (%d en espera)."
+msgstr "Queued: %s (%d waiting)."
+
+msgid "%s: se descartó «%s», esperó más de %d semanas sin poder hacerse."
+msgstr "%s: “%s” was dropped after waiting more than %d weeks without getting done."
+
+msgid "aporte de capital"
+msgstr "capital injection"
+
+msgid "modernización"
+msgstr "modernization"
+
+msgid "expansión"
+msgstr "expansion"
+
+msgid "tarifa al alza"
+msgstr "fare increase"
+
+msgid "tarifa a la baja"
+msgstr "fare cut"
+
+msgid "más dotación"
+msgstr "more staff"
+
+msgid "menos dotación"
+msgstr "fewer staff"
+
+msgid "retiro de utilidades al %s %%"
+msgstr "profit withdrawal at %s %%"
+
+msgid "nuevo gerente"
+msgstr "new manager"
+
+msgid "Decisión quitada de la cola."
+msgstr "Decision removed from the queue."
+
+msgid "cambio de gabinete"
+msgstr "cabinet reshuffle"
+
+msgid "afinidad de los ministros nuevos"
+msgstr "affinity of the new ministers"
+
+msgid "%s se pasa a la oposición"
+msgstr "%s defects to the opposition"
+
+msgid "luna de miel de los ministros nuevos"
+msgstr "the new ministers' honeymoon"
+
+msgid "ex ministros que critican al gobierno"
+msgstr "former ministers criticizing the government"
+
+msgid "crisis de gabinete"
+msgstr "cabinet crisis"
+
+msgid "crisis de gabinete sin respuesta"
+msgstr "cabinet crisis left unanswered"
+
+msgid "el debate al que no fue"
+msgstr "the debate you skipped"
+
+msgid "el debate sobre «%s»"
+msgstr "the debate on “%s”"
+
+msgid "el debate televisado"
+msgstr "the televised debate"
+
+msgid "el cambio de delegación presidencial"
+msgstr "the change of presidential delegate"
+
+msgid "Fin de partida"
+msgstr "Game over"
+
+msgid "el marco fiscal"
+msgstr "the fiscal framework"
+
+msgid "%s: gana un gobierno %s a Chile"
+msgstr "%s: a government %s to Chile wins"
+
+msgid "Tras %s, la relación con %s %s %d puntos. %s"
+msgstr "After %s, the relationship with %s %s %d points. %s"
+
+msgid "Ley aprobada: nace %s con modelo «%s»."
+msgstr "Law passed: %s is born under the “%s” model."
+
+msgid "Privatización %s: entra la venta a la caja y se pierde su flujo."
+msgstr "Privatization (%s): the sale goes into the treasury and its income stream is lost."
+
+msgid "Empresa cerrada: se pagan las indemnizaciones y deja de sumar o restar a la caja."
+msgstr "Company closed: severance is paid and it no longer adds to or drains the treasury."
+
+msgid "Nuevo modelo de gestión: %s."
+msgstr "New management model: %s."
+
+msgid "%s ya existía: la ley la capitaliza."
+msgstr "%s already existed: the law recapitalizes it."
+
+msgid "Nace %s por ley."
+msgstr "%s is created by law."
+
+msgid "empresa creada en la partida"
+msgstr "company created during the game"
+
+msgid "Alcaldía de %s"
+msgstr "Mayor's office of %s"
+
+msgid "Coalición Reformista"
+msgstr "Reformist Coalition"
+
+msgid "el presupuesto extra"
+msgstr "the extra budget"
+
+msgid "con buen ánimo"
+msgstr "in good spirits"
+
+msgid "con molestia"
+msgstr "annoyed"
+
+msgid "con preocupación"
+msgstr "worried"
+
+msgid "ambición"
+msgstr "ambition"
+
+msgid "técnica"
+msgstr "expertise"
+
+msgid "polémica"
+msgstr "controversy"
+
+msgid "conciliación"
+msgstr "conciliation"
+
+msgid "Lealtad %d · Ambición %d · Competencia %d · Rasgo: %s · %s"
+msgstr "Loyalty %d · Ambition %d · Competence %d · Trait: %s · %s"
+
+msgid "acuerdo con %s"
+msgstr "agreement with %s"
+
+msgid "urgencia legislativa"
+msgstr "legislative urgency"
+
+msgid "el Congreso rechazó un proyecto"
+msgstr "Congress rejected a bill"
+
+msgid "Primer trámite"
+msgstr "First reading"
+
+msgid "Segundo trámite"
+msgstr "Second reading"
+
+msgid "Comisión mixta"
+msgstr "Joint committee"
+
+msgid "Promulgación"
+msgstr "Enactment"
+
+msgid "Las facultades presidenciales son del gobierno."
+msgstr "Presidential powers belong to the government."
+
+msgid "Gana la elección para tener acceso a la reserva."
+msgstr "Win the election to get access to the reserve."
+
+msgid "Una reforma vigente renunció a esta facultad."
+msgstr "A reform in force gave up this power."
+
+msgid "Usa otra facultad de la reserva."
+msgstr "Use another power from the reserve."
+
+msgid "Esa facultad ya se usó en este mandato."
+msgstr "That power was already used this term."
+
+msgid "Elige otra de la reserva."
+msgstr "Choose another from the reserve."
+
+msgid "En el año %d se habilita el resto de la reserva."
+msgstr "The rest of the reserve unlocks in year %d."
+
+msgid "Se usaron todas las facultades del mandato."
+msgstr "All of this term's powers have been used."
+
+msgid "No te quedan facultades disponibles por ahora."
+msgstr "You have no powers left for now."
+
+msgid "Usaste una facultad hace poco: el país necesita respirar."
+msgstr "You used a power recently: the country needs a breather."
+
+msgid "Podrás usar otra en %d semanas."
+msgstr "You can use another in %d weeks."
+
+msgid "Podrás usar otra en una semana."
+msgstr "You can use another in one week."
+
+msgid "Tus proyectos en trámite ya van con discusión inmediata, se votan esta semana o no admiten esta facultad."
+msgstr "Your bills in Congress are already under immediate discussion, get voted on this week, or don't allow this power."
+
+msgid "Presenta otro proyecto por la agenda legislativa o espera a que se resuelvan estos."
+msgstr "Put forward another bill through the legislative agenda or wait for these to be settled."
+
+msgid "Ese proyecto no sirve para esta facultad."
+msgstr "That bill doesn't work with this power."
+
+msgid "Elige uno de los proyectos válidos o deja que se escoja solo."
+msgstr "Choose one of the valid bills or let one be picked for you."
+
+msgid "Te faltan %d puntos de capital político."
+msgstr "You're %d points of political capital short."
+
+msgid "Recupera capital (cumple promesas, negocia) hasta tener al menos %d."
+msgstr "Win back capital (keep promises, negotiate) until you have at least %d."
+
+msgid "Te faltan %d puntos de capital: no alcanza para la versión completa."
+msgstr "You're %d points of capital short: not enough for the full version."
+
+msgid "Puedes usar una versión reducida al %d %% de sus efectos."
+msgstr "You can use a reduced version at %d %% of its effects."
+
+msgid "Esa facultad no existe."
+msgstr "That power doesn't exist."
+
+msgid "Elige una de la reserva."
+msgstr "Choose one from the reserve."
+
+msgid "facultad: %s"
+msgstr "power: %s"
+
+msgid "promesa «%s»"
+msgstr "promise “%s”"
+
+msgid "carta «%s»"
+msgstr "card “%s”"
+
+msgid "ánimo de los partidos de tu coalición"
+msgstr "mood of the parties in your coalition"
+
+msgid "%s exige sus cargos"
+msgstr "%s demands its posts"
+
+msgid "un aliado rompió la coalición"
+msgstr "an ally broke with the coalition"
+
+msgid "Retiro de utilidades fijado en %s %%."
+msgstr "Profit withdrawal set at %s %%."
+
+msgid "Aporte de capital hecho: la empresa rinde más."
+msgstr "Capital injection done: the company performs better."
+
+msgid "Modernización en marcha: lista en %d semanas."
+msgstr "Modernization under way: ready in %d weeks."
+
+msgid "Expansión inaugurada: más cobertura y algo de aprobación."
+msgstr "Expansion opened: more coverage and some approval."
+
+msgid "Tarifa al alza: mejor resultado, menos aprobación."
+msgstr "Fares up: better results, less approval."
+
+msgid "Tarifa a la baja: más aprobación, menos resultado."
+msgstr "Fares down: more approval, weaker results."
+
+msgid "Dotación %s."
+msgstr "Staff %s."
+
+msgid "Dotación %s. Los sindicatos van a huelga."
+msgstr "Staff %s. The unions go on strike."
+
+msgid " Los sindicatos van a huelga."
+msgstr " The unions go on strike."
+
+msgid "Nuevo gerente general: %s."
+msgstr "New general manager: %s."
+
+msgid "%s Con tu bancada y tus aliados, tu postura prospera con un %d %% de probabilidad."
+msgstr "%s With your caucus and your allies, your position wins with a %d %% chance."
+
+msgid "%s Cuenta regresiva: %d semanas para resolverla antes de que escale. Si la resuelves esta semana, rinde más."
+msgstr "%s Countdown: %d weeks to settle it before it escalates. Settle it this week and it pays off more."
+
+msgid "%s Ventana de oportunidad: %d semanas."
+msgstr "%s Window of opportunity: %d weeks."
+
+msgid "el Senado acogió una acusación constitucional"
+msgstr "the Senate upheld a constitutional impeachment"
+
+msgid "tu decisión en «%s»"
+msgstr "your decision on “%s”"
+
+msgid "estilo de tu gabinete"
+msgstr "your cabinet's style"
+
+msgid "afinidad del gabinete con tu ideología"
+msgstr "cabinet's affinity with your ideology"
+
+msgid "metas de legado sin cumplir"
+msgstr "unmet legacy goals"
+
+msgid "El presupuesto extra a ministerios solo existe en el gobierno."
+msgstr "Extra budget for ministries only exists in government."
+
+msgid "Gana la elección para disponer del presupuesto."
+msgstr "Win the election to control the budget."
+
+msgid "Ese nivel de presupuesto no existe."
+msgstr "That budget level doesn't exist."
+
+msgid "Elige pequeño, medio o grande."
+msgstr "Choose small, medium or large."
+
+msgid "Ese ministerio no tiene ministro."
+msgstr "That ministry has no minister."
+
+msgid "Nombra a un ministro en el gabinete primero."
+msgstr "Appoint a minister in the cabinet first."
+
+msgid "Ese ministerio ya tiene presupuesto extra en curso."
+msgstr "That ministry already has extra budget running."
+
+msgid "Espera a que termine la temporada."
+msgstr "Wait for the season to end."
+
+msgid "Ese ministerio acaba de ejecutar un extra y debe rendir cuentas."
+msgstr "That ministry just spent a top-up and has to account for it."
+
+msgid "Podrás darle otro en %d semanas."
+msgstr "You can give it another in %d weeks."
+
+msgid "Podrás darle otro en una semana."
+msgstr "You can give it another in one week."
+
+msgid "Ya hay %d ministerios con presupuesto extra: más sería descontrol."
+msgstr "%d ministries already have extra budget: any more would be chaos."
+
+msgid "Espera a que termine la temporada de alguno."
+msgstr "Wait for one of their seasons to end."
+
+msgid "Ese ministerio no tiene proyectos tuyos en marcha: el dinero no tendría en qué usarse."
+msgstr "That ministry has none of your projects under way: the money would have nothing to go to."
+
+msgid "Lanza una obra, una ley o una promesa de su sector y vuelve."
+msgstr "Launch a project, a law or a promise in its sector and come back."
+
+msgid "Solo puedes priorizar hasta %d proyectos de ese sector."
+msgstr "You can only prioritize up to %d projects in that sector."
+
+msgid "Elige entre los proyectos del sector que aparecen en la ficha."
+msgstr "Choose among the sector's projects shown on the sheet."
+
+msgid "La regla fiscal limita los extras a %d puntos de fiscal por año y ya llevas %d."
+msgstr "The fiscal rule caps top-ups at %d treasury points a year and you've used %d."
+
+msgid "Con un nivel «%s» sí alcanza."
+msgstr "A “%s” level does fit."
+
+msgid "Espera al próximo año de gobierno."
+msgstr "Wait for your next year in government."
+
+msgid "Las arcas no resisten: el fiscal quedaría bajo %d."
+msgstr "The coffers can't take it: the treasury would fall below %d."
+
+msgid "Recupera el fiscal antes de gastar más."
+msgstr "Rebuild the treasury before spending more."
+
+msgid "Te faltan %d puntos de capital político para negociar el extra."
+msgstr "You're %d points of political capital short to negotiate the top-up."
+
+msgid "Recupera capital o elige un nivel menor."
+msgstr "Win back capital or choose a lower level."
+
+msgid "presupuesto extra a un ministerio"
+msgstr "extra budget for a ministry"
+
+msgid "negociar el presupuesto extra"
+msgstr "negotiating the extra budget"
+
+msgid "Ese ministerio no tiene presupuesto extra en curso."
+msgstr "That ministry has no extra budget running."
+
+msgid "Asígnale uno primero."
+msgstr "Assign it one first."
+
+msgid "presupuesto extra bien dirigido"
+msgstr "well-targeted extra budget"
+
+msgid "proyecto con rentabilidad social negativa"
+msgstr "project with negative social return"
+
+msgid "Aprobación nacional"
+msgstr "National approval"
+
+msgid "Movimientos internos"
+msgstr "Internal moves"
+
+msgid "Satisfacción %s"
+msgstr "Satisfaction %s"
+
+msgid "Capacidad %s"
+msgstr "Capacity %s"
+
+msgid "recuperación fiscal de la semana"
+msgstr "the week's fiscal recovery"
+
+msgid "obras en curso y equipos que corrigen errores"
+msgstr "projects under way and teams fixing mistakes"
+
+msgid "capital político que se recupera"
+msgstr "political capital recovering"
+
+msgid "desgaste semanal del gobierno"
+msgstr "weekly wear and tear of governing"
+
+msgid "movilización de %s"
+msgstr "mobilization by %s"
+
+msgid "tu respuesta a la movilización de %s"
+msgstr "your response to the mobilization by %s"
+
+msgid "la oposición: %s"
+msgstr "the opposition: %s"
+
+msgid "la oposición: sin respuesta tuya"
+msgstr "the opposition: no answer from you"
+
+msgid "Sin respuesta"
+msgstr "No answer"
+
+msgid "Estructura del partido"
+msgstr "Party structure"
+
+msgid "Aporte estatal por voto"
+msgstr "State funding per vote"
+
+msgid "Pretensión de %s"
+msgstr "%s's ambitions"
+
+msgid "Jefatura de campaña del partido"
+msgstr "Party campaign leadership"
+
+msgid "Escándalo en el partido: %s"
+msgstr "Party scandal: %s"
+
+msgid "su punto de prensa"
+msgstr "their press briefing"
+
+msgid "Ley N° %s (ficticio)"
+msgstr "Law No. %s (fictional)"
+
+msgid "Puedes volver a presentarla en %d %s"
+msgstr "You can resubmit it in %d %s"
+
+msgid "rechazado en general en la cámara de origen (Art. 68: un año de espera)"
+msgstr "rejected in general in the chamber of origin (Art. 68: one-year wait)"
+
+msgid "rechazado en la cámara revisora"
+msgstr "rejected in the reviewing chamber"
+
+msgid "rechazado tras la comisión mixta"
+msgstr "rejected after the joint committee"
+
+msgid "lo derribó el Tribunal Constitucional"
+msgstr "struck down by the Constitutional Court"
+
+msgid "lo rechazó la ciudadanía en un plebiscito"
+msgstr "rejected by voters in a referendum"
+
+msgid "rechazado en el Congreso"
+msgstr "rejected in Congress"
+
+msgid "cubre un área sin ministro"
+msgstr "covers an area with no minister"
+
+msgid "mejor puntaje"
+msgstr "best score"
+
+msgid "gabinete de máxima eficacia"
+msgstr "maximum-effectiveness cabinet"
+
+msgid "devolución del gabinete de máxima eficacia"
+msgstr "undoing the maximum-effectiveness cabinet"
+
+msgid "tu decisión en la sala de crisis (%s)"
+msgstr "your decision in the crisis room (%s)"
+
+msgid "la relación con tus gobernadores"
+msgstr "your relationship with your governors"
+
+msgid "tu respuesta a %s"
+msgstr "your response to %s"
+
+msgid "aumentada"
+msgstr "increased"
+
+msgid "recortada"
+msgstr "cut"
+
+msgid "parcial"
+msgstr "partial"
+
+msgid "total"
+msgstr "full"
+
+msgid "distante"
+msgstr "unfriendly"
+
+msgid "leal"
+msgstr "loyal"
+
+msgid "filtraciones"
+msgstr "leaks"
+
+msgid "«medidor» debe ser un objeto."
+msgstr "«medidor» must be an object."
+
+msgid "«medidor»: campo desconocido «%s»."
+msgstr "«medidor»: unknown field «%s»."
+
+msgid "«medidor»: falta el id."
+msgstr "«medidor»: the id is missing."
+
+msgid "«medidor.%s» %s."
+msgstr "«medidor.%s» %s."
+
+msgid "«medidor.inicial» va de 0 a %d."
+msgstr "«medidor.inicial» goes from 0 to %d."
+
+msgid "«medidor.semanal» va de -%s a %s."
+msgstr "«medidor.semanal» goes from -%s to %s."
+
+msgid "«medidor.rebote» va de 0 a %d."
+msgstr "«medidor.rebote» goes from 0 to %d."
+
+msgid "«medidor»: «desde» y «hasta» son semanas del mandato, de 1 a %d."
+msgstr "«medidor»: «desde» and «hasta» are weeks of the term, from 1 to %d."
+
+msgid "«medidor.sigue» lleva {ind, peso}: un indicador del juego y un peso de -%s a %s."
+msgstr "«medidor.sigue» takes {ind, peso}: a game indicator and a weight from -%s to %s."
+
+msgid "«medidor.tramos» es una lista de hasta %d tramos."
+msgstr "«medidor.tramos» is a list of up to %d bands."
+
+msgid "«medidor.votacion» lleva {semana, umbral, si, no}: una semana del mandato y un umbral de 0 a %d."
+msgstr "«medidor.votacion» takes {semana, umbral, si, no}: a week of the term and a threshold from 0 to %d."
+
+msgid "«medidor.lectura» lleva {cada, titulo, descripcion, normal}: «cada» va de 1 a %d semanas."
+msgstr "«medidor.lectura» takes {cada, titulo, descripcion, normal}: «cada» goes from 1 to %d weeks."
+
+msgid "«medidor.lectura.%s» %s."
+msgstr "«medidor.lectura.%s» %s."
+
+msgid "«medidor.decisiones» es una lista de eventos del escenario con opciones."
+msgstr "«medidor.decisiones» is a list of scenario events with options."
+
+msgid "«medidor.decisiones»: «%s» debe ser un evento del escenario con opciones, sin repetir, con un delta de -%s a %s por opción."
+msgstr "«medidor.decisiones»: «%s» must be a scenario event with options, not repeated, with a delta from -%s to %s per option."
+
+msgid "«medidor.carteras» es una lista de ministerios del juego."
+msgstr "«medidor.carteras» is a list of game ministries."
+
+msgid "%s: «desde» y «hasta» van de 0 a %d, con «desde» menor."
+msgstr "%s: «desde» and «hasta» go from 0 to %d, with «desde» lower."
+
+msgid "%s: «texto» %s."
+msgstr "%s: «texto» %s."
+
+msgid "%s: «censura» debe ser verdadero o falso."
+msgstr "%s: «censura» must be true or false."
+
+msgid "%s: «economia» es un objeto {indicador económico: empuje semanal}."
+msgstr "%s: «economia» is an object {economic indicator: weekly push}."
+
+msgid "%s lleva «titulo» y «descripcion»%s."
+msgstr "%s takes «titulo» and «descripcion»%s."
+
+msgid "%s lleva «titulo» y «descripcion»."
+msgstr "%s takes «titulo» and «descripcion»."
+
+msgid "%s: los efectos van como {ind, delta} con un indicador del juego y un delta de -%s a %s."
+msgstr "%s: effects go as {ind, delta} with a game indicator and a delta from -%s to %s."
+
+msgid "«legitimidad»: campo desconocido «%s»."
+msgstr "«legitimidad»: unknown field «%s»."
+
+msgid "«legitimidad.rotulo» debe ser uno de: %s."
+msgstr "«legitimidad.rotulo» must be one of: %s."
+
+msgid "«legitimidad.deriva_semanal» va de 0 a %s."
+msgstr "«legitimidad.deriva_semanal» goes from 0 to %s."
+
+msgid "«legitimidad.%s» %s."
+msgstr "«legitimidad.%s» %s."
+
+msgid "«legitimidad.presiones» debe ser una lista."
+msgstr "«legitimidad.presiones» must be a list."
+
+msgid "«legitimidad.presiones» admite hasta %d."
+msgstr "«legitimidad.presiones» allows up to %d."
+
+msgid "%s: falta el id."
+msgstr "%s: the id is missing."
+
+msgid "%s: «desde» y «hasta» son semanas del mandato, de 1 a %d, y «desde» no pasa de «hasta»."
+msgstr "%s: «desde» and «hasta» are weeks of the term, from 1 to %d, and «desde» is not past «hasta»."
+
+msgid "%s: «semanal» va de 0 a %s."
+msgstr "%s: «semanal» goes from 0 to %s."
+
+msgid "Evento «%s»: un evento «cadena» no lleva «dia_objetivo» (llega por una opción)."
+msgstr "Event «%s»: a «cadena» event has no «dia_objetivo» (it arrives through an option)."
+
+msgid "Evento «%s»: «cadena» lleva {evento, semanas} con un evento «cadena» del escenario y de 1 a %d semanas."
+msgstr "Event «%s»: «cadena» takes {evento, semanas} with a «cadena» event of the scenario and from 1 to %d weeks."
+
+msgid "Evento «%s»: ninguna opción lo pide con «cadena», así que nunca llegaría."
+msgstr "Event «%s»: no option calls it with «cadena», so it would never arrive."
+
+msgid "«cascara.ministerios» n.º %d"
+msgstr "«cascara.ministerios» no. %d"
+
+msgid "«finales» n.º %d"
+msgstr "«finales» no. %d"
+
+msgid "«legitimidad.presiones» n.º %d"
+msgstr "«legitimidad.presiones» no. %d"
+
+msgid "«medidor.tramos» n.º %d"
+msgstr "«medidor.tramos» no. %d"
+
+msgid "«medidor.votacion.%s»"
+msgstr "«medidor.votacion.%s»"
+
+msgid "%s (aviso)"
+msgstr "%s (notice)"
+
+msgid " y, si quiere, «efectos»"
+msgstr " and, optionally, «efectos»"
+
+msgid " (aviso)"
+msgstr " (notice)"
+
+msgid "la renuncia de %s"
+msgstr "%s's resignation"
+
+msgid "el escándalo de %s"
+msgstr "%s's scandal"
+
+msgid "la filtración de %s"
+msgstr "the leak by %s"
+
+msgid "la reconciliación de %s"
+msgstr "the reconciliation with %s"
+
+msgid "el ascenso de %s"
+msgstr "%s's rise"
+
+# comunas del recorrido de un trazado (nombres propios) y el botón de estaciones de la red
+msgid "Cerrillos"
+msgstr "Cerrillos"
+
+msgid "Cerro Navia"
+msgstr "Cerro Navia"
+
+msgid "Conchalí"
+msgstr "Conchalí"
+
+msgid "El Bosque"
+msgstr "El Bosque"
+
+msgid "Estación Central"
+msgstr "Estación Central"
+
+msgid "Independencia"
+msgstr "Independencia"
+
+msgid "La Cisterna"
+msgstr "La Cisterna"
+
+msgid "La Florida"
+msgstr "La Florida"
+
+msgid "La Granja"
+msgstr "La Granja"
+
+msgid "La Reina"
+msgstr "La Reina"
+
+msgid "Las Condes"
+msgstr "Las Condes"
+
+msgid "Lo Espejo"
+msgstr "Lo Espejo"
+
+msgid "Lo Prado"
+msgstr "Lo Prado"
+
+msgid "Macul"
+msgstr "Macul"
+
+msgid "Maipú"
+msgstr "Maipú"
+
+msgid "Pedro Aguirre Cerda"
+msgstr "Pedro Aguirre Cerda"
+
+msgid "Peñalolén"
+msgstr "Peñalolén"
+
+msgid "Providencia"
+msgstr "Providencia"
+
+msgid "Pudahuel"
+msgstr "Pudahuel"
+
+msgid "Quinta Normal"
+msgstr "Quinta Normal"
+
+msgid "Recoleta"
+msgstr "Recoleta"
+
+msgid "Renca"
+msgstr "Renca"
+
+msgid "San Joaquín"
+msgstr "San Joaquín"
+
+msgid "San Miguel"
+msgstr "San Miguel"
+
+msgid "San Ramón"
+msgstr "San Ramón"
+
+msgid "Vitacura"
+msgstr "Vitacura"
+
+msgid "Ñuñoa"
+msgstr "Ñuñoa"
+
 # R2-interfaz (23-dic-2026)
 msgid "Se guardan %s para la próxima semana."
 msgstr "Saved for next week: %s."
@@ -17386,6 +18244,21 @@ msgstr "Scenario parties. Tap one to see what it offers and what it asks."
 
 msgid "Partidos ficticios, con cifras ilustrativas. Toca uno para ver qué ofrece y qué pide."
 msgstr "Fictional parties, with illustrative figures. Tap one to see what it offers and what it asks."
+
+msgid "Mapa de Chile: quién gana en cada región"
+msgstr "Map of Chile: who wins in each region"
+
+msgid "Mapa del Chile que dejaste"
+msgstr "Map of the Chile you left"
+
+msgid "Votación: %d acusan, %d se abstiene y %d están con el gobierno, de %d"
+msgstr "Vote: %d for impeachment, %d abstaining and %d with the government, out of %d"
+
+msgid "Votación: %d acusan, %d se abstienen y %d están con el gobierno, de %d"
+msgstr "Vote: %d for impeachment, %d abstaining and %d with the government, out of %d"
+
+msgid "Votación: %d a favor, %d abstención y %d en contra, de %d"
+msgstr "Vote: %d in favor, %d abstention and %d against, out of %d"
 
 msgid "Votación: %d a favor, %d abstenciones y %d en contra, de %d"
 msgstr "Vote: %d in favor, %d abstentions and %d against, out of %d"
@@ -19026,6 +19899,9 @@ msgstr "opened"
 
 msgid "obras inauguradas"
 msgstr "works opened"
+
+msgid "Encargos de su ministro, Ley de Presupuestos y Hoja de ruta: %s de nivel."
+msgstr "Level from its minister's errands, the Budget Law and the Roadmap: %s."
 
 msgid "Lo que dejó"
 msgstr "What it left"
@@ -21383,6 +22259,9 @@ msgstr "Otherwise the team takes the slowest way out (%s stopped), with no cost 
 msgid "Las obras bajo tierra encuentran historia; las que van por la calle o en altura, vecinos."
 msgstr "Digging underground, you run into history; building at street level or up high, you run into neighbors."
 
+msgid "Detenida por la Corte Suprema: %s"
+msgstr "Halted by the Supreme Court: %s"
+
 msgid "Detenida por un imprevisto: %s"
 msgstr "Stopped by a setback: %s"
 
@@ -21550,6 +22429,9 @@ msgstr "%s will open on %s."
 
 msgid "%s · abre el %s"
 msgstr "%s · opens on %s"
+
+msgid "La cartera de proyectos de SECTRA es la de hoy: en un gobierno de época no se ofrece."
+msgstr "The SECTRA project portfolio is today's: it is not offered in a historical government."
 
 #: game/frases_sim.gd:15
 msgid "Gana el Sí: %s"
@@ -23710,6 +24592,45 @@ msgstr "You stood firm again: they suspended the agreement and hardly anyone app
 msgid "Puedes retirar a Chile de este acuerdo. Lo sienten las regiones que ganan con él."
 msgstr "You can take Chile out of this agreement. The regions that gain from it will feel it."
 
+msgid "%s · lealtad %s"
+msgstr "%s · loyalty %s"
+
+msgid "Si sube: %s"
+msgstr "If raised: %s"
+
+msgid "Si baja: %s"
+msgstr "If lowered: %s"
+
+msgid "Lealtad %s"
+msgstr "Loyalty %s"
+
+msgid "Su lealtad ya no cambia más"
+msgstr "Their loyalty can't change any further"
+
+msgid "%s lo agradece (%s)."
+msgstr "%s appreciates it (%s)."
+
+msgid "%s no quedó conforme (%s)."
+msgstr "%s wasn't happy about it (%s)."
+
+msgid "Casi todos los movimientos los hace un ministro: lo que le das sube su lealtad y lo que le exiges la baja. Un ministro leal usa más presupuesto en tus prioridades y falla menos en tus encargos."
+msgstr "Almost every move is carried out by a minister: what you give them raises their loyalty and what you demand lowers it. A loyal minister spends more of the budget on your priorities and fails less at your assignments."
+
+msgid "Se revisa la cartera que peor ejecuta, y a nadie le gusta que lo revisen."
+msgstr "The worst-performing ministry gets reviewed, and nobody likes being reviewed."
+
+msgid "+%s días por semana"
+msgstr "+%s days per week"
+
+msgid "Con el presupuesto extra de Ciencia gana %s días por semana."
+msgstr "With the Science ministry's extra budget it gains %s days per week."
+
+msgid "Investigación: %s"
+msgstr "Research: %s"
+
+msgid "¿Más rápido? Dale presupuesto extra a Ciencia, en Hacienda: puede avanzar hasta un %d %% más por semana."
+msgstr "Faster? Give Science extra budget, in Finance: it can advance up to %d %% more per week."
+
 msgid "%d de 3 estrellas"
 msgstr "%d of 3 stars"
 
@@ -23881,14 +24802,101 @@ msgstr "Cost of the games to the treasury: about %s points in total. Your term p
 msgid "Si después no hay quién los use, pueden quedar como elefante blanco."
 msgstr "If nobody uses them afterwards, they can end up as white elephants."
 
+msgid "neutra"
+msgstr "neutral"
+
+msgid "%s de %d"
+msgstr "%s of %d"
+
+msgid "La caja está casi vacía: si al empezar la semana no alcanza para su costo, queda en pausa."
+msgstr "The treasury is almost empty: if it can't cover its cost when the week starts, it goes on hold."
+
+msgid "Días por semana que gana una investigación con prioridad: %s (máximo %s)."
+msgstr "Days a week gained by a prioritized research program: %s (maximum %s)."
+
 msgid "La relación está tan mal que esto todavía no la mueve."
 msgstr "Relations are so bad that this doesn't move them yet."
 
-msgid "También pone en tensión: %s."
-msgstr "It also strains: %s."
+msgid "También pone en tensión estos acuerdos: %s."
+msgstr "It also strains these agreements: %s."
+
+msgid " a %d"
+msgstr " to %d"
+
+msgid "Acabas de dejarlo: espera unas semanas antes de pedir que vuelva."
+msgstr "You just left it: wait a few weeks before asking for it back."
+
+msgid "Toca un país para ver la relación. Alfiler: gestión; «!» o dorado: tensión; punteado: exportaciones, rojo si se suspenden."
+msgstr "Tap a country to see the relationship. Pin: dealings; «!» or gold: tension; dotted: exports, red if suspended."
+
+msgid "Votaciones en una sola página"
+msgstr "Votes on a single page"
+
+msgid "Ver las dos cámaras juntas"
+msgstr "See both chambers together"
+
+msgid "Ver las cámaras de a una"
+msgstr "See the chambers one at a time"
+
+msgid "Anillo dorado: los asientos del oficialismo"
+msgstr "Gold ring: the government's seats"
+
+msgid "Requiere %d"
+msgstr "Needs %d"
+
+msgid " · sobran %d"
+msgstr " · %d to spare"
+
+msgid "%d a favor, %d en contra"
+msgstr "%d in favor, %d against"
+
+msgid ", una abstención"
+msgstr ", 1 abstention"
+
+msgid ", %d abstenciones"
+msgstr ", %d abstentions"
+
+msgid "Votación en curso"
+msgstr "Vote in progress"
+
+msgid "El proyecto no llegó %s"
+msgstr "The bill never went %s"
+
+msgid "Toca aquí para ir a otra parte de Chile"
+msgstr "Tap here to go to another part of Chile"
+
+msgid "Chile completo: toca para ir a otra parte del mapa"
+msgstr "All of Chile: tap to go to another part of the map"
+
+msgid "EE. UU."
+msgstr "U.S."
+
+msgid "Relación sin cambio."
+msgstr "Relations unchanged."
+
+msgid "Relación igual"
+msgstr "Same relations"
+
+msgid "premio para tu retrato: %s"
+msgstr "portrait award: %s"
+
+msgid "Historia real. "
+msgstr "Real history. "
 
 msgid "También vuelve a la normalidad: %s."
 msgstr "Also back to normal: %s."
+
+msgid "Indultos que quedaron a medias"
+msgstr "Pardons left unfinished"
+
+msgid "«%s». Tu gobierno terminó antes de saber cómo siguió. Semanas después:"
+msgstr "«%s». Your government ended before you learned how it turned out. Weeks later:"
+
+msgid "«%s». El caso iba a volver a tu escritorio; quedó en Justicia, sin tu respuesta."
+msgstr "«%s». The case was due to come back to your desk; it stayed at the Ministry of Justice, without your answer."
+
+msgid "«%s». La carpeta seguía en tu escritorio, sin respuesta."
+msgstr "«%s». The file was still on your desk, unanswered."
 
 msgctxt "firma"
 msgid "Presidencia de la República"
@@ -23918,3 +24926,81 @@ msgstr "%s: +%s approval, only at the start."
 
 msgid "Partiste con el recuerdo del gobierno de %s: +%s de aprobación."
 msgstr "You started with the memory of %s's government: +%s approval."
+
+msgid "Marco dorado"
+msgstr "Golden frame"
+
+msgid "Un marco de oro para tu retrato."
+msgstr "A golden frame for your portrait."
+
+msgid "Banda con borde celeste"
+msgstr "Sash with sky-blue trim"
+
+msgid "Tu banda presidencial lleva un ribete celeste."
+msgstr "Your presidential sash gets sky-blue trim."
+
+msgid "Fondo estrellado"
+msgstr "Starry background"
+
+msgid "Tu retrato queda sobre una noche con estrellas."
+msgstr "Your portrait sits against a starry night."
+
+msgid "Premios para tu retrato: %d de %d"
+msgstr "Portrait rewards: %d of %d"
+
+msgid "%d de %d logros"
+msgstr "%d of %d achievements"
+
+#: game/componentes/fecha_historica.gd
+msgid "hacia %s"
+msgstr "around %s"
+
+#: game/componentes/base_presupuesto.gd
+msgid "la ley 2026"
+msgstr "the 2026 law"
+
+#: game/componentes/base_presupuesto.gd
+msgid "la ley de presupuestos del año"
+msgstr "that year's budget law"
+
+#: game/componentes/base_presupuesto.gd
+msgid "el presupuesto que aprueba el Congreso"
+msgstr "the budget approved by Congress"
+
+#: game/componentes/base_presupuesto.gd
+msgid "las cuentas de la Real Hacienda"
+msgstr "the Royal Treasury accounts"
+
+#: game/componentes/base_presupuesto.gd
+msgid "las cuentas del gobierno"
+msgstr "the government accounts"
+
+#: game/componentes/base_presupuesto.gd
+msgid "A mano, desde %s"
+msgstr "By hand, starting from %s"
+
+#: game/componentes/base_presupuesto.gd
+msgid "%s: sin cambios frente a %s."
+msgstr "%s: no change from %s."
+
+#: game/componentes/base_presupuesto.gd
+msgid "Con poco apoyo el Congreso recortaría, pero no subiste ninguna partida sobre %s."
+msgstr "With little support Congress would cut, but you didn't raise any item above %s."
+
+#: game/componentes/base_presupuesto.gd
+msgid "Bases: un reparto ilustrativo del juego, no las cifras de la época. Montos en US$ y efectos: %s."
+msgstr "Basis: an illustrative split made for the game, not the figures of the time. Amounts in US$ and effects: %s."
+
+msgid "Jugar el gobierno siguiente (desde %s)"
+msgstr "Play the next government (from %s)"
+
+#: game/componentes/aviso_poderes.gd:43
+msgid "Tu poder «%s» está listo. Toca para usarlo."
+msgstr "Your power “%s” is ready. Tap to use it."
+
+#: game/componentes/aviso_poderes.gd:44
+msgid "Tienes %d poderes listos. Toca para verlos."
+msgstr "You have %d powers ready. Tap to see them."
+
+msgid "«congreso.institucionales» lleva «senadores» (menos que el Senado) y «partidos» (ids distintos)."
+msgstr "«congreso.institucionales» needs «senadores» (fewer than the Senate) and «partidos» (distinct ids)."

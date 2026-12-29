@@ -127,7 +127,7 @@ func ejecutar_amanecer() -> void:  # Paso 1: regenera movimientos y aplica la di
 		mod.previa.amanecer()  # etapa previa (§R12-aprobacion): la aprobación también se mueve (reversión a la base y clima de la precampaña)
 		movimientos.fijar_movimientos()
 		return
-	var d: Dictionary = catalogo_leyes["dinamica"]
+	EscenarioFinales.decidir(self); var d: Dictionary = catalogo_leyes["dinamica"]  # decidir: finales «al_amanecer» (plebiscito de 1988), antes de los eventos de su semana (R1 · E5)
 	var ancla := float(d["ancla_base"]) + float(d["ancla_peso_fiscal"]) * (float(estado.indicadores.get("fiscal", 0.0)) - 50.0) \
 			+ float(d["ancla_peso_cohesion"]) * (float(estado.indicadores.get("cohesion", 0.0)) - 50.0) \
 			+ float(d["ancla_peso_capital"]) * (float(estado.indicadores.get("capital", 0.0)) - 50.0)

@@ -10,16 +10,18 @@ const GOLPE := 0.2  # de la aparición al golpe: Hemiciclo.rematar empieza justo
 
 var aprobada: bool = true
 var demora: float = 1.35
+var letra: int = 32
 var _caja: PanelContainer
 var _onda: float = -1.0  # 0..1 tras el golpe
 var _chispas: Array[Vector2] = []
 
 
-static func crear(p_aprobada: bool, p_demora: float = 1.35) -> SelloVoto:
+static func crear(p_aprobada: bool, p_demora: float = 1.35, p_letra: int = 32) -> SelloVoto:
 	var s := SelloVoto.new()
 	s.aprobada = p_aprobada
 	s.demora = p_demora
-	s.custom_minimum_size = Vector2(0, 70)
+	s.letra = p_letra
+	s.custom_minimum_size = Vector2(0, 70.0 if p_letra >= 32 else 52.0)
 	s.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return s
 
@@ -31,7 +33,7 @@ func _color() -> Color:
 func _ready() -> void:
 	_caja = PanelContainer.new()
 	_caja.add_theme_stylebox_override("panel", Tema.caja(Color(_color(), 0.12), 10, _color(), 3))
-	var texto := Tema.etiqueta_corta(tr("APROBADA") if aprobada else tr("RECHAZADA"), 32, _color(), true)
+	var texto := Tema.etiqueta_corta(tr("APROBADA") if aprobada else tr("RECHAZADA"), letra, _color(), true)
 	var espaciada := FontVariation.new()  # letras separadas, como el sello de la maqueta
 	var titulo := Tema.fuente_titulo() as FontVariation
 	espaciada.base_font = titulo.base_font  # misma Space Grotesk 700: la variación no se hereda de otra FontVariation
@@ -39,6 +41,7 @@ func _ready() -> void:
 	espaciada.spacing_glyph = 3
 	texto.add_theme_font_override("font", espaciada)
 	_caja.add_child(texto)
+	EtiquetaCallada.callar(texto, demora + GOLPE)  # hasta el golpe, el lector de pantalla tampoco sabe el resultado
 	_caja.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_caja)
 	_caja.rotation_degrees = GIRO

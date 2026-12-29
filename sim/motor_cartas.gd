@@ -287,8 +287,8 @@ func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: Strin
 			_m.estado.propuestas_abiertas.append(String(prop))
 		res["propuesta"] = prop
 	elif _m.mod.nom.al_dictar(carta, escala, region_id, f[FichasCartas.OBRA] != null, f[FichasCartas.RIESGO]): res["representado"] = true  # §IN: la Contraloría representó el decreto (rige después según lo que decidas); una obra puede ir al Tribunal Ambiental
-	else:
-		_ejecutar_carta(carta, escala, region_id, f)
+	else:  # un decreto que rige: con un fallo de la Suprema en espera, se mide lo que cambió (FalloSuprema.medir)
+		FalloSuprema.medir(_m, carta, region_id, func() -> void: _ejecutar_carta(carta, escala, region_id, f))
 	if f[FichasCartas.RIESGO] or f[FichasCartas.DIFERIDO]:  # la mayoría de las cartas no tiene ni riesgo ni diferido (§EX)
 		_consecuencias_carta(carta, res)
 	return res
@@ -325,7 +325,7 @@ func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String, f: Arr
 		_programar_diferido(carta)  # la ley ya rige: su efecto a futuro empieza a contar ahora
 	var etapa := _m.estado.etapa
 	if etapa == "gobierno":
-		_m.economia.carta_jugada(f[FichasCartas.CAT], escala, carta if f[FichasCartas.LEY] != null else _VACIO)  # solo una ley mira sus efectos; lo ejecutado empuja la economía según su categoría (§CL)
+		_m.economia.carta_jugada(f[FichasCartas.CAT], escala, carta if f[FichasCartas.LEY] != null or (carta.has("area") and _m.mod.vitrina.cartas_cuentan()) else _VACIO)  # solo una ley mira sus efectos y solo una carta con área sube la vitrina (entrada 4: antes recibía _VACIO); lo ejecutado empuja la economía según su categoría (§CL)
 	var fx := _m.fx
 	var mult_pos := float(_m.catalogo_leyes["dinamica"].get("mult_aprobacion_positiva_cartas", 1.0))
 	var opo := _m.oposicion if etapa == "oposicion" else null  # fuera de oposición su multiplicador vale 1: no se consulta por cada efecto

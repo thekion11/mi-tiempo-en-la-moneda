@@ -226,7 +226,7 @@ func _iniciar_campana(partido: Dictionary, directo: bool = false, semilla_fija: 
 	var anterior := motor
 	motor = Partida.crear(datos, semilla, partido)
 	Desbloqueos.nueva_partida(semilla); Estadisticas.partida_empezada(motor.estado.partido)  # §DV: entrada gradual de pestañas solo en partidas nuevas; contador anónimo (sin escenario, §FD)
-	UrbanoBase.reiniciar()  # líneas ocultas y líneas del jugador de la partida anterior no pasan a la nueva
+	UrbanoBase.reiniciar(); VozEscrita.olvidar()  # líneas ocultas, líneas del jugador y la cuenta de frases típicas de la partida anterior no pasan a la nueva
 	guardar()
 	if not directo and PantallaDesarrolloPartido.corresponde(motor):  # §EP: «Arma tu partido» antes de la pantalla de juego
 		var p := PantallaDesarrolloPartido.new(); p.motor = motor; p.listo.connect(func() -> void: guardar(); mostrar_dia()); _cambiar(p)
@@ -280,7 +280,7 @@ func continuar_guardado() -> void:
 	motor = Partida.cargar(datos, g, snap, _huella_datos, sha)
 	if not rapida:
 		guardar_instantanea()  # el próximo arranque ya no tendrá que simular el historial
-	UrbanoBase.reiniciar()
+	UrbanoBase.reiniciar(); VozEscrita.olvidar()  # la cuenta de frases típicas y las líneas recientes eran de la partida anterior
 	mostrar_dia()
 	if anterior != null: anterior.cerrar.call_deferred()  # libera los ciclos de referencias de la partida anterior (ya no se usa)
 	if _pantalla is PantallaDia:
@@ -328,6 +328,7 @@ func mostrar_fin() -> void:
 			mostrar_dia())
 	f.vida_publica.connect(func() -> void: PantallaExpresidente.abrir(self))  # §R21: «Después de La Moneda»
 	f.otro_cargo.connect(func() -> void: FlujoCarrera.desde_moneda(self))  # §R23: «Buscar otro cargo público»
+	f.jugar_siguiente.connect(func(esc: Dictionary) -> void: DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO)); FlujoEscenarios.jugar(self, esc))  # el gobierno siguiente de la época: partida nueva, como desde la lista
 	f.reintentar.connect(func() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO))
 		FlujoEscenarios.desde_partido(motor.estado.partido, datos); FlujoEscenarios.reintentar(self))  # §FD: se repite el escenario de la partida

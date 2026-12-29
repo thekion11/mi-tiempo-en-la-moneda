@@ -204,7 +204,7 @@ static func _candidato(motor: MotorTurno, slot: String, id: String, elegido: boo
 		hubo_riesgo = hubo_riesgo or String(r["riesgo"]) != ""
 	if not respuestas.is_empty():
 		cara.emocion("preocupado" if hubo_riesgo else "contento")
-		var res := EntrevistasGabinete.resumen(respuestas)
+		var res := TextosSim.resumen_entrevista(respuestas)  # en inglés, con «but» y «and» (las piezas ya vienen traducidas)
 		if res != "":
 			v.add_child(Tema.etiqueta(res, 12, Tema.CREMA, false, 600))
 	var quedan := cg.quedan_preguntas(id)

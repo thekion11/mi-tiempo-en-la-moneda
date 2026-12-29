@@ -225,18 +225,19 @@ func _encolar(deltas: Dictionary, f: float) -> void:
 		b[id] = float(b.get(id, 0.0)) + float(deltas[id]) * f
 
 
-func carta_jugada(categoria: String, escala: float, es_ley: bool, area: String = "") -> void:
+func carta_jugada(categoria: String, escala: float, es_ley: bool, area: String = "", area_peso: float = 1.0) -> void:
 	## Una carta ejecutada en el gobierno deja su impulso por categoría (las leyes pesan factor_ley), que llega con el rezago de cada índice.
-	## Una carta de deporte, ciencia o cultura (campo «area», docs/VITRINA.md) deja además lo de su área (vitrina › indices_por_area); si su
-	## área y su categoría mueven el mismo índice, cuenta solo lo del área (no se suma dos veces la participación cultural).
+	## Una carta de deporte, ciencia o cultura (campo «area», docs/VITRINA.md) deja además lo de su área (vitrina › indices_por_area) por su
+	## area_peso (las leyes marcadas, 0,5: como en el nivel de la vitrina); si su área y su categoría mueven el mismo índice, cuenta solo lo
+	## del área (no se suma dos veces la participación cultural).
 	if not activo() or (_ref.get_ref() as MotorTurno).estado.etapa != "gobierno":
 		return
-	var d: Variant = (_cfg()["cartas"] as Dictionary).get(categoria) if area == "" else _deltas(categoria, area)
+	var d: Variant = (_cfg()["cartas"] as Dictionary).get(categoria) if area == "" else _deltas(categoria, area, area_peso)
 	if d != null and not (d as Dictionary).is_empty():
 		_encolar(d, escala * (float(_cfg()["factor_ley"]) if es_ley else 1.0))
 
 
-func _deltas(categoria: String, area: String) -> Dictionary:
+func _deltas(categoria: String, area: String, area_peso: float = 1.0) -> Dictionary:
 	var d: Dictionary = (_cfg()["cartas"] as Dictionary).get(categoria, {})
 	if area == "":
 		return d
@@ -244,19 +245,20 @@ func _deltas(categoria: String, area: String) -> Dictionary:
 	if pa.is_empty():
 		return d
 	var out := d.duplicate()
-	out.merge(pa, true)
+	for id in pa:
+		out[id] = float(pa[id]) * area_peso
 	return out
 
 
-func efectos_carta(categoria: String, es_ley: bool = false, area: String = "") -> Array:
-	## Lo que una carta de esa categoría (y de esa área, si es de deporte, ciencia o cultura) deja en los índices, como efectos
+func efectos_carta(categoria: String, es_ley: bool = false, area: String = "", area_peso: float = 1.0) -> Array:
+	## Lo que una carta de esa categoría (y de esa área por su area_peso, si es de deporte, ciencia o cultura) deja en los índices, como efectos
 	## [{"ind": id, "delta": x}] (contrato con el informe del legado: «qué decisiones los movieron»). Es el impulso total antes del rezago y
 	## del desgaste; [] si la partida no calcula índices.
 	var out: Array = []
 	if not activo():
 		return out
 	var f := float(_cfg()["factor_ley"]) if es_ley else 1.0
-	var d := _deltas(categoria, area)
+	var d := _deltas(categoria, area, area_peso)
 	for id in d:
 		out.append({"ind": String(id), "delta": float(d[id]) * f})
 	return out

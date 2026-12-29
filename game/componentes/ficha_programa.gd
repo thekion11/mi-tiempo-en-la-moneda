@@ -25,7 +25,7 @@ static func crear(mt: MotorTecnologias, id: String) -> FichaPrograma:
 	b._marca = MarcaTecnologia.crear(String(t["rama"]), "activa", 1.0 - float(falta) / maxf(1.0, float(t["semanas"])), MEDALLA)
 	b.add_child(b._marca)
 	b._nombre = b._etiqueta(Idioma.t(String(t["nombre"])), Tema.TEXTO, true)
-	b._semanas = b._etiqueta(Tema.cuantos(falta, "semana", "semanas"), Tema.TEXTO_SUAVE, false)
+	b._semanas = b._etiqueta(Tema.cuantos(falta, "semana", "semanas") + ("" if mt.dias_impulso(id) <= 0.0 else " · " + Idioma.t("+%s días por semana") % Tema.dec(mt.dias_impulso(id), 1)), Tema.TEXTO_SUAVE, false)
 	b.accessibility_name = "%s. %s" % [Idioma.t(String(t["nombre"])), NodoTecnologia.dicho(mt, t)]
 	b.resized.connect(b._acomodar)
 	return b
