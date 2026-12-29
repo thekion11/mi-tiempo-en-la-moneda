@@ -60,7 +60,7 @@ static func trabajos(v: CarreraVida, hacer: Callable) -> Array[Control]:
 
 static func partidos(v: CarreraVida, datos: Dictionary, hacer: Callable) -> Array[Control]:
 	var out: Array[Control] = []
-	out.append(Tema.etiqueta(Idioma.t("Militar te da apoyo para ser nominado; como independiente necesitas red de contactos para reunir firmas. Cambiar de partido borra el apoyo acumulado."), 12, Tema.TEXTO_SUAVE))
+	out.append(Tema.etiqueta(Idioma.t("Militar te da apoyo para que te nominen; como independiente necesitas red de contactos para reunir firmas. Cambiar de partido borra el apoyo acumulado."), 12, Tema.TEXTO_SUAVE))
 	if String(v.st["partido"]) != "":
 		out.append(fila([[Idioma.t("Ser independiente"), 14, Tema.TEXTO, true], [Idioma.t("Renuncias a tu partido"), 12, Tema.TEXTO_SUAVE]], true, hacer.bind(func() -> Dictionary: return v.afiliar("")), 60.0, "puerta"))
 	for p in datos["coalicion"]:

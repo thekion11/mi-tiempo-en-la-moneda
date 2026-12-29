@@ -30,7 +30,7 @@ Leyenda: ✅ hecho · 🟡 hecho en parte o con una condición · 👤 depende d
 | #110 Carta «Gira presidencial» | ✅ `pol_gira_presidencial` | `tests/test_alcaldias_gira.gd` |
 | #111 Alcaldías en la ficha regional y 2 cartas de alcaldes | ✅ | `tests/test_alcaldias_gira.gd` |
 | #112 Feriados y Fiestas Patrias en el mapa vivo | ✅ Banderas, luces y fuegos; evento con opción de gasto | `tests/test_feriados_mapa.gd` |
-| #113 Trenes de EFE en Transporte | 🟡 6 servicios en 3 ciudades. Faltan Santiago–Chillán y los teleféricos (sin fuente oficial verificada) | `tests/test_trenes.gd`, `tools/validar_trenes.py` |
+| #113 Trenes de EFE en Transporte | ✅ 8 servicios en 3 ciudades y los ascensores de Valparaíso (29-dic-2026: Santiago–Chillán y Teleférico Bicentenario con fuente oficial) | `tests/test_trenes.gd`, `tools/validar_trenes.py` |
 | #114 Pruebas de regresión de los 3 primeros fallos | ✅ Comprobadas con mutación (fallan si se revierte el arreglo) | `tests/test_regresion_03dic.gd` |
 | #115 Video de 60 s y capturas | 🟡 Capturas y video borrador generados; la música definitiva depende de la tarea humana 2 | `tests/captura_pendientes.gd`, `tests/grabar_video_fondo.gd` |
 

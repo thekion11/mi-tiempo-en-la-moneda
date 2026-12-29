@@ -49,10 +49,10 @@ static func linea(cfg: Dictionary, resultado: String) -> String:
 
 static func legado(bono: float) -> String:
 	if is_zero_approx(bono):
-		return Idioma.t("Tu paso como expresidente no mueve el legado de tu próxima campaña.")
+		return Idioma.t("Tu paso por La Moneda no mueve el legado de tu próxima campaña.")
 	if bono > 0.0:
-		return Idioma.t("Tu paso como expresidente suma %s puntos de aprobación a tu próxima campaña.") % Tema.dec(bono)
-	return Idioma.t("Tu paso como expresidente resta %s puntos de aprobación a tu próxima campaña.") % Tema.dec(-bono)
+		return Idioma.t("Tu paso por La Moneda suma %s puntos de aprobación a tu próxima campaña.") % Tema.dec(bono)
+	return Idioma.t("Tu paso por La Moneda resta %s puntos de aprobación a tu próxima campaña.") % Tema.dec(-bono)
 
 
 static func gobierno(m: MotorTurno) -> String:

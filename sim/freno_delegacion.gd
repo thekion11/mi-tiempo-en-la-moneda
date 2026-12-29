@@ -14,7 +14,7 @@ static func razon(m: MotorTurno, f: Array) -> String:
 	var d: Dictionary = m.catalogo_leyes["delegacion"]
 	var e := m.estado
 	if bool(d.get("respeta_capacidad_obras", false)) and f[FichasCartas.OBRA] != null \
-			and e.obras_en_curso.size() >= int(m.catalogo_leyes["dinamica"]["max_obras_concurrentes"]) + m.mod.construccion.obras_extra():
+			and e.obras_en_curso.size() - (LineasLibres.obras_aparte(e) if not e.lineas_jugador.is_empty() else 0) >= int(m.catalogo_leyes["dinamica"]["max_obras_concurrentes"]) + m.mod.construccion.obras_extra():
 		return "capacidad_obras"
 	var reserva := float(d.get("reserva_fiscal", -1.0))
 	var caja := float(e.indicadores.get("fiscal", 0.0))  # sin caja para el gasto manda fiscal_insuficiente, no este freno

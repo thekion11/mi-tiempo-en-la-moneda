@@ -145,7 +145,7 @@ func ejecutar_amanecer() -> void:  # Paso 1: regenera movimientos y aplica la di
 		regiones.revertir(estado, ancla, float(d["reversion_semanal"]), float(d.get("sesgo_regional_persistente", 0.0)))
 	fx.delta_aprobacion(-desg * float(lm["desgaste"]), "")
 	fx.sumar_ind("fiscal", float(d["regen_fiscal_semanal"]) * float(niv.get("gobierno", {}).get("regen_fiscal", 1.0)), "recuperación fiscal de la semana")
-	var extra := maxi(0, estado.obras_en_curso.size() - int(d["max_obras_concurrentes"]) - mod.construccion.obras_extra()) if estado.obras_en_curso.size() > int(d["max_obras_concurrentes"]) else 0  # §FB: constructoras del Estado
+	var extra := maxi(0, estado.obras_en_curso.size() - LineasLibres.obras_aparte(estado) - int(d["max_obras_concurrentes"]) - mod.construccion.obras_extra()) if estado.obras_en_curso.size() > int(d["max_obras_concurrentes"]) else 0  # §FB: constructoras del Estado
 	fx.sumar_ind("riesgo_ejecucion", float(extra) * float(d["riesgo_por_obra_extra"]) - float(d["riesgo_regen_semanal"]), "obras en curso y equipos que corrigen errores")
 	if float(estado.indicadores.get("riesgo_ejecucion", 0.0)) > float(d["riesgo_umbral"]): fx.delta_aprobacion(-float(d["penal_aprobacion_riesgo"]), "")
 	fx.sumar_ind("capital", float(d["regen_capital_semanal"]) * float(niv.get("gobierno", {}).get("regen_capital", 1.0)), "capital político que se recupera")
@@ -172,7 +172,7 @@ func cerrar_turno() -> void:  # Pasos 7 y 8: votaciones, obras, crisis y avance 
 		mandato.evaluar_legado()
 		intermedias.avanzar()  # elecciones de mitad de mandato (si la semana que se cierra contiene su fecha)
 		mandato.evaluar_crisis()
-	LineasReales.revisar(self); estado.registrar_accion("cierre_turno", {"aprobacion": snappedf(float(estado.indicadores.get("aprobacion", 0.0)), 0.01), "resumen": resumen.size()}, true)
+	LineasReales.revisar(self); DecisionesLinea.semana(self); estado.registrar_accion("cierre_turno", {"aprobacion": snappedf(float(estado.indicadores.get("aprobacion", 0.0)), 0.01), "resumen": resumen.size()}, true)
 	estado.registrar_entrada("cerrar", {})
 	cartas.descartar_mano()
 	if not ETAPAS_JUEGO.has(estado.etapa):
@@ -189,7 +189,7 @@ func cerrar_turno() -> void:  # Pasos 7 y 8: votaciones, obras, crisis y avance 
 
 func cerrar() -> void: LiberarMotor.liberar(self)  # Libera los ciclos de referencias al terminar con la partida (después el motor ya no se usa; no cambia el estado ni el guardado).
 func motivos_semana() -> Array[Dictionary]: return fx.motivos_semana()  # Cambios de la semana con su causa (solo salida para la UI).
-func resolver_eleccion_presidencial() -> Dictionary: return mandato.resolver_eleccion()  # Vota la elección presidencial (puede dar segunda vuelta).
+func resolver_eleccion_presidencial(fijar: String = "") -> Dictionary: return mandato.resolver_eleccion(fijar)  # Vota la elección presidencial (puede dar segunda vuelta); `fijar`, solo al migrar un guardado (§R9b).
 func continuar_carrera(con_fecha: bool = true, con_previa: bool = true) -> Dictionary: return mandato.continuar_carrera(con_fecha, con_previa)  # Tras un fin de periodo abre la oposición o la campaña de reelección.
 
 
