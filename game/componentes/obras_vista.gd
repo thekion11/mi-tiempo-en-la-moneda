@@ -44,9 +44,10 @@ static func previa(obra: Dictionary, motor: MotorTurno) -> Dictionary:
 static func inauguradas(motor: MotorTurno) -> Array[Dictionary]:
 	## Obras terminadas al cerrar la semana anterior (del registro de acciones), en el orden en que se terminaron.
 	var e := motor.estado
+	var desde := int(e.periodos_registro[-1][0]) if not e.periodos_registro.is_empty() else 0  # cada gobierno cuenta sus semanas desde 1
 	var ids: Array[String] = []
 	var tramos: Array[String] = []  # primer tramo abierto (leyes.json › obras › tramos): la obra sigue en curso
-	for i in range(e.registro_acciones.size() - 1, -1, -1):
+	for i in range(e.registro_acciones.size() - 1, desde - 1, -1):
 		var a: Dictionary = e.registro_acciones[i]
 		if int(a["turno"]) < e.turno_actual - 1:
 			break
@@ -56,7 +57,7 @@ static func inauguradas(motor: MotorTurno) -> Array[Dictionary]:
 	for o in e.obras_terminadas:
 		if ids.has(String(o["id"])):
 			res.append(o)
-	for i in range(e.registro_acciones.size() - 1, -1, -1):  # líneas reales de Metro que abren sin tu carta (LineasReales): ceremonia igual
+	for i in range(e.registro_acciones.size() - 1, desde - 1, -1):  # líneas reales de Metro que abren sin tu carta (LineasReales): ceremonia igual
 		var a: Dictionary = e.registro_acciones[i]
 		if int(a["turno"]) < e.turno_actual - 1:
 			break

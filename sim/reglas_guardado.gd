@@ -5,8 +5,7 @@ extends RefCounted
 ## nueva no lleva la marca y juega con las de hoy. Para sumar un cambio: subir ValidarGuardado.VERSION y preguntar aquí por esa versión.
 
 const MARCA := "reglas"
-const TRIBUNAL := 22  # 29-dic-2026: el Tribunal Ambiental revisa líneas y dicta su fallo (InstitucionesNuevas)
-const DESDE := 22  # la primera versión que guarda la marca: lo anterior se marca al cargar
+const TRANSPORTE := 22  # 29-dic-2026: el Tribunal Ambiental revisa líneas y dicta su fallo, el tren a Valparaíso abre por tramos y once variantes del Comité suman estaciones
 
 
 static func rige(e: EstadoSimulacion, version: int) -> bool:
@@ -16,4 +15,4 @@ static func rige(e: EstadoSimulacion, version: int) -> bool:
 
 static func marcar(partido: Dictionary, version: int) -> Dictionary:
 	## El partido de un guardado, con la marca si viene de antes (una copia; el mismo si no hace falta).
-	return partido.merged({MARCA: version}) if version < DESDE and not partido.has(MARCA) else partido
+	return partido.merged({MARCA: version}) if version < ValidarGuardado.VERSION and not partido.has(MARCA) else partido

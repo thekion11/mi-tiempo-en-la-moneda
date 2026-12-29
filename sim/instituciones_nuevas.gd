@@ -81,13 +81,13 @@ static func semana(m: MotorTurno, nom: Nombramientos, sg: int) -> void:
 
 static func al_iniciar_obra(m: MotorTurno, nom: Nombramientos, carta: Dictionary, region: String) -> void:
 	## Lo llama Nombramientos.al_dictar al jugar una carta con obra: un reclamo ante el Tribunal Ambiental, a veces (con tope por gobierno).
-	if not ReglasGuardado.rige(m.estado, ReglasGuardado.TRIBUNAL) or LineasReales.de_carta(m, String(carta["id"])).is_empty():  # las líneas reales de Metro abren en su fecha, sin obra tuya que revisar
+	if not ReglasGuardado.rige(m.estado, ReglasGuardado.TRANSPORTE) or LineasReales.de_carta(m, String(carta["id"])).is_empty():  # las líneas reales de Metro abren en su fecha, sin obra tuya que revisar
 		_reclamo(m, nom, region, String(carta["id"]), "")
 
 
 static func al_aprobar_linea(m: MotorTurno, nom: Nombramientos, obra: Dictionary) -> void:
 	## Lo mismo para una línea del Comité o trazada a mano (Metro, tren, corredor), que no nace de una carta.
-	if ReglasGuardado.rige(m.estado, ReglasGuardado.TRIBUNAL):
+	if ReglasGuardado.rige(m.estado, ReglasGuardado.TRANSPORTE):
 		_reclamo(m, nom, String(obra["region"]), "", String(obra["id"]))
 
 
@@ -95,7 +95,7 @@ static func _reclamo(m: MotorTurno, nom: Nombramientos, region: String, carta: S
 	if not activo(m, nom) or m.estado.etapa != "gobierno" or not pendiente(nom).is_empty():
 		return
 	var ev := evento_def(m, "reclamo_ambiental")
-	if ev.is_empty() or ReglasGuardado.rige(m.estado, ReglasGuardado.TRIBUNAL) and LineasReales.hoy(m) < EscenarioCalendario.dias(String(ev["desde"])):  # antes no había tribunales ambientales
+	if ev.is_empty() or ReglasGuardado.rige(m.estado, ReglasGuardado.TRANSPORTE) and LineasReales.hoy(m) < EscenarioCalendario.dias(String(ev["desde"])):  # antes no había tribunales ambientales
 		return
 	var sem := m.eventos.semana_abs()
 	if nom.azar("amb:%d:%s" % [sem, carta + obra]) >= float(ev["prob"]):
@@ -116,7 +116,7 @@ static func _abrir(m: MotorTurno, nom: Nombramientos, ev: Dictionary, region: St
 	var panel := bool(ev.get("en_panel", false))  # ritmo: se responde en la pestaña de instituciones y llega solo un aviso breve
 	var plazo := int(cfg(m)["plazo_panel_semanas" if panel else "plazo_semanas"])
 	nue["pend"] = {"id": id, "tipo": tipo, "vence": sem + plazo, "region": region, "carta": carta}
-	if ReglasGuardado.rige(m.estado, ReglasGuardado.TRIBUNAL):
+	if ReglasGuardado.rige(m.estado, ReglasGuardado.TRANSPORTE):
 		nue["pend"]["ciclo"] = m.estado.ciclo
 	if obra != "":
 		nue["pend"]["obra"] = obra
@@ -150,7 +150,11 @@ static func _armar(m: MotorTurno, p: Dictionary) -> Dictionary:
 static func _opcion(m: MotorTurno, ev: Dictionary, idx: int) -> Dictionary:
 	## Una respuesta del evento; en una partida empezada antes del cambio, con su texto y sus días de entonces (`antes`).
 	var o: Dictionary = ev["opciones"][idx]
-	return o["antes"].merged({"efectos": o["efectos"]}) if o.has("antes") and not ReglasGuardado.rige(m.estado, ReglasGuardado.TRIBUNAL) else o
+	if not o.has("antes") or ReglasGuardado.rige(m.estado, ReglasGuardado.TRANSPORTE):
+		return o
+	var r := o.merged(o["antes"], true)
+	r.erase("fallo")
+	return r
 
 
 static func espera_fallo(nom: Nombramientos) -> bool:

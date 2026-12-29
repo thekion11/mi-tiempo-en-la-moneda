@@ -2938,6 +2938,9 @@
             },
             {
               "texto": "Cambiar el proyecto: al abrir suma un 20 % menos",
+              "antes": {
+                "texto": "Cambiar el proyecto"
+              },
               "efectos": [
                 {
                   "ind": "capital",

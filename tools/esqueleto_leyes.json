@@ -10361,6 +10361,8 @@
 "/instituciones/nuevas/eventos[3]/opciones[1]/regional": "bool",
 "/instituciones/nuevas/eventos[3]/opciones[1]/texto": "texto",
 "/instituciones/nuevas/eventos[3]/opciones[2]": "dic",
+"/instituciones/nuevas/eventos[3]/opciones[2]/antes": "dic",
+"/instituciones/nuevas/eventos[3]/opciones[2]/antes/texto": "texto",
 "/instituciones/nuevas/eventos[3]/opciones[2]/efectos": "lista",
 "/instituciones/nuevas/eventos[3]/opciones[2]/efectos[0]": "dic",
 "/instituciones/nuevas/eventos[3]/opciones[2]/efectos[0]/delta": "num",

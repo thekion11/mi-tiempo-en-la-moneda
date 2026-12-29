@@ -7,6 +7,8 @@ extends RefCounted
 static func registrar(_m: MotorTurno, prop: Dictionary, prop_id: String, variante: Dictionary, variante_id: String, custom: Dictionary, nombres: Dictionary, id_linea: String) -> void:
 	## La línea aprobada (variante A/B/C o trazado propio) queda en el estado como línea del jugador: se dibuja en el mapa
 	## en construcción y pasa a operativa al terminar su obra. Se reconstruye al reproducir el guardado (por eventos).
+	if custom.is_empty() and variante.has("estaciones_antes") and not ReglasGuardado.rige(_m.estado, ReglasGuardado.TRANSPORTE):
+		variante = variante.merged({"estaciones": variante["estaciones_antes"], "trazado": _m.mod.lineas.trazado_comite(prop_id, variante_id, variante["estaciones_antes"])}, true)
 	var estaciones: Array = []
 	if _m.grafo.listo():
 		var ids: Array = custom["estaciones"] if not custom.is_empty() else _m.grafo.estaciones_base(variante)

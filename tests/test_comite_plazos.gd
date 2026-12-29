@@ -59,6 +59,7 @@ func _correr() -> void:
 	_muchas_obras(datos, partido)
 	_por_tramos(datos)
 	_corta(datos, partido)
+	_sin_repetir(datos)
 	_check(n == 15, "se revisaron las 15 variantes")
 	if _fallos == 0:
 		print("COMITE PLAZOS OK")
@@ -93,6 +94,20 @@ func _muchas_obras(datos: Dictionary, partido: Dictionary) -> void:
 			sem += 1
 		suma += sem
 	_check(absf(suma / 12.0 - float(dice["semanas"])) < 0.08 * float(dice["semanas"]), "dice %d semanas y tarda %.0f" % [dice["semanas"], suma / 12.0])
+
+
+func _sin_repetir(datos: Dictionary) -> void:
+	## Lo que terminó en la semana 1 de un gobierno no se vuelve a celebrar en la semana 2 del siguiente.
+	var m := AyudaV2.gobierno(datos, 77)
+	var e := m.estado
+	RelojPeriodos.marcar(e)
+	e.turno_actual = 1
+	m.obras.iniciar(e, "Plaza", 7, "metropolitana", "", [])
+	m.obras.avanzar(e, 70, func(_a: Variant, _b: Variant, _c: Variant) -> void: pass, func(_a: Variant) -> void: pass)
+	e.turno_actual = 2
+	_check(ObrasVista.inauguradas(m).size() == 1, "se celebra la semana en que terminó")
+	RelojPeriodos.marcar(e)
+	_check(ObrasVista.inauguradas(m).is_empty(), "y no otra vez en el gobierno siguiente")
 
 
 func _corta(datos: Dictionary, partido: Dictionary) -> void:

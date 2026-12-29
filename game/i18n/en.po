@@ -21456,8 +21456,8 @@ msgstr "That route cannot be read: clear the stations and place them again."
 msgid "Esa línea aún está en obras: espera a que abra para ampliarla."
 msgstr "That line is still under construction: wait until it opens to extend it."
 
-msgid "Hay dos estaciones a menos de 300 m: separa una o quítala."
-msgstr "Two stations are less than 300 m apart: move one or remove it."
+msgid "Hay dos estaciones a menos de 300 m: deja una o sepáralas."
+msgstr "Two stations are less than 300 m apart: keep one or spread them out."
 
 msgid "Traza tu propia línea"
 msgstr "Draw your own line"
@@ -23188,3 +23188,15 @@ msgstr "Diego Portales avenue"
 
 msgid " Un imprevisto puede sumar semanas."
 msgstr " A setback can add weeks."
+
+msgid "Este reto no permite ese tipo de línea: elige otro."
+msgstr "This challenge does not allow that type of line: choose another."
+
+msgid "Una punta tiene que quedar en la primera comuna: empieza ahí."
+msgstr "One end has to be in the first district: start there."
+
+msgid "Falta llegar a la otra comuna: sigue poniendo estaciones."
+msgstr "It still has to reach the other district: keep adding stations."
+
+msgid "Te pasas del presupuesto: usa menos estaciones o elige un tipo más barato."
+msgstr "You are over budget: use fewer stations or choose a cheaper type."

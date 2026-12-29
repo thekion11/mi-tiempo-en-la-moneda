@@ -29,6 +29,8 @@ func _init() -> void:
 		_check(not ValidarGuardado.guardado_valido(x), "una marca sin sentido se descarta (%s)" % [malo])
 	for viejo in [true, false]:
 		_reglas(datos, viejo)
+		_comite(datos, viejo)
+	_desafio(datos)
 	if _fallos == 0:
 		print("REGLAS GUARDADO OK")
 	quit(0 if _fallos == 0 else 1)
@@ -56,8 +58,44 @@ func _reglas(datos: Dictionary, viejo: bool) -> void:
 		var o := m.obras.iniciar(m.estado, "Obra", 700, "metropolitana", String(carta["id"]), [])
 		InstitucionesNuevas.al_iniciar_obra(m, m.mod.nom, carta, "metropolitana")
 		var ev := InstitucionesNuevas.evento_pendiente(m, m.mod.nom)
-		_check(not ev.is_empty() and String(ev["opciones"][0]["texto"]) == "Esperar el fallo", "la opción dice lo de entonces")
+		_check(not ev.is_empty() and String(ev["opciones"][0]["texto"]) == "Esperar el fallo" and String(ev["opciones"][2]["texto"]) == "Cambiar el proyecto", "las opciones dicen lo de entonces")
 		var dias := int(o["dias_totales"])
 		m.eventos.decidir(String(ev["id"]), 0)
 		_check(int(o["dias_totales"]) == dias + 56 and not InstitucionesNuevas.espera_fallo(m.mod.nom), "y atrasa 56 días, sin fallo después")
 	amb["prob"] = p0
+
+
+func _comite(datos: Dictionary, viejo: bool) -> void:
+	## Once variantes del Comité ganaron estaciones: la línea de una partida de antes conserva las suyas (preparar cada una cuesta caja).
+	var n := 0
+	for p in datos["propuestas"]:
+		for v in p["variantes"]:
+			if not v.has("estaciones_antes"):
+				continue
+			n += 1
+			var m := Partida.reproducir(datos, {"version": 21 if viejo else ValidarGuardado.VERSION, "huella_datos": "", "semilla": 5, "partido": DesafioVerificar.partido_de_semana("2026-W52", datos), "entradas": []})
+			LineasJugador.registrar(m, p, String(p["id"]), v, String(v["id"]), {}, {}, "P1")
+			var ln: Dictionary = m.estado.lineas_jugador[-1]
+			var son: Array = v["estaciones_antes" if viejo else "estaciones"]
+			_check((ln["estaciones"] as Array).size() == son.size() and (ln["trazado"] as Array).size() > 1, "%s %s: %d estaciones (%d, trazado %d)" % [p["id"], v["id"], son.size(), (ln["estaciones"] as Array).size(), (ln["trazado"] as Array).size()])
+			LiberarMotor.liberar(m)
+	_check(n > 0, "hay variantes con estaciones nuevas")
+
+
+func _desafio(datos: Dictionary) -> void:
+	## Un desafío empezado antes de actualizar también da un código válido, y la marca no se puede cambiar.
+	var hd := Datos.huella(datos)
+	var clave := "2026-W52"
+	var m: MotorTurno = Partida.reproducir(datos, {"version": 21, "huella_datos": hd, "semilla": DesafioSemanal.semilla(clave), "partido": DesafioVerificar.partido_de_semana(clave, datos), "entradas": []})
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 6
+	for _i in range(400):
+		if DesafioVerificar.FINALES.has(m.estado.etapa):
+			break
+		Bots.jugar_turno(m, "codicioso", rng)
+		m.terminar_turno()
+	var c: Dictionary = JSON.parse_string(JSON.stringify(DesafioVerificar.carga(m, datos, hd)))
+	var v := DesafioVerificar.validar(datos, c, hd)
+	_check(int(c.get("reglas", 0)) == 21 and bool(v["ok"]), "el código de un desafío de antes vale (%s, %s)" % [v["motivo"], m.estado.etapa])
+	for malo in ["x", 0, {}, 2.5]:
+		_check(not bool(DesafioVerificar.validar(datos, c.merged({"reglas": malo}, true), hd)["ok"]), "con una marca rara, no (%s)" % [malo])
