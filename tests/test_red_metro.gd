@@ -46,6 +46,7 @@ func _correr() -> void:
 	_guardado(d)
 	_replay(d)
 	await _pantalla(d)
+	await _primer_tramo(d)
 	if _fallos == 0:
 		print("PRUEBA DE PASAJEROS SUPERADA")
 	else:
@@ -197,6 +198,76 @@ func _replay(d: Dictionary) -> void:
 	_check(Partida.reproducir(d, g) != null, "con entradas dañadas la partida carga")
 
 
+func _cartas(m: MotorTurno, pl: Control) -> void:
+	## La mesa de la línea: probar una carta cambia el dibujo y dice qué movería, pero solo jugarla cambia la partida.
+	var mt := m.mod.metro
+	var mesa: MesaLinea = pl.find_child("MesaLinea", true, false)
+	var escena: EscenaLinea = pl.find_child("EscenaLinea", true, false)
+	var ap: Button = pl.find_child("Aplicar", true, false)
+	var pista: Label = pl.find_child("Pista", true, false)
+	var tocar := func(n: String) -> void: (pl.find_child(n, true, false) as Button).pressed.emit()
+	m.estado.indicadores["fiscal"] = 50.0
+	(m.estado.extra[RedMetro.MODULO]["P1"] as Dictionary).merge({"i": mt.apertura("P1"), "n": false, "ult": -1000, "ped": [], "f": mt.trenes_para("P1", mt.apertura("P1"))}, true)
+	mesa._volver_a_hoy()
+	var antes := m.estado.calcular_huella()
+	var i := int(mt.estado("P1")["i"])
+	_check(ap.disabled and escena.estaciones.size() == (m.estado.lineas_jugador[0]["estaciones"] as Array).size(), "sin cambios no hay nada que jugar y están todas las estaciones")
+	var sep := escena.separa
+	tocar.call("Mas")
+	_check(ap.disabled and escena.separa < sep and pista.text.contains(str(mt.trenes_para("P1", i + 1))), "más seguido se ve, pero faltan trenes: %s" % pista.text)
+	tocar.call("Menos")
+	tocar.call("Menos")
+	_check(not ap.disabled and escena.separa > sep and _suma(pl).contains("−"), "menos seguido se puede jugar y dice lo que quita (%s)" % _suma(pl))
+	tocar.call("Noche")
+	_check(escena.noche and m.estado.calcular_huella() == antes, "probar cartas no cambia la partida")
+	var c := mt.calcular("P1", i - 1, true, m.eventos.semana_abs() - int(mt.estado("P1")["ab"]))
+	_check((escena.estaciones.map(func(e: Dictionary) -> int: return int(e["v"]))) == Array(mt.por_estacion("P1", int(c["viajes"]))), "la gente dibujada es la de la prueba")
+	(escena.get_node("Estacion1") as Button).pressed.emit()
+	_check(escena.elegida == 1 and String((pl.find_child("Voz", true, false).find_children("*", "Label", true, false)[1] as Label).text).contains(String(escena.estaciones[1]["n"])), "la estación que tocas habla")
+	ap.pressed.emit()
+	_check(int(mt.estado("P1")["i"]) == i - 1 and bool(mt.estado("P1")["n"]) and ap.disabled, "jugar la carta cambia frecuencia y horario de una vez")
+	tocar.call("Mas")
+	_check(ap.disabled and pista.text != "", "recién cambiada, hay que esperar (%s)" % pista.text)
+	tocar.call("Compra")
+	var l := mt.lote("P1")
+	_check(not ap.disabled and _suma(pl).contains(Tema.dec(float(l["fiscal"]))), "la carta de compra dice cuánto cuesta (%s)" % _suma(pl))
+	ap.pressed.emit()
+	_check((mt.estado("P1")["ped"] as Array).size() == 1 and is_equal_approx(m.estado.ind("fiscal"), 50.0 - float(l["fiscal"])), "jugarla paga el pedido")
+	tocar.call("Compra")
+	_check(ap.disabled, "un pedido a la vez")
+	var num: Control = pl.find_child("Numeros", true, false)
+	_check(not num.visible, "los números quedan detrás de un toque")
+	tocar.call("VerNumeros")
+	_check(num.visible and num.find_children("*", "ProgressBar", true, false).size() > 3, "y ahí están todos")
+	await process_frame
+
+
+func _suma(pl: Control) -> String:
+	return " | ".join(pl.find_child("Efectos", true, false).find_children("*", "Label", true, false).map(func(x: Label) -> String: return x.text))
+
+
+func _primer_tramo(d: Dictionary) -> void:
+	## Con el primer tramo abierto se ven todas las estaciones, y las que faltan, en obras; fuera del gobierno no hay cartas.
+	var m := AyudaRed.con_lineas(d, 11, 1, 60)
+	(m.estado.extra[RedMetro.MODULO]["P1"] as Dictionary)["p"] = 0.45
+	var n := m.mod.metro.estaciones_abiertas("P1")
+	var mesa := MesaLinea.crear(m, m.estado.lineas_jugador[0], func(_t: String) -> void: pass, func() -> void: pass)
+	root.add_child(mesa)
+	await process_frame
+	var e: EscenaLinea = mesa.find_child("EscenaLinea", true, false)
+	_check(n < e.estaciones.size() and e.estaciones.filter(func(x: Dictionary) -> bool: return bool(x["abierta"])).size() == n, "las que faltan se ven en obras")
+	(e.get_node("Estacion%d" % n) as Button).pressed.emit()
+	_check((mesa.find_child("Voz", true, false).find_children("*", "Label", true, false)[1] as Label).text.contains("en obras"), "y lo dicen")
+	mesa.queue_free()
+	m.estado.etapa = "campana"
+	var otra := MesaLinea.crear(m, m.estado.lineas_jugador[0], func(_t: String) -> void: pass, func() -> void: pass)
+	root.add_child(otra)
+	await process_frame
+	_check(otra.find_child("Cartas", true, false) == null and otra.find_child("EscenaLinea", true, false) != null, "sin gobernar se mira, pero no hay cartas")
+	otra.queue_free()
+	await process_frame
+
+
 func _pantalla(d: Dictionary) -> void:
 	var m := AyudaRed.con_lineas(d, 20261226, 2, 60)
 	_check(PanelLinea.estado_corto(m).contains("%"), "el Despacho dice cómo va: %s" % PanelLinea.estado_corto(m))
@@ -208,16 +279,7 @@ func _pantalla(d: Dictionary) -> void:
 		(red.find_child("VerP1", true, false) as Button).pressed.emit()
 		await process_frame
 		var pl: Control = red.find_child("PanelLinea", true, false)
-		var fr: Control = pl.find_child("Frecuencias", true, false)
-		var ap: Button = pl.find_child("Aplicar", true, false)
-		_check(ap.disabled, "sin cambios no hay nada que aplicar")
-		(fr.get_child(fr.get_child_count() - 1) as Button).pressed.emit()
-		_check(ap.disabled, "sin trenes suficientes no se aplica")
-		(fr.get_child(1) as Button).pressed.emit()
-		_check(not ap.disabled or m.mod.metro.espera("P1") > 0, "un cambio posible se puede aplicar")
-		if not ap.disabled:
-			ap.pressed.emit()
-			_check(int(m.mod.metro.estado("P1")["i"]) == 1, "aplicar cambia la frecuencia")
+		await _cartas(m, pl)
 		red.queue_free()
 		await process_frame
 	Idioma.aplicar("es")
