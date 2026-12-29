@@ -729,6 +729,7 @@
 - `static crisis_de_la_semana(cond: Dictionary, datos: Dictionary, esc: Dictionary) -> Dictionary` — La crisis central del desafío ({tipo, semana}) con un tipo que cabe en la fecha de esa semana del escenario: en un gobierno de época,
 - `static crisis_programada(partido_ini: Dictionary) -> Dictionary` — Crisis central de un desafío ({tipo, semana} de gobierno), leída del partido guardado; {} sin desafío o sin crisis.
 - `static aplicar_choque(motor: MotorTurno, partido_ini: Dictionary) -> void` — Empuje único a la economía de una partida de desafío (p. ej. «Cobre a la baja»), leído del partido guardado: sin desafío,
+- `static al_asumir(motor: MotorTurno) -> void` — Aprobación que el modificador quita (o da) a una partida que empieza en el gobierno («Asumes cuesta arriba»), leída del partido
 - `static empujar(motor: MotorTurno, eco: Variant) -> void` — Suma a la economía los deltas {id: número} (desafío de la semana y modo historia) y deja el primer punto de la serie con el
 - `static modificador(leyes: Dictionary, id: String) -> Dictionary` — Modificador `id` de leyes.json › desafio_semanal (para mostrar su nombre); {} si no existe.
 - `static verificador(clave: String, puntaje: int, huella: String) -> String` — Código corto (8 cifras hexadecimales) que une semana, puntaje y huella de la partida: un resultado copiado a mano con un
@@ -3289,6 +3290,11 @@
 - `static limpiar(tramos: Array[PackedVector2Array], mo: Dictionary, esc: Vector2) -> float` — Quita de cada tramo los quiebres que ese tipo no puede doblar, si cortar por ahí no lo aleja más de `corta_m` de la calle. Las
 - `static curvar(tramos: Array[PackedVector2Array], mo: Dictionary, esc: Vector2) -> Dictionary` — El recorrido con sus curvas, pasando por las estaciones: {pts, km_tramos, km, cerradas: [{p, m, i: estación anterior}], radios}.
 - `static minutos(kms: PackedFloat32Array, radios: PackedFloat32Array, ma: Dictionary) -> float` — Minutos de punta a punta. `ma`: {kmh: velocidad máxima, acel: m/s², parada_s, cruces_s: segundos por km en semáforos, lateral: m/s² que se
+
+## `UmbralEleccion` (`sim/umbral_eleccion.gd`)
+
+- `static de_ronda(m: MotorTurno, ronda: int = 0) -> float` — Umbral de la vuelta `ronda` (1 o 2); con 0, el de la vuelta que se juega ahora.
+- `static gana(m: MotorTurno, voto: float, ronda: int = 0) -> bool` — ¿El voto `voto` gana esa vuelta (0: la que se juega ahora)? 1ª: llega al umbral del juego; 2ª: pasa del 50 %.
 
 ## `UnidadFiscal` (`sim/unidad_fiscal.gd`)
 

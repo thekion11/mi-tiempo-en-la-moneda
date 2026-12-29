@@ -9860,8 +9860,8 @@ msgid "Voto duro (tu base, el piso ideológico): %s · voto blando: %s"
 msgstr "Core vote (your base, the ideological floor): %s · soft vote: %s"
 
 #: game/pantallas/pantalla_eleccion.gd:120
-msgid "Aviso: no llegaste al umbral, pero superaste el piso. Tienes %d semanas más de campaña para subir tu aprobación; en la segunda vuelta necesitas %.0f %%."
-msgstr "Notice: you didn't reach the threshold, but you passed the floor. You have %d more campaign weeks to raise your approval; in the runoff you need %.0f %%."
+msgid "Aviso: no llegaste al umbral, pero superaste el piso. Tienes %d semanas más de campaña para subir tu aprobación; en la segunda vuelta necesitas más del %.0f %%, sin ajuste por dificultad."
+msgstr "Notice: you didn't reach the threshold, but you passed the floor. You have %d more campaign weeks to raise your approval; in the runoff you need more than %.0f %%, with no difficulty adjustment."
 
 #: game/pantallas/pantalla_eleccion.gd:123
 msgid " (piso de segunda vuelta)"
@@ -9932,8 +9932,8 @@ msgid "Te faltaron %s para el umbral de %s, pero pasaste el piso de %s: hay segu
 msgstr "You were %s short of the %s threshold, but passed the %s floor: there's a runoff.%s"
 
 #: game/pantallas/pantalla_eleccion.gd:343
-msgid "Sacaste %s y necesitabas %s: te faltaron %s.%s"
-msgstr "You got %s and needed %s: you were %s short.%s"
+msgid "Sacaste %s y necesitabas más del %s: te faltaron %s.%s"
+msgstr "You got %s and needed more than %s: you were %s short.%s"
 
 #: game/pantallas/pantalla_eleccion.gd:68
 msgid "Asumir el gobierno"
@@ -17538,8 +17538,8 @@ msgstr "pts/wk"
 msgid "Confirmar el nivel"
 msgstr "Confirm the level"
 
-msgid "La aprobación quedó bajo %.0f %%."
-msgstr "Approval ended up below %.0f %%."
+msgid "La aprobación no pasó del %.0f %%."
+msgstr "Approval did not go above %.0f %%."
 
 msgid "Rival: %s."
 msgstr "Rival: %s."
