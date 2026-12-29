@@ -21,6 +21,8 @@ func _c() -> void:
 	var datos := Datos.cargar_todo()
 	_acelera(datos)
 	_bordes(datos)
+	_sin_caja(datos)
+	_varias(datos)
 	_replay(datos)
 	await _pantalla(datos)
 	Idioma.aplicar("es")
@@ -105,6 +107,50 @@ func _bordes(datos: Dictionary) -> void:
 	_check(not (n.mod.tecnologias._est() as Dictionary).has("impulso"), "no acelera la investigación")
 
 
+func _sin_caja(datos: Dictionary) -> void:
+	## Sin caja para el costo semanal no se avanza gratis, y la pantalla lo dice; sin ministerio o sin poder dar extra, no se aconseja darlo.
+	var m := _gob(datos)
+	var mt := m.mod.tecnologias
+	mt.iniciar(TEC)
+	_check(mt.aviso_impulso(TEC) == "puede", "se le puede dar extra")
+	m.presupuesto.asignar("min_ciencia", "medio", ["tec:" + TEC])
+	_check(mt.aviso_impulso(TEC) == "gana", "gana días")
+	m.estado.indicadores["fiscal"] = float(mt.definicion(TEC)["costo_fiscal_semanal"]) / 2.0
+	_check(mt.dias_impulso(TEC) == 0.0 and mt.aviso_impulso(TEC) == "sin_caja", "sin caja no promete días")
+	m.presupuesto.amanecer()
+	mt.amanecer()
+	_check(int(mt.activos()[TEC]) == 0 and not (mt._est() as Dictionary).has("impulso"), "sin caja no avanza ni con extra")
+	_fondos(m)
+	m.presupuesto._terminar("min_ciencia")
+	_check(mt.aviso_impulso(TEC) == "", "con el extra recién terminado no lo aconseja")
+	var n := _gob(datos)
+	n.mod.tecnologias.iniciar(TEC)
+	n.estado.gabinete.erase(n.gabinete.de_ministerio("min_ciencia"))
+	_check(n.mod.tecnologias.aviso_impulso(TEC) == "", "sin ministerio de Ciencia no lo aconseja")
+	var topes := ["pequeno", "medio", "grande"].map(func(x: String) -> float: return m.presupuesto.dias_investigacion_nivel("min_ciencia", x))
+	_check(float(topes[0]) > 0.0 and float(topes[0]) < float(topes[1]) and float(topes[1]) <= float(topes[2]) and float(topes[2]) <= mt.tope_impulso(), "días por refuerzo antes de pagar (%s)" % str(topes))
+
+
+func _varias(datos: Dictionary) -> void:
+	## Varias a la vez: cada una avanza lo que se anuncia; si termina la que marcaste, el extra sigue con las demás.
+	var m := _gob(datos)
+	var mt := m.mod.tecnologias
+	var ids: Array[String] = []
+	mt.iniciar(TEC)
+	for t in datos["leyes"]["tecnologias"]["catalogo"].slice(0, 2):  # la segunda, puesta a mano: los cupos se abren con el tiempo
+		if String(t["id"]) != TEC and ids.is_empty():
+			m.estado.extra["tec"]["activos"][String(t["id"])] = 0
+			ids.assign([TEC, String(t["id"])])
+	_check(mt.activos().size() == 2, "dos investigaciones en curso")
+	m.presupuesto.asignar("min_ciencia", "medio", ["tec:" + ids[0]])
+	var d0 := mt.dias_impulso(ids[0])
+	var d1 := mt.dias_impulso(ids[1])
+	m.presupuesto.amanecer()
+	_check(d0 > d1 and is_equal_approx(float(mt._est()["impulso"][ids[0]]), d0) and is_equal_approx(float(mt._est()["impulso"].get(ids[1], 0.0)), d1), "cada una lo suyo (%.1f y %.1f)" % [d0, d1])
+	mt.cancelar(ids[0])
+	_check(is_equal_approx(mt.dias_impulso(ids[1]), d0), "sin la que marcaste, la otra pasa a tener prioridad")
+
+
 func _replay(datos: Dictionary) -> void:
 	var resp: Array[Dictionary] = []
 	for q in datos["ideologia"]["preguntas"]:
@@ -149,6 +195,19 @@ func _pantalla(datos: Dictionary) -> void:
 			_check(l != null and l.text != "" and (con == (l.text.contains("gana") or l.text.contains("gains"))), "%s: el detalle dice cómo se acelera (%s)" % [idioma, l.text if l != null else "nada"])
 			_check(f._semanas.text.contains("+") == con, "%s: la ficha muestra los días ganados solo con extra (%s)" % [idioma, f._semanas.text])
 			_check(idioma == "es" or not (l.text + f._semanas.text).contains("semana"), "en inglés: %s / %s" % [l.text, f._semanas.text])
+			PanelPresupuesto._abierto = "min_ciencia"
+			var pp := PanelPresupuesto.crear(m, func(_t: String) -> void: pass, func() -> void: pass)
+			root.add_child(pp)
+			for i in 3:
+				await process_frame
+			var letras: Array = pp.find_children("*", "Label", true, false) + pp.find_children("*", "CheckButton", true, false)
+			_check(letras.any(func(x: Control) -> bool: return String(x.get("text")).begins_with("Investigación:" if idioma == "es" else "Research:") or String(x.get("text")).contains("Investigación: " if idioma == "es" else "Research: ")), "%s: el panel nombra la investigación" % idioma)
+			var dn := pp.find_child("DiasPorNivel", true, false) as Label
+			_check((dn != null) == (not con), "%s: los días de cada refuerzo se ven antes de pagar" % idioma)
+			_check(dn == null or (dn.text.count("+") == 3 and dn.size.x <= 390.0 and (idioma == "es" or not dn.text.contains("semana"))), "%s: %s" % [idioma, dn.text if dn != null else ""])
+			if dn != null:
+				print(dn.text)
+			pp.queue_free()
 			d.queue_free()
 			f.queue_free()
 			await process_frame

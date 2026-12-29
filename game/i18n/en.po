@@ -24156,3 +24156,9 @@ msgstr "neutral"
 
 msgid "%s de %d"
 msgstr "%s of %d"
+
+msgid "La caja no alcanza para su costo semanal: está en pausa hasta que se recupere."
+msgstr "There isn't enough cash for its weekly cost: it's on hold until the treasury recovers."
+
+msgid "Días por semana que gana una investigación con prioridad: %s (máximo %s)."
+msgstr "Days a week gained by a prioritized research program: %s (maximum %s)."

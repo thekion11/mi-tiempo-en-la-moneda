@@ -151,6 +151,16 @@ static func _detalle(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Ca
 				return
 			asignar.call())
 		niveles.add_child(b)
+	if cands.any(func(c: Dictionary) -> bool: return String(c["tipo"]) == "investigacion"):
+		v.add_child(_dias_por_nivel(motor, slot, p, m["niveles_posibles"]))
 	v.add_child(confirmar)
 	v.add_child(respuesta)
 	return v
+
+
+static func _dias_por_nivel(motor: MotorTurno, slot: String, p: Dictionary, posibles: Array) -> Label:
+	## Lo que cada refuerzo adelanta una investigación, antes de pagarlo: el grande puede dar lo mismo que el medio, porque hay un tope semanal.
+	var partes := posibles.map(func(n: String) -> String: return "%s +%s" % [Idioma.t(String(p["niveles"][n]["nombre"]).replace("Refuerzo ", "")), Tema.dec(motor.presupuesto.dias_investigacion_nivel(slot, n), 1)])
+	var l := Tema.etiqueta(Idioma.t("Días por semana que gana una investigación con prioridad: %s (máximo %s).") % [" · ".join(partes), Tema.dec(motor.mod.tecnologias.tope_impulso(), 1)], 11, Tema.TEXTO_SUAVE)
+	l.name = "DiasPorNivel"
+	return l

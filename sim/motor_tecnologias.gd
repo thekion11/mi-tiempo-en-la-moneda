@@ -208,17 +208,41 @@ func para_presupuesto() -> Dictionary:
 
 
 func dias_impulso(id: String) -> float:
-	## Días por semana que hoy adelanta el presupuesto extra, ya con el tope (para la interfaz).
-	return minf((_ref.get_ref() as MotorTurno).presupuesto.dias_investigacion(id), float(_cfg().get("impulso", {}).get("max_dias_semana", 0.0)))
+	## Días por semana que hoy adelanta el presupuesto extra, ya con el tope (para la interfaz). Sin caja para su costo semanal, ninguno.
+	return minf((_ref.get_ref() as MotorTurno).presupuesto.dias_investigacion(id), tope_impulso()) if con_caja(id) else 0.0
+
+
+func tope_impulso() -> float:
+	## Lo más que el presupuesto extra adelanta una investigación en una semana, en días.
+	return float(_cfg().get("impulso", {}).get("max_dias_semana", 0.0))
+
+
+func con_caja(id: String) -> bool:
+	## La caja alcanza para el costo semanal del programa; si no, esa semana está en pausa (como en amanecer).
+	return (_ref.get_ref() as MotorTurno).estado.ind("fiscal") >= float(definicion(id).get("costo_fiscal_semanal", 0.0))
+
+
+func aviso_impulso(id: String) -> String:
+	## Qué decir hoy de su avance con presupuesto extra: «gana» (días por semana), «sin_caja» (en pausa), «puede» (se le puede dar extra a
+	## Ciencia) o "" (no se puede: sin ese ministerio, con el extra recién terminado, sin fondos).
+	if not activos().has(id):
+		return ""
+	if not con_caja(id):
+		return "sin_caja"
+	if dias_impulso(id) > 0.0:
+		return "gana"
+	var slot := String(_cfg().get("impulso", _SIN_TEC).get("ministerio", ""))
+	return "puede" if slot != "" and not (_ref.get_ref() as MotorTurno).presupuesto.niveles_posibles(slot).is_empty() else ""
 
 
 func impulsar(id: String, dias: float) -> void:
 	## Suma días de avance a un programa en curso (con tope semanal); los que completan una semana la suman, y puede terminarlo.
-	if dias <= 0.0 or not activos().has(id):
+	## En pausa por falta de caja no avanza: el presupuesto extra acelera lo que se está pagando, no lo regala.
+	if dias <= 0.0 or not activos().has(id) or not con_caja(id):
 		return
 	var est := _est_rw()
 	var imp: Dictionary = est.get_or_add("impulso", {})
-	imp[id] = float(imp.get(id, 0.0)) + minf(dias, float(_cfg()["impulso"]["max_dias_semana"]))
+	imp[id] = float(imp.get(id, 0.0)) + minf(dias, tope_impulso())
 	var semana := float((_ref.get_ref() as MotorTurno).estado.dias_por_turno)
 	if float(imp[id]) < semana:
 		return

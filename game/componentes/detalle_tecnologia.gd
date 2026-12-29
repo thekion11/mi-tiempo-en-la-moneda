@@ -138,11 +138,19 @@ func _armar() -> void:
 	datos.add_child(_dato(Idioma.t("Costo por semana"), Idioma.t("≈ US$%d M") % roundi(UnidadFiscal.a_musd(motor.catalogo_leyes, float(t["costo_fiscal_semanal"])))))
 	_col.add_child(datos)
 	if est == "activa":  # n.º 40: el presupuesto extra a Ciencia la acelera
-		var dias := mt.dias_impulso(tec)
-		var ayuda := Tema.etiqueta(Idioma.t("Con el presupuesto extra de Ciencia gana %s días por semana.") % Tema.dec(dias, 1) if dias > 0.0
-				else Idioma.t("¿Más rápido? Dale presupuesto extra a Ciencia, en Hacienda: puede avanzar hasta un %d %% más por semana.") % roundi(100.0 * float(cfg["impulso"]["max_dias_semana"]) / motor.estado.dias_por_turno), 12, Tema.bien() if dias > 0.0 else Tema.ORO)
-		ayuda.name = "ImpulsoTec"
-		_col.add_child(ayuda)
+		var aviso := mt.aviso_impulso(tec)
+		var txt := ""
+		match aviso:
+			"gana":
+				txt = Idioma.t("Con el presupuesto extra de Ciencia gana %s días por semana.") % Tema.dec(mt.dias_impulso(tec), 1)
+			"sin_caja":
+				txt = Idioma.t("La caja no alcanza para su costo semanal: está en pausa hasta que se recupere.")
+			"puede":
+				txt = Idioma.t("¿Más rápido? Dale presupuesto extra a Ciencia, en Hacienda: puede avanzar hasta un %d %% más por semana.") % roundi(100.0 * mt.tope_impulso() / motor.estado.dias_por_turno)
+		if txt != "":
+			var ayuda := Tema.etiqueta(txt, 12, Tema.bien() if aviso == "gana" else Tema.ORO)
+			ayuda.name = "ImpulsoTec"
+			_col.add_child(ayuda)
 	_relaciones(mt, t)
 	_botones(mt, est)
 

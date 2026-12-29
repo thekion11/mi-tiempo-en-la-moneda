@@ -124,10 +124,11 @@ func _es_del_sector(carta_id: String, slot: String) -> bool:
 
 
 func _prioritarios(slot: String, a: Dictionary) -> Array:
-	## Ids de las propuestas prioritarias: las que marcó el jugador (y siguen vivas) o, si no marcó ninguna, las primeras del sector hasta el máximo.
+	## Ids de las propuestas prioritarias: las que marcaste (y siguen vivas) o, si no marcaste ninguna o ya terminaron todas, las primeras del
+	## sector hasta el máximo.
 	var vivos: Array = _sector(slot).map(func(x: Dictionary) -> String: return String(x["carta_id"]))
 	var elegidas: Array = (a["prio"] as Array).filter(func(id: String) -> bool: return vivos.has(id))
-	return elegidas if not (a["prio"] as Array).is_empty() else vivos.slice(0, int(_cfg()["max_prioridades"]))
+	return elegidas if not elegidas.is_empty() else vivos.slice(0, int(_cfg()["max_prioridades"]))
 
 
 func _efecto(nivel: String, f: float) -> Dictionary:
@@ -328,6 +329,11 @@ func dias_investigacion(tec: String) -> float:
 				var ef := _efecto(String(act["nivel"]), fraccion_alineada(String(slot)))
 				return float(ef["dias_obra_prioridad"] if _prioritarios(String(slot), act).has(String(x["carta_id"])) else ef["dias_obra_propia"])
 	return 0.0
+
+
+func dias_investigacion_nivel(slot: String, nivel: String) -> float:
+	## Días por semana que un refuerzo de ese nivel le sumaría hoy a una investigación priorizada, ya con su tope (para elegir antes de pagar).
+	return minf(float(_efecto(nivel, fraccion_alineada(slot))["dias_obra_prioridad"]), (_ref.get_ref() as MotorTurno).mod.tecnologias.tope_impulso())
 
 
 func _incidente(slot: String, f: float) -> void:
