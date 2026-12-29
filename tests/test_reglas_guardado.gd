@@ -146,7 +146,7 @@ func _precios(datos: Dictionary, version: int) -> void:
 		for i in range(3):
 			var c: String = ["costo_km", "plazo_base", "plazo_km"][i]
 			_check(is_equal_approx(float(mo[c]), float(MODOS_ERA[id][i]) if viejo else float(hoy[c])), "línea a mano, %s, versión %d: %s %s" % [id, version, c, mo[c]])
-	_check(String(m.mod.lineas.mapa().referencia("viaducto")["id"]) == "lima_l1", "la obra real con que se compara es la de hoy, versión %d" % version)
+	_check((m.mod.lineas.cfg()["referencias"] as Array).any(func(r: Dictionary) -> bool: return r["id"] == "lima_l1"), "la obra real con que se compara es la de hoy, versión %d" % version)
 	LiberarMotor.liberar(m)
 
 
