@@ -4,6 +4,9 @@ extends SceneTree
 ## próxima presidencial es a los 4: el camino es ahora la carrera de tu delfín por la candidatura de tu sector, sin decir quién ganó la
 ## presidencia. Prueba, con tu sector gobernando y sin él, y con los dos cierres sorteados (bien y mal): ninguna línea del epílogo afirma que
 ## alguien ganó o perdió una elección presidencial, y la línea de quién gobierna sigue a SucesionCarrera.
+## Repaso 29-dic, «Qué fue de ellos» de la pantalla de fin (en español y en inglés): si quien te dio la espalda es tu ministro de Hacienda,
+## su tarjeta dice el destino «traicion» y no uno de Hacienda que contradiga al epílogo; si el traidor es un ministro de Hacienda que ya
+## salió del gabinete, aparece como extitular y no con la misma cartera que el titular de hoy.
 
 var _fallos := 0
 
@@ -29,6 +32,45 @@ func _caso(datos: Dictionary, aprob: float) -> Array:
 
 
 func _init() -> void:
+	_correr.call_deferred()  # Idioma.aplicar("en") dentro de _init cierra el proceso: las pruebas en inglés van diferidas
+
+
+func _fin_con_traidor(datos: Dictionary, traidor_de: Callable) -> Array:
+	## Periodo terminado con un portazo de quien elija `traidor_de` (recibe el motor): [motor, id del traidor, final del periodo].
+	var m := AyudaV2.gobierno(datos, 7301)
+	m.mandato.finalizar("fin_mandato")
+	var tr := String(traidor_de.call(m))
+	m.estado.extra["personajes_arcos"] = {"cursor": 0, "ult": -1000, "pend": {}, "vividos": {str(m.estado.ciclo): {tr: ["traicion"]}}, "prom": {}, "acum": {}}
+	return [m, tr, m.mandato.epilogo()]
+
+
+func _hacienda(m: MotorTurno, en_gabinete: bool) -> String:
+	for id in m.catalogo_ministros:
+		if String(m.catalogo_ministros[id].get("ministerio", "")) == "min_hacienda" and m.estado.gabinete.has(id) == en_gabinete:
+			return String(id)
+	return ""
+
+
+func _destinos_coherentes(datos: Dictionary, idioma: String) -> void:
+	Idioma.aplicar(idioma)
+	var tx := Desenlaces.textos()
+	var a := _fin_con_traidor(datos, func(m: MotorTurno) -> String: return _hacienda(m, true))
+	var nombre := String(TranslationServer.translate(String(FichasPersonajes.base(a[0], String(a[1]))["nombre"])))
+	var trai := String(tx["personas"]["traicion"]).format({"traicion": nombre})
+	_check(String(a[1]) != "" and "\n".join(a[2]["parrafos"]).contains(trai), "[%s] el epílogo cuenta que tu ministro de Hacienda te dio la espalda" % idioma)
+	for d in a[2]["destinos"]:
+		if String(d["id"]) == String(a[1]):
+			_check(String(d["clave"]) == "traicion", "[%s] el ministro de Hacienda que te traicionó tiene el destino del traidor, no %s (%s)" % [idioma, d["clave"], d["texto"]])
+	_check((a[2]["destinos"] as Array).any(func(d: Dictionary) -> bool: return String(d["id"]) == String(a[1])), "[%s] el traidor aparece en «Qué fue de ellos»" % idioma)
+	var b := _fin_con_traidor(datos, func(m: MotorTurno) -> String: return _hacienda(m, false))
+	var cartera := String(b[0].catalogo_ministros[_hacienda(b[0], true)]["cartera"])
+	var ex := String(tx["cargos"]["extitular"]).format({"cartera": TranslationServer.translate(cartera)})
+	var cargos: Array = (b[2]["destinos"] as Array).map(func(d: Dictionary) -> String: return String(d["cargo"]))
+	_check(cargos.count(cartera) == 1 and cargos.has(ex), "[%s] el exministro de Hacienda que te traicionó sale como «%s», no con la cartera del titular (%s)" % [idioma, ex, cargos])
+	_check(ex.begins_with("Extitular del " if idioma == "es" else "Former head of the "), "[%s] forma de extitular (%s)" % [idioma, ex])
+
+
+func _correr() -> void:
 	Idioma.aplicar("es")
 	var datos := Datos.cargar_todo()
 	var c: Dictionary = datos["leyes"]["sucesion"]
@@ -51,5 +93,7 @@ func _init() -> void:
 	for k in ["lineas.campana_bien", "lineas.campana_mal", "lineas.silencio", "titulos.campana_mal"]:
 		var t := String(en.get("expresidente." + k, ""))
 		_check(t != "" and not (t.contains(" won") or t.contains(" lost")), "inglés de %s sin resultado de elección (%s)" % [k, t])
+	_destinos_coherentes(datos, "es")
+	_destinos_coherentes(datos, "en")
 	print("test_sucesor_coherente: %s" % ("OK" if _fallos == 0 else "%d fallos" % _fallos))
 	quit(1 if _fallos > 0 else 0)

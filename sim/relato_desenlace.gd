@@ -204,7 +204,12 @@ static func _destino(m: MotorTurno, pj: String, clave: String) -> Dictionary:
 	var t := _elegir(m, clave, pj)
 	if b.is_empty() or t == "":
 		return {}
-	return {"id": pj, "nombre": String(b["nombre"]), "cargo": String(b.get("cargo", "")), "texto": t, "clave": clave}
+	var cargo := String(b.get("cargo", ""))
+	if String(b.get("tipo", "")) == "ministro" and not m.estado.gabinete.has(pj) and cargo != "":
+		# repaso 29-dic: quien dejó el gabinete (p. ej. el ministro de Hacienda reemplazado que después te traicionó) no aparece con la
+		# misma cartera que el titular de hoy; la forma es neutra en género (los ministros no traen género en los datos)
+		cargo = String(_tx().get("cargos", {}).get("extitular", "{cartera}")).format({"cartera": _t(cargo)})
+	return {"id": pj, "nombre": String(b["nombre"]), "cargo": cargo, "texto": t, "clave": clave}
 
 
 static func destinos(m: MotorTurno, r: Dictionary) -> Array[Dictionary]:
@@ -228,10 +233,13 @@ static func destinos(m: MotorTurno, r: Dictionary) -> Array[Dictionary]:
 		pares.append([_de_grupo(m, "prensa", false), "prensa_" + ("caido" if motivo == "crisis" else String(r["tramo"]))])
 	var res: Array[Dictionary] = []
 	var vistos := {}
+	var traidor := String(r.get("traicion_id", ""))
 	for par in pares:
 		if String(par[0]) == "" or vistos.has(par[0]):
 			continue
-		var d := _destino(m, String(par[0]), String(par[1]))
+		# repaso 29-dic: quien te dio la espalda (el epílogo lo dice) tiene siempre el destino «traicion», aunque ocupe otro lugar de la
+		# lista (tu ministro de Hacienda, la jefatura opositora, la prensa o el partido); si no, su tarjeta contradecía al epílogo
+		var d := _destino(m, String(par[0]), "traicion" if traidor != "" and String(par[0]) == traidor else String(par[1]))
 		if not d.is_empty():
 			vistos[par[0]] = true
 			res.append(d)

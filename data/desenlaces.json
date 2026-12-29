@@ -189,6 +189,9 @@
       "{n} obras"
     ]
   },
+  "cargos": {
+    "extitular": "Extitular del {cartera}"
+  },
   "destinos": {
     "hacienda_bien": [
       "Pasó al directorio de un banco y escribe una columna dominical sobre disciplina fiscal.",
