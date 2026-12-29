@@ -1,7 +1,7 @@
 extends SceneTree
 ## Obra sin región y botones secundarios de la pantalla final (27-dic-2026, repaso conjunto). Una carta de obra jugada sin tocar una
 ## región deja la obra con región vacía: los textos decían « · 26 semanas de obra», «Fase 5 de 5: Inauguración ·  · faltan…» y «Buses
-## nuevos en .»; ahora dicen «todo el país». Y «Guardar imagen para compartir» quedaba oscuro sobre oscuro al pasar el puntero o con foco.
+## nuevos en .»; ahora dicen «todo el país» (y la ficha y la lista no nombran un lugar: repaso 29-dic). Y «Guardar imagen para compartir» quedaba oscuro sobre oscuro al pasar el puntero o con foco.
 
 var _fallos := 0
 
@@ -56,7 +56,9 @@ func _correr() -> void:
 		var tl := _textos(lista)
 		for t in tl:
 			_check(not _malo(t), "%s: lista de obras con la región vacía: «%s»" % [idioma, t])
-		_check(tl.any(func(t: String) -> bool: return t.contains(Idioma.t(NombreRegion.TODO_EL_PAIS))), "%s: la fila de la obra dice «%s»" % [idioma, Idioma.t(NombreRegion.TODO_EL_PAIS)])
+		# repaso 29-dic: sin región la fila no nombra un lugar (un efecto regional cae en una sola región que elige la simulación)
+		_check(not tl.any(func(t: String) -> bool: return t.contains(Idioma.t(NombreRegion.TODO_EL_PAIS))), "%s: la fila de una obra sin región no dice «%s»" % [idioma, Idioma.t(NombreRegion.TODO_EL_PAIS)])
+		_check(tl.any(func(t: String) -> bool: return t.contains(Idioma.t("Fase %d de 5: %s · faltan ~%s").get_slice("%", 0).strip_edges())), "%s: la fila de la obra sin región muestra su fase" % idioma)
 		lista.queue_free()
 		for o in sin:
 			for t in Inauguracion.detalles(m, o):
@@ -76,7 +78,10 @@ func _correr() -> void:
 			for t in textos:
 				_check(not _malo(t), "%s: pantalla de inauguración con la región vacía: «%s»" % [idioma, t])
 			var pais := Idioma.t(NombreRegion.TODO_EL_PAIS)
-			_check(textos.any(func(t: String) -> bool: return t.to_lower().contains(pais.to_lower())), "%s: la inauguración dice dónde: «%s»" % [idioma, pais])
+			_check(not textos.any(func(t: String) -> bool: return t.to_lower().begins_with(pais.to_lower() + " ·")), "%s: la ficha de la inauguración no pone «%s» como lugar" % [idioma, pais])
+			if not bool(o.get("sin_duracion", false)):
+				var dur := Idioma.t("%s de obra").get_slice("%s", 1).strip_edges()
+				_check(textos.any(func(t: String) -> bool: return t.ends_with(dur) or t.contains(dur + " (")), "%s: la ficha de la inauguración muestra la duración («%s»)" % [idioma, dur])
 			ina.queue_free()
 		_check(NombreRegion.de_id(m.regiones.catalogo, "") == Idioma.t(NombreRegion.TODO_EL_PAIS), "%s: sin región, «todo el país»" % idioma)
 		await process_frame
