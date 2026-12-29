@@ -210,7 +210,7 @@ static func globo(a: Dictionary, i: int, antes: float, cerca := 0.0) -> String:
 		for k in [i - 1, i]:
 			if k >= 0 and k < kms.size():
 				d.append(Idioma.t("%s m") % Tema.miles(roundi(kms[k] * 100.0) * 10))
-		donde = Idioma.t("A %s") % Idioma.t(" y ").join(d)
+		donde = Idioma.t("Queda a %s") % Idioma.t(" y ").join(d)
 	var cambia := float(a["nota"]) - antes
 	if cerca > 0.0:
 		donde += "\n" + Idioma.t("%s personas cerca") % miles_de(cerca)

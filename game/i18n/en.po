@@ -21312,9 +21312,6 @@ msgstr "Each new line this term excites people less: this one yields %d%% of the
 msgid "Costo por kilómetro, contra una obra real"
 msgstr "Cost per kilometer, against a real project"
 
-msgid "Tu línea"
-msgstr "Your line"
-
 msgid "US$ %s M por km"
 msgstr "US$%s M per km"
 
@@ -22413,9 +22410,6 @@ msgstr "Spare: %d to %d"
 msgid "Con más de reserva, un día difícil te pilla con qué responder."
 msgstr "With more spares, a hard day finds you ready."
 
-msgid "Jugar esta carta"
-msgstr "Play this card"
-
 msgid "Toca una carta para ver qué pasaría."
 msgstr "Tap a card to see what would happen."
 
@@ -22430,9 +22424,6 @@ msgstr "No spares"
 
 msgid "Aprob. %s"
 msgstr "Approval %s"
-
-msgid "Riesgo %s"
-msgstr "Risk %s"
 
 msgid "Hoy no se puede"
 msgstr "Not possible today"
@@ -22477,3 +22468,6 @@ msgstr "a thousand people with no other nearby"
 
 msgid "ya tenían"
 msgstr "already had one"
+
+msgid "Queda a %s"
+msgstr "%s from its neighbors"
