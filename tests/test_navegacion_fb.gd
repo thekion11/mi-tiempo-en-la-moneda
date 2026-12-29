@@ -374,7 +374,7 @@ func _contextos(main: Node) -> void:
 			break
 		await process_frame
 	await _cuadros(2)
-	_check(dia._zona_panel.find_children("PulsacionLarga", "Node", true, false).size() > 0, "#24 agenda legislativa del Congreso")
+	_check(CachePanel.vigente(dia) != null and CachePanel.vigente(dia).find_children("PulsacionLarga", "Node", true, false).size() > 0, "#24 agenda legislativa del Congreso")  # en el panel a la vista, no en uno guardado oculto
 	PanelBalas.abrir(dia._capa, dia._r["baul"], m, func(_t: String) -> void: pass, func() -> void: pass)
 	await _cuadros(2)
 	var baul := dia._capa.get_children().filter(func(h: Node) -> bool: return _vivo(h) and h != dia._toast and not h.find_children("PulsacionLarga", "Node", true, false).is_empty())

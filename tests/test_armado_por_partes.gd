@@ -3,6 +3,12 @@ extends SceneTree
 ## partes (ArmadoPorPartes): lo que cabe en la vista en el acto y el resto en los cuadros siguientes. Esta prueba comprueba que
 ## el panel armado por partes queda igual, pieza por pieza, al armado de una vez (orden, textos, visibilidad, foco, ratón y siglas
 ## tocables), que en el cuadro de la apertura se arma solo una parte, y el armador en sí (pliegue, columnas, piezas anidadas).
+## También: el escritorio ancho (dos columnas, cada una con su pliegue), tocar una institución mientras el Congreso se arma (sin
+## botones repetidos y sin quedar ocupado), que un panel liberado a medio armar, o sin entrar nunca al árbol, no retenga nada, y
+## que un panel guardado no se reutilice si la interfaz fijó por fuera algo que muestra (_interfaz_fija).
+##
+## Ojo al esperar el final: la agenda legislativa no va en la cola del armador sino con Diferido (se arma en el cuadro siguiente
+## al que entra su columna), así que después de que ArmadoPorPartes.ocupado() vuelve a false faltan dos cuadros más para verla.
 
 var _fallos := 0
 
@@ -103,6 +109,9 @@ func _correr() -> void:
 	await _igual_que_de_una(dia, "comite")
 	await _igual_que_de_una(dia, "gabinete")
 	await _congreso_directo(dia)
+	await _institucion_a_medio_armar(dia)
+	await _interfaz_fija(dia)
+	await _horizontal(main)
 	main.queue_free()
 	await _cuadros(2)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Tutorial.ruta))
@@ -120,9 +129,6 @@ func _armador() -> void:
 	var a := ArmadoPorPartes.new(100.0, [col])
 	for i in range(10):
 		a.poner(col, func() -> Node:
-			var l := Label.new()
-			l.name = "P%d" % i
-			l.custom_minimum_size = Vector2(10, 30)
 			if i == 5:  # una pieza que reparte sus partes
 				var sub := VBoxContainer.new()
 				sub.name = "Sub"
@@ -132,6 +138,9 @@ func _armador() -> void:
 						x.name = "S%d" % j
 						return x)
 				return sub
+			var l := Label.new()
+			l.name = "P%d" % i
+			l.custom_minimum_size = Vector2(10, 30)
 			return l)
 	_check(col.get_child_count() == 3 and a.pendientes() == 7, "hasta el pliegue (100 px) se arman en el acto 3 piezas de 30 px más su separación (%d, %d en cola)" % [col.get_child_count(), a.pendientes()])
 	raiz.add_child(col)
@@ -164,11 +173,69 @@ func _armador() -> void:
 			return l)
 	raiz.add_child(col4)
 	d.seguir(col4)
+	var n_al_cerrar := col4.get_child_count()
+	_check(n_al_cerrar < 5 and d.pendientes() > 0 and ArmadoPorPartes.ocupado(), "precondición: col4 queda a medio armar (%d piezas, %d en cola)" % [n_al_cerrar, d.pendientes()])
+	await _cuadros(1)
 	col4.queue_free()
 	await _cuadros(3)
-	_check(true, "un panel liberado antes de terminar no arma más (sin errores)")
+	_check(d.pendientes() == 0, "un panel liberado antes de terminar no arma más: su cola queda vacía (%d)" % d.pendientes())
+	_check(not ArmadoPorPartes.ocupado(), "tras liberarlo a medio armar, ocupado() vuelve a false (la corrutina terminó sin errores)")
+	await _dos_columnas(raiz)
 	raiz.queue_free()
 	await _cuadros(1)
+	_check(_sin_retener(false), "un panel liberado sin entrar nunca al árbol suelta su cola: armador, funciones y lo que nombran se liberan")
+	_check(_sin_retener(true), "cancelar() antes de liberar también suelta todo")
+
+
+func _dos_columnas(raiz: Control) -> void:
+	## Escritorio ancho: dos columnas, cada una con su propio pliegue.
+	var dos := HBoxContainer.new()
+	var izq := VBoxContainer.new()
+	var der := VBoxContainer.new()
+	dos.add_child(izq)
+	dos.add_child(der)
+	var a := ArmadoPorPartes.new(100.0, [izq, der])
+	for i in range(6):
+		for c: VBoxContainer in [izq, der]:
+			a.poner(c, func() -> Node:
+				var l := Label.new()
+				l.name = "%s%d" % ["I" if c == izq else "D", i]
+				l.custom_minimum_size = Vector2(10, 30)
+				return l)
+	_check(izq.get_child_count() == 3 and der.get_child_count() == 3 and a.pendientes() == 6, "dos columnas: cada una arma en el acto hasta su propio pliegue (%d y %d, %d en cola)" % [izq.get_child_count(), der.get_child_count(), a.pendientes()])
+	raiz.add_child(dos)
+	a.seguir(dos)
+	await _cuadros(4)
+	_check(izq.get_children().map(func(h: Node) -> String: return String(h.name)) == ["I0", "I1", "I2", "I3", "I4", "I5"] and der.get_children().map(func(h: Node) -> String: return String(h.name)) == ["D0", "D1", "D2", "D3", "D4", "D5"], "dos columnas: el resto llega en orden a cada una")
+	dos.queue_free()
+
+
+func _sin_retener(cancelando: bool) -> bool:
+	## Un armador con piezas pendientes cuyo panel se libera sin haber entrado al árbol (o tras cancelar): el centinela que nombra
+	## una de sus funciones no debe quedar vivo (antes, armador, cola y funciones se retenían entre sí).
+	var ref := _armado_suelto(cancelando)
+	return ref.get_ref() == null
+
+
+func _armado_suelto(cancelando: bool) -> WeakRef:
+	var centinela := RefCounted.new()
+	var ref: WeakRef = weakref(centinela)
+	var col := VBoxContainer.new()
+	var a := ArmadoPorPartes.new(10.0, [col])
+	for i in range(4):
+		a.poner(col, func() -> Node:
+			var l := Label.new()
+			l.custom_minimum_size = Vector2(10, 30)
+			l.set_meta("centinela", centinela)
+			ArmadoPorPartes.en(a, l, func() -> Node: return null)  # la función nombra al armador: el ciclo de antes
+			return l)
+	var sc := ScrollContainer.new()
+	sc.add_child(col)
+	a.seguir(sc)
+	if cancelando:
+		a.cancelar()
+	sc.free()
+	return ref
 
 
 func _armar_en_zona(dia: PantallaDia, cual: String, por_partes: bool) -> Control:
@@ -227,3 +294,134 @@ func _congreso_directo(dia: PantallaDia) -> void:
 	c.queue_free()  # cerrado a medio armar
 	await _cuadros(8)
 	_check(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT) == sueltos, "cerrar un panel a medio armar no deja piezas sueltas (%d antes, %d después)" % [sueltos, Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)])
+
+
+func _hasta_libre() -> void:
+	## Hasta que el armado termine, más los dos cuadros de lo que va con Diferido (la agenda).
+	for i in range(3000):
+		if not ArmadoPorPartes.ocupado():
+			break
+		await process_frame
+	await _cuadros(2)
+
+
+func _institucion_a_medio_armar(dia: PantallaDia) -> void:
+	## Tocar una institución mientras el Congreso todavía se arma: la columna se rehace en el acto y lo que faltaba de la vieja no
+	## llega encima (antes: botones repetidos y, con un padre ya liberado, la corrutina moría y ocupado() quedaba en true).
+	ArmadoPorPartes.presupuesto_ms = 0.0  # una pieza por cuadro: da tiempo de tocar a medio armar
+	dia._abrir_panel("mapa")
+	for h in dia._zona_panel.get_children():
+		h.queue_free()
+	await _cuadros(2)
+	dia._abrir_panel("congreso")
+	var p: Control = CachePanel.vigente(dia)
+	var tocado := ""
+	for i in range(3000):
+		await process_frame
+		var bs: Array = p.find_children("*", "Button", true, false).filter(func(b: Node) -> bool: return b.has_meta("institucion") and not b.is_queued_for_deletion())
+		if bs.size() >= 2 and ArmadoPorPartes.ocupado():
+			tocado = String((bs[1] as Node).get_meta("institucion"))
+			(bs[1] as Button).pressed.emit()
+			break
+	ArmadoPorPartes.presupuesto_ms = ArmadoPorPartes.PRESUPUESTO_MS
+	_check(tocado != "", "precondición: se tocó una institución con el Congreso a medio armar")
+	await _hasta_libre()
+	_check(not ArmadoPorPartes.ocupado(), "tras tocar a medio armar, ocupado() vuelve a false")
+	var ids: Array = p.find_children("*", "Button", true, false).filter(func(b: Node) -> bool: return b.has_meta("institucion") and not b.is_queued_for_deletion()).map(func(b: Node) -> String: return String(b.get_meta("institucion")))
+	var unicos := {}
+	for x in ids:
+		unicos[x] = true
+	var n_cat: int = dia.motor.mod.instituciones.catalogo.size()
+	_check(ids.size() == unicos.size() and ids.size() <= n_cat and ids.size() > 1, "sin botones de institución repetidos (%d botones, %d distintos, %d en el catálogo)" % [ids.size(), unicos.size(), n_cat])
+	var fichas: Array = p.find_children("*", "PanelContainer", true, false).filter(func(f: Node) -> bool: return f.has_meta("ficha") and not f.is_queued_for_deletion())
+	_check(fichas.size() == 1 and String((fichas[0] as Node).get_meta("ficha")) == tocado, "la ficha de la institución tocada se abre una sola vez (%d)" % fichas.size())
+	var cols: Array = p.find_children("PanelInstituciones", "", true, false).filter(func(c: Node) -> bool: return not c.is_queued_for_deletion())
+	_check(cols.size() == 1, "una sola columna de instituciones (%d)" % cols.size())
+
+
+func _horizontal(main: Node) -> void:
+	## Escritorio ancho: Congreso en dos columnas, cada una con su pliegue, igual al armado de una vez.
+	var tam := root.size
+	var aspecto := root.content_scale_aspect
+	var lienzo := root.content_scale_size
+	Disposicion.escritorio = true
+	root.size = Vector2i(1280, 720)
+	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+	root.content_scale_size = Disposicion.base(Vector2i(1280, 720))
+	main.mostrar_dia(false)
+	await _cuadros(4)
+	var dia: PantallaDia = main._pantalla
+	for h in dia._capa.get_children():
+		if h != dia._toast:
+			h.queue_free()
+	await _cuadros(2)
+	_check(Disposicion.activa(), "precondición: formato horizontal")
+	await _igual_que_de_una(dia, "congreso")
+	var p := await _armar_en_zona(dia, "congreso", true)
+	var dos: Array = p.find_children("*", "HBoxContainer", true, false).filter(func(h: Node) -> bool: return h.get_child_count() == 2 and h.get_child(0) is VBoxContainer and h.get_child(1) is VBoxContainer and h.get_parent() is ScrollContainer)
+	_check(dos.size() == 1, "horizontal: Congreso en dos columnas")
+	if dos.size() == 1:
+		var izq: Node = (dos[0] as Node).get_child(0)
+		var der: Node = (dos[0] as Node).get_child(1)
+		var n_izq := izq.get_child_count()
+		var n_der := der.get_child_count()
+		await _hasta_libre()
+		_check(n_izq > 0 and n_der > 0, "horizontal: las dos columnas arman algo en el acto (%d y %d)" % [n_izq, n_der])
+		_check(n_der < der.get_child_count(), "horizontal: la columna derecha tiene su propio pliegue (%d de %d en el acto)" % [n_der, der.get_child_count()])
+	Disposicion.escritorio = false
+	root.size = tam
+	root.content_scale_aspect = aspecto
+	root.content_scale_size = lienzo
+
+
+func _interfaz_fija(dia: PantallaDia) -> void:
+	## FPS (29-dic-2026): lo que la interfaz fija por fuera antes de abrir un panel guardado (Despacho › «Negociar votos», el atajo de
+	## promesas al canje) o al abrir o cerrar una sección lo rehace; la pestaña de Gestión elegida dentro queda en su huella; y la
+	## burbuja de primera vez del panel anterior no queda encima del guardado que vuelve (§R9).
+	dia._abrir_panel("congreso")
+	await _cuadros(1)
+	var pc := CachePanel.vigente(dia)
+	dia._abrir_panel("gabinete")
+	await _cuadros(1)
+	var pg := CachePanel.vigente(dia)
+	SeccionBancadas.abierto = "carta_cualquiera"
+	dia._abrir_panel("congreso")
+	await _cuadros(1)
+	_check(not is_same(CachePanel.vigente(dia), pc), "FPS: con otra sección de bancadas abierta, Congreso se rehace (no el guardado)")
+	SeccionBancadas.abierto = ""
+	PanelCanjePromesa.destacada = "carta_cualquiera"
+	dia._abrir_panel("gabinete")
+	await _cuadros(1)
+	_check(not is_same(CachePanel.vigente(dia), pg), "FPS: con una promesa destacada para el canje, Gestión se rehace (no la guardada)")
+	PanelCanjePromesa.destacada = ""
+	dia._abrir_panel("gabinete")
+	await _cuadros(1)
+	pg = CachePanel.vigente(dia)
+	var gest: Array = pg.find_children("*", "PanelGestion", true, false)
+	_check(gest.size() == 1, "precondición: Gestión en la zona")
+	if gest.size() == 1:
+		PanelGestion.pestana = "coalicion"
+		(gest[0] as PanelGestion).reconstruir()
+		dia._abrir_panel("congreso")
+		await _cuadros(1)
+		dia._abrir_panel("gabinete")
+		await _cuadros(1)
+		_check(is_same(CachePanel.vigente(dia), pg), "FPS: cambiar de pestaña dentro de Gestión deja su huella al día: volver la reutiliza")
+		dia._abrir_panel("congreso")
+		PanelGestion.pestana = "gabinete"
+		dia._abrir_panel("gabinete")
+		await _cuadros(1)
+		_check(not is_same(CachePanel.vigente(dia), pg), "FPS: si la pestaña cambió por fuera, Gestión se rehace en ella")
+	AvisoPersonaje.en_pruebas = true
+	dia._abrir_panel("congreso")
+	await _cuadros(1)
+	pc = CachePanel.vigente(dia)
+	dia._abrir_panel("gabinete")
+	await _cuadros(1)
+	AvisoPersonaje.mostrar(dia._capa, Elenco.linea("jefe_gabinete", "Prueba: burbuja de primera vez de Gestión."))
+	_check(AvisoPersonaje.actual(dia._capa) != null, "precondición: hay una burbuja sobre Gestión")
+	dia._abrir_panel("congreso")
+	_check(is_same(CachePanel.vigente(dia), pc) and AvisoPersonaje.actual(dia._capa) == null, "FPS: volver a un panel guardado cierra la burbuja del anterior (§R9)")
+	AvisoPersonaje.en_pruebas = false
+	dia._abrir_panel("mapa")
+	await _cuadros(2)

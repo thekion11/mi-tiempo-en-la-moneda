@@ -383,6 +383,8 @@ func _abrir_panel(cual: String) -> void:
 		return
 	var pie := (_btn_deleg.get_parent().get_parent() as Control).get_combined_minimum_size().y  # la fila de botones: 66 px, 58 en pantalla baja (con 66 fijos asomaba el Corrector)
 	_zona_panel.offset_bottom = -pie if cual == "gabinete" and not horizontal else 0.0  # con Gabinete, la fila de Jugar/avanzar queda en su sitio
+	var av := AvisoPersonaje.actual(_capa)  # §R9: la burbuja del panel anterior no tapa el nuevo (tampoco el guardado que vuelve)
+	if av != null and (reusar == null or antes != cual): av.cerrar()  # (§R11: en dos líneas, gdlint no acepta «; if»)
 	if reusar != null:
 		TransicionVista.panel(reusar, antes, cual)
 		return
@@ -413,8 +415,6 @@ func _abrir_panel(cual: String) -> void:
 					_refrescar(), true)
 	var m := MarcoPanel.crear(contenido, cual, horizontal, get_viewport_rect().size.x)
 	_zona_panel.add_child(m); CachePanel.marcar(self, cual, m)
-	var av := AvisoPersonaje.actual(_capa)  # §R9: la burbuja del panel anterior no tapa el nuevo
-	if av != null: av.cerrar()  # (§R11: en dos líneas, gdlint no acepta «; if»)
 	TransicionVista.panel(m, antes, cual); PrimeraVez.panel(_capa, cual); GlosarioContextual.marcar.call_deferred(m)  # entra desde el lado al que se navega; #81: ayuda de primera vez; R2: siglas tocables
 
 

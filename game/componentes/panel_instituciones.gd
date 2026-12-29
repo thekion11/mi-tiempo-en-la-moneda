@@ -35,7 +35,9 @@ static func crear_en(a: ArmadoPorPartes, padre: Node, motor: MotorTurno, al_camb
 
 
 static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, sel: Dictionary, a: ArmadoPorPartes = null) -> void:
-	## Con `a`, cada pieza pasa por el armado por partes; sin él (al rearmar tras un toque), todo en el acto.
+	## Con `a`, cada pieza pasa por el armado por partes; sin él (al rearmar tras un toque), todo en el acto. Al rearmar mientras el
+	## Congreso aún se arma, lo que faltaba de la columna vieja se descarta (si no, llegaría encima de la nueva, repetido).
+	ArmadoPorPartes.descartar(col)
 	for h in col.get_children():
 		col.remove_child(h)
 		h.queue_free()

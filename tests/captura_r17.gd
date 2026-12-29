@@ -141,7 +141,9 @@ func _correr() -> void:
 	print("captura: congreso")
 	dia._abrir_panel("congreso")
 	await process_frame
-	var bt := root.find_child("BotonTabla", true, false) as Control
+	while ArmadoPorPartes.ocupado():  # Congreso arma lo de abajo en los cuadros siguientes (FPS 29-dic-2026)
+		await process_frame
+	var bt := CachePanel.vigente(dia).find_child("BotonTabla", true, false) as Control
 	if bt != null:
 		await _ver(bt)
 	await _guardar("07_congreso_boton")

@@ -158,6 +158,8 @@ func _una(semilla: int, idx: int = 0) -> void:
 		dia._abrir_panel(panel)
 		await process_frame
 		await process_frame
+		while ArmadoPorPartes.ocupado():  # Congreso arma lo de abajo en los cuadros siguientes (FPS 29-dic-2026): se revisa entero
+			await process_frame
 		_check_tactil(dia, "panel " + panel)
 		if panel == "comite":
 			var b3: Array = dia._zona_panel.find_children("*", "Button", true, false).filter(func(b: Node) -> bool: return b.text == "3D")
@@ -181,7 +183,8 @@ func _una(semilla: int, idx: int = 0) -> void:
 
 
 func _botones(dia: Node, texto: String) -> Array:
-	return dia._zona_panel.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text.begins_with(texto) and not b.disabled)
+	var v: Node = CachePanel.vigente(dia)  # Congreso, Gabinete y Nación pueden quedar guardados ocultos en la zona
+	return (v if v != null else dia._zona_panel).find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text.begins_with(texto) and not b.disabled)
 
 
 func _check_tactil(raiz: Node, donde: String) -> void:

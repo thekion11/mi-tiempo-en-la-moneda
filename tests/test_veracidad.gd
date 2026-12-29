@@ -37,7 +37,7 @@ func _abrir_hacienda(dia: PantallaDia) -> Control:
 	## Gestión › «Hacienda» (antes la pestaña «Fondos»): toca el acceso de la fila de hojas y devuelve la hoja abierta.
 	dia._abrir_panel("gabinete")
 	await _cuadros(2)
-	(dia._zona_panel.find_child("Hoja_hacienda", true, false) as Button).pressed.emit()
+	(_vig(dia).find_child("Hoja_hacienda", true, false) as Button).pressed.emit()
 	await _cuadros(2)
 	return dia._capa.find_child("HojaHacienda", false, false) as Control
 
@@ -50,6 +50,13 @@ func _armado(_dia: PantallaDia) -> void:
 			break
 		await process_frame
 	await _cuadros(2)
+
+
+func _vig(dia: PantallaDia) -> Node:
+	## El panel a la vista: Congreso, Gabinete y Nación quedan guardados ocultos en la zona de paneles (CachePanel, FPS 29-dic-2026),
+	## y buscar en toda la zona podría encontrar lo de un panel oculto.
+	var v := CachePanel.vigente(dia)
+	return v if v != null else dia._zona_panel
 
 
 func _hay(raiz: Node, texto: String) -> bool:
@@ -143,7 +150,7 @@ func _correr() -> void:
 	# gabinete: el contador dice cuántos ministros hay de verdad
 	dia._abrir_panel("gabinete")
 	await _cuadros(2)
-	var cont: Array = dia._zona_panel.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.text.begins_with("Gabinete: "))
+	var cont: Array = _vig(dia).find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.text.begins_with("Gabinete: "))
 	_check(not cont.is_empty() and cont[0].text == "Gabinete: %d de %d ministros" % [motor.estado.gabinete.size(), int(motor.catalogo_leyes["gabinete"]["tamano"])], "el contador del gabinete coincide (%s)" % (cont[0].text if not cont.is_empty() else "no está"))
 	_sin_punto_decimal(dia, "panel gabinete")
 	for panel in ["comite", "congreso", "nacion"]:
@@ -185,8 +192,8 @@ func _correr() -> void:
 		_check(ir.size() == n_ir, "baúl: «Presentar un proyecto» solo en las balas bloqueadas por no tener proyecto en trámite (%d de %d)" % [ir.size(), n_ir])
 		if not ir.is_empty() and is_instance_valid(ir[0]):
 			(ir[0] as Button).pressed.emit()
-			await _cuadros(2)
-			_check(dia._panel_actual == "congreso" and _hay(dia._zona_panel, "Agenda del gobierno"), "baúl: «Presentar un proyecto» cierra la hoja y abre la agenda del Congreso")
+			await _armado(dia)
+			_check(dia._panel_actual == "congreso" and _hay(_vig(dia), "Agenda del gobierno"), "baúl: «Presentar un proyecto» cierra la hoja y abre la agenda del Congreso")
 		_sin_punto_decimal(dia, "baúl")
 		for h in dia._capa.get_children():
 			if h is Control and h != dia._toast:
@@ -221,13 +228,13 @@ func _correr() -> void:
 	var ea := motor.agenda.estado_agenda()
 	var ids_cat := motor.agenda.agenda_catalogo().map(func(e: Dictionary) -> String: return String(e["carta_id"]))
 	var ley_mano := motor.estado.mano.filter(func(c: Dictionary) -> bool: return ids_cat.has(String(c["id"])))
-	var chip_mano: Array = dia._zona_panel.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "En tu mano")
+	var chip_mano: Array = _vig(dia).find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "En tu mano")
 	_check(chip_mano.size() == (1 if bool(ea["puede_presentar"]) and not ley_mano.is_empty() else 0), "agenda: el chip «En tu mano» aparece solo si hay leyes presentables en la mano")
-	_check(_hay(dia._zona_panel, PanelAgenda.texto_contador(ea)), "agenda: el contador coincide con el motor")
+	_check(_hay(_vig(dia), PanelAgenda.texto_contador(ea)), "agenda: el contador coincide con el motor")
 	var cat := motor.agenda.agenda_catalogo()
 	if bool(ea["puede_presentar"]) and not cat.is_empty():
 		var titulo := String(ley_mano[0]["titulo"]) if not ley_mano.is_empty() else String(cat[0]["titulo"])  # con leyes en la mano la lista abre filtrada en «Mano»: se ve primero lo que hay en ella
-		var cabs: Array = dia._zona_panel.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.text == titulo)
+		var cabs: Array = _vig(dia).find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.text == titulo)
 		_check(not cabs.is_empty(), "agenda: el catálogo muestra «%s»" % titulo)
 		if not cabs.is_empty():
 			var cab: Node = cabs[0]
@@ -235,15 +242,15 @@ func _correr() -> void:
 				cab = cab.get_parent()
 			(cab as Button).pressed.emit()  # abre sus urgencias
 			await _cuadros(2)
-			var urg: Array = dia._zona_panel.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text.begins_with(String(cat[0]["urgencias"][0]["nombre"]) + " · ") and not b.disabled)
+			var urg: Array = _vig(dia).find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text.begins_with(String(cat[0]["urgencias"][0]["nombre"]) + " · ") and not b.disabled)
 			var antes := motor.agenda.en_tramite().size()
 			if not urg.is_empty():
 				(urg[0] as Button).pressed.emit()
 				await _cuadros(3)
 				var ahora := motor.agenda.en_tramite()
-				_check(ahora.size() == antes + 1 or _hay(dia._zona_panel, "Elige la urgencia"), "agenda: presentar desde la pantalla lo deja en trámite (o el Corrector responde)")
+				_check(ahora.size() == antes + 1 or _hay(_vig(dia), "Elige la urgencia"), "agenda: presentar desde la pantalla lo deja en trámite (o el Corrector responde)")
 				if ahora.size() == antes + 1:
-					_check(_hay(dia._zona_panel, String(ahora.back()["etapa_nombre"])) and _hay(dia._zona_panel, "aprobación %d %%" % roundi(float(ahora.back()["prob_aprobacion"]) * 100.0)), "agenda: el proyecto en trámite muestra su etapa y su probabilidad del motor")
+					_check(_hay(_vig(dia), String(ahora.back()["etapa_nombre"])) and _hay(_vig(dia), "aprobación %d %%" % roundi(float(ahora.back()["prob_aprobacion"]) * 100.0)), "agenda: el proyecto en trámite muestra su etapa y su probabilidad del motor")
 		_sin_punto_decimal(dia, "agenda legislativa")
 	var guarda := int(motor.movimientos.ahorro_movimientos()["se_guardan"])
 	var ind_previos: Dictionary = motor.estado.indicadores.duplicate()
@@ -261,7 +268,7 @@ func _correr() -> void:
 		_check(linea_ahorro.is_empty(), "telón: sin movimientos guardados no hay línea de ahorro")
 	await _armado(dia)
 	var ea2 := motor.agenda.estado_agenda()
-	_check(dia._panel_actual == "congreso" and _hay(dia._zona_panel, PanelAgenda.texto_contador(ea2)), "agenda: tras terminar la semana el contador sigue igual al motor")
+	_check(dia._panel_actual == "congreso" and _hay(_vig(dia), PanelAgenda.texto_contador(ea2)), "agenda: tras terminar la semana el contador sigue igual al motor")
 	for h in dia._capa.get_children():
 		if h is Control and h != dia._toast:
 			h.queue_free()

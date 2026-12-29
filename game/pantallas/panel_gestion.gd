@@ -101,6 +101,7 @@ func reconstruir() -> void:
 	for h in get_children():
 		h.queue_free()
 	construir()
+	CachePanel.remarcar(self)  # guardado en la pantalla del día: su huella es la de la pestaña que muestra ahora (FPS 29-dic-2026)
 
 
 func _accion() -> void:

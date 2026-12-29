@@ -15,11 +15,16 @@ extends RefCounted
 ## también; si se arma después, sus partes van al final de la cola (cada padre conserva su orden, así que el árbol queda igual).
 ##
 ## Cuidados: las siglas tocables (GlosarioContextual) se marcan una sola vez al abrir el panel; lo que llega después se marca al
-## entrar, si el panel ya las tenía marcadas. Si el panel se cierra o se libera antes, no se arma nada más.
+## entrar, si el panel ya las tenía marcadas. Si el panel se cierra o se libera antes, no se arma nada más (también si se libera sin
+## haber entrado al árbol: la cola se vacía al liberarse el ancla, y nada queda retenido). Quien rehace en el acto una columna que
+## todavía recibe piezas (las instituciones al tocar una) llama antes a `descartar(columna)`: lo pendiente de esa columna ya no llega.
 
 const PRESUPUESTO_MS := 8.0  # armado por cuadro; su diseño en pantalla cuesta otro tanto
+const META_GUARDIA := "armado_por_partes"
 static var de_una := false  # pruebas: todo en el acto, para comparar con el armado por partes
+static var presupuesto_ms := PRESUPUESTO_MS  # pruebas: casi 0 arma una pieza por cuadro (para tocar algo a medio armar)
 static var _en_curso := 0  # armados con cola pendiente (ocupado())
+static var _colas: Array = []  # las colas aún vivas (descartar() las recorre)
 
 var pliegue := 0.0
 var _alto := {}  # columna -> alto estimado de lo ya armado
@@ -84,10 +89,35 @@ func seguir(ancla: Node) -> void:
 	## Arma la cola en los cuadros siguientes, una vez que `ancla` está en el árbol.
 	if _cola.is_empty():
 		return
+	_colas.append(_cola)
+	var g := Guardia.new()  # solo la retiene el ancla: al liberarse el ancla (aunque nunca entre al árbol) vacía la cola
+	g.cola = _cola
+	ancla.set_meta(META_GUARDIA, g)
 	if ancla.is_inside_tree():  # la corrutina es estática y recorre la misma cola: lo que las piezas repartan después entra al final
 		_correr(_cola, ancla)
 	else:
 		ancla.tree_entered.connect(_correr.bind(_cola, ancla), CONNECT_ONE_SHOT)
+
+
+func cancelar() -> void:
+	## Lo que faltaba no se arma (y la cola suelta al armador y a las funciones que lo nombran).
+	_soltar(_cola)
+
+
+static func descartar(padre: Node) -> void:
+	## La columna `padre` se rehace en el acto: sus piezas pendientes (y las de lo que tenía dentro) ya no llegan.
+	for cola: Array in _colas:
+		for i in range(cola.size() - 1, -1, -1):
+			var p: Variant = cola[i][0]
+			if not is_instance_valid(p) or is_same(p, padre) or padre.is_ancestor_of(p):
+				cola.remove_at(i)
+
+
+static func _soltar(cola: Array) -> void:
+	cola.clear()
+	for i in range(_colas.size() - 1, -1, -1):
+		if is_same(_colas[i], cola):
+			_colas.remove_at(i)
 
 
 static func ocupado() -> bool:
@@ -104,16 +134,22 @@ static func _correr(cola: Array, ancla: Node) -> void:
 			cola.clear()  # cerrado a medio armar: lo que faltaba no se arma (y la cola suelta al armador)
 			break
 		var t0 := Time.get_ticks_usec()
-		while not cola.is_empty() and (Time.get_ticks_usec() - t0) < PRESUPUESTO_MS * 1000.0:
+		var primera := true  # al menos una pieza por cuadro, aunque el presupuesto sea mínimo o el cuadro llegue tarde
+		while not cola.is_empty() and (primera or (Time.get_ticks_usec() - t0) < presupuesto_ms * 1000.0):
+			primera = false
 			var paso: Array = cola.pop_front()
-			var padre: Node = paso[0]
-			if not is_instance_valid(padre):
-				continue
+			var v: Variant = paso[0]  # Variant: un padre ya liberado no se puede asignar a una variable Node
+			if not is_instance_valid(v) or not (v as Node).is_inside_tree() or (v as Node).is_queued_for_deletion():
+				continue  # su columna se rehizo o se cerró: la pieza ya no va
+			var padre: Node = v
 			var desde := padre.get_child_count()
 			_armar_paso(padre, paso[1])
 			if _glosado(ancla):
 				for i in range(desde, padre.get_child_count()):
 					GlosarioContextual.marcar(padre.get_child(i))
+	_soltar(cola)
+	if is_instance_valid(ancla):
+		ancla.remove_meta(META_GUARDIA)
 	_en_curso -= 1
 
 
@@ -124,3 +160,14 @@ static func _glosado(n: Node) -> bool:
 			return true
 		n = n.get_parent()
 	return false
+
+
+class Guardia:
+	extends RefCounted
+	## Va en un metadato del ancla y nada más la retiene: si el ancla se libera sin entrar al árbol (o a medio armar), la cola se
+	## vacía. Sin esto, armador, cola y funciones se retienen entre sí y no se liberan nunca.
+	var cola: Array = []
+
+	func _notification(que: int) -> void:
+		if que == NOTIFICATION_PREDELETE:
+			ArmadoPorPartes._soltar(cola)
