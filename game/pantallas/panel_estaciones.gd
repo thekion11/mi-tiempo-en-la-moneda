@@ -1,10 +1,11 @@
 class_name PanelEstaciones
 extends ColorRect
 ## «Estaciones» de una línea tuya (dueño, 26-dic-2026: «Prepara las cinco», idea 2): eliges una estación en el recorrido, pruebas gratis
-## cómo se vería con otro mural, comercio o acceso, y lo pones en ella o en todas las que faltan. Solo presentación: todo lo decide
-## EstacionesIdentidad.
+## cómo se vería con otro mural, comercio o acceso, y lo pones en ella o en todas las que faltan. Cada opción es una carta con su dibujo
+## (CartaMano) y la estación de arriba cambia al tocarla. Solo presentación: todo lo decide EstacionesIdentidad.
 
 const PARTES := ["m", "c", "a"]
+const CORTOS := {"m": "Mural", "c": "Locales", "a": "Acceso"}
 const VACIO := {"m": "Todavía sin mural. Los seis cuestan y gustan lo mismo: elige el que quieras.", "c": "Todavía sin comercio.", "a": "Con el ascensor que trae la obra.", "a_calle": "Con la rampa que trae la obra."}
 
 var motor: MotorTurno
@@ -18,7 +19,12 @@ var _escena: EscenaEstacion
 var _recorrido: Control
 var _titulo: Label
 var _sub: Label
-var _secciones: VBoxContainer
+var _parte := "m"  # la mano que se ve: mural, comercio o acceso
+var _manos := {}  # parte -> fila de cartas
+var _cartas := {}  # «m_mar» -> CartaMano
+var _pestanas := {}
+var _dice_mas: VBoxContainer
+var _botones: VBoxContainer
 
 
 static func crear(p_motor: MotorTurno, p_ln: Dictionary, p_avisar: Callable, p_al_cambiar: Callable = Callable()) -> Control:
@@ -101,18 +107,88 @@ func _armar() -> void:
 		_escena.custom_minimum_size.y = 128.0
 	vista.add_child(_escena)
 	cuerpo.add_child(vista)
-	_secciones = FilasUI.col(12)
-	_secciones.name = "Secciones"
-	_secciones.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var aire := MarginContainer.new()
+	cuerpo.add_child(_mesa())
+	_ir(0)
+
+
+func _mesa() -> Control:
+	## La mesa oscura de abajo: las tres manos de cartas, lo que dice la elegida y los botones, que no se desplazan.
+	var mesa := PanelContainer.new()
+	mesa.name = "Mesa"
+	mesa.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mesa.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var sb := Tema.caja(Tema.PANEL, 16)
+	sb.set_content_margin_all(10.0)
+	mesa.add_theme_stylebox_override("panel", sb)
+	var todo := FilasUI.col(8)
+	todo.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	mesa.add_child(todo)
+	if motor.estado.etapa != "gobierno":
+		todo.add_child(Tema.etiqueta("Ya no gobiernas: tus estaciones quedan como las dejaste.", 12, Tema.TEXTO))
+		return mesa
+	var pes := HBoxContainer.new()
+	pes.add_theme_constant_override("separation", 6)
+	todo.add_child(pes)
+	var dentro := FilasUI.col(8)
+	dentro.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var partes: Dictionary = motor.mod.estaciones.cfg()["partes"]
+	for parte: String in PARTES:
+		var b := Tema.boton(String(CORTOS[parte]), Tema.OCEANO, Tema.TEXTO, 13, 44)
+		b.name = "Parte_" + parte
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.pressed.connect(func() -> void:
+			_parte = parte
+			_refrescar())
+		_pestanas[parte] = b
+		pes.add_child(b)
+		var ops: Dictionary = partes[parte]["opciones"]
+		var mano := GridContainer.new()
+		mano.name = "Mano_" + parte
+		mano.columns = 3 if ops.size() > 4 else ops.size()
+		mano.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		mano.add_theme_constant_override("h_separation", 6)
+		mano.add_theme_constant_override("v_separation", 6)
+		for id: String in ops:
+			var c := CartaMano.crear("Op_%s_%s" % [parte, id], _dice(parte, id, "nombre"), _dibujo(parte, id), 46.0 if parte == "m" else 62.0)
+			c.custom_minimum_size.x = 74.0
+			c.tocada.connect(func() -> void:
+				_parte = parte
+				_prueba[parte] = id
+				_refrescar()
+				c.levantar())
+			_cartas[parte + "_" + id] = c
+			mano.add_child(c)
+		_manos[parte] = mano
+		dentro.add_child(mano)
+	_dice_mas = FilasUI.col(5)
+	dentro.add_child(_dice_mas)
+	dentro.add_child(Tema.etiqueta("Probar es gratis. Cada estación trae una rampa o un ascensor desde la obra; los precios y efectos son ilustrativos.", 10, Tema.TEXTO_SUAVE))
+	var aire := MarginContainer.new()  # el resplandor de la carta elegida y la barra no se tapan
 	aire.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	aire.add_theme_constant_override("margin_right", 12)
-	aire.add_child(_secciones)
+	aire.add_theme_constant_override("margin_right", 10)
+	aire.add_theme_constant_override("margin_left", 4)
+	aire.add_theme_constant_override("margin_top", 6)
+	aire.add_child(dentro)
 	var sc := FilasUI.scroll(aire)
 	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	cuerpo.add_child(sc)
-	_ir(0)
+	todo.add_child(sc)
+	_botones = FilasUI.col(6)
+	todo.add_child(_botones)
+	return mesa
+
+
+func _dibujo(parte: String, id: String) -> Callable:
+	match parte:
+		"m":
+			return func(c: Control, _t: float) -> void: EscenaEstacion.mural(c, Rect2(Vector2.ZERO, c.size), id)
+		"c":
+			return func(c: Control, _t: float) -> void:
+				CartaServicio.fondo(c, false, Color("#C9C4B8"))
+				EscenaEstacion.local(c, Vector2(c.size.x * 0.5, c.size.y - 6.0), id)
+	return func(c: Control, t: float) -> void:
+		CartaServicio.fondo(c, false, Color("#C9C4B8"))
+		EscenaEstacion.acceso(c, Vector2(c.size.x * 0.5, c.size.y - 8.0), _calle, t)
 
 
 func _dice(parte: String, id: String, que: String) -> String:
@@ -145,76 +221,56 @@ func _refrescar(entra: bool = false) -> void:
 		_escena.estacion = e
 		_escena.queue_redraw()
 	_recorrido.queue_redraw()
-	for h in _secciones.get_children():
-		_secciones.remove_child(h)
-		h.queue_free()
-	if motor.estado.etapa != "gobierno":
-		_secciones.add_child(Tema.etiqueta("Ya no gobiernas: tus estaciones quedan como las dejaste.", 12, Tema.GRIS_CLARO))
+	if _manos.is_empty():
 		return
 	for parte: String in PARTES:
-		_seccion(parte)
-	_secciones.add_child(Tema.etiqueta("Probar es gratis. Cada estación trae una rampa o un ascensor desde la obra; los precios y efectos son ilustrativos.", 10, Tema.GRIS_CLARO))
+		var puesto := String(motor.mod.estaciones.elegido(String(ln["id"]), _i).get(parte, ""))
+		var mira := String(_prueba.get(parte, puesto))
+		(_manos[parte] as Control).visible = parte == _parte
+		var b: Button = _pestanas[parte]
+		b.text = Idioma.t(String(CORTOS[parte])) + (" ✓" if puesto != "" else "")
+		b.modulate = Color.WHITE if parte == _parte else Color(1, 1, 1, 0.62)
+		for id: String in motor.mod.estaciones.cfg()["partes"][parte]["opciones"]:
+			(_cartas[parte + "_" + id] as CartaMano).poner(_fichas(parte, id, puesto == id), mira == id)
+		if parte == _parte:
+			_explicar(parte, mira, puesto)
 
 
-func _seccion(parte: String) -> void:
-	var cfg: Dictionary = motor.mod.estaciones.cfg()["partes"][parte]
-	var puesto := String(motor.mod.estaciones.elegido(String(ln["id"]), _i).get(parte, ""))
-	var mira := String(_prueba.get(parte, puesto))
-	var p := PanelContainer.new()
-	p.name = "Parte_" + parte
-	p.add_theme_stylebox_override("panel", Tema.caja(Color.WHITE, 16, Tema.BORDE_CLARO, 1))
-	var v := FilasUI.col(8)
-	v.add_child(Tema.etiqueta(Idioma.t(String(cfg["nombre"])), 14, Tema.TINTA, true))
-	var fila := HFlowContainer.new()
-	fila.add_theme_constant_override("h_separation", 6)
-	fila.add_theme_constant_override("v_separation", 8)
-	for id: String in cfg["opciones"]:
-		fila.add_child(_opcion(parte, id, mira == id, puesto == id))
-	v.add_child(fila)
-	if mira == "":
-		v.add_child(Tema.etiqueta(String(VACIO["a_calle" if parte == "a" and _calle else parte]), 11, Tema.GRIS_CLARO))
-	else:
-		v.add_child(Tema.etiqueta(_dice(parte, mira, "detalle"), 12, Tema.TINTA))
-		if mira == puesto:
-			v.add_child(Tema.etiqueta("Ya está en esta estación.", 11, Tema.GRIS_CLARO, false, 600))
-		else:
-			_poner(v, parte, mira)
-		if not motor.mod.estaciones.faltan(String(ln["id"]), parte).is_empty():
-			_poner(v, parte, mira, true)
-	p.add_child(v)
-	_secciones.add_child(p)
-
-
-func _opcion(parte: String, id: String, activa: bool, puesta: bool) -> Button:
-	## Una opción para probar: el mural en chico o el nombre; borde dorado la que se mira.
-	var b := Button.new()
-	b.name = "Op_%s_%s" % [parte, id]
-	var nombre := _dice(parte, id, "nombre")
-	b.accessibility_name = nombre
-	b.custom_minimum_size = Vector2(90, 70) if parte == "m" else Vector2(0, 44)
-	var borde := Tema.ORO if activa else Tema.BORDE_CLARO
-	for est in ["normal", "hover", "pressed"]:
-		b.add_theme_stylebox_override(est, Tema.caja(Tema.CREMA if activa else Color.WHITE, 10, borde, 3 if activa else 1))
-	b.add_theme_stylebox_override("focus", Tema.foco())
-	if parte == "m":
-		b.draw.connect(func() -> void:
-			EscenaEstacion.mural(b, Rect2(7, 7, b.size.x - 14.0, 37), id)
-			b.draw_string(Tema.fuente_texto(600), Vector2(4, 60), nombre, HORIZONTAL_ALIGNMENT_CENTER, b.size.x - 8.0, 11, Tema.TINTA))
-	else:
-		b.text = nombre
-		b.add_theme_font_override("font", Tema.fuente_texto(600))
-		b.add_theme_font_size_override("font_size", 13)
-		for est in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-			b.add_theme_color_override(est, Tema.TINTA)
+func _fichas(parte: String, id: String, puesta: bool) -> Array:
+	## Lo que cuesta y lo que da en esta estación, en corto.
 	if puesta:
-		b.tooltip_text = Idioma.t("Ya está en esta estación.")
-	b.pressed.connect(func() -> void:
-		_prueba[parte] = id
-		_refrescar())
-	return b
+		return [[Idioma.t("Ya está"), 0]]
+	var p := motor.mod.estaciones.prever("%s:%d" % [ln["id"], _i], "%s:%s" % [parte, id])
+	var op := motor.mod.estaciones.opcion(parte, id)
+	var f := [[Idioma.t("Caja −%s") % Tema.dec(-float(p["caja"]), 2), -1]]
+	if float(p["ap"]) >= 0.05:
+		f.append([Idioma.t("Aprob. %s") % Tema.dec_signo(float(p["ap"]), 1), 1])
+	if float(op.get("ingreso", 0.0)) > 0.0:
+		f.append([Idioma.t("Deja caja"), 1])
+	if float(op.get("atrae", 0.0)) > 0.0:
+		f.append([Idioma.t("Más viajes"), 1])
+	return f
 
 
-func _poner(v: VBoxContainer, parte: String, id: String, todas: bool = false) -> void:
+func _explicar(parte: String, mira: String, puesto: String) -> void:
+	## Lo que dice la carta que miras y los botones para ponerla.
+	for caja: Control in [_dice_mas, _botones]:
+		for h in caja.get_children():
+			caja.remove_child(h)
+			h.queue_free()
+	if mira == "":
+		_dice_mas.add_child(Tema.etiqueta(String(VACIO["a_calle" if parte == "a" and _calle else parte]), 13, Tema.TEXTO))
+		return
+	_dice_mas.add_child(Tema.etiqueta(_dice(parte, mira, "detalle"), 13, Tema.TEXTO))
+	if mira == puesto:
+		_dice_mas.add_child(Tema.etiqueta("Ya está en esta estación.", 12, Tema.ORO, false, 600))
+	else:
+		_poner(parte, mira)
+	if not motor.mod.estaciones.faltan(String(ln["id"]), parte).is_empty():
+		_poner(parte, mira, true)
+
+
+func _poner(parte: String, id: String, todas: bool = false) -> void:
 	## Botón que lo pone de verdad, con lo que cuesta y lo que mueve.
 	var lin := String(ln["id"])
 	var donde := lin if todas else "%s:%d" % [lin, _i]
@@ -223,7 +279,7 @@ func _poner(v: VBoxContainer, parte: String, id: String, todas: bool = false) ->
 	if n == 0 or (todas and n == 1 and int(p["estaciones"][0]) == _i):
 		return
 	var costo := Tema.dec(-float(p["caja"]), 2)
-	var b := Tema.boton(((Idioma.t("En las %d que faltan · %s de caja") % [n, costo]) if n > 1 else Idioma.t("En la que falta · %s de caja") % costo) if todas else (Idioma.t("Ponerlo aquí · %s de caja") % costo), Tema.OCEANO if todas else Tema.ORO, Tema.TEXTO if todas else Tema.TINTA, 13, 44)
+	var b := Tema.boton(((Idioma.t("En las %d que faltan · %s de caja") % [n, costo]) if n > 1 else Idioma.t("En la que falta · %s de caja") % costo) if todas else (Idioma.t("Ponerlo aquí · %s de caja") % costo), Tema.OCEANO if todas else Tema.ORO, Tema.TEXTO if todas else Tema.TINTA, 13 if todas else 14, 44 if todas else 48)
 	b.name = "Poner_%s_%s" % [parte, "todas" if todas else "aqui"]
 	b.disabled = not bool(p["puede"])
 	b.pressed.connect(func() -> void:
@@ -235,7 +291,7 @@ func _poner(v: VBoxContainer, parte: String, id: String, todas: bool = false) ->
 				al_cambiar.call()
 		avisar.call(_hecho(parte, id, n) if bool(r["ok"]) else Razones.texto(r))
 		_refrescar())
-	v.add_child(b)
+	_botones.add_child(b)
 	var nota: Array[String] = []
 	if not bool(p["puede"]):
 		nota.append(Razones.texto({"razon": p["razon"]}))
@@ -246,7 +302,7 @@ func _poner(v: VBoxContainer, parte: String, id: String, todas: bool = false) ->
 		nota.append(Idioma.t("%d ya funcionan y cuestan más.") % int(p["abiertas"]) if int(p["abiertas"]) > 1 else Idioma.t("Una ya funciona y cuesta más."))
 	if todas:
 		if not nota.is_empty():
-			v.add_child(Tema.etiqueta(" ".join(nota), 11, Tema.GRIS_CLARO))
+			_dice_mas.add_child(Tema.etiqueta(Idioma.t("En todas las que faltan:") + " " + " ".join(nota), 12, Tema.TEXTO_SUAVE))
 		return
 	var op := motor.mod.estaciones.opcion(parte, id)
 	if float(p["pierde"]) >= 0.005:
@@ -278,7 +334,7 @@ func _poner(v: VBoxContainer, parte: String, id: String, todas: bool = false) ->
 		deja.append(Idioma.t("%s más de viajes") % Tema.pct_frac(float(op["atrae"])))
 	if not deja.is_empty():
 		nota.append(Idioma.t("Si toda la línea lo tiene y ya funciona: cerca de %s.") % ", ".join(deja))
-	v.add_child(Tema.etiqueta(" ".join(nota), 11, Tema.GRIS_CLARO))
+	_dice_mas.add_child(Tema.etiqueta(" ".join(nota), 12, Tema.TEXTO_SUAVE))
 
 
 static func _cuando(p: Dictionary, n: int) -> String:

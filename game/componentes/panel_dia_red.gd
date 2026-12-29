@@ -72,6 +72,25 @@ func _prever(k: int) -> Dictionary:
 	return motor.mod.dias_red.prever(k)
 
 
+func _dibujo(k: int) -> Callable:
+	var motivo := String((ArteSalida.DE_DIA.get(String(_dia["id"]), []) as Array)[k])
+	return ArteSalida.dibujar.bind(motivo, RedVista.color_de(_dia["linea"]), String(motor.mod.metro.de_linea(String(_dia["lin"]))["vehiculo"]))
+
+
+func _fichas(p: Dictionary) -> Array:
+	var f := []
+	if float(p["caja"]) <= -0.05:
+		f.append([Idioma.t("Caja −%s") % Tema.dec(-float(p["caja"])), -1])
+	if int(p["reserva"]) > 0:
+		f.append([Idioma.t("Usa %d de reserva") % int(p["reserva"]) if int(p["libres"]) >= int(p["reserva"]) else Idioma.t("Falta reserva"), 0 if int(p["libres"]) >= int(p["reserva"]) else -1])
+	var ap := float(p["ap"] if float(p["aguanta"]) <= 0.0 or float(p["ocupacion"]) <= float(p["aguanta"]) else p["ap_mal"])
+	if absf(ap) >= 0.05:
+		f.append([Idioma.t("Aprob. %s") % Tema.dec_signo(ap, 1), int(signf(ap))])
+	if float(p["prob_mal"]) > 0.0:
+		f.append([Idioma.t("Riesgo %s") % Tema.pct_frac(float(p["prob_mal"])), -1])
+	return f
+
+
 func _si_no_respondes() -> String:
 	return Idioma.t("Si no respondes esta semana, sale mal solo (%s).") % Tema.dec_signo(motor.mod.dias_red.sin_respuesta(), 1)
 

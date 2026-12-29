@@ -334,3 +334,21 @@ static func local(ci: CanvasItem, p: Vector2, id: String) -> void:
 			for k in range(12):
 				var alto := 10.0 + float(k * 5 % 6)
 				ci.draw_rect(Rect2(r.position + Vector2(7.0 + 3.9 * float(k), 31.0 - alto), Vector2(3.2, alto)), Color(String(ROPA[k % 5])))
+
+
+static func acceso(ci: CanvasItem, p: Vector2, calle: bool, t: float) -> void:
+	## Lo que suma el acceso completo, con la base centrada en `p`: un ascensor en cada acceso o, en la vereda, el andén a nivel con sus rampas.
+	if calle:
+		ci.draw_colored_polygon(PackedVector2Array([p + Vector2(-58, 0), p + Vector2(-34, -11), p + Vector2(34, -11), p + Vector2(58, 0)]), Color("#9AA3A8"))
+		for lado in [-1.0, 1.0]:
+			ci.draw_line(p + Vector2(58.0 * float(lado), -15), p + Vector2(34.0 * float(lado), -26), Color("#5A6066"), 2.4)
+	for k in range(9):
+		ci.draw_rect(Rect2(p + Vector2(-34.0 + 7.6 * float(k), -9.0 if calle else 2.0), Vector2(5, 2.4)), Color("#E3B341"))
+	for lado in [-1.0, 1.0]:
+		if calle:
+			ci.draw_rect(Rect2(p + Vector2(20.0 * float(lado) - 8.0, -40), Vector2(16, 16)), Color("#2F6F8F"))
+		else:
+			var r := Rect2(p + Vector2(18.0 * float(lado) - 13.0, -50), Vector2(26, 50))
+			ci.draw_rect(r, Color("#CFE6EE"))
+			ci.draw_rect(r, Color("#5A6066"), false, 1.8)
+			ci.draw_rect(Rect2(r.position + Vector2(2, 20.0 - absf(sin(t * 0.7 + float(lado))) * 16.0), Vector2(22, 28)), Color("#7FB4C9"))

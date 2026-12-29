@@ -282,6 +282,11 @@ func _pantalla(d: Dictionary) -> void:
 		(p.find_child("Poner_m_todas", true, false) as Button).pressed.emit()
 		await process_frame
 		_check(m.mod.estaciones.faltan("P1", "m").is_empty() and p.find_child("Poner_m_todas", true, false) == null, "y en todas las que faltan")
+		(p.find_child("Parte_c", true, false) as Button).pressed.emit()
+		(p.find_child("Op_c_cafe", true, false) as Button).pressed.emit()
+		var carta: CartaMano = p.find_child("Op_c_cafe", true, false).get_parent()
+		_check((p.find_child("Mano_c", true, false) as Control).visible and not (p.find_child("Mano_m", true, false) as Control).visible and carta.elegida, "cada parte tiene su mano y la carta tocada queda elegida")
+		_check((carta._boton as Button).accessibility_name.contains(Tema.dec(-float(m.mod.estaciones.prever("P1:2", "c:cafe")["caja"]), 2)), "la carta dice lo que cuesta en esta estación (%s)" % carta._boton.accessibility_name)
 		_check(PanelEstaciones.resumen(m, m.estado.lineas_jugador[0]).contains("5"), "resumen")
 		p.queue_free()
 		await process_frame

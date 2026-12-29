@@ -175,8 +175,13 @@ func _pantalla(d: Dictionary) -> void:
 			var hecho := false
 			for k in range(3):
 				var b: Button = p.find_child("Opcion%d" % k, true, false)
-				if not hecho and not b.disabled:
-					b.pressed.emit()
+				if hecho:
+					continue
+				b.pressed.emit()
+				var jugar: Button = p.find_child("Jugar", true, false)
+				_check(jugar.disabled != bool(m.mod.dias_red.prever(k)["puede"]) and not m.mod.dias_red.abierto().is_empty(), "%s: tocar una carta solo la elige" % id)
+				if not jugar.disabled:
+					jugar.pressed.emit()
 					hecho = true
 			for i in range(30):
 				await process_frame

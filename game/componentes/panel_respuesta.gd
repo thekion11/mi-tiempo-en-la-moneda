@@ -1,13 +1,17 @@
 class_name PanelRespuesta
 extends Control
-## Hoja para responder algo que pasa en una de tus líneas (PanelDiaRed, PanelImprevisto): qué pasó, cómo está y tres salidas, cada una con lo
-## que cuesta y su riesgo; después, cómo salió. Quien hereda dice de dónde sale cada dato. Solo presentación.
+## Hoja para responder algo que pasa en una de tus líneas (PanelDiaRed, PanelImprevisto): qué pasó, cómo está y tres salidas en cartas con su dibujo y lo que
+## mueven; tocas una para ver qué pasaría y la juegas; después, cómo salió. Quien hereda dice de dónde sale cada dato. Solo presentación.
 
 var motor: MotorTurno
 var al_cambio := Callable()
 var _col: VBoxContainer
 var _dia := {}
 var _res := {}
+var _mano: Array[CartaMano] = []
+var _sel := -1
+var _detalle: Label
+var _jugar: Button
 
 
 func _preparar(p_nombre: String, p_motor: MotorTurno, p_al_cambio: Callable) -> void:
@@ -47,6 +51,15 @@ func _prever(_k: int) -> Dictionary:
 func _nota(_p: Dictionary) -> String:
 	## Qué cuesta, qué necesita y qué riesgo tiene una salida, en palabras.
 	return ""
+
+
+func _fichas(_p: Dictionary) -> Array:
+	## Lo mismo en corto, para la carta: [[texto, 1 bueno · -1 malo · 0 neutro]].
+	return []
+
+
+func _dibujo(_k: int) -> Callable:
+	return Callable()
 
 
 func _si_no_respondes() -> String:
@@ -120,35 +133,59 @@ func _armar() -> void:
 		_col.remove_child(h)
 		h.queue_free()
 	var t := FilasUI.col(0)
-	t.add_child(Tema.etiqueta(_antetitulo(), 10, Tema.ORO, true))
+	var cual := Tema.etiqueta(_antetitulo(), 10, Tema.ORO, true)
+	cual.tooltip_text = RedCrecimiento.nombre(_dia["linea"])
+	cual.mouse_filter = Control.MOUSE_FILTER_PASS
+	t.add_child(cual)
 	t.add_child(Tema.etiqueta(Idioma.t(String(_dia["datos"]["titulo"])), 19, Tema.TEXTO, true))
 	_col.add_child(t)
 	_col.add_child(_escena())
-	_texto(_col, RedCrecimiento.nombre(_dia["linea"]), 12, Tema.TEXTO_SUAVE, 600)
 	if not _res.is_empty():
 		_final()
 		return
 	_texto(_col, _t(String(_dia["datos"]["texto"])), 14, Tema.TEXTO)
 	_texto(_col, _estado_hoy(), 12, Tema.ORO, 600)
+	var fila := HBoxContainer.new()
+	fila.name = "Mano"
+	fila.add_theme_constant_override("separation", 7)
 	var ops: Array = _dia["datos"]["opciones"]
+	_mano = []
 	for k in range(ops.size()):
-		var p := _prever(k)
-		var op := {"texto": _t(String(ops[k]["texto"])), "nota": _nota(p)}
-		if float(p["prob_mal"]) > 0.0:
-			op["riesgo"] = {}
-		var carta := CartaOpcion.crear(op, k)
-		if bool(p["puede"]):
-			carta.elegida.connect(_decidir.bind(k))  # al instante del toque: si cierras mientras se resalta, la decisión queda
-			carta.pressed.connect(_armar)
-		else:
-			carta.modulate = Color(0.78, 0.78, 0.78)
-			(carta.find_child("Opcion%d" % k, true, false) as Button).disabled = true
-		_col.add_child(carta)
-	_texto(_col, _si_no_respondes(), 12, Tema.TEXTO)
+		var carta := CartaMano.crear("Opcion%d" % k, _t(String(ops[k]["texto"])), _dibujo(k), 58.0 if Tema.pantalla_baja() else CartaMano.ALTO_DIBUJO)
+		carta.tocada.connect(_elegir.bind(k))
+		_mano.append(carta)
+		fila.add_child(carta)
+	_col.add_child(fila)
+	_detalle = Tema.etiqueta("", 13, Tema.TEXTO)
+	_detalle.name = "Detalle"
+	_col.add_child(_detalle)
+	_jugar = Tema.boton("Jugar esta carta", Tema.ORO, Tema.TINTA, 15, 50)
+	_jugar.name = "Jugar"
+	_jugar.pressed.connect(func() -> void:
+		_decidir(_sel)
+		if not _res.is_empty():
+			_armar())
+	_col.add_child(_jugar)
 	var luego := Tema.boton("Decidir después", Tema.OCEANO, Tema.TEXTO, 13, 44)
 	luego.name = "Despues"
 	luego.pressed.connect(queue_free)
 	_col.add_child(luego)
+	_elegir(-1)
+
+
+func _elegir(k: int) -> void:
+	## Levanta una carta y dice qué pasaría; -1: todavía ninguna.
+	_sel = k
+	for i in range(_mano.size()):
+		var p := _prever(i)
+		_mano[i].poner(_fichas(p), i == k, not bool(p["puede"]))
+	_jugar.disabled = k < 0 or not bool(_prever(k)["puede"])
+	_detalle.text = Idioma.t("Toca una carta para ver qué pasaría.") + " " + _si_no_respondes() if k < 0 else _nota(_prever(k))
+	if k >= 0:
+		_mano[k].levantar()
+		await get_tree().process_frame
+		if is_instance_valid(_jugar) and _jugar.is_inside_tree():
+			(_col.get_parent() as ScrollContainer).ensure_control_visible(_jugar)
 
 
 func _decidir(k: int) -> void:
