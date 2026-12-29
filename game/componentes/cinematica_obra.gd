@@ -127,6 +127,7 @@ func _ready() -> void:
 	_ubicar.call_deferred()
 	_avanzar(0.0)
 	modulate.a = 0.0
+	TapaOpaca.cubrir(self)  # fondo opaco: entera, la semana de abajo no se dibuja (arreglo 3 del plan de rendimiento)
 	var tw := create_tween()
 	tw.tween_property(self, "modulate:a", 1.0, 0.4)
 	tw.parallel().tween_method(_avanzar, 0.0, 1.0, duracion())

@@ -3345,3 +3345,26 @@ Cambio de la aprobación media del gobierno contra la misma partida sin puntos (
 - **Segundo revisor:** halló que la ficha de cada empresa del Estado se rompía en una partida de antes (el parche quitaba dos cifras que solo lee la pantalla), que la segunda vuelta de una de antes se medía con el umbral nuevo y que una marca negativa en un código pegado podía detener el juego. Corregido, con su prueba. Queda sin cubrir, a sabiendas: un desafío «cuesta arriba» empezado en la versión 23 da un código que el juego rechaza (esa versión no se publicó).
 - **Prueba:** `tests/test_datos_antes.gd` rehace dos partidas jugadas con la versión 23 (`tests/oro/partidas_v23.json`) y exige la misma huella que tenían allá.
 - **Unión con épocas y las mejoras de la semana (29-dic-2026):** `data/antes/23.json` se volvió a generar contra los datos de main f4c88519 (la versión 23). Los titulares de giras, rival, foco y noche anotan «prensa» y «ref» en el registro con `HechosPrensa.con_prensa`, que en una partida de antes de `ReglasGuardado.CONTENIDO` los deja fuera: sin eso las dos partidas de la versión 23 cambiaban de huella.
+
+## La semana no se dibuja bajo la inauguración (rendimiento, arreglo 3; 29-dic-2026)
+
+**Origen:** plan de rendimiento del 29-dic (`fps/plan.md`, arreglo 3): la ceremonia de inauguración (`Inauguracion`) y la cinemática de obra (`CinematicaObra`) tapan la ventana entera con un fondo opaco, pero debajo se seguía dibujando la semana (mapa, mano, barra de arriba, burbujas) y el degradado de Main en cada cuadro.
+
+**Qué se oculta y cómo:** `TapaOpaca.cubrir(vista)` (`game/componentes/tapa_opaca.gd`), una línea en el `_ready` de cada una. Lo de abajo es lo mismo que oculta `Tapa`: los hermanos anteriores de la vista y de cada ancestro hasta la raíz (la pantalla del día, el aviso breve, el fondo de Main y, bajo la cinemática, la propia ceremonia). Diferencias con `Tapa`, que oculta al entrar:
+- Se apaga recién cuando la vista se ve entera (visible, sin fundido en ella ni en sus ancestros, cubriendo la ventana) y vuelve antes del primer cuadro en que deja de verse entera: al empezar a desvanecerse, al saltarla con un toque o al cerrarse. Se decide justo antes de dibujar cada cuadro (`RenderingServer.frame_pre_draw`, ya corridos los tweens) y al empezar cada cuadro (sin ventana, en las pruebas). Al saltar la cinemática, la ceremonia de debajo se vuelve a dibujar desde el primer cuadro del fundido; la semana sigue apagada mientras la ceremonia tape.
+- No toca `visible`: apaga los nodos solo en el servidor de dibujo (`canvas_item_set_visible`). Así no cambian el foco del teclado, el desplazamiento, los paneles ni las burbujas, no se detiene ni arranca ningún proceso, no hay señales nuevas, y al volver no se redibuja ni se reacomoda nada: el primer cuadro es el de antes. Al soltar, cada nodo queda como Godot lo tendría (`is_visible_in_tree`).
+- Lo de abajo se fija al empezar a tapar: lo que se ponga detrás después (una vista que se prepara detrás de la ceremonia, como la del recorrido de #310) se sigue dibujando. Lo que lleve dentro algo con `z_index` positivo (que se dibuja encima de la vista) no se apaga entero: se apagan sus vecinos. Con dos vistas encima, lo de abajo vuelve al soltar ambas (cuenta por nodo).
+
+**Cifras** (mismo computador sin tarjeta gráfica del plan, partida de 150 semanas, suavizado ya apagado como en el plan; main 25644389 y la rama alternadas, 3 corridas de cada una; mediana del cuadro, FPS medio y cuadro más largo):
+
+| | 390×844 main | 390×844 rama | 1080×2338 main | 1080×2338 rama |
+|---|---|---|---|---|
+| Ceremonia (maqueta) | 20,4 ms · 48,6 FPS · máx. 26,2 | 13,0 ms · 76,4 FPS · máx. 16,8 | 70,0 ms · 14,2 FPS · máx. 86,9 | 42,9 ms · 23,2 FPS · máx. 49,9 |
+| Cinemática de obra | 19,0 ms · 52,1 FPS · máx. 57,2 | 11,0 ms · 88,9 FPS · máx. 46,3 | 70,2 ms · 14,2 FPS · máx. 83,9 | 39,3 ms · 25,1 FPS · máx. 81,3 |
+| Primer cuadro de vuelta (ceremonia / cinemática) | 22,5 / 21,8 ms | 22,6 / 20,4 ms | 66,5 / 72,7 ms | 70,5 / 72,6 ms |
+
+Son 1,6 veces los FPS en la ceremonia y 1,7 a 1,8 en la cinemática; las llamadas de dibujo bajan de 203 a 18 y de 193 a 8. El primer cuadro de vuelta cuesta lo mismo que en main (es la semana con la foto de la transición encima). El cuadro más largo de la cinemática en 1080×2338 no baja: es el cambio de toma, no la semana. En horizontal (1280×720, una corrida): 36 → 20 ms y 37 → 23 ms.
+
+**Lo que se ve no cambia:** con el reloj fijo (`--fixed-fps 60`), las capturas de main y de la rama son iguales píxel a píxel en 390×844, 1080×2338 y 1280×720: antes, durante la ceremonia, durante la cinemática, a mitad del fundido de salida, en el primer cuadro de vuelta y 30 cuadros después. Grabado cuadro a cuadro el paso real (ceremonia → cinta → cinemática → semana, completo y saltando la cinemática con un toque): 669 de 744 cuadros iguales a main; los otros 75 son los del confeti, que sale al azar y también cambia entre dos corridas de main. Ningún cuadro oscuro.
+
+**Pruebas:** `tests/test_tapa_opaca.gd` (con el código de main falla: no apaga nada; sin las dos líneas en las vistas, 5 fallos). No cambia la simulación: `test_determinismo` en verde.

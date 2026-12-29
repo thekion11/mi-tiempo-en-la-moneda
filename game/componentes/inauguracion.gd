@@ -182,6 +182,7 @@ func _ready() -> void:
 	_boton.text = FamiliaObra.boton(fid)
 	_boton.pressed.connect(_pulsar)
 	col.add_child(_boton)
+	TapaOpaca.cubrir(self)  # fondo opaco: entera, la semana de abajo no se dibuja (arreglo 3 del plan de rendimiento)
 	if Movimiento.activo():
 		modulate.a = 0.0
 		create_tween().tween_property(self, "modulate:a", 1.0, 0.3)
