@@ -129,7 +129,7 @@ func _refrescar() -> void:
 
 func _actualizar_region() -> void:
 	PanelesDia.pintar_region(_r, motor, datos, _region); _mapa.seleccion = _region  # contorno y línea siguen a la región elegida
-	_riel.huella = motor.mod.campana_dec.regional() if motor.estado.etapa == "campana" else {}; _riel.pintar(motor.estado.aprobacion_regional, _region); _mapa.accessibility_description = Accesible.region_resumen(motor.estado.aprobacion_regional, datos["regiones"])  # §R11
+	_riel.huella = motor.mod.campana_dec.regional() if motor.estado.etapa == "campana" else {}; CapasPintura.pintar(_mapa, _riel, motor); _riel.pintar(motor.estado.aprobacion_regional, _region); _mapa.accessibility_description = CapasPintura.descripcion(motor, datos["regiones"])  # §R11
 	_mapa.enlace = _riel.boton(_region)  # línea punteada región → su fila del riel
 
 
@@ -394,7 +394,7 @@ func _abrir_panel(cual: String) -> void:
 			contenido = PanelComite.crear(motor, _aprobar, _region, func(pid: String) -> void:
 					motor.impulsar_proyecto(pid)
 					_refrescar()
-					_abrir_panel("comite"), _abrir_hito)  # ronda 12: obras del Estado arriba del Comité
+					_abrir_panel("comite"), _abrir_hito, PantallaLinea.abrir.bind(self))  # ronda 12: obras del Estado arriba del Comité
 		"nacion":
 			contenido = PanelNacionCompleto.crear(motor, geo, datos["regiones"], "%s · %s" % [_r["ev_hora"].text.replace("• ", ""), _r["ev_titulo"].text],
 					func() -> void:
@@ -442,7 +442,7 @@ func _abrir_urbano() -> void:
 	_capa.add_child(PantallaUrbano.crear(motor, UrbanoBase.datos(), func() -> void:  # al volver: cabecera, mano y la pestaña de antes (#14)
 		_refrescar()
 		if _panel_actual != "mapa": _abrir_panel(_panel_actual)
-	, _abrir_hito))
+	, _abrir_hito, PantallaLinea.abrir.bind(self)))
 
 
 func _abrir_baul() -> void:

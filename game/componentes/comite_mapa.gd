@@ -20,6 +20,7 @@ var estaciones: Array = []  # ids de nodo en edición
 var seleccion: int = -1
 var _arrastre: int = -1
 var _ruta_edicion: Array = []
+var trazar: Callable  # estaciones → recorrido, con las reglas de las líneas propias (LineasLibres.trazado_comite)
 
 
 func _init() -> void:
@@ -55,7 +56,7 @@ func terminar_edicion() -> void:
 
 
 func _recalcular_ruta() -> void:
-	_ruta_edicion = grafo.evaluar(estaciones)["puntos"]
+	_ruta_edicion = trazar.call(estaciones) if trazar.is_valid() else grafo.evaluar(estaciones)["puntos"]
 	queue_redraw()
 	estaciones_cambiadas.emit(estaciones)
 

@@ -12,11 +12,13 @@ static func _scroll(contenido: VBoxContainer) -> ScrollContainer:
 	return sc
 
 
-static func crear(motor: MotorTurno, al_aprobar: Callable, region: String = "", al_impulsar: Callable = Callable(), al_abrir_obra: Callable = Callable()) -> Control:
+static func crear(motor: MotorTurno, al_aprobar: Callable, region: String = "", al_impulsar: Callable = Callable(), al_abrir_obra: Callable = Callable(), al_trazar: Callable = Callable()) -> Control:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 10)
 	if motor.estado.etapa == "gobierno":  # ronda 12: las obras del Estado, con su avance, en la pestaña de la infraestructura
 		col.add_child(ObrasLista.crear(motor, al_abrir_obra))
+	if al_trazar.is_valid() and motor.estado.etapa == "gobierno" and motor.mod.lineas.activo():
+		col.add_child(_trazar(motor, al_trazar))
 	col.add_child(Tema.etiqueta("COMITÉ DE PLANIFICACIÓN", 10, Tema.ORO, true))
 	var abiertas := motor.estado.propuestas_abiertas
 	if abiertas.is_empty():
@@ -30,6 +32,18 @@ static func crear(motor: MotorTurno, al_aprobar: Callable, region: String = "", 
 		ne.name = "SectraEpoca"
 		col.add_child(ne)
 	return _scroll(col)
+
+
+static func _trazar(motor: MotorTurno, al_trazar: Callable) -> Control:
+	## Entrada a la construcción libre de líneas (dueño, 27-dic-2026): siempre a la vista en el gobierno, con lo que ya llevas.
+	var v := FilasUI.col(8)
+	v.add_child(Tema.etiqueta("Traza tu propia línea", 16, Tema.TEXTO, true))
+	v.add_child(Tema.etiqueta(TextosLinea.situacion(motor.mod.lineas), 12, Tema.TEXTO_SUAVE))
+	var b := Tema.boton("Abrir el mapa y trazar", Tema.ORO, Tema.TINTA, 14, 48)
+	b.name = "TrazarLinea"
+	b.pressed.connect(al_trazar)
+	v.add_child(b)
+	return FilasUI.tarjeta(v, Tema.PANEL)
 
 
 static func _propuesta(col: VBoxContainer, motor: MotorTurno, pid: String, al_aprobar: Callable) -> void:
@@ -64,6 +78,7 @@ static func _propuesta(col: VBoxContainer, motor: MotorTurno, pid: String, al_ap
 		dos.add_child(der)
 		col.add_child(dos)
 	var mapa := ComiteMapa.new()
+	mapa.trazar = func(ids: Array) -> Array: return motor.mod.lineas.trazado_comite(pid, String(estado["v"]["id"]), ids)
 	mapa.semilla = hash(pid) % 1000
 	var pila := Control.new()
 	pila.custom_minimum_size = Vector2(0, 430 if ancho else 270)
@@ -160,6 +175,7 @@ static func _activar_edicion(mapa: ComiteMapa, edicion: VBoxContainer, detalle: 
 	var base: Dictionary = estado["v"]
 	var ests := motor.grafo.estaciones_base(base)
 	var ctrl := {"ritmo": 0.0, "cobertura": 0.0}
+	estado["ids"] = ests.duplicate()
 	for h in edicion.get_children():
 		h.queue_free()
 	edicion.visible = true
@@ -177,11 +193,12 @@ static func _activar_edicion(mapa: ComiteMapa, edicion: VBoxContainer, detalle: 
 	fila.add_child(menos)
 	edicion.add_child(fila)
 	var actualizar := func() -> void:
-		var custom := {"base": String(base["id"]), "estaciones": mapa.estaciones.duplicate(), "ritmo": snappedf(ctrl["ritmo"], 0.05), "cobertura": snappedf(ctrl["cobertura"], 0.05)}
+		var custom := {"base": String(base["id"]), "estaciones": mapa.estaciones.duplicate(), "ritmo": snappedf(ctrl["ritmo"], 0.05), "cobertura": snappedf(ctrl["cobertura"], 0.05), "red_real": true}
 		estado["custom"] = custom
 		if motor.grafo.estaciones_validas(custom["estaciones"]):
 			var vm := motor.grafo.variante_modificada(base, custom["estaciones"], custom["ritmo"], custom["cobertura"])
-			vm["corrector_texto"] = " ".join(motor.grafo.advertencias(vm, prop))
+			vm["corrector_texto"] = " ".join(motor.grafo.advertencias(vm, prop, Idioma.t))
+			_mover_nombres(estado, custom["estaciones"])
 			_ficha(detalle, pid, vm, prop, motor, al_aprobar, custom, Callable(), estado)
 	for par in [["ritmo", Idioma.t("Ritmo de construcción"), Idioma.t("más lento y barato"), Idioma.t("más rápido y caro")], ["cobertura", Idioma.t("Cobertura"), Idioma.t("menos población y conflicto"), Idioma.t("más población y expropiaciones")]]:
 		var cab := HBoxContainer.new()
@@ -227,24 +244,26 @@ static func _ficha(detalle: VBoxContainer, pid: String, v: Dictionary, prop: Dic
 		h.queue_free()
 	detalle.add_theme_constant_override("separation", 8)
 	detalle.add_child(Tema.etiqueta(Idioma.t("Variante %s · %s") % [v["id"], Idioma.t(String(v["nombre"]))], 16, Tema.TEXTO, true))
+	var llega := lo_que_llega(motor, prop, pid, v)
 	var cifras := HBoxContainer.new()
 	cifras.add_child(PanelesDia._chip("Costo", Idioma.t("US$%s M") % Tema.miles(roundi(float(v["costo_musd"]))), Tema.CREMA))
-	cifras.add_child(PanelesDia._chip("Plazo", Idioma.t("%s años") % Tema.dec(float(v["plazo_anios"]), 0 if is_equal_approx(fmod(float(v["plazo_anios"]), 1.0), 0.0) else 1), Tema.CREMA))
+	cifras.add_child(PanelesDia._chip("Plazo", TextosLinea.plazo(float(llega["obra"]["anios"])), Tema.CREMA))
 	cifras.add_child(PanelesDia._chip("Población servida", Idioma.t("%d mil") % int(v["poblacion_miles"]), Tema.CREMA))
 	detalle.add_child(cifras)
+	if String(llega["obra"]["fecha"]) != "":
+		detalle.add_child(Tema.etiqueta(TextosLinea.cuando_abre(llega["obra"]), 13, Tema.TEXTO if bool(llega["obra"]["en_mandato"]) or bool(llega["obra"]["tramo_en_mandato"]) else Tema.BAJA_TEXTO, false, 600))
 	var efectos := HBoxContainer.new()
 	var nombres := {"aprobacion": Idioma.t("Aprobación regional"), "fiscal": Idioma.t("Credibilidad fiscal"), "riesgo_ejecucion": Idioma.t("Riesgo de ejecución")}
 	var fondos := {"aprobacion": Color("#DDF1E6"), "fiscal": Color("#FBEFD2"), "riesgo_ejecucion": Color("#F7D9D5")}
-	for ef in v["efectos"]:
-		efectos.add_child(PanelesDia._chip(nombres[ef["ind"]], Tema.signo(float(ef["delta"])), fondos[ef["ind"]]))
+	for ef in llega["efectos"]:
+		efectos.add_child(PanelesDia._chip(nombres[ef["ind"]], Tema.dec_signo(float(ef["delta"]), 1), fondos[ef["ind"]]))
 	detalle.add_child(efectos)
-	detalle.add_child(Tema.etiqueta(Idioma.t("Expropiaciones: %d predios · Rechazo vecinal: %s") % [int(v["expropiaciones"]), v["rechazo_vecinal"]], 12, Tema.TEXTO_SUAVE))
+	detalle.add_child(Tema.etiqueta(Idioma.t("Expropiaciones: %d predios · Rechazo vecinal: %s") % [int(v["expropiaciones"]), Idioma.t(String(v["rechazo_vecinal"]))], 12, Tema.TEXTO_SUAVE))
 	var corr := PanelContainer.new()
 	corr.add_theme_stylebox_override("panel", Tema.caja(Color("#FBEFD2"), 10))
-	var txt := String(v["corrector_texto"])
-	var ratio := float(prop["capacidad_musd"]) / float(v["costo_musd"])
-	if custom.is_empty() and ratio < 1.0:
-		txt += Idioma.t(" (Capacidad fiscal disponible: US$%s M; se construye el %d %% en el primer tramo.)") % [Tema.miles(roundi(float(prop["capacidad_musd"]))), roundi(ratio * 100.0)]
+	var txt := Idioma.t(String(v["corrector_texto"]))  # el del trazado propio ya viene traducido
+	if float(llega["parte"]) < 0.995:
+		txt += Idioma.t(" La caja alcanza para US$%s M, el %d %% del proyecto. El plazo, la aprobación, la caja y el riesgo de arriba ya son los de esa parte; el costo, la gente y las expropiaciones son los del proyecto completo.") % [Tema.miles(roundi(float(prop["capacidad_musd"]))), roundi(float(llega["parte"]) * 100.0)]
 	corr.add_child(Tema.etiqueta(Idioma.t("Corrector de realismo: ") + txt, 12, Tema.TINTA))
 	detalle.add_child(corr)
 	var n_est := 0
@@ -274,17 +293,49 @@ static func _ficha(detalle: VBoxContainer, pid: String, v: Dictionary, prop: Dic
 	ok.add_theme_font_size_override("font_size", 14)
 	ok.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ok.disabled = int(prop["costo_pa"]) > motor.estado.pa_actual
-	var nombres_linea := {"linea": "", "estaciones": []}
-	if not estado.is_empty():
-		var sug := NombresEstacion.sugerir(posiciones)
-		var fin: Array = []
-		for i in range(n_est):  # lo que el jugador dejó vacío toma la sugerencia (la que ve en gris)
-			var t := String((estado["est"] as Array)[i]) if i < (estado["est"] as Array).size() else ""
-			fin.append(t if t.strip_edges() != "" else (sug[i] if i < sug.size() else ""))
-		nombres_linea = {"linea": String(estado["nombre"]), "estaciones": fin}
-	ok.pressed.connect(func() -> void: al_aprobar.call(pid, String(v["id"]), custom, nombres_linea))
+	ok.pressed.connect(func() -> void: al_aprobar.call(pid, String(v["id"]), custom, _nombres(estado, n_est, posiciones)))  # al pulsar, no al dibujar: si no, lo que se escribe después se pierde
 	fila.add_child(ok)
 	detalle.add_child(fila)
+
+
+static func lo_que_llega(motor: MotorTurno, prop: Dictionary, pid: String, v: Dictionary) -> Dictionary:
+	## Lo que de verdad pasa si se aprueba esa variante hoy, con la misma cuenta de MotorCartas.aprobar_propuesta: {parte (0 a 1, lo que la caja
+	## alcanza a construir), efectos (ya recortados a esa parte), obra (TextosLinea.apertura_obra: plazo y fecha con el ritmo de las obras)}.
+	var parte := LineasJugador.parte_que_alcanza(prop, v, motor.catalogo_leyes)
+	var efectos: Array = v["efectos"].map(func(ef: Dictionary) -> Dictionary: return ef.merged({"delta": float(ef["delta"]) * parte}, true))
+	var riesgo := 0.0
+	for ef in efectos:
+		if ef["ind"] == "riesgo_ejecucion":
+			riesgo += float(ef["delta"])
+	var region := String(prop.get("region", ""))
+	return {"parte": parte, "efectos": efectos, "obra": TextosLinea.apertura_obra(motor, roundi(float(v["plazo_anios"]) * 365.0 * parte), region, riesgo, pid)}
+
+
+static func _mover_nombres(estado: Dictionary, ids: Array) -> void:
+	## Al agregar, quitar o arrastrar estaciones, cada nombre escrito sigue en la suya: por su id, y la arrastrada (otro id en el mismo lugar) por su orden.
+	var antes: Array = estado["ids"]
+	var est: Array = estado["est"]
+	var nuevo: Array = []
+	for i in range(ids.size()):
+		var j := antes.find(ids[i])
+		if j < 0 and ids.size() == antes.size() and not ids.has(antes[i]):
+			j = i
+		nuevo.append(String(est[j]) if j >= 0 and j < est.size() else "")
+	estado["est"] = nuevo
+	estado["ids"] = ids.duplicate()
+
+
+static func _nombres(estado: Dictionary, n_est: int, posiciones: Array) -> Dictionary:
+	## {linea, estaciones} como están escritos ahora; la estación que se dejó vacía toma la sugerencia (la que se ve en gris).
+	if estado.is_empty():
+		return {"linea": "", "estaciones": []}
+	var sug := NombresEstacion.sugerir(posiciones)
+	var est: Array = estado["est"]
+	var fin: Array = []
+	for i in range(n_est):
+		var t := String(est[i]) if i < est.size() else ""
+		fin.append(t if t.strip_edges() != "" else (sug[i] if i < sug.size() else ""))
+	return {"linea": String(estado["nombre"]), "estaciones": fin}
 
 
 static func _nombrar(estado: Dictionary, prop: Dictionary, n_est: int, posiciones: Array = []) -> Control:

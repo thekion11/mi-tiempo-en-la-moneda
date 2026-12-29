@@ -145,7 +145,7 @@ func ejecutar_amanecer() -> void:  # Paso 1: regenera movimientos y aplica la di
 		regiones.revertir(estado, ancla, float(d["reversion_semanal"]), float(d.get("sesgo_regional_persistente", 0.0)))
 	fx.delta_aprobacion(-desg * float(lm["desgaste"]), "")
 	fx.sumar_ind("fiscal", float(d["regen_fiscal_semanal"]) * float(niv.get("gobierno", {}).get("regen_fiscal", 1.0)), "recuperación fiscal de la semana")
-	var extra := maxi(0, estado.obras_en_curso.size() - int(d["max_obras_concurrentes"]) - mod.construccion.obras_extra()) if estado.obras_en_curso.size() > int(d["max_obras_concurrentes"]) else 0  # §FB: constructoras del Estado
+	var extra := maxi(0, estado.obras_en_curso.size() - LineasLibres.obras_aparte(estado) - int(d["max_obras_concurrentes"]) - mod.construccion.obras_extra()) if estado.obras_en_curso.size() > int(d["max_obras_concurrentes"]) else 0  # §FB: constructoras del Estado
 	fx.sumar_ind("riesgo_ejecucion", float(extra) * float(d["riesgo_por_obra_extra"]) - float(d["riesgo_regen_semanal"]), "obras en curso y equipos que corrigen errores")
 	if float(estado.indicadores.get("riesgo_ejecucion", 0.0)) > float(d["riesgo_umbral"]): fx.delta_aprobacion(-float(d["penal_aprobacion_riesgo"]), "")
 	fx.sumar_ind("capital", float(d["regen_capital_semanal"]) * float(niv.get("gobierno", {}).get("regen_capital", 1.0)), "capital político que se recupera")
@@ -172,7 +172,7 @@ func cerrar_turno() -> void:  # Pasos 7 y 8: votaciones, obras, crisis y avance 
 		mandato.evaluar_legado()
 		intermedias.avanzar()  # elecciones de mitad de mandato (si la semana que se cierra contiene su fecha)
 		mandato.evaluar_crisis()
-	LineasReales.revisar(self); estado.registrar_accion("cierre_turno", {"aprobacion": snappedf(float(estado.indicadores.get("aprobacion", 0.0)), 0.01), "resumen": resumen.size()}, true)
+	LineasReales.revisar(self); DecisionesLinea.semana(self); estado.registrar_accion("cierre_turno", {"aprobacion": snappedf(float(estado.indicadores.get("aprobacion", 0.0)), 0.01), "resumen": resumen.size()}, true)
 	estado.registrar_entrada("cerrar", {})
 	cartas.descartar_mano()
 	if not ETAPAS_JUEGO.has(estado.etapa):

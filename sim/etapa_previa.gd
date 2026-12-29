@@ -264,6 +264,8 @@ func tras_cerrar() -> void:
 		e.etapa = "campana"
 		e.turno_actual = 1
 		e.dia_actual = 1
+		if bool(st.get("corta", false)):
+			RelojPeriodos.marcar(e)  # la campaña cuenta sus semanas desde 1: sin la marca, «Tu red» retrocedía las de la etapa corta
 
 
 func bono(region: String) -> float:
