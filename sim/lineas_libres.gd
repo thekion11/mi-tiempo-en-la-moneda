@@ -402,8 +402,10 @@ static func unir_ampliacion(e: EstadoSimulacion, obra: Dictionary) -> void:
 				else:
 					ln[k] = (ln[k] as Array) + nuevos
 			RedMetro.crecer(e, String(ln["id"]), float(am["gente"]), float(am["km"]))
-			if String(am["desde"]) == "ini":  # las estaciones que ya estaban se corren
+			if String(am["desde"]) == "ini":  # las estaciones que ya estaban se corren: lo elegido y lo hallado en cada una va con ella
 				ln["corrido"] = int(ln.get("corrido", 0)) + (am["estaciones"] as Array).size()
+				EstacionesIdentidad.correr(e, String(ln["id"]), (am["estaciones"] as Array).size())
+				ImprevistosObra.correr(e, String(ln["id"]), (am["estaciones"] as Array).size())
 			for k in ["km", "hab", "viajes", "musd", "casas"]:
 				if ln.has(k):
 					ln[k] = float(ln[k]) + float(am[k])
