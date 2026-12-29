@@ -35,7 +35,7 @@ static func crear(motor: MotorTurno) -> Control:
 	var ret: Dictionary = a["retador"]
 	var c := FilasUI.col(4)
 	c.name = "TarjetaPrimarias"
-	var faltan := maxi(0, motor.oposicion.semanas() - motor.estado.turno_actual + 1)
+	var faltan := maxi(0, PreviaCiclos.semanas_oposicion(motor) - motor.estado.turno_actual + 1)
 	c.add_child(Tema.etiqueta_corta(Idioma.t("PRIMARIAS DE TU PARTIDO · EN %s") % Tema.cuantos(faltan, "semana", "semanas").to_upper(), 10, Tema.ORO, true))
 	if not ret.is_empty():
 		var t := Tema.etiqueta(Idioma.t("Te disputa la candidatura %s: %s") % [String(ret["nombre"]), Idioma.t(String(ret["perfil"]))], 12, Tema.TEXTO)

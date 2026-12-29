@@ -3,6 +3,9 @@ extends RefCounted
 ## Motivos de rechazo del motor (campo `razon`) en lenguaje claro para la interfaz.
 
 const TEXTOS := {
+	"sede_no_gobierno": "A ser sede se postula desde el gobierno: vuelve cuando estés en La Moneda.", "sede_epoca": "En un gobierno de época no se postula a ser sede: juégala en un gobierno de hoy.", "sede_ya_ganada": "Ya ganaste una sede en este gobierno: la próxima toca al siguiente mandato.",
+	"sede_en_curso": "Ya hay una candidatura en marcha: espera el resultado de la comisión.", "sede_espera": "Hace poco postulaste: espera el plazo para volver a presentar una carpeta.", "sede_tarde": "Estos juegos no alcanzan a abrir antes de que termine tu mandato: elige otros más cortos o déjalo al siguiente gobierno.",
+	"sede_carpeta_invalida": "La carpeta tiene opciones que no existen: elige una opción por pregunta.", "sede_capital": "Te falta capital político para postular: junta más y vuelve a intentarlo.",  # ser sede (sim/sede_juegos.gd)
 	"adp_fuera_de_etapa": "Los jefes de servicio solo se nombran desde el gobierno: vuelve cuando estés en La Moneda.",
 	"adp_servicio_invalido": "Ese servicio no está en la lista: elige uno de la hoja «Nombramientos».",
 	"adp_en_concurso": "Ese cargo ya está en concurso: espera a que termine y asuma el elegido.",
@@ -204,8 +207,7 @@ const TEXTOS := {
 	"consulta_sin_pendiente": "No hay ninguna consulta de ministro abierta: espera la próxima, llega cada pocas semanas.",
 	"consulta_invalida": "Esa respuesta no existe: elige una de las opciones de la consulta.",
 	"voceria_invalida": "Esa acción de vocería no existe: elige una de la lista.",
-	"voceria_usada": "La vocería ya habló esta semana: vuelve a usarla la próxima semana.",
-	"retiro_sin_aliados": "No tienes aliados con quienes acordarlo: elige retirarlo en silencio o explicar por qué.",
+	"voceria_usada": "La vocería ya habló esta semana: vuelve a usarla la próxima semana.", "retiro_sin_aliados": "No tienes aliados con quienes acordarlo: elige retirarlo en silencio o explicar por qué.",
 	"voceria_sin_logro": "Aún no hay logro que defender: cumple una promesa o termina una obra primero.",
 	"subsidio_invalido": "Ese subsidio o esa acción no existe: elige uno de la lista de gasto permanente.",
 	"subsidio_fuera_gobierno": "El gasto permanente solo se ajusta gobernando: espera a asumir el mandato.",
@@ -219,9 +221,7 @@ const TEXTOS := {
 	"acuerdo_no_vigente": "Solo se modernizan acuerdos vigentes: negocia primero el acuerdo y, cuando se ratifique, agrégale capítulos.",
 	"acuerdo_capitulo_hecho": "Ese capítulo ya está modernizado: elige otro capítulo u otro acuerdo.",
 	"acuerdo_negociando": "Ya hay una negociación comercial en curso: espera a que termine para empezar otra.",
-	"acuerdo_sin_capital": "No te alcanza el capital político para negociar: usa cartas que lo suban y vuelve a intentarlo.",
-	"acuerdo_suspendido": "Ese acuerdo hoy no rige: primero haz que vuelva desde «Responder».",
-	"acuerdo_sin_tension": "Ese acuerdo está tranquilo: elige otro o sigue con tu semana.", "acuerdo_respuesta_reciente": "Acabas de responderles: espera unas semanas antes de insistir.",
+	"acuerdo_sin_capital": "No te alcanza el capital político para negociar: usa cartas que lo suban y vuelve a intentarlo.", "acuerdo_suspendido": "Ese acuerdo hoy no rige: primero haz que vuelva desde «Responder».", "acuerdo_sin_tension": "Ese acuerdo está tranquilo: elige otro o sigue con tu semana.", "acuerdo_respuesta_reciente": "Acabas de responderles: espera unas semanas antes de insistir.",
 	"acuerdo_sin_propuesta": "No hay ninguna propuesta de un país abierta: espera la próxima, llega cada pocas semanas.",
 	"truco_invalido": "Ese truco no existe en esta etapa: elige otra estadística de la lista.",
 	"canje_promesa_no_pendiente": "Esa promesa ya está cumplida o no es tuya: elige otra promesa pendiente.",
@@ -295,7 +295,7 @@ const TEXTOS := {
 	"version_invalida": "Esa versión de la reforma no existe: elige una sola reelección o sin límite.",
 	"region_invalida": "Esa región no sirve para esta carta: toca otra región en el mapa.",
 	"fuera_de_previa": "Las candidaturas parlamentarias se inscriben solo en la etapa previa, antes de la campaña.",
-	"inscripcion_cerrada": "La inscripción de candidaturas cerró el 18 de agosto (Servel): sigue preparando tus listas con cartas hasta la campaña.",
+	"inscripcion_cerrada": "La inscripción de candidaturas ya cerró (Servel): sigue preparando tus listas con cartas hasta la campaña.",
 	"partido_invalido": "Ese partido no puede ir en tu pacto: elige otro de la lista.",
 	"ya_en_pacto": "Ya vas en lista común con ese partido: elige otro o deja el pacto.",
 	"pacto_lleno": "Tu pacto ya tiene el máximo de aliados: deja uno antes de sumar otro.",
@@ -443,8 +443,8 @@ static func texto(r: Dictionary) -> String:
 		var n := int(r["semanas"])
 		t = Idioma.t("Está en espera porque el Congreso rechazó esta ley o porque la retiraste. Puedes volver a presentarla en %d %s, o reingresar una versión reducida desde «Presentar un proyecto».") % [n, Idioma.t("semana" if n == 1 else "semanas")]
 	if String(r.get("razon", "")) == "fiscal_insuficiente" and r.has("mensaje"):  # el Corrector: cuánto hay, cuánto pide y qué hacer
-		t = "%s %s" % [String(r["mensaje"]), String(r.get("alternativa", t))]
-	var alt := String(r.get("alternativa", ""))  # la salida del Corrector se muestra siempre (#174), sin repetirla
+		t = "%s %s" % [Idioma.t(String(r["mensaje"])), Idioma.t(String(r.get("alternativa", t)))]  # sim/ lo arma en español: FrasesSim
+	var alt := Idioma.t(String(r.get("alternativa", "")))  # la salida del Corrector se muestra siempre (#174), sin repetirla
 	if alt != "" and not t.contains(alt):
 		t = "%s %s" % [t, alt]
 	return t
