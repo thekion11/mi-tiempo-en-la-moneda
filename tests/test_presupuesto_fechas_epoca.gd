@@ -3,10 +3,14 @@ extends SceneTree
 ## - 45: el reparto de la Ley de Presupuestos de un gobierno de época ya no cita la ley de 2026 (BasePresupuesto): desde 1833, «la ley de
 ##   presupuestos del año»; en la Colonia, «las cuentas de la Real Hacienda»; entre 1810 y 1832, «las cuentas del gobierno». Hoy, igual
 ##   que antes.
+##   Revisión del 29-dic: la base sale de la fecha de la semana en curso, no del año en que empezó el gobierno (Prieto, 1831-1841, ya no
+##   dice «las cuentas del gobierno» toda la partida); de 1828 a 1832, «el presupuesto que aprueba el Congreso» (Constitución de 1828,
+##   art. 46 N°3); la Reconquista (Osorio, Marcó del Pont), «las cuentas de la Real Hacienda».
 ## - 65: las 129 fechas marcadas como aproximadas en data/epocas (precision_fecha, fecha_aproximada) se muestran con «hacia» («around»)
 ##   y solo con lo que se sabe (FechaHistorica): en la Enciclopedia, en la cabecera del evento y en la línea de tiempo final.
 
 var fallos := 0
+var _motor_1938: WeakRef = null  # el motor de la pantalla de 1938, para ver que se libera al cerrarla
 
 
 func _check(cond: bool, msg: String) -> void:
@@ -77,6 +81,8 @@ func _bases(datos: Dictionary) -> void:
 		and BasePresupuesto.nota_bases(hoy).begins_with("Bases: Ley de Presupuestos 2026 por partida"), "hoy: los textos de siempre")
 	LiberarMotor.liberar(hoy)
 	for par in [["gob_valdivia_1541", "las cuentas de la Real Hacienda"], ["gob_pinto_1827", "las cuentas del gobierno"],
+			["gob_prieto_1831", "el presupuesto que aprueba el Congreso"], ["gob_osorio_1814", "las cuentas de la Real Hacienda"],
+			["gob_marco_del_pont_1815", "las cuentas de la Real Hacienda"], ["gob_primera_junta_1810", "las cuentas del gobierno"],
 			["gob_aguirre_cerda_1938", "la ley de presupuestos del año"], ["gob_aylwin_1990", "la ley de presupuestos del año"]]:
 		var m := _motor(datos, String(par[0]))
 		var t := "\n".join([BasePresupuesto.modo_manual(m), BasePresupuesto.sin_cambios(m, "X"), BasePresupuesto.sin_subidas(m), BasePresupuesto.nota_bases(m)])
@@ -84,6 +90,47 @@ func _bases(datos: Dictionary) -> void:
 		_check(BasePresupuesto.modo_manual(m) == "A mano, desde " + String(par[1]), "%s: «A mano, desde %s» (%s)" % [par[0], par[1], BasePresupuesto.modo_manual(m)])
 		_check(BasePresupuesto.nota_bases(m).contains("ilustrativo"), "%s: la nota dice que el reparto es ilustrativo" % par[0])
 		LiberarMotor.liberar(m)
+
+
+func _adelantar(m: MotorTurno, hasta: String) -> void:
+	## Corre el reloj del gobierno hasta la semana que contiene `hasta` (ISO), sin jugar los turnos: solo se lee la fecha.
+	while BasePresupuesto.fecha(m) < hasta and m.estado.dia_actual < 40000:
+		m.estado.dia_actual += m.estado.dias_por_turno
+
+
+func _bases_por_fecha(datos: Dictionary) -> void:
+	## La base cambia con la fecha de la partida, no con el año en que empezó el gobierno.
+	var m := _motor(datos, "gob_prieto_1831")
+	_check(BasePresupuesto.fecha(m).begins_with("1831"), "Prieto empieza en 1831 (%s)" % BasePresupuesto.fecha(m))
+	_check(BasePresupuesto.nombre(m) == "el presupuesto que aprueba el Congreso", "Prieto 1831: Constitución de 1828 (%s)" % BasePresupuesto.nombre(m))
+	_adelantar(m, "1832-12-20")
+	_check(BasePresupuesto.nombre(m) == "el presupuesto que aprueba el Congreso", "Prieto en dic-1832: aún la de 1828 (%s, %s)" % [BasePresupuesto.fecha(m), BasePresupuesto.nombre(m)])
+	_adelantar(m, "1833-01-08")
+	_check(BasePresupuesto.fecha(m).begins_with("1833"), "el reloj llegó a 1833 (%s)" % BasePresupuesto.fecha(m))
+	_check(BasePresupuesto.nombre(m) == "la ley de presupuestos del año", "Prieto desde 1833: la ley del año (%s)" % BasePresupuesto.nombre(m))
+	_check(BasePresupuesto.modo_manual(m) == "A mano, desde la ley de presupuestos del año", "Prieto 1833: el botón sigue la fecha")
+	LiberarMotor.liberar(m)
+	var p := _motor(datos, "gob_pinto_1827")
+	_check(BasePresupuesto.nombre(p) == "las cuentas del gobierno", "Pinto 1827: antes de la Constitución de 1828")
+	_adelantar(p, "1828-08-15")
+	_check(BasePresupuesto.nombre(p) == "el presupuesto que aprueba el Congreso", "Pinto desde ago-1828: la Constitución de 1828 (%s, %s)" % [BasePresupuesto.fecha(p), BasePresupuesto.nombre(p)])
+	LiberarMotor.liberar(p)
+	var o := _motor(datos, "gob_osorio_1814")
+	_check(BasePresupuesto.reconquista(o), "Osorio es de la Reconquista")
+	_adelantar(o, "1815-06-01")
+	_check(BasePresupuesto.nombre(o) == "las cuentas de la Real Hacienda", "Osorio en 1815: Real Hacienda (%s)" % BasePresupuesto.nombre(o))
+	Idioma.aplicar("en")
+	_check(BasePresupuesto.nombre(o) == "the Royal Treasury accounts", "en inglés: «the Royal Treasury accounts» (%s)" % BasePresupuesto.nombre(o))
+	Idioma.aplicar("es")
+	LiberarMotor.liberar(o)
+	var c := _motor(datos, "gob_carrera_1814")
+	_check(not BasePresupuesto.reconquista(c) and BasePresupuesto.nombre(c) == "las cuentas del gobierno", "Carrera 1814 (Patria Vieja): no es la Reconquista")
+	LiberarMotor.liberar(c)
+	var ov := _motor(datos, "gob_ovalle_1830")
+	Idioma.aplicar("en")
+	_check(BasePresupuesto.nombre(ov) == "the budget approved by Congress", "en inglés, 1830: «the budget approved by Congress» (%s)" % BasePresupuesto.nombre(ov))
+	Idioma.aplicar("es")
+	LiberarMotor.liberar(ov)
 
 
 func _pantalla(datos: Dictionary) -> void:
@@ -103,6 +150,7 @@ func _pantalla(datos: Dictionary) -> void:
 	for t in [antes, durante]:
 		_check(not t.contains("2026"), "1938: la pantalla no cita 2026:\n%s" % t)
 	p.free()
+	_motor_1938 = weakref(m)
 	LiberarMotor.liberar(m)
 	var hoy := _gobierno_hoy(datos)
 	_check(hoy != null and _hasta_el_plazo(hoy), "hoy: se abre el plazo de la ley")
@@ -172,9 +220,13 @@ func _init() -> void:
 func _correr() -> void:
 	var datos := Datos.cargar_todo()
 	_bases(datos)
+	_bases_por_fecha(datos)
 	_fechas()
 	_enciclopedia_y_eventos(datos)
 	_pantalla(datos)
+	await process_frame  # los nodos que la pantalla soltó con queue_free se van en este cuadro
+	await process_frame
+	_check(_motor_1938 != null and _motor_1938.get_ref() == null, "cerrada la pantalla de 1938 y liberado su motor, no queda en memoria (la función de repintar no lo retiene)")
 	if fallos > 0:
 		print("test_presupuesto_fechas_epoca: %d fallos" % fallos)
 		quit(1)

@@ -23551,6 +23551,10 @@ msgid "la ley de presupuestos del año"
 msgstr "that year's budget law"
 
 #: game/componentes/base_presupuesto.gd
+msgid "el presupuesto que aprueba el Congreso"
+msgstr "the budget approved by Congress"
+
+#: game/componentes/base_presupuesto.gd
 msgid "las cuentas de la Real Hacienda"
 msgstr "the Royal Treasury accounts"
 

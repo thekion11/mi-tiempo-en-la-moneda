@@ -99,13 +99,15 @@ static func crear(motor: MotorTurno) -> Control:
 	cuerpo.add_theme_constant_override("separation", 8)
 	scroll.add_child(cuerpo)
 	col.add_child(scroll)
-	var refs := {}
-	refs["pintar"] = func(aviso: String) -> void:
+	# La función de repintar vive en un metadato de la capa (un nodo, no un RefCounted): antes se guardaba en un diccionario que ella misma
+	# capturaba, y ese ciclo dejaba en memoria el motor entero al cerrar la pantalla (revisión del 29-dic). Al liberar la capa se va con ella.
+	var pintar := func(aviso: String) -> void:
 		for h in cuerpo.get_children():
 			cuerpo.remove_child(h)
 			h.queue_free()
-		_pintar(cuerpo, titulo, motor, refs["pintar"], aviso)
-	refs["pintar"].call("")
+		_pintar(cuerpo, titulo, motor, capa.get_meta(&"pintar"), aviso)
+	capa.set_meta(&"pintar", pintar)
+	pintar.call("")
 	return capa
 
 
