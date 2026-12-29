@@ -22,6 +22,8 @@ func _c() -> void:
 	_respuestas(datos)
 	_dejar(datos)
 	_cadena(datos)
+	_arrastre(datos)
+	_antiguas(datos)
 	_firmar(datos)
 	_replay(datos)
 	for caso: Array in [[Vector2i(390, 844), "es", 1.0], [Vector2i(390, 693), "en", 1.5], [Vector2i(1280, 720), "en", 1.0]]:
@@ -210,6 +212,8 @@ func _cadena(datos: Dictionary) -> void:
 	for ronda in 12:
 		n.estado.pa_actual = 9
 		n.estado.indicadores["capital"] = 80.0
+		for iso in ac.acuerdo("cptpp")["socios"]:  # ya algo fríos: dejar el bloque los lleva a todos al reclamo
+			n.mod.mundo.sumar_relacion(String(iso), n.mod.mundo.relacion_base(String(iso)) - n.mod.mundo.relacion(String(iso)) - 4.0)
 		var a0 := n.estado.ind("aprobacion")
 		SuspensionAcuerdos.hacer(ac, "dejar", "cptpp")
 		SuspensionAcuerdos.semana(ac)
@@ -219,6 +223,37 @@ func _cadena(datos: Dictionary) -> void:
 		suma += n.estado.ind("aprobacion") - a0
 		n.estado.turno_actual += 4
 	_check(firmes > 5 and suma < 0.0, "plantarse en cadena no regala aprobación (%d veces, %.1f puntos)" % [firmes, suma])
+
+
+func _arrastre(datos: Dictionary) -> void:
+	## Dejar un bloque enfría a cada socio: desde una relación normal no tumba lo firmado con ellos; si ya estaba fría, la hoja dice cuáles.
+	var m := _gob(datos)
+	var ac := m.mod.acuerdos
+	_check((SuspensionAcuerdos.prever_dejar(ac, "cptpp")["arrastra"] as Array).is_empty(), "dejar un bloque no arrastra a nadie desde lo normal")
+	for iso in ["JPN", "CAN"]:
+		m.mod.mundo.sumar_relacion(iso, -4.0)
+	var va: Array = SuspensionAcuerdos.prever_dejar(ac, "cptpp")["arrastra"]
+	_check(va.size() == 2 and va.has("japon"), "con dos socios fríos avisa de los dos (%s)" % str(va))
+	SuspensionAcuerdos.hacer(ac, "dejar", "cptpp")
+	_semanas(m, int(datos["leyes"]["acuerdos"]["suspension"]["cada_semanas"]) + 1)
+	var tensos: Array = (ac._st()["sus"] as Dictionary).keys().filter(func(x: String) -> bool: return x != "cptpp")
+	tensos.sort()
+	va.sort()
+	_check(tensos == va, "y son justo esos los que quedan en tensión (%s)" % str(tensos))
+	var r := SuspensionAcuerdos.prever(ac, "cptpp", "ceder")
+	SuspensionAcuerdos.hacer(ac, "responder", "cptpp", "ceder")
+	_check((r["levanta"] as Array).size() == 2 and (ac._st()["sus"] as Dictionary).is_empty(), "ceder ante el bloque también los arregla, y lo dice")
+
+
+func _antiguas(datos: Dictionary) -> void:
+	## Una partida empezada antes de esta regla sigue con las suyas: nada se suspende ni se ofrece.
+	var m := _gob(datos)
+	m.estado.partido[ReglasGuardado.MARCA] = ReglasGuardado.EXTERIOR - 1
+	m.mod.mundo.sumar_relacion("BRA", -40.0)
+	_semanas(m, 16)
+	_check(not m.mod.acuerdos._st().has("sus") and PanelTension.boton(m, "brasil", func(_t: String) -> void: pass) == null and PanelTension.linea_regiones(m, "brasil") == "", "una partida de antes no recibe la regla")
+	m.estado.partido.erase(ReglasGuardado.MARCA)
+	_check(PanelTension.linea_regiones(m, "brasil") != "", "una de hoy sí")
 
 
 func _firmar(datos: Dictionary) -> void:
