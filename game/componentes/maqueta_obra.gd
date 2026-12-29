@@ -25,8 +25,13 @@ var fase: float = 5.0:
 		fase = v
 		_levantar()
 var _base: Array[Transform3D] = []
-var _orden: PackedInt32Array = []  # turno de cada caja (0 = la más baja)
-var _hechas := -1.0  # cajas levantadas (con fracción) a la fase actual; -1 sin calcular
+var _orden: PackedInt32Array = []  # turno de cada caja de la obra (0 = la más baja); -1 = lo que ya existía, siempre a la vista
+var _n_obra := 0  # cajas de la obra (las que se levantan)
+var _hechas := -1.0
+var _vol := 1.0  # parte de la obra ya construida (0 a 1), pesada por el alto de cada caja
+var _inicio := PackedFloat32Array()  # por caja de la obra: desde qué parte del total empieza a levantarse
+var _peso := PackedFloat32Array()  # y cuánto toma (su alto: un edificio alto sube piso a piso)
+var _total := 0.0  # cajas levantadas (con fracción) a la fase actual; -1 sin calcular
 
 
 static func crear(fid: String, p_color: Color = UrbanoBase.COLOR_PROPIA) -> MaquetaObra:
@@ -89,15 +94,29 @@ func armar(p: MaquetaPiezas) -> void:
 				_movil.set_instance_color(i, c[1])
 				i += 1
 	_base.clear()
-	var bajos: Array = []
+	var bajos: Array = []  # solo la obra: el suelo, las calles y la ciudad que ya existían quedan siempre (MaquetaPiezas.contexto)
+	_n_obra = 0
 	for i in p.cajas.size():
 		var tr: Transform3D = p.cajas[i][0]
 		_base.append(tr)
+		if i < p.contexto.size() and p.contexto[i] == 1:
+			continue
 		bajos.append([tr.origin.y - 0.5 * tr.basis.get_scale().y, i])
 	bajos.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0] or (a[0] == b[0] and a[1] < b[1]))
-	_orden.resize(bajos.size())
+	_orden.resize(p.cajas.size())
+	_orden.fill(-1)
 	for k in bajos.size():
 		_orden[int(bajos[k][1])] = k
+	_n_obra = bajos.size()
+	_inicio.resize(p.cajas.size())
+	_peso.resize(p.cajas.size())
+	_total = 0.0
+	for k in bajos.size():  # turno por altura: lo plano se hace rápido; un edificio alto toma su parte de la obra, piso a piso
+		var i := int(bajos[k][1])
+		var tr: Transform3D = p.cajas[i][0]
+		_inicio[i] = _total
+		_peso[i] = maxf(tr.basis.get_scale().y, 0.3)
+		_total += _peso[i]
 	_dist = p.radio
 	_alzada = p.alzada
 	_poner_orbita()
@@ -250,21 +269,29 @@ func reproducir() -> void:
 
 
 func _levantar() -> void:
-	## Muestra lo construido a la fase actual: fase 1 apenas el suelo, fase 5 la obra entera, en movimiento y con luces.
+	## Muestra lo construido a la fase actual: las cajas de la obra se levantan de la más baja a la más alta, cada una desde su base y
+	## en un tiempo según su alto (un edificio sube piso a piso). Lo que ya existía se ve siempre. Fase 5: la obra entera, en
+	## movimiento y con luces.
 	if piezas == null or _fija == null:
 		return
-	var n := _base.size()
-	_hechas = (0.1 + 0.9 * clampf((fase - 1.0) / 4.0, 0.0, 1.0)) * n  # en la fase 1, la faena: solo el suelo
-	var hechas := _hechas
-	for i in n:
-		var r := float(_orden[i])
+	var hecho := (0.05 + 0.95 * clampf((fase - 1.0) / 4.0, 0.0, 1.0)) * _total if fase < 4.99 else INF
+	_hechas = 0.0
+	_vol = 0.0
+	var vol_total := 0.0
+	for i in _base.size():
 		var tr := _base[i]
-		if r + 1.0 > hechas:
-			var f := clampf(hechas - r, 0.0, 1.0)  # la caja que se está construyendo: crece desde su base
-			var alto := tr.basis.get_scale().y
-			tr.basis = tr.basis.scaled_local(Vector3(1.0, f, 1.0)) if f > 0.0 else Basis.from_scale(Vector3(0.0001, 0.0001, 0.0001))
-			tr.origin.y -= 0.5 * alto * (1.0 - f)
+		if _orden[i] >= 0:
+			var alto := maxf(tr.basis.get_scale().y, 0.001)
+			var f := clampf((hecho - _inicio[i]) / _peso[i], 0.0, 1.0)
+			vol_total += _peso[i]
+			_vol += _peso[i] * f
+			if f > 0.0:
+				_hechas += 1.0
+			if f < 1.0:  # la caja que se está construyendo crece desde su base; la que falta no se ve
+				tr.basis = tr.basis.scaled_local(Vector3(1.0, f, 1.0)) if f > 0.0 else Basis.from_scale(Vector3(0.0001, 0.0001, 0.0001))
+				tr.origin.y -= 0.5 * alto * (1.0 - f)
 		_fija.set_instance_transform(i, tr)
+	_vol = _vol / vol_total if vol_total > 0.0 else 1.0
 	if _movil != null:
 		_movil.visible_instance_count = -1 if fase >= 4.99 else 0
 	if fase < 4.99:
@@ -277,6 +304,16 @@ func _levantar() -> void:
 
 
 func levantadas() -> int:
-	## Cajas que se ven (enteras o a medio levantar) a la fase actual (las pruebas: el dibujo sin pantalla no guarda las posiciones).
-	return _base.size() if _hechas < 0.0 else mini(ceili(_hechas), _base.size())
+	## Cajas de la obra que se ven (enteras o a medio levantar) a la fase actual (las pruebas: el dibujo sin pantalla no guarda las
+	## posiciones). Lo que ya existía no cuenta: se ve siempre.
+	return _n_obra if _hechas < 0.0 else mini(ceili(_hechas), _n_obra)
+
+
+func construido() -> float:
+	## Parte de la obra que se ve construida (0 a 1, pesada por el alto de cada caja) a la fase actual.
+	return _vol
+
+
+func de_obra() -> int:
+	return _n_obra
 
