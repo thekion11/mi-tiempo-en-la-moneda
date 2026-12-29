@@ -24175,8 +24175,8 @@ msgstr " to %d"
 msgid "Acabas de dejarlo: espera unas semanas antes de pedir que vuelva."
 msgstr "You just left it: wait a few weeks before asking for it back."
 
-msgid " Líneas punteadas: lo que exportas (Aduanas, 2024); doradas, en tensión; rojas, suspendidas."
-msgstr " Dotted lines: your exports (Chilean Customs, 2024); gold, strained; red, suspended."
+msgid "Toca un país para ver la relación. Alfiler: gestión; «!» o dorado: tensión; punteado: exportaciones, rojo si se suspenden."
+msgstr "Tap a country to see the relationship. Pin: dealings; «!» or gold: tension; dotted: exports, red if suspended."
 
 msgid "EE. UU."
 msgstr "U.S."

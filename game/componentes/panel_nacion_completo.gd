@@ -119,7 +119,8 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 			cont.poner_lateral(LateralContinente.crear(cont, vec), roundf(Disposicion.lienzo().x * LateralContinente.FRACCION))
 	Diferido.luego(cont, preparar_cont)
 	var info := Tema.etiqueta(Idioma.t("Toca un país para ver su relación con Chile. Los alfileres marcan tus gestiones exteriores y el signo «!», tensión alta con un vecino."), 11, Tema.TEXTO_SUAVE)
-	info.text += "" if EscenarioCalendario.otro_tiempo(motor.estado.partido.get("escenario")) else RutasComercio.nota()
+	if not EscenarioCalendario.otro_tiempo(motor.estado.partido.get("escenario")):
+		info.text = RutasComercio.ayuda()  # igual de larga: con letra grande no cabe una línea más
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.visible = false
 	var fichas := FichasExteriores.crear(motor)  # §EE «3 a»: cartas exteriores de la mano, para soltarlas sobre un país
