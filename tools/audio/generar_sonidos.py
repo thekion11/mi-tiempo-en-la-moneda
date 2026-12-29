@@ -184,14 +184,20 @@ def main() -> None:
     rodar = secuencia(juntas)
     aviso = secuencia([(tono(0, 0.0), 2.6), (tono(659, 0.28, 0.35, decay=3, arm=2.0), 0.02), (tono(523, 0.5, 0.35, decay=2.5, arm=2.0), 0.0)])
     guardar("tren", mezcla(motor, rodar, ruido(2.6, 0.12, decay=0.6, lp=0.05), aviso))
-    # bus: un bus que llega al paradero: motor grave que baja de vueltas, el soplo del freno de aire y dos toques cortos de bocina.
-    m = int(SR * 2.0)
-    rugido = [0.3 * (math.sin(2 * math.pi * (78 - 22 * i / m) * (i / SR)) + 0.5 * math.sin(2 * math.pi * 2 * (78 - 22 * i / m) * (i / SR)))
-              * min(1.0, i / (SR * 0.2)) * (1 - 0.6 * i / m) for i in range(m)]
-    freno = secuencia([(tono(0, 0.0), 1.75), (soplo(0.55, 0.45, 0.5, 0.95, 29), 0.0)])
-    bocina = secuencia([(tono(0, 0.0), 2.35), (mezcla(tono(392, 0.13, 0.35, decay=4, arm=1.26), tono(494, 0.13, 0.25, decay=4)), 0.06),
+    # bus: un bus que llega al paradero: motor que baja de vueltas (fundamental grave con armónicos de 200 a 600 Hz y un latido de
+    # pistones, para que se oiga en el parlante de un teléfono), el soplo del freno de aire y dos toques cortos de bocina.
+    m = int(SR * 1.5)
+    rugido = []
+    for i in range(m):
+        t, u = i / SR, i / m
+        f0 = 115 - 35 * u
+        lat = 0.65 + 0.35 * math.sin(2 * math.pi * (14 - 5 * u) * t)  # latido de los pistones
+        v = sum(math.sin(2 * math.pi * f0 * k * t) / k ** 0.8 for k in (1, 2, 3, 4, 5))
+        rugido.append(0.22 * v * lat * min(1.0, i / (SR * 0.15)) * (1 - 0.5 * u))
+    freno = secuencia([(tono(0, 0.0), 1.3), (soplo(0.5, 0.5, 0.5, 0.95, 29), 0.0)])
+    bocina = secuencia([(tono(0, 0.0), 1.85), (mezcla(tono(392, 0.13, 0.35, decay=4, arm=1.26), tono(494, 0.13, 0.25, decay=4)), 0.06),
                         (mezcla(tono(392, 0.2, 0.35, decay=4, arm=1.26), tono(494, 0.2, 0.25, decay=4)), 0.0)])
-    guardar("bus", mezcla(rugido, ruido(2.0, 0.15, decay=0.8, lp=0.04), freno, bocina))
+    guardar("bus", mezcla(rugido, ruido(1.5, 0.18, decay=0.9, lp=0.25), freno, bocina))
 
 
 if __name__ == "__main__":
