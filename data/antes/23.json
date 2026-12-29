@@ -100,6 +100,11 @@
    },
    "leyes": {
     "entra": {
+     "autoridades_estado": {
+      "quita": [
+       "voz_nombrado"
+      ]
+     },
      "crisis_largas": {
       "entra": {
        "crisis": {
@@ -519,6 +524,58 @@
      },
      "instituciones": {
       "entra": {
+       "jefaturas": {
+        "entra": {
+         "cargos": {
+          "entra": {
+           "comisionado_cmf": {
+            "quita": [
+             "cargo_f",
+             "desde"
+            ]
+           },
+           "consejero_adp": {
+            "quita": [
+             "cargo_f",
+             "desde"
+            ]
+           },
+           "consejero_bc": {
+            "quita": [
+             "cargo_f"
+            ]
+           },
+           "consejero_cplt": {
+            "quita": [
+             "cargo_f",
+             "desde"
+            ]
+           },
+           "consejero_servel": {
+            "quita": [
+             "cargo_f",
+             "desde"
+            ]
+           },
+           "contralor": {
+            "quita": [
+             "cargo_f"
+            ]
+           },
+           "fiscal_nacional": {
+            "quita": [
+             "desde"
+            ]
+           },
+           "ministro_suprema": {
+            "quita": [
+             "cargo_f"
+            ]
+           }
+          }
+         }
+        }
+       },
        "nuevas": {
         "entra": {
          "eventos": {
@@ -573,6 +630,18 @@
            }
           }
          }
+        }
+       },
+       "quina": {
+        "pone": {
+         "nombres_perfil": [
+          "Hugo Ancamil Torres",
+          "Verónica Lagarrigue Soto",
+          "Patricio Elgueta Mena",
+          "Ximena Rabanal Ortiz",
+          "Andrés Covarrubias Leal",
+          "Carolina Necochea Paz"
+         ]
         }
        }
       }
