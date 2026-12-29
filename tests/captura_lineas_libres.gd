@@ -98,7 +98,7 @@ func _correr() -> void:
 	await process_frame
 	dia._abrir_panel("comite")
 	await _guardar("1_comite")
-	dia._abrir_linea()
+	PantallaLinea.abrir(dia)
 	for i in range(4): await process_frame
 	var p: PantallaLinea = dia._capa.find_children("*", "PantallaLinea", true, false)[0]
 	await _guardar("2_tipos")

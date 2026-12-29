@@ -2,6 +2,8 @@ class_name Partida
 extends RefCounted
 ## Fachada: crea una partida lista para jugar y la reproduce desde un guardado por eventos.
 
+const _SOLO_GOBIERNO := ["meta", "sector", "errores", "acelerar", "presentar", "reingresar", "adp", "bala", "presupuesto", "ley_presupuestos"]  # entradas que el motor solo acepta gobernando (§R9b)
+
 
 static func armar(datos_juego: Dictionary, semilla: int, compartir_leyes := false, escenario: Variant = null) -> MotorTurno:
 	## Motor con los catálogos cargados y el estado vacío (sin partido ni primer turno). Con `compartir_leyes` el motor usa data/leyes.json
@@ -81,14 +83,18 @@ static func cargar(datos: Dictionary, guardado: Dictionary, instantanea: Diction
 static func migrar(datos: Dictionary, guardado: Dictionary) -> Dictionary:
 	## §R9 (revisión del 22-dic-2026): continúa un guardado de OTRA versión de los datos (otra huella) en vez de descartarlo. Reproduce el
 	## historial con los datos nuevos y deja fuera las decisiones que ya no aplican. {motor, total, perdidas: Array, semana_original,
-	## etapa_original} o {} si el guardado no tiene la forma válida. El llamador guarda de nuevo con la huella actual: desde ahí la partida es
+	## etapa_original, fijadas} o {} si el guardado no tiene la forma válida. El llamador guarda de nuevo con la huella actual: desde ahí la partida es
 	## un guardado normal (las entradas que quedan se reproducen igual con estos datos: cada rechazo es una acción que no cambió nada).
 	if not ValidarGuardado.guardado_valido(guardado):
 		return {}
 	var motor := _crear_para_reproducir(datos, guardado)
-	var perdidas := _aplicar_entradas(motor, guardado["entradas"], true)
+	var originales := _elecciones_originales(guardado["entradas"], int(datos["leyes"]["hemiciclo"]["semanas_balotaje"]))
+	var perdidas := _aplicar_entradas(motor, guardado["entradas"], true, originales)
 	_terminar_reproduccion(motor)
-	return {"motor": motor, "total": (guardado["entradas"] as Array).size(), "perdidas": perdidas}
+	var fijadas := 0  # §R9b: elecciones que con los datos nuevos habrían salido distinto y conservaron el resultado del guardado
+	for e in motor.estado.entradas:
+		fijadas += 1 if String(e["tipo"]) == "eleccion" and e.has("fijar") else 0
+	return {"motor": motor, "total": (guardado["entradas"] as Array).size(), "perdidas": perdidas, "fijadas": fijadas}
 
 
 static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
@@ -125,9 +131,45 @@ static func _terminar_reproduccion(motor: MotorTurno) -> void:
 			ev["descripcion"] = motor.economia.descripcion_informe(ev["informe"])
 
 
-static func _aplicar_entradas(motor: MotorTurno, entradas: Array, tolerante: bool) -> Array:
+static func _elecciones_originales(entradas: Array, semanas_balotaje: int) -> Dictionary:
+	## §R9b: resultado que tuvo cada elección presidencial en la versión que hizo el guardado, deducido de lo que el jugador hizo después:
+	## {índice de la entrada: "electo" | "balotaje" | "derrota"}. Otra votación en la misma campaña (antes de un «continuar») o una acción
+	## de campaña («camp», en 0.9.5 solo en la etapa de campaña) después de votar = segunda vuelta; una acción que en 0.9.5 solo existía
+	## gobernando (_SOLO_GOBIERNO), más cierres que las semanas de la segunda vuelta o un cierre tras la segunda vuelta = electo; un
+	## «continuar» sin ningún cierre después de votar = derrota (la carrera siguió en la oposición). Si no se puede saber (se guardó justo
+	## al votar), esa elección no se fija.
+	var res := {}
+	var votos: Array[int] = []  # elecciones de la campaña en curso
+	for i in range(entradas.size() + 1):
+		var tipo := String(entradas[i]["tipo"]) if i < entradas.size() else "continuar"
+		if tipo == "eleccion":
+			if not votos.is_empty():
+				res[votos[-1]] = "balotaje"
+			votos.append(i)
+		elif tipo == "continuar" and not votos.is_empty():
+			var ultima := votos[-1]
+			var cierres := 0
+			var gobierna := false
+			var campana := false
+			for j in range(ultima + 1, i):
+				var t := String(entradas[j]["tipo"])
+				cierres += 1 if t == "cerrar" else 0
+				gobierna = gobierna or t in _SOLO_GOBIERNO
+				campana = campana or t == "camp"
+			if gobierna or cierres > semanas_balotaje or (votos.size() > 1 and cierres > 0):
+				res[ultima] = "electo"
+			elif campana and votos.size() == 1:
+				res[ultima] = "balotaje"  # se guardó en plena segunda vuelta, antes de votarla
+			elif cierres == 0 and i < entradas.size():
+				res[ultima] = "derrota"  # un «continuar» de verdad (no el fin del guardado) justo tras votar
+			votos.clear()
+	return res
+
+
+static func _aplicar_entradas(motor: MotorTurno, entradas: Array, tolerante: bool, originales: Dictionary = {}) -> Array:
 	## Aplica el historial con el mismo código que usa la interfaz. Con `tolerante` (migración a datos nuevos, §R9) devuelve las entradas
 	## que el motor rechazó (no las anotó): una carta que ya no está en la mano, un evento que no salió, una elección que ya pasó.
+	## `originales` (§R9b, solo al migrar): resultado de cada elección en la versión anterior, que se conserva aunque ahora saliera otro.
 	var perdidas: Array = []
 	var ultimo_cierre := entradas.size() - 1
 	while ultimo_cierre >= 0 and String(entradas[ultimo_cierre]["tipo"]) != "cerrar":
@@ -217,7 +259,8 @@ static func _aplicar_entradas(motor: MotorTurno, entradas: Array, tolerante: boo
 			"listas":
 				motor.mod.previa.listas(String(e["accion"]))
 			"eleccion":
-				var r := motor.resolver_eleccion_presidencial()
+				var fj: Variant = e.get("fijar", originales.get(i, ""))  # §R9b: un guardado migrado conserva el resultado de su versión
+				var r := motor.resolver_eleccion_presidencial(fj if fj is String else "")
 				if bool(r["electo"]) or bool(r["balotaje"]):
 					motor.iniciar_turno()
 		if est.entradas.size() == n_ent:  # el motor no la anotó (las réplicas «ext» de los módulos nunca se anotan solas)

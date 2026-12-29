@@ -791,6 +791,12 @@
 - `aplicar_ley(anio: int, r: Dictionary) -> Dictionary` — Aplica las consecuencias del reparto final `r` (con los recortes del Congreso ya descontados) y deja programada la ejecución del año.
 - `amanecer() -> void` — Paso semanal (gobierno): durante el año de vigencia, cada deriva_cada_semanas semanas, empuja los indicadores de cada sector.
 
+## `EleccionFijada` (`sim/eleccion_fijada.gd`)
+
+- `static resolver(fijar: String, ronda: int, electo: bool, balotaje: bool) -> Array` — [electo, balotaje, fijada]: lo votado o, con `fijar` («electo», «balotaje» solo en 1ª vuelta, «derrota»), ese resultado.
+- `static registrar(estado: EstadoSimulacion, fijar: String, fijada: bool, accion: Dictionary) -> void` — Anota la acción «eleccion_presidencial» (con «fijada» solo si se impuso un resultado) y la entrada «eleccion» del guardado.
+- `static nota(detalle: Dictionary) -> String` — Anotación del hito de una elección cuyo resultado se conservó de la versión anterior ("" si no).
+
 ## `EleccionParlamentaria` (`sim/eleccion_parlamentaria.gd`)
 
 - `static dhondt(votos: Array, escanos: int) -> Array[int]` — Escaños por lista con el método D'Hondt (cocientes votos / 1, 2, 3...). Empates: gana la lista de índice menor.
@@ -2191,7 +2197,7 @@
 - `obras_periodo() -> int` — Obras terminadas en el periodo actual (sin las de gobiernos anteriores de la carrera).
 - `fraccion_legado() -> float` — Proporción de promesas cumplidas (0 a 1). Sin promesas, legado reducido: legado.fraccion_sin_promesas (§ED, «1 reducido»).
 - `finalizar(motivo: String) -> void` — Cierra el periodo con un motivo (fin de mandato o crisis), fija el resultado y el puntaje.
-- `hitos(maximo: int = 8) -> Array[Dictionary]` — Resumen de sesión: hitos del registro de acciones (solo lectura): [{turno, texto}] en orden cronológico, los más recientes si hay muchos.
+- `hitos(maximo: int = 8) -> Array[Dictionary]` — Resumen de sesión: hitos del registro de acciones (solo lectura): [{turno, texto, nota}] en orden cronológico, los más recientes si hay muchos.
 - `sucesion() -> String` — Texto de la sucesión presidencial (solo mandato completo): depende de la aprobación final; umbrales en data/leyes.json «sucesion».
 - `epilogo() -> Dictionary` — Final variado (solo texto, no toca el estado): con leyes.json › desenlaces, el de Desenlaces (varios ejes del periodo, relato y destinos,
 - `continuar_carrera(con_fecha: bool = true, con_previa: bool = true) -> Dictionary` — Tras un fin de periodo (mandato completo, caída del gobierno o derrota electoral) la carrera sigue: oposición, o campaña de reelección
@@ -2203,7 +2209,7 @@
 - `caducar_tramites() -> void` — El trámite legislativo muere con el periodo: los proyectos sin votar dejan de contar como ejecutados (una reforma en trámite no es una
 - `nivel() -> Dictionary` — Preset de dificultad de la partida (PR-01): fácil, normal o difícil, según estado.partido["dificultad"]; sin dato usa el defecto.
 - `mult_gobierno(clave: String) -> float` — §DT-4: multiplicador de la dificultad en la etapa de gobierno (regen_capital, regen_fiscal, desgaste_cohesion); 1 si el preset no lo trae.
-- `resolver_eleccion() -> Dictionary` — 1ª vuelta: gana quien supera el umbral; si no, pasa a la 2ª vuelta (semanas_balotaje más de campaña) con el piso configurado.
+- `resolver_eleccion(fijar: String = "") -> Dictionary` — Vota (1ª vuelta: gana quien supera el umbral; si no, 2ª vuelta tras semanas_balotaje); `fijar` (§R9b, ver EleccionFijada) conserva el de un guardado migrado.
 - `efecto_rival_voto() -> float` — Votos que te da (o quita) el gobierno rival en las campañas posteriores a la primera: peso_rival_voto · (rival_neutro − su aprobación),
 - `elegir_congreso(filas: Array) -> Dictionary` — Elección parlamentaria conjunta de la 1ª vuelta (#190; etapa 6, por distrito): con leyes.json › congreso_electo activo, el Congreso sale del
 - `asumir_gobierno() -> void` — Transición al gobierno tras ganar la elección: etapa «gobierno», semana 1 y día 1 (después del primer ciclo, las semanas de campaña ya
@@ -2434,7 +2440,7 @@
 - `cerrar_turno() -> void` — Pasos 7 y 8: votaciones, obras, crisis y avance del calendario; registra la entrada «cerrar».
 - `cerrar() -> void: LiberarMotor.liberar(self)` — Libera los ciclos de referencias al terminar con la partida (después el motor ya no se usa; no cambia el estado ni el guardado).
 - `motivos_semana() -> Array[Dictionary]` — Cambios de la semana con su causa (solo salida para la UI).
-- `resolver_eleccion_presidencial() -> Dictionary` — Vota la elección presidencial (puede dar segunda vuelta).
+- `resolver_eleccion_presidencial(fijar: String = "") -> Dictionary` — Vota la elección presidencial (puede dar segunda vuelta); `fijar`, solo al migrar un guardado (§R9b).
 - `continuar_carrera(con_fecha: bool = true, con_previa: bool = true) -> Dictionary` — Tras un fin de periodo abre la oposición o la campaña de reelección.
 - `procesar_eventos_semana() -> Array[Dictionary]` — Atajo de MotorEventos.procesar_semana.
 - `costo_carta(carta: Dictionary, ministro_id: String = "") -> int` — Atajo de MotorCartas.costo_carta.

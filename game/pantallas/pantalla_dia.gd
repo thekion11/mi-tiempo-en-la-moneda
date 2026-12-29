@@ -394,7 +394,7 @@ func _abrir_panel(cual: String) -> void:
 			contenido = PanelComite.crear(motor, _aprobar, _region, func(pid: String) -> void:
 					motor.impulsar_proyecto(pid)
 					_refrescar()
-					_abrir_panel("comite"), _abrir_hito, _abrir_linea)  # ronda 12: obras del Estado arriba del Comité
+					_abrir_panel("comite"), _abrir_hito, PantallaLinea.abrir.bind(self))  # ronda 12: obras del Estado arriba del Comité
 		"nacion":
 			contenido = PanelNacionCompleto.crear(motor, geo, datos["regiones"], "%s · %s" % [_r["ev_hora"].text.replace("• ", ""), _r["ev_titulo"].text],
 					func() -> void:
@@ -442,11 +442,7 @@ func _abrir_urbano() -> void:
 	_capa.add_child(PantallaUrbano.crear(motor, UrbanoBase.datos(), func() -> void:  # al volver: cabecera, mano y la pestaña de antes (#14)
 		_refrescar()
 		if _panel_actual != "mapa": _abrir_panel(_panel_actual)
-	, _abrir_hito, _abrir_linea))
-
-
-func _abrir_linea() -> void:  # construcción libre de líneas (27-dic-2026)
-	PantallaLinea.abrir(self)
+	, _abrir_hito, PantallaLinea.abrir.bind(self)))
 
 
 func _abrir_baul() -> void:
