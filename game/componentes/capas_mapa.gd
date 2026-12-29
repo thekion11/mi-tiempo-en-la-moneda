@@ -131,11 +131,14 @@ static func barcos_carga(motor: MotorTurno) -> int:
 
 
 static func llegadas_transporte(motor: MotorTurno) -> Array:
-	## Ítem 61: regiones de las obras de transporte terminadas al cerrar la semana anterior (ahí llega el bus).
+	## Ítem 61: [región, "bus" o "tren"] de las obras de transporte terminadas al cerrar la semana anterior: un corredor o una flota
+	## de buses trae un bus; un Metro, tranvía o tren, un tren.
 	var res: Array = []
+	var vistas: Dictionary = {}
 	for o in ObrasVista.inauguradas(motor):
 		var r := String(o.get("region", ""))
-		if r != "" and tipo_obra(o, motor) == "train" and not res.has(r):
-			res.append(r)
+		if r != "" and tipo_obra(o, motor) == "train" and not vistas.has(r):
+			vistas[r] = true
+			var n := _normal(String(o.get("nombre", "")))
+			res.append([r, "bus" if n.contains("bus") or n.contains("corredor") else "tren"])
 	return res
-

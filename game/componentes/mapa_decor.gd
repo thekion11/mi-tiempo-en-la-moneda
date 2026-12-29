@@ -19,7 +19,7 @@ var incendios: Array = []:  # §FB #132: regiones con un incendio forestal recie
 			incendios = v
 			queue_redraw()
 ## Ítem 61 (29-dic-2026): barcos cargados que zarpan de los puertos cuando crece la economía (0 a 3, CapasMapa.barcos_carga) y un
-## bus eléctrico que llega a la región de una obra de transporte terminada la semana anterior (unos segundos al abrir el mapa).
+## bus o un tren que llega a la región de una obra de transporte terminada la semana anterior (unos segundos al abrir el mapa).
 var barcos: int = 0:
 	set(v):
 		if v != barcos:
@@ -33,8 +33,8 @@ var llegadas: Array = []:
 			queue_redraw()
 var _llegada_desde: float = 0.0
 const LLEGADA_S := 9.0
-## Salidas de carga: puerto, color de la carga (cobre, fruta, celulosa) y hacia dónde zarpa en pantalla.
-const CARGA := [["Antofagasta", "cobre"], ["San Antonio", "fruta"], ["Talcahuano", "celulosa"]]
+## Salidas de carga: puerto (latitud y longitud, como en PUERTOS) y su carga (cobre, fruta, celulosa).
+const CARGA := [["Antofagasta", -23.650, -70.400, "cobre"], ["San Antonio", -33.593, -71.616, "fruta"], ["Talcahuano", -36.715, -73.115, "celulosa"]]
 var pulso: String = ""  # §FB #59: región de un evento regional recién llegado (late unos segundos)
 var _pulso_desde: float = 0.0
 const PULSO_S := 5.0  # cuánto late la región del evento (presentación)
@@ -113,13 +113,12 @@ func _barco(c: Vector2) -> void:
 func _carga() -> void:
 	## Barcos que zarpan mar adentro desde los puertos de carga, de a uno por puerto; con «Reducir movimiento», quietos a media salida.
 	for k in range(mini(barcos, CARGA.size())):
-		var puerto: Array = PUERTOS.filter(func(p: Array) -> bool: return p[0] == CARGA[k][0])[0]
-		var c := mapa.punto_geo(float(puerto[1]), float(puerto[2]))
+		var c := mapa.punto_geo(float(CARGA[k][1]), float(CARGA[k][2]))
 		if c == Vector2.INF:
 			continue
 		var f := fmod(_t * 0.045 + 0.3 + 0.27 * float(k), 1.0) if _animado else 0.45
 		var a := smoothstep(0.0, 0.08, f) * (1.0 - smoothstep(0.82, 1.0, f))  # aparece al salir y se pierde en el horizonte
-		_carguero(c + Vector2(-16.0 - 70.0 * f, 14.0 + 10.0 * f), String(CARGA[k][1]), a)
+		_carguero(c + Vector2(-16.0 - 70.0 * f, 14.0 + 10.0 * f), String(CARGA[k][3]), a)
 
 
 func _carguero(c: Vector2, carga: String, a: float) -> void:
@@ -143,6 +142,17 @@ func _bus(c: Vector2, a: float) -> void:
 		draw_rect(Rect2(c + Vector2(-11.0 + 6.0 * float(j), -5.0), Vector2(4.4, 4.0)), Color(Tema.TINTA.lightened(0.35), a))
 	draw_circle(c + Vector2(-7, 5.5), 2.6, Color(Tema.TINTA, a))
 	draw_circle(c + Vector2(7, 5.5), 2.6, Color(Tema.TINTA, a))
+
+
+func _tren(c: Vector2, a: float) -> void:
+	## Tren de dos coches que llega a la región de un Metro, tranvía o tren terminado: mismos colores que el bus.
+	for j in range(2):
+		var r := Rect2(c + Vector2(-17.0 + 18.0 * float(j), -6.0), Vector2(16, 10))
+		draw_rect(r.grow(1.2), Color(Tema.TINTA, a))
+		draw_rect(r, Color(Tema.ORO, a))
+		for w in range(2):
+			draw_rect(Rect2(r.position + Vector2(2.5 + 6.0 * float(w), 2.0), Vector2(4.4, 3.6)), Color(Tema.TINTA.lightened(0.35), a))
+	draw_line(c + Vector2(-19, 6.5), c + Vector2(19, 6.5), Color(Tema.TINTA, a), 1.6)  # el riel
 
 
 func _ancla(c: Vector2) -> void:
@@ -178,10 +188,11 @@ func _draw() -> void:
 	for id: String in incendios:  # §FB #132: llama sobre la región, con un leve parpadeo si hay animaciones
 		if mapa.valores.has(id):
 			_llama(mapa.a_pantalla(mapa.centro(id)) + Vector2(-16.0, 10.0), 1.0 + 0.08 * sin(_t * 9.0 + float(id.length())))
-	for id in llegadas:
-		if mapa.valores.has(id) and (not _animado or _t - _llegada_desde < LLEGADA_S):
-			var f := clampf((_t - _llegada_desde) / LLEGADA_S, 0.0, 1.0) if _animado else 0.5
-			_bus(mapa.a_pantalla(mapa.centro(id)) + Vector2(-26.0 + 44.0 * smoothstep(0.0, 0.7, f), 14.0), 1.0 - smoothstep(0.85, 1.0, f))
+	for par in llegadas:  # [región, "bus" o "tren"]
+		var id := String(par[0])
+		if mapa.valores.has(id) and _animado and _t - _llegada_desde < LLEGADA_S:  # con «Reducir movimiento», no se queda toda la semana
+			var f := clampf((_t - _llegada_desde) / LLEGADA_S, 0.0, 1.0)
+			(_bus if String(par[1]) == "bus" else _tren).call(mapa.a_pantalla(mapa.centro(id)) + Vector2(-26.0 + 44.0 * smoothstep(0.0, 0.7, f), 14.0), 1.0 - smoothstep(0.85, 1.0, f))
 	if pulso != "" and mapa.valores.has(pulso):  # §FB #59: evento regional
 		var cp := mapa.a_pantalla(mapa.centro(pulso))
 		for k in range(2):

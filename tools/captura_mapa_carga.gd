@@ -26,7 +26,7 @@ func _correr() -> void:
 		decor.set_anchors_preset(Control.PRESET_FULL_RECT)
 		mapa.add_child(decor)
 	decor.barcos = 3
-	decor.llegadas = ["metropolitana", "biobio"]
+	decor.llegadas = [["metropolitana", "bus"], ["biobio", "tren"]]
 	for _i in range(90):
 		await process_frame
 	root.get_texture().get_image().save_png(salida)
