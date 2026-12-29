@@ -97,6 +97,7 @@ const PLANTILLAS: Array[String] = [
 	"%s: «si» lleva al menos una condición.",
 	"%s: cada condición es {ind, bajo} con un indicador del juego y un umbral entre %s y %s.",
 	"%s: «termina» es true o false.",
+	"%s: «al_elegir» es una lista de {evento, opcion} con un evento del escenario que trae esa opción.",
 ]
 ## Trozos que sim/ pone dentro de una plantilla: motivo de un texto (Escenario._texto_ok), campo de la raíz, cámara y quién falla.
 const PIEZAS: Array[String] = ["debe ser texto", "no puede quedar vacío", "tiene más de %d caracteres", "no puede llevar «%s»",
