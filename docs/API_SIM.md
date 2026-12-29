@@ -564,7 +564,7 @@
 - `static sumar(d: Dictionary, base: String) -> void` — Al cargar los datos: suma los capítulos al catálogo y pone los enlaces en las opciones que no llevaban cadena.
 - `static enteras(datos: Dictionary, fuera: Array) -> void` — Si a `fuera` (eventos que una época quita) le toca un capítulo de una crisis, suma los demás: ninguna queda a medias.
 - `static en_cupo(m: MotorTurno) -> Array[Dictionary]` — Con el cupo opcional de la semana abierto (RitmoEventos._abrir_cupo): si toca, parte una crisis larga que este gobierno aún no vive.
-- `static rama(m: MotorTurno, por_id: Dictionary, id: String) -> Dictionary` — Evento que llega de verdad: el pedido o la primera de sus `ramas` cuya condición se cumple hoy.
+- `static rama(m: MotorTurno, por_id: Dictionary, id: String) -> Dictionary` — Evento que llega de verdad: el pedido o la primera de sus `ramas` cuya condición se cumple hoy; {} si esa rama trae evento "" (no llega).
 - `static crisis_de(m: MotorTurno, id: String) -> Dictionary` — Crisis a la que pertenece ese evento ({nombre, inicio, eventos}) o {}.
 - `static capitulo(m: MotorTurno, id: String, res: Dictionary) -> void` — Anota en la hoja del evento qué crisis sigue y qué capítulo es (cuántos vinieron antes desde que empezó). El primero no lo dice.
 
@@ -918,7 +918,9 @@
 
 ## `EpocaPropias` (`sim/epoca_propias.gd`)
 
-- `static cartas(cfg: Dictionary, g: Dictionary, inicio: String, r: Dictionary) -> Array` — Cartas propias para el gobierno `g` que empieza el `inicio` (AAAA-MM-DD): copias de las de indice.json › escenario.propias.cartas
+- `static anio(v: Variant) -> int` — Año de un límite «desde»/«hasta»: el número, o los cuatro primeros dígitos de una fecha AAAA-MM-DD.
+- `static ventana(x: Dictionary, g: Dictionary, ce: Dictionary) -> Array` — [primer día, último día] (días desde 1970) en que la entrada `x` vale para el gobierno `g` (ver la cabecera); [] si no lo toca.
+- `static cartas(datos: Dictionary, cfg: Dictionary, g: Dictionary, r: Dictionary) -> Array` — Cartas propias para el gobierno `g`: copias de las de indice.json › escenario.propias.cartas cuya ventana no está vacía, en el orden
 - `static eventos(datos: Dictionary, cfg: Dictionary, g: Dictionary, inicio: String, hechos: Array, r: Dictionary) -> Array` — Eventos genéricos de la época para el gobierno `g` (ver la cabecera): copias con id, tipo, etapa y día; `hechos` son los eventos que
 
 ## `EpocaRamas` (`sim/epoca_ramas.gd`)
@@ -1044,6 +1046,7 @@
 - `static por_id(esc: Variant, id: String) -> Dictionary` — El final con ese id ({} si no está).
 - `static forma_valida(e: Dictionary) -> bool` — Tipo del campo (la usa Escenario.forma_valida, que no tiene los catálogos).
 - `static errores(e: Dictionary, datos: Dictionary, r: Dictionary, out: Array[String], politica: bool) -> void` — Errores del campo `finales`; `datos` con el calendario del escenario aplicado (las semanas se miden contra su mandato).
+- `static elegido(m: MotorTurno, f: Dictionary) -> bool` — ¿Elegiste una de las opciones que llevan a este final? (al_elegir; las decisiones quedan en estado.decisiones).
 - `static semana_de(m: MotorTurno, f: Dictionary) -> int` — Semana del mandato en que se decide el final; en la partida corta, comprimida como los hechos (EscenarioEventos.a_corta).
 - `static evaluar(m: MotorTurno) -> void` — Al cerrar la semana de un final (solo gobierno y solo el primer periodo, el de la época): termina el gobierno como en la historia si
 - `static historico(m: MotorTurno) -> Dictionary` — El final histórico con que terminó el periodo ({} si no terminó así).
@@ -1239,6 +1242,13 @@
 - `static aliados(a: Dictionary, b: Dictionary, distancia: float) -> bool` — ¿Son aliados dos personajes? Piensan parecido (perfil a menos de `distancia`).
 - `static agendas() -> Dictionary` — Índice invertido de las agendas del elenco ampliado: {clave (categoría o id de carta): [[id del personaje, ±1], …]} (ver
 - `static postura_agenda(agenda: Variant, carta: Dictionary) -> int` — +1 si la carta va con la agenda del personaje, −1 si va en contra, 0 si no le toca. Acepta textos («salud», «carta_id»,
+
+## `FinEpoca` (`sim/fin_epoca.gd`)
+
+- `static de_epoca(m: MotorTurno) -> bool` — ¿La partida es un gobierno de las épocas? (escenario con el id «ep_…»).
+- `static antigua(m: MotorTurno) -> bool` — ¿Gobierno de época anterior al Chile de hoy? (empieza antes de desenlaces › epoca_hoy_desde).
+- `static termina(m: MotorTurno) -> bool` — ¿La partida termina aquí? Un final histórico de la época (golpe, guerra civil, renuncia): no hay carrera que seguir.
+- `static fuera_del_elenco(m: MotorTurno) -> Dictionary` — Personajes del elenco ampliado que la cáscara de la época quita (su institución aún no existía): {id: true}.
 
 ## `FocoSemana` (`sim/foco_semana.gd`)
 
@@ -2389,7 +2399,8 @@
 - `semana(ocurridos: Array = []) -> Array[Dictionary]` — Paso semanal de gobierno: olvido, presupuesto extra del ministerio, obras del área inauguradas y, cuando toca, la temporada de cada
 - `se_nota(area: String) -> bool` — ¿El área está en el tramo «Se nota» o más? Los hechos con fecha real de la vitrina salen como pantalla con decisión solo así.
 - `sin_inversion(evt: Dictionary, ocurridos: Array[Dictionary]) -> bool` — Hecho con fecha real de un área que no se nota (vitrina › sin_inversion): ocurre igual, pero llega como aviso breve sin efecto, que se
-- `es_sede() -> bool` — ¿Está el país organizando unos juegos? (ganó la sede hace menos de localia_semanas, en este gobierno).
+- `anotar_hito(h: Dictionary) -> void` — Agrega un hito del mandato (lo usa la sede de juegos) respetando el máximo guardado.
+- `es_sede() -> bool` — ¿Está el país organizando unos juegos? (ganó la sede hace menos de localia_semanas, en este gobierno; por la cadena del ministro o
 - `texto_hito(h: Dictionary) -> Dictionary` — Título y texto de un hito guardado (para la interfaz).
 - `vista() -> Dictionary` — Lo invertido y lo que dejó, por área, para Gestión › «Vitrina» (no escribe en la partida). {epoca, gobierno, areas: [...]}
 
@@ -2943,6 +2954,25 @@
 - `static mover(m: MotorTurno, sectores: Dictionary, ref: String) -> void` — Como `aplicar`, sin calcular la relación de antes y después: para lo que pasa casi todas las semanas (cartas ciudadanas, §VC). Las señales
 - `static reacciones(m: MotorTurno, cambios: Array[Dictionary], sal: String) -> Array[Dictionary]` — Hasta reacciones_max personajes que reaccionan en voz alta (el de cada sector que más cambió, alternando a favor y en contra):
 
+## `SedeJuegos` (`sim/sede_juegos.gd`)
+
+- `sede_tipos() -> Array` — Tipos de sede que se pueden pedir, en orden, con su id.
+- `sede_opciones(pregunta: String) -> Array` — Opciones de una pregunta de la carpeta (recintos, villa, reparto, quien_paga), en orden, con su id.
+- `sede_en_curso() -> Dictionary` — La última postulación de este gobierno cuya historia no terminó (resultado por saber, o sede ganada con su cadena viva), o {}.
+- `puede_postular() -> Dictionary` — {ok, razon, semanas}: ¿se puede abrir la carpeta ahora? Solo en el gobierno, fuera de las épocas, una a la vez, con 26 semanas
+- `ganada_en_gobierno() -> bool` — ¿Ya ganó una sede este gobierno? (una por gobierno).
+- `bloquea_ministro() -> bool` — El ministro de Deporte no pide su propia candidatura (evt_min_deporte) mientras hay una del jugador en curso o ya ganó una.
+- `semanas_que_quedan() -> int` — Semanas que le quedan al mandato (0 fuera del gobierno).
+- `a_tiempo(tipo: String) -> bool` — ¿Alcanza a conocerse el resultado (y, con la cadena, abrir los juegos) antes de que termine el mandato?
+- `sede_previa(tipo: String, carpeta: Dictionary) -> Dictionary` — Lo que costaría y cuánto votos tendría la carpeta, sin el azar (para la hoja): {gasto, gasto_mandato, capital, riesgo, voto, umbral,
+- `postular(tipo: String, carpeta: Dictionary) -> Dictionary` — Presenta la candidatura: cobra el capital, decide el voto (con el azar propio de la partida) y deja programado el resultado a las
+- `cadena_sede() -> String` — De quién es la cadena de sede que corre (para las ramas de evt_vit_sede_medias): «jugador» si la última sede ganada fue la de su
+- `elefante_cadena() -> bool` — ¿Eligió la última sede ganada por el jugador (con cadena) recintos que pueden quedar como elefante blanco? (opción con «elefante»).
+- `recintos_cadena() -> String` — Recintos («remodelar», «nuevos», «desmontables») de la última sede ganada por el jugador con cadena, o "" si no ganó ninguna.
+- `sedes_de(ciclo: int) -> Array` — Postulaciones de un gobierno (para el legado y el mapa de obras).
+- `linea_legado(ciclo: int) -> String` — Una línea para el informe del legado («Ganaste la sede de los Juegos Continentales.», con el nombre y su artículo aparte), con la última postulación ya resuelta del
+- `reproducir(ent: Dictionary) -> void` — Replay de una postulación.
+
 ## `SillasTC` (`sim/sillas_tc.gd`)
 
 - `static cfg(m: MotorTurno) -> Dictionary` — leyes.json › instituciones › tc_sillas ({} si no existe).
@@ -2981,7 +3011,7 @@
 ## `SucesionCarrera` (`sim/sucesion_carrera.gd`)
 
 - `static sector_propio(m: MotorTurno) -> bool` — ¿Gobierna tu sector después de tu mandato completo? Sí sobre el umbral alto, no bajo el reñido; entre ambos decide la semilla, más
-- `static rompe(m: MotorTurno) -> bool` — ¿Seguir la carrera ahora es romper con tu sector? (mandato completo sin reelección y tu sector sigue gobernando).
+- `static rompe(m: MotorTurno) -> bool` — ¿Seguir la carrera ahora es romper con tu sector? (mandato completo sin reelección y tu sector sigue gobernando). En un gobierno de
 - `static al_continuar(m: MotorTurno, con_fecha: bool) -> void` — Lo llama MotorMandato.continuar_carrera antes de abrir el periodo: con la regla nueva, deja el reloj listo para saltar al cerrar la
 - `static activa(m: MotorTurno) -> bool` — ¿Esta carrera sigue con las reglas de §R22? (la entrada «continuar» llevó «fecha»; un guardado anterior no).
 - `static saltar(m: MotorTurno) -> int` — Lo llama MotorMandato.cerrar_oposicion: calcula el salto y, si lo hay, deja el aviso de los años que pasan para la primera semana de
