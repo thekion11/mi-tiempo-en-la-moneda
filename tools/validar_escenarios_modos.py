@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Modos de época de un escenario (sim/escenario_modos.gd › EscenarioModos; docs/ESCENARIOS.md «Modos», docs/EPOCAS.md): «jugador»
-({partido, nombre?}), «rival» ({nombre, partido?, estilo?}) e «historia_siguiente» (texto). Mismas reglas que GDScript, para
+({partido, nombre?}), «rival» ({nombre, partido?, estilo?, cargo?}) e «historia_siguiente» (texto). Mismas reglas que GDScript, para
 tools/validar_escenarios.py (que lo importa; aquí no se importa validar_escenarios para no hacer un ciclo: recibe su revisión de textos).
 También guarda dias_etapa, que validar_escenarios.py usa para los eventos propios (se movió aquí por el límite de 450 líneas).
 """
 import json
 
-CAMPOS = (("jugador", ("partido", "nombre", "cargo", "resena"), True), ("rival", ("nombre", "partido", "estilo"), False))
+CAMPOS = (("jugador", ("partido", "nombre", "cargo", "resena"), True), ("rival", ("nombre", "partido", "estilo", "cargo"), False))
 
 
 def dias_etapa(leyes: dict, etapa) -> int:
@@ -44,6 +44,9 @@ def errores(e: dict, final: dict, reglas: dict, texto, err: list) -> None:
             m = texto(c.get("estilo"), reglas["max_texto_evento"], reglas, False)
             if m:
                 err.append(f"«rival.estilo» {m}")
+            m = texto(c.get("cargo"), reglas["max_cargo_jugador"], reglas, c.get("cargo") is not None)
+            if m:
+                err.append(f"«rival.cargo» {m}")
     if "historia_siguiente" in e:
         m = texto(e["historia_siguiente"], reglas["max_historia_siguiente"], reglas)
         if m:
@@ -57,14 +60,15 @@ def autoprueba(validar, base: dict, argumentos: tuple) -> list:
     malos = [{"jugador": "x"}, {"jugador": {}}, {"jugador": {"partido": "no_existe"}}, {"jugador": {"partido": 3}}, {"jugador": {"partido": pid, "edad": 70}},
              {"jugador": {"partido": pid, "nombre": "x" * 61}}, {"jugador": {"partido": pid, "nombre": "<b>Rey</b>"}}, {"jugador": {"partido": pid, "nombre": 5}},
              {"rival": []}, {"rival": {}}, {"rival": {"nombre": ""}}, {"rival": {"nombre": "Ana", "partido": "no_existe"}}, {"rival": {"nombre": "Ana", "partido": None}},
-             {"rival": {"nombre": "Ana", "estilo": "x" * 321}}, {"rival": {"nombre": "Ana", "voto": 40}}, {"rival": {"nombre": "http://x"}},
+             {"rival": {"nombre": "Ana", "estilo": "x" * 321}}, {"rival": {"nombre": "Ana", "voto": 40}}, {"rival": {"nombre": "Ana", "cargo": ""}}, {"rival": {"nombre": "Ana", "cargo": "x" * 81}}, {"rival": {"nombre": "http://x"}},
              {"jugador": {"partido": pid, "nombre": "   "}}, {"jugador": {"partido": pid, "nombre": "\u3000"}}, {"jugador": {"partido": pid, "nombre": "\u00a0 "}},
              {"rival": {"nombre": "\u3000\u00a0"}}, {"historia_siguiente": "\u2003"},
              {"jugador": {"partido": pid, "cargo": "x" * 81}}, {"jugador": {"partido": pid, "cargo": "  "}}, {"jugador": {"partido": pid, "cargo": 3}},
              {"jugador": {"partido": pid, "resena": "x" * 321}}, {"jugador": {"partido": pid, "resena": "ver <b>"}}, {"jugador": {"partido": pid, "resena": ""}},
              {"historia_siguiente": ""}, {"historia_siguiente": 3}, {"historia_siguiente": "x" * 321}, {"historia_siguiente": "ver [aquí]"}]
     buenos = [{"jugador": {"partido": pid}}, {"jugador": {"partido": pid, "nombre": "Patricio Aylwin Azócar"}}, {"rival": {"nombre": "Ana Pérez"}},
-              {"rival": {"nombre": "Ana Pérez", "partido": pid, "estilo": "Gobierno de acuerdos."}}, {"historia_siguiente": "Después vino otro gobierno."},
+              {"rival": {"nombre": "Ana Pérez", "partido": pid, "estilo": "Gobierno de acuerdos."}},
+              {"rival": {"nombre": "Ana Pérez", "partido": pid, "cargo": "Independiente, apoyada por dos partidos"}}, {"historia_siguiente": "Después vino otro gobierno."},
               {"jugador": {"partido": pid}, "rival": {"nombre": "Ana Pérez", "partido": pid}, "historia_siguiente": "Siguió la historia."},
               {"jugador": {"partido": pid, "nombre": "Ana Pérez", "cargo": "Senadora", "resena": "Fue senadora por Santiago."}}]
     fallos = []

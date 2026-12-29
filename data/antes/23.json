@@ -1,0 +1,1170 @@
+{
+ "nota": "Generado por tools/generar_antes.gd: lo que cambió en los datos después de la versión 23 del guardado (sim/datos_antes.gd). No editar a mano.",
+ "parche": {
+  "entra": {
+   "eventos": {
+    "entra": {
+     "evt_cad_inc_verano": {
+      "pone": {
+       "ramas": [
+        {
+         "evento": "evt_cad_inc_repite",
+         "si": {
+          "decision": {
+           "evento": "evt_cad_inc_culpa",
+           "idx": 2.0
+          }
+         }
+        },
+        {
+         "evento": "evt_cad_inc_repite",
+         "si": {
+          "decision": {
+           "evento": "evt_cad_inc_volver",
+           "idx": 2.0
+          }
+         }
+        }
+       ]
+      }
+     },
+     "evt_cri_incendio": {
+      "pone": {
+       "opciones": [
+        {
+         "cadena": {
+          "evento": "evt_cad_inc_volver",
+          "semanas": 5.0
+         },
+         "efectos": [
+          {
+           "delta": -1.0,
+           "ind": "capital"
+          },
+          {
+           "delta": 1.5,
+           "ind": "aprobacion"
+          }
+         ],
+         "ingenio": true,
+         "texto": "Cortafuegos con la maquinaria agrícola de los vecinos"
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_inc_volver",
+          "semanas": 5.0
+         },
+         "efectos": [
+          {
+           "delta": -2.0,
+           "ind": "fiscal"
+          },
+          {
+           "delta": 1.0,
+           "ind": "aprobacion"
+          }
+         ],
+         "texto": "Arrendar aviones cisterna"
+        },
+        {
+         "efectos": [
+          {
+           "delta": -1.0,
+           "ind": "aprobacion"
+          }
+         ],
+         "texto": "Dejar la emergencia a las brigadas existentes"
+        }
+       ]
+      }
+     }
+    },
+    "quita": [
+     "evt_ras_ora_aniversario",
+     "evt_ras_ora_promesa",
+     "evt_ras_ora_bancada",
+     "evt_ras_tui_madrugada",
+     "evt_ras_tui_equipo",
+     "evt_ras_tui_bono",
+     "evt_ras_tec_informe",
+     "evt_ras_tec_grafico",
+     "evt_ras_cau_estatua",
+     "evt_ras_cau_bronce",
+     "evt_ras_cau_fila",
+     "evt_ras_pra_puente",
+     "evt_ras_pra_programa",
+     "evt_ras_aus_gotera",
+     "evt_ras_aus_vuelo",
+     "evt_cad_inc_libre"
+    ]
+   },
+   "leyes": {
+    "entra": {
+     "crisis_largas": {
+      "entra": {
+       "crisis": {
+        "entra": {
+         "incendio": {
+          "pone": {
+           "eventos": [
+            "evt_cri_incendio",
+            "evt_cad_incendio_urbano",
+            "evt_cad_inc_volver",
+            "evt_cad_inc_culpa",
+            "evt_cad_inc_verano",
+            "evt_cad_inc_repite"
+           ]
+          }
+         }
+        }
+       }
+      },
+      "pone": {
+       "enlaces": [
+        {
+         "cadena": {
+          "evento": "evt_cad_rec_invierno",
+          "semanas": 9.0
+         },
+         "evento": "evt_cad_reconstruccion",
+         "opcion": 0.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_rec_invierno",
+          "semanas": 9.0
+         },
+         "evento": "evt_cad_reconstruccion",
+         "opcion": 1.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_rec_invierno",
+          "semanas": 9.0
+         },
+         "evento": "evt_cad_reconstruccion",
+         "opcion": 2.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_rec_invierno",
+          "semanas": 8.0
+         },
+         "evento": "evt_cad_reclamos",
+         "opcion": 0.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_rec_invierno",
+          "semanas": 8.0
+         },
+         "evento": "evt_cad_reclamos",
+         "opcion": 1.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_rec_invierno",
+          "semanas": 8.0
+         },
+         "evento": "evt_cad_reclamos",
+         "opcion": 2.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_cobre_paro",
+          "semanas": 8.0
+         },
+         "evento": "evt_ext_cobre",
+         "opcion": 0.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_cobre_paro",
+          "semanas": 8.0
+         },
+         "evento": "evt_ext_cobre",
+         "opcion": 2.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_cobre_paro",
+          "semanas": 5.0
+         },
+         "evento": "evt_cad_recorte_protesta",
+         "opcion": 1.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_cobre_mesa",
+          "semanas": 6.0
+         },
+         "evento": "evt_cad_recorte_protesta",
+         "opcion": 0.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_cobre_mesa",
+          "semanas": 6.0
+         },
+         "evento": "evt_cad_recorte_protesta",
+         "opcion": 2.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_hosp_pasillo",
+          "semanas": 7.0
+         },
+         "evento": "evt_cad_salud_crisis",
+         "opcion": 0.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_hosp_pasillo",
+          "semanas": 7.0
+         },
+         "evento": "evt_cad_salud_crisis",
+         "opcion": 1.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_hosp_pasillo",
+          "semanas": 7.0
+         },
+         "evento": "evt_cad_salud_crisis",
+         "opcion": 2.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_dec_filtran",
+          "semanas": 6.0
+         },
+         "evento": "evt_contraloria_objeta",
+         "opcion": 2.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_dec_tribunal",
+          "semanas": 7.0
+         },
+         "evento": "evt_cad_contraloria_dictamen",
+         "opcion": 1.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_dec_filtran",
+          "semanas": 5.0
+         },
+         "evento": "evt_cad_contraloria_dictamen",
+         "opcion": 0.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_dec_filtran",
+          "semanas": 5.0
+         },
+         "evento": "evt_cad_contraloria_dictamen",
+         "opcion": 2.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_fis_testigo",
+          "semanas": 8.0
+         },
+         "evento": "evt_cad_fiscalia_formaliza",
+         "opcion": 0.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_fis_testigo",
+          "semanas": 8.0
+         },
+         "evento": "evt_cad_fiscalia_formaliza",
+         "opcion": 1.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_fis_testigo",
+          "semanas": 8.0
+         },
+         "evento": "evt_cad_fiscalia_formaliza",
+         "opcion": 2.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_fis_testigo",
+          "semanas": 9.0
+         },
+         "evento": "evt_fiscalia_caso",
+         "opcion": 2.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_rep_juicio",
+          "semanas": 6.0
+         },
+         "evento": "evt_cad_reportaje_segundo",
+         "opcion": 2.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_rep_fuente",
+          "semanas": 6.0
+         },
+         "evento": "evt_cad_reportaje_segundo",
+         "opcion": 0.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_rep_fuente",
+          "semanas": 6.0
+         },
+         "evento": "evt_cad_reportaje_segundo",
+         "opcion": 1.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_inc_volver",
+          "semanas": 5.0
+         },
+         "evento": "evt_cri_incendio",
+         "opcion": 0.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_inc_volver",
+          "semanas": 5.0
+         },
+         "evento": "evt_cri_incendio",
+         "opcion": 1.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_inc_volver",
+          "semanas": 5.0
+         },
+         "evento": "evt_cad_incendio_urbano",
+         "opcion": 0.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_inc_volver",
+          "semanas": 5.0
+         },
+         "evento": "evt_cad_incendio_urbano",
+         "opcion": 1.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_cib_rescate",
+          "semanas": 3.0
+         },
+         "evento": "evt_cri_ciberataque",
+         "opcion": 0.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_cib_rescate",
+          "semanas": 3.0
+         },
+         "evento": "evt_cri_ciberataque",
+         "opcion": 1.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_cib_rescate",
+          "semanas": 3.0
+         },
+         "evento": "evt_cad_datos_filtrados",
+         "opcion": 0.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_cib_rescate",
+          "semanas": 3.0
+         },
+         "evento": "evt_cad_datos_filtrados",
+         "opcion": 1.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_apa_cuenta",
+          "semanas": 7.0
+         },
+         "evento": "evt_cri_apagon",
+         "opcion": 0.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_apa_cuenta",
+          "semanas": 7.0
+         },
+         "evento": "evt_cri_apagon",
+         "opcion": 1.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_apa_cuenta",
+          "semanas": 7.0
+         },
+         "evento": "evt_cad_apagon_largo",
+         "opcion": 0.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_apa_cuenta",
+          "semanas": 7.0
+         },
+         "evento": "evt_cad_apagon_largo",
+         "opcion": 1.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_der_veda",
+          "semanas": 5.0
+         },
+         "evento": "evt_ext_derrame",
+         "opcion": 0.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_der_veda",
+          "semanas": 5.0
+         },
+         "evento": "evt_ext_derrame",
+         "opcion": 1.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_der_veda",
+          "semanas": 5.0
+         },
+         "evento": "evt_cad_marea_negra",
+         "opcion": 0.0
+        },
+        {
+         "cadena": {
+          "evento": "evt_cad_der_veda",
+          "semanas": 5.0
+         },
+         "evento": "evt_cad_marea_negra",
+         "opcion": 1.0
+        }
+       ]
+      }
+     },
+     "director_eventos": {
+      "entra": {
+       "cupo_compartido": {
+        "entra": {
+         "cuotas": {
+          "pone": {
+           "agenda": 0.43,
+           "reserva": 0.22
+          }
+         },
+         "reserva": {
+          "entra": {
+           "cuotas": {
+            "pone": {
+             "medios": 0.23
+            },
+            "quita": [
+             "rasgo"
+            ]
+           }
+          },
+          "pone": {
+           "orden": [
+            "ministerio",
+            "medios",
+            "vecino",
+            "comision",
+            "memoria",
+            "externo"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "empresas_estado": {
+      "quita": [
+       "rebaja"
+      ]
+     },
+     "expresidente": {
+      "entra": {
+       "noticias": {
+        "pone": {
+         "cualquiera": [
+          "Una escolar te pidió una foto y te preguntó qué hacías antes.",
+          "Un vecino te reclama por algo que decidió el gobierno actual.",
+          "Te invitaron a un seminario sobre tu gobierno y llegaste temprano."
+         ],
+         "otro": [
+          "El Congreso empezó a revisar «{ley}». Nadie te llamó para preguntarte.",
+          "El nuevo gobierno anunció cambios a «{ley}»: tus exministros salieron a defenderla."
+         ],
+         "otro_obra": [
+          "Inauguraron {obra}. En el discurso no te nombraron."
+         ],
+         "propio": [
+          "«{ley}» sigue en pie, con otro nombre en el afiche.",
+          "El nuevo gobierno defendió «{ley}» en el Congreso y te citó en el discurso."
+         ]
+        }
+       }
+      }
+     },
+     "instituciones": {
+      "entra": {
+       "nuevas": {
+        "entra": {
+         "eventos": {
+          "entra": {
+           "terna_apelaciones": {
+            "pone": {
+             "opciones": [
+              {
+               "efectos": [
+                {
+                 "delta": 0.2,
+                 "ind": "capital"
+                }
+               ],
+               "texto": "Quien tiene más años en la judicatura"
+              },
+              {
+               "efectos": [
+                {
+                 "alcance": "regional",
+                 "delta": 0.8,
+                 "ind": "aprobacion"
+                },
+                {
+                 "delta": -0.2,
+                 "ind": "capital"
+                }
+               ],
+               "regional": true,
+               "texto": "Quien mejor conoce la región"
+              },
+              {
+               "efectos": [
+                {
+                 "delta": 0.6,
+                 "ind": "cohesion"
+                },
+                {
+                 "delta": -0.2,
+                 "ind": "aprobacion"
+                }
+               ],
+               "texto": "Quien te recomendó tu ministro de Justicia"
+              }
+             ]
+            },
+            "quita": [
+             "nombres",
+             "fallo_semanas",
+             "fallos"
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "noche_moneda": {
+      "entra": {
+       "escenas": {
+        "entra": {
+         "f_domingo": {
+          "pone": {
+           "op": [
+            {
+             "capital": -0.5,
+             "cerca": 12.0,
+             "desvelo": -18.0
+            },
+            {
+             "capital": 0.3,
+             "cerca": -14.0,
+             "marca": "promesa_rota_casa"
+            }
+           ]
+          }
+         },
+         "f_hijo_acto": {
+          "quita": [
+           "si"
+          ]
+         },
+         "f_hijo_futuro": {
+          "pone": {
+           "si": [
+            "final"
+           ]
+          }
+         },
+         "f_hijo_redes": {
+          "pone": {
+           "si": [
+            "medio"
+           ]
+          }
+         },
+         "f_madre_consejo": {
+          "pone": {
+           "si": [
+            "aprob_baja"
+           ]
+          }
+         },
+         "f_madre_control": {
+          "quita": [
+           "si"
+          ]
+         },
+         "f_madre_recortes": {
+          "pone": {
+           "si": [
+            "inicio"
+           ]
+          }
+         },
+         "f_vacaciones": {
+          "pone": {
+           "op": [
+            {
+             "capital": -1.0,
+             "cerca": 14.0,
+             "desvelo": -30.0
+            },
+            {
+             "cerca": -16.0,
+             "marca": "promesa_rota_casa"
+            }
+           ]
+          }
+         }
+        },
+        "quita": [
+         "f_promesa_casa"
+        ]
+       },
+       "familia": {
+        "quita": [
+         "carrera"
+        ]
+       }
+      },
+      "quita": [
+       "prensa",
+       "escenas_carrera"
+      ]
+     },
+     "prensa": {
+      "entra": {
+       "hechos": {
+        "quita": [
+         "gira",
+         "gira_vuelta",
+         "rival_ataca",
+         "rival_retrocede",
+         "foco",
+         "foco_descuido",
+         "noche"
+        ]
+       },
+       "medios": {
+        "entra": {
+         "brecha": {
+          "entra": {
+           "interes": {
+            "quita": [
+             "foco_descuido"
+            ]
+           }
+          }
+         },
+         "canal": {
+          "entra": {
+           "interes": {
+            "quita": [
+             "foco"
+            ]
+           }
+          }
+         },
+         "chispazo": {
+          "entra": {
+           "interes": {
+            "quita": [
+             "noche",
+             "rival_ataca"
+            ]
+           }
+          }
+         },
+         "sur": {
+          "entra": {
+           "interes": {
+            "quita": [
+             "gira",
+             "gira_vuelta"
+            ]
+           }
+          }
+         },
+         "vocero": {
+          "entra": {
+           "interes": {
+            "quita": [
+             "rival_ataca",
+             "rival_retrocede"
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "puntos_habilidad": {
+      "quita": [
+       "tope_carrera"
+      ]
+     },
+     "regiones_voz": {
+      "entra": {
+       "crisis": {
+        "entra": {
+         "costo_austral": {
+          "quita": [
+           "desde"
+          ]
+         },
+         "escasez_hidrica": {
+          "quita": [
+           "desde"
+          ]
+         },
+         "paro_portuario": {
+          "quita": [
+           "desde"
+          ]
+         },
+         "temporal_aislamiento": {
+          "quita": [
+           "desde"
+          ]
+         },
+         "zona_saturada": {
+          "quita": [
+           "desde"
+          ]
+         }
+        },
+        "quita": [
+         "marea_roja",
+         "cierre_aceria",
+         "frontera_norte",
+         "aluvion",
+         "helada_frutal",
+         "aire_irrespirable"
+        ]
+       }
+      }
+     },
+     "veto": {
+      "entra": {
+       "mociones": {
+        "entra": {
+         "mo_40_horas": {
+          "quita": [
+           "desde",
+           "fuente_desde",
+           "variantes"
+          ]
+         },
+         "mo_aborto_causales": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_agua_derecho": {
+          "quita": [
+           "desde",
+           "fuente_desde",
+           "variantes"
+          ]
+         },
+         "mo_aguinaldo": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_bencina": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_bomberos": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_carabineros_regiones": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_condonacion_cae": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_congela_tarifas": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_cuotas_genero": {
+          "quita": [
+           "desde",
+           "fuente_desde",
+           "variantes"
+          ]
+         },
+         "mo_deuda_universitaria": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_eutanasia": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_feria_libre": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_feriado": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_fiscaliza_gobierno": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_gasto_regional": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_glaciares": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_indulto": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_iva_canasta": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_licencias": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_lobby": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_penas_delitos": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_plebiscito_local": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_rebaja_dieta": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_reduccion_parlamentarios": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_retiro_fondos": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_royalty_regiones": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_subsidio_gas": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_sueldo_minimo": {
+          "quita": [
+           "desde",
+           "fuente_desde",
+           "variantes"
+          ]
+         },
+         "mo_tag_gratis": {
+          "quita": [
+           "desde",
+           "fuente_desde"
+          ]
+         },
+         "mo_teletrabajo": {
+          "quita": [
+           "desde",
+           "fuente_desde",
+           "variantes"
+          ]
+         }
+        },
+        "quita": [
+         "mo_mayorazgos",
+         "mo_colonizacion",
+         "mo_pesos_medidas",
+         "mo_instruccion_primaria"
+        ]
+       }
+      },
+      "quita": [
+       "todas_desde"
+      ]
+     },
+     "voz_ciudadana": {
+      "entra": {
+       "concretas": {
+        "quita": [
+         "cancha_sin_arcos"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "regiones": {
+    "entra": {
+     "antofagasta": {
+      "pone": {
+       "pob_pct": 3.46,
+       "poblacion_miles": 607.0
+      }
+     },
+     "araucania": {
+      "pone": {
+       "pob_pct": 5.45,
+       "poblacion_miles": 957.0
+      }
+     },
+     "arica": {
+      "pone": {
+       "pob_pct": 1.29,
+       "poblacion_miles": 226.0
+      }
+     },
+     "atacama": {
+      "pone": {
+       "pob_pct": 1.63,
+       "poblacion_miles": 286.0
+      }
+     },
+     "aysen": {
+      "pone": {
+       "pob_pct": 0.59,
+       "poblacion_miles": 103.0
+      }
+     },
+     "biobio": {
+      "pone": {
+       "pob_pct": 8.86,
+       "poblacion_miles": 1556.0
+      }
+     },
+     "coquimbo": {
+      "pone": {
+       "pob_pct": 4.31,
+       "poblacion_miles": 757.0
+      }
+     },
+     "loslagos": {
+      "pone": {
+       "pob_pct": 4.71,
+       "poblacion_miles": 828.0
+      }
+     },
+     "losrios": {
+      "pone": {
+       "pob_pct": 2.19,
+       "poblacion_miles": 384.0
+      }
+     },
+     "magallanes": {
+      "pone": {
+       "pob_pct": 0.95,
+       "poblacion_miles": 166.0
+      }
+     },
+     "maule": {
+      "pone": {
+       "pob_pct": 5.94,
+       "poblacion_miles": 1044.0
+      }
+     },
+     "metropolitana": {
+      "pone": {
+       "pob_pct": 40.49,
+       "poblacion_miles": 7112.0
+      }
+     },
+     "nuble": {
+      "pone": {
+       "pob_pct": 2.73,
+       "poblacion_miles": 480.0
+      }
+     },
+     "ohiggins": {
+      "pone": {
+       "pob_pct": 5.2,
+       "poblacion_miles": 914.0
+      }
+     },
+     "tarapaca": {
+      "pone": {
+       "pob_pct": 1.88,
+       "poblacion_miles": 330.0
+      }
+     },
+     "valparaiso": {
+      "pone": {
+       "pob_pct": 10.33,
+       "poblacion_miles": 1815.0
+      }
+     }
+    }
+   },
+   "regiones_voz": {
+    "entra": {
+     "textos": {
+      "pone": {
+       "crisis": [
+        {
+         "clave": "escasez_hidrica",
+         "descripcion": "Los pozos se secan y {nombre} exige decretar zona de escasez: acusa que el gobierno llegó tarde.",
+         "opciones": {
+          "decreto": "Decretar escasez y enviar aljibes",
+          "esperar": "Esperar las lluvias",
+          "riego": "Adelantar obras de riego"
+         },
+         "titulo": "Escasez hídrica en {lugar}"
+        },
+        {
+         "clave": "paro_portuario",
+         "descripcion": "Los trabajadores portuarios paralizan los muelles y {nombre} los respalda: reclama inversión y empleo para la región.",
+         "opciones": {
+          "bono": "Bono y plan de empleo",
+          "firme": "No negociar con el puerto tomado",
+          "mesa": "Mesa con portuarios y la región"
+         },
+         "titulo": "Paro portuario en {lugar}"
+        },
+        {
+         "clave": "costo_austral",
+         "descripcion": "Barricadas por el costo de la vida y del combustible: {nombre} encabeza el reclamo por el aislamiento de la región.",
+         "opciones": {
+          "firme": "Despejar las rutas",
+          "mesa": "Mesa social en la región",
+          "subsidio": "Subsidio al combustible austral"
+         },
+         "titulo": "Movimiento social en {lugar}"
+        },
+        {
+         "clave": "zona_saturada",
+         "descripcion": "Escolares intoxicados cerca del parque industrial y {nombre} acusa abandono: exige cerrar las fuentes de contaminación.",
+         "opciones": {
+          "cierre": "Paralizar las fuentes contaminantes",
+          "estudio": "Encargar un estudio",
+          "plan": "Plan de descontaminación con plazos"
+         },
+         "titulo": "Contaminación industrial en {lugar}"
+        },
+        {
+         "clave": "temporal_aislamiento",
+         "descripcion": "Caminos cortados y comunas sin luz: {nombre} reclama que la ayuda no llega y que la región pide a gritos inversión.",
+         "opciones": {
+          "emergencia": "Desplegar la emergencia completa",
+          "fondo": "Fondo de reconstrucción regional",
+          "minimo": "Ayuda mínima por ahora"
+         },
+         "titulo": "Temporal deja aisladas a comunas de {lugar}"
+        }
+       ]
+      },
+      "quita": [
+       "cargo_antes",
+       "personas_desde",
+       "personas_desde_fuente",
+       "personas_desde_nota"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "version": 23
+}

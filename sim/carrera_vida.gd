@@ -44,6 +44,8 @@ static func crear(p_cat: Dictionary, p_partidos: Array, p_semilla: int, p_inicio
 		origen = "medios"
 	var nombre := String(p_inicio.get("nombre", "")).strip_edges().left(int(p_cat["largo_nombre_max"]))
 	v.inicio = {"nombre": nombre, "region": String(p_inicio.get("region", "")), "origen": origen}
+	if p_inicio.has("reglas"):  # vidas nuevas desde el 29-dic-2026 (CarreraFamilia.REGLAS); sin la clave sortean lo mismo que antes
+		v.inicio["reglas"] = int(p_inicio["reglas"])
 	if p_inicio.get(CarreraMoneda.CLAVE) is Dictionary:  # §R23: vida que vuelve de La Moneda (la salida va en el inicio para el replay)
 		v.inicio[CarreraMoneda.CLAVE] = CarreraMoneda.canonico(p_inicio[CarreraMoneda.CLAVE])
 	var o: Dictionary = p_cat["origenes"][origen]

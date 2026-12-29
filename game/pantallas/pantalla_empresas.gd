@@ -95,12 +95,17 @@ static func crear(motor: MotorTurno) -> Control:
 	lista.name = "ListaEmpresas"
 	lista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lista.add_theme_constant_override("separation", 8)
-	scroll.add_child(lista)
+	var cuerpo := FilasUI.col(8)  # arriba, qué permiten las empresas; debajo, la lista
+	cuerpo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var arriba := FilasUI.col(0)
+	cuerpo.add_child(arriba)
+	cuerpo.add_child(lista)
+	scroll.add_child(cuerpo)
 	col.add_child(scroll)
 	var estado := {"filtro": "todas"}
 	var refs := {}
 	refs["pintar"] = func() -> void:
-		for h in chips.get_children() + lista.get_children():
+		for h in chips.get_children() + arriba.get_children() + lista.get_children():
 			h.get_parent().remove_child(h)  # fuera ya: los nombres nuevos no chocan con los que se liberan
 			h.queue_free()
 		for f in FILTROS:
@@ -112,6 +117,11 @@ static func crear(motor: MotorTurno) -> Control:
 				estado["filtro"] = String(f[0])
 				refs["pintar"].call())
 			chips.add_child(b)
+		if String(estado["filtro"]) == "todas" and not motor.mod.empresas.rebaja.disponibles().is_empty():
+			arriba.add_child(RebajasEmpresas.crear(motor, func(txt: String) -> void:
+				estado["aviso"] = txt
+				refs["pintar"].call(), String(estado.get("aviso", ""))))
+			estado["aviso"] = ""
 		var filas := filtrar(motor, String(estado["filtro"]))
 		for e in filas:
 			lista.add_child(_fila(motor, e, capa))

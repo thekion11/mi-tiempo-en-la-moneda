@@ -91,6 +91,11 @@ static func _cabecera(motor: MotorTurno) -> Control:
 	textos.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	textos.add_child(Tema.etiqueta(Idioma.t("puntos para gastar") if hab.disponibles() != 1 else Idioma.t("punto para gastar"), 14, Tema.TEXTO, true))
 	textos.add_child(Tema.etiqueta(Idioma.t("%s en la carrera") % Tema.cuantos(hab.puntos_ganados(), Idioma.t("punto ganado"), Idioma.t("puntos ganados")), 11, Tema.TEXTO_SUAVE))
+	var de_carrera := hab.puntos_externos("carrera")  # lo que estudiaste y trabajaste en el modo Carrera (CarreraHerencia.al_crear)
+	if de_carrera > 0:
+		var ec := Tema.etiqueta(Idioma.t("De ellos, %s por tu vida antes de La Moneda") % Tema.cuantos(de_carrera, "punto", "puntos"), 11, Tema.ORO)
+		ec.name = "PuntosCarrera"
+		textos.add_child(ec)
 	fila.add_child(textos)
 	col.add_child(fila)
 	var mx := hab.maximo()

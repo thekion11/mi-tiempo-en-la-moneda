@@ -8,6 +8,7 @@ la bancada propia se miden contra esas cámaras (hemiciclo()).
 import json
 
 CLAVES = (("senadores", "total_senadores"), ("diputados", "total_diputados"))
+INST = "institucionales"  # senadores no electos (designados y vitalicios 1990-2006; EscenarioCamaras.INST)
 
 
 def _entero(v) -> bool:
@@ -26,10 +27,16 @@ def errores(e: dict, hc: dict, err: list) -> None:
     if not isinstance(c, dict):
         err.append("«congreso» lleva «senadores» y «diputados»")
         return
-    err += [f"«congreso»: campo desconocido «{k}»" for k in c if k not in dict(CLAVES)]
+    err += [f"«congreso»: campo desconocido «{k}»" for k in c if k not in dict(CLAVES) and k != INST]
     for k, total in CLAVES:
         if not _entero(c.get(k)) or not 1 <= int(c[k]) <= hc[total]:
             err.append(f"«congreso.{k}» va de 1 a {hc[total]}")
+    if INST in c:
+        i, tope = c[INST], int(c["senadores"]) - 1 if _entero(c.get("senadores")) else 0
+        ps = i.get("partidos") if isinstance(i, dict) else None
+        if not isinstance(i, dict) or set(i) != {"senadores", "partidos"} or not _entero(i["senadores"]) or not 1 <= int(i["senadores"]) <= tope \
+                or not isinstance(ps, list) or not ps or any(not isinstance(x, str) or ps.count(x) != 1 for x in ps):
+            err.append("«congreso.institucionales» lleva «senadores» (menos que el Senado) y «partidos» (ids distintos)")
 
 
 def hemiciclo(e: dict, hc: dict) -> dict:
@@ -63,8 +70,13 @@ def autoprueba(validar, base: dict, args: tuple) -> list:
              {"congreso": {"senadores": 20, "diputados": hc["total_diputados"] + 1}}, {"congreso": {"senadores": 2.5, "diputados": 72}},
              {"congreso": {"senadores": True, "diputados": 72}}, {"congreso": {"senadores": 20, "diputados": 72, "jueces": 5}},
              {"sin_congreso": "si"}, {"sin_congreso": 1}, {"sin_congreso": True, "congreso": {"senadores": 20, "diputados": 72}},
-             {"congreso": {"senadores": 1, "diputados": 1}}]  # el último: los partidos del juego no caben en cámaras de 1
+             {"congreso": {"senadores": 1, "diputados": 1}},  # los partidos del juego no caben en cámaras de 1
+             {"congreso": {"senadores": 20, "diputados": 72, "institucionales": {"senadores": 20, "partidos": ["x"]}}},
+             {"congreso": {"senadores": 20, "diputados": 72, "institucionales": {"senadores": 3, "partidos": []}}},
+             {"congreso": {"senadores": 20, "diputados": 72, "institucionales": {"senadores": 3, "partidos": ["x", "x"]}}},
+             {"congreso": {"senadores": 20, "diputados": 72, "institucionales": {"senadores": 3}}}]
     buenos = [{"sin_congreso": True}, {"sin_congreso": False}, {"congreso": {"senadores": hc["total_senadores"], "diputados": hc["total_diputados"]}}]
+    buenos.append({"congreso": {"senadores": hc["total_senadores"], "diputados": hc["total_diputados"], "institucionales": {"senadores": 9, "partidos": ["x"]}}})
     # paridad con GDScript (revisión del 22-dic-2026): con fuerza por región y un Congreso de 20/72, los partidos reparten 17/69 (44×20/50 y
     # 149×72/155, hacia abajo), así que una bancada de 3/3 cabe; antes se sumaban los 44/149 de hoy y se rechazaba lo que el juego acepta.
     fz = {"inicio": "gobierno", "congreso": {"senadores": 20, "diputados": 72}, "bancada_propia": {"senadores": 3, "diputados": 3},

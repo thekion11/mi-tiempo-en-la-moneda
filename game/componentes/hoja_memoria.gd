@@ -54,8 +54,8 @@ static func crear(ev: Dictionary, al_continuar: Callable) -> Control:
 	sc.add_child(cuerpo)
 	var cab := Idioma.t("MEMORIA")
 	var f := String(ev.get("fecha_real", ""))
-	if f != "":
-		cab += " · " + fecha(f).to_upper()
+	if f != "":  # aproximada (semana del 29-dic, punto 65): «hacia septiembre de 1973», sin el día
+		cab += " · " + (Idioma.t("hacia %s") % fecha(f.left(7)) if bool(ev.get("fecha_aproximada", false)) else fecha(f)).to_upper()
 	cuerpo.add_child(_texto(cab, 11, Tema.CREMA, true))
 	var raya := ColorRect.new()
 	raya.color = Color(Tema.CREMA, 0.35)

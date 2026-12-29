@@ -187,7 +187,9 @@ func _correr() -> void:
 	var obra := {"nombre": "Estación terminal", "variante": "A", "dias_totales": 960, "dias_avanzados": 760, "retrasos": 0, "carta_id": "", "propuesta": "prop_metro_suroriente", "region": "metropolitana", "efectos_final": []}
 	dia._abrir_hito(obra)
 	await _cuadros(2)
-	var iso: Obra3D = _buscar(dia._capa, "Obra3D")
+	var iso: Variant = _buscar(dia._capa, "MaquetaObra")  # ítem 51: la maqueta de su tipo de obra (un Metro); si no, el edificio de siempre
+	if iso == null:
+		iso = _buscar(dia._capa, "Obra3D")
 	_check(iso != null, "el hito muestra la obra 3D")
 	if iso != null:
 		iso._gui_input(_clic(iso.size * 0.5, true))
