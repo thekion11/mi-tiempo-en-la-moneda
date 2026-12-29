@@ -86,7 +86,7 @@ func _ready() -> void:
 	mapa.repuesto.connect(func(x: Dictionary) -> void: modo = x.get("modo", modo))
 	_elegir_linea(linea)
 	_ir_a("traza" if linea != "" or not mapa.est.is_empty() else "tipo")
-	if GuiaLinea.toca() and linea == "":
+	if GuiaLinea.toca() and linea == "" and not has_meta("reto"):
 		GuiaLinea.alternar(self)
 
 

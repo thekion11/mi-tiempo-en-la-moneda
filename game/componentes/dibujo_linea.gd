@@ -37,6 +37,7 @@ static func pintar(m: EditorLinea) -> void:
 	m._dibujar_base(false, esc, 0.8, 0)
 	if m.ver_zonas:  # el color de las zonas y la gente van bajo las líneas
 		m.draw_texture_rect(_textura_calor(m.lineas), UrbanoBase.area(m.size, m.MARGEN), false)
+	MarcaReto.pintar(m)
 	GenteLinea.pintar(m)
 	UrbanoBase.dibujar_metro(m, m.size, m.MARGEN, esc, m.zoom)
 	m.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
@@ -45,6 +46,7 @@ static func pintar(m: EditorLinea) -> void:
 	for q in propio:
 		ocupado.append(Rect2(q - Vector2(13, 13), Vector2(26, 26)))
 	var fichas := UrbanoRotulos.fichas(m, m.size, m.MARGEN, m.zoom, m.pan, ocupado)
+	MarcaReto.nombres(m)
 	_linea(m, propio)
 	_combinables(m)
 	if not m._en_movimiento and m._arrastre < 0:

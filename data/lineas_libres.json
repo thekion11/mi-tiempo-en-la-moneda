@@ -130,6 +130,13 @@
   "veredicto": {"usd_viaje_bueno": 11000, "usd_viaje_malo": 30000, "superpuesta": 0.35, "nota_max": 7.0, "nota_min": 1.0, "baja_costo": 3.5, "baja_superpuesta": 3.0,
     "baja_vuelta": 1.5,
     "nueva_min": 0.35, "nota_cerro": 2.5, "baja_sin_combinacion": 0.7, "baja_cruce": 0.25, "tope_cruce": 0.75, "baja_curva": 0.25, "tope_curva": 0.75, "baja_distancia": 0.4, "baja_rechazo": {"Bajo": 0.0, "Medio": 0.3, "Alto": 0.8}, "nota_buena": 5.0, "aviso_costo": 1.2, "paso_nota": 0.1},
+  "reto": {"nota": "Reto semanal de transporte (Mario, 29-dic-2026, n.º 41 de la semana; idea 7 de ideas-de-otros-juegos-2.md: «une dos comunas con un presupuesto fijo»). La pareja de comunas, el presupuesto y los tipos permitidos salen de la semana ISO, iguales para todos. Gana la línea que mueve más viajes al día sin pasarse. Presupuesto = distancia entre los centros de las dos comunas × rodeo × musd_km. La meta es lo que mueve una línea recta entre los dos centros con el mejor tipo que alcanza; `estrellas`, cuántas veces esa meta hay que mover para cada una. Cifras del juego.",
+    "hab_min": 60000, "dist_m": [7000, 14000], "rodeo": 1.25, "salto": 7919, "redondeo": 10, "estrellas": [0.0, 1.0, 1.2], "paso_recta_m": {"metro": 1100, "viaducto": 1100, "tranvia": 750, "tren": 1700, "buses": 550},
+    "reglas": [
+      {"id": "libre", "nombre": "Con el tipo de línea que quieras", "modos": ["metro", "viaducto", "tranvia", "tren", "buses"], "musd_km": 95},
+      {"id": "calle", "nombre": "Solo por la calle: tranvía o buses", "modos": ["tranvia", "buses"], "musd_km": 30},
+      {"id": "sin_tunel", "nombre": "Sin túneles", "modos": ["viaducto", "tranvia", "tren", "buses"], "musd_km": 55}
+    ]},
   "referencias": [
     {"id": "L7", "modo": "metro", "nombre": "Línea 7", "musd": 2528, "km": 26, "estaciones": 19, "fuente": "fuentes.json#l7_inversion_2022"},
     {"id": "L9", "modo": "metro", "nombre": "Línea 9", "musd": 2733, "km": 27, "estaciones": 19, "fuente": "fuentes.json#metro_plan_9300_2025"},
