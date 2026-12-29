@@ -2955,3 +2955,11 @@ Quinta de las cinco ideas de metro que eligió el dueño («Prepara las cinco»,
 - **Las salidas son cartas con dibujo (dueño, 28-dic-2026, sobre líneas libres: «que sea estilo cartas y que no se vea como un formulario»; ya lo había pedido el 12-dic):** cada salida es una `CartaMano` con el marco de las cartas de la mano, un dibujo propio (`ArteSalida`) y fichas cortas con lo que mueve. Tocar una carta la elige y explica qué pasaría; «Jugar esta carta» decide. Antes bastaba un toque y se podía decidir por error. Una salida que hoy no alcanza se puede tocar para saber por qué.
 - **Las salidas son cartas con dibujo**, como en los días difíciles y por la misma razón: `ArteObra` trae un dibujo por salida y las fichas dicen cuánto espera la obra, la caja, la aprobación, el riesgo y si queda algo para siempre.
 - **Cada opción es una carta (28-dic-2026, por lo mismo que los días difíciles):** mural, locales y acceso son tres manos de cartas con su dibujo y su precio en esa estación, sobre una mesa oscura; la estación de arriba cambia al tocar una. Los botones para ponerla aquí o en todas quedan fijos abajo. Los comercios y el acceso eran botones de texto. Las cuentas no cambiaron.
+
+## El día, con Chile a la vista (29-dic-2026)
+
+- **Pedido:** la evaluación 4 encontró que en la pantalla más usada los botones y la lista tapaban buena parte de Chile; Mario pidió sumar los puntos de mejora a la semana («junto a los puntos de mejoras»). El pedido original del 27-nov y de §FB ya era no tapar Chile: las pastillas fueron creciendo en número y terminaron encima.
+- **En vertical:** Redes, Ruta, Correo, Equipo y lo que espere respuesta pasan a fichas chicas (ícono, nombre y globo) de a cuatro por fila sobre la lista de regiones. Los accesos de la izquierda no cambian. Chile ocupa justo el espacio entre las dos columnas (`CuerpoDia._encajar`), un poco más ancho donde cabe, y las ciudades recuperan su nombre.
+- **En horizontal:** siguen las pastillas con nombre, solo tan anchas como su texto.
+- **Queda igual:** la lista de regiones, su orden, el acercamiento y los toques de 44 px o más. La hoja de ruta dice «12 sem» en la ficha y el nombre completo en su descripción.
+- `tests/test_dia_despejado.gd` mide, en cinco tamaños y dos idiomas, que ningún botón caiga sobre tierra, con las pastillas de siempre y con todas a la vez.

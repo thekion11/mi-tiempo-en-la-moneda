@@ -21811,3 +21811,9 @@ msgstr "Here · %s"
 
 msgid "La que falta · %s"
 msgstr "The one left · %s"
+
+msgid "%d sem"
+msgstr "%d wks"
+
+msgid "Pausa"
+msgstr "Paused"

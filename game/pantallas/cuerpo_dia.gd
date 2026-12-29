@@ -5,6 +5,8 @@ extends RefCounted
 ## referencias de la pantalla y conecta sus señales a los métodos de la pantalla.
 
 
+const ANCHO_DERECHA := 178.0  # el riel de regiones y, en vertical, los accesos del equipo encima
+const LIBRE_IZQ := 58.0  # hasta dónde llegan, al menos, los accesos de la izquierda en vertical
 const COLUMNA_H := 520  # ancho de la columna derecha en el formato horizontal
 const ALTO_COMPACTO := 700.0  # en horizontal, por debajo de este alto lógico la columna usa la disposición compacta (sin la fila «Tu mano», mano y Corrector más bajos)
 const ALTO_MANO_BAJA := 168.0  # alto de la mano en pantalla baja (antes 198): el mapa gana ~30 px (§EF punto 6)
@@ -62,13 +64,18 @@ static func construir(d: PantallaDia) -> Control:
 	d._mapa.margen_leyenda = 190.0  # a la izquierda del riel (178 px)
 	d._riel = RielRegiones.new()  # riel de las 16 regiones (pedido del usuario del 27-nov, «Mapa A + riel»)
 	d._riel.construir((d.datos["regiones"] as Array).filter(func(r: Dictionary) -> bool: return not fuera.has(String(r["id"]))))
-	d._riel.anchor_left = 1.0
-	d._riel.anchor_right = 1.0
-	d._riel.anchor_bottom = 1.0
-	d._riel.offset_left = -186.0
-	d._riel.offset_right = -8.0
-	d._riel.offset_top = 8.0
-	d._riel.offset_bottom = -8.0
+	d._riel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var derecha := VBoxContainer.new()  # en vertical, los accesos del equipo van sobre el riel; Chile queda libre entre las dos columnas
+	derecha.name = "ColumnaDerecha"
+	derecha.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	derecha.add_theme_constant_override("separation", 6)
+	derecha.anchor_left = 1.0
+	derecha.anchor_right = 1.0
+	derecha.anchor_bottom = 1.0
+	derecha.offset_left = -ANCHO_DERECHA - 8.0
+	derecha.offset_right = -8.0
+	derecha.offset_top = 8.0
+	derecha.offset_bottom = -8.0
 	d._riel.elegida.connect(func(id: String) -> void:
 		d._on_region(id)
 		d._mapa.acercar_a(id))
@@ -78,20 +85,27 @@ static func construir(d: PantallaDia) -> Control:
 		else:  # issue #18: ficha propia de la región (aprobación, piso, obras y alcaldías); desde ella se puede ir a Nación
 			d._on_region(id)
 			d.add_child(FichaRegion.crear(d.motor, id, func() -> void: d._abrir_panel("nacion"), func(t: String) -> void: PanelGira.tras_gira(d, t))))
-	d._mapa.add_child(d._riel)
-	var accesos := _accesos(d)
+	var accesos := _accesos(d, corto)
 	d._mapa.add_child(accesos)
-	var equipo: Control = d._mapa.get_node("AccesosEquipo")
+	var equipo := _equipo(d, horizontal)
+	(d._mapa if horizontal else derecha).add_child(equipo)
+	derecha.add_child(d._riel)
+	d._mapa.add_child(derecha)
+	if not horizontal:
+		var encajar := func() -> void: _encajar(d._mapa, accesos)
+		d._mapa.resized.connect(encajar)
+		accesos.item_rect_changed.connect(encajar)  # en inglés «Neighbours» ensancha la columna
+		encajar.call()
 	var zonas := func() -> void:  # los nombres de ciudad no quedan bajo los botones redondos de las dos columnas
 		var z: Array[Rect2] = []
-		for c: Control in [accesos, equipo]:
+		for c: Control in [accesos, equipo if horizontal else derecha]:
 			if c.size.y > 0.0:
 				z.append(Rect2(c.position, c.size).grow(2.0))
 		if z != d._mapa.zonas_rotulos:
 			d._mapa.zonas_rotulos = z
 			d._mapa.queue_redraw()
 	accesos.item_rect_changed.connect(zonas)
-	equipo.item_rect_changed.connect(zonas)
+	(equipo if horizontal else derecha).item_rect_changed.connect(zonas)
 	d.add_child(DeslizarPestanas.crear(d))  # #27: deslizar sobre la barra o la cabecera cambia de pestaña (nunca sobre el mapa ni la mano)
 	var cab_mano := HBoxContainer.new()
 	var mm := MarginContainer.new()
@@ -185,12 +199,23 @@ static func construir(d: PantallaDia) -> Control:
 	return cuerpo
 
 
-static func _accesos(d: PantallaDia) -> Control:
+static func _encajar(mapa: MapaChile, accesos: Control) -> void:
+	## En vertical, Chile ocupa justo el espacio entre los accesos de la izquierda y la columna de la derecha.
+	var izq := maxf(LIBRE_IZQ, accesos.position.x + accesos.size.x + 2.0)
+	var libre := mapa.size.x - izq - ANCHO_DERECHA - 16.0
+	if libre <= 0.0 or mapa.size.y <= 16.0:
+		return
+	mapa.x_centro_rel = (izq + 4.0 + libre * 0.5) / mapa.size.x
+	mapa.estirar_x = clampf(libre / mapa.ancho_natural(), 2.0, 3.0)
+	mapa.queue_redraw()
+
+
+static func _accesos(d: PantallaDia, corto: bool) -> Control:
 	## Accesos directos sobre la esquina superior izquierda del mapa (prueba del 03-dic-2026, críticas 1 y 6; issues #99 y #100):
 	## «Transporte público» abre el mapa del Metro y «Mundo» abre Nación › Mundo, también en campaña.
 	var caja := VBoxContainer.new()
 	caja.name = "AccesosMapa"
-	caja.add_theme_constant_override("separation", 6)  # R2-interfaz: con rótulo bajo cada botón (antes 12 sin rótulo; «separa un poco los botones»)
+	caja.add_theme_constant_override("separation", 0 if corto else 6)  # en pantalla baja, los cuatro caben en el alto del mapa; R2-interfaz: con rótulo bajo cada botón (antes 12 sin rótulo; «separa un poco los botones»)
 	caja.position = Vector2(8, 8)
 	var b_tr := Barras.boton_redondo("train")
 	b_tr.name = "BotonTransporte"
@@ -217,29 +242,44 @@ static func _accesos(d: PantallaDia) -> Control:
 	b_bu.name = "AccesoBuscar"
 	b_bu.tooltip_text = "Buscar cartas por texto"
 	b_bu.pressed.connect(func() -> void: d._capa.add_child(BuscadorCartas.crear(d.motor)))
+	for par: Array in [[b_tr, "Metro"], [b_co, "Vecinos"], [b_mu, "Mundo"], [b_bu, "Buscar"]]:
+		(par[0] as Button).custom_minimum_size = Vector2(48, 44 if corto else 48)  # zona táctil de 48 dp (ítem 222)
+		caja.add_child(_rotulado(par[0], String(par[1])))
+	return caja
+
+
+static func _equipo(d: PantallaDia, horizontal: bool) -> Control:
+	## §FB: el equipo, las redes y lo que espera tu respuesta, sin tapar Chile. En horizontal, pastillas con nombre entre el mapa y el riel; en
+	## vertical, fichas chicas (ícono, nombre y globo) de a cuatro por fila sobre el riel.
+	BotonPastilla.compacta = not horizontal
+	var equipo: Container
+	if horizontal:
+		equipo = VBoxContainer.new()
+		equipo.add_theme_constant_override("separation", 6)
+		equipo.anchor_left = 1.0
+		equipo.anchor_right = 1.0
+		equipo.offset_left = -300.0  # el riel empieza a 186 px del borde derecho; la pastilla de Redes mide 112 px
+		equipo.offset_right = -188.0
+		equipo.offset_top = 8.0
+		equipo.grow_horizontal = Control.GROW_DIRECTION_BEGIN  # si la pastilla crece (inglés), crece hacia la izquierda y no tapa el riel
+	else:
+		var grilla := GridContainer.new()
+		grilla.columns = 4
+		grilla.add_theme_constant_override("h_separation", 0)
+		grilla.add_theme_constant_override("v_separation", 2)
+		equipo = grilla
+	equipo.name = "AccesosEquipo"
 	var b_de := Despacho.boton(d)  # §FB: menús como charla con el equipo
 	var b_re := BotonPastilla.crear("people", Idioma.t("Redes"))  # §FB y dueño, 16-dic-2026: con nombre y lo pendiente a la vista
 	b_re.name = "AccesoRedes"
 	b_re.visible = d.motor.redes.activa() and Desbloqueos.visible(d.motor, "redes")
 	b_re.tooltip_text = "Redes sociales: el muro de la semana"
 	b_re.pressed.connect(func() -> void: Despacho.ir_nacion(d, 2))
-	for par: Array in [[b_tr, "Metro"], [b_co, "Vecinos"], [b_mu, "Mundo"], [b_bu, "Buscar"]]:
-		(par[0] as Button).custom_minimum_size = Vector2(48, 48)  # zona táctil de 48 dp (ítem 222)
-		caja.add_child(_rotulado(par[0], String(par[1])))
-	var equipo := VBoxContainer.new()  # §FB: el equipo y las redes, a la derecha del mapa junto al riel (sobre Argentina, sin tapar Chile)
-	equipo.name = "AccesosEquipo"
-	equipo.add_theme_constant_override("separation", 6)
-	equipo.anchor_left = 1.0
-	equipo.anchor_right = 1.0
-	equipo.offset_left = -306.0  # el riel empieza a 186 px del borde derecho; la pastilla de Redes mide 112 px
-	equipo.offset_right = -194.0
-	equipo.offset_top = 8.0
-	equipo.grow_horizontal = Control.GROW_DIRECTION_BEGIN  # si la pastilla crece (inglés), crece hacia la izquierda y no tapa el riel
-	b_de.custom_minimum_size = Vector2(48, 48)
 	var b_ob := ObjetivosHistoria.pastilla(d)  # modo historia (ronda 13): los objetivos del escenario, siempre a la vista
 	if b_ob != null:
 		b_ob.size_flags_horizontal = Control.SIZE_SHRINK_END
 		equipo.add_child(b_ob)
+	b_re.size_flags_horizontal = Control.SIZE_SHRINK_END
 	equipo.add_child(b_re)  # Redes arriba: lo primero que se ve sobre Argentina
 	var b_dr := PanelDiaRed.pastilla(d)  # un día difícil o un imprevisto en la obra de una de tus líneas, solo mientras espera tu respuesta
 	b_dr.size_flags_horizontal = Control.SIZE_SHRINK_END
@@ -259,11 +299,18 @@ static func _accesos(d: PantallaDia) -> Control:
 	var b_no := PanelNoche.pastilla(d)  # r18: La Moneda de noche, solo la semana en que alguien te busca
 	b_no.size_flags_horizontal = Control.SIZE_SHRINK_END
 	equipo.add_child(b_no)
-	var r_de := _rotulado(b_de, "Equipo")  # R2-interfaz: el botón redondo con su nombre debajo
-	r_de.size_flags_horizontal = Control.SIZE_SHRINK_END
+	b_de.custom_minimum_size = Vector2(48, 48)
+	var r_de: Control = b_de
+	if horizontal:
+		r_de = _rotulado(b_de, "Equipo")  # R2-interfaz: el botón redondo con su nombre debajo
+		r_de.size_flags_horizontal = Control.SIZE_SHRINK_END
+	else:
+		var cara: PersonajePixel = b_de.get_node("Cara")
+		cara.escala = 1
+		cara.position = Vector2(10.0, 5.0)
+		BotonPastilla.rotular(b_de, Idioma.t("Equipo"))
 	equipo.add_child(r_de)
-	d._mapa.add_child(equipo)
-	return caja
+	return equipo
 
 
 static func _rotulado(b: Button, rotulo: String) -> Control:
