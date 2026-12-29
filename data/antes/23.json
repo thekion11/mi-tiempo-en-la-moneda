@@ -2,6 +2,250 @@
  "nota": "Generado por tools/generar_antes.gd: lo que cambió en los datos después de la versión 23 del guardado (sim/datos_antes.gd). No editar a mano.",
  "parche": {
   "entra": {
+   "cartas": {
+    "entra": {
+     "eco_ciencia": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_15712_10": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_16441_19": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_16817_05": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_17752_10": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_17852_17": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_17981_35": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_17982_19": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18031_24": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18070_37": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18094_24": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18114_10": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18176_35": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18205_29": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18267_24": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18272_37": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18325_06": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18382_29": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18466_37": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18542_29": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18622_24": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18628_10": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18685_29": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18688_24": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18701_24": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_ley_18730_29": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_conc_concesion_estadio_techado_parque_o_higgins": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_conc_segunda_concesion_estadio_techado_parque_o_higgins": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_cur_atacama_centro_museo_y_parque_paleontologico_de_bahia_inglesa": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_cur_maule_construccion_polideportivo_comuna_de_yerbas_buenas": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_cur_metropolitana_estadio_la_montura_san_miguel": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_cur_metropolitana_estadio_municipal_roberto_bravo_santibanez_melipilla": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_cur_metropolitana_normalizacion_velodromo_sergio_tormen_nunoa": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_cur_metropolitana_remodelacion_plaza_poniente_del_centro_cultural_gam": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_cur_metropolitana_reposicion_con_ampliacion_estadio_clara_estrella_lo_espejo": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_cur_tarapaca_restauracion_ex_carcel_de_pisagua_para_el_centro_de_interpretacion_his": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_mop_www_14321_construccion_museo_arqueologico_san_miguel_de_azap": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "real_obra_mop_www_14770_construccion_biblioteca_regional_de_la_araucania": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "soc_cultura": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     },
+     "soc_deporte": {
+      "quita": [
+       "area",
+       "area_peso"
+      ]
+     }
+    }
+   },
    "eventos": {
     "entra": {
      "evt_cad_inc_verano": {
@@ -77,6 +321,36 @@
         }
        ]
       }
+     },
+     "evt_hr_vida": {
+      "quita": [
+       "area",
+       "area_lista"
+      ]
+     },
+     "evt_min_ciencia": {
+      "quita": [
+       "area",
+       "area_lista"
+      ]
+     },
+     "evt_min_cultura": {
+      "quita": [
+       "area",
+       "area_lista"
+      ]
+     },
+     "evt_min_deporte": {
+      "quita": [
+       "area",
+       "area_lista"
+      ]
+     },
+     "evt_real_20260917_085": {
+      "quita": [
+       "area",
+       "area_lista"
+      ]
      }
     },
     "quita": [
@@ -518,6 +792,19 @@
           "«{ley}» sigue en pie, con otro nombre en el afiche.",
           "El nuevo gobierno defendió «{ley}» en el Congreso y te citó en el discurso."
          ]
+        }
+       }
+      }
+     },
+     "hoja_de_ruta": {
+      "entra": {
+       "pasos": {
+        "entra": {
+         "vid_3": {
+          "quita": [
+           "vitrina"
+          ]
+         }
         }
        }
       }
@@ -1067,6 +1354,19 @@
       },
       "quita": [
        "todas_desde"
+      ]
+     },
+     "vitrina": {
+      "entra": {
+       "nivel": {
+        "pone": {
+         "por_carta": 4.0
+        }
+       }
+      },
+      "quita": [
+       "cartas_cuentan",
+       "otras_vias"
       ]
      },
      "voz_ciudadana": {

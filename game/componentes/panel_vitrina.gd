@@ -2,7 +2,8 @@ class_name PanelVitrina
 extends RefCounted
 ## Gestión › «Vitrina»: lo que pusiste en deporte, ciencia y cultura en este gobierno y lo que ya dejó (dueño, 23-dic-2026: «la inversion
 ## de deporte, ciencias y cultura debe notarse»; docs/VITRINA.md). Una tarjeta por área: su nivel con el tramo (y el nivel con que partió el
-## gobierno marcado en la barra), lo invertido (cartas, decisiones con plata, obras inauguradas y caja usada), lo que dejó en su índice
+## gobierno marcado en la barra), lo invertido (cartas, decisiones con plata, obras inauguradas y caja usada, y el nivel que dejaron el encargo
+## de su ministro, la Ley de Presupuestos y la Hoja de ruta), lo que dejó en su índice
 ## social (desde el inicio del mandato, más lo que todavía viene en camino por el rezago), los logros de sus temporadas y los últimos hitos.
 ## En horizontal, las tres tarjetas van en tres columnas. Solo presentación: lee MotorVitrina.vista y MotorIndices.resumen_mandato.
 
@@ -71,6 +72,11 @@ static func _tarjeta(motor: MotorTurno, capa: Control, a: Dictionary, fila: Dict
 			Idioma.t("%s puntos") % PanelIndicadores._num(float(a["inv"]), 1)], 12, Tema.TEXTO)
 	inv.name = "Invertido"
 	v.add_child(inv)
+	var ot := float(a.get("otros", 0.0))
+	if absf(ot) >= 0.5:  # entrada 4: encargo del ministro, Ley de Presupuestos y Hoja de ruta
+		var lo := Tema.etiqueta(Idioma.t("Encargos de su ministro, Ley de Presupuestos y Hoja de ruta: %s de nivel.") % ("%+d" % roundi(ot)), 12, Tema.TEXTO_SUAVE)
+		lo.name = "OtrasVias"
+		v.add_child(lo)
 	v.add_child(_titulo(Idioma.t("Lo que dejó")))
 	if epoca or fila.is_empty():
 		v.add_child(Tema.etiqueta(Idioma.t("En este gobierno no se mide su índice."), 12, Tema.TEXTO_SUAVE))

@@ -2221,8 +2221,8 @@
 - `valor(id: String) -> float` — Valor actual de un índice social (su inicial si la partida no los calcula).
 - `ids() -> Array[String]` — Ids de los índices sociales, en el orden de los datos.
 - `amanecer() -> void` — Paso semanal de gobierno: llega el impulso que vence esta semana, el impulso se desgasta y cada índice avanza hacia su meta.
-- `carta_jugada(categoria: String, escala: float, es_ley: bool, area: String = "") -> void` — Una carta ejecutada en el gobierno deja su impulso por categoría (las leyes pesan factor_ley), que llega con el rezago de cada índice.
-- `efectos_carta(categoria: String, es_ley: bool = false, area: String = "") -> Array` — Lo que una carta de esa categoría (y de esa área, si es de deporte, ciencia o cultura) deja en los índices, como efectos
+- `carta_jugada(categoria: String, escala: float, es_ley: bool, area: String = "", area_peso: float = 1.0) -> void` — Una carta ejecutada en el gobierno deja su impulso por categoría (las leyes pesan factor_ley), que llega con el rezago de cada índice.
+- `efectos_carta(categoria: String, es_ley: bool = false, area: String = "", area_peso: float = 1.0) -> Array` — Lo que una carta de esa categoría (y de esa área por su area_peso, si es de deporte, ciencia o cultura) deja en los índices, como efectos
 - `en_camino(id: String) -> float` — Impulso que ya dejaron las cartas y los eventos y todavía no llega a ese índice (por el rezago). Solo lectura.
 - `choque_evento(evt: Dictionary) -> void` — Un evento del gobierno empuja los índices por su familia (desastres naturales) o por su id (choques del empleo y la inversión).
 - `foto() -> Dictionary` — Todos los indicadores del apartado ahora: {sem, sem_eco, turno, ciclo, v: {id: x}} (los cuatro de arriba, la economía y los índices).
@@ -2601,12 +2601,16 @@
 ## `MotorVitrina` (`sim/motor_vitrina.gd`)
 
 - `hay() -> bool` — ¿Trae la partida la sección? (datos viejos o recortados no la tienen).
+- `cartas_cuentan() -> bool` — ¿Suben su área las cartas que no son ley? (vitrina › cartas_cuentan, entrada 4). Una partida de la versión 23 no lo trae (DatosAntes):
 - `areas() -> Array[String]` — Ids de las áreas, en el orden de los datos.
 - `area_def(id: String) -> Dictionary` — Datos del área ({id, nombre, ministerio, indice, logros, desfase}) o {} si no existe.
 - `nivel(area: String) -> float` — Nivel del área (su inicial si la partida aún no lo mueve).
 - `tramo(x: float) -> Dictionary` — Tramo del nivel ({desde, id, nombre}): el último cuyo «desde» no supera x.
-- `carta_jugada(carta: Dictionary, escala: float) -> void` — Una carta del área ejecutada en el gobierno sube su nivel y suma lo que costó a la caja.
+- `carta_jugada(carta: Dictionary, escala: float) -> void` — Una carta del área ejecutada en el gobierno sube su nivel (por_carta × area_peso) y suma lo que costó a la caja.
 - `decision(evt: Dictionary, op: Dictionary) -> void` — Respondiste un evento del área con una opción que pone plata: sube el nivel y cuenta como inversión.
+- `encargo(ministerio: String, escala: float) -> void` — El ministro del área hizo su encargo propio (EncargosMinistros): sube como otras_vias › encargo cartas, por la escala con que rindió.
+- `presupuesto(partidas: Dictionary, deltas: Dictionary) -> void` — Se votó la Ley de Presupuestos (EjecucionPresupuesto.aplicar_ley): cada punto sobre o bajo la base de la partida que financia al
+- `paso_ruta(paso: Dictionary) -> void` — Terminó un paso de la Hoja de ruta con campo «vitrina» ({área: cartas}): cada área sube como esas cartas.
 - `semana(ocurridos: Array = []) -> Array[Dictionary]` — Paso semanal de gobierno: olvido, presupuesto extra del ministerio, obras del área inauguradas y, cuando toca, la temporada de cada
 - `se_nota(area: String) -> bool` — ¿El área está en el tramo «Se nota» o más? Los hechos con fecha real de la vitrina salen como pantalla con decisión solo así.
 - `sin_inversion(evt: Dictionary, ocurridos: Array[Dictionary]) -> bool` — Hecho con fecha real de un área que no se nota (vitrina › sin_inversion): ocurre igual, pero llega como aviso breve sin efecto, que se
@@ -2614,6 +2618,7 @@
 - `es_sede() -> bool` — ¿Está el país organizando unos juegos? (ganó la sede hace menos de localia_semanas, en este gobierno; por la cadena del ministro o
 - `texto_hito(h: Dictionary) -> Dictionary` — Título y texto de un hito guardado (para la interfaz).
 - `vista() -> Dictionary` — Lo invertido y lo que dejó, por área, para Gestión › «Vitrina» (no escribe en la partida). {epoca, gobierno, areas: [...]}
+- `static marcar_datos(d: Dictionary, base: String) -> void` — Entrada 4: pone «area» (y en las cartas «area_peso») a las cartas y eventos de data/vitrina_areas.json que no lo traen; los eventos
 
 ## `MotorVoceria` (`sim/motor_voceria.gd`)
 

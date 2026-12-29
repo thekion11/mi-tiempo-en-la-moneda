@@ -151,7 +151,7 @@ static func _delegar(motor: MotorTurno) -> void:
 		var mejor_v := 0.0
 		for i in range(est.mano.size()):
 			var c: Dictionary = est.mano[i]
-			if motor.es_unica(c) and est.cartas_ejecutadas.has(String(c["id"])) or c.has("obra") or FrenoDelegacion.de_carta(motor, c) != "":
+			if motor.es_unica(c) and est.cartas_ejecutadas.has(String(c["id"])) or c.has("obra") or FrenoDelegacion.de_carta(motor, c) != "" or BotsSistemas.vetada(c):
 				continue  # el panel avisa cuando el ministro no puede (sin capacidad de obras o sin visto bueno de Hacienda)
 			for id in est.gabinete:
 				if motor.catalogo_ministros[id]["categoria_afin"] == c["categoria"] and _valor(c, est) > mejor_v:
@@ -348,7 +348,7 @@ static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGe
 			if motor.costo_carta(est.mano[i]) > est.pa_actual:
 				continue
 			var c: Dictionary = est.mano[i]
-			if est.etapa == "gobierno" and motor.es_unica(c) and est.cartas_ejecutadas.has(String(c["id"])):
+			if est.etapa == "gobierno" and (motor.es_unica(c) and est.cartas_ejecutadas.has(String(c["id"])) or BotsSistemas.vetada(c)):
 				continue
 			var caja := motor.legal.presupuesto(c["efectos"], est) if est.etapa == "gobierno" else {}
 			if not caja.is_empty() and not motor.cartas._version_viable(c, caja):
