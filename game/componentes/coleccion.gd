@@ -82,6 +82,7 @@ static func registrar_partida(motor: MotorTurno) -> Dictionary:
 		return {"finales": [], "logros": [], "carrera": [], "periodo_nuevo": false, "escenario": LogrosEscenario.revisar(motor)}
 	var fin := motor.mandato.epilogo()
 	var final_id := String(fin.get("id", ""))
+	var sec_id := String((fin.get("reeleccion", {}) as Dictionary).get("id", ""))  # repaso 29-dic: la línea de reelección también se colecciona
 	var leyes := motor.catalogo_leyes
 	var c := cargar()
 	var pr: Dictionary = c["progreso"]
@@ -97,11 +98,13 @@ static func registrar_partida(motor: MotorTurno) -> Dictionary:
 			pr["contados"].erase(pr["contados"].keys()[0])
 	var carrera: Array[String] = []
 	if not r.is_empty():
-		var vistos: int = (c["finales"] as Dictionary).size() + (0 if final_id == "" or (c["finales"] as Dictionary).has(final_id) else 1)
+		var vistos: int = (c["finales"] as Dictionary).size() + (0 if final_id == "" or (c["finales"] as Dictionary).has(final_id) else 1) + (0 if sec_id == "" or (c["finales"] as Dictionary).has(sec_id) else 1)
 		var rc := LogrosCarrera.con_coleccion(r, vistos, int(pr["mandatos"]), int(pr["partidas"]))
 		pr["mejores"] = LogrosCarrera.mejores(pr["mejores"], rc, leyes)
 		carrera = LogrosCarrera.cumplidos(rc, leyes)
 	var res := registrar(final_id, Array(motor.mod.logros.desbloqueados().keys()) + Array(carrera), "", c)
+	if sec_id != "":
+		registrar(sec_id, [], "", c)  # no entra en el aviso «Nuevo en tu colección: final …», que nombra el final principal
 	res["carrera"] = carrera
 	res["periodo_nuevo"] = periodo_nuevo  # Estadisticas cuenta cada fin de periodo una sola vez
 	return res

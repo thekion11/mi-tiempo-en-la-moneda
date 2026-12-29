@@ -231,10 +231,10 @@ func _ready() -> void:
 		if leyes.size() > 8:
 			lista.add_child(Tema.etiqueta(tr("y %d más.") % (leyes.size() - 8), 11, Tema.TEXTO_SUAVE))
 	if not est.lineas_jugador.is_empty() and not FinEpoca.antigua(motor):  # antes de 1990 el relato tampoco nombra el Metro (repaso del 29-dic)
-		lista.add_child(FilasUI.titulo("Líneas de Metro que creaste"))
+		lista.add_child(FilasUI.titulo("Líneas que creaste"))
 		for ln in est.lineas_jugador:
 			var v2 := FilasUI.col(1)
-			v2.add_child(Tema.etiqueta("%s · %s" % [ln["id"], Idioma.t(String(ln["nombre"]))], 12, Tema.TEXTO, false, 600))
+			v2.add_child(Tema.etiqueta("%s · %s" % [ln["id"], TextosLinea.propia(ln)], 12, Tema.TEXTO, false, 600))
 			v2.add_child(Tema.etiqueta(tr("%d estaciones · %s") % [(ln["nombres_estaciones"] as Array).size(), tr("operativa") if ln["estado"] == "operativa" else tr("en construcción al terminar el mandato")], 10, Tema.TEXTO_SUAVE))
 			lista.add_child(FilasUI.tarjeta(v2, Tema.PANEL))
 		var red := Tema.boton("Ver tus líneas y cómo crecieron", Tema.CREMA, Tema.TINTA, 14, 48)
@@ -253,7 +253,8 @@ func _ready() -> void:
 	if not hitos.is_empty():
 		lista.add_child(FilasUI.titulo("Hitos de tu mandato"))
 		for h in hitos:
-			lista.add_child(Tema.etiqueta(tr("· Semana %d: %s") % [int(h["turno"]), Idioma.t(String(h["texto"]))], 12, Tema.TEXTO))
+			var nota := " " + Idioma.t(String(h["nota"])) if String(h.get("nota", "")) != "" else ""  # §R9b: resultado conservado al migrar
+			lista.add_child(Tema.etiqueta(tr("· Semana %d: %s") % [int(h["turno"]), Idioma.t(String(h["texto"])) + nota], 12, Tema.TEXTO))
 	var actores := motor.eventos.relaciones_actores()
 	if not actores.is_empty() and not FinEpoca.antigua(motor):  # antes de 1990 los actores son los de hoy (repaso del 29-dic)
 		lista.add_child(FilasUI.titulo("Tu relación con los actores"))

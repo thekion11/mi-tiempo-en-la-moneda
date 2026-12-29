@@ -130,7 +130,7 @@ func _jugar_como() -> bool:
 		if pid != "" and String(p["id"]) == pid:
 			var nom := EscenarioModos.nombre_en(FlujoEscenarios.elegido)  # en blanco cuenta como sin nombre
 			var cargo := EscenarioModos.cargo_en(FlujoEscenarios.elegido)  # una figura de la época (EpocaFiguras): quién era al empezar
-			var b := Tema.boton("%s\n%s%s · %s" % [Idioma.t("Juegas como %s") % nom if nom != "" else Idioma.t("Juegas como el gobernante de la época"), cargo + "\n" if cargo != "" else "", p["sigla"], Idioma.t(String(p["nombre"]))], Tema.PANEL, Tema.TEXTO, 14, 104)
+			var b := Tema.boton("%s\n%s%s · %s" % [Idioma.t("Juegas como %s") % nom if nom != "" else Idioma.t("Juegas en el papel de quien gobernaba en esa época"), cargo + "\n" if cargo != "" else "", p["sigla"], Idioma.t(String(p["nombre"]))], Tema.PANEL, Tema.TEXTO, 14, 104)
 			b.name = "JugarComo"
 			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			Tema.estilo_tarjeta(b)

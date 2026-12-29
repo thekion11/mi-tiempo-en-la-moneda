@@ -34,8 +34,15 @@ def main() -> int:
                 problemas.append(f"{lid}: menos de 2 estaciones")
             if len(set(est)) != len(est):
                 problemas.append(f"{lid}: estaciones repetidas")
+        for x in c.get("ascensores", {}).get("lista", []):
+            if not (x.get("n") and x.get("abajo") and x.get("arriba") and isinstance(x.get("funciona"), bool)):
+                problemas.append(f"ascensor incompleto: {x}")
+            if x.get("n") in c["ascensores"]["cerrados"]:
+                problemas.append(f"ascensor en las dos listas: {x['n']}")
+        if "ascensores" in c and not c["ascensores"].get("fuente"):
+            problemas.append("ascensores: sin fuente")
     por_id = {l["id"]: l for c in d.get("ciudades", []) for l in c.get("lineas", [])}
-    for lid in ("nos", "rancagua"):
+    for lid in ("nos", "rancagua", "chillan"):
         if lid in por_id and por_id[lid]["estaciones"][0] != "Estación Central":
             problemas.append(f"{lid}: debe partir en Estación Central")
     for lid in ("biotren_l1", "biotren_l2"):

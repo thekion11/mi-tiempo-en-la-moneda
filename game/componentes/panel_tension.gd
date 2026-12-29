@@ -5,9 +5,18 @@ extends PanelRespuesta
 
 const DEJAR := {"id": "dejar", "texto": "Dejar el acuerdo"}
 const REGIONES_A_LA_VISTA := 4
+const CON_THE := ["United ", "Netherlands", "Philippines", "Bahamas", "Maldives", "Gambia", "Islands", "Republic", "Congo", "Comoros"]  # nombres que en inglés llevan artículo
 
 var _id := ""
 var _dejar := false
+
+
+static func _en_frase(p: Dictionary) -> String:
+	## El país dentro de una frase: en español, su nombre oficial (§EF punto 9); en inglés, el corto, con «the» si lo lleva.
+	var corto := Idioma.t(String(p.get("nombre", "")))
+	if not Idioma.ingles():
+		return String(p.get("nombre_oficial", corto))
+	return "the " + corto if CON_THE.any(func(c: String) -> bool: return corto.contains(c)) else corto
 
 
 static func crear(p_motor: MotorTurno, id: String, dejar: bool, p_al_cambio: Callable) -> PanelTension:
@@ -112,7 +121,7 @@ func _ayuda_antetitulo() -> String:
 
 func _marcas() -> Dictionary:
 	var socios: Array = motor.mod.acuerdos.acuerdo(_id)["socios"]
-	return {"quien": PanelMundo.en_frase(motor.mod.mundo.pais(String(socios[0]))) if socios.size() == 1 else Idioma.t("El grupo de países socios")}
+	return {"quien": _en_frase(motor.mod.mundo.pais(String(socios[0]))) if socios.size() == 1 else Idioma.t("El grupo de países socios")}
 
 
 func _escena() -> Control:
