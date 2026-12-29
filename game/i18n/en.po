@@ -17730,6 +17730,9 @@ msgstr "Scenario parties. Tap one to see what it offers and what it asks."
 msgid "Partidos ficticios, con cifras ilustrativas. Toca uno para ver qué ofrece y qué pide."
 msgstr "Fictional parties, with illustrative figures. Tap one to see what it offers and what it asks."
 
+msgid "Mapa de Chile: quién gana en cada región"
+msgstr "Map of Chile: who wins in each region"
+
 msgid "Mapa del Chile que dejaste"
 msgstr "Map of the Chile you left"
 

@@ -349,6 +349,7 @@ static func _mapa_ganador(geo: Dictionary, regiones: Array, por_region: Array) -
 	for r in regiones:
 		valores.get_or_add(String(r["id"]), 25.0)
 	mapa.actualizar(valores)
+	mapa.accessibility_name = Idioma.t("Mapa de Chile: quién gana en cada región")  # solo se mira
 	return mapa
 
 
