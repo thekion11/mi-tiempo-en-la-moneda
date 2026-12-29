@@ -10,11 +10,11 @@
       "oculto": false,
       "es": {
         "nombre": "Planilla impecable",
-        "descripcion": "Termina con la caja sobre 70 y 5 escándalos o menos."
+        "descripcion": "Termina un mandato completo con la caja fiscal y el FEES sumando sobre 70 y 5 escándalos o menos."
       },
       "en": {
         "nombre": "Spotless books",
-        "descripcion": "Finish with the treasury above 70 and 5 scandals or fewer."
+        "descripcion": "Finish a full term with the treasury and the FEES together above 70 and 5 scandals or fewer."
       }
     },
     {
@@ -24,11 +24,11 @@
       "oculto": false,
       "es": {
         "nombre": "Caja de acero",
-        "descripcion": "Termina un mandato con la caja fiscal sobre 85."
+        "descripcion": "Termina un mandato completo con la caja fiscal y el FEES sumando sobre 100."
       },
       "en": {
         "nombre": "Iron treasury",
-        "descripcion": "Finish a term with the treasury above 85."
+        "descripcion": "Finish a full term with the treasury and the FEES together above 100."
       }
     },
     {
@@ -52,11 +52,11 @@
       "oculto": false,
       "es": {
         "nombre": "La cuadratura del círculo",
-        "descripcion": "Termina con la caja sobre 70 y la aprobación sobre 60 %."
+        "descripcion": "Termina un mandato completo con la caja fiscal y el FEES sumando sobre 70 y la aprobación sobre 60 %."
       },
       "en": {
         "nombre": "Squaring the circle",
-        "descripcion": "Finish with the treasury above 70 and approval above 60 %."
+        "descripcion": "Finish a full term with the treasury and the FEES together above 70 and approval above 60 %."
       }
     },
     {
