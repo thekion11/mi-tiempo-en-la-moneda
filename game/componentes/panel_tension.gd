@@ -84,7 +84,7 @@ static func linea(motor: MotorTurno) -> Dictionary:
 func _abierto() -> Dictionary:
 	var ac := motor.mod.acuerdos
 	var s := SuspensionAcuerdos.situacion(ac, _id)
-	if _dejar == not s.is_empty() or ac.acuerdo(_id).is_empty():
+	if _dejar != s.is_empty() or ac.acuerdo(_id).is_empty():
 		return {}
 	var texto := "{quien}: «Así no podemos seguir». Amenaza con suspender el acuerdo."
 	if _dejar:
