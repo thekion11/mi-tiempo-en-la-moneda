@@ -12,12 +12,12 @@ var dibujo: Callable  # (lienzo: Control, tiempo: float)
 var _t := 0.0
 var _arte: Control
 var _titulo: Label
-var _fichas: VBoxContainer
+var _fichas: GridContainer
 var _boton: Button
 
 
-static func crear(id: String, titulo: String, p_dibujo: Callable, alto_dibujo: float = ALTO_DIBUJO) -> CartaMano:
-	## `id` nombra el botón que cubre la carta (zona táctil, foco de teclado y lector de pantalla).
+static func crear(id: String, titulo: String, p_dibujo: Callable, alto_dibujo: float = ALTO_DIBUJO, columnas: int = 1) -> CartaMano:
+	## `id` nombra el botón que cubre la carta (zona táctil, foco de teclado y lector de pantalla). Con `columnas`, una carta ancha pone sus fichas de a varias por fila.
 	var c := CartaMano.new()
 	c.name = "Carta" + id
 	c.dibujo = p_dibujo
@@ -48,9 +48,11 @@ static func crear(id: String, titulo: String, p_dibujo: Callable, alto_dibujo: f
 	lado.add_theme_constant_override("margin_right", 2)
 	lado.add_child(c._titulo)
 	v.add_child(lado)
-	c._fichas = VBoxContainer.new()
+	c._fichas = GridContainer.new()
+	c._fichas.columns = columnas
 	c._fichas.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	c._fichas.add_theme_constant_override("separation", 2)
+	for eje in ["h_separation", "v_separation"]:
+		c._fichas.add_theme_constant_override(eje, 2)
 	v.add_child(c._fichas)
 	c.add_child(v)
 	c._boton = Button.new()
@@ -78,6 +80,7 @@ func poner(fichas: Array, p_elegida: bool, apagada: bool = false) -> void:
 	for f in fichas:
 		var p := PanelContainer.new()
 		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var sb := Tema.caja(Color("#2C5675") if int(f[1]) == 0 else (Tema.bien_tinta() if int(f[1]) > 0 else Tema.mal_tinta()), 8)
 		for lado in [SIDE_LEFT, SIDE_RIGHT]:
 			sb.set_content_margin(lado, 5.0)
@@ -109,7 +112,7 @@ func _caber() -> void:
 	_achicar(_titulo, Tema.tam_corta(12, 1.15), size.x - 15.0, Array(_titulo.text.split(" ")))
 	for f in _fichas.get_children():
 		var l: Label = f.get_child(0)
-		_achicar(l, Tema.tam_corta(11, 1.1), size.x - 20.5, [l.text])
+		_achicar(l, Tema.tam_corta(11, 1.1), (size.x - 10.0 - 2.0 * float(_fichas.columns - 1)) / float(_fichas.columns) - 10.5, [l.text])
 
 
 static func _achicar(l: Label, tam: int, ancho: float, piezas: Array) -> void:

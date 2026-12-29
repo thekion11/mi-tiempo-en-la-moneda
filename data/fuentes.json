@@ -2165,6 +2165,16 @@
     "fecha_consulta": "2026-12-24"
   },
   {
+    "id": "ley_17288",
+    "institucion": "Biblioteca del Congreso Nacional (BCN Ley Chile), texto leído en iura.cl",
+    "titulo": "Ley 17.288 sobre Monumentos Nacionales, artículo 26: quien encuentre en una excavación objetos de valor histórico o arqueológico debe avisar de inmediato",
+    "url": "https://iura.cl/17288/26",
+    "fecha_corte": "2026-12-26",
+    "vigencia_dias": 730,
+    "es_ilustrativa": false,
+    "fecha_consulta": "2026-12-26"
+  },
+  {
     "id": "ley18415_1985_excepcion",
     "institucion": "Biblioteca del Congreso Nacional (Ley Chile)",
     "titulo": "Ley 18.415 (14-jun-1985, Interior): orgánica constitucional de los estados de excepción; en el estado de catástrofe, jefes de la Defensa Nacional designados por el Presidente",
@@ -2384,6 +2394,27 @@
     "verificado_contra_texto": true,
     "fecha_consulta": "2026-12-27"
   },
-  {"id": "congreso_instalacion_1990", "institucion": "Biblioteca del Congreso Nacional (Historia Política)", "titulo": "Edificio del Congreso Nacional de Valparaíso: inaugurado el 11 de marzo de 1990, día de la instalación del Congreso Nacional tras casi diecisiete años de receso", "url": "https://www.bcn.cl/historiapolitica/congreso_nacional/edificios/detalle?sel=Edificio_Congreso_Nacional_(Valpara%C3%ADso)", "fecha_corte": "2026-12-27", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": true, "fecha_consulta": "2026-12-27"},
-  {"id": "gobernadores_asumen_2021", "institucion": "Diario Financiero", "titulo": "Gobernadores regionales asumen sus cargos en todo el país (14 de julio de 2021, primeros gobernadores regionales electos; antes la región la encabezaba un intendente nombrado por el Presidente)", "url": "https://www.df.cl/economia-y-politica/politica/bajo-la-sombra-de-los-delegados-presidenciales-asumieron-hoy-los", "fecha_corte": "2026-12-27", "vigencia_dias": 3650, "es_ilustrativa": false, "verificado_contra_texto": false, "fecha_consulta": "2026-12-27", "nota": "Leído solo el resumen de la búsqueda; la fecha de asunción (14-jul-2021) también figura en es.wikipedia.org/wiki/Gobernador_regional_de_Chile."}
+  {
+    "id": "congreso_instalacion_1990",
+    "institucion": "Biblioteca del Congreso Nacional (Historia Política)",
+    "titulo": "Edificio del Congreso Nacional de Valparaíso: inaugurado el 11 de marzo de 1990, día de la instalación del Congreso Nacional tras casi diecisiete años de receso",
+    "url": "https://www.bcn.cl/historiapolitica/congreso_nacional/edificios/detalle?sel=Edificio_Congreso_Nacional_(Valpara%C3%ADso)",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true,
+    "fecha_consulta": "2026-12-27"
+  },
+  {
+    "id": "gobernadores_asumen_2021",
+    "institucion": "Diario Financiero",
+    "titulo": "Gobernadores regionales asumen sus cargos en todo el país (14 de julio de 2021, primeros gobernadores regionales electos; antes la región la encabezaba un intendente nombrado por el Presidente)",
+    "url": "https://www.df.cl/economia-y-politica/politica/bajo-la-sombra-de-los-delegados-presidenciales-asumieron-hoy-los",
+    "fecha_corte": "2026-12-27",
+    "vigencia_dias": 3650,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": false,
+    "fecha_consulta": "2026-12-27",
+    "nota": "Leído solo el resumen de la búsqueda; la fecha de asunción (14-jul-2021) también figura en es.wikipedia.org/wiki/Gobernador_regional_de_Chile."
+  }
 ]
