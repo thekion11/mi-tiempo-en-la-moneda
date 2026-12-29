@@ -18,3 +18,21 @@ static func traducir(nombre: String) -> String:
 	for i in range(partes.size()):
 		partes[i] = String(TranslationServer.translate(partes[i]))
 	return SEPARADOR.join(partes)
+
+
+
+static func de_obra(obra: Dictionary, lineas: Array) -> String:
+	## El nombre de una obra para mostrar. Si es la obra de una línea del jugador con nombre propio («Esperanza · <variante>»),
+	## el nombre que escribió queda tal cual (aunque coincida con una palabra o un título del catálogo) y solo se traduce la variante.
+	## Sin línea o sin nombre propio, como `traducir`.
+	var nombre := String(obra.get("nombre", ""))
+	var id_linea := String(obra.get("linea", ""))
+	if id_linea != "" and nombre != "":
+		for lj in lineas:
+			if String(lj.get("id", "")) != id_linea:
+				continue
+			var propio := String(lj.get("nombre", "")) + SEPARADOR
+			if bool(lj.get("nombre_propio", false)) and nombre.begins_with(propio):
+				return propio + traducir(nombre.substr(propio.length()))
+			break
+	return traducir(nombre)

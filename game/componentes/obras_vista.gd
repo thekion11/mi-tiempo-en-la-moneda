@@ -95,9 +95,9 @@ static func linea(motor: MotorTurno) -> String:
 	var s := semana(motor)
 	var partes: Array[String] = []
 	for o in s["inauguradas"]:
-		partes.append(Idioma.t("inauguraste %s") % NombreCompuesto.traducir(String(o["nombre"])))
+		partes.append(Idioma.t("inauguraste %s") % NombreCompuesto.de_obra(o, motor.estado.lineas_jugador))
 	for f in (s["etapas"] as Array).slice(0, 2):
-		partes.append(Idioma.t("%s pasó a %s") % [NombreCompuesto.traducir(String(f["obra"]["nombre"])), Idioma.t(CORTAS[int(f["fase"]) - 1]).to_lower()])
+		partes.append(Idioma.t("%s pasó a %s") % [NombreCompuesto.de_obra(f["obra"], motor.estado.lineas_jugador), Idioma.t(CORTAS[int(f["fase"]) - 1]).to_lower()])
 	var n := (s["avanzaron"] as Array).size()
 	if n > 0:
 		partes.append(Idioma.t("%s avanzaron") % Tema.cuantos(n, "obra", "obras") if n > 1 else Idioma.t("1 obra avanzó"))

@@ -119,7 +119,7 @@ static func valores(m: MotorTurno, r: Dictionary) -> Dictionary:
 	v["rupturas_txt"] = conteo("rupturas", int(r["rupturas"]))
 	v["leyes_titulos"] = _citar(destacadas(m, r))
 	var obras := e.obras_terminadas
-	v["obra"] = NombreCompuesto.traducir(String(obras[obras.size() - 1].get("nombre", ""))) if not obras.is_empty() else ""  # «título · variante», parte por parte
+	v["obra"] = NombreCompuesto.de_obra(obras[obras.size() - 1], e.lineas_jugador) if not obras.is_empty() else ""  # «título · variante»: la variante traducida; el nombre propio de la línea, tal cual
 	v["obras_otras"] = conteo("obras", obras.size() - 1)
 	v["empresa"] = ""
 	var creadas: Dictionary = e.extra.get("empresas_prop", {}).get("creadas", {})
