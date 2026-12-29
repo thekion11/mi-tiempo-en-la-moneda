@@ -56,6 +56,28 @@ static func linea(m: MotorTurno) -> Dictionary:
 	return {}
 
 
+static func seccion_fin(m: MotorTurno) -> Control:
+	## Informe final (registro del 29-dic, punto 48): las carpetas que el fin del gobierno dejó a medias, con el epílogo que no alcanzó a llegar.
+	## null si no quedó nada a medias.
+	var pend := m.mod.indultos.sin_cerrar()
+	if pend.is_empty():
+		return null
+	var v := FilasUI.col(4)
+	v.name = "IndultosAMedias"
+	v.add_child(FilasUI.titulo(Idioma.t("Indultos que quedaron a medias")))
+	for x in pend:
+		var titulo := Idioma.t(String(x["titulo"]))
+		match String(x["tipo"]):
+			"epilogo":
+				v.add_child(Tema.etiqueta(Idioma.t("«%s». Tu gobierno terminó antes de saber cómo siguió. Semanas después:") % titulo, 12, Tema.TEXTO))
+				v.add_child(Tema.etiqueta(Idioma.t(String(x["texto"])), 12, Tema.TEXTO_SUAVE))
+			"vuelve":
+				v.add_child(Tema.etiqueta(Idioma.t("«%s». El caso iba a volver a tu escritorio; quedó en Justicia, sin tu respuesta.") % titulo, 12, Tema.TEXTO))
+			_:
+				v.add_child(Tema.etiqueta(Idioma.t("«%s». La carpeta seguía en tu escritorio, sin respuesta.") % titulo, 12, Tema.TEXTO))
+	return v
+
+
 static func pastilla(d: PantallaDia) -> Button:
 	## Pastilla «Carpeta» sobre el mapa: solo mientras hay una carpeta por responder o un epílogo sin leer.
 	var b := BotonPastilla.crear("card", Idioma.t("Carpeta"))

@@ -270,7 +270,7 @@ func _buscar_destino(id: String) -> Dictionary:
 func noticia(t: int) -> Dictionary:
 	## Qué hizo el nuevo gobierno con lo tuyo en el trimestre `t`: {texto, ley, obra} (texto de leyes.json › expresidente › noticias, con
 	## {ley} y {obra} en el lugar de una de tus leyes y una de tus obras terminadas del periodo; si no dejaste ninguna, esa tarjeta no sale;
-	## {} sin textos). Solo lectura: se sortea con la semilla y el trimestre.
+	## {} sin textos). Solo lectura: un orden fijo por semilla y periodo, así los trimestres no repiten texto mientras la lista alcance.
 	var _m: MotorTurno = _ref.get_ref()
 	var nt: Dictionary = cfg().get("noticias", _NADA)
 	if nt.is_empty():
@@ -282,10 +282,15 @@ func noticia(t: int) -> Dictionary:
 	if not obras.is_empty():
 		lista = lista + (nt.get("propio_obra" if propio else "otro_obra", []) as Array)
 	lista = lista + (nt["cualquiera"] as Array)
-	var x := Huella.fnv32("%d:%d:noticia:%d" % [_m.estado.semilla, _m.estado.ciclo, t])
+	var clave := "%d:%d:noticia:" % [_m.estado.semilla, _m.estado.ciclo]
+	var orden: Array = range(lista.size())  # sin repetir en la etapa: la lista se baraja una vez (semilla y periodo) y cada trimestre toma el siguiente
+	orden.sort_custom(func(a: int, b: int) -> bool:
+		var ha := Huella.fnv32(clave + str(a))
+		var hb := Huella.fnv32(clave + str(b))
+		return ha < hb or (ha == hb and a < b))
 	var ley := "" if leyes.is_empty() else String(_m._cartas_por_id[leyes[Huella.fnv32("%d:ley:%d" % [_m.estado.semilla, t]) % leyes.size()]]["titulo"])
 	var obra := "" if obras.is_empty() else String(obras[Huella.fnv32("%d:obra:%d" % [_m.estado.semilla, t]) % obras.size()]["nombre"])
-	return {"texto": String(lista[x % lista.size()]), "ley": ley, "obra": obra}
+	return {"texto": String(lista[orden[t % orden.size()]]), "ley": ley, "obra": obra}
 
 
 func epilogo() -> Dictionary:

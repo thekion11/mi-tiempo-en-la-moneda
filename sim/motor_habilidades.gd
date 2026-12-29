@@ -120,10 +120,12 @@ func puntos_ganados() -> int:
 	return puntos_legado() + puntos_hitos() + puntos_externos()
 
 
-func puntos_externos() -> int:
-	## §R14, gancho para el modo carrera (PR #264): puntos que otra parte del juego fijó con fijar_externos.
+func puntos_externos(fuente: String = "") -> int:
+	## §R14, gancho para el modo carrera (PR #264): puntos que otra parte del juego fijó con fijar_externos (con `fuente`, solo los suyos).
 	var suma := 0
 	var ex: Dictionary = _ext().get("externos", _VACIO)
+	if fuente != "":
+		return int(ex.get(fuente, 0))
 	for k in ex:
 		suma += int(ex[k])
 	return suma

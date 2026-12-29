@@ -35,10 +35,10 @@ func cfg() -> Dictionary:
 
 
 func activo() -> bool:
-	## ¿Hay facciones en esta partida? Solo en gobierno, con el módulo encendido y escaños propios en el Congreso.
+	## ¿Hay facciones en esta partida? Solo en gobierno, con el módulo encendido y escaños propios en un Congreso que funcione (en una época sin Congreso, como la Colonia o el régimen militar, no hay bancada que se divida).
 	var _m: MotorTurno = _ref.get_ref()
 	var c := cfg()
-	if c.is_empty() or not bool(c.get("activo", false)) or _m.estado.etapa != "gobierno":
+	if c.is_empty() or not bool(c.get("activo", false)) or _m.estado.etapa != "gobierno" or EscenarioCamaras.sin_congreso(_m.catalogo_leyes):
 		return false
 	var s := escanos_propios(_m.estado, _m.catalogo_leyes)
 	return s[0] + s[1] > 0
@@ -282,7 +282,7 @@ func amanecer() -> void:
 	var _m: MotorTurno = _ref.get_ref()  # = activo() y la semana mínima, con la configuración y los escaños leídos una vez
 	var c := cfg()
 	var e := _m.estado
-	if c.is_empty() or not bool(c.get("activo", false)) or e.etapa != "gobierno":
+	if c.is_empty() or not bool(c.get("activo", false)) or e.etapa != "gobierno" or EscenarioCamaras.sin_congreso(_m.catalogo_leyes):
 		return
 	var s := escanos_propios(e, _m.catalogo_leyes)
 	if s[0] + s[1] <= 0 or e.turno_actual < int(c["semana_minima"]):
@@ -445,6 +445,6 @@ func nombre(i: int, es: bool = false) -> String:
 
 
 func lider(i: int) -> Dictionary:
-	## Líder ficticio de la facción `i`: {nombre, genero}, sorteado con la semilla en leyes.json › facciones › lideres (la misma persona toda la carrera).
+	## Líder ficticio de la facción `i`: {nombre, genero}, sorteado con la semilla en leyes.json › facciones › lideres (la misma persona toda la carrera). Son de hoy: en una época anterior a 1990 (FinEpoca.antigua) el ala va sin nombre («»).
 	var x: Variant = cfg()["lideres"][lado()][i]  # una partida de antes trae ahí a la persona de siempre (DatosAntes)
-	return x if x is Dictionary else x[Huella.fnv32("%d:lider:%s" % [(_ref.get_ref() as MotorTurno).estado.semilla, IDS[i]]) % (x as Array).size() if ReglasGuardado.rige((_ref.get_ref() as MotorTurno).estado, ReglasGuardado.GABINETE) else 0]
+	return (x if x is Dictionary else x[Huella.fnv32("%d:lider:%s" % [(_ref.get_ref() as MotorTurno).estado.semilla, IDS[i]]) % (x as Array).size() if ReglasGuardado.rige((_ref.get_ref() as MotorTurno).estado, ReglasGuardado.GABINETE) else 0]).merged({"nombre": ""} if FinEpoca.antigua((_ref.get_ref() as MotorTurno)) else {}, true)

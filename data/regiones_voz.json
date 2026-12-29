@@ -2163,6 +2163,8 @@
   },
   "cargo_gobernador": "Gobernador regional de {region}",
   "cargo_gobernadora": "Gobernadora regional de {region}",
+  "cargo_antes": [{"hasta": "1785-12-31", "gobernador": "Corregidor de {region}", "gobernadora": "Corregidora de {region}", "nombra": "corona", "fuente_hasta": "memoriachilena_intendencias_1786", "nota": "En la Colonia, antes de las intendencias de 1786, el territorio lo administraban corregidores, autoridades del régimen colonial de la Corona."}, {"hasta": "1810-09-17", "gobernador": "Intendente de {region}", "gobernadora": "Intendenta de {region}", "nombra": "corona", "fuente_hasta": "mc_primera_junta_1810", "nota": "Desde 1786 los intendentes reemplazan a los corregidores (reformas borbónicas de la monarquía, memoriachilena_intendencias_1786); son autoridades de la Corona hasta la Primera Junta de Gobierno del 18-sep-1810."}, {"hasta": "1833-05-24", "gobernador": "Intendente de {region}", "gobernadora": "Intendenta de {region}", "nombra": "transicion", "fuente_hasta": "mc_constitucion_1833", "nota": "Entre 1810 y 1833 el régimen de intendencias se mantiene, pero cambia con las juntas, la independencia y la disputa entre centralismo y federación de la década de 1820 (caravelle_intendencias_1810_1833): no hay una sola autoridad que los nombre."}, {"hasta": "2021-07-13", "gobernador": "Intendente de {region}", "gobernadora": "Intendenta de {region}", "nombra": "presidente", "fuente_hasta": "gobernadores_asumen_2021", "nota": "Desde la Constitución de 1833 (art. 116) el intendente es el agente natural e inmediato del Presidente (caravelle_intendencias_1810_1833); hasta el 13-jul-2021 la región la encabezaba un intendente nombrado por el Presidente; el 14-jul-2021 asumieron los primeros gobernadores regionales electos (Ley 21.073)."}],
+  "personas_desde": "1990-03-11", "personas_desde_fuente": "congreso_instalacion_1990", "personas_desde_nota": "Regla simple de la ficha de la región: en una partida de época anterior a la instalación del Congreso el 11-mar-1990 no aparecen los personajes de hoy (delegado, gobernador ni alcaldes); entre 1990 y el 13-jul-2021, el gobernador de hoy tampoco (la región la encabeza el intendente).",
   "cargo_alcalde": "Alcalde de {comuna}",
   "cargo_alcaldesa": "Alcaldesa de {comuna}",
   "pedido": {
@@ -2245,6 +2247,66 @@
      "emergencia": "Desplegar la emergencia completa",
      "fondo": "Fondo de reconstrucción regional",
      "minimo": "Ayuda mínima por ahora"
+    }
+   },
+   {
+    "clave": "marea_roja",
+    "titulo": "Marea roja en {lugar}",
+    "descripcion": "Una toxina obligó a cerrar la recolección de mariscos y cientos de caletas quedaron sin ingresos. {nombre} pide ayuda hoy y respuestas sobre qué pasó en el mar.",
+    "opciones": {
+     "bono": "Bono para quienes viven del mar",
+     "ciencia": "Comisión científica independiente",
+     "reabrir": "Reabrir por zonas, con más análisis"
+    }
+   },
+   {
+    "clave": "cierre_aceria",
+    "titulo": "Se apaga la acería de {lugar}",
+    "descripcion": "La planta no logra competir con el acero importado y apaga los hornos. Miles de empleos, propios y de proveedores, quedan en el aire; {nombre} exige un plan.",
+    "opciones": {
+     "arancel": "Subir el arancel al acero importado",
+     "reconversion": "Reconversión y nuevas inversiones",
+     "empresa": "Que la empresa resuelva el cierre"
+    }
+   },
+   {
+    "clave": "frontera_norte",
+    "titulo": "Familias varadas en la frontera de {lugar}",
+    "descripcion": "Cientos de personas quieren salir del país por Chacalluta y al otro lado no las dejan pasar. Duermen entre las dos aduanas; {nombre} pide una salida.",
+    "opciones": {
+     "corredor": "Negociar un corredor humanitario",
+     "albergue": "Albergue y registro en la frontera",
+     "control": "Más control y esperar al otro país"
+    }
+   },
+   {
+    "clave": "aluvion",
+    "titulo": "Aluvión en {lugar}",
+    "descripcion": "Llovió en un día lo de varios años y el barro bajó por las quebradas: rutas cortadas y ciudades sin agua. {nombre} pide maquinaria hoy y obras para la próxima vez.",
+    "opciones": {
+     "maquinaria": "Maquinaria, agua y albergues hoy",
+     "quebradas": "Muros y canales en las quebradas",
+     "traslado": "No reconstruir en la zona de riesgo"
+    }
+   },
+   {
+    "clave": "helada_frutal",
+    "titulo": "Helada en plena floración en {lugar}",
+    "descripcion": "Dos noches bajo cero quemaron la flor de los frutales. {nombre} advierte que sin cosecha tampoco habrá trabajo de temporada en el verano.",
+    "opciones": {
+     "emergencia": "Emergencia agrícola y ayuda directa",
+     "credito": "Crédito blando con aval del Estado",
+     "seguro": "Solo seguro para la próxima temporada"
+    }
+   },
+   {
+    "clave": "aire_irrespirable",
+    "titulo": "Emergencia ambiental en {lugar}",
+    "descripcion": "El aire amaneció irrespirable y las urgencias están llenas. {nombre} pide medidas hoy mismo, aunque media ciudad llegue tarde al trabajo.",
+    "opciones": {
+     "restriccion": "Restringir autos, camiones e industrias",
+     "recambio": "Pagar el recambio de estufas a leña",
+     "aviso": "Llamar a no encender la leña"
     }
    }
   ],

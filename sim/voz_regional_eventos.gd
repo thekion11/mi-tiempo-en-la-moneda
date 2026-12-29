@@ -48,7 +48,7 @@ func ficha(id: String) -> Dictionary:
 	var rol := ""
 	var lug := ""
 	if k[0] == "g":
-		rol = contraer(String(tx["cargo_gobernadora" if fem else "cargo_gobernador"]).replace("{region}", String(v.datos["regiones"][v.ids[k[1]]]["cargo_de"])))
+		rol = contraer(CargoRegional.gobernador(tx, fem, CargoRegional.fecha(_ref.get_ref() as MotorTurno)).replace("{region}", String(v.datos["regiones"][v.ids[k[1]]]["cargo_de"])))
 		lug = lugar(k[1])
 	else:
 		var ag := (_ref.get_ref() as MotorTurno).mod.agendas.personaje(id)
@@ -146,10 +146,11 @@ func candidatos(s: Dictionary, ahora: int) -> void:
 	var cand: Array = []
 	var mes := float(_m.eventos.director.mes_actual())
 	var ciclo := ":" + str(_m.estado.ciclo)
-	for clave in c["crisis"]:  # crisis: la región más molesta de las suyas, una vez por gobierno
+	var anio := int(String(_m.catalogo_leyes["calendario"]["fecha_inicio_mandato"]).left(4))
+	for clave in c["crisis"]:  # crisis: la región más molesta de las suyas, una vez por gobierno y nunca en una época anterior a su «desde»
 		var cr: Dictionary = c["crisis"][clave]
 		var meses: Array = cr["meses"]
-		if (not meses.is_empty() and not meses.has(mes)) or s["cri"].has(clave + ciclo):
+		if (not meses.is_empty() and not meses.has(mes)) or s["cri"].has(clave + ciclo) or int(cr.get("desde", 0)) > anio:
 			continue
 		var mejor := -1
 		for rid in cr["regiones"]:
@@ -188,8 +189,9 @@ func candidatos(s: Dictionary, ahora: int) -> void:
 		if rq >= rmin:
 			var quien: Dictionary = v.gob[i][int(s["gi"][i])] if turno == 0 else v.alc[i][turno - 1]
 			var lista: Array = v.obras_de[i]
-			var obra := String(lista[(oi / (1 + v.na)) % lista.size()]) if turno == 0 else String(quien["obra"])
-			ped.append(["pedido", String(quien["id"]), i, obra, float(s["ped"][i]), i])
+			var obra := (String(lista[(oi / (1 + v.na)) % lista.size()]) if not lista.is_empty() else "") if turno == 0 else String(quien.get("obra", ""))
+			if obra != "":  # una época sin obras de hoy (cáscara «obras_voz», repaso conjunto 2) no tiene pedidos de obra
+				ped.append(["pedido", String(quien["id"]), i, obra, float(s["ped"][i]), i])
 	var res: Array = []
 	var sal := Huella.fnv32("%d:%d" % [_m.estado.semilla, ahora]) & 0xffffff  # desempate que rota entre semanas y partidas (un solo hash)
 	for grupo in [cand, prot, ped, apoyos]:
@@ -436,12 +438,12 @@ func vista(region: String) -> Dictionary:
 		var fi := ficha(String(f["id"]))
 		fi["relacion"] = v.relacion(String(f["id"]))
 		fi["animo"] = v.animo(String(f["id"]))
-		fi["pide"] = String(f.get("obra", lista[(oi / (1 + v.na)) % lista.size()]))
+		fi["pide"] = String(f.get("obra", lista[(oi / (1 + v.na)) % lista.size()] if not lista.is_empty() else ""))
 		auts.append(fi)
 	var decl: Array = []
 	for d in (s.get("decl", []) as Array)[i] if not s.is_empty() else []:
 		var fi := ficha(String(d[1]))
-		decl.append({"semana": int(d[0]), "quien": String(fi.get("nombre", "")), "situacion": String(d[2]),
+		decl.append({"semana": int(d[0]), "id": String(d[1]), "quien": String(fi.get("nombre", "")), "situacion": String(d[2]),
 			"texto": linea(String(d[1]), String(d[2]), "decl:%d" % int(d[0]))})
 	var coop := float(s.get("coop", {}).get(region, 0.0)) if not s.is_empty() else 0.0
 	return {"lugar": lugar(i), "gobernador": auts[0], "alcaldes": auts.slice(1), "declaraciones": decl, "cooperacion": coop,
