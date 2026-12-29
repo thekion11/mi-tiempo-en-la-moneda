@@ -54,6 +54,10 @@ static func por_abrir(lineas: Array) -> String:
 	for ln in lineas:
 		var a := RedCrecimiento.abierto(ln)
 		var faltan := (ln["estaciones"] as Array).size() - int(a["estaciones"])
+		for am in ln.get("ampliaciones", []):  # en obras: la línea funciona y esto se le va a sumar
+			partes += 1
+			est += (am["estaciones"] as Array).size()
+			largo += float(am["km"])
 		if faltan > 0:
 			enteras += 1 if int(a["estaciones"]) == 0 else 0
 			partes += 1 if int(a["estaciones"]) > 0 else 0

@@ -74,7 +74,7 @@ func candidatos() -> Array[Dictionary]:
 		for p in lista:
 			vistos[String(p["carta_id"])] = "tramite"
 	for cid in _m.estado.agenda_rechazos:
-		if _m.agenda.en_espera(String(cid)) and not vistos.has(cid):
+		if _m.agenda.en_espera(String(cid)) and not vistos.has(cid) and not RetiroLey.fue_retirada(_m, String(cid)):
 			vistos[String(cid)] = "rechazada"
 	for cid in vistos:
 		var carta: Dictionary = _m._cartas_por_id.get(cid, _NADA)

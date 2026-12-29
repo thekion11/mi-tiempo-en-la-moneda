@@ -8,6 +8,7 @@ sin IA de imágenes ni recursos de terceros: se pueden usar sin restricción (eq
 | `politica`, `ministerio`, `institucion`, `externo`, `economia`, `cadena`, `naturaleza`, `vecino`, `medios`, `comision`, `oposicion`, `memoria`, `partido` | `game/arte/eventos/<familia>.jpg` | 1080 × 1440 |
 | `acusacion`, `interpelacion`, `terremoto`, `incendio`, `cuenta_publica`, `eleccion` (ronda 4) | `game/arte/eventos/<tema>.jpg`, compartidas por los eventos cuyo id contiene el tema (`ArtePropio.TEMAS`) | 1080 × 1440 |
 | `plan_*` (8 cartas del plan del dueño, ronda 4) | `game/arte/cartas_id/<id>.jpg` | 640 × 512, < 120 KB |
+| `modo_*`, `ritmo_*`, `casas_*`, `alcalde_*`, `combina_*`, `trenes_*`, `buses_*`, `andenes_*`, `pago_*`, `con_*` y `ampliar` (29 cartas para construir líneas propias, 28-dic-2026; `cartas_lineas.py` y `consejos_lineas.py`) | `game/arte/lineas/<id>.jpg` | 640 × 512, < 60 KB |
 | `cambio_mando` | `game/arte/pantallas/cambio_mando.jpg` | 1080 × 1640 |
 | `fin_mandato`, `derrota` | `game/arte/pantallas/<nombre>.jpg` | 1440 × 1060 |
 
