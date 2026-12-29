@@ -2,7 +2,7 @@ class_name PanelNoche
 extends Control
 ## La Moneda de noche (ronda 18, 23-dic-2026; idea 4 del dueño: «escenas cortas con tu familia, tu asesor o un ministro que duda, que
 ## cambian su lealtad»). Hoja breve sobre la pantalla del día, en tono nocturno: el retrato de quien te busca, lo que dice, 2 o 3
-## respuestas con lo que anticipa cada una y, al responder, lo que contesta y lo que cambió. Abajo, «Tu gente»: tu familia con su
+## respuestas con lo que anticipa cada una y, al responder, lo que contesta y lo que cambió. Abajo, «Tu gente»: tu familia (la que existe) con su
 ## cercanía, tu jefe de gabinete con su confianza, tu desvelo y lo que dejaron las últimas noches. Se abre desde la pastilla «Noche» del
 ## mapa (solo las semanas con escena) y desde el Despacho. Opcional: cerrar sin responder no cuesta nada. Todo lo decide NocheMoneda.
 
@@ -132,7 +132,7 @@ func _retrato(pj: String, valor: String) -> HBoxContainer:
 
 func _valor(pj: String) -> String:
 	var n := motor.mod.noche
-	if NocheMoneda.FAMILIA.has(pj):
+	if NocheFamilia.ORDEN.has(pj):
 		return Idioma.t("Cercanía %d de 100") % roundi(n.cercania(pj))
 	if pj == "asesor":
 		return Idioma.t("Confianza %d de 100") % roundi(n.confianza())
@@ -217,14 +217,14 @@ func _tu_gente() -> void:
 	var n := motor.mod.noche
 	var u := n.cfg()
 	_col.add_child(Tema.etiqueta(Idioma.t("Tu gente"), 14, Tema.CREMA, true))
-	for rol in NocheMoneda.FAMILIA:
+	for rol in NocheFamilia.roles(motor):
 		var x := n.cercania(rol)
 		var col := Tema.bien() if x >= float(u["familia"]["cerca"]) else (Tema.mal() if x <= float(u["familia"]["lejos"]) else Tema.ORO)
-		_col.add_child(_fila_gente(rol, NocheTextos.papel(rol), Idioma.t("Cercanía %d") % roundi(x), x, col))
+		_col.add_child(_fila_gente(rol, NocheTextos.papel(motor, rol), Idioma.t("Cercanía %d") % roundi(x), x, col))
 	var fuera := n.asesor_fuera()
 	var conf := n.confianza()
 	var txt := Idioma.t("Vuelve en %s") % Tema.cuantos(fuera, "semana", "semanas") if fuera > 0 else Idioma.t("Confianza %d") % roundi(conf)
-	_col.add_child(_fila_gente("asesor", NocheTextos.papel("asesor"), txt, 0.0 if fuera > 0 else conf, Tema.mal() if conf <= float(u["asesor"]["bajo"]) else Tema.ORO))
+	_col.add_child(_fila_gente("asesor", NocheTextos.papel(motor, "asesor"), txt, 0.0 if fuera > 0 else conf, Tema.mal() if conf <= float(u["asesor"]["bajo"]) else Tema.ORO))
 	var d := n.desvelo()
 	var fd := FilasUI.col(2)
 	fd.name = "Desvelo"
@@ -259,7 +259,7 @@ func _fila_gente(pj: String, papel: String, valor: String, x: float, color: Colo
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	var arriba := HBoxContainer.new()
-	var nom := Tema.etiqueta_corta("%s · %s" % [NocheTextos.nombre_rol(pj), papel], 12, Tema.TEXTO, true)
+	var nom := Tema.etiqueta_corta("%s · %s" % [NocheTextos.nombre_rol(motor, pj), papel], 12, Tema.TEXTO, true)
 	nom.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nom.clip_text = true
 	nom.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
