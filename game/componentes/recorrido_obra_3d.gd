@@ -38,6 +38,7 @@ var _largos: Array[float] = []
 var _segmentos: MultiMesh
 var _uniones: MultiMesh
 var _sombra: MultiMesh  # RecorridoSombra: crece con los tramos
+var _andenes: MultiMesh  # RecorridoAndenes: de cerca, andenes en vez de aros
 var _n_seg := 0
 var _ramales: Array[Dictionary] = []  # {s, nodo, puntos}
 var _estaciones_nuevas: Array[Dictionary] = []  # {s, rotulo, i, mm}
@@ -147,6 +148,7 @@ func poner_linea(linea: Dictionary, color: Color, elevada: bool, previas: Array 
 	if elevada:
 		RecorridoPilares.armar(self, traz, niveles)
 	_estaciones_de(linea, previas)
+	_andenes = RecorridoAndenes.armar(self, _estaciones_nuevas)
 	_vistas(previas)
 	var d_ini := _vista_ciudad_mira - _vista_ciudad_pos
 	var d_fin := _vista_final_mira - _vista_final_pos
@@ -362,20 +364,21 @@ func ir_a(t: float) -> void:
 	_uniones.visible_instance_count = mini(n + 1, _camino.size()) if punta > 0.0 else 0
 	for r in _ramales:
 		(r["nodo"] as Node3D).visible = punta + 0.001 >= float(r["s"]) and punta > 0.0
-	for e in _estaciones_nuevas:
+	var de_cerca := smoothstep(T_ENTRADA * 0.8, T_ENTRADA, _t) * (1.0 - smoothstep(T_SALIDA, T_SALIDA + 0.04, _t))  # siguiendo: andenes, no aros
+	for k in range(_estaciones_nuevas.size()):
+		var e: Dictionary = _estaciones_nuevas[k]
 		var llego := punta > 0.0 and punta + 0.002 >= float(e["s"])
-		var crece := 1.0 if punta >= 1.0 else smoothstep(0.0, 1.0, (punta + 0.002 - float(e["s"])) / 0.03)  # crece al llegar, sin golpe; la del final, entera
+		var crece := (1.0 if punta >= 1.0 else smoothstep(0.0, 1.0, (punta + 0.002 - float(e["s"])) / 0.03)) * (1.0 - de_cerca)  # crece al llegar, sin golpe
 		var i: int = e["i"]
-		var mm: MultiMesh = e["mm"]
-		var tr := mm.get_instance_transform(i)
+		var tr := (e["mm"] as MultiMesh).get_instance_transform(i)
 		var radio: float = e["radio"]
-		tr.basis = Basis().scaled(Vector3(radio * crece, float(e["alto"]), radio * crece) * _lod if llego else Vector3.ONE * 0.0001)  # oculta del todo hasta que llega la línea
-		mm.set_instance_transform(i, tr)
-		var am: MultiMesh = e["aro"]
-		var ta := am.get_instance_transform(i)
+		tr.basis = Basis().scaled(Vector3(radio * crece, float(e["alto"]), radio * crece) * _lod if llego and crece > 0.001 else Vector3.ONE * 0.0001)  # oculta hasta que llega
+		(e["mm"] as MultiMesh).set_instance_transform(i, tr)
+		var ta := (e["aro"] as MultiMesh).get_instance_transform(i)
 		var borde := 0.22 if bool(e["comb"]) else 0.12
-		ta.basis = Basis().scaled(Vector3((radio + borde) * crece, float(e["alto"]) - 0.03, (radio + borde) * crece) * _lod if llego else Vector3.ONE * 0.0001)
-		am.set_instance_transform(i, ta)
+		ta.basis = Basis().scaled(Vector3((radio + borde) * crece, float(e["alto"]) - 0.03, (radio + borde) * crece) * _lod if llego and crece > 0.001 else Vector3.ONE * 0.0001)
+		(e["aro"] as MultiMesh).set_instance_transform(i, ta)
+		RecorridoAndenes.poner(_andenes, k, llego and de_cerca > 0.5)
 		e["rotulo"]["visible"] = llego and _t >= T_ENTRADA * 0.9  # sin nombre durante la bajada: cambiaba de forma y de lado
 		if e.has("pasillo"):
 			(e["pasillo"] as Node3D).visible = llego
@@ -390,10 +393,7 @@ func ir_a(t: float) -> void:
 		_cam.global_transform = Transform3D(Basis(giro), pos)
 	else:
 		_cam.look_at_from_position(pos, mira, Vector3.UP)
-	for et in comunas:  # el nombre de la comuna, tendido en el suelo, con la parte de arriba hacia donde mira la cámara
-		if is_instance_valid(et):  # de cerca, tenue: en la toma baja las letras gigantes tapaban la escena
-			et.rotation.y = _cam.global_rotation.y
-			et.modulate.a = clampf((_cam.global_position.y - et.position.y) / 25.0, 0.2, 1.0)
+	girar_comunas(_cam)
 	_vp.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
 
 

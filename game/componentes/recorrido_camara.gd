@@ -117,15 +117,15 @@ func en(s: float, atras: float, altura: float, delante: float) -> Array:
 func con_acercamiento(s: float, atras: float, altura: float, delante: float, paradas: Array[float]) -> Array:
 	## Como en_borde(), pero baja y cerca, detrás del vehículo y algo de costado, casi todo el recorrido (tercer repaso del 29-dic:
 	## dos tercios del recorrido iban desde arriba y el tren se veía plano). Entre el segundo y el cuarto andén se aleja apenas, a
-	## MEDIO del camino hacia la altura del seguimiento, para que se lean las calles y las combinaciones; y desde el penúltimo andén
-	## sube despacio a esa altura, para empalmar con la vista final sin un salto.
+	## MEDIO del camino hacia la altura del seguimiento, para que se lean las calles y las combinaciones; y en el último tramo sube a
+	## esa altura, para empalmar con la vista final sin un salto.
 	var lejos := en_borde(s, atras, altura, delante)
 	if paradas.size() < 2:
 		return lejos
 	var n := paradas.size()
 	var f := MEDIO * smoothstep(paradas[1] if n >= 3 else paradas[0], paradas[mini(3, n - 1)] if n >= 3 else lerpf(paradas[0], paradas[1], 0.6), s)
-	var penultima := paradas[maxi(n - 2, 1)] if n >= 4 else lerpf(paradas[n - 2], 1.0, 0.3)
-	f = lerpf(f, 1.0, smoothstep(penultima, 1.0, s))
+	var desde_fin := lerpf(paradas[n - 2], 1.0, 0.65)  # sube recién en el último tramo (cuarto repaso: desde el penúltimo andén se veía desde arriba)
+	f = lerpf(f, 1.0, smoothstep(desde_fin, 1.0, s))
 	if f >= 1.0:
 		return lejos
 	var cerca := en(s, atras * CERCA_ATRAS, altura * CERCA_ALTO, delante * CERCA_DELANTE)

@@ -211,6 +211,15 @@ func _metro_existente(d: Dictionary) -> void:
 			comunas.append(_en_suelo(String(c[0]).to_upper(), _pos(q, 0.04), COMUNA_ALTO, Tema.CREMA.lerp(Tema.GRIS_CLARO, 0.35)))
 
 
+func girar_comunas(cam: Camera3D) -> void:
+	## Los nombres tendidos en el suelo (comunas y parques), con la parte de arriba hacia donde mira la cámara; de cerca, tenues (en
+	## la toma baja las letras gigantes tapaban la escena).
+	for et in comunas:
+		if is_instance_valid(et):
+			et.rotation.y = cam.global_rotation.y
+			et.modulate.a = clampf((cam.global_position.y - et.position.y) / 25.0, 0.2, 1.0)
+
+
 func _en_suelo(texto: String, p: Vector3, alto: float, color: Color) -> Label3D:
 	## Un nombre tendido en el suelo (comuna o parque); RecorridoObra3D lo gira con la cámara para que nunca se lea al revés.
 	var et := Label3D.new()
