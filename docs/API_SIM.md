@@ -918,7 +918,9 @@
 
 ## `EpocaPropias` (`sim/epoca_propias.gd`)
 
-- `static cartas(cfg: Dictionary, g: Dictionary, inicio: String, r: Dictionary) -> Array` — Cartas propias para el gobierno `g` que empieza el `inicio` (AAAA-MM-DD): copias de las de indice.json › escenario.propias.cartas
+- `static anio(v: Variant) -> int` — Año de un límite «desde»/«hasta»: el número, o los cuatro primeros dígitos de una fecha AAAA-MM-DD.
+- `static ventana(x: Dictionary, g: Dictionary, ce: Dictionary) -> Array` — [primer día, último día] (días desde 1970) en que la entrada `x` vale para el gobierno `g` (ver la cabecera); [] si no lo toca.
+- `static cartas(datos: Dictionary, cfg: Dictionary, g: Dictionary, r: Dictionary) -> Array` — Cartas propias para el gobierno `g`: copias de las de indice.json › escenario.propias.cartas cuya ventana no está vacía, en el orden
 - `static eventos(datos: Dictionary, cfg: Dictionary, g: Dictionary, inicio: String, hechos: Array, r: Dictionary) -> Array` — Eventos genéricos de la época para el gobierno `g` (ver la cabecera): copias con id, tipo, etapa y día; `hechos` son los eventos que
 
 ## `EpocaRamas` (`sim/epoca_ramas.gd`)

@@ -15911,6 +15911,9 @@ msgstr "Card «%s»: «diferido» goes as {semanas, texto, efectos}, from 1 to %
 msgid "Carta «%s»: «riesgo» va como {prob, efectos}, con una probabilidad mayor que 0 y hasta %s."
 msgstr "Card «%s»: «riesgo» goes as {prob, efectos}, with a probability above 0 and up to %s."
 
+msgid "Carta «%s»: «vigencia» va como [primer día, último día] del mandato, enteros desde 1 y en orden."
+msgstr "Card «%s»: «vigencia» goes as [first day, last day] of the term, whole numbers from 1 and in order."
+
 msgid "Carta «%s»: más de %d efectos en una lista."
 msgstr "Card «%s»: more than %d effects in a list."
 
