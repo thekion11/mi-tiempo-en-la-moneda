@@ -54,7 +54,7 @@ func _textos(n: Node, out: PackedStringArray) -> void:
 		_textos(c, out)
 
 
-func _pantalla(datos: Dictionary, m: MotorTurno, quien: String) -> String:
+func _pantalla(datos: Dictionary, m: MotorTurno, quien: String, cierra: bool) -> String:
 	## Arma la pantalla final, aprieta el botón principal (que antes abría «¿Qué quieres ser ahora?») y devuelve todo su texto.
 	var pf := PantallaFin.new()
 	pf.motor = m
@@ -65,17 +65,20 @@ func _pantalla(datos: Dictionary, m: MotorTurno, quien: String) -> String:
 	root.add_child(pf)
 	await _cuadros(2)
 	var b := pf.find_child("SeguirCarrera", true, false) as Button
-	_check(b != null and b.text == "Volver al inicio", "%s: el botón principal vuelve al inicio (%s)" % [quien, b.text if b != null else "sin botón"])
-	if b != null:
+	var esperado := "Volver al inicio" if cierra else "Seguir tu carrera: pasar a la oposición"  # tras una época sin final histórico la carrera sigue como en main (decide el dueño)
+	_check(b != null and b.text == esperado, "%s: el botón principal dice «%s» (%s)" % [quien, esperado, b.text if b != null else "sin botón"])
+	if b != null and cierra:  # sin final histórico no se aprieta: abriría «¿Qué quieres ser ahora?», la carrera de hoy que sigue igual que en main
 		b.pressed.emit()
-	await _cuadros(2)
-	_check(emitidas == ["otra_vez"], "%s: el botón principal termina la partida, sin oposición ni expresidente (%s)" % [quien, str(emitidas)])
+		await _cuadros(2)
+		_check(emitidas == ["otra_vez"], "%s: el botón principal termina la partida (%s)" % [quien, str(emitidas)])
 	var tx := PackedStringArray()
 	_textos(pf, tx)
 	pf.queue_free()
 	await _cuadros(1)
 	var todo := "\n".join(tx)
 	for x in DE_HOY:
+		if not cierra and x == "Mirar desde fuera":
+			continue  # la vida después del mandato sigue como en main cuando no hay final histórico (lo decide el dueño)
 		_check(not todo.contains(String(x)), "%s: la pantalla final no dice «%s»" % [quien, x])
 	return todo
 
@@ -123,7 +126,7 @@ func _hurtado_1561(datos: Dictionary) -> void:
 	_check((epi["destinos"] as Array).is_empty(), "1561: sin destinos del elenco de hoy (%s)" % str(epi["destinos"]).left(120))
 	var relato := " ".join(epi["parrafos"])
 	_check(not relato.contains("Alarcón") and not relato.contains("Desaladora"), "1561: el relato no nombra al Fiscal Nacional ni la obra de hoy (%s)" % relato.left(200))
-	var todo: String = await _pantalla(datos, m, "1561")
+	var todo: String = await _pantalla(datos, m, "1561", false)
 	_check(todo.contains("Completaste tu gobierno con"), "1561: la pantalla dice cómo terminaste el gobierno")
 	m.cerrar()
 
@@ -137,7 +140,7 @@ func _golpe_1973(datos: Dictionary) -> void:
 		m.estado.indicadores[String(s["ind"])] = float(s["bajo"]) - 10.0
 	m.mandato.evaluar_crisis()
 	_check(m.estado.etapa == "crisis" and FinEpoca.termina(m), "1973: el golpe termina el gobierno (%s)" % m.estado.etapa)
-	var todo: String = await _pantalla(datos, m, "golpe de 1973")
+	var todo: String = await _pantalla(datos, m, "golpe de 1973", true)
 	_check(todo.contains("Salvador Allende murió en el palacio"), "1973: la pantalla muestra el texto del final histórico")
 	_check(todo.contains("La historia real"), "1973: la pantalla muestra «La historia real»")
 	_check(not todo.contains("Un gobierno que no resistió"), "1973: sin el final genérico de una caída al lado del golpe")

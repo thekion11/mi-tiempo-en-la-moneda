@@ -157,7 +157,7 @@ func _ready() -> void:
 	var lista := FilasUI.col(8)
 	var reelige := est.etapa == "fin_mandato" and motor.mod.reeleccion.podra_postular()  # §R19: no si llegaste al tope o te la derogan
 	var en_historia := ModoHistoria.id_de(est) != ""  # modo historia (ronda 13): el escenario termina con su año, sin carrera que seguir
-	var cierra := en_historia or FinEpoca.antigua(motor) or FinEpoca.termina(motor)  # repaso 2 (G-G3): la época o su final histórico cierran la partida
+	var cierra := en_historia or FinEpoca.termina(motor)  # repaso 2 (G-G3): un final histórico (golpe, renuncia) cierra la partida; seguir la carrera tras una época queda como estaba (lo decide el dueño)
 	var a_carrera := motor.mod.expres.a_carrera()  # 27-dic: elegiste «Buscar otro cargo público» tras mirar desde fuera
 	var retirado := motor.mod.expres.terminada() and not motor.mod.expres.vuelve() and not a_carrera  # §R21: elegiste qué ser fuera de la política
 	var texto_principal := tr("Postularte a la reelección") if reelige else tr("Seguir tu carrera: pasar a la oposición")  # §R13: el único botón principal (el pie)
