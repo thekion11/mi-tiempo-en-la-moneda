@@ -3294,6 +3294,20 @@ Cambio de la aprobación media del gobierno contra la misma partida sin puntos (
 - **Dejar un bloque (segundo repaso):** enfría 8 puntos a cada socio, menos de los 10 que abren un reclamo: con 10, dejar el CPTPP suspendía por sí solo otros nueve acuerdos. Si con alguno la relación ya venía fría, la hoja nombra los acuerdos que también quedan en tensión, y al ceder o enviar una delegación, los que también se arreglan.
 - **Partidas de antes:** una empezada antes de esta regla sigue sin ella (`ReglasGuardado.EXTERIOR`, versión 23 del guardado): si no, cargaba con acuerdos ya suspendidos sin haber avisado.
 
+## Los movimientos internos los hace una persona (29-dic-2026)
+
+- **Pedido:** entrada 39 del registro de pendientes (`docs/PROPUESTAS.md` PR-14: «conectarlos a personas… sube su afinidad/satisfacción»). Mario, 29-dic: «esas 68 tambien agregalas». Cifras ilustrativas en `data/leyes.json` › `movimientos_internos` › `personas`.
+- **Regla:** lo que das (cumplir una meta de su sector, subir su índice) sube la lealtad de quien lo ejecuta; lo que exiges o quitas (bajar el índice, revisar errores, apurar una obra) la baja. Si esa cartera es cuota de un aliado, su partido también queda más o menos conforme.
+- **Usa la lealtad que ya existía** (la de las consultas de ministros, con su mismo tope): decide cuánto presupuesto extra sigue tus prioridades y cuánto fallan los encargos. No se agrega otro medidor. Como ahora se mueve seguido, quien asume una cartera empieza en cero: antes heredaba la lealtad del que se fue. La del que se fue queda con su nombre: si vuelve al gabinete la trae de vuelta, y si terminó en −10 o menos cuenta entre quienes responden a tus memorias. Una partida empezada antes de esta regla sigue sin ella (`ReglasGuardado.GABINETE`).
+- **Se ve antes de tocar:** cada movimiento muestra la cara, el nombre, la lealtad de hoy y cuánto cambiaría; el aviso posterior dice cómo lo tomó. `sim/trato_ministros.gd`, `game/componentes/linea_trato.gd` y `tests/test_trato_ministros.gd`.
+
+## El presupuesto a Ciencia acelera la investigación (29-dic-2026)
+
+- **Pedido:** entrada 40 del registro de pendientes (`docs/DISENO_SISTEMAS_V3.md` §B: «puede acelerarse con presupuesto ministerial del sector»). Mario, 29-dic: «esas 68 tambien agregalas».
+- **Regla:** cada investigación en curso es un proyecto del Ministerio de Ciencia, igual que una obra lo es de Obras Públicas: se puede priorizar al darle presupuesto extra y avanza con la misma cuenta (nivel del refuerzo por la parte que el ministro dedica a tus prioridades). Tope: 3,5 días por semana, la mitad más rápido, como decía el diseño. Cifras ilustrativas en `data/leyes.json` › `tecnologias` › `impulso`.
+- **Sin caja no hay adelanto:** si no alcanza para el costo semanal del programa, queda en pausa y el extra tampoco lo mueve: los días extra se suman después de pagar la semana. Con varias investigaciones a la vez, cada una avanza sus días, igual que las obras de un mismo ministerio. Si terminan las que marcaste, el extra sigue con las demás del sector (antes ninguna quedaba con prioridad; vale también para obras y leyes).
+- **Se ve:** la ficha del programa y su detalle dicen cuántos días gana por semana, si está en pausa o, solo cuando se puede, dónde darle extra. El panel de presupuesto dice los días de cada refuerzo antes de pagarlo. `tests/test_presupuesto_ciencia.gd`.
+
 ## Trato neutro a quien juega (rama `r35-trato-neutro`, 29-dic-2026)
 **Qué:** el juego no pregunta el género de quien juega, y ahora tampoco se lo supone. Los textos que le hablan o hablan de esa persona dejan de tratarla de hombre (decenas de textos) o de mujer (tres), en español y en inglés, reescritos sin barras ni «@/x/e»: «le damos la bienvenida», «quien te suceda», «Un gobierno querido», «La Moneda veta…», «Ganaste una concejalía». Los personajes (ministros, rivales, la alcaldesa, la influencer) conservan su género. Decisión del dueño ante la pregunta 1 de `repaso-conjunto/informe-2.md` («Género de quien juega»): «neutro». Hallazgo M6 del repaso H.
 **Cargos de la Carrera:** pasan de sustantivo de persona a nombre del cargo («Alcalde» → «Alcaldía», «Diputado» → «Diputación», «Ministro de Estado» → «Cartera ministerial»…), y las frases que los usan se rehicieron para ellos («Ejerces la %s», «Campaña por la %s», «La Moneda te dio la %s»). En inglés los nombres no cambian.
@@ -3310,6 +3324,32 @@ Cambio de la aprobación media del gobierno contra la misma partida sin puntos (
 **Resultado (bot experto, semillas 1 y 2, mandato completo):** Valdivia, Prieto y Bulnes sin `evt_terremoto` y con 3 como máximo por evento (antes 13 a 16). **Prueba:** `tests/test_terremotos_epoca.gd`.
 
 **(4) Tope que crece con el gobierno (revisión del mismo día):** el tope fijo de 3 vaciaba el sorteo en los gobiernos largos. Valdivia pasaba de 32 eventos al azar en el mandato a 6, y su tramo más largo sin ninguno de 36-42 semanas a 553-562 (120 sin ningún evento de ningún tipo); Prieto, a 412-433; Bulnes, a 374-379. Ahora el tope se mide hasta la semana en curso: `tope_veces_epoca` (3) al empezar y 3 más por cada `semanas_tope_veces_epoca` (208, un mandato de 4 años) de gobierno; y si ya pasaron `semanas_sin_azar_epoca` (30) semanas sin ningún evento al azar, vale una vez más, para que los eventos al día se turnen y no se junten. En un gobierno de 4 años el tope pasa de 3 a 5 a lo largo del mandato y ningún evento lo alcanza (se repiten 1 a 4 veces), así que se juega como sin tope; Valdivia (655 semanas) llega a 13 como máximo. Resultado (bot experto, semillas 1 a 3; antes sin tope → ahora): Valdivia 32-33 eventos al azar → 25, 16-17 por evento → 12-13, tramo más largo sin ninguno 36-42 → 36-42 semanas; Prieto 25-26 → 21-22, 12-13 → 10-11, 34-39 → 34-39; Bulnes 47-49 → 40, 11-13 → 10, 22-33 → 30-33. Aylwin (1990) y Pedro Montt (1906), de 4 años, quedan como sin tope. La prueba exige además que ningún gobierno largo pase 52 semanas seguidas sin evento al azar ni sin ningún evento.
+
+## Cosas escritas que no se veían (29-dic-2026)
+
+- **Pedido:** entradas 54 a 58 del registro de pendientes. Mario, 29-dic: «esas 68 tambien agregalas».
+- **Premios visuales (54):** el marco dorado, la banda con borde celeste y el fondo estrellado existían solo como premio de la recompensa por video, que está apagada. Ahora se ganan con 3, 8 y 15 logros distintos de la colección (del gobierno, para rejugar o de la carrera), se ven en tu retrato de la ficha del personaje y se usan o se quitan en «Finales y logros». Solo apariencia. Umbrales en `data/premios_visuales.json`. La recompensa por video no cambia y sigue apagada.
+- **«Inspirado en…» (55):** la sala de crisis cierra con el hecho real que la inspiró, al pie de la última tarjeta.
+- **Reforma de reelección (56):** la ficha de la carta dice qué versión elegiste o que la eliges al presentarla.
+- **Control del gasto (57):** se quitó el descuento de 10 % a los subsidios que ningún sistema aplicaba ni el texto anunciaba. Conectarlo habría sumado 0,08 de caja por semana a un nodo que promete 0,024: cambiaba el equilibrio.
+- **Retiros de empresas (58):** se siguen fijando en la ficha de cada empresa. No se repiten en la Ley de Presupuestos, que ya tiene orientación, reparto y debate; el motor los acepta por si más adelante hiciera falta.
+
+## Líderes de las corrientes de tu partido (29-dic-2026)
+
+- **Pedido:** entrada 52 del registro de pendientes: los tres líderes eran siempre los mismos. Mario, 29-dic: «esas 68 tambien agregalas».
+- **Regla:** hay cinco personas ficticias por corriente y lado ideológico (30 en total, mitad y mitad entre mujeres y hombres); la semilla de la partida sortea una por corriente. Son las mismas toda la carrera y cambian en la partida siguiente. Solo presentación. Una partida empezada antes conserva a sus líderes.
+
+## Lo que cada personaje lleva puesto (29-dic-2026)
+
+- **Pedido:** entrada 60 del registro de pendientes: 146 fichas describían ropa u objetos que el retrato no dibujaba. Mario, 29-dic: «esas 68 tambien agregalas».
+- **Regla:** el retrato lee `rasgo_visual` (`RostroVestuario`) y dibuja 35 objetos y cuatro prendas nuevas: poncho, manta, aguayo, chal, gorro, jockey, sombrero, boina, trarilonco, casco puesto o en la mano, bufanda, pañuelo, delantal, chaleco reflectante, mochila, carpeta, planos, celular y otros. El color sale del mismo texto («parka roja»). Se dibujan 141 de 146: quedan fuera las botas, la placa al cinturón y lo que va en los bolsillos, que no caben en un busto.
+- **La cara no cambia:** se viste después de elegirla, así que nadie que ya conocías queda distinto. Solo presentación.
+
+## Relieve y rutas de exportación en el mapa del continente (29-dic-2026)
+
+- **Pedido:** entrada 63 del registro de pendientes. Mario, 29-dic: «esas 68 tambien agregalas».
+- **Relieve:** sombreado de elevaciones reales sobre el color de cada país (`tools/geo/relieve_sudamerica.py`).
+- **Rutas:** una línea punteada por mar hacia nueve de los diez mayores compradores de Chile, más gruesa mientras más compra (Aduanas, Anuario Estadístico 2024). Dorada si el acuerdo con ese país está en tensión y roja si se suspendió, para que la regla de los acuerdos se vea en el mapa. No salen en otra época, porque las cifras son de hoy. El trazo es ilustrativo.
 
 ## Jugar el gobierno siguiente (29-dic-2026)
 

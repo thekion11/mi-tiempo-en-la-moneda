@@ -16,8 +16,10 @@ static func nota_fin(m: MotorTurno) -> String:
 	return ""
 
 
-static func linea_version(m: MotorTurno) -> String:
-	## Para la ficha de la carta: la versión elegida o que falta elegirla.
+static func linea_version(m: MotorTurno, carta_id: String) -> String:
+	## Para la ficha de la carta de la reforma: la versión elegida o que falta elegirla; "" en las demás.
+	if carta_id != ReformaReeleccion.CARTA:
+		return ""
 	var r := m.mod.reeleccion.resumen()
 	if not m.estado.extra.has("reeleccion_version"):
 		return Idioma.t("Al presentarla eliges qué reforma va al Congreso.")

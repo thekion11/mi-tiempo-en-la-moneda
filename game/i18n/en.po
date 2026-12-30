@@ -9147,8 +9147,8 @@ msgid "Presupuesto extra a ministerios"
 msgstr "Extra budget for ministries"
 
 #: game/pantallas/panel_presupuesto.gd:19
-msgid "Recursos extra a un ministerio por %d semanas: acelera sus obras y leyes, sobre todo tus prioridades. Tiene autonomía: parte va a su propia agenda."
-msgstr "Extra resources for a ministry for %d weeks: speeds up its works and laws, especially your priorities. It has autonomy: part goes to its own agenda."
+msgid "Recursos extra a un ministerio por %d semanas: acelera sus obras, leyes e investigaciones, sobre todo tus prioridades. Tiene autonomía: parte va a su propia agenda."
+msgstr "Extra resources for a ministry for %d weeks: speeds up its works, laws and research, especially your priorities. It has autonomy: part goes to its own agenda."
 
 #: game/pantallas/panel_presupuesto.gd:20
 msgid "Este año: %s de %s de fiscal usados · %d de %d ministerios con extra · el fiscal no puede bajar de %s"
@@ -25014,6 +25014,45 @@ msgstr "You stood firm again: they suspended the agreement and hardly anyone app
 msgid "Puedes retirar a Chile de este acuerdo. Lo sienten las regiones que ganan con él."
 msgstr "You can take Chile out of this agreement. The regions that gain from it will feel it."
 
+msgid "%s · lealtad %s"
+msgstr "%s · loyalty %s"
+
+msgid "Si sube: %s"
+msgstr "If raised: %s"
+
+msgid "Si baja: %s"
+msgstr "If lowered: %s"
+
+msgid "Lealtad %s"
+msgstr "Loyalty %s"
+
+msgid "Su lealtad ya no cambia más"
+msgstr "Their loyalty can't change any further"
+
+msgid "%s lo agradece (%s)."
+msgstr "%s appreciates it (%s)."
+
+msgid "%s no quedó conforme (%s)."
+msgstr "%s wasn't happy about it (%s)."
+
+msgid "Casi todos los movimientos los hace un ministro: lo que le das sube su lealtad y lo que le exiges la baja. Un ministro leal usa más presupuesto en tus prioridades y falla menos en tus encargos."
+msgstr "Almost every move is carried out by a minister: what you give them raises their loyalty and what you demand lowers it. A loyal minister spends more of the budget on your priorities and fails less at your assignments."
+
+msgid "Se revisa la cartera que peor ejecuta, y a nadie le gusta que lo revisen."
+msgstr "The worst-performing ministry gets reviewed, and nobody likes being reviewed."
+
+msgid "+%s días por semana"
+msgstr "+%s days per week"
+
+msgid "Con el presupuesto extra de Ciencia gana %s días por semana."
+msgstr "With the Science ministry's extra budget it gains %s days per week."
+
+msgid "Investigación: %s"
+msgstr "Research: %s"
+
+msgid "¿Más rápido? Dale presupuesto extra a Ciencia, en Hacienda: puede avanzar hasta un %d %% más por semana."
+msgstr "Faster? Give Science extra budget, in Finance: it can advance up to %d %% more per week."
+
 msgid "%d de 3 estrellas"
 msgstr "%d of 3 stars"
 
@@ -25185,11 +25224,47 @@ msgstr "Cost of the games to the treasury: about %s points in total. Your term p
 msgid "Si después no hay quién los use, pueden quedar como elefante blanco."
 msgstr "If nobody uses them afterwards, they can end up as white elephants."
 
+msgid "neutra"
+msgstr "neutral"
+
+msgid "%s de %d"
+msgstr "%s of %d"
+
+msgid "La caja está casi vacía: si al empezar la semana no alcanza para su costo, queda en pausa."
+msgstr "The treasury is almost empty: if it can't cover its cost when the week starts, it goes on hold."
+
+msgid "Días por semana que gana una investigación con prioridad: %s (máximo %s)."
+msgstr "Days a week gained by a prioritized research program: %s (maximum %s)."
+
 msgid "La relación está tan mal que esto todavía no la mueve."
 msgstr "Relations are so bad that this doesn't move them yet."
 
-msgid "También pone en tensión: %s."
-msgstr "It also strains: %s."
+msgid "También pone en tensión estos acuerdos: %s."
+msgstr "It also strains these agreements: %s."
+
+msgid " a %d"
+msgstr " to %d"
+
+msgid "Acabas de dejarlo: espera unas semanas antes de pedir que vuelva."
+msgstr "You just left it: wait a few weeks before asking for it back."
+
+msgid "Toca un país para ver la relación. Alfiler: gestión; «!» o dorado: tensión; punteado: exportaciones, rojo si se suspenden."
+msgstr "Tap a country to see the relationship. Pin: dealings; «!» or gold: tension; dotted: exports, red if suspended."
+
+msgid "EE. UU."
+msgstr "U.S."
+
+msgid "Relación sin cambio."
+msgstr "Relations unchanged."
+
+msgid "Relación igual"
+msgstr "Same relations"
+
+msgid "premio para tu retrato: %s"
+msgstr "portrait award: %s"
+
+msgid "Historia real. "
+msgstr "Real history. "
 
 msgid "También vuelve a la normalidad: %s."
 msgstr "Also back to normal: %s."
@@ -25209,6 +25284,30 @@ msgstr "«%s». The file was still on your desk, unanswered."
 msgctxt "firma"
 msgid "Presidencia de la República"
 msgstr "President of the Republic"
+
+msgid "Marco dorado"
+msgstr "Golden frame"
+
+msgid "Un marco de oro para tu retrato."
+msgstr "A golden frame for your portrait."
+
+msgid "Banda con borde celeste"
+msgstr "Sash with sky-blue trim"
+
+msgid "Tu banda presidencial lleva un ribete celeste."
+msgstr "Your presidential sash gets sky-blue trim."
+
+msgid "Fondo estrellado"
+msgstr "Starry background"
+
+msgid "Tu retrato queda sobre una noche con estrellas."
+msgstr "Your portrait sits against a starry night."
+
+msgid "Premios para tu retrato: %d de %d"
+msgstr "Portrait rewards: %d of %d"
+
+msgid "%d de %d logros"
+msgstr "%d of %d achievements"
 
 #: game/componentes/fecha_historica.gd
 msgid "hacia %s"
