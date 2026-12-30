@@ -129,7 +129,7 @@ func _que_cambia() -> void:
 	var e := {"formato": "escenario-mis-anos-en-la-moneda", "version": 1, "id": "x_prueba", "titulo": "X", "sin_congreso": true,
 		"economia": {"indicadores": {"inflacion": {"inicial": 20.0, "media": 20.0}}}, "calendario": {"inicio_mandato": "1973-09-11"}}
 	var t := HojaInicio.que_cambia(e)
-	_check(t.begins_with("Sin Congreso") and t.contains("20") and t.contains("1973-09-11"), "qué cambia en una época: %s" % t)
+	_check(t.begins_with("Sin Congreso") and t.contains("20") and t.contains("11 de septiembre de 1973") and not t.contains("1973-09-11"), "qué cambia en una época: %s" % t)
 
 
 func _ficha(datos: Dictionary) -> void:
