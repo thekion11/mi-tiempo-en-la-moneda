@@ -337,13 +337,13 @@ func _resolver_eleccion() -> void:
 
 
 func _siguiente_evento() -> void:
+	while not _cola_eventos.is_empty() and EventosRespondidos.respondido(motor, _cola_eventos[0]): _cola_eventos.pop_front()  # M2 (revisión 0.10.0): al continuar, lo ya respondido no vuelve
 	if _cola_eventos.is_empty() or Tutorial.abierto(_capa):  # con el tutorial abierto, esperan: su cierre llama de nuevo
 		AsistenteSemana.al_vaciar_cola(self, _cola_eventos.is_empty() and not Tutorial.abierto(_capa)); return  # §FB: resumen de la semana
 	var ev: Dictionary = _cola_eventos.pop_front()
 	if ev.get("menor", false):  # consecuencia de una carta: un aviso, no una pantalla completa
 		_avisar(Barras.texto_consecuencia(ev), HojasGestion.abre_informe(_capa, motor) if ev.has("informe") else Callable())
-		_siguiente_evento()
-		return
+		_siguiente_evento(); return
 	EventoDia.abrir(self, ev)  # hoja del evento; si es regional, «Ir a la región» y pulso en el mapa (§FB #59 y #33)
 
 
@@ -351,12 +351,9 @@ func retomar_decisiones() -> void:
 	## Si Android cerró la app con un evento con decisión en pantalla, el motor lo deja pendiente (ocurrió, sin decisión):
 	## al continuar se vuelve a mostrar, para que el jugador elija y lleguen sus consecuencias. Antes, el último panel abierto (#20).
 	UltimoPanel.reabrir(self)
-	var ahora := motor.eventos.semana_abs()
-	for evt: Dictionary in motor.catalogo_eventos.map(func(x: Dictionary) -> Dictionary: return MazoCampana.con_variante(motor, x)):  # §R15: en la versión que salió
-		var id := String(evt["id"])
-		if evt.has("opciones") and int(motor.estado.eventos_ocurridos.get(id, -1)) == ahora and not motor.estado.decisiones.has(id):
-			_cola_eventos.append({"id": id, "titulo": evt["titulo"], "descripcion": evt["descripcion"], "hora": evt["hora_etiqueta"], "votacion": null, "efectos": [], "opciones": evt["opciones"]})
-	_cola_eventos.append_array(motor.mod.opos_gob.sin_responder()); _siguiente_evento()  # y la jugada de la oposición que quedó abierta (§C5-2)
+	var faltan := EventosRespondidos.retomables(motor)  # y la jugada de la oposición abierta (§C5-2), sin repetir lo que la cola ya trae (M2)
+	_cola_eventos.append_array(faltan)
+	if not faltan.is_empty() and not EventosRespondidos.hoja_abierta(_capa): _siguiente_evento()  # con una hoja abierta esperan a que se cierre
 
 
 func _poner_nav(nacion: bool, activo: String = "mapa") -> void:

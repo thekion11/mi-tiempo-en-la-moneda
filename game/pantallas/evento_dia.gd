@@ -51,7 +51,7 @@ static func abrir(d: PantallaDia, ev: Dictionary) -> void:
 					re = d.motor.mod.opos_gob.reaccion(String(ev["id"]), i)  # o quien encabezó la jugada de la oposición (§C5-2)
 				AvisoPersonaje.mostrar(d._capa, CabeceraPersonaje.linea_aviso(re), String(re.get("gesto", "")))
 				d._refrescar(), ir, nombre)
-	d._capa.add_child(hoja)
+	hoja.add_to_group(EventosRespondidos.GRUPO_HOJA); d._capa.add_child(hoja)  # retomar_decisiones no abre otra encima (M2)
 	EntradaEvento.animar(hoja, ev)
 
 

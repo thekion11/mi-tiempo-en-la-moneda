@@ -22,7 +22,7 @@ static func aplica(g: Variant, huella_actual: String) -> bool:
 static func aviso(total: int, perdidas: int, fijadas: int = 0, semana_gobierno: int = 0) -> String:
 	## Texto para el jugador (con tr): todo conservado o cuántas decisiones quedaron fuera. Con `fijadas` > 0 (§R9b) dice además que la
 	## elección presidencial habría salido distinta con el contenido nuevo y que se mantuvo su resultado; `semana_gobierno` > 0 si gobierna.
-	if fijadas > 0:  # lo esencial primero: el aviso muestra dos líneas (se despliega al tocarlo) y el texto entero queda en el registro
+	if fijadas > 0:  # lo esencial primero (sin día a la vista va en un aviso de dos líneas); el texto entero queda en el registro
 		var t: String = TranslationServer.translate("El juego se actualizó y tu partida sigue: se mantuvo el resultado de tu elección y sigues gobernando (semana %d).") % semana_gobierno \
 				if semana_gobierno > 0 else TranslationServer.translate("El juego se actualizó y tu partida sigue: se mantuvo el resultado de tu elección.")
 		t += " " + TranslationServer.translate("Con el contenido nuevo, la elección presidencial habría salido distinta.")
@@ -53,5 +53,15 @@ static func continuar(main: Node, g: Variant) -> bool:
 		anterior.cerrar.call_deferred()
 	var m: MotorTurno = r["motor"]
 	var semana: int = m.estado.turno_actual if m.estado.etapa == "gobierno" else 0
-	main.call_deferred("_avisar_atras", aviso(int(r["total"]), (r["perdidas"] as Array).size(), int(r.get("fijadas", 0)), semana))
+	var txt := aviso(int(r["total"]), (r["perdidas"] as Array).size(), int(r.get("fijadas", 0)), semana)
+	var dia: Variant = main.get("_pantalla")
+	if dia is PantallaDia:  # M1 (revisión 0.10.0): en teléfono el aviso de dos líneas en y=112 tapaba el título de la hoja y se cortaba
+		HistorialAvisos.anotar(txt)  # el aviso entero lo dice la asistente, encima de la hoja de evento, y queda en el registro de la semana
+		var capa: Control = (dia as PantallaDia)._capa
+		var abrir := func() -> void:
+			if is_instance_valid(capa) and capa.is_inside_tree():
+				DialogoPersonaje.abrir(capa, [Elenco.linea("asistente", txt)])
+		abrir.call_deferred()
+	else:  # sin día a la vista (gabinete por nombrar, fin): el aviso de siempre
+		main.call_deferred("_avisar_atras", txt)
 	return true
