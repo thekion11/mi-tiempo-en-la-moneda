@@ -24,9 +24,9 @@ Se crea a mano en https://itch.io/game/new: la API de itch.io no permite crear n
 
 Comandos (con `BUTLER_API_KEY` en los Network secrets del entorno; nunca en el repositorio ni en el chat):
 ```
-butler push Mi-Tiempo-en-La-Moneda-Setup-0.9.5.exe thekion11/mi-tiempo-en-la-moneda:windows-installer --userversion 0.9.5
-butler push Mi-Tiempo-en-La-Moneda-0.9.5-portable.zip thekion11/mi-tiempo-en-la-moneda:windows-portable --userversion 0.9.5
-butler push mi-tiempo-en-la-moneda.apk thekion11/mi-tiempo-en-la-moneda:android --userversion 0.9.5
+butler push Mi-Tiempo-en-La-Moneda-Setup-0.11.0.exe thekion11/mi-tiempo-en-la-moneda:windows-installer --userversion 0.11.0
+butler push Mi-Tiempo-en-La-Moneda-0.11.0-portable.zip thekion11/mi-tiempo-en-la-moneda:windows-portable --userversion 0.11.0
+butler push mi-tiempo-en-la-moneda.apk thekion11/mi-tiempo-en-la-moneda:android --userversion 0.11.0
 ```
 
 ## Descripción (pegar en «Description»)
