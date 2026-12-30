@@ -175,7 +175,16 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 	if pv.corta():  # 27-dic: antes de una campaña que no es la primera, la etapa previa es corta y sin las fechas de 2025
 		cierre = Idioma.t("Tu partido dejó inscritas listas completas; puedes cambiarlas hasta que cierre la inscripción, al terminar la semana %d de %d de la etapa previa.") % [int(v["ultima_inscripcion"]), int(v["semanas"])]
 	if not bool(v["abierta"]):
-		cierre = Idioma.t("La inscripción ya cerró.") + (Idioma.t(" El Servel rechazó tus candidaturas por no cumplir la cuota de género: tu partido no tendrá escaños propios.") if bool(v["rechazada"]) else Idioma.t(" Tus listas quedaron inscritas."))
+		var sin := (v["sin_inscribir"] as Array).size()
+		var total := pv.regiones().size()
+		var estado := Idioma.t(" Tus listas quedaron inscritas.")  # revisión 0.10.0: antes lo decía también sin ninguna lista inscrita
+		if bool(v["rechazada"]):
+			estado = Idioma.t(" El Servel rechazó tus candidaturas por no cumplir la cuota de género: tu partido no tendrá escaños propios.")
+		elif total > 0 and sin >= total:
+			estado = Idioma.t(" No quedó ninguna lista inscrita: tu partido no tendrá escaños propios.")
+		elif sin > 0:
+			estado = Idioma.t(" Quedaron inscritas tus listas en %d de %d regiones; en las demás no tendrás escaños propios.") % [total - sin, total]
+		cierre = Idioma.t("La inscripción ya cerró.") + estado
 	col.add_child(Tema.etiqueta(Idioma.t("%s Por región puedes inscribir hasta los escaños a elegir más uno por distrito (Ley 18.700). Una región sin candidatos no te da escaños propios; una lista completa suma algo de voto.") % cierre, 11, Tema.TEXTO_SUAVE))
 	if bool(v["rige_cuota"]):  # 29-dic: en una elección anterior a la Ley 20.840 (cuota_desde_anio) no hay cuota de género que mostrar
 		var cuota := Tema.etiqueta(texto_cuota(v["cuota"], float(pv.cfg()["cuota_max_sexo"])), 12, Tema.TEXTO if bool(v["cuota"]["ok"]) else Tema.mal())

@@ -29,7 +29,7 @@ static func con_memoria(esc: Variant) -> bool:
 
 
 static func que_cambia(esc: Variant) -> String:
-	## «Sin Congreso · inflación media de 20 % · se mide por legitimidad · mandato desde 1973-09-11»: lo que cambia frente a la partida de
+	## «Sin Congreso · inflación media de 20 % · se mide por legitimidad · mandato desde el 11 de septiembre de 1973»: lo que cambia frente a la partida de
 	## hoy, en una línea ("" si nada de eso cambia). Solo lee el escenario.
 	if not Escenario.hay(esc):
 		return ""
@@ -45,7 +45,7 @@ static func que_cambia(esc: Variant) -> String:
 	if EscenarioLegitimidad.hay(e):
 		partes.append(Idioma.t("se mide por legitimidad"))
 	if EscenarioCalendario.hay(e):
-		partes.append(Idioma.t("mandato desde el %s") % String(e["calendario"].get("inicio_mandato", "")))
+		partes.append(Idioma.t("mandato desde el %s") % HojaMemoria.fecha(String(e["calendario"].get("inicio_mandato", ""))))  # revisión 0.10.0: antes la fecha cruda (1990-03-11)
 	if e.get("bancada_propia") is Dictionary and InicioEscenario.es_gobierno(e):
 		partes.append(Idioma.t("tu bancada: %d senadores y %d diputados") % [int(e["bancada_propia"].get("senadores", 0)), int(e["bancada_propia"].get("diputados", 0))])
 	if partes.is_empty():

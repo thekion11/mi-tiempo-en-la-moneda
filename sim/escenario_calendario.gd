@@ -22,6 +22,10 @@ const CLAVES := ["inicio_mandato", "fin_mandato"]
 const PATRON := "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
 const ANIO_MIN := 1001  # seguridad: el primer año aceptado (el mensaje dice el mismo; tools/validar_escenarios.py usa el mismo)
 const SECCIONES_FECHAS := ["calendario", "etapa_previa"]  # secciones de leyes.json con fechas «fecha_…» que se corren
+## Revisión de 0.10.0: antes de 2020 la Cámara se llamaba «Cámara de Diputados» (data/instituciones.json, «camara»: desde 2020 la
+## institución usa «Cámara de Diputadas y Diputados»). Una época que empieza antes muestra el nombre de entonces (solo el nombre).
+const CAMARA_NOMBRE_DESDE := "2020-01-01"
+const CAMARA_NOMBRE_ANTES := "Cámara de Diputados"
 
 
 static func hay(e: Dictionary) -> bool:
@@ -131,6 +135,12 @@ static func leyes(leyes_juego: Dictionary, e: Dictionary) -> Dictionary:
 			if String(k).begins_with("fecha_") and fecha_valida(s[k]):
 				s[k] = correr(String(s[k]), n)
 		l[sec] = s
+	if String(e[CAMPO]["inicio_mandato"]) < CAMARA_NOMBRE_DESDE and l.get("congreso") is Dictionary and l["congreso"].get("nombres") is Dictionary:
+		var co: Dictionary = (l["congreso"] as Dictionary).duplicate()
+		var nom: Dictionary = (co["nombres"] as Dictionary).duplicate()
+		nom["camara"] = CAMARA_NOMBRE_ANTES  # el nombre de la época (las leyes de los datos no se tocan: copia)
+		co["nombres"] = nom
+		l["congreso"] = co
 	if l.get("intermedias") is Dictionary:
 		var im: Dictionary = (l["intermedias"] as Dictionary).duplicate()
 		im["elecciones"] = []  # gobernadores regionales electos desde 2021: sin elecciones de mitad de mandato de hoy
